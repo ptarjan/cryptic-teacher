@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-13",
-  "check": "34 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 8 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "34 entries, 61 crossings, 0 conflicts, agrees with the 8 answers the paper printed",
   "printed": {
    "1-down": "SEWERRAT",
    "8-down": "DISUSE",
@@ -28,8 +28,83 @@
    "18-down": "TAKEOVER",
    "21-across": "NASSAU",
    "27-across": "REMAND"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "SACKED",
+    "sure": 96,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "CLASSWAR",
+    "sure": 93,
+    "flag": false
+   },
+   "4-across": {
+    "answer": "WHIPHAND",
+    "sure": 96,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "HEIGHT",
+    "sure": 95,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "ABIDES",
+    "sure": 96,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "WEASEL",
+    "sure": 98,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "RUSHES",
+    "sure": 96,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "GEN",
+    "sure": 93,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "GUIDANCE",
+    "sure": 90,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "ACQUIT",
+    "sure": 98,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "RAMBLE",
+    "sure": 93,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "CHAPERON",
+    "sure": 96,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "UNBROKEN",
+    "sure": 96,
+    "flag": false
+   },
+   "31-across": {
+    "answer": "BRIDGE",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -43,7 +118,31 @@
     "text": "Acted like a vandal and was dismissed",
     "enumeration": "6"
    },
-   "solution": "SACKED"
+   "solution": "SACKED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Acted like a vandal",
+      "at": 0,
+      "meaning": "plundered and wrecked a place, as the Vandals did to Rome in 455"
+     },
+     {
+      "text": "was dismissed",
+      "at": 24,
+      "meaning": "lost a job, in informal use"
+     }
+    ],
+    "explanation": {
+     "surface": "A worker smashed up the place and lost the job for it.",
+     "walkthrough": "The Vandals were the people who plundered Rome in 455, so 'vandal' has history behind it as well as its modern sense.",
+     "definitionFit": "One sense is plundering a captured city, the other is being fired from a job."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "vandal"
+    }
+   }
   },
   {
    "number": 1,
@@ -63,7 +162,35 @@
      }
     ]
    },
-   "solution": "SEWERRAT"
+   "solution": "SEWERRAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's a pest, in the main",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's a pest, in the main",
+       "at": 0,
+       "note": "a main can be a large underground pipe or drain, and vermin live in those"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is a nuisance on the whole, or perhaps out at sea.",
+     "walkthrough": "'In the main' reads as 'mostly', or as 'in the sea'; here it is the drain under the street.",
+     "definitionFit": "This rodent is vermin that lives in the drains beneath a town."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "main"
+    }
+   }
   },
   {
    "number": 2,
@@ -83,7 +210,35 @@
      }
     ]
    },
-   "solution": "CLASSWAR"
+   "solution": "CLASSWAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "For which one needs to be in fighting form?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "For which one needs to be in fighting form?",
+       "at": 0,
+       "note": "a form is a set of pupils in a British school, and also a social grade; here the whole group is in the fight"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some contest demands that you be thoroughly fit.",
+     "walkthrough": "'Form' suggests physical condition; in a British school a form is a year group of pupils taught together.",
+     "definitionFit": "It is a struggle between social groups, and a school group is also called a form."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "form"
+    }
+   }
   },
   {
    "number": 3,
@@ -97,7 +252,56 @@
     "text": "Weather men caught in a flurry of sleet",
     "enumeration": "8"
    },
-   "solution": "ELEMENTS"
+   "solution": "ELEMENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Weather",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "caught in",
+       "at": 12,
+       "note": "something caught in a thing is trapped with that thing on both sides of it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "a flurry of",
+         "at": 22,
+         "note": "a flurry is a swirling, agitated burst, so the letters are blown about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sleet",
+         "at": 34
+        }
+       ]
+      },
+      {
+       "words": "men",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Forecasters are out in the open when a wintry squall strikes.",
+     "walkthrough": "'Weather men' looks like a pair of forecasters; split it, and only the first word is the definition.",
+     "definitionFit": "Wind, rain and the like are what one braves when going out in bad conditions."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Weather"
+    }
+   }
   },
   {
    "number": 4,
@@ -116,6 +320,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "WHIPHAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The control of the stockholder?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The control of the stockholder?",
+       "at": 0,
+       "note": "a stock is also the handle of a lash, so its holder is the rider or driver gripping it, who is in charge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An investor has a say in how a company is run.",
+     "walkthrough": "'Stockholder' suggests an investor with shares; the stock here is the handle of a driver's lash.",
+     "definitionFit": "To have this is to be in command, as the driver holding the lash is."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stockholder"
+    }
    }
   },
   {
@@ -129,6 +362,34 @@
    "clue": {
     "text": "The full extent of the rise",
     "enumeration": "6"
+   },
+   "solution": "HEIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The full extent of the rise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The full extent of the rise",
+       "at": 0,
+       "note": "a rise can be a hill or an upward climb, and its full extent is measured from bottom to top"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wants to know exactly how big the pay increase is.",
+     "walkthrough": "'Rise' suggests more pay, the British word for a raise; think of measuring something upwards instead.",
+     "definitionFit": "It is the measurement from the base of something to its top."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rise"
+    }
    }
   },
   {
@@ -142,6 +403,40 @@
    "clue": {
     "text": "Game in which you have to leap about",
     "enumeration": "6"
+   },
+   "solution": "PELOTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Game",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 31,
+       "note": "about can mean here and there or in all directions, so the letters are scattered into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to leap",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sport keeps its players jumping all over the place.",
+     "walkthrough": "The surface suits the answer too: it is a fast Basque and Spanish court sport, with a ball flung against a wall.",
+     "definitionFit": "It is a Basque court sport, played with a ball against a wall."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leap"
+    }
    }
   },
   {
@@ -155,6 +450,30 @@
    "clue": {
     "text": "Remains and suffers",
     "enumeration": "6"
+   },
+   "solution": "ABIDES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Remains",
+      "at": 0,
+      "meaning": "a verb here: stays or continues"
+     },
+     {
+      "text": "suffers",
+      "at": 12,
+      "meaning": "tolerates or puts up with, as in being unable to stand something"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone stays put and has a miserable time of it.",
+     "walkthrough": "'Suffers' sounds like being in pain; it has the older sense of tolerating, as in 'suffers fools gladly'.",
+     "definitionFit": "One sense is staying or lasting, the other is tolerating something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "suffers"
+    }
    }
   },
   {
@@ -169,7 +488,39 @@
     "text": "Being badly used is in neglect",
     "enumeration": "6"
    },
-   "solution": "DISUSE"
+   "solution": "DISUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "neglect",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Being badly",
+       "at": 0,
+       "note": "something being badly done is done wrongly, so the letters come out in the wrong order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "used is",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Poor treatment amounts to being ignored.",
+     "definitionFit": "Something no longer employed for its purpose has been left to lie idle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "used"
+    }
+   }
   },
   {
    "number": 9,
@@ -182,6 +533,35 @@
    "clue": {
     "text": "A pop song creature",
     "enumeration": "6"
+   },
+   "solution": "WEASEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A pop song creature",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A pop song creature",
+       "at": 0,
+       "note": "in the nursery rhyme with the line 'Half a pound of tuppenny rice', this is the animal that goes 'pop'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some strange beast features in a chart hit.",
+     "walkthrough": "'Pop song' suggests the charts; the song is a British nursery rhyme whose refrain has an animal going 'pop'.",
+     "definitionFit": "The nursery rhyme's refrain says 'Pop! goes' this small slim hunter."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pop"
+    }
    }
   },
   {
@@ -195,6 +575,46 @@
    "clue": {
     "text": "Scoundrels who show no compunction in breaking into houses",
     "enumeration": "8"
+   },
+   "solution": "VILLAINS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scoundrels who show no compunction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "breaking into",
+       "at": 38,
+       "note": "to break into something is to force a way inside it, so one piece splits another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "houses",
+       "at": 52,
+       "gives": "VILLAS",
+       "note": "villas are detached or holiday houses"
+      },
+      {
+       "words": "in",
+       "at": 35
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ruthless burglars feel no guilt about their crimes.",
+     "walkthrough": "The burglary runs on smoothly from the scoundrels, but it is only the building instructions.",
+     "definitionFit": "They are wicked people, the ones who feel no remorse in a story."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "houses"
+    }
    }
   },
   {
@@ -209,7 +629,30 @@
     "text": "Charges for plants",
     "enumeration": "6"
    },
-   "solution": "RUSHES"
+   "solution": "RUSHES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Charges",
+      "at": 0,
+      "meaning": "runs headlong at something"
+     },
+     {
+      "text": "plants",
+      "at": 12,
+      "meaning": "tall waterside growths used for weaving baskets and seats"
+     }
+    ],
+    "explanation": {
+     "surface": "A garden centre bills its customers for greenery.",
+     "walkthrough": "'Charges' suggests a price to pay; here it is a headlong run.",
+     "definitionFit": "One sense is dashing forward in attack, the other is marsh growths with hollow stems."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Charges"
+    }
+   }
   },
   {
    "number": 12,
@@ -223,7 +666,35 @@
     "text": "Put up with the closed shop",
     "enumeration": "8"
    },
-   "solution": "SHUTTERS"
+   "solution": "SHUTTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put up with the closed shop",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Put up with the closed shop",
+       "at": 0,
+       "note": "these are the panels fixed over a store's windows once business is over for the day"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Workers must tolerate a rule that only union members get jobs.",
+     "walkthrough": "A closed shop is a workplace open only to union members, and 'put up with' looks like 'tolerate'; take both literally, at closing time.",
+     "definitionFit": "They are the window covers fitted when a store stops trading for the day."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shop"
+    }
+   }
   },
   {
    "number": 12,
@@ -236,6 +707,48 @@
    "clue": {
     "text": "Simple type but he shows skill in across",
     "enumeration": "7"
+   },
+   "solution": "SPARTAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Simple type",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 31,
+       "note": "in puts one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "across",
+       "at": 34,
+       "gives": "SPAN",
+       "note": "to span a river is to go across it"
+      },
+      {
+       "words": "skill",
+       "at": 25,
+       "gives": "ART",
+       "note": "art is skill, as in the art of conversation"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man who seems a bit dim turns out to be good at solving half the crossword.",
+     "walkthrough": "'Across' suggests the crossword's own entries, but here it only describes reaching from side to side.",
+     "definitionFit": "The people of this Greek city were known for frugal, austere living."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "across"
+    }
    }
   },
   {
@@ -249,6 +762,40 @@
    "clue": {
     "text": "A short spell of physical jerks is appropriate",
     "enumeration": "3"
+   },
+   "solution": "APT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "appropriate",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "short spell of physical jerks",
+       "at": 2,
+       "gives": "PT",
+       "note": "physical jerks is a British phrase for exercises, and PT is the short way to spell physical training"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A quick burst of exercise is just what is needed.",
+     "walkthrough": "'Short spell' looks like a brief time; it can be taken as an abbreviated spelling. 'Physical jerks' is old British slang for exercises.",
+     "definitionFit": "Both describe something suitable, as in a fitting remark."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "spell"
+    }
    }
   },
   {
@@ -263,7 +810,35 @@
     "text": "Makes work play perhaps",
     "enumeration": "6"
    },
-   "solution": "ADAPTS"
+   "solution": "ADAPTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Makes work play perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Makes work play perhaps",
+       "at": 0,
+       "note": "a work can be a novel, and someone may rewrite it for the stage"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody manages to turn toil into fun.",
+     "walkthrough": "'Work' and 'play' look like opposites; here the work is a book and the play is for the theatre.",
+     "definitionFit": "A writer who turns a novel into a stage drama does this to it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "work"
+    }
+   }
   },
   {
    "number": 15,
@@ -277,7 +852,30 @@
     "text": "Reserved for the cast",
     "enumeration": "3"
    },
-   "solution": "SHY"
+   "solution": "SHY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reserved",
+      "at": 0,
+      "meaning": "quiet and slow to mix with other people"
+     },
+     {
+      "text": "the cast",
+      "at": 13,
+      "meaning": "a throw, as at the coconut stall of a British fair"
+     }
+    ],
+    "explanation": {
+     "surface": "Certain seats are being kept for the actors.",
+     "walkthrough": "'The cast' suggests actors; it is a throw, as in the coconut stall at a British fair, where balls are flung at coconuts.",
+     "definitionFit": "One sense is timid with other people, the other is a throw."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cast"
+    }
+   }
   },
   {
    "number": 16,
@@ -290,6 +888,34 @@
    "clue": {
     "text": "Service information",
     "enumeration": "3"
+   },
+   "solution": "GEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Service information",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Service information",
+       "at": 0,
+       "note": "the Service is the armed forces, whose slang has a short word for the facts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A notice tells travellers about the trains.",
+     "walkthrough": "'Service' suggests trains or repairs; it is the armed forces, since the word began as British military slang.",
+     "definitionFit": "This is British forces' slang for the facts about something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Service"
+    }
    }
   },
   {
@@ -304,7 +930,55 @@
     "text": "Perhaps he's right to gamble and drink",
     "enumeration": "7"
    },
-   "solution": "SHERBET"
+   "solution": "SHERBET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drink",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Perhaps",
+         "at": 0,
+         "note": "perhaps says things could be otherwise, so the letters may stand in another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "he's",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "right",
+       "at": 13,
+       "gives": "R"
+      },
+      {
+       "words": "gamble",
+       "at": 22,
+       "gives": "BET",
+       "note": "to bet is to gamble"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Maybe a man is justified in his two vices.",
+     "definitionFit": "It is a cooling fruit-based refreshment of the Middle East, and a fizzy powder in Britain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 18,
@@ -324,7 +998,31 @@
      }
     ]
    },
-   "solution": "TAKEOVER"
+   "solution": "TAKEOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Assume the captaincy",
+      "at": 0,
+      "meaning": "gain command from whoever was in charge before"
+     },
+     {
+      "text": "do some bowling",
+      "at": 25,
+      "meaning": "in cricket, deliver a set of six balls"
+     }
+    ],
+    "explanation": {
+     "surface": "A cricketer is put in charge of the team and has a turn with the ball.",
+     "walkthrough": "In cricket one bowler delivers six balls in a row before another has a turn; the second half uses the name of that set.",
+     "definitionFit": "One sense is gaining command from another; the other is delivering a cricketer's six balls."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Assume"
+    }
+   }
   },
   {
    "number": 19,
@@ -337,6 +1035,38 @@
    "clue": {
     "text": "Attacked as the ship left port",
     "enumeration": "8"
+   },
+   "solution": "ASSAILED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Attacked",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "as",
+       "at": 9
+      },
+      {
+       "words": "the ship left port",
+       "at": 12,
+       "gives": "SAILED",
+       "note": "a ship that has sailed has set out from harbour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vessel came under fire while it was putting out to sea.",
+     "definitionFit": "Both mean set upon violently, whether with blows or with words."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "port"
+    }
    }
   },
   {
@@ -350,6 +1080,35 @@
    "clue": {
     "text": "A leading function",
     "enumeration": "8"
+   },
+   "solution": "GUIDANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A leading function",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A leading function",
+       "at": 0,
+       "note": "leading can be a verb: showing others the way is the job in question"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some event or duty is the most important of all.",
+     "walkthrough": "'Leading' looks like 'most important', and 'function' like a party or some mathematics; take it as the job of showing the way.",
+     "definitionFit": "Showing people the way, or directing them, is what a leader does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "leading"
+    }
    }
   },
   {
@@ -364,7 +1123,42 @@
     "text": "It may be recommended as a sun resort",
     "enumeration": "6"
    },
-   "solution": "NASSAU"
+   "solution": "NASSAU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It may be recommended as a sun resort",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "resort",
+       "at": 31,
+       "note": "read as re-sort, it tells you to sort the letters again"
+      }
+     ],
+     "parts": [
+      {
+       "words": "as a sun",
+       "at": 22
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A travel agent suggests somewhere warm for a holiday.",
+     "walkthrough": "The whole clue describes the place, the capital of the Bahamas, while 'resort' is also read as 're-sort'.",
+     "definitionFit": "It is the capital of the Bahamas, a warm place popular with holidaymakers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "resort"
+    }
+   }
   },
   {
    "number": 22,
@@ -377,6 +1171,35 @@
    "clue": {
     "text": "Free of charge?",
     "enumeration": "6"
+   },
+   "solution": "ACQUIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Free of charge?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Free of charge?",
+       "at": 0,
+       "note": "free can be a verb, and a charge can be an accusation made in court"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is on offer for no money.",
+     "walkthrough": "The phrase normally means 'costing nothing'; here 'free' is a verb and the charge is a criminal one.",
+     "definitionFit": "A jury that finds someone not guilty releases that person from the accusation."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "charge"
+    }
    }
   },
   {
@@ -390,6 +1213,34 @@
    "clue": {
     "text": "Take a walk in the rose-garden",
     "enumeration": "6"
+   },
+   "solution": "RAMBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Take a walk in the rose-garden",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Take a walk in the rose-garden",
+       "at": 0,
+       "note": "the word for a country stroll is also what some climbing roses do as they spread"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is invited to stroll among the flower beds.",
+     "walkthrough": "The garden is there because one kind of climbing rose is named after this sort of wandering.",
+     "definitionFit": "It is a leisurely stroll, and also how some climbing roses spread."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rose-garden"
+    }
    }
   },
   {
@@ -403,6 +1254,39 @@
    "clue": {
     "text": "It may be rude to make a digression",
     "enumeration": "6"
+   },
+   "solution": "DETOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a digression",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "may be",
+       "at": 3,
+       "note": "may be suggests a possible alternative, so the letters could be arranged another way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rude to",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wandering off the subject could cause offence.",
+     "definitionFit": "It is a departure from the direct route, as a digression is from the subject."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rude"
+    }
    }
   },
   {
@@ -416,6 +1300,46 @@
    "clue": {
     "text": "Part of a wheel that projects about a centimetre",
     "enumeration": "3"
+   },
+   "solution": "CAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part of a wheel that projects",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 30,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "centimetre",
+       "at": 38,
+       "gives": "CM",
+       "note": "cm is the abbreviation for centimetre"
+      },
+      {
+       "words": "a",
+       "at": 36
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some piece of a wheel sticks out by a tiny distance.",
+     "walkthrough": "'About' looks like 'roughly', giving a measurement.",
+     "definitionFit": "It is the bulge on a rotating disc that pushes another part of a machine."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -429,6 +1353,45 @@
    "clue": {
     "text": "To be consistent he must be in the middle",
     "enumeration": "6"
+   },
+   "solution": "COHERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To be consistent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "must be in",
+       "at": 20,
+       "note": "being in something means having it on both sides"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the middle",
+       "at": 31,
+       "gives": "CORE",
+       "note": "a core is the middle of something, as in an apple"
+      },
+      {
+       "words": "he",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man who wants to be steady has to avoid extremes.",
+     "definitionFit": "An argument whose parts stick together logically does this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "middle"
+    }
    }
   },
   {
@@ -442,6 +1405,35 @@
    "clue": {
     "text": "Young female accompanist",
     "enumeration": "8"
+   },
+   "solution": "CHAPERON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Young female accompanist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Young female accompanist",
+       "at": 0,
+       "note": "the young female is the one being accompanied, by an older person who watches over her in public"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl plays the piano for a singer.",
+     "walkthrough": "'Accompanist' suggests a pianist, and a young one; here it is the older person who goes about with a young woman.",
+     "definitionFit": "This is an older person who went out with an unmarried girl to see that all was proper."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "accompanist"
+    }
    }
   },
   {
@@ -456,7 +1448,35 @@
     "text": "A trying delay",
     "enumeration": "6"
    },
-   "solution": "REMAND"
+   "solution": "REMAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A trying delay",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A trying delay",
+       "at": 0,
+       "note": "trying can refer to a court case, and this puts off the hearing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A long wait is testing someone's patience.",
+     "walkthrough": "'Trying' looks like 'annoying'; it belongs to the courtroom, where a case is tried.",
+     "definitionFit": "It is the sending of an accused person back to custody until the court hearing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "trying"
+    }
+   }
   },
   {
    "number": 28,
@@ -469,6 +1489,30 @@
    "clue": {
     "text": "Complete description of a mustang",
     "enumeration": "8"
+   },
+   "solution": "UNBROKEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Complete",
+      "at": 0,
+      "meaning": "whole, with nothing interrupted or damaged"
+     },
+     {
+      "text": "description of a mustang",
+      "at": 9,
+      "meaning": "a mustang is a wild horse of the American plains, not yet trained to carry a rider"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone gives a full account of a wild horse.",
+     "walkthrough": "'Complete' looks like an adjective for 'description'; cut the clue after it. To break a horse is to tame it for riding.",
+     "definitionFit": "One sense is whole or intact, the other is said of a horse never tamed for riding."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Complete"
+    }
    }
   },
   {
@@ -482,6 +1526,40 @@
    "clue": {
     "text": "It's evenly distributed as a name for either sex",
     "enumeration": "6"
+   },
+   "solution": "EVELYN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a name for either sex",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "distributed",
+       "at": 12,
+       "note": "things distributed are handed out to various places, so the letters are spread about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "evenly",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Boys and girls are equally likely to be called this.",
+     "walkthrough": "'Evenly' looks like part of the instruction, but it is the word to be rearranged.",
+     "definitionFit": "It is given to boys, as with the novelist Waugh, and to girls."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "evenly"
+    }
    }
   },
   {
@@ -495,6 +1573,45 @@
    "clue": {
     "text": "There is nothing amiss in such speculations",
     "enumeration": "8"
+   },
+   "solution": "THEORIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "speculations",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "amiss",
+       "at": 17,
+       "note": "amiss means wrong or out of order, so the letters need putting in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "There is",
+       "at": 0
+      },
+      {
+       "words": "nothing",
+       "at": 9,
+       "gives": "O",
+       "note": "O looks like a zero, so it stands for nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is no harm in guesses of this kind.",
+     "definitionFit": "They are ideas put forward to explain something but not yet proved."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nothing"
+    }
    }
   },
   {
@@ -508,6 +1625,31 @@
    "clue": {
     "text": "It gives you a walk-over in the game",
     "enumeration": "6"
+   },
+   "solution": "BRIDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It gives you a walk-over",
+      "at": 0,
+      "meaning": "it lets a person on foot get to the far side of a river or road"
+     },
+     {
+      "text": "the game",
+      "at": 28,
+      "meaning": "a card contest for two pairs of partners"
+     }
+    ],
+    "explanation": {
+     "surface": "Your opponents fail to turn up and you win the match without playing.",
+     "walkthrough": "A walk-over is an uncontested win; here it is literal, a way to walk over a river.",
+     "definitionFit": "One sense is a structure for crossing a river, the other is a card contest for four."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "walk-over"
+    }
    }
   }
  ]
