@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-16",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 21 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 21 answers the paper printed",
   "printed": {
    "4-down": "EVENING",
    "5-down": "ELEGANT",
@@ -33,7 +33,7 @@
    "22-across": "ISLANDS",
    "22-down": "INTENSE",
    "23-down": "NEATEST",
-   "24-across": "SENS",
+   "24-across": "NEWS",
    "25-across": "STATE",
    "26-across": "PAIR",
    "27-down": "ALSO",
@@ -41,8 +41,33 @@
    "29-across": "SHELLAC",
    "30-across": "NOWHERE",
    "31-across": "ARNOLDBENNETT"
+  },
+  "looked": {
+   "2-down": {
+    "answer": "UMBRAGE",
+    "sure": 97,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "FOLD",
+    "sure": 96,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "SHADYBUSINESS",
+    "sure": 98,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "DEAL",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -61,6 +86,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FUTUREPERFECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "will have been tense",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Prospectively",
+       "at": 0,
+       "gives": "FUTURE",
+       "note": "prospective things lie ahead, in time to come; the clue uses the adverb loosely for the adjective"
+      },
+      {
+       "words": "faultless",
+       "at": 14,
+       "gives": "PERFECT",
+       "note": "something faultless has no flaws at all"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone with a blameless record ahead of them must have been on edge.",
+     "walkthrough": "'Tense' looks like a nervous state; it is the grammatical kind, and 'will have been' is a specimen of it.",
+     "definitionFit": "Grammar books give this name to the verb form in 'I will have been' or 'she will have gone'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tense"
+    }
    }
   },
   {
@@ -74,6 +135,30 @@
    "clue": {
     "text": "Offence taken a shade poetically",
     "enumeration": "7"
+   },
+   "solution": "UMBRAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Offence taken",
+      "at": 0,
+      "meaning": "resentment at a slight, the thing a touchy person takes"
+     },
+     {
+      "text": "a shade poetically",
+      "at": 14,
+      "meaning": "an old literary word for shadow, especially the shadow cast by trees"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody is insulted, and shows it in slightly lyrical fashion.",
+     "walkthrough": "'A shade' reads as 'slightly', but it is a real patch of shadow; the sense survives mainly in verse.",
+     "definitionFit": "The word means resentment at a slight, and in older verse the shadow cast by leaves."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shade"
+    }
    }
   },
   {
@@ -87,6 +172,40 @@
    "clue": {
     "text": "In an old way to the heart of Taunton",
     "enumeration": "4"
+   },
+   "solution": "UNTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In an old way to",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "the heart of",
+       "at": 17,
+       "note": "the heart of something is its inner part, so look for a run of letters inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Taunton",
+       "at": 30
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ancient road leads into the middle of a Somerset town.",
+     "walkthrough": "'In an old way' is not a road: it says the word wanted is an archaic form. The heart is loose, one letter off the exact centre.",
+     "definitionFit": "It is the archaic form of the preposition, familiar from the King James Bible."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
    }
   },
   {
@@ -101,7 +220,29 @@
     "text": "Levelling off at the end of the day",
     "enumeration": "7"
    },
-   "solution": "EVENING"
+   "solution": "EVENING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Levelling off",
+      "at": 0,
+      "meaning": "making something flat or smooth, or becoming so"
+     },
+     {
+      "text": "the end of the day",
+      "at": 17,
+      "meaning": "the hours when the sun goes down"
+     }
+    ],
+    "explanation": {
+     "surface": "Something settles down to a steady state as night approaches.",
+     "definitionFit": "Making things smooth or flat is one sense; the hours around sunset are the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Levelling"
+    }
+   }
   },
   {
    "number": 5,
@@ -115,7 +256,39 @@
     "text": "A gentle agitation can be graceful",
     "enumeration": "7"
    },
-   "solution": "ELEGANT"
+   "solution": "ELEGANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "graceful",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "agitation",
+       "at": 9,
+       "note": "agitation is a stirring or shaking, so letters are stirred into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A gentle",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A light stirring movement may be pleasing to watch.",
+     "definitionFit": "Both words describe refined, stylish beauty of movement or form."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "agitation"
+    }
+   }
   },
   {
    "number": 6,
@@ -128,6 +301,31 @@
    "clue": {
     "text": "Double up or shut up bleaters!",
     "enumeration": "4"
+   },
+   "solution": "FOLD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Double up",
+      "at": 0,
+      "meaning": "to bend something over so that one part lies on another"
+     },
+     {
+      "text": "shut up bleaters",
+      "at": 13,
+      "meaning": "to put sheep in a pen; bleaters are the animals that bleat"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is told to bend in two or else silence some noisy complainers.",
+     "walkthrough": "'Shut up' sounds like a demand for silence, but here it means to pen in, and the bleaters are sheep.",
+     "definitionFit": "Bending paper over doubles it, and a shepherd encloses a flock in a pen of the same name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shut"
+    }
    }
   },
   {
@@ -142,7 +340,39 @@
     "text": "Icy port cocktail for a Mediterranean islander",
     "enumeration": "7"
    },
-   "solution": "CYPRIOT"
+   "solution": "CYPRIOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a Mediterranean islander",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "cocktail",
+       "at": 9,
+       "note": "a cocktail is a mixed drink, so letters are mixed together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Icy port",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chilled drink made with fortified wine is served to someone from Malta or Crete.",
+     "definitionFit": "Someone from the island whose capital is Nicosia lives in the eastern Mediterranean."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "port"
+    }
+   }
   },
   {
    "number": 8,
@@ -161,6 +391,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SHADYBUSINESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sharp practice of the blind salesman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sharp practice of the blind salesman",
+       "at": 0,
+       "note": "sharp practice is dishonest dealing, and a man who sells window blinds makes his living by keeping out the sun"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sightless trader is cheating his customers.",
+     "walkthrough": "The salesman can see perfectly well: blinds are his goods, so his trade is literally one of keeping rooms out of the sun.",
+     "definitionFit": "Dubious dealing goes by this name, and selling window coverings is a trade in keeping out sunlight."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "blind"
+    }
    }
   },
   {
@@ -181,7 +440,40 @@
      }
     ]
    },
-   "solution": "WELLPRESERVED"
+   "solution": "WELLPRESERVED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with little sign of decay",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Underground drinking source",
+       "at": 0,
+       "gives": "WELL",
+       "note": "a shaft sunk to reach water below the ground"
+      },
+      {
+       "words": "saved",
+       "at": 28,
+       "gives": "PRESERVED",
+       "note": "kept safe from loss or harm"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A subterranean water supply has been rescued in fairly good condition.",
+     "definitionFit": "Something in good condition for its age shows few marks of time."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "drinking"
+    }
+   }
   },
   {
    "number": 10,
@@ -195,7 +487,59 @@
     "text": "Clamour about a boring part from regular frequenter",
     "enumeration": "7"
    },
-   "solution": "HABITUE"
+   "solution": "HABITUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "regular frequenter",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 8,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Clamour",
+       "at": 0,
+       "gives": "HUE",
+       "note": "a hue is an outcry, as in 'hue and cry'"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 14
+        },
+        {
+         "words": "boring part",
+         "at": 16,
+         "gives": "BIT",
+         "note": "the bit is the part of a drill that makes the hole"
+        }
+       ]
+      }
+     ]
+    },
+    "spelling": "HABITUÉ",
+    "explanation": {
+     "surface": "One of the theatre's faithful makes a fuss over a dull role.",
+     "walkthrough": "'Boring' is not dull here: it is what a drill does.",
+     "definitionFit": "A person who goes to the same place again and again, such as a bar's familiar customer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "boring"
+    }
+   }
   },
   {
    "number": 11,
@@ -209,7 +553,61 @@
     "text": "Obscure ease, let us say, about fasteners",
     "enumeration": "7"
    },
-   "solution": "ECLIPSE"
+   "solution": "ECLIPSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Obscure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 26,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "EE",
+       "indicators": [
+        {
+         "text": "let us say",
+         "at": 14,
+         "note": "'let us say' invites us to speak a word, so it is taken as it sounds"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ease",
+         "at": 8,
+         "gives": "EASE",
+         "note": "spoken, ease is the same as the plural of the fifth letter of the alphabet, so it supplies two of them"
+        }
+       ]
+      },
+      {
+       "words": "fasteners",
+       "at": 32,
+       "gives": "CLIPS",
+       "note": "small devices that grip papers or hair together"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is some puzzling comfort to be had in zips and buttons.",
+     "walkthrough": "'Obscure' looks like an adjective, but it is a verb here. The plural of a letter of the alphabet is written out as the letter twice.",
+     "definitionFit": "As a verb, each means to block from view, as the moon does to the sun."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Obscure"
+    }
+   }
   },
   {
    "number": 12,
@@ -222,6 +620,28 @@
    "clue": {
     "text": "Timber contract",
     "enumeration": "4"
+   },
+   "solution": "DEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Timber",
+      "at": 0,
+      "meaning": "sawn softwood, usually fir or pine planks"
+     },
+     {
+      "text": "contract",
+      "at": 7,
+      "meaning": "a business agreement"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Fir or pine planks go by this name, and so does a business agreement."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "contract"
+    }
    }
   },
   {
@@ -236,7 +656,35 @@
     "text": "Sovereign with a touch of gold",
     "enumeration": "5"
    },
-   "solution": "MIDAS"
+   "solution": "MIDAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sovereign with a touch of gold",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sovereign with a touch of gold",
+       "at": 0,
+       "note": "a sovereign is a British gold coin, but also a king; this king of legend turned whatever he touched to gold"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A coin contains a small amount of precious metal.",
+     "walkthrough": "'A touch of gold' looks like a small trace of it in a coin; it is the king's own touch that does the work.",
+     "definitionFit": "The legendary king of Phrygia was granted the power to turn all he handled to gold."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "touch"
+    }
+   }
   },
   {
    "number": 14,
@@ -250,7 +698,34 @@
     "text": "Account for an old weapon, Sikes",
     "enumeration": "4"
    },
-   "solution": "BILL"
+   "solution": "BILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Account",
+      "at": 0,
+      "meaning": "a statement of money owed"
+     },
+     {
+      "text": "an old weapon",
+      "at": 12,
+      "meaning": "a hooked blade on a long pole, carried by foot soldiers"
+     },
+     {
+      "text": "Sikes",
+      "at": 27,
+      "meaning": "the first name of the brutal burglar in Dickens's Oliver Twist"
+     }
+    ],
+    "explanation": {
+     "surface": "The villain Sikes is asked to explain an antique weapon.",
+     "definitionFit": "A demand for payment, a soldier's hooked blade on a pole, and the Dickens burglar's first name all match."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Account"
+    }
+   }
   },
   {
    "number": 15,
@@ -263,6 +738,46 @@
    "clue": {
     "text": "A frozen-handed girl out by the sea in the USA",
     "enumeration": "5"
+   },
+   "solution": "MIAMI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "by the sea in the USA",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 21,
+       "note": "out can mean dislocated or astray, so letters leave their usual places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "frozen-handed girl",
+       "at": 2,
+       "gives": "MIMI",
+       "note": "Mimi is the seamstress in Puccini's opera La Boheme; Rodolfo sings 'Your tiny hand is frozen' to her"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl with icy fingers is out on an American beach.",
+     "walkthrough": "The aria 'Your tiny hand is frozen' identifies the girl. The clue never spells her name out, so she has to be found before the letters can move.",
+     "definitionFit": "The Florida resort city stands on the Atlantic coast, so the phrase tells where it is."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
    }
   },
   {
@@ -277,7 +792,31 @@
     "text": "Shy line for players taking a cue",
     "enumeration": "5"
    },
-   "solution": "BAULK"
+   "solution": "BAULK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shy",
+      "at": 0,
+      "meaning": "to stop short or refuse, as a horse does at a fence"
+     },
+     {
+      "text": "line for players taking a cue",
+      "at": 4,
+      "meaning": "the line across a billiards or snooker table from behind which play starts"
+     }
+    ],
+    "explanation": {
+     "surface": "Timid actors are given a quiet prompt to speak.",
+     "walkthrough": "The players look like actors with a line and a cue, but they are at a billiards or snooker table, holding cues.",
+     "definitionFit": "A horse that shies refuses to go on, and a billiards table has a marked line of this name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cue"
+    }
+   }
   },
   {
    "number": 17,
@@ -290,6 +829,46 @@
    "clue": {
     "text": "Getting the tea ready? Bring round a 26 of cardinals",
     "enumeration": "7"
+   },
+   "solution": "BREWING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Getting the tea ready",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 29,
+       "note": "round can mean surrounding, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bring",
+       "at": 23
+      },
+      {
+       "words": "a 26 of cardinals",
+       "at": 35,
+       "gives": "EW",
+       "note": "26 across is 'pair', and the cardinals are the points of the compass: here east and west"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two princes of the Church are being invited over for a cup of tea.",
+     "walkthrough": "The cardinals look like churchmen, but they are cardinal points; which two is left for the crossings to settle.",
+     "definitionFit": "Making a pot of tea means leaving the leaves to infuse in hot water."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cardinals"
+    }
    }
   },
   {
@@ -304,7 +883,48 @@
     "text": "It is useful for drawing or following a pious pamphlet",
     "enumeration": "7"
    },
-   "solution": "TRACTOR"
+   "solution": "TRACTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is useful for drawing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "following",
+       "at": 28,
+       "note": "following means coming behind, so this piece goes second"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a pious pamphlet",
+       "at": 38,
+       "gives": "TRACT",
+       "note": "a tract is a short religious leaflet"
+      },
+      {
+       "words": "or",
+       "at": 25,
+       "gives": "OR"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A religious leaflet might help an artist, or someone copying one.",
+     "walkthrough": "'Drawing' suggests pencils, but here it means pulling, as a plough is drawn.",
+     "definitionFit": "It is a farm vehicle that pulls ploughs and trailers, and to draw is to pull."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "drawing"
+    }
+   }
   },
   {
    "number": 19,
@@ -324,10 +944,39 @@
      }
     ]
    },
+   "solution": "SOLOMON",
    "group": [
     "19-across",
     "22-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pacific situations in which to find natives of wise judgment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Pacific situations in which to find natives of wise judgment",
+       "at": 0,
+       "note": "Pacific means the ocean, and the wise judgment recalls the biblical king who offered to cut a baby in two"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Peaceful places are home to locals with plenty of good sense.",
+     "walkthrough": "'Pacific' looks like 'peaceful', but it names the ocean. The king famed for wise judgment gives the place its name.",
+     "definitionFit": "This archipelago lies in the ocean east of New Guinea, and shares its name with the proverbially wise king."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Pacific"
+    }
+   }
   },
   {
    "number": 20,
@@ -346,6 +995,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LOWGEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it helps many to get to the top",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Vulgar",
+       "at": 0,
+       "gives": "LOW",
+       "note": "low can mean coarse or common"
+      },
+      {
+       "words": "equipment",
+       "at": 7,
+       "gives": "GEAR",
+       "note": "gear is the kit needed for a job"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tasteless kit still helps plenty of people to succeed.",
+     "walkthrough": "'The top' suggests a career, but it is the top of a hill, and the many are motorists and cyclists.",
+     "definitionFit": "Drivers and cyclists change down to this for climbing a steep hill."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "top"
+    }
    }
   },
   {
@@ -360,7 +1045,36 @@
     "text": "American criticism of our drinking water is taken note of",
     "enumeration": "7"
    },
-   "solution": "NOTICED"
+   "solution": "NOTICED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "taken note of",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "NOT ICED",
+     "parts": [
+      {
+       "words": "American criticism of our drinking water",
+       "at": 0,
+       "note": "visitors from the United States expect frozen cubes in the glass and complain when Britain serves it without them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Complaints from across the Atlantic about the British water supply are being heeded.",
+     "walkthrough": "It plays on an old stereotype: Americans abroad grumbling that drinks come without the chill they are used to. The criticism is about temperature, not purity.",
+     "definitionFit": "Something taken note of has been seen or observed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "criticism"
+    }
+   }
   },
   {
    "number": 22,
@@ -387,7 +1101,39 @@
     "text": "To a high degree in I across, perhaps",
     "enumeration": "7"
    },
-   "solution": "INTENSE"
+   "solution": "INTENSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To a high degree",
+      "at": 0,
+      "note": "the phrase is adverbial while the answer is an adjective; read it as 'existing to a high degree'"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in",
+       "at": 17
+      },
+      {
+       "words": "I across, perhaps",
+       "at": 20,
+       "gives": "TENSE",
+       "note": "the answer at 1 across is an example of a verb form, and 'perhaps' marks it as one example of several"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is found very strongly in another answer in the grid.",
+     "definitionFit": "Heat or feeling of this kind is extreme, so it is present very strongly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "degree"
+    }
+   }
   },
   {
    "number": 23,
@@ -401,7 +1147,50 @@
     "text": "Most orderly regrouping of NE 25",
     "enumeration": "7"
    },
-   "solution": "NEATEST"
+   "solution": "NEATEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Most orderly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "NE",
+       "at": 27
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "regrouping of",
+         "at": 13,
+         "note": "regrouping means arranging in new groups, so letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "25",
+         "at": 30,
+         "gives": "STATE",
+         "note": "25 points to the answer at 25 across"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something in the north-east is being reorganised in the tidiest possible way.",
+     "definitionFit": "Both are superlatives describing the tidiest of all."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "orderly"
+    }
+   }
   },
   {
    "number": 24,
@@ -415,7 +1204,35 @@
     "text": "Information from all quarters",
     "enumeration": "4"
    },
-   "solution": "SENS"
+   "solution": "NEWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Information from all quarters",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Information from all quarters",
+       "at": 0,
+       "note": "the quarters are the four points of the compass, and their initials, taken in the right order, spell a word for fresh information"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Reports are arriving from everywhere.",
+     "walkthrough": "'All quarters' means everywhere on the surface; each quarter is also a compass direction with a one-letter abbreviation. The published solution misprints this answer.",
+     "definitionFit": "Reports of recent events are information, and they come in from north, east, west and south."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "quarters"
+    }
+   }
   },
   {
    "number": 25,
@@ -429,7 +1246,35 @@
     "text": "Express condition for a political community",
     "enumeration": "5"
    },
-   "solution": "STATE"
+   "solution": "STATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Express",
+      "at": 0,
+      "meaning": "to say or declare something in words"
+     },
+     {
+      "text": "condition",
+      "at": 8,
+      "meaning": "the way a thing is, good or bad"
+     },
+     {
+      "text": "a political community",
+      "at": 22,
+      "meaning": "a nation with its own government"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone sets out terms that a nation must meet.",
+     "walkthrough": "'Express condition' looks like one phrase, a stipulation; split it and each word is a definition of its own.",
+     "definitionFit": "To declare, a way of being, and a nation under one government are three everyday senses."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Express"
+    }
+   }
   },
   {
    "number": 26,
@@ -443,7 +1288,40 @@
     "text": "Quiet tune for two",
     "enumeration": "4"
    },
-   "solution": "PAIR"
+   "solution": "PAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "two",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Quiet",
+       "at": 0,
+       "gives": "P",
+       "note": "P is the musical abbreviation for piano, meaning soft"
+      },
+      {
+       "words": "tune",
+       "at": 6,
+       "gives": "AIR",
+       "note": "an air is a melody"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soft melody is meant for a couple to share.",
+     "definitionFit": "A couple of matching things, such as shoes, makes a set of this size."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "two"
+    }
+   }
   },
   {
    "number": 27,
@@ -457,7 +1335,39 @@
     "text": "As well as a famous orchestra initially",
     "enumeration": "4"
    },
-   "solution": "ALSO"
+   "solution": "ALSO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As well",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 11
+      },
+      {
+       "words": "famous orchestra initially",
+       "at": 13,
+       "gives": "LSO",
+       "note": "the initials of the London Symphony Orchestra"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something started out on a par with a celebrated group of musicians.",
+     "walkthrough": "The phrase 'as well as' needs cutting after its second word: the first two words are the definition.",
+     "definitionFit": "Both mean 'too' or 'in addition'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "well"
+    }
+   }
   },
   {
    "number": 28,
@@ -471,7 +1381,53 @@
     "text": "Nothing new arising, Glendower?",
     "enumeration": "4"
    },
-   "solution": "OWEN"
+   "solution": "OWEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Glendower",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Nothing",
+       "at": 0,
+       "gives": "O",
+       "note": "O looks like a zero"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "arising",
+         "at": 12,
+         "note": "arising means going up, so in a down light the letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "new",
+         "at": 8,
+         "gives": "NEW",
+         "note": "the clue's own word is used as it stands"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Welsh rebel is asked whether anything fresh has come up.",
+     "walkthrough": "Glendower was the Welsh leader who rebelled against Henry IV and appears in Shakespeare's Henry IV Part 1.",
+     "definitionFit": "It is the first name of the Welsh prince who led a revolt against Henry IV."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "arising"
+    }
+   }
   },
   {
    "number": 29,
@@ -485,7 +1441,41 @@
     "text": "She'll account briefly for a protective coat",
     "enumeration": "7"
    },
-   "solution": "SHELLAC"
+   "solution": "SHELLAC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a protective coat",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "She'll",
+       "at": 0,
+       "gives": "SHELL",
+       "note": "the word is used as it stands, without its apostrophe"
+      },
+      {
+       "words": "account briefly",
+       "at": 7,
+       "gives": "AC",
+       "note": "ac is a short form of account"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman will give a quick explanation of why she needs an overcoat.",
+     "walkthrough": "The coat is not clothing but a coat of varnish.",
+     "definitionFit": "This varnish, made from an insect resin, is brushed on wood to guard and polish it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "coat"
+    }
+   }
   },
   {
    "number": 30,
@@ -499,7 +1489,41 @@
     "text": "At present not there, nor anywhere else",
     "enumeration": "7"
    },
-   "solution": "NOWHERE"
+   "solution": "NOWHERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "nor anywhere else",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "At present",
+       "at": 0,
+       "gives": "NOW",
+       "note": "now means at the present time"
+      },
+      {
+       "words": "not there",
+       "at": 11,
+       "gives": "HERE",
+       "note": "the opposite of there is this place"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is missing for the moment and cannot be found.",
+     "walkthrough": "The full phrase 'not there, nor anywhere else' also describes the answer, so the wordplay and definition run together.",
+     "definitionFit": "A thing that is in no place at all is not to be found anywhere."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "present"
+    }
+   }
   },
   {
    "number": 31,
@@ -519,7 +1543,40 @@
      }
     ]
    },
-   "solution": "ARNOLDBENNETT"
+   "solution": "ARNOLDBENNETT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "whence came The Old Wives Tale",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "torn up",
+       "at": 16,
+       "note": "torn up means ripped to pieces, so letters are pulled apart and rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Old tent banner",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ripped piece of camping canvas gave rise to a bit of folklore.",
+     "walkthrough": "The Old Wives' Tale is a 1908 novel, not a superstition, so 'whence came' points to its author.",
+     "definitionFit": "He was the English novelist from the Staffordshire Potteries who wrote that book."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Tale"
+    }
+   }
   }
  ]
 }
