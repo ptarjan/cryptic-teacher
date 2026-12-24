@@ -26,8 +26,73 @@
   "model": "opus",
   "date": "2026-12-24",
   "check": "28 entries, 48 crossings, 0 conflicts",
-  "officialKey": "never"
+  "officialKey": "never",
+  "looked": {
+   "1-down": {
+    "answer": "FATIGUES",
+    "sure": 96,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "RANK",
+    "sure": 85,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "APPRECIATE",
+    "sure": 99,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "BEATEN",
+    "sure": 96,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "NIPPED",
+    "sure": 85,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "NICK",
+    "sure": 97,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "DELIBERATE",
+    "sure": 99,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "FUMBLE",
+    "sure": 88,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "BLOODDONOR",
+    "sure": 99,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "ADVANCE",
+    "sure": 97,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "LABOURPOOL",
+    "sure": 93,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "MEEK",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -41,7 +106,31 @@
     "text": "Worn by soldiers for cleaning drains?",
     "enumeration": "8"
    },
-   "solution": "FATIGUES"
+   "solution": "FATIGUES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Worn by soldiers for cleaning",
+      "at": 0,
+      "meaning": "the clothes troops put on for menial chores such as scrubbing and sweeping"
+     },
+     {
+      "text": "drains",
+      "at": 30,
+      "meaning": "a verb here: tires out, saps the strength of"
+     }
+    ],
+    "explanation": {
+     "surface": "Soldiers are dressed for the filthy job of clearing out blocked drains.",
+     "walkthrough": "'Cleaning drains' reads as one unpleasant chore; split it, and 'drains' becomes a verb meaning tires out.",
+     "definitionFit": "Army work clothes go by this name, and the same word as a verb means wearies or exhausts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "drains"
+    }
+   }
   },
   {
    "number": 2,
@@ -55,7 +144,30 @@
     "text": "Utter a line",
     "enumeration": "4"
    },
-   "solution": "RANK"
+   "solution": "RANK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Utter",
+      "at": 0,
+      "meaning": "an adjective here: complete or downright, as in 'an utter outsider'"
+     },
+     {
+      "text": "a line",
+      "at": 6,
+      "meaning": "a row, as of soldiers or taxis"
+     }
+    ],
+    "explanation": {
+     "surface": "An actor is told to speak some words from the script.",
+     "walkthrough": "'Utter' looks like a verb of speaking, with 'line' as an actor's words; it is an adjective, and the line is a row.",
+     "definitionFit": "Both senses are everyday: downright, as in a complete outsider, and a row of soldiers or taxis."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Utter"
+    }
+   }
   },
   {
    "number": 3,
@@ -69,7 +181,59 @@
     "text": "Offer that is about right, although below par",
     "enumeration": "6"
    },
-   "solution": "BIRDIE"
+   "solution": "BIRDIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "below par",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 14,
+         "note": "about can mean surrounding, so one part goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Offer",
+         "at": 0,
+         "gives": "BID",
+         "note": "an offer at an auction is a bid"
+        },
+        {
+         "words": "right",
+         "at": 20,
+         "gives": "R"
+        }
+       ]
+      },
+      {
+       "words": "that is",
+       "at": 6,
+       "gives": "IE",
+       "note": "i.e. (Latin id est) means that is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone makes a bid that is fair enough, if a little disappointing.",
+     "walkthrough": "'Below par' sounds like poor quality, but in golf a score under par is a good one.",
+     "definitionFit": "In golf, it is a score of one stroke under the expected number for a hole."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "par"
+    }
+   }
   },
   {
    "number": 4,
@@ -83,7 +247,41 @@
     "text": "Urchin learning to beg",
     "enumeration": "7"
    },
-   "solution": "IMPLORE"
+   "solution": "IMPLORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "beg",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Urchin",
+       "at": 0,
+       "gives": "IMP",
+       "note": "an urchin is a mischievous child, an imp"
+      },
+      {
+       "words": "learning",
+       "at": 7,
+       "gives": "LORE",
+       "note": "lore is a body of traditional knowledge or learning"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A street child is being taught how to ask passers-by for money.",
+     "walkthrough": "'Learning' looks like what the urchin is doing, but it is a noun meaning knowledge.",
+     "definitionFit": "Both verbs mean to plead earnestly with someone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "learning"
+    }
+   }
   },
   {
    "number": 5,
@@ -97,7 +295,41 @@
     "text": "Girl restrained but persistent",
     "enumeration": "8"
    },
-   "solution": "UNABATED"
+   "solution": "UNABATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "persistent",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Girl",
+       "at": 0,
+       "gives": "UNA",
+       "note": "Una is a girl's name"
+      },
+      {
+       "words": "restrained",
+       "at": 5,
+       "gives": "BATED",
+       "note": "bated means held back, as in 'with bated breath'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman is held back, yet she refuses to give up.",
+     "walkthrough": "'Bated' survives today mostly in the phrase 'with bated breath'.",
+     "definitionFit": "Something that persists carries on with no loss of force, as a storm may."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "restrained"
+    }
+   }
   },
   {
    "number": 6,
@@ -111,7 +343,30 @@
     "text": "Be grateful for rise in value",
     "enumeration": "10"
    },
-   "solution": "APPRECIATE"
+   "solution": "APPRECIATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Be grateful for",
+      "at": 0,
+      "meaning": "to feel thankful for a kindness or favour"
+     },
+     {
+      "text": "rise in value",
+      "at": 16,
+      "meaning": "to become worth more, as a house or an investment may"
+     }
+    ],
+    "explanation": {
+     "surface": "An investor should give thanks that their holdings are worth more.",
+     "walkthrough": "'Rise' looks like a noun, the thing to be thankful for; cut the clue after 'for' and it is a verb.",
+     "definitionFit": "One verb covers both feeling thankful for a favour and, of an asset, becoming worth more."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rise"
+    }
+   }
   },
   {
    "number": 7,
@@ -125,7 +380,30 @@
     "text": "Having failed to win is punished",
     "enumeration": "6"
    },
-   "solution": "BEATEN"
+   "solution": "BEATEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Having failed to win",
+      "at": 0,
+      "meaning": "defeated in a game or contest"
+     },
+     {
+      "text": "punished",
+      "at": 24,
+      "meaning": "given a thrashing with a cane or strap"
+     }
+    ],
+    "explanation": {
+     "surface": "A loser is made to suffer for coming second.",
+     "walkthrough": "It reads as cause and effect, but each side of 'is' defines the same word.",
+     "definitionFit": "A side that lost has been defeated, and someone thrashed with a cane has been punished."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "punished"
+    }
+   }
   },
   {
    "number": 8,
@@ -139,7 +417,42 @@
     "text": "Anti-Mass movement?",
     "enumeration": "8"
    },
-   "solution": "SATANISM"
+   "solution": "SATANISM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Anti-Mass movement?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "movement",
+       "at": 10,
+       "note": "movement suggests things shifting about, so the letters change their places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Anti-Mass",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A campaign has been launched against crowds, or against weight.",
+     "walkthrough": "The capital M points to the Catholic Mass. The whole clue is the definition as well as the wordplay.",
+     "definitionFit": "Devil worship is a cult opposed to Christian services, and its black mass parodies the Church's."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "movement"
+    }
+   }
   },
   {
    "number": 9,
@@ -153,7 +466,30 @@
     "text": "Arrested, but made a nimble getaway",
     "enumeration": "6"
    },
-   "solution": "NIPPED"
+   "solution": "NIPPED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Arrested",
+      "at": 0,
+      "meaning": "stopped early in its growth, as when something is checked in the bud"
+     },
+     {
+      "text": "made a nimble getaway",
+      "at": 14,
+      "meaning": "went off quickly and lightly, as in slipping out to the shops"
+     }
+    ],
+    "explanation": {
+     "surface": "A suspect was caught by the police but slipped swiftly out of their hands.",
+     "walkthrough": "'Arrested' suggests the police, but it can mean checked or halted, as a plan is 'in the bud'.",
+     "definitionFit": "To stop something in the bud is to arrest it, and informally the verb also means to dash off."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Arrested"
+    }
+   }
   },
   {
    "number": 10,
@@ -167,7 +503,31 @@
     "text": "What thieves do in prison",
     "enumeration": "4"
    },
-   "solution": "NICK"
+   "solution": "NICK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What thieves do",
+      "at": 0,
+      "meaning": "to steal, in British slang"
+     },
+     {
+      "text": "prison",
+      "at": 19,
+      "meaning": "British slang for a jail or police station"
+     }
+    ],
+    "explanation": {
+     "surface": "One wonders how convicted robbers pass their time behind bars.",
+     "walkthrough": "Both senses are British slang, so the word gives the thieves' crime as well as where it lands them.",
+     "definitionFit": "In British slang it is a verb meaning steal and a noun meaning jail."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "in"
+    }
+   }
   },
   {
    "number": 11,
@@ -181,7 +541,30 @@
     "text": "Consider it's intentional",
     "enumeration": "10"
    },
-   "solution": "DELIBERATE"
+   "solution": "DELIBERATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Consider",
+      "at": 0,
+      "meaning": "to think something over carefully, as a jury does"
+     },
+     {
+      "text": "intentional",
+      "at": 14,
+      "meaning": "done on purpose"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is asked to believe that an act was no accident.",
+     "walkthrough": "The two senses are said differently: the verb ends like 'rate', the adjective like 'it'.",
+     "definitionFit": "As a verb it means to weigh matters up, as a jury does; as an adjective it means done on purpose."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Consider"
+    }
+   }
   },
   {
    "number": 12,
@@ -195,7 +578,35 @@
     "text": "Don't feel at all well",
     "enumeration": "6"
    },
-   "solution": "FUMBLE"
+   "solution": "FUMBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Don't feel at all well",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Don't feel at all well",
+       "at": 0,
+       "note": "feel is to be taken as using the hands, and well as skilfully, so this is about clumsy groping"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is ill and says so.",
+     "walkthrough": "'Well' suggests health, but it is an adverb here: to feel badly is to use the hands clumsily.",
+     "definitionFit": "To grope clumsily is to be bad at feeling with the hands."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "well"
+    }
+   }
   },
   {
    "number": 13,
@@ -215,7 +626,35 @@
      }
     ]
    },
-   "solution": "BLOODDONOR"
+   "solution": "BLOODDONOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He contributes to the liquid assets of a bank",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He contributes to the liquid assets of a bank",
+       "at": 0,
+       "note": "the assets are literally liquid, and the bank is a medical one that stores them for patients"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wealthy customer adds to the ready cash held by a financial institution.",
+     "walkthrough": "In finance, 'liquid assets' are cash or things quickly turned into it; this bank keeps a real liquid, for transfusions.",
+     "definitionFit": "Someone who gives a pint for transfusion adds to the stock held in a hospital's store."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "liquid"
+    }
+   }
   },
   {
    "number": 14,
@@ -229,7 +668,58 @@
     "text": "Newly arrived, it is put back inside and reserved",
     "enumeration": "8"
    },
-   "solution": "RETICENT"
+   "solution": "RETICENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "reserved",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 30,
+       "note": "inside says that one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Newly arrived",
+       "at": 0,
+       "gives": "RECENT",
+       "note": "something newly arrived is recent"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "put back",
+         "at": 21,
+         "note": "put back suggests being turned to face the other way, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it",
+         "at": 15
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A new delivery is returned to the shop and kept for a customer.",
+     "walkthrough": "'Reserved' looks like something set aside for a customer; here it describes a person's manner.",
+     "definitionFit": "A reserved person says little and is slow to reveal thoughts or feelings."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reserved"
+    }
+   }
   },
   {
    "number": 15,
@@ -243,7 +733,40 @@
     "text": "Loiters around Portuguese resort",
     "enumeration": "7"
    },
-   "solution": "ESTORIL"
+   "solution": "ESTORIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Portuguese resort",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 8,
+       "note": "around can mean in all directions, so the letters are scattered into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Loiters",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hangs about in a seaside town in Portugal.",
+     "walkthrough": "'Around' looks like a plain preposition telling us where the loitering happens.",
+     "definitionFit": "It is a seaside town on the coast near Lisbon, known for its casino."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "around"
+    }
+   }
   },
   {
    "number": 16,
@@ -257,7 +780,39 @@
     "text": "Sneak in late",
     "enumeration": "8"
    },
-   "solution": "INFORMER"
+   "solution": "INFORMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sneak",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in",
+       "at": 6
+      },
+      {
+       "words": "late",
+       "at": 9,
+       "gives": "FORMER",
+       "note": "late can mean former, as in 'the late government'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone creeps through the door well after the proper hour.",
+     "walkthrough": "'Sneak' looks like a verb of creeping, but it is a noun: British school slang for a pupil who tells tales.",
+     "definitionFit": "A sneak, in British school slang, is a telltale who reports others to authority."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sneak"
+    }
+   }
   },
   {
    "number": 17,
@@ -271,7 +826,30 @@
     "text": "Forward some money",
     "enumeration": "7"
    },
-   "solution": "ADVANCE"
+   "solution": "ADVANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Forward",
+      "at": 0,
+      "meaning": "to help onward or promote, as in furthering a cause"
+     },
+     {
+      "text": "some money",
+      "at": 8,
+      "meaning": "a sum paid before it is due, such as an author gets before a book is finished"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is asked to send on a bit of cash.",
+     "walkthrough": "The clue reads as one request to send cash; cut it after 'Forward' and each part defines the word.",
+     "definitionFit": "To further a cause is to forward it, and a payment made early, as to an author, is money."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Forward"
+    }
+   }
   },
   {
    "number": 18,
@@ -285,7 +863,48 @@
     "text": "Traffic force includes thousands",
     "enumeration": "8"
    },
-   "solution": "COMMERCE"
+   "solution": "COMMERCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Traffic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "includes",
+       "at": 14,
+       "note": "includes means has within it, so one part holds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "force",
+       "at": 8,
+       "gives": "COERCE",
+       "note": "a verb here: to force someone is to coerce them"
+      },
+      {
+       "words": "thousands",
+       "at": 23,
+       "gives": "MM",
+       "note": "M is the Roman numeral for a thousand, so two of them make thousands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The police division that deals with motorists has a huge number of officers.",
+     "walkthrough": "'Traffic force' suggests road police, but the traffic is in goods and 'force' is a verb.",
+     "definitionFit": "Traffic can mean trade, the buying and selling of goods."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Traffic"
+    }
+   }
   },
   {
    "number": 19,
@@ -299,7 +918,57 @@
     "text": "Where is this sold? Oh, in the local, perhaps",
     "enumeration": "7"
    },
-   "solution": "ALCOHOL"
+   "solution": "ALCOHOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where is this sold?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in the",
+       "at": 24,
+       "note": "in the signals that one part sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 38,
+         "note": "perhaps suggests other possibilities, so the letters may be arranged another way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "local",
+         "at": 31
+        }
+       ]
+      },
+      {
+       "words": "Oh",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stranger asks where to buy something and is directed to the nearby pub.",
+     "walkthrough": "'Local' is British for the neighbourhood pub, so the wordplay also answers the question that defines the word.",
+     "definitionFit": "'This' stands for the thing asked about: drink, which the pub named in the reply sells."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Oh"
+    }
+   }
   },
   {
    "number": 20,
@@ -313,7 +982,40 @@
     "text": "Fuel drip patched up, in vain",
     "enumeration": "8"
    },
-   "solution": "PRIDEFUL"
+   "solution": "PRIDEFUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "vain",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "patched up",
+       "at": 10,
+       "note": "patched up means mended by putting bits together, so the letters are pieced together afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fuel drip",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Attempts to mend a petrol leak have come to nothing.",
+     "walkthrough": "'In vain' reads as one phrase meaning without success; separate the two words, and 'vain' means conceited.",
+     "definitionFit": "A vain person is conceited, having too high an opinion of themselves."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "vain"
+    }
+   }
   },
   {
    "number": 21,
@@ -327,7 +1029,41 @@
     "text": "Argue about an issue",
     "enumeration": "6"
    },
-   "solution": "REASON"
+   "solution": "REASON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Argue",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "about",
+       "at": 6,
+       "gives": "RE",
+       "note": "re means about or concerning, as at the head of a business letter"
+      },
+      {
+       "words": "an issue",
+       "at": 12,
+       "gives": "ASON",
+       "note": "issue can mean offspring, so an issue may be a male child"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People debate some topic on which they disagree.",
+     "walkthrough": "'Issue' looks like a topic for debate, but it is the old legal word for children.",
+     "definitionFit": "To argue in the sense of setting out a logical case is to think step by step."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "issue"
+    }
+   }
   },
   {
    "number": 22,
@@ -341,7 +1077,40 @@
     "text": "My dear, it can be quite unpractical",
     "enumeration": "6"
    },
-   "solution": "DREAMY"
+   "solution": "DREAMY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "quite unpractical",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "it can be",
+       "at": 9,
+       "note": "it can be suggests that something may take another form, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "My dear",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gently warns a loved one that a plan will not work.",
+     "walkthrough": "'My dear' looks like a fond form of address, but only its letters matter.",
+     "definitionFit": "Someone given to fanciful thoughts, with their head in the clouds, is not a practical person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dear"
+    }
+   }
   },
   {
    "number": 22,
@@ -355,7 +1124,41 @@
     "text": "A number get away with swindle",
     "enumeration": "6"
    },
-   "solution": "DELUDE"
+   "solution": "DELUDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "swindle",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A number",
+       "at": 0,
+       "gives": "D",
+       "note": "D is the Roman numeral for 500"
+      },
+      {
+       "words": "get away",
+       "at": 9,
+       "gives": "ELUDE",
+       "note": "to elude is to get away from a pursuer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Several crooks commit fraud and are never caught.",
+     "walkthrough": "'Get away with' reads as one phrase about unpunished crooks; 'with' only joins the wordplay to the definition.",
+     "definitionFit": "To swindle someone is to trick or take them in by false claims."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "number"
+    }
+   }
   },
   {
    "number": 23,
@@ -375,7 +1178,35 @@
      }
     ]
    },
-   "solution": "LABOURPOOL"
+   "solution": "LABOURPOOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A working reserve",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A working reserve",
+       "at": 0,
+       "note": "the reserve is a stock of people available for jobs, so working refers to employment"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some spare equipment is still in good order.",
+     "walkthrough": "'Working' suggests something that functions, and 'reserve' a spare; here it is a supply of workers to call on.",
+     "definitionFit": "It is a body of available workers, held ready for employers to draw on."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "working"
+    }
+   }
   },
   {
    "number": 24,
@@ -389,7 +1220,35 @@
     "text": "Like those blessed with a worldly inheritance",
     "enumeration": "4"
    },
-   "solution": "MEEK"
+   "solution": "MEEK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like those blessed with a worldly inheritance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like those blessed with a worldly inheritance",
+       "at": 0,
+       "note": "a reference to the Beatitudes in Matthew's Gospel, where one group of the blessed will inherit the earth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some lucky heirs have come into a great deal of money.",
+     "walkthrough": "'Worldly inheritance' suggests a rich relative's will, but what is inherited is the world itself.",
+     "definitionFit": "In the Sermon on the Mount, the humble and gentle are called blessed because they shall inherit the earth."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "worldly"
+    }
+   }
   },
   {
    "number": 24,
@@ -403,7 +1262,46 @@
     "text": "A divided populace in biblical land",
     "enumeration": "4"
    },
-   "solution": "MOAB"
+   "solution": "MOAB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "biblical land",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "divided",
+       "at": 2,
+       "note": "divided means split apart, so one part is cut open by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "populace",
+       "at": 10,
+       "gives": "MOB",
+       "note": "the populace is the common people, or the mob"
+      },
+      {
+       "words": "A",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The people of an ancient country are split into factions.",
+     "walkthrough": "'A divided populace' reads as a split people, but it is the 'A' that does the dividing.",
+     "definitionFit": "It was an ancient kingdom east of the Dead Sea, and Ruth's homeland in the Old Testament."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "A"
+    }
+   }
   },
   {
    "number": 25,
@@ -417,7 +1315,51 @@
     "text": "Beast retiring with a broken toe",
     "enumeration": "6"
    },
-   "solution": "COYOTE"
+   "solution": "COYOTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beast",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "retiring",
+       "at": 6,
+       "gives": "COY",
+       "note": "retiring can mean shy, or coy"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "a broken",
+         "at": 20,
+         "note": "broken means no longer in its proper order, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "toe",
+         "at": 29
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An injured animal limps away to rest.",
+     "walkthrough": "'Retiring' suggests withdrawing, but it describes a shy manner.",
+     "definitionFit": "It is a kind of beast: a wild dog of North America, also called the prairie wolf."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "retiring"
+    }
+   }
   },
   {
    "number": 26,
@@ -431,7 +1373,47 @@
     "text": "I leave the law to the big guns",
     "enumeration": "8"
    },
-   "solution": "ORDNANCE"
+   "solution": "ORDNANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the big guns",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "leave",
+       "at": 2,
+       "note": "leave means go away, so something departs from a longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the law",
+       "at": 8,
+       "gives": "ORDINANCE",
+       "note": "an ordinance is a law or decree, often a local one"
+      },
+      {
+       "words": "I",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hands a legal matter over to more powerful people.",
+     "walkthrough": "'The big guns' suggests important people, but these are real weapons.",
+     "definitionFit": "It is the military term for artillery, the heavy cannon of an army."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "guns"
+    }
+   }
   }
  ]
 }
