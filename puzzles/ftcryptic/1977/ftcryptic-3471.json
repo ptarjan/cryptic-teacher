@@ -15,8 +15,56 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 62 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "STRICTURE",
+    "sure": 96,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "CONTRACTOR",
+    "sure": 95,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "ENGROSS",
+    "sure": 96,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "DECORATION",
+    "sure": 97,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "BLUEBOTTLE",
+    "sure": 98,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "SOLVENT",
+    "sure": 97,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "TOOLING",
+    "sure": 95,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "TENOR",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +77,30 @@
    "clue": {
     "text": "Medically speaking a reduction in criticism",
     "enumeration": "9"
+   },
+   "solution": "STRICTURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Medically speaking a reduction",
+      "at": 0,
+      "meaning": "in medicine, the abnormal narrowing of a passage in the body"
+     },
+     {
+      "text": "criticism",
+      "at": 34,
+      "meaning": "a severe adverse remark"
+     }
+    ],
+    "explanation": {
+     "surface": "A doctor reports that people are being less harsh than before.",
+     "walkthrough": "'Reduction in criticism' looks like one phrase; the clue splits at 'in', and the reduction is in the width of a duct or tube in the body.",
+     "definitionFit": "Doctors use the word for a narrowed passage; elsewhere it is a stern remark of censure."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reduction"
+    }
    }
   },
   {
@@ -42,6 +114,48 @@
    "clue": {
     "text": "Lay out odds before the finish",
     "enumeration": "5"
+   },
+   "solution": "SPEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lay out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 13,
+       "note": "before means one piece stands ahead of the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "odds",
+       "at": 8,
+       "gives": "SP",
+       "note": "SP is the starting price, the final odds on a horse when a race begins"
+      },
+      {
+       "words": "the finish",
+       "at": 20,
+       "gives": "END",
+       "note": "the finish of something is its end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bookmaker displays the prices while the race is still being run.",
+     "walkthrough": "'Lay' and 'odds' suggest the betting ring, where to lay odds is to offer a bet; here 'lay out' concerns money leaving your pocket.",
+     "definitionFit": "To lay out money is to pay it, as in having an outlay."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Lay"
+    }
    }
   },
   {
@@ -55,6 +169,61 @@
    "clue": {
     "text": "Cover up untidy bale but it may be retracted",
     "enumeration": "9"
+   },
+   "solution": "REVOCABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it may be retracted",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 6,
+         "note": "up in a down clue means running from bottom to top, so the letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Cover",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "untidy",
+         "at": 9,
+         "note": "untidy means in disorder, so the letters need rearranging"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bale",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to hide a messy bundle, though the covering can be pulled back.",
+     "walkthrough": "'Cover up' reads as one phrase, but the two words do separate jobs.",
+     "definitionFit": "A promise, licence or decision that can be withdrawn or cancelled may be retracted."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -68,6 +237,31 @@
    "clue": {
     "text": "Supplier who may get less",
     "enumeration": "10"
+   },
+   "solution": "CONTRACTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Supplier",
+      "at": 0,
+      "meaning": "a firm that agrees to provide goods or labour"
+     },
+     {
+      "text": "who may get less",
+      "at": 9,
+      "meaning": "someone or something able to shrink"
+     }
+    ],
+    "explanation": {
+     "surface": "A tradesman might be paid a smaller sum than hoped.",
+     "walkthrough": "'Get less' seems to be about money received; it means grow smaller, from the verb with its stress on the second syllable.",
+     "definitionFit": "A firm hired to provide goods or labour is one, and so is anything that shrinks."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "get"
+    }
    }
   },
   {
@@ -81,6 +275,52 @@
    "clue": {
     "text": "Not taken in but making half of us tidy up",
     "enumeration": "7"
+   },
+   "solution": "UNEATEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not taken in",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "half of",
+         "at": 24,
+         "note": "half of asks for only one of two equal parts of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "us",
+         "at": 32
+        }
+       ]
+      },
+      {
+       "words": "tidy up",
+       "at": 35,
+       "gives": "NEATEN",
+       "note": "to neaten is to make something tidy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One of a couple was never fooled, but it made the other clean the house.",
+     "walkthrough": "'Taken in' suggests being deceived; here it means swallowed.",
+     "definitionFit": "Food left on the plate has not been taken in by anyone's mouth."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "taken"
+    }
    }
   },
   {
@@ -94,6 +334,30 @@
    "clue": {
     "text": "Copy to monopolise",
     "enumeration": "7"
+   },
+   "solution": "ENGROSS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Copy",
+      "at": 0,
+      "meaning": "in legal use, to write out a document in large, clear, formal handwriting"
+     },
+     {
+      "text": "to monopolise",
+      "at": 5,
+      "meaning": "to take the whole of something, such as a market or a person's attention"
+     }
+    ],
+    "explanation": {
+     "surface": "A firm imitates its rivals in order to control the whole market.",
+     "walkthrough": "The first sense is a legal one: clerks wrote out the final version of a deed in a large formal hand.",
+     "definitionFit": "Clerks do this in writing out a deed formally; a trader does it by buying up all the stock."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Copy"
+    }
    }
   },
   {
@@ -107,6 +371,40 @@
    "clue": {
     "text": "Cover G.B.S. left",
     "enumeration": "5"
+   },
+   "solution": "SHAWL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cover",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "G.B.S.",
+       "at": 6,
+       "gives": "SHAW",
+       "note": "these are the initials of George Bernard Shaw, the Irish playwright"
+      },
+      {
+       "words": "left",
+       "at": 13,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked to take over now that the playwright has gone.",
+     "walkthrough": "'Cover' reads as a verb, standing in for someone; here it is a thing worn.",
+     "definitionFit": "It is a piece of fabric worn over the shoulders or head."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cover"
+    }
    }
   },
   {
@@ -120,6 +418,42 @@
    "clue": {
     "text": "Vessels brought up for food",
     "enumeration": "4"
+   },
+   "solution": "SNAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "food",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "brought up",
+       "at": 8,
+       "note": "brought up means raised, so in a down clue the letters are read from the bottom"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Vessels",
+       "at": 0,
+       "gives": "PANS",
+       "note": "pans are cooking vessels"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ships are hauled ashore to take on supplies.",
+     "walkthrough": "The definition is a British dialect word for a packed lunch or light meal, especially one taken to work by miners.",
+     "definitionFit": "It is a northern English word for a packed meal, the sort a miner carried to work."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Vessels"
+    }
    }
   },
   {
@@ -133,6 +467,51 @@
    "clue": {
     "text": "A cruise coming up under another name",
     "enumeration": "5"
+   },
+   "solution": "ALIAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "under another name",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "coming up",
+         "at": 9,
+         "note": "coming up means rising, so in a down clue the letters are read from the bottom"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cruise",
+         "at": 2,
+         "gives": "SAIL",
+         "note": "a sail is a trip by boat"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sea holiday is about to be sold again with a fresh title.",
+     "walkthrough": "'Coming up' reads as 'happening soon', but in a down clue it describes direction.",
+     "definitionFit": "The word is used between a person's real and assumed names, meaning otherwise known as."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "coming"
+    }
    }
   },
   {
@@ -146,6 +525,40 @@
    "clue": {
     "text": "Oral might need changing for an exponent",
     "enumeration": "9"
+   },
+   "solution": "LOGARITHM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an exponent",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "need changing",
+       "at": 11,
+       "note": "need changing says the letters cannot stay as they are and must be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Oral might",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A spoken test may have to be altered to suit a leading performer.",
+     "walkthrough": "'Exponent' suggests a person who champions or practises something, but this one is mathematical: a power.",
+     "definitionFit": "In mathematics, it is the power to which a base is raised to give a number."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "exponent"
+    }
    }
   },
   {
@@ -159,6 +572,43 @@
    "clue": {
     "text": "Mischievous characteristic of genteel vandal",
     "enumeration": "5"
+   },
+   "solution": "ELVAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mischievous",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "characteristic of",
+       "at": 12,
+       "note": "characteristic of says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "genteel vandal",
+       "at": 30,
+       "gives": "ELVAN",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A well-mannered hooligan has one naughty trait.",
+     "walkthrough": "This is a rare adjective, a variant of the more familiar 'elfin' and 'elven'.",
+     "definitionFit": "Like an elf, a sprite known in folklore for playing tricks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "characteristic"
+    }
    }
   },
   {
@@ -172,6 +622,40 @@
    "clue": {
     "text": "Chasing with English and talking madly",
     "enumeration": "9"
+   },
+   "solution": "ENGRAVING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chasing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "English",
+       "at": 13,
+       "gives": "ENG"
+      },
+      {
+       "words": "talking madly",
+       "at": 25,
+       "gives": "RAVING",
+       "note": "raving is speaking wildly or deliriously"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone runs after others, babbling wildly in English.",
+     "walkthrough": "'Chasing' suggests pursuit, but in metalwork to chase is to decorate a surface with cut or hammered patterns.",
+     "definitionFit": "Both name the craft of decorating metal by working a pattern into its surface."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Chasing"
+    }
    }
   },
   {
@@ -185,6 +669,31 @@
    "clue": {
     "text": "Award for painter's work",
     "enumeration": "10"
+   },
+   "solution": "DECORATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Award",
+      "at": 0,
+      "meaning": "a medal or similar honour given to someone"
+     },
+     {
+      "text": "painter's work",
+      "at": 10,
+      "meaning": "what a tradesman does to the walls and woodwork of a house"
+     }
+    ],
+    "explanation": {
+     "surface": "An artist wins a prize for a picture.",
+     "walkthrough": "The painter seems to be an artist, but this one brings a roller and does up the living room.",
+     "definitionFit": "A medal pinned on the chest is one; so is a house painter's job of doing up rooms."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "painter's"
+    }
    }
   },
   {
@@ -198,6 +707,41 @@
    "clue": {
     "text": "Employer making you and me hesitate",
     "enumeration": "4"
+   },
+   "solution": "USER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Employer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "you and me",
+       "at": 16,
+       "gives": "US",
+       "note": "you and me together are us"
+      },
+      {
+       "words": "hesitate",
+       "at": 27,
+       "gives": "ER",
+       "note": "to er is to pause with a sound of uncertainty while speaking"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boss causes the pair of us to dither.",
+     "walkthrough": "'Employer' suggests a boss, but to employ a thing is simply to put it to work, as with a tool.",
+     "definitionFit": "To employ something is to make use of it, so this is whoever does so."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Employer"
+    }
    }
   },
   {
@@ -211,6 +755,35 @@
    "clue": {
     "text": "Flying policeman?",
     "enumeration": "10"
+   },
+   "solution": "BLUEBOTTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flying policeman?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Flying policeman?",
+       "at": 0,
+       "note": "a slang name for a British police officer is also the name of a buzzing insect"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A police officer is travelling by air.",
+     "walkthrough": "The flight is an insect's. Shakespeare already used the word as an insult for an officer in a blue uniform.",
+     "definitionFit": "It is a large buzzing fly, and also old British slang for a police officer."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Flying"
+    }
    }
   },
   {
@@ -224,6 +797,59 @@
    "clue": {
     "text": "Unusual iron club left out in river",
     "enumeration": "7"
+   },
+   "solution": "RUBICON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "river",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Unusual",
+       "at": 0,
+       "note": "unusual means out of the ordinary, so the letters are not in their normal arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "iron",
+       "at": 8
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 23,
+         "note": "out tells you that something is absent, so it is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "club",
+         "at": 13
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has abandoned an odd golf club in a stream.",
+     "walkthrough": "'Left out' reads as one phrase, but the two words do separate jobs. This is the Italian stream Julius Caesar crossed in 49 BC, starting a civil war.",
+     "definitionFit": "It is the small stream in northern Italy that Caesar famously crossed with his army."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
    }
   },
   {
@@ -237,6 +863,69 @@
    "clue": {
     "text": "It may be a starter or chaser mixed before start of evening",
     "enumeration": "9"
+   },
+   "solution": "RACEHORSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It may be a starter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 36,
+       "note": "before means one piece stands ahead of the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mixed",
+         "at": 30,
+         "note": "mixed means stirred together, so the letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "or chaser",
+         "at": 20
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "start of",
+         "at": 43,
+         "note": "start of asks for the opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "evening",
+         "at": 52
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Drinks of one kind or another are prepared ahead of a night out.",
+     "walkthrough": "'Starter' and 'chaser' suggest food and drink. In racing, the starters are the runners that come under orders, and a chaser jumps fences.",
+     "definitionFit": "Any animal that lines up at the beginning of the Derby is a starter."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "starter"
+    }
    }
   },
   {
@@ -250,6 +939,31 @@
    "clue": {
     "text": "Having funds which are liquid",
     "enumeration": "7"
+   },
+   "solution": "SOLVENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Having funds",
+      "at": 0,
+      "meaning": "able to pay all one's debts"
+     },
+     {
+      "text": "which are liquid",
+      "at": 13,
+      "meaning": "describing fluids that dissolve other substances, such as turpentine"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone has money that can be got at quickly.",
+     "walkthrough": "'Liquid' looks like the financial term for cash that is readily available; it also points to the chemist's fluid.",
+     "definitionFit": "Someone who can pay their debts has funds; in chemistry it is typically a fluid that dissolves things."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "liquid"
+    }
    }
   },
   {
@@ -263,6 +977,51 @@
    "clue": {
     "text": "Eastern movement one left with feeling",
     "enumeration": "9"
+   },
+   "solution": "EMOTIONAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with feeling",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Eastern",
+       "at": 0,
+       "gives": "E"
+      },
+      {
+       "words": "movement",
+       "at": 8,
+       "gives": "MOTION",
+       "note": "motion is movement"
+      },
+      {
+       "words": "one",
+       "at": 17,
+       "gives": "A",
+       "note": "a can stand for one, as in 'a hundred'"
+      },
+      {
+       "words": "left",
+       "at": 21,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody walked out of an Asian political group in a passionate mood.",
+     "walkthrough": "'Left' looks like the verb 'departed', but it is a direction.",
+     "definitionFit": "Someone showing strong passion or sentiment speaks or acts with feeling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
    }
   },
   {
@@ -276,6 +1035,46 @@
    "clue": {
     "text": "Smoke her bird outside",
     "enumeration": "7"
+   },
+   "solution": "CHEROOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Smoke",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 15,
+       "note": "outside means one piece is placed on the exterior of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bird",
+       "at": 10,
+       "gives": "COOT",
+       "note": "a coot is a black water bird with a white forehead"
+      },
+      {
+       "words": "her",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to go outdoors to cure a woman's poultry over a fire.",
+     "walkthrough": "'Smoke' looks like a verb, something done to the bird; it is a noun, a thing that is smoked.",
+     "definitionFit": "It is a cigar with both ends cut square, and a smoke is an informal word for a cigar."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Smoke"
+    }
    }
   },
   {
@@ -289,6 +1088,28 @@
    "clue": {
     "text": "Providing implements for engraving",
     "enumeration": "7"
+   },
+   "solution": "TOOLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Providing implements",
+      "at": 0,
+      "meaning": "equipping a factory with what it needs to work"
+     },
+     {
+      "text": "engraving",
+      "at": 25,
+      "meaning": "ornamental work cut or pressed into leather, stone or metal"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone hands an artist the instruments for cutting a design.",
+     "definitionFit": "Fitting out a factory with its equipment is one sense; decorating leather or stone by hand is the other."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -302,6 +1123,40 @@
    "clue": {
     "text": "Shape beforehand but perform badly",
     "enumeration": "7"
+   },
+   "solution": "PREFORM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shape beforehand",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "badly",
+       "at": 29,
+       "note": "badly suggests a thing done wrongly, so the letters come out in the wrong order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "perform",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An athlete looks fit before the event but then has a poor day.",
+     "walkthrough": "'Shape' looks like a noun, someone's condition before a contest, but it is a verb.",
+     "definitionFit": "To mould something in advance is to give it its shape before it is needed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Shape"
+    }
    }
   },
   {
@@ -315,6 +1170,48 @@
    "clue": {
     "text": "Operation involving senior officer in crowd",
     "enumeration": "7"
+   },
+   "solution": "PROCESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Operation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 35,
+       "note": "in means one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "crowd",
+       "at": 38,
+       "gives": "PRESS",
+       "note": "a press is a throng of people"
+      },
+      {
+       "words": "senior officer",
+       "at": 20,
+       "gives": "OC",
+       "note": "OC stands for Officer Commanding"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A police manoeuvre has a high-ranking man mingling with the public.",
+     "walkthrough": "'Operation' suggests a military or police action, but here it is a series of steps, as in manufacturing.",
+     "definitionFit": "Each is a series of actions carried out to achieve a result, as in a factory."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Operation"
+    }
    }
   },
   {
@@ -328,6 +1225,42 @@
    "clue": {
     "text": "Clasp and gas snake",
     "enumeration": "4"
+   },
+   "solution": "HASP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Clasp",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "gas",
+       "at": 10,
+       "gives": "H",
+       "note": "H is the chemical symbol for hydrogen"
+      },
+      {
+       "words": "snake",
+       "at": 14,
+       "gives": "ASP",
+       "note": "an asp is a small venomous snake"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to grab a reptile and knock it out with fumes.",
+     "walkthrough": "'Clasp' and 'gas' look like two orders about a reptile, but both are nouns.",
+     "definitionFit": "It is a hinged metal fastening, often secured with a padlock."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "gas"
+    }
    }
   },
   {
@@ -341,6 +1274,46 @@
    "clue": {
     "text": "Full up and sad about note",
     "enumeration": "5"
+   },
+   "solution": "SATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Full up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 16,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sad",
+       "at": 12
+      },
+      {
+       "words": "note",
+       "at": 22,
+       "gives": "TE",
+       "note": "te is the seventh note of the sol-fa scale"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who has eaten too much is upset by a letter.",
+     "walkthrough": "'Sad about' reads as 'unhappy because of', and the note as something written; it is a musical one.",
+     "definitionFit": "Someone who has eaten all they can hold is full up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -354,6 +1327,40 @@
    "clue": {
     "text": "Mad reason for transport",
     "enumeration": "10"
+   },
+   "solution": "LOCOMOTIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "transport",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Mad",
+       "at": 0,
+       "gives": "LOCO",
+       "note": "loco is slang for crazy, from Spanish"
+      },
+      {
+       "words": "reason",
+       "at": 4,
+       "gives": "MOTIVE",
+       "note": "a motive is someone's reason for doing something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is a crazy excuse for making a journey.",
+     "definitionFit": "It is a railway engine, which hauls people and goods from place to place."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mad"
+    }
    }
   },
   {
@@ -367,6 +1374,39 @@
    "clue": {
     "text": "Go wrong and/or make a mistake",
     "enumeration": "5"
+   },
+   "solution": "ERROR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a mistake",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Go wrong",
+       "at": 0,
+       "gives": "ERR",
+       "note": "to err is to go wrong, as in 'to err is human'"
+      },
+      {
+       "words": "or",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is invited to slip up in one way or another.",
+     "walkthrough": "'Go wrong' and 'make a mistake' look like the same thing said twice, but the first gives letters and the second ends in the definition.",
+     "definitionFit": "Both mean something done incorrectly, such as a slip in a sum."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "or"
+    }
    }
   },
   {
@@ -380,6 +1420,59 @@
    "clue": {
     "text": "Pole won coming up after fall?",
     "enumeration": "4"
+   },
+   "solution": "SNOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fall?",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 19,
+       "note": "after means one piece follows the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pole",
+       "at": 0,
+       "gives": "S",
+       "note": "S is the abbreviation for South, one of the Earth's poles"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "coming up",
+         "at": 9,
+         "note": "coming up means rising, so in a down clue the letters are read from the bottom"
+        }
+       ],
+       "parts": [
+        {
+         "words": "won",
+         "at": 5
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Warsaw athlete took a tumble, got back on their feet and took the race.",
+     "walkthrough": "'Pole' suggests a person from Poland, and 'fall' a stumble; the question mark warns that this fall is a kind of weather.",
+     "definitionFit": "White flakes drop from the sky in winter, and a layer of them is called a fall."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fall"
+    }
    }
   },
   {
@@ -393,6 +1486,57 @@
    "clue": {
     "text": "Keeping soldiers I have posted round tent",
     "enumeration": "9"
+   },
+   "solution": "RETENTIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Keeping",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "posted round",
+       "at": 24,
+       "note": "posted round means stationed on either side, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "soldiers",
+         "at": 8,
+         "gives": "RE",
+         "note": "RE is the abbreviation for the Royal Engineers, a corps of the British Army"
+        },
+        {
+         "words": "I have",
+         "at": 17,
+         "gives": "IVE",
+         "note": "I have shortens to I've"
+        }
+       ]
+      },
+      {
+       "words": "tent",
+       "at": 37
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A commander has put guards about his canvas shelter and is holding them there.",
+     "walkthrough": "'Keeping' appears to govern 'soldiers', but it stands alone as an adjective: keeping, as a good memory is.",
+     "definitionFit": "Something that tends to hold on to things, such as a good memory, is keeping them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Keeping"
+    }
    }
   },
   {
@@ -406,6 +1550,30 @@
    "clue": {
     "text": "The general course of a voice",
     "enumeration": "5"
+   },
+   "solution": "TENOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The general course",
+      "at": 0,
+      "meaning": "the drift or settled direction of something, such as a conversation or a life"
+     },
+     {
+      "text": "a voice",
+      "at": 22,
+      "meaning": "the high natural range of an adult male singer"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone's way of speaking tends to follow a usual path.",
+     "walkthrough": "'Of' looks as if it ties the course to the voice, but it only joins two separate meanings.",
+     "definitionFit": "It can mean the drift of a speech or a life, and it is also a male singing range."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "course"
+    }
    }
   },
   {
@@ -419,6 +1587,52 @@
    "clue": {
     "text": "Provide objective to Warrant Officer returning",
     "enumeration": "5"
+   },
+   "solution": "ENDOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Provide",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "objective",
+       "at": 8,
+       "gives": "END",
+       "note": "an end is an aim or goal, as in 'a means to an end'"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returning",
+         "at": 37,
+         "note": "returning means coming back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Warrant Officer",
+         "at": 21,
+         "gives": "WO",
+         "note": "WO is the military abbreviation for Warrant Officer"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soldier coming back to his unit is to be given a target.",
+     "definitionFit": "To provide a college or hospital with a permanent income is to do this to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "objective"
+    }
    }
   },
   {
@@ -432,6 +1646,46 @@
    "clue": {
     "text": "Preacher has to go and enchant Her Majesty",
     "enumeration": "9"
+   },
+   "solution": "GOSPELLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Preacher",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "go",
+       "at": 16
+      },
+      {
+       "words": "enchant",
+       "at": 23,
+       "gives": "SPELL",
+       "note": "to spell someone, as a verb, is to put them under a charm"
+      },
+      {
+       "words": "Her Majesty",
+       "at": 31,
+       "gives": "ER",
+       "note": "ER stands for Elizabeth Regina, the Queen when this puzzle was printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clergyman must set off and charm the Queen.",
+     "walkthrough": "'Has to' looks like an obligation on the clergyman; it only says that the answer is made up of what comes next.",
+     "definitionFit": "Someone who spreads the good news of Christ, or reads that part of a church service, is meant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "enchant"
+    }
    }
   }
  ]
