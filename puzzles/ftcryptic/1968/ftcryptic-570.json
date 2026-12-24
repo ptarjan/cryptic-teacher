@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-16",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 8 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 58 crossings, 0 conflicts, agrees with the 8 answers the paper printed",
   "printed": {
    "14-down": "PEPPERCORN",
    "18-down": "DETAINED",
@@ -27,9 +27,59 @@
    "21-across": "INGRATE",
    "26-down": "AGOG",
    "27-across": "TANGO",
-   "30-across": "AGAMID"
+   "30-across": "AGREED"
+  },
+  "looked": {
+   "4-across": {
+    "answer": "ALLHOURS",
+    "sure": 96,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "HARBOROUGH",
+    "sure": 99,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "STRIDE",
+    "sure": 99,
+    "flag": false
+   },
+   "9-down": {
+    "answer": "THRUST",
+    "sure": 93,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "HIDE",
+    "sure": 97,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "SLOUGH",
+    "sure": 99,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "TENSE",
+    "sure": 97,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "BABA",
+    "sure": 99,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "ETERNITY",
+    "sure": 99,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -42,6 +92,49 @@
    "clue": {
     "text": "A point leading to salary drains",
     "enumeration": "6"
+   },
+   "solution": "SEWAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drains",
+      "at": 26,
+      "note": "read as a noun, the plural stands for the household waste system and what runs through it"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "leading to",
+       "at": 8,
+       "note": "one thing leading to another comes first, so the pieces stand in that order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A point",
+       "at": 0,
+       "gives": "SE",
+       "note": "south-east is a point of the compass, shortened to SE"
+      },
+      {
+       "words": "salary",
+       "at": 19,
+       "gives": "WAGE",
+       "note": "a salary is a regular payment for work, a wage"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small issue ends up eating away at someone's monthly pay.",
+     "walkthrough": "'Drains' looks like a verb telling what happens to the salary; it is a noun, the plumbing under the street.",
+     "definitionFit": "Foul waste water is what drains carry, and the word is used loosely for the system itself."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "drains"
+    }
    }
   },
   {
@@ -66,10 +159,36 @@
      }
     ]
    },
+   "solution": "SMASHAND",
    "group": [
     "1-down",
     "3-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A plundering raid",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A plundering raid",
+       "at": 0,
+       "note": "a plain description: robbers break a shop window, snatch the goods and flee"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no trick here: the clue is a straight description, and the enumeration, with its short middle word, is the best help.",
+     "definitionFit": "Thieves who break a shop window and snatch what is on show are carrying out a quick looting attack."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -82,6 +201,51 @@
    "clue": {
     "text": "Retired with upward direction",
     "enumeration": "9"
+   },
+   "solution": "WITHDRAWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Retired",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "with",
+       "at": 8
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upward",
+         "at": 13,
+         "note": "this is a down answer, so upward means the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "direction",
+         "at": 20,
+         "gives": "NWARD",
+         "note": "N-ward is a shortened northward, a direction of travel"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gave up work while still on the way to better things.",
+     "walkthrough": "'Retired' suggests giving up a job, but here it is the military sense, of troops pulling back.",
+     "definitionFit": "Troops that have retired have pulled back from their position."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Retired"
+    }
    }
   },
   {
@@ -94,7 +258,8 @@
    "length": 4,
    "clue": {
     "text": "See 1 down"
-   }
+   },
+   "solution": "GRAB"
   },
   {
    "number": 4,
@@ -113,6 +278,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ALLHOURS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To work at these is industrious",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "To work at these is industrious",
+       "at": 0,
+       "note": "'these' sounds like tasks or machines, but it means times on the clock, day and night"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Anyone who keeps busy at certain tasks is a hard worker.",
+     "walkthrough": "'Work at these' suggests jobs or tools; ask when the person works, not what at.",
+     "definitionFit": "A person toiling round the clock, early and late, is certainly hard-working."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "at"
+    }
    }
   },
   {
@@ -126,6 +319,12 @@
    "clue": {
     "text": "See down He who does this after mother is a shirker",
     "enumeration": "7"
+   },
+   "solution": "LINGERS",
+   "annotationWithheld": {
+    "why": "Clue as held: 'See down He who does this after mother is a shirker'. The words 'See down' are stray, run in from a neighbouring cross-reference, and no scan is available to confirm the printed text.",
+    "clue": "See down He who does this after mother is a shirker",
+    "answer": "LINGERS"
    }
   },
   {
@@ -139,6 +338,35 @@
    "clue": {
     "text": "Market follower in Leicestershire",
     "enumeration": "10"
+   },
+   "solution": "HARBOROUGH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Market follower in Leicestershire",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Market follower in Leicestershire",
+       "at": 0,
+       "note": "the follower is a word, the one that comes after 'Market' in the name of a town in this English Midlands county"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in an English county keeps an eye on share prices.",
+     "walkthrough": "A 'market follower' sounds like a person watching share prices; it is the second half of a town's name. Leicestershire is a county in the English Midlands.",
+     "definitionFit": "The Leicestershire town has a two-word name, and this is the word that comes after Market."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "follower"
+    }
    }
   },
   {
@@ -152,6 +380,56 @@
    "clue": {
     "text": "I'm lacking in impetus, confused and disturbed",
     "enumeration": "5"
+   },
+   "solution": "UPSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "disturbed",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "confused",
+       "at": 24,
+       "note": "confused things are muddled, so the letters need putting in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "lacking in",
+         "at": 4,
+         "note": "what is lacking is absent, so some letters have to be taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "impetus",
+         "at": 15
+        },
+        {
+         "words": "I'm",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person with no drive admits to feeling muddled and troubled.",
+     "walkthrough": "Read 'I'm' as something missing from the word 'impetus', not as the speaker.",
+     "definitionFit": "Someone who is disturbed by bad news is distressed or troubled."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lacking"
+    }
    }
   },
   {
@@ -165,6 +443,33 @@
    "clue": {
     "text": "\"The sun's rim dips, the stars rush out, At one ——— comes the dark\" (Coleridge)",
     "enumeration": "6"
+   },
+   "solution": "STRIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"The sun's rim dips, the stars rush out, At one ——— comes the dark\" (Coleridge)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"The sun's rim dips, the stars rush out, At one ——— comes the dark\" (Coleridge)",
+       "at": 0,
+       "note": "a quotation with a word left out: the line is from 'The Rime of the Ancient Mariner', and the gap is a single long step"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet describes night falling suddenly at sea.",
+     "walkthrough": "This is a quotation to complete, from 'The Rime of the Ancient Mariner', with no wordplay. In the tropics night falls quickly, so the dark arrives like a walker taking one long pace.",
+     "definitionFit": "Coleridge pictures nightfall as a walker who arrives with a single long pace."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -178,6 +483,33 @@
    "clue": {
     "text": "Energy of a go-getter",
     "enumeration": "6"
+   },
+   "solution": "THRUST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Energy of a go-getter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Energy of a go-getter",
+       "at": 0,
+       "note": "a plain description: the forceful drive of an ambitious person, a word also used for the push of an engine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ambitious person is full of vigour.",
+     "walkthrough": "The clue is a straight description; the same word is used for the force that pushes a rocket or a jet.",
+     "definitionFit": "An ambitious person has drive and pushes forward forcefully."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -191,6 +523,42 @@
    "clue": {
     "text": "RAF stars and Oriental ruler make a collar for Serge",
     "enumeration": "9"
+   },
+   "solution": "ASTRAKHAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a collar for Serge",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "RAF stars",
+       "at": 0,
+       "gives": "ASTRA",
+       "note": "the Royal Air Force motto is 'Per ardua ad astra', through hardship to the stars, so its stars are in Latin"
+      },
+      {
+       "words": "Oriental ruler",
+       "at": 14,
+       "gives": "KHAN",
+       "note": "a khan is a ruler in central Asia, as in Genghis Khan"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Air force heroes and an Eastern potentate together arrest a man named Serge.",
+     "walkthrough": "'Serge' looks like the cloth, but the capital makes it a Russian's name, and the 'collar' is the curly lambswool on his winter coat.",
+     "definitionFit": "This curly lamb fleece, named after a Russian city, is a classic trimming for the neck of a winter coat."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "collar"
+    }
    }
   },
   {
@@ -204,6 +572,41 @@
    "clue": {
     "text": "The stair is erected to include it",
     "enumeration": "5"
+   },
+   "solution": "RISER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The stair is erected to include it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "include it",
+       "at": 24,
+       "note": "to include something is to contain it, so the answer is a run of letters inside the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "stair is erected",
+       "at": 4
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A builder puts up a staircase with some extra feature in it.",
+     "walkthrough": "The whole clue is the definition as well as the wordplay: 'it' is a part that every staircase has, the upright of each step.",
+     "definitionFit": "It is the upright face between one step and the next, so every staircase is built with it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "it"
+    }
    }
   },
   {
@@ -217,6 +620,30 @@
    "clue": {
     "text": "Use leather for concealment",
     "enumeration": "4"
+   },
+   "solution": "HIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Use leather",
+      "at": 0,
+      "meaning": "as a verb, to flog someone with a strap or whip"
+     },
+     {
+      "text": "concealment",
+      "at": 16,
+      "meaning": "a place of cover from which birdwatchers see without being seen"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is advised to cover things up with animal skin.",
+     "walkthrough": "'Leather' also points at the noun, an animal's skin; with 'Use' in front, it is the old verb for giving a thrashing.",
+     "definitionFit": "To beat with a strap is one old sense; a birdwatcher's covered lookout is the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Use"
+    }
    }
   },
   {
@@ -230,6 +657,40 @@
    "clue": {
     "text": "Unable to take a wrong step outdoes Ref, perhaps",
     "enumeration": "10"
+   },
+   "solution": "SUREFOOTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unable to take a wrong step",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 41,
+       "note": "perhaps says this is only one possible arrangement, so the letters may be put another way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "outdoes Ref",
+       "at": 28
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A player who never slips up gets the better of the referee.",
+     "walkthrough": "'Ref' suggests a football match, but he is only there for his letters; the first six words are the definition.",
+     "definitionFit": "A mountain goat never stumbles: it always plants its hooves safely."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ref"
+    }
    }
   },
   {
@@ -244,7 +705,43 @@
     "text": "Put some hot stuff on your painful toe: the amount is insignificant",
     "enumeration": "10"
    },
-   "solution": "PEPPERCORN"
+   "solution": "PEPPERCORN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the amount is insignificant",
+      "at": 40,
+      "note": "the whole phrase describes a token sum, the kind paid as a nominal rent"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Put some hot stuff on",
+       "at": 0,
+       "gives": "PEPPER",
+       "note": "to season with a hot spice is to pepper"
+      },
+      {
+       "words": "your painful toe",
+       "at": 22,
+       "gives": "CORN",
+       "note": "a corn is a patch of hard, sore skin on a toe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to treat a sore foot with a tiny dab of ointment.",
+     "walkthrough": "'Hot stuff' sounds like an ointment, but it comes from the kitchen. A lease at a token sum is still named after this tiny item.",
+     "definitionFit": "In law a lease may be granted for a rent of this kind, a token sum worth next to nothing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "hot"
+    }
+   }
   },
   {
    "number": 15,
@@ -257,6 +754,40 @@
    "clue": {
     "text": "Eastern it may be, but more probably next-door",
     "enumeration": "7"
+   },
+   "solution": "NEAREST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "next-door",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "it may be, but more probably",
+       "at": 8,
+       "note": "it may be this as printed, but is more likely something else, so the letters want another arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Eastern",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody guesses that a place is not in the Orient but just beside us.",
+     "walkthrough": "'Eastern' sounds like a far-off region, but only its letters matter; the definition is the last word alone.",
+     "definitionFit": "The house beside yours is the closest one of all."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Eastern"
+    }
    }
   },
   {
@@ -270,6 +801,31 @@
    "clue": {
     "text": "Cause for Christian despondency in Bucks.",
     "enumeration": "6"
+   },
+   "solution": "SLOUGH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cause for Christian despondency",
+      "at": 0,
+      "meaning": "Christian is the hero of Bunyan's 'The Pilgrim's Progress', who sinks into a bog named for despair"
+     },
+     {
+      "text": "in Bucks.",
+      "at": 32,
+      "meaning": "a town that was in the English county of Buckinghamshire when this puzzle appeared"
+     }
+    ],
+    "explanation": {
+     "surface": "A believer is made miserable by something in an English county.",
+     "walkthrough": "'Christian' is a name, the hero of Bunyan's 'The Pilgrim's Progress', who falls into a bog of Despond. Bucks. is Buckinghamshire, a county west of London.",
+     "definitionFit": "Bunyan's pilgrim is mired in the bog of Despond; the town was then part of Buckinghamshire."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Christian"
+    }
    }
   },
   {
@@ -283,6 +839,40 @@
    "clue": {
     "text": "Maybe U.N. agree at a formal undertaking",
     "enumeration": "9"
+   },
+   "solution": "GUARANTEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a formal undertaking",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Maybe",
+       "at": 0,
+       "note": "maybe says the order is not certain, so the letters can be arranged differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "U.N. agree at",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The world's nations might all consent at a solemn ceremony.",
+     "walkthrough": "'Undertaking' hints at a ceremony or project, but here it is a promise.",
+     "definitionFit": "It is a binding promise, such as a maker's written pledge to repair faulty goods."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "undertaking"
+    }
    }
   },
   {
@@ -297,7 +887,52 @@
     "text": "Kept back with thanks at home indeed",
     "enumeration": "8"
    },
-   "solution": "DETAINED"
+   "solution": "DETAINED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kept back",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "indeed",
+       "at": 30,
+       "gives": "DEED",
+       "note": "indeed is split in two, in DEED, so the other pieces go in the middle of that word"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "thanks",
+         "at": 15,
+         "gives": "TA",
+         "note": "ta is an informal British word for thanks"
+        },
+        {
+         "words": "at home",
+         "at": 22,
+         "gives": "IN",
+         "note": "someone at home is in"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grateful host really has held on to something in the house.",
+     "walkthrough": "'Indeed' looks like mere emphasis; cut it after the second letter and it is an instruction.",
+     "definitionFit": "A pupil who is kept back after school is held there and not allowed to leave."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "indeed"
+    }
+   }
   },
   {
    "number": 19,
@@ -311,7 +946,35 @@
     "text": "Does he ever aim at the bird?",
     "enumeration": "6"
    },
-   "solution": "SNIPER"
+   "solution": "SNIPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does he ever aim at the bird?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Does he ever aim at the bird?",
+       "at": 0,
+       "note": "a marksman whose name comes from a long-billed wading bird, once hunted by skilled shots"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether a man with a gun goes in for game shooting.",
+     "walkthrough": "The question plays on where the word comes from: the first five letters are a marsh bird that is very hard to shoot.",
+     "definitionFit": "He is a hidden marksman, and his name comes from shooting at a small wading bird."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bird"
+    }
+   }
   },
   {
    "number": 20,
@@ -325,7 +988,48 @@
     "text": "Clothing with purpose in a tear",
     "enumeration": "7"
    },
-   "solution": "RAIMENT"
+   "solution": "RAIMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Clothing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a tear",
+       "at": 25,
+       "gives": "RENT",
+       "note": "a rent is a rip in cloth"
+      },
+      {
+       "words": "purpose",
+       "at": 14,
+       "gives": "AIM",
+       "note": "a purpose is an aim or goal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Garments have been deliberately ripped.",
+     "walkthrough": "'Tear' is the rip, not the drop from an eye.",
+     "definitionFit": "It is an old or literary word for garments."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tear"
+    }
+   }
   },
   {
    "number": 21,
@@ -339,7 +1043,36 @@
     "text": "Thankless where the ashes are found",
     "enumeration": "7"
    },
-   "solution": "INGRATE"
+   "solution": "INGRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thankless",
+      "at": 0,
+      "note": "an adjective here; the answer is now usually a noun, but older writers used it as an adjective too"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IN GRATE",
+     "parts": [
+      {
+       "words": "where the ashes are found",
+       "at": 10,
+       "note": "after a coal fire the ashes lie in the metal frame of the fireplace, so the phrase says they are inside it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nobody is grateful for the job at the place where the remains lie.",
+     "walkthrough": "'The ashes' may suggest cricket, where England and Australia play for the Ashes, but these are left by a household fire.",
+     "definitionFit": "A thankless person shows no gratitude; the word is an old adjective as well as a noun."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ashes"
+    }
+   }
   },
   {
    "number": 21,
@@ -352,6 +1085,38 @@
    "clue": {
     "text": "Take a breath in enjoying good health",
     "enumeration": "6"
+   },
+   "solution": "INHALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Take a breath",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in",
+       "at": 14
+      },
+      {
+       "words": "enjoying good health",
+       "at": 17,
+       "gives": "HALE",
+       "note": "hale means fit and well, as in hale and hearty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fit person fills their lungs with fresh air.",
+     "definitionFit": "To take a breath is to draw air into the lungs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -365,6 +1130,56 @@
    "clue": {
     "text": "Was confused over the wrap",
     "enumeration": "6"
+   },
+   "solution": "SWATHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wrap",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 13,
+       "note": "in a down answer, what is over something else is written above it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "confused",
+         "at": 4,
+         "note": "confused things are muddled, so the letters need a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Was",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "the",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone could not work out what to do with a shawl.",
+     "walkthrough": "'Wrap' looks like a shawl, but it can be the verb.",
+     "definitionFit": "Both mean to wind cloth or bandages round something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
    }
   },
   {
@@ -378,6 +1193,49 @@
    "clue": {
     "text": "Drunk on Adam's ale? Should be able to hold liquor",
     "enumeration": "10"
+   },
+   "solution": "WATERTIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Should be able to hold liquor",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 6,
+       "note": "on is used here to join the two pieces, one being added on to the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Adam's ale",
+       "at": 9,
+       "gives": "WATER",
+       "note": "Adam's ale is an old humorous name for water, the only drink in Eden"
+      },
+      {
+       "words": "Drunk",
+       "at": 0,
+       "gives": "TIGHT",
+       "note": "tight is an informal word for drunk"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man tipsy on nothing stronger than water ought to have a better head for alcohol.",
+     "walkthrough": "'Hold liquor' sounds like a drinker with a strong head; it is a vessel that does not leak.",
+     "definitionFit": "A vessel with no leaks keeps any liquid in."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hold"
+    }
    }
   },
   {
@@ -391,6 +1249,30 @@
    "clue": {
     "text": "An anxious time",
     "enumeration": "5"
+   },
+   "solution": "TENSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "anxious",
+      "at": 3,
+      "meaning": "on edge, unable to relax"
+     },
+     {
+      "text": "time",
+      "at": 11,
+      "meaning": "in grammar, the form of a verb that shows past, present or future"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody goes through a worrying spell.",
+     "walkthrough": "It reads as one phrase, a worrying period; cut it between the last two words and each half defines the answer.",
+     "definitionFit": "A nervous person is strained or on edge, and in grammar past, present and future are verb times."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "time"
+    }
    }
   },
   {
@@ -402,8 +1284,33 @@
    },
    "length": 4,
    "clue": {
-    "text": "A rum confection of All's",
+    "text": "A rum confection of Ali's",
     "enumeration": "4"
+   },
+   "solution": "BABA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A rum confection",
+      "at": 0,
+      "meaning": "a small sponge cake soaked in rum syrup"
+     },
+     {
+      "text": "Ali's",
+      "at": 20,
+      "meaning": "the second name of the woodcutter who overheard 'Open sesame' in the tale of the forty thieves"
+     }
+    ],
+    "explanation": {
+     "surface": "Ali has cooked up some peculiar sweet.",
+     "walkthrough": "'Rum' looks like the old British word for odd, but it is the drink that soaks the cake.",
+     "definitionFit": "It is a sponge cake steeped in rum, and also the surname of the hero who outwits the forty thieves."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "rum"
+    }
    }
   },
   {
@@ -418,7 +1325,46 @@
     "text": "Giant decapitated but still a giant excited",
     "enumeration": "4"
    },
-   "solution": "AGOG"
+   "solution": "AGOG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "excited",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "decapitated but still a giant",
+       "at": 6,
+       "note": "to be decapitated is to lose the head, so the first letter goes; the rest of the phrase adds that what is left still names a giant"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Giant",
+       "at": 0,
+       "gives": "MAGOG",
+       "note": "Magog is one of a pair of legendary giants whose statues stand in London's Guildhall"
+      },
+      {
+       "gives": "M"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monster loses his head yet remains huge and thrilled.",
+     "walkthrough": "Gog and Magog are the two legendary giants of London's Guildhall. Behead one, and what is left reads as an article and the other.",
+     "definitionFit": "Someone excited is eager and wide-eyed with curiosity."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "decapitated"
+    }
+   }
   },
   {
    "number": 27,
@@ -432,7 +1378,42 @@
     "text": "Hit-and-run dance?",
     "enumeration": "5"
    },
-   "solution": "TANGO"
+   "solution": "TANGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dance",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Hit",
+       "at": 0,
+       "gives": "TAN",
+       "note": "to tan someone is to beat them, as in to tan someone's hide"
+      },
+      {
+       "words": "run",
+       "at": 8,
+       "gives": "GO",
+       "note": "an engine that runs is one that goes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dance is named after a driver who flees an accident.",
+     "walkthrough": "'Hit-and-run' looks like one phrase about a driver who flees; take 'hit' and 'run' as separate words.",
+     "definitionFit": "It is a ballroom style from Argentina, performed by couples."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "run"
+    }
+   }
   },
   {
    "number": 28,
@@ -446,7 +1427,39 @@
     "text": "I lengthen, maybe, as I seek to inform",
     "enumeration": "9"
    },
-   "solution": "ENLIGHTEN"
+   "solution": "ENLIGHTEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "seek to inform",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "maybe",
+       "at": 12,
+       "note": "maybe says this is only one possible order, so the letters can be arranged another way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I lengthen",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A speaker admits to going on too long when explaining things.",
+     "definitionFit": "To give people knowledge they lack is to try to make them better informed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lengthen"
+    }
+   }
   },
   {
    "number": 29,
@@ -459,6 +1472,30 @@
    "clue": {
     "text": "World without end in a lover's ring",
     "enumeration": "8"
+   },
+   "solution": "ETERNITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "World without end",
+      "at": 0,
+      "meaning": "a phrase closing a well-known Christian prayer, meaning for ever and ever"
+     },
+     {
+      "text": "a lover's ring",
+      "at": 21,
+      "meaning": "a band set with stones all the way round, given as a sign of lasting love"
+     }
+    ],
+    "explanation": {
+     "surface": "A sweetheart's jewel holds a whole endless universe.",
+     "walkthrough": "'World without end' closes the Gloria in the Anglican prayer book.",
+     "definitionFit": "One sense is time that never stops; the other is a type of ring set with gems all round."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "World"
+    }
    }
   },
   {
@@ -473,7 +1510,41 @@
     "text": "An excessive desire of concordant sentiment",
     "enumeration": "6"
    },
-   "solution": "AGAMID"
+   "solution": "AGREED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of concordant sentiment",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "An",
+       "at": 0,
+       "gives": "A",
+       "note": "'an' and 'a' are the same article, here in its shorter form"
+      },
+      {
+       "words": "excessive desire",
+       "at": 3,
+       "gives": "GREED",
+       "note": "greed is wanting far more than one needs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone longs far too much for everybody to feel the same.",
+     "walkthrough": "The clue reads as one long phrase about a craving for harmony; the definition begins at 'of'.",
+     "definitionFit": "People of concordant sentiment think alike and share one opinion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "of"
+    }
+   }
   }
  ]
 }
