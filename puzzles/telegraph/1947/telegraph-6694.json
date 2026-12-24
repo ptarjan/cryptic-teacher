@@ -15,8 +15,58 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
+  "printed": {
+   "1-down": "POSITIVE",
+   "2-down": "POWERFUL",
+   "3-down": "MENTALLY",
+   "4-down": "SWARTHY",
+   "5-down": "TYPIFY",
+   "6-down": "CANDIA",
+   "7-down": "BEGONE",
+   "8-across": "MOROSE",
+   "9-across": "WAYFARER",
+   "11-across": "RAINDROP",
+   "12-across": "AFT",
+   "13-across": "WILFUL",
+   "14-across": "HAYMAKER",
+   "15-down": "MOP",
+   "16-across": "MEDLEYS",
+   "17-down": "ERA",
+   "18-across": "IMPRESS",
+   "19-down": "MINGLING",
+   "20-down": "RENEGADE",
+   "21-down": "SPECIMEN",
+   "22-down": "WEDDING",
+   "24-down": "YEOMEN",
+   "25-down": "LAYOUT",
+   "26-down": "BOOKIE",
+   "27-across": "NANSEN",
+   "28-across": "DOG",
+   "29-across": "COPYHOLD",
+   "30-across": "LOGGIA",
+   "31-across": "DELUSION",
+   "32-across": "NUDGES"
+  },
+  "looked": {
+   "10-across": {
+    "answer": "DIRECT",
+    "sure": 99,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "SYLLABLE",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +80,31 @@
     "text": "Could this sign be that of the cross? Yes, sure",
     "enumeration": "8"
    },
-   "solution": "POSITIVE"
+   "solution": "POSITIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Could this sign be that of the cross",
+      "at": 0,
+      "meaning": "the plus sign, used in arithmetic and for an electrical terminal, is drawn as an upright cross"
+     },
+     {
+      "text": "Yes, sure",
+      "at": 38,
+      "meaning": "the affirmative reply of someone who has no doubt"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone asks whether a gesture is the religious sign of the cross, and is told that it is.",
+     "walkthrough": "'The sign of the cross' suggests a churchgoer's gesture; the sign meant is the arithmetical plus.",
+     "definitionFit": "A plus sign marks a number above zero or one battery terminal, and a person who is certain gives an affirmative answer."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cross"
+    }
+   }
   },
   {
    "number": 2,
@@ -41,10 +115,34 @@
    },
    "length": 8,
    "clue": {
-    "text": "Strong as a place that generates ths electricity",
+    "text": "Strong as a place that generates the electricity",
     "enumeration": "8"
    },
-   "solution": "POWERFUL"
+   "solution": "POWERFUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Strong",
+      "at": 0,
+      "meaning": "having great force or might"
+     },
+     {
+      "text": "as a place that generates the electricity",
+      "at": 7,
+      "meaning": "a generating station might be said to be brimming with energy, which is the word taken literally in its two halves"
+     }
+    ],
+    "explanation": {
+     "surface": "Something has the might of an electricity generating station.",
+     "walkthrough": "The second half takes the word literally: a generating station is filled with what it makes.",
+     "definitionFit": "Mighty is the everyday sense, and a generating station is literally loaded with electrical energy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Strong"
+    }
+   }
   },
   {
    "number": 3,
@@ -58,7 +156,48 @@
     "text": "When great minds think alike they agree in the end",
     "enumeration": "8"
    },
-   "solution": "MENTALLY"
+   "solution": "MENTALLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When great minds think alike",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "in the end",
+       "at": 40,
+       "note": "being in the end places this piece last, so it closes the word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "they",
+       "at": 29,
+       "gives": "MEN",
+       "note": "the great minds are taken to be people, males in the usage of 1947"
+      },
+      {
+       "words": "agree",
+       "at": 34,
+       "gives": "TALLY",
+       "note": "to tally is to correspond, as two accounts do"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Brilliant people who share the same ideas finally reach agreement.",
+     "walkthrough": "The clue leans on the proverb 'great minds think alike'. 'They' stands for the thinkers, an old-fashioned assumption that they are male.",
+     "definitionFit": "If minds think alike, the likeness is in the head, so this adverb tells in what way they match."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "end"
+    }
+   }
   },
   {
    "number": 4,
@@ -72,7 +211,40 @@
     "text": "Why tars become dark",
     "enumeration": "7"
    },
-   "solution": "SWARTHY"
+   "solution": "SWARTHY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dark",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "become",
+       "at": 9,
+       "note": "to become is to turn into something else, so the letters it follows change into a new word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Why tars",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders what makes sailors' skins turn brown.",
+     "walkthrough": "'Tars' is an old word for sailors, whose weathered skin makes the question sound natural.",
+     "definitionFit": "Both describe a person with a dusky complexion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tars"
+    }
+   }
   },
   {
    "number": 5,
@@ -86,7 +258,12 @@
     "text": "Be a characteristic spec",
     "enumeration": "6"
    },
-   "solution": "TYPIFY"
+   "solution": "TYPIFY",
+   "annotationWithheld": {
+    "why": "'Be a characteristic spec': the clue is cut short after 'spec' (probably 'specimen' or 'specimen of'), the missing letters are more than a misread allows, and there is no scan to read them from",
+    "clue": "Be a characteristic spec",
+    "answer": "TYPIFY"
+   }
   },
   {
    "number": 6,
@@ -100,7 +277,29 @@
     "text": "Crete or its capital",
     "enumeration": "6"
    },
-   "solution": "CANDIA"
+   "solution": "CANDIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crete",
+      "at": 0,
+      "meaning": "the Venetians used this old name for the whole Greek island"
+     },
+     {
+      "text": "its capital",
+      "at": 9,
+      "meaning": "the same old name was used for the island's chief city, now Heraklion"
+     }
+    ],
+    "explanation": {
+     "surface": "A choice is offered between a Greek island and its chief city.",
+     "walkthrough": "The one old Venetian name served for both the island and its main city, today called Heraklion.",
+     "definitionFit": "Under Venetian rule the island and its chief town, now Heraklion, shared this name."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -114,7 +313,40 @@
     "text": "Ask for one and depart!",
     "enumeration": "6"
    },
-   "solution": "BEGONE"
+   "solution": "BEGONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "depart!",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Ask for",
+       "at": 0,
+       "gives": "BEG",
+       "note": "to beg is to ask for something, often humbly"
+      },
+      {
+       "words": "one",
+       "at": 8,
+       "gives": "ONE",
+       "note": "the number is written out as a word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to request a single item and then leave.",
+     "definitionFit": "Each is a command telling somebody to go away."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
+   }
   },
   {
    "number": 8,
@@ -128,7 +360,40 @@
     "text": "Inclined to be gloomy and might be more so",
     "enumeration": "6"
    },
-   "solution": "MOROSE"
+   "solution": "MOROSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inclined to be gloomy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "might be",
+       "at": 26,
+       "note": "might be suggests another possible form, so the letters may be arranged differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "more so",
+       "at": 35
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person tends towards low spirits and could easily sink further.",
+     "walkthrough": "'More so' reads as 'even gloomier', but it is there for its letters.",
+     "definitionFit": "Someone with a sullen, melancholy temperament is given to gloom."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "more"
+    }
+   }
   },
   {
    "number": 9,
@@ -139,10 +404,38 @@
    },
    "length": 8,
    "clue": {
-    "text": "Traveller who shows-the money for his journey",
+    "text": "Traveller who shows the money for his journey",
     "enumeration": "8"
    },
-   "solution": "WAYFARER"
+   "solution": "WAYFARER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Traveller who shows the money for his journey",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Traveller who shows the money for his journey",
+       "at": 0,
+       "note": "the price of a trip can be seen inside the name for this person, just after the road he takes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A passenger holds out the cost of the ticket.",
+     "walkthrough": "The money is shown in the word itself: the charge for a ride stands in the middle of the traveller's name.",
+     "definitionFit": "It is a person who journeys along the road, usually on foot, and the word displays the price of a ticket."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "shows"
+    }
+   }
   },
   {
    "number": 10,
@@ -155,6 +448,30 @@
    "clue": {
     "text": "Guide straight",
     "enumeration": "6"
+   },
+   "solution": "DIRECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Guide",
+      "at": 0,
+      "meaning": "a verb: to show somebody the way or manage what they do"
+     },
+     {
+      "text": "straight",
+      "at": 6,
+      "meaning": "going by the shortest line, with no detour"
+     }
+    ],
+    "explanation": {
+     "surface": "A guide is honest, or is told to keep to a line.",
+     "walkthrough": "'Guide' looks like a noun, a person leading a party; it is a verb here.",
+     "definitionFit": "To steer someone is the verb, and a route with no bends is the adjective."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Guide"
+    }
    }
   },
   {
@@ -169,7 +486,34 @@
     "text": "Often the herald of a storm",
     "enumeration": "8"
    },
-   "solution": "RAINDROP"
+   "solution": "RAINDROP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Often the herald of a storm",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Often the herald of a storm",
+       "at": 0,
+       "note": "the messenger is a small wet thing, the first of many to fall from a dark sky"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A messenger comes ahead to announce rough weather.",
+     "walkthrough": "'Herald' suggests a person with a trumpet; this one is a first splash of water.",
+     "definitionFit": "The first splash of water from the sky gives warning that a downpour is on its way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "herald"
+    }
+   }
   },
   {
    "number": 12,
@@ -183,7 +527,49 @@
     "text": "In a cry this is wily",
     "enumeration": "3"
    },
-   "solution": "ART"
+   "solution": "AFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In a cry this is wily",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in says that the wanted letters sit inside another word, so taking away what surrounds them leaves them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wily",
+       "at": 17,
+       "gives": "CRAFTY",
+       "note": "crafty means wily or cunning"
+      },
+      {
+       "words": "a cry",
+       "at": 3,
+       "gives": "CRY",
+       "note": "a cry gives its own three letters, split around the outside"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A shout conceals something cunning.",
+     "walkthrough": "'This' is the answer itself: put it in a 'cry' and the result is a word for 'wily'. No separate word gives its ordinary meaning, towards the stern of a ship.",
+     "definitionFit": "The clue describes the word by what it does: placed within a shout, it produces a synonym of cunning."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cry"
+    }
+   }
   },
   {
    "number": 13,
@@ -197,7 +583,33 @@
     "text": "Deliberate",
     "enumeration": "6"
    },
-   "solution": "WILFUL"
+   "solution": "WILFUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deliberate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Deliberate",
+       "at": 0,
+       "note": "an adjective here, describing something done on purpose"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain definition with no wordplay. The word could also be a verb, to ponder, but the adjective is wanted.",
+     "definitionFit": "Both describe an act done on purpose, as in damage that was no accident."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Deliberate"
+    }
+   }
   },
   {
    "number": 14,
@@ -211,7 +623,35 @@
     "text": "One who should work in the sun",
     "enumeration": "8"
    },
-   "solution": "HAYMAKER"
+   "solution": "HAYMAKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who should work in the sun",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One who should work in the sun",
+       "at": 0,
+       "note": "a proverb advises a certain farm job while the weather is fine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone ought to be doing a job outdoors in fine weather.",
+     "walkthrough": "It rests on the proverb 'make hay while the sun shines', which tells you to act while conditions are good.",
+     "definitionFit": "The proverb tells this farm worker, who cuts and dries grass, to get on while the weather is fine."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "should"
+    }
+   }
   },
   {
    "number": 15,
@@ -225,7 +665,12 @@
     "text": "Ask for one and housemaid's use",
     "enumeration": "3"
    },
-   "solution": "MOP"
+   "solution": "MOP",
+   "annotationWithheld": {
+    "why": "'Ask for one and housemaid's use': the words 'Ask for one and' are stray, run in from 7 down ('Ask for one and depart!'); only 'housemaid's use' fits the answer, and there is no scan to show what this clue printed",
+    "clue": "Ask for one and housemaid's use",
+    "answer": "MOP"
+   }
   },
   {
    "number": 16,
@@ -239,7 +684,33 @@
     "text": "Mixed collections",
     "enumeration": "7"
    },
-   "solution": "MEDLEYS"
+   "solution": "MEDLEYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mixed collections",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mixed collections",
+       "at": 0,
+       "note": "assortments of different things put together, such as several tunes run into one piece"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain definition with no wordplay: 'Mixed' describes the collections and does not signal an anagram.",
+     "definitionFit": "Each is an assortment of varied items, such as several songs played as one piece."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mixed"
+    }
+   }
   },
   {
    "number": 17,
@@ -253,7 +724,32 @@
     "text": "Period",
     "enumeration": "3"
    },
-   "solution": "ERA"
+   "solution": "ERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Period",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Period",
+       "at": 0,
+       "note": "a long stretch of history, often named after a ruler or an event"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain definition with no wordplay.",
+     "definitionFit": "Both mean a stretch of history, such as the Victorian age."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 18,
@@ -267,7 +763,12 @@
     "text": "Apparently a claim to be in the newspaper world",
     "enumeration": "7"
    },
-   "solution": "IMPRESS"
+   "solution": "IMPRESS",
+   "annotationWithheld": {
+    "why": "'Apparently a claim to be in the newspaper world': every word belongs to the wordplay (I'M + PRESS, a journalist's claim), and no word of the clue defines the answer",
+    "clue": "Apparently a claim to be in the newspaper world",
+    "answer": "IMPRESS"
+   }
   },
   {
    "number": 19,
@@ -280,7 +781,41 @@
    "clue": {
     "text": "China fish? A mixture"
    },
-   "solution": "MINGLING"
+   "solution": "MINGLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A mixture",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "China",
+       "at": 0,
+       "gives": "MING",
+       "note": "Ming is porcelain from the Chinese dynasty of that name"
+      },
+      {
+       "words": "fish",
+       "at": 6,
+       "gives": "LING",
+       "note": "a ling is a long, slender sea fish related to the cod"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether an odd assortment is a fish from China.",
+     "walkthrough": "'China' looks like the country; it is the porcelain.",
+     "definitionFit": "Both name a blending together of different things or people."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "China"
+    }
+   }
   },
   {
    "number": 20,
@@ -294,7 +829,32 @@
     "text": "A deserter",
     "enumeration": "8"
    },
-   "solution": "RENEGADE"
+   "solution": "RENEGADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A deserter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A deserter",
+       "at": 0,
+       "note": "a person who abandons a cause, party or faith, often to join the other side"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain definition with no wordplay.",
+     "definitionFit": "Each is a turncoat who abandons a cause or an army."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -308,7 +868,12 @@
     "text": "Mice pens\" (anag.)",
     "enumeration": "8"
    },
-   "solution": "SPECIMEN"
+   "solution": "SPECIMEN",
+   "annotationWithheld": {
+    "why": "'Mice pens (anag.)': the clue is only the anagram's letters and its label, and no word defines the answer",
+    "clue": "Mice pens\" (anag.)",
+    "answer": "SPECIMEN"
+   }
   },
   {
    "number": 22,
@@ -322,7 +887,12 @@
     "text": "Mendelssohn compose human one",
     "enumeration": "7"
    },
-   "solution": "WEDDING"
+   "solution": "WEDDING",
+   "annotationWithheld": {
+    "why": "'Mendelssohn compose human one': the clue is garbled ('compose human' is not what the paper can have printed), and there is no scan to read it from; it presumably refers to Mendelssohn's Wedding March",
+    "clue": "Mendelssohn compose human one",
+    "answer": "WEDDING"
+   }
   },
   {
    "number": 23,
@@ -335,6 +905,35 @@
    "clue": {
     "text": "A cat has one but a kitten two",
     "enumeration": "8"
+   },
+   "solution": "SYLLABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A cat has one but a kitten two",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A cat has one but a kitten two",
+       "at": 0,
+       "note": "count the beats when the names of the animals are spoken, and leave the animals themselves alone"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grown cat owns only one of something, while its young has a pair.",
+     "walkthrough": "The clue is about the words 'cat' and 'kitten', not the animals, so parts of the body lead nowhere.",
+     "definitionFit": "The word 'cat' is spoken in a single beat and 'kitten' in a pair of them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "has"
+    }
    }
   },
   {
@@ -346,10 +945,36 @@
    },
    "length": 6,
    "clue": {
-    "text": "These fine fellows may have held their land by 29 acres",
+    "text": "These fine fellows may have held their land by 29 across",
     "enumeration": "6"
    },
-   "solution": "YEOMEN"
+   "solution": "YEOMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "These fine fellows may have held their land by 29 across",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "These fine fellows may have held their land by 29 across",
+       "at": 0,
+       "note": "small farmers of old England, whose right to their fields could rest on the manor's records"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some splendid chaps may once have owned a stretch of ground.",
+     "walkthrough": "The clue sends you to 29 across, an old form of land tenure. 'Fine fellows' recalls the sturdy, loyal reputation of these countrymen.",
+     "definitionFit": "These were small farmers of old England, ranking below the gentry, who worked land of their own."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -363,7 +988,32 @@
     "text": "Arrangement",
     "enumeration": "6"
    },
-   "solution": "LAYOUT"
+   "solution": "LAYOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Arrangement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Arrangement",
+       "at": 0,
+       "note": "the way the parts of something are set out, as on a page or in a garden"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain definition with no wordplay.",
+     "definitionFit": "Both mean the way things are set out, as in the plan of a page or garden."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -377,7 +1027,35 @@
     "text": "He sounds literary but his interests are racial in a way",
     "enumeration": "6"
    },
-   "solution": "ROOKIE"
+   "solution": "BOOKIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He sounds literary but his interests are racial in a way",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He sounds literary but his interests are racial in a way",
+       "at": 0,
+       "note": "his name suggests a reader of novels, but the races he follows are run by horses"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man seems well read but is preoccupied with race.",
+     "walkthrough": "'Racial' is stretched to mean 'to do with races', the sort run by horses. The man takes bets on them, though his name suggests volumes on a shelf.",
+     "definitionFit": "He takes bets at the racecourse, though his title suggests a person fond of reading."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "racial"
+    }
+   }
   },
   {
    "number": 27,
@@ -391,7 +1069,35 @@
     "text": "Famous explorer covering three points of the compass",
     "enumeration": "6"
    },
-   "solution": "NANSEN"
+   "solution": "NANSEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Famous explorer covering three points of the compass",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Famous explorer covering three points of the compass",
+       "at": 0,
+       "note": "his surname is spelt almost wholly with the initials of three of the four main directions"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A celebrated traveller journeys in three different directions.",
+     "walkthrough": "Fridtjof, the Norwegian Arctic explorer, has a surname in which every letter but A is N, S or E, the initials of north, south and east.",
+     "definitionFit": "He was the Norwegian who crossed Greenland and drifted across the Arctic in the ship Fram."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "covering"
+    }
+   }
   },
   {
    "number": 28,
@@ -405,7 +1111,30 @@
     "text": "A pet to follow",
     "enumeration": "3"
    },
-   "solution": "DOG"
+   "solution": "DOG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A pet",
+      "at": 0,
+      "meaning": "a domestic animal, the kind that barks"
+     },
+     {
+      "text": "to follow",
+      "at": 6,
+      "meaning": "to trail somebody closely and persistently"
+     }
+    ],
+    "explanation": {
+     "surface": "An animal is chosen to walk behind its owner.",
+     "walkthrough": "It reads as one phrase, a pet that trails behind you; cut it in two and each half means the same word.",
+     "definitionFit": "One is the household animal that barks; the other is the verb for trailing someone's footsteps."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "follow"
+    }
+   }
   },
   {
    "number": 29,
@@ -419,7 +1148,32 @@
     "text": "Manorial tenure",
     "enumeration": "8"
    },
-   "solution": "COPYHOLD"
+   "solution": "COPYHOLD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Manorial tenure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Manorial tenure",
+       "at": 0,
+       "note": "a way of holding land from the lord of a manor, proved by a transcript of the manor court's roll"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain definition with no wordplay. This English form of landholding was abolished in the 1920s.",
+     "definitionFit": "Tenants held land from the lord of the manor, their proof being a transcript of the court roll."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 30,
@@ -433,7 +1187,33 @@
     "text": "The Boer might call it a stoep",
     "enumeration": "6"
    },
-   "solution": "LOGGIA"
+   "solution": "LOGGIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Boer might call it a stoep",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The Boer might call it a stoep",
+       "at": 0,
+       "note": "a stoep is the South African word for a veranda, so an open-sided gallery is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Dutch-descended South African has his own word for something.",
+     "walkthrough": "'Stoep' is Afrikaans for a raised veranda at the front of a house; the answer is an Italian word for something similar.",
+     "definitionFit": "Both are roofed, open-sided places along a house, like a veranda."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 31,
@@ -447,7 +1227,32 @@
     "text": "It fools you, of course",
     "enumeration": "8"
    },
-   "solution": "DELUSION"
+   "solution": "DELUSION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It fools you, of course",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It fools you, of course",
+       "at": 0,
+       "note": "a false belief that takes in the person who holds it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is bound to make an idiot of you.",
+     "definitionFit": "It is a false belief, so whoever holds it is deceived."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 32,
@@ -461,7 +1266,34 @@
     "text": "Significant touches",
     "enumeration": "6"
    },
-   "solution": "NUDGES"
+   "solution": "NUDGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Significant touches",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Significant touches",
+       "at": 0,
+       "note": "small pushes with the elbow that carry a hint or a warning"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Small details turn out to matter a great deal.",
+     "walkthrough": "'Significant' here means carrying a message, as when one person's elbow quietly alerts another.",
+     "definitionFit": "They are light pokes with the elbow that pass on a private hint."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "touches"
+    }
+   }
   }
  ]
 }
