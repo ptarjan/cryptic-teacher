@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -420,10 +421,32 @@
     "enumeration": "6"
    },
    "solution": "STRUCK",
-   "annotationWithheld": {
-    "why": "Held as 'Trucks having stopped work': TRUCKS is an anagram of the answer and 'having stopped work' defines it, but no word signals the anagram.",
-    "clue": "Trucks having stopped work",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "having stopped work",
+      "at": 7
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Trucks",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out, so these six letters are simply rearranged"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fleet of lorries has broken down or finished for the day.",
+     "walkthrough": "It looks as if vehicles have broken down, but the people who stopped work are employees in a dispute.",
+     "definitionFit": "Employees who have walked out in an industrial dispute have downed tools."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Trucks"
+    }
    }
   },
   {
