@@ -15,8 +15,57 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 24 answers the paper printed",
+  "printed": {
+   "1-across": "COMETO",
+   "2-down": "MOONSHINE",
+   "3-down": "TEAR",
+   "4-across": "WARWICKS",
+   "5-down": "APOSTATE",
+   "6-down": "WETBLANKET",
+   "7-down": "CHAIN",
+   "9-down": "STRIP",
+   "10-across": "ODORANT",
+   "12-across": "CASH",
+   "13-across": "DIRTYLINEN",
+   "15-across": "RAILER",
+   "16-across": "STANDBY",
+   "17-down": "BYSTANDER",
+   "18-down": "SUITCASE",
+   "20-across": "DECORUM",
+   "21-across": "LESSEE",
+   "22-down": "HAMPER",
+   "25-down": "LAIRD",
+   "26-across": "MACE",
+   "27-down": "LAME",
+   "28-across": "PRIMULA",
+   "30-across": "RADISHES",
+   "31-across": "TERROR"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "COOLCARD",
+    "sure": 93,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "REPEATER",
+    "sure": 98,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "POPPY",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -36,7 +85,29 @@
      }
     ]
    },
-   "solution": "COMETO"
+   "solution": "COMETO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Recover",
+      "at": 0,
+      "meaning": "to regain consciousness after a faint"
+     },
+     {
+      "text": "reach",
+      "at": 8,
+      "meaning": "to arrive at a place, or amount to a figure"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two verbs run together like one instruction to stretch out again; separate them and each gives the same phrase.",
+     "definitionFit": "A patient regains consciousness, and a road or a bill arrives at a place or total."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reach"
+    }
+   }
   },
   {
    "number": 1,
@@ -55,6 +126,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "COOLCARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dealt with an icy hand",
+      "at": 0,
+      "meaning": "a playing card given out by freezing fingers would be chilly"
+     },
+     {
+      "text": "someone with nerve",
+      "at": 26,
+      "meaning": "old British slang for a calmly impudent person"
+     }
+    ],
+    "explanation": {
+     "surface": "A bold person has given somebody a frosty reception.",
+     "walkthrough": "'Dealt with' looks like 'treated', but the dealing is done at a card table; 'card' is also old slang for a character.",
+     "definitionFit": "A playing card from a freezing hand would be chilly, and a calmly audacious person was called this in British slang."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Dealt"
+    }
    }
   },
   {
@@ -69,7 +165,31 @@
     "text": "Nonsense still made illegally in Ireland",
     "enumeration": "9"
    },
-   "solution": "MOONSHINE"
+   "solution": "MOONSHINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nonsense",
+      "at": 0,
+      "meaning": "foolish talk or ideas"
+     },
+     {
+      "text": "still made illegally in Ireland",
+      "at": 9,
+      "meaning": "spirit from an unlicensed still, as poteen is in Ireland"
+     }
+    ],
+    "explanation": {
+     "surface": "The Irish go on turning out rubbish against the law.",
+     "walkthrough": "'Still' looks like 'even now', but it hints at the apparatus for distilling whiskey.",
+     "definitionFit": "It means foolish talk, and also liquor distilled secretly without a licence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "still"
+    }
+   }
   },
   {
    "number": 3,
@@ -83,7 +203,30 @@
     "text": "Drop in rent",
     "enumeration": "4"
    },
-   "solution": "TEAR"
+   "solution": "TEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drop",
+      "at": 0,
+      "meaning": "a bead of liquid from the eye"
+     },
+     {
+      "text": "rent",
+      "at": 8,
+      "meaning": "a rip, as in torn cloth"
+     }
+    ],
+    "explanation": {
+     "surface": "A landlord is charging less for a flat.",
+     "walkthrough": "'Rent' looks like a tenant's payment, but it is a rip. The two senses are pronounced differently.",
+     "definitionFit": "A weeping eye sheds one, and a rip in cloth is another word spelt the same way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rent"
+    }
+   }
   },
   {
    "number": 4,
@@ -97,7 +240,48 @@
     "text": "County involved in struggle over candles",
     "enumeration": "8"
    },
-   "solution": "WARWICKS"
+   "solution": "WARWICKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "County",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 28,
+       "note": "over places one piece ahead of the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "struggle",
+       "at": 19,
+       "gives": "WAR",
+       "note": "a war is a long armed struggle"
+      },
+      {
+       "words": "candles",
+       "at": 33,
+       "gives": "WICKS",
+       "note": "wicks are the burning strings, standing here for the whole candles"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A local authority is caught up in a dispute about lighting supplies.",
+     "walkthrough": "The county is in the English Midlands, and its name appears here in the short form used in addresses.",
+     "definitionFit": "This is the usual written abbreviation of Warwickshire, an English shire."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
+   }
   },
   {
    "number": 5,
@@ -108,10 +292,47 @@
    },
    "length": 8,
    "clue": {
-    "text": "Lapsedbelieverajobconsumed",
+    "text": "Lapsed believer a job consumed",
     "enumeration": "8"
    },
-   "solution": "APOSTATE"
+   "solution": "APOSTATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lapsed believer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 16
+      },
+      {
+       "words": "job",
+       "at": 18,
+       "gives": "POST",
+       "note": "a post is a position of employment"
+      },
+      {
+       "words": "consumed",
+       "at": 22,
+       "gives": "ATE",
+       "note": "ate means consumed food"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Work took over the life of someone who used to go to church.",
+     "definitionFit": "Someone who has abandoned their religion is called this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "consumed"
+    }
+   }
   },
   {
    "number": 6,
@@ -131,7 +352,31 @@
      }
     ]
    },
-   "solution": "WETBLANKET"
+   "solution": "WETBLANKET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kill-joy",
+      "at": 0,
+      "meaning": "a person who spoils other people's fun"
+     },
+     {
+      "text": "used to make smoke signals",
+      "at": 9,
+      "meaning": "a damp cover held over a fire lets the smoke out in puffs"
+     }
+    ],
+    "explanation": {
+     "surface": "A spoilsport was once employed sending messages from a hilltop fire.",
+     "walkthrough": "'Used' seems to describe the spoilsport's past work; it really describes an object held over a fire.",
+     "definitionFit": "One is a person who dampens the fun, the other a damp cloth for controlling puffs from a fire."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "used"
+    }
+   }
   },
   {
    "number": 7,
@@ -145,7 +390,41 @@
     "text": "Bond has tea at home",
     "enumeration": "5"
    },
-   "solution": "CHAIN"
+   "solution": "CHAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bond",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "tea",
+       "at": 9,
+       "gives": "CHA",
+       "note": "cha is an informal British word for tea, from Chinese"
+      },
+      {
+       "words": "at home",
+       "at": 13,
+       "gives": "IN",
+       "note": "if you are at home you are in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "James, the secret agent, is having a cuppa in his own house.",
+     "walkthrough": "'Bond' looks like the fictional spy 007, but it is an ordinary noun for something that ties.",
+     "definitionFit": "A bond can be a shackle or fetter that holds a prisoner."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bond"
+    }
+   }
   },
   {
    "number": 8,
@@ -156,8 +435,55 @@
    },
    "length": 6,
    "clue": {
-    "text": "Day one went to New york looking glossy",
+    "text": "Day one went to New York looking glossy",
     "enumeration": "6"
+   },
+   "solution": "SATINY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "looking glossy",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "went to",
+       "at": 8,
+       "note": "went to brings the earlier pieces up against the next one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Day",
+       "at": 0,
+       "gives": "SAT",
+       "note": "Sat is the short form of Saturday"
+      },
+      {
+       "words": "one",
+       "at": 4,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "New York",
+       "at": 16,
+       "gives": "NY"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "On the first day of a trip, somebody arrived in America all sleek and polished.",
+     "walkthrough": "'Day one' looks like the start of a trip, but the two words are separate pieces.",
+     "definitionFit": "Fabric with the sheen of satin has a smooth, shiny surface."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Day"
+    }
    }
   },
   {
@@ -172,7 +498,47 @@
     "text": "Take off on journey south",
     "enumeration": "5"
    },
-   "solution": "STRIP"
+   "solution": "STRIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Take off",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 9,
+       "note": "on sets one piece on top of the other in a down answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "south",
+       "at": 20,
+       "gives": "S"
+      },
+      {
+       "words": "journey",
+       "at": 12,
+       "gives": "TRIP",
+       "note": "a trip is a journey"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plane leaves the runway, bound for warmer places.",
+     "walkthrough": "'Take off' looks like a plane leaving the ground, but it is about removing clothes.",
+     "definitionFit": "To undress is to remove what you are wearing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "off"
+    }
+   }
   },
   {
    "number": 10,
@@ -186,7 +552,36 @@
     "text": "Please do go on being smelly",
     "enumeration": "7"
    },
-   "solution": "ODORANT"
+   "solution": "ODORANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "being smelly",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "O DO RANT",
+     "parts": [
+      {
+       "words": "Please do go on",
+       "at": 0,
+       "note": "an old-fashioned plea urging someone to keep holding forth at length"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone politely encourages another person to carry on stinking.",
+     "walkthrough": "'Go on' looks like 'continue', but here it means to talk loudly and at length; the plea starts with a poetic exclamation.",
+     "definitionFit": "Something that gives off a scent, pleasant or not, can be described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "go"
+    }
+   }
   },
   {
    "number": 11,
@@ -199,6 +594,41 @@
    "clue": {
     "text": "Survive tenth man to be dismissed",
     "enumeration": "7"
+   },
+   "solution": "OUTLAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Survive",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to be dismissed",
+       "at": 18,
+       "gives": "OUT",
+       "note": "in cricket a batsman who is dismissed is out"
+      },
+      {
+       "words": "tenth man",
+       "at": 8,
+       "gives": "LAST",
+       "note": "a cricket innings ends when the tenth wicket falls, so the tenth man to go is the last"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hangs on in a firm after nine colleagues have already been sacked.",
+     "walkthrough": "The sacking is cricket: a side has eleven batsmen, and once ten have gone the innings is over.",
+     "definitionFit": "To survive others is to live or endure longer than they do."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dismissed"
+    }
    }
   },
   {
@@ -213,7 +643,42 @@
     "text": "Necessary to make accountant keep quiet",
     "enumeration": "4"
    },
-   "solution": "CASH"
+   "solution": "CASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Necessary",
+      "at": 0,
+      "note": "a noun here: 'the necessary' is informal British English for the money needed"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "accountant",
+       "at": 18,
+       "gives": "CA",
+       "note": "CA stands for chartered accountant"
+      },
+      {
+       "words": "keep quiet",
+       "at": 29,
+       "gives": "SH",
+       "note": "sh is what you say to tell someone to be silent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bookkeeper has to be silenced.",
+     "walkthrough": "'Necessary' reads as an adjective, but it is a noun, as in 'have you got the necessary?'",
+     "definitionFit": "In British slang 'the necessary' is the money required for something."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Necessary"
+    }
+   }
   },
   {
    "number": 13,
@@ -233,7 +698,35 @@
      }
     ]
    },
-   "solution": "DIRTYLINEN"
+   "solution": "DIRTYLINEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Washing not to be aired in the open",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Washing not to be aired in the open",
+       "at": 0,
+       "note": "the laundry is private scandal, which the proverb says should not be displayed in public"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some laundry has to be dried indoors rather than on the line.",
+     "walkthrough": "'Aired' suggests drying clothes; here it means made public. The proverb warns against washing such things in public.",
+     "definitionFit": "The phrase stands for embarrassing private matters that ought to be kept from outsiders."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "aired"
+    }
+   }
   },
   {
    "number": 14,
@@ -256,6 +749,12 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SETOFCLUBS",
+   "annotationWithheld": {
+    "why": "Held as 'Completesuit goes equipmentfor going course': 'goes' and 'going' are garbled in the feed (perhaps 'gives' and 'golfing') and there is no scan to read the printed words from. The answer is a double definition, a complete suit of cards and golfing equipment.",
+    "clue": "Completesuit goes equipmentfor going course",
+    "answer": "SETOFCLUBS"
    }
   },
   {
@@ -270,7 +769,31 @@
     "text": "Scolder of traveller from Euston",
     "enumeration": "6"
    },
-   "solution": "RAILER"
+   "solution": "RAILER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scolder",
+      "at": 0,
+      "meaning": "one who complains bitterly at others"
+     },
+     {
+      "text": "traveller from Euston",
+      "at": 11,
+      "meaning": "Euston is a London train station, so this passenger goes by train"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody tells off a passenger who has come from a London station.",
+     "walkthrough": "Euston is a big London railway station; the second sense is a whimsical coinage for a person who uses the trains.",
+     "definitionFit": "To rail is to complain angrily, and the coinage treats a train passenger as one who goes by rail."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "traveller"
+    }
+   }
   },
   {
    "number": 16,
@@ -290,7 +813,30 @@
      }
     ]
    },
-   "solution": "STANDBY"
+   "solution": "STANDBY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Support",
+      "at": 0,
+      "meaning": "to stay loyal to someone in trouble"
+     },
+     {
+      "text": "available deputy",
+      "at": 8,
+      "meaning": "a substitute kept ready in case of need"
+     }
+    ],
+    "explanation": {
+     "surface": "Voters are urged to back a second-in-command who happens to be free.",
+     "walkthrough": "'Support' appears to govern 'deputy', but the verb and the noun phrase are separate definitions.",
+     "definitionFit": "Loyal friends remain at your side, and an understudy or reserve waits ready to step in."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Support"
+    }
+   }
   },
   {
    "number": 17,
@@ -301,10 +847,44 @@
    },
    "length": 9,
    "clue": {
-    "text": "Barts deny cutting up a spec-later",
+    "text": "Barts deny cutting up a spectator",
     "enumeration": "9"
    },
-   "solution": "BYSTANDER"
+   "solution": "BYSTANDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a spectator",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "cutting up",
+       "at": 11,
+       "note": "cutting something up leaves it in bits, so the letters are to be put together differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Barts deny",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A London hospital says it did not operate on somebody who was only watching.",
+     "walkthrough": "Barts is the nickname of St Bartholomew's Hospital in London, which makes 'cutting up' sound like surgery.",
+     "definitionFit": "A person who watches an event without taking part is an onlooker."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "cutting"
+    }
+   }
   },
   {
    "number": 18,
@@ -318,7 +898,41 @@
     "text": "Bag two legal actions",
     "enumeration": "8"
    },
-   "solution": "SUITCASE"
+   "solution": "SUITCASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bag",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "two legal actions",
+       "at": 4,
+       "gives": "SUIT",
+       "note": "a suit is an action brought in a court of law"
+      },
+      {
+       "words": "two legal actions",
+       "at": 4,
+       "gives": "CASE",
+       "note": "a case is another action heard in court"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lawyer succeeds in landing a pair of court proceedings.",
+     "walkthrough": "'Bag' looks like a verb meaning to secure, but it is a noun, a piece of luggage.",
+     "definitionFit": "It is a piece of luggage for carrying clothes on a journey."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bag"
+    }
+   }
   },
   {
    "number": 19,
@@ -331,6 +945,31 @@
    "clue": {
     "text": "Rifle a parrot",
     "enumeration": "8"
+   },
+   "solution": "REPEATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rifle",
+      "at": 0,
+      "meaning": "a gun that fires several shots without being reloaded"
+     },
+     {
+      "text": "a parrot",
+      "at": 6,
+      "meaning": "a bird that says back what it hears"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is robbing a pet bird.",
+     "walkthrough": "'Rifle' looks like a verb meaning to ransack, but it is a gun.",
+     "definitionFit": "One is a gun that fires again and again without reloading; the other is a bird that says things again."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Rifle"
+    }
    }
   },
   {
@@ -345,7 +984,47 @@
     "text": "One month no spirits to order",
     "enumeration": "7"
    },
-   "solution": "DECORUM"
+   "solution": "DECORUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "order",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One month",
+       "at": 0,
+       "gives": "DEC",
+       "note": "Dec is the short form of December"
+      },
+      {
+       "words": "no",
+       "at": 10,
+       "gives": "O",
+       "note": "no is taken as nothing, written as a zero"
+      },
+      {
+       "words": "spirits",
+       "at": 13,
+       "gives": "RUM",
+       "note": "rum is a spirit distilled from sugar cane"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bar goes four weeks without ordering any whisky or gin.",
+     "walkthrough": "'To order' looks like a request to a barman; 'order' is really a noun, as in calling a meeting to order.",
+     "definitionFit": "Proper, seemly behaviour keeps good order in company."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 21,
@@ -359,7 +1038,41 @@
     "text": "Tenant of the French diocese",
     "enumeration": "6"
    },
-   "solution": "LESSEE"
+   "solution": "LESSEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tenant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the French",
+       "at": 10,
+       "gives": "LES",
+       "note": "les is a French word for 'the', used with plurals"
+      },
+      {
+       "words": "diocese",
+       "at": 21,
+       "gives": "SEE",
+       "note": "a see is the area under a bishop"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone rents property from the Church in France.",
+     "walkthrough": "'The French' looks like a description of the diocese, but it asks for the French word for 'the'.",
+     "definitionFit": "A person who holds property under a lease is the one renting it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
+   }
   },
   {
    "number": 22,
@@ -373,7 +1086,30 @@
     "text": "Get in the way of food carrier",
     "enumeration": "6"
    },
-   "solution": "HAMPER"
+   "solution": "HAMPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get in the way of",
+      "at": 0,
+      "meaning": "to hinder or obstruct"
+     },
+     {
+      "text": "food carrier",
+      "at": 18,
+      "meaning": "a large basket, as taken on a picnic"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone blocks the path of a waiter with a tray.",
+     "walkthrough": "The 'food carrier' looks like a waiter, but it is a basket.",
+     "definitionFit": "To impede someone's progress, and a big wicker basket for a picnic."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "carrier"
+    }
+   }
   },
   {
    "number": 23,
@@ -386,6 +1122,30 @@
    "clue": {
     "text": "Girl for remembrance",
     "enumeration": "5"
+   },
+   "solution": "POPPY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Girl",
+      "at": 0,
+      "meaning": "a female first name"
+     },
+     {
+      "text": "for remembrance",
+      "at": 5,
+      "meaning": "the red flower worn in Britain in November to honour the war dead"
+     }
+    ],
+    "explanation": {
+     "surface": "A young woman is somebody to keep in mind.",
+     "walkthrough": "In Britain a red paper flower is worn around 11 November, Remembrance Day, to honour those killed in war.",
+     "definitionFit": "It is a woman's name and also the flower that commemorates the war dead."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "remembrance"
+    }
    }
   },
   {
@@ -399,6 +1159,52 @@
    "clue": {
     "text": "Share a pound on the spot",
     "enumeration": "10"
+   },
+   "solution": "ALLOCATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Share",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 14,
+       "note": "on joins the pieces before it to the piece that comes next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 6
+      },
+      {
+       "words": "pound",
+       "at": 8,
+       "gives": "L",
+       "note": "L is the symbol for the pound sterling, from the Latin libra"
+      },
+      {
+       "words": "the spot",
+       "at": 17,
+       "gives": "LOCATION",
+       "note": "a spot is a place or site"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two people agree to split some money there and then.",
+     "walkthrough": "'On the spot' reads as 'immediately'; split it up, and the spot is simply a place.",
+     "definitionFit": "A share is the portion of something assigned to a person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spot"
+    }
    }
   },
   {
@@ -413,7 +1219,35 @@
     "text": "He's landed north of the border",
     "enumeration": "5"
    },
-   "solution": "LAIRD"
+   "solution": "LAIRD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's landed north of the border",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He's landed north of the border",
+       "at": 0,
+       "note": "landed here means owning land, and the border is the one between England and Scotland"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man's plane has touched down on the far side of a frontier.",
+     "walkthrough": "'Landed' suggests a plane or boat arriving, but it means owning land, as in 'landed gentry'. The border is Scotland's with England.",
+     "definitionFit": "In Scotland this is the title of a man who owns an estate."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "landed"
+    }
+   }
   },
   {
    "number": 26,
@@ -427,7 +1261,41 @@
     "text": "It adds spice to mother church",
     "enumeration": "4"
    },
-   "solution": "MACE"
+   "solution": "MACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It adds spice",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "mother",
+       "at": 17,
+       "gives": "MA",
+       "note": "ma is an informal word for mother"
+      },
+      {
+       "words": "church",
+       "at": 24,
+       "gives": "CE",
+       "note": "CE is the abbreviation for Church of England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something livens up the main place of worship.",
+     "walkthrough": "'Mother church' looks like one phrase, but the two words are separate pieces.",
+     "definitionFit": "The dried outer covering of the nutmeg is used to flavour food."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mother"
+    }
+   }
   },
   {
    "number": 27,
@@ -441,7 +1309,30 @@
     "text": "Halt production of material",
     "enumeration": "4"
    },
-   "solution": "LAME"
+   "solution": "LAME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Halt",
+      "at": 0,
+      "meaning": "an old adjective for someone who limps"
+     },
+     {
+      "text": "production of material",
+      "at": 5,
+      "meaning": "a fabric woven with gold or silver threads"
+     }
+    ],
+    "explanation": {
+     "surface": "A cloth factory is ordered to stop work.",
+     "walkthrough": "'Halt' looks like an order to stop, but it is an old adjective, as in the biblical 'the halt and the blind'. The fabric's name has an accent.",
+     "definitionFit": "It describes someone who walks with difficulty, and, with an accent, is a glittering metallic fabric."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Halt"
+    }
+   }
   },
   {
    "number": 28,
@@ -455,7 +1346,40 @@
     "text": "Flower arrangement in rum pail",
     "enumeration": "7"
    },
-   "solution": "PRIMULA"
+   "solution": "PRIMULA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flower",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "arrangement in",
+       "at": 7,
+       "note": "an arrangement is an ordering of things, so the letters are to be set out in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rum pail",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has put a bouquet in a bucket meant for liquor.",
+     "walkthrough": "'Flower arrangement' looks like a single phrase; only its first word is the definition.",
+     "definitionFit": "This is the botanical name of the genus that includes the primrose and the cowslip."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "arrangement"
+    }
+   }
   },
   {
    "number": 29,
@@ -468,6 +1392,47 @@
    "clue": {
     "text": "Approval of praise in part of theatre",
     "enumeration": "7"
+   },
+   "solution": "PLAUDIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Approval",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "in says that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "part of theatre",
+       "at": 22,
+       "gives": "PIT",
+       "note": "the pit is the area in front of the stage, where the orchestra plays"
+      },
+      {
+       "words": "praise",
+       "at": 12,
+       "gives": "LAUD",
+       "note": "to laud is to praise"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some of the audience are clapping the show.",
+     "definitionFit": "An expression of praise or applause shows that people approve."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "part"
+    }
    }
   },
   {
@@ -482,7 +1447,40 @@
     "text": "Vegetables artist serves up",
     "enumeration": "8"
    },
-   "solution": "RADISHES"
+   "solution": "RADISHES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vegetables",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "artist",
+       "at": 11,
+       "gives": "RA",
+       "note": "RA stands for Royal Academician, a member of the Royal Academy of Arts in London"
+      },
+      {
+       "words": "serves up",
+       "at": 18,
+       "gives": "DISHES",
+       "note": "dishes, as a verb, means puts food on plates"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter puts greens on the table for dinner.",
+     "definitionFit": "These are small, peppery roots eaten in salads."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "artist"
+    }
+   }
   },
   {
    "number": 31,
@@ -496,7 +1494,47 @@
     "text": "Fear to make mistake after tea",
     "enumeration": "6"
    },
-   "solution": "TERROR"
+   "solution": "TERROR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 21,
+       "note": "after says which piece comes later"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tea",
+       "at": 27,
+       "gives": "T",
+       "note": "T sounds like tea and is used as its short form"
+      },
+      {
+       "words": "mistake",
+       "at": 13,
+       "gives": "ERROR",
+       "note": "an error is a mistake"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is anxious about slipping up once the afternoon cuppa is over.",
+     "definitionFit": "Extreme fright is an intense form of the emotion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tea"
+    }
+   }
   }
  ]
 }
