@@ -15,8 +15,121 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-25",
+  "check": "30 entries, 62 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "REGULAR",
+    "sure": 98,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "GALATEA",
+    "sure": 96,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "LOVEMATCH",
+    "sure": 97,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "ROSENCRANTZ",
+    "sure": 99,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "IVY",
+    "sure": 99,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "ELBOW",
+    "sure": 99,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "ROSALBA",
+    "sure": 97,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "BASIC",
+    "sure": 96,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "TOTEM",
+    "sure": 99,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "NEROWOLFE",
+    "sure": 99,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "RUNECRAFT",
+    "sure": 93,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "DEATHONTHENILE",
+    "sure": 99,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "ARCADES",
+    "sure": 98,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "LEGIBLE",
+    "sure": 95,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "ARISTO",
+    "sure": 95,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "MACKENZIE",
+    "sure": 98,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "CIGAR",
+    "sure": 99,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "ELDER",
+    "sure": 93,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "ENOBARBUS",
+    "sure": 98,
+    "flag": false
+   },
+   "25-down": {
+    "answer": "ELD",
+    "sure": 99,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "EASTEND",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +142,31 @@
    "clue": {
     "text": "Customary, and unlike some of Holmes's assistants",
     "enumeration": "7"
+   },
+   "solution": "REGULAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Customary",
+      "at": 0,
+      "meaning": "usual, happening as a matter of habit"
+     },
+     {
+      "text": "unlike some of Holmes's assistants",
+      "at": 15,
+      "meaning": "the street children who help Sherlock Holmes are the Baker Street Irregulars, so someone unlike them lacks the 'ir-'"
+     }
+    ],
+    "explanation": {
+     "surface": "Something is quite usual, which cannot be said of certain helpers of the great detective.",
+     "walkthrough": "Holmes's best-known assistant is Watson, but the clue wants the Baker Street Irregulars, the gang of street urchins he pays to gather information.",
+     "definitionFit": "The first sense is usual or habitual; the second is the opposite of the Irregulars, the Baker Street urchins."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "assistants"
+    }
    }
   },
   {
@@ -42,6 +180,39 @@
    "clue": {
     "text": "Change chronology, and deter a new version",
     "enumeration": "6"
+   },
+   "solution": "REDATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Change chronology",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "new version",
+       "at": 31,
+       "note": "a new version of something is the same material reworked, so these letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "deter a",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Alter the timeline and discourage anyone from bringing out another edition.",
+     "definitionFit": "To assign something to a different time in history is to change its chronology."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "deter"
+    }
    }
   },
   {
@@ -55,6 +226,34 @@
    "clue": {
     "text": "Conceived as flower-seller by GBS",
     "enumeration": "7"
+   },
+   "solution": "GALATEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Conceived as flower-seller by GBS",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Conceived as flower-seller by GBS",
+       "at": 0,
+       "note": "George Bernard Shaw's Pygmalion retells the myth of a sculptor and his statue, with a Cockney flower girl in the statue's place"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "George Bernard Shaw had an idea for a character who sells blooms.",
+     "walkthrough": "The flower-seller is Eliza Doolittle, which does not fit. The name wanted is that of the statue brought to life in the Greek myth, whose part Eliza takes.",
+     "definitionFit": "She is the statue loved by Pygmalion in the myth, whom Shaw reimagined as Eliza Doolittle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Conceived"
+    }
    }
   },
   {
@@ -74,6 +273,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LOVEMATCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No score at tennis between Apelles and Campaspe?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No score at tennis between Apelles and Campaspe?",
+       "at": 0,
+       "note": "the tennis word for nil also describes the feeling between the painter and the woman he married"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two ancient Greeks play tennis and neither has won a point.",
+     "walkthrough": "Campaspe was the mistress of Alexander the Great. The painter Apelles fell for her while painting her portrait, and Alexander gave her up to him; John Lyly wrote a play about it.",
+     "definitionFit": "The couple married for affection, and a tennis contest still at nil could be called the same thing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "score"
+    }
    }
   },
   {
@@ -87,6 +315,35 @@
    "clue": {
     "text": "Danish bit-player (now deceased…)",
     "enumeration": "11"
+   },
+   "solution": "ROSENCRANTZ",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Danish bit-player (now deceased…)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Danish bit-player (now deceased…)",
+       "at": 0,
+       "note": "the minor role is a courtier in Hamlet, and Tom Stoppard's play title announces that he and his companion are dead"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A minor actor from Denmark has passed away.",
+     "walkthrough": "Guildenstern would suit the clue equally well but has twelve letters. Tom Stoppard's play is Rosencrantz and Guildenstern Are Dead.",
+     "definitionFit": "He is a small part in Hamlet, set in Denmark, and is declared dead in Stoppard's title."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bit-player"
+    }
    }
   },
   {
@@ -100,6 +357,45 @@
    "clue": {
     "text": "Wolf is oriental and forbidding",
     "enumeration": "7"
+   },
+   "solution": "ISEGRIM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wolf",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "is",
+       "at": 5
+      },
+      {
+       "words": "oriental",
+       "at": 8,
+       "gives": "E",
+       "note": "oriental means eastern, and E is the abbreviation for east or eastern"
+      },
+      {
+       "words": "forbidding",
+       "at": 21,
+       "gives": "GRIM",
+       "note": "forbidding describes something stern and unwelcoming, which is grim"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wolf from the East looks thoroughly menacing.",
+     "walkthrough": "This is the wolf of the medieval beast fables about Reynard the Fox, also spelt Isengrim.",
+     "definitionFit": "It is the name of the wolf who is Reynard the Fox's enemy in the medieval beast epics."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "forbidding"
+    }
    }
   },
   {
@@ -113,6 +409,33 @@
    "clue": {
     "text": "\"Ye myrtles brown, with-never sere\" (Milton)",
     "enumeration": "3"
+   },
+   "solution": "IVY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Ye myrtles brown, with-never sere\" (Milton)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Ye myrtles brown, with-never sere\" (Milton)",
+       "at": 0,
+       "note": "a quotation with one word missing after 'with': an evergreen climbing plant"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet speaks to brown shrubs and something that never withers.",
+     "walkthrough": "The line is from the opening of Milton's Lycidas. 'Sere' means withered, so the missing plant is an evergreen.",
+     "definitionFit": "It is the evergreen climber missing from the second line of Milton's Lycidas."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -124,8 +447,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "Katherine of France didn'tknowherbilbow from it",
+    "text": "Katherine of France didn't know her bilbow from it",
     "enumeration": "5"
+   },
+   "solution": "ELBOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Katherine of France didn't know her bilbow from it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Katherine of France didn't know her bilbow from it",
+       "at": 0,
+       "note": "in Shakespeare's Henry V the French princess, learning English, mangles the word for the joint in the arm"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A French princess is too ignorant to tell two things apart.",
+     "walkthrough": "In Henry V, Katherine learns the English parts of the body from her maid and says 'bilbow'. The clue also echoes the rude British saying about someone who can't tell his arse from this joint.",
+     "definitionFit": "'Bilbow' is Katherine's mispronunciation of the English name for the arm's joint."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bilbow"
+    }
    }
   },
   {
@@ -139,6 +491,35 @@
    "clue": {
     "text": "Pink-and-white heroine of Victorian fairy story",
     "enumeration": "7"
+   },
+   "solution": "ROSALBA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pink-and-white heroine of Victorian fairy story",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Pink-and-white heroine of Victorian fairy story",
+       "at": 0,
+       "note": "the girl's name joins the Latin words for a pink flower and for white; she is in Thackeray's The Rose and the Ring"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old-fashioned fairy-tale girl has a delicate complexion.",
+     "walkthrough": "'Pink-and-white' looks like a complexion, but it translates her name from Latin: rosa is a rose and alba is white. Thackeray's comic fairy tale came out in 1854.",
+     "definitionFit": "She is the princess in Thackeray's The Rose and the Ring, and her name is Latin for a rose and white."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Pink-and-white"
+    }
    }
   },
   {
@@ -152,6 +533,40 @@
    "clue": {
     "text": "Design of Maya lace reveals shrub",
     "enumeration": "8"
+   },
+   "solution": "MACLEAYA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shrub",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Design of",
+       "at": 0,
+       "note": "a design is a way of arranging things, so these letters are laid out in a different pattern"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Maya lace",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pattern in Central American needlework turns out to show a bush.",
+     "walkthrough": "The plant is the plume poppy, a tall Asian perennial named after the botanist Alexander Macleay. Gardeners would call it a herbaceous plant, so 'shrub' is loose.",
+     "definitionFit": "It is the plume poppy, a tall bushy garden plant from China and Japan."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Design"
+    }
    }
   },
   {
@@ -171,6 +586,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "DRLIVESEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "patron of Jim Hawkins",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "organized",
+       "at": 10,
+       "note": "to organize things is to arrange them, so these letters are put into a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Diversely",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The boy hero of Treasure Island has a backer whose affairs are arranged in many ways.",
+     "walkthrough": "Squire Trelawney also has nine letters and fits 'patron', but the letters of 'Diversely' point to the other gentleman who takes Jim to sea in Stevenson's Treasure Island.",
+     "definitionFit": "In Treasure Island he is the physician and magistrate who protects young Jim and joins the voyage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "organized"
+    }
    }
   },
   {
@@ -184,6 +633,31 @@
    "clue": {
     "text": "Fundamental sort of spin proposed by Ivor Richards?",
     "enumeration": "5"
+   },
+   "solution": "BASIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fundamental",
+      "at": 0,
+      "meaning": "forming the foundation of something, elementary"
+     },
+     {
+      "text": "sort of spin proposed by Ivor Richards?",
+      "at": 12,
+      "meaning": "spin on a ball is 'English' in American usage, and the critic I. A. Richards promoted a simplified form of the English language"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone called Richards recommends an essential way of making a cricket ball turn.",
+     "walkthrough": "Ivor Richards sounds like the cricketer Viv Richards, but he is the critic I. A. Richards, champion of Basic English. Americans call the spin put on a billiard ball 'English'.",
+     "definitionFit": "It means elementary, and it is also the kind of simplified English, of 850 words, that Richards championed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "spin"
+    }
    }
   },
   {
@@ -197,6 +671,35 @@
    "clue": {
     "text": "Sort of pole position held by H. Allen Smith was low",
     "enumeration": "5"
+   },
+   "solution": "TOTEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sort of pole position held by H. Allen Smith was low",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sort of pole position held by H. Allen Smith was low",
+       "at": 0,
+       "note": "not the front of a motor-racing grid: the American humorist's 1941 book title makes him the low man on a carved Native American post"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A racing driver called Smith had a disappointing place on the starting grid.",
+     "walkthrough": "'Pole position' suggests motor racing, but the words split after 'pole'. H. Allen Smith was an American humorist whose bestseller was Low Man on a Totem Pole.",
+     "definitionFit": "It names the carved tribal pole on which Smith's book title places him as the low man."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "position"
+    }
    }
   },
   {
@@ -216,6 +719,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "NEROWOLFE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stout fellow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Stout fellow",
+       "at": 0,
+       "note": "not a brave chap: 'Stout' is also the surname of an American crime writer, Rex, and the fellow is his very fat detective"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brave and dependable chap is being praised.",
+     "walkthrough": "Rex Stout wrote the detective stories; his hero weighs a seventh of a ton, so 'Stout' is right as an author and as a description.",
+     "definitionFit": "He is the hugely overweight New York detective created by the novelist Rex Stout."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Stout"
+    }
    }
   },
   {
@@ -239,6 +771,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "REACHMEDOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ill-fitting clothes",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "strange",
+       "at": 13,
+       "note": "strange means odd or out of the ordinary, so these letters appear in an unfamiliar order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Newcomer had",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The new arrival was wearing odd garments that were the wrong size.",
+     "walkthrough": "The British term is for ready-made or second-hand garments, taken down from a shop's peg rather than cut to measure.",
+     "definitionFit": "It is an old British term for garments bought off the peg or second-hand, so not made to measure."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "strange"
+    }
    }
   },
   {
@@ -258,6 +824,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "MASTERMANREADY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Marryat protagonist",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Edwardian liberal",
+       "at": 0,
+       "gives": "MASTERMAN",
+       "note": "C. F. G. Masterman was a Liberal politician and author of The Condition of England (1909)"
+      },
+      {
+       "words": "prepared",
+       "at": 18,
+       "gives": "READY",
+       "note": "prepared means all set to go, or ready"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician of the 1900s has got himself set to play the hero of a Victorian novel.",
+     "walkthrough": "Captain Marryat's Mr Midshipman Easy is the more famous hero, but the castaway story for children, published in 1841, is the one needed.",
+     "definitionFit": "He is the wise old seaman in Captain Marryat's children's novel about a shipwrecked family."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "liberal"
+    }
    }
   },
   {
@@ -274,6 +875,34 @@
     "asPrinted": [
      "24"
     ]
+   },
+   "solution": "RUNECRAFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ability to read the 24 Edda in the original?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ability to read the 24 Edda in the original?",
+       "at": 0,
+       "note": "the Edda is a collection of Old Norse poems, so the skill imagined is with the angular letters of the old Norse alphabet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scholar can manage an ancient Norse poem without a translation.",
+     "walkthrough": "The question mark admits some licence: the surviving manuscript of these Norse poems is written in the Latin alphabet, not in the ancient carved letters.",
+     "definitionFit": "It is skill with the ancient Scandinavian letters, fancifully what an Old Norse text would call for."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "original"
+    }
    }
   },
   {
@@ -293,6 +922,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ADAMBEDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "carpenter",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "First male",
+       "at": 0,
+       "gives": "ADAM",
+       "note": "in the Bible the first man is Adam"
+      },
+      {
+       "words": "Jarrow scholar",
+       "at": 11,
+       "gives": "BEDE",
+       "note": "the Venerable Bede was the monk and historian who lived at Jarrow in north-east England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The earliest man to study at Jarrow worked with wood.",
+     "walkthrough": "'First male Jarrow scholar' reads as one person, but it is two men: one from Genesis and an eighth-century monk. The carpenter is the title character of a George Eliot novel.",
+     "definitionFit": "He is the hero of George Eliot's 1859 novel, a carpenter by trade."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "male"
+    }
    }
   },
   {
@@ -320,6 +984,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "DEATHONTHENILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Antony, Cleopatra and 25 met it (but not in Christie version)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Antony, Cleopatra and 25 met it (but not in Christie version)",
+       "at": 0,
+       "note": "what these three characters of Shakespeare's met was their end, in Egypt; Agatha Christie used the same phrase as the title of a Poirot mystery"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Three figures from ancient history came across something, though not in the form Agatha Christie gave it.",
+     "walkthrough": "'Met it' hints at meeting one's end. Shakespeare's characters perish in Egypt, while Christie's victims are passengers on a river steamer.",
+     "definitionFit": "Shakespeare's trio all perish in Egypt, and the phrase is also the title of Christie's 1937 Poirot novel."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "met"
+    }
    }
   },
   {
@@ -333,6 +1026,31 @@
    "clue": {
     "text": "Miltonian shopping precincts?",
     "enumeration": "7"
+   },
+   "solution": "ARCADES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Miltonian",
+      "at": 0,
+      "meaning": "belonging to the poet John Milton, here the title of a short masque he wrote"
+     },
+     {
+      "text": "shopping precincts?",
+      "at": 10,
+      "meaning": "covered walkways lined with shops"
+     }
+    ],
+    "explanation": {
+     "surface": "The poet of Paradise Lost has some malls named after him.",
+     "walkthrough": "Milton wrote a short entertainment for the Countess of Derby, set among the shepherds of Arcadia, whose title happens to look like the word for covered rows of shops.",
+     "definitionFit": "It is the title of a masque by Milton, and also means covered passages with shops on each side."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Miltonian"
+    }
    }
   },
   {
@@ -346,6 +1064,35 @@
    "clue": {
     "text": "Not necessarily readable",
     "enumeration": "7"
+   },
+   "solution": "LEGIBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not necessarily readable",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not necessarily readable",
+       "at": 0,
+       "note": "'readable' can mean enjoyable to read, which is a different matter from having letters clear enough to make out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A book may turn out to be impossible to get through.",
+     "walkthrough": "The clue seems to describe something hard to decipher, yet the answer is the reverse: the print is clear, but the writing may still be dull.",
+     "definitionFit": "Text can be clear enough to decipher without being enjoyable to read."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "readable"
+    }
    }
   },
   {
@@ -359,6 +1106,34 @@
    "clue": {
     "text": "Sydney Carton saved one",
     "enumeration": "6"
+   },
+   "solution": "ARISTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sydney Carton saved one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sydney Carton saved one",
+       "at": 0,
+       "note": "in Dickens's A Tale of Two Cities he takes the place of a French nobleman at the guillotine; the word is a short, informal one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Carton kept something back for later.",
+     "walkthrough": "Carton goes to the guillotine in place of Charles Darnay, born into the French nobility.",
+     "definitionFit": "Charles Darnay, whom Carton rescues in A Tale of Two Cities, is a French nobleman by birth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "saved"
+    }
    }
   },
   {
@@ -372,6 +1147,35 @@
    "clue": {
     "text": "His best-known work showed a lot of spirit",
     "enumeration": "9"
+   },
+   "solution": "MACKENZIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His best-known work showed a lot of spirit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His best-known work showed a lot of spirit",
+       "at": 0,
+       "note": "the spirit is not courage but strong drink: the famous novel is about a shipload of whisky wrecked off a Scottish island"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artist's most famous creation was full of courage and energy.",
+     "walkthrough": "Compton Mackenzie wrote Whisky Galore, in which Hebridean islanders help themselves to the cargo of a wrecked ship.",
+     "definitionFit": "Compton Mackenzie's most famous novel is Whisky Galore, which has a great deal of liquor in it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spirit"
+    }
    }
   },
   {
@@ -385,6 +1189,41 @@
    "clue": {
     "text": "Weird, for ever, that is",
     "enumeration": "5"
+   },
+   "solution": "EERIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Weird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "ever",
+       "at": 11,
+       "gives": "EER",
+       "note": "ever is shortened by poets to e'er"
+      },
+      {
+       "words": "that is",
+       "at": 17,
+       "gives": "IE",
+       "note": "i.e. is the abbreviation of the Latin id est, meaning 'that is'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is going to be strange until the end of time.",
+     "walkthrough": "'For ever' reads as one phrase, but 'for' only links the definition to the wordplay.",
+     "definitionFit": "Both describe something strange and unsettling, as an uncanny silence is."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "for"
+    }
    }
   },
   {
@@ -398,6 +1237,33 @@
    "clue": {
     "text": "\"What this country needs is a really good five-cent-\"(T.R. Marshall)",
     "enumeration": "5"
+   },
+   "solution": "CIGAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"What this country needs is a really good five-cent-\"(T.R. Marshall)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"What this country needs is a really good five-cent-\"(T.R. Marshall)",
+       "at": 0,
+       "note": "a quotation with its last word missing: the American Vice-President was wishing for a cheap smoke"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician says what would put the nation right, and it costs only a nickel.",
+     "walkthrough": "Thomas R. Marshall was Woodrow Wilson's Vice-President, and is said to have made the remark during a dull Senate debate.",
+     "definitionFit": "It is the missing last word of Marshall's quip, the tobacco product he wanted sold for a nickel."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -411,6 +1277,35 @@
    "clue": {
     "text": "Ivy Compton-Burnett implied he should be better",
     "enumeration": "5"
+   },
+   "solution": "ELDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ivy Compton-Burnett implied he should be better",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ivy Compton-Burnett implied he should be better",
+       "at": 0,
+       "note": "one of this novelist's titles joins people senior in age with their 'betters', as the stock phrase does"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A novelist hinted that a certain man ought to improve his behaviour.",
+     "walkthrough": "Ivy Compton-Burnett's novel of 1944 is Elders and Betters, so the title implies that a person of the first kind is also one of the second.",
+     "definitionFit": "Her title Elders and Betters suggests that a senior person ought to be a superior one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "better"
+    }
    }
   },
   {
@@ -424,6 +1319,33 @@
    "clue": {
     "text": "Repentant Roman turncoat who suffered 17",
     "enumeration": "9"
+   },
+   "solution": "ENOBARBUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Repentant Roman turncoat who suffered 17",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Repentant Roman turncoat who suffered 17",
+       "at": 0,
+       "note": "in Shakespeare's Antony and Cleopatra, Antony's friend goes over to Caesar, then dies of remorse in Egypt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Roman who changed sides was sorry for it and came to a bad end.",
+     "walkthrough": "He is the blunt soldier who describes Cleopatra's barge, 'like a burnished throne'. The clue is a plain description leaning on the answer to 17 across.",
+     "definitionFit": "He deserts Antony for Caesar in Shakespeare's play, then dies broken-hearted with shame."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -437,6 +1359,33 @@
    "clue": {
     "text": "Vastness, and Age, and Memories of-!\" (E.A. Poe)",
     "enumeration": "3"
+   },
+   "solution": "ELD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vastness, and Age, and Memories of-!\" (E.A. Poe)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Vastness, and Age, and Memories of-!\" (E.A. Poe)",
+       "at": 0,
+       "note": "a quotation with its last word missing: a poetic, archaic word for times long past"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet is moved by something huge, ancient and full of the past.",
+     "walkthrough": "The line comes from Poe's poem The Coliseum, about the ruined amphitheatre in Rome.",
+     "definitionFit": "It is the archaic word for olden times that completes Poe's line in The Coliseum."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -456,6 +1405,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "EASTEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Location of chancel",
+      "at": 0,
+      "meaning": "the chancel, holding the altar, is traditionally at the side of a church facing the sunrise"
+     },
+     {
+      "text": "familiar to Hawksmoor",
+      "at": 20,
+      "meaning": "the architect Nicholas Hawksmoor built several churches in this part of London, among them Christ Church, Spitalfields"
+     }
+    ],
+    "explanation": {
+     "surface": "An architect knows exactly where to find the altar part of a church.",
+     "walkthrough": "Nicholas Hawksmoor was the baroque architect of Christ Church, Spitalfields and St Anne's, Limehouse, both in the working-class district of London beside the docks.",
+     "definitionFit": "The altar traditionally stands at that side of a church, and the London district has several Hawksmoor churches."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Location"
+    }
    }
   },
   {
@@ -469,6 +1443,40 @@
    "clue": {
     "text": "Spenserian adverb confusing to he-man",
     "enumeration": "7"
+   },
+   "solution": "NATHEMO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spenserian adverb",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "confusing",
+       "at": 18,
+       "note": "to confuse things is to jumble them up, so these letters are put out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to he-man",
+       "at": 28
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A word from an old poet baffles a muscular chap.",
+     "walkthrough": "This is an archaic word found in Edmund Spenser's The Faerie Queene, meaning 'never the more'. With such a rare word, rely on the letters and the crossings.",
+     "definitionFit": "It is an old adverb, meaning 'never the more', that Edmund Spenser used in his poetry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "confusing"
+    }
    }
   }
  ]

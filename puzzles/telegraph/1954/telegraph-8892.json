@@ -15,8 +15,75 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-25",
+  "check": "40 entries, 72 crossings, 0 conflicts, agrees with the 32 answers the paper printed",
+  "printed": {
+   "1-down": "GALORE",
+   "2-down": "WENTAT",
+   "3-down": "BORZOI",
+   "5-down": "GINANDIT",
+   "6-down": "ACCESS",
+   "7-down": "ASPIRE",
+   "8-across": "MADETO",
+   "9-across": "INCASE",
+   "11-across": "CORTEZ",
+   "12-across": "AMELIA",
+   "13-across": "URN",
+   "14-across": "BEATRICE",
+   "14-down": "BEGIN",
+   "15-down": "ALLOT",
+   "16-down": "RUM",
+   "20-across": "GALUMPH",
+   "21-down": "PORTHOLE",
+   "22-across": "STETSON",
+   "23-down": "EMU",
+   "25-across": "NETHER",
+   "26-down": "EMPIRE",
+   "28-across": "INNUENDO",
+   "29-down": "NONAME",
+   "30-down": "EXPIRE",
+   "31-down": "DARWIN",
+   "32-across": "TIT",
+   "33-across": "UPPISH",
+   "34-across": "NAPERY",
+   "35-across": "OPERA",
+   "36-across": "ORDEAL",
+   "37-across": "MARTIN",
+   "38-across": "ENSUE"
+  },
+  "looked": {
+   "4-down": {
+    "answer": "IMBRUED",
+    "sure": 80,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "ROBIN",
+    "sure": 93,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "HYSON",
+    "sure": 96,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "KITTENS",
+    "sure": 92,
+    "flag": false
+   },
+   "27-down": {
+    "answer": "HAILED",
+    "sure": 88,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +97,12 @@
     "text": "There is some knowledge to most of it and a lot to all of it",
     "enumeration": "6"
    },
-   "solution": "GALORE"
+   "solution": "GALORE",
+   "annotationWithheld": {
+    "why": "There is some knowledge to most of it and a lot to all of it: 'knowledge' gives LORE, the last four letters, but no clue word gives the opening GA, so the wordplay does not build the whole answer",
+    "clue": "There is some knowledge to most of it and a lot to all of it",
+    "answer": "GALORE"
+   }
   },
   {
    "number": 2,
@@ -44,7 +116,41 @@
     "text": "Attacked and departed —— time not stated",
     "enumeration": "4,2"
    },
-   "solution": "WENTAT"
+   "solution": "WENTAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Attacked",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "departed",
+       "at": 13,
+       "gives": "WENT",
+       "note": "someone who departed left, or went away"
+      },
+      {
+       "words": "time not stated",
+       "at": 25,
+       "gives": "AT",
+       "note": "the word that comes before a clock time, with the hour itself left blank"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A raider strikes and slips off, and nobody records the hour.",
+     "walkthrough": "The dash marks a gap: 'departed' would be followed by the little word that introduces a clock time, but the hour never comes.",
+     "definitionFit": "To go at someone is to assault them, so in the past tense it is to have assaulted them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "time"
+    }
+   }
   },
   {
    "number": 3,
@@ -57,6 +163,47 @@
    "clue": {
     "text": "Existence consists in finding itself in to ask",
     "enumeration": "5"
+   },
+   "solution": "BEING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Existence",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "finding itself in",
+       "at": 22,
+       "note": "a thing that finds itself in another is surrounded by it, so one piece sits within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to ask",
+       "at": 40,
+       "gives": "BEG",
+       "note": "to ask earnestly for something is to beg"
+      },
+      {
+       "words": "in",
+       "at": 19,
+       "gives": "IN"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A philosopher claims that life is about discovering oneself through questions.",
+     "walkthrough": "The first 'in' is easily passed over as grammar, but it supplies its own two letters.",
+     "definitionFit": "Both are nouns for the state of living or simply being real, as in 'came into existence'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -71,7 +218,32 @@
     "text": "Russian wolfhound",
     "enumeration": "6"
    },
-   "solution": "BORZOI"
+   "solution": "BORZOI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Russian wolfhound",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Russian wolfhound",
+       "at": 0,
+       "note": "a straight description of a tall, silky-coated hunting dog bred in Russia"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay here: the clue simply describes the breed, whose name comes from a Russian word for swift.",
+     "definitionFit": "The breed was once officially called the Russian wolfhound, kept by nobles for coursing wolves."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -84,6 +256,35 @@
    "clue": {
     "text": "Anyone may be soaked like this, not only the rich",
     "enumeration": "7"
+   },
+   "solution": "IMBRUED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Anyone may be soaked like this, not only the rich",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Anyone may be soaked like this, not only the rich",
+       "at": 0,
+       "note": "soaking the rich means taxing them heavily, but here soaked has its literal sense of drenched or steeped"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Heavy taxes fall on everybody, and not just on the wealthy.",
+     "walkthrough": "'Soak the rich' is a slogan for taxing the wealthy hard; the clue takes 'soaked' back to its wet meaning, which spares nobody.",
+     "definitionFit": "The word is a literary one for drenched or stained, especially with blood."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "soaked"
+    }
    }
   },
   {
@@ -98,7 +299,41 @@
     "text": "Dining at a restaurant might include it",
     "enumeration": "3,3,2"
    },
-   "solution": "GINANDIT"
+   "solution": "GINANDIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dining at a restaurant might include it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "might include",
+       "at": 23,
+       "note": "might include suggests what could be made out of the contents, so the letters are put into another arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dining at",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Eating out could involve something extra on the bill.",
+     "walkthrough": "The whole clue also describes the answer, a cocktail of the period: 'It' is short for Italian vermouth.",
+     "definitionFit": "This cocktail of spirit and Italian vermouth is a typical aperitif to order with a restaurant meal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Dining"
+    }
+   }
   },
   {
    "number": 6,
@@ -112,7 +347,34 @@
     "text": "If you have it you should know the way in",
     "enumeration": "6"
    },
-   "solution": "ACCESS"
+   "solution": "ACCESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If you have it you should know the way in",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "If you have it you should know the way in",
+       "at": 0,
+       "note": "having it means being able or allowed to enter, so the entrance should be no mystery"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody with inside knowledge ought to be able to find the door.",
+     "walkthrough": "'It' is not a map or a key but the right to enter, or the entrance itself.",
+     "definitionFit": "Whoever has the right or means of entry to a place should know how to get inside."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "it"
+    }
+   }
   },
   {
    "number": 7,
@@ -126,7 +388,61 @@
     "text": "As with the greater part of 30 down one can only hope",
     "enumeration": "6"
    },
-   "solution": "ASPIRE"
+   "solution": "ASPIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one can only hope",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 3,
+       "note": "with sets one piece beside another, so the two are joined side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "As",
+       "at": 0
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "the greater part of",
+         "at": 8,
+         "note": "the greater part of something is most of it but not all, so a little is cut away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "30 down",
+         "at": 28,
+         "gives": "EXPIRE",
+         "note": "the solution of the clue numbered 30 down, which must be solved first"
+        },
+        {
+         "gives": "EX"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Most of another matter being in doubt, there is nothing to do but wish.",
+     "walkthrough": "The reference to 30 down has to be solved first; the greater part of it is its last four letters.",
+     "definitionFit": "To hope for something high is to have ambitions towards it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "As"
+    }
+   }
   },
   {
    "number": 8,
@@ -140,7 +456,33 @@
     "text": "Simply had no option",
     "enumeration": "4,2"
    },
-   "solution": "MADETO"
+   "solution": "MADETO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Simply had no option",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Simply had no option",
+       "at": 0,
+       "note": "someone with no option was compelled, or forced, to act"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person had to accept the only course available.",
+     "walkthrough": "There is no wordplay to find: the clue is a plain paraphrase of a two-word phrase for being compelled.",
+     "definitionFit": "Someone compelled to do a thing was forced into it, with no choice left."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -154,7 +496,30 @@
     "text": "Boxed up, perhaps as a precautionary measure",
     "enumeration": "2,4"
    },
-   "solution": "INCASE"
+   "solution": "INCASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Boxed up",
+      "at": 0,
+      "meaning": "packed inside a container such as a crate or chest"
+     },
+     {
+      "text": "perhaps as a precautionary measure",
+      "at": 10,
+      "meaning": "said of something done to guard against what might happen, like taking an umbrella"
+     }
+    ],
+    "explanation": {
+     "surface": "Something has been packed away carefully, maybe to keep it safe.",
+     "walkthrough": "It reads as one act of careful packing; split it at the comma and the same two words answer each half.",
+     "definitionFit": "A thing in a box is inside a container; a precaution is taken lest something should happen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Boxed"
+    }
+   }
   },
   {
    "number": 10,
@@ -167,6 +532,35 @@
    "clue": {
     "text": "The bird whose eye grows",
     "enumeration": "5"
+   },
+   "solution": "ROBIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The bird whose eye grows",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The bird whose eye grows",
+       "at": 0,
+       "note": "this bird's name followed by 'eye' is a country name for a wild flower, so its eye grows in the hedgerow"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A strange bird has an eye that keeps getting bigger.",
+     "walkthrough": "'Grows' suggests swelling, but it means growing as a plant does: robin's-eye is an old country name for herb Robert, a small pink wild geranium.",
+     "definitionFit": "The redbreast lends its name to a wild flower, whose country name is this bird's eye."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "grows"
+    }
    }
   },
   {
@@ -181,7 +575,34 @@
     "text": "A Darien watcher",
     "enumeration": "6"
    },
-   "solution": "CORTEZ"
+   "solution": "CORTEZ",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A Darien watcher",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A Darien watcher",
+       "at": 0,
+       "note": "Darien is in Panama, and in a Keats sonnet an explorer stands on a peak there and stares at the Pacific"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone keeps a lookout in a part of Panama.",
+     "walkthrough": "The clue rests on Keats's sonnet 'On First Looking into Chapman's Homer', with its explorer 'silent, upon a peak in Darien'.",
+     "definitionFit": "Keats pictured this Spanish conquistador staring at the Pacific from a peak in Darien."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "watcher"
+    }
+   }
   },
   {
    "number": 12,
@@ -198,7 +619,42 @@
      "camelia"
     ]
    },
-   "solution": "AMELIA"
+   "solution": "AMELIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "most of",
+       "at": 14,
+       "note": "most of a thing is all but a little, so a small part of it is left off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "camelia",
+       "at": 26
+      },
+      {
+       "gives": "C"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman is given the larger share of a flowering shrub.",
+     "definitionFit": "It is a female first name, borne by the aviator Earhart, so it can stand for a girl."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gets"
+    }
+   }
   },
   {
    "number": 13,
@@ -212,7 +668,53 @@
     "text": "Start with this vessel to get the best on the halls",
     "enumeration": "3"
    },
-   "solution": "URN"
+   "solution": "URN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this vessel",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 6,
+       "note": "with says a piece stands beside the answer, so the longer phrase is the answer and that piece together"
+      },
+      {
+       "text": "to get",
+       "at": 23,
+       "note": "to get points to the result of the joining, so the added piece must be taken off to leave the answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the best on the halls",
+       "at": 30,
+       "gives": "STARTURN",
+       "note": "the halls are music halls, Britain's old variety theatres, where the leading act was the star turn"
+      },
+      {
+       "words": "Start",
+       "at": 0,
+       "gives": "START",
+       "note": "the word is used just as it is printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Launch out on the right ship and find the finest variety theatres.",
+     "walkthrough": "The clue works backwards: put 'Start' in front of the answer and the letters respace as the top act at a music hall, a British variety theatre.",
+     "definitionFit": "It is a vase or large container, such as one for ashes or for tea."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "vessel"
+    }
+   }
   },
   {
    "number": 14,
@@ -226,7 +728,43 @@
     "text": "Perhaps this girl, if late, will only \"be a moment\"",
     "enumeration": "8"
    },
-   "solution": "BEATRICE"
+   "solution": "BEATRICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Perhaps this girl, if late, will only \"be a moment\"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "be a",
+       "at": 39,
+       "gives": "BEA",
+       "note": "these two words are used just as they are printed"
+      },
+      {
+       "words": "moment",
+       "at": 44,
+       "gives": "TRICE",
+       "note": "a trice is a very short time, as in 'done in a trice'"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "An unpunctual young woman promises that she will not keep anyone waiting long.",
+     "walkthrough": "The quotation marks show the phrase to work on: the girl's name splits into what she might say to excuse herself.",
+     "definitionFit": "It is a female name, and the name itself contains the promise of being very quick."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "moment"
+    }
+   }
   },
   {
    "number": 14,
@@ -240,7 +778,42 @@
     "text": "Start an anagram of 3 across",
     "enumeration": "5"
    },
-   "solution": "BEGIN"
+   "solution": "BEGIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Start",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "an anagram of",
+       "at": 6,
+       "note": "the clue openly asks for the letters to be put in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "3 across",
+       "at": 20,
+       "gives": "BEING",
+       "note": "the solution of the clue numbered 3 across, which must be solved first"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The solver is told to get going on a rearrangement of another answer.",
+     "walkthrough": "'Start' looks like an instruction to the solver, but it is the definition.",
+     "definitionFit": "Each is a verb for setting out on something or getting it under way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Start"
+    }
+   }
   },
   {
    "number": 15,
@@ -254,7 +827,51 @@
     "text": "Everything put up to share out",
     "enumeration": "5"
    },
-   "solution": "ALLOT"
+   "solution": "ALLOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "share out",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Everything",
+       "at": 0,
+       "gives": "ALL",
+       "note": "everything means all, the whole lot"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "put up",
+         "at": 11,
+         "note": "in a down clue the letters run downwards, so something put up is written from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to",
+         "at": 18
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "All the goods are contributed so that they can be divided among people.",
+     "walkthrough": "'To' looks like mere grammar, but it is the word that 'put up' acts on.",
+     "definitionFit": "To share out is to assign portions to people, as with seats or money."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "to"
+    }
+   }
   },
   {
    "number": 16,
@@ -268,7 +885,31 @@
     "text": "Odd, but this shows spirit",
     "enumeration": "3"
    },
-   "solution": "RUM"
+   "solution": "RUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Odd",
+      "at": 0,
+      "meaning": "strange or peculiar, in old-fashioned British slang"
+     },
+     {
+      "text": "this shows spirit",
+      "at": 9,
+      "meaning": "an example of strong drink, the kind sailors were once issued"
+     }
+    ],
+    "explanation": {
+     "surface": "It is peculiar, yet it displays some courage.",
+     "walkthrough": "'Spirit' suggests courage, but it is the kind that comes in a bottle.",
+     "definitionFit": "One sense is British slang for peculiar; the other is a liquor distilled from sugar cane."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "spirit"
+    }
+   }
   },
   {
    "number": 17,
@@ -281,6 +922,40 @@
    "clue": {
     "text": "The meaning is thrown carelessly but might be shaded",
     "enumeration": "6"
+   },
+   "solution": "DASHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "thrown carelessly",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "might be",
+       "at": 37,
+       "note": "might be says the letters could turn into something else when put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "shaded",
+       "at": 46
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "What somebody meant is tossed out casually, though it could be made subtler.",
+     "walkthrough": "'The meaning is' announces the definition, and what comes after 'but' is the wordplay.",
+     "definitionFit": "To dash something is to fling it down violently or without care."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shaded"
+    }
    }
   },
   {
@@ -294,6 +969,32 @@
    "clue": {
     "text": "Green tea",
     "enumeration": "5"
+   },
+   "solution": "HYSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Green tea",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Green tea",
+       "at": 0,
+       "note": "a straight description of a kind of unfermented tea from China"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay: the clue simply describes a Chinese tea, whose name comes from words meaning 'bright spring'.",
+     "definitionFit": "It is a variety of Chinese leaf, unfermented and once hugely popular in Britain and America."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -307,6 +1008,12 @@
    "clue": {
     "text": "Doing an alteration",
     "enumeration": "5"
+   },
+   "solution": "DINGO",
+   "annotationWithheld": {
+    "why": "Doing an alteration: 'an alteration' of 'Doing' gives the letters, but no word of the clue defines the answer, an Australian wild dog",
+    "clue": "Doing an alteration",
+    "answer": "DINGO"
    }
   },
   {
@@ -321,7 +1028,34 @@
     "text": "Carrollian word to describe a cart-horse racing",
     "enumeration": "7"
    },
-   "solution": "GALUMPH"
+   "solution": "GALUMPH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Carrollian word to describe a cart-horse racing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Carrollian word to describe a cart-horse racing",
+       "at": 0,
+       "note": "Lewis Carroll coined a verb for heavy, triumphant prancing, just how a big farm horse would run"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A huge farm horse lumbers down the racetrack, and only Lewis Carroll has the word for it.",
+     "walkthrough": "The word was invented for the poem 'Jabberwocky', probably as a blend of 'gallop' and 'triumph'.",
+     "definitionFit": "Lewis Carroll's coinage now means to move with a clumsy, heavy tread, as a cart-horse would at speed."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 21,
@@ -335,7 +1069,35 @@
     "text": "Where wine is brought in on board ship?",
     "enumeration": "8"
    },
-   "solution": "PORTHOLE"
+   "solution": "PORTHOLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where wine is brought in on board ship?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where wine is brought in on board ship?",
+       "at": 0,
+       "note": "a fortified wine shares its name with the first part of a ship's round window, as if the opening were made for it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Passengers wonder how the drink gets loaded onto a liner.",
+     "walkthrough": "The question mark warns of a pun: the opening is a window, and only its name suggests that a Portuguese wine passes through it.",
+     "definitionFit": "A ship's round window is read as if it were an opening for a fortified wine."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wine"
+    }
+   }
   },
   {
    "number": 22,
@@ -349,7 +1111,42 @@
     "text": "My hat! don't alter it, boy!",
     "enumeration": "7"
    },
-   "solution": "STETSON"
+   "solution": "STETSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "My hat!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "don't alter it",
+       "at": 8,
+       "gives": "STET",
+       "note": "stet is the proofreader's instruction to leave the text as it stands, Latin for 'let it stand'"
+      },
+      {
+       "words": "boy",
+       "at": 24,
+       "gives": "SON",
+       "note": "a boy is his parents' son"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An exasperated person tells a lad to leave something alone.",
+     "walkthrough": "'My hat!' is an old British exclamation of surprise, but here it is headgear.",
+     "definitionFit": "It is a broad-brimmed cowboy hat, named after the American who made it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "hat"
+    }
+   }
   },
   {
    "number": 23,
@@ -363,7 +1160,33 @@
     "text": "This bird comes from the same country as 19 down",
     "enumeration": "3"
    },
-   "solution": "EMU"
+   "solution": "EMU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This bird comes from the same country as 19 down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This bird comes from the same country as 19 down",
+       "at": 0,
+       "note": "the animal at 19 down is Australian, so an Australian bird is needed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird shares its homeland with something found elsewhere in the puzzle.",
+     "walkthrough": "There is no wordplay: 19 down tells the solver which country to think of, and three letters settle the bird.",
+     "definitionFit": "It is the large flightless bird native to Australia, the home of the animal at 19 down."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -376,6 +1199,35 @@
    "clue": {
     "text": "Catty little ones",
     "enumeration": "7"
+   },
+   "solution": "KITTENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Catty little ones",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Catty little ones",
+       "at": 0,
+       "note": "catty normally means spiteful, but here it is taken as belonging to cats, and the little ones are their young"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some small children are being spiteful to one another.",
+     "walkthrough": "'Catty' suggests spite; take it literally, as 'of cats'.",
+     "definitionFit": "The young of a cat are little ones that are literally catty."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Catty"
+    }
    }
   },
   {
@@ -390,7 +1242,42 @@
     "text": "How to catch the lass down under?",
     "enumeration": "6"
    },
-   "solution": "NETHER"
+   "solution": "NETHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "down under",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "How to catch",
+       "at": 0,
+       "gives": "NET",
+       "note": "to net something, such as a fish or butterfly, is one way of catching it"
+      },
+      {
+       "words": "the lass",
+       "at": 13,
+       "gives": "HER",
+       "note": "the lass is a female, so 'her' can stand for that girl"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wants advice on winning a girl in Australia.",
+     "walkthrough": "'Down under' suggests Australia, but it is meant literally: lower, or beneath.",
+     "definitionFit": "It describes what lies below, as in the regions beneath the earth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "under"
+    }
+   }
   },
   {
    "number": 26,
@@ -404,7 +1291,60 @@
     "text": "The first minister back in a near country, all making up the Commonwealth",
     "enumeration": "6"
    },
-   "solution": "EMPIRE"
+   "solution": "EMPIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "all making up the Commonwealth",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 24,
+       "note": "in puts one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a near country",
+       "at": 27,
+       "gives": "EIRE",
+       "note": "Eire is the Irish name of Ireland, Britain's near neighbour"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 19,
+         "note": "back means going the other way, so the letters are read from last to first"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The first minister",
+         "at": 0,
+         "gives": "PM",
+         "note": "PM is the abbreviation for prime minister, and prime means first"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A premier returns to a neighbouring land, and every nation is united.",
+     "walkthrough": "The puzzle appeared in 1954, when the older word for Britain's worldwide territories was still often used for the Commonwealth.",
+     "definitionFit": "Britain's group of territories overseas went by this name before Commonwealth replaced it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "minister"
+    }
+   }
   },
   {
    "number": 27,
@@ -417,6 +1357,35 @@
    "clue": {
     "text": "Used stones in welcome?",
     "enumeration": "6"
+   },
+   "solution": "HAILED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Used stones in welcome?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Used stones in welcome?",
+       "at": 0,
+       "note": "the stones are lumps of ice falling from the sky, and the same verb means greeted with a shout"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hostile crowd greets a visitor by throwing rocks.",
+     "walkthrough": "The stones are hailstones: one verb covers both pelting with ice and greeting warmly.",
+     "definitionFit": "The verb means greeted or acclaimed, and also pelted down as stones of ice."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stones"
+    }
    }
   },
   {
@@ -431,7 +1400,12 @@
     "text": "Here's a suggestion —— undo nine",
     "enumeration": "8"
    },
-   "solution": "INNUENDO"
+   "solution": "INNUENDO",
+   "annotationWithheld": {
+    "why": "Here's a suggestion -- undo nine: the letters of 'undo nine' rearrange to the answer, but 'undo' is both part of the fodder and the only anagram signal",
+    "clue": "Here's a suggestion —— undo nine",
+    "answer": "INNUENDO"
+   }
   },
   {
    "number": 29,
@@ -445,7 +1419,33 @@
     "text": "Anon.",
     "enumeration": "2,4"
    },
-   "solution": "NONAME"
+   "solution": "NONAME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Anon.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Anon.",
+       "at": 0,
+       "note": "the full stop marks a shortening of anonymous, the label on a poem whose author is unknown"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Without the full stop 'anon' would mean 'soon'; the stop shows that it is the abbreviation printed under unsigned verse.",
+     "definitionFit": "A work marked in this way is unsigned, because its author has not been identified."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Anon"
+    }
+   }
   },
   {
    "number": 30,
@@ -459,7 +1459,35 @@
     "text": "After inhaling, you may do this",
     "enumeration": "6"
    },
-   "solution": "EXPIRE"
+   "solution": "EXPIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "After inhaling, you may do this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "After inhaling, you may do this",
+       "at": 0,
+       "note": "what follows breathing in is breathing out, though the same verb also has a grimmer meaning"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something happens to a person who has breathed in, perhaps something dangerous.",
+     "walkthrough": "The verb has two senses, to breathe out and to die, so an innocent breath sounds fatal.",
+     "definitionFit": "Having breathed in, a person must breathe out, which is the literal sense of the verb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "inhaling"
+    }
+   }
   },
   {
    "number": 31,
@@ -473,7 +1501,35 @@
     "text": "He originated some monkey business that created a storm!",
     "enumeration": "6"
    },
-   "solution": "DARWIN"
+   "solution": "DARWIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He originated some monkey business that created a storm!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He originated some monkey business that created a storm!",
+       "at": 0,
+       "note": "monkey business usually means mischief, but here it is a theory about apes and human descent that caused an uproar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mischief-maker's prank causes an uproar.",
+     "walkthrough": "'Monkey business' is taken literally: the author of 'The Descent of Man' linked people with apes and outraged Victorian opinion.",
+     "definitionFit": "The naturalist's theory of evolution, tying humans to apes, provoked a furious public row."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "monkey"
+    }
+   }
   },
   {
    "number": 32,
@@ -487,7 +1543,40 @@
     "text": "Palindromic bird",
     "enumeration": "3"
    },
-   "solution": "TIT"
+   "solution": "TIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bird",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "palindrome",
+     "indicators": [
+      {
+       "text": "Palindromic",
+       "at": 0,
+       "note": "a palindrome is a word that reads the same in both directions"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bird",
+       "at": 12,
+       "gives": "TIT",
+       "note": "these definition words give the whole answer, and the answer is itself the palindrome: it reads the same from either end"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Several birds have three letters, but few of them read the same both ways.",
+     "definitionFit": "It is a small songbird, such as the blue or great variety seen in British gardens."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 33,
@@ -501,7 +1590,35 @@
     "text": "This sort of person naturally looks down on others",
     "enumeration": "6"
    },
-   "solution": "UPPISH"
+   "solution": "UPPISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This sort of person naturally looks down on others",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This sort of person naturally looks down on others",
+       "at": 0,
+       "note": "a snob looks down on people, and somebody placed high would naturally have to look downwards"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A snob regards everybody else as inferior.",
+     "walkthrough": "'Naturally' is the joke: the word for a snobbish person begins by saying that they are high, so where else could they look?",
+     "definitionFit": "It describes a snobbish, arrogant person, who treats others as beneath them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "down"
+    }
+   }
   },
   {
    "number": 34,
@@ -515,7 +1632,34 @@
     "text": "Cloth not necessarily for the neck",
     "enumeration": "6"
    },
-   "solution": "NAPERY"
+   "solution": "NAPERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cloth not necessarily for the neck",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cloth not necessarily for the neck",
+       "at": 0,
+       "note": "the word for household linen begins with a word for the back of the neck, though it has nothing to do with necks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of material could be a scarf, or something else entirely.",
+     "walkthrough": "The word seems to be built on 'nape', the back of the neck, but it means linen for the table; a napkin may be tucked in at the neck.",
+     "definitionFit": "It is household linen, especially tablecloths and napkins."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "neck"
+    }
+   }
   },
   {
    "number": 35,
@@ -529,7 +1673,50 @@
     "text": "It takes an age to finish a musical work of this magnitude",
     "enumeration": "5"
    },
-   "solution": "OPERA"
+   "solution": "OPERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It takes an age to finish a musical work of this magnitude",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to finish",
+       "at": 16,
+       "note": "to finish says that this piece comes at the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "work",
+       "at": 36,
+       "gives": "OP",
+       "note": "op is the abbreviation for opus, a numbered musical work"
+      },
+      {
+       "words": "an age",
+       "at": 9,
+       "gives": "ERA",
+       "note": "an era is a long period of history"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Composing something so enormous seems to last for ever.",
+     "walkthrough": "The whole clue describes the answer as well as building it: such large-scale pieces are slow to write and long to sit through.",
+     "definitionFit": "It is a large-scale musical drama, which may well be long in the writing or performing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "age"
+    }
+   }
   },
   {
    "number": 36,
@@ -543,7 +1730,41 @@
     "text": "To do Lear might be a this for any poor actor",
     "enumeration": "6"
    },
-   "solution": "ORDEAL"
+   "solution": "ORDEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To do Lear might be a this for any poor actor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "might be",
+       "at": 11,
+       "note": "might be says the letters could become something else when put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "do Lear",
+       "at": 3
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A weak performer would suffer in Shakespeare's most demanding role.",
+     "walkthrough": "The whole clue serves as the definition too: King Lear is a huge and exhausting part.",
+     "definitionFit": "Playing King Lear would be a severe trial for an actor without the talent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "do"
+    }
+   }
   },
   {
    "number": 37,
@@ -557,7 +1778,53 @@
     "text": "I'd make him a drink if he came first",
     "enumeration": "6"
    },
-   "solution": "MARTIN"
+   "solution": "MARTIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "him",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "make",
+       "at": 4,
+       "note": "make shows that the longer word is produced by adding a piece to the answer"
+      },
+      {
+       "text": "if he came first",
+       "at": 21,
+       "note": "if he came first, the other piece would follow him, so it must be taken off the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a drink",
+       "at": 13,
+       "gives": "MARTINI",
+       "note": "a martini is a cocktail of gin and vermouth"
+      },
+      {
+       "words": "I'd",
+       "at": 0,
+       "gives": "I",
+       "note": "the speaker, I, is the piece that is added"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A host offers to mix something for the guest who arrives earliest.",
+     "walkthrough": "The clue works backwards: the man followed by the speaker, 'I', would become a cocktail.",
+     "definitionFit": "It is a man's first name, so 'him' can stand for the man who bears it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "first"
+    }
+   }
   },
   {
    "number": 38,
@@ -571,7 +1838,39 @@
     "text": "See U.N. disrupted and this is to follow",
     "enumeration": "5"
    },
-   "solution": "ENSUE"
+   "solution": "ENSUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to follow",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disrupted",
+       "at": 9,
+       "note": "disrupted means thrown into disorder, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "See U.N.",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Watch the United Nations fall into chaos, with more to come.",
+     "definitionFit": "Both verbs mean to come afterwards, often as a result."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "See"
+    }
+   }
   }
  ]
 }
