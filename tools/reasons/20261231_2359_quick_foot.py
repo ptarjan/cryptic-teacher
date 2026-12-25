@@ -7,7 +7,7 @@ words print only under its Quick caption (fa.quick_taken over every filed Telegr
 from fix_reasons import Reason
 
 TEXT = "a Gale Telegraph puzzle filed with some of the Quick crossword's clues, its page read again cut at the Quick's caption"
-REREAD = "2026-12-31T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-25T03:38:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 HELD = frozenset("telegraph-%d" % n for n in (
     4578, 4677, 4702, 4721, 4761, 5006, 5007, 5636, 5674, 5758, 5776, 5799, 5963, 6000, 6001, 6006, 6009, 6221, 6424, 6568,

@@ -9,7 +9,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "Gale Sunday Times page refused, its clue columns over and left of its grid read since"
-REREAD = "2026-12-31T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-25T03:38:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 YEARS = ("1943", "1948")
 
 

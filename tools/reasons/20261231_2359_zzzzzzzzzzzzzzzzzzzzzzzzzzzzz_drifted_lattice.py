@@ -15,7 +15,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "solution grid read on a lattice off its blocks, read on the fitted one since"
-REREAD = "2026-12-25T18:00:00+00:00"  # ahead on purpose, the lander's placeholder: it stamps the push minute (UTC)
+REREAD = "2026-12-25T03:38:00+00:00"  # ahead on purpose, the lander's placeholder: it stamps the push minute (UTC)
 PUZZLES = frozenset(json.loads((Path(__file__).resolve().parent.parent / "data" / "drifted_lattice_puzzles.json").read_text()))
 
 
