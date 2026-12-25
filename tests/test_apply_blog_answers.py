@@ -53,6 +53,16 @@ def main():
     assert a.blog_fill(puzzle, {"rows": linked})[0] == {"28-across": "FIN", "7-across": "GAL"}
     print("ok   apply_blog_answers reads bigdave44 posts and linked clues")
 
+    # "24/17ac CHENIN BLANC" read as 24 across alone goes over the lights the file links (independent-8365).
+    for e in puzzle["entries"]:
+        e["group"] = ["28-across", "7-across"]
+    whole = [("across", 28, "FIN GAL")]
+    assert a.blog_fill(puzzle, {"rows": whole})[0] == {"28-across": "FIN", "7-across": "GAL"}
+    # Not when its letters do not fill them exactly, nor over a light the post answers itself.
+    assert a.blog_fill(puzzle, {"rows": [("across", 28, "FIN GALA")]})[0] == {}
+    assert a.blog_fill(puzzle, {"rows": whole + [("across", 7, "GUM")]})[0] == {"7-across": "GUM"}
+    print("ok   apply_blog_answers splits a linked answer given whole on its leading light")
+
     grid = {"entries": [
         {"number": 1, "direction": "across", "length": 3, "position": {"x": 0, "y": 0}},
         {"number": 3, "direction": "across", "length": 3, "position": {"x": 0, "y": 2}},

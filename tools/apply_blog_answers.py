@@ -789,6 +789,28 @@ def repair_fill(puzzle, fill, typed):
             return
 
 
+def split_linked(puzzle, by_key):
+    """A linked answer printed whole on its leading light ("24/17ac CHENIN BLANC", read as 24 across alone) goes
+    over the lights the file links (the leader's `group`), when its letters exactly fill them and the post
+    answers none of the others (independent-8365). Changes `by_key` in place."""
+    by_id = {entry_id(e): e for e in puzzle["entries"]}
+    for eid, entry in by_id.items():
+        group = entry.get("group") or []
+        if len(group) < 2 or group[0] != eid or any(i not in by_id for i in group):
+            continue
+        lights = [by_id[i] for i in group]
+        keys = [(e["number"], e["direction"]) for e in lights]
+        if any(candidates(t, e["length"]) for e, k in zip(lights[1:], keys[1:]) for t in by_key.get(k, ())):
+            continue
+        for text in by_key.get(keys[0], ()):
+            letters = re.sub(r"[^A-Z]", "", text.split(" – ")[0])
+            if len(letters) == sum(e["length"] for e in lights):
+                for light, key in zip(lights, keys):
+                    by_key[key] = [letters[:light["length"]]]
+                    letters = letters[light["length"]:]
+                break
+
+
 def blog_fill(puzzle, rec, prefer_held=False):
     """(fill by entry id, reasons it cannot be) from one parsed post. A line that can
     be read as several answers takes the file's own when `prefer_held` and the line
@@ -816,6 +838,7 @@ def blog_fill(puzzle, rec, prefer_held=False):
                 by_key.setdefault(keys[0], []).append(letters)
             continue
         by_key.setdefault((number, direction), []).append(text)
+    split_linked(puzzle, by_key)
     fill, why, alts, typed = {}, [], {}, {}
     for entry in puzzle["entries"]:
         texts = by_key.get((entry["number"], entry["direction"]), [])
