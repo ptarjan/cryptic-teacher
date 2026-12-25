@@ -105,6 +105,38 @@ for text in KEEP:
     check(f"kept: {text[:40]}", boilerplate.strip(text) == text and not boilerplate.find(text),
           boilerplate.strip(text))
 
+# A scan's reading filed these as preambles (Sunday Times 1930-31, Telegraph 1934, FT 2004): the prize rubric cut by a
+# column window, and clue lines taken for a note. None of the text is a preamble.
+SCANNED = [
+    "Two novels selected ron senders of tho first five Scotland aro precluded",
+    "Two novels selected from sendersof the first five cor Scotland are precluded fror",
+    "Two novels selected from senders of the first five Bootland are precluded fr",
+    "E.C.4. Two novels select the senders of the first Scotland are precluded",
+    "E.C.4.Two novels sclecte tothesendersofthefirst in Scotland are precluded",
+    "Sometim es 6 Short and pithy followers of a 29 7 A condition of",
+    "Sometim es 6 Short and pithy followers of a 29 7A condition of",
+    ("D has the same meaning 29 Greek character opposed to 19 D for sailor throughout the clues "
+     "Italian drink (7) expectation"),
+]
+for text in SCANNED:
+    check(f"refused: {text[:40]}", boilerplate.find(text) and boilerplate.strip(text) is None, boilerplate.strip(text))
+
+# Instructions that name clues, dates and counts stay.
+NAMING = [
+    "7, 12 and 23 are of a kind",
+    "D has the same meaning throughout the clues",
+    "The unclued 4 (when old), 11, 12, 23 and 27/30 across and 2 down form a well-known group",
+    "Clues 1,8,9 and 28 have no definitions but can be taken in hand",
+    "Six (unidentified) Across clues have no definitions but are all followers of 28.",
+    ("IC has the same meaning wherever it occurs in the clues:ICs are different in English (or in the case of 11 "
+     "French). Solutions may be in either,and clues do not necessarily lead to the version to be entered in the diagram."),
+    ("Today sees the award of the 2012 Turner Prize. Previous memorable and controversial entries (‘Turner (8) "
+     "pieces’) are at 25a/8a, 2d/5d, 11d/6d and 21d"),
+    "In celebration of World 2 Day",
+]
+for text in NAMING:
+    check(f"kept: {text[:40]}", boilerplate.strip(text) == text and not boilerplate.find(text), boilerplate.find(text))
+
 p = {"id": "x", "preamble": GONE["print link"]}
 boilerplate.apply(p)
 check("a preamble of boilerplate only is removed", "preamble" not in p, p)

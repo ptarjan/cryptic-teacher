@@ -6,7 +6,9 @@ closing dates, charity cheque addresses, links to a print or PDF copy or to
 clues held elsewhere, notes for the paper's own interactive grid, "not
 available online", bonus-puzzle adverts, CMS identifiers and test strings.
 None of it can be acted on from our page. strip() takes each such sentence (or
-clause) out; what is left is the preamble, none left means no preamble. find()
+clause) out; what is left is the preamble, none left means no preamble. A scan's
+reading can also take clue lines for the note (scraps()): none of that text is a
+preamble, so strip() leaves nothing of it. find()
 is the write gate's test that no stored preamble still holds one
 (puzzle_integrity.check_preamble).
 
@@ -21,6 +23,10 @@ SENTENCE = re.compile("|".join([
     r"\bbook tokens\b", r"\bcorrect solutions opened\b", r"\bpostmarked\b", r"\bPO Box\b",
     r"\bwinners will be (?:published|announced)\b", r"\bextra time for solvers\b",
     r"\bDeadline for (?:this|the) puzzle\b", r"\bclosing date\b",
+    # The same rubric off a scan, whose column window cuts each line and runs words together: "Send solutions addressed
+    # ... Two novels ... to the senders of the first five correct solutions ... Readers in Scotland are precluded".
+    r"senders\s*of\s*th[eo]\s*first", r"\bScotland\s*a[rn][eo]\s*preclud", r"\bsend\s+solutions?\s+addressed\b",
+    r"\bprecluded\s+from\s+(?:taking\s+part|competing|entering)\b", r"\bfirst\s+(?:\w+\s+)?correct\s+solutions?\b",
     # A charity appeal's cheque and address.
     r"\bplease send a cheque\b", r"\bcheques?\b[^.]*\b(?:payable|made out)\b",
     # A link to the print/PDF copy or to clues held elsewhere.
@@ -56,6 +62,23 @@ CLAUSE = re.compile(
     r"|\bgdn\.[\w.]+(?:\(\d*\))?", re.IGNORECASE)
 
 
+#: A clue's opening inside running text: its number, no stop, then its first word, capitalised ("followers of a 29 7 A
+#: condition of"; "29 7A condition", the space lost). "1 across", "8 Down" and a date ("24 April") are a note's own words.
+OPENING = re.compile(
+    r"(?:^|(?<=[a-z,] )|(?<=(?<![\d.,])\d )|(?<=(?<![\d.,])\d\d ))[1-9]\d?"
+    r"(?:\s+(?!(?i:across|down|january|february|march|april|may|june|july|august|september|october|november|december)\b)"
+    r"(?=[A-Z][a-z]|[AI] [a-z])|(?<=\d \d)(?=A [a-z])|(?<=\d \d\d)(?=A [a-z]))")
+#: A clue's count, "(7)" or "(3,4)".
+COUNT = re.compile(r"\(\d{1,2}(?:\s?[,–-]\s?\d{1,2})*\)")
+
+
+def scraps(text):
+    """Whether `text` holds clue lines, not a note: a clue's opening, and a second one or a clue's count beside it. A note
+    naming clues ("7, 12 and 23 are of a kind", "at 29 Across") opens none."""
+    openings = len(OPENING.findall(text or ""))
+    return bool(openings) and openings + len(COUNT.findall(text)) >= 2
+
+
 def _sentences(text):
     return [s for s in re.split(r"(?<=[.!?])\s*(?=[A-Z])", text) if s.strip()]
 
@@ -63,6 +86,8 @@ def _sentences(text):
 def find(preamble):
     """The boilerplate a preamble still holds, as text; [] when it has none."""
     text = preamble or ""
+    if scraps(text):
+        return [text]
     found = [m.group(0) for m in CLAUSE.finditer(text)]
     found += [s.strip() for s in _sentences(CLAUSE.sub("", text)) if SENTENCE.search(s.strip())]
     return found
@@ -72,6 +97,8 @@ def strip(preamble):
     """The preamble without its boilerplate, or None when nothing is left."""
     if not preamble or not find(preamble):
         return preamble
+    if scraps(preamble):
+        return None
     text = CLAUSE.sub("", preamble)
     kept = [s.strip() for s in _sentences(text)
             if not SENTENCE.search(s.strip())]

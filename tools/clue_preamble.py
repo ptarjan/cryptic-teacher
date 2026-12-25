@@ -32,6 +32,7 @@ import re
 import statistics
 from collections import Counter
 
+import boilerplate
 import gale_preamble as gp
 import ocr_clues
 import quotes
@@ -333,7 +334,10 @@ def preamble(readers, grid_windows):
         # lines up with no other, so a failed vote is taken again with the reading of most words first.
         spaced = sorted(got, key=lambda g: -len(g[0].split()))
         text = gp.vote([t for t, _ in spaced], [f for _, f in spaced])
-    if not text or not sentence(text) or COUNTS_NOTE.search(text) or ADVERT.search(text) or gp.NOT_PREAMBLE.search(text) or not gp.OPENED.match(text) \
+    # boilerplate.find: the paper's prize rubric, or clue lines taken for a note. Such a stack climbed out of the clues or into
+    # the notice, so none of it is filed.
+    if not text or not sentence(text) or boilerplate.find(text) or COUNTS_NOTE.search(text) or ADVERT.search(text) \
+            or gp.NOT_PREAMBLE.search(text) or not gp.OPENED.match(text) \
             or gp.CAPITAL_INSIDE.search(text) or gp.COMMA_CAPITAL.search(text) or gp.HANGING.search(text) \
             or gp.AMBIGUOUS.search(text):
         return None

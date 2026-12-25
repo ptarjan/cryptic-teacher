@@ -20,6 +20,7 @@ import re
 import statistics
 from difflib import SequenceMatcher
 
+import boilerplate
 import clue_text
 import ocr_clues
 import quotes
@@ -957,7 +958,7 @@ def preamble(readings, crop_words=None, why=None, third=None, img=None):
         why["why"] = "disagree"
         return None
     shut = sum(1 for words, rows in zip(wordsets, rowsets) if closes(words, rows, geometry)) * 2 > len(rowsets)
-    if (len(text.split()) < MIN_WORDS or NOT_PREAMBLE.search(text) or not (ENDED.search(text) or shut)
+    if (len(text.split()) < MIN_WORDS or NOT_PREAMBLE.search(text) or boilerplate.find(text) or not (ENDED.search(text) or shut)
             or AMBIGUOUS.search(text) or not OPENED.match(text) or CAPITAL_INSIDE.search(text)
             or COMMA_CAPITAL.search(text) or HANGING.search(text)):
         why["why"] = "guard"

@@ -217,4 +217,14 @@ got9 = cp.preamble(over9, [(976, 1753, 1753, 1795)])
 check("a note beside a sudoku, a line clear of the heading", got9 == want9, got9)
 
 print("FAILED" if fails else "all passed")
+# The Sunday Times 1930 prize rubric, as the clue window cuts it, reads as a sentence and is no note (boilerplate).
+RUBRIC8 = [(234, 2866, 960, 2894, "Two novels selected from senders of the first five cor"),
+           (235, 2896, 713, 2924, "Scotland are precluded fror")]
+got8 = cp.preamble(page8([BYLINE8] + RUBRIC8), WIN8)
+check("the prize rubric over the clues is no note", got8 is None, got8)
+find, cp.boilerplate.find = cp.boilerplate.find, lambda text: []
+got8 = cp.preamble(page8([BYLINE8] + RUBRIC8), WIN8)
+cp.boilerplate.find = find
+check("... and it is boilerplate that refuses it", got8 is not None, got8)
+
 sys.exit(1 if fails else 0)
