@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -401,9 +402,44 @@
     "enumeration": "7"
    },
    "solution": "RETHINK",
-   "annotationWithheld": {
-    "why": "Clue as held 'Concealed by Queen' Elizabeth in Kenilworth': the hidden run in 'Elizabeth in Kenilworth' gives BETHINK, not the grid's RETHINK, and no definition remains in the held text",
-    "clue": "Concealed by Queen' Elizabeth in Kenilworth"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Queen",
+       "at": 13,
+       "gives": "R",
+       "note": "R is the abbreviation for Regina, Latin for a female monarch"
+      },
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "Concealed by",
+         "at": 0,
+         "note": "something concealed is kept out of sight, so a run of letters lies within the words that follow"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Elizabeth in Kenilworth",
+         "at": 20,
+         "gives": "ETHINK"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Tudor monarch kept something secret while staying at a Warwickshire castle.",
+     "walkthrough": "Kenilworth is a castle in Warwickshire that Elizabeth I visited. 'Queen Elizabeth' has to be split, and no word of the clue defines the answer, as some old Times clues allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Queen"
+    }
    }
   },
   {
@@ -738,34 +774,29 @@
     "definitions": [
      {
       "text": "these",
-      "at": 16
+      "at": 16,
+      "note": "the clue points at the answer with a pronoun and describes it no further"
      }
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "for",
-       "at": 12,
-       "note": "here 'for' means 'to make', the letters being reworked to stand for something new"
-      }
-     ],
      "parts": [
       {
        "words": "I try chess",
-       "at": 0
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out, so these three words are simply the letters to rearrange"
       }
      ]
     },
     "explanation": {
-     "surface": "Someone takes up chess as a cure for something.",
-     "walkthrough": "The nine letters of I TRY CHESS are rearranged; 'for' signals that they stand in for the answer, which 'these' defines.",
-     "definitionFit": "Hysterics are fits of uncontrolled emotion, a plural noun matching 'these'."
+     "surface": "A person takes up a board game in the hope of getting something out of it.",
+     "walkthrough": "The definition is only a pointing word; the picture is of a player whom the game reduces to helpless laughter or tears.",
+     "definitionFit": "The pronoun merely stands for the plural noun wanted, a fit of uncontrolled laughter or weeping."
     },
     "features": {
-     "aptDefinition": true,
+     "aptDefinition": false,
      "joke": "absurd",
-     "misdirectedWord": "chess"
+     "misdirectedWord": "these"
     }
    }
   },
