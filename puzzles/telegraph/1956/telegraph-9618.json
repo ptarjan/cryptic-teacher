@@ -15,8 +15,76 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-25",
+  "check": "36 entries, 68 crossings, 0 conflicts",
+  "looked": {
+   "5-down": {
+    "answer": "LODGE",
+    "sure": 95,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "TIMEKEEPER",
+    "sure": 97,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "OSTEOPATHY",
+    "sure": 96,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "MISS",
+    "sure": 92,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "NINON",
+    "sure": 98,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "SWEEP",
+    "sure": 97,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "SEDGE",
+    "sure": 98,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "EARLY",
+    "sure": 88,
+    "flag": false
+   },
+   "25-down": {
+    "answer": "ADRIFT",
+    "sure": 97,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "AMBER",
+    "sure": 98,
+    "flag": false
+   },
+   "32-across": {
+    "answer": "NEED",
+    "sure": 92,
+    "flag": false
+   },
+   "33-across": {
+    "answer": "EXTINCTION",
+    "sure": 95,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +97,12 @@
    "clue": {
     "text": "Novel but not without points finally",
     "enumeration": "3-7"
+   },
+   "solution": "NEWFANGLED",
+   "annotationWithheld": {
+    "why": "'Novel but not without points finally': 'Novel' defines the answer and 'not without points' seems to describe the ANGLED at its end ('finally'), but no clue word gives the opening letters NEWF as wordplay",
+    "clue": "Novel but not without points finally",
+    "answer": "NEWFANGLED"
    }
   },
   {
@@ -42,6 +116,60 @@
    "clue": {
     "text": "So this colour turned up as the origin",
     "enumeration": "4"
+   },
+   "solution": "ECRU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this colour",
+      "at": 3
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turned up",
+       "at": 15,
+       "note": "in a down answer, turned up means the letters are read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "as",
+         "at": 25,
+         "note": "as says the pieces together serve as a longer word, so the piece already given has to come away from it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the origin",
+         "at": 28,
+         "gives": "SOURCE",
+         "note": "the origin of something is its source"
+        },
+        {
+         "words": "So",
+         "at": 0,
+         "gives": "SO",
+         "note": "the word is used exactly as it is printed"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A particular shade proved to be where everything began.",
+     "walkthrough": "'So' looks like a mere opening 'therefore', but it is a piece: put it before the colour written upwards and you get a word for origin.",
+     "definitionFit": "It is a pale fawn shade, the colour of unbleached linen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "So"
+    }
    }
   },
   {
@@ -55,6 +183,58 @@
    "clue": {
     "text": "If backed as a leader of men proves to be a complete failure",
     "enumeration": "6"
+   },
+   "solution": "FIASCO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a complete failure",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backed",
+         "at": 3,
+         "note": "backed means sent backwards, so the letters it applies to are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "If",
+         "at": 0,
+         "gives": "IF",
+         "note": "the word is used exactly as it is printed"
+        }
+       ]
+      },
+      {
+       "words": "as",
+       "at": 10,
+       "gives": "AS"
+      },
+      {
+       "words": "a leader of men",
+       "at": 13,
+       "gives": "CO",
+       "note": "CO is short for commanding officer, who leads a military unit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man given support as a commander turns out to be hopeless in the job.",
+     "walkthrough": "'Backed' looks like 'given support', as a candidate for command might be; here it is a direction.",
+     "definitionFit": "Both describe an utter, usually humiliating, flop."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "backed"
+    }
    }
   },
   {
@@ -68,6 +248,50 @@
    "clue": {
     "text": "There's nothing in a leading feature to hold one in suspense",
     "enumeration": "5"
+   },
+   "solution": "NOOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to hold one in suspense",
+      "at": 37,
+      "note": "a phrase of purpose standing for the thing that does the job: suspense here is literal hanging"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a leading feature",
+       "at": 19,
+       "gives": "NOSE",
+       "note": "the nose is the feature of the face that goes in front"
+      },
+      {
+       "words": "nothing",
+       "at": 8,
+       "gives": "O",
+       "note": "nothing is zero, written as the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A film's main attraction fails to keep its audience gripped.",
+     "walkthrough": "'Leading feature' suggests the main film of a cinema programme, and 'suspense' a thriller; the feature is on the face and the suspense is hanging from a rope.",
+     "definitionFit": "The loop of a hangman's rope holds its victim suspended in the air."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "suspense"
+    }
    }
   },
   {
@@ -81,6 +305,31 @@
    "clue": {
     "text": "Housing in which masonry figures",
     "enumeration": "5"
+   },
+   "solution": "LODGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Housing",
+      "at": 0,
+      "meaning": "a building for living in, such as a gatekeeper's or hunter's house"
+     },
+     {
+      "text": "in which masonry figures",
+      "at": 8,
+      "meaning": "masonry here is Freemasonry, and this is the name for its local branch or meeting place"
+     }
+    ],
+    "explanation": {
+     "surface": "A home is decorated with carved stone statues.",
+     "walkthrough": "'Masonry figures' looks like stone statues, but 'figures' is a verb and the masonry is that of the Freemasons, a fraternal society.",
+     "definitionFit": "It is a small house or cabin, and also the place where Freemasons hold their meetings."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "figures"
+    }
    }
   },
   {
@@ -94,6 +343,41 @@
    "clue": {
     "text": "Not an interesting little advertisement for a fancy figure in woods",
     "enumeration": "5"
+   },
+   "solution": "DRYAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a fancy figure in woods",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Not an interesting",
+       "at": 0,
+       "gives": "DRY",
+       "note": "something dry is dull, with nothing to interest anyone"
+      },
+      {
+       "words": "little advertisement",
+       "at": 19,
+       "gives": "AD",
+       "note": "ad is the shortened form of advertisement"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dull small notice offers an ornate carving made from timber.",
+     "walkthrough": "'Fancy figure in woods' looks like an ornate wooden carving; 'fancy' means imaginary, and the woods are full of trees.",
+     "definitionFit": "In Greek myth she is a nymph who lives among the trees, so a creature of the imagination."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "fancy"
+    }
    }
   },
   {
@@ -107,6 +391,35 @@
    "clue": {
     "text": "He does precision work with rounds in rings",
     "enumeration": "4-6"
+   },
+   "solution": "TIMEKEEPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He does precision work with rounds in rings",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He does precision work with rounds in rings",
+       "at": 0,
+       "note": "the rounds are those of a boxing match and the rings are where the bouts are fought, so his precision is with a stopwatch"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A marksman puts his bullets neatly into the circles of a target.",
+     "walkthrough": "Rounds and rings suggest ammunition and a shooting target, or a craftsman with jewellery; both belong to boxing.",
+     "definitionFit": "This boxing official uses a watch to start and stop each three-minute period of a fight."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rounds"
+    }
    }
   },
   {
@@ -120,6 +433,35 @@
    "clue": {
     "text": "Is the key to the study of it a skeleton one?",
     "enumeration": "10"
+   },
+   "solution": "OSTEOPATHY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is the key to the study of it a skeleton one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Is the key to the study of it a skeleton one",
+       "at": 0,
+       "note": "a skeleton key opens many locks, but here the skeleton is the set of bones that a practitioner must know"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether a burglar's master key will open a private study.",
+     "walkthrough": "'Key', 'study' and 'skeleton' suggest a locked room; the study is a course of learning, and the skeleton is the body's own.",
+     "definitionFit": "This treatment works by manipulating bones and joints, so its students must begin with the human frame."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "skeleton"
+    }
    }
   },
   {
@@ -133,6 +475,35 @@
    "clue": {
     "text": "If she was the cause of a duel it was not the winner who got her!",
     "enumeration": "4"
+   },
+   "solution": "MISS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If she was the cause of a duel it was not the winner who got her",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "If she was the cause of a duel it was not the winner who got her",
+       "at": 0,
+       "note": "she is a young lady the duellists quarrel over, but the same word is what a poor shot gets, and that belongs to the loser"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two men fight over a lady, and oddly the victor goes without her.",
+     "walkthrough": "The puzzle is why the winner should lose the girl: 'got her' refers to the result of a pistol shot that goes wide.",
+     "definitionFit": "An unmarried lady might provoke a duel, while a shot off target is what the loser of it fires."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "got"
+    }
    }
   },
   {
@@ -146,6 +517,12 @@
    "clue": {
     "text": "Light return of a freak body",
     "enumeration": "5,2,3"
+   },
+   "solution": "BREAKOFDAY",
+   "annotationWithheld": {
+    "why": "'Light return of a freak body': 'Light return' defines the answer, which is an anagram of 'a freak body', but 'freak' is part of the fodder and also the only word that could signal the anagram",
+    "clue": "Light return of a freak body",
+    "answer": "BREAKOFDAY"
    }
   },
   {
@@ -159,6 +536,46 @@
    "clue": {
     "text": "The scientist who was a politician before in poetry",
     "enumeration": "6"
+   },
+   "solution": "AMPERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The scientist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 22,
+       "gives": "A"
+      },
+      {
+       "words": "politician",
+       "at": 24,
+       "gives": "MP",
+       "note": "MP is short for Member of Parliament"
+      },
+      {
+       "words": "before in poetry",
+       "at": 35,
+       "gives": "ERE",
+       "note": "ere is an old word for before, now met mostly in verse"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man of science used to hold political office, as recorded in verse.",
+     "walkthrough": "'Before in poetry' is one phrase, asking for the poet's word; it does not say when the scientist was a politician.",
+     "definitionFit": "André-Marie was the French physicist after whom the unit of electric current is named."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "before"
+    }
    }
   },
   {
@@ -172,6 +589,53 @@
    "clue": {
     "text": "Don't leave things as they are, but back me to the finish",
     "enumeration": "5"
+   },
+   "solution": "EMEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Don't leave things as they are",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 36,
+         "note": "back tells you to send the letters the other way, reading from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "me",
+         "at": 41,
+         "gives": "ME",
+         "note": "the word is used exactly as it is printed"
+        }
+       ]
+      },
+      {
+       "words": "the finish",
+       "at": 47,
+       "gives": "END",
+       "note": "the finish of something is its end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone urges a supporter to change things and stand by them to the last.",
+     "walkthrough": "'Back me' reads as a plea for support, but 'back' is a direction for the letters.",
+     "definitionFit": "To correct or alter a text is to refuse to let it stand unchanged."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -185,6 +649,42 @@
    "clue": {
     "text": "It is on the road to being the ancestor of all Scots!",
     "enumeration": "7"
+   },
+   "solution": "MACADAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is on the road",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Scots",
+       "at": 47,
+       "gives": "MAC",
+       "note": "Mac begins so many Scottish surnames that it stands for a Scotsman or his clan"
+      },
+      {
+       "words": "the ancestor of all",
+       "at": 27,
+       "gives": "ADAM",
+       "note": "in the Bible the whole human race descends from the first man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is well on its way to founding the entire Scottish nation.",
+     "walkthrough": "'On the road to' reads as 'on the way to', but the road is a real one with a surface.",
+     "definitionFit": "This surface of compacted broken stone is laid on roads, and is named after a Scottish engineer."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "road"
+    }
    }
   },
   {
@@ -198,6 +698,60 @@
    "clue": {
     "text": "The clamour about the upset doctor was really disgusting",
     "enumeration": "7"
+   },
+   "solution": "NOISOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "really disgusting",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 12,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The clamour",
+       "at": 0,
+       "gives": "NOISE",
+       "note": "a clamour is a loud noise"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 22,
+         "note": "in a down answer, upset means turned over, so the letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "doctor",
+         "at": 28,
+         "gives": "MO",
+         "note": "MO is short for medical officer, a doctor in the forces"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People made a shameful fuss over a distressed physician.",
+     "walkthrough": "The answer has nothing to do with sound: it comes from an old word related to 'annoy'.",
+     "definitionFit": "It describes something offensive, above all a foul smell."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
    }
   },
   {
@@ -211,6 +765,47 @@
    "clue": {
     "text": "This animal is in surroundings good abroad",
     "enumeration": "5"
+   },
+   "solution": "BISON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This animal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in surroundings",
+       "at": 15,
+       "note": "in surroundings says that one piece has the other wrapped round it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "good abroad",
+       "at": 31,
+       "gives": "BON",
+       "note": "bon is the French word for good"
+      },
+      {
+       "words": "is",
+       "at": 12,
+       "gives": "IS"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A creature is thriving in a pleasant foreign habitat.",
+     "walkthrough": "'Abroad' does not say where the animal lives; it asks for a foreign word.",
+     "definitionFit": "It is a large shaggy wild ox, found in North America and Europe."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "abroad"
+    }
    }
   },
   {
@@ -224,6 +819,42 @@
    "clue": {
     "text": "Exotic fair lady in poisonous guise",
     "enumeration": "10"
+   },
+   "solution": "BELLADONNA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in poisonous guise",
+      "at": 17,
+      "note": "a descriptive phrase standing for a noun: the form the lady takes is a poisonous plant"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Exotic fair",
+       "at": 0,
+       "gives": "BELLA",
+       "note": "exotic means foreign here: bella is Italian for fair or beautiful"
+      },
+      {
+       "words": "lady",
+       "at": 12,
+       "gives": "DONNA",
+       "note": "donna is the Italian for lady, still under the influence of the foreign hint"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A glamorous foreign beauty turns out to be a dangerous woman in disguise.",
+     "walkthrough": "The whole clue sounds like a femme fatale. The plant's name really is Italian for 'fair lady', perhaps because women used its juice to enlarge their pupils.",
+     "definitionFit": "Deadly nightshade is a highly toxic plant, and this is its other name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "guise"
+    }
    }
   },
   {
@@ -237,6 +868,41 @@
    "clue": {
     "text": "These are not the main things to be considered when the team comes out",
     "enumeration": "4,6"
+   },
+   "solution": "SIDEISSUES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "These are not the main things to be considered",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the team",
+       "at": 52,
+       "gives": "SIDE",
+       "note": "a side is a team, as in cricket or football"
+      },
+      {
+       "words": "comes out",
+       "at": 61,
+       "gives": "ISSUES",
+       "note": "to issue is to come out or emerge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Minor matters are forgotten as the players run on to the pitch.",
+     "walkthrough": "'Comes out' is a verb in the clue, but the same letters serve as a plural noun in the answer.",
+     "definitionFit": "Matters off to one side of the central question are secondary concerns."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
    }
   },
   {
@@ -250,6 +916,35 @@
    "clue": {
     "text": "It is materially transparent",
     "enumeration": "5"
+   },
+   "solution": "NINON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is materially transparent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It is materially transparent",
+       "at": 0,
+       "note": "materially is meant literally, as a matter of cloth: the thing is a fabric that can be seen through"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some excuse or motive is, to a significant degree, easily seen through.",
+     "walkthrough": "'Materially' normally means 'substantially'; here the material is the sort sold by the yard.",
+     "definitionFit": "It is a sheer, lightweight fabric used for curtains and evening dresses."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "materially"
+    }
    }
   },
   {
@@ -263,6 +958,33 @@
    "clue": {
     "text": "A fellow unlikely to advocate gas or electric fires!",
     "enumeration": "5"
+   },
+   "solution": "SWEEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A fellow unlikely to advocate gas or electric fires",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A fellow unlikely to advocate gas or electric fires",
+       "at": 0,
+       "note": "neither kind of fire makes soot, so a man whose living depends on soot would not recommend them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old-fashioned chap prefers not to recommend modern heating.",
+     "walkthrough": "The question is who loses by modern heating: gas and electric fires need no coal, so nobody has to clean the flue.",
+     "definitionFit": "He earns his money cleaning chimneys, which only coal and wood fires make dirty."
+    },
+    "features": {
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -276,6 +998,35 @@
    "clue": {
     "text": "A plant mostly marginal",
     "enumeration": "5"
+   },
+   "solution": "SEDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A plant mostly marginal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A plant mostly marginal",
+       "at": 0,
+       "note": "marginal is the gardener's word for something that grows in the shallow water round ponds and streams"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A factory is barely worth keeping open.",
+     "walkthrough": "'Marginal' could suggest an unprofitable factory. There is a second touch: most of the answer, all but its first letter, is a word for a margin.",
+     "definitionFit": "This grass-like growth is found chiefly along the borders of rivers and marshes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "marginal"
+    }
    }
   },
   {
@@ -289,6 +1040,48 @@
    "clue": {
     "text": "Be disposed to be in a row about many",
     "enumeration": "7"
+   },
+   "solution": "INCLINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Be disposed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 27,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in a row",
+       "at": 18,
+       "gives": "INLINE",
+       "note": "things in a row are in line"
+      },
+      {
+       "words": "many",
+       "at": 33,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred, a conventional stand-in for a large number"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A quarrelsome person tends to argue over lots of things.",
+     "walkthrough": "'Row' looks like a quarrel, but it is the kind that rhymes with 'go'.",
+     "definitionFit": "Someone who leans towards a view or course of action has a tendency to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "row"
+    }
    }
   },
   {
@@ -302,6 +1095,58 @@
    "clue": {
     "text": "Dane past 50 is broken up under some burden",
     "enumeration": "5"
+   },
+   "solution": "LADEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "under some burden",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "past",
+       "at": 5,
+       "note": "past means beyond, so what it introduces comes later than the other piece"
+      }
+     ],
+     "parts": [
+      {
+       "words": "50",
+       "at": 10,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "is broken up",
+         "at": 13,
+         "note": "something broken up is in bits, so the letters can be put together in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Dane",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A middle-aged Scandinavian is distressed by the troubles he carries.",
+     "walkthrough": "'Past 50' reads as the man's age, but 50 is a numeral and 'past' gives the order of the pieces.",
+     "definitionFit": "A person or animal weighed down with a load is in this state."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "past"
+    }
    }
   },
   {
@@ -315,6 +1160,60 @@
    "clue": {
     "text": "A spot about the deep end to set store by",
     "enumeration": "5"
+   },
+   "solution": "DEPOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to set store by",
+      "at": 26,
+      "note": "a phrase of purpose standing for a place: somewhere to put your store of goods"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 7,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A spot",
+       "at": 0,
+       "gives": "DOT",
+       "note": "a dot is a small spot"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "end",
+         "at": 22,
+         "note": "end points to the closing part of a word, here a pair of letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "deep",
+         "at": 17
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A particular place near the diving end of the pool is to be treasured.",
+     "walkthrough": "'To set store by' normally means to value highly; here store is goods, set down in a building. 'The deep end' is the end of the word 'deep', not of a swimming pool.",
+     "definitionFit": "It is a warehouse, where a store of goods can be put."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "store"
+    }
    }
   },
   {
@@ -328,6 +1227,58 @@
    "clue": {
     "text": "A well-worn ballad concerning a long variation about a brave soldier's reward",
     "enumeration": "3,4"
+   },
+   "solution": "OLDSONG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A well-worn ballad",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 47,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "variation",
+         "at": 37,
+         "note": "a variation is a changed version, so the letters are put in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "long",
+         "at": 32
+        }
+       ]
+      },
+      {
+       "words": "a brave soldier's reward",
+       "at": 53,
+       "gives": "DSO",
+       "note": "the DSO, or Distinguished Service Order, is a British military decoration"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A familiar tune tells at length the story of a hero's medal.",
+     "walkthrough": "'Variation' sounds like a musical term beside 'ballad', and 'about' like the subject of the lyrics; both are instructions.",
+     "definitionFit": "A ballad worn by long use has been sung for many years."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "variation"
+    }
    }
   },
   {
@@ -341,6 +1292,12 @@
    "clue": {
     "text": "He is not at home, and his heart is false",
     "enumeration": "5"
+   },
+   "solution": "ALIEN",
+   "annotationWithheld": {
+    "why": "'He is not at home, and his heart is false': 'He is not at home' defines the answer and 'his heart is false' says its middle is LIE, but no clue word gives the outer letters A and N",
+    "clue": "He is not at home, and his heart is false",
+    "answer": "ALIEN"
    }
   },
   {
@@ -354,6 +1311,34 @@
    "clue": {
     "text": "At 10 across, perhaps",
     "enumeration": "5"
+   },
+   "solution": "EARLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "At 10 across, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "At 10 across, perhaps",
+       "at": 0,
+       "note": "the number is not a clock time but a reference to another answer in this grid, which names a time of day"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something may be happening at ten o'clock.",
+     "walkthrough": "'At 10' tempts you to think of the clock; solve 10 across first, and ask how you would describe being up at that hour.",
+     "definitionFit": "Anything done as the sun rises is well ahead of the usual hour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "10"
+    }
    }
   },
   {
@@ -367,6 +1352,35 @@
    "clue": {
     "text": "At the mercy of current tendencies",
     "enumeration": "6"
+   },
+   "solution": "ADRIFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "At the mercy of current tendencies",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "At the mercy of current tendencies",
+       "at": 0,
+       "note": "current is the movement of water, and its tendencies are the directions in which it carries a boat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is a helpless slave to the latest fashions.",
+     "walkthrough": "'Current tendencies' looks like present-day trends, but the current is in the sea.",
+     "definitionFit": "An unmoored boat with nobody steering goes wherever the water takes it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "current"
+    }
    }
   },
   {
@@ -380,6 +1394,35 @@
    "clue": {
     "text": "To the man at the cross-roads it may well give pause",
     "enumeration": "5"
+   },
+   "solution": "AMBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To the man at the cross-roads it may well give pause",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "To the man at the cross-roads it may well give pause",
+       "at": 0,
+       "note": "the man is a motorist at a junction, and what makes him pause is a traffic signal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody facing a great decision in life has reason to hesitate.",
+     "walkthrough": "'At the cross-roads' suggests a turning point in life, but these are real roads with traffic lights.",
+     "definitionFit": "This is the traffic light between green and red, warning drivers to stop."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cross-roads"
+    }
    }
   },
   {
@@ -393,6 +1436,36 @@
    "clue": {
     "text": "A saw certainly not of the B.C. era",
     "enumeration": "5"
+   },
+   "solution": "ADAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A saw",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "AD AGE",
+     "parts": [
+      {
+       "words": "certainly not of the B.C. era",
+       "at": 6,
+       "note": "an era that is not before Christ must be the one counted from his birth, whose years carry the label AD"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cutting tool is definitely not an ancient one.",
+     "walkthrough": "'Saw' looks like a carpenter's tool that an archaeologist is dating; it is the old word for a saying.",
+     "definitionFit": "Each is a traditional saying, such as 'more haste, less speed'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "saw"
+    }
    }
   },
   {
@@ -406,6 +1479,40 @@
    "clue": {
     "text": "Try a change of boots if you want to step up",
     "enumeration": "5"
+   },
+   "solution": "BOOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "step up",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Try a change of",
+       "at": 0,
+       "note": "a change of something gives a different version, so the letters are tried in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "boots",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A walker is advised to put on different footwear for climbing.",
+     "walkthrough": "'Step up' suits the boots in the picture, as if you were climbing; it also means to increase.",
+     "definitionFit": "To increase or raise something, such as production, is what both say."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
    }
   },
   {
@@ -419,6 +1526,42 @@
    "clue": {
     "text": "Part of the fire ignited as a rule",
     "enumeration": "5"
+   },
+   "solution": "REIGN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rule",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Part of",
+       "at": 0,
+       "note": "Part of says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fire ignited",
+       "at": 12,
+       "gives": "REIGN",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some of the coals in the grate usually catch light.",
+     "walkthrough": "'As a rule' reads as 'usually', but only 'rule' is the definition: what a king or queen does.",
+     "definitionFit": "A monarch who holds the throne governs a country."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rule"
+    }
    }
   },
   {
@@ -432,6 +1575,41 @@
    "clue": {
     "text": "Used to being thrown out",
     "enumeration": "6"
+   },
+   "solution": "OUSTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Used to being thrown out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "being thrown out",
+       "at": 8,
+       "note": "letters thrown out are tossed about, so they land in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Used to",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A troublesome customer has got accustomed to being ejected.",
+     "walkthrough": "The whole clue does two jobs: its words build the answer, and together they describe somebody who has been ejected.",
+     "definitionFit": "Someone expelled from a place or position has been forced to go."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Used"
+    }
    }
   },
   {
@@ -445,6 +1623,54 @@
    "clue": {
     "text": "Turn the gas to zero, and make a pudding of it",
     "enumeration": "4"
+   },
+   "solution": "SAGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "make a pudding of it",
+      "at": 26,
+      "note": "an instruction standing for the thing itself: the ingredient you would use"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Turn",
+         "at": 0,
+         "note": "turn tells you to send the letters round, so they are read in the opposite direction"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gas",
+         "at": 9,
+         "gives": "GAS",
+         "note": "the word is used exactly as it is printed"
+        }
+       ]
+      },
+      {
+       "words": "zero",
+       "at": 16,
+       "gives": "O",
+       "note": "zero is written as the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cook switches off the stove and spoils the whole dish.",
+     "walkthrough": "'Make a pudding of it' sounds like making a mess of the job, but a real milk pudding is meant, once common on British school menus.",
+     "definitionFit": "These starchy grains from a palm are boiled with milk for a dessert."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Turn"
+    }
    }
   },
   {
@@ -458,6 +1684,41 @@
    "clue": {
     "text": "Seafarer of marked individuality, but primitive",
     "enumeration": "10"
+   },
+   "solution": "ABORIGINAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "primitive",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Seafarer",
+       "at": 0,
+       "gives": "AB",
+       "note": "AB is short for able-bodied seaman, a rank of sailor"
+      },
+      {
+       "words": "of marked individuality",
+       "at": 9,
+       "gives": "ORIGINAL",
+       "note": "an original person is unlike anyone else"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sailor is a real character, though rather uncivilised.",
+     "walkthrough": "The definition is used in its older sense of 'first, earliest', not as a judgement on anyone.",
+     "definitionFit": "Both can mean existing from the earliest times, before later arrivals."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "primitive"
+    }
    }
   },
   {
@@ -471,6 +1732,34 @@
    "clue": {
     "text": "Folk in it are wanting in some respect",
     "enumeration": "4"
+   },
+   "solution": "NEED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Folk in it are wanting in some respect",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Folk in it are wanting in some respect",
+       "at": 0,
+       "note": "wanting means lacking something, and the clue asks for the state that such people are said to be in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The residents of a certain place are a little deficient.",
+     "walkthrough": "'In it' sounds like a place where the people live, and 'wanting' like 'not very bright'; it is a condition, not a village.",
+     "definitionFit": "People who lack food, money or help are said to be in this state."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wanting"
+    }
    }
   },
   {
@@ -484,6 +1773,34 @@
    "clue": {
     "text": "In the army lights out is the call for it",
     "enumeration": "10"
+   },
+   "solution": "EXTINCTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In the army lights out is the call for it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In the army lights out is the call for it",
+       "at": 0,
+       "note": "lights out is the last bugle call of the day in barracks, and the clue asks what that call orders to be done to the lamps"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bugle sounds at night in the barracks and the soldiers settle down.",
+     "walkthrough": "The call does not ask for sleep or silence in so many words: take 'lights out' literally and name what happens to the lights.",
+     "definitionFit": "Putting out a flame or lamp is what the bugle call demands."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "call"
+    }
    }
   }
  ]
