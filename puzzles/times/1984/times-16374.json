@@ -15,8 +15,47 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-25",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 31 answers the paper printed",
+  "printed": {
+   "1-across": "SPARTACUS",
+   "1-down": "SATAN",
+   "2-down": "ALARMED",
+   "3-down": "TESTAMENT",
+   "4-down": "COMPLACENCE",
+   "5-down": "SAC",
+   "6-across": "PITON",
+   "6-down": "PRESS",
+   "7-down": "TENSILE",
+   "8-down": "NORTHSTAR",
+   "9-across": "TRANSOM",
+   "10-across": "CLEANER",
+   "11-across": "NEMEA",
+   "12-across": "LOCKSMITH",
+   "13-down": "CRADLESONGS",
+   "14-across": "BUD",
+   "14-down": "BAGATELLE",
+   "15-across": "ENCHANTMENT",
+   "16-down": "TESTIFIER",
+   "17-across": "GREATUNCLES",
+   "18-down": "EARRING",
+   "19-across": "AIR",
+   "19-down": "ANEMONE",
+   "21-down": "INURE",
+   "22-across": "INEPT",
+   "23-down": "TREAT",
+   "24-across": "LEISURE",
+   "25-down": "ETA",
+   "26-across": "NOISOME",
+   "27-across": "EAGRE",
+   "28-across": "ABSORBENT"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +69,12 @@
     "text": "He rose with the slaves — some in",
     "enumeration": "9"
    },
-   "solution": "SPARTACUS"
+   "solution": "SPARTACUS",
+   "annotationWithheld": {
+    "why": "Held as 'He rose with the slaves — some in', cut short. The scan prints 'He rose with the slaves - some in 5 America (9)', and it parses: PART (some) in SAC (the answer at 5 down) + US (America). But the write refuses that text, reading the printed cross-reference '5 America' as a stray clue number (ocr_clues.bled, NUMBERED_IN); the clue needs asPrinted ['5'].",
+    "clue": "He rose with the slaves — some in",
+    "answer": "SPARTACUS"
+   }
   },
   {
    "number": 1,
@@ -44,7 +88,53 @@
     "text": "Like turning brown, it's the very devil!",
     "enumeration": "5"
    },
-   "solution": "SATAN"
+   "solution": "SATAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the very devil",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turning",
+         "at": 5,
+         "note": "turning means the piece is made to face the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Like",
+         "at": 0,
+         "gives": "AS",
+         "note": "as can mean like, in comparisons"
+        }
+       ]
+      },
+      {
+       "words": "brown",
+       "at": 13,
+       "gives": "TAN",
+       "note": "tan is a yellowish brown"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Getting a suntan is a terribly difficult business.",
+     "walkthrough": "'Turning brown' looks like one phrase about sunbathing, but the first word acts on what stands before it.",
+     "definitionFit": "It is the name of the chief devil, the enemy of God."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turning"
+    }
+   }
   },
   {
    "number": 2,
@@ -58,7 +148,55 @@
     "text": "Nearly everybody carrying a weapon is scared",
     "enumeration": "7"
    },
-   "solution": "ALARMED"
+   "solution": "ALARMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "scared",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Nearly",
+         "at": 0,
+         "note": "nearly means not quite the whole of a word, so it stops short of its end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "everybody",
+         "at": 7,
+         "gives": "ALL",
+         "note": "all can mean everybody"
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      },
+      {
+       "words": "carrying a weapon",
+       "at": 17,
+       "gives": "ARMED",
+       "note": "armed means having a weapon"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In a place where almost everyone has a gun, people are frightened.",
+     "definitionFit": "Someone given a sudden fright or warning of danger is scared."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Nearly"
+    }
+   }
   },
   {
    "number": 3,
@@ -72,7 +210,68 @@
     "text": "Will examine fellows in a sort of casual shirt",
     "enumeration": "9"
    },
-   "solution": "TESTAMENT"
+   "solution": "TESTAMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Will",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "examine",
+       "at": 5,
+       "gives": "TEST",
+       "note": "to test pupils is to examine them"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 21,
+         "note": "in places one piece within another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "a",
+           "at": 24
+          },
+          {
+           "words": "sort of casual shirt",
+           "at": 26,
+           "gives": "T",
+           "note": "a T is a T-shirt, a casual shirt"
+          }
+         ]
+        },
+        {
+         "words": "fellows",
+         "at": 13,
+         "gives": "MEN",
+         "note": "fellows are men"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A doctor plans to see some chaps while dressed informally.",
+     "walkthrough": "'Will' looks like the verb of the sentence, but it is a noun: a legal document.",
+     "definitionFit": "A last will is the document saying who inherits, as in the legal phrase pairing the two words."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Will"
+    }
+   }
   },
   {
    "number": 4,
@@ -86,7 +285,68 @@
     "text": "A hundred (once about a thousand) set for pleasure",
     "enumeration": "11"
    },
-   "solution": "COMPLACENCE"
+   "solution": "COMPLACENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pleasure",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A hundred",
+       "at": 0,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 16,
+         "note": "about can mean surrounding, so one piece goes round others"
+        }
+       ],
+       "parts": [
+        {
+         "words": "once",
+         "at": 11
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "a thousand",
+           "at": 22,
+           "gives": "M",
+           "note": "M is the Roman numeral for a thousand"
+          },
+          {
+           "words": "set",
+           "at": 34,
+           "gives": "PLACE",
+           "note": "to set something down is to place it"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crowd that used to number a thousand is now a hundred, all out for fun.",
+     "walkthrough": "'About' looks like 'roughly' beside the number, and the brackets mark off what is really one unit.",
+     "definitionFit": "This older word meant calm satisfaction or delight, not only smugness."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 5,
@@ -100,7 +360,40 @@
     "text": "Bag some birds, a couple or more",
     "enumeration": "3"
    },
-   "solution": "SAC"
+   "solution": "SAC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bag",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "some",
+       "at": 4,
+       "note": "some means that only a portion of the words that follow is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "birds, a couple or more",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hunter is told to shoot at least two birds.",
+     "walkthrough": "'Bag' looks like the hunter's verb, to shoot game; it is a noun here.",
+     "definitionFit": "In biology, a pouch or bag in an animal or plant goes by this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bag"
+    }
+   }
   },
   {
    "number": 6,
@@ -114,7 +407,41 @@
     "text": "Sanctimonious heavyweight giving support to a climber",
     "enumeration": "5"
    },
-   "solution": "PITON"
+   "solution": "PITON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "support to a climber",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Sanctimonious",
+       "at": 0,
+       "gives": "PI",
+       "note": "pi is old British slang for pious in a smug way"
+      },
+      {
+       "words": "heavyweight",
+       "at": 14,
+       "gives": "TON",
+       "note": "a ton is a heavy weight"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A self-righteous big man props up a mountaineer.",
+     "walkthrough": "'Heavyweight' looks like a boxer, but read it as a weight that is heavy.",
+     "definitionFit": "It is the metal spike hammered into rock to hold a mountaineer's rope."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heavyweight"
+    }
+   }
   },
   {
    "number": 6,
@@ -128,7 +455,30 @@
     "text": "Squeeze into a cupboard",
     "enumeration": "5"
    },
-   "solution": "PRESS"
+   "solution": "PRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Squeeze",
+      "at": 0,
+      "meaning": "to push hard on something"
+     },
+     {
+      "text": "a cupboard",
+      "at": 13,
+      "meaning": "an old word for a large shelved cupboard for clothes or linen"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone tries to fit inside a small storage space.",
+     "walkthrough": "'Squeeze into' reads as one action, but the clue is two definitions joined by 'into'.",
+     "definitionFit": "To squeeze is to apply force, and the noun can mean a cupboard for linen or books."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Squeeze"
+    }
+   }
   },
   {
    "number": 7,
@@ -142,7 +492,45 @@
     "text": "New form of steel in use -can be stretched",
     "enumeration": "7"
    },
-   "solution": "TENSILE"
+   "solution": "TENSILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "can be stretched",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "New form of",
+       "at": 0,
+       "note": "a new form means the same letters given a different shape"
+      },
+      {
+       "text": "use",
+       "at": 21,
+       "note": "use tells you to employ the letters in the making of the new word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "steel in",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Industry has adopted an improved, stretchable metal.",
+     "walkthrough": "'In use' looks like one phrase, but 'in' supplies letters while 'use' does not.",
+     "definitionFit": "Capable of being drawn out or stretched is what the word means, as with metal or wire."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
+   }
   },
   {
    "number": 8,
@@ -153,7 +541,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Statesman responsible for America's freedom getting lacking for Polaris",
+    "text": "Statesman responsible for America's freedom getting renegades' backing for Polaris",
     "enumeration": "5,4",
     "separators": [
      {
@@ -162,7 +550,53 @@
      }
     ]
    },
-   "solution": "NORTHSTAR"
+   "solution": "NORTHSTAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Polaris",
+      "at": 75
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Statesman responsible for America's freedom",
+       "at": 0,
+       "gives": "NORTH",
+       "note": "Lord North was the British prime minister during the American War of Independence"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backing",
+         "at": 63,
+         "note": "backing means going backwards, so the piece is turned round"
+        }
+       ],
+       "parts": [
+        {
+         "words": "renegades'",
+         "at": 52,
+         "gives": "RATS",
+         "note": "rats are people who desert their side"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A founding father wins over turncoats to support a nuclear missile.",
+     "walkthrough": "The statesman sounds like Washington, but is the Briton who lost the colonies. 'Polaris' suggests the submarine missile.",
+     "definitionFit": "Polaris is the bright point in the night sky that lies almost directly above the Arctic pole."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Polaris"
+    }
+   }
   },
   {
    "number": 9,
@@ -176,7 +610,40 @@
     "text": "Beam when Matron's all at sixes and sevens",
     "enumeration": "7"
    },
-   "solution": "TRANSOM"
+   "solution": "TRANSOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beam",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "all at sixes and sevens",
+       "at": 19,
+       "note": "at sixes and sevens is an idiom for being in total confusion, so the letters are in disorder"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Matron's",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Staff are to smile when the hospital's head nurse gets into a muddle.",
+     "walkthrough": "'Beam' looks like an instruction to smile; it is a noun from building.",
+     "definitionFit": "A horizontal timber or stone bar across a window or over a door is a beam."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Beam"
+    }
+   }
   },
   {
    "number": 10,
@@ -190,7 +657,49 @@
     "text": "Figure on slimmer and neater appearance",
     "enumeration": "7"
    },
-   "solution": "CLEANER"
+   "solution": "CLEANER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "neater appearance",
+      "at": 22,
+      "note": "the phrase is a noun, while the answer describes something that has such an appearance"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 7,
+       "note": "on places one piece directly against the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Figure",
+       "at": 0,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred, a figure"
+      },
+      {
+       "words": "slimmer",
+       "at": 10,
+       "gives": "LEANER",
+       "note": "leaner means thinner, with less fat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has lost weight and looks all the tidier for it.",
+     "walkthrough": "'Figure' suggests the body of a dieter; it is a number, written the Roman way.",
+     "definitionFit": "Something with a neater look has tidier, less cluttered lines, as in a car's improved styling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Figure"
+    }
+   }
   },
   {
    "number": 11,
@@ -204,7 +713,65 @@
     "text": "Retired people start early in Greece",
     "enumeration": "5"
    },
-   "solution": "NEMEA"
+   "solution": "NEMEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Greece",
+      "at": 27,
+      "note": "the phrase only says where the place is"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Retired",
+         "at": 0,
+         "note": "retired can mean gone back, so the piece is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "people",
+         "at": 8,
+         "gives": "MEN",
+         "note": "men is an old general word for people"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "start",
+         "at": 15,
+         "note": "start points to the opening portion of a word, here more than one letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "early",
+         "at": 21,
+         "note": "the word is used just as printed, and only its opening is wanted"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pensioners in Athens get up at the crack of dawn.",
+     "walkthrough": "'Start' here takes two letters, not one. The place is where Heracles killed the lion in the first of his labours.",
+     "definitionFit": "The ancient site, famed for its games and its lion, is located in the Peloponnese."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Retired"
+    }
+   }
   },
   {
    "number": 12,
@@ -218,7 +785,31 @@
     "text": "Seems funny to love this key worker",
     "enumeration": "9"
    },
-   "solution": "LOCKSMITH"
+   "solution": "LOCKSMITH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Seems funny to love this",
+      "at": 0,
+      "meaning": "an old proverb says that love laughs at these people, since bars and bolts cannot keep sweethearts apart"
+     },
+     {
+      "text": "key worker",
+      "at": 25,
+      "meaning": "a person whose work is making and fitting keys"
+     }
+    ],
+    "explanation": {
+     "surface": "It feels odd to be fond of an essential member of staff.",
+     "walkthrough": "The first half leans on the proverb 'Love laughs at locksmiths': read 'love' as the one who is amused.",
+     "definitionFit": "The proverb has love laughing at this tradesman, who makes keys for a living."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "key"
+    }
+   }
   },
   {
    "number": 13,
@@ -238,7 +829,35 @@
      }
     ]
    },
-   "solution": "CRADLESONGS"
+   "solution": "CRADLESONGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Noted tranquillizers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Noted tranquillizers",
+       "at": 0,
+       "note": "noted can mean set to musical notes, and what tranquillizes may be a tune rather than a drug"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "These are well-known drugs for calming the nerves.",
+     "walkthrough": "'Noted' looks like 'famous', but these soothers are written in musical notes and given to babies.",
+     "definitionFit": "Lullabies are music, made of notes, that calm a baby to sleep."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Noted"
+    }
+   }
   },
   {
    "number": 14,
@@ -252,7 +871,42 @@
     "text": "Call back — something beautiful may come of it",
     "enumeration": "3"
    },
-   "solution": "BUD"
+   "solution": "BUD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "something beautiful may come of it",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 5,
+       "note": "back means the piece runs in the opposite direction"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Call",
+       "at": 0,
+       "gives": "DUB",
+       "note": "to dub someone is to give them a name, to call them it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Return that phone message, for it might lead to something lovely.",
+     "walkthrough": "'Call back' reads as one act on the telephone; split it, and 'Call' means to name.",
+     "definitionFit": "A beautiful flower may open out of this small growth on a plant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Call"
+    }
+   }
   },
   {
    "number": 14,
@@ -266,7 +920,58 @@
     "text": "Get a ball specially made before key game",
     "enumeration": "9"
    },
-   "solution": "BAGATELLE"
+   "solution": "BAGATELLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "game",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 26,
+       "note": "before tells you the order in which the pieces stand"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "specially made",
+         "at": 11,
+         "note": "specially made means put together to a new design, so the letters are rebuilt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Get a ball",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "key",
+       "at": 33,
+       "gives": "E",
+       "note": "E is one of the musical keys"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A team orders a custom football for an important match.",
+     "walkthrough": "'Key game' looks like a crucial match, but the two words do separate jobs.",
+     "definitionFit": "It is a game played on a board, with small balls struck or rolled into numbered holes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "key"
+    }
+   }
   },
   {
    "number": 15,
@@ -280,7 +985,34 @@
     "text": "View at some distance with this",
     "enumeration": "11"
    },
-   "solution": "ENCHANTMENT"
+   "solution": "ENCHANTMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "View at some distance with this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "View at some distance with this",
+       "at": 0,
+       "note": "recalls Thomas Campbell's line that distance lends something to the view"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pair of binoculars or a telescope seems to be needed.",
+     "walkthrough": "It suggests an optical instrument. The source is Campbell's poem The Pleasures of Hope: ''Tis distance lends enchantment to the view'.",
+     "definitionFit": "Campbell's much-quoted line says a landscape gains this charm from being seen far off."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "View"
+    }
+   }
   },
   {
    "number": 16,
@@ -291,10 +1023,53 @@
    },
    "length": 9,
    "clue": {
-    "text": "Put on trial if that is right for the private witness",
+    "text": "Put on trial if that is right for the witness",
     "enumeration": "9"
    },
-   "solution": "TESTIFIER"
+   "solution": "TESTIFIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "witness",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Put on trial",
+       "at": 0,
+       "gives": "TEST",
+       "note": "to test something is to put it on trial"
+      },
+      {
+       "words": "if",
+       "at": 13
+      },
+      {
+       "words": "that is",
+       "at": 16,
+       "gives": "IE",
+       "note": "i.e. is short for the Latin id est, meaning that is"
+      },
+      {
+       "words": "right",
+       "at": 24,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Prosecute, provided the person giving evidence agrees.",
+     "walkthrough": "'Put on trial' suggests a courtroom, but here it means to try something out.",
+     "definitionFit": "A witness is someone who gives evidence under oath in court."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "trial"
+    }
+   }
   },
   {
    "number": 17,
@@ -314,7 +1089,45 @@
      }
     ]
    },
-   "solution": "GREATUNCLES"
+   "solution": "GREATUNCLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Members of the family",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "breaking",
+       "at": 22,
+       "note": "breaking something leaves it in pieces, so the letters come apart and are put together afresh"
+      },
+      {
+       "text": "results",
+       "at": 45,
+       "note": "results says that the new arrangement is what comes out of the process"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rules can get",
+       "at": 31
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Relatives who ignore the regulations may achieve something.",
+     "walkthrough": "'Breaking rules' reads as one phrase about disobedience, but only its first word is an instruction to the solver.",
+     "definitionFit": "Brothers of one's grandparents are relatives, so they belong to the family."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "breaking"
+    }
+   }
   },
   {
    "number": 18,
@@ -328,7 +1141,35 @@
     "text": "Dependent on a hearing device",
     "enumeration": "7"
    },
-   "solution": "EARRING"
+   "solution": "EARRING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dependent on a hearing device",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dependent on a hearing device",
+       "at": 0,
+       "note": "dependent can mean hanging down, and the device for hearing is one that everybody is born with"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A deaf person relies on an electronic aid.",
+     "walkthrough": "'Dependent' looks like 'reliant'; take it in its literal old sense of hanging, and the device is part of the head.",
+     "definitionFit": "This piece of jewellery hangs from the lobe, on the organ we hear with."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Dependent"
+    }
+   }
   },
   {
    "number": 19,
@@ -342,7 +1183,31 @@
     "text": "The strain could have an inflationary tendency",
     "enumeration": "3"
    },
-   "solution": "AIR"
+   "solution": "AIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The strain",
+      "at": 0,
+      "meaning": "a strain can be a tune or melody"
+     },
+     {
+      "text": "could have an inflationary tendency",
+      "at": 11,
+      "meaning": "what is pumped into a tyre or balloon makes it swell"
+     }
+    ],
+    "explanation": {
+     "surface": "Economic pressure might push prices up.",
+     "walkthrough": "The surface is about economics: 'strain' is musical, and the inflating is done to tyres.",
+     "definitionFit": "A strain is a melody, and the gas we breathe is also what inflates tyres and balloons."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "inflationary"
+    }
+   }
   },
   {
    "number": 19,
@@ -356,7 +1221,69 @@
     "text": "An oriental doctor joining heartless nurse could be a bloomer",
     "enumeration": "7"
    },
-   "solution": "ANEMONE"
+   "solution": "ANEMONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a bloomer",
+      "at": 52
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "joining",
+       "at": 19,
+       "note": "joining says the pieces are linked to one another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "An",
+       "at": 0
+      },
+      {
+       "words": "oriental",
+       "at": 3,
+       "gives": "E",
+       "note": "E is short for east or eastern, which is what oriental means"
+      },
+      {
+       "words": "doctor",
+       "at": 12,
+       "gives": "MO",
+       "note": "MO stands for medical officer"
+      },
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "heartless",
+         "at": 27,
+         "note": "heartless means without the middle, so only the outside letters stay"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nurse",
+         "at": 37
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It may be a mistake for an Asian medic to team up with a cruel nurse.",
+     "walkthrough": "'Bloomer' looks like the old British slang for a blunder; here it is something that blooms.",
+     "definitionFit": "This plant, also called the windflower, is one that blooms."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bloomer"
+    }
+   }
   },
   {
    "number": 20,
@@ -369,6 +1296,61 @@
    "clue": {
     "text": "Hardy girl, without a way in, causing delay",
     "enumeration": "9"
+   },
+   "solution": "TARDINESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "delay",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 12,
+       "note": "without has an old sense of outside, the opposite of within, so one piece surrounds the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hardy girl",
+       "at": 0,
+       "gives": "TESS",
+       "note": "the heroine of Thomas Hardy's novel Tess of the d'Urbervilles"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 20
+        },
+        {
+         "words": "way",
+         "at": 22,
+         "gives": "RD",
+         "note": "a way is a road, abbreviated to RD"
+        },
+        {
+         "words": "in",
+         "at": 26
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tough young woman cannot find the entrance, and holds everyone up.",
+     "walkthrough": "'Hardy' looks like an adjective, but it is Thomas Hardy, the English novelist. 'Without' does not mean lacking.",
+     "definitionFit": "Being late, or slow to act, is a matter of delay."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Hardy"
+    }
    }
   },
   {
@@ -383,7 +1365,39 @@
     "text": "Harden in water",
     "enumeration": "5"
    },
-   "solution": "INURE"
+   "solution": "INURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Harden",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in",
+       "at": 7
+      },
+      {
+       "words": "water",
+       "at": 10,
+       "gives": "URE",
+       "note": "the Ure is a river in Yorkshire, in northern England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something sets solid when it is submerged.",
+     "walkthrough": "'Water' is a common crossword way of asking for a river.",
+     "definitionFit": "To accustom someone to hardship is to toughen or harden them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "water"
+    }
+   }
   },
   {
    "number": 22,
@@ -397,7 +1411,58 @@
     "text": "Write returns in it, though it's not really suitable",
     "enumeration": "5"
    },
-   "solution": "INEPT"
+   "solution": "INEPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not really suitable",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "in puts one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "it",
+       "at": 17
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returns",
+         "at": 6,
+         "note": "returns means goes back, so the piece is read from its far end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Write",
+         "at": 0,
+         "gives": "PEN",
+         "note": "to pen something is to write it"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone fills in a tax form that is not the right one for the job.",
+     "walkthrough": "'Write returns' suggests tax returns, but 'returns' is a verb here.",
+     "definitionFit": "The word can mean out of place or unfitting, as with a badly chosen remark."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "returns"
+    }
+   }
   },
   {
    "number": 23,
@@ -411,7 +1476,57 @@
     "text": "Non-drinker going outside about a deal",
     "enumeration": "5"
    },
-   "solution": "TREAT"
+   "solution": "TREAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "deal",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "going outside",
+       "at": 12,
+       "note": "going outside means one piece surrounds the others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Non-drinker",
+       "at": 0,
+       "gives": "TT",
+       "note": "TT is short for teetotal, never drinking alcohol"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "about",
+         "at": 26,
+         "gives": "RE",
+         "note": "re means about, concerning, as in business letters"
+        },
+        {
+         "words": "a",
+         "at": 32
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A teetotaller steps out of the room to discuss a bargain.",
+     "walkthrough": "'Deal' looks like a noun, but the answer matches it as a verb.",
+     "definitionFit": "To deal with an enemy or an opponent is to negotiate terms with them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "deal"
+    }
+   }
   },
   {
    "number": 24,
@@ -422,10 +1537,56 @@
    },
    "length": 7,
    "clue": {
-    "text": "Put a garland on? Certainly for playtime",
+    "text": "Put a garland on? Certainly, for playtime",
     "enumeration": "7"
    },
-   "solution": "LEISURE"
+   "solution": "LEISURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "playtime",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Put",
+       "at": 0,
+       "note": "put says that a piece is to be set in position"
+      },
+      {
+       "text": "on",
+       "at": 14,
+       "note": "on says the pieces are joined, one against the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a garland",
+       "at": 4,
+       "gives": "LEI",
+       "note": "a lei is a Hawaiian garland of flowers"
+      },
+      {
+       "words": "Certainly",
+       "at": 18,
+       "gives": "SURE",
+       "note": "sure is an informal way to say certainly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Asked to wear flowers for a party, someone readily agrees.",
+     "walkthrough": "The question and its cheerful reply sound like one conversation; only the last word defines.",
+     "definitionFit": "Playtime is free time, when no work has to be done."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Certainly"
+    }
+   }
   },
   {
    "number": 25,
@@ -439,7 +1600,42 @@
     "text": "Fed-up Greek character",
     "enumeration": "3"
    },
-   "solution": "ETA"
+   "solution": "ETA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Greek character",
+      "at": 7
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 4,
+       "note": "in a down clue, up means the letters climb the column instead of descending"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fed",
+       "at": 0,
+       "gives": "ATE",
+       "note": "fed can mean took food"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person from Athens is thoroughly bored.",
+     "walkthrough": "'Fed-up' must be cut at its hyphen, and the 'character' is a letter, not a person.",
+     "definitionFit": "It is the seventh letter of the Greek alphabet, a written character."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "character"
+    }
+   }
   },
   {
    "number": 26,
@@ -453,7 +1649,52 @@
     "text": "No-one taking part? That's bad!",
     "enumeration": "7"
    },
-   "solution": "NOISOME"
+   "solution": "NOISOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bad",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "taking",
+       "at": 7,
+       "note": "taking means the earlier letters have the next piece added to them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "No",
+       "at": 0
+      },
+      {
+       "words": "one",
+       "at": 3,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "part",
+       "at": 14,
+       "gives": "SOME",
+       "note": "part of a thing is some of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is a shame that nobody has joined in.",
+     "walkthrough": "'No-one' looks like a single word meaning nobody; cut it at the hyphen.",
+     "definitionFit": "It describes something offensive or foul, especially a bad smell; it has nothing to do with noise."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "No-one"
+    }
+   }
   },
   {
    "number": 27,
@@ -467,7 +1708,54 @@
     "text": "Given silver lining before — such a bore",
     "enumeration": "5"
    },
-   "solution": "EAGRE"
+   "solution": "EAGRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a bore",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Given",
+       "at": 0,
+       "note": "given says that one piece is supplied with another"
+      },
+      {
+       "text": "lining",
+       "at": 13,
+       "note": "a lining lies on the inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "before",
+       "at": 20,
+       "gives": "ERE",
+       "note": "ere is a poetic word for before"
+      },
+      {
+       "words": "silver",
+       "at": 6,
+       "gives": "AG",
+       "note": "Ag is the chemical symbol for silver"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hearing yet again that every cloud has its bright side is tedious.",
+     "walkthrough": "The 'bore' is not a tedious person but a steep wave that runs up a river with the tide, as on England's Severn.",
+     "definitionFit": "Both words name the wall of water a strong tide sends up a narrowing river estuary."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bore"
+    }
+   }
   },
   {
    "number": 28,
@@ -481,7 +1769,56 @@
     "text": "A sailor sent around the globe imbibing",
     "enumeration": "9"
    },
-   "solution": "ABSORBENT"
+   "solution": "ABSORBENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "imbibing",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A sailor",
+       "at": 0,
+       "gives": "AB",
+       "note": "AB is short for able-bodied seaman, a rank of sailor"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "around",
+         "at": 14,
+         "note": "around says one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sent",
+         "at": 9
+        },
+        {
+         "words": "the globe",
+         "at": 21,
+         "gives": "ORB",
+         "note": "an orb is a sphere or globe"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seaman is posted all over the world, drinking as he goes.",
+     "definitionFit": "Something imbibing takes in liquid, soaking it up as a sponge does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "imbibing"
+    }
+   }
   }
  ]
 }
