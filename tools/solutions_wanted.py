@@ -24,9 +24,9 @@ waiting helpful"), so only a puzzle whose solution is really being looked for wa
     (hold_errors): no hold is open-ended. A pending reread (an open request or a registered fix reason) that is not on
     the list holds nothing here. The list stops nothing else: hand requests (burn_requests.json) and a puzzle that gains
     answers are as before.
-  * every other puzzle is released at once, whatever its status. No day count: nobody is searching for it.
-  * a recent puzzle (fetch_puzzle.still_worth_refreshing: inside the 90-day refresh window) is cold-solvable without
-    having been classified: a prize puzzle's key is not printed yet, so no solution exists.
+  * every other puzzle is released at once, whatever its status and whether or not refresh() has seen it. No day count:
+    nobody is searching for it. A puzzle filed since the last refresh, or absent from the index that refresh read, is on
+    no list, so it does not wait for the next one.
   * a puzzle whose filed puzzle already holds at least MOSTLY (80%) of its answers is released even if listed:
     its printed solution was found and read, only a few lights are missing. refresh() counts the answers from the puzzle
     file of each listed or status c puzzle (answered_count: the index's `partial` is unreliable for a scan-filed puzzle,
@@ -34,8 +34,8 @@ waiting helpful"), so only a puzzle whose solution is really being looked for wa
     queue solves them first (prereset_plan.head_of_queue). The solve keeps the filed answers and asks only for the blank
     lights (solve_packet.py gives each as "printed answer ... your fill must agree"; apply_solution.check_printed refuses
     a fill that changes one).
-  The state's "released" holds every puzzle refresh() judged, listed or not; released() applies the list on the day it is
-  asked, so a new line holds at once and an expired one lets go at once.
+  released() applies the list on the day it is asked, so a new line holds at once and an expired one lets go at once.
+  The state says only which puzzles are mostly answered: no puzzle is held for being absent from it.
   refresh() re-evaluates; the burn's run start and the nightly call it (prereset_plan.refresh_release: every
   RELEASE_EVERY, and at once when the state's `sig` (rules_sig: this file, the hold list, the day) differs), and
   released() only reads what it left, so a launch guard is cheap. State: state_path().
@@ -355,15 +355,10 @@ def classify(row, fx, trove=None):
 
 
 def released(rows, today=None, state=None):
-    """The ids of `rows` the hold lets go to a cold solve: those refresh() judged and recent puzzles (the prize key is
-    not out yet), less the ones COLD_HOLD holds on `today` (releasable). Reads the state file and the list only."""
-    today = today or datetime.date.today()
-    from fetch_puzzle import still_worth_refreshing
-    st = _load(state) or {}
-    got, mostly = st.get("released", {}), st.get("mostly", {})
-    held = held_list(today)
-    return {r["id"] for r in rows
-            if (r["id"] in got or still_worth_refreshing(r)) and releasable(r["id"] in held, r["id"] in mostly)}
+    """The ids of `rows` the hold lets go to a cold solve: all but the ones COLD_HOLD holds on `today` (releasable).
+    Reads the list and the state's "mostly" only: a puzzle the state has never seen is let go like any other."""
+    held, mostly = held_list(today), mostly_ids(state)
+    return {r["id"] for r in rows if releasable(r["id"] in held, r["id"] in mostly)}
 
 
 def _load(path=None):
@@ -387,8 +382,7 @@ def classify_rows(rows, fx=None, trove=None):
 
 
 def refresh(rows, today=None, state=None, classified=None, fx=None, trove=None, answered=None):
-    """Classify the held `rows` (unless `classified`), write the release state and return the classification. Every
-    classified puzzle goes under the state's "released" with its status; released() applies the hold list. A listed or
+    """Classify the held `rows` (unless `classified`), write the release state and return the classification. A listed or
     status c puzzle whose filed puzzle is mostly answered (mostly_answered; `answered(id)` -> (answers, entries), default
     answered_count) is recorded under the state's "mostly" {id: [answers, entries]}, for released() and the queue's
     order. The state also holds the rules_sig it was made under."""
@@ -397,17 +391,16 @@ def refresh(rows, today=None, state=None, classified=None, fx=None, trove=None, 
     if classified is None:
         classified = classify_rows(rows, fx, trove)
     listed = set(held_list(today))
-    rel, mostly = {}, {}
+    mostly = {}
     answered = answered or answered_count
     for c in classified:
         counts = answered(c["id"]) if c["status"] == "c" or c["id"] in listed else None
         if mostly_answered(counts):
             mostly[c["id"]] = list(counts)
-        rel[c["id"]] = c["status"]
     path = Path(state or state_path())
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(".tmp")
-    tmp.write_text(json.dumps({"at": time.time(), "sig": rules_sig(today), "released": rel, "mostly": mostly}))
+    tmp.write_text(json.dumps({"at": time.time(), "sig": rules_sig(today), "mostly": mostly}))
     os.replace(tmp, path)
     return classified
 
@@ -487,11 +480,13 @@ def self_test_hold():
             recent = [{"id": "times-1", "date": d.today().isoformat()}]
             if sw.released(recent, before, st):
                 bad.append("a recent puzzle slipped through the list")
-            # A state made before the list named a puzzle cannot let it through.
+            # A state that never saw the puzzles (filed since, or missing from the index it was made off), or none at
+            # all, holds nothing: only the list does. 386 puzzles filed in a day once waited for a refresh to name them.
             old = Path(t) / "old.json"
-            old.write_text(json.dumps({"at": 0, "released": {"times-1": "a", "times-3": "c", "book-1": "n"}}))
-            if sw.released(rows, before, old) != {"times-3"}:
-                bad.append("a released id in the state slipped through the list")
+            old.write_text(json.dumps({"at": 0, "mostly": {}}))
+            for name in (old, Path(t) / "none.json"):
+                if sw.released(rows, before, name) != {"times-3"}:
+                    bad.append(("a puzzle the state has not seen waits by the list alone", sorted(sw.released(rows, before, name))))
             # The burn's gate: listed puzzles stay held, the hand request and the puzzle with answers do not.
             cur = Path(t) / "cur.json"   # the state the gate reads: a copy, so refresh(state=st) is no live write
             far = d(9999, 1, 1)

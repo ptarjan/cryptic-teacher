@@ -261,8 +261,9 @@ reset
 fill_text='{"1-across": {"answer": "LAWN"}}'
 echo "$fill_text" >"$d/fill"
 other=zz-unsolved-test
-hold() {   # which of the two the hold keeps waiting, then whether the launch's last look holds the kept one
-  command python3 -c "$scratch"$'\n''import prereset_plan as p
+printf '%s\t9999-01-01\ttheir solutions are being looked for\n' "$id" "$other" >"$d/hold.tsv"
+hold() {   # which of the two listed ones the hold keeps waiting, then whether the launch's last look holds the kept one
+  CT_HOLD_FILE="$d/hold.tsv" command python3 -c "$scratch"$'\n''import prereset_plan as p
 rows = [{"id": i, "hasSolutions": False} for i in sys.argv[1:]]
 p.unsolved = lambda pid: True   # no file is filed under either id: both lack answers
 print(" ".join(sorted(p.cold_hold(rows))), p.cold_held_id(sys.argv[1]))' "$d/puzzles" "$id" "$other" 2>/dev/null

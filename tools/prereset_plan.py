@@ -2848,16 +2848,31 @@ def cold_hold_self_test():
     """While cold solves are held, an answered puzzle is no cold start, a puzzle without answers is (clues-only,
     partly keyed or a model's partial solve), a hand request is not held, and a model's partial solve whose
     retry the solve ledger holds out is hinted round its blanks, not solved again. The re-plan drops the held ids
-    but never a pin or a request."""
+    but never a pin or a request. A puzzle on no hold list is free though no refresh has judged it."""
+    import tempfile
+    import solutions_wanted
     bad = 0
     rows = [{"id": "a-1", "hasSolutions": True}, {"id": "a-2", "hasSolutions": False},
             {"id": "a-3", "hasSolutions": False, "partial": 2}, {"id": "a-4", "hasSolutions": False, "modelPartial": True},
-            {"id": "a-5", "hasSolutions": False, "modelPartial": True}, {"id": "a-6", "hasSolutions": False}]
-    got = cold_hold(rows, ("a-6",), ("a-5",))
+            {"id": "a-5", "hasSolutions": False, "modelPartial": True}, {"id": "a-6", "hasSolutions": False},
+            {"id": "a-9", "hasSolutions": False}]
+    saved = solutions_wanted.COLD_HOLD
+    with tempfile.TemporaryDirectory() as t:
+        solutions_wanted.COLD_HOLD = Path(t) / "hold.tsv"
+        solutions_wanted.COLD_HOLD.write_text("".join(f"a-{n}\t9999-01-01\twhy\n" for n in range(1, 7)), encoding="utf-8")
+        try:
+            got = cold_hold(rows, ("a-6",), ("a-5",))
+            # The launch's window (--cold-held-many): the same ids as the gate, a hand request let through, an id the
+            # rows do not name judged on its own file.
+            many = cold_held_many(["a-1", "a-2", "a-6", "a-7", "a-8", "a-9"], rows, asked=("a-6",),
+                                  unknown=lambda i: i == "a-7", solve=())
+        finally:
+            solutions_wanted.COLD_HOLD = saved
     if got != {"a-2", "a-3", "a-4"}:
-        print(f"FAIL cold_hold {sorted(got)} (want a-2 a-3 a-4: a-1 answered, a-5 retry held out, a-6 asked)",
-              file=sys.stderr)
+        print(f"FAIL cold_hold {sorted(got)} (want a-2 a-3 a-4: a-1 answered, a-5 retry held out, a-6 asked, a-9 on no "
+              "hold list and never judged by a refresh)", file=sys.stderr)
         bad += 1
+    rows = rows[:-1]
     free = cold_let_go(rows, {"a-2"}, ("a-5",))
     if free != {"a-3", "a-4", "a-6"}:
         print(f"FAIL cold_let_go {sorted(free)} (want a-3 a-4 a-6: a-1 answered, a-2 held, a-5 retry held out)", file=sys.stderr)
@@ -2867,12 +2882,8 @@ def cold_hold_self_test():
     if got != ["a-2"]:
         print(f"FAIL waiting_ids with cold {got} (want [a-2]: a-3 is a pin, a-6 a request, a-1 answered)", file=sys.stderr)
         bad += 1
-    # The launch's window (--cold-held-many): the same ids as the gate, a hand request let through, an id the
-    # rows do not name judged on its own file.
-    got = cold_held_many(["a-1", "a-2", "a-6", "a-7", "a-8"], rows, asked=("a-6",),
-                         unknown=lambda i: i == "a-7", solve=())
-    if got != ["a-2", "a-7"]:
-        print(f"FAIL cold_held_many {got} (want a-2 a-7: a-1 answered, a-6 asked, a-8 unknown but not held)",
+    if many != ["a-2", "a-7"]:
+        print(f"FAIL cold_held_many {many} (want a-2 a-7: a-1 answered, a-6 asked, a-8 unknown but not held, a-9 unlisted)",
               file=sys.stderr)
         bad += 1
     return bad
