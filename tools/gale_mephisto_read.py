@@ -1051,6 +1051,8 @@ def read_done(row, done=None):
         # Refused "no reading parses" before the lists were looked for over the whole page outside the grid (WINDOW_READ 1;
         # gale_jumbo_read.window_retry, shared with the Jumbo and TLS readers).
         return False
+    if __import__("gale_jumbo_read").unreadable_due(row):
+        return False  # left unfiled for a doubtful clue (gale_jumbo_read.UNREADABLE_FIX)
     if printed_due(row):
         return False  # read before the VLM's agreeing spelling of a word the lexicon lacks was kept (PRINTED_FIX 1)
     return bool(row) and row.get("version") == VERSION and not (
@@ -1095,6 +1097,9 @@ STAMP_REREAD = "refused clues-short before its fix"
 def due_reason(row):
     """Why plan reads a page: "never read (Gale fetch)" for one with no ledger row, an older VERSION's or a crash's
     (the whole page unread at present code); STAMP_REREAD for one read at VERSION that a fix stamp re-dues."""
+    jr_ = __import__("gale_jumbo_read")
+    if row and row.get("version") == VERSION and jr_.unreadable_due(row):
+        return jr_.UNREADABLE_REASON
     if row and row.get("version") == VERSION and (not row.get("failed") or row.get("crashFix") != CRASH_FIX
                                                    or __import__("gale_jumbo_read").down_row(row)):
         return STAMP_REREAD
@@ -4339,6 +4344,7 @@ def _page_read(path, store=STORE, asker=None, _grid=None):
     verdict["why"] = {k: str(v)[:80] for k, v in sorted(blank.items())}
     doc = DOC_ID.search(path.name.upper())
     url = f"https://link.gale.com/apps/doc/{doc.group(0)}/STHA?sid=bookmark-STHA" if doc else None
+    laid = gj.labels_cut(laid)
     puzzle = fa.build(n, day, g, "image", laid, None, 0, series=SERIES, name=f"Sunday Times Mephisto No {n}",
                       url=url, printed={**(read.get("asPrinted") or {}), **kept_words} or None)
     verdict["whole"] = bool(fa.complete(puzzle))
@@ -4467,7 +4473,9 @@ def read_unit(rel, saved=SAVED, store=STORE):
         else:
             target.parent.mkdir(parents=True, exist_ok=True)
             scan_queue.file_puzzle(write_puzzle_file, TOOL, target, puzzle, verdict)
-    append_row(keep_best(verdict, {"version": VERSION, "gridFix": GRID_FIX, "numberFix": NUMBER_FIX,
+    elif puzzle is not None:
+        jr.file_unreadable(puzzle, verdict, TOOL, puzzle_path(SERIES, verdict["number"]))
+    append_row(keep_best(verdict, {"version": VERSION, "unreadableFix": jr.UNREADABLE_FIX, "gridFix": GRID_FIX, "numberFix": NUMBER_FIX,
                 "tailFix": TAIL_FIX, "runFix": RUN_FIX, "countFix": COUNT_FIX, "bridgeFix": BRIDGE_FIX, "anchorFix": ANCHOR_FIX, "columnFix": COLUMN_FIX,
                 "bareFix": BARE_FIX, "listsFix": LISTS_FIX, "wrapFix": WRAP_FIX,
                 "leftFix": LEFT_FIX, "midFix": MID_FIX, "headFix": HEAD_FIX,

@@ -168,7 +168,7 @@ def crash_attempts(row):
 def read_done(row):
     """Whether a ledger row is a verdict of this VERSION: a crashed attempt (a "failed" row, no
     version while under CRASH_LIMIT) is not, so the page comes back as due."""
-    if down_row(row):
+    if down_row(row) or unreadable_due(row):
         return False
     if row and row.get("refused") == NO_NUMBER and row.get("numbered") != NUMBER_FIX:
         return False  # refused before the number reading was mended (NUMBER_FIX)
@@ -842,6 +842,8 @@ def due_reason(row):
     crash's; STAMP_REREAD for one read at VERSION that a fix stamp re-dues."""
     if row and row.get("asked"):
         return ASKED_REASON  # a re-read asked for (request_page): not the low-yield Gale-fetch reason, and read first
+    if row and row.get("version") == VERSION and unreadable_due(row):
+        return UNREADABLE_REASON
     if row and row.get("version") == VERSION and (not row.get("failed") or row.get("crashFix") != CRASH_FIX or down_row(row)):
         return STAMP_REREAD
     return "never read (Gale fetch)"
@@ -2547,6 +2549,78 @@ def vlm_mended(blocks, laid, blank, lengths, gl, reader=None, voted=None, printe
     return got, left, len(strips)
 
 
+#: LABEL_TORN: the print's count of words ("(7, two words)", clue_text.WORDS_COUNT) with a bracket or its figure lost,
+#: left closing the clue ("... money two words)", "... creature 7, two words)", "... marshy land (7, two words").
+_COUNT = r"\d{1,2}(?:\s*[,\-]\s*\d{1,2})*"
+_WORDS = r"(?:two|three|four|five)\s+words"
+LABEL_TORN = re.compile(rf"(?:\(\s*(?:(?P<open>{_COUNT})\s*[,.]\s*)?{_WORDS}"
+                        rf"|(?<![(\w,\-])(?:(?P<shut>{_COUNT})\s*[,.]\s*)?{_WORDS}\s*\))\s*$", re.IGNORECASE)
+
+
+def labels_cut(laid):
+    """`laid` ({light: (text, count, group)}) with a torn count of words (LABEL_TORN) cut off each clue that pairs no
+    bracket, its figures the count where the clue was laid none."""
+    out = dict(laid)
+    for lid, (text, enum, group) in laid.items():
+        m = LABEL_TORN.search(text or "")
+        if m and fa.ocr_clues.unpaired(text) is not None and (head := text[:m.start()].rstrip()):
+            out[lid] = (head, enum or m.group("open") or m.group("shut"), group)
+    return out
+
+
+#: UNREADABLE_FIX 1: a page with a clue read on every light, one of them (ocr_clues.suspect, ocr_clues' faults) text no
+#: write may hold, was refused whole. That clue is filed missing and the rest files (unreadable_blanked), as the edition
+#: filer files a clue the write gate refuses (scan_queue.file_puzzle `blank_flawed`); the doubtful text is never filed.
+UNREADABLE_FIX = 1
+UNREADABLE_REASON = "left unfiled for a doubtful clue before its fix"
+
+
+def unreadable_blanked(puzzle):
+    """(`puzzle` with each clue fa.complete refuses filed missing, those lights) when those clues are all that keeps
+    it from whole: every light has text, and the rest is complete and holds no clue twice. Else (None, [])."""
+    def lid(e):
+        return f"{e.get('number')}-{e.get('direction')}"
+    def words(e):
+        return ((e.get("clue") or {}).get("text") or "").strip()
+    entries = puzzle["entries"]
+    if not all(words(e) for e in entries):
+        return None, []
+    bad = {lid(e) for e in entries
+           if fa.suspect(words(e), printed=(e.get("clue") or {}).get("asPrinted") or ())} | set(fa.faults(puzzle))
+    if not bad or len(bad) >= len(entries):
+        return None, []
+    import fetch_puzzle
+    out = fetch_puzzle.blank_lights(puzzle, bad)
+    rest = {**out, "entries": [e for e in out["entries"] if lid(e) not in bad]}
+    if fa.faults(out) or not fa.complete(rest) or fa.read_twice(out):
+        return None, []
+    return out, sorted(bad)
+
+
+def file_unreadable(puzzle, verdict, tool, target):
+    """File `puzzle` (a reading not whole) at `target` with its doubtful clues missing (unreadable_blanked), the lights
+    noted on `verdict` as `unreadable`. A file already there is left alone: a reading short of a clue mends none."""
+    import scan_queue
+    from fetch_puzzle import write_puzzle_file
+    blanked, lights = unreadable_blanked(puzzle)
+    if not lights:
+        return
+    verdict["unreadable"] = lights
+    if target.exists():
+        verdict["skip"] = "already held"
+        return
+    target.parent.mkdir(parents=True, exist_ok=True)
+    scan_queue.file_puzzle(write_puzzle_file, tool, target, blanked, verdict, blank_flawed=True)
+
+
+def unreadable_due(row):
+    """Whether a ledger row is a page left unfiled with no blank light and a clue no write may hold (its `unfit` or
+    `unwhole`), read before UNREADABLE_FIX."""
+    return bool(row) and row.get("unreadableFix", 0) < UNREADABLE_FIX and not row.get("whole") \
+        and not row.get("wrote") and not row.get("refused") and not row.get("failed") and not row.get("blank") \
+        and bool(row.get("unfit") or (row.get("unwhole") or {}).get("suspects") or (row.get("unwhole") or {}).get("faults"))
+
+
 #: A ledger row read before the VLM's agreement kept a word the lexicon lacks (a rare word both the page and the
 #: VLM spell alike: "Lias", "uprose") is read again once when the VLM had been asked its columns.
 PRINTED_FIX = 1
@@ -3130,6 +3204,7 @@ def read_one_page(path, store=STORE, asker=None, supplied=False, masked=False):
     verdict["why"] = {k: str(v)[:80] for k, v in sorted(blank.items())}
     doc = DOC_ID.search(path.name.upper())  # a 2010s document id has six letters, gale_inbox's only two
     url = f"https://link.gale.com/apps/doc/{doc.group(0)}/TTDA?sid=bookmark-TTDA" if doc else None
+    laid = labels_cut(laid)
     puzzle = fa.build(n, day, g, "image", laid, None, 0, series=SERIES, name=f"Times jumbo cryptic crossword No {n:,}",
                       url=url, printed={**(read.get("asPrinted") or {}), **kept_words} or None)
     left = count_left(puzzle)
@@ -3216,7 +3291,9 @@ def read_unit(rel, saved=SAVED, store=STORE):
         else:
             target.parent.mkdir(parents=True, exist_ok=True)
             scan_queue.file_puzzle(write_puzzle_file, TOOL, target, puzzle, verdict)
-    append_row({**verdict, "version": VERSION}, store)
+    elif puzzle is not None:
+        file_unreadable(puzzle, verdict, TOOL, puzzle_path(SERIES, verdict["number"]))
+    append_row({**verdict, "version": VERSION, "unreadableFix": UNREADABLE_FIX}, store)
     print(json.dumps(verdict))
     return "read"
 

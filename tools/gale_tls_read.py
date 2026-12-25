@@ -126,7 +126,7 @@ def read_done(row):
     return bool(row) and not jr.down_row(row) and row.get("version") == VERSION and not (
         row.get("failed") and (row.get("attempts", 1) < CRASH_LIMIT or row.get("crashFix") != CRASH_FIX)) \
         and not vlm_due(row) and not cite_due(row) and not glue_due(row) and not tail_due(row) and not names_due(row) \
-        and not dash_due(row) and not printed_due(row) and not jr.resume_due(row) and not jr.window_read_due(row) and not jr.lost_due(row) and not jr.lost_many_due(row) and not jr.dispute_due(row) and not jr.lost_short_due(row)
+        and not dash_due(row) and not printed_due(row) and not jr.unreadable_due(row) and not jr.resume_due(row) and not jr.window_read_due(row) and not jr.lost_due(row) and not jr.lost_many_due(row) and not jr.dispute_due(row) and not jr.lost_short_due(row)
 
 
 #: r22: the 81 pages of Nos 1-89 (1982-10-22..1991-03-01) were refused "no TLS number: no numbered page on both
@@ -152,6 +152,8 @@ def due_reason(row):
     """Why plan reads a page: "never read (Gale fetch)" for one with no ledger row, an older VERSION's or a crash's;
     jr.STAMP_REREAD for one read at VERSION that a fix stamp re-dues (under "never read" it fell under
     edition_queue.LOW_YIELD, which starts none while the VLM has a backlog)."""
+    if row and row.get("version") == VERSION and jr.unreadable_due(row):
+        return jr.UNREADABLE_REASON
     if row and row.get("version") == VERSION and (not row.get("failed") or jr.down_row(row)):
         return jr.STAMP_REREAD
     return "never read (Gale fetch)"
@@ -1804,6 +1806,7 @@ def read_page_raw(path, store=STORE, asker=None, known=None):
     url = f"https://link.gale.com/apps/doc/{doc.group(0)}/TLSH?sid=bookmark-TLSH" if doc else None
     if known:
         url = known[2]
+    laid = jr.labels_cut(laid)
     puzzle = fa.build(n, day, g, "image", laid, None, 0, series=SERIES, name=f"TLS crossword No {n:,}",
                       url=url, printed=printed)
     if known and verdict.get("setter"):
@@ -1877,10 +1880,12 @@ def read_unit(rel, saved=SAVED, store=STORE):
         else:
             target.parent.mkdir(parents=True, exist_ok=True)
             scan_queue.file_puzzle(write_puzzle_file, TOOL, target, puzzle, verdict)
+    elif puzzle is not None:
+        jr.file_unreadable(puzzle, verdict, TOOL, puzzle_path(SERIES, verdict["number"]))
     tries = (before or {}).get("vlmTries", 0) + 1
     # a read that asked the VLM (or left nothing for it to lay) is the page's retry; else it is due again
     asked = bool(verdict.get("vlmColumns")) or not verdict.get("blank")
-    append_row({**verdict, "version": VERSION, "citeFix": CITE_FIX, "glueFix": GLUE_FIX, "tailFix": TAIL_FIX, "namesFix": NAMES_FIX, "dashFix": DASH_FIX, "vlmTries": tries,**({"vlmFix": VLM_FIX} if asked else {})}, store)
+    append_row({**verdict, "version": VERSION, "citeFix": CITE_FIX, "glueFix": GLUE_FIX, "tailFix": TAIL_FIX, "namesFix": NAMES_FIX, "dashFix": DASH_FIX, "unreadableFix": jr.UNREADABLE_FIX, "vlmTries": tries,**({"vlmFix": VLM_FIX} if asked else {})}, store)
     print(json.dumps(verdict))
     return "read"
 
