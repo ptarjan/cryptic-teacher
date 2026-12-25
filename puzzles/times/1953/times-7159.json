@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -620,31 +621,22 @@
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "is",
-       "at": 11,
-       "note": "read as 'is turned into', so these letters become a new word in a different order"
-      }
-     ],
      "parts": [
       {
-       "words": "O",
-       "at": 0
-      },
-      {
-       "words": "a girl",
-       "at": 4
+       "words": "O ! a girl",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out, so these words are simply rearranged"
       }
      ]
     },
     "explanation": {
-     "surface": "An exclamation that a young woman really is a young woman.",
-     "walkthrough": "'is' turns O plus A GIRL into a girl's name.",
-     "definitionFit": "It is a woman's first name, from the Latin for glory."
+     "surface": "An admirer sighs that there is nobody quite like a young woman.",
+     "walkthrough": "The two girls do different jobs: the first is there for her letters, the second is the definition. The clue prints no anagram signal, which Times setters of the period allowed themselves.",
+     "definitionFit": "It is a woman's first name, so an example of what a girl may be called."
     },
     "features": {
-     "aptDefinition": false
+     "aptDefinition": false,
+     "misdirectedWord": "girl"
     }
    }
   },
@@ -1254,27 +1246,22 @@
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "as",
-       "at": 17,
-       "note": "read as 'acting as', it sets these letters to serve as a different word, so they are rearranged"
-      }
-     ],
      "parts": [
       {
        "words": "A hut I boat in",
-       "at": 0
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out, so these words are simply rearranged"
       }
      ]
     },
     "explanation": {
-     "surface": "A hut where I keep a boat, as a matter of usage.",
-     "walkthrough": "'as' rearranges A HUT I BOAT IN.",
-     "definitionFit": "Becoming accustomed through repeated practice makes something a matter of custom."
+     "surface": "Somebody describes a handy shed by the water where they keep a rowing boat.",
+     "walkthrough": "'Use' here means custom, as in 'use and wont', not usefulness. The clue prints no anagram signal, which Times setters of the period allowed themselves.",
+     "definitionFit": "It is the process of growing accustomed to something, of getting used to it."
     },
     "features": {
-     "aptDefinition": false
+     "aptDefinition": false,
+     "misdirectedWord": "use"
     }
    }
   },
@@ -1291,9 +1278,40 @@
     "enumeration": "6"
    },
    "solution": "LINGER",
-   "annotationWithheld": {
-    "why": "Underwear that is discarded (6): LINGERIE with IE ('that is') discarded gives LINGER, but no clue word defines LINGER",
-    "clue": "Underwear that is discarded"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "discarded",
+       "at": 18,
+       "note": "something discarded is thrown away, so letters are to be dropped from a longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Underwear",
+       "at": 0,
+       "gives": "LINGERIE",
+       "note": "a French-derived word for women's underclothes"
+      },
+      {
+       "words": "that is",
+       "at": 10,
+       "gives": "IE",
+       "note": "i.e. is the abbreviation of the Latin id est, meaning that is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has thrown out their old undergarments.",
+     "walkthrough": "'That is' reads as part of a description of the underwear, but it is a Latin abbreviation. Nothing in the clue defines the answer, as in some old Times clues."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "that"
+    }
    }
   },
   {
@@ -1309,9 +1327,50 @@
     "enumeration": "11"
    },
    "solution": "NEVERENDING",
-   "annotationWithheld": {
-    "why": "Tearing on even back (11): RENDING after EVEN reversed gives NEVERENDING, but no clue word defines the answer",
-    "clue": "Tearing on even back"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 8,
+       "note": "one thing on another is attached to it, so the pieces are joined end to end"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 16,
+         "note": "back means in the return direction, so what it points at is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "even",
+         "at": 11
+        }
+       ]
+      },
+      {
+       "words": "Tearing",
+       "at": 0,
+       "gives": "RENDING",
+       "note": "to rend is to tear, so this is the matching -ing form"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A runner is racing along with a perfectly level spine.",
+     "walkthrough": "'Tearing' suggests speed, but it is ripping. Nothing in the clue defines the answer, as in some old Times clues."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Tearing"
+    }
    }
   }
  ]
