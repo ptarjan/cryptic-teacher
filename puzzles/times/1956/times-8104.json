@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -518,9 +519,31 @@
     "enumeration": "12"
    },
    "solution": "SYLLABICALLY",
-   "annotationWithheld": {
-    "why": "All clay, Sybil (anag.) (12): the anagram is sound but the clue has no definition",
-    "clue": "All clay, Sybil (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 17,
+       "note": "anag. is the usual short form of anagram, telling you outright to rearrange"
+      }
+     ],
+     "parts": [
+      {
+       "words": "All clay, Sybil",
+       "at": 0,
+       "note": "these three words are the material to be rearranged"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue has no definition: the wordplay alone gives the answer."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -859,28 +882,23 @@
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "does",
-       "at": 13,
-       "note": "does is used in its sense of works over or rearranges, so the letters are made into something new"
-      }
-     ],
      "parts": [
       {
        "words": "live sun",
-       "at": 4
+       "at": 4,
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
     "andLit": true,
     "explanation": {
-     "surface": "Morning sunlight reveals the world.",
-     "walkthrough": "The rising sun reveals the landscape; 'does' rearranges LIVE SUN.",
-     "definitionFit": "The sun lifts the veil of darkness, revealing what was covered."
+     "surface": "The blazing sun is busy doing something.",
+     "walkthrough": "The whole clue serves as the definition: 'does' stands for the action, and the sun performs it when it comes out.",
+     "definitionFit": "The sun brings things into view when it breaks through and lifts the darkness or mist."
     },
     "features": {
-     "aptDefinition": false
+     "aptDefinition": false,
+     "misdirectedWord": "live"
     }
    }
   },
@@ -897,9 +915,40 @@
     "enumeration": "6"
    },
    "solution": "CREANT",
-   "annotationWithheld": {
-    "why": "Nonsense about the Sappers (6): CANT around RE gives the letters, but the clue has no definition",
-    "clue": "Nonsense about the Sappers"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 9,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Nonsense",
+       "at": 0,
+       "gives": "CANT",
+       "note": "cant is empty or insincere talk"
+      },
+      {
+       "words": "the Sappers",
+       "at": 15,
+       "gives": "RE",
+       "note": "sappers are the British Army's Royal Engineers, RE for short"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People are talking rubbish on the subject of the army's engineers.",
+     "walkthrough": "'About' looks like 'concerning'. The clue has no definition; the answer is a rare word for creating."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -915,9 +964,40 @@
     "enumeration": "6"
    },
    "solution": "ASPENS",
-   "annotationWithheld": {
-    "why": "Donkey round the pound (6): ASS around PEN gives the letters, but the clue has no definition of the trees",
-    "clue": "Donkey round the pound"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 7,
+       "note": "round means encircling, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Donkey",
+       "at": 0,
+       "gives": "ASS",
+       "note": "an ass is another name for a donkey"
+      },
+      {
+       "words": "the pound",
+       "at": 13,
+       "gives": "PEN",
+       "note": "a pound is an enclosure for stray animals, as a pen is for livestock"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A donkey wanders about the enclosure for stray animals.",
+     "walkthrough": "'Pound' could suggest money, giving L; here it is the enclosure. The clue has no definition; the answer is a kind of tree."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pound"
+    }
    }
   },
   {

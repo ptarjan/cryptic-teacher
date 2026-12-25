@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -301,9 +302,32 @@
     "enumeration": "3"
    },
    "solution": "SKI",
-   "annotationWithheld": {
-    "why": "The end of Paderewski (3): the last three letters give SKI, but no clue word defines it; the clue is wordplay only",
-    "clue": "The end of Paderewski"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "last",
+     "indicators": [
+      {
+       "text": "The end of",
+       "at": 0,
+       "note": "the end of a word is its closing stretch, here more than a single letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Paderewski",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The last days of a famous Polish pianist and statesman.",
+     "walkthrough": "Paderewski was a pianist who became prime minister of Poland. The clue has no definition: the wordplay alone gives the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "end"
+    }
    }
   },
   {
@@ -403,31 +427,24 @@
    "annotation": {
     "definitions": [
      {
-      "text": "I try a leaf from it",
-      "at": 0
+      "text": "it",
+      "at": 18
      }
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "from it",
-       "at": 13,
-       "note": "the letters before this come from the answer, made by rearranging it"
-      }
-     ],
      "parts": [
       {
        "words": "I try a leaf",
-       "at": 0
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
-    "andLit": true,
     "explanation": {
-     "surface": "A reader samples a page from a storybook.",
-     "walkthrough": "The whole clue is the anagram: rearrange I TRY A LEAF, and a page tried from a storybook is also the picture.",
-     "definitionFit": "A children's story of magic, from whose pages one might try a leaf."
+     "surface": "Someone samples a page, or perhaps a bit of foliage, taken from something.",
+     "walkthrough": "'It' is the whole definition, and it only points: the thing is a story whose pages, or leaves, one might try.",
+     "definitionFit": "The pronoun points to the thing being named: a children's story of magic, from which one could read a leaf."
     },
     "features": {
      "aptDefinition": false,
@@ -448,9 +465,40 @@
     "enumeration": "8"
    },
    "solution": "SOLVENTS",
-   "annotationWithheld": {
-    "why": "The sun above the openings (8): SOL above VENTS gives the letters, but no clue word defines SOLVENTS; the clue is wordplay only",
-    "clue": "The sun above the openings"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "above",
+       "at": 8,
+       "note": "in a down answer, a piece above another is written before it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The sun",
+       "at": 0,
+       "gives": "SOL",
+       "note": "Sol is the Roman sun god and a name for the sun itself"
+      },
+      {
+       "words": "the openings",
+       "at": 14,
+       "gives": "VENTS",
+       "note": "vents are openings that let air or smoke through"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sunshine beats down over some gaps or holes.",
+     "walkthrough": "The clue has no definition: the wordplay alone gives the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "openings"
+    }
    }
   },
   {
@@ -466,9 +514,40 @@
     "enumeration": "7"
    },
    "solution": "PALETOT",
-   "annotationWithheld": {
-    "why": "Child beyond the limit looks wan (7): TOT after PALE (the limit, as in the Pale) gives the letters, but no clue word defines PALETOT, an overcoat; 'looks wan' is a second reading of the same wordplay, not a definition",
-    "clue": "Child beyond the limit looks wan"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "beyond",
+       "at": 6,
+       "note": "beyond means past, so one piece comes after another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the limit looks wan",
+       "at": 13,
+       "gives": "PALE",
+       "note": "a pale is a boundary, as in the idiom for unacceptable behaviour, and the same word describes someone who looks wan"
+      },
+      {
+       "words": "Child",
+       "at": 0,
+       "gives": "TOT",
+       "note": "a tot is a small child"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An uncontrollable youngster appears drained of colour.",
+     "walkthrough": "The clue has no definition: one piece is clued twice over, by the boundary and by the wan look. The answer is a kind of overcoat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "limit"
+    }
    }
   },
   {
@@ -698,9 +777,51 @@
     "enumeration": "8"
    },
    "solution": "STAGNANT",
-   "annotationWithheld": {
-    "why": "Upset gnats with another insect (8): an anagram of GNATS plus ANT gives the letters, but no clue word defines STAGNANT; the clue is wordplay only",
-    "clue": "Upset gnats with another insect"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 12,
+       "note": "with means accompanied by, so one piece stands beside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Upset",
+         "at": 0,
+         "note": "upset means disturbed or knocked over, so the letters are thrown into disorder"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gnats",
+         "at": 6,
+         "note": "these five letters are the material to be rearranged"
+        }
+       ]
+      },
+      {
+       "words": "another insect",
+       "at": 17,
+       "gives": "ANT",
+       "note": "an ant is an insect, a different one from the first"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some small flies are annoyed, and a second kind of bug is there too.",
+     "walkthrough": "The clue has no definition: the wordplay alone gives the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Upset"
+    }
    }
   },
   {
@@ -807,8 +928,9 @@
    },
    "solution": "TOPSCORE",
    "annotationWithheld": {
-    "why": "Twice the upper ten (3,5): TOP (the upper) plus SCORE (twice ten) gives the letters, but no clue word defines TOP SCORE; the clue is wordplay only",
-    "clue": "Twice the upper ten"
+    "why": "Twice the upper ten (3,5): SCORE is clued by 'Twice ... ten', two words split by 'the upper', which gives TOP, so no unbroken run of clue words gives SCORE",
+    "clue": "Twice the upper ten",
+    "answer": "TOPSCORE"
    }
   },
   {
@@ -824,9 +946,44 @@
     "enumeration": "5"
    },
    "solution": "ONION",
-   "annotationWithheld": {
-    "why": "I am Stanley in Marmion's last words (5): I replacing STANLEY in 'On, Stanley, on' gives the letters, but no clue word defines ONION; the clue is wordplay only",
-    "clue": "I am Stanley in Marmion's last words"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "am",
+       "at": 2,
+       "note": "am says that one thing is another, so one stands in the other's place"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in Marmion's last words",
+       "at": 13,
+       "gives": "ONSTANLEYON",
+       "note": "in Scott's poem the dying Marmion cries 'On, Stanley, on!'"
+      },
+      {
+       "words": "Stanley",
+       "at": 5,
+       "note": "the name spoken in the middle of the dying cry"
+      },
+      {
+       "words": "I",
+       "at": 0,
+       "note": "the speaker's own pronoun, used as a letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker claims to be the man named by a dying knight.",
+     "walkthrough": "Marmion is Walter Scott's poem about the battle of Flodden. The clue has no definition: the wordplay alone gives the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stanley"
+    }
    }
   },
   {
@@ -1055,9 +1212,43 @@
     "enumeration": "4"
    },
    "solution": "FAIR",
-   "annotationWithheld": {
-    "why": "How every 7 begins (4): the first four letters of the answer to 7 give FAIR, but no clue word defines it; the clue is wordplay only",
-    "clue": "How every 7 begins"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "How every",
+       "at": 0,
+       "note": "how asks for the manner of starting, so an opening stretch is wanted"
+      },
+      {
+       "text": "begins",
+       "at": 12,
+       "note": "the way a thing begins is its opening part, here more than a single letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "7",
+       "at": 10,
+       "gives": "FAIRYTALE",
+       "note": "the number sends you to the answer at 7 down"
+      },
+      {
+       "gives": "YTALE"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "How each story of a certain kind opens.",
+     "walkthrough": "With 7 solved, 'Once upon a time' is the tempting answer, but it is the opening letters that are wanted. The clue has no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "begins"
+    }
    }
   },
   {
