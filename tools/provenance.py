@@ -711,6 +711,20 @@ def printed_answers(puzzle):
     return key_corrected(puzzle.get("id"), (puzzle.get("solutions") or {}).get("printed") or {})
 
 
+def writeup_answers(puzzle):
+    """Entry id -> the write-up that gave the answer in it: the lights solutions.graded marks with a blog. A
+    write-up's own file that marks none took every answer it holds from that blog, but for those a person
+    read off the print (solutions.hand). Such an answer is the blog's, never the paper's: a model's solve
+    keeps it in `graded`, not in `printed`, and may not change it."""
+    graded = (puzzle.get("solutions") or {}).get("graded") or {}
+    answered = [entry_id(e) for e in puzzle.get("entries") or [] if (e.get("solution") or "").strip()]
+    blog = solution_detail(puzzle).get("blog")
+    if blog and not graded:
+        graded = {eid: blog for eid in answered if eid not in hand_lights(puzzle)}
+    return {eid: graded[eid] for eid in answered
+            if eid in graded and set(graded[eid].split("+")) & set(WRITEUP_KINDS)}
+
+
 def model_answers(puzzle):
     """Entry id -> what the model put there (None for a light it left blank),
     for every light of a model's solve that no source has printed and no copy

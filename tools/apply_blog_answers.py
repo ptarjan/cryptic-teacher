@@ -972,6 +972,7 @@ def judge(puzzle, rec, partial=False):
 
 def write(path, puzzle, rec, fill):
     omitted = [entry_id(e) for e in puzzle["entries"] if entry_id(e) not in fill]
+    held = {entry_id(e) for e in puzzle["entries"] if (e.get("solution") or "").strip()}
     for entry in puzzle["entries"]:
         if entry_id(entry) in fill:
             entry["solution"] = fill[entry_id(entry)]
@@ -986,6 +987,10 @@ def write(path, puzzle, rec, fill):
         # The lights the blog left out: a model may fill these and no others
         # (provenance.partial_lights, apply_solution.check_writeup).
         detail["partial"] = omitted
+    if held and (new := {eid: detail["blog"] for eid in fill if eid not in held}):
+        # The file held answers before the post: only the lights filled here are the write-up's
+        # (provenance.writeup_answers), and a later solve keeps the others as printed.
+        detail["graded"] = new
     puzzle = provenance.with_solution_detail(puzzle, detail)
     write_puzzle_file(path, puzzle)
 

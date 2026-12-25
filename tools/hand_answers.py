@@ -94,7 +94,8 @@ def fill(puzzle, number, direction, word, replace=False, today=None, together=()
     else:
         solutions.setdefault("hand", {})[lid] = today or datetime.date.today().isoformat()
         graded = solutions.get("graded")
-        if "model" not in solutions and graded and graded.pop(lid, None) is not None and not graded:
+        # The print's answer now, on a model's file too (where sync_printed lists it, below).
+        if graded and graded.pop(lid, None) is not None and not graded:
             del solutions["graded"]
     if solutions.get("origin") == "unsolved":
         solutions["origin"] = "published"  # the print's answers are now the file's first

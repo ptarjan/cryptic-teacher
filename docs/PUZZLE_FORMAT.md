@@ -725,7 +725,10 @@ Other fields:
   and withheld, and it is answered only by a hint whose wordplay spells it (`file_proven`) or by a reread
   of the scan, which is asked for (`annotate_check.misread`). The word named is never put back there.
 - `solutions.graded` ({entry id: the copy's origin}) marks lights a later copy checked on a model's solve,
-  or, on a write-up's file, the lights read from that write-up (`tools/hand_answers.py --blog-post`).
+  or, on a write-up's file, the lights read from that write-up where the file also holds others
+  (`tools/hand_answers.py --blog-post`, `tools/apply_blog_answers.py`). A model's solve that finishes a
+  write-up's partial key lists the write-up's answers here, keeps the post in `url`, and never lists them in
+  `printed`, which holds only what the paper's own solution gave (`provenance.writeup_answers`).
 - `solutions.hand` ({entry id: ISO date}) marks lights a person read off the paper's printed solution
   grid (`tools/hand_answers.py`). No reread, repair or merge changes or drops them. It is no solution
   detail (not in `provenance.SOLUTION_DETAIL`), so any origin carries it, and `provenance.derive` keeps

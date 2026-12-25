@@ -294,12 +294,17 @@ def check_off_grid(puzzle, fill):
 
 def check_printed(puzzle, fill, typos=()):
     """Problems for every answer the fill gives that differs from one the paper
-    printed (provenance.printed_answers). A previous model fill's own answers
-    may be replaced; the printed ones it was filled around may not, except an
-    entry id in `typos` (answer_typos: a misprint the fill corrects)."""
-    return [f"{eid}: the paper printed {answer}, the fill has "
-            f"{normalise(fill.get(eid, '')) or 'nothing'}"
-            for eid, answer in provenance.printed_answers(puzzle).items()
+    printed (provenance.printed_answers), or a write-up gave
+    (provenance.writeup_answers). A previous model fill's own answers may be
+    replaced; those it was filled around may not, except an entry id in `typos`
+    (answer_typos: a misprint the fill corrects)."""
+    printed = provenance.printed_answers(puzzle)
+    credit = provenance.writeup_answers(puzzle)
+    held = {**{entry_id(e): e["solution"] for e in puzzle.get("entries") or [] if entry_id(e) in credit},
+            **printed}
+    return [f"{eid}: {f'the write-up ({credit[eid]}) gave' if eid in credit else 'the paper printed'} {answer}, "
+            f"the fill has {normalise(fill.get(eid, '')) or 'nothing'}"
+            for eid, answer in held.items()
             if eid not in typos and normalise(fill.get(eid, "")) != normalise(answer)]
 
 
@@ -1386,7 +1391,9 @@ def main():
 
     for eid in aside:
         kept.pop(eid, None)
-    printed = len(kept)
+    # Read before the fill goes into the grid: a write-up's file that marks no light took all it holds from the blog.
+    credit = {eid: blog for eid, blog in provenance.writeup_answers(puzzle).items() if eid not in aside}
+    posted = provenance.solution_detail(puzzle).get("date") if "blog" in provenance.solution_detail(puzzle) else None
     held_words = {entry_id(e): e.get("solution") for e in puzzle["entries"]}
     for entry in puzzle["entries"]:
         if entry_id(entry) in aside:
@@ -1434,12 +1441,16 @@ def main():
         print(f"linked {' + '.join(plan['group'])} ({plan['enumeration']}) on the answers: {plan['kind']}")
     answer_typo.drop_stale_linked(
         puzzle, {entry_id(e) for e in puzzle["entries"] if held_words[entry_id(e)] not in (None, "", e.get("solution"))})
+    # `printed` is the paper's own; an answer a write-up gave stays credited to it, in `graded`.
+    kept = {eid: answer for eid, answer in kept.items() if eid not in credit}
     detail = {
         "model": args.model,
         **({"effort": args.effort} if args.effort else {}),
         "date": datetime.date.today().isoformat(),
         "check": f"{len(puzzle['entries'])} entries, {crossings} crossings, 0 conflicts"
-                 + (f", agrees with the {printed} answers the paper printed" if printed else ""),
+                 + (f", agrees with the {len(kept)} answers the paper printed" if kept else "")
+                 + (f", agrees with the {len(credit)} answers of the {' and '.join(sorted(set(credit.values())))} "
+                    f"write-up{f' of {posted}' if posted else ''}" if credit else ""),
     }
     if kept:
         detail["printed"] = kept
@@ -1451,9 +1462,12 @@ def main():
         detail["setAside"] = wrong
     # What earlier runs did to this grid's answers outlives a re-solve: a
     # reopened entry is solved again once, never twice.
-    for key in ("corrected", "reopened", "graded", "looked"):
+    # `url` is where a source's answers were read: a write-up's post, the page of a printed solution.
+    for key in ("url", "corrected", "reopened", "graded", "looked"):
         if key in provenance.solution_detail(puzzle):
             detail[key] = puzzle["solutions"][key]
+    if credit:
+        detail["graded"] = {**detail.get("graded", {}), **credit}
     # Whether a key is ever coming is a fact about the series, not about this
     # solve, so it is read from tools/series.py rather than carried in the fill.
     # It has to be stamped HERE as well as in tools/file_penguin_puzzle.py: a

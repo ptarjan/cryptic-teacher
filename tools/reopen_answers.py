@@ -68,8 +68,8 @@ def reopenable(puzzle):
     """The leader ids of the model answers left null that may be reopened."""
     if provenance.solution_origin_from_file(puzzle) != "model":
         return []
-    printed = provenance.printed_answers(puzzle)
-    done = (puzzle.get("solutions") or {}).get("reopened") or {}
+    printed = {*provenance.printed_answers(puzzle), *provenance.writeup_answers(puzzle)}
+    done =(puzzle.get("solutions") or {}).get("reopened") or {}
     by_id = {entry_id(e): e for e in puzzle["entries"]}
     out = []
     # A null the run left, or an answer its annotation doubts
