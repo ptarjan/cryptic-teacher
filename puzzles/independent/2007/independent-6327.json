@@ -16,15 +16,27 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "writeup",
-  "blog": "fifteensquared",
+  "origin": "model",
   "url": "https://fifteensquared.net/2007/01/26/independent-6327phi-three-times-a-lady/",
-  "date": "2007-01-26",
-  "check": "12 of 28 entries read from the write-up, every crossing agreeing; 14 read from the print",
-  "partial": [
-   "18-down",
-   "27-across"
-  ],
+  "model": "opus",
+  "date": "2026-12-25",
+  "check": "28 entries, 54 crossings, 0 conflicts, agrees with the 14 answers the paper printed, agrees with the 12 answers of the fifteensquared write-up of 2007-01-26",
+  "printed": {
+   "1-down": "HAKA",
+   "2-down": "DOUGHNUT",
+   "3-down": "HECTIC",
+   "4-down": "TORTILLA",
+   "5-down": "BIKINI",
+   "6-down": "ANTARCTICA",
+   "7-across": "OTAGO",
+   "7-down": "OFFSTAGE",
+   "10-across": "FRAUGHT",
+   "12-across": "TECHNICALHITCH",
+   "15-across": "GENETIC",
+   "22-down": "SCAB",
+   "23-across": "COMICAL",
+   "26-across": "BARRICADE"
+  },
   "hand": {
    "7-across": "2026-12-24",
    "10-across": "2026-12-24",
@@ -56,6 +68,9 @@
    "25-down": "fifteensquared"
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -69,7 +84,40 @@
     "text": "All Blacks' performance has all Kiwis applauding initially",
     "enumeration": "4"
    },
-   "solution": "HAKA"
+   "solution": "HAKA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "All Blacks' performance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "initially",
+       "at": 49,
+       "note": "initially means at the start, so only the opening letter of each word is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "has all Kiwis applauding",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "New Zealand rugby fans are the first to clap their team's display.",
+     "walkthrough": "The All Blacks are New Zealand's national rugby union team, and the performance is what they do before kick-off, not the match itself.",
+     "definitionFit": "The New Zealand rugby team perform this Maori dance before each international."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "performance"
+    }
+   }
   },
   {
    "number": 2,
@@ -83,7 +131,41 @@
     "text": "Ready with fruit confection",
     "enumeration": "8"
    },
-   "solution": "DOUGHNUT"
+   "solution": "DOUGHNUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "confection",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Ready",
+       "at": 0,
+       "gives": "DOUGH",
+       "note": "ready is slang for cash, and so is this baking word"
+      },
+      {
+       "words": "fruit",
+       "at": 11,
+       "gives": "NUT",
+       "note": "botanically, a nut is a dry fruit with a hard shell"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is all prepared and holding a fruity sweet.",
+     "walkthrough": "'Ready' looks like 'prepared', but it is the noun, as in 'the readies', a British slang term for cash.",
+     "definitionFit": "A sweet fried ring or ball of cake is a kind of confection."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ready"
+    }
+   }
   },
   {
    "number": 3,
@@ -97,7 +179,81 @@
     "text": "Very busy man repeatedly about to hold it up",
     "enumeration": "6"
    },
-   "solution": "HECTIC"
+   "solution": "HECTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Very busy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "man",
+       "at": 10,
+       "gives": "HE",
+       "note": "a man is a male person, so the pronoun for him serves"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "to hold",
+         "at": 31,
+         "note": "to hold something is to have it in one's grasp, so one piece sits within another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "repeat",
+         "indicators": [
+          {
+           "text": "repeatedly",
+           "at": 14,
+           "note": "repeatedly means more than once, so the piece it goes with is used twice"
+          }
+         ],
+         "parts": [
+          {
+           "words": "about",
+           "at": 25,
+           "gives": "C",
+           "note": "C is short for circa, Latin for about"
+          }
+         ]
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "up",
+           "at": 42,
+           "note": "in a down clue the letters run downwards, so up means they are read from the bottom"
+          }
+         ],
+         "parts": [
+          {
+           "words": "it",
+           "at": 39
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An overworked fellow keeps being on the point of lifting something.",
+     "walkthrough": "'Very busy man' reads as one person; split it after 'busy'.",
+     "definitionFit": "A day packed with frantic activity is a very busy one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 4,
@@ -111,7 +267,79 @@
     "text": "Mexican food — all rubbish served up includes it, on reflection",
     "enumeration": "8"
    },
-   "solution": "TORTILLA"
+   "solution": "TORTILLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mexican food",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "includes",
+       "at": 37,
+       "note": "to include something is to have it within, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "served up",
+         "at": 27,
+         "note": "in a down clue, something sent up is read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "all",
+           "at": 15
+          },
+          {
+           "words": "rubbish",
+           "at": 19,
+           "gives": "ROT",
+           "note": "rot is an informal word for nonsense, or rubbish"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "on reflection",
+         "at": 50,
+         "note": "a reflection is a mirror image, so the letters it points at run the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it",
+         "at": 46
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diner decides that every bit of the junk on the plate counts as Mexican cuisine.",
+     "walkthrough": "Two separate turnarounds are signalled: 'served up' for the outer part, and 'on reflection' for the little word it includes.",
+     "definitionFit": "It is the thin flatbread of maize or wheat used in Mexico for wraps such as burritos."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reflection"
+    }
+   }
   },
   {
    "number": 5,
@@ -125,7 +353,63 @@
     "text": "Endless cycling available on one well-known island",
     "enumeration": "6"
    },
-   "solution": "BIKINI"
+   "solution": "BIKINI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "well-known island",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "available on",
+       "at": 16,
+       "note": "in a down clue, being on something means standing above it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Endless",
+         "at": 0,
+         "note": "endless means without an end, so the final letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cycling",
+         "at": 8,
+         "gives": "BIKING",
+         "note": "biking is an everyday word for cycling"
+        },
+        {
+         "gives": "G"
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 29,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A famous island offers cyclists as much riding as they could want.",
+     "walkthrough": "The island is an atoll in the Pacific, famous for American nuclear tests and for giving its name to a swimsuit.",
+     "definitionFit": "This Pacific atoll in the Marshall Islands became famous for nuclear tests in the 1940s and 1950s."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Endless"
+    }
+   }
   },
   {
    "number": 6,
@@ -139,7 +423,75 @@
     "text": "Caper involving sailor getting cold, going to a very cold place",
     "enumeration": "10"
    },
-   "solution": "ANTARCTICA"
+   "solution": "ANTARCTICA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "very cold place",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "going to",
+       "at": 37,
+       "note": "going to something means arriving at it next, so another piece follows on"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "involving",
+         "at": 6,
+         "note": "to involve something is to wrap it up within, so other pieces go inside this one"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Caper",
+         "at": 0,
+         "gives": "ANTIC",
+         "note": "a caper is a prank or playful act, an antic"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "sailor",
+           "at": 16,
+           "gives": "TAR",
+           "note": "tar is an old word for a sailor"
+          },
+          {
+           "words": "cold",
+           "at": 31,
+           "gives": "C",
+           "note": "C is the abbreviation for cold, as on a tap"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 46
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seafarer's escapade leaves him chilled and heading somewhere even icier.",
+     "walkthrough": "The small 'a' before 'very cold place' is not idle: it supplies the last letter.",
+     "definitionFit": "The continent round the South Pole has the lowest temperatures recorded on Earth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Caper"
+    }
+   }
   },
   {
    "number": 7,
@@ -153,7 +505,41 @@
     "text": "Religious books in the past seen in part of New Zealand",
     "enumeration": "5"
    },
-   "solution": "OTAGO"
+   "solution": "OTAGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "part of New Zealand",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Religious books",
+       "at": 0,
+       "gives": "OT",
+       "note": "OT is short for Old Testament, the first group of books in the Bible"
+      },
+      {
+       "words": "in the past",
+       "at": 16,
+       "gives": "AGO",
+       "note": "ago means in the past, as in 'long ago'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Old volumes of scripture once turned up somewhere in New Zealand.",
+     "walkthrough": "The place is a region in the south of New Zealand's South Island, whose main city is Dunedin.",
+     "definitionFit": "It is a region of New Zealand's South Island, containing the city of Dunedin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "books"
+    }
+   }
   },
   {
    "number": 7,
@@ -167,7 +553,63 @@
     "text": "Proposal incomplete, interrupted by male not in public view?",
     "enumeration": "8"
    },
-   "solution": "OFFSTAGE"
+   "solution": "OFFSTAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not in public view?",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "interrupted by",
+       "at": 21,
+       "note": "to be interrupted is to have something break in, so one piece splits another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "incomplete",
+         "at": 9,
+         "note": "incomplete means not finished, so the last letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Proposal",
+         "at": 0,
+         "gives": "OFFER",
+         "note": "an offer is a proposal put to someone"
+        },
+        {
+         "gives": "R"
+        }
+       ]
+      },
+      {
+       "words": "male",
+       "at": 36,
+       "gives": "STAG",
+       "note": "a stag is a male deer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man bursts in before a marriage proposal is finished, perhaps somewhere private.",
+     "walkthrough": "The question mark is there because the public in the definition is specifically a theatre audience.",
+     "definitionFit": "An actor waiting in the wings cannot be seen by the audience."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "male"
+    }
+   }
   },
   {
    "number": 8,
@@ -181,7 +623,55 @@
     "text": "I'm not alone, forgetting name when drunk — or this?",
     "enumeration": "9"
    },
-   "solution": "EMOTIONAL"
+   "solution": "EMOTIONAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "or this?",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "when drunk",
+       "at": 31,
+       "note": "a drunk is unsteady and disordered, so the letters end up out of order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "forgetting",
+         "at": 15,
+         "note": "to forget something is to lose it, so a letter drops out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I'm not alone",
+         "at": 0
+        },
+        {
+         "gives": "N"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tipsy guest cannot recall what their companion is called.",
+     "walkthrough": "The definition leans on the rest of the clue: 'this' is another state, besides being drunk, in which a name might slip one's mind.",
+     "definitionFit": "'This' is a second state, like drunkenness, in which someone overcome by feelings might forget a name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "alone"
+    }
+   }
   },
   {
    "number": 9,
@@ -195,7 +685,48 @@
     "text": "Bets West End productions will lack power",
     "enumeration": "4"
    },
-   "solution": "LAYS"
+   "solution": "LAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bets",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "will lack",
+       "at": 26,
+       "note": "to lack something is to be without it, so a letter is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "West End productions",
+       "at": 5,
+       "gives": "PLAYS",
+       "note": "plays are put on in the West End, London's theatre district"
+      },
+      {
+       "words": "power",
+       "at": 36,
+       "gives": "P",
+       "note": "P is the physics symbol for power"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wagers that London's theatre shows are going to be feeble.",
+     "walkthrough": "'Bets' looks like a verb with the rest as what is wagered; it stands alone as the definition. The West End is London's main theatre district.",
+     "definitionFit": "To bet money on a horse is to put a stake on it, a sense used by gamblers and bookmakers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bets"
+    }
+   }
   },
   {
    "number": 10,
@@ -209,7 +740,40 @@
     "text": "Frequently anything will get you tense",
     "enumeration": "7"
    },
-   "solution": "FRAUGHT"
+   "solution": "FRAUGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tense",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Frequently",
+       "at": 0,
+       "gives": "FR"
+      },
+      {
+       "words": "anything",
+       "at": 11,
+       "gives": "AUGHT",
+       "note": "aught is an old word for anything, as in 'for aught I know'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "You are so highly strung that the slightest thing sets you on edge.",
+     "walkthrough": "The abbreviation is rare outside dictionaries, so the old word for 'anything' is the better way in.",
+     "definitionFit": "A meeting full of anxiety and strain is a tense one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Frequently"
+    }
+   }
   },
   {
    "number": 11,
@@ -220,10 +784,51 @@
    },
    "length": 7,
    "clue": {
-    "text": "Time to set up girl in a m nage quat re?",
+    "text": "Time to set up girl in a ménage à quatre?",
     "enumeration": "7"
    },
-   "solution": "TRIGAMY"
+   "solution": "TRIGAMY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a ménage à quatre?",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Time",
+       "at": 0,
+       "gives": "T",
+       "note": "T is the physics symbol for time"
+      },
+      {
+       "words": "set up",
+       "at": 8,
+       "gives": "RIG",
+       "note": "to rig something is to set it up, as with a tent or a ship's sails"
+      },
+      {
+       "words": "girl",
+       "at": 15,
+       "gives": "AMY",
+       "note": "Amy is a girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone plans to introduce a young woman into a household of four lovers.",
+     "walkthrough": "A ménage à trois is a household of three lovers, so the setter goes one further; the question mark marks the whimsy.",
+     "definitionFit": "Somebody with three spouses at once makes up a household of four."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "set"
+    }
+   }
   },
   {
    "number": 12,
@@ -243,7 +848,31 @@
      }
     ]
    },
-   "solution": "TECHNICALHITCH"
+   "solution": "TECHNICALHITCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Marriage of convenience",
+      "at": 0,
+      "meaning": "a wedding made for practical reasons, valid on paper more than in the heart; to get hitched is to wed"
+     },
+     {
+      "text": "a specialised problem",
+      "at": 27,
+      "meaning": "a snag of a mechanical or expert kind, such as delays a rocket launch or a broadcast"
+     }
+    ],
+    "explanation": {
+     "surface": "Wedding for practical gain brings its own peculiar difficulties.",
+     "walkthrough": "The first half needs the slang sense of getting 'hitched', marrying: a wedding that exists only on a technicality.",
+     "definitionFit": "One reading is a wedding on paper only, from the slang 'to get hitched'; the other is a snag with equipment."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Marriage"
+    }
+   }
   },
   {
    "number": 13,
@@ -263,7 +892,58 @@
      }
     ]
    },
-   "solution": "CINECAMERA"
+   "solution": "CINECAMERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What's used to film",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 25,
+       "note": "in means one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broadcast",
+         "at": 37,
+         "note": "to broadcast is to scatter, as with seed, so the letters are strewn about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "American",
+         "at": 28
+        }
+       ]
+      },
+      {
+       "words": "city",
+       "at": 20,
+       "gives": "EC",
+       "note": "EC is the postcode area of the City of London, the financial district"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A question about the equipment used to shoot a town for a television programme in the States.",
+     "walkthrough": "'American broadcast' looks like a television show, but only the letters of 'American' matter. The City of London has postcodes beginning EC.",
+     "definitionFit": "It is the apparatus that records moving pictures, so it is used for shooting a film."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "broadcast"
+    }
+   }
   },
   {
    "number": 14,
@@ -283,7 +963,48 @@
      }
     ]
    },
-   "solution": "DEADHEAT"
+   "solution": "DEADHEAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a close finish",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 12,
+       "note": "by means next to, so the two pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Not excited",
+       "at": 0,
+       "gives": "DEAD",
+       "note": "someone not excited by a thing is unresponsive or numb to it, as in 'dead to the world'"
+      },
+      {
+       "words": "intense activity",
+       "at": 15,
+       "gives": "HEAT",
+       "note": "heat is the most intense stage of something, as in 'the heat of battle'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bored spectator shrugs at a frantic race, though it ends very tightly.",
+     "walkthrough": "'But it's' only turns from the wordplay to the definition. The finish is as close as can be: strictly, a tie.",
+     "definitionFit": "A race in which the leaders cross the line exactly level could not be closer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "close"
+    }
+   }
   },
   {
    "number": 15,
@@ -297,7 +1018,60 @@
     "text": "Quote retracted following information regarding heredity",
     "enumeration": "7"
    },
-   "solution": "GENETIC"
+   "solution": "GENETIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "regarding heredity",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "following",
+       "at": 16,
+       "note": "following means coming after, so one piece stands behind another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "information",
+       "at": 26,
+       "gives": "GEN",
+       "note": "gen is British slang for information"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "retracted",
+         "at": 6,
+         "note": "retracted means drawn back, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Quote",
+         "at": 0,
+         "gives": "CITE",
+         "note": "to cite a source is to quote it"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A published remark is withdrawn once facts about inheritance come to light.",
+     "walkthrough": "'Information regarding heredity' reads as one phrase; the definition starts only at 'regarding'.",
+     "definitionFit": "It is the adjective for traits passed down from parents through DNA."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "information"
+    }
+   }
   },
   {
    "number": 16,
@@ -311,7 +1085,58 @@
     "text": "Disreputable fellow catching a sole at sea-that's a lot of work",
     "enumeration": "8"
    },
-   "solution": "CASELOAD"
+   "solution": "CASELOAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a lot of work",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "catching",
+       "at": 20,
+       "note": "to catch something is to take hold of it, so one piece ends up within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Disreputable fellow",
+       "at": 0,
+       "gives": "CAD",
+       "note": "a cad is a man who behaves dishonourably"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "at sea",
+         "at": 36,
+         "note": "at sea means lost or confused, so the letters are in disarray"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a sole",
+         "at": 29
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rogue of a fisherman toils hard to land one flatfish.",
+     "walkthrough": "The fishing trip is a decoy: 'at sea' has its figurative sense of being all confused.",
+     "definitionFit": "It is the number of clients or patients a social worker or doctor has to deal with."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sea"
+    }
+   }
   },
   {
    "number": 17,
@@ -325,7 +1150,48 @@
     "text": "Chap stuck in river gets radio coverage",
     "enumeration": "7"
    },
-   "solution": "AIRTIME"
+   "solution": "AIRTIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "radio coverage",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "stuck in",
+       "at": 5,
+       "note": "stuck in means lodged within, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "river",
+       "at": 14,
+       "gives": "AIRE",
+       "note": "the Aire is a river in Yorkshire, in northern England, flowing through Leeds"
+      },
+      {
+       "words": "Chap",
+       "at": 0,
+       "gives": "TIM",
+       "note": "Tim is a man's name, so it stands for a chap"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man stranded in the water makes the news bulletins.",
+     "walkthrough": "The Aire is the river that runs through Leeds, in the north of England, and is a crossword regular.",
+     "definitionFit": "It is the amount of broadcasting given to a subject or a record on the radio."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "coverage"
+    }
+   }
   },
   {
    "number": 18,
@@ -338,6 +1204,59 @@
    "clue": {
     "text": "French writer lives under arable ground",
     "enumeration": "8"
+   },
+   "solution": "RABELAIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "French writer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "under",
+       "at": 20,
+       "note": "in a down clue, under means lower in the column, so one piece comes below another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "ground",
+         "at": 33,
+         "note": "ground is the past tense of grind, so the letters are crushed and mixed up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "arable",
+         "at": 26
+        }
+       ]
+      },
+      {
+       "words": "lives",
+       "at": 14,
+       "gives": "IS",
+       "note": "to live is to exist, so 'lives' can be the verb 'is'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An author from France has a home beneath a ploughed field.",
+     "walkthrough": "'Arable ground' looks like farmland, but 'ground' is what happened to the coffee beans.",
+     "definitionFit": "He was the sixteenth-century French author of the bawdy tales of Gargantua and Pantagruel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "ground"
+    }
    }
   },
   {
@@ -362,7 +1281,31 @@
      }
     ]
    },
-   "solution": "ACROSSTHEBOARD"
+   "solution": "ACROSSTHEBOARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How chessmen move",
+      "at": 0,
+      "meaning": "the pieces travel over the squares of the surface they are played on"
+     },
+     {
+      "text": "in all cases?",
+      "at": 18,
+      "meaning": "applying to everyone or everything without exception, as a pay rise might"
+     }
+    ],
+    "explanation": {
+     "surface": "A beginner asks whether the pieces in chess always follow the same rules.",
+     "walkthrough": "The clue reads as one question about the rules of chess, but it splits after 'move' into a literal sense and a figurative one.",
+     "definitionFit": "Chess pieces literally travel over a chequered surface; figuratively, a rule applied without exception covers all cases."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cases"
+    }
+   }
   },
   {
    "number": 20,
@@ -376,7 +1319,41 @@
     "text": "Tolkein creature concealed in flower",
     "enumeration": "6"
    },
-   "solution": "ORCHID"
+   "solution": "ORCHID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flower",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Tolkein creature",
+       "at": 0,
+       "gives": "ORC",
+       "note": "an orc is one of the brutish goblin-like soldiers in The Lord of the Rings"
+      },
+      {
+       "words": "concealed",
+       "at": 17,
+       "gives": "HID",
+       "note": "hid is the past tense of hide, so it means concealed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A being from Middle-earth lurks inside a bloom.",
+     "walkthrough": "'Concealed in' looks like the sign of a hidden word, but 'concealed' is itself one of the pieces. The clue misspells Tolkien.",
+     "definitionFit": "It is a plant prized for its exotic blooms, often grown in hothouses."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "concealed"
+    }
+   }
   },
   {
    "number": 21,
@@ -390,7 +1367,53 @@
     "text": "Pawn you promoted in game",
     "enumeration": "6"
    },
-   "solution": "HOCKEY"
+   "solution": "HOCKEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "game",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Pawn",
+       "at": 0,
+       "gives": "HOCK",
+       "note": "to hock something is to pawn it, leaving it as security for a loan"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "promoted",
+         "at": 9,
+         "note": "promoted means moved up, so in a down clue the letters are read upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "you",
+         "at": 5,
+         "gives": "YE",
+         "note": "ye is an old word for you"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chess player gets a humble piece to the far rank and it becomes a queen.",
+     "walkthrough": "The chess is a decoy: this pawn is the verb, what one does with a watch at a pawnbroker's.",
+     "definitionFit": "It is a team sport played with curved sticks, on grass or on ice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pawn"
+    }
+   }
   },
   {
    "number": 22,
@@ -404,7 +1427,47 @@
     "text": "Strike-breaker is on hired vehicle",
     "enumeration": "4"
    },
-   "solution": "SCAB"
+   "solution": "SCAB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Strike-breaker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 18,
+       "note": "in a down clue, on means sitting above, so one piece stands on top of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "is",
+       "at": 15,
+       "gives": "S",
+       "note": "'is' is shortened to 's, as in 'it's'"
+      },
+      {
+       "words": "hired vehicle",
+       "at": 21,
+       "gives": "CAB",
+       "note": "a cab is a taxi, a vehicle hired with its driver"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A worker who ignores the picket line rides on a rented car.",
+     "definitionFit": "It is the insulting name strikers give to a worker who crosses the picket line."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "on"
+    }
+   }
   },
   {
    "number": 23,
@@ -418,7 +1481,48 @@
     "text": "Funny prop for stand-up surrounded by nuts?",
     "enumeration": "7"
    },
-   "solution": "COMICAL"
+   "solution": "COMICAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Funny",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "surrounded by",
+       "at": 24,
+       "note": "surrounded by means having something on both sides, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nuts",
+       "at": 38,
+       "gives": "COAL",
+       "note": "nuts are small lumps of coal, a size sold for household fires"
+      },
+      {
+       "words": "prop for stand-up",
+       "at": 6,
+       "gives": "MIC",
+       "note": "a mic, or microphone, is what a stand-up comedian holds on stage"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An odd stage accessory helps a comedian beset by lunatics.",
+     "walkthrough": "'Nuts' suggests madness or food, but coal merchants sell small lumps of fuel under that name.",
+     "definitionFit": "Something that makes people laugh is funny."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nuts"
+    }
+   }
   },
   {
    "number": 24,
@@ -432,7 +1536,48 @@
     "text": "Concern about Liberal's ability",
     "enumeration": "7"
    },
-   "solution": "CALIBRE"
+   "solution": "CALIBRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ability",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 8,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Concern",
+       "at": 0,
+       "gives": "CARE",
+       "note": "care is concern or worry"
+      },
+      {
+       "words": "Liberal",
+       "at": 14,
+       "gives": "LIB",
+       "note": "Lib is short for a Liberal, a member of the British political party"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People worry over whether a politician is up to the job.",
+     "walkthrough": "'About' looks like part of 'concern about', meaning worry over; here it gives the arrangement of the pieces.",
+     "definitionFit": "A candidate of high quality has great ability; the word also measures the bore of a gun."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 25,
@@ -446,7 +1591,58 @@
     "text": "British company not about to produce beer",
     "enumeration": "4"
    },
-   "solution": "BREW"
+   "solution": "BREW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to produce beer",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "British",
+       "at": 0,
+       "gives": "B"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not",
+         "at": 16,
+         "note": "not says that something is absent, so a letter is left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "company",
+         "at": 8,
+         "gives": "CREW",
+         "note": "a crew is a company of people, such as those on a ship"
+        },
+        {
+         "words": "about",
+         "at": 20,
+         "gives": "C",
+         "note": "C is short for circa, Latin for about"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A UK firm has no plans to go into the pub trade.",
+     "walkthrough": "'Not about to' looks like 'unwilling to', but 'not' and 'about' work separately. The company is a body of people, not a business.",
+     "definitionFit": "Making ale or lager from malt, hops and water is producing beer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "company"
+    }
+   }
   },
   {
    "number": 26,
@@ -460,7 +1656,58 @@
     "text": "Block a cider being served up by pub",
     "enumeration": "9"
    },
-   "solution": "BARRICADE"
+   "solution": "BARRICADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Block",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 30,
+       "note": "by means next to, so the two pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pub",
+       "at": 33,
+       "gives": "BAR",
+       "note": "a bar is a place that serves drinks, like a pub"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "being served up",
+         "at": 14,
+         "note": "being served up means being dished out, so the letters are tipped out in a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a cider",
+         "at": 6
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tries to stop a pub from pouring an apple drink.",
+     "walkthrough": "'Block' looks like an order to stop the drink arriving; it stands alone as the definition.",
+     "definitionFit": "To block a road with obstacles is to put up an improvised barrier across it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Block"
+    }
+   }
   },
   {
    "number": 27,
@@ -473,6 +1720,57 @@
    "clue": {
     "text": "Unskilled in physical activity, bearing little energy",
     "enumeration": "5"
+   },
+   "solution": "INEPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unskilled",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "bearing",
+       "at": 32,
+       "note": "to bear is to carry, so one piece holds another within it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "in",
+         "at": 10
+        },
+        {
+         "words": "physical activity",
+         "at": 13,
+         "gives": "PT",
+         "note": "PT is short for physical training, exercise classes at school or in the army"
+        }
+       ]
+      },
+      {
+       "words": "little energy",
+       "at": 40,
+       "gives": "E",
+       "note": "E is the physics symbol for energy, and 'little' points to the shortened form"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clumsy person shows no enthusiasm at the gym.",
+     "walkthrough": "'In' is not just a joining word here: it gives the first two letters.",
+     "definitionFit": "Someone clumsy or incompetent at a task lacks skill in it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bearing"
+    }
    }
   }
  ]
