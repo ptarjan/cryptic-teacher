@@ -37,8 +37,11 @@ PACE = 2.0
 #: or the fetcher would judge a page's grid differently (gale_inbox.has_lattice):
 #: entries cached by an older one are looked up again (stale), and an
 #: edition an older one fetched with no grid found is fetched again
-#: (gale_fetch.have_docs).
-MATCHER = {"TTDA": 8, "LSNR": 2, "TGRH": 9, "FTHA": 5, "INDA": 3, "STHA": 5, "TLSH": 2}
+#: (gale_fetch.have_docs). A bump in FOUND_MATCHER's products is for misses only.
+MATCHER = {"TTDA": 8, "LSNR": 2, "TGRH": 10, "FTHA": 5, "INDA": 3, "STHA": 5, "TLSH": 2}
+#: Where a bump only adds finds (TGRH 10: bare-number titles), the oldest
+#: matcher whose finds stand: they are neither looked up nor fetched again.
+FOUND_MATCHER = {"TGRH": 9}
 REPORT_WEEKS = 5
 PORTAL = "https://abresearchportal.ca"
 GALE = "https://go.gale.com/ps"
@@ -214,21 +217,54 @@ def articles(toc):
         yield from articles(a.get("subArticleDocuments"))
 
 
-def crossword(prod, titles, number=None, sunday=False):
+def crossword(prod, titles, number=None, sunday=False, day=None):
     """The index into `titles` of the day's crossword, or None: the first
     of crosswords()."""
-    cands = crosswords(prod, titles, number, sunday)
+    cands = crosswords(prod, titles, number, sunday, day)
     return cands[0] if cands else None
 
 
-def crosswords(prod, titles, number=None, sunday=False):
+#: (date, the daily Telegraph's puzzle number that day): the corners of a
+#: straight-line fit to the 14,549 numbered titles Gale gave for 1932-2000,
+#: none of which is more than 10 off it (99.9% within 6).
+TELEGRAPH_NUMBERS = tuple((datetime.date.fromisoformat(d).toordinal(), n) for d, n in (
+    ("1932-02-12", 1980), ("1954-12-17", 9070), ("1955-03-25", 9152), ("1955-04-25", 9156),
+    ("1958-10-13", 10233), ("1970-03-12", 13771), ("1971-11-11", 14278), ("1987-02-03", 18983),
+    ("1989-07-20", 19750), ("2000-12-30", 23315)))
+#: How far a bare number may be from the fit: about two weeks of puzzles.
+NUMBER_TOLERANCE = 12
+#: A title that is wholly a number, "No. 4,428": the Telegraph's 1939-86 cryptic
+#: under half its clue heading. Also how other things are numbered, so it counts
+#: only when the number is the date's (bare_puzzle).
+BARE_NUMBER = re.compile(r"^\W*no\b\.?\s*(\d{1,2},?\d{3})\W*$", re.IGNORECASE)
+
+
+def telegraph_number(day):
+    """About the number of the daily Telegraph's puzzle of `day`, or None
+    outside the years TELEGRAPH_NUMBERS covers."""
+    x = day.toordinal()
+    for (a, na), (b, nb) in zip(TELEGRAPH_NUMBERS, TELEGRAPH_NUMBERS[1:]):
+        if a <= x <= b:
+            return na + (nb - na) * (x - a) / (b - a)
+    return None
+
+
+def bare_puzzle(title, day):
+    """Whether `title` is wholly the number of `day`'s Telegraph puzzle."""
+    m = BARE_NUMBER.search(title)
+    expected = m and day and telegraph_number(day)
+    return bool(expected) and abs(int(m.group(1).replace(",", "")) - expected) <= NUMBER_TOLERANCE
+
+
+def crosswords(prod, titles, number=None, sunday=False, day=None):
     """The indexes into `titles` that may be the day's crossword, likeliest
     first: titles naming a crossword, not the Concise or a solution or
     winners' list; the one naming `number` first. `sunday`: the Sunday
     Telegraph's or Independent on Sunday's issue, where only a numbered
     puzzle counts (SUNDAY_NUMBERED), not the book ads, features and winners
     notices. The fetcher tries the rest in turn when the first's page holds
-    no grid."""
+    no grid. `day`: the issue's date, without which a bare "No. N" title is
+    no candidate (bare_puzzle)."""
     # The 2000s also print the Saturday Jumbo and Times Two's quick crossword;
     # the Sunday papers their Mephisto, French, general knowledge and
     # two-into-one puzzles.
@@ -245,7 +281,8 @@ def crosswords(prod, titles, number=None, sunday=False):
     kind = re.compile(f"{KIND.pattern}|{ACROSS.pattern}|{SUNDAY_PUZZLE.pattern}|{TELEGRAPH_CW}|{PRIZE_COMPETITION.pattern}",
                       re.IGNORECASE) if prod == "TGRH" else \
         TIMES_KIND if prod == "TTDA" else KIND
-    cands = [i for i, t in enumerate(titles) if (kind.search(t) or prod == "STHA" and STHA_WORD.search(t)
+    bare = {i for i, t in enumerate(titles) if prod == "TGRH" and bare_puzzle(t, day)}
+    cands = [i for i, t in enumerate(titles) if (i in bare or kind.search(t) or prod == "STHA" and STHA_WORD.search(t)
                                                   or prod == "FTHA" and ft_ocr_title(t)) and not bad.search(t)]
     # The Telegraph's solution pages come after any puzzle title, the day's only candidates otherwise.
     solutions = [i for i, t in enumerate(titles) if prod in SOLUTION_PRODUCTS and not (sunday and prod in SUNDAY_PAPER) and TELEGRAPH_SOLUTION.search(t)]
@@ -281,7 +318,7 @@ def crosswords(prod, titles, number=None, sunday=False):
         # The 1970s-80s puzzle is indexed under its clue heading ("No. 18,147 across") or, on a
         # Saturday, "Prize Competition-No. 17,831": the puzzle itself, before any feature that
         # names crosswords ("Big Book of Crosswords", "Crossword nostalgia") or a plain "Crossword".
-        cands.sort(key=lambda i: not (ACROSS.search(titles[i]) or PRIZE_COMPETITION.search(titles[i])))
+        cands.sort(key=lambda i: not (i in bare or ACROSS.search(titles[i]) or PRIZE_COMPETITION.search(titles[i])))
     if prod == "TGRH":  # the Sunday Telegraph: "Prize Puzzle No. 1976" (1990s), "Two-in-One Crossword" before
         cands.sort(key=lambda i: not SUNDAY_PUZZLE.search(titles[i]))
     if prod == "FTHA":
@@ -596,7 +633,7 @@ def stale(prod, e):
         return True
     if e.get("kind") in KINDS:
         return e.get("matcher", 0) < MATCHER[e["kind"]] and "doc" not in e
-    if e.get("matcher", 0) >= MATCHER[prod]:
+    if e.get("matcher", 0) >= (FOUND_MATCHER.get(prod, MATCHER[prod]) if "doc" in e else MATCHER[prod]):
         return False
     if "doc" not in e:
         return True
@@ -659,7 +696,7 @@ def report(titles, number):
                  and named(number).search(t)), None)
 
 
-def entry(prod, dvi, number=None, find=None, sunday=False):
+def entry(prod, dvi, number=None, find=None, sunday=False, day=None):
     """The cache entry for the crossword in issue `dvi` (or the article
     `find(titles)` picks)."""
     arts = [a for a in articles(dvi["originalDocument"].get("articleTableOfContents"))
@@ -669,7 +706,7 @@ def entry(prod, dvi, number=None, find=None, sunday=False):
     if not find:
         # The likeliest crossword, the other candidates after it ("others"),
         # for the fetcher to try when its page holds no grid.
-        found = [e for e in (entry_of(arts[i], pages) for i in crosswords(prod, titles, number, sunday)) if e]
+        found = [e for e in (entry_of(arts[i], pages) for i in crosswords(prod, titles, number, sunday, day)) if e]
         if found:
             return {**found[0], **({"others": found[1:]} if found[1:] else {})}
     k = find(titles) if find else None
@@ -871,7 +908,7 @@ def lookup(prod, day, gale, number=None, kind=None, docs=None):
             e = entry(prod, dvi, find=lambda ts: KINDS[kind](ts, number))
             e = e and {**e, "kind": kind}
         else:
-            e = entry(prod, dvi, number, sunday=day.weekday() == 6)
+            e = entry(prod, dvi, number, sunday=day.weekday() == 6, day=day)
         if e:
             return e
         titles += [a["docTitle"] for a in articles(dvi["originalDocument"].get("articleTableOfContents"))]

@@ -4,6 +4,7 @@
 #
 #     python3 tests/test_gale_telegraph_pick.py
 import _path  # puts tools/ on sys.path
+import datetime
 import gale_docs
 
 DAILY = "Crossword / 21,053"
@@ -48,5 +49,33 @@ assert pick(["Giant Christmas Crossword Solution"]) is None
 assert pick(["Winners of the Crossword"]) is None
 # A Sunday issue never takes a solution notice as its puzzle.
 assert gale_docs.crossword("TGRH", ["Crossword Solution"], sunday=True) is None
-assert gale_docs.MATCHER["TGRH"] >= 9
+assert gale_docs.MATCHER["TGRH"] >= 10
+# 1939-86's puzzle titled by its bare number, taken when the number is the date's.
+for d, t in (("1939-12-28", "No. 4,428"), ("1940-01-03", "No. 4,433"), ("1941-07-02", "No. 4,897"),
+             ("1944-07-05", "No. 5,830"), ("1945-04-25", "No. 6,079"), ("1945-05-28", "No. 6,106"),
+             ("1946-03-12", "No. 6351"), ("1953-03-20", "No. 8528"), ("1954-01-04", "No. 8773"),
+             ("1973-06-26", "No. 14,780"), ("1986-04-18", "No. 18,737"), ("1986-08-22", "No. 18,845")):
+    day = datetime.date.fromisoformat(d)
+    titles = ["Rhine Crossed at Hueningen", "Quick Crossword", t]
+    assert gale_docs.crosswords("TGRH", titles, day=day) == [2], (d, t)
+    assert gale_docs.numbered(t), t
+# A number that is not the date's (a house, a lottery), no date, another paper or a Sunday: not taken.
+day = datetime.date(1954, 1, 4)
+for t in ("No. 10", "No. 1,234", "No. 8,900", "No. 87730", "No. 8773 Squadron"):
+    assert gale_docs.crossword("TGRH", [t], day=day) is None, t
+assert gale_docs.crossword("TGRH", ["No. 8773"]) is None
+assert gale_docs.crossword("TTDA", ["No. 8773"], day=day) is None
+assert gale_docs.crossword("TGRH", ["No. 8773"], sunday=True, day=day) is None
+assert gale_docs.crossword("TGRH", ["Quick Crossword 128"], day=day) is None
+# The entry names that article, not the page's first.
+dvi = {"originalDocument": {"articleTableOfContents": [
+    {"docId": "A", "docTitle": "Child Killed", "startingPage": 10},
+    {"docId": "B", "docTitle": "No. 8773", "startingPage": 10}]},
+    "pageDocuments": [{"pageNumber": 10, "mediaRecordId": "R"}]}
+e = gale_docs.entry("TGRH", dvi, day=day)
+assert (e["doc"], e["title"]) == ("B", "No. 8773"), e
+# The bump to 10 is for misses: a find of matcher 9 is not looked up again.
+assert gale_docs.stale("TGRH", {"why": gale_docs.NO_CROSSWORD, "matcher": 9})
+assert not gale_docs.stale("TGRH", {"doc": "A", "title": "Big Book of Crosswords", "matcher": 9})
+assert gale_docs.stale("TGRH", {"doc": "A", "title": "Big Book of Crosswords", "matcher": 8})
 print("ok")

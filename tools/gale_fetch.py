@@ -61,7 +61,7 @@ its Set aside folder, a Fetched folder or this script's own log (FETCHED),
 or whose date is staged, set aside or filed, is skipped. With no row left it waits IDLE
 seconds, at most IDLE_MAX times in a row.
 
-    python3 tools/gale_fetch.py [--max N] [--skip N] [--dry-run]
+    python3 tools/gale_fetch.py [--max N] [--skip N] [--dry-run] [--lookups-only PROD]
     bash tools/gale_fetch.sh            # the long run, from its own worktree
 """
 import argparse
@@ -756,8 +756,11 @@ def alert(text, quiet=False):
 
 def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None, got_of=None, log=print,
         fetched=FETCHED, text_of=None, skip=SKIP, lookup_of=None, keep=None, limits=LIMITS, tell=None, reload=None, broken=BROKEN,
-        check_page=None):
-    """Fetch until `limit` downloads, no row left, or a stop. The hooks
+        check_page=None, lookups_only=False):
+    """Fetch until `limit` downloads, no row left, or a stop. `lookups_only`
+    (with a plan of rows not looked up, miss_rows): each is looked up and kept,
+    nothing downloaded; `limit` counts the lookups and it ends with the last
+    row. The hooks
     (`fetch(url) -> body`, `store(body, prod, day, doc, entry)`, `plan_of(got)`,
     `got_of()`, `lookup_of(prod, day)`, `fetched`, `limits`, `tell(text)`) stand
     in for Gale, the Mac, the logs and the room in the test. Returns
@@ -888,6 +891,8 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
         got = got_of() | {b["doc"] for b in load(broken).get("docs", ())}
         todo = plan_of(got)[:REPLAN]
         if not todo:
+            if lookups_only:
+                return n, "no stale miss left"
             idle += 1
             if idle > IDLE_MAX:
                 return n, f"no row to fetch after {IDLE_MAX} waits"
@@ -902,7 +907,8 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
                 raise Reload("reload asked")
             if e is None:
                 if dry:
-                    log(f"would look up {prod} {day}{' report' if ask[1:2] == [True] else ''}{' Listener article' if ask[2:] else ''}, then fetch it")
+                    log(f"would look up {prod} {day}{' report' if ask[1:2] == [True] else ''}{' Listener article' if ask[2:] else ''}"
+                        f"{'' if lookups_only else ', then fetch it'}")
                     continue
                 try:
                     e = lookup_of(prod, day, *ask)
@@ -927,6 +933,10 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
                     pacer.sleep(BACKOFF * errors)
                     break
                 outages = 0
+                if lookups_only:
+                    n, errors = n + 1, 0
+                    log(f"{prod} {day}: {e.get('why') or 'found ' + e['doc'] + ' ' + repr(e.get('title'))} [{n}]")
+                    continue
                 if "doc" not in e:
                     log(f"{day}: {e.get('why')}")
                     continue
@@ -1017,6 +1027,15 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
     return n, f"reached --max {limit}"
 
 
+def miss_rows(prod, docs=None):
+    """[(prod, day, None)] for each date of `prod` whose contents were found
+    to hold no crossword by an older matcher (gale_docs.stale), oldest first."""
+    docs = gale_docs.load() if docs is None else docs
+    return [(prod, datetime.date.fromisoformat(k.split("/")[1]), None) for k, e in sorted(docs.items())
+            if k.startswith(f"{prod}/") and k.count("/") == 1
+            and e.get("why") == gale_docs.NO_CROSSWORD and gale_docs.stale(prod, e)]
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--max", type=int, help="stop after this many downloads")
@@ -1025,6 +1044,8 @@ def main(argv=None):
     ap.add_argument("--solutions", metavar="PRODS", help="fetch only the editions printing the solutions of unanswered"
                     " puzzles (gale_solutions), of these comma-separated products (TGRH,FTHA,INDA,STHA,TTDA; ALL for every one)")
     ap.add_argument("--years", nargs=2, type=int, metavar=("FIRST", "LAST"), help="with --solutions: only these years")
+    ap.add_argument("--lookups-only", metavar="PROD", help="download nothing: look up again this product's dates"
+                    " whose contents an older matcher found no crossword in, then end")
     ap.add_argument("--window", nargs=2, metavar=("START", "BEFORE"),
                     help="start the count window at ISO time START with BEFORE downloads made elsewhere, then run")
     a = ap.parse_args(argv)
@@ -1057,7 +1078,12 @@ def main(argv=None):
     try:
         only = None if not a.solutions or a.solutions == "ALL" else set(a.solutions.split(","))
         plan_of = (lambda got: solution_rows(got, prods=only, years=a.years)) if a.solutions else None
-        n, why = run(a.max, a.dry_run, pacer=Pacer(sleep=nap), skip=a.skip, reload=reload, plan_of=plan_of)
+        more = {}
+        if a.lookups_only:
+            plan_of = lambda got: miss_rows(a.lookups_only)
+            print(f"{len(miss_rows(a.lookups_only))} {a.lookups_only} dates to look up again; no downloads")
+            more = {"lookups_only": True, "got_of": set}
+        n, why = run(a.max, a.dry_run, pacer=Pacer(sleep=nap), skip=a.skip, reload=reload, plan_of=plan_of, **more)
     except Reload:
         why = "SIGHUP" if asked.is_set() else f"origin/master changed {hot_reload.summary(watcher.hit)}"
         print(f"reload: {why}; exiting {hot_reload.RELOAD_RC} for the wrapper to move the tree and start again", flush=True)
@@ -1065,7 +1091,7 @@ def main(argv=None):
     except Stop as e:
         alert(f"{e}. Nothing more is fetched until it is restarted.")
         return 2
-    print(f"=== done: {n} downloaded; {why} ===")
+    print(f"=== done: {n} {'looked up' if a.lookups_only else 'downloaded'}; {why} ===")
     return 0
 
 

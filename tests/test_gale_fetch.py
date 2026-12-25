@@ -696,4 +696,24 @@ gf.HOST = "someone@mac"
 gf.put(b"x", "GALE_FP2.pdf", folder)
 assert len(sent) == 1 and "GALE_FP2.pdf" in sent[0] and not Path(folder, "GALE_FP2.pdf").exists()
 gf.HOST, gf.ssh = saved_host, saved_ssh
+
+# --lookups-only: the dates a matcher older than now found no crossword in are
+# looked up, one that now has a find downloads nothing, and it ends.
+miss = {"why": gf.gale_docs.NO_CROSSWORD, "matcher": 9}
+docs = {"TGRH/1939-12-28": miss, "TGRH/1940-01-03": miss, "TGRH/1940-01-04": {**miss, "matcher": 10},
+        "TGRH/1940-01-05": {"why": "Gale has no issue that day", "matcher": 9},
+        "TGRH/1940-01-06": {"doc": "IO1", "title": "Crossword", "matcher": 9}, "TTDA/1940-01-03": {**miss, "matcher": 1}}
+todo = [(p, d.isoformat()) for p, d, _ in gf.miss_rows("TGRH", docs)]
+assert todo == [("TGRH", "1939-12-28"), ("TGRH", "1940-01-03")], todo
+clock, starts, stored, kw = harness()
+
+
+def look(prod, day):
+    docs[f"{prod}/{day.isoformat()}"] = {"doc": "IO2", "title": "No. 4,428", "matcher": 10}
+    return docs[f"{prod}/{day.isoformat()}"]
+
+
+kw.update(lookup_of=look, plan_of=lambda g: gf.miss_rows("TGRH", docs), got_of=set, lookups_only=True)
+n, why = gf.run(**kw)
+assert (n, why, starts, stored) == (2, "no stale miss left", [], []), (n, why, starts, stored)
 print("test_gale_fetch: ok")
