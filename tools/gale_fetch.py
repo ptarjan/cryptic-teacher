@@ -24,7 +24,8 @@ tools/gale_read.sh reads and files (the Times'; file_archive_org_puzzles.py
 reads the other papers', the Telegraph and FT in those papers' runs); a
 Listener page goes to gale_listener.SAVED (gale_listener.lay_out_fetched),
 which the standing pass reads and files (gale_listener.plan). Each is kept
-as GALE_<doc>.pdf in its paper's Fetched folder on the Mac (fetched_dir).
+as GALE_<doc>.pdf in its paper's Fetched folder on the Mac (fetched_dir), but
+the Telegraph's (TGRH), which are staged on this machine (TGRH_STAGING).
 Every paper's downloads count against the one LIMITS
 window: Gale's cap is per IP, not per archive.
 
@@ -127,6 +128,15 @@ REPLAN = 15
 #: A Gale page PDF is a whole newspaper page: far more than this.
 MIN_PDF = 20_000
 FETCHED = Path(os.path.expanduser("~/.cache/gale_inbox/fetched.json"))
+#: The daily Telegraph's and Sunday Telegraph's (TGRH) pages are never put on
+#: the Mac: each is laid out here (gale_inbox.lay_out_fetched, `staging`) as
+#: <item>/<date>/, whole by rename, for another machine to take and delete.
+#: That machine appends each docId it has taken, one a line, to RECEIVED in
+#: it. This script deletes nothing here.
+TGRH_STAGING = Path(os.path.expanduser("~/.cache/gale_inbox/tgrh_staging"))
+RECEIVED = "received.txt"
+#: While TGRH_STAGING holds this much, no further TGRH page is downloaded.
+STAGING_MAX = 2 * 10 ** 9
 #: Documents Gale answered 5xx MAX_ERRORS times in a row: never offered again.
 #: A skip stays pending until a later download succeeds. If a second document
 #: hits the streak first, Gale is failing broadly (its download cap, an
@@ -343,7 +353,10 @@ def fetched_dir(prod, kind=None, day=None):
     """The Mac folder product `prod`'s downloaded PDFs are kept in (the
     Saturday Times' Listener articles, kind "listener": their own, as its
     Jumbo cryptics, kind "jumbo"; a
-    Sunday `day` of TGRH or INDA: the Sunday paper's)."""
+    Sunday `day` of TGRH or INDA: the Sunday paper's). TGRH's is no Mac
+    folder but TGRH_STAGING, here."""
+    if prod == "TGRH":
+        return str(TGRH_STAGING)
     import gale_inbox
     if kind == gale_docs.LISTENER_KIND:
         return TIMES_LISTENER_DIR
@@ -424,7 +437,9 @@ def have_docs():
     grid found on its page (its source's "lattice" false) by an older
     matcher than its product's now (gale_docs.MATCHER): a better finder may
     find the grid, so it is fetched again. One the current matcher found no
-    grid for stays got, so it is not fetched over and over."""
+    grid for stays got, so it is not fetched over and over. A TGRH document
+    staged, or received from staging (staged_docs), is got whatever its
+    edition's row says."""
     import gale_inbox
 
     def docs(s):
@@ -436,10 +451,34 @@ def have_docs():
             got |= docs(s)
     for row in newest.values():
         for s in row.get("sources") or ():
-            if s.get("lattice") is False and (s.get("matcher") or 0) < gale_docs.MATCHER.get(s.get("prod"), 1):
+            if s.get("lattice") is False and (s.get("matcher") or 0) < gale_docs.FOUND_MATCHER.get(
+                    s.get("prod"), gale_docs.MATCHER.get(s.get("prod"), 1)):
                 got -= docs(s)
     got |= {m.group(0).upper() for f in load(gale_inbox.SET_ASIDE) for m in DOC.finditer(f)}
-    return got
+    return got | staged_docs()
+
+
+def staged_docs(staging=None):
+    """The docIds received from TGRH_STAGING (its RECEIVED file, none when
+    there is none) or still staged there."""
+    staging = staging or TGRH_STAGING
+    try:
+        got = {ln.strip().upper() for ln in (staging / RECEIVED).read_text().splitlines() if ln.strip()}
+    except FileNotFoundError:
+        got = set()
+    return got | {p.stem.removeprefix("GALE_").upper() for p in staging.glob("*/*/GALE_*.pdf")}
+
+
+def staged_bytes(staging=None):
+    """The bytes TGRH_STAGING's files hold now."""
+    total = 0
+    for folder, _, names in os.walk(staging or TGRH_STAGING):
+        for name in names:
+            try:
+                total += os.path.getsize(os.path.join(folder, name))
+            except FileNotFoundError:  # taken while we looked
+                pass
+    return total
 
 
 def load(path):
@@ -698,7 +737,12 @@ def put(body, name, folder=FETCHED_DIR):
 def file_page(body, prod, day, doc, e):
     """Keep the PDF on the Mac and lay it out as issue `day`'s: a
     Listener page for its reader (a report's entry carries its issue's
-    "day"), any other as that date's edition."""
+    "day"), any other as that date's edition. A TGRH page is staged here
+    instead, and nothing of it goes to the Mac."""
+    if prod == "TGRH":
+        import gale_inbox
+        gale_inbox.lay_out_fetched(day, doc, body, e, prod=prod, staging=TGRH_STAGING)
+        return
     put(body, f"GALE_{doc}.pdf", fetched_dir(prod, e.get("kind"), day))
     if e.get("kind") in gale_docs.KINDS:
         # Not that date's edition (the daily crossword's) nor a magazine
@@ -956,6 +1000,10 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
                 log(f"would fetch {prod} {day} {doc} {e.get('title', '')}")
                 n += 1
                 continue
+            while prod == "TGRH" and (held := staged_bytes()) >= STAGING_MAX:
+                log(f"paused: {TGRH_STAGING} holds {held / 1e9:.1f} GB (limit {STAGING_MAX / 1e9:.0f} GB);"
+                    f" looking again in {IDLE:.0f}s")
+                pacer.sleep(IDLE)
             hold()
             pacer.wait()
             try:

@@ -425,8 +425,8 @@ turl = gale_docs.download_url("TGRH", tday, te)
 assert gf.prod_of(turl) == "TGRH" and gf.prod_of(url) == "TTDA"
 assert "Daily Telegraph" in urllib.parse.unquote(urllib.parse.parse_qs(urllib.parse.urlsplit(turl).query)
                                                  ["citationTextJson"][0])
-assert gf.fetched_dir("TGRH") == f"{gf.GALE_ROOT}/Telegraph/Fetched" and gf.fetched_dir("TTDA") == gf.FETCHED_DIR
-assert gf.fetched_dir("TGRH", None, datetime.date(1965, 3, 7)) == f"{gf.GALE_ROOT}/Sunday Telegraph/Fetched"
+assert gf.fetched_dir("TGRH") == str(gf.TGRH_STAGING) and gf.fetched_dir("TTDA") == gf.FETCHED_DIR
+assert gf.fetched_dir("TGRH", None, datetime.date(1965, 3, 7)) == str(gf.TGRH_STAGING)
 assert gf.fetched_dir("INDA", None, datetime.date(2008, 6, 1)) == f"{gf.GALE_ROOT}/Independent on Sunday/Fetched"
 assert gf.fetched_dir("INDA", None, datetime.date(2008, 5, 31)) == f"{gf.GALE_ROOT}/Independent/Fetched"
 assert gf.fetched_dir("LSNR") == f"{gf.GALE_ROOT}/Listener/Fetched"
@@ -716,4 +716,49 @@ def look(prod, day):
 kw.update(lookup_of=look, plan_of=lambda g: gf.miss_rows("TGRH", docs), got_of=set, lookups_only=True)
 n, why = gf.run(**kw)
 assert (n, why, starts, stored) == (2, "no stale miss left", [], []), (n, why, starts, stored)
+
+# A TGRH page is staged here, never put on the Mac: its folder whole, with the
+# PDF and a manifest of every other file; a second page of a date gets its own.
+import hashlib
+import gale_inbox, ocr_remote
+stage = gf.TGRH_STAGING = tmp / "staging"
+assert gf.staged_docs() == set() and gf.staged_bytes() == 0
+saved = gf.put, gale_inbox.note_edition, ocr_remote.call
+gf.put = gale_inbox.note_edition = lambda *a, **k: (_ for _ in ()).throw(AssertionError("wrote past staging"))
+ocr_remote.call = lambda name, data: ({"pages": [{"found": True, "lattice": True, "width": 4, "height": 5, "bytes": 3}]},
+                                      b"jpg")
+day = datetime.date(1939, 12, 28)
+for doc in ("IO0708474344", "IO0708474345"):
+    gf.file_page(PDF, "TGRH", day, doc, {"doc": doc, "title": "No. 4,428", "page": 10})
+gf.put, gale_inbox.note_edition, ocr_remote.call = saved
+folder = stage / "GaleTelegraph1939UKEnglish" / "1939-12-28"
+files = json.loads((folder / "manifest.json").read_text())["files"]
+assert sorted(f["name"] for f in files) + ["manifest.json"] == sorted(p.name for p in folder.iterdir() if p.name != "manifest.json") + ["manifest.json"]
+assert {"GALE_IO0708474344.pdf", "leaf_0000.jpg", "pages.json"} <= {f["name"] for f in files}
+for f in files:
+    body = (folder / f["name"]).read_bytes()
+    assert (f["size"], f["sha256"]) == (len(body), hashlib.sha256(body).hexdigest()), f
+assert sorted(p.name for p in folder.parent.iterdir()) == ["1939-12-28", "1939-12-28~IO0708474345"]
+assert gf.staged_docs() == {"IO0708474344", "IO0708474345"} and gf.staged_bytes() > 2 * len(PDF)
+(stage / gf.RECEIVED).write_text("IO0700000001\n")
+assert "IO0700000001" in gf.staged_docs()
+
+# While staging holds STAGING_MAX, no TGRH page is downloaded; once it drops, it is.
+clock, starts, stored, kw = harness(n_rows=1)
+kw["plan_of"] = lambda g: [("TGRH", d, e) for d, e in rows(1) if e["doc"] not in g]
+saved_max, gf.STAGING_MAX = gf.STAGING_MAX, 100
+(stage / "blob").write_bytes(b"x" * 200)
+for p in stage.glob("*/*/*"):
+    p.unlink()
+
+
+def drain(s):
+    assert not starts, "downloaded while staging was full"
+    (stage / "blob").unlink(missing_ok=True)
+
+
+kw["pacer"] = gf.Pacer(clock=clock, sleep=drain, rand=random.Random(1))
+n, _ = gf.run(limit=1, **kw)
+assert n == 1 and len(starts) == 1
+gf.STAGING_MAX = saved_max
 print("test_gale_fetch: ok")

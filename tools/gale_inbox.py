@@ -31,6 +31,7 @@ import errno
 import hashlib
 import html
 import io
+import itertools
 import json
 import os
 import re
@@ -492,7 +493,7 @@ def layout_there(data):
     return layout_pages(data)
 
 
-def lay_out_fetched(day, doc, data, entry, cache=CACHE, prod="TTDA"):
+def lay_out_fetched(day, doc, data, entry, cache=CACHE, prod="TTDA", staging=None):
     """Lay out the page PDF `data` tools/gale_fetch.py downloaded for `day`
     (Gale document `doc` of product `prod`, gale_docs cache `entry`) as that
     date's edition of the Times' ITEM or the OTHERS paper's item,
@@ -500,11 +501,23 @@ def lay_out_fetched(day, doc, data, entry, cache=CACHE, prod="TTDA"):
     already knew. Returns the edition dir. It is laid out in a hidden dir
     beside the year dirs, not in one, so a sync's stage running meanwhile
     (which clears a year dir's strays) never sees it half done; the rename
-    moves it in whole."""
+    moves it in whole.
+
+    `staging` (gale_fetch.TGRH_STAGING): lay it out there for another machine
+    to take, instead of in `cache`: the PDF inside the folder, manifest.json
+    (every other file's name, size and sha256) written last, no edition
+    record. A folder already there is never changed: this page's is then
+    <date>~<doc>."""
     import tempfile
     item = ITEM if prod == "TTDA" else other_of(prod, day).item
     url = DOC_URL.format(doc) if prod == "TTDA" else gale_docs.PERMALINK.format(doc=doc, prod=prod)
-    d = cache / item.format(day.year) / day.isoformat()
+    d = Path(staging or cache) / item.format(day.year) / day.isoformat()
+    if staging and d.exists():
+        d = d.with_name(f"{d.name}~{doc}")
+        for k in itertools.count(2):
+            if not d.exists():
+                break
+            d = d.with_name(f"{day.isoformat()}~{doc}~{k}")
     name = f"GALE_{doc}.pdf"
     import ocr_remote
     got = ocr_remote.call("gale_layout", data=data)
@@ -512,7 +525,7 @@ def lay_out_fetched(day, doc, data, entry, cache=CACHE, prod="TTDA"):
     d.parent.mkdir(parents=True, exist_ok=True)
     # Beside the edition, not at the cache's top: a file keeps the access entries of the folder it was made in.
     work = Path(tempfile.mkdtemp(prefix=".gale_fetch-", dir=d.parent))
-    tmp = work / d.name
+    tmp = work / day.isoformat()
     tmp.mkdir()
     leaves, grid, at = [], False, 0
     for p in laid["pages"]:
@@ -529,6 +542,14 @@ def lay_out_fetched(day, doc, data, entry, cache=CACHE, prod="TTDA"):
         "item": item.format(day.year), "edition": day.isoformat(), "date": day.isoformat(), "leaves": len(leaves),
         "crossword_pages": leaves, "url": url}, indent=1))
     (tmp / f"sources-{hashlib.sha256(data).hexdigest()[:16]}.json").write_text(json.dumps([m], indent=1))
+    if staging:
+        (tmp / name).write_bytes(data)
+        files = [{"name": f.name, "size": f.stat().st_size, "sha256": hashlib.sha256(f.read_bytes()).hexdigest()}
+                 for f in sorted(tmp.iterdir())]
+        (tmp / "manifest.json").write_text(json.dumps({"files": files}, indent=1))
+        tmp.rename(d)
+        work.rmdir()
+        return d
     if d.exists():
         merge_edition(d, tmp, m)
         shutil.rmtree(work)
