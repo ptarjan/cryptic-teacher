@@ -25,6 +25,7 @@ is the ACROSS / DOWN list heading: read however badly ("DOW'N", "AROSS",
   is_stray_count(line)      a line of only a torn count's tail ("U0).")
 """
 import re
+import unicodedata
 import threading
 from difflib import SequenceMatcher
 
@@ -1719,3 +1720,17 @@ def heading_tail(words, limit=30):
         return (k, figures) if len(figures) >= 2 else None
     return None
 
+
+#: "– ANDRE BRETON – French writer's name": a blog's clue line with the answer in capitals between
+#: dashes ahead of the clue (tls-1131's layout).
+LED_ANSWER = re.compile(r"^\s*[\u2013\u2014]\s*([A-ZÀ-ÖØ-Þ][A-ZÀ-ÖØ-Þ'\u2019]*(?:[ \-][A-ZÀ-ÖØ-Þ'\u2019]+)*)"
+                        r"\s*[\u2013\u2014]\s+(?=\S)")
+
+
+def led_answer(text):
+    """(the printed answer, its bare letters, the clue after it) for a clue led by LED_ANSWER, else None."""
+    m = LED_ANSWER.match(text or "")
+    if not m:
+        return None
+    printed = "".join(c for c in unicodedata.normalize("NFKD", m.group(1)) if not unicodedata.combining(c))
+    return printed, re.sub(r"[^A-Z]", "", printed), text[m.end():]

@@ -57,8 +57,8 @@ def fill(puzzle, number, direction, word, replace=False, today=None, together=()
     """Put `word` in the light in place and mark it solutions.hand; the refusal as a string, else None.
     `together` is the (number, direction) lights replaced in the same run: their held answers are not
     crossings to agree with (apply has checked the new words against each other).
-    `blog` is the name of the write-up the word was read from (--blog-post): the light is not marked
-    hand, and a mark an earlier run gave it goes."""
+    `blog` is the name of the write-up the word was read from (--blog-post): the light is marked
+    solutions.graded with it, not hand, and a mark an earlier run gave it goes."""
     light = next((e for e in puzzle["entries"] if e["number"] == number and e["direction"] == direction), None)
     if light is None:
         return f"no {number} {direction} in {puzzle['id']}"
@@ -89,11 +89,13 @@ def fill(puzzle, number, direction, word, replace=False, today=None, together=()
             held_marks = solutions.get(key)
             if isinstance(held_marks, dict) and held_marks.pop(lid, None) is not None and not held_marks:
                 del solutions[key]
-        if "model" in provenance.solution_detail(puzzle):
-            # A model's file names no blog: the write-up is recorded as what confirmed the light.
-            solutions.setdefault("graded", {})[lid] = blog
+        # On a model's file this is what confirmed the light; else what writeup_detail counts.
+        solutions.setdefault("graded", {})[lid] = blog
     else:
         solutions.setdefault("hand", {})[lid] = today or datetime.date.today().isoformat()
+        graded = solutions.get("graded")
+        if "model" not in solutions and graded and graded.pop(lid, None) is not None and not graded:
+            del solutions["graded"]
     if solutions.get("origin") == "unsolved":
         solutions["origin"] = "published"  # the print's answers are now the file's first
     listed = solutions.get("partial")
@@ -126,6 +128,17 @@ def clashing(puzzle, items):
     return None
 
 
+def adopt_writeup(puzzle, post):
+    """Mark graded, before a run fills any, the lights of a file that already names `post` and marks
+    none by hand or graded: it took every answer it holds from that write-up (apply_blog_answers)."""
+    detail = provenance.solution_detail(puzzle)
+    if "model" in detail or "graded" in detail or provenance.hand_lights(puzzle) or detail.get("url") != post["url"]:
+        return
+    marks = {entry_id(e): post["blog"] for e in puzzle["entries"] if (e.get("solution") or "").strip()}
+    if marks:
+        puzzle["solutions"]["graded"] = marks
+
+
 def writeup_detail(puzzle, post):
     """Name `post` ({"blog", "url", "date"}) as the write-up behind `puzzle`'s answers that are not
     hand-read, the way tools/apply_blog_answers.py records one; the refusal as a string, else None."""
@@ -137,9 +150,14 @@ def writeup_detail(puzzle, post):
     entries = puzzle["entries"]
     blank = [entry_id(e) for e in entries if not (e.get("solution") or "").strip()]
     hand = provenance.hand_lights(puzzle)
-    read = len(entries) - len(blank) - len(hand)
+    graded = detail.get("graded") or {}
+    read = sum(blog == post["blog"] for blog in graded.values())
+    held = len(entries) - len(blank) - len(hand) - read
     new = {**post, "check": f"{read} of {len(entries)} entries read from the write-up, every crossing agreeing"
-                            + (f"; {len(hand)} read from the print" if hand else "")}
+                            + (f"; {len(hand)} read from the print" if hand else "")
+                            + (f"; {held} already in the file" if held else "")}
+    if graded:
+        new["graded"] = graded
     if blank:
         new["partial"] = blank
     puzzle["solutions"] = {**provenance.with_solution_detail(puzzle, new)["solutions"], "origin": "writeup"}
@@ -168,6 +186,8 @@ def apply(rows, write=False, replace=False, post=None):
         if mutual:
             out["refused"] += [(r, mutual) for r in items]
             continue
+        if post:
+            adopt_writeup(puzzle, post)
         for r in items:
             why = fill(puzzle, r[1], r[2], r[3], replace, together=together, blog=post and post["blog"])
             if why:

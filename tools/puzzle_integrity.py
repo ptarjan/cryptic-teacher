@@ -202,6 +202,7 @@ from pathlib import Path
 
 import annotation
 import boilerplate
+import clue_text
 import count_leak
 import cryptic_epoch
 import dashes
@@ -1930,6 +1931,18 @@ def check_new_spaces(old, new, flags):
                           f"spaces; cut it to one (enumeration.collapse_spaces)")))
 
 
+def check_new_led_answer(old, new, flags):
+    """SHAPE: a clue a write brings that opens with its own light's answer between dashes
+    (clue_text.led_answer: tls-1131 filed "– OWL – Snowy I might be"), which shows the solver the answer."""
+    was = {entry_id(e): (e.get("clue") or {}).get("text") for e in (old or {}).get("entries") or []
+           if isinstance(e.get("clue"), dict)}
+    for e in new.get("entries") or []:
+        text = (e.get("clue") if isinstance(e.get("clue"), dict) else {}).get("text")
+        led = text and was.get(entry_id(e)) != text and clue_text.led_answer(text)
+        if led and led[1] == e.get("solution") and len(led[1]) == e.get("length"):
+            flags.append(("SHAPE", new.get("id"), f"{entry_id(e)}: clue {text!r} opens with its own answer"))
+
+
 def check_new_punctuation(old, new, flags):
     """SHAPE: a clue an OCR channel's write brings that breaks a rule of
     English punctuation no print breaks (punctuation.faults: "by.clever",
@@ -2309,6 +2322,7 @@ def refuse_bad_write(puzzle, old=None):
     check_new_cross_duplicates(old, puzzle, flags)
     check_new_spaces(old, puzzle, flags)
     check_new_punctuation(old, puzzle, flags)
+    check_new_led_answer(old, puzzle, flags)
     check_new_misfit(old, puzzle, flags)
     check_new_foreign_answers(old, puzzle, flags)
     if flags:

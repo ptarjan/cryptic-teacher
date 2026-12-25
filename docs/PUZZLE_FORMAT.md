@@ -724,6 +724,8 @@ Other fields:
   `MAX_SET_ASIDE` lights a fill). Neither word is filed. The rest is, the light is listed in `partial`
   and withheld, and it is answered only by a hint whose wordplay spells it (`file_proven`) or by a reread
   of the scan, which is asked for (`annotate_check.misread`). The word named is never put back there.
+- `solutions.graded` ({entry id: the copy's origin}) marks lights a later copy checked on a model's solve,
+  or, on a write-up's file, the lights read from that write-up (`tools/hand_answers.py --blog-post`).
 - `solutions.hand` ({entry id: ISO date}) marks lights a person read off the paper's printed solution
   grid (`tools/hand_answers.py`). No reread, repair or merge changes or drops them. It is no solution
   detail (not in `provenance.SOLUTION_DETAIL`), so any origin carries it, and `provenance.derive` keeps

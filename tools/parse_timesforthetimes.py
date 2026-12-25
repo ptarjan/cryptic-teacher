@@ -1320,6 +1320,14 @@ def read_entries(rendered):
             if not rest:              # a bare number cell; its row follows
                 bare = True
                 continue
+            # "– ANSWER – clue (n)": taken only when the answer's letters are the count.
+            led = clue_text.led_answer(rest) if len(these) == 1 else None
+            e = led and ENUM.search(led[2])
+            if e and enum_fits(led[1], e.group(1)):
+                clue, enum = led[2], e.group(1).strip()
+                flush(led[0])
+                lights = None
+                continue
             printed = answer_line(rest)
             if printed:               # number and answer on one line
                 flush(printed)

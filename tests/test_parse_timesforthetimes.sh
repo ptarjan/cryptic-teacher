@@ -991,5 +991,21 @@ pisa='<p>Down</p><p>8, 17 Tourist attraction ruined if we angle photos near it (
 check "an unplaced suffixless continuation is marked guessed; a pointed one is not" \
   "[1] None" "$(guess "$pisa")"
 
+# TLS 1131 prints each answer between dashes ahead of its clue. It is the answer,
+# never part of the clue, when its letters are the count; otherwise it stays.
+led='<p><b>Across</b></p><p>1  &#8211; ANDRE BRETON &#8211; French writer in a version  (5,6)</p>
+<p>7  &#8211; OWL &#8211; Snowy I might be  (3)</p>
+<p>9  &#8211; BOOK &#8211; Where one can write  (9)</p>'
+got="$(run "$led")"
+check "an answer printed ahead of its clue is the answer, and leaves the clue" \
+  "1|across|ANDREBRETON|5,6|French writer in a version (5,6)" \
+  "$(echo "$got" | sed -n 1p)"
+check "a short one too" \
+  "7|across|OWL|3|Snowy I might be (3)" \
+  "$(echo "$got" | sed -n 2p)"
+check "a leading word that is not the count's length is left in the clue" \
+  "9|across||9|– BOOK – Where one can write (9)" \
+  "$(echo "$got" | sed -n 3p)"
+
 if [ "$fails" -gt 0 ]; then echo "$fails FAILURE(S)"; exit 1; fi
 echo "all checks passed"

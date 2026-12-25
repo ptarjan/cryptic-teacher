@@ -145,5 +145,37 @@ check("on a model's file the write-up is what graded the light", H.writeup_detai
       and solved["solutions"]["graded"] == {"2-down": "fifteensquared"} and "hand" not in solved["solutions"]
       and solved["solutions"]["printed"] == {"1-across": "CAT"} and "blog" not in solved["solutions"])
 
+# The check line counts the lights read from the write-up, not every light the file did not mark hand.
+part = puzzle()
+part["entries"][0]["solution"] = "CAT"  # held before the run, unmarked
+H.fill(part, 2, "down", "TEA", blog="fifteensquared")
+check("only the light read from the write-up is counted", H.writeup_detail(part, post) is None
+      and part["solutions"]["check"].startswith("1 of 3 entries read from the write-up")
+      and part["solutions"]["check"].endswith("2 already in the file")
+      and part["solutions"]["graded"] == {"2-down": "fifteensquared"} and not provenance.check(part))
+H.fill(part, 1, "down", "COW", blog="fifteensquared")
+check("an earlier run's light stays counted", H.writeup_detail(part, post) is None
+      and part["solutions"]["check"].startswith("2 of 3 "))
+H.fill(part, 1, "down", "COW", today="2026-11-06")
+check("an eye-read mark takes the light from the write-up's count", H.writeup_detail(part, post) is None
+      and part["solutions"]["graded"] == {"2-down": "fifteensquared"} and part["solutions"]["check"].startswith("1 of 3 "))
+whole = puzzle()
+whole["solutions"] = {"origin": "writeup", **post, "check": "x", "partial": ["2-down"]}
+H.adopt_writeup(whole, post)
+H.fill(whole, 2, "down", "TEA", blog="fifteensquared")
+check("a file the blog tool answered counts its lights as the write-up's", H.writeup_detail(whole, post) is None
+      and whole["solutions"]["check"] == "3 of 3 entries read from the write-up, every crossing agreeing")
+
+# A write refuses a new clue that opens with its own answer.
+import puzzle_integrity
+shown = puzzle()
+shown["entries"][0]["clue"]["text"] = "\u2013 CAT \u2013 Pet"
+flags = []
+puzzle_integrity.check_new_led_answer(puzzle(), shown, flags)
+check("a new clue showing its answer is flagged", [f[0] for f in flags] == ["SHAPE"])
+flags = []
+puzzle_integrity.check_new_led_answer(shown, shown, flags)
+check("a held one is not", not flags)
+
 print("FAILED" if fails else "ok")
 raise SystemExit(1 if fails else 0)
