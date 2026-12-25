@@ -760,6 +760,15 @@ def file_page(body, prod, day, doc, e):
     gale_inbox.lay_out_fetched(day, doc, body, e, prod=prod)
 
 
+def push_staged(log=print):
+    """One tgrh_push pass over TGRH_STAGING; a failure never stops the fetch."""
+    try:
+        import tgrh_push
+        tgrh_push.push(TGRH_STAGING, log=log)
+    except Exception as ex:  # the pages stay staged for the next pass
+        log(f"TGRH push failed: {type(ex).__name__}: {ex}")
+
+
 def lattice_in(body):
     """Whether a page PDF holds a crossword's lattice (gale_inbox.layout_pages's "lattice")."""
     import gale_inbox
@@ -800,7 +809,7 @@ def alert(text, quiet=False):
 
 def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None, got_of=None, log=print,
         fetched=FETCHED, text_of=None, skip=SKIP, lookup_of=None, keep=None, limits=LIMITS, tell=None, reload=None, broken=BROKEN,
-        check_page=None, lookups_only=False):
+        check_page=None, lookups_only=False, push=None):
     """Fetch until `limit` downloads, no row left, or a stop. `lookups_only`
     (with a plan of rows not looked up, miss_rows): each is looked up and kept,
     nothing downloaded; `limit` counts the lookups and it ends with the last
@@ -811,6 +820,7 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
     (downloads, why it ended); raises Stop to stop, and Reload between two
     downloads when `reload()` says so."""
     pacer = pacer or Pacer()
+    push = push or (push_staged if store is None else lambda log: None)
     check_page = (store is None and fetch is None) if check_page is None else check_page  # real runs only
     sessions = {}  # one per product: a session on one archive 500s on another's
 
@@ -1001,6 +1011,9 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
                 n += 1
                 continue
             while prod == "TGRH" and (held := staged_bytes()) >= STAGING_MAX:
+                push(log)
+                if staged_bytes() < STAGING_MAX:
+                    break
                 log(f"paused: {TGRH_STAGING} holds {held / 1e9:.1f} GB (limit {STAGING_MAX / 1e9:.0f} GB);"
                     f" looking again in {IDLE:.0f}s")
                 pacer.sleep(IDLE)
@@ -1031,6 +1044,8 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
                                          f" or {gale_docs.NEIGHBOURS} scans either side of each"}
                         log(f"{day} {doc}: {e['how']}")
                 store(body, prod, day, doc, e)
+                if prod == "TGRH":
+                    push(log)
             except Stop:
                 raise
             except (urllib.error.URLError, http.client.HTTPException, OSError,
