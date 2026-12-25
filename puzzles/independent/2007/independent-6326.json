@@ -15,8 +15,51 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-25",
+  "check": "24 entries, 46 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "GREEN",
+    "sure": 98,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "CHESSMAN",
+    "sure": 97,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "LODGING",
+    "sure": 97,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "CHIMNEY",
+    "sure": 96,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "GLOBALWARMING",
+    "sure": 98,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "NATURE",
+    "sure": 93,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "MEANS",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +72,30 @@
    "clue": {
     "text": "Environmentally-friendly part of course",
     "enumeration": "5"
+   },
+   "solution": "GREEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Environmentally-friendly",
+      "at": 0,
+      "meaning": "describes products or policies that do little harm to the planet"
+     },
+     {
+      "text": "part of course",
+      "at": 25,
+      "meaning": "on a golf course, the closely mown area around a hole, where players putt"
+     }
+    ],
+    "explanation": {
+     "surface": "An eco-minded module on a syllabus.",
+     "walkthrough": "'Course' suggests study; it is a golf course, and the part in question is where the putting is done.",
+     "definitionFit": "Both are everyday senses: ecologically sound, and the putting surface at the end of a golf hole."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "course"
+    }
    }
   },
   {
@@ -42,6 +109,58 @@
    "clue": {
     "text": "Show a bar set up outside",
     "enumeration": "6"
+   },
+   "solution": "REVEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Show",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 18,
+       "note": "outside tells you that one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "set up",
+         "at": 11,
+         "note": "in a down clue, set up means written upwards, so what it points at runs from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bar",
+         "at": 7,
+         "gives": "LEVER",
+         "note": "a lever is a rigid bar used for prising or lifting"
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone at an event is displaying a drinks counter put up in the open air.",
+     "walkthrough": "The bar has nothing to do with drinks: it is the sort used for prising things open.",
+     "definitionFit": "To show something hidden is to disclose it or bring it into view."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bar"
+    }
    }
   },
   {
@@ -55,6 +174,35 @@
    "clue": {
     "text": "Board member with a chequered career?",
     "enumeration": "8"
+   },
+   "solution": "CHESSMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Board member with a chequered career?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Board member with a chequered career?",
+       "at": 0,
+       "note": "the board is one marked in black and white squares, and the member is a piece that spends its working life moving over them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A company director has had a working life of ups and downs.",
+     "walkthrough": "The boardroom is a decoy: the board belongs to a game, and 'chequered' is literal, since its squares alternate in colour.",
+     "definitionFit": "A knight or a pawn belongs on a board and spends its time travelling over chequered squares."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Board"
+    }
    }
   },
   {
@@ -68,6 +216,48 @@
    "clue": {
     "text": "Experts involving CID man in bets",
     "enumeration": "7"
+   },
+   "solution": "PUNDITS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Experts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 26,
+       "note": "in puts one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bets",
+       "at": 29,
+       "gives": "PUNTS",
+       "note": "punts are bets, in informal British use"
+      },
+      {
+       "words": "CID man",
+       "at": 18,
+       "gives": "DI",
+       "note": "DI is Detective Inspector, a rank in the CID, the plain-clothes branch of British police"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Specialists draw a police detective into gambling.",
+     "walkthrough": "The CID is the Criminal Investigation Department, the detective branch of a British police force.",
+     "definitionFit": "They are the authorities invited to give opinions, especially in the media."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "involving"
+    }
    }
   },
   {
@@ -81,6 +271,46 @@
    "clue": {
     "text": "The man caught in charge is feverish",
     "enumeration": "6"
+   },
+   "solution": "HECTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "feverish",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The man",
+       "at": 0,
+       "gives": "HE",
+       "note": "he is the pronoun for a man"
+      },
+      {
+       "words": "caught",
+       "at": 8,
+       "gives": "CT",
+       "note": "ct is a cricket scorebook abbreviation for caught"
+      },
+      {
+       "words": "in charge",
+       "at": 15,
+       "gives": "IC"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A male boss who has been arrested is running a temperature.",
+     "walkthrough": "'Caught in charge' sounds like an arrest, but split it: 'caught' is from cricket scoring, where a batter is out when a fielder catches the ball.",
+     "definitionFit": "Both describe frantic, restless activity; the word was once also used medically of a flushed, fevered patient."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "caught"
+    }
    }
   },
   {
@@ -100,6 +330,59 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "WAVEFARM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "green site",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in puts one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "friendly",
+       "at": 19,
+       "gives": "WARM",
+       "note": "a warm person or welcome is a friendly one"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Greeting",
+         "at": 0,
+         "gives": "AVE",
+         "note": "ave is a Latin greeting, meaning hail"
+        },
+        {
+         "words": "loud",
+         "at": 10,
+         "gives": "F",
+         "note": "F is the musical abbreviation for forte, loud"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone shouts hello in a welcoming, leafy spot.",
+     "walkthrough": "'Green' has nothing to do with grass or trees here; it is about clean energy, and the site is out at sea.",
+     "definitionFit": "It is an offshore installation generating renewable electricity, so a site that is environmentally green."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "green"
+    }
    }
   },
   {
@@ -119,6 +402,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BERINGSEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "part of the Pacific",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "for diversification",
+       "at": 11,
+       "note": "diversification means making something varied, so the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Green bias",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Pacific region is leaning towards eco-friendly policies to broaden its economy.",
+     "walkthrough": "'Green bias' reads as an environmental policy, but only its letters matter.",
+     "definitionFit": "It is the northernmost stretch of the Pacific, lying between Alaska and Siberia."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Green"
+    }
    }
   },
   {
@@ -138,6 +455,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "GREENHOUSEGASES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Contribution to 11 and 18",
+      "at": 0,
+      "note": "the clue says contribution in the singular, while the answer is plural: together they make one contribution"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to reform",
+       "at": 45,
+       "note": "to re-form is to take a new shape, so the letters are to be arranged afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "so huge eagerness",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People are tremendously keen to change their ways after what they have added to a problem.",
+     "walkthrough": "'Reform' suggests mending one's ways; read it as 're-form', to form again.",
+     "definitionFit": "Carbon dioxide, methane and the like trap heat in the atmosphere, which helps cause both of the things referred to."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reform"
+    }
    }
   },
   {
@@ -151,6 +503,53 @@
    "clue": {
     "text": "Like carbon dioxide emissions of grass in meadows — just the opposite!",
     "enumeration": "8"
+   },
+   "solution": "RELEASED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like carbon dioxide emissions",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 39,
+       "note": "in signals that one piece goes within another"
+      },
+      {
+       "text": "just the opposite",
+       "at": 52,
+       "note": "this turns the stated arrangement round, so what was said to be the container becomes the contents"
+      }
+     ],
+     "parts": [
+      {
+       "words": "grass",
+       "at": 33,
+       "gives": "REED",
+       "note": "a reed is a tall grass that grows in or near water"
+      },
+      {
+       "words": "meadows",
+       "at": 42,
+       "gives": "LEAS",
+       "note": "leas is a poetic word for meadows"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Greenhouse gas is given off by pasture, or perhaps it is really absorbed there.",
+     "walkthrough": "Taken at its word the clue has the grass going into the meadows; the last phrase swaps their roles.",
+     "definitionFit": "Emissions are things let out, so carbon dioxide that is emitted has been set free into the air."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "opposite"
+    }
    }
   },
   {
@@ -164,6 +563,48 @@
    "clue": {
     "text": "Dissertation or article by diminutive sibling",
     "enumeration": "6"
+   },
+   "solution": "THESIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dissertation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 24,
+       "note": "by means next to, so the two pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "article",
+       "at": 16,
+       "gives": "THE",
+       "note": "the is the definite article in grammar"
+      },
+      {
+       "words": "diminutive sibling",
+       "at": 27,
+       "gives": "SIS",
+       "note": "sis is a diminutive, or shortened form, of sister"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of academic writing comes from someone's little brother or sister.",
+     "walkthrough": "'Article' looks like another piece of writing, but it is the grammatical kind; 'diminutive' describes the word for the sibling, not their height.",
+     "definitionFit": "Both are names for the long research essay submitted for a degree."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
    }
   },
   {
@@ -183,6 +624,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CLIMATECHANGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "involved in 18",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "possibly",
+       "at": 15,
+       "note": "possibly suggests other ways things might be, so the letters can take another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Chemical agent",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some chemical substance may have a part to play in another entry.",
+     "walkthrough": "The surface is close to the truth, since chemicals such as carbon dioxide do play a part, but the definition is only the last three words.",
+     "definitionFit": "The shift in the world's weather patterns goes hand in hand with rising temperatures."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "agent"
+    }
    }
   },
   {
@@ -202,6 +677,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BOYLESLAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it's to do with pressure",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "strangely",
+       "at": 11,
+       "note": "strangely means in an odd way, so the letters appear in an unfamiliar order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Allows bye",
+       "at": 0
+      }
+     ]
+    },
+    "spelling": "BOYLE'S LAW",
+    "explanation": {
+     "surface": "Oddly, a team is given a free pass to the next round because of outside pressure.",
+     "walkthrough": "The pressure is that of a gas: this rule of physics says it rises as the volume shrinks, if the temperature stays the same.",
+     "definitionFit": "It is the physics principle linking the pressure of a gas to its volume."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pressure"
+    }
    }
   },
   {
@@ -215,6 +725,30 @@
    "clue": {
     "text": "Sticking in digs",
     "enumeration": "7"
+   },
+   "solution": "LODGING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sticking",
+      "at": 0,
+      "meaning": "becoming stuck, as a bullet does in a wall or a crumb in the throat"
+     },
+     {
+      "text": "digs",
+      "at": 12,
+      "meaning": "an informal British word for rented rooms, as used by students or touring actors"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is staying put in rented rooms, or a spade is stuck in the ground.",
+     "walkthrough": "'Digs' looks like a verb or an excavation; in British slang it means a rented room in someone's house.",
+     "definitionFit": "Both are ordinary senses: becoming wedged somewhere, and rented accommodation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "digs"
+    }
    }
   },
   {
@@ -238,6 +772,51 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "GOBYTUBE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Take underground route",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "pass",
+       "at": 26,
+       "gives": "GOBY",
+       "note": "to go by is to pass"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "possibly",
+         "at": 37,
+         "note": "possibly suggests other ways things might be, so the letters can take another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Bute",
+         "at": 31
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller uses a tunnel to get past a Scottish island.",
+     "walkthrough": "Bute is an island off the west coast of Scotland. The underground here is London's railway, known by its nickname.",
+     "definitionFit": "Londoners who travel on the Underground call the railway the Tube."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "underground"
+    }
    }
   },
   {
@@ -251,6 +830,35 @@
    "clue": {
     "text": "Smoker contributing to 18",
     "enumeration": "7"
+   },
+   "solution": "CHIMNEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Smoker contributing to 18",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Smoker contributing to 18",
+       "at": 0,
+       "note": "this smoker is no person with a cigarette but a part of a building that gives out smoke, adding to the problem at 18"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone with a cigarette habit is adding to a wider problem.",
+     "walkthrough": "'Smoker' suggests a person, but this one stands on a roof or a factory.",
+     "definitionFit": "A flue on a house or factory gives off smoke, and its fumes include gases that heat the planet."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Smoker"
+    }
    }
   },
   {
@@ -264,6 +872,59 @@
    "clue": {
     "text": "Smell whatever object is included for race",
     "enumeration": "8"
+   },
+   "solution": "HUMANITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "race",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Smell",
+       "at": 0,
+       "gives": "HUM",
+       "note": "hum is British slang for an unpleasant smell"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "is included",
+         "at": 22,
+         "note": "included means contained, so one piece sits within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "whatever",
+         "at": 6,
+         "gives": "ANY",
+         "note": "any can mean whatever, as in 'take any you like'"
+        },
+        {
+         "words": "object",
+         "at": 15,
+         "gives": "IT",
+         "note": "it is the pronoun for an object"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Runners are told to sniff any item provided for a competition.",
+     "walkthrough": "'Race' suggests a contest, but it is the biological sort.",
+     "definitionFit": "All the people of the world taken together are spoken of as the human race."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "race"
+    }
    }
   },
   {
@@ -277,6 +938,59 @@
    "clue": {
     "text": "Argument about excellent note of colourful display of 20",
     "enumeration": "7"
+   },
+   "solution": "RAINBOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "colourful display of 20",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 9,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Argument",
+       "at": 0,
+       "gives": "ROW",
+       "note": "a row, rhyming with cow, is a noisy argument"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "excellent",
+         "at": 15,
+         "gives": "AI",
+         "note": "AI stands for A1, meaning first-class, with the figure one written as a letter I"
+        },
+        {
+         "words": "note",
+         "at": 25,
+         "gives": "NB",
+         "note": "NB is short for the Latin nota bene, meaning note well"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People debate a fine remark on one of the natural world's bright spectacles.",
+     "walkthrough": "'About' reads as 'concerning', but it marks a container. The '20' stands for the answer to 20 down.",
+     "definitionFit": "It is an arc of colours that appears in the sky when sunlight meets raindrops."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -296,6 +1010,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "GLOBALWARMING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hottest issue facing 16?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hottest issue facing 16?",
+       "at": 0,
+       "note": "hottest is meant literally as well as in the sense of most pressing: this issue is about temperature"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The most controversial question of the day confronts another entry.",
+     "walkthrough": "A 'hot issue' is normally just a much-debated one; here the heat is real. The '16' stands for the answer to 16 down.",
+     "definitionFit": "The rise in the Earth's temperature is a pressing matter for everyone, and hot in the literal sense."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Hottest"
+    }
    }
   },
   {
@@ -309,6 +1052,43 @@
    "clue": {
     "text": "Compares with fungi it's said",
     "enumeration": "6"
+   },
+   "solution": "LIKENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Compares",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "LIKENS",
+     "indicators": [
+      {
+       "text": "it's said",
+       "at": 20,
+       "note": "said means spoken, so a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fungi",
+       "at": 14,
+       "gives": "LICHENS",
+       "note": "lichens are growths on rocks and trees, each made of a fungus living together with an alga"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is reported to resemble a mushroom.",
+     "walkthrough": "The homophone uses the common pronunciation with a hard K sound; some British speakers rhyme the first part with 'kitchen'.",
+     "definitionFit": "To say that one thing resembles another is to compare the two."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "said"
+    }
    }
   },
   {
@@ -322,6 +1102,30 @@
    "clue": {
     "text": "Fundamental qualities of source of renewable energy",
     "enumeration": "6"
+   },
+   "solution": "NATURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fundamental qualities",
+      "at": 0,
+      "meaning": "the essential character of a person or thing; the clue is plural, but the word covers all those qualities together"
+     },
+     {
+      "text": "source of renewable energy",
+      "at": 25,
+      "meaning": "the physical world, whose wind, sun and tides supply power that does not run out"
+     }
+    ],
+    "explanation": {
+     "surface": "The basic properties of a wind turbine or solar panel.",
+     "walkthrough": "It reads as one phrase about green power; cut it after 'qualities' and each part defines the word in a different sense.",
+     "definitionFit": "Both are familiar senses: something's inborn character, and the natural world that gives us wind, sun and waves."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "source"
+    }
    }
   },
   {
@@ -335,6 +1139,30 @@
    "clue": {
     "text": "Stands for 'wherewithal'",
     "enumeration": "5"
+   },
+   "solution": "MEANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stands for",
+      "at": 0,
+      "meaning": "signifies, as an abbreviation does its full form"
+     },
+     {
+      "text": "wherewithal",
+      "at": 12,
+      "meaning": "the money or resources needed to do something"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is explaining an abbreviation of a rather old-fashioned word.",
+     "walkthrough": "The quotation marks suggest a word being explained, but they only separate a second definition.",
+     "definitionFit": "Signifies, and the money or resources needed for a purpose."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stands"
+    }
    }
   },
   {
@@ -354,6 +1182,48 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TSKTSK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that's bad!",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "removed from",
+       "at": 9,
+       "note": "removed from means taken out, so some letters are lost"
+      }
+     ],
+     "parts": [
+      {
+       "words": "two pieces of work",
+       "at": 22,
+       "gives": "TASKTASK",
+       "note": "a task is a piece of work, and here there are two of them"
+      },
+      {
+       "words": "Articles",
+       "at": 0,
+       "gives": "AA",
+       "note": "a is the indefinite article in grammar, and the plural calls for more than one of them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is shocked that items have been taken out of a pair of artworks.",
+     "walkthrough": "'Pieces of work' suggests art or writing with 'articles' cut from it, but these are chores and the articles are grammatical.",
+     "definitionFit": "It is the clicking noise of disapproval, a way of telling someone they have done wrong."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Articles"
+    }
    }
   },
   {
@@ -367,6 +1237,42 @@
    "clue": {
     "text": "Time Einstein's written about",
     "enumeration": "8"
+   },
+   "solution": "NINETIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Time",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "written about",
+       "at": 16,
+       "note": "about can mean in a different arrangement, so the letters are written in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Einstein's",
+       "at": 5,
+       "gives": "EINSTEIN",
+       "note": "only the name itself supplies letters; the 's is short for has or is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The great physicist has produced work on the subject of time.",
+     "walkthrough": "'Written about' seems to mean that Einstein wrote on the subject of time, as he did in his theory of relativity.",
+     "definitionFit": "It is a period of time, the last decade of a century."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -386,6 +1292,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CARBONFOOTPRINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one's contribution to 18",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Elementary",
+       "at": 0,
+       "gives": "CARBON",
+       "note": "carbon is a chemical element, so elementary is used here to mean 'of an element'"
+      },
+      {
+       "words": "impression",
+       "at": 11,
+       "gives": "FOOTPRINT",
+       "note": "a footprint is an impression left in the ground by a shoe or foot"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has a basic idea of how much they have added to a problem.",
+     "walkthrough": "'Elementary' would normally mean 'basic'; here it points to the chemical elements, and the 'impression' is one made by a foot.",
+     "definitionFit": "It measures the greenhouse gases that a person's activities put into the atmosphere."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Elementary"
+    }
    }
   }
  ]
