@@ -63,7 +63,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -211,7 +212,40 @@
     "text": "Resume diary contributions in newspapers and magazines",
     "enumeration": "5"
    },
-   "solution": "MEDIA"
+   "solution": "MEDIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "newspapers and magazines",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "contributions in",
+       "at": 13,
+       "note": "contributions are parts given to something larger, so look for a run of letters within the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Resume diary",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diarist goes back to writing pieces for the press.",
+     "walkthrough": "'Resume' looks like an instruction to a columnist, but it is there only for its letters.",
+     "definitionFit": "The press is one of the main channels of mass communication."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Resume"
+    }
+   }
   },
   {
    "number": 5,
@@ -1049,9 +1083,9 @@
    },
    "solution": "LOUSY",
    "annotationWithheld": {
-    "why": "Held as 'Open University's displacterrible': words are lost in the middle of the clue, so the wordplay cannot be known.",
+    "why": "Held as 'Open University's displacterrible': words are lost in the middle of the clue, so the wordplay cannot be known, and no page image exists.",
     "clue": "Open University's displacterrible",
-    "recheck": "the page scan is now shown"
+    "answer": "LOUSY"
    }
   },
   {
@@ -1187,9 +1221,53 @@
     "enumeration": "5"
    },
    "solution": "BOSCH",
-   "annotationWithheld": {
-    "why": "'Painter belonging to old school': O + SCH accounts for 'old school', but no clue word soundly gives the B.",
-    "clue": "Painter belonging to old school"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Painter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "originally",
+         "at": 18,
+         "note": "originally means at the start, so only the opening letter is needed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "belonging",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "old",
+       "at": 32,
+       "gives": "O"
+      },
+      {
+       "words": "school",
+       "at": 36,
+       "gives": "SCH"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artist was at first a follower of a traditional style.",
+     "walkthrough": "'Old school' reads as one phrase about tradition; take it as two separate words.",
+     "definitionFit": "Hieronymus was the Dutch artist who painted The Garden of Earthly Delights."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "originally"
+    }
    }
   },
   {
