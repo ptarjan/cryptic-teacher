@@ -4410,6 +4410,8 @@ def set_sub_cuts(readings, gbox, third, m, above, left, split, lead, right, stri
     wherever the windows or the readings change (lead_retried), so a cut is never one a window no longer has; _read_window_routed
     clears it, so no page's cuts reach the next page's columns(). `rapid` ({reader: rows of boxes}, the readings among `readings`
     that are the readers') tells SUB_WORDY the word-level readings from the line-level."""
+    if getattr(left, "one_column", False):
+        return  # LEFT_OVER: each window is one print column, measured; its narrow strip's numbers are no second column's
     dropped, sliced = [], []
     wins = windows(gbox, third, m, above, left, split, lead, right, strip)
     feet = window_feet(wins, gbox, above, left, right, clues=True)
@@ -26001,7 +26003,7 @@ TITLE_QUARTERS_KINDS = ("titlequarters", "titlequartersheads")
 def alt_rank(kind):
     """The order of the alternate windows' kinds in read_page's loop: LATTICE_FIRST (the lattice window, offered only when the located grid
     read no lattice and another box is the lattice near the title), then the title quarters, the ringed window, the rest."""
-    return -1 if kind == "latticegrid" else 0 if kind in TITLE_QUARTERS_KINDS else 1 if kind == RING_ALT else 2
+    return -1 if kind == "latticegrid" else 0 if kind in TITLE_QUARTERS_KINDS else 1 if kind in (RING_ALT, LEFT_OVER) else 2
 
 
 def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead=()):
@@ -26060,6 +26062,8 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
     # RING_REFUSED: the refusal measured on the default read puts the ringed window first of the others.
     if d is not None and weak(verdict) and ring_refused(verdict, puzzle, alts, first, paper_of(d)) and vlm.unanswered() == waiting:
         alts.insert(0, (RING_ALT, None))
+    if d is not None and weak(verdict) and left_over_refused(verdict, puzzle, alts, first, paper_of(d)) and vlm.unanswered() == waiting:
+        alts.insert(0, (LEFT_OVER, None))  # LEFT_OVER: the refusal measured on the default read
     if not (alts_any(alts) or hang_blank(verdict, d, hit) or grow_blank(verdict, d, hit)) \
             or not (weak(verdict) or furniture) or vlm.unanswered() != waiting:
         verdict.pop("_laid", None)
@@ -26145,7 +26149,7 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
         # NUMBERED_PAST: while no window read so far gives a puzzle (the page would be refused), the window on the clue lists' own
         # heading row over the title ("numbered", appended last: NUMBERED_MISS) is exempt like the ringed one. It was built and then
         # cut off: a Gale Telegraph weekday of the 1960s sets its title beside the grid, under both lists, so no other window holds them.
-        exempt = ((RING_ALT, None), (RING_RISEN, None)) + ((("numbered", None),) if best[2] is None else ())
+        exempt = ((RING_ALT, None), (RING_RISEN, None), (LEFT_OVER, None)) + ((("numbered", None),) if best[2] is None else ())
         if alt not in exempt and (
                 optional_spent(alt[0] == "grow")  # the share of the unit's limit optional windows may use is gone
                 or vlm_for is not False and VLM_WINDOWS and judged >= VLM_WINDOWS and alt not in dead):
@@ -26180,7 +26184,7 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
             turned[str(alt[0])] = v.get("cause")
         if vlm.unanswered() != waiting:
             break  # this window's asks are spooled: the read defers; the windows after it wait
-        if alt not in ((RING_ALT, None), (RING_RISEN, None)):
+        if alt not in ((RING_ALT, None), (RING_RISEN, None), (LEFT_OVER, None)):
             judged += 1
         if v.get("_deferred") and p is not None:
             owed.append((v, p))
@@ -27972,7 +27976,7 @@ class BandLeft(tuple):
     three columns, `top` where they start, `crop` the rapid_lines window."""
     edges = top = crop = None
     band = True
-    ink_edges = False
+    ink_edges = one_column = False
 
 
 def sunday_times_band(img, gbox, title, key, paper):
@@ -28220,6 +28224,13 @@ def ring_refused(verdict, puzzle, alts, first, paper):
         and (RING_ALT, None) not in alts and first != (RING_ALT, None)
 
 
+def left_over_refused(verdict, puzzle, alts, first, paper):
+    """LEFT_OVER: whether the default read `verdict` (no `puzzle`) of a `paper`'s page not set clues-above (RING_REFUSED's) was
+    refused for its lists or its grid and the "leftover" window stands neither in `alts` nor as `first`."""
+    return verdict_refused_blank(verdict, puzzle, ("no-reading-parses", "not-a-grid")) and not clues_above_page(paper) \
+        and (LEFT_OVER, None) not in alts and first != (LEFT_OVER, None)
+
+
 def ring_unread(img, gbox, title, key, paper, readings):
     """RING_FIRST: whether a window whose `readings` (lists of word-box lists, one per reader) hold an ACROSS heading and no DOWN
     heading (down_unread) has the ringed window to be read in its place (ringed_columns finds the page's columns)."""
@@ -28323,6 +28334,128 @@ def ring_top_rise(img, edges, top, line):
     return top
 
 
+def word_spans(words, x0, reach):
+    """[(left, right)] clue columns between x0 and `reach` from the runs of pixel columns at most one of `words`' boxes covers:
+    a run under half the median width is no column, and one further than half a column from the last ends them."""
+    cover = [0] * (reach - x0)
+    for w in words:
+        for x in range(max(x0, int(w[0])), min(reach, int(w[2]))):
+            cover[x - x0] += 1
+    runs, start = [], None
+    for k, c in enumerate(cover + [2]):
+        if c <= 1 and start is None:
+            start = k
+        elif c > 1 and start is not None:
+            runs.append((x0 + start, x0 + k))
+            start = None
+    inked = [(a, b) for a, b in zip([x0] + [r[1] for r in runs], [r[0] for r in runs] + [reach]) if b > a]
+    if not inked:
+        return []
+    widths = sorted(b - a for a, b in inked)
+    median = widths[len(widths) // 2]
+    spans, last = [], None
+    for a, b in inked:
+        if b - a < median / 2:
+            continue
+        if last is not None and a - last > median / 2:
+            break
+        spans.append((a, b))
+        last = b
+    return spans
+
+
+#: LEFT_OVER (left_over_columns, any paper whose lists are not set over the grid alone; read-time only: no scan, solution or key
+#: reads it): the title over the whole block, the grid at its foot on the right, the clue columns over the grid AND left of it,
+#: running on down beside it (Gale Sunday Times 1943-05-16: five columns, two of them left of the grid, the second a narrow strip
+#: beside the solution of the week before; 1945-09-16: three, one left of the grid). The layout's own window takes the grid as
+#: under its title and reads under it and one column left of it, so the columns over the grid were never read ("no reading
+#: parses"), or took the title's first word alone and found no grid under it. The window "leftover", tried only after a default
+#: read refused for either, reads each column of the block from the ACROSS heading down, the grid blanked.
+LEFT_OVER = "leftover"
+#: In grid widths: how far left of its grid the block is looked for, and the least and most room between title and grid.
+LEFT_OVER_REACH, LEFT_OVER_ROOM = 1.3, (0.1, 1.0)
+
+
+def left_over_grid(img, gbox, title):
+    """The puzzle's grid under a LEFT_OVER page's title: `gbox` where it is shaped as one, else the largest shaped ink of the
+    page whose top stands under the title by at most a grid's width and whose left no further right of the title's than
+    LEFT_OVER_REACH widths (the title box may be its first word alone), else None."""
+    def stands(g):
+        gw = g[2] - g[0]
+        return LEFT_OVER_ROOM[0] * gw <= g[1] - title[3] <= LEFT_OVER_ROOM[1] * gw \
+            and title[0] - gw <= g[0] <= title[0] + LEFT_OVER_REACH * gw
+    if gbox is not None and shaped_on(img, gbox) and stands(gbox):
+        return gbox
+    grids = [g for g in grids_on(img, shaped=lambda b: shaped_on(img, b)) if stands(g)]
+    return max(grids, key=lambda g: (g[2] - g[0]) * (g[3] - g[1])) if grids else None
+
+
+def split_spans(spans, starts, least):
+    """`spans` ((left, right) columns) each cut at every one of `starts` (the clue-number columns' left edges) standing more than
+    `least` px inside it: a box a reader joined across a gutter hides the gutter from the words' cover, the next column's numbers
+    do not (Gale Sunday Times 1947-03-02: the DOWN list's two columns over the grid read as one)."""
+    out = []
+    for a, b in spans:
+        for c in starts:
+            if a + least < c < b - least:
+                out.append((a, c - RING_FOOT))
+                a = c
+        out.append((a, b))
+    return out
+
+
+def across_one_off(text):
+    """Whether `text` is an ACROSS heading in capitals with one letter misread (Gale Sunday Times 1946-08-11: "AOROSS")."""
+    letters = re.sub(r"\W", "", text)
+    return len(letters) == 6 and letters.isupper() and sum(a != b for a, b in zip(letters, "ACROSS")) <= 1
+
+
+def left_over_columns(img, gbox, title, key, paper):
+    """(grid box, BandLeft) of a LEFT_OVER page, or None: an ACROSS heading left of the grid over its top, a DOWN heading in
+    the block, and three or more columns over the grid's top, the first wholly left of the grid and the last over it."""
+    gbox = left_over_grid(img, gbox, title)
+    if gbox is None:
+        return None
+    gx0, gy0, gx1, gy1 = gbox
+    gw = gx1 - gx0
+    reach = min(img.width, int(gx1 + OVERHANG))
+
+    def read(x0, right, top):
+        crop = BandCrop((x0, int(gy1 + RING_FOOT), right))
+        crop.top = top
+        return crop, [w for ws in rapid_lines(img, gbox, "ch", CROPS / "rapid" / f"{key}.{reader_key('ch')}.json", None,
+                                              paper.margin, None, crop, None, None, None) for w in ws]
+
+    _, words = read(max(0, int(gx0 - LEFT_OVER_REACH * gw)), reach, max(0, int(title[1]) - 10))
+    heads = [w for w in words if (ring_heading(w[4]) or across_one_off(w[4])) and w[1] < gy0 - 5 and w[2] <= gx0]
+    if not heads:
+        return None
+    head = min(heads, key=lambda w: (w[0], w[1]))
+    middle, line = (head[0] + head[2]) / 2, ring_line_height(words)
+    starts = [w[0] for w in words if head[3] - 5 <= w[1] <= gy1 and w[0] <= middle <= w[2] and _RING_LEAD.match(w[4])]
+    if not starts:
+        return None
+    x0, top = max(0, int(min(starts) - 2 * RING_FOOT)), max(0, int(head[1] - line))
+    block = [w for w in words if w[0] >= x0 and w[1] >= top]
+    if not any(re.match(r"\W*D[O0]WN\W*$", w[4], re.I) and w[0] < gx1 for w in block):
+        return None
+    # The columns are measured over the grid's top, where every one of them stands; beside it they narrow round the solution.
+    over = [w for w in block if w[3] <= gy0]
+    spans, clustered = word_spans(over, x0, reach), ring_start_columns(over, x0, reach)
+    if len(clustered) > len(spans):
+        spans = clustered
+    spans = split_spans(spans, [a for a, _ in clustered], RING_BESIDE * gw)
+    if len(spans) < RING_MIN_COLUMNS or spans[0][1] > gx0 + paper.margin or spans[-1][0] < gx0 + RING_BESIDE * gw:
+        return None
+    last = min(img.width, max(spans[-1][1], gx1) + RING_FOOT)
+    edges = [x0, *[ring_gutter(img, a[0], b[0], top, gy0, (a[1] + b[0]) // 2) for a, b in zip(spans, spans[1:])], last]
+    crop, _ = read(x0, last, top)
+    out = BandLeft((x0, None, crop[1]))
+    out.edges, out.top, out.crop = tuple(edges), top, crop
+    out.ink_edges = out.one_column = True
+    return gbox, out
+
+
 def ringed_columns(img, gbox, title, key, paper, rise=False):
     """The BandLeft of a clues-above page whose clue columns stand over the grid and run on right of it (RINGED_COLUMNS), or
     None: its edges are the columns' gutters (else the clusters of their left edges), its crop the block from the title down to
@@ -28357,39 +28490,11 @@ def ringed_columns(img, gbox, title, key, paper, rise=False):
     anydown = [w for w in words if top <= w[1] <= gy1 and re.match(r"\W*D[O0]WN\W*$", w[4], re.I)]
     if not across and not anydown:
         return None
-    cover = [0] * (reach - x0)
-    for w in words:
-        if top <= w[1] < gy1:
-            for x in range(max(x0, int(w[0])), min(reach, int(w[2]))):
-                cover[x - x0] += 1
-    runs, start = [], None
-    for k, c in enumerate(cover + [2]):
-        if c <= 1 and start is None:
-            start = k
-        elif c > 1 and start is not None:
-            runs.append((x0 + start, x0 + k))
-            start = None
-    inked = [(a, b) for a, b in zip([x0] + [r[1] for r in runs], [r[0] for r in runs] + [reach]) if b > a]
-
-    def column_spans(inked):
-        if not inked:
-            return []
-        widths = sorted(b - a for a, b in inked)
-        median = widths[len(widths) // 2]
-        spans, last = [], None
-        for a, b in inked:
-            if b - a < median / 2:
-                continue
-            if last is not None and a - last > median / 2:
-                break
-            spans.append((a, b))
-            last = b
-        return spans
+    spans = word_spans([w for w in words if top <= w[1] < gy1], x0, reach)
 
     def beside(spans, loose=False):
         return len(spans) >= RING_MIN_COLUMNS and spans[-1][0] >= gx1 - RING_BESIDE * gw \
             and (loose or (across and any(a - RING_FOOT <= w[0] < b + RING_FOOT for w in downs for a, b in spans[-1:])))
-    spans = column_spans(inked)
     # RING_STARTS_FIRST: a word box that spans a gutter ("1 With this support 13 Material", a line the reader joined across two
     # columns) hides it from the ink runs, so two columns read as one (Gale Telegraph 1941-03-11 and -14: four columns of numbered
     # lines gave three windows, the first holding two). The clusters of the lines' left edges show every gutter, so where they
@@ -29517,6 +29622,13 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
             if band_beside is not None:
                 side = "below"
                 verdict["gridBox"] = "title right of its grid, clues over it"
+    left_over = None
+    if kind == LEFT_OVER:
+        left_over = left_over_columns(img, gbox, hit["box"], f"{d.name}_{n}", paper)
+        if left_over is None:
+            return refuse(verdict, "no-reading-parses", "no clue columns over and left of the grid"), None
+        gbox, side = left_over[0], "below"
+        verdict["gridBox"] = "its clue columns over and left of it"
     if gbox is None:
         return refuse(verdict, "not-a-grid", "no ink under the title"), None
     gw, gh = gbox[2] - gbox[0], gbox[3] - gbox[1]
@@ -29704,6 +29816,8 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
             return refuse(verdict, "no-reading-parses", "no clue columns over and right of the grid"), None
         sides, headed = None, (gbox, ring)
         verdict["gridBox"] = "its clue columns over and right of it"
+    if left_over is not None:
+        sides, headed = None, left_over
     if headed is not None:
         gbox, headed = headed
         gw, gh = gbox[2] - gbox[0], gbox[3] - gbox[1]
