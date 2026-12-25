@@ -309,7 +309,7 @@ except SystemExit:
 # A printed word the run set aside as misread leaves the light blank, as the run left it (times-528, 12-25).
 held = {"entries": [{"number": 5, "direction": "down", "solution": "CONN"},
                     {"number": 6, "direction": "down", "solution": "ANISEED"}]}
-aside = {"entries": [{"number": 5, "direction": "down"}, {"number": 6, "direction": "down"}],
+aside = {"entries": [{"number": 5, "direction": "down"}, {"number": 6, "direction": "down", "solution": "ANISEED"}],
          "solutions": {"origin": "model", "model": "opus", "setAside": {"5-down": "CONN"}}}
 check("a word the run set aside does not come back, and no other answer goes",
       [e.get("solution") for e in R.with_runs_answers(held, aside)["entries"]] == [None, "ANISEED"])
