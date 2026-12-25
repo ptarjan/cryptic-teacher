@@ -320,6 +320,29 @@ def blog_served(filled, eid, fixed, sources=None):
     return got.pop() if len(got) == 1 else None
 
 
+def credit_typos(puzzle, kept, credit, typos, sources=None):
+    """(kept, credit, url) with the accepted `typos` filed under whoever printed the misprint. `kept` is what
+    the paper printed before this fill and `credit` what a write-up gave: a light of the paper's takes its
+    correction there. A light the paper printed nothing of (an unsolved grid) was misprinted by a cached
+    write-up, so it joins `credit` under that write-up, `url` being a post read (None when none was); it
+    is never listed as the paper's. With no write-up to name, the answer is the model's own."""
+    kept, credit, url = dict(kept), dict(credit), None
+    by_id = {entry_id(e): e for e in puzzle["entries"]}
+    for eid, (served, fixed, _) in typos.items():
+        if eid in kept:
+            kept[eid] = fixed
+            continue
+        if eid in credit:
+            continue
+        light = (by_id[eid]["number"], by_id[eid]["direction"])
+        said = [r for r in corroborate.records_for(puzzle, sources)
+                if r.origin in provenance.WRITEUP_KINDS and r.answers.get(light) == served]
+        if said:
+            credit[eid] = "+".join(sorted({r.origin for r in said}))
+            url = url or next((r.url for r in said if r.url), None)
+    return kept, credit, url
+
+
 def answer_typos(puzzle, raw, fill, sources=None, aside=None):
     """({entry id: (printed, corrected, evidence)}, problems) for the `answerTypo`
     fields of the fill `raw` (entry id -> {"answer", "definition", "answerTypo":
@@ -1432,7 +1455,7 @@ def main():
     for cid, item in groups.off_grid(puzzle):
         item["solution"] = as_held(puzzle, fill[cid])
     answer_rows = file_typos(puzzle, typos) if typos else None
-    kept.update({eid: fixed for eid, (_, fixed, _) in typos.items()})
+    kept, credit, typo_url = credit_typos(puzzle, kept, credit, typos)
     # A "See N" light whose answer joins its leader's into a phrase the corpus holds is linked to it
     # (tools/link_see_pointers.py): a filing that lost the link is mended as soon as the answers say so.
     import link_see_pointers
@@ -1449,8 +1472,11 @@ def main():
         "date": datetime.date.today().isoformat(),
         "check": f"{len(puzzle['entries'])} entries, {crossings} crossings, 0 conflicts"
                  + (f", agrees with the {len(kept)} answers the paper printed" if kept else "")
-                 + (f", agrees with the {len(credit)} answers of the {' and '.join(sorted(set(credit.values())))} "
-                    f"write-up{f' of {posted}' if posted else ''}" if credit else ""),
+                 + (f", agrees with the {len(credit.keys() - typos.keys())} answers of the "
+                    f"{' and '.join(sorted(set(credit.values())))} write-up{f' of {posted}' if posted else ''}"
+                    if credit.keys() - typos.keys() else "")
+                 + (f", corrects a write-up's misprint at {', '.join(sorted(credit.keys() & typos.keys()))}"
+                    if credit.keys() & typos.keys() else ""),
     }
     if kept:
         detail["printed"] = kept
@@ -1466,6 +1492,8 @@ def main():
     for key in ("url", "corrected", "reopened", "graded", "looked"):
         if key in provenance.solution_detail(puzzle):
             detail[key] = puzzle["solutions"][key]
+    if typo_url:
+        detail.setdefault("url", typo_url)
     if credit:
         detail["graded"] = {**detail.get("graded", {}), **credit}
     # Whether a key is ever coming is a fact about the series, not about this

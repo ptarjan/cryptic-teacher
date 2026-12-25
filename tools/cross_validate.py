@@ -1855,8 +1855,9 @@ def grade_model(ours, held_copies, found, verdicts):
     (ours_authority), so a copy's answer takes it over unless its crossings
     refute it (apply_majority), and a miss is a guess the copies replaced. A
     guess is graded once every copy answering it agrees with the grid as
-    written, or when the crossings refuted the copy; one the copies still
-    dispute (no majority, or two reads that differ) waits for another copy.
+    written; one the copies still dispute (no majority, two reads that
+    differ, or a copy its crossings refute) waits for another copy, so
+    solutions.graded never names a copy that says another word.
 
     Returns (puzzle with the fixes and solutions.graded written, misses,
     {entry id: our guess} for every light marked, the copies' origins)."""
@@ -1864,7 +1865,6 @@ def grade_model(ours, held_copies, found, verdicts):
     if not guesses:
         return None
     new = apply_majority(ours, verdicts)
-    refuted = {v["light"] for v in verdicts if v.get("why") == "crossings disagree with it"}
     grid = {where(e): groups.entry_id(e) for e in ours["entries"]}
     final = {groups.entry_id(e): e.get("solution") for e in new["entries"]}
     said = defaultdict(dict)
@@ -1877,7 +1877,7 @@ def grade_model(ours, held_copies, found, verdicts):
             if eid in guesses and ballot(e, "ANSWER") is not None:
                 said[eid][a.origin_of(ours)] = ballot(e, "ANSWER")
     marked = {eid: guesses[eid] for eid, by in said.items()
-              if eid in refuted or set(by.values()) == {final[eid]}}
+              if set(by.values()) == {final[eid]}}
     if not marked:
         return None
     import fetch_puzzle

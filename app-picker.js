@@ -102,16 +102,25 @@
       : "";
   }
   // The same, as a line under the puzzle's title, which a tap or a glance reads
-  // (a hover title is invisible on a phone). `printed` is how many answers the
-  // paper's (or blog's) own solution gives, from the shim's printedAnswers.
+  // (a hover title is invisible on a phone). The counts are the shim's
+  // (tools/provenance.py shim_facts): printedAnswers the paper's own,
+  // writeupAnswers and writeupFrom a write-up's, each counted apart.
   function unverifiedNote(meta, puzzle) {
     const kind = meta.solutionsUnofficial;
     if (!kind) return "";
     const total = (puzzle.entries || []).filter((e) => e.solution).length;
     const printed = puzzle.printedAnswers || 0;
-    const from = puzzle.printedFrom ? `${puzzle.printedFrom}'s write-up` : "the paper's own answers";
+    const writeup = puzzle.writeupAnswers || 0;
     if (kind === "prize") return unverifiedWords("prize") + " When its answers come out, this page switches to them.";
-    if (printed) return `${from[0].toUpperCase() + from.slice(1)} confirm${puzzle.printedFrom ? "s" : ""} ${printed} of ${total}; the other ${total - printed} ${total - printed === 1 ? "is" : "are"} our own solve. ${total - printed === 1 ? "It fits" : "They fit"} the crossings but ${total - printed === 1 ? "isn't" : "aren't"} confirmed.`;
+    if (printed || writeup) {
+      const blogs = puzzle.writeupFrom || [];
+      const gave = writeup && (blogs.length > 1 ? `the ${blogs.join(" and ")} write-ups give` : `${blogs[0]}'s write-up gives`);
+      const who = !writeup ? `The paper's own answers confirm ${printed} of ${total}`
+        : !printed ? `${gave[0].toUpperCase() + gave.slice(1)} ${writeup} of ${total}`
+        : `The paper's own answers confirm ${printed} of ${total} and ${gave} ${writeup} more`;
+      const ours = total - printed - writeup;
+      return `${who}; the other ${ours} ${ours === 1 ? "is" : "are"} our own solve. ${ours === 1 ? "It fits" : "They fit"} the crossings but ${ours === 1 ? "isn't" : "aren't"} confirmed.`;
+    }
     return unverifiedWords(true);
   }
 

@@ -48,7 +48,9 @@ annotator replaced because the clue gives another word is in `corrected`
 parse supported it is in `reopened` (entry id -> the answer that was there),
 once per entry. A model's answer marked against a write-up or another copy
 that arrived later is in `graded` (entry id -> the copy's origin), so each
-guess is marked once. The detail keys imply the origin
+guess is marked once. A light a write-up's own file gave, kept by a later solve,
+is listed there too. An origin in WRITEUP_KINDS is a write-up's word; any other
+is the paper's (answer_sources). The detail keys imply the origin
 (solution_origin_from_file) and check() holds `origin` to them. A Cyclops
 puzzle is the ordinary mixed case: grid and clues from Private Eye, answers
 from a fifteensquared write-up.
@@ -741,31 +743,44 @@ def model_answers(puzzle):
 FEW_UNVERIFIED = 2
 
 
+def answer_sources(puzzle):
+    """(paper, writeup): whose word each answered light has beside any solve of ours. `paper` is the set of entry
+    ids the paper's own answers settle: printed (printed_answers), or graded against any copy that is not a
+    write-up (the paper's page, its print, a reprint). `writeup` is entry id -> the write-up(s) that gave the
+    answer, for the lights only write-ups stand behind (writeup_answers, graded or printed by no other copy).
+    The two are disjoint; a light in neither is ours. Every wording that counts them reads this."""
+    graded = (puzzle.get("solutions") or {}).get("graded") or {}
+    answered = {entry_id(e) for e in puzzle.get("entries") or [] if (e.get("solution") or "").strip()}
+    writeup = {eid: blogs for eid, blogs in writeup_answers(puzzle).items()
+               if set(blogs.split("+")) <= set(WRITEUP_KINDS)}
+    paper = (answered & (set(printed_answers(puzzle)) | set(graded))) - set(writeup)
+    return paper, writeup
+
+
 def unverified(puzzle):
     """What a reader is told about the answers a model solved, or None when none
     of the answers on the grid is ours (no model solve, or every light it filled is
-    one the paper or a blog printed).
+    one the paper or a write-up stands behind).
 
-    {"kind", "printed", "ours"}: `printed` the answered lights a source printed
-    (printed_answers) or checked (solutions.graded: a blog or another print gave the
-    light's answer, cross_validate.grade_model), `ours` the other answered lights. `kind` is
+    {"kind", "paper", "writeup", "blogs", "ours"}: `paper` and `writeup` count the
+    answered lights of each (answer_sources), `blogs` names the write-ups counted,
+    `ours` counts the other answered lights. `kind` is
       "prize"  a recent puzzle of a paper that still prints its key later: the
                nightly refresh is still asking (fetch_puzzle.still_worth_refreshing);
       "never"  a series no key is ever printed for (series.official_key);
-      "few"    ours is one or two answers beside a printed rest;
+      "few"    ours is one or two answers beside a confirmed rest;
       "scan"   anything else: an older puzzle whose printed solution we have not found.
     The index's solutionsUnofficial is True, or "prize" / "few" for those two kinds
-    (index_kind), and the shim's printedAnswers / printedFrom carry the counts and
-    the blog to the puzzle page."""
+    (index_kind), and shim_facts carries the counts to the puzzle page."""
     detail = solution_detail(puzzle)
     if "model" not in detail:
         return None
-    printed = {k for k in printed_answers(puzzle) if k} | set(detail.get("graded") or ())
+    paper, writeup = answer_sources(puzzle)
     ours = [entry_id(e) for e in puzzle.get("entries") or []
-            if (e.get("solution") or "").strip() and entry_id(e) not in printed]
+            if (e.get("solution") or "").strip() and entry_id(e) not in paper and entry_id(e) not in writeup]
     if not ours:
         return None
-    n = len(printed & {entry_id(e) for e in puzzle.get("entries") or [] if (e.get("solution") or "").strip()})
+    n = len(paper) + len(writeup)
     if detail.get("officialKey") == "never":
         kind = "never"
     else:
@@ -776,7 +791,8 @@ def unverified(puzzle):
             kind = "few"
         else:
             kind = "scan"
-    return {"kind": kind, "printed": n, "ours": len(ours)}
+    return {"kind": kind, "paper": len(paper), "writeup": len(writeup),
+            "blogs": sorted({b for v in writeup.values() for b in v.split("+")}), "ours": len(ours)}
 
 
 def index_kind(puzzle):
@@ -787,14 +803,14 @@ def index_kind(puzzle):
 
 
 def shim_facts(puzzle):
-    """What the browser's copy of the puzzle holds of unverified(): printedAnswers (how many
-    answers a source printed) and printedFrom (the blog, when a write-up printed them), only
-    where some are printed and some are ours. {} otherwise."""
+    """What the browser's copy of the puzzle holds of unverified(): printedAnswers (how many answers the paper's
+    own settle), writeupAnswers and writeupFrom (how many a write-up gave, and which), each only where it counts
+    some and some answers are ours. {} otherwise."""
     u = unverified(puzzle)
-    if not (u and u["printed"]):
+    if not u:
         return {}
-    blog = (puzzle.get("solutions") or {}).get("blog")
-    return {"printedAnswers": u["printed"], **({"printedFrom": blog} if blog else {})}
+    return {**({"printedAnswers": u["paper"]} if u["paper"] else {}),
+            **({"writeupAnswers": u["writeup"], "writeupFrom": u["blogs"]} if u["writeup"] else {})}
 
 
 def key_corrected(pid, printed):

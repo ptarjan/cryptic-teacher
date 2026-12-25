@@ -728,7 +728,10 @@ Other fields:
   or, on a write-up's file, the lights read from that write-up where the file also holds others
   (`tools/hand_answers.py --blog-post`, `tools/apply_blog_answers.py`). A model's solve that finishes a
   write-up's partial key lists the write-up's answers here, keeps the post in `url`, and never lists them in
-  `printed`, which holds only what the paper's own solution gave (`provenance.writeup_answers`).
+  `printed`, which holds only what the paper's own solution gave (`provenance.writeup_answers`). A
+  write-up's misprint corrected by a solve is the write-up's too (`apply_solution.credit_typos`). What a
+  page says counts the two apart: an origin in `provenance.WRITEUP_KINDS` alone is a write-up's word, any
+  other origin the paper's (`provenance.answer_sources`).
 - `solutions.hand` ({entry id: ISO date}) marks lights a person read off the paper's printed solution
   grid (`tools/hand_answers.py`). No reread, repair or merge changes or drops them. It is no solution
   detail (not in `provenance.SOLUTION_DETAIL`), so any origin carries it, and `provenance.derive` keeps

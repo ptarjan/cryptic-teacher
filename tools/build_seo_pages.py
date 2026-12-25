@@ -717,20 +717,30 @@ def page_row(meta):
     return row
 
 
-def unverified_note(paper, ours, detail):
+def unverified_note(paper, ours):
     """The sentence under a page whose answers a model solved (provenance.unverified):
     the prize wording only for a recent puzzle awaiting the paper's key, else that we
-    have not found the printed solution, with how many of the answers a source confirms."""
-    n, k = ours["printed"], ours["ours"]
+    have not found the printed solution, with how many of the answers the paper's own
+    settle and how many a write-up gave, each counted apart."""
+    p, w, k = ours["paper"], ours["writeup"], ours["ours"]
+    n = p + w
     if ours["kind"] == "prize":
         return (f"This is a recent {esc(paper)} prize crossword: readers send in their solutions to win a prize, "
                 "so the paper publishes the answers about a week later. Until it does, these answers are our "
                 "own solve. Every one fits the letters it shares with the answers crossing it, but the paper "
                 "has not confirmed them. When the official answers come out, this page switches to them.")
     if n:
-        who = f"{esc(detail['blog'])}'s write-up gives" if detail.get("blog") else "The paper's own answers confirm"
-        who = who[0].upper() + who[1:]
-        return (f"{who} {n} of {n + k} answers. The other {'one is' if k == 1 else f'{k} are'} our own solve: "
+        many = len(ours["blogs"]) > 1
+        gave = f"{esc(' and '.join(ours['blogs']))}{' write-ups give' if many else chr(39) + 's write-up gives'}"
+        if many:
+            gave = f"the {gave}"
+        if not w:
+            who = f"The paper's own answers confirm {p} of {n + k} answers"
+        elif not p:
+            who = f"{gave[0].upper()}{gave[1:]} {w} of {n + k} answers"
+        else:
+            who = f"The paper's own answers confirm {p} of {n + k} answers and {gave} {w} more"
+        return (f"{who}. The other {'one is' if k == 1 else f'{k} are'} our own solve: "
                 f"{'it fits' if k == 1 else 'they fit'} the letters shared with the answers crossing "
                 f"{'it' if k == 1 else 'them'}, but nothing has confirmed {'it' if k == 1 else 'them'}.")
     return (f"We haven't found the printed solution for this {esc(paper)} crossword, so these answers are our own "
@@ -878,9 +888,8 @@ def puzzle_page(puz, meta, prev_p, next_p):
     # prize puzzle solved here before the paper published its key, the answers
     # below are a machine's — right or wrong, and searchable either way, so the
     # claim gets qualified in the page itself rather than only in the data.
-    detail = provenance.solution_detail(puz)
     ours = provenance.unverified(puz)
-    if ours and ours["kind"] == "never":
+    if ours and ours["kind"] == "never" and not ours["paper"] + ours["writeup"]:
         # A reprint no job can fetch a key for. Promising official answers "as
         # soon as those appear" would be a promise nothing keeps: the book prints
         # its solutions only as answer-grid images, and it names no puzzle
@@ -893,7 +902,7 @@ def puzzle_page(puz, meta, prev_p, next_p):
             "match them by. Treat these answers as very likely right, not certain.</p>")
     elif ours:
         # Worded as the app's unverifiedNote() is (app-picker.js).
-        body.append(f'<p class="unofficial-note">{unverified_note(paper, ours, detail)}</p>')
+        body.append(f'<p class="unofficial-note">{unverified_note(paper, ours)}</p>')
     if annotated:
         body.append(
             "<p>Every clue is below with its answer and how it works, each behind a <em>Reveal answer</em> tap. A cryptic clue has two "

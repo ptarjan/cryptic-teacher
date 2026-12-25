@@ -153,8 +153,9 @@ solved that the run will not annotate.
   recent puzzle awaiting its key, `"few"` for one or two answers ours;
   `provenance.unverified`). The site says so wherever it shows them: the prize
   wording only for `"prize"`, otherwise that we have not found the paper's
-  printed solution, with "N of M" from the shim's `printedAnswers` where some
-  are printed.
+  printed solution, with "N of M" where the paper's own answers or a write-up
+  stand behind some, each counted apart (the shim's `printedAnswers` and
+  `writeupAnswers`; `provenance.answer_sources`).
 - The puzzle keeps being re-fetched. When the official key lands, it replaces
   the model's answers and prints a `BLIND SOLVE GRADED` line with the score. The
   annotation of any clue the model got wrong is thrown away, so the queue

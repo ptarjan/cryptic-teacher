@@ -42,24 +42,35 @@ function open(kind) {
     "a puzzle with one or two answers ours is badged 'a few unverified answers'");
 }
 {
-  // Where some answers are printed, the note counts them: the shim's printedAnswers.
+  // Where a source stands behind some answers, the note counts each apart: the shim's
+  // printedAnswers (the paper's) and writeupAnswers / writeupFrom (a write-up's).
   const fs = require("fs");
   const path = require("path");
   const dir = path.join(__dirname, "..", "puzzles", "cryptic");
   const file = fs.readdirSync(dir).map((y) => path.join(dir, y, ID + ".json")).find(fs.existsSync);
-  const puz = JSON.parse(fs.readFileSync(file, "utf8"));
-  const total = puz.entries.filter((e) => e.solution).length;
-  puz.printedAnswers = total - 4;
-  const d = boot({
-    query: "?p=" + ID,
-    index: (idx) => {
-      for (const r of idx.puzzles) if (r.id === ID) r.solutionsUnofficial = true;
-      global.window.CRYPTIC_PUZZLES = { [ID]: puz };
-    },
-  });
-  const text = d.registry["puzzle-unverified"].textContent;
-  check(text.startsWith(`The paper's own answers confirm ${total - 4} of ${total}; the other 4 are our own solve.`),
-    "where answers are printed the note counts them: " + text);
+  const noteWith = (facts) => {
+    const puz = JSON.parse(fs.readFileSync(file, "utf8"));
+    Object.assign(puz, facts(puz.entries.filter((e) => e.solution).length));
+    const d = boot({
+      query: "?p=" + ID,
+      index: (idx) => {
+        for (const r of idx.puzzles) if (r.id === ID) r.solutionsUnofficial = true;
+        global.window.CRYPTIC_PUZZLES = { [ID]: puz };
+      },
+    });
+    const total = puz.entries.filter((e) => e.solution).length;
+    return { total, text: d.registry["puzzle-unverified"].textContent };
+  };
+  const rest = "; the other 4 are our own solve.";
+  let r = noteWith((n) => ({ printedAnswers: n - 4 }));
+  check(r.text.startsWith(`The paper's own answers confirm ${r.total - 4} of ${r.total}${rest}`),
+    "the paper's answers are counted: " + r.text);
+  r = noteWith((n) => ({ writeupAnswers: n - 4, writeupFrom: ["fifteensquared"] }));
+  check(r.text.startsWith(`Fifteensquared's write-up gives ${r.total - 4} of ${r.total}${rest}`) && !/paper's own/.test(r.text),
+    "a write-up's answers are never called the paper's: " + r.text);
+  r = noteWith((n) => ({ printedAnswers: n - 7, writeupAnswers: 3, writeupFrom: ["fifteensquared"] }));
+  check(r.text.startsWith(`The paper's own answers confirm ${r.total - 7} of ${r.total} and fifteensquared's write-up gives 3 more${rest}`),
+    "a mixed puzzle counts each source apart: " + r.text);
 }
 {
   const r = open(false);

@@ -167,6 +167,21 @@ check("a blog's typo on an unsolved grid is accepted as [blog's, corrected, evid
 check("the fill's answer then passes the blog check", S.check_sources(p, answers, blog(), typos) == [])
 check("and without the accepted typo the blog still refuses it", S.check_sources(p, answers, blog()) != [])
 
+# The misprint is the write-up's: its correction is credited to the write-up, never listed as the paper's.
+def post(origin):
+    rec = C.Record("fifteensquared", origin, "https://example.org/post", answers={(1, "across"): "COPE"})
+    return [lambda puzzle: [rec]]
+
+
+filed = {"1-across": ("COPE", "DOPE", WHY)}
+check("a write-up's misprint corrected on an unsolved grid is the write-up's, not printed",
+      S.credit_typos(unsolved(), {}, {}, filed, post("fifteensquared"))
+      == ({}, {"1-across": "fifteensquared"}, "https://example.org/post"))
+check("a misprint of the paper's takes its correction among the printed",
+      S.credit_typos(unsolved(), {"1-across": "COPE"}, {}, filed, post("fifteensquared"))
+      == ({"1-across": "DOPE"}, {}, None))
+check("with no write-up to name it is not listed as printed", S.credit_typos(unsolved(), {}, {}, filed, []) == ({}, {}, None))
+
 p = {**unsolved(), "solutions": {"model": "test", "printed": {"1-across": "DOPE"}}}
 p["entries"][0]["solution"] = "DOPE"
 typos, problems = S.answer_typos(p, raw, answers, blog())
