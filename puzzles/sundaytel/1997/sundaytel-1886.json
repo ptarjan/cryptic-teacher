@@ -15,8 +15,56 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-25",
+  "check": "28 entries, 44 crossings, 0 conflicts",
+  "looked": {
+   "2-down": {
+    "answer": "KEEPER",
+    "sure": 95,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "OUTSIDER",
+    "sure": 98,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "BIGCHEESE",
+    "sure": 98,
+    "flag": false
+   },
+   "7-across": {
+    "answer": "NEVERAONE",
+    "sure": 90,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "COMPLETE",
+    "sure": 96,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "ACTRESS",
+    "sure": 97,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "CRACKERS",
+    "sure": 99,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "TAKEBACK",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +77,58 @@
    "clue": {
     "text": "The doctor in the end cast out the devil",
     "enumeration": "5"
+   },
+   "solution": "DEMON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the devil",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "in says that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "cast out",
+         "at": 22,
+         "note": "cast out suggests letters thrown about, so they land in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "end",
+         "at": 18
+        }
+       ]
+      },
+      {
+       "words": "doctor",
+       "at": 4,
+       "gives": "MO",
+       "note": "MO is the abbreviation for medical officer, an army doctor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A physician finally performs a successful exorcism.",
+     "walkthrough": "'In the end' reads as 'finally', and 'cast out' as exorcism; the phrase has to be broken, because 'end' supplies letters.",
+     "definitionFit": "The devil is an evil spirit, or fiend."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "end"
+    }
    }
   },
   {
@@ -42,6 +142,31 @@
    "clue": {
     "text": "He has a job as attendant he won't lose",
     "enumeration": "6"
+   },
+   "solution": "KEEPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He has a job as attendant",
+      "at": 0,
+      "meaning": "someone employed to look after a zoo, park or museum"
+     },
+     {
+      "text": "he won't lose",
+      "at": 26,
+      "meaning": "in the children's saying 'finders ..., losers weepers', a person who hangs on to what is found"
+     }
+    ],
+    "explanation": {
+     "surface": "An attendant is in no danger of being made redundant.",
+     "walkthrough": "'Lose' seems to be about losing the job; read on its own, 'he won't lose' describes a person who holds on to things.",
+     "definitionFit": "A zoo or park employs one to look after it, and a person who retains things does not lose them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "lose"
+    }
    }
   },
   {
@@ -55,6 +180,58 @@
    "clue": {
     "text": "In real trouble, sell the plant",
     "enumeration": "8"
+   },
+   "solution": "LAVENDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the plant",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in says that one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "trouble",
+         "at": 8,
+         "note": "trouble suggests disturbance, so the letters are upset into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "real",
+         "at": 3
+        }
+       ]
+      },
+      {
+       "words": "sell",
+       "at": 17,
+       "gives": "VEND",
+       "note": "to vend is to sell"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A business in serious difficulties is advised to dispose of its factory.",
+     "walkthrough": "'Plant' looks like a factory being sold off to raise cash, but it is the kind that grows in a garden.",
+     "definitionFit": "This is a fragrant shrub with purple flowers, used in perfume."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "plant"
+    }
    }
   },
   {
@@ -68,6 +245,55 @@
    "clue": {
     "text": "The sentinel hasn't finished patrolling? That's great",
     "enumeration": "7"
+   },
+   "solution": "INTENSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "great",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "patrolling",
+       "at": 29,
+       "note": "patrolling means moving around an area, so the letters move around too"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "hasn't finished",
+         "at": 13,
+         "note": "a word that hasn't finished stops short, so its last letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sentinel",
+         "at": 4
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is delighted that the guard is still doing the rounds.",
+     "walkthrough": "'That's great' sounds like a cheer, but 'great' here describes degree, as in great heat or great pain.",
+     "definitionFit": "Both can mean extreme in degree: great pain is very strong pain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "great"
+    }
    }
   },
   {
@@ -81,6 +307,31 @@
    "clue": {
     "text": "Not having entered, he's unlikely to win the race",
     "enumeration": "8"
+   },
+   "solution": "OUTSIDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not having entered",
+      "at": 0,
+      "meaning": "describes a person who has not come in and is still beyond the door"
+     },
+     {
+      "text": "he's unlikely to win the race",
+      "at": 20,
+      "meaning": "in betting, a runner at long odds that few people expect to come first"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody who never signed up for a race has little chance of winning it.",
+     "walkthrough": "'Entered' suggests putting your name down for the race; taken alone, it is about going indoors.",
+     "definitionFit": "A person who has not come in is still out of doors, and a long shot in the betting is unlikely to win."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "entered"
+    }
    }
   },
   {
@@ -100,6 +351,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BIGCHEESE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "VIP",
+      "at": 0,
+      "meaning": "a very important person, the boss or most influential figure"
+     },
+     {
+      "text": "giving one a broad grin",
+      "at": 4,
+      "meaning": "photographers ask people to say a certain dairy word because it stretches the mouth into a smile, and a large helping of it would make the smile wide"
+     }
+    ],
+    "explanation": {
+     "surface": "A celebrity beams at somebody.",
+     "walkthrough": "The second half turns on the word people say when a photographer wants them to smile.",
+     "definitionFit": "It is slang for an important person, and an outsize version of the photographer's word would produce a wide smile."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "giving"
+    }
    }
   },
   {
@@ -123,6 +399,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "NEVERAONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Either none or at least two",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Either none or at least two",
+       "at": 0,
+       "note": "the only number ruled out is a single item, and the usual phrase for that is an old-fashioned way of saying there were none whatever"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A quantity is allowed to be zero or several, but nothing between.",
+     "walkthrough": "The phrase normally just means 'none at all'; the clue takes it literally, so that any number is possible except one.",
+     "definitionFit": "The idiom means not a single one; read literally, it excludes only the number one, leaving zero or several."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -136,6 +440,48 @@
    "clue": {
     "text": "Act One is set in an Italian city",
     "enumeration": "5"
+   },
+   "solution": "TURIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an Italian city",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is set in",
+       "at": 8,
+       "note": "to be set in something is to be placed within it, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Act",
+       "at": 0,
+       "gives": "TURN",
+       "note": "a turn is an act in a variety show"
+      },
+      {
+       "words": "One",
+       "at": 4,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The opening part of a play takes place somewhere in Italy.",
+     "walkthrough": "'Act One' looks like the first section of a play, but the two words do separate jobs.",
+     "definitionFit": "It is the capital of Piedmont in northern Italy, home of Fiat and Juventus."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Act"
+    }
    }
   },
   {
@@ -149,6 +495,44 @@
    "clue": {
     "text": "Be holding it and get a nip from",
     "enumeration": "4"
+   },
+   "solution": "BITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "nip",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holding",
+       "at": 3,
+       "note": "holding means having something in one's grasp, so one piece has another within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Be",
+       "at": 0
+      },
+      {
+       "words": "it",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pick up some creature and it will sink its teeth into you.",
+     "walkthrough": "The surface needs 'it' to be an animal, but 'be' and 'it' are both simply letters to use.",
+     "definitionFit": "A nip is a small sharp snap with the teeth, such as a puppy might give."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Be"
+    }
    }
   },
   {
@@ -162,6 +546,30 @@
    "clue": {
     "text": "All there, you conclude",
     "enumeration": "8"
+   },
+   "solution": "COMPLETE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "All there",
+      "at": 0,
+      "meaning": "with every part present and nothing missing"
+     },
+     {
+      "text": "you conclude",
+      "at": 11,
+      "meaning": "what you do when you bring something to its end"
+     }
+    ],
+    "explanation": {
+     "surface": "You decide that somebody is perfectly sane.",
+     "walkthrough": "'All there' suggests being of sound mind, and 'conclude' suggests forming an opinion; here they mean 'entire' and 'finish'.",
+     "definitionFit": "Something with all its parts there is entire, and to conclude a task is to finish it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "conclude"
+    }
    }
   },
   {
@@ -175,6 +583,35 @@
    "clue": {
     "text": "Member of a group the entomologist will be familiar with",
     "enumeration": "6"
+   },
+   "solution": "INSECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the entomologist will be familiar with",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IN SECT",
+     "parts": [
+      {
+       "words": "Member of a group",
+       "at": 0,
+       "note": "someone who belongs to a religious faction can be described this way, in two short words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scientist who studies bugs will know somebody in a club.",
+     "walkthrough": "The 'group' is a religious one, and the definition relies on knowing what an entomologist studies.",
+     "definitionFit": "Entomology is the study of creatures such as beetles, ants and flies, so its expert knows them well."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "group"
+    }
    }
   },
   {
@@ -188,6 +625,46 @@
    "clue": {
     "text": "Dry and clear, for a start",
     "enumeration": "4"
+   },
+   "solution": "ARID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "start",
+       "at": 21,
+       "note": "start tells you which piece comes at the beginning"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 19
+      },
+      {
+       "words": "clear",
+       "at": 8,
+       "gives": "RID",
+       "note": "to rid a place of something is to clear it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The weather forecast opens with a fine, cloudless spell.",
+     "walkthrough": "'Dry and clear' looks like a weather report, but 'clear' is a verb here, and 'for a start' is an instruction about the letter A.",
+     "definitionFit": "Desert land that has very little rain is described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "clear"
+    }
    }
   },
   {
@@ -201,6 +678,58 @@
    "clue": {
     "text": "I'd a rocking horse sent round that had stopped rocking",
     "enumeration": "8"
+   },
+   "solution": "STEADIED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "had stopped rocking",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "sent round",
+       "at": 20,
+       "note": "sent round means made to go about something, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "horse",
+       "at": 14,
+       "gives": "STEED",
+       "note": "a steed is a horse for riding"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "rocking",
+         "at": 6,
+         "note": "rocking means swaying to and fro, so the letters are shaken into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I'd a",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody had an old nursery toy delivered that no longer moved.",
+     "walkthrough": "'Rocking horse' looks like the nursery toy, but the two words belong to different steps. The second 'rocking' is in the definition.",
+     "definitionFit": "A boat that has stopped rocking has become stable again."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rocking"
+    }
    }
   },
   {
@@ -220,6 +749,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SIGHTLAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "See a shoreline",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "twinkle",
+       "at": 27,
+       "note": "twinkle means flicker and dance about, so the letters shift around"
+      }
+     ],
+     "parts": [
+      {
+       "words": "and lights",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "From the ship, a coast appears with its lamps glittering.",
+     "walkthrough": "'And' looks like a plain joining word, but its letters are needed too.",
+     "definitionFit": "Sailors do this when they first spot the coast from the sea."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "twinkle"
+    }
    }
   },
   {
@@ -233,6 +796,48 @@
    "clue": {
     "text": "Served to conceal the blemish, or get rid of it",
     "enumeration": "7"
+   },
+   "solution": "DISCARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "get rid of it",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to conceal",
+       "at": 7,
+       "note": "to conceal something is to cover it on both sides, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Served",
+       "at": 0,
+       "gives": "DID",
+       "note": "someone who served time in prison did time"
+      },
+      {
+       "words": "blemish",
+       "at": 22,
+       "gives": "SCAR",
+       "note": "a scar is a mark left on the skin"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something either covered up a skin flaw or removed it altogether.",
+     "walkthrough": "'It' seems to be the blemish, but the definition stands alone as an instruction to throw something away.",
+     "definitionFit": "To get rid of something is to throw it away, as with an unwanted playing card."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Served"
+    }
    }
   },
   {
@@ -246,6 +851,60 @@
    "clue": {
     "text": "Resume, when one is back in shape",
     "enumeration": "8"
+   },
+   "solution": "CONTINUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Resume",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 25,
+       "note": "in says that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "shape",
+       "at": 28,
+       "gives": "CONE",
+       "note": "a cone is a solid shape with a circular base and a point"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 20,
+         "note": "back says that a piece is read from its end to its beginning"
+        }
+       ],
+       "parts": [
+        {
+         "words": "one",
+         "at": 13,
+         "gives": "UNIT",
+         "note": "a unit is a single thing, or the number one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Start training again once you have regained your fitness.",
+     "walkthrough": "'Back in shape' sounds like being fit again, but 'back' and 'in' are separate instructions, and the 'shape' is a geometrical one.",
+     "definitionFit": "Both mean to carry on again after a pause."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shape"
+    }
    }
   },
   {
@@ -259,6 +918,35 @@
    "clue": {
     "text": "She has to pretend to work, for show",
     "enumeration": "7"
+   },
+   "solution": "ACTRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She has to pretend to work, for show",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "She has to pretend to work, for show",
+       "at": 0,
+       "note": "pretending is the work itself, and the show is one put on in a theatre"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lazy employee keeps up the appearance of being busy.",
+     "walkthrough": "'Pretend to work' suggests a shirker; read it instead as 'pretend in order to work', and 'show' as a stage production.",
+     "definitionFit": "Her job on stage is make-believe, playing a part in a show."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "show"
+    }
    }
   },
   {
@@ -272,6 +960,31 @@
    "clue": {
     "text": "Mad, they're solving the code",
     "enumeration": "8"
+   },
+   "solution": "CRACKERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mad",
+      "at": 0,
+      "meaning": "an informal British word for insane"
+     },
+     {
+      "text": "they're solving the code",
+      "at": 5,
+      "meaning": "people who break ciphers, as at Bletchley Park in the Second World War"
+     }
+    ],
+    "explanation": {
+     "surface": "The people working on the cipher are insane.",
+     "walkthrough": "The surface runs the two halves together as one remark about the codebreakers.",
+     "definitionFit": "It is British slang for insane, and people who solve a code are said to break it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Mad"
+    }
    }
   },
   {
@@ -285,6 +998,46 @@
    "clue": {
     "text": "Is very angry about the notices",
     "enumeration": "7"
+   },
+   "solution": "SEETHES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is very angry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 14,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "notices",
+       "at": 24,
+       "gives": "SEES",
+       "note": "someone who notices a thing sees it"
+      },
+      {
+       "words": "the",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is furious at the signs that have been put up.",
+     "walkthrough": "'Notices' looks like a plural noun, signs on a wall, but it is a verb.",
+     "definitionFit": "Someone boiling with rage inside is very angry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "notices"
+    }
    }
   },
   {
@@ -304,6 +1057,46 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "THINTIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a bad spell",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "in says that one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a while",
+       "at": 8,
+       "gives": "TIME",
+       "note": "a while is a period of time"
+      },
+      {
+       "words": "Hint",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clue suggests that a period of misfortune is on its way.",
+     "walkthrough": "'Bad spell' may suggest wrong spelling, and so an anagram of 'hint', but nothing is shuffled: the spell is a period.",
+     "definitionFit": "A spell is a period, and a lean or difficult one is described this way, as in 'having a hard time of it'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spell"
+    }
    }
   },
   {
@@ -317,6 +1110,51 @@
    "clue": {
     "text": "The thing that got me rattled was something in the newspaper",
     "enumeration": "4"
+   },
+   "solution": "ITEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "something in the newspaper",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The thing",
+       "at": 0,
+       "gives": "IT",
+       "note": "it is the pronoun that stands for a thing"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "rattled",
+         "at": 22,
+         "note": "rattled means shaken about, so the letters change places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "me",
+         "at": 19
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reader was upset by a story in the press.",
+     "walkthrough": "'Got me rattled' reads as 'upset me', but 'me' is there for its letters.",
+     "definitionFit": "A single piece of news in a paper is called this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rattled"
+    }
    }
   },
   {
@@ -330,6 +1168,47 @@
    "clue": {
     "text": "It's a measure? Right in one!",
     "enumeration": "4"
+   },
+   "solution": "ACRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's a measure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "in says that one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one",
+       "at": 25,
+       "gives": "ACE",
+       "note": "the ace is the one in a pack of cards"
+      },
+      {
+       "words": "Right",
+       "at": 16,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody guesses what the object is at the first attempt.",
+     "walkthrough": "'Right in one' is what you say to a person who guesses correctly first time; here each of its three words is a separate step.",
+     "definitionFit": "It is a unit for measuring land, equal to 4,840 square yards."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Right"
+    }
    }
   },
   {
@@ -343,6 +1222,53 @@
    "clue": {
     "text": "A vigorous \"Nonsense! Take public transport in!\"",
     "enumeration": "6"
+   },
+   "solution": "ROBUST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "vigorous",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Take",
+       "at": 22,
+       "note": "with the clue's last word, this makes 'take in', to absorb, so one piece swallows another"
+      },
+      {
+       "text": "in",
+       "at": 44,
+       "note": "this completes 'take in', to absorb, so one piece ends up within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Nonsense",
+       "at": 12,
+       "gives": "ROT",
+       "note": "rot is an informal word for nonsense"
+      },
+      {
+       "words": "public transport",
+       "at": 27,
+       "gives": "BUS",
+       "note": "a bus is a form of public transport"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone dismisses an excuse forcefully and recommends going by bus or train.",
+     "walkthrough": "'Take' and 'in' work as a pair although the clue separates them, and the shouted 'Nonsense!' is just a word to replace.",
+     "definitionFit": "Both describe someone strong and full of health."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Take"
+    }
    }
   },
   {
@@ -356,6 +1282,40 @@
    "clue": {
     "text": "Very little study time",
     "enumeration": "5"
+   },
+   "solution": "SCANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Very little",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "study",
+       "at": 12,
+       "gives": "SCAN",
+       "note": "to scan something is to study it closely"
+      },
+      {
+       "words": "time",
+       "at": 18,
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student has hardly any hours left for revision.",
+     "walkthrough": "'Study time' looks like one phrase, hours set aside for revision, but the words give separate pieces.",
+     "definitionFit": "Both mean barely enough, as in paying very little attention to something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "study"
+    }
    }
   },
   {
@@ -369,6 +1329,46 @@
    "clue": {
     "text": "In lieu of, I have fish",
     "enumeration": "6"
+   },
+   "solution": "PLAICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fish",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in says that one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lieu of",
+       "at": 3,
+       "gives": "PLACE",
+       "note": "'in lieu of' means 'in place of', so without its first word it gives the noun"
+      },
+      {
+       "words": "I",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diner has chosen seafood as a substitute for something else.",
+     "walkthrough": "'In lieu of' looks like a single phrase, but 'In' has to be detached from it as an instruction.",
+     "definitionFit": "It is a flatfish with orange spots, often served with chips in Britain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "In"
+    }
    }
   },
   {
@@ -388,6 +1388,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TAKEBACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Remind of the past",
+      "at": 0,
+      "meaning": "to make someone recall earlier days, as an old song can"
+     },
+     {
+      "text": "give a lift home to",
+      "at": 29,
+      "meaning": "to drive someone to where they live; a lift is British for a ride in a car"
+     }
+    ],
+    "explanation": {
+     "surface": "Driving somebody home stirs up old memories.",
+     "walkthrough": "The surface makes one event of it; each half is a separate meaning of the same phrase.",
+     "definitionFit": "An old song can make you relive earlier days, and a driver can return a passenger to the house."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lift"
+    }
    }
   },
   {
@@ -401,6 +1425,48 @@
    "clue": {
     "text": "Wrong on two points: it's part of a head and it's not human",
     "enumeration": "5"
+   },
+   "solution": "SNOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it's part of a head and it's not human",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 6,
+       "note": "in an across clue, a piece that is on another is written after it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "two points",
+       "at": 9,
+       "gives": "SN",
+       "note": "S and N are the compass points south and north"
+      },
+      {
+       "words": "Wrong",
+       "at": 0,
+       "gives": "OUT",
+       "note": "an answer or sum that is out is wrong"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has made two mistakes about a strange, inhuman piece of a head.",
+     "walkthrough": "The points are those of a compass, not items in an argument.",
+     "definitionFit": "It is the projecting nose of an animal such as a pig."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "points"
+    }
    }
   },
   {
@@ -414,6 +1480,51 @@
    "clue": {
     "text": "Show how the salesman enters in a new order",
     "enumeration": "9"
+   },
+   "solution": "REPRESENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Show",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "salesman",
+       "at": 13,
+       "gives": "REP",
+       "note": "rep is short for representative, a travelling salesman"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "in a new order",
+         "at": 29,
+         "note": "in a new order says that the letters are to be rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "enters",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Demonstrate the way a sales agent records a fresh purchase.",
+     "walkthrough": "'Enters in a new order' sounds like writing up a sale, but the 'order' is that of the letters.",
+     "definitionFit": "To show something in a picture or diagram is to depict it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
    }
   }
  ]
