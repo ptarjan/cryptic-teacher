@@ -742,8 +742,8 @@
    },
    "solution": "COMPLIMENT",
    "annotationWithheld": {
-    "why": "Scan reads 'Quite a nice remark about a split lip': the wordplay is COMMENT (remark) about an anagram (split) of LIP, but the definition 'Quite a nice remark' needs 'remark' too, so that word does two jobs and the whole clue is not an &lit.",
-    "clue": "Quite a nice remark ab lip",
+    "why": "Quite a nice remark about a split lip (10): the parse is COMMENT (remark) round an anagram (split) of LIP, but 'remark' is then also the noun of the only definition, 'Quite a nice remark'. The word does two jobs, and the whole clue is no &lit, since the answer is not a remark about a split lip.",
+    "clue": "Quite a nice remark about a split lip",
     "answer": "COMPLIMENT"
    }
   },
@@ -1299,7 +1299,49 @@
     "text": "The wine for the occasion when I dine with my physician?",
     "enumeration": "5"
    },
-   "solution": "MEDOC"
+   "solution": "MEDOC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The wine for the occasion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "dine with",
+       "at": 33,
+       "note": "people who dine with each other sit side by side, so one piece sits next to the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I",
+       "at": 31,
+       "gives": "ME",
+       "note": "the speaker, put in the objective form, as in 'it's only me'"
+      },
+      {
+       "words": "my physician",
+       "at": 43,
+       "gives": "DOC",
+       "note": "doc is the informal word a patient uses for a doctor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders which bottle to open when their doctor comes to dinner.",
+     "walkthrough": "The question mark owns up to the pun: the bottle suits the dinner because its name lists the two diners.",
+     "definitionFit": "It is a red from the Bordeaux region of France, and the name suits this particular dinner party."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "occasion"
+    }
+   }
   },
   {
    "number": 28,
