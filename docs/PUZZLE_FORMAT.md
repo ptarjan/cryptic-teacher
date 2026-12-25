@@ -511,6 +511,8 @@ tree.
   Financial Times puzzle filed from its fifteensquared write-up has none until
   the FT's own PDF is read (`ft_pdf_puzzles.py preambles`: the PDF's JOTTER PAD
   note, verbatim, its URL appended to `solutions.check`); the PDFs exist to 2018.
+  What the blogs quote of a missing one is listed by `tools/find_preambles.py`; one read by hand is a row of
+  `tools/data/preambles.json` (`tools/file_preambles.py`).
 - `preambleGrants` (puzzle level) is what the preamble lets clues leave out, one item per statement:
   `grants` (`noDefinition`, `letterStep`, `buildsEntry`, `partnerClue` (the clue's text also holds the clue run
   together with it, filed by the entry whose `wordplaySource` is this one: those words, and the stretch between them and

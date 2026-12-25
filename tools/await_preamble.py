@@ -4,6 +4,7 @@
     python3 tools/await_preamble.py <ID> --which   # the entries a run left to the preamble, one line
     python3 tools/await_preamble.py <ID>           # mark the puzzle awaitsPreamble
     python3 tools/await_preamble.py <ID> --release # drop the mark where the paper printed undefined clues
+    python3 tools/await_preamble.py <ID> --withhold 4-down "why"  # hint all but this clue instead
 
 A themed puzzle filed from a blog post often lacks the preamble the paper
 printed ("five detectives and their creators are undefined"): the post
@@ -26,6 +27,12 @@ holding it loses nothing. Gozo's 13 undefined instruments plus one blank 29A
 were parked with an alert this way. At least one entry must lean on the
 preamble, though; blanks alone are the worker's business.
 
+--withhold is a person's verdict on one puzzle, never a rule: the puzzle is ordinary but for the one clue the
+run could not define, so that clue is withheld (fetch_puzzle.WITHHELD) and the mark goes, and the others get
+their hints. A theme that leaves two clues undefined is a theme, and waits.
+
+Marking a puzzle also lists what the blogs quote of its instructions (tools/find_preambles.py), to file from.
+
 A paper and year whose style profile allows `wordplayOnly` printed clues with no
 definition (the Times to 1959: "Visit Cade (anag.)"), so there an undefined
 answer shows no missing preamble: --which lists nothing, no mark is made, and
@@ -42,7 +49,7 @@ import puzzle_schema
 import style_profile
 import validate_annotations
 import validate_committed
-from fetch_puzzle import read_puzzle_file, write_puzzle_file
+from fetch_puzzle import WITHHELD, entry_id, read_puzzle_file, withheld_note, write_puzzle_file
 
 # Grants what licenses leaving an answer to it (preamble_grants).
 STAND_IN = "The paper's preamble, which we do not hold: some clues lack a definition."
@@ -89,6 +96,26 @@ def which(path, puzzle):
     return [] if errors else tags
 
 
+def withhold(path, puzzle, clue_id, why):
+    """Withhold the one clue that kept `puzzle` waiting, and end the wait. What is wrong with the ask, or None."""
+    entry = next((e for e in puzzle["entries"] if entry_id(e) == clue_id), None)
+    if puzzle.get("awaitsPreamble") is not True or entry is None or entry.get("annotation") or not why.strip():
+        return f"{puzzle['id']} is not marked, or {clue_id} is no unhinted clue of it, or no reason is given"
+    entry[WITHHELD] = withheld_note(why, entry)
+    del puzzle["awaitsPreamble"]
+    write_puzzle_file(path, puzzle, awaits=False)
+    return None
+
+
+def list_quoted(pid):
+    """What the blogs quote of the instructions, on stderr. A site that is down costs the mark nothing."""
+    import find_preambles
+    try:
+        find_preambles.say(pid, find_preambles.look(pid), sys.stderr)
+    except (Exception, SystemExit) as error:  # the mark is made; the lookup can be run again by hand
+        print(f"await_preamble: blogs not read for {pid} ({error}); tools/find_preambles.py {pid}", file=sys.stderr)
+
+
 def main(argv):
     if not argv or argv[0] in ("-h", "--help"):
         print(__doc__.strip())
@@ -108,6 +135,14 @@ def main(argv):
         write_puzzle_file(path, puzzle)  # which drops the mark
         print(f"await_preamble: {argv[0]} awaits no preamble")
         return 0
+    if argv[1:2] == ["--withhold"] and len(argv) == 4:
+        wrong = withhold(path, puzzle, argv[2], argv[3])
+        print(f"await_preamble: {wrong or argv[0] + ' waits no more, ' + argv[2] + ' is withheld'}",
+              file=sys.stderr if wrong else sys.stdout)
+        return 1 if wrong else 0
+    if argv[1:]:
+        print(f"await_preamble: {' '.join(argv[1:])}: no such option", file=sys.stderr)
+        return 2
     if undefined_allowed(puzzle):
         print(f"await_preamble: {argv[0]}'s paper printed clues with no definition then (wordplayOnly)", file=sys.stderr)
         return 1
@@ -117,6 +152,7 @@ def main(argv):
     puzzle["awaitsPreamble"] = True
     write_puzzle_file(path, puzzle)
     print(f"await_preamble: {argv[0]} awaits its preamble")
+    list_quoted(argv[0])
     return 0
 
 

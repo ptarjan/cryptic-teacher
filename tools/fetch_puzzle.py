@@ -1116,8 +1116,11 @@ def recheck_for_preamble(old, puzzle):
             e[WITHHELD] = {**e[WITHHELD], RECHECK: RECHECK_PREAMBLE}
 
 
-def write_puzzle_file(path, puzzle, generator=None, dry_run=False):
+def write_puzzle_file(path, puzzle, generator=None, dry_run=False, awaits=True):
     """Write `puzzle` and its shim; return the path written.
+
+    awaits=False lets the write drop `awaitsPreamble` with no preamble filed
+    (tools/await_preamble.py --withhold); any other writer keeps the mark.
 
     dry_run runs every check and refusal exactly as a write would, then returns
     the path without writing a file, shim, index entry, ledger line or book
@@ -1191,7 +1194,7 @@ def write_puzzle_file(path, puzzle, generator=None, dry_run=False):
     # Nor does one of a paper and year that printed clues with no definition (wordplayOnly) await any.
     if puzzle.get("preamble") or puzzle.get("themeClue") or style_profile.of(puzzle).allows_flag("wordplayOnly"):
         puzzle.pop("awaitsPreamble", None)
-    elif old is not None and old.get("awaitsPreamble") is True:
+    elif awaits and old is not None and old.get("awaitsPreamble") is True:
         puzzle["awaitsPreamble"] = True
     if path.resolve().is_relative_to((ROOT / "puzzles").resolve()):
         if dry_run:
