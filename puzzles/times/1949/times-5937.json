@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -480,10 +481,60 @@
     "enumeration": "7"
    },
    "solution": "PROXIMO",
-   "annotationWithheld": {
-    "why": "'Mix up in a poor mix down' gives PROXIMO as an anagram of POOR MIX, or MIX reversed inside a scramble of POOR, but no word defines 'next month': 'down' only marks it a down clue",
-    "clue": "Mix up in a poor mix down",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in a",
+       "at": 7,
+       "note": "one piece is to be placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mix down",
+         "at": 17,
+         "note": "mixing stirs letters into a new order, and this is a down entry, so the result is read down the grid"
+        }
+       ],
+       "parts": [
+        {
+         "words": "poor",
+         "at": 12
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 4,
+         "note": "in a down entry, going up means the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Mix",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to stir a second-rate mixture together.",
+     "walkthrough": "No word here defines the answer, a formal term for 'next month' in old business letters. The two uses of 'mix' differ: one supplies letters, the other tells you to stir."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "down"
+    }
    }
   },
   {
@@ -502,35 +553,30 @@
    "annotation": {
     "definitions": [
      {
-      "text": "The problem is how to administer it",
-      "at": 0
+      "text": "The problem is how to administer it : spoon I use",
+      "at": 0,
+      "note": "the whole clue describes something a murderer would have to get into the victim"
      }
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "use",
-       "at": 46,
-       "note": "using the letters freely, so they are put to work in a fresh arrangement"
-      }
-     ],
      "parts": [
       {
        "words": "spoon I",
-       "at": 38
+       "at": 38,
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
+    "andLit": true,
     "explanation": {
-     "surface": "A medicine dilemma: how to give the dose, with a spoon I use.",
-     "walkthrough": "'use' signals the anagram of SPOON I; the definition is a poisoner's practical worry.",
-     "definitionFit": "A toxic substance whose would-be murderer must find a way to get it into the victim."
+     "surface": "Someone is puzzling over how to give a dose, and settles on a spoon.",
+     "walkthrough": "The whole clue is the definition: a murderer wonders how to give the dose, and decides on a spoon. Two of its own words also supply the letters.",
+     "definitionFit": "A toxic substance has to be got into the victim unnoticed, perhaps from a spoon."
     },
     "features": {
-     "aptDefinition": true,
-     "joke": "pun",
-     "misdirectedWord": "spoon"
+     "aptDefinition": false,
+     "misdirectedWord": "problem"
     }
    }
   },
@@ -852,9 +898,30 @@
     "enumeration": "7"
    },
    "solution": "NEBULAR",
-   "annotationWithheld": {
-    "why": "'Blue ran (anag.)' gives NEBULAR as an anagram of BLUE RAN, but the clue holds no definition of it",
-    "clue": "Blue ran (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 10,
+       "note": "the usual short form of 'anagram', telling the solver to rearrange letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Blue ran",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue gives no definition. The answer is an adjective for the clouds of gas and dust seen among the stars."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -911,9 +978,38 @@
     "enumeration": "6"
    },
    "solution": "STATEN",
-   "annotationWithheld": {
-    "why": "'Poles asunder thanks to Tate' gives S and N apart with TATE between, but no word defines STATEN, the New York island",
-    "clue": "Poles asunder thanks to Tate"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "asunder thanks to",
+       "at": 6,
+       "note": "asunder means apart, so something has come between two things and separated them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Poles",
+       "at": 0,
+       "gives": "SN",
+       "note": "South and North are the Earth's poles, S and N"
+      },
+      {
+       "words": "Tate",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People from Poland are divided over a gallery, or over its founder.",
+     "walkthrough": "No word defines the answer, the name of a New York island and borough. 'Poles' suggests people, but they are the ends of the Earth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Poles"
+    }
    }
   },
   {
