@@ -80,7 +80,8 @@ warm("ft", "E/1", KEY[0], at=wf.time.time() + 5)
 check("... a later warm result (after its start) brings it back", frozenset({("ft", "E/1")}), refresh())
 
 # The order: warmed fix rereads of other papers go to the place of the first other fix reread, in their order.
-R = eq.UNFILED_FIRST[-1]
+# R: the newest reason of the last tier; the list's newest may be a solution reread, which leads by its tier and is not moved.
+R = next(r for r in reversed(eq.UNFILED_FIRST) if eq.urgency_tier({"kind": "read", "paper": "ft", "rel": "f1", "reason": r}) == 4)
 
 
 def u(rel, paper="ft", reason=R, kind="read", rank=2):
