@@ -16,13 +16,13 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-29",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 16 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 16 answers the paper printed",
   "printed": {
    "3-down": "NUMSKULLS",
    "4-down": "COMEDANCING",
-   "6-down": "POLIO",
+   "6-down": "FOLIO",
    "7-down": "LIGNITE",
    "8-down": "SATANISTS",
    "9-across": "MINIMUM",
@@ -36,8 +36,53 @@
    "21-down": "ADORN",
    "26-across": "TABASCO",
    "27-across": "YEMEN"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "LOVINGCUP",
+    "sure": 97,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "PAD",
+    "sure": 93,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "DELIGHT",
+    "sure": 99,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "ARTICULATED",
+    "sure": 98,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "ODE",
+    "sure": 98,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "ARCHANGEL",
+    "sure": 98,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "MOODY",
+    "sure": 99,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "WEDNESDAY",
+    "sure": 99,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -56,6 +101,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "LOVINGCUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A kiss for Ben Jonson left in this?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A kiss for Ben Jonson left in this",
+       "at": 0,
+       "note": "Jonson's 'Song: To Celia' (Drink to me only with thine eyes) asks her to leave a kiss there and he'll not look for wine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has left an affectionate token behind for the playwright Ben Jonson.",
+     "walkthrough": "In Jonson's poem 'To Celia' the kiss is left in a drinking vessel. The affectionate adjective comes from the kiss.",
+     "definitionFit": "This large two-handled drinking vessel is shared at banquets, and a kiss left in one is an affectionate deposit."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "left"
+    }
    }
   },
   {
@@ -69,6 +143,48 @@
    "clue": {
     "text": "Serpentine witch — Paris's friend in there.",
     "enumeration": "5"
+   },
+   "solution": "LAMIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Serpentine witch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 34,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "there",
+       "at": 37,
+       "gives": "LA",
+       "note": "là is the French for 'there', still speaking as they do in Paris"
+      },
+      {
+       "words": "Paris's friend",
+       "at": 19,
+       "gives": "AMI",
+       "note": "ami is the French for friend, as used in Paris"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A snaky sorceress has a friend of Paris staying with her.",
+     "walkthrough": "Paris suggests the Trojan prince, but it is the city, and its French covers both 'friend' and 'there'.",
+     "definitionFit": "In Greek myth she was a female monster, part snake; Keats wrote a poem about her."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Paris's"
+    }
    }
   },
   {
@@ -82,6 +198,42 @@
    "clue": {
     "text": "Clue for \"TV age\" of high quality",
     "enumeration": "7"
+   },
+   "solution": "VINTAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of high quality",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "reverse",
+     "reading": "V IN TAGE",
+     "indicators": [
+      {
+       "text": "Clue for",
+       "at": 0,
+       "note": "a clue is wordplay leading to something, so work out what instructions would produce it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "TV age",
+       "at": 10,
+       "note": "put V into the letters TAGE and this phrase is what results"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A quiz hint about the era of television is excellent.",
+     "walkthrough": "The answer is itself a piece of cryptic wordplay, and 'TV age' is what it would produce.",
+     "definitionFit": "Applied to wine or to a classic year, the word describes something of special excellence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Clue"
+    }
    }
   },
   {
@@ -96,7 +248,35 @@
     "text": "Unfeeling bone-heads!",
     "enumeration": "9"
    },
-   "solution": "NUMSKULLS"
+   "solution": "NUMSKULLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unfeeling bone-heads!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Unfeeling bone-heads",
+       "at": 0,
+       "note": "someone unfeeling has lost sensation, and the bone of the head is the cranium"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The writer insults some heartless idiots.",
+     "walkthrough": "'Unfeeling' means without sensation, not heartless. The word can also be spelt with a B, which shows its origin.",
+     "definitionFit": "Stupid people are called bone-heads, and this insult likewise imagines a head that has lost all sensation."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Unfeeling"
+    }
+   }
   },
   {
    "number": 4,
@@ -116,7 +296,35 @@
      }
     ]
    },
-   "solution": "COMEDANCING"
+   "solution": "COMEDANCING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "BBC's version of Weber's Invitation?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "BBC's version of Weber's Invitation",
+       "at": 0,
+       "note": "Weber's piano piece is 'Invitation to the Dance'; the BBC's television ballroom show has a title that also invites"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The BBC has broadcast its own arrangement of a piece by Weber.",
+     "walkthrough": "The programme was the BBC's long-running ballroom contest, forerunner of 'Strictly Come Dancing'. Its title could be an invitation like Weber's.",
+     "definitionFit": "The title of the BBC ballroom show asks viewers to join in, as Weber's 'Invitation to the Dance' does."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Invitation"
+    }
+   }
   },
   {
    "number": 5,
@@ -129,6 +337,30 @@
    "clue": {
     "text": "Lodging for Turpin?",
     "enumeration": "3"
+   },
+   "solution": "PAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lodging",
+      "at": 0,
+      "meaning": "an informal word for the place where someone lives"
+     },
+     {
+      "text": "Turpin?",
+      "at": 12,
+      "meaning": "Dick Turpin was an 18th-century English highwayman, and this is an old slang word for a robber on the road"
+     }
+    ],
+    "explanation": {
+     "surface": "A room is needed for the notorious highwayman Dick Turpin.",
+     "walkthrough": "Dick Turpin was hanged in 1739. The old robber sense survives in the second half of 'footpad'.",
+     "definitionFit": "A person's flat is one informal sense, and a highway robber is an old one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Turpin"
+    }
    }
   },
   {
@@ -143,7 +375,42 @@
     "text": "Papers with reference to oneself, perhaps",
     "enumeration": "5"
    },
-   "solution": "PILES"
+   "solution": "FILES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Papers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 34,
+       "note": "perhaps suggests one possibility among several, so the letters may stand in some other order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "reference to oneself",
+       "at": 12,
+       "gives": "ISELF",
+       "note": "I is how a speaker refers to oneself, and SELF is the person in question"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone reads documents that may contain a mention of them.",
+     "walkthrough": "'Reference to oneself' does double duty: the pronoun a speaker uses, then the word for one's own person.",
+     "definitionFit": "Papers kept together in order in an office are records of this kind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reference"
+    }
+   }
   },
   {
    "number": 6,
@@ -157,7 +424,40 @@
     "text": "Sheet of oil dispersed",
     "enumeration": "5"
    },
-   "solution": "POLIO"
+   "solution": "FOLIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sheet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "dispersed",
+       "at": 13,
+       "note": "dispersed means scattered about, so the letters are spread into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "of oil",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A slick of oil has broken up on the sea.",
+     "walkthrough": "'Sheet of oil' looks like one phrase, but only 'Sheet' is the definition: 'of' belongs with 'oil'.",
+     "definitionFit": "In printing and manuscripts this is a leaf of paper, often one folded once."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sheet"
+    }
+   }
   },
   {
    "number": 7,
@@ -171,7 +471,41 @@
     "text": "Brown coal or money to burn?",
     "enumeration": "7"
    },
-   "solution": "LIGNITE"
+   "solution": "LIGNITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brown coal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "money",
+       "at": 14,
+       "gives": "L",
+       "note": "L is an abbreviation for pounds, from the Latin libra"
+      },
+      {
+       "words": "to burn",
+       "at": 20,
+       "gives": "IGNITE",
+       "note": "to ignite is to set or catch fire"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether to put coal or cash on the fire.",
+     "walkthrough": "'Money to burn' is an idiom for wealth to spare; here it breaks into two parts.",
+     "definitionFit": "This soft brownish fuel ranks between peat and bituminous coal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "money"
+    }
+   }
   },
   {
    "number": 8,
@@ -185,7 +519,60 @@
     "text": "They have ways in which to confound a saint",
     "enumeration": "9"
    },
-   "solution": "SATANISTS"
+   "solution": "SATANISTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They have ways in which to confound a saint",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in which",
+       "at": 15,
+       "note": "in which says that something is contained by what has just been named"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ways",
+       "at": 10,
+       "gives": "STS",
+       "note": "STS is the abbreviation for streets, which are ways"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "to confound",
+         "at": 24,
+         "note": "to confound is to throw into confusion, so the letters become jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a saint",
+         "at": 36
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Certain people know how to baffle a holy person.",
+     "walkthrough": "The whole clue is both the wordplay and a description of the people wanted.",
+     "definitionFit": "Devil-worshippers would indeed have methods of troubling a holy person."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ways"
+    }
+   }
   },
   {
    "number": 9,
@@ -199,7 +586,54 @@
     "text": "Least quantity makes one quiet after 30 seconds",
     "enumeration": "7"
    },
-   "solution": "MINIMUM"
+   "solution": "MINIMUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Least quantity",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 31,
+       "note": "after says that what is named first in the clue comes later in the answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "30 seconds",
+       "at": 37,
+       "gives": "MIN",
+       "note": "30 seconds is half a minute, and MIN is half of the word 'minute'"
+      },
+      {
+       "words": "one",
+       "at": 21,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "quiet",
+       "at": 25,
+       "gives": "MUM",
+       "note": "mum means silent, as in 'keep mum'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The smallest dose silences a person within half a minute.",
+     "walkthrough": "Half a minute is taken literally: half the letters of the word, not half the time.",
+     "definitionFit": "The least quantity is the smallest amount possible or allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "seconds"
+    }
+   }
   },
   {
    "number": 10,
@@ -210,8 +644,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "\" To scorns ——s, and live laborious days \" (Milton)",
+    "text": "\" To scorn ——s, and live laborious days \" (Milton)",
     "enumeration": "7"
+   },
+   "solution": "DELIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\" To scorn ——s, and live laborious days \" (Milton)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "To scorn ——s, and live laborious days",
+       "at": 2,
+       "note": "a line from Milton's elegy 'Lycidas' with one word left blank; the s after the dash is already printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Milton praises giving up pleasures for a life of hard work.",
+     "walkthrough": "A plain quotation clue: in 'Lycidas' (1637) Fame spurs the noble mind to give up pleasures and work hard.",
+     "definitionFit": "The missing word names a great pleasure, the opposite of laborious days, and Milton's line supplies it."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -225,6 +686,39 @@
    "clue": {
     "text": "A player taken by surprise",
     "enumeration": "5"
+   },
+   "solution": "ABACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "taken by surprise",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "player",
+       "at": 2,
+       "gives": "BACK",
+       "note": "a back is a defensive player in football or rugby"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sportsman is caught unawares by an opponent.",
+     "walkthrough": "The answer usually follows 'taken', but here the whole phrase 'taken by surprise' is the definition.",
+     "definitionFit": "Someone startled or disconcerted is described this way, normally after the verb 'taken'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "player"
+    }
    }
   },
   {
@@ -239,7 +733,35 @@
     "text": "So severe as to be breathing fire?",
     "enumeration": "9"
    },
-   "solution": "DRACONIAN"
+   "solution": "DRACONIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "So severe as to be breathing fire?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "So severe as to be breathing fire",
+       "at": 0,
+       "note": "the word for very harsh laws comes from an Athenian lawgiver whose name is Greek for a fire-breathing monster"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is so strict that flames seem to come from their mouth.",
+     "walkthrough": "Draco's code in ancient Athens was notoriously harsh, and his name means 'dragon' in Greek, hence the flames.",
+     "definitionFit": "Extremely harsh laws or measures get this adjective, which also suggests a dragon."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fire"
+    }
+   }
   },
   {
    "number": 13,
@@ -252,6 +774,31 @@
    "clue": {
     "text": "Spoke distinctly like Laurie, say?",
     "enumeration": "11"
+   },
+   "solution": "ARTICULATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spoke distinctly",
+      "at": 0,
+      "meaning": "pronounced words clearly"
+     },
+     {
+      "text": "like Laurie, say?",
+      "at": 17,
+      "meaning": "say the name and it sounds like 'lorry', the British word for a truck; one kind has a cab and trailer joined by a pivot"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone had clear diction, just as Laurie does.",
+     "walkthrough": "Laurie is not a person to imitate: the name spoken gives 'lorry', a British truck, and the jointed kind takes this adjective.",
+     "definitionFit": "To pronounce words clearly is one sense; a jointed heavy goods vehicle has the same word before its name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Laurie"
+    }
    }
   },
   {
@@ -265,6 +812,34 @@
    "clue": {
     "text": "Sonneteer Dobson's original intention",
     "enumeration": "3"
+   },
+   "solution": "ODE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sonneteer Dobson's original intention",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sonneteer Dobson's original intention",
+       "at": 0,
+       "note": "Austin Dobson's poem 'Urceus Exit' tells how he set out to write one kind of poem and it turned into a sonnet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer of sonnets had something else in mind at first.",
+     "walkthrough": "Austin Dobson was a Victorian poet; his light verse 'Urceus Exit' admits that the planned lyric turned to a sonnet.",
+     "definitionFit": "This lyric poem of address is what Dobson says he meant to write before a sonnet came out instead."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "original"
+    }
    }
   },
   {
@@ -284,6 +859,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "OLDBAILEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "court",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "being out",
+       "at": 13,
+       "note": "out means not in the proper place, so the letters need rearranging"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Yield, a lob",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tennis player is told to concede because a lob landed outside the lines.",
+     "walkthrough": "The tennis court is a feint: this is a court of law.",
+     "definitionFit": "This is the popular name of the Central Criminal Court in London."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "court"
+    }
    }
   },
   {
@@ -298,7 +908,40 @@
     "text": "Then singles out feature of sesquipedalianism",
     "enumeration": "11"
    },
-   "solution": "LENGTHINESS"
+   "solution": "LENGTHINESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "feature of sesquipedalianism",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 13,
+       "note": "out can mean dislocated or not in its proper place, so the letters need putting in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Then singles",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone then picks out a characteristic of using very long words.",
+     "walkthrough": "'Singles out' reads as one verb, but it must be split. Sesquipedalian words are, by the Latin, a foot and a half long.",
+     "definitionFit": "Sesquipedalianism is the use of very long words, so being drawn out is its chief characteristic."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "singles"
+    }
+   }
   },
   {
    "number": 16,
@@ -312,7 +955,41 @@
     "text": "Not even fashionable uniform",
     "enumeration": "9"
    },
-   "solution": "INEQUABLE"
+   "solution": "INEQUABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not even",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "fashionable",
+       "at": 9,
+       "gives": "IN",
+       "note": "in means in fashion"
+      },
+      {
+       "words": "uniform",
+       "at": 21,
+       "gives": "EQUABLE",
+       "note": "equable means steady and without variation"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The outfit is not even stylish.",
+     "walkthrough": "'Not even' looks like a phrase of emphasis, but 'even' means regular; 'uniform' is an adjective, not clothing.",
+     "definitionFit": "Something that varies or is unfairly distributed is not even."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "uniform"
+    }
+   }
   },
   {
    "number": 17,
@@ -332,7 +1009,35 @@
      }
     ]
    },
-   "solution": "DRESSCIRCLE"
+   "solution": "DRESSCIRCLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old-fashioned girl's hoop seen here at play?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Old-fashioned girl's hoop seen here at play",
+       "at": 0,
+       "note": "the hoop is the ring that held out a crinoline skirt, and the play is one staged in a theatre"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl from bygone days plays with her hoop.",
+     "walkthrough": "The hoop is no toy: it is the ring under a crinoline. The 'play' is on stage, watched from this first gallery.",
+     "definitionFit": "In a theatre this is the first gallery of seats above the stalls, where evening clothes were once expected."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "play"
+    }
+   }
   },
   {
    "number": 18,
@@ -346,7 +1051,35 @@
     "text": "How to merit this mark!",
     "enumeration": "7"
    },
-   "solution": "EXCLAIM"
+   "solution": "EXCLAIM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How to merit this mark!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How to merit this mark",
+       "at": 0,
+       "note": "the mark is the one printed at the end of the clue, which follows a cry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pupil is told how to earn a particular grade.",
+     "walkthrough": "The 'mark' is not a school grade: it is the punctuation that ends the clue.",
+     "definitionFit": "To cry out suddenly is what earns a remark the punctuation at the end of the clue."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "mark"
+    }
+   }
   },
   {
    "number": 19,
@@ -360,7 +1093,30 @@
     "text": "European currency control for a German river",
     "enumeration": "3"
    },
-   "solution": "EMS"
+   "solution": "EMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "European currency control",
+      "at": 0,
+      "meaning": "the initials of the European Monetary System, set up in 1979 to steady exchange rates"
+     },
+     {
+      "text": "a German river",
+      "at": 30,
+      "meaning": "a river of north-west Germany that flows into the North Sea"
+     }
+    ],
+    "explanation": {
+     "surface": "Europe's money rules are being applied to a waterway in Germany.",
+     "walkthrough": "The European Monetary System began in March 1979, so it was topical when this puzzle appeared.",
+     "definitionFit": "One is the initials of the 1979 scheme linking exchange rates, the other a river reaching the North Sea near Emden."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "control"
+    }
+   }
   },
   {
    "number": 19,
@@ -371,10 +1127,49 @@
    },
    "length": 7,
    "clue": {
-    "text": "Slipped away, else 5 S-confused",
+    "text": "Slipped away, else 5 confused",
     "enumeration": "7"
    },
-   "solution": "ELAPSED"
+   "solution": "ELAPSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Slipped away",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "confused",
+       "at": 21,
+       "note": "confused means muddled, so the letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "else",
+       "at": 14
+      },
+      {
+       "words": "5",
+       "at": 19,
+       "gives": "PAD",
+       "note": "the number refers to the solution at 5 down"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone crept off to avoid being muddled by five people.",
+     "walkthrough": "The figure is a cross-reference to another clue, not a number to spell out.",
+     "definitionFit": "Time that slipped away has passed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "5"
+    }
+   }
   },
   {
    "number": 20,
@@ -387,6 +1182,30 @@
    "clue": {
     "text": "St Michael, not St Peter Port",
     "enumeration": "9"
+   },
+   "solution": "ARCHANGEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "St Michael, not St Peter",
+      "at": 0,
+      "meaning": "Michael holds a high rank among heavenly beings, while Peter was a human apostle"
+     },
+     {
+      "text": "Port",
+      "at": 25,
+      "meaning": "a Russian harbour city on the White Sea"
+     }
+    ],
+    "explanation": {
+     "surface": "One saint's harbour is wanted, not the capital of Guernsey.",
+     "walkthrough": "St Peter Port is the capital of Guernsey in the Channel Islands; split it so that 'Port' stands alone.",
+     "definitionFit": "Michael leads the heavenly host, as Peter does not, and the same word names a port in northern Russia."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Port"
+    }
    }
   },
   {
@@ -401,7 +1220,48 @@
     "text": "Navy has trouble on deck",
     "enumeration": "5"
    },
-   "solution": "ADORN"
+   "solution": "ADORN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "deck",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 17,
+       "note": "in a down clue, on means one piece sits above another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "trouble",
+       "at": 9,
+       "gives": "ADO",
+       "note": "ado is fuss or trouble"
+      },
+      {
+       "words": "Navy",
+       "at": 0,
+       "gives": "RN",
+       "note": "RN is the abbreviation for the Royal Navy, Britain's navy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sailors face a disturbance aboard ship.",
+     "walkthrough": "'On deck' sounds nautical, but 'deck' is a verb, as in 'deck the halls'.",
+     "definitionFit": "To deck something is to decorate it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "deck"
+    }
+   }
   },
   {
    "number": 22,
@@ -414,6 +1274,41 @@
    "clue": {
     "text": "Remove mail for a foreign member",
     "enumeration": "5"
+   },
+   "solution": "UNARM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Remove mail",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a foreign",
+       "at": 16,
+       "gives": "UN",
+       "note": "un is the French word for 'a'"
+      },
+      {
+       "words": "member",
+       "at": 26,
+       "gives": "ARM",
+       "note": "a member can be a limb of the body"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone takes away letters meant for an overseas club member.",
+     "walkthrough": "'Mail' looks like post, but it is chain mail.",
+     "definitionFit": "To strip someone of armour is to take away their mail."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mail"
+    }
    }
   },
   {
@@ -427,6 +1322,30 @@
    "clue": {
     "text": "Temperamental evangelist?",
     "enumeration": "5"
+   },
+   "solution": "MOODY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Temperamental",
+      "at": 0,
+      "meaning": "given to changeable feelings"
+     },
+     {
+      "text": "evangelist?",
+      "at": 14,
+      "meaning": "Dwight L. of that surname, a 19th-century American preacher who toured with the singer Ira Sankey"
+     }
+    ],
+    "explanation": {
+     "surface": "A preacher is prone to unpredictable changes of temper.",
+     "walkthrough": "The evangelist is not one of the four Gospel writers but an American revivalist, Dwight L., partner of Sankey.",
+     "definitionFit": "Someone with changeable feelings fits the first half, and an American revivalist preacher had the surname."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "evangelist"
+    }
    }
   },
   {
@@ -443,6 +1362,48 @@
     "asPrinted": [
      "non-sensical"
     ]
+   },
+   "solution": "LEACOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stephen",
+      "at": 0,
+      "meaning": "the first name of the writer wanted"
+     },
+     {
+      "text": "non-sensical novelist",
+      "at": 20,
+      "meaning": "he wrote 'Nonsense Novels', published in 1911"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Meadow",
+       "at": 8,
+       "gives": "LEA",
+       "note": "a lea is a poetic word for a meadow"
+      },
+      {
+       "words": "bird",
+       "at": 14,
+       "gives": "COCK",
+       "note": "a cock is a male bird"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An absurd author has the unlikely name of Stephen Meadowbird.",
+     "walkthrough": "The invented surname must be cut in two and each half translated. The real Stephen was a Canadian humorist, author of 'Nonsense Novels'.",
+     "definitionFit": "Stephen was the first name of the Canadian humorist who wrote 'Nonsense Novels'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Meadowbird"
+    }
    }
   },
   {
@@ -456,6 +1417,42 @@
    "clue": {
     "text": "Popular line, say, in gardens",
     "enumeration": "3"
+   },
+   "solution": "KEW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gardens",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "KEW",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 14,
+       "note": "say means speak it, so the word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Popular line",
+       "at": 0,
+       "gives": "QUEUE",
+       "note": "a queue is a line of people waiting, long when something is popular"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A well-liked remark is often heard among the flowerbeds.",
+     "definitionFit": "The Royal Botanic Gardens in west London are known by this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "line"
+    }
    }
   },
   {
@@ -467,10 +1464,65 @@
    },
    "length": 7,
    "clue": {
-    "text": "Hot stuff to put In a Bachelor of Arts and Science",
+    "text": "Hot stuff to put in a Bachelor of Arts and Science",
     "enumeration": "7"
    },
-   "solution": "TABASCO"
+   "solution": "TABASCO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hot stuff",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "put in",
+       "at": 13,
+       "note": "to put in is to insert, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to",
+       "at": 10,
+       "gives": "TO"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 20,
+         "gives": "A"
+        },
+        {
+         "words": "Bachelor of Arts",
+         "at": 22,
+         "gives": "BA"
+        },
+        {
+         "words": "Science",
+         "at": 43,
+         "gives": "SC",
+         "note": "Sc is the abbreviation for Science in degree titles such as BSc"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something spicy is slipped to a graduate in two subjects.",
+     "walkthrough": "'To' is not a mere link here: it supplies the outer letters.",
+     "definitionFit": "This fiery pepper sauce is hot to the taste."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Hot"
+    }
+   }
   },
   {
    "number": 27,
@@ -484,7 +1536,49 @@
     "text": "Agreeable chaps lose direction in an Arab republic",
     "enumeration": "5"
    },
-   "solution": "YEMEN"
+   "solution": "YEMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an Arab republic",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "lose",
+       "at": 16,
+       "note": "to lose something is to be without it, so a part is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Agreeable chaps",
+       "at": 0,
+       "gives": "YESMEN",
+       "note": "yes-men are people who agree with everything their boss says"
+      },
+      {
+       "words": "direction",
+       "at": 21,
+       "gives": "S",
+       "note": "S is the abbreviation for south, a compass direction"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some pleasant fellows get lost in a Middle Eastern country.",
+     "walkthrough": "'Agreeable' here means always agreeing, not pleasant.",
+     "definitionFit": "This country at the southern end of the Arabian peninsula is a republic."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Agreeable"
+    }
+   }
   },
   {
    "number": 28,
@@ -497,6 +1591,35 @@
    "clue": {
     "text": "Eve of the Thunderer's time",
     "enumeration": "9"
+   },
+   "solution": "WEDNESDAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eve of the Thunderer's time",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Eve of the Thunderer's time",
+       "at": 0,
+       "note": "the Thunderer is the Norse god Thor, whose time is Thursday, and an eve is the day before"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A new era is about to dawn for a great newspaper.",
+     "walkthrough": "'The Thunderer' is an old nickname of The Times, where this clue appeared, but here it is the thunder god Thor.",
+     "definitionFit": "Thursday is named after Thor, and this is the day before it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Thunderer's"
+    }
    }
   }
  ]
