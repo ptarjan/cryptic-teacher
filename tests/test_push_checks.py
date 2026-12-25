@@ -115,5 +115,53 @@ def test_a_puzzle_marked_unsolved_that_holds_an_answer(tmp_path, monkeypatch):
     assert refused(tmp_path / "published", "published") == []
 
 
+CLUE = "Pet act out"
+
+
+def annotated(clue=CLUE, definition=0, fodder=4, indicator=8):
+    ann = {"definitions": [{"text": "Pet", "at": definition}],
+           "wordplay": {"op": "anagram", "indicators": [{"text": "out", "at": indicator}],
+                        "parts": [{"words": "act", "at": fodder}]}}
+    return json.dumps({"id": "t-1", "entries": [{"number": 1, "direction": "across", "solution": "CAT",
+                                                 "clue": {"text": clue, "enumeration": "3"}, "annotation": ann}]})
+
+
+def moved(repo, monkeypatch, was, now):
+    """The misplaced words the check names for a push that turns puzzle `was` into `now`."""
+    path = "puzzles/t/2000/t-1.json"
+    subprocess.run(["git", "init", "-q", str(repo)], check=True)
+    push(repo, {path: was})
+    push(repo, {path: now})
+    monkeypatch.setattr(push_checks, "REPO", repo)
+    found = [line for line in push_checks.annotation_problems("HEAD^", [path]) if " is not at " in line]
+    assert all(line.startswith(f"{path}: 1A: ") and "definitions.set_clue_text" in line for line in found), found
+    return [line.split(": 1A: ")[1].split(" in the clue")[0] for line in found]
+
+
+def test_a_definition_offset_a_clue_edit_left_behind(tmp_path, monkeypatch):
+    assert moved(tmp_path, monkeypatch, annotated(), annotated(f"Prize {CLUE}", fodder=10, indicator=14)) == [
+        "definition 'Pet' is not at 0"]
+
+
+def test_a_wordplay_offset_a_clue_edit_left_behind(tmp_path, monkeypatch):
+    assert moved(tmp_path, monkeypatch, annotated(), annotated("Pet now act out")) == [
+        "wordplay 'out' is not at 8", "wordplay 'act' is not at 4"]
+
+
+def test_an_offset_already_wrong_in_the_base(tmp_path, monkeypatch):
+    assert moved(tmp_path, monkeypatch, annotated(fodder=1), annotated(f"{CLUE} today", fodder=1)) == []
+
+
+def test_a_clean_clue_edit(tmp_path, monkeypatch):
+    assert moved(tmp_path, monkeypatch, annotated(),
+                 annotated(f"Prize {CLUE}", definition=6, fodder=10, indicator=14)) == []
+
+
+def test_a_big_push_asks_only_the_puzzles_whose_clue_text_changed(tmp_path, monkeypatch):
+    monkeypatch.setattr(push_checks, "VALIDATE_ALL_UP_TO", 0)
+    assert moved(tmp_path / "text", monkeypatch, annotated(), annotated("Pet now act out"))
+    assert moved(tmp_path / "hints", monkeypatch, annotated(), annotated(fodder=1)) == []
+
+
 if __name__ == "__main__":
     _calls.run(globals())

@@ -276,6 +276,10 @@ from validate_shape_warn import (
     coincidence_note, drop_coincidence_clause, ANA_APART, ANA_IND_IN_FODDER, ana_spans, ana_apart, ana_ind_in_fodder,
 )
 
+#: Ends the warning for a wordplay `at` that no longer holds its words; tools/push_checks.py refuses a new one.
+STALE_OFFSET = "a clue text change left its offset behind"
+
+
 def validate_puzzle(puzzle, corpus=False):
     """(annotated, errors, warnings). A light leading more than one linked
     answer (groups.holders) has each alsoLeads answer checked as if it were
@@ -814,8 +818,7 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
                 at, words = span.get("at"), span.get(key)
                 if (isinstance(at, int) and isinstance(words, str) and words
                         and wc[at:at + len(words)] != words):
-                    warnings.append(f"{tag}: wordplay {words!r} is not at {at} in {wc!r}: a clue text change "
-                                    f"left its offset behind")
+                    warnings.append(f"{tag}: wordplay {words!r} is not at {at} in {wc!r}: {STALE_OFFSET}")
         if "removedWord" in ann:
             if not definitions.removed_word_device(puzzle):
                 errors.append(f"{tag}: removedWord {ann['removedWord']!r}, but the preamble describes no word "

@@ -12,6 +12,9 @@ the week to 2026-12-24, tools/ci_reds.py):
     against the puzzle file and sit in their own shard (tests/_source_rows.py);
   * a changed puzzle says truly where it and its answers came from, `solutions.origin` included
     (tools/provenance.py's check);
+  * a changed annotated puzzle has no error of `validate_annotations.py --deploy`, and no wordplay `at` that a clue
+    text change left behind (change clue text with definitions.set_clue_text); in a push of more than
+    VALIDATE_ALL_UP_TO annotated puzzles, only those whose clue text changed are asked;
   * a changed .py or .sh under tools/, tests/ or sync/:
       - parses (a .py);
       - binds no name of a module it imports to something else and then uses it as the module;
@@ -51,6 +54,9 @@ REPO = ROOT
 Fault = collections.namedtuple("Fault", "problems row was shard")
 #: Python's POSIX-only modules: the OCR desktop is Windows.
 POSIX_ONLY = {"fcntl", "termios", "pwd", "grp", "resource"}
+#: A push of more annotated puzzles than this has only those whose clue text it changed validated: each takes about
+#: 0.15 s, so 400 would hold a push for a minute.
+VALIDATE_ALL_UP_TO = 40
 #: An import statement read off its line: (indent, the `from` module, the `import` list). Scanning the text
 #: is 30 times as fast as parsing the desktop's 230 modules, and finds the same reach.
 IMPORT = re.compile(r"^([ \t]*)(?:from[ \t]+(\w+)[\w.]*[ \t]+import\b|import[ \t]+([\w.]+(?:[ \t]+as[ \t]+\w+)?"
@@ -331,6 +337,64 @@ def provenance_problems(base, changed):
             for finding in new_only(findings(source), findings(old.get(paths.get(Path(path).stem))))]
 
 
+def clue_texts(node):
+    """Every clue's text in the puzzle `node`."""
+    if isinstance(node, dict):
+        clue = node.get("clue")
+        if isinstance(clue, dict) and isinstance(clue.get("text"), str):
+            yield clue["text"]
+        node = list(node.values())
+    if isinstance(node, list):
+        for child in node:
+            yield from clue_texts(child)
+
+
+def annotation_problems(base, changed):
+    """What the changed annotated puzzles have wrong at HEAD that they had not at `base`, one line each: the errors
+    of `validate_annotations.py --deploy`, as CI runs it, and each wordplay `at` that no longer holds its words."""
+    now = {p: b for p, b in blobs(HEAD, [p for p in changed if p.startswith("puzzles/") and p.endswith(".json")]).items()
+           if b'"annotation"' in b}
+    if not now:
+        return []
+    paths = puzzle_paths(base, {Path(p).stem for p in now})
+    old = blobs(base, paths.values())
+    if len(now) > VALIDATE_ALL_UP_TO:
+        def edited(path, source):
+            was = old.get(paths.get(Path(path).stem))
+            return was is not None and list(clue_texts(json.loads(source))) != list(clue_texts(json.loads(was)))
+
+        now = {p: b for p, b in now.items() if edited(p, b)}
+    import validate_annotations as va
+
+    allowed = va.load_backlog()
+
+    def findings(puzzle, stem, allowed):
+        """(errors, {backlog field: clues short of it})"""
+        annotated, errors, warnings = va.validate_puzzle(puzzle, corpus=True)
+        if annotated:
+            errors += va.backlog_errors(stem, warnings, allowed, va.style_profile.of(puzzle))
+        errors += [w for w in warnings if w.endswith(va.STALE_OFFSET)]
+        # A message quotes the clue: an edit to the text must not make an old fault look new.
+        for text in clue_texts(puzzle):
+            errors = [e.replace(repr(text), "the clue") for e in errors]
+        return errors, va.count_backlog(warnings)
+
+    out = []
+    for path, source in sorted(now.items()):
+        stem = Path(path).stem
+        found = findings(json.loads(source), stem, allowed)[0]
+        if not found:
+            continue
+        if was := old.get(paths.get(stem)):
+            had, counts = findings(json.loads(was), stem, allowed)
+            # A puzzle may stay as short of a backlog field as `base` left it, over its allowance or not.
+            raised = {f: {**held, stem: max(held.get(stem, 0), counts.get(f, 0))} for f, held in allowed.items()}
+            found = new_only(findings(json.loads(source), stem, raised)[0], had)
+        out += [f"{path}: {finding} -- change clue text with definitions.set_clue_text (tools/definitions.py), "
+                "which carries the offsets" for finding in found]
+    return out
+
+
 def hold(base, tip):
     """(the commit to push for `tip`, what was held out of it, what goes out wrong), the last two one line each."""
     changed = git("diff-tree", "-r", "--no-renames", "--name-only", base, tip, text=True).split("\n")
@@ -378,6 +442,7 @@ def main(argv):
     if any(p.startswith(("puzzles/", *(f"tools/data/{t}/" for t in TABLES))) for p in changed):
         bad += ledger_problems(base, f"{commits[-1]}^", changed)
         bad += provenance_problems(base, changed)
+        bad += annotation_problems(base, changed)
     bad += script_problems(base, changed)
     for problem in bad:
         print(f"push_checks: {problem}")
