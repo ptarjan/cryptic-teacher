@@ -1217,6 +1217,8 @@ def read_entries(rendered):
         stray = STRAY_NUMBER.match(ln)
         if stray:
             ln = stray.group(1) or stray.group(2)
+        if lights and clue and enum:
+            ln = clue_text.unslipped(ln, enum)
         # DOWN and ACROSS are answers too: under a clue still waiting for its
         # answer, a heading-shaped line its enumeration counts is that answer.
         if clue_text.PLAIN_HEADING.match(ln) and not (lights and clue and enum_fits(ln.upper(), enum)):

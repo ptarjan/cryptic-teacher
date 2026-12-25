@@ -63,6 +63,7 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
+import clue_text
 import enumeration
 import http_fetch
 import json_merge
@@ -413,6 +414,13 @@ def _answers_in(fragment):
     return [a for a in map(answer_letters, out) if a]
 
 
+def _row_number(row):
+    """The clue number opening a table row of two cells or more, else None."""
+    cells_ = TD.findall(row)
+    m = re.match(r"\*?(\d+)", re.sub(r"\s+", "", _text(cells_[0]))) if len(cells_) > 1 else None
+    return int(m.group(1)) if m else None
+
+
 def blog_rows(content):
     """[((number, direction), [candidate answers])] from a post's clue table.
 
@@ -428,9 +436,17 @@ def blog_rows(content):
     """
     direction, light, out = None, None, []
     opened = Counter()
-    for m in ROW_OR_HEADING.finditer(content):
-        heading = m.group(2) or (re.search(r">\s*(Across|Down)\s*<", m.group(1), re.IGNORECASE)
-                                 or [None, None])[1]
+    tokens = list(ROW_OR_HEADING.finditer(content))
+    for at, m in enumerate(tokens):
+        heading = m.group(2)
+        if not heading:
+            found_ = re.search(r">\s*(Across|Down)\s*<", m.group(1), re.IGNORECASE)
+            # DOWN and ACROSS are answers too: no numbered row is a heading,
+            # nor is the row under one still waiting for its answer.
+            if found_ and not _row_number(m.group(1)) and not (light and clue_text.heading_word_answers(
+                    found_.group(1), None, next(filter(None, (_row_number(t.group(1) or "")
+                                                              for t in tokens[at + 1:])), None), light[0])):
+                heading = found_.group(1)
         if heading:
             direction, light = heading.lower(), None
             if m.group(2):

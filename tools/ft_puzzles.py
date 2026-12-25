@@ -120,9 +120,6 @@ VERDICT = re.compile(r"^\W*(?:double|triple|dd\b|cd\b|cryptic|charade|anagram|hi
 WHOLE_ANSWER = re.compile(r"[A-Z][A-Z'’\-–\s]*[A-Z]!?")
 #: An answer the wordplay ends on: "... + tub (clumsy one) = STUB".
 EQUALS_ANSWER = re.compile(r"=\s*([A-Z][A-Z'’\-\s]*[A-Z])(?![a-z])")
-#: An answer cell with a slip of the keyboard in it: "HARD=BOILED EGG",
-#: "ATHL;ETIC", "EDNA O”BRIEN", "BEAT ‘EM". Its letters are sound.
-SLIPPED_ANSWER = re.compile(r"[A-Z][A-Z'’‘“”=;:\-–\s]*[A-Z]!?")
 
 
 def enum_of(printed):
@@ -281,7 +278,7 @@ def slipped_answer(lines, enum, clue):
         if ln is clue:
             return None
         ln = ln.strip()
-        if SLIPPED_ANSWER.fullmatch(ln) and len(re.sub(r"[^A-Z]", "", ln)) == want:
+        if clue_text.SLIPPED_ANSWER.fullmatch(ln) and len(re.sub(r"[^A-Z]", "", ln)) == want:
             return " ".join(ln.split())
     return None
 
@@ -352,7 +349,7 @@ def heading_answers(ln, lines, after, last, bare=False):
     if lines and not (clue and enum == str(len(word))):
         return False
     opens = head_of(after, heading(word), 0, bare)
-    return not opens or opens[0][0][0] > last
+    return clue_text.heading_word_answers(word, None, opens[0][0][0] if opens else None, last)
 
 
 def read_entries(rendered, bare=False):

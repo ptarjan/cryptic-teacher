@@ -10,6 +10,7 @@ import functools
 import html
 import re
 
+import clue_text
 import downloads
 import media_manifest
 
@@ -23,6 +24,8 @@ NUMBER = re.compile(r"\s*(\d{1,2})((?:\s*(?:[,/&+]|and)\s*\d{1,2}\s*(?:a|d|ac|dn
                     r"\s*(?:(?:a|d|ac|dn|across|down)\b)?(?![\d'’%])[\s.):,–-]*(.*)", re.I | re.S)
 #: A run of capitals, its words spaced, hyphened or apostrophed.
 CAPITALS = re.compile(r"[A-Z][A-Z'’‘ .-]*[A-Z]|[A-Z]")
+#: A stray mark typed inside an answer: "HARD=BOILED", "ATHL;ETIC".
+SLIP = re.compile(r"(?<=[A-Z])[=;“”](?=[A-Z])")
 #: The highest clue number a post is believed on.
 TOP = 45
 
@@ -31,9 +34,12 @@ def segments(text):
     """[(light, text)] of a post's clues in order; the light is None for one
     that numbers several (a linked answer, whose parts it does not split)."""
     out, way, last, light = [], None, 0, None
-    for line in text.split("\n"):
+    lines = text.split("\n")
+    for at, line in enumerate(lines):
         head = HEADING.match(line)
-        if head:
+        # DOWN and ACROSS are answers too, set alone under an open light.
+        if head and not (light and clue_text.heading_word_answers(
+                line, None, next((int(n.group(1)) for n in map(NUMBER.match, lines[at + 1:]) if n), None), last)):
             way, last, light = head.group(1).lower(), 0, None
             continue
         m = NUMBER.match(line) if way else None
@@ -59,7 +65,7 @@ def rows(text, words):
         return next((w for w in opened if len(w) > 2 and w in want), None)
 
     for light, part in segments(text):
-        hit = next(filter(None, map(answer, CAPITALS.findall(part))), None) if light else None
+        hit = next(filter(None, map(answer, CAPITALS.findall(SLIP.sub("", part)))), None) if light else None
         if hit:
             out.append((hit, *light))
     return out

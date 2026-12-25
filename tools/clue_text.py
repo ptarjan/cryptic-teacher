@@ -534,6 +534,31 @@ HEADING_ALONE = re.compile(r"\W*(?:across|down)\W*$", re.IGNORECASE)
 PLAIN_HEADING = re.compile(r"^\s*(across|down)(?:\s+clues)?\b[\s:.]*$", re.I)
 
 
+def heading_word_answers(word, length, following, last):
+    """Is "DOWN" or "ACROSS", set alone while a light is waiting for its answer,
+    that answer and not the next list's heading? It is when the light's count,
+    if it prints one (`length`), is the word's, and `following`, the next light
+    numbered after it (None for none), does not start the numbering again at or
+    below `last`, the waiting light's number. Capitals only."""
+    word = word.strip()
+    return (word in ("ACROSS", "DOWN") and length in (None, len(word))
+            and (following is None or following > last))
+
+
+#: An answer cell with a slip of the keyboard in it: "HARD=BOILED EGG",
+#: "ATHL;ETIC", "EDNA O”BRIEN", "BEAT ‘EM". Its letters are sound.
+SLIPPED_ANSWER = re.compile(r"[A-Z][A-Z'’‘“”=;:\-–\s]*[A-Z]!?")
+
+
+def unslipped(ln, enum):
+    """`ln` without its stray marks ("HARD=BOILED EGG", "ATHL;ETIC") when it is
+    an answer cell whose letters spell the count; else as it was."""
+    if (not SLIPPED_ANSWER.fullmatch(ln) or not re.search("[=;\u201c\u201d\u2018]", ln)
+            or len(re.sub(r"[^A-Z]", "", ln)) != sum(map(int, re.findall(r"\d+", enum)))):
+        return ln
+    return re.sub("[;\u201c\u201d]", "", ln.replace("=", "-").replace("\u2018", "\u2019"))
+
+
 #: A clue number run into its first word, as a reader drops the space: "1.An
 #: African bird", or its stop and a dagger lost too: "29A town".
 GLUED = re.compile(r"^(\W{0,2}\d{1,2}[.,:])(?=[A-Za-z*\u2020\u2021'\"\u2018\u201c])"

@@ -39,6 +39,7 @@ from pathlib import Path
 import apply_solution
 import bigdave_layout
 import blog_comment_rows
+import clue_text
 import fetch_wp_blog
 import lean_tables
 import parse_timesforthetimes as ptt
@@ -639,18 +640,20 @@ def answer_lines(html_text):
     """[(direction, number, text)] from a post that prints each numbered clue (ending
     in its enumeration) on one line and the answer, then its parsing, on the next:
     "1 Spray it over again (11)<br />VARIEGATION – anagram of IT OVER AGAIN"."""
-    direction, rows, pending = None, [], None
-    for piece in ptt.BREAKS.split(ptt.DELETED.sub("", html_text)):
-        plain = cell_text(piece)
-        if not plain:
-            continue
+    direction, rows, pending, length = None, [], None, None
+    lines = [t for t in map(cell_text, ptt.BREAKS.split(ptt.DELETED.sub("", html_text))) if t]
+    for at, plain in enumerate(lines):
         head = plain.lower().rstrip(":")
-        if head in ("across", "down"):
+        # DOWN and ACROSS are answers too, under a clue still waiting for one.
+        if head in ("across", "down") and not (pending and clue_text.heading_word_answers(
+                plain, length, next((int(n.group(1)) for n in map(NUMBERED_LINE.match, lines[at + 1:]) if n), None),
+                pending[1])):
             direction, pending = head, None
             continue
         m = NUMBERED_LINE.match(plain)
         if m and direction and ENUMERATION.search(plain):
             pending = (direction, int(m.group(1)))
+            length = sum(map(int, re.findall(r"\d+", ENUMERATION.search(plain).group(0))))
         elif pending:
             rows.append((*pending, plain))
             pending = None
