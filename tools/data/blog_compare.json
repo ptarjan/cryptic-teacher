@@ -1,14 +1,14 @@
 {
  "_why": "Our annotations against the blogs' marked facts (tools/blog_compare.py). Rates are disagreements per clue where both sides mark that fact; `due` is each puzzle's clues still disagreeing, unfiled in blog_disagree, which tools/prereset_backfill.sh re-checks. A disagreement is a prompt to check, not an overwrite.",
  "coverage": {
-  "blog_hinted_clues": 1512,
-  "blog_hinted_partial_puzzles": 292,
-  "blog_hinted_puzzles": 39,
-  "blog_marked_clues": 1484,
-  "clues": 3417147,
-  "puzzles": 112938,
-  "unhinted_clues": 124721,
-  "unhinted_puzzles": 2375
+  "blog_hinted_clues": 1880,
+  "blog_hinted_partial_puzzles": 293,
+  "blog_hinted_puzzles": 53,
+  "blog_marked_clues": 1852,
+  "clues": 3439002,
+  "puzzles": 113614,
+  "unhinted_clues": 79731,
+  "unhinted_puzzles": 765
  },
  "summary": {
   "azed": {
@@ -29,10 +29,10 @@
   "cryptic": {
    "blocks_compared": 80612,
    "blocks_kept": 114,
-   "clues": 121248,
+   "clues": 121249,
    "definition_compared": 110192,
    "definition_kept": 163,
-   "type_compared": 73490,
+   "type_compared": 73491,
    "type_kept": 529,
    "definition_rate": 0.0,
    "blocks_rate": 0.0,
@@ -41,7 +41,7 @@
   "cyclops": {
    "blocks_compared": 8048,
    "blocks_kept": 4,
-   "clues": 10343,
+   "clues": 10342,
    "definition_compared": 7269,
    "definition_kept": 6,
    "type_compared": 6121,
@@ -53,7 +53,7 @@
   "everyman": {
    "blocks_compared": 12267,
    "blocks_kept": 1,
-   "clues": 22144,
+   "clues": 22143,
    "definition_compared": 18919,
    "definition_kept": 12,
    "type_compared": 13478,
@@ -63,18 +63,18 @@
    "type_rate": 0.0
   },
   "ftcryptic": {
-   "blocks_compared": 87420,
+   "blocks_compared": 87836,
    "blocks_disagree": 1,
    "blocks_kept": 114,
-   "clues": 122575,
-   "definition_compared": 113395,
+   "clues": 123136,
+   "definition_compared": 113947,
    "definition_kept": 180,
-   "type_compared": 81532,
-   "type_disagree": 1,
+   "type_compared": 81856,
+   "type_disagree": 6,
    "type_kept": 709,
    "definition_rate": 0.0,
    "blocks_rate": 0.0,
-   "type_rate": 0.0
+   "type_rate": 0.01
   },
   "genius": {
    "blocks_compared": 2622,
@@ -91,7 +91,7 @@
   "independent": {
    "blocks_compared": 76484,
    "blocks_kept": 93,
-   "clues": 122660,
+   "clues": 122659,
    "definition_compared": 97942,
    "definition_kept": 195,
    "type_compared": 67759,
@@ -189,7 +189,7 @@
    "definition_compared": 92616,
    "definition_disagree": 1,
    "definition_kept": 112,
-   "type_compared": 55104,
+   "type_compared": 55105,
    "type_disagree": 3,
    "type_kept": 257,
    "definition_rate": 0.0,
@@ -199,7 +199,7 @@
   "timesclub": {
    "blocks_compared": 2828,
    "blocks_kept": 2,
-   "clues": 3958,
+   "clues": 3957,
    "definition_compared": 3846,
    "definition_kept": 2,
    "type_compared": 1542,
@@ -209,25 +209,25 @@
    "type_rate": 0.0
   },
   "timesjumbo": {
-   "blocks_compared": 22578,
+   "blocks_compared": 22579,
    "blocks_kept": 3,
-   "clues": 32645,
-   "definition_compared": 32073,
+   "clues": 32646,
+   "definition_compared": 32074,
    "definition_kept": 24,
-   "type_compared": 20679,
+   "type_compared": 20680,
    "type_kept": 76,
    "definition_rate": 0.0,
    "blocks_rate": 0.0,
    "type_rate": 0.0
   },
   "timesquick": {
-   "blocks_compared": 49614,
+   "blocks_compared": 49633,
    "blocks_kept": 25,
-   "clues": 74318,
-   "definition_compared": 73321,
+   "clues": 74342,
+   "definition_compared": 73345,
    "definition_disagree": 1,
    "definition_kept": 49,
-   "type_compared": 49120,
+   "type_compared": 49132,
    "type_disagree": 1,
    "type_kept": 234,
    "definition_rate": 0.0,
@@ -237,8 +237,8 @@
   "tls": {
    "blocks_compared": 600,
    "blocks_kept": 2,
-   "clues": 1183,
-   "definition_compared": 1081,
+   "clues": 1185,
+   "definition_compared": 1083,
    "definition_kept": 7,
    "type_compared": 291,
    "type_kept": 1,
@@ -260,15 +260,15 @@
    "type_rate": 0.01
   },
   "ALL": {
-   "blocks_compared": 542567,
+   "blocks_compared": 543003,
    "blocks_disagree": 6,
    "blocks_kept": 584,
-   "clues": 964491,
-   "definition_compared": 850864,
+   "clues": 965076,
+   "definition_compared": 851443,
    "definition_disagree": 6,
    "definition_kept": 1163,
-   "type_compared": 494573,
-   "type_disagree": 10,
+   "type_compared": 494912,
+   "type_disagree": 15,
    "type_kept": 3547,
    "definition_rate": 0.0,
    "blocks_rate": 0.0,
@@ -373,6 +373,41 @@
     "warning": "typed 'container', but Fifteensquared parses it as 'homophone' (https://fifteensquared.net/2023/11/26/azed-2683/). One of the two reads the clue another way. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"type\", \"<one sentence: why ours is right>\"] to the entry"
    },
    {
+    "puzzle": "ftcryptic-16003",
+    "entry": "6-down",
+    "clue": "It is not pollution",
+    "answer": "TAINT",
+    "warning": "typed 'charade', but Fifteensquared parses it as 'double definition' (https://fifteensquared.net/2018/10/31/financial-times-16003-by-alberich/). One of the two reads the clue another way. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"type\", \"<one sentence: why ours is right>\"] to the entry"
+   },
+   {
+    "puzzle": "ftcryptic-16339",
+    "entry": "3-down",
+    "clue": "To flee a college athlete is an unexpected occurrence",
+    "answer": "BOLTFROMTHEBLUE",
+    "warning": "typed 'double definition', but Fifteensquared parses it as 'charade' (https://fifteensquared.net/2019/12/02/financial-times-16339-by-armonie/). One of the two reads the clue another way. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"type\", \"<one sentence: why ours is right>\"] to the entry"
+   },
+   {
+    "puzzle": "ftcryptic-16339",
+    "entry": "28-across",
+    "clue": "Once more hold back support",
+    "answer": "REARREST",
+    "warning": "typed 'charade', but Fifteensquared parses it as 'double definition' (https://fifteensquared.net/2019/12/02/financial-times-16339-by-armonie/). One of the two reads the clue another way. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"type\", \"<one sentence: why ours is right>\"] to the entry"
+   },
+   {
+    "puzzle": "ftcryptic-16638",
+    "entry": "14-across",
+    "clue": "Special ham/Branston sandwich filling — that sounds moreish!",
+    "answer": "ALHAMBRA",
+    "warning": "typed 'hidden word', but Fifteensquared parses it as 'homophone' (https://fifteensquared.net/2020/11/19/financial-times-16638-by-julius/). One of the two reads the clue another way. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"type\", \"<one sentence: why ours is right>\"] to the entry"
+   },
+   {
+    "puzzle": "ftcryptic-16772",
+    "entry": "7-down",
+    "clue": "Sweet, wobbly little 'un?",
+    "answer": "JELLYBABY",
+    "warning": "typed 'double definition', but Fifteensquared parses it as 'charade' (https://fifteensquared.net/2021/04/29/financial-times-16772-by-julius/). One of the two reads the clue another way. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"type\", \"<one sentence: why ours is right>\"] to the entry"
+   },
+   {
     "puzzle": "ftcryptic-18563",
     "entry": "5-down",
     "clue": "Drop in at the pub that's cheap telephonically",
@@ -413,27 +448,6 @@
     "clue": "Component of admission by criminal, perhaps unknown in final version",
     "answer": "FAIRCOPY",
     "warning": "typed 'charade', but Times for the Times parses it as 'homophone' (https://timesforthetimes.co.uk/times-cryptic-29727-notable-work). One of the two reads the clue another way. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"type\", \"<one sentence: why ours is right>\"] to the entry"
-   },
-   {
-    "puzzle": "times-29727",
-    "entry": "24-down",
-    "clue": "Contributor to shady effect?",
-    "answer": "DYE",
-    "warning": "typed cryptic definition, but Times for the Times parses it as 'hidden word' (https://timesforthetimes.co.uk/times-cryptic-29727-notable-work). If the hidden word is there, annotate it. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"type\", \"<one sentence: why ours is right>\"] to the entry"
-   },
-   {
-    "puzzle": "timesquick-3487",
-    "entry": "2-down",
-    "clue": "Early PM? One not far off",
-    "answer": "AFTERNOON",
-    "warning": "typed cryptic definition, but Times for the Times parses it as 'anagram' (https://timesforthetimes.co.uk/times-quick-cryptic-no-3487-by-hurley-17-december-2026). If the anagram is there, annotate it. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"type\", \"<one sentence: why ours is right>\"] to the entry"
-   },
-   {
-    "puzzle": "toughie-3813",
-    "entry": "17-across",
-    "clue": "Reverend mixing things up, one using stirrer",
-    "answer": "SPOONER",
-    "warning": "typed 'double definition', but Big Dave's Crossword Blog parses it as 'spoonerism' (https://bigdave44.com/2026/12/22/toughie-3813/). One of the two reads the clue another way. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"type\", \"<one sentence: why ours is right>\"] to the entry"
    }
   ]
  },
@@ -491,6 +505,34 @@
   "azed-2683": [
    [
     "29-across",
+    "type"
+   ]
+  ],
+  "ftcryptic-16003": [
+   [
+    "6-down",
+    "type"
+   ]
+  ],
+  "ftcryptic-16339": [
+   [
+    "3-down",
+    "type"
+   ],
+   [
+    "28-across",
+    "type"
+   ]
+  ],
+  "ftcryptic-16638": [
+   [
+    "14-across",
+    "type"
+   ]
+  ],
+  "ftcryptic-16772": [
+   [
+    "7-down",
     "type"
    ]
   ],
