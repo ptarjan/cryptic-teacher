@@ -44,6 +44,20 @@ check("rows grid false number", g.of_rows([{"cited": "No. 5,478 across", "grid":
 check("rows disagree", g.of_rows([{"cited": "No. 5,478 across", "grid": True}, {"cited": "No. 5,479 across", "grid": True}]),
       (None, True))
 
+# --- a daily Telegraph citation that is wholly "No. N": its number only when it is the date's (the matcher's own fit) ---
+DAY = datetime.date(1954, 1, 4)
+check("bare fits", g.parse("No. 8773", DAY), 8773)
+check("bare with comma", g.parse("No. 4,428", datetime.date(1939, 12, 28)), 4428)
+check("bare misfit", g.parse("No. 10", DAY), None)
+check("bare far off", g.parse("No. 8,900", DAY), None)
+check("bare with no date", g.parse("No. 8773"), None)
+ROW = {"cited": "No. 8773", "grid": True, "prod": "TGRH", "date": "1954-01-04"}
+check("bare row", g.of_rows([ROW]), (8773, True))
+check("bare row misfit", g.of_rows([{**ROW, "cited": "No. 87"}]), (None, True))
+check("bare row of another paper", g.of_rows([{**ROW, "prod": "FTHA"}]), (None, True))
+check("bare row of a Sunday", g.of_rows([{**ROW, "date": "1954-01-03"}]), (None, True))
+check("bare row names a puzzle", g.names_no_puzzle([{**ROW, "grid": False}]), False)
+
 # --- vouching: a run of issues, one number an issue, Monday to Saturday ---
 MON = datetime.date(1937, 5, 17)  # a Monday
 

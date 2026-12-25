@@ -24,13 +24,56 @@ CROSSWORD = re.compile(r"cr[o0]ss\s?w[o0]rd|puzz|a\s?cross", re.IGNORECASE)
 OTHER = re.compile(r"quick|concise|mephisto|financial\W{0,3}cross|christmas|jumbo|eliminator|child", re.IGNORECASE)
 
 
-def parse(text):
-    """The one puzzle number citation `text` prints, else None (no number, two different numbers, or another puzzle's)."""
+#: (date, the daily Telegraph's puzzle number that day): the corners of a
+#: straight-line fit to the 14,549 numbered titles Gale gave for 1932-2000,
+#: none of which is more than 10 off it (99.9% within 6).
+TELEGRAPH_NUMBERS = tuple((datetime.date.fromisoformat(d).toordinal(), n) for d, n in (
+    ("1932-02-12", 1980), ("1954-12-17", 9070), ("1955-03-25", 9152), ("1955-04-25", 9156),
+    ("1958-10-13", 10233), ("1970-03-12", 13771), ("1971-11-11", 14278), ("1987-02-03", 18983),
+    ("1989-07-20", 19750), ("2000-12-30", 23315)))
+#: How far a bare number may be from the fit: about two weeks of puzzles.
+NUMBER_TOLERANCE = 12
+#: A title that is wholly a number, "No. 4,428": the Telegraph's 1939-86 cryptic
+#: under half its clue heading. Also how other things are numbered, so it counts
+#: only when the number is the date's (bare_puzzle).
+BARE_NUMBER = re.compile(r"^\W*no\b\.?\s*(\d{1,2},?\d{3})\W*$", re.IGNORECASE)
+
+
+def telegraph_number(day):
+    """About the number of the daily Telegraph's puzzle of `day`, or None
+    outside the years TELEGRAPH_NUMBERS covers."""
+    x = day.toordinal()
+    for (a, na), (b, nb) in zip(TELEGRAPH_NUMBERS, TELEGRAPH_NUMBERS[1:]):
+        if a <= x <= b:
+            return na + (nb - na) * (x - a) / (b - a)
+    return None
+
+
+def bare_puzzle(title, day):
+    """Whether `title` is wholly the number of `day`'s Telegraph puzzle."""
+    m = BARE_NUMBER.search(title)
+    expected = m and day and telegraph_number(day)
+    return bool(expected) and abs(int(m.group(1).replace(",", "")) - expected) <= NUMBER_TOLERANCE
+
+
+def parse(text, day=None):
+    """The one puzzle number citation `text` prints, else None (no number, two different numbers, or another puzzle's).
+    `day`, a daily Telegraph (TGRH) page's date: a citation that is wholly "No. N" is its number when N is that date's (bare_puzzle)."""
     text = text or ""
+    if day and bare_puzzle(text, day):
+        return int(BARE_NUMBER.search(text).group(1).replace(",", ""))
     if not CROSSWORD.search(text) or OTHER.search(text):
         return None
     found = {int(re.sub(r"\D", "", m.group(1))) for m in NUMBER.finditer(text)}
     return found.pop() if len(found) == 1 else None
+
+
+def telegraph_day(row):
+    """The date of a sources row of a daily Telegraph page, else None (parse's `day`)."""
+    if row.get("prod") != "TGRH" or not row.get("date"):
+        return None
+    day = datetime.date.fromisoformat(row["date"])
+    return day if day.weekday() != 6 else None
 
 
 def of_rows(rows):
@@ -44,7 +87,7 @@ def of_rows(rows):
         if not row.get("grid", True) or OTHER.search(row.get("cited") or ""):
             continue
         grid = True
-        n = parse(row.get("cited"))
+        n = parse(row.get("cited"), telegraph_day(row))
         if n is not None:
             nums.add(n)
     return (next(iter(nums)) if len(nums) == 1 else None), grid
@@ -62,7 +105,7 @@ def names_no_puzzle(rows):
     12-19: 43 of the 72 empty-scan first reads of Gale Telegraph 1930s were such pages, 0 of 724 filed ones (0 of 529 Telegraph pages
     sampled from all years; 1 of 1,500 pages of every Gale paper)."""
     cited = [row for row in rows if isinstance(row, dict) and row.get("cited")] if isinstance(rows, list) else []
-    return bool(cited) and grid_rows(rows) == 0 and all(parse(row.get("cited")) is None for row in cited)
+    return bool(cited) and grid_rows(rows) == 0 and all(parse(row.get("cited"), telegraph_day(row)) is None for row in cited)
 
 
 #: The fixed day issues are counted from (any: only differences count).

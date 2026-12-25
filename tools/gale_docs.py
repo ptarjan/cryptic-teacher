@@ -29,6 +29,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+from gale_citation import bare_puzzle
 from gale_http import Chrome, click_headers, verifies
 
 CACHE = Path.home() / ".cache/gale_inbox/docs.json"
@@ -222,38 +223,6 @@ def crossword(prod, titles, number=None, sunday=False, day=None):
     of crosswords()."""
     cands = crosswords(prod, titles, number, sunday, day)
     return cands[0] if cands else None
-
-
-#: (date, the daily Telegraph's puzzle number that day): the corners of a
-#: straight-line fit to the 14,549 numbered titles Gale gave for 1932-2000,
-#: none of which is more than 10 off it (99.9% within 6).
-TELEGRAPH_NUMBERS = tuple((datetime.date.fromisoformat(d).toordinal(), n) for d, n in (
-    ("1932-02-12", 1980), ("1954-12-17", 9070), ("1955-03-25", 9152), ("1955-04-25", 9156),
-    ("1958-10-13", 10233), ("1970-03-12", 13771), ("1971-11-11", 14278), ("1987-02-03", 18983),
-    ("1989-07-20", 19750), ("2000-12-30", 23315)))
-#: How far a bare number may be from the fit: about two weeks of puzzles.
-NUMBER_TOLERANCE = 12
-#: A title that is wholly a number, "No. 4,428": the Telegraph's 1939-86 cryptic
-#: under half its clue heading. Also how other things are numbered, so it counts
-#: only when the number is the date's (bare_puzzle).
-BARE_NUMBER = re.compile(r"^\W*no\b\.?\s*(\d{1,2},?\d{3})\W*$", re.IGNORECASE)
-
-
-def telegraph_number(day):
-    """About the number of the daily Telegraph's puzzle of `day`, or None
-    outside the years TELEGRAPH_NUMBERS covers."""
-    x = day.toordinal()
-    for (a, na), (b, nb) in zip(TELEGRAPH_NUMBERS, TELEGRAPH_NUMBERS[1:]):
-        if a <= x <= b:
-            return na + (nb - na) * (x - a) / (b - a)
-    return None
-
-
-def bare_puzzle(title, day):
-    """Whether `title` is wholly the number of `day`'s Telegraph puzzle."""
-    m = BARE_NUMBER.search(title)
-    expected = m and day and telegraph_number(day)
-    return bool(expected) and abs(int(m.group(1).replace(",", "")) - expected) <= NUMBER_TOLERANCE
 
 
 def crosswords(prod, titles, number=None, sunday=False, day=None):
