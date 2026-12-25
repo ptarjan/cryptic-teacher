@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-17",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 28 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "30 entries, 56 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
   "printed": {
    "1-across": "MONKEYJACKET",
    "2-down": "OBLIQUE",
@@ -48,8 +48,21 @@
    "28-across": "MUSIC",
    "29-across": "PRIVATEER",
    "30-across": "THREADNEEDLE"
+  },
+  "reopened": {
+   "23-down": "FLARE"
+  },
+  "looked": {
+   "23-down": {
+    "answer": "FLARE",
+    "sure": 50,
+    "flag": true
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "asymmetric": true,
  "entries": [
   {
@@ -70,7 +83,43 @@
      }
     ]
    },
-   "solution": "MONKEYJACKET"
+   "solution": "MONKEYJACKET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "£500 coat?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "£500",
+       "at": 0,
+       "gives": "MONKEY",
+       "note": "a monkey is British slang for five hundred pounds"
+      },
+      {
+       "words": "coat",
+       "at": 5,
+       "gives": "JACKET",
+       "note": "a jacket is a short coat"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A shopper is startled by the price tag on an expensive coat.",
+     "walkthrough": "The slang sum comes from British betting talk. The whole clue serves as the definition: a garment that, read by its slang, ought to cost that much.",
+     "definitionFit": "This is a sailor's short, close-fitting garment, and its first word happens to be slang for the price."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "£500"
+    }
+   }
   },
   {
    "number": 2,
@@ -84,7 +133,34 @@
     "text": "Describing, perhaps, the Tower of Pisa",
     "enumeration": "7"
    },
-   "solution": "OBLIQUE"
+   "solution": "OBLIQUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Describing, perhaps, the Tower of Pisa",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Describing, perhaps, the Tower of Pisa",
+       "at": 0,
+       "note": "the Italian tower is famous for its tilt, so an adjective for a slanting line would describe it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is giving an account of a famous Italian landmark.",
+     "walkthrough": "'Describing' asks for an adjective that would suit the tower, not for a person giving an account of it.",
+     "definitionFit": "The famous Italian landmark leans, and this adjective means slanting or neither upright nor level."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Describing"
+    }
+   }
   },
   {
    "number": 3,
@@ -98,7 +174,35 @@
     "text": "A kindle is decidedly!",
     "enumeration": "9"
    },
-   "solution": "KITTENISH"
+   "solution": "KITTENISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A kindle is decidedly!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A kindle is decidedly!",
+       "at": 0,
+       "note": "a kindle is an old collective noun for a litter of young cats, so the adjective is one that suits them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something about a kindle is said to be beyond dispute.",
+     "walkthrough": "'Kindle' looks like the verb for lighting a fire. Here it is a noun, the old word for a litter of young cats.",
+     "definitionFit": "A kindle is a litter of young cats, so playful, cat-like behaviour is just what it shows."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "kindle"
+    }
+   }
   },
   {
    "number": 4,
@@ -112,7 +216,39 @@
     "text": "What does it offer more than a gay change ?",
     "enumeration": "8"
    },
-   "solution": "YATAGHAN"
+   "solution": "YATAGHAN",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "What does it offer more",
+       "at": 0,
+       "note": "asks what else there is to be had, implying that a rearrangement is the only thing on offer"
+      },
+      {
+       "text": "change",
+       "at": 35,
+       "note": "a change means the letters are altered in their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "than a gay",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether a cheerful diversion has any deeper benefit.",
+     "walkthrough": "No word defines the answer, a Turkish sword with a curved blade and no guard. The clue simply asks what it holds beyond a change of three of its words."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
+   }
   },
   {
    "number": 5,
@@ -126,7 +262,34 @@
     "text": "Daisy was implored to give hers",
     "enumeration": "6"
    },
-   "solution": "ANSWER"
+   "solution": "ANSWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Daisy was implored to give hers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Daisy was implored to give hers",
+       "at": 0,
+       "note": "in an old music-hall song a suitor begs Daisy for her reply to his marriage proposal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman named Daisy is begged to hand over something of her own.",
+     "walkthrough": "The song is 'Daisy Bell', the one about a bicycle made for two, with its line 'Daisy, Daisy, give me your answer, do'.",
+     "definitionFit": "The suitor in the song wants a reply to his proposal, and pleads with Daisy to give it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Daisy"
+    }
+   }
   },
   {
    "number": 6,
@@ -140,7 +303,44 @@
     "text": "In the North they think nothing of this whip",
     "enumeration": "5"
    },
-   "solution": "KNOUT"
+   "solution": "KNOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this whip",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "KNOUT",
+     "indicators": [
+      {
+       "text": "In the North they think",
+       "at": 0,
+       "note": "points to how a word comes across in northern England, so a word is taken as it sounds there"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nothing",
+       "at": 24,
+       "gives": "NOWT",
+       "note": "nowt is the northern English word for nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People in northern England have a low opinion of a whip.",
+     "walkthrough": "'Think nothing of' looks like one phrase meaning 'despise', but 'nothing' is a separate word to be put into northern English speech.",
+     "definitionFit": "This was a heavy scourge used for flogging criminals in imperial Russia."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "nothing"
+    }
+   }
   },
   {
    "number": 7,
@@ -154,7 +354,35 @@
     "text": "Bridges had a will of, beauty",
     "enumeration": "9"
    },
-   "solution": "TESTAMENT"
+   "solution": "TESTAMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bridges had a will of, beauty",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bridges had a will of, beauty",
+       "at": 0,
+       "note": "Robert Bridges was a poet, and a will is a legal document; his long poem has a formal word for one in its title"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some river crossings seem to have a lovely determination of their own.",
+     "walkthrough": "Robert Bridges was Britain's Poet Laureate, and his long poem of 1929 is 'The Testament of Beauty'. The capital on 'Bridges' is hidden by its place at the start.",
+     "definitionFit": "A will is a legal declaration of last wishes, and this formal word for it begins the title of Bridges's poem."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Bridges"
+    }
+   }
   },
   {
    "number": 8,
@@ -168,7 +396,34 @@
     "text": "Milton's engine was ready to do it once",
     "enumeration": "5"
    },
-   "solution": "SMITE"
+   "solution": "SMITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Milton's engine was ready to do it once",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Milton's engine was ready to do it once",
+       "at": 0,
+       "note": "in Milton's poem Lycidas a two-handed engine stands at the door, prepared to strike one blow and no more"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A machine owned by Milton was on one occasion prepared to work.",
+     "walkthrough": "The lines in 'Lycidas' are 'But that two-handed engine at the door / Stands ready to smite once, and smite no more'.",
+     "definitionFit": "In Lycidas the engine is poised to strike, and this is the poem's old verb for a heavy blow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "engine"
+    }
+   }
   },
   {
    "number": 9,
@@ -182,7 +437,54 @@
     "text": "A hundred 'and fifty-one with the tens wrong",
     "enumeration": "7"
    },
-   "solution": "CLIENTS"
+   "solution": "CLIENTS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 25,
+       "note": "with adds the next piece on to the one before"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A hundred 'and fifty-one",
+       "at": 0,
+       "gives": "CLI",
+       "note": "in Roman numerals 151 is C for a hundred, L for fifty and I for one"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wrong",
+         "at": 39,
+         "note": "wrong means not as it should be, so the letters are out of their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the tens",
+         "at": 30,
+         "gives": "TENS",
+         "note": "the clue's own word 'tens' supplies these letters"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has made a mistake in the tens column of a sum.",
+     "walkthrough": "'Tens' looks like the column of figures in a sum, but it is only a word to be used as letters. No word defines the answer: people who use a professional's services."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tens"
+    }
+   }
   },
   {
    "number": 10,
@@ -196,7 +498,32 @@
     "text": "Smile at it (anag.)",
     "enumeration": "9"
    },
-   "solution": "MILITATES"
+   "solution": "MILITATES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "(anag.)",
+       "at": 12,
+       "note": "short for anagram, a plain label telling the solver to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Smile at it",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Some clues of this period gave only the letters and the label, with no definition. The answer means 'tells against', as in evidence that counts against a case."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -210,7 +537,43 @@
     "text": "The bird is infested, but disguises it",
     "enumeration": "5"
    },
-   "solution": "OUSEL"
+   "solution": "OUSEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "but disguises it",
+       "at": 22,
+       "note": "a disguise changes how something looks, so the letters appear in a different arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "is infested",
+       "at": 9,
+       "gives": "LOUSE",
+       "note": "whoever is infested is carrying a louse"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird has parasites but manages to conceal the fact.",
+     "walkthrough": "The letters to rearrange are not printed: first name the parasite that the infested bird would have. Solvers today would expect to see the letters in the clue.",
+     "definitionFit": "This is an old name for the blackbird, now used mostly of its mountain relative."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "disguises"
+    }
+   }
   },
   {
    "number": 12,
@@ -224,7 +587,34 @@
     "text": "Mis-quote",
     "enumeration": "5"
    },
-   "solution": "TOQUE"
+   "solution": "TOQUE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Mis",
+       "at": 0,
+       "note": "the prefix mis- means wrongly, so the letters are set down in the wrong order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "quote",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The hyphen is the giveaway: it cuts 'misquote' into an instruction and the word it works on. There is no definition; the answer is a small brimless hat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Mis-quote"
+    }
+   }
   },
   {
    "number": 13,
@@ -244,7 +634,35 @@
      }
     ]
    },
-   "solution": "GREATDANE"
+   "solution": "GREATDANE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hamlet's so doggy !",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hamlet's so doggy !",
+       "at": 0,
+       "note": "Shakespeare's prince is a mighty figure from Elsinore, and the same description belongs to a very large breed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone remarks that the prince of Denmark has a canine manner.",
+     "walkthrough": "Hamlet is Prince of Denmark, so his nationality and his stature together supply the name of the breed.",
+     "definitionFit": "Hamlet is a celebrated prince of Denmark, and the same two words name a huge breed of hound."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "doggy"
+    }
+   }
   },
   {
    "number": 14,
@@ -258,7 +676,47 @@
     "text": "It's real with a townsman at the heart of it",
     "enumeration": "7"
    },
-   "solution": "RECITAL"
+   "solution": "RECITAL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 10,
+       "note": "with tells you that one thing is accompanied by another"
+      },
+      {
+       "text": "at the heart of it",
+       "at": 26,
+       "note": "something at the heart of a thing sits in its middle, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It's real",
+       "at": 0,
+       "gives": "REAL",
+       "note": "the clue says outright that the outer word is real"
+      },
+      {
+       "words": "a townsman",
+       "at": 15,
+       "gives": "CIT",
+       "note": "a cit is an old, slighting word for a citizen or townsman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something genuine turns out to have a city dweller at its centre.",
+     "walkthrough": "No word defines the answer, which is a solo concert or a telling-over of facts. The old word for a townsman is short for 'citizen'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heart"
+    }
+   }
   },
   {
    "number": 15,
@@ -285,7 +743,34 @@
     "text": "This zone of ours",
     "enumeration": "9"
    },
-   "solution": "TEMPERATE"
+   "solution": "TEMPERATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This zone of ours",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This zone of ours",
+       "at": 0,
+       "note": "the globe is divided into climatic belts, and Britain lies in the mild one between the tropics and the Arctic"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker lays claim to an area that belongs to a group.",
+     "walkthrough": "'Ours' means the readers of The Times, in Britain. The other belts of the globe are called torrid and frigid.",
+     "definitionFit": "Britain's belt of the globe has a mild climate, neither tropical nor polar."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "zone"
+    }
+   }
   },
   {
    "number": 17,
@@ -299,7 +784,48 @@
     "text": "Give 'em a French pen",
     "enumeration": "7"
    },
-   "solution": "EMPLUME"
+   "solution": "EMPLUME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Give 'em a French pen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Give",
+       "at": 0,
+       "note": "to give is to hand one thing to another, so the second piece is added to the first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "'em",
+       "at": 5
+      },
+      {
+       "words": "a French pen",
+       "at": 9,
+       "gives": "PLUME",
+       "note": "plume is the French word for a pen, and also for a feather"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone suggests handing over a writing instrument made in France.",
+     "walkthrough": "The French used the same word for a feather and the quill they wrote with, so to give people a French 'pen' is also to deck them with feathers.",
+     "definitionFit": "To give someone a feather is to adorn them with it, which is what this rare verb means."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pen"
+    }
+   }
   },
   {
    "number": 18,
@@ -313,7 +839,52 @@
     "text": "Trouble': over a.: broken point",
     "enumeration": "8"
    },
-   "solution": "ADOPTION"
+   "solution": "ADOPTION",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 10,
+       "note": "in a down entry, over means written above what comes next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Trouble",
+       "at": 0,
+       "gives": "ADO",
+       "note": "ado means fuss or trouble"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "a.: broken",
+         "at": 15,
+         "note": "something broken is in pieces, so the letters no longer stand in their usual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "point",
+         "at": 26
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is a quarrel over the snapped tip of something.",
+     "walkthrough": "'Over' suggests what the trouble is about, but it only gives the position in a down light. No word defines the answer, the act of taking up a child or a plan."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
+   }
   },
   {
    "number": 19,
@@ -327,7 +898,35 @@
     "text": "One of those who have eyes and see not",
     "enumeration": "6"
    },
-   "solution": "MURPHY"
+   "solution": "MURPHY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of those who have eyes and see not",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of those who have eyes and see not",
+       "at": 0,
+       "note": "the eyes are the buds on a vegetable, which cannot see with them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person is blind to what is in front of them, in the biblical phrase.",
+     "walkthrough": "The clue echoes the Bible's 'eyes have they, but they see not'. The answer is an old slang word for a potato, taken from a common Irish surname.",
+     "definitionFit": "It is slang for a potato, whose eyes are only sprouting buds."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "eyes"
+    }
+   }
   },
   {
    "number": 20,
@@ -341,7 +940,34 @@
     "text": "Come again!",
     "enumeration": "7"
    },
-   "solution": "REVISIT"
+   "solution": "REVISIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Come again!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Come again!",
+       "at": 0,
+       "note": "as a phrase this can ask someone to repeat a remark, but here it is an invitation to make a second call"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has not heard a remark and asks for it to be repeated.",
+     "walkthrough": "'Come again!' is often a request to repeat something. Take the words at face value and they are a host's farewell.",
+     "definitionFit": "To call on a place or person for a second time is to go back there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Come"
+    }
+   }
   },
   {
    "number": 21,
@@ -355,7 +981,45 @@
     "text": "Ada has a tiny following",
     "enumeration": "7"
    },
-   "solution": "ADAMITE"
+   "solution": "ADAMITE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "has",
+       "at": 4,
+       "note": "has joins one thing to another as its possession, setting the two side by side"
+      },
+      {
+       "text": "following",
+       "at": 15,
+       "note": "following means coming after, so one piece is placed behind the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ada",
+       "at": 0
+      },
+      {
+       "words": "a tiny",
+       "at": 8,
+       "gives": "MITE",
+       "note": "a mite is a tiny creature or a tiny amount"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman called Ada attracts only a very small band of supporters.",
+     "walkthrough": "'Following' suggests a group of fans, but it only gives the order. No word defines the answer, a member of an early sect that worshipped naked."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "following"
+    }
+   }
   },
   {
    "number": 22,
@@ -369,7 +1033,40 @@
     "text": "Shape of part of a chap's ear",
     "enumeration": "6"
    },
-   "solution": "SCAPHA"
+   "solution": "SCAPHA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ear",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Shape of part of",
+       "at": 0,
+       "note": "to shape something is to mould it into a new form, so these letters are moulded into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a chap's",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is considering the outline of a man's ear.",
+     "walkthrough": "The whole clue also describes the answer, the curved hollow just inside the rim of the outer ear; only its last word is left as the definition.",
+     "definitionFit": "It is the anatomist's name for a groove in the outer ear, so the last word gives the region."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Shape"
+    }
+   }
   },
   {
    "number": 23,
@@ -402,7 +1099,35 @@
      }
     ]
    },
-   "solution": "LOVINGCUP"
+   "solution": "LOVINGCUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No. doubt the one in which the poet only wanted a kiss",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No. doubt the one in which the poet only wanted a kiss",
+       "at": 0,
+       "note": "Ben Jonson asked Celia to leave a kiss in the vessel, and he would not look for wine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet has modest romantic hopes and asks for nothing beyond a kiss.",
+     "walkthrough": "The poem is Ben Jonson's 'To Celia', which begins 'Drink to me only with thine eyes'. The answer is a large two-handled vessel passed round at banquets.",
+     "definitionFit": "Jonson wanted a kiss left in his drinking vessel, so an affectionate name suits it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "one"
+    }
+   }
   },
   {
    "number": 25,
@@ -416,7 +1141,31 @@
     "text": "A more pleasant person from the Riviera ?",
     "enumeration": "5"
    },
-   "solution": "NICER"
+   "solution": "NICER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A more pleasant",
+      "at": 0,
+      "meaning": "kinder or more agreeable, a comparative adjective"
+     },
+     {
+      "text": "person from the Riviera",
+      "at": 16,
+      "meaning": "an inhabitant of a resort on the French Mediterranean coast, formed with the ending -er as in Londoner"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone from the south of France is better company than others.",
+     "walkthrough": "The second meaning is an invented one: add '-er' to the city of Nice as you would to London. It is pronounced differently from the everyday comparative.",
+     "definitionFit": "One sense is the comparative for something more agreeable; the other is a made-up name for a resident of a French resort."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "person"
+    }
+   }
   },
   {
    "number": 26,
@@ -430,7 +1179,34 @@
     "text": "Always : to be found among those who live a selfish life.",
     "enumeration": "5"
    },
-   "solution": "EASEL"
+   "solution": "EASEL",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Always : to be found among",
+       "at": 0,
+       "note": "to be found among other things is to lie in their midst, so the letters sit in a run within the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "those who live a selfish life",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A certain kind of person is always in the company of egotists.",
+     "walkthrough": "No word defines the answer, which is a painter's stand. 'Always' only stresses that the word is there whenever the phrase is written."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "found"
+    }
+   }
   },
   {
    "number": 27,
@@ -444,7 +1220,34 @@
     "text": "Hamlet's father's spirit appeared in it complete.",
     "enumeration": "5"
    },
-   "solution": "STEEL"
+   "solution": "STEEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hamlet's father's spirit appeared in it complete.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hamlet's father's spirit appeared in it complete.",
+       "at": 0,
+       "note": "the ghost in the play walks in full armour, and Hamlet names the metal with the word 'complete' before it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The old king's ghost shows itself whole in some unnamed place.",
+     "walkthrough": "Hamlet asks the ghost why it comes 'again in complete steel'. 'Complete' belongs with the metal, not with the spirit.",
+     "definitionFit": "The ghost wears full armour, and this is the metal Hamlet names when he speaks to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "complete"
+    }
+   }
   },
   {
    "number": 28,
@@ -458,7 +1261,33 @@
     "text": "\"I will play the swan and die in ----\" (Othello)",
     "enumeration": "5"
    },
-   "solution": "MUSIC"
+   "solution": "MUSIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"I will play the swan and die in ----\" (Othello)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"I will play the swan and die in ----\" (Othello)",
+       "at": 0,
+       "note": "a quotation with its last word left out; the swan was said to sing just before its death"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A character in Shakespeare's play vows to die as a swan does.",
+     "walkthrough": "Emilia speaks the line as she dies in the last scene of Othello. A plain quotation clue, with no wordplay to take apart.",
+     "definitionFit": "Emilia dies singing, as the swan of legend does, so the missing word is what song is made of."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -472,7 +1301,35 @@
     "text": "Ship providing means of receiving a confidence?",
     "enumeration": "9"
    },
-   "solution": "PRIVATEER"
+   "solution": "PRIVATEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ship providing means of receiving a confidence?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ship providing means of receiving a confidence?",
+       "at": 0,
+       "note": "a secret has to be told to a listening organ that nobody else shares, and the vessel's name sounds like one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vessel offers its passengers somewhere to share their secrets.",
+     "walkthrough": "The pun is on 'private ear', the thing you need to receive a confidence. No word signals the sound, so the question mark is the only warning.",
+     "definitionFit": "It was an armed vessel licensed by a government to attack enemy merchant shipping."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "receiving"
+    }
+   }
   },
   {
    "number": 30,
@@ -496,7 +1353,35 @@
    "group": [
     "30-across",
     "15-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Seamstresses might live here with an eye to business",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Seamstresses might live here with an eye to business",
+       "at": 0,
+       "note": "the eye is the small hole a sewing worker must pass cotton through, and the address is in a business district"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dressmakers choose where to live with their trade in mind.",
+     "walkthrough": "The address is in the City of London, home of the Bank of England, which is why 'business' fits as well as the sewing.",
+     "definitionFit": "It is a real road in London's financial district, and its name describes the first job in sewing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "eye"
+    }
+   }
   }
  ]
 }
