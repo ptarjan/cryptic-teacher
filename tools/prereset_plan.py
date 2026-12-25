@@ -235,8 +235,15 @@ NIGHT_GUARD = 1.0
 # gave that spend to the burn (2026-12-09: others really 3-8 points an hour,
 # read as 0.8; a run read at 2.2 points an hour, really about 0.6), so the pace asked
 # for 4-6 runs where it needed about 15 and the window turned over at 77%. fit_spend
-# takes the two apart by how the meter moved as the burn's own tokens rose and fell
-# over the week: the points per token are the slope, everybody else's the intercept.
+# takes the unseen spend apart from the seen by how the meter moved over the week as all
+# the tokens on record rose and fell, the burn's, the bridge's and the cloud batches'
+# (cloud_burn.spend, from the usage each batch reports): the points per token are the
+# slope, one for all of them since a weight is a price, and the unseen spend the intercept.
+# A run at home costs its own tokens at that slope; everybody else's spend, the cloud's
+# with it, is the rest of the rise, so the two always add up to the meter.
+# The slope is not taken over the burn's tokens alone: the cloud lane works when the burn
+# does, so its spend read as the burn's (2026-12-25: 688M of cloud weight beside the burn's
+# 95M put a run at 1.35 points an hour, really about 0.2, and the night's cap at 1 run).
 # Six hours, not one: a one-hour window read a short spike (18-27 points an
 # hour) as the rate for the whole rest of the window, so the pacer found the
 # bridge alone would reach 99%, gave the burn 0, and the quota went unspent
@@ -292,6 +299,8 @@ MIN_RATE_WIDTH = 1.0
 # out 1. The transcript rate may be at most RATE_CAP_FACTOR times the log's
 # rate, and width-1 intervals count.
 RATE_CAP_FACTOR = 1.0
+# What a fit on file must have been made with to be read: these prices, and every token on record.
+FIT_STAMP = f"{token_prices.STAMP} all tokens"
 
 
 def ceiling(rushing=False):
@@ -768,17 +777,19 @@ def meter_rows(csv_text, start, end):
     return sorted(rows)
 
 
-def fit_spend(rows, burn, span=FIT_SPAN_S, least=RATE_MIN_LINES):
-    """(points an hour everything but the burn spends, points per burn token
-    weight): the least-squares line through the meter's rise over stretches of at
-    least `span` seconds between resets, against the burn's tokens in each. rows
-    are meter_rows', burn the burn's (epoch, weight)s. Everything else is whatever
-    the burn's tokens do not explain, so spend on other machines counts. None under
-    `least` stretches, or when the burn's tokens never varied enough to tell."""
-    burn = sorted(burn)
-    when = [t for t, _ in burn]
-    total = list(itertools.accumulate((w for _, w in burn), initial=0.0))
-    spans, begun, points = [], None, 0.0
+def fit_spend(rows, marks, span=FIT_SPAN_S, least=RATE_MIN_LINES):
+    """(points an hour everything but the burn spends, points per token weight):
+    the least-squares line through the meter's rise over stretches of at least
+    `span` seconds between resets, against all the tokens on record in each. rows
+    are meter_rows', marks spend_marks'. Everything else is whatever the burn's own
+    tokens at that slope do not explain: the bridge's, the cloud batches' and the
+    intercept, which is the spend no record here shows. None under `least`
+    stretches, or when the tokens never varied enough to tell."""
+    marks = sorted(marks, key=lambda m: m[2])
+    when = [t for _, _, t in marks]
+    total = list(itertools.accumulate((w for _, w, _ in marks), initial=0.0))
+    mine = list(itertools.accumulate((w if b else 0.0 for b, w, _ in marks), initial=0.0))
+    spans, begun, points, burn = [], None, 0.0, 0.0
     for (t0, p0), (t1, p1) in itertools.pairwise(rows):
         if begun is None:
             begun = t0
@@ -787,8 +798,9 @@ def fit_spend(rows, burn, span=FIT_SPAN_S, least=RATE_MIN_LINES):
             continue
         points += p1 - p0
         if t1 - begun >= span:
-            tokens = total[bisect.bisect_left(when, t1)] - total[bisect.bisect_left(when, begun)]
-            spans.append((tokens, (t1 - begun) / 3600, points))
+            lo, hi = bisect.bisect_left(when, begun), bisect.bisect_left(when, t1)
+            spans.append((total[hi] - total[lo], (t1 - begun) / 3600, points))
+            burn += mine[hi] - mine[lo]
             begun, points = t1, 0.0
     if len(spans) < least:
         return None
@@ -798,10 +810,12 @@ def fit_spend(rows, burn, span=FIT_SPAN_S, least=RATE_MIN_LINES):
     det = ww * h - w * w
     if w <= 0 or p <= 0 or det <= 1e-6 * ww * h:
         return None
-    slope, rest = (wp * h - p * w) / det, (ww * p - w * wp) / det
+    slope, unseen = (wp * h - p * w) / det, (ww * p - w * wp) / det
     if slope <= 0:
         return None
-    return (rest, slope) if rest >= 0 else (0.0, p / w)
+    if unseen < 0:
+        slope = p / w
+    return max(0.0, p - slope * burn) / h, slope
 
 
 def slot_weight(lines, burn, now, hours=None, least=RATE_MIN_LINES):
@@ -1344,16 +1358,19 @@ def cpu_load(state_path):
 
 
 def spend_marks(now, window):
-    """(meter_rise, transcript_marks' marks, its run-hours) over the last `window`
-    seconds; the rise is None when the meter was not sampled lately."""
+    """(meter_rise, marks, the burn's run-hours) over the last `window` seconds: the
+    marks are transcript_marks' and, as not the burn's, the cloud batches'. The rise is
+    None when the meter was not sampled lately."""
+    import cloud_burn
     rise = meter_rise(_read(weekly_usage.SAMPLE_CSV_PATH), now - window, now)
     span = rise[1] * 3600 if rise else window
     config = Path(os.environ.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude")
-    return (rise, *transcript_marks(config / "projects", REPO, now - span, now))
+    marks, run_hours = transcript_marks(config / "projects", REPO, now - span, now)
+    return rise, marks + [(False, w, t) for w, t in cloud_burn.spend(now - span, now)], run_hours
 
 
 def burn_marks(marks):
-    """The burn's (epoch, token weight)s of transcript_marks' marks."""
+    """The burn's (epoch, token weight)s of spend_marks' marks: its runs at home."""
     return [(t, w) for b, w, t in marks if b]
 
 
@@ -1395,7 +1412,7 @@ def bridge_spend(home, lines, now=None, hours=None, spawn=True):
         rate = capped_rate(rate, per_run_rate(lines))
     mean = bridge_mean(home, now, short, spawn, "rest" if fit else "rate")
     if not fit and week_rate(text) and mean_fresh(text, now, "rest"):
-        # Prices moved: the refit runs, and the last one's points (not its weights) still hold.
+        # Prices or the tokens fitted moved: the refit runs, and the last one's points (not its weights) stand.
         mean = other_mean(text, now)
         return Spend(max(short or 0.0, mean), mean, week_rate(text), True, False)
     return Spend(short, mean, rate, fit, False)
@@ -1409,7 +1426,7 @@ def other_mean(text, now):
 
 
 def local_split(rise, marks, run_hours):
-    """split_rates of the rise between this machine's own transcripts."""
+    """split_rates of the rise between the spend_marks: no spend is unseen."""
     return split_rates(rise, sum(w for b, w, _ in marks if not b),
                        sum(w for b, w, _ in marks if b), run_hours)
 
@@ -1427,10 +1444,10 @@ def week_rate(text):
 def fitted(text):
     """(points per burn token weight, token weight a slot spends an hour) from a
     BRIDGE_MEAN_FILE's text, None for either it does not hold, and for both when it was
-    fitted at other prices (its weights are not the ones the transcripts give now)."""
+    fitted at other prices or to other tokens (FIT_STAMP)."""
     try:
         rec = json.loads(text)
-        if rec.get("prices") != token_prices.STAMP:
+        if rec.get("prices") != FIT_STAMP:
             return None, None
         return tuple(float(rec[k]) if rec.get(k) else None for k in ("per_weight", "slot_weight"))
     except (TypeError, ValueError, AttributeError):
@@ -1480,7 +1497,7 @@ def bridge_mean(home, now, short, spawn=True, key="rate"):
     got = mean_fresh(_read(path), now, key)
     # A file from before the fit (no per_weight, not even null) or at other prices is measured again at once.
     if spawn and (got is None or got[1] > BRIDGE_MEAN_TTL_S or '"per_weight"' not in _read(path)
-                  or f'"prices": "{token_prices.STAMP}"' not in _read(path)):
+                  or f'"prices": "{FIT_STAMP}"' not in _read(path)):
         lock = Path(str(path) + ".lock")
         tries = 0
         try:
@@ -1508,9 +1525,9 @@ def bridge_mean(home, now, short, spawn=True, key="rate"):
 
 def refresh_bridge_mean(home):
     """--refresh-bridge-mean HOME: measure everything but the burn over
-    BRIDGE_MEAN_WINDOW_S, the burn's points per token (fit_spend) and its tokens per
+    BRIDGE_MEAN_WINDOW_S, the points per token (fit_spend) and the burn's tokens per
     slot-hour, into HOME's BRIDGE_MEAN_FILE (whole, so no reader sees half). "rate" is
-    the local transcripts' split, which the fit's "rest" replaces wherever the burn's
+    the recorded tokens' split, which the fit's "rest" replaces wherever the burn's
     rate is the fit's too (bridge_spend), so the two always come from one estimate;
     with no fit "rest" and "per_weight" are null. The last known slot_weight is kept
     while the log holds too few intervals for a new one."""
@@ -1533,13 +1550,13 @@ def refresh_bridge_mean(home):
     burn = burn_marks(marks)
     rows = meter_rows(_read(weekly_usage.SAMPLE_CSV_PATH), now - BRIDGE_MEAN_WINDOW_S, now)
     rate, _ = local_split(rise, marks, run_hours)
-    rest, per_weight = fit_spend(rows, burn) or (None, None)
+    rest, per_weight = fit_spend(rows, marks) or (None, None)
     lines = (_read(Path(home) / ".prereset.debug.log") or "").splitlines()
     slot = slot_weight(lines, burn, now) or fitted(_read(path))[1]
     path = Path(home) / BRIDGE_MEAN_FILE
     tmp = path.with_name(path.name + ".tmp")
     tmp.write_text(json.dumps({"at": now, "rate": rate, "rest": rest, "per_weight": per_weight,
-                               "slot_weight": slot, "prices": token_prices.STAMP}) + "\n")
+                               "slot_weight": slot, "prices": FIT_STAMP}) + "\n")
     tmp.replace(path)
     with contextlib.suppress(OSError):
         os.unlink(str(path) + ".lock")  # a file stands: the next start waits for its TTL, not a back-off

@@ -864,6 +864,34 @@ def record_usage(batch):
     return bool(report)
 
 
+def as_usage(row):
+    """One model's row of a report's usage as a transcript's `usage`, which token_prices reads."""
+    return {"input_tokens": row["input"], "output_tokens": row["output"], "cache_read_input_tokens": row["cache_read"],
+            "cache_creation": {"ephemeral_5m_input_tokens": row["cache_5m"], "ephemeral_1h_input_tokens": row["cache_1h"]}}
+
+
+def spend(start, end):
+    """[(token weight, epoch)] of what the batches spent in [start, end], from the usage they reported: each batch's
+    weight spread evenly, a mark a minute, from its start to its report. A batch with no report yet is not in it."""
+    import token_prices
+    sent, said = {}, {}
+    for r in log_rows():
+        if r.get("event") == "sent":
+            sent.setdefault(r["batch"], r["at"])
+        elif r.get("event") == "usage":
+            said[r["batch"]] = r
+    out = []
+    for batch, r in said.items():
+        begun, done = sent.get(batch, r["at"]), r["at"]
+        if done < start or begun > end:
+            continue
+        weight = sum(token_prices.total_weight(u["model"], as_usage(u)) for u in r["usage"])
+        n = max(1, round((done - begun) / 60))
+        out += [(weight / n, at) for i in range(n)
+                if start <= (at := begun + (i + 0.5) * (done - begun) / n) <= end]
+    return out
+
+
 def landed_there(batch, job, listed, said):
     """A result a GitHub runner has published (cloud_landings.py): on the log, what the home burn does for a puzzle it
     commits left to its shell (cloud_lane.sh cloud_published), and its lease held until this tree has it. `said` is

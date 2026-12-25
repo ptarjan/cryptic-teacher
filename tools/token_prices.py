@@ -5,6 +5,7 @@
     total_cost(model, usage)  # the same for a whole session's summed usage
     weight(model, usage)  # the same dollars in units of an uncached $5/MTok input token;
                           # a model with no row is priced as its family's current one, as Opus if none
+    total_weight(model, usage)  # the same for a whole session's summed usage
     price(model)          # the row ($/MTok: input, output, cache read, 5-minute write, 1-hour write), or None
 
 Source: https://platform.claude.com/docs/en/about-claude/pricing (read 2026-12-22). A dated id
@@ -86,8 +87,10 @@ def total_cost(model, usage):
     """The dollars a whole session's summed usage cost, None when the model has no row. A long prompt's rate is per
     request, which a total cannot show, so the total is priced at the base row."""
     row = price(model)
-    if row is None:
-        return None
+    return None if row is None else _total_dollars(row, usage)
+
+
+def _total_dollars(row, usage):
     cc = usage.get("cache_creation") or {}
     return ((usage.get("input_tokens") or 0) * row[0] + (usage.get("output_tokens") or 0) * row[1]
             + (usage.get("cache_read_input_tokens") or 0) * row[2] + (cc.get("ephemeral_5m_input_tokens") or 0) * row[3]
@@ -97,7 +100,15 @@ def total_cost(model, usage):
 def weight(model, usage):
     """A message's tokens at list price, relative to an uncached input token at WEIGHT_UNIT $/MTok.
     A model with no row costs as its family's current one, as Opus when it names none."""
-    key = _id(model)
-    if key not in PRICES:
-        key = CURRENT[next((f for f in CURRENT if f in (model or "")), "opus")]
+    key = _priced_as(model)
     return _dollars(key, PRICES[key], usage) * 1e6 / WEIGHT_UNIT
+
+
+def total_weight(model, usage):
+    """weight() of a whole session's summed usage, at the base row as total_cost."""
+    return _total_dollars(PRICES[_priced_as(model)], usage) * 1e6 / WEIGHT_UNIT
+
+
+def _priced_as(model):
+    key = _id(model)
+    return key if key in PRICES else CURRENT[next((f for f in CURRENT if f in (model or "")), "opus")]

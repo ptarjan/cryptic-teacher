@@ -14,6 +14,8 @@ import sys
 import tempfile
 from pathlib import Path
 
+os.environ["CT_CLOUD_DIR"] = tempfile.mkdtemp()
+import cloud_burn
 import prereset_plan as P
 
 fails = 0
@@ -61,7 +63,7 @@ for i in range(96 * 12):  # four days in 5-minute steps, the burn's tokens risin
     t = t0 + i * 300
     tokens = [0.0, 0.5e6, 1.5e6, 3e6][i // 36 % 4]
     if tokens:
-        burn.append((t + 150, tokens))
+        burn.append((True, tokens, t + 150))
     pct += PER_TOKEN * tokens + REST / 12
     if pct >= 99:
         pct = 0.0
@@ -70,9 +72,62 @@ rest, per_token = P.fit_spend(rows, burn)
 check(f"the fit finds the unseen spend ({rest:.2f} pts/h) and the burn's points per token "
       f"({per_token * 1e6:.3f} a million)", abs(rest - REST) < 0.5 and abs(per_token - PER_TOKEN) < 0.03e-6)
 check("too few stretches: no fit", P.fit_spend(rows[:60], burn) is None)
-check("a burn that never ran: no fit", P.fit_spend(rows, []) is None)
-steady = [(t0 + i * 300 + 150, 1e6) for i in range(96 * 12)]
-check("a burn that never varied: no fit", P.fit_spend([(t0 + i * 300, float(i % 90)) for i in range(96 * 12)], steady) is None)
+check("no tokens on record: no fit", P.fit_spend(rows, []) is None)
+steady = [(True, 1e6, t0 + i * 300 + 150) for i in range(96 * 12)]
+check("tokens that never varied: no fit", P.fit_spend([(t0 + i * 300, float(i % 90)) for i in range(96 * 12)], steady) is None)
+
+# 12-25: the cloud batches' spend is on no transcript here, and they work when the burn does. With the slope over the
+# burn's tokens alone it read as the burn's: a run at 1.35 points an hour, and one run allowed where two were.
+# That week in two-hour steps, in millions of token weight an hour (the burn's, others here, the cloud's) at PRICE
+# points each, and UNSEEN points an hour from elsewhere: five days with no burn, a day and a half of it, mostly
+# beside the cloud, a quiet stretch, and both starting again.
+PRICE, UNSEEN, SLOT = 0.145e-6, 1.6, 1.5e6
+OTHERS = [4.4, 3.5, 6.4, 1.8, 4.6, 2.1, 1.5, 1.0, 9.5, 5.7, 2.0, 2.5]
+week = [(0.0, OTHERS[i % 12], 0.0) for i in range(60)]
+week += [(1.6, 6.7, 0.0)] * 6 + [(2.8, 4.0, 24.0)] * 3 + [(3.6, 9.2, 47.7)] * 3 + [(3.0, 4.1, 37.1)] * 3
+week += [(1.3, 8.4, 1.0)] * 3 + [(0.0, 0.7, 0.0)] * 5 + [(1.5, 1.5, 12.9)]
+marks, usage_rows, cloud, used = [], [(t0, 0.0)], [], 0.0
+for i, step in enumerate(week):
+    begun = t0 + i * 7200
+    if step[2]:
+        cloud.append((begun, step[2] * 2e6))
+    for j in range(24):
+        t = begun + j * 300
+        marks += [(True, step[0] * 1e6 / 12, t + 150), (False, step[1] * 1e6 / 12, t + 150)]
+        used += (sum(step) * 1e6 * PRICE + UNSEEN) / 12
+        usage_rows.append((t + 300, float(int(used % 100))))
+end = usage_rows[-1][0]
+(cloud_burn.root() / "log.jsonl").write_text("".join(json.dumps(row) + "\n" for at, weight in cloud for row in (
+    {"at": at, "event": "sent", "batch": f"b{at}", "id": "x-1"},
+    {"at": at, "event": "sent", "batch": f"b{at}", "id": "x-2"},
+    # an Opus 5.6 output token is $20 a million, a weight of 4
+    {"at": at + 7200, "event": "usage", "batch": f"b{at}", "id": "", "clues": {}, "usage": [
+        {"model": "claude-opus-5-6", "input": 0, "cache_read": 0, "cache_5m": 0, "cache_1h": 0, "output": weight / 4}]})))
+check("the cloud's spend is what its batches reported",
+      abs(sum(w for w, _ in cloud_burn.spend(t0, end)) / sum(w for _, w in cloud) - 1) < 1e-6)
+half = cloud_burn.spend(cloud[0][0] + 3600, cloud[0][0] + 7200)
+check("spread over the time each was out", abs(sum(w for w, _ in half) / (cloud[0][1] / 2) - 1) < 0.02)
+alone = P.fit_spend(usage_rows, [m for m in marks if m[0]])[1] * SLOT
+check(f"over the burn's tokens alone a run reads {alone:.2f} points an hour, over 3 times its own", alone > 3 * PRICE * SLOT)
+P.weekly_usage.SAMPLE_CSV_PATH = os.path.join(os.environ["CT_CLOUD_DIR"], "usage.csv")
+Path(P.weekly_usage.SAMPLE_CSV_PATH).write_text("".join(f"{t},seven_day,{p},0\n" for t, p in usage_rows))
+P.transcript_marks = lambda _projects, _cwd, since, until: ([m for m in marks if since <= m[2] <= until], 2.0)
+P.time.time = lambda: end
+pools = [f"  weekly 1% -> 1% in 0.083h at width 1.0 (pool of 1, ended {end - 300 * i})" for i in reversed(range(24))]
+with tempfile.TemporaryDirectory() as tmp:
+    (Path(tmp) / ".prereset.debug.log").write_text("\n".join(pools))
+    P.refresh_bridge_mean(tmp)
+    spend = P.bridge_spend(tmp, pools, end, 100, spawn=False)
+check(f"beside a busy cloud a run at home still reads its own spend ({spend.rate:.2f} pts/h)",
+      spend.fit and abs(spend.rate / (PRICE * SLOT) - 1) < 0.15)
+hours = len(week) * 2
+at_home = PRICE * sum(w for mine, w, _ in marks if mine) / hours
+check(f"the cloud's is everybody else's ({spend.mean:.2f} pts/h), and the two add up to the meter",
+      abs(spend.mean + at_home - used / hours) < 0.25)
+others = sum(PRICE * 1e6 * (step[1] + step[2]) + UNSEEN for step in week[-3:]) / 3
+check(f"in the short rate too ({spend.short:.2f} pts/h, really {others:.2f})", abs(spend.short - others) < 0.4)
+caps = [P.overnight_cap(10, end, end + 22 * 3600, rate, 1.5, end + 14 * 3600) for rate in (spend.rate, alone)]
+check(f"the night allows {caps[0]} runs, not {caps[1]}", caps[0] >= 2 > caps[1])
 
 # A slot is one of the pool asked for: the 45 in flight are mostly finished runs waiting to commit.
 line = "  weekly 1% -> 2% in 0.083h at width {} (pool of {}, ended {})"
@@ -111,11 +166,13 @@ check(f"others at 7 of 5 an hour: no more than they spend themselves ({high:.0f}
 with tempfile.TemporaryDirectory() as tmp:
     path = Path(tmp) / P.BRIDGE_MEAN_FILE
     path.write_text(json.dumps({"at": now - 60, "rate": 0.8, "rest": 4.8, "per_weight": 2e-7, "slot_weight": 3e6,
-                                "prices": P.token_prices.STAMP}))
+                                "prices": P.FIT_STAMP}))
     check("the fit's own rest is projected with it", P.bridge_mean(Path(tmp), now, peak, spawn=False, key="rest") == 4.8)
     check("the split's rate without it", P.bridge_mean(Path(tmp), now, peak, spawn=False) == 0.8)
     check("the fit is read back", P.fitted(path.read_text()) == (2e-7, 3e6))
     check("a fit at other prices is not read", P.fitted(json.dumps(dict(json.loads(path.read_text()), prices="old"))) == (None, None))
+    check("nor one over the burn's tokens alone",
+          P.fitted(json.dumps(dict(json.loads(path.read_text()), prices=P.token_prices.STAMP))) == (None, None))
     check("nor one from before the prices were stamped",
           P.fitted(json.dumps({k: v for k, v in json.loads(path.read_text()).items() if k != "prices"})) == (None, None))
 check("no fit in an older file", P.fitted(json.dumps({"at": now, "rate": mean})) == (None, None))
@@ -154,7 +211,7 @@ with tempfile.TemporaryDirectory() as tmp:
     P.awake.load = lambda *_a, **_k: {"span": (22.5, 30.5), "last": None}
     P.time.time = lambda: state["at"]
     measured = {"at": renews - 21 * HOUR, "rate": 0.54, "rest": 2.2, "per_weight": 4.25e-7, "slot_weight": 1e6,
-                "prices": P.token_prices.STAMP}
+                "prices": P.FIT_STAMP}
     for name, start, pct, short, want in [("the afternoon", renews - 20 * HOUR, 20, 0.3, 4),
                                           ("his night", renews - 13 * HOUR, 60, 2.2, 2)]:
         (home / P.BRIDGE_MEAN_FILE).write_text(json.dumps(measured))

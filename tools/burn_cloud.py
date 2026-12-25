@@ -24,10 +24,7 @@ DELIVERED = ("landed", "pending")   # the puzzles a batch's money bought
 
 def price(usage):
     """The dollars of a report's usage rows, None when a model has no price."""
-    costs = [token_prices.total_cost(u["model"], {
-        "input_tokens": u["input"], "output_tokens": u["output"], "cache_read_input_tokens": u["cache_read"],
-        "cache_creation": {"ephemeral_5m_input_tokens": u["cache_5m"], "ephemeral_1h_input_tokens": u["cache_1h"]}})
-        for u in usage]
+    costs = [token_prices.total_cost(u["model"], cloud_burn.as_usage(u)) for u in usage]
     return None if None in costs else sum(costs)
 
 
