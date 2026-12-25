@@ -61,7 +61,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1110,28 +1111,42 @@
       {
        "text": "in",
        "at": 5,
-       "note": "in shows that one piece sits inside another"
+       "note": "in puts one piece inside another"
       }
      ],
      "parts": [
       {
-       "words": "steam yacht",
-       "at": 8,
-       "gives": "SY",
-       "note": "SY is the ship prefix for a steam yacht"
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 20,
+         "note": "initially means at the start, so only the opening letter of each word is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "steam",
+         "at": 8
+        },
+        {
+         "words": "yacht",
+         "at": 14
+        }
+       ]
       },
       {
        "words": "Side",
        "at": 0,
        "gives": "TEAM",
-       "note": "a side in sport is a team"
+       "note": "a side is a team, as in football"
       }
      ]
     },
     "explanation": {
-     "surface": "One flank of an old pleasure vessel is dripping with moisture.",
-     "walkthrough": "The answer also appears openly across 'steam yacht', but the clue's 'Side in' does the work: TEAM inside SY.",
-     "definitionFit": "A window or bathroom full of vapour has water condensing on every surface."
+     "surface": "One part of a powered boat has had damp on its walls from the outset.",
+     "walkthrough": "'Steam' already holds most of the answer, which tempts you to use it whole; only its opening letter counts.",
+     "definitionFit": "A window or bathroom mirror covered in water vapour is misted over in this way."
     },
     "features": {
      "aptDefinition": false,
