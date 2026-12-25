@@ -123,6 +123,16 @@ same("...and marked as a word the blog does not give", new["solutions"].get("ref
 same("...so it counts as ours, not the blog's", (provenance.answer_sources(new)[1].get("3-across"),
      provenance.unverified(new)["ours"]), (None, 1))
 same("...with the file's provenance sound", provenance.check_answer_detail(new), [])
+
+# The blog's line read as our letters in another order (fodder, a reversal) is no disagreement; a pointer
+# read ("See ...") is no answer at all.
+new, _, marked, _ = grade(grid(), (Blog(), copy_of("EBE")))
+same("a reordering of our word is graded, not refuted",
+     ("3-across" in marked, new["solutions"]["graded"]["3-across"], new["solutions"].get("refuted")),
+     (True, "bigdave44", None))
+new, _, marked, _ = grade(grid(), (Blog(), copy_of("SEE")))
+same("a pointer read grades nothing", ("3-across" in marked, "3-across" in new["solutions"]["graded"]),
+     (False, False))
 same("so blind_misses.json has nothing for it", misses(), {})
 
 # A blog's typo the model got right is SOURCE_ANSWER_WRONG's: the copy is put

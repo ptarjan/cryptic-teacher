@@ -970,7 +970,7 @@ def judge(puzzle, rec, partial=False):
     for entry in puzzle["entries"]:
         old = (entry.get("solution") or "").strip()
         new = fill.get(entry_id(entry))
-        if old and new and old != new and sorted(old) == sorted(new):
+        if provenance.reordered(new, old):
             # The line shows the anagram's fodder ("MCC + (ARMY'S HIT)*"), not the
             # answer; the crossings below still hold the file's own to the rest.
             fill[entry_id(entry)] = old

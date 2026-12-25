@@ -1848,8 +1848,9 @@ def apply_majority(ours, verdicts):
 
 def copy_answers(ours, held_copies, found, lights):
     """{entry id: {origin: answer}} of what each copy answering on `ours`' grid says for the entry ids
-    `lights`."""
+    `lights`. A pointer read off the line (provenance.POINTER_READ) that is not our word is no answer."""
     grid = {where(e): groups.entry_id(e) for e in ours["entries"]}
+    ours_at = {groups.entry_id(e): e.get("solution") for e in ours["entries"]}
     said = defaultdict(dict)
     for a, rows in found:
         if "ANSWER" not in a.votes or any(m["class"] == "GRID" for m in rows):
@@ -1857,20 +1858,23 @@ def copy_answers(ours, held_copies, found, lights):
         theirs = next(t for b, t in held_copies if b is a)
         for e in theirs["entries"]:
             eid = grid.get(where(e))
-            if eid in lights and ballot(e, "ANSWER") is not None:
-                said[eid][a.origin_of(ours)] = ballot(e, "ANSWER")
+            word = ballot(e, "ANSWER")
+            if eid in lights and word is not None and (word == ours_at[eid]
+                                                       or not provenance.POINTER_READ.fullmatch(word)):
+                said[eid][a.origin_of(ours)] = word
     return said
 
 
 def mark_graded(puzzle, said):
     """Write `said` (copy_answers, of the lights now graded) into `puzzle`'s solutions, in place: each
-    light lists in solutions.graded the origins that answer the grid's word. Where none does (the
+    light lists in solutions.graded the origins that answer the grid's word, or its letters in another
+    order (provenance.reordered). Where none does (the
     crossings refuted the copy and our guess stands) it lists those that answered, and
     solutions.refuted lists them too, so nothing counts the light as theirs."""
     final = {groups.entry_id(e): e.get("solution") for e in puzzle["entries"]}
     graded, refuted = {}, {}
     for eid, by in said.items():
-        agree = sorted(o for o, word in by.items() if word == final[eid])
+        agree = sorted(o for o, word in by.items() if word == final[eid] or provenance.reordered(word, final[eid]))
         graded[eid] = "+".join(agree or sorted(by))
         if not agree:
             refuted[eid] = graded[eid]

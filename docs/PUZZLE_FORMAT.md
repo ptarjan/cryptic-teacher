@@ -733,7 +733,8 @@ Other fields:
   page says counts the two apart: an origin in `provenance.WRITEUP_KINDS` alone is a write-up's word, any
   other origin the paper's (`provenance.answer_sources`).
 - `solutions.refuted` ({entry id: the copy's origin}) marks a graded light where no copy listed answers
-  the grid's word (the crossings refuted it, `cross_validate.mark_graded`): it counts as ours on a page.
+  the grid's word or its letters reordered (the crossings refuted it, `cross_validate.mark_graded`; a "See ..."
+  pointer read is no answer): it counts as ours on a page.
 - `solutions.hand` ({entry id: ISO date}) marks lights a person read off the paper's printed solution
   grid (`tools/hand_answers.py`). No reread, repair or merge changes or drops them. It is no solution
   detail (not in `provenance.SOLUTION_DETAIL`), so any origin carries it, and `provenance.derive` keeps

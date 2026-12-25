@@ -716,6 +716,16 @@ def printed_answers(puzzle):
     return key_corrected(puzzle.get("id"), (puzzle.get("solutions") or {}).get("printed") or {})
 
 
+def reordered(read, held):
+    """Whether `read`, off a write-up's line, is `held`'s letters in another order: the line shows the anagram's
+    fodder or a reversal, not another answer."""
+    return bool(read and held and read != held and sorted(read) == sorted(held))
+
+
+#: What a parser takes off a line that only points at another light ("See 5 across").
+POINTER_READ = re.compile(r"SEE[DN]?(?:ACROSS|DOWN|AC|DN)?")
+
+
 def refuted_lights(puzzle):
     """Entry id -> the copies whose answer there the crossings refuted (solutions.refuted): the word in
     the grid is ours, not theirs. {} when none."""
