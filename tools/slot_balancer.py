@@ -8,6 +8,8 @@ This module imports nothing from edition_queue at run time.
 """
 from typing import TYPE_CHECKING
 
+import hint_slot  # noqa: F401 - hint_picks imports it: loaded with the queue, so a change to it reloads the queue
+
 if TYPE_CHECKING:  # the names the methods below look up in edition_queue's globals (class_rebind)
     from edition_queue import (
         CLASS_PRIOR_RATE, CLASS_YIELD, CORRECTION_SLOTS, CORRECTS_HELD, DESKTOP_FLOOR_MB, DESKTOP_SESSION_MB,
@@ -15,10 +17,10 @@ if TYPE_CHECKING:  # the names the methods below look up in edition_queue's glob
         again_first, burn_gate_reader, collections, correcting_unit, corrections_held, cpu_only_unit,
         desktop_free, desktop_sessions, desktop_yielding, fa, feeding_scans, first_read_pages,
         first_read_work, fix_capped, fix_reread_gone, fix_share_open, fix_total, fix_yields_to_solutions,
-        idle_gate_reader, idle_relax_level, is_fix_reread, itertools, key_of, listener_free, local_cpu, log,
+        idle_gate_reader, idle_relax_level, is_fix_reread, itertools, key_of, ledger_retry, listener_free, local_cpu, log,
         mem_gate, mem_gate_reader, needs_vlm, never_read_floor, never_read_floor_held, never_read_unit,
         newest_first, newest_first_papers, non_times_held, non_times_unit, os, owed_reason, reads_class,
-        reason_cap_for, reason_trials, registered_texts, scan_band_key, scan_share, scan_widen_room,
+        reason_cap_for, reason_trials, registered_texts, scan_band_key, scan_queue, scan_share, scan_widen_room,
         serving_scan, slot_of, solution_unit, startable_fills, time, times_scan_room, times_scans_pending,
         times_startable, trial_stamps, vlm_drainer, vlm_feed_target, vlm_reader, vlm_spool_max,
         vlm_waiting_cap, warm_first,
@@ -28,6 +30,9 @@ if TYPE_CHECKING:  # the names the methods below look up in edition_queue's glob
 class _SlotBalancer:
     """How many units may start this pass: the unit ceiling, the per-reason, CPU-only and non-Times
     caps, and the CPU / RAM / VLM gates, each logged once as it binds."""
+
+    #: hint_picks' (queue, marks, marked units) of its last look, and how many of its own slots are free.
+    hint_memo, hint_free = (None, None, ()), 0
 
     def drainer_early(self):
         # A fresh image (a re-exec, a new slice) makes its first plan before the dispatch loop starts,
@@ -440,6 +445,41 @@ class _SlotBalancer:
         of 2,498 due PDFs started in 1.7 h."""
         return (v.get("kind") == "read" and slot_of(v) == "listener"
                 and sum(slot_of(w) == "listener" for _, (w, _) in self.units_running()) < LISTENER_BESIDE_TIMES)
+
+    def hint_picks(self):
+        """[(unit, key, slot)] of the reads that may start in the slots of their own for pages a request marks as blocking a
+        puzzle's hints (hint_slot), self.hint_free of them now. They go first in the walk and pass the caps that order reads;
+        the unit ceiling and the CPU, RAM and VLM gates hold them. Each is read whatever its row says ("force"). A marked
+        edition the plan lacks gets a unit here, so a mark waits for no plan."""
+        import local_mirror
+
+        import hint_slot
+        self.hint_free, marked = 0, hint_slot.marks()
+        if not marked:
+            return []
+
+        def unread(v):
+            paper = v["paper"]
+            try:
+                if paper not in self.stands:
+                    self.stands[paper] = ledger_retry(fa.standing, fa.FILERS[paper], self.cache)
+            except OSError:
+                return False  # the ledger did not answer: asked again next pass
+            row = self.stands[paper].get(v["rel"])
+            return row is None or scan_queue.read_before(row, scan_queue.when(marked[v["rel"]]))
+
+        running = sum(hint_slot.marked_read(v, marked, fa.FILERS) and unread(v) for _, (v, _at) in self.units_running())
+        self.hint_free = hint_slot.slots(mem_gate.unit_ceiling()) - running
+        if self.hint_free <= 0:
+            return []
+        if self.hint_memo[0] is not self.queue or self.hint_memo[1] is not marked:
+            planned = {u["rel"] for u in self.first + self.fresh_reads + self.reads if u.get("kind") == "read"}
+            made = [{"kind": "read", "paper": paper.key, "rel": rel, "reason": "annotation asked", "rank": 1, "needs": []}
+                    for rel, paper in ((rel, fa.filer_of(rel)) for rel in marked if rel not in planned) if paper]
+            units = [u for u in self.queue if hint_slot.marked_read(u, marked, fa.FILERS)] + local_mirror.ready_only(made)
+            self.hint_memo = (self.queue, marked, units)
+        return [({**u, "force": True}, key_of(u), slot_of(u)) for u in self.hint_memo[2]
+                if key_of(u) not in self.tried and unread(u)]
 
     def fix_held(self, v):
         """Whether the fix share refuses unit `v` now (the walk's fix-share gate)."""

@@ -389,7 +389,13 @@ class _RankPicker:
                  if reach >= 0 and not self.skip_walk else ())
         if reach >= 0 and not self.skip_walk and all(free.get(sl, 0) > 0 and self.last_of.get(sl, -1) >= 0 for sl in LOCAL_POOLS):
             order = share_local(list(order), {sl: self.pools[sl] - free[sl] for sl in LOCAL_POOLS}, tried)
-        for i, (u, ukey, uslot) in enumerate(order, -len(self.fill)):
+        # Pages whose hints wait go first, in slots of their own (hint_picks); their places in the queue stand as they were.
+        hints = self.hint_picks() if reach >= 0 and not self.skip_walk else []
+        hint_begun = set()  # begun from `hints` this walk: a unit still being briefed (PENDING) is not asked again below
+        for i, (u, ukey, uslot) in enumerate(itertools.chain(hints, order), -len(self.fill) - len(hints)):
+            hint = i < -len(self.fill)
+            if (hint and self.hint_free <= 0) or (hints and ukey in hint_begun):
+                continue
             if u is None:
                 continue
             if i > reach or self.media.held():
@@ -408,7 +414,8 @@ class _RankPicker:
                 self.tried.add(ukey)
                 continue
             trial = self.trial_pass(u)  # a trial read passes the class caps below (the memory, load and VLM gates still hold it)
-            if not trial and self.non_times_gate(u):
+            passes = trial or hint  # ... as does a read in the slots for pages whose hints wait
+            if not passes and self.non_times_gate(u):
                 # Times first: the slots left are for its scans and reads. A never-read read of another paper
                 # passes once the fix rereads (the Times' included) hold the share their yield earns: the
                 # slots past that share are the never-read reads', whichever paper. A fix reread of another paper
@@ -427,7 +434,7 @@ class _RankPicker:
                 # long FT scans found no puzzle while reads waited); one scan keeps measuring it.
                 self.gate_hits["scan yield"] = self.gate_hits.get("scan yield", 0) + 1
                 continue
-            own = trial or self.pool_slot(u)  # ... and one in the Listener pool's own slots passes the fix-reason caps
+            own = passes or self.pool_slot(u)  # ... and one in the Listener pool's own slots passes the fix-reason caps
             # (Fill picks too: a GPU-fill fix reread starts only inside the share, or as the one exploring read.)
             if not own and self.fix_held(u):
                 self.fix_capped_n += 1  # the fix rereads hold their share of slots by yield; never-read reads start
@@ -436,11 +443,11 @@ class _RankPicker:
             if not own and self.slot_owed(u):
                 self.gate_hits["fix slots owed"] = self.gate_hits.get("fix slots owed", 0) + 1
                 continue
-            if not trial and not uslot.startswith("fetch ") and self.reserve_held(u):
+            if not passes and not uslot.startswith("fetch ") and self.reserve_held(u):
                 self.reserve_hit = True  # the last slots are for reads that ask the VLM
                 self.gate_hits["slot reserve"] = self.gate_hits.get("slot reserve", 0) + 1
                 continue
-            if (not trial and self.cpu_cap is not None and self.cpu_live >= self.cpu_cap and cpu_only_unit(u) and ukey not in self.fill_keys
+            if (not passes and self.cpu_cap is not None and self.cpu_live >= self.cpu_cap and cpu_only_unit(u) and ukey not in self.fill_keys
                     and not self.feeder_scan(u) and not (self.listener_wide and uslot == "listener")):  # no VLM-asking read is due to keep slots for
                 self.cpu_capped = True  # the GPU is underfed: the rest of the ceiling is for reads that ask the VLM
                 self.gate_hits["cpu-only cap"] = self.gate_hits.get("cpu-only cap", 0) + 1
@@ -473,7 +480,7 @@ class _RankPicker:
                 if (u["paper"], u["rel"]) in self.unscanned and (u["paper"], u["rel"]) in self.scan_failed:
                     self.tried.add(ukey)
                 continue
-            if u["kind"] == "read" and self.read_gone(u):
+            if u["kind"] == "read" and not hint and self.read_gone(u):
                 # Read or rescanned since the plan: no fix reason is due of its row now, so its process would only say "not due".
                 self.tried.add(ukey)
                 log(f"read {u['rel']}: no fix reason is due of its row now, not started ({(u.get('reason') or '')[:60]})")
@@ -525,12 +532,17 @@ class _RankPicker:
             # Answers-linked rereads of one item go in one process: the setup is ~all of their cost.
             # (An edition of a batch that ended deferred is read alone from then on: one needing the VLM's
             # asks would end its whole batch again, the other editions unread.)
-            began = self.start(u, [] if ukey in self.unbatched else batch_mates(
+            began = self.start(u, [] if hint or ukey in self.unbatched else batch_mates(
                 u, self.read_cands, self.tried, self.busy | self.unbatched,
                 lambda v: not self.waits(v) and not self.vlm_waits(v) and key_of(v) not in self.firsts))
             if not began and began is not PENDING:
                 self.unscanned.add((u["paper"], u["rel"]))
                 continue
+            if hint:
+                self.hint_free -= 1
+                hint_begun.add(ukey)
+                if began is not PENDING:
+                    log(f"hint slot: started {u['rel']}, its page blocks a puzzle's hints")
             if ukey in self.fill_keys:
                 log(f"vlm feed: start {ukey[0]} {ukey[1]} {ukey[2]} ({u.get('reason') or 'rank ' + str(u['rank'])}; "
                     f"{len(self.queued)} asks spooled, target {vlm_feed_target()})")
