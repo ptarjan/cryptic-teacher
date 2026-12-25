@@ -1,5 +1,7 @@
 """trove_solution_ocr.drifted_framing and filled: the lattice fitted to the blocks is read only where the reader's are all
 off it, and only to fill lights the first reading left blank."""
+import _path  # puts tools/ on sys.path
+import _calls
 import numpy as np
 
 import trove_solution_ocr as tso
@@ -103,7 +105,7 @@ def test_a_grid_read_whole_is_returned_as_it_is_with_nothing_read():
 
 def test_a_listed_puzzle_read_short_is_due_once():
     import fix_reasons
-    import file_archive_org_puzzles  # noqa: F401  (the registry loads inside it)
+    import file_archive_org_puzzles  # the registry loads inside it
     reason = next(r for r in fix_reasons.registered().values() if r.text.startswith("solution grid read on a lattice off"))
     pid = sorted(reason.due.__globals__["PUZZLES"])[0]
 
@@ -135,3 +137,7 @@ def test_a_kept_reading_is_read_again_only_where_a_reason_names_it():
     assert not fa.drifted_stale({**short, "drifted": True}, d, number)
     assert not fa.drifted_stale({"stats": {"accepted": 30, "lights": 30}}, d, number)
     assert not fa.drifted_stale(short, d, 0)
+
+
+if __name__ == "__main__":
+    _calls.run(globals())

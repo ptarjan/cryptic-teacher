@@ -1,4 +1,6 @@
 """trove_solution_ocr.outread: a solution grid's word the readers' own letters do not bear goes blank."""
+import _path  # puts tools/ on sys.path
+import _calls
 import trove_solution_ocr as tso
 
 CELLS = [(0, 0), (0, 1), (0, 2), (0, 3)]
@@ -55,3 +57,7 @@ def test_only_the_doubted_lights_ask_the_classifier():
     everys = [dict(zip(CELLS, "DUFF"))]
     assert tso.outread_lights(lts, {(1, "across"): "DUFF"}, everys, [{}], None, glyphs_of)[0] == {}
     assert asked == []
+
+
+if __name__ == "__main__":
+    _calls.run(globals())
