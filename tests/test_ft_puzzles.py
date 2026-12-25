@@ -188,6 +188,24 @@ print("RUNON", unsplit_of("""<tr><td class=" fts-subgroup fts-clue">18, 23</td>
 <td class=" fts-subgroup"><div><span class=" fts-definition">Disgusting</span><span class=" fts-clue"> place repelled director (6)</span></div></td></tr>
 <tr class=" fts-subgroup"><td colspan=" 2"></td><td>PUT (‘place’) + reversal of DIR[ector].</td></tr>""", "ACROSS"))
 
+# An answer that is the word "ACROSS" or "DOWN" is no section heading, and a
+# heading after an unanswered clue of that length still is one.
+def answers(html):
+    return " ".join(f"{e['number']}{e['direction'][0]}={e['answer']}" for e in F.parse_entries(html)[0])
+def table(*rows):
+    return "<table>" + "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows) + "</table>"
+print("HEADWORDS", answers(table(
+    ["ACROSS"], ["5"], ["ACROSS"], ["A clue like this (6)"], ["10", "DWELL", "Lodge (5)"],
+    ["DOWN"], ["1"], ["DOWN"], ["9 across’ opposite (4)"], ["2", "SORE", "Sensitive (4)"],
+    ["20", "DOWN", "Fluffy and sad (4)"])))
+print("UNANSWERED", answers(table(
+    ["ACROSS"], ["29", "", "Feathers (4)"], ["DOWN"], ["1", "SORE", "Sensitive (4)"])))
+
+# Stray punctuation in an answer cell costs no answer.
+print("SLIPPED", answers(table(
+    ["ACROSS"], ["11", "HARD=BOILED EGG", "Cynical (4-6,3)"], ["12", "ATHL;ETIC", "Robust (8)"],
+    ["13", "EDNA O”BRIEN", "Writer (4,6)"], ["14", "IF YOU CAN’T BEAT ‘EM", "Resignation (2,3,4,4,2)"])))
+
 # The Saturday prize is blogged on the Monday with Monday's puzzle, and a
 # Wednesday blogged a day late on the Thursday with Thursday's.
 recs = [{"number": n, "date": d} for n, d in ((100, "2026-09-14"), (101, "2026-09-15"),
@@ -320,6 +338,15 @@ check('a linked head naming each direction is split by the post',
 check('a one-word answer under two numbers is left to the grid, not given to the first (fifteensquared-161126)',
       "([([[18, 'across'], [23, None]], 'PUTRID')], [])",
       field('RUNON'))
+check('an answer that is the word ACROSS or DOWN is not read as a heading',
+      '5a=ACROSS 10a=DWELL 1d=DOWN 2d=SORE 20d=DOWN',
+      field('HEADWORDS'))
+check('a heading after an unanswered clue of its length is still a heading',
+      '29a= 1d=SORE',
+      field('UNANSWERED'))
+check('an answer cell with stray punctuation is read by its letters',
+      '11a=HARDBOILEDEGG 12a=ATHLETIC 13a=EDNAOBRIEN 14a=IFYOUCANTBEATEM',
+      field('SLIPPED'))
 check('a puzzle blogged late dated to its own day: the prize to its Saturday',
       '100:Mon 101:Tue 102:Wed 103:Thu 104:Fri 105:Sat 106:Mon 107:Tue 108:Wed 109:Thu',
       field('DATES'))

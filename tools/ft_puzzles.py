@@ -340,10 +340,11 @@ def parse_entries(rendered):
     return got
 
 
-def heading_answers(ln, lines, after, bare=False):
+def heading_answers(ln, lines, after, last, bare=False):
     """Is this "DOWN" or "ACROSS" the open light's answer, not a section's
     heading? It is when that light (`lines`) still wants an answer of that
-    length and `after`, the next line, does not start the numbering again."""
+    length and `after`, the next line, does not start the numbering again
+    at or below `last`, the open light's number."""
     word = ln.strip()
     if word not in ("ACROSS", "DOWN") or complete(lines, bare):
         return False
@@ -351,7 +352,7 @@ def heading_answers(ln, lines, after, bare=False):
     if lines and not (clue and enum == str(len(word))):
         return False
     opens = head_of(after, heading(word), 0, bare)
-    return not opens or opens[0][0][0] > 1
+    return not opens or opens[0][0][0] > last
 
 
 def read_entries(rendered, bare=False):
@@ -360,7 +361,7 @@ def read_entries(rendered, bare=False):
     lines_ = [ln for ln in tftt.lines(rendered) if ln]
     for ln, after in zip(lines_, lines_[1:] + [""]):
         way = heading(ln)
-        if way and not (segments and heading_answers(ln, segments[-1][1], after, bare)):
+        if way and not (segments and heading_answers(ln, segments[-1][1], after, last, bare)):
             direction, last = way, 0
             continue
         if direction is None:
