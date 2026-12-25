@@ -1874,8 +1874,8 @@ def check_new_interleaved(old, new, flags):
                 found[lid] = f"{'opens' if edge == 'start' else 'ends'} on the whole of {other}'s clue"
             # One stray word or number in front of the other's whole clue ("8 A lake is bursting ...", "Gay Obviously
             # ..."), which edge_run_in's two words of its own miss. "Another <the other clue>" is a setter's own pair.
-            elif (lid != other and lid not in found and toks[lid][1:] == toks[other] and toks[lid][0] != "another"
-                  and len(toks[other]) >= 4 and sum(map(len, toks[other])) >= clue_repair.EDGE_RUN_LETTERS):
+            elif (lid != other and lid not in found and len(toks[other]) >= 4 and toks[lid][1:] == toks[other]
+                  and toks[lid][0] != "another" and sum(map(len, toks[other])) >= clue_repair.EDGE_RUN_LETTERS):
                 found[lid] = f"opens on a stray word before the whole of {other}'s clue"
     for lid, why in found.items():
         if was.get(lid) != texts[lid] and not (why.startswith("holds a clue number inside its text")

@@ -50,5 +50,9 @@ for corrected, want in ((said, 0), (None, 1)):
     pi.check_new_interleaved(None, {"id": "x-1", "source": {"retrievedFrom": sorted(pi.provenance.OCR_CHANNELS)[0]}, "entries": [
         {"number": int(k.split("-")[0]), "direction": k.split("-")[1], "clue": {"text": t}} for k, t in lights.items()]}, flags)
     check(f"the gate's flags with the correction {corrected!r}", want, len(flags))
+flags = []
+pi.check_new_interleaved(None, {"id": "x-1", "source": {"retrievedFrom": sorted(pi.provenance.OCR_CHANNELS)[0]}, "entries": [
+    {"number": n, "direction": d, "clue": {"text": "?"}} for n, d in ((11, "across"), (13, "down"))]}, flags)
+check("two clues printed as a bare question mark (ftcryptic-9280) are no run-in", 0, len(flags))
 print("FAILED" if fails else "ok")
 sys.exit(1 if fails else 0)
