@@ -34159,6 +34159,8 @@ _SOLUTION_PINS = {# read_lattice reads nothing on a lattice whose cells are not 
                   # read_framed's `fitted` (trove_solution_ocr.filled's second reading; none given here, so this reading is what it was).
                   # A kept reading is read again only where drifted_stale says so.
                   "c643e38fad7e593d": "432a5818529a9b11",
+                  # The same merged with read_solution's later changes on master's side (the batch's).
+                  "46efa8e39eb55a9d": "432a5818529a9b11",
                   # read_stretched_or_raw (every paper's solution crop read as printed, faint_stretch's picture where that reads better;
                   # was a Gale FT's stretched picture alone): a read of a crop read short or refused for its blocks reads otherwise, due
                   # once as RAW_FIRST (raw_stale reads such a kept one again); the rest stand.
@@ -35165,6 +35167,7 @@ _SOLVED_CODE = []
 #: disk by their input; outputs compared alike on cached crops, 10-26).
 _SOLVED_PINS = {# read_framed's `fitted` (_SOLUTION_PINS): a kept reading is read again only where drifted_stale says so.
                 "778e8ed31d5ae975": "38e723ed4569aa42",
+                "74f41a65571eea1a": "38e723ed4569aa42",  # the same merged with the batch's read_solution
                 # read_lattice reads nothing on a lattice whose cells are not near square (cells_square): no grid's, no
                 # letter of a grid's moves.
                 "f114e935bc00343d": "38e723ed4569aa42",
