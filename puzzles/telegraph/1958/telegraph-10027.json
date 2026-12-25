@@ -15,8 +15,78 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-25",
+  "check": "30 entries, 57 crossings, 0 conflicts, agrees with the 14 answers the paper printed",
+  "printed": {
+   "1-across": "DEMOCRACY",
+   "2-down": "EXOTIC",
+   "6-down": "MEDALLION",
+   "8-down": "PETTYCASH",
+   "10-across": "JOLLYBOAT",
+   "13-across": "CLINIC",
+   "14-down": "MARSUPIAL",
+   "16-down": "DISCREDIT",
+   "18-down": "SPY",
+   "21-across": "SPRUCE",
+   "22-down": "STANCE",
+   "25-across": "BUTTERFLY",
+   "26-across": "PICKET",
+   "28-across": "ADONIS"
+  },
+  "setAside": {
+   "4-down": "RABONA"
+  },
+  "reopened": {
+   "9-across": "DEGREE"
+  },
+  "looked": {
+   "3-down": {
+    "answer": "OILING",
+    "sure": 96,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "CRAZYMIXEDUPKID",
+    "sure": 98,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "BROKENLEG",
+    "sure": 96,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "DEGREE",
+    "sure": 35,
+    "flag": true
+   },
+   "12-across": {
+    "answer": "PIANOKEYS",
+    "sure": 97,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "SCARECROW",
+    "sure": 98,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "ARCTICEXPLORERS",
+    "sure": 93,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "SKINFLINT",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +100,12 @@
     "text": "Our ruling passion has a pungent end",
     "enumeration": "9"
    },
-   "solution": "DEMOCRACY"
+   "solution": "DEMOCRACY",
+   "annotationWithheld": {
+    "why": "Our ruling passion has a pungent end: 'pungent' gives only the closing RACY; no clue word supplies the opening DEMOC, so the wordplay is incomplete.",
+    "clue": "Our ruling passion has a pungent end",
+    "answer": "DEMOCRACY"
+   }
   },
   {
    "number": 2,
@@ -44,7 +119,61 @@
     "text": "Turn up animal in name with strange result",
     "enumeration": "6"
    },
-   "solution": "EXOTIC"
+   "solution": "EXOTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "strange result",
+      "at": 28,
+      "note": "the clue gives a noun phrase, but the sense wanted is chiefly the adjective: strange, as something foreign is"
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Turn up",
+       "at": 0,
+       "note": "in a down clue, to turn something up is to make it run from bottom to top, so it reads backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 15,
+         "note": "in shows that one piece is placed within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "name",
+         "at": 18,
+         "gives": "CITE",
+         "note": "to cite someone is to name them, as in a court case"
+        },
+        {
+         "words": "animal",
+         "at": 8,
+         "gives": "OX",
+         "note": "an ox is a farm animal used for pulling carts"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Finding a creature's name listed somewhere leads to something odd.",
+     "walkthrough": "'Turn up' looks like 'find by chance', but in a down clue it sends the letters upwards. The definition is loose: 'strange' does the work.",
+     "definitionFit": "Something strikingly foreign or unusual is strange."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Turn"
+    }
+   }
   },
   {
    "number": 3,
@@ -57,6 +186,35 @@
    "clue": {
     "text": "Silencing the squeaker?",
     "enumeration": "6"
+   },
+   "solution": "OILING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Silencing the squeaker?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Silencing the squeaker?",
+       "at": 0,
+       "note": "the squeaker may be a hinge or a wheel that complains for want of lubrication"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is stopping a small creature, or an informer, from making a noise.",
+     "walkthrough": "The squeaker sounds like a mouse or an informer; it is a dry hinge, and the silencing is kindly done with a can.",
+     "definitionFit": "Lubricating a dry hinge or wheel stops it squeaking."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "squeaker"
+    }
    }
   },
   {
@@ -71,7 +229,59 @@
     "text": "A telling-off for the beer muddle around these islands of ours",
     "enumeration": "6"
    },
-   "solution": "RABONA"
+   "solution": "REBUKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A telling-off",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 34,
+       "note": "around shows that one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "muddle",
+         "at": 27,
+         "note": "a muddle is a confused jumble, so the letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "beer",
+         "at": 22,
+         "note": "this word is used exactly as it is written"
+        }
+       ]
+      },
+      {
+       "words": "these islands of ours",
+       "at": 41,
+       "gives": "UK",
+       "note": "the paper is British, so its own islands are the United Kingdom, UK for short"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The nation is scolded for getting its supplies of ale into a mess.",
+     "walkthrough": "'Ours' speaks for a British newspaper and its readers.",
+     "definitionFit": "It is a reprimand, sharp words for someone who has done wrong."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "muddle"
+    }
+   }
   },
   {
    "number": 5,
@@ -98,6 +308,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CRAZYMIXEDUPKID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A juvenile problem for the modern psychiatrist?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A juvenile problem for the modern psychiatrist?",
+       "at": 0,
+       "note": "the problem is a person, a troubled youngster, described in the slang of the 1950s"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A present-day doctor of the mind faces a rather childish difficulty.",
+     "walkthrough": "'Juvenile problem' suggests a childish difficulty, but the problem is the young person. The slang phrase was fashionable when the puzzle appeared in 1958.",
+     "definitionFit": "It is 1950s slang for a confused, emotionally troubled young person, whom a psychiatrist might treat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "problem"
+    }
    }
   },
   {
@@ -112,7 +350,49 @@
     "text": "Decoration on an animal becomes an even larger one",
     "enumeration": "9"
    },
-   "solution": "MEDALLION"
+   "solution": "MEDALLION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an even larger one",
+      "at": 32,
+      "note": "one stands for the word decoration earlier in the clue"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 11,
+       "note": "in a down clue, one piece on another sits directly above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Decoration",
+       "at": 0,
+       "gives": "MEDAL",
+       "note": "a medal is a decoration awarded for bravery or service"
+      },
+      {
+       "words": "an animal",
+       "at": 14,
+       "gives": "LION",
+       "note": "a lion is the big cat known as the king of beasts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ornament pinned to a beast somehow grows bigger.",
+     "walkthrough": "The definition leans on the start of the clue: 'one' means a decoration, so the answer is a bigger version of the first piece.",
+     "definitionFit": "It is a large disc-shaped decoration, bigger than the ordinary award worn on the chest."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "on"
+    }
+   }
   },
   {
    "number": 7,
@@ -131,6 +411,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BROKENLEG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A mishap that would put one out of the running",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A mishap that would put one out of the running",
+       "at": 0,
+       "note": "out of the running usually means having no chance of winning, but here it can be taken literally, as being unable to run"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An accident ruins somebody's chance of winning a contest.",
+     "walkthrough": "Take 'running' literally: the victim of this accident cannot use their feet at all.",
+     "definitionFit": "It is a fracture that leaves a person unable to run, and so out of any race."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "running"
+    }
    }
   },
   {
@@ -151,7 +460,33 @@
      }
     ]
    },
-   "solution": "PETTYCASH"
+   "solution": "PETTYCASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not enough to tempt a cracksman?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not enough to tempt a cracksman?",
+       "at": 0,
+       "note": "a cracksman is a safe-breaker, who would want more than the small sum an office keeps for minor expenses"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A burglar looks at what is on offer and is not interested.",
+     "walkthrough": "'Cracksman' is old slang for a safe-breaker, the trade of the fictional gentleman thief Raffles.",
+     "definitionFit": "It is the small fund an office keeps for minor expenses, too little to be worth a safe-breaker's trouble."
+    },
+    "features": {
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 9,
@@ -178,7 +513,35 @@
     "text": "Having a row in it would seem so out of place!",
     "enumeration": "9"
    },
-   "solution": "JOLLYBOAT"
+   "solution": "JOLLYBOAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Having a row in it would seem so out of place!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Having a row in it would seem so out of place!",
+       "at": 0,
+       "note": "row can be a quarrel or a spell with the oars; the quarrel is out of place because the craft's name sounds so cheerful"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone thinks a quarrel would be quite wrong in this particular setting.",
+     "walkthrough": "Rowing is just what this craft is for; it is the other kind of row, the angry one, that clashes with its merry name.",
+     "definitionFit": "It is a ship's small working craft, moved by oars, and its first word means merry, so quarrelling aboard seems wrong."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "row"
+    }
+   }
   },
   {
    "number": 11,
@@ -191,6 +554,12 @@
    "clue": {
     "text": "Take it shopping, but enjoy the sunshine first",
     "enumeration": "6"
+   },
+   "solution": "BASKET",
+   "annotationWithheld": {
+    "why": "Take it shopping, but enjoy the sunshine first: 'enjoy the sunshine first' gives only the opening BASK; no clue word supplies the final ET, so the wordplay is incomplete.",
+    "clue": "Take it shopping, but enjoy the sunshine first",
+    "answer": "BASKET"
    }
   },
   {
@@ -210,6 +579,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PIANOKEYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Their depression may give rise to an air of sadness",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Their depression may give rise to an air of sadness",
+       "at": 0,
+       "note": "depression can be the act of pressing something down, and an air can be a tune"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A group of people are so low in spirits that gloom spreads around them.",
+     "walkthrough": "Nobody is miserable here: the depression is done by fingers, and the air is a melancholy melody.",
+     "definitionFit": "Pressing them down with the fingers produces music, which may be a mournful tune."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "depression"
+    }
    }
   },
   {
@@ -224,7 +622,35 @@
     "text": "This calls for patient study",
     "enumeration": "6"
    },
-   "solution": "CLINIC"
+   "solution": "CLINIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This calls for patient study",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This calls for patient study",
+       "at": 0,
+       "note": "patient can be a noun, a person under a doctor's care, as well as an adjective meaning unhurried"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A difficult subject needs long and unhurried application.",
+     "walkthrough": "'Patient' looks like an adjective describing the study; read it as the person being studied.",
+     "definitionFit": "It is a place where doctors examine the sick, so the study there is of patients."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "patient"
+    }
+   }
   },
   {
    "number": 14,
@@ -235,11 +661,39 @@
    },
    "length": 9,
    "clue": {
-    "text": "A sort of pocket edition of tae animal world?",
+    "text": "A sort of pocket edition of the animal world?",
     "enumeration": "9",
     "countFrom": "grid"
    },
-   "solution": "MARSUPIAL"
+   "solution": "MARSUPIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sort of pocket edition of the animal world?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A sort of pocket edition of the animal world?",
+       "at": 0,
+       "note": "a pocket edition is a small book, but some creatures have a pocket of their own, in which they carry their young"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone describes a small book that covers all the beasts.",
+     "walkthrough": "Nothing here is a book: the pocket is the pouch on the mother's body.",
+     "definitionFit": "It is an animal such as a kangaroo, which carries its young in a pouch, a sort of pocket."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pocket"
+    }
+   }
   },
   {
    "number": 15,
@@ -252,6 +706,35 @@
    "clue": {
     "text": "Hardly an arbiter of fashion in the field",
     "enumeration": "9"
+   },
+   "solution": "SCARECROW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hardly an arbiter of fashion in the field",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hardly an arbiter of fashion in the field",
+       "at": 0,
+       "note": "the field is a real one with crops in it, and the figure standing there is dressed in rags"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is no authority on style in their line of business.",
+     "walkthrough": "'In the field' suggests a sphere of expertise; it is a farmer's field, and the poor dresser is made of straw.",
+     "definitionFit": "It is a figure in old, ragged clothes set up among crops to frighten birds, so no model of style."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "field"
+    }
    }
   },
   {
@@ -266,7 +749,46 @@
     "text": "Record colour it is shameful to deserve",
     "enumeration": "9"
    },
-   "solution": "DISCREDIT"
+   "solution": "DISCREDIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shameful to deserve",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Record",
+       "at": 0,
+       "gives": "DISC",
+       "note": "a disc is a gramophone record"
+      },
+      {
+       "words": "colour",
+       "at": 7,
+       "gives": "RED",
+       "note": "red is an example of a colour"
+      },
+      {
+       "words": "it",
+       "at": 14,
+       "gives": "IT"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shade never seen before is a disgrace to anyone who earns it.",
+     "walkthrough": "'It' looks like part of the closing phrase, but it supplies two letters. The definition describes the thing instead of naming it.",
+     "definitionFit": "Loss of good name or reputation is a shameful thing to have earned."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Record"
+    }
+   }
   },
   {
    "number": 17,
@@ -279,6 +801,12 @@
    "clue": {
     "text": "Panic after this you may associate with Spain",
     "enumeration": "3"
+   },
+   "solution": "HIS",
+   "annotationWithheld": {
+    "why": "Panic after this you may associate with Spain: the clue says the answer followed by 'panic' makes HISPANIC, but no word in it defines HIS.",
+    "clue": "Panic after this you may associate with Spain",
+    "answer": "HIS"
    }
   },
   {
@@ -292,6 +820,40 @@
    "clue": {
     "text": "In he went to cut",
     "enumeration": "3"
+   },
+   "solution": "HEW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to cut",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in says that the answer is to be found within the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "he went",
+       "at": 3
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man entered a place to do some cutting.",
+     "walkthrough": "'In he went' reads as a man entering, but the first word points to letters inside the next two.",
+     "definitionFit": "To chop with an axe or a pick, as with timber or coal, is to cut."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "In"
+    }
    }
   },
   {
@@ -306,7 +868,35 @@
     "text": "His work is certainly dangerous, but he looks well on it!",
     "enumeration": "3"
    },
-   "solution": "SPY"
+   "solution": "SPY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His work is certainly dangerous, but he looks well on it!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His work is certainly dangerous, but he looks well on it!",
+       "at": 0,
+       "note": "to look well on something is to seem healthy because of it, but looking well can also mean watching carefully"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man has a risky job, yet seems to be thriving.",
+     "walkthrough": "'Looks well' suggests rosy cheeks; here the man does the looking, and he does it skilfully.",
+     "definitionFit": "He is a secret agent, whose risky work consists of watching others carefully."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "looks"
+    }
+   }
   },
   {
    "number": 19,
@@ -325,6 +915,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ARCTICEXPLORERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "After all this activity in the frozen south it's time these put up a show!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "After all this activity in the frozen south it's time these put up a show!",
+       "at": 0,
+       "note": "with the Antarctic getting all the attention, the clue turns to the people who do the same work at the opposite end of the globe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "With so much going on around the South Pole, some others ought to make an effort.",
+     "walkthrough": "The puzzle appeared in 1958, when Fuchs and Hillary's Commonwealth expedition had just crossed Antarctica; the clue teases their northern counterparts.",
+     "definitionFit": "They are the adventurers of the frozen north, the opposite numbers of those busy around the South Pole."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "these"
+    }
    }
   },
   {
@@ -338,6 +956,41 @@
    "clue": {
     "text": "Turn a tree for a measure of dry-goods",
     "enumeration": "3"
+   },
+   "solution": "WEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a measure of dry-goods",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Turn",
+       "at": 0,
+       "note": "to turn something is to make it face the other way, so the letters run backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a tree",
+       "at": 5,
+       "gives": "YEW",
+       "note": "a yew is the evergreen often seen in English churchyards"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone works a piece of timber on a lathe to make a measuring vessel.",
+     "definitionFit": "It is an old British unit for bulk goods such as corn, wool or cheese, varying with the commodity."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Turn"
+    }
    }
   },
   {
@@ -352,7 +1005,35 @@
     "text": "Something really smart in woods",
     "enumeration": "6"
    },
-   "solution": "SPRUCE"
+   "solution": "SPRUCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Something really smart in woods",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Something really smart in woods",
+       "at": 0,
+       "note": "smart can mean neat and trim in appearance, and the something is a thing that grows among other trees"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is wearing very elegant clothes for a walk among the trees.",
+     "walkthrough": "The same word serves as an adjective for a well-groomed person and as the name of an evergreen conifer.",
+     "definitionFit": "It is a conifer found in forests, and its name also means neat and trim."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "smart"
+    }
+   }
   },
   {
    "number": 22,
@@ -366,7 +1047,35 @@
     "text": "Golfers can't take it lying down",
     "enumeration": "6"
    },
-   "solution": "STANCE"
+   "solution": "STANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Golfers can't take it lying down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Golfers can't take it lying down",
+       "at": 0,
+       "note": "to take something lying down is to accept it meekly, but here it is a position taken up on one's feet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Players of the game refuse to put up with some insult.",
+     "walkthrough": "Read 'lying down' literally: what golfers take before a shot has to be taken standing.",
+     "definitionFit": "It is the way a golfer places the feet before a stroke, so it must be taken standing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lying"
+    }
+   }
   },
   {
    "number": 23,
@@ -379,6 +1088,48 @@
    "clue": {
     "text": "Embellishments that would look far from well in a distinguished scientist",
     "enumeration": "6"
+   },
+   "solution": "FRILLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Embellishments",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 45,
+       "note": "in shows that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a distinguished scientist",
+       "at": 48,
+       "gives": "FRS",
+       "note": "FRS stands for Fellow of the Royal Society, an honour given to leading British scientists"
+      },
+      {
+       "words": "would look far from well",
+       "at": 20,
+       "gives": "ILL",
+       "note": "someone who looks far from well looks ill"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fancy trimmings would not suit an eminent man of science.",
+     "walkthrough": "'Far from well' seems to mean 'unsuitable', but take 'well' as healthy.",
+     "definitionFit": "Decorative extras or trimmings, such as ruffles on a dress, are embellishments."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "well"
+    }
    }
   },
   {
@@ -392,6 +1143,42 @@
    "clue": {
     "text": "London's port officials catch a high-up revolutionary!",
     "enumeration": "6"
+   },
+   "solution": "PLANET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a high-up revolutionary!",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "London's port officials",
+       "at": 0,
+       "gives": "PLA",
+       "note": "PLA stands for the Port of London Authority, which runs the tidal Thames"
+      },
+      {
+       "words": "catch",
+       "at": 24,
+       "gives": "NET",
+       "note": "to net a fish is to catch it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dockside officers in the capital arrest a senior rebel.",
+     "walkthrough": "The revolutionary is no rebel leader: it is very high up indeed, and its revolutions are orbits.",
+     "definitionFit": "It is a body high in the sky that revolves round the sun."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "revolutionary"
+    }
    }
   },
   {
@@ -406,7 +1193,35 @@
     "text": "One of those painted ladies, perhaps",
     "enumeration": "9"
    },
-   "solution": "BUTTERFLY"
+   "solution": "BUTTERFLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of those painted ladies, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of those painted ladies, perhaps",
+       "at": 0,
+       "note": "a painted lady is an orange and black winged insect, as well as a woman in heavy make-up; perhaps marks it as an example"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone points out a woman wearing far too much make-up.",
+     "walkthrough": "The ladies seem to be heavily made-up women, but 'painted lady' is also the name of a species of insect.",
+     "definitionFit": "The painted lady is an orange and black winged insect, one species among many."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ladies"
+    }
+   }
   },
   {
    "number": 26,
@@ -420,7 +1235,35 @@
     "text": "The stake that has striking uses",
     "enumeration": "6"
    },
-   "solution": "PICKET"
+   "solution": "PICKET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The stake that has striking uses",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The stake that has striking uses",
+       "at": 0,
+       "note": "striking can mean refusing to work in an industrial dispute, as well as hitting or impressive"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wooden post turns out to be remarkably handy.",
+     "walkthrough": "'Striking' suggests hitting the post or being impressed by it; think instead of workers on strike outside the factory gate.",
+     "definitionFit": "It is a pointed fence post, and also a striker posted at the gate to dissuade others from working."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "striking"
+    }
+   }
   },
   {
    "number": 27,
@@ -433,6 +1276,35 @@
    "clue": {
     "text": "He is hardly a stone-cutter, but near enough!",
     "enumeration": "9"
+   },
+   "solution": "SKINFLINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He is hardly a stone-cutter, but near enough!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He is hardly a stone-cutter, but near enough!",
+       "at": 0,
+       "note": "near is an old word for stingy, and the stone is one that a proverbially mean person would try to peel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man is not quite a mason, though his trade comes close to it.",
+     "walkthrough": "'Near enough' looks like 'almost', but 'near' is an old-fashioned word for tight with money.",
+     "definitionFit": "He is a miser, so mean that he would supposedly peel a hard stone to save or gain a trifle."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "near"
+    }
    }
   },
   {
@@ -447,7 +1319,44 @@
     "text": "A fellow is a handsome fellow",
     "enumeration": "6"
    },
-   "solution": "ADONIS"
+   "solution": "ADONIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a handsome fellow",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "fellow",
+       "at": 2,
+       "gives": "DON",
+       "note": "a don is a university teacher, often a fellow of an Oxford or Cambridge college"
+      },
+      {
+       "words": "is",
+       "at": 9,
+       "gives": "IS"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One chap is said to be a good-looking chap.",
+     "walkthrough": "The two fellows are different: the first is a college fellow, the second simply a man.",
+     "definitionFit": "In Greek myth he was the beautiful youth loved by Aphrodite, so his name is used for any good-looking man."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fellow"
+    }
+   }
   },
   {
    "number": 29,
@@ -460,6 +1369,41 @@
    "clue": {
     "text": "It might cloud one's life and could make it very sad",
     "enumeration": "9"
+   },
+   "solution": "ADVERSITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It might cloud one's life",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "could make",
+       "at": 30,
+       "note": "could make says these letters are able to form something else once they are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "it very sad",
+       "at": 41,
+       "note": "these three words are used exactly as they are written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some trouble may darken a person's days and leave them miserable.",
+     "walkthrough": "The clue reads as one continuous gloomy thought, but its last three words are only there for their letters.",
+     "definitionFit": "Hardship or misfortune is a thing that can darken a person's days."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "make"
+    }
    }
   }
  ]
