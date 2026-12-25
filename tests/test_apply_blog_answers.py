@@ -58,9 +58,10 @@ def main():
         e["group"] = ["28-across", "7-across"]
     whole = [("across", 28, "FIN GAL")]
     assert a.blog_fill(puzzle, {"rows": whole})[0] == {"28-across": "FIN", "7-across": "GAL"}
-    # Not when its letters do not fill them exactly, nor over a light the post answers itself.
-    assert a.blog_fill(puzzle, {"rows": [("across", 28, "FIN GALA")]})[0] == {}
-    assert a.blog_fill(puzzle, {"rows": whole + [("across", 7, "GUM")]})[0] == {"7-across": "GUM"}
+    # Not when its letters do not fill them exactly, nor over a light the post answers itself: the leading
+    # light then reads its own line as any light does, and the other takes nothing from it.
+    assert a.blog_fill(puzzle, {"rows": [("across", 28, "FIN GALA")]})[0] == {"28-across": "FIN"}
+    assert a.blog_fill(puzzle, {"rows": whole + [("across", 7, "GUM")]})[0] == {"28-across": "FIN", "7-across": "GUM"}
     print("ok   apply_blog_answers splits a linked answer given whole on its leading light")
 
     grid = {"entries": [
