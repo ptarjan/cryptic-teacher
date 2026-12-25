@@ -119,6 +119,10 @@ MISSES.unlink()
 new, wrong, marked, _ = grade(grid(), (Blog(), copy_of("TEE")))
 same("a blog answer its crossings refute does not take over", new["entries"][3]["solution"], "BEE")
 same("and the guess it disputed is graded, not a miss", ("3-across" in marked, wrong), (True, []))
+same("...and marked as a word the blog does not give", new["solutions"].get("refuted"), {"3-across": "bigdave44"})
+same("...so it counts as ours, not the blog's", (provenance.answer_sources(new)[1].get("3-across"),
+     provenance.unverified(new)["ours"]), (None, 1))
+same("...with the file's provenance sound", provenance.check_answer_detail(new), [])
 same("so blind_misses.json has nothing for it", misses(), {})
 
 # A blog's typo the model got right is SOURCE_ANSWER_WRONG's: the copy is put

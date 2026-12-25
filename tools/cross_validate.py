@@ -1846,6 +1846,41 @@ def apply_majority(ours, verdicts):
     return new
 
 
+def copy_answers(ours, held_copies, found, lights):
+    """{entry id: {origin: answer}} of what each copy answering on `ours`' grid says for the entry ids
+    `lights`."""
+    grid = {where(e): groups.entry_id(e) for e in ours["entries"]}
+    said = defaultdict(dict)
+    for a, rows in found:
+        if "ANSWER" not in a.votes or any(m["class"] == "GRID" for m in rows):
+            continue
+        theirs = next(t for b, t in held_copies if b is a)
+        for e in theirs["entries"]:
+            eid = grid.get(where(e))
+            if eid in lights and ballot(e, "ANSWER") is not None:
+                said[eid][a.origin_of(ours)] = ballot(e, "ANSWER")
+    return said
+
+
+def mark_graded(puzzle, said):
+    """Write `said` (copy_answers, of the lights now graded) into `puzzle`'s solutions, in place: each
+    light lists in solutions.graded the origins that answer the grid's word. Where none does (the
+    crossings refuted the copy and our guess stands) it lists those that answered, and
+    solutions.refuted lists them too, so nothing counts the light as theirs."""
+    final = {groups.entry_id(e): e.get("solution") for e in puzzle["entries"]}
+    graded, refuted = {}, {}
+    for eid, by in said.items():
+        agree = sorted(o for o, word in by.items() if word == final[eid])
+        graded[eid] = "+".join(agree or sorted(by))
+        if not agree:
+            refuted[eid] = graded[eid]
+    solutions = dict(puzzle.get("solutions") or {})
+    solutions["graded"] = {**(solutions.get("graded") or {}), **graded}
+    if refuted:
+        solutions["refuted"] = {**(solutions.get("refuted") or {}), **refuted}
+    puzzle["solutions"] = solutions
+
+
 def grade_model(ours, held_copies, found, verdicts):
     """Mark a model's solve against the copies that answer it, through the
     one grader every key's arrival uses (fetch_puzzle.grade_model_fill), or
@@ -1858,33 +1893,22 @@ def grade_model(ours, held_copies, found, verdicts):
     written, or when the crossings refuted the copy; one the copies still
     dispute (no majority, or two reads that differ) waits for another copy.
 
-    Returns (puzzle with the fixes and solutions.graded written, misses,
+    Returns (puzzle with the fixes and solutions.graded (mark_graded) written, misses,
     {entry id: our guess} for every light marked, the copies' origins)."""
     guesses = provenance.model_answers(ours)
     if not guesses:
         return None
     new = apply_majority(ours, verdicts)
     refuted = {v["light"] for v in verdicts if v.get("why") == "crossings disagree with it"}
-    grid = {where(e): groups.entry_id(e) for e in ours["entries"]}
     final = {groups.entry_id(e): e.get("solution") for e in new["entries"]}
-    said = defaultdict(dict)
-    for a, rows in found:
-        if "ANSWER" not in a.votes or any(m["class"] == "GRID" for m in rows):
-            continue
-        theirs = next(t for b, t in held_copies if b is a)
-        for e in theirs["entries"]:
-            eid = grid.get(where(e))
-            if eid in guesses and ballot(e, "ANSWER") is not None:
-                said[eid][a.origin_of(ours)] = ballot(e, "ANSWER")
+    said = copy_answers(ours, held_copies, found, guesses)
     marked = {eid: guesses[eid] for eid, by in said.items()
               if eid in refuted or set(by.values()) == {final[eid]}}
     if not marked:
         return None
     import fetch_puzzle
     wrong = fetch_puzzle.grade_model_fill(new, marked, held=ours)
-    graded = {**((new.get("solutions") or {}).get("graded") or {}),
-              **{eid: "+".join(sorted(said[eid])) for eid in marked}}
-    new["solutions"] = {**new["solutions"], "graded": graded}
+    mark_graded(new, {eid: said[eid] for eid in marked})
     return new, wrong, marked, sorted({o for eid in marked for o in said[eid]})
 
 

@@ -77,6 +77,15 @@ same("a copy that is the paper's counts as the paper's, alone or beside a write-
 same("(mirror) a puzzle with none printed carries nothing", provenance.shim_facts(puzzle(old)), {})
 
 
+# A graded light whose copy the crossings refuted is ours: neither the paper's nor the write-up's.
+p = puzzle(old, detail={"graded": {"1-across": "fifteensquared", "2-across": "archiveorg",
+                                   "3-across": "fifteensquared", "4-across": "canberra"},
+                        "refuted": {"3-across": "fifteensquared", "4-across": "canberra"}})
+same("a refuted light counts for nobody else", provenance.shim_facts(p),
+     {"printedAnswers": 1, "writeupAnswers": 1, "writeupFrom": ["fifteensquared"]})
+same("...and is one of ours", provenance.unverified(p)["ours"], 8)
+
+
 def note(p):
     return seo.unverified_note("Times", provenance.unverified(p))
 

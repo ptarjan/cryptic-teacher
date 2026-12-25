@@ -1648,6 +1648,15 @@
      },
      "description": "Entry id -> the copy (or copies, joined by +) a model answer was graded against once it arrived with answers: a solver's blog, a scan (tools/cross_validate.py all --model). Each guess is graded once."
     },
+    "refuted": {
+     "type": "object",
+     "minProperties": 1,
+     "additionalProperties": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+(\\+[a-z0-9-]+)*$"
+     },
+     "description": "Entry id -> the copy (or copies, joined by +) listed for it in graded whose answer the crossings refute, or otherwise is not the grid's: the word in the light is ours and is counted as nobody else's."
+    },
     "looked": {
      "type": "object",
      "minProperties": 1,

@@ -1489,7 +1489,7 @@ def main():
     # What earlier runs did to this grid's answers outlives a re-solve: a
     # reopened entry is solved again once, never twice.
     # `url` is where a source's answers were read: a write-up's post, the page of a printed solution.
-    for key in ("url", "corrected", "reopened", "graded", "looked"):
+    for key in ("url", "corrected", "reopened", "graded", "refuted", "looked"):
         if key in provenance.solution_detail(puzzle):
             detail[key] = puzzle["solutions"][key]
     if typo_url:

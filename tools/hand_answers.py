@@ -53,6 +53,13 @@ def parse(text):
     return out
 
 
+def drop_refuted(solutions, lid):
+    """Take `lid` out of solutions.refuted: its word has just been read from a source."""
+    refuted = solutions.get("refuted")
+    if refuted and refuted.pop(lid, None) is not None and not refuted:
+        del solutions["refuted"]
+
+
 def fill(puzzle, number, direction, word, replace=False, today=None, together=(), blog=None):
     """Put `word` in the light in place and mark it solutions.hand; the refusal as a string, else None.
     `together` is the (number, direction) lights replaced in the same run: their held answers are not
@@ -91,12 +98,14 @@ def fill(puzzle, number, direction, word, replace=False, today=None, together=()
                 del solutions[key]
         # On a model's file this is what confirmed the light; else what writeup_detail counts.
         solutions.setdefault("graded", {})[lid] = blog
+        drop_refuted(solutions, lid)    # the write-up's own word is in the light now
     else:
         solutions.setdefault("hand", {})[lid] = today or datetime.date.today().isoformat()
         graded = solutions.get("graded")
         # The print's answer now, on a model's file too (where sync_printed lists it, below).
         if graded and graded.pop(lid, None) is not None and not graded:
             del solutions["graded"]
+        drop_refuted(solutions, lid)
     if solutions.get("origin") == "unsolved":
         solutions["origin"] = "published"  # the print's answers are now the file's first
     listed = solutions.get("partial")

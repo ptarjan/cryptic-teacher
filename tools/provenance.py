@@ -48,7 +48,9 @@ annotator replaced because the clue gives another word is in `corrected`
 parse supported it is in `reopened` (entry id -> the answer that was there),
 once per entry. A model's answer marked against a write-up or another copy
 that arrived later is in `graded` (entry id -> the copy's origin), so each
-guess is marked once. A light a write-up's own file gave, kept by a later solve,
+guess is marked once. Where the crossings refuted every such copy's answer and
+ours stands, `refuted` (entry id -> those origins) says so: the light is graded,
+and counts as nobody's but ours. A light a write-up's own file gave, kept by a later solve,
 is listed there too. An origin in WRITEUP_KINDS is a write-up's word; any other
 is the paper's (answer_sources). The detail keys imply the origin
 (solution_origin_from_file) and check() holds `origin` to them. A Cyclops
@@ -582,7 +584,8 @@ SOURCE_REQUIRED = ("publisher", "retrievedFrom", "acquiredBy", "acquiredOn",
                    "gridOrigin")
 #: The keys that back a claim that the answers are not the publisher's.
 SOLUTION_DETAIL = ("blog", "url", "model", "date", "check", "officialKey",
-                   "printed", "corrected", "reopened", "graded", "looked", "partial", "setAside")
+                   "printed", "corrected", "reopened", "graded", "refuted", "looked", "partial",
+                   "setAside")
 #: What each non-published origin must carry.
 DETAIL_REQUIRED = {"writeup": ("blog", "url", "date", "check"),
                    "model": ("model", "date", "check")}
@@ -713,6 +716,12 @@ def printed_answers(puzzle):
     return key_corrected(puzzle.get("id"), (puzzle.get("solutions") or {}).get("printed") or {})
 
 
+def refuted_lights(puzzle):
+    """Entry id -> the copies whose answer there the crossings refuted (solutions.refuted): the word in
+    the grid is ours, not theirs. {} when none."""
+    return (puzzle.get("solutions") or {}).get("refuted") or {}
+
+
 def writeup_answers(puzzle):
     """Entry id -> the write-up that gave the answer in it: the lights solutions.graded marks with a blog. A
     write-up's own file that marks none took every answer it holds from that blog, but for those a person
@@ -723,8 +732,9 @@ def writeup_answers(puzzle):
     blog = solution_detail(puzzle).get("blog")
     if blog and not graded:
         graded = {eid: blog for eid in answered if eid not in hand_lights(puzzle)}
+    refuted = refuted_lights(puzzle)
     return {eid: graded[eid] for eid in answered
-            if eid in graded and set(graded[eid].split("+")) & set(WRITEUP_KINDS)}
+            if eid in graded and eid not in refuted and set(graded[eid].split("+")) & set(WRITEUP_KINDS)}
 
 
 def model_answers(puzzle):
@@ -753,7 +763,8 @@ def answer_sources(puzzle):
     answered = {entry_id(e) for e in puzzle.get("entries") or [] if (e.get("solution") or "").strip()}
     writeup = {eid: blogs for eid, blogs in writeup_answers(puzzle).items()
                if set(blogs.split("+")) <= set(WRITEUP_KINDS)}
-    paper = (answered & (set(printed_answers(puzzle)) | set(graded))) - set(writeup)
+    confirmed = set(printed_answers(puzzle)) | (set(graded) - set(refuted_lights(puzzle)))
+    paper = (answered & confirmed) - set(writeup)
     return paper, writeup
 
 
@@ -876,6 +887,13 @@ def check_answer_detail(puzzle):
             findings.append(f"solutions.graded names {eid}, which is not an entry")
         elif eid in printed:
             findings.append(f"solutions.graded marks {eid}, whose answer the paper printed")
+    refuted = solutions.get("refuted")
+    if refuted is not None and not (isinstance(refuted, dict) and refuted):
+        findings.append(f"solutions.refuted is {refuted!r} — want entry id -> the refuted copies")
+        refuted = {}
+    for eid in refuted or {}:
+        if eid not in (graded or {}):
+            findings.append(f"solutions.refuted names {eid}, which solutions.graded does not mark")
     reopened = solutions.get("reopened")
     if reopened is not None and not (isinstance(reopened, dict) and reopened):
         findings.append(f"solutions.reopened is {reopened!r} — want entry id -> answer")
