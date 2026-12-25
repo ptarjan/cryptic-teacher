@@ -95,6 +95,14 @@ wait_for 30 on_origin puzzles/a/1.json || fail "item 1 was not pushed while the 
 # ride in a later commit; the commit carrying 1.json must still name it.
 git --git-dir="$tmp/origin.git" log --format=%s master | grep -E '^File 1$' >/dev/null || fail "a checkpoint does not commit each puzzle alone, named: $(git --git-dir="$tmp/origin.git" log --format=%s master | head -5 | tr "\n" "|")"
 kill -0 "$pid" || fail "the job ended early"
+# Kill between pushes. origin has a commit before the push that sent it has moved
+# the tracking ref, and a SIGKILL there leaves that ref's lock, which fails every
+# later push: wait for item 1's last file on origin and the ref caught up to it.
+settled() {
+  [ "$(on_origin puzzles/a/0.json)" = '{"last": 1}' ] &&
+    [ "$(git -C "$M" rev-parse origin/master)" = "$(git --git-dir="$tmp/origin.git" rev-parse master)" ]
+}
+wait_for 30 settled || fail "item 1's checkpoints never settled"
 pkill -KILL -s "$pid"
 wait_for 10 group_gone || fail "job 1 outlived SIGKILL"
 
