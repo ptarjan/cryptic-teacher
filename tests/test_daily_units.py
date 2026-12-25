@@ -41,6 +41,11 @@ check("plan() emits annotate, miss and every phase", {k.split(":")[0] for k in k
 for k in keys:
     check(f"{k} has a kind in GENERATED", k.split(":", 1)[0] in du.GENERATED, True)
 
+# An old puzzle whose key landed is taken with the arrivals, by a tag of its own: outside a machine's hours it waits.
+os.environ.update(DAILY_FRESH="p1 old", DAILY_KEYED="old")
+check("a new key is no new puzzle", [(u.key, u.tag) for u in du.plan(Ledger(), 0) if u.tag in ("fresh", "keyed")],
+      [("annotate:p1", "fresh"), ("annotate:old", "keyed")])
+
 # Every live series is fetched: the slow ones on their own cadence, each a
 # tools/<tool>.py whose --latest daily_update.sh's unit_fetch runs.
 for f in du.SLOW_FETCHERS:

@@ -236,6 +236,14 @@ scheduler runs as.
 A machine short of disk or memory sets `small_footprint` in its local.json;
 what that changes, and the keys beside it, are in `tools/footprint.py`.
 
+`small_footprint_hours` (`"01:00-07:00"`, Edmonton time) keeps heavy work to the
+hours a machine is not wanted for other things. Outside them the burn starts no
+hint run and the queue no heavy daily unit (`daily_units.waits_for_hours`);
+what is in flight finishes and lands, hand requests, newest-puzzle fetches and
+the annotations of what they bring start at once, and the burn's cloud lane goes
+on picking, sending and landing by the quota alone (`prereset_plan.widths`).
+`python3 tools/footprint.py hours` says what is in force.
+
 With it on, a job tree's `puzzles/` is the main checkout's own files under a
 second name, read-only (`tools/link_tree.py` says why that is safe, and falls
 back to an ordinary checkout by itself). To switch it on, set the key; each job's

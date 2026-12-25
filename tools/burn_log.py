@@ -58,8 +58,9 @@ def puzzles_in(subject):
     return int(m.group(1)) if m else 1
 # Which cap is named when several tie. "overnight" and "pace unknown" are prereset_plan.named_caps's:
 # the overnight cap is why the pace equals it, and with no pace the width is the last one held.
-# "disk floor" is the planner's word for no room on the disk: a 0 of its own, whatever the others allow.
-CAP_ORDER = ("disk floor", "pressure", "load", "cpu", "memory", "ceiling", "overnight", "pace unknown", "quota pace")
+# "disk floor" is the planner's word for no room on the disk: a 0 of its own, whatever the others allow;
+# "home hours" its word for the hours in which nothing starts here (tools/footprint.py), another such 0.
+CAP_ORDER = ("disk floor", "home hours", "pressure", "load", "cpu", "memory", "ceiling", "overnight", "pace unknown", "quota pace")
 PROBLEM = re.compile(
     r"^ERROR|Traceback \(most recent|could not push|push (failed|refused)|push_puzzle_commit.*(failed|rejected|conflict)"
     r"|lost track of its runs|cannot authenticate|^ALERT: |CI (is )?red|\bKilled\b|timed out|terminated by signal")
@@ -145,6 +146,8 @@ def limit_note(limit, rush, rest, width=None):
         return f"held by overnight cap {width}" if width is not None else "held by overnight cap"
     if limit == "disk floor":
         return "the disk is under its free-space floor"
+    if limit == "home hours":
+        return "outside this machine's hours"
     if limit == "ceiling":
         return "held by this machine's small-footprint ceiling"
     if limit == "pace unknown":

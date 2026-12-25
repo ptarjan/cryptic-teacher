@@ -9,7 +9,8 @@
 
 tools/daily_update.sh with no argument is the tick: it chooses the puzzles to
 annotate (its selection blocks, under the usage gates) and hands them here in
-DAILY_FRESH / DAILY_PENDING / DAILY_UNSOLVED / DAILY_MISSES; plan() adds the
+DAILY_FRESH (those of it there for a new key alone in DAILY_KEYED) /
+DAILY_PENDING / DAILY_UNSOLVED / DAILY_MISSES; plan() adds the
 fetch-and-file phases, each on its own cadence. Each unit runs
 `tools/daily_update.sh unit <key> [args]` in one of SLOTS trees and commits
 and pushes what it changed itself.
@@ -63,6 +64,19 @@ BACKFILL_REST = 3600
 #: short bookkeeping units (solutions, cache-sync, checks, minute, counts), none
 #: of which is the load a hold asks us to take off the machine.
 HOLD_CLS = ("claude", "backfill")
+#: Besides HOLD_CLS, what waits for this machine's hours (footprint.closed): the units that keep a core busy for
+#: minutes. The fetches, the caches CI wrote, the minute puzzle and the counts take seconds of it.
+HOURS_KEYS = ("solutions", "checks")
+
+
+def waits_for_hours(unit):
+    """Whether `unit` starts only in the hours this machine gives hint runs and heavy work. The
+    annotation of a puzzle of the last days is work the site waits on, so it starts at any time, and so
+    does a graded miss, which such a one waits for (plan)."""
+    return (unit.tag != "fresh" and not unit.key.startswith("miss:")
+            and (unit.cls in HOLD_CLS or unit.key in HOURS_KEYS))
+
+
 #: Started from the main checkout, as the scheduler starts the tick:
 #: tools/nightly_worktree.sh takes the checkout a script runs from as the one
 #: whose state (CT_MAIN_CHECKOUT, the shared files) every tree links to.
@@ -224,6 +238,7 @@ def awaits_ledger(now):
 def plan(ledger, now):
     out = []
     fresh = os.environ.get("DAILY_FRESH", "").split()
+    keyed_old = set(os.environ.get("DAILY_KEYED", "").split())
     pending = os.environ.get("DAILY_PENDING", "").split()
     unsolved = set(os.environ.get("DAILY_UNSOLVED", "").split())
     misses = [line.split() for line in os.environ.get("DAILY_MISSES", "").splitlines() if line.strip()]
@@ -231,7 +246,8 @@ def plan(ledger, now):
     if not annotate_paused(ledger, now):
         for i in fresh:
             out.append(unit(f"annotate:{i}", *(["solve"] if i in unsolved else []), timeout=ANNOTATE_SECONDS,
-                            cls="claude", tag="fresh", why="a new arrival",
+                            cls="claude", tag="keyed" if i in keyed_old else "fresh",
+                            why="its key landed" if i in keyed_old else "a new arrival",
                             after=miss_keys if i in unsolved else ()))
         for pid, eid in misses:
             out.append(unit(f"miss:{pid}:{eid}", pid, eid, timeout=45 * 60, cls="claude", why="a graded miss"))
@@ -264,7 +280,7 @@ def small_order(units, ledger, now):
     def rank(u):
         if not u.cls:
             return 0
-        if u.tag == "fresh" or u.key.startswith("miss:"):
+        if u.tag in ("fresh", "keyed") or u.key.startswith("miss:"):
             return 1
         return 2 if u.cls == "backfill" else 3 if u.key.startswith("annotate:") else 4
     return sorted((u for u in units if not resting(u)), key=rank)

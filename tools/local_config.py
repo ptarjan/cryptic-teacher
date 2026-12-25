@@ -16,7 +16,7 @@ is tracked. It lives in one untracked JSON file, by default
      "host_disk_file": "",
      "small_footprint": false}
 
-small_footprint (true or false) and the small_footprint_* numbers name no
+small_footprint (true or false) and the small_footprint_* settings name no
 machine: they are what this machine can afford (tools/footprint.py).
 
 host_disk_file is for a container whose disk is a file on its host's: a JSON file
@@ -50,6 +50,7 @@ DEFAULTS = {
     "small_footprint_unit_trees": 1,
     "small_footprint_burn_width": 4,
     "small_footprint_free_gb": 5,
+    "small_footprint_hours": "",
 }
 
 

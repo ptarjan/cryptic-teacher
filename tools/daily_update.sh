@@ -1130,7 +1130,9 @@ echo "=== cryptic-teacher tick $(date '+%Y-%m-%d %H:%M') ==="
 # unit that refetched it: daily_units.py keyed). `pending` is everything older,
 # newest first, and ANNOTATE_MAX a day bounds it together with the answerless
 # puzzles, which join it below (tools/daily_units.py counts the day). Only the
-# usage gates below limit `fresh`.
+# usage gates below limit `fresh`. `keyed` names those of it that are there for
+# their key alone, whatever their date: most are decades old, and they wait for
+# the machine's hours where it has them (daily_units.waits_for_hours).
 #
 # puzzles/index.json is generated and untracked, so the copy on disk here was
 # written by whatever code ran last, not by this checkout's. Both queues read
@@ -1212,7 +1214,7 @@ fi
 annotate_blocked=$(python3 tools/failed_inputs.py skipped annotate)
 # The keys CI's solutions job landed since the last tick (daily_units.py keyed --scan).
 python3 tools/daily_units.py keyed --scan || echo "keyed --scan failed; CI-landed keys wait for the next tick"
-{ read -r fresh; read -r pending; } < <(python3 - "$ANNOTATE_MAX" "$annotate_blocked" "$(python3 tools/daily_units.py keyed --recent)" <<'EOF'
+{ read -r fresh; read -r pending; read -r keyed; } < <(python3 - "$ANNOTATE_MAX" "$annotate_blocked" "$(python3 tools/daily_units.py keyed --recent)" <<'EOF'
 import sys
 sys.path.insert(0, "tools")
 import datetime
@@ -1248,6 +1250,7 @@ older = sorted((i for _, i in todo if i not in fresh),
                key=lambda i: (i in straight, prio.index(i) if i in prio else len(prio), rank(i), not is_first_issue(i), i not in partial, partial.get(i, 0)))
 print(" ".join(fresh))
 print(" ".join(older[:int(sys.argv[1])]))
+print(" ".join(i for d, i in todo if d < cutoff and i in keyed_tonight))
 EOF
 )
 
@@ -1524,5 +1527,5 @@ fi
 # The index the next tick reads, rebuilt now that this one has chosen.
 start_index_rebuild
 ANNOTATE_MAX="$ANNOTATE_MAX" ANNOTATE_MAX_MINUTES="$ANNOTATE_MAX_MINUTES" \
-  DAILY_FRESH="$fresh" DAILY_PENDING="$kept" DAILY_UNSOLVED="$unsolved" DAILY_MISSES="$misses" \
+  DAILY_FRESH="$fresh" DAILY_KEYED="$keyed" DAILY_PENDING="$kept" DAILY_UNSOLVED="$unsolved" DAILY_MISSES="$misses" \
   python3 tools/unit_queue.py tick daily ${UNIT_QUEUE_DRY:+--dry-run}

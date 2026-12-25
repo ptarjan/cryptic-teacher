@@ -133,6 +133,39 @@ with tempfile.TemporaryDirectory() as t:
     check("a backfill just run with work left rests",
           [u.key for u in d.small_order(queue, Ledger, 1001)], ["minute", "annotate:b", "annotate:a"])
 
+    # The hours in which hint runs and heavy daily work may start, Edmonton time.
+    import datetime
+    import subprocess
+
+    from batch_hold import OWNER_TZ
+
+    def at(hhmm):
+        return datetime.datetime.fromisoformat(f"2026-12-25 {hhmm}").replace(tzinfo=OWNER_TZ).timestamp()
+
+    said = []
+    for text in ("", "01:00-07:00", "22:00-06:00", "7 to 9", "07:00-07:00", "01:60-07:00"):
+        cfg.write_text(json.dumps({"small_footprint": True, "small_footprint_hours": text}))
+        said.append("".join("-" if footprint.closed(at(h)) else "o" for h in ("00:59", "01:00", "06:59", "07:00", "21:59", "22:00")))
+    check("open inside the hours alone, over midnight too; always when unset or not readable",
+          said, ["oooooo", "-oo---", "oo---o", "oooooo", "oooooo", "oooooo"])
+
+    def cli(*args, **more):
+        got = subprocess.run([sys.executable, "tools/footprint.py", *args], capture_output=True, text=True, check=False,
+                             env=dict(os.environ, CT_LOCAL_CONFIG=str(cfg), CT_WORKTREE_ROOT=str(t), **more))
+        return got.stdout.strip(), got.returncode
+    check("hours that do not read are said", cli("hours"), ("", 1))
+    now = datetime.datetime.now(OWNER_TZ)
+    shut = f"{(now + datetime.timedelta(hours=2)):%H:%M}-{(now + datetime.timedelta(hours=4)):%H:%M}"
+    cfg.write_text(json.dumps({"small_footprint": True, "small_footprint_hours": shut, "small_footprint_free_gb": 0}))
+    check("closed: no run but the hand requests", (cli("burn"), cli("hours")),
+          (("0 closed 4", 0), (f"{shut} Edmonton time, now closed", 0)))
+    check("closed, the disk under its floor: none at all", cli("burn", CT_SMALL_FOOTPRINT_FREE_GB=str(10 ** 9)), ("0", 0))
+    check("off: the hours are not read", cli("hours", CT_SMALL_FOOTPRINT="0"), ("any time", 0))
+    check("outside them the newest puzzle's hints and the light units start, the rest waits",
+          [u.key for u in [*queue, mk(key="solutions", argv=[], timeout=1), mk(key="miss:p:1a", argv=[], timeout=1, cls="claude"),
+                           mk(key="annotate:old", argv=[], timeout=1, cls="claude", tag="keyed")] if not d.waits_for_hours(u)],
+          ["minute", "annotate:b", "miss:p:1a"])
+
     # The side jobs take turns: the holder is a live process, and memory must be there.
     record, me, other = t / "turn", os.getpid(), os.getppid()
     cfg.write_text(json.dumps({"small_footprint": False}))

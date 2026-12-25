@@ -46,6 +46,15 @@ cloud_want() {
   case "$CLOUD_WANT" in ''|*[!0-9]*) CLOUD_WANT=0 ;; esac
 }
 
+# Whether the lane may send new work: the setting wants batches out, and the quota allows runs. The width here may be 0
+# for this machine's own sake (its hours, disk, memory), which is no reason to send none. A pause, a usage hold or a
+# deadline stops the pool, and cloud_tick with it.
+cloud_open() {
+  [ "$DRY_RUN" != 1 ] && [ "$WAVE_WHAT" = Annotate ] || return 1
+  cloud_want
+  [ "$CLOUD_WANT" -gt 0 ] && { [ "${wide:-0}" -gt 0 ] || [ "${WIDE_PACE:-0}" -gt 0 ]; }
+}
+
 # Whether queue[at] is there and may start here: 0, and 1 when all that is queued waits for the cloud (or nothing
 # is), 2 while that is not known. Home's puzzles are brought to the front when queue[at] is none, in the order
 # they stand. A conversation begun here, or a finished fill, goes on here whoever could take its puzzle.
@@ -407,8 +416,8 @@ cloud_tick() {   # stop
     line=$(python3 tools/cloud_burn.py status)
     [ -z "$line" ] || echo "--- cloud: $line ---"
   fi
-  # A new batch: under the setting, with none being picked, and only while the pool itself may start runs.
-  [ "$CLOUD_WANT" -gt 0 ] && [ -z "$CLOUD_PICKING" ] && [ "${wide:-0}" -gt 0 ] &&
+  # A new batch: under the setting, with none being picked, and only while the quota allows runs.
+  cloud_open && [ -z "$CLOUD_PICKING" ] &&
     [ $((now - CLOUD_PICK_US)) -ge $((CLOUD_PICK_SECS * 1000000)) ] || return 0
   out=$(cat "$CLOUD_DIR"/batch/*.json 2>/dev/null | grep -vc '"closed"')
   [ "$out" -lt "$CLOUD_WANT" ] || return 0

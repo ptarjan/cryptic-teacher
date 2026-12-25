@@ -143,6 +143,15 @@ python3 tools/batch_hold.py usage "2020-01-01 00:00" 2>/dev/null && fail "a past
 out=$(UNIT_QUEUE_STATE="$tmp/usage-state" q tick held)
 grep -q "start big" <<<"$out" || fail "the usage hold stopped a daily unit: $out"
 unset CT_PRERESET_PAUSE
+# Outside the machine's hours (small_footprint_hours) what the queue names waits, and the line says how much.
+echo 'waits_for_hours = lambda unit: unit.cls == "heavy"' >>"$tmp/q/held_units.py"
+shut="$(TZ=America/Edmonton date -d '+2 hours' +%H:%M)-$(TZ=America/Edmonton date -d '+4 hours' +%H:%M)"
+out=$(CT_SMALL_FOOTPRINT=1 CT_SMALL_FOOTPRINT_HOURS="$shut" UNIT_QUEUE_STATE="$tmp/hours-state" q tick held)
+grep -q "start small" <<<"$out" || fail "a cheap unit did not start outside the hours: $out"
+grep -q "start big" <<<"$out" && fail "a heavy unit started outside the hours: $out"
+grep -q "1 due waiting for this machine's hours" <<<"$out" || fail "the held unit was not said: $out"
+out=$(CT_SMALL_FOOTPRINT=1 CT_SMALL_FOOTPRINT_HOURS="00:00-24:00" UNIT_QUEUE_STATE="$tmp/hours-state" q tick held)
+grep -q "start big" <<<"$out" || fail "a heavy unit did not start in the hours: $out"
 # Tree slots, in a scratch repo: the units run tools/nightly_worktree.sh as
 # the real ones do.
 export HOME="$tmp/home" CT_WORKTREE_ROOT="$tmp/trees" GIT_CONFIG_NOSYSTEM=1

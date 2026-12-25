@@ -27,8 +27,10 @@ The burn limit lets the burn go on, but narrow, while other work has first call:
     python3 tools/batch_hold.py limit 2 65 "2026-12-22 14:00"   # at most 2 runs, none from 65% weekly
     python3 tools/batch_hold.py limit off                       # release early
 
-It stands in burn.limit.json beside the batch hold and ends by itself at that time.
-tools/prereset_plan.py width() reads it at every checkpoint, so a running burn obeys it.
+The percentage is a limit on usage, so from it on the burn's cloud lane sends nothing new either; the number of
+runs is this machine's alone. It stands in burn.limit.json beside the batch hold and ends by itself at that time.
+To keep runs off this machine by the hour of the day: small_footprint_hours (tools/footprint.py).
+tools/prereset_plan.py widths() reads it at every checkpoint, so a running burn obeys it.
 """
 import datetime
 import json
@@ -58,17 +60,28 @@ def limit_path():
     return path().with_name("burn.limit.json")
 
 
-def burn_limit(pct, now):
-    """The runs the burn limit allows at `pct` weekly use, or None when none is in force.
-    An unread meter (None) keeps the run count; a file that does not parse limits nothing."""
+def _limit(now):
+    """(runs, the weekly use from which there are none) of the burn limit in force, else None.
+    A file that does not parse limits nothing."""
     try:
         spec = json.loads(limit_path().read_text())
         runs, from_pct, until = int(spec["runs"]), float(spec["from_pct"]), float(spec["until"])
     except (OSError, ValueError, KeyError, TypeError):
         return None
-    if now >= until:
-        return None
-    return 0 if pct is not None and pct >= from_pct else runs
+    return (runs, from_pct) if now < until else None
+
+
+def limit_spent(pct, now):
+    """Whether `pct` weekly use is at or past what the burn limit in force allows. An unread meter (None) is not."""
+    limit = _limit(now)
+    return limit is not None and pct is not None and pct >= limit[1]
+
+
+def burn_limit(pct, now):
+    """The runs the burn limit allows here at `pct` weekly use, or None when none is in force.
+    An unread meter (None) keeps the run count."""
+    limit = _limit(now)
+    return None if limit is None else 0 if limit_spent(pct, now) else limit[0]
 
 
 def say_once(who):

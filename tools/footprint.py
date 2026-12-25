@@ -3,7 +3,8 @@
 memory runs the same jobs in less of both.
 
     python3 tools/footprint.py on            # exit 0 when this machine has it on
-    python3 tools/footprint.py burn          # the burn's cap on runs now; nothing when off
+    python3 tools/footprint.py burn          # the burn's cap on runs now; "0 closed N" outside the hours; nothing when off
+    python3 tools/footprint.py hours         # the hours in force, and whether they are open; exit 1 when the setting does not read
     python3 tools/footprint.py short [PATH]  # exit 0 when on and the disk is under the floor
     python3 tools/footprint.py turn SECS PID # exit 0 when a side job may run as process PID: always when off
 
@@ -17,6 +18,8 @@ with, optionally, each read only while it is on:
     "small_footprint_unit_trees": 1    daily unit trees (6 when off)
     "small_footprint_burn_width": 4    most runs of the burn's pool at once
     "small_footprint_free_gb": 5       floor of free space on the job trees' disk
+    "small_footprint_hours": "01:00-07:00"   when hint runs and heavy daily work may start here,
+                                       Edmonton time (batch_hold.OWNER_TZ); may cross midnight; "" (the default) is any time
 
 With it off (false, or the key absent) every job behaves as without it. The
 file is read at each use, so switching it needs no push and no restart: the
@@ -43,10 +46,16 @@ What it changes:
   * the floor: under it no job tree is made (tools/nightly_worktree.sh,
     unit_queue.take_slot) and the burn starts no run. Runs in flight finish,
     and jobs whose tree exists still run.
+  * the hours: outside them the burn starts hand requests alone, N at once at
+    most, and the daily queue holds what daily_units.waits_for_hours names. What
+    is in flight finishes and lands, the newest puzzles are fetched and annotated
+    at once, and the burn's cloud lane goes on picking, sending and landing.
 """
+import datetime
 import fcntl
 import json
 import os
+import re
 import shutil
 import sys
 import time
@@ -67,6 +76,46 @@ def unit_trees():
 def burn_width():
     """The most runs of the burn's pool, None when off."""
     return max(1, local_config.get("small_footprint_burn_width")) if on() else None
+
+
+def hand_width():
+    """The most hand requests at once outside the hours: the pool's cap, or a burn limit's number of runs when less."""
+    import batch_hold
+    limit = batch_hold.burn_limit(None, time.time())
+    return burn_width() if limit is None else min(limit, burn_width())
+
+
+HOURS = re.compile(r"(\d{1,2}):(\d\d)-(\d{1,2}):(\d\d)")
+
+
+def hours():
+    """(from, to) in minutes of the day, None for any time. ValueError when the setting does not read."""
+    said = local_config.get("small_footprint_hours").strip() if on() else ""
+    if not said:
+        return None
+    m = HOURS.fullmatch(said)
+    if m:
+        h1, m1, h2, m2 = map(int, m.groups())
+        start, end = h1 * 60 + m1, h2 * 60 + m2
+        if max(m1, m2) < 60 and max(start, end) <= 24 * 60 and start != end:
+            return start, end
+    raise ValueError(f"small_footprint_hours is {said!r}, not \"HH:MM-HH:MM\"")
+
+
+def closed(now=None):
+    """Whether hint runs and heavy daily work wait for this machine's hours. Hours that do not read
+    hold nothing: said on stderr, and by `hours`."""
+    try:
+        window = hours()
+    except ValueError as e:
+        print(f"footprint: {e}: work starts at any time", file=sys.stderr)
+        return False
+    if window is None:
+        return False
+    import batch_hold
+    at = datetime.datetime.fromtimestamp(time.time() if now is None else now, batch_hold.OWNER_TZ)
+    minute, (start, end) = at.hour * 60 + at.minute, window
+    return not start <= minute < end if start < end else end <= minute < start
 
 
 def tree_root():
@@ -148,13 +197,22 @@ def main(argv):
         return 0 if on() else 1
     if argv == ["burn"]:
         if on():
-            print(0 if disk_short() else burn_width())
+            print(0 if disk_short() else f"0 closed {hand_width()}" if closed() else burn_width())
+        return 0
+    if argv == ["hours"]:
+        try:
+            window = hours()
+        except ValueError as e:
+            print(e, file=sys.stderr)
+            return 1
+        print("any time" if window is None else
+              f"{local_config.get('small_footprint_hours').strip()} Edmonton time, now {'closed' if closed() else 'open'}")
         return 0
     if argv[:1] == ["short"] and len(argv) <= 2:
         return 0 if disk_short(*argv[1:]) else 1
     if argv[:1] == ["turn"] and len(argv) == 3:
         return 0 if turn(float(argv[1]), int(argv[2])) else 1
-    print("usage: footprint.py on|burn|short [PATH]|turn SECS PID", file=sys.stderr)
+    print("usage: footprint.py on|burn|hours|short [PATH]|turn SECS PID", file=sys.stderr)
     return 2
 
 

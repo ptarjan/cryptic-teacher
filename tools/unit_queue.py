@@ -316,8 +316,14 @@ def tick(queue, dry=False):
     if hold_cls and batch_hold.say_once(queue):
         print(f"{queue}: batch hold since {batch_hold.since()} ({batch_hold.path()}): no {'/'.join(hold_cls)} "
               "unit starts until it is removed; running ones finish")
+    # Outside the hours small_footprint_hours gives (tools/footprint.py), what the queue says waits for them.
+    waits = getattr(mod, "waits_for_hours", None) if footprint.closed(now) else None
+    later = []
     for unit, why in due_units(mod, ledger, now):
         if unit.cls in hold_cls:
+            continue
+        if waits and waits(unit):
+            later.append(unit.key)
             continue
         cap = mod.LIMITS.get(unit.cls)
         if (free is not None and free <= 0) or (cap is not None and per_cls.get(unit.cls, 0) >= cap):
@@ -358,7 +364,8 @@ def tick(queue, dry=False):
             free -= 1
     print(f"{queue}: {len(running)} running ({' '.join(sorted(running)) or 'none'}), "
           f"{len(started)} started, {len(waiting)} due waiting for a slot"
-          + (f" ({' '.join(waiting[:8])}{' ...' if len(waiting) > 8 else ''})" if waiting else ""))
+          + (f" ({' '.join(waiting[:8])}{' ...' if len(waiting) > 8 else ''})" if waiting else "")
+          + (f", {len(later)} due waiting for this machine's hours" if later else ""))
     if hasattr(mod, "after_tick") and not dry:
         mod.after_tick(Ledger(queue), now)
     if not dry and getattr(mod, "SLOTS", 0) and not running and not started and not waiting:

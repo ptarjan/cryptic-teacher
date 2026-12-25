@@ -283,6 +283,8 @@ printf '%s\n' "$P-33" "$P-35" >"$d/home"
 check "with the setting at 0 any puzzle starts here" "0 $P-31 $P-32 $P-33 $P-34 $P-35" "$(next)"
 echo "1 2" >"$CLOUD_DIR/batches"
 check "none does before it is known whose they are" "2 $P-31 $P-32 $P-33 $P-34 $P-35" "$(next)"
+cloud_open; check "at width 0 the lane sends nothing while the quota says none" 1 "$?"
+WIDE_PACE=3; cloud_open; check "and sends when it is this machine alone that starts none" 0 "$?"; WIDE_PACE=""
 CLOUD_ASK_US=0; cloud_tick 0 >/dev/null
 check "a turn asks" yes "${CLOUD_ASKING:+yes}"
 wait "$CLOUD_ASK_PID"; cloud_tick 0 >"$d/said"; said=$(grep "starts here" "$d/said")

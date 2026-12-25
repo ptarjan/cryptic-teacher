@@ -78,6 +78,7 @@ for fn in pool_what bag_rule pool_live pool_mark pool_launch pool_reap pool_drai
           pool_cold_held pool_cold_forget pool_held_tick pool_checks_of pool_path pool_refused pool_refuse \
           pool_session pool_over pool_rc pool_turn_limited pool_land pool_land_job pool_landed pool_sync_due commit_puzzle \
           needs_solve solve_applied pool_apply_fill pool_fill_kept resumed_first reload_due pool_ask_looks pool_nap \
+          set_width pool_say_closed hand_next pool_room pool_waits \
           pool_ahead pool_ahead_going pool_ahead_drop pool_ahead_over pool_release_tails; do
   block="$(sed -n "/^$fn() {/,/^}/p" "$SCRIPT")"
   if [ -z "$block" ]; then echo "FAIL tools/prereset_backfill.sh no longer defines $fn()"; exit 1; fi
@@ -859,6 +860,51 @@ floor_width() (
   grep -c asked "$EVENTS"; grep -c 'under its free-space floor' "$tree/floor-said"
 )
 check "the width under the disk's floor is 0, and is asked for once when it lifts" "12 0 0 9 9 4 1 1" "$(floor_width 2>/dev/null | xargs)"
+# Outside the machine's hours the pool goes on taking its turns, the cloud lane's among them, and starts hand requests
+# alone, those the quota has room for; when the hours open the width is asked for and the rest starts.
+closed_pool() (   # the runs the quota allows, the batches the cloud's setting wants
+  eval "$(sed -n '/^footprint_hold() {/,/^}/p' "$SCRIPT")"
+  CLOUD_DIR="$tree/closed" BURN_REQUESTS="$tree/asked.json" GATE=0 POOL_TURN_SECS=1 POOL_CHECK_SECS=600 turns=0 WIDE_PACE=""
+  mkdir -p "$CLOUD_DIR/lease"; echo "$2 20" >"$CLOUD_DIR/batches"
+  : >"$CLOUD_DIR/lease/pooltest-$$-h5"
+  echo "[\"pooltest-$$-h3\", \"pooltest-$$-h5\", \"pooltest-$$-none\"]" >"$BURN_REQUESTS"
+  eval "stub_$(declare -f python3)"
+  python3() {
+    if [ "$1" != tools/footprint.py ]; then stub_python3 "$@"
+    elif [ -e "$tree/open" ]; then echo 4
+    else echo "0 closed 4"; fi
+  }
+  wave_width() { if [ -e "$tree/open" ]; then echo "4 $PACE"; else echo "0 $PACE"; fi; }
+  cloud_tick() {
+    turns=$((turns + 1))
+    ! cloud_open || echo "may send" >>"$EVENTS"
+    [ "$turns" != 5 ] || { rm -f "$CLOUD_DIR"/lease/*; : >"$tree/open"; echo open >>"$EVENTS"; }
+  }
+  pool_nap() { echo napped >>"$EVENTS"; : >"$tree/open"; }
+  : >"$EVENTS"; rm -f "$tree/open"
+  PACE="$1" POOL_FOOT_SHORT=0
+  queue=(); for i in 1 2 3 4 5; do queue+=("pooltest-$$-h$i"); done
+  at=0
+  run_pool "Annotate" "Annotate @ in @PATH@" 0
+)
+closed_said() { awk '$1 == "open" || $1 == "napped" { print $1 } $1 == "start" { sub(/.*-/, "", $2); print $2 }' "$EVENTS" | xargs; }
+out=$(closed_pool 4 0 2>&1)
+check "outside the hours a hand request starts, but one lent out, and the rest when they open" "h3 open h1 h2 h4 h5" "$(closed_said)"
+check "the log says why nothing starts, in the words of a pause" 1 "$(grep -c "^--- paused: outside this machine's hours" <<<"$out")"
+out=$(closed_pool 0 0 2>&1)
+check "with no room in the quota no hand request starts either" "open" "$(closed_said | cut -d' ' -f1)"
+sends() (
+  CLOUD_DIR="$tree/closed" DRY_RUN=0 WAVE_WHAT="${4:-Annotate}" wide="$1" WIDE_PACE="$2"
+  echo "$3 20" >"$CLOUD_DIR/batches"; cloud_open; echo $?
+)
+check "the cloud lane sends by the quota, not by this machine's width; none without a setting or in another pool" \
+  "0 0 1 1 1 1" "$(echo $(sends 0 3 7) $(sends 2 "" 7) $(sends 0 0 7) $(sends 0 "" 7) $(sends 0 3 0) $(sends 3 3 7 Backfill))"
+# The planner's second word, and what stands when it has none.
+two_widths() (
+  wave_width() { echo "$SAID"; }
+  WIDE_PACE=5; for SAID in "0 3" "2" "4 0"; do set_width; echo "$wide:$WIDE_PACE"; done
+)
+check "the quota's runs are read beside the width" "0:3 2:3 4:0" "$(two_widths | xargs)"
 # The nap at width 0 ends for a result home from the cloud, or the floor lifted.
 nap() (
   POOL_CHECK_SECS=600 POOL_TURN_SECS=1 CLOUD_DIR="$tree/nap" RELOAD_ASKED=0 POOL_FOOT_SHORT=1
@@ -937,6 +983,7 @@ pool_held_tick() { :; }     # the held ids' drop is tested above
 tools/low_cpu.sh() { "$@"; }   # the python3 stub below, not a niced real one
 for fn in pool_what bag_rule pool_live pool_mark pool_launch pool_reap pool_adopted_done pool_nothing_due pool_cold_held pool_cold_forget pool_checks_of pool_path pool_refused pool_refuse pool_interval_start \
           pool_session pool_over pool_rc pool_turn_limited pool_finished pool_lane_free pool_land pool_land_job pool_landed pool_sync_due \
+          set_width pool_say_closed hand_next pool_room pool_waits \
           pool_checkpoint run_pool resumed_first shell_sum reexec_self reexec_load pool_plan_key pool_plan_due pool_topup pool_topup_room weekly_read reload_due pool_apply_fill \
           pool_ahead pool_ahead_going pool_ahead_drop pool_ahead_over pool_release_tails; do
   block="$(sed -n "/^$fn() {/,/^}/p" "$SCRIPT")"
@@ -945,7 +992,7 @@ for fn in pool_what bag_rule pool_live pool_mark pool_launch pool_reap pool_adop
 done
 eval "$(sed -n '/^REEXEC_VARS=(/,/)$/p' "$SCRIPT")"
 POOL_LAUNCH_GAP_US=100000 POOL_CHECK_SECS=600 POOL_SYNC_SECS=0 POOL_POLL_SECS=0.2   # a checkpoint has the window read again, a turn's wait
-RELOAD_ASKED=0 WATCH_PID=""
+RELOAD_ASKED=0 WATCH_PID="" WIDE_PACE=""
 declare -A SHAPE_RULE_OF=()
 ROUND_LAUNCHED=0 NAP_SAID=0 SHAPE_SWEPT=0 BURN_ROUND=1 annotate_stopped=0   # top-level state REEXEC_VARS carries
 ledger_tick() { :; }

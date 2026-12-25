@@ -305,8 +305,9 @@ WORKER_JOB="pre-reset backfill"
 # (after_wave's "at width"): the planner divides the burn's CPU over that span
 # by it, since by the time the re-plan is done most of those runs have exited
 # and the few still alive would each look like the whole burn's CPU.
+# Prints that width, and after it the runs the quota allows wherever they are, when the planner knows (set_width).
 wave_width() {
-  local w err said="${RUNS:-/tmp}/.width_said" key wline
+  local w pace err said="${RUNS:-/tmp}/.width_said" key wline
   err=$(mktemp)
   weekly_read >/dev/null   # the pacing loop lives on this call: keep the landing current
   w=$(CT_SPAN_RUNS="${POOL_SPAN_RUNS:-}" python3 tools/prereset_plan.py --may-pause --width ${wide:-} 2>"$err")
@@ -331,10 +332,20 @@ wave_width() {
   fi
   grep -v '^width ' "$err" >&2
   rm -f "$err"
+  read -r w pace <<<"$w"
   case "$w" in
     ''|*[!0-9]*) echo "width: the planner gave no width; keeping ${wide:-14}" >&2; echo "${wide:-14}" ;;
-    *) echo "$w" ;;
+    *) echo "$w${pace:+ $pace}" ;;
   esac
+}
+# The widths now: `wide`, the runs to keep here, and WIDE_PACE, those the quota allows wherever they are. This
+# machine's own limits (its hours, its disk, its memory) are in the first alone, so the cloud lane goes by the
+# second (cloud_open) and stops only for what the quota says. One the planner cannot tell stands as it was.
+WIDE_PACE=""
+set_width() {
+  local pace
+  read -r wide pace <<<"$(wave_width)"
+  [ -z "$pace" ] || WIDE_PACE=$pace
 }
 # Above this the weekly window really is gone and a failing run means it. The
 # meter sits at 99 when the week is spent, which is also what the reset ping
@@ -851,7 +862,8 @@ POOL_PLAN_KEY=""         # pool_plan_key of the last order taken
 POOL_REPLAN_MIN_SECS="${POOL_REPLAN_MIN_SECS:-600}"  # but not within this long of the last start
 POOL_POLL_SECS=5         # how often pool_reap looks for an adopted run's end, and for a lane or slot a run gave up without ending
 POOL_TURN_SECS=10        # the longest it waits before run_pool's loop has its turn: what comes home from the cloud, a held launch
-POOL_FOOT_SHORT=0        # 1 while the disk's floor holds the width at 0 (footprint_hold)
+POOL_FOOT_SHORT=0        # 1 while the disk's floor holds the width at 0, "closed" outside this machine's hours (footprint_hold)
+POOL_FOOT_HAND=0         # the hand requests that may run at once then
 POOL_NAP=""              # the sleep it waits that out with
 POOL_RESUMING=0          # 1 when run_pool picks up a pool a re-exec carried over
 POOL_YIELD=0             # 1 when a tail pool stopped for the main queue (pool_yield_due)
@@ -1846,8 +1858,7 @@ pool_topup() {
   [ "$POOL_HOLD" = 1 ] && return
   footprint_hold
   case "${wide:-}" in ''|*[!0-9]*) return ;; esac
-  # As run_pool fills: a finished run waiting to be landed holds no slot, up to twice the width in all.
-  while [ $((${#POOL_RUNS[@]} - ${#POOL_CLOUD[@]})) -lt $((wide * 2)) ] && [ "$(pool_live)" -lt "$wide" ] && cloud_next &&
+  while pool_room &&
         pool_topup_room && ! past_deadline && ! pool_pressed; do
     pool_launch "${queue[$at]}"
     [ $? -ne 2 ] || break   # held for memory, or its reads are not in
@@ -1882,11 +1893,12 @@ pool_interval_start() {
   # Read after the re-plan, which can take longer than a window has
   # left on a loaded machine: the width launched is the one for now.
   POOL_BEFORE=$(weekly_read || echo 0)
-  wide=$(wave_width)
+  set_width
   pool_mark
   POOL_RUN_US=0
   POOL_STARTED_US=$POOL_MARK_US
   echo "--- pool of $wide: ${#POOL_RUNS[@]} in flight ($(pool_live) running), $(( ${#queue[@]} - at )) queued$(cloud_share)${queue[$at]:+, next ${queue[*]:$at:3}} ---"
+  [ "$POOL_FOOT_SHORT" != closed ] || pool_say_closed   # a line of the pool says the burn is at work
 }
 
 # End the interval: after_wave logs the meter and decides on its failures, and
@@ -2114,28 +2126,65 @@ reflag_tick() {
 # A machine with a small footprint (tools/footprint.py) keeps no page images of a session that
 # can no longer be resumed: a pass every 5 min, in the background. It does nothing when off.
 TRIM_US=0
-# Its ceiling on runs (tools/footprint.py; 0 while the disk is under the floor) holds `wide`
-# between the planner's looks, and the side lanes run one each. Nothing changes when off.
+# Its ceiling on runs (tools/footprint.py; 0 while the disk is under the floor, and outside the machine's hours)
+# holds `wide` between the planner's looks, and the side lanes run one each. Nothing changes when off.
 FOOT_LANE=""
 footprint_hold() {
-  local cap=""
-  [ ! -f tools/footprint.py ] || cap=$(python3 tools/footprint.py burn 2>/dev/null) || cap=""
+  local cap="" why="" hand=""
+  [ ! -f tools/footprint.py ] || read -r cap why hand < <(python3 tools/footprint.py burn 2>/dev/null)
   case "$cap" in
     ''|*[!0-9]*) FOOT_LANE=""; LOOK_WIDTH="${CT_SECOND_LOOK_LANE:-3}"; return 0 ;;
   esac
   FOOT_LANE=1 LOOK_WIDTH=1
   case "${wide:-}" in ''|*[!0-9]*) return 0 ;; esac
   # The floor's 0 is no planner's width, so it does not stand until the next checkpoint (12-24: a dip kept the
-  # pool at 0 for 10 minutes, a re-plan among them): over the floor again, the width is asked for at once.
-  if [ "$cap" = 0 ]; then
+  # pool at 0 for 10 minutes, a re-plan among them): over the floor again, the width is asked for at once. So it is
+  # when the hours open.
+  if [ "$why" = closed ]; then
+    POOL_FOOT_HAND=${hand:-1}
+    if [ "$POOL_FOOT_SHORT" != closed ]; then POOL_FOOT_SHORT=closed; pool_say_closed; fi
+  elif [ "$cap" = 0 ]; then
     [ "$POOL_FOOT_SHORT" = 1 ] || echo "--- the disk is under its free-space floor: no run starts until it is over it ---"
     POOL_FOOT_SHORT=1
-  elif [ "$POOL_FOOT_SHORT" = 1 ]; then
+  elif [ "$POOL_FOOT_SHORT" != 0 ]; then
     POOL_FOOT_SHORT=0
-    wide=$(wave_width)
+    set_width
     echo "--- pool of $wide: ${#POOL_RUNS[@]} in flight ($(pool_live) running), $(( ${#queue[@]} - at )) queued$(cloud_share) ---"
   fi
   [ "$wide" -le "$cap" ] || wide=$cap
+}
+# In the words of the nap at width 0, which the lane's status reads (tools/burn_log.py).
+pool_say_closed() { echo "--- paused: outside this machine's hours, hand requests aside; the cloud lane goes on ---"; }
+# Whether a hand request may start here now, outside the machine's hours: the first queued one is brought to
+# queue[at]. The list is the planner's (prereset_plan.REQUESTS); what of it is done is not in the queue.
+hand_next() {
+  local id i
+  local -A asked=()
+  [ "$WAVE_WHAT" = Annotate ] && [ "${WIDE_PACE:-0}" -gt 0 ] || return 1
+  while read -r id; do asked[$id]=1; done < <(grep -oE '"[^" ]+"' "${BURN_REQUESTS:-tools/data/burn_requests.json}" 2>/dev/null | tr -d '"')
+  for (( i = at; i < ${#queue[@]}; i++ )); do
+    id=${queue[$i]}
+    [ -n "${asked[$id]:-}" ] && [ ! -e "$CLOUD_DIR/lease/$id" ] || continue
+    [ "$i" = "$at" ] || queue=("${queue[@]:0:$at}" "$id" "${queue[@]:$at:$((i - at))}" "${queue[@]:$((i + 1))}")
+    return 0
+  done
+  return 1
+}
+# Whether one run more may start here, queue[at] being the one. The width bounds the runs RUNNING: a finished run
+# waiting for a landing lane, and a landing, hold no claude session, so they hold no slot. Up to twice the width may
+# be held in all, so a long backlog of landings still stops the launching. What came home from the cloud is held to
+# a number of its own (CLOUD_HOLD_MAX), so it never takes the place of a run here.
+pool_room() {
+  local most=$wide
+  [ "$POOL_FOOT_SHORT" != closed ] || most=$POOL_FOOT_HAND
+  [ $((${#POOL_RUNS[@]} - ${#POOL_CLOUD[@]})) -lt $((most * 2)) ] && [ "$(pool_live)" -lt "$most" ] || return 1
+  if [ "$POOL_FOOT_SHORT" = closed ]; then hand_next; else cloud_next; fi
+}
+# Whether the pool goes on taking its turns with nothing in flight, not napping: what is queued waits for the cloud,
+# or the width is 0 for this machine's sake alone (its hours; its disk or memory while the cloud lane may send).
+pool_waits() {
+  [ "$at" -lt "${#queue[@]}" ] || return 1
+  if [ "$wide" -gt 0 ]; then ! cloud_next; else [ "$POOL_FOOT_SHORT" = closed ] || cloud_open; fi
 }
 trim_tick() {
   [ "$DRY_RUN" = 1 ] && return 0
@@ -2146,7 +2195,7 @@ trim_tick() {
 }
 
 # The nap at width 0, POOL_CHECK_SECS long, ended early by what the pool can go on with: a reload, a result
-# home from the cloud, or the disk over its floor again.
+# home from the cloud, or the disk over its floor again. Not where the pool has turns to take (pool_waits).
 pool_nap() {
   local until=$(( EPOCHSECONDS + POOL_CHECK_SECS )) dir
   while [ "$EPOCHSECONDS" -lt "$until" ]; do
@@ -2235,12 +2284,7 @@ run_pool() {
     # What has ended is landed before anything is started: every free lane, not one a turn.
     for (( n = 0; n < POOL_LANES * 2; n++ )); do [ -n "$(pool_finished)" ] || break; pool_reap; done
     local launched=0 tried=0 launch_rc=0
-    # The width bounds the runs RUNNING: a finished run waiting for a landing lane, and a landing,
-    # hold no claude session, so they hold no slot. Up to twice the width may be held in all, so a
-    # long backlog of landings still stops the launching. What came home from the cloud is held to a
-    # number of its own (CLOUD_HOLD_MAX), so it never takes the place of a run here.
-    while [ "$stop" = 0 ] && [ $((${#POOL_RUNS[@]} - ${#POOL_CLOUD[@]})) -lt $((wide * 2)) ] && [ "$(pool_live)" -lt "$wide" ] &&
-          cloud_next && ! pool_pressed && ! reload_due; do
+    while [ "$stop" = 0 ] && pool_room && ! pool_pressed && ! reload_due; do
       # A reload asked (reload_due) is taken at the loop top: 12-10 a long run of skips never got there,
       # and the reload that would have dropped them waited for the skips to end.
       # A pause made during the fill (each launch can wait minutes) stops it here.
@@ -2272,8 +2316,8 @@ run_pool() {
     elif [ "$launch_rc" = 2 ]; then
       sleep "$POOL_TURN_SECS"   # held for memory with nothing in flight to wait for
       continue
-    elif [ "$stop" = 0 ] && [ "$wide" -gt 0 ] && [ "$at" -lt "${#queue[@]}" ] && ! cloud_next; then
-      # All that is queued waits for the cloud, and nothing of it is home yet. Its turns go on, and the checkpoints.
+    elif [ "$stop" = 0 ] && pool_waits; then
+      # Nothing here to wait for. The turns go on, the cloud lane's among them, and the checkpoints.
       if [ $(( ${EPOCHREALTIME/[.,]/} - POOL_STARTED_US )) -lt $(( POOL_CHECK_SECS * 1000000 )) ]; then
         reload_due || sleep "$POOL_TURN_SECS"
         continue
@@ -2292,7 +2336,7 @@ run_pool() {
         NAP_SAID=1
         NAP_WHY=$nap_why
         pool_nap
-        wide=$(wave_width)
+        set_width
         if [ "$wide" != 0 ]; then
           NAP_SAID=0
           # The lane shows the last pool line: replace the stale nap line.
@@ -2335,7 +2379,7 @@ SHELL_SUM=$(shell_sum)
 # The state the main sequence and run_pool carry across the exec.
 REEXEC_VARS=(queue at requeued resumed WAVE_FAILED_IDS WAVE_WHAT POOL_TMPL
   POOL_REORDER POOL_PLANNED POOL_RUNS POOL_SOLVING POOL_CLOUD POOL_ENDED POOL_RUN_US POOL_MARK_US POOL_STARTED_US
-  POOL_SYNCED_US SYNC_OK_US POOL_LAUNCHED_US POOL_DONE POOL_REPLANNED_US POOL_PLAN_KEY POOL_BEFORE POOL_FOOT_SHORT wide
+  POOL_SYNCED_US SYNC_OK_US POOL_LAUNCHED_US POOL_DONE POOL_REPLANNED_US POOL_PLAN_KEY POOL_BEFORE POOL_FOOT_SHORT POOL_FOOT_HAND wide WIDE_PACE
   resets_in RESET_AT STOP_AT POOL_PHASE fields field_i burn_stopped
   SHAPE_RULE_OF SHAPE_SWEPT ROUND_LAUNCHED BURN_ROUND annotate_stopped POOL_WAITING
   CLOUD_PICKING CLOUD_PICK_PID CLOUD_SKIPPED CLOUD_GATE CLOUD_HOME CLOUD_BACK CLOUD_SAID)

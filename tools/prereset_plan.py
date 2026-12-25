@@ -67,7 +67,7 @@ every answered puzzle (pins, the indicator cover, then the round-robin rest),
 then every cold or clues-only one (the formerly pinned in pin order, then the
 rest in round-robin order). The cover never reorders that tail.
 
-    tools/prereset_plan.py [--may-pause] --width [CURRENT]  # runs to keep in flight
+    tools/prereset_plan.py [--may-pause] --width [CURRENT]  # runs to keep in flight here, and those the quota allows anywhere (widths)
     tools/prereset_plan.py --why  # the cap that set the last width, in words
     tools/prereset_plan.py --backlog "ANNOTATE_BLOCKED" "SOLVE_BLOCKED"  # the queue
     tools/prereset_plan.py --unsolved ID      # exit 0 when ID lacks any answer
@@ -1712,9 +1712,16 @@ def ceiled(mem):
 
 
 def width(arg=None, floor=1):
-    """The width to keep in flight, from the live weekly meter and reset, the
-    bridge's measured spend, the burn's rate and last width, and the machine.
-    The inputs go to stderr."""
+    """The width to keep in flight here (widths)."""
+    return widths(arg, floor)[0]
+
+
+def widths(arg=None, floor=1):
+    """(the width to keep in flight here, the runs the quota allows wherever they are), from the
+    live weekly meter and reset, the bridge's measured spend, the burn's rate and last width, and
+    the machine. The second is what the burn's cloud lane goes by: no cap of this machine's (its
+    hours, disk, memory, cores, a burn limit's number of runs) is in it; None when the meter does
+    not tell. The inputs go to stderr."""
     home = Path(os.environ.get("CT_MAIN_CHECKOUT") or REPO)
     lines = (_read(home / ".prereset.debug.log") or "").splitlines()
     current = current_width(arg, lines)
@@ -1784,6 +1791,9 @@ def width(arg=None, floor=1):
         # overnight cap binds the rush too.
         if night is not None and night[0] < runs_needed:
             runs_needed = night[0]
+    anywhere = min(DEFAULT_CEILING, night[0] if night else DEFAULT_CEILING) if rushing else runs_needed
+    if batch_hold.limit_spent(pct, time.time()):
+        anywhere = 0
     limit = batch_hold.burn_limit(pct, time.time())
     if limit is not None and (runs_needed is None or limit < runs_needed):
         runs_needed = limit
@@ -1800,14 +1810,17 @@ def width(arg=None, floor=1):
     if top is not None and w > top:
         w = top
     full = floor == 0 and footprint.disk_short()  # only a shell that naps at width 0 can be told to stop
-    if full:
+    closed = floor == 0 and footprint.closed()
+    if full or closed:
         w = 0
     detail = mem_detail(meminfo, rss)
     why = ("the disk is under the free-space floor" if full else
-           "this machine's small-footprint ceiling" if top is not None and w >= top else"the weekly meter could not be read" if pct is None and w == 0 else
+           "outside this machine's hours" if closed else
+           "this machine's small-footprint ceiling" if top is not None and w >= top else "the weekly meter could not be read" if pct is None and w == 0 else
            "limited by hand while other work has first call" if limit is not None and w >= limit else
            why_width(w, runs_needed, mem, cpu, busy, held, night, detail))
-    publish(home / mem_gate.BURN_STATE, runs_needed, ceiled(mem), cpu, w, why)
+    # A burn that starts nothing here needs no cores kept for it (mem_gate.burn_starved).
+    publish(home / mem_gate.BURN_STATE, 0 if full or closed else runs_needed, ceiled(mem), cpu, w, why)
     shown = (f"{bridge:.1f} pts/h" if bridge is not None else "unread")
     if stale:
         shown += " (its mean: no recent sample)"
@@ -1842,13 +1855,15 @@ def width(arg=None, floor=1):
     named = "".join(f"{c}, " for c in named_caps(w, runs_needed, night, hold, rushing))
     if full:
         named += "disk floor 0, "
+    elif closed:
+        named += "home hours 0, "
     elif top is not None and w == top:
         named += f"ceiling {top}, "
     print(f"width {w} (cap: memory {dash(mem)}, cpu {dash(cpu)}, load {dash(busy)}, "
           f"{f'pressure {held}, ' if held is not None and held <= w else ''}{named}"
           f"quota pace {dash(pace)}{plan_words}) · weekly {at}{aim}; bridge {shown}; {cores}; "
           f"{detail + '; ' if detail else ''}{pressure + '; ' if pressure else ''}was {current}", file=sys.stderr)
-    return w
+    return w, anywhere
 
 
 def self_test():
@@ -2484,7 +2499,7 @@ def renewal_self_test():
     meter = {}
     saved = {k: getattr(weekly_usage, k) for k in stand_ins}, {k: globals()[k] for k in planner}
     env = {k: os.environ.get(k) for k in ("CT_MAIN_CHECKOUT", "RESET_ANCHOR", "OWNER_AWAY", "CT_PRERESET_PAUSE")}
-    clock, load = time.time, awake.load
+    clock, load, hours = time.time, awake.load, footprint.closed
     with tempfile.TemporaryDirectory() as tmp:
         os.environ.update(CT_MAIN_CHECKOUT=tmp, RESET_ANCHOR=str(Path(tmp) / "anchor.json"),
                           OWNER_AWAY=str(Path(tmp) / "away.json"))
@@ -2513,21 +2528,28 @@ def renewal_self_test():
                     fail(f"width() {(at - renews) / hour:g}h from the renewal at {pct}% needs {got} "
                          f"(want {need}, {words!r}): {err.getvalue()}")
             # The burn limit (tools/batch_hold.py limit): 4 runs of need held to 2, to 0 from its
-            # percentage, and to nothing once its time is up.
+            # percentage, and to nothing once its time is up. The runs anywhere, the cloud's, are held
+            # by the percentage alone, not by this machine's number of runs or its hours.
             os.environ["CT_PRERESET_PAUSE"] = str(Path(tmp) / "prereset.pause")
             away_path().write_text(json.dumps({"until": 0}))
-            for pct, ends, need in [(19, now + hour, 2), (65, now + hour, 0), (19, now, 4)]:
-                batch_hold.limit_path().write_text(json.dumps({"runs": 2, "from_pct": 65, "until": ends}))
+            for pct, ends, runs, shut, need, anywhere in [
+                    (19, now + hour, 2, False, 2, 4), (65, now + hour, 2, False, 0, 0), (19, now, 2, False, 4, 4),
+                    (19, now + hour, 0, False, 0, 4), (19, now, 2, True, 0, 4), (65, now + hour, 2, True, 0, 0)]:
+                footprint.closed = lambda *_, shut=shut: shut
+                batch_hold.limit_path().write_text(json.dumps({"runs": runs, "from_pct": 65, "until": ends}))
                 meter.update(now=now, pct=pct, short=0.3, mean=2.2)
                 time.time = lambda: now
                 err = io.StringIO()
                 with contextlib.redirect_stderr(err):
-                    width("5", 0)
+                    here, pace = widths("5", 0)
+                if (need == 0 and here != 0) or pace != anywhere or shut != ("home hours 0, " in err.getvalue()):
+                    fail(f"widths() at {pct}% under a burn limit of {runs}, closed {shut}, = {here}, {pace} "
+                         f"(want {need or "some"}, {anywhere}): {err.getvalue()}")
                 got = json.loads((Path(tmp) / mem_gate.BURN_STATE).read_text())["need"]
                 if got != need:
                     fail(f"width() at {pct}% under a burn limit of 2 needs {got} (want {need}): {err.getvalue()}")
         finally:
-            time.time, awake.load = clock, load
+            time.time, awake.load, footprint.closed = clock, load, hours
             for k, v in saved[0].items():
                 setattr(weekly_usage, k, v)
             globals().update(saved[1])
@@ -5188,8 +5210,9 @@ def main():
         return 0
     if "--width" in sys.argv:
         at = sys.argv.index("--width")
-        print(width(sys.argv[at + 1] if at + 1 < len(sys.argv) else None,
-                    0 if "--may-pause" in sys.argv else 1))
+        w, pace = widths(sys.argv[at + 1] if at + 1 < len(sys.argv) else None,
+                         0 if "--may-pause" in sys.argv else 1)
+        print(w if pace is None else f"{w} {pace}")
         return 0
     print(__doc__, file=sys.stderr)
     return 2
