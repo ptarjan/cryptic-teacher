@@ -34156,6 +34156,9 @@ _SOLUTION_PINS = {# read_lattice reads nothing on a lattice whose cells are not 
                   # FT_WINNERS: ft_headings reads the Saturday prize's "SOLUTION AND WINNERS OF PUZZLE No. N" heading, its
                   # box over the grid beside it: a scan's heading only, no reading of a heading's grid moves.
                   "8be6e96f377be368": "432a5818529a9b11",
+                  # read_framed's `fitted` (trove_solution_ocr.filled's second reading; none given here, so this reading is what it was).
+                  # A kept reading is read again only where drifted_stale says so.
+                  "c643e38fad7e593d": "432a5818529a9b11",
                   # read_stretched_or_raw (every paper's solution crop read as printed, faint_stretch's picture where that reads better;
                   # was a Gale FT's stretched picture alone): a read of a crop read short or refused for its blocks reads otherwise, due
                   # once as RAW_FIRST (raw_stale reads such a kept one again); the rest stand.
@@ -34206,7 +34209,7 @@ def solved(sol, grid, above=False, lean=False, enums=None):
                 and not reframe_stale(kept) and not latticed_stale(kept) and not raw_stale(kept, d, sol["number"])
                 and not softy_stale(kept) and not second_vote_stale(kept) and not joint_stale(kept) and not strip_stale(kept)
                 and not matched_stale(kept) and not fitted_stale(kept) and not owned_stale(kept) and not own_window_stale(kept)
-                and not whole_cut_stale(kept))
+                and not whole_cut_stale(kept) and not drifted_stale(kept, d, sol["number"]))
     if path.exists():
         try:
             kept = json.loads(path.read_text())
@@ -34236,12 +34239,14 @@ def solved(sol, grid, above=False, lean=False, enums=None):
     img = page(d, leaf)
     answers, stats = read_solution(img, sol, grid, above=above, lean=lean, enums=enums)
     answers, stats = reframed(img, sol, grid, above, lean, enums, answers, stats)
+    answers, stats = drifted_fill(sol, grid, answers, stats, lean, enums)
     if not answers and crop_path.exists():
         drop_unlettered(crop_path, before and before[1])
     text = json.dumps({"key": key, "answers": answers, "stats": stats, "ranked": True, "blurred": True,
                        "lettered": True, "printed": True, "telegraph": True, "faint": True, "joined": True, "trusted": True,
                        "clashed": True, "reframed": True, "raw": True, "softy": True,
-                       "latticed": True, "voted": True, "joint": True, "stripped": True, "gridMatched": True, "fitted": True, "owned": True, "ownWindow": True, "wholeCut": True})
+                       "latticed": True, "voted": True, "joint": True, "stripped": True, "gridMatched": True, "fitted": True, "owned": True, "ownWindow": True, "wholeCut": True,
+                       "drifted": True})
     solved_write(path, text)
     after = (crop_path.stat().st_mtime_ns, crop_path.read_bytes()) if crop_path.exists() else None
     _SOLVED_HELD[(str(path), key)] = (text, after[1] if after is not None and after != before else None)
@@ -34690,6 +34695,47 @@ def own_window_stale(kept):
     return not kept.get("ownWindow") and (kept.get("stats") or {}).get("refused") == BLOCKS_REFUSED
 
 
+#: The short puzzles whose saved solution picture gets the lattice fitted to its blocks (DRIFTED_LATTICE, tools/reasons).
+DRIFTED_PUZZLES = frozenset(json.loads((Path(__file__).resolve().parent / "data" / "drifted_lattice_puzzles.json").read_text()))
+
+
+def drifted_stale(kept, d, number):
+    """Whether solved()'s kept reading `kept` of solution `number` of edition dir `d` is a refused or short one of a
+    DRIFTED_PUZZLES puzzle, kept before drifted_fill (no "drifted" mark): read again once, the kept code key the same
+    (_SOLVED_PINS)."""
+    if kept.get("drifted"):
+        return False
+    st = kept.get("stats") or {}
+    return bool(st.get("refused") or st.get("accepted", 0) < st.get("lights", 0)) \
+        and f"{filing_series(paper_of(d))}-{number}" in DRIFTED_PUZZLES
+
+
+def drifted_fill(sol, grid, answers, stats, lean, enums):
+    """(answers, stats) of solved()'s reading of `sol`'s solution grid with lights it left blank filled off the lattice
+    fitted to the grid's blocks (trove_solution_ocr.filled), read on the crop read_solution left at solution_crop. A
+    reading that took every light, read no grid, or is of a Beelzebub's barred one is returned as it is, nothing read.
+    Outside read_solution's reach: the first reading is what it was. A matched grid's fills are words, as its reading's
+    are (read_solution). A reading refused for its blocks is refused no longer where it is filled and the fitted reading's
+    blocks reach SOLUTION_BLOCKS."""
+    lights = stats.get("lights") if isinstance(stats, dict) else None
+    if not lights or len(answers) >= lights or stats.get("refused") not in (None, BLOCKS_REFUSED) \
+            or paper_of(sol["dir"]).key == "galeindysunday":
+        return answers, stats
+    crop = solution_crop(sol, sol["number"])
+    if not crop.exists():
+        return answers, stats
+    paper = paper_of(sol["dir"]).key
+    keep = (lambda k, w: worded(w, (enums or {}).get(k))) if "matched" in stats else None
+    got, info = trove_solution_ocr.filled(
+        crop, grid, {(int(n), d): w for (n, d), w in ((k.split("-"), w) for k, w in answers.items())}, stats,
+        bounded=True, classify=True, lean=lean, enums=enums, keep=keep,
+        prove=not (paper in CELLS_CLASSIFIED or paper in PRINT_CLASSIFIED))
+    if "filled" not in info or (stats.get("refused") and info["blocks"] < SOLUTION_BLOCKS):
+        return answers, stats
+    info = {k: v for k, v in info.items() if k != "refused"}
+    return {f"{n}-{d}": w for (n, d), w in got.items()}, info
+
+
 def reframed(img, sol, grid, above, lean, enums, answers, stats):
     """(answers, stats) of solved()'s reading of `sol`'s solution grid on `img` (its page): read_solution's when it was not
     refused for its blocks (BLOCKS_REFUSED), else the grid read again where partial_lattice puts it. Cause (12-05, 30 of
@@ -35117,7 +35163,9 @@ _SOLVED_CODE = []
 #: {_SOLVED_CODE of newer code: the one it stands in for}, for a change that reads the same: the
 #: readings kept under the old one stand. grid_ocr_cache (read_lights' recogniser outputs kept on
 #: disk by their input; outputs compared alike on cached crops, 10-26).
-_SOLVED_PINS = {# read_lattice reads nothing on a lattice whose cells are not near square (cells_square): no grid's, no
+_SOLVED_PINS = {# read_framed's `fitted` (_SOLUTION_PINS): a kept reading is read again only where drifted_stale says so.
+                "778e8ed31d5ae975": "38e723ed4569aa42",
+                # read_lattice reads nothing on a lattice whose cells are not near square (cells_square): no grid's, no
                 # letter of a grid's moves.
                 "f114e935bc00343d": "38e723ed4569aa42",
                 # read_stretched_or_raw names its stretched crop by process: a file name only, the same readings.

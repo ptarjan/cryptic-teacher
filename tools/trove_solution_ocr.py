@@ -949,6 +949,62 @@ def framings(gray, grid):
 FRAMING_SLACK, FRAMING_ALIGN = 0.03, 0.15
 
 
+def contrast_lattice(gray, grid):
+    """(x0, y0, pitch_x, pitch_y) at which `grid`'s light cells are brightest and its blocks darkest in image `gray`, each
+    cell taken whole: a rule a fraction of a cell off carries paper into a block and black into a light, so the optimum
+    is sharp. (fitted_lattice and block_agreement look at each cell's middle, which reads alike a third of a cell off.)
+    The pitch is within 0.85-1.03 of the image's over the grid's cells; each axis in turn, twice."""
+    n = len(grid)
+    h, w = gray.shape
+    light = np.array([[ch != "#" for ch in row[:n]] for row in grid[:n]])
+    table = np.pad(gray.astype(np.float64).cumsum(0).cumsum(1), ((1, 0), (1, 0)))
+    weight = np.where(light, 1.0 / light.sum(), -1.0 / max((~light).sum(), 1))
+
+    def rules_at(offset, pitch, size):
+        return np.clip(np.round(offset + pitch * np.arange(n + 1)).astype(int), 0, size)
+    lat = [0.0, 0.0, w / n, h / n]
+    for _ in range(2):
+        for axis, size, across, t, wt in ((0, w, h, table, weight), (1, h, w, table.T, weight.T)):
+            # The other axis's rules held: each of its cells' mean, summed from the picture's edge along this one, so
+            # that every (offset, pitch) of this axis is scored at once.
+            held = rules_at(lat[1 - axis], lat[3 - axis], across)
+            run = (t[held[1:]] - t[held[:-1]]) / np.maximum(np.diff(held), 1)[:, None]
+            cell_size = size / n
+            pitches = np.arange(0.85, 1.03, 0.002) * cell_size
+            offsets = [np.arange(-0.3 * cell_size, size - n * p + 0.3 * cell_size + 1, 1.0) for p in pitches]
+            p = np.repeat(pitches, [len(o) for o in offsets])
+            o = np.concatenate(offsets)
+            at = rules_at(o[:, None], p[:, None], size)
+            means = np.diff(run[:, at], axis=2) / np.maximum(np.diff(at), 1)
+            best = np.lexsort((p, o, np.einsum("rc,rkc->k", wt, means)))[-1]
+            lat[axis], lat[axis + 2] = o[best], p[best]
+    return tuple(float(v) for v in lat)
+
+
+def drifted_framing(gray, grid, framed):
+    """[(gray, ys, xs)]: the lattice fitted to the grid's blocks (contrast_lattice), where it is
+    sure (blocks_sure) and every lattice of `framed` lies over FRAMING_ALIGN of a cell off it; else []. block_agreement
+    reads a lattice a third of a cell off as 1.0, its cells' paper still on the right side of the cut, while the
+    letters are cut in half: telegraph-14345, a sharp picture, was read on lattices 0.3-0.4 cell off (45 of 152 cells
+    surely, five filed words wrong; on the fitted lattice 137, 136 right). A crop with a margin, or a gutter in its
+    frame, is not its grid frame to frame."""
+    n = len(grid)
+    lat = contrast_lattice(gray, grid)
+    ys, xs = even(lat, n)
+    if not blocks_sure(gray, grid, (ys, xs), block_agreement(gray, grid, (ys, xs))):
+        return []
+    box = None
+    for g, fys, fxs in framed:
+        ox = oy = 0
+        if g is not gray:
+            box = box or trove_grid.largest_component(gray < trove_grid.otsu(gray))
+            ox, oy = box[0], box[1]
+        off = max(np.abs(np.add(fys, oy) - ys).max(), np.abs(np.add(fxs, ox) - xs).max())
+        if off <= FRAMING_ALIGN * min(lat[2], lat[3]):
+            return []
+    return [(gray, ys, xs)]
+
+
 def aligned_framings(gray, grid, framed):
     """(framed, {index: cells}) of read_framed's lattices `framed` ([(gray, ys, xs)], the matched
     lattice first, in `gray`'s pixels): a framing whose blocks agree within FRAMING_SLACK of the
@@ -1014,7 +1070,8 @@ def named_reads(lts, accepted, every, printeds):
     return out
 
 
-def read_framed(image, grid, bounded=False, classify=False, lean=False, enums=None, framing=None, named=False, prove=False):
+def read_framed(image, grid, bounded=False, classify=False, lean=False, enums=None, framing=None, named=False, prove=False,
+                fitted=()):
     """read_answers for an image that is the grid, read on each of its
     framings(). The lattice reading the most cells surely fits best (blocks
     read alike on a lattice half a cell off; letters do not): its accepted
@@ -1027,7 +1084,10 @@ def read_framed(image, grid, bounded=False, classify=False, lean=False, enums=No
     print, which the cell classifier was trained on) and blocks read at
     SURE_BLOCKS, or a heavy print's every block found (blocks_sure), the classifier checks every accepted light (vetoed()) and
     decodes the rest (classified_reads()). A `framing` (x0, y0, pitch_x, pitch_y) found
-    outside, file_archive_org_puzzles.matched_box's, is one more lattice, read like the rest."""
+    outside, file_archive_org_puzzles.matched_box's, is one more lattice, read like the rest.
+    `fitted` (drifted_framing's [(gray, ys, xs)]) is filled()'s second reading alone: that lattice goes first, the others
+    are held to it, it is the one classified, a word the readers' own letters do not bear is left out (outread), and no
+    framing or probabilities of the crop are kept: the checks after a reading take the first reading's."""
     crop_key = _crop_key(image, grid)
     gray = np.asarray(Image.open(image).convert("L"))
     framed = framings(gray, grid)
@@ -1035,6 +1095,8 @@ def read_framed(image, grid, bounded=False, classify=False, lean=False, enums=No
         # 10-26: framings() of a matched grid's crop missed 3 of 15 rows (times-13746: matched at
         # 1.0, framed at 0.738); the matched lattice itself is the grid's.
         framed = [(gray, *even(framing, len(grid)))] + framed
+    framed = list(fitted) + framed
+    if framing is not None or fitted:
         framed, only = aligned_framings(gray, grid, framed)
     else:
         only = {}
@@ -1070,7 +1132,7 @@ def read_framed(image, grid, bounded=False, classify=False, lean=False, enums=No
     # The classifier reads a heavy print's grid too (blocks_sure): every block found, a few
     # inked letters read as blocks; on the best-fitting framing that is so (sure_framing), the
     # best one when it is.
-    at = sure_framing(framed, grid, fits)
+    at = 0 if fitted else sure_framing(framed, grid, fits)
     # A grey print's blocks, none sure by their paper: the framing whose blocks are its darkest cells blurred
     # (blurred_framing). Here only, not in sure_framing: framed_version (grid_ocr_cache) stays, and the
     # framing kept below is the one cell_probs takes.
@@ -1126,7 +1188,7 @@ def read_framed(image, grid, bounded=False, classify=False, lean=False, enums=No
     clat = framed[at] if sure else lat
     # framings() and its fits are _crop_framed's own, but for a matched lattice put first: the
     # checks after the reading (cell_probs, crop_strips) take this framing, not framed again.
-    seen = framing is None and crop_key is not None and _crop_key(image, grid) == crop_key
+    seen = framing is None and not fitted and crop_key is not None and _crop_key(image, grid) == crop_key
     disk = grid_ocr_cache.framed_paths(image, grid) if seen else None
     if seen:
         _keep_framed(crop_key, clat if sure else None)
@@ -1159,7 +1221,7 @@ def read_framed(image, grid, bounded=False, classify=False, lean=False, enums=No
         g, ys, xs = clat
         probs = lettered[1] if lettered is not None else classified(
             {rc: glyph(g, ys, xs, *rc) for cells in lts.values() for rc in cells})
-        if seen:
+        if seen and not fitted:
             # cell_probs' very probabilities (the same framing's cells, in the same order).
             _CELL_PROBS_SEEN["last"] = ((crop_key, dict(probs)), *_CELL_PROBS_SEEN.get("last", ())[:CROP_FRAMED_KEPT - 1])
             grid_ocr_cache.keep_probs(disk, probs)
@@ -1204,6 +1266,12 @@ def read_framed(image, grid, bounded=False, classify=False, lean=False, enums=No
                 stats = {**stats, "swapped": swapped}
         stats = {**stats, "corroborated": len(found)}
     accepted = {k: w for k, w in accepted.items() if k not in barred}
+    if fitted:
+        # Every rule above has had its say: a word the readers' own letters do not bear is no fill.
+        g, ys, xs = clat
+        out, _ = outread_lights(lts, accepted, everys, printeds, probs,
+                                lambda cells: classified({rc: glyph(g, ys, xs, *rc) for rc in cells}))
+        accepted = {k: w for k, w in accepted.items() if k not in out}
     stats = {**stats, "blocks": blocks, "accepted": len(accepted), "lattices": len(reads)}
     short = [key for key in lts if key not in accepted]
     if enums is not None and classify and sure and 0 < len(short) <= STRIP_MAX:
@@ -2277,6 +2345,117 @@ def vetoed(lts, accepted, probs):
                 out.add(key)
                 break
     return out
+
+
+def outread(word, cells, sures, top, wholes):
+    """Whether `word`, however a rule came by it, is left blank because the readers' own letters do not bear it. `sures`
+    {cell: letters any lattice read surely there}, `top` {cell: the cell classifier's likeliest letter}, `wholes` the
+    words the light was read whole as.
+    - No cell of it holds a letter either reader names there: a dictionary picked it out of weak reads (FETE, read whole
+      once beside FEEE, FTSE, FZTE and no cell read surely; print ELSE).
+    - Cells read surely, never as the word's letter, where the classifier does not name it either, and the dictionary
+      does not settle them: another listed() word holds every other letter of it (SEEN over a sure M: KEEN, TEEN;
+      print MENU). PAVEMENT over a sure Y stands, no other word holding its other seven. In a light with no cell
+      surely read at all, a letter the classifier does not name is doubted the same way.
+    - A cell read surely as another letter, and the recogniser read the light whole as another listed() word that
+      agrees with every sure letter but not as this one: the classifier alone does not outvote it (LULL decoded over
+      sure P, U, M, with PUMP read whole).
+    Measured on grids with answers known apart from the reader: the commit that added this."""
+    held = [sures.get(rc) or () for rc in cells]
+    if not any(ch in s or top.get(rc) == ch for rc, ch, s in zip(cells, word, held)):
+        return True
+    # A light with no cell surely read at all: every letter the classifier does not name is as doubtful.
+    against = {i for i, (ch, s) in enumerate(zip(word, held)) if (s and ch not in s)
+               or (not any(held) and top.get(cells[i]) != ch)}
+    if not against:
+        return False
+    unnamed = {i for i in against if top.get(cells[i]) != word[i]}
+    if unnamed:
+        ws, arr = listed_of(len(word))
+        fit = np.ones(len(ws), bool)
+        for i, ch in enumerate(word):
+            if i not in unnamed:
+                fit &= arr[:, i] == AZ.index(ch)
+        if any(ws[i] != word for i in np.nonzero(fit)[0]):
+            return True
+    # The word itself read whole, and named by the classifier wherever a sure read is against it: two readers give it
+    # (DAZZLE over a sure B, with BAZZLE read whole too). LULL was read whole by none: the classifier's decode alone.
+    if not unnamed and word in wholes:
+        return False
+    return any(w != word and len(w) == len(word) and listed(w) and all(not s or ch in s for ch, s in zip(w, held))
+               for w in wholes)
+
+
+def outread_lights(lts, accepted, everys, printeds, probs, glyphs_of):
+    """({key: word} of `accepted` that outread() leaves blank, `probs` with every cell it asked). `everys` and `printeds`
+    are each lattice's sure letters and whole reads; the classifier is asked (`glyphs_of`(cells) -> {cell: 26
+    probabilities}) only for a light some cell of which is read surely as another letter, or none as its own."""
+    sures = {}
+    for every in everys:
+        for rc, ch in every.items():
+            sures.setdefault(rc, set()).add(ch)
+    probs = dict(probs or {})
+    doubted = [key for key, word in accepted.items()
+               if any(rc in sures and ch not in sures[rc] for rc, ch in zip(lts[key], word))
+               or not any(ch in sures.get(rc, ()) for rc, ch in zip(lts[key], word))]
+    need = {rc for key in doubted for rc in lts[key] if rc not in probs}
+    if need:
+        probs.update(glyphs_of(sorted(need)))
+    top = {rc: AZ[int(np.argmax(p))] for rc, p in probs.items()}
+    return {key: accepted[key] for key in doubted
+            if outread(accepted[key], lts[key], sures, top,
+                       {w for p in printeds for w in p.get(key, ())})}, probs
+
+
+def fill_blanks(lts, answers, more):
+    """{key: word} of a second reading's `more` that fills a light `answers` (the first reading, which stands) leaves blank.
+    A fill agrees with every answer it crosses; two fills that disagree on a cell are both left out; and a fill stands only
+    where a crossing answer, the first reading's or another fill, is read and agrees: with nothing across it, no second
+    light says it."""
+    held = {}
+    for key, word in answers.items():
+        for rc, ch in zip(lts[key], word):
+            held.setdefault(rc, set()).add(ch)
+    new = {k: w for k, w in more.items()
+           if k not in answers and all(held.get(rc, {ch}) == {ch} for rc, ch in zip(lts[k], w))}
+    put = {}
+    for key, word in new.items():
+        for rc, ch in zip(lts[key], word):
+            put.setdefault(rc, set()).add(ch)
+    new = {k: w for k, w in new.items() if all(len(put[rc]) == 1 for rc in lts[k])}
+    read = [*answers, *new]
+    return {k: w for k, w in new.items() if any(j != k and set(lts[k]) & set(lts[j]) for j in read)}
+
+
+def filled(image, grid, answers, stats, bounded=False, classify=False, lean=False, enums=None, prove=False, keep=None):
+    """(answers, stats) of reading `answers` ({(number, direction): word}, `stats`) of solution-grid crop `image` with
+    lights it left blank filled off the lattice fitted to the grid's blocks (drifted_framing), where every lattice of the
+    crop's framings lies off it; the other arguments are read_answers'. A reading that took every light is returned as it
+    is, the picture not opened. The answers given are never changed (fill_blanks). With fills, stats gain "filled"
+    ({"12-across": word}) and "blocks" is the better of the two readings'. `keep`(key, word), where given, says which of
+    the second reading's words may fill at all."""
+    lts = lights(grid)
+    if all(key in answers for key in lts):
+        return answers, stats
+    try:
+        gray = np.asarray(Image.open(image).convert("L"))
+        fitted = drifted_framing(gray, grid, framings(gray, grid))
+    except (OSError, ValueError):
+        return answers, stats
+    if not fitted:
+        return answers, stats
+    with grid_ocr_cache.crop_scope(image):
+        more, other = read_framed(image, grid, bounded, classify, lean, enums, prove=prove, fitted=fitted)
+    new = fill_blanks(lts, answers, {k: w for k, w in more.items() if keep is None or keep(k, w)})
+    if not new:
+        return answers, stats
+    answers = {**answers, **new}
+    named = {f"{n}-{d}": w for (n, d), w in new.items()}
+    stats = {**stats, "accepted": len(answers), "filled": named, "blocks": max(stats.get("blocks", 0), other["blocks"])}
+    for strips in ("strips", "readStrips"):
+        if strips in stats:
+            stats[strips] = {k: v for k, v in stats[strips].items() if k not in named}
+    return answers, stats
 
 
 def read_answers(image, grid, tight=False, bounded=False, classify=False, lean=False, enums=None, framing=None,
