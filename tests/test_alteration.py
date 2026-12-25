@@ -230,8 +230,12 @@ def replaced(preamble):
 
 broken("REPLACEDSAID", replaced("The required grid entry, however, is the other partner in the pairing."))
 broken("REPLACEDSILENT", replaced("Answers are entered reversed."))
+broken("REPLACEDFOIL", replaced("Four across, 18 (two words), 23 and 25 are of a kind - clues are for their respective 21s."))
+broken("REPLACEDKIND", replaced("Four across, 18, 23 and 25 are of a kind."))
 same("a whole-word replacement stands where the preamble says it", grep("REPLACEDSAID"), "REPLACEDSAID accepted")
 same("and is refused where it does not", grep("REPLACEDSILENT"), "REPLACEDSILENT ALTERED")
+same("clues given for their respective foils say it too", grep("REPLACEDFOIL"), "REPLACEDFOIL accepted")
+same("answers merely of a kind do not", grep("REPLACEDKIND"), "REPLACEDKIND ALTERED")
 same("steps_for finds no replacement unless told", (
     __import__("genius_puzzles").steps_for("ELEPHANT", "NELLIE", set(OPS)),
     __import__("genius_puzzles").steps_for("ELEPHANT", "NELLIE", set(OPS), whole=True)), (None, [{"op": "replacement"}]))

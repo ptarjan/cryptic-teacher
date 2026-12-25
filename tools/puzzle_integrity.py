@@ -1267,8 +1267,10 @@ ALTERATION_OPS = {
 }
 
 #: A preamble that has the entry be another word than the clue's: Genius 105 "the required grid entry, however,
-#: is the other partner in the pairing", Genius 212 "must be switched to another word connected to them all".
-REPLACED_WORD = re.compile(r"(?is)\bis\s+the\s+other\s+partner\b|\bswitched\s+to\s+another\s+word\b")
+#: is the other partner in the pairing", Genius 212 "must be switched to another word connected to them all",
+#: Canberra 900718 "clues are for their respective 21s" (BUNTER clued, WIMSEY, whose foil he is, entered).
+REPLACED_WORD = re.compile(r"(?is)\bis\s+the\s+other\s+partner\b|\bswitched\s+to\s+another\s+word\b"
+                           r"|\bclues\s+are\s+for\s+their\s+respective\s+\d+s\b")
 
 
 def replaces_word(puzzle):
