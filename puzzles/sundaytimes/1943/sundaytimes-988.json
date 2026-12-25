@@ -15,8 +15,86 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-25",
+  "check": "28 entries, 56 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "PICKET",
+    "sure": 93,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "LIEGE",
+    "sure": 98,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "SHORTOFBREATH",
+    "sure": 98,
+    "flag": false
+   },
+   "9-down": {
+    "answer": "APPLEPIEORDER",
+    "sure": 98,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "ELEANOR",
+    "sure": 98,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "LEDGERS",
+    "sure": 95,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "GOASYOUPLEASE",
+    "sure": 97,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "HOUSEBREAKING",
+    "sure": 98,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "DANCER",
+    "sure": 94,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "AIRHOLE",
+    "sure": 96,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "HOUSE",
+    "sure": 97,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "CLEGG",
+    "sure": 98,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "TIEDHOUSE",
+    "sure": 98,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "RISING",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +107,12 @@
    "clue": {
     "text": "To leap in a game",
     "enumeration": "6"
+   },
+   "solution": "PELOTA",
+   "annotationWithheld": {
+    "why": "'To leap in a game': PELOTA is an anagram of 'To leap' defined by 'a game', but no word signals the anagram ('in' is only a link and 'leap' is fodder).",
+    "clue": "To leap in a game",
+    "answer": "PELOTA"
    }
   },
   {
@@ -42,6 +126,30 @@
    "clue": {
     "text": "A peg for a number of police.",
     "enumeration": "6"
+   },
+   "solution": "PICKET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A peg",
+      "at": 0,
+      "meaning": "a pointed stake driven into the ground, for tethering a horse or marking a line"
+     },
+     {
+      "text": "a number of police",
+      "at": 10,
+      "meaning": "a small body of men posted on watch or kept ready for duty"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody hands over a clothes peg in exchange for several constables.",
+     "walkthrough": "'A number of' looks like a vague quantity; it means a group posted together.",
+     "definitionFit": "A pointed stake in the ground, and a small squad on guard."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "number"
+    }
    }
   },
   {
@@ -55,6 +163,30 @@
    "clue": {
     "text": "Vassal town.",
     "enumeration": "5"
+   },
+   "solution": "LIEGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vassal",
+      "at": 0,
+      "meaning": "a feudal subject who owes loyalty and service to a lord"
+     },
+     {
+      "text": "town",
+      "at": 7,
+      "meaning": "a place in eastern Belgium, on the river Meuse"
+     }
+    ],
+    "explanation": {
+     "surface": "A settlement owes its allegiance to some feudal overlord.",
+     "walkthrough": "'Vassal town' looks like one phrase; cut it in two. The feudal word can mean the lord as well as his subject.",
+     "definitionFit": "One is a feudal subject bound to a lord, the other a Belgian city on the Meuse."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "town"
+    }
    }
   },
   {
@@ -68,6 +200,58 @@
    "clue": {
     "text": "Sat up holding a high card, making income:",
     "enumeration": "7"
+   },
+   "solution": "TAKINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "income",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holding",
+       "at": 7,
+       "note": "holding means having something in one's grasp, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 4,
+         "note": "up in a down clue means the letters are written from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Sat",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "a high card",
+       "at": 15,
+       "gives": "KING",
+       "note": "the king is one of the top cards in a suit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A card player stays up late with a strong hand and earns money by it.",
+     "walkthrough": "'Sat up' looks like staying out of bed for a late game, but the two words have separate jobs.",
+     "definitionFit": "Money received by a shop or business is its income."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -81,6 +265,35 @@
    "clue": {
     "text": "A code letter for a bit.",
     "enumeration": "6"
+   },
+   "solution": "MORSEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a bit",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "MORSE L",
+     "parts": [
+      {
+       "words": "A code letter",
+       "at": 0,
+       "note": "one letter of the alphabet, named as it is sent in the dots and dashes of telegraphy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cipher clerk swaps one coded character for a single binary digit or fragment.",
+     "walkthrough": "The clue names one particular letter in dot-and-dash telegraph code without saying which, so the solver has to find it from the definition.",
+     "definitionFit": "A small mouthful or fragment of something is a bit of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bit"
+    }
    }
   },
   {
@@ -94,6 +307,12 @@
    "clue": {
     "text": "Sort of supertax?",
     "enumeration": "7"
+   },
+   "solution": "OVERDUE",
+   "annotationWithheld": {
+    "why": "'Sort of supertax?': OVERDUE is OVER (super) plus DUE (tax), but no word of the clue defines OVERDUE, and a supertax is not something overdue.",
+    "clue": "Sort of supertax?",
+    "answer": "OVERDUE"
    }
   },
   {
@@ -107,6 +326,12 @@
    "clue": {
     "text": "Seven tons for a writer.",
     "enumeration": "9"
+   },
+   "solution": "STEVENSON",
+   "annotationWithheld": {
+    "why": "'Seven tons for a writer.': STEVENSON is an anagram of 'Seven tons' defined by 'a writer', but no word signals the anagram.",
+    "clue": "Seven tons for a writer.",
+    "answer": "STEVENSON"
    }
   },
   {
@@ -120,6 +345,12 @@
    "clue": {
     "text": "The end of 22 turns up in the final.",
     "enumeration": "6"
+   },
+   "solution": "LATEST",
+   "annotationWithheld": {
+    "why": "'The end of 22 turns up in the final.': LATEST is ET (the end of RATCHET) turned up inside LAST, but 'final' would have to be both LAST and the definition, so one word does two jobs.",
+    "clue": "The end of 22 turns up in the final.",
+    "answer": "LATEST"
    }
   },
   {
@@ -143,6 +374,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SHORTOFBREATH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Obviously, taking the air in pants",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Obviously, taking the air in pants",
+       "at": 0,
+       "note": "pants are quick gasps, so the air is being taken in by someone panting"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is plainly out for a stroll in nothing but underwear.",
+     "walkthrough": "'Taking the air' suggests a stroll and 'pants' clothing, underwear to the British; here the pants are gasps.",
+     "definitionFit": "Someone who is panting is winded and gulping in air."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pants"
+    }
    }
   },
   {
@@ -166,6 +426,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "APPLEPIEORDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The diner's sweet selection",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The diner's sweet selection",
+       "at": 0,
+       "note": "a sweet is a British word for dessert, and the selection is what the diner asks the waiter for"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in a restaurant is choosing a dessert.",
+     "walkthrough": "The answer is an idiom for perfect neatness; the clue takes it literally, as a request to a waiter. 'Sweet' is British for the dessert course.",
+     "definitionFit": "The idiom means perfect tidiness, but literally it could be a request for a fruit pudding."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "selection"
+    }
    }
   },
   {
@@ -179,6 +468,41 @@
    "clue": {
     "text": "Writers joint job.",
     "enumeration": "9"
+   },
+   "solution": "CLERKSHIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "job",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Writers",
+       "at": 0,
+       "gives": "CLERKS",
+       "note": "clerks were people employed to write and copy documents"
+      },
+      {
+       "words": "joint",
+       "at": 8,
+       "gives": "HIP",
+       "note": "the hip is a joint of the body"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two authors share the work on a single commission.",
+     "walkthrough": "'Joint job' looks like shared work; the joint is one in the body.",
+     "definitionFit": "The post held by an office worker or a court official's assistant is a job."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "joint"
+    }
    }
   },
   {
@@ -192,6 +516,12 @@
    "clue": {
     "text": "Rode on this, in a battery.",
     "enumeration": "5"
+   },
+   "solution": "ELECT",
+   "annotationWithheld": {
+    "why": "'Rode on this, in a battery.': ELECT with RODE added gives ELECTRODE, found in a battery, but no word of the clue defines ELECT itself.",
+    "clue": "Rode on this, in a battery.",
+    "answer": "ELECT"
    }
   },
   {
@@ -205,6 +535,35 @@
    "clue": {
     "text": "Queen of cross memories. .",
     "enumeration": "7"
+   },
+   "solution": "ELEANOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Queen of cross memories",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Queen of cross memories",
+       "at": 0,
+       "note": "the crosses are stone monuments a grieving king put up in memory of his wife"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bad-tempered monarch broods over everything that ever annoyed her.",
+     "walkthrough": "'Cross' looks like 'angry'. Edward I of England raised a chain of stone crosses, the last at Charing Cross in London, where his queen's funeral procession had rested in 1290.",
+     "definitionFit": "Edward I's wife, Eleanor of Castile, is remembered by the monuments that marked her funeral route."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cross"
+    }
    }
   },
   {
@@ -218,6 +577,35 @@
    "clue": {
     "text": "Books' on, the shelf?",
     "enumeration": "7"
+   },
+   "solution": "LEDGERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Books' on, the shelf",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Books' on, the shelf",
+       "at": 0,
+       "note": "the books are for accounts, and their name looks as if it described things that sit on a narrow shelf"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some volumes are standing in a bookcase.",
+     "walkthrough": "The stray punctuation is the old scan's: read 'Books on the shelf?'. A ledge is a shelf, so the name of these account books suggests things kept on one.",
+     "definitionFit": "Account books are ledgers, and the word playfully suggests occupants of a ledge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "shelf"
+    }
    }
   },
   {
@@ -229,7 +617,7 @@
    },
    "length": 13,
    "clue": {
-    "text": "In such a race, one makes pro progress, anyhow.",
+    "text": "In such a race, one makes progress, anyhow.",
     "enumeration": "2,2,3,6",
     "separators": [
      {
@@ -245,6 +633,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "GOASYOUPLEASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In such a race, one makes progress, anyhow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In such a race, one makes progress, anyhow",
+       "at": 0,
+       "note": "anyhow means by whatever method one likes, for this race lets competitors walk, run or rest at will"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A competitor just about manages to keep moving forward in a contest.",
+     "walkthrough": "'Anyhow' suggests an anagram or a careless muddle, but it is meant literally: in any manner one chooses. Such long-distance contests were popular in the Victorian period.",
+     "definitionFit": "A go-as-you-please contest has no rules about pace or manner, so entrants advance in any way they like."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "anyhow"
+    }
    }
   },
   {
@@ -258,6 +674,12 @@
    "clue": {
     "text": "Rude solos, but not smelly.",
     "enumeration": "9"
+   },
+   "solution": "ODOURLESS",
+   "annotationWithheld": {
+    "why": "'Rude solos, but not smelly.': ODOURLESS is an anagram of 'Rude solos' defined by 'not smelly', but 'Rude' is part of the fodder and no other word signals the anagram.",
+    "clue": "Rude solos, but not smelly.",
+    "answer": "ODOURLESS"
    }
   },
   {
@@ -277,6 +699,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "HOUSEBREAKING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Criminal, demolition",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Criminal, demolition",
+       "at": 0,
+       "note": "taken literally the crime sounds like knocking homes down, though it is really forced entry to steal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is knocking buildings down against the law.",
+     "walkthrough": "In Britain a man who pulled down old buildings was called by the same name as a burglar, so the crime sounds like demolition work.",
+     "definitionFit": "It is the crime of forcing a way into a home, and literally names wrecking one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "demolition"
+    }
    }
   },
   {
@@ -290,6 +741,40 @@
    "clue": {
     "text": "No Thugs, can make this weapon.",
     "enumeration": "7"
+   },
+   "solution": "SHOTGUN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this weapon",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "can make",
+       "at": 10,
+       "note": "can make says the letters are able to be built into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "No Thugs",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Peaceful people are unable to build a certain firearm.",
+     "walkthrough": "'No Thugs' looks like a remark about who may make the weapon; it is there for its letters.",
+     "definitionFit": "It is a smooth-bore firearm that fires pellets, so it is a weapon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Thugs"
+    }
    }
   },
   {
@@ -303,6 +788,12 @@
    "clue": {
     "text": "Know about an irritating complaint.",
     "enumeration": "7"
+   },
+   "solution": "KITCHEN",
+   "annotationWithheld": {
+    "why": "'Know about an irritating complaint.': KITCHEN is KEN (know) about ITCH (an irritating complaint), but no word of the clue defines KITCHEN.",
+    "clue": "Know about an irritating complaint.",
+    "answer": "KITCHEN"
    }
   },
   {
@@ -316,6 +807,35 @@
    "clue": {
     "text": "In her turn; of course, she turns.",
     "enumeration": "6"
+   },
+   "solution": "DANCER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In her turn; of course, she turns",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In her turn; of course, she turns",
+       "at": 0,
+       "note": "her turn is a performance on a variety bill, during which she spins round"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman waiting in line naturally looks round when her moment comes.",
+     "walkthrough": "The first 'turn' looks like a place in a queue; in British variety theatre a turn is an act on the bill.",
+     "definitionFit": "A performer of this kind pirouettes as part of her stage act."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "turn"
+    }
    }
   },
   {
@@ -329,6 +849,49 @@
    "clue": {
     "text": "The A.T.S. has got, the bird; that's capital.",
     "enumeration": "6"
+   },
+   "solution": "ATHENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "capital",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "has got",
+       "at": 11,
+       "note": "has got means possesses, so one piece keeps another within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The A.T.S.",
+       "at": 0,
+       "gives": "ATS",
+       "note": "the ATS was the Auxiliary Territorial Service, the women's branch of the British Army in the Second World War"
+      },
+      {
+       "words": "the bird",
+       "at": 20,
+       "gives": "HEN",
+       "note": "a hen is a female bird"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The army women have secured the poultry, and that is splendid news.",
+     "walkthrough": "'That's capital' reads as an old-fashioned cry of approval, but a seat of government is wanted.",
+     "definitionFit": "It is the chief city of Greece, and so a capital."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "capital"
+    }
    }
   },
   {
@@ -342,6 +905,35 @@
    "clue": {
     "text": "Just a breathing space. .",
     "enumeration": "7"
+   },
+   "solution": "AIRHOLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just a breathing space",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Just a breathing space",
+       "at": 0,
+       "note": "the space is an actual gap that lets someone or something breathe, not a pause for rest"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gets no more than a short rest from work.",
+     "walkthrough": "'Breathing space' is usually a brief respite; take 'space' as a physical opening.",
+     "definitionFit": "It is a gap made to let breath in, such as a seal's opening in the ice."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "space"
+    }
    }
   },
   {
@@ -355,6 +947,40 @@
    "clue": {
     "text": "Sort of, wheel which makes a chatter.",
     "enumeration": "7"
+   },
+   "solution": "RATCHET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sort of, wheel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "makes",
+       "at": 21,
+       "note": "makes says that these letters can be put together afresh to construct something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "chatter",
+       "at": 29
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A particular type of wheel gives off a rattling noise.",
+     "walkthrough": "'Chatter' seems to be only the noise the wheel gives off, and it really does click as it turns; the clue also uses the word as letters.",
+     "definitionFit": "It is a toothed wheel with a catch that lets it turn one way only."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "chatter"
+    }
    }
   },
   {
@@ -369,6 +995,35 @@
     "text": "It. might be full -at the card table.",
     "enumeration": "5",
     "countFrom": "grid"
+   },
+   "solution": "HOUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It. might be full -at the card table",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It. might be full -at the card table",
+       "at": 0,
+       "note": "in poker, three of a kind with a pair is called full, and this word completes the name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something at a card game may have no room left.",
+     "walkthrough": "'Full' suggests a crowded table; in poker it belongs to the name of a hand, three of a kind with a pair.",
+     "definitionFit": "A full house is a strong poker hand, so this is what may be full there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "full"
+    }
    }
   },
   {
@@ -382,6 +1037,33 @@
    "clue": {
     "text": "Ervine's - : Jane.",
     "enumeration": "5"
+   },
+   "solution": "CLEGG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ervine's - : Jane",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ervine's - : Jane",
+       "at": 0,
+       "note": "the dash marks a missing surname: Jane is the title character of a play by St John Ervine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone named Ervine is connected with a woman called Jane.",
+     "walkthrough": "This is a test of knowledge: St John Ervine was an Irish dramatist, and his play about the wronged wife Jane was first staged in 1913.",
+     "definitionFit": "Ervine's drama 'Jane Clegg' supplies the surname that belongs with the first name."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -401,6 +1083,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TIEDHOUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This place is bound to serve drinks of a sort",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This place is bound to serve drinks of a sort",
+       "at": 0,
+       "note": "bound means under contract, so the sort of drinks sold is fixed by one supplier"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somewhere or other is certain to sell some kind of refreshment.",
+     "walkthrough": "'Bound to' looks like 'certain to'; here it means contracted. In Britain many pubs are owned by, or contracted to, one brewery and must sell its beer.",
+     "definitionFit": "It is a British pub obliged to sell the beer of one particular brewery."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bound"
+    }
    }
   },
   {
@@ -414,6 +1125,35 @@
    "clue": {
     "text": "Revolutionary upward move",
     "enumeration": "6"
+   },
+   "solution": "RISING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Revolutionary upward move",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Revolutionary upward move",
+       "at": 0,
+       "note": "the move is a revolt of the people, whose name is also the ordinary word for going up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A radical new step takes somebody higher.",
+     "walkthrough": "'Revolutionary' may suggest something turning or strikingly new; it means belonging to a revolt.",
+     "definitionFit": "A popular revolt is called this, and the same word describes any movement upwards."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Revolutionary"
+    }
    }
   },
   {
@@ -427,6 +1167,12 @@
    "clue": {
     "text": "Like a pound reduced': to, pod",
     "enumeration": "6"
+   },
+   "solution": "UNLESS",
+   "annotationWithheld": {
+    "why": "'Like a pound reduced': to, pod': POUND becomes POD when it is UN-less, which gives UNLESS, but no word of the clue defines UNLESS.",
+    "clue": "Like a pound reduced': to, pod",
+    "answer": "UNLESS"
    }
   }
  ]

@@ -15,8 +15,96 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-25",
+  "check": "36 entries, 68 crossings, 0 conflicts",
+  "looked": {
+   "3-down": {
+    "answer": "FORGER",
+    "sure": 95,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "CROUP",
+    "sure": 85,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "FAKER",
+    "sure": 88,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "MARKINGINK",
+    "sure": 97,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "DINNERBELL",
+    "sure": 97,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "OVERLOOKED",
+    "sure": 98,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "PARTY",
+    "sure": 98,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "THEATRE",
+    "sure": 98,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "BOARD",
+    "sure": 93,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "BACKGAMMON",
+    "sure": 98,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "ANNOUNCERS",
+    "sure": 97,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "ANCIENT",
+    "sure": 94,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "GAUDY",
+    "sure": 96,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "STREW",
+    "sure": 93,
+    "flag": false
+   },
+   "28-down": {
+    "answer": "WORST",
+    "sure": 93,
+    "flag": false
+   },
+   "30-down": {
+    "answer": "BOSS",
+    "sure": 85,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -35,6 +123,12 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PERFECTFIT",
+   "annotationWithheld": {
+    "why": "'Needing no adjustment to effect trip with': PERFECT FIT is an exact anagram of 'effect trip', but no word signals the shuffle; 'adjustment' is needed in the definition, and an '(anag.)' after 'with', as printed at 33 across, has probably been lost.",
+    "clue": "Needing no adjustment to effect trip with",
+    "answer": "PERFECTFIT"
    }
   },
   {
@@ -48,6 +142,53 @@
    "clue": {
     "text": "Nothing in this emotion could make it a messenger",
     "enumeration": "4"
+   },
+   "solution": "ENVY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this emotion",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "in says that a piece would have to go within the word wanted, so the word wanted lacks it"
+      },
+      {
+       "text": "could make it",
+       "at": 24,
+       "note": "this gives the result of an addition, so the solver must work back by taking the addition away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a messenger",
+       "at": 38,
+       "gives": "ENVOY",
+       "note": "an envoy is a messenger or representative sent by a government"
+      },
+      {
+       "words": "Nothing",
+       "at": 0,
+       "gives": "O",
+       "note": "O looks like a zero, so it stands for nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "This feeling holds nothing that could turn it into a bearer of news.",
+     "walkthrough": "The clue runs in reverse: it says what the emotion would become if something were added.",
+     "definitionFit": "It is the resentful feeling of wanting what someone else has, one of the deadly sins."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Nothing"
+    }
    }
   },
   {
@@ -59,8 +200,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "His work is honest only if he in a striker",
+    "text": "His work is honest only if he is a striker",
     "enumeration": "6"
+   },
+   "solution": "FORGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His work is honest only if he is a striker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His work is honest only if he is a striker",
+       "at": 0,
+       "note": "a striker can be a smith's man who hammers hot metal; the same job title otherwise belongs to a criminal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A worker can be thought honest only when he downs tools.",
+     "walkthrough": "'Striker' suggests someone refusing to work. He strikes hot iron with a hammer, honest labour; the other man of that name makes false banknotes.",
+     "definitionFit": "A man who hammers metal into shape does honest work; one who fakes signatures does not."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "striker"
+    }
    }
   },
   {
@@ -74,6 +244,35 @@
    "clue": {
     "text": "A bit of horse to finish up",
     "enumeration": "5"
+   },
+   "solution": "CROUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bit of horse to finish up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A bit of horse to finish up",
+       "at": 0,
+       "note": "a bit is just a part here, and it is the part where the animal ends"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is a last piece of horse left to eat.",
+     "walkthrough": "A horse's 'bit' is normally the metal in its mouth; this bit is a part of the body at the opposite end.",
+     "definitionFit": "It is the rump of a horse, the part at its hind end."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bit"
+    }
    }
   },
   {
@@ -87,6 +286,33 @@
    "clue": {
     "text": "Much the same as 3 down",
     "enumeration": "5"
+   },
+   "solution": "FAKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Much the same as 3 down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Much the same as 3 down",
+       "at": 0,
+       "note": "the clue wants a near synonym for the criminal sense of the word at 3 down"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One entry in the grid closely resembles another.",
+     "walkthrough": "3 down has an honest sense and a dishonest one; only the dishonest one matches here.",
+     "definitionFit": "Someone who makes counterfeit goods is much the same as the crook at 3 down."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -100,6 +326,48 @@
    "clue": {
     "text": "A drink divine to trifle around",
     "enumeration": "5"
+   },
+   "solution": "TODDY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A drink",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 25,
+       "note": "around says that one piece goes on both sides of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to trifle",
+       "at": 15,
+       "gives": "TOY",
+       "note": "to toy with something is to trifle with it"
+      },
+      {
+       "words": "divine",
+       "at": 8,
+       "gives": "DD",
+       "note": "DD is the abbreviation for Doctor of Divinity, so it stands for a divine, a clergyman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A heavenly drink goes well with a pudding.",
+     "walkthrough": "'Divine' looks like praise for the drink and 'trifle' like the British dessert of sponge and custard; one is a clergyman and the other a verb.",
+     "definitionFit": "It is whisky or another spirit with hot water and sugar, so it is a drink."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "trifle"
+    }
    }
   },
   {
@@ -111,7 +379,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Which detergent, we wonder, will be the first to claim it can wash thisout?",
+    "text": "Which detergent, we wonder, will be the first to claim it can wash this out?",
     "enumeration": "7-3",
     "separators": [
      {
@@ -119,6 +387,34 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "MARKINGINK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Which detergent, we wonder, will be the first to claim it can wash this out?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Which detergent, we wonder, will be the first to claim it can wash this out?",
+       "at": 0,
+       "note": "the clue wants a fluid made to survive the laundry, such as the one used to put names on clothes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Soap powder makers compete with ever bolder advertising claims.",
+     "walkthrough": "The clue teases detergent advertising: this fluid is sold because it does not wash out, so the claim would be a remarkable one.",
+     "definitionFit": "It is the indelible fluid used for writing names on linen, made so that no detergent removes it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd"
+    }
    }
   },
   {
@@ -138,6 +434,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "DINNERBELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Summons for the schoolboy to do his stuff",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Summons for the schoolboy to do his stuff",
+       "at": 0,
+       "note": "to stuff can be to eat greedily, and the summons is a sound that calls pupils to a meal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pupil is called up to show what he can do.",
+     "walkthrough": "'Do his stuff' suggests a performance; what the schoolboy does here is stuff himself with food.",
+     "definitionFit": "It rings to call the boys in a school to their midday meal."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stuff"
+    }
    }
   },
   {
@@ -151,6 +476,46 @@
    "clue": {
     "text": "A mean type I come to judge",
     "enumeration": "4"
+   },
+   "solution": "CADI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "judge",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "come to",
+       "at": 14,
+       "note": "one thing coming to another arrives next to it, so the parts stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A mean type",
+       "at": 0,
+       "gives": "CAD",
+       "note": "a cad is an old word for a dishonourable man"
+      },
+      {
+       "words": "I",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone unpleasant announces that they are here to pass judgement.",
+     "walkthrough": "The solver takes 'judge' for a verb, but it is a noun: a magistrate in a Muslim country.",
+     "definitionFit": "It is an old spelling of the title of a magistrate in Muslim lands, also written qadi."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "judge"
+    }
    }
   },
   {
@@ -164,6 +529,30 @@
    "clue": {
     "text": "Neglected, perhaps, but not in private",
     "enumeration": "10"
+   },
+   "solution": "OVERLOOKED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Neglected",
+      "at": 0,
+      "meaning": "failed to be noticed or attended to"
+     },
+     {
+      "text": "not in private",
+      "at": 24,
+      "meaning": "in a spot where the neighbours can see in, as a garden may be"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is ignored by others, though perhaps only in public.",
+     "walkthrough": "The two senses nearly contradict each other: one is not being seen, the other is being seen too easily.",
+     "definitionFit": "Something missed by accident has been neglected; a garden in view of the neighbours' windows is not private."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "private"
+    }
    }
   },
   {
@@ -177,6 +566,48 @@
    "clue": {
     "text": "Shade what saved the lions in their home",
     "enumeration": "6"
+   },
+   "solution": "DARKEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shade",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 27,
+       "note": "in places one piece within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "their home",
+       "at": 30,
+       "gives": "DEN",
+       "note": "a den is where lions live"
+      },
+      {
+       "words": "what saved the lions",
+       "at": 6,
+       "gives": "ARK",
+       "note": "Noah's ark kept a pair of every animal safe from the Flood"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some shelter from the sun rescued the lions at home.",
+     "walkthrough": "The lions suggest Daniel, but he was the one saved from them; the lions themselves were saved from the Flood.",
+     "definitionFit": "To shade something, as in a drawing, is to make it less light."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Shade"
+    }
    }
   },
   {
@@ -190,6 +621,35 @@
    "clue": {
     "text": "With two in accidents a third one is assured",
     "enumeration": "5"
+   },
+   "solution": "PARTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "With two in accidents a third one is assured",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "With two in accidents a third one is assured",
+       "at": 0,
+       "note": "in motor insurance the two sides to the policy are the driver and the insurer, and anyone else hurt is the third of these"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Whenever two accidents happen, another is bound to follow.",
+     "walkthrough": "The superstition that accidents come in threes is the false trail; 'assured' means insured, and the 'third one' is a person covered by a motor policy.",
+     "definitionFit": "Each side in an insurance contract or accident claim is called this, and the third is the outsider covered."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "assured"
+    }
    }
   },
   {
@@ -203,6 +663,48 @@
    "clue": {
     "text": "Relation for an airman to reckon with",
     "enumeration": "7"
+   },
+   "solution": "ACCOUNT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Relation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 33,
+       "note": "with puts one thing in the company of another, so the pieces stand together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an airman",
+       "at": 13,
+       "gives": "AC",
+       "note": "AC is the abbreviation for aircraftman, the lowest rank in Britain's Royal Air Force"
+      },
+      {
+       "words": "to reckon",
+       "at": 23,
+       "gives": "COUNT",
+       "note": "to count is to reckon up numbers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pilot has a formidable member of the family to deal with.",
+     "walkthrough": "'Relation' suggests an aunt or uncle; it is the relating of a story.",
+     "definitionFit": "The relation of events is the telling of them, a report or narrative."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Relation"
+    }
    }
   },
   {
@@ -216,6 +718,35 @@
    "clue": {
     "text": "Where the bird is not unknown, it has wings and flies",
     "enumeration": "7"
+   },
+   "solution": "THEATRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where the bird is not unknown, it has wings and flies",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where the bird is not unknown, it has wings and flies",
+       "at": 0,
+       "note": "to get the bird is to be hissed by an audience, wings are the sides of a stage and flies the space above it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In places where a certain bird is familiar, it can be seen in flight.",
+     "walkthrough": "Each bird word is stage language: 'the bird' is hissing from the audience, 'wings' are at the sides of the stage, and 'flies' is a noun for the space above.",
+     "definitionFit": "It is a building with wings beside the stage and flies above it, where a poor act gets the bird."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flies"
+    }
    }
   },
   {
@@ -229,6 +760,35 @@
    "clue": {
     "text": "Notices of direction may come from it, of course",
     "enumeration": "5"
+   },
+   "solution": "BOARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Notices of direction may come from it, of course",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Notices of direction may come from it, of course",
+       "at": 0,
+       "note": "the direction is the running of a company, whose directors sit together as one body and issue notices"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Signs telling people which way to go are put up along a route.",
+     "walkthrough": "'Direction' and 'course' suggest road signs; the direction here is what company directors do. Notices are also pinned to one of these.",
+     "definitionFit": "Company directors sit as this body, and notices of what they decide come from it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "direction"
+    }
    }
   },
   {
@@ -242,6 +802,35 @@
    "clue": {
     "text": "Bacon may not have written Shakespeare, but did he Invent this game?",
     "enumeration": "10"
+   },
+   "solution": "BACKGAMMON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bacon may not have written Shakespeare, but did he Invent this game?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bacon may not have written Shakespeare, but did he Invent this game?",
+       "at": 0,
+       "note": "bacon is meat as well as a man's name, and the game's name is made of two British cuts of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Francis Bacon's claim to the plays is doubtful, but perhaps he thought up a pastime.",
+     "walkthrough": "Some people credit Francis Bacon with Shakespeare's plays. In a British butcher's shop, back and gammon are both cuts of bacon, which is why he is suspected of this game.",
+     "definitionFit": "It is a board game for two with dice, and its name sounds like the work of a man called Bacon."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bacon"
+    }
    }
   },
   {
@@ -255,6 +844,35 @@
    "clue": {
     "text": "Some of these on radio hadn't the face to go over to T.V.",
     "enumeration": "10"
+   },
+   "solution": "ANNOUNCERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some of these on radio hadn't the face to go over to T.V.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Some of these on radio hadn't the face to go over to T.V.",
+       "at": 0,
+       "note": "to have the face is to have the nerve, but here it also means having the looks to appear on screen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain radio people were too shy to move into television.",
+     "walkthrough": "'Hadn't the face' normally means lacked the nerve; here it is literal, since television shows the speakers whom radio kept unseen.",
+     "definitionFit": "They are the people who introduce programmes on radio, heard but never seen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "face"
+    }
    }
   },
   {
@@ -268,6 +886,35 @@
    "clue": {
     "text": "Smart and central",
     "enumeration": "5"
+   },
+   "solution": "DANDY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Smart",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "D AND Y",
+     "parts": [
+      {
+       "words": "and central",
+       "at": 6,
+       "note": "the word 'and' itself sits in the centre, with one letter left on each side"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A place is stylish and in the middle of town.",
+     "walkthrough": "'And' looks like a mere joining word, but it is the very thing that is central. The clue does not account for the two outside letters.",
+     "definitionFit": "Used as an adjective, it describes someone smartly or foppishly dressed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "and"
+    }
    }
   },
   {
@@ -281,6 +928,62 @@
    "clue": {
     "text": "The foreigner who includes a single return",
     "enumeration": "5"
+   },
+   "solution": "SENOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The foreigner who includes a single return",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "who includes",
+       "at": 14,
+       "note": "a person who includes something has it inside, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The foreigner",
+       "at": 0,
+       "gives": "SR",
+       "note": "Sr is the written abbreviation for the Spanish equivalent of Mr"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "return",
+         "at": 36,
+         "note": "to return is to go back, so the letters it applies to are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a single",
+         "at": 27,
+         "gives": "ONE",
+         "note": "a single is one of something"
+        }
+       ]
+      }
+     ]
+    },
+    "spelling": "SEÑOR",
+    "andLit": true,
+    "explanation": {
+     "surface": "A visitor from abroad adds a one-way and a two-way ticket to the bill.",
+     "walkthrough": "'Single' and 'return' look like the two kinds of British railway ticket, one-way and round trip. The whole clue also points to the man from abroad.",
+     "definitionFit": "It is what a Spaniard is called, so to a British solver he is a man from abroad."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "return"
+    }
    }
   },
   {
@@ -294,6 +997,42 @@
    "clue": {
     "text": "If disarranged it might get dusty, of course",
     "enumeration": "5"
+   },
+   "solution": "STUDY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If disarranged it might get dusty, of course",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disarranged",
+       "at": 3,
+       "note": "disarranged means put out of order, so the letters are to be mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dusty",
+       "at": 28
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "An untidy place will naturally collect dirt.",
+     "walkthrough": "The whole clue describes a room full of books and papers. 'Of course' adds a second hint, since a student follows a course of this.",
+     "definitionFit": "It is a room for reading and writing, which gathers dust when left in a mess, and also what a course involves."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
    }
   },
   {
@@ -307,6 +1046,34 @@
    "clue": {
     "text": "Inability to move with the times will in time earn this epithet",
     "enumeration": "7"
+   },
+   "solution": "ANCIENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inability to move with the times will in time earn this epithet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Inability to move with the times will in time earn this epithet",
+       "at": 0,
+       "note": "someone who stays put while the years go by ends up being called very old"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People who refuse to modernise will eventually be called something for it.",
+     "walkthrough": "The clue leans on 'time' twice: first as fashion, then as the passing years that make anything old.",
+     "definitionFit": "Whatever fails to change with the years is finally described as very old or antiquated."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "times"
+    }
    }
   },
   {
@@ -320,6 +1087,37 @@
    "clue": {
     "text": "Clerical exhortation to the tinned food industry",
     "enumeration": "5"
+   },
+   "solution": "CANON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Clerical",
+      "at": 0,
+      "note": "strictly an adjective, used here loosely to point to a member of the clergy"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "CAN ON",
+     "parts": [
+      {
+       "words": "exhortation to the tinned food industry",
+       "at": 9,
+       "note": "to tin food is to preserve it in metal, and workers doing so might be urged to keep going"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clergyman urges the makers of tinned food to do better.",
+     "walkthrough": "'Clerical' seems to describe the exhortation, but it stands apart as the definition; the rest is a cheer for factory workers.",
+     "definitionFit": "He is a clergyman on the staff of a cathedral, so the word belongs to clerical life."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Clerical"
+    }
    }
   },
   {
@@ -333,6 +1131,41 @@
    "clue": {
     "text": "One thing and a note to put together",
     "enumeration": "5"
+   },
+   "solution": "UNITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to put together",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One thing",
+       "at": 0,
+       "gives": "UNIT",
+       "note": "a unit is a single thing"
+      },
+      {
+       "words": "a note",
+       "at": 14,
+       "gives": "E",
+       "note": "E is one of the notes of the musical scale"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An object and a short letter have to be assembled.",
+     "walkthrough": "The 'note' is a musical one, not a written message.",
+     "definitionFit": "To join separate things into a whole is to put them together."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
    }
   },
   {
@@ -346,6 +1179,36 @@
    "clue": {
     "text": "Discouraged, being relatively feminine in part",
     "enumeration": "7"
+   },
+   "solution": "DAUNTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Discouraged",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "D AUNT ED",
+     "parts": [
+      {
+       "words": "being relatively feminine in part",
+       "at": 13,
+       "note": "a female relative forms part of the word, with odd letters left on either side of her"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is disheartened at being only somewhat womanly.",
+     "walkthrough": "'Relatively' is meant literally, as a relation in the family. The clue describes only the middle of the word and does not account for the letters around it.",
+     "definitionFit": "Someone put off or disheartened by a prospect has been discouraged by it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "relatively"
+    }
    }
   },
   {
@@ -359,6 +1222,34 @@
    "clue": {
     "text": "Neat, not this, is famous sartorial advice",
     "enumeration": "5"
+   },
+   "solution": "GAUDY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Neat, not this, is famous sartorial advice",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Neat, not this, is famous sartorial advice",
+       "at": 0,
+       "note": "the saying about dress sets neatness against showiness, much as Polonius tells his son to dress richly but without flashiness"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A well-known tip on dressing says what to avoid if you want to look tidy.",
+     "walkthrough": "The advice echoes Polonius in Hamlet, who tells Laertes how to dress, and the later catchphrase that begins 'Neat but not'.",
+     "definitionFit": "The saying recommends clothes that are neat rather than showy or garish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Neat"
+    }
    }
   },
   {
@@ -372,6 +1263,48 @@
    "clue": {
     "text": "One who could typify slavery to a number",
     "enumeration": "5"
+   },
+   "solution": "YOKEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who could typify",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 29,
+       "note": "to brings one piece up against the next, so they stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "slavery",
+       "at": 21,
+       "gives": "YOKE",
+       "note": "a yoke is a symbol of bondage, from the wooden bar across the necks of oxen"
+      },
+      {
+       "words": "a number",
+       "at": 32,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone stands as the perfect example of being enslaved by a figure.",
+     "walkthrough": "The definition is thin: it says only that a person, a recognisable type, is wanted. 'Number' is a Roman numeral.",
+     "definitionFit": "It names a stock type of person, the simple country rustic, though the clue says no more than 'one who'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "number"
+    }
    }
   },
   {
@@ -385,6 +1318,40 @@
    "clue": {
     "text": "In the laboratory his skill is exercised through sound",
     "enumeration": "6"
+   },
+   "solution": "ORATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "his skill is exercised through sound",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in says that the word wanted lies within the letters that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the laboratory",
+       "at": 3
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scientist does clever experiments with acoustics.",
+     "walkthrough": "The laboratory suggests a scientist working on acoustics, but the man's skill is with his voice.",
+     "definitionFit": "A public speaker practises his art with his voice, that is, through sound."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "sound"
+    }
    }
   },
   {
@@ -398,6 +1365,35 @@
    "clue": {
     "text": "Cast loosely unconnected with 14 down",
     "enumeration": "5"
+   },
+   "solution": "STREW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cast loosely unconnected with 14 down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cast loosely unconnected with 14 down",
+       "at": 0,
+       "note": "cast here is a verb meaning throw, and the clue warns that it has nothing to do with actors"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A company of actors has only a slight link with the place at 14 down.",
+     "walkthrough": "14 down makes 'Cast' look like a company of actors; the clue says there is no connection, so it means thrown.",
+     "definitionFit": "To scatter things about untidily is to cast them loosely."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Cast"
+    }
    }
   },
   {
@@ -411,6 +1407,36 @@
    "clue": {
     "text": "The end is drink, and it's in the blood",
     "enumeration": "5"
+   },
+   "solution": "SERUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it's in the blood",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "SE RUM",
+     "parts": [
+      {
+       "words": "The end is drink",
+       "at": 0,
+       "note": "the closing letters name a sailor's spirit, and the opening two are left unexplained"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person is doomed to die of alcohol because it runs in the family.",
+     "walkthrough": "'In the blood' suggests an inherited weakness; here it is literal. The clue does not account for the first two letters.",
+     "definitionFit": "It is the clear fluid that separates when blood clots, so it is literally in the blood."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "blood"
+    }
    }
   },
   {
@@ -424,6 +1450,43 @@
    "clue": {
     "text": "How to act to upset one who is ailing",
     "enumeration": "5"
+   },
+   "solution": "REPEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How to act to upset one who is ailing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "to upset",
+       "at": 11,
+       "note": "to upset is to turn over, so in a down entry the letters are read from the bottom up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one who is ailing",
+       "at": 20,
+       "gives": "LEPER",
+       "note": "a leper is a person suffering from a disfiguring disease"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "There is a way to behave that will distress a sick person.",
+     "walkthrough": "'Upset' suggests hurt feelings, but in a down clue it turns a word over. The whole clue also describes the unkind behaviour.",
+     "definitionFit": "To drive a sick person away in disgust is to act in a manner that would upset them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
    }
   },
   {
@@ -437,6 +1500,35 @@
    "clue": {
     "text": "It could, oddly enough, be best",
     "enumeration": "5"
+   },
+   "solution": "WORST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It could, oddly enough, be best",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It could, oddly enough, be best",
+       "at": 0,
+       "note": "best can be a verb meaning defeat, and its apparent opposite can be used as a verb in just the same way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something unlikely might turn out to be the finest choice.",
+     "walkthrough": "As adjectives the two words are opposites; as verbs both mean defeat, which is the oddity the clue points to.",
+     "definitionFit": "As a verb it means to defeat someone, exactly as the verb 'best' does."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "best"
+    }
    }
   },
   {
@@ -450,6 +1542,37 @@
    "clue": {
     "text": "It has a miry start, but is much thought of up north",
     "enumeration": "6"
+   },
+   "solution": "MUCKLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "much thought of up north",
+      "at": 28,
+      "note": "read it as 'much', as people think of it in Scotland and northern England"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "MUCK LE",
+     "parts": [
+      {
+       "words": "It has a miry start",
+       "at": 0,
+       "note": "the opening letters make a word for mud or dirt, and the last two are left unexplained"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something begins in the mud but is highly regarded in the north.",
+     "walkthrough": "'Much thought of' looks like 'admired', but the thought is the word 'much' itself, in its Scottish and northern English form.",
+     "definitionFit": "It is the Scots and northern English dialect word for a large amount."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "much"
+    }
    }
   },
   {
@@ -463,6 +1586,35 @@
    "clue": {
     "text": "A figure of some prominence, undoubtedly",
     "enumeration": "4"
+   },
+   "solution": "BOSS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A figure of some prominence, undoubtedly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A figure of some prominence, undoubtedly",
+       "at": 0,
+       "note": "a prominence is a part that sticks out, such as the knob on a shield, as well as high standing at work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Here is someone who is certainly well known.",
+     "walkthrough": "'Prominence' covers both senses: importance, for the person in charge, and sticking out, for the raised knob in the middle of a shield.",
+     "definitionFit": "The person in charge is a prominent figure, and the stud on a shield is prominent because it projects."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "prominence"
+    }
    }
   },
   {
@@ -476,6 +1628,53 @@
    "clue": {
     "text": "Give material a share to make amends",
     "enumeration": "10"
+   },
+   "solution": "REPARATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to make amends",
+      "at": 22,
+      "note": "strictly a verb phrase, where the answer is the noun for doing so"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Give",
+       "at": 0,
+       "note": "giving hands one thing to another, so the pieces are placed next to each other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "material",
+       "at": 5,
+       "gives": "REP",
+       "note": "rep is a corded cloth used in upholstery"
+      },
+      {
+       "words": "a",
+       "at": 14
+      },
+      {
+       "words": "share",
+       "at": 16,
+       "gives": "RATION",
+       "note": "a ration is a fixed share, as of food in wartime"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hand over part of your goods to say sorry for a wrong.",
+     "walkthrough": "'Material' is cloth here, not goods or evidence.",
+     "definitionFit": "It is compensation for a wrong done, the act of making amends, as in payments after a war."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "material"
+    }
    }
   },
   {
@@ -489,6 +1688,42 @@
    "clue": {
     "text": "He is sub-human and therefore backward",
     "enumeration": "4"
+   },
+   "solution": "OGRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He is sub-human",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "backward",
+       "at": 30,
+       "note": "backward means in the opposite direction, so the letters are read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "words": "therefore",
+       "at": 20,
+       "gives": "ERGO",
+       "note": "ergo is the Latin word for therefore"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brute is slow to learn because he is less than a man.",
+     "walkthrough": "'Therefore' looks like the link in an argument and 'backward' like an insult; both belong to the wordplay.",
+     "definitionFit": "He is the man-eating monster of fairy tales, less than a human being."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "backward"
+    }
    }
   },
   {
@@ -502,6 +1737,40 @@
    "clue": {
     "text": "I limit arms\" (anag.) (but their threat remains)",
     "enumeration": "10"
+   },
+   "solution": "MILITARISM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "their threat remains",
+      "at": 27,
+      "note": "'their' refers to the arms, and the answer is the policy that keeps their threat alive"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 15,
+       "note": "this is the usual short form of anagram, so the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I limit arms",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone cuts back on weapons, yet the danger from them is still there.",
+     "walkthrough": "The words to be rearranged promise disarmament, and the answer is just the opposite outlook.",
+     "definitionFit": "It is the belief in keeping strong armed forces, under which the threat of arms persists."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   }
  ]

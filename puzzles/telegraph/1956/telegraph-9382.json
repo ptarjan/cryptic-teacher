@@ -15,8 +15,106 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-25",
+  "check": "38 entries, 70 crossings, 0 conflicts",
+  "looked": {
+   "3-down": {
+    "answer": "UPANDDOWN",
+    "sure": 97,
+    "flag": false
+   },
+   "4-across": {
+    "answer": "SURVIVOR",
+    "sure": 98,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "USUAL",
+    "sure": 99,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "VOLTA",
+    "sure": 99,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "VANITY",
+    "sure": 99,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "REDEYE",
+    "sure": 96,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "CORRAL",
+    "sure": 95,
+    "flag": false
+   },
+   "11-down": {
+    "answer": "AGHAST",
+    "sure": 97,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "DOH",
+    "sure": 98,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "TRURO",
+    "sure": 99,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "ALLIED",
+    "sure": 94,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "MAELSTROM",
+    "sure": 99,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "WAS",
+    "sure": 99,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "GULLIVER",
+    "sure": 98,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "INSTIL",
+    "sure": 97,
+    "flag": false
+   },
+   "28-down": {
+    "answer": "BIGEND",
+    "sure": 97,
+    "flag": false
+   },
+   "32-down": {
+    "answer": "SAXON",
+    "sure": 96,
+    "flag": false
+   },
+   "34-across": {
+    "answer": "IDEEFIXE",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +127,42 @@
    "clue": {
     "text": "Notice which may be rude to motorists in a hurry?",
     "enumeration": "6"
+   },
+   "solution": "DETOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Notice which may be rude to motorists in a hurry?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "may be",
+       "at": 13,
+       "note": "what may be something else can take another form, so the letters are open to rearrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rude to",
+       "at": 20
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A road sign insults drivers who are already running late.",
+     "walkthrough": "The whole clue describes the sign as well as building it: being sent the long way round feels like an insult when you are late.",
+     "definitionFit": "This is the word on a road sign that sends drivers round by a longer route, unwelcome to anyone in a rush."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rude"
+    }
    }
   },
   {
@@ -42,6 +176,59 @@
    "clue": {
     "text": "Massacre mice that turn up in food",
     "enumeration": "8"
+   },
+   "solution": "DECIMATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Massacre",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 27,
+       "note": "in puts one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "food",
+       "at": 30,
+       "gives": "DATE",
+       "note": "a date is a sweet fruit, so an example of food"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "that turn up",
+         "at": 14,
+         "note": "in a down entry, turning up sends letters from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "mice",
+         "at": 9
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plague of mice found in the larder has to be slaughtered.",
+     "walkthrough": "'Massacre mice' reads as an order to the pest controller, but the verb stands alone as the definition.",
+     "definitionFit": "To kill a large part of a population; the Roman army's version was one man in ten."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "turn"
+    }
    }
   },
   {
@@ -61,6 +248,12 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TURNSOUT",
+   "annotationWithheld": {
+    "why": "Appears on the track for a stout run (5,3): TURNS OUT is an anagram of 'stout run', but no word in the clue signals the anagram, and this puzzle is not one that allows an unsignalled one",
+    "clue": "Appears on the track for a stout run",
+    "answer": "TURNSOUT"
    }
   },
   {
@@ -84,6 +277,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "UPANDDOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Those in favour of this movement prefer swings to roundabouts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Those in favour of this movement prefer swings to roundabouts",
+       "at": 0,
+       "note": "think of the actual motion of the two fairground rides: one goes round, the other rises and falls"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Members of some political movement have firm views on playground equipment.",
+     "walkthrough": "'Movement' suggests a political cause, but it is physical motion. British 'swings and roundabouts' are playground swings and merry-go-rounds, proverbially gains and losses that balance.",
+     "definitionFit": "A swing rises and falls while a roundabout only circles, so this is the motion a swing fan enjoys."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "movement"
+    }
    }
   },
   {
@@ -97,6 +319,33 @@
    "clue": {
     "text": "One who has come through mortal danger, perhaps",
     "enumeration": "8"
+   },
+   "solution": "SURVIVOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who has come through mortal danger, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One who has come through mortal danger, perhaps",
+       "at": 0,
+       "note": "a plain description of a person still alive after a shipwreck, crash or battle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has escaped death by a narrow margin.",
+     "walkthrough": "There is no letter play here: the clue is a straight description.",
+     "definitionFit": "A person who lives on after a disaster that could have killed them."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -110,6 +359,32 @@
    "clue": {
     "text": "Customary",
     "enumeration": "5"
+   },
+   "solution": "USUAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Customary",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Customary",
+       "at": 0,
+       "note": "a plain synonym is wanted: habitual, normal, as generally happens"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no letter play here: one word is given and a synonym is wanted.",
+     "definitionFit": "Both describe what normally or habitually happens."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -123,6 +398,35 @@
    "clue": {
     "text": "His discoveries electrified the world",
     "enumeration": "5"
+   },
+   "solution": "VOLTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His discoveries electrified the world",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His discoveries electrified the world",
+       "at": 0,
+       "note": "take the verb literally: he was a scientist who worked on electric current"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scientist's findings caused a worldwide sensation.",
+     "walkthrough": "'Electrified' looks like 'thrilled', but it is literal: the Italian physicist made the first battery, and the unit of electrical potential is named after him.",
+     "definitionFit": "Alessandro, the Italian physicist, invented the electric battery around 1800."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "electrified"
+    }
    }
   },
   {
@@ -136,6 +440,34 @@
    "clue": {
     "text": "The preacher said everything was this",
     "enumeration": "6"
+   },
+   "solution": "VANITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The preacher said everything was this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The preacher said everything was this",
+       "at": 0,
+       "note": "the Preacher is the speaker of the Book of Ecclesiastes in the Bible, whose opening complaint is quoted here"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clergyman makes a sweeping statement in his sermon.",
+     "walkthrough": "The preacher is no ordinary clergyman but the voice of the biblical Ecclesiastes, who opens by calling all things empty and futile.",
+     "definitionFit": "Ecclesiastes 1:2 in the King James Bible applies this word, meaning futility, to all things."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "preacher"
+    }
    }
   },
   {
@@ -155,6 +487,31 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "REDEYE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The rudd",
+      "at": 0,
+      "meaning": "a freshwater fish of the carp family, which has a second name taken from its colouring"
+     },
+     {
+      "text": "a sore outlook",
+      "at": 13,
+      "meaning": "the outlook is what one looks out with, here inflamed and bloodshot"
+     }
+    ],
+    "explanation": {
+     "surface": "A freshwater fish has gloomy prospects.",
+     "walkthrough": "'Outlook' suggests prospects, but it points to the organ one looks out with.",
+     "definitionFit": "It is another name for the rudd, a fish with a coloured iris, and also describes a bloodshot, inflamed organ of sight."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "outlook"
+    }
    }
   },
   {
@@ -168,6 +525,35 @@
    "clue": {
     "text": "Enclosure for sea-horses?",
     "enumeration": "6"
+   },
+   "solution": "CORRAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Enclosure for sea-horses?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Enclosure for sea-horses?",
+       "at": 0,
+       "note": "a pen for horses has a name that sounds like the stony growth forming reefs in the sea"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has fenced off a paddock for tiny fish.",
+     "walkthrough": "The sea is there for the sound: said aloud, the horse pen matches 'coral', which is just where sea-horses might live.",
+     "definitionFit": "A pen for horses, especially on a ranch, with a name that sounds like reef-building coral."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sea-horses"
+    }
    }
   },
   {
@@ -187,6 +573,47 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "FURLINED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "warm inside",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 15,
+       "note": "outside says that one piece goes on the exterior, wrapping round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a rolled-up",
+       "at": 3,
+       "gives": "FURLED",
+       "note": "a rolled-up sail, flag or umbrella is furled"
+      },
+      {
+       "words": "In",
+       "at": 0,
+       "gives": "IN"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something rolled up on its exterior is cosy within.",
+     "walkthrough": "'In' looks like a mere preposition, but it is itself the piece that gets wrapped.",
+     "definitionFit": "A coat or boot with an animal-pelt interior keeps the wearer cosy."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "In"
+    }
    }
   },
   {
@@ -200,6 +627,33 @@
    "clue": {
     "text": "At the sight of something 31 dn, perhaps",
     "enumeration": "6"
+   },
+   "solution": "AGHAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "At the sight of something 31 dn, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "At the sight of something 31 dn, perhaps",
+       "at": 0,
+       "note": "solve 31 down, take it in its sense of dreadful, and ask how a witness would feel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone catches sight of a thing described elsewhere in the grid.",
+     "walkthrough": "31 down is clued as 'most impressive', but here its everyday sense of dreadful is the one that matters.",
+     "definitionFit": "Horror-struck is how a person may feel on seeing something dreadful."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -213,6 +667,41 @@
    "clue": {
     "text": "Thought many employed",
     "enumeration": "5"
+   },
+   "solution": "MUSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thought",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "many",
+       "at": 8,
+       "gives": "M",
+       "note": "M is the Roman numeral for a thousand, which is a great many"
+      },
+      {
+       "words": "employed",
+       "at": 13,
+       "gives": "USED",
+       "note": "employed means put to use"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody believed that lots of people were in work.",
+     "walkthrough": "'Employed' suggests people with jobs, but it means put to use. 'Thought' is a verb in the past tense.",
+     "definitionFit": "Both are past-tense verbs for reflecting or pondering."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "employed"
+    }
    }
   },
   {
@@ -226,6 +715,48 @@
    "clue": {
     "text": "The courage of everyone in a stand",
     "enumeration": "9"
+   },
+   "solution": "GALLANTRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The courage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 24,
+       "note": "in puts one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a stand",
+       "at": 27,
+       "gives": "GANTRY",
+       "note": "a gantry is a supporting framework, originally a stand for barrels"
+      },
+      {
+       "words": "everyone",
+       "at": 15,
+       "gives": "ALL",
+       "note": "everyone means all people"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "All the people making a last stand are brave.",
+     "walkthrough": "'Stand' suggests a brave defence, but it is a physical support, the kind that holds barrels or a crane.",
+     "definitionFit": "Bravery, especially in battle, as recognised by medals."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stand"
+    }
    }
   },
   {
@@ -239,6 +770,42 @@
    "clue": {
     "text": "Knowledge of some part to be played",
     "enumeration": "4"
+   },
+   "solution": "LORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Knowledge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to be played",
+       "at": 23,
+       "note": "playing with letters means toying with their order, so these are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "some part",
+       "at": 13,
+       "gives": "ROLE",
+       "note": "an actor's part is a role"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An actor has learned a few of the lines for a forthcoming play.",
+     "walkthrough": "The theatrical picture hides a small trick: 'to be played' belongs naturally with an actor's part, but it is the anagram signal.",
+     "definitionFit": "Traditional learning on a subject, as in folk wisdom."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "played"
+    }
    }
   },
   {
@@ -252,6 +819,35 @@
    "clue": {
     "text": "The right note for a bakers' choir to start on!",
     "enumeration": "3"
+   },
+   "solution": "DOH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The right note for a bakers' choir to start on!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The right note for a bakers' choir to start on!",
+       "at": 0,
+       "note": "the first note of the sung scale sounds just like what bakers knead"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A choir of bakers is about to burst into song.",
+     "walkthrough": "The first note of the sol-fa scale, sung before ray and me, sounds the same as 'dough', which makes it the bakers' note.",
+     "definitionFit": "It is the opening note of the sol-fa scale, and it sounds like dough."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "note"
+    }
    }
   },
   {
@@ -265,6 +861,33 @@
    "clue": {
     "text": "West of England city",
     "enumeration": "5"
+   },
+   "solution": "TRURO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "West of England city",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "West of England city",
+       "at": 0,
+       "note": "a plain description: a cathedral city in Cornwall, the county at England's south-western tip"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A city lies somewhere in the west of the country.",
+     "walkthrough": "There is no letter play here: it is a matter of geography and the crossing letters.",
+     "definitionFit": "It is the cathedral city of Cornwall, in England's far south-west."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -278,6 +901,40 @@
    "clue": {
     "text": "Winged writing for warnings",
     "enumeration": "6"
+   },
+   "solution": "ALARMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "warnings",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Winged",
+       "at": 0,
+       "gives": "ALAR",
+       "note": "alar is an adjective meaning winged or relating to wings"
+      },
+      {
+       "words": "writing",
+       "at": 7,
+       "gives": "MS",
+       "note": "MS is the abbreviation for manuscript, a piece of writing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Messages with wings fly in to tell of danger.",
+     "definitionFit": "Bells or sirens that signal danger."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Winged"
+    }
    }
   },
   {
@@ -291,6 +948,33 @@
    "clue": {
     "text": "Workers for a cause are more efficient if this",
     "enumeration": "6"
+   },
+   "solution": "ALLIED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Workers for a cause are more efficient if this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Workers for a cause are more efficient if this",
+       "at": 0,
+       "note": "a plain description: people who share an aim do better when joined in partnership"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Campaigners get more done under the right conditions.",
+     "walkthrough": "There is no letter play here: the clue asks what helps campaigners to succeed, which is joining forces.",
+     "definitionFit": "People united by agreement or treaty pool their strength and achieve more."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -304,6 +988,33 @@
    "clue": {
     "text": "A great whirlpool off Norway",
     "enumeration": "9"
+   },
+   "solution": "MAELSTROM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A great whirlpool off Norway",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A great whirlpool off Norway",
+       "at": 0,
+       "note": "a plain description of the famous swirling waters near the Lofoten Islands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dangerous waters swirl off the Scandinavian coast.",
+     "walkthrough": "There is no letter play here: it is a straight description, and the name is now used of any violent whirlpool or turmoil.",
+     "definitionFit": "The name belongs to a tidal current near the Lofoten Islands, made famous by an Edgar Allan Poe story."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -317,6 +1028,35 @@
    "clue": {
     "text": "Is in the past",
     "enumeration": "3"
+   },
+   "solution": "WAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is in the past",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Is in the past",
+       "at": 0,
+       "note": "treat the first word as a verb to be put into another tense"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is over and done with.",
+     "walkthrough": "'Is' looks like the verb of the sentence, but it is the word being talked about: put that verb into the past tense.",
+     "definitionFit": "It is the past tense of the verb 'is'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Is"
+    }
    }
   },
   {
@@ -330,6 +1070,42 @@
    "clue": {
     "text": "They sting like a letter addition",
     "enumeration": "4"
+   },
+   "solution": "ASPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They sting",
+      "at": 0,
+      "note": "'They' stands for the creatures, so a plural noun is wanted"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "like",
+       "at": 11,
+       "gives": "AS",
+       "note": "as can mean like, in the same way"
+      },
+      {
+       "words": "a letter addition",
+       "at": 16,
+       "gives": "PS",
+       "note": "PS, short for postscript, is a note added at the end of a letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some creatures hurt as much as a spiteful last line in a letter.",
+     "walkthrough": "'Letter' is the kind sent by post, not one of the alphabet.",
+     "definitionFit": "These are small venomous snakes, whose bite is loosely called a sting."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "like"
+    }
    }
   },
   {
@@ -343,6 +1119,12 @@
    "clue": {
     "text": "Turns up in 19 dn.",
     "enumeration": "3"
+   },
+   "solution": "LEA",
+   "annotationWithheld": {
+    "why": "Turns up in 19 dn. (3): LEA is found reading upwards inside MAELSTROM (19 down), but every word of the clue is wordplay and no word defines the answer",
+    "clue": "Turns up in 19 dn.",
+    "answer": "LEA"
    }
   },
   {
@@ -356,6 +1138,33 @@
    "clue": {
     "text": "Like Robinson Crusoe, he was 4 a ac, in story",
     "enumeration": "8"
+   },
+   "solution": "GULLIVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like Robinson Crusoe, he was 4 a ac, in story",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like Robinson Crusoe, he was 4 a ac, in story",
+       "at": 0,
+       "note": "4 across says what both men were after their ships were lost; this is another fictional castaway"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Another man shared the castaway's fate in fiction.",
+     "walkthrough": "Robinson Crusoe is Defoe's castaway; this hero, from a Jonathan Swift novel of 1726, is wrecked on the shore of Lilliput.",
+     "definitionFit": "Lemuel, the hero of Swift's Travels, is another fictional voyager who lives through a shipwreck."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -369,6 +1178,39 @@
    "clue": {
     "text": "Light entertainment to repeat it might be",
     "enumeration": "8"
+   },
+   "solution": "OPERETTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Light entertainment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "it might be",
+       "at": 30,
+       "note": "what might be something else can take another form, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to repeat",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An amusing show may be staged for a second time.",
+     "definitionFit": "A short, light-hearted musical play, such as those of Gilbert and Sullivan."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "repeat"
+    }
    }
   },
   {
@@ -382,6 +1224,32 @@
    "clue": {
     "text": "Pour in slowly",
     "enumeration": "6"
+   },
+   "solution": "INSTIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pour in slowly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Pour in slowly",
+       "at": 0,
+       "note": "a plain definition: put a liquid in drop by drop, or an idea into a mind little by little"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no letter play here. The verb comes from the Latin for a drop, and is now mostly used of ideas and habits.",
+     "definitionFit": "The original sense is to introduce a liquid drop by drop."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -395,6 +1263,41 @@
    "clue": {
     "text": "Fit one of the points to a joke",
     "enumeration": "5"
+   },
+   "solution": "EQUIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "one of the points",
+       "at": 4,
+       "gives": "E",
+       "note": "E is the abbreviation for east, one of the points of the compass"
+      },
+      {
+       "words": "a joke",
+       "at": 25,
+       "gives": "QUIP",
+       "note": "a quip is a witty remark"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody adapts a remark to suit the punchline.",
+     "walkthrough": "'Points' suggests the point of a joke, but these are on a compass. 'Fit' is a verb, as in fitting out a ship.",
+     "definitionFit": "To fit out a person or ship is to supply what is needed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "points"
+    }
    }
   },
   {
@@ -408,6 +1311,43 @@
    "clue": {
     "text": "A solid sound to declare",
     "enumeration": "6"
+   },
+   "solution": "AFFIRM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to declare",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "AFFIRM",
+     "indicators": [
+      {
+       "text": "sound",
+       "at": 8,
+       "note": "sound tells you to go by what is heard, not by the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A solid",
+       "at": 0,
+       "gives": "AFIRM",
+       "note": "solid means firm, so the two words give 'a firm'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is a dull thud to report.",
+     "walkthrough": "'A solid sound' looks like a thud, but 'sound' is the instruction to listen.",
+     "definitionFit": "Both mean to state something positively."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sound"
+    }
    }
   },
   {
@@ -427,6 +1367,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BIGEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When it goes, the car won't and that's the last half of it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "When it goes, the car won't and that's the last half of it",
+       "at": 0,
+       "note": "a part of the engine whose failure stops the car; the second half of its name also says that all is over"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something disappears and the car refuses to start.",
+     "walkthrough": "'Goes' means breaks down. The part is the bearing joining a connecting rod to the crankshaft, and the second word of its name is a word for the finish.",
+     "definitionFit": "It is an engine bearing; once it fails the engine is finished, as its second word suggests."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "goes"
+    }
    }
   },
   {
@@ -440,6 +1409,46 @@
    "clue": {
     "text": "I have numbers laid up",
     "enumeration": "3"
+   },
+   "solution": "ILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "laid up",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "have",
+       "at": 2,
+       "note": "having something means it comes along with you, so one piece is joined to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I",
+       "at": 0
+      },
+      {
+       "words": "numbers",
+       "at": 7,
+       "gives": "LL",
+       "note": "L is the Roman numeral for fifty, and the plural calls for two of them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has put a store of figures by.",
+     "walkthrough": "'Laid up' suggests things stored away, but it also means confined to bed.",
+     "definitionFit": "Someone laid up is confined to bed by sickness."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "laid"
+    }
    }
   },
   {
@@ -453,6 +1462,41 @@
    "clue": {
     "text": "Faces rise maybe, with pleasure at such food?",
     "enumeration": "9"
+   },
+   "solution": "FRICASSEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Faces rise maybe, with pleasure at such food?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "maybe",
+       "at": 11,
+       "note": "maybe suggests that things could be otherwise, so the letters may stand in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Faces rise",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Diners look up happily as a tasty dish arrives.",
+     "walkthrough": "The whole clue describes the dish as well as building it: diners look up, pleased, when it is brought in.",
+     "definitionFit": "It is a dish of stewed meat in white sauce, the sort of food that might please diners."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Faces"
+    }
    }
   },
   {
@@ -466,6 +1510,45 @@
    "clue": {
     "text": "Almost legal and most impressive",
     "enumeration": "5"
+   },
+   "solution": "AWFUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "most impressive",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Almost",
+       "at": 0,
+       "note": "almost means not quite all, so the word is one letter short"
+      }
+     ],
+     "parts": [
+      {
+       "words": "legal",
+       "at": 7,
+       "gives": "LAWFUL",
+       "note": "legal means lawful, permitted by law"
+      },
+      {
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something barely within the law is still remarkable.",
+     "walkthrough": "The letter lost is the first, not the last as is more usual with 'almost'. The definition uses the old sense: inspiring awe.",
+     "definitionFit": "In its older sense the word means inspiring awe, hence hugely impressive."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "impressive"
+    }
    }
   },
   {
@@ -477,8 +1560,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "An ancient Britain in Germany",
+    "text": "An ancient Briton in Germany",
     "enumeration": "5"
+   },
+   "solution": "SAXON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An ancient Briton in Germany",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An ancient Briton in Germany",
+       "at": 0,
+       "note": "think of a people who settled in Britain after the Romans left, and whose name survives in a region of Germany"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An early inhabitant of Britain is on his travels abroad.",
+     "walkthrough": "The same name serves for an early settler in England and for a native of the German region around Dresden and Leipzig.",
+     "definitionFit": "The name covers both the Germanic settlers of early England and people from Saxony today."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ancient"
+    }
    }
   },
   {
@@ -492,6 +1603,12 @@
    "clue": {
     "text": "So large a part",
     "enumeration": "5"
+   },
+   "solution": "SOLAR",
+   "annotationWithheld": {
+    "why": "So large a part (5): SOLAR is hidden in 'So large', but 'a part' would have to be both the hidden-word signal and the definition, and nothing else in the clue defines the answer",
+    "clue": "So large a part",
+    "answer": "SOLAR"
    }
   },
   {
@@ -511,6 +1628,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "IDEEFIXE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A Frenchman who has it suffers from monomania",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A Frenchman who has it suffers from monomania",
+       "at": 0,
+       "note": "monomania is being obsessed with one thing; the Frenchman says that a French phrase is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man from France has a psychiatric complaint.",
+     "walkthrough": "The Frenchman is there because the phrase is French, though English has borrowed it for an obsession.",
+     "definitionFit": "The French phrase means an obsession, a single thought that dominates the mind, which is what monomania is."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Frenchman"
+    }
    }
   },
   {
@@ -524,6 +1669,47 @@
    "clue": {
     "text": "Musical note suited to a T in an honorary way",
     "enumeration": "6"
+   },
+   "solution": "BREVET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in an honorary way",
+      "at": 27,
+      "note": "describes how a military rank is held: in title, without the matching pay"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "suited to a",
+       "at": 13,
+       "note": "being suited to something means going well with it, so the pieces are placed together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Musical note",
+       "at": 0,
+       "gives": "BREVE",
+       "note": "a breve is a long musical note, equal to two semibreves"
+      },
+      {
+       "words": "T",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A note of music is perfectly right for a ceremonial occasion.",
+     "walkthrough": "'To a T' looks like the idiom for 'perfectly', but the T is a plain letter to add.",
+     "definitionFit": "An officer given such a rank holds the higher title as an honour, without the higher pay."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "suited"
+    }
    }
   },
   {
@@ -537,6 +1723,41 @@
    "clue": {
     "text": "The name that created a dynasty",
     "enumeration": "8"
+   },
+   "solution": "MADELINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The name",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "created",
+       "at": 14,
+       "gives": "MADE",
+       "note": "created means made"
+      },
+      {
+       "words": "a dynasty",
+       "at": 22,
+       "gives": "LINE",
+       "note": "a dynasty is a line of rulers from one family"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A famous surname founded a ruling family.",
+     "walkthrough": "'The name' suggests a great family's surname, but it is a girl's first name.",
+     "definitionFit": "It is a girl's first name, a form of Magdalene."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "name"
+    }
    }
   },
   {
@@ -550,6 +1771,57 @@
    "clue": {
     "text": "My Navy in South Africa exports figs and raisins from old Izmir",
     "enumeration": "6"
+   },
+   "solution": "SMYRNA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "exports figs and raisins from old Izmir",
+      "at": 24,
+      "note": "the phrase describes the trade of a port, and the port itself is wanted, under its former name"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "in puts one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "South Africa",
+       "at": 11,
+       "gives": "SA"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "My",
+         "at": 0
+        },
+        {
+         "words": "Navy",
+         "at": 3,
+         "gives": "RN",
+         "note": "RN is the abbreviation for Royal Navy, Britain's naval force"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker's fleet, based near the Cape, ships dried fruit from Turkey.",
+     "walkthrough": "The Turkish port of Izmir was known to English speakers by its Greek name until the twentieth century, and was famous for its dried fruit.",
+     "definitionFit": "This is the former name of the Turkish port of Izmir, long known for shipping dried fruit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Navy"
+    }
    }
   }
  ]
