@@ -36,6 +36,7 @@ import collections
 import datetime
 import glob
 import json
+import os
 import pathlib
 import re
 import sys
@@ -112,7 +113,15 @@ def _wordplay():
 
 
 def puzzle_index():
-    return {f.stem: str(f) for f in puzzle_paths.puzzle_files()}
+    """{puzzle id: file}. The scheduled audit runs in a tools-only tree with no puzzles/, so it reads the
+    main checkout's corpus (CT_MAIN_CHECKOUT, set by nightly_worktree.sh); with neither, every refusal
+    reports as unreplayed."""
+    if puzzle_paths.PUZZLE_DIR.is_dir():
+        files = puzzle_paths.puzzle_files()
+    else:
+        main = os.environ.get("CT_MAIN_CHECKOUT")
+        files = pathlib.Path(main).glob("puzzles/*/*/*-[0-9]*.json") if main else []
+    return {f.stem: str(f) for f in files}
 
 
 def clue_text(index, pid, eid):

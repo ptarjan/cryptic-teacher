@@ -12,6 +12,7 @@ import validate_annotations as V
 import wordplay as W
 from fix_shape_base import walk, leaf
 from fix_shape_gaps import gap_edits
+from fix_shape_recast import recast_edits
 from validate_shape_leaf import attested_cut
 
 
@@ -135,7 +136,8 @@ def r_does_not_give(node, parent, ctx):
     are the wrong way round (`ins<worn by>(ALL, COW)` for CALLOW: the outer is the second argument), or a
     charade whose pieces stand in the wrong order (a charade with no indicator of its own, up to four
     pieces; a container that is really a charade, a piece that belongs outside it, a leaf filed reversed under rev()
-    and a charade with its own indicator in the wrong order: _does_not_give_edits). Two edits that both work, or none,
+    and a charade with its own indicator in the wrong order: _does_not_give_edits; a hidden word written
+    wrong: fix_shape_recast.recast_edits). Two edits that both work, or none,
     stay refused. Run once, at the root, on the unevaluated tree."""
     answer = ctx.get("answer")
     if parent is not None or not answer or node.get("unchecked"):
@@ -148,7 +150,7 @@ def r_does_not_give(node, parent, ctx):
     except (W._NeedTarget, IndexError, KeyError, TypeError, ValueError):
         return None
     found, seen = [], set()
-    for late in (False, True, "inside", "abbr", "cut", "shrink"):
+    for late in (False, "recast", True, "inside", "abbr", "cut", "shrink"):
         # the end cut of a leaf is the last resort: beside the plural-S / surplus-leaf edits it only adds a
         # second way (HIFT for SHIFT) to a tree that has one right edit already; a piece pulled inside the
         # container or anagram beside it (and a reversed argument) is tried only when no other edit works
@@ -161,12 +163,15 @@ def r_does_not_give(node, parent, ctx):
             # two leaves a letter long ([cube]DIE or [pet]AT for INDICATE): the clue's meanings decide, not a cut
             continue
         for k in range(len(list(walk(node)))):
-            for new in _does_not_give_edits(node, k, ctx.get("clue"), late):
+            edits = (recast_edits(node, k, ctx.get("clue"), answer) if late == "recast"
+                     else _does_not_give_edits(node, k, ctx.get("clue"), late))
+            for new in edits:
                 try:
                     W.evaluate(copy.deepcopy(new), answer)
                 except (W.WordplayError, W._NeedTarget, IndexError, KeyError, TypeError, ValueError):
                     continue
-                if _coins_no_word(node, new) or _cuts_unattested(node, new):
+                # a recast keeps a word as written or copies a run the clue prints: nothing is cut to fit
+                if late != "recast" and (_coins_no_word(node, new) or _cuts_unattested(node, new)):
                     continue
                 key = json.dumps(new, sort_keys=True)
                 if key not in seen:
