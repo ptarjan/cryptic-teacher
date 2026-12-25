@@ -18,6 +18,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -45,7 +48,31 @@
      }
     ]
    },
-   "solution": "ONEOFTHESEDAYS"
+   "solution": "ONEOFTHESEDAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "At some time in the future",
+      "at": 0,
+      "meaning": "the idiomatic sense: eventually, on a date nobody has fixed"
+     },
+     {
+      "text": "perhaps Mon, Tues or Fri",
+      "at": 28,
+      "meaning": "the literal sense: a single item picked from the week's list"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone vaguely puts off an engagement, wondering which weekday might suit.",
+     "walkthrough": "The weekdays look like suggested dates for the vague promise; they are a second, literal reading of the same phrase.",
+     "definitionFit": "The idiom means eventually, and taken word for word it picks a single item from a list of weekdays."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "perhaps"
+    }
+   }
   },
   {
    "number": 2,
@@ -59,7 +86,68 @@
     "text": "Quiet and old, lies abandoned in Scottish loch",
     "enumeration": "9"
    },
-   "solution": "NOISELESS"
+   "solution": "NOISELESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quiet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 30,
+       "note": "in means the other pieces sit within this one, with its letters on both sides"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Scottish loch",
+       "at": 33,
+       "gives": "NESS",
+       "note": "Loch Ness is the Scottish lake famous for its monster"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "old",
+         "at": 10,
+         "gives": "O"
+        },
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "abandoned",
+           "at": 20,
+           "note": "abandoned can mean wild and unrestrained, so the letters lose their proper order"
+          }
+         ],
+         "parts": [
+          {
+           "words": "lies",
+           "at": 15
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something silent and ancient has been left at the bottom of a lake in Scotland.",
+     "walkthrough": "'Lies abandoned' reads as 'rests forsaken', but 'abandoned' here means wild or uncontrolled.",
+     "definitionFit": "Something quiet makes no sound at all."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "abandoned"
+    }
+   }
   },
   {
    "number": 3,
@@ -73,7 +161,58 @@
     "text": "Fertile patch in desert unchanged after first of October",
     "enumeration": "5"
    },
-   "solution": "OASIS"
+   "solution": "OASIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fertile patch in desert",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 34,
+       "note": "after means this piece follows the other one in the answer"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first of",
+         "at": 40,
+         "note": "first of asks for only the opening letter of what comes next"
+        }
+       ],
+       "parts": [
+        {
+         "words": "October",
+         "at": 49
+        }
+       ]
+      },
+      {
+       "words": "unchanged",
+       "at": 24,
+       "gives": "ASIS",
+       "note": "something sold unchanged is sold 'as is'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A green spot in the desert looks just the same once the month of October has begun.",
+     "walkthrough": "'First of October' looks like a date, but it asks for a letter.",
+     "definitionFit": "Water makes such a place green and fertile amid the surrounding sand."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "first"
+    }
+   }
   },
   {
    "number": 4,
@@ -87,7 +226,58 @@
     "text": "Trains delayed -one missing — express understandably",
     "enumeration": "9"
    },
-   "solution": "TRANSLATE"
+   "solution": "TRANSLATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "express understandably",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "missing",
+         "at": 20,
+         "note": "missing means something is absent, so it is taken out of the word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Trains",
+         "at": 0
+        },
+        {
+         "words": "one",
+         "at": 16,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      },
+      {
+       "words": "delayed",
+       "at": 7,
+       "gives": "LATE",
+       "note": "a delayed service is running late"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rail services are running behind and one has vanished, including, clearly enough, the express.",
+     "walkthrough": "After 'Trains', 'express' looks like a fast service; it is a verb meaning to put into words.",
+     "definitionFit": "To put foreign or difficult words into a language people know is to express them understandably."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "express"
+    }
+   }
   },
   {
    "number": 5,
@@ -107,7 +297,40 @@
      }
     ]
    },
-   "solution": "ENDUP"
+   "solution": "ENDUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Arrive",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "tail",
+       "at": 12,
+       "gives": "END",
+       "note": "a tail is the rear or final part of something"
+      },
+      {
+       "words": "in the air",
+       "at": 17,
+       "gives": "UP",
+       "note": "something in the air is up, above the ground"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An animal makes its entrance with its tail held high.",
+     "definitionFit": "Both mean to reach a final place, as in 'we'll arrive in Paris by midnight'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tail"
+    }
+   }
   },
   {
    "number": 6,
@@ -121,7 +344,40 @@
     "text": "Dance, then arrange to be transported",
     "enumeration": "9"
    },
-   "solution": "ENCHANTED"
+   "solution": "ENCHANTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "transported",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "arrange",
+       "at": 12,
+       "note": "arrange means put into order, so the letters are set out in a new one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dance, then",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Have a dance, and afterwards organise some transport home.",
+     "walkthrough": "'Transported' suggests a lift home; here it means carried away with delight.",
+     "definitionFit": "Someone transported is carried away by delight, as if under a spell."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "transported"
+    }
+   }
   },
   {
    "number": 7,
@@ -135,7 +391,43 @@
     "text": "Blazing with a female fury",
     "enumeration": "5"
    },
-   "solution": "AFIRE"
+   "solution": "AFIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Blazing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 13
+      },
+      {
+       "words": "female",
+       "at": 15,
+       "gives": "F"
+      },
+      {
+       "words": "fury",
+       "at": 22,
+       "gives": "IRE",
+       "note": "ire is a literary word for anger"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is burning with a woman's rage.",
+     "definitionFit": "Something blazing is in flames."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Blazing"
+    }
+   }
   },
   {
    "number": 8,
@@ -149,7 +441,12 @@
     "text": "Students' group climb up, get hot, and tan can",
     "enumeration": "7"
    },
-   "solution": "SUNBURN"
+   "solution": "SUNBURN",
+   "annotationWithheld": {
+    "why": "Students' group climb up, get hot, and tan can: NUS reversed gives SUN and 'get hot' gives BURN, but the words left, 'and tan can', do not define SUNBURN as held; the clue looks cut short or misread, there is no scan and a search found no other print.",
+    "clue": "Students' group climb up, get hot, and tan can",
+    "answer": "SUNBURN"
+   }
   },
   {
    "number": 9,
@@ -163,7 +460,48 @@
     "text": "Complain in front of French and render reprimand",
     "enumeration": "6"
    },
-   "solution": "CARPET"
+   "solution": "CARPET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "render reprimand",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "in front of",
+       "at": 9,
+       "note": "in front of means this piece comes before the next one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Complain",
+       "at": 0,
+       "gives": "CARP",
+       "note": "to carp is to complain or find fault continually"
+      },
+      {
+       "words": "French and",
+       "at": 21,
+       "gives": "ET",
+       "note": "et is the French word for and"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone moans before a French audience and then delivers a telling-off.",
+     "walkthrough": "CHECK",
+     "definitionFit": "In informal British English the verb means to give someone a severe telling-off."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
+   }
   },
   {
    "number": 10,
@@ -177,7 +515,47 @@
     "text": "Regrettably includes one false name",
     "enumeration": "5"
    },
-   "solution": "ALIAS"
+   "solution": "ALIAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "false name",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "includes",
+       "at": 12,
+       "note": "includes means contains, so one piece holds another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Regrettably",
+       "at": 0,
+       "gives": "ALAS",
+       "note": "alas is an exclamation of regret, meaning sadly"
+      },
+      {
+       "words": "one",
+       "at": 21,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A list unfortunately has a bogus identity on it.",
+     "definitionFit": "It is an assumed identity, such as a criminal might use to avoid being traced."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Regrettably"
+    }
+   }
   },
   {
    "number": 11,
@@ -191,7 +569,40 @@
     "text": "Advertisement-speak can become a compulsion",
     "enumeration": "9"
    },
-   "solution": "ADDICTION"
+   "solution": "ADDICTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a compulsion",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Advertisement",
+       "at": 0,
+       "gives": "AD"
+      },
+      {
+       "words": "speak",
+       "at": 14,
+       "gives": "DICTION",
+       "note": "as in 'doublespeak', speak can be a noun for a style of language, or choice of words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The jargon of the advertising trade can turn into a habit you cannot shake.",
+     "walkthrough": "'Speak' is a noun here, as in 'doublespeak', and not a verb.",
+     "definitionFit": "Someone hooked on a drug or habit feels an irresistible urge to continue."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "speak"
+    }
+   }
   },
   {
    "number": 12,
@@ -205,7 +616,30 @@
     "text": "Pushes printing machinery",
     "enumeration": "7"
    },
-   "solution": "PRESSES"
+   "solution": "PRESSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pushes",
+      "at": 0,
+      "meaning": "a verb: applies force to, as with a button"
+     },
+     {
+      "text": "printing machinery",
+      "at": 7,
+      "meaning": "a plural noun: the machines that turn out newspapers and books"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone shoves heavy equipment around a print works.",
+     "walkthrough": "'Pushes' seems to act on the machinery, but each half defines the same word on its own.",
+     "definitionFit": "As a verb it means applies force to a button, and as a noun it names machines that print newspapers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pushes"
+    }
+   }
   },
   {
    "number": 13,
@@ -219,7 +653,46 @@
     "text": "Gold plate first to level off",
     "enumeration": "7"
    },
-   "solution": "PLATEAU"
+   "solution": "PLATEAU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "level off",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "first",
+       "at": 11,
+       "note": "first means the piece it goes with is placed ahead of the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "plate",
+       "at": 5
+      },
+      {
+       "words": "Gold",
+       "at": 0,
+       "gives": "AU",
+       "note": "Au is the chemical symbol for gold"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A precious dish must be flattened before anything else is done.",
+     "walkthrough": "'Gold plate' looks like a single item; the two words are separate pieces, and come in the other order.",
+     "definitionFit": "As a verb it means to stop rising and stay steady, as prices or progress may."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "level"
+    }
+   }
   },
   {
    "number": 14,
@@ -233,7 +706,39 @@
     "text": "The mechanical engineer's short essay",
     "enumeration": "5"
    },
-   "solution": "THEME"
+   "solution": "THEME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "short essay",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The",
+       "at": 0
+      },
+      {
+       "words": "mechanical engineer",
+       "at": 4,
+       "gives": "ME",
+       "note": "ME is the abbreviation for mechanical engineer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person who designs machines has written a brief paper.",
+     "walkthrough": "The definition is an older sense, now chiefly American: a composition set as a school exercise.",
+     "definitionFit": "In American schools especially, it is a brief composition written as an exercise on a given subject."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "engineer's"
+    }
+   }
   },
   {
    "number": 15,
@@ -247,7 +752,50 @@
     "text": "Development comes from change but not right at the start",
     "enumeration": "9"
    },
-   "solution": "EVOLUTION"
+   "solution": "EVOLUTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Development",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "but not",
+       "at": 30,
+       "note": "but not rules something out, so it is to be left off"
+      },
+      {
+       "text": "at the start",
+       "at": 44,
+       "note": "at the start says where the loss happens: at the front of the word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "change",
+       "at": 23,
+       "gives": "REVOLUTION",
+       "note": "a revolution is a complete or dramatic change"
+      },
+      {
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Progress results from altering things, though it does not go well immediately.",
+     "walkthrough": "'Not right at the start' reads as 'wrong to begin with'; 'right' is just an abbreviation to be left off.",
+     "definitionFit": "Both mean a gradual unfolding into a more advanced form, as with species over time."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 16,
@@ -267,7 +815,41 @@
      }
     ]
    },
-   "solution": "ABOUTTURN"
+   "solution": "ABOUTTURN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Military command",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "on the subject of",
+       "at": 17,
+       "gives": "ABOUT",
+       "note": "a book on the subject of whales is about whales"
+      },
+      {
+       "words": "comedian's performance",
+       "at": 35,
+       "gives": "TURN",
+       "note": "a turn is a short act in a variety show"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An army order is issued concerning a comic's stage act.",
+     "walkthrough": "In British variety theatre, a comic's spot on the bill was called a 'turn'.",
+     "definitionFit": "On the parade ground, it orders soldiers to swivel and face the opposite way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "performance"
+    }
+   }
   },
   {
    "number": 17,
@@ -281,7 +863,54 @@
     "text": "Overrules unacceptable usages in speech",
     "enumeration": "9"
    },
-   "solution": "OUTWEIGHS"
+   "solution": "OUTWEIGHS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Overrules",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "unacceptable",
+       "at": 10,
+       "gives": "OUT",
+       "note": "if something is out, it is not allowed or not to be considered"
+      },
+      {
+       "op": "homophone",
+       "spelt": "WEIGHS",
+       "indicators": [
+        {
+         "text": "in speech",
+         "at": 30,
+         "note": "in speech means a word is taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "usages",
+         "at": 23,
+         "gives": "WAYS",
+         "note": "usages are customs, or ways of doing things"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in authority vetoes bad language in a talk.",
+     "walkthrough": "'Unacceptable usages in speech' reads as one phrase about bad language, but only 'usages' is spoken.",
+     "definitionFit": "A consideration that counts for more than another prevails over it, and so overrules it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "speech"
+    }
+   }
   },
   {
    "number": 18,
@@ -295,7 +924,57 @@
     "text": "Statement is complete and can upset Spain",
     "enumeration": "9"
    },
-   "solution": "UTTERANCE"
+   "solution": "UTTERANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Statement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "complete",
+       "at": 13,
+       "gives": "UTTER",
+       "note": "utter means total, as in 'complete nonsense'"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 30,
+         "note": "upset means disturbed or knocked over, so the letters are thrown out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "can",
+         "at": 26
+        }
+       ]
+      },
+      {
+       "words": "Spain",
+       "at": 36,
+       "gives": "E",
+       "note": "E stands for Spain (España) on car registration plates"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A finished announcement may annoy the Spanish.",
+     "walkthrough": "'Can upset Spain' reads as a verb phrase, but 'can' is only letters to be used.",
+     "definitionFit": "Both are something said, the act of putting a thought into words."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "can"
+    }
+   }
   },
   {
    "number": 19,
@@ -309,7 +988,54 @@
     "text": "Working estimate on food is untrustworthy",
     "enumeration": "9"
    },
-   "solution": "DISHONEST"
+   "solution": "DISHONEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "untrustworthy",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 17,
+       "note": "on here means added to the end of the other piece, in an across answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "food",
+       "at": 20,
+       "gives": "DISH",
+       "note": "a dish is food prepared in a particular way"
+      },
+      {
+       "words": "Working",
+       "at": 0,
+       "gives": "ON",
+       "note": "a machine that is working is on"
+      },
+      {
+       "words": "estimate",
+       "at": 8,
+       "gives": "EST",
+       "note": "est. is the abbreviation for estimate or estimated"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rough calculation of the grocery bill cannot be relied upon.",
+     "walkthrough": "'Working estimate' looks like one phrase, a provisional figure; the two words must be split.",
+     "definitionFit": "Someone who lies or cheats cannot be trusted."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Working"
+    }
+   }
   },
   {
    "number": 19,
@@ -323,7 +1049,50 @@
     "text": "Good manners code is ruined by hard liquor",
     "enumeration": "7"
    },
-   "solution": "DECORUM"
+   "solution": "DECORUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Good manners",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "ruined",
+         "at": 21,
+         "note": "ruined means wrecked, so the letters are broken up and rebuilt in another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "code",
+         "at": 13
+        }
+       ]
+      },
+      {
+       "words": "hard liquor",
+       "at": 31,
+       "gives": "RUM",
+       "note": "rum is a strong spirit distilled from sugar cane"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Strong drink destroys the rules of polite behaviour.",
+     "definitionFit": "Both mean polite and proper behaviour in company."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "code"
+    }
+   }
   },
   {
    "number": 20,
@@ -337,7 +1106,31 @@
     "text": "Get rid of the Channel!",
     "enumeration": "5"
    },
-   "solution": "DITCH"
+   "solution": "DITCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get rid of",
+      "at": 0,
+      "meaning": "an informal verb: to dump or abandon"
+     },
+     {
+      "text": "the Channel",
+      "at": 11,
+      "meaning": "a noun: a long trench that carries water, and also old slang for the sea between England and France"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone demands the abolition of the sea between England and France.",
+     "walkthrough": "The capital letter points to the English Channel, which has long had this disrespectful nickname among British sailors and airmen.",
+     "definitionFit": "As a verb it means to dump something, and as a noun it is a water-carrying trench, or slang for the English Channel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Channel"
+    }
+   }
   },
   {
    "number": 21,
@@ -351,7 +1144,46 @@
     "text": "How to cover up arrival at school",
     "enumeration": "6"
    },
-   "solution": "HARROW"
+   "solution": "HARROW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "school",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to cover up",
+       "at": 4,
+       "note": "to cover up means to wrap round something, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "How",
+       "at": 0
+      },
+      {
+       "words": "arrival",
+       "at": 16,
+       "gives": "ARR",
+       "note": "arr. is the timetable abbreviation for arrival"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A latecomer wonders how to conceal turning up for lessons.",
+     "walkthrough": "'How to cover up' sounds like a late pupil's question, but 'How' is only letters. The definition is a famous English boys' boarding school in north-west London.",
+     "definitionFit": "It is a famous English public school, attended by Winston Churchill."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cover"
+    }
+   }
   },
   {
    "number": 22,
@@ -365,7 +1197,55 @@
     "text": "Company must reorder English outfit",
     "enumeration": "7"
    },
-   "solution": "COSTUME"
+   "solution": "COSTUME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "outfit",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Company",
+       "at": 0,
+       "gives": "CO"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "reorder",
+         "at": 13,
+         "note": "reorder means put into a different sequence, as the letters are here"
+        }
+       ],
+       "parts": [
+        {
+         "words": "must",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "English",
+       "at": 21,
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A business has to buy another set of English clothes.",
+     "walkthrough": "'Reorder' suggests buying more stock; read it as 'order again', in a new sequence.",
+     "definitionFit": "Both mean a set of clothes worn together, perhaps for a play or a party."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reorder"
+    }
+   }
   },
   {
    "number": 23,
@@ -379,7 +1259,39 @@
     "text": "Health resort in the country",
     "enumeration": "5"
    },
-   "solution": "SPAIN"
+   "solution": "SPAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the country",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Health resort",
+       "at": 0,
+       "gives": "SPA",
+       "note": "a spa is a resort with mineral springs, visited for health"
+      },
+      {
+       "words": "in",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is a place for restorative holidays out in rural surroundings.",
+     "walkthrough": "'In the country' reads as 'in rural parts'; 'in' supplies letters, and the country is a nation.",
+     "definitionFit": "It is a European nation, with Madrid as its capital."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "country"
+    }
+   }
   },
   {
    "number": 24,
@@ -393,7 +1305,51 @@
     "text": "Edward hit wrong girl",
     "enumeration": "5"
    },
-   "solution": "EDITH"
+   "solution": "EDITH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "girl",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Edward",
+       "at": 0,
+       "gives": "ED",
+       "note": "Ed is a short form of the name Edward"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wrong",
+         "at": 11,
+         "note": "wrong means not as it should be, so the letters are out of their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hit",
+         "at": 7
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Edward struck a young woman he had not meant to.",
+     "walkthrough": "'Wrong girl' looks like a phrase, but 'wrong' belongs with the word before it.",
+     "definitionFit": "It is a female first name, as borne by the writers Wharton and Nesbit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wrong"
+    }
+   }
   },
   {
    "number": 25,
@@ -407,7 +1363,33 @@
     "text": "Beethoven's piano concerto, moth, or penguin",
     "enumeration": "7"
    },
-   "solution": "EMPEROR"
+   "solution": "EMPEROR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beethoven's piano concerto",
+      "at": 0,
+      "meaning": "the nickname of his fifth and last piano concerto"
+     },
+     {
+      "text": "moth",
+      "at": 28,
+      "meaning": "a large European species with eye-like spots on its wings"
+     },
+     {
+      "text": "penguin",
+      "at": 37,
+      "meaning": "the largest species, which breeds in the Antarctic winter"
+     }
+    ],
+    "explanation": {
+     "surface": "A strange choice is offered between a piece of music, an insect and a bird.",
+     "definitionFit": "The same title belongs to Beethoven's fifth piano concerto, a large moth with eye-spots, and the tallest Antarctic bird."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -421,7 +1403,56 @@
     "text": "Brief for reporter comes up with a page for the FT?",
     "enumeration": "5"
    },
-   "solution": "PAPER"
+   "solution": "PAPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the FT",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "page",
+       "at": 35,
+       "gives": "P"
+      },
+      {
+       "words": "a",
+       "at": 33
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "comes up",
+         "at": 19,
+         "note": "in a down answer, comes up means the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Brief for reporter",
+         "at": 0,
+         "gives": "REP",
+         "note": "brief for means a short form of, and rep. is an abbreviation of reporter"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A journalist's assignment produces a page for the Financial Times.",
+     "walkthrough": "'Brief for reporter' looks like a journalist's instructions, but 'brief for' means 'short for'. The FT is the Financial Times, where this puzzle appeared.",
+     "definitionFit": "The FT is the Financial Times, a daily publication, so it is an example."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Brief"
+    }
+   }
   },
   {
    "number": 27,
@@ -435,7 +1466,51 @@
     "text": "Understanding genuine gin is drunk",
     "enumeration": "9"
    },
-   "solution": "REALISING"
+   "solution": "REALISING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Understanding",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "genuine",
+       "at": 14,
+       "gives": "REAL",
+       "note": "real means authentic, not fake"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "drunk",
+         "at": 29,
+         "note": "drunk means unsteady and out of control, so the letters stagger into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gin is",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sympathetic host serves proper gin, and it all gets consumed.",
+     "walkthrough": "'Drunk' reads as 'swallowed', but it is the intoxicated sense that matters.",
+     "definitionFit": "Both mean becoming aware of a fact, as in 'understanding that it was too late'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "drunk"
+    }
+   }
   },
   {
    "number": 28,
@@ -449,7 +1524,55 @@
     "text": "Criticise the organisers initially for Christmas performance",
     "enumeration": "5"
    },
-   "solution": "PANTO"
+   "solution": "PANTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Christmas performance",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Criticise",
+       "at": 0,
+       "gives": "PAN",
+       "note": "to pan a show is to review it very harshly"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 25,
+         "note": "initially means at the beginning, so only the opening letters count"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the",
+         "at": 10
+        },
+        {
+         "words": "organisers",
+         "at": 14
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People find fault at first with those running the festive show.",
+     "walkthrough": "The definition is a British tradition: a comic family show based on a fairy tale, staged around Christmas.",
+     "definitionFit": "It is the short name for the comic fairy-tale show that British theatres stage each Christmas."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "initially"
+    }
+   }
   },
   {
    "number": 29,
@@ -477,7 +1600,50 @@
      }
     ]
    },
-   "solution": "MANINTHESTREET"
+   "solution": "MANINTHESTREET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an ordinary citizen",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bloke",
+       "at": 0,
+       "gives": "MAN",
+       "note": "bloke is British slang for a man"
+      },
+      {
+       "words": "in",
+       "at": 6
+      },
+      {
+       "words": "the",
+       "at": 9
+      },
+      {
+       "words": "way",
+       "at": 13,
+       "gives": "STREET",
+       "note": "a way can be a road through a town"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some fellow blocking the path is just a member of the public.",
+     "walkthrough": "'In the way' suggests an obstruction, but the 'way' is a road.",
+     "definitionFit": "The phrase stands for a typical member of the public, with no special knowledge or position."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "way"
+    }
+   }
   }
  ]
 }
