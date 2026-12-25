@@ -192,9 +192,10 @@ def typed_copy(fa, copy_, clues):
 
 
 def exact(text):
-    """A reading's characters but for spacing and the style of its quotes: two readers' lines alike in them agree."""
+    """What two readers' lines compare on: quotes.folded() of the dashed text, its spacing dropped."""
     import dashes
-    return re.sub(r"\s+", "", re.sub("[\u2018\u2019\u201c\u201d\"`\u00b4]", "'", dashes.normal(text)))
+    import quotes
+    return re.sub(r"\s+", "", quotes.folded(dashes.normal(text)))
 
 
 #: "(two words\u20145, 4)" at a clue's end: the wartime Telegraph's count, printed inside the note on its words.
