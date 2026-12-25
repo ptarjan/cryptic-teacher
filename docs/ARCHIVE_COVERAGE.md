@@ -140,7 +140,11 @@ shows whether it is running, held or idle, and how the last pass ended.
 ## 3. The schedule: `household-plugins/cryptic-corpus-queue` and `household-plugins/cryptic-archive-coverage`
 
 - **`cryptic-corpus-queue`** runs `tools/corpus_queue.sh tick` every hour at
-  :35. It wakes the room on a stall and when it holds the pass.
+  :35. It wakes the room on a stall and when it holds the pass. Each tick, held
+  or not, first runs `tools/merge_pc_rows.py`: the ledger rows the gaming PC's
+  reads left in `archive_org_editions/_from_pc/` are appended to `filed.jsonl`
+  and `filed-gale.jsonl`, once per file, after its `.sha256` and every line
+  check out. A file that fails is left out whole and wakes the room once.
 - **`cryptic-archive-coverage`** runs `tools/coverage.sh daily` at 05:50: the
   coverage ledger (`tools/coverage.py`, see "The coverage ledger" below).
   The ledger takes this tracker's classes for the scan series and adds every

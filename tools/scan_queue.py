@@ -279,19 +279,32 @@ def append(ledger, rows):
     """Add `rows` to `ledger`, one line each, in one write, under its lock
     held only for that write (a run holding it throughout keeps this
     waiting: append runs only when lock() is not held for a whole run)."""
-    import fcntl
     if not rows:
         return
     vlm_guard(f"{ledger.name} row")
     import local_mirror
     local_mirror.check()
     data = "".join(json.dumps(r) + "\n" for r in rows).encode()
+    append_locked(ledger, lambda: data)
+
+
+def append_locked(ledger, make):
+    """The one write of a ledger: under its lock, make()'s bytes (whole lines;
+    b"" writes nothing) are added at its end. `make` runs inside the lock, so
+    what it read of the ledger still holds when its bytes land
+    (tools/merge_pc_rows.py); append() is the writer of rows already made."""
+    import fcntl
     ledger.parent.mkdir(parents=True, exist_ok=True)
     with open(lock_path(ledger), "w") as f:
         fcntl.flock(f, fcntl.LOCK_EX)
+        data = make()
+        if not data:
+            return
         fd = os.open(ledger, os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o644)
         try:
-            os.write(fd, data)
+            left = memoryview(data)
+            while left:  # a share may take a large write in parts
+                left = left[os.write(fd, left):]
         finally:
             os.close(fd)
         stamp(ledger)

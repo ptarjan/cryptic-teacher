@@ -323,6 +323,13 @@ def wake(text, dry):
     wake_room.wake(text, ROOM, quiet=False, limit=1900)
 
 
+def merge_pc_rows():
+    """Add the rows the gaming PC's reads left on the share to the ledgers (tools/merge_pc_rows.py), held pass or not."""
+    import merge_pc_rows as pc  # here: the desktop imports this module for ocr_remote's serve path
+    for problem in pc.tick():
+        wake(problem, False)
+
+
 def command():
     """What track-job runs: `begin` (records the pass as running; 3 means
     another pass is, and this one ends quietly), the full pass, `finish` (its
@@ -628,7 +635,11 @@ def main(argv=None):
     if args.cmd == "status":
         status()
     elif args.cmd == "tick":
-        tick(args.dry_run, args.chained)
+        try:
+            if not args.dry_run:
+                merge_pc_rows()  # first: a pass started now reads the PC's rows
+        finally:
+            tick(args.dry_run, args.chained)
     elif args.cmd == "chain":
         chain()
     elif args.cmd == "begin":
