@@ -5015,10 +5015,18 @@ def suspect(text, vouched=(), printed=()):
     # worn letter ("freed f not at a seance"), where a repeated word is a whole word set twice.
     # A lone letter after a dash is the one exception: the print's blanked word with its last letter kept ("When Adam — d, and
     # Eve span"), held where every reading (two at least) sets it there (held_strays).
+    # A word doubled ("Could he eat a dozen dozen oysters?") stands the same way, but only one with no fault of its own: printed_alike
+    # and its kin keep a word the lexicon lacks for its spelling, held once in each reading, which says nothing of a line's end read
+    # twice ("the ignis ignis"). A listed word is in asPrinted for its doubling alone, and no reading puts it there; a capitalised one
+    # may be there for an earlier repeat (above), so it stands doubled only where the clue holds it no third time.
     raw = (text or "").split()
     blanked = {b for a, b in zip(raw, raw[1:]) if a in ("—", "–", "-", "--") and b in printed}
+    said = [r.strip(EDGE).lower() for r in raw]
+    doubled = {t for t in raw if t in printed and not suspect(t)
+               and (t.strip(EDGE).islower() or said.count(t.strip(EDGE).lower()) == 2)}
     return out + [(t, why) for t, why in stray(text)
                   if not (why == "an earlier word repeated inside the clue" and t in printed
+                          or why == "a word doubled" and t in doubled
                           or why == "a stray letter" and t in blanked)]
 
 
