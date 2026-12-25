@@ -197,6 +197,25 @@ def exact(text):
     return re.sub(r"\s+", "", re.sub("[\u2018\u2019\u201c\u201d\"`\u00b4]", "'", dashes.normal(text)))
 
 
+#: "(two words\u20145, 4)" at a clue's end: the wartime Telegraph's count, printed inside the note on its words.
+WORDS_NOTE = re.compile(r"\([a-z]+ words\s*[-\u2013\u2014.]+\s*(\d{1,2}(?:\s*[,-]\s*\d{1,2})+)\s*\)$")
+
+
+def count_of(text, copy_, length):
+    """The count fields of a typed clue that ends in no plain count, or None where its paper would have printed one: the words
+    note's own count, else what most of the copy's other clues have (a paper of no counts: the light's length from the grid, or
+    nothing)."""
+    if note := WORDS_NOTE.search(text):
+        return {"enumeration": re.sub(r"\s", "", note.group(1))}
+    others = [e["clue"] for e in copy_["entries"] if (e.get("clue") or {}).get("text") and not e["clue"].get("missing")]
+    printed = sum(bool(c.get("enumeration")) and c.get("countFrom") != "grid" for c in others)
+    if printed * 2 >= len(others):
+        return None
+    if any(c.get("countFrom") == "grid" for c in others):
+        return {"enumeration": str(length), "countFrom": "grid"}
+    return {}
+
+
 def one_clue(copy_, lines):
     """(the copy with its one missing clue typed, {its light}, None) from two readers' lines, or (None, None, why not)."""
     import dashes
@@ -217,12 +236,14 @@ def one_clue(copy_, lines):
     (text, count), second = (enumeration.split(dashes.normal(" ".join(m.group(3).split()))) for m in found)
     if (exact(text or ""), count) != (exact(second[0] or ""), second[1]):
         return None, None, "held: the two readings differ"
-    if not text or not count:
+    length = missing[0].get("length")
+    counted = {"enumeration": count} if count else count_of(text or "", copy_, length)
+    if not re.search(r"[^\W_]", text or "") or counted is None:
         return None, None, "gate: no printed count, or no words"
-    if sum(enumeration.counts(count)) != missing[0].get("length"):
+    if counted.get("enumeration") and sum(enumeration.counts(counted["enumeration"])) != length:
         return None, None, "gate: the count does not fit the light"
     puzzle = copy.deepcopy(copy_)
-    clue = {"text": quotes.straight(text), "enumeration": count}
+    clue = {"text": quotes.straight(text), **counted}
     # two readers of the picture set an odd token alike ("135\u00b0", a pun's repeat): the print's own, not a machine's misread
     if odd := list(dict.fromkeys(raw for raw, why in ocr_clues.suspect(clue["text"]) if why != "a stray letter")):
         clue["asPrinted"] = odd

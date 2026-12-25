@@ -94,6 +94,20 @@ def test_one_clue_needs_two_like_readings_of_the_missing_light_with_a_fitting_co
     assert odd["asPrinted"] == ["135\u00b0", "45\u00b0"]
 
 
+def test_one_clue_of_a_paper_that_prints_no_counts():
+    def typed(line, other):
+        copy_ = {"entries": [{"number": 1, "direction": "across", "length": 9, "clue": {"missing": True}},
+                             {"number": 2, "direction": "down", "length": 4, "clue": {"text": "Kept", **other}}]}
+        puzzle, _, why = held.one_clue(copy_, [line] * 2)
+        return why or {k: v for k, v in puzzle["entries"][0]["clue"].items() if k != "text"}
+    assert typed("A 1 Odd one", {"enumeration": "4", "countFrom": "grid"}) == {"enumeration": "9", "countFrom": "grid"}
+    assert typed("A 1 Odd one (two words)", {}) == {}
+    assert typed("A 1 Odd one (two words\u20145, 4)", {"enumeration": "4"}) == {"enumeration": "5,4"}
+    assert "does not fit" in typed("A 1 Odd one (two words\u20145, 5)", {"enumeration": "4"})
+    assert "no printed count" in typed("A 1 Odd one", {"enumeration": "4"})
+    assert "no printed count" in typed("A 1 ?", {})
+
+
 if __name__ == "__main__":
     import _calls
     _calls.run(globals())
