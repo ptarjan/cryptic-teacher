@@ -15,8 +15,151 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-25",
+  "check": "36 entries, 64 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "HELIOTROPE",
+    "sure": 99,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "RUSTY",
+    "sure": 99,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "PRECENTOR",
+    "sure": 99,
+    "flag": false
+   },
+   "6-across": {
+    "answer": "ZINC",
+    "sure": 98,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "CAPITULATE",
+    "sure": 99,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "KINGFISHER",
+    "sure": 99,
+    "flag": false
+   },
+   "11-down": {
+    "answer": "IMPALE",
+    "sure": 99,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "GROYNE",
+    "sure": 99,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "OWL",
+    "sure": 98,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "MOUNT",
+    "sure": 97,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "STOKEPOGES",
+    "sure": 99,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "SUBTERFUGE",
+    "sure": 99,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "TRUCULENT",
+    "sure": 98,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "UNHOLY",
+    "sure": 99,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "EFFECTIVE",
+    "sure": 98,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "AVAIL",
+    "sure": 98,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "KETCH",
+    "sure": 98,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "CIC",
+    "sure": 95,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "OBE",
+    "sure": 95,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "PERIL",
+    "sure": 99,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "CATCHY",
+    "sure": 98,
+    "flag": false
+   },
+   "28-down": {
+    "answer": "TOTAL",
+    "sure": 98,
+    "flag": false
+   },
+   "30-down": {
+    "answer": "SCOT",
+    "sure": 90,
+    "flag": false
+   },
+   "31-down": {
+    "answer": "PLAN",
+    "sure": 96,
+    "flag": false
+   },
+   "32-across": {
+    "answer": "GOUT",
+    "sure": 96,
+    "flag": false
+   },
+   "34-across": {
+    "answer": "SPEY",
+    "sure": 98,
+    "flag": false
+   },
+   "35-across": {
+    "answer": "BEDLINGTON",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,6 +173,28 @@
     "text": "Plant or its colour",
     "enumeration": "10",
     "countFrom": "grid"
+   },
+   "solution": "HELIOTROPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plant",
+      "at": 0,
+      "meaning": "a garden shrub with scented flowers that were said to turn towards the sun"
+     },
+     {
+      "text": "its colour",
+      "at": 9,
+      "meaning": "the pinkish-purple shade named after the flowers of that shrub"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is asked to name either a garden plant or its shade.",
+     "definitionFit": "The scented shrub gave its name to the purple shade of its blossom, so one word serves for both."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -44,6 +209,41 @@
     "text": "This fish can be found in Shakespeare",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "HAKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This fish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "can be found in",
+       "at": 10,
+       "note": "found in means that the letters wanted lie, in order, within what comes next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Shakespeare",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One of the playwright's works mentions a particular kind of fish.",
+     "walkthrough": "It sounds like a hunt through the plays for a quotation, but only the playwright's name is needed.",
+     "definitionFit": "It is an edible sea creature related to the cod."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Shakespeare"
+    }
    }
   },
   {
@@ -58,6 +258,50 @@
     "text": "If you are this, bets round it will keep you warm",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "LANK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If you are this, bets round it will keep you warm",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "round it",
+       "at": 22,
+       "note": "round it says these letters stand on both sides of the answer, so taking them away leaves it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "will keep you warm",
+       "at": 31,
+       "gives": "BLANKETS",
+       "note": "blankets are bed coverings that keep you warm"
+      },
+      {
+       "words": "bets",
+       "at": 17,
+       "gives": "BETS",
+       "note": "the word bets is used as it is written, split between the two ends"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A gambler is told that placing wagers will keep out the cold.",
+     "walkthrough": "The clue works backwards: it tells you what the answer turns into when 'bets' is wrapped round it. 'If you are this' shows only that it describes a person.",
+     "definitionFit": "A person can be this, meaning tall and thin, and would need the bedding that the clue goes on to make."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bets"
+    }
    }
   },
   {
@@ -72,6 +316,50 @@
     "text": "Tories after this are given by the liberal",
     "enumeration": "5",
     "countFrom": "grid"
+   },
+   "solution": "OFFER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tories after this are given by the liberal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "after this",
+       "at": 7,
+       "note": "after this says these letters follow the answer, so taking them off the end leaves it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "given by the liberal",
+       "at": 22,
+       "gives": "OFFERTORIES",
+       "note": "offertories are collections of money in church, given by generous people"
+      },
+      {
+       "words": "Tories",
+       "at": 0,
+       "gives": "TORIES",
+       "note": "the word Tories is used as it is written"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Conservatives are being handed over by their Liberal opponents.",
+     "walkthrough": "'Tories' and 'liberal' suggest British party politics, but 'liberal' has a small letter and means generous.",
+     "definitionFit": "To hold something out as a gift is what generous people do, and the word begins the name of their church collections."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "liberal"
+    }
    }
   },
   {
@@ -86,6 +374,33 @@
     "text": "Out of practice, by metallic metaphor",
     "enumeration": "5",
     "countFrom": "grid"
+   },
+   "solution": "RUSTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Out of practice, by metallic metaphor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Out of practice, by metallic metaphor",
+       "at": 0,
+       "note": "a skill left unused is spoken of as if it were iron left out in the damp"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who has not practised lately is described in terms of metal.",
+     "walkthrough": "The 'metallic metaphor' is corrosion: neglected iron and neglected skills are described with the same word.",
+     "definitionFit": "Iron corrodes when neglected, and the same adjective describes a person whose skill has gone unused."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -100,6 +415,33 @@
     "text": "The leader of the choir",
     "enumeration": "9",
     "countFrom": "grid"
+   },
+   "solution": "PRECENTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The leader of the choir",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The leader of the choir",
+       "at": 0,
+       "note": "a plain description with no wordplay: the person who leads the singing in a cathedral or church"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone stands at the front of a group of singers.",
+     "walkthrough": "The word comes from the Latin for one who sings before the others.",
+     "definitionFit": "In a cathedral this is the member of the clergy or musician who directs the singing."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -114,6 +456,32 @@
     "text": "Metal",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "ZINC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Metal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Metal",
+       "at": 0,
+       "note": "a plain description with no wordplay: a bluish-white element used to galvanise iron and to make brass"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This early puzzle gives only a bare category, so the crossing letters have to choose among the many four-letter candidates.",
+     "definitionFit": "It is a bluish-white element, used in brass and for galvanising iron."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -128,6 +496,12 @@
     "text": "\"A count lies\" (anag.)",
     "enumeration": "10",
     "countFrom": "grid"
+   },
+   "solution": "INOCULATES",
+   "annotationWithheld": {
+    "why": "\"A count lies\" (anag.): the clue is only anagram fodder and a label, and no word in it defines the answer",
+    "clue": "\"A count lies\" (anag.)",
+    "answer": "INOCULATES"
    }
   },
   {
@@ -142,6 +516,32 @@
     "text": "Surrender",
     "enumeration": "10",
     "countFrom": "grid"
+   },
+   "solution": "CAPITULATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Surrender",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Surrender",
+       "at": 0,
+       "note": "a plain description with no wordplay: to give in to an enemy, often on agreed terms"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Surrender' can be a noun or a verb; the verb is the one to use here.",
+     "definitionFit": "Both verbs mean to give in and stop resisting an enemy."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -156,6 +556,35 @@
     "text": "It needs no X-rays to see this bird's food inside it",
     "enumeration": "10",
     "countFrom": "grid"
+   },
+   "solution": "KINGFISHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It needs no X-rays to see this bird's food inside it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It needs no X-rays to see this bird's food inside it",
+       "at": 0,
+       "note": "the bird's diet can be read in the middle of its own name, so looking at the spelling is enough"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird's last meal can be made out without any medical equipment.",
+     "walkthrough": "'Inside it' suggests the bird's stomach, but it means inside the bird's name: the prey is spelt out there in four letters.",
+     "definitionFit": "This diving riverside bird eats the very creatures whose name sits in the middle of its own."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "inside"
+    }
    }
   },
   {
@@ -170,6 +599,42 @@
     "text": "It doesn't matter which way you look at this part of a ship",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "POOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this part of a ship",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "palindrome",
+     "indicators": [
+      {
+       "text": "It doesn't matter which way you look at",
+       "at": 0,
+       "note": "looking from either end gives the same result, so the word reads alike forwards and backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "this part of a ship",
+       "at": 40,
+       "gives": "POOP",
+       "note": "these definition words give the whole answer, and the answer is itself the palindrome: it reads the same from either end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of a vessel looks equally good from every side.",
+     "walkthrough": "'Which way you look' suggests walking round the ship; it is about reading the word from left or right.",
+     "definitionFit": "It is the raised deck at the stern of a sailing vessel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "look"
+    }
    }
   },
   {
@@ -184,6 +649,32 @@
     "text": "Pierce",
     "enumeration": "6",
     "countFrom": "grid"
+   },
+   "solution": "IMPALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pierce",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Pierce",
+       "at": 0,
+       "note": "a plain description with no wordplay: to run something through with a sharp stake or point"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The word comes from the Latin for a stake, which is why it suggests something long and pointed.",
+     "definitionFit": "Both verbs mean to run a sharp point through something, as with a spear or stake."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -198,6 +689,34 @@
     "text": "A barrier against the breakers",
     "enumeration": "6",
     "countFrom": "grid"
+   },
+   "solution": "GROYNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A barrier against the breakers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A barrier against the breakers",
+       "at": 0,
+       "note": "breakers here are waves, so the barrier is a low wall or timber fence running down a beach into the sea"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A defence is put up to keep out people who smash things.",
+     "walkthrough": "'Breakers' could be burglars or vandals, but they are waves rolling onto a beach.",
+     "definitionFit": "It is a wall built out into the sea to check the waves and stop sand drifting away."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "breakers"
+    }
    }
   },
   {
@@ -212,6 +731,32 @@
     "text": "Bird",
     "enumeration": "3",
     "countFrom": "grid"
+   },
+   "solution": "OWL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bird",
+       "at": 0,
+       "note": "a plain description with no wordplay: a night hunter with large eyes and a hooting call"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Many birds have three-letter names, so the crossing letters have to decide.",
+     "definitionFit": "It is a feathered night hunter, known for its hoot and its supposed wisdom."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -226,6 +771,32 @@
     "text": "Rise",
     "enumeration": "5",
     "countFrom": "grid"
+   },
+   "solution": "MOUNT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Rise",
+       "at": 0,
+       "note": "a plain description with no wordplay: to go up or to climb, as costs or tension may do"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Rise' can be a noun or a verb; the verb is the one to use here.",
+     "definitionFit": "Costs that climb or increase can be described with either verb."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -240,6 +811,33 @@
     "text": "The scene of Gray's Elegy",
     "enumeration": "10",
     "countFrom": "grid"
+   },
+   "solution": "STOKEPOGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The scene of Gray's Elegy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The scene of Gray's Elegy",
+       "at": 0,
+       "note": "a general knowledge question: the Buckinghamshire village whose churchyard is linked with Thomas Gray's poem of 1751"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks where a famous poem is set.",
+     "walkthrough": "CHURCHYARD, from the poem's full title, also has ten letters and is the tempting first answer; the crossings rule it out. The answer is a village in Buckinghamshire, west of London.",
+     "definitionFit": "Thomas Gray is buried in this Buckinghamshire village, and its churchyard is said to have inspired the poem."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -254,6 +852,32 @@
     "text": "Trick",
     "enumeration": "10",
     "countFrom": "grid"
+   },
+   "solution": "SUBTERFUGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trick",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Trick",
+       "at": 0,
+       "note": "a plain description with no wordplay: a piece of deceit used to hide something or to get one's way"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Trick' could also be a verb or a round of cards; here it is a noun meaning a piece of deceit.",
+     "definitionFit": "Each is a dodge or piece of deceit used to get one's way."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -268,6 +892,43 @@
     "text": "A vessel reversed may gain the pool",
     "enumeration": "3",
     "countFrom": "grid"
+   },
+   "solution": "NAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "may gain the pool",
+      "at": 18,
+      "note": "a verb phrase standing for a noun: the bid in a card game that may win the stakes"
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "reversed",
+       "at": 9,
+       "note": "reversed means turned back to front, so the letters are read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A vessel",
+       "at": 0,
+       "gives": "PAN",
+       "note": "a pan is a cooking vessel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ship that goes astern might manage to get into the harbour basin.",
+     "walkthrough": "'Vessel' and 'pool' suggest a boat and water, but the vessel is for cooking and the pool is the stakes in a card game.",
+     "definitionFit": "It is the bid to take all five tricks in the card game of the same name, which can win the kitty."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pool"
+    }
    }
   },
   {
@@ -282,6 +943,33 @@
     "text": "Far from pacific",
     "enumeration": "9",
     "countFrom": "grid"
+   },
+   "solution": "TRUCULENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Far from pacific",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Far from pacific",
+       "at": 0,
+       "note": "pacific with a small letter means peaceful, so this is someone aggressive and ready to quarrel"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Pacific' brings the ocean to mind, but the small letter gives it away: it means peaceable. TURBULENT also fits the clue and many of the crossings.",
+     "definitionFit": "Someone aggressive and spoiling for a quarrel is the opposite of peaceful."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pacific"
+    }
    }
   },
   {
@@ -296,6 +984,32 @@
     "text": "Evil",
     "enumeration": "6",
     "countFrom": "grid"
+   },
+   "solution": "UNHOLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Evil",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Evil",
+       "at": 0,
+       "note": "a plain description with no wordplay: wicked, or offending against what is sacred"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Evil' may be a noun or an adjective; the adjective is the one to use here.",
+     "definitionFit": "Both adjectives mean wicked, or against what is sacred."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -310,6 +1024,32 @@
     "text": "Functioning",
     "enumeration": "9",
     "countFrom": "grid"
+   },
+   "solution": "EFFECTIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Functioning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Functioning",
+       "at": 0,
+       "note": "a plain description with no wordplay: in working order, or producing the result intended"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Functioning' is an adjective here, as in a rule that is now in operation.",
+     "definitionFit": "Something in operation and producing results can be described with either word."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -324,6 +1064,33 @@
     "text": "Profit",
     "enumeration": "5",
     "countFrom": "grid"
+   },
+   "solution": "AVAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Profit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Profit",
+       "at": 0,
+       "note": "a plain description with no wordplay: to be of use or benefit to someone, an old-fashioned verb"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Profit' suggests money made in business, but here it has the older sense of being of use.",
+     "definitionFit": "Both verbs mean to be of benefit, as in asking what good it will do someone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Profit"
+    }
    }
   },
   {
@@ -338,6 +1105,35 @@
     "text": "Many a gourmand eats this vessel up",
     "enumeration": "5",
     "countFrom": "grid"
+   },
+   "solution": "KETCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Many a gourmand eats this vessel up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Many a gourmand eats this vessel up",
+       "at": 0,
+       "note": "the vessel is a two-masted sailing boat; put the clue's last word straight after its name and you have a tomato sauce"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Greedy diners swallow an entire boat.",
+     "walkthrough": "'Eats up' looks like one phrase, but 'up' belongs with the name of the boat: together they make a bottled sauce.",
+     "definitionFit": "It is a two-masted sailing boat, and its name with 'up' added is a sauce that hearty eaters enjoy."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -352,6 +1148,49 @@
     "text": "Stuffing that sounds like powerful food",
     "enumeration": "9",
     "countFrom": "grid"
+   },
+   "solution": "FORCEMEAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stuffing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "that sounds like",
+       "at": 9,
+       "note": "sounds like invites you to say the parts together and hear what they seem to describe"
+      }
+     ],
+     "parts": [
+      {
+       "words": "powerful",
+       "at": 26,
+       "gives": "FORCE",
+       "note": "something powerful has force; the setter uses the noun loosely as a describing word"
+      },
+      {
+       "words": "food",
+       "at": 35,
+       "gives": "MEAT",
+       "note": "meat is a kind of food, and in older use meant food of any sort"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A filling for the roast has a name suggesting a very strong dish.",
+     "walkthrough": "The first half really comes from 'farce', an old word for stuffing, and has nothing to do with strength.",
+     "definitionFit": "It is a mixture of finely chopped and seasoned ingredients used to fill a roast bird."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "powerful"
+    }
    }
   },
   {
@@ -366,6 +1205,34 @@
     "text": "The chief inhabitant of G.H.Q.",
     "enumeration": "3",
     "countFrom": "grid"
+   },
+   "solution": "CIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The chief inhabitant of G.H.Q.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The chief inhabitant of G.H.Q.",
+       "at": 0,
+       "note": "G.H.Q. is an army's General Headquarters, so its chief is the top general, known by three initials"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks who is the most important resident of army headquarters.",
+     "walkthrough": "'Chief' is a nudge towards the title itself, Commander-in-Chief, which is shortened to initials just as G.H.Q. is.",
+     "definitionFit": "The initials stand for Commander-in-Chief, the general who runs an army from its headquarters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "inhabitant"
+    }
    }
   },
   {
@@ -380,6 +1247,33 @@
     "text": "An order",
     "enumeration": "3",
     "countFrom": "grid"
+   },
+   "solution": "OBE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An order",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An order",
+       "at": 0,
+       "note": "an honour given by the British monarch, known by its three initials, rather than a command"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Order' suggests a command, but here it is a British honour, founded in 1917 and usually written as its initials.",
+     "definitionFit": "The initials stand for a rank in a British order of chivalry, the Order of the British Empire."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
    }
   },
   {
@@ -394,6 +1288,33 @@
     "text": "\"Alack, there lies more —— in thine eye, Than twenty of their swords\" (\"Romeo and Juliet\")",
     "enumeration": "5",
     "countFrom": "grid"
+   },
+   "solution": "PERIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Alack, there lies more —— in thine eye, Than twenty of their swords\" (\"Romeo and Juliet\")",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Alack, there lies more —— in thine eye, Than twenty of their swords\" (\"Romeo and Juliet\")",
+       "at": 0,
+       "note": "a quotation with one word left out: Romeo says a cold look would hurt him more than her family's weapons could"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Romeo tells Juliet that her glance frightens him more than her family's weapons.",
+     "walkthrough": "This is a quotation to complete, with no wordplay. The line comes from the balcony scene, Act 2 Scene 2.",
+     "definitionFit": "The missing word means danger: Romeo fears an unkind look more than an attack by armed men."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -408,6 +1329,33 @@
     "text": "Epithet for the tune of the day",
     "enumeration": "6",
     "countFrom": "grid"
+   },
+   "solution": "CATCHY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Epithet for the tune of the day",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Epithet for the tune of the day",
+       "at": 0,
+       "note": "an epithet is a describing word, here one often applied to a popular song that sticks in the head"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wants a label for the song that everyone is humming.",
+     "walkthrough": "'Epithet' says that the answer is an adjective, the one regularly given to a hit song.",
+     "definitionFit": "A popular hit is easily remembered and hard to stop humming, which is what the adjective says."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -422,6 +1370,32 @@
     "text": "Complete",
     "enumeration": "5",
     "countFrom": "grid"
+   },
+   "solution": "TOTAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Complete",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Complete",
+       "at": 0,
+       "note": "a plain description with no wordplay: whole or utter, as in a disaster or an eclipse"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Complete' may be a verb or an adjective; the adjective is the one to use here.",
+     "definitionFit": "Both adjectives mean whole or utter, as when describing an eclipse."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -436,6 +1410,49 @@
     "text": "When I'm taken from a drug this remainder may fly",
     "enumeration": "5",
     "countFrom": "grid"
+   },
+   "solution": "HERON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this remainder may fly",
+      "at": 27,
+      "note": "a clause standing for a noun: what is left over is a creature with wings"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "taken from",
+       "at": 9,
+       "note": "taken from means removed, so the longer word loses what the clue names"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a drug",
+       "at": 20,
+       "gives": "HEROIN",
+       "note": "heroin is a drug"
+      },
+      {
+       "words": "I'm",
+       "at": 5,
+       "gives": "I",
+       "note": "the speaker is the letter I, as if the letter itself were talking"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone comes off a drug, and what is left of them may take to the air.",
+     "walkthrough": "The speaker seems to be a recovering addict, but it is only a letter leaving the word. 'Remainder' is what is left when it has gone.",
+     "definitionFit": "It is a long-legged wading bird, so it is certainly able to fly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "I'm"
+    }
    }
   },
   {
@@ -450,6 +1467,35 @@
     "text": "This land provides the comedian with many a jest",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "SCOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This land provides the comedian with many a jest",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This land provides the comedian with many a jest",
+       "at": 0,
+       "note": "put the answer in front of the word 'land' and you have a country whose people feature in many old jokes about thrift"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A comedian finds plenty of material in one particular country.",
+     "walkthrough": "'This land' is meant literally: the answer goes in front of 'land' to name a country. Jokes about its thrifty people were a music-hall staple in Britain.",
+     "definitionFit": "It is a person from north of the English border, the stock miser of old British jokes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "land"
+    }
    }
   },
   {
@@ -464,6 +1510,32 @@
     "text": "Project",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "PLAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Project",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Project",
+       "at": 0,
+       "note": "a plain description with no wordplay: a scheme, or something that someone intends to do"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Project' may be a noun or a verb; as a noun it is a scheme.",
+     "definitionFit": "Each noun can mean a scheme that someone intends to carry out."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -478,6 +1550,35 @@
     "text": "This complaint the sufferer would be glad to do with it beheaded",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "GOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This complaint the sufferer would be glad to do with it beheaded",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This complaint the sufferer would be glad to do with it beheaded",
+       "at": 0,
+       "note": "take the first letter off the ailment and join what is left to 'with': the sufferer would gladly manage lacking it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient would happily see an ailment have its head chopped off.",
+     "walkthrough": "Read 'do with' and then the ailment with its first letter removed: the sufferer would be glad to do without.",
+     "definitionFit": "It is a painful disease of the joints, often felt in the big toe, and one any patient would gladly lose."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "beheaded"
+    }
    }
   },
   {
@@ -492,6 +1593,12 @@
     "text": "\"At rich soil\" (anag.)",
     "enumeration": "10",
     "countFrom": "grid"
+   },
+   "solution": "HISTORICAL",
+   "annotationWithheld": {
+    "why": "\"At rich soil\" (anag.): the clue is only anagram fodder and a label, and no word in it defines the answer",
+    "clue": "\"At rich soil\" (anag.)",
+    "answer": "HISTORICAL"
    }
   },
   {
@@ -506,6 +1613,32 @@
     "text": "River of Scotland",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "SPEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "River of Scotland",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "River of Scotland",
+       "at": 0,
+       "note": "a plain description with no wordplay: a fast river in the north-east, famous for salmon and whisky"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Several Scottish rivers have short names, so the crossing letters are needed to pick the right one.",
+     "definitionFit": "It flows through the Highlands to the Moray Firth and is known for salmon fishing and whisky distilleries."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -520,6 +1653,32 @@
     "text": "Kind of terrier",
     "enumeration": "10",
     "countFrom": "grid"
+   },
+   "solution": "BEDLINGTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kind of terrier",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Kind of terrier",
+       "at": 0,
+       "note": "a plain description with no wordplay: a curly-coated breed named after a mining town in Northumberland"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The breed is named after a town in Northumberland, in north-east England, and is known for looking rather like a lamb.",
+     "definitionFit": "It is a dog breed with a woolly coat and a lamb-like look, from the north-east of England."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   }
  ]
