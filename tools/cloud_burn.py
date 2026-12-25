@@ -62,6 +62,7 @@ and bounded size, tables that parse, and never the puzzle's own file or tools/fe
 to the committed puzzle with the checks a local run's work gets: a fill and its annotations in puzzle_worker.sh
 worker_apply, hints on answers already held in apply_hints, and then both in worker_finish.
 """
+import collections
 import contextlib
 import fcntl
 import io
@@ -80,6 +81,8 @@ REF = "refs/cloud-burn/"
 #: Puzzles a batch takes when the setting names no size: a session costs its own reading once
 #: whatever the size, and has HOURS for all of them.
 DEFAULT_SIZE = 60
+#: Reports a puzzle's weight is averaged over (owed).
+OWED_BATCHES = 20
 #: Runs a batch's session has at once (tools/cloud_run.sh asks: `width`), so the cloud's capacity in the daily
 #: review is the batches wanted times this.
 RUN_WIDTH = 6
@@ -890,6 +893,28 @@ def spend(start, end):
         out += [(weight / n, at) for i in range(n)
                 if start <= (at := begun + (i + 0.5) * (done - begun) / n) <= end]
     return out
+
+
+def owed(now=None):
+    """The token weight the batches out have still to spend: their puzzles not home yet, each at the mean weight a
+    puzzle of the last OWED_BATCHES reports. A batch past its lease, or with its report in, has none to come; 0 too
+    with no report to go by."""
+    import token_prices
+    now = now or time.time()
+    out = sum(len(set(r["ids"]) - set(r.get("got", ()))) for r in batches().values()
+              if not r.get("closed") and not r.get("usage") and now <= r["until"])
+    if not out:
+        return 0.0
+    sent, said = collections.Counter(), {}
+    for r in log_rows():
+        if r.get("event") == "sent":
+            sent[r["batch"]] += 1
+        elif r.get("event") == "usage" and sent[r["batch"]]:
+            said[r["batch"]] = r
+    last = list(said.items())[-OWED_BATCHES:]
+    puzzles = sum(sent[b] for b, _ in last)
+    weight = sum(token_prices.total_weight(u["model"], as_usage(u)) for _, r in last for u in r["usage"])
+    return out * weight / puzzles if puzzles else 0.0
 
 
 def landed_there(batch, job, listed, said):

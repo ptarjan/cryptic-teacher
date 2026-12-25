@@ -24,7 +24,8 @@ of the owner's predicted night: tools/awake.py learns it from the times of his o
 messages (23:00-07:00 Pacific when they are too few), and a message in the last
 75 minutes says he is up now. Unless the meter is due full before his bedtime
 (the plan's fill, or when rushing the fill a flat-out burn reaches, since a meter
-full while he is awake ends in a reset he is up to press), the burn is capped (overnight_cap) so that the bridge alone, at 1.5 times its
+full while he is awake ends in a reset he is up to press), the burn is capped (overnight_cap) so that the bridge alone (less the burn's own
+cloud batches, which stop with it), at 1.5 times its
 rate, could not take the meter past EXHAUSTED before he wakes: nothing locks
 him out asleep. At RUSH_SPENT with a slot free it wakes the room once (held
 until he is up) so he resets. The rates and the bridge's spend are in weekly
@@ -220,7 +221,13 @@ PACIFIC = awake.PACIFIC
 # night (tools/awake.py), the burn is capped so that, were it to stop, the
 # bridge alone at NIGHT_BRIDGE_FACTOR times its measured rate would leave the
 # meter NIGHT_GUARD points under EXHAUSTED when he wakes (or at the reset, if
-# sooner): overnight_cap.
+# sooner): overnight_cap. "The bridge" there is what goes on with the burn
+# stopped (standing): the measured bridge rate holds the burn's cloud batches
+# too, and no more are sent at a cap of 0. Charged as unavoidable until morning
+# they throttled the burn on its own spend (12-25: 160 puzzles back from the
+# cloud in an hour read the bridge at 3.3 pts/h, 1.0 of it theirs, and the cap
+# fell from 7 to 0). What the batches already out have yet to spend
+# (cloud_burn.owed) is charged once, on the meter.
 NIGHT_BRIDGE_FACTOR = 1.5
 NIGHT_GUARD = 1.0
 
@@ -704,14 +711,23 @@ def natural_only(text, now):
         return False
 
 
-def night_guard(pct, now, hours_left, plan, rate, bridge, sleep, natural=False, reach=None):
+def standing(bridge, cloud):
+    """The part of `bridge` (points an hour) that goes on with the burn stopped: less
+    the cloud batches' `cloud` inside it. All of it when theirs is unknown."""
+    return bridge if bridge is None or cloud is None else max(0.0, bridge - cloud)
+
+
+def night_guard(pct, now, hours_left, plan, rate, bridge, sleep, natural=False, reach=None, cloud=None,
+                owed=0.0):
     """(overnight_cap's runs, the epoch it guards to) unless the meter is due
     full (the plan's fill, else the reset) by the owner's next bedtime; None then
     or when the meter is unread. `natural`: the target is the natural reset,
     which needs no owner, so nothing holds the meter back for his sleep.
     `reach`: the points an hour a flat-out burn spends (rushing); the meter then
     fills when it can, not when the plan paces it, and a fill before his bedtime
-    ends in a reset he is awake to press, so the hours up to it need no cap."""
+    ends in a reset he is awake to press, so the hours up to it need no cap.
+    `cloud` and `owed` are bridge_spend's: the cap leaves room for standing(bridge,
+    cloud) an hour and `owed` points once."""
     if natural or pct is None or hours_left is None or hours_left <= 0 or not rate:
         return None
     until = now + hours_left * 3600
@@ -722,7 +738,7 @@ def night_guard(pct, now, hours_left, plan, rate, bridge, sleep, natural=False, 
     if fill <= bed:
         return None
     end = min(up, until)
-    runs = overnight_cap(pct, now, end, rate, bridge, bed)
+    runs = overnight_cap(pct + owed, now, end, rate, standing(bridge, cloud), bed)
     return None if runs is None else (runs, end)
 
 
@@ -1382,6 +1398,25 @@ class Spend(NamedTuple):
     rate: float
     fit: bool    # they come from the week's fit_spend
     stale: bool  # the meter has no recent sample: short is the mean
+    cloud: float | None = None  # the burn's cloud batches' points an hour inside short; None: unknown
+    owed: float = 0.0  # points the cloud batches out have yet to spend
+
+
+def cloud_rate(per_weight, end, hours):
+    """The points an hour the cloud batches reported spending over the `hours` up to
+    `end`, at `per_weight` points a token weight; None without one."""
+    import cloud_burn
+    if not per_weight or hours <= 0:
+        return None
+    return per_weight * sum(w for w, _ in cloud_burn.spend(end - hours * 3600, end)) / hours
+
+
+def mean_cloud(text, now):
+    """The cloud batches' part of other_mean's figure: their rate over the window a
+    BRIDGE_MEAN_FILE's fit was made on, at its points a token. None unless that figure
+    is a fit's at these prices."""
+    got = mean_fresh(text, now, "rest")
+    return cloud_rate(fitted(text)[0], now - got[1], BRIDGE_MEAN_WINDOW_S / 3600) if got else None
 
 
 def bridge_spend(home, lines, now=None, hours=None, spawn=True):
@@ -1391,7 +1426,9 @@ def bridge_spend(home, lines, now=None, hours=None, spawn=True):
     is everybody else's. Before the first fit, or with no slot_weight yet, the old
     split. With no recent sample (METER_STALE_S) short and mean are both the last mean
     measured (other_mean), and the rate still the fit's, so the width holds as samples
-    stop and come back."""
+    stop and come back. `cloud` is the cloud batches' rate over the same span as `short`,
+    None where `short` is split by tokens alone (it spreads the unseen spend over theirs)."""
+    import cloud_burn
     now = now or time.time()
     rise, marks, run_hours = spend_marks(now, SPEND_WINDOW_S)
     burn = burn_marks(marks)
@@ -1399,10 +1436,11 @@ def bridge_spend(home, lines, now=None, hours=None, spawn=True):
     per_weight, week_slot = fitted(text)
     slot = slot_weight(lines, burn, now, hours) or week_slot
     fit = bool(per_weight and slot)
+    owed = per_weight * cloud_burn.owed(now) if per_weight else 0.0
     if not rise:
         mean = other_mean(text, now)
         rate = per_weight * slot if fit else week_rate(text)
-        return Spend(mean, mean, rate or per_run_rate(lines), rate is not None, True)
+        return Spend(mean, mean, rate or per_run_rate(lines), rate is not None, True, mean_cloud(text, now), owed)
     fit = fit and rise[1] > 0
     if fit:
         spent = per_weight * sum(w for _, w in burn)
@@ -1414,8 +1452,9 @@ def bridge_spend(home, lines, now=None, hours=None, spawn=True):
     if not fit and week_rate(text) and mean_fresh(text, now, "rest"):
         # Prices or the tokens fitted moved: the refit runs, and the last one's points (not its weights) stand.
         mean = other_mean(text, now)
-        return Spend(max(short or 0.0, mean), mean, week_rate(text), True, False)
-    return Spend(short, mean, rate, fit, False)
+        cloud = mean_cloud(text, now) if mean >= (short or 0.0) else None
+        return Spend(max(short or 0.0, mean), mean, week_rate(text), True, False, cloud, owed)
+    return Spend(short, mean, rate, fit, False, cloud_rate(per_weight, now, rise[1]) if fit else None, owed)
 
 
 def other_mean(text, now):
@@ -1599,7 +1638,8 @@ def show_resets():
         k, fill, need_rate = renewal_plan(pct, now, renews)
     night = night_guard(pct, now, hours_left, (k, fill, need_rate), rate, bridge, sleep,
                         natural and k == 0,
-                        cap if rush_active(_read(home / RUSH), pct, now) else None)
+                        cap if rush_active(_read(home / RUSH), pct, now) else None,
+                        spend.cloud, spend.owed)
     def at(t):
         return f"{dt.datetime.fromtimestamp(t, PACIFIC):%a %m-%d %H:%M} Pacific"
     tally = (f"{anchor} of {MANUAL_RESETS} manual resets left (owner's count)" if anchor is not None
@@ -1744,6 +1784,7 @@ def widths(arg=None, floor=1):
     current = current_width(arg, lines)
     runs_needed = bridge = rate = proj = pct = hours_left = plan = night = None
     slots = []
+    cloud, owed = None, 0.0
     rushing = natural = fit = stale = False
     choice = None
     rss = burn_rss_kb()
@@ -1753,7 +1794,7 @@ def widths(arg=None, floor=1):
         now = time.time()
         pct = weekly_usage.usage_pct("weekly")
         hours_left, _ = weekly_usage.resets_in_hours("weekly")
-        bridge, proj, rate, fit, stale = bridge_spend(home, lines, now, hours_left)
+        bridge, proj, rate, fit, stale, cloud, owed = bridge_spend(home, lines, now, hours_left)
         sleep = awake.load(home, now)
         renews = None
         if hours_left is not None and hours_left > 0 and pct is not None:
@@ -1791,7 +1832,7 @@ def widths(arg=None, floor=1):
                     f"The burn resumes by itself once it falls.", sleep)
         runs_needed = paced_need(pct, aim_h, rate, proj)
         night = night_guard(pct, now, hours_left, plan, rate, bridge, sleep, natural,
-                            capacity_rate(ceiled(mem), rate, bridge) if rushing else None)
+                            capacity_rate(ceiled(mem), rate, bridge) if rushing else None, cloud, owed)
         if night is not None and runs_needed is not None and night[0] < runs_needed:
             runs_needed = night[0]
     except weekly_usage.READ_ERRORS as exc:  # an unread meter leaves the need unknown
@@ -1843,6 +1884,10 @@ def widths(arg=None, floor=1):
         shown += " (its mean: no recent sample)"
     elif proj is not None and proj != bridge:
         shown += f" (projected at {proj:.1f} pts/h)"
+    if cloud is not None:
+        shown += f", {standing(bridge, cloud):.1f} of it without the cloud batches"
+    if owed >= 0.05:
+        shown += f", {owed:.1f} pts still to come from batches out"
     if rate:
         shown += f", a run {rate:.2f} pts/h{' (fitted)' if fit else ''}"
     cores = (f"others {load[0]:.2f} burn {load[1]:.2f} over {runs:g} runs of {os.cpu_count()} cores"
@@ -2364,6 +2409,16 @@ GUARD_CASES = [
     # ...but at 2 pts/h it cannot be, and the cap holds as without a rush
     ((60, NOON, 60, (1, MON22 + 9 * 3600, 4.0), 0.5, 1.0, LEARNED, False, 2.0),
      (1, MON22 + 8.5 * 3600)),
+    # 2 pts/h until his wake is past the room: 0 while the cloud batches' part is unknown...
+    ((60, NOON, 60, (1, MON22 + 9 * 3600, 4.0), 0.5, 2.0, LEARNED, False, None, None), (0, MON22 + 8.5 * 3600)),
+    # ...1 run when 1 of the 2 is theirs, which stops with the burn
+    ((60, NOON, 60, (1, MON22 + 9 * 3600, 4.0), 0.5, 2.0, LEARNED, False, None, 1.0), (1, MON22 + 8.5 * 3600)),
+    # the bridge's own 2 pts/h still gives 0
+    ((60, NOON, 60, (1, MON22 + 9 * 3600, 4.0), 0.5, 3.0, LEARNED, False, None, 1.0), (0, MON22 + 8.5 * 3600)),
+    # more reported for the cloud than the bridge read: none of it reserved, never under zero
+    ((60, NOON, 60, (1, MON22 + 9 * 3600, 4.0), 0.5, 1.0, LEARNED, False, None, 3.0), (4, MON22 + 8.5 * 3600)),
+    # 8 points still to come from the batches out: charged once, and the run is gone
+    ((60, NOON, 60, (1, MON22 + 9 * 3600, 4.0), 0.5, 2.0, LEARNED, False, None, 1.0, 8.0), (0, MON22 + 8.5 * 3600)),
 ]
 
 

@@ -17,6 +17,7 @@ from pathlib import Path
 os.environ["CT_CLOUD_DIR"] = tempfile.mkdtemp()
 import cloud_burn
 import prereset_plan as P
+import token_prices
 
 fails = 0
 
@@ -38,6 +39,28 @@ check("the burn's cwd as its records name it", P.same_tree(
 check("another tree is not the burn", not P.same_tree(
     "/home/mac/github/cryptic-teacher", "/home/srv/.cryptic-teacher/prereset_backfill"))
 check("no cwd is not the burn", not P.same_tree(None, "/burn"))
+
+# The cloud batches' part of the bridge's figure, and what the batches out have still to spend.
+cloud_burn.root().joinpath("batch").mkdir(parents=True, exist_ok=True)
+used = {"model": "opus", "input": 0, "output": 1000, "cache_read": 0, "cache_5m": 0, "cache_1h": 0}
+w = token_prices.total_weight("opus", cloud_burn.as_usage(used))
+ran = [{"at": 1000, "event": "sent", "batch": "done-1", "id": i} for i in "ab"]
+ran.append({"at": 4600, "event": "usage", "batch": "done-1", "id": "", "usage": [used]})
+(cloud_burn.root() / "log.jsonl").write_text("".join(json.dumps(r) + "\n" for r in ran))
+for name, rec in [("out-1", {"ids": list("cdef"), "got": ["c"], "until": 9000}),
+                  ("late-1", {"ids": ["g"], "until": 100}),
+                  ("shut-1", {"ids": ["h"], "until": 9000, "closed": 4000}),
+                  ("said-1", {"ids": ["i"], "until": 9000, "usage": True})]:
+    (cloud_burn.root() / "batch" / f"{name}.json").write_text(json.dumps(rec))
+check("owed: the puzzles not home yet of the batches still running, at a reported puzzle's weight",
+      w > 0 and abs(cloud_burn.owed(5000) - 3 * w / 2) < 1e-6 * w)
+check("the cloud's points an hour over the window", abs(P.cloud_rate(2.0 / w, 4600, 2.0) - 1.0) < 0.02)
+check("no points a token: unknown", P.cloud_rate(None, 4600, 2.0) is None)
+check("a mean that is no fit's: unknown", P.mean_cloud(json.dumps({"at": 4600, "rate": 1.0}), 5000) is None)
+(cloud_burn.root() / "log.jsonl").unlink()
+check("no report to go by: nothing owed", cloud_burn.owed(5000) == 0.0)
+for rec in (cloud_burn.root() / "batch").glob("*.json"):
+    rec.unlink()
 
 now = 1_000_000.0
 with tempfile.TemporaryDirectory() as tmp:
