@@ -289,11 +289,16 @@ def judge(fa, commit_of, pid, copy_, found, held, dry_run, typed=False):
         held[series] = fa.held_numbers(series)
     write = commit_of(series, dry_run)
 
-    written = []
+    written, refused = [], []
 
     def commit(where, puzzle, verdict):
+        import quick_set_held
         # only the corpus file: never the page's raw reading (a vote elsewhere) nor the unfiled copy
         if where is None or where[0] != "held":
+            return False
+        # typing the missing clues cannot mend a copy whose other clues are the Quick's (sundaytel-841)
+        if why := quick_set_held.held(puzzle):
+            refused.append(why)
             return False
         written[:] = [puzzle]
         return write(where, puzzle, verdict)
@@ -303,7 +308,9 @@ def judge(fa, commit_of, pid, copy_, found, held, dry_run, typed=False):
         puzzle = written[0]  # decide() works on copies of its own
     changed = {k: [old.get(k, ""), t] for e in puzzle["entries"]
                if (t := (e.get("clue") or {}).get("text") or "") != old.get(k := f"{e.get('number')}-{e.get('direction')}", "")}
-    if verdict.get("blankedAtWrite"):
+    if refused:
+        result = "gate: " + refused[0]
+    elif verdict.get("blankedAtWrite"):
         result = "gate: a light would be blanked"
     elif verdict.get("refusedWrite"):
         result = "gate: " + str(verdict["refusedWrite"])[:200]

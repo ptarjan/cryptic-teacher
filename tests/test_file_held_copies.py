@@ -116,6 +116,30 @@ def test_one_clue_of_a_paper_that_prints_no_counts():
     assert "no printed count" in typed("A 1 ?", {})
 
 
+def test_a_copy_holding_the_quicks_list_is_not_written():
+    """sundaytel-841: one clue typed into a copy whose others were the Quick's filed all of them."""
+    import file_archive_org_puzzles as fa
+    import quick_set_held
+
+    class Decide(Fa):
+        def held_numbers(self, series):
+            return set()
+
+        def decide(self, verdict, puzzle, series, puzzles, filed, commit):
+            verdict["wrote"] = commit(("held", verdict["number"]), puzzle, verdict)
+
+    wrote = []
+    for text, want in (("Wild", "gate: " + quick_set_held.HELD),
+                       ("Honours one who said the British were coming", "files")):
+        copy_ = {"id": "sundaytel-841", "source": {"acquiredBy": fa.TOOL},
+                 "entries": [{"number": n, "direction": "across", "length": 4, "clue": {"text": text}}
+                             for n in range(1, 31)]}
+        got, _ = held.judge(Decide("."), lambda series, dry: lambda *a: not wrote.append(a), "sundaytel-841", copy_,
+                            ("A/1", {"number": 841}), {}, False, typed=True)
+        assert got["result"] == want, got
+    assert len(wrote) == 1
+
+
 if __name__ == "__main__":
     import _calls
     _calls.run(globals())
