@@ -43,11 +43,13 @@ def digest_deps(path, row):
     return style_profile.series_hash(path.stem)
 
 
-def digests(paths, listed=None):
-    """{path: digest of its view}, rows reused for a file and view code unchanged."""
+def digests(paths, listed=None, max_miss=None):
+    """{path: digest of its view}, rows reused for a file and view code unchanged.
+    More than `max_miss` to make raises row_cache.TooManyMisses, making none."""
     paths = list(paths)
 
     def read():
-        return dict(zip(paths, row_cache.cached_map("view_digest", digest_row, paths, deps=digest_deps, listed=listed)))
+        return dict(zip(paths, row_cache.cached_map("view_digest", digest_row, paths, deps=digest_deps, listed=listed,
+                                                     max_miss=max_miss)))
     # Two of a reindex's maps ask for the whole corpus: the second reads the first's answer.
     return puzzle_paths.snapshot(("view digests", tuple(paths)), read)

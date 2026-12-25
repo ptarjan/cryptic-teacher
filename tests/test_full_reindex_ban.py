@@ -81,6 +81,7 @@ try:
     check("cold cache over the threshold: stops", True, "refusing a local full scan" in got)
     check("and names the cheap option", True, "--reindex-from-deploy" in got)
     check("nothing was written", False, (tmp / "index.json").exists())
+    check("the view digests, made first, are what stops", True, "view_digest.digest_row" in got)
 
     # The plain-reindex flag does not skip the guard; the full flag does.
     os.environ["CT_ALLOW_PLAIN_REINDEX"] = "1"

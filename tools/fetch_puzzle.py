@@ -173,8 +173,8 @@ EVERYMAN_FLOOR = 2965
 # ARCHIVE_FLOOR carries the same number for the coverage audit.
 CRYPTIC_FLOOR = 21620
 # Read by extend() to stop a walk at the oldest number a series' mirror will
-# ever 200 on, instead of learning that one 404 at a time. Quiptic has no
-# entry: nobody has walked it to a wall yet, so no floor is honest here.
+# ever 200 on, instead of learning that one 404 at a time. A series with no
+# entry (Quiptic) is walked down to its No 1.
 FLOORS = {"everyman": EVERYMAN_FLOOR, "cryptic": CRYPTIC_FLOOR}
 FETCHABLE = [s for s, spec in GUARDIAN_SERIES.items() if not spec.get("moved_to")]
 # Tried in order for a bare number; the first that isn't a 404 wins. Everyman
@@ -5186,7 +5186,7 @@ def walk(numbers, series, what="backfill"):
     """
     return fetch_common.walk(numbers, lambda num: puzzle_path(series, num).exists(),
                              lambda num: fetch_number(num, series), what,
-                             finish=reindex, stop_statuses=RETRY_STATUSES)
+                             finish=reindex_changed, stop_statuses=RETRY_STATUSES)
 
 
 def on_disk_numbers(series):
@@ -5236,7 +5236,7 @@ def extend(count, series="cryptic"):
     # Clamped to the series' own honest floor where one is known, rather than
     # walking into 404s that would take a while to learn nothing from — the
     # same reasoning as fetch_observer.py's EARLIEST.
-    floor = FLOORS.get(series, 0)
+    floor = FLOORS.get(series, 1)
     if oldest <= floor:
         print(f"extend done: {series} starts at {floor}; nothing older exists here")
         return 0

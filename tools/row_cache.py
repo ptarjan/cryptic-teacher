@@ -547,7 +547,7 @@ def cached_map(name, fn, paths, roots=(), salt="", deps=None, prepare=None, list
     always has a complete answer and the rows catch up across runs.
 
     `max_miss`: raise TooManyMisses, making nothing, when more rows than this
-    are missing.
+    are missing, or more of the view digests they are checked with.
 
     `deps_now`: a function giving a deps(path, row) that answers exactly as `deps` does, from what it
     read once for the whole corpus. The stored rows are checked with it (asked a puzzle at a time,
@@ -586,7 +586,7 @@ def cached_map(name, fn, paths, roots=(), salt="", deps=None, prepare=None, list
     own, views = deps or (lambda path, row: None), None
     if is_viewed(name, {fn.__name__, *roots}):
         import view_digest  # lazy: it imports fetch_puzzle, which imports this
-        views = view_digest.digests(paths, listed)
+        views = view_digest.digests(paths, listed, max_miss)
 
     def and_view(asked):
         return asked if views is None else lambda path, row: (asked(path, row), views[path])
