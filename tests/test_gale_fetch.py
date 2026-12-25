@@ -517,6 +517,28 @@ gale_inbox.wanted = lambda: [(D(2001, 1, 2), "no-scan")]
 gale_inbox.sunday_wanted = lambda prod: []
 gale_inbox.wanted = lambda: [(D(2001, 1, 2) - datetime.timedelta(days=i), "no-scan") for i in range(gf.REPLAN)]
 assert {r[0] for r in gf.plan(set(), 0)} == {"TTDA"}, "other papers wait while the Times has a plan's worth"
+# --only: no other product's row, and none counts toward REPLAN, so the named
+# paper's own backlog is not hidden behind rows that are left out.
+assert gf.plan(set(), 0, {"TGRH"}) == [("TGRH", D(2000, 1, 4), None)], gf.plan(set(), 0, {"TGRH"})
+# main hands it to every plan of the run, not only the first; a reload keeps it.
+_kept = (gf.run, gf.plan, gf.learned, gf.in_window, gf.gale_docs.compact, os.environ.get("CT_AUTO_RELOAD"))
+_asked = []
+
+
+def _run(*a, **kw):
+    kw["plan_of"](set())
+    kw["plan_of"]({"x"})
+    return 0, "stub"
+
+
+gf.run, gf.plan = _run, lambda got, skip=0, only=None: _asked.append(only) or []
+gf.learned, gf.in_window, gf.gale_docs.compact = lambda *a: (None, 3600), lambda *a: (0, 0), lambda *a: False
+os.environ["CT_AUTO_RELOAD"] = "0"
+assert gf.main(["--only", "TGRH"]) == 0 and _asked == [{"TGRH"}, {"TGRH"}], _asked
+gf.run, gf.plan, gf.learned, gf.in_window, gf.gale_docs.compact = _kept[:5]
+os.environ.pop("CT_AUTO_RELOAD") if _kept[5] is None else os.environ.update(CT_AUTO_RELOAD=_kept[5])
+_sh = Path("gale_fetch.sh").read_text()
+assert 'python3 tools/gale_fetch.py "$@"' in _sh and '"$PWD/tools/gale_fetch.sh" "$@"' in _sh, "a reload drops the flags"
 # The Listener's rows come after the Times' and before the other papers',
 # each with its number and whether it is the report; a report is cached
 # under its own key, and one got is left out.

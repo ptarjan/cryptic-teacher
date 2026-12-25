@@ -62,7 +62,7 @@ its Set aside folder, a Fetched folder or this script's own log (FETCHED),
 or whose date is staged, set aside or filed, is skipped. With no row left it waits IDLE
 seconds, at most IDLE_MAX times in a row.
 
-    python3 tools/gale_fetch.py [--max N] [--skip N] [--dry-run] [--lookups-only PROD]
+    python3 tools/gale_fetch.py [--max N] [--skip N] [--dry-run] [--only PRODS] [--lookups-only PROD]
     bash tools/gale_fetch.sh            # the long run, from its own worktree
 """
 import argparse
@@ -499,7 +499,7 @@ def note(doc, day, name, path=FETCHED, at=None, prod="TTDA"):
 SKIP = int(os.environ.get("GALE_FETCH_SKIP", "0"))
 
 
-def plan(got, skip=SKIP):
+def plan(got, skip=SKIP, only=None):
     """[(product, date, cache entry or None, *ask)] to fetch: the dates a room asked for (REQUESTS); the
     editions printing the solutions of filed puzzles with no answers (gale_solutions.wanted), filed
     dates included; the Times Jumbo solutions
@@ -509,7 +509,8 @@ def plan(got, skip=SKIP):
     than REPLAN so far, the Listener's (gale_listener.wanted; ask is its (number, report)); then,
     still fewer, each OTHERS paper's other_wanted; none a document in
     `got`, none Gale has no crossword for. None: not looked up yet (run
-    looks it up)."""
+    looks it up). `only` (product codes): no other product's row, nor does one count
+    toward REPLAN."""
     import gale_inbox
     rows = gale_inbox.wanted()
     docs = gale_docs.load()
@@ -517,54 +518,58 @@ def plan(got, skip=SKIP):
     passed = {d for d, ms in gale_inbox.staged_matches().items() if not superseded(d, ms, docs)} | set(aside)
     passed |= {d for d, _ in rows if gale_inbox.not_on_gale(d, docs, aside)}
     out = []
+
+    def take(more):
+        out.extend(r for r in more if only is None or r[0] in only)
+
     # Dates a room asked for (REQUESTS), first, filed or not: a row only where
     # the cache is missing or stale, or its document is not yet in `got`.
     # A tagged token (INDA/1995-01-01) is that product's, a Sunday in its Sunday paper (other_of).
     for prod, day in requested_rows():
-        out += want(prod, day, docs, got)
+        take(want(prod, day, docs, got))
     # The editions that print the answers to puzzles we hold unanswered (gale_solutions), whether or not
     # that date's own puzzle is filed: ahead of every generic backlog, so a solution is never waiting on one.
-    out += solution_rows(got, docs)
+    take(solution_rows(got, docs))
     # The Jumbo solutions (a room asked for them, ~1,000 lookups): ahead of the Times' daily backlog,
     # which would take days to reach them. Every Jumbo day of 1997-2014: a solution runs a week or two after its puzzle.
     import gale_jumbo
     for day in gale_jumbo.solution_days():
-        out += want("TTDA", day, docs, got, kind=gale_docs.JUMBO_SOLUTION_KIND)
+        take(want("TTDA", day, docs, got, kind=gale_docs.JUMBO_SOLUTION_KIND))
     # The Sunday Times' Mephisto puzzles and their solutions (gale_mephisto): a room's reader waits on them.
     import gale_mephisto
     for day in gale_mephisto.wanted():
-        out += want("STHA", day, docs, got, kind=gale_docs.MEPHISTO_KIND)
-        out += want("STHA", day, docs, got, kind=gale_docs.MEPHISTO_SOLUTION_KIND)
+        take(want("STHA", day, docs, got, kind=gale_docs.MEPHISTO_KIND))
+        take(want("STHA", day, docs, got, kind=gale_docs.MEPHISTO_SOLUTION_KIND))
     for day, _ in gale_inbox.next_up(rows, passed, None)[skip:]:
-        out += want("TTDA", day, docs, got)
+        take(want("TTDA", day, docs, got))
     # The Sunday Telegraph's Sundays: ahead of the Telegraph redo rows and the gated rows below,
     # or they would wait out the Times' backlog.
     for day in gale_inbox.sunday_wanted("TGRH"):
-        out += want("TGRH", day, docs, got)
+        take(want("TGRH", day, docs, got))
     # The Saturday Times' Jumbo cryptics we lack (gale_jumbo), then the Independent on Sunday's full run
     # (its test year goes first, via REQUESTS).
     for day in gale_jumbo.wanted():
-        out += want("TTDA", day, docs, got, kind=gale_docs.JUMBO_KIND)
+        take(want("TTDA", day, docs, got, kind=gale_docs.JUMBO_KIND))
     # A paper in HOLDS waits for its reader (a room said its pages do not parse yet).
     held = held_products()
     for day in [] if "INDA" in held else gale_inbox.sunday_wanted("INDA"):
-        out += want("INDA", day, docs, got)
+        take(want("INDA", day, docs, got))
     # Telegraph and Independent editions laid out from an article not the puzzle's: looked up again.
     for prod in gale_inbox.PUZZLE_TITLE:
         for day in gale_inbox.misfiled(prod):
-            out += want(prod, day, docs, got)
+            take(want(prod, day, docs, got))
     if len(out) < REPLAN:
         import gale_listener
         for day, number, report in gale_listener.wanted():
-            out += want("LSNR", day, docs, got, number, report)
+            take(want("LSNR", day, docs, got, number, report))
     if len(out) < REPLAN:
         # The Saturday Times' own Listener articles, 1991-2014.
         for day in times_listener_days(docs):
-            out += want("TTDA", day, docs, got, kind=gale_docs.LISTENER_KIND)
+            take(want("TTDA", day, docs, got, kind=gale_docs.LISTENER_KIND))
     if len(out) < REPLAN:
         for prod in gale_inbox.OTHERS:
             for day in gale_inbox.other_wanted(prod):
-                out += want(prod, day, docs, got)
+                take(want(prod, day, docs, got))
     return out
 
 
@@ -1104,6 +1109,8 @@ def main(argv=None):
     ap.add_argument("--max", type=int, help="stop after this many downloads")
     ap.add_argument("--skip", type=int, default=SKIP, help=f"pass over this many next-up rows first (default {SKIP})")
     ap.add_argument("--dry-run", action="store_true", help="list what would be fetched")
+    ap.add_argument("--only", metavar="PRODS", help="fetch only the rows of these comma-separated products"
+                    " (TGRH,FTHA,INDA,STHA,TLSH,TTDA,LSNR)")
     ap.add_argument("--solutions", metavar="PRODS", help="fetch only the editions printing the solutions of unanswered"
                     " puzzles (gale_solutions), of these comma-separated products (TGRH,FTHA,INDA,STHA,TTDA; ALL for every one)")
     ap.add_argument("--years", nargs=2, type=int, metavar=("FIRST", "LAST"), help="with --solutions: only these years")
@@ -1112,6 +1119,15 @@ def main(argv=None):
     ap.add_argument("--window", nargs=2, metavar=("START", "BEFORE"),
                     help="start the count window at ISO time START with BEFORE downloads made elsewhere, then run")
     a = ap.parse_args(argv)
+    products = None
+    if a.only is not None:
+        import gale_inbox
+        products = set(a.only.split(","))
+        unknown = products - {"TTDA", "LSNR", *gale_inbox.OTHERS}
+        if unknown:
+            ap.error(f"--only: unknown product {', '.join(map(repr, sorted(unknown)))}")
+        if a.solutions or a.lookups_only:
+            ap.error("--only goes with neither --solutions (which names its own products) nor --lookups-only")
     sys.stdout.reconfigure(line_buffering=True)
     for log in (FETCHED, gale_docs.CACHE):
         gale_docs.compact(log)  # once a run, if many lines have piled up
@@ -1141,6 +1157,8 @@ def main(argv=None):
     try:
         only = None if not a.solutions or a.solutions == "ALL" else set(a.solutions.split(","))
         plan_of = (lambda got: solution_rows(got, prods=only, years=a.years)) if a.solutions else None
+        if products:
+            plan_of = lambda got: plan(got, a.skip, products)
         more = {}
         if a.lookups_only:
             plan_of = lambda got: miss_rows(a.lookups_only)
