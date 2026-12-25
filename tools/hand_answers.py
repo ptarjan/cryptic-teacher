@@ -12,7 +12,8 @@ every letter its crossings already hold, and the light is blank (a held answer i
 with --replace). With --replace a puzzle's lines are judged together as one final state: a new word
 must agree with the other new words at shared cells and with every crossing answer not itself replaced
 in the same run, so a crossing pair goes in one run. Anything else is refused, the puzzle still
-all-or-nothing, and no crossing is ever blanked. A light the file marks `alteration` (a Genius or
+all-or-nothing, and no crossing is ever blanked. --blog-post records answers read from a write-up as
+that blog's (solutions.blog/url/date, or graded on a model's file) instead of hand. A light the file marks `alteration` (a Genius or
 Azed whose rule enters a letter other than the answer's) is never replaced with its alteration.from:
 that word is the answer before the puzzle's alteration, and its crossing partners are altered too. A filled light is marked in the file's solutions.hand ({entry id: date}): the
 print's answer, certain, which no reread, repair or merge changes or drops
@@ -27,6 +28,7 @@ import sys
 from pathlib import Path
 
 import answer_typo
+import file_blog_puzzles
 import provenance
 import puzzle_integrity
 import puzzle_paths
@@ -51,10 +53,12 @@ def parse(text):
     return out
 
 
-def fill(puzzle, number, direction, word, replace=False, today=None, together=()):
+def fill(puzzle, number, direction, word, replace=False, today=None, together=(), blog=None):
     """Put `word` in the light in place and mark it solutions.hand; the refusal as a string, else None.
     `together` is the (number, direction) lights replaced in the same run: their held answers are not
-    crossings to agree with (apply has checked the new words against each other)."""
+    crossings to agree with (apply has checked the new words against each other).
+    `blog` is the name of the write-up the word was read from (--blog-post): the light is not marked
+    hand, and a mark an earlier run gave it goes."""
     light = next((e for e in puzzle["entries"] if e["number"] == number and e["direction"] == direction), None)
     if light is None:
         return f"no {number} {direction} in {puzzle['id']}"
@@ -80,7 +84,16 @@ def fill(puzzle, number, direction, word, replace=False, today=None, together=()
         light.pop("annotation", None)
         light.pop("annotationWithheld", None)  # argued against the old answer; an older note names none, so would stand
     solutions = puzzle.setdefault("solutions", {})
-    solutions.setdefault("hand", {})[lid] = today or datetime.date.today().isoformat()
+    if blog:
+        for key in ("hand", "printed"):
+            held_marks = solutions.get(key)
+            if isinstance(held_marks, dict) and held_marks.pop(lid, None) is not None and not held_marks:
+                del solutions[key]
+        if "model" in provenance.solution_detail(puzzle):
+            # A model's file names no blog: the write-up is recorded as what confirmed the light.
+            solutions.setdefault("graded", {})[lid] = blog
+    else:
+        solutions.setdefault("hand", {})[lid] = today or datetime.date.today().isoformat()
     if solutions.get("origin") == "unsolved":
         solutions["origin"] = "published"  # the print's answers are now the file's first
     listed = solutions.get("partial")
@@ -90,7 +103,7 @@ def fill(puzzle, number, direction, word, replace=False, today=None, together=()
             solutions["partial"] = left
         else:
             del solutions["partial"]
-    if "model" in provenance.solution_detail(puzzle):
+    if not blog and "model" in provenance.solution_detail(puzzle):
         import file_archive_org_puzzles as archive
         archive.sync_printed(puzzle, {lid: word})
     return None
@@ -113,7 +126,27 @@ def clashing(puzzle, items):
     return None
 
 
-def apply(rows, write=False, replace=False):
+def writeup_detail(puzzle, post):
+    """Name `post` ({"blog", "url", "date"}) as the write-up behind `puzzle`'s answers that are not
+    hand-read, the way tools/apply_blog_answers.py records one; the refusal as a string, else None."""
+    detail = provenance.solution_detail(puzzle)
+    if "model" in detail:
+        return None
+    if detail.get("url", post["url"]) != post["url"]:
+        return f"{puzzle['id']} already names another write-up: {detail['url']}"
+    entries = puzzle["entries"]
+    blank = [entry_id(e) for e in entries if not (e.get("solution") or "").strip()]
+    hand = provenance.hand_lights(puzzle)
+    read = len(entries) - len(blank) - len(hand)
+    new = {**post, "check": f"{read} of {len(entries)} entries read from the write-up, every crossing agreeing"
+                            + (f"; {len(hand)} read from the print" if hand else "")}
+    if blank:
+        new["partial"] = blank
+    puzzle["solutions"] = {**provenance.with_solution_detail(puzzle, new)["solutions"], "origin": "writeup"}
+    return None
+
+
+def apply(rows, write=False, replace=False, post=None):
     """Fill `rows` (parse's); {"done": [...], "refused": [(row, why)]}. Each puzzle is written once, only
     if every line of it was taken and the file's provenance findings gain none."""
     by_puzzle = {}
@@ -127,6 +160,7 @@ def apply(rows, write=False, replace=False):
             continue
         puzzle = read_puzzle_file(path)
         before = set(provenance.check(puzzle))
+        had_hand = bool(provenance.hand_lights(puzzle))
         failed = False
         was = {entry_id(e): e.get("solution") for e in puzzle["entries"]}
         together = {(r[1], r[2]) for r in items} if replace else set()
@@ -135,13 +169,17 @@ def apply(rows, write=False, replace=False):
             out["refused"] += [(r, mutual) for r in items]
             continue
         for r in items:
-            why = fill(puzzle, r[1], r[2], r[3], replace, together=together)
+            why = fill(puzzle, r[1], r[2], r[3], replace, together=together, blog=post and post["blog"])
             if why:
                 out["refused"].append((r, why))
                 failed = True
         if failed:
             out["refused"] += [(r, "another line of its puzzle was refused") for r in items
                                if not any(r == x[0] for x in out["refused"])]
+            continue
+        why = post and writeup_detail(puzzle, post)
+        if why:
+            out["refused"] += [(r, why) for r in items]
             continue
         gained = set(provenance.check(puzzle)) - before
         if gained:
@@ -150,6 +188,9 @@ def apply(rows, write=False, replace=False):
         changed = {entry_id(e) for e in puzzle["entries"] if e.get("solution") != was[entry_id(e)]}
         answer_typo.drop_stale_linked(puzzle, changed)
         if write:
+            if had_hand and "hand" not in puzzle["solutions"]:
+                # The write path keeps a file's marks a writer leaves out; an empty one says they went (and is pruned).
+                puzzle["solutions"]["hand"] = {}
             try:
                 write_puzzle_file(path, puzzle)
             except puzzle_integrity.RefusedWrite as err:
@@ -164,6 +205,9 @@ def main(argv=None):
     ap.add_argument("file", help="lines of '<puzzle id> <light> <ANSWER>', or - for stdin")
     ap.add_argument("--apply", action="store_true", help="write the files (default: check only)")
     ap.add_argument("--replace", action="store_true", help="take a hand answer over a held one")
+    ap.add_argument("--blog-post", help="the URL of the one write-up these answers were read from: they are "
+                                        "recorded as the blog's, not as read from the print (one puzzle a run)")
+    ap.add_argument("--post-date", help="that post's date, YYYY-MM-DD")
     args = ap.parse_args(argv)
     text = sys.stdin.read() if args.file == "-" else Path(args.file).read_text()
     try:
@@ -171,7 +215,16 @@ def main(argv=None):
     except ValueError as err:
         print(f"hand_answers: {err}", file=sys.stderr)
         return 2
-    got = apply(rows, write=args.apply, replace=args.replace)
+    post = None
+    if args.blog_post:
+        blog = file_blog_puzzles.blog_name(None, args.blog_post)
+        if blog not in provenance.WRITEUP_KINDS or not provenance.ISO_DATE.fullmatch(args.post_date or "") \
+                or len({r[0] for r in rows}) != 1:
+            print("hand_answers: --blog-post takes one puzzle's lines, a known write-up's URL and --post-date",
+                  file=sys.stderr)
+            return 2
+        post = {"blog": blog, "url": args.blog_post, "date": args.post_date}
+    got = apply(rows, write=args.apply, replace=args.replace, post=post)
     verb = "filed" if args.apply else "would file"
     for pid, n, d, word in got["done"]:
         print(f"hand_answers: {verb} {pid} {n} {d} {word}")

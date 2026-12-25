@@ -126,5 +126,24 @@ check("nothing of a refused altered light is written", altered["entries"][0]["so
 why = H.fill(altered, 2, "down", "DEA", replace=True, today="2026-11-06", together=pair) or ""
 check("nor the crossing partner given its own", "altered" in why)
 
+post = {"blog": "fifteensquared", "url": "https://fifteensquared.net/x/", "date": "2008-01-02"}
+read = puzzle()
+H.fill(read, 1, "down", "COW", today="2026-11-06")
+H.fill(read, 2, "down", "TEA", today="2026-11-06")
+H.fill(read, 2, "down", "TEA", replace=True, blog="fifteensquared")
+check("a write-up's answer loses the eye-read mark", read["solutions"]["hand"] == {"1-down": "2026-11-06"})
+check("the write-up is named as the blog tool names it", H.writeup_detail(read, post) is None
+      and read["solutions"]["origin"] == "writeup"
+      and all(read["solutions"][k] == post[k] for k in ("blog", "url", "date"))
+      and "partial" not in read["solutions"] and not provenance.check(read))
+check("a second write-up is refused", "another" in (H.writeup_detail(read, {**post, "url": "https://x/"}) or ""))
+solved = puzzle()
+solved["solutions"] = {"origin": "model", "model": "m", "date": "2026-01-01", "check": "c",
+                       "printed": {"1-across": "CAT"}, "partial": ["2-down"]}
+H.fill(solved, 2, "down", "TEA", blog="fifteensquared")
+check("on a model's file the write-up is what graded the light", H.writeup_detail(solved, post) is None
+      and solved["solutions"]["graded"] == {"2-down": "fifteensquared"} and "hand" not in solved["solutions"]
+      and solved["solutions"]["printed"] == {"1-across": "CAT"} and "blog" not in solved["solutions"])
+
 print("FAILED" if fails else "ok")
 raise SystemExit(1 if fails else 0)
