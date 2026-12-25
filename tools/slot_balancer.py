@@ -8,8 +8,6 @@ This module imports nothing from edition_queue at run time.
 """
 from typing import TYPE_CHECKING
 
-import hint_slot  # noqa: F401 - hint_picks imports it: loaded with the queue, so a change to it reloads the queue
-
 if TYPE_CHECKING:  # the names the methods below look up in edition_queue's globals (class_rebind)
     from edition_queue import (
         CLASS_PRIOR_RATE, CLASS_YIELD, CORRECTION_SLOTS, CORRECTS_HELD, DESKTOP_FLOOR_MB, DESKTOP_SESSION_MB,
