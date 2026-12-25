@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -448,9 +449,34 @@
     "enumeration": "5"
    },
    "solution": "ARENA",
-   "annotationWithheld": {
-    "why": "Printed 'It's an age, looking back' (5): AN ERA reversed gives ARENA, but the clue has no definition and 'It's' is a word that is neither wordplay nor definition, so neither a def nor the wordplay-only flag can be given honestly",
-    "clue": "It's an age, looking back"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "looking back",
+       "at": 13,
+       "note": "to look back is to face the other way, so what is found is read from its far end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It's an age",
+       "at": 0,
+       "gives": "ANERA",
+       "note": "a long period of history, taken together with its article"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone remembers how long ago it all was.",
+     "walkthrough": "Nothing in the clue defines the answer, a place for contests or shows; the whole clue is wordplay."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -792,38 +818,10 @@
     "enumeration": "5"
    },
    "solution": "KRAAL",
-   "annotation": {
-    "definitions": [
-     {
-      "text": "village",
-      "at": 23
-     }
-    ],
-    "wordplay": {
-     "op": "anagram",
-     "indicators": [
-      {
-       "text": "What",
-       "at": 0,
-       "note": "'What a lark' exclaims at a spree, and a lark is a romp, so the letters are tumbled about"
-      }
-     ],
-     "parts": [
-      {
-       "words": "a lark",
-       "at": 5
-      }
-     ]
-    },
-    "explanation": {
-     "surface": "Someone enjoys a fun outing discovering a hamlet.",
-     "walkthrough": "A kraal is a southern African village of huts within a fence; the letters of 'a lark' rearrange to it.",
-     "definitionFit": "In southern Africa a kraal is a fenced settlement of huts, a rural community."
-    },
-    "features": {
-     "aptDefinition": false,
-     "misdirectedWord": "lark"
-    }
+   "annotationWithheld": {
+    "why": "Printed 'What a lark, finding a village' (5): the letters of 'a lark' rearrange to KRAAL, a village, but 'What' cannot signal an anagram, supplies no letters and is no part of the definition, so it has no honest job.",
+    "clue": "What a lark, finding a village",
+    "answer": "KRAAL"
    }
   },
   {
@@ -941,28 +939,22 @@
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "for",
-       "at": 7,
-       "note": "read as 'in exchange for', so the letters turn into another word"
-      }
-     ],
      "parts": [
       {
        "words": "I race",
-       "at": 0
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
     "explanation": {
-     "surface": "Someone runs across the moor.",
-     "walkthrough": "The signal is weak, as in many early Times clues: 'for' stands for changing the letters of 'I race' into the plant name.",
-     "definitionFit": "Erica is the botanical genus of heaths and heathers."
+     "surface": "A runner dashes towards open moorland.",
+     "walkthrough": "The heath looks like open country to run to, but it is the plant, here under its botanical name.",
+     "definitionFit": "This is the botanical name of the genus of shrubs commonly called heaths or heathers."
     },
     "features": {
      "aptDefinition": false,
-     "misdirectedWord": "race"
+     "misdirectedWord": "heath"
     }
    }
   },

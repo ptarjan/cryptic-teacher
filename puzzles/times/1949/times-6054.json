@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -299,9 +300,32 @@
     "enumeration": "5"
    },
    "solution": "AGREE",
-   "annotationWithheld": {
-    "why": "Clue 'In the head of a green woodpecker' shows AGREE as the first five letters of 'a green', but no word is left to define AGREE; 'woodpecker' cannot define it, so the parse cannot be stated honestly.",
-    "clue": "In the head of a green woodpecker"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "In the head of",
+       "at": 0,
+       "note": "the head is the front part, so the letters wanted lie at the start of what follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a green woodpecker",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One wonders what a bird is thinking.",
+     "walkthrough": "Nothing in the clue defines the answer, which means to be of one mind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
    }
   },
   {
@@ -504,34 +528,28 @@
    "annotation": {
     "definitions": [
      {
-      "text": "colourful",
-      "at": 15
+      "text": "so colourful",
+      "at": 12
      }
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "is so",
-       "at": 9,
-       "note": "'is so' says the letters become arranged in a new way, turned into the form that follows"
-      }
-     ],
      "parts": [
       {
        "words": "O Easter",
-       "at": 0
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
     "explanation": {
-     "surface": "An exclamation of delight at how bright the spring festival looks.",
-     "walkthrough": "'is so' turns the seven letters of O EASTER into a word meaning colourful; the exclamation looks like praise of Easter itself.",
-     "definitionFit": "The word means rose-coloured, a pink flush, so a synonym for richly coloured in an old-fashioned sense."
+     "surface": "Someone rejoices at the bright show of a spring festival.",
+     "walkthrough": "'So colourful' leaves the shade open; the answer names a particular one, pink.",
+     "definitionFit": "Something rose-coloured or pink has this particular tint."
     },
     "features": {
      "aptDefinition": false,
-     "misdirectedWord": "Easter"
+     "misdirectedWord": "so"
     }
    }
   },
@@ -590,9 +608,47 @@
     "enumeration": "5"
    },
    "solution": "SERAI",
-   "annotationWithheld": {
-    "why": "Clue 'Serial slightly altered before the final instalment' gives SERAI (SERIA without the final L, anagrammed) but no word is left to define SERAI, an inn for caravans; every word works in the wordplay.",
-    "clue": "Serial slightly altered before the final instalment"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "slightly altered",
+       "at": 7,
+       "note": "altered means changed, so the letters are put in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "before the final instalment",
+         "at": 24,
+         "note": "stopping before the final part means the last letter is not reached"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Serial",
+         "at": 0
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A long-running story is revised just before its last episode.",
+     "walkthrough": "Nothing in the clue defines the answer, an inn for caravans in the East."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "instalment"
+    }
    }
   },
   {
@@ -925,9 +981,59 @@
     "enumeration": "6"
    },
    "solution": "ABACUS",
-   "annotationWithheld": {
-    "why": "Clue 'A taxi turns up: let us wait below' gives A + BAC (cab reversed) + US for ABACUS, but no word is left that defines ABACUS; 'wait' cannot mean it.",
-    "clue": "A taxi turns up: let us wait below"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "let",
+       "at": 17,
+       "note": "let gives the instruction for where the next piece is to be put"
+      },
+      {
+       "text": "wait below",
+       "at": 24,
+       "note": "in a down answer, what waits below is placed underneath the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns up",
+         "at": 7,
+         "note": "in a down answer, turning up means the letters run from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "taxi",
+         "at": 2,
+         "gives": "CAB",
+         "note": "cab is another word for a taxi"
+        }
+       ]
+      },
+      {
+       "words": "us",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Friends decide to go downstairs because their ride has arrived.",
+     "walkthrough": "Nothing in the clue defines the answer, a counting frame with beads."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
