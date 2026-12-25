@@ -8907,6 +8907,8 @@ def lay_loose(parsed, grid, taken=None, plain=False, fits_alone=False, gapped=Fa
     lights as clues and each count fills its light."""
     parsed = ftp.split_shared(parsed)  # a second head on one number is the light's alsoLeads (ftp.shared_clues)
     lights = rg.light_cells(grid)
+    length = {f"{n}-{d}": len(c) for (n, d), c in lights.items()}
+    pointers = ftp.pointer_lights(parsed)
     out, bad = {}, []
     for direction in ("across", "down"):
         at = {}  # the clue's place in its list -> the light number it took
@@ -8938,7 +8940,8 @@ def lay_loose(parsed, grid, taken=None, plain=False, fits_alone=False, gapped=Fa
                 ids = [f"{ns[0][0]}-{ns[0][1]}" for ns in names if len(ns) == 1]
                 cells = sum(len(lights[(int(i.split("-")[0]), i.split("-")[1])]) for i in ids)
                 fits = [e for e in clue["enums"] if ftp.count(e) == cells]
-                if len(ids) == len(names) == len(set(ids)) and len(fits) == 1:
+                if len(ids) == len(names) == len(set(ids)) and len(fits) == 1 \
+                        and not ftp.misread_head(ids, clue["enums"], length, parsed, pointers):
                     out[ids[0]] = (clue["text"], fits[0], ids)
                     for tail in ids[1:]:
                         out[tail] = (f"See {ids[0].split('-')[0]}", None, None)

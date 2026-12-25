@@ -984,6 +984,33 @@ def linked_group(clue, lid, direction, length, pointers=None):
     return group, None
 
 
+def misread_head(group, enums, length, parsed, pointers):
+    """The light of the linked `group` (linked_group's, head first) that shows a misread head ("1A fishy end? (5)"
+    read "LA", the A a 4: telegraph-5573 linked 1 and 4 down), or None: the link stands.
+
+    A partner that the same list prints as a clue of its own, its own count filling its own cells, may still be
+    linked: the Times prints "3, 27 When the ... (6,2,6)" and "27 One kind of 25 (4)" (times-3471, HOUNDS OF
+    SPRING and RING), so such a partner alone refuses nothing. The link is refused when the print does not bear it
+    out either: no count of the head as read (`enums`, before digit_slips) fills the group, or one fills the head
+    and the lights outside the group whose "See N" names it (`pointers`: pointer_lights), the true partners. A
+    partner whose words name the head's number ("Set 6.") is a misread pointer, not a clue of its own."""
+    head = group[0].split("-")[0]
+
+    def own_clue(lid):
+        n, way = lid.split("-")
+        return any(len(c["tokens"]) == 1 and int(n) in c["tokens"][0] and c["see"] is None
+                   and re.search(r"[^\W\d_]", c["text"] or "") and head not in re.findall(r"\d+", c["text"])
+                   and any(count(e) == length[lid] for e in c["enums"]) for c in parsed[way])
+
+    partner = next((g for g in group[1:] if own_clue(g)), None)
+    if partner is None or not enums:
+        return None
+    read = {count(e) for e in enums}
+    named = [p for p, n in pointers.items() if str(n) == head and p in length and p not in group]
+    borne = sum(length[g] for g in group) in read
+    return partner if not borne or (named and length[group[0]] + sum(length[p] for p in named) in read) else None
+
+
 def shared_clues(parsed, grid):
     """[(clue, None)] for groups.join_shared: each clue split_shared kept in `parsed.shared`, laid on `grid`
     as a head of its own light, its group read as match reads it, its count the one reading that fills the
@@ -1064,6 +1091,8 @@ def match(parsed, grid):
                     return None, f"{lid} says see {clue['see']}, which the grid does not number"
                 out[lid] = (clue["text"], None, None)
                 continue
+            if len(group) > 1 and misread_head(group, clue["enums"], length, parsed, pointers):
+                group = [lid]  # the head's second number is a misread: its count is its own light's, or fits none
             total = sum(length[g] for g in group)
             fits = sorted(e for e in clue["enums"] if count(e) == total)
             if clue["enums"] and not fits:

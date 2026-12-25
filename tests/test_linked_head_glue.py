@@ -82,5 +82,33 @@ check("with no pointer the list's direction stands", ftp.linked_group(head, "17-
 check("a pointer to another head decides nothing", ftp.linked_group(head, "17-down", "down", length, {"22-across": 9})[0] == ["17-down", "22-down"])
 check("a direction word still names the light", ftp.linked_group(dict(head, ways=[None, "down"]), "17-down", "down", length, pointers)[0] == ["17-down", "22-down"])
 
+# MISREAD_HEAD: a head whose second number is a misread ("1A fishy end? (5)" read "LA", the A a 4) links no light that has
+# its own clue and count, unless the head's own count bears the link out (telegraph-5573; times-3251 and times-3699 for the
+# pointer; times-3471 prints a full clue on both lights of a real link).
+def down(text):
+    return {"across": [], "down": ftp.clues(text)[0]}
+
+
+def refused(parsed, group, length):
+    head = next(c for c in parsed["down"] if len(c["tokens"]) > 1)
+    return ftp.misread_head(group, head["enums"], length, parsed, ftp.pointer_lights(parsed))
+
+
+fishy = down("LA fishy end? (5) 2 In some spots keep out of this (5) 3 Product of oils (4) 4 The pick of the bunch (4)")
+check("a head misread as linked is refused", refused(fishy, ["1-down", "4-down"], {"1-down": 5, "4-down": 4}) == "4-down")
+grid = ["#.#.#.#........", "........#.#.#.#", "#.#.#.#........", "........#.#.#.#", ".....#.#.......", ".#.#.......#.#.",
+        ".....#.#.#.....", ".#.#.......#.#.", ".....#.#.#.....", ".#.#.......#.#.", ".......#.#.....", "#.#.#.#........",
+        "........#.#.#.#", "#.#.#.#........", "........#.#.#.#"]
+laid, _ = ftp.match(fishy, grid)
+check("and its clue is laid alone with the count it prints", laid and laid["1-down"][1:] == ("5", None) and laid["4-down"][1] == "4")
+both = down("3, 27 When the — are on winter's traces (6,2,6) 27 One kind of 25 (4)")
+check("a real link with a clue on both lights stands", refused(both, ["3-down", "27-down"], {"3-down": 10, "27-down": 4}) is None)
+tail = down("1, 6 Dolphins are (8) 6 Just the part for a heavy actor (4) 26 See 1 down")
+cells = {"1-down": 4, "6-down": 4, "26-down": 4}
+check("a See clue naming the head shows the misread number", refused(tail, ["1-down", "6-down"], cells) == "6-down")
+check("the light that points back is a true partner", refused(tail, ["1-down", "26-down"], cells) is None)
+slip = down("6, 24 A plant that has no flower (5) 24 Set 6. (3)")
+check("a misread pointer is no clue of its own", refused(slip, ["6-down", "24-down"], {"6-down": 3, "24-down": 3}) is None)
+
 print(f"linked head glue: {'all checks passed' if not fails else f'{fails} FAILED'}")
 sys.exit(fails > 0)
