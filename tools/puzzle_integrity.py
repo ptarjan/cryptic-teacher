@@ -1840,11 +1840,9 @@ def printed_reference(pid, lid, texts, printed=None):
     """Whether clue `lid` of `texts` ({light: clue text}) is the text its source_clue_wrong row reads off the page
     (`printed`, looked up when not given) and each number inside it names a light of the puzzle by number and direction:
     a reference the setter prints ("Reduce 6D first to extract gunge", independent-8221 21-down), not a neighbour's number."""
+    import interleaved
     printed = corrected_clue(pid, lid) if printed is None else printed
-
-    def house(text):
-        return dashes.normal(quotes.straight(" ".join(text.split())))
-    if not printed or house(printed) != house(texts[lid]):
+    if not printed or not interleaved.same_print(printed, texts[lid]):
         return False
     marks = re.findall(r"\b(\d{1,2})([AD]?)(?![\dAD])", texts[lid])
     return bool(marks) and all(d and f"{n}-{'down' if d == 'D' else 'across'}" in texts for n, d in marks)
@@ -1855,7 +1853,8 @@ def check_new_interleaved(old, new, flags):
     number inside its text, a whole other clue at its start or end (clue_repair.edge_run_in), words past its count or a stray mark (interleaved.interleaved_clues: the lines of
     two neighbouring narrow columns laid as one clue, Gale Times 1931-39). A clue the held file already had as it is stays
     for the re-read (COLUMN_GLUE's glue_dropped replaces it), and so does a correction read off the page whose number
-    names a light (printed_reference)."""
+    names a light (printed_reference). Another clue's words stand in a clue its source_clue_wrong row prints so
+    (interleaved.row_printed)."""
     if (new.get("source") or {}).get("retrievedFrom") not in provenance.OCR_CHANNELS:
         return
     import interleaved
@@ -1863,12 +1862,13 @@ def check_new_interleaved(old, new, flags):
            if isinstance(e.get("clue"), dict)}
     texts = {entry_id(e): (e.get("clue") or {}).get("text") for e in new.get("entries") or []
              if isinstance(e.get("clue"), dict) and (e.get("clue") or {}).get("text")}
-    found = dict(interleaved.interleaved_clues(texts))
+    found = dict(interleaved.interleaved_clues(texts, new.get("id")))
+    printed = interleaved.row_printed(new.get("id"), texts)
     # A whole other clue at the start or end (clue_repair.edge_run_in): the short strays the five-word run
     # misses (independent-3174 3d, 138 17d, 2207 4d).
     import clue_repair
     toks = {k: [m.group().lower() for m in interleaved.CLUE_TOKEN.finditer(t)] for k, t in texts.items()}
-    for lid in texts:
+    for lid in (k for k in texts if k not in printed):
         for other in texts:
             if lid != other and lid not in found and (edge := clue_repair.edge_run_in(toks[lid], toks[other])):
                 found[lid] = f"{'opens' if edge == 'start' else 'ends'} on the whole of {other}'s clue"

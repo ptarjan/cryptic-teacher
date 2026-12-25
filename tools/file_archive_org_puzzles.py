@@ -30801,7 +30801,8 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
     if ran_on:
         verdict["runOnCut"] = sorted(ran_on)
         laid = {lid: ((ran_on[lid], v[1], v[2]) if lid in ran_on else v) for lid, v in laid.items()}
-    glued = interleaved_clues({lid: t for lid, (t, _, _) in laid.items() if t})
+    pid = series_meta.puzzle_id(filing_series(paper), n)
+    glued = interleaved_clues({lid: t for lid, (t, _, _) in laid.items() if t}, pid)
     if glued:
         verdict["glued"] = sorted(glued)
         laid = {lid: v for lid, v in laid.items() if lid not in glued}
@@ -30994,7 +30995,7 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
     # INTERLEAVED_CLUES again: the VLM's pick, its list-less columns, the lent and lost lines laid clues after the first
     # check (838's 23d "Hamlet didn't know be kept together, whether or not to 18.Trust Pa to make a take them, climber."
     # was a VLM-merged clue), so the check rules on what the page now holds: such a clue is blank, not filed.
-    again = interleaved_clues({lid: t for lid, (t, _, _) in laid.items() if t and lid not in blank})
+    again = interleaved_clues({lid: t for lid, (t, _, _) in laid.items() if t and lid not in blank}, pid)
     if again:
         verdict["glued"] = sorted({*verdict.get("glued", ()), *again})
         laid = {lid: (("", None, None) if lid in again else v) for lid, v in laid.items()}
@@ -35776,7 +35777,7 @@ def interleaved_lights(puzzle):
     share whole is left out: it does not say which of the two is the spliced one, and a good held clue must not go."""
     texts = {entry_id(e): (e.get("clue") or {}).get("text") for e in puzzle.get("entries") or ()
              if isinstance(e.get("clue"), dict) and e.get("number") and e.get("direction")}
-    out = {k: why for k, why in interleaved_clues({k: t for k, t in texts.items() if t}).items()
+    out = {k: why for k, why in interleaved_clues({k: t for k, t in texts.items() if t}, puzzle.get("id")).items()
            if "in pieces" in why or "line-end hyphen" in why}
     # HYPHEN_ALONE: interleaved_clues names a clue by the first thing it finds, and a run two clues share whole (13 across's "May be seen
     # in the" inside 25 across) is no proof which one is spliced; a clue number after a line-end hyphen ("no- 13 May be") is proof alone.

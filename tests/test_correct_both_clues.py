@@ -22,7 +22,8 @@ BEAST = "This little beast makes a Scotsman a simpleton"
 
 
 def puzzle(a19, a31):
-    return {"id": "times-1264", "source": {"retrievedFrom": "newspaper"}, "entries": [
+    # a number with no source_clue_wrong rows: a row printing a clue lets it stand (interleaved.row_printed)
+    return {"id": "times-999999", "source": {"retrievedFrom": "newspaper"}, "entries": [
         {"number": n, "direction": "across", "clue": {"text": t}} for n, t in ((19, a19), (31, a31))]}
 
 
