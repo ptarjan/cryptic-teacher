@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-13",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 8 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-25",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 8 answers the paper printed",
   "printed": {
    "3-down": "ULLAGE",
    "4-across": "PAVEMENT",
@@ -31,8 +31,58 @@
   },
   "hand": {
    "26-down": "2026-12-24"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "HAGGARD",
+    "sure": 98,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "CONSTABLE",
+    "sure": 98,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "GENTLE",
+    "sure": 98,
+    "flag": false
+   },
+   "11-down": {
+    "answer": "ARSENAL",
+    "sure": 97,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "FREEWAY",
+    "sure": 95,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "RECREATION",
+    "sure": 96,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "ICEBREAKER",
+    "sure": 98,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "INFIELD",
+    "sure": 95,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "ATTIC",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -45,6 +95,49 @@
    "clue": {
     "text": "Sound of drinkers using this Roman vessel",
     "enumeration": "6"
+   },
+   "solution": "HICCUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sound of drinkers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "using",
+       "at": 18,
+       "note": "using means taking up and employing, so one part has the next joined on to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "this Roman",
+       "at": 24,
+       "gives": "HIC",
+       "note": "a Roman spoke Latin, and hic is the Latin for this"
+      },
+      {
+       "words": "vessel",
+       "at": 35,
+       "gives": "CUP",
+       "note": "a cup is a vessel to drink from"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Noisy drinkers are sharing an ancient drinking bowl from Italy.",
+     "walkthrough": "'This Roman vessel' looks like one object. Split it after 'Roman': the Roman is there only to turn 'this' into Latin.",
+     "definitionFit": "Tipplers in cartoons and comics are shown making this involuntary gulping noise."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Roman"
+    }
    }
   },
   {
@@ -58,6 +151,31 @@
    "clue": {
     "text": "She his heroine, looking gaunt",
     "enumeration": "7"
+   },
+   "solution": "HAGGARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She his heroine",
+      "at": 0,
+      "meaning": "She is an 1887 adventure novel, and its author's first names were Henry Rider"
+     },
+     {
+      "text": "looking gaunt",
+      "at": 17,
+      "meaning": "drawn and hollow-eyed, as from worry or lack of sleep"
+     }
+    ],
+    "explanation": {
+     "surface": "The leading lady in a man's story appears thin and worn.",
+     "walkthrough": "'She his' reads like bad grammar until 'She' becomes a title: the novel about an immortal African queen, Ayesha.",
+     "definitionFit": "The writer Rider created the immortal queen Ayesha; the adjective describes a careworn face."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "She"
+    }
    }
   },
   {
@@ -71,6 +189,31 @@
    "clue": {
     "text": "Painter of force",
     "enumeration": "9"
+   },
+   "solution": "CONSTABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Painter",
+      "at": 0,
+      "meaning": "the English landscape artist John, who painted The Hay Wain"
+     },
+     {
+      "text": "of force",
+      "at": 8,
+      "meaning": "someone belonging to the police force, in its lowest British rank"
+     }
+    ],
+    "explanation": {
+     "surface": "An artist is known for powerful, vigorous canvases.",
+     "walkthrough": "'Of force' seems to praise the painter's style; it is the police force.",
+     "definitionFit": "The Hay Wain is by this artist, and an ordinary British police officer holds this rank."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "force"
+    }
    }
   },
   {
@@ -85,7 +228,35 @@
     "text": "Amount of liquid lost, often replaced by the head",
     "enumeration": "6"
    },
-   "solution": "ULLAGE"
+   "solution": "ULLAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Amount of liquid lost, often replaced by the head",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Amount of liquid lost, often replaced by the head",
+       "at": 0,
+       "note": "think of beer: the head is the froth on top, taking up the space where there should be drink"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient's fluid loss is made up under the direction of the person in charge.",
+     "walkthrough": "'Head' looks like a person or a body part, but it is the froth on a beer, filling the gap above the liquid.",
+     "definitionFit": "It is the brewing trade's term for the quantity by which a cask or bottle falls short of full."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "head"
+    }
+   }
   },
   {
    "number": 4,
@@ -99,7 +270,35 @@
     "text": "Such artist's work is intended for the Walker Gallery",
     "enumeration": "8"
    },
-   "solution": "PAVEMENT"
+   "solution": "PAVEMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such artist's work is intended for the Walker Gallery",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such artist's work is intended for the Walker Gallery",
+       "at": 0,
+       "note": "take walker as a person on foot: this artist draws on the ground, where passers-by are the audience"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter hopes to have pictures hung in Liverpool's famous art museum.",
+     "walkthrough": "The Walker is a real art gallery in Liverpool, England. Here the 'Walker' is anyone strolling past chalk drawings on the street.",
+     "definitionFit": "A pavement artist chalks pictures on the footway, so the public viewing them are pedestrians."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Walker"
+    }
+   }
   },
   {
    "number": 5,
@@ -113,7 +312,40 @@
     "text": "Join in friendship half-annually",
     "enumeration": "4"
    },
-   "solution": "ALLY"
+   "solution": "ALLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Join in friendship",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "last",
+     "indicators": [
+      {
+       "text": "half",
+       "at": 19,
+       "note": "half says that only four of the eight letters are kept, here the closing four"
+      }
+     ],
+     "parts": [
+      {
+       "words": "annually",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A club admits new pals every six months.",
+     "walkthrough": "'Half-annually' sounds like twice a year. It does not say which half to keep, and here it is the second.",
+     "definitionFit": "To unite with another in a friendly league is to do this, as nations do by treaty."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "half"
+    }
+   }
   },
   {
    "number": 6,
@@ -127,7 +359,51 @@
     "text": "For example, painty sort of hieroglyphist?",
     "enumeration": "8"
    },
-   "solution": "EGYPTIAN"
+   "solution": "EGYPTIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hieroglyphist",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "For example",
+       "at": 0,
+       "gives": "EG",
+       "note": "e.g., from the Latin exempli gratia, means for example"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "sort of",
+         "at": 20,
+         "note": "to sort is to arrange, so the letters are put into another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "painty",
+         "at": 13
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person who draws picture-writing is rather splashed with colour.",
+     "walkthrough": "'Sort of' reads like 'kind of', but it signals an anagram.",
+     "definitionFit": "Hieroglyphs were the picture-writing of the pharaohs' people on the Nile."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sort"
+    }
+   }
   },
   {
    "number": 7,
@@ -141,7 +417,41 @@
     "text": "Wear down in zero degrees area",
     "enumeration": "5"
    },
-   "solution": "ERODE"
+   "solution": "ERODE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wear down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "in says that the word sits inside the words that follow, running across a gap"
+      }
+     ],
+     "parts": [
+      {
+       "words": "zero degrees area",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "What clothing suits a freezing place? Something padded with feathers.",
+     "walkthrough": "In freezing weather, 'Wear down' sounds like advice to put on feathers. Read it as a verb meaning to rub away.",
+     "definitionFit": "Wind and water slowly rub rock away, which is to wear it down."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "down"
+    }
+   }
   },
   {
    "number": 8,
@@ -154,6 +464,51 @@
    "clue": {
     "text": "Start of traitorous logic in this offence",
     "enumeration": "7"
+   },
+   "solution": "TREASON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this offence",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Start of",
+         "at": 0,
+         "note": "the start of a word is its initial letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "traitorous",
+         "at": 9
+        }
+       ]
+      },
+      {
+       "words": "logic",
+       "at": 20,
+       "gives": "REASON",
+       "note": "logic is reasoned thinking, the use of reason"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tries to follow how a turncoat's thinking began in a crime.",
+     "walkthrough": "'Traitorous' gives a single letter to the wordplay, but it also tells you what kind of offence 'this' is.",
+     "definitionFit": "Betraying one's country is the crime that a traitor commits."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Start"
+    }
    }
   },
   {
@@ -167,6 +522,30 @@
    "clue": {
     "text": "Tame maggot for bait",
     "enumeration": "6"
+   },
+   "solution": "GENTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tame",
+      "at": 0,
+      "meaning": "docile, mild in temper, as of an animal"
+     },
+     {
+      "text": "maggot for bait",
+      "at": 5,
+      "meaning": "British anglers' name for the larva of a bluebottle, put on the hook"
+     }
+    ],
+    "explanation": {
+     "surface": "An angler has a remarkably docile grub ready for the hook.",
+     "walkthrough": "'Tame' seems to describe the maggot, but the two are separate meanings. The fishing sense is common on British riverbanks and little known elsewhere.",
+     "definitionFit": "A placid animal is described this way, and anglers use the same word for a blowfly larva."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Tame"
+    }
    }
   },
   {
@@ -181,7 +560,57 @@
     "text": "Clan-leader to deposit extra for his weapon",
     "enumeration": "8"
    },
-   "solution": "CLAYMORE"
+   "solution": "CLAYMORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "his weapon",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader",
+         "at": 5,
+         "note": "the leader is the one at the front, so only the opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Clan",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "to deposit",
+       "at": 12,
+       "gives": "LAY",
+       "note": "to lay something is to put it down"
+      },
+      {
+       "words": "extra",
+       "at": 23,
+       "gives": "MORE",
+       "note": "extra means additional, more"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Highland chief must put down more money to get his sword.",
+     "walkthrough": "'His' points back to the clan chief, so the weapon wanted is a Scottish one.",
+     "definitionFit": "It is the large two-edged sword of the Scottish Highlanders, so it suits a clan chief."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "deposit"
+    }
+   }
   },
   {
    "number": 11,
@@ -194,6 +623,31 @@
    "clue": {
     "text": "Football-team of shooting potential",
     "enumeration": "7"
+   },
+   "solution": "ARSENAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Football-team",
+      "at": 0,
+      "meaning": "a famous club from north London, nicknamed the Gunners"
+     },
+     {
+      "text": "of shooting potential",
+      "at": 14,
+      "meaning": "a store of guns and ammunition, so a place with the means to shoot"
+     }
+    ],
+    "explanation": {
+     "surface": "A soccer side has players who might well score goals.",
+     "walkthrough": "'Shooting' suggests strikes at goal, but the second meaning is about guns. The club began among workers at a weapons factory in Woolwich, London.",
+     "definitionFit": "The London club nicknamed the Gunners shares its name with a weapons store."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "shooting"
+    }
    }
   },
   {
@@ -207,6 +661,42 @@
    "clue": {
     "text": "Aircraft that is self-banking",
     "enumeration": "8"
+   },
+   "solution": "AUTOGIRO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Aircraft",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "self",
+       "at": 17,
+       "gives": "AUTO",
+       "note": "auto- is a prefix meaning self, as in autobiography"
+      },
+      {
+       "words": "banking",
+       "at": 22,
+       "gives": "GIRO",
+       "note": "giro is a system of transferring money between bank accounts, long run in Britain by the Post Office"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plane tilts into its turns without any help from the pilot.",
+     "walkthrough": "Next to 'aircraft', 'banking' suggests tilting in a turn, but it is the money kind.",
+     "definitionFit": "It is an early rotor-winged flying machine, a forerunner of the helicopter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "banking"
+    }
    }
   },
   {
@@ -221,7 +711,40 @@
     "text": "Ancient capital then as now?",
     "enumeration": "6"
    },
-   "solution": "ATHENS"
+   "solution": "ATHENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ancient capital",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "now",
+       "at": 24,
+       "note": "now marks a change from how things stood before, so the letters are to be seen in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "then as",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A city that was the seat of power long ago may still be one today.",
+     "walkthrough": "'Then as now' is a set phrase, and it is also true of this city, the capital of modern Greece. 'Now' is a light signal for rearranging.",
+     "definitionFit": "It was the leading city of classical Greece, the chief city of Attica."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "now"
+    }
+   }
   },
   {
    "number": 14,
@@ -234,6 +757,35 @@
    "clue": {
     "text": "Road-its length is untold, we hear",
     "enumeration": "7"
+   },
+   "solution": "FREEWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Road-its length is untold, we hear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Road-its length is untold, we hear",
+       "at": 0,
+       "note": "'untold' sounds the same as 'untolled': no charge is made anywhere along this American road"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumour has it that nobody has ever measured a certain highway.",
+     "walkthrough": "'Untold' suggests a road too long to measure. 'We hear' asks you to listen to that word: with no tolls, the road costs nothing to use.",
+     "definitionFit": "It is an American highway that drivers can use without paying a toll."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "untold"
+    }
    }
   },
   {
@@ -247,6 +799,47 @@
    "clue": {
     "text": "Girl coming out before time is a liability",
     "enumeration": "4"
+   },
+   "solution": "DEBT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a liability",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 16,
+       "note": "before gives the order: one part stands ahead of the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Girl coming out",
+       "at": 0,
+       "gives": "DEB",
+       "note": "a deb, or debutante, is a young woman making her formal entry into society"
+      },
+      {
+       "words": "time",
+       "at": 23,
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman who leaves too early is a nuisance to everyone.",
+     "walkthrough": "'Coming out' suggests leaving a building; here it is the old upper-class custom of being presented to society.",
+     "definitionFit": "Money owed to somebody is a liability in the accounts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "coming"
+    }
    }
   },
   {
@@ -260,6 +853,31 @@
    "clue": {
     "text": "Playing \"The New World?\"",
     "enumeration": "10"
+   },
+   "solution": "RECREATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Playing",
+      "at": 0,
+      "meaning": "having fun in one's leisure time"
+     },
+     {
+      "text": "The New World?",
+      "at": 9,
+      "meaning": "the world was made once, in Genesis, so a new one would be that act done over again"
+     }
+    ],
+    "explanation": {
+     "surface": "An orchestra is performing Dvořák's famous symphony.",
+     "walkthrough": "The quotation marks suggest Dvořák's 'New World' Symphony. For the second meaning, imagine a hyphen after the first two letters of the answer.",
+     "definitionFit": "Leisure activity is play, and making the world anew would be a second Genesis."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Playing"
+    }
    }
   },
   {
@@ -273,6 +891,41 @@
    "clue": {
     "text": "Fly or another one I munch?",
     "enumeration": "9"
+   },
+   "solution": "ICHNEUMON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "or another",
+       "at": 4,
+       "note": "or another offers an alternative version, so the letters are given a second arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one I munch",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An insect eater considers which bug to have next.",
+     "walkthrough": "The speaker seems to be a creature that dines on flies. This one is really a parasitic wasp, though it is commonly called a fly.",
+     "definitionFit": "It is a parasitic insect, commonly called a fly, that lays its eggs in caterpillars."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "another"
+    }
    }
   },
   {
@@ -286,6 +939,49 @@
    "clue": {
     "text": "Interpreter for Mum in St George's Quarry",
     "enumeration": "8"
+   },
+   "solution": "DRAGOMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Interpreter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "in puts one part inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "St George's Quarry",
+       "at": 23,
+       "gives": "DRAGON",
+       "note": "the patron saint of England hunted and killed a dragon"
+      },
+      {
+       "words": "Mum",
+       "at": 16,
+       "gives": "MA",
+       "note": "ma is an informal word for mother"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mother needs a translator while visiting a stone pit named after a saint.",
+     "walkthrough": "'Quarry' suggests a stone pit with a saint's name; it is the prey he hunted.",
+     "definitionFit": "This was a guide and translator for travellers in the Middle East."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Quarry"
+    }
    }
   },
   {
@@ -305,6 +1001,31 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "ICEBREAKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Strong vessel",
+      "at": 0,
+      "meaning": "a ship with a reinforced hull for forcing a way through frozen seas"
+     },
+     {
+      "text": "useful at parties?",
+      "at": 14,
+      "meaning": "a game or remark that gets strangers talking to each other"
+     }
+    ],
+    "explanation": {
+     "surface": "A sturdy bowl or jug would come in handy for serving guests.",
+     "walkthrough": "'Vessel' next to 'parties' suggests a punch bowl, but it is a ship.",
+     "definitionFit": "One is a ship for polar waters; the other is an opening gambit that relaxes shy guests."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "vessel"
+    }
    }
   },
   {
@@ -318,6 +1039,35 @@
    "clue": {
     "text": "Area of silly men?",
     "enumeration": "7"
+   },
+   "solution": "INFIELD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Area of silly men?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Area of silly men?",
+       "at": 0,
+       "note": "in cricket, silly describes fielders placed dangerously close to the batsman, as in silly mid-on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Foolish fellows have a district all to themselves.",
+     "walkthrough": "Cricket gives odd names to fielding positions: 'silly' mid-on and 'silly' point stand very near the batsman. Their part of the ground is wanted.",
+     "definitionFit": "Cricketers at silly mid-on or silly point stand in the part of the ground nearest the wicket."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "silly"
+    }
    }
   },
   {
@@ -331,6 +1081,43 @@
    "clue": {
     "text": "Brogue, perhaps, for sound of dismissal",
     "enumeration": "4"
+   },
+   "solution": "SHOE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brogue, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "SHOE",
+     "indicators": [
+      {
+       "text": "sound of",
+       "at": 21,
+       "note": "sound of tells you to go by how a word is heard, not by how it is written"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dismissal",
+       "at": 30,
+       "gives": "SHOO",
+       "note": "shoo is what you say to send an animal or a pest away"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's Irish accent can be heard as they are sent packing.",
+     "walkthrough": "Beside 'sound', 'Brogue' suggests an Irish accent, but it is something to wear.",
+     "definitionFit": "A brogue is a stout leather item of footwear, and 'perhaps' marks it as one example."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Brogue"
+    }
    }
   },
   {
@@ -344,6 +1131,51 @@
    "clue": {
     "text": "Fundamental nature of earth-changing scenes",
     "enumeration": "7"
+   },
+   "solution": "ESSENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fundamental nature",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "earth",
+       "at": 22,
+       "gives": "E",
+       "note": "E is an abbreviation for earth, as on electrical wiring"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "changing",
+         "at": 28,
+         "note": "changing means altering, so the letters do not stay in their printed order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "scenes",
+         "at": 37
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dramatic events that transform the planet reveal how the world really works.",
+     "walkthrough": "'Earth-changing' looks like one adjective. Cut it at the hyphen: the first half gives a letter and the second is the signal.",
+     "definitionFit": "The core quality that makes a thing what it is can be called its basic nature."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "earth"
+    }
    }
   },
   {
@@ -357,6 +1189,48 @@
    "clue": {
     "text": "Spies need little time to be a nuisance",
     "enumeration": "6"
+   },
+   "solution": "MOLEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "be a nuisance",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "need",
+       "at": 6,
+       "note": "to need something is to lack it until it is supplied, so the next part is added on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Spies",
+       "at": 0,
+       "gives": "MOLES",
+       "note": "moles are spies planted deep inside an organisation"
+      },
+      {
+       "words": "little time",
+       "at": 11,
+       "gives": "T",
+       "note": "T is time made little, its abbreviation"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Secret agents can quickly become a pest.",
+     "walkthrough": "'Little time' suggests speed, but it is just the short form of the word.",
+     "definitionFit": "To pester or annoy people is an older, milder sense of this verb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "little"
+    }
    }
   },
   {
@@ -370,6 +1244,68 @@
    "clue": {
     "text": "It can be on a wheel-different angle on opening of flank",
     "enumeration": "6"
+   },
+   "solution": "FLANGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It can be on a wheel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 37,
+       "note": "in an across clue, a part that is on another is written after it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "opening of",
+         "at": 40,
+         "note": "the opening of something is where it begins, so take just the initial letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "flank",
+         "at": 51
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "different",
+         "at": 21,
+         "note": "different means not the same as before, so the letters change their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "angle",
+         "at": 31
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something fitted to a wheel is seen from another side as the flank opens.",
+     "walkthrough": "The dash is only punctuation: the definition stops at 'wheel'.",
+     "definitionFit": "It is the projecting rim that keeps a train's wheel on the rail."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "opening"
+    }
    }
   },
   {
@@ -383,6 +1319,35 @@
    "clue": {
     "text": "Room for some lofty wit?",
     "enumeration": "5"
+   },
+   "solution": "ATTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Room for some lofty wit?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Room for some lofty wit?",
+       "at": 0,
+       "note": "one word names both a room up in the loft and the refined humour associated with ancient Athens"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is space here for a little elevated humour.",
+     "walkthrough": "'Room' looks like 'space' and 'lofty' like 'high-minded', but there is a real loft here. Attic wit, or Attic salt, is an old phrase for dry, delicate humour.",
+     "definitionFit": "A loft is this room under the roof, and elegant Athenian humour bears the same name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lofty"
+    }
    }
   },
   {
@@ -396,6 +1361,55 @@
    "clue": {
     "text": "Orczy was one coming from Brasenose a bit short",
     "enumeration": "8"
+   },
+   "solution": "BARONESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Orczy was one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "coming from",
+       "at": 14,
+       "note": "coming from means produced out of, so new letters are made out of the old ones"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "a bit short",
+         "at": 36,
+         "note": "a bit short means slightly less than full length, so the final letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Brasenose",
+         "at": 26
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The author Orczy, not very tall, is on the way out of an Oxford college.",
+     "walkthrough": "Brasenose is a college of Oxford University. Emma Orczy, who wrote The Scarlet Pimpernel, is known by her title.",
+     "definitionFit": "Emma Orczy, creator of the Scarlet Pimpernel, was a Hungarian noblewoman by birth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "short"
+    }
    }
   },
   {
@@ -410,7 +1424,35 @@
     "text": "Untidy place that has litter in it",
     "enumeration": "4"
    },
-   "solution": "STYE"
+   "solution": "STYE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Untidy place that has litter in it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Untidy place that has litter in it",
+       "at": 0,
+       "note": "litter can be a family of newborn piglets as well as rubbish, so think of where they live"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somewhere is a mess because people have dropped rubbish all over it.",
+     "walkthrough": "'Litter' suggests rubbish, but a sow's litter lives here too. The final E is an old variant spelling of 'sty'.",
+     "definitionFit": "A pigsty houses a sow and her young, and any filthy room gets called one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "litter"
+    }
+   }
   },
   {
    "number": 27,
@@ -423,6 +1465,58 @@
    "clue": {
     "text": "Steam it released by energy-gauge?",
     "enumeration": "8"
+   },
+   "solution": "ESTIMATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gauge",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 18,
+       "note": "by means next to, so the two parts stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "energy",
+       "at": 21,
+       "gives": "E",
+       "note": "E is the physics symbol for energy, as in E = mc²"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "released",
+         "at": 9,
+         "note": "released means set free, so the letters are loose to take up new places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Steam it",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dial on a boiler measures power while letting off vapour.",
+     "walkthrough": "The dash makes 'energy-gauge' look like one instrument; cut it there, and 'gauge' is a verb.",
+     "definitionFit": "To gauge a distance or a mood is to judge it roughly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gauge"
+    }
    }
   },
   {
@@ -436,6 +1530,41 @@
    "clue": {
     "text": "The old sign of those not quite gentlemen?",
     "enumeration": "6"
+   },
+   "solution": "YEOMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "those not quite gentlemen",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The old",
+       "at": 0,
+       "gives": "YE",
+       "note": "ye is the mock-antique form of the, as in Ye Olde Tea Shoppe"
+      },
+      {
+       "words": "sign",
+       "at": 8,
+       "gives": "OMEN",
+       "note": "an omen is a sign of things to come"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There was once a telltale mark by which you could spot social inferiors.",
+     "walkthrough": "'Old' belongs with 'The', not with 'sign'.",
+     "definitionFit": "These small landowners ranked just below the gentry in the old English social order."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "old"
+    }
    }
   },
   {
@@ -450,7 +1579,35 @@
     "text": "Container for people at port?",
     "enumeration": "8"
    },
-   "solution": "DECANTER"
+   "solution": "DECANTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Container for people at port?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Container for people at port?",
+       "at": 0,
+       "note": "port can be a fortified wine as well as a harbour, so think of people drinking after dinner"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Travellers are being shipped from the docks in a large metal box.",
+     "walkthrough": "'Container' and 'port' suggest freight at the docks. The port is the wine, and 'at port' means busy drinking it.",
+     "definitionFit": "Port is traditionally poured from a stoppered glass vessel passed round the dinner table."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "port"
+    }
+   }
   },
   {
    "number": 30,
@@ -463,6 +1620,58 @@
    "clue": {
     "text": "Such an attitude can't go wrong in Kent area",
     "enumeration": "6"
+   },
+   "solution": "STANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such an attitude",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 32,
+       "note": "in puts one part inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Kent area",
+       "at": 35,
+       "gives": "SE",
+       "note": "Kent is a county in the south-east of England, SE for short"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "go wrong",
+         "at": 23,
+         "note": "to go wrong is to fall out of proper order, which is what these letters do"
+        }
+       ],
+       "parts": [
+        {
+         "words": "can't",
+         "at": 17
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People who think this way are bound to do well in one English county.",
+     "walkthrough": "'Can't go wrong' is a phrase about certain success, but its words split into material and signal.",
+     "definitionFit": "Someone's attitude on an issue is the position they take on it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wrong"
+    }
    }
   }
  ]
