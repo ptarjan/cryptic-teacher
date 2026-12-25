@@ -44,7 +44,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -274,9 +275,74 @@
     "4-down",
     "11-down"
    ],
-   "annotationWithheld": {
-    "why": "Held with prize-rules text run through it ('answers', 'and winners', 'names will be'); the anagram is MY ADDICT CHILD + A GIRL + EYES + IE, but the clue as printed cannot be recovered.",
-    "clue": "Drifting, my addict child, guide answers a girl with 'kaleidoscope' and winners eyes that is injected, names will be incredibly high…"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drifting, my addict child, a girl with 'kaleidoscope' eyes that is injected, incredibly high …",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "injected",
+       "at": 67,
+       "note": "to inject is to put something inside, so one piece goes into another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Drifting",
+         "at": 0,
+         "note": "drifting means moving about with no fixed course, so letters float into new places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "my addict child, a girl",
+         "at": 10
+        },
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "'kaleidoscope'",
+           "at": 39,
+           "note": "a kaleidoscope makes ever-changing patterns, so letters are tumbled into a new pattern"
+          }
+         ],
+         "parts": [
+          {
+           "words": "eyes",
+           "at": 54
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "that is",
+       "at": 59,
+       "gives": "IE",
+       "note": "i.e. is the abbreviation of the Latin id est, that is"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A parent watches a drug-using daughter, wild-eyed and floating out of reach.",
+     "walkthrough": "The 'girl with kaleidoscope eyes' is from the Beatles' 'Lucy in the Sky with Diamonds', a title whose initials were widely taken to name this drug. The whole clue describes its effects.",
+     "definitionFit": "The full chemical name of the hallucinogenic drug that gives users such trips."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Drifting"
+    }
    }
   },
   {
