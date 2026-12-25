@@ -83,8 +83,10 @@ def retried(fn, *args):
 MIRRORS = None if os.environ.get("CT_LEDGER_MIRROR") == "0" else os.path.expanduser("~/.cache/ledger_mirrors")
 #: Bytes copied from the share at a time.
 MIRROR_CHUNK = 8 << 20
-#: Bytes before a mirror's end compared with the share's to tell an append from a rewrite (appended's tail check).
+#: Bytes compared at each place _agrees looks, to tell an append from a rewrite.
 MIRROR_CHECK = 4096
+#: Seconds an mtime may still move after an append whose size was already seen (a CIFS mount settles it late).
+MIRROR_SETTLE = 5
 
 
 def _read_some(fh, n):
@@ -95,48 +97,66 @@ def _read_some(fh, n):
     return b
 
 
+def _agrees(src, local, size):
+    """Whether the first `size` bytes of `src` (an open file) look like the copy `local`'s: MIRROR_CHECK bytes compared at
+    the start, at each third and before the end."""
+    n = min(size, MIRROR_CHECK)
+    with open(local, "rb") as mine:
+        return all(retried(os.pread, src.fileno(), n, at) == os.pread(mine.fileno(), n, at)
+                   for at in sorted({0, (size - n) // 3, (size - n) * 2 // 3, size - n}))
+
+
 def mirrored(ledger):
-    """A local copy of `ledger` brought up to date, or `ledger` itself (MIRRORS off or unwritable): a reader of the whole
-    ledger (ledger_row) reads it off local disk, the share sending only the bytes appended since the last call.
-    12-14: each unit read filed.jsonl and filed-gale.jsonl whole (~270 MB) over the PC's Wi-Fi, which held every unit
-    in SMB waits (a 15-name listing took 25 s) and halved the pages read. A ledger is appended to or replaced whole: a
-    shorter file or other bytes before the copy's end copies it whole again (a temp file renamed in, so a reader holding
-    the old copy reads it to its end); rows dropped or added move every later byte, so the end tells. Not by its inode:
-    the share is mounted without server inode numbers, so the kernel numbers the same file afresh whenever it forgets it
-    (12-19: one laptop pack wrote 6 GB of copies in an hour). One process syncs at a time."""
+    """A local copy of `ledger` brought up to date, or `ledger` itself (MIRRORS off or unwritable), for every reader of a
+    ledger on the share. The copy carries the size and mtime of what it was made from: while the share's file has the same
+    two it is not opened, only statted. Else the bytes appended since are sent, in reads of MIRROR_CHUNK.
+    A ledger is appended to or replaced whole: a shorter file, other bytes where _agrees looks, or an mtime moved over
+    MIRROR_SETTLE with the size unmoved (rewritten in place) copies it whole again (a temp file renamed in, so a reader
+    holding the old copy reads it to its end). Not its inode: the share is mounted without server inode numbers, so the
+    kernel numbers the same file afresh whenever it forgets it. One process syncs at a time."""
     if not MIRRORS:
         return ledger
     import fcntl
     import hashlib
+    local = os.path.join(MIRRORS, hashlib.sha1(os.path.abspath(ledger).encode()).hexdigest()[:12] + "-"
+                         + os.path.basename(ledger))
+
+    def held():
+        """(size, mtime_ns) of the copy; (0, 0) before there is one."""
+        try:
+            st = os.stat(local)
+        except FileNotFoundError:
+            return 0, 0
+        return st.st_size, st.st_mtime_ns
+
     try:
+        st = retried(os.stat, ledger)
+        if held() == (st.st_size, st.st_mtime_ns):
+            return local
         os.makedirs(MIRRORS, exist_ok=True)
-        local = os.path.join(MIRRORS, hashlib.sha1(os.path.abspath(ledger).encode()).hexdigest()[:12] + "-"
-                             + os.path.basename(ledger))
         with open(local + ".lock", "a") as lk:
             fcntl.flock(lk, fcntl.LOCK_EX)
             with open(ledger, "rb") as src:
                 st = os.fstat(src.fileno())
-                try:
-                    have = os.path.getsize(local)
-                except FileNotFoundError:
-                    have = 0
-                whole = not have or have > st.st_size
-                if not whole and have:
-                    n = min(have, MIRROR_CHECK)
-                    with open(local, "rb") as mine:
-                        mine.seek(have - n)
-                        ours = mine.read(n)
-                    whole = retried(os.pread, src.fileno(), n, have - n) != ours
-                if not whole and have == st.st_size:
-                    return local
+                have, stamp = held()
+                if (have, stamp) == (st.st_size, st.st_mtime_ns) and os.path.exists(local):
+                    return local  # another process synced it meanwhile
+                whole = (not have or have > st.st_size
+                         or have == st.st_size and abs(st.st_mtime_ns - stamp) > MIRROR_SETTLE * 10 ** 9
+                         or not _agrees(src, local, have))
                 dest = local + ".new" if whole else local
-                src.seek(0 if whole else have)
+                done = 0 if whole else have
+                src.seek(done)
                 with open(dest, "wb" if whole else "ab") as out:
-                    while True:
-                        chunk = retried(_read_some, src, MIRROR_CHUNK)
+                    # To the size statted and no further: a copy with later bytes under this stamp would be neither state.
+                    while done < st.st_size:
+                        chunk = retried(_read_some, src, min(MIRROR_CHUNK, st.st_size - done))
                         if not chunk:
                             break
                         out.write(chunk)
+                        done += len(chunk)
+                if done == st.st_size:
+                    os.utime(dest, ns=(st.st_atime_ns, st.st_mtime_ns))
                 if whole:
                     os.replace(dest, local)
         return local
@@ -144,6 +164,21 @@ def mirrored(ledger):
         raise
     except OSError:
         return ledger
+
+
+def local_copy(path):
+    """The file to open to read the ledger `path`: its mirrored() copy when it is on the media share, else `path`. A write
+    goes to `path` itself. A scratch ledger under the temp dir is read where it is, unless MIRRORS is there too."""
+    import tempfile
+
+    import downloads  # not at the top: it imports this module
+    if not MIRRORS or not downloads.on_media(path):
+        return path
+    temp = os.path.abspath(tempfile.gettempdir()) + os.sep
+    if os.path.abspath(path).startswith(temp) and not os.path.abspath(MIRRORS).startswith(temp):
+        return path
+    return mirrored(path)
+
 
 def dir_key(d):
     """(key, settled): dir `d`'s (mtime, ctime) and whether it last
@@ -386,7 +421,7 @@ def _appended(ledger, start, fold, keep, k, copy, squeeze=False):
     if hit and hit[4] == (sst.st_ino, sst.st_size, sst.st_mtime_ns) and hit[1] == sst.st_size:
         return hit[3]  # unmoved since the last fold: nothing appended
     try:
-        fh = open(ledger, "rb")
+        fh = open(local_copy(ledger), "rb")
     except FileNotFoundError:
         _READ.pop(k, None)
         return start()
@@ -452,7 +487,8 @@ def _appended(ledger, start, fold, keep, k, copy, squeeze=False):
         _keep_save(_keep_path(keep, ledger), (st.st_ino, done, last, acc))
         _KEPT[k] = done
     _READ[k] = (st.st_ino, done, last, acc,
-                (st.st_ino, st.st_size, st.st_mtime_ns) if done == st.st_size else None)
+                # The ledger's own state, not its copy's: what the next call's stat is compared with.
+                (sst.st_ino, sst.st_size, sst.st_mtime_ns) if done == sst.st_size else None)
     return acc
 
 

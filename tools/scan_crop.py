@@ -40,6 +40,7 @@ import pathlib
 import re
 import sys
 import time
+import dir_cache
 import downloads
 import edition_commit
 from fetch_puzzle import read_puzzle_file, resolve_puzzle
@@ -68,7 +69,7 @@ def _rows_naming(path, needle):
     puzzle is a handful of its lines: only those are parsed. A final line still
     being appended (no newline yet) is not a row, as in scan_queue._parsed."""
     import scan_queue
-    with open(path, "rb") as f:
+    with open(dir_cache.local_copy(path), "rb") as f:
         for n, line in enumerate(f, 1):
             if line.endswith(b"\n") and needle.encode() in line:
                 yield from scan_queue.parse_line(line, f"{path.name}:{n}")
@@ -143,7 +144,7 @@ def _rows_indexed(path, needle):
     """The rows of `path` whose "id" fields include `needle`, found by seeking to
     the lines the id index names."""
     import scan_queue
-    with open(path, "rb") as f:
+    with open(dir_cache.local_copy(path), "rb") as f:
         lines = []
         for off in _load_index(path, f)["ids"].get(needle, []):
             f.seek(off)

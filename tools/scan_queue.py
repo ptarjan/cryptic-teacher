@@ -66,6 +66,7 @@ from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, wait
 from concurrent.futures.process import BrokenProcessPool
 from pathlib import Path
 
+import dir_cache
 import downloads
 import media_manifest
 
@@ -232,14 +233,16 @@ def parse_line(line, where=None):
     return rows
 
 
-def ledger_rows(path, key):
+def ledger_rows(path, key, original=False):
     """{row[key]: row} of a jsonl ledger, the last row for a key standing;
     {} when it is missing. A final line still being appended (no newline
-    yet) is not a row. A torn line is read by parse_line."""
+    yet) is not a row. A torn line is read by parse_line. `original`: read
+    `path` itself, not its local copy (dir_cache.local_copy), for a caller about
+    to rewrite it."""
     # Streamed a line at a time (the ledger's text, 50+ MB for filed-gale, and its split lines were
     # each held whole beside the rows); a last line without its newline is still no row.
     try:
-        f = open(path, encoding="utf-8", errors="replace")
+        f = open(path if original else dir_cache.local_copy(path), encoding="utf-8", errors="replace")
     except FileNotFoundError:
         return {}
     out = {}
@@ -329,7 +332,7 @@ def compact(ledger, key):
             return None
         text = ledger.read_text(encoding="utf-8")
         before = sum(1 for line in text.splitlines() if line.strip())
-        rows = ledger_rows(ledger, key)
+        rows = ledger_rows(ledger, key, original=True)
         out = "".join(json.dumps(r) + "\n" for r in rows.values())
         if out == text:
             # Already one row a source: a rewrite would give the file a new inode and mtime, and every
@@ -722,11 +725,11 @@ def _edges(f, size):
     return h.digest()
 
 
-def _parsed(path):
+def _parsed(path, original=False):
     """A jsonl file's rows as a tuple (shared: do not mutate). A final line
-    still being appended (no newline yet) is not a row."""
+    still being appended (no newline yet) is not a row. `original`: as ledger_rows."""
     try:
-        with open(path, "rb") as f:
+        with open(path if original else dir_cache.local_copy(path), "rb") as f:
             st = os.fstat(f.fileno())
             key = (st.st_ino, st.st_size, st.st_mtime_ns)
             hit = _PARSED.get(path)
@@ -753,9 +756,9 @@ def _parsed(path):
     return rows
 
 
-def jsonl_rows(path):
-    """A jsonl file's rows, in order; none when it is missing."""
-    return list(_parsed(path))
+def jsonl_rows(path, original=False):
+    """A jsonl file's rows, in order; none when it is missing. `original`: as ledger_rows."""
+    return list(_parsed(path, original))
 
 
 def each_row(path):
@@ -765,7 +768,7 @@ def each_row(path):
     (a filer ledger is ~100 MB of text, ~1 GB of rows). None when it is
     missing; a final line still being appended (no newline yet) is not a row."""
     try:
-        f = open(path, "rb")
+        f = open(dir_cache.local_copy(path), "rb")
     except FileNotFoundError:
         return
     name = Path(path).name
@@ -868,7 +871,7 @@ def _kept(path, trove=False):
     is shared (do not mutate); a file that moved gets a new one."""
     with _KEPT_LOCK:
         try:
-            with open(path, "rb") as f:
+            with open(dir_cache.local_copy(path), "rb") as f:
                 st = os.fstat(f.fileno())
                 key = (st.st_ino, st.st_size, st.st_mtime_ns)
                 hit = _KEPT.get(path)
@@ -907,7 +910,8 @@ def _kept(path, trove=False):
             _KEPT.pop(path, None)
             return {}
         _KEPT[path] = (key if size == st.st_size else (key[0], -1, 0), done, digest, lines, held)
-        if (loaded is not None or hit is None) and lines != (hit[3] if hit else 0):  # a process's first read only
+        if (loaded is not None or hit is None) and (lines, key) != ((hit[3], hit[0]) if hit else (0, None)):
+            # a process's first read only
             _kept_save(path, trove, _KEPT[path])
         return held
 
@@ -994,7 +998,7 @@ def _line_index(path, trove=False):
     shrank or its consumed bytes' edges changed; {} when it is missing."""
     with _LINE_INDEX_LOCK:
         try:
-            with open(path, "rb") as f:
+            with open(dir_cache.local_copy(path), "rb") as f:
                 st = os.fstat(f.fileno())
                 key = (st.st_ino, st.st_size, st.st_mtime_ns)
                 hit = _LINE_INDEX.get(path)
@@ -1030,13 +1034,14 @@ def _line_index(path, trove=False):
             _LINE_INDEX.pop(path, None)
             return {}
         _LINE_INDEX[path] = (key if size == st.st_size else (key[0], -1, 0), done, digest, lines, held)
-        if (loaded is not None or hit is None) and lines != (hit[3] if hit else 0):  # a process's first read only
+        if (loaded is not None or hit is None) and (lines, key) != ((hit[3], hit[0]) if hit else (0, None)):
+            # a process's first read only
             _line_index_save(path, trove, _LINE_INDEX[path])
         return held
 
 
 def _line_at(path, start, length):
-    with open(path, "rb") as f:
+    with open(dir_cache.local_copy(path), "rb") as f:
         f.seek(start)
         return f.read(length)
 

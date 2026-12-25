@@ -33926,7 +33926,7 @@ def rekey_scans(ledger):
             fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
             return 0
-        rows = scan_queue.jsonl_rows(ledger)
+        rows = scan_queue.jsonl_rows(ledger, original=True)  # about to be rewritten: never from a copy
         scan_queue.forget_parsed(ledger)  # a one-off pass: the cache would hold every row for good
         moved = {k: moves[name] for k, r in enumerate(rows) if (name := named(r)) in moves}
         if moved:
