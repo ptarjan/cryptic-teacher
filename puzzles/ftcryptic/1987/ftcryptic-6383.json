@@ -56,8 +56,33 @@
    "7-down": "2026-12-24",
    "18-down": "2026-12-24",
    "25-down": "2026-12-24"
+  },
+  "looked": {
+   "6-down": {
+    "answer": "OVERTHROW",
+    "sure": 97,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "OUTOFLINE",
+    "sure": 93,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "BUSSTOP",
+    "sure": 97,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "STRESS",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -71,7 +96,31 @@
     "text": "Prime minister?",
     "enumeration": "8"
    },
-   "solution": "CARDINAL"
+   "solution": "CARDINAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prime",
+      "at": 0,
+      "meaning": "an adjective meaning chief or most important, as in a prime reason"
+     },
+     {
+      "text": "minister",
+      "at": 6,
+      "meaning": "a churchman, here a very senior one in the Roman Catholic Church"
+     }
+    ],
+    "explanation": {
+     "surface": "The head of the government is being named, with some doubt.",
+     "walkthrough": "The phrase wants to be read whole, as a politician; cut it in two and the second word belongs to the church.",
+     "definitionFit": "As an adjective it means chief or fundamental, and as a noun it is a senior Catholic priest."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "minister"
+    }
+   }
   },
   {
    "number": 1,
@@ -85,7 +134,35 @@
     "text": "Grubby residence",
     "enumeration": "6"
    },
-   "solution": "COCOON"
+   "solution": "COCOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Grubby residence",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Grubby residence",
+       "at": 0,
+       "note": "a grub is an insect larva, so grubby can mean to do with one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody's home badly needs cleaning.",
+     "walkthrough": "'Grubby' normally means dirty; here it means belonging to a grub.",
+     "definitionFit": "It is the silky case in which a larva lives while it turns into a moth."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Grubby"
+    }
+   }
   },
   {
    "number": 2,
@@ -99,7 +176,35 @@
     "text": "Dangerous revolutionaries",
     "enumeration": "9"
    },
-   "solution": "REVOLVERS"
+   "solution": "REVOLVERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dangerous revolutionaries",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dangerous revolutionaries",
+       "at": 0,
+       "note": "a revolution can be a turn as well as an uprising, so these are deadly things that go round"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Violent rebels are plotting to overthrow the state.",
+     "walkthrough": "The revolutionaries are not rebels: they are weapons whose chambers turn.",
+     "definitionFit": "They are handguns with a rotating cylinder for the bullets."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "revolutionaries"
+    }
+   }
   },
   {
    "number": 3,
@@ -113,7 +218,46 @@
     "text": "Victor loses his head going round the bull",
     "enumeration": "5"
    },
-   "solution": "INNER"
+   "solution": "INNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "going round the bull",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "loses his head",
+       "at": 7,
+       "note": "a word's head is its first letter, and here that letter is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Victor",
+       "at": 0,
+       "gives": "WINNER",
+       "note": "a victor is a winner"
+      },
+      {
+       "gives": "W"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Victor panics while circling a dangerous animal.",
+     "walkthrough": "The bull is the centre of a target, not an animal in a ring.",
+     "definitionFit": "On a target, this is the ring immediately surrounding the bullseye."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bull"
+    }
+   }
   },
   {
    "number": 4,
@@ -127,7 +271,49 @@
     "text": "Initial word of companion in the morning",
     "enumeration": "7"
    },
-   "solution": "ACRONYM"
+   "solution": "ACRONYM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Initial word",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 26,
+       "note": "in says that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the morning",
+       "at": 29,
+       "gives": "AM",
+       "note": "AM, from the Latin ante meridiem, marks the hours before noon"
+      },
+      {
+       "words": "companion",
+       "at": 16,
+       "gives": "CRONY",
+       "note": "a crony is a close friend or companion"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A friend says the first thing of the day.",
+     "walkthrough": "'Initial' suggests first, but the definition means a word made of initials.",
+     "definitionFit": "It is a term built from the first letters of other words, such as NATO."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Initial"
+    }
+   }
   },
   {
    "number": 5,
@@ -141,7 +327,48 @@
     "text": "Doctor in habit of fighting",
     "enumeration": "6"
    },
-   "solution": "COMBAT"
+   "solution": "COMBAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fighting",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "in says that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "habit",
+       "at": 10,
+       "gives": "COAT",
+       "note": "a habit can be a garment, and a coat is one"
+      },
+      {
+       "words": "Doctor",
+       "at": 0,
+       "gives": "MB",
+       "note": "MB is a medical degree, Bachelor of Medicine, so it stands for its holder"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A physician cannot stop getting into brawls.",
+     "walkthrough": "'Habit' looks like a regular practice, but it is something to wear.",
+     "definitionFit": "Both words describe battle, armed struggle between opponents."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "habit"
+    }
+   }
   },
   {
    "number": 6,
@@ -155,7 +382,30 @@
     "text": "Defeat comes from fielding error",
     "enumeration": "9"
    },
-   "solution": "OVERTHROW"
+   "solution": "OVERTHROW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Defeat",
+      "at": 0,
+      "meaning": "to bring down a ruler or government, or the fall itself"
+     },
+     {
+      "text": "fielding error",
+      "at": 18,
+      "meaning": "in cricket, a return from a fielder that goes past the wicket and lets the batsmen take extra runs"
+     }
+    ],
+    "explanation": {
+     "surface": "A cricket team loses because of a mistake in the field.",
+     "walkthrough": "The clue tells one story about a lost match, but the halves are separate meanings; the second is a cricket term.",
+     "definitionFit": "It is the toppling of a regime, and in cricket a ball hurled too far by a fielder."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Defeat"
+    }
+   }
   },
   {
    "number": 7,
@@ -169,7 +419,40 @@
     "text": "City of Arabs",
     "enumeration": "5"
    },
-   "solution": "BASRA"
+   "solution": "BASRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "City",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 5,
+       "note": "of can mean made out of, so the letters are material for building something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Arabs",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A place in the Middle East is where Arabs live.",
+     "walkthrough": "The small word 'of' does the signalling, and the full clue also describes the place truthfully.",
+     "definitionFit": "It is a port in southern Iraq."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "of"
+    }
+   }
   },
   {
    "number": 8,
@@ -183,7 +466,48 @@
     "text": "Hills split internally by floods",
     "enumeration": "8"
    },
-   "solution": "TORRENTS"
+   "solution": "TORRENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "floods",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "internally",
+       "at": 12,
+       "note": "internally means on the inside, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hills",
+       "at": 0,
+       "gives": "TORS",
+       "note": "tors are rocky hills, especially on Dartmoor in south-west England"
+      },
+      {
+       "words": "split",
+       "at": 6,
+       "gives": "RENT",
+       "note": "rent is the past tense of rend, to tear or split"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "High ground has been carved up by rushing water.",
+     "walkthrough": "'Split' looks like the instruction to cut the hills, but it supplies letters itself.",
+     "definitionFit": "Both are violent rushes of water, or overwhelming outpourings."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "split"
+    }
+   }
   },
   {
    "number": 9,
@@ -197,7 +521,49 @@
     "text": "Bad spellers have test in city",
     "enumeration": "8"
    },
-   "solution": "COVENTRY"
+   "solution": "COVENTRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "city",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "have",
+       "at": 13,
+       "note": "have means possess, so the first piece has the next one attached to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bad spellers",
+       "at": 0,
+       "gives": "COVEN",
+       "note": "witches cast wicked spells, and a group of them is a coven"
+      },
+      {
+       "words": "test",
+       "at": 18,
+       "gives": "TRY",
+       "note": "to try something is to test it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People who cannot spell are sitting an exam in town.",
+     "walkthrough": "The spellers are not poor at orthography: they cast spells, and wicked ones.",
+     "definitionFit": "It is a cathedral city in the English Midlands."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "spellers"
+    }
+   }
   },
   {
    "number": 10,
@@ -211,7 +577,56 @@
     "text": "Steer awkwardly round a difficult problem",
     "enumeration": "6"
    },
-   "solution": "TEASER"
+   "solution": "TEASER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "difficult problem",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 16,
+       "note": "round means surrounding, so one piece goes about another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "awkwardly",
+         "at": 6,
+         "note": "awkwardly means clumsily, so the letters it points at come out in the wrong order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Steer",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A driver has to manoeuvre past a tricky obstacle.",
+     "walkthrough": "'Steer awkwardly round' sounds like one piece of bad driving, but the two words after 'Steer' do separate jobs.",
+     "definitionFit": "A puzzle that is hard to work out is called this, as in a brain-bender."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Steer"
+    }
+   }
   },
   {
    "number": 11,
@@ -222,10 +637,43 @@
    },
    "length": 4,
    "clue": {
-    "text": "Aged? By jove, it might bel",
+    "text": "Aged? By jove, it might be!",
     "enumeration": "4"
    },
-   "solution": "EGAD"
+   "solution": "EGAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "By jove",
+      "at": 6
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "it might be",
+       "at": 15,
+       "note": "it might be offers another possibility, so the letters could be arranged differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Aged",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is startled to find how old a thing could be.",
+     "walkthrough": "The last words, 'it might be', refer back to the first word of the clue.",
+     "definitionFit": "Both are old-fashioned mild oaths expressing surprise."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Aged"
+    }
+   }
   },
   {
    "number": 12,
@@ -239,7 +687,40 @@
     "text": "Vessel carrying fuel from Loire",
     "enumeration": "5"
    },
-   "solution": "OILER"
+   "solution": "OILER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vessel carrying fuel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 21,
+       "note": "from means made out of, so the letters are raw material for a new word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Loire",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tanker has sailed from a French river.",
+     "walkthrough": "The Loire is a river in France, but only its letters matter here.",
+     "definitionFit": "A tanker transporting petroleum is known by this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "from"
+    }
+   }
   },
   {
    "number": 13,
@@ -253,7 +734,36 @@
     "text": "Dream of Black Bess?",
     "enumeration": "9"
    },
-   "solution": "NIGHTMARE"
+   "solution": "NIGHTMARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dream",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "NIGHT MARE",
+     "parts": [
+      {
+       "words": "Black Bess",
+       "at": 9,
+       "note": "the horse of the highwayman Dick Turpin: a female horse, dark in colour and ridden after sunset"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is dreaming about a highwayman's famous horse.",
+     "walkthrough": "Black Bess was the legendary steed of Dick Turpin, the 18th-century English highwayman, so both her colour and her working hours suit the first half.",
+     "definitionFit": "It is a frightening kind of vision during sleep."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Bess"
+    }
+   }
   },
   {
    "number": 14,
@@ -267,7 +777,40 @@
     "text": "Improvement seen in Religious Education class",
     "enumeration": "6"
    },
-   "solution": "REFORM"
+   "solution": "REFORM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Improvement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Religious Education",
+       "at": 20,
+       "gives": "RE",
+       "note": "RE is the usual abbreviation for this school subject"
+      },
+      {
+       "words": "class",
+       "at": 40,
+       "gives": "FORM",
+       "note": "a form is a class or year group in a British school"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pupils are doing better in their scripture lessons.",
+     "definitionFit": "A change for the better, especially in laws or institutions, is what both words describe."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "class"
+    }
+   }
   },
   {
    "number": 15,
@@ -291,7 +834,35 @@
      }
     ]
    },
-   "solution": "OUTOFLINE"
+   "solution": "OUTOFLINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Improperly dressed on parade?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Improperly dressed on parade?",
+       "at": 0,
+       "note": "in drill, to dress is to move into correct alignment with the other soldiers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soldier has turned up for inspection in the wrong uniform.",
+     "walkthrough": "'Dressed' suggests uniform, but the drill command 'Right dress!' tells soldiers to straighten their rank.",
+     "definitionFit": "A soldier not aligned with the rest of the rank is this, as is anyone behaving unacceptably."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dressed"
+    }
+   }
   },
   {
    "number": 16,
@@ -305,7 +876,59 @@
     "text": "Walked back around a man sleeping",
     "enumeration": "7"
    },
-   "solution": "DORMANT"
+   "solution": "DORMANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sleeping",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 12,
+       "note": "around means on both sides of, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 7,
+         "note": "back signals a return journey, so what it points at is read from its end to its start"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Walked",
+         "at": 0,
+         "gives": "TROD",
+         "note": "trod is the past tense of tread, to walk"
+        }
+       ]
+      },
+      {
+       "words": "a man",
+       "at": 19,
+       "gives": "MAN",
+       "note": "a man is simply an adult male"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone on foot returned, taking care to avoid a slumbering person.",
+     "definitionFit": "The word comes from the French for sleep and describes something inactive or in slumber."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "around"
+    }
+   }
   },
   {
    "number": 17,
@@ -319,7 +942,40 @@
     "text": "One is glad to be so close",
     "enumeration": "9"
    },
-   "solution": "ALONGSIDE"
+   "solution": "ALONGSIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "close",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to be so",
+       "at": 12,
+       "note": "to be so means to become like this, so the letters turn into a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One is glad",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is happy at being near a loved one.",
+     "walkthrough": "'So close' reads as one phrase, but 'so' belongs with the words before it.",
+     "definitionFit": "A boat that is next to a quay is close by it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "so"
+    }
+   }
   },
   {
    "number": 18,
@@ -333,7 +989,35 @@
     "text": "Fireproof third-party",
     "enumeration": "8"
    },
-   "solution": "ABEDNEGO"
+   "solution": "ABEDNEGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fireproof third-party",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fireproof third-party",
+       "at": 0,
+       "note": "the third person named in a biblical trio who came through flames unharmed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An insurance policy covers fire and other people's claims.",
+     "walkthrough": "It sounds like 'third party, fire and theft', a British motor insurance policy. The trio is in the Book of Daniel, thrown into Nebuchadnezzar's furnace.",
+     "definitionFit": "He is named after Shadrach and Meshach, and survived the fiery furnace with them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "third-party"
+    }
+   }
   },
   {
    "number": 19,
@@ -353,7 +1037,35 @@
      }
     ]
    },
-   "solution": "BUSSTOP"
+   "solution": "BUSSTOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stage at which one may get on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Stage at which one may get on",
+       "at": 0,
+       "note": "a stage can be a point on a public transport route, and getting on can be boarding"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An actor has found the theatre where a career can flourish.",
+     "walkthrough": "'Stage' suggests a theatre or a phase of life, and 'get on' suggests making progress; here one is a point on a route and the other is climbing aboard.",
+     "definitionFit": "It is the place on a road where passengers wait and board."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Stage"
+    }
+   }
   },
   {
    "number": 20,
@@ -367,7 +1079,43 @@
     "text": "Take off a ring, we hear",
     "enumeration": "4"
    },
-   "solution": "PEEL"
+   "solution": "PEEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Take off",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "PEEL",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 17,
+       "note": "we hear means a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a ring",
+       "at": 9,
+       "gives": "PEAL",
+       "note": "a peal is a ringing of bells"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to remove a piece of jewellery.",
+     "walkthrough": "'Take off a ring' suggests jewellery, but the ring is a noise made by bells.",
+     "definitionFit": "To remove skin or an outer layer is to take it off."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ring"
+    }
+   }
   },
   {
    "number": 21,
@@ -381,7 +1129,43 @@
     "text": "He brought fresh weight to laws of motion",
     "enumeration": "6"
    },
-   "solution": "NEWTON"
+   "solution": "NEWTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He brought fresh weight to laws of motion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "fresh",
+       "at": 11,
+       "gives": "NEW",
+       "note": "something fresh is new"
+      },
+      {
+       "words": "weight",
+       "at": 17,
+       "gives": "TON",
+       "note": "a ton is a unit of weight"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A scientist gave added authority to the rules of physics.",
+     "walkthrough": "The whole clue describes the man, and two words in its middle also supply the letters. Weight is apt too, since he explained gravity.",
+     "definitionFit": "Sir Isaac formulated the three laws of motion and the theory of gravity."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "weight"
+    }
+   }
   },
   {
    "number": 21,
@@ -395,7 +1179,61 @@
     "text": "Can turn on speed to make the land more productive",
     "enumeration": "7"
    },
-   "solution": "NITRATE"
+   "solution": "NITRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to make the land more productive",
+      "at": 18,
+      "note": "this gives a purpose, so it describes a substance by what it is spread for"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 9,
+       "note": "on means attached to, so one piece is joined to another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turn",
+         "at": 4,
+         "note": "turn means go the other way about, so what it points at is read from its end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Can",
+         "at": 0,
+         "gives": "TIN",
+         "note": "a can is a tin, a metal food container"
+        }
+       ]
+      },
+      {
+       "words": "speed",
+       "at": 12,
+       "gives": "RATE",
+       "note": "rate is a measure of how fast something goes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A farmer could switch to a faster method to improve the yield.",
+     "walkthrough": "'Can' looks like a verb, but it is a metal container.",
+     "definitionFit": "It is a chemical salt widely used as fertiliser to increase crops."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Can"
+    }
+   }
   },
   {
    "number": 22,
@@ -406,10 +1244,31 @@
    },
    "length": 6,
    "clue": {
-    "text": "Emphasise caused by overworking",
+    "text": "Emphasise it may be caused by overworking",
     "enumeration": "6"
    },
-   "solution": "STRESS"
+   "solution": "STRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Emphasise",
+      "at": 0,
+      "meaning": "a verb: to give a point or a syllable extra weight"
+     },
+     {
+      "text": "it may be caused by overworking",
+      "at": 10,
+      "meaning": "a noun: the mental strain that too much work can bring"
+     }
+    ],
+    "explanation": {
+     "surface": "The dangers of doing too much work should be underlined.",
+     "definitionFit": "As a verb it means underline or accentuate, and as a noun it is strain or anxiety."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -433,7 +1292,40 @@
      }
     ]
    },
-   "solution": "DAYOFREST"
+   "solution": "DAYOFREST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sunday",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Possibly",
+       "at": 0,
+       "note": "possibly says the letters could take another arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "stayed for",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A guest may have remained until the end of the weekend.",
+     "walkthrough": "'For' looks like a joining word, but its letters are needed too.",
+     "definitionFit": "In the Christian tradition it is the Sabbath, when no work is done."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "for"
+    }
+   }
   },
   {
    "number": 24,
@@ -447,7 +1339,49 @@
     "text": "Shouts out agreement about a fifty-fifty arrangement",
     "enumeration": "5"
    },
-   "solution": "YELLS"
+   "solution": "YELLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shouts out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 21,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "agreement",
+       "at": 11,
+       "gives": "YES",
+       "note": "saying yes expresses agreement"
+      },
+      {
+       "words": "a fifty-fifty arrangement",
+       "at": 27,
+       "gives": "LL",
+       "note": "L is the Roman numeral for fifty, and here two of them stand side by side"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone loudly announces a deal to share things equally.",
+     "walkthrough": "'Fifty-fifty' looks like equal shares, but it is to be taken as two numbers.",
+     "definitionFit": "Both mean cries loudly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fifty-fifty"
+    }
+   }
   },
   {
    "number": 25,
@@ -461,7 +1395,40 @@
     "text": "Understand it is a number less than 10",
     "enumeration": "5"
    },
-   "solution": "DIGIT"
+   "solution": "DIGIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a number less than 10",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Understand",
+       "at": 0,
+       "gives": "DIG",
+       "note": "to dig something is dated slang for understanding or appreciating it"
+      },
+      {
+       "words": "it",
+       "at": 11,
+       "gives": "IT"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pupil is told to grasp that the figure is in single figures.",
+     "walkthrough": "'Understand it' reads as an instruction to the solver, but it is a hip phrase of the 1960s.",
+     "definitionFit": "Any single numeral from 0 to 9 fits this description."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Understand"
+    }
+   }
   },
   {
    "number": 25,
@@ -475,7 +1442,47 @@
     "text": "Gloomy doctor has a listener",
     "enumeration": "5"
    },
-   "solution": "DREAR"
+   "solution": "DREAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gloomy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "has",
+       "at": 14,
+       "note": "has means possesses, so the first piece has the next one attached to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "doctor",
+       "at": 7,
+       "gives": "DR"
+      },
+      {
+       "words": "a listener",
+       "at": 18,
+       "gives": "EAR",
+       "note": "an ear is the organ that listens"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A miserable physician has found somebody to hear his troubles.",
+     "walkthrough": "The listener is not a person but a part of the body.",
+     "definitionFit": "It is a poetic word for bleak or dismal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "listener"
+    }
+   }
   },
   {
    "number": 26,
@@ -489,7 +1496,40 @@
     "text": "Cake made by Claire",
     "enumeration": "6"
    },
-   "solution": "ECLAIR"
+   "solution": "ECLAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cake",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "made by",
+       "at": 5,
+       "note": "made by means constructed from, so the letters are ingredients to be put together afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Claire",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman has been doing some baking.",
+     "walkthrough": "Claire looks like the baker, but she is the ingredients.",
+     "definitionFit": "It is a finger of choux pastry filled with cream and topped with icing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Claire"
+    }
+   }
   },
   {
    "number": 27,
@@ -509,7 +1549,35 @@
      }
     ]
    },
-   "solution": "DATELINE"
+   "solution": "DATELINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You may lose a whole day going over it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "You may lose a whole day going over it",
+       "at": 0,
+       "note": "going over can mean travelling across, and the day is lost from the calendar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Checking some long piece of work could waste an entire day.",
+     "walkthrough": "'Going over it' suggests painstaking review; it is really a journey across the Pacific, where travellers heading west skip a day on the calendar.",
+     "definitionFit": "Crossing this boundary near the 180th meridian westwards moves the calendar on by a day."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "over"
+    }
+   }
   },
   {
    "number": 28,
@@ -523,7 +1591,51 @@
     "text": "Love duets translated and put out",
     "enumeration": "6"
    },
-   "solution": "OUSTED"
+   "solution": "OUSTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "put out",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Love",
+       "at": 0,
+       "gives": "O",
+       "note": "love is a score of nothing in tennis, written as O"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "translated",
+         "at": 11,
+         "note": "translated means turned into another form, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "duets",
+         "at": 5
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Romantic songs for two are published in another language.",
+     "walkthrough": "'Put out' suggests publishing, but here it means thrown out.",
+     "definitionFit": "Someone expelled or driven from a position has been put out of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Love"
+    }
+   }
   },
   {
    "number": 29,
@@ -537,7 +1649,48 @@
     "text": "Perfect lady about fifty",
     "enumeration": "8"
    },
-   "solution": "PEERLESS"
+   "solution": "PEERLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Perfect",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 13,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lady",
+       "at": 8,
+       "gives": "PEERESS",
+       "note": "a peeress is a titled woman, such as a countess or baroness"
+      },
+      {
+       "words": "fifty",
+       "at": 19,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ideal woman is roughly fifty years old.",
+     "walkthrough": "'About fifty' looks like the lady's age, but 'about' does not mean roughly.",
+     "definitionFit": "Something without equal or rival is of the highest quality."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   }
  ]
 }
