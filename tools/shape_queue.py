@@ -254,8 +254,8 @@ def _with_kept(pid, listed_by, kept_by):
 _pending_cache = {}
 
 
-def pending():
-    """{puzzle id: {clue key ("22a"): reason}} for the rows not yet tried."""
+def _untried():
+    """{puzzle id: {clue key: reason}} for the rows not yet tried, before any series exemption."""
     rs = rows()
     sha = code_sha()
     if _pending_cache.get("rows") is not rs or _pending_cache.get("sha") != sha:  # rows() returns one list per file version
@@ -265,11 +265,25 @@ def pending():
                 continue
             pid, _, clue = r["id"].partition("#")
             reason = model_reason(r.get("reason", ""))
-            if not reason or exempt_reason(pid, reason):
-                continue
-            out.setdefault(pid, {})[clue] = reason
-        _pending_cache.update(rows=rs, out=out, sha=sha)
-    return _pending_cache["out"]
+            if reason:
+                out.setdefault(pid, {})[clue] = reason
+        _pending_cache.clear()
+        _pending_cache.update(rows=rs, untried=out, sha=sha)
+    return _pending_cache["untried"]
+
+
+def _redone(pid, want, puzzle=None):
+    """`want` ({clue key: reason}) less the rows the puzzle's conventions exempt."""
+    return {clue: why for clue, why in want.items() if not exempt_reason(pid, why, puzzle)}
+
+
+def pending():
+    """{puzzle id: {clue key ("22a"): reason}} for the rows not yet tried. It reads the puzzles of
+    the whole queue to judge their exemptions: a check of one puzzle asks flagged()."""
+    untried = _untried()
+    if "pending" not in _pending_cache:
+        _pending_cache["pending"] = {pid: left for pid, want in untried.items() if (left := _redone(pid, want))}
+    return _pending_cache["pending"]
 
 
 def release(cause):
@@ -494,8 +508,9 @@ def flagged(puzzle):
     """{entry id ("22-across"): reason} for this puzzle's pending clues, less the
     stale ones (settled(): no detector the row names fires on the tree now), so
     the burn's bag and a run skip them without the file being rewritten under it;
-    tools/prune_shape_queue.py drops the rows."""
-    got = _by_entry(puzzle, pending().get(puzzle.get("id")))
+    tools/prune_shape_queue.py drops the rows. Reads no other puzzle."""
+    pid = puzzle.get("id")
+    got = _by_entry(puzzle, _redone(pid, _untried().get(pid, {}), puzzle))
     by_id = {entry_id(e): e for e in puzzle.get("entries") or []}
     return {k: why for k, why in got.items() if not settled(by_id[k], why, puzzle)}
 

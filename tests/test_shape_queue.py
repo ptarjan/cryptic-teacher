@@ -243,6 +243,16 @@ check("releasing a cause names its rows", Q.release("link-phrase") == ["m-1#1a"]
 check("... and puts them back untried, the other cause's kept", Q.load_all() == [
     {"id": "m-1#1a", "reason": "x"}, {"id": "m-2#2d", "reason": "yy", "cause": "no-indicator"}])
 check("... so a run takes them", Q.pending() == {"m-1": {"1a": "x"}})
+# flagged() judges one puzzle's own rows, from the puzzle in hand: it looks up no file, its own or another row's.
+def no_lookup(pid):
+    raise AssertionError(f"flagged() looked up {pid}")
+real_style, Q._style_of_id = Q._style_of_id, no_lookup
+Q.PATH.write_text(json.dumps([{"id": "times-1#1a", "reason": "delStraddle: x"},
+                              {"id": "azed-1#1a", "reason": "delStraddle: x"}]))
+check("a check of one puzzle reads no other row's puzzle", Q.flagged({"id": "m-1", "entries": []}) == {})
+check("... and its own exemption is judged from the puzzle given",
+      Q.flagged({"id": "azed-1", "entries": [{"number": 1, "direction": "across"}]}) == {})
+Q._style_of_id = real_style
 
 # fix_shape_suspects: a dry run writes nothing; --apply touches only the rows it fixed.
 import fix_shape_suspects as FX

@@ -21,6 +21,7 @@ import argparse
 import copy
 import json
 import sys
+import traceback
 from pathlib import Path
 
 import annotate_check
@@ -126,6 +127,13 @@ def has_unannotated(path):
                and (e.get("clue") or {}).get("text") for e in entries)
 
 
+def failure(err):
+    """The error and the line of tools/ it came from: what raised may have been reading some other
+    file than the puzzle the message is about."""
+    at = [f for f in traceback.extract_tb(err.__traceback__) if Path(f.filename).parent.name == "tools"][-1]
+    return f"{type(err).__name__} at {Path(at.filename).name}:{at.lineno}: {err}"
+
+
 def main(argv):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("paths", nargs="*", help="puzzle files (default: every puzzle)")
@@ -155,10 +163,10 @@ def main(argv):
             puzzle = fetch_puzzle.read_puzzle_file(path)
             got = prefill_puzzle(puzzle)
         except (OSError, ValueError, SystemExit) as err:
-            print(f"{path}: skipped: {type(err).__name__}: {err}", file=sys.stderr)
+            print(f"{path}: skipped: {failure(err)}", file=sys.stderr)
             continue
         except Exception as err:  # one odd puzzle must not end a corpus run
-            print(f"{path}: {type(err).__name__}: {err}", file=sys.stderr)
+            print(f"{path}: {failure(err)}", file=sys.stderr)
             continue
         if not got:
             continue
