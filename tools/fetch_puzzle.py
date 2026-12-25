@@ -3349,7 +3349,11 @@ def merge_annotations(new_puzzle, old_puzzle):
 
     # With the recovered clues back, an annotation crosses only to the same
     # words: a clue the paper corrected is re-annotated, not explained by notes
-    # quoting the text it replaced.
+    # quoting the text it replaced. The fetched clues take the stored spelling of
+    # a dash and an ellipsis first: an annotation quotes that spelling, its
+    # offsets count it, and one carried onto the page's own " – " is dropped at
+    # the write as quoting words the clue has not got.
+    new_puzzle["entries"] = dashes.normalise(new_puzzle)["entries"]
     old = {entry_id(e): e for e in old_puzzle.get("entries", [])}
     for e in new_puzzle["entries"]:
         held = old.get(entry_id(e))

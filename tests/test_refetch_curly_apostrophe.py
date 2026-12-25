@@ -42,3 +42,20 @@ if curled >= 4 and kept == held:
 else:
     print(f"FAIL: {curled} curly clues, kept {kept} of {held} annotations")
     sys.exit(1)
+
+# The same for a dash and an ellipsis: the page serves " – " and "...", we store
+# " — " and "…", and an annotation quoting across one is kept, offsets right.
+STORED = "Doubt — in making signs… perhaps"
+def one(text, **more):
+    return {"id": "cryptic-1", "entries": [{"number": 1, "direction": "across", "length": 8,
+            "clue": {"text": text, "enumeration": "8"}, "solution": "WAVERING", **more}]}
+ann = {"definitions": [{"text": "Doubt — in making signs… perhaps", "at": 0}],
+       "wordplay": {"op": "hidden", "indicators": [{"text": "perhaps", "at": STORED.index("perhaps")}]}}
+for served in ("Doubt – in making signs... perhaps", "Doubt -- in making signs... perhaps"):
+    stored, page = one(STORED, annotation=copy.deepcopy(ann)), one(served)
+    fetcher.merge_annotations(page, stored)
+    got = fetcher.drop_stale_annotations(page, fetcher.written_against(stored))["entries"][0]
+    if got["clue"]["text"] != STORED or got.get("annotation") != ann:
+        print(f"FAIL: {served!r} re-fetched as {got}")
+        sys.exit(1)
+    print(f"ok: {served!r} keeps its annotation")
