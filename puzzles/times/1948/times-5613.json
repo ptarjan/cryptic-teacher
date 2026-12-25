@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -536,8 +537,9 @@
    },
    "solution": "LINEAR",
    "annotationWithheld": {
-    "why": "clue held as 'A liner in real rebuilding': both 'A liner' and 'in real' rearrange to LINEAR and no word defines it, so the wordplay is given twice and the schema holds only one",
-    "clue": "A liner in real rebuilding"
+    "why": "Clue as held: 'A liner in real rebuilding'. 'A liner' and 'in real' are each a full anagram of LINEAR sharing the one indicator 'rebuilding', and no word defines the answer. wordplayOnly was tried: with one expression it refuses the unused words, and with both expressions the check demands a definition (alsoWordplay).",
+    "clue": "A liner in real rebuilding",
+    "answer": "LINEAR"
    }
   },
   {
@@ -697,35 +699,22 @@
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "of",
-       "at": 9,
-       "note": "made of, or composed of: the answer is formed out of these letters in a new order"
-      }
-     ],
      "parts": [
       {
-       "words": "airs in",
-       "at": 12
-      },
-      {
-       "words": "B",
-       "at": 20
-      },
-      {
-       "words": "C",
-       "at": 22
+       "words": "airs in B C",
+       "at": 12,
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
     "explanation": {
-     "surface": "A musician writes tunes in two musical keys.",
-     "walkthrough": "'of' (composed of) rearranges AIRS IN plus B and C, the letters doubling as musical keys. The Russian composer Alexander SCRIABIN results.",
-     "definitionFit": "Alexander Scriabin was a Russian composer and pianist of the early twentieth century."
+     "surface": "A musician writes tunes in two different keys.",
+     "walkthrough": "'B C' suggests musical keys or an ancient date, but these are just letters. The composer is Russian, and his name has other English spellings.",
+     "definitionFit": "Alexander of this surname was a Russian who wrote piano sonatas and 'The Poem of Ecstasy'."
     },
     "features": {
-     "aptDefinition": false
+     "aptDefinition": false,
+     "misdirectedWord": "airs"
     }
    }
   },

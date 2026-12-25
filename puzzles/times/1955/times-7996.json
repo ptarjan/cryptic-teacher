@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -215,9 +216,45 @@
     "enumeration": "5"
    },
    "solution": "ROMIC",
-   "annotationWithheld": {
-    "why": "Old bird divided. about Arabian Nights: ROC around M+I (a thousand and one) gives the letters, but every word is wordplay and no clue word defines the obscure answer",
-    "clue": "Old bird divided. about Arabian Nights"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "divided",
+       "at": 9,
+       "note": "something divided is split into two parts, leaving a gap between them"
+      },
+      {
+       "text": "about",
+       "at": 18,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Old bird",
+       "at": 0,
+       "gives": "ROC",
+       "note": "the roc is the giant bird of legend in the tales of Sinbad"
+      },
+      {
+       "words": "Arabian Nights",
+       "at": 24,
+       "gives": "MI",
+       "note": "the tales are also called the Thousand and One Nights, and MI is 1001 in Roman numerals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ancient bird is in two minds over a book of Eastern tales.",
+     "walkthrough": "Nothing in the clue defines the answer, a system of phonetic writing devised by Henry Sweet. The bird itself comes from the same book of tales."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "divided"
+    }
    }
   },
   {
@@ -766,34 +803,28 @@
    "annotation": {
     "definitions": [
      {
-      "text": "Ada rang from here",
-      "at": 0
+      "text": "here",
+      "at": 14
      }
     ],
     "wordplay": {
      "op": "anagram",
-     "indicators": [
-      {
-       "text": "from",
-       "at": 9,
-       "note": "from signals the answer is made out of the letters given, rearranged"
-      }
-     ],
      "parts": [
       {
        "words": "Ada rang",
-       "at": 0
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
       }
      ]
     },
-    "andLit": true,
     "explanation": {
-     "surface": "A woman telephoned from a certain place.",
-     "walkthrough": "'from' signals that the letters of ADA RANG are reworked; the whole clue says where Ada made her call.",
-     "definitionFit": "The Spanish city of the Alhambra is the place from which Ada made her call."
+     "surface": "A woman called Ada made a telephone call from this place.",
+     "walkthrough": "'Here' says only that the answer is a place, so the letters of the caller and her call must do the work.",
+     "definitionFit": "It is a city in southern Spain, home of the Alhambra, so it is a place someone might telephone from."
     },
     "features": {
-     "aptDefinition": false
+     "aptDefinition": false,
+     "misdirectedWord": "rang"
     }
    }
   },
