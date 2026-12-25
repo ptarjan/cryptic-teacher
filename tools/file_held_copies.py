@@ -24,6 +24,13 @@ typed ones.
 
     python3 tools/file_held_copies.py --typed typed/c0 --out c0.jsonl                       # judge, print the differing clues
     python3 tools/file_held_copies.py --typed typed/c0 --second second/c0 --out c0.jsonl --file
+
+--one-clue FILE files the copies that lack exactly one clue, typed twice by eye: FILE is {"<id>": [line, line]}, each
+line "A 22 the clue (7)" from a reader who saw only the print. The two must agree letter for letter (spacing and quote
+style apart), name the missing light and carry a count that fits it. The other clues are the machine's and go through the
+read's own steps, the right-edge refusal included; decide() must leave the typed words standing.
+
+    python3 tools/file_held_copies.py --one-clue pairs.json --out one.jsonl [--file]
 """
 import argparse
 import collections
@@ -184,15 +191,50 @@ def typed_copy(fa, copy_, clues):
     return puzzle, None
 
 
+def exact(text):
+    """A reading's characters but for spacing and the style of its quotes: two readers' lines alike in them agree."""
+    import dashes
+    return re.sub(r"\s+", "", re.sub("[\u2018\u2019\u201c\u201d\"`\u00b4]", "'", dashes.normal(text)))
+
+
+def one_clue(copy_, lines):
+    """(the copy with its one missing clue typed, {its light}, None) from two readers' lines, or (None, None, why not)."""
+    import dashes
+    import enumeration
+    import quotes
+    missing = [e for e in copy_["entries"] if (e.get("clue") or {}).get("missing")]
+    if len(missing) != 1:
+        return None, None, f"gate: the copy lacks {len(missing)} clues, not one"
+    light = light_of(missing[0])
+    found = [TYPED.match(line.strip()) for line in lines]
+    if len(found) != 2 or not all(found):
+        return None, None, "held: not two readings of a clue"
+    if any(f"{int(m.group(2))}-{'across' if m.group(1) == 'A' else 'down'}" != light for m in found):
+        return None, None, f"gate: a reading is of another light than {light}"
+    if any(c in line for line in lines for c in "{}"):
+        return None, None, "held: unread letters"
+    (text, count), second = (enumeration.split(dashes.normal(" ".join(m.group(3).split()))) for m in found)
+    if (exact(text or ""), count) != (exact(second[0] or ""), second[1]):
+        return None, None, "held: the two readings differ"
+    if not text or not count:
+        return None, None, "gate: no printed count, or no words"
+    if sum(enumeration.counts(count)) != missing[0].get("length"):
+        return None, None, "gate: the count does not fit the light"
+    puzzle = copy.deepcopy(copy_)
+    next(e for e in puzzle["entries"] if light_of(e) == light)["clue"] = {"text": quotes.straight(text), "enumeration": count}
+    return puzzle, {light}, None
+
+
 def judge(fa, commit_of, pid, copy_, found, held, dry_run, typed=False):
     """(row, verdict) of the copy `copy_` of puzzle `pid` put through the read's steps; the row's "result" is "files", "held"
-    (not whole) or why the write was not made. `typed`: the clues are a reader's off the page, so no cached line mends them."""
+    (not whole) or why the write was not made. `typed` True: the clues are a reader's off the page, so no cached line mends
+    them; a set of lights: those clues are a reader's and keep their words, the rest are judged as a read's."""
     import series as series_meta
     edition, was, *_ = found
     series = series_meta.parse_id(pid)[0]
     verdict = {k: v for k, v in was.items() if k not in DERIVED}
     d, hit = fa.CACHE / edition, {"number": was["number"]}
-    if typed:
+    if typed is True:
         verdict.pop("clipped", None)  # a mark of the machine's reading window
         puzzle = copy.deepcopy(copy_)
     else:
@@ -226,7 +268,7 @@ def judge(fa, commit_of, pid, copy_, found, held, dry_run, typed=False):
     else:
         result = "held"
     if typed:
-        lost = sorted(k for k, (was_, now) in changed.items() if words(was_) != words(now))
+        lost = sorted(k for k, (was_, now) in changed.items() if (typed is True or k in typed) and words(was_) != words(now))
         if result == "files" and lost:
             result = f"held: decide() would change the typed words of {lost}"
         elif result == "held":
@@ -274,7 +316,7 @@ def dated_judge(fa, commit_of, ledger, pid, puzzle, found, held, dated, rows, fi
         if not mine:
             return None
         got, _ = judge(fa, commit_of, pid, puzzle, found, held, True, typed)
-        if got["result"] == "files" and not typed:
+        if got["result"] == "files" and typed is not True:
             got["result"] = right_edge(fa, edition, was, hit) or "files"
         if got["result"] == "files" and date and dated[series].get(date[:10], puzzle.get("number")) != puzzle.get("number"):
             got["result"] = f"date already filed as {series}-{dated[series][date[:10]]}"
@@ -318,10 +360,12 @@ def file_typed(args, fa, commit_of):
     import sharded_table
     from fetch_puzzle import puzzle_path
     second = {p.stem: p for folder in args.second or () for p in sorted(folder.glob("*.txt"))}
-    pages = {p.stem: p for folder in args.typed for p in sorted(folder.glob("*.txt"))}
+    pairs = json.loads(args.one_clue.read_text(encoding="utf-8")) if args.one_clue else {}
+    pages = {p.stem: p for folder in args.typed or () for p in sorted(folder.glob("*.txt"))} or dict.fromkeys(pairs)
     found, filed = verdicts(fa), filed_ids(fa.ROOT)
     differ = args.out.with_name(args.out.name + ".differ")
-    differ.mkdir(parents=True, exist_ok=True)
+    if not pairs:
+        differ.mkdir(parents=True, exist_ok=True)
     held, dated, rows, table = {}, {}, {}, {}
     ledger = fa.CACHE / "filed.jsonl"
     for pid, path in sorted(pages.items()):
@@ -339,26 +383,33 @@ def file_typed(args, fa, commit_of):
             if copy_.get("number") != found[pid][1]["number"] or (copy_.get("source") or {}).get("acquiredBy") != fa.TOOL:
                 row["result"] = "gate: the held copy is not the ledger verdict's puzzle"
                 continue
-            clues, why = typed_clues([path, *([second[pid]] if pid in second else [])])
-            if why:
-                row["result"] = why
-                continue
-            lines = differing(copy_, clues)
-            row["differ"] = len(lines)
-            if lines:
-                (differ / f"{pid}.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
-                print(f"== {pid}: {len(lines)} clues differ from the machine's", *lines, sep="\n")
-            puzzle, why = typed_copy(fa, copy_, clues)
+            if pairs:
+                row["readings"], typed = pairs[pid], True
+                puzzle, typed, why = one_clue(copy_, pairs[pid])
+            else:
+                clues, why = typed_clues([path, *([second[pid]] if pid in second else [])])
+                if why:
+                    row["result"] = why
+                    continue
+                lines = differing(copy_, clues)
+                row["differ"] = len(lines)
+                if lines:
+                    (differ / f"{pid}.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+                    print(f"== {pid}: {len(lines)} clues differ from the machine's", *lines, sep="\n")
+                puzzle, why = typed_copy(fa, copy_, clues)
+                typed = True
             if why:
                 row["result"] = why
                 continue
             row["edition"] = found[pid][0]
-            if dated_judge(fa, commit_of, ledger, pid, puzzle, found[pid], held, dated, rows, args.file, row, True) is None:
+            if dated_judge(fa, commit_of, ledger, pid, puzzle, found[pid], held, dated, rows, args.file, row, typed) is None:
                 row["result"] = "the page is being read: run again"
                 continue
             if row["result"] == "filed":
                 written = json.loads(puzzle_path(series, copy_["number"]).read_text())
                 new = scan_rows(pid, copy_, written)
+                if typed is not True:  # the other clues' changes are cached lines' mends, not words typed off the scan
+                    new = {k: v for k, v in new.items() if k.split("/")[1] in typed}
                 sharded_table.update("source_clue_wrong", new)
                 table.update(new)
         except Exception as e:  # one bad page is a row, not the end of the run
@@ -367,7 +418,8 @@ def file_typed(args, fa, commit_of):
     for r in rows.values():
         print(r["id"], r["result"])
     tally = collections.Counter(r["result"].split(":")[0].split(" as ")[0] for r in rows.values())
-    print(f"{len(rows)} typed pages: {dict(tally)}; {len(table)} source_clue_wrong rows; differing clues in {differ}")
+    print(f"{len(rows)} typed pages: {dict(tally)}; {len(table)} source_clue_wrong rows"
+          + ("" if pairs else f"; differing clues in {differ}"))
 
 
 def main(argv=None):
@@ -376,6 +428,7 @@ def main(argv=None):
     ap.add_argument("--file", action="store_true", help="write the puzzles (default: list only, nothing written)")
     ap.add_argument("--typed", type=Path, action="append", help="folders of <id>.txt clues typed off the page")
     ap.add_argument("--second", type=Path, action="append", help="folders whose <id>.txt lines overlay --typed's")
+    ap.add_argument("--one-clue", type=Path, help='{id: [line, line]}: the one missing clue, typed twice')
     ap.add_argument("--ids", type=Path, help="a JSON list of puzzle ids to judge, only")
     ap.add_argument("--series", action="append", help="only these series")
     ap.add_argument("--most-bad", type=int, default=4, help="skip a copy with more blank or suspect lights than this")
@@ -390,7 +443,7 @@ def main(argv=None):
 
     def commit_of(series, dry_run):
         return edition_commit.writer(None, series, None, dry_run=dry_run)
-    if args.typed:
+    if args.typed or args.one_clue:
         return file_typed(args, fa, commit_of)
     start = time.monotonic()
     rows = {}

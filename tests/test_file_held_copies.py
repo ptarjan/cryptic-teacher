@@ -84,3 +84,14 @@ def test_a_reads_derived_marks_are_judged_again():
 if __name__ == "__main__":
     import _calls
     _calls.run(globals())
+
+
+def test_one_clue_needs_two_like_readings_of_the_missing_light_with_a_fitting_count():
+    copy_ = {"entries": [{"number": 1, "direction": "across", "length": 5, "clue": {"missing": True}},
+                         {"number": 2, "direction": "down", "length": 4, "clue": {"text": "Kept", "enumeration": "4"}}]}
+    puzzle, typed, why = held.one_clue(copy_, ["A 1 \u201cOdd\u201d one (5)", "A 1 \"Odd\"  one (5)."])
+    assert not why and typed == {"1-across"} and puzzle["entries"][0]["clue"] == {"text": '"Odd" one', "enumeration": "5"}
+    for lines, word in ((["A 1 Odd one (5)", "A 1 Old one (5)"], "differ"), (["A 1 Odd one (4)"] * 2, "fit"),
+                        (["D 2 Odd one (5)"] * 2, "another light"), (["A 1 Od{?} one (5)"] * 2, "unread"),
+                        (["A 1 Odd one"] * 2, "no printed count"), (["A 1 Odd one (5)", "NOT HERE"], "not two readings")):
+        assert word in held.one_clue(copy_, lines)[2], lines
