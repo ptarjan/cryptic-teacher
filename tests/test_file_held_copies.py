@@ -81,11 +81,6 @@ def test_a_reads_derived_marks_are_judged_again():
     assert {"cutClues", "wrote", "refusedWrite", "cutReply"} <= set(held.DERIVED)
 
 
-if __name__ == "__main__":
-    import _calls
-    _calls.run(globals())
-
-
 def test_one_clue_needs_two_like_readings_of_the_missing_light_with_a_fitting_count():
     copy_ = {"entries": [{"number": 1, "direction": "across", "length": 5, "clue": {"missing": True}},
                          {"number": 2, "direction": "down", "length": 4, "clue": {"text": "Kept", "enumeration": "4"}}]}
@@ -95,3 +90,10 @@ def test_one_clue_needs_two_like_readings_of_the_missing_light_with_a_fitting_co
                         (["D 2 Odd one (5)"] * 2, "another light"), (["A 1 Od{?} one (5)"] * 2, "unread"),
                         (["A 1 Odd one"] * 2, "no printed count"), (["A 1 Odd one (5)", "NOT HERE"], "not two readings")):
         assert word in held.one_clue(copy_, lines)[2], lines
+    odd = held.one_clue(copy_, ["A 1 One between 135\u00b0 and 45\u00b0 (5)"] * 2)[0]["entries"][0]["clue"]
+    assert odd["asPrinted"] == ["135\u00b0", "45\u00b0"]
+
+
+if __name__ == "__main__":
+    import _calls
+    _calls.run(globals())

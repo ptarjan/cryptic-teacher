@@ -201,6 +201,7 @@ def one_clue(copy_, lines):
     """(the copy with its one missing clue typed, {its light}, None) from two readers' lines, or (None, None, why not)."""
     import dashes
     import enumeration
+    import ocr_clues
     import quotes
     missing = [e for e in copy_["entries"] if (e.get("clue") or {}).get("missing")]
     if len(missing) != 1:
@@ -221,7 +222,11 @@ def one_clue(copy_, lines):
     if sum(enumeration.counts(count)) != missing[0].get("length"):
         return None, None, "gate: the count does not fit the light"
     puzzle = copy.deepcopy(copy_)
-    next(e for e in puzzle["entries"] if light_of(e) == light)["clue"] = {"text": quotes.straight(text), "enumeration": count}
+    clue = {"text": quotes.straight(text), "enumeration": count}
+    # two readers of the picture set an odd token alike ("135\u00b0", a pun's repeat): the print's own, not a machine's misread
+    if odd := list(dict.fromkeys(raw for raw, why in ocr_clues.suspect(clue["text"]) if why != "a stray letter")):
+        clue["asPrinted"] = odd
+    next(e for e in puzzle["entries"] if light_of(e) == light)["clue"] = clue
     return puzzle, {light}, None
 
 
