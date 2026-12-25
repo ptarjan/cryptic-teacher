@@ -15,8 +15,90 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-25",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 17 answers the paper printed",
+  "printed": {
+   "3-down": "SAVE",
+   "5-down": "TOLL",
+   "7-down": "BABYSITTING",
+   "8-down": "CANDLESTICK",
+   "9-across": "GALA",
+   "11-across": "DYED",
+   "13-down": "CAUTIOUSMAN",
+   "19-across": "STET",
+   "20-across": "ACTED",
+   "20-down": "ASHAMED",
+   "21-down": "DANDIES",
+   "23-across": "SATANIC",
+   "24-across": "HOST",
+   "27-down": "OSLO",
+   "28-across": "IMPERIALISM",
+   "29-across": "AJAR",
+   "30-across": "ADDRESSBOOK"
+  },
+  "looked": {
+   "2-down": {
+    "answer": "REED",
+    "sure": 82,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "CUTTING",
+    "sure": 97,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "OBVIOUS",
+    "sure": 98,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "VELVETGLOVE",
+    "sure": 99,
+    "flag": false
+   },
+   "12-down": {
+    "answer": "CROPOFWHEAT",
+    "sure": 95,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "GULCH",
+    "sure": 98,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "BUSRIDE",
+    "sure": 96,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "BLUES",
+    "sure": 96,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "GULLS",
+    "sure": 97,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "PATH",
+    "sure": 95,
+    "flag": false
+   },
+   "25-down": {
+    "answer": "BEAR",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +111,12 @@
    "clue": {
     "text": "No course tip for the trial openers",
     "enumeration": "11"
+   },
+   "solution": "PROSECUTION",
+   "annotationWithheld": {
+    "why": "'No course tip for the trial openers': 'No course tip' is a letter-perfect anagram of the answer and 'the trial openers' defines it, but no word signals the anagram ('tip' is itself fodder)",
+    "clue": "No course tip for the trial openers",
+    "answer": "PROSECUTION"
    }
   },
   {
@@ -42,6 +130,30 @@
    "clue": {
     "text": "Plant that can make an aural appeal",
     "enumeration": "4"
+   },
+   "solution": "REED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plant",
+      "at": 0,
+      "meaning": "a tall, grassy growth of the water's edge"
+     },
+     {
+      "text": "that can make an aural appeal",
+      "at": 6,
+      "meaning": "a vibrating strip in an oboe or clarinet, or a rustic pipe, which pleases the ear"
+     }
+    ],
+    "explanation": {
+     "surface": "A plant in the garden is somehow able to call out for help.",
+     "walkthrough": "'Aural appeal' suggests a cry for help or a sound-alike; here the appeal is that of music, which attracts the ear.",
+     "definitionFit": "One is a waterside grass; the other is the part of a woodwind instrument, or a simple pipe, that makes the music."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "appeal"
+    }
    }
   },
   {
@@ -56,7 +168,41 @@
     "text": "A broken vessel, but don't throw it away",
     "enumeration": "4"
    },
-   "solution": "SAVE"
+   "solution": "SAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "don't throw it away",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "broken",
+       "at": 2,
+       "note": "something broken is in pieces, so the letters come apart and are put together differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "vessel",
+       "at": 9,
+       "gives": "VASE",
+       "note": "a vase is a vessel for flowers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cracked pot is still worth keeping.",
+     "definitionFit": "To keep something for later use is the opposite of discarding it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "broken"
+    }
+   }
   },
   {
    "number": 4,
@@ -69,6 +215,35 @@
    "clue": {
     "text": "Wounding an acquaintance, possibly",
     "enumeration": "7"
+   },
+   "solution": "CUTTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wounding an acquaintance, possibly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Wounding an acquaintance, possibly",
+       "at": 0,
+       "note": "a blade wounds, but so does a social snub: to pretend not to see somebody you know"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody may be doing physical harm to a person they know.",
+     "walkthrough": "The injury may be purely social: in older British usage, to 'cut' an acquaintance is to refuse to recognise them in public.",
+     "definitionFit": "Slicing with a knife injures the body, and ignoring a person you know injures their feelings."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Wounding"
+    }
    }
   },
   {
@@ -83,7 +258,60 @@
     "text": "Much turned to fifty to sound",
     "enumeration": "4"
    },
-   "solution": "TOLL"
+   "solution": "TOLL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sound",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 12,
+       "note": "one thing turned to another is set up against it, so the next piece is added on"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turned",
+         "at": 5,
+         "note": "something turned faces the other way, so its letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Much",
+         "at": 0,
+         "gives": "LOT",
+         "note": "a lot is much, a large amount"
+        }
+       ]
+      },
+      {
+       "words": "fifty",
+       "at": 15,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A large amount was changed into fifty so that it would seem right.",
+     "walkthrough": "'Sound' could be an adjective meaning healthy; here it is a verb, what a bell does.",
+     "definitionFit": "A bell sounds when it rings out slowly, as at a funeral."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sound"
+    }
+   }
   },
   {
    "number": 6,
@@ -96,6 +324,33 @@
    "clue": {
     "text": "This should be quite clear to you",
     "enumeration": "7"
+   },
+   "solution": "OBVIOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This should be quite clear to you",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This should be quite clear to you",
+       "at": 0,
+       "note": "the clue describes the word itself: whatever needs no explaining is plain to see"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A speaker assures you that you ought to have understood by now.",
+     "walkthrough": "The clue is almost a straight definition, teasing the solver who has not yet seen the answer.",
+     "definitionFit": "Something plain and evident needs no explanation to be understood."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -116,7 +371,34 @@
      }
     ]
    },
-   "solution": "BABYSITTING"
+   "solution": "BABYSITTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Acting in loco parentis pro tem.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Acting in loco parentis pro tem.",
+       "at": 0,
+       "note": "two Latin tags in plain English: standing in the parents' place, for the time being, such as one evening"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has formally assumed a guardian's legal duties for a while.",
+     "walkthrough": "The Latin makes an evening's paid childminding sound like a legal appointment.",
+     "definitionFit": "Minding children while their mother and father are out is taking the parents' place temporarily."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Acting"
+    }
+   }
   },
   {
    "number": 8,
@@ -136,7 +418,35 @@
      }
     ]
    },
-   "solution": "CANDLESTICK"
+   "solution": "CANDLESTICK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Our forebears often had a dip in it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Our forebears often had a dip in it",
+       "at": 0,
+       "note": "a dip is also an old, cheap light, made by dipping a wick in tallow, and it needed a holder"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Our ancestors regularly went for a swim in some favourite pool.",
+     "walkthrough": "'Had a dip' suggests bathing; this dip is a tallow light, made by dipping a wick in melted fat.",
+     "definitionFit": "Before gas and electricity, a tallow dip stood in a holder of this kind to light the room."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dip"
+    }
+   }
   },
   {
    "number": 9,
@@ -150,7 +460,43 @@
     "text": "There is some delay in getting this show back",
     "enumeration": "4"
    },
-   "solution": "GALA"
+   "solution": "GALA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There is some delay in getting this show back",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "getting this show back",
+       "at": 23,
+       "note": "getting something back suggests its return, so the letters are read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "words": "There is some delay",
+       "at": 0,
+       "gives": "ALAG",
+       "note": "a lag is a delay, a period of falling behind"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A production is taking a long time to return to the stage.",
+     "walkthrough": "The whole clue is the wordplay, and 'this show' within it points to the answer: turn the show round and you find the delay.",
+     "definitionFit": "The show in question is a festive entertainment, and its name read the other way says there is a delay."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
+   }
   },
   {
    "number": 10,
@@ -169,6 +515,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "VELVETGLOVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tactful autocrats believe in having a firm hand in it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Tactful autocrats believe in having a firm hand in it",
+       "at": 0,
+       "note": "the proverbial iron hand is concealed by something soft, so that firmness looks like gentleness"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Diplomatic dictators like to keep strict control of affairs.",
+     "walkthrough": "'Having a hand in it' sounds like taking part; here the hand is literally inside something, as in the saying about an iron hand.",
+     "definitionFit": "The proverbial iron hand of a ruler is disguised by this soft covering, giving power a gentle look."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hand"
+    }
    }
   },
   {
@@ -183,7 +558,34 @@
     "text": "Given fresh colours, perhaps",
     "enumeration": "4"
    },
-   "solution": "DYED"
+   "solution": "DYED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Given fresh colours, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Given fresh colours, perhaps",
+       "at": 0,
+       "note": "the colours are tints, not flags: think of cloth or hair being treated"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A regiment may have been presented with a new flag.",
+     "walkthrough": "'Colours' suggests a regiment's flags; here they are simply hues.",
+     "definitionFit": "Cloth or hair that has been stained with a new hue has been given a fresh colour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "colours"
+    }
+   }
   },
   {
    "number": 12,
@@ -206,6 +608,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CROPOFWHEAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A contribution to the harvest",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A contribution to the harvest",
+       "at": 0,
+       "note": "one field's yield of a cereal forms part of what the farmer gathers in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone makes a donation to the church's harvest festival.",
+     "walkthrough": "'Contribution' suggests a gift, perhaps to a harvest festival; it is what one field of cereal adds to the total.",
+     "definitionFit": "The yield of one cereal is part of all that the farm gathers in at the end of summer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "contribution"
+    }
    }
   },
   {
@@ -226,7 +656,34 @@
      }
     ]
    },
-   "solution": "CAUTIOUSMAN"
+   "solution": "CAUTIOUSMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He will look before he leaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He will look before he leaps",
+       "at": 0,
+       "note": "the proverb 'look before you leap' advises prudence, and this person follows it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An athlete inspects the ground before making his jump.",
+     "walkthrough": "No jumping is involved: the clue applies the proverb 'look before you leap' to a person.",
+     "definitionFit": "Someone who obeys the proverb is careful and takes no risks without thinking first."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leaps"
+    }
+   }
   },
   {
    "number": 14,
@@ -239,6 +696,41 @@
    "clue": {
     "text": "A wet-bob boxing, and making plenty of noise too",
     "enumeration": "7"
+   },
+   "solution": "ROARING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "making plenty of noise too",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "boxing",
+       "at": 10,
+       "gives": "RING",
+       "note": "boxing means in a ring, so the other piece goes inside that word"
+      },
+      {
+       "words": "A wet-bob",
+       "at": 0,
+       "gives": "OAR",
+       "note": "a wet-bob is an Eton schoolboy who rows rather than playing cricket, and an oar can mean a rower"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rowing schoolboy takes up a noisier sport and shouts as he fights.",
+     "walkthrough": "'Wet-bob' is slang from Eton, the English public school, for a boy who rows; one who plays cricket is a 'dry-bob'.",
+     "definitionFit": "A lion, a crowd or an engine doing this is being very loud."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "boxing"
+    }
    }
   },
   {
@@ -252,6 +744,35 @@
    "clue": {
     "text": "A rift in the American scene",
     "enumeration": "5"
+   },
+   "solution": "GULCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A rift in the American scene",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A rift in the American scene",
+       "at": 0,
+       "note": "the rift is a physical one, a split in the landscape, and the word for it is chiefly American"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Political or social life in the United States is divided.",
+     "walkthrough": "'Rift' and 'scene' suggest a political quarrel; the scene is scenery and the rift is a split in the ground, as in many Westerns.",
+     "definitionFit": "It is the North American word for a deep, steep-sided ravine cut by a stream."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rift"
+    }
    }
   },
   {
@@ -271,6 +792,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BUSRIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of those conducted journeys",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of those conducted journeys",
+       "at": 0,
+       "note": "the person conducting is the one who collects fares and issues tickets, not a tour guide"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tourist describes a sightseeing trip led by a guide.",
+     "walkthrough": "'Conducted' suggests a guided tour; British public transport of the time carried a conductor, who sold the tickets on board.",
+     "definitionFit": "A trip on a double-decker of the period was in the charge of a conductor."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "conducted"
+    }
    }
   },
   {
@@ -284,6 +834,35 @@
    "clue": {
     "text": "Depressing examples of athletes",
     "enumeration": "5"
+   },
+   "solution": "BLUES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Depressing examples of athletes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Depressing examples of athletes",
+       "at": 0,
+       "note": "one word covers both a fit of low spirits and those who have represented Oxford or Cambridge at sport"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some sportsmen are so poor that it is sad to watch them.",
+     "walkthrough": "At Oxford and Cambridge, a sportsman who plays against the other university is known by the colour awarded; that word also means low spirits.",
+     "definitionFit": "They are sportsmen honoured by Oxford or Cambridge, and the same word names a melancholy mood."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Depressing"
+    }
    }
   },
   {
@@ -297,6 +876,35 @@
    "clue": {
     "text": "Are these birds easily snared?",
     "enumeration": "5"
+   },
+   "solution": "GULLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Are these birds easily snared?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Are these birds easily snared?",
+       "at": 0,
+       "note": "the birds' name is also an old word for people who are readily tricked"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trapper wonders whether certain birds are simple to catch.",
+     "walkthrough": "The question turns on a second sense: the same word means dupes, people easily caught by a trickster.",
+     "definitionFit": "They are seabirds, and the word also means credulous people who are easily taken in."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "snared"
+    }
    }
   },
   {
@@ -310,6 +918,35 @@
    "clue": {
     "text": "One often finds that being downtrodden is the making of it",
     "enumeration": "4"
+   },
+   "solution": "PATH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One often finds that being downtrodden is the making of it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One often finds that being downtrodden is the making of it",
+       "at": 0,
+       "note": "downtrodden is meant literally: pressed down by many feet until a track appears"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hardship and oppression often bring out the best in a character.",
+     "walkthrough": "'Downtrodden' suggests oppressed people and 'the making of' a character improved; both are literal here, about feet on the ground.",
+     "definitionFit": "A walkers' track is often created simply by people treading the same ground."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "downtrodden"
+    }
    }
   },
   {
@@ -324,7 +961,35 @@
     "text": "This literally restores the status quo",
     "enumeration": "4"
    },
-   "solution": "STET"
+   "solution": "STET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This literally restores the status quo",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This literally restores the status quo",
+       "at": 0,
+       "note": "literally means by the letter: a proof-reader's instruction puts deleted letters back as they were"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some measure really does return affairs to their former state.",
+     "walkthrough": "'Literally' points to letters on a page: this is the Latin word a proof-reader writes to cancel a correction, meaning 'let it stand'.",
+     "definitionFit": "Written beside a correction on a proof, it tells the printer to leave the text as it was."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "literally"
+    }
+   }
   },
   {
    "number": 20,
@@ -338,7 +1003,35 @@
     "text": "One must take part to have it",
     "enumeration": "5"
    },
-   "solution": "ACTED"
+   "solution": "ACTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One must take part to have it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One must take part to have it",
+       "at": 0,
+       "note": "the part is a role in a play, and 'have' is the helper verb that goes before a past participle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "You have to join in if you want to own something.",
+     "walkthrough": "'Have it' suggests owning a thing; read 'have' as the auxiliary verb, and 'part' as a stage role.",
+     "definitionFit": "To have performed on stage, a person must have taken a role."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "part"
+    }
+   }
   },
   {
    "number": 20,
@@ -352,7 +1045,41 @@
     "text": "Ma's head is hidden in confusion!",
     "enumeration": "7"
    },
-   "solution": "ASHAMED"
+   "solution": "ASHAMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ma's head is hidden in confusion!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "hidden in confusion",
+       "at": 13,
+       "note": "confusion is disorder, so the letters are concealed by being mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ma's head",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A mortified mother covers her face.",
+     "walkthrough": "The whole clue serves twice: its first words supply the letters, and the picture of a mother hiding her face shows the feeling.",
+     "definitionFit": "Someone who hides their head in embarrassment feels this way."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "confusion"
+    }
+   }
   },
   {
    "number": 21,
@@ -366,7 +1093,46 @@
     "text": "Smart fellows here, and expires outside",
     "enumeration": "7"
    },
-   "solution": "DANDIES"
+   "solution": "DANDIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Smart fellows here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 32,
+       "note": "the piece this belongs to stands on the outer side, with the other enclosed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "expires",
+       "at": 24,
+       "gives": "DIES",
+       "note": "to die is to expire"
+      },
+      {
+       "words": "and",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Well-dressed men are gathered indoors while somebody dies in the street.",
+     "walkthrough": "The small word 'and' looks like a mere join, but its own letters are needed.",
+     "definitionFit": "They are men who take great care to be fashionably and elegantly dressed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "and"
+    }
+   }
   },
   {
    "number": 22,
@@ -379,6 +1145,60 @@
    "clue": {
     "text": "It is hardly wise to back a card-game in swimmers",
     "enumeration": "7"
+   },
+   "solution": "FOOLISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is hardly wise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 38,
+       "note": "one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "swimmers",
+       "at": 41,
+       "gives": "FISH",
+       "note": "fish are creatures that swim"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "to back",
+         "at": 18,
+         "note": "to back is to go in reverse, so the letters run the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a card-game",
+         "at": 26,
+         "gives": "LOO",
+         "note": "loo is an old card game played for a pool of stakes"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is imprudent to bet on cards while wearing a swimming costume.",
+     "walkthrough": "'Back' suggests betting on the game, and 'swimmers' suggests bathers or bathing things; neither is meant.",
+     "definitionFit": "Something hardly wise is silly or ill-judged."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -393,7 +1213,41 @@
     "text": "Cats in a very bad way",
     "enumeration": "7"
    },
-   "solution": "SATANIC"
+   "solution": "SATANIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cats in a very bad way",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "very bad way",
+       "at": 10,
+       "note": "things in a very bad way are in a sorry state, so the letters are in disorder"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cats in a",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Some pet cats are seriously ill.",
+     "walkthrough": "The whole clue serves twice: 'in a' lends its letters, yet 'in a very bad way' also describes wickedness, with a hint of witches' cats.",
+     "definitionFit": "Something very bad indeed is devilish, and cats were long linked with witches and the Devil."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bad"
+    }
+   }
   },
   {
    "number": 24,
@@ -407,7 +1261,34 @@
     "text": "One man or many, to welcome the guests",
     "enumeration": "4"
    },
-   "solution": "NOSY"
+   "solution": "HOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One man or many, to welcome the guests",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One man or many, to welcome the guests",
+       "at": 0,
+       "note": "one word names both the single person who gives a party and a great crowd or army"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One person, or perhaps a whole line of people, greets the arrivals at a party.",
+     "walkthrough": "'One man or many' sounds vague about numbers, but it points to two senses: the giver of a party, and a multitude.",
+     "definitionFit": "The person who receives guests shares a name with a multitude, an army of people."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "many"
+    }
+   }
   },
   {
    "number": 25,
@@ -420,6 +1301,35 @@
    "clue": {
     "text": "His garden is never restful",
     "enumeration": "4"
+   },
+   "solution": "BEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His garden is never restful",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His garden is never restful",
+       "at": 0,
+       "note": "his garden is an idiom for a scene of uproar, from the places where the animal was once baited for sport"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A keen gardener never has a moment's peace among his flower beds.",
+     "walkthrough": "No flower beds here: the animal's 'garden' was an arena for baiting it with dogs, and is now a phrase for any rowdy scene.",
+     "definitionFit": "Add 'garden' to this animal and you have a phrase for a place of noise and tumult."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "garden"
+    }
    }
   },
   {
@@ -433,6 +1343,65 @@
    "clue": {
     "text": "Talkative enough to involve number in a big upset",
     "enumeration": "4"
+   },
+   "solution": "GLIB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Talkative enough",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to involve",
+       "at": 17,
+       "note": "to involve something is to wrap it up or include it, so one piece takes in another"
+      },
+      {
+       "text": "in",
+       "at": 35,
+       "note": "one piece is set within the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 44,
+         "note": "upset means overturned, so in a down entry the letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a big",
+         "at": 38,
+         "gives": "BIG",
+         "note": "the word big is used as it stands"
+        }
+       ]
+      },
+      {
+       "words": "number",
+       "at": 28,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty, a number"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone chatters so much that several people end up in a serious quarrel.",
+     "walkthrough": "'Number' suggests a number of people; it is one particular number, written as a Roman numeral.",
+     "definitionFit": "A person of this kind speaks fluently and readily, often too smoothly to be trusted."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "number"
+    }
    }
   },
   {
@@ -447,7 +1416,42 @@
     "text": "Capital way to arrange a game",
     "enumeration": "4"
    },
-   "solution": "OSLO"
+   "solution": "OSLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Capital",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "way to arrange",
+       "at": 8,
+       "note": "arranging things puts them in a new order, so the letters are to be set out afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a game",
+       "at": 23,
+       "gives": "SOLO",
+       "note": "solo, short for solo whist, is a card game"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Here is an excellent method of organising a match.",
+     "walkthrough": "'Capital' looks like the old exclamation for 'excellent'; it is a seat of government. The letters shuffled are those of a game the solver must first think of.",
+     "definitionFit": "It is the city from which Norway is governed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Capital"
+    }
+   }
   },
   {
    "number": 28,
@@ -461,7 +1465,34 @@
     "text": "This has no place in the spirit of commonwealth",
     "enumeration": "11"
    },
-   "solution": "IMPERIALISM"
+   "solution": "IMPERIALISM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This has no place in the spirit of commonwealth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This has no place in the spirit of commonwealth",
+       "at": 0,
+       "note": "a commonwealth of equal nations rejects the idea of one country ruling over others"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some attitude is unwelcome among people who share their wealth.",
+     "walkthrough": "In 1955 the British Commonwealth was replacing the old Empire, so the clue contrasts the newer idea with the older one.",
+     "definitionFit": "The policy of ruling over other countries is at odds with a free association of equal nations."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spirit"
+    }
+   }
   },
   {
    "number": 29,
@@ -475,7 +1506,39 @@
     "text": "A vessel.. requiring very little opening",
     "enumeration": "4"
    },
-   "solution": "AJAR"
+   "solution": "AJAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "requiring very little opening",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "vessel",
+       "at": 2,
+       "gives": "JAR",
+       "note": "a jar is a vessel, a container of glass or earthenware"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A container has a lid that comes off with hardly any effort.",
+     "walkthrough": "The clue reads as a pot that is easy to open; the opening is that of a door.",
+     "definitionFit": "A door in this state is slightly open already, with only a narrow gap."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "opening"
+    }
+   }
   },
   {
    "number": 30,
@@ -495,7 +1558,35 @@
      }
     ]
    },
-   "solution": "ADDRESSBOOK"
+   "solution": "ADDRESSBOOK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lose it, and you may look for friends in vain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lose it, and you may look for friends in vain",
+       "at": 0,
+       "note": "the friends are still fond of you, but the record of where they live has gone"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "If you lose your temper or your charm, nobody will want to know you.",
+     "walkthrough": "'Lose it' suggests losing one's temper or good name, and with it one's friends; the loss is of a small object listing where they live.",
+     "definitionFit": "Without this record of where people live, you could not find your friends."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Lose"
+    }
+   }
   }
  ]
 }
