@@ -39,8 +39,36 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-25",
+  "check": "26 entries, 45 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "TWOPIECE",
+    "sure": 96,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "MERE",
+    "sure": 96,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "OBLIGE",
+    "sure": 96,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "WHOOPS",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -59,6 +87,31 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "TWOPIECE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Having no waistcoat",
+      "at": 0,
+      "meaning": "a suit without its waistcoat is just jacket and trousers"
+     },
+     {
+      "text": "only one armchair",
+      "at": 24,
+      "meaning": "a small lounge suite is a sofa with a single matching chair"
+     }
+    ],
+    "explanation": {
+     "surface": "A poor fellow lacks both a waistcoat and a second place to sit.",
+     "walkthrough": "The clue sounds like a list of someone's few possessions, but it moves from a suit of clothes to a suite of furniture.",
+     "definitionFit": "A suit of jacket and trousers and a suite of sofa and single chair are each described by their number of items."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "armchair"
+    }
    }
   },
   {
@@ -72,6 +125,59 @@
    "clue": {
     "text": "Lady cook for US naval construction worker at Devon resort",
     "enumeration": "6"
+   },
+   "solution": "BEETON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lady cook",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "US naval construction worker",
+         "at": 14,
+         "gives": "SEABEE",
+         "note": "a Seabee is a member of the US Navy's construction battalions, named from the initials CB"
+        },
+        {
+         "gives": "SEA"
+        }
+       ],
+       "device": true
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "Devon resort",
+         "at": 46,
+         "gives": "SEATON",
+         "note": "Seaton is a seaside town in Devon, in south-west England"
+        },
+        {
+         "gives": "SEA"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman prepares meals for an American serviceman posted to the English seaside.",
+     "walkthrough": "The preamble puts the same three letters in front of each half, so they are taken off again here. The cook wrote the famous Victorian book of household management.",
+     "definitionFit": "Mrs Isabella Beeton was the Victorian author of the best-known British cookery and household book."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cook"
+    }
    }
   },
   {
@@ -85,6 +191,70 @@
    "clue": {
     "text": "Umpire turns up in awful peril from petty thief",
     "enumeration": "8"
+   },
+   "solution": "PILFERER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "petty thief",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in places one piece between the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "awful",
+         "at": 19,
+         "note": "awful means in a bad state, so letters are left in disorder"
+        }
+       ],
+       "parts": [
+        {
+         "words": "peril",
+         "at": 25
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns up",
+         "at": 7,
+         "note": "in a down clue, turns up means the letters are written from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Umpire",
+         "at": 0,
+         "gives": "REF",
+         "note": "a ref, short for referee, is a match official like an umpire"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A match official arrives in great danger from a small-time crook.",
+     "walkthrough": "'Turns up' looks like 'arrives', but in a down clue it is about the direction of the writing.",
+     "definitionFit": "To pilfer is to steal things of little value, so someone who does it is a small-time crook."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turns"
+    }
    }
   },
   {
@@ -98,6 +268,40 @@
    "clue": {
     "text": "Big Ben could be on the way out",
     "enumeration": "6"
+   },
+   "solution": "EBBING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the way out",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "could be",
+       "at": 8,
+       "note": "could be suggests another possible arrangement of the same letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Big Ben",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "London's famous bell may soon be gone.",
+     "walkthrough": "Big Ben is the great bell of the clock at Parliament in London; here only its letters matter.",
+     "definitionFit": "A tide that is going out is receding, and so is anything fading away."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ben"
+    }
    }
   },
   {
@@ -111,6 +315,59 @@
    "clue": {
     "text": "Gull stuck down what Jaques's man did first",
     "enumeration": "6"
+   },
+   "solution": "MEWLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "what Jaques's man did first",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "Gull",
+         "at": 0,
+         "gives": "SEAMEW",
+         "note": "a sea-mew is an old name for a gull"
+        },
+        {
+         "gives": "SEA"
+        }
+       ],
+       "device": true
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "stuck down",
+         "at": 5,
+         "gives": "SEALED",
+         "note": "an envelope that is stuck down has been sealed"
+        },
+        {
+         "gives": "SEA"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seabird got glued to whatever a certain servant did before anything else.",
+     "walkthrough": "Jaques's 'seven ages of man' speech in Shakespeare's As You Like It begins with the infant 'mewling and puking in the nurse's arms'.",
+     "definitionFit": "In Shakespeare's seven ages of man, the first age is the infant, crying feebly in the nurse's arms."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "man"
+    }
    }
   },
   {
@@ -124,6 +381,60 @@
    "clue": {
     "text": "Alga-like creature in a chair, in a tangled mass",
     "enumeration": "6"
+   },
+   "solution": "MATTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in a tangled mass",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "Alga-like creature",
+         "at": 0,
+         "gives": "SEAMAT",
+         "note": "a sea-mat is a colony of tiny animals that looks like seaweed"
+        },
+        {
+         "gives": "SEA"
+        }
+       ],
+       "device": true
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "in a chair",
+         "at": 19,
+         "gives": "SEATED",
+         "note": "someone in a chair is seated"
+        },
+        {
+         "gives": "SEA"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A slimy green being sprawls in an armchair, all in knots.",
+     "walkthrough": "The sea-mat is a bryozoan, often mistaken for a plant when washed up on a beach.",
+     "definitionFit": "Hair or fur that has become knotted into a thick clump is described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "chair"
+    }
    }
   },
   {
@@ -143,6 +454,59 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "AIRBED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lilo",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "ozone",
+         "at": 11,
+         "gives": "SEAAIR",
+         "note": "ozone is an old informal word for bracing sea air"
+        },
+        {
+         "gives": "SEA"
+        }
+       ],
+       "device": true
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "site of wrecks",
+         "at": 20,
+         "gives": "SEABED",
+         "note": "sunken ships lie on the seabed"
+        },
+        {
+         "gives": "SEA"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called Lilo takes a gas along to where the ships went down.",
+     "walkthrough": "Lilo is a British trade name for an inflatable mattress used on beaches and in pools.",
+     "definitionFit": "A Lilo is a British brand of inflatable mattress for lying or floating on."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Lilo"
+    }
    }
   },
   {
@@ -162,6 +526,59 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "DOGEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fold at the corner",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "Old sailor",
+         "at": 0,
+         "gives": "SEADOG",
+         "note": "a sea dog is a veteran sailor"
+        },
+        {
+         "gives": "SEA"
+        }
+       ],
+       "device": true
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "mollusc",
+         "at": 15,
+         "gives": "SEAEAR",
+         "note": "a sea-ear is another name for the abalone, a shellfish"
+        },
+        {
+         "gives": "SEA"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A veteran mariner owns a shellfish with a crease in it.",
+     "walkthrough": "The corner is that of a page in a book, not part of the shell.",
+     "definitionFit": "Turning down the corner of a page to mark your place makes one of these."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "corner"
+    }
    }
   },
   {
@@ -175,6 +592,45 @@
    "clue": {
     "text": "It's rude: it may be cosy: it's rude",
     "enumeration": "11"
+   },
+   "solution": "DISCOURTESY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it's rude",
+      "at": 27,
+      "note": "the clue describes the thing by its quality: 'it' is a noun, an act of bad manners"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "it may be",
+       "at": 11,
+       "note": "it may be suggests that the letters could take a different arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It's rude",
+       "at": 0
+      },
+      {
+       "words": "cosy",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is ill-mannered, perhaps snug, and certainly ill-mannered.",
+     "walkthrough": "The repeated phrase does a different job each time: once it supplies letters and once it is the meaning.",
+     "definitionFit": "An act of bad manners or incivility is, by its nature, rude."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cosy"
+    }
    }
   },
   {
@@ -194,6 +650,48 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "STOPIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Don't do that!",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 14,
+       "note": "about means surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Be in session",
+       "at": 0,
+       "gives": "SIT",
+       "note": "a court or parliament sits when it is in session"
+      },
+      {
+       "words": "summit",
+       "at": 20,
+       "gives": "TOP",
+       "note": "the top is the highest point"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is warned off joining talks over a meeting of world leaders.",
+     "walkthrough": "The 'summit' looks like a conference of leaders, but it is simply a highest point.",
+     "definitionFit": "Both are commands telling someone to cease what they are doing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "summit"
+    }
    }
   },
   {
@@ -207,6 +705,41 @@
    "clue": {
     "text": "Break for home hair cut?",
     "enumeration": "8"
+   },
+   "solution": "INFRINGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Break",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "home",
+       "at": 10,
+       "gives": "IN",
+       "note": "in means at home"
+      },
+      {
+       "words": "hair cut",
+       "at": 15,
+       "gives": "FRINGE",
+       "note": "a fringe is hair cut straight across the forehead, called bangs in America"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone takes time off work to have their locks trimmed in the kitchen.",
+     "walkthrough": "'Break' looks like a rest from work, but it is the verb used of rules and laws.",
+     "definitionFit": "To break a law, rule or copyright is to violate it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Break"
+    }
    }
   },
   {
@@ -220,6 +753,30 @@
    "clue": {
     "text": "It's only water",
     "enumeration": "4"
+   },
+   "solution": "MERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "only",
+      "at": 5,
+      "meaning": "as in 'a trifle' or 'a child' that is nothing more than that"
+     },
+     {
+      "text": "water",
+      "at": 10,
+      "meaning": "a poetic or place-name word for a lake"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody is reassured that a spill or a drink is nothing worse.",
+     "walkthrough": "The word for a lake is familiar from the English Lake District, as in Windermere and Grasmere.",
+     "definitionFit": "One sense is the adjective for nothing more than, and the other is a lake or pool."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "only"
+    }
    }
   },
   {
@@ -233,6 +790,76 @@
    "clue": {
     "text": "American crashed in motor with article in a shooter",
     "enumeration": "10"
+   },
+   "solution": "NICARAGUAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "American",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "crashed",
+         "at": 9,
+         "note": "crashed means wrecked, so letters are knocked out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "in",
+         "at": 17
+        }
+       ]
+      },
+      {
+       "words": "motor",
+       "at": 20,
+       "gives": "CAR",
+       "note": "a motor is an informal British word for a car"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 39,
+         "pick": 2,
+         "note": "in places one piece between the letters of another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a shooter",
+         "at": 42,
+         "gives": "AGUN",
+         "note": "a gun is a shooter, and the clue's 'a' is kept with it"
+        },
+        {
+         "words": "article",
+         "at": 31,
+         "gives": "A",
+         "note": "A is the indefinite article"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Yank had an accident in a vehicle while carrying something in a firearm.",
+     "walkthrough": "'American' suggests someone from the USA, but it covers the whole continent, and here it is Central America.",
+     "definitionFit": "Nicaragua is in Central America, so someone from there is American in the wider sense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "American"
+    }
    }
   },
   {
@@ -252,6 +879,59 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "REDSQUIRREL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "threatened species",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Left-wingers",
+       "at": 0,
+       "gives": "REDS",
+       "note": "reds are socialists or communists"
+      },
+      {
+       "op": "substitution",
+       "indicators": [
+        {
+         "text": "when I replace a",
+         "at": 24,
+         "note": "to replace is to take the place of, so one letter is swapped for another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "have a row",
+         "at": 13,
+         "gives": "QUARREL",
+         "note": "to row, rhyming with 'cow', is to argue angrily"
+        },
+        {
+         "gives": "A"
+        },
+        {
+         "gives": "I"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Socialists fall out when the speaker takes over from an endangered animal.",
+     "walkthrough": "In Britain the animal has been largely driven out by its grey cousin from North America.",
+     "definitionFit": "This native British animal is endangered, having lost ground to the grey one brought from America."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "I"
+    }
    }
   },
   {
@@ -265,6 +945,45 @@
    "clue": {
     "text": "Am I going to spoil \"Pale hands I loved by this? Not quite",
     "enumeration": "8"
+   },
+   "solution": "SHALIMAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pale hands I loved by this",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Not quite",
+       "at": 49,
+       "note": "not quite means falling a little short, so a letter is missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Am I going to spoil",
+       "at": 0,
+       "gives": "SHALLIMAR",
+       "note": "'Shall I mar' is another way to ask whether I am about to damage something"
+      },
+      {
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone worries about ruining a fragment of an old love song.",
+     "walkthrough": "The song is one of Amy Woodforde-Finden's Indian Love Lyrics, 'Pale hands I loved beside the Shalimar', to words by Laurence Hope.",
+     "definitionFit": "The Edwardian song 'Kashmiri Song' names the gardens where the singer loved those pale hands."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spoil"
+    }
    }
   },
   {
@@ -278,6 +997,56 @@
    "clue": {
     "text": "Opening outwards for additional quadruped? Not quite",
     "enumeration": "8"
+   },
+   "solution": "EXTRORSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Opening outwards",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Not quite",
+       "at": 43,
+       "note": "not quite means falling a little short, so some letters are missing"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "additional",
+         "at": 21,
+         "gives": "EXTRA",
+         "note": "extra means additional"
+        },
+        {
+         "words": "quadruped",
+         "at": 32,
+         "gives": "HORSE",
+         "note": "a horse is a four-legged animal"
+        }
+       ]
+      },
+      {
+       "gives": "AH"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stable door swings out to admit one more animal, but it will not fit.",
+     "walkthrough": "The word is a botanical term, used of anthers that shed their pollen away from the centre of the flower.",
+     "definitionFit": "In botany, it describes anthers that open away from the centre of the flower."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Opening"
+    }
    }
   },
   {
@@ -291,6 +1060,59 @@
    "clue": {
     "text": "Covering of pole or floes with old sailor's headgear",
     "enumeration": "6"
+   },
+   "solution": "ICECAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Covering of pole",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "floes",
+         "at": 20,
+         "gives": "SEAICE",
+         "note": "floes are floating sheets of sea ice"
+        },
+        {
+         "gives": "SEA"
+        }
+       ],
+       "device": true
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "old sailor's headgear",
+         "at": 31,
+         "gives": "SEACAP",
+         "note": "a sea-cap is an old word, used by Shakespeare, for a sailor's cap"
+        },
+        {
+         "gives": "SEA"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A veteran mariner's hat is draped over a post or some drifting ice.",
+     "walkthrough": "The 'pole' is one end of the Earth, not a post.",
+     "definitionFit": "The Arctic and Antarctic are each topped by a permanent frozen sheet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pole"
+    }
    }
   },
   {
@@ -310,6 +1132,60 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "HOGPEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pigsty",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "Porpoise",
+         "at": 0,
+         "gives": "SEAHOG",
+         "note": "sea-hog is an old name for the porpoise"
+        },
+        {
+         "gives": "SEA"
+        }
+       ],
+       "device": true
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "coral-like organism",
+         "at": 14,
+         "gives": "SEAPEN",
+         "note": "a sea-pen is a feathery marine animal related to corals"
+        },
+        {
+         "gives": "SEA"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two marine creatures have ended up in a farmyard enclosure.",
+     "walkthrough": "The sea-pen is named from its likeness to an old quill.",
+     "definitionFit": "Both are enclosures where swine are kept, one term being chiefly American."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "pigsty"
+    }
    }
   },
   {
@@ -323,6 +1199,69 @@
    "clue": {
     "text": "Love at the end in Southern fashion of learning",
     "enumeration": "10"
+   },
+   "solution": "SCHOLASTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of learning",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Southern",
+       "at": 19,
+       "gives": "S"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 16,
+         "note": "in places some pieces between the letters of others"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fashion",
+         "at": 28,
+         "gives": "CHIC",
+         "note": "chic is stylishness in dress"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "Love",
+           "at": 0,
+           "gives": "O",
+           "note": "love is a score of nil in tennis, written as the letter O"
+          },
+          {
+           "words": "at the end",
+           "at": 5,
+           "gives": "LAST",
+           "note": "last means at the end"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Romance finally blossoms the way they do it in Dixie, once lessons are over.",
+     "walkthrough": "'Love' looks like romance, but it is a tennis score.",
+     "definitionFit": "The adjective means relating to schools and education."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Love"
+    }
    }
   },
   {
@@ -336,6 +1275,30 @@
    "clue": {
     "text": "Please be compelling",
     "enumeration": "6"
+   },
+   "solution": "OBLIGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Please",
+      "at": 0,
+      "meaning": "to do someone a favour or gratify them"
+     },
+     {
+      "text": "be compelling",
+      "at": 7,
+      "meaning": "to force someone, as a law or duty does"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is begged to give a gripping performance.",
+     "walkthrough": "'Please' looks like a polite request, but it is a verb; the other half is about force, not fascination.",
+     "definitionFit": "One sense is to do a favour for someone, and the other is to bind or force them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "compelling"
+    }
    }
   },
   {
@@ -349,6 +1312,59 @@
    "clue": {
     "text": "Walrus for sailor lad, not a reliable operator",
     "enumeration": "6"
+   },
+   "solution": "COWBOY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not a reliable operator",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "Walrus",
+         "at": 0,
+         "gives": "SEACOW",
+         "note": "sea-cow is an old name for the walrus"
+        },
+        {
+         "gives": "SEA"
+        }
+       ],
+       "device": true
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "sailor lad",
+         "at": 11,
+         "gives": "SEABOY",
+         "note": "a sea-boy is an old word, used by Shakespeare, for a boy working on a ship"
+        },
+        {
+         "gives": "SEA"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young mariner is given a tusked animal that cannot be trusted with machinery.",
+     "walkthrough": "The 'operator' is a tradesman: in British slang the word is used of a builder or plumber who does shoddy work.",
+     "definitionFit": "In British slang it is a tradesman who does careless or dishonest work."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "operator"
+    }
    }
   },
   {
@@ -362,6 +1378,40 @@
    "clue": {
     "text": "Cat's-paw, also left",
     "enumeration": "4"
+   },
+   "solution": "TOOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cat's-paw",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "also",
+       "at": 11,
+       "gives": "TOO",
+       "note": "too means also"
+      },
+      {
+       "words": "left",
+       "at": 16,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The animal's other front foot is mentioned.",
+     "walkthrough": "A cat's-paw is a person used by another, from the fable of the monkey who used a cat's paw to pull chestnuts from the fire.",
+     "definitionFit": "Each is a person used by someone else to do their dirty work."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cat's-paw"
+    }
    }
   },
   {
@@ -375,6 +1425,48 @@
    "clue": {
     "text": "Islands of fools without number",
     "enumeration": "8"
+   },
+   "solution": "SCILLIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Islands",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 17,
+       "note": "without can mean outside, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fools",
+       "at": 11,
+       "gives": "SILLIES",
+       "note": "sillies are foolish people"
+      },
+      {
+       "words": "number",
+       "at": 25,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Countless idiots live on a group of isles.",
+     "walkthrough": "'Without number' looks like 'countless', but 'without' has its old sense, the opposite of 'within'.",
+     "definitionFit": "The group of isles lies off the tip of Cornwall, in south-west England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
    }
   },
   {
@@ -388,6 +1480,31 @@
    "clue": {
     "text": "War cries? I shouldn't have said that",
     "enumeration": "6"
+   },
+   "solution": "WHOOPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "War cries",
+      "at": 0,
+      "meaning": "loud yells made by fighters going into battle"
+     },
+     {
+      "text": "I shouldn't have said that",
+      "at": 11,
+      "meaning": "what someone exclaims after a slip of the tongue"
+     }
+    ],
+    "explanation": {
+     "surface": "A person regrets having shouted for battle.",
+     "walkthrough": "The second half is not a comment on the first: it is what you mean when you make this exclamation.",
+     "definitionFit": "One sense is loud battle yells, and the other is the exclamation after a blunder."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cries"
+    }
    }
   },
   {
@@ -407,6 +1524,67 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "PIGRAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bandicoot",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "following",
+       "at": 7,
+       "note": "following means coming after, so one piece is written behind the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "porpoise",
+         "at": 17,
+         "gives": "SEAPIG",
+         "note": "sea-pig is an old name for the porpoise"
+        },
+        {
+         "gives": "SEA"
+        }
+       ],
+       "device": true
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "Pirate",
+         "at": 0,
+         "gives": "SEARAT",
+         "note": "a sea-rat is an old word for a pirate"
+        },
+        {
+         "gives": "SEA"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A buccaneer chasing a marine mammal comes across a small furry animal.",
+     "walkthrough": "The bandicoot here is the large Asian rodent; the Australian marsupial borrowed its name.",
+     "definitionFit": "The large Indian rodent called the bandicoot takes its name from a Telugu word with this meaning."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "bandicoot"
+    }
    }
   },
   {
@@ -420,6 +1598,68 @@
    "clue": {
     "text": "He's sponsored by Neptune before time",
     "enumeration": "6"
+   },
+   "solution": "GODSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's sponsored",
+      "at": 0,
+      "note": "read 'he' as the noun: a male who is sponsored"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 26,
+       "note": "before means coming ahead of, so one piece is written in front of the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "Neptune",
+         "at": 18,
+         "gives": "SEAGOD",
+         "note": "Neptune was the Roman sea god"
+        },
+        {
+         "gives": "SEA"
+        }
+       ],
+       "device": true
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "time",
+         "at": 33,
+         "gives": "SEASON",
+         "note": "a season is a period of time"
+        },
+        {
+         "gives": "SEA"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An athlete gets early backing from a deity of the deep.",
+     "walkthrough": "The sponsoring is done at a christening, not by a company.",
+     "definitionFit": "At a christening, a boy's sponsors make promises on his behalf."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sponsored"
+    }
    }
   }
  ]
