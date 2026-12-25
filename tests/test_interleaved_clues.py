@@ -54,5 +54,10 @@ flags = []
 pi.check_new_interleaved(None, {"id": "x-1", "source": {"retrievedFrom": sorted(pi.provenance.OCR_CHANNELS)[0]}, "entries": [
     {"number": n, "direction": d, "clue": {"text": "?"}} for n, d in ((11, "across"), (13, "down"))]}, flags)
 check("two clues printed as a bare question mark (ftcryptic-9280) are no run-in", 0, len(flags))
+# Two clues with no word in them (pictures, dashes): neither opens on the other, and the gate does not fall over.
+flags = []
+pi.check_new_interleaved(None, {"id": "x-1", "source": {"retrievedFrom": sorted(pi.provenance.OCR_CHANNELS)[0]}, "entries": [
+    {"number": n, "direction": "across", "clue": {"text": "--"}} for n in (1, 4)]}, flags)
+check("two wordless clues", [], flags)
 print("FAILED" if fails else "ok")
 sys.exit(1 if fails else 0)
