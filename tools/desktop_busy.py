@@ -51,7 +51,9 @@ GAME_DIRS = ("D:\\",)
 NOT_GAME_DIRS = ("D:\\llm\\", "D:\\Guilds-of-WoW-Addon\\", "D:\\imagine\\")
 #: Programs whose video nobody chose to play: Overwolf's own browser loops adverts in its window
 #: while the PC stands idle (12-16: 12 pauses in 40 minutes). A game it overlays is seen as a game.
-ADVERT_PLAYERS = {"overwolfbrowser"}
+#: Windows itself counts too: the kernel ("system") and the host of WSL's virtual machine ("vmwp")
+#: draw on the decoder for one probe with nobody at the PC, and neither plays a video.
+ADVERT_PLAYERS = {"overwolfbrowser", "system", "vmwp"}
 #: Summed 3D utilisation, in percent, above which some other game is running.
 GPU_3D = 20
 #: The VLM's processes (tools/vlm_reader.py), whose 3D load is our own work.
