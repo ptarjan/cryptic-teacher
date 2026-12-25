@@ -15,8 +15,55 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "32 entries, 52 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
+  "printed": {
+   "1-down": "CLINCH",
+   "2-down": "TOPSUP",
+   "3-down": "HARASSED",
+   "4-down": "NOON",
+   "6-down": "RACKET",
+   "7-down": "SHOWEDUP",
+   "8-down": "DISCLOSE",
+   "11-down": "MANSION",
+   "12-across": "COURSE",
+   "13-across": "FAREWELL",
+   "14-down": "STRIKER",
+   "15-across": "DENTIST",
+   "16-across": "NUTS",
+   "17-down": "CONSTRUE",
+   "18-down": "PECULIAR",
+   "19-down": "DECEASED",
+   "20-across": "OPEN",
+   "21-across": "PILOTED",
+   "22-down": "TAVERN",
+   "23-down": "GATHER",
+   "24-down": "PRETTY",
+   "25-across": "SAUSAGES",
+   "26-across": "REPAIR",
+   "28-across": "RAILED",
+   "29-across": "NOTSOHOT",
+   "30-across": "ERRING",
+   "31-across": "THEDERBY"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "CATCHING",
+    "sure": 98,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "INPERSON",
+    "sure": 82,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +76,30 @@
    "clue": {
     "text": "Not letting slip it's infectious",
     "enumeration": "8"
+   },
+   "solution": "CATCHING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not letting slip",
+      "at": 0,
+      "meaning": "keeping hold of a ball, say, instead of dropping it"
+     },
+     {
+      "text": "infectious",
+      "at": 22,
+      "meaning": "easily passed from one person to another, like a cold"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody is keeping quiet about a disease that spreads.",
+     "walkthrough": "'Letting slip' suggests giving away a secret; here it is letting something fall through the fingers.",
+     "definitionFit": "Someone not letting a ball slip is holding on to it, and an illness that spreads easily is described the same way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "slip"
+    }
    }
   },
   {
@@ -43,7 +114,29 @@
     "text": "The embrace that will settle it",
     "enumeration": "6"
    },
-   "solution": "CLINCH"
+   "solution": "CLINCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The embrace",
+      "at": 0,
+      "meaning": "a close hold, as between lovers or tired boxers"
+     },
+     {
+      "text": "settle it",
+      "at": 22,
+      "meaning": "to make a deal or an argument final"
+     }
+    ],
+    "explanation": {
+     "surface": "A hug will bring the quarrel to an end.",
+     "definitionFit": "It is a tight hold between two people, and to do this to a deal is to make it final."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "embrace"
+    }
+   }
   },
   {
    "number": 2,
@@ -63,7 +156,49 @@
      }
     ]
    },
-   "solution": "TOPSUP"
+   "solution": "TOPSUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Refills",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to",
+       "at": 8
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "playing",
+         "at": 28,
+         "note": "playing suggests moving about freely, so the letters are moved around"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pups",
+         "at": 23
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Extra bowls of food go to some frolicking young dogs.",
+     "walkthrough": "'Refills' looks like a plural noun, but the answer is a verb: someone refills a glass.",
+     "definitionFit": "Someone who refills a drink brings it back to the brim."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Refills"
+    }
+   }
   },
   {
    "number": 3,
@@ -77,7 +212,58 @@
     "text": "The animal heard breaking out had been tormented",
     "enumeration": "8"
    },
-   "solution": "HARASSED"
+   "solution": "HARASSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "had been tormented",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 26,
+       "note": "out here means on the outside, so one piece stands around another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "breaking",
+         "at": 17,
+         "note": "breaking something leaves it in bits, so the letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "heard",
+         "at": 11
+        }
+       ]
+      },
+      {
+       "words": "The animal",
+       "at": 0,
+       "gives": "ASS",
+       "note": "an ass is a donkey"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A beast caught making its escape had been cruelly treated.",
+     "walkthrough": "'Heard' looks as if it might signal a sound-alike, but it is only supplying letters; 'breaking out' is split into two instructions.",
+     "definitionFit": "Someone tormented has been pestered again and again."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heard"
+    }
+   }
   },
   {
    "number": 4,
@@ -91,7 +277,35 @@
     "text": "It takes an hour to get to one from there",
     "enumeration": "4"
    },
-   "solution": "NOON"
+   "solution": "NOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It takes an hour to get to one from there",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It takes an hour to get to one from there",
+       "at": 0,
+       "note": "one is a time on the clock, so the starting point is a time too, an hour earlier"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller explains how long the journey from some place lasts.",
+     "walkthrough": "'One' looks like a person and 'there' like a place; both are times of day.",
+     "definitionFit": "Midday is exactly sixty minutes before one o'clock."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "one"
+    }
+   }
   },
   {
    "number": 5,
@@ -104,6 +318,43 @@
    "clue": {
     "text": "Stated to be highly valued, having been forced up",
     "enumeration": "6"
+   },
+   "solution": "PRISED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "having been forced up",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "PRISED",
+     "indicators": [
+      {
+       "text": "Stated",
+       "at": 0,
+       "note": "stated means said out loud, so a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to be highly valued",
+       "at": 7,
+       "gives": "PRIZED",
+       "note": "something highly valued is prized"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An official valuation has gone up under pressure.",
+     "walkthrough": "'Forced up' sounds like a price being driven higher; it is a lid being levered open.",
+     "definitionFit": "A lid levered up with a crowbar has been forced up in this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "forced"
+    }
    }
   },
   {
@@ -118,7 +369,28 @@
     "text": "Criminal activity or just a disturbance of the peace",
     "enumeration": "6"
    },
-   "solution": "RACKET"
+   "solution": "RACKET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Criminal activity",
+      "at": 0,
+      "meaning": "an organised illegal scheme, such as extortion"
+     },
+     {
+      "text": "a disturbance of the peace",
+      "at": 26,
+      "meaning": "a loud and unpleasant noise"
+     }
+    ],
+    "explanation": {
+     "surface": "Police wonder whether they face a serious crime or a minor row.",
+     "definitionFit": "Gangsters run one for illegal profit, and noisy neighbours make one."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 7,
@@ -138,7 +410,30 @@
      }
     ]
    },
-   "solution": "SHOWEDUP"
+   "solution": "SHOWEDUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put to shame",
+      "at": 0,
+      "meaning": "embarrassed someone by making them look worse"
+     },
+     {
+      "text": "appeared",
+      "at": 17,
+      "meaning": "arrived, or turned up"
+     }
+    ],
+    "explanation": {
+     "surface": "Something seemed to have been disgraced.",
+     "walkthrough": "'Appeared' looks like 'seemed', but here it means arrived.",
+     "definitionFit": "To be outdone by a rival is to be embarrassed this way, and a guest who arrived did this too."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "appeared"
+    }
+   }
   },
   {
    "number": 8,
@@ -152,7 +447,43 @@
     "text": "Reveal the day is near",
     "enumeration": "8"
    },
-   "solution": "DISCLOSE"
+   "solution": "DISCLOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reveal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the day",
+       "at": 7,
+       "gives": "D",
+       "note": "D is the abbreviation for day"
+      },
+      {
+       "words": "is",
+       "at": 15
+      },
+      {
+       "words": "near",
+       "at": 18,
+       "gives": "CLOSE",
+       "note": "near and close both mean not far away"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to announce that the great moment is approaching.",
+     "definitionFit": "To reveal a secret is to make it known."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -171,6 +502,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "INPERSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Without vices!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Without vices!",
+       "at": 0,
+       "note": "a vice can be a deputy, as in vice-president, so this is attending with no stand-in sent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone boasts of a life free from sin.",
+     "walkthrough": "'Vices' suggests bad habits; a vice is also a deputy who acts in another's place.",
+     "definitionFit": "If you use no deputies, you turn up and do the thing yourself."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "vices"
+    }
    }
   },
   {
@@ -184,6 +544,39 @@
    "clue": {
     "text": "Getting over a misfortune",
     "enumeration": "6"
+   },
+   "solution": "ACROSS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Getting over",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 13
+      },
+      {
+       "words": "misfortune",
+       "at": 15,
+       "gives": "CROSS",
+       "note": "a cross is a trouble one has to bear, as in 'a cross to bear'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is recovering from a stroke of bad luck.",
+     "walkthrough": "'Getting over' looks like recovering; it is meant physically, as in getting over a road.",
+     "definitionFit": "Getting over a street or river puts you on the other side of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Getting"
+    }
    }
   },
   {
@@ -198,7 +591,49 @@
     "text": "The house got the mother and son in trouble",
     "enumeration": "7"
    },
-   "solution": "MANSION"
+   "solution": "MANSION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The house",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the mother",
+       "at": 14,
+       "gives": "MA",
+       "note": "ma is an informal word for mother"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "trouble",
+         "at": 36,
+         "note": "trouble suggests disorder, so the letters are disturbed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "son in",
+         "at": 29
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A family's home has caused problems for a woman and her boy.",
+     "definitionFit": "It is a large and stately home."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -212,7 +647,49 @@
     "text": "Where golfers swear about the ball?",
     "enumeration": "6"
    },
-   "solution": "COURSE"
+   "solution": "COURSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where golfers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 20,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "swear",
+       "at": 14,
+       "gives": "CURSE",
+       "note": "to swear is to curse"
+      },
+      {
+       "words": "the ball",
+       "at": 26,
+       "gives": "O",
+       "note": "a ball is round, like the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bad-tempered players use foul language over a lost or badly struck ball.",
+     "walkthrough": "The whole clue also describes the place, since golfers do swear there; the strict definition is just the place 'where golfers' are found.",
+     "definitionFit": "The links, with its eighteen holes, is where golfers are to be found."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 13,
@@ -226,7 +703,59 @@
     "text": "When we're packed, drop round to say goodbye",
     "enumeration": "8"
    },
-   "solution": "FAREWELL"
+   "solution": "FAREWELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "say goodbye",
+      "at": 33,
+      "note": "what one says on parting; the answer is the word itself, or the act of saying it"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 24,
+       "note": "round can mean surrounding, so one piece goes about another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "drop",
+       "at": 19,
+       "gives": "FALL",
+       "note": "to drop is to fall"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "packed",
+         "at": 11,
+         "note": "to pack cards is to arrange them dishonestly, so these letters are put in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "we're",
+         "at": 5
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Once our suitcases are ready, pay us a last visit before we leave.",
+     "walkthrough": "'Packed' suggests suitcases, and 'drop round' a casual visit; split that phrase, because its two words do separate jobs.",
+     "definitionFit": "This is a parting word, and to bid someone it is to take your leave."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "packed"
+    }
+   }
   },
   {
    "number": 14,
@@ -240,7 +769,31 @@
     "text": "Bellringer who refuses to go to work?",
     "enumeration": "7"
    },
-   "solution": "STRIKER"
+   "solution": "STRIKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bellringer",
+      "at": 0,
+      "meaning": "someone, or a clapper, that hits a bell to sound it"
+     },
+     {
+      "text": "who refuses to go to work",
+      "at": 11,
+      "meaning": "an employee taking industrial action"
+     }
+    ],
+    "explanation": {
+     "surface": "A church campanologist will not turn up for the job.",
+     "walkthrough": "The two halves share one verb: hitting a bell, and walking out in a dispute.",
+     "definitionFit": "One hits a bell to make it sound, and the other has downed tools in a dispute."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Bellringer"
+    }
+   }
   },
   {
    "number": 15,
@@ -254,7 +807,35 @@
     "text": "While working, he stops from time to time",
     "enumeration": "7"
    },
-   "solution": "DENTIST"
+   "solution": "DENTIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "While working, he stops from time to time",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "While working, he stops from time to time",
+       "at": 0,
+       "note": "to stop a hole is to fill it, so his job includes plugging cavities"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A worker keeps taking breaks during the job.",
+     "walkthrough": "'Stops' looks like taking a rest; to stop a tooth is an old expression for filling it.",
+     "definitionFit": "He fills cavities in teeth as part of his work, and stopping is an old word for filling."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stops"
+    }
+   }
   },
   {
    "number": 16,
@@ -268,7 +849,28 @@
     "text": "Crazy? Phooey!",
     "enumeration": "4"
    },
-   "solution": "NUTS"
+   "solution": "NUTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crazy",
+      "at": 0,
+      "meaning": "an informal word for mad"
+     },
+     {
+      "text": "Phooey",
+      "at": 7,
+      "meaning": "an exclamation of scorn or annoyance"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody scornfully rejects the suggestion that they are mad.",
+     "definitionFit": "It is slang for mad, and also a cry of contempt or frustration."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -282,7 +884,40 @@
     "text": "Interpret as \"deceives the faithful\"",
     "enumeration": "8"
    },
-   "solution": "CONSTRUE"
+   "solution": "CONSTRUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Interpret",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "deceives",
+       "at": 14,
+       "gives": "CONS",
+       "note": "to con is to trick, so cons means tricks"
+      },
+      {
+       "words": "the faithful",
+       "at": 23,
+       "gives": "TRUE",
+       "note": "faithful means loyal, or true"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A text is read as saying that someone misleads believers.",
+     "definitionFit": "To interpret words or actions is to take a particular meaning from them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "faithful"
+    }
+   }
   },
   {
    "number": 18,
@@ -296,7 +931,58 @@
     "text": "Mean to include the clue I made up for \"rum\"",
     "enumeration": "8"
    },
-   "solution": "PECULIAR"
+   "solution": "PECULIAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rum",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to include",
+       "at": 5,
+       "note": "to include something is to have it inside, so one piece takes in another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mean",
+       "at": 0,
+       "gives": "PAR",
+       "note": "a mean is an average, or par"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "made up",
+         "at": 27,
+         "note": "made up means put together, so the letters are assembled afresh"
+        }
+       ],
+       "parts": [
+        {
+         "words": "clue I",
+         "at": 20
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crossword setter plans to use their own clue for a strong drink.",
+     "walkthrough": "'Rum' looks like the drink; in British English it also means odd.",
+     "definitionFit": "Rum is an old-fashioned British adjective for odd."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rum"
+    }
+   }
   },
   {
    "number": 19,
@@ -310,7 +996,58 @@
     "text": "Late in taking action about the damaged case",
     "enumeration": "8"
    },
-   "solution": "DECEASED"
+   "solution": "DECEASED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Late",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 22,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "action",
+       "at": 15,
+       "gives": "DEED",
+       "note": "a deed is something done, an action"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "damaged",
+         "at": 32,
+         "note": "something damaged is no longer in its proper state, so the letters are disordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "case",
+         "at": 40
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone was slow to complain about a battered piece of luggage.",
+     "walkthrough": "'Late' looks like 'not on time'; here it is the sense in 'my late uncle'.",
+     "definitionFit": "One's late grandfather is one who has died."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Late"
+    }
+   }
   },
   {
    "number": 20,
@@ -324,7 +1061,57 @@
     "text": "Start with page one: bad coverage",
     "enumeration": "4"
    },
-   "solution": "OPEN"
+   "solution": "OPEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Start",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "coverage",
+       "at": 25,
+       "note": "coverage is the act of covering, so one piece goes around another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "bad",
+         "at": 21,
+         "note": "bad suggests something wrong or spoilt, so the letters are out of their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "one",
+         "at": 16
+        }
+       ]
+      },
+      {
+       "words": "page",
+       "at": 11,
+       "gives": "P"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A newspaper's front page is criticised for poor reporting.",
+     "walkthrough": "'Page one' looks like the front of a newspaper, but the two words have separate jobs, and 'coverage' is literal covering.",
+     "definitionFit": "To start a meeting or a show is to get it under way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "coverage"
+    }
+   }
   },
   {
    "number": 21,
@@ -338,7 +1125,48 @@
     "text": "Spotted a piece of land in the centre and flew to it",
     "enumeration": "7"
    },
-   "solution": "PILOTED"
+   "solution": "PILOTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flew to it",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in the centre",
+       "at": 24,
+       "note": "something in the centre has the rest on either side of it, so one piece goes in the middle of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Spotted",
+       "at": 0,
+       "gives": "PIED",
+       "note": "pied means having patches of different colours, as in a pied wagtail"
+      },
+      {
+       "words": "a piece of land",
+       "at": 8,
+       "gives": "LOT",
+       "note": "a lot is a plot of land, as sold at auction"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An aviator noticed an island in the middle of the sea and headed there.",
+     "walkthrough": "'Spotted' looks like 'noticed'; it describes a patchy coat or plumage.",
+     "definitionFit": "Someone who flew a plane to a place was at its controls."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Spotted"
+    }
+   }
   },
   {
    "number": 22,
@@ -352,7 +1180,72 @@
     "text": "I lost it at \"The Flying Raven,\" a pub",
     "enumeration": "6"
    },
-   "solution": "TAVERN"
+   "solution": "TAVERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a pub",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at",
+       "at": 10,
+       "note": "at places one piece right beside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "lost",
+         "at": 2,
+         "note": "something lost is no longer there, so a letter goes missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it",
+         "at": 7
+        },
+        {
+         "words": "I",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Flying",
+         "at": 18,
+         "note": "flying suggests moving about in the air, so the letters are tossed around"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Raven",
+         "at": 25
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drinker mislaid something at an inn with a bird on its sign.",
+     "walkthrough": "The capitals make 'The Flying Raven' look like an inn's name, but its words are working parts of the clue.",
+     "definitionFit": "It is an old word for an inn, where people drink."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Flying"
+    }
+   }
   },
   {
    "number": 23,
@@ -366,7 +1259,48 @@
     "text": "Understand, taking the woman by the arm",
     "enumeration": "6"
    },
-   "solution": "GATHER"
+   "solution": "GATHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Understand",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 29,
+       "note": "by means next to, so one piece stands beside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the arm",
+       "at": 32,
+       "gives": "GAT",
+       "note": "an arm is a weapon, and a gat is old American slang for a gun"
+      },
+      {
+       "words": "the woman",
+       "at": 19,
+       "gives": "HER",
+       "note": "her refers to a woman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to get the message while leading a lady away.",
+     "walkthrough": "'Arm' looks like the limb; it is a firearm.",
+     "definitionFit": "Someone who says 'I hear you are moving' has understood it from what was said."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "arm"
+    }
+   }
   },
   {
    "number": 24,
@@ -380,7 +1314,48 @@
     "text": "Fairly unimportant rook getting captured",
     "enumeration": "6"
    },
-   "solution": "PRETTY"
+   "solution": "PRETTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fairly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "getting captured",
+       "at": 24,
+       "note": "something captured is held inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "unimportant",
+       "at": 7,
+       "gives": "PETTY",
+       "note": "petty means trivial, of little importance"
+      },
+      {
+       "words": "rook",
+       "at": 19,
+       "gives": "R",
+       "note": "R is the chess abbreviation for rook"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chess player loses a piece that hardly matters.",
+     "walkthrough": "'Fairly unimportant' reads as one phrase; cut it after the first word.",
+     "definitionFit": "Both mean 'to some extent', as in 'fairly good'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fairly"
+    }
+   }
   },
   {
    "number": 25,
@@ -394,7 +1369,53 @@
     "text": "While returning to customs and foods that are traditional",
     "enumeration": "8"
    },
-   "solution": "SAUSAGES"
+   "solution": "SAUSAGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "foods that are traditional",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returning",
+         "at": 6,
+         "note": "returning means going back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "While",
+         "at": 0,
+         "gives": "AS",
+         "note": "while and as can both mean 'during the time that'"
+        }
+       ]
+      },
+      {
+       "words": "customs",
+       "at": 19,
+       "gives": "USAGES",
+       "note": "usages are established customs or practices"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller comes back through the airport with some old-fashioned dishes.",
+     "walkthrough": "'Customs' suggests the airport officials; here it means habits.",
+     "definitionFit": "Bangers, as the British call them, are a long-standing favourite, served with mash or at breakfast."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "customs"
+    }
+   }
   },
   {
    "number": 26,
@@ -408,7 +1429,48 @@
     "text": "Put a strain on the material and you have to fix it up",
     "enumeration": "6"
    },
-   "solution": "REPAIR"
+   "solution": "REPAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fix it up",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 13,
+       "note": "on puts one piece next to another, here following it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the material",
+       "at": 16,
+       "gives": "REP",
+       "note": "rep is a corded fabric used in upholstery"
+      },
+      {
+       "words": "a strain",
+       "at": 4,
+       "gives": "AIR",
+       "note": "a strain can be a tune, an air"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Stretch the cloth too far and you will have to mend it.",
+     "walkthrough": "'Strain' looks like stress on the cloth; it is a piece of music, as in 'the strains of a waltz'.",
+     "definitionFit": "To fix something up is to mend it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "strain"
+    }
+   }
   },
   {
    "number": 27,
@@ -421,6 +1483,48 @@
    "clue": {
     "text": "Before the whist drive. Good gracious!",
     "enumeration": "4"
+   },
+   "solution": "GOSH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Good gracious!",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Before",
+       "at": 0,
+       "note": "before means ahead of, so one piece comes first and another follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "drive",
+       "at": 17,
+       "gives": "GO",
+       "note": "drive and go can both mean energy, as in 'full of go'"
+      },
+      {
+       "words": "the whist",
+       "at": 7,
+       "gives": "SH",
+       "note": "whist is an old call for silence, like 'sh'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is startled just as an evening of card games is due to begin.",
+     "walkthrough": "A whist drive is a British social evening of card games; split it, because 'whist' is also an old word for 'hush'.",
+     "definitionFit": "Both are mild exclamations of surprise."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "whist"
+    }
    }
   },
   {
@@ -435,7 +1539,51 @@
     "text": "Was sick of rain, for a start, and complained about it",
     "enumeration": "6"
    },
-   "solution": "RAILED"
+   "solution": "RAILED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "complained about it",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "for a start",
+         "at": 18,
+         "note": "for a start asks for only the opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rain",
+         "at": 12
+        }
+       ]
+      },
+      {
+       "words": "Was sick",
+       "at": 0,
+       "gives": "AILED",
+       "note": "to ail is to be ill, so this is its past tense"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone was fed up with wet weather and grumbled.",
+     "walkthrough": "'Sick of' looks like one phrase meaning fed up; 'sick' is simply ill.",
+     "definitionFit": "Someone who railed against a thing protested about it bitterly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sick"
+    }
+   }
   },
   {
    "number": 29,
@@ -459,7 +1607,31 @@
      }
     ]
    },
-   "solution": "NOTSOHOT"
+   "solution": "NOTSOHOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Off colour",
+      "at": 0,
+      "meaning": "a British phrase for slightly unwell"
+     },
+     {
+      "text": "how one feels when the temperature subsides",
+      "at": 14,
+      "meaning": "as the heat goes down, a person feels cooler than before"
+     }
+    ],
+    "explanation": {
+     "surface": "A patient still looks unwell as the fever goes down.",
+     "walkthrough": "The second half takes the phrase literally: once a fever drops, one is less warm.",
+     "definitionFit": "Informally the phrase means rather unwell, and literally it means less warm than before."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "temperature"
+    }
+   }
   },
   {
    "number": 30,
@@ -473,7 +1645,43 @@
     "text": "Making the mistake of giving the cockney fish",
     "enumeration": "6"
    },
-   "solution": "ERRING"
+   "solution": "ERRING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Making the mistake",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "the cockney",
+       "at": 29,
+       "note": "a cockney, a working-class Londoner, is known for dropping the H at the start of words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fish",
+       "at": 41,
+       "gives": "HERRING",
+       "note": "a herring is a common food fish"
+      },
+      {
+       "gives": "H"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody wrongly serves seafood to a Londoner.",
+     "definitionFit": "To err is to go wrong, so this is the act of going wrong."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 31,
@@ -484,7 +1692,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Could be bred, they held, fora a particular race",
+    "text": "Could be bred, they held, for a particular race",
     "enumeration": "3,5",
     "separators": [
      {
@@ -493,7 +1701,40 @@
      }
     ]
    },
-   "solution": "THEDERBY"
+   "solution": "THEDERBY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a particular race",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Could be",
+       "at": 0,
+       "note": "could be offers another possibility, so the letters may be put in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bred, they",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Experts believed that an animal might be produced for one contest.",
+     "walkthrough": "The Derby is a famous horse race run at Epsom in England each summer.",
+     "definitionFit": "It is one specific horse race, run every year at Epsom."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "held"
+    }
+   }
   }
  ]
 }
