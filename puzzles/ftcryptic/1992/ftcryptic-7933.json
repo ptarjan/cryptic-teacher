@@ -16,8 +16,76 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-25",
+  "check": "32 entries, 56 crossings, 0 conflicts",
+  "looked": {
+   "2-down": {
+    "answer": "RETRIEVER",
+    "sure": 96,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "AUTOBAHN",
+    "sure": 99,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "TASTE",
+    "sure": 97,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "TYPISTS",
+    "sure": 96,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "CAMBERWELL",
+    "sure": 98,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "THEOREM",
+    "sure": 97,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "EXPLOSIVE",
+    "sure": 96,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "BOUFFANT",
+    "sure": 97,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "FORM",
+    "sure": 88,
+    "flag": false
+   },
+   "27-down": {
+    "answer": "GRIP",
+    "sure": 96,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "INERTIA",
+    "sure": 97,
+    "flag": false
+   },
+   "31-across": {
+    "answer": "SPEECH",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,6 +98,57 @@
    "clue": {
     "text": "Ship's officer sure to be involved in public relations",
     "enumeration": "6"
+   },
+   "solution": "PURSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ship's officer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 35,
+       "note": "in says that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "public relations",
+       "at": 38,
+       "gives": "PR"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "to be involved",
+         "at": 20,
+         "note": "involved can mean tangled or complicated, so letters get twisted into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sure",
+         "at": 15
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone on the crew is bound to be handling the company's publicity.",
+     "walkthrough": "'Sure to be' reads as one phrase meaning 'certain to be', but 'sure' is only there for its letters.",
+     "definitionFit": "This officer keeps the accounts on board and, on a liner, looks after the passengers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sure"
+    }
    }
   },
   {
@@ -50,10 +169,39 @@
      }
     ]
    },
+   "solution": "PAVEMENT",
    "group": [
     "1-down",
     "22-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One working at a lower level, however talented",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One working at a lower level, however talented",
+       "at": 0,
+       "note": "lower level is meant physically: this person works down on the ground, where people walk"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gifted employee is stuck in a junior post.",
+     "walkthrough": "'Lower level' suggests a junior rank, but it is meant literally: this person draws in chalk on the ground for passers-by, who may leave coins.",
+     "definitionFit": "A person who draws on the paving stones works at foot level, whatever their skill."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "level"
+    }
+   }
   },
   {
    "number": 2,
@@ -66,6 +214,30 @@
    "clue": {
     "text": "One that rescued a dog",
     "enumeration": "9"
+   },
+   "solution": "RETRIEVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One that rescued",
+      "at": 0,
+      "meaning": "someone who recovered or saved a thing from loss"
+     },
+     {
+      "text": "a dog",
+      "at": 17,
+      "meaning": "a breed trained to bring back shot game, such as the Labrador"
+     }
+    ],
+    "explanation": {
+     "surface": "An animal lover saved a pet from danger.",
+     "walkthrough": "The clue reads as a single kind act. Cut it after 'rescued' and each half means the same word.",
+     "definitionFit": "To rescue can be to recover something from loss, and the gun dog is named for bringing back game."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rescued"
+    }
    }
   },
   {
@@ -79,6 +251,12 @@
    "clue": {
     "text": "Give out in the M1 (third lane)",
     "enumeration": "4"
+   },
+   "solution": "EMIT",
+   "annotationWithheld": {
+    "why": "Give out in the M1 (third lane) (4): the scan plainly prints the figure 1. EMIT runs through the M1 (third only if that figure is read as the letter I, and the hidden-word check accepts printed letters or numbers spelt out, not a figure standing for a look-alike letter.",
+    "clue": "Give out in the M1 (third lane)",
+    "answer": "EMIT"
    }
   },
   {
@@ -92,6 +270,53 @@
    "clue": {
     "text": "Inadequate way to quote returns",
     "enumeration": "8"
+   },
+   "solution": "PATHETIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inadequate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "way",
+       "at": 11,
+       "gives": "PATH",
+       "note": "a path is a way to walk along"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returns",
+         "at": 24,
+         "note": "returns means goes back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "quote",
+         "at": 18,
+         "gives": "CITE",
+         "note": "to cite is to quote a source"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is reporting financial profits badly.",
+     "walkthrough": "In a financial paper, 'quote returns' sounds like giving profit figures; here 'returns' is a verb with a direction in it.",
+     "definitionFit": "Both can describe something so feeble that it earns contempt, such as a poor excuse."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "returns"
+    }
    }
   },
   {
@@ -105,6 +330,35 @@
    "clue": {
     "text": "The way to travel in Germany",
     "enumeration": "8"
+   },
+   "solution": "AUTOBAHN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The way to travel in Germany",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The way to travel in Germany",
+       "at": 0,
+       "note": "way can mean a road, not only a method, so this is a road for fast travel there"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tourist is given advice on getting around a country.",
+     "walkthrough": "'The way to travel' looks like advice about the best method, but 'way' is a road.",
+     "definitionFit": "It is the German word for a motorway."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "way"
+    }
    }
   },
   {
@@ -118,6 +372,40 @@
    "clue": {
     "text": "Certain curves: confused player? Bosh!",
     "enumeration": "10"
+   },
+   "solution": "HYPERBOLAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Certain curves",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "confused",
+       "at": 16,
+       "note": "confused means mixed up, so letters lose their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "player? Bosh",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sportsman baffled by a swerving ball is told he is talking nonsense.",
+     "walkthrough": "'Bosh' is an old slang word for nonsense, but it is there only for its letters.",
+     "definitionFit": "In geometry these are the open, two-branched curves made by slicing through a double cone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "player"
+    }
    }
   },
   {
@@ -131,6 +419,29 @@
    "clue": {
     "text": "Savour experience?",
     "enumeration": "5"
+   },
+   "solution": "TASTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Savour",
+      "at": 0,
+      "meaning": "to try the flavour of food or drink"
+     },
+     {
+      "text": "experience?",
+      "at": 7,
+      "meaning": "to have a brief sample of something, such as freedom or success"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is being told to relish every moment of life.",
+     "walkthrough": "The clue reads as advice to enjoy life, but it is two separate definitions side by side.",
+     "definitionFit": "To savour food is to try its flavour, and to experience something such as victory is to sample it."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -151,10 +462,45 @@
      }
     ]
    },
+   "solution": "CASTLE",
    "group": [
     "8-down",
     "19-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "near Birmingham",
+      "at": 27,
+      "note": "this describes a place by where it is found, so the answer is the name of the place"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "playing",
+       "at": 19,
+       "note": "playing suggests moving about freely, so letters are allowed to shift position"
+      }
+     ],
+     "parts": [
+      {
+       "words": "LBWs? I catch more",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cricketer in the Midlands finds catches a better way to take wickets.",
+     "walkthrough": "LBW is 'leg before wicket', a way of being out in cricket, as is being caught. The cricket is all there for its letters.",
+     "definitionFit": "This suburban area lies just east of Birmingham, in the English Midlands."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "playing"
+    }
+   }
   },
   {
    "number": 9,
@@ -167,6 +513,47 @@
    "clue": {
     "text": "Fold left in decomposed vegetable matter",
     "enumeration": "5"
+   },
+   "solution": "PLEAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fold",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "in says that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "decomposed vegetable matter",
+       "at": 13,
+       "gives": "PEAT",
+       "note": "peat is partly rotted plant material dug from bogs and used as fuel or in gardens"
+      },
+      {
+       "words": "left",
+       "at": 5,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sheep pen has been abandoned among rotting plants.",
+     "walkthrough": "'Fold left' suggests a sheepfold that has been abandoned, but the fold is in cloth.",
+     "definitionFit": "It is a fold pressed or stitched into cloth, as in a kilt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
    }
   },
   {
@@ -180,6 +567,63 @@
    "clue": {
     "text": "Old instrument about to fall short produces hostile feeling",
     "enumeration": "7"
+   },
+   "solution": "VITRIOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hostile feeling",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 15,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Old instrument",
+       "at": 0,
+       "gives": "VIOL",
+       "note": "a viol is a bowed string instrument of the Renaissance, played before the violin family took over"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "short",
+         "at": 29,
+         "note": "short says that a word is cut off before its end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to fall",
+         "at": 21,
+         "gives": "TRIP",
+         "note": "to trip is to stumble and fall"
+        },
+        {
+         "gives": "P"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An antique instrument is on the point of collapsing, and tempers rise.",
+     "walkthrough": "'About to' looks like 'on the verge of'; split it, and 'about' has a job of its own.",
+     "definitionFit": "Bitter, caustic malice in speech or writing; the word was once the name for sulphuric acid."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -193,6 +637,35 @@
    "clue": {
     "text": "Pool resources?",
     "enumeration": "7"
+   },
+   "solution": "TYPISTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pool resources?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Pool resources?",
+       "at": 0,
+       "note": "a pool can be a shared group of office staff, and these are the people it consists of"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People are being urged to put their money together.",
+     "walkthrough": "'Pool' looks like a verb, or a place to swim. It is a noun: large offices once kept a shared pool of staff to produce letters.",
+     "definitionFit": "A typing pool was a team of keyboard workers shared by a whole office, so they were its resources."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Pool"
+    }
    }
   },
   {
@@ -206,6 +679,43 @@
    "clue": {
     "text": "The most important state, they say",
     "enumeration": "4"
+   },
+   "solution": "MAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The most important",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "MAIN",
+     "indicators": [
+      {
+       "text": "they say",
+       "at": 26,
+       "note": "they say means a word is taken as it is spoken, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "state",
+       "at": 19,
+       "gives": "MAINE",
+       "note": "Maine is a state in the north-east of the USA"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People have opinions on which state matters most.",
+     "walkthrough": "'The most important state' wants to be one phrase, but the definition stops before 'state'.",
+     "definitionFit": "The chief or principal thing, as in a course or a road, is the one that matters most."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "state"
+    }
    }
   },
   {
@@ -219,6 +729,35 @@
    "clue": {
     "text": "The colourful beauty of London?",
     "enumeration": "10"
+   },
+   "solution": "CAMBERWELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The colourful beauty of London?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The colourful beauty of London?",
+       "at": 0,
+       "note": "a Beauty here is a brightly marked butterfly, and its name begins with a district of London"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The capital is being praised for how bright and attractive it looks.",
+     "walkthrough": "The Beauty is a butterfly, a rare visitor to Britain with cream-edged maroon wings. It is named after the part of south London where it was first recorded there in 1748.",
+     "definitionFit": "This south London district gives its name to a butterfly, whose full name ends in Beauty."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "beauty"
+    }
    }
   },
   {
@@ -238,6 +777,43 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SCRAPMETAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "likely to be heated",
+      "at": 22,
+      "note": "this describes the answer instead of naming it: old material that is melted down to be used again"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Row",
+       "at": 0,
+       "gives": "SCRAP",
+       "note": "a scrap is a fight or a row"
+      },
+      {
+       "words": "copper, say",
+       "at": 9,
+       "gives": "METAL",
+       "note": "copper is an example of a metal, and 'say' marks it as only an example"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An argument with a police officer is likely to become angry.",
+     "walkthrough": "'Copper' looks like a British slang word for a police officer, and 'heated' like angry. Both are literal here.",
+     "definitionFit": "Waste iron, copper and the like are usually melted in a furnace for recycling."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "copper"
+    }
    }
   },
   {
@@ -251,6 +827,50 @@
    "clue": {
     "text": "Vino upset church's probationary member",
     "enumeration": "6"
+   },
+   "solution": "NOVICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "probationary member",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 5,
+         "note": "upset means knocked over or disturbed, so letters are thrown into disorder"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Vino",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "church's",
+       "at": 11,
+       "gives": "CE",
+       "note": "CE is the abbreviation for Church of England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cheap wine disagreed with a newcomer to the congregation.",
+     "definitionFit": "A newcomer to a religious order serves a trial period before taking vows."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
    }
   },
   {
@@ -264,6 +884,35 @@
    "clue": {
     "text": "It needs to be proved as a rule",
     "enumeration": "7"
+   },
+   "solution": "THEOREM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It needs to be proved as a rule",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It needs to be proved as a rule",
+       "at": 0,
+       "note": "as a rule can mean usually, but here it means in the capacity of a general law, as in mathematics"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something usually has to be backed up with evidence.",
+     "walkthrough": "'As a rule' looks like 'usually'. Take it literally: a statement in mathematics must be proved before it can stand as a rule.",
+     "definitionFit": "In mathematics this is a general statement, such as the one credited to Pythagoras, established by proof."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "rule"
+    }
    }
   },
   {
@@ -277,6 +926,35 @@
    "clue": {
     "text": "Initially, he's for it",
     "enumeration": "9"
+   },
+   "solution": "EXPLOSIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Initially, he's for it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Initially, he's for it",
+       "at": 0,
+       "note": "'he' is to be read as a pair of initials, H and E, which stand for a powerful blasting material"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "At first, a man supports the idea.",
+     "walkthrough": "'Initially' means 'by initials', and the initials are HE. The H stands for 'high', and the clue wants the word for the E.",
+     "definitionFit": "HE is the standard abbreviation for the high type of this blasting material, such as TNT."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Initially"
+    }
    }
   },
   {
@@ -290,6 +968,35 @@
    "clue": {
     "text": "Puffed out, but could be at the head",
     "enumeration": "8"
+   },
+   "solution": "BOUFFANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Puffed out, but could be at the head",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Puffed out, but could be at the head",
+       "at": 0,
+       "note": "puffed out means swollen in shape, and the head is the one on your shoulders, where hair may be worn this way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An exhausted runner might still be leading the race.",
+     "walkthrough": "'Puffed out' suggests breathless and 'at the head' suggests leading. Both are literal: the subject is a hairstyle.",
+     "definitionFit": "Hair in this style is backcombed so that it swells out round the head."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "head"
+    }
    }
   },
   {
@@ -302,7 +1009,8 @@
    "length": 8,
    "clue": {
     "text": "See 8"
-   }
+   },
+   "solution": "BROMWICH"
   },
   {
    "number": 20,
@@ -315,6 +1023,40 @@
    "clue": {
     "text": "Wicked RA set on disloyalty",
     "enumeration": "7"
+   },
+   "solution": "TREASON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "disloyalty",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Wicked",
+       "at": 0,
+       "note": "wicked means bad or gone wrong, so letters are put out of their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "RA set on",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A villainous artist, or a gunner, is determined to betray someone.",
+     "walkthrough": "RA suggests a Royal Academician or the Royal Artillery, and 'set on' suggests determination, but all of it is there only for its letters.",
+     "definitionFit": "Betraying one's country is the gravest form of disloyalty."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "set"
+    }
    }
   },
   {
@@ -328,6 +1070,60 @@
    "clue": {
     "text": "Neat traveller encounters tramp coming back",
     "enumeration": "6"
+   },
+   "solution": "DAPPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Neat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "coming back",
+       "at": 32,
+       "note": "coming back means travelling the other way, so the whole run is read from its end"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "encounters",
+         "at": 15,
+         "note": "encounters means meets, so one piece comes right up against the next"
+        }
+       ],
+       "parts": [
+        {
+         "words": "traveller",
+         "at": 5,
+         "gives": "REP",
+         "note": "a rep is a travelling sales representative"
+        },
+        {
+         "words": "tramp",
+         "at": 26,
+         "gives": "PAD",
+         "note": "to pad is to tramp along on foot"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tidy tourist meets a homeless wanderer on the return journey.",
+     "walkthrough": "'Neat traveller' reads as one tidy person, but 'neat' stands alone. A commercial traveller is a salesperson.",
+     "definitionFit": "Someone neat in dress and appearance is smart, trim and well turned out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tramp"
+    }
    }
   },
   {
@@ -340,7 +1136,8 @@
    "length": 6,
    "clue": {
     "text": "See 1"
-   }
+   },
+   "solution": "ARTIST"
   },
   {
    "number": 23,
@@ -353,6 +1150,52 @@
    "clue": {
     "text": "View the boats I've photographed coming up",
     "enumeration": "5"
+   },
+   "solution": "VISTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "View",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "coming up",
+       "at": 33,
+       "note": "in a down entry, coming up means rising, so the letters are read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "photographed",
+         "at": 20,
+         "note": "something photographed is captured, so the letters are caught within the words"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the boats I've",
+         "at": 5
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wants you to look at their boating snaps, which are about to appear.",
+     "walkthrough": "'View' looks like an instruction to look, but it is a noun.",
+     "definitionFit": "It is a view, especially a long one seen along an avenue or from a height."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "View"
+    }
    }
   },
   {
@@ -366,6 +1209,52 @@
    "clue": {
     "text": "University performance a failure — batting rough",
     "enumeration": "10"
+   },
+   "solution": "RAGAMUFFIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rough",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "University performance",
+       "at": 0,
+       "gives": "RAG",
+       "note": "a rag is a programme of stunts and shows put on by British university students for charity"
+      },
+      {
+       "words": "a",
+       "at": 23,
+       "gives": "A"
+      },
+      {
+       "words": "failure",
+       "at": 25,
+       "gives": "MUFF",
+       "note": "a muff is a bungle, such as a dropped catch"
+      },
+      {
+       "words": "batting",
+       "at": 35,
+       "gives": "IN",
+       "note": "in cricket, the side or player batting is said to be in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student cricket side has a bad day at the crease.",
+     "walkthrough": "'Rough' looks like an adjective describing the batting, but here it is a noun for a person.",
+     "definitionFit": "As a noun, a rough is a coarse, disreputable person, which suits this scruffy figure in tattered clothes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rough"
+    }
    }
   },
   {
@@ -379,6 +1268,46 @@
    "clue": {
     "text": "A little sparkle? The French mag could produce it",
     "enumeration": "5"
+   },
+   "solution": "GLEAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A little sparkle?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "could produce it",
+       "at": 33,
+       "note": "could produce it means these letters are the raw material, and must be rearranged to make the result"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The French",
+       "at": 18,
+       "gives": "LE",
+       "note": "'le' is a French word for 'the'"
+      },
+      {
+       "words": "mag",
+       "at": 29
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A glossy magazine from Paris might add some glamour.",
+     "walkthrough": "'The French mag' looks like one Paris magazine, but 'the French' is a piece on its own.",
+     "definitionFit": "It is a faint or brief shine, so only a small amount of sparkle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
    }
   },
   {
@@ -392,6 +1321,30 @@
    "clue": {
     "text": "Fashion model",
     "enumeration": "4"
+   },
+   "solution": "FORM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fashion",
+      "at": 0,
+      "meaning": "as a verb, to shape or make something"
+     },
+     {
+      "text": "model",
+      "at": 8,
+      "meaning": "a mould or pattern that gives a thing its shape"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is showing off clothes on a catwalk.",
+     "walkthrough": "The two words look like one job title. Cut between them: neither has anything to do with clothes.",
+     "definitionFit": "To fashion something is to shape it, and a model can be the mould or pattern that shapes it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fashion"
+    }
    }
   },
   {
@@ -405,6 +1358,31 @@
    "clue": {
     "text": "Travelling bag? Don't lose it",
     "enumeration": "4"
+   },
+   "solution": "GRIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Travelling bag?",
+      "at": 0,
+      "meaning": "a holdall or small suitcase"
+     },
+     {
+      "text": "Don't lose it",
+      "at": 16,
+      "meaning": "a hold on something, or on yourself, which people are told not to lose"
+     }
+    ],
+    "explanation": {
+     "surface": "A passenger is warned to look after their luggage.",
+     "walkthrough": "'It' seems to be the bag. In the second half it is what you lose when you lose control.",
+     "definitionFit": "It is an old word for a traveller's holdall, and to lose yours is to lose control."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lose"
+    }
    }
   },
   {
@@ -418,6 +1396,35 @@
    "clue": {
     "text": "I'm opposing the move",
     "enumeration": "7"
+   },
+   "solution": "INERTIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I'm opposing the move",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "I'm opposing the move",
+       "at": 0,
+       "note": "the speaker is a physical property, the one that resists any change in motion"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone objects to a proposal, or to relocating.",
+     "walkthrough": "The 'I' is no protester: a property of matter is speaking, and 'move' is meant physically.",
+     "definitionFit": "In physics, this is the tendency of a body to resist being set in motion or having its motion changed."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "move"
+    }
    }
   },
   {
@@ -431,6 +1438,40 @@
    "clue": {
     "text": "The limits of even the brighter ministers",
     "enumeration": "7"
+   },
+   "solution": "TERMINI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The limits",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 11,
+       "note": "of can mean belonging to or taken from, so the letters are part of the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "even the brighter ministers",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Even the cleverest members of the government can only do so much.",
+     "walkthrough": "'The limits of' seems to ask for the outside letters of what follows, but it is the definition: the run crosses the last two words.",
+     "definitionFit": "These are end points or boundaries, as at the two ends of a railway line."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "limits"
+    }
    }
   },
   {
@@ -444,6 +1485,56 @@
    "clue": {
     "text": "A time in place of worship forming a pattern",
     "enumeration": "8"
+   },
+   "solution": "TEMPLATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pattern",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "in says that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "place of worship",
+       "at": 10,
+       "gives": "TEMPLE",
+       "note": "a temple is a building for worship"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0,
+         "gives": "A"
+        },
+        {
+         "words": "time",
+         "at": 2,
+         "gives": "T"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Regular visits to church are becoming a habit.",
+     "definitionFit": "A shaped guide used for cutting or copying serves as a pattern for each new piece."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pattern"
+    }
    }
   },
   {
@@ -457,6 +1548,35 @@
    "clue": {
     "text": "Special delivery?",
     "enumeration": "6"
+   },
+   "solution": "SPEECH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Special delivery?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Special delivery?",
+       "at": 0,
+       "note": "delivery can mean the way words are spoken to an audience, not only the bringing of post"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The post has brought an urgent parcel.",
+     "walkthrough": "'Special delivery' is a postal service, but what is delivered here is words, on a special occasion such as a wedding.",
+     "definitionFit": "An address is delivered to an audience, often on a special occasion."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "delivery"
+    }
    }
   }
  ]
