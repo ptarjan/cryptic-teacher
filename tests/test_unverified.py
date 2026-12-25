@@ -46,9 +46,9 @@ same("an old scan is not awaiting anything", provenance.unverified(puzzle(old))[
 same("...the index says plain True", provenance.index_kind(puzzle(old)), True)
 same("a Penguin-style book keeps its own kind", provenance.unverified(puzzle(old, detail={"officialKey": "never"}))["kind"], "never")
 u = provenance.unverified(puzzle(old, printed=4))
-same("a scan with some printed counts them", (u["kind"], u["printed"], u["ours"]), ("scan", 4, 6))
+same("a scan with some printed counts them", (u["kind"], u["paper"], u["ours"]), ("scan", 4, 6))
 u = provenance.unverified(puzzle(old, printed=9))
-same("all but one printed is 'few'", (u["kind"], u["printed"], u["ours"]), ("few", 9, 1))
+same("all but one printed is 'few'", (u["kind"], u["paper"], u["ours"]), ("few", 9, 1))
 same("...the index says few", provenance.index_kind(puzzle(old, printed=8)), "few")
 same("a blank light is not counted as ours", provenance.unverified(puzzle(old, printed=9, blank=(9,))), None)
 same("a puzzle no model solved is not unverified",
