@@ -5,6 +5,7 @@
     python3 tools/await_preamble.py <ID>           # mark the puzzle awaitsPreamble
     python3 tools/await_preamble.py <ID> --release # drop the mark where the paper printed undefined clues
     python3 tools/await_preamble.py <ID> --withhold 4-down "why"  # hint all but this clue instead
+    python3 tools/await_preamble.py <ID> --clear "why"  # drop a mark made wrongly
 
 A themed puzzle filed from a blog post often lacks the preamble the paper
 printed ("five detectives and their creators are undefined"): the post
@@ -30,6 +31,9 @@ preamble, though; blanks alone are the worker's business.
 --withhold is a person's verdict on one puzzle, never a rule: the puzzle is ordinary but for the one clue the
 run could not define, so that clue is withheld (fetch_puzzle.WITHHELD) and the mark goes, and the others get
 their hints. A theme that leaves two clues undefined is a theme, and waits.
+
+--clear is for a mark that was wrong: read clue by clue, every answer is defined in its clue or by a clue it
+points to, so no instruction is missing. Say why in the commit too: the file keeps no trace of the mark.
 
 Marking a puzzle also lists what the blogs quote of its instructions (tools/find_preambles.py), to file from.
 
@@ -140,6 +144,13 @@ def main(argv):
         print(f"await_preamble: {wrong or argv[0] + ' waits no more, ' + argv[2] + ' is withheld'}",
               file=sys.stderr if wrong else sys.stdout)
         return 1 if wrong else 0
+    if argv[1:2] == ["--clear"] and len(argv) == 3 and argv[2].strip():
+        if puzzle.pop("awaitsPreamble", None) is not True:
+            print(f"await_preamble: {argv[0]} is not marked", file=sys.stderr)
+            return 1
+        write_puzzle_file(path, puzzle, awaits=False)
+        print(f"await_preamble: {argv[0]} awaits no preamble: {argv[2]}")
+        return 0
     if argv[1:]:
         print(f"await_preamble: {' '.join(argv[1:])}: no such option", file=sys.stderr)
         return 2
