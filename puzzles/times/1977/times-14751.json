@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-10-26",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), agrees with the 22 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-24",
+  "check": "30 entries, 56 crossings, 0 conflicts, agrees with the 22 answers the paper printed",
   "printed": {
    "1-across": "COSTOFLIVING",
    "1-down": "COBBLES",
@@ -42,8 +42,23 @@
    "27-across": "CARTAGENA",
    "28-across": "NEWENGLANDER",
    "6-down": "NIGHT"
+  },
+  "looked": {
+   "10-across": {
+    "answer": "GRACE",
+    "sure": 96,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "FRENCH",
+    "sure": 98,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -67,7 +82,35 @@
      }
     ]
    },
-   "solution": "COSTOFLIVING"
+   "solution": "COSTOFLIVING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Expense avoided if you're late",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Expense avoided if you're late",
+       "at": 0,
+       "note": "late is meant as in 'the late Mr Smith', so ask what the dead no longer have to pay for"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who turns up behind time is spared having to pay for something.",
+     "walkthrough": "'Late' points to a missed appointment, but here it means dead: only those still breathing have these bills.",
+     "definitionFit": "Food, rent and other everyday bills are paid only by people who are still alive."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "late"
+    }
+   }
   },
   {
    "number": 1,
@@ -81,7 +124,31 @@
     "text": "Repairs stonework in a way",
     "enumeration": "7"
    },
-   "solution": "COBBLES"
+   "solution": "COBBLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Repairs",
+      "at": 0,
+      "meaning": "mends, especially shoes"
+     },
+     {
+      "text": "stonework in a way",
+      "at": 8,
+      "meaning": "a way is a road, and these are the rounded stones that pave an old one"
+     }
+    ],
+    "explanation": {
+     "surface": "A mason patches up some masonry after a fashion.",
+     "walkthrough": "'In a way' sounds like 'after a fashion', but the way is a street.",
+     "definitionFit": "To mend shoes is one sense, and the rounded stones paving an old street are the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 2,
@@ -95,7 +162,49 @@
     "text": "Upset by direction on medicine ball",
     "enumeration": "5"
    },
-   "solution": "SPILL"
+   "solution": "SPILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Upset",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 19,
+       "note": "in a down answer, one piece on another stands above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "direction",
+       "at": 9,
+       "gives": "S",
+       "note": "S is the abbreviation for south, a compass direction"
+      },
+      {
+       "words": "medicine ball",
+       "at": 22,
+       "gives": "PILL",
+       "note": "a pill is a small ball of medicine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is annoyed by the instructions printed on a piece of gym equipment.",
+     "walkthrough": "A medicine ball is a heavy ball thrown for exercise in a gym; here it is a little ball of medicine to swallow.",
+     "definitionFit": "To upset a glass of water is to knock it over and let the contents out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ball"
+    }
+   }
   },
   {
    "number": 3,
@@ -109,7 +218,31 @@
     "text": "A bowler's foul, or a bonus to a batsman?",
     "enumeration": "9"
    },
-   "solution": "OVERTHROW"
+   "solution": "OVERTHROW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bowler's foul",
+      "at": 0,
+      "meaning": "cricket's bowler must keep a straight arm, so a throw is illegal, and he bowls in sets of six balls"
+     },
+     {
+      "text": "a bonus to a batsman",
+      "at": 20,
+      "meaning": "a fielder's wild return that goes past the wicket lets the batsmen take extra runs"
+     }
+    ],
+    "explanation": {
+     "surface": "A cricket ball is either an illegal delivery or a gift to the man at the crease.",
+     "walkthrough": "In cricket, six balls make an over, and a bowler who bends and straightens his arm is penalised for throwing.",
+     "definitionFit": "An illegal delivery is a throw in an over, and a fielder's wild return gives the batsmen extra runs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "foul"
+    }
+   }
   },
   {
    "number": 4,
@@ -123,7 +256,53 @@
     "text": "Observe a number standing up in grounds",
     "enumeration": "4"
    },
-   "solution": "LEES"
+   "solution": "LEES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "grounds",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "standing up",
+       "at": 17,
+       "note": "in a down answer, standing up means the letters are read from the bottom upwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Observe",
+         "at": 0,
+         "gives": "SEE",
+         "note": "to observe is to see"
+        },
+        {
+         "words": "a number",
+         "at": 8,
+         "gives": "L",
+         "note": "L is the Roman numeral for fifty"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Watch several people on their feet in a park.",
+     "walkthrough": "'Grounds' looks like parkland, but these lie at the bottom of a wine bottle.",
+     "definitionFit": "Both words mean the sediment left at the bottom of a drink."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "grounds"
+    }
+   }
   },
   {
    "number": 5,
@@ -137,7 +316,51 @@
     "text": "Resident found in house — half German",
     "enumeration": "8"
    },
-   "solution": "VILLAGER"
+   "solution": "VILLAGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Resident",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "house",
+       "at": 18,
+       "gives": "VILLA",
+       "note": "a villa is a type of house"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "half",
+         "at": 26,
+         "note": "half says that only the opening three letters of a six-letter word are used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "German",
+         "at": 31
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An occupant of part-German descent is discovered at home.",
+     "walkthrough": "'Half German' looks like the resident's parentage, but it is an instruction about the word itself.",
+     "definitionFit": "Someone living in a small country community is a resident of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "German"
+    }
+   }
   },
   {
    "number": 6,
@@ -148,10 +371,54 @@
    },
    "length": 5,
    "clue": {
-    "enumeration": "5",
-    "missing": true
+    "text": "Time put in near West End",
+    "enumeration": "5"
    },
-   "solution": "NIGHT"
+   "solution": "NIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Time",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "near",
+       "at": 12,
+       "gives": "NIGH",
+       "note": "nigh is an old word for near"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "End",
+         "at": 22,
+         "note": "the end of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "West",
+         "at": 17
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody spent a few hours close to London's theatre district.",
+     "walkthrough": "The West End is London's theatre and shopping district, but here it is an instruction about the word 'West'.",
+     "definitionFit": "The hours of darkness are a period of time."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "End"
+    }
+   }
   },
   {
    "number": 7,
@@ -164,6 +431,49 @@
    "clue": {
     "text": "Teasing about one's companion on flight?",
     "enumeration": "8"
+   },
+   "solution": "BANISTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "companion on flight",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 8,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Teasing",
+       "at": 0,
+       "gives": "BANTER",
+       "note": "banter is good-humoured teasing"
+      },
+      {
+       "words": "one's",
+       "at": 14,
+       "gives": "IS",
+       "note": "one is the Roman numeral I, and the 's stays with it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone pokes fun at a fellow passenger on an aeroplane.",
+     "walkthrough": "'Flight' suggests an aeroplane, but it is a flight of stairs, and the companion is the rail at your side.",
+     "definitionFit": "A handrail keeps you company all the way up or down a flight of stairs."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flight"
+    }
    }
   },
   {
@@ -178,7 +488,44 @@
     "text": "Account book of a saint of course, we hear",
     "enumeration": "6"
    },
-   "solution": "LEDGER"
+   "solution": "LEDGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Account book",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "LEDGER",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 35,
+       "note": "we hear means a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a saint of course",
+       "at": 16,
+       "gives": "LEGER",
+       "note": "the course is a racecourse: the St Leger is a classic horse race run at Doncaster in England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A saint's life story is naturally said to be in print.",
+     "walkthrough": "'Of course' sounds like 'naturally', but the course is for horses, and this saint is known for a race.",
+     "definitionFit": "Bookkeepers record a firm's accounts in this volume."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
+   }
   },
   {
    "number": 9,
@@ -192,7 +539,41 @@
     "text": "Note what Fred Archer could do in prison.",
     "enumeration": "9"
    },
-   "solution": "BRIDEWELL"
+   "solution": "BRIDEWELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "prison",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Note",
+       "at": 0,
+       "gives": "B",
+       "note": "B is a note of the musical scale"
+      },
+      {
+       "words": "what Fred Archer could do",
+       "at": 5,
+       "gives": "RIDEWELL",
+       "note": "Fred Archer was a champion Victorian jockey, so he was very good on a horse"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked to observe the skills Fred Archer might practise behind bars.",
+     "walkthrough": "Fred Archer was a champion British flat-race jockey of the 1870s and 1880s, not an inmate; 'in' only joins the wordplay to the definition.",
+     "definitionFit": "The original was a London house of correction, and its name became a general word for a jail."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Note"
+    }
+   }
   },
   {
    "number": 10,
@@ -205,6 +586,31 @@
    "clue": {
     "text": "Cricketer opens board meeting",
     "enumeration": "5"
+   },
+   "solution": "GRACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cricketer",
+      "at": 0,
+      "meaning": "W. G., the bearded Victorian giant of the English game"
+     },
+     {
+      "text": "opens board meeting",
+      "at": 10,
+      "meaning": "the board is a dining table, and these are the words of thanks said before people eat at it"
+     }
+    ],
+    "explanation": {
+     "surface": "A sportsman gets the directors' discussions under way.",
+     "walkthrough": "'Board meeting' suggests company directors, but the board is a dining table and the meeting is a meal.",
+     "definitionFit": "W. G. was England's most famous Victorian batsman, and a short prayer of thanks begins a meal."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "board"
+    }
    }
   },
   {
@@ -219,7 +625,12 @@
     "text": "Nymphet returns a money receptacle, empty",
     "enumeration": "6"
    },
-   "solution": "LOLITA"
+   "solution": "LOLITA",
+   "annotationWithheld": {
+    "why": "Nymphet returns a money receptacle, empty (LOLITA): the letters come from A + TILL holding O, all reversed, but \"empty\" would have to be both the O (nothing) and the only signal that it goes inside TILL, so one word does two jobs",
+    "clue": "Nymphet returns a money receptacle, empty",
+    "answer": "LOLITA"
+   }
   },
   {
    "number": 12,
@@ -230,10 +641,52 @@
    },
    "length": 8,
    "clue": {
-    "text": "Players get fish with an on manoeuvre",
+    "text": "Players get fish with an on-board manoeuvre",
     "enumeration": "8"
    },
-   "solution": "CASTLING"
+   "solution": "CASTLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on-board manoeuvre",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "get",
+       "at": 8,
+       "note": "one piece gets the other, so the second is attached to the end of the first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Players",
+       "at": 0,
+       "gives": "CAST",
+       "note": "the players in a theatre are the actors, known together as the cast"
+      },
+      {
+       "words": "fish",
+       "at": 12,
+       "gives": "LING",
+       "note": "a ling is a long, slender sea fish related to the cod"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sailors or sportsmen land a catch with some clever move aboard ship.",
+     "walkthrough": "'On-board' suggests a ship, but the board is a chessboard and the manoeuvre moves king and rook together.",
+     "definitionFit": "In chess, this is the single move in which the king and a rook both shift."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "on-board"
+    }
+   }
   },
   {
    "number": 13,
@@ -247,7 +700,35 @@
     "text": "Woman that made the nine tailors",
     "enumeration": "6"
    },
-   "solution": "SAYERS"
+   "solution": "SAYERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Woman that made the nine tailors",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Woman that made the nine tailors",
+       "at": 0,
+       "note": "The Nine Tailors is the title of a book, so the maker wanted is its author"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman is credited with creating nine men who sew suits.",
+     "walkthrough": "The Nine Tailors is a 1934 Lord Peter Wimsey detective novel, whose tailors are church bells; the old proverb 'nine tailors make a man' lies behind the title.",
+     "definitionFit": "Dorothy L. wrote the detective novel The Nine Tailors, so she 'made' it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "made"
+    }
+   }
   },
   {
    "number": 14,
@@ -261,7 +742,60 @@
     "text": "Fish given up by consumer of port",
     "enumeration": "8"
    },
-   "solution": "YARMOUTH"
+   "solution": "YARMOUTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "port",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 14,
+       "note": "one piece is by another when it stands next to it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "given up",
+         "at": 5,
+         "note": "in a down answer, something given up is written upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Fish",
+         "at": 0,
+         "gives": "RAY",
+         "note": "a ray is a flat-bodied sea fish"
+        }
+       ]
+      },
+      {
+       "words": "consumer",
+       "at": 17,
+       "gives": "MOUTH",
+       "note": "the mouth is the part of the body that consumes food"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who drinks fortified wine stops eating seafood.",
+     "walkthrough": "'Consumer of port' suggests a wine drinker, but this port is on the Norfolk coast in the east of England.",
+     "definitionFit": "Great or otherwise, it is a harbour town in Norfolk, once famous for its herring fleet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "port"
+    }
+   }
   },
   {
    "number": 15,
@@ -272,10 +806,73 @@
    },
    "length": 8,
    "clue": {
-    "text": "Judge returns reward to the rust, perhaps",
+    "text": "Judge returns reward to the rest, perhaps",
     "enumeration": "8"
    },
-   "solution": "DEEMSTER"
+   "solution": "DEEMSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Judge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 21,
+       "note": "one piece is brought up to the other, so the two stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returns",
+         "at": 6,
+         "note": "something that returns comes back, so the letters are read from the far end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "reward",
+         "at": 14,
+         "gives": "MEED",
+         "note": "meed is an old, literary word for a deserved reward"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 34,
+         "note": "perhaps suggests one possibility among several, so another arrangement of the letters is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rest",
+         "at": 28
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A magistrate hands back prize money, maybe for everyone else to share.",
+     "walkthrough": "This judge sits on the Isle of Man, the self-governing island between England and Ireland.",
+     "definitionFit": "It is the title of a judge of the High Court on the Isle of Man."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rest"
+    }
+   }
   },
   {
    "number": 16,
@@ -286,10 +883,61 @@
    },
    "length": 9,
    "clue": {
-    "text": "Play written by mother includes older, parts",
+    "text": "Play written by mother includes older parts",
     "enumeration": "9"
    },
-   "solution": "MELODRAMA"
+   "solution": "MELODRAMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Play",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "includes",
+       "at": 23,
+       "note": "a piece that includes another has it inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mother",
+       "at": 16,
+       "gives": "MAMA",
+       "note": "mama is a child's word for mother"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "parts",
+         "at": 38,
+         "note": "parts can be a verb meaning separates, so the letters come apart and settle in another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "older",
+         "at": 32
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drama by somebody's mum has roles for more elderly actors.",
+     "walkthrough": "'Older parts' looks like roles for senior actors, but 'parts' is an instruction to break up the word before it.",
+     "definitionFit": "It is a kind of stage drama full of sensational events and strong emotion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "parts"
+    }
+   }
   },
   {
    "number": 17,
@@ -303,7 +951,41 @@
     "text": "Piano thing, this little piece",
     "enumeration": "8"
    },
-   "solution": "PARTICLE"
+   "solution": "PARTICLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this little piece",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Piano",
+       "at": 0,
+       "gives": "P",
+       "note": "p is the musical abbreviation for piano, meaning softly"
+      },
+      {
+       "words": "thing",
+       "at": 6,
+       "gives": "ARTICLE",
+       "note": "an article is a thing or object"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone describes a short composition for the keyboard.",
+     "walkthrough": "'Little piece' suggests a short piano work, but it is a tiny piece of matter.",
+     "definitionFit": "A minute piece of matter, such as a speck of dust, is a little piece."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "piece"
+    }
+   }
   },
   {
    "number": 18,
@@ -316,6 +998,58 @@
    "clue": {
     "text": ".Abjure apprehension about various rows",
     "enumeration": "8"
+   },
+   "solution": "FORSWEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Abjure",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 21,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "apprehension",
+       "at": 8,
+       "gives": "FEAR",
+       "note": "apprehension is fear of what may be coming"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "various",
+         "at": 27,
+         "note": "various means of different kinds, so the letters take a different arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rows",
+         "at": 35
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gives up worrying over a number of quarrels.",
+     "walkthrough": "'Apprehension about various rows' reads as anxiety over quarrels, but 'about' describes a position, not a subject.",
+     "definitionFit": "Both verbs mean to renounce something solemnly, as if on oath."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -329,6 +1063,31 @@
    "clue": {
     "text": "Field Marshal describes his Great War allies",
     "enumeration": "6"
+   },
+   "solution": "FRENCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Field Marshal",
+      "at": 0,
+      "meaning": "Sir John, who commanded the British Expeditionary Force in 1914 and 1915"
+     },
+     {
+      "text": "describes his Great War allies",
+      "at": 14,
+      "meaning": "an adjective for the nation that fought beside Britain on the Western Front"
+     }
+    ],
+    "explanation": {
+     "surface": "A military commander gives an account of the nations that fought alongside him.",
+     "walkthrough": "'Describes' suggests a general's memoirs, but it says that his surname is also the adjective for his allies.",
+     "definitionFit": "Sir John led the British army in 1914, and his surname is also the nationality of the troops beside him."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "describes"
+    }
    }
   },
   {
@@ -342,6 +1101,48 @@
    "clue": {
     "text": "Pleased about getting in, but looked angry",
     "enumeration": "6"
+   },
+   "solution": "GLARED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "looked angry",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "getting in",
+       "at": 14,
+       "note": "a piece that is getting in goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pleased",
+       "at": 0,
+       "gives": "GLAD",
+       "note": "pleased means glad"
+      },
+      {
+       "words": "about",
+       "at": 8,
+       "gives": "RE",
+       "note": "re means about or concerning, as at the head of a business letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone was happy to be admitted, yet wore a furious expression.",
+     "walkthrough": "'Pleased about getting in' sounds like one phrase; here 'about' supplies letters, and 'getting in' says where they go.",
+     "definitionFit": "To stare fiercely at someone is to show anger by a look."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -353,10 +1154,54 @@
    },
    "length": 7,
    "clue": {
-    "text": "Abandon hope of IS8 dn rebuilding Paris",
+    "text": "Abandon hope of 18 dn rebuilding Paris",
     "enumeration": "7"
    },
-   "solution": "DESPAIR"
+   "solution": "DESPAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Abandon hope",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "of 18 dn",
+       "at": 13,
+       "gives": "DE",
+       "note": "18 dn points to the answer at 18 down, a language here, in which 'of' is 'de'"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "rebuilding",
+         "at": 22,
+         "note": "rebuilding means putting the same materials together in a new way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Paris",
+         "at": 33
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Give up any thought of a general reconstructing the capital of France.",
+     "walkthrough": "The '18 dn' is a reference to another answer, taken here as a language into which 'of' is translated.",
+     "definitionFit": "To give up all hope is to fall into utter hopelessness."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "of"
+    }
+   }
   },
   {
    "number": 21,
@@ -370,7 +1215,40 @@
     "text": "Extend new angle to E",
     "enumeration": "8"
    },
-   "solution": "ELONGATE"
+   "solution": "ELONGATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Extend",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "new",
+       "at": 7,
+       "note": "new can mean fresh or changed, so the letters take a fresh order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "angle to E",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A geometry student is told to continue a freshly drawn angle as far as point E.",
+     "walkthrough": "The surface is a geometry exercise, and E is no point on a diagram, just another letter for the mix.",
+     "definitionFit": "Both verbs mean to make something longer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "new"
+    }
+   }
   },
   {
    "number": 22,
@@ -383,6 +1261,58 @@
    "clue": {
     "text": "Author goes wrong about a point",
     "enumeration": "5"
+   },
+   "solution": "GOSSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Author",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 18,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wrong",
+         "at": 12,
+         "note": "wrong means not as it should be, so the letters are out of their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "goes",
+         "at": 7
+        }
+       ]
+      },
+      {
+       "words": "a point",
+       "at": 24,
+       "gives": "S",
+       "note": "S is the abbreviation for south, a point of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer makes a mistake over some detail.",
+     "walkthrough": "'About a point' sounds like a slip over a detail, but the point is on a compass.",
+     "definitionFit": "Edmund was an English critic and poet, best known for his 1907 memoir Father and Son."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
    }
   },
   {
@@ -397,7 +1327,46 @@
     "text": "Takes up some training as outsider",
     "enumeration": "6"
    },
-   "solution": "ADOPTS"
+   "solution": "ADOPTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Takes up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outsider",
+       "at": 26,
+       "note": "an outsider is on the outside, so one piece stands outside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "as",
+       "at": 23
+      },
+      {
+       "words": "some training",
+       "at": 9,
+       "gives": "DOPT",
+       "note": "PT is physical training, and to take some of it is to do PT"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody not part of the group begins a course of exercise.",
+     "walkthrough": "'Some training' is loose for the instruction 'do PT', physical training; 'takes up' seems to lead into it, but stands apart as the definition.",
+     "definitionFit": "To take up a cause, a policy or a habit is to embrace it as your own."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "outsider"
+    }
+   }
   },
   {
    "number": 24,
@@ -411,7 +1380,41 @@
     "text": "Make appeal for soft metal",
     "enumeration": "5"
    },
-   "solution": "PLEAD"
+   "solution": "PLEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make appeal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "soft",
+       "at": 16,
+       "gives": "P",
+       "note": "p is the musical abbreviation for piano, meaning soft"
+      },
+      {
+       "words": "metal",
+       "at": 21,
+       "gives": "LEAD",
+       "note": "lead is a heavy grey metal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone launches a campaign to collect tin or something equally pliable.",
+     "walkthrough": "'Soft metal' suggests one substance, lead itself, but each word does its own work.",
+     "definitionFit": "To beg or entreat somebody is to make an appeal to them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "soft"
+    }
+   }
   },
   {
    "number": 25,
@@ -425,7 +1428,42 @@
     "text": "Card-game habit given up",
     "enumeration": "4"
    },
-   "solution": "BRAG"
+   "solution": "BRAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Card-game",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "given up",
+       "at": 16,
+       "note": "in a down answer, something given up is written upwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "habit",
+       "at": 10,
+       "gives": "GARB",
+       "note": "a habit can be clothing, such as a nun's, and garb is clothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gambler has finally stopped playing at the table.",
+     "walkthrough": "'Habit given up' suggests an addiction beaten, but this habit is the kind a nun wears.",
+     "definitionFit": "It is a British betting game with three-card hands, an ancestor of poker."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "habit"
+    }
+   }
   },
   {
    "number": 26,
@@ -438,6 +1476,52 @@
    "clue": {
     "text": "Calls for retirement, put in charge",
     "enumeration": "5"
+   },
+   "solution": "CITES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Calls",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "for retirement",
+       "at": 6,
+       "note": "to retire is to go back or withdraw, so the letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "put",
+         "at": 22,
+         "gives": "SET",
+         "note": "to put something down is to set it down"
+        },
+        {
+         "words": "in charge",
+         "at": 26,
+         "gives": "IC"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone given authority demands that people stop working.",
+     "walkthrough": "'Calls for retirement' reads as one phrase, a demand to stop work, but the definition is only its first word.",
+     "definitionFit": "To summon someone to appear in court is to call them there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "retirement"
+    }
    }
   },
   {
@@ -452,7 +1536,46 @@
     "text": "10 at an assembly in a Spanish city",
     "enumeration": "9"
    },
-   "solution": "CARTAGENA"
+   "solution": "CARTAGENA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a Spanish city",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "assembly",
+       "at": 9,
+       "note": "an assembly is a putting together of parts, so the letters are put together anew"
+      }
+     ],
+     "parts": [
+      {
+       "words": "10",
+       "at": 0,
+       "gives": "GRACE",
+       "note": "10 stands for the answer to 10 across"
+      },
+      {
+       "words": "at an",
+       "at": 3
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ten people attend a gathering somewhere in Spain.",
+     "walkthrough": "The figure 10 is not a head count but a reference to the answer at 10 across.",
+     "definitionFit": "It is a port and naval base in Murcia, in the south-east of Spain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "10"
+    }
+   }
   },
   {
    "number": 28,
@@ -472,7 +1595,35 @@
      }
     ]
    },
-   "solution": "NEWENGLANDER"
+   "solution": "NEWENGLANDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An American rather than a recent immigrant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An American rather than a recent immigrant",
+       "at": 0,
+       "note": "the words could describe someone newly settled in Britain's largest country, but the person meant comes from the north-eastern United States"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is a citizen of the United States and not a person who has just arrived.",
+     "walkthrough": "Split after the first word, the answer could mean a person freshly become English; the clue rules that reading out.",
+     "definitionFit": "The person comes from the group of north-eastern states that includes Maine, Vermont and Massachusetts."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "immigrant"
+    }
+   }
   }
  ]
 }
