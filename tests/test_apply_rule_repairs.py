@@ -158,8 +158,10 @@ check("doesNotGive: a hidden word's leaf reaches the clue word its indicator swa
       mend("hid<In print>([as 'Sordello'])", "In print as 'Sordello', Italian poet", "TASSO") == "hid<In>([print as 'Sordello'])")
 check("doesNotGive: a hidden word in a cross-reference or numeral reads the words it stands for",
       mend("hid<Some>([70s]SEVENTIES)", "Some 70s occasion", "EVENT") == "hid<Some>([70s]SEVENTIES)")
-msg = mend("hid<in>([US state]IDAHO)", "Mountain in US state", "IDA")
-check("doesNotGive: a hidden word over a looked-up synonym says what to write instead", "no hidden word" in msg and "first(), last() or del()" in msg)
+check("doesNotGive: a hidden word over the start of a looked-up synonym takes its first letters",
+      mend("hid<in>([US state]IDAHO)", "Mountain in US state", "IDA") == "first<in>([US state]IDAHO)")
+msg = mend("hid<in>([the fruit]ABANANAS)", "Name in the fruit", "ANA")
+check("doesNotGive: a hidden word a looked-up synonym holds twice says what to write instead", "no hidden word" in msg and "first(), last() or del()" in msg)
 # doesNotGive, 10-31 audit (the commonest residue was rev(leaf) where one stretch only is turned: LAID to LIAD, SPELT to SLEPT)
 check("doesNotGive: rev() over a leaf where only a stretch is turned becomes sub(leaf, OLD, NEW), indicator kept",
       mend("[I]I + rev<flipped>([put down]LAID)", "I put down flipped", "ILIAD") == "[I]I + sub<flipped>([put down]LAID, AI, IA)")
