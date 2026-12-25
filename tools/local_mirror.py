@@ -9,8 +9,11 @@ one "<item>/<edition dir>" a line when that edition's folder (and its saved read
     of the unit's item within REACH days too, so the unit waits once for them all. It answers in <ready>.got: "file",
     "dir" (exists, not listed), "listed" (every file of the folder is here) or "gone" (not on the share: from
     then on it reads as absent). A read error there is never answered, so its unit keeps waiting.
-  - "Gale crosswords" is beside the share's root and is not copied: a unit that reaches it waits.
-  - Fetches and the Listener, Trove and Nation units wait while the copy is in use.
+  - "Gale crosswords" is beside the share's root. Of it the copier fetches only one-page PDFs by name (Mephisto, Jumbo,
+    TLS): it appends such a unit's rel ("mephisto:GALE_x.pdf") to the ready file, and the unit runs. Any other unit that
+    reaches a file not here, or lists a folder there, waits; a folder listing is answered only once <ready>.got says
+    "listed" of "!gale-crosswords/<folder>" (TLS/Fetched: every name is here, the uncopied ones as unreadable files).
+  - Fetches and the Trove and Nation units wait while the copy is in use; so do Listener pages, never marked ready.
   - No new plan is made: the saved one stands, less the reads done since it was made.
 
 Unset: every function here is a no-op."""
@@ -125,8 +128,8 @@ def _edition_of(need):
 
 
 def _satisfied(need, op):
-    if need.startswith("!"):
-        return False
+    if need.startswith("!"):  # the copier fetches none of these for the asking, but may say one is here
+        return bool(_STATE["got"].get(need))
     edition = _edition_of(need)
     if edition:
         return edition in _STATE["ready"]
@@ -151,7 +154,7 @@ def waits(unit):
 
 
 def _waits(unit):
-    if unit.get("kind") == "fetch" or unit.get("paper") in ("listener", "trove", "nationmag"):
+    if unit.get("kind") == "fetch" or unit.get("paper") in ("trove", "nationmag"):
         return True
     ready = _STATE["ready"]
     if any(rel not in ready for rel in (unit["rel"], *(unit.get("needs") or ()))):
@@ -228,7 +231,8 @@ def _need(rel, op, refused):
     """What must be copied before `op` on `rel` (under the copy's root) can be answered, or None when the answer
     the disk just gave stands."""
     if rel.startswith("!"):
-        return rel
+        refresh()
+        return None if op == "list" and "listed" in _STATE["got"].get(rel, ()) else rel
     parts = rel.split("/")
     if parts[0] in ("", ".", ".mirror"):
         return None
@@ -268,7 +272,7 @@ def guard(root=None):
             return None
         s = os.path.abspath(os.fsdecode(p))
         if s == gale or s.startswith(gale + os.sep):
-            return GALE
+            return GALE + s[len(gale):]
         return s[len(top) + 1:] if s.startswith(top + os.sep) else None
 
     def judge(p, op, k, refused=False):
