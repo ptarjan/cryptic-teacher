@@ -575,6 +575,7 @@ misread = {"inputs": "h", "solutionsSeen": [], "vlm": "v", "scan": {"puzzles": [
            "verdicts": [{"number": 153, "read_as": 158, "id": "times-153"}]}
 seen = lambda row, sols, series=f.SERIES: f.seen_solutions(misread["scan"], row, sols, series)
 answered = {**misread, "verdicts": [{**misread["verdicts"][0], "solutionFrom": "x leaf 0"}]}
+real_state, f.filed_state = f.filed_state, lambda series, number: (False, True)  # filed, unanswered (the corpus has since solved times-153)
 check("a heading of a misread title's filed number is seen; its title's too; a plain title as before",
       [[153], [158, 153], [], [158]],
       [seen(misread, {153: {}}), seen(misread, {153: {}, 158: {}}), seen(misread, {}),
@@ -585,6 +586,7 @@ check("not one whose answers were read off it (until seen so), nor another paper
 check("so a misread title's filed number linked since makes the edition due, once", [True, None],
       [f.due_reason(misread, "h", seen(misread, {153: {}}), "v") is not None,
        f.due_reason({**misread, "solutionsSeen": [153]}, "h", [153], "v")])
+f.filed_state = real_state
 # solution_title(): real headings on title-lost pages (1980-06-30 one-sided,
 # 1994-02-05 Saturday prize +6, 1977-05-02 "14,539" for 14,589), and the
 # mirror: a heading the neighbours' count does not fit is refused.
