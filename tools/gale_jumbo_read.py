@@ -2552,9 +2552,9 @@ def vlm_mended(blocks, laid, blank, lengths, gl, reader=None, voted=None, printe
 #: LABEL_TORN: the print's count of words ("(7, two words)", clue_text.WORDS_COUNT) with a bracket or its figure lost,
 #: left closing the clue ("... money two words)", "... creature 7, two words)", "... marshy land (7, two words").
 _COUNT = r"\d{1,2}(?:\s*[,\-]\s*\d{1,2})*"
-_WORDS = r"(?:two|three|four|five)\s+words"
-LABEL_TORN = re.compile(rf"(?:\(\s*(?:(?P<open>{_COUNT})\s*[,.]\s*)?{_WORDS}"
-                        rf"|(?<![(\w,\-])(?:(?P<shut>{_COUNT})\s*[,.]\s*)?{_WORDS}\s*\))\s*$", re.IGNORECASE)
+_COUNT_WORDS = r"(?:two|three|four|five)\s+words"
+LABEL_TORN = re.compile(rf"(?:\(\s*(?:(?P<open>{_COUNT})\s*[,.]\s*)?{_COUNT_WORDS}"
+                        rf"|(?<![(\w,\-])(?:(?P<shut>{_COUNT})\s*[,.]\s*)?{_COUNT_WORDS}\s*\))\s*$", re.IGNORECASE)
 
 
 def labels_cut(laid):
