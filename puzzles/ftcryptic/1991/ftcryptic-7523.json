@@ -16,8 +16,79 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-25",
+  "check": "32 entries, 52 crossings, 0 conflicts",
+  "reopened": {
+   "25-across": "NEVA"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "FOURSOME",
+    "sure": 97,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "CASE",
+    "sure": 96,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "OPEN",
+    "sure": 96,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "TAVERN",
+    "sure": 96,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "UNEASY",
+    "sure": 98,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "DERRY",
+    "sure": 78,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "PALEFACE",
+    "sure": 97,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "DETAILED",
+    "sure": 98,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "STATIC",
+    "sure": 95,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "BUREAU",
+    "sure": 88,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "NEVA",
+    "sure": 55,
+    "flag": true
+   },
+   "26-down": {
+    "answer": "WASH",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,6 +101,51 @@
    "clue": {
     "text": "Furious fire put out at church",
     "enumeration": "6"
+   },
+   "solution": "FIERCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Furious",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "put out",
+         "at": 13,
+         "note": "put out can mean dislocated, so the letters it applies to are moved out of position"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fire",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "church",
+       "at": 24,
+       "gives": "CE",
+       "note": "CE is the abbreviation for the Church of England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fire crews extinguish a raging blaze in a place of worship.",
+     "walkthrough": "'Furious fire' sounds like one blaze and 'put out' like extinguishing it, but the first word stands alone as the definition.",
+     "definitionFit": "A furious argument or attack is one of savage intensity."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
    }
   },
   {
@@ -43,6 +159,35 @@
    "clue": {
     "text": "A quartet, of course",
     "enumeration": "8"
+   },
+   "solution": "FOURSOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A quartet, of course",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A quartet, of course",
+       "at": 0,
+       "note": "the course is a golf course, where four people play a match as two pairs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is obvious that this is a group of four musicians.",
+     "walkthrough": "'Of course' looks like 'naturally'; take it literally as 'belonging to a course'.",
+     "definitionFit": "In golf this is a match between two pairs, so four players out on the course."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
    }
   },
   {
@@ -54,8 +199,39 @@
    },
    "length": 8,
    "clue": {
-    "text": "Slack water late In the day",
+    "text": "Slack water late in the day",
     "enumeration": "8"
+   },
+   "solution": "EVENTIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "late in the day",
+      "at": 12,
+      "note": "the clue says when it is, where the answer is a noun for that time"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "EVEN TIDE",
+     "parts": [
+      {
+       "words": "Slack water",
+       "at": 0,
+       "note": "at slack water the sea is neither rising nor falling, so its movement is level"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The sea stops moving as dusk approaches.",
+     "walkthrough": "Slack water is the still period at the turn of the sea, so the answer has to be cut in two to match it.",
+     "definitionFit": "It is an old poetic word for dusk, the close of the day."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Slack"
+    }
    }
   },
   {
@@ -69,6 +245,31 @@
    "clue": {
     "text": "Accusative, perhaps, when heard in court",
     "enumeration": "4"
+   },
+   "solution": "CASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Accusative, perhaps",
+      "at": 0,
+      "meaning": "in grammar, the form a noun takes as the object of a verb is one example of these"
+     },
+     {
+      "text": "when heard in court",
+      "at": 21,
+      "meaning": "a legal action, which a judge is said to hear"
+     }
+    ],
+    "explanation": {
+     "surface": "A witness sounds as if they are blaming someone during a trial.",
+     "walkthrough": "'Heard' suggests a homophone, but it is the legal word for a trial being heard, and 'Accusative' is a grammatical term.",
+     "definitionFit": "The accusative is one grammatical form of a noun, and a lawsuit is what a court hears."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Accusative"
+    }
    }
   },
   {
@@ -82,6 +283,41 @@
    "clue": {
     "text": "He does not believe, absolutely, that cotingas are wild",
     "enumeration": "8"
+   },
+   "solution": "AGNOSTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He does not believe, absolutely,",
+      "at": 0,
+      "note": "the clue describes the person in a sentence, where the answer is a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "are wild",
+       "at": 47,
+       "note": "things that are wild run about without order, so these letters lose their usual sequence"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cotingas",
+       "at": 38
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sceptic doubts whether some tropical birds are truly untamed.",
+     "walkthrough": "Cotingas are brightly coloured birds of Central and South America, so 'wild' looks like natural history. The comma matters: this person lacks certainty and is not a flat denier.",
+     "definitionFit": "Someone who holds that God's existence cannot be known stops short of absolute belief."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wild"
+    }
    }
   },
   {
@@ -101,6 +337,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "GENERALSTAFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Top brass",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "common",
+       "at": 15,
+       "gives": "GENERAL",
+       "note": "common and general both mean widespread, as in common knowledge"
+      },
+      {
+       "words": "personnel",
+       "at": 22,
+       "gives": "STAFF",
+       "note": "personnel are the staff of an organisation"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "High-ranking officers mix with ordinary soldiers.",
+     "walkthrough": "'Common personnel' suggests the lower ranks, the opposite of the top brass; each word is just a synonym.",
+     "definitionFit": "Top brass are senior officers, and these are the ones who assist a commander in planning."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "common"
+    }
    }
   },
   {
@@ -114,6 +385,35 @@
    "clue": {
     "text": "University of no gating?",
     "enumeration": "4"
+   },
+   "solution": "OPEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "University of no gating",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "University of no gating",
+       "at": 0,
+       "note": "gating is confining a student to college as a punishment, which cannot happen where students learn at home and nothing is shut"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lenient college never confines its students to the grounds.",
+     "walkthrough": "Britain has a distance-learning university whose students study at home, so nobody there could be gated.",
+     "definitionFit": "It names Britain's distance-learning university, and a place without a closed gate."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "gating"
+    }
    }
   },
   {
@@ -127,6 +427,35 @@
    "clue": {
     "text": "In, we hear, at Lord's",
     "enumeration": "6"
+   },
+   "solution": "TAVERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In, we hear, at Lord's",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In, we hear, at Lord's",
+       "at": 0,
+       "note": "'In' said aloud also gives a word for a pub, and Lord's cricket ground in London has a famous one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Radio listeners learn which side is batting at the cricket.",
+     "walkthrough": "At Lord's, the London cricket ground, 'in' would mean batting. The pub beside the pitch gave its name to a stand there.",
+     "definitionFit": "It is an inn, and also the well-known pub at Lord's cricket ground."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "In"
+    }
    }
   },
   {
@@ -140,6 +469,52 @@
    "clue": {
     "text": "Cautious leader has star-sign that will wipe the smile off his face",
     "enumeration": "6"
+   },
+   "solution": "CARIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that will wipe the smile off his face",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader",
+         "at": 9,
+         "note": "a leader is the one at the front, so only the opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Cautious",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "star-sign",
+       "at": 20,
+       "gives": "ARIES",
+       "note": "Aries, the Ram, is the first sign of the zodiac"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wary politician reads a horoscope that will cheer nobody.",
+     "walkthrough": "The smile goes because the teeth do.",
+     "definitionFit": "It is tooth decay, which ruins a smile quite literally."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "leader"
+    }
    }
   },
   {
@@ -153,6 +528,30 @@
    "clue": {
     "text": "Edgy, like a crowned head?",
     "enumeration": "6"
+   },
+   "solution": "UNEASY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Edgy",
+      "at": 0,
+      "meaning": "nervous and on edge"
+     },
+     {
+      "text": "like a crowned head",
+      "at": 6,
+      "meaning": "Shakespeare's Henry IV complains of how badly a king sleeps: this is how the head lies that wears a crown"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody is as nervous as a reigning monarch.",
+     "walkthrough": "The second half leans on a line from Henry IV, Part 2, about the head that wears a crown.",
+     "definitionFit": "Both mean anxious: the everyday nervous sense, and Shakespeare's description of a troubled king."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "crowned"
+    }
    }
   },
   {
@@ -172,6 +571,48 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "ONCEOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "what a thrashing",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "within",
+       "at": 7,
+       "note": "within means inside, so one piece is enclosed by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "six deliveries",
+       "at": 14,
+       "gives": "ONEOVER",
+       "note": "in cricket, six balls bowled in succession make up one over"
+      },
+      {
+       "words": "Caught",
+       "at": 0,
+       "gives": "C",
+       "note": "C is the cricket abbreviation for caught"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A batsman is out inside six balls as his side is heavily beaten.",
+     "walkthrough": "The cricket is only in the wordplay. The definition is an informal and now less familiar sense: most people know the answer as a quick look.",
+     "definitionFit": "Besides a quick inspection, the word is dated slang for a beating."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "thrashing"
+    }
    }
   },
   {
@@ -185,6 +626,58 @@
    "clue": {
     "text": "Making the water drinkable, sailed off-course before race",
     "enumeration": "12"
+   },
+   "solution": "DESALINATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Making the water drinkable",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 46,
+       "note": "before says that what has just been made comes ahead of the next piece"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "off-course",
+         "at": 35,
+         "note": "off-course means strayed from the proper path, so the letters have wandered out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sailed",
+         "at": 28
+        }
+       ]
+      },
+      {
+       "words": "race",
+       "at": 53,
+       "gives": "NATION",
+       "note": "a race of people can be called a nation"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A yacht strays while purifying its water supply ahead of a regatta.",
+     "walkthrough": "'Race' looks like a yachting contest after 'sailed off-course', but it is a people.",
+     "definitionFit": "Taking the salt out of sea water makes it fit to drink."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "race"
+    }
    }
   },
   {
@@ -198,6 +691,40 @@
    "clue": {
     "text": "Eats out in gorge",
     "enumeration": "4"
+   },
+   "solution": "SATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gorge",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 5,
+       "note": "out can mean dislocated or wrong, so the letters concerned need rearranging"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Eats",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has a picnic in a ravine.",
+     "walkthrough": "'Gorge' looks like a ravine, a noun; here it is the verb, to stuff with food.",
+     "definitionFit": "To gorge someone is to fill them with food until they can take no more."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gorge"
+    }
    }
   },
   {
@@ -211,6 +738,30 @@
    "clue": {
     "text": "County Down in Australia, say?",
     "enumeration": "5"
+   },
+   "solution": "DERRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "County",
+      "at": 0,
+      "meaning": "a county of Northern Ireland, also called Londonderry"
+     },
+     {
+      "text": "Down in Australia, say",
+      "at": 7,
+      "meaning": "Australians use the word for a dislike or grudge, the same as having a down on someone"
+     }
+    ],
+    "explanation": {
+     "surface": "An Irish county seems to have been moved to the other side of the world.",
+     "walkthrough": "County Down is itself in Northern Ireland, so the first two words want to stay together. Split them: 'Down' is a noun meaning a grudge.",
+     "definitionFit": "One is the Northern Irish county; the other is Australian slang for a feeling of hostility."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Down"
+    }
    }
   },
   {
@@ -224,6 +775,42 @@
    "clue": {
     "text": "Fare from France (rail, that is)",
     "enumeration": "4"
+   },
+   "solution": "BRIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fare from France",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "rail",
+       "at": 18,
+       "gives": "BR",
+       "note": "BR is British Rail, the state company that ran Britain's trains until the 1990s"
+      },
+      {
+       "words": "that is",
+       "at": 24,
+       "gives": "IE",
+       "note": "IE is the abbreviation of the Latin id est, meaning that is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It gives the price of a train ticket from France.",
+     "walkthrough": "'Fare' next to 'rail' suggests a ticket price; it is food.",
+     "definitionFit": "This soft cheese is food that comes from a region east of Paris."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Fare"
+    }
    }
   },
   {
@@ -237,6 +824,48 @@
    "clue": {
     "text": "Frank, the first person in plot",
     "enumeration": "5"
+   },
+   "solution": "PLAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Frank",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 24,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "plot",
+       "at": 27,
+       "gives": "PLAN",
+       "note": "a plot is a secret plan"
+      },
+      {
+       "words": "the first person",
+       "at": 7,
+       "gives": "I",
+       "note": "I is the first person singular pronoun in grammar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Frank was the original conspirator.",
+     "walkthrough": "'Frank' looks like a man's name, and 'the first person' like the earliest conspirator; the second is a term from grammar.",
+     "definitionFit": "Frank speaking is direct and unadorned."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Frank"
+    }
    }
   },
   {
@@ -248,9 +877,45 @@
    },
    "length": 5,
    "clue": {
-    "text": "Masefield's firewood makes",
+    "text": "Masefield's firewood makes vehicle run",
     "enumeration": "5",
     "countFrom": "grid"
+   },
+   "solution": "CARGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Masefield's firewood",
+      "at": 0,
+      "note": "firewood is one of the goods aboard the 'dirty British coaster' in John Masefield's sea poem"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "vehicle",
+       "at": 27,
+       "gives": "CAR",
+       "note": "a car is a road vehicle"
+      },
+      {
+       "words": "run",
+       "at": 35,
+       "gives": "GO",
+       "note": "to run, of a machine, is to go or work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet's logs are burned to power an engine.",
+     "walkthrough": "John Masefield's poem 'Cargoes' ends with a grimy British ship carrying coal, firewood and cheap tin trays.",
+     "definitionFit": "In Masefield's poem the firewood is part of the freight carried by a ship."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "run"
+    }
    }
   },
   {
@@ -270,6 +935,43 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "MODELRAILWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is it run, for kids, on",
+      "at": 0,
+      "note": "the clue asks a question about the thing, where the answer names it"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "ideal",
+       "at": 24,
+       "gives": "MODEL",
+       "note": "a model pupil is an ideal pupil, a perfect example"
+      },
+      {
+       "words": "lines",
+       "at": 30,
+       "gives": "RAILWAY",
+       "note": "lines are the tracks that trains run on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether a scheme for children is organised on perfect principles.",
+     "walkthrough": "'On ideal lines' reads as 'according to perfect principles', but the lines are tracks, and the whole clue goes on describing the toy.",
+     "definitionFit": "A miniature train set is something run for the amusement of children."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lines"
+    }
    }
   },
   {
@@ -283,6 +985,35 @@
    "clue": {
     "text": "No ruddy Indian-fighter, he!",
     "enumeration": "8"
+   },
+   "solution": "PALEFACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No ruddy Indian-fighter, he",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No ruddy Indian-fighter, he",
+       "at": 0,
+       "note": "ruddy is both a mild British oath and a red complexion, so this fighter's skin is anything but red"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone curses as they insist a man never fought in the Wild West.",
+     "walkthrough": "'Ruddy' looks like the mild British swear word; it is about complexion. The clue uses the dated language of old Western films.",
+     "definitionFit": "In Westerns this is the word Native Americans use for a white settler or soldier."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ruddy"
+    }
    }
   },
   {
@@ -294,8 +1025,33 @@
    },
    "length": 8,
    "clue": {
-    "text": "Blow-by-blow account of how farmhouse mice wounded",
+    "text": "Blow-by-blow account of how farmhouse mice were wounded",
     "enumeration": "8"
+   },
+   "solution": "DETAILED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Blow-by-blow",
+      "at": 0,
+      "meaning": "describing every single event in turn"
+     },
+     {
+      "text": "account of how farmhouse mice were wounded",
+      "at": 13,
+      "meaning": "in 'Three Blind Mice' the farmer's wife takes a carving knife to their rear ends"
+     }
+    ],
+    "explanation": {
+     "surface": "A reporter describes every moment of an attack on some rodents.",
+     "walkthrough": "The nursery rhyme 'Three Blind Mice' supplies the injury: put a break after the first two letters of the answer to see it.",
+     "definitionFit": "One is thorough, leaving nothing out; the other is a punning way to say the rodents had their rears cut off."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Blow-by-blow"
+    }
    }
   },
   {
@@ -309,6 +1065,40 @@
    "clue": {
     "text": "Separate, it gets rained off",
     "enumeration": "12"
+   },
+   "solution": "DISINTEGRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Separate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "off",
+       "at": 25,
+       "note": "off can mean gone bad or wrong, so the letters it governs are out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "it gets rained",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One of the matches is cancelled because of the weather.",
+     "walkthrough": "'Rained off' is the British phrase for a sports fixture cancelled by rain; here it has to be split.",
+     "definitionFit": "To separate into pieces is to break up and lose all cohesion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "off"
+    }
    }
   },
   {
@@ -322,6 +1112,31 @@
    "clue": {
     "text": "Fixed charge?",
     "enumeration": "6"
+   },
+   "solution": "STATIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fixed",
+      "at": 0,
+      "meaning": "not moving or changing"
+     },
+     {
+      "text": "charge",
+      "at": 6,
+      "meaning": "the electricity that builds up on a balloon rubbed against wool"
+     }
+    ],
+    "explanation": {
+     "surface": "A company bills everyone the same amount.",
+     "walkthrough": "A fixed charge sounds like a set fee on a bill; split the two words, and the charge is electrical.",
+     "definitionFit": "Something fixed does not move, and electrical charge that stays put crackles in clothes and hair."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "charge"
+    }
    }
   },
   {
@@ -335,6 +1150,31 @@
    "clue": {
     "text": "Foreign Office, we hear, with its back to the wall",
     "enumeration": "6"
+   },
+   "solution": "BUREAU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Foreign Office, we hear",
+      "at": 0,
+      "meaning": "a news organisation's branch abroad, from which we hear reports; it is also the French word for an office"
+     },
+     {
+      "text": "with its back to the wall",
+      "at": 25,
+      "meaning": "a writing desk with drawers, which usually stands against a wall"
+     }
+    ],
+    "explanation": {
+     "surface": "Rumour says that Britain's diplomatic department is in desperate trouble.",
+     "walkthrough": "The Foreign Office is Britain's ministry for overseas affairs, and 'back to the wall' suggests a crisis. 'We hear' is not a homophone signal: it refers to receiving news.",
+     "definitionFit": "One is an overseas branch that sends back news; the other is a piece of furniture placed against a wall."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -348,6 +1188,43 @@
    "clue": {
     "text": "Tense demonstrated aurally",
     "enumeration": "4"
+   },
+   "solution": "TAUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tense",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "TAUT",
+     "indicators": [
+      {
+       "text": "aurally",
+       "at": 19,
+       "note": "aurally means by ear, so a word is taken as it sounds and not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "demonstrated",
+       "at": 6,
+       "gives": "TAUGHT",
+       "note": "to have demonstrated how something is done is to have taught it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A verb's tense is illustrated by listening.",
+     "walkthrough": "'Tense' looks like a grammar lesson about verbs; it is the adjective.",
+     "definitionFit": "A tense rope or muscle is one that is stretched tight."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Tense"
+    }
    }
   },
   {
@@ -361,6 +1238,45 @@
    "clue": {
     "text": "Old fellow's endless blunder",
     "enumeration": "5"
+   },
+   "solution": "GAFFE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "blunder",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "endless",
+       "at": 13,
+       "note": "endless means without its end, so the last letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Old fellow's",
+       "at": 0,
+       "gives": "GAFFER",
+       "note": "a gaffer is an old man, especially a countryman"
+      },
+      {
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly man never stops making the same mistake.",
+     "walkthrough": "'Endless' seems to describe the blunder, but it acts on the words before it.",
+     "definitionFit": "Each is an embarrassing mistake, often a social one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "endless"
+    }
    }
   },
   {
@@ -387,6 +1303,31 @@
    "clue": {
     "text": "The laundry-bay?",
     "enumeration": "4"
+   },
+   "solution": "WASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The laundry",
+      "at": 0,
+      "meaning": "the clothes and sheets waiting to be cleaned"
+     },
+     {
+      "text": "bay",
+      "at": 12,
+      "meaning": "a large square inlet of the North Sea on the east coast of England"
+     }
+    ],
+    "explanation": {
+     "surface": "It is the corner of a building where clothes are cleaned.",
+     "walkthrough": "The hyphen suggests one place for cleaning clothes. Split it: the bay lies on the coast between Norfolk and Lincolnshire.",
+     "definitionFit": "One is a load of dirty clothes; the other is the inlet between Norfolk and Lincolnshire."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bay"
+    }
    }
   },
   {
@@ -400,6 +1341,41 @@
    "clue": {
     "text": "Top primate cross",
     "enumeration": "4"
+   },
+   "solution": "APEX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Top",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "primate",
+       "at": 4,
+       "gives": "APE",
+       "note": "an ape is a member of the primate order of mammals"
+      },
+      {
+       "words": "cross",
+       "at": 12,
+       "gives": "X",
+       "note": "X is a cross in shape"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A senior archbishop has a crucifix.",
+     "walkthrough": "'Primate' beside 'cross' suggests an archbishop, the church sense of the word; it is the animal.",
+     "definitionFit": "The top of a triangle or a career is its highest point."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "primate"
+    }
    }
   },
   {
@@ -413,6 +1389,40 @@
    "clue": {
     "text": "Concerned with topic of matchtie, to be arranged",
     "enumeration": "8"
+   },
+   "solution": "THEMATIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Concerned with topic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to be arranged",
+       "at": 34,
+       "note": "arranging things means putting them in a new order, which is what these letters need"
+      }
+     ],
+     "parts": [
+      {
+       "words": "matchtie",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People discuss a sporting fixture that has yet to be scheduled.",
+     "walkthrough": "'Match-tie' suggests a sports fixture, or the neckwear for one, but it is only there for its letters.",
+     "definitionFit": "Something concerned with a topic relates to a particular subject."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "arranged"
+    }
    }
   },
   {
@@ -426,6 +1436,60 @@
    "clue": {
     "text": "Bends back, before long, in lounge",
     "enumeration": "6"
+   },
+   "solution": "SPRAWL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lounge",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 12,
+       "note": "before says that what has just been made comes ahead of the next piece"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 6,
+         "note": "back means in the backward direction, so a word is read from its end to its start"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Bends",
+         "at": 0,
+         "gives": "WARPS",
+         "note": "wood that warps bends out of shape"
+        }
+       ]
+      },
+      {
+       "words": "long",
+       "at": 19,
+       "gives": "L",
+       "note": "L is the abbreviation for long, as on clothing labels"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone soon stoops backwards in the sitting room.",
+     "walkthrough": "'Before long' looks like 'soon' and 'lounge' like a room. Split the phrase, and take 'lounge' as a verb.",
+     "definitionFit": "To lounge is to sit or lie with the limbs spread lazily."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lounge"
+    }
    }
   },
   {
@@ -439,6 +1503,48 @@
    "clue": {
     "text": "Lying on arms, can't contain cry of pain",
     "enumeration": "8"
+   },
+   "solution": "COUCHANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lying on arms",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "contain",
+       "at": 21,
+       "note": "to contain something is to hold it inside, so one piece encloses the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "can't",
+       "at": 15,
+       "gives": "CANT"
+      },
+      {
+       "words": "cry of pain",
+       "at": 29,
+       "gives": "OUCH",
+       "note": "ouch is what people shout when they are hurt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone sprawled on top of their own limbs is unable to stifle a yelp.",
+     "walkthrough": "The arms are a coat of arms: heraldry has its own French-derived words for how an animal is posed.",
+     "definitionFit": "In heraldry it describes a beast on a shield shown lying down with its head raised."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "arms"
+    }
    }
   },
   {
@@ -452,6 +1558,41 @@
    "clue": {
     "text": "Draw out former nurse",
     "enumeration": "6"
+   },
+   "solution": "EXTEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Draw out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "former",
+       "at": 9,
+       "gives": "EX",
+       "note": "an ex is a former partner, and ex- means former"
+      },
+      {
+       "words": "nurse",
+       "at": 16,
+       "gives": "TEND",
+       "note": "to nurse a patient is to tend them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone coaxes a retired hospital worker into talking.",
+     "walkthrough": "'Former nurse' looks like a retired hospital worker, but 'nurse' is a verb here.",
+     "definitionFit": "To draw something out is to make it longer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nurse"
+    }
    }
   }
  ]
