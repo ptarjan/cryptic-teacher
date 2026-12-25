@@ -43,7 +43,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 os.chdir(REPO)
 import _path  # puts tools/ on sys.path
-from _source_rows import cut_pointer, edit_distance, _whole_distance
+from _source_rows import cut_pointer, edit_distance, linked_pointer, _whole_distance
 
 import fetch_puzzle as fetcher
 import provenance
@@ -207,6 +207,10 @@ same("a page-text row is a page read", V.page_read(V.PAGE_TEXT + "archive.org's 
 same("words run on after a pointer are cut, not reworded", cut_pointer("See 19 words required. Copies", "See 19"), True)
 same("another pointer is a rewording", cut_pointer("See 191 words required", "See 19"), False)
 same("a clue cut short is a rewording", cut_pointer("See where you might get beat up", "See where"), False)
+_linked = [{"number": 5, "direction": "down", "group": ["5-down", "26-down"]}, {"number": 26, "direction": "down"}]
+same("a linked light's pointer at its own leader rewords nothing", linked_pointer("See 5 down", "26-down", _linked), True)
+same("a pointer at another light, or on a light in no group, is a rewording",
+     [linked_pointer("See 6", "26-down", _linked), linked_pointer("See 5", "27-down", _linked)], [False, False])
 same("an OCR misread row is no page read", V.page_read("OCR misread: the feed has 'x' where the clue needs 'y'"), False)
 same("the old mend evidence, unprefixed, is no page read", V.page_read("The page's cached readings ch, en5 hold it"), False)
 same("a multi-word reword is over the misread limit",

@@ -154,7 +154,8 @@ def main(argv):
         try:
             puzzle = fetch_puzzle.read_puzzle_file(path)
             got = prefill_puzzle(puzzle)
-        except (OSError, ValueError, SystemExit):
+        except (OSError, ValueError, SystemExit) as err:
+            print(f"{path}: skipped: {type(err).__name__}: {err}", file=sys.stderr)
             continue
         except Exception as err:  # one odd puzzle must not end a corpus run
             print(f"{path}: {type(err).__name__}: {err}", file=sys.stderr)

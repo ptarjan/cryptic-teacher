@@ -12,7 +12,7 @@ import provenance
 import validate_annotations as V
 import validate_committed
 from check_source_answer_table import row_problems
-from groups import entry_id, is_pointer
+from groups import entry_id, is_pointer, pointer_target
 
 _whole_distance = validate_committed.edit_distance
 
@@ -48,6 +48,12 @@ def cut_pointer(served, printed):
     return is_pointer(printed) and re.match(re.escape(printed) + r"(?!\w)", served) is not None
 
 
+def linked_pointer(printed, eid, entries):
+    """Whether a row gives a linked light the bare pointer at its own leader: the file's group says the light is a
+    later leg of that leader's answer, so what was read there (a page footer, "Set 6.") was no clue to reword."""
+    return any(eid in (e.get("group") or [])[1:] and pointer_target(printed) == e["number"] for e in entries)
+
+
 def by_puzzle(table, mine):
     held = {}
     for (pid, eid), row in table.items():
@@ -78,7 +84,7 @@ def clue_problems(pid, rows, puzzle):
         # unless it was read off the scan.
         if ocr and \
                 not V.page_read(why) and not V.web_page_read(served, printed, why) and not doubled_start(served, printed, why) and \
-                not cut_pointer(served, printed) and \
+                not cut_pointer(served, printed) and not linked_pointer(printed, eid, puzzle["entries"]) and \
                 V.ocr_misread_edits(served, printed) > V.OCR_MISREAD_EDITS:
             bad.append(f"{pid} {eid}: an OCR clue reworded, not a misread mended")
     return bad
