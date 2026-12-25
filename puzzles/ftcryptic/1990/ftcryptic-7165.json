@@ -17,9 +17,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-11",
-  "check": "30 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 11 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-25",
+  "check": "30 entries, 62 crossings, 0 conflicts, agrees with the 11 answers the paper printed",
   "printed": {
    "4-down": "NOISELESS",
    "6-down": "LOATHSOME",
@@ -32,8 +32,23 @@
    "21-down": "LIFTED",
    "25-across": "FIGLEAF",
    "26-down": "GREEN"
+  },
+  "looked": {
+   "2-down": {
+    "answer": "ODOURLESS",
+    "sure": 97,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "DISPENSER",
+    "sure": 93,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -52,6 +67,48 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FORTUNETELLERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Palmists say",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "are after",
+       "at": 22,
+       "note": "one part of the answer comes later than the other, following on from it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a lot of money",
+       "at": 32,
+       "gives": "FORTUNE",
+       "note": "a fortune is a very large sum"
+      },
+      {
+       "words": "cashiers",
+       "at": 13,
+       "gives": "TELLERS",
+       "note": "tellers are the people who handle cash at a bank counter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hand-readers claim that bank staff are out to get a great deal of cash.",
+     "walkthrough": "'Say' looks like the palmists speaking, but it means 'for example': reading palms is only one way to do the job. 'Are after' suggests greed and is really about position.",
+     "definitionFit": "People who read palms claim to see the future there, one example of the trade."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "say"
+    }
    }
   },
   {
@@ -65,6 +122,35 @@
    "clue": {
     "text": "Not humming?",
     "enumeration": "9"
+   },
+   "solution": "ODOURLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not humming",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not humming",
+       "at": 0,
+       "note": "to hum is British slang for giving off a bad smell, so this says that nothing stinks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has stopped singing a tune with closed lips.",
+     "walkthrough": "In British slang, something that hums stinks, so the clue concerns the nose and not the ear.",
+     "definitionFit": "Something that does not hum, in the slang sense of stink, gives off no smell."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "humming"
+    }
    }
   },
   {
@@ -78,6 +164,75 @@
    "clue": {
     "text": "On reaching middle age, volunteers go round here",
     "enumeration": "5"
+   },
+   "solution": "TONGA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "here",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "go round",
+       "at": 35,
+       "note": "to go round something is to surround it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "volunteers",
+       "at": 24,
+       "gives": "TA",
+       "note": "TA is the Territorial Army, Britain's part-time volunteer soldiers"
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "reaching",
+         "at": 3,
+         "note": "one part arrives at the next, so they touch"
+        }
+       ],
+       "parts": [
+        {
+         "words": "On",
+         "at": 0,
+         "gives": "ON"
+        },
+        {
+         "op": "middle",
+         "indicators": [
+          {
+           "text": "middle",
+           "at": 12,
+           "note": "the middle of a word is its central letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "age",
+           "at": 19
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People in their forties and fifties who offer to help are shown about the place.",
+     "walkthrough": "'Middle age' reads as a time of life, but 'middle' is an instruction. The definition says only that a place is wanted, a kingdom in the Pacific.",
+     "definitionFit": "'Here' points to a place, in this case an island kingdom in the South Pacific."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "middle"
+    }
    }
   },
   {
@@ -92,7 +247,64 @@
     "text": "Quiet isle one's not right to take vessel to",
     "enumeration": "9"
    },
-   "solution": "NOISELESS"
+   "solution": "NOISELESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quiet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to take",
+       "at": 27,
+       "note": "one part picks up another, which is added on"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "not right",
+         "at": 17,
+         "note": "something not right is out of order, so the letters need rearranging"
+        }
+       ],
+       "parts": [
+        {
+         "words": "isle",
+         "at": 6
+        },
+        {
+         "words": "one's",
+         "at": 11,
+         "gives": "ONE",
+         "note": "the ending is short for 'is', leaving the number itself"
+        }
+       ]
+      },
+      {
+       "words": "vessel",
+       "at": 35,
+       "gives": "SS",
+       "note": "SS is the abbreviation for steamship"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A peaceful island is an unsuitable destination for a boat trip.",
+     "walkthrough": "'Quiet isle' reads as one phrase about a peaceful place, but 'Quiet' stands alone as the definition.",
+     "definitionFit": "Making no sound at all is being quiet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 5,
@@ -105,6 +317,57 @@
    "clue": {
     "text": "He races around with a Greek character",
     "enumeration": "5"
+   },
+   "solution": "THETA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Greek character",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "around",
+         "at": 9,
+         "note": "one part surrounds the other"
+        }
+       ],
+       "parts": [
+        {
+         "words": "races",
+         "at": 3,
+         "gives": "TT",
+         "note": "the TT is the Tourist Trophy, the motorcycle races held on the Isle of Man"
+        },
+        {
+         "words": "He",
+         "at": 0,
+         "gives": "HE"
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 21,
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man is running about with someone from Athens.",
+     "walkthrough": "'Races' looks like a verb but is a noun: a famous motorcycling event on the Isle of Man, between Britain and Ireland. The character is written, not a person.",
+     "definitionFit": "It is the eighth letter of the alphabet used in Athens."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "character"
+    }
    }
   },
   {
@@ -119,7 +382,48 @@
     "text": "A little unwilling to go on top rank",
     "enumeration": "9"
    },
-   "solution": "LOATHSOME"
+   "solution": "LOATHSOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rank",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to go on top",
+       "at": 19,
+       "note": "in a down entry, the part on top is written first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "unwilling",
+       "at": 9,
+       "gives": "LOATH",
+       "note": "loath means reluctant"
+      },
+      {
+       "words": "A little",
+       "at": 0,
+       "gives": "SOME",
+       "note": "some is an unspecified amount, such as a little milk"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is slightly reluctant to be promoted to the highest grade.",
+     "walkthrough": "'Top rank' reads as the highest grade, but the two words part company: 'rank' is an adjective meaning foul.",
+     "definitionFit": "Both describe something foul or disgusting, such as a rank smell."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rank"
+    }
+   }
   },
   {
    "number": 7,
@@ -130,10 +434,67 @@
    },
    "length": 5,
    "clue": {
-    "text": "Elizabeth said \"I see a girl\" 5",
+    "text": "Elizabeth said \"I see a girl\"",
     "enumeration": "5"
    },
-   "solution": "ERICA"
+   "solution": "ERICA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "girl",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Elizabeth",
+       "at": 0,
+       "gives": "ER",
+       "note": "ER is Elizabeth Regina, Queen Elizabeth II"
+      },
+      {
+       "words": "I",
+       "at": 16,
+       "gives": "I"
+      },
+      {
+       "op": "homophone",
+       "spelt": "C",
+       "indicators": [
+        {
+         "text": "said",
+         "at": 10,
+         "note": "a word is taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "see",
+         "at": 18,
+         "gives": "SEE",
+         "note": "the everyday verb is pronounced like the name of a single letter"
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 22,
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman called Elizabeth reports spotting a young lady.",
+     "walkthrough": "The quotation has to be cut before 'girl', which stands outside it as the definition. Elizabeth is the late British queen, known by her royal initials.",
+     "definitionFit": "It is a female first name, so it belongs to a girl."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Elizabeth"
+    }
+   }
   },
   {
    "number": 8,
@@ -147,7 +508,53 @@
     "text": "Nurse raised duty list with statesman",
     "enumeration": "7"
    },
-   "solution": "SENATOR"
+   "solution": "SENATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "statesman",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Nurse",
+       "at": 0,
+       "gives": "SEN",
+       "note": "SEN is a State Enrolled Nurse, a former British nursing grade"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "raised",
+         "at": 6,
+         "note": "in a down entry, something raised is written upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "duty list",
+         "at": 13,
+         "gives": "ROTA",
+         "note": "a rota is a British word for a schedule of whose turn it is to work"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hospital worker brought up the work schedule with a politician.",
+     "walkthrough": "'Raised' looks like bringing up a topic in conversation. A State Enrolled Nurse was a British qualification, since discontinued.",
+     "definitionFit": "A member of an upper house, as in Washington or ancient Rome, is a political figure."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "raised"
+    }
+   }
   },
   {
    "number": 9,
@@ -160,6 +567,70 @@
    "clue": {
     "text": "Backing accountant and others I packed in producing vinegar",
     "enumeration": "6"
+   },
+   "solution": "ACETIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "producing vinegar",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Backing",
+         "at": 0,
+         "note": "backing is going backwards, so what it points at is read from its end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "accountant",
+         "at": 8,
+         "gives": "CA",
+         "note": "CA is a chartered accountant"
+        }
+       ]
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "packed in",
+         "at": 32,
+         "note": "one part is put inside another, as clothes go in a case"
+        }
+       ],
+       "parts": [
+        {
+         "words": "and others",
+         "at": 19,
+         "gives": "ETC",
+         "note": "etc is short for et cetera, 'and the rest'"
+        },
+        {
+         "words": "I",
+         "at": 30,
+         "gives": "I"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone finances a bookkeeper and colleagues, having given up making a salad dressing ingredient.",
+     "walkthrough": "'I packed in' sounds like 'I gave up', but the packing is literal. 'Backing' looks like financial support.",
+     "definitionFit": "The adjective describes the acid that gives vinegar its sourness, or a fermentation that yields it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Backing"
+    }
    }
   },
   {
@@ -173,6 +644,48 @@
    "clue": {
     "text": "Bird on a pole is worth 25p",
     "enumeration": "5"
+   },
+   "solution": "CROWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "worth 25p",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 5,
+       "note": "one part is placed up against another, attached to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bird",
+       "at": 0,
+       "gives": "CROW",
+       "note": "a crow is a large black bird"
+      },
+      {
+       "words": "a pole",
+       "at": 8,
+       "gives": "N",
+       "note": "N stands for north, one of the Earth's two poles"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone puts a price of 25 pence on a creature perched on a post.",
+     "walkthrough": "The pole is on the globe, not in a garden. The coin was five shillings in old British money, which became 25p when the currency went decimal in 1971.",
+     "definitionFit": "The old British five-shilling coin has had a face value of 25 pence since decimalisation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pole"
+    }
    }
   },
   {
@@ -187,7 +700,40 @@
     "text": "Repeating it on irate broadcast",
     "enumeration": "9"
    },
-   "solution": "ITERATION"
+   "solution": "ITERATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Repeating",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "broadcast",
+       "at": 22,
+       "note": "to broadcast seed is to scatter it about, so letters are scattered into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "it on irate",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone says it again on an angry radio or television programme.",
+     "walkthrough": "'Broadcast' looks like a noun, a programme; read it as a participle meaning scattered.",
+     "definitionFit": "Going over something again and again, as each cycle of a computer loop does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "broadcast"
+    }
+   }
   },
   {
    "number": 12,
@@ -200,6 +746,48 @@
    "clue": {
     "text": "Bank tiny amount including sovereign",
     "enumeration": "7"
+   },
+   "solution": "TERRACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bank",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "including",
+       "at": 17,
+       "note": "to include something is to have it inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tiny amount",
+       "at": 5,
+       "gives": "TRACE",
+       "note": "a trace is a barely detectable quantity"
+      },
+      {
+       "words": "sovereign",
+       "at": 27,
+       "gives": "ER",
+       "note": "ER is Elizabeth Regina, Queen Elizabeth II, on the throne when this puzzle appeared"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A customer pays in a very small sum, with one gold coin among it.",
+     "walkthrough": "'Bank' looks like a verb about money, and the sovereign like a gold coin; the bank is made of earth and the sovereign wears the crown.",
+     "definitionFit": "A raised level strip cut into a slope is a bank of earth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bank"
+    }
    }
   },
   {
@@ -214,7 +802,58 @@
     "text": "Against fighting in that new building",
     "enumeration": "7"
    },
-   "solution": "ATHWART"
+   "solution": "ATHWART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Against",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "one part goes within the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "new building",
+         "at": 25,
+         "note": "building something anew means putting its parts together in a different arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "that",
+         "at": 20
+        }
+       ]
+      },
+      {
+       "words": "fighting",
+       "at": 8,
+       "gives": "WAR",
+       "note": "war is armed conflict"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone objects to a brawl inside a recently finished block.",
+     "walkthrough": "'New building' reads as an adjective and noun, a place for the fight; here it is something done to the letters.",
+     "definitionFit": "Both can mean across or in opposition to, as in going against someone's purposes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "building"
+    }
+   }
   },
   {
    "number": 14,
@@ -227,6 +866,54 @@
    "clue": {
     "text": "In company you use ruddy Latin, I believe?",
     "enumeration": "5"
+   },
+   "solution": "CREDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Latin, I believe",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "one part goes within the other"
+      },
+      {
+       "text": "you use",
+       "at": 11,
+       "note": "tells the solver to put the next item to work, in the place already named"
+      }
+     ],
+     "parts": [
+      {
+       "words": "company",
+       "at": 3,
+       "gives": "CO",
+       "note": "Co is the abbreviation for company, as in a firm's name"
+      },
+      {
+       "words": "ruddy",
+       "at": 19,
+       "gives": "RED",
+       "note": "ruddy describes a reddish colour or complexion"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone suspects you of swearing in a dead language when others are present.",
+     "walkthrough": "'I believe' looks like a casual aside, but it is a translation: the clue asks for the Latin verb. 'Ruddy' is also a mild British swear word, hence the surface.",
+     "definitionFit": "It is the Latin verb form that translates as the English 'I believe', and opens the Christian statement of faith."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "believe"
+    }
    }
   },
   {
@@ -240,6 +927,40 @@
    "clue": {
     "text": "Defeats injuries to move score",
     "enumeration": "9"
+   },
+   "solution": "OVERCOMES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Defeats",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "injuries to",
+       "at": 8,
+       "note": "injuries damage a thing, so the letters are knocked out of their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "move score",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Losses and players getting hurt shift the result of the match.",
+     "walkthrough": "'Defeats' looks like a plural noun beside 'injuries', but it is a verb.",
+     "definitionFit": "To get the better of an opponent or a difficulty is to defeat it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Defeats"
+    }
    }
   },
   {
@@ -254,7 +975,40 @@
     "text": "Add fictitious details making bride more uneasy",
     "enumeration": "9"
    },
-   "solution": "EMBROIDER"
+   "solution": "EMBROIDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Add fictitious details",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "uneasy",
+       "at": 41,
+       "note": "uneasy means unsettled, so the letters do not stay in their places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bride more",
+       "at": 30
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tall stories are making a woman even more nervous on her wedding day.",
+     "walkthrough": "'More uneasy' reads as one phrase about her nerves, but 'more' belongs with 'bride' as material.",
+     "definitionFit": "To decorate a story with invented touches, as needlework decorates cloth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "more"
+    }
+   }
   },
   {
    "number": 17,
@@ -265,10 +1019,62 @@
    },
    "length": 9,
    "clue": {
-    "text": "Shameless bachelor looking angry about impudence'",
+    "text": "Shameless bachelor looking angry about impudence",
     "enumeration": "9"
    },
-   "solution": "BAREFACED"
+   "solution": "BAREFACED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shameless",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "bachelor",
+       "at": 10,
+       "gives": "BA",
+       "note": "BA is a Bachelor of Arts, someone with a university degree"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 33,
+         "note": "about can mean surrounding, so one part goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "looking angry",
+         "at": 19,
+         "gives": "RED",
+         "note": "an angry person goes red with rage"
+        },
+        {
+         "words": "impudence",
+         "at": 39,
+         "gives": "FACE",
+         "note": "face is cheek or nerve, as in having the face to ask"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brazen single man seems cross that someone has been rude.",
+     "walkthrough": "The bachelor has a degree and may well be married, and 'about' is not 'concerning' but a position.",
+     "definitionFit": "Both describe someone who does wrong openly and without embarrassment, as in a bold lie."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bachelor"
+    }
+   }
   },
   {
    "number": 18,
@@ -282,7 +1088,40 @@
     "text": "Sipped, say, to shift indigestion",
     "enumeration": "9"
    },
-   "solution": "DYSPEPSIA"
+   "solution": "DYSPEPSIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "indigestion",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to shift",
+       "at": 13,
+       "note": "to shift things is to move them, so the letters change places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sipped, say",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone took small mouthfuls, perhaps, to get rid of a stomach ache.",
+     "walkthrough": "'Say' looks like 'for example', but here it is only letters to be used.",
+     "definitionFit": "It is the medical term for an upset stomach after eating."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "say"
+    }
+   }
   },
   {
    "number": 19,
@@ -295,6 +1134,35 @@
    "clue": {
     "text": "One obeying doctor's orders?",
     "enumeration": "9"
+   },
+   "solution": "DISPENSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One obeying doctor's orders",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One obeying doctor's orders",
+       "at": 0,
+       "note": "the orders are written prescriptions, and the person carrying them out is not the patient"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A well-behaved patient is doing just what the physician advised.",
+     "walkthrough": "The patient is the natural first thought; the orders are really for medicines, and it is the pharmacist who carries them out.",
+     "definitionFit": "A pharmacist makes up medicines according to what the physician has prescribed."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "orders"
+    }
    }
   },
   {
@@ -308,6 +1176,53 @@
    "clue": {
     "text": "Attack, rising first, someone like Pepys",
     "enumeration": "7"
+   },
+   "solution": "DIARIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "someone like Pepys",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rising",
+         "at": 8,
+         "note": "in a down entry, something rising is written upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Attack",
+         "at": 0,
+         "gives": "RAID",
+         "note": "a raid is a sudden assault"
+        }
+       ]
+      },
+      {
+       "words": "first",
+       "at": 15,
+       "gives": "IST",
+       "note": "1st is the short form of first, its figure looking like a capital I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Get up before everyone else and assault a man resembling a famous Londoner.",
+     "walkthrough": "Samuel Pepys kept a famous daily record of life in 1660s London, including the Great Fire. The figure 1 is read as the letter I.",
+     "definitionFit": "Pepys is the best-known English keeper of a daily personal journal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "first"
+    }
    }
   },
   {
@@ -322,7 +1237,47 @@
     "text": "Support for artist after the rest left",
     "enumeration": "5"
    },
-   "solution": "EASEL"
+   "solution": "EASEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Support for artist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 19,
+       "note": "one part comes later than the other, once it is finished"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the rest",
+       "at": 25,
+       "gives": "EASE",
+       "note": "ease is rest or relaxation"
+      },
+      {
+       "words": "left",
+       "at": 34,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Everyone else has gone, but somebody still stands by the painter.",
+     "walkthrough": "'The rest left' looks like the other people departing; 'rest' is relaxation and 'left' is a direction.",
+     "definitionFit": "A painter's canvas is held up on this wooden frame."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rest"
+    }
+   }
   },
   {
    "number": 21,
@@ -336,7 +1291,71 @@
     "text": "Stole note paper (pink) before taking cover outside",
     "enumeration": "6"
    },
-   "solution": "LIFTED"
+   "solution": "LIFTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stole",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "taking",
+       "at": 31,
+       "note": "one part takes another into itself"
+      },
+      {
+       "text": "outside",
+       "at": 44,
+       "note": "one part is on the outer side of the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cover",
+       "at": 38,
+       "gives": "LID",
+       "note": "a lid covers a pot or a box"
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "before",
+         "at": 24,
+         "note": "one part comes ahead of another in the order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "paper (pink)",
+         "at": 11,
+         "gives": "FT",
+         "note": "the FT is the Financial Times, the British newspaper printed on pink paper, where this puzzle appeared"
+        },
+        {
+         "words": "note",
+         "at": 6,
+         "gives": "E",
+         "note": "E is one of the notes of the musical scale"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone pinched pink stationery and then hid from the weather outdoors.",
+     "walkthrough": "'Note paper' reads as stationery, but the words are separate: a musical note and a daily newspaper, the one carrying this crossword.",
+     "definitionFit": "Both are past tenses for having taken something dishonestly, as a shoplifter does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "paper"
+    }
+   }
   },
   {
    "number": 22,
@@ -349,6 +1368,53 @@
    "clue": {
     "text": "When it's a tiny bit less soft, object",
     "enumeration": "7"
+   },
+   "solution": "ARTICLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "object",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "When it's",
+       "at": 0,
+       "note": "sets up a condition: the word wanted is what remains when the change is made"
+      },
+      {
+       "text": "less",
+       "at": 21,
+       "note": "less means minus, so something is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a tiny bit",
+       "at": 10,
+       "gives": "PARTICLE",
+       "note": "a particle is a minute piece of matter"
+      },
+      {
+       "words": "soft",
+       "at": 26,
+       "gives": "P",
+       "note": "P is the musical abbreviation for piano, meaning soft"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Complain as soon as the thing becomes very slightly harder.",
+     "walkthrough": "'A tiny bit less soft' reads as one phrase meaning slightly harder; cut it after 'bit'. 'Object' looks like a verb, to protest, but is a noun.",
+     "definitionFit": "Each is a general word for a thing, such as an item of clothing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "object"
+    }
    }
   },
   {
@@ -362,6 +1428,42 @@
    "clue": {
     "text": "Something useful turned up for her",
     "enumeration": "5"
+   },
+   "solution": "TESSA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "her",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turned up",
+       "at": 17,
+       "note": "in a down entry, something turned up is written from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Something useful",
+       "at": 0,
+       "gives": "ASSET",
+       "note": "an asset is a useful or valuable thing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman had a lucky find that would come in handy.",
+     "walkthrough": "'Turned up' sounds like 'appeared', but it describes direction. The definition says only that a woman's name is wanted.",
+     "definitionFit": "'Her' refers to a female, and this is a woman's first name, short for Theresa."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turned"
+    }
    }
   },
   {
@@ -375,6 +1477,58 @@
    "clue": {
     "text": "Pick French sleeping accommodation in Central Greece",
     "enumeration": "5"
+   },
+   "solution": "ELITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pick",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 35,
+       "note": "one part goes within the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "Central",
+         "at": 38,
+         "note": "what is central lies in the middle, so the outer letters are ignored"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Greece",
+         "at": 46
+        }
+       ]
+      },
+      {
+       "words": "French sleeping accommodation",
+       "at": 5,
+       "gives": "LIT",
+       "note": "lit is the French word for bed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Choose a hotel run by people from France in the middle of the Greek mainland.",
+     "walkthrough": "'Pick' looks like an instruction to choose, but it is a noun, as in 'the pick of the bunch'.",
+     "definitionFit": "The pick of a group is its best members."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pick"
+    }
    }
   },
   {
@@ -395,7 +1549,35 @@
      }
     ]
    },
-   "solution": "FIGLEAF"
+   "solution": "FIGLEAF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A growing source of modesty",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A growing source of modesty",
+       "at": 0,
+       "note": "the thing literally grows, on a tree, and the modesty is that of a nude who needs covering"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody's humility has an origin that gets bigger all the time.",
+     "walkthrough": "'Growing' looks like 'increasing' but is botanical. Adam and Eve covered themselves this way in Genesis, and prudish sculptors did the same for nude statues.",
+     "definitionFit": "Foliage from a fruit tree traditionally covers the private parts of nudes in art."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "growing"
+    }
+   }
   },
   {
    "number": 26,
@@ -406,10 +1588,51 @@
    },
    "length": 5,
    "clue": {
-    "text": "Inexperienced engineers inserted information:",
+    "text": "Inexperienced engineers inserted information",
     "enumeration": "5"
    },
-   "solution": "GREEN"
+   "solution": "GREEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inexperienced",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inserted",
+       "at": 24,
+       "note": "to insert something is to put it inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "information",
+       "at": 33,
+       "gives": "GEN",
+       "note": "gen is British slang for information"
+      },
+      {
+       "words": "engineers",
+       "at": 14,
+       "gives": "RE",
+       "note": "RE is the Royal Engineers, a corps of the British Army"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Novice technicians typed in some data.",
+     "walkthrough": "The technicians are soldiers here, a corps of the British Army. 'Gen' is a British slang word that began in the wartime air force.",
+     "definitionFit": "A beginner is said to be this colour, like unripe fruit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "engineers"
+    }
+   }
   },
   {
    "number": 27,
@@ -420,8 +1643,56 @@
    },
    "length": 9,
    "clue": {
-    "text": "She can't sleep in Simon's woolly. Bill!",
+    "text": "She can't sleep in Simon's woolly, Bill!",
     "enumeration": "9"
+   },
+   "solution": "INSOMNIAC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She can't sleep",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "woolly",
+         "at": 27,
+         "note": "woolly means vague or confused, so the letters are muddled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "in Simon's",
+         "at": 16,
+         "gives": "INSIMON",
+         "note": "the possessive ending is set aside, leaving the two words themselves"
+        }
+       ]
+      },
+      {
+       "words": "Bill",
+       "at": 35,
+       "gives": "AC",
+       "note": "a bill is an account, abbreviated to AC"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman complains to Bill that another man's jumper is keeping her awake.",
+     "walkthrough": "'Woolly' is British informal English for a knitted jumper, which hides its sense of muddled. 'Bill' is not a man but a demand for payment.",
+     "definitionFit": "A person who suffers from chronic wakefulness at night."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "woolly"
+    }
    }
   },
   {
@@ -433,8 +1704,70 @@
    },
    "length": 5,
    "clue": {
-    "text": "Follow union leader seen. staggering around",
+    "text": "Follow union leader seen staggering around",
     "enumeration": "5"
+   },
+   "solution": "ENSUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Follow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 36,
+       "note": "one part surrounds the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "staggering",
+         "at": 25,
+         "note": "staggering is moving unsteadily about, so the letters lurch out of position"
+        }
+       ],
+       "parts": [
+        {
+         "words": "seen",
+         "at": 20
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader",
+         "at": 13,
+         "note": "the leader is the one at the front, so only the opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "union",
+         "at": 7
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tail a trade union boss who has been spotted lurching about drunk.",
+     "walkthrough": "'Union leader' looks like a trade union boss, and 'staggering around' like a single drunken action; it is two separate instructions.",
+     "definitionFit": "To come afterwards or as a result, as trouble may follow a quarrel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leader"
+    }
    }
   },
   {
@@ -448,6 +1781,40 @@
    "clue": {
     "text": "Let Ann send cart round for superior",
     "enumeration": "14"
+   },
+   "solution": "TRANSCENDENTAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "superior",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 18,
+       "note": "round can mean turning about, so the letters are whirled into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Let Ann send cart",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ann should be allowed to dispatch a wagon to pick up her boss.",
+     "walkthrough": "'Superior' looks like a noun, a boss waiting for transport, but it is an adjective.",
+     "definitionFit": "Going beyond ordinary limits, and so surpassing everything else in quality."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "superior"
+    }
    }
   }
  ]
