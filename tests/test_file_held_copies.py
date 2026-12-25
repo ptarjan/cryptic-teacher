@@ -81,6 +81,14 @@ def test_a_reads_derived_marks_are_judged_again():
     assert {"cutClues", "wrote", "refusedWrite", "cutReply"} <= set(held.DERIVED)
 
 
+def test_a_solution_grids_letters_run_onto_a_clue():
+    tail = held.letters_tail
+    assert "Native vehicle or South Sea island E R 1 O R 2 R R U V E L"[:tail("Native vehicle or South Sea island E R 1 O R 2 R R U V E L")] == "Native vehicle or South Sea island "
+    assert tail("A B C D F or G") is None
+    assert tail("Hidden in A B C D and E F, five of them") is None
+    assert tail("Few R.A.s go in for such biscuits") is None
+
+
 def test_one_clue_needs_two_like_readings_of_the_missing_light_with_a_fitting_count():
     copy_ = {"entries": [{"number": 1, "direction": "across", "length": 5, "clue": {"missing": True}},
                          {"number": 2, "direction": "down", "length": 4, "clue": {"text": "Kept", "enumeration": "4"}}]}

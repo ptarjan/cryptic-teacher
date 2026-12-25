@@ -251,6 +251,20 @@ def one_clue(copy_, lines):
     return puzzle, {light}, None
 
 
+def letters_tail(text):
+    """Where a solution grid's print begins in a clue's `text`, or None. A grid's rows read as words are a long run of tokens
+    most of which are one capital or figure ("Native vehicle E R 1 O R 2 R R U V E L A w 1 T"): eight or more of
+    them, three quarters of the first eight tokens single, are no clue's words (a clue's own list, "A B C D F or G", is shorter). Words alone decide it,
+    for a copy whose boxes are gone or lie over several rows, where furniture_words.cut finds no one row to prove."""
+    tokens = [(m.start(), m.group()) for m in re.finditer(r"\S+", text)]
+    single = [bool(re.fullmatch(r"[A-Z0-9]\W?", t)) for _, t in tokens]
+    for i in range(1, len(tokens) - 7):
+        rest = single[i:]
+        if single[i] and sum(single[i:i + 8]) >= 6 and sum(rest) >= max(8, 0.6 * len(rest)):
+            return tokens[i][0]
+    return None
+
+
 def judge(fa, commit_of, pid, copy_, found, held, dry_run, typed=False):
     """(row, verdict) of the copy `copy_` of puzzle `pid` put through the read's steps; the row's "result" is "files", "held"
     (not whole) or why the write was not made. `typed` True: the clues are a reader's off the page, so no cached line mends
@@ -260,6 +274,11 @@ def judge(fa, commit_of, pid, copy_, found, held, dry_run, typed=False):
     series = series_meta.parse_id(pid)[0]
     verdict = {k: v for k, v in was.items() if k not in DERIVED}
     d, hit = fa.CACHE / edition, {"number": was["number"]}
+    if typed is not True:
+        copy_ = copy.deepcopy(copy_)
+        for clue in (e.get("clue") or {} for e in copy_["entries"]):
+            if (at := letters_tail(clue.get("text") or "")) is not None:
+                clue["text"] = clue["text"][:at].rstrip()
     if typed is True:
         verdict.pop("clipped", None)  # a mark of the machine's reading window
         puzzle = copy.deepcopy(copy_)
