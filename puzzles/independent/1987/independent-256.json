@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1033,35 +1034,47 @@
      }
     ],
     "wordplay": {
-     "op": "charade",
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "in means inside, so one piece is placed within the others"
+      }
+     ],
      "parts": [
       {
-       "words": "summer",
-       "at": 32,
-       "gives": "AUG",
-       "note": "Aug, short for August, is a summer month"
+       "op": "charade",
+       "parts": [
+        {
+         "words": "part of summer",
+         "at": 24,
+         "gives": "AUG",
+         "note": "Aug is the short form of August, a summer month in Britain"
+        },
+        {
+         "words": "time",
+         "at": 39,
+         "gives": "T"
+        }
+       ]
       },
       {
        "words": "people",
        "at": 14,
        "gives": "MEN",
-       "note": "men stands for people"
-      },
-      {
-       "words": "time",
-       "at": 39,
-       "gives": "T"
+       "note": "men can stand for people in general"
       }
      ]
     },
     "explanation": {
-     "surface": "Crowds of summer visitors fill up the season.",
-     "walkthrough": "'Summer' is a noun here, a month, not the verb to spend the season.",
-     "definitionFit": "To augment is to add to something, increasing it."
+     "surface": "Get extra effort out of the workers during the warm months.",
+     "walkthrough": "'Summer time' looks like one phrase, the period when British clocks go forward; split it, and 'time' is a separate piece.",
+     "definitionFit": "To add to something is to make it larger."
     },
     "features": {
      "aptDefinition": false,
-     "misdirectedWord": "summer"
+     "misdirectedWord": "time"
     }
    }
   },
