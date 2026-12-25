@@ -15,8 +15,71 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-25",
+  "check": "28 entries, 44 crossings, 0 conflicts",
+  "looked": {
+   "2-down": {
+    "answer": "DEFECT",
+    "sure": 98,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "NOTRIGHT",
+    "sure": 98,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "WATCHOVER",
+    "sure": 98,
+    "flag": false
+   },
+   "7-across": {
+    "answer": "LOSECOUNT",
+    "sure": 95,
+    "flag": false
+   },
+   "9-down": {
+    "answer": "USED",
+    "sure": 96,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "REHEARSE",
+    "sure": 97,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "STAG",
+    "sure": 95,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "WELLBEGUN",
+    "sure": 98,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "MINORKEY",
+    "sure": 98,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "ELONGATE",
+    "sure": 96,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "TELLER",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +92,58 @@
    "clue": {
     "text": "The English were, in a word, drunk and fought",
     "enumeration": "5"
+   },
+   "solution": "ROWED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fought",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "were, in a",
+       "at": 12,
+       "note": "being in something means sitting inside it, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "drunk",
+         "at": 29,
+         "note": "someone drunk is unsteady and all over the place, so the letters lose their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "word",
+         "at": 23
+        }
+       ]
+      },
+      {
+       "words": "The English",
+       "at": 0,
+       "gives": "E",
+       "note": "E is the abbreviation for English"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The English are summed up as a boozy, brawling lot.",
+     "walkthrough": "'Drunk and fought' looks like a pair of verbs with one subject; only the second is the definition, and 'word' is raw material.",
+     "definitionFit": "A row is a noisy quarrel, so people who had one fought, at least verbally."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "word"
+    }
    }
   },
   {
@@ -42,6 +157,30 @@
    "clue": {
     "text": "Failing to transfer one's allegiance",
     "enumeration": "6"
+   },
+   "solution": "DEFECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Failing",
+      "at": 0,
+      "meaning": "a noun here: a flaw or shortcoming"
+     },
+     {
+      "text": "to transfer one's allegiance",
+      "at": 8,
+      "meaning": "a verb: to desert one country or cause for a rival"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone cannot bring themselves to change sides.",
+     "walkthrough": "'Failing' reads as a verb governing the rest; treat it as a noun and the clue splits in two.",
+     "definitionFit": "As a noun it is a flaw or shortcoming; as a verb it is to go over to the other side."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Failing"
+    }
    }
   },
   {
@@ -61,6 +200,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "NOTRIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Left",
+      "at": 0,
+      "meaning": "the side opposite the right-hand one"
+     },
+     {
+      "text": "which is a mistake",
+      "at": 6,
+      "meaning": "describes something incorrect"
+     }
+    ],
+    "explanation": {
+     "surface": "Something was left behind in error.",
+     "walkthrough": "'Left' reads as 'abandoned' or 'omitted', but it is the direction.",
+     "definitionFit": "The left-hand side is the one that isn't on the right, and a mistake is something incorrect."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Left"
+    }
    }
   },
   {
@@ -74,6 +238,41 @@
    "clue": {
     "text": "Batting and nervous, is great",
     "enumeration": "7"
+   },
+   "solution": "INTENSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "great",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Batting",
+       "at": 0,
+       "gives": "IN",
+       "note": "in cricket the player or side batting is said to be in"
+      },
+      {
+       "words": "nervous",
+       "at": 12,
+       "gives": "TENSE",
+       "note": "someone nervous is tense, on edge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A jittery cricketer at the crease is nevertheless superb.",
+     "walkthrough": "'Great' reads as praise for the batsman, but it means great in degree, as in great heat or great pain.",
+     "definitionFit": "Great heat or great pain is extreme in strength."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "great"
+    }
    }
   },
   {
@@ -87,6 +286,61 @@
    "clue": {
     "text": "Mistakenly said the rest had got wiped out in the tragedy",
     "enumeration": "8"
+   },
+   "solution": "DISASTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the tragedy",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Mistakenly",
+         "at": 0,
+         "note": "something done mistakenly comes out wrong, so the letters appear in the wrong order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "said",
+         "at": 11
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "had got wiped out",
+         "at": 25,
+         "note": "wiped out means wrecked or destroyed, so the letters are broken up and rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rest",
+         "at": 20
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A false report claimed that everyone else had died in a catastrophe.",
+     "walkthrough": "There are two separate signals, one at the front and one after the second piece, so each short word is dealt with on its own.",
+     "definitionFit": "Both words describe a terrible event such as a shipwreck or an earthquake."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rest"
+    }
    }
   },
   {
@@ -106,6 +360,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "WATCHOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Having free time on board",
+      "at": 0,
+      "meaning": "a sailor's spell of duty has finished, so they are at leisure"
+     },
+     {
+      "text": "keep an eye on",
+      "at": 27,
+      "meaning": "to guard or look after"
+     }
+    ],
+    "explanation": {
+     "surface": "A passenger at leisure on a ship is asked to mind something.",
+     "walkthrough": "On a ship a spell of duty is called a watch; once it is finished, the sailor is free.",
+     "definitionFit": "A sailor is at leisure once the spell of duty has ended; to guard someone is to keep an eye on them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "board"
+    }
    }
   },
   {
@@ -125,6 +404,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LOSECOUNT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In addition, suffer a loss of memory",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In addition, suffer a loss of memory",
+       "at": 0,
+       "note": "'In addition' can be taken literally: while adding up, someone forgets the running total"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "On top of other troubles, someone becomes forgetful.",
+     "walkthrough": "'In addition' looks like 'also', but it means 'while doing a sum'.",
+     "definitionFit": "Someone adding up who forgets the running total has to start the tally again."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "addition"
+    }
    }
   },
   {
@@ -138,6 +446,58 @@
    "clue": {
     "text": "After all, I had gone off key a shade",
     "enumeration": "5"
+   },
+   "solution": "LILAC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a shade",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "After",
+       "at": 0,
+       "note": "after gives the running order: one piece comes later than another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "had gone off",
+         "at": 13,
+         "note": "food that has gone off is spoiled, so the letters are spoiled from their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "all, I",
+         "at": 6
+        }
+       ]
+      },
+      {
+       "words": "key",
+       "at": 26,
+       "gives": "C",
+       "note": "C is a musical key"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A singer admits to having drifted slightly out of tune.",
+     "walkthrough": "'Off key a shade' sounds like 'slightly out of tune', but 'off' belongs with 'gone' and the shade is a colour.",
+     "definitionFit": "It is a pale purple colour, named after the flower."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shade"
+    }
    }
   },
   {
@@ -151,6 +511,30 @@
    "clue": {
     "text": "Took advantage of being old",
     "enumeration": "4"
+   },
+   "solution": "USED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Took advantage of",
+      "at": 0,
+      "meaning": "exploited, or made the most of, something or someone"
+     },
+     {
+      "text": "being old",
+      "at": 18,
+      "meaning": "not new, as with a second-hand car"
+     }
+    ],
+    "explanation": {
+     "surface": "A pensioner makes the most of their age.",
+     "walkthrough": "The clue reads as one act; cut it after 'of' and each part gives the same word.",
+     "definitionFit": "To take advantage of someone is to exploit them, and an old article is one that is no longer new."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "old"
+    }
    }
   },
   {
@@ -164,6 +548,35 @@
    "clue": {
     "text": "Play one's part in the trial",
     "enumeration": "8"
+   },
+   "solution": "REHEARSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Play one's part in the trial",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Play one's part in the trial",
+       "at": 0,
+       "note": "the part is an actor's role, and the trial is a practice run before the real performance"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A witness or juror does their duty in court.",
+     "walkthrough": "'Trial' suggests a courtroom, but here it is a try-out in the theatre.",
+     "definitionFit": "An actor going through a role in a practice run is preparing for the performance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "trial"
+    }
    }
   },
   {
@@ -177,6 +590,48 @@
    "clue": {
     "text": "A fear of catching cold? Hardly!",
     "enumeration": "6"
+   },
+   "solution": "SCARCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hardly",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "of catching",
+       "at": 7,
+       "note": "catching something means holding it, so one piece has another in its grasp"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fear",
+       "at": 2,
+       "gives": "SCARE",
+       "note": "to scare is to fear, or a scare is a sudden fright"
+      },
+      {
+       "words": "cold",
+       "at": 19,
+       "gives": "C",
+       "note": "C is the abbreviation for cold, as on a tap"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone denies being worried about getting the sniffles.",
+     "walkthrough": "'Hardly!' reads as a scornful reply, but it is the definition. The answer is used as an adverb, as in older or literary English.",
+     "definitionFit": "In literary English the word serves as an adverb meaning barely or only just."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Hardly"
+    }
    }
   },
   {
@@ -190,6 +645,30 @@
    "clue": {
     "text": "For man or beast",
     "enumeration": "4"
+   },
+   "solution": "STAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "For man",
+      "at": 0,
+      "meaning": "describes a party or night out for males only, as before a wedding"
+     },
+     {
+      "text": "beast",
+      "at": 11,
+      "meaning": "an adult male deer"
+     }
+    ],
+    "explanation": {
+     "surface": "Something is suitable for people and animals alike.",
+     "walkthrough": "The stock phrase 'man or beast' hides two separate definitions. In Britain a bridegroom's bachelor party is a 'stag night'.",
+     "definitionFit": "As an adjective it describes a men-only party, and as a noun it is a male deer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "man"
+    }
    }
   },
   {
@@ -203,6 +682,41 @@
    "clue": {
     "text": "A second copy of Incitement To Riot",
     "enumeration": "8"
+   },
+   "solution": "SEDITION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Incitement To Riot",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "second",
+       "at": 2,
+       "gives": "S",
+       "note": "S is the abbreviation for second, the unit of time"
+      },
+      {
+       "words": "copy",
+       "at": 9,
+       "gives": "EDITION",
+       "note": "an edition is a copy of a book or newspaper"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has another copy of an inflammatory book.",
+     "walkthrough": "The capital letters make 'Incitement To Riot' look like a book title, but it is the plain definition.",
+     "definitionFit": "It is the crime of stirring people up to rebel against authority."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "second"
+    }
    }
   },
   {
@@ -222,6 +736,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "WELLBEGUN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drilling in the early stages",
+      "at": 0,
+      "meaning": "work has started on a shaft for water or oil"
+     },
+     {
+      "text": "half done",
+      "at": 32,
+      "meaning": "a proverb says that a good start is fifty per cent of the job"
+     }
+    ],
+    "explanation": {
+     "surface": "An oil company's boring work is only partly finished.",
+     "walkthrough": "The second half relies on the proverb that something with a good start is 'half done'. The first half takes the opening word as a hole in the ground.",
+     "definitionFit": "A shaft for water or oil has been started, and the proverb says a job with a good start is half done."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Drilling"
+    }
    }
   },
   {
@@ -235,6 +774,46 @@
    "clue": {
     "text": "Doesn't stop, but waves it through",
     "enumeration": "7"
+   },
+   "solution": "PERMITS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Doesn't stop",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "through",
+       "at": 27,
+       "note": "going through something means passing into the middle of it, so one piece runs inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "waves",
+       "at": 18,
+       "gives": "PERMS",
+       "note": "perms are lasting artificial waves put in hair"
+      },
+      {
+       "words": "it",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An official lets a vehicle carry on past a checkpoint.",
+     "walkthrough": "'Waves' looks like a hand signal, but these are waves in the hair: 'perm' is short for 'permanent wave'.",
+     "definitionFit": "If someone allows a thing, they do nothing to stop it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "waves"
+    }
    }
   },
   {
@@ -254,6 +833,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "MINORKEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In which a youngster will sing?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In which a youngster will sing?",
+       "at": 0,
+       "note": "a youngster is a person under age, and people sing in a particular musical scale"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Where might one find a child singing, in a choir perhaps?",
+     "walkthrough": "A youngster is legally a 'minor', which is also the name of a type of musical scale.",
+     "definitionFit": "A child is a minor in law, and a song is sung in some key, so the child's might be this."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "youngster"
+    }
    }
   },
   {
@@ -267,6 +875,56 @@
    "clue": {
     "text": "To conceal the seething ire, is hard pressed",
     "enumeration": "7"
+   },
+   "solution": "HARRIED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pressed",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "To conceal",
+       "at": 0,
+       "note": "to conceal something is to keep it out of sight inside, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hard",
+       "at": 32
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "seething",
+         "at": 15,
+         "note": "seething means boiling and churning, so the letters are stirred up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ire",
+         "at": 24
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is struggling to hide their boiling anger.",
+     "walkthrough": "'Hard pressed' reads as one phrase, but it must be split: 'hard' supplies letters and only 'pressed' defines.",
+     "definitionFit": "Someone hard at your heels with constant demands has harassed or pressed you."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hard"
+    }
    }
   },
   {
@@ -280,6 +938,48 @@
    "clue": {
     "text": "Of small account to a man of the cloth, as is right",
     "enumeration": "8"
+   },
+   "solution": "ACCURATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "right",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 17,
+       "note": "to joins one piece on to the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "small account",
+       "at": 3,
+       "gives": "AC",
+       "note": "AC is a short form of account"
+      },
+      {
+       "words": "a man of the cloth",
+       "at": 20,
+       "gives": "CURATE",
+       "note": "a curate is a member of the clergy who assists a parish priest"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something matters little to a clergyman, and quite properly so.",
+     "walkthrough": "'Of small account' suggests unimportance, but 'small' only tells you to shorten 'account'.",
+     "definitionFit": "A right answer or measurement is a correct one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "account"
+    }
    }
   },
   {
@@ -293,6 +993,58 @@
    "clue": {
     "text": "Speak of soldiers led into action",
     "enumeration": "7"
+   },
+   "solution": "MENTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Speak of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "led",
+       "at": 18,
+       "note": "to have led is to have gone in front, so one piece comes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "soldiers",
+       "at": 9,
+       "gives": "MEN",
+       "note": "the men are the soldiers under an officer's command"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "action",
+         "at": 27,
+         "note": "action means activity and movement, so the letters are set moving"
+        }
+       ],
+       "parts": [
+        {
+         "words": "into",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tells of troops being taken into battle.",
+     "walkthrough": "'Into action' reads as one phrase about battle; split it, and 'into' is just four letters to work on.",
+     "definitionFit": "To speak of something is to refer to it, usually briefly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "into"
+    }
    }
   },
   {
@@ -306,6 +1058,31 @@
    "clue": {
     "text": "Stretch out to put a foot, perhaps, on to",
     "enumeration": "8"
+   },
+   "solution": "ELONGATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stretch out",
+      "at": 0,
+      "meaning": "to extend or draw out"
+     },
+     {
+      "text": "put a foot, perhaps, on to",
+      "at": 15,
+      "meaning": "a foot is twelve inches, so adding one makes something longer"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone extends a leg to tread on something.",
+     "walkthrough": "The foot is not a body part but a measure of twelve inches; 'perhaps' admits that any other distance would do.",
+     "definitionFit": "To stretch something is to extend it, and adding a foot of length to it does just that."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "foot"
+    }
    }
   },
   {
@@ -319,6 +1096,56 @@
    "clue": {
     "text": "Most of all, to meet the singer",
     "enumeration": "4"
+   },
+   "solution": "ALTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the singer",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "meet",
+       "at": 16,
+       "note": "things that meet come together, so the pieces touch"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Most of",
+         "at": 0,
+         "note": "most of a word means the bulk of it from the start, without its ending"
+        }
+       ],
+       "parts": [
+        {
+         "words": "all",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "to",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fan's greatest wish is to be introduced to the vocalist.",
+     "walkthrough": "'Most of all' reads as 'above everything', but it means the greater part of the word 'all'.",
+     "definitionFit": "It is a voice between soprano and tenor, and also a person who has that voice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Most"
+    }
    }
   },
   {
@@ -332,6 +1159,43 @@
    "clue": {
     "text": "Quote that makes sound sense",
     "enumeration": "4"
+   },
+   "solution": "CITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quote",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "CITE",
+     "indicators": [
+      {
+       "text": "sound",
+       "at": 17,
+       "note": "sound says that a word is taken by ear, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sense",
+       "at": 23,
+       "gives": "SIGHT",
+       "note": "sight is one of the five senses"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Here is a wise saying that is entirely reasonable.",
+     "walkthrough": "'Sound sense' looks like 'good judgement'; 'sound' is about hearing, and 'sense' is one of the five.",
+     "definitionFit": "To quote a passage or an authority is to refer to it as evidence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sound"
+    }
    }
   },
   {
@@ -345,6 +1209,34 @@
    "clue": {
     "text": "Just ask him if you want to know about banking!",
     "enumeration": "6"
+   },
+   "solution": "TELLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just ask him if you want to know about banking!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Just ask him if you want to know about banking!",
+       "at": 0,
+       "note": "the person is a bank clerk, and also by the sound of the job title someone who gives out information"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A friend is recommended as an expert on finance.",
+     "walkthrough": "The job title of a clerk who serves bank customers also means 'one who tells', so this person is the one to ask.",
+     "definitionFit": "A bank clerk at the counter tells customers what they want to know."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -358,6 +1250,51 @@
    "clue": {
     "text": "Is the time out, then, a fraction?",
     "enumeration": "5"
+   },
+   "solution": "TENTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a fraction",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the time",
+       "at": 3,
+       "gives": "T",
+       "note": "T is the abbreviation for time"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 12,
+         "note": "out can mean wrong or not in place, so the letters are out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "then",
+         "at": 17
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether a clock is slightly wrong.",
+     "walkthrough": "'Out, then, a fraction' sounds like a clock being slightly wrong, but the fraction is a mathematical one.",
+     "definitionFit": "It is one part in ten, or 0.1."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fraction"
+    }
    }
   },
   {
@@ -371,6 +1308,58 @@
    "clue": {
     "text": "Ran amok when allowed out, one found out",
     "enumeration": "6"
+   },
+   "solution": "LEARNT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one found out",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 22,
+       "note": "out here means on the outside, so one piece forms the outer layer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "allowed",
+       "at": 14,
+       "gives": "LET",
+       "note": "to have let someone do something is to have allowed it"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "amok",
+         "at": 4,
+         "note": "running amok is behaving wildly, so the letters go out of control"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Ran",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone let loose went wild, as was later discovered.",
+     "walkthrough": "'Allowed out' reads as 'released', but 'out' tells you where the letters go. The 'one' in the definition is only the person who did the finding out.",
+     "definitionFit": "To have found something out is to have discovered it or come to know it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ran"
+    }
    }
   },
   {
@@ -384,6 +1373,40 @@
    "clue": {
     "text": "Absolutely delighted to play with the drill",
     "enumeration": "8"
+   },
+   "solution": "THRILLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Absolutely delighted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to play with",
+       "at": 21,
+       "note": "playing with things means moving them about, so the letters can be shifted around"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the drill",
+       "at": 34
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A do-it-yourself fan is overjoyed to try out a power tool.",
+     "definitionFit": "Someone absolutely delighted is overjoyed or very excited."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "drill"
+    }
    }
   },
   {
@@ -397,6 +1420,48 @@
    "clue": {
     "text": "Is sorry about the number of regulations",
     "enumeration": "5"
+   },
+   "solution": "RULES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "regulations",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 9,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Is sorry",
+       "at": 0,
+       "gives": "RUES",
+       "note": "to rue something is to be sorry for it, so someone who is sorry rues"
+      },
+      {
+       "words": "the number",
+       "at": 15,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone regrets how much red tape there is.",
+     "walkthrough": "'About the number of regulations' reads as one phrase, but 'about' means 'around' and the number is a Roman numeral.",
+     "definitionFit": "Regulations are official instructions on what is and isn't allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -416,6 +1481,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TOPTWENTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hits",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the highest",
+       "at": 5,
+       "gives": "TOP",
+       "note": "the top one is the highest one"
+      },
+      {
+       "words": "score",
+       "at": 17,
+       "gives": "TWENTY",
+       "note": "a score is an old word for 20, as in 'three score years and ten'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A player reaches the best total in a game.",
+     "walkthrough": "'Hits' looks like a verb, but it is a noun: records in the pop charts.",
+     "definitionFit": "These are the best-selling records in the pop charts, the hits of the week."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Hits"
+    }
    }
   }
  ]
