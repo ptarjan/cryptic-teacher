@@ -140,6 +140,50 @@ class Hints(unittest.TestCase):
         self.assertIn("nothing is due", self.land({pid: {eid: {**hint, "walkthrough": "Other words."}}}, "hint"))
         self.assertEqual(git(self.repo, "status", "--porcelain", "--", "puzzles"), "")
 
+    def test_a_solves_hints_outlive_answers_from_another_source(self):
+        pid, hints = IDS[0], dict(self.clues(IDS[0]))
+        other, *_ = hints
+        unsolved, printed = copy.deepcopy(self.whole[pid]), copy.deepcopy(self.whole[pid])
+        for e in (*unsolved["entries"], *printed["entries"]):
+            e.pop("annotation", None)
+        for e in unsolved["entries"]:
+            e.pop("solution", None)
+        unsolved["solutions"] = {"origin": "unsolved"}
+        self.commit({pid: unsolved})
+        base = git(self.repo, "rev-parse", "HEAD").strip()
+        self.commit({pid: printed})
+        master = git(self.repo, "rev-parse", "HEAD").strip()
+        cloud = self.repo.parent / "cloud"
+        folder = cloud / "in" / pid
+        shutil.rmtree(folder, ignore_errors=True)
+        folder.mkdir(parents=True)
+        fill = {entry_id(e): {"answer": e["solution"], "definition": "x"} for e in printed["entries"]}
+        fill[other]["answer"] = "WRONGWORD"
+        for name, text in (("kind", "solve"), ("by", BY), ("base", base), ("rc", "0"), ("ids", pid),
+                           ("ann.json", json.dumps(hints)), ("fill.json", json.dumps(fill))):
+            (folder / name).write_text(text + "\n")
+        (cloud / "master").write_text(master + "\n")
+
+        def burn(*args):
+            got = subprocess.run([sys.executable, "tools/cloud_burn.py", *args], cwd=self.repo, capture_output=True, text=True,
+                                 check=False, timeout=300, env={**os.environ, "CT_CLOUD_DIR": str(cloud), "CT_NO_PAGE_IMAGE": "1"})
+            self.assertEqual(got.returncode, 0, got.stderr)
+            return got.stdout
+        git(self.repo, "checkout", "-q", base)   # the tree is behind master
+        self.assertEqual(burn("there", "solve", base, pid), "")
+        self.assertTrue((folder / "waits").exists())
+        self.assertEqual((folder / "kind").read_text().strip(), "solve")
+        git(self.repo, "checkout", "-q", "master")
+        self.assertEqual(burn("there", "solve", base, pid), "")
+        self.assertEqual((folder / "kind").read_text().strip(), "bag")
+        said = burn("hints", str(folder), pid)
+        got = self.hints(pid)
+        self.assertIsNone(got[other], "a hint for another word than the printed answer")
+        self.assertEqual([eid for eid in hints if eid != other and not got[eid]], [], said)
+        self.assertEqual({eid: e["solution"] for eid, e in self.now(pid).items()},
+                         {entry_id(e): e["solution"] for e in printed["entries"]})
+        git(self.repo, "checkout", "--", ".")
+
     def test_a_bags_bad_puzzle_costs_itself(self):
         (a, hint), (b, _) = self.clues(IDS[0])[0], self.clues(IDS[1])[0]
         self.commit({IDS[0]: self.without(IDS[0], a), IDS[1]: self.without(IDS[1], b)})

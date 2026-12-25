@@ -40,6 +40,13 @@ cloud_burn.apply_hints = lambda folder, pids: print("hints", folder.rpartition("
 cloud_burn.refused_at_home = lambda ids: set()
 if sys.argv[1:2] == ["there"]:
     cloud_burn.REPO = __import__("pathlib").Path("$d/repo")
+    if __import__("os").path.exists("$d/mends"):   # what cloud_burn.mend makes of it (tests/test_cloud_hints.py has the real one)
+        def mend(folder, pid, said=open("$d/mends").read().strip()):
+            if said != "waits":
+                (folder / "mended").write_text("1 of 1")
+                (folder / "kind").write_text("bag")
+            return "waits" if said == "waits" else ""
+        cloud_burn.mend = mend
 sys.exit(cloud_burn.main(sys.argv[1:]))
 EOF
 cat >"$d/cloud_worker" <<EOF
@@ -191,7 +198,23 @@ cloud_tick 0 >/dev/null
 check "one master has answered is not landed, judged or queued" "  $P-4" "${POOL_RUNS[*]} $(cat "$d/calls") ${queue[*]:$at}"
 [ -e "$CLOUD_DIR/lease/$P-10" ] || [ -e "$CLOUD_DIR/in/$P-10" ]; check "its lease and result are gone" 1 $?
 check "and no failure is counted" "0 1" "$(log_of not-landed "$P-10") $(log_of moved "$P-10")"
-rm -f "$CLOUD_DIR/master"
+
+# --- answered by another source, its hints still good ----------------------------
+echo waits >"$d/mends"
+result "$P-10" 0
+: >"$d/calls"; queue=(done "$P-4") at=1 POOL_RUNS=()
+cloud_tick 0 >/dev/null
+check "hints whose answers this tree has not yet wait, still leased, nothing queued" "  $P-4 yes" \
+  "${POOL_RUNS[*]} $(cat "$d/calls") ${queue[*]:$at} $([ -e "$CLOUD_DIR/lease/$P-10" ] && [ -e "$CLOUD_DIR/in/$P-10" ] && echo yes)"
+echo mends >"$d/mends"
+cloud_tick 0 >/dev/null
+check "and are not looked at again before the tree moves" "" "${POOL_RUNS[*]}"
+git commit -q --allow-empty -m "the tree moves"
+said=$(cloud_tick 0; echo "run ${POOL_RUNS[*]}"; wait)
+check "then its hints are landed as a bag's, the fill left out" "hints $P-10 $P-10" "$(cat "$d/calls")"
+check "as a run of the pool" "run $P-10" "$(tail -n 1 <<<"$said")"
+check "and the log says why" 1 "$(grep -c "answered by another source while the cloud had it: 1 of 1" <<<"$said")"
+rm -rf "$d/mends" "$CLOUD_DIR/master" "$CLOUD_DIR/in/$P-10" "$CLOUD_DIR/lease/$P-10"
 
 # --- one an earlier burn was landing ----------------------------------------------
 echo 0 >"$d/apply-rc"

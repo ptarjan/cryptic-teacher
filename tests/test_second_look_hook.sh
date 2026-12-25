@@ -76,7 +76,8 @@ echo "the reopening puts back the rows the kept hints rest on"
 reset
 mkdir -p "$d/ran.rows/tools/data/source_clue_wrong"
 for f in source_clue_wrong/zz.json setter_error.json blog_disagree.json; do echo '{}' >"$d/ran.rows/tools/data/$f"; done
-( puzzle_specs() { eval "$2=(x)"; }; real_worker_reopen "$id" "$d/ran" 12-across >/dev/null )
+( puzzle_specs() { eval "$2=(x)"; }; WORKER_REOPEN_WHY="the look doubts it" real_worker_reopen "$id" "$d/ran" 12-across >"$d/said" )
+check "the log says which light went back and why" 1 "$(grep -c "\[$id\] its solve is committed but for 12-across, sent back once: the look doubts it" "$d/said")"
 check "the clues it corrected and the slips it filed" \
   "$(cd "$d/ran.rows/kept/tools/data" && find . -type f | sort | tr '\n' ' ')" "./setter_error.json ./source_clue_wrong/zz.json "
 check "before the file is judged" \

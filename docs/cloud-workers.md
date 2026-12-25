@@ -34,7 +34,9 @@ run gets, so a batch cannot publish anything by itself: a fill and its annotatio
 (`tools/puzzle_worker.sh`); hints on held answers through `cloud_burn.py hints`, which runs
 `annotate_check.py` as the session did, on the file and the list of due clues as home has them. A hint with nothing
 wrong on record is therefore never replaced, and one that does not spell the published answer is never written.
-A bag's puzzles are judged one by one, and one that `master` changed since is dropped and queued again. The
+A bag's puzzles are judged one by one, and one that `master` changed since is dropped and queued again. A solve whose
+puzzle was answered from another source while it was out is not dropped: its hints whose clue is unchanged and whose
+answer agrees are landed as a bag's (`cloud_burn.mend`), once the burn's tree has those answers. The
 leases that keep two machines off one puzzle are described in `tools/cloud_burn.py`. The branch is
 deleted some hours after its report. Who applies a result, home or a GitHub runner, is a setting: "Who lands", below.
 

@@ -2858,7 +2858,7 @@ finished_puzzle() {   # id what status again requeue
     0) # A bag's puzzles whose unparsed answers were reopened are solved again next.
        for a in $4; do
          queue=("${queue[@]:0:$at}" "$a" "${queue[@]:$at}")
-         echo "  [$a] solving it again next"
+         echo "  [$a] its lights sent back are solved next"
        done
        # A bag that hit its turn limit: the puzzles it never reached go back for a fresh bag.
        for a in $5; do
@@ -2870,7 +2870,7 @@ finished_puzzle() {   # id what status again requeue
        WAVE_FAILED_IDS+=("$id")
        return 1 ;;
     2) queue=("${queue[@]:0:$at}" "$id" "${queue[@]:$at}")
-       echo "  [$id] solving it again next"
+       echo "  [$id] its lights sent back are solved next"
        return 1 ;;
     *) return 1 ;;
   esac

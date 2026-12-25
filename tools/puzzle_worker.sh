@@ -1038,8 +1038,9 @@ worker_commit() {   # subject paths...
 # $2.rows (worker_rows_aside) and committed with the file. A row whose entry does
 # not change in the commit stays out of it (own_rows.py), and stage_puzzle drops a
 # clue row the file does not show.
+# WORKER_REOPEN_WHY is why they go back, for the commit and the log.
 worker_reopen() {   # id run-file-copy entry...
-  local id="$1" ran="$2" out kept
+  local id="$1" ran="$2" out kept said why="${WORKER_REOPEN_WHY:-no parse was found for these model answers}"
   shift 2
   for kept in source_answer_wrong source_clue_wrong setter_error.json; do
     [ -e "$ran.rows/tools/data/$kept" ] || continue
@@ -1052,6 +1053,7 @@ worker_reopen() {   # id run-file-copy entry...
     discard_puzzle "$id"
     return 1
   fi
+  said=$(tail -n 1 <<<"$out") said="${said#"reopen_answers: $id: "}"   # its own line, which says how many hints were kept: $out is used again below
   # The scan of a clue the run corrected is asked to be read again, as when a run ships: once the row is
   # committed no later run counts as having filed it.
   python3 tools/annotate_check.py --reread "$id" || true
@@ -1064,9 +1066,9 @@ worker_reopen() {   # id run-file-copy entry...
     discard_puzzle "$id"
     return 1
   fi
-  worker_commit "Reopen $id $*"$'\n\n'"No parse was found for these model answers, so they go back to be solved again, once; the hints that validated stay." \
+  worker_commit "Reopen $id $*"$'\n\n'"Sent back to be solved again, once: $why. The hints that validated stay." \
     "${specs[@]}" $(python3 tools/own_rows.py paths) || { discard_puzzle "$id"; return 1; }
-  echo "  [$id] $out; to be solved again"
+  echo "  [$id] its solve is committed but for $*, sent back once: $why${said:+ ($said)}"
 }
 
 # Copy the source-correction tables the tree has changed to $1, before a discard.
@@ -1093,7 +1095,7 @@ worker_look_reopen() {   # id entry...
   cp "$sfile" "$sran"
   worker_rows_aside "$srows"
   discard_puzzle "$id"
-  if WORKER_REOPEN_FALLBACK="it ships as it was" worker_reopen "$id" "$sran" "$@"; then
+  if WORKER_REOPEN_FALLBACK="it ships as it was" WORKER_REOPEN_WHY="the blind second look doubts these answers" worker_reopen "$id" "$sran" "$@"; then
     rm -rf "$sran" "$srows"
     return 0
   fi

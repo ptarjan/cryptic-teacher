@@ -738,6 +738,62 @@ def there(kind, base, pids):
     return out
 
 
+def _letters(answer):
+    return re.sub(r"[^A-Z0-9]", "", (answer or "").upper())
+
+
+def usable_hints(ann, fill, read, puzzle):
+    """Of a solve's hints `ann`, those that still explain `puzzle`: the clue is as in `read`, the file the run read,
+    and `fill` answered it with the letters `puzzle` holds. The others are left out, so they stay due."""
+    was, now = ({f"{e['number']}-{e['direction']}": e for e in p["entries"]} for p in (read, puzzle))
+    out = {}
+    for eid, hint in ann.items():
+        lights = (now.get(eid) or {}).get("group") or [eid]
+        if not isinstance(hint, dict) or any(i not in now or i not in was for i in lights):
+            continue
+        if any(was[i].get(k) != now[i].get(k) for i in lights for k in ("clue", "length", "position", "group")):
+            continue
+        held = "".join(_letters(now[i].get("solution")) for i in lights)
+        # A linked answer is filled whole on its leader, or light by light.
+        if held and held in (_letters(fill.get(eid)), "".join(_letters(fill.get(i)) for i in lights)):
+            out[eid] = hint
+    return out
+
+
+def mend(folder, pid):
+    """A solve whose puzzle was answered from another source while it was out: its hints are still good where the
+    answers agree, and throwing them away buys them again. "" makes the result one of hints (kind bag, `mended`),
+    judged as any run's hints are (put_hints); "waits" when master has the answers and this tree not yet; else why not."""
+    import annotate_check
+    import apply_solution
+    import prereset_plan
+    try:
+        if (folder / "rc").read_text().strip() != "0" or (folder / "withdrawn.txt").exists():
+            return "its run did not finish"
+        rel = git("ls-files", "--", f"puzzles/{pid.rpartition('-')[0]}/*/{pid}.json").split()[0]
+        ann = json.loads((folder / "ann.json").read_text())
+        fill, _ = apply_solution.split_fill(apply_solution.read_fill((folder / "fill.json").read_text()))
+        read = json.loads(git("show", f"{(folder / 'base').read_text().strip()}:{rel}"))
+        for commit in ("HEAD", (root() / "master").read_text().strip()):
+            puzzle = json.loads(git("show", f"{commit}:{rel}"))
+            if not prereset_plan.solve_owed(puzzle):
+                break
+        if annotate_check.nothing_due(puzzle):
+            return "nothing is due on it"
+        good = usable_hints(ann, fill, read, puzzle)
+        if len(good) * 2 < len(ann):   # another puzzle, or another grid
+            return f"{len(good)} of its {len(ann)} hints explain the answers held"
+        if commit != "HEAD":
+            return "waits"
+    except UNREAD as e:
+        return f"it does not read: {type(e).__name__}"
+    (folder / "ann").mkdir(exist_ok=True)
+    (folder / "ann" / f"{pid}.json").write_text(json.dumps(good, ensure_ascii=False))
+    (folder / "mended").write_text(f"{len(good)} of {len(ann)}\n")
+    _replace(folder / "kind", "bag\n")
+    return ""
+
+
 class Refused(Exception):
     """Why a result is not taken home."""
 
@@ -1293,8 +1349,13 @@ def main(argv):
         apply_hints(args[0], args[1:])
     elif cmd == "there" and len(args) >= 3:
         for pid, outcome in there(args[0], args[1], args[2:]).items():
-            settle(outcome, [pid])
-            print(pid)
+            folder = root() / "in" / lead_of(pid)
+            why = mend(folder, pid) if args[0] == "solve" else "its hints are there"
+            if why == "waits":
+                _replace(folder / "waits", git("rev-parse", "HEAD"))
+            elif why:
+                settle(outcome, [pid])
+                print(pid, why)
     elif cmd == "home" and not args:
         what, word, ids = home(sys.stdin.read().split())
         print(what, word)
