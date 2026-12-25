@@ -120,6 +120,9 @@ VERDICT = re.compile(r"^\W*(?:double|triple|dd\b|cd\b|cryptic|charade|anagram|hi
 WHOLE_ANSWER = re.compile(r"[A-Z][A-Z'’\-–\s]*[A-Z]!?")
 #: An answer the wordplay ends on: "... + tub (clumsy one) = STUB".
 EQUALS_ANSWER = re.compile(r"=\s*([A-Z][A-Z'’\-\s]*[A-Z])(?![a-z])")
+#: An answer cell with a slip of the keyboard in it: "HARD=BOILED EGG",
+#: "ATHL;ETIC", "EDNA O”BRIEN", "BEAT ‘EM". Its letters are sound.
+SLIPPED_ANSWER = re.compile(r"[A-Z][A-Z'’‘“”=;:\-–\s]*[A-Z]!?")
 
 
 def enum_of(printed):
@@ -251,6 +254,8 @@ def read_counted(lines):
     if answer is None and enum:
         answer = answer_by_count(lines, enum, clue)
     if answer is None and enum:
+        answer = slipped_answer(lines, enum, clue)
+    if answer is None and enum:
         answer = wrapped_answer(lines, enum, clue)
     return clue, enum, answer
 
@@ -265,6 +270,19 @@ def marked_answer(lines, enum, clue):
         bare = re.sub(r"^\s*[*~]\s*|\s*[*~]\s*$", "", ln)
         if bare != ln and WHOLE_ANSWER.fullmatch(bare) and enum_of(bare) == enum:
             return " ".join(bare.split())
+    return None
+
+
+def slipped_answer(lines, enum, clue):
+    """An answer cell with stray punctuation whose letters spell the count.
+    Only a line above the clue is read, as in marked_answer."""
+    want = sum(int(n) for n in re.findall(r"\d+", enum))
+    for ln in lines:
+        if ln is clue:
+            return None
+        ln = ln.strip()
+        if SLIPPED_ANSWER.fullmatch(ln) and len(re.sub(r"[^A-Z]", "", ln)) == want:
+            return " ".join(ln.split())
     return None
 
 
@@ -322,14 +340,27 @@ def parse_entries(rendered):
     return got
 
 
+def heading_answers(ln, lines, after, bare=False):
+    """Is this "DOWN" or "ACROSS" the open light's answer, not a section's
+    heading? It is when that light (`lines`) still wants an answer of that
+    length and `after`, the next line, does not start the numbering again."""
+    word = ln.strip()
+    if word not in ("ACROSS", "DOWN") or complete(lines, bare):
+        return False
+    clue, enum, _ = read_light(lines, bare)
+    if lines and not (clue and enum == str(len(word))):
+        return False
+    opens = head_of(after, heading(word), 0, bare)
+    return not opens or opens[0][0][0] > 1
+
+
 def read_entries(rendered, bare=False):
     direction, last, lights = None, 0, None
     segments = []
-    for ln in tftt.lines(rendered):
-        if not ln:
-            continue
+    lines_ = [ln for ln in tftt.lines(rendered) if ln]
+    for ln, after in zip(lines_, lines_[1:] + [""]):
         way = heading(ln)
-        if way:
+        if way and not (segments and heading_answers(ln, segments[-1][1], after, bare)):
             direction, last = way, 0
             continue
         if direction is None:
