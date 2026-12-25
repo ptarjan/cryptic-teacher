@@ -156,7 +156,7 @@ EXAMPLE_MARKERS = frozenset("perhaps|say|maybe|for example|for instance|for one|
 #: (TOPSYTURVY: A introducing B = A then B); the charade rule below still holds.
 #: "to start with" likewise, when it moves a piece to the front (TOFFEE-NOSED: "smelled sweet to start with").
 #: "to back" likewise, when it moves the piece before it behind the one after (REGIMENT: "NT to back government").
-POSITION_INDICATORS = frozenset("initially|originally|primarily|firstly|at the outset|to start with|to back|introducing|covers|covering|covered by|to cover".split("|"))
+POSITION_INDICATORS = frozenset("initially|originally|primarily|firstly|at the outset|to start with|to start|to finish|to back|introducing|covers|covering|covered by|to cover".split("|"))
 
 
 #: An inner container whose indicator says its piece goes in apart from the other
@@ -719,7 +719,8 @@ def _positional_charade(node, key):
     selection op among its pieces has no indicator of its own (quiptic-170 1a ADAMANT
     first(talk): the word belongs to that op), nor "initially" over a run of one-letter pieces
     (cryptic-29255 SCAM: it picks the initials), nor "to start with" on pieces already in the clue's
-    order (it moves nothing; likewise "to back"), nor a cover word beside a container or outer
+    order (it moves nothing; likewise "to back"; but a bare "to start" or "to finish" may name the piece
+    it follows: cryptic-21356 5d CHUFF "about to start fit of pique"), nor a cover word beside a container or outer
     op (cryptic-29703 HIJACK: "covering" is the container's), or an outer op with no indicator of its own."""
     parts = [p for p in node.get("parts") or [] if isinstance(p, dict)]
     if any(p.get("op") in wordplay.SELECT and not p.get("indicators") for p in parts):
@@ -729,6 +730,8 @@ def _positional_charade(node, key):
     if key in ("to start with", "to back"):
         starts = [min((x["at"] for x in _walk(p) if isinstance(x.get("at"), int)), default=p.get("at")) for p in parts]
         return None in starts or starts != sorted(starts)
+    if key in ("to start", "to finish"):
+        return True     # it stands after the piece it places, so clue order proves nothing (CHUFF)
     if key in ("initially", "originally", "primarily", "firstly", "at the outset"):
         return not (len(parts) >= 3 and all("op" not in p and len(wordplay.letters(p.get("gives"))) == 1 for p in parts))
     # an outer piece that carries its own indicator ("limits of zone", ZEROS) is no sign the cover word is its own

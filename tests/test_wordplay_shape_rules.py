@@ -480,6 +480,11 @@ _sweet = {"words": "sweet", "at": 26, "gives": "TOFFEE"}
 _smelled = {"words": "smelled", "at": 18, "gives": "NOSED"}
 check("to start with moving a piece to the front is not misplaced (TOFFEE-NOSED)", 0, v.misplaced_indicators(
     {"op": "charade", "indicators": [{"text": "to start with"}], "parts": [_sweet, _smelled]}))
+check("to start on pieces already in clue order says which comes first (CHUFF)", 0, v.misplaced_indicators(
+    {"op": "charade", "indicators": [{"text": "to start"}], "parts": [_smelled, _sweet]}))
+check("to start beside a selection with no indicator is that selection's", 1, v.misplaced_indicators(
+    {"op": "charade", "indicators": [{"text": "to start"}],
+     "parts": [{"op": "first", "parts": [{"words": "talk"}]}, _sweet]}))
 check("to start with on pieces already in clue order is misplaced", 1, v.misplaced_indicators(
     {"op": "charade", "indicators": [{"text": "to start with"}], "parts": [_smelled, _sweet]}))
 _nt = {"words": "Conservation lobby", "at": 0, "gives": "NT"}
