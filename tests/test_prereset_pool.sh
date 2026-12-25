@@ -929,7 +929,7 @@ outcome() (   # what the landing's worker_finish returns, [its mode]
   echo "queue=${queue[*]:1} failed=${WAVE_FAILED_IDS[*]:-} left=$(compgen -G "/tmp/ct-prereset-pooltest-$$-o.land*")"
 )
 check "a bag's reopened and unreached puzzles are next in the queue" \
-  "busy=1|  checking pooltest-$$-o|turns=|  [a1] solving it again next|queue=r2 r1 a1 q1 failed= left=" "$(outcome 0 | paste -sd'|')"
+  "busy=1|  checking pooltest-$$-o|turns=|  [a1] its lights sent back are solved next|queue=r2 r1 a1 q1 failed= left=" "$(outcome 0 | paste -sd'|')"
 check "a landing whose fix run was cut off is a failure, its conversation kept to resume" \
   "resumes pooltest-$$-o|queue=q1 failed=pooltest-$$-o left=" "$(outcome 3 | tail -n 2 | paste -sd'|')"
 check "a bag out of turns lands what it finished, and is judged a failure once it has" \
