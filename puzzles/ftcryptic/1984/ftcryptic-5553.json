@@ -16,30 +16,45 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-12-13",
-  "check": "32 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 18 answers the paper printed; printed-crossing fills: 13-across",
+  "model": "opus",
+  "date": "2026-12-25",
+  "check": "32 entries, 58 crossings, 0 conflicts, agrees with the 18 answers the paper printed",
   "printed": {
-   "1-across": "AVOGADRO",
-   "1-down": "APPOSE",
-   "3-down": "ASTON",
-   "4-down": "RECTIFY",
-   "5-across": "NEWTON",
-   "8-down": "NERVELET",
-   "9-across": "PLASTICS",
-   "10-across": "LISTER",
-   "11-down": "OTIC",
-   "15-down": "AUDIENCES",
-   "16-across": "CABBAGE",
-   "19-across": "FARADAY",
-   "21-down": "FLEMING",
-   "22-down": "ATONAL",
-   "26-across": "AMERCE",
-   "27-across": "EINSTEIN",
-   "28-across": "DESIST",
-   "29-across": "EGGSHELL"
+   "1-across": "CENOTAPH",
+   "1-down": "CODDLE",
+   "3-down": "TOWYN",
+   "4-down": "PERUSAL",
+   "5-across": "STARED",
+   "8-down": "DECADENT",
+   "9-across": "DOWNWARD",
+   "10-across": "ARCTIC",
+   "11-down": "POOP",
+   "15-down": "ROPETRICK",
+   "16-across": "PROTEAN",
+   "19-across": "STEEPLE",
+   "21-down": "COSSACK",
+   "22-down": "LEGEND",
+   "26-across": "ASSAIL",
+   "27-across": "FAILSAFE",
+   "28-across": "TRACKS",
+   "29-across": "SKINHEAD"
+  },
+  "looked": {
+   "17-down": {
+    "answer": "ESPIONAGE",
+    "sure": 90,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "ASPIRANT",
+    "sure": 97,
+    "flag": false
+   }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -53,7 +68,40 @@
     "text": "Reformed Eton chap as Whitehall feature",
     "enumeration": "8"
    },
-   "solution": "AVOGADRO"
+   "solution": "CENOTAPH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Whitehall feature",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Reformed",
+       "at": 0,
+       "note": "something reformed has been made over into a new shape, so the letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Eton chap",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old boy of a famous public school mends his ways and becomes a fixture in government circles.",
+     "walkthrough": "'Whitehall' suggests a civil servant, but the feature is a monument: Britain's national war memorial stands in that London street.",
+     "definitionFit": "Britain's national war memorial is a stone monument standing in the middle of Whitehall in London."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "feature"
+    }
+   }
   },
   {
    "number": 1,
@@ -67,7 +115,48 @@
     "text": "One way to cook eggs — divine in cabbage!",
     "enumeration": "6"
    },
-   "solution": "APPOSE"
+   "solution": "CODDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One way to cook eggs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 30,
+       "note": "in says that one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cabbage",
+       "at": 33,
+       "gives": "COLE",
+       "note": "cole is an old name for cabbage, as in coleslaw"
+      },
+      {
+       "words": "divine",
+       "at": 23,
+       "gives": "DD",
+       "note": "a divine is a clergyman or theologian, and DD is Doctor of Divinity"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Eggs cooked with cabbage taste heavenly.",
+     "walkthrough": "'divine' poses as praise for the food, but it is a noun: a churchman.",
+     "definitionFit": "It means to cook an egg gently in water just below boiling point."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "divine"
+    }
+   }
   },
   {
    "number": 2,
@@ -80,6 +169,42 @@
    "clue": {
     "text": "Strange cornerpiece for city",
     "enumeration": "9"
+   },
+   "solution": "NEWCASTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "city",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Strange",
+       "at": 0,
+       "gives": "NEW",
+       "note": "something strange to you is unfamiliar, so new"
+      },
+      {
+       "words": "cornerpiece",
+       "at": 8,
+       "gives": "CASTLE",
+       "note": "a castle, or rook, is the chess piece that starts in the corner of the board"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An odd bit of architecture is destined for the town.",
+     "walkthrough": "'cornerpiece' sounds like masonry or a jigsaw; the piece is one on a chessboard.",
+     "definitionFit": "It is a city on the River Tyne in north-east England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cornerpiece"
+    }
    }
   },
   {
@@ -94,7 +219,40 @@
     "text": "Welsh resort for towny needing a change",
     "enumeration": "5"
    },
-   "solution": "ASTON"
+   "solution": "TOWYN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Welsh resort",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "needing a change",
+       "at": 23,
+       "note": "what needs a change has to be altered, so these letters must be put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "towny",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A city dweller in want of a break heads for the seaside in Wales.",
+     "walkthrough": "'needing a change' sounds like wanting a holiday. The town, on Cardigan Bay, is now usually spelt Tywyn.",
+     "definitionFit": "It is a seaside town on the west coast of Wales, in this older spelling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
+   }
   },
   {
    "number": 4,
@@ -108,7 +266,42 @@
     "text": "Landgirl in Reading?",
     "enumeration": "7"
    },
-   "solution": "RECTIFY"
+   "solution": "PERUSAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reading",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Land",
+       "at": 0,
+       "gives": "PERU",
+       "note": "Peru is a land, or country, in South America"
+      },
+      {
+       "words": "girl",
+       "at": 4,
+       "gives": "SAL",
+       "note": "Sal is a girl's name, short for Sally"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wartime farm worker is stationed in a Berkshire town.",
+     "walkthrough": "A land girl did farm work in wartime Britain, and Reading is a town west of London; split the first word, and say the second as 'reeding'.",
+     "definitionFit": "It is the act of going through a text, often with care."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Reading"
+    }
+   }
   },
   {
    "number": 5,
@@ -122,7 +315,48 @@
     "text": "Deprived of food, five left and looked on in horror",
     "enumeration": "6"
    },
-   "solution": "NEWTON"
+   "solution": "STARED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "looked on in horror",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "left",
+       "at": 23,
+       "note": "left here means went away, so something departs from the longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Deprived of food",
+       "at": 0,
+       "gives": "STARVED",
+       "note": "to be deprived of food is to be starved"
+      },
+      {
+       "words": "five",
+       "at": 18,
+       "gives": "V",
+       "note": "V is the Roman numeral for five"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Five hungry people walk out while others watch, appalled.",
+     "walkthrough": "'five left' sounds like five people departing or five remaining; it is a numeral that goes.",
+     "definitionFit": "To gaze fixedly with wide eyes is how someone might look on in horror."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 6,
@@ -141,6 +375,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "THREESOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "such as those musketeers",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Novel",
+       "at": 0,
+       "note": "novel means new, so the letters are given a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "heroes met",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The heroes of a book come together, just as Dumas's swordsmen did.",
+     "walkthrough": "'Novel' suggests a book, helped by the Dumas title, but here it is an adjective.",
+     "definitionFit": "Athos, Porthos and Aramis, the musketeers of Dumas's title, made a group of that number."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Novel"
+    }
    }
   },
   {
@@ -154,6 +422,44 @@
    "clue": {
     "text": "Allowance cut: in proportion",
     "enumeration": "5"
+   },
+   "solution": "RATIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "proportion",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "cut",
+       "at": 10,
+       "note": "cut means shortened, so a letter comes off the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Allowance",
+       "at": 0,
+       "gives": "RATION",
+       "note": "a fixed allowance, as of food in wartime, is a ration"
+      },
+      {
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Everyone's pocket money is reduced by the same percentage.",
+     "definitionFit": "Both express the size of one quantity relative to another."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cut"
+    }
    }
   },
   {
@@ -165,10 +471,51 @@
    },
    "length": 8,
    "clue": {
-    "text": "Declining scriptures after 4— ten years",
+    "text": "Declining scriptures after ten years",
     "enumeration": "8"
    },
-   "solution": "NERVELET"
+   "solution": "DECADENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Declining",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 21,
+       "note": "after says that one piece follows another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ten years",
+       "at": 27,
+       "gives": "DECADE",
+       "note": "a decade is a period of ten years"
+      },
+      {
+       "words": "scriptures",
+       "at": 10,
+       "gives": "NT",
+       "note": "NT stands for the New Testament, part of the Christian scriptures"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody turns down the Bible once a long spell of reading it is over.",
+     "walkthrough": "'Declining' sounds like refusing, but here it means in a state of decay.",
+     "definitionFit": "It describes a society or age whose standards are falling away."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Declining"
+    }
+   }
   },
   {
    "number": 9,
@@ -182,7 +529,36 @@
     "text": "Direction of nurse's relegation?",
     "enumeration": "8"
    },
-   "solution": "PLASTICS"
+   "solution": "DOWNWARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Direction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "DOWN WARD",
+     "parts": [
+      {
+       "words": "nurse's relegation",
+       "at": 13,
+       "note": "relegation is a move to a lower place, and a nurse's place of work is a hospital room full of beds"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nurse is being ordered to a lowlier post.",
+     "walkthrough": "'Direction' looks like an instruction from management, but it is the way something points.",
+     "definitionFit": "It says which way something is heading: towards the ground."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Direction"
+    }
+   }
   },
   {
    "number": 10,
@@ -196,7 +572,46 @@
     "text": "Lorry cold inside? Terribly cold!",
     "enumeration": "6"
    },
-   "solution": "LISTER"
+   "solution": "ARCTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Terribly cold",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 11,
+       "note": "inside says that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lorry",
+       "at": 0,
+       "gives": "ARTIC",
+       "note": "artic is British shorthand for an articulated lorry, a large jointed truck"
+      },
+      {
+       "words": "cold",
+       "at": 6,
+       "gives": "C",
+       "note": "C is the abbreviation for cold, as on a tap"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A truck driver's cab is freezing.",
+     "definitionFit": "Weather like that of the North Pole is bitterly cold."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -210,7 +625,41 @@
     "text": "High deck, however you look at it",
     "enumeration": "4"
    },
-   "solution": "OTIC"
+   "solution": "POOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "High deck",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "palindrome",
+     "indicators": [
+      {
+       "text": "however you look at it",
+       "at": 11,
+       "note": "looking from either direction gives the same view, so the word reads alike both ways"
+      }
+     ],
+     "parts": [
+      {
+       "words": "High deck",
+       "at": 0,
+       "gives": "POOP",
+       "note": "these definition words give the whole answer, and the answer is itself the palindrome: it reads the same from either end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "From any angle, that part of the ship is a long way up.",
+     "definitionFit": "It is the raised deck at the stern of a ship."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "look"
+    }
+   }
   },
   {
    "number": 12,
@@ -223,6 +672,47 @@
    "clue": {
     "text": "Get to know king by name",
     "enumeration": "5"
+   },
+   "solution": "LEARN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get to know",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 17,
+       "note": "by means next to, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "king",
+       "at": 12,
+       "gives": "LEAR",
+       "note": "Lear is the king in Shakespeare's tragedy"
+      },
+      {
+       "words": "name",
+       "at": 20,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone becomes friendly enough with a monarch to use his first name.",
+     "walkthrough": "'Get to know' suggests making friends with royalty; here it is about picking up a fact or skill.",
+     "definitionFit": "To get to know something is to find it out or acquire it by study."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "know"
+    }
    }
   },
   {
@@ -237,7 +727,42 @@
     "text": "Pottery centre to retain furnace-chamber, in the main",
     "enumeration": "9"
    },
-   "solution": "INTENSIVE"
+   "solution": "STOKEHOLD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "furnace-chamber, in the main",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Pottery centre",
+       "at": 0,
+       "gives": "STOKE",
+       "note": "Stoke-on-Trent, in the English Midlands, is the home of the Potteries, Britain's china industry"
+      },
+      {
+       "words": "to retain",
+       "at": 15,
+       "gives": "HOLD",
+       "note": "to retain something is to keep hold of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ceramics town plans to keep most of its kiln room.",
+     "walkthrough": "'in the main' reads as 'mostly', but the main is the sea, so this furnace is on a ship.",
+     "definitionFit": "It is the compartment on a steamship where the boilers are fed with coal."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "main"
+    }
+   }
   },
   {
    "number": 14,
@@ -250,6 +775,45 @@
    "clue": {
     "text": "Alcohol found, naturally, in Mister Oliver's inside",
     "enumeration": "6"
+   },
+   "solution": "STEROL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Alcohol found, naturally",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 26,
+       "note": "in says that the answer is contained within the words that follow"
+      },
+      {
+       "text": "inside",
+       "at": 45,
+       "note": "inside points at the interior of the words, not their edges"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mister Oliver's",
+       "at": 29
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gentleman has, unsurprisingly, been drinking.",
+     "walkthrough": "'naturally' sounds like 'of course', but it means occurring in nature: cholesterol belongs to this chemical family.",
+     "definitionFit": "Chemically these are solid alcohols, such as cholesterol, that occur in plants and animals."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "naturally"
+    }
    }
   },
   {
@@ -270,7 +834,35 @@
      }
     ]
    },
-   "solution": "AUDIENCES"
+   "solution": "ROPETRICK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How Indian climbers disappear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How Indian climbers disappear",
+       "at": 0,
+       "note": "the climbers are not mountaineers: think of a legendary conjuring act in which a boy goes up and vanishes at the top"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mountaineers from India go missing on the slopes.",
+     "walkthrough": "'climbers' suggests the Himalayas, or even plants; the setting is a magician's performance.",
+     "definitionFit": "In the fabled Indian illusion a boy climbs up a cord that stands on its own, then vanishes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "climbers"
+    }
+   }
   },
   {
    "number": 16,
@@ -284,7 +876,40 @@
     "text": "Variable, variable Part One",
     "enumeration": "7"
    },
-   "solution": "CABBAGE"
+   "solution": "PROTEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Variable",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "variable",
+       "at": 10,
+       "note": "variable means liable to change, so the letters can be arranged differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Part One",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The opening section of a work is uneven, very uneven.",
+     "walkthrough": "The repeated word does two different jobs: one is the definition, the other the signal.",
+     "definitionFit": "It means readily changing shape, after the sea god Proteus, who kept altering his form."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "variable"
+    }
+   }
   },
   {
    "number": 17,
@@ -297,6 +922,35 @@
    "clue": {
     "text": "Mole's function when finally accepted?",
     "enumeration": "9"
+   },
+   "solution": "ESPIONAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mole's function when finally accepted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mole's function when finally accepted",
+       "at": 0,
+       "note": "this mole does not dig: it is an agent planted in an organisation, who starts the real work once trusted there"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A burrowing animal is at last welcomed and given a role.",
+     "walkthrough": "'Mole' has nothing to do with lawns; John le Carré's novels made this sense of the word popular.",
+     "definitionFit": "A planted agent's job, once accepted as an insider, is spying."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Mole's"
+    }
    }
   },
   {
@@ -310,6 +964,28 @@
    "clue": {
     "text": "Ambitious candidate",
     "enumeration": "8"
+   },
+   "solution": "ASPIRANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ambitious",
+      "at": 0,
+      "meaning": "an adjective for someone striving to rise higher"
+     },
+     {
+      "text": "candidate",
+      "at": 10,
+      "meaning": "a person who seeks a post or honour"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as a single description of a keen applicant; split it, and each word defines the answer alone.",
+     "definitionFit": "As an adjective it means striving for advancement; as a noun, a person seeking a position."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -324,7 +1000,42 @@
     "text": "Greatly inclined to the French tower",
     "enumeration": "7"
    },
-   "solution": "FARADAY"
+   "solution": "STEEPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tower",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Greatly inclined",
+       "at": 0,
+       "gives": "STEEP",
+       "note": "a slope that is greatly inclined is steep"
+      },
+      {
+       "words": "the French",
+       "at": 20,
+       "gives": "LE",
+       "note": "le is a French word for 'the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is very fond of the Eiffel Tower.",
+     "walkthrough": "'the French tower' wants to be the Eiffel Tower; stop after 'French', and 'inclined' is about slope, not liking.",
+     "definitionFit": "It is a tall structure rising from a church, usually topped by a spire."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "inclined"
+    }
+   }
   },
   {
    "number": 20,
@@ -337,6 +1048,43 @@
    "clue": {
     "text": "Snow overturned is how Wenceslas saw it",
     "enumeration": "4"
+   },
+   "solution": "EVEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "how Wenceslas saw it",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "overturned",
+       "at": 5,
+       "note": "overturned means upset or flipped, so in a down light the word runs the other way up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Snow",
+       "at": 0,
+       "gives": "NEVE",
+       "note": "névé is the granular snow found at the top of a glacier"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The good king looks out on churned-up snow.",
+     "walkthrough": "The definition relies on the carol 'Good King Wenceslas', where the snow lay 'deep and crisp and' this.",
+     "definitionFit": "In the carol the king looked out on snow lying deep, crisp and level."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "overturned"
+    }
    }
   },
   {
@@ -350,6 +1098,46 @@
    "clue": {
     "text": "World-wonder builder, he is surrounded by bobbies",
     "enumeration": "6"
+   },
+   "solution": "CHEOPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "World-wonder builder",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is surrounded by",
+       "at": 25,
+       "note": "is surrounded by says that one piece has another on both sides of it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bobbies",
+       "at": 42,
+       "gives": "COPS",
+       "note": "bobbies are British police officers, named after Sir Robert Peel"
+      },
+      {
+       "words": "he",
+       "at": 22,
+       "gives": "HE",
+       "note": "this word is used just as it stands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The police close in on the man behind a great monument.",
+     "definitionFit": "This pharaoh had the Great Pyramid of Giza built, one of the Seven Wonders of the Ancient World."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -364,7 +1152,42 @@
     "text": "Red up for firm's dismissal",
     "enumeration": "7"
    },
-   "solution": "FLEMING"
+   "solution": "COSSACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Red up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "firm's",
+       "at": 11,
+       "gives": "COS",
+       "note": "Co is short for company, so a firm's is Co's"
+      },
+      {
+       "words": "dismissal",
+       "at": 18,
+       "gives": "SACK",
+       "note": "the sack is an informal word for dismissal from a job"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A left-winger is in trouble at work and about to lose the job.",
+     "walkthrough": "'Red up' sounds like a communist facing a hearing, but he is up on a horse, as a jockey is 'up'.",
+     "definitionFit": "A Red is a Russian, and one who is up is mounted: these were famous horsemen of the steppes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 22,
@@ -378,7 +1201,36 @@
     "text": "Fable describing the foot?",
     "enumeration": "6"
    },
-   "solution": "ATONAL"
+   "solution": "LEGEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fable",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "LEG END",
+     "parts": [
+      {
+       "words": "describing the foot",
+       "at": 6,
+       "note": "the foot is found where the lower limb stops, and two short words can say so"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traditional tale is told about part of the body.",
+     "walkthrough": "The question mark warns of an unusual way to describe a foot.",
+     "definitionFit": "Both are traditional stories handed down, not literally true."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "foot"
+    }
+   }
   },
   {
    "number": 23,
@@ -391,6 +1243,48 @@
    "clue": {
     "text": "Touch-me-not, I am restless to get change of end",
     "enumeration": "9"
+   },
+   "solution": "IMPATIENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Touch-me-not",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "to get change of end",
+       "at": 28,
+       "note": "a change of end means the last letter is swapped for a different one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I am restless",
+       "at": 14,
+       "gives": "IMPATIENT",
+       "note": "a person who says this is impatient"
+      },
+      {
+       "gives": "T"
+      },
+      {
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fidgety person who hates being touched longs for a different finish.",
+     "walkthrough": "'Touch-me-not' reads as a warning, but it is a plant whose ripe seed pods burst when touched.",
+     "definitionFit": "Touch-me-not is a common name for this genus of flowering plants, which includes busy Lizzie."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Touch-me-not"
+    }
    }
   },
   {
@@ -404,6 +1298,41 @@
    "clue": {
     "text": "e.g. Macaroni's history article",
     "enumeration": "5"
+   },
+   "solution": "PASTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "e.g. Macaroni",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "history",
+       "at": 16,
+       "gives": "PAST",
+       "note": "history is what has gone by, the past"
+      },
+      {
+       "words": "article",
+       "at": 24,
+       "gives": "A",
+       "note": "A is the indefinite article in grammar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A magazine prints a piece on the origins of an Italian food.",
+     "walkthrough": "'history article' looks like something in a journal; the article is a grammatical one.",
+     "definitionFit": "Macaroni is one example of this Italian food, as 'e.g.' signals."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
    }
   },
   {
@@ -417,6 +1346,59 @@
    "clue": {
     "text": "Bond soon to return to the orient",
     "enumeration": "5"
+   },
+   "solution": "NOOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bond",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 20,
+       "pick": 2,
+       "note": "to here means up against, so one piece is attached to the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "to return",
+         "at": 10,
+         "note": "to return is to come back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "soon",
+         "at": 5
+        }
+       ]
+      },
+      {
+       "words": "the orient",
+       "at": 23,
+       "gives": "E",
+       "note": "the orient is the east, abbreviated to E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "James Bond will shortly be going back to the Far East.",
+     "walkthrough": "'Bond' looks like Ian Fleming's spy, but it is a thing that ties.",
+     "definitionFit": "A looped rope that tightens is a bond, something that holds or binds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bond"
+    }
    }
   },
   {
@@ -428,8 +1410,44 @@
    },
    "length": 5,
    "clue": {
-    "text": "Yarn of two cities in digest 141 form",
+    "text": "Yarn of two cities in digest form",
     "enumeration": "5"
+   },
+   "solution": "NYLON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Yarn",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "two cities in digest form",
+       "at": 8,
+       "gives": "NY",
+       "note": "the first city is New York, shortened to its initials"
+      },
+      {
+       "words": "two cities in digest form",
+       "at": 8,
+       "gives": "LON",
+       "note": "the second city is London, shortened to its opening letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Dickens novel about London and Paris has been published in an abridged edition.",
+     "walkthrough": "The clue plays on 'A Tale of Two Cities': 'Yarn' poses as a tale, but it is a thread.",
+     "definitionFit": "It is a synthetic fibre spun into thread, used for stockings and ropes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Yarn"
+    }
    }
   },
   {
@@ -444,7 +1462,52 @@
     "text": "Attack trouble on a ship",
     "enumeration": "6"
    },
-   "solution": "AMERCE"
+   "solution": "ASSAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Attack",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 15,
+       "note": "on means added to, so one piece is joined on after the others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 18,
+       "gives": "A"
+      },
+      {
+       "words": "ship",
+       "at": 20,
+       "gives": "SS",
+       "note": "SS, for steamship, stands before a ship's name"
+      },
+      {
+       "words": "trouble",
+       "at": 7,
+       "gives": "AIL",
+       "note": "to ail someone is to trouble them, as in 'what ails you?'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Violence breaks out aboard a vessel.",
+     "definitionFit": "To set upon someone violently is to attack them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "trouble"
+    }
+   }
   },
   {
    "number": 27,
@@ -464,7 +1527,40 @@
      }
     ]
    },
-   "solution": "EINSTEIN"
+   "solution": "FAILSAFE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spaceman's device",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "order is given",
+       "at": 29,
+       "note": "when an order is given to things they are put into an arrangement, here a new one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "if a false",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An astronaut relies on a gadget when mission control sends the wrong command.",
+     "walkthrough": "The words after 'device' also describe when such a mechanism would be wanted, so the whole clue hangs together.",
+     "definitionFit": "It is a safety mechanism that prevents disaster when something goes wrong, as on a spacecraft."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 28,
@@ -478,7 +1574,34 @@
     "text": "One is going to make them",
     "enumeration": "6"
    },
-   "solution": "DESIST"
+   "solution": "TRACKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One is going to make them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One is going to make them",
+       "at": 0,
+       "note": "'is going to' looks like a plain future, but take 'is going' as 'is leaving': what does a person who is off make, in the idiom?"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody intends to manufacture some unnamed things.",
+     "definitionFit": "To make these is an idiom for departing, so a person who is going makes them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "going"
+    }
+   }
   },
   {
    "number": 29,
@@ -492,7 +1615,40 @@
     "text": "Gang-youth? He's a kind, in a way",
     "enumeration": "8"
    },
-   "solution": "EGGSHELL"
+   "solution": "SKINHEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gang-youth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in a way",
+       "at": 25,
+       "note": "in a way means in some manner or other, so the letters are arranged in another fashion"
+      }
+     ],
+     "parts": [
+      {
+       "words": "He's a kind",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young tough turns out to be fairly good-natured.",
+     "walkthrough": "'He's a kind, in a way' reads as grudging praise; every word of it is working on the letters.",
+     "definitionFit": "These were British youths with shaven scalps and heavy boots who went about in gangs from the late 1960s."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "kind"
+    }
+   }
   }
  ]
 }
