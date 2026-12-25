@@ -19,10 +19,11 @@
  "solutions": {
   "origin": "model",
   "model": "opus",
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "check": "32 entries, 60 crossings, 0 conflicts",
   "reopened": {
-   "7-across": "CAT"
+   "7-across": "CAT",
+   "28-across": "DOG"
   },
   "looked": {
    "1-across": {
@@ -33,7 +34,8 @@
    "7-across": {
     "answer": "CAT",
     "sure": 66,
-    "flag": true
+    "flag": true,
+    "now": "CAT"
    },
    "7-down": {
     "answer": "CHANCE",
@@ -64,9 +66,17 @@
     "answer": "YOWL",
     "sure": 95,
     "flag": false
+   },
+   "28-across": {
+    "answer": "DOG",
+    "sure": 50,
+    "flag": true
    }
   }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -90,7 +100,35 @@
      }
     ]
    },
-   "solution": "ONHOTBRICKS"
+   "solution": "ONHOTBRICKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Situation of nervous animal facing fire?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Situation of nervous animal facing fire",
+       "at": 0,
+       "note": "a restless person is likened to a pet that cannot keep its paws still on the heated hearth, and the clue asks where that pet is standing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A frightened creature is trapped in front of advancing flames or guns.",
+     "walkthrough": "British idiom calls a jittery person 'like a cat on hot bricks'; the American version is 'on a hot tin roof'. 'Situation' asks for the place, so the pet itself is left out.",
+     "definitionFit": "The proverbial restless pet stands here, on masonry heated by the hearth it faces."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Situation"
+    }
+   }
   },
   {
    "number": 1,
@@ -104,7 +142,45 @@
     "text": "Most numerous number Fettes, perhaps",
     "enumeration": "8"
    },
-   "solution": "OFTENEST"
+   "solution": "OFTENEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Most numerous",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 29,
+       "note": "perhaps suggests one possibility among several, so the letters may be put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "number",
+       "at": 14,
+       "gives": "NO"
+      },
+      {
+       "words": "Fettes",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The biggest crowd of pupils may be at a Scottish school.",
+     "walkthrough": "Fettes is a private school in Edinburgh, but only the letters of its name are needed.",
+     "definitionFit": "'Often' was once an adjective meaning frequent, and this is its superlative."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fettes"
+    }
+   }
   },
   {
    "number": 2,
@@ -118,7 +194,48 @@
     "text": "Henry briefly requires servant for a wedding",
     "enumeration": "8"
    },
-   "solution": "HYMENIAL"
+   "solution": "HYMENIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for a wedding",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "requires",
+       "at": 14,
+       "note": "requires means needs to have, so one piece has the next one added to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Henry briefly",
+       "at": 0,
+       "gives": "HY",
+       "note": "Hy is a written abbreviation of the name Henry"
+      },
+      {
+       "words": "servant",
+       "at": 23,
+       "gives": "MENIAL",
+       "note": "a menial is a domestic servant"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man named Henry needs hired help for a short time while he gets married.",
+     "walkthrough": "'Briefly' seems to say how long the help is needed, but it shortens the name. The spelling follows the wordplay; dictionaries give the wedding adjective as HYMENEAL.",
+     "definitionFit": "The adjective comes from Hymen, the Greek god of marriage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "briefly"
+    }
+   }
   },
   {
    "number": 3,
@@ -132,7 +249,41 @@
     "text": "Date to test a saint",
     "enumeration": "5"
    },
-   "solution": "TRYST"
+   "solution": "TRYST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Date",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "test",
+       "at": 8,
+       "gives": "TRY",
+       "note": "to try something is to test it"
+      },
+      {
+       "words": "a saint",
+       "at": 13,
+       "gives": "ST",
+       "note": "ST is the abbreviation for saint"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An evening out would strain the patience of a very good person.",
+     "walkthrough": "'Date' could be a day of the calendar or a fruit; here it is a romantic appointment.",
+     "definitionFit": "Both are arranged meetings between lovers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Date"
+    }
+   }
   },
   {
    "number": 4,
@@ -146,7 +297,51 @@
     "text": "Fancy name or backward state",
     "enumeration": "7"
    },
-   "solution": "ROMAINE"
+   "solution": "ROMAINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fancy name",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backward",
+         "at": 14,
+         "note": "backward means towards the rear, so what it points at is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "or",
+         "at": 11
+        }
+       ]
+      },
+      {
+       "words": "state",
+       "at": 23,
+       "gives": "MAINE",
+       "note": "Maine is a state in the north-east of the USA"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone must choose between an elaborate title and an underdeveloped country.",
+     "walkthrough": "'Fancy' beside 'name or' looks like an anagram signal, but those letters are one short. 'Backward' affects only the little word before it.",
+     "definitionFit": "It is an unusual, French-sounding first name for a woman."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "backward"
+    }
+   }
   },
   {
    "number": 5,
@@ -160,7 +355,60 @@
     "text": "Bob, using few words, takes positive return",
     "enumeration": "7"
    },
-   "solution": "CURTSEY"
+   "solution": "CURTSEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bob",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 22,
+       "note": "takes means acquires, so one piece has the next one added to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "using few words",
+       "at": 5,
+       "gives": "CURT",
+       "note": "someone curt is brief in speech, often rudely so"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "return",
+         "at": 37,
+         "note": "a return is a journey back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "positive",
+         "at": 28,
+         "gives": "YES",
+         "note": "a positive answer is yes"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Bob says little and accepts a healthy profit.",
+     "walkthrough": "The capital makes 'Bob' look like a man's name; it is a quick bend of the knees.",
+     "definitionFit": "To bob is to make a quick bend of the knees, as a woman does on meeting royalty."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bob"
+    }
+   }
   },
   {
    "number": 6,
@@ -174,7 +422,47 @@
     "text": "In the rain everyone is more superficial",
     "enumeration": "9"
    },
-   "solution": "SHALLOWER"
+   "solution": "SHALLOWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "more superficial",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in places one part of the wordplay within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the rain",
+       "at": 3,
+       "gives": "SHOWER",
+       "note": "a shower is a short fall of rain"
+      },
+      {
+       "words": "everyone",
+       "at": 12,
+       "gives": "ALL",
+       "note": "everyone means all the people"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wet weather makes people less thoughtful.",
+     "definitionFit": "Something superficial lacks depth, and the comparative keeps the 'more'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "superficial"
+    }
+   }
   },
   {
    "number": 7,
@@ -187,6 +475,35 @@
    "clue": {
     "text": "Fighters like a couple?",
     "enumeration": "3"
+   },
+   "solution": "CAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fighters like a couple?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fighters like a couple",
+       "at": 0,
+       "note": "two people who squabble constantly are proverbially compared to a pair of warring household pets; this entry is the first of the pair"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Boxers or soldiers behave as if they were married.",
+     "walkthrough": "The clue covers the proverbial pair, and this light takes the first of them; 28 across takes the other.",
+     "definitionFit": "Quarrelling partners are said to scrap like two household pets, and the feline is named first."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "couple"
+    }
    }
   },
   {
@@ -201,7 +518,34 @@
     "text": "Opportunity for gambling?",
     "enumeration": "6"
    },
-   "solution": "CHANCE"
+   "solution": "CHANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Opportunity for gambling?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Opportunity for gambling",
+       "at": 0,
+       "note": "one word means both an opening to do something and the luck on which every bet depends"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has an opening to place a bet.",
+     "walkthrough": "The same word serves both ends of the clue: an opening that presents itself, and the luck that decides games at a casino.",
+     "definitionFit": "It is an opening you might take, and the element of luck that every bet relies on."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Opportunity"
+    }
+   }
   },
   {
    "number": 8,
@@ -221,7 +565,42 @@
      }
     ]
    },
-   "solution": "THEEYE"
+   "solution": "THEEYE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One in it for you should dish you",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "you",
+       "at": 35,
+       "gives": "THEE",
+       "note": "thee is an old word for you, as the object of a verb"
+      },
+      {
+       "words": "you",
+       "at": 43,
+       "gives": "YE",
+       "note": "ye is an old plural word for you"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone jabs a finger at one person after another, promising each of them defeat.",
+     "walkthrough": "Put the answer in place of 'it': 'one in the eye for you' is a British idiom for a setback, and to dish someone is to ruin their hopes.",
+     "definitionFit": "Someone who gets one in this place has suffered a setback, so their hopes are dished."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dish"
+    }
+   }
   },
   {
    "number": 9,
@@ -235,7 +614,31 @@
     "text": "Private little animal?",
     "enumeration": "5"
    },
-   "solution": "TOMMY"
+   "solution": "TOMMY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Private",
+      "at": 0,
+      "meaning": "an ordinary soldier in the British army, from the specimen name once used on official forms"
+     },
+     {
+      "text": "little animal",
+      "at": 8,
+      "meaning": "a playful diminutive for a male cat, made as one makes a pet name"
+     }
+    ],
+    "explanation": {
+     "surface": "A small creature likes to keep itself to itself.",
+     "walkthrough": "'Private' looks like an adjective meaning secretive, but it is a noun, the lowest rank of soldier.",
+     "definitionFit": "It is British slang for an ordinary soldier, and a pet form of the name for a male cat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Private"
+    }
+   }
   },
   {
    "number": 10,
@@ -249,7 +652,30 @@
     "text": "Preserve shade of animal",
     "enumeration": "9"
    },
-   "solution": "MARMALADE"
+   "solution": "MARMALADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Preserve",
+      "at": 0,
+      "meaning": "a noun here: a fruit spread for toast, usually made from oranges"
+     },
+     {
+      "text": "shade of animal",
+      "at": 9,
+      "meaning": "the streaky orange colouring of some cats"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone wants to save the ghost, or the shadow, of a beast.",
+     "walkthrough": "'Preserve' reads as a verb, an instruction to conserve; as a noun it is something you spread.",
+     "definitionFit": "One is the orange spread on breakfast toast, the other the ginger colouring of a cat's coat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Preserve"
+    }
+   }
   },
   {
    "number": 11,
@@ -269,7 +695,35 @@
      }
     ]
    },
-   "solution": "NINETAILS"
+   "solution": "NINETAILS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Punishing animal has several conclusions",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Punishing animal has several conclusions",
+       "at": 0,
+       "note": "the punishing animal is a naval whip named after a pet, and its conclusions are the knotted cords at its far end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An exhausting beast leads people to draw more than one inference.",
+     "walkthrough": "The cat-o'-nine-tails was a whip used for flogging sailors. 'Conclusions' are ends, and an animal's end is behind it.",
+     "definitionFit": "The whip nicknamed the cat is famous for its knotted cords, and this counts and names them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "conclusions"
+    }
+   }
   },
   {
    "number": 12,
@@ -283,7 +737,30 @@
     "text": "Unearned, like a black animal",
     "enumeration": "5"
    },
-   "solution": "LUCKY"
+   "solution": "LUCKY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unearned",
+      "at": 0,
+      "meaning": "come by through good fortune and not through merit"
+     },
+     {
+      "text": "like a black animal",
+      "at": 10,
+      "meaning": "in British superstition a black cat crossing your path brings good fortune"
+     }
+    ],
+    "explanation": {
+     "surface": "Something undeserved is compared to a dark-coated beast.",
+     "walkthrough": "In Britain a black cat is a good omen; in many other countries, the United States among them, it is a bad one.",
+     "definitionFit": "What fortune hands you is not deserved, and British folklore says a black cat brings that fortune."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "black"
+    }
+   }
   },
   {
    "number": 13,
@@ -297,7 +774,46 @@
     "text": "Animal and twins seem as one, perhaps",
     "enumeration": "7"
    },
-   "solution": "SIAMESE"
+   "solution": "SIAMESE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Animal and twins",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 30,
+       "note": "perhaps suggests one possibility among several, so the letters may be put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "seem as",
+       "at": 17
+      },
+      {
+       "words": "one",
+       "at": 25,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pet and a pair of siblings look like a single creature.",
+     "walkthrough": "The definition runs on past 'Animal': the same word describes a breed of cat and, in an old-fashioned term, conjoined twins.",
+     "definitionFit": "The word goes before 'cat' for the blue-eyed breed and before 'twins' for a pair born joined."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
+   }
   },
   {
    "number": 14,
@@ -317,7 +833,53 @@
      }
     ]
    },
-   "solution": "ECOSYSTEM"
+   "solution": "ECOSYSTEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Structure of life",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 36,
+       "note": "in a down clue, one piece on another sits directly above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the East",
+       "at": 21,
+       "gives": "E",
+       "note": "E is the abbreviation for east"
+      },
+      {
+       "words": "snug",
+       "at": 31,
+       "gives": "COSY",
+       "note": "cosy means snug and comfortable"
+      },
+      {
+       "words": "stalk",
+       "at": 39,
+       "gives": "STEM",
+       "note": "a stem is the stalk of a plant"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some Asian creature makes its comfortable home at the top of a plant.",
+     "definitionFit": "It is a community of living things together with the environment they depend on."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "East"
+    }
+   }
   },
   {
    "number": 15,
@@ -331,7 +893,12 @@
     "text": "Cry of animal, mostly bird",
     "enumeration": "4"
    },
-   "solution": "YOWL"
+   "solution": "YOWL",
+   "annotationWithheld": {
+    "why": "Cry of animal, mostly bird (4): YOWL is a cat's cry and three of its four letters are OWL, a bird, but no clue word gives the Y",
+    "clue": "Cry of animal, mostly bird",
+    "answer": "YOWL"
+   }
   },
   {
    "number": 16,
@@ -345,7 +912,40 @@
     "text": "Watering of lido unit, possibly",
     "enumeration": "8"
    },
-   "solution": "DILUTION"
+   "solution": "DILUTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Watering",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "possibly",
+       "at": 23,
+       "note": "possibly suggests other arrangements could exist, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lido unit",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A section of an open-air swimming pool may be having its water supplied.",
+     "walkthrough": "A lido is a British public open-air swimming pool. 'Watering' here means watering down.",
+     "definitionFit": "To water a drink is to weaken it by adding liquid."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Watering"
+    }
+   }
   },
   {
    "number": 17,
@@ -359,7 +959,47 @@
     "text": "Needing water outside, Barnaby does some hard work",
     "enumeration": "8"
    },
-   "solution": "DRUDGERY"
+   "solution": "DRUDGERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "some hard work",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 14,
+       "note": "outside means one part of the wordplay is placed round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Needing water",
+       "at": 0,
+       "gives": "DRY",
+       "note": "something dry lacks water"
+      },
+      {
+       "words": "Barnaby",
+       "at": 23,
+       "gives": "RUDGE",
+       "note": "Barnaby Rudge is the title character of a novel by Charles Dickens"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thirsty man labours away in the open air.",
+     "definitionFit": "It is work that is hard, dull and menial."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "outside"
+    }
+   }
   },
   {
    "number": 18,
@@ -373,7 +1013,48 @@
     "text": "Left to follow animal in surprise",
     "enumeration": "4"
    },
-   "solution": "GONE"
+   "solution": "GONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Left",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "to follow",
+       "at": 5,
+       "note": "to follow is to come after, so the answer is what comes after a piece that has to be taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in surprise",
+       "at": 22,
+       "gives": "DOGGONE",
+       "note": "doggone is a mild American exclamation of surprise or annoyance"
+      },
+      {
+       "words": "animal",
+       "at": 15,
+       "gives": "DOG",
+       "note": "a dog is the animal meant in this half of the puzzle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone abandoned has to trail after a startled beast.",
+     "walkthrough": "The clue describes a longer word: put the animal in front of the answer and you get an American exclamation.",
+     "definitionFit": "Someone who has left has departed and is no longer here."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Left"
+    }
+   }
   },
   {
    "number": 19,
@@ -387,7 +1068,39 @@
     "text": "English weather: get it well into you!",
     "enumeration": "7"
    },
-   "solution": "ENGRAIN"
+   "solution": "ENGRAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "get it well into you",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "English",
+       "at": 0,
+       "gives": "ENG"
+      },
+      {
+       "words": "weather",
+       "at": 8,
+       "gives": "RAIN",
+       "note": "rain is a kind of weather"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hearty type urges people to breathe in the climate of England.",
+     "definitionFit": "To fix a habit or idea deeply in someone is to get it well into them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "weather"
+    }
+   }
   },
   {
    "number": 20,
@@ -401,7 +1114,48 @@
     "text": "Row about stray animal",
     "enumeration": "7"
    },
-   "solution": "TERRIER"
+   "solution": "TERRIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "animal",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 4,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Row",
+       "at": 0,
+       "gives": "TIER",
+       "note": "a tier is a row, as of seats in a theatre"
+      },
+      {
+       "words": "stray",
+       "at": 10,
+       "gives": "ERR",
+       "note": "to err is to stray from the right path"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People argue over a homeless creature.",
+     "walkthrough": "'Row' suggests a quarrel and 'stray' an adjective for a lost pet; here one is a line of seats and the other a verb.",
+     "definitionFit": "This is a small breed of dog first kept for hunting animals underground."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Row"
+    }
+   }
   },
   {
    "number": 20,
@@ -421,7 +1175,41 @@
      }
     ]
    },
-   "solution": "TIEBEAM"
+   "solution": "TIEBEAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "vital timber",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Draw",
+       "at": 0,
+       "gives": "TIE",
+       "note": "a tie is a drawn game"
+      },
+      {
+       "words": "light",
+       "at": 5,
+       "gives": "BEAM",
+       "note": "a beam is a ray of light"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gets illumination out of essential wood.",
+     "walkthrough": "'Draw' and 'light' look like one action, pulling in brightness; each is a noun on its own, the first from sport.",
+     "definitionFit": "This horizontal timber holds the feet of a roof's rafters together, so the roof depends on it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Draw"
+    }
+   }
   },
   {
    "number": 21,
@@ -435,7 +1223,47 @@
     "text": "Stuck with advantage in War Department",
     "enumeration": "6"
    },
-   "solution": "WEDGED"
+   "solution": "WEDGED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stuck",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "in places one part of the wordplay within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "War Department",
+       "at": 24,
+       "gives": "WD",
+       "note": "WD is the abbreviation for War Department"
+      },
+      {
+       "words": "advantage",
+       "at": 11,
+       "gives": "EDGE",
+       "note": "an edge is a slight advantage over a rival"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An official cannot get out of a comfortable ministry post.",
+     "definitionFit": "Something jammed tightly into a gap cannot move."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stuck"
+    }
+   }
   },
   {
    "number": 22,
@@ -449,7 +1277,42 @@
     "text": "Water birds turn up for Jean",
     "enumeration": "6"
    },
-   "solution": "SEBERG"
+   "solution": "SEBERG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jean",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turn up",
+       "at": 12,
+       "note": "in a down clue, to turn up is to be read from the bottom to the top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Water birds",
+       "at": 0,
+       "gives": "GREBES",
+       "note": "grebes are diving birds of lakes and rivers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ducks arrive to see a woman called Jean.",
+     "walkthrough": "'Turn up' looks like arriving. Jean is the American film star of 'Saint Joan' and Godard's 'Breathless'.",
+     "definitionFit": "Jean is the first name of this American actress, star of 'Breathless'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
+   }
   },
   {
    "number": 23,
@@ -463,7 +1326,41 @@
     "text": "Female railway for the animal with his day",
     "enumeration": "5"
    },
-   "solution": "EVERY"
+   "solution": "EVERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the animal with his day",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Female",
+       "at": 0,
+       "gives": "EVE",
+       "note": "Eve was the first woman in the Bible"
+      },
+      {
+       "words": "railway",
+       "at": 7,
+       "gives": "RY"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A women's train service is laid on for a creature's special day.",
+     "walkthrough": "The definition leans on a proverb: 'Every dog has his day', meaning everyone gets a moment of success eventually.",
+     "definitionFit": "In the proverb about canine good fortune, this word says which dogs get their day: all of them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "day"
+    }
+   }
   },
   {
    "number": 24,
@@ -477,7 +1374,41 @@
     "text": "Hungry doe, result of making animal fast?",
     "enumeration": "9"
    },
-   "solution": "GREYHOUND"
+   "solution": "GREYHOUND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "animal fast",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "result of making",
+       "at": 12,
+       "note": "the result of making is what you get when the materials have been worked into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hungry doe",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A female deer is starving because someone has kept food from her.",
+     "walkthrough": "Beside 'Hungry', 'fast' looks like going without food; it means speedy, and describes the animal.",
+     "definitionFit": "This slender dog is bred for racing and is among the quickest of all breeds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fast"
+    }
+   }
   },
   {
    "number": 25,
@@ -491,7 +1422,40 @@
     "text": "Where may be the wood cutter?",
     "enumeration": "5"
    },
-   "solution": "HEWER"
+   "solution": "HEWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the wood cutter",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "may be",
+       "at": 6,
+       "note": "may be suggests another possible form, so the letters can be put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Where",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is looking for a missing lumberjack.",
+     "walkthrough": "The whole clue reads as a question about a man's whereabouts, but its first word is there only for its letters.",
+     "definitionFit": "To hew is to chop with an axe, as a person felling trees does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Where"
+    }
+   }
   },
   {
    "number": 26,
@@ -511,7 +1475,42 @@
      }
     ]
    },
-   "solution": "GREATDANE"
+   "solution": "GREATDANE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Animal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "outstanding",
+       "at": 7,
+       "gives": "GREAT",
+       "note": "someone outstanding is great at what they do"
+      },
+      {
+       "words": "Hamlet",
+       "at": 22,
+       "gives": "DANE",
+       "note": "Shakespeare's Hamlet is Prince of Denmark, so a Dane"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A beast gives a superb performance in Shakespeare's tragedy.",
+     "walkthrough": "The surface is about acting the part, but the wordplay wants Hamlet's nationality.",
+     "definitionFit": "This is a very large, short-haired breed of dog."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Hamlet"
+    }
+   }
   },
   {
    "number": 27,
@@ -525,7 +1524,45 @@
     "text": "Noise of animal when one is upset",
     "enumeration": "5"
    },
-   "solution": "WHINE"
+   "solution": "WHINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Noise of animal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "upset",
+       "at": 28,
+       "note": "upset means disturbed or knocked over, so the letters are thrown into disorder"
+      }
+     ],
+     "parts": [
+      {
+       "words": "when",
+       "at": 16
+      },
+      {
+       "words": "one",
+       "at": 21,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A creature makes a sound if it is distressed.",
+     "definitionFit": "It is the thin, high-pitched complaint a dog makes when it wants something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
+   }
   },
   {
    "number": 28,
@@ -537,8 +1574,7 @@
    "length": 3,
    "clue": {
     "text": "See 7"
-   },
-   "solution": "DOG"
+   }
   },
   {
    "number": 29,
@@ -552,7 +1588,59 @@
     "text": "Animal in boat wants increased numerical control in general",
     "enumeration": "11"
    },
-   "solution": "MONTMORENCY"
+   "solution": "MONTMORENCY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Animal in boat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 49,
+       "note": "in places one part of the wordplay within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "general",
+       "at": 52,
+       "gives": "MONTY",
+       "note": "Monty was the nickname of Field Marshal Montgomery, the British commander of the Second World War"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "increased",
+         "at": 21,
+         "gives": "MORE",
+         "note": "an increased amount is more than before"
+        },
+        {
+         "words": "numerical control",
+         "at": 31,
+         "gives": "NC",
+         "note": "NC is the abbreviation for numerical control, the running of machine tools by coded numbers"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seafaring creature thinks computers should run more of everything.",
+     "walkthrough": "Jerome K. Jerome's comic novel 'Three Men in a Boat' (1889) follows three friends up the Thames with a fox terrier.",
+     "definitionFit": "This is the name of the fox terrier in Jerome K. Jerome's 'Three Men in a Boat'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "general"
+    }
+   }
   }
  ]
 }
