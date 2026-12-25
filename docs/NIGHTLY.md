@@ -25,7 +25,9 @@ limit, ledger row and worktree, then exits. The units are:
    blog chains (`blog-chain.yml`); each commits its own filings, e.g. "File
    azed-1738, azed-1739, azed-1740 and 14 more (azed backfill)";
 3. `solutions`, every three hours: re-fetches any puzzle still waiting for
-   published solutions (`--refresh-unsolved`) and grades our own fills;
+   published solutions (`--refresh-unsolved`), fills blank answers from the
+   blogs' write-ups (`apply_blog_answers.py`), both in CI, and grades our own
+   fills against every copy held, here;
 4. `annotate:<id>`: Claude annotates one puzzle. Every new arrival (dated
    within the last two days, or given its official key since) gets one, plus
    up to `ANNOTATE_MAX` older un-annotated puzzles a day, newest first. Each is
@@ -36,8 +38,9 @@ limit, ledger row and worktree, then exits. The units are:
    alerts about a series gone quiet or a corpus defect.
 
 Every unit ends with a `unit-time <key> <seconds>s rc=<n>` line in `.update.log`.
-Staying local, and why: `solutions` (the blog grade reads every cached copy on
-the media disk; its re-fetches are CI's), `checks` (`hintless_overdue` reads the
+Staying local, and why: `solutions` (`cross_validate.py all --model`, the vote
+over every copy: the FT's PDFs, archive.org's scans and other copies are on the
+media disk alone; the rest of the unit is CI's), `checks` (`hintless_overdue` reads the
 local failure ledger and usage gate, `turn_cost` the Claude transcripts) and
 `cache-sync` (its whole job is writing the media disk).
 

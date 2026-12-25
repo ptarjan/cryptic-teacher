@@ -534,6 +534,7 @@ assert cv.model_solved_ids(tree('one')) == first
 assert not reads, reads
 assert cv.model_solved_ids(tree('two')) == first
 assert not reads, 'a second tree read ' + str(reads)
+assert cv.model_todo(tree('two'), ['cryptic-2', 'gone-9', 'cryptic-1']) == list(want), 'puzzles named with --also'
 shas['cryptic-2'] = '%040x' % 99  # content changed: that file alone is read again
 assert cv.model_solved_ids(tree('two')) == first
 assert [p.stem for p in reads] == ['cryptic-2'], reads

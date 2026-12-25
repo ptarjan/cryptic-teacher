@@ -467,25 +467,22 @@ solutions_step() {
 }
 
 # The re-fetches (fetch_privateeye --backfill-dates, then fetch_puzzle, fetch_observer and
-# fetch_privateeye --refresh-unsolved) need only the network and the tracked puzzles, so they
-# run in GitHub Actions (.github/workflows/daily-units.yml `solutions`), whose job summary
-# carries their grades; the tick notes the keys they land (daily_units.py keyed --scan).
-# The blog grade stays here: it reads every cached copy on the media disk.
+# fetch_privateeye --refresh-unsolved) and the answers from the blogs' write-ups
+# (apply_blog_answers.py) need only the network, the tracked puzzles and the posts CI fetches, so
+# they run in GitHub Actions (.github/workflows/daily-units.yml `solutions`), whose job summary
+# carries their grades; the tick notes the keys and answers they land (daily_units.py keyed --scan).
+# The vote over every copy stays here: the FT's PDFs, archive.org's scans and georgeho's table are on
+# the media disk alone, and a vote needs all of a puzzle's copies in one place. It takes the puzzles
+# CI answered from a write-up along, as unit_commit does those a unit here changes.
 unit_solutions() {
-  local refreshed graded
+  local refreshed graded written
   with_deadline
-  refreshed=$( { solutions_step cross_validate.py all --model --apply; } 2>&1 | tee /dev/stderr)
+  written=$(python3 tools/daily_units.py keyed --written-up)
+  refreshed=$( { solutions_step cross_validate.py all --model --apply ${written:+--also $written}; } 2>&1 | tee /dev/stderr)
   # A step that never began (the media disk is not there): quiet, retried next tick.
   if printf %s "$refreshed" | grep -E "^solutions step .*: rc=$DEFERRED_RC in " >/dev/null; then
     return $DEFERRED_RC
   fi
-  # A puzzle still holding blank answers whose write-up is among the cached fifteensquared
-  # posts is filled from it (only those puzzles are opened, and no request is made); the
-  # rest wait for a cold solve. A missing media disk makes a step fail: retried next tick.
-  # timesjumbo reads its blog's months once each, then from their cache.
-  for blog_series in ftcryptic independent cryptic genius timesjumbo; do
-    solutions_step apply_blog_answers.py --series "$blog_series" --partial || true
-  done
   graded=$(printf %s "$refreshed" | grep -E "^BLIND SOLVE GRADED|^  miss ")
   # A clean sweep and a bad night are not the same message. Both are worth
   # sending — the grade is the only measurement of derived answers and it

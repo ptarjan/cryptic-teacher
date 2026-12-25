@@ -1198,6 +1198,11 @@ def model_solved_ids(disk):
     return [pid for pid, hit in zip(ids, found) if hit]
 
 
+def model_todo(disk, also=()):
+    """What `all --model` visits: the model-solved files, and those of `also` that are here."""
+    return sorted({*model_solved_ids(disk), *(disk.keys() & set(also))})
+
+
 def load(adapter, where):
     return adapter.load(where) if hasattr(adapter, "load") else read_puzzle_file(where)
 
@@ -1944,10 +1949,10 @@ def changed_files():
 
 
 def corroborate_all(series=None, limit=None, only=None, new=False, write=False, start=None,
-                    model=False):
+                    model=False, also=()):
     """Every copy of each selected puzzle against ours at once (majority()),
     fixing what a majority settles when `write`. The selection is `only`, the
-    files `new` names, every model-solved file when `model`, or the next
+    files `new` names, every model-solved file when `model` (and those `also` names), or the next
     `limit` held puzzles after the cursor, wrapping, so bounded runs walk the
     whole corpus in turn (the cursor moves only when `write`, so a
     report-only run leaves it). A model's solve that a copy answers is
@@ -1963,7 +1968,7 @@ def corroborate_all(series=None, limit=None, only=None, new=False, write=False, 
     elif new:
         todo = sorted(changed_files() & disk.keys())
     elif model:
-        todo = model_solved_ids(disk)
+        todo = model_todo(disk, also)
     else:
         order = sorted(disk)
         if start is None:
@@ -2058,6 +2063,8 @@ def main(argv=None):
                     help="all: only the puzzle files git sees as new or changed")
     ap.add_argument("--model", action="store_true",
                     help="all: only the model-solved files, graded against every copy that answers them")
+    ap.add_argument("--also", nargs="+", metavar="ID", default=[],
+                    help="all --model: these puzzles too, whoever answered them")
     ap.add_argument("--apply", action="store_true",
                     help="all: write what a majority settles, and keep each grade")
     ap.add_argument("--start", metavar="ID", help="all: begin after this id, not the cursor")
@@ -2069,7 +2076,7 @@ def main(argv=None):
     args = ap.parse_args(argv)
     if args.source == "all":
         corroborate_all(args.series, args.limit, args.show, args.new, args.apply, args.start,
-                        args.model)
+                        args.model, args.also)
         return 0
     adapter = ADAPTERS[args.source]()
     if args.fetch:

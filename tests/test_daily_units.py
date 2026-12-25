@@ -62,7 +62,7 @@ units_yml = (REPO / ".github" / "workflows" / "daily-units.yml").read_text()
 daily_sh = (REPO / "tools" / "daily_update.sh").read_text()
 for step in ["fetch_puzzle.py --refresh-unsolved", "fetch_observer.py --refresh-unsolved",
              "fetch_privateeye.py --refresh-unsolved", "fetch_privateeye.py --backfill-dates",
-             "fetch_snitch.py", "series_health.py --stale-only"]:
+             "fetch_snitch.py", "series_health.py --stale-only", "apply_blog_answers.py --partial"]:
     check(f"{step} runs in daily-units.yml", step.split()[0] in units_yml and step.split()[-1] in units_yml, True)
     check(f"{step} is not run by daily_update.sh",
           [ln for ln in daily_sh.splitlines() if step.split()[0] in ln and not ln.lstrip().startswith("#")

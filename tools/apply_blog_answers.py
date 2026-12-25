@@ -45,7 +45,7 @@ import lean_tables
 import parse_timesforthetimes as ptt
 import provenance
 from validate_base import letters as _letters
-from fetch_puzzle import read_puzzle_file, reindex, write_puzzle_file
+from fetch_puzzle import read_puzzle_file, reindex_from_deploy_once, write_puzzle_file
 from groups import entry_id, unaltered_answer
 
 API = "https://timesforthetimes.co.uk/wp-json/wp/v2/posts"
@@ -1086,7 +1086,9 @@ def main():
             log(f"== {year}: {dict(counts)}")
     log(f"== total: {dict(total)}")
     if not args.check_only and not args.no_reindex and total["answered"]:
-        reindex()
+        # The deploy's index brought up to these puzzles: reindex() makes every row of the corpus that the code has
+        # moved under since this machine last made it, nearly all of them on most days (12-24: 90,608 for 22 answers).
+        print(reindex_from_deploy_once())
 
 
 if __name__ == "__main__":

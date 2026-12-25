@@ -157,6 +157,30 @@ check "a keyless queue has no new arrival" "$(fresh_q)" ""
 check "the refetch notes the key" "$(cd "$sand" && python3 tools/daily_units.py keyed --record)" "keyed: old-1"
 check "old-1 jumps the cap" "$(fresh_q)" "old-1"
 check "and the backlog is the rest" "$(queue)" "old-2 old-3"
+
+echo "answers a CI run took from a blog's write-up are noted off git, and are no new arrival"
+units() { ( cd "$sand" && python3 tools/daily_units.py keyed "$@" ); }
+landed() {
+  git -C "$sand" add puzzles
+  git -C "$sand" -c user.name=t -c user.email=t@t commit -qm "$1"
+  git -C "$sand" update-ref refs/remotes/origin/master HEAD
+}
+puzzle old-2 ""; puzzle old-3 ""; landed blank
+units --scan
+puzzle old-2 DOG; puzzle old-3 EMU
+python3 - "$sand/puzzles/old/undated/old-2.json" <<'EOF'
+import json, sys
+p = json.load(open(sys.argv[1]))
+p["solutions"] = {"origin": "writeup", "blog": "fifteensquared", "url": "https://example.org/1", "date": "2026-01-01", "check": "x"}
+json.dump(p, open(sys.argv[1], "w"))
+EOF
+landed answered
+check "the scan tells the paper's key from a write-up's" "$(units --scan)" "keyed: old-3
+answered from a write-up: old-2"
+check "the write-up's go to the vote over every copy" "$(units --written-up)" "old-2"
+check "and jump no queue" "$(units --recent)" "old-1 old-3"
+units --scan
+check "each is noted once" "$(grep -c old-2 "$sand/state/daily-keyed.jsonl")" 1
 rm -rf "$sand/.git"
 
 echo "a failure recorded with a run's edits still on disk holds the puzzle as committed"

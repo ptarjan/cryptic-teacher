@@ -10,9 +10,14 @@
 #   solutions      every 3h: fetch_privateeye --backfill-dates, then fetch_puzzle,
 #                  fetch_observer and fetch_privateeye --refresh-unsolved (a prize
 #                  puzzle's key a week on; our own solves graded against it, misses into
-#                  tracked tools/data/blind_misses.json). The tick notes the keys it lands
-#                  (daily_units.py keyed --scan). The blog grade (cross_validate all
-#                  --model) stays local: it reads every cached copy on the media disk.
+#                  tracked tools/data/blind_misses.json). Then apply_blog_answers.py: a
+#                  puzzle still holding blank answers whose write-up is among the posts
+#                  fifteensquared-fetch.yml caches is filled from it (only those puzzles are
+#                  opened, and no request is made; timesjumbo asks its blog for the months of
+#                  its own, each once); the rest wait for a cold solve. The home tick notes
+#                  what lands (daily_units.py keyed --scan). The vote over every copy
+#                  (cross_validate all --model) stays local: it reads the media disk, the
+#                  write-ups' puzzles too.
 #   snitch         daily: tools/fetch_snitch.py into tools/data/snitch.json (was the
 #                  ratings unit's second step; progress_record and the blog comments stay).
 #   retire-books   daily: fetch_puzzle.py --retire-yielded-books, the held book files with no answer or
@@ -158,7 +163,7 @@ jobs:
           restore-keys: fetchers-state-
       - name: Restore the fifteensquared and Times posts
         id: fsq
-        if: contains(steps.due.outputs.units, ' xval-globe ') || contains(steps.due.outputs.units, ' genius ') || contains(steps.due.outputs.units, ' azed ')
+        if: contains(steps.due.outputs.units, ' solutions ') || contains(steps.due.outputs.units, ' xval-globe ') || contains(steps.due.outputs.units, ' genius ') || contains(steps.due.outputs.units, ' azed ')
         uses: actions/cache/restore@v5
         with:
           path: /tmp/cryptic-downloads/fifteensquared
@@ -199,13 +204,54 @@ jobs:
       # The tools read the media disk's file manifests; on a runner they are rebuilt from the
       # restored caches (a missing cache dir is an empty manifest).
       - name: Build the cache manifests
-        if: contains(steps.due.outputs.units, ' xval-globe ') || contains(steps.due.outputs.units, ' genius ') || contains(steps.due.outputs.units, ' azed ')
+        if: contains(steps.due.outputs.units, ' solutions ') || contains(steps.due.outputs.units, ' xval-globe ') || contains(steps.due.outputs.units, ' genius ') || contains(steps.due.outputs.units, ' azed ')
         shell: bash
         run: |
           mkdir -p /tmp/cryptic-downloads/{genius,andlit-azed/copies,globe-source,fifteensquared,timesforthetimes}
           for m in globe-source genius-files posts-fifteensquared posts-timesforthetimes andlit-copies; do
             python3 tools/media_manifest.py build "$m" || echo "::warning::manifest $m not built"
           done
+      - uses: actions/cache/restore@v5
+        if: contains(steps.due.outputs.units, ' solutions ')
+        with:
+          path: ~/.cache/cryptic-teacher/tftt
+          key: blog-months-${{ github.run_id }}
+          restore-keys: blog-months-
+      # A post that does not answer the puzzle is a line of the log, not a failure (the tool's rc is 0).
+      # No index is built (--no-reindex): nothing here reads one, and the deploy makes its own.
+      - name: solutions, from the blogs' write-ups
+        id: writeups
+        if: contains(steps.due.outputs.units, ' solutions ')
+        shell: bash
+        run: |
+          mkdir -p ~/.cache/cryptic-teacher/tftt
+          months() { find ~/.cache/cryptic-teacher/tftt -type f | wc -l; }
+          had=$(months)
+          for series in ftcryptic independent cryptic genius timesjumbo; do
+            rc=0
+            PYTHONUNBUFFERED=1 python3 tools/apply_blog_answers.py --series "$series" --partial --no-reindex || rc=$?
+            bash tools/ci_unit_rc.sh "apply_blog_answers.py --series $series" "$rc" || failed="$failed apply_blog_answers:$series"
+          done
+          echo "failed=$failed" >> "$GITHUB_ENV"
+          [ "$(months)" = "$had" ] || echo "months=1" >> "$GITHUB_OUTPUT"
+          git add -A
+          python3 tools/renamed_ids.py --stage
+          tools/commit_puzzles.sh "daily solutions"
+          if ! git diff --cached --quiet; then
+            git commit -q -m "$(printf 'Daily solutions\n\n%s' "$(python3 tools/provenance.py trailer)")"
+          fi
+      - name: Save the blog's months
+        if: "!cancelled() && steps.writeups.outputs.months == '1'"
+        uses: actions/cache/save@v5
+        with:
+          path: ~/.cache/cryptic-teacher/tftt
+          key: blog-months-${{ github.run_id }}
+      - name: Delete the older saves of the months
+        if: "!cancelled() && steps.writeups.outputs.months == '1'"
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/prune_caches.py superseded "blog-months-$GITHUB_RUN_ID"
       - name: xval-globe
         id: xval
         if: contains(steps.due.outputs.units, ' xval-globe ')

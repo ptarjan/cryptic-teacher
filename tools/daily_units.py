@@ -4,6 +4,7 @@
     python3 tools/daily_units.py keyed --record   # note the puzzles whose official key this tree just gained
     python3 tools/daily_units.py keyed --scan     # note those keyed by commits that reached origin/master (CI)
     python3 tools/daily_units.py keyed --recent   # those noted within FRESH_DAYS, for the annotation queue
+    python3 tools/daily_units.py keyed --written-up  # those a CI run answered from a blog within WRITTEN_UP_DAYS
     python3 tools/daily_units.py job <key>        # the unit's name in its commit subject
     python3 tools/daily_units.py generated <key>  # "all" or "none": does it need the generated files at start
 
@@ -128,6 +129,8 @@ KEYED = STATE / "daily-keyed.jsonl"
 #: The origin/master commit keyed --scan last read up to.
 KEYED_HEAD = STATE / "daily-keyed.head"
 FRESH_DAYS = 2
+#: How long the solutions unit goes on comparing a puzzle CI answered from a write-up with the copies held here.
+WRITTEN_UP_DAYS = 7
 
 #: (key, every, timeout seconds, trigger) of the phases that run on a cadence.
 #: A backfill (ft, azed) has no per-run cap: it works to a
@@ -358,6 +361,14 @@ def keyed(text):
     return not provenance.solution_detail(puzzle) and puzzle_is_solved(puzzle)
 
 
+def write_up(text):
+    """The blog post a puzzle file's answers are from, "" when they are from none."""
+    import provenance
+    puzzle = json.loads(text)
+    detail = (provenance.solution_detail(puzzle) if isinstance(puzzle, dict) else None) or {}
+    return detail.get("url", "") if detail.get("blog") else ""
+
+
 def git(*args):
     run = subprocess.run(["git", *args], capture_output=True, text=True, check=False)
     return run.stdout if run.returncode == 0 else ""
@@ -402,7 +413,9 @@ def scan_keyed(ref="origin/master"):
     """Note each puzzle that commits reaching `ref` since the last scan gave a
     complete key. The solutions refresh runs in GitHub Actions
     (.github/workflows/daily-units.yml), so its keys never pass through a local
-    unit's keyed --record; the tick reads them off git instead. Only files
+    unit's keyed --record; the tick reads them off git instead. Noted apart
+    (`by` "write-up"): one it answered from a blog's post, which is no arrival;
+    the solutions unit holds it against the copies on the media disk. Only files
     that existed before (a new file is a new arrival, queued as one)."""
     head = git("rev-parse", "--verify", "-q", ref + "^{commit}").strip()
     if not head:
@@ -421,18 +434,22 @@ def scan_keyed(ref="origin/master"):
             try:
                 if new and not keyed(old or "{}") and keyed(new):
                     rows.append({"id": path.rsplit("/", 1)[-1].removesuffix(".json"), "at": time.time()})
+                elif new and write_up(new) and write_up(new) != write_up(old or "{}"):
+                    rows.append({"id": path.rsplit("/", 1)[-1].removesuffix(".json"), "at": time.time(), "by": "write-up"})
             except ValueError:
                 continue
     KEYED.parent.mkdir(parents=True, exist_ok=True)
     if rows:
         with open(KEYED, "a") as f:
             f.write("".join(json.dumps(r) + "\n" for r in rows))
-        print("keyed: " + " ".join(r["id"] for r in rows))
+        for what, by in (("keyed", None), ("answered from a write-up", "write-up")):
+            if ids := [r["id"] for r in rows if r.get("by") == by]:
+                print(f"{what}: " + " ".join(ids))
     KEYED_HEAD.write_text(head + "\n")
 
 
-def recent_keyed():
-    cut = time.time() - FRESH_DAYS * DAY
+def recent_keyed(by=None, days=FRESH_DAYS):
+    cut = time.time() - days * DAY
     try:
         lines = KEYED.read_text().splitlines()
     except FileNotFoundError:
@@ -443,7 +460,7 @@ def recent_keyed():
             r = json.loads(line)
         except ValueError:
             continue
-        if r["at"] >= cut and r["id"] not in out:
+        if r["at"] >= cut and r.get("by") == by and r["id"] not in out:
             out.append(r["id"])
     return out
 
@@ -471,6 +488,9 @@ def main(argv):
         return 0
     if argv[:2] == ["keyed", "--recent"]:
         print(" ".join(recent_keyed()))
+        return 0
+    if argv[:2] == ["keyed", "--written-up"]:
+        print(" ".join(recent_keyed("write-up", WRITTEN_UP_DAYS)))
         return 0
     print(__doc__.split("\n\n")[1], file=sys.stderr)
     return 2
