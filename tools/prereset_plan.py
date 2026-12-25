@@ -2899,32 +2899,58 @@ def reread_waiting_self_test():
     """A puzzle listed for a solution reread is put off until its edition's ledger row is read after the fix, then
     back by itself; an unlisted one, a hand request and one with no ledger row are never put off."""
     bad = 0
-    ids =sorted(json.loads((Path(__file__).resolve().parent / "data" / "wrong_answers_unsure.json").read_text()))
+    ids = sorted(json.loads((Path(__file__).resolve().parent / "data" / "wrong_answers_unsure.json").read_text()))
     a, b = ids[0], ids[1]
     rows = [{"id": i} for i in (a, b, "nobody-1", "nobody-2")]
     old, new = {"readAt": "2000-01-01T00:00:00+00:00"}, {"readAt": "2099-01-01T00:00:00+00:00"}
     held = {a: ("archive", "e1", old), b: ("archive", "e2", old), "nobody-1": ("archive", "e3", old)}
-    got = reread_waiting(rows, (b,), held)
+    def read(pid):
+        return dict(printed, id=pid)
+
+    printed = {"solutions": {"origin": "published"}, "entries": [
+        {"number": 1, "direction": "across", "solution": "TREACLE"}, {"number": 2, "direction": "down", "solution": "PASHA"}]}
+    got = reread_waiting(rows, (b,), held, read)
     if got != {a}:
         print(f"FAIL reread_waiting {sorted(got)} (want only {a}: {b} is a hand request, nobody-* unlisted or unread)",
               file=sys.stderr)
         bad += 1
     # the re-plan's own cut: queued ids waiting on a reread leave, a pin and a request stay
-    got = waiting_ids([a, b, a, "nobody-1"], (a,), (), held)
+    got = waiting_ids([a, b, a, "nobody-1"], (a,), (), held, read=read)
     if got != [b]:
         print(f"FAIL waiting_ids {got} (want [{b}]: {a} is a pinned cut-off, a duplicate counts once)", file=sys.stderr)
         bad += 1
-    if waiting_ids([a, b], (), (b,), held) != [a]:
+    if waiting_ids([a, b], (), (b,), held, read=read) != [a]:
         print("FAIL waiting_ids took a hand request off the queue", file=sys.stderr)
         bad += 1
     # a cold solve let go waits on no reread; one still held does
-    if waiting_ids([a, b], (), (), held, free=(a,)) != [b] or waiting_ids([a, b], (), (), held, cold=(a,), free=(b,)) != [a]:
+    if waiting_ids([a, b], (), (), held, read=read, free=(a,)) != [b] or waiting_ids([a, b], (), (), held, read=read, cold=(a,), free=(b,)) != [a]:
         print("FAIL waiting_ids: a cold solve let go waited on a reread, or a held one did not wait", file=sys.stderr)
         bad += 1
     held[a] = ("archive", "e1", new)
-    if reread_waiting(rows, (), held) != {b}:
-        print(f"FAIL reread_waiting after {a}'s edition was read: {sorted(reread_waiting(rows, (), held))} (want [{b}])",
+    if reread_waiting(rows, (), held, read=read) != {b}:
+        print(f"FAIL reread_waiting after {a}'s edition was read: {sorted(reread_waiting(rows, (), held, read=read))} (want [{b}])",
               file=sys.stderr)
+        bad += 1
+    # the hold ends where no answer is the printed grid's: the reread could change none of them
+    model = {"origin": "model", "model": "opus", "date": "2026-12-05", "check": "2 entries"}
+    for name, solutions, want in (
+            ("a published grid", {"origin": "published"}, True),
+            ("a published grid with one light read by hand", {"origin": "published", "hand": {"1-across": "2026-12-10"}}, True),
+            ("a published grid all read by hand",
+             {"origin": "published", "hand": {"1-across": "2026-12-10", "2-down": "2026-12-10"}}, False),
+            ("a model's solve that kept a printed answer", dict(model, printed={"1-across": "TREACLE"}), True),
+            ("a model's solve of every light", model, False),
+            ("a write-up's answers", {"origin": "writeup", "blog": "fifteensquared", "url": "https://fifteensquared.net/x/",
+                                      "date": "2014-01-03", "check": "2 entries"}, False)):
+        got = reread_waiting([{"id": b}], (), held, lambda pid, s=solutions: dict(printed, id=pid, solutions=s)) == {b}
+        if got != want:
+            print(f"FAIL reread_waiting: {name} {'waits' if got else 'does not wait'}", file=sys.stderr)
+            bad += 1
+    if reread_waiting([{"id": b}], (), held, lambda pid: None) != {b}:
+        print("FAIL reread_waiting let go a puzzle whose file it could not read", file=sys.stderr)
+        bad += 1
+    if newest_read(held) != new["readAt"] or newest_read({}) != "never":
+        print("FAIL newest_read", file=sys.stderr)
         bad += 1
     return bad
 
@@ -4400,7 +4426,8 @@ def print_backlog(annotate_blocked, solve_blocked):
     waiting = best_effort("solution reread wait", lambda: reread_waiting(rows, requested(rows)), set(), 0.4)
     if waiting:
         print(f"  {sum(1 for r in rows if r['id'] in waiting and not r['annotated'])} unhinted puzzles wait on "
-              f"their solution reread ({len(waiting)} listed in all), left out until it lands", file=sys.stderr)
+              f"their solution reread ({len(waiting)} listed in all), left out until it lands; the newest page read the "
+              f"ledgers here know of was read {newest_read(scan_queue.sources())}", file=sys.stderr)
     rereads |= waiting
     # Cold solves are held (cold_hold): only the hand requests and the puzzles solutions_wanted lets go lack answers here.
     best_effort("cold release", lambda: refresh_release(rows + held), None, 0.4)
@@ -4751,12 +4778,37 @@ def cold_held_many(given, rows=None, asked=None, unknown=None, solve=None):
     return [i for i in given if i in held or (i not in known and i not in asked and unknown(i))]
 
 
-def reread_waiting(rows, asked=(), sources=None):
+def newest_read(sources):
+    """When the last page the ledgers of `sources` name was read ("never" for none): a reread made since is not known
+    here, and its puzzle goes on waiting."""
+    return max((row.get("readAt") or "" for _, _, row in sources.values()), default="") or "never"
+
+
+def held_puzzle(pid):
+    """Puzzle `pid`'s file, or None when there is none to read."""
+    import puzzle_paths
+    try:
+        return json.loads(puzzle_paths.find_listed(pid).read_text(encoding="utf-8"))
+    except (AttributeError, OSError, ValueError):
+        return None
+
+
+def reread_can_change(puzzle):
+    """Whether a solution reread may change an answer of `puzzle`: it holds one the paper's printed solution gave. A
+    model's own solve, a write-up's answer and one a person read off the print (solutions.hand) stand whatever the
+    reread says, so a puzzle of only those waits for nothing."""
+    import provenance
+    return bool(set(provenance.printed_answers(puzzle)) - set(provenance.hand_lights(puzzle))
+                - set(provenance.writeup_answers(puzzle)))
+
+
+def reread_waiting(rows, asked=(), sources=None, read=held_puzzle):
     """The ids of `rows` put off while their solution reread is still due: listed by a registered fix reason (tools/reasons,
     tools/data/wrong_answers_unsure.json, solution_far_lag.json) and their source edition's ledger row not read since its
     REREAD stamp (fix_reasons.waiting, off scan_queue.sources(): the cached slim rows, never the filed.jsonl). The
     hinting a model would do on answers the checker will not overrule is wasted. Not deleted, not parked: the id is back
-    in the next plan once the edition has been read after the fix. The hand requests (`asked`) are never put off."""
+    in the next plan once the edition has been read after the fix. The hand requests (`asked`) are never put off, nor is
+    a puzzle no answer of which the reread may change (reread_can_change, off its file: `read`)."""
     import fix_reasons
     import scan_queue
     held = scan_queue.sources() if sources is None else sources
@@ -4765,7 +4817,9 @@ def reread_waiting(rows, asked=(), sources=None):
     for r in rows:
         pid = r["id"]
         if pid in held and pid not in asked and fix_reasons.waiting(pid, held[pid][2]):
-            out.add(pid)
+            puzzle = read(pid)
+            if puzzle is None or reread_can_change(puzzle):
+                out.add(pid)
     return out
 
 
@@ -5081,7 +5135,7 @@ def _early(ordered):
         tmp.replace(path)
 
 
-def waiting_ids(given, pinned=(), asked=None, sources=None, cold=(), free=(), full=()):
+def waiting_ids(given, pinned=(), asked=None, sources=None, cold=(), free=(), full=(), read=held_puzzle):
     """The ids of `given` (in order, once each) the burn's re-plan takes off its queue: still waiting on a solution
     reread (reread_waiting), or `cold`: lacking answers while cold solves are held (cold_hold). A cold solve let go (`free`, cold_let_go) waits on no reread. The lockout
     cut-offs and resumed runs (`pinned`) and the hand requests (`asked`, else requested()) stay, but a hand request
@@ -5089,7 +5143,7 @@ def waiting_ids(given, pinned=(), asked=None, sources=None, cold=(), free=(), fu
     return through --backlog once their edition has been read; a held cold solve when the hold lifts for it."""
     given = list(dict.fromkeys(given))
     asked = set(requested([]) if asked is None else asked) | set(pinned)
-    gone = reread_waiting([{"id": i} for i in given], asked, sources) - set(free) | (set(cold) - asked) | (set(full) - set(pinned))
+    gone = reread_waiting([{"id": i} for i in given], asked, sources, read) - set(free) | (set(cold) - asked) | (set(full) - set(pinned))
     return [i for i in given if i in gone]
 
 

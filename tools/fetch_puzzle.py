@@ -1188,7 +1188,8 @@ def write_puzzle_file(path, puzzle, generator=None, dry_run=False):
     # A puzzle awaiting its preamble awaits it until one is filed, whatever
     # writer rewrites it; then it is annotated again.
     # A themeClue stands in for the preamble (tools/file_preambles.py).
-    if puzzle.get("preamble") or puzzle.get("themeClue"):
+    # Nor does one of a paper and year that printed clues with no definition (wordplayOnly) await any.
+    if puzzle.get("preamble") or puzzle.get("themeClue") or style_profile.of(puzzle).allows_flag("wordplayOnly"):
         puzzle.pop("awaitsPreamble", None)
     elif old is not None and old.get("awaitsPreamble") is True:
         puzzle["awaitsPreamble"] = True

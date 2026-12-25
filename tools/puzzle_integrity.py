@@ -223,6 +223,7 @@ import puzzle_schema
 import quotes
 import redaction
 import sharded_table
+import style_profile
 import reprints
 import series as series_meta
 import validate_base
@@ -1435,7 +1436,11 @@ _alpha = validate_base.letters
 #: A clue that sends the solver to the preamble: "See preamble", "(see the
 #: preamble)", "[See special instructions]" (genius-7, 40, 84, 92 and
 #: times-15043 print "instructions", which this once missed).
-SEE_PREAMBLE = re.compile(r"(?i)\bsee (?:the )?(?:special )?(?:preamble|instructions)\b")
+#: A clue that points at the preamble. "See instructions" does so only as the whole clue: in a sentence it is the
+#: setter's prose (times-22214 "Brainy investigators see instructions sent out", times-15043 "She has the will to see
+#: instructions obeyed", both held for a preamble that never was).
+SEE_PREAMBLE = re.compile(r"(?i)\bsee (?:the )?(?:special )?preamble\b|\bsee (?:the )?special instructions\b"
+                          r"|^\W*see (?:the )?instructions\W*$")
 
 
 #: A fifteensquared Azed post names a special after its number
@@ -1492,6 +1497,9 @@ def check_preamble(puzzle, flags):
     if puzzle.get("preamble") and "awaitsPreamble" in puzzle:
         flags.append(("SHAPE", puzzle.get("id"), "awaitsPreamble beside a preamble: the "
                       "preamble it awaited is here (write_puzzle_file drops the flag)"))
+    elif puzzle.get("awaitsPreamble") is True and style_profile.of(puzzle).allows_flag("wordplayOnly"):
+        flags.append(("SHAPE", puzzle.get("id"), "awaitsPreamble in a paper and year that printed clues with no "
+                      "definition: they are wordplayOnly, no preamble is missing (await_preamble.py ID --release)"))
     flags += [("SHAPE", puzzle.get("id"), p) for p in preamble_grants.problems(puzzle)]
     for found in errata.find(puzzle.get("preamble")):
         flags.append(("SHAPE", puzzle.get("id"), f"preamble holds an erratum, not "

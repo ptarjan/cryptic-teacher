@@ -343,6 +343,15 @@ def block_out_await():
     flags = []
     pi.check_puzzle(dict(flagged, preamble="Unclued answers are birds."), date(2026, 10, 10), flags)
     print("BESIDE", any("awaitsPreamble beside" in f[2] for f in flags))
+    # The Times to 1959 printed clues with no definition: an undefined answer there shows no missing preamble.
+    old = dict(copy.deepcopy(flagged), id="times-7258", date="1953-06-29")
+    flags = []
+    pi.check_preamble(old, flags)
+    print("ERA", await_preamble.undefined_allowed(old), await_preamble.undefined_allowed(dict(old, date="1978-10-30")),
+          any("wordplayOnly" in f[2] for f in flags), "-".join(await_preamble.which(path, dict(bare, id="times-7258", date="1953-06-29"))) or "none")
+    print("PROSE", [bool(pi.SEE_PREAMBLE.search(t)) for t in (
+        "Brainy investigators see instructions sent out", "She has the will to see instructions obeyed", "See instructions",
+        "[See special instructions]", "(See preamble, but there's nothing there!)", "Unclued (see the preamble)")])
     out = Path(os.environ["SCRATCH"]) / f"{real['id']}.json"
     out.parent.mkdir(parents=True)
     fetch_puzzle.write_puzzle_file(out, copy.deepcopy(flagged))
@@ -1051,6 +1060,9 @@ try:
     same("awaitsPreamble keeps it from the annotators", field("FLAGGED", out_await), "True")
     same("until a preamble is filed", field("ARRIVED", out_await), "False")
     same("the flag beside a preamble is flagged", field("BESIDE", out_await), "True")
+    same("no mark stands, or is made, where the paper printed undefined clues", awk(out_await, "ERA", rest=True), "True False True none")
+    same("'see instructions' in a sentence is the setter's prose", awk(out_await, "PROSE", rest=True),
+         "[False, False, True, True, True, True]")
     same("a rewrite with no preamble keeps the flag", field("KEPT", out_await), "True")
     same("filing a preamble drops it", field("DROPPED", out_await), "True")
 

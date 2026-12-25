@@ -3,6 +3,7 @@
 
     python3 tools/await_preamble.py <ID> --which   # the entries a run left to the preamble, one line
     python3 tools/await_preamble.py <ID>           # mark the puzzle awaitsPreamble
+    python3 tools/await_preamble.py <ID> --release # drop the mark where the paper printed undefined clues
 
 A themed puzzle filed from a blog post often lacks the preamble the paper
 printed ("five detectives and their creators are undefined"): the post
@@ -24,6 +25,11 @@ preamble is filed the whole puzzle is annotated again, blanks included, so
 holding it loses nothing. Gozo's 13 undefined instruments plus one blank 29A
 were parked with an alert this way. At least one entry must lean on the
 preamble, though; blanks alone are the worker's business.
+
+A paper and year whose style profile allows `wordplayOnly` printed clues with no
+definition (the Times to 1959: "Visit Cade (anag.)"), so there an undefined
+answer shows no missing preamble: --which lists nothing, no mark is made, and
+write_puzzle_file drops one made before the profile reached that year.
 """
 import copy
 import re
@@ -33,6 +39,7 @@ import annotation
 import preamble_grants
 import puzzle_paths
 import puzzle_schema
+import style_profile
 import validate_annotations
 import validate_committed
 from fetch_puzzle import read_puzzle_file, write_puzzle_file
@@ -61,12 +68,17 @@ def left_to_preamble(puzzle):
                    for b in (e.get("annotation") or {}).get("blocks") or [])]
 
 
+def undefined_allowed(puzzle):
+    """Whether the puzzle's paper printed clues with no definition in its year (style_profile, wordplayOnly)."""
+    return style_profile.of(puzzle).allows_flag("wordplayOnly")
+
+
 def which(path, puzzle):
     """The entries that make the run's file wait for its preamble, or [] when
     the file fails for anything else too, or has a preamble already. Errors
     that are only blank clues are ignored (see the module docstring)."""
     tags = left_to_preamble(puzzle)
-    if puzzle.get("preamble") or not tags:
+    if puzzle.get("preamble") or not tags or undefined_allowed(puzzle):
         return []
     given = puzzle_schema.order(dict(copy.deepcopy(puzzle), preamble=STAND_IN, preambleGrants=STAND_IN_GRANTS))
     # The stand-in grants are ours, so HEAD's file always differs from `given` in them: that refusal is
@@ -89,6 +101,16 @@ def main(argv):
     if argv[1:] == ["--which"]:
         print(" ".join(which(path, puzzle)))
         return 0
+    if argv[1:] == ["--release"]:
+        if puzzle.get("awaitsPreamble") is not True or not undefined_allowed(puzzle):
+            print(f"await_preamble: {argv[0]} is not marked, or its paper defined every clue: it stays as it is", file=sys.stderr)
+            return 1
+        write_puzzle_file(path, puzzle)  # which drops the mark
+        print(f"await_preamble: {argv[0]} awaits no preamble")
+        return 0
+    if undefined_allowed(puzzle):
+        print(f"await_preamble: {argv[0]}'s paper printed clues with no definition then (wordplayOnly)", file=sys.stderr)
+        return 1
     if puzzle.get("preamble"):
         print(f"await_preamble: {argv[0]} holds a preamble already", file=sys.stderr)
         return 1
