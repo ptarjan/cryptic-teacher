@@ -432,6 +432,15 @@ class _SlotBalancer:
             return False
         return True
 
+    def pool_slot(self, v):
+        """Whether read `v` takes one of the Listener pool's own slots: the pool (Mephisto, Jumbo and TLS PDFs, Listener pages)
+        has fewer than LISTENER_BESIDE_TIMES units running. The caps that order fix reasons (the fix share, the slots owed, the
+        reason cap) do not hold such a read; the unit ceiling and the CPU, RAM and VLM gates do. 12-25: the pool's stamp rereads
+        are "fix" reads of a reason measured at 0 new in 39 reads before the reader's fix, so the share gave it no slot and none
+        of 2,498 due PDFs started in 1.7 h."""
+        return (v.get("kind") == "read" and slot_of(v) == "listener"
+                and sum(slot_of(w) == "listener" for _, (w, _) in self.units_running()) < LISTENER_BESIDE_TIMES)
+
     def fix_held(self, v):
         """Whether the fix share refuses unit `v` now (the walk's fix-share gate)."""
         if self.idle_relax >= 2 or v["kind"] != "read" or never_read_unit(v):

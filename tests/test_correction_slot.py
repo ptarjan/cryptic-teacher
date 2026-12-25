@@ -87,5 +87,15 @@ if True:
     sol = next(r for r in Q.fix_reasons.of("solution") if r not in Q.CORRECTS_HELD)
     check("fix_held: a read of a published solution for an unanswered puzzle is none of this", not held(balancer(), unit("a", sol)))
 
+# The Listener pool's own slots: a pool read passes the fix-reason caps while the pool is under LISTENER_BESIDE_TIMES.
+pdf = {"kind": "read", "paper": "listener", "rel": "mephisto:a.pdf", "reason": "refused clues-short before its fix"}
+own = lambda u, *running: Q._SlotBalancer.pool_slot(types.SimpleNamespace(
+    units_running=lambda: [(i, (v, 0)) for i, v in enumerate(running)]), u)
+times = {"kind": "read", "paper": "times", "rel": "t", "reason": "never read"}
+check("pool_slot: a Listener read has a slot while the pool is under LISTENER_BESIDE_TIMES, whatever else runs",
+      own(pdf, *[pdf] * (Q.LISTENER_BESIDE_TIMES - 1), times, times))
+check("pool_slot: none once the pool runs LISTENER_BESIDE_TIMES units", not own(pdf, *[pdf] * Q.LISTENER_BESIDE_TIMES))
+check("pool_slot: no other paper's read, nor a fetch", not own(times) and not own({**pdf, "kind": "fetch"}))
+
 print("correction slot:", "all checks passed" if not fails else f"FAILED {fails}")
 raise SystemExit(1 if fails else 0)

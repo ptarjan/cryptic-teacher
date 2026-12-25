@@ -291,7 +291,7 @@ class _RankPicker:
             return True
         if self.scout_held(v):
             return True
-        if self.fix_held(v):
+        if not self.pool_slot(v) and self.fix_held(v):
             return True
         if self.reserve_held(v):
             return True
@@ -427,12 +427,13 @@ class _RankPicker:
                 # long FT scans found no puzzle while reads waited); one scan keeps measuring it.
                 self.gate_hits["scan yield"] = self.gate_hits.get("scan yield", 0) + 1
                 continue
+            own = trial or self.pool_slot(u)  # ... and one in the Listener pool's own slots passes the fix-reason caps
             # (Fill picks too: a GPU-fill fix reread starts only inside the share, or as the one exploring read.)
-            if not trial and self.fix_held(u):
+            if not own and self.fix_held(u):
                 self.fix_capped_n += 1  # the fix rereads hold their share of slots by yield; never-read reads start
                 self.gate_hits["fix share"] = self.gate_hits.get("fix share", 0) + 1
                 continue
-            if not trial and self.slot_owed(u):
+            if not own and self.slot_owed(u):
                 self.gate_hits["fix slots owed"] = self.gate_hits.get("fix slots owed", 0) + 1
                 continue
             if not trial and not uslot.startswith("fetch ") and self.reserve_held(u):
@@ -444,7 +445,7 @@ class _RankPicker:
                 self.cpu_capped = True  # the GPU is underfed: the rest of the ceiling is for reads that ask the VLM
                 self.gate_hits["cpu-only cap"] = self.gate_hits.get("cpu-only cap", 0) + 1
                 continue
-            if (not trial and self.reason_cap and u["kind"] != "fetch" and u.get("reason") and not solution_unit(u) and not again_first(u) and not self.fill_bypass(u)
+            if (not own and self.reason_cap and u["kind"] != "fetch" and u.get("reason") and not solution_unit(u) and not again_first(u) and not self.fill_bypass(u)
                     and self.reason_live.get(u["reason"], 0) >= self.cap_for(u["reason"]) and self.others_wait(u["reason"])):
                 self.reason_capped.append((self.reason_live.get(u["reason"], 0), u["reason"]))
                 self.gate_hits["reason cap"] = self.gate_hits.get("reason cap", 0) + 1
