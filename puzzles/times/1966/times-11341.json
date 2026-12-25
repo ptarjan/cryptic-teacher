@@ -21,7 +21,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -142,7 +143,7 @@
       {
        "text": "while",
        "at": 7,
-       "note": "while means at the same time, so the two parts go together"
+       "note": "while means at the same time as, so one piece stands alongside the next"
       }
      ],
      "parts": [
@@ -152,13 +153,15 @@
         {
          "text": "up",
          "at": 4,
-         "note": "in a down clue, up means the letters climb the column, so they read backwards"
+         "note": "in a down clue, up means the letters are read from bottom to top"
         }
        ],
        "parts": [
         {
          "words": "Rev",
-         "at": 0
+         "at": 0,
+         "gives": "REV",
+         "note": "the word is taken just as it is printed"
         }
        ]
       },
@@ -168,23 +171,35 @@
         {
          "text": "back is turned",
          "at": 24,
-         "note": "something with its back turned faces the other way, so it is read backwards"
+         "note": "a back that is turned faces the other way, so the letters run in the opposite direction"
         }
        ],
        "parts": [
         {
-         "words": "a copper's",
-         "at": 13,
-         "gives": "ID",
-         "note": "a copper is a penny: 1d in old British money, with the figure one looking like I"
+         "op": "charade",
+         "parts": [
+          {
+           "words": "a",
+           "at": 13,
+           "gives": "I",
+           "note": "a means one, and I is the Roman numeral one"
+          },
+          {
+           "words": "copper's",
+           "at": 15,
+           "gives": "D",
+           "note": "D stood for a penny, a copper coin, in Britain's money before 1971"
+          }
+         ]
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "A driver guns the engine behind a policeman's back, but the officer has been writing down suspicious schemes.",
-     "definitionFit": "Verdi composed operas, so he set dramatic plots to musical notes."
+     "surface": "A driver revs the engine behind a policeman's back, but the officer has spotted some conspiracies.",
+     "walkthrough": "'Copper' looks like a policeman, but it is a coin. 'Noted' means set to musical notes, and the plots are the stories of operas.",
+     "definitionFit": "The Italian composer set the stories of operas such as Aida and Rigoletto to music."
     },
     "features": {
      "aptDefinition": true,
