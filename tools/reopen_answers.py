@@ -104,6 +104,9 @@ def with_runs_answers(puzzle, ran):
     for e in puzzle["entries"]:
         if entry_id(e) in answers:
             e["solution"] = answers[entry_id(e)]
+        elif e.get("solution") and provenance.set_aside(ran).get(entry_id(e)) == e["solution"]:
+            # The run found the scan's word misread and left the light blank (solutions.setAside).
+            del e["solution"]
     return {**puzzle, "solutions": ran["solutions"]}
 
 
