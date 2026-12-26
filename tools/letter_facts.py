@@ -38,13 +38,6 @@ elsewhere, where the word inside it is wordplay or a word blogs leave out
 of definitions (see infer_definition); "definitions" is then named in the
 clue's "inferred". It is read before the indicators, which want one.
 
-    python3 tools/letter_facts.py --measure   # precision per type where the blog named it
-    python3 tools/letter_facts.py --measure-blocks  # the inferred blocks on 1 puzzle in 20, held out
-    python3 tools/letter_facts.py --measure-indicators  # the inferred indicators the same way
-    python3 tools/letter_facts.py --measure-definitions  # the inferred definitions the same way
-    python3 tools/letter_facts.py --measure-fuzzy-blocks  # the blocks read off write-ups' prose the same way
-    python3 tools/letter_facts.py --measure-blockless  # hidden, homophone and spoonerism blocks and indicators, free-word indicators
-    python3 tools/letter_facts.py --coverage  # what the written facts cover, and why the rest fall short
     python3 tools/letter_facts.py --fill      # what it would add to untyped clues
     python3 tools/letter_facts.py --clue 'Men on phone exchange will be a rarity' PHENOMENON
 """
@@ -62,7 +55,6 @@ import math
 import multiprocessing
 import os
 import pickle
-import random
 import re
 import signal
 import sys
@@ -77,7 +69,6 @@ import enumeration
 from blog_facts import (
     ABBR,
     ENUM_TAIL,
-    GOLD,
     INFERRED,
     LEADS,
     PART_ORDER,
@@ -93,12 +84,6 @@ from indicator_keys import indicator_words as _key
 from puzzle_paths import find as find_puzzle
 from puzzle_paths import puzzle_files
 
-
-def read_view(path):
-    """A puzzle file as annotation.view_puzzle() shows it: with
-    the derived fields (type, blocks, indicators, ...) every reader here takes."""
-    import annotation
-    return annotation.view_puzzle(json.loads(path.read_text(encoding="utf-8")))
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -123,7 +108,7 @@ def cost(parts):
 #: A cut takes at most this many letters from a word: "endlessly", "heartless".
 MAX_CUT = 2
 #: The types written into the corpus, as tuples: each at least 97% the blog's
-#: own type on the held-out blog-typed clues (--measure). Any other reading is
+#: own type on the held-out blog-typed clues. Any other reading is
 #: left out.
 TRUSTED = frozenset({("anagram",), ("hidden_word",), ("hidden_word", "reversal"), ("deletion",)})
 #: The readings whose core type (see core()) is written where the full type
@@ -134,8 +119,6 @@ TRUSTED = frozenset({("anagram",), ("hidden_word",), ("hidden_word", "reversal")
 #: may be this plus a selection or cut ("container" may be "container + letter_selection").
 CORE_TRUSTED = frozenset({("container",), ("charade", "container"), ("reversal",), ("anagram", "deletion"),
                           ("container", "letter_selection"), ("charade", "deletion")})
-MIN_CORE_CLAIMS = 100
-PRECISION_BAR = 0.97
 #: The most blocks put together; more is a blog listing alternatives.
 MAX_BLOCKS = 5
 
@@ -1260,84 +1243,6 @@ def with_indicators(facts, new):
     return {**facts, "indicators": new, "inferred": sorted({*facts.get("inferred", ()), "indicators"})}
 
 
-def measure_indicators(corpus, n=1, show=30, seed=1):
-    """Precision of infer_indicators on slice `n` of the puzzles, both
-    lexicons built without them: the blog's own indicators hidden on the clues
-    whose definition and full blocks it gave, and the coverage it adds."""
-    test = {pid for pid, *_ in corpus if in_slice(pid, n)}
-    lex = Lexicon(corpus, skip=test)
-    rows_ = []
-    for pid, eid, clue, answer, facts in corpus:
-        if pid in test:
-            new = infer_blocks(clue, answer, facts, lex)
-            rows_.append((pid, eid, clue, answer, with_blocks(facts, new) if new else facts))
-    report_indicators(n, rows_, Indicators(corpus, skip=test, extra=annotation_rows()), show, seed)
-
-
-def report_indicators(n, rows_, ilex, show=30, seed=1):
-    """measure_indicators on the held-out `rows_`, their blocks inferred."""
-    rng = random.Random(seed)
-    c = collections.Counter()
-    by_part = collections.defaultdict(collections.Counter)
-    wrong, sample = [], []
-    for pid, eid, clue, answer, facts in rows_:
-        stated_ind = facts.get("indicators")
-        if stated_ind:
-            hid = {k: v for k, v in facts.items() if k != "indicators"}
-            got = infer_indicators(clue, answer, hid, ilex)
-            if facts.get("definition") and coverage(answer, facts) == "full":
-                c["eligible"] += 1
-                c["undecided"] += got is None
-            truth = {_key(i) for i in texts(stated_ind)}
-            if got:
-                c["clues"] += 1
-                c["clue exact"] += {_key(i) for i in texts(got)} == truth
-                parts = needed(answer, hid["blocks"], hid.get("type"))
-                for i in texts(got):
-                    ok = _key(i) in truth
-                    c["claimed"] += 1
-                    c["exact"] += ok
-                    c["overlap"] += ok or any(set(_key(i)) & set(t) for t in truth)
-                    for p in parts:
-                        by_part[p]["claimed"] += 1
-                        by_part[p]["exact"] += ok
-                    if not ok:
-                        kind = "boundary" if any(set(_key(i)) & set(t) for t in truth) else \
-                            "blog omitted" if truth <= {_key(g) for g in texts(got)} else "other"
-                        c["miss", kind] += 1
-                        wrong.append((kind, clue, answer, got, stated_ind, hid.get("blocks")))
-        full = bool(facts.get("definition")) and coverage(answer, facts) == "full"
-        c["all"] += 1
-        c["ind before"] += bool(stated_ind)
-        c["three before"] += full and bool(stated_ind)
-        after = stated_ind or infer_indicators(clue, answer, facts, ilex)
-        c["ind after"] += bool(after)
-        c["three after"] += full and bool(after)
-        if full and not stated_ind:
-            c["no indicator wanted"] += needed(answer, facts["blocks"], facts.get("type")) == set()
-        if after and not stated_ind:
-            c["filled"] += 1
-            sample.append((pid, eid, clue, answer, facts, after))
-    print(f"slice {n}: {len({r[0] for r in rows_})} puzzles held out, {len(ilex.votes)} indicator phrases")
-    print(f"blog indicators hidden: {c['eligible']} clues with a definition and full blocks, "
-          f"filled {c['clues']}, undecided {c['undecided']}")
-    print(f"  phrases {c['claimed']}, exact {c['exact'] / max(1, c['claimed']):.4f}, "
-          f"sharing a word {c['overlap'] / max(1, c['claimed']):.4f}; clues whose set is the blog's {c['clue exact'] / max(1, c['clues']):.4f}")
-    for p, x in sorted(by_part.items()):
-        print(f"  {p:10} {x['claimed']:6} exact {x['exact'] / max(1, x['claimed']):.4f}")
-    t = max(1, c["all"])
-    print(f"of {c['all']} clues: has indicators {c['ind before'] / t:.3f} -> {c['ind after'] / t:.3f}; "
-          f"definition + full blocks + indicators {c['three before'] / t:.3f} -> {c['three after'] / t:.3f} "
-          f"({c['three before']} -> {c['three after']}); filled {c['filled']}; "
-          f"definition + full blocks wanting no indicator {c['no indicator wanted']}")
-    print("  misses:", {k[1]: v for k, v in c.items() if k[0] == "miss"})
-    for kind, clue, answer, got, truth, blocks in sorted(wrong)[:show]:
-        print(f"   miss [{kind}] {clue} = {answer}: {got}; blog {truth}; blocks {blocks}")
-    for pid, eid, clue, answer, facts, got in rng.sample(sample, min(show, len(sample))):
-        print(f"   read {pid} {eid} | {clue} = {answer} | def {facts.get('definition')} "
-              f"blocks {facts.get('blocks')} | + {got}")
-
-
 # ------------------------------------------------------------ lexicon definitions
 
 #: Types whose definition the blocks and indicators do not bound: a cryptic
@@ -1466,97 +1371,6 @@ def wordplay_words(clue, answer, facts, ws):
 def with_definition(facts, new):
     """`facts` with the inferred definition `new`, marked so: the blog stated none."""
     return {**facts, "definition": new, "inferred": sorted({*facts.get("inferred", ()), "definition"})}
-
-
-def measure_definitions(corpus, n=1, show=30, seed=1):
-    """Precision of infer_definition on slice `n` of the puzzles, every lexicon
-    built without them: the blog's own definitions hidden, the blocks
-    inferred with them hidden as the write would, and the coverage it adds."""
-    test = {pid for pid, *_ in corpus if in_slice(pid, n)}
-    lex, ilex, dlex = Lexicon(corpus, skip=test), Indicators(corpus, skip=test, extra=annotation_rows()), Definitions(corpus, skip=test)
-    trained = {letters(clue_body(clue)) for pid, _, clue, *_ in corpus if pid not in test}
-    rng = random.Random(seed)
-    c = collections.Counter()
-    by = collections.defaultdict(collections.Counter)
-    wrong, sample = [], []
-    for pid, eid, clue, answer, facts in corpus:
-        if pid not in test:
-            continue
-        stated_def = facts.get("definition")
-        if stated_def:
-            hid = {k: v for k, v in facts.items() if k != "definition"}
-            new = infer_blocks(clue, answer, hid, lex)
-            hid = with_blocks(hid, new) if new else hid
-            got = infer_definition(clue, answer, hid, dlex)
-            c["hidden"] += 1
-            c["undecided"] += got is None
-            if got:
-                ok = {_key(d) for d in got} == {_key(d) for d in stated_def}
-                seen = "clue seen in training" if letters(clue_body(clue)) in trained else "clue unseen"
-                for key in ("all", boundary(clue, answer, hid, got), seen):
-                    by[key]["claimed"] += 1
-                    by[key]["exact"] += ok
-                if not ok:
-                    ws = words(clue_body(clue))
-                    kind = "boundary" if any((locate(g, ws) or set()) & (locate(d, ws) or set())
-                                             for g in got for d in stated_def) else "other end"
-                    c["miss", kind] += 1
-                    wrong.append((kind, clue, answer, got, stated_def, hid.get("blocks"), hid.get("indicators")))
-        new = infer_blocks(clue, answer, facts, lex)
-        before = with_blocks(facts, new) if new else facts
-        add = infer_definition(clue, answer, before, dlex)
-        after = with_definition(before, add) if add else before
-        c["all"] += 1
-        for name, f in (("before", before), ("after", after)):
-            ind = infer_indicators(clue, answer, f, ilex)
-            f = with_indicators(f, ind) if ind else f
-            c["def", name] += bool(f.get("definition"))
-            c["three", name] += all_three(answer, f)
-        if add:
-            sample.append((pid, eid, clue, answer, after))
-    t = max(1, c["all"])
-    print(f"slice {n}: {len(test)} puzzles held out, definitions of {len(dlex.of)} answers")
-    print(f"blog definitions hidden: {c['hidden']} clues, claimed {by['all']['claimed']}, undecided {c['undecided']}")
-    for key, x in sorted(by.items()):
-        print(f"  {key:22} {x['claimed']:6} exact {x['exact'] / max(1, x['claimed']):.4f}")
-    print("  misses:", {k[1]: v for k, v in c.items() if k[0] == "miss"})
-    print(f"of {c['all']} clues: has definition {c['def', 'before'] / t:.3f} -> {c['def', 'after'] / t:.3f}; "
-          f"definition + full blocks + indicators {c['three', 'before'] / t:.3f} -> {c['three', 'after'] / t:.3f} "
-          f"({c['three', 'before']} -> {c['three', 'after']}); filled {len(sample)}")
-    for kind, clue, answer, got, truth, blocks, inds in sorted(wrong)[:show]:
-        print(f"   miss [{kind}] {clue} = {answer}: {got}; blog {truth}; blocks {blocks} ind {inds}")
-    for pid, eid, clue, answer, f in rng.sample(sample, min(show, len(sample))):
-        print(f"   read {pid} {eid} | {clue} = {answer} | + def {f['definition']} | blocks {f.get('blocks')} "
-              f"ind {f.get('indicators')}")
-
-
-def boundary(clue, answer, facts, got):
-    """What bounds the inside edge of the definition `got` infer_definition
-    read: "block or indicator" (the blog's or inferred), "fodder" the letters read, or "link word"."""
-    ws = words(clue_body(clue))
-    sp = sorted(locate(got[0], ws) or ())
-    nxt = sp[0] - 1 if sp[-1] == len(ws) - 1 else sp[-1] + 1
-    return "block or indicator" if nxt in named_words(facts, ws) else \
-        "fodder" if nxt in wordplay_words(clue, answer, facts, ws) else "link word"
-
-
-def all_three(answer, facts):
-    """Whether a clue has a definition, blocks spelling the whole answer, and indicators."""
-    return bool(facts.get("definition")) and coverage(answer, facts) == "full" and bool(facts.get("indicators"))
-
-
-def complete(answer, facts):
-    """Whether a clue has every part its kind has in the app's annotations: a
-    double definition its two halves, a cryptic definition its definition,
-    and any other clue a definition, blocks spelling the answer, and the
-    indicators those blocks want (see needed), named or, as for most
-    charades, none wanted."""
-    t, d = facts.get("type") or [], facts.get("definition") or []
-    if len(t) == 1 and t[0] in UNBOUNDED_DEF:
-        return len(d) == 2 if t == ["double_definition"] else bool(d)
-    if not d or coverage(answer, facts) != "full":
-        return False
-    return bool(facts.get("indicators")) or needed(answer, facts["blocks"], facts.get("type")) == set()
 
 
 # ------------------------------------------------------------ corpus
@@ -3228,24 +3042,6 @@ def indicator_votes(corpus):
     return votes
 
 
-def without(votes, facts):
-    """`votes` less this clue's own contribution, so a clue never confirms itself."""
-    own = collections.defaultdict(collections.Counter)
-    for i in facts.get("indicators", ()):
-        if i.get("for"):
-            own[vote_key(i["text"])][i["for"]] += 1
-    if not own:
-        return votes
-
-    class Minus(dict):
-        def get(self, k, d=None):
-            v = votes.get(k)
-            if v is None or k not in own:
-                return v
-            return collections.Counter(v) - own[k]
-    return Minus()
-
-
 #: The parts a blog names or leaves out by habit: how a block was taken from its words.
 TAKEN = {"deletion", "letter_selection"}
 
@@ -3253,94 +3049,6 @@ TAKEN = {"deletion", "letter_selection"}
 def core(t):
     """A type less the parts that say how blocks were taken from their words."""
     return frozenset(t or ()) - TAKEN
-
-
-def agrees(t, gold):
-    """Whether the type read, `t`, is the blog's: the same, or a reversed
-    hidden word the blog called hidden, since a blog seldom names the
-    reversal and the letters read one only where the answer is not spelt forward."""
-    t, gold = tuple(t or ()), tuple(gold or ())
-    return t == gold or (t, gold) == (("hidden_word", "reversal"), ("hidden_word",))
-
-
-def held_out(pid):
-    """A quarter of the puzzles, fixed by id, kept back from tuning."""
-    return hashlib.sha1(pid.encode()).digest()[0] % 4 == 0
-
-
-def measure(corpus, votes, show=8, split="held-out"):
-    tally = collections.defaultdict(collections.Counter)
-    fps = collections.defaultdict(list)
-    undecided = collections.defaultdict(list)
-    blog_types = collections.Counter()
-    ind = collections.Counter()
-    for pid, eid, clue, answer, facts in corpus:
-        gold = tuple(facts.get("type") or ())
-        if not gold or held_out(pid) != (split == "held-out"):
-            continue
-        blog_types[gold] += 1
-        known = {k: facts[k] for k in ("definition", "blocks") if k in facts}
-        got = infer(clue, answer, known, without(votes, facts))
-        if not got:
-            continue
-        if "undecided" in got:
-            tally[gold]["undecided"] += 1
-            undecided[" | ".join(sorted({t for t, _ in got["undecided"]}))].append((gold, clue, answer, got))
-            continue
-        t = tuple(got["type"])
-        tally[t]["claimed"] += 1
-        if agrees(t, gold):
-            tally[t]["right"] += 1
-        if core(t) == core(gold):
-            tally[t]["core"] += 1
-        tally[t]["wrote"] += agrees((written(t) or (None,))[0], gold)
-        if not agrees(t, gold):
-            fps[t].append((gold, clue, answer, got))
-        if facts.get("indicators") and got.get("indicators"):
-            g = {w for i in texts(facts["indicators"]) for w in re.findall(r"[\w'’]+", i.lower())}
-            p = {w for i in got["indicators"] for w in re.findall(r"[\w'’]+", i.lower())}
-            for key in ("all", t) if t in TRUSTED else ("all",):
-                ind[key, "tp"] += len(g & p)
-                ind[key, "fp"] += len(p - g)
-                ind[key, "fn"] += len(g - p)
-    print(f"\n== {split}")
-    print(f"{'type':34} {'claimed':>8} {'right':>7} {'prec':>6} {'core':>6} {'blog':>7} {'cover':>6} {'wrote':>6}")
-    for t, c in sorted(tally.items(), key=lambda kv: -kv[1]["claimed"]):
-        if not c["claimed"]:
-            continue
-        mark = "*" if t in TRUSTED else "c" if t in CORE_TRUSTED else " "
-        print(f"{show(t):33}{mark} {c['claimed']:8} {c['right']:7} {c['right'] / c['claimed']:6.3f} {c['core'] / c['claimed']:6.3f} "
-              f"{blog_types[t]:7} {c['right'] / max(1, blog_types[t]):6.3f} {c['wrote'] / c['claimed']:6.3f}")
-        if split == "held-out" and t in TRUSTED and c["right"] / c["claimed"] < PRECISION_BAR:
-            print(f"   ^ TRUSTED but under {PRECISION_BAR}: take it out of TRUSTED")
-        if split == "held-out" and t in CORE_TRUSTED and (
-                c["core"] / c["claimed"] < PRECISION_BAR or c["claimed"] < MIN_CORE_CLAIMS):
-            print(f"   ^ CORE_TRUSTED but core under {PRECISION_BAR} or read under {MIN_CORE_CLAIMS} times: take it out")
-    print(f"undecided: {sum(c['undecided'] for c in tally.values())}")
-    for key in ["all", *sorted(TRUSTED)]:
-        tp, fp, fn = (ind[key, x] for x in ("tp", "fp", "fn"))
-        if tp + fp:
-            print(f"indicator words, {show(key)} types, where the blog named some: "
-                  f"P {tp / (tp + fp):.3f} R {tp / (tp + fn):.3f} ({tp} tp, {fp} fp)")
-    for k, lst in sorted(undecided.items(), key=lambda kv: -len(kv[1]))[:15]:
-        print(f"\n-- undecided between {k} ({len(lst)}); blog said", collections.Counter(g for g, *_ in lst).most_common(5))
-        for g, clue, answer, got in lst[:4]:
-            print(f"   [{show(g)}] {clue} = {answer}: {got['undecided']}")
-    for t, lst in fps.items():
-        print(f"\n-- claimed {show(t)}, blog said otherwise ({len(lst)}):")
-        print("   blog types:", collections.Counter(g for g, *_ in lst).most_common(6))
-        lst.sort(key=lambda r: core(r[0]) == core(t))
-        for g, clue, answer, got in lst[:show] + lst[-(show // 2):]:
-            print(f"   [{show(g)}] {clue} = {answer}: {got.get('why')}")
-
-
-def in_slice(pid, n):
-    """One puzzle in twenty, fixed by id: slice `n` of 20."""
-    return hashlib.sha1(pid.encode()).digest()[1] % 20 == n
-
-
-def block_key(b):
-    return letters(b[0]), _key(b[1])
 
 
 def coverage(answer, facts):
@@ -3356,364 +3064,11 @@ def coverage(answer, facts):
     return "full" if got == need else "partial" if not got - need else "excess"
 
 
-def leftover_runs(clue, facts):
-    """The runs of clue words no definition, block or indicator takes."""
-    ws = words(clue_body(clue))
-    taken = set()
-    for phrase in facts.get("definition", []) + texts(facts.get("indicators")) + [b[1] for b in facts.get("blocks", [])]:
-        taken |= locate(phrase, ws) or set()
-    return sum(1 for k in range(len(ws)) if k not in taken and (k == 0 or k - 1 in taken))
-
-
 def with_blocks(facts, new):
     """`facts` with the inferred blocks `new` added, marked so: [letters,
     clue words, "inferred"], anagram fodder with "anagrammed" after it."""
     return {**facts, "blocks": [*facts.get("blocks", []), *([b, src, INFERRED, *how] for b, src, *how in new)],
             "inferred": sorted({*facts.get("inferred", ()), "blocks"})}
-
-
-def measure_blocks(corpus, n=0, show=30, seed=1):
-    """Precision of infer_blocks on slice `n` of the puzzles, the lexicon
-    built without them or any puzzle we annotated: the blog's own blocks
-    recovered with them hidden (all, or one), what it claims on clues whose
-    type has no blocks, the coverage it adds, and how it agrees with ours."""
-    annotated = {}
-    for path in puzzle_files():
-        p = read_view(path)
-        ann = {entry_id(e): e["annotation"] for e in p.get("entries", []) if (e.get("annotation") or {}).get("blocks")}
-        if ann:
-            annotated[p["id"]] = ann
-    test = {pid for pid, *_ in corpus if in_slice(pid, n)}
-    lex = Lexicon(corpus, skip=test | set(annotated))
-    rng = random.Random(seed)
-    c = collections.Counter()
-    before, after = collections.Counter(), collections.Counter()
-    sample, wrong = [], []
-    for pid, eid, clue, answer, facts in corpus:
-        if pid in test:
-            blocks = facts.get("blocks") or []
-            cov = coverage(answer, facts)
-            if cov == "full":
-                for mode in ("all", "one"):
-                    if mode == "one" and len(blocks) < 2:
-                        continue
-                    hide = set(range(len(blocks))) if mode == "all" else {rng.randrange(len(blocks))}
-                    keep = {**facts, "blocks": [b for k, b in enumerate(blocks) if k not in hide]}
-                    truth = {block_key(blocks[k]) for k in hide}
-                    got = infer_blocks(clue, answer, keep, lex) or []
-                    c[mode, "clues"] += 1
-                    c[mode, "claimed"] += bool(got)
-                    for b in got:
-                        c[mode, "blocks"] += 1
-                        c[mode, "exact"] += block_key(b) in truth
-                        if block_key(b) not in truth:
-                            wrong.append((mode, clue, answer, b, [blocks[k] for k in hide]))
-            t = facts.get("type") or ()
-            if not blocks and any(x in t for x in NO_SPLIT):
-                c["typed", "clues"] += 1
-                c["typed", "claimed"] += bool(infer_blocks(clue, answer, {k: v for k, v in facts.items() if k != "type"}, lex))
-            new = infer_blocks(clue, answer, facts, lex)
-            if new is None:
-                c["undecided"] += 1
-            filled = with_blocks(facts, new) if new else facts
-            before[cov] += 1
-            after[coverage(answer, filled)] += 1
-            if new:
-                c["filled clues"] += 1
-                c["filled blocks"] += len(new)
-                sample.append((pid, clue, answer, facts, new))
-            if coverage(answer, filled) == "full":
-                c["full, one leftover run"] += leftover_runs(clue, filled) == 1
-                c["full, no leftover"] += leftover_runs(clue, filled) == 0
-        if pid in annotated and eid in annotated[pid]:
-            new = infer_blocks(clue, answer, facts, lex) or []
-            ours = {(letters(b.get("gives") or ""), _key(b.get("clueFragment") or "")) for b in annotated[pid][eid]["blocks"]}
-            for b in new:
-                c["ann", "blocks"] += 1
-                c["ann", "exact"] += block_key(b) in ours
-                c["ann", "letters"] += letters(b[0]) in {g for g, _ in ours}
-    print(f"slice {n}: {len(test)} puzzles held out, lexicon of {len(lex.seen)} clue phrases")
-    for mode in ("all", "one"):
-        print(f"blog blocks hidden ({mode}): {c[mode, 'clues']} clues, claimed {c[mode, 'claimed']} "
-              f"({c[mode, 'claimed'] / max(1, c[mode, 'clues']):.3f}), {c[mode, 'blocks']} blocks, "
-              f"exact {c[mode, 'exact'] / max(1, c[mode, 'blocks']):.4f}")
-    print(f"clues of a type with no blocks, the type hidden: {c['typed', 'clues']}, claimed {c['typed', 'claimed']}")
-    total = sum(before.values())
-    print(f"coverage of {total} clues:", ", ".join(f"{k} {before[k] / total:.3f} -> {after[k] / total:.3f}"
-                                               for k in ("full", "partial", "none", "excess", "n/a")))
-    print(f"filled {c['filled clues']} clues with {c['filled blocks']} blocks; undecided {c['undecided']}; "
-          f"now full with one leftover run {c['full, one leftover run']}, with none {c['full, no leftover']}")
-    print(f"against our annotations: {c['ann', 'blocks']} inferred blocks, exact {c['ann', 'exact'] / max(1, c['ann', 'blocks']):.4f}, "
-          f"letters {c['ann', 'letters'] / max(1, c['ann', 'blocks']):.4f}")
-    for mode, clue, answer, b, truth in wrong[:show // 2]:
-        print(f"   miss [{mode}] {clue} = {answer}: {b[0]} from {b[1]!r}; blog {truth}")
-    for pid, clue, answer, facts, new in rng.sample(sample, min(show, len(sample))):
-        print(f"   read {pid} | {clue} = {answer} | def {facts.get('definition')} ind {facts.get('indicators')} "
-              f"blog {facts.get('blocks')} | + {new}")
-
-
-def measure_fuzzy_blocks(corpus, votes, n=2, show=30, seed=1):
-    """Precision of infer_fuzzy_blocks on slice `n` of the puzzles, every
-    lexicon built without them or any puzzle we annotated: the blog's own
-    full blocks recovered with them and the type hidden (all of them; all,
-    with the write-up's capitals hidden too, as prose that names only clue
-    words; one), against our annotations where the blog gave none, and the
-    coverage it adds on the slice."""
-    annotated = {}
-    for path in puzzle_files():
-        p = read_view(path)
-        ann = {entry_id(e): e["annotation"] for e in p.get("entries", []) if (e.get("annotation") or {}).get("blocks")}
-        if ann:
-            annotated[p["id"]] = ann
-    test = {pid for pid, *_ in corpus if in_slice(pid, n)}
-    lex, dlex = Lexicon(corpus, skip=test | set(annotated)), Definitions(corpus, skip=test | set(annotated))
-    ilex = Indicators(corpus, skip=test, extra=annotation_rows())
-    rng = random.Random(seed)
-    c = collections.Counter()
-    by = collections.defaultdict(collections.Counter)
-    wrong, sample = collections.defaultdict(list), []
-    modes = ("all hidden", "capitals hidden too", "one hidden")
-    for pid, eid, clue, answer, facts in corpus:
-        said = facts.get("leads") or {}
-        if pid in test and coverage(answer, facts) == "full" and said:
-            blocks = facts["blocks"]
-            bare = {k: v for k, v in facts.items() if k not in ("blocks", "type", "leads")}
-            for mode in modes:
-                hide = {rng.randrange(len(blocks))} if mode == "one hidden" else set(range(len(blocks)))
-                if mode == "one hidden" and len(blocks) < 2:
-                    continue
-                keep = {**bare, "blocks": [b for k, b in enumerate(blocks) if k not in hide]}
-                lead = {k: v for k, v in said.items() if k not in ("caps", "near")} if mode == modes[1] else said
-                truth = {block_key(blocks[k]) for k in hide}
-                srcs = []
-                got = infer_fuzzy_blocks(clue, answer, keep, lex, dlex, lead, srcs) or []
-                c[mode, "clues"] += 1
-                c[mode, "claimed"] += bool(got)
-                for b, how in zip(got, srcs):
-                    ok = block_key(b) in truth
-                    for key in ("all", how):
-                        by[mode, key]["blocks"] += 1
-                        by[mode, key]["exact"] += ok
-                    if not ok:
-                        wrong[mode].append((how, clue, answer, b, [blocks[k] for k in hide]))
-        if pid in annotated and eid in annotated[pid] and coverage(answer, facts) != "full":
-            srcs = []
-            f = with_blocks(facts, infer_blocks(clue, answer, facts, lex) or [])
-            got = infer_fuzzy_blocks(clue, answer, f, lex, dlex, said, srcs) or [] if coverage(answer, f) != "full" else []
-            ours = {(letters(b.get("gives") or ""), _key(b.get("clueFragment") or "")) for b in annotated[pid][eid]["blocks"]}
-            for b in got:
-                by["ours", "all"]["blocks"] += 1
-                by["ours", "all"]["exact"] += block_key(b) in ours
-                by["ours", "all"]["letters"] += letters(b[0]) in {g for g, _ in ours}
-                if block_key(b) not in ours:
-                    wrong["ours"].append(("ours", clue, answer, b, sorted(ours)))
-        if pid in test:
-            before = inferred(clue, answer, facts, votes, lex, ilex, dlex, fuzzy=False)
-            after = inferred(clue, answer, facts, votes, lex, ilex, dlex)
-            c["all"] += 1
-            for name, f in (("before", before), ("after", after)):
-                cov = coverage(answer, f)
-                c["cover", name, cov] += 1
-                c["three", name] += all_three(answer, f)
-                c["complete", name] += complete(answer, f)
-                c["def + full", name] += bool(f.get("definition")) and cov == "full"
-            new = [b for b in after.get("blocks", ()) if b not in before.get("blocks", ())]
-            if new:
-                c["filled", coverage(answer, before)] += 1
-                sample.append((pid, eid, clue, answer, before.get("definition"), before.get("blocks"), new))
-    print(f"slice {n}: {len(test)} puzzles held out, {len(annotated)} we annotated kept out of the lexicons")
-    for mode in modes:
-        x = by[mode, "all"]
-        print(f"blog blocks {mode}: {c[mode, 'clues']} clues, claimed {c[mode, 'claimed']}, "
-              f"{x['blocks']} blocks, exact {x['exact'] / max(1, x['blocks']):.4f}")
-        for (m, how), y in sorted(by.items()):
-            if m == mode and how != "all":
-                print(f"   {how:16} {y['blocks']:6} exact {y['exact'] / max(1, y['blocks']):.4f}")
-    x = by["ours", "all"]
-    print(f"against our annotations, the blog's blocks short: {x['blocks']} blocks, exact "
-          f"{x['exact'] / max(1, x['blocks']):.4f}, letters {x['letters'] / max(1, x['blocks']):.4f}")
-    t = max(1, c["all"])
-    print(f"of {c['all']} clues:", ", ".join(f"{k} {c['cover', 'before', k] / t:.3f} -> {c['cover', 'after', k] / t:.3f}"
-                                            for k in ("full", "partial", "none", "excess", "n/a")))
-    print(f"  full blocks {c['cover', 'before', 'full']} -> {c['cover', 'after', 'full']}; definition + full blocks "
-          f"{c['def + full', 'before']} -> {c['def + full', 'after']}; definition + full blocks + indicators "
-          f"{c['three', 'before']} -> {c['three', 'after']} ({c['three', 'before'] / t:.3f} -> {c['three', 'after'] / t:.3f}); "
-          f"complete {c['complete', 'before']} -> {c['complete', 'after']}")
-    print("  filled, by the coverage before:", {k[1]: v for k, v in c.items() if k[0] == "filled"})
-    for mode, lst in wrong.items():
-        for how, clue, answer, b, truth in rng.sample(lst, min(show // 3, len(lst))):
-            print(f"   miss [{mode}, {how}] {clue} = {answer}: {b[0]} from {b[1]!r}; truth {truth}")
-    for pid, eid, clue, answer, d, blocks, new in rng.sample(sample, min(show, len(sample))):
-        print(f"   read {pid} {eid} | {clue} = {answer} | def {d} blog {blocks} | + {new}")
-
-
-def report_coverage(said):
-    """What tools/data/blog_facts/ holds, as shares of every clue with a post:
-    full blocks, the three parts, complete (see complete), and why the rest
-    fall short of full blocks, largest first."""
-    c, why = collections.Counter(), collections.Counter()
-    for pid, eid, clue, answer, facts in rows(said, as_written=True):
-        cov = coverage(answer, facts)
-        t, lead = facts.get("type") or [], facts.get("leads")
-        c["clues"] += 1
-        c["full blocks"] += cov == "full"
-        c["definition + full blocks + indicators"] += all_three(answer, facts)
-        c["complete"] += complete(answer, facts)
-        if cov != "full":
-            why["no facts: clue not found in the post" if set(facts) <= {"leads"} and not lead
-                else f"type with no blocks: {show(t)}" if cov == "n/a"
-                else f"sounds, no letters: {show(t)}" if cov == "none" and ("homophone" in t or "spoonerism" in t)
-                else "partial blocks" if cov == "partial" else "blocks spell too many letters" if cov == "excess"
-                else "no blocks, no leads" if not lead else "no blocks, capitals printed" if lead.get("caps")
-                else "no blocks, prose with no capitals"] += 1
-    n = max(1, c["clues"])
-    print(f"{c['clues']} clues with a post")
-    for k in ("full blocks", "definition + full blocks + indicators", "complete"):
-        print(f"  {k:40} {c[k]:8} {c[k] / n:6.1%}")
-    print("not full blocks:")
-    for k, v in why.most_common(12):
-        print(f"  {k:40} {v:8} {v / n:6.1%}")
-
-
-def measure_blockless(corpus, votes, n=4, show=30, seed=1):
-    """Precision of what is read for clues whose wordplay is no split of the
-    answer: hidden words' carriers (infer_carrier) and homophones' and
-    spoonerisms' heard blocks against our annotations, and on slice `n` of
-    the puzzles, the lexicon built without them, their indicators with the
-    blog's hidden, and an anagram's free-word indicator (_measure_free_words)."""
-    ann = {}
-    for path in puzzle_files():
-        p = read_view(path)
-        for e in p.get("entries", []):
-            if (e.get("annotation") or {}).get("blocks"):
-                ann[p["id"], entry_id(e)] = e["annotation"]
-    test = {pid for pid, *_ in corpus if in_slice(pid, n)}
-    ilex = Indicators(corpus, skip=test, extra=annotation_rows())
-    rng = random.Random(seed)
-    c, wrong, sample = collections.Counter(), collections.defaultdict(list), collections.defaultdict(list)
-    for pid, eid, clue, answer, facts in corpus:
-        if not facts.get("type"):
-            got = infer(clue, answer, {k: facts[k] for k in ("definition", "blocks") if k in facts}, votes)
-            w = written(got.get("type")) if got else None
-            facts = {**facts, "type": w[0]} if w else facts
-        t, ours = facts.get("type") or [], ann.get((pid, eid))
-        if tuple(t) in HIDDEN:
-            new = infer_carrier(clue, answer, facts)
-            whole = [b for b in (ours or {}).get("blocks", ()) if letters(b.get("gives") or "") == letters(answer)]
-            if new and whole:
-                ok = _key(new[0][1]) == _key(whole[0].get("clueFragment") or "")
-                c["carrier", "claimed"] += 1
-                c["carrier", "exact"] += ok
-                if not ok:
-                    wrong["carrier"].append((clue, answer, new[0][1], whole[0].get("clueFragment")))
-            if new and pid in test and facts.get("definition"):
-                hid = with_blocks({k: v for k, v in facts.items() if k != "indicators"}, new)
-                got = infer_indicators(clue, answer, hid, ilex)
-                if facts.get("indicators") and got:
-                    ok = {_key(i) for i in texts(got)} == {_key(i) for i in texts(facts["indicators"])}
-                    c["hidden indicators", "claimed"] += 1
-                    c["hidden indicators", "exact"] += ok
-                    if not ok:
-                        wrong["hidden indicators"].append((clue, answer, got, facts["indicators"]))
-                elif got:
-                    sample["hidden indicators"].append((clue, answer, new[0][1], got))
-        if len(t) == 1 and t[0] in FREE_WORDS_PARTS - {"hidden_word"} and facts.get("definition"):
-            _measure_free_words(clue, answer, facts, votes, ilex, pid in test, ours, c, wrong, sample)
-        new = facts.get("blocks") if t in SOUNDED and sounds_like(answer, facts.get("blocks") or ()) else None
-        if new:  # the blog's own blocks, heard (blog_facts.heard_blocks)
-            pairs = [(b[1], next(h["soundsLike"] for h in b[2:] if isinstance(h, dict))) for b in new]
-            heard = [b for b in (ours or {}).get("blocks", ()) if b.get("soundsLike")]
-            if heard:  # ours say what is heard, block by block
-                src = lambda f: {w for _, w in words(f or "")}
-                ok = letters("".join(h for _, h in pairs)) == letters("".join(b["soundsLike"] for b in heard)) \
-                    and set().union(*(src(f) for f, _ in pairs)) == set().union(*(src(b.get("clueFragment")) for b in heard))
-                c["heard", "claimed"] += 1
-                c["heard", "exact"] += ok
-                if not ok:
-                    wrong["heard"].append((clue, answer, pairs, [(b.get("clueFragment"), b["soundsLike"]) for b in heard]))
-            if pid in test:
-                c["heard on the slice"] += 1
-                sample["heard"].append((pid, eid, clue, answer, facts.get("definition"), facts.get("indicators"), pairs))
-                if facts.get("definition"):
-                    hid = {k: v for k, v in facts.items() if k != "indicators"}
-                    got = infer_indicators(clue, answer, hid, ilex)
-                    if facts.get("indicators") and got:
-                        ok = {_key(i) for i in texts(got)} == {_key(i) for i in texts(facts["indicators"])}
-                        c["heard indicators", "claimed"] += 1
-                        c["heard indicators", "exact"] += ok
-                        if not ok:
-                            wrong["heard indicators"].append((clue, answer, got, facts["indicators"]))
-                    elif got:
-                        sample["heard indicators"].append((clue, answer, pairs, got))
-                    c["heard and complete on the slice"] += complete(
-                        answer, with_indicators(hid, got) if got else {**hid, "indicators": facts.get("indicators", [])})
-    print(f"slice {n}: {len(test)} puzzles held out")
-    free = [f"{t} free words{o}" for o in ("", ", ours") for t in sorted(FREE_WORDS_PARTS - {"hidden_word"})]
-    for k in ("carrier", "hidden indicators", "heard", "heard indicators", *free):
-        print(f"  {k:26} {c[k, 'claimed']:6} claimed, exact {c[k, 'exact'] / max(1, c[k, 'claimed']):.4f}"
-              + (" against our annotations" if k in ("carrier", "heard") or k.endswith("ours") else ""))
-    print(f"  heard on the slice {c['heard on the slice']}, and complete {c['heard and complete on the slice']}")
-    for k, lst in wrong.items():
-        for x in rng.sample(lst, min(show // 3, len(lst))):
-            print(f"   miss [{k}]", x)
-    for k, lst in sample.items():
-        for x in rng.sample(lst, min(show // 2, len(lst))):
-            print(f"   read [{k}]", x)
-
-
-def _measure_free_words(clue, answer, facts, votes, ilex, held, ours, c, wrong, sample):
-    """measure_blockless for an anagram's indicator read as its free words
-    (free_words_indicator), where the lexicon reads none: on a `held` out
-    clue against the blog's, hidden, and on a clue the blog named none for,
-    against `ours`, our annotation's."""
-    new = infer_fodder(clue, answer, facts, votes)
-    facts = with_blocks(facts, new) if new else facts
-    (part,) = facts["type"]
-    if coverage(answer, facts) != "full" or needed(answer, facts["blocks"], facts["type"]) != {part}:
-        return
-    hid = {k: v for k, v in facts.items() if k != "indicators"}
-    body, ws, at = spans(clue)
-    taken = set()
-    for phrase in hid["definition"] + [b[1] for b in hid["blocks"]]:
-        taken |= locate(phrase, ws) or set()
-    if _lexicon_indicator(ws, at, body, taken, part, ilex.less(clue, answer)) is not None:
-        return
-    got = infer_indicators(clue, answer, hid, ilex)
-    if not got:
-        return
-    key = f"{part} free words"
-    if facts.get("indicators"):
-        truth = facts["indicators"]
-        if not held:
-            return
-    elif (ours or {}).get("indicators"):
-        truth, key = ours["indicators"], key + ", ours"
-    else:
-        if held:
-            sample[key].append((clue, answer, hid["blocks"], got))
-        return
-    ok = {_key(i) for i in texts(got)} == {_key(i) for i in texts(truth)}
-    c[key, "claimed"] += 1
-    c[key, "exact"] += ok
-    if not ok:
-        wrong[key].append((clue, answer, got, truth))
-
-
-def score_gold(votes):
-    tally = collections.Counter()
-    for line in GOLD.read_text(encoding="utf-8").splitlines():
-        r = json.loads(line)
-        g = r["gold"].get("type")
-        got = infer(r["clue"], r["answer"], {k: r["gold"][k] for k in ("definition", "blocks") if r["gold"].get(k)}, votes)
-        if not got or "undecided" in got:
-            tally["none"] += 1
-            continue
-        tally["claimed"] += 1
-        if set(got["type"]) == set(g or ()):
-            tally["right"] += 1
-        else:
-            print(f"   gold [{show(g)}] {r['clue']} = {r['answer']}: claimed {show(got['type'])} ({got['why']})")
-    print(f"gold rows: {sum(tally.values())}, claimed {tally['claimed']}, right {tally['right']}")
 
 
 def fill(corpus, votes):
@@ -3738,29 +3093,13 @@ def fill(corpus, votes):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--measure", action="store_true")
     ap.add_argument("--fill", action="store_true")
-    ap.add_argument("--gold", action="store_true")
     ap.add_argument("--write", action="store_true",
                     help="add the TRUSTED types and the inferred blocks to tools/data/blog_facts/, marked inferred")
-    ap.add_argument("--measure-blocks", type=int, nargs="?", const=0, metavar="SLICE",
-                    help="precision of the inferred blocks on one puzzle in twenty (default slice %(const)s)")
-    ap.add_argument("--measure-indicators", type=int, nargs="?", const=1, metavar="SLICE",
-                    help="precision of the inferred indicators on one puzzle in twenty (default slice %(const)s)")
-    ap.add_argument("--measure-definitions", type=int, nargs="?", const=1, metavar="SLICE",
-                    help="precision of the inferred definitions on one puzzle in twenty (default slice %(const)s)")
-    ap.add_argument("--measure-fuzzy-blocks", type=int, nargs="?", const=2, metavar="SLICE",
-                    help="precision of the blocks read off the write-ups' prose on one puzzle in twenty "
-                         "(default slice %(const)s)")
-    ap.add_argument("--measure-blockless", type=int, nargs="?", const=4, metavar="SLICE",
-                    help="precision of hidden words' carriers, homophones' and spoonerisms' heard blocks,"
-                         " and their indicators (default slice %(const)s)")
     ap.add_argument("--jobs", type=int, help="processes reading the clues for --write here"
                                              " (default the desktop, else fallback_jobs())")
     ap.add_argument("--lexicons", action="store_true",
                     help="write only the combined lexicons, as --write does, to tools/data/lexicons/")
-    ap.add_argument("--coverage", action="store_true",
-                    help="what the written blog facts cover, and why the rest fall short")
     ap.add_argument("--clue", nargs=2, metavar=("CLUE", "ANSWER"))
     ap.add_argument("--definition", action="append", default=[])
     ap.add_argument("--block", action="append", default=[], help="LETTERS=clue words")
@@ -3778,34 +3117,14 @@ def main():
         print(json.dumps(infer(*args.clue, known), ensure_ascii=False))
         return
     os.nice(19)
-    if args.coverage:
-        report_coverage(read_leads(required=True))
-        return
-    said = read_leads(required=args.write or args.measure_fuzzy_blocks is not None)
+    said = read_leads(required=args.write)
     # --write alone runs as blog_facts.py runs it: the rows packed and without
-    # their leads, which write() joins in; the measures want them in the rows.
-    alone = args.write and not (args.gold or args.measure or args.fill or args.lexicons) and all(
-        v is None for v in (args.measure_blocks, args.measure_indicators, args.measure_definitions,
-                            args.measure_fuzzy_blocks, args.measure_blockless))
+    # their leads, which write() joins in; --fill and --lexicons read plain rows.
+    alone = args.write and not (args.fill or args.lexicons)
     corpus = Packed(rows()) if alone else list(rows(said))
     votes = indicator_votes(corpus)
-    if args.gold:
-        score_gold(votes)
-    if args.measure:
-        measure(corpus, votes, split="dev")
-        measure(corpus, votes, show=0, split="held-out")
     if args.fill:
         fill(corpus, votes)
-    if args.measure_blocks is not None:
-        measure_blocks(corpus, args.measure_blocks)
-    if args.measure_indicators is not None:
-        measure_indicators(corpus, args.measure_indicators)
-    if args.measure_definitions is not None:
-        measure_definitions(corpus, args.measure_definitions)
-    if args.measure_fuzzy_blocks is not None:
-        measure_fuzzy_blocks(corpus, votes, args.measure_fuzzy_blocks)
-    if args.measure_blockless is not None:
-        measure_blockless(corpus, votes, args.measure_blockless)
     if args.lexicons:
         ours = list(annotation_rows())
         print(export_lexicons(Lexicon(corpus, extra=ours), Indicators(corpus, extra=ours)))

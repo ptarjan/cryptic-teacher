@@ -102,8 +102,8 @@ votes=$(cd "$REPO/tools" && python3 -c '
 import letter_facts as l
 ind = [{"text": "holding", "for": "container"}, {"text": "mixed"}]
 rows = [("p", "e", "Box holding mixed key", "X", {"type": ["container", "anagram"], "definition": ["Box"], "indicators": ind})]
-print(dict(l.Indicators(rows).votes), dict(l.indicator_votes(rows)), l.without(l.indicator_votes(rows), rows[0][4]).get("holding"))')
-want="{('HOLDING',): Counter({'container': 1})} {'holding': Counter({'container': 1})} Counter()"
+print(dict(l.Indicators(rows).votes), dict(l.indicator_votes(rows)))')
+want="{('HOLDING',): Counter({'container': 1})} {'holding': Counter({'container': 1})}"
 if [ "$votes" = "$want" ]; then echo "ok   an indicator votes for its own for only, never the clue's other types"; else
   echo "FAIL votes by for: expected [$want], got [$votes]"; fails=$((fails + 1)); fi
 
@@ -191,23 +191,16 @@ if [ "$edges" = "$want" ]; then echo "ok   a word blogs seldom take into a block
 # A hidden word's block is its carrier, the one run of words outside the
 # definition that spells it (backwards for a reversal, or for a "hidden word"
 # not spelt forward), and it wants an
-# indicator for the hiding. A clue is complete with a definition, full blocks
-# and the indicators they want, none for a charade, and a double definition
-# with its two halves.
+# indicator for the hiding.
 blockless=$(cd "$REPO/tools" && python3 -c '
 import letter_facts as l
 h = {"type": ["hidden_word"], "definition": ["Bird"]}
 carrier = l.infer_carrier("Bird spotted in Leatherhead (4)", "RHEA", h)
 print(carrier, l.infer_carrier("Bird spotted in Leatherhead (4)", "RHEA", {**h, "type": ["hidden_word", "reversal"]}),
       l.infer_carrier("Bird in Leatherhead or Leatherhead (4)", "RHEA", h), l.needed("RHEA", carrier),
-      l.infer_carrier("Ruler rejects any dubious packages from the East (6)", "DYNAST", {"type": ["hidden_word"]}))
-blocks = {"blocks": [[*carrier[0], "inferred"]]}
-print(l.complete("RHEA", {**h, **blocks}), l.complete("RHEA", {**h, **blocks, "indicators": [{"text": "spotted in", "for": "hidden_word"}]}),
-      l.complete("TIRE", {"type": ["double_definition"], "definition": ["Tire", "wheel cover"]}),
-      l.complete("CUBA", {"definition": ["island"], "blocks": [["CUB", "Baby animal"], ["A", "a"]]}))')
-want="[('RHEA', 'Leatherhead')] [] [] {'hidden_word'} [('DYNAST', 'rejects any dubious')]
-False True True True"
-if [ "$blockless" = "$want" ]; then echo "ok   a hidden word's carrier is read where one run spells it, and a clue is complete with the parts its kind has"; else
+      l.infer_carrier("Ruler rejects any dubious packages from the East (6)", "DYNAST", {"type": ["hidden_word"]}))')
+want="[('RHEA', 'Leatherhead')] [] [] {'hidden_word'} [('DYNAST', 'rejects any dubious')]"
+if [ "$blockless" = "$want" ]; then echo "ok   a hidden word's carrier is read where one run spells it"; else
   echo "FAIL block-less types: expected [$want], got [$blockless]"; fails=$((fails + 1)); fi
 
 # A forward hidden word, an anagram or a container the lexicon reads no
@@ -238,7 +231,7 @@ if part 1; then
 # gives for the clue words, kept as soundsLike (blog_facts.heard_blocks), where
 # they sound like the whole answer, or swapped, like a spoonerism's parts, and
 # from the clue word before them too where that is the first word heard.
-# Such a clue wants that part's indicator, and with it and a definition is complete.
+# Such a clue wants that part's indicator.
 heard=$(cd "$REPO/tools" && python3 -c '
 import blog_facts as b, letter_facts as l
 tun = b.heard_blocks(["homophone"], [["TUN", "beer cask"]], "TON")
@@ -248,12 +241,11 @@ print(b.heard_blocks(["homophone"], [["A RIVAL", "competitor"]], "ARRIVAL", "Weâ
 print(b.heard_blocks(["homophone"], [["UP", "getting out of bed"]], "TEEUP"),
       b.heard_blocks(["homophone"], [["ARSE", "bottom"]], "ARSIS"), b.heard_blocks(["charade"], [["TUN", "x"]], "TON"))
 h = {"type": ["homophone"], "definition": ["Heavyweight"], "blocks": tun}
-print(l.coverage("TON", h), l.needed("TON", tun, ["homophone"]), l.needed("MORSECODE", spoon, ["spoonerism"]),
-      l.complete("TON", h), l.complete("TON", {**h, "indicators": [{"text": "by the sound of it", "for": "homophone"}]}))')
+print(l.coverage("TON", h), l.needed("TON", tun, ["homophone"]), l.needed("MORSECODE", spoon, ["spoonerism"]))')
 want="[['TON', 'beer cask', {'soundsLike': 'TUN'}]] [['MORSE', 'common', {'soundsLike': 'COARSE'}], ['CODE', 'kind', {'soundsLike': 'MODE'}]]
 [['ARRIVAL', 'a competitor', {'soundsLike': 'A RIVAL'}]]
 [['UP', 'getting out of bed']] [['ARSE', 'bottom']] [['TUN', 'x']]
-full {'homophone'} {'spoonerism'} False True"
+full {'homophone'} {'spoonerism'}"
 if [ "$heard" = "$want" ]; then echo "ok   a homophone's and a spoonerism's blocks are heard where they sound like the answer, and want their indicator"; else
   echo "FAIL heard blocks: expected [$want], got [$heard]"; fails=$((fails + 1)); fi
 

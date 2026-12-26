@@ -244,7 +244,6 @@ check("a puzzle the backlog allows none gets an error",
 # nothing the file lacks.
 import await_preamble
 import difficulty
-import letter_facts
 import puzzle_integrity
 import puzzle_style
 import showcase
@@ -277,7 +276,6 @@ for n in cryptics:
         "await_preamble.which": lambda p: await_preamble.which(p, fp.read_puzzle_file(p)),
         "puzzle_integrity._summary (the cross-file row)": lambda p: puzzle_integrity._summary(p),
         "puzzle_integrity.check_puzzle flags": flags_of,
-        "letter_facts.read_view": letter_facts.read_view,
     }
     for name, read in readers.items():
         try:
