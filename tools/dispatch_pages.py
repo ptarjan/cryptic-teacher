@@ -42,11 +42,6 @@ def unfinished_runs(repo):
     return [r for r in runs.get("workflow_runs", []) if r["status"] != "completed"]
 
 
-def unfinished_others(repo, run_id):
-    """Ids of this workflow's runs that are queued, waiting or running, other than run_id."""
-    return [r["id"] for r in unfinished_runs(repo) if str(r["id"]) != str(run_id)]
-
-
 def run_state(repo, run_id):
     """(site_up, deployed, full) of a run, off its jobs: its build has uploaded
     the site, its Pages deploy succeeded, its annotation check ran in full."""

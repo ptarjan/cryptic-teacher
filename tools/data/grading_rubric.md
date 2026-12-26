@@ -85,7 +85,7 @@ Reserve 1–2 for clues that are actually broken.
 
 Score all five, as above. Know that solvers weigh them differently. On 700
 pairs of a solver-named favourite and another clue from the same puzzle
-(`tools/favourite_grading.py`), the favourite scored higher on
+(`tools/data/favourite_grading/`), the favourite scored higher on
 **misdirection** 58% of the time and on **penny-drop** 57%. Surface and economy
 were a coin toss. Fairness went the other way: the favourite scored lower 60%
 of the time. A fair, economical clue with no misdirection is the clue solvers

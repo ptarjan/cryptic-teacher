@@ -232,12 +232,3 @@ def _save(name, rows, data, held=None):
             p.unlink()
             written.append(p)
     return written
-
-
-def blob_paths(name, rows):
-    """{repo-relative path: dump_lines text} for table `name` as `rows`: what
-    to store for a caller writing blobs with git plumbing."""
-    from json_merge import dump_lines
-    if not sharded(name):
-        return {f"tools/data/{name}.json": dump_lines(rows)}
-    return {f"tools/data/{name}/{s}.json": dump_lines(p) for s, p in split(rows).items()}

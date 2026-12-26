@@ -25,6 +25,7 @@ const check = (ok, msg) => { console.log((ok ? "ok   " : "FAIL ") + msg); if (!o
 function tokens(code) {
   const list = [];
   acorn.parse(code, { ecmaVersion: "latest", onToken: list });
+  list.pop();   // the end of the file: a break before it is no part of the code
   let end = 0;
   return list.map((t) => {
     const broken = end && /[\n\r\u2028\u2029]/.test(code.slice(end, t.start)) ? "\n" : "";
@@ -57,7 +58,8 @@ fs.rmSync(dir, { recursive: true });
 
 const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
 const small = stripHtml(html);
-const scripts = (page) => [...page.replace(/<!--[\s\S]*?-->/g, "").matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)]
+// Code only: a script with a type (ld+json) is data, and acorn cannot read it.
+const scripts = (page) => [...page.replace(/<!--[\s\S]*?-->/g, "").matchAll(/<script(?![^>]*\b(?:src|type)=)[^>]*>([\s\S]*?)<\/script>/g)]
   .map((m) => m[1]).filter((body) => body.trim());
 const before = scripts(html), after = scripts(small);
 check(before.length > 0 && before.length === after.length && before.every((body, i) => same(tokens(body), tokens(after[i]))),

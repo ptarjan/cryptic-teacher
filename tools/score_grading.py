@@ -38,7 +38,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 AXES = ["surface", "misdirection", "pennydrop", "economy", "fairness"]
-# The two axes that predict what solvers pick. tools/favourite_grading.py
+# The two axes that predict what solvers pick. A favourite-grading run
 # scored 700 pairs of a fifteensquared favourite and a clue from the same
 # puzzle: misdirection favoured the voted clue in 58% of pairs (p=0.001) and
 # penny-drop in 57% (p=0.003). Surface was flat (52%), fairness ran backwards

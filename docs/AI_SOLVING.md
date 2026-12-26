@@ -46,7 +46,6 @@ change silently whenever the alias moved.
 | Graded-miss diagnosis | `tools/solve_misses.py`, `tools/solve_miss_prompt.md` | When the official key shows that a cold solve got a light wrong, this works out why, and whether a check could have caught it. |
 | Bad-hint report fixes | `tools/report_fix_prompt.md`, from `tools/daily_update.sh` | Works through the hints that readers report from the site. The fix goes into the data, and into the renderer or validator where it can. |
 | Clue-quality judge | `tools/grade_clues_judge.sh`, `tools/grade_clues_judge.md` | Three fresh judges per arm score clues blind on five axes, to compare clues we write with published ones. |
-| Favourite grading | `tools/favourite_grading.sh`, `tools/favourite_grading_prompt.md` | Scores published clues on the same axes, to check those axes against solvers' favourite votes. |
 | Authoring trials | `tools/author_trial.py`, `tools/author_trial_author.md`, `tools/author_trial_select.md` | Writes original clues: several candidates per answer from a fresh author with no tools, then a selector picks one. |
 | Surface judge | `tools/surface_judge.md`, called by the authoring trials | Refuses an authored clue whose surface is not a real sentence. A refusal needs two calls to agree, because a single call false-refuses too often to trust alone. |
 
@@ -66,8 +65,7 @@ not solve as "cryptic definition", and its output was still validator-clean.
 Haiku fabricated: it reported a puzzle complete when 17 of its 27 clues had
 no wordplay at all.
 
-The choice was re-tested on 10-12 with a paired A/B over the burn's own queue
-(`tools/data/annotate_ab.json`):
+The choice was re-tested on 10-12 with a paired A/B over the burn's own queue:
 
 - **Sonnet at medium effort, 20 puzzles.** Its tokens were 25% cheaper at list
   prices. It used more of the subscription quota, though, because it retried
