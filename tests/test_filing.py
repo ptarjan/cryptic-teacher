@@ -145,7 +145,8 @@ def genius(write):
     G = genius_puzzles
     P, nums, key, pair = cases("genius", 245)
     G.INDEX = TMP / "index.json"
-    G.INDEX.write_text(json.dumps({"puzzles": {str(n): {"date": P[n]["date"][:10], "url": "u"} for n in nums}}))
+    G.INDEX.write_text(json.dumps({"puzzles": {str(n): {"date": P[n]["date"][:10], "url": f"https://www.theguardian.com/crosswords/genius/{n}"}
+                                              for n in nums}}))
     G.blog_posts, G.blog_post, G.have_file = (lambda: {}), (lambda pid: None), (lambda kind, n: True)
     G.LOST, G.DATED = {}, {}
     G.read_puzzle = lambda n, post: page(P[n])
