@@ -250,11 +250,32 @@ def note_cut(clue):
 STOPPED = re.compile(COUNT.pattern + r"\s*\.\s*$")
 
 
+#: A review that runs each clue on into its answer, "1a Warning ... (6)
+#: CAVEAT – Your pet ...", and the first one into its heading, "Across 1a".
+RUN_ON = re.compile(r"^(\d{1,2}[ad]\b.*?" + COUNT.pattern + r")\s+([A-Z][A-Z'’ -]*[A-Z]\s+[–—-]\s.*)$")
+RUN_HEADING = re.compile(r"^(Across|Down)\s+(?=1[ad]\b)")
+
+
+def unrun(rendered):
+    """The lines with a heading and a clue, or a clue and its answer, typed on
+    one line taken apart."""
+    for ln in rendered:
+        h = RUN_HEADING.match(ln)
+        if h:
+            yield h.group(1)
+            ln = ln[h.end():]
+        m = RUN_ON.match(ln)
+        if m:
+            yield m.group(1)
+            ln = m.group(3)
+        yield ln
+
+
 def headed(rendered):
     """The lines with each clue's direction suffix turned into the heading
     the shared reader expects: "9a Fragrance ... (5)" under "Across"."""
     out, way, printed = [], None, None
-    for ln in rendered:
+    for ln in unrun(rendered):
         ln = STOPPED.sub(lambda m: ln[m.start():m.end()].rstrip(" ."), ln)
         h = PRINTED_HEADING.match(ln)
         if h:

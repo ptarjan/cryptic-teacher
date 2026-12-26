@@ -85,6 +85,10 @@ stopped = post(22, "DT 25859", """<p>Across</p><p>1a He has a fling at the airpo
                date="2009-02-23T09:00:00")
 print("STOPPED", " ".join(f"{e['clue']}" for e in B.read_post(stopped, CATS)["entries"]))
 
+run_on = post(23, "ST 2778", """<p>Across 1a Warning pet’s going across street (6) CAVEAT – Your pet CAT</p>""",
+              date="2015-01-22T09:00:00")
+print("RUNON", " ".join(f"{e['number']}{e['direction'][0]}={e['answer']} {e['clue']}" for e in B.read_post(run_on, CATS)["entries"]))
+
 # The Toughie's heading names the setter; the blogger's line never does.
 tough = post(3, "Toughie 2717", """<p>Toughie No 2717 by Robyn</p><p>Hints and tips by Miffypops</p>
 <p>Across</p><p>1a Spotting little upper-class man (11)<br/>UNOBSERVANT: A charade</p>""")
@@ -201,6 +205,10 @@ check('a white answer is read whatever bracket was typed for one of its braces, 
 check('a full stop after the count does not lose the clue',
       'He has a fling at the airport (8)',
       got('STOPPED'))
+
+check('a heading, clue and answer run on one line are taken apart',
+      '1a=CAVEAT Warning pet’s going across street (6)',
+      got('RUNON'))
 
 check("the Toughie heading's byline is the setter",
       'Robyn',
