@@ -981,13 +981,6 @@
     return familiesOf(types)[0];
   }
 
-  function typeBlurb(types) {
-    return (types || []).map((t) => TYPES[t].blurb).join(" ");
-  }
-  // A type array as a reader says it: "charade + letter selection".
-  function typeLabels(types) {
-    return (types || []).map((t) => TYPES[t].label).join(" + ");
-  }
   // The anagram family's blurb for a clue whose anagram is only part of the
   // answer (see the type rung in ladderSteps). It says the letters fall short
   // and nothing about how the rest is made: that is the blocks rung's to tell.
@@ -1408,9 +1401,6 @@
   }
   // A piece is out when it is taken, or free and not the one held back.
   const pieceOut = (e, i) => pieceTaken(e, i) || (pieceFree(e, i) && i !== lastPiece(e));
-  // Pieces not on screen, the held one included: the Solution still has
-  // something to add while any is left.
-  const piecesLeft = (e) => blockPieces(e).filter((_, i) => !pieceOut(e, i)).length;
   // A piece Pieces can still hand over: not out, and not the held one.
   const pieceSold = (e, i) => i >= 0 && i < blockPieces(e).length && !pieceOut(e, i) && i !== lastPiece(e);
   // How many of those are left. None means Pieces is done and the help button

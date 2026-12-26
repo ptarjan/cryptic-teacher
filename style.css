@@ -47,10 +47,8 @@
      one curve or it is several panels pretending to be one. Five durations
      between .32s and .45s and two different curves said nothing that one of
      each does not — animation should read as one consistent language across the
-     hint panel. The beat is the ONLY stagger: a thing
-     that must be read second waits exactly one, never some other fraction. */
+     hint panel. */
   --mo-in: .36s;
-  --mo-beat: .14s;
   --mo-ease: cubic-bezier(.2, .7, .3, 1);
   /* The one thing in the panel that is not an entrance: a flash that says a line
      has become tappable. Longer than an entrance because nothing arrived and
@@ -978,7 +976,7 @@ a.badge.diff, a.badge.joy { cursor: pointer; }
    entry wraps between words in preference to inside one. The gap that says "new
    word" has to be plainly bigger than the gap between two letters of the same
    word, or it says nothing. */
-.pat-word { display: flex; flex-wrap: wrap; gap: 3px; }
+.pat-word { display: flex; gap: 3px; }
 .pat-word.brk-space { margin-right: 10px; }
 .pat-sep { margin: 0 1px; color: var(--muted); font: 700 1.05rem/1 -apple-system, Helvetica, Arial, sans-serif; }
 /* These are not decoration, they are the control you tap to say which square you
@@ -1634,7 +1632,6 @@ mark.link {
   .hbars .hl { grid-column: 1 / -1; margin-top: 8px; }
 }
 .takeaway { font-weight: 600; margin: 0 0 18px; }
-.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .legend .badge { margin-right: 6px; }
 .chart .line { fill: none; stroke: currentColor; stroke-width: 2.2; }
 .chart text.key { fill: currentColor; font-weight: 700; }
@@ -2224,7 +2221,7 @@ html.ct-nopush #btn-notify { display: none; }
 
 /* Text that wraps on a phone: balanced so no line ends on an orphan word, chips
    and buttons never wider than the panel, and a label never splits mid-chip. */
-#hint-body p, #hint-body li, .step-note, .guess-result, #check-result, #hint-meter { text-wrap: pretty; overflow-wrap: anywhere; }
+#hint-body p, #hint-body li, .guess-result, #check-result, #hint-meter { text-wrap: pretty; overflow-wrap: anywhere; }
 #hint-next button, #hint-escape button, .tell-row button { text-wrap: balance; max-width: 100%; }
 .hint-track button.step { max-width: 100%; white-space: nowrap; }
 
