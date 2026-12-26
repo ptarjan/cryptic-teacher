@@ -1,0 +1,56 @@
+# TEMPORARY: proof for tools/filing.py. Not for master.
+name: tmp filing proof
+on:
+  push:
+    branches: [claude/filing-land2-cw-a887e3a610]
+permissions:
+  contents: read
+env:
+  BASE: e2a02c365a0caaa2fb91578c483e2880921c7aee
+jobs:
+  proof:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          filter: blob:none
+          fetch-depth: 3
+          sparse-checkout: |
+            .github
+            tools
+            tests
+            puzzles/genius
+            puzzles/ftcryptic
+            puzzles/independent
+            puzzles/azed
+            puzzles/tls
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Fetch the old tools
+        run: |
+          pip install -q numpy pillow pypdf opencv-python-headless setproctitle pyyaml
+          git fetch -q --depth=1 origin "$BASE"
+          mkdir "$RUNNER_TEMP/old"
+          git archive "$BASE" tools | tar -x -C "$RUNNER_TEMP/old"
+          ln -s "$PWD/puzzles" "$RUNNER_TEMP/old/puzzles"
+      - name: Old against new, then the planted faults
+        shell: bash .github/offline.sh {0}
+        run: |
+          set -e
+          CT_TOOLS="$RUNNER_TEMP/old/tools" python3 tests/test_filing.py --transcript > old.json
+          python3 tests/test_filing.py --transcript > new.json
+          wc -l old.json new.json
+          diff old.json new.json && echo "PROOF transcripts identical"
+          python3 -c 'import json; print("PROOF genius", json.load(open("new.json"))["genius_puzzles anonymous True"][1])'
+          python3 tests/test_filing.py
+          echo "PROOF test green"
+          for fault in 's/reprint of {refused}/reprint as {refused}/' 's/if key in on_disk:/if False:/' 's/return e$/pass/'; do
+            sed -i "$fault" tools/filing.py
+            git diff --quiet tools/filing.py && { echo "PROOF fault did not apply: $fault"; exit 1; }
+            if python3 tests/test_filing.py > fault.log 2>&1; then echo "PROOF stayed green: $fault"; exit 1; fi
+            echo "PROOF red for $fault: $(grep -c '^FAIL' fault.log) checks"
+            grep -m3 '^FAIL' fault.log | cut -c1-200
+            git checkout -q tools/filing.py
+          done
