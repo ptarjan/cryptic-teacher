@@ -15,8 +15,8 @@ import collections
 
 #: stage: the page's stage the pile is dated by (page_progress.STAGES). kind: the KINDS key the page counts and
 #: colours it under; None only for a pile out of the target. state: one of STATES. owner: the room that works the
-#: pile, one of OWNERS, never shown on the page; the nightly ledger wakes it when the pile stands still
-#: (coverage.stalled). text: what is being done, one or two short sentences. A paper's line for a pile shows it
+#: pile, one of OWNERS, never shown on the page; tools/pile_track.py wakes it when the pile stands still
+#: for an hour. text: what is being done, one or two short sentences. A paper's line for a pile shows it
 #: only where it says more than its kind's.
 Plan = collections.namedtuple("Plan", "stage kind state owner text")
 

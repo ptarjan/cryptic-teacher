@@ -23,6 +23,8 @@ host_disk_file is for a container whose disk is a file on its host's: a JSON fil
 {"free_gb": 40} the host keeps current, on the disk it speaks for. df there shows
 the image's room, not the host's (footprint.free_bytes).
 
+pile_feed is the desktop's folder of its reader's daily event files, "D:/..." (tools/pile_track.py).
+
 Every key can also be given by environment variable, CT_<KEY IN CAPITALS>
 (CT_DESKTOP_ADDRESSES="a b"), which wins over the file: the tests set these to
 fake values. A key set nowhere takes the neutral default below, which names no
@@ -46,6 +48,7 @@ DEFAULTS = {
     "media_root": "~/media",
     "household_dir": "~/github/household",
     "host_disk_file": "",
+    "pile_feed": "",
     "small_footprint": False,
     "small_footprint_unit_trees": 1,
     "small_footprint_burn_width": 4,

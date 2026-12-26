@@ -136,8 +136,7 @@ broot = tmp / "books"
 (broot / "tools" / "data").mkdir(parents=True)
 (broot / "puzzles" / "book" / "2000").mkdir(parents=True)
 (broot / "clues_only" / "book").mkdir(parents=True)
-# book-2002 was found to be another book's puzzle, which that book counts; book-1006 -> book-1001 only corrected a position.
-(broot / "tools" / "data" / "renamed_ids.json").write_text(json.dumps({"book-2002": "book-3001", "book-1006": "book-1001"}))
+(broot / "tools" / "data" / "renamed_ids.json").write_text("{}")
 (broot / "tools" / "data" / "books.json").write_text(json.dumps({"books": [
     {"book_index": 1, "identifier": "fresh"}, {"book_index": 2, "identifier": "old-text"},
     {"book_index": 3, "identifier": "lost"}, {"book_index": 4, "identifier": "never"},
@@ -165,7 +164,7 @@ media_manifest.write(media_manifest.BOOK_TEXTS, [{"identifier": "old-text", "cha
 cov.ROOT, acquire_book.DEFAULT_OUT, book_queue.READS, book_queue.TEXT_DIR = broot, out, reads, texts
 got = {(b["cause"], b["puzzles"]) for b in cov.books().result()["buckets"]}
 assert got == {("clues-only-refused", 1), ("budget-exhausted", 1), ("read-no-report", 1), ("not-split", 1),
-               ("reread-due", 5), ("loan-only", 5), ("not-lendable", 6)}, got
+               ("reread-due", 6), ("loan-only", 5), ("not-lendable", 6)}, got
 # A report that lives on an unmounted media disk is deferred, not a missing row: every unfiled position of the
 # reported books (3: the two with report rows and the one with none) is media-down.
 import downloads

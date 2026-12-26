@@ -449,15 +449,13 @@ def file_jigsaw(p, identifier, clues_dir, write=True):
 def reprint_of(pid, across, down, index=None):
     """The held puzzle a book leaf reprints, or None: the id sharing at least
     clue_index.THRESHOLD of its clues (clue_index.matches; a listed reprint
-    pair does not count), or fewer when its others are the same clues misread
-    (garbled_matches), as clues_only.copy_of has it. Such a leaf is not filed as `pid`: a Times
+    pair does not count). Such a leaf is not filed as `pid`: a Times
     anthology's page is the daily Times puzzle printed again, so it becomes
     one more reading of that puzzle (book_queue.save_reprint)."""
     if index is None:
         from fetch_puzzle import clue_index
         index = clue_index()
-    keys = leaf_keys(across, down)
-    hits = index.matches(pid, keys) or index.garbled_matches(pid, keys)
+    hits = index.matches(pid, leaf_keys(across, down))
     return hits[0][0] if hits else None
 
 
