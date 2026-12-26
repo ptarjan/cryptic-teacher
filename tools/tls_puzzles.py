@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """File the newest Times Literary Supplement crossword off the TLS's own page image.
 
-    python3 tools/tls_puzzles.py --latest      # daily_update.sh: file the newest issue (exit 3: held)
+    python3 tools/tls_puzzles.py --newest      # daily_update.sh: file the newest issue (exit 3: held)
     python3 tools/tls_puzzles.py --backfill    # file every free back issue, a commit each (resumes)
 
 The TLS crossword is fortnightly. the-tls.com publishes each as a WordPress
@@ -967,7 +967,7 @@ def backfill(log=print, only=None, retry_failed=False):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--latest", action="store_true", help="file the newest issue (exit 3 when held)")
+    ap.add_argument("--newest", action="store_true", help="file the newest issue (exit 3 when held)")
     ap.add_argument("--backfill", action="store_true", help="file the free back issues, a commit each (resumes)")
     ap.add_argument("--only", type=int, nargs="*", help="with --backfill: just these numbers")
     ap.add_argument("--pages", type=int, nargs="*", help="save the page picture and PDF of these issue numbers (solution reading)")

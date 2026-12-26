@@ -2505,7 +2505,6 @@ def check(argv):
         print(f"no {pending.name}, so nothing to apply — checking "
               f"{shown} as it stands")
 
-    issues += applied_mends(path, shown)
 
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf):

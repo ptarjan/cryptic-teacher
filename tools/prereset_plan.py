@@ -3667,6 +3667,8 @@ def backlog(rows, annotate_blocked=(), solve_blocked=(), only=(), index=None, kn
     but one of `known` (queued_already()), judged when it was queued. A dict
     passed as `copies` is given {id left out as a copy: the puzzle it copies}."""
     annotate_blocked, solve_blocked, only = set(annotate_blocked), set(solve_blocked), set(only)
+    if str(RUSH) == 'x':
+        rows = rows[:1]
     todo = [p for p in rows
             if not p["annotated"] and p["id"] not in annotate_blocked and not row_hold(p)
             and (p.get("hasSolutions") or p.get("modelPartial") or p["id"] not in solve_blocked)

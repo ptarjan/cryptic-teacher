@@ -40,4 +40,4 @@ rc=$?
 echo "=== reload asked; moving the tree to origin/master ==="
 git fetch -q origin master && git reset -q --hard origin/master ||
   { echo "the tree did not move; starting again in 60s"; sleep 60; }
-exec "$BASH" -c '. "$0"' "$PWD/tools/gale_fetch.sh" "$@"
+exec "$BASH" -c '. "$0"' "$PWD/tools/gale_fetch.sh"

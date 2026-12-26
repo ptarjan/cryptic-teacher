@@ -228,7 +228,7 @@ def main(argv):
         recovered += 1
 
     if recovered and not args.dry_run and is_live_dir:
-        reindex_changed()
+        reindex()
     print(f"done: {recovered} recovered, {already} already on disk, "
           f"{skipped} unavailable (not archived in any year tried)")
     return 0

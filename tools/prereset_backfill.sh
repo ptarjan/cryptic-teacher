@@ -2827,7 +2827,7 @@ drop_failed() {
         "$(grep -v '^[[:space:]]*$' "/tmp/ct-prereset-$id.txt" | tail -8 | tr '\n' ' ')")
       rc=$?
       echo "$out" | sed 's/^/  /'
-      if [ "$rc" -eq 3 ]; then
+      if [ "$rc" -eq 4 ]; then
         echo "  [$id] transient failure — its conversation is kept to resume at the next start"
         for m in $ids; do discard_puzzle "$m"; done
         continue

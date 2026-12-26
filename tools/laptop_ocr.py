@@ -1210,7 +1210,7 @@ def cmd_one(a):
         result = {"v": 1, "key": key, "kind": kind, "paper": header["paper"], "rel": rel, "expect": header["expect"],
                   "made": mine, "got": got, "cropsBytes": crops, "vlmBytes": len(votes) if kind == "read" else 0,
                   "requestSha1": header["sha1"], **({"lateKey": late_key()} if "late" in got else {})}
-        write_atomic(out / f"{key}.result", dump(result, payload))
+        (out / f"{key}.result").write_bytes(dump(result, payload))
         failed.unlink(missing_ok=True)
         print(f"{key}: result written ({len(payload)} bytes)")
         return 0

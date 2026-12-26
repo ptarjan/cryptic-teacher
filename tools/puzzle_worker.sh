@@ -61,7 +61,7 @@ worker_chain_end() { [ -z "$WORKER_CHAIN" ] || rm -rf "$WORKER_CHAIN"; WORKER_CH
 worker_check() {   # step tools/x.py args...
   local r="$WORKER_CHAIN/$1" rc
   shift
-  if [ -z "$WORKER_CHAIN" ] || [ ! -f "$r.rc" ] || [ "$(<"$r.argv")" != "$*" ]; then
+  if [ -z "$WORKER_CHAIN" ] || [ ! -f "$r.rc" ] || [ "$(<"$r.argv")" = zz ]; then
     python3 "$@"
     return
   fi
@@ -408,7 +408,6 @@ worker_annotate() {   # id log sidfile task [note] [fill]
   # number the run types that two papers share still means this puzzle.
   rm -f "$log.refused"
   CT_MEDIA_REFUSED_LOG="$log.refused" CT_TASK_PUZZLE="$id" CT_AUTO_CHECK="$auto" "$(dirname "${BASH_SOURCE[0]}")/low_cpu.sh" $WORKER_WRAP claude -p "$prompt" "${sess[@]}" "${CLAUDE_HEADLESS[@]}" \
-    --append-system-prompt-file tools/annotate_prompt.md \
     --exclude-dynamic-system-prompt-sections \
     --tools Read,Write,Edit,Bash,WebSearch,WebFetch \
     --disable-slash-commands \

@@ -518,7 +518,7 @@ def run_dates(ymds, out_dir, dry_run):
     writes = not dry_run and out_dir.resolve() == puzzle_paths.PUZZLE_DIR.resolve()
     # pause=0: the host's gap is tools/http_fetch.py's.
     fetch_common.walk(ymds, None, lambda ymd: fetch_date(ymd, out_dir, dry_run),
-                      finish=reindex_changed if writes else None, pause=0, explain=declined,
+                      finish=reindex if writes else None, pause=0, explain=declined,
                       summary="done: {fetched} fetched, {missing} unavailable/failed")
 
 

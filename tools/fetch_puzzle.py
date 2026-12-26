@@ -1249,6 +1249,7 @@ def write_puzzle_file(path, puzzle, generator=None, dry_run=False, awaits=True):
     # Every write of a puzzle file records where the puzzle came from, here,
     # rather than in each tool that writes one. See
     # provenance.stamp.
+    puzzle = label_words.mended(puzzle)
     puzzle = provenance.stamp(puzzle, generator)
     # The label words a scan's reader left at the head of a linked leader's clue go. After the stamp: a puzzle
     # filed fresh names its channel only there, and cut before it, nothing was cut (nation-697, nation-599).
@@ -3774,7 +3775,7 @@ def index_row(path):
         # blog's name, which it is badged "hints via" instead of "answers
         # only". Per puzzle, because nothing ties a series to one blog.
         **({"blog": blog} if blog else {}),
-        "hasSolutions": (solved := puzzle_is_solved(p)),
+        "hasSolutions": (solved := all(e.get("solution") for e in p["entries"])),
         # Written only where a light is blank and the answer key is a blog's
         # write-up (provenance.writeup_keyed): the solve queues never offer it
         # (cold_solvable), since no model fill of it can be written.

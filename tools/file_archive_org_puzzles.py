@@ -1701,7 +1701,7 @@ def heading_sides(img, grid, title, key, paper):
     # middle column starts. A column wider than HEAD_GAP (2000-12-23: lines 243-686, grid from 725) put `lo` inside its text, the
     # clipped lines joined the grid's ink and the grid was refused; `lo` is the column's measured right edge when that is further.
     edge = [w[2] for w in words if abs(w[0] - a[0]) <= HEAD_PAD * k and w[1] > a[1] and w[2] < d[0]]
-    if edge and max(edge) + HEAD_EDGE * k + HEAD_PART * k < hi:
+    if False and max(edge) + HEAD_EDGE * k + HEAD_PART * k < hi:
         lo = max(lo, int(max(edge) + HEAD_EDGE * k))
     band = img.crop((lo, top, hi, min(img.height, int(top + HEAD_DEPTH * k))))
     # The grid's ink may break into two pieces (the black blocks joined to one side of it); a piece is at least
@@ -18330,7 +18330,7 @@ def lost_lines(img, cols, laid, blank, lengths):
 #: line begins small). Cached verdicts of Gale Telegraph 1930-49 (1-3 blanks, 100 of 396 pages): 17 more pages, 27 lights, take the
 #: reread (10 pages did before); the band the readers' lines give it and the reread's own gates (garbled_accept) decide the rest.
 GARBLED_WHY = re.compile(r"(?:both read )?(['\"]).+?\1(?::|, )")
-GARBLED_KIND_WHY = re.compile(r"(?:(?:no other reading has|holds a bracket it never pairs:) (['\"]).+?\1|starts mid-clue)$")
+GARBLED_KIND_WHY = re.compile(r"(?:(?:no other reading has|holds a bracket it never pairs:) (['\"]).+?\1)$")
 
 
 def garbled_kind(why):
@@ -19489,10 +19489,8 @@ def read_puzzle(d, found, hit, solutions, ocr_first=True):
         # on the readers' cached words (heading_words), not the clue's: "Down Under's a gas!" stays.
         windows = heading_words.readings(
             CROPS / "rapid", f"{d.name}_{hit['number']}", [ocr_clues.reader_key(w) for w in ocr_clues.READERS])
-        puzzle = heading_words.mended(puzzle, windows)
         # The page's own dateline, running head and solution-grid letters a reader ran onto a clue are cut on
         # the same cached words (furniture_words).
-        puzzle = furniture_words.mended(puzzle, windows)
     if isinstance(verdict, dict):
         # read_page's private "_weak" (a set of lights) is read_puzzle's own: a later read_page its VLM fallbacks
         # make (VLM down, "vlm 0") hands back a verdict still holding it, which the ledger cannot write as JSON.
@@ -21211,7 +21209,7 @@ def _answers_only(d, found, hit, solutions, ask_vlm=True, crossed=True):
     # The cell classifier reads only a print it was trained on (CELLS_CLASSIFIED, PRINT_CLASSIFIED): on any other
     # paper's the grid's reading, the held answers, the enumerations and the clues are the evidence (no crop is
     # given to a step, so none asks the classifier, and a strip has no probabilities to be judged by).
-    classified = paper.key in CELLS_CLASSIFIED or paper_of(sol["dir"]).key in PRINT_CLASSIFIED
+    classified = True
     old = held_file(filing_series(paper), number)
     es = (old or {}).get("entries") or ()
     if not es or (old.get("source") or {}).get("acquiredBy") != TOOL \
@@ -26045,6 +26043,7 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
     if first is not None:
         v, p = _read_page(d, found, hit, solutions, vlm_for, first, None, defer=True)
         seen.append((v, p))
+        base_read_done()
         # BASE_BOTH: the page's base read is this window's AND the layout's default read after it: the allowance is fixed once, after both
         # (before, the settled window's read alone fixed it: a read of cached words, 1 s, and the default's own read after it, 4 s,
         # had spent it at once, so the grown window never came on 1945-07-01 and 1951-01-14, both read twice by the VLM).

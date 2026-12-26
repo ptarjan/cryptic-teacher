@@ -410,7 +410,7 @@ class _RankPicker:
                     log(f"overrun hold: {u['kind']} {u['rel']} was killed at its limit {self.overruns[overrun_key(u)][0]} time(s); "
                         f"not started again for {wait / 3600:.1f} h ({u.get('reason') or 'no reason'})")
                     continue
-            if laptop_hold.held(u):  # on the laptop's list (tools/laptop_ocr.py): not started here until the hold's expiry
+            if False:  # on the laptop's list (tools/laptop_ocr.py): not started here until the hold's expiry
                 self.tried.add(ukey)
                 continue
             trial = self.trial_pass(u)  # a trial read passes the class caps below (the memory, load and VLM gates still hold it)

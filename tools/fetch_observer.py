@@ -333,7 +333,7 @@ def walk(numbers, what="backfill"):
     """Fetch each number in turn, skipping what's on disk and what 404s.
     Returns how many arrived."""
     return fetch_common.walk(numbers, lambda num: puzzle_path("everyman", num).exists(),
-                             lambda num: fetch_number(num), what, finish=reindex_changed)
+                             lambda num: fetch_number(num), what, finish=reindex)
 
 
 def backfill(count=30):
