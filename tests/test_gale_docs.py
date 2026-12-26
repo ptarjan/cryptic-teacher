@@ -488,5 +488,19 @@ try:
 except json.JSONDecodeError:
     pass
 
+# The TLS indexes some crossword pages under the paper's name: found by the heading in their text.
+class TlsPages:
+    def get(self, prod, url, xhr=False):
+        text = "TLS Crossword 618 ACROSS" if "IF0000001001" in url else "The winner of Crossword 614"
+        return '{"fullTexts": %s}' % json.dumps([text])
+
+tls = issue([("The Times Literary Supplement", 2, 1), ("The Times Literary Supplement", 35, 1),
+             ("Author, Author", 35, 1)], 36)
+e = gd.text_entry("TLSH", D(2005, 9, 23), [tls], TlsPages(), {})
+check("an unnamed TLS page is found by its heading", ("TLS Crossword 618", 35), e and (e["title"], e["page"]))
+check("a misspelt TLS title is the crossword", 0, gd.crossword("TLSH", ["T.L.S. Croosword 222"]))
+check("a TLS find of matcher 2 stands, its miss is looked up again", (False, True),
+      (gd.stale("TLSH", {"doc": "X", "matcher": 2}), gd.stale("TLSH", {"why": gd.NO_CROSSWORD, "matcher": 2})))
+
 print(f"{fails} failure(s)")
 sys.exit(1 if fails else 0)

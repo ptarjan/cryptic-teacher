@@ -39,10 +39,11 @@ PACE = 2.0
 #: entries cached by an older one are looked up again (stale), and an
 #: edition an older one fetched with no grid found is fetched again
 #: (gale_fetch.have_docs). A bump in FOUND_MATCHER's products is for misses only.
-MATCHER = {"TTDA": 8, "LSNR": 2, "TGRH": 10, "FTHA": 5, "INDA": 3, "STHA": 5, "TLSH": 2}
+MATCHER = {"TTDA": 8, "LSNR": 2, "TGRH": 10, "FTHA": 5, "INDA": 3, "STHA": 5, "TLSH": 3}
 #: Where a bump only adds finds (TGRH 10: bare-number titles), the oldest
 #: matcher whose finds stand: they are neither looked up nor fetched again.
-FOUND_MATCHER = {"TGRH": 9}
+#: TLSH 3: the pages the contents index under the paper's own name, read by their text.
+FOUND_MATCHER = {"TGRH": 9, "TLSH": 2}
 REPORT_WEEKS = 5
 PORTAL = "https://abresearchportal.ca"
 GALE = "https://go.gale.com/ps"
@@ -249,7 +250,7 @@ def crosswords(prod, titles, number=None, sunday=False, day=None):
     # Telegraph's to 1990 or so are its clue heading, "No. 12,212 across".
     kind = re.compile(f"{KIND.pattern}|{ACROSS.pattern}|{SUNDAY_PUZZLE.pattern}|{TELEGRAPH_CW}|{PRIZE_COMPETITION.pattern}",
                       re.IGNORECASE) if prod == "TGRH" else \
-        TIMES_KIND if prod == "TTDA" else KIND
+        TIMES_KIND if prod == "TTDA" else TLS_KIND if prod == "TLSH" else KIND
     bare = {i for i, t in enumerate(titles) if prod == "TGRH" and bare_puzzle(t, day)}
     cands = [i for i, t in enumerate(titles) if (i in bare or kind.search(t) or prod == "STHA" and STHA_WORD.search(t)
                                                   or prod == "FTHA" and ft_ocr_title(t)) and not bad.search(t)]
@@ -784,11 +785,41 @@ def text_candidates(arts, pages):
     return sorted(pool, key=rank)[:TEXT_LOOKUPS]
 
 
+#: The TLS's titles: its crossword's also as Gale misspells it ("T.L.S. Croosword 222", "TLS Crosseord 654").
+TLS_KIND = re.compile(KIND.pattern + r"|^\W*T\W?L\W?S\W+cro\w+rd\b", re.IGNORECASE)
+#: Titles of the articles whose text may be a TLS crossword the contents did not name: the page is
+#: indexed under the paper's own name, its classified heading or "TLS".
+TLS_UNNAMED = re.compile(r"times\W+lit|\bclassified\b|^\W*TLS\W*$", re.IGNORECASE)
+#: The puzzle's own heading in that text (a solution or winners' notice says "Crossword N" without "TLS").
+TLS_HEADING = re.compile(r"\bTLS\W+cross ?word\W*(?:no\b\W*)?(\d{1,4})\b", re.IGNORECASE)
+#: The first page the crossword may be on (page 2 is the masthead, which may mention it) and the
+#: viewer pages read per issue.
+TLS_FIRST_PAGE, TLS_LOOKUPS = 20, 6
+
+
+def tls_entry(dvis, gale):
+    """text_entry for the TLS: the entry of a back-page article of the issues `dvis` whose scanned
+    text carries the puzzle's heading, titled by it (the citation then gives the number), or None."""
+    for dvi in dvis:
+        arts = [a for a in articles(dvi["originalDocument"].get("articleTableOfContents"))
+                if str(a["docId"]).upper() not in REJECTED_DOCS and TLS_UNNAMED.search(a["docTitle"] or "")
+                and int(a["startingPage"]) >= TLS_FIRST_PAGE]
+        by_page = {int(p["pageNumber"]): p["mediaRecordId"] for p in dvi.get("pageDocuments") or ()}
+        for a in sorted(arts, key=lambda a: -int(a["startingPage"]))[:TLS_LOOKUPS]:
+            found = TLS_HEADING.search(" ".join(viewer_text(gale.get("TLSH", page_url("TLSH", a["docId"])))))
+            e = found and entry_of(a, by_page)
+            if e:
+                return {**e, "title": f"TLS Crossword {found.group(1)}", "how": "text search"}
+    return None
+
+
 def text_entry(prod, day, dvis, gale, docs=None):
     """The entry of the article whose scanned text reads as the crossword,
     among a few candidates of the issues `dvis` that the contents index did
     not name (see text_candidates), or None. Each is one viewer-page request in
     `gale`'s session: not downloads, so outside the download cap."""
+    if prod == "TLSH":
+        return tls_entry(dvis, gale)
     if prod not in TEXT_PRODUCTS:
         return None
     if docs is None:
