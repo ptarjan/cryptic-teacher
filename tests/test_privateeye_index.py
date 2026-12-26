@@ -33,7 +33,7 @@ def reading(raw, encoding="cp1252", plain=False, issue=None):
 
 
 pw.read_capture = reading
-stop = 1100
+stop = 901  # the last read: "1100_page" sorts before "900_page"
 try:
     pw.index()
 except KeyboardInterrupt:
@@ -41,7 +41,7 @@ except KeyboardInterrupt:
 read.clear()
 stop = None
 pw.index()
-check("a killed run resumes at the capture it had not read", read == [1100], read)
+check("a killed run resumes at the capture it had not read", read == [901], read)
 (tmp / "ia" / "900_page.txt").write_text("900 again")
 (tmp / "ia" / "1100_page.txt").write_text("1100 again")
 read.clear()
