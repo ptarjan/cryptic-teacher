@@ -8,7 +8,8 @@ A cold solve of a clues-only puzzle whose answers no one grid held is refused, a
 its answers are kept (.failed_fills/<id>.json, tools/puzzle_worker.sh). The answers
 can be right and the search too weak: 35 of 68 refused book solves crossed in one
 grid once the search was given room (12-24). So new search code, or a new grid on
-file (tools/known_grids.py), is tried on the answers already paid for, and
+file (tools/known_grids.py), is tried on the answers already paid for, a puzzle whose
+answers are kept with no row to say why included, and
 tools/failed_inputs.py due() buys no second solve on a code change alone.
 
 --release clears the ledger row of each puzzle whose answers fit and marks its fill
@@ -28,9 +29,11 @@ KEPT = kept_fill.folder()
 
 
 def refused(data):
-    """The ids whose recorded solve was refused because no one grid held its answers, and whose answers are kept."""
-    return sorted(pid for pid, rec in data["solve"].items()
-                  if failed_inputs.GRID_REFUSED.search(rec.get("reason") or "") and (KEPT / f"{pid}.json").is_file())
+    """The ids whose answers are kept and whose recorded solve was refused because no one grid held them, or that are
+    still held as clues with no solve recorded: a row can be cleared and its answers left (46 books, 12-26)."""
+    return sorted(pid for pid in {*data["solve"], *(path.stem for path in clues_only.files())}
+                  if (pid not in data["solve"] or failed_inputs.GRID_REFUSED.search(data["solve"][pid].get("reason") or ""))
+                  and (KEPT / f"{pid}.json").is_file())
 
 
 def judge(pid):
@@ -59,7 +62,8 @@ def main():
             marked = KEPT / f"{pid}.reuse"
             if not marked.is_file() or not marked.read_text(encoding="utf-8").strip():
                 kept_fill.mark(pid)
-            subprocess.run([sys.executable, failed_inputs.__file__, "clear", "solve", pid], check=True)
+            if pid in data["solve"]:
+                subprocess.run([sys.executable, failed_inputs.__file__, "clear", "solve", pid], check=True)
     return 0
 
 
