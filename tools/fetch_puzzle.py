@@ -5171,13 +5171,17 @@ def fetch_number(num, series="cryptic", reindexed=True):
     puzzle = convert(data)
     if PREAMBLE_ROWS.get(puzzle["id"], {}).get("preamble"):
         puzzle["preamble"] = PREAMBLE_ROWS[puzzle["id"]]["preamble"]
-    check_not_copy(puzzle)
     # Through puzzle_path, never spelled here.
     path = puzzle_path(series_of(data["id"]), data["number"])
     is_new = not path.exists()
+    old = None if is_new else read_puzzle_file(path)
+    # The stars the JSON drops, before anything compares clue words.
+    import guardian_stars  # lazy: it imports puzzle_integrity, which imports this module
+    guardian_stars.restore(puzzle, old, data.get("pdf"), http_bytes)
+    check_not_copy(puzzle)
     graded = None
     if not is_new:
-        graded = merge_annotations(puzzle, read_puzzle_file(path))
+        graded = merge_annotations(puzzle, old)
     # Named explicitly: this IS the acquiring fetcher, so it overwrites any
     # banner a recovery tool left, rather than inheriting it.
     write_puzzle_file(path, puzzle, generator="tools/fetch_puzzle.py")
@@ -5326,6 +5330,7 @@ def refresh_unsolved():
     coming for.
 
     Annotations are preserved by fetch_number's merge."""
+    import puzzle_integrity  # lazy: it imports this module
     pending = []
     for path in puzzle_files(*FETCHABLE):
         p = read_puzzle_file(path)
@@ -5335,7 +5340,9 @@ def refresh_unsolved():
         # all three.
         if series_meta.of(p) not in FETCHABLE:
             continue
-        if still_worth_refreshing(p) and fetch_common.needs_answers(p):
+        # One filed with its preamble held back (guardian_stars) asks again too.
+        if still_worth_refreshing(p) and (fetch_common.needs_answers(p)
+                                          or puzzle_integrity.awaits_preamble(p)):
             pending.append((p["number"], series_meta.of(p)))
     # A reindex is a whole-corpus pass (difficulty over every puzzle plus every
     # index row), the bulk of this pass on a loaded host: it ran once inside
@@ -5348,11 +5355,14 @@ def refresh_unsolved():
     def one(item):
         num, series = item
         before = _file_bytes(puzzle_path(series, num))
+        answered = not fetch_common.needs_answers(read_puzzle_file(puzzle_path(series, num)))
         puzzle, _ = fetch_number(num, series, reindexed=False)
         if _file_bytes(puzzle_path(series, num)) != before:
             moved.append(num)
         # A carried-over model fill fills every entry too, so "has letters
         # everywhere" is not the test — "the paper said so" is.
+        if answered:
+            return False
         if not fetch_common.needs_answers(puzzle):
             print(f"solutions now published for {num}")
             return True
@@ -5463,7 +5473,7 @@ def main(argv):
         # max() because the sequences are unrelated: 30,073 is not "newer" than
         # 1,393, and taking the larger would mean the quiptic never downloads.
         # One series being down doesn't stop the others.
-        got, up_to_date = [], []
+        got, up_to_date, failed = [], [], []
         for series in FETCHABLE:
             try:
                 num = find_latest_number(series)
@@ -5473,13 +5483,12 @@ def main(argv):
             if puzzle_path(series, num).exists():
                 up_to_date.append(f"{series} {num}")
                 continue
-            # Every number since the newest held, not only the newest: an
-            # issue missed one week (a 404 that night, a broken run) is
-            # otherwise never asked for again, since next week's max is
-            # another number. Bounded so a series we hold none of yet doesn't
+            # Every number missing lately, not only the newest: an issue
+            # missed one week (a 404 that night, a refused write) is otherwise
+            # never asked for again, since a later one is held. Bounded so a series we hold none of yet doesn't
             # turn the hourly run into a backfill.
             held = newest_held(series)
-            start = max(held + 1, num - LATEST_GAP_FILL + 1) if held else num
+            start = num - LATEST_GAP_FILL + 1 if held else num
             for n in range(start, num + 1):
                 if puzzle_path(series, n).exists():
                     continue
@@ -5490,16 +5499,22 @@ def main(argv):
                     got.append(str(n))
                 except Exception as err:
                     print(f"{series} {n} failed: {err}")
+                    # A number the paper skipped 404s and is no fault.
+                    if n == num or not (isinstance(err, urllib.error.HTTPError) and err.code == 404):
+                        failed.append(f"{series} {n}")
         # No reindex here: recording one puzzle must not cost a whole-corpus pass
         # (it ran a daily unit past its limit). The filers do not reindex; the index
         # is untracked and rebuilt when the next unit's tree starts (ct_generated).
+        if got:
+            print(" ".join(got))
+        # Red whatever else arrived: the workflow commits what did, then fails.
+        if failed:
+            print("failed " + ", ".join(failed))
+            return 1
         if up_to_date and not got:
             print("up-to-date " + ", ".join(up_to_date))
             return 3
-        if not got:
-            return 1
-        print(" ".join(got))
-        return 0
+        return 0 if got else 1
     m = re.fullmatch(r"([a-z]+)-(\d+)", argv[0])
     if m and m.group(1) in GUARDIAN_SERIES:
         fetch_number(int(m.group(2)), m.group(1))

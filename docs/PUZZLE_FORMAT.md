@@ -288,6 +288,9 @@ filed, and the expression cannot write one. The tree, in brief:
   words as its one definition, never the `*` (refused in Azed; in a themed puzzle elsewhere
   the `*` may stand for the undefined theme), and a `cryptic` wordplay on those words whose note says they are the
   competition entry (azed-2213 16d).
+- **A Guardian preamble that stars clues** (served with no `*`) takes the stars from the
+  puzzle's PDF at filing (`tools/guardian_stars.py`). Where that fails the puzzle is filed
+  with the preamble held back and `awaitsPreamble`, and `--refresh-unsolved` asks again.
 - **A setter's slip** (`tools/data/setter_error.json`: printed fodder that
   cannot give the answer) is one unchecked anagram over the fodder leaves as
   printed, `gives` the letters it should give. view() lists it in
