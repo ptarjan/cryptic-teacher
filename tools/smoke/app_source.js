@@ -11,7 +11,7 @@ const APP_BLOCKS = (() => {
   const end = src.indexOf("const buildingBlocks", from);
   const to = src.indexOf("\n", end);
   assert(from > 0 && end > from, "blockLetters, senseBlock and buildingBlocks are still in app.js to be read");
-  return new Function(src.slice(from, to) + "\n  return { blockLetters, senseBlock, buildingBlocks };")();
+  return new Function("S", src.slice(from, to) + "\n  return { blockLetters, senseBlock, buildingBlocks };")({ meta: null });
 })();
 // A count in words stays in the clue's text as printed ("(11, two words)",
 // tools/enumeration.py WORDED), and it is still the enumeration, so it is never

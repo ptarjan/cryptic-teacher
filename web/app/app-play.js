@@ -1104,7 +1104,7 @@
   // wordplay to spot, name or build: its ladder is the definition and the
   // walkthrough. The tag is a puzzle-wide majority (85%), so a clue in it that
   // does carry indicators (times-26's "It sounds sluggish", "(anag.)") is real
-  // wordplay and keeps its full ladder. `meta` is the open puzzle's index row;
+  // wordplay and keeps its full ladder. `S.meta` is the open puzzle's index row;
   // a harness that lifts these functions out of app.js has none.
   function straightLadder(ann) {
     return typeof S.meta !== "undefined" && !!S.meta && S.meta.style === "straight"
