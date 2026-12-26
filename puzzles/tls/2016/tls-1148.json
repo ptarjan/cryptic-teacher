@@ -55,7 +55,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1268,7 +1269,59 @@
     "text": "Awful crimes, like unfinished rhymes",
     "enumeration": "9"
    },
-   "solution": "LIMERICKS"
+   "solution": "LIMERICKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rhymes",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Awful",
+       "at": 0,
+       "note": "awful means in a very bad state, so the letters are in disorder and need rearranging"
+      }
+     ],
+     "parts": [
+      {
+       "words": "crimes",
+       "at": 6
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "unfinished",
+         "at": 19,
+         "note": "unfinished means the end is missing, so a final letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "like",
+         "at": 14
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Incomplete poems are condemned as dreadful offences.",
+     "walkthrough": "'Like' seems to be making a comparison, but it is only there for its letters, and 'unfinished' belongs to it and not to the rhymes.",
+     "definitionFit": "These are comic five-line verses with an AABBA pattern, so they are examples of rhyming poems."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "like"
+    }
+   }
   },
   {
    "number": 24,
