@@ -46,7 +46,7 @@ PLANS = {
     "own-page": Plan("reread", "fix", SITE, "We have the paper's own page, but its clues and grid do not agree yet. This is being fixed."),
     "found": Plan("reread", "running", SITE, "A free copy was found. It is being added."),
     "copy": Plan("reread", "fix", SITE, "A free copy was found, but its clue list or grid came out wrong. The reader is being fixed."),
-    "form": Plan("known", "none", SITE, "It is a special puzzle of a kind whose diagram or clues we do not lay out yet."),
+    "form": Plan("reread", "fix", SITE, "It is a special puzzle of a kind whose diagram or clues we do not lay out yet."),
     "book": Plan("reread", "fix", SITE, "It is in a book we have. Its pages still have to be split into puzzles, or its clues matched to a grid."),
     # State "none" is out of the target.
     "no-source": Plan("known", "none", SITE, "No free copy has been found."),
