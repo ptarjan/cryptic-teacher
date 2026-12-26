@@ -48,10 +48,9 @@ PLANS = {
     "copy": Plan("reread", "fix", SITE, "A free copy was found, but its clue list or grid came out wrong. The reader is being fixed."),
     "form": Plan("known", "none", SITE, "It is a special puzzle of a kind whose diagram or clues we do not lay out yet."),
     "book": Plan("reread", "fix", SITE, "It is in a book we have. Its pages still have to be split into puzzles, or its clues matched to a grid."),
-    "loan": Plan("reread", "next", SITE, "It is in a library book that is waiting to be borrowed."),
     # State "none" is out of the target.
     "no-source": Plan("known", "none", SITE, "No free copy has been found."),
-    "no-loan": Plan("known", "none", SITE, "It is in a book that no free library lends out."),
+    "no-free-book": Plan("known", "none", SITE, "It is in a book with no free copy."),
     "no-clues": Plan("known", "none", SITE, "We have found its answers or a few clues at most, not the whole puzzle."),
     "unsorted": Plan("known", "next", SITE, "Newly counted. It is sorted into a pile on the next nightly count."),
 }
@@ -78,9 +77,9 @@ BUCKETS = {
     ("ft-pdf", "not-fetched"): "download", ("ft-pdf", "not-read"): "read",
     ("trove", "canberra-reprint"): "found",
     ("guardian", "post-held"): "copy",
-    **{("book", c): "loan" for c in ("no-saved-text", "no-credentials", "borrow-refused", "lending-limit",
-                                     "text-not-public", "borrow-queued")},
-    ("book", "not-lendable"): "no-loan",
+    # A book whose text is not held and only a loan would show: lent books are not copied.
+    **{("book", c): "no-free-book" for c in ("no-saved-text", "no-credentials", "borrow-refused", "lending-limit",
+                                             "text-not-public", "loan-only", "not-lendable")},
 }
 
 #: (series, plan key) whose plan reads differently for one paper.

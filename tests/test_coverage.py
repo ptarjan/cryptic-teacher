@@ -164,7 +164,7 @@ media_manifest.write(media_manifest.BOOK_TEXTS, [{"identifier": "old-text", "cha
 cov.ROOT, acquire_book.DEFAULT_OUT, book_queue.READS, book_queue.TEXT_DIR = broot, out, reads, texts
 got = {(b["cause"], b["puzzles"]) for b in cov.books().result()["buckets"]}
 assert got == {("clues-only-refused", 1), ("budget-exhausted", 1), ("read-no-report", 1), ("not-split", 1),
-               ("reread-due", 6), ("borrow-queued", 5), ("not-lendable", 6)}, got
+               ("reread-due", 6), ("loan-only", 5), ("not-lendable", 6)}, got
 # A report that lives on an unmounted media disk is deferred, not a missing row: every unfiled position of the
 # reported books (3: the two with report rows and the one with none) is media-down.
 import downloads

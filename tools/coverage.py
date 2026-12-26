@@ -230,16 +230,17 @@ def _causes():
     # the borrow moved to tools/borrow_book_texts.py say.
     for status in ("no-saved-text", "no-credentials", "borrow-refused", "lending-limit", "text-not-public"):
         out[("book", status)] = Cause(
-            "tools/acquire_book.py", f"archive.org said {status}: the loan, not the reader (report.json status)", True, False)
+            "tools/acquire_book.py", f"archive.org said {status}: only a loan reads it, and a lent book is not copied for the site; "
+            "a free copy files it (report.json status)", False, False)
     out[("book", "not-lendable")] = Cause(
         "tools/acquire_book.py", "archive.org lends no copy and will not let this account read it "
         "(book_reads.json not_lendable): out of the queue for good; only different access reads it", False, False)
     out[("book", "reread-due")] = Cause(
         "tools/acquire_books.sh", "read by an older reader, its text on disk: the hourly job reads every due "
         "book with text on disk (book_queue.py --reread), its grid searches on the desktop", True, False)
-    out[("book", "borrow-queued")] = Cause(
-        "tools/acquire_books.sh", "unread, or its text lost: only a loan reads it, taken by the room "
-        "through tools/borrow_book_texts.py in book_queue.py --next order, while archive.org lends", True, False)
+    out[("book", "loan-only")] = Cause(
+        "tools/acquire_books.sh", "unread, or its text lost: only a loan reads it, and a lent book is not copied "
+        "for the site; a free copy files it", False, False)
     out[("book", "not-split")] = Cause(
         "tools/parse_penguin_book.py", "past the last puzzle the reader split: the estimate runs high, "
         "or the splitter missed leaves", True, False)
@@ -1179,12 +1180,12 @@ def books():
                 continue
             if book_queue.not_lendable(ident):
                 cause = "not-lendable"
-            elif stop and ("book", stop) in CAUSES:
+            elif stop and ("book", stop) in CAUSES and not book_queue.text_of(ident):
                 cause = stop  # the read stopped at the text: a loan refused
             elif due:
                 # A report from an older reader numbers its leaves that
                 # reader's way, so its rows are not this position's.
-                cause = "reread-due" if book_queue.text_of(ident) else "borrow-queued"
+                cause = "reread-due" if book_queue.text_of(ident) else "loan-only"
             elif p in rows:
                 cause = book_status(rows[p])
             elif split and p > split:
