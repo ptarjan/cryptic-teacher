@@ -19,6 +19,7 @@ one "<item>/<edition dir>" a line when that edition's folder (and its saved read
 Unset: every function here is a no-op."""
 import builtins
 import datetime
+import importlib
 import io
 import json
 import os
@@ -355,6 +356,24 @@ def _read_at(ledger):
     return last
 
 
+#: The readers of the one-page Gale PDFs, by the prefix of their units' names.
+PDF_READERS = {"mephisto": "gale_mephisto_read", "jumbo": "gale_jumbo_read", "tls": "gale_tls_read"}
+
+
+def pdf_done(rel, ledgers):
+    """Whether `rel` is a one-page Gale PDF whose own reader's ledger row says it is read (its read_done). Those
+    readers keep their rows apart from the filed ledgers; `ledgers` holds each one loaded once."""
+    kind, sep, name = rel.partition(":")
+    if not sep or kind not in PDF_READERS:
+        return False
+    if kind not in ledgers:
+        reader = importlib.import_module(PDF_READERS[kind])
+        ledgers[kind] = reader, reader.load_ledger(reader.STORE)
+    reader, rows = ledgers[kind]
+    row = rows.get(name)
+    return bool(row) and bool(reader.read_done(row))
+
+
 def saved_plan(plan_file):
     """(scans, reads, fetches) of the saved plan, without the reads a ledger row shows done since it was made,
     or since the unit's own reread cutoff ("again") where a fix landed later than the plan.
@@ -371,4 +390,6 @@ def saved_plan(plan_file):
     left = [u for u in reads
             if done["filed-gale.jsonl" if u.get("paper") == "gale" else "filed.jsonl"].get(u["rel"], "")
             <= max(since, u.get("again") or "")]
-    return scans, left, fetches
+    # The queue starts over from this plan at each code change (12-25: every ~30 min): 128 finished PDFs were read 4-5 times.
+    ledgers = {}
+    return scans, [u for u in left if not pdf_done(u["rel"], ledgers)], fetches
