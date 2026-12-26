@@ -29,8 +29,61 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-26",
+  "check": "40 entries, 98 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "PIGSWHISPER",
+    "sure": 97,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "GEUM",
+    "sure": 97,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "SAVE",
+    "sure": 98,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "PRECONSUMING",
+    "sure": 92,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "CLEAR",
+    "sure": 88,
+    "flag": false
+   },
+   "11-down": {
+    "answer": "CARCINOLOGY",
+    "sure": 97,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "CURL",
+    "sure": 97,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "CHIMES",
+    "sure": 96,
+    "flag": false
+   },
+   "32-down": {
+    "answer": "SEAR",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -43,6 +96,31 @@
    "clue": {
     "text": "Low hoggish talk, but all over very quickly.",
     "enumeration": "11"
+   },
+   "solution": "PIGSWHISPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Low hoggish talk",
+      "at": 0,
+      "meaning": "a very soft utterance, credited here to a farmyard animal"
+     },
+     {
+      "text": "all over very quickly",
+      "at": 22,
+      "meaning": "an old informal phrase for a very short space of time"
+     }
+    ],
+    "explanation": {
+     "surface": "Some coarse, greedy conversation comes to an end almost at once.",
+     "walkthrough": "Chambers gives the phrase both senses. 'Low' here means quiet, not vulgar.",
+     "definitionFit": "It is a very quiet murmur, taken literally as the sound of a hog, and also a dialect term for a mere instant."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Low"
+    }
    }
   },
   {
@@ -56,6 +134,54 @@
    "clue": {
     "text": "This is bad the endless contrary of wealth.",
     "enumeration": "5"
+   },
+   "solution": "ILLTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "contrary of wealth",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "bad",
+       "at": 8,
+       "gives": "ILL",
+       "note": "bad means ill, as in 'ill effects'"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endless",
+         "at": 16,
+         "note": "endless means lacking its end, so a final letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the",
+         "at": 12
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something bad is the never-ending opposite of riches.",
+     "walkthrough": "The critic John Ruskin coined the word as a counterpart to 'wealth', which is why an ordinary dictionary may lack it.",
+     "definitionFit": "Ruskin's coinage names the harm and misery that riches can cause, the reverse of well-being."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "endless"
+    }
    }
   },
   {
@@ -69,6 +195,35 @@
    "clue": {
     "text": "Havens found in the rose-gardens of Whitechapel?",
     "enumeration": "4"
+   },
+   "solution": "GEUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Havens found in the rose-gardens of Whitechapel?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Havens found in the rose-gardens of Whitechapel?",
+       "at": 0,
+       "note": "Whitechapel is in London's East End, where Cockneys drop or add an H; without it 'Havens' is a plant of the rose family"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There are peaceful refuges among the roses in London's East End.",
+     "walkthrough": "'Havens' looks like places of shelter. A Cockney speaker would mean 'avens', the common name for a group of plants in the rose family.",
+     "definitionFit": "This is the botanical genus of the avens, a member of the rose family."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Havens"
+    }
    }
   },
   {
@@ -82,6 +237,45 @@
    "clue": {
     "text": "More than warm this? All mainlands are anyhow",
     "enumeration": "12"
+   },
+   "solution": "SALAMANDRINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "More than warm this?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "All",
+       "at": 21,
+       "note": "all says that every one of the letters in question is to be used"
+      },
+      {
+       "text": "anyhow",
+       "at": 39,
+       "note": "anyhow means in a careless, disorderly way, so letters are thrown into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mainlands are",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Every continent, it seems, is rather hotter than this.",
+     "walkthrough": "The salamander was fabled to live in fire, so anything like one is at home in far more than warmth.",
+     "definitionFit": "The adjective describes the lizard-like creature fabled to live in flames, so it suggests extreme heat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mainlands"
+    }
    }
   },
   {
@@ -95,6 +289,39 @@
    "clue": {
     "text": "Here's the last letter but one — all false doctrine.",
     "enumeration": "6"
+   },
+   "solution": "HERESY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "all false doctrine",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Here's",
+       "at": 0
+      },
+      {
+       "words": "the last letter but one",
+       "at": 7,
+       "gives": "Y",
+       "note": "Y is the last letter but one of the alphabet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The writer's penultimate piece of correspondence is full of wrong teaching.",
+     "walkthrough": "'Letter' suggests something posted, but it belongs to the alphabet.",
+     "definitionFit": "It is a belief that the orthodox church condemns as untrue."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "letter"
+    }
    }
   },
   {
@@ -108,6 +335,12 @@
    "clue": {
     "text": "So I'm half gaga, like those unconscious types?",
     "enumeration": "6"
+   },
+   "solution": "IMAGOS",
+   "annotationWithheld": {
+    "why": "So I'm half gaga, like those unconscious types? (6): the letters are SO I'M plus half of GAGA in a new order, but the only word that could signal the shuffle is 'gaga', which also supplies the letters GA, so it does two jobs.",
+    "clue": "So I'm half gaga, like those unconscious types?",
+    "answer": "IMAGOS"
    }
   },
   {
@@ -121,6 +354,29 @@
    "clue": {
     "text": "Except husband!",
     "enumeration": "4"
+   },
+   "solution": "SAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Except",
+      "at": 0,
+      "meaning": "a preposition meaning 'but' or 'apart from'"
+     },
+     {
+      "text": "husband",
+      "at": 7,
+      "meaning": "as a verb, to husband means to use carefully or economise"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Husband' looks like a spouse, but it is a verb: to husband your resources is to be thrifty with them.",
+     "definitionFit": "As a preposition it means 'but for', and as a verb it means to be thrifty with resources."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "husband"
+    }
    }
   },
   {
@@ -134,6 +390,31 @@
    "clue": {
     "text": "Stoking up early may mean burning too soon.",
     "enumeration": "12"
+   },
+   "solution": "PRECONSUMING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stoking up early",
+      "at": 0,
+      "meaning": "stoking up can mean eating heartily, so this is eating ahead of time"
+     },
+     {
+      "text": "burning too soon",
+      "at": 26,
+      "meaning": "destroying by fire ahead of time"
+     }
+    ],
+    "explanation": {
+     "surface": "Fuelling the boiler too far ahead could waste the coal.",
+     "walkthrough": "'Stoking up' looks like feeding a fire, but it is also informal for filling yourself with food.",
+     "definitionFit": "To consume is either to eat or to destroy by fire, and the prefix puts it ahead of time."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Stoking"
+    }
    }
   },
   {
@@ -147,6 +428,41 @@
    "clue": {
     "text": "Promote various tricks in Northern land tenures.",
     "enumeration": "7"
+   },
+   "solution": "RUNRIGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Northern land tenures",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Promote",
+       "at": 0,
+       "gives": "RUN",
+       "note": "to promote an event or business can be to run it"
+      },
+      {
+       "words": "various tricks",
+       "at": 8,
+       "gives": "RIGS",
+       "note": "a rig is an old word for a prank or trick, here in the plural"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone pushes assorted dodges in the way property is held up north.",
+     "walkthrough": "The system belonged to Scotland and Ireland: each tenant held scattered strips of land that were not next to each other.",
+     "definitionFit": "These were Scottish holdings made up of separate strips of a shared field."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tricks"
+    }
    }
   },
   {
@@ -160,6 +476,40 @@
    "clue": {
     "text": "Ena's whistle might do a lot for the poor girl!",
     "enumeration": "11"
+   },
+   "solution": "WEALTHINESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a lot for the poor girl!",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "might do",
+       "at": 14,
+       "note": "might do suggests what the letters could make if they were put to another use"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ena's whistle",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl called Ena has a whistle that could improve her sad lot.",
+     "walkthrough": "'Poor' invites sympathy, but it is literal: the girl has no money.",
+     "definitionFit": "Riches would be a great deal for a girl who has no money."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "poor"
+    }
    }
   },
   {
@@ -173,6 +523,29 @@
    "clue": {
     "text": "Settle the bill, there's no difficulty in this.",
     "enumeration": "5"
+   },
+   "solution": "CLEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Settle the bill",
+      "at": 0,
+      "meaning": "to pay off a debt in full"
+     },
+     {
+      "text": "there's no difficulty in this",
+      "at": 17,
+      "meaning": "easy to understand or free of obstacles"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The first half is a verb, as with paying off a debt; the second describes something easy to follow.",
+     "definitionFit": "The verb means to pay off what is owed, and the adjective means plain or free of obstacles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Settle"
+    }
    }
   },
   {
@@ -186,6 +559,31 @@
    "clue": {
     "text": "Hard outside study? For the incipient oarsman?",
     "enumeration": "11"
+   },
+   "solution": "CARCINOLOGY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hard outside study?",
+      "at": 0,
+      "meaning": "the study of creatures whose outsides are hard shells"
+     },
+     {
+      "text": "For the incipient oarsman?",
+      "at": 20,
+      "meaning": "a beginner at rowing is said to 'catch a crab' when the oar jams in the water"
+     }
+    ],
+    "explanation": {
+     "surface": "A trainee rower faces some tough work out of doors.",
+     "walkthrough": "'Hard outside' is the shell of the creature studied. A learner in a boat 'catches a crab' by fouling an oar in the water.",
+     "definitionFit": "This is the science of crustaceans such as crabs, which have shells and which novice rowers 'catch'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Hard"
+    }
    }
   },
   {
@@ -199,6 +597,48 @@
    "clue": {
     "text": "He's too fast now the Latvian's out of the game.",
     "enumeration": "4"
+   },
+   "solution": "ROUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's too fast now",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "out of",
+       "at": 32,
+       "note": "out of means no longer in, so one run of letters leaves another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the game",
+       "at": 39,
+       "gives": "ROULETTE",
+       "note": "roulette is a gambling game played with a wheel and ball"
+      },
+      {
+       "words": "the Latvian",
+       "at": 18,
+       "gives": "LETT",
+       "note": "a Lett is a native of Latvia"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "With a Latvian player sent off, his opponent is too quick.",
+     "walkthrough": "'Fast' is about loose living, not speed, and the game is played in a casino.",
+     "definitionFit": "A dissolute man lives a 'fast' life of debauchery."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fast"
+    }
    }
   },
   {
@@ -213,6 +653,43 @@
     "text": "Viewed either way this wing isn't genuine or nice.",
     "enumeration": "5",
     "countFrom": "grid"
+   },
+   "solution": "ALULA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this wing isn't genuine or nice",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "palindrome",
+     "indicators": [
+      {
+       "text": "Viewed either way",
+       "at": 0,
+       "note": "seen from the left or from the right, the word looks the same"
+      }
+     ],
+     "parts": [
+      {
+       "words": "this wing isn't genuine or nice",
+       "at": 18,
+       "gives": "ALULA",
+       "note": "these definition words give the whole answer, and the answer is itself the palindrome: it reads the same from either end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "From whichever side you look, part of the building is a nasty fake.",
+     "walkthrough": "The bird's 'bastard wing' is a small group of feathers on its first digit. 'Bastard' can mean both not genuine and not nice.",
+     "definitionFit": "It is the technical name for a bird's bastard wing, and 'bastard' means spurious or unpleasant."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wing"
+    }
    }
   },
   {
@@ -226,6 +703,43 @@
    "clue": {
     "text": "Sounds an elusive person to make oiled once.",
     "enumeration": "5"
+   },
+   "solution": "ANELE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "make oiled once",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "ANELE",
+     "indicators": [
+      {
+       "text": "Sounds",
+       "at": 0,
+       "note": "sounds means the words are taken as they are heard, not as they are spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an elusive person",
+       "at": 7,
+       "gives": "ANEEL",
+       "note": "a slippery, evasive person is called an eel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hard to pin down was apparently once given a greasing.",
+     "walkthrough": "'Once' marks the word as archaic: Shakespeare's Ghost in Hamlet complains of dying 'unaneled', without the last anointing.",
+     "definitionFit": "It is an archaic verb for anointing someone, especially in the last rites."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "elusive"
+    }
    }
   },
   {
@@ -239,6 +753,39 @@
    "clue": {
     "text": "Battered van near Italian town.",
     "enumeration": "7"
+   },
+   "solution": "RAVENNA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Italian town",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Battered",
+       "at": 0,
+       "note": "battered means knocked out of shape, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "van near",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dented vehicle is parked close to a place in Italy.",
+     "definitionFit": "This city in north-east Italy is famous for its Byzantine mosaics."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Battered"
+    }
    }
   },
   {
@@ -252,6 +799,48 @@
    "clue": {
     "text": "Horsy actions, for example, in bushy environment.",
     "enumeration": "6"
+   },
+   "solution": "MANEGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Horsy actions",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 28,
+       "note": "in means one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bushy environment",
+       "at": 31,
+       "gives": "MANE",
+       "note": "a mane is a thick growth of hair round a neck"
+      },
+      {
+       "words": "for example",
+       "at": 15,
+       "gives": "EG",
+       "note": "e.g. is short for the Latin exempli gratia, for example"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People behave like horses, for instance, among the shrubs.",
+     "walkthrough": "The 'bushy environment' is hair, not shrubbery, and it suits a clue about horses.",
+     "definitionFit": "The word covers the training of horses and the movements they are taught in a riding school."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bushy"
+    }
    }
   },
   {
@@ -265,6 +854,34 @@
    "clue": {
     "text": "One of those bends Hamlet attributed to Hyperion!",
     "enumeration": "4"
+   },
+   "solution": "CURL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of those bends Hamlet attributed to Hyperion!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of those bends Hamlet attributed to Hyperion!",
+       "at": 0,
+       "note": "Hamlet, praising his dead father's looks, gives him the hair of the sun-god Hyperion, so the bends are in locks of hair"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hamlet blamed the Titan Hyperion for some twists in the road.",
+     "walkthrough": "In Act 3 Scene 4 Hamlet shows his mother a portrait of his father: 'See what a grace was seated on this brow; Hyperion's...'",
+     "definitionFit": "Hamlet speaks of the sun-god's wavy locks, and a single lock of that hair is a bend."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "bends"
+    }
    }
   },
   {
@@ -278,6 +895,31 @@
    "clue": {
     "text": "Jingle from Dickens?",
     "enumeration": "6"
+   },
+   "solution": "CHIMES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jingle",
+      "at": 0,
+      "meaning": "to ring as bells do"
+     },
+     {
+      "text": "from Dickens?",
+      "at": 7,
+      "meaning": "one of Charles Dickens's Christmas books, published in 1844"
+     }
+    ],
+    "explanation": {
+     "surface": "This seems to be Alfred Jingle, the rascally actor in The Pickwick Papers.",
+     "walkthrough": "Mr Jingle is a character in The Pickwick Papers, so the clue seems to want his name; he has to be split from his author.",
+     "definitionFit": "Bells that ring do this, and Dickens used the word in the title of his 1844 Christmas story about bells."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Jingle"
+    }
    }
   },
   {
@@ -291,6 +933,41 @@
    "clue": {
     "text": "So Bolivian customs can produce small change in Old England!",
     "enumeration": "5"
+   },
+   "solution": "OBOLI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "small change in Old England!",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "can produce",
+       "at": 20,
+       "note": "can produce means the words are able to yield something they already contain"
+      }
+     ],
+     "parts": [
+      {
+       "words": "So Bolivian customs",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "South American traditions can bring about a minor alteration in England long ago.",
+     "walkthrough": "'Change' is money. The coins are Greek by origin, but the name was also used in medieval England for a halfpenny.",
+     "definitionFit": "They were coins of little value, and medieval English accounts used the Latin name for halfpennies."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "change"
+    }
    }
   },
   {
@@ -304,6 +981,41 @@
    "clue": {
     "text": "Inevitable in the event of a poor lead?",
     "enumeration": "4"
+   },
+   "solution": "DEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inevitable in the event of a poor lead?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Inevitable in the event of a poor",
+       "at": 0,
+       "note": "this says what must come out when the letters are in a poor state, so they are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lead",
+       "at": 34
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A weak opening card brings an unavoidable result.",
+     "walkthrough": "The whole clue also works at the card table: nobody can lead, well or badly, until the cards have been given out.",
+     "definitionFit": "In a card game someone must hand out the cards before any player can lead, so it is unavoidable."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lead"
+    }
    }
   },
   {
@@ -317,6 +1029,49 @@
    "clue": {
     "text": "A sorry girl, showing unusual knowledge in treats.",
     "enumeration": "7"
+   },
+   "solution": "DOLORES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sorry girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 40,
+       "note": "in means one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "treats",
+       "at": 43,
+       "gives": "DOS",
+       "note": "dos are parties or social treats"
+      },
+      {
+       "words": "unusual knowledge",
+       "at": 22,
+       "gives": "LORE",
+       "note": "lore is a body of special or traditional knowledge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A repentant girl turns out to be oddly expert on sweets and outings.",
+     "walkthrough": "'Sorry' means sorrowful: the girl's name comes from the Spanish for 'sorrows', from a title of the Virgin Mary.",
+     "definitionFit": "This Spanish girl's name literally means 'sorrows'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sorry"
+    }
    }
   },
   {
@@ -328,8 +1083,42 @@
    },
    "length": 5,
    "clue": {
-    "text": "Box in which Zeus took to sky wards.",
+    "text": "Box in which Zeus took Io skywards.",
     "enumeration": "5"
+   },
+   "solution": "KIOSK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Box",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in which",
+       "at": 4,
+       "note": "in which says that the thing wanted lies within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Zeus took Io skywards",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The king of the gods carries his lover up to heaven in a crate.",
+     "walkthrough": "Io was a priestess loved by Zeus in Greek myth. The box could be a telephone box.",
+     "definitionFit": "A telephone box is one familiar example of this small booth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Box"
+    }
    }
   },
   {
@@ -343,6 +1132,45 @@
    "clue": {
     "text": "Nearly the end of the day at hand.",
     "enumeration": "4"
+   },
+   "solution": "NIGH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "at hand",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Nearly",
+       "at": 0,
+       "note": "nearly means not quite all, so the last letter is missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the end of the day",
+       "at": 7,
+       "gives": "NIGHT",
+       "note": "night comes when the day is over"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is almost bedtime.",
+     "walkthrough": "'Nearly' seems to be about the time, but it shortens a word.",
+     "definitionFit": "Something that is at hand is near in time or place."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Nearly"
+    }
    }
   },
   {
@@ -356,6 +1184,37 @@
    "clue": {
     "text": "How twelve if divided might seemingly all be off",
     "enumeration": "4"
+   },
+   "solution": "NOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How twelve",
+      "at": 0,
+      "note": "twelve o'clock in the middle of the day"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "NO ON",
+     "parts": [
+      {
+       "words": "if divided might seemingly all be off",
+       "at": 11,
+       "note": "cut in two, the word seems to say that nothing is running, so everything is switched off"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Splitting a dozen people up could apparently mean that nobody turns up.",
+     "walkthrough": "'Twelve' looks like a number to be divided by arithmetic, but it is a time, and the word for it is what gets divided.",
+     "definitionFit": "Twelve o'clock in the daytime is midday."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "divided"
+    }
    }
   },
   {
@@ -369,6 +1228,49 @@
    "clue": {
     "text": "Graft on a wing — for an antelope!",
     "enumeration": "6"
+   },
+   "solution": "IMPALA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an antelope!",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 6,
+       "note": "on means one piece is attached to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Graft",
+       "at": 0,
+       "gives": "IMP",
+       "note": "to imp is to graft new feathers into a hawk's wing, a falconry term"
+      },
+      {
+       "words": "a wing",
+       "at": 9,
+       "gives": "ALA",
+       "note": "ala is the Latin and biological word for a wing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A surgeon attaches a wing to a grazing animal.",
+     "walkthrough": "To imp is a falconer's term for mending a damaged wing by grafting in feathers, so 'Graft on a wing' suits it well.",
+     "definitionFit": "This graceful African animal is known for its great leaps."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Graft"
+    }
    }
   },
   {
@@ -382,6 +1284,46 @@
    "clue": {
     "text": "Joe whose city didn't quite make the grade.",
     "enumeration": "6"
+   },
+   "solution": "STALIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Joe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "didn't quite make the grade",
+       "at": 15,
+       "note": "the word 'grade', not quite complete, is what is missing from the end of the name"
+      }
+     ],
+     "parts": [
+      {
+       "words": "whose city",
+       "at": 4,
+       "gives": "STALINGRAD",
+       "note": "Stalingrad was the name of Volgograd from 1925 to 1961"
+      },
+      {
+       "gives": "GRAD"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Joe comes from a town that fell just short of the required standard.",
+     "walkthrough": "'Joe' sounds like any ordinary man, but he was a dictator nicknamed 'Uncle Joe'. 'Not quite the grade' is GRAD.",
+     "definitionFit": "The Soviet leader Joseph was nicknamed 'Uncle Joe' in wartime Britain."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Joe"
+    }
    }
   },
   {
@@ -395,6 +1337,42 @@
    "clue": {
     "text": "Divinity's the answer, with emphasis on existence.",
     "enumeration": "4"
+   },
+   "solution": "ISIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Divinity's the answer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "repeat",
+     "indicators": [
+      {
+       "text": "with emphasis on",
+       "at": 23,
+       "note": "emphasis can be made by saying a thing twice, so a piece is repeated"
+      }
+     ],
+     "parts": [
+      {
+       "words": "existence",
+       "at": 40,
+       "gives": "IS",
+       "note": "is states that something exists"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Theology will solve everything, and it stresses being alive.",
+     "walkthrough": "'Divinity' looks like the study of religion, but it is one particular deity.",
+     "definitionFit": "She was an ancient Egyptian goddess, the wife of Osiris."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Divinity"
+    }
    }
   },
   {
@@ -408,6 +1386,48 @@
    "clue": {
     "text": "Try some Labrador tea — the Editor has a pot outside:",
     "enumeration": "5"
+   },
+   "solution": "LEDUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Try some Labrador tea",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 45,
+       "note": "outside means one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a pot",
+       "at": 39,
+       "gives": "LUM",
+       "note": "a lum is a Scots word for a chimney, here taken as the pot on top"
+      },
+      {
+       "words": "the Editor",
+       "at": 24,
+       "gives": "ED",
+       "note": "ed. is the usual abbreviation for editor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The newspaper boss is serving a Canadian brew from a teapot in the open air.",
+     "walkthrough": "The pot belongs on a chimney, not a tea tray, and 'Labrador tea' is a shrub whose leaves were brewed.",
+     "definitionFit": "This is the botanical name of the shrub called Labrador tea, whose leaves are brewed for a drink."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pot"
+    }
    }
   },
   {
@@ -421,6 +1441,44 @@
    "clue": {
     "text": "No little bird to tell how many can play that game?",
     "enumeration": "6"
+   },
+   "solution": "TOUCAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No little bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "TOUCAN",
+     "indicators": [
+      {
+       "text": "to tell",
+       "at": 15,
+       "note": "to tell means to say, so the words are taken by ear"
+      }
+     ],
+     "parts": [
+      {
+       "words": "how many can play that game",
+       "at": 23,
+       "gives": "TWOCAN",
+       "note": "the saying is 'two can play at that game', a threat to pay someone back in kind"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is no secret informer to reveal the number of players.",
+     "walkthrough": "'A little bird told me' is the phrase in disguise. This bird is large, and most of its size seems to be bill.",
+     "definitionFit": "It is a sizeable tropical American bird with an enormous beak, so it is certainly not a small one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "little"
+    }
    }
   },
   {
@@ -434,6 +1492,49 @@
    "clue": {
     "text": "Big trunk for two articles and a bit more inside.",
     "enumeration": "5"
+   },
+   "solution": "AORTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Big trunk",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "more inside",
+       "at": 37,
+       "note": "more inside means a further piece is packed within"
+      }
+     ],
+     "parts": [
+      {
+       "words": "two articles",
+       "at": 14,
+       "gives": "AA",
+       "note": "a is the indefinite article, used twice here"
+      },
+      {
+       "words": "a bit",
+       "at": 31,
+       "gives": "ORT",
+       "note": "an ort is an old word for a scrap or leftover morsel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A large piece of luggage holds a couple of items with room for something else.",
+     "walkthrough": "The 'trunk' is not luggage or part of an elephant: anatomists use it for the main stem of a blood vessel.",
+     "definitionFit": "It is the body's main artery, the great trunk from which the others branch."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "trunk"
+    }
    }
   },
   {
@@ -447,6 +1548,59 @@
    "clue": {
     "text": "See! The contents of 17 ac, may look nasty.",
     "enumeration": "4"
+   },
+   "solution": "LOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "look nasty",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "See",
+       "at": 0,
+       "gives": "LO",
+       "note": "lo is an old exclamation meaning look or see"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "The contents of",
+         "at": 5,
+         "note": "contents are what lies inside, so the outer letters are removed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "17 ac",
+         "at": 21,
+         "gives": "CURL",
+         "note": "the solution at 17 across, a lock of hair"
+        },
+        {
+         "gives": "C"
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "What is found in the other entry might appear unpleasant.",
+     "walkthrough": "'See' is a command to look, as in 'lo and behold'.",
+     "definitionFit": "To scowl or appear threatening is to have a nasty look, as a stormy sky does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "contents"
+    }
    }
   },
   {
@@ -460,6 +1614,66 @@
    "clue": {
     "text": "Those jerks-throwing meat about in Sabbath School!",
     "enumeration": "6"
+   },
+   "solution": "SPASMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Those jerks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 32,
+       "note": "in means one piece is inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sabbath School",
+       "at": 35,
+       "gives": "SS",
+       "note": "SS is an abbreviation for Sunday School, held on the Sabbath"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "throwing",
+         "at": 12,
+         "note": "throwing suggests that letters are tossed into a new order"
+        },
+        {
+         "text": "about",
+         "at": 26,
+         "note": "about here means here and there, adding to the disorder"
+        }
+       ],
+       "parts": [
+        {
+         "words": "meat",
+         "at": 21,
+         "gives": "SPAM",
+         "note": "Spam is a brand of tinned pork"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some louts are having a food fight at Sunday School.",
+     "walkthrough": "'Jerks' looks like an insult for badly behaved people, but these are movements.",
+     "definitionFit": "Sudden involuntary twitches of the muscles are jerks."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "jerks"
+    }
    }
   },
   {
@@ -473,6 +1687,42 @@
    "clue": {
     "text": "Springs back as you'd expect from a river-eel.",
     "enumeration": "4"
+   },
+   "solution": "SNIG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a river-eel",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back as you'd expect",
+       "at": 8,
+       "note": "back means going in the opposite direction, so the letters run the other way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Springs",
+       "at": 0,
+       "gives": "GINS",
+       "note": "a spring, or springe, is a snare, and gins are snares or traps"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The slippery fish leaps away just as it usually does.",
+     "walkthrough": "'Springs' looks like a verb of leaping, but it is a plural noun for snares.",
+     "definitionFit": "This is a dialect name for a young or small freshwater eel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Springs"
+    }
    }
   },
   {
@@ -486,6 +1736,31 @@
    "clue": {
     "text": "It keeps the cock safe tho' unusually withered.",
     "enumeration": "4"
+   },
+   "solution": "SEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It keeps the cock safe",
+      "at": 0,
+      "meaning": "the catch in a gun's lock that holds the hammer back until the trigger is pulled"
+     },
+     {
+      "text": "unusually withered",
+      "at": 28,
+      "meaning": "a rare, poetic adjective for dried up"
+     }
+    ],
+    "explanation": {
+     "surface": "Something protects the rooster even though it has shrivelled up.",
+     "walkthrough": "The 'cock' is the hammer of a gun, not a bird. 'Unusually' warns that the adjective is rare.",
+     "definitionFit": "It is the catch that holds a gun's hammer at cock, and also a literary adjective for dry and shrivelled."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cock"
+    }
    }
   },
   {
@@ -499,6 +1774,40 @@
    "clue": {
     "text": "Strange status of a lord in an old book of rules:",
     "enumeration": "7"
+   },
+   "solution": "ORDINAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an old book of rules",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Strange status of",
+       "at": 0,
+       "note": "a strange status is an odd state, so letters are arranged abnormally"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a lord in",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A peer has a peculiar rank in an ancient manual.",
+     "walkthrough": "It looks like a number word, but it is also the name of a church book.",
+     "definitionFit": "It was a book of rules for church services, and the name is still used for the form for ordaining clergy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "status"
+    }
    }
   },
   {
@@ -512,6 +1821,42 @@
    "clue": {
     "text": "Odd to find bleaching vats in an early Socialist's possession.",
     "enumeration": "5"
+   },
+   "solution": "KIERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bleaching vats",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Odd to find",
+       "at": 0,
+       "note": "odd means not in the normal arrangement, so letters change places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an early Socialist's possession",
+       "at": 30,
+       "gives": "KEIRS",
+       "note": "Keir Hardie was a founder of Britain's Labour Party, and what is his is Keir's"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is strange that a pioneer of the Left should own laundry equipment.",
+     "walkthrough": "Keir Hardie was one of the first Labour members of the British Parliament.",
+     "definitionFit": "They are large tubs in which cloth is boiled and bleached."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "possession"
+    }
    }
   },
   {
@@ -525,6 +1870,49 @@
    "clue": {
     "text": "Cherry's wild as Pat's not acting in the pageant!",
     "enumeration": "4"
+   },
+   "solution": "GEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cherry's wild",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "not acting in",
+       "at": 23,
+       "note": "not acting in means taking no part, so certain letters are left out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the pageant",
+       "at": 37,
+       "gives": "PAGEANT",
+       "note": "the word pageant itself supplies these letters"
+      },
+      {
+       "words": "Pat",
+       "at": 17,
+       "gives": "PAT",
+       "note": "the name Pat supplies the letters to be lost"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl called Cherry is furious that Pat has no role in the show.",
+     "walkthrough": "'Cherry' looks like an angry girl, but it is a tree and 'wild' means uncultivated.",
+     "definitionFit": "It is a name for the European wild cherry tree."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Cherry"
+    }
    }
   },
   {
@@ -538,6 +1926,48 @@
    "clue": {
     "text": "Bloodthirsty females perhaps sting back in Aberdeen.",
     "enumeration": "5"
+   },
+   "solution": "GNATS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bloodthirsty females perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 35,
+       "note": "back means going the opposite way, so letters are read from the far end"
+      },
+      {
+       "text": "in Aberdeen",
+       "at": 40,
+       "note": "Aberdeen is a Scottish city, so a word in Scots is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sting",
+       "at": 29,
+       "gives": "STANG",
+       "note": "stang is a Scots and dialect word for sting"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Murderous women may be taking their revenge in a Scottish city.",
+     "walkthrough": "Among these insects only the female bites for blood.",
+     "definitionFit": "In these small flies it is the female that sucks blood."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "females"
+    }
    }
   },
   {
@@ -552,6 +1982,12 @@
     "text": "South America full of young sheep with do weight",
     "enumeration": "11",
     "countFrom": "grid"
+   },
+   "solution": "STEGANOGRAM",
+   "annotationWithheld": {
+    "why": "South America full of young sheep with do weight (11): the wordplay is S.A. round TEG, then NO ('do' looks like a misread 'no') and GRAM, which uses every word; the definition (something like 'secret writing') is missing, so the clue is cut short, and there is no scan to read it from.",
+    "clue": "South America full of young sheep with do weight",
+    "answer": "STEGANOGRAM"
    }
   }
  ]
