@@ -526,7 +526,9 @@ class Log:
         least that old) all held work queued at a width of STARVED_MIN or more, and the mean in-flight runs
         stayed under STARVED_SHARE of the mean width. Unlike "short" this is an average, not the latest line,
         so a pool that refills between launch windows is not woken for. Queued means queued for home: with none
-        of its own home is idle by design, and the same is asked of the cloud, for the puzzles that wait for it."""
+        of its own home is idle by design, and the same is asked of the cloud, for the puzzles that wait for it.
+        The width counts only as far as the queue could fill it: runs going plus puzzles waiting. A queue that
+        has nearly run out leaves slots empty through no fault."""
         def over(hist):
             """(the samples, their means) over the last STARVED_S; none when there are too few to say."""
             old = [p for p in hist if p[0] < now - STARVED_S]
@@ -536,12 +538,14 @@ class Log:
             return base, [sum(col) / len(base) for col in zip(*base)]
         base, mean = over(self.pool_hist)
         cloud, there = over(self.cloud_hist)
-        if base and cloud and all(p[4] > 0 for p in base) and there[1] < STARVED_SHARE * there[2]:
-            return (True, f"starved: the cloud ran {there[1]:.1f} of {there[2]:.1f} runs wanted over the last {STARVED_S // 60} min, "
+        wanted = min(there[2], there[1] + mean[4]) if base and cloud else 0
+        if base and cloud and all(p[4] > 0 for p in base) and there[1] < STARVED_SHARE * wanted:
+            return (True, f"starved: the cloud ran {there[1]:.1f} of {wanted:.1f} runs wanted over the last {STARVED_S // 60} min, "
                     f"with {self.pool[3]} puzzles waiting for it", [f"cloud: {self.cloud[1]}", self.pool_raw], "")
         if not base or any(p[3] <= 0 for p in base) or min(p[1] for p in base) < STARVED_MIN:
             return False, "", [], "the runs have work again, or none is left for them"
-        width, live = mean[1], mean[2]
+        live = mean[2]
+        width = min(mean[1], live + mean[3])
         bad = live < STARVED_SHARE * width
         return (bad, f"starved: live runs averaged {live:.1f} of a planned width of {width:.1f} over the last "
                 f"{STARVED_S // 60} min, with work queued (the launch loop is the limit)",
