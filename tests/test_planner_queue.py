@@ -240,7 +240,7 @@ def cold_hold_self_test():
 def reread_waiting_self_test():
     """A puzzle listed for a solution reread is put off until its edition's ledger row is read after the fix, then
     back by itself; an unlisted one, a hand request and one with no ledger row are never put off."""
-    ids = sorted(json.loads((Path(__file__).resolve().parent / "data" / "wrong_answers_unsure.json").read_text()))
+    ids = sorted(json.loads((pp.REPO / "tools" / "data" / "wrong_answers_unsure.json").read_text()))
     a, b = ids[0], ids[1]
     rows = [{"id": i} for i in (a, b, "nobody-1", "nobody-2")]
     old, new = {"readAt": "2000-01-01T00:00:00+00:00"}, {"readAt": "2099-01-01T00:00:00+00:00"}
