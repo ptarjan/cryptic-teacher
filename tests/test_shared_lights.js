@@ -12,8 +12,7 @@
 const path = require("path");
 const ROOT = path.resolve(__dirname, "..");
 const app = require("../tools/app_src").read(ROOT);
-let failures = 0;
-const check = (ok, msg) => { console.log((ok ? "ok   " : "FAIL ") + msg); if (!ok) failures++; };
+const { plain: check, fails } = require("./_check.js");
 
 const src = (app.match(/function sharedPick\(ids, keep, startsHere\) \{[\s\S]*?\n  \}/) || [])[0];
 check(!!src, "app.js defines sharedPick");
@@ -33,4 +32,4 @@ check(/c\.shares\[e\.direction\] = c\.shares\[e\.direction\] \|\| \[c\[e\.direct
 check(/if \(all\) id = sharedPick\(all, sharedKeep,/.test(app), "gridEntry asks sharedPick on a shared square");
 check(/sharedKeep = e\.vid \? e\.base : entryId\(e\);/.test(app), "picking a clue off the list makes it the answer a shared square keeps");
 
-process.exit(failures ? 1 : 0);
+process.exit(fails.length ? 1 : 0);

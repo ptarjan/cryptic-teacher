@@ -10,8 +10,7 @@
 "use strict";
 const { boot } = require("../tools/fake_dom.js");
 
-let failures = 0;
-const check = (ok, msg) => { console.log((ok ? "ok   " : "FAIL ") + msg); if (!ok) failures++; };
+const { plain: check, fails } = require("./_check.js");
 
 const ID = "cryptic-30066";
 
@@ -78,5 +77,5 @@ function open(kind) {
     "(mirror) a puzzle with every answer confirmed has no note and no badge");
 }
 
-console.log(failures ? `${failures} FAILED` : "unverified note: all checks passed");
-process.exit(failures ? 1 : 0);
+console.log(fails.length ? `${fails.length} FAILED` : "unverified note: all checks passed");
+process.exit(fails.length ? 1 : 0);

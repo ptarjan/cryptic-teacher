@@ -8,8 +8,7 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 
-let failures = 0;
-const check = (cond, msg) => { if (!cond) { failures++; console.error("FAIL:", msg); } };
+const { quiet: check, fails } = require("./_check.js");
 
 const ROOT = fs.mkdtempSync(path.join(os.tmpdir(), "smoke-shed-"));
 fs.mkdirSync(path.join(ROOT, "puzzles"));
@@ -54,5 +53,5 @@ check(!T.corpus.some((p) => /^(old|new|edited)-/.test(p.id)), "and is not report
 check(!storage["ct:old-1"] && storage["ct:pushed-1"], "and has no save left for the picker to load it by");
 fs.rmSync(ROOT, { recursive: true });
 
-console.log(failures ? `${failures} failure(s)` : "ok: a late smoke slice sheds its backlog only");
-process.exit(failures ? 1 : 0);
+console.log(fails.length ? `${fails.length} failure(s)` : "ok: a late smoke slice sheds its backlog only");
+process.exit(fails.length ? 1 : 0);

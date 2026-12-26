@@ -11,8 +11,7 @@ const path = require("path");
 
 const ROOT = path.resolve(__dirname, "..");
 const SRC = fs.readFileSync(path.join(ROOT, "reader.js"), "utf8");
-const fails = [];
-const assert = (ok, msg) => { if (!ok) fails.push(msg); };
+const { noted: assert, fails } = require("./_check.js");
 
 // A page with a controllable clock, focus and visibility.
 function page({ webdriver = false, ua = "Mozilla/5.0 (Windows NT 10.0) Chrome/131.0", languages = ["en-GB"],

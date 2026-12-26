@@ -25,6 +25,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 import worker from "../sync/worker.js";
 import { reindex } from "../tools/reindex.js";
+import { plain as check, fails } from "./_check.js";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 // Generated and untracked: rebuilt from the puzzle files before it is read, the
@@ -36,12 +37,6 @@ const INDEX = JSON.parse(fs.readFileSync(path.join(ROOT, "puzzles/index.json"), 
 
 const b64url = (bytes) => Buffer.from(bytes).toString("base64")
   .replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-
-let failures = 0;
-const check = (ok, msg) => {
-  console.log((ok ? "ok   " : "FAIL ") + msg);
-  if (!ok) failures++;
-};
 
 // A subscriber's real keys and a real VAPID pair, so sync/webpush.js does the
 // whole derivation rather than being handed something it rejects.
@@ -164,5 +159,5 @@ check(to("quiet") === 2, "and a paper un-ticked while its puzzle waited is dropp
 check(JSON.stringify(heldNow()) === "[]", "leaving nothing behind on the queue");
 
 Date.now = realNow;
-console.log(failures ? `\n${failures} FAILURE(S)` : "\nPUSH HOLD TEST PASSED");
-process.exit(failures ? 1 : 0);
+console.log(fails.length ? `\n${fails.length} FAILURE(S)` : "\nPUSH HOLD TEST PASSED");
+process.exit(fails.length ? 1 : 0);

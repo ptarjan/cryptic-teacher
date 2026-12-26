@@ -23,8 +23,7 @@ const fs = require("fs");
 const path = require("path");
 const { boot, ROOT } = require("../tools/fake_dom.js");
 
-let failures = 0;
-const check = (ok, msg) => { console.log((ok ? "ok   " : "FAIL ") + msg); if (!ok) failures++; };
+const { plain: check, fails } = require("./_check.js");
 const entryId = (e) => e.number + "-" + e.direction;
 const tag = (e) => e.number + (e.direction === "across" ? "A" : "D");
 const ID = "quiptic-1396";
@@ -78,5 +77,5 @@ const head = html.slice(0, html.indexOf("</head>"));
 check(/history\.scrollRestoration\s*=\s*"manual"/.test(head),
   "noBrowserRestore: index.html's head sets history.scrollRestoration to manual");
 
-if (failures) { console.log(failures + " failure(s)"); process.exit(1); }
+if (fails.length) { console.log(fails.length + " failure(s)"); process.exit(1); }
 console.log("all passed");

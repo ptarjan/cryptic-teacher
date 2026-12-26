@@ -4,8 +4,7 @@
    the next free question up. */
 "use strict";
 const src = require("../tools/app_src").read(__dirname + "/..");
-let failures = 0;
-const check = (ok, msg) => { console.log((ok ? "ok   " : "FAIL ") + msg); if (!ok) failures++; };
+const { plain: check, fails } = require("./_check.js");
 
 const a = src.indexOf("  const nextPiece"), b = src.indexOf("  // The pieces bought outright");
 const code = src.slice(a, b);
@@ -41,4 +40,4 @@ check(/helpTarget\(e\)/.test(sq) && /guessAsk\(e, t\.rung, t\.step\)/.test(sq) &
 const rp = src.slice(src.indexOf("  function renderHintPanel"), src.indexOf("const tellT ="));
 check(/standingQuestion\(e\)/.test(rp) && rp.indexOf("standingQuestion(e)") < rp.indexOf("chosen = !finished"),
   "renderHintPanel puts the due question up before deciding on a Show me card");
-process.exit(failures ? 1 : 0);
+process.exit(fails.length ? 1 : 0);

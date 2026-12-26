@@ -37,11 +37,7 @@
 // An entry's id, "<number>-<direction>": the puzzle file stores none.
 const entryId = (e) => e.number + "-" + e.direction;
 
-let failures = 0;
-const check = (ok, msg) => {
-  console.log((ok ? "ok   " : "FAIL ") + msg);
-  if (!ok) failures++;
-};
+const { plain: check, fails } = require("./_check.js");
 
 const IDLE_MS = 5 * 60 * 1000;
 const KEY = "ct:cryptic-30066";
@@ -139,5 +135,5 @@ withStubbedClock((advance) => {
       + "which is exactly what resumeTiming exists to prevent — grew by " + grew + "ms");
 });
 
-console.log(failures ? `\n${failures} FAILURE(S)` : "\nSOLVE CLOCK TEST PASSED");
-process.exit(failures ? 1 : 0);
+console.log(fails.length ? `\n${fails.length} FAILURE(S)` : "\nSOLVE CLOCK TEST PASSED");
+process.exit(fails.length ? 1 : 0);

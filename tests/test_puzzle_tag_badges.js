@@ -11,8 +11,7 @@
 "use strict";
 const { boot } = require("../tools/fake_dom.js");
 
-let failures = 0;
-const check = (ok, msg) => { console.log((ok ? "ok   " : "FAIL ") + msg); if (!ok) failures++; };
+const { plain: check, fails } = require("./_check.js");
 
 const TAGGED = "independent-9740";   // a quintuple pangram
 const PLAIN = "cryptic-30066";
@@ -66,4 +65,4 @@ const PLAIN = "cryptic-30066";
     .some((k) => k !== "double-pangram" && info[k] && info[k].implies === "pangram")).length,
     "the pangram filter includes the doubles and up");
 }
-process.exit(failures ? 1 : 0);
+process.exit(fails.length ? 1 : 0);

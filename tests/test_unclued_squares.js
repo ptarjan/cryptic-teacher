@@ -16,8 +16,7 @@ const { boot } = require("../tools/fake_dom.js");
 
 const ID = "cyclops-511";
 const KEY = "ct:" + ID;
-let failures = 0;
-const check = (ok, msg) => { console.log((ok ? "ok   " : "FAIL ") + msg); if (!ok) failures++; };
+const { plain: check, fails } = require("./_check.js");
 
 function open(storage) {
   const d = boot({ query: "?p=" + ID, storage });
@@ -80,5 +79,5 @@ const entrySquares = (p) => {
   check(only.size > 0, "sanity: the entries cover squares");
 }
 
-if (failures) { console.error(failures + " failure(s)"); process.exit(1); }
+if (fails.length) { console.error(fails.length + " failure(s)"); process.exit(1); }
 console.log("unclued squares: all checks passed");

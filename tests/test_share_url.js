@@ -25,12 +25,7 @@
 "use strict";
 const { boot } = require("../tools/fake_dom.js");
 
-let failures = 0;
-const check = (ok, msg) => {
-  console.log((ok ? "ok   " : "FAIL ") + msg);
-  if (!ok) failures++;
-  return ok;
-};
+const { plain: check, fails } = require("./_check.js");
 
 const HOME = "https://cryptic.paultarjan.com/";
 
@@ -184,5 +179,5 @@ const where = (bar) => {
   }
 }
 
-if (failures) { console.log(`${failures} failure(s)`); process.exit(1); }
+if (fails.length) { console.log(`${fails.length} failure(s)`); process.exit(1); }
 console.log("all share-url checks passed");

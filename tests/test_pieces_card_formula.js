@@ -12,11 +12,7 @@ const { boot } = require("../tools/fake_dom.js");
 
 const ID = "genius-273";
 
-let failures = 0;
-const check = (ok, msg) => {
-  console.log((ok ? "ok   " : "FAIL ") + msg);
-  if (!ok) failures++;
-};
+const { plain: check, fails } = require("./_check.js");
 
 const d = boot({ query: "?p=" + ID, storage: { "ct:nux": "9" } });
 const reg = d.registry;
@@ -63,4 +59,4 @@ check(/<span class="formula-chip last"[^>]*>/.test(body()) && !/data-piece="0"/.
 check(!/aria-label="Show me: Pieces"[^>]*>[^<]*1 hint/.test(body()) && !/>Show me \u00b7 1 hint</.test(body()),
   "and its Show me is free: it opens the shape alone");
 
-process.exit(failures ? 1 : 0);
+process.exit(fails.length ? 1 : 0);

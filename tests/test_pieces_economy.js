@@ -18,8 +18,7 @@ const { boot } = require("../tools/fake_dom.js");
 
 const ID = "timesquick-3468";
 const entryId = (e) => e.number + "-" + e.direction;
-let failures = 0;
-const check = (ok, msg) => { console.log((ok ? "ok   " : "FAIL ") + msg); if (!ok) failures++; return !!ok; };
+const { plain: check, fails } = require("./_check.js");
 
 function open() {
   const d = boot({ query: "?p=" + ID, storage: { "ct:nux": "9" }, twoTap: true });
@@ -101,5 +100,5 @@ const find = (t, answer) => t.puz.entries.find((e) => String(e.solution).replace
   }
 }
 
-console.log(failures ? `${failures} FAILURE(S)` : "all passed");
-process.exit(failures ? 1 : 0);
+console.log(fails.length ? `${fails.length} FAILURE(S)` : "all passed");
+process.exit(fails.length ? 1 : 0);

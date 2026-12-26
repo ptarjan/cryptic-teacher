@@ -25,8 +25,7 @@
 const { execFileSync } = require("child_process");
 const { boot } = require("../tools/fake_dom.js");
 
-let failures = 0;
-const check = (ok, msg) => { console.log((ok ? "ok   " : "FAIL ") + msg); if (!ok) failures++; };
+const { plain: check, fails } = require("./_check.js");
 
 {
   const out = execFileSync("python3", ["-c", `
@@ -203,4 +202,4 @@ const withReprint = (idx) => {
     "filtering on the book lists the reprint row with the book's year: "
     + (row ? row.children[0].innerHTML.slice(0, 160) : "no row"));
 }
-process.exit(failures ? 1 : 0);
+process.exit(fails.length ? 1 : 0);

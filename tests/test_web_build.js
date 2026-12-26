@@ -18,8 +18,7 @@ const { RETIRED, outputs, stripHtml } = require("../tools/web_build.js");
 const { boot } = require("../tools/fake_dom.js");
 
 const ROOT = path.join(__dirname, "..");
-let failures = 0;
-const check = (ok, msg) => { console.log((ok ? "ok   " : "FAIL ") + msg); if (!ok) failures++; };
+const { plain: check, fails } = require("./_check.js");
 
 // Each token's text, marked when a line break comes before it.
 function tokens(code) {
@@ -70,4 +69,4 @@ const tags = (page) => page.replace(/<!--[\s\S]*?-->/g, "").replace(/<(script|st
   .match(/<[^>]+>/g);
 check(same(tags(html), tags(small)), "and the same tags");
 
-process.exit(failures ? 1 : 0);
+process.exit(fails.length ? 1 : 0);

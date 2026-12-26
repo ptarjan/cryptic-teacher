@@ -14,11 +14,7 @@ const { boot } = require("../tools/fake_dom.js");
 
 const ID = "genius-273";
 
-let failures = 0;
-const check = (ok, msg) => {
-  console.log((ok ? "ok   " : "FAIL ") + msg);
-  if (!ok) failures++;
-};
+const { plain: check, fails } = require("./_check.js");
 
 const d = boot({ query: "?p=" + ID, storage: { "ct:nux": "9" } });
 const reg = d.registry;
@@ -89,4 +85,4 @@ check(body().includes('class="hint-step guess"'), "hint-body holds the question 
 check(/Which words give the \d+-letter piece\?/.test(body()) && !/Which words give [A-Z]+\?/.test(body()),
   "the pieces question names the piece's length, never its letters: " + prompt());
 
-process.exit(failures ? 1 : 0);
+process.exit(fails.length ? 1 : 0);

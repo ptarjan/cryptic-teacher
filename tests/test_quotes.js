@@ -13,8 +13,7 @@ const path = require("path");
 const { execFileSync } = require("child_process");
 const { curl } = require("../quotes.js");
 
-let failures = 0;
-const check = (ok, msg) => { console.log((ok ? "ok   " : "FAIL ") + msg); if (!ok) failures++; };
+const { plain: check, fails } = require("./_check.js");
 
 // One table for both implementations: tools/quotes.py's curl must agree.
 const CASES = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "tools", "quotes_cases.json"), "utf8"));
@@ -49,5 +48,5 @@ const shown = row ? row.querySelector(".clue-text").innerHTML : "";
 check(shown.indexOf("Man’s “best” friend, ’tis said") >= 0, "the clue list shows the clue curled: " + shown);
 check(!/&#39;|&quot;/.test(shown), "and no straight quote is left in it");
 
-if (failures) { console.error(`\n${failures} failure(s)`); process.exit(1); }
+if (fails.length) { console.error(`\n${fails.length} failure(s)`); process.exit(1); }
 console.log("\nquotes: all checks passed");

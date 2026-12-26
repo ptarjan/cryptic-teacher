@@ -6,8 +6,7 @@
    unavailable (private mode: any other error) nothing is shown. Nothing here
    reaches the network. */
 "use strict";
-let failures = 0;
-const check = (ok, msg) => { console.log((ok ? "ok   " : "FAIL ") + msg); if (!ok) failures++; };
+const { plain: check, fails } = require("./_check.js");
 
 const entryId = (e) => e.number + "-" + e.direction;
 function scenario(err) {
@@ -33,5 +32,5 @@ check(/can't be saved/.test((toasts[0] && toasts[0].textContent) || ""), "the no
 d = scenario(new Error("SecurityError"));
 check((d.registry["toasts"].children || []).length === 0, "unavailable storage stays silent");
 
-console.log(failures ? `\n${failures} FAILURE(S)` : "\nSTORAGE FULL TEST PASSED");
-process.exit(failures ? 1 : 0);
+console.log(fails.length ? `\n${fails.length} FAILURE(S)` : "\nSTORAGE FULL TEST PASSED");
+process.exit(fails.length ? 1 : 0);

@@ -13,6 +13,7 @@
    time), so it is checked by verifying the signature it produced and reading
    the claims back out. */
 import { encryptWith, vapidHeader, bytesToB64url, b64urlToBytes } from "../sync/webpush.js";
+import { gotWant as check, fails } from "./_check.js";
 
 const V = {
   plaintext: "When I grow up, I want to be a watermelon",
@@ -26,13 +27,6 @@ const V = {
   body: "DGv6ra1nlYgDCS1FRnbzlwAAEABBBP4z9KsN6nGRTbVYI_c7VJSPQTBtkgcy27ml" +
         "mlMoZIIgDll6e3vCYLocInmYWAmS6TlzAC8wEqKK6PBru3jl7A_yl95bQpu6cVPT" +
         "pK4Mqgkf1CXztLVBSt2Ks3oZwbuwXPXLWyouBWLVWGNWQexSgSxsj_Qulcy4a-fN",
-};
-
-let failed = 0;
-const check = (name, got, want) => {
-  if (got === want) return console.log(`ok   ${name}`);
-  failed++;
-  console.log(`FAIL ${name}\n  got  ${got}\n  want ${want}`);
 };
 
 async function senderKeyPair() {
@@ -72,4 +66,4 @@ check("the signature verifies against the public key",
       await crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, vapid.publicKey,
                                  b64urlToBytes(sig), new TextEncoder().encode(`${h}.${p}`)), true);
 
-process.exit(failed ? 1 : 0);
+process.exit(fails.length ? 1 : 0);

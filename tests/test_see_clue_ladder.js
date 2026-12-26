@@ -20,8 +20,7 @@ const lifted = new Function("esc", "cpToIdx", "CTQuotes",
 // LABELS as an argument, as ladderSteps passes it: the app has no LABELS in scope here.
 const seeClueSteps = (ann) => lifted(ann, LABELS);
 
-let failures = 0;
-const check = (ok, msg) => { console.log((ok ? "ok   " : "FAIL ") + msg); if (!ok) failures++; };
+const { plain: check, fails } = require("./_check.js");
 
 const ann = { seeClue: "10-across", seeClueText: "He practises multiple 15", seeAt: [[22, 24]],
               answer: "MARRYING", type: [], blocks: [] };
@@ -51,5 +50,5 @@ const two = seeClueSteps({ seeClue: "5-down", seeClueText: "Its 19 across is 1 a
 check(two[0].html.includes('<mark class="def">19 across</mark>') && !two[0].html.includes("<mark class=\"def\">1 across"),
   "only this light's own number is marked");
 
-if (failures) { console.log(failures + " failed"); process.exit(1); }
+if (fails.length) { console.log(fails.length + " failed"); process.exit(1); }
 console.log("all passed");

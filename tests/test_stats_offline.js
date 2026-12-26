@@ -6,8 +6,7 @@
      node tests/test_stats_offline.js */
 "use strict";
 const src = require("../tools/app_src").read(__dirname + "/..");
-let failures = 0;
-const check = (ok, msg) => { console.log((ok ? "ok   " : "FAIL ") + msg); if (!ok) failures++; };
+const { plain: check, fails } = require("./_check.js");
 
 // ---- 1. saveOffline: nothing finished is dropped; a lost finished file is asked for again
 {
@@ -74,5 +73,5 @@ function stats() {
   api.whenStartedLoaded(() => { done++; }, false);
   check(done === 1 && asked.join() === "held", "offline, only the held puzzle is asked for: " + asked);
   check(api.missing() === 2, "and the two it could not read are counted for the panel's note: " + api.missing());
-  process.exit(failures ? 1 : 0);
+  process.exit(fails.length ? 1 : 0);
 }

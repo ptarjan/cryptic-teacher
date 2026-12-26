@@ -11,8 +11,7 @@
 //     node tests/test_phone_scroll.js
 "use strict";
 const { withPhone } = require("../tools/mobile_browser.js");
-const fails = [];
-const assert = (ok, msg) => { if (!ok) fails.push(msg); };
+const { noted: assert, fails } = require("./_check.js");
 
 (async () => {
   const ran = await withPhone(async ({ goto, ev, until, sleep, swipe, send }) => {

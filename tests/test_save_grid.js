@@ -14,11 +14,7 @@ const CTMerge = require("../sync/merge.js");
 const entryId = (e) => e.number + "-" + e.direction;
 const ID = "cryptic-30066", KEY = "ct:" + ID;
 
-let failures = 0;
-const check = (ok, msg) => {
-  console.log((ok ? "ok   " : "FAIL ") + msg);
-  if (!ok) failures++;
-};
+const { plain: check, fails } = require("./_check.js");
 
 // Boots with `seed` as this puzzle's save, types the first letter of a clue
 // that does not cross `at`, and returns what was written.
@@ -86,5 +82,5 @@ const save = (letters, extra) => Object.assign({ letters, letterAt: {}, updated:
   check(!("grid" in CTMerge.mergePuzzle(save({}), save({}))), "no fingerprint on either side writes none");
 }
 
-console.log(failures ? `\n${failures} FAILURE(S)` : "\nSAVE GRID TEST PASSED");
-process.exit(failures ? 1 : 0);
+console.log(fails.length ? `\n${fails.length} FAILURE(S)` : "\nSAVE GRID TEST PASSED");
+process.exit(fails.length ? 1 : 0);

@@ -7,8 +7,7 @@
 const src = require("../tools/app_src").read(__dirname + "/..");
 const a = src.indexOf("  const NET_WAIT_MS"), b = src.indexOf("  // The text in a .gz's bytes.");
 const code = src.slice(a, b);
-let failures = 0;
-const check = (ok, msg) => { console.log((ok ? "ok   " : "FAIL ") + msg); if (!ok) failures++; };
+const { plain: check, fails } = require("./_check.js");
 
 // Deterministic clock: timers run only when the test says so.
 function world(fetchImpl) {
@@ -51,5 +50,5 @@ const tick = () => new Promise((ok) => setImmediate(ok));
   w.api.loadPuzzle("p1", () => { done++; });
   await tick(); await tick(); await tick();
   check(done === 1 && w.api.puzzleLoad.p1 === 1, "an answered 404 settles the puzzle as missing");
-  process.exit(failures ? 1 : 0);
+  process.exit(fails.length ? 1 : 0);
 })();

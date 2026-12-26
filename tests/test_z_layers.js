@@ -7,8 +7,7 @@
 const fs = require("fs");
 const path = require("path");
 const root = path.join(__dirname, "..");
-let failures = 0;
-const check = (ok, msg) => { console.log((ok ? "ok   " : "FAIL ") + msg); if (!ok) failures++; };
+const { plain: check, fails } = require("./_check.js");
 
 const css = fs.readFileSync(path.join(root, "style.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
 const layers = {};
@@ -26,5 +25,5 @@ const scripts = fs.readdirSync(root).filter((f) => /^app.*\.js$/.test(f));
 const inline = scripts.filter((f) => /z-?[iI]ndex/.test(fs.readFileSync(path.join(root, f), "utf8").replace(/\/\/.*$/gm, "")));
 check(inline.length === 0, "no script sets a z-index: " + inline.join(","));
 
-console.log(failures ? `\n${failures} FAILURE(S)` : "\nZ LAYERS TEST PASSED");
-process.exit(failures ? 1 : 0);
+console.log(fails.length ? `\n${fails.length} FAILURE(S)` : "\nZ LAYERS TEST PASSED");
+process.exit(fails.length ? 1 : 0);

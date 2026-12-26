@@ -13,8 +13,7 @@ const vm = require("vm");
 
 const ORIGIN = "https://ct.test";
 const SCOPE = ORIGIN + "/";
-const fails = [];
-const assert = (ok, msg) => { if (!ok) fails.push(msg); };
+const { noted: assert, fails } = require("./_check.js");
 
 function harness(site) {
   let online = true;

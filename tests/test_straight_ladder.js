@@ -7,8 +7,7 @@
 "use strict";
 const { boot } = require("../tools/fake_dom.js");
 
-let failures = 0;
-const check = (ok, msg) => { console.log((ok ? "ok   " : "FAIL ") + msg); if (!ok) failures++; };
+const { plain: check, fails } = require("./_check.js");
 
 function open(id, want, appPath) {
   const d = boot({ query: "?p=" + id, storage: { "ct:nux": "9" }, appPath });
@@ -53,4 +52,4 @@ const CRYPTIC_RUNGS = /indicator|kind of clue|building blocks/i;
     check(o.rungs.length === 5, "OLD_APP times-28 27A ladder has 5 steps: " + o.rungs.length);
   }
 }
-process.exit(failures ? 1 : 0);
+process.exit(fails.length ? 1 : 0);

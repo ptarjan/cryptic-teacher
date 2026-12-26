@@ -4,12 +4,11 @@
 "use strict";
 const fs = require("fs");
 const css = fs.readFileSync(__dirname + "/../style.css", "utf8");
-let failures = 0;
-const check = (ok, msg) => { console.log((ok ? "ok   " : "FAIL ") + msg); if (!ok) failures++; };
+const { plain: check, fails } = require("./_check.js");
 const hoverOnly = (sel) => new RegExp("@media \\(hover: hover\\) \\{ " + sel.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ":hover \\{").test(css);
 check(hoverOnly(".pat-box"), ".pat-box:hover only under (hover: hover)");
 check(hoverOnly(".ana-tile"), ".ana-tile:hover only under (hover: hover)");
 check(!/^\.(pat-box|ana-tile):hover/m.test(css), "no bare hover rule on tappable boxes");
 check(/\.pat-box\.cur \{[^}]*background: var\(--cell-sel, var\(--sel\)\)/.test(css),
   "selected box is filled like the grid cursor, with a fallback: --cell-sel is only defined inside #grid");
-process.exit(failures ? 1 : 0);
+process.exit(fails.length ? 1 : 0);

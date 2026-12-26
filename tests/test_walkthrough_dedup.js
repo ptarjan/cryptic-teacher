@@ -11,8 +11,7 @@
      node tests/test_walkthrough_dedup.js */
 "use strict";
 const src = require("../tools/app_src").read(__dirname + "/..");
-let failures = 0;
-const check = (ok, msg) => { console.log((ok ? "ok   " : "FAIL ") + msg); if (!ok) failures++; };
+const { plain: check, fails } = require("./_check.js");
 
 const a = src.indexOf("  const WP_FUNCTION_WORDS"), b = src.indexOf("  // \"Entered as SAPIR");
 check(a > 0 && b > a, "the wordplay-steps block is where this test reads it");
@@ -67,4 +66,4 @@ check(/const andLit = isLit/.test(ls) && /The whole clue is the definition too/.
 check(/if \(andLit && !prose\.surface && prose\.definitionFit\) prose\.surface = prose\.definitionFit/.test(ls),
   "an &lit's straight reading is printed once, as the surface");
 check((ls.match(/wt-part">What it seems to say/g) || []).length === 1, "one surface line in the walkthrough");
-process.exit(failures ? 1 : 0);
+process.exit(fails.length ? 1 : 0);

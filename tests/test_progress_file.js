@@ -16,8 +16,7 @@ const vm = require("vm");
 const ROOT = path.resolve(__dirname, "..");
 const APP = require("../tools/app_src").read(ROOT);
 const CTMerge = require("../sync/merge.js");
-const fails = [];
-const assert = (ok, msg) => { if (!ok) fails.push(msg); };
+const { noted: assert, fails } = require("./_check.js");
 
 const a0 = APP.indexOf("// ---- progress file ----");
 const a1 = APP.indexOf("// ---- end progress file ----");
