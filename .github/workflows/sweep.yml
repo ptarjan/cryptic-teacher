@@ -1,0 +1,37 @@
+name: cw-20b22457ad sweep
+on:
+  push:
+    branches: [claude/cw-20b22457ad-proof]
+permissions:
+  contents: read
+jobs:
+  sweep:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with: {ref: e6834ca4d3b3dcb9955b3b15584d0864a05a9061}
+      - run: pip install -q numpy pillow pypdf opencv-python-headless setproctitle pyyaml
+      - name: name the script that lists a whole year folder
+        run: |
+          mkdir -p /tmp/trace
+          cat > /tmp/trace/sitecustomize.py <<'PY'
+          import os, sys, traceback
+          _scandir = os.scandir
+          def scandir(path="."):
+              if "puzzles/cryptic/1997" in os.fspath(path).replace(os.sep, "/"):
+                  sys.__stderr__.write("LISTED 1997 by " + " ".join(sys.argv[:3]) + "\n" + "".join(traceback.format_stack(limit=14)))
+                  sys.__stderr__.flush()
+              return _scandir(path)
+          os.scandir = scandir
+          PY
+          for t in test_penguin_layout.py test_post_index.sh test_prepared.py test_print_beside.py \
+                   test_privateeye_scans_vlm.py test_punctuation.py test_quick_row.py test_read_caches.py \
+                   test_corroborate.py; do
+            case $t in *.sh) run=bash ;; *) run=python3 ;; esac
+            echo "::group::$t"
+            PYTHONPATH=/tmp/trace timeout 300 $run tests/$t > /tmp/trace/out 2>&1 && echo "exit 0" || echo "exit $?"
+            grep -c "LISTED 1997" /tmp/trace/out || true
+            grep -A15 -m1 "LISTED 1997" /tmp/trace/out || true
+            echo "::endgroup::"
+          done
