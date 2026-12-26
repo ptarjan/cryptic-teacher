@@ -45,7 +45,7 @@ main(async () => {
   check(/<a href="https:\/\/x\.test\/enjoyment\/#solvers-pick"/.test(pick[0]), "the Solvers' pick popup links to its section");
 
   const css = require("../tools/css_src").read(__dirname + "/..");
-  const rule = css.slice(css.indexOf(".nice-clue {"), css.indexOf("/* ---------- the lesson"));
+  const rule = (css.match(/^[^{}\n]*\.nice-clue\b[^{}]*\{[^}]*\}/gm) || []).join("\n");
   check(rule.length > 0 && /var\(--muted\)/.test(rule) && /var\(--line\)/.test(rule), "its style uses the page's colour variables");
   check(!/#[0-9a-f]{3,6}\b|rgb\(/i.test(rule), "no colour of its own, so dark mode needs no second rule");
 });
