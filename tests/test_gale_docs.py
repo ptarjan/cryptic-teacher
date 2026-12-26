@@ -492,7 +492,7 @@ except json.JSONDecodeError:
 class TlsPages:
     def get(self, prod, url, xhr=False):
         text = "TLS Crossword 618 ACROSS" if "IF0000001001" in url else "The winner of Crossword 614"
-        return '{"fullTexts": %s}' % json.dumps([text])
+        return '"fullTexts":' + json.dumps([text])
 
 tls = issue([("The Times Literary Supplement", 2, 1), ("The Times Literary Supplement", 35, 1),
              ("Author, Author", 35, 1)], 36)
