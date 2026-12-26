@@ -101,12 +101,15 @@ T.onPages = (name, check, any) => {
 // tools/make_hint_packets.js boots the same app to walk the same hint ladder.
 // One stub, so a grader can never mark a rung the app does not actually show.
 const { registry, document, storage, docListeners, winListeners, canonicalLink, FakeEl,
-        appSrc, beacons } = require("../fake_dom.js").boot();
+        app, appSrc, beacons } = require("../fake_dom.js").boot({ expose: ["tokensOfClue", "enumBreaks"] });
 // The app's own helpers, imported rather than retyped: a copy is how this file and the page came to disagree about
 // what an entry's id or a clue's printed line is.
 const { esc: htmlEsc } = require("../../web/app/text.js");
 const { cpToIdx, entryId } = require("../../web/app/entry.js");
 const { clueText, enumHTML } = require("../../web/app/marks.js");
+// Which blocks are building blocks and what each shows. Imported, it has no puzzle open, so its rules are the
+// cryptic ladder's whatever puzzle the page has (straightLadder).
+const APP_BLOCKS = require("../../web/app/blocks.js");
 // The line a solver reads: the words curled, then "(enumeration)" — the app's
 // enumHTML with its markup taken off, minus the "reconstructed" tag it appends.
 const printedClue = (e) => CTQuotes.curl(clueText(e)) + stripTags(
@@ -210,7 +213,7 @@ const defTexts = (a) => ((a && a.definitions) || []).map((d) => d.text);
 // as something else. Quoted, so 1183 cannot match the row of 11830.
 const rowHasNumber = (html, num) => html.includes(`data-number="${num}"`);
 
-Object.assign(T, { CTQuotes, EVENTS, LADDER, ROOT, appSrc, assert, beacons, canonicalLink, clueText,
+Object.assign(T, { APP_BLOCKS, CTQuotes, EVENTS, LADDER, ROOT, app, appSrc, assert, beacons, canonicalLink, clueText,
   cpToIdx, defTexts, dismissNext, docListeners, document, entryId, fs, groupsOf, htmlEsc, numberOf,
   builtPage, nuxLine, panelHTML, path, piecesTold, pp, printedClue, readBuilt, registry, reported, rowHasNumber,
   rungTemplateProse, saveFromAnotherTab, settledWords, storage, stripTags, winListeners });
