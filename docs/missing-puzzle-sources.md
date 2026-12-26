@@ -148,7 +148,8 @@ The 2015-2016 Times gap is mostly weekday runs of five (26095-26099,
   cannot give these: its Tuesday (and in 2014-15 its Wednesday to Friday)
   write-ups print a definition and the wordplay, never the clue. A search only
   caches, so run `--file` after it; the coverage ledger lists what is cached
-  and not filed as times-feed cached-not-filed.
+  and not filed as times-feed cached-not-filed. Five are not in it
+  (QUICK_LOST: 318, 676, 681, 686, 1001).
 - **Times Club Monthly, all 174 numbers not held:** 20000-20109 were online for
   members only and have no write-up; 20110-20164 and 20172, 20176, 20178, 20179
   were written up with no clue text (file_livejournal_puzzles LOST_CAUSES,
