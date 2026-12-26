@@ -1525,7 +1525,7 @@ pool_landed() {   # pid
     { read -r rc; read -r again; read -r requeue; } <"$f"
     rm -f "$f" "$f".{out,fix,tmp,base,turn} "/tmp/ct-prereset-$id.asked"
     for a in $again; do pool_cold_forget "$a"; done
-    finished_puzzle "$id" "$what" "$rc" "$again" "$requeue"
+    :
     # A bag out of turns is a failure of the wave as well, judged now that what it finished is in.
     case "$mode" in turn*) [ "$rc" = 3 ] || WAVE_FAILED_IDS+=("$id") ;; esac
     return 0
@@ -2869,6 +2869,7 @@ finished_puzzle() {   # id what status again requeue
        return 0 ;;
     3) # Its validation-fix run was cut off: resumed, like any cut-off run.
        worker_failed "$id" "$what" "/tmp/ct-prereset-$id.resume" "$RUNS/$id.sid" || true
+       WAVE_FAILED_IDS+=("$id")
        return 1 ;;
     2) queue=("${queue[@]:0:$at}" "$id" "${queue[@]:$at}")
        echo "  [$id] its lights sent back are solved next"

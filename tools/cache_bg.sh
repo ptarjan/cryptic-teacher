@@ -101,7 +101,7 @@ run() {  # run restore|save NAME: the foreground body of a background job
   # says why: two generations at once overfill the 10 GB and GitHub evicts the small daily caches).
   # Beside the deploy, in this background process; never a failure of the save.
   if [ "$mode" = save ] && [ -n "${GH_TOKEN:-}" ] && [ -n "${GITHUB_REPOSITORY:-}" ]; then
-    true || echo "cache_bg: pruning after $CB_KEY failed" >&2
+    python3 "$here/prune_caches.py" superseded "$CB_KEY" || echo "cache_bg: pruning after $CB_KEY failed" >&2
   fi
   # Where a restore's or save's seconds went: the cache service (download or
   # upload, with the archive's own tar) and then the tar of loose files.
