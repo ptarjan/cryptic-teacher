@@ -84,6 +84,9 @@ lines = {"across": ["1 First clue that runs", "on (5)", "Name", "Address", "1, a
                     "7Second (4)"],
          "down": ["2 Down one (3, 2 words)", "Post code", "3 Down two (4)"]}
 print("clues", A.clue_list(lines, {(1, "across"), (7, "across"), (2, "down"), (3, "down")}))
+# A "*" before the number is the print's mark on the clue, kept on its text.
+starred = A.clue_list({"across": ["*6 Haircut (7)", "7 Second (4)"], "down": []}, {(6, "across"), (7, "across")})
+assert starred == {(6, "across"): "*Haircut (7)", (7, "across"): "Second (4)"}, starred
 print("digit-clue", A.clue_list({"across": ["17 Strong and oddly deep", "within (8, 2 words)", "18 50% of colleges (5)", "19 Next (3)"],
                                  "down": []}, {(17, "across"), (18, "across"), (19, "across")}))
 print("orphan-clue", A.clue_list({"across": [], "down": ["23 Fine (4)", "24 Last light, its number misread (5)", "26 Odd (4)"]},

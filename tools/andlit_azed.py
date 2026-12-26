@@ -727,14 +727,22 @@ def sections(lines):
 
 # ------------------------------------------------------------------ the clues
 
-CLUE_START = re.compile(r"^\*?(\d{1,2})\s*(?![\d,.;])(\S.*)$")
+#: A "*" before a clue's number marks the clue ("*6 Haircut", the competition word): it is kept
+#: on the text (opened).
+CLUE_START = re.compile(r"^(\*?)(\d{1,2})\s*(?![\d,.;])(\S.*)$")
 #: A count read glued to the clue's last word, its bracket unclosed:
 #: "centrepiece(10,3words". Stays here: it needs the count the page's readers voted.
 GLUED_COUNT = re.compile(r"\s*\((\d+),\s*(\d)\s*words?\)?\s*$")
 ENUM_END = re.compile(r"\(([^()]*\d[^()]*)\)\s*$")
 #: A clue that opens with a figure ("18 50% of academic institutions ..."): CLUE_START
 #: refuses a digit after the number, so it is taken only for the light the grid expects next.
-NUMBERED_CLUE = re.compile(r"^\*?(\d{1,2})\s+(\d\S*(?:\s.*)?)$")
+NUMBERED_CLUE = re.compile(r"^(\*?)(\d{1,2})\s+(\d\S*(?:\s.*)?)$")
+
+
+def opened(line):
+    """(number, clue text) of a line that opens a clue, the number's "*" moved onto the text; else None."""
+    m = CLUE_START.match(line) or NUMBERED_CLUE.match(line)
+    return (int(m.group(2)), m.group(1) + m.group(3)) if m else None
 
 
 def clue_list(lines, wanted):
@@ -749,13 +757,13 @@ def clue_list(lines, wanted):
         expect = sorted(n for n, d in wanted if d == way)
         current, orphans = None, []
         for line in lines.get(way, []):
-            m = CLUE_START.match(line) or NUMBERED_CLUE.match(line)
-            if m and expect and int(m.group(1)) == expect[0]:
+            m = opened(line)
+            if m and expect and m[0] == expect[0]:
                 current = (expect.pop(0), way)
-                out[current] = m.group(2)
+                out[current] = m[1]
                 orphans = []
-            elif m and ENUM_END.search(m.group(2)) and (current is None or ENUM_END.search(out[current])):
-                orphans.append(m.group(2))
+            elif m and ENUM_END.search(m[1]) and (current is None or ENUM_END.search(out[current])):
+                orphans.append(m[1])
             elif current and not ENUM_END.search(out[current]):
                 gap = "" if out[current].endswith("-") and not out[current].endswith(" -") else " "
                 out[current] = f"{out[current]}{gap}{line}"
@@ -778,9 +786,9 @@ def clue_sequence(lines, way, wanted):
     that follows holds any wrong pairing, each count against its light's length."""
     clues = []
     for line in lines:
-        m = CLUE_START.match(line) or NUMBERED_CLUE.match(line)
+        m = opened(line)
         if m and (not clues or ENUM_END.search(clues[-1][1])):
-            clues.append([int(m.group(1)), m.group(2)])
+            clues.append(list(m))
         elif clues and not ENUM_END.search(clues[-1][1]):
             gap = "" if clues[-1][1].endswith("-") and not clues[-1][1].endswith(" -") else " "
             clues[-1][1] = f"{clues[-1][1]}{gap}{line}"
