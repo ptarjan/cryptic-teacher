@@ -5343,7 +5343,8 @@ def refresh_unsolved():
         # One filed with its preamble held back (guardian_stars) asks again too.
         if still_worth_refreshing(p) and (fetch_common.needs_answers(p)
                                           or puzzle_integrity.awaits_preamble(p)):
-            pending.append((p["number"], series_meta.of(p)))
+            answered = not fetch_common.needs_answers(p)
+            pending.append((p["number"], series_meta.of(p), answered))
     # A reindex is a whole-corpus pass (difficulty over every puzzle plus every
     # index row), the bulk of this pass on a loaded host: it ran once inside
     # fetch_number and again below for a single still-withheld puzzle whose
@@ -5353,9 +5354,8 @@ def refresh_unsolved():
     moved = []
 
     def one(item):
-        num, series = item
+        num, series, answered = item
         before = _file_bytes(puzzle_path(series, num))
-        answered = not fetch_common.needs_answers(read_puzzle_file(puzzle_path(series, num)))
         puzzle, _ = fetch_number(num, series, reindexed=False)
         if _file_bytes(puzzle_path(series, num)) != before:
             moved.append(num)
