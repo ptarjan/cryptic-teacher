@@ -1924,6 +1924,34 @@ def check_new_small_print(old, new, flags):
                           f"{found[0]!r}; cut to {small_print.cut(text)!r} (tools/small_print.py)")))
 
 
+#: A preamble saying some of its CLUES are starred: "the asterisked clues", "the ten starred
+#: definitions", "clues marked *", "the definition asterisked". Not a "*" or "star" used any
+#: other way ("in Chambers*", "* there is an error in 12 down").
+STARRED_CLAIM = re.compile(
+    r"(?i)\b(?:asterisked|starred)\s+(?:[\w-]+\s+){0,2}?(?:clues?|definitions?|solutions|answers|lights|entries)\b"
+    r"|\b(?:clues?|definitions?)\s+(?:(?:are|is|have been)\s+)?(?:asterisked|starred)\b"
+    r"|\b(?:clues?|solutions|answers|lights|entries)\s+(?:(?:which\s+are|that\s+are|are)\s+)?marked\s*(?:with\s+)?"
+    r"(?:\*|(?:an?\s+)?(?:asterisk|star)(?:s|ed)?\b)"
+    r"|\bclues?\s+with\s+(?:an\s+)?asterisks?\b"
+    r"|\*\s*(?:these\s+)?clues\b")
+
+
+def check_new_stars(old, new, flags):
+    """SHAPE: a preamble that says clues are starred, with no "*" on any clue: a
+    reader or parser dropped the print's stars (tools/andlit_azed.py stripped the
+    one before a clue's number), and the solver cannot tell which clues are
+    meant. Only for a new puzzle, a changed preamble or a lost star, so a held
+    file whose source is not to hand stays writable."""
+    def starred(puzzle):
+        return any("*" in ((e.get("clue") or {}).get("text") or "") for e in (puzzle or {}).get("entries") or [])
+    preamble = new.get("preamble") or ""
+    if not STARRED_CLAIM.search(preamble) or starred(new):
+        return
+    if old is None or starred(old) or old.get("preamble") != new.get("preamble"):
+        flags.append(("SHAPE", new.get("id"), ("the preamble says clues are starred and no clue has a '*': "
+                      "put each printed star back on its clue, read off the page")))
+
+
 def check_new_spaces(old, new, flags):
     """SHAPE: a clue an OCR channel's write brings that holds a run of
     spaces ("Toe  so"), a reader's join the print never has; build the
@@ -2329,6 +2357,7 @@ def refuse_bad_write(puzzle, old=None):
     check_new_interleaved(old, puzzle, flags)
     check_new_spliced(old, puzzle, flags)
     check_new_small_print(old, puzzle, flags)
+    check_new_stars(old, puzzle, flags)
     check_new_cross_duplicates(old, puzzle, flags)
     check_new_spaces(old, puzzle, flags)
     check_new_punctuation(old, puzzle, flags)
