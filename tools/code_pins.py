@@ -43,4 +43,5 @@ STANDS = {
     # file_archive_org_puzzles' leaves moved to the fa_*.py stages: the same definitions under other modules' names
     # (tools/pure_move.py: named_code of read_edition is equal), so a page warmed or read under the old readKey stands.
     "35770a0726353fe5": "f7b295c018bdf3b1",  # the readKey: laptop_ocr.read_key, warm_first
+    "edf102a69248f277": "849fe8618238769d",  # the same, file_gale_listener's join_key: no refused number is joined again
 }

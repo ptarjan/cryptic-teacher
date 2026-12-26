@@ -9,12 +9,12 @@ Its tools/ is unpacked beside, and each tree answers for itself in a process of 
 
   - every public and private name fa had is there, bound to a value of the same type;
   - every module-level definition of BASE's fa stands once, in fa or a tools/fa_*.py, with the same syntax tree;
-  - the scan keys, the solution key, the solved-grid key and the read keys, worked out by fa's own functions but over
+  - the scan keys, the solution key, the solved-grid key, the Listener's join key and the read keys, worked out by fa's own functions but over
     code_reach.named_code (which leaves out the module that holds a definition), are equal.
 
 A key as filed (code_reach.key) hashes each definition with its module's name, so a move changes it though the code is the
 same. The pins printed say which old key each new one stands for: a _SPLIT_FIX table, _SOLUTION_PINS and _SOLVED_PINS in fa
-(scans, solution readings, solved grids) and code_pins.STANDS (the readKey of laptop_ocr and warm_first). A _SPLIT_FIX's
+(scans, solution readings, solved grids) and code_pins.STANDS (the readKey of laptop_ocr and warm_first, the Listener's join_key). A _SPLIT_FIX's
 "gale" key goes in prize_rescan's list too, or that paper's 2005-06 days are scanned again. The readKey covers _SOLVED_PINS:
 write the pins in fa first, run this again, and take the STANDS line from that second run. "stand: yes" ends it.
 
@@ -39,7 +39,7 @@ ROOTS = ("read_edition", "scan_anywhere", "suspect_held_file")
 ASK = r'''
 import json, sys
 sys.path.insert(0, sys.argv[1])
-import code_reach as c, code_facts, file_archive_org_puzzles as fa
+import code_reach as c, code_facts, file_archive_org_puzzles as fa, file_gale_listener as gl, laptop_ocr
 code_facts.seed()
 opaque, me = c.TRANSPORT + c.SIZING, fa.__name__
 def keys():
@@ -49,10 +49,11 @@ def keys():
     scan, sized = fa.scan_keys(opaque), fa.scan_keys(c.TRANSPORT)
     fa.solution_key()
     return {"scan": {k: scan[n] for k, n in key.items()}, "sized": {k: sized[n] for k, n in key.items()},
+            "join": c.key("file_gale_listener", set(gl.JOIN_CODE), opaque=(*c.TRANSPORT, "code_pins")),
             "solution": fa._SOLUTION_KEY[0], "solved": c.key(me, {"read_solution", "page"}, opaque=opaque),
             **{r: c.key(me, {r}, opaque=opaque) for r in %r}}
 out = {"keys": keys(), "names": {n: type(v).__name__ for n, v in vars(fa).items()}, "solutionStands": fa.solution_key(),
-       "readStands": __import__("laptop_ocr").read_key(),
+       "readStands": laptop_ocr.read_key(), "joinStands": gl.join_key(),
        "solutionPins": fa._SOLUTION_PINS, "solvedPins": fa._SOLVED_PINS,
        "current": {p.key: sorted(fa.current_keys(p)) for p in vars(fa).values() if type(p) is fa.Paper}}
 # _SOLVED_PINS is reached by a read, and pinning a split edits it: it says only that a kept reading stands.
@@ -120,8 +121,8 @@ def main(argv):
     lost = {p: ks for p, ks in lost.items() if ks}
     unpinned = [*lost, *(["solution"] if was["solutionStands"] != now["solutionStands"] else []),
                 *(["solved"] if was["solvedPins"].get(w["solved"], w["solved"]) != now["solvedPins"].get(n["solved"], n["solved"]) else [])]
-    unpinned += ["readKey"] if was["readStands"] != now["readStands"] else []
-    print("scans, solution readings, solved grids and warmed reads made before stand:", "yes" if not unpinned else f"NOT YET: {', '.join(unpinned)}")
+    unpinned += [k for k in ("readStands", "joinStands") if was[k] != now[k]]
+    print("scans, solution readings, solved grids, warmed reads and Listener joins made before stand:", "yes" if not unpinned else f"NOT YET: {', '.join(unpinned)}")
     if "--brief" not in argv:
         print("_SPLIT_FIX = {")
         for p in sorted(w["scan"]):
@@ -130,6 +131,7 @@ def main(argv):
         print(f'_SOLUTION_PINS  "{n["solution"]}": "{was["solutionStands"]}",')
         print(f'_SOLVED_PINS    "{n["solved"]}": "{was["solvedPins"].get(w["solved"], w["solved"])}",')
         print(f'code_pins.STANDS  "{n["read_edition"]}": "{w["read_edition"]}",  # the readKey')
+        print(f'code_pins.STANDS  "{n["join"]}": "{was["joinStands"]}",  # file_gale_listener.join_key')
         print(f'not pinned: the late titlers\' {w["scan_anywhere"]} -> {n["scan_anywhere"]}, suspect {w["suspect_held_file"]} -> {n["suspect_held_file"]}')
     return 1 if fails else 0
 
