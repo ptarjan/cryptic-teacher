@@ -5,73 +5,66 @@
 
      node tests/test_stats_offline.js */
 "use strict";
-const src = require("../tools/app_src").read(__dirname + "/..");
 const { plain: check, fails } = require("./_check.js");
+const { page } = require("./_page.js");
 
-// ---- 1. saveOffline: nothing finished is dropped; a lost finished file is asked for again
-{
-  const a = src.indexOf("  function saveOffline(");
-  const b = src.indexOf("\n  }\n", a) + 4;
-  const code = src.slice(a, b);
-  const run = (held) => {
-    const sent = [];
-    const BY_ID = {
-      done1: { id: "done1", file: "done1.js", v: "d1" },
-      open1: { id: "open1", file: "open1.js", v: "o1" },
-    };
-    const env = {
-      isOffline: () => false, listFull: () => true, loadShards: () => {}, isAppMode: () => false,
-      offlineBatch: () => [], offlineBusy: false, syncFails: false, S: { P: null }, BY_ID,
-      savedProgress: () => ({ done1: {}, open1: {} }),
-      pickerStatus: (p) => ({ done: p.id === "done1" }),
-      store: { get: (k, d) => (k === "ct:offline-batch" ? ["done1.js", "gone.js"] : d), set() {} },
-      at: (u) => u, puzzleUrl: (p) => "puzzles/" + p.file + ".gz?v=" + p.v,
-      offlineNote() {}, offlineBtn() {}, offlineRefresh() {}, readyText: String, offlineCount: () => 0,
-      OFFLINE_KEY: "k", OFFLINE_BATCH_KEY: "ct:offline-batch", OFFLINE_CAP: 250, $: () => ({ classList: { contains: () => true } }),
-      renderPicker() {}, navigator: { serviceWorker: { ready: Promise.resolve({ active: { postMessage: (m) => sent.push(m) } }) } },
-      MessageChannel: function () { this.port1 = {}; this.port2 = {}; },
-    };
-    const names = Object.keys(env);
-    const f = new Function(...names, "held", `
-      let offlineFiles = held;
-      ${code}
-      return saveOffline;`);
-    const save = f(...names.map((n) => env[n]), held);
-    save(true, true);
-    return new Promise((ok) => setImmediate(() => ok(sent[0])));
-  };
-  (async () => {
-    const m = await run(new Set(["done1.js", "open1.js", "gone.js"]));
-    check(m && !m.drop.some((u) => /done1/.test(u)), "a finished puzzle's file is not dropped");
-    check(m && m.drop.some((u) => /gone\.js/.test(u)), "a file no save needs is still dropped");
-    check(m && m.keep.some((u) => /done1/.test(u)) && m.keep.some((u) => /open1/.test(u)),
-      "the worker is told to keep finished and unfinished alike");
-    const lost = await run(new Set(["open1.js"]));
-    check(lost && lost.urls.length === 1 && /done1\.js\.gz\?v=d1/.test(lost.urls[0]),
-      "a finished puzzle's file the device lost is fetched again: " + JSON.stringify(lost && lost.urls));
-    stats();
-  })();
-}
+const row = (id) => ({ id, series: "cryptic", number: id.replace(/\D/g, ""), file: id + ".js", v: "v" + id });
+const p = page({ puzzles: ["done1", "open1", "held2", "lost3", "lost4"].map(row) });
+// One across, CAT: a save with all three letters has finished it.
+const puzzle = (id) => ({ id, dimensions: { cols: 3, rows: 1 }, entries: [
+  { number: 1, direction: "across", position: { x: 0, y: 0 }, length: 3, solution: "CAT", clue: { text: "Pet (3)" } }] });
+const save = (word) => ({ letters: Object.fromEntries([...word].map((c, i) => [i + ",0", c])), updated: 1 });
 
-// ---- 2. the stats panel offline asks only for what is held, and says what it left out
-function stats() {
-  const a = src.indexOf("  let statsMissing = 0;");
-  const b = src.indexOf("  function renderStats()");
-  const code = src.slice(a, b);
-  const asked = [];
-  const env = {
-    savedProgress: () => ({ held: {}, lost: {}, lost2: {} }),
-    BY_ID: { held: { id: "held" }, lost: { id: "lost" }, lost2: { id: "lost2" } },
-    INDEX: { puzzles: [] },
-    window: { CRYPTIC_PUZZLES: {} },
-    offlineHas: (p) => p.id === "held",
-    loadPuzzle: (id, cb) => { asked.push(id); cb(); },
+let held = [], sent = [];
+const asked = [];
+global.caches = window.caches = { open: () => Promise.resolve({ keys: () => Promise.resolve(
+  held.map((f) => ({ url: "https://cryptic.test/puzzles/" + f + ".gz" }))) }) };
+global.fetch = window.fetch = (url) => {
+  const id = /puzzles\/(\w+)\.js/.exec(url)[1];
+  asked.push(id);
+  const text = `window.CRYPTIC_PUZZLES[${JSON.stringify(id)}] = ${JSON.stringify(puzzle(id))};`;
+  return Promise.resolve({ ok: true, arrayBuffer: () => Promise.resolve(new TextEncoder().encode(text).buffer) });
+};
+navigator.serviceWorker = { ready: Promise.resolve({ active: { postMessage: (m) => sent.push(m) } }) };
+const tick = () => new Promise((ok) => setTimeout(ok, 5));
+
+(async () => {
+  // ---- 1. the automatic save: nothing finished is dropped; a lost finished file is asked for again
+  const saving = async (files, copy) => {
+    held = files; sent = [];
+    await p.clear({ "ct:done1": save("CAT"), "ct:open1": save("C"), "ct:offline-batch": ["done1.js", "gone.js"] });
+    Object.assign(window.CRYPTIC_PUZZLES, { done1: puzzle("done1"), open1: puzzle("open1") });
+    const { offlineAuto, offlineRefresh } = await import("../web/app/offline.js?" + copy);
+    offlineRefresh();
+    await tick();
+    offlineAuto(true);
+    await tick();
+    return sent[0];
   };
-  const names = Object.keys(env);
-  const api = new Function(...names, `${code}; return { whenStartedLoaded, missing: () => statsMissing };`)(...names.map((n) => env[n]));
-  let done = 0;
-  api.whenStartedLoaded(() => { done++; }, false);
-  check(done === 1 && asked.join() === "held", "offline, only the held puzzle is asked for: " + asked);
-  check(api.missing() === 2, "and the two it could not read are counted for the panel's note: " + api.missing());
+  const m = await saving(["done1.js", "open1.js", "gone.js"], 1);
+  check(m && !m.drop.some((u) => /done1/.test(u)), "a finished puzzle's file is not dropped");
+  check(m && m.drop.some((u) => /gone\.js/.test(u)), "a file no save needs is still dropped");
+  check(m && m.keep.some((u) => /done1/.test(u)) && m.keep.some((u) => /open1/.test(u)),
+    "the worker is told to keep finished and unfinished alike");
+  const lost = await saving(["open1.js"], 2);
+  check(lost && lost.urls.filter((u) => /done1\.js\.gz\?v=vdone1/.test(u)).length === 1,
+    "a finished puzzle's file the device lost is fetched again: " + JSON.stringify(lost && lost.urls));
+
+  // ---- 2. the stats panel offline asks only for what is held, and says what it left out
+  held = ["held2.js"];
+  await p.clear({ "ct:held2": save("CAT"), "ct:lost3": save("C"), "ct:lost4": save("C") });
+  window.CRYPTIC_PUZZLES = {};
+  navigator.onLine = false;
+  const { offlineRefresh } = await import("../web/app/offline.js");
+  const { toggleStats } = await import("../web/app/stats.js");
+  offlineRefresh();
+  await tick();
+  document.getElementById("stats-panel").classList.add("hidden");
+  toggleStats(true);
+  await tick();
+  check(asked.join() === "held2", "offline, only the held puzzle is asked for: " + asked);
+  const said = document.getElementById("stats-body").innerHTML;
+  check(/2 puzzles you started aren’t saved on this device/.test(said),
+    "and the two it could not read are counted in the panel's note: " + said.slice(0, 120));
   process.exit(fails.length ? 1 : 0);
-}
+})();

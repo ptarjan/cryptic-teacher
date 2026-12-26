@@ -2,72 +2,40 @@
 //
 //     node tests/test_progress_file.js
 //
-// Runs sync.js's "progress file" block and its applyEnvelope as written, in
-// a vm, against a fake store, the real sync/merge.js and a fake download.
+// Drives web/app/sync.js, with the real sync/merge.js, on a stand-in page (_page.js) with a fake download.
 // Checked: a download restores into an empty browser exactly (round trip, with
 // the sync code); restoring merges, so a newer square, a reset and a rung
 // already up here are never overwritten by an older file; a browser that has a
 // code keeps it; and a wrong or damaged file is refused in plain words with
 // nothing stored.
 "use strict";
-const path = require("path");
-const vm = require("vm");
-
-const ROOT = path.resolve(__dirname, "..");
-const APP = require("../tools/app_src").read(ROOT);
 const CTMerge = require("../sync/merge.js");
+const { page } = require("./_page.js");
 const { noted: assert, fails } = require("./_check.js");
 
-const a0 = APP.indexOf("// ---- progress file ----");
-const a1 = APP.indexOf("// ---- end progress file ----");
-const b0 = APP.indexOf("function applyEnvelope(");
-const b1 = APP.indexOf("function syncFetch(");
-if (a0 < 0 || a1 < a0 || b0 < 0 || b1 < b0) {
-  console.error("FAIL: sync.js has lost its progress file block or applyEnvelope");
-  process.exit(1);
-}
-const SRC = APP.slice(b0, b1) + "\n" + APP.slice(a0, a1);
+const p = page();
+let blobs = [], pulls = 0, copies = 0;
+URL.createObjectURL = (blob) => { blobs.push(blob); return "blob:x"; };
+URL.revokeObjectURL = () => {};
+global.setTimeout = () => 0;
+global.FileReader = class { readAsText(file) { this.result = file.text; this.onload(); } };
+// A sync server that never answers: what is counted is that it was asked.
+global.fetch = (url, opts) => { if (opts.method === "GET") pulls++; return new Promise(() => {}); };
 
-function browser(initial) {
-  const data = Object.assign({}, initial);
-  const store = {
-    get: (k, d) => (k in data ? JSON.parse(JSON.stringify(data[k])) : d),
-    set: (k, v) => { data[k] = JSON.parse(JSON.stringify(v)); },
-    del: (k) => { delete data[k]; },
-    keys: () => Object.keys(data),
+async function browser(initial) {
+  await p.clear(initial);
+  blobs = []; pulls = 0;
+  const { downloadProgress, readProgressFile } = await import("../web/app/sync.js?" + ++copies);
+  document.body.appendChild = () => {};
+  const make = document.createElement;
+  document.createElement = (tag) => Object.assign(make(tag), { click() {} });
+  return {
+    data: p.data, download: downloadProgress, blobs,
+    restore: (text) => readProgressFile({ size: text.length, text }),
+    notes: () => p.els["sync-status"].said.filter(Boolean),
+    name: () => p.made.map((el) => el.download).find(Boolean),
+    pulls: () => pulls,
   };
-  const notes = [];
-  const downloads = [];
-  const ctx = {
-    CTMerge, JSON, Object, Array, Math, Number, Date, String, isFinite, Promise,
-    store, notes, downloads,
-    S: { P: null }, syncFails: 0, pulls: 0,
-    CODE_ALPHABET: "23456789ABCDEFGHJKMNPQRSTVWXYZ",
-    // The app's own list, so a setting it forgets fails here.
-    SYNC_RESERVED: JSON.parse(JSON.stringify(vm.runInNewContext("(" + APP.match(/const SYNC_RESERVED = (\{[^}]*\})/)[1] + ")"))),
-    flushState: () => {}, canonicalId: (x) => x, restoreState: () => {}, refreshAll: () => {},
-    renderSyncPanel: () => {},
-    syncNote: (m) => notes.push(m),
-    syncPull: () => { ctx.pulls++; return Promise.resolve(); },
-    localEnvelope: () => {
-      const puzzles = {};
-      for (const k of store.keys()) {
-        if (k.indexOf("ct:") !== 0 || ctx.SYNC_RESERVED[k.slice(3)]) continue;
-        puzzles[k.slice(3)] = store.get(k, null);
-      }
-      return { v: 1, puzzles };
-    },
-    URL: { createObjectURL: (blob) => { downloads.push(blob); return "blob:x"; }, revokeObjectURL: () => {} },
-    Blob: function (parts, opts) { this.text = parts.join(""); this.type = opts.type; },
-    setTimeout: () => 0,
-    document: {
-      body: { appendChild: () => {} },
-      createElement: () => ({ click() { downloads.push({ name: this.download }); }, remove() {} }),
-    },
-  };
-  vm.createContext(ctx);
-  vm.runInContext(SRC + "\nthis.api = { downloadProgress, restoreProgress, parseProgressFile, progressFileName };", ctx);
-  return { ctx, data, notes, downloads, api: ctx.api };
 }
 
 const solved = (letter, at, extra) => Object.assign({
@@ -75,80 +43,83 @@ const solved = (letter, at, extra) => Object.assign({
   hintsShown: { "1a": ["def"] }, timing: { startedAt: at, lastAt: at, activeMs: 1000 }, clearedAt: 0,
 }, extra || {});
 
-function fileOf(b) {
-  b.api.downloadProgress();
-  const blob = b.downloads.find((d) => d.text !== undefined);
-  return blob ? blob.text : null;
+async function fileOf(b) {
+  b.download();
+  return b.blobs.length ? b.blobs[0].text() : null;
 }
 
+(async () => {
 // --- round trip ---
 {
-  const src = browser({
+  const src = await browser({
     "ct:times-1": solved("A", 1000), "ct:guardian-2": solved("B", 2000),
     "ct:sync": "ABCD2345", "ct:last": "times-1", "ct:notify": ["times"],
     "ct:offline-batch": ["times-1.js"], "ct:offline-at": 5,
   });
-  const text = fileOf(src);
+  const text = await fileOf(src);
   assert(text !== null, "download produced a file");
-  assert(/^cryptic-teacher-progress-\d{4}-\d\d-\d\d\.json$/.test(src.downloads.find((d) => d.name).name),
+  assert(/^cryptic-teacher-progress-\d{4}-\d\d-\d\d\.json$/.test(src.name()),
     "the file is named with the date");
   const f = JSON.parse(text);
   assert(f.sync === "ABCD2345", "the sync code is in the file");
   assert(!("ct:notify" in f.progress.puzzles) && !f.progress.puzzles.notify, "settings are not progress");
 
-  const fresh = browser({});
-  fresh.api.restoreProgress(text);
+  const fresh = await browser({});
+  fresh.restore(text);
   assert(JSON.stringify(fresh.data["ct:times-1"]) === JSON.stringify(CTMerge.mergePuzzle(src.data["ct:times-1"], null)),
     "round trip: a puzzle comes back as the merge would hold it");
   assert(fresh.data["ct:guardian-2"].letters["0,0"] === "B", "round trip: every puzzle comes back");
   assert(fresh.data["ct:sync"] === "ABCD2345", "a browser with no code rejoins the file's code");
-  assert(fresh.ctx.pulls === 1, "and pulls from it");
-  assert(/Restored 2 puzzles/.test(fresh.notes[0]), "says how many puzzles were restored: " + fresh.notes[0]);
+  assert(fresh.pulls() === 1, "and pulls from it");
+  assert(/Restored 2 puzzles/.test(fresh.notes()[0]), "says how many puzzles were restored: " + fresh.notes()[0]);
 }
 
 // --- a file or sync copy that carries a setting as if it were a save ---
 {
-  const f = JSON.parse(fileOf(browser({ "ct:times-1": solved("A", 1000) })));
+  const f = JSON.parse(await fileOf(await browser({ "ct:times-1": solved("A", 1000) })));
   f.progress.puzzles["offline-batch"] = ["times-1.js"];
-  const b = browser({ "ct:offline-batch": ["guardian-2.js"] });
-  b.api.restoreProgress(JSON.stringify(f));
+  // Settings a newcomer's visit and the notify panel keep, dressed as saves.
+  for (const k of ["nux", "notify-after"]) f.progress.puzzles[k] = solved("A", 1000);
+  const b = await browser({ "ct:offline-batch": ["guardian-2.js"] });
+  b.restore(JSON.stringify(f));
   assert(b.data["ct:times-1"], "a setting in the file does not stop the puzzles coming back");
   assert(JSON.stringify(b.data["ct:offline-batch"]) === '["guardian-2.js"]', "and the setting here is left alone");
+  assert(!("ct:nux" in b.data) && !("ct:notify-after" in b.data), "nor is any other setting taken for a crossword: " + Object.keys(b.data));
 }
 
 // --- merge, never overwrite ---
 {
-  const old = browser({ "ct:times-1": solved("A", 1000), "ct:sync": "ABCD2345" });
-  const text = fileOf(old);
-  const now = browser({
+  const old = await browser({ "ct:times-1": solved("A", 1000), "ct:sync": "ABCD2345" });
+  const text = await fileOf(old);
+  const now = await browser({
     "ct:times-1": solved("Z", 5000, { hintsShown: { "2d": ["def", "ans"] } }),
     "ct:sync": "WXYZ2345",
   });
-  now.api.restoreProgress(text);
+  now.restore(text);
   const p = now.data["ct:times-1"];
   assert(p.letters["0,0"] === "Z", "a newer square here beats the older file");
   assert(p.hintsShown["1a"] && p.hintsShown["2d"], "rungs from both sides are kept");
   assert(now.data["ct:sync"] === "WXYZ2345", "a browser that has a code keeps its own");
-  assert(now.ctx.pulls === 0, "and does not rejoin");
-  assert(/Nothing new/.test(now.notes[0]) || /Restored 1 puzzle\b/.test(now.notes[0]), "reports honestly: " + now.notes[0]);
+  assert(now.pulls() === 0, "and does not rejoin");
+  assert(/Nothing new/.test(now.notes()[0]) || /Restored 1 puzzle\b/.test(now.notes()[0]), "reports honestly: " + now.notes()[0]);
 
   // A reset here is not undone by an older file.
-  const reset = browser({ "ct:times-1": { grid: "g1", letters: {}, letterAt: {}, updated: 9000, clearedAt: 9000 } });
-  reset.api.restoreProgress(text);
+  const reset = await browser({ "ct:times-1": { grid: "g1", letters: {}, letterAt: {}, updated: 9000, clearedAt: 9000 } });
+  reset.restore(text);
   assert(Object.keys(reset.data["ct:times-1"].letters).length === 0, "a reset after the file was saved stays reset");
 
   // An older square in the file for a puzzle this browser lacks is simply added.
-  const mixed = browser({ "ct:other-1": solved("Q", 100) });
-  mixed.api.restoreProgress(text);
+  const mixed = await browser({ "ct:other-1": solved("Q", 100) });
+  mixed.restore(text);
   assert(mixed.data["ct:other-1"].letters["0,0"] === "Q" && mixed.data["ct:times-1"], "restoring adds, and leaves other puzzles alone");
   // Restoring twice changes nothing and says so.
-  mixed.api.restoreProgress(text);
-  assert(/Nothing new/.test(mixed.notes[mixed.notes.length - 1]), "a second restore of the same file is a no-op");
+  mixed.restore(text);
+  assert(/Nothing new/.test(mixed.notes()[mixed.notes().length - 1]), "a second restore of the same file is a no-op");
 }
 
 // --- bad files change nothing ---
 {
-  const good = JSON.parse(fileOf(browser({ "ct:times-1": solved("A", 1000) })));
+  const good = JSON.parse(await fileOf(await browser({ "ct:times-1": solved("A", 1000) })));
   const clone = () => JSON.parse(JSON.stringify(good));
   const bads = {
     "not json": "hello <b>there</b>",
@@ -168,19 +139,19 @@ function fileOf(b) {
     "one good one bad": JSON.stringify(Object.assign(clone(), { progress: { v: 1, puzzles: { "times-1": { letters: {} }, "times-2": 5 } } })),
     "truncated": JSON.stringify(good).slice(0, 60),
   };
-  Object.keys(bads).forEach((name) => {
-    const b = browser({ "ct:guardian-9": solved("G", 500) });
+  for (const name of Object.keys(bads)) {
+    const b = await browser({ "ct:guardian-9": solved("G", 500) });
     const before = JSON.stringify(b.data);
-    b.api.restoreProgress(bads[name]);
+    b.restore(bads[name]);
     assert(JSON.stringify(b.data) === before, name + ": nothing was changed");
-    assert(b.notes.length === 1 && /doesn’t look like a progress file/.test(b.notes[0]), name + ": a plain-words message: " + b.notes);
-    assert(b.ctx.pulls === 0, name + ": no sync started");
-  });
+    assert(b.notes().length === 1 && /doesn’t look like a progress file/.test(b.notes()[0]), name + ": a plain-words message: " + b.notes());
+    assert(b.pulls() === 0, name + ": no sync started");
+  }
 
   // Nothing to save: no file is made.
-  const empty = browser({ "ct:sync": "ABCD2345" });
-  empty.api.downloadProgress();
-  assert(empty.downloads.length === 0 && /no progress/.test(empty.notes[0]), "an empty browser makes no file");
+  const empty = await browser({ "ct:sync": "ABCD2345" });
+  empty.download();
+  assert(empty.blobs.length === 0 && /no progress/.test(empty.notes()[0]), "an empty browser makes no file");
 }
 
 if (fails.length) {
@@ -188,3 +159,4 @@ if (fails.length) {
   process.exit(1);
 }
 console.log("ok: the progress file round-trips, merges and refuses bad files");
+})();
