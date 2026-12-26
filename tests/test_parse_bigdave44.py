@@ -81,6 +81,10 @@ slipped = post(21, "DT 27243", """
 <p>3d  Not an answer (4)<br />(Not WHITE} at all</p>""", date="2012-01-05T11:00:00")
 print("SLIPPED", show(B.read_post(slipped, CATS)["entries"]))
 
+stopped = post(22, "DT 25859", """<p>Across</p><p>1a He has a fling at the airport (8).</p><p>HE has A THROW</p>""",
+               date="2009-02-23T09:00:00")
+print("STOPPED", " ".join(f"{e['clue']}" for e in B.read_post(stopped, CATS)["entries"]))
+
 # The Toughie's heading names the setter; the blogger's line never does.
 tough = post(3, "Toughie 2717", """<p>Toughie No 2717 by Robyn</p><p>Hints and tips by Miffypops</p>
 <p>Across</p><p>1a Spotting little upper-class man (11)<br/>UNOBSERVANT: A charade</p>""")
@@ -193,6 +197,10 @@ check('a braced white-on-white answer is read; the suffix gives the direction',
 check('a white answer is read whatever bracket was typed for one of its braces, and a clue with none is a blank light',
       '9a=AROMA 1d=COTERIE 2d=SKUA 3d=',
       got('SLIPPED'))
+
+check('a full stop after the count does not lose the clue',
+      'He has a fling at the airport (8)',
+      got('STOPPED'))
 
 check("the Toughie heading's byline is the setter",
       'Robyn',

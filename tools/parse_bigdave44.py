@@ -245,11 +245,17 @@ def note_cut(clue):
     return None
 
 
+#: A full stop typed after the count, "... at the airport (8).", as the early
+#: hints posts print every clue; the reader takes a count only at the end.
+STOPPED = re.compile(COUNT.pattern + r"\s*\.\s*$")
+
+
 def headed(rendered):
     """The lines with each clue's direction suffix turned into the heading
     the shared reader expects: "9a Fragrance ... (5)" under "Across"."""
     out, way, printed = [], None, None
     for ln in rendered:
+        ln = STOPPED.sub(lambda m: ln[m.start():m.end()].rstrip(" ."), ln)
         h = PRINTED_HEADING.match(ln)
         if h:
             printed = h.group(1).title()

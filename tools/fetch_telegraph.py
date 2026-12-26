@@ -311,14 +311,16 @@ def infer_links(links, clues, lights):
         links[leader] = rest
 
 
-def parse(doc, variant):
-    """One bucket puzzle -> this app's puzzle dict."""
+def parse(doc, variant, number=None):
+    """One bucket puzzle -> this app's puzzle dict. `number` is the calendar's,
+    for a puzzle served under the setter's working title ("DGC3 grid53")."""
     j = doc.get("json", doc)
     copy = j["copy"]
     m = TITLE.search(copy.get("title") or "")
-    if not m:
+    if m:
+        number = int(m.group(1).replace(",", ""))
+    elif number is None:
         raise ValueError(f"no number in title {copy.get('title')!r}")
-    number = int(m.group(1).replace(",", ""))
     day = datetime.datetime.strptime(copy["date-publish"], "%A, %d %B %Y").date()
     series = series_for(variant, day)
     pid = series_meta.puzzle_id(series, number)
@@ -566,7 +568,7 @@ def fetch(variant, slug, expect=None, setters=None):
     """File one bucket puzzle: new, or over a file the blog filer built.
     Returns (puzzle written or None, whether the bucket was asked)."""
     doc, asked = bucket_puzzle(variant, slug)
-    puzzle = parse(doc, variant)
+    puzzle = parse(doc, variant, expect and expect[1])
     if not puzzle.get("setter") and setters:
         puzzle["setter"] = setters.get((puzzle["series"], puzzle["number"]))
     if not puzzle.get("setter") and (puzzle["series"], puzzle["number"]) in BYLINES:

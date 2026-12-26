@@ -2695,6 +2695,14 @@ PRINTED_COUNT_WRONG = {
         "the Independent's page (2 October 2007, the page image seen) prints \"13/15/18 Sporting "
         "event involving many races (5,3,5)\", but the grid gives 13-across five cells, 15-across "
         "five and 18-across three, and the rugby-themed puzzle's answer is RUGBY WORLD CUP"),
+    ("telegraph-28928", "9-across"): (
+        "3,5,4,2", "3,4,4,2",
+        "the Telegraph's feed counts the apostrophe of GET ONE'S HAND IN as a letter; "
+        "bigdave44 prints (3,4,4,2)"),
+    ("telegraph-29251", "5-down"): (
+        "7,5,4", "7,4,4",
+        "the Telegraph's feed counts the apostrophe of FEATHER ONE'S NEST as a letter; "
+        "bigdave44 prints (7,4,4)"),
 }
 
 
