@@ -656,11 +656,14 @@ def night_guard(pct, now, hours_left, plan, rate, bridge, sleep, natural=False, 
     fills when it can, not when the plan paces it, and a fill before his bedtime
     ends in a reset he is awake to press, so the hours up to it need no cap.
     `cloud` and `owed` are bridge_spend's: the cap leaves room for standing(bridge,
-    cloud) an hour and `owed` points once."""
+    cloud) an hour and `owed` points once. In the owner's free days
+    (batch_hold.free_days) nothing is held back before his bedtime."""
     if natural or pct is None or hours_left is None or hours_left <= 0 or not rate:
         return None
     until = now + hours_left * 3600
     bed, up = awake.next_sleep(now, sleep)
+    if now < bed and batch_hold.free_days(now):
+        return None
     fill = plan[1] if plan and plan[0] else until
     if reach and reach > 0:
         fill = min(fill, now + max(0.0, EXHAUSTED - pct) / reach * 3600)

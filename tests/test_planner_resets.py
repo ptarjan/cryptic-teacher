@@ -378,5 +378,29 @@ def renewal_self_test():
                     os.environ[k] = v
 
 
+def free_days_self_test():
+    """In the owner's free days nothing is held back before his bedtime; from it on, and once they end, the guard holds."""
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        old = os.environ.get("CT_PRERESET_PAUSE")
+        os.environ["CT_PRERESET_PAUSE"] = str(Path(tmp) / "prereset.pause")
+        try:
+            bed = MON22 + 1800
+            for free, now, held in [(None, NOON, True), (NOON + 60, NOON, False), (NOON - 60, NOON, True),
+                                    (MON22 + 9 * 3600, bed + 60, True), ("soon", NOON, True)]:
+                path = batch_hold.free_days_path()
+                path.unlink(missing_ok=True)
+                if free is not None:
+                    path.write_text(f"{free}\n")
+                got = pp.night_guard(60, now, 60, (1, MON22 + 9 * 3600, 4.0), 0.5, 1.0, LEARNED)
+                if wrong((got is not None) != held):
+                    print(f"FAIL free days until {free}, at {now}: guard {got} (want held: {held})", file=sys.stderr)
+        finally:
+            if old is None:
+                os.environ.pop("CT_PRERESET_PAUSE", None)
+            else:
+                os.environ["CT_PRERESET_PAUSE"] = old
+
+
 if __name__ == "__main__":
     sys.exit(report("planner resets", globals()))
