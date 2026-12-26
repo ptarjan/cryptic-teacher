@@ -34,6 +34,7 @@ import re
 import sys
 from pathlib import Path
 import dashes
+import quotes
 import downloads
 import gale_inbox as gi
 import gale_read
@@ -2431,9 +2432,69 @@ def vlm_mended(blocks, laid, blank, lengths, gl, reader=None, voted=None, printe
             texts[f"strip{k}"] = " ".join(w[4] for w in gl.figures(gl.page_words(seen, gl.image_key(seen))))
     got, left = vlm_laid(texts, laid, blank, lengths, voted or {}, lists)
     got = vlm_spelt(texts, got, weak - set(blank), lengths)
+    got = vlm_seconded(parts, got, lengths, gl.page_lays(blocks, lengths))
     if printed is not None:
         printed.update(vlm_printed(texts, got, lengths))
     return got, left, len(strips)
+
+
+def vlm_said(parts, lid, lengths):
+    """[(words, count)] the VLM's replies `parts` print under light `lid`'s number, in its list (fa.numbered_blocks,
+    reply by reply: each column's reply has its own headings)."""
+    number, way = lid.split("-")
+    other = f"{number}-{'down' if way == 'across' else 'across'}"
+    out = []
+    for part in parts:
+        out += fa.numbered_blocks(part, int(number), way, lengths.get(other) == lengths.get(lid))
+    return [(fa.ocr_clues.trimmed(fa.ocr_clues.clean(words), lid), count) for words, count in out]
+
+
+def vlm_seconded(parts, laid, lengths, lays):
+    """`laid` with each clue's words, marks and count settled between the VLM's reading of its column (`parts`, one reply
+    each) and the readers' own clues (`lays`, gale_listener.page_lays): ocr_clues.seconded, seconded_count. The vote is
+    of the OCR readers alone, who share the column's scan and their slips on it (a dash or a "!" none keeps); the VLM's
+    reading was asked for and only filled blank lights. A clue is settled only where the VLM prints one reading alike
+    it under its number on the light's count. A head linked to a tail the VLM and a reader each print as its own clue on
+    its own count is no link (a number misread as "9. 10."): each light takes its clue."""
+    import archive_org_listener as al
+    laid = dict(laid)
+
+    def readers(lid):
+        out = []
+        for _, lay in lays:
+            text, enum, _ = lay.get(lid) or ("", None, None)
+            cut, own = fa.enumeration.split(text or "")
+            if cut:
+                out.append((fa.ocr_clues.clean(cut), enum or own))
+        return out
+
+    for lid, (text, enum, group) in list(laid.items()):
+        if len(group or ()) < 2 or lid != group[0]:
+            continue
+        apart = {}
+        for light in group:
+            seen = {al.clue_letters(t) for t, _ in readers(light)}
+            found = {al.clue_letters(words): (words, fa.ocr_clues.shape(count))
+                     for words, count in vlm_said(parts, light, lengths) if fa.ftp.count(count) == lengths.get(light)}
+            agreed = [clue for letters, clue in found.items() if letters in seen]
+            if len(agreed) == 1:
+                apart[light] = (*agreed[0], None)
+        if len(apart) == len(group) and len({al.clue_letters(t) for t, _, _ in apart.values()}) == len(group):
+            laid.update(apart)
+    for lid, (text, enum, group) in list(laid.items()):
+        if not text or lid not in lengths or re.match(r"(?i)see\b", text):
+            continue
+        cells = sum(lengths.get(i, 0) for i in group or [lid])
+        # two replies that print it alike but for how a dash or quote is set are one reading (a strip asked twice)
+        found = {dashes.normal(quotes.straight(words)): (words, count) for words, count in vlm_said(parts, lid, lengths)
+                 if fa.ftp.count(count) == cells and fa.ocr_clues.similar(words.lower(), text.lower()) >= ALIKE}
+        if len(found) != 1:
+            continue
+        (words, count), = found.values()
+        seen = readers(lid)
+        laid[lid] = (fa.ocr_clues.seconded(text, words, [t for t, _ in seen]),
+                     fa.ocr_clues.seconded_count(enum, count, [e for _, e in seen]), group)
+    return laid
 
 
 #: LABEL_TORN: the print's count of words ("(7, two words)", clue_text.WORDS_COUNT) with a bracket or its figure lost,
@@ -3036,6 +3097,8 @@ def read_one_page(path, store=STORE, asker=None, supplied=False, masked=False):
     before_vlm = dict(laid)
     laid, blank, asked = vlm_mended(blocks, laid, blank, lengths, gl, asker, voted, kept_words,
                                     cap=vlm_cap(verdict.get("agreed", 0), len(lengths)), strip_ocr=True, lists=lists)
+    # A clue read off the print by eye is no reading to settle against another.
+    laid.update({lid: before_vlm[lid] for lid in printed_by_eye if lid in before_vlm})
     verdict["vlmAllFix"] = VLM_ALL_FIX
     verdict["vlmPickFix"] = VLM_PICK_FIX
     verdict["stripFix"] = STRIP_FIX

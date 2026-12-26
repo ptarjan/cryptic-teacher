@@ -3562,6 +3562,105 @@ def reprint_marked(text, reprint):
     return SPACE_BEFORE.sub("", "".join(g + w for g, w in zip(out, words + [""])))
 
 
+#: A lone hyphen with a space on one side: a dash whose other space a reader lost, where another read prints a dash.
+HALF_SPACED = re.compile(r"\s-(?![-\s])|(?<![-\s])-\s")
+#: A dash between words as a reader types it: "--", an en or em dash, or a lone hyphen spaced before (a line's
+#: broken word keeps its hyphen on the first half, "weight- watchers", so a space after alone is no dash).
+GAP_DASH = re.compile("\\s*(?:-{2,}|[\u2013\u2014\u2015]+)\\s*|\\s+-\\s*")
+
+
+def _gap_read(gap):
+    """(`gap` spelt the house way, its marks alone): straight quotes, the dash " \u2014 ", the ellipsis one character."""
+    spelt = re.sub(r"\.(?: ?\.){2,}", "\u2026", straight_quotes(gap))
+    spelt = re.sub(r"  +", " ", GAP_DASH.sub(" \u2014 ", spelt))
+    return spelt, "".join(spelt.split())
+
+
+def _print_of(text):
+    """(words, gaps) of a clue (gaps()), apostrophes straight and its ends' spaces gone."""
+    words, between = gaps((text or "").replace("\u2019", "'").strip())
+    return words, between
+
+
+def _holds(read, run):
+    """Whether the read's words `read` ("^" and "$" at its ends) print `run` side by side."""
+    return any(read[i:i + len(run)] == run for i in range(len(read) - len(run) + 1))
+
+
+def seconded(text, second, reads):
+    """`text` (a clue voted off a scan) with each place `second` (the same clue as the VLM reads the column) prints
+    otherwise settled by the reads that print the words either side: `second` and the readers' own clues for the
+    light (`reads`), `second` breaking a tie. A word run changes only when a reader prints `second`'s too (the VLM
+    spells a plural or a name its own way alone), and words are taken away only by more reads than keep them (one is
+    easier lost than invented); a mark neither lost nor spelt otherwise by `second` needs no reader when `text` has
+    none there, the readers losing a dash or a "!" far oftener than they make one. `text` as it is where the
+    change would leave a quote or bracket open or a punctuation fault it has not."""
+    if not text or not second:
+        return text
+    words, mine = _print_of(text)
+    theirs_words, theirs = _print_of(second)
+    if not words or not theirs_words:
+        return text
+    printed = [_print_of(r) for r in reads if r]
+    printed = [(w, g) for w, g in printed if w]
+    ended = [["^", *w, "$"] for w, _ in printed]
+    low = [(["^", *(x.lower() for x in w), "$"], g) for w, g in printed]
+    opcodes = SequenceMatcher(None, words, theirs_words, autojunk=False).get_opcodes()
+    matched = {i1 + k: j1 + k for tag, i1, i2, j1, _ in opcodes if tag == "equal" for k in range(i2 - i1)}
+    out_words, out = list(words), list(mine)
+    n, m = len(words), len(theirs_words)
+    for i in range(n + 1):
+        left = matched.get(i - 1) if i else -1
+        right = matched.get(i) if i < n else m
+        if left is None or right is None or right != left + 1:
+            continue
+        here, there = _gap_read(mine[i])[1], _gap_read(theirs[right])
+        if here == there[1] and not HALF_SPACED.search(mine[i]):
+            continue
+        pair = [words[i - 1].lower() if i else "^", words[i].lower() if i < n else "$"]
+        found = [_gap_read(g[k])[1] for w, g in low for k in range(len(w) - 1) if w[k:k + 2] == pair]
+        agree, against = found.count(there[1]), found.count(here)
+        if here != there[1] and (agree + 1 < against or here and not agree):
+            continue
+        spelt = there[0]
+        out[i] = spelt.lstrip() if i == 0 else spelt.rstrip() if i == n else spelt
+    for tag, i1, i2, j1, j2 in reversed(opcodes):
+        if tag == "equal":
+            continue
+        left, right = words[i1 - 1] if i1 else "^", words[i2] if i2 < n else "$"
+        agree = sum(_holds(w, [left, *theirs_words[j1:j2], right]) for w in ended)
+        against = sum(_holds(w, [left, *words[i1:i2], right]) for w in ended)
+        if not agree or agree + 1 < against or agree + 1 == against and j2 - j1 < i2 - i1:
+            continue
+        spelt = [_gap_read(g)[0] for g in theirs[j1:j2 + 1]]
+        if i1 == 0:
+            spelt[0] = spelt[0].lstrip()
+        if i2 == n:
+            spelt[-1] = spelt[-1].rstrip()
+        out_words[i1:i2] = theirs_words[j1:j2]
+        out[i1:i2 + 1] = spelt
+    got = SPACE_BEFORE.sub("", "".join(g + w for g, w in zip(out, out_words + [""]))).strip()
+    if got == SPACE_BEFORE.sub("", "".join(g + w for g, w in zip(mine, words + [""]))).strip():
+        return text
+    if text[:1].isupper() and got[:1].islower():
+        got = got[0].upper() + got[1:]
+    if clue_text.unbalanced(got) > clue_text.unbalanced(text) \
+            or len(punctuation.faults(punctuation.mended(got))) > len(punctuation.faults(punctuation.mended(text))):
+        return text
+    return got
+
+
+def seconded_count(enum, second, counts):
+    """The count `enum` with `second`'s parting (the VLM's, the same total) where a reader of the light prints it
+    too (`counts`, the readers' own) and no more readers than that agree on `enum`'s."""
+    if not enum or not second or shape(second) == shape(enum) \
+            or clue_text.count_total(second) != clue_text.count_total(enum):
+        return enum
+    seen = [shape(c) for c in counts if c]
+    agree = seen.count(shape(second))
+    return shape(second) if agree and agree + 1 >= seen.count(shape(enum)) else enum
+
+
 def reprint_count(enum, reprint_enum):
     """The count `enum` (a clue's off a newspaper scan) voted with
     `reprint_enum` (a book reprint's of the same clue): the book's where

@@ -179,6 +179,7 @@ from pathlib import Path
 import clue_repair, fix_reasons
 import byline as byline_mod
 import clue_text, gale_citation
+import dashes
 import quotes
 import nation_anchors
 import crop_window
@@ -5070,7 +5071,7 @@ def build(number, day, grid, how, laid, edition, leaf, series=SERIES, name=None,
     for e in entries:
         lid = entry_id(e)
         text, enum, grp = laid.get(lid, ("", None, None))
-        text = source_clue(pid, lid, text)
+        text = dashes.lost_space(source_clue(pid, lid, text))
         # COUNT_CLOSED: the print ends a clue at its count, so what stands after the count that fills the light is
         # other print (mend_run_on_clues.closed_range, the rule that mends the files already filed)
         text = count_closed_text(text, enum, sum(by_id[i]["length"] for i in grp or [lid] if i in by_id),
