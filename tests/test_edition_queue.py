@@ -1402,8 +1402,8 @@ finally:
     f._HELD_PATH.pop(("times", 9999997), None)
     if _ut_was is not None:
         f._HELD_PATH[("times", 9999997)] = _ut_was
-check("a title with no verdict is never-read work; a solutions-only read, another title's verdict or a held puzzle not",
-      [f.UNREAD_TITLES, "titles changed", "titles changed", "titles changed"], _ut_due + [_ut_held])
+check("a title with no verdict is never-read work, also with a solutions-only read since; another title's verdict or a held puzzle not",
+      [f.UNREAD_TITLES, f.UNREAD_TITLES, "titles changed", "titles changed"], _ut_due + [_ut_held])
 check("a never-read title whose files moved is still never-read work; a read one is 'inputs changed'",
       [f.UNREAD_TITLES, "inputs changed"], _ut_moved)
 check("fix_reason names a never-read title read before REREAD_UNREAD_TITLES, blanket_or_fix keeps it",

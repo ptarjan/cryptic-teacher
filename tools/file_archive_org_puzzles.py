@@ -35239,10 +35239,14 @@ REREAD_UNREAD_TITLES = "2026-10-28T06:50:00+00:00"
 
 
 def unread_titles(row):
-    """Whether ledger `row` holds a scan with titles, no verdict, no solutions-only read
-    (solOnly), and none of those titles' puzzles held (filed_state, its series listed first)."""
+    """Whether ledger `row` holds a scan with titles, no verdict, and none of those titles'
+    puzzles held (filed_state, its series listed first). A solutions-only read ("solOnly")
+    changes nothing here: it is kept beside the last full read, and a row never read in full
+    has no "inputs" ("never read"). A full read made before the scan found the title wrote no
+    verdict, and solutions_only then stamped the row: 92 such Times pages stood unplanned as
+    "titles changed" (12-26)."""
     pz = (row.get("scan") or {}).get("puzzles") or ()
-    if not pz or row.get("verdicts") or row.get("solOnly") or not row.get("edition"):
+    if not pz or row.get("verdicts") or not row.get("edition"):
         return False
     series = filing_series(paper_of(Path(row["edition"])))
     _held_list(series)
