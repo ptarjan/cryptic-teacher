@@ -12,6 +12,18 @@ import json
 import annotation, wordplay
 import validate_annotations as v
 import tidy_wordplay_shapes as T
+import validate_shape_folds as folds
+
+# The lexicon is rebuilt nightly, and a word near the listing bar comes and goes ("to start": 245 uses
+# one night, unlisted the next), so the words the misplaced checks below name are held at fixed counts.
+_lex = folds._indicator_lexicon()  # the cached copy every rule reads
+for _type, _words in {"letter_selection": ("CLOSE TO", "TO START", "TO START WITH", "IN THE END"),
+                      "reversal": ("RETURNED", "TO BACK"), "charade": ("AFTER",), "anagram": ("PERHAPS",),
+                      "container": ("EATING", "TO SECURE", "AROUND")}.items():
+    for _w in _words:
+        for _listed in _lex.values():
+            _listed.pop(_w, None)
+        _lex[_type][_w] = 1000
 
 fails = 0
 def check(name, want, got):
@@ -220,7 +232,6 @@ check("one whose result the pieces do not compute stays unchecked", 1, len(v.unv
     {**swap, "gives": "WELLNESX"})))
 check("a reversal indicator on a charade is misplaced", 1, v.misplaced_indicators(
     {"op": "charade", "indicators": [{"text": "returned"}], "parts": [{"words": "a", "gives": "A"}, {"words": "b", "gives": "B"}]}))
-import validate_shape_folds as folds
 check("a misplaced link word between two leaves is offered both ways", [
     "for 'returned' write [a returned]A + [b]B or [a]A + [returned b]B"], folds.link_rewrites(
     {"op": "charade", "indicators": [{"text": "returned"}], "parts": [{"words": "a", "gives": "A"}, {"words": "b", "gives": "B"}]},
