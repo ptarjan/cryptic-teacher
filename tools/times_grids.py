@@ -163,10 +163,12 @@ DEFAULT_MAX_NODES = 6_000_000
 #: The most blocks a paper puts in a line, across or down, by record label.
 #: The Times: 5, over all 4,760 grids this module had rebuilt without the cap
 #: (Daily, Weekend, Quick and Jumbo; the Jumbos never pass 3). The FT: 7, over
-#: 110 rebuilt without it. Other papers go higher -- the Independent prints 11
+#: 110 rebuilt without it. The Telegraph: 7, over the 442 grids its filed puzzles
+#: use, six of them past 5 (toughie-937's). Other papers go higher -- the Independent prints 11
 #: -- so each is its paper's number, not the solver's. The Guardian's (cryptic,
 #: everyman) has never been counted, so it goes uncapped.
-MAX_BLACK_RUN = {"FT": 7, "cryptic": 15, "everyman": 15}
+MAX_BLACK_RUN = {"FT": 7, "cryptic": 15, "everyman": 15,
+                 "telegraph": 7, "toughie": 7, "sundaytel": 7, "sundaytough": 7}
 TIMES_BLACK_RUN = 5
 
 
@@ -1107,10 +1109,13 @@ def with_split(rec, choice):
 
 
 def split_by(rec, grid):
-    """rec with its linked answers shared out as the grid's lights have them;
-    rec as it is when no split fits the grid."""
+    """rec with its linked answers shared out as the grid's lights have them,
+    or its lights renamed as laid_on() finds them; rec as it is when neither fits."""
     if not rec.get("unsplit"):
-        return rec
+        named = {(e["number"], e["direction"]) for e in rec["entries"]}
+        if named == set(rg.light_cells(grid)) or numbered_by(rec, grid) != rec or headed_by(rec, grid) != rec:
+            return rec
+        return laid_on(rec, grid) or rec
     for choice in choices(rec):
         whole = with_split(rec, choice)
         # A suffix against its heading is judged by the grid too: the split
@@ -1122,7 +1127,100 @@ def split_by(rec, grid):
         if (answers_fit(grid, whole) or answers_fit(grid, headed_by(whole, grid))
                 or answers_fit(grid, numbered_by(whole, grid))):
             return whole
-    return rec
+    return laid_on(rec, grid) or rec
+
+
+def laid_on(rec, grid):
+    """rec with every answer in one of `grid`'s lights, or None unless exactly
+    one way of laying them fills every light and agrees at every crossing.
+
+    A post slips in more than its splits: it heads a linked answer with its first light alone
+    (toughie-214's "1a (11, 5)"), gives a light the other direction (toughie-657's five), or
+    names the lights out of order. So an answer whose named light does not hold it is tried in
+    the lights nothing else names, always starting from a light of its own number, and over as
+    many as it needs. At least half the grid must be named and held by the post as it stands."""
+    lights, seen, kept, loose = rg.light_cells(grid), {}, {}, []
+    for e in rec["entries"]:
+        key = e["number"], e["direction"]
+        if key in lights and key not in kept and len(e["answer"] or "") in (0, len(lights[key])):
+            kept[key] = e
+            for cell, letter in zip(lights[key], e["answer"] or ""):
+                if seen.setdefault(cell, letter) != letter:
+                    return None
+        elif e["answer"]:
+            loose.append((e, [e["number"]]))
+        else:
+            return None
+    if 2 * len(kept) < len(lights):
+        return None
+    loose += [(g, [n for n, _ in g["lights"]]) for g in rec.get("unsplit") or ()]
+    free = [k for k in lights if k not in kept]
+    if any(not g.get("answer") for g, _ in loose):
+        return None
+
+    def runs(answer, named, seen, used=()):
+        """Each run of free lights `answer` fills, those of the named numbers first."""
+        if not answer:
+            if not named:
+                yield used, seen
+            return
+        for key in free:
+            if key in used or len(lights[key]) > len(answer) or named and key[0] not in named:
+                continue
+            if not used and key[0] != first:
+                continue
+            letters = dict(zip(lights[key], answer))
+            if all(seen.get(c, x) == x for c, x in letters.items()):
+                rest = list(named)
+                if key[0] in rest:
+                    rest.remove(key[0])
+                yield from runs(answer[len(letters):], rest, {**seen, **letters}, (*used, key))
+
+    layouts = [((), seen)]
+    for group, named in loose:
+        first = named[0]
+        layouts = [((*done, run), after) for done, cells in layouts
+                   for run, after in runs(group["answer"], named, cells)]
+        if len(layouts) > MAX_SPLITS:
+            return None
+    # Two linked answers may end in one light (toughie-2228's three on THE WALL), but only as a
+    # continuation; a light no answer reaches has no clue in the post.
+    good = [runs_ for runs_, _ in layouts
+            if {k for run in runs_ for k in run} == set(free)
+            and all(run[0] not in other for i, run in enumerate(runs_)
+                    for j, other in enumerate(runs_) if i != j)]
+    if len(good) != 1:
+        return None
+    entries, both = list(kept.values()), collections.Counter(n for n, _ in lights)
+    for (group, _), run in zip(loose, good[0]):
+        (number, way), at = run[0], 0
+        see = f"See {number}" + (f" {way}" if both[number] > 1 else "")
+        for key in run:
+            piece = group["answer"][at:at + len(lights[key])]
+            at += len(piece)
+            if key == run[0]:
+                own = {k: v for k, v in group.items() if k not in ("lights", "answer_printed", "guessed", "heading")}
+                if group.get("answer_printed"):
+                    own["answer_spaced"] = group["answer_printed"]
+                entries.append({**own, "number": number, "direction": way, "answer": piece,
+                                "clue": without_head(group.get("clue"), run)})
+            elif all((e["number"], e["direction"]) != key for e in entries):
+                entries.append({"number": key[0], "direction": key[1], "answer": piece,
+                                "clue": see, "enumeration": None})
+    return {**{k: v for k, v in rec.items() if k != "unsplit"}, "entries": entries}
+
+
+#: The other lights of a linked answer, printed after its first number and left on the front of its clue.
+HEAD_REST = re.compile(r"(?:[ad]\b)?[\s,/&]*(?:\d{1,2}\s*(?:[Aa]cross|[Dd]own|[Aa]c|[Dd]n|[ad])?(?![a-z.])[\s,/&]*)+")
+
+
+def without_head(clue, run):
+    """`clue` without the numbers of its answer's lights, `run`, that it opens with ("& 26a Ignoring")."""
+    m = HEAD_REST.match(clue or "")
+    named = {int(n) for n in re.findall(r"\d+", m[0])} if m else set()
+    if named & {n for n, _ in run[1:]} and named <= {n for n, _ in run}:
+        return clue[m.end():]
+    return clue
 
 
 def as_headed(rec):
@@ -1346,7 +1444,8 @@ def publisher_of(rec):
 def held_tiebreak(rec, grids, why):
     """(grids, why) with a held grid deciding what the search could not: of
     several candidates the only one the paper has printed, or, with none
-    found, the only held grid whose light list is the blog's exactly. Never
+    found, the only held grid whose light list is the blog's exactly, or the
+    only one the answers can all be laid on (laid_on). Never
     a guess: two held candidates, or two held grids with one light list,
     leave the result as it was. settle() still checks the answers after."""
     if why.startswith("truncated") or why.startswith("refused") or len(grids) == 1:
@@ -1365,6 +1464,9 @@ def held_tiebreak(rec, grids, why):
         mine = [g for g, lit in held.items() if lit == want]
         if len(mine) == 1:
             return [list(mine[0])], f"unique, a held grid's {how}"
+    mine = [g for g in held if laid_on(rec, g)]
+    if len(mine) == 1:
+        return [list(mine[0])], "unique, the held grid all its answers cross in"
     return grids, why
 
 
