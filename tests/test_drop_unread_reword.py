@@ -12,6 +12,7 @@ from pathlib import Path
 import _path  # puts tools/ on sys.path
 import annotate_check as AC
 import fetch_puzzle as F
+import puzzle_io
 from groups import entry_id
 from _check import indented as check, fails
 from _draft import step
@@ -28,7 +29,7 @@ try:
     src = F.puzzle_paths.find("times-18749")
     path = tmp / src.name
     shutil.copy(src, path)
-    puzzle = F.read_puzzle_file(path)
+    puzzle = puzzle_io.read_puzzle_file(path)
     a, b, c, d = (entry_id(e) for e in puzzle["entries"][:4])
     shown = puzzle["entries"][0]["clue"]["text"]
     reword = "Quite another set of words, nothing like it"
@@ -60,7 +61,7 @@ try:
     check("a withheld clue keeps its word, loses only the row", left[c] == {"withheld": "faulty"})
     check("a one-letter mend stays", "printedClue" in left[b] and left[b]["def"] == "d")
     check("a row citing the scan stays", "printedClue" in left[d])
-    check("the clue's text is untouched", F.read_puzzle_file(path)["entries"][0]["clue"]["text"] == shown)
+    check("the clue's text is untouched", puzzle_io.read_puzzle_file(path)["entries"][0]["clue"]["text"] == shown)
     filed, err = AC.file_rows(path, pending, data)
     check("what is left files without a stop", err is None or "not a reword" not in err)
 finally:

@@ -219,8 +219,8 @@ import sys
 from datetime import datetime
 from pathlib import Path
 from types import SimpleNamespace
-from fetch_puzzle import (  # one glob, one reader for every tool
-    blog_fact_hashes, puzzle_files, puzzle_is_annotated, read_puzzle_view)
+from fetch_puzzle import puzzle_files  # one glob, one reader for every tool
+from puzzle_io import blog_fact_hashes, puzzle_is_annotated, read_puzzle_view  # one glob, one reader for every tool
 import blog_store
 import definitions
 import parallel
@@ -701,7 +701,7 @@ def blog_definitions():
 
 def puzzle_blog_definitions(pid):
     """{entry id: definition} for one puzzle, read off its own sidecar
-    (fetch_puzzle.blog_facts_for reads it the same way)."""
+    (puzzle_io.blog_facts_for reads it the same way)."""
     row = blog_store.row_of_id(pid)
     return _row_definitions(row) if row else {}
 

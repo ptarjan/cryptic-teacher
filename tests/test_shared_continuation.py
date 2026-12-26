@@ -6,7 +6,7 @@
 # cryptic-23753's 51-across LIKE reads "See 6 and 48 down": it ends SOME LIKE IT
 # HOT and WARLIKE, though the page groups it with 6-across alone. A light already in one
 # group is spare for another leader only when its own clue names that leader
-# among two or more (fetch_puzzle._spare_light); a pointer naming one leader is
+# among two or more (group_repair._spare_light); a pointer naming one leader is
 # never taken from the group it sits in.
 import os
 import sys
@@ -16,7 +16,7 @@ import copy
 import sys
 
 import _path  # puts tools/ on sys.path
-import fetch_puzzle
+import group_repair
 import groups
 from _check import got_want_colon as check, fails
 
@@ -37,7 +37,7 @@ PAGE = [
 
 
 def leaders(entries):
-    fetch_puzzle.reconstruct_groups(entries, "cryptic")
+    group_repair.reconstruct_groups(entries, "cryptic")
     return groups.leaders(groups.collapse(entries))
 
 

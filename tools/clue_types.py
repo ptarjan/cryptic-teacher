@@ -51,7 +51,7 @@ def family_hits(puzzle):
     """{family name: annotated entries using it} for one puzzle view: per
     annotated entry, one hit for every family its types use. A puzzle that is
     not a cryptic (tools/puzzle_style.py) has none: its definitions are not a
-    cryptic's. fetch_puzzle.index_row carries this on the row, and the index
+    cryptic's. index_build.index_row carries this on the row, and the index
     writer sums the rows into each family's `n` (with_counts): the file holds
     no count, so there is none to go stale."""
     import puzzle_style

@@ -9,18 +9,18 @@ import os
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import _path  # puts tools/ on sys.path
 import drop_failed_clues as D
-import fetch_puzzle as F
+import puzzle_io
 import groups
 import puzzle_paths
 import validate_annotations as V
 from _check import indented as check, fails
 
 def fully_hinted(path):
-    p = F.read_puzzle_file(path)
+    p = puzzle_io.read_puzzle_file(path)
     return len(p["entries"]) > 6 and all("annotation" in e for e in p["entries"])
 
 src = next(p for p in sorted(puzzle_paths.PUZZLE_DIR.rglob("*.json")) if fully_hinted(p))
-good = F.read_puzzle_file(src)
+good = puzzle_io.read_puzzle_file(src)
 ids = [groups.entry_id(e) for e in good["entries"]]
 x, y = ids[2], ids[4]
 

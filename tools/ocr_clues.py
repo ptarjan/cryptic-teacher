@@ -5941,7 +5941,7 @@ def one_light_each(laid, blank, fits=()):
     and every other light it sits on is filed blank, to be read again. The
     same words in both lists are two printed clues (duplicated_clues'
     `one_list`)."""
-    from fetch_puzzle import duplicated_clues
+    from source_rows import duplicated_clues
     laid, blank = dict(laid), dict(blank)
     entries = [{"number": int(lid.split("-")[0]), "direction": lid.split("-")[1], "clue": {"text": t}}
                for lid, (t, _, _) in laid.items() if t]

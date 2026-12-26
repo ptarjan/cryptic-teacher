@@ -32,7 +32,7 @@ import functools
 import sys
 import time
 
-import fetch_puzzle
+import puzzle_io
 import make_og_card
 import puzzle_paths
 import row_cache
@@ -40,7 +40,7 @@ import row_cache
 
 @functools.cache
 def _blog_hashes():
-    return fetch_puzzle.blog_fact_hashes()
+    return puzzle_io.blog_fact_hashes()
 
 
 def blog_deps(path, row):
@@ -49,7 +49,7 @@ def blog_deps(path, row):
 
 def annotated_row(path):
     """Whether the puzzle has any annotation: what puts it among ours."""
-    return any(e.get("annotation") for e in fetch_puzzle.read_puzzle_file(path)["entries"])
+    return any(e.get("annotation") for e in puzzle_io.read_puzzle_file(path)["entries"])
 
 
 def card_row(path):

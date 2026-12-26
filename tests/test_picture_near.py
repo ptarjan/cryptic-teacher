@@ -14,7 +14,8 @@ import _solved
 import file_trove_puzzles as ftp
 import reconstruct_grid as R
 import trove_grid
-from fetch_puzzle import read_puzzle_file, resolve_puzzle
+from fetch_puzzle import resolve_puzzle
+from puzzle_io import read_puzzle_file
 from _check import detailed_tail as check, fails
 
 # Its answers are kept between CI runs (tests/_solved.py): the picture of nothing but blocks is a search to its end.

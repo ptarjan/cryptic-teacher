@@ -19,6 +19,7 @@ from datetime import date
 
 import _path  # puts tools/ on sys.path
 import fetch_puzzle
+import puzzle_io
 import puzzle_integrity
 from _check import got_want_colon as check, fails
 
@@ -81,7 +82,7 @@ del fetch_puzzle.SOURCE_LIGHT_MISSING[("cryptic-1", "5-across")]
 # The filed puzzle passes; its records left on the wrong lights do not.
 # A frozen copy of cryptic-25949 as it was repaired, so later edits of the filed puzzle cannot change this.
 path = fetch_puzzle.ROOT / "tests/fixtures/live-cryptic-25949.json"
-puzzle = fetch_puzzle.read_puzzle_file(path)
+puzzle = puzzle_io.read_puzzle_file(path)
 flags = []
 puzzle_integrity.check_puzzle(puzzle, date.today(), flags)
 check("cryptic-25949 as repaired has no LENGTH or NUMBER finding",

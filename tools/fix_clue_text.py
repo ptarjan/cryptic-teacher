@@ -17,6 +17,8 @@ import sys
 
 import definitions
 import fetch_puzzle as fetcher
+import puzzle_write
+import puzzle_io
 from groups import entry_id
 import sharded_table
 import validate_committed
@@ -30,7 +32,7 @@ def joined_evidence(row, text, why):
     clue's words (a dash, a space) keeps what proved them, `why` after it; a web page's proof is read
     whole, so it stays as it is. A new page reading or web page stands by itself."""
     fresh = validate_committed.page_read(why) or why.startswith(validate_committed.WEB_PAGE)
-    if not row or fresh or fetcher.clue_words(row[1]) != fetcher.clue_words(text):
+    if not row or fresh or puzzle_io.clue_words(row[1]) != puzzle_io.clue_words(text):
         return why
     served, _, filed = row
     if filed.startswith(validate_committed.WEB_PAGE):
@@ -67,12 +69,12 @@ def main(argv):
     path = fetcher.puzzle_paths.find(pid)
     if path is None:
         raise SystemExit(f"{pid} is not held")
-    puzzle = fetcher.read_puzzle_file(path)
+    puzzle = puzzle_io.read_puzzle_file(path)
     try:
         _, row = fix(puzzle, eid, text, why)
     except ValueError as err:
         raise SystemExit(str(err))
-    fetcher.write_puzzle_file(path, puzzle)
+    puzzle_write.write_puzzle_file(path, puzzle)
     sharded_table.update(TABLE, {f"{pid}/{eid}": row})
     print(f"{pid} {eid}: {text!r}")
 

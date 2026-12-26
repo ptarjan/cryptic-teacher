@@ -433,7 +433,7 @@ def convert(data, date):
     import enumeration
     import reconstruct_grid as rg
     import series as series_meta
-    from fetch_puzzle import flatten_clue
+    from puzzle_io import flatten_clue
 
     number = number_of(data)
     if not number:
@@ -504,7 +504,8 @@ def series_checked_out(folder):
 
 
 def file_all(write=True, log=print, only=None, kind=QUICK):
-    from fetch_puzzle import puzzle_path, write_puzzle_file
+    from fetch_puzzle import puzzle_path
+    from puzzle_write import write_puzzle_file
 
     key = SERIES[kind]
     if write and not series_checked_out(Path(__file__).resolve().parent.parent / "puzzles" / key):
@@ -1251,8 +1252,8 @@ def main(argv=None):
             return 1
         cache_path(*FIRST).write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
         file_all(only=1)
-        import fetch_puzzle
-        fetch_puzzle.reindex()
+        import index_build
+        index_build.reindex()
         return 0
     if a.daily_narrow:
         CACHE.mkdir(parents=True, exist_ok=True)
@@ -1353,8 +1354,8 @@ def main(argv=None):
                        {"sundaytimes": SUNDAY_TIMES, "mephisto": MEPHISTO}.get(a.series_file) or
                        (DAILY if a.daily_series else QUICK)))
         if not a.dry_run:
-            import fetch_puzzle
-            fetch_puzzle.reindex()
+            import index_build
+            index_build.reindex()
     return 0
 
 

@@ -18,6 +18,7 @@ import _path  # puts tools/ on sys.path
 import apply_annotations as A
 import annotation
 import fetch_puzzle as F
+import puzzle_io
 import groups
 import shape_queue as Q
 from _check import indented as check, fails
@@ -52,7 +53,7 @@ A.TOOLS = tmp
 Q.PATH = tmp / "shape_reannotate.json"
 Q.PATH.write_text("[]")
 for src in F.puzzle_files():
-    puzzle = F.read_puzzle_file(src)
+    puzzle = puzzle_io.read_puzzle_file(src)
     cont = groups.leader_of(puzzle["entries"])
     clues = [e for e in puzzle["entries"] if groups.entry_id(e) not in cont]
     if len(clues) >= 6 and all(e.get("annotation") for e in clues):
@@ -62,7 +63,7 @@ annotation.drop_retired_flags(puzzle)     # the corpus copy may still carry the 
 path.write_text(json.dumps(puzzle, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 a, b = clues[0], clues[1]
 aid, bid = groups.entry_id(a), groups.entry_id(b)
-before = F.read_puzzle_file(path)
+before = puzzle_io.read_puzzle_file(path)
 want_b = json.dumps(next(e for e in before["entries"] if groups.entry_id(e) == bid), sort_keys=True)
 
 # The run sends b back as it is, but landing it would rewrite it (stand-in for
@@ -77,7 +78,7 @@ def rewriting(ann, entry, entries, eid, *rest, **kw):
 A.landed = rewriting
 A.apply(path, {aid: a["annotation"], bid: copy.deepcopy(b["annotation"])}, by="human", only=[aid])
 A.landed = landed
-after = F.read_puzzle_file(path)
+after = puzzle_io.read_puzzle_file(path)
 check("a clue outside annotateOnly stays byte for byte",
       json.dumps(next(e for e in after["entries"] if groups.entry_id(e) == bid), sort_keys=True) == want_b)
 
@@ -95,7 +96,7 @@ A.landed = lambda ann, *rest, **kw: copy.deepcopy(ann)
 redone = copy.deepcopy(a["annotation"])
 redone["explanation"] = {**(redone.get("explanation") or {}), "walkthrough": "Told anew."}
 def on_file():
-    return next(e for e in F.read_puzzle_file(path)["entries"] if groups.entry_id(e) == aid)["annotation"]
+    return next(e for e in puzzle_io.read_puzzle_file(path)["entries"] if groups.entry_id(e) == aid)["annotation"]
 for n in (1, 2):
     A.apply(path, {aid: copy.deepcopy(redone)}, by="human", only=[aid])
     check(f"a prose redo stands after apply {n}", (on_file().get("explanation") or {}).get("walkthrough") == "Told anew.")
@@ -107,7 +108,7 @@ A.committed_entries, Q.head_rows, Q.findings, Q.regressions, A.landed = saved
 import annotate_check
 flagged, Q.flagged = Q.flagged, lambda p: {"1-across": "linkVocab: x"}
 held = {"id": "x-1", "entries": [{"number": 1, "direction": "across", "clue": {"text": "Dig ground"},
-                                  F.WITHHELD: {"why": "w", "clue": "Dig ground"}}]}
+                                  puzzle_io.WITHHELD: {"why": "w", "clue": "Dig ground"}}]}
 check("a withheld clue is not bought again", annotate_check.shape_due(held) == [])
 held["entries"][0]["clue"]["text"] = "Dig the ground"
 check("until its text changes", annotate_check.shape_due(held) == ["1-across"])

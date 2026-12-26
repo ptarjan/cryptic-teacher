@@ -22,7 +22,7 @@ solution grid, each read by tools/ocr_clues.py's English PP-OCRv5 reader
 the grid's lights are the clue list's, every enumeration the length of its
 light (ft_pdf_puzzles.grid_matches), unless the note the page prints before
 "Across" says the puzzle's counts or "mistakes" are deliberate
-(fetch_puzzle.counts_waived): the note is filed as the preamble and the counts
+(source_rows.counts_waived): the note is filed as the preamble and the counts
 as printed. It is filed unsolved, with no answers,
 as genius_puzzles.unsolved files one, until timesforthetimes blogs it
 (tools/file_times_puzzles.py). The id and date follow file_times_puzzles':
@@ -48,7 +48,9 @@ import http_fetch
 import ocr_clues
 import reconstruct_grid as rg
 import series as series_meta
-from fetch_puzzle import counts_waived, puzzle_path, write_puzzle_file
+from fetch_puzzle import puzzle_path
+from puzzle_write import write_puzzle_file
+from source_rows import counts_waived
 from groups import entry_id
 
 SERIES = "tls"
@@ -814,7 +816,7 @@ def answers_from(path, number, sol):
     when every light is read and every crossing agrees, else (None, why)."""
     import apply_solution
     import trove_solution_ocr as tso
-    from fetch_puzzle import read_puzzle_file
+    from puzzle_io import read_puzzle_file
     puzzle = read_puzzle_file(path)
     (CACHE / "solution").mkdir(parents=True, exist_ok=True)
     sol.save(CACHE / "solution" / f"{number}.png")
@@ -845,7 +847,7 @@ def backfill(log=print, only=None, retry_failed=False):
     """File every listed TLS issue not held, oldest first, each as its own commit; and fill the answers
     the page prints for the issue SOLUTION_LAG back. Skips what STATE says 404ed or failed
     (retry_failed: the failures again); `only` limits to those numbers. Prints the counts."""
-    from fetch_puzzle import puzzle_is_solved, read_puzzle_file
+    from puzzle_io import puzzle_is_solved, read_puzzle_file
     from PIL import Image
     state = json.loads(STATE.read_text()) if STATE.exists() else {}
     state = {"404": state.get("404", []), "failed": state.get("failed", {}), "answered": state.get("answered", []),

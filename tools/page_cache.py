@@ -96,11 +96,11 @@ ROOTS = ("render_page", "write_output", "restamp", "page_key", "puzzles", "serie
 #: so neither their code nor the data they read is in the build-wide key.
 OPAQUE = ("stamp_assets.asset_url", "annotation.abbreviation_pairs",
           # The solver: a page is made from what it printed of these, whose
-          # output the index row hashes (fetch_puzzle.index_row's "pageView",
+          # output the index row hashes (index_build.index_row's "pageView",
           # page_reuse.page_key), so a solver commit moves the hash of the
           # puzzles it changed and no other page's key. annotation.whole_answer
           # and whole_anagram are called by the page itself and stay code.
-          "fetch_puzzle.read_puzzle_view", "fetch_puzzle.with_blog_facts", "annotation.view_puzzle",
+          "puzzle_io.read_puzzle_view", "shims.with_blog_facts", "annotation.view_puzzle",
           # Hashed into pageView with the view. It reaches the correction tables and the code
           # that stores them, whose edits re-rendered every page twice on 2026-12-10.
           "provenance.unverified",

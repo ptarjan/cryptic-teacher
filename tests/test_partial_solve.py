@@ -13,7 +13,7 @@ import sys
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import apply_solution as S
-import fetch_puzzle as F
+import puzzle_io
 import prereset_plan as P
 import provenance
 from _check import indented as check, fails
@@ -67,8 +67,8 @@ check("the solutions block passes provenance",
 blog = {**solved, "solutions": {"origin": "writeup", "blog": "fifteensquared", "url": "https://x.example/y",
                                 "date": "2026-12-04", "check": "c", "partial": ["2-across"]}}
 check("a blog's partial is not the model's", provenance.model_partial(blog) == [])
-check("a model partial is offered to a solve once more", F.cold_solvable({"modelPartial": True, "partial": 1}))
-check("a blog partial still is", F.cold_solvable({"partial": 1}))
+check("a model partial is offered to a solve once more", puzzle_io.cold_solvable({"modelPartial": True, "partial": 1}))
+check("a blog partial still is", puzzle_io.cold_solvable({"partial": 1}))
 check("a model partial queues with the cold solves, a blog partial does not",
       P.cold_row({"partial": 1, "modelPartial": True}) and not P.cold_row({"partial": 1}))
 

@@ -59,16 +59,10 @@ import puzzle_paths
 import series as series_meta
 from validate_base import letters as _letters
 from fetch_common import span
-from fetch_puzzle import (duplicated_clues,
-    flatten_clue,
-    is_continuation,
-    puzzle_files,
-    puzzle_path,
-    read_puzzle_file,
-    separators,
-    source_clue,
-    write_puzzle_file,
-)
+from fetch_puzzle import puzzle_files, puzzle_path
+from puzzle_write import write_puzzle_file
+from source_rows import duplicated_clues, source_clue
+from puzzle_io import flatten_clue, is_continuation, read_puzzle_file, separators
 from unit_more import backlog_left
 
 TOOL = "tools/fetch_telegraph.py"
@@ -666,7 +660,7 @@ def main(argv=None):
             print(f"failed: {series}-{number} {slug}: {type(err).__name__}: {err}")
     print(f"done: {done} fetched, {failed} failed ({broken} of them defective source puzzles)")
     if args.reindex and done:
-        from fetch_puzzle import reindex_changed
+        from index_build import reindex_changed
         reindex_changed()
     return 1 if failed > broken and not done else 0
 

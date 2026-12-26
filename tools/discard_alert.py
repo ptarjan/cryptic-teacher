@@ -104,7 +104,7 @@ def main(argv):
         clear(set(argv[1:at]), d)
         return 0
     import puzzle_paths
-    from fetch_puzzle import read_puzzle_file
+    from puzzle_io import read_puzzle_file
     path = puzzle_paths.find(argv[1])
     puzzle = read_puzzle_file(path) if path else {}
     print(judge(argv[1], errors_of(Path(argv[2]).read_text()), puzzle, d))

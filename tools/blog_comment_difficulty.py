@@ -26,7 +26,7 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 from blog_facts import DATA
-from fetch_puzzle import read_puzzle_view
+from puzzle_io import read_puzzle_view
 import puzzle_paths
 from groups import entry_id
 

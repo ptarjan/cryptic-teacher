@@ -18,7 +18,7 @@ counts. The signals:
   mid-word     the text ends on a hyphen after letters ("depriving trans-")
   garble       (OCR channels only) two or more words not in the lexicon, or
                scraps like "tr", "ta", "mai"
-  repeated     two lights hold the same clue words (fetch_puzzle.duplicated_clues):
+  repeated     two lights hold the same clue words (source_rows.duplicated_clues):
                the source served one light's clue on another (sundaytel-2540's
                25-across); "See N" pointers never count, nor does a puzzle
                from the publisher's own feed, an answer held by every light
@@ -84,9 +84,9 @@ def unfixable():
 
 @functools.lru_cache(maxsize=1)
 def exempt():
-    import fetch_puzzle
+    import source_rows
     import validate_annotations
-    return set(fetch_puzzle.SOURCE_CLUE_WRONG) | set(validate_annotations.SETTER_ERROR)
+    return set(source_rows.SOURCE_CLUE_WRONG) | set(validate_annotations.SETTER_ERROR)
 
 
 #: A clue of no letters with this many numbers is a block of sudoku digits, not a clue (measured over origin/master
@@ -174,7 +174,7 @@ def repeated_lights(puzzle):
     clues, "Trim dealer?" twice in cryptic-29142), lights that all
     hold one answer (toughie-233's two parts of DEJAVU read under one clue),
     and "Unclued" / "[See instructions]" stubs."""
-    import fetch_puzzle
+    import source_rows
     from groups import entry_id
     if (puzzle.get("source") or {}).get("retrievedFrom") == "publisher":
         return []
@@ -182,7 +182,7 @@ def repeated_lights(puzzle):
                if not UNCLUED_TEXT.fullmatch(((e.get("clue") or {}).get("text") or "").strip())]
     by_id = {entry_id(e): e for e in entries}
     out = []
-    for ids in fetch_puzzle.duplicated_clues(entries):
+    for ids in source_rows.duplicated_clues(entries):
         sols = {(by_id[i].get("solution") or "") for i in ids}
         if len(sols) == 1 and "" not in sols:
             continue
@@ -251,9 +251,9 @@ def read_from_page(puzzle):
     noted = [e for e in puzzle.get("entries", ()) if e.get("annotationWithheld")]
     if not noted:
         return set()
-    import fetch_puzzle
+    import puzzle_io
     return {f"{e.get('number')}-{e.get('direction')}" for e in noted
-            if fetch_puzzle.withheld_recorded(e) and e["annotationWithheld"].get(fetch_puzzle.RECHECK)}
+            if puzzle_io.withheld_recorded(e) and e["annotationWithheld"].get(puzzle_io.RECHECK)}
 
 
 def raw_suspects(puzzle):

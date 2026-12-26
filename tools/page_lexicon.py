@@ -381,7 +381,7 @@ def clue_indicators(found, puz, page):
     so "about" links to a container clue from the container list and not to
     an anagram that used it. Like clue_blocks(), every candidate is on a page this same run
     writes, and the page shows the indicator: a blog's facts are on it only
-    for a clue we have not annotated (fetch_puzzle.with_blog_facts).
+    for a clue we have not annotated (shims.with_blog_facts).
     """
     found.update(indicator_found(indicator_candidates(puz, page), found))
 

@@ -42,17 +42,14 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from urllib.parse import urlparse
 import enumeration
-import fetch_puzzle
+import source_rows
+import puzzle_io
 import reconstruct_grid as rg
 import series as series_meta
 import times_grids as tg
-from fetch_puzzle import (
-    clue_words,
-    has_words,
-    puzzle_path,
-    read_puzzle_file,
-    write_puzzle_file,
-)
+from fetch_puzzle import puzzle_path
+from puzzle_write import write_puzzle_file
+from puzzle_io import clue_words, has_words, read_puzzle_file
 from file_penguin_puzzle import separators
 from groups import cells, entry_id, share_lights
 from normalise_linked_enumerations import (
@@ -205,7 +202,7 @@ def single_commas(text):
 
 def clean(clue):
     """The clue as text: the blog's markup, lost bytes, doubled spaces and a count's doubled commas removed."""
-    return single_commas(" ".join(C1.sub("", fetch_puzzle.plain_text(clue)).split())) if clue else clue
+    return single_commas(" ".join(C1.sub("", puzzle_io.plain_text(clue)).split())) if clue else clue
 
 
 #: How far from a post the sequence around it is read.
@@ -348,7 +345,7 @@ def worded(clue, enum):
 def filed_count(clue, enum):
     """The enumeration the filed clue holds for a count read as `enum`: none
     where the clue withholds its breaks ("(13, two words)" stays in its text),
-    so a fetch_puzzle.PRINTED_COUNT_WRONG row on it records None."""
+    so a source_rows.PRINTED_COUNT_WRONG row on it records None."""
     return None if enumeration.worded(clue) else enum
 
 
@@ -424,7 +421,7 @@ def build(rec, row, series, date, setter, typed=None, pairs=False, loose_counts=
         # The paper printed this count wrong: the clue keeps it, the word
         # breaks follow the row's.
         pid = series_meta.puzzle_id(series, row["number"])
-        if meant := fetch_puzzle.printed_count_wrong(pid, entry_id(e), filed_count(e["clue"], enum)):
+        if meant := source_rows.printed_count_wrong(pid, entry_id(e), filed_count(e["clue"], enum)):
             try:
                 seps_of.update(separators([entry_id(e)], by_id, meant))
             except SystemExit:
@@ -474,7 +471,7 @@ def build(rec, row, series, date, setter, typed=None, pairs=False, loose_counts=
         # line spliced into it): SOURCE_CLUE_WRONG prints it, as for every
         # other converter.
         text = e["clue"].get("text", "")
-        if (printed := fetch_puzzle.source_clue(series_meta.puzzle_id(series, row["number"]),
+        if (printed := source_rows.source_clue(series_meta.puzzle_id(series, row["number"]),
                                                 entry_id(e), text)) != text:
             e["clue"]["text"] = printed
             e["clue"].pop("italics", None)

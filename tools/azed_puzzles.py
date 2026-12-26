@@ -31,7 +31,9 @@ import file_blog_puzzles
 import ft_puzzles
 import parse_timesforthetimes as tftt
 import times_grids as tg
-from fetch_puzzle import correct_source_answers, puzzle_path, write_puzzle_file
+from fetch_puzzle import puzzle_path
+from puzzle_write import write_puzzle_file
+from source_rows import correct_source_answers
 
 
 SERIES = "azed"

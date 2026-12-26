@@ -16,7 +16,7 @@ refuses a file whose keys are out of that order.
 The rule: an absent key means empty. No puzzle file holds null, "", [] or {}
 as a value, except `preambleGrants: []` (EMPTY_LIST_MEANS); a clue the paper printed blank is `"clue": {"missing": true}`.
 prune() is how every write obeys it:
-fetch_puzzle.write_puzzle_file calls it, so a fetcher or an annotation that
+puzzle_write.write_puzzle_file calls it, so a fetcher or an annotation that
 hands over `"setter": None` or `"indicators": []` writes no key at all.
 
 The schema is JSON Schema 2020-12, checked here by a small validator for the
@@ -395,7 +395,7 @@ def format_problems(puzzle):
 def enum_sources():
     """$defs name -> the list that $defs entry's enum must equal."""
     import clue_types
-    import fetch_puzzle
+    import puzzle_io
     import hidden_messages
     import provenance
     import puzzle_integrity
@@ -404,7 +404,7 @@ def enum_sources():
     import wordplay
     return {
         "series": list(series.SERIES),
-        "direction": list(fetch_puzzle.DIRECTIONS),
+        "direction": list(puzzle_io.DIRECTIONS),
         "clueType": list(clue_types.NAMES),
         "selectWord": list(clue_types.SELECT_WORDS),
         "joke": list(validate_annotations.JOKE_KINDS),
@@ -482,12 +482,12 @@ def _laps():
 
 
 def main(argv):
-    import fetch_puzzle
+    import puzzle_paths
     # A clues_only/ path is checked against its own shape; anything else names a puzzle.
     clue_paths = [Path(a) for a in argv if Path(a).parts[:1] == ("clues_only",)]
     argv = [a for a in argv if Path(a).parts[:1] != ("clues_only",)]
-    paths = ([fetch_puzzle.resolve_puzzle(a) for a in argv] if argv
-             else [] if clue_paths else list(fetch_puzzle.puzzle_files()))
+    paths = ([puzzle_paths.resolve_puzzle(a) for a in argv] if argv
+             else [] if clue_paths else list(puzzle_paths.puzzle_files()))
     failed = 0
     lap = _laps()
     for problem in check_enums():

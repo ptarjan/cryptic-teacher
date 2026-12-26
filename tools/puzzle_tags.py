@@ -1,7 +1,7 @@
 """What is unusual about each puzzle (pangram, barred grid, special rules…), read off its file.
 
 TAGS is the one definition of each feature: its name, what it means, and (via
-tags()) which puzzles have it. fetch_puzzle.reindex() writes each puzzle's tags
+tags()) which puzzles have it. index_build.reindex() writes each puzzle's tags
 and TAGS itself into the index, and the app badges them and filters the picker
 by them; tools/showcase.py gives every feature a section on /showcase/ from the
 same name, blurb and tags.

@@ -12,6 +12,8 @@ import copy
 from pathlib import Path
 import apply_annotations as A
 import fetch_puzzle as F
+import puzzle_write
+import puzzle_io
 from _check import indented as check, fails
 
 import annotation, wordplay
@@ -21,7 +23,7 @@ def leaves(node):
 
 # A frozen copy (tools/fixtures/quiptic-619.json), so the corpus can move on under it.
 src = Path("tools/fixtures/quiptic-619.json")
-puzzle = F.read_puzzle_file(src)
+puzzle = puzzle_io.read_puzzle_file(src)
 by = {annotation.entry_id(e): e for e in puzzle["entries"]}
 
 # The answer is the grid's: the model writes `answer` only to correct or
@@ -58,7 +60,7 @@ import puzzle_schema, validate_annotations as V
 i = next(i for i, x in enumerate(puzzle["entries"])
          if any(n.get("words") and not n.get("unchecked")
                 for n in leaves((x.get("annotation") or {}).get("wordplay") or {"words": ""})))
-pz = {**F.read_puzzle_file(src), "preamble": "One letter in each answer is supplied."}
+pz = {**puzzle_io.read_puzzle_file(src), "preamble": "One letter in each answer is supplied."}
 tree = pz["entries"][i]["annotation"]["wordplay"]
 leaf = next(n for n in leaves(tree) if n.get("words") and not n.get("unchecked"))
 leaf["gives"] = wordplay.letters(leaf.pop("gives", None) or leaf["words"])
@@ -73,7 +75,7 @@ def findings(pz):
 check("an empty clueFragment passes under a preamble", not findings(pz))
 check("and is refused without one", len(findings({**pz, "preamble": ""})) == 1)
 # explanation.walkthrough is optional: the wordplay may say it all.
-pz2 = F.read_puzzle_file(src)
+pz2 = puzzle_io.read_puzzle_file(src)
 for x in pz2["entries"]:
     (x.get("annotation") or {}).pop("explanation", None)
 pz2 = puzzle_schema.prune(pz2)
@@ -92,16 +94,16 @@ try:
     src = F.resolve_puzzle("cryptic-23340")
     path = tmp / src.name
     shutil.copy(src, path)
-    pz3 = F.read_puzzle_file(path)
+    pz3 = puzzle_io.read_puzzle_file(path)
     cont = groups.leader_of(pz3["entries"])
     full = {groups.entry_id(x): x.get("annotation") for x in pz3["entries"]
             if groups.entry_id(x) not in cont}
     victim = next(x for x in pz3["entries"] if x.get("alteration") and x.get("annotation"))
     vid, alt = groups.entry_id(victim), victim["alteration"]
     del victim["alteration"]
-    F.write_puzzle_file(path, pz3)
+    puzzle_write.write_puzzle_file(path, pz3)
     A.apply(path, {**full, vid: {**full[vid], "alteration": alt}}, by="human")
-    got = next(x for x in F.read_puzzle_file(path)["entries"] if groups.entry_id(x) == vid)
+    got = next(x for x in puzzle_io.read_puzzle_file(path)["entries"] if groups.entry_id(x) == vid)
     check("alteration moves onto the entry", got.get("alteration") == alt)
     check("and is not left in the annotation", "alteration" not in got["annotation"])
 finally:

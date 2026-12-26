@@ -26,7 +26,7 @@ const listing = () => listed || (listed = T.FULL
     return file;
   }).filter(Boolean));
 // --- clue text is text, and its italics are ranges ---
-// The papers ship clues as HTML. tools/fetch_puzzle.flatten_clue takes the tags
+// The papers ship clues as HTML. tools/puzzle_io.flatten_clue takes the tags
 // out and keeps the italics as clue.italics {at, length} ranges, because the text
 // itself has to stay plain: every annotation fragment is located in it by
 // indexOf and highlighted by character offset. Structural, not a spot-check —
@@ -84,7 +84,7 @@ const listing = () => listed || (listed = T.FULL
 // that is marked, nothing downstream can tell it from a hard clue: the puzzle
 // stays `annotated: false` and the nightly backfill re-spends an annotation run
 // on it every night. clue.missing is written by the fetchers off ONE definition
-// of wordless (fetch_puzzle.has_words) so the app never re-derives it.
+// of wordless (puzzle_io.has_words) so the app never re-derives it.
 {
   const src = require("../app_src").read(ROOT);
   assert(/\bclue\.missing\b/.test(src),
@@ -98,8 +98,8 @@ const listing = () => listed || (listed = T.FULL
     + "clue apart from an unwritten one, same as app.js");
 
   // Both renderers, and the re-fetch that would otherwise drop the note.
-  const fetcher = fs.readFileSync(path.join(ROOT, "tools", "fetch_puzzle.py"), "utf8");
-  ["app.js", "the page builder", "tools/fetch_puzzle.py"].forEach((f, i) => {
+  const fetcher = fs.readFileSync(path.join(ROOT, "tools", "puzzle_write.py"), "utf8");
+  ["app.js", "the page builder", "tools/puzzle_write.py"].forEach((f, i) => {
     assert(/missingNote/.test([src, seo, fetcher][i]),
       `${f} drops clue.missingNote — a blank clue still has a reason it gives its `
       + "answer, and only a person can write it, so nothing may silently discard it");
@@ -127,7 +127,7 @@ const listing = () => listed || (listed = T.FULL
       const continuations = new Set(puz.entries.flatMap((e) => [e, ...(e.alsoLeads || [])].flatMap((h) =>
         (h.group || []).filter((id) => id !== entryId(e) && !(h.selfClued || []).includes(id)))));
       const answerable = puz.entries.filter((e) => hasWords(clueText(e)) && !continuations.has(entryId(e)));
-      // A clue withheld for the text it still has is done too (fetch_puzzle.withheld_stands).
+      // A clue withheld for the text it still has is done too (puzzle_io.withheld_stands).
       const withheldStands = (e) => !e.annotation && e.annotationWithheld && !e.annotationWithheld.recheck
         && e.annotationWithheld.clue === (e.clue.text || "")
         && (e.annotationWithheld.answer === undefined || e.annotationWithheld.answer === e.solution);

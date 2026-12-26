@@ -1339,7 +1339,7 @@ has_date() {   # id -> true when the puzzle file carries a publication DAY
 import sys
 from pathlib import Path
 sys.path.insert(0, "tools")
-from fetch_puzzle import read_puzzle_file
+from puzzle_io import read_puzzle_file
 from puzzle_paths import resolve_puzzle
 try:
     puzzle = read_puzzle_file(resolve_puzzle(sys.argv[1]))

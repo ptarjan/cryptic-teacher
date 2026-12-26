@@ -223,7 +223,8 @@ def load_hints_jsonl():
 
 
 def load_our_annotations():
-    from fetch_puzzle import puzzle_files, read_puzzle_view
+    from fetch_puzzle import puzzle_files
+    from puzzle_io import read_puzzle_view
     out = []
     for p in puzzle_files():
         data = read_puzzle_view(p)

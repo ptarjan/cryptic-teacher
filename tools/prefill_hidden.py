@@ -148,7 +148,7 @@ def main(argv):
     args = ap.parse_args(argv)
     if args.write and not (args.by in provenance.ANNOTATORS or provenance.MODEL_ID.fullmatch(args.by or "")):
         ap.error("--write needs --by: an exact model id (claude-...) or one of " + ", ".join(sorted(provenance.ANNOTATORS)))
-    import fetch_puzzle
+    import puzzle_io
     paths = [Path(p) for p in args.paths] or sorted((ROOT / "puzzles").rglob("*.json"))
     if args.slice:
         k, n = (int(x) for x in args.slice.split("/"))
@@ -160,7 +160,7 @@ def main(argv):
         if not has_unannotated(path):
             continue
         try:
-            puzzle = fetch_puzzle.read_puzzle_file(path)
+            puzzle = puzzle_io.read_puzzle_file(path)
             got = prefill_puzzle(puzzle)
         except (OSError, ValueError, SystemExit) as err:
             print(f"{path}: skipped: {failure(err)}", file=sys.stderr)

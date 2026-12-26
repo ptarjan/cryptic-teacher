@@ -69,7 +69,7 @@
 #
 # Runs in a worktree of its own (tools/nightly_worktree.sh), at origin/master.
 # All of puzzles/, not the series it files: a write that moves a file between
-# folders (fetch_puzzle.write_puzzle_file unlinks the old path) is one change.
+# folders (puzzle_write.write_puzzle_file unlinks the old path) is one change.
 # shellcheck disable=SC2034  # read by the sourced nightly_worktree.sh
 CT_SALVAGE_PATHS="puzzles"
 # It files puzzles and stamps no page: it reads no generated file
@@ -83,7 +83,7 @@ CT_GENERATED=none
 . "$(dirname "$0")/nightly_worktree.sh"
 cd "$(dirname "$0")/.." || exit 1
 # shellcheck disable=SC2034  # read by the sourced durable.sh
-# The filer records book twins and renames (fetch_puzzle.check_not_copy,
+# The filer records book twins and renames (puzzle_write.check_not_copy,
 # unsolved_book_yields) beside what it files. Left uncommitted, the changed
 # file blocked every rebase: 11-12 20:18 the tree stuck 640 commits behind
 # and the queue reloaded every poll for 4.5 h, starting almost nothing.

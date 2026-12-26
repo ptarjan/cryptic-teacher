@@ -26,7 +26,7 @@ from pathlib import Path
 import _path  # puts tools/ on sys.path
 import apply_solution
 import clues_only
-import fetch_puzzle
+import puzzle_io
 import puzzle_integrity
 import puzzle_paths
 from groups import entry_id
@@ -37,7 +37,7 @@ import _solved
 reconstruct_grid.reconstruct = _solved.keeping(reconstruct_grid, "reconstruct")
 
 fails = []
-source = fetch_puzzle.read_puzzle_view(puzzle_paths.find("book-8001"))
+source = puzzle_io.read_puzzle_view(puzzle_paths.find("book-8001"))
 
 
 def stripped(puzzle):

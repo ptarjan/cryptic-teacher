@@ -10,7 +10,7 @@ Generated and not committed, `puzzles/<series>-<n>.js` stays flat, so no URL
 depends on the year folder. It puts the puzzle in
 `window.CRYPTIC_PUZZLES["<series>-<n>"]`: the browser's fields only, with each
 entry packed into an array that the script itself unpacks
-(`fetch_puzzle.write_shim`). That script is how the page loads a puzzle from
+(`shims.write_shim`). That script is how the page loads a puzzle from
 `file://`.
 
 Shape (see "The wordplay tree" below):
@@ -46,20 +46,20 @@ A barred grid (the Mephisto, the Listener) also has `bars`, a string per row wit
 `r` for a bar on the cell's right, `b` for one below it, `+` for both, `.` for neither. A blocked grid
 has no `bars`, and its black squares are the cells that no entry covers.
 
-An `alteration` step `replacement` puts a whole other word in the clue's word's place (Genius 105's other partner of a pairing, 212's switched word); `check_alterations` accepts it only where the preamble says so (`puzzle_integrity.replaces_word`). A linked answer with an altered light is counted light by light: the altered one by its `alteration.from`, the rest by their cells. An `alteration` step `numeral` writes each Roman numeral in the word as its value, in figures, and O as 0 (Listener 1313: SMILING as S10001501NG): a run of IVXLCDM may be cut into any consecutive well-formed numerals. It stands only on an entry the puzzle's `preambleGrants` gives `numeralsAsFigures` (`puzzle_integrity.states_numerals`); the preamble's wording alone grants nothing. `apply_solution` files `digits: true` itself when the preamble says figures are entered (`fetch_puzzle.digits_stated`) and the fill holds a digit.
+An `alteration` step `replacement` puts a whole other word in the clue's word's place (Genius 105's other partner of a pairing, 212's switched word); `check_alterations` accepts it only where the preamble says so (`puzzle_integrity.replaces_word`). A linked answer with an altered light is counted light by light: the altered one by its `alteration.from`, the rest by their cells. An `alteration` step `numeral` writes each Roman numeral in the word as its value, in figures, and O as 0 (Listener 1313: SMILING as S10001501NG): a run of IVXLCDM may be cut into any consecutive well-formed numerals. It stands only on an entry the puzzle's `preambleGrants` gives `numeralsAsFigures` (`puzzle_integrity.states_numerals`); the preamble's wording alone grants nothing. `apply_solution` files `digits: true` itself when the preamble says figures are entered (`source_rows.digits_stated`) and the fill holds a digit.
 
 A themed puzzle whose preamble says squares hold printed keyboard symbols files `symbols: true`, the same
-waiver for the characters of `fetch_puzzle.SYMBOL_NAMES` (not any character). `apply_solution` sets it itself
-when the preamble's words say so (`fetch_puzzle.SYMBOLS_STATED`) and the fill holds a symbol; an entry whose
+waiver for the characters of `source_rows.SYMBOL_NAMES` (not any character). `apply_solution` sets it itself
+when the preamble's words say so (`source_rows.SYMBOLS_STATED`) and the fill holds a symbol; an entry whose
 answer differs takes an `alteration` with the `symbol` step (REHASHED to RE#ED), checked against the words each
 symbol stands for.
 
-Where the preamble says the printed counts are deliberately not the lights' (TLS 1626's "Apparent mistakes in the puzzle are hints", "some enumerations are wrong"), each count is filed as printed and no length check holds it to the grid (`fetch_puzzle.counts_waived`); without such words a mismatch is a misread and is refused.
+Where the preamble says the printed counts are deliberately not the lights' (TLS 1626's "Apparent mistakes in the puzzle are hints", "some enumerations are wrong"), each count is filed as printed and no length check holds it to the grid (`source_rows.counts_waived`); without such words a mismatch is a misread and is refused.
 
 A themed puzzle whose setter's preamble explains digits or numerals in the grid files `digits: true`
 (the preamble waiver): solutions may then hold 0-9 beside A-Z, and the app takes digit keys. It needs the
 preamble, kept verbatim, and a solution with a digit; a preamble alone never waives the letters-only rule,
-so an OCR l/1 slip is still refused (`fetch_puzzle.digits_waived`, `puzzle_integrity.check_digits`). A
+so an OCR l/1 slip is still refused (`source_rows.digits_waived`, `puzzle_integrity.check_digits`). A
 numerical (`numeric: true`, every answer a number) is a different thing: it is never queued for hints
 (`prereset_plan.backlog`, `clue_bag.pickable_ids`, `annotate_check.shape_due` and `hintless_overdue` all drop it), as wordplay reads answers as A-Z only.
 
@@ -115,7 +115,7 @@ filed, and the expression cannot write one. The tree, in brief:
   The app (`placedFragments`) and `validate_link.place_fragments` read it and search only a word
   with no offset, so a word the clue prints twice (a link `of` beside one inside the wordplay) is lit
   on the copy that does the work.
-  A blog hint's `markAt` ({indicators: [at]}) is made for the browser's file by `fetch_puzzle.with_blog_marks`.
+  A blog hint's `markAt` ({indicators: [at]}) is made for the browser's file by `shims.with_blog_marks`.
 - A node is an op `{op, indicators?, parts, spelt?, reading?, n?}` or a leaf
   `{words, at?, gives?, note?}`. A leaf without `gives` is its own letters.
   `gives` on a checked op is refused, because the evaluator works it out.
@@ -314,7 +314,7 @@ the generated page's top section says is missing for any new common shape.
 The schema refuses every derived field, each with the reason:
 
 - top-level `name` and `series` (the file stores `prize`, `title` or `label`
-  where `display_name()` needs one; `fetch_puzzle.write_puzzle_file` turns a
+  where `display_name()` needs one; `puzzle_write.write_puzzle_file` turns a
   fetcher's `name` into them, `series.name_facts`);
 - annotation `type`, `answer`, `indicators`, `linkWords`, `blocks` and
   `assembly`;
@@ -328,12 +328,12 @@ a tree that does not give the answer is an error, and every other check reads
 the fields `view()` derives. An `unchecked` node warns, and the ratchet
 (`wordplay.unchecked` in `tools/annotation_backlog.json`) lets a puzzle keep
 only the ones it already has, so a new annotation can add none. The site's
-build reads `view_puzzle()` too (`fetch_puzzle.browser_puzzle`), so app.js
+build reads `view_puzzle()` too (`shims.browser_puzzle`), so app.js
 sees the derived fields. `tests/test_puzzle_format.py`,
 `tests/test_shim_format.py` and `tools/smoke_test.js` hold this.
 
 The browser's annotation also carries `nice: true` on a clue that earns the "Nice clue" mark, which
-the build computes (`fetch_puzzle.browser_annotation` asks `nice_clue.is_nice`) from the
+the build computes (`shims.browser_annotation` asks `nice_clue.is_nice`) from the
 `features` it then drops (`features.answerInScene` is retired: not asked, not required, accepted and dropped on any write, `annotation.RETIRED_FLAGS`): never stored in a puzzle file, and never a model call. The rule lives only
 in `tools/nice_clue.py`: either tight wordplay (`cost` at most 0.5: the filler, picked letters,
 abbreviations and pieces the clue's words do not earn), a `joke` set and `aptDefinition` true, or an
@@ -355,7 +355,7 @@ of the walkthrough rung only, in one row when a clue has both. `tests/test_solve
 An index row (`puzzles/index.json`) of an unrated Guardian cryptic or Toughie puzzle carries
 `setterFans: [loved or liked, rated]` when its named setter has at least 10 rated puzzles within 12
 years either side and 60% or more were loved or liked (`enjoyment.setter_fans`, set by
-`fetch_puzzle.mark_setter_fans`). It is a forecast from the setter, never a rating: the picker and the
+`index_build.mark_setter_fans`). It is a forecast from the setter, never a rating: the picker and the
 puzzle page draw a dashed "setter usually liked" pill, and a row with a `joy` never has it.
 
 **What the annotate run writes** (`tools/annotate_prompt.md`'s Schema) is a
@@ -463,7 +463,7 @@ tree.
   holds `["25-across", "26-across"]`. A light before such a leader prints no
   clue of its own, or is named in the leader's `selfClued` (cryptic-23821's
   23-down RIGHT, clued as RIGHT NOTE, also starts 22-across's RIGHT AS RAIN);
-  `fetch_puzzle.GROUP_ORDER` pins the order so a re-fetch keeps it. The other
+  `group_repair.GROUP_ORDER` pins the order so a re-fetch keeps it. The other
   lights carry neither a group nor an annotation, so a light's leader is the
   entry whose `group` names it. An answer that reads one light twice names it
   twice in `group` (cryptic-22490's SEVEN BRIDES FOR SEVEN BROTHERS is
@@ -636,7 +636,7 @@ tree.
     printed line. It is stored rather than rebuilt from `separators`: a linked
     answer's leader prints the whole group's count, and some prints say what
     separators cannot. A count the paper itself printed wrong stays as
-    printed ("0,11" over RHODE ISLAND); `fetch_puzzle.PRINTED_COUNT_WRONG`
+    printed ("0,11" over RHODE ISLAND); `source_rows.PRINTED_COUNT_WRONG`
     names it with the count the answer reads by (a row's printed count of
     none: the paper printed none, and none is filed), every write lays the
     `separators` out from that one, and `puzzle_integrity` holds the file to
@@ -726,7 +726,7 @@ field keeps them apart.
 
 Other fields:
 
-- `annotationWithheld` is `{why, clue, answer?, recheck?}`: the run's reason, the clue text and the answer it was withheld against. `recheck` (tools/recheck_withheld.py) is a short reason the clue is due again though nothing changed (the page scan is now shown; a write that files or changes the puzzle's `preamble` sets it on the standing notes, fetch_puzzle.recheck_for_preamble); withheld_stands is False while it is there, and a run that withholds the clue again writes a fresh record without it. The note stands (fetch_puzzle.withheld_stands) only while both still match the entry; one with no `answer` stands on the clue text alone. A light sent back (`solutions.reopened`) that a bag of clues did not answer carries one, with `recheck`: its puzzle joins no bag then and is solved by itself, which drops it (`tools/reopen_answers.py --alone`).
+- `annotationWithheld` is `{why, clue, answer?, recheck?}`: the run's reason, the clue text and the answer it was withheld against. `recheck` (tools/recheck_withheld.py) is a short reason the clue is due again though nothing changed (the page scan is now shown; a write that files or changes the puzzle's `preamble` sets it on the standing notes, puzzle_write.recheck_for_preamble); withheld_stands is False while it is there, and a run that withholds the clue again writes a fresh record without it. The note stands (puzzle_io.withheld_stands) only while both still match the entry; one with no `answer` stands on the clue text alone. A light sent back (`solutions.reopened`) that a bag of clues did not answer carries one, with `recheck`: its puzzle joins no bag then and is solved by itself, which drops it (`tools/reopen_answers.py --alone`).
 - `solutions.partial` lists the lights left blank in the file: a blog write-up that omitted them, or a
   model solve (`tools/apply_solution.py`, `partial_plan`) whose only refusals were one or two mid-clue
   definitions. The other answers are filed; a model's blank light is also `annotationWithheld`, and the

@@ -55,13 +55,13 @@ alert() { echo "$*" >>"$ALERTS"; }
 PYTHONPATH=tools python3 - "$PID" <<'PY'
 import json, sys
 from pathlib import Path
-import fetch_puzzle as fetcher
+import fetch_puzzle as fetcher, puzzle_io, source_rows
 from groups import entry_id
 
 pid = sys.argv[1]
 path = fetcher.puzzle_paths.find(pid)
 puzzle = json.loads(path.read_text())
-held = {e for (p, e) in fetcher.SOURCE_CLUE_WRONG if p == pid}
+held = {e for (p, e) in source_rows.SOURCE_CLUE_WRONG if p == pid}
 fresh = [e for e in puzzle["entries"] if entry_id(e) not in held][:2]
 printed, mismatched = fresh
 printed["clue"]["text"] = "Mended " + printed["clue"]["text"]
@@ -96,18 +96,18 @@ check "no alert" "" "$(cat "$ALERTS" 2>/dev/null)"
 
 out=$(PYTHONPATH=tools python3 - "$PID" <<'PY'
 import sys
-import fetch_puzzle as fetcher
+import fetch_puzzle as fetcher, puzzle_io, source_rows
 from groups import entry_id
 
 pid = sys.argv[1]
 shown = {entry_id(e): e["clue"]["text"]
-         for e in fetcher.read_puzzle_file(fetcher.puzzle_paths.find(pid))["entries"]}
-rows = {e: printed for (p, e), (_s, printed, _w) in fetcher.SOURCE_CLUE_WRONG.items() if p == pid}
+         for e in puzzle_io.read_puzzle_file(fetcher.puzzle_paths.find(pid))["entries"]}
+rows = {e: printed for (p, e), (_s, printed, _w) in source_rows.SOURCE_CLUE_WRONG.items() if p == pid}
 bad = [e for e, printed in rows.items()
-       if fetcher.clue_words(shown.get(e)) != fetcher.clue_words(printed)]
+       if puzzle_io.clue_words(shown.get(e)) != puzzle_io.clue_words(printed)]
 print("KEPT", len(rows))
 print("BAD", " ".join(bad) or "none")
-print("NEW", sum(p == "times-99999" for p, _ in fetcher.SOURCE_CLUE_WRONG))
+print("NEW", sum(p == "times-99999" for p, _ in source_rows.SOURCE_CLUE_WRONG))
 PY
 )
 field() { awk -v k="$1" '$1==k {$1=""; sub(/^ /, ""); print}' <<<"$out"; }

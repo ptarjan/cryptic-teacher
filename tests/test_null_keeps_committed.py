@@ -20,6 +20,7 @@ import annotate_check as AC
 import annotation
 import apply_annotations as A
 import fetch_puzzle as F
+import puzzle_io
 import groups
 import shape_queue as Q
 from groups import entry_id
@@ -35,7 +36,7 @@ Q.regressions = lambda e, n: []
 A.landed = lambda ann, *rest, **kw: copy.deepcopy(ann)
 
 for src in F.puzzle_files():
-    puzzle = F.read_puzzle_file(src)
+    puzzle = puzzle_io.read_puzzle_file(src)
     cont = groups.leader_of(puzzle["entries"])
     clues = [e for e in puzzle["entries"] if entry_id(e) not in cont]
     if (len(clues) >= 6 and all(e.get("annotation") for e in clues)
@@ -49,14 +50,14 @@ path = tmp / src.name
 path.write_text(json.dumps(puzzle, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
 # HEAD's copy still carries the retired flag the first write of a run dropped from the file.
-head = {entry_id(e): copy.deepcopy(e) for e in F.read_puzzle_file(path)["entries"]}
+head = {entry_id(e): copy.deepcopy(e) for e in puzzle_io.read_puzzle_file(path)["entries"]}
 for e in head.values():
     if isinstance(e.get("annotation"), dict):
         e["annotation"].setdefault("features", {})["answerInScene"] = False
 A.committed_entries = lambda p: copy.deepcopy(head)
 
 def on_file():
-    return {entry_id(e): e.get("annotation") for e in F.read_puzzle_file(path)["entries"]}
+    return {entry_id(e): e.get("annotation") for e in puzzle_io.read_puzzle_file(path)["entries"]}
 def committed_form(eid):
     one = {"entries": [copy.deepcopy(head[eid])]}
     annotation.drop_retired_flags(one)
@@ -93,7 +94,7 @@ check("a clue HEAD has no hint for takes the null", on_file()[aid] is None)
 # annotate_check's preview, which says what the validator would give once the file applied, holds
 # a hint on a null exactly as apply does: no "no annotation" error for a hinted clue. The file
 # is put back as it started, every clue hinted.
-puzzle = F.read_puzzle_file(src)
+puzzle = puzzle_io.read_puzzle_file(src)
 annotation.drop_retired_flags(puzzle)
 path.write_text(json.dumps(puzzle, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 head = {entry_id(e): copy.deepcopy(e) for e in puzzle["entries"]}

@@ -258,7 +258,7 @@ def hold_snapshot():
 @contextlib.contextmanager
 def holding():
     """hold_snapshot() for the length of a `with`: one pass over the corpus that asks the same
-    listings of several maps (fetch_puzzle.reindex: four `git ls-files` a time, three maps)."""
+    listings of several maps (index_build.reindex: four `git ls-files` a time, three maps)."""
     global _SNAPSHOT
     if _SNAPSHOT is not None:
         yield

@@ -40,7 +40,7 @@ const patBoxes = () => (patHTML().match(/class="pat-box [^"]*"/g) || []);
 
 // --- every clue type belongs to exactly one family (tools/data/clue_types.json) ---
 // The file holds no family counts: the index derives each family's `n` from the
-// corpus's rows (fetch_puzzle.write_index), so CLUE_TYPES is the index's copy.
+// corpus's rows (index_build.write_index), so CLUE_TYPES is the index's copy.
 const CLUE_TYPES_FILE = JSON.parse(fs.readFileSync(path.join(ROOT, "tools/data/clue_types.json"), "utf8"));
 const CLUE_TYPES = global.CRYPTIC_INDEX.clueTypes;
 const TYPE_FAMILY = Object.fromEntries(CLUE_TYPES.types.map((t) => [t.name, t.family]));

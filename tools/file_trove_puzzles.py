@@ -108,7 +108,10 @@ import series as series_meta
 import trove_grid
 import trove_solution_ocr
 import vlm_reader as vlm
-from fetch_puzzle import puzzle_path, read_puzzle_file, source_clue, write_puzzle_file
+from fetch_puzzle import puzzle_path
+from puzzle_write import write_puzzle_file
+from source_rows import source_clue
+from puzzle_io import read_puzzle_file
 from file_penguin_puzzle import separators
 from groups import entry_id, join_shared
 from clue_text import SEE_RE, see_number
@@ -1015,7 +1018,7 @@ def shared_clues(parsed, grid):
     """[(clue, None)] for groups.join_shared: each clue split_shared kept in `parsed.shared`, laid on `grid`
     as a head of its own light, its group read as match reads it, its count the one reading that fills the
     group's cells. A clue that fits no light or count is left out (it was refused with the whole list before)."""
-    import fetch_puzzle
+    import puzzle_io
     length = {f"{n}-{d}": len(c) for (n, d), c in rg.light_cells(grid).items()}
     out = []
     for direction, clue in getattr(parsed, "shared", ()):
@@ -1029,7 +1032,7 @@ def shared_clues(parsed, grid):
         fits = sorted({e for e in clue["enums"] if count(e) == sum(length[g] for g in group)})
         if len(fits) != 1:
             continue
-        seps = fetch_puzzle.separators(fits[0], [length[g] for g in group])[0]
+        seps = puzzle_io.separators(fits[0], [length[g] for g in group])[0]
         out.append(({"lights": [(int(g.split("-")[0]), g.split("-")[1]) for g in group],
                      "clue": f"{clue['text']} ({fits[0]})", "separators": seps or None}, None))
     return out

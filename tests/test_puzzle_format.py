@@ -26,6 +26,10 @@ from pathlib import Path
 
 import annotation
 import fetch_puzzle as fp
+import puzzle_write
+import index_build
+import puzzle_io
+import shims
 import puzzle_integrity as PI
 import puzzle_schema as S
 import series as series_meta
@@ -38,8 +42,8 @@ def refused(puzzle, needle):
     return any(needle in p for p in probs), probs
 
 FIXTURES = Path("fixtures/format-puzzles")
-cryptics = [fp.read_puzzle_file(f) for f in sorted((FIXTURES / "cryptic").glob("*.json"))]
-book = fp.read_puzzle_file(sorted((FIXTURES / "book").glob("*.json"))[0])
+cryptics = [puzzle_io.read_puzzle_file(f) for f in sorted((FIXTURES / "cryptic").glob("*.json"))]
+book = puzzle_io.read_puzzle_file(sorted((FIXTURES / "book").glob("*.json"))[0])
 check("found the format fixtures", len(cryptics) == 3, len(cryptics))
 new = cryptics[-1]
 
@@ -115,8 +119,8 @@ for differs in (False, True):
     with tempfile.TemporaryDirectory() as d:
         path = Path(d) / f"{p['id']}.json"
         path.write_text(json.dumps(held), encoding="utf-8")
-        fp.write_puzzle_file(path, p)
-        got = [x.get("spelling") for _, h, x in S.annotations(fp.read_puzzle_file(path))
+        puzzle_write.write_puzzle_file(path, p)
+        got = [x.get("spelling") for _, h, x in S.annotations(puzzle_io.read_puzzle_file(path))
                if (h["number"], h["direction"]) == (e["number"], e["direction"])]
     check(f"writing a solution {'keeps a differing' if differs else 'drops a now-derived'} held `spelling`",
           got == [said if differs else None], got)
@@ -186,12 +190,12 @@ check("from_model refuses an old-prompt annotation, naming its unknown keys",
 check("is_model tells a model clue (def/wp) from a stored annotation",
       annotation.is_model({"def": "x", "wp": "y"}) and not annotation.is_model(e["annotation"]))
 
-# ---- the write path (fetch_puzzle.write_puzzle_file -> puzzle_integrity.refuse_bad_write) ----
+# ---- the write path (puzzle_write.write_puzzle_file -> puzzle_integrity.refuse_bad_write) ----
 # A file stores no series: puzzle_integrity reads it off the id (series.of).
 # In a temp dir outside the corpus.
 def write(p, d):
     try:
-        fp.write_puzzle_file(Path(d) / f"{p['id']}.json", p)
+        puzzle_write.write_puzzle_file(Path(d) / f"{p['id']}.json", p)
         return None
     except PI.RefusedWrite as e:
         return str(e)
@@ -258,22 +262,22 @@ for n in cryptics:
         paths[shape] = d / f"{pid}.json"
         paths[shape].write_text(json.dumps(doc, ensure_ascii=False), encoding="utf-8")
     check(f"{pid}: read_puzzle_view gives the file's series and name",
-          fp.read_puzzle_view(paths["file"])["series"] == "cryptic"
-          and fp.read_puzzle_view(paths["file"])["name"] == series_meta.display_name(n))
+          puzzle_io.read_puzzle_view(paths["file"])["series"] == "cryptic"
+          and puzzle_io.read_puzzle_view(paths["file"])["name"] == series_meta.display_name(n))
     check(f"{pid}: series.of reads a raw file", series_meta.of(n) == "cryptic")
 
     def flags_of(path):
         flags = []
-        puzzle_integrity.check_puzzle(fp.read_puzzle_view(path), __import__("datetime").date(2099, 1, 1), flags)
+        puzzle_integrity.check_puzzle(puzzle_io.read_puzzle_view(path), __import__("datetime").date(2099, 1, 1), flags)
         return flags
     readers = {
-        "fetch_puzzle.corpus_row (the corpus counts)": fp.corpus_row,
-        "fetch_puzzle.index_row (the reindex's index row)":
-            lambda p: {k: v for k, v in fp.index_row(p).items() if k != "hash"},
-        "puzzle_style.style": lambda p: puzzle_style.style(fp.read_puzzle_view(p)),
+        "index_build.corpus_row (the corpus counts)": index_build.corpus_row,
+        "index_build.index_row (the reindex's index row)":
+            lambda p: {k: v for k, v in index_build.index_row(p).items() if k != "hash"},
+        "puzzle_style.style": lambda p: puzzle_style.style(puzzle_io.read_puzzle_view(p)),
         "difficulty.difficulty_row": difficulty.difficulty_row,
-        "showcase.file_facts": lambda p: showcase.file_facts(fp.read_puzzle_view(p)),
-        "await_preamble.which": lambda p: await_preamble.which(p, fp.read_puzzle_file(p)),
+        "showcase.file_facts": lambda p: showcase.file_facts(puzzle_io.read_puzzle_view(p)),
+        "await_preamble.which": lambda p: await_preamble.which(p, puzzle_io.read_puzzle_file(p)),
         "puzzle_integrity._summary (the cross-file row)": lambda p: puzzle_integrity._summary(p),
         "puzzle_integrity.check_puzzle flags": flags_of,
     }
@@ -299,7 +303,7 @@ process.stdout.write(JSON.stringify({series: p.series, name: p.name, ann: p.entr
     outs = {}
     for shape in paths:
         shim = fp.shim_path(paths[shape])
-        shim.write_text(fp.shim_text(paths[shape], fp.read_puzzle_view(paths[shape])), encoding="utf-8")
+        shim.write_text(shims.shim_text(paths[shape], puzzle_io.read_puzzle_view(paths[shape])), encoding="utf-8")
         run = subprocess.run(["node", "-e", js, str(Path.cwd()), str(paths[shape]), str(paths[shape].parent)],
                              capture_output=True, text=True)
         outs[shape] = run.stdout if run.returncode == 0 else run.stderr[-300:]
@@ -307,12 +311,12 @@ process.stdout.write(JSON.stringify({series: p.series, name: p.name, ann: p.entr
           outs["file"] == outs["view"] and outs["file"].startswith("{"), (outs["file"][:200], outs["view"][:200]))
 
 # ---- each fixture's shim unpacks in JavaScript to browser_puzzle() ----
-want, shims = [], tmp / "shims"
-shims.mkdir()
+want, shim_dir = [], tmp / "shims"
+shim_dir.mkdir()
 for f in sorted(FIXTURES.rglob("*.json")):
-    p = fp.read_puzzle_file(f)
-    (shims / f"{p['id']}.js").write_text(fp.shim_text(f, p), encoding="utf-8")
-    want.append(json.dumps(fp.browser_puzzle(p), ensure_ascii=False, sort_keys=True, separators=(",", ":")))
+    p = puzzle_io.read_puzzle_file(f)
+    (shim_dir / f"{p['id']}.js").write_text(shims.shim_text(f, p), encoding="utf-8")
+    want.append(json.dumps(shims.browser_puzzle(p), ensure_ascii=False, sort_keys=True, separators=(",", ":")))
 (tmp / "want").write_text("\n".join(want) + "\n", encoding="utf-8")
 js = r"""
 const fs = require("fs"), path = require("path");

@@ -33,7 +33,7 @@ typed, and a number after its quote is the clue's own ("'54 English
 railway company's insignia" is LIV-E-RY). The book reader
 (parse_penguin_book.parse_clue_chunk) and the newspaper vote
 (ocr_clues.trimmed) both finish a clue through clean();
-fetch_puzzle.write_puzzle_file and clues_only.write put every OCR write
+puzzle_write.write_puzzle_file and clues_only.write put every OCR write
 through normalise(), and puzzle_integrity's LEAD check refuses an OCR clue
 clean() would still change. Offsets into the clue move with the text
 (enumeration.rewrite_entry).

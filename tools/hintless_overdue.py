@@ -14,10 +14,10 @@ What counts as overdue, all of:
   - filed (its file first added to git) more than OVERDUE_HOURS ago;
   - dated within the last FRESH_DAYS, so a backfilled old puzzle waiting its turn
     in the capped backlog (ANNOTATE_MAX a day, by design) is not a fault;
-  - a puzzle annotation can work on: every answer held (fetch_puzzle.puzzle_is_solved),
+  - a puzzle annotation can work on: every answer held (puzzle_io.puzzle_is_solved),
     not awaiting a preamble, not held back by a recorded failure for these exact
     inputs (tools/failed_inputs.py -- those already alerted when they failed);
-  - some clue still lacks its annotation (fetch_puzzle.puzzle_is_annotated).
+  - some clue still lacks its annotation (puzzle_io.puzzle_is_annotated).
 
 A puzzle held back by the weekly usage gate is indistinguishable from
 a silent miss at this point, so the message names the gate as a likely reason
@@ -68,7 +68,7 @@ def filed_times(root=ROOT, now=None, days=FRESH_DAYS + 2):
 def overdue(filed, read, now, blocked=(), today=None):
     """[(id, hours since filed)], oldest first. `read(path)` returns the puzzle dict
     (None if gone); `blocked` is the ids with a recorded annotate failure."""
-    import fetch_puzzle as F
+    import puzzle_io
     today = today or time.gmtime(now)
     import datetime
     today = datetime.date(today.tm_year, today.tm_mon, today.tm_mday) if not isinstance(today, datetime.date) else today
@@ -83,7 +83,7 @@ def overdue(filed, read, now, blocked=(), today=None):
         day = series_meta.puzzle_day(p)
         if day is None or (today - day).days > FRESH_DAYS:
             continue
-        if F.puzzle_is_solved(p) and not F.puzzle_is_annotated(p):
+        if puzzle_io.puzzle_is_solved(p) and not puzzle_io.puzzle_is_annotated(p):
             late.append((pid, hours))
     return sorted(late, key=lambda t: -t[1])
 

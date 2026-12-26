@@ -20,6 +20,7 @@ REPO = Path(__file__).resolve().parent.parent
 import _path  # puts tools/ on sys.path
 os.chdir(REPO)
 import fetch_puzzle as fetcher
+import puzzle_io
 import listener_puzzles as lp
 import puzzle_integrity
 import puzzle_schema
@@ -50,7 +51,7 @@ CASES = {  # op: (accepted, refused)
 for op, (good, bad) in CASES.items():
     emit(f"OP {op}", OPS[op](*good), OPS[op](*bad))
 
-real = fetcher.read_puzzle_file(fetcher.resolve_puzzle("listener-1"))
+real = puzzle_io.read_puzzle_file(fetcher.resolve_puzzle("listener-1"))
 e = next(e for e in real["entries"] if len(e["solution"]) >= 4)
 good = copy.deepcopy(real)
 good["preamble"] = "Answers are entered reversed."
@@ -106,7 +107,7 @@ broken("COUNTSNEITHER", counted(2))
 
 # Every archive entry ARCHIVE_ALTERED names is filed with that alteration.
 for n, lights in lp.ARCHIVE_ALTERED.items():
-    held = fetcher.read_puzzle_file(fetcher.resolve_puzzle(f"listener-{n}"))
+    held = puzzle_io.read_puzzle_file(fetcher.resolve_puzzle(f"listener-{n}"))
     by = {(x["number"], x["direction"]): x for x in held["entries"]}
     for k, (word, op) in lights.items():
         x = by.get(k, {})
@@ -172,7 +173,7 @@ same("pieces building the entry fail", grep("PIECES ENTRY"), "PIECES ENTRY True"
 import clue_peek
 import definitions as D
 
-AZED_2324 = fetcher.read_puzzle_file(fetcher.resolve_puzzle("azed-2324"))
+AZED_2324 = puzzle_io.read_puzzle_file(fetcher.resolve_puzzle("azed-2324"))
 same("azed-2324's preamble has the wordplay build the entered forms", D.wordplay_builds_entry(AZED_2324, "1-across"), True)
 same("a preamble that does not grant it stays strict", D.wordplay_builds_entry({"preamble": "x", "preambleGrants": []}, "1-across"), False)
 same("no preamble stays strict", D.wordplay_builds_entry({}, "1-across"), False)

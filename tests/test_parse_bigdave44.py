@@ -351,7 +351,8 @@ check('a charade printed as glossed pieces is the whole answer, not its first pi
       captured(snippet_29))
 
 def snippet_30():
-    import file_blog_puzzles as F, fetch_puzzle, file_telegraph_puzzles as f
+    import file_blog_puzzles as F, file_telegraph_puzzles as f
+    import source_rows
     E = lambda n, d, a, c: {"number": n, "direction": d, "answer": a, "clue": c, "enumeration": "3"}
     rec = {"post_id": 1, "link": "https://example.org/t", "slug": "t", "title": "Toughie 99999",
            "series": "toughie", "number": 99999, "date": "2026-01-01", "entries": [
@@ -359,7 +360,7 @@ def snippet_30():
         E(1, "down", "CAT", "Tom (3)"), E(2, "down", "TEA", "Brew (3)")]}
     row = {"post_id": 1, "number": 99999, "series": "toughie", "date": "2026-01-01",
            "grid": ["...", ".#.", "..."], "how": "unique"}
-    fetch_puzzle.SOURCE_CLUE_WRONG[("toughie-99999", "1-across")] = ("Pet garbledXX", "Pet animal", "test")
+    source_rows.SOURCE_CLUE_WRONG[("toughie-99999", "1-across")] = ("Pet garbledXX", "Pet animal", "test")
     p, why = F.build(rec, row, "toughie", None, "X")
     print(why, [e["clue"]["text"] for e in p["entries"]],
           f.SOURCE.setter({"number": 866}, "toughie"), f.SOURCE.setter({"number": 866, "setter": "Y"}, "toughie"))

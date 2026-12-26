@@ -26,12 +26,14 @@ from pathlib import Path
 import corroborate as c
 import enumeration
 import fetch_puzzle
+import puzzle_io
 import puzzle_paths
+import puzzle_write
 from groups import entry_id
 
 tmp = Path(os.environ["TMP"])
 c.LEDGER = tmp / "ledger.json"
-fetch_puzzle.ROOT = tmp
+fetch_puzzle.ROOT = puzzle_write.ROOT = tmp
 puzzle_paths.PUZZLE_DIR = tmp / "puzzles"
 puzzle_paths.PUZZLE_DIR.mkdir()
 
@@ -201,20 +203,20 @@ for n in (500, 502):
 
 # and every write goes through it. The write refuses what the corpus sweep
 # would report, so this one is a real puzzle with its setter left empty.
-real = fetch_puzzle.read_puzzle_file(
+real = puzzle_io.read_puzzle_file(
     next((Path(os.environ["REPO"]) / "puzzles").glob("cryptic/*/cryptic-24104.json")))
 c.SOURCES = (source("fifteensquared", "fifteensquared", setter="Tramp",
                     answers={entry_id(e): e["solution"] for e in real["entries"]}),)
 path = fetch_puzzle.puzzle_path("cryptic", 24104)
-path = fetch_puzzle.write_puzzle_file(path, {**real, "setter": None}, generator="tools/fetch_puzzle.py")
-print("WRITE_PATH", fetch_puzzle.read_puzzle_file(path)["setter"])
+path = puzzle_write.write_puzzle_file(path, {**real, "setter": None}, generator="tools/fetch_puzzle.py")
+print("WRITE_PATH", puzzle_io.read_puzzle_file(path)["setter"])
 
 # but only into the corpus: a fixture written elsewhere is left as it came
 elsewhere = tmp / "fixtures"
 elsewhere.mkdir()
-fetch_puzzle.write_puzzle_file(elsewhere / "cryptic-24104.json", {**real, "setter": None},
+puzzle_write.write_puzzle_file(elsewhere / "cryptic-24104.json", {**real, "setter": None},
                                generator="tools/fetch_puzzle.py")
-print("FIXTURE", repr(fetch_puzzle.read_puzzle_file(elsewhere / "cryptic-24104.json").get("setter")))
+print("FIXTURE", repr(puzzle_io.read_puzzle_file(elsewhere / "cryptic-24104.json").get("setter")))
 
 # a cold fill against the blog, before it is written: PEIR v PEER is in an
 # unchecked cell, so only the blog can refuse it; BAT is ruled out by the

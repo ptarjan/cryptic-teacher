@@ -30,7 +30,7 @@ alert() { echo "ALERT: $*"; }
 # says BROKEN.
 main="$t/main"
 mkdir -p "$main/tools/data" "$main/puzzles/s/2026" "$main/clues_only/s"
-printf 'SOURCE_LIGHT_WRONG = {\n}\n' >"$main/tools/fetch_puzzle.py"
+printf 'SOURCE_LIGHT_WRONG = {\n}\n' >"$main/tools/source_rows.py"
 cp "$REPO/tools/own_rows.py" "$REPO/tools/sharded_table.py" "$REPO/tools/json_merge.py" "$REPO/tools/puzzle_schema.py" "$REPO/tools/shape_queue.py" "$REPO/tools/groups.py" "$REPO/tools/gitio.py" "$main/tools/"
 cp "$REPO/tools/style_profile.py" "$REPO/tools/series.py" "$main/tools/"
 cp "$REPO/tools/data/puzzle.schema.json" "$REPO/tools/data/style_profiles.json" "$REPO/tools/data/books.json" "$main/tools/data/"

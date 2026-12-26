@@ -10,10 +10,10 @@ from pathlib import Path
 
 def save(path, puzzle):
     """The one write of a mended puzzle: the file and its shim."""
-    import fetch_puzzle
+    import shims
     import json_merge
     json_merge.save_puzzle(path, puzzle)
-    fetch_puzzle.write_shim(path, puzzle)
+    shims.write_shim(path, puzzle)
 
 
 def seen_as(a, entry, entries):

@@ -124,7 +124,7 @@ ENUM = clue_text.ENUM_OR_SEE
 #: "See Preamble" is a clue's whole text too (Cyclops 199's 1/29/40/78/58/60).
 SEE_TAIL = r"See (?:\d{1,2}\s*(?:ac|dn|across|down)?|Preamble)\.?"
 #: Written by hand into a page reading where the page was seen to print no count;
-#: the light files only with a fetch_puzzle.PRINTED_COUNT_WRONG row (printed None).
+#: the light files only with a source_rows.PRINTED_COUNT_WRONG row (printed None).
 NO_COUNT = "(no count)"
 CLUE = re.compile(r"(?:^|(?<=\s))(\d{1,2}(?:\s*/\s*\d{1,2}(?:" + LINK_SIDE + r")?)*)\s+(.*?)\s*(" + ENUM + "|"
                   + SEE_TAIL + "|" + re.escape(NO_COUNT) + r")(?=\s+\d{1,2}\s*[/\s(A-Za-z\"'£]|\s*$)", re.I)
@@ -654,15 +654,15 @@ def repair_grid(grid, spec, groups=None, max_misfits=3):
 
 def correct_counts(num, rows, table=None):
     """`rows` with each count the OCR misread put right, by the rows of
-    fetch_puzzle.SOURCE_LIGHT_WRONG (or `table`) keyed cyclops-`num`: served
+    source_rows.SOURCE_LIGHT_WRONG (or `table`) keyed cyclops-`num`: served
     {"enumeration": <as read>} -> corrected {"enumeration": <as printed>}.
     The row holds the evidence (the page seen, the next issue's answer), so
     no count changes silently; a row whose count the reading no longer
     serves is warned about and left alone. A linked head ("11,24") is keyed
     by its first number."""
-    import fetch_puzzle
+    import source_rows
     pid = f"cyclops-{num}"
-    table = fetch_puzzle.SOURCE_LIGHT_WRONG if table is None else table
+    table = source_rows.SOURCE_LIGHT_WRONG if table is None else table
     rows = {d: [dict(r) for r in rows.get(d) or []] for d in ("across", "down")}
     for (row_pid, eid), (served, corrected, _why) in table.items():
         if row_pid != pid:
@@ -682,16 +682,16 @@ def correct_counts(num, rows, table=None):
 
 def paper_printed_counts(num, rows):
     """(`rows` with each count the paper printed wrong read by the count its
-    answer has, {light: the count as printed}): fetch_puzzle.PRINTED_COUNT_WRONG
+    answer has, {light: the count as printed}): source_rows.PRINTED_COUNT_WRONG
     keyed cyclops-`num`. The grid is laid by the answer's count; the filed
     clue keeps the printed one, and the write lays its separators
     (mend_printed_counts). No 13's "(5,4)" for PENIS, five cells: the next
     issue owns the cock-up."""
-    import fetch_puzzle
+    import source_rows
     pid = f"cyclops-{num}"
     rows = {d: [dict(r) for r in rows.get(d) or []] for d in ("across", "down")}
     kept = {}
-    for (row_pid, eid), (printed, read, _why) in fetch_puzzle.PRINTED_COUNT_WRONG.items():
+    for (row_pid, eid), (printed, read, _why) in source_rows.PRINTED_COUNT_WRONG.items():
         if row_pid != pid:
             continue
         n, _, d = eid.partition("-")
@@ -711,7 +711,7 @@ def count_hint(num, misfits):
                               for m in misfits):
         return ""
     m = re.match(r"(\d+) (across|down) counts (\d+), (\d+) cells", misfits[0])
-    return (f"; if the page prints the scan's length, add fetch_puzzle.SOURCE_LIGHT_WRONG"
+    return (f"; if the page prints the scan's length, add source_rows.SOURCE_LIGHT_WRONG"
             f"[('cyclops-{num}', '{m[1]}-{m[2]}')] = ({{'enumeration': <as read>}}, "
             f"{{'enumeration': <as printed, {m[4]} letters>}}, why)")
 
@@ -1002,7 +1002,8 @@ def file(numbers=None, dry_run=False, daily=False):
     nothing has tried yet (not in refused.json), newest first, stopping at the
     unit's soft deadline (tools/budget.py) with the rest due next run; a
     parser fix is carried in by a by-hand run over refused.json's numbers."""
-    from fetch_puzzle import puzzle_path, write_puzzle_file
+    from fetch_puzzle import puzzle_path
+    from puzzle_write import write_puzzle_file
     import budget
     import puzzle_paths
     got = index(numbers)

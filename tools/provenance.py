@@ -195,7 +195,7 @@ RETRIEVAL_CHANNELS = {
 }
 
 #: The channels whose clue text is OCR of a printed page: there a clue can be
-#: misread (fetch_puzzle.SOURCE_CLUE_WRONG mends a letter or two) or read onto
+#: misread (source_rows.SOURCE_CLUE_WRONG mends a letter or two) or read onto
 #: two lights, losing the other's (puzzle_integrity.check_duplicated_clues).
 #: A publisher's feed, a blog and a capture serve each light's clue as text.
 OCR_CHANNELS = ("newspaper", "book")
@@ -650,7 +650,7 @@ def writeup_keyed(puzzle):
     solves such a grid: a light the write-up left blank is a parser miss to
     mend, or stays blank, and a model fill would badge every answer unverified.
     The solve gate (apply_solution.check_writeup), this module's check() and
-    the solve queues (fetch_puzzle.cold_solvable, via the index row) all ask
+    the solve queues (puzzle_io.cold_solvable, via the index row) all ask
     this.
 
     Not so of a partial key (solutions.partial, see partial_lights): a blog
@@ -872,7 +872,7 @@ def key_corrected(pid, printed):
     """`printed` with SOURCE_ANSWER_WRONG's letters in place of the key's
     misprints: a misprint is not the answer the paper meant, and a row added
     after the fill recorded `printed` must still win over it."""
-    from fetch_puzzle import SOURCE_ANSWER_WRONG
+    from fetch_puzzle import SOURCE_ANSWER_WRONG   # the old name: a new one here moves the index row's code key
     out = dict(printed)
     for eid, answer in printed.items():
         row = SOURCE_ANSWER_WRONG.get((pid, eid))
@@ -1132,7 +1132,7 @@ def stamp(puzzle, tool):
     """source/solutions/annotatedBy for a puzzle being written right now, by
     `tool`.
 
-    Called from fetch_puzzle.write_puzzle_file, so EVERY write of a puzzle file
+    Called from puzzle_write.write_puzzle_file, so EVERY write of a puzzle file
     goes through it and no fetcher can forget to record where its puzzle came
     from. `acquiredOn` is today only for a file that has never had it:
     the date a puzzle arrived does not change because something rewrote its
@@ -1162,7 +1162,7 @@ def check(puzzle):
     solutions = puzzle.get("solutions")
     if not isinstance(source, dict) or not isinstance(solutions, dict):
         return ["no source or no solutions block — where this puzzle and its "
-                "answers came from is unrecorded (fetch_puzzle.write_puzzle_file "
+                "answers came from is unrecorded (puzzle_write.write_puzzle_file "
                 "stamps them)"]
 
     for key in SOURCE_REQUIRED:

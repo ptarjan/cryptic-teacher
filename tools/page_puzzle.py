@@ -13,7 +13,7 @@ import clue_types  # the one list of clue types, their labels and blurbs
 from enjoyment_stats import listed
 import provenance  # solution_detail(), source_url()
 import series as series_meta  # what each series IS; see tools/series.py
-from fetch_puzzle import blog_annotation, has_blog_hints  # one glob, one reader for every tool
+from shims import blog_annotation, has_blog_hints  # one glob, one reader for every tool
 import annotation  # ABBR_ASKED: the abbreviation lookups a page re-checks
 # Which clue a puzzle's card shows, and how to describe it. Imported rather than
 # reimplemented: the alt text has to describe the picture that was actually

@@ -332,15 +332,17 @@ assert [d for _, _, _, d, *_ in trs][-2:] == ["no date yet", "done"], trs
 night["2026-10-09"]["times"] = [10, 3, 4, 3, 2, 30, 4]
 P.save(night, path)
 # One counting path: a night's row and the overlay apply the index's own tests.
-import fetch_puzzle
+import index_build
+import puzzle_io
 from unittest import mock
 
 
 def told(solved, annotated, f):
     """What a night's row and the index's row say of puzzle file `f` where the index's two tests answer `solved` and `annotated`."""
-    with mock.patch.multiple(fetch_puzzle, puzzle_is_solved=lambda p: solved, puzzle_is_annotated=lambda p: annotated,
+    with mock.patch.multiple(puzzle_io, puzzle_is_solved=lambda p: solved, puzzle_is_annotated=lambda p: annotated), \
+         mock.patch.multiple(index_build, puzzle_is_solved=lambda p: solved,
                              shim_path=lambda p: Path(os.environ["TMP"]) / "told.js"):
-        night_row, index_row = R.puzzle_row(f), fetch_puzzle.index_row(f)
+        night_row, index_row = R.puzzle_row(f), index_build.index_row(f)
     return night_row[3] is not None, night_row[4], index_row["hasSolutions"]
 
 # puzzle_row views only fully annotated files (2026-10-15: viewing all ~55k
@@ -348,13 +350,13 @@ def told(solved, annotated, f):
 # annotation whose tree no longer gives its answer is no hint.
 import json, puzzle_paths
 def viewed_row(f):
-    p = fetch_puzzle.read_puzzle_view(f)
+    p = puzzle_io.read_puzzle_view(f)
     got = p["source"]["acquiredOn"]
-    solved = max(got, (p.get("solutions") or {}).get("date") or got) if fetch_puzzle.puzzle_is_solved(p) else None
-    return p["id"], p["series"], got, solved, fetch_puzzle.puzzle_is_annotated(p)
+    solved = max(got, (p.get("solutions") or {}).get("date") or got) if puzzle_io.puzzle_is_solved(p) else None
+    return p["id"], p["series"], got, solved, puzzle_io.puzzle_is_annotated(p)
 picked = {}
 for f in puzzle_paths.puzzle_files("times"):
-    picked.setdefault(fetch_puzzle.puzzle_is_annotated(fetch_puzzle.read_puzzle_file(f)), f)
+    picked.setdefault(puzzle_io.puzzle_is_annotated(puzzle_io.read_puzzle_file(f)), f)
     if len(picked) == 2:
         break
 assert len(picked) == 2, picked
@@ -372,7 +374,7 @@ files = [work / "a.json", work / "b.json", work / "c.json"]
 files[0].write_text(picked[True].read_text())
 files[1].write_text(picked[False].read_text())
 files[2].write_text(json.dumps(broken))
-assert fetch_puzzle.puzzle_is_annotated(broken), "raw: every clue still has an annotation"
+assert puzzle_io.puzzle_is_annotated(broken), "raw: every clue still has an annotation"
 want = [viewed_row(f) for f in files]
 assert [w[4] for w in want] == [True, False, False], want
 assert [R.puzzle_row(f) for f in files] == want, ([R.puzzle_row(f) for f in files], want)

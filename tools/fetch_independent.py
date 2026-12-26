@@ -43,7 +43,7 @@ floor. Finding the floor means rerunning --extend with a larger N and reading
 the summary.
 
 Writes puzzles/<series>/<year>/<series>-<number>.json (preserving any existing per-clue
-annotations), then rebuilds the index via fetch_puzzle.reindex_changed().
+annotations), then rebuilds the index via index_build.reindex_changed().
 """
 
 import codecs
@@ -58,9 +58,10 @@ import puzzle_integrity
 import enumeration  # a clue's printed counts; tools/enumeration.py
 import fetch_common  # the command line, save and walk the daily fetchers share
 from fetch_common import days_back, span
-from fetch_puzzle import (http_bytes, flatten_clue, newest_held, separators,
-                          plain_text, puzzle_files, puzzle_path, read_puzzle_file,
-                          reindex_changed, source_clue)
+from fetch_puzzle import http_bytes, newest_held, puzzle_files, puzzle_path
+from source_rows import source_clue
+from index_build import reindex_changed
+from puzzle_io import flatten_clue, separators, plain_text, read_puzzle_file
 import series as series_meta
 
 FEED = ("https://ams.cdn.arkadiumhosted.com/assets/gamesfeed/independent/"
@@ -228,7 +229,7 @@ def inner_xml(el):
 
     Only so that plain_text() can take it straight back out again — the tags
     are how the space between "Case for" and an italicised "Turandot" survives
-    the walk, and the stored clue is text, not HTML. See fetch_puzzle.flatten_clue
+    the walk, and the stored clue is text, not HTML. See puzzle_io.flatten_clue
     for why keeping the markup was tried and abandoned.
     """
     parts = [el.text or ""]

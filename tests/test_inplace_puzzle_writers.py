@@ -4,7 +4,7 @@
 # two names, read-only: a write into the file itself is refused there, and were
 # it not, it would change every checkout. A puzzle file is written by
 # replacing it whole (json_merge.write_atomic or save_puzzle,
-# fetch_puzzle.write_puzzle_file; worker_put_file in a shell script).
+# puzzle_write.write_puzzle_file; worker_put_file in a shell script).
 #
 # Read from the source: a name given a path under puzzles/ is followed through
 # its function, and a write_text, write_bytes, open for writing or shutil.copy
@@ -29,8 +29,8 @@ OWN = {
     "archive_org_jumbo.py run": "--out, a folder of readings",
     "archive_org_listener.py run": "--out, a folder of readings",
     "page_reuse.py reuse_page": "a page, generated and not tracked",
-    "fetch_puzzle.py retire_yielded_book": "the table of book twins, under tools/data/",
-    "fetch_puzzle.py write_index": "puzzles/index.json, generated and not tracked",
+    "puzzle_write.py retire_yielded_book": "the table of book twins, under tools/data/",
+    "index_build.py write_index": "puzzles/index.json, generated and not tracked",
     "fetch_telegraph.py bucket_puzzle": "the fetch cache",
     "file_gale_listener.py run": "a folder of reports",
     "ft_pdf_puzzles.py orphans": "the PDF cache",

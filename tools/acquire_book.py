@@ -306,7 +306,7 @@ def file_unsolved(puzzle_meta, grid, across, down, identifier, out_dir):
     read and the book a puzzle cites cannot disagree.
     """
     import puzzle_integrity
-    from fetch_puzzle import write_puzzle_file
+    from puzzle_write import write_puzzle_file
     from file_penguin_puzzle import build as build_penguin
 
     entries, problems = entries_from_grid(grid, across, down)
@@ -453,7 +453,7 @@ def reprint_of(pid, across, down, index=None):
     anthology's page is the daily Times puzzle printed again, so it becomes
     one more reading of that puzzle (book_queue.save_reprint)."""
     if index is None:
-        from fetch_puzzle import clue_index
+        from puzzle_write import clue_index
         index = clue_index()
     hits = index.matches(pid, leaf_keys(across, down))
     return hits[0][0] if hits else None

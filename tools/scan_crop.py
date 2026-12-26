@@ -43,7 +43,8 @@ import time
 import dir_cache
 import downloads
 import edition_commit
-from fetch_puzzle import read_puzzle_file, resolve_puzzle
+from fetch_puzzle import resolve_puzzle
+from puzzle_io import read_puzzle_file
 from ocr_clues import reader_key
 
 #: Where the filer (file_archive_org_puzzles) keeps its editions and its crops: its CACHE and CROPS. Named here because

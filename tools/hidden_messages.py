@@ -627,7 +627,8 @@ def convert(puzzle):
 def _puzzles(ids):
     """Each named puzzle, or every puzzle whose preamble names a device. A file
     is parsed only once its text holds a preamble: most hold none."""
-    from fetch_puzzle import read_puzzle_file, resolve_puzzle
+    from puzzle_paths import resolve_puzzle
+    from puzzle_io import read_puzzle_file
     from puzzle_paths import puzzle_files
     paths = [resolve_puzzle(i) for i in ids] if ids else puzzle_files()
     for p in paths:
@@ -665,7 +666,7 @@ def main(argv):
             tally[_series.of(puzzle)][status] += 1
             print(f"{puzzle['id']}\t{status}\t{detail}")
             if write and new is not None:
-                from fetch_puzzle import write_puzzle_file
+                from puzzle_write import write_puzzle_file
                 write_puzzle_file(path, new)
         else:
             raise SystemExit(f"hidden_messages: unknown command {cmd!r}")

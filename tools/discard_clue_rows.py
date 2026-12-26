@@ -20,6 +20,7 @@ import sys
 from pathlib import Path
 
 import fetch_puzzle as fetcher
+import puzzle_io
 from groups import entry_id
 import sharded_table
 import validate_committed
@@ -44,7 +45,7 @@ def shown_texts(pid, staged=None):
             return {}
         return {entry_id(e): e["clue"].get("text") or "" for e in json.loads(out.stdout)["entries"]}
     return {entry_id(e): e["clue"].get("text") or ""
-            for e in fetcher.read_puzzle_file(path)["entries"]}
+            for e in puzzle_io.read_puzzle_file(path)["entries"]}
 
 
 def drop_unshown(pid, data_dir=DATA):

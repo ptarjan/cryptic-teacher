@@ -29,6 +29,7 @@ atexit.register(shutil.rmtree, tmp, ignore_errors=True)
 os.environ["SCAN_REREAD_REQUESTS"] = str(tmp / "requests.jsonl")
 import annotate_check as AC
 import fetch_puzzle as F
+import puzzle_io
 import prereset_plan as P
 import scan_queue as q
 from _check import want_got_expected as check, fails
@@ -37,7 +38,7 @@ pid = "times-18749"
 src = F.puzzle_paths.find(pid)
 path = tmp / src.name
 shutil.copy(src, path)
-puzzle = F.read_puzzle_file(path)
+puzzle = puzzle_io.read_puzzle_file(path)
 data = tmp / "data"
 data.mkdir()
 SHARD = AC.sharded_table.shard_of(pid) + ".json"

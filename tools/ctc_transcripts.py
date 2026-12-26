@@ -837,7 +837,7 @@ def solve_table():
     clues. The tables solvecheck() prints: within-video percentiles, pooled."""
     import difficulty as D
     import puzzle_paths
-    from fetch_puzzle import puzzle_is_annotated, read_puzzle_view
+    from puzzle_io import puzzle_is_annotated, read_puzzle_view
     data = json.loads(SOLVES.read_text())
     tftt = json.loads((ROOT / "tools/data/blog_comment_difficulty.json").read_text())
     rank, blog_defs = D.ranks(), D.blog_definitions()

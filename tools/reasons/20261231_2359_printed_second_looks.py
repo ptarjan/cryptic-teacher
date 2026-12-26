@@ -1,4 +1,4 @@
-"""PRINTED_SECOND_LOOKS (fetch_puzzle.write_puzzle_file: provenance.drop_second_looks; a write-time rule, no scan key moves).
+"""PRINTED_SECOND_LOOKS (puzzle_write.write_puzzle_file: provenance.drop_second_looks; a write-time rule, no scan key moves).
 Fault (12-10, 14 refusals from 11:30: ftcryptic-9836, 9447, 9158, independent-7431, telegraph-17855, times-20779): a re-read that brings the
 paper's printed answers to a model-solved held puzzle put the light in solutions.printed while the held file still listed it in
 solutions.looked (second-solved) or solutions.reopened (re-solve ticket); provenance.check refuses both on a printed light, so the WHOLE

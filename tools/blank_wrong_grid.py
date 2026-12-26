@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 import clue_answer_fit
-import fetch_puzzle
+import shims
 import json_merge
 import puzzle_paths
 import sharded_table
@@ -57,7 +57,7 @@ def blank(pid, reason):
     if wrong:
         pin(pid, reason, wrong)
     json_merge.save_puzzle(path, puzzle)
-    fetch_puzzle.write_shim(Path(path), puzzle)
+    shims.write_shim(Path(path), puzzle)
     return len(wrong)
 
 

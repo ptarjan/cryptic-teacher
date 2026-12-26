@@ -8,7 +8,7 @@ A push changes a few puzzles of 111,000, and the row store (tools/row_cache.py) 
 git blob each was made from. Git knows every blob's id without the file, so the build needs the files of the changed
 puzzles only: this has the index some 20 s after a push, before the full checkout is there to build one from.
 
-It is fetch_puzzle.reindex() itself, on the same rows under the same keys. What differs is where it looks:
+It is index_build.reindex() itself, on the same rows under the same keys. What differs is where it looks:
 
 - the puzzle files and blog sidecars are listed off git, not the folders (_listed_files, _sidecars);
 - a file is fetched when it is wanted: those of every row about to be made (_made), and any other at the moment it is
@@ -36,7 +36,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import blog_store
-import fetch_puzzle
+import index_build
 import handed_index
 import parallel
 import puzzle_integrity
@@ -152,7 +152,7 @@ def _series_listing(series):
 
 
 def _sidecars():
-    """fetch_puzzle._sidecars_there(), off git."""
+    """index_build._sidecars_there(), off git."""
     return {os.path.join(str(ROOT), n) for n in _tracked() if n.endswith(blog_store.SUFFIX)}
 
 
@@ -185,11 +185,11 @@ def _made(fn, items, *rest, **kw):
     return _pmap(fn, items, *rest, **kw)
 
 
-_deps_now = fetch_puzzle.index_deps_now
+_deps_now = index_build.index_deps_now
 
 
 def _row_deps_now():
-    """fetch_puzzle.index_deps_now(), but for the shim (its third): the one the row was made with (its `v`)."""
+    """index_build.index_deps_now(), but for the shim (its third): the one the row was made with (its `v`)."""
     of = _deps_now()
 
     def deps(path, row):
@@ -206,8 +206,8 @@ def look_to_git():
     puzzle_paths._folder_listing = _series_listing   # find_listed's, from the 17th puzzle of a series on
     parallel.pmap = _made
     blog_store.hashes = _sidecar_hashes
-    fetch_puzzle._sidecars_there = _sidecars
-    fetch_puzzle.index_deps_now = _row_deps_now
+    index_build._sidecars_there = _sidecars
+    index_build.index_deps_now = _row_deps_now
     shim_record.reader = lambda: lambda name: None
     sys.addaudithook(_opened)
 
@@ -216,7 +216,7 @@ def build(tar):
     (ROOT / "puzzles").mkdir(exist_ok=True)
     look_to_git()
     try:
-        index = fetch_puzzle.reindex()
+        index = index_build.reindex()
     except TooMany as err:
         print(f"::notice title=Index left to the full checkouts::{err}")
         handed_index.pack_none(tar, str(err), ROOT)
@@ -233,7 +233,7 @@ def build(tar):
     handed_index.pack_light(tar, {p["file"]: p["v"] for p in index["puzzles"] + index["unlisted"]}, ROOT)
 
 
-_write_index = fetch_puzzle.write_index
+_write_index = index_build.write_index
 
 
 def _theirs(tar, theirs):
@@ -263,8 +263,8 @@ def _make(mine):
             puzzle_paths.PUZZLE_DIR = here
 
     shim_record.reader = lambda: lambda name: None
-    fetch_puzzle.index_deps_now, fetch_puzzle.write_index = _row_deps_now, written
-    index = fetch_puzzle.reindex()
+    index_build.index_deps_now, index_build.write_index = _row_deps_now, written
+    index = index_build.reindex()
     (mine / ROWS).write_text(json.dumps({p["file"]: p for p in index["puzzles"] + index["unlisted"]}))
 
 

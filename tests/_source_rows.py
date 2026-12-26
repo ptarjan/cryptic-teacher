@@ -7,7 +7,7 @@ for, once read the same files again. A row whose puzzle no slice was handed is a
 import re
 
 import _path  # puts tools/ on sys.path
-import fetch_puzzle as fetcher
+import source_rows
 import provenance
 import validate_annotations as V
 import validate_committed
@@ -94,7 +94,7 @@ class Rows:
     """The rows of the puzzles `mine` (a function of the id) says yes to."""
 
     def __init__(self, mine):
-        self.left = {"answers": by_puzzle(fetcher.SOURCE_ANSWER_WRONG, mine), "clues": by_puzzle(fetcher.SOURCE_CLUE_WRONG, mine)}
+        self.left = {"answers": by_puzzle(source_rows.SOURCE_ANSWER_WRONG, mine), "clues": by_puzzle(source_rows.SOURCE_CLUE_WRONG, mine)}
         self.count = sum(len(rows) for table in self.left.values() for rows in table.values())
         self.bad = {"answers": [], "clues": []}
 

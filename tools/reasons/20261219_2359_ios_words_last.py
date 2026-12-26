@@ -1,7 +1,7 @@
 """IOS_WORDS_LAST: Independent on Sunday pages whose only blocker was a count of words ("(12, 2 words)" read "12,2" on a light of 12).
 12-19: of 37 such pages (all read before IOS_WORDS_COUNT, 11-15), 29 have every other light whole in their last reading (no blank, suspect
 word, cut clue, count fault or clue read twice), the count light's text read, IOS_WORDS_COUNT matching its cached words and the parse giving
-the light's length, and pass fetch_puzzle.write_puzzle_file's dry run. The broad reason that makes them due ("clue lost its count and the
+the light's length, and pass puzzle_write.write_puzzle_file's dry run. The broad reason that makes them due ("clue lost its count and the
 next clue's number") wrote nothing in its last 8 indysunday reads, so the queue held them back: a list of their own is measured as a class.
 Rule: the listed pages (tools/data/ios_words_last_ids.tsv) are read once more, claimed ahead of the broad reasons.
 Due: a row with a verdict for a listed puzzle that is not filed, read before the stamp. Read once after the stamp."""

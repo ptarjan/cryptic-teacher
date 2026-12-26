@@ -1,12 +1,12 @@
 #!/bin/bash
-# Does a puzzle's commit carry its own rows of fetch_puzzle.py and no sibling's?
+# Does a puzzle's commit carry its own rows of source_rows.py and no sibling's?
 #
 #     bash tests/test_own_rows.sh
 #
 # stage_puzzle and discard_puzzle are read out of tools/puzzle_worker.sh and
 # run in a scratch git tree holding this repo's tools and two puzzles, both in
 # flight at once as the pool runs them: each prints a corrected clue into its
-# file and files rows into the one shared fetch_puzzle.py. A commits, B is
+# file and files rows into the one shared source_rows.py. A commits, B is
 # discarded. Then:
 #   - A's commit holds A's rows, and none of B's;
 #   - B's rows are still in the tree after A's commit, for B's own;
@@ -15,7 +15,7 @@
 #   - after B's discard the tree is clean, so nothing of B's reaches master;
 #   - every SOURCE_CLUE_WRONG row committed names a clue its file shows, which
 #     is what tests/test_source_answer_wrong.py holds CI to;
-#   - a puzzle with no rows commits fetch_puzzle.py as HEAD has it.
+#   - a puzzle with no rows commits source_rows.py as HEAD has it.
 set -uo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 . "$REPO/tests/_check.sh"
@@ -74,7 +74,7 @@ alert() { echo "$*" >>"$ALERTS"; }
 PYTHONPATH=tools python3 - "$A" "$B" <<'PY'
 import json, sys
 from pathlib import Path
-import fetch_puzzle as fetcher
+import fetch_puzzle as fetcher, puzzle_io, source_rows
 from groups import entry_id
 
 from json_merge import dump_lines
@@ -91,7 +91,7 @@ def file_row(table, key, row):
 for pid in sys.argv[1:]:
     path = fetcher.puzzle_paths.find(pid)
     puzzle = json.loads(path.read_text())
-    held = {e for (p, e) in fetcher.SOURCE_CLUE_WRONG if p == pid}
+    held = {e for (p, e) in source_rows.SOURCE_CLUE_WRONG if p == pid}
     entry = next(e for e in puzzle["entries"] if entry_id(e) not in held)
     served = entry["clue"]["text"]
     entry["clue"]["text"] = "Mended " + served
@@ -128,16 +128,16 @@ check "after B's discard the tree is clean" "" "$(git status --porcelain)"
 check "no alert" "" "$(cat "$ALERTS" 2>/dev/null)"
 
 bad=$(PYTHONPATH=tools python3 - <<'PY'
-import fetch_puzzle as fetcher
+import fetch_puzzle as fetcher, puzzle_io, source_rows
 from groups import entry_id
 
 bad = []
-for (pid, eid), (_served, printed, _why) in fetcher.SOURCE_CLUE_WRONG.items():
+for (pid, eid), (_served, printed, _why) in source_rows.SOURCE_CLUE_WRONG.items():
     path = fetcher.puzzle_paths.find(pid)
     if path is None:
         continue
-    shown = {entry_id(e): e["clue"]["text"] for e in fetcher.read_puzzle_file(path)["entries"]}
-    if fetcher.clue_words(shown.get(eid)) != fetcher.clue_words(printed):
+    shown = {entry_id(e): e["clue"]["text"] for e in puzzle_io.read_puzzle_file(path)["entries"]}
+    if puzzle_io.clue_words(shown.get(eid)) != puzzle_io.clue_words(printed):
         bad.append(f"{pid} {eid}")
 print(" ".join(bad) or "none")
 PY
@@ -158,7 +158,7 @@ PY
 printf '\n' >>"puzzles/times/1984/$A.json"
 stage_puzzle "$A" && commit "Reannotate $A"
 check "a puzzle with no rows commits the tables as HEAD had them" "" \
-  "$(git show --name-only --format= HEAD -- tools/fetch_puzzle.py $D)"
+  "$(git show --name-only --format= HEAD -- tools/source_rows.py $D)"
 check "and the sibling's row stays in the tree" "1" \
   "$(git diff -U0 -- $D | grep -c "^+.*\"$B/")"
 

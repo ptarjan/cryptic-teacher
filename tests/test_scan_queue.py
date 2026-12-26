@@ -140,7 +140,7 @@ check("(mirror) a held file still unanswered, written again, is no new whole puz
 # count gained), and a reading that is the held words and the page's ACROSS or
 # DOWN heading words keeps the held words (6817 16-down "And across A degree
 # to depend on", 4645 28-across "kept up down"). 9a3b978b2a did neither.
-import fetch_puzzle
+import source_rows
 def light(number, direction, text, **clue):
     return {"number": number, "direction": direction, "position": {"x": number, "y": 0}, "length": 5,
             "clue": {"text": text, **clue}}
@@ -150,7 +150,7 @@ def keeps(held, *fresh):
     puzzle = held_of(*fresh)
     return q.keep_held_text(puzzle, held), [e["clue"] for e in puzzle["entries"]]
 PRINTED = '"Until the ____ and the shadows flee away" (Song Of Solomon)'
-fetch_puzzle.SOURCE_CLUE_WRONG[("ftcryptic-6817", "28-across")] = ('"Until the', PRINTED, "Scan reads: " + PRINTED)
+source_rows.SOURCE_CLUE_WRONG[("ftcryptic-6817", "28-across")] = ('"Until the', PRINTED, "Scan reads: " + PRINTED)
 try:
     check("a light a source_clue_wrong row prints as held keeps it over another reading, the reading's count with it",
           (["28-across"], [{"text": PRINTED, "enumeration": "3,5", "separators": [{"at": 3, "mark": ","}], "asPrinted": ["____"]}]),
@@ -166,7 +166,7 @@ try:
     fresh = light(28, "across", PRINTED)
     check("a reading equal to the held clue is no keep", [], keeps(held_of(light(28, "across", PRINTED)), fresh)[0])
 finally:
-    del fetch_puzzle.SOURCE_CLUE_WRONG[("ftcryptic-6817", "28-across")]
+    del source_rows.SOURCE_CLUE_WRONG[("ftcryptic-6817", "28-across")]
 for held_text, fresh_text in (("A degree to depend on — but only just!", "And across A degree to depend on — but only just!"),
                               ("Manifestly, such exports must be kept up", "Manifestly, such exports must be kept up down"),
                               ("Starting overtime, what is the matter?", "Across Starting overtime, what is the matter? And down"),

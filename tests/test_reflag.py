@@ -18,7 +18,7 @@ os.environ["CT_WORKTREE_ROOT"] = home.name
 
 import annotate_check
 import reflag
-from fetch_puzzle import read_puzzle_file
+from puzzle_io import read_puzzle_file
 from _check import want_got_args as check, fails
 
 check("the prompt's flag block is found", True, "aptDefinition" in reflag.flags_text() and "BARNACLE" in reflag.flags_text())

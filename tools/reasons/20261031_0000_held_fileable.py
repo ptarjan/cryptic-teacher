@@ -1,5 +1,5 @@
 """HELD_FILEABLE: held pages whose stored copy, joined with the page's last cached reading, already files whole.
-Found 12-19: of 3,440 held pages, 308 are whole on reading_whole, and 149 of those also pass every gate of fetch_puzzle.write_puzzle_file
+Found 12-19: of 3,440 held pages, 308 are whole on reading_whole, and 149 of those also pass every gate of puzzle_write.write_puzzle_file
 (dry run: integrity, date, near-duplicate). 135 of the 149 were already due, 121 of them under JOIN_UNFILED, where they stand among pages
 that may not file and share its one or two slots (88 of its last 130 rereads wrote a whole puzzle, one read at a time); 14 were due by nothing.
 Rule: the listed pages (tools/data/held_fileable_ids.tsv) are read once more, claimed ahead of every other reason (this file sorts first) so

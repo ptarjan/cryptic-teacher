@@ -65,7 +65,7 @@ ALLOWED = {
     ("apply_solution.py", "_fold"): "folds an answer to a lookup key (definitions.LOOKALIKES); answers, not clue text",
     ("ctc_transcripts.py", "norm"): "word key for matching transcript words; never written back",
     ("fetch_abbreviations.py", "expansions"): "HTML parsing: drops bracketed/quoted notes round an abbreviation's meanings",
-    ("fetch_puzzle.py", "separators"): "a format string's apostrophe, not clue text",
+    ("puzzle_io.py", "separators"): "a format string's apostrophe, not clue text",
     ("ft_pdf_puzzles.py", "parse_clues"): "possessive 's stripped to compare words for a layout test",
     ("genius_puzzles.py", "read_pdf"): "layout: drops the numbers of a jigsaw's alphabetical list from its preamble",
     ("gale_tls_read.py", "dashed_affix"): "Gale TLS only: a quotation's blanked-answer dash set back before a lone s/d, kept only when ocr_clues.suspect flags fewer words; in a central module it would move every paper's scan key",
@@ -130,7 +130,7 @@ def hits(src):
 #: A module is a source reader when its name says it fetches, files or parses a
 #: paper's puzzles, or when it imports an OCR / PDF / image library or the OCR
 #: readers: that catches a new reader under any name.
-READER_NAME = re.compile(r"(fetch_|file_|parse_|.*_puzzles|privateeye_|andlit_|gale_|archive_org_|ft_|ctc_|trove_|"
+READER_NAME = re.compile(r"(puzzle_io|puzzle_write|source_rows|group_repair|shims|fetch_|file_|parse_|.*_puzzles|privateeye_|andlit_|gale_|archive_org_|ft_|ctc_|trove_|"
                          r"cyclops_|listener_|scan_|train_|clues_only|apply_solution|acquire_|book_|recover_)")
 READER_IMPORT = {"ocr_clues", "pypdf", "pdfplumber", "fitz", "pytesseract", "rapidocr_onnxruntime", "PIL", "cv2"}
 

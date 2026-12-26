@@ -34,7 +34,8 @@ import sys
 
 import clues_only
 import puzzle_paths
-from fetch_puzzle import read_puzzle_file, write_puzzle_file
+from puzzle_write import write_puzzle_file
+from puzzle_io import read_puzzle_file
 
 DATA = puzzle_paths.ROOT / "tools" / "data" / "preambles.json"
 

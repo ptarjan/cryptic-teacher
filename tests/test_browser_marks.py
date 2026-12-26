@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Does the browser's copy of a puzzle say what the app works out for itself today? fetch_puzzle.with_blog_marks()
+# Does the browser's copy of a puzzle say what the app works out for itself today? shims.with_blog_marks()
 # ships where each of a blog hint's indicators is lit (blog.markAt) and a hidden word's carrier note;
 # provenance.solve_note() ships the line that says which answers are ours. Each is held here to the app's own
 # placedFragments, blogAnn and unverifiedNote, lifted out of its source by name. When the app reads the
@@ -17,6 +17,8 @@ from pathlib import Path
 os.chdir(Path(__file__).resolve().parent.parent)
 import _path  # puts tools/ on sys.path
 import fetch_puzzle as fp
+import puzzle_io
+import shims
 import provenance
 from _check import got_want_expected as same, fails
 
@@ -99,9 +101,9 @@ CLUES = [
         "blocks": [block("WHIZ", "saw Hizbollah")]}, alteration={"from": "WHIZ"}), [], ["hidden in saW HIZbollah"]),
 ]
 facts = {fp.entry_id(e): f for _, (e, f), _, _ in CLUES if f}
-fp.blog_facts_for = lambda p: {"name": "Blog", "url": "u", "entries": facts}
+shims.blog_facts_for = lambda p: {"name": "Blog", "url": "u", "entries": facts}
 puzzle = {"id": "odd-1", "entries": [e for _, (e, _), _, _ in CLUES]}
-plain, shipped = fp.with_blog_facts(puzzle), fp.with_blog_marks(puzzle)
+plain, shipped = shims.with_blog_facts(puzzle), shims.with_blog_marks(puzzle)
 same("every fact is shown", sum("blog" in e for e in plain["entries"]), len(facts))
 
 

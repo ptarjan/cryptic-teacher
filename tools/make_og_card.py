@@ -53,9 +53,9 @@ import site_words
 from annotation import whole_anagram  # tools/annotation.py
 import clue_types
 import quotes  # curl(): clue text is stored straight, shown curled
-from fetch_puzzle import (  # one glob, one reader, one puzzles/ for every tool
-    blog_annotation, blog_facts_for, puzzle_files, read_puzzle_view,
-    with_blog_facts)
+from fetch_puzzle import puzzle_files  # one glob, one reader, one puzzles/ for every tool
+from puzzle_io import blog_facts_for, read_puzzle_view  # one glob, one reader, one puzzles/ for every tool
+from shims import blog_annotation, with_blog_facts  # one glob, one reader, one puzzles/ for every tool
 import puzzle_paths
 import validate_base
 from validate_base import letters  # an answer's A-Z, accents folded

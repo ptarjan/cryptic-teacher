@@ -26,7 +26,8 @@ import annotate_rows
 import annotation
 import style_profile
 import wordplay
-from fetch_puzzle import read_puzzle_file, resolve_puzzle
+from fetch_puzzle import resolve_puzzle
+from puzzle_io import read_puzzle_file
 from groups import entry_id
 
 TOOLS = Path(__file__).resolve().parent

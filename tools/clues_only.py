@@ -122,7 +122,7 @@ def lights_from_spec(across, down):
     ([number, length, source, printed]). A light with no clue text is a problem:
     nothing could answer it, so the puzzle would never leave this state."""
     import enumeration
-    from fetch_puzzle import has_words
+    from puzzle_io import has_words
     clues, problems = {}, []
     for direction, spec in (("across", across), ("down", down)):
         if not spec:
@@ -333,7 +333,7 @@ def from_jigsaw(meta, clues, preamble, generator):
     as `unplaced` with `cluesUnplaced`; the solve answers them in that order
     and _jigsaw_build fits the answers into the grid."""
     import enumeration
-    from fetch_puzzle import has_words
+    from puzzle_io import has_words
     out, problems = [], []
     for i, (text, count) in enumerate(clues, 1):
         if not text:
@@ -524,7 +524,7 @@ def worded_entries(entries, seps, grouped, paper_counts=()):
     leader (`grouped`: {entry id: ids}), no solution yet; a count in `paper_counts` ({entry id: count})
     is kept as the paper printed it (None: it printed none, and none is filed)."""
     import enumeration
-    from fetch_puzzle import has_words
+    from puzzle_io import has_words
     from groups import entry_id
     out = []
     for e in entries:
@@ -748,7 +748,7 @@ def solvable(root=None, index=None):
     stay held as data.
     A queue passes the clues_only/ beside the index it reads, so a queue run
     against another tree's index never takes this checkout's puzzles. A queue
-    also passes the clue `index` (fetch_puzzle.clue_index()), and a record whose
+    also passes the clue `index` (puzzle_write.clue_index()), and a record whose
     clues are a held puzzle's (copy_of) is left out: its solve would be refused
     at filing. The file stays."""
     records = (read_path(path) for path in files(root))
@@ -829,19 +829,19 @@ def implausible_lengths(across, down):
 def copy_of(record, index=None, original=None):
     """(held id, shared, of) when the clues of `record` are another held
     puzzle's, else None: the comparison that refuses the puzzle once solved
-    (fetch_puzzle.check_not_copy: clue_index matches, a listed reprint pair
+    (puzzle_write.check_not_copy: clue_index matches, a listed reprint pair
     not counting; garbled_matches adds the misread ones), run on the clue list
     so a copy is not paid for first.
     book-11052's answers were bought, then refused: "the page served the
     clues of times-23059 (28 of 28 clues)". Many books reprint Times and
     Telegraph puzzles, and the Canberra Times ones. `index` is the clue index
-    (default fetch_puzzle.clue_index(), one per process); a queue passes it.
+    (default puzzle_write.clue_index(), one per process); a queue passes it.
     `record` is a clues-only record (clues) or a grid puzzle (entries): an
     unsolved puzzle of puzzles/ is in the index itself, and `original(id)`
     says which of its matches count, so that of two unsolved copies one stays
     solvable (prereset_plan.backlog); None counts them all."""
     import clue_index
-    from fetch_puzzle import clue_index as held_index
+    from puzzle_write import clue_index as held_index
     if "entries" in record:
         texts = [e.get("clue") if isinstance(e.get("clue"), str) else (e.get("clue") or {}).get("text")
                  for e in record["entries"]]

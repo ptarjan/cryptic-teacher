@@ -12,7 +12,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 import _path  # puts tools/ on sys.path
 os.chdir(REPO)
-import fetch_puzzle as fp
+import source_rows
 import apply_solution
 import puzzle_integrity
 from _check import got_want_below as same, fails
@@ -20,16 +20,16 @@ from _check import got_want_below as same, fails
 
 PRE = "These must be adjusted so that each square contains only one character."
 WAIVED = {"id": "themed-1", "symbols": True, "preamble": PRE}
-same("flag + preamble: symbols allowed", fp.is_grid_answer("RE#ED", WAIVED), True)
-same("flag without preamble: refused", fp.is_grid_answer("RE#ED", {"symbols": True}), False)
-same("preamble without flag: refused", fp.is_grid_answer("RE#ED", {"preamble": PRE}), False)
-same("plain puzzle stays strict", fp.is_grid_answer("RE#ED", {}), False)
-same("only the fixed set", [fp.is_grid_answer(x, WAIVED) for x in ("A!", "A B", "A'S", "A1")], [False] * 4)
-same("digits are their own waiver", fp.is_grid_answer("1#", {**WAIVED, "digits": True}), True)
-same("Genius 185's words state it", fp.symbols_stated({"preamble": PRE}), True)
-same("Listener 3697's words state it", fp.symbols_stated(
+same("flag + preamble: symbols allowed", source_rows.is_grid_answer("RE#ED", WAIVED), True)
+same("flag without preamble: refused", source_rows.is_grid_answer("RE#ED", {"symbols": True}), False)
+same("preamble without flag: refused", source_rows.is_grid_answer("RE#ED", {"preamble": PRE}), False)
+same("plain puzzle stays strict", source_rows.is_grid_answer("RE#ED", {}), False)
+same("only the fixed set", [source_rows.is_grid_answer(x, WAIVED) for x in ("A!", "A B", "A'S", "A1")], [False] * 4)
+same("digits are their own waiver", source_rows.is_grid_answer("1#", {**WAIVED, "digits": True}), True)
+same("Genius 185's words state it", source_rows.symbols_stated({"preamble": PRE}), True)
+same("Listener 3697's words state it", source_rows.symbols_stated(
     {"preamble": "should suggest the symbolic replacement needed to resolve the grid."}), True)
-same("one letter a square is not it", fp.symbols_stated({"preamble": "Each square contains one letter."}), False)
+same("one letter a square is not it", source_rows.symbols_stated({"preamble": "Each square contains one letter."}), False)
 same("normalise keeps symbols when waived", apply_solution.normalise("wing,nders!", symbols=True), "WING,NDERS")
 same("normalise drops them otherwise", apply_solution.normalise("RE#ED"), "REED")
 op = puzzle_integrity.ALTERATION_OPS["symbol"]
@@ -54,7 +54,7 @@ js = re.search(r'SYMBOL_CLASS = "(.*)";', (REPO / "web/app/text.js").read_text(e
 js = js.replace("\\\\", "\\")
 pattern = re.compile(f"[{js}]")
 same("the app takes the same set", "".join(sorted(c for c in map(chr, range(32, 0x2100)) if pattern.match(c))),
-     "".join(sorted(fp.SYMBOL_NAMES)))
+     "".join(sorted(source_rows.SYMBOL_NAMES)))
 
 print("FAILED" if fails else "all ok")
 sys.exit(1 if fails else 0)

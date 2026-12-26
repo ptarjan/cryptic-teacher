@@ -8,7 +8,7 @@ import re
 import annotation
 import wordplay
 from annotation import assembly, explanation
-from fetch_puzzle import load_source_table
+from source_rows import load_source_table
 from find_answer_leaks import light_solutions
 from groups import entry_id
 

@@ -144,7 +144,7 @@ def reprinted_in(renamed, live):
     reprints (series.carries_reprints: a book, the Globe and Mail, the Canberra
     Times) renamed to a puzzle of another series: it reprints that puzzle, so
     its series still lists it and counts it at its own number
-    (fetch_puzzle.renamed_reprint_rows, coverage.held_numbers, coverage.trove).
+    (index_build.renamed_reprint_rows, coverage.held_numbers, coverage.trove).
     A rename within a series, or out of one that carries no reprints
     (indysunday -> independent, a misfiled daily) or is gone from the table
     (herald, penguin -> book), is a correction and is not in it."""

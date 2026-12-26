@@ -102,7 +102,8 @@ import reconstruct_grid as rg
 import scan_queue
 import series as series_meta
 import trove_solution_ocr as ts
-from fetch_puzzle import puzzle_path, write_puzzle_file
+from fetch_puzzle import puzzle_path
+from puzzle_write import write_puzzle_file
 
 
 TOOL = "tools/file_gale_listener.py"

@@ -24,13 +24,13 @@ from pathlib import Path
 import annotate_check as AC
 import annotation
 import apply_annotations as A
-import fetch_puzzle as fp
+import puzzle_io
 import puzzle_schema as S
 import wordplay as W
 from _check import detailed as check, fails
 
 # A frozen copy (tools/fixtures), so the corpus can move on under it.
-p = fp.read_puzzle_file(Path("fixtures/quiptic-619.json"))
+p = puzzle_io.read_puzzle_file(Path("fixtures/quiptic-619.json"))
 annotation.drop_retired_flags(p)     # the frozen copy still carries answerInScene, as a file written now does not
 by = {f"{e['number']}-{e['direction']}": e for e in p["entries"]}
 model, same, tried = {}, 0, 0

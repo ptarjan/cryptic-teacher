@@ -4454,7 +4454,8 @@ def fill_corpus(cache=CACHE, write=True, ledger=None):
     puzzle was read from, so a puzzle is read once; one still unpaired is
     tried again, since its solution may arrive with a later fetch."""
     import puzzle_integrity  # it imports the write path, so not at the top
-    from fetch_puzzle import read_puzzle_file, write_puzzle_file
+    from puzzle_write import write_puzzle_file
+    from puzzle_io import read_puzzle_file
     ledger = Path(ledger or cache / "ocr_answers.jsonl")
     done = {}
     if ledger.exists():

@@ -79,7 +79,7 @@ def candidates(index, counts, only=(), canberra=ROOT / "puzzles" / "canberra"):
     """{canberra id: original id} for the unanswered Canberra files with a
     sure original, printed first, on the same grid."""
     import reprints
-    from fetch_puzzle import read_puzzle_file
+    from puzzle_io import read_puzzle_file
     import puzzle_paths
     found = {}
     for path in sorted(canberra.glob("*/*.json")):
@@ -112,7 +112,8 @@ def rounds(found):
 def link(found):
     """Stamp reprintOf on each of `found` (listed pending, which the write
     path demands) and fold it. Returns the number folded."""
-    import fetch_puzzle
+    import puzzle_write
+    import puzzle_io
     import fold_reprints
     import puzzle_paths
     import reprints
@@ -123,9 +124,9 @@ def link(found):
         reprints.PENDING_PATH.write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8")
         for cid in ids:
             path = puzzle_paths.find(cid)
-            c = fetch_puzzle.read_puzzle_file(path)
+            c = puzzle_io.read_puzzle_file(path)
             c["source"] = {**c["source"], "reprintOf": found[cid]}
-            fetch_puzzle.write_puzzle_file(path, c)
+            puzzle_write.write_puzzle_file(path, c)
         before = len(reprints.pending())
         fold_reprints.main(ids)
         folded += before - len(reprints.pending())

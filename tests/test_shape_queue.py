@@ -16,6 +16,7 @@ import apply_annotations as A
 import annotate_check as AC
 import annotation
 import fetch_puzzle as F
+import puzzle_io
 import groups
 import own_rows as OR
 import shape_queue as Q
@@ -69,10 +70,10 @@ A.TOOLS = tmp
 Q.REAL = Q.PATH
 Q.PATH = tmp / "shape_reannotate.json"
 for src in F.puzzle_files():
-    puzzle = F.read_puzzle_file(src)
+    puzzle = puzzle_io.read_puzzle_file(src)
     cont = groups.leader_of(puzzle["entries"])
     clues = [e for e in puzzle["entries"] if groups.entry_id(e) not in cont]
-    if len(clues) >= 6 and F.puzzle_is_annotated(puzzle) and all(e.get("annotation") for e in clues):
+    if len(clues) >= 6 and puzzle_io.puzzle_is_annotated(puzzle) and all(e.get("annotation") for e in clues):
         break
 path = tmp / src.name
 annotation.drop_retired_flags(puzzle)     # the corpus copy may still carry the retired flag a write drops
@@ -89,13 +90,13 @@ check("the tried clue is not redone", bid not in view.get("annotateOnly", []))
 check("the view says why", "gate-test: test" in view.get("flagged", {}).get(aid, ""))
 
 full = {groups.entry_id(e): e["annotation"] for e in clues}
-pz = F.read_puzzle_file(path)
+pz = puzzle_io.read_puzzle_file(path)
 pz_before = json.dumps(pz["entries"], sort_keys=True)
 
 # A null for a listed clue keeps the hint on the site.
 A.apply(path, {aid: None}, by="human")
 check("a null leaves the old hint live",
-      json.dumps(F.read_puzzle_file(path)["entries"], sort_keys=True) == pz_before)
+      json.dumps(puzzle_io.read_puzzle_file(path)["entries"], sort_keys=True) == pz_before)
 check("and the clue stays listed, marked tried", aid in Q.listed(pz) and aid not in Q.flagged(pz))
 
 # A refused write (bad wordplay) changes nothing and keeps the row.
@@ -104,7 +105,7 @@ try:
 except BaseException:
     pass
 check("a refused write keeps the old hint",
-      json.dumps(F.read_puzzle_file(path)["entries"], sort_keys=True) == pz_before)
+      json.dumps(puzzle_io.read_puzzle_file(path)["entries"], sort_keys=True) == pz_before)
 check("and the row", aid in Q.listed(pz))
 
 # A filed annotation the detectors pass settles the row.
@@ -134,7 +135,7 @@ path2 = tmp / "flagged" / "azed-9999.json"   # a puzzle file keeps its own name
 path2.write_text(json.dumps(pz2))
 for old in tmp.glob(f"_*{pz2['id']}.json"):
     old.unlink()
-p2 = F.read_puzzle_file(path2)
+p2 = puzzle_io.read_puzzle_file(path2)
 e2 = next(e for e in p2["entries"] if groups.entry_id(e) == "1-across")
 eid = groups.entry_id(e2)
 r = {"id": f"{p2['id']}#{Q.clue_key(e2)}", "reason": "fixture: flagged"}
@@ -144,14 +145,14 @@ if True:
     check("the run's view writes just that clue", json.loads(AC.write_view(path2).read_text()).get("annotateOnly") == [eid])
     same = json.loads(json.dumps(e2["annotation"]))
     same.setdefault("explanation", {})["walkthrough"] = "new prose, same tree"
-    before2 = json.dumps(F.read_puzzle_file(path2)["entries"], sort_keys=True)
+    before2 = json.dumps(puzzle_io.read_puzzle_file(path2)["entries"], sort_keys=True)
     try:
         A.apply(path2, {eid: same}, by="human")
         refused = False
     except SystemExit as err:
         refused = "shape re-annotation list" in str(err) and ("same tree" in str(err) or "still flagged" in str(err))
     check(f"the old tree with new prose is refused ({r['id']})", refused)
-    check("the file is unchanged", json.dumps(F.read_puzzle_file(path2)["entries"], sort_keys=True) == before2)
+    check("the file is unchanged", json.dumps(puzzle_io.read_puzzle_file(path2)["entries"], sort_keys=True) == before2)
     check("the row is still pending", eid in Q.flagged(p2))
     # (The null and the tried mark on a listed clue are checked on the first puzzle above; this
     # one-clue grid cannot be written, so the tried row is set by hand.)

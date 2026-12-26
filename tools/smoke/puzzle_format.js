@@ -5,7 +5,7 @@ const T = require("./harness");
 const { ARMED, CLIMBABLE, ROOT, assert, clueText, entryId, path } = T;
 // --- a puzzle file renders: every annotated clue climbs its ladder ---
 // A file stores the wordplay tree and none of the fields derivable from it;
-// the shim derives them (fetch_puzzle.browser_puzzle reads annotation.view_puzzle),
+// the shim derives them (shims.browser_puzzle reads annotation.view_puzzle),
 // so app.js reads type, blocks, indicators and assembly it never stored.
 // Proved here end to end on the format fixtures (tools/fixtures/format-puzzles,
 // frozen Guardian cryptics): each is booted as its browser form, every
@@ -14,9 +14,9 @@ const { ARMED, CLIMBABLE, ROOT, assert, clueText, entryId, path } = T;
 // clue shows depends on nothing but the puzzle. tests/test_shim_format.py
 // checks the data.
 for (const puz of JSON.parse(require("child_process").execFileSync("python3", ["-c",
-    "import json, fetch_puzzle as fp\n"
+    "import json, fetch_puzzle as fp, puzzle_io, shims\n"
     + "from pathlib import Path\n"
-    + "print(json.dumps([fp.browser_puzzle(fp.read_puzzle_file(f))"
+    + "print(json.dumps([shims.browser_puzzle(puzzle_io.read_puzzle_file(f))"
     + " for f in sorted(Path('fixtures/format-puzzles/cryptic').glob('*.json'))]))"],
   { cwd: path.join(ROOT, "tools"), encoding: "utf8", maxBuffer: 1 << 28 }))) {
   const ID = "smoke-format";

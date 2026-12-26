@@ -365,7 +365,7 @@ def reprinted_ids(series):
     """The ids of `series` (one that carries reprints) filed as the puzzle of
     another series they reprint: renamed to it (renamed_ids.reprinted_in) or
     recorded on it as source.reprintedIn (tools/reprints.py), the reprint rows
-    fetch_puzzle.reprint_rows lists under the series."""
+    index_build.reprint_rows lists under the series."""
     return {i for i in _reprinted_ids(ROOT) if series_meta.parse_id(i)[0] == series}
 
 

@@ -20,7 +20,7 @@ grid is not symmetric, under a reason naming #cryptic-desktop's scan fix. The re
 here releases it, and the correction of the grid (the puzzle's hash moves) releases it with no clear. Only series
 measured to print asymmetric grids from their own source are exempt (ASYMMETRIC_SERIES); a barred grid is not held.
 A puzzle whose file says `asymmetric: true` (its printed grid is itself lopsided, confirmed from the page) is not
-held either, and failed_inputs.due releases its held record at once. fetch_puzzle.write_puzzle_file keeps the
+held either, and failed_inputs.due releases its held record at once. puzzle_write.write_puzzle_file keeps the
 attribute across a rewrite of the same grid (carry()).
 """
 import json
@@ -198,7 +198,7 @@ def mend(puzzle):
 
 
 def main(argv):
-    import fetch_puzzle
+    import shims
     import json_merge
     import puzzle_paths
     if len(argv) < 2 or argv[0] not in ("check", "mend"):
@@ -227,7 +227,7 @@ def main(argv):
         print(f"{pid}\tmend\t{'; '.join(diffs)}")
         if write:
             json_merge.save_puzzle(path, new)
-            fetch_puzzle.write_shim(Path(path), new)
+            shims.write_shim(Path(path), new)
     return 0
 
 

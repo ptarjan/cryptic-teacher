@@ -766,6 +766,7 @@ def sweep(mender, targets=(), write=False):
     published file), written only when `write`. mend_common's report: {path: {"done": {entry id: {"old", "new"}},
     "left": [why]}}."""
     import fetch_puzzle
+    import puzzle_io
     import mend_common
     import puzzle_paths
     from groups import entry_id
@@ -773,7 +774,7 @@ def sweep(mender, targets=(), write=False):
 
     def mend_file(path):
         path = Path(path)
-        puzzle = fetch_puzzle.read_puzzle_file(path)
+        puzzle = puzzle_io.read_puzzle_file(path)
         before = copy.deepcopy(puzzle.get("entries") or [])
         _, left, *after_write = stored(puzzle, path)
         done = {entry_id(e): {"old": old, "new": e} for old, e in zip(before, puzzle.get("entries") or []) if old != e}

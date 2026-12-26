@@ -12,6 +12,7 @@ from unittest import mock
 
 os.chdir(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
 import fetch_puzzle
+import puzzle_write
 import label_words
 import validate_committed as vc
 from _check import detailed_below as check, fails
@@ -31,7 +32,7 @@ def given_to_the_cut(puzzle):
                               lambda p, generator: {**p, "source": {**p["source"], "retrievedFrom": "stamped"}}), \
             mock.patch.object(label_words, "mended", cut):
         try:
-            fetch_puzzle.write_puzzle_file(Path(tmp) / f"{puzzle['id']}.json", puzzle, generator="tools/x.py")
+            puzzle_write.write_puzzle_file(Path(tmp) / f"{puzzle['id']}.json", puzzle, generator="tools/x.py")
         except Cut as got:
             return got.args[0]
 

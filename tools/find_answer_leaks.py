@@ -28,8 +28,8 @@ import re
 import sys
 
 import clue_types
-from fetch_puzzle import (  # one glob, one reader, one id resolver
-    puzzle_files, read_puzzle_view, resolve_puzzle)
+from puzzle_paths import puzzle_files, resolve_puzzle  # one glob, one reader, one id resolver
+from puzzle_io import read_puzzle_view  # one glob, one reader, one id resolver
 from groups import entry_id
 
 # An inflection the same word can carry without becoming a different word. Longer

@@ -266,7 +266,7 @@ def misprints(grid, across, down, groups, recorded=()):
     """[(number, direction, printed, cells)] where `grid` numbers exactly as
     the clue list does except for printed counts: at most MAX_MISPRINTS of
     them when it is half-turn symmetric, MAX_ASYMMETRIC_MISPRINTS when not;
-    else None. A count with a fetch_puzzle.PRINTED_COUNT_WRONG row (`recorded`,
+    else None. A count with a source_rows.PRINTED_COUNT_WRONG row (`recorded`,
     {(number, direction)}) is a finding already made and is not counted:
     Crossword Classic 14 prints five wrong. [] is a strict fit."""
     symmetric = [row[::-1] for row in grid[::-1]] == list(grid)

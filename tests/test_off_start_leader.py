@@ -10,7 +10,7 @@
 # RIGHT AS RAIN is clued at 22-across and starts on 23-down, which has a clue
 # of its own, so 22-across names it in selfClued. This pins the groups
 # readers, collapse(), check_groups, the GROUP_ORDER pin and the length check
-# for that shape; then fetch_puzzle.PRINTED_COUNT_WRONG's write-time mend and
+# for that shape; then source_rows.PRINTED_COUNT_WRONG's write-time mend and
 # puzzle_integrity.check_printed_counts.
 import _path  # puts tools/ on sys.path
 import os
@@ -20,7 +20,8 @@ os.environ["PYTHONPATH"] = os.path.join(os.path.dirname(os.path.dirname(os.path.
 
 import copy
 
-import fetch_puzzle
+import group_repair
+import source_rows
 import groups
 import puzzle_integrity
 import validate_annotations
@@ -115,8 +116,8 @@ for e in served["entries"]:
     e.pop("selfClued", None)
 served["entries"][0]["number"], served["entries"][1]["number"] = 25, 26
 served["entries"][1]["group"] = ["26-across", "25-across"]
-check("group_orders", fetch_puzzle.group_orders(served), {"26-across": ["25-across", "26-across"]})
-mended = fetch_puzzle.order_groups(served)
+check("group_orders", group_repair.group_orders(served), {"26-across": ["25-across", "26-across"]})
+mended = group_repair.order_groups(served)
 check("separators split in word order",
       [mended["entries"][i]["clue"].get("separators") for i in (0, 1)],
       [[{"at": 6, "mark": ","}], None])
@@ -129,7 +130,7 @@ rhode = {
               group=["2-down", "20-down"]),
         entry(20, "down", 9, 7, "ISLAND", "See 2"),
     ]}
-fixed = fetch_puzzle.mend_printed_counts(rhode)
+fixed = source_rows.mend_printed_counts(rhode)
 check("enumeration kept as printed", fixed["entries"][0]["clue"]["enumeration"], "0,11")
 check("separators cut from (5,6)", fixed["entries"][0]["clue"].get("separators"), [{"at": 5, "mark": ","}])
 check("the input is not touched", "separators" in rhode["entries"][0]["clue"], False)
@@ -144,7 +145,7 @@ stale["entries"][0]["clue"]["enumeration"] = "5,6"
 flags = []
 puzzle_integrity.check_printed_counts(stale, flags)
 check("a row the file no longer prints is stale", any("delete or mend the row" in f[2] for f in flags), True)
-check("and a stale row mends nothing", fetch_puzzle.mend_printed_counts(stale)["entries"][0]["clue"].get("separators"),
+check("and a stale row mends nothing", source_rows.mend_printed_counts(stale)["entries"][0]["clue"].get("separators"),
       [{"at": 5, "mark": ","}])
 flags = []
 puzzle_integrity.check_length(fixed, fixed["entries"], flags)

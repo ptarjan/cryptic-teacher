@@ -77,7 +77,8 @@ def leaks_in(ann):
 
 
 def main(argv):
-    from fetch_puzzle import puzzle_files, read_puzzle_view, resolve_puzzle
+    from puzzle_paths import puzzle_files, resolve_puzzle
+    from puzzle_io import read_puzzle_view
     args = list(argv)
     sample = None
     if "--sample" in args:

@@ -270,15 +270,16 @@ check("sidecars in another series' folder", sorted(strays)[:3], [])
 # queue is a folder of shards read through shape_queue.hidden: the row's deps
 # carry the puzzle's own rows (shape_queue.listed_ids). So is source_answer_wrong
 # (sharded_table.DATA, read through provenance.key_corrected): the deps carry the
-# puzzle's own rows of it (fetch_puzzle.answer_rows), checked below.
+# puzzle's own rows of it (index_build.answer_rows), checked below.
 KEYED = {("puzzle_tags", "NINAS"), ("shape_queue", "PATH"), ("shape_queue", "DATA"), ("shape_queue", "FOLDER"),
          ("sharded_table", "DATA")}
-import fetch_puzzle
-fetch_puzzle.SOURCE_ANSWER_WRONG[("zz-1", "3-across")] = ("BYE", "BEE", "a misprint")
+import index_build
+import source_rows
+source_rows.SOURCE_ANSWER_WRONG[("zz-1", "3-across")] = ("BYE", "BEE", "a misprint")
 check("a puzzle's rows of source_answer_wrong are in its index row's deps",
-      fetch_puzzle.answer_rows("zz-1"), [("3-across", ("BYE", "BEE", "a misprint"))])
-del fetch_puzzle.SOURCE_ANSWER_WRONG[("zz-1", "3-across")]
-check("and another puzzle has none", fetch_puzzle.answer_rows("zz-1"), [])
+      index_build.answer_rows("zz-1"), [("3-across", ("BYE", "BEE", "a misprint"))])
+del source_rows.SOURCE_ANSWER_WRONG[("zz-1", "3-across")]
+check("and another puzzle has none", index_build.answer_rows("zz-1"), [])
 for module, roots in [("fetch_puzzle", {"index_row", "index_row_deps"}),
                       ("view_digest", {"digest_row"}),
                       ("difficulty", {"difficulty_row", "difficulty_row_deps", "_load_clue_inputs"}),
@@ -328,11 +329,12 @@ build_abbreviations.table = real_table
 check("the real table again, the key again", row_cache._data_salt(*VIEW), salt)
 
 # Rows through the cache are the rows the functions make, cold and warm.
-import fetch_puzzle
+import index_build
+import source_rows
 import blog_facts
 real_all = sorted(Path("puzzles").resolve().glob("*/*/*-[0-9]*.json"))
 few = real_all[::max(1, len(real_all) // 40)]
-for module, fn, kw in [("fetch_puzzle", fetch_puzzle.index_row, {"roots": {"index_row_deps"}, "deps": fetch_puzzle.index_row_deps}),
+for module, fn, kw in [("fetch_puzzle", index_build.index_row, {"roots": {"index_row_deps"}, "deps": index_build.index_row_deps}),
                        ("blog_facts", blog_facts.puzzle_row, {})]:
     want = [fn(p) for p in few]
     for when in ("cold", "warm"):
@@ -342,15 +344,15 @@ for module, fn, kw in [("fetch_puzzle", fetch_puzzle.index_row, {"roots": {"inde
 # and the answer table once: it has to answer what index_row_deps() answers, for every kind of puzzle there is.
 import blog_store
 import shape_queue as _sq_now
-_odd = {pid for pid, _ in list(fetch_puzzle.SOURCE_ANSWER_WRONG)[:20]} | set(list(blog_store.files())[:20]) | set(list(_sq_now._listed_by_puzzle())[:20])
+_odd = {pid for pid, _ in list(source_rows.SOURCE_ANSWER_WRONG)[:20]} | set(list(blog_store.files())[:20]) | set(list(_sq_now._listed_by_puzzle())[:20])
 _mixed = few + [p for p in real_all if p.stem in _odd]
 with puzzle_paths.holding(), _sq_now.steady():
     puzzle_paths.relatives(real_all, puzzle_paths.PUZZLE_DIR.parent)
-    _now = fetch_puzzle.index_deps_now()
+    _now = index_build.index_deps_now()
     check("index_deps_now() answers as index_row_deps() does", [_now(p, {"id": p.stem}) for p in _mixed],
-          [fetch_puzzle.index_row_deps(p, {"id": p.stem}) for p in _mixed])
+          [index_build.index_row_deps(p, {"id": p.stem}) for p in _mixed])
 check("(on puzzles with a sidecar, a queue row and a corrected answer among them)",
-      [any(fetch_puzzle.index_row_deps(p, {"id": p.stem})[i] for p in _mixed) for i in (0, 3, 4)], [True, True, True])
+      [any(index_build.index_row_deps(p, {"id": p.stem})[i] for p in _mixed) for i in (0, 3, 4)], [True, True, True])
 check("a pass's keys are the keys asked one at a time",
       row_cache._keys("some code", {p: "b10b" for p in few}), {p: row_cache._key("some code", p, "b10b") for p in few})
 check("the listings held for a pass are let go after it", puzzle_paths._SNAPSHOT, None)
@@ -378,7 +380,7 @@ check("it moves the verdict's key",
 check("(and would have moved the row key before: the edit is reached through the verdict)",
       code_key("fetch_puzzle", idx_roots, edited) != code_key("fetch_puzzle", idx_roots), True)
 check("an edit to the index row's own code still moves its key",
-      code_key("fetch_puzzle", idx_roots, {"fetch_puzzle": Path("tools/fetch_puzzle.py").read_text(encoding="utf-8").replace(
+      code_key("fetch_puzzle", idx_roots, {"index_build": Path("tools/index_build.py").read_text(encoding="utf-8").replace(
           'def view_hash(view):', 'def view_hash(view, unused=None):')}, opaque=opaque)
       != code_key("fetch_puzzle", idx_roots, opaque=opaque), True)
 check("the verdict's data files are keyed through verdict_code, not the row key",
@@ -397,7 +399,7 @@ check("and the row reads the queue by no other way",
       ["_by_entry", "_with_kept", "clue_key", "hidden", "listed", "listed_ids"])
 row_reads = code_reach.reach("fetch_puzzle", {"index_row"}, opaque=row_cache.opaque_for("fetch_puzzle", {"index_row"}))
 deps_read = code_reach.reach("fetch_puzzle", {"index_row_deps"}, opaque=())
-for name in ("shim_record.md5", "fetch_puzzle.sidecar_blob", "fetch_puzzle.answer_rows"):
+for name in ("shim_record.md5", "index_build.sidecar_blob", "index_build.answer_rows"):
     check(f"{name} is left out of the key, and asked by the deps, not by the row",
           (name in opaque, tuple(name.split(".")) in deps_read, tuple(name.split(".")) in row_reads), (True, True, False))
 check("nor the list's one-file form", [p.name for p in row_cache.keyed_inputs(*IDX)[0] if "shape_reannotate" in p.name], [])
@@ -414,10 +416,10 @@ real_listed = shape_queue.listed_ids
 try:
     shape_queue.listed_ids = lambda _pid: ()
     check("a puzzle the queue does not list carries no verdict code in its deps",
-          fetch_puzzle.index_row_deps(few[0], {"id": few[0].stem})[-1], None)
+          index_build.index_row_deps(few[0], {"id": few[0].stem})[-1], None)
     shape_queue.listed_ids = lambda _pid: (("1a", "reason"),)
     check("a listed puzzle carries it",
-          fetch_puzzle.index_row_deps(few[0], {"id": few[0].stem})[-1], row_cache.verdict_code())
+          index_build.index_row_deps(few[0], {"id": few[0].stem})[-1], row_cache.verdict_code())
 finally:
     shape_queue.listed_ids = real_listed
 
@@ -430,9 +432,9 @@ check("(they were, but for the deps)", ("solver_pick", "DATA") in code_reach.rea
 real_flat = solver_pick._FLAT.get("flat")
 try:
     pid, other = few[0].stem, few[1].stem
-    was = [fetch_puzzle.index_row_deps(p, {"id": p.stem}) for p in few[:2]]
+    was = [index_build.index_row_deps(p, {"id": p.stem}) for p in few[:2]]
     solver_pick._FLAT["flat"] = {**solver_pick.flatten(solver_pick.load()), pid: {"99-across"}}
-    now = [fetch_puzzle.index_row_deps(p, {"id": p.stem}) for p in few[:2]]
+    now = [index_build.index_row_deps(p, {"id": p.stem}) for p in few[:2]]
     check("a new pick re-makes its own puzzle's row and no other", [a != b for a, b in zip(was, now)], [True, False])
 finally:
     solver_pick._FLAT.clear()
@@ -442,7 +444,7 @@ finally:
 # tools/snitch_report.py read, rates a file as score() and raw() rate it,
 # cold and warm, and carries the fields those reports read off the file.
 from types import SimpleNamespace
-from fetch_puzzle import puzzle_is_annotated, read_puzzle_view
+from puzzle_io import puzzle_is_annotated, read_puzzle_view
 real = sorted(Path("puzzles").resolve().glob("*/*/*-[0-9]*.json"))
 sample = real[::max(1, len(real) // 60)]
 ctx = SimpleNamespace(rank=difficulty.ranks(), base=difficulty.load_baseline(),

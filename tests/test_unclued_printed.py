@@ -20,6 +20,7 @@ os.chdir(REPO)
 import craft_report
 import difficulty
 import fetch_puzzle as fetcher
+import puzzle_io
 import grid_rules
 import puzzle_integrity
 import puzzle_schema
@@ -37,7 +38,7 @@ def has(key, needle, what):
         fails.append(what)
 
 
-real = fetcher.read_puzzle_file(fetcher.resolve_puzzle("cryptic-30066"))
+real = puzzle_io.read_puzzle_file(fetcher.resolve_puzzle("cryptic-30066"))
 grid = grid_of(real)
 # The first answered across light, and the black square after it if there is one.
 e = next(e for e in real["entries"] if e["direction"] == "across" and e.get("solution")

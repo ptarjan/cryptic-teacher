@@ -597,18 +597,18 @@ def reading(*texts):
 parent, child = reading("Boy, good at heart", "Dog the 1st Earl"), reading("Boy, good at hear", "Dog the 1st Earl, now")
 current = copy.deepcopy(child)
 saved = {}
-real = (rf.spoiled_commits, rf.git_out, rf.puzzle_paths.find, rf.fetcher.read_puzzle_file, rf.fetcher.write_puzzle_file)
+real = (rf.spoiled_commits, rf.git_out, rf.puzzle_paths.find, rf.puzzle_io.read_puzzle_file, rf.puzzle_write.write_puzzle_file)
 rf.spoiled_commits = lambda since, ref: {"times-1": [("abc", "puzzles/times/1/times-1.json")]}
 rf.git_out = lambda *a: json.dumps(parent if a[1] == "abc^:puzzles/times/1/times-1.json" else child)
 rf.puzzle_paths.find = lambda pid: Path("times-1.json")
-rf.fetcher.read_puzzle_file = lambda path: copy.deepcopy(current)
-rf.fetcher.write_puzzle_file = lambda path, p: saved.update(wrote=copy.deepcopy(p))
+rf.puzzle_io.read_puzzle_file = lambda path: copy.deepcopy(current)
+rf.puzzle_write.write_puzzle_file = lambda path, p: saved.update(wrote=copy.deepcopy(p))
 try:
     dry = rf.repair_regressed_clues()
     wrote_dry = "wrote" in saved
     done = rf.repair_regressed_clues(apply_it=True)
 finally:
-    rf.spoiled_commits, rf.git_out, rf.puzzle_paths.find, rf.fetcher.read_puzzle_file, rf.fetcher.write_puzzle_file = real
+    rf.spoiled_commits, rf.git_out, rf.puzzle_paths.find, rf.puzzle_io.read_puzzle_file, rf.puzzle_write.write_puzzle_file = real
 same("only the cut word is restored", dry, [("times-1", "1-across", "Boy, good at hear", "Boy, good at heart")])
 same("a dry run writes nothing", wrote_dry, False)
 same("an applied repair writes the held words and leaves the other clue",
@@ -621,8 +621,8 @@ lights = {"entries": [
     {"number": 1, "direction": "across", "solution": "SHEEPSHEARING", "clue": {"text": "Printed bare", "enumeration": "13"}},
     {"number": 2, "direction": "across", "solution": "SHEEPSHEARING",
      "clue": {"text": "Grid gave it", "enumeration": "13", "countFrom": "grid"}}]}
-same("lost_word_breaks names only the grid-counted light", rf.fetcher.lost_word_breaks(lights, breaks), {"2-across": "5,8"})
-rf.fetcher.answer_breaks.cache_clear()
+same("lost_word_breaks names only the grid-counted light", rf.source_rows.lost_word_breaks(lights, breaks), {"2-across": "5,8"})
+rf.source_rows.answer_breaks.cache_clear()
 
 print("misdated_ft: an FT date on a Sunday, another number's day or out of number order is redated "
       "to the day its numbered neighbours count to, or left")
@@ -738,12 +738,12 @@ uc_dir = Path(tempfile.mkdtemp())
 try:
     uc_path = uc_dir / "times-1.json"
     uc_path.write_text(json.dumps(uc_puzzle(["BAT", "BED", None, "DOE"]), indent=1) + "\n")
-    uc_saved = (rf.uncrossed_reads, rf.puzzle_paths.find, rf.fetcher.read_puzzle_file, rf.fetcher.write_puzzle_file)
+    uc_saved = (rf.uncrossed_reads, rf.puzzle_paths.find, rf.puzzle_io.read_puzzle_file, rf.puzzle_write.write_puzzle_file)
     rf.uncrossed_reads = lambda answered, workers=1, crops=None: [
         ("times-1", "1-across", "BAT", 0.035, "PAT"), ("times-1", "3-across", "DOE", 0.97, None)]
     rf.puzzle_paths.find = lambda pid: uc_path if pid == "times-1" else None
-    rf.fetcher.read_puzzle_file = lambda path: json.loads(Path(path).read_text())
-    rf.fetcher.write_puzzle_file = lambda path, puzzle: Path(path).write_text(json.dumps(puzzle, indent=1) + "\n")
+    rf.puzzle_io.read_puzzle_file = lambda path: json.loads(Path(path).read_text())
+    rf.puzzle_write.write_puzzle_file = lambda path, puzzle: Path(path).write_text(json.dumps(puzzle, indent=1) + "\n")
     same("(dry run) the answer the classifier reads as another word is named, nothing written",
          [rf.repair_uncrossed(answered={"times-1": {"1-across": "BAT", "3-across": "DOE"}}),
           json.loads(uc_path.read_text())["entries"][0]["solution"]],
@@ -754,7 +754,7 @@ try:
          [(e["solution"], "annotation" in e) for e in uc_after],
          [(None, False), ("BED", True), (None, False), ("DOE", True)])
 finally:
-    rf.uncrossed_reads, rf.puzzle_paths.find, rf.fetcher.read_puzzle_file, rf.fetcher.write_puzzle_file = uc_saved
+    rf.uncrossed_reads, rf.puzzle_paths.find, rf.puzzle_io.read_puzzle_file, rf.puzzle_write.write_puzzle_file = uc_saved
     shutil.rmtree(uc_dir, ignore_errors=True)
 
 # repair_rivals: a light --uncrossed blanked, blank still, takes the word the classifier reads it as
@@ -781,11 +781,11 @@ rv_dir = Path(tempfile.mkdtemp())
 try:
     rv_path = rv_dir / "times-1.json"
     rv_path.write_text(json.dumps(uc_puzzle([None, "BOG", None, "GUN"]), indent=1) + "\n")
-    rv_saved = (rf.puzzle_paths.find, rf.fetcher.read_puzzle_file, rf.fetcher.write_puzzle_file, rf.crop_probs,
+    rv_saved = (rf.puzzle_paths.find, rf.puzzle_io.read_puzzle_file, rf.puzzle_write.write_puzzle_file, rf.crop_probs,
                 tso.corpus_words)
     rf.puzzle_paths.find = lambda pid: rv_path if pid == "times-1" else None
-    rf.fetcher.read_puzzle_file = lambda path: json.loads(Path(path).read_text())
-    rf.fetcher.write_puzzle_file = lambda path, puzzle: Path(path).write_text(json.dumps(puzzle, indent=1) + "\n")
+    rf.puzzle_io.read_puzzle_file = lambda path: json.loads(Path(path).read_text())
+    rf.puzzle_write.write_puzzle_file = lambda path, puzzle: Path(path).write_text(json.dumps(puzzle, indent=1) + "\n")
     rf.crop_probs = lambda crop, grid: rv_probs(["BXT", "O#A", "GUN"], {(0, 1): "I"})
     tso.corpus_words = lambda: {"BIT", "GUN"}
     rv_blanked = {"times-1": {"1-across": "BXT", "3-across": "GUX"}}
@@ -798,7 +798,7 @@ try:
          [e["solution"] for e in json.loads(rv_path.read_text())["entries"]], ["BIT", "BOG", None, "GUN"])
     same("no crop for the puzzle fills nothing", rf.repair_rivals(blanked=rv_blanked, crops={}), [])
 finally:
-    (rf.puzzle_paths.find, rf.fetcher.read_puzzle_file, rf.fetcher.write_puzzle_file, rf.crop_probs,
+    (rf.puzzle_paths.find, rf.puzzle_io.read_puzzle_file, rf.puzzle_write.write_puzzle_file, rf.crop_probs,
      tso.corpus_words) = rv_saved
     shutil.rmtree(rv_dir, ignore_errors=True)
 
@@ -820,10 +820,10 @@ uw_dir = Path(tempfile.mkdtemp())
 try:
     uw_path = uw_dir / "times-1.json"
     uw_path.write_text(json.dumps(uc_puzzle([None, "BOG", None, "GUN"]), indent=1) + "\n")
-    uw_saved = (rf.puzzle_paths.find, rf.fetcher.read_puzzle_file, rf.fetcher.write_puzzle_file)
+    uw_saved = (rf.puzzle_paths.find, rf.puzzle_io.read_puzzle_file, rf.puzzle_write.write_puzzle_file)
     rf.puzzle_paths.find = lambda pid: uw_path if pid == "times-1" else None
-    rf.fetcher.read_puzzle_file = lambda path: json.loads(Path(path).read_text())
-    rf.fetcher.write_puzzle_file = lambda path, puzzle: Path(path).write_text(json.dumps(puzzle, indent=1) + "\n")
+    rf.puzzle_io.read_puzzle_file = lambda path: json.loads(Path(path).read_text())
+    rf.puzzle_write.write_puzzle_file = lambda path, puzzle: Path(path).write_text(json.dumps(puzzle, indent=1) + "\n")
     uw_row2 = {**uw_row, "readAt": "2020-01-01T00:00:00+00:00"}
     same("(dry run) its blank lights take the answers that fit them and their crossings (TOE's E against GUN's N "
          "does not; 3-across is held); nothing written",
@@ -834,7 +834,7 @@ try:
     same("--apply fills it; the held answers stand",
          [e["solution"] for e in json.loads(uw_path.read_text())["entries"]], ["BAT", "BOG", None, "GUN"])
 finally:
-    rf.puzzle_paths.find, rf.fetcher.read_puzzle_file, rf.fetcher.write_puzzle_file = uw_saved
+    rf.puzzle_paths.find, rf.puzzle_io.read_puzzle_file, rf.puzzle_write.write_puzzle_file = uw_saved
     shutil.rmtree(uw_dir, ignore_errors=True)
 
 # crossing_fills / repair_crossing_fills: a blank light every cell of which its held crossings give is
@@ -870,9 +870,9 @@ try:
     try:
         cf_path = cf_dir / "times-1.json"
         cf_path.write_text(json.dumps(cf_puzzle(["AN", "AT", None, "TO"]), indent=1) + "\n")
-        cf_io = (rf.fetcher.read_puzzle_file, rf.fetcher.write_puzzle_file)
-        rf.fetcher.read_puzzle_file = lambda path: json.loads(Path(path).read_text())
-        rf.fetcher.write_puzzle_file = lambda path, puzzle: Path(path).write_text(json.dumps(puzzle, indent=1) + "\n")
+        cf_io = (rf.puzzle_io.read_puzzle_file, rf.puzzle_write.write_puzzle_file)
+        rf.puzzle_io.read_puzzle_file = lambda path: json.loads(Path(path).read_text())
+        rf.puzzle_write.write_puzzle_file = lambda path, puzzle: Path(path).write_text(json.dumps(puzzle, indent=1) + "\n")
         try:
             cf_dry = rf.repair_crossing_fills(paths=[cf_path])
             same("(dry run) the fill is named and nothing written",
@@ -883,7 +883,7 @@ try:
                  [[e["solution"] for e in json.loads(cf_path.read_text())["entries"]], cf_done["whole"]],
                  [["AN", "AT", "NO", "TO"], ["times-1"]])
         finally:
-            rf.fetcher.read_puzzle_file, rf.fetcher.write_puzzle_file = cf_io
+            rf.puzzle_io.read_puzzle_file, rf.puzzle_write.write_puzzle_file = cf_io
     finally:
         shutil.rmtree(cf_dir, ignore_errors=True)
 finally:
@@ -892,12 +892,12 @@ finally:
 # repair_crossing_misreads: a held crossing answer judged misread at the one cell a blank light's VLM word
 # crosses it is replaced, and the light then takes the VLM word.
 cm_dir = Path(tempfile.mkdtemp())
-cm_io = (rf.puzzle_paths.find, rf.fetcher.read_puzzle_file, rf.fetcher.write_puzzle_file)
+cm_io = (rf.puzzle_paths.find, rf.puzzle_io.read_puzzle_file, rf.puzzle_write.write_puzzle_file)
 try:
     cm_path = cm_dir / "times-1.json"
     rf.puzzle_paths.find = lambda pid: cm_path
-    rf.fetcher.read_puzzle_file = lambda path: json.loads(Path(path).read_text())
-    rf.fetcher.write_puzzle_file = lambda path, puzzle: Path(path).write_text(json.dumps(puzzle, indent=1) + "\n")
+    rf.puzzle_io.read_puzzle_file = lambda path: json.loads(Path(path).read_text())
+    rf.puzzle_write.write_puzzle_file = lambda path, puzzle: Path(path).write_text(json.dumps(puzzle, indent=1) + "\n")
     # AN over TO, held with 3-across's T misread S and 1-down blank; the VLM read 1-down AT.
     cm_row = ("times-1", "1-down", "AT", "3-across", "SO", "TO")
     cm_put = lambda sols: cm_path.write_text(json.dumps(cf_puzzle(sols), indent=1) + "\n")
@@ -930,7 +930,7 @@ try:
          [rf.repair_crossing_misreads(apply_it=True, rows=[cm_row])["left"], cm_sols()],
          [[("times-1", "1-down", "AT", "a held crossing letter is not its own")], ["EN", None, "NO", "TO"]])
 finally:
-    rf.puzzle_paths.find, rf.fetcher.read_puzzle_file, rf.fetcher.write_puzzle_file = cm_io
+    rf.puzzle_paths.find, rf.puzzle_io.read_puzzle_file, rf.puzzle_write.write_puzzle_file = cm_io
     shutil.rmtree(cm_dir, ignore_errors=True)
 
 # clue_fills / repair_clue_fills: a blank light of a held Times file 1-2 short that its clue's wordplay (a
@@ -961,9 +961,9 @@ cl_dir = Path(tempfile.mkdtemp())
 try:
     cl_path = cl_dir / "times-1.json"
     cl_path.write_text(json.dumps(cl_puzzle(["CHEST", "CAMEL", None, "LEMUR"]), indent=1) + "\n")
-    cl_io = (rf.fetcher.read_puzzle_file, rf.fetcher.write_puzzle_file)
-    rf.fetcher.read_puzzle_file = lambda path: json.loads(Path(path).read_text())
-    rf.fetcher.write_puzzle_file = lambda path, puzzle: Path(path).write_text(json.dumps(puzzle, indent=1) + "\n")
+    cl_io = (rf.puzzle_io.read_puzzle_file, rf.puzzle_write.write_puzzle_file)
+    rf.puzzle_io.read_puzzle_file = lambda path: json.loads(Path(path).read_text())
+    rf.puzzle_write.write_puzzle_file = lambda path, puzzle: Path(path).write_text(json.dumps(puzzle, indent=1) + "\n")
     try:
         same("(dry run) the fill is named and nothing written",
              [rf.repair_clue_fills(paths=[cl_path])["filled"], json.loads(cl_path.read_text())["entries"][2]["solution"]],
@@ -976,7 +976,7 @@ try:
              [["CHEST", "CAMEL", "TENOR", "LEMUR"], "clue-wordplay+wordnet", ["1-across", "1-down", "3-across"],
               ["times-1"]])
     finally:
-        rf.fetcher.read_puzzle_file, rf.fetcher.write_puzzle_file = cl_io
+        rf.puzzle_io.read_puzzle_file, rf.puzzle_write.write_puzzle_file = cl_io
 finally:
     shutil.rmtree(cl_dir, ignore_errors=True)
 

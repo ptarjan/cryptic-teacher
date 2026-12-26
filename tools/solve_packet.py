@@ -20,7 +20,8 @@ import clues_only
 import known_grids
 import puzzle_paths
 import nation_key  # the setters' printed notes for a Nation puzzle
-from fetch_puzzle import read_puzzle_view, resolve_puzzle
+from fetch_puzzle import resolve_puzzle
+from puzzle_io import read_puzzle_view
 from groups import entry_id
 from provenance import model_partial, partial_lights, printed_answers
 

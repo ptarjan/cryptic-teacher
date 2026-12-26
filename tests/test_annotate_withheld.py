@@ -24,6 +24,7 @@ import apply_annotations as A
 import annotate_check as AC
 import annotation
 import fetch_puzzle as F
+import puzzle_io
 import groups
 import puzzle_schema
 import shape_queue
@@ -92,10 +93,10 @@ A.TOOLS = tmp            # the view and the _ann file, away from the real tools/
 shape_queue.PATH = tmp / "none.json"   # not the live re-annotation list
 try:
     for src in F.puzzle_files():
-        puzzle = F.read_puzzle_file(src)
+        puzzle = puzzle_io.read_puzzle_file(src)
         cont = groups.leader_of(puzzle["entries"])
         clues = [e for e in puzzle["entries"] if groups.entry_id(e) not in cont]
-        if (len(clues) >= 6 and F.puzzle_is_annotated(puzzle) and all(e.get("annotation") for e in clues)
+        if (len(clues) >= 6 and puzzle_io.puzzle_is_annotated(puzzle) and all(e.get("annotation") for e in clues)
                 and not groups.also_clues(puzzle["entries"]) and not groups.off_grid(puzzle)):
             break
     path = tmp / src.name
@@ -118,15 +119,15 @@ try:
         check("apply() reads a clue given as an array", f"{a}: " in str(err) and "fix these clues" in str(err))
 
     A.apply(path, {**copy.deepcopy(full), a: {"withheld": WHY}}, by="human")
-    p = F.read_puzzle_file(path)
+    p = puzzle_io.read_puzzle_file(path)
     e = by_id(p)[a]
     check("the withheld clue lands with no annotation", "annotation" not in e)
     check("and its reason, the clue it read and the answer it held on the entry",
-          e.get(F.WITHHELD) == {"why": WHY, "clue": e["clue"]["text"], "answer": e["solution"]})
+          e.get(puzzle_io.WITHHELD) == {"why": WHY, "clue": e["clue"]["text"], "answer": e["solution"]})
     check("the file still fits the schema", not puzzle_schema.validate(p))
     check("every other clue ships its hint",
           all(by_id(p)[k].get("annotation") == v for k, v in full.items() if k != a))
-    check("the puzzle counts as annotated", F.puzzle_is_annotated(p) and F.withheld_clues(p) == {a: WHY})
+    check("the puzzle counts as annotated", puzzle_io.puzzle_is_annotated(p) and puzzle_io.withheld_clues(p) == {a: WHY})
     check("the queue does not retry it", a not in (AC.to_write(p, None) or []))
     check("a run that withheld it keeps it its own", a in AC.to_write(p, [a]))
     _, errs, warns = V.validate_puzzle(p)
@@ -137,42 +138,42 @@ try:
     # A --patch onto a written clue withholds it too: the withheld field wins.
     A.apply(path, {**copy.deepcopy(full), a: {**copy.deepcopy(full[a]), "withheld": WHY}}, by="human")
     check("withheld beside other fields still withholds",
-          "annotation" not in by_id(F.read_puzzle_file(path))[a])
+          "annotation" not in by_id(puzzle_io.read_puzzle_file(path))[a])
 
     # A bare null is "not done yet", not "no longer withheld": the record of a clue outside the
     # run's task stands (times-8473: a bag run for 27-across filled 31 keys with null and the
     # file lost its 14 withheld records).
     A.apply(path, {**copy.deepcopy(full), a: None}, by="human")
-    e = by_id(F.read_puzzle_file(path))[a]
+    e = by_id(puzzle_io.read_puzzle_file(path))[a]
     check("a bare null keeps the withheld record", "annotation" not in e
-          and e.get(F.WITHHELD, {}).get("why") == WHY)
+          and e.get(puzzle_io.WITHHELD, {}).get("why") == WHY)
     # and a withheld clue is not asked for again by the shape queue.
     check("a withheld clue is settled for a queued redo",
-          shape_queue.settled(e, "bareInitial: a leaf gives the first letter", F.read_puzzle_file(path)))
+          shape_queue.settled(e, "bareInitial: a leaf gives the first letter", puzzle_io.read_puzzle_file(path)))
 
     # The clue mended (a re-read, a source_clue_wrong row): the record lapses.
-    p = F.read_puzzle_file(path)
+    p = puzzle_io.read_puzzle_file(path)
     by_id(p)[a]["clue"]["text"] += " mended"
-    check("a mended clue is due again", not F.withheld_stands(by_id(p)[a])
-          and a in [groups.entry_id(x) for x in F.unannotated_clues(p)] and not F.withheld_clues(p))
+    check("a mended clue is due again", not puzzle_io.withheld_stands(by_id(p)[a])
+          and a in [groups.entry_id(x) for x in puzzle_io.unannotated_clues(p)] and not puzzle_io.withheld_clues(p))
 
     # Annotated later: the record goes.
     A.apply(path, copy.deepcopy(full), by="human")
-    e = by_id(F.read_puzzle_file(path))[a]
-    check("annotating it drops the record", e.get("annotation") == full[a] and F.WITHHELD not in e)
+    e = by_id(puzzle_io.read_puzzle_file(path))[a]
+    check("annotating it drops the record", e.get("annotation") == full[a] and puzzle_io.WITHHELD not in e)
 finally:
     shutil.rmtree(tmp, ignore_errors=True)
 
 # A note records the answer it was withheld against; a corrected answer lapses it.
 e1 = entry("1-across", sol="ABCD")
-e1[F.WITHHELD] = F.withheld_note("no parse", e1)
-check("a note records the answer", e1[F.WITHHELD].get("answer") == "ABCD" and F.withheld_stands(e1))
+e1[puzzle_io.WITHHELD] = puzzle_io.withheld_note("no parse", e1)
+check("a note records the answer", e1[puzzle_io.WITHHELD].get("answer") == "ABCD" and puzzle_io.withheld_stands(e1))
 e1["solution"] = "WXYZ"
-check("a corrected answer lapses the note", not F.withheld_stands(e1))
-e2 = entry("2-across", **{F.WITHHELD: {"why": "x", "clue": "Some words here (4)"}})
-check("a note without an answer stands", F.withheld_stands(e2))
+check("a corrected answer lapses the note", not puzzle_io.withheld_stands(e1))
+e2 = entry("2-across", **{puzzle_io.WITHHELD: {"why": "x", "clue": "Some words here (4)"}})
+check("a note without an answer stands", puzzle_io.withheld_stands(e2))
 e2["solution"] = "WXYZ"
-check("and stands after a correction (as before)", F.withheld_stands(e2))
+check("and stands after a correction (as before)", puzzle_io.withheld_stands(e2))
 
 # "No word defines it" is no reason to withhold where the source's era allows wordplayOnly (12-20, times-6817).
 UNDEFINED = ["'A fleet getting old' builds A + RN + OLD but no clue word defines ARNOLD",
@@ -199,9 +200,9 @@ for date, corpus, want in (("1952-01-26", False, (1, 0)), ("1952-01-26", True, (
 # rewrite of a clue outside annotateOnly (12-22: 40 of 81 burn sessions paid a second pass for it).
 for date, listed in (("1952-01-26", True), ("1975-01-26", False)):
     hinted, noted = entry("1-across", annotation=stored()), entry("2-down")
-    noted[F.WITHHELD] = F.withheld_note(UNDEFINED[0], noted)
+    noted[puzzle_io.WITHHELD] = puzzle_io.withheld_note(UNDEFINED[0], noted)
     other = entry("3-down")
-    other[F.WITHHELD] = F.withheld_note(WHY, other)
+    other[puzzle_io.WITHHELD] = puzzle_io.withheld_note(WHY, other)
     p = {"id": "times-1", "series": "times", "date": date, "entries": [hinted, noted, other]}
     due = AC.to_write(p, None) or []
     check(f"{date}: the refused note is {'due' if listed else 'left alone'}", due == (["2-down"] if listed else []))

@@ -40,7 +40,7 @@ echo "the index counts the clues a solver can read, per puzzle"
 out=$(python3 - <<'EOF'
 import sys
 sys.path.insert(0, "tools")
-from fetch_puzzle import clue_coverage
+from puzzle_io import clue_coverage
 p = {"entries": [{"clue": {"text": "Vehicle for a comeback", "enumeration": "3"}},    # readable
                  {"clue": {"enumeration": "8", "missing": True}},       # printed blank
                  {"clue": {"text": "␣␣ 9", "enumeration": "5"}}]}        # bare cross-reference
@@ -63,8 +63,8 @@ from pathlib import Path
 sys.path.insert(0, "tools")
 import puzzle_paths
 puzzle_paths.PUZZLE_DIR = Path(sys.argv[1]) / "puzzles"
-import fetch_puzzle as F
-from fetch_puzzle import read_puzzle_file
+import fetch_puzzle as F, index_build
+from puzzle_io import read_puzzle_file
 
 
 def put(p):
@@ -89,7 +89,7 @@ for k, p in enumerate(made[:2]):
 for p in made:
     put(p)
 os.environ["CT_REINDEX_IDS"] = ",".join(p["id"] for p in made)   # reindex(): just these
-F.reindex()
+index_build.reindex()
 
 
 # Counted here rather than imported: a test that asks the writer what the writer
