@@ -27,7 +27,9 @@ Only the clues are mandatory:
     as a speck after the previous clue's count ("(5). He"), and a one-number count read
     as a nearby digit takes the light's (DIGIT_SLIPS). A disagreement means the picture is not used, never that it
     is forced to fit: the grid is then rebuilt from the clue list by
-    tools/reconstruct_grid.py, and filed only when that rebuild is unique.
+    tools/reconstruct_grid.py, and filed only when that rebuild is unique,
+    else taken from the one grid this series has already printed that the
+    list lies on (held_rung).
   - Every clue's words are then put to our own readings of the page's clue
     zones (tools/ocr_clues.py's READERS, cached as read.<reader>.txt beside
     the zones), Trove's text one voter among them: each word takes the
@@ -706,6 +708,18 @@ def chosen(ocr, title=""):
     return found[0][1] if found else ocr
 
 
+#: The line printed under the lists ("Solution and another cryptic puzzle tomorrow", "Solution tomorrow", "Solution. — Page
+#: 19") where OCR set it on the last clue's own line, after its count, so the line-start rule above never sees it: read on, it
+#: is one more down clue with no number, which names no light of any grid. The specks between the count and it go too.
+LIST_FOOTER = re.compile(r"(?<=\))[^A-Za-z0-9()]{0,8}(?:I\W+)?\bsol[a-z]{2,5}n\b\W{0,4}"
+                         r"(?:(?:and|&)\s+another\b|tomorrow\b|page\s+\d)[\s\S]*$", re.IGNORECASE)
+
+
+#: The heading of the page's other solution, set at a column's foot and so read between two across clues: left in, it runs
+#: the next clue's number into its text and the write is refused ("holds a clue number and text").
+INSIDE_HEAD = re.compile(r"\s*yesterday\W{0,3}s\s+solutions?\W*", re.IGNORECASE)
+
+
 def sections(ocr):
     """{"across": text, "down": text}, or None when either list is missing
     and cannot be put back from the clue numbers (heads())."""
@@ -749,7 +763,9 @@ def sections(ocr):
     down = re.sub(r"(?<=[).])\s*\(\s*solution\b[^()]{0,25}\)[\s\S]*$", "",
                   rejoin([rest(d_rest)] + lines[d + 1:end]), flags=re.IGNORECASE)
     down = re.sub(r"(?<=[).])\s*\(?\.?\s*solution\b[^()]{0,25}\)?[.*]?\s*$", "", down, flags=re.IGNORECASE)
-    return {"across": rejoin([rest(a_rest)] + lines[a + 1:d]), "down": down}
+    down = LIST_FOOTER.sub("", down)
+    across = [line for line in lines[a + 1:d] if not INSIDE_HEAD.fullmatch(line)]
+    return {"across": rejoin([rest(a_rest)] + across), "down": down}
 
 
 def readings(token):
@@ -2279,7 +2295,9 @@ def inputs_of(d, held=None):
 REREAD_CAUSES = {"clues-dont-parse": "2026-10-06T13:33:44+00:00",
                  # The clue repair reads the readers that vote (clue_repair).
                  **{cause: "2026-10-12T05:58:49+00:00"
-                    for cause in ("no-grid", "rebuilt-grid-disagrees", "lights-without-clue")}}
+                    for cause in ("no-grid", "rebuilt-grid-disagrees", "lights-without-clue")},
+                 # The held-grid rung (held_rung) and the list's footer and inner heading (sections).
+                 **{cause: "2026-12-26T23:59:00+00:00" for cause in ("no-grid", "clues-dont-parse")}}
 
 
 #: A filed puzzle still short of answers is read again for the solution the paper prints as a grid in the NEXT day's
@@ -2421,6 +2439,15 @@ def due_reason(row, inputs, vlm_up, reread=None, zones=None, short=False):
     return None
 
 
+def held_rung(parsed):
+    """(grid, the clue list to lay on it) off the grids this series' filed puzzles print, or (None, parsed): the last rung,
+    for a list the search finds no one grid for (a clue or two lost or misread). file_archive_org_puzzles.held_grid owns the
+    rule; the series sets from a small stock (84 patterns over 1,348 puzzles, 12-26)."""
+    import file_archive_org_puzzles as archive  # late: it imports this module
+    grid, kept, _ = archive.held_grid(parsed, SERIES)
+    return (grid, kept) if grid is not None else (None, parsed)
+
+
 def consider(d, taken):
     """(verdict, puzzle or None, voted or None) for one article directory:
     the puzzle when it files, and the puzzle as voted, every light the vote
@@ -2479,6 +2506,11 @@ def consider(d, taken):
             if g is not None:
                 parsed = loose
                 verdict["countsFromScan"] = off
+        if g is None:
+            g, kept = held_rung(parsed)
+            if g is not None:
+                parsed = kept
+                verdict["gridFromHeld"] = True
         if g is None:
             wait(verdict, "no-grid", f"no grid: {why}")
             return verdict, None, None

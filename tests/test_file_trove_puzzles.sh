@@ -491,6 +491,20 @@ import file_trove_puzzles as F
 print(F.sections('X\\nACROSS\\n1 A b (3).\\nDOWN\\n2 C d (3). (Solution Monday).\\nPlain crossword 59\\nACROSS 1 Hill.\\n25 Pen.')['down'])")
 check "the list ends at a solution note mid-line" "2 C d (3)." "$got"
 
+# The footer OCR set on the last clue's own line is not one more clue (it has
+# no number, so it lay on no grid); a clue's own "solution" after a count stays.
+got=$(cd "$REPO/tools" && python3 -c "
+import file_trove_puzzles as F
+for tail in (' Solution and another cryptic\\npuzzle tomorrow', \" 'Solutien. \u2014 Page 43.\", ' | Solntion tomorrow'):
+    print(F.sections('ACROSS\\n1 A b (3).\\nDOWN\\n2 C d (3).' + tail)['down'])
+print(F.sections('ACROSS\\n1 A b (3).\\nDOWN\\n2 C (3). 4 A solution and another one (5).')['down'])
+print(F.sections(\"ACROSS\\n1 A b (3).\\nYesterday's solution\\n5 D e (3).\\nDOWN\\n2 C d (3).\")['across'])")
+check "a footer glued to the last clue is cut" "2 C d (3).
+2 C d (3).
+2 C d (3).
+2 C (3). 4 A solution and another one (5).
+1 A b (3). 5 D e (3)." "$got"
+
 # A wrapped clue line opening "solution" or "yesterday" in lower case, under a
 # clue with no count yet, is that clue's (Gale Times 2009-05-09: "solution in
 # Cluedo mystery" cut 3-22 down); after a count it still ends the list.
