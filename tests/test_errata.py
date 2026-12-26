@@ -148,6 +148,7 @@ for keep in ("The solution to 13 should be interested in 10 others, not otherwis
              "* there is an error in the clue and solution for 12 down",
              # A special's instructions naming no clue (Azed 2630, 1906).
              "Answers to the eight clues in italics must be encoded thus in the diagram.",
+             "Asterisked clues are quiz questions (some questions have been edited for space purposes).",
              "The puzzle incorporates eight of CJM’s gems, all of them prize-winners, printed in italics."):
     p, _ = run(keep)
     check(f"not an erratum: {keep[:40]}", p.get("preamble") == keep and not errata.find(keep),

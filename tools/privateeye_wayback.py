@@ -917,6 +917,12 @@ def from_rows(num, rows, answers=None, image=None, fixes=None, jumbo=None):
         except SystemExit as err:
             return None, str(err)
     out = worded_entries(entries, seps, grouped, paper_counts)
+    # A printed asterisk ("13 * Who is...", No 329) is the preamble's mark, kept as the clue's first character.
+    starred = {(int(r["number"].split(",")[0]), d) for d in ("across", "down") for r in rows[d]
+               if (r.get("clue") or "").startswith("*")}
+    for e in out:
+        if (e["number"], e["direction"]) in starred and not e["clue"]["text"].startswith("*"):
+            e["clue"]["text"] = "*" + e["clue"]["text"]
     return {"id": f"cyclops-{num}", "number": num, "series": "cyclops",
             "name": f"Private Eye Cyclops crossword No {num}", "setter": "Cyclops",
             "date": None, "dimensions": {"cols": len(grid[0]), "rows": len(grid)},
