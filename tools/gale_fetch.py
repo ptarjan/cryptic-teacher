@@ -1151,11 +1151,13 @@ def main(argv=None):
     print(f"=== Gale downloads from {datetime.datetime.now():%F %T}: gap {GAP[0]:.0f}-{GAP[1]:.0f}s, "
           f"<= {WINDOW_MAX}/{WINDOW:.0f}s, cap {cap} a {span / 3600:.1f} h window ({count} in the one since "
           f"{iso(start)}), next-up rows from {a.skip + 1} ===")
-    # SIGHUP (or the watcher: origin/master's tools/ code moved) reloads. Every
+    # SIGHUP (or the watcher: this script or a module it imports itself moved on origin/master) reloads. Every
     # wait is cut short by it, as a download in flight is not.
     asked = threading.Event()
     signal.signal(signal.SIGHUP, lambda *_: asked.set())
-    watcher = hot_reload.Watcher(Path(__file__).resolve().parent.parent).start() if hot_reload.enabled() else None
+    tools = Path(__file__).resolve().parent
+    watcher = (hot_reload.Watcher(tools.parent, closure=hot_reload.own_code(tools, "gale_fetch.py")).start()
+               if hot_reload.enabled() else None)
 
     def reload():
         return asked.is_set() or bool(watcher and watcher.hit)

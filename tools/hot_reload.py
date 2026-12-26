@@ -18,6 +18,12 @@ moves its tree to origin/master and starts the new code at once):
     code_changed() calls code that are also in the queue's closure (queue_code). A puzzle-only push (durable.sh pushes puzzles
     every 300s) never triggers it. CT_AUTO_RELOAD=0 turns this trigger off.
 
+The watcher first looks once the process has run CT_RELOAD_MIN_RUN seconds
+(7200), so a start that takes half an hour is repaid before the next one:
+2026-12-26 the Telegraph download restarted 12 times in 107 minutes and got
+9 pages between them. A push in that time is seen at the first look, and
+`kill -HUP` is never held.
+
 CT_RELOAD_GRACE (1200s) caps how long a queue that cannot hand its units over
 (no --handoff) waits for them before it stops them the way a game does (TERM,
 left deferred, never a failure).
@@ -212,6 +218,15 @@ def queue_code(tools, root="edition_queue.py", exclude=()):
     return {f"tools/{n}" for n in seen | leaves}
 
 
+def own_code(tools, root):
+    """The tools/ files (repo-relative) that are `root`'s own: it, its .sh wrapper and each module it
+    imports itself, lazily too, but not what those load in turn. For a long run that leans on a few
+    modules which happen to import the whole repo (gale_fetch reaches 245, the parsers among them)."""
+    tools = Path(tools)
+    names = {root, f"{Path(root).stem}.sh"} | {f"{m}.py" for m in _derived(tools / root, "imports")}
+    return {f"tools/{n}" for n in names if (tools / n).exists()}
+
+
 def relevant(changed, closure):
     """(the `changed` code files in `closure`, those outside it)."""
     inside = [p for p in changed if p in closure]
@@ -228,6 +243,14 @@ def poll_seconds(env=None):
         return max(10.0, float((os.environ if env is None else env).get("CT_RELOAD_POLL", "180")))
     except ValueError:
         return 180.0
+
+
+def min_run_seconds():
+    """How long a process runs before a push may reload it (CT_RELOAD_MIN_RUN; SIGHUP is not held)."""
+    try:
+        return max(0.0, float(os.environ.get("CT_RELOAD_MIN_RUN", "7200")))
+    except ValueError:
+        return 7200.0
 
 
 def grace_seconds(env=None):
@@ -282,14 +305,18 @@ class Watcher:
             self.hit = files
         return files
 
-    def start(self, interval=None):
-        """Check every `interval` seconds on a daemon thread until a change is seen."""
+    def start(self, interval=None, min_run=None):
+        """Check every `interval` seconds on a daemon thread until a change is seen, the first
+        time once `min_run` seconds (min_run_seconds) have passed too."""
         interval = poll_seconds() if interval is None else interval
+        first = max(interval, min_run_seconds() if min_run is None else min_run)
 
         def loop():
-            while not self._stop.wait(interval):
+            wait = first
+            while not self._stop.wait(wait):
                 if self.check():
                     return
+                wait = interval
 
         threading.Thread(target=loop, daemon=True, name="hot-reload").start()
         return self

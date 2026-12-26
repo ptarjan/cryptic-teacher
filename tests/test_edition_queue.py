@@ -4605,6 +4605,26 @@ push_file(seed, "tools/a.py", "3\n", "fix a tool in the closure")
 check("a push touching the closure reloads, and names only the files in it", (["tools/a.py"], ["tools/a.py"]),
       (lambda w: (w.check(), w.hit))(hr.Watcher(mine, closure={"tools/a.py"})))
 
+# A push cannot reload a process that has not yet repaid its start; the first look then sees it.
+class Waits:
+    """Stands for the watcher's stop event: notes each wait, stops at the third."""
+    def __init__(self): self.asked = []
+    def wait(self, s): self.asked.append(s); return len(self.asked) > 2
+def waits(**kw):
+    w = hr.Watcher(mine, closure=set())
+    w._stop, w.check = Waits(), lambda: []
+    w.start(**kw)
+    until = time.monotonic() + 60
+    while len(w._stop.asked) < 3 and time.monotonic() < until:
+        time.sleep(0.01)
+    return w._stop.asked
+check("the first look waits out the minimum run, the later ones the poll", [7200, 180, 180], waits(interval=180, min_run=7200))
+check("a poll longer than the minimum run is not cut short", [180, 180, 180], waits(interval=180, min_run=0))
+own = hr.own_code(eq.TOOLS, "gale_fetch.py")
+check("the downloader's own code is what it imports itself, not the parsers behind that",
+      (True, set()), ({"tools/gale_fetch.py", "tools/gale_fetch.sh", "tools/gale_inbox.py", "tools/gale_docs.py"} <= own,
+                      own & {"tools/fetch_puzzle.py", "tools/annotate_audit.py", "tools/file_archive_org_puzzles.py"}))
+
 import traceback
 reload_crash = Path(_tmp) / "reload-crash.txt"
 reload_held = T / "release-reload"

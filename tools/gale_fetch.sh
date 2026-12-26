@@ -30,8 +30,8 @@ export PYTHONUNBUFFERED=1
 # desktop (gale_inbox.layout_there via tools/ocr_remote.py), here when it is
 # not answering: it was ~all this run's CPU on the host.
 export OCR_REMOTE="${OCR_REMOTE-$(python3 tools/desktop_hosts.py remote)}"
-# Hot reload (tools/hot_reload.py): `kill -HUP` the python3 child, or origin/master's
-# tools/ code moving, ends it between two downloads with rc 75. The tree moves
+# Hot reload (tools/hot_reload.py): `kill -HUP` the python3 child, or a push to
+# gale_fetch.py or a module it imports itself once it has run CT_RELOAD_MIN_RUN, ends it between two downloads with rc 75. The tree moves
 # to origin/master and the script starts over on it (the same pid, the lease on
 # fd 9 kept); the run resumes off its log.
 python3 tools/gale_fetch.py "$@"
