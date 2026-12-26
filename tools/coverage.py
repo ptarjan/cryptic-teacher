@@ -151,6 +151,12 @@ def _causes():
         "another source has to print those", False, False)
     out[("none", "no-source")] = Cause(
         "tools/first_issue.py", "no source we know prints it: find one (tools/first_issue.py SOURCES)", False, False)
+    out[("none", "no-issue-holiday")] = Cause(
+        "tools/gale_docs.py", "no issue printed or held: a public holiday, and Gale's list of the paper's issues has "
+        "none that day", False, False)
+    out[("none", "no-issue")] = Cause(
+        "tools/gale_docs.py", "no issue printed or held: Gale's list of the paper's issues has none that day (a strike, "
+        "as in March-April 1955, or an issue lost to the archive)", False, False)
     import file_blog_puzzles
     for blog, filer in (("timesforthetimes", "tools/file_times_puzzles.py"),
                         ("bigdave44", "tools/file_telegraph_puzzles.py")):
@@ -665,8 +671,38 @@ def gale_spans():
     return out
 
 
+#: The dailies whose dates with no issue in Gale's own issue list leave the target (no_issue): the Telegraph's were
+#: checked 2026-12-26 (214: 148 public holidays, 21 of the 1955 strike, 45 others, mostly the stoppages of 1970-74).
+NO_ISSUE_SERIES = ("telegraph",)
+NO_ISSUE = "Gale has no issue that day"
+
+
+def public_holiday(day):
+    """Whether `day` is a day the British dailies mostly did not print for: Good Friday, the days round Christmas and
+    New Year."""
+    a, (b, c) = day.year % 19, divmod(day.year, 100)
+    h = (19 * a + b - b // 4 - (b - (b + 8) // 25 + 1) // 3 + 15) % 30
+    k = (32 + 2 * (b % 4) + 2 * (c // 4) - h - c % 4) % 7
+    m = (a + 11 * h + 22 * k) // 451
+    easter = datetime.date(day.year, (h + k - 7 * m + 114) // 31, (h + k - 7 * m + 114) % 31 + 1)
+    return day == easter - datetime.timedelta(days=2) or (day.month, day.day) in ((12, 26), (12, 27), (1, 1), (1, 2))
+
+
+def no_issue(series, date):
+    """The "none" cause of `series`' print date `date` when Gale's list of the paper's issues, asked for that very day,
+    has none (its lookup's "why"); else None. An issue whose contents name no crossword is not one."""
+    if series not in NO_ISSUE_SERIES:
+        return None
+    docs = _gale_docs()[0]
+    if not any((docs.get(prefix + date) or {}).get("why") == NO_ISSUE for prefix in gale_keys().get(series, ())):
+        return None
+    return "no-issue-holiday" if public_holiday(datetime.date.fromisoformat(date)) else "no-issue"
+
+
 def scanless(series, date):
     """The (source, cause) of a print date no archive.org item holds."""
+    if cause := no_issue(series, date):
+        return "none", cause
     span = gale_spans().get(series)
     return ("gale", gale_cause(series, date)) if span and span[0] <= date <= span[1] else ("none", "no-source")
 
@@ -820,7 +856,7 @@ def printed(series, paper, today):
 
 #: The order surplus_dates() gives up a print date in: the claims with the
 #: least evidence that a puzzle was printed that day first.
-SURPLUS_ORDER = [("none", "no-source"), ("archive.org", "no-crossword-found"),
+SURPLUS_ORDER = [("none", "no-issue-holiday"), ("none", "no-issue"), ("none", "no-source"), ("archive.org", "no-crossword-found"),
                  ("gale", "no-crossword-found"), ("gale", "not-listed"), ("gale", "by-hand-only")]
 
 

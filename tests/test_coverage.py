@@ -354,6 +354,11 @@ cov._gale_docs = lambda: ({"TGRH/1971-01-01": {"doc": "a1"}, "TGRH/1971-01-02": 
                            "TGRH/1971-01-04": {"doc": "b2"}, "LSNR/1950-12-20": {"doc": "a1"}}, {"A1"})
 assert [cov.scanless("telegraph", f"1971-01-0{d}")[1] for d in (1, 2, 4, 5)] == \
     ["page-held", "not-listed", "by-hand-only", "by-hand-only"]
+# A day Gale's own issue list has no paper for leaves the target with its reason; one whose issue names no crossword stays.
+cov._gale_docs = lambda: ({"TGRH/1971-04-09": {"why": cov.NO_ISSUE}, "TGRH/1955-04-05": {"why": cov.NO_ISSUE},
+                           "TGRH/1926-05-06": {"doc": "a1"}, "TGRH/1971-01-02": {"why": "no crossword"}, "LSNR/1950-12-20": {"doc": "a1"}}, {"A1"})
+assert [cov.scanless("telegraph", d) for d in ("1971-04-09", "1955-04-05", "1926-05-06", "1971-01-02")] == \
+    [("none", "no-issue-holiday"), ("none", "no-issue"), ("gale", "page-held"), ("gale", "not-listed")]
 assert cov.gale_cause("listener", "1950-12-23") == "by-hand-only"
 assert cov.gale_cause("listener", "1950-12-23", 4) == "page-held"
 cov._gale_docs = _docs
