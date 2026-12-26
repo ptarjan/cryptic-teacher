@@ -11,6 +11,7 @@ import { PICKABLE } from "./pieces.js";
 import { clueText } from "./marks.js";
 import { enteredHTML, wordplaySteps } from "./walkthrough.js";
 import { builtLetters, formulaOf } from "./formula.js";
+import { at } from "./open.js";
 import {
   DEVICE_RULES, familyOf, familyRuleHTML, INDICATOR_OPS, indicatorKey, indicatorOps, indicatorRulesHTML, isShown,
   learnHref, rungBase, TYPES
@@ -395,11 +396,10 @@ import {
           new RegExp(`\\b${m.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`).test(frag));
         // Kept in step with the id tools/build_abbreviations.py writes onto
         // that word's cell on /abbreviations/; tools/smoke_test.js fails if the
-        // two ever disagree. Relative, because the app is only ever served from
-        // the site root and an absolute path would break a local checkout.
+        // two ever disagree.
         return word
-          ? "abbreviations/#abbr-"
-            + word.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")
+          ? at("abbreviations/#abbr-"
+            + word.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""))
           : null;
       };
       const pieces = blocks.map((b) => {
@@ -545,12 +545,12 @@ import {
     // walkthrough and nowhere earlier: that rung gives the answer, and the mark would hint
     // that the definition is a pun. A <details> so a tap shows what it means, as a hover does.
     const nice = ann.nice
-      ? `<details class="nice-clue">${mark("Nice clue", TIPS.nice)} <a href="enjoyment/#nice-clue" target="_blank" rel="noopener">How this is decided</a></details>` : "";
+      ? `<details class="nice-clue">${mark("Nice clue", TIPS.nice)} <a href="${at("enjoyment/#nice-clue")}" target="_blank" rel="noopener">How this is decided</a></details>` : "";
     // "Solvers' pick" (ann.pick, set at build from tools/data/solver_picks.json): two or more
     // commenters on the blogs, or Cracking the Cryptic, singled the clue out. Shown the same way and in the same place, and
     // for the same reason; a clue with both marks shows them side by side in one row.
     const pick = ann.pick
-      ? `<details class="nice-clue pick-clue">${mark("Solvers' pick", TIPS.pick)} <a href="enjoyment/#solvers-pick" target="_blank" rel="noopener">How this is decided</a></details>` : "";
+      ? `<details class="nice-clue pick-clue">${mark("Solvers' pick", TIPS.pick)} <a href="${at("enjoyment/#solvers-pick")}" target="_blank" rel="noopener">How this is decided</a></details>` : "";
     const marks = nice || pick ? `<div class="clue-marks">${nice}${pick}</div>` : "";
     const wtBody = (wpPart, mech) => mech + joke + wpPart + trick + fit + note +
       // The fit line above already names the answer; print it once.
