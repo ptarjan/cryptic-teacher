@@ -12,8 +12,8 @@ it touches one of those. Nothing here is a list somebody keeps: the code is
 what tools/code_reach.py says validate_annotations.main (and the authored
 puzzle's builder) reach, and the data files are the names those modules'
 sources mention. A tools/*.py edit that leaves every reached definition's
-syntax tree alone (a comment, a helper nothing reached calls, a script that is
-not imported) leaves the check incremental; so does any file no reached module
+syntax tree alone (a comment, a definition moved to another file, a helper
+nothing reached calls, a script that is not imported) leaves the check incremental; so does any file no reached module
 names (tests, other workflows).
 
 A backlog allowance and an entry-table row each name one puzzle, so a change to
@@ -23,14 +23,14 @@ each listed path's folder to the checkout and checks it. A puzzle with no file,
 or a backlog whose fields changed, is a full check.
 
 Conservative by construction: a name that merely appears in a comment of a
-reached module counts as read, an added or removed module that is reached is
-a full check, and anything that cannot be compared (a base file git cannot
-show) is a full check too.
+reached module counts as read, and anything that cannot be compared (a base
+file git cannot show) is a full check too.
 """
 import json
 import re
 import subprocess
 import sys
+from collections import Counter
 from pathlib import Path
 
 import code_reach
@@ -247,9 +247,9 @@ def git_puzzle_paths(stems):
 def decide(changes, base_text=None, head_text=None, resolve=None):
     """("full", reason) or ("files", [puzzle paths]) for `changes`, a list of
     (git status letter, path). base_text(path) is the file as at the base
-    (None when git cannot show it); it is only called for a modified tools/
-    module the check reaches, or the backlog. head_text(path) is the file as it
-    stands (default: read from the tree). resolve(stems) maps puzzle ids named
+    (None when git cannot show it); it is called for each modified or deleted
+    tools/ module, reached now or not (the base may have reached it), a table or the backlog.
+    head_text(path) is the file as it stands (default: read from the tree). resolve(stems) maps puzzle ids named
     by a changed allowance or entry-table row, whose file the commit did not
     touch, to their paths (default: git's tree at HEAD); those puzzles are
     returned to check along with the edited ones."""
@@ -316,14 +316,11 @@ def decide(changes, base_text=None, head_text=None, resolve=None):
             continue
         m = re.fullmatch(r"tools/([^/]+)\.py", path)
         if m:
-            if m.group(1) not in modules:
-                continue  # not imported by anything the check runs (a deleted one included)
-            if st != "M":
-                return "full", f"{st} {path}"
-            old = base_text(path) if base_text else None
-            if old is None:
+            old = "" if st == "A" else base_text(path) if base_text else None
+            if old is not None:
+                edited[m.group(1)] = old
+            elif m.group(1) in modules:
                 return "full", f"{path} changed and its old text is not to hand"
-            edited[m.group(1)] = old
             continue
         if names is None:
             names = named_files(modules)
@@ -344,10 +341,10 @@ def decide(changes, base_text=None, head_text=None, resolve=None):
         check.extend(f for _, f in sorted(git_puzzle_paths(twins - stems).items()) if f not in check)
     if edited:
         before = reached(edited)
-        after = head
-        if before != after:
-            moved = sorted(f"{m}.{d}" for m, d in set(before) ^ set(after)
-                           | {k for k in before if k in after and before[k] != after[k]})
+        was, now = Counter(code_reach.named_code(before)), Counter(code_reach.named_code(head))
+        if was != now:
+            differ = (was - now) + (now - was)
+            moved = sorted({f"{m}.{d}" for side in (before, head) for (m, d), text in side.items() if (d, text) in differ})
             return "full", "the check's code changed: " + ", ".join(moved[:6]) + (" ..." if len(moved) > 6 else "")
     return "files", check
 

@@ -173,10 +173,10 @@ rows, made = run()
 check("a nina found in a puzzle has that puzzle alone read again", made, [bare])
 check("and its row says so", "hidden-message" in rows[IDS.index(bare)]["facts"]["tags"], True)
 
-key = code_reach.key
-code_reach.key = lambda *a, **k: "other code"
+key = code_reach.text_key
+code_reach.text_key = lambda *a, **k: "other code"
 check("a change to the row's own code has every row made again", run()[1], sorted(IDS))
-code_reach.key = key
+code_reach.text_key = key
 
 # --- a planner killed while it reads the corpus has left an order ---
 index_rows = [{"id": f"cryptic-{n}", "series": "cryptic", "date": f"2020-01-{n:02}", "hasSolutions": True}

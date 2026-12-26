@@ -56,7 +56,7 @@ def parse(path):
 def run(code, deadline=None):
     made.clear()
     version[0] = code
-    code_reach.key = lambda *a, **k: code
+    code_reach.text_key = lambda *a, **k: code
     if deadline is None:
         os.environ.pop("CT_DEADLINE", None)
     else:

@@ -6,7 +6,7 @@
 reindex() and difficulty.all_scores() each read all ~45k puzzle files, and
 every job start whose tree moved ran them: minutes of CPU to re-derive rows
 for files that had not changed. A row here is stored under a key of
-  - the code the function reaches (code_reach.key over `fn`, plus `roots`),
+  - the code the function reaches (code_reach.text_key over `fn`, plus `roots`),
   - the file's path under the repo and its git blob sha (puzzle_integrity's
     listing(), read off git's index; a dirty or untracked file is hashed),
   - `salt`, for an input shared by every row (a data file's hash),
@@ -479,7 +479,7 @@ def code_for(name, fn_name, roots=(), salt="", as_bytes=None):
     checkouts with the same answer make the same row from the same file, so
     an index another machine built for that answer is the one this machine
     would build (fetch_puzzle.reindex_from_deploy)."""
-    code_key = code_reach.key(name, {fn_name, *roots}, opaque=opaque_for(name, {fn_name, *roots}))
+    code_key = code_reach.text_key(name, {fn_name, *roots}, opaque=opaque_for(name, {fn_name, *roots}))
     return f"{name}.{fn_name}:{code_key}:{salt}:{_data_salt(name, {fn_name, *roots}, code_key, as_bytes)}"
 
 
@@ -532,7 +532,7 @@ def cached_map(name, fn, paths, roots=(), salt="", deps=None, prepare=None, list
                max_miss=None, lazy=False, deps_now=None, share=True):
     """[fn(p) for p in paths], each row reused when its file, its code and
     deps(p, row) are those it was made from. `name` is fn's module:
-    code_reach.key(name, {fn.__name__, *roots}). `listed` is
+    code_reach.text_key(name, {fn.__name__, *roots}). `listed` is
     puzzle_integrity.listing() where the caller has read it already: read
     again here, it cost puzzle_integrity's whole-corpus run ~40s.
 

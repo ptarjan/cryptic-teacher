@@ -2,6 +2,7 @@
 """A cache key for the code a cached result depends on, and no more.
 
     key(module, roots)   # hash of the code `roots` (names in `module`) reach
+    text_key(module, roots)   # the same, but which module holds each definition left out: a move keeps it
     python3 tools/code_reach.py MODULE ROOT ...   # what they reach, each by its first user; the key
 
 A result cached under a hash of a whole file goes stale on any edit to it,
@@ -401,6 +402,34 @@ def key(module, roots, texts=None, opaque=TRANSPORT):
 
 #: key()'s answers this process: {(tools dir, module, roots, opaque): (signature, key)}.
 _MEMO = {}
+
+
+def named_code(reached):
+    """[(definition name, hashed form)] of a reach(), sorted, the modules left out: equal before and after a
+    definition moves to another file that the old one imports it from. Two modules' definitions of one name are
+    two entries, but which module holds which is not told: two such bodies swapped look the same."""
+    return sorted((name, text) for (_, name), text in reached.items())
+
+
+def text_key(module, roots, opaque=TRANSPORT):
+    """key(), but over named_code(): for rows and pages, which a file split need not make again. The scans', the
+    solutions' and the edition reads' keys stay key()'s: moving them once would make every scan again. key() is
+    not to be edited to share this code, as those reads' keys hash key() itself (tools/code_facts.py)."""
+    name = module if isinstance(module, str) else Path(module.__file__).stem
+    question = ["text_key", name, sorted(roots), sorted(opaque)]
+    asked, sig = (str(TOOLS), json.dumps(question)), _signature()
+    hit = _MEMO.get(asked)
+    if hit is not None and hit[0] == sig:
+        return hit[1]
+    out = _kept(question, lambda: text_key_of(reach(name, roots, opaque=opaque)))
+    if time.time_ns() - max((m for _, _, m in sig), default=0) > RACY * 10**9:
+        _MEMO[asked] = (sig, out)
+    return out
+
+
+def text_key_of(reached):
+    """text_key() of a reach() already worked out."""
+    return hashlib.sha256(json.dumps(named_code(reached)).encode()).hexdigest()[:16]
 
 
 def _signature():
