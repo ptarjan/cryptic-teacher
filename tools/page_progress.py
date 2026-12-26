@@ -3,6 +3,7 @@
 Part of tools/build_seo_pages.py, which imports every name here.
 """
 
+import collections
 from datetime import datetime, timedelta
 
 import coverage_plans
@@ -20,7 +21,7 @@ from page_ratings import svg
 # is known of; those have a section of their own. Which stage a missing puzzle is at, and what is being done
 # about it, is its pile's plan (tools/coverage_plans.py, off the coverage ledger's buckets).
 STAGES = (("hinted", "Hinted"), ("solved", "Need hints"), ("filed", "Need answers, then hints"),
-          ("queued", "Pages to read"), ("reread", "Copy found, not finished"), ("known", "No full copy yet"))
+          ("queued", "Pages to read"), ("reread", "Copy found, not finished"), ("known", "Newly counted"))
 CHART_DAYS = 45   # days of history /progress/ charts
 PACE_DAYS = 7     # the days a pace, and so every date, is measured over
 # Scans to read is dated only while scans were read in the last READING_DAYS:
@@ -41,7 +42,7 @@ WORK = {"hinted": "",
         "filed": "Answers are looked for in later papers, or worked out from the clues",
         "queued": "Downloaded pages are read, these first",
         "reread": "Pages still to download, or read with gaps and being fixed",
-        "known": "The nightly search looks for a free copy"}
+        "known": "Sorted into a pile on the next nightly count"}
 
 
 def short_day(iso):
@@ -229,11 +230,15 @@ def outside_section(splits):
     out = {s: sp.outside for s, sp in splits.items() if sp.outside}
     if not out:
         return ""
+    why = collections.Counter()
+    for sp in splits.values():
+        why.update(sp.absent)
+    reasons = "".join(f"<li><b>{n:,}</b> {esc(coverage_plans.PLANS[key].text)}</li>" for key, n in why.most_common())
     rows = "".join(f"<tr><td>{esc(series_name(s))}</td><td>{n:,}</td></tr>"
                    for s, n in sorted(out.items(), key=lambda kv: -kv[1]))
     return ("<h2>Not in our target: no free source found</h2>"
             f"<p><b>{sum(out.values()):,}</b> more puzzles were printed, but we know of no free copy of them. "
-            f"{coverage_plans.OUTSIDE_PLAN}</p>"
+            f'{coverage_plans.OUTSIDE_PLAN}</p><ul class="piles">{reasons}</ul>'
             f'<table class="progress-table"><tr><th>Paper</th><th>Puzzles</th></tr>{rows}</table>')
 
 
@@ -255,6 +260,9 @@ def progress_page(idx, today=None, now=None, counts=None):
     wait = waits(days, today, stages)
     if stages[3] and counts.get("readPace", 0) >= 1:  # the unread pages' own nightly fall, where it is recorded
         wait[3] = stages[3] / counts["readPace"]
+    moved = {s: dict(fell) for s, fell in counts.get("moved", {}).items()}
+    for (s, key), (_, day) in progress.site_piles(days).items():
+        moved.setdefault(s, {})[key] = day
     target, outside = sum(stages), sum(sp.outside for sp in splits.values())
     left, held, todo = target - stages[0], sum(stages[:3]), stages[1] + stages[2]
     share = f"{1000 * stages[0] // max(target, 1) / 10:.1f}%"
@@ -288,7 +296,7 @@ def progress_page(idx, today=None, now=None, counts=None):
             f'<div class="hbars">{stage_bar(stages)}</div>', stage_table(stages, wait, today),
             "<h2>On the site</h2>", f"<p>{here}</p>", hint_chart(days, today, site),
             "<h2>By paper</h2>", "<p>Open a paper to see what is left and what is being done about it.</p>",
-            paper_bars(splits, wait, today, set(listings(idx)), counts.get("moved")),
+            paper_bars(splits, wait, today, set(listings(idx)), moved),
             outside_section(splits),
             f'<p class="muted small-note">As of {as_of}. Dates assume the usual day of the last week. '
             'A pile waiting for a fix or a download has no date until its pace can be measured.</p>',

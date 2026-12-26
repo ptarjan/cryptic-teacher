@@ -58,6 +58,7 @@ import ft_pdf_failed
 import media_manifest
 import mtime_cache
 import scan_queue
+import progress
 import series as series_meta
 import wake_room
 
@@ -314,7 +315,7 @@ def runs_of(keys, unsourced):
 
 
 def no_source(ledgers):
-    """{series: {"unit", "runs"}} of the keys only a new source can file (coverage_plans.wants_source:
+    """{series: {"unit", "runs"}} of the keys only a new source can file (coverage_plans.outside:
     no source at all, or one that gives no clue text), runs in key order: print dates for a printed daily, numbers otherwise.
     Keys that are neither (an undated "No <n>") are left out. The standing
     source discovery job (tools/source_discovery.py) reads only this."""
@@ -323,7 +324,7 @@ def no_source(ledgers):
         if led.unit not in ("print dates", "numbers"):
             continue
         keys = {k for k in led.exists | led.filed if isinstance(k, int) or re.fullmatch(r"\d{4}-\d\d-\d\d", str(k))}
-        lost = {k for k in keys - led.filed if coverage_plans.wants_source(*led.claims.get(k, ("none", "no-source")))}
+        lost = {k for k in keys - led.filed if coverage_plans.outside(*led.claims.get(k, ("none", "no-source")))}
         if lost:
             runs = runs_of(keys, lost)
             out[s] = {"unit": led.unit, "count": len(lost), "runs": runs}
@@ -1271,7 +1272,7 @@ def pile_counts(ledger):
     out = collections.Counter()
     for s, r in ledger["series"].items():
         for b in r["buckets"]:
-            if (b["source"], b["cause"]) not in coverage_plans.OUTSIDE:
+            if not coverage_plans.outside(b["source"], b["cause"]):
                 out[(s, coverage_plans.plan_key(b["source"], b["cause"]))] += b["puzzles"]
     return +out
 
@@ -1279,40 +1280,36 @@ def pile_counts(ledger):
 def moved(nights):
     """{(series, key): the day its count last fell} for the piles of the last of `nights` (history()), the first
     night a pile was seen where it never fell."""
-    last, before = {}, {}
-    for day, ledger in nights:
-        now = pile_counts(ledger)
-        last = {k: day if k not in before or n < before[k] else last[k] for k, n in now.items()}
-        before = now
-    return last
+    return coverage_plans.last_fell([(day, pile_counts(ledger)) for day, ledger in nights])
 
 
-def stalled(nights):
-    """{owner room: [line]} of the target's piles that have not fallen for STALL_DAYS, largest first."""
+def stalled(nights, site=None):
+    """{owner room: [line]} of the target's piles that have not fallen for STALL_DAYS, largest first: the
+    ledger's, and `site`, those of puzzles already on the site (progress.site_piles)."""
     if not nights:
         return {}
     today = datetime.date.fromisoformat(nights[-1][0])
-    fell, now, out = moved(nights), pile_counts(nights[-1][1]), collections.defaultdict(list)
-    for (s, key), n in now.most_common():
-        since = (today - datetime.date.fromisoformat(fell[(s, key)])).days
+    fell, out = moved(nights), collections.defaultdict(list)
+    piles = {**{k: (n, fell[k]) for k, n in pile_counts(nights[-1][1]).items()}, **(site or {})}
+    for (s, key), (n, day) in sorted(piles.items(), key=lambda kv: -kv[1][0]):
+        since = (today - datetime.date.fromisoformat(day)).days
         if key in coverage_plans.PLANS and since >= STALL_DAYS:
-            out[coverage_plans.plan(s, key).owner].append(f"- {s} {key}: {n:,} puzzles, last fell {fell[(s, key)]}")
+            out[coverage_plans.plan(s, key).owner].append(f"- {s} {key}: {n:,} puzzles, last fell {day}")
     return dict(out)
 
 
-def wake_stalled(nights):
+def wake_stalled(nights, site=None):
     """One quiet wake a room, listing every pile of its own that stands still."""
     return max([wake_room.wake("Coverage ledger (tools/coverage.py): these piles of yours have not shrunk for "
                                f"{STALL_DAYS} days or more. Get each moving, or say what blocks it.\n" + "\n".join(lines),
-                               room) for room, lines in sorted(stalled(nights).items())], default=0)
+                               room) for room, lines in sorted(stalled(nights, site).items())], default=0)
 
 
 def unplanned(ledger):
     """The nonzero buckets of the ledger /progress/ has no plan for (tools/coverage_plans.py), said in full."""
     return [f"{s}: {b['puzzles']:,} puzzles in {b['source']} {b['cause']} have no plan in tools/coverage_plans.py"
             for s, r in ledger["series"].items() for b in r["buckets"]
-            if b["puzzles"] and (b["source"], b["cause"]) not in coverage_plans.OUTSIDE
-            and coverage_plans.plan_key(b["source"], b["cause"]) not in coverage_plans.PLANS]
+            if b["puzzles"] and coverage_plans.plan_key(b["source"], b["cause"]) not in coverage_plans.PLANS]
 
 
 def note(ledger, previous):
@@ -1353,7 +1350,7 @@ def daily(dry):
         (STATE / "latest.json").write_text(json.dumps(ledger, indent=1))
         (STATE / "no_source.json").write_text(json.dumps(no_source(ledgers), indent=1))
     if not dry:
-        rc = wake_stalled(history(ledger))
+        rc = wake_stalled(history(ledger), progress.site_piles(progress.load()))
         if rc:
             print(f"wake.sh exited {rc} for the stalled piles", file=sys.stderr)
     if text is None:

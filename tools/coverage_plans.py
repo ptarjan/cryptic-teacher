@@ -3,8 +3,8 @@
 for the steps after a puzzle is on the site. /progress/ shows these and holds
 no list of its own, so a pile that moves bucket moves plan by itself.
 
-The page's target is every puzzle but those in OUTSIDE: no free copy of them is
-known. Membership is the bucket's alone. A bucket nothing here names has no plan
+The page's target is every puzzle but those outside(): no free copy of them is
+known. Membership is the bucket's plan alone, so a pile that is only hard to read stays in. A bucket nothing here names has no plan
 (plan_key() is None): tests/test_coverage_plans.py refuses one, and the nightly
 ledger wakes the room about one (coverage.unplanned).
 
@@ -23,8 +23,7 @@ SCANS, SITE = OWNERS = ("cryptic-desktop", "cryptic-crosswords")
 
 STATES = {"running": "Running now", "next": "Next", "fix": "Being fixed", "none": "No free copy yet"}
 
-#: The buckets left out of the target.
-OUTSIDE = frozenset({("none", "no-source")})
+#: What is done about every pile left out of the target (outside()); its own plan says why it is there.
 OUTSIDE_PLAN = ("Every night a search looks for new free sources. When one turns up, its puzzles "
                 "move into the target by themselves.")
 
@@ -50,15 +49,17 @@ PLANS = {
     "form": Plan("known", "none", SITE, "It is a special puzzle of a kind whose diagram or clues we do not lay out yet."),
     "book": Plan("reread", "fix", SITE, "It is in a book we have. Its pages still have to be split into puzzles, or its clues matched to a grid."),
     "loan": Plan("reread", "next", SITE, "It is in a library book that is waiting to be borrowed."),
+    # State "none" is out of the target.
+    "no-source": Plan("known", "none", SITE, "No free copy has been found."),
     "no-loan": Plan("known", "none", SITE, "It is in a book that no free library lends out."),
-    "no-clues": Plan("known", "none", SITE, "No free copy of all its clues has been found. The nightly search looks for one."),
+    "no-clues": Plan("known", "none", SITE, "We have found its answers or a few clues at most, not the whole puzzle."),
     "unsorted": Plan("known", "next", SITE, "Newly counted. It is sorted into a pile on the next nightly count."),
 }
 
 #: Every bucket of a source, but for the (source, cause) ones in BUCKETS.
 SOURCES = {"gale": "reread", "archive.org": "reread", "trove": "reprint", "timesforthetimes": "blog",
            "bigdave44": "blog", "andlit": "copy", "ft-pdf": "own-page", "book": "book", "discovered": "found",
-           "guardian": "no-clues", "crosswordclub": "no-clues", "wayback": "copy"}
+           "guardian": "no-clues", "none": "no-source", "crosswordclub": "no-clues", "wayback": "copy"}
 
 BUCKETS = {
     **{(s, c): p for s in ("gale", "archive.org") for c, p in {
@@ -76,6 +77,7 @@ BUCKETS = {
     **{("andlit", c): "form" for c in ("form", "no-clue-list")},
     ("ft-pdf", "not-fetched"): "download", ("ft-pdf", "not-read"): "read",
     ("trove", "canberra-reprint"): "found",
+    ("guardian", "post-held"): "copy",
     **{("book", c): "loan" for c in ("no-saved-text", "no-credentials", "borrow-refused", "lending-limit",
                                      "text-not-public", "borrow-queued")},
     ("book", "not-lendable"): "no-loan",
@@ -89,7 +91,7 @@ PAPER = {
 
 
 def plan_key(source, cause):
-    """The PLANS key of a bucket, or None when it has no plan. OUTSIDE has none: it is not in the target."""
+    """The PLANS key of a bucket, or None when it has no plan."""
     return BUCKETS.get((source, cause)) or SOURCES.get(source)
 
 
@@ -98,7 +100,18 @@ def plan(series, key):
     return PAPER.get((series, key)) or PLANS[key]
 
 
-#: The buckets of the target whose only plan is another free copy: the nightly source search takes them
-#: with OUTSIDE (coverage.no_source).
-def wants_source(source, cause):
-    return (source, cause) in OUTSIDE or plan_key(source, cause) == "no-clues"
+def outside(source, cause):
+    """Whether a bucket is left out of the target: no free copy of its puzzles is known. The nightly source
+    search takes these (coverage.no_source)."""
+    key = plan_key(source, cause)
+    return key in PLANS and PLANS[key].state == "none"
+
+
+def last_fell(nights):
+    """{key: the day its number last fell} for the keys of the last of [(day, {key: number})], oldest first; the
+    first night a key was seen where it never fell."""
+    last, before = {}, {}
+    for day, now in nights:
+        last = {k: day if k not in before or n < before[k] else last[k] for k, n in now.items()}
+        before = now
+    return last

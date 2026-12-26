@@ -211,8 +211,10 @@ def with_counts(row, counts):
 
 
 #: One series' puzzles: `piles` {coverage_plans.PLANS key: puzzles left} and `hinted` make up `target`;
-#: `outside` have no known free copy (coverage_plans.OUTSIDE) and are not in it.
-Split = collections.namedtuple("Split", "hinted piles outside")
+#: `absent`
+#: {key: puzzles} have no known free copy (coverage_plans.outside) and are not in it; `outside` is their total.
+Split = collections.namedtuple("Split", "hinted piles absent")
+Split.outside = property(lambda self: sum(self.absent.values()))
 Split.target = property(lambda self: self.hinted + sum(self.piles.values()))
 
 
@@ -226,23 +228,40 @@ def split(c, buckets):
     known, acquired, filed, solved, hinted = c[:5]
     solved = min(solved, filed)
     hinted = min(hinted, solved)
-    piles, outside = collections.Counter(), 0
+    piles, absent = collections.Counter(), collections.Counter()
     for name, n in buckets.items():
         bucket = tuple(name.split("/", 1))
-        if bucket in coverage_plans.OUTSIDE:
-            outside += n
-        else:
-            piles[coverage_plans.plan_key(*bucket) or "unsorted"] += n
+        into = absent if coverage_plans.outside(*bucket) else piles
+        into[coverage_plans.plan_key(*bucket) or "unsorted"] += n
+    outside = sum(absent.values())
     piles["grid"] += max((acquired or 0) - filed, 0)
     over = sum(piles.values()) - max((known or 0) - outside - filed, 0)
     piles["unsorted"] += max(-over, 0)
-    worked = [k for k in piles if coverage_plans.PLANS[k].state != "none"]
-    for key in sorted(worked, key=lambda k: (k != "read", -piles[k])):
+    for key in sorted(piles, key=lambda k: (k != "read", -piles[k])):
         off = min(max(over, 0), piles[key])
         piles[key] -= off
         over -= off
     piles["hints"], piles["answers"] = solved - hinted, filed - solved
-    return Split(hinted, {k: n for k, n in piles.items() if n}, outside)
+    return Split(hinted, {k: n for k, n in piles.items() if n}, {k: n for k, n in absent.items() if n})
+
+
+def site_piles(days):
+    """{(series, key): (puzzles, the day it last moved)} of the newest day's piles that no ledger bucket holds:
+    on the site and waiting for hints or answers, or held as clues with no grid. New puzzles refill the first
+    two, so they move on a day hints or answers were added, not on one the pile shrank."""
+    marks, now = [], {}
+    for day in sorted(days):
+        now, mark = {}, {}
+        for s, c in days[day].items():
+            _, acquired, filed, solved, hinted = c[:5]
+            solved = min(solved, filed)
+            hinted = min(hinted, solved)
+            grid = max((acquired or 0) - filed, 0)
+            now.update({(s, "hints"): solved - hinted, (s, "answers"): filed - solved, (s, "grid"): grid})
+            mark.update({(s, "hints"): -hinted, (s, "answers"): -solved, (s, "grid"): grid})
+        marks.append((day, mark))
+    fell = coverage_plans.last_fell(marks)
+    return {k: (n, fell[k]) for k, n in now.items() if n}
 
 
 def read_pace(points, window=7):

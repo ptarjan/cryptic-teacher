@@ -197,8 +197,8 @@ spot a gap by hand. It reads caches and puzzle files only and takes seconds.
 ## What /progress/ shows
 
 Each bucket of the coverage ledger has one plan in `tools/coverage_plans.py`: what gets it done, in a reader's
-words, its state and the room that owns it. The page's target is every known puzzle but those in
-`coverage_plans.OUTSIDE` (no free source known), which are listed apart with their count. `progress_record.py
+words, its state and the room that owns it. The page's target is every known puzzle but those
+`coverage_plans.outside()` (no free copy known), which are listed apart with their count and why. `progress_record.py
 counts` commits each paper's piles and the day each last shrank to `tools/data/progress_counts.json`;
 `progress.split()` adds them up against the build's own puzzles. The nightly ledger (`coverage.py daily`) tells
 the room of a bucket with no plan, and wakes a pile's owner when it has not shrunk for `STALL_DAYS`.

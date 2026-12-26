@@ -12,7 +12,12 @@ import progress as P
 
 assert _path
 for bucket in coverage.CAUSES:
-    assert (cp.plan_key(*bucket) in cp.PLANS) != (bucket in cp.OUTSIDE), f"{bucket} has no plan"
+    assert cp.plan_key(*bucket) in cp.PLANS, f"{bucket} has no plan"
+# Out of the target: no free copy known. In it: anything with one, however hard to read.
+out = {b for b in coverage.CAUSES if cp.outside(*b)}
+assert {("none", "no-source"), ("book", "not-lendable"), ("timesforthetimes", "answers-only")} <= out
+assert not {s for s, _ in out} & {"gale", "archive.org", "trove", "andlit", "discovered"}, out
+assert not out & {("guardian", "post-held"), ("book", "not-split"), ("timesforthetimes", "no-grid")}
 stages = {cls for cls, _ in page.STAGES}
 for plan in (*cp.PLANS.values(), *cp.PAPER.values()):
     assert plan.owner in cp.OWNERS and plan.owner not in plan.text, plan
@@ -31,19 +36,19 @@ assert "newthing odd" in coverage.note(led, None)
 row = [100, 42, 40, 35, 30, None, None, None]
 buckets = {"none/no-source": 20, "gale/blank-clues": 25, "gale/downloaded": 10, "timesforthetimes/answers-only": 3}
 got = P.split(row, buckets)
-assert got.outside == 20 and got.hinted == 30
-assert got.piles == {"hints": 5, "answers": 5, "grid": 2, "reread": 25, "read": 10, "no-clues": 3}, got.piles
-assert got.target == got.hinted + sum(got.piles.values()) == 80 and got.target + got.outside == 100
+assert got.outside == 23 and got.absent == {"no-source": 20, "no-clues": 3} and got.hinted == 30
+assert got.piles == {"hints": 5, "answers": 5, "grid": 2, "reread": 25, "read": 10}, got.piles
+assert got.target == got.hinted + sum(got.piles.values()) == 77 and got.target + got.outside == 100
 missing = sum(n for k, n in got.piles.items() if k not in ("hints", "answers", "grid"))
 assert missing + got.outside == 100 - 42
 # A source is found: the puzzle crosses into the target, and nothing is lost.
 moved = P.split(row, {**buckets, "none/no-source": 19, "discovered/fan-blog": 1})
-assert (moved.outside, moved.target, moved.piles["found"]) == (19, 81, 1)
+assert (moved.outside, moved.target, moved.piles["found"]) == (22, 78, 1)
 # Files filed since the count come off the piles being worked, never off one with no copy.
 later = P.split([100, 42, 52, 35, 30, None, None, None], buckets)
-assert later.target == 80 and later.piles["no-clues"] == 3 and later.outside == 20, later
+assert later.target == 77 and later.piles["reread"] == 25 and later.outside == 23, later
 new = P.split([10, 9, 10, 10, 10, None, None, None], {"times-feed/not-in-feed": 1})
-assert new.target == 11 and new.piles == {"no-clues": 1}, new   # a new issue the count has not seen
+assert new.target == 10 and new.outside == 1 and not new.piles, new   # a new issue the count has not seen
 # With no buckets recorded, the unexplained ones stay in the target.
 assert P.split(row, {}).piles["unsorted"] == 58 and P.split(row, {}).outside == 0
 assert P.split([None, None, 3, 2, 1, None, None, None], {}).target == 3
@@ -71,6 +76,14 @@ assert coverage.moved(nights) == {("times", "reread"): "2026-12-21", ("azed", "c
 assert coverage.stalled(nights) == {cp.SITE: ["- azed copy: 4 puzzles, last fell 2026-12-20"]}
 nights.append(("2026-12-23", night(times=[("gale", "blank-clues", 8), ("none", "no-source", 5)], azed=[])))
 assert coverage.stalled(nights) == {cp.SCANS: ["- times reread: 8 puzzles, last fell 2026-12-21"]}
+assert coverage.stalled(nights, {("book", "grid"): (5, "2026-12-19"), ("times", "hints"): (2, "2026-12-23")}) == {
+    cp.SCANS: ["- times reread: 8 puzzles, last fell 2026-12-21"], cp.SITE: ["- book grid: 5 puzzles, last fell 2026-12-19"]}
+# Hints written move their pile even on a day new puzzles refilled it; clues with no grid move when one is filed.
+site = P.site_piles({"2026-12-20": {"times": [20, 12, 10, 8, 5, None, None, None]},
+                     "2026-12-21": {"times": [20, 12, 12, 11, 7, None, None, None]},
+                     "2026-12-22": {"times": [20, 14, 12, 11, 7, None, None, None]}})
+assert site == {("times", "hints"): (4, "2026-12-21"), ("times", "answers"): (1, "2026-12-21"),
+                ("times", "grid"): (2, "2026-12-21")}, site
 woken, real = [], coverage.wake_room.wake
 coverage.wake_room.wake = lambda text, room: woken.append((room, text)) or 0
 try:
