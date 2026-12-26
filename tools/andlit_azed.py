@@ -55,6 +55,7 @@ import downloads
 import media_manifest
 import fetch_fifteensquared as fsq
 import file_blog_puzzles
+import filing
 import ft_pdf_puzzles as fpp
 import pdf_matrix
 import listener_puzzles as lp
@@ -63,7 +64,6 @@ import dashes
 import quotes
 import reconstruct_grid as rg
 from fetch_puzzle import (
-    correct_source_answers,
     http_fetch,
     puzzle_path,
     read_puzzle_file,
@@ -1253,16 +1253,13 @@ def file(write=True, numbers=None, log=print, scan_seconds=None, clock=time.mono
             why[n] = cause
             log(f"  No {n}: {CAUSES[cause]}{': ' + detail if detail else ''}")
             continue
-        if write:
-            try:
-                if puzzle["solutions"].get("origin") != "unsolved":
-                    correct_source_answers(puzzle["id"], puzzle["entries"])
-                write_puzzle_file(puzzle_path(SERIES, n), puzzle, generator=GENERATOR)
-            except ValueError as e:     # puzzle_integrity's write check
-                held["refused-on-write"] += 1
-                why[n] = "refused-on-write"
-                log(f"  No {n}: refused on write: {str(e)[:160]}")
-                continue
+        # No `held`: the write itself refuses a copy (fetch_puzzle.check_not_copy), as "refused-on-write".
+        if refused := filing.place(puzzle, puzzle_path(SERIES, n), GENERATOR, write=write,
+                                   correct=puzzle["solutions"].get("origin") != "unsolved"):
+            held["refused-on-write"] += 1
+            why[n] = "refused-on-write"
+            log(f"  No {n}: refused on write: {str(refused)[:160]}")
+            continue
         filed.append(puzzle["id"])
     if held["scan-unread"] and ocr:
         backlog_left()
