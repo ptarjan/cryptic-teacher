@@ -39,8 +39,8 @@ Usage:  python3 tools/find_renarration.py [puzzle-number ...]
 import re
 import sys
 
-from fetch_puzzle import (  # one glob, one id resolver, one reader
-    puzzle_files, read_puzzle_view, resolve_puzzle)
+from fetch_puzzle import puzzle_files, resolve_puzzle  # one glob, one id resolver, one reader
+from puzzle_io import read_puzzle_view  # one glob, one id resolver, one reader
 from groups import entry_id
 
 CAPS = re.compile(r"\b[A-Z][A-Z’'-]{1,}\b")

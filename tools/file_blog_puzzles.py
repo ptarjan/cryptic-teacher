@@ -43,16 +43,12 @@ from dataclasses import dataclass
 from urllib.parse import urlparse
 import enumeration
 import fetch_puzzle
+import puzzle_io
 import reconstruct_grid as rg
 import series as series_meta
 import times_grids as tg
-from fetch_puzzle import (
-    clue_words,
-    has_words,
-    puzzle_path,
-    read_puzzle_file,
-    write_puzzle_file,
-)
+from fetch_puzzle import puzzle_path, write_puzzle_file
+from puzzle_io import clue_words, has_words, read_puzzle_file
 from file_penguin_puzzle import separators
 from groups import cells, entry_id, share_lights
 from normalise_linked_enumerations import (
@@ -205,7 +201,7 @@ def single_commas(text):
 
 def clean(clue):
     """The clue as text: the blog's markup, lost bytes, doubled spaces and a count's doubled commas removed."""
-    return single_commas(" ".join(C1.sub("", fetch_puzzle.plain_text(clue)).split())) if clue else clue
+    return single_commas(" ".join(C1.sub("", puzzle_io.plain_text(clue)).split())) if clue else clue
 
 
 #: How far from a post the sequence around it is read.

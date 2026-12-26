@@ -122,7 +122,7 @@ def lights_from_spec(across, down):
     ([number, length, source, printed]). A light with no clue text is a problem:
     nothing could answer it, so the puzzle would never leave this state."""
     import enumeration
-    from fetch_puzzle import has_words
+    from puzzle_io import has_words
     clues, problems = {}, []
     for direction, spec in (("across", across), ("down", down)):
         if not spec:
@@ -333,7 +333,7 @@ def from_jigsaw(meta, clues, preamble, generator):
     as `unplaced` with `cluesUnplaced`; the solve answers them in that order
     and _jigsaw_build fits the answers into the grid."""
     import enumeration
-    from fetch_puzzle import has_words
+    from puzzle_io import has_words
     out, problems = [], []
     for i, (text, count) in enumerate(clues, 1):
         if not text:
@@ -524,7 +524,7 @@ def worded_entries(entries, seps, grouped, paper_counts=()):
     leader (`grouped`: {entry id: ids}), no solution yet; a count in `paper_counts` ({entry id: count})
     is kept as the paper printed it (None: it printed none, and none is filed)."""
     import enumeration
-    from fetch_puzzle import has_words
+    from puzzle_io import has_words
     from groups import entry_id
     out = []
     for e in entries:

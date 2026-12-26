@@ -3,7 +3,7 @@
 # a clue whose every word is both definition and wordplay; computed from the stored annotations alone. Three of the four clues Paul approved on sight still
 # earn it; NEGLIGENT (aptDefinition false) lost it when answerInScene left the rule on 2026-12-07.
 # Four near-misses must not, and the rule's edges are held on made-up annotations. The mark reaches the browser as
-# `nice: true` on the annotation (fetch_puzzle.browser_annotation) and is never in a puzzle file.
+# `nice: true` on the annotation (shims.browser_annotation) and is never in a puzzle file.
 import _path  # puts tools/ on sys.path
 import json
 import os
@@ -11,7 +11,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 import annotation
-import fetch_puzzle
+import shims
 import nice_clue
 from _check import want_got_args as check, fails
 
@@ -24,7 +24,7 @@ for row in json.load(open(os.path.join(HERE, "fixtures", "nice-clue.json"), enco
     check(f"{name}: the stored annotation carries no mark", False, "nice" in row["annotation"])
     seen = annotation.view(row["annotation"], e, {"id": row["id"], "entries": [e]})
     check(f"{name}: is_nice", row["nice"], nice_clue.is_nice(seen))
-    shipped = fetch_puzzle.browser_annotation(seen)
+    shipped = shims.browser_annotation(seen)
     check(f"{name}: the browser's annotation", row["nice"], shipped.get("nice", False))
     check(f"{name}: the browser gets no features", False, "features" in shipped)
 
@@ -99,7 +99,7 @@ check("a puzzle with no explanations is not", False, nice_clue.mostly_definition
 for t, want in ((CD, False), (DD, False), ("charade", True)):
     check(f"a witty {t} among mostly definitions", want, nice_clue.is_nice(ann({**JOKE, **APT}, type=[t]), True))
     check(f"a witty {t} elsewhere", True, nice_clue.is_nice(ann({**JOKE, **APT}, type=[t])))
-check("the browser's annotation asks too", False, "nice" in fetch_puzzle.browser_annotation(
+check("the browser's annotation asks too", False, "nice" in shims.browser_annotation(
     ann({**JOKE, **APT}, type=[CD]), in_mostly_definitions=True))
 
 sys.exit(1 if fails else 0)

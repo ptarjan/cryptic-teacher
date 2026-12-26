@@ -4,7 +4,7 @@
 #     python3 tests/test_enumeration_separators.py
 #
 # Metro and the Private Eye ship clue text but no word breaks, so
-# fetch_puzzle.enumeration_separators() reads "(5,4)" off the clue. Without it
+# puzzle_io.enumeration_separators() reads "(5,4)" off the clue. Without it
 # every phrase there is one word to the grid, the letter strip and the scorer.
 # An apostrophe is an "'" mark, never a "," (puzzle_integrity.check_apostrophes).
 import os
@@ -14,7 +14,7 @@ os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import sys
 
 import _path  # puts tools/ on sys.path
-from fetch_puzzle import enumeration_separators
+from puzzle_io import enumeration_separators
 import enumeration
 from _check import got_want_colon as check, fails
 
@@ -62,7 +62,7 @@ check("the entry's own keys are untouched", list(es[0]), ["number", "direction",
 
 # Every writer's path to an apostrophe mark, and the integrity check that
 # refuses a write where one is missing.
-from fetch_puzzle import separators
+from puzzle_io import separators
 from normalise_linked_enumerations import enumeration_parts, format_parts
 import puzzle_integrity
 

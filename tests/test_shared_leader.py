@@ -20,7 +20,7 @@ import sys
 
 import annotate_check
 import apply_annotations
-import fetch_puzzle
+import puzzle_io
 import genius_puzzles
 import groups
 import puzzle_integrity
@@ -119,8 +119,8 @@ apply_annotations.apply_also(held_back, {"1-across/2": None}, [], {"1-across/2":
 item = held_back["entries"][0]["alsoLeads"][0]
 check("a withheld second clue keeps its reason", item.get("annotationWithheld"),
       {"why": "no word defines it", "clue": "Second lead"})
-check("and is no longer waited on", [cid for cid, _ in fetch_puzzle.unannotated(held_back)], ["1-across"])
-check("withheld_clues names it", fetch_puzzle.withheld_clues(held_back), {"1-across/2": "no word defines it"})
+check("and is no longer waited on", [cid for cid, _ in puzzle_io.unannotated(held_back)], ["1-across"])
+check("withheld_clues names it", puzzle_io.withheld_clues(held_back), {"1-across/2": "no word defines it"})
 apply_annotations.apply_also(held_back, {"1-across/2": ann}, [])
 check("a hint written later replaces the record", "annotationWithheld" in held_back["entries"][0]["alsoLeads"][0], False)
 stored = copy.deepcopy(written)
@@ -153,15 +153,15 @@ for what, text in (("a pointer", "See 1"), ("empty", "")):
 check("R3 the holder's own clue is read when a group starts on another light", errors != [], True)
 
 print("unannotated_clues counts an item with no hint; difficulty reads items")
-import fetch_puzzle
+import puzzle_io
 import difficulty
-ids = [(groups.entry_id(e), e["clue"]["text"]) for e in fetch_puzzle.unannotated_clues(puzzle)]
+ids = [(groups.entry_id(e), e["clue"]["text"]) for e in puzzle_io.unannotated_clues(puzzle)]
 check("both clues of 1-across wait", ids, [("1-across", "First lead"), ("1-across", "Second lead")])
 done = copy.deepcopy(puzzle)
 done["entries"][0]["annotation"] = {"answer": "ABC DE"}
-check("an unannotated item keeps the puzzle unannotated", fetch_puzzle.puzzle_is_annotated(done), False)
+check("an unannotated item keeps the puzzle unannotated", puzzle_io.puzzle_is_annotated(done), False)
 done["entries"][0]["alsoLeads"][0]["annotation"] = {"answer": "ABC FG"}
-check("annotated item", fetch_puzzle.puzzle_is_annotated(done), True)
+check("annotated item", puzzle_io.puzzle_is_annotated(done), True)
 check("continuation ids include the item's lights", difficulty.continuation_ids(puzzle), {"2-down", "3-down"})
 check("clue_entries lists the item after its light",
       [e["clue"]["text"] for e in groups.clue_entries(entries)], ["First lead", "Second lead", "See 1", "See 1"])

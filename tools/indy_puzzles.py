@@ -36,7 +36,8 @@ import ft_puzzles as ft
 import puzzle_integrity
 import puzzle_paths
 import times_grids as tg
-from fetch_puzzle import puzzle_files, puzzle_path, read_puzzle_file, write_puzzle_file
+from fetch_puzzle import puzzle_files, puzzle_path, write_puzzle_file
+from puzzle_io import read_puzzle_file
 
 TOOLS = Path(__file__).resolve().parent
 

@@ -152,7 +152,7 @@ def check_every_clue_is_annotated(entries, errors, warnings, misses=(), corpus=F
     error already names it; calling it blank too sent toughie-2626 (10-23,
     1D MOBIUS) hunting for a clue it had written, for five turns.
 
-    And a clue in `withheld` (fetch_puzzle.withheld_clues): one the run could
+    And a clue in `withheld` (puzzle_io.withheld_clues): one the run could
     not annotate honestly and said why, because the clue as held is cut short
     or garbled and no source gives the rest, or because its only parse has one
     word doing two jobs, which the grammar refuses on purpose. Before 11-04

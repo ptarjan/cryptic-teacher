@@ -11,7 +11,7 @@ os.chdir(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))
 
 import copy
 from pathlib import Path
-import fetch_puzzle as fp
+import puzzle_io
 import prereset_plan as pp
 import puzzle_style as ps
 from _check import detailed_got as check, fails
@@ -30,7 +30,7 @@ FROZEN.update({pid: f"fixtures/{pid}.json" for pid in (
 
 def real(pid):
     from pathlib import Path
-    return fp.read_puzzle_file(Path(FROZEN[pid]))   # a KeyError: freeze the puzzle first (copy its file to tools/fixtures/)
+    return puzzle_io.read_puzzle_file(Path(FROZEN[pid]))   # a KeyError: freeze the puzzle first (copy its file to tools/fixtures/)
 
 # Straight, by eye: general knowledge, plain definitions, puns with nothing to take apart.
 for pid, why in [("listener-1", "'Quickly' = PRESTO"), ("listener-3", "towns of India"),

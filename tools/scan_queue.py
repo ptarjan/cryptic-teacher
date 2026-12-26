@@ -464,6 +464,7 @@ def keep_held_text(puzzle, held):
     Only a light at the same place and length: a refile that moved the grid brings
     other clues under the same numbers."""
     import fetch_puzzle
+    import puzzle_io
     from groups import entry_id
     was = {entry_id(e): e for e in (held or {}).get("entries") or ()
            if isinstance(e, dict) and "number" in e and "direction" in e}
@@ -480,7 +481,7 @@ def keep_held_text(puzzle, held):
         if not isinstance(ht, str) or not isinstance(nt, str) or not ht.strip() or ht == nt:
             continue
         printed = fetch_puzzle.corrected_clue(puzzle.get("id"), lid)
-        if not (printed and fetch_puzzle.clue_words(printed) == fetch_puzzle.clue_words(ht)) \
+        if not (printed and puzzle_io.clue_words(printed) == puzzle_io.clue_words(ht)) \
                 and not heading_leftover(ht, nt) and not lost_reference(ht, nt):
             continue
         clue = {**nc, "text": ht}

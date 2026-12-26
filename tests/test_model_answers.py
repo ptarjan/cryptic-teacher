@@ -9,6 +9,7 @@ os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import copy
 import _path  # puts tools/ on sys.path
 import apply_annotations as A, fetch_puzzle, provenance, reopen_answers as R
+import puzzle_io
 from groups import entry_id
 
 # apply_annotations marks shape-queue rows tried (shape_queue.done); keep that off the
@@ -27,7 +28,7 @@ shape_queue.PATH = Path(_shape_tmp) / shape_queue.PATH.name
 # reopened): the live file moves with every annotation, correction and re-OCR pass.
 from pathlib import Path
 path = Path("tools/fixtures/times-17379-model-solved.json")
-base = fetch_puzzle.read_puzzle_file(path)
+base = puzzle_io.read_puzzle_file(path)
 printed = provenance.printed_answers(base)
 check("printed answers read off solutions.printed", printed.get("9-across") == "MISQUOTES")
 check("the file as committed passes provenance", not provenance.check(base))
@@ -64,7 +65,7 @@ def attempt(puzzle, eid, answer, parse=None):
     except SystemExit as err:
         return None, str(err)
     finally:
-        A.write_puzzle_file, A.read_puzzle_file = real, fetch_puzzle.read_puzzle_file
+        A.write_puzzle_file, A.read_puzzle_file = real, puzzle_io.read_puzzle_file
 
 # The model's answer is wrong in its unchecked cell; the annotator gives the right one.
 e, i = free
@@ -208,12 +209,12 @@ rows = {tuple(k.split("/")): tuple(v) for k, v in json.loads(Path("tools/fixture
 sent_back_rows = 0
 for pid in ("ftcryptic-984", "ftcryptic-1008", "ftcryptic-1018", "ftcryptic-1148"):
     path_ = Path(f"tools/fixtures/reopened-{pid}.json")
-    run = fetch_puzzle.read_puzzle_file(path_)
+    run = puzzle_io.read_puzzle_file(path_)
     sent = list(run["solutions"]["reopened"])
     run["solutions"].pop("reopened")
     opened = copy.deepcopy(run)
     for e in opened["entries"]:
-        for key in ("annotation", fetch_puzzle.WITHHELD):
+        for key in ("annotation", puzzle_io.WITHHELD):
             e.pop(key, None)
         if (pid, entry_id(e)) in rows:
             e["clue"]["text"] = rows[pid, entry_id(e)][0]
@@ -226,7 +227,7 @@ for pid in ("ftcryptic-984", "ftcryptic-1008", "ftcryptic-1018", "ftcryptic-1148
     old, new = ({entry_id(e): e for e in (p or opened)["entries"]} for p in (run, out))
     check(f"{pid}: every hint but the sent-back light's is kept, on the clue it was written for",
           all(new[i].get("annotation") == old[i].get("annotation") and new[i]["clue"] == old[i]["clue"]
-              and new[i].get(fetch_puzzle.WITHHELD) == old[i].get(fetch_puzzle.WITHHELD) for i in old if i not in sent))
+              and new[i].get(puzzle_io.WITHHELD) == old[i].get(puzzle_io.WITHHELD) for i in old if i not in sent))
     check(f"{pid}: the sent-back light is as committed", all(new[i]["clue"] == {entry_id(e): e for e in opened["entries"]}[i]["clue"]
           and "annotation" not in new[i] and "solution" not in new[i] for i in sent))
 check("one of them had the sent-back light's own clue corrected", sent_back_rows > 0)
@@ -390,7 +391,7 @@ finally:
 # --- a light sent back to be solved again is answered by a bag's hint, if a solve's own checks pass it ---
 import apply_solution as S
 import clue_bag
-sent = fetch_puzzle.read_puzzle_file(Path("tools/fixtures/sent-back-ftcryptic-353.json"))   # 20-across, "Ruler of sporting body"
+sent = puzzle_io.read_puzzle_file(Path("tools/fixtures/sent-back-ftcryptic-353.json"))   # 20-across, "Ruler of sporting body"
 UEFA = {"answer": "UEFA", "def": "Ruler of sporting body", "wp": "cd([Ruler of sporting body])",
         "notes": {"Ruler of sporting body": "the body that rules football across Europe"},
         "definitionFit": "It governs the continental game, so it rules a sport.", "joke": "none", "aptDefinition": False}
@@ -449,7 +450,7 @@ R.leave_alone(solved)
 check("a light the bag left is a solve's", S.reopened_lights(solved) == [] and clue_bag.due_clues(solved) is None)
 # --- a jigsaw run's answers go back in printed order (genius-234, 10-12) ---
 import puzzle_paths
-jig = fetch_puzzle.read_puzzle_file(puzzle_paths.find("genius-250"))
+jig = puzzle_io.read_puzzle_file(puzzle_paths.find("genius-250"))
 printed_order = list(reversed([{"clue": e["clue"]} for e in jig["entries"]]))
 got = R.jigsaw_answers({"clues": {"unplaced": printed_order}}, jig)["unplaced"]
 check("a jigsaw's answers are found by clue text, in the printed order",

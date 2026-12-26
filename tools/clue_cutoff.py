@@ -251,9 +251,9 @@ def read_from_page(puzzle):
     noted = [e for e in puzzle.get("entries", ()) if e.get("annotationWithheld")]
     if not noted:
         return set()
-    import fetch_puzzle
+    import puzzle_io
     return {f"{e.get('number')}-{e.get('direction')}" for e in noted
-            if fetch_puzzle.withheld_recorded(e) and e["annotationWithheld"].get(fetch_puzzle.RECHECK)}
+            if puzzle_io.withheld_recorded(e) and e["annotationWithheld"].get(puzzle_io.RECHECK)}
 
 
 def raw_suspects(puzzle):

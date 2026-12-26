@@ -7,7 +7,8 @@ import json
 from datetime import date
 
 import series as series_meta  # what each series IS; see tools/series.py
-from fetch_puzzle import puzzle_files, puzzle_is_solved, read_puzzle_file  # one glob, one reader for every tool
+from fetch_puzzle import puzzle_files  # one glob, one reader for every tool
+from puzzle_io import puzzle_is_solved, read_puzzle_file  # one glob, one reader for every tool
 import puzzle_paths  # one puzzles/ for every tool
 import row_cache  # solved_stub's rows, read once per file version
 

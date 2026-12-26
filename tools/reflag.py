@@ -48,7 +48,8 @@ import claude_call
 import json_merge
 import nice_clue
 import puzzle_schema
-from fetch_puzzle import read_puzzle_file, resolve_puzzle
+from fetch_puzzle import resolve_puzzle
+from puzzle_io import read_puzzle_file
 from groups import entry_id
 
 ROOT = Path(__file__).resolve().parent.parent

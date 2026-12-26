@@ -8,13 +8,14 @@ os.chdir(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))
 
 import copy
 import fetch_puzzle as fp
+import puzzle_io
 import puzzle_paths
 import showcase as sc
 from _check import detailed_got as check, fails
 
 def real(pid):
     # As build_seo_pages and corpus_facts hand it to facts(): the view.
-    return fp.read_puzzle_view(fp.resolve_puzzle(pid))
+    return puzzle_io.read_puzzle_view(fp.resolve_puzzle(pid))
 
 def facts(pid):
     return sc.facts(real(pid), None)

@@ -78,7 +78,8 @@ def span(text):
 def save(puzzle, path, generator, note=""):
     """File a fetched puzzle at `path`, carrying our annotations across from the
     file already there, and say which it was (then `note`). Returns the puzzle."""
-    from fetch_puzzle import merge_annotations, read_puzzle_file, write_puzzle_file
+    from fetch_puzzle import merge_annotations, write_puzzle_file
+    from puzzle_io import read_puzzle_file
     is_new = not path.exists()
     if not is_new:
         merge_annotations(puzzle, read_puzzle_file(path))
@@ -168,7 +169,7 @@ def needs_answers(puzzle):
     means a model or a blog filled them, not the paper's own feed). A model
     fill puts a letter in every square, so the first test alone would walk
     straight past the one puzzle whose answers are a guess."""
-    from fetch_puzzle import puzzle_is_solved
+    from puzzle_io import puzzle_is_solved
     return not puzzle_is_solved(puzzle) or bool(provenance.solution_detail(puzzle))
 
 

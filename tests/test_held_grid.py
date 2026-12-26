@@ -9,7 +9,8 @@ Run directly: python3 tests/test_held_grid.py
 import _path  # puts tools/ on sys.path
 import file_trove_puzzles as ftp
 import reconstruct_grid as R
-from fetch_puzzle import read_puzzle_file, resolve_puzzle
+from fetch_puzzle import resolve_puzzle
+from puzzle_io import read_puzzle_file
 from _check import detailed_tail as check, fails
 
 

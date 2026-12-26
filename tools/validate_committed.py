@@ -17,7 +17,8 @@ import label_words
 import provenance
 import sharded_table
 import web_clue_proof
-from fetch_puzzle import clue_words, corrected_clue, has_words, leaders_named, source_clue, SOURCE_CLUE_WRONG
+from fetch_puzzle import corrected_clue, source_clue, SOURCE_CLUE_WRONG
+from puzzle_io import clue_words, has_words, leaders_named
 from groups import entry_id
 
 from validate_base import ROOT
@@ -129,7 +130,7 @@ def check_groups(puzzle, errors):
     19-down and MONDAY CLUB (6,4) at 22-down, and reads "See 19, 22". A
     continuation naming one leader is in one group: Cyclops 683's 23-down reads
     "see 9ac.", so 11-across listing it too is an error. The count lives in
-    fetch_puzzle.leaders_named, which prune_one_sided_members asks too, so the
+    puzzle_io.leaders_named, which prune_one_sided_members asks too, so the
     fetcher and this check exempt the same clues.
     """
     by_id = {entry_id(e): e for e in puzzle["entries"]}
@@ -227,7 +228,7 @@ def check_no_markup(puzzle, errors):
     """No HTML anywhere in a puzzle file. Every string here is displayed
     escaped, so a tag reaches the solver as a tag: "<span>Film part of </span><i>
     Black Narcissus</i>?" would appear on the page verbatim. Both papers ship clues as
-    HTML and tools/fetch_puzzle.plain_text flattens them on the way in; this
+    HTML and tools/puzzle_io.plain_text flattens them on the way in; this
     is the guard that says so out loud if a third source, or a hand edit, ever
     puts one back.
 
@@ -272,7 +273,7 @@ def text_errors(obj, errors):
             if m:
                 errors.append(f"{path.lstrip('.')}: HTML in text — {m.group(0)!r} in "
                               f"{o[:70]!r}. Puzzle text is displayed escaped; run it "
-                              f"through fetch_puzzle.plain_text().")
+                              f"through puzzle_io.plain_text().")
             c1 = C1_RE.search(o)
             if c1:
                 want = CP1252_C1.get(ord(c1.group()), "")

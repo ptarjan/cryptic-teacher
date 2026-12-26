@@ -21,6 +21,7 @@ from pathlib import Path
 import apply_annotations as A
 import annotate_check as AC
 import fetch_puzzle as F
+import puzzle_io
 import groups
 import json_merge as J
 import prereset_plan
@@ -44,23 +45,23 @@ REASON = "the page scan is now shown"
 
 # --- the predicates
 e = light(1)
-e[F.WITHHELD] = F.withheld_note(WHY, e)
-check("a note stands", F.withheld_stands(e) and F.withheld_recorded(e))
-e[F.WITHHELD][F.RECHECK] = REASON
-check("a marked note no longer stands", not F.withheld_stands(e))
-check("but is still on record", F.withheld_recorded(e))
+e[puzzle_io.WITHHELD] = puzzle_io.withheld_note(WHY, e)
+check("a note stands", puzzle_io.withheld_stands(e) and puzzle_io.withheld_recorded(e))
+e[puzzle_io.WITHHELD][puzzle_io.RECHECK] = REASON
+check("a marked note no longer stands", not puzzle_io.withheld_stands(e))
+check("but is still on record", puzzle_io.withheld_recorded(e))
 e["clue"]["text"] += " more"
-check("a mended clue is not recorded either", not F.withheld_recorded(e) and not F.withheld_stands(e))
+check("a mended clue is not recorded either", not puzzle_io.withheld_recorded(e) and not puzzle_io.withheld_stands(e))
 
 puzzle = {"id": "x-1", "entries": [light(1), light(2, "down", sol="WXYZ")]}
-by_id(puzzle)["1-across"][F.WITHHELD] = F.withheld_note(WHY, by_id(puzzle)["1-across"])
-by_id(puzzle)["2-down"][F.WITHHELD] = F.withheld_note(WHY, by_id(puzzle)["2-down"])
-check("both withheld: nothing is due", {c for c, _ in F.unannotated(puzzle)} == set())
-by_id(puzzle)["1-across"][F.WITHHELD][F.RECHECK] = REASON
-check("a marked clue is due", {c for c, _ in F.unannotated(puzzle)} == {"1-across"}
-      and not F.puzzle_is_annotated(puzzle))
+by_id(puzzle)["1-across"][puzzle_io.WITHHELD] = puzzle_io.withheld_note(WHY, by_id(puzzle)["1-across"])
+by_id(puzzle)["2-down"][puzzle_io.WITHHELD] = puzzle_io.withheld_note(WHY, by_id(puzzle)["2-down"])
+check("both withheld: nothing is due", {c for c, _ in puzzle_io.unannotated(puzzle)} == set())
+by_id(puzzle)["1-across"][puzzle_io.WITHHELD][puzzle_io.RECHECK] = REASON
+check("a marked clue is due", {c for c, _ in puzzle_io.unannotated(puzzle)} == {"1-across"}
+      and not puzzle_io.puzzle_is_annotated(puzzle))
 check("and the burn's list has it", AC.unhinted(puzzle) == {"1-across"})
-check("the validator's list still holds both reasons", F.withheld_clues(puzzle) == {"1-across": WHY, "2-down": WHY})
+check("the validator's list still holds both reasons", puzzle_io.withheld_clues(puzzle) == {"1-across": WHY, "2-down": WHY})
 
 # --- the annotator's view says what to do
 view = AC.recheck_view(puzzle, ["1-across"])
@@ -75,12 +76,12 @@ check("a matching print and no honest hint is withheld again", "withhold it agai
 # --- a blank light's recheck is no cause to solve it
 blank = {"solutions": {"origin": "model", "model": "opus", "partial": ["22-down"]},
          "entries": [light(1), {"number": 22, "direction": "down", "clue": {"text": "To purchase chickory new prices"}}]}
-blank["entries"][1][F.WITHHELD] = {"why": "mid-clue", "clue": "To purchase chickory new prices"}
+blank["entries"][1][puzzle_io.WITHHELD] = {"why": "mid-clue", "clue": "To purchase chickory new prices"}
 check("a blank light withheld is not solved again", prereset_plan.blank_lights_asked_again(blank) is False)
 check("the tool marks a blank light the planner hints round", R.refusal(blank["entries"][1], blank) is None)
 keyed = {**blank, "solutions": {"origin": "published"}}
 check("the tool refuses a blank light a solve would be asked for", "no answer" in (R.refusal(blank["entries"][1], keyed) or ""))
-blank["entries"][1][F.WITHHELD][F.RECHECK] = REASON
+blank["entries"][1][puzzle_io.WITHHELD][puzzle_io.RECHECK] = REASON
 check("a marked blank light is not solved again either", prereset_plan.blank_lights_asked_again(blank) is False)
 
 # --- the tool
@@ -91,30 +92,30 @@ plain = {"id": "x-3", "entries": [light(1), light(2, "down"), light(3, annotatio
 for n in (1, 3, 4):
     d = "across" if n in (1, 3) else "down"
     en = by_id(plain)[f"{n}-{d}"]
-    en[F.WITHHELD] = F.withheld_note(WHY, en)
-by_id(plain)["4-down"][F.WITHHELD][F.RECHECK] = "earlier"
-by_id(plain)["5-across"][F.WITHHELD] = {"why": WHY, "clue": "Another text"}
+    en[puzzle_io.WITHHELD] = puzzle_io.withheld_note(WHY, en)
+by_id(plain)["4-down"][puzzle_io.WITHHELD][puzzle_io.RECHECK] = "earlier"
+by_id(plain)["5-across"][puzzle_io.WITHHELD] = {"why": WHY, "clue": "Another text"}
 res = R.mark(plain, ["1-across", "2-down", "3-across", "4-down", "5-across", "9-down", "x"], REASON)
 check("a standing note is marked", res["1-across"] is None
-      and by_id(plain)["1-across"][F.WITHHELD] == {"why": WHY, "clue": "Some words here (4)", "answer": "ABCD", F.RECHECK: REASON})
+      and by_id(plain)["1-across"][puzzle_io.WITHHELD] == {"why": WHY, "clue": "Some words here (4)", "answer": "ABCD", puzzle_io.RECHECK: REASON})
 check("no note is refused", res["2-down"] == "no withheld note")
 check("a hinted clue is refused", res["3-across"] == "it has a hint")
 check("an already marked clue is refused and keeps its reason", "already marked" in res["4-down"]
-      and by_id(plain)["4-down"][F.WITHHELD][F.RECHECK] == "earlier")
+      and by_id(plain)["4-down"][puzzle_io.WITHHELD][puzzle_io.RECHECK] == "earlier")
 check("a lapsed note is refused", "no longer stands" in res["5-across"])
 check("a missing light and a bad id are refused", res["9-down"] == "no such light" and "not a light" in res["x"])
 
 # --- a preamble filed or changed marks the withheld clues, once per change
 def noted(preamble=None):
     p = {"id": "x-4", "entries": [light(1), light(2, "down"), light(3, annotation={"definitions": []})]}
-    by_id(p)["1-across"][F.WITHHELD] = F.withheld_note(WHY, by_id(p)["1-across"])
+    by_id(p)["1-across"][puzzle_io.WITHHELD] = puzzle_io.withheld_note(WHY, by_id(p)["1-across"])
     if preamble:
         p["preamble"] = preamble
     return p
 
 def marks(old, new):
     F.recheck_for_preamble(old, new)
-    return {groups.entry_id(e) for e in new["entries"] if e.get(F.WITHHELD, {}).get(F.RECHECK) == F.RECHECK_PREAMBLE}
+    return {groups.entry_id(e) for e in new["entries"] if e.get(puzzle_io.WITHHELD, {}).get(puzzle_io.RECHECK) == puzzle_io.RECHECK_PREAMBLE}
 
 check("a preamble filed marks the withheld clue only", marks(noted(), noted("Ignore one word.")) == {"1-across"})
 check("a changed preamble marks it", marks(noted("Ignore one word."), noted("Ignore two words.")) == {"1-across"})
@@ -132,17 +133,17 @@ def pz(**kw):
     return {"id": "x-9", "entries": [en, {"number": 2, "direction": "down", "solution": "CD", "clue": {"text": "Two"}}]}
 
 plain_rec = {"why": "w", "clue": "Clue", "answer": "AB"}
-marked_rec = {**plain_rec, F.RECHECK: REASON}
-W = lambda rec: {F.WITHHELD: rec}
-held = lambda p: p["entries"][0].get(F.WITHHELD)
+marked_rec = {**plain_rec, puzzle_io.RECHECK: REASON}
+W = lambda rec: {puzzle_io.WITHHELD: rec}
+held = lambda p: p["entries"][0].get(puzzle_io.WITHHELD)
 o = pz(**W(marked_rec))
 check("a run's fresh record replaces the mark over an unchanged origin", held(J.merge_puzzle(o, pz(**W(marked_rec)), pz(**W(plain_rec)))) == plain_rec)
 r, _ = J.reapply(o, pz(**W(marked_rec)), pz(**W(plain_rec)))
 check("and when replayed", held(r) == plain_rec)
 check("the replay reads it as a new withheld record", list(J.new_withheld(o, pz(**W(plain_rec)))) != [])
 r, _ = J.reapply(o, pz(**W(marked_rec)), pz(annotation={"by": "r"}))
-check("a hint written for it drops the record", F.WITHHELD not in r["entries"][0] and "annotation" in r["entries"][0])
-check("the merge keeps a mark whose clue is unchanged", J.annotated_for_clue(pz(**W(marked_rec))["entries"][0], None, None).get(F.WITHHELD) == marked_rec)
+check("a hint written for it drops the record", puzzle_io.WITHHELD not in r["entries"][0] and "annotation" in r["entries"][0])
+check("the merge keeps a mark whose clue is unchanged", J.annotated_for_clue(pz(**W(marked_rec))["entries"][0], None, None).get(puzzle_io.WITHHELD) == marked_rec)
 
 # --- end to end on a copy of a real fully annotated puzzle
 tmp = Path(tempfile.mkdtemp())
@@ -151,10 +152,10 @@ shape_queue.PATH = tmp / "none.json"
 saved_disk, saved_rows = AC.downloads.disk_missing, dict(F.SOURCE_CLUE_WRONG)
 try:
     for src in F.puzzle_files():
-        puzzle = F.read_puzzle_file(src)
+        puzzle = puzzle_io.read_puzzle_file(src)
         cont = groups.leader_of(puzzle["entries"])
         clues = [x for x in puzzle["entries"] if groups.entry_id(x) not in cont]
-        if (len(clues) >= 6 and F.puzzle_is_annotated(puzzle) and all(x.get("annotation") for x in clues)
+        if (len(clues) >= 6 and puzzle_io.puzzle_is_annotated(puzzle) and all(x.get("annotation") for x in clues)
                 and not groups.also_clues(puzzle["entries"]) and not groups.off_grid(puzzle)
                 and len(clues[0]["clue"].get("text", "")) >= 30):
             break
@@ -170,47 +171,47 @@ try:
     path.write_text(json.dumps(puzzle, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
     # the clue withheld as cut short, the record written against the cut text
-    p = F.read_puzzle_file(path)
+    p = puzzle_io.read_puzzle_file(path)
     ea = by_id(p)[a]
     ea.pop("annotation")
     ea["clue"]["text"] = cut
-    ea[F.WITHHELD] = F.withheld_note(WHY, ea)
-    base_record = copy.deepcopy(ea[F.WITHHELD])
+    ea[puzzle_io.WITHHELD] = puzzle_io.withheld_note(WHY, ea)
+    base_record = copy.deepcopy(ea[puzzle_io.WITHHELD])
     J.save_puzzle(path, p)
-    check("withheld: nothing is due", F.puzzle_is_annotated(F.read_puzzle_file(path)))
-    F.write_puzzle_file(path, {**F.read_puzzle_file(path), "preamble": "Each across answer is entered as usual."})
+    check("withheld: nothing is due", puzzle_io.puzzle_is_annotated(puzzle_io.read_puzzle_file(path)))
+    F.write_puzzle_file(path, {**puzzle_io.read_puzzle_file(path), "preamble": "Each across answer is entered as usual."})
     check("a write that files a preamble makes it due",
-          by_id(F.read_puzzle_file(path))[a][F.WITHHELD] == {**base_record, F.RECHECK: F.RECHECK_PREAMBLE})
+          by_id(puzzle_io.read_puzzle_file(path))[a][puzzle_io.WITHHELD] == {**base_record, puzzle_io.RECHECK: puzzle_io.RECHECK_PREAMBLE})
     J.save_puzzle(path, p)
 
     # the tool marks it, the file fits the schema, the clue is due, the scan is named in the view
-    p = F.read_puzzle_file(path)
+    p = puzzle_io.read_puzzle_file(path)
     check("the tool marks it", R.mark(p, [a], REASON)[a] is None)
     J.save_puzzle(path, p)
-    p = F.read_puzzle_file(path)
-    check("the record holds the mark", by_id(p)[a][F.WITHHELD] == {**base_record, F.RECHECK: REASON})
+    p = puzzle_io.read_puzzle_file(path)
+    check("the record holds the mark", by_id(p)[a][puzzle_io.WITHHELD] == {**base_record, puzzle_io.RECHECK: REASON})
     check("the file fits the schema", not puzzle_schema.validate(p))
-    check("the clue is due and the puzzle is not annotated", [c for c, _ in F.unannotated(p)] == [a]
-          and not F.puzzle_is_annotated(p) and AC.to_write(p, None) == [a])
+    check("the clue is due and the puzzle is not annotated", [c for c, _ in puzzle_io.unannotated(p)] == [a]
+          and not puzzle_io.puzzle_is_annotated(p) and AC.to_write(p, None) == [a])
     _, errs, warns = V.validate_puzzle(copy.deepcopy(p))
     tag = f"{by_id(p)[a]['number']}{'A' if by_id(p)[a]['direction'] == 'across' else 'D'}"
     check("the validator still takes the withheld clue", not any(x.startswith(f"{tag}: no annotation") for x in errs))
 
     # a bare null keeps the record, mark and all (not done yet)
     A.apply(path, {**copy.deepcopy(full), a: None}, by="human")
-    p = F.read_puzzle_file(path)
-    check("a bare null keeps the marked record", by_id(p)[a].get(F.WITHHELD) == {**base_record, F.RECHECK: REASON})
+    p = puzzle_io.read_puzzle_file(path)
+    check("a bare null keeps the marked record", by_id(p)[a].get(puzzle_io.WITHHELD) == {**base_record, puzzle_io.RECHECK: REASON})
 
     # withheld again with the same reason: the record is the earlier one, without the mark, and settles
     A.apply(path, {**copy.deepcopy(full), a: {"withheld": WHY}}, by="human")
-    p = F.read_puzzle_file(path)
-    check("withheld again, the mark is gone and the record is the old one", by_id(p)[a][F.WITHHELD] == base_record)
-    check("it stands, so the puzzle is annotated and nothing is due", F.withheld_stands(by_id(p)[a])
-          and F.puzzle_is_annotated(p) and AC.unhinted(p) == set() and AC.nothing_due(p))
+    p = puzzle_io.read_puzzle_file(path)
+    check("withheld again, the mark is gone and the record is the old one", by_id(p)[a][puzzle_io.WITHHELD] == base_record)
+    check("it stands, so the puzzle is annotated and nothing is due", puzzle_io.withheld_stands(by_id(p)[a])
+          and puzzle_io.puzzle_is_annotated(p) and AC.unhinted(p) == set() and AC.nothing_due(p))
     check("the file fits the schema", not puzzle_schema.validate(p))
 
     # marked again, then the page differs from our text: printedClue "Scan reads: " files and hints it
-    p = F.read_puzzle_file(path)
+    p = puzzle_io.read_puzzle_file(path)
     R.mark(p, [a], REASON)
     J.save_puzzle(path, p)
     data = tmp / "data"
@@ -220,7 +221,7 @@ try:
             shutil.copytree(AC.DATA / name, data / name)
         else:
             shutil.copy(AC.DATA / f"{name}.json", data / f"{name}.json")
-    pid = F.read_puzzle_file(path)["id"]
+    pid = puzzle_io.read_puzzle_file(path)["id"]
     import scan_crop
     real_crop = scan_crop.crop
     scan_crop.crop = lambda pid_, *args, **kw: tmp / "page.png"       # a Gale page PDF cut, as the annotator sees it
@@ -240,11 +241,11 @@ try:
     finally:
         scan_crop.crop = real_crop
         AC.downloads.disk_missing = saved_disk
-    p = F.read_puzzle_file(path)
+    p = puzzle_io.read_puzzle_file(path)
     ea = by_id(p)[a]
     check("the corrected clue and its hint land, the record goes", ea["clue"]["text"] == printed
-          and ea.get("annotation") == full[a] and F.WITHHELD not in ea)
-    check("the puzzle is annotated", F.puzzle_is_annotated(p) and not puzzle_schema.validate(p))
+          and ea.get("annotation") == full[a] and puzzle_io.WITHHELD not in ea)
+    check("the puzzle is annotated", puzzle_io.puzzle_is_annotated(p) and not puzzle_schema.validate(p))
     check("the row is the one the validator reads as read off the scan",
           V.page_read(F.SOURCE_CLUE_WRONG[(pid, a)][2]))
 finally:

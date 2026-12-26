@@ -80,8 +80,8 @@ import validate_cut_letters
 import wordplay
 from validate_annotations import committed_entries
 from validate_committed import committed_clue_row
-from fetch_puzzle import (WITHHELD, withheld_note, corrected_clue, read_puzzle_file, reconstructed_clue, resolve_puzzle,
-                          source_clue, withheld_recorded, write_puzzle_file)
+from fetch_puzzle import corrected_clue, reconstructed_clue, resolve_puzzle, source_clue, write_puzzle_file
+from puzzle_io import WITHHELD, withheld_note, read_puzzle_file, withheld_recorded
 
 yield_cpu.yield_autogroup()  # idempotent; the import already did it
 TOOLS = Path(__file__).resolve().parent
@@ -762,7 +762,7 @@ def take_withheld(path, annotations):
     or garbled and no source gives the rest, or its only parse has one word
     doing two jobs that the grammar refuses. It ships without a hint while the
     rest of the puzzle ships with theirs, and the reason stays on the entry
-    (fetch_puzzle.WITHHELD) for whoever fixes the clue. A value that withholds
+    (puzzle_io.WITHHELD) for whoever fixes the clue. A value that withholds
     wins over any other field beside it, so `--patch` onto a written clue
     withholds it; a reason is required, because a reasonless null is the
     silent blank check_every_clue_is_annotated exists to stop."""

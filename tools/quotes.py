@@ -236,7 +236,7 @@ def curly(puzzle):
 def main(argv):
     import json_merge
     import puzzle_paths
-    from fetch_puzzle import read_puzzle_file
+    from puzzle_io import read_puzzle_file
     paths = [Path(a) for a in argv] or puzzle_paths.puzzle_files()
     files = chars = 0
     for path in paths:

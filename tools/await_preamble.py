@@ -31,7 +31,7 @@ were parked with an alert this way. At least one entry must lean on the
 preamble, though; blanks alone are the worker's business.
 
 --withhold is a person's verdict on one puzzle, never a rule: the puzzle is ordinary but for the one clue the
-run could not define, so that clue is withheld (fetch_puzzle.WITHHELD) and the mark goes, and the others get
+run could not define, so that clue is withheld (puzzle_io.WITHHELD) and the mark goes, and the others get
 their hints. A theme that leaves two clues undefined is a theme, and waits.
 
 --clear is for a mark that was wrong: read clue by clue, every answer is defined in its clue or by a clue it
@@ -55,7 +55,8 @@ import puzzle_schema
 import style_profile
 import validate_annotations
 import validate_committed
-from fetch_puzzle import WITHHELD, entry_id, read_puzzle_file, withheld_note, write_puzzle_file
+from fetch_puzzle import entry_id, write_puzzle_file
+from puzzle_io import WITHHELD, read_puzzle_file, withheld_note
 
 # Grants what licenses leaving an answer to it (preamble_grants).
 STAND_IN = "The paper's preamble, which we do not hold: some clues lack a definition."

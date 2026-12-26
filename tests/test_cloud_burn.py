@@ -36,6 +36,7 @@ import kept_fill
 import launch_checks
 import post_index
 import prereset_plan
+import puzzle_io
 import puzzle_paths
 
 BASE = "a" * 40
@@ -338,7 +339,7 @@ class Choice(Case):
         path.write_text("{}")
         said = {"posts": False, "no_image": True, "path": path, **more}
         with mock.patch.object(puzzle_paths, "find", lambda pid: said["path"]), \
-             mock.patch.object(fetch_puzzle, "read_puzzle_file", lambda p: puzzle), \
+             mock.patch.object(puzzle_io, "read_puzzle_file", lambda p: puzzle), \
              mock.patch.object(corroborate, "needs_posts", lambda pid: said["posts"]), \
              mock.patch.object(post_index, "entries", lambda posts: {}), \
              mock.patch.object(annotate_check, "no_page_image", lambda p: said["no_image"]), \

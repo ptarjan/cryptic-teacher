@@ -60,8 +60,8 @@ from validate_base import letters  # an answer's A-Z, accents folded
 import enumeration  # a clue's printed counts; tools/enumeration.py
 import fetch_common  # the command line the daily fetchers share
 from reconstruct_grid import grid_of, light_cells, lights_from_grid, lights_of
-from fetch_puzzle import (flatten_clue, http_bytes, merge_annotations, puzzle_files, puzzle_is_solved,
-                          puzzle_path, read_puzzle_file, separators, write_puzzle_file)
+from fetch_puzzle import http_bytes, merge_annotations, puzzle_files, puzzle_path, write_puzzle_file
+from puzzle_io import flatten_clue, puzzle_is_solved, read_puzzle_file, separators
 import series as series_meta
 
 SERIES = "ipaper"

@@ -53,6 +53,7 @@ import apply_solution
 import await_preamble
 import clues_only
 import fetch_puzzle
+import puzzle_io
 import groups
 import provenance
 import puzzle_integrity
@@ -60,7 +61,8 @@ import puzzle_paths
 import puzzle_schema
 import validate_annotations
 import validate_committed
-from fetch_puzzle import read_puzzle_file, resolve_puzzle, write_puzzle_file
+from fetch_puzzle import resolve_puzzle, write_puzzle_file
+from puzzle_io import read_puzzle_file
 from groups import entry_id
 
 
@@ -153,7 +155,7 @@ def with_runs_hints(puzzle, ran, ids, drop=()):
         run = theirs.get(cid) or {}
         if cid.split("/")[0] in sent_back:
             continue
-        for key, other in (("annotation", fetch_puzzle.WITHHELD), (fetch_puzzle.WITHHELD, "annotation")):
+        for key, other in (("annotation", puzzle_io.WITHHELD), (puzzle_io.WITHHELD, "annotation")):
             if run.get(key) is not None:
                 item.pop(other, None)
                 item[key] = copy.deepcopy(run[key])
@@ -282,8 +284,8 @@ def leave_alone(puzzle):
     lights = apply_solution.reopened_lights(puzzle)
     for entry in puzzle["entries"]:
         if entry_id(entry) in lights:
-            entry[fetch_puzzle.WITHHELD] = {**fetch_puzzle.withheld_note(apply_solution.ALONE_WHY, entry),
-                                            fetch_puzzle.RECHECK: "its solve is still to come"}
+            entry[puzzle_io.WITHHELD] = {**puzzle_io.withheld_note(apply_solution.ALONE_WHY, entry),
+                                            puzzle_io.RECHECK: "its solve is still to come"}
     return lights
 
 

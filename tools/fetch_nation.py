@@ -1127,7 +1127,7 @@ def redate(only=None):
     page's date is not written. Prints one id per line written."""
     import clues_only
     import puzzle_paths
-    from fetch_puzzle import read_puzzle_file
+    from puzzle_io import read_puzzle_file
     page_dates.known = original_dates()
     dates = page_dates()
     for n in sorted(only or dates, reverse=True):

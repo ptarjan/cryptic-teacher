@@ -62,7 +62,7 @@ import clue_text
 import puzzle_paths
 import reprints
 from validate_base import letters as _letters
-from fetch_puzzle import read_puzzle_file
+from puzzle_io import read_puzzle_file
 from groups import entry_id
 
 ACROSS_HEAD = re.compile(r"^\W{0,4}(?:ACROSS|Across)\b\W{0,3}(.*)$")

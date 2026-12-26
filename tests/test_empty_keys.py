@@ -30,6 +30,7 @@ from _check import got_want_below as same, fails
 
 def writers():
     import fetch_puzzle as fetcher
+    import puzzle_io
     import puzzle_integrity
     from groups import entry_id
     # Two lights in an empty grid are not a whole puzzle; the write gate has its own test, tests/test_puzzle_invariants.py.
@@ -61,7 +62,7 @@ def writers():
         path = Path(d) / "cryptic-30066.json"
         fetcher.write_puzzle_file(path, puzzle)
         text = path.read_text(encoding="utf-8")
-        back = fetcher.read_puzzle_file(path)
+        back = puzzle_io.read_puzzle_file(path)
         print("TRIP", back["entries"] == puzzle["entries"])
         print("NOEMPTY", '"separators": []' in text, '"annotation": null' in text)
 
@@ -80,9 +81,10 @@ def writers():
 
 def readers():
     import fetch_puzzle as fetcher
+    import puzzle_io
     import difficulty, build_seo_pages, make_og_card, craft_report
 
-    puz = fetcher.read_puzzle_file(fetcher.resolve_puzzle("cryptic-30066"))
+    puz = puzzle_io.read_puzzle_file(fetcher.resolve_puzzle("cryptic-30066"))
     for e in puz["entries"]:
         e["clue"].pop("separators", None)
         e.pop("annotation", None)
@@ -92,15 +94,16 @@ def readers():
     print("CLUEHTML", bool(build_seo_pages.clue_html(puz["entries"][0])))
     print("CARD", make_og_card.plan(puz["entries"][0]))
     print("CRAFT", craft_report.annotated(puz))
-    print("COVERAGE", fetcher.clue_coverage(puz)["present"] > 0)
-    print("ANNOTATED", fetcher.puzzle_is_annotated(puz))
+    print("COVERAGE", puzzle_io.clue_coverage(puz)["present"] > 0)
+    print("ANNOTATED", puzzle_io.puzzle_is_annotated(puz))
 
 
 def schema():
     import fetch_puzzle as fetcher
+    import puzzle_io
     import puzzle_integrity, puzzle_schema, validate_annotations
 
-    real = fetcher.read_puzzle_file(fetcher.resolve_puzzle("cryptic-30066"))
+    real = puzzle_io.read_puzzle_file(fetcher.resolve_puzzle("cryptic-30066"))
 
     # The write drops every empty form, however deep; a blank clue is {"missing": true}.
     gate = puzzle_integrity.refuse_bad_write

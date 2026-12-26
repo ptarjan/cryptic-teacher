@@ -650,7 +650,7 @@ def writeup_keyed(puzzle):
     solves such a grid: a light the write-up left blank is a parser miss to
     mend, or stays blank, and a model fill would badge every answer unverified.
     The solve gate (apply_solution.check_writeup), this module's check() and
-    the solve queues (fetch_puzzle.cold_solvable, via the index row) all ask
+    the solve queues (puzzle_io.cold_solvable, via the index row) all ask
     this.
 
     Not so of a partial key (solutions.partial, see partial_lights): a blog

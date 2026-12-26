@@ -18,6 +18,7 @@ import _path  # puts tools/ on sys.path
 
 import enumeration
 import fetch_puzzle as F
+import puzzle_io
 from groups import entry_id
 from _check import indented as check, fails
 
@@ -27,7 +28,7 @@ def entry(eid, clue, **kw):
     text = enumeration.split(clue)[0]
     e = {"number": int(num), "direction": d, "position": {"x": 0, "y": 0},
          "length": 5, "solution": "ABCDE",
-         "clue": enumeration.clue(clue, missing=not F.has_words(text))}
+         "clue": enumeration.clue(clue, missing=not puzzle_io.has_words(text))}
     e.update(kw)
     return e
 
@@ -39,10 +40,10 @@ pointers = {"id": "cryptic-22529", "entries": [
     entry("4-across", " (5)"),
 ]}
 check("every pointer in an all-pointer puzzle is a placeholder",
-      F.placeholder_clues(pointers["entries"]) == {"1-across", "2-down", "3-down"})
+      puzzle_io.placeholder_clues(pointers["entries"]) == {"1-across", "2-down", "3-down"})
 check("an all-pointer puzzle has nothing to annotate, so is never queued",
-      F.unannotated_clues(pointers) == [] and F.puzzle_is_annotated(pointers))
-check("its coverage counts no clues", F.clue_coverage(pointers) == {"present": 0, "total": 4})
+      puzzle_io.unannotated_clues(pointers) == [] and puzzle_io.puzzle_is_annotated(pointers))
+check("its coverage counts no clues", puzzle_io.clue_coverage(pointers) == {"present": 0, "total": 4})
 
 # The mirror: the same pointer beside real clues is a light the preamble
 # defines, and still wants annotating.
@@ -51,12 +52,12 @@ preamble = {"id": "cryptic-26741", "entries": [
     entry("5-down", "(See special instructions) (5)"),
 ]}
 check("a pointer beside real clues is not a placeholder",
-      F.placeholder_clues(preamble["entries"]) == set())
+      puzzle_io.placeholder_clues(preamble["entries"]) == set())
 check("and is still queued for annotation",
-      [entry_id(e) for e in F.unannotated_clues(preamble)] == ["1-across", "5-down"])
-check("and counts as a clue", F.clue_coverage(preamble) == {"present": 2, "total": 2})
+      [entry_id(e) for e in puzzle_io.unannotated_clues(preamble)] == ["1-across", "5-down"])
+check("and counts as a clue", puzzle_io.clue_coverage(preamble) == {"present": 2, "total": 2})
 check("a clue that opens like a pointer is wordplay",
-      not F.ELSEWHERE.match("See instruction confused medical expert"))
+      not puzzle_io.ELSEWHERE.match("See instruction confused medical expert"))
 
 # A re-fetch: the fetcher stores placeholders as missing, and a stored
 # placeholder is not "recovered" text to carry over a blank.

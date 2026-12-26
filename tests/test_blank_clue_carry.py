@@ -33,6 +33,7 @@ sys.stdout = io.StringIO()
 import json
 import enumeration
 import fetch_puzzle as fetcher
+import puzzle_io
 from groups import entry_id
 
 
@@ -40,7 +41,7 @@ def entry(eid, clue, **kw):
     num, _, d = eid.partition("-")
     e = {"number": int(num), "direction": d,
          "position": {"x": 0, "y": 0}, "length": 5,
-         "clue": enumeration.clue(clue, missing=not fetcher.has_words(enumeration.split(clue)[0])),
+         "clue": enumeration.clue(clue, missing=not puzzle_io.has_words(enumeration.split(clue)[0])),
          "solution": "ABCDE"}
     e.update(kw)
     return e
@@ -119,13 +120,13 @@ def lines(key):
 
 def unrecovered():
     import enumeration
-    import fetch_puzzle as fetcher
+    import puzzle_io
     import puzzle_paths
     bad = []
     for n in (22809, 22845, 22929, 23053, 23269, 23370, 23466, 23598, 23646, 23669,
               23681, 23717, 23789, 23821, 23897, 23945, 24141, 24243, 24307, 24331):
-        p = fetcher.read_puzzle_file(puzzle_paths.find(f"cryptic-{n}"))
-        c = fetcher.clue_coverage(p)
+        p = puzzle_io.read_puzzle_file(puzzle_paths.find(f"cryptic-{n}"))
+        c = puzzle_io.clue_coverage(p)
         if c["present"] < c["total"]:
             bad.append(f"{p['id']} {c['present']}/{c['total']}")
     return " ".join(bad) or "none"

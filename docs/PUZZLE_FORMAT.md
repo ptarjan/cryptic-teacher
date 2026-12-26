@@ -10,7 +10,7 @@ Generated and not committed, `puzzles/<series>-<n>.js` stays flat, so no URL
 depends on the year folder. It puts the puzzle in
 `window.CRYPTIC_PUZZLES["<series>-<n>"]`: the browser's fields only, with each
 entry packed into an array that the script itself unpacks
-(`fetch_puzzle.write_shim`). That script is how the page loads a puzzle from
+(`shims.write_shim`). That script is how the page loads a puzzle from
 `file://`.
 
 Shape (see "The wordplay tree" below):
@@ -115,7 +115,7 @@ filed, and the expression cannot write one. The tree, in brief:
   The app (`placedFragments`) and `validate_link.place_fragments` read it and search only a word
   with no offset, so a word the clue prints twice (a link `of` beside one inside the wordplay) is lit
   on the copy that does the work.
-  A blog hint's `markAt` ({indicators: [at]}) is made for the browser's file by `fetch_puzzle.with_blog_marks`.
+  A blog hint's `markAt` ({indicators: [at]}) is made for the browser's file by `shims.with_blog_marks`.
 - A node is an op `{op, indicators?, parts, spelt?, reading?, n?}` or a leaf
   `{words, at?, gives?, note?}`. A leaf without `gives` is its own letters.
   `gives` on a checked op is refused, because the evaluator works it out.
@@ -328,12 +328,12 @@ a tree that does not give the answer is an error, and every other check reads
 the fields `view()` derives. An `unchecked` node warns, and the ratchet
 (`wordplay.unchecked` in `tools/annotation_backlog.json`) lets a puzzle keep
 only the ones it already has, so a new annotation can add none. The site's
-build reads `view_puzzle()` too (`fetch_puzzle.browser_puzzle`), so app.js
+build reads `view_puzzle()` too (`shims.browser_puzzle`), so app.js
 sees the derived fields. `tests/test_puzzle_format.py`,
 `tests/test_shim_format.py` and `tools/smoke_test.js` hold this.
 
 The browser's annotation also carries `nice: true` on a clue that earns the "Nice clue" mark, which
-the build computes (`fetch_puzzle.browser_annotation` asks `nice_clue.is_nice`) from the
+the build computes (`shims.browser_annotation` asks `nice_clue.is_nice`) from the
 `features` it then drops (`features.answerInScene` is retired: not asked, not required, accepted and dropped on any write, `annotation.RETIRED_FLAGS`): never stored in a puzzle file, and never a model call. The rule lives only
 in `tools/nice_clue.py`: either tight wordplay (`cost` at most 0.5: the filler, picked letters,
 abbreviations and pieces the clue's words do not earn), a `joke` set and `aptDefinition` true, or an
@@ -726,7 +726,7 @@ field keeps them apart.
 
 Other fields:
 
-- `annotationWithheld` is `{why, clue, answer?, recheck?}`: the run's reason, the clue text and the answer it was withheld against. `recheck` (tools/recheck_withheld.py) is a short reason the clue is due again though nothing changed (the page scan is now shown; a write that files or changes the puzzle's `preamble` sets it on the standing notes, fetch_puzzle.recheck_for_preamble); withheld_stands is False while it is there, and a run that withholds the clue again writes a fresh record without it. The note stands (fetch_puzzle.withheld_stands) only while both still match the entry; one with no `answer` stands on the clue text alone. A light sent back (`solutions.reopened`) that a bag of clues did not answer carries one, with `recheck`: its puzzle joins no bag then and is solved by itself, which drops it (`tools/reopen_answers.py --alone`).
+- `annotationWithheld` is `{why, clue, answer?, recheck?}`: the run's reason, the clue text and the answer it was withheld against. `recheck` (tools/recheck_withheld.py) is a short reason the clue is due again though nothing changed (the page scan is now shown; a write that files or changes the puzzle's `preamble` sets it on the standing notes, fetch_puzzle.recheck_for_preamble); withheld_stands is False while it is there, and a run that withholds the clue again writes a fresh record without it. The note stands (puzzle_io.withheld_stands) only while both still match the entry; one with no `answer` stands on the clue text alone. A light sent back (`solutions.reopened`) that a bag of clues did not answer carries one, with `recheck`: its puzzle joins no bag then and is solved by itself, which drops it (`tools/reopen_answers.py --alone`).
 - `solutions.partial` lists the lights left blank in the file: a blog write-up that omitted them, or a
   model solve (`tools/apply_solution.py`, `partial_plan`) whose only refusals were one or two mid-clue
   definitions. The other answers are filed; a model's blank light is also `annotationWithheld`, and the

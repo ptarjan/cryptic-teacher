@@ -299,14 +299,14 @@ check "the site, the validator and --score take an inferred block as ours, not t
   "$(REPO="$REPO" python3 -c '
 import json, os, sys
 sys.path.insert(0, os.path.join(os.environ["REPO"], "tools"))
-import blog_facts as bf, fetch_puzzle as fp, validate_annotations as va, validate_blog
+import blog_facts as bf, fetch_puzzle as fp, validate_annotations as va, validate_blog, shims
 blocks = [["CAP", "hat"], ["OUCH", "one", "inferred"]]
 e = {"number": 1, "direction": "across", "clue": {"text": "Polar covering: one hat", "enumeration": "6"}, "solution": "ICECAP",
      "annotation": {"blocks": [{"clueFragment": "hat", "gives": "CAP"}]}}
 validate_blog.blog_facts_for = lambda p: {"name": "Blog", "url": "u", "entries": {"1-across": bf.fact_json({"blocks": blocks}, e["clue"]["text"])}}
 w = []
 va.check_blocks_against_blog({"entries": [e]}, w)
-ann = fp.blog_annotation({**e, "blog": bf.fact_json({"blocks": [["CAP", "hat"], ["I", "one", "inferred"]]}, e["clue"]["text"])})
+ann = shims.blog_annotation({**e, "blog": bf.fact_json({"blocks": [["CAP", "hat"], ["I", "one", "inferred"]]}, e["clue"]["text"])})
 print(json.dumps(ann["blocks"]), json.dumps(w), len(bf._items("blocks", blocks)))')"
 check "--score leaves an anagram's fodder out of the blocks, as the gold does" \
   '[["tl", "tea"]]' \
@@ -320,18 +320,18 @@ check "a linked blog-only clue's answer is the whole joined answer, not its firs
   "$(REPO="$REPO" python3 -c '
 import os, sys
 sys.path.insert(0, os.path.join(os.environ["REPO"], "tools"))
-import blog_facts as bf, fetch_puzzle as fp
+import blog_facts as bf, fetch_puzzle as fp, shims
 a = {"number": 22, "direction": "across", "solution": "INSO", "group": ["22-across", "5-down"], "clue": {"text": "Fossa rain", "enumeration": "2,2,3,2"}}
 d = {"number": 5, "direction": "down", "solution": "FARAS", "clue": {"text": "", "enumeration": ""}}
-ann = fp.blog_annotation({**a, "blog": bf.fact_json({"blocks": [["INSOFARAS", "fossa rain", "inferred"]]}, "Fossa rain")}, {"entries": [a, d]})
+ann = shims.blog_annotation({**a, "blog": bf.fact_json({"blocks": [["INSOFARAS", "fossa rain", "inferred"]]}, "Fossa rain")}, {"entries": [a, d]})
 print(ann["answer"].replace(" ", ""), "".join(ch for ch in ann["answer"] if ch.isalpha()))')"
 check "a hidden word's carrier gets the note ours write, the run in capitals" \
   '["hidden in saW HIZbollah", "hidden backwards in whoM SIN A GROtesque", null]' \
   "$(REPO="$REPO" python3 -c '
 import json, os, sys
 sys.path.insert(0, os.path.join(os.environ["REPO"], "tools"))
-import blog_facts as bf, fetch_puzzle as fp
-note = lambda sol, blocks: fp.blog_annotation({"solution": sol, "blog": bf.fact_json({"blocks": blocks}, "")})["blocks"][0].get("note")
+import blog_facts as bf, fetch_puzzle as fp, shims
+note = lambda sol, blocks: shims.blog_annotation({"solution": sol, "blog": bf.fact_json({"blocks": blocks}, "")})["blocks"][0].get("note")
 print(json.dumps([note("WHIZ", [["WHIZ", "saw Hizbollah", "inferred"]]),
                   note("ORGANISM", [["ORGANISM", "whom sin a grotesque", "inferred"]]),
                   note("NOGGINS", [["GINS", "drinks"]])]))')"
@@ -451,7 +451,7 @@ import os, shutil, sys
 from pathlib import Path
 sys.path.insert(0, os.path.join(os.environ["REPO"], "tools"))
 import blog_facts as bf, letter_facts as lf, puzzle_paths, row_cache
-from fetch_puzzle import read_puzzle_view
+from puzzle_io import read_puzzle_view
 tmp = Path(os.environ["TMP"]); real = puzzle_paths.puzzle_files("azed")[-3:]
 puzzle_paths.PUZZLE_DIR = tmp / "puzzles"; row_cache.STORE = tmp / "rows.sqlite"
 for f in real:

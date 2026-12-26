@@ -22,6 +22,7 @@ from pathlib import Path
 import apply_annotations as A
 import annotate_check as AC
 import fetch_puzzle as F
+import puzzle_io
 import validate_annotations as V
 from groups import entry_id
 from _check import indented as check, fails
@@ -40,7 +41,7 @@ try:
     src = F.puzzle_paths.find("times-18749")
     path = tmp / src.name
     shutil.copy(src, path)
-    puzzle = F.read_puzzle_file(path)
+    puzzle = puzzle_io.read_puzzle_file(path)
     a, b = (entry_id(e) for e in puzzle["entries"][:2])
     shown = puzzle["entries"][0]["clue"]["text"]
     # An OCR'd clue's row mends a misread: a letter or two, never a reword.
@@ -140,7 +141,7 @@ try:
     F.SOURCE_ANSWER_WRONG.pop(("cryptic-22049", "15-down"), None)
     src = F.puzzle_paths.find("cryptic-22049")
     path = tmp / src.name
-    puzzle = F.read_puzzle_file(src)
+    puzzle = puzzle_io.read_puzzle_file(src)
     by_id = {entry_id(e): e for e in puzzle["entries"]}
     by_id["15-down"]["solution"] = "MINISCULE"
     F.write_puzzle_file(path, puzzle)
@@ -169,7 +170,7 @@ try:
           == ["MINISCULE", "MINUSCULE", EVIDENCE]
           and F.SOURCE_ANSWER_WRONG[("cryptic-22049", "15-down")][:2] == ("MINISCULE", "MINUSCULE"))
     check("the grid carries the corrected letters, and the field leaves the entry",
-          {entry_id(e): e for e in F.read_puzzle_file(path)["entries"]}["15-down"]["solution"]
+          {entry_id(e): e for e in puzzle_io.read_puzzle_file(path)["entries"]}["15-down"]["solution"]
           == "MINUSCULE" and "answerTypo" not in json.loads(pending.read_text())["15-down"])
     filed, err, _ = typo("MINUSCULE")
     check("a re-filed answerTypo keeps what the paper printed", err is None and
@@ -183,7 +184,7 @@ try:
     F.SOURCE_ANSWER_WRONG.pop(("telegraph-14885", "22-down"), None)
     src = F.puzzle_paths.find("telegraph-14885")
     path = tmp / src.name
-    puzzle = F.read_puzzle_file(src)
+    puzzle = puzzle_io.read_puzzle_file(src)
     for e in puzzle["entries"]:
         e["solution"] = {"22-down": "FRAMES", "30-across": "AENEAS"}.get(entry_id(e), e["solution"])
     F.write_puzzle_file(path, puzzle)
@@ -195,7 +196,7 @@ try:
           not filed and err and "crossing 30-across" in err)
     pending.write_text(json.dumps({"22-down": framed, "30-across": {"answer": "BEHEAD"}}))
     filed, err = AC.file_rows(path, pending, data)
-    now = F.read_puzzle_file(path)
+    now = puzzle_io.read_puzzle_file(path)
     grid = {entry_id(e): e["solution"] for e in now["entries"]}
     check("and filed beside that answer's own correction", err is None and filed == ["answerTypo 22-down"]
           and grid["22-down"] == "FRAMED" and grid["30-across"] == "BEHEAD")
@@ -230,7 +231,7 @@ try:
     # that drops a definition), so it only adds a word outside them.
     reprinted = shown + " (sic)"
     F.SOURCE_CLUE_WRONG[("times-18749", a)] = (shown, reprinted, "test")
-    held = F.read_puzzle_file(F.puzzle_paths.find("times-18749"))
+    held = puzzle_io.read_puzzle_file(F.puzzle_paths.find("times-18749"))
     held_a = next(e for e in held["entries"] if entry_id(e) == a)
     kept = [d["text"] for d in held_a["annotation"]["definitions"]]
     check("the corrected text still holds every definition", bool(kept) and all(t in reprinted for t in kept))
@@ -246,7 +247,7 @@ try:
     lossy = shown.replace(kept[0], "", 1).strip() or "?"
     F.SOURCE_CLUE_WRONG[("times-18749", a)] = (shown, lossy, "test")
     try:
-        A.mend_clues(F.read_puzzle_file(F.puzzle_paths.find("times-18749")))
+        A.mend_clues(puzzle_io.read_puzzle_file(F.puzzle_paths.find("times-18749")))
         err = ""
     except ValueError as e:
         err = str(e)
@@ -260,7 +261,7 @@ try:
     # word): the old hint gives way, and is handed back for a refusal to restore.
     F.SOURCE_CLUE_WRONG[("times-18749", a)] = (shown, lossy, "test")
     try:
-        held_again = F.read_puzzle_file(F.puzzle_paths.find("times-18749"))
+        held_again = puzzle_io.read_puzzle_file(F.puzzle_paths.find("times-18749"))
         entry_a = next(e for e in held_again["entries"] if entry_id(e) == a)
         was_clue, was_ann = copy.deepcopy((entry_a["clue"], entry_a["annotation"]))
         try:
@@ -314,7 +315,7 @@ try:
     # printedClue given with the light's own count: the file keeps that apart (times-4649).
     path = tmp / "times-18749.json"
     pending = A.default_input(path)
-    eid, count = next((entry_id(x), x["clue"]["enumeration"]) for x in F.read_puzzle_file(path)["entries"]
+    eid, count = next((entry_id(x), x["clue"]["enumeration"]) for x in puzzle_io.read_puzzle_file(path)["entries"]
                       if x["clue"].get("enumeration"))
     pending.write_text(json.dumps({eid: {"printedClue": [f"Printed words ({count})", "why"]}}))
     check("a printedClue's own count is cut off it", step("cut_printed_counts", path, pending) == [eid]

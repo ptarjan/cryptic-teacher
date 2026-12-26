@@ -240,32 +240,8 @@ from clue_index import (
     clue_keys,
     known_copy,
 )
-from fetch_puzzle import (
-    PER_LIGHT_ENUMERATION,
-    PRINTED_COUNT_WRONG,
-    count_lights,
-    clue_rivals,
-    clued,
-    corrected_clue,
-    duplicated_clues,
-    group_orders,
-    has_words,
-    printed_count_wrong,
-    is_bare_letters,
-    is_continuation,
-    is_grid_answer,
-    digits_waived,
-    symbols_waived,
-    counts_waived,
-    grid_alphabet,
-    SYMBOL_NAMES,
-    held_book_yields,
-    prints_own_count,
-    read_puzzle_file,  # the tests read raw fixtures through this module
-    SOURCE_ANSWER_WRONG,
-    read_puzzle_view,
-    source_clue,
-)
+from fetch_puzzle import PER_LIGHT_ENUMERATION, PRINTED_COUNT_WRONG, count_lights, clue_rivals, corrected_clue, duplicated_clues, group_orders, printed_count_wrong, is_bare_letters, is_grid_answer, digits_waived, symbols_waived, counts_waived, grid_alphabet, SYMBOL_NAMES, held_book_yields, prints_own_count, SOURCE_ANSWER_WRONG, source_clue
+from puzzle_io import clued, has_words, is_continuation, read_puzzle_file, read_puzzle_view
 from groups import entry_id
 from reconstruct_grid import grid_of, lights_from_grid, lights_of
 
@@ -474,7 +450,7 @@ UNLINKED_IN_SOURCE = dict([
 # that has gone wrong there still shows up — with one exception that is about
 # the CLUE and not the paper: a leg printed "See 3 (6)", which the Guardian did
 # routinely before about 2015, is counting its own cells, and check_length reads
-# it that way in every series. fetch_puzzle.is_continuation decides which clues
+# it that way in every series. puzzle_io.is_continuation decides which clues
 # those are.
 
 
@@ -879,7 +855,7 @@ def check_apostrophes(puzzle, flags):
     [{"at": 6, "mark": ","}, {"at": 7, "mark": "'"}]: a "," at 7 is a word
     break the paper does not print, and the answer check then demands one.
     On a linked clue the positions run through the group in order, as
-    fetch_puzzle.separators() places them; a count that is neither the light's
+    puzzle_io.separators() places them; a count that is neither the light's
     nor the group's is check_length's finding, not this one's."""
     entries = puzzle.get("entries") or []
     by_id = {entry_id(e): e for e in entries}
@@ -924,7 +900,7 @@ def check_printed_counts(puzzle, flags):
     cut over the lights that count adds up to (mend_printed_counts writes
     them). A row that no longer describes the file is a finding too, so a
     correction cannot outlive its misprint."""
-    from fetch_puzzle import separators
+    from puzzle_io import separators
     pid = puzzle.get("id")
     entries = puzzle.get("entries") or []
     by_id = {entry_id(e): e for e in entries}

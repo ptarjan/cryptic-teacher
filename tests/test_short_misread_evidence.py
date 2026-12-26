@@ -9,7 +9,7 @@ from pathlib import Path
 import _path  # puts tools/ on sys.path
 import annotate_check as AC
 import puzzle_paths
-import fetch_puzzle as fp
+import puzzle_io
 import validate_annotations as V
 from _check import indented as check, fails
 from _draft import step
@@ -39,7 +39,7 @@ for shown, printed, said, want in [
               not any("characters" in p for p in V.clue_row_problems(shown, printed, got)))
 
 path = puzzle_paths.find("quiptic-619")
-puzzle = fp.read_puzzle_file(path)
+puzzle = puzzle_io.read_puzzle_file(path)
 e0, e1, e2 = puzzle["entries"][:3]
 id0, id1, id2 = AC.entry_id(e0), AC.entry_id(e1), AC.entry_id(e2)
 w = e0["clue"]["text"].split()

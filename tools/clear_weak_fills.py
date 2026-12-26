@@ -26,7 +26,8 @@ import sys
 import provenance
 import puzzle_paths
 import trove_solution_ocr as tso
-from fetch_puzzle import puzzle_is_solved, read_puzzle_file, write_puzzle_file
+from fetch_puzzle import write_puzzle_file
+from puzzle_io import puzzle_is_solved, read_puzzle_file
 from groups import cells, entry_id
 
 

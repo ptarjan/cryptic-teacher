@@ -23,7 +23,7 @@ os.environ["CT_JOBS"] = "1"
 os.chdir(Path(__file__).resolve().parent.parent)
 import _path  # puts tools/ on sys.path
 import code_reach
-import fetch_puzzle
+import puzzle_io
 import puzzle_paths
 import row_cache
 import view_digest
@@ -46,15 +46,15 @@ for name in ("a-1", "b-2", "c-3"):
 VIEW = {"a-1": {"id": "a-1", "hint": "x"}, "b-2": {"id": "b-2", "hint": "y"}, "c-3": {"id": "c-3", "hint": "z"}}
 CODE = {"row_cache": "row v1", "view_digest": "view v1"}
 viewed, made = [], []
-real_key, real_view = code_reach.text_key, fetch_puzzle.read_puzzle_view
+real_key, real_view = code_reach.text_key, puzzle_io.read_puzzle_view
 code_reach.text_key = lambda module, *a, **k: CODE[module if isinstance(module, str) else module.__name__]
-fetch_puzzle.read_puzzle_view = lambda path: viewed.append(path.stem) or dict(reversed(list(VIEW[path.stem].items())))
+puzzle_io.read_puzzle_view = lambda path: viewed.append(path.stem) or dict(reversed(list(VIEW[path.stem].items())))
 row_cache.VIEWED = row_cache.VIEWED | {("row_cache", "parse")}
 
 
 def parse(path):
     made.append(path.stem)
-    return {"id": path.stem, "hint": fetch_puzzle.read_puzzle_view(path)["hint"]}
+    return {"id": path.stem, "hint": puzzle_io.read_puzzle_view(path)["hint"]}
 
 
 def run():
@@ -85,7 +85,7 @@ a = view_digest.digest_of({"x": [1, {"b": 1, "a": 2}], "y": "é"})
 check("a digest ignores key order", view_digest.digest_of({"y": "é", "x": [1, {"a": 2, "b": 1}]}), a)
 check("but not a value", view_digest.digest_of({"y": "é", "x": [1, {"a": 2, "b": 2}]}) != a, True)
 
-code_reach.text_key, fetch_puzzle.read_puzzle_view = real_key, real_view
+code_reach.text_key, puzzle_io.read_puzzle_view = real_key, real_view
 
 # The real maps: the view's code is out of their keys. wordplay.py is reached only through view_puzzle, so
 # none of it may be in a row's key, nor any annotation definition view_puzzle alone reaches.

@@ -94,7 +94,7 @@ def body_edit(module, name):
 
 same("a solver function body (wordplay)", fp(body_edit("wordplay", "slipped_run")))
 same("annotation.view_puzzle's body", fp(body_edit("annotation", "view_puzzle")))
-same("fetch_puzzle.with_blog_facts' body", fp(body_edit("fetch_puzzle", "with_blog_facts")))
+same("shims.with_blog_facts' body", fp(body_edit("shims", "with_blog_facts")))
 same("indicator_keys.clue_pairs' body", fp(body_edit("indicator_keys", "clue_pairs")))
 same("the row cache's cached_map", fp(body_edit("row_cache", "cached_map")))
 moved("annotation.whole_answer, which a page calls itself", fp(body_edit("annotation", "whole_answer")))

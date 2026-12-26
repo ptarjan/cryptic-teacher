@@ -34,6 +34,7 @@ import copy
 import corroborate
 import datetime
 import fetch_puzzle as fetcher
+import puzzle_io
 import json
 import part_checkout
 import puzzle_integrity as pi
@@ -57,7 +58,7 @@ def cases():
 
 
     def real(pid):
-        return fetcher.read_puzzle_file(fetcher.resolve_puzzle(pid))
+        return puzzle_io.read_puzzle_file(fetcher.resolve_puzzle(pid))
 
 
     def write(name, puzzle, over=None):
@@ -175,7 +176,7 @@ def cases():
 
     quick = real("timesquick-2000")
     p = copy.deepcopy(quick)
-    lead = next(e for e in p["entries"] if not fetcher.is_continuation(e["clue"]["text"]))
+    lead = next(e for e in p["entries"] if not puzzle_io.is_continuation(e["clue"]["text"]))
     del lead["clue"]["enumeration"]
     write("blog-clue-no-enumeration", p)
 
@@ -238,7 +239,7 @@ def corpus():
     seen = set()
     # In CI a puzzle nothing was wrong with is read again when its file, its rows of the tables or the code moves.
     kept = _swept.Kept(f"puzzle_invariants-{SLICE}", {
-        "fetch_puzzle": {"read_puzzle_file"}, "puzzle_integrity": {"check_setter", "date_of"}, "series": {"of"},
+        "puzzle_io": {"read_puzzle_file"}, "puzzle_integrity": {"check_setter", "date_of"}, "series": {"of"},
         "check_source_answer_table": {"row_problems"}, "groups": {"entry_id", "is_pointer"}, "provenance": {"OCR_CHANNELS"},
         "validate_committed": {"edit_distance"},
         "validate_annotations": {"clue_row_disk_problems", "page_read", "web_page_read", "ocr_misread_edits", "OCR_MISREAD_EDITS"},
@@ -255,7 +256,7 @@ def corpus():
             rows.passed(path.stem)
             before += 1
             continue
-        z, faults = fetcher.read_puzzle_file(path), len(flags) + len(astray)
+        z, faults = puzzle_io.read_puzzle_file(path), len(flags) + len(astray)
         if (series_meta.of(z) or "cryptic") != series_of(path.stem):
             astray.append(z["id"])   # its series' other puzzles may be in another slice
         held.append((series_meta.of(z), z["number"], pi.date_of(z), z["id"]))

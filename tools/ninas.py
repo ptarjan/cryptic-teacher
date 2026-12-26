@@ -176,7 +176,8 @@ def _post_text(item):
 
 
 def _check(item):
-    from fetch_puzzle import read_puzzle_file, resolve_puzzle
+    from fetch_puzzle import resolve_puzzle
+    from puzzle_io import read_puzzle_file
     pid, url, text = item
     try:
         puz = read_puzzle_file(resolve_puzzle(pid))

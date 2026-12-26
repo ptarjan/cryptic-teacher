@@ -18,7 +18,7 @@ from pathlib import Path
 
 import apply_annotations as A
 import apply_solution as S
-import fetch_puzzle as F
+import puzzle_io
 import puzzle_paths
 import shape_queue
 from _check import indented as check, fails
@@ -111,7 +111,7 @@ check("another blank light stays listed",
 tmp = Path(tempfile.mkdtemp())
 A.TOOLS = tmp                             # the view and the _ann file, away from the real tools/
 shape_queue.PATH = tmp / "none.json"      # not the live re-annotation list
-held = F.read_puzzle_file(puzzle_paths.find("cryptic-20506"))
+held = puzzle_io.read_puzzle_file(puzzle_paths.find("cryptic-20506"))
 light = next(e for e in held["entries"] if S.entry_id(e) == "22-across")
 for key in ("solution", "annotation"):
     light.pop(key, None)
@@ -123,7 +123,7 @@ MODEL = {"def": "him", "wp": "rev<turn tail>([Cold]C + [anger]IRE)", "answer": "
                    "Cold": "C is the abbreviation for cold, as on a tap", "anger": "ire is anger"},
          "explanation": HINT["explanation"], "features": HINT["features"]}
 A.apply(path, {"22-across": MODEL}, by="claude-opus-5-5", only=["22-across"])
-written = F.read_puzzle_file(path)
+written = puzzle_io.read_puzzle_file(path)
 light = next(e for e in written["entries"] if S.entry_id(e) == "22-across")
 check("landing the hint files the answer in the same write",
       light.get("solution") == "ERIC" and "partial" not in written["solutions"])

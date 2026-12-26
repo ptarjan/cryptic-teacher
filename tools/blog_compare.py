@@ -6,7 +6,7 @@ definition underlined, the clue type named, the building blocks), in words of
 our own clue and never the blogger's prose. Two uses come of it:
 
   * a clue we have not annotated is hinted from those facts until we do
-    (fetch_puzzle.with_blog_facts, app.js blogAnn); this counts how many;
+    (shims.with_blog_facts, app.js blogAnn); this counts how many;
   * a clue we have annotated is compared with them, by the validator's own
     checks (validate_annotations.check_*_against_blog), so this report and
     what tools/annotate_check.py tells a run are the same judgement.
@@ -37,7 +37,9 @@ import sys
 from pathlib import Path
 
 import definitions
-from fetch_puzzle import blog_facts_for, puzzle_files, puzzle_paths, read_puzzle_view, with_blog_facts
+from fetch_puzzle import puzzle_files, puzzle_paths
+from puzzle_io import blog_facts_for, read_puzzle_view
+from shims import with_blog_facts
 import sharded_table
 from groups import entry_id
 import validate_annotations as V

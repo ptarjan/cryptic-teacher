@@ -118,7 +118,8 @@ import random
 import sys
 from pathlib import Path
 
-from fetch_puzzle import read_puzzle_file, resolve_puzzle
+from fetch_puzzle import resolve_puzzle
+from puzzle_io import read_puzzle_file
 
 WHITE, BLACK = True, False
 

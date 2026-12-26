@@ -15,7 +15,7 @@ from pathlib import Path
 
 import _path  # puts tools/ on sys.path
 import answer_typo
-import fetch_puzzle
+import puzzle_io
 import file_archive_org_puzzles as archive
 import hand_answers
 import shape_queue
@@ -29,7 +29,7 @@ listed = shape_queue.stamp()
 
 def due(held):
     """The clue ids the annotate backlog waits on."""
-    return [cid for cid, _ in fetch_puzzle.unannotated(held)]
+    return [cid for cid, _ in puzzle_io.unannotated(held)]
 
 
 def entry(number, direction, x, y, word, text="See 1 down"):

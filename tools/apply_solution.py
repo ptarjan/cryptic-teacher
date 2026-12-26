@@ -62,8 +62,8 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from fetch_puzzle import (SYMBOL_NAMES, WITHHELD, withheld_note, digits_stated, digits_waived, read_puzzle_file,
-                          reindex, resolve_puzzle, symbols_stated, symbols_waived, withheld_recorded, write_puzzle_file)
+from fetch_puzzle import SYMBOL_NAMES, digits_stated, digits_waived, reindex, resolve_puzzle, symbols_stated, symbols_waived, write_puzzle_file
+from puzzle_io import WITHHELD, withheld_note, read_puzzle_file, withheld_recorded
 from grid_fill import MIN_CHECKED_RATIO  # the authoring rulebook's floor
 from series import official_key, of as series_of
 import clues_only

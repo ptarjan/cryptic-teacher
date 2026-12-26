@@ -12,6 +12,7 @@ from PIL import Image, ImageDraw
 
 import _path  # puzzles tools/ on sys.path
 import fetch_puzzle
+import puzzle_io
 import genius_puzzles
 import puzzle_integrity
 import tls_puzzles as t
@@ -73,7 +74,7 @@ def run(text):
             for m, n, v in kept:
                 setattr(m, n, v)
         path = Path(d) / "tls-1626.json"
-        return rc, said, fetch_puzzle.read_puzzle_file(path) if path.exists() else None
+        return rc, said, puzzle_io.read_puzzle_file(path) if path.exists() else None
 
 
 def length_findings(puzzle):

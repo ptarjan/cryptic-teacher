@@ -14,12 +14,13 @@ from pathlib import Path
 
 import _path  # puts tools/ on sys.path
 import fetch_puzzle, provenance, reopen_answers as R, second_look as S
+import puzzle_io
 from groups import entry_id
 from _check import indented as check, fails
 
 _published = S.published
 S.published = lambda pid: False   # the fixture is no file of this tree: these tests are of a puzzle not yet published
-base = fetch_puzzle.read_puzzle_file(Path("tools/fixtures/times-17379-model-solved.json"))
+base = puzzle_io.read_puzzle_file(Path("tools/fixtures/times-17379-model-solved.json"))
 by = {entry_id(e): e for e in base["entries"]}
 DEFS = [{"text": "x", "at": 0, "meaning": "m"}]
 for eid, wp in (("12-across", None), ("16-across", {"op": "cryptic"}), ("19-across", {"op": "charade"}),
@@ -94,9 +95,9 @@ check("a second look finds nothing left to ask", len(ask.calls) == 1 and rep["el
 # A call made ahead (--ask) answers the look about the very text it was made on, and no other.
 import tempfile
 _files = {"t-1": base, "t-2": again}   # t-2 has no light left
-_was = fetch_puzzle.read_puzzle_file, fetch_puzzle.resolve_puzzle
+_was = puzzle_io.read_puzzle_file, fetch_puzzle.resolve_puzzle
 fetch_puzzle.resolve_puzzle = lambda pid: pid if pid in _files else (_ for _ in ()).throw(SystemExit("no such puzzle"))
-fetch_puzzle.read_puzzle_file = lambda path: copy.deepcopy(_files[path])
+puzzle_io.read_puzzle_file = lambda path: copy.deepcopy(_files[path])
 with tempfile.TemporaryDirectory() as tmp:
     kept = os.path.join(tmp, "asked")
     os.environ["CT_SECOND_LOOK_SPOOL"] = os.path.join(tmp, "spool")
@@ -121,7 +122,7 @@ with tempfile.TemporaryDirectory() as tmp:
     shipped, rep = S.look(copy.deepcopy(base), S.asked(kept, late))
     check("a call that failed ahead is a failed call: the puzzle ships as it was, not asked twice",
           shipped == base and "TimeoutError" in rep["failed"] and len(late.calls) == 2)
-fetch_puzzle.read_puzzle_file, fetch_puzzle.resolve_puzzle = _was
+puzzle_io.read_puzzle_file, fetch_puzzle.resolve_puzzle = _was
 
 # Askers that wait at the same time share a call: while the first is out, the rest gather for the next.
 import threading
@@ -310,8 +311,8 @@ with tempfile.TemporaryDirectory() as tmp:
     def fake_read(path):
         reads.append(path)
         return copy.deepcopy(base) if path in has else {**copy.deepcopy(base), "numeric": True}
-    _read, _resolve = fetch_puzzle.read_puzzle_file, fetch_puzzle.resolve_puzzle
-    fetch_puzzle.read_puzzle_file, fetch_puzzle.resolve_puzzle = fake_read, lambda pid: pid
+    _read, _resolve = puzzle_io.read_puzzle_file, fetch_puzzle.resolve_puzzle
+    puzzle_io.read_puzzle_file, fetch_puzzle.resolve_puzzle = fake_read, lambda pid: pid
     try:
         check("the newest with a light left come first", P.second_look_ids(2, rows=rows) == ["p-8", "p-7"])
         reads.clear()
@@ -327,7 +328,7 @@ with tempfile.TemporaryDirectory() as tmp:
         except SystemExit as x:
             check("no index is an error, not an empty list", "no puzzle index" in str(x))
     finally:
-        fetch_puzzle.read_puzzle_file, fetch_puzzle.resolve_puzzle = _read, _resolve
+        puzzle_io.read_puzzle_file, fetch_puzzle.resolve_puzzle = _read, _resolve
         del os.environ["CT_MAIN_CHECKOUT"]
 
 # The sweep's bags: puzzles (2 lights each here) filled in newest first until a bag holds
@@ -337,8 +338,8 @@ with tempfile.TemporaryDirectory() as tmp:
     rows = [{"id": f"p-{n}", "date": f"2026-01-{n:02d}", "annotated": True, "hasSolutions": True,
              "solutionsUnofficial": True} for n in range(1, 9)]
     has = {"p-8", "p-7", "p-6", "p-4", "p-2"}
-    _read, _resolve = fetch_puzzle.read_puzzle_file, fetch_puzzle.resolve_puzzle
-    fetch_puzzle.read_puzzle_file = lambda path: copy.deepcopy(base) if path in has else {**copy.deepcopy(base), "numeric": True}
+    _read, _resolve = puzzle_io.read_puzzle_file, fetch_puzzle.resolve_puzzle
+    puzzle_io.read_puzzle_file = lambda path: copy.deepcopy(base) if path in has else {**copy.deepcopy(base), "numeric": True}
     fetch_puzzle.resolve_puzzle = lambda pid: pid
     try:
         check("a bag is filled to its size, the next one started",
@@ -349,7 +350,7 @@ with tempfile.TemporaryDirectory() as tmp:
         check("a bag may run over, never splits a puzzle", P.second_look_bags(1, size=3, rows=rows) == [["p-8", "p-7"]])
         check("the default size is the measured one", S.BAG_LIGHTS == 41)
     finally:
-        fetch_puzzle.read_puzzle_file, fetch_puzzle.resolve_puzzle = _read, _resolve
+        puzzle_io.read_puzzle_file, fetch_puzzle.resolve_puzzle = _read, _resolve
         del os.environ["CT_MAIN_CHECKOUT"]
 
 print("FAILED" if fails else "ok")

@@ -8,11 +8,12 @@ os.chdir(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))
 
 import copy
 import fetch_puzzle as fp
+import puzzle_io
 import puzzle_tags as pt
 from _check import detailed_got as check, fails
 
 def real(pid):
-    return fp.read_puzzle_file(fp.resolve_puzzle(pid))
+    return puzzle_io.read_puzzle_file(fp.resolve_puzzle(pid))
 
 def tagged(p):
     return pt.tags(p)

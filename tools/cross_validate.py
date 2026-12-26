@@ -132,7 +132,8 @@ import json_merge
 import media_manifest
 import provenance
 import row_cache
-from fetch_puzzle import puzzle_files, read_puzzle_file
+from fetch_puzzle import puzzle_files
+from puzzle_io import read_puzzle_file
 
 DATA = downloads.ROOT
 REPORTS = downloads.CROSS_VALIDATE
@@ -1430,6 +1431,7 @@ def refile_guardian(adapter, pid, path, url, found):
     An answer is the page's only where the crossing letters back it and not
     ours, because the Guardian's key can be wrong (cryptic-23053)."""
     import fetch_puzzle as fp
+    import puzzle_io
     import fetch_telegraph as ft
     classes = {m["class"] for m in found}
     old = read_puzzle_file(path)
@@ -1446,7 +1448,7 @@ def refile_guardian(adapter, pid, path, url, found):
         return None
     data["number"] = number
     new = fp.convert(data)
-    if new["id"] != pid or not fp.puzzle_is_solved(new):
+    if new["id"] != pid or not puzzle_io.puzzle_is_solved(new):
         return None
     fp.carry_recovered_clues(new, old)
     notes = keep_backed_answers(old, new)
@@ -1539,6 +1541,7 @@ def refile_ft(adapter, pid, path, number, found):
     the PDF's grid is ours, so no answer is written into a cell it was not
     solved for."""
     import fetch_puzzle as fp
+    import puzzle_io
     import fetch_telegraph as ft
     import ft_pdf_puzzles as fpp
     old = read_puzzle_file(path)
@@ -1570,8 +1573,8 @@ def refile_ft(adapter, pid, path, number, found):
             why = None
     if why:
         raise ValueError(f"ft_pdf_puzzles.assemble: {why}")
-    solved = fp.puzzle_is_solved(new)
-    if not solved and fp.puzzle_is_solved(old):
+    solved = puzzle_io.puzzle_is_solved(new)
+    if not solved and puzzle_io.puzzle_is_solved(old):
         mine = {c for e in old["entries"] for c in cells(e)}
         if mine == {c for e in new["entries"] for c in cells(e)}:
             at = {where(e): e["solution"] for e in old["entries"]}
@@ -1581,7 +1584,7 @@ def refile_ft(adapter, pid, path, number, found):
             notes.append("kept the held answers: the PDF's grid is theirs")
     if solved or new["solutions"] is old["solutions"]:
         notes += keep_backed_answers(old, new)
-    elif fp.puzzle_is_solved(old):
+    elif puzzle_io.puzzle_is_solved(old):
         notes.append("filed unsolved: the PDF's grid is not the one the held answers were solved in")
     classes = sorted({m["class"] for m in found})
     notes.append(f"the FT's PDF over the file {old['source'].get('acquiredBy')} built "

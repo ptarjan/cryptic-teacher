@@ -34,6 +34,7 @@ import sys
 from pathlib import Path
 import downloads
 import fetch_puzzle
+import puzzle_io
 import puzzle_paths
 import reprints
 import series as series_meta
@@ -253,7 +254,7 @@ def read_as(oid, claimants):
     reading = aorg.shingles(json.loads(path.read_text(encoding="utf-8")))
     sure = []
     for cid in claimants:
-        mine = aorg.shingles(fetch_puzzle.read_puzzle_file(puzzle_paths.find(cid)))
+        mine = aorg.shingles(puzzle_io.read_puzzle_file(puzzle_paths.find(cid)))
         if mine and len(mine & reading) >= aorg.MATCH_SHARE * min(len(mine), len(reading)):
             sure.append(cid)
     return sure[0] if len(sure) == 1 else None
@@ -287,12 +288,12 @@ def fold_canberra(cid, canberra, ctx):
         ctx["claims"] = {}
         for other in reprints.pending():
             if other.startswith("canberra-") and (path := puzzle_paths.find(other)):
-                o = reprints.original_of(fetch_puzzle.read_puzzle_file(path))
+                o = reprints.original_of(puzzle_io.read_puzzle_file(path))
                 ctx["claims"].setdefault(o, []).append(other)
     if len(rivals := ctx["claims"].get(oid, [])) > 1 and read_as(oid, rivals) != cid:
         return f"{oid} is claimed by {', '.join(sorted(rivals))} too: name the true original by hand"
     if path := puzzle_paths.find(oid):
-        held = fetch_puzzle.read_puzzle_file(path)
+        held = puzzle_io.read_puzzle_file(path)
         if why := waits_for_key(held, canberra):
             return why
         if why := reprints.mismatch(held, canberra, reprints.answer_slack(held, canberra)):
@@ -305,7 +306,7 @@ def fold_canberra(cid, canberra, ctx):
             import carry_reprint_answers
             if not ctx.get("dry") and not carry_reprint_answers.write_carried(oid, cid, key, path):
                 return f"the key it prints is not carried into {oid} (named above): left pending"
-            held = key if ctx.get("dry") else fetch_puzzle.read_puzzle_file(path)
+            held = key if ctx.get("dry") else puzzle_io.read_puzzle_file(path)
         return oid, reprints.merged(held, canberra), None
     if "dates" not in ctx:
         ctx["dates"] = times_dates()
@@ -340,7 +341,7 @@ def main(argv=None):
         if path is None:
             print(f"{rid}: no file", file=sys.stderr)
             continue
-        reprint = fetch_puzzle.read_puzzle_file(path)
+        reprint = puzzle_io.read_puzzle_file(path)
         got = FOLDERS[series_meta.parse_id(rid)[0]](rid, reprint, ctx)
         if isinstance(got, str):
             print(f"{rid}: {got}", file=sys.stderr)
@@ -369,7 +370,7 @@ def main(argv=None):
                 write_atomic(f, data)
             print(f"{rid}: {oid} refused, {rid} put back: {e}", file=sys.stderr)
             continue
-        if gone := reprints.lost(reprint, fetch_puzzle.read_puzzle_file(puzzle_paths.find(oid))):
+        if gone := reprints.lost(reprint, puzzle_io.read_puzzle_file(puzzle_paths.find(oid))):
             raise SystemExit(f"{rid}: the write of {oid} lost {', '.join(gone)}; "
                              f"restore {rid} from git")
         drop_pending(rid)

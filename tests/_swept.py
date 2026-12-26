@@ -1,6 +1,6 @@
 """What a sweep over many puzzles found right, kept between CI runs, so that a push judges what it could have changed.
 
-    kept = _swept.Kept("shim_format", {"fetch_puzzle": {"shim_text", "browser_puzzle"}}, __file__)
+    kept = _swept.Kept("shim_format", {"shims": {"shim_text", "browser_puzzle"}}, __file__)
     for path in files:
         key = kept.key(path, *fetch_puzzle.index_row_deps(path, {"id": path.stem}))
         if key not in kept:

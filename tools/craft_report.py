@@ -159,7 +159,8 @@ from pathlib import Path
 
 import clue_types
 from difficulty import _rank_list, moments
-from fetch_puzzle import puzzle_files, read_puzzle_view  # one glob, one reader for every tool
+from fetch_puzzle import puzzle_files  # one glob, one reader for every tool
+from puzzle_io import read_puzzle_view  # one glob, one reader for every tool
 from groups import entry_id
 
 # Below this a device's count is dominated by which puzzles happen to be

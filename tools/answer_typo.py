@@ -167,7 +167,7 @@ def drop_stale_linked(puzzle, changed):
     its lights (`changed`, entry ids) leaves it: it goes where annotation.view
     no longer checks it against the new full answer. The leader then has no
     hint, which puts the puzzle back in the annotate backlog
-    (fetch_puzzle.unannotated) as any dropped hint does; nothing else is
+    (puzzle_io.unannotated) as any dropped hint does; nothing else is
     written."""
     import annotation
     for h in puzzle["entries"]:

@@ -23,7 +23,7 @@ from pathlib import Path
 
 import annotation
 import coverage
-import fetch_puzzle
+import puzzle_io
 import gitlog_cache
 import parallel
 import progress
@@ -49,14 +49,14 @@ def code_digest():
 
 def puzzle_row(path):
     """(id, series, acquiredOn, solved on or None, hinted) for one puzzle file."""
-    p = fetch_puzzle.read_puzzle_file(path)
+    p = puzzle_io.read_puzzle_file(path)
     # The view drops an annotation whose tree does not give its answer and
     # touches nothing else these read, so a raw file that is unannotated is
     # unannotated as viewed too: only a fully annotated one pays for the view
     # (viewing all ~55k files, serially under nice at load 30, ran past 900s
     # on 2026-10-15). A file with no "number" has no view series: view it
     # anyway, so it fails as it always did.
-    if fetch_puzzle.puzzle_is_annotated(p) or "number" not in p:
+    if puzzle_io.puzzle_is_annotated(p) or "number" not in p:
         p = annotation.view_puzzle(p)
         series = p["series"]
     else:
@@ -65,8 +65,8 @@ def puzzle_row(path):
     sol = p.get("solutions") or {}
     # The index's own tests (hasSolutions, annotated), so a night's row and the
     # page build's overlay (progress.index_counts) count the same puzzles.
-    solved = max(got, sol.get("date") or got) if fetch_puzzle.puzzle_is_solved(p) else None
-    return p["id"], series, got, solved, fetch_puzzle.puzzle_is_annotated(p)
+    solved = max(got, sol.get("date") or got) if puzzle_io.puzzle_is_solved(p) else None
+    return p["id"], series, got, solved, puzzle_io.puzzle_is_annotated(p)
 
 
 #: Wall-clock seconds a night spends re-deriving rows that are only stale (their

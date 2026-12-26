@@ -26,7 +26,7 @@ import sys
 
 import boilerplate
 import fetch_nation
-import fetch_puzzle
+import puzzle_io
 import genius_puzzles
 import groups
 import parse_timesforthetimes as tftt
@@ -44,7 +44,7 @@ for text, want in [("See 2", 2), ("See 11 down", 11), ("See 23 13 across, or 11"
 check("a counted pointer is a pointer only when asked",
       (groups.pointer_target("See 2 (6)"), groups.pointer_target("See 2 (6)", counted=True),
        groups.pointer_target("(See 16 Across) (3)", counted=True)), (None, 2, 16))
-check("fetch_puzzle.is_continuation refuses the clue", fetch_puzzle.is_continuation(CLUE), False)
+check("puzzle_io.is_continuation refuses the clue", puzzle_io.is_continuation(CLUE), False)
 check("normalise continuation_target refuses the clue", continuation_target(CLUE), None)
 check("tftt continuation_target refuses the clue", tftt.continuation_target(CLUE + " (7)"), None)
 

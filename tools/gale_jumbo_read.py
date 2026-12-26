@@ -1182,7 +1182,8 @@ def solve_puzzle(old, names, solutions=SOLUTIONS, store=STORE, finder=None, read
 def solve_unit(rel, store=STORE, solutions=SOLUTIONS, docs=DOCS):
     """Take the solution page's answers into the filed puzzle `rel` ("jumbo:solution:N") names; the
     solved ledger row appended. Returns "read" or "current"."""
-    from fetch_puzzle import puzzle_path, read_puzzle_file
+    from fetch_puzzle import puzzle_path
+    from puzzle_io import read_puzzle_file
     n = int(rel[len(SOLUTION_PREFIX):])
     row = next((r for r in filed_rows(store) if r["number"] == n), None)
     names = candidates(row, solution_files(solutions, docs, store)) if row else []

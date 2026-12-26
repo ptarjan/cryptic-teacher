@@ -26,6 +26,7 @@ import fetch_metro as mt
 import fetch_observer as obs
 import fetch_privateeye as pe
 import fetch_puzzle
+import puzzle_io
 import puzzle_integrity
 import series as series_meta
 from _check import silent_noted_what_got_want as check, fails as failures
@@ -96,7 +97,7 @@ def observer_page(url):
 obs.http_get = observer_page
 obs.puzzle_path = lambda series, num: disk / f"{series}-{num}.json"
 obs.puzzle_files = lambda *series: sorted(disk.glob("*.json"))
-obs.read_puzzle_view = fetch_puzzle.read_puzzle_file
+obs.read_puzzle_view = puzzle_io.read_puzzle_file
 obs.reindex_changed = lambda: reindexed.append(1)
 obs.write_puzzle_file = write
 held = disk / "everyman-4200.json"
@@ -163,7 +164,7 @@ puzzle = json.loads(held_eye.read_text())
 puzzle["date"] = date.today().isoformat()
 held_eye.write_text(json.dumps(puzzle))
 pe.puzzle_files = lambda *series: [held_eye]
-pe.read_puzzle_view = fetch_puzzle.read_puzzle_file
+pe.read_puzzle_view = puzzle_io.read_puzzle_file
 pe.puzzle_path = lambda series, num: eye / f"{series}-{num}.json"
 check("eye --refresh-unsolved", run(pe, "--refresh-unsolved", *EYE_OUT),
       (0, [NO_POST, "9: solutions still withheld",

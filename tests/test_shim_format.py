@@ -3,8 +3,8 @@
 #
 #     python3 tests/test_shim_format.py
 #
-# A shim packs each entry into an array (fetch_puzzle.pack_entry) and carries
-# the JavaScript that unpacks it (fetch_puzzle.SHIM_UNPACK). The packer is
+# A shim packs each entry into an array (shims.pack_entry) and carries
+# the JavaScript that unpacks it (shims.SHIM_UNPACK). The packer is
 # Python and the unpacker is JavaScript, so nothing but this holds them to be
 # inverses: every puzzle in the corpus, plus entries shaped to fall off the
 # packed path, is written as a shim, evaluated the way the app and the Node
@@ -27,6 +27,8 @@ REPO = Path(__file__).resolve().parent.parent
 import _path  # puts tools/ on sys.path
 import _swept
 import fetch_puzzle as fp
+import puzzle_io
+import shims
 import shape_queue
 
 STRIDE = 20
@@ -113,7 +115,7 @@ def write_shims(out):
     fixtures = sorted(Path("tools/fixtures/format-puzzles").rglob("*.json"))
     frozen = {f.stem for f in fixtures}
     global KEPT, KEYS
-    KEPT = _swept.Kept(f"shim_format-{SLICE}", {"fetch_puzzle": {"shim_text", "browser_puzzle", "read_puzzle_file"}}, __file__,
+    KEPT = _swept.Kept(f"shim_format-{SLICE}", {"shims": {"shim_text", "browser_puzzle"}, "puzzle_io": {"read_puzzle_file"}}, __file__,
                        more=subprocess.run(["node", "--version"], capture_output=True, text=True, check=True).stdout)
     sample = [f for f in files[::STRIDE][SLICE::SLICES] if f.stem not in frozen]
     keys = {f: KEPT.key(f, *fp.index_row_deps(f, {"id": f.stem})) for f in sample} if KEPT.at else {}
@@ -121,7 +123,7 @@ def write_shims(out):
         if keys.get(f) in KEPT:
             KEPT.get(keys[f])
         else:
-            cases.append((f, fp.read_puzzle_file(f)))
+            cases.append((f, puzzle_io.read_puzzle_file(f)))
             KEYS.append(keys.get(f))
     print(f"shim_format: {len(sample)} puzzles of the corpus, {len(sample) - len(KEYS)} of them found right before, as they and the code are now")
 
@@ -132,8 +134,8 @@ def write_shims(out):
     bad = [] if len(fixtures) >= 4 else [f"found {len(fixtures)} format fixtures, want 4"]
     fixed = {}
     for path in fixtures:
-        p = fp.read_puzzle_file(path)
-        b = fp.browser_puzzle(p)
+        p = puzzle_io.read_puzzle_file(path)
+        b = shims.browser_puzzle(p)
         bad += [f"{p['id']}: the file stores {k}" for k in ("name", "series") if k in p]
         bad += [f"{p['id']}: the browser gets no {k}" for k in ("name", "series") if not b.get(k)]
         anns = [(i, e["annotation"]) for i, e in enumerate(b["entries"]) if e.get("annotation")]
@@ -170,15 +172,15 @@ KEPT, KEYS = None, []
 def render(i):
     """(id, shim text, expected line) of CASES[i]; browser_puzzle runs once."""
     path, puzzle = CASES[i]
-    browsed = fp.browser_puzzle(puzzle)
+    browsed = shims.browser_puzzle(puzzle)
     line = json.dumps(browsed, ensure_ascii=False, sort_keys=True,
                       separators=(",", ":")) + "\n"
-    real = fp.browser_puzzle
-    fp.browser_puzzle = lambda _p: copy.deepcopy(browsed)
+    real = shims.browser_puzzle
+    shims.browser_puzzle = lambda _p: copy.deepcopy(browsed)
     try:
-        return puzzle["id"], fp.shim_text(path, puzzle), line
+        return puzzle["id"], shims.shim_text(path, puzzle), line
     finally:
-        fp.browser_puzzle = real
+        shims.browser_puzzle = real
 
 
 with tempfile.TemporaryDirectory() as tmp:

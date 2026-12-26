@@ -8,12 +8,13 @@ os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from pathlib import Path
 import _path  # puts tools/ on sys.path
 import apply_annotations as A, fetch_puzzle, puzzle_integrity, groups
+import puzzle_io
 from _check import indented as check, fails
 
 # A real annotated puzzle (a frozen copy in tools/fixtures) whose first
 # annotated entry's definition loses its words.
 path = Path("tools/fixtures/quiptic-619.json")
-puzzle = fetch_puzzle.read_puzzle_file(path)
+puzzle = puzzle_io.read_puzzle_file(path)
 idx = next(i for i, e in enumerate(puzzle["entries"]) if (e.get("annotation") or {}).get("definitions"))
 del puzzle["entries"][idx]["annotation"]["definitions"][0]["text"]
 eid = groups.entry_id(puzzle["entries"][idx])
@@ -30,7 +31,7 @@ except puzzle_integrity.RefusedWrite as err:
 # A cold solve's stated definition must sit at one end of its clue: the one
 # that defined HALLWAY by the middle words "entrance area" is refused.
 import apply_solution
-hw = fetch_puzzle.read_puzzle_file(fetch_puzzle.resolve_puzzle("everyman-4168"))
+hw = puzzle_io.read_puzzle_file(fetch_puzzle.resolve_puzzle("everyman-4168"))
 hw = {**hw, "entries": [e for e in hw["entries"] if groups.entry_id(e) == "15-across"]}
 got = apply_solution.check_definitions(hw, {"15-across": "entrance area"})
 check("middle definition refused", len(got) == 1 and "sits in the middle" in got[0])
@@ -147,11 +148,11 @@ check("a See clue needs none", not apply_solution.check_definitions(see, {}))
 # anywhere in a clue that belongs to another entry): "flag", mid-clue in 16-across's
 # "As of old, uniform hoisting of flag, extended in part", defines IRIS there.
 import definitions
-az = fetch_puzzle.read_puzzle_file(fetch_puzzle.resolve_puzzle("azed-1940"))
+az = puzzle_io.read_puzzle_file(fetch_puzzle.resolve_puzzle("azed-1940"))
 az16 = {**az, "entries": [e for e in az["entries"] if groups.entry_id(e) == "16-across"]}
 check("the misplaced-definition preamble is recognised", definitions.misplaced_definitions(az))
 check("the other misplaced-definition Azeds are recognised",
-      all(definitions.misplaced_definitions(fetch_puzzle.read_puzzle_file(fetch_puzzle.resolve_puzzle(n)))
+      all(definitions.misplaced_definitions(puzzle_io.read_puzzle_file(fetch_puzzle.resolve_puzzle(n)))
           for n in ("azed-2382", "azed-2053", "azed-2603", "azed-2189", "azed-2305")))
 check("an ordinary preamble is not", not definitions.misplaced_definitions(
     {"preamble": "Each clue contains an extra letter in the wordplay."}))
@@ -231,7 +232,7 @@ with tempfile.TemporaryDirectory() as tmp:
     check("a puzzle with no log says nothing", A.refusal_summary("p-2", "") == "")
 # --try runs apply's own redo gate (redo_refusal), so a session sees the refusal before it files.
 import clue_peek
-fx = fetch_puzzle.read_puzzle_file(Path("tools/fixtures/quiptic-619.json"))
+fx = puzzle_io.read_puzzle_file(Path("tools/fixtures/quiptic-619.json"))
 ent = next(e for e in fx["entries"] if ((e.get("annotation") or {}).get("wordplay") or {}).get("op") not in (None, "cryptic")
            and (e.get("annotation") or {}).get("definitions"))
 fid = groups.entry_id(ent)

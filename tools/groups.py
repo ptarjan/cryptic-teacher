@@ -40,7 +40,7 @@ import re
 # parts of clues (7)" (WITNESS, TWINS+ES), and cryptic 27,884 "See 5 across out
 # to find another date". The space after "see" is optional because the paper's
 # markup does not always print one: cryptic-23101's 9-across reads "See10".
-# This is the one statement of the shape: fetch_puzzle.is_continuation, the
+# This is the one statement of the shape: puzzle_io.is_continuation, the
 # linked-enumeration normaliser, every parser and cross_validate read it here.
 POINTER = re.compile(
     r"(?i)^see(?![a-z])[\s\d,&.]*"

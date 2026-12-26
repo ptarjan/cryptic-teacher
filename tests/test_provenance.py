@@ -48,6 +48,7 @@ os.chdir(REPO)
 import _path  # puts tools/ on sys.path
 
 import fetch_puzzle
+import puzzle_io
 import file_archive_org_puzzles as f
 import prefill_hidden
 import provenance as p
@@ -63,7 +64,7 @@ SAMPLE = ("cyclops-526 book-3027 book-8001 cryptic-30078 cryptic-12575 cryptic-2
 
 
 def load(pid):
-    return fetch_puzzle.read_puzzle_file(fetch_puzzle.resolve_puzzle(pid))
+    return puzzle_io.read_puzzle_file(fetch_puzzle.resolve_puzzle(pid))
 
 
 print("every tool named in ACQUIRED_BY is a tool that exists")
@@ -336,7 +337,7 @@ print("a written puzzle's provenance derives to itself: a rewrite changes nothin
 moved = []
 for pid in SAMPLE:
     path = fetch_puzzle.resolve_puzzle(pid)
-    puzzle = fetch_puzzle.read_puzzle_file(path)
+    puzzle = puzzle_io.read_puzzle_file(path)
     prov = p.derive(puzzle, fetch_puzzle.generator_of(path), (puzzle.get("source") or {}).get("acquiredOn"))
     if any(puzzle.get(k) != prov[k] for k in ("source", "solutions", "annotatedBy")):
         moved.append(pid)

@@ -17,7 +17,8 @@ import sys
 
 import annotation
 import puzzle_integrity
-from fetch_puzzle import read_puzzle_file, resolve_puzzle, write_puzzle_file
+from fetch_puzzle import resolve_puzzle, write_puzzle_file
+from puzzle_io import read_puzzle_file
 from reopen_answers import hint_holders
 
 EMPTY = annotation.FEATURE_DEFAULTS

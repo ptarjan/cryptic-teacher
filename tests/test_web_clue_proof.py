@@ -14,6 +14,7 @@ from pathlib import Path
 import _path  # puts tools/ on sys.path
 import annotate_check as AC
 import fetch_puzzle as F
+import puzzle_io
 import validate_annotations as V
 import web_clue_proof as W
 from groups import entry_id
@@ -120,7 +121,7 @@ try:
     src = F.puzzle_paths.find("times-18749")
     path = tmp / src.name
     shutil.copy(src, path)
-    puzzle = F.read_puzzle_file(path)
+    puzzle = puzzle_io.read_puzzle_file(path)
     a = entry_id(puzzle["entries"][0])
     shown = puzzle["entries"][0]["clue"]["text"]
     answer = puzzle["entries"][0]["solution"]

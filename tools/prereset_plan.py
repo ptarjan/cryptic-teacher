@@ -1942,7 +1942,7 @@ def oldest_per_series(queue, pinned, rows, n=OLDEST_PER_SERIES):
     annotated rows included, so annotating them does not pull the next oldest
     up: a set picked from the queue alone slides, and walks every series
     oldest-first."""
-    from fetch_puzzle import cold_solvable
+    from puzzle_io import cold_solvable
     lanes = {}
     for r in rows:
         day = series.puzzle_day(r)
@@ -1969,7 +1969,7 @@ LAST = ["canberra"]
 def row_hold(row):
     """Why the index row alone keeps an unhinted puzzle out of the queue, None when it does not. backlog() leaves
     out exactly these, and print_backlog names them with this reason."""
-    from fetch_puzzle import cold_solvable
+    from puzzle_io import cold_solvable
     if not series.is_cryptic(row["series"]):
         return "not a cryptic series"
     if row.get("numeric"):
@@ -1980,7 +1980,7 @@ def row_hold(row):
         return None
     if row.get("writeupKeyed"):
         return "keyed by a blog whose answers were not all read (provenance.writeup_keyed): mend the reader"
-    return "too few of its clues are held to solve it (fetch_puzzle.cold_solvable)"
+    return "too few of its clues are held to solve it (puzzle_io.cold_solvable)"
 
 
 def rejudged(rows, read=None):
@@ -2009,7 +2009,7 @@ def backlog(rows, annotate_blocked=(), solve_blocked=(), only=(), index=None, kn
     newest first inside each one.
 
     A row without all its answers is in it too, when a model can read enough
-    of its clues to solve it cold (fetch_puzzle.cold_solvable) and that solve
+    of its clues to solve it cold (puzzle_io.cold_solvable) and that solve
     has not failed on these inputs: the burn solves it, then annotates it. The
     clues are the only thing a puzzle must come with; its answers are derived.
     A row that awaits its preamble (puzzle_integrity.awaits_preamble) is left
@@ -2170,7 +2170,7 @@ def print_left_out(held):
 
 def read_listed(pid):
     """The puzzle file of `pid` read, None when it is not held or not readable."""
-    from fetch_puzzle import read_puzzle_file
+    from puzzle_io import read_puzzle_file
     from puzzle_paths import find_listed
     path = find_listed(pid)
     try:
@@ -2819,16 +2819,16 @@ def print_backlog(annotate_blocked, solve_blocked):
 
 
 def blank_lights_asked_again(puzzle):
-    """fetch_puzzle.blank_lights_asked_again: whether a solve may be asked for the blank lights."""
-    import fetch_puzzle
-    return fetch_puzzle.blank_lights_asked_again(puzzle)
+    """puzzle_io.blank_lights_asked_again: whether a solve may be asked for the blank lights."""
+    import puzzle_io
+    return puzzle_io.blank_lights_asked_again(puzzle)
 
 
 def unsolved(pid):
     """Whether the puzzle's file lacks an answer to any entry: the burn solves
     it cold before annotating it. A puzzle held clues-only has no answer yet."""
     import clues_only
-    from fetch_puzzle import read_puzzle_file, withheld_stands
+    from puzzle_io import read_puzzle_file, withheld_stands
     from puzzle_paths import find, resolve_puzzle
     # A filed puzzle wins over a clues-only copy of the same id (a stale reading).
     if not find(pid) and clues_only.find(pid, held_dir()):
@@ -3551,7 +3551,8 @@ def second_look_lights(limit, rows, scan, skip, index_path, lights=float("inf"))
     """[(id, definition lights left)], at most `limit` ids and until `lights` are
     held, for second_look_ids and second_look_bags."""
     import second_look
-    from fetch_puzzle import read_puzzle_file, resolve_puzzle
+    from fetch_puzzle import resolve_puzzle
+    from puzzle_io import read_puzzle_file
     if rows is None:
         rows = index_rows(index_path)
         if not rows:
@@ -3648,7 +3649,7 @@ def nightly_solve(limit, tried, today=None):
 
     A puzzle with too little clue text is not queued, only named on stderr: a grid nobody can read is not a solve
     a model can fail, the fix is fetching the clues again, and queued it would be the newest answerless puzzle every
-    night. The line is fetch_puzzle.cold_solvable, which the burn's queue shares. A puzzle keyed from a blog's
+    night. The line is puzzle_io.cold_solvable, which the burn's queue shares. A puzzle keyed from a blog's
     write-up is neither queued nor named: its blank light is the blog parser's to mend. A partial key
     (solutions.partial, the lights the blog left out on purpose) is queued, and the solve fills only those lights.
 
@@ -3658,7 +3659,8 @@ def nightly_solve(limit, tried, today=None):
     their series' place. A puzzle that is not a cryptic (`style`) goes last of all."""
     import clues_only
     import index_store
-    from fetch_puzzle import clue_index, cold_solvable
+    from fetch_puzzle import clue_index
+    from puzzle_io import cold_solvable
     listed = index_store.listed_rows("puzzles/index.json")
     unsolved_ids = {p["id"] for p in listed if not p.get("hasSolutions")}
     readable = {}  # id -> (present, total), only for puzzles the index flags

@@ -277,10 +277,12 @@ def main(argv):
         print(__doc__.strip())
         return 2
     import fetch_puzzle
+    import puzzle_paths
+    import puzzle_io
     total = 0
     for f in files:
-        path = Path(f) if Path(f).exists() else fetch_puzzle.resolve_puzzle(f)
-        puzzle = fetch_puzzle.read_puzzle_file(path)
+        path = Path(f) if Path(f).exists() else puzzle_paths.resolve_puzzle(f)
+        puzzle = puzzle_io.read_puzzle_file(path)
         before = {groups.entry_id(e): e.get("annotation") for e in puzzle["entries"]}
         ids = stamp(puzzle)
         for i in ids:

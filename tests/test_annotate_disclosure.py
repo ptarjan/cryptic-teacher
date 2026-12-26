@@ -145,7 +145,7 @@ import fetch_puzzle
 import puzzle_paths
 from groups import entry_id
 committed = puzzle_paths.find("sundaytimes-5067")
-held = fetch_puzzle.read_puzzle_file(committed)
+held = puzzle_io.read_puzzle_file(committed)
 lead = next(e for e in held["entries"] if e.get("annotation"))
 reworded, retyped = copy.deepcopy(held), copy.deepcopy(held)
 next(e for e in reworded["entries"] if entry_id(e) == entry_id(lead))["clue"]["text"] = "Invented " + lead["clue"]["text"]

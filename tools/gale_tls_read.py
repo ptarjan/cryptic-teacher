@@ -177,7 +177,8 @@ def unsolved(puzzle):
 def plan_solutions(store=STORE, saved=SAVED):
     """One unit per held puzzle with a blank light and a page of its solution's issue read, not tried at
     SOLVED_VERSION (or with another page to try now)."""
-    from fetch_puzzle import puzzle_path, read_puzzle_file
+    from fetch_puzzle import puzzle_path
+    from puzzle_io import read_puzzle_file
     rows = load_ledger(store)
     done = load_solved(store)
     out = []
@@ -417,7 +418,8 @@ def key_verdict(n, new, found, store=STORE, like=None):
     puzzle of the same blocks among the numbers the page may print (1 to 6 before its own, and n's neighbours)
     is a candidate: not ok when another candidate's clues prove the key better than n's own, and, with
     nothing proving any of it, not filed (key_fit.judge)."""
-    from fetch_puzzle import puzzle_path, read_puzzle_file
+    from fetch_puzzle import puzzle_path
+    from puzzle_io import read_puzzle_file
     import key_fit
     page = load_ledger(store).get(found.get("solutionFrom")) or {}
     top = page.get("number") or n + SOLUTION_LAGS[0]
@@ -438,7 +440,8 @@ def solve_unit(rel, store=STORE, saved=SAVED):
     """Take the solution grid printed in a later issue into the held puzzle `rel` ("tls:solution:N") names
     (a blank light only, as jr.solve_puzzle: refused when the grid's blocks are not the puzzle's or the
     reading does not fit its lights). The solved ledger row appended. Returns "read" or "current"."""
-    from fetch_puzzle import puzzle_path, read_puzzle_file
+    from fetch_puzzle import puzzle_path
+    from puzzle_io import read_puzzle_file
     n = int(rel[len(SOLUTION_PREFIX):])
     names = solution_pages(n, load_ledger(store))
     last = load_solved(store).get(n) or {}

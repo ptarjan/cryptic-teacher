@@ -74,7 +74,7 @@ alert() { echo "$*" >>"$ALERTS"; }
 PYTHONPATH=tools python3 - "$A" "$B" <<'PY'
 import json, sys
 from pathlib import Path
-import fetch_puzzle as fetcher
+import fetch_puzzle as fetcher, puzzle_io
 from groups import entry_id
 
 from json_merge import dump_lines
@@ -128,7 +128,7 @@ check "after B's discard the tree is clean" "" "$(git status --porcelain)"
 check "no alert" "" "$(cat "$ALERTS" 2>/dev/null)"
 
 bad=$(PYTHONPATH=tools python3 - <<'PY'
-import fetch_puzzle as fetcher
+import fetch_puzzle as fetcher, puzzle_io
 from groups import entry_id
 
 bad = []
@@ -136,8 +136,8 @@ for (pid, eid), (_served, printed, _why) in fetcher.SOURCE_CLUE_WRONG.items():
     path = fetcher.puzzle_paths.find(pid)
     if path is None:
         continue
-    shown = {entry_id(e): e["clue"]["text"] for e in fetcher.read_puzzle_file(path)["entries"]}
-    if fetcher.clue_words(shown.get(eid)) != fetcher.clue_words(printed):
+    shown = {entry_id(e): e["clue"]["text"] for e in puzzle_io.read_puzzle_file(path)["entries"]}
+    if puzzle_io.clue_words(shown.get(eid)) != puzzle_io.clue_words(printed):
         bad.append(f"{pid} {eid}")
 print(" ".join(bad) or "none")
 PY

@@ -180,18 +180,18 @@ def self_test_mostly(sw, rows, cl, tmp):
             bad.append(("mostly_answered", pair))
     # answered_count reads the puzzle file (a scan-filed puzzle lists no blanks) and counts only the source's answers.
     import puzzle_paths
-    import fetch_puzzle
-    saved_find, saved_read = puzzle_paths.find, fetch_puzzle.read_puzzle_file
+    import puzzle_io
+    saved_find, saved_read = puzzle_paths.find, puzzle_io.read_puzzle_file
     ent = lambda n, sol: {"number": n, "direction": "across", "solution": sol}
     files = {"a-1": {"id": "a-1", "entries": [ent(1, "ABC"), ent(2, ""), ent(3, "DEF"), ent(4, "GHI")]},
              "a-2": {"id": "a-2", "entries": []}}
     puzzle_paths.find = lambda pid: pid if pid in files else None
-    fetch_puzzle.read_puzzle_file = lambda path: files[path]
+    puzzle_io.read_puzzle_file = lambda path: files[path]
     try:
         if wrong(sw.answered_count("a-1") != (3, 4) or sw.answered_count("a-2") is not None or sw.answered_count("a-9") is not None):
             bad.append(("answered_count", sw.answered_count("a-1"), sw.answered_count("a-2"), sw.answered_count("a-9")))
     finally:
-        puzzle_paths.find, fetch_puzzle.read_puzzle_file = saved_find, saved_read
+        puzzle_paths.find, puzzle_io.read_puzzle_file = saved_find, saved_read
     return [(b if isinstance(b, tuple) else (b,)) for b in bad]
 
 

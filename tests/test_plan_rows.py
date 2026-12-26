@@ -25,6 +25,7 @@ import clue_index
 import clues_only
 import code_reach
 import fetch_puzzle
+import puzzle_io
 import indicator_cover
 import plan_rows
 import prereset_plan
@@ -49,8 +50,8 @@ IDS = ("cyclops-820", "cryptic-24331", "timesjumbo-1423", "cryptic-23801")
 real = [fetch_puzzle.resolve_puzzle(pid) for pid in IDS]
 for p in real:
     check(f"{p.stem}: the raw file states the facts its view does",
-          showcase.printed_facts(fetch_puzzle.read_puzzle_file(p)),
-          showcase.printed_facts(fetch_puzzle.read_puzzle_view(p)))
+          showcase.printed_facts(puzzle_io.read_puzzle_file(p)),
+          showcase.printed_facts(puzzle_io.read_puzzle_view(p)))
 # --- the cover reads the posts of the puzzles it is asked about, and of no other ---
 lexicon = json.loads(indicator_cover.INDICATORS.read_text(encoding="utf-8"))
 posts = {pid: blog_store.row_of_id(pid) for pid in IDS}
@@ -128,7 +129,7 @@ try:
     lex = json.loads(indicator_cover.INDICATORS.read_text(encoding="utf-8"))
     linked = indicator_cover.linked_pairs(lex)
     check("the showcase's facts and the cover's pairs read no file the rows hold", read, [])
-    full = [showcase.facts(fetch_puzzle.read_puzzle_view(p), m) for p, m in zip(files, index["puzzles"])]
+    full = [showcase.facts(puzzle_io.read_puzzle_view(p), m) for p, m in zip(files, index["puzzles"])]
     check("the facts are those the page build gathers, but the marks",
           facts, [{k: v for k, v in f.items() if k != "marks"} for f in full])
     check("the linked pairs are those the annotations' indicators give", linked, linked_directly(lex, files))

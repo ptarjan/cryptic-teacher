@@ -55,7 +55,7 @@ alert() { echo "$*" >>"$ALERTS"; }
 PYTHONPATH=tools python3 - "$PID" <<'PY'
 import json, sys
 from pathlib import Path
-import fetch_puzzle as fetcher
+import fetch_puzzle as fetcher, puzzle_io
 from groups import entry_id
 
 pid = sys.argv[1]
@@ -96,15 +96,15 @@ check "no alert" "" "$(cat "$ALERTS" 2>/dev/null)"
 
 out=$(PYTHONPATH=tools python3 - "$PID" <<'PY'
 import sys
-import fetch_puzzle as fetcher
+import fetch_puzzle as fetcher, puzzle_io
 from groups import entry_id
 
 pid = sys.argv[1]
 shown = {entry_id(e): e["clue"]["text"]
-         for e in fetcher.read_puzzle_file(fetcher.puzzle_paths.find(pid))["entries"]}
+         for e in puzzle_io.read_puzzle_file(fetcher.puzzle_paths.find(pid))["entries"]}
 rows = {e: printed for (p, e), (_s, printed, _w) in fetcher.SOURCE_CLUE_WRONG.items() if p == pid}
 bad = [e for e, printed in rows.items()
-       if fetcher.clue_words(shown.get(e)) != fetcher.clue_words(printed)]
+       if puzzle_io.clue_words(shown.get(e)) != puzzle_io.clue_words(printed)]
 print("KEPT", len(rows))
 print("BAD", " ".join(bad) or "none")
 print("NEW", sum(p == "times-99999" for p, _ in fetcher.SOURCE_CLUE_WRONG))

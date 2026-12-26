@@ -35,7 +35,8 @@ import provenance
 import puzzle_integrity
 import puzzle_paths
 import reprints
-from fetch_puzzle import grade_model_fill, is_book, read_puzzle_file, write_puzzle_file
+from fetch_puzzle import grade_model_fill, is_book, write_puzzle_file
+from puzzle_io import read_puzzle_file
 
 
 #: A model fill and the paper's key may differ in this many lights; the key wins (reprints.MAX_DIFFERING).

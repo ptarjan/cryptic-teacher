@@ -79,7 +79,7 @@ def due_clues(puzzle):
     """How many clues a run on this puzzle writes, when it is a tail worth
     bagging; None when it is not. Its preamble and theme clue keep it whole."""
     import annotate_check
-    from fetch_puzzle import puzzle_is_solved
+    from puzzle_io import puzzle_is_solved
     if puzzle.get("preamble") or puzzle.get("themeClue") or puzzle.get("cluesUnplaced"):
         return None
     if not puzzle_is_solved(puzzle):
@@ -116,7 +116,8 @@ def shape_clues(pid):
     None when its file will not read."""
     import annotate_check
     import shape_queue
-    from fetch_puzzle import read_puzzle_file, resolve_puzzle
+    from fetch_puzzle import resolve_puzzle
+    from puzzle_io import read_puzzle_file
     try:
         puzzle = read_puzzle_file(resolve_puzzle(pid))
         flagged = shape_queue.flagged(puzzle)
@@ -178,7 +179,8 @@ def row_outdated(row):
 
 def file_due(pid):
     """due_clues of pid's file, None when it will not read."""
-    from fetch_puzzle import read_puzzle_file, resolve_puzzle
+    from fetch_puzzle import resolve_puzzle
+    from puzzle_io import read_puzzle_file
     try:
         return due_clues(read_puzzle_file(resolve_puzzle(pid)))
     except (SystemExit, OSError, ValueError, KeyError):
@@ -192,7 +194,8 @@ def tail_due(pid, row, runs, resume_dir):
         return None
     if (runs / f"{pid}.sid").exists() or (resume_dir / f"ct-prereset-{pid}.resume").exists():
         return None
-    from fetch_puzzle import read_puzzle_file, resolve_puzzle
+    from fetch_puzzle import resolve_puzzle
+    from puzzle_io import read_puzzle_file
     try:
         return due_clues(read_puzzle_file(resolve_puzzle(pid)))
     except (SystemExit, OSError, ValueError, KeyError):
@@ -227,7 +230,8 @@ def bag_of(leader, queue, rows, runs, resume_dir, target=BAG_TARGET, due=tail_du
 def lacks_answer(pid):
     """Whether puzzle pid has a light sent back to be solved again that a bag may answer."""
     import apply_solution
-    from fetch_puzzle import read_puzzle_file, resolve_puzzle
+    from fetch_puzzle import resolve_puzzle
+    from puzzle_io import read_puzzle_file
     try:
         return bool(apply_solution.reopened_lights(read_puzzle_file(resolve_puzzle(pid))))
     except (SystemExit, OSError, ValueError, KeyError, TypeError):
@@ -327,7 +331,8 @@ def field_clues(pid):
     """How many clues of pid a field backfill run (CT_BACKFILL_FIELD, the pool's field) has
     due, by its file; 0 when it will not read."""
     import annotate_check
-    from fetch_puzzle import read_puzzle_file, resolve_puzzle
+    from fetch_puzzle import resolve_puzzle
+    from puzzle_io import read_puzzle_file
     try:
         return len(annotate_check.field_due(read_puzzle_file(resolve_puzzle(pid))))
     except (SystemExit, OSError, ValueError, KeyError):

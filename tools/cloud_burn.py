@@ -294,7 +294,7 @@ def home_only(pid):
     import corroborate
     import kept_fill
     import puzzle_paths
-    from fetch_puzzle import read_puzzle_file
+    from puzzle_io import read_puzzle_file
 
     import clues_only
     path = puzzle_paths.find(pid)
@@ -1212,7 +1212,8 @@ def put_hints(pid, folder, by, partial):
     and not copied. Returns why nothing was written, or ""."""
     import annotate_check
     import apply_annotations
-    from fetch_puzzle import read_puzzle_file, resolve_puzzle
+    from fetch_puzzle import resolve_puzzle
+    from puzzle_io import read_puzzle_file
     path = resolve_puzzle(pid)
     pending, ann = annotate_check.default_input(path), folder / "ann" / f"{pid}.json"
     if not ann.exists():

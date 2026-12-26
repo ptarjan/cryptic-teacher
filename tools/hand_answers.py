@@ -32,7 +32,8 @@ import file_blog_puzzles
 import provenance
 import puzzle_integrity
 import puzzle_paths
-from fetch_puzzle import read_puzzle_file, write_puzzle_file
+from fetch_puzzle import write_puzzle_file
+from puzzle_io import read_puzzle_file
 from groups import cells, entry_id, unaltered_answer
 
 LINE = re.compile(r"^(?P<id>[a-z]+-[\w.-]+)\s+(?P<num>\d+)\s*(?P<dir>[ADad]|across|down)\s+(?P<word>[A-Za-z][A-Za-z '\-]*)$", re.I)

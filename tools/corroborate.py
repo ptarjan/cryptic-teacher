@@ -995,13 +995,15 @@ def corroborate(puzzle, sources=None, ledger=None):
 
 def sweep(write=False):
     import fetch_puzzle
+    import puzzle_paths
+    import puzzle_io
     per_source = Counter()
     fields = Counter()
     lost = Counter()
     decided = Counter()
     shown, misfiled = [], []
-    for path in fetch_puzzle.puzzle_files():
-        puzzle = fetch_puzzle.read_puzzle_file(path)
+    for path in puzzle_paths.puzzle_files():
+        puzzle = puzzle_io.read_puzzle_file(path)
         if not series_meta.of(puzzle) or not all(
                 "position" in e and e.get("length") for e in puzzle.get("entries") or [None]):
             continue
@@ -1060,9 +1062,10 @@ def main(argv=None):
         download_georgeho()
     if args.sweep:
         return sweep(write=args.apply)
-    import fetch_puzzle
+    import puzzle_paths
+    import puzzle_io
     for pid in args.puzzles:
-        puzzle = fetch_puzzle.read_puzzle_file(fetch_puzzle.resolve_puzzle(pid))
+        puzzle = puzzle_io.read_puzzle_file(puzzle_paths.resolve_puzzle(pid))
         for d in resolve(puzzle):
             print(describe(puzzle["id"], d), "=>", d.rule, d.winner)
 

@@ -442,7 +442,7 @@ finally:
 # tools/snitch_report.py read, rates a file as score() and raw() rate it,
 # cold and warm, and carries the fields those reports read off the file.
 from types import SimpleNamespace
-from fetch_puzzle import puzzle_is_annotated, read_puzzle_view
+from puzzle_io import puzzle_is_annotated, read_puzzle_view
 real = sorted(Path("puzzles").resolve().glob("*/*/*-[0-9]*.json"))
 sample = real[::max(1, len(real) // 60)]
 ctx = SimpleNamespace(rank=difficulty.ranks(), base=difficulty.load_baseline(),

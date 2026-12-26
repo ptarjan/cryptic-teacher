@@ -40,7 +40,7 @@ echo "the index counts the clues a solver can read, per puzzle"
 out=$(python3 - <<'EOF'
 import sys
 sys.path.insert(0, "tools")
-from fetch_puzzle import clue_coverage
+from puzzle_io import clue_coverage
 p = {"entries": [{"clue": {"text": "Vehicle for a comeback", "enumeration": "3"}},    # readable
                  {"clue": {"enumeration": "8", "missing": True}},       # printed blank
                  {"clue": {"text": "␣␣ 9", "enumeration": "5"}}]}        # bare cross-reference
@@ -64,7 +64,7 @@ sys.path.insert(0, "tools")
 import puzzle_paths
 puzzle_paths.PUZZLE_DIR = Path(sys.argv[1]) / "puzzles"
 import fetch_puzzle as F
-from fetch_puzzle import read_puzzle_file
+from puzzle_io import read_puzzle_file
 
 
 def put(p):

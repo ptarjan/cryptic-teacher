@@ -32,7 +32,8 @@ import preamble_grants
 import puzzle_paths
 import puzzle_schema
 from enumeration import printed
-from fetch_puzzle import read_puzzle_file, write_puzzle_file
+from fetch_puzzle import write_puzzle_file
+from puzzle_io import read_puzzle_file
 from groups import entry_id
 
 ASK = """A cryptic crossword's preamble may change the rules for some of its clues. Say which of these it does:

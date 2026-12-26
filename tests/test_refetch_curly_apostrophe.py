@@ -21,8 +21,9 @@ REPO = Path(__file__).resolve().parent.parent
 import _path  # puts tools/ on sys.path
 os.chdir(REPO)
 import fetch_puzzle as fetcher
+import puzzle_io
 
-old = fetcher.read_puzzle_file(fetcher.resolve_puzzle("cryptic-30140"))
+old = puzzle_io.read_puzzle_file(fetcher.resolve_puzzle("cryptic-30140"))
 fresh = copy.deepcopy(old)
 for e in fresh["entries"]:
     e.pop("annotation", None)
@@ -54,7 +55,7 @@ ann = {"definitions": [{"text": "Doubt — in making signs… perhaps", "at": 0}
 for served in ("Doubt – in making signs... perhaps", "Doubt -- in making signs... perhaps"):
     stored, page = one(STORED, annotation=copy.deepcopy(ann)), one(served)
     fetcher.merge_annotations(page, stored)
-    got = fetcher.drop_stale_annotations(page, fetcher.written_against(stored))["entries"][0]
+    got = fetcher.drop_stale_annotations(page, puzzle_io.written_against(stored))["entries"][0]
     if got["clue"]["text"] != STORED or got.get("annotation") != ann:
         print(f"FAIL: {served!r} re-fetched as {got}")
         sys.exit(1)
@@ -69,7 +70,7 @@ changed = one(STORED)
 changed["entries"][0]["solution"] = "WANDERED"
 for what, page, want in (("the same clue", one(STORED), True), ("a reworded clue", one("Doubt in signs"), False),
                          ("a changed answer", changed, False)):
-    if fetcher.withheld_stands(refetched(page)) != want:
+    if puzzle_io.withheld_stands(refetched(page)) != want:
         print(f"FAIL: {what} re-fetched, withheld should be {want}")
         sys.exit(1)
     print(f"ok: {what} re-fetched, withheld {want}")

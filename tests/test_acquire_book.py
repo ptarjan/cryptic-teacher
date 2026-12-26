@@ -196,7 +196,7 @@ else:
     print("part 3: the five known-good puzzles, filed unsolved, against puzzles/")
     sys.path.insert(0, "tools")
     from acquire_book import file_unsolved
-    import fetch_puzzle
+    import puzzle_io
     import provenance
     import puzzle_paths
     import series
@@ -220,8 +220,8 @@ else:
             if path is None:
                 fail(f"{pid}: could not be filed — {problems[0]}")
                 continue
-            mine = fetch_puzzle.read_puzzle_file(path)
-            corpus = fetch_puzzle.read_puzzle_file(puzzle_paths.find(pid))
+            mine = puzzle_io.read_puzzle_file(path)
+            corpus = puzzle_io.read_puzzle_file(puzzle_paths.find(pid))
             if any(e.get("solution") is not None for e in mine["entries"]):
                 fail(f"{pid}: filed with answers; --unsolved must file none")
             if provenance.solution_detail(mine):

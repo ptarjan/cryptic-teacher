@@ -19,7 +19,8 @@ import json
 import os
 import re
 
-from fetch_puzzle import puzzle_files, read_puzzle_view  # one glob, one reader
+from fetch_puzzle import puzzle_files  # one glob, one reader
+from puzzle_io import read_puzzle_view  # one glob, one reader
 from groups import entry_id
 import downloads
 

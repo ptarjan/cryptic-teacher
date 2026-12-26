@@ -317,7 +317,8 @@ def needs(asked, pids):
     import provenance
     import second_look
     import validate_annotations
-    from fetch_puzzle import read_puzzle_file, resolve_puzzle
+    from fetch_puzzle import resolve_puzzle
+    from puzzle_io import read_puzzle_file
     made = {text for text, call in second_look.made_calls(asked).items() if isinstance(call.get("reply"), str)}
     out, reread = [], {}
     for pid in pids:

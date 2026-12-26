@@ -433,7 +433,7 @@ def convert(data, date):
     import enumeration
     import reconstruct_grid as rg
     import series as series_meta
-    from fetch_puzzle import flatten_clue
+    from puzzle_io import flatten_clue
 
     number = number_of(data)
     if not number:

@@ -12,7 +12,7 @@ find_listed below and writes tools/data/solver_picks.json,
     {blog or CTC: {series: {number: ["12-across", "3-down", ...]}}}
 
 clue ids only. Commenters' names are read to count a person once, and are never
-written. fetch_puzzle.browser_annotation adds `pick: true` to a picked clue's
+written. shims.browser_annotation adds `pick: true` to a picked clue's
 annotation at build, and the page draws it with the Nice clue mark, at the
 walkthrough step that already gives the answer, so it cannot tip off a solver.
 

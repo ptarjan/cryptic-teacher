@@ -19,7 +19,8 @@ from collections import Counter
 from pathlib import Path
 
 import downloads
-from fetch_puzzle import puzzle_is_solved, read_puzzle_file, write_puzzle_file
+from fetch_puzzle import write_puzzle_file
+from puzzle_io import puzzle_is_solved, read_puzzle_file
 from groups import entry_id
 
 CACHE = downloads.ROOT / "tls"

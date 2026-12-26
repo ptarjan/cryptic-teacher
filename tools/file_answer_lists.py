@@ -120,6 +120,7 @@ import downloads
 import enumeration
 import fetch_anagrammer
 import fetch_puzzle
+import puzzle_io
 import fetch_telegraph
 import file_blog_puzzles
 import file_cryptonite as fc
@@ -129,7 +130,8 @@ import puzzle_paths
 import reconstruct_grid as rg
 import repair_cryptonite as rc
 import series as series_meta
-from fetch_puzzle import puzzle_path, read_puzzle_file, write_puzzle_file
+from fetch_puzzle import puzzle_path, write_puzzle_file
+from puzzle_io import read_puzzle_file
 from file_georgeho_puzzles import blog_answers, count_of
 
 TOOL = "tools/file_answer_lists.py"
@@ -707,7 +709,7 @@ def judge(page, held, rivals, dated, distrusted):
     no = lambda why: (None, None, None, None, why)
     if (series, day.year) in distrusted:
         return no("that year's pages disagree with our held puzzles")
-    if any(not w or not fetch_puzzle.has_words(c) for c, _, w, _ in rows):
+    if any(not w or not puzzle_io.has_words(c) for c, _, w, _ in rows):
         return no("a row lacks its clue or answer")
     if any(SEE.match(r[0]) for r in rows):
         return no("a linked answer, whose count the page does not say")

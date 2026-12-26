@@ -86,8 +86,8 @@ import urllib.error
 from pathlib import Path
 
 import puzzle_paths
-from fetch_puzzle import (convert, http_bytes, puzzle_is_solved,
-                          puzzle_path, reindex_changed, write_puzzle_file)
+from fetch_puzzle import convert, http_bytes, puzzle_path, reindex_changed, write_puzzle_file
+from puzzle_io import puzzle_is_solved
 import series as series_meta
 
 WAYBACK_URL = ("https://web.archive.org/web/{year}id_/"

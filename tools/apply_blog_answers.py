@@ -51,7 +51,8 @@ import lean_tables
 import parse_timesforthetimes as ptt
 import provenance
 from validate_base import letters as _letters
-from fetch_puzzle import read_puzzle_file, reindex_from_deploy_once, write_puzzle_file
+from fetch_puzzle import reindex_from_deploy_once, write_puzzle_file
+from puzzle_io import read_puzzle_file
 from groups import entry_id, unaltered_answer
 
 API = "https://timesforthetimes.co.uk/wp-json/wp/v2/posts"

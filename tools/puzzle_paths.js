@@ -63,7 +63,7 @@ function find(id, dir = PUZZLE_DIR) {
 }
 
 // The puzzle in `file` as the browser reads it: the generated shim
-// (puzzles/<id>.js, built by fetch_puzzle.browser_puzzle), where the file's
+// (puzzles/<id>.js, built by shims.browser_puzzle), where the file's
 // name, series, type, answer, indicators, linkWords, blocks and assembly are
 // derived (annotation.view_puzzle). A node tool that reads those fields reads
 // them from here, never from the source JSON, which stores none of them. A

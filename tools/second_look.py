@@ -334,7 +334,8 @@ def ask_ahead(pids, path, ask=call_claude):
     """Make the calls the looks at `pids` will want (together()), and leave each puzzle's text and reply (or why it
     failed) in `path`. One `path` already holds a reply to, from the cloud session that solved the puzzle, is not
     made again. No puzzle's file is touched. One that cannot be read, or has no light to look at, has none."""
-    from fetch_puzzle import read_puzzle_file, resolve_puzzle
+    from fetch_puzzle import resolve_puzzle
+    from puzzle_io import read_puzzle_file
     made, texts = {t: c for t, c in made_calls(path).items() if isinstance(c.get("reply"), str)}, []
     for pid in pids:
         try:
@@ -442,7 +443,7 @@ def published(pid):
     all), so its flagged lights may be blanked and solved again; a published
     one is never blanked, since a blank light makes it unsolved on the site.
     An error reading HEAD says published: the safe side."""
-    from fetch_puzzle import puzzle_is_solved
+    from puzzle_io import puzzle_is_solved
     try:
         head = committed_puzzle(pid)
         return head is not None and bool(puzzle_is_solved(head))
@@ -483,7 +484,8 @@ def second_look_bag(pids, via="live", ask=call_claude, reps_out=None):
     its answers stay (see published()). `reps_out`, a dict, gets each puzzle's
     report (checked, failed, ...) for a caller that must tell a call that failed
     from one with nothing flagged."""
-    from fetch_puzzle import read_puzzle_file, resolve_puzzle, write_puzzle_file
+    from fetch_puzzle import resolve_puzzle, write_puzzle_file
+    from puzzle_io import read_puzzle_file
     loaded, reps = [], {}
     for pid in pids:
         try:

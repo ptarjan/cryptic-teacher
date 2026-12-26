@@ -28,7 +28,8 @@ import os
 import shutil
 import time
 from pathlib import Path
-from fetch_puzzle import read_puzzle_view, resolve_puzzle
+from fetch_puzzle import resolve_puzzle
+from puzzle_io import read_puzzle_view
 from groups import entry_id
 from json_merge import dump_lines
 from solve_packet import crossing_map, label

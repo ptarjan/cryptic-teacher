@@ -20,6 +20,7 @@ import apply_annotations as A
 import annotate_check as AC
 import annotation
 import fetch_puzzle as F
+import puzzle_io
 import groups
 from _check import indented as check, fails
 from _draft import step
@@ -29,10 +30,10 @@ A.TOOLS = tmp            # the view and the _ann file, away from the real tools/
 import shape_queue; shape_queue.PATH = tmp / "none.json"   # not the live re-annotation list
 try:
     for src in F.puzzle_files():
-        puzzle = F.read_puzzle_file(src)
+        puzzle = puzzle_io.read_puzzle_file(src)
         cont = groups.leader_of(puzzle["entries"])
         clues = [e for e in puzzle["entries"] if groups.entry_id(e) not in cont]
-        if len(clues) >= 6 and F.puzzle_is_annotated(puzzle) and all(e.get("annotation") for e in clues):
+        if len(clues) >= 6 and puzzle_io.puzzle_is_annotated(puzzle) and all(e.get("annotation") for e in clues):
             break
     path = tmp / src.name
     annotation.drop_retired_flags(puzzle)     # the corpus copy may still carry the retired flag a write drops
@@ -42,13 +43,13 @@ try:
     a, b, c = (groups.entry_id(e) for e in clues[:3])
 
     # A data fix cleared a and b.
-    p = F.read_puzzle_file(path)
+    p = puzzle_io.read_puzzle_file(path)
     for e in p["entries"]:
         if groups.entry_id(e) in (a, b):
             del e["annotation"]
     F.write_puzzle_file(path, p)
     before = {groups.entry_id(e): json.dumps(e.get("annotation"), sort_keys=True)
-              for e in F.read_puzzle_file(path)["entries"]}
+              for e in puzzle_io.read_puzzle_file(path)["entries"]}
 
     row = F.index_row(path)
     check("index counts the missing clues", row.get("unannotated") == 2 and not row["annotated"])
@@ -56,7 +57,7 @@ try:
     view = json.loads(AC.write_view(path).read_text())
     check("view names only the missing entries", view.get("annotateOnly") == [a, b])
     check("view drops the unlinked others' annotations", "existingAnnotations" not in view)
-    check("view is a line per entry", len(view["entries"]) == len(F.read_puzzle_file(path)["entries"])
+    check("view is a line per entry", len(view["entries"]) == len(puzzle_io.read_puzzle_file(path)["entries"])
           and all(l.count(" | ") >= 3 for l in view["entries"]))
     check("view says no _ann file yet", view["annotationsFile"].startswith("no "))
 
@@ -65,7 +66,7 @@ try:
     check("only the listed ids are filled in", step("fill_missing", path, pending) == [b])
     A.apply(path, json.loads(pending.read_text()), by="human")
     after = {groups.entry_id(e): json.dumps(e.get("annotation"), sort_keys=True)
-             for e in F.read_puzzle_file(path)["entries"]}
+             for e in puzzle_io.read_puzzle_file(path)["entries"]}
     check("the missing entry is written", json.loads(after[a]) == full[a])
     check("every other annotation is byte-identical",
           all(after[k] == before[k] for k in before if k != a))
@@ -75,7 +76,7 @@ try:
     check("the list survives the rewrite", json.loads(AC.view_path(path).read_text())["annotateOnly"] == [a, b])
     redo = copy.deepcopy(full[a]); redo["explanation"] = {**redo.get("explanation", {}), "walkthrough": "again"}
     A.apply(path, {a: redo, b: None}, by="human")
-    check("a written entry can be rewritten", next(e for e in F.read_puzzle_file(path)["entries"]
+    check("a written entry can be rewritten", next(e for e in puzzle_io.read_puzzle_file(path)["entries"]
                                                    if groups.entry_id(e) == a)["annotation"] == redo)
 
     changed = copy.deepcopy(full[c]); changed["explanation"] = {"walkthrough": "rewritten"}
@@ -91,18 +92,18 @@ try:
     # clue that passes is still written; without partial the same input refuses.
     bad = copy.deepcopy(full[a]); bad["wordplay"] = {"op": "no_such_op"}
     good = copy.deepcopy(full[b]) if full[b] else None
-    was_a = json.dumps(next(e for e in F.read_puzzle_file(path)["entries"] if groups.entry_id(e) == a)["annotation"], sort_keys=True)
+    was_a = json.dumps(next(e for e in puzzle_io.read_puzzle_file(path)["entries"] if groups.entry_id(e) == a)["annotation"], sort_keys=True)
     try:
         A.apply(path, {a: bad, b: good}, by="human")
         check("a failing clue refuses the file without partial", False)
     except SystemExit as err:
         check("a failing clue refuses the file without partial", str(err).startswith("apply_annotations") and f"{a}:" in str(err))
     A.apply(path, {a: bad, b: good}, by="human", partial=True)
-    now_a = json.dumps(next(e for e in F.read_puzzle_file(path)["entries"] if groups.entry_id(e) == a)["annotation"], sort_keys=True)
+    now_a = json.dumps(next(e for e in puzzle_io.read_puzzle_file(path)["entries"] if groups.entry_id(e) == a)["annotation"], sort_keys=True)
     check("partial leaves the failing clue as it was", now_a == was_a)
 
     # Another fix clears c mid-run: it joins the list rather than being frozen out.
-    p = F.read_puzzle_file(path)
+    p = puzzle_io.read_puzzle_file(path)
     del next(e for e in p["entries"] if groups.entry_id(e) == c)["annotation"]
     F.write_puzzle_file(path, p)
     AC.write_view(path)
@@ -111,7 +112,7 @@ try:
 
     # A run that started on an unannotated puzzle stays on the whole puzzle.
     AC.view_path(path).unlink()
-    p = F.read_puzzle_file(path)
+    p = puzzle_io.read_puzzle_file(path)
     for e in p["entries"]:
         e.pop("annotation", None)
     F.write_puzzle_file(path, p)
@@ -148,7 +149,7 @@ try:
     check("a puzzle missing a hint has work",
           not AC.nothing_due({**api, "entries": copy.deepcopy(done) + [entry(7, "More")]}))
     # A further clue a light starts (alsoLeads) is owed a hint like a light, no more: one with no words
-    # is nobody's to write (fetch_puzzle.unannotated is the one test, annotate_check asks it).
+    # is nobody's to write (puzzle_io.unannotated is the one test, annotate_check asks it).
     shared = copy.deepcopy(done)
     shared[0]["alsoLeads"] = [{"clue": {"text": "", "enumeration": "5"}}]
     check("a blank further clue is not due", AC.nothing_due({**api, "entries": shared}))
@@ -199,7 +200,7 @@ try:
     shutil.copy(F.puzzle_paths.find("ftcryptic-8476"), ft)
     def seven_down(p):
         return next(e for e in p["entries"] if groups.entry_id(e) == "7-down")
-    held = F.read_puzzle_file(ft)
+    held = puzzle_io.read_puzzle_file(ft)
     debris = copy.deepcopy(seven_down(held))
     debris["clue"]["text"] = "Jotter Pad " + debris["clue"]["text"]
     plain = copy.deepcopy(debris["annotation"])
@@ -208,12 +209,12 @@ try:
     held["entries"] = [debris if groups.entry_id(e) == "7-down" else e for e in held["entries"]]
     def rewrite(text, ann=None):
         ft.write_text(json.dumps(held, indent=1))
-        p = F.read_puzzle_file(ft)
+        p = puzzle_io.read_puzzle_file(ft)
         seven_down(p)["clue"]["text"] = text
         if ann is not None:
             seven_down(p)["annotation"] = ann
         F.write_puzzle_file(ft, p)
-        return F.read_puzzle_file(ft)
+        return puzzle_io.read_puzzle_file(ft)
     clean = "Bring a well qualified person in with all speed"
     out = rewrite(clean)
     check("a carried annotation quoting words the new clue lacks is dropped",
@@ -232,7 +233,7 @@ try:
     # The burn ships the clues that validate and drops only the ones that do
     # not (tools/drop_failed_clues.py; puzzle_worker.sh _worker_finish).
     import copy, drop_failed_clues as D, validate_annotations as V
-    whole = F.read_puzzle_file(src)
+    whole = puzzle_io.read_puzzle_file(src)
     annotation.drop_retired_flags(whole)      # as `full` was read
     bad = copy.deepcopy(whole)
     by_id = {groups.entry_id(e): e for e in bad["entries"]}

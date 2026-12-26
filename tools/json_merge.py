@@ -192,7 +192,7 @@ def is_backlog(held):
 
 #: Entry keys that are one value per clue, never spliced: two different values
 #: keep %A's. `annotationWithheld` ({why, clue}) is the run's reason for a clue
-#: it left without an annotation (fetch_puzzle.withheld_stands: it stands only
+#: it left without an annotation (puzzle_io.withheld_stands: it stands only
 #: while the entry holds no annotation), so annotated_for_clue drops it from any
 #: entry the merge leaves annotated.
 ONE_VALUE = ("annotation", "annotationWithheld")

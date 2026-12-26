@@ -823,7 +823,7 @@ def answers_from(path, number, sol):
     when every light is read and every crossing agrees, else (None, why)."""
     import apply_solution
     import trove_solution_ocr as tso
-    from fetch_puzzle import read_puzzle_file
+    from puzzle_io import read_puzzle_file
     puzzle = read_puzzle_file(path)
     (CACHE / "solution").mkdir(parents=True, exist_ok=True)
     sol.save(CACHE / "solution" / f"{number}.png")
@@ -854,7 +854,7 @@ def backfill(log=print, only=None, retry_failed=False):
     """File every listed TLS issue not held, oldest first, each as its own commit; and fill the answers
     the page prints for the issue SOLUTION_LAG back. Skips what STATE says 404ed or failed
     (retry_failed: the failures again); `only` limits to those numbers. Prints the counts."""
-    from fetch_puzzle import puzzle_is_solved, read_puzzle_file
+    from puzzle_io import puzzle_is_solved, read_puzzle_file
     from PIL import Image
     state = json.loads(STATE.read_text()) if STATE.exists() else {}
     state = {"404": state.get("404", []), "failed": state.get("failed", {}), "answered": state.get("answered", []),

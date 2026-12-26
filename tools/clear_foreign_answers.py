@@ -18,7 +18,8 @@ from pathlib import Path
 
 import puzzle_paths
 from clear_weak_fills import clear
-from fetch_puzzle import read_puzzle_file, write_puzzle_file
+from fetch_puzzle import write_puzzle_file
+from puzzle_io import read_puzzle_file
 from groups import entry_id
 
 

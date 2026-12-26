@@ -265,10 +265,12 @@ class Needs(unittest.TestCase):
         import annotate_check
         import fetch_puzzle
         import provenance
+        import puzzle_io
         import second_look
         import validate_annotations
         puzzle = {"id": "times-1", "source": {"retrievedFrom": channel}}
-        with mock.patch.multiple(fetch_puzzle, resolve_puzzle=lambda pid: pid, read_puzzle_file=lambda path: puzzle), \
+        with mock.patch.object(fetch_puzzle, "resolve_puzzle", lambda pid: pid), \
+             mock.patch.object(puzzle_io, "read_puzzle_file", lambda path: puzzle), \
              mock.patch.multiple(second_look, settle=lambda p: (p, []), definition_lights=lambda p: list(lights),
                                  prompt_text=lambda p, e: "the text", made_calls=lambda path: made), \
              mock.patch.object(provenance, "OCR_CHANNELS", {"scan"}), \

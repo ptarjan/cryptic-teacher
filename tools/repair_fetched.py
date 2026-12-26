@@ -125,7 +125,6 @@ import contextlib
 import copy
 import re
 import json
-import re
 import subprocess
 import sys
 from collections import Counter
@@ -135,6 +134,8 @@ from pathlib import Path
 
 import enumeration
 import fetch_puzzle as fetcher  # the rules being applied live there
+import puzzle_io
+import shims
 import groups
 import lesson_checks
 import link_see_pointers
@@ -238,7 +239,7 @@ def restore_word_breaks(puzzle):
                 ann["spelling"] = said
         restored.append((eid, was, e["clue"]["enumeration"]))
         done.append(e)
-    fetcher.enumeration_separators(done)
+    puzzle_io.enumeration_separators(done)
     return restored
 
 
@@ -256,7 +257,7 @@ def write_breaks(path=None):
     (answers settled, answers mixed)."""
     seen = {}
     for p in fetcher.puzzle_files():
-        puzzle = fetcher.read_puzzle_file(p)
+        puzzle = puzzle_io.read_puzzle_file(p)
         if read_by_archive_filer(puzzle):
             continue
         for e in puzzle.get("entries") or ():
@@ -388,7 +389,7 @@ def pointer_tails(puzzle):
             tail = by_id.get(gid)
             clue = (tail or {}).get("clue")
             if (gid == lead_id or tail is None or not isinstance(clue, dict) or clue.get("countFrom") != "grid"
-                    or gid in groups.self_clued(h) or fetcher.is_continuation(clue.get("text", ""))):
+                    or gid in groups.self_clued(h) or puzzle_io.is_continuation(clue.get("text", ""))):
                 continue
             done.append((gid, clue.get("text")))
             tail["clue"] = {"text": f"See {lead_id.split('-')[0]}"}
@@ -441,7 +442,7 @@ def prefer_pointers(puzzle):
                 tail = by_id.get(gid)
                 tc = (tail or {}).get("clue")
                 if (tail is None or not isinstance(tc, dict) or gid in groups.self_clued(h) or tc.get("countFrom") == "grid"
-                        or not fetcher.has_words(tc.get("text") or "") or groups.is_pointer(tc.get("text"), counted=True)
+                        or not puzzle_io.has_words(tc.get("text") or "") or groups.is_pointer(tc.get("text"), counted=True)
                         or not tc.get("enumeration") or sum(enumeration.counts(tc["enumeration"])) != tail["length"]):
                     continue
                 now = [pid if g == gid else g for g in group]
@@ -488,7 +489,7 @@ def self_clue_tails(puzzle):
             if tail is not None and gid != lead_id and _other_phrase(counts, group, by_id, gid):
                 continue
             if (gid == lead_id or tail is None or not isinstance(tc, dict) or gid in groups.self_clued(h)
-                    or not fetcher.has_words(tc.get("text") or "") or groups.is_pointer(tc.get("text"), counted=True)
+                    or not puzzle_io.has_words(tc.get("text") or "") or groups.is_pointer(tc.get("text"), counted=True)
                     or SEE_OPENING.match(tc.get("text") or "")
                     or tc.get("countFrom") == "grid" or not tc.get("enumeration")
                     or sum(enumeration.counts(tc["enumeration"])) != tail["length"]):
@@ -678,13 +679,13 @@ def repair_ft_dates(apply_it=False):
         series, number = series_meta.parse_id(path.stem)
         if series != "ftcryptic":
             continue
-        puzzle = fetcher.read_puzzle_file(path)
+        puzzle = puzzle_io.read_puzzle_file(path)
         rows.append((number, series_meta.puzzle_day(puzzle), (puzzle.get("source") or {}).get("url")))
         paths[number] = path
     found = misdated_ft(rows, lambda item: archive.dir_cache.listed(archive.CACHE / item))
     for n, _stored, fixed, _clash, _why in found:
         if fixed and apply_it:
-            puzzle = fetcher.read_puzzle_file(paths[n])
+            puzzle = puzzle_io.read_puzzle_file(paths[n])
             puzzle["date"] = fixed.isoformat()
             fetcher.write_puzzle_file(paths[n], puzzle)
     return found
@@ -956,7 +957,7 @@ def repair_spoiled_clues(since="2026-10-20", apply_it=False, ref="origin/master"
         path = puzzle_paths.find(pid)
         if path is None:
             continue
-        puzzle = fetcher.read_puzzle_file(path)
+        puzzle = puzzle_io.read_puzzle_file(path)
         done = set()
         for sha, rel in commits:
             try:
@@ -999,7 +1000,7 @@ def repair_regressed_clues(since="5 days ago", apply_it=False, ref="origin/maste
         path = puzzle_paths.find(pid)
         if path is None:
             continue
-        puzzle = fetcher.read_puzzle_file(path)
+        puzzle = puzzle_io.read_puzzle_file(path)
         now_by = {entry_id(e): e for e in puzzle["entries"]}
         changed = False
         for sha, rel in reversed(commits):
@@ -1060,7 +1061,7 @@ def repair_misread_names(apply_it=False, rows=MISREAD_NAMES):
         path = puzzle_paths.find(pid)
         if path is None:
             continue
-        puzzle = fetcher.read_puzzle_file(path)
+        puzzle = puzzle_io.read_puzzle_file(path)
         changed = False
         for e in puzzle["entries"]:
             for lid, word in lights:
@@ -1202,7 +1203,7 @@ def _uncrossed_one(item):
     path = puzzle_paths.find(pid)
     if path is None:
         return pid, []
-    puzzle = fetcher.read_puzzle_file(path)
+    puzzle = puzzle_io.read_puzzle_file(path)
     # A blog's write-up keys the file (merge_answers' _fill_writeup_blanks): its answers a person typed.
     if (puzzle.get("source") or {}).get("acquiredBy") != archive.TOOL or "blog" in (puzzle.get("solutions") or {}):
         return pid, []
@@ -1260,7 +1261,7 @@ def repair_uncrossed(since=UNCROSSED_SINCE, apply_it=False, workers=1, answered=
     blanked = []
     for pid, rows in sorted(bad.items()):
         path = puzzle_paths.find(pid)
-        puzzle = fetcher.read_puzzle_file(path)
+        puzzle = puzzle_io.read_puzzle_file(path)
         drop = {k: a for k, a, _ in rows}
         for e in puzzle["entries"]:
             if drop.get(entry_id(e)) and e.get("solution") == drop[entry_id(e)] \
@@ -1313,7 +1314,7 @@ def repair_rivals(apply_it=False, blanked=None, crops=None):
         path = puzzle_paths.find(pid)
         if path is None:
             continue
-        puzzle = fetcher.read_puzzle_file(path)
+        puzzle = puzzle_io.read_puzzle_file(path)
         if (puzzle.get("source") or {}).get("acquiredBy") != archive.TOOL or "blog" in (puzzle.get("solutions") or {}):
             continue
         es = puzzle["entries"]
@@ -1406,14 +1407,14 @@ def repair_unwritten_answers(apply_it=False, rows=None, last_commit=None):
         path = puzzle_paths.find(pid)
         if path is None:
             return False
-        held = {entry_id(e) for e in fetcher.read_puzzle_file(path).get("entries") or () if e.get("solution")}
+        held = {entry_id(e) for e in puzzle_io.read_puzzle_file(path).get("entries") or () if e.get("solution")}
         return any(k not in held for k in answered)
     filled = []
     for pid, answered in unwritten_answers(rows, last_commit, blank=blank):
         path = puzzle_paths.find(pid)
         if path is None:
             continue
-        puzzle = fetcher.read_puzzle_file(path)
+        puzzle = puzzle_io.read_puzzle_file(path)
         if (puzzle.get("source") or {}).get("acquiredBy") != archive.TOOL:
             continue
         cells = {}
@@ -1503,7 +1504,7 @@ def renumber_file(path, puzzle, number, apply_it=False):
     path.unlink()
     shim = puzzle_paths.shim_path(path)
     if shim.exists():
-        fetcher.write_shim(dest, moved)
+        shims.write_shim(dest, moved)
     for old in (shim, shim.with_name(shim.name + ".gz")):
         if old.exists():
             old.unlink()
@@ -1543,7 +1544,7 @@ def repair_renumbered(apply_it=False, reads=None, held=None):
         held = dict(archive.held_dates("times"))
     titles, headings = reads or times_title_reads()
     found = misnumbered_titles(titles, headings, held)
-    load = lambda n: (lambda p: (p, fetcher.read_puzzle_file(p)))(puzzle_paths.find(f"times-{n}"))
+    load = lambda n: (lambda p: (p, puzzle_io.read_puzzle_file(p)))(puzzle_paths.find(f"times-{n}"))
     for number, _day, title, why in found:
         path, puzzle = load(number)
         if why is None:
@@ -1662,7 +1663,7 @@ def repair_side_answers(apply_it=False, side=None, crops=None):
         path = puzzle_paths.find(pid)
         if path is None:
             continue
-        held = fetcher.read_puzzle_file(path)
+        held = puzzle_io.read_puzzle_file(path)
         if all(e.get("solution") for e in held.get("entries") or ()):
             continue
         try:
@@ -1819,7 +1820,7 @@ def repair_crossing_fills(apply_it=False, paths=None):
     out = {"filled": [], "whole": [], "refused": [], "files": 0}
     for path in paths:
         try:
-            held = fetcher.read_puzzle_file(path)
+            held = puzzle_io.read_puzzle_file(path)
         except (OSError, ValueError):
             continue
         es = held.get("entries") or ()
@@ -1873,7 +1874,7 @@ def repair_crossing_misreads(apply_it=False, rows=CROSSING_MISREADS):
         if path is None:
             out["left"] += [(pid, r[2], r[4], "no file") for r in items]
             continue
-        held = fetcher.read_puzzle_file(path)
+        held = puzzle_io.read_puzzle_file(path)
         if (held.get("source") or {}).get("acquiredBy") != archive.TOOL or "blog" in (held.get("solutions") or {}):
             out["left"] += [(pid, r[2], r[4], "not the archive filer's, or blog-keyed") for r in items]
             continue
@@ -2068,7 +2069,7 @@ def repair_clue_fills(apply_it=False, paths=None, define=False):
     out = {"filled": [], "whole": [], "refused": [], "files": 0}
     for path in paths:
         try:
-            held = fetcher.read_puzzle_file(path)
+            held = puzzle_io.read_puzzle_file(path)
         except (OSError, ValueError):
             continue
         es = held.get("entries") or ()
@@ -2206,7 +2207,7 @@ def _note_strings(ann):
 def _target_window(text, target, is_word):
     """(start, end) of the shortest run of `text`'s words that is `target` with at most ANNOTATED_EDITS letters
     and any punctuation more (debris or a repeat the note names cut out of it), or None."""
-    want = fetcher.clue_words(target)
+    want = puzzle_io.clue_words(target)
     words = re.findall(r"[A-Za-z]+", target)
     if len(target.split()) < 2 or not want or not all(is_word(w) for w in words):
         return None
@@ -2214,12 +2215,12 @@ def _target_window(text, target, is_word):
     best = None
     for i in range(len(toks)):
         for j in range(i, len(toks)):
-            have = fetcher.clue_words(text[toks[i].start():toks[j].end()])
+            have = puzzle_io.clue_words(text[toks[i].start():toks[j].end()])
             if len(have) - len(want) > ANNOTATED_EDITS:
                 break
             it = iter(have)
             if (len(have) >= len(want) and all(c in it for c in want)
-                    and have.startswith(fetcher.clue_words(target.split()[0])[:1])
+                    and have.startswith(puzzle_io.clue_words(target.split()[0])[:1])
                     and (best is None or toks[j].end() - toks[i].start() < best[1] - best[0])):
                 best = (toks[i].start(), toks[j].end())
     return best
@@ -2323,7 +2324,7 @@ def annotated_mends(puzzle, is_word):
                 bad_listed = (not re.search(r"\d", bad) and all(
                     is_word(w) for w in (t.strip(".,;:!?\"()") for t in bad.split()) if w))
                 glyph = glyph_confusion(bad, good)
-                letters = edit_distance(fetcher.clue_words(bad), fetcher.clue_words(good))
+                letters = edit_distance(puzzle_io.clue_words(bad), puzzle_io.clue_words(good))
                 if not listed:
                     why = "the corrected word is not listed"
                 elif letters > ANNOTATED_EDITS:
@@ -2359,7 +2360,7 @@ def annotated_mends(puzzle, is_word):
             for s, t, was, now, kind, note in sorted(taken, reverse=True):
                 new = new[:s] + now + new[t:]
             new = re.sub(r" {2,}", " ", new).strip()
-            letters = edit_distance(fetcher.clue_words(text), fetcher.clue_words(new))
+            letters = edit_distance(puzzle_io.clue_words(text), puzzle_io.clue_words(new))
             if letters > ANNOTATED_EDITS:
                 unsettled += [(lid, was, now, f"{letters} letters change in all", note)
                               for s, t, was, now, kind, note in taken]
@@ -2438,7 +2439,7 @@ def repair_annotated_mends(apply_it=False, paths=None, request=True):
         if path.parent.name.isdigit() and path.parent.name >= ANNOTATED_BEFORE:
             continue
         try:
-            held = fetcher.read_puzzle_file(path)
+            held = puzzle_io.read_puzzle_file(path)
         except (OSError, ValueError):
             continue
         source = held.get("source") or {}
@@ -2834,7 +2835,7 @@ def scan_files(args):
         series, number = series_meta.parse_id(path.stem)
         if args.series and series != args.series:
             continue
-        puzzle = fetcher.read_puzzle_file(path)
+        puzzle = puzzle_io.read_puzzle_file(path)
         # A book's numbers are this repo's registry order, not a publication
         # sequence, so there is no run of dates for them to climb with.
         if not series_meta.is_book(series):

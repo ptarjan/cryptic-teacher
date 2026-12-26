@@ -349,7 +349,7 @@ def regroup_plans(puzzle, breaks=None, mixed=None):
 
 def apply_regroup(puzzle, plans):
     """Write `plans` (regroup_plans) into `puzzle`; return the leaders whose hint is to be redone."""
-    import fetch_puzzle
+    import puzzle_io
     by_id = {entry_id(e): e for e in puzzle["entries"]}
     redo = []
     for plan in plans:
@@ -358,7 +358,7 @@ def apply_regroup(puzzle, plans):
         if plan["strip"]:
             lead["clue"]["text"] = STRAY_WAY.sub("", lead["clue"]["text"], count=1)
         lead["group"] = list(ids)
-        seps = fetch_puzzle.separators(lead["clue"]["enumeration"], [by_id[i]["length"] for i in ids]) \
+        seps = puzzle_io.separators(lead["clue"]["enumeration"], [by_id[i]["length"] for i in ids]) \
             if lead["clue"].get("enumeration") else []
         for i, s in zip(ids, seps):
             if s:
@@ -394,7 +394,7 @@ def counted_groups(laid, lengths):
 
 def apply(puzzle, plans):
     """Write `plans` (proposals) into `puzzle`; return the leaders whose existing hint is to be redone."""
-    import fetch_puzzle
+    import puzzle_io
     by_id = {entry_id(e): e for e in puzzle["entries"]}
     redo = []
     for plan in plans:
@@ -408,7 +408,7 @@ def apply(puzzle, plans):
             if lead["clue"].get("enumeration") != enum:
                 lead["clue"]["enumeration"] = enum
                 lead["clue"].pop("separators", None)
-            seps = fetch_puzzle.separators(enum, [by_id[i]["length"] for i in ids])
+            seps = puzzle_io.separators(enum, [by_id[i]["length"] for i in ids])
             for i, s in zip(ids, seps):
                 if s:
                     by_id[i]["clue"]["separators"] = s
@@ -429,13 +429,13 @@ def write_linked(path, puzzle):
     """Write the puzzle and its shim as it stands, keys in the schema's order: the link touches
     nothing the fetcher's corroboration reads, so the file is rewritten as the menders do
     (tools/mend_run_on_clues.py) rather than filed again."""
-    import fetch_puzzle
+    import shims
     import json_merge
     import puzzle_schema
     puzzle = puzzle_schema.order(puzzle_schema.prune(puzzle))
     path = Path(path)
     json_merge.save_puzzle(path, puzzle)
-    fetch_puzzle.write_shim(path, puzzle)
+    shims.write_shim(path, puzzle)
 
 
 def queue_redo(rows):
@@ -460,12 +460,12 @@ def main(argv=None):
     ap.add_argument("--regroup", action="store_true", help="correct a group naming the wrong light instead of linking")
     ap.add_argument("--allow", action="append", default=[], help="puzzle-id/pointer-id whose leader's clue names it")
     args = ap.parse_args(argv)
-    import fetch_puzzle
+    import puzzle_io
     import puzzle_paths
     queued = {}
     for pid in args.ids:
         path = puzzle_paths.find(pid)
-        puzzle = fetch_puzzle.read_puzzle_file(path)
+        puzzle = puzzle_io.read_puzzle_file(path)
         by_id = {entry_id(e): e for e in puzzle["entries"]}
         if args.strip:
             fixes = strip_plans(puzzle)

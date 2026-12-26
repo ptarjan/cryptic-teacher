@@ -1298,7 +1298,7 @@ def printed_order(puzzle, clues):
     """Each linked clue's group in the order its heading prints its lights
     ("22,17,3": IVOR HUGH JEGO), its separators placed again over that order:
     build() groups the "See N" lights by number, 3 down before 17 down."""
-    import fetch_puzzle
+    import puzzle_io
     by_id = {groups.entry_id(e): e for e in puzzle["entries"]}
     for c in clues:
         ids = [f"{n}-{d}" for n, d in c["lights"]]
@@ -1307,7 +1307,7 @@ def printed_order(puzzle, clues):
                 or sorted(lead.get("group") or []) != sorted(ids)):
             continue
         lead["group"] = ids
-        for eid, seps in zip(ids, fetch_puzzle.separators(c["enumeration"], [by_id[i]["length"] for i in ids])):
+        for eid, seps in zip(ids, puzzle_io.separators(c["enumeration"], [by_id[i]["length"] for i in ids])):
             by_id[eid]["clue"].pop("separators", None)
             if seps:
                 by_id[eid]["clue"]["separators"] = seps
@@ -1692,7 +1692,7 @@ def _split_shared_lights(puzzle, placed, later, parts, lights):
     of their own, then every entry is numbered at its own first cell, row by
     row, as the grid prints a number on each square an entry starts in.
     Marks the puzzle `sharedLights`. Returns `parts` keyed by the new ids."""
-    import fetch_puzzle
+    import puzzle_io
     first = {(x, y, d): (n, letters) for n, _, letters, x, y, d in placed}
 
     def clue_of(n, length):
@@ -1701,7 +1701,7 @@ def _split_shared_lights(puzzle, placed, later, parts, lights):
         clue = {"text": c["text"]}
         if enum:
             clue["enumeration"] = enum
-            seps = fetch_puzzle.separators(enum, [length])
+            seps = puzzle_io.separators(enum, [length])
             if seps and seps[0]:
                 clue["separators"] = seps[0]
         return clue

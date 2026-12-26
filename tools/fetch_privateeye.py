@@ -90,9 +90,8 @@ import provenance
 import enumeration  # a clue's printed counts; tools/enumeration.py
 import puzzle_paths
 import series as series_meta
-from fetch_puzzle import (read_puzzle_view, enumeration_separators, grade_model_fill, has_words,
-                          http_bytes, print_grade, puzzle_files, puzzle_path,
-                          read_puzzle_file, write_puzzle_file)
+from fetch_puzzle import grade_model_fill, http_bytes, print_grade, puzzle_files, puzzle_path, write_puzzle_file
+from puzzle_io import read_puzzle_view, enumeration_separators, has_words, read_puzzle_file
 from groups import entry_id
 from json_merge import write_atomic
 

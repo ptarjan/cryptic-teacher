@@ -9,6 +9,7 @@ from pathlib import Path
 
 import _path  # puts tools/ on sys.path
 import fetch_puzzle
+import puzzle_io
 import genius_puzzles
 import puzzle_integrity as pi
 from _check import got_want_below as same, fails
@@ -60,7 +61,7 @@ same("a fill reads TOO as T00 by the numeral step, not a substitution",
 same("a fill of a puzzle without the grant is offered no numeral step",
      "numeral" in pi.fill_ops({"preamble": PRE}, "1-across"), False)
 
-held = fetch_puzzle.read_puzzle_file(Path(__file__).resolve().parent.parent
+held = puzzle_io.read_puzzle_file(Path(__file__).resolve().parent.parent
                                      / "puzzles/listener/1955/listener-1313.json")
 for name, check in (("alterations", pi.check_alterations), ("digits", pi.check_digits)):
     out = []

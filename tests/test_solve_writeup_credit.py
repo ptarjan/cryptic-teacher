@@ -19,14 +19,14 @@ os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import apply_blog_answers as B
 import apply_solution
-import fetch_puzzle
+import puzzle_io
 import provenance
 import puzzle_paths
 from groups import entry_id
 from _check import indented as check, fails
 
 
-source = fetch_puzzle.read_puzzle_file(puzzle_paths.find("book-8001"))
+source = puzzle_io.read_puzzle_file(puzzle_paths.find("book-8001"))
 ANSWERS = {entry_id(e): e["solution"] for e in source["entries"]}
 IDS = list(ANSWERS)
 PRINTED, BLOG, OURS = IDS[:5], IDS[5:-4], IDS[-4:]

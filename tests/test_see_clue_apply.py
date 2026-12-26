@@ -13,13 +13,14 @@ import tempfile
 from pathlib import Path
 import apply_annotations as A
 import fetch_puzzle as F
+import puzzle_io
 import groups
 import shape_queue
 from _check import indented as check, fails
 
 
 def light(path, eid="15-down"):
-    return next(e for e in F.read_puzzle_file(path)["entries"] if groups.entry_id(e) == eid)
+    return next(e for e in puzzle_io.read_puzzle_file(path)["entries"] if groups.entry_id(e) == eid)
 
 
 tmp = Path(tempfile.mkdtemp())
@@ -28,34 +29,34 @@ shape_queue.PATH = tmp / "none.json"
 try:
     path = tmp / "times-6100.json"
     shutil.copy(F.resolve_puzzle("times-6100"), path)
-    p = F.read_puzzle_file(path)
+    p = puzzle_io.read_puzzle_file(path)
     for e in p["entries"]:
         e.pop("annotation", None)
-        e.pop(F.WITHHELD, None)
+        e.pop(puzzle_io.WITHHELD, None)
     p.pop("annotatedBy", None)
     F.write_puzzle_file(path, p)
 
     def nulls(**given):
-        return {**{groups.entry_id(e): None for e in F.read_puzzle_file(path)["entries"]}, **given}
+        return {**{groups.entry_id(e): None for e in puzzle_io.read_puzzle_file(path)["entries"]}, **given}
 
     A.apply(path, nulls(), by="human")
     e = light(path)
     check("a bare null on the light lands the stamp", e.get("annotation") == {"seeClue": "10-across"})
-    check("the stamp credits no annotator", "annotatedBy" not in F.read_puzzle_file(path))
+    check("the stamp credits no annotator", "annotatedBy" not in puzzle_io.read_puzzle_file(path))
 
-    p = F.read_puzzle_file(path)
+    p = puzzle_io.read_puzzle_file(path)
     for e in p["entries"]:
         e.pop("annotation", None)
-    next(e for e in p["entries"] if groups.entry_id(e) == "15-down")[F.WITHHELD] = {"why": "no clue words",
+    next(e for e in p["entries"] if groups.entry_id(e) == "15-down")[puzzle_io.WITHHELD] = {"why": "no clue words",
                                                                                      "clue": "See 10"}
     F.write_puzzle_file(path, p)
     A.apply(path, nulls(**{"15-down": {"withheld": "no clue words of its own"}}), by="human")
     e = light(path)
     check("a withheld word on the light is released by the stamp",
-          e.get("annotation") == {"seeClue": "10-across"} and F.WITHHELD not in e)
+          e.get("annotation") == {"seeClue": "10-across"} and puzzle_io.WITHHELD not in e)
 
     check("the shape queue has nothing to redo on a stamp",
-          shape_queue.settled(e, "bareInitial: a leaf gives the first letter", F.read_puzzle_file(path)))
+          shape_queue.settled(e, "bareInitial: a leaf gives the first letter", puzzle_io.read_puzzle_file(path)))
     A.apply(path, nulls(), by="human")
     check("applying again leaves the stamp", light(path).get("annotation") == {"seeClue": "10-across"})
 finally:
