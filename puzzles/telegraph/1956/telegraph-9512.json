@@ -15,8 +15,73 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-26",
+  "check": "34 entries, 68 crossings, 0 conflicts, agrees with the 20 answers the paper printed",
+  "printed": {
+   "3-down": "INTEGER",
+   "4-down": "CERTAIN",
+   "6-down": "MILKMAN",
+   "7-down": "LATERAL",
+   "8-across": "SEQUENCE",
+   "9-across": "OWLETS",
+   "10-across": "BACKSEAT",
+   "11-across": "IMMURE",
+   "12-across": "STAGGERING",
+   "13-down": "AURA",
+   "14-down": "GALE",
+   "15-across": "SUGAR",
+   "19-across": "GRAVEL",
+   "20-down": "ROOSTER",
+   "21-down": "VITRIOL",
+   "22-down": "LANCERS",
+   "23-down": "STRAITS",
+   "25-down": "ASHAMED",
+   "28-across": "BOSTON",
+   "29-across": "ANNUALLY"
+  },
+  "looked": {
+   "2-down": {
+    "answer": "DUCKEGG",
+    "sure": 95,
+    "flag": false
+   },
+   "5-across": {
+    "answer": "TUMBLE",
+    "sure": 82,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "TOOHIGH",
+    "sure": 97,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "HANDLE",
+    "sure": 97,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "DASH",
+    "sure": 96,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "LEASH",
+    "sure": 98,
+    "flag": false
+   },
+   "31-across": {
+    "answer": "THEPEACE",
+    "sure": 94,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +94,60 @@
    "clue": {
     "text": "Being hurried up about skill, takes leave",
     "enumeration": "7"
+   },
+   "solution": "DEPARTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "takes leave",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 17,
+       "note": "about can mean surrounding, so one piece is wrapped around another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 14,
+         "note": "in a down entry, up means the letters climb the column, so they are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Being hurried",
+         "at": 0,
+         "gives": "SPED",
+         "note": "someone who hurried sped along"
+        }
+       ]
+      },
+      {
+       "words": "skill",
+       "at": 23,
+       "gives": "ART",
+       "note": "an art is a skill, as in the art of conversation"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is rushed over a matter of ability and walks off.",
+     "walkthrough": "'Hurried up' looks like one phrase meaning hastened; split it, and only 'hurried' is a synonym while 'up' tells you what to do with it.",
+     "definitionFit": "To take leave is to go away, as a guest or a train does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -48,6 +167,34 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "DUCKEGG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Never give it to a cricketer for breakfast",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Never give it to a cricketer for breakfast",
+       "at": 0,
+       "note": "something you might eat in the morning, whose name also suggests a batsman's most dreaded score, nought"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In cricket, a batsman who is out without scoring is said to have made a duck, so this breakfast would be a bad omen.",
+     "definitionFit": "It is a breakfast food laid by a waterfowl, and its name recalls the cricketing word for a score of nought."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cricketer"
+    }
    }
   },
   {
@@ -62,7 +209,12 @@
     "text": "In sheep it starts completely whole.",
     "enumeration": "7"
    },
-   "solution": "INTEGER"
+   "solution": "INTEGER",
+   "annotationWithheld": {
+    "why": "In sheep it starts completely whole. - IN and TEG (sheep) start the answer, but no clue word gives the final ER",
+    "clue": "In sheep it starts completely whole.",
+    "answer": "INTEGER"
+   }
   },
   {
    "number": 4,
@@ -76,7 +228,41 @@
     "text": "It can be, reduced to a nice art but careless folk don't make 'it",
     "enumeration": "7"
    },
-   "solution": "CERTAIN"
+   "solution": "CERTAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "but careless folk don't make 'it",
+      "at": 33,
+      "note": "the clue leaves out the word that follows 'make' in a phrase about checking things properly"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "It can be, reduced to a",
+       "at": 0,
+       "note": "if a thing can be reduced to something else, its letters can be broken down and arranged again as that"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nice art",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some skill can be refined into a pleasant craft, though slapdash people never manage it.",
+     "walkthrough": "'Make it' looks like 'succeed'; instead 'it' stands for the word that completes a phrase meaning 'check carefully'.",
+     "definitionFit": "To make sure of something is to make it definite, which slapdash people fail to do."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reduced"
+    }
+   }
   },
   {
    "number": 5,
@@ -89,6 +275,34 @@
    "clue": {
     "text": "Trippers cannot be expected to stand up to this",
     "enumeration": "6"
+   },
+   "solution": "TUMBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trippers cannot be expected to stand up to this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Trippers cannot be expected to stand up to this",
+       "at": 0,
+       "note": "trippers sound like holidaymakers, but they can also be people who catch a foot, and they do not stay upright"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Stand up to' looks like 'endure'; take it literally, as staying on your feet.",
+     "definitionFit": "It is a fall, which is what happens to people who trip and cannot stay standing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Trippers"
+    }
    }
   },
   {
@@ -108,6 +322,33 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TOOHIGH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "So the over-ambitious set their sights",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "So the over-ambitious set their sights",
+       "at": 0,
+       "note": "'So' means 'in this way': the clue asks how people who want more than they can reach take aim"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'So' looks like 'therefore', but here it means 'in this manner'.",
+     "definitionFit": "People who want more than they can achieve aim above what is within their reach."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "So"
+    }
    }
   },
   {
@@ -122,7 +363,34 @@
     "text": "The caller who brings a contribution to tea",
     "enumeration": "7"
    },
-   "solution": "MILKMAN"
+   "solution": "MILKMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The caller who brings a contribution to tea",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The caller who brings a contribution to tea",
+       "at": 0,
+       "note": "the caller sounds like a guest bringing cake, but this one calls at the doorstep each day with something to pour in the cup"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In Britain, bottles were delivered to the doorstep each morning, and most people there take their tea white.",
+     "definitionFit": "He calls at the house on his delivery round, leaving the pint that goes into the teacup."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "caller"
+    }
+   }
   },
   {
    "number": 7,
@@ -136,7 +404,54 @@
     "text": "Deceased artist over fifty is on one side",
     "enumeration": "7"
    },
-   "solution": "LATERAL"
+   "solution": "LATERAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on one side",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 16,
+       "note": "in a down entry, a piece that is over another is written above it, so it comes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Deceased",
+       "at": 0,
+       "gives": "LATE",
+       "note": "late can mean dead, as in the late king"
+      },
+      {
+       "words": "artist",
+       "at": 9,
+       "gives": "RA",
+       "note": "RA is the abbreviation for Royal Academician, a member of Britain's Royal Academy of Arts"
+      },
+      {
+       "words": "fifty",
+       "at": 21,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dead painter, more than fifty years old, is lying on his side.",
+     "walkthrough": "'Over fifty' looks like the artist's age, but the two words do separate jobs.",
+     "definitionFit": "Something at or towards the side, such as a sideways movement, is described by this adjective."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
+   }
   },
   {
    "number": 8,
@@ -150,7 +465,34 @@
     "text": "Reason for a' poker player's keeping a straight face?",
     "enumeration": "8"
    },
-   "solution": "SEQUENCE"
+   "solution": "SEQUENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reason for a' poker player's keeping a straight face?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Reason for a' poker player's keeping a straight face?",
+       "at": 0,
+       "note": "in poker, a straight is a hand of five cards in consecutive order, so the word here is about cards as well as expressions"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A 'straight face' is an expression that gives nothing away; here 'straight' is also the name of a poker hand.",
+     "definitionFit": "A straight in poker is a run of cards in consecutive order, a hand worth keeping."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "straight"
+    }
+   }
   },
   {
    "number": 9,
@@ -164,7 +506,39 @@
     "text": "Mutilated towels may betray such birds",
     "enumeration": "6"
    },
-   "solution": "OWLETS"
+   "solution": "OWLETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "may betray such birds",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Mutilated",
+       "at": 0,
+       "note": "something mutilated is damaged and out of shape, so the letters lose their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "towels",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Torn bathroom linen gives away that certain birds have been there.",
+     "definitionFit": "These are young birds of prey that hunt by night."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "betray"
+    }
+   }
   },
   {
    "number": 10,
@@ -184,7 +558,34 @@
      }
     ]
    },
-   "solution": "BACKSEAT"
+   "solution": "BACKSEAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A notoriously prolific source of advice on the way to proceed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A notoriously prolific source of advice on the way to proceed",
+       "at": 0,
+       "note": "'the way to proceed' can be the road itself: think of where the passenger sits who keeps telling the driver what to do"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'On the way to proceed' looks like general guidance about what to do next, but the way is a road and the advice is unwanted driving tips.",
+     "definitionFit": "The passenger behind the driver is proverbial for giving unwanted instructions about the route."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 11,
@@ -198,7 +599,33 @@
     "text": "Confine within a built-up area",
     "enumeration": "6"
    },
-   "solution": "IMMURE"
+   "solution": "IMMURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Confine within a built-up area",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Confine within a built-up area",
+       "at": 0,
+       "note": "a built-up area sounds like a town, but here it is any space with something built up around it to keep a person in"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Built-up area' is the British road-law phrase for a town with a speed limit; here it is a space with walls built up round it.",
+     "definitionFit": "To shut someone up inside walls; the word comes from the Latin for a wall."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "built-up"
+    }
+   }
   },
   {
    "number": 12,
@@ -212,7 +639,60 @@
     "text": "Most surprising result of looking hard about the egg that was on the turn",
     "enumeration": "10"
    },
-   "solution": "STAGGERING"
+   "solution": "STAGGERING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Most surprising",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 39,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "looking hard",
+       "at": 26,
+       "gives": "STARING",
+       "note": "to look hard at something is to stare at it"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "that was on the turn",
+         "at": 53,
+         "note": "something on the turn is turning round, so the letters run the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the egg",
+         "at": 45,
+         "gives": "EGG",
+         "note": "the clue's own word is used as it stands; 'the' adds no letters"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone peers closely at an egg that is going bad and gets a shock.",
+     "walkthrough": "Food 'on the turn' is going bad, which suits an egg; here the turning is literal. 'Most' means 'very', not a superlative.",
+     "definitionFit": "'Most surprising' here means very surprising, that is, astonishing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
+   }
   },
   {
    "number": 13,
@@ -226,7 +706,58 @@
     "text": "A set each side of an antiquarian site has a certain air",
     "enumeration": "4"
    },
-   "solution": "AURA"
+   "solution": "AURA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a certain air",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "set",
+       "at": 2,
+       "note": "things set around something enclose it, so one piece ends up in the middle"
+      }
+     ],
+     "parts": [
+      {
+       "op": "repeat",
+       "indicators": [
+        {
+         "text": "each side of",
+         "at": 6,
+         "note": "a thing on each side is there two times over, once at either end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "A",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "an antiquarian site",
+       "at": 19,
+       "gives": "UR",
+       "note": "Ur was an ancient Sumerian city, in modern Iraq, excavated by archaeologists"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A group of people on either side of an ancient ruin have a distinctive manner.",
+     "walkthrough": "'A set' looks like a group of people, but 'A' is a letter and 'set' means 'placed'.",
+     "definitionFit": "Someone with a certain air has a distinctive atmosphere that seems to surround them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "set"
+    }
+   }
   },
   {
    "number": 14,
@@ -240,7 +771,34 @@
     "text": "A night in this flies quickly",
     "enumeration": "4"
    },
-   "solution": "GALE"
+   "solution": "GALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A night in this flies quickly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A night in this flies quickly",
+       "at": 0,
+       "note": "'this' stands for a strong wind, which moves fast; also try writing 'night in' directly in front of it to get something with wings"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Time seems to be what flies, but put 'night in' in front of the wind and you have a songbird, which flies too.",
+     "definitionFit": "It is a strong wind, which certainly travels fast."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "flies"
+    }
+   }
   },
   {
    "number": 15,
@@ -254,7 +812,34 @@
     "text": "A sweet thing associated with stirring times",
     "enumeration": "5"
    },
-   "solution": "SUGAR"
+   "solution": "SUGAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sweet thing associated with stirring times",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A sweet thing associated with stirring times",
+       "at": 0,
+       "note": "stirring times sound like exciting days, but here the stirring is done with a teaspoon"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Stirring times' suggests thrilling events; take 'stirring' literally, as at the tea table.",
+     "definitionFit": "It is what sweetens a cup of tea, and it needs a spoon to mix it in."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stirring"
+    }
+   }
   },
   {
    "number": 16,
@@ -267,6 +852,34 @@
    "clue": {
     "text": "An invaluable pick-me-up for certain cases",
     "enumeration": "6"
+   },
+   "solution": "HANDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An invaluable pick-me-up for certain cases",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An invaluable pick-me-up for certain cases",
+       "at": 0,
+       "note": "a pick-me-up for cases sounds like a tonic for patients, but the cases are luggage and they are literally picked up"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A 'pick-me-up' is normally a tonic and 'cases' normally patients; here they are lifting and luggage.",
+     "definitionFit": "It is the part of a suitcase you grip in order to lift it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cases"
+    }
    }
   },
   {
@@ -280,6 +893,12 @@
    "clue": {
     "text": "State of. conversation in\" the kraal, maybe, without &",
     "enumeration": "4"
+   },
+   "solution": "AVER",
+   "annotationWithheld": {
+    "why": "State of. conversation in\" the kraal, maybe, without & - the end of the clue is garbled: PALAVER (conversation in the kraal) less PAL gives AVER (state), but the words for PAL after 'without' are lost and there is no scan",
+    "clue": "State of. conversation in\" the kraal, maybe, without &",
+    "answer": "AVER"
    }
   },
   {
@@ -293,6 +912,29 @@
    "clue": {
     "text": "A line that is always short, so hurry for it",
     "enumeration": "4"
+   },
+   "solution": "DASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A line that is always short",
+      "at": 0,
+      "meaning": "a punctuation mark that is just a short horizontal stroke"
+     },
+     {
+      "text": "so hurry for it",
+      "at": 29,
+      "meaning": "to run fast, as when trying to catch something"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The line sounds like a railway line or a queue, but it is a punctuation mark.",
+     "definitionFit": "One sense is the short stroke used in punctuation, the other is to rush, as for a bus."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "line"
+    }
    }
   },
   {
@@ -307,7 +949,41 @@
     "text": "A serious sign of inexperience left lying on the roads",
     "enumeration": "6"
    },
-   "solution": "GRAVEL"
+   "solution": "GRAVEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "left lying on the roads",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "serious",
+       "at": 2,
+       "gives": "GRAVE",
+       "note": "grave can mean serious, as in a grave mistake"
+      },
+      {
+       "words": "sign of inexperience",
+       "at": 10,
+       "gives": "L",
+       "note": "in Britain, a learner driver must show a plate with a red L on the car"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something worrying, dropped on the highway, shows that a novice has been there.",
+     "walkthrough": "'Left' is a common crossword clue for L, but here the L comes from the learner driver's plate and 'left' belongs to the definition.",
+     "definitionFit": "It is the loose small stones spread on road surfaces."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "serious"
+    }
+   }
   },
   {
    "number": 20,
@@ -321,7 +997,34 @@
     "text": "It isn't always asleep on a perch, of course",
     "enumeration": "7"
    },
-   "solution": "ROOSTER"
+   "solution": "ROOSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It isn't always asleep on a perch, of course",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It isn't always asleep on a perch, of course",
+       "at": 0,
+       "note": "the clue describes a farmyard bird by its sleeping place, and hints that at dawn it is very much awake"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "To roost is to sleep on a perch, so the name suggests a creature that does nothing else; the clue points out that it also gets up and crows.",
+     "definitionFit": "It is a cockerel, whose name suggests settling on a perch to sleep, though it is famous for early waking."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "perch"
+    }
+   }
   },
   {
    "number": 21,
@@ -335,7 +1038,59 @@
     "text": "Can you get the six fifty .about three, that is the acid test",
     "enumeration": "7"
    },
-   "solution": "VITRIOL"
+   "solution": "VITRIOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that is the acid test",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 27,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "the six",
+         "at": 12,
+         "gives": "VI",
+         "note": "VI is the Roman numeral for six"
+        },
+        {
+         "words": "fifty",
+         "at": 20,
+         "gives": "L",
+         "note": "L is the Roman numeral for fifty"
+        }
+       ]
+      },
+      {
+       "words": "three",
+       "at": 33,
+       "gives": "TRIO",
+       "note": "a trio is a group of three"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The challenge is whether you can catch the 6.50 train at around three o'clock.",
+     "walkthrough": "'The six fifty' looks like a train time and 'about three' like an hour; they are separate numbers. An 'acid test' is a decisive trial, but only the acid matters.",
+     "definitionFit": "It is an old name for sulphuric acid."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 22,
@@ -349,7 +1104,30 @@
     "text": "Make it the last dance, just for the stickers!",
     "enumeration": "7"
    },
-   "solution": "LANCERS"
+   "solution": "LANCERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make it the last dance",
+      "at": 0,
+      "meaning": "the name of a Victorian ballroom dance, a kind of quadrille for sets of couples"
+     },
+     {
+      "text": "just for the stickers!",
+      "at": 24,
+      "meaning": "stickers here are people who stick others with a pointed weapon, as some cavalrymen did"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Stickers' suggests people who stay to the very end of the ball, but these ones stick a spear into you.",
+     "definitionFit": "It is a kind of quadrille, and also cavalry soldiers armed with long spears."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stickers"
+    }
+   }
   },
   {
    "number": 23,
@@ -363,7 +1141,12 @@
     "text": "Difficulties, mostly of characteristics",
     "enumeration": "7"
    },
-   "solution": "STRAITS"
+   "solution": "STRAITS",
+   "annotationWithheld": {
+    "why": "Difficulties, mostly of characteristics - TRAITS (characteristics) makes up most of the answer, but no clue word gives the first S",
+    "clue": "Difficulties, mostly of characteristics",
+    "answer": "STRAITS"
+   }
   },
   {
    "number": 24,
@@ -376,6 +1159,33 @@
    "clue": {
     "text": "There's some connection here between the hand and the collar",
     "enumeration": "5"
+   },
+   "solution": "LEASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There's some connection here between the hand and the collar",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "There's some connection here between the hand and the collar",
+       "at": 0,
+       "note": "the collar sounds like part of a shirt, but it is one worn by a dog, and the hand is its owner's"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Hand and collar suggest a shirt, or an arm; the collar is a dog's.",
+     "definitionFit": "It is the strap that runs from a dog's neck to its owner's grip."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "collar"
+    }
    }
   },
   {
@@ -389,6 +1199,48 @@
    "clue": {
     "text": "If this idle fellow gave up nothing he might be fencing",
     "enumeration": "7"
+   },
+   "solution": "LOUNGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this idle fellow",
+      "at": 3
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "gave up",
+       "at": 20,
+       "note": "what someone could give up must be something they have now, so that piece is inside the other for the moment"
+      }
+     ],
+     "parts": [
+      {
+       "words": "he might be fencing",
+       "at": 36,
+       "gives": "LUNGER",
+       "note": "a lunge is a thrust in fencing, so a man making one is a lunger"
+      },
+      {
+       "words": "nothing",
+       "at": 28,
+       "gives": "O",
+       "note": "O looks like a zero, so it stands for nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lazy man might take up swordplay, if only he would give something up.",
+     "walkthrough": "The clue works from the finished word: take the 'nothing' out and a swordsman is left, so to build it you put the 'nothing' in.",
+     "definitionFit": "An idle fellow is one who lazes about doing little."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nothing"
+    }
    }
   },
   {
@@ -403,7 +1255,44 @@
     "text": "She and Adam confused in the consciousness of guilt:",
     "enumeration": "7"
    },
-   "solution": "ASHAMED"
+   "solution": "ASHAMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the consciousness of guilt",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "confused",
+       "at": 13,
+       "note": "confused means muddled, so the letters are jumbled into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "She",
+       "at": 0
+      },
+      {
+       "words": "Adam",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Eve and Adam are bewildered in Eden, knowing that they have done wrong.",
+     "walkthrough": "'She' beside Adam suggests Eve after the forbidden fruit, and the clue keeps that story going into the definition.",
+     "definitionFit": "Someone conscious of guilt feels embarrassed and sorry for what they have done."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "confused"
+    }
+   }
   },
   {
    "number": 26,
@@ -416,6 +1305,48 @@
    "clue": {
     "text": "Over: which the horse. may stumble if ailing in the leg?",
     "enumeration": "7"
+   },
+   "solution": "HILLOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Over: which the horse. may stumble",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 45,
+       "note": "in means that one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the leg",
+       "at": 48,
+       "gives": "HOCK",
+       "note": "the hock is the joint in the middle of a horse's hind leg"
+      },
+      {
+       "words": "ailing",
+       "at": 38,
+       "gives": "ILL",
+       "note": "someone who is ailing is ill"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lame horse might trip over something.",
+     "walkthrough": "'The leg' is only loosely defined: the word wanted is one joint of a horse's hind leg.",
+     "definitionFit": "It is a small mound, the kind of bump in a field that could trip a horse."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -429,6 +1360,48 @@
    "clue": {
     "text": "Writer takes craft to build up his career",
     "enumeration": "10"
+   },
+   "solution": "AUTHORSHIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to build up his career",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 7,
+       "note": "if one thing takes another, it has that other attached to it, so the pieces are joined"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Writer",
+       "at": 0,
+       "gives": "AUTHOR",
+       "note": "an author is a person who writes books"
+      },
+      {
+       "words": "craft",
+       "at": 13,
+       "gives": "SHIP",
+       "note": "a craft can be a vessel, such as a ship"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A novelist uses skill to advance his profession.",
+     "walkthrough": "'Craft' looks like the writer's skill, but it is a vessel. 'His' in the definition refers back to the writer.",
+     "definitionFit": "The career that a writer builds up is the profession of writing books."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "craft"
+    }
    }
   },
   {
@@ -443,7 +1416,50 @@
     "text": "A street in favour in Lincs.",
     "enumeration": "6"
    },
-   "solution": "BOSTON"
+   "solution": "BOSTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Lincs.",
+      "at": 19,
+      "note": "the definition gives only the county where this place is found"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 9,
+       "pick": 1,
+       "note": "in means that one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "favour",
+       "at": 12,
+       "gives": "BOON",
+       "note": "a boon is a favour, as in to ask a boon"
+      },
+      {
+       "words": "A street",
+       "at": 0,
+       "gives": "ST",
+       "note": "St is the abbreviation for street in addresses"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One road is popular in an English county.",
+     "walkthrough": "'In favour' looks like one phrase meaning popular; split it. Lincs. is short for Lincolnshire, a county in eastern England.",
+     "definitionFit": "It is a town and port in Lincolnshire, in eastern England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "favour"
+    }
+   }
   },
   {
    "number": 29,
@@ -457,7 +1473,34 @@
     "text": "How often does a woman's temptation to amend her age grow stronger?",
     "enumeration": "8"
    },
-   "solution": "ANNUALLY"
+   "solution": "ANNUALLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How often does a woman's temptation to amend her age grow stronger?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How often does a woman's temptation to amend her age grow stronger?",
+       "at": 0,
+       "note": "the question is about how often: an age goes up at each birthday, so think how far apart birthdays are"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It relies on the old stereotype that women lie about their age; the wish to do so would grow with each birthday.",
+     "definitionFit": "Birthdays come once every twelve months, so that is how often the temptation would increase."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stronger"
+    }
+   }
   },
   {
    "number": 30,
@@ -470,6 +1513,40 @@
    "clue": {
     "text": "Amendment of the direst form of procedure",
     "enumeration": "6"
+   },
+   "solution": "STRIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "form of procedure",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Amendment of the",
+       "at": 0,
+       "note": "an amendment is a change to something written, so the letters are altered in their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "direst",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The very worst way of doing things is being corrected.",
+     "walkthrough": "'Procedure' looks like an official method; here it is literally proceeding, or moving forward.",
+     "definitionFit": "To proceed is to go forward, and a long step is one way of walking onward."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "procedure"
+    }
    }
   },
   {
@@ -489,6 +1566,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "THEPEACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The widespread desire to keep it is beyond dispute.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The widespread desire to keep it is beyond dispute.",
+       "at": 0,
+       "note": "'it' stands for something people all over the world want kept, and which a dispute would break"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Beyond dispute' looks like 'certain', but it also describes what is being kept: a state with no quarrels in it.",
+     "definitionFit": "People everywhere wish to keep it, meaning to avoid war and quarrels."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "dispute"
+    }
    }
   },
   {
@@ -502,6 +1607,42 @@
    "clue": {
     "text": "Many little streams can be very boring-",
     "enumeration": "6"
+   },
+   "solution": "DRILLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "can be very boring",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Many",
+       "at": 0,
+       "gives": "D",
+       "note": "D is the Roman numeral for 500, a large number"
+      },
+      {
+       "words": "little streams",
+       "at": 5,
+       "gives": "RILLS",
+       "note": "a rill is a small stream"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A landscape full of tiny brooks may be a dull sight.",
+     "walkthrough": "'Boring' looks like 'tedious', but here it means making holes.",
+     "definitionFit": "These are tools that bore holes in wood, metal or rock."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "boring"
+    }
    }
   }
  ]
