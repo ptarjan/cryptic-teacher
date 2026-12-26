@@ -375,6 +375,18 @@ def reprinted_ids(series):
     return {i for i in _reprinted_ids(ROOT) if series_meta.parse_id(i)[0] == series}
 
 
+def _other_books():
+    """The book numbers nothing holds, renamed to a puzzle another book holds. A rename inside one book only corrects
+    a position, and says nothing about the puzzle printed at the old one."""
+    import renamed_ids
+    path = ROOT / "tools" / "data" / "renamed_ids.json"
+    held = {p.stem for p in [*(ROOT / "puzzles" / "book").glob("*/*.json"), *(ROOT / "clues_only" / "book").glob("*.json")]}
+    now = renamed_ids.current(renamed_ids.read(path), held) if path.exists() else {}
+    ids = [(series_meta.parse_id(a), series_meta.parse_id(b)) for a, b in now.items()]
+    per = series_meta.POSITIONS_PER_BOOK
+    return {n for (s, n), (_, m) in ids if s == "book" and n // per != m // per}
+
+
 @functools.cache
 def _reprinted_ids(root):
     import renamed_ids
@@ -1210,6 +1222,8 @@ def books():
                      (series_meta.parse_id(i)[1] for i in reprinted_ids("book"))}
     for n in held_numbers("book"):
         filed[n // 1000].add(n % 1000)
+    # A position whose puzzle another book holds with its grid (clues_only.fold_copies): that book counts it.
+    twice = _other_books()
     unmeasured, no_id = [], []
     for b in registry:
         i, ident = b["book_index"], b["identifier"]
@@ -1235,7 +1249,7 @@ def books():
         if not due:
             no_id += [f"{i}:{n}" for n, r in rows.items() if r.get("status") == "id-taken"]
         for p in range(1, count + 1):
-            if p in got:
+            if p in got or i * series_meta.POSITIONS_PER_BOOK + p in twice:
                 continue
             if book_queue.not_lendable(ident):
                 cause = "not-lendable"
