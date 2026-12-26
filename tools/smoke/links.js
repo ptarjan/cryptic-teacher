@@ -871,7 +871,8 @@ const { clueWord, walkthroughNames, indicatorMarked } = require("./clue_checks.j
           assert(!rulesIn(rungOf(registry["hint-body"].innerHTML)).length,
             `${s.id} ${entryId(s.e)}: a second tap closes the rule again`);
         }
-        const rest = rung
+        // A swapped clue also says where its indicators' words are printed (app-teach.js srcNote).
+        const rest = (s.e.wordplaySource ? rung.replace(/<p class="wp-source">[\s\S]*?<\/p>/, "") : rung)
           .replace(/<span class="step-label">[^<]*<\/span>/, "")
           .replace(/<ul class="ind-notes">[\s\S]*?<\/ul>/, "").trim();
         assert(!rest, `${s.id} ${entryId(s.e)}: every indicator has an operation, so the rung ` +

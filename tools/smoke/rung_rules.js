@@ -498,6 +498,9 @@ const { APP_BLOCKS, ARMED, CLUE_TYPES, ROOT, assert, clueText, confirmArmed, def
     for (const e of puzzles[id].entries || []) {
       const a = e.annotation;
       if (!a || a.redo || !(a.indicators || []).length) continue;
+      // Words quoted from another entry's clue are not in this one to point at, so the
+      // app tells that step instead of asking it (app-view.js wordplayQuoted, definitionQuoted).
+      if (e.wordplaySource || e.definitionSource) continue;
       if (!defTexts(a).length || !(a.blocks || []).some((b) => b.clueFragment && b.gives)) continue;
       // Naming both halves of a double definition drops its type rung (app-teach.js
       // ladderFor), so such a clue has none left to skip.
@@ -570,7 +573,7 @@ const { APP_BLOCKS, ARMED, CLUE_TYPES, ROOT, assert, clueText, confirmArmed, def
   };
   const want = { definition: targetOf(/definition/i, "def2?"), indicators: targetOf(/indicator/i, "ind") };
   assert(want.definition && want.indicators,
-    "the clue can pose both spotting questions: " + JSON.stringify(want));
+    `${found.id} ${entryId(found.e)}: the clue can pose both spotting questions: ` + JSON.stringify(want));
 
   // --- and each rung's words are picked in that part's own colour ---
   // "Use the same colour for my selection as we use for indicator." The page
@@ -721,7 +724,7 @@ const { APP_BLOCKS, ARMED, CLUE_TYPES, ROOT, assert, clueText, confirmArmed, def
       for (let u = 0; u < units(re) && rung(re); u++) {
       rung(re).onclick();
       if (!earn) { registry["guess-tell"].onclick(); told++; continue; }
-      for (const i of want[k]) registry["gw-" + i].onclick();
+      for (const i of want[k] || []) registry["gw-" + i].onclick();
       registry["guess-tell"].onclick();
       // The verdict is read while the next question stands beside it; then that
       // question is skipped so the ladder is counted as it is after the rung.
