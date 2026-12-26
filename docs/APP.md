@@ -398,7 +398,12 @@ device is never handed back by another.
   `$defs/blogFacts` in `tools/data/puzzle.schema.json`, checked in CI by
   `tools/puzzle_schema.py`.
   `fetch_puzzle.write_shim` merges them into the puzzle's shim for entries with
-  no annotation, and drops any fact whose words are no longer in the clue. The
+  no annotation, and drops any fact whose words are no longer in the clue. It
+  adds what follows from them (`with_blog_marks`): `markAt`, where each
+  indicator is lit, and a hidden word's carrier note on its block. The shim's
+  `solveNote` (`provenance.solve_note`) is the line that says which answers are
+  our own solve. The app still works out all three; `tests/test_browser_marks.py`
+  holds the two alike. The
   index carries only the blog's name, as `blog`, on a puzzle not all ours that
   has at least one such fact (`fetch_puzzle.has_blog_hints`), so the picker and
   the archive can badge it without loading the puzzle.

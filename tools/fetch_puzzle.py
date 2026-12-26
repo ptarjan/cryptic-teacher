@@ -881,6 +881,38 @@ def carrier_note(answer, gives, frag):
     return ("hidden backwards in " if back else "hidden in ") + frag[:lo] + frag[lo:hi].upper() + frag[hi:]
 
 
+def with_blog_marks(puzzle):
+    """with_blog_facts(), with what the app would otherwise work out for itself on each clue's `blog`: `markAt`
+    ({indicators: [at]}, as annotation.view() gives our own hints), where the page lights each indicator, and a
+    hidden word's carrier note on its block. For the browser's file alone: the static pages and the cards
+    make theirs with blog_annotation()."""
+    import validate_link
+    out = with_blog_facts(puzzle)
+    if not any(e.get("blog") for e in out["entries"]):
+        return out
+    by_id = {entry_id(e): e for e in out["entries"]}
+
+    def own(e):
+        return (e.get("alteration") or {}).get("from") or e.get("solution") or ""
+
+    def answer(e):
+        """The letters app-core.js's blogAnn() builds the clue from: every light's of a linked answer, in the
+        group's order, or this one's where a light is missing or blank."""
+        lights = [by_id.get(i) for i in e.get("group") or []]
+        if len(lights) > 1 and all(lt and lt.get("solution") for lt in lights):
+            return "".join(own(lt) if lt is e else lt["solution"] for lt in lights)
+        return own(e)
+
+    def marked(e):
+        fact = dict(e["blog"])
+        if fact.get("blocks"):
+            fact["blocks"] = [blog_block(answer(e), b) for b in fact["blocks"]]
+        if fact.get("indicators"):
+            fact["markAt"] = {"indicators": validate_link.indicator_marks(blog_annotation(e, out), e["clue"]["text"])}
+        return {**e, "blog": fact}
+    return {**out, "entries": [marked(e) if e.get("blog") else e for e in out["entries"]]}
+
+
 # What the browser never reads, so the shims do not carry it: where the puzzle
 # and its answers came from, and who wrote the hints, are for tools/ and the
 # static pages, which read
@@ -945,11 +977,14 @@ def browser_puzzle(puzzle):
     the derived fields (name, series, type, answer, blocks, ...);
     tests/test_shim_format.py holds a puzzle's shim to that view."""
     import annotation
-    out = {k: v for k, v in with_blog_facts(annotation.view_puzzle(puzzle)).items() if k not in SHIM_DROP}
+    out = {k: v for k, v in with_blog_marks(annotation.view_puzzle(puzzle)).items() if k not in SHIM_DROP}
     # Where a model's solve sits beside printed answers, the page says how many are
     # printed (and a blog's name when a write-up printed them): the shim drops
     # `solutions`, so these two are all the app has of it. Written only then.
     out.update(provenance.shim_facts(puzzle))
+    # The whole sentence made of them, which the app is to show in place of its own.
+    if note := provenance.solve_note(puzzle):
+        out["solveNote"] = note
     # The index row's `annotated`, stamped so the browser never re-derives it
     # (app-boot fastOpen draws from this file before the index has the row).
     out["annotated"] = puzzle_is_annotated(puzzle)
