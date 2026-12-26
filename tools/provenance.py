@@ -541,7 +541,7 @@ GRID_ORIGIN_BY_SERIES = {"authored": "authored"}
 #: Series whose filer says per puzzle whether the grid was read off the page or
 #: rebuilt from the clues, so the file's own gridOrigin is kept. A newspaper
 #: scan's filer says so for every series it files into.
-GRID_ORIGIN_PER_PUZZLE = {"canberra", "ftcryptic", "listener"}
+GRID_ORIGIN_PER_PUZZLE = {"canberra", "ftcryptic", "genius", "listener"}
 
 # ------------------------------------------------------ book-sourced puzzles
 #

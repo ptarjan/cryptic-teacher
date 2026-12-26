@@ -9,7 +9,7 @@ posts quote every clue with its count. Each blogger lays a post out differently,
 into tools/data/genius_posts.json:
 
   {number: {"setter", "date", "post": the post's id, "preamble"?, "grid": rows,
-            "held"?: why it does not file, "clues": [{"lights", "clue", "count", "entries", "from"?}]}}
+            "held"?: why it does not file, "countsFrom"?: "article", "clues": [{"lights", "clue", "count", "entries", "from"?}]}}
 
 `entries` is what the grid takes, a word per light; `from` the answer of a light whose entry is
 another word. `clue` is null where the setter left the light unclued, `count` null where the post
@@ -17,7 +17,9 @@ left the count out. `grid` is the one the numbers, lengths and entries make (rec
 
 Nothing here is taken on the reader's word: a puzzle files only when the cached post prints every
 clue and the preamble letter for letter (post_prints) and the numbers and entries make that one grid
-and no other. A blogger's own marks (MARKS) are taken out of both sides first.
+and no other. No 144 (`countsFrom`) still has its Guardian page, which prints the grid and a bare
+count per light: there the post need print the clues' words alone, and the counts and grid must be the page's.
+A blogger's own marks (MARKS) are taken out of both sides first.
 
 A post that quotes the special instructions gives the puzzle its `preamble`; one that only
 paraphrases them leaves it `awaitsPreamble`.
@@ -61,7 +63,7 @@ def post_prints(number, read, rendered):
     # A tag inside a word parts nothing ("desc<b>ribe</b>"), so words are compared unspaced, whatever the quotes.
     solid = lambda t: re.sub(r"\s+", "", re.sub("[‘’“”\"]", "'", plain(t, number)))
     page = solid(rendered)
-    said = [(c["clue"], c["count"]) for c in read["clues"] if c["clue"]]
+    said = [(c["clue"], None if read.get("countsFrom") else c["count"]) for c in read["clues"] if c["clue"]]
     said += [(read["preamble"], None)] if read.get("preamble") else []
     # The count's closing bracket is left off: No 123 prints "The foreign beast of burden (3,1".
     return [t for t, count in said if solid(t) + (f"({count}" if count else "") not in page]
@@ -80,12 +82,26 @@ def only_grid(read):
     return grid
 
 
+def unlike_page(number, read):
+    """Why `read`'s grid or counts are not those of the Guardian's page, or None."""
+    page = gp.read_article(number)
+    if page["grid"] != read["grid"]:
+        return "the grid is not the article's"
+    printed = {c["lights"][0]: c["enumeration"] for c in page["clues"]}
+    if printed != {light(c["lights"][0]): c["count"] for c in read["clues"]}:
+        return "the counts are not the article's"
+
+
 def build(number, read, post):
     """(puzzle, None) or (None, why not)."""
     unsaid = post_prints(number, read, post["content"]["rendered"])
     if unsaid:
         return None, f"the post does not print {unsaid[:2]}"
-    if only_grid(read) != read["grid"]:
+    if read.get("countsFrom"):
+        why = unlike_page(number, read)
+        if why:
+            return None, why
+    elif only_grid(read) != read["grid"]:
         return None, "the numbers and entries do not make this grid alone"
     entries = []
     for c in read["clues"]:
@@ -101,7 +117,7 @@ def build(number, read, post):
     date = datetime.date.fromisoformat(read["date"])
     rec = {"post_id": f"fifteensquared-{post['id']}", "link": post["link"], "date": post["date"][:10],
            "series": gp.CATEGORY, "number": number, "setter": read["setter"], "entries": entries}
-    row = {"grid": read["grid"], "number": number, "how": "unique"}
+    row = {"grid": read["grid"], "number": number, "how": "article" if read.get("countsFrom") else "unique"}
     puzzle, why = file_blog_puzzles.build(rec, row, gp.SERIES, date, read["setter"])
     if why:
         return None, why
@@ -121,10 +137,13 @@ def build(number, read, post):
     else:
         puzzle["awaitsPreamble"] = True
     puzzle["source"] = {"publisher": "Guardian", "url": post["link"], "retrievedFrom": "blog", "acquiredBy": GENERATOR,
-                        "acquiredOn": datetime.date.today().isoformat(), "gridOrigin": "reconstructed"}
+                        "acquiredOn": datetime.date.today().isoformat(),
+                        "gridOrigin": "published" if read.get("countsFrom") else "reconstructed"}
     puzzle["solutions"]["check"] = (
-        "clues, counts and answers read from the fifteensquared post, which prints each clue letter for letter; "
-        "the grid is the only one their numbers and entries make, every crossing agreeing")
+        "clues and answers read from the fifteensquared post, which prints each clue letter for letter; "
+        + ("the grid and counts are the Guardian page's, every crossing agreeing" if read.get("countsFrom") else
+           "the counts are the post's and the grid is the only one their numbers and entries make, "
+           "every crossing agreeing"))
     return puzzle, None
 
 

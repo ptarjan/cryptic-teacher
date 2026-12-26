@@ -1273,8 +1273,6 @@ LOST_CAUSES = {
 LOST = {6: "not-on-guardian", 20: "not-on-guardian", 33: "not-on-guardian",
         52: "not-on-guardian", 54: "not-on-guardian", 56: "not-on-guardian",
         9: "counts-only", 21: "counts-only", 32: "counts-only",
-        # Checked 2026-10-14: every clue on its article page is a bare count.
-        144: "counts-only",
         64: "headings-only", 72: "headings-only",
         # Checked 2026-10-13: series date pages, /article/ and genius-no-N slugs, Wayback.
         68: "not-migrated", 86: "not-migrated", 113: "not-migrated",
