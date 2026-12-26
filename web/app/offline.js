@@ -203,7 +203,7 @@ import { at } from "./open.js";
     const cur = S.P && BY_ID[S.P.reprintOf || S.P.id];
     const stale = more || !offlineFiles ? [] : [...offlineFiles].filter((f) => !(cur && cur.file === f));
     // A partial list does not know every started puzzle, so it drops nothing.
-    let dropFiles = syncFails || !listFull() ? [] : [...new Set([...prev, ...stale])].filter((f) => !want.has(f) && !started.has(f) && !solved.has(f));
+    let dropFiles = syncFails || !listFull() ? [] : [...new Set([...prev, ...stale])].filter((f) => !want.has(f));
     if (offlineFiles) for (let i = dropFiles.length - 1; i >= 0; i--) if (!offlineFiles.has(dropFiles[i])) dropFiles.splice(i, 1);
     // Both stored forms of a file: the .gz and the plain script.
     const drop = [];

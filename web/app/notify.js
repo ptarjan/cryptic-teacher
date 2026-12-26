@@ -26,7 +26,7 @@ import { at } from "./open.js";
      default: refreshNotify() re-asserts on every load, so the hold arrives with
      the next page view rather than waiting for someone to go looking for it. */
   export const NOTIFY_AFTER_KEY = "ct:notify-after";
-  const NOTIFY_AFTER_DEFAULT = "07:00";
+  const NOTIFY_AFTER_DEFAULT = "08:00";
   const notifyAfter = () => {
     const saved = store.get(NOTIFY_AFTER_KEY, null);
     return /^([01]\d|2[0-3]):[0-5]\d$/.test(saved) ? saved : NOTIFY_AFTER_DEFAULT;
@@ -45,7 +45,7 @@ import { at } from "./open.js";
   // sync/wrangler.toml. A push service checks a subscription against the key
   // that signed for it, so the two are one pair: replacing either means
   // replacing both, and every subscription taken out under the old one is dead.
-  const VAPID_PUBLIC_KEY = "BBaYG5WN1oquOhkTinUjxhbyxNcNM-0VrN_XJ83tnxwH1LoboNch3QIvUFHL7ogMvHjiT1RSCac1hw-4uiASvlY";
+  const VAPID_PUBLIC_KEY = "BBbYG5WN1oquOhkTinUjxhbyxNcNM-0VrN_XJ83tnxwH1LoboNch3QIvUFHL7ogMvHjiT1RSCac1hw-4uiASvlY";
 
   // subscribe() wants that key as bytes. It is published as base64url — base64
   // with -_ for +/ and the padding dropped — so both are put back before atob.
@@ -125,7 +125,7 @@ import { at } from "./open.js";
     // sw.js is registered UNSTAMPED and must stay out of stamp_assets.py's
     // ASSETS: the URL is the worker's identity, so a hash on it registers a
     // second worker beside the one already holding this device's subscription.
-    return navigator.serviceWorker.register(at("sw.js"))
+    return navigator.serviceWorker.register(at("sw.js?v=1"))
       .then((reg) => reg.pushManager.getSubscription()
         .then((sub) => sub || reg.pushManager.subscribe({
           userVisibleOnly: true, applicationServerKey: vapidKeyBytes(),

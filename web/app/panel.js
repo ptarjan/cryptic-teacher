@@ -170,7 +170,7 @@ import {
           : "Nothing was left to solve with, so there is no wordplay to explain."}
         ${canCheck() ? "You can reveal the answer below." : ""}</p></div>`
         : `<div class="hint-step"><p class="muted">This clue hasn’t been explained yet
-        (<span class="badge auto">answers only</span>), so it has no hints.
+        (<span class="badge auto">no hints</span>), so it has no hints.
         You can still check your letters${canCheck() ? " and reveal the answer below" : ""}.</p></div>`;
       offerFill = canCheck() && !solved;
     } else {

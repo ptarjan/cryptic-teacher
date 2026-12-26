@@ -125,7 +125,7 @@ import { addressUrl } from "./open.js";
   // rung that would point at the indicator, which is another rung's work) and
   // the line goes through maskAnswer.
   export const DEVICE_RULES = {
-    anagram: { learn: "anagram", means: "shuffle the letters of the words beside it",
+    anagram: { learn: "anagrams", means: "shuffle the letters of the words beside it",
       also: ["broken", "wild", "mixed", "novel", "drunk", "poorly", "off", "about"] },
     charade: { learn: "charade", means: "put two pieces side by side in the order it says",
       also: ["after", "before", "with", "by", "next to", "following", "on (in a down clue)"] },
@@ -192,7 +192,7 @@ import { addressUrl } from "./open.js";
     change: { learn: "container",
       spot: "look for a word that says put inside, turn back or cut short, and apply it to the piece next to it",
       also: ["in", "eating", "returned", "up (in a down clue)", "endless", "headless"] },
-    selection: { learn: "hidden-word",
+    selections: { learn: "hidden-word",
       spot: "look for a word saying the letters are already there: hidden in the words beside it, or their first, last or alternate letters",
       also: ["some", "part of", "held by", "initially", "finally", "oddly"] }
   };

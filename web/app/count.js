@@ -6,10 +6,10 @@ import { store } from "./store.js";
   // The Worker in sync/. Blank it and every path below goes inert and the Sync
   // button hides itself, so the page keeps working exactly as it did offline —
   // which is also what happens for anyone who never turns sync on.
-  export const SYNC_ENDPOINT = "https://cryptic-teacher-sync.curly-unit-b9e0.workers.dev";
+  export const SYNC_ENDPOINT = "https://cryptic-teacher-sync.curly-unit-b9e0.workers.example";
   // Reserved localStorage names, so scanning for saves cannot pick up settings.
   // Every key this app writes is "ct:<something>"; the rest are puzzle ids.
-  export const SYNC_RESERVED = { last: 1, sync: 1, seen: 1, nux: 1, notify: 1, "notify-after": 1, votes: 1, paper: 1, picker: 1, view: 1, "offline-at": 1, "offline-batch": 1 };
+  export const SYNC_RESERVED = { last: 1, sync: 1, seen: 1, notify: 1, "notify-after": 1, votes: 1, paper: 1, picker: 1, view: 1, "offline-at": 1, "offline-batch": 1 };
   export const CODE_ALPHABET = "23456789ABCDEFGHJKMNPQRSTVWXYZ"; // no 0/O/1/I/L to mistype
 
   /* ---------- counting solves, not solvers ----------
@@ -42,7 +42,7 @@ import { store } from "./store.js";
   export function beacon(name) {
     if (S.eventsSent.has(name)) return;
     S.eventsSent.add(name);
-    if (window.CTReader) window.CTReader.when(() => sendEvent(name));
+    sendEvent(name);
   }
   function sendEvent(name) {
     if (store.get(INTERNAL_KEY, null)) return;

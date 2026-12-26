@@ -59,7 +59,7 @@
     "nux-ladder", "nux-free", "nux-score", "nux-done",
     "open", "letter",
     "hint-indicators", "hint-definition", "hint-type",
-    "hint-blocks", "hint-walkthrough", "hint-answer",
+    "hint-walkthrough", "hint-answer",
     "check", "entry", "half", "done",
     "picker", "stats", "sync", "notify", "feedback",
     // The browser refused a save because its storage is full, so progress has

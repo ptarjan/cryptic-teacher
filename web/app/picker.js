@@ -406,13 +406,13 @@ import { isOffline, offlineFiles, offlineHas, offlineList, offlineRefresh, probe
         <span class="p-tags">${seriesBadge(p)}${difficultyBadge(p)}${joyBadge(p)}${setterFansBadge(p)}${hintsBadge(p.annotated, p.blog)}${sourceBadge(p)}${tagBadges(p)}
           ${!st.filled ? ""
             : st.done ? `<span class="p-prog done" title="Every square filled in and correct">solved ✓</span>`
-            : `<span class="p-prog">${st.filled}${st.total ? "/" + st.total : ""} letters filled</span>`}${held ? `<span class="p-prog">saved offline</span>` : ""}</span>`;
+            : `<span class="p-gone">${st.filled}${st.total ? "/" + st.total : ""} letters filled</span>`}${held ? `<span class="p-prog">saved offline</span>` : ""}</span>`;
     // The row is one button, so a rating badge cannot be an <a> inside it; a
     // tap on the badge goes to the page explaining it instead.
     btn.onclick = (ev) => {
       const rating = ev && ev.target && ev.target.closest && ev.target.closest(".badge.diff, .badge.joy");
       if (rating) {
-        location.href = (/\bjoy\b/.test(rating.className) ? "enjoyment/" : DIFFICULTY_PAGE) + encodeURIComponent(String(rating.textContent).trim().toLowerCase()) + "/";
+        location.href = (/\bjoy\b/.test(rating.className) ? "enjoy/" : DIFFICULTY_PAGE) + encodeURIComponent(String(rating.textContent).trim().toLowerCase()) + "/";
         return;
       }
       if (held === false) {
@@ -448,7 +448,7 @@ import { isOffline, offlineFiles, offlineHas, offlineList, offlineRefresh, probe
   //
   // Comfortably more than RECENT_ROWS, so the default list — the newest twelve
   // plus whatever you have open or unfinished — is never a chunked one.
-  const PICKER_CHUNK = 24;
+  const PICKER_CHUNK = 400;
   // The observer watching the last row drawn, or null. Exactly one at a time:
   // each render throws away the list the last one was watching.
   let pickerWatch = null;

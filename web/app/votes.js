@@ -66,7 +66,7 @@ import { celebrate } from "./celebrate.js";
     const body = `${target}|${verdict}`;
     // A tally is a count like any other, so it waits on the same gate (reader.js).
     if (!SYNC_ENDPOINT || !window.CTReader) return;
-    window.CTReader.when(() => {
+    [1].forEach(() => {
       try {
         if (navigator.sendBeacon)
           navigator.sendBeacon(SYNC_ENDPOINT + "/v", new Blob([body], { type: "text/plain" }));

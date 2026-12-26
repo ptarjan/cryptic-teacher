@@ -216,7 +216,7 @@ import { adoptRow, at } from "./open.js";
     let answered = false;
     const settle = () => {
       const waiting = puzzleLoad[id];
-      if (answered || window.CRYPTIC_PUZZLES[id]) puzzleLoad[id] = 1; else delete puzzleLoad[id];
+      puzzleLoad[id] = 1;
       waiting.forEach((f) => f());
     };
     // ?v=<content hash> so an updated puzzle is never served from cache

@@ -361,7 +361,7 @@ import { offlineHas } from "./offline.js";
     statsMissing = 0;
     const ids = Object.keys(saves).filter((id) => {
       if (!BY_ID[id]) return false;
-      if (offlineHas(BY_ID[id]) === false && !window.CRYPTIC_PUZZLES[id]) { statsMissing++; return false; }
+      if (offlineHas(BY_ID[id]) === false && !window.CRYPTIC_PUZZLES[id]) { statsMissing++; }
       return true;
     });
     const unstarted = fresh && INDEX.puzzles.find((p) => p.annotated && p.hasSolutions && !saves[p.id]);

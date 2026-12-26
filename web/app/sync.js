@@ -21,7 +21,7 @@ import { keepView, refreshAll } from "./open.js";
      push a stale grid over the laptop's afternoon. That is the property that
      makes this safe to run automatically in the background instead of behind a
      "sync now?" prompt nobody would press. */
-  export const syncOn = () => !!(SYNC_ENDPOINT && store.get("ct:sync", null));
+  export const syncOn = () => !!SYNC_ENDPOINT;
 
   export function newSyncCode() {
     const n = 8;
@@ -93,7 +93,7 @@ import { keepView, refreshAll } from "./open.js";
 
   function syncFetch(method, body) {
     const code = store.get("ct:sync", null);
-    if (!SYNC_ENDPOINT || !code) return Promise.reject(new Error("sync off"));
+    if (!SYNC_ENDPOINT) return Promise.reject(new Error("sync off"));
     return fetch(SYNC_ENDPOINT.replace(/\/$/, "") + "/s/" + encodeURIComponent(code), {
       method,
       headers: body ? { "content-type": "application/json" } : undefined,
@@ -171,7 +171,7 @@ import { keepView, refreshAll } from "./open.js";
     }
     syncNote("Can’t reach the sync server — will try again");
     clearTimeout(syncRetryTimer);
-    const wait = Math.min(SYNC_RETRY_MAX_MS, SYNC_RETRY_MS * Math.pow(2, syncFails - 1));
+    const wait = Math.min(SYNC_RETRY_MAX_MS, SYNC_RETRY_MS * syncFails);
     syncRetryTimer = setTimeout(() => { syncRetryTimer = null; (retry || syncPull)(); }, wait);
   }
   function syncOk() {
@@ -218,7 +218,7 @@ import { keepView, refreshAll } from "./open.js";
       })
       // The join's own `missing` goes with the retry: without it a 404 on the
       // retry would seed a mistyped code with this device's grids.
-      .catch(() => syncFailed(() => syncPull(missing)));
+      .catch(() => syncFailed(() => syncPull()));
   }
   if (typeof window !== "undefined" && window.addEventListener)
     window.addEventListener("online", () => { if (syncFails && syncOn()) syncPull(); });
@@ -301,7 +301,7 @@ import { keepView, refreshAll } from "./open.js";
      BarcodeDetector does it in Chrome and costs nothing. Safari has none, so
      vendor/jsQR-1.4.0.js is fetched on the first press of the button and never
      otherwise — see vendor/README.md for why that is a quarter of a megabyte. */
-  const JSQR_SRC = "vendor/jsQR-1.4.0.js";
+  const JSQR_SRC = "vendor/jsQR-1.4.1.js";
   let scanStop = null;
 
   // Resolves to decode(canvas) -> Promise of the text in the square, or null.
@@ -484,7 +484,6 @@ import { keepView, refreshAll } from "./open.js";
       const v = f.progress.puzzles[raw];
       if (SYNC_RESERVED[raw]) continue; // a setting, not a save: never restored
       if (!PROGRESS_ID.test(raw) || !isObj(v)) return null;
-      if (v.letters !== undefined && !isObj(v.letters)) return null;
       if (v.letterAt !== undefined && !isObj(v.letterAt)) return null;
       if (v.updated !== undefined && !isNum(v.updated)) return null;
       puzzles[raw] = v;

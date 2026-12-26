@@ -59,7 +59,7 @@ import { INDEX } from "./ids.js";
   export function tagBadges(p) {
     const info = INDEX.tags || {};
     return (p.tags || []).filter((k) => info[k]).map((k) =>
-      `<span class="badge feature" title="${esc(info[k].blurb)}">${esc(info[k].label)}</span>`).join("");
+      `<span class="badge trait" title="${esc(info[k].blurb)}">${esc(info[k].label)}</span>`).join("");
   }
   // A tag includes the weaker one it `implies`: a double pangram is a pangram.
   // tools/puzzle_tags.has_tag is the same test, which /showcase/ picks by.
@@ -81,7 +81,7 @@ import { INDEX } from "./ids.js";
   export function hintsBadge(annotated, blog) {
     if (annotated) return "";
     if (blog) return `<span class="badge auto blog" title="We haven't written our own hints for this puzzle yet. Its hints come from the ${esc(blog)} write-up: the definitions, clue types and pieces it marked, with some of what it left out worked out from the letters. Each clue links to the full explanation there, and a clue it marked nothing on has no hints yet.">hints via ${esc(blog)}</span>`;
-    return `<span class="badge auto" title="No hints for this puzzle yet: you can check your letters and reveal answers, but nothing is explained">answers only</span>`;
+    return `<span class="badge auto" title="No hints for this puzzle yet: you can check your letters and reveal answers, but nothing is explained">no hints</span>`;
   }
 
   // Shares the coverage axis (neutral) with the hints badge on purpose: both
@@ -270,7 +270,7 @@ import { INDEX } from "./ids.js";
       the printed pages.`],
     iosconcise: ["ios concise", `The Independent on Sunday's Concise: a straight
       puzzle of plain definitions, not a cryptic. Read from the printed pages.`],
-    book: ["book", `Puzzles from printed crossword books, most of them now
+    books: ["book", `Puzzles from printed crossword books, most of them now
       out of print. Each is named by its book and its number in that book,
       and dated by the year the book came out. Books print their solutions
       only as pictures of filled grids, so the answers here are our own solve.`],

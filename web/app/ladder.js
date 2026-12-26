@@ -400,7 +400,7 @@ import {
         // two ever disagree. Relative, because the app is only ever served from
         // the site root and an absolute path would break a local checkout.
         return word
-          ? "abbreviations/#abbr-"
+          ? "glossary/#abbr-"
             + word.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")
           : null;
       };
