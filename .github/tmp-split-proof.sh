@@ -1,7 +1,8 @@
 # Old against new, for the split of style.css. LAB_JOB 0: every page of the old tree, digested. 1: of the new
 # tree, digested, and the dropped and reordered rules checked against every element of every page. 2: computed
 # styles of the app and one page of each kind, both trees, in a browser.
-set -euo pipefail
+set -Eeuo pipefail
+trap 'echo "FAILED at line $LINENO: $BASH_COMMAND"' ERR
 BRANCH=claude/cloud-worker-vnbyfd
 W=$RUNNER_TEMP/w; mkdir -p "$W"; cd "$W"
 git clone -q --filter=blob:none --no-checkout "https://x-access-token:$TOKEN@github.com/ptarjan/cryptic-teacher" repo
@@ -172,6 +173,7 @@ case $LAB_JOB in
 2)
   tree old "$OLD"; tree new "$NEW"
   index old; echo "indexed at $(date +%T)"
+  cd "$W"
   # Same puzzles in both trees: the second takes the first's generated data.
   (cd old && git ls-files -o -i --exclude-standard -z puzzles abbreviations.js idx.js | tar --null -T - -cf -) | (cd new && tar -xf -)
   echo "copied at $(date +%T)"
@@ -264,7 +266,19 @@ const appStates = [
     for (const s of steps) { did.push(await s(page)); await page.waitForTimeout(250); }
     await page.mouse.move(0, 0);
     await page.waitForTimeout(1500);
-    const snap = await page.evaluate(snapshot);
+    // A page that navigates under the reading (a reload, a refresh) is read once it has settled.
+    let snap;
+    for (let k = 0; ; k++) {
+      try {
+        await page.waitForLoadState("load"); await page.waitForLoadState("networkidle");
+        snap = await page.evaluate(snapshot);
+        break;
+      } catch (e) {
+        if (k === 4 || !/context was destroyed|navigat/i.test(e.message)) throw e;
+        console.log("NAVIGATED", site, url, "->", page.url().replace(sites[site], ""));
+        await page.waitForTimeout(1500);
+      }
+    }
     const seen = await page.evaluate(() => [document.documentElement.className, !!document.querySelector(".clue-list li"), !!document.querySelector(".tabbar"), !!document.querySelector(".s-find")]);
     await ctx.close();
     return { snap, seen, did };
