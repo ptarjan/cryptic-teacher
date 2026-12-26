@@ -43,9 +43,9 @@ function lineAt(mark) {
   return SRC.slice(from, SRC.indexOf("\n", from));
 }
 // All of the app this file runs: these pieces, given two identity functions and a separator.
-// The puzzle open in the app is P there: what a square may hold (hasSymbols, squareChars) is asked of it.
+// The puzzle open in the app is S.P there: what a square may hold (hasSymbols, squareChars) is asked of it.
 const APP_CODE = [
-  "let P = null; const open = (puzzle) => { P = puzzle; };",
+  "const S = { P: null }; const open = (puzzle) => { S.P = puzzle; };",
   region("const isNumeric = ", "\n  /* Every read and write of browser storage"),
   lineAt("const letterCount = "),
   region("function maskAnswer", "\n  // The letters a block may show"),

@@ -18,7 +18,7 @@
       msg.textContent = "Sending…";
       fetch(SYNC_ENDPOINT.replace(/\/$/, "") + "/r", {
         method: "POST", headers: { "content-type": "application/json" },
-        body: JSON.stringify({ puzzle: P && P.id, clue: "", rung: "site", note: text }),
+        body: JSON.stringify({ puzzle: S.P && S.P.id, clue: "", rung: "site", note: text }),
       }).then((r) => {
         if (!r.ok) throw new Error("HTTP " + r.status);
         note.value = "";
@@ -289,19 +289,19 @@
       // fresh attempt, and an attempt that starts on a grid you have already
       // solved once is not a time anything should be averaging. A save still
       // waiting goes too: written after this, it would start the new clock.
-      clearTimeout(saveTimer);
-      saveTimer = null;
+      clearTimeout(S.saveTimer);
+      S.saveTimer = null;
       loadHints(null);
-      store.set(stateKey(), Object.assign({ grid: gridPrint(P), letters: {}, letterAt: {} }, hintSave(),
+      store.set(stateKey(), Object.assign({ grid: gridPrint(S.P), letters: {}, letterAt: {} }, hintSave(),
                                           { timing: {}, clearedAt: now, updated: now }));
       forEachCell((c) => { c.letter = ""; c.wrong = false; c.revealed = false; });
-      entries.forEach((e) => { if (e.offGrid) { e.typed = ""; e.revealed = false; } });
+      S.entries.forEach((e) => { if (e.offGrid) { e.typed = ""; e.revealed = false; } });
       applyPrinted();
-      timing = {};
+      S.timing = {};
       // The wheel is dealt once per clue per attempt: a fresh attempt starts
       // every clue's letters over and deals them again.
       forgetWheels();
-      if (paper.on && paperable()) setOnPaper(P.id, true);
+      if (paper.on && paperable()) setOnPaper(S.P.id, true);
       refreshAll();
       syncPushSoon();
     };
@@ -397,7 +397,7 @@
     // rows are rebuilt with every puzzle, and the second click of the double-tap
     // accident lands on a different row from the first — see clueTapIsAnAccident.
     ["clues-across", "clues-down", "clues-unclued", "clues-offgrid"].forEach((id) =>
-      $(id).addEventListener("touchstart", () => { clueTouchAt = Date.now(); },
+      $(id).addEventListener("touchstart", () => { S.clueTouchAt = Date.now(); },
                              { passive: true }));
 
     // The letter strip is also how you steer: tap a box to put the cursor on
@@ -416,10 +416,10 @@
         if (!ann || !Number.isInteger(i) || pieceOut(e, i) || groupSolved(e)) return;
         if (!rungAvailable(e, ladderFor(e), "blocks")) return;
         const key = entryKey(e);
-        helpOn = { key, rung: "blocks", step: i };
-        guessing = guessAsk(e, "blocks", i)
+        S.helpOn = { key, rung: "blocks", step: i };
+        S.guessing = guessAsk(e, "blocks", i)
           ? { key, rung: "blocks", step: i, picked: [] } : null;
-        if (guessing) focusHint("guess");
+        if (S.guessing) focusHint("guess");
         refreshAll();
         return;
       }
@@ -435,7 +435,7 @@
       const e = currentEntry();
       if (!e || e.offGrid || !Number.isInteger(idx)) return;
       const c = cellAt(e, Math.max(0, Math.min(e.length - 1, idx)));
-      cur.x = c.x; cur.y = c.y;
+      S.cur.x = c.x; S.cur.y = c.y;
       // Focus first: refreshAll() rebuilds this strip and removes the node the
       // click is still travelling through.
       focusKbd(); refreshAll();
@@ -756,7 +756,7 @@
     // Candidates: the last batch and (on the quiet,
     // automatic save) anything else held that is not in this pick, such as
     // puzzles merely opened once. The open puzzle stays.
-    const cur = P && BY_ID[P.reprintOf || P.id];
+    const cur = S.P && BY_ID[S.P.reprintOf || S.P.id];
     const stale = more || !offlineFiles ? [] : [...offlineFiles].filter((f) => !(cur && cur.file === f));
     // A partial list does not know every started puzzle, so it drops nothing.
     let dropFiles = syncFails || !listFull() ? [] : [...new Set([...prev, ...stale])].filter((f) => !want.has(f) && !started.has(f) && !solved.has(f));

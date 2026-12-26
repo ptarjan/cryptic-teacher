@@ -2,19 +2,19 @@
   // ---------- selection & movement ----------
   // The clue being worked on: in a jigsaw the one picked off the list, anywhere
   // else the light under the cursor unless an off-grid clue was picked.
-  function currentEntry() { return jigsaw || (pick && pick.offGrid) ? pick : gridEntry(); }
+  function currentEntry() { return S.jigsaw || (S.pick && S.pick.offGrid) ? S.pick : gridEntry(); }
   // The light under the cursor, which typing, checking and clearing act on.
   function gridEntry() {
-    const c = cells[cur.y] && cells[cur.y][cur.x];
+    const c = S.cells[S.cur.y] && S.cells[S.cur.y][S.cur.x];
     if (!c) return null;
-    const dir = c[cur.dir] ? cur.dir : (cur.dir === "across" ? "down" : "across");
+    const dir = c[S.cur.dir] ? S.cur.dir : (S.cur.dir === "across" ? "down" : "across");
     let id = c[dir];
     const all = c.shares && c.shares[dir];
-    if (all) id = sharedPick(all, sharedKeep, (i) => byId[i].position.x === c.x && byId[i].position.y === c.y);
-    const e = id ? byId[id] : null;
+    if (all) id = sharedPick(all, sharedKeep, (i) => S.byId[i].position.x === c.x && S.byId[i].position.y === c.y);
+    const e = id ? S.byId[id] : null;
     if (e) sharedKeep = id;
     // On a light that leads two answers, the one picked off the clue list.
-    const v = leadPick && byId[leadPick];
+    const v = S.leadPick && S.byId[S.leadPick];
     return v && e && v.base === id ? v : e;
   }
   // Answers of one direction that run into each other share squares (a
@@ -326,14 +326,14 @@
   // panel is fully in the visible band. A tap is a deliberate act; treat every
   // one the same.
   function onCellClick(c) {
-    leadPick = null;
-    if (!jigsaw) pick = null;
-    if (cur.x === c.x && cur.y === c.y) {
-      const other = cur.dir === "across" ? "down" : "across";
-      if (c[other]) cur.dir = other;
+    S.leadPick = null;
+    if (!S.jigsaw) S.pick = null;
+    if (S.cur.x === c.x && S.cur.y === c.y) {
+      const other = S.cur.dir === "across" ? "down" : "across";
+      if (c[other]) S.cur.dir = other;
     } else {
-      cur.x = c.x; cur.y = c.y;
-      if (!c[cur.dir]) cur.dir = c.across ? "across" : "down";
+      S.cur.x = c.x; S.cur.y = c.y;
+      if (!c[S.cur.dir]) S.cur.dir = c.across ? "across" : "down";
     }
     // Picking a square picks a CLUE and does not raise the keyboard: the first
     // thing the ladder does with a clue you have just picked is ask you a
@@ -341,10 +341,10 @@
     // the screen buries it. The letter strip under the clue
     // is where typing starts, and it is the only thing that summons one.
     // A jigsaw's square picks no clue, so tapping one is a decision to type.
-    if (jigsaw) focusKbd(); else keepKbd();
-    hintFocus = jigsaw ? hintFocus : null;
+    if (S.jigsaw) focusKbd(); else keepKbd();
+    S.hintFocus = S.jigsaw ? S.hintFocus : null;
     refreshAll();
-    if (!jigsaw && currentEntry()) followPick();
+    if (!S.jigsaw && currentEntry()) followPick();
   }
   // A touch screen has to be taken to the clue and its letter strip, because
   // that strip is where a soft keyboard is summoned. With a mouse and a
@@ -357,20 +357,20 @@
 
   // Picking a clue off the list. A jigsaw's clue, and an off-grid one, stays off the grid.
   function selectEntry(e, jumpToStart) {
-    if (!jigsaw && !e.offGrid) { moveToEntry(e, jumpToStart); return; }
-    hintFocus = null;
-    pick = e;
+    if (!S.jigsaw && !e.offGrid) { moveToEntry(e, jumpToStart); return; }
+    S.hintFocus = null;
+    S.pick = e;
     refreshAll();
     scrollToHintPanel();
   }
 
   function moveToEntry(e, jumpToStart) {
-    hintFocus = null;
-    leadPick = e.vid || null;
-    if (!jigsaw) pick = null;
+    S.hintFocus = null;
+    S.leadPick = e.vid || null;
+    if (!S.jigsaw) S.pick = null;
     sharedKeep = e.vid ? e.base : entryId(e);
-    cur.dir = e.direction;
-    if (jumpToStart || !cellInEntry(cur.x, cur.y, e)) {
+    S.cur.dir = e.direction;
+    if (jumpToStart || !cellInEntry(S.cur.x, S.cur.y, e)) {
       // jump to first empty cell of the entry, else its start
       let target = null;
       for (let i = 0; i < e.length; i++) {
@@ -378,13 +378,13 @@
         if (!c.letter && !target) target = c;
       }
       const c0 = target || cellAt(e, 0);
-      cur.x = c0.x; cur.y = c0.y;
+      S.cur.x = c0.x; S.cur.y = c0.y;
     }
     refreshAll();
     followPick();
   }
 
-  const cellAt = (e, i) => cells[e.position.y + (e.direction === "down" ? i : 0)][e.position.x + (e.direction === "across" ? i : 0)];
+  const cellAt = (e, i) => S.cells[e.position.y + (e.direction === "down" ? i : 0)][e.position.x + (e.direction === "across" ? i : 0)];
   const cellInEntry = (x, y, e) =>
     (e.direction === "across" && y === e.position.y && x >= e.position.x && x < e.position.x + e.length) ||
     (e.direction === "down" && x === e.position.x && y >= e.position.y && y < e.position.y + e.length);
@@ -392,25 +392,25 @@
   function moveInEntry(delta) {
     const e = gridEntry();
     if (!e) { stepLight(delta); return; }
-    const i = e.direction === "across" ? cur.x - e.position.x : cur.y - e.position.y;
+    const i = e.direction === "across" ? S.cur.x - e.position.x : S.cur.y - e.position.y;
     const j = Math.min(e.length - 1, Math.max(0, i + delta));
     const c = cellAt(e, j);
-    cur.x = c.x; cur.y = c.y;
+    S.cur.x = c.x; S.cur.y = c.y;
   }
 
   function moveSpatial(dx, dy) {
-    let { x, y } = cur;
-    const { rows, cols } = P.dimensions;
+    let { x, y } = S.cur;
+    const { rows, cols } = S.P.dimensions;
     for (;;) {
       x += dx; y += dy;
       if (x < 0 || y < 0 || x >= cols || y >= rows) return;
-      if (cells[y][x]) break;
+      if (S.cells[y][x]) break;
     }
-    cur.x = x; cur.y = y;
-    const c = cells[y][x];
+    S.cur.x = x; S.cur.y = y;
+    const c = S.cells[y][x];
     const wantDir = dx !== 0 ? "across" : "down";
-    if (c[wantDir]) cur.dir = wantDir;
-    else cur.dir = c.across ? "across" : "down";
+    if (c[wantDir]) S.cur.dir = wantDir;
+    else S.cur.dir = c.across ? "across" : "down";
   }
 
   // After typing, land on the next square that still needs a letter — squares
@@ -423,26 +423,26 @@
   function advanceToGap(overtype) {
     const e = gridEntry();
     const light = e ? entryCells(e) : currentLight();
-    const i = light ? light.findIndex((c) => c && c.x === cur.x && c.y === cur.y) : -1;
+    const i = light ? light.findIndex((c) => c && c.x === S.cur.x && c.y === S.cur.y) : -1;
     if (overtype && light && i >= 0) {
       const nxt = light.slice(i + 1).find((c) => c && !cellConfirmed(c));
-      if (nxt) { cur.x = nxt.x; cur.y = nxt.y; return; }
+      if (nxt) { S.cur.x = nxt.x; S.cur.y = nxt.y; return; }
     }
     if (!e) {
       const gap = light && light.slice(i + 1).find((c) => !c.letter);
-      if (gap) { cur.x = gap.x; cur.y = gap.y; } else stepLight(1);
+      if (gap) { S.cur.x = gap.x; S.cur.y = gap.y; } else stepLight(1);
       return;
     }
     for (let j = i + 1; j < e.length; j++) {
       const c = cellAt(e, j);
-      if (!c.letter) { cur.x = c.x; cur.y = c.y; return; }
+      if (!c.letter) { S.cur.x = c.x; S.cur.y = c.y; return; }
     }
     moveInEntry(1);
   }
 
   function stepEntry(delta) {
     const e = gridEntry();
-    const lights = entries.filter((g) => !g.offGrid);
+    const lights = S.entries.filter((g) => !g.offGrid);
     let i = lights.indexOf(e);
     i = (i + delta + lights.length) % lights.length;
     moveToEntry(lights[i], true);
@@ -463,7 +463,7 @@
   // — a standing tint on finished words is noise across a filling grid.
   function confirmedCells() {
     const s = new Set();
-    entries.forEach((e) => {
+    S.entries.forEach((e) => {
       if (isEntrySolved(e)) entryCells(e).forEach((c) => { if (c && c.letter) s.add(c); });
     });
     return s;
@@ -471,7 +471,7 @@
   function cellConfirmed(c) { return !!c && !!c.letter && (c.printed || confirmedCells().has(c)); }
 
   function typeLetter(ch) {
-    const c = cells[cur.y][cur.x];
+    const c = S.cells[S.cur.y][S.cur.x];
     if (!c) return;
     if (cellConfirmed(c)) { pulseCells([c]); advanceToGap(true); refreshAll(); return; }
     const overtype = !!c.letter;
@@ -494,29 +494,29 @@
   // the mirror of typing's advance, and deletes nothing on the way — the letter
   // behind the lock was not the one under the cursor.
   function backspace() {
-    const c = cells[cur.y][cur.x];
+    const c = S.cells[S.cur.y][S.cur.x];
     if (cellConfirmed(c)) { pulseCells([c]); moveInEntry(-1); refreshAll(); return; }
     if (c && c.letter) clearCell(c);
-    else { moveInEntry(-1); clearCell(cells[cur.y][cur.x]); }
+    else { moveInEntry(-1); clearCell(S.cells[S.cur.y][S.cur.x]); }
     refreshAll(); saveState();
   }
 
   function onKey(ev) {
     if ($("app").classList.contains("hidden")) return;
     // A key on the grid hands the clue back from an off-grid one to the cursor's.
-    if (!jigsaw && pick) { pick = null; refreshAll(); }
+    if (!S.jigsaw && S.pick) { S.pick = null; refreshAll(); }
     const k = ev.key;
     if (squareKey(k)) { typeLetter(k.toUpperCase()); ev.preventDefault(); }
     else if (k === "Backspace") { backspace(); ev.preventDefault(); }
-    else if (k === "Delete") { clearCell(cells[cur.y][cur.x]); refreshAll(); saveState(); ev.preventDefault(); }
+    else if (k === "Delete") { clearCell(S.cells[S.cur.y][S.cur.x]); refreshAll(); saveState(); ev.preventDefault(); }
     else if (k === "ArrowLeft") { moveSpatial(-1, 0); refreshAll(); ev.preventDefault(); }
     else if (k === "ArrowRight") { moveSpatial(1, 0); refreshAll(); ev.preventDefault(); }
     else if (k === "ArrowUp") { moveSpatial(0, -1); refreshAll(); ev.preventDefault(); }
     else if (k === "ArrowDown") { moveSpatial(0, 1); refreshAll(); ev.preventDefault(); }
     else if (k === "Tab") { stepEntry(ev.shiftKey ? -1 : 1); ev.preventDefault(); }
     else if (k === "Enter" || k === " ") {
-      const c = cells[cur.y][cur.x];
-      if (c) { const other = cur.dir === "across" ? "down" : "across"; if (c[other]) { cur.dir = other; refreshAll(); } }
+      const c = S.cells[S.cur.y][S.cur.x];
+      if (c) { const other = S.cur.dir === "across" ? "down" : "across"; if (c[other]) { S.cur.dir = other; refreshAll(); } }
       ev.preventDefault();
     }
   }
@@ -821,7 +821,7 @@
     const light = !e && currentLight();
     if (light && canCheck()) {
       if (!letterOffered(null)) return;
-      const cSel = cells[cur.y][cur.x];
+      const cSel = S.cells[S.cur.y][S.cur.x];
       const target = cSel.letter !== cSel.sol ? cSel : light.find((c) => c.letter !== c.sol);
       if (target) {
         revealCell(target);
@@ -833,7 +833,7 @@
     if (!e || !canCheck() || !letterOffered(e)) return;
     const targets = letterTargets(e);
     // prefer the selected cell if it may be revealed, else the first that may
-    const cSel = e.offGrid ? null : cells[cur.y][cur.x];
+    const cSel = e.offGrid ? null : S.cells[S.cur.y][S.cur.x];
     const i = targets.find((j) => cSel && cellAt(e, j) === cSel);
     const at = i !== undefined ? i : targets[0];
     if (e.offGrid) {
@@ -885,7 +885,7 @@
   // both entries, so getting the first must not hand over the second.
   function groupSolved(e) {
     const h = holderOf(e);
-    return (h.group || [entryId(h)]).map((id) => byId[id]).filter(Boolean).every(isEntrySolved);
+    return (h.group || [entryId(h)]).map((id) => S.byId[id]).filter(Boolean).every(isEntrySolved);
   }
 
   // Solving the clue with the building blocks open does NOT turn that rung into
@@ -902,19 +902,19 @@
   // rest of an answer is not the moment being celebrated.
   function checkSolvedEntries(viaType) {
     let typedOne = false;
-    entries.forEach((e) => {
+    S.entries.forEach((e) => {
       if (isEntrySolved(e) && solvedWith[entryId(e)] === undefined) {
         solvedWith[entryId(e)] = chargedNow(e);
         // You were being quizzed on a rung of this clue and then you solved it
         // from the grid. The question comes down: it asks you to go on hunting
         // for the definition in a clue you have already beaten.
-        if (guessing && guessing.key === entryKey(e)) {
+        if (S.guessing && S.guessing.key === entryKey(e)) {
           // Dropped, not handed over (Paul 11-20: "If I didn't use any clues
           // they shouldn't be automatically given to me when I solve"). The
           // question is often the free one asked on arrival, so showing its
           // rung gave a solver who never asked for help the explanation anyway.
           // Every rung stays one free tap away on a solved clue.
-          guessing = null;
+          S.guessing = null;
         }
         beacon("entry");
         if (viaType) { celebrateSolve(e); typedOne = true; }
@@ -1107,7 +1107,7 @@
   // wordplay and keeps its full ladder. `meta` is the open puzzle's index row;
   // a harness that lifts these functions out of app.js has none.
   function straightLadder(ann) {
-    return typeof meta !== "undefined" && !!meta && meta.style === "straight"
+    return typeof S.meta !== "undefined" && !!S.meta && S.meta.style === "straight"
       && !(ann.indicators || []).length;
   }
   // How many definitions the definition rung's split names.
@@ -1278,7 +1278,7 @@
   // What is pending on the clue (a question, or the wheel): a pick is only
   // good while this is unchanged, so asking a question or opening the wheel
   // brings that panel back to the front.
-  const pendingSig = () => (guessing ? guessing.rung + ":" + (guessing.step || 0) : "") + "|" + (wheelOn || "");
+  const pendingSig = () => (S.guessing ? S.guessing.rung + ":" + (S.guessing.step || 0) : "") + "|" + (S.wheelOn || "");
   function pickedStep(e) {
     const p = tabPick.get(tabKeyOf(e));
     return p && p.sig === pendingSig() && shownRungs(e).includes(p.note) ? p.note : "";
@@ -1696,7 +1696,7 @@
     (legacy || 0) + legs.reduce((n, g) => n + squaresOf(g).filter((k) => k in revealed).length, 0);
   // Asked for every solved clue several times a redraw, so read off buildModel's
   // list: a walk of all the entries here made a keystroke cost the square of them.
-  const legsOf = (e) => legs[entryKey(e)] || [];
+  const legsOf = (e) => S.legs[entryKey(e)] || [];
   const clueLetters = (e) => lettersCharged(lettersRevealed, revealsUsed[entryKey(e)], legsOf(e));
   // ---------- grid letters: which are the solver's to buy ----------
   //
@@ -1710,7 +1710,7 @@
   function squareFixed(e, i) {
     if (!e.offGrid) {
       const c = cellAt(e, i);
-      if (entries.some((g) => g !== e && !g.offGrid && cellInEntry(c.x, c.y, g) && isEntrySolved(g))) return true;
+      if (S.entries.some((g) => g !== e && !g.offGrid && cellInEntry(c.x, c.y, g) && isEntrySolved(g))) return true;
     }
     return blockPieces(e).some((b, k) => {
       if (!pieceOut(e, k)) return false;
@@ -1774,7 +1774,7 @@
   function hintTotal() {
     const counted = {};
     let n = Object.keys(lettersRevealed).length;
-    entries.forEach((e) => {
+    S.entries.forEach((e) => {
       const key = entryKey(e);
       if (counted[key]) return;
       counted[key] = true;
