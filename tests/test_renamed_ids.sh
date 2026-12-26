@@ -78,7 +78,7 @@ print("rows" if rows and all(renamed_ids.PUZZLE_FILE.match(f"puzzles/{a}.json")
                              for a, b in rows) else "bad rows")
 was, now = next((a, b) for a, b in rows if b.startswith("times-"))
 stub = {"id": now, "series": "times", "number": int(now.split("-")[1]), "date": "1981-09-17"}
-B.renamed_ids.read = lambda: {was: now}
+renamed_ids.read = lambda: {was: now}
 pages = list(B.renamed_ids_pages([stub], set()))
 path, text = pages[0]
 print(path.parent.name == was, f'href="{B.BASE}/puzzles/{now}/"' in text,
