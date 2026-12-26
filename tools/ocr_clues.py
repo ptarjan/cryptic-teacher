@@ -3143,7 +3143,7 @@ def ligatured(text, readings):
 #: Abbreviations a clue prints with a stop before a lower-case word (the
 #: 1930s Listener's "Anag. of", "20 rev."), each a lookbehind of its own
 #: width.
-ABBREVIATED = ("[Aa]nag", "[Rr]ev", "[Aa]bbr", "[Aa]bbrev", "[Oo]bs", "[Ee]sp", "[Cc]f", "[Vv]iz", "[Ii]nit")
+ABBREVIATED = ("[Ee]tc", "[Aa]pprox", "[Ii]ncl", "[Vv]s", "[Aa]nag", "[Rr]ev", "[Aa]bbr", "[Aa]bbrev", "[Oo]bs", "[Ee]sp", "[Cc]f", "[Vv]iz", "[Ii]nit")
 #: A lone underscore touching a word or a mark: a speck our readers read as
 #: one ("love,_emperor", "during_a", "fine_"). A run of them is a printed
 #: blank ("Freedom and _____"), and so may a lone one between spaces be ("And
