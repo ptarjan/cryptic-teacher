@@ -15,8 +15,76 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-26",
+  "check": "60 entries, 138 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "CHARMSCHOOL",
+    "sure": 97,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "MELBA",
+    "sure": 99,
+    "flag": false
+   },
+   "6-across": {
+    "answer": "BACKSTRAIGHT",
+    "sure": 94,
+    "flag": false
+   },
+   "10-down": {
+    "answer": "ARACHNOLOGIST",
+    "sure": 99,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "SENTENCE",
+    "sure": 99,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "OSBORNE",
+    "sure": 98,
+    "flag": false
+   },
+   "36-down": {
+    "answer": "NIGHTANDDAY",
+    "sure": 99,
+    "flag": false
+   },
+   "39-across": {
+    "answer": "DUCKING",
+    "sure": 98,
+    "flag": false
+   },
+   "40-down": {
+    "answer": "CARDINALS",
+    "sure": 97,
+    "flag": false
+   },
+   "41-down": {
+    "answer": "QUICKSET",
+    "sure": 96,
+    "flag": false
+   },
+   "49-across": {
+    "answer": "CORONATIONCHICKEN",
+    "sure": 99,
+    "flag": false
+   },
+   "53-across": {
+    "answer": "TREPANNED",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +97,59 @@
    "clue": {
     "text": "Police allowed to smash company's involvement in shady dealings",
     "enumeration": "10"
+   },
+   "solution": "COMPLICITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "involvement in shady dealings",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to smash",
+       "at": 15,
+       "note": "to smash something is to break it open, so another run of letters can sit in the gap"
+      }
+     ],
+     "parts": [
+      {
+       "words": "company",
+       "at": 24,
+       "gives": "COY",
+       "note": "Coy is the military abbreviation for a company of soldiers"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Police",
+         "at": 0,
+         "gives": "MP",
+         "note": "MP stands for Military Police"
+        },
+        {
+         "words": "allowed",
+         "at": 7,
+         "gives": "LICIT",
+         "note": "licit means permitted by law"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Officers are given leave to break up a firm's part in some crooked business.",
+     "walkthrough": "'Company's involvement' reads as one phrase; the firm belongs to the wordplay and only the involvement defines the answer.",
+     "definitionFit": "Someone who has a share in another person's wrongdoing is an accomplice, and this is the noun for that guilt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "company"
+    }
    }
   },
   {
@@ -48,6 +169,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CHARMSCHOOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In which young ladies learn to spell?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In which young ladies learn to spell?",
+       "at": 0,
+       "note": "spell suggests putting letters in order, but it can also be a piece of magic or enchantment"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Girls are taught to write words correctly in a classroom.",
+     "walkthrough": "The place teaches social graces, not spelling; the first word of its name can also mean a magic spell.",
+     "definitionFit": "It is a place where young women were taught social graces, and its name could suggest lessons in magic."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spell"
+    }
    }
   },
   {
@@ -61,6 +211,30 @@
    "clue": {
     "text": "Sort of toast a singer from down under",
     "enumeration": "5"
+   },
+   "solution": "MELBA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sort of toast",
+      "at": 0,
+      "meaning": "this is a thin, crisp, dry kind, often served with pate"
+     },
+     {
+      "text": "a singer from down under",
+      "at": 14,
+      "meaning": "this is Dame Nellie, the Australian soprano who took her stage name from Melbourne"
+     }
+    ],
+    "explanation": {
+     "surface": "People raise a glass to a vocalist from Australia.",
+     "walkthrough": "'Toast' looks like a tribute in drink; it is the crisp bread, and it was named after the singer.",
+     "definitionFit": "Dame Nellie was a famous Australian soprano, and the thin crisp toast was named after her."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "toast"
+    }
    }
   },
   {
@@ -74,6 +248,63 @@
    "clue": {
     "text": "Cheese and fruit all but superior to fast food",
     "enumeration": "9"
+   },
+   "solution": "LIMBURGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cheese",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "superior to",
+       "at": 25,
+       "note": "superior can mean placed higher, so in a down entry one piece stands above the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "all but",
+         "at": 17,
+         "note": "all but means almost, so the last letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fruit",
+         "at": 11,
+         "gives": "LIME",
+         "note": "a lime is a green citrus fruit"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "words": "fast food",
+       "at": 37,
+       "gives": "BURGER",
+       "note": "a burger is a typical takeaway meal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A healthy snack is nearly always better than a takeaway.",
+     "walkthrough": "'Superior' looks like praise; in a down clue it is about position.",
+     "definitionFit": "It is a soft cheese notorious for its powerful smell, first made in an area now split between Belgium, Germany and the Netherlands."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "superior"
+    }
    }
   },
   {
@@ -87,6 +318,66 @@
    "clue": {
     "text": "Gather archdeacon supports working in church",
     "enumeration": "7"
+   },
+   "solution": "CONVENE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gather",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 35,
+       "note": "in means that some letters sit within others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "church",
+       "at": 38,
+       "gives": "CE",
+       "note": "CE stands for Church of England"
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "supports",
+         "at": 18,
+         "note": "a support is underneath, so in a down entry this piece comes below another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "working",
+         "at": 27,
+         "gives": "ON",
+         "note": "a machine that is on is working"
+        },
+        {
+         "words": "archdeacon",
+         "at": 7,
+         "gives": "VEN",
+         "note": "Ven is short for Venerable, the title of an Anglican archdeacon"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It seems that a senior clergyman backs people doing jobs for the parish.",
+     "walkthrough": "An Anglican archdeacon is styled 'the Venerable', shortened to Ven.",
+     "definitionFit": "To call people to a meeting, or to come together for one, is to gather."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Gather"
+    }
    }
   },
   {
@@ -100,6 +391,39 @@
    "clue": {
     "text": "Artist's two items of clothing",
     "enumeration": "7"
+   },
+   "solution": "TIEPOLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Artist's",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "two items of clothing",
+       "at": 9,
+       "gives": "TIE",
+       "note": "the first is a tie, worn round a shirt collar"
+      },
+      {
+       "words": "two items of clothing",
+       "at": 9,
+       "gives": "POLO",
+       "note": "the second is a polo, a casual short-sleeved shirt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter owns just a couple of garments.",
+     "definitionFit": "He was an eighteenth-century Venetian painter, known for his airy ceiling frescoes."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -119,6 +443,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BACKSTRAIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Of course, it's a part",
+      "at": 0,
+      "meaning": "the course is a racecourse or running track, and the part is the stretch on the far side from the finish"
+     },
+     {
+      "text": "that requires elements of good posture?",
+      "at": 23,
+      "meaning": "someone standing well keeps the spine upright, which names a part of the body and how it should be held"
+     }
+    ],
+    "explanation": {
+     "surface": "Naturally, the role calls for an actor who can stand up well.",
+     "walkthrough": "'Of course' looks like 'naturally', but it is literal: a part of a racecourse.",
+     "definitionFit": "It is the far side of a racetrack, and the two words also describe the spine of somebody standing properly."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
    }
   },
   {
@@ -138,6 +487,61 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "AIRMARSHALS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Officers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 26,
+       "note": "in means that some letters sit within others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "broadcasts",
+       "at": 29,
+       "gives": "AIRS",
+       "note": "to air a programme is to broadcast it"
+      },
+      {
+       "op": "homophone",
+       "spelt": "MARSHAL",
+       "indicators": [
+        {
+         "text": "sounding",
+         "at": 9,
+         "note": "sounding means a word is taken by its sound and not by its spelling"
+        }
+       ],
+       "parts": [
+        {
+         "words": "warlike",
+         "at": 18,
+         "gives": "MARTIAL",
+         "note": "martial means warlike or military, as in martial arts"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Military men are being aggressive on the radio.",
+     "walkthrough": "The rank is a senior one in Britain's Royal Air Force, equal to a vice-admiral or lieutenant general.",
+     "definitionFit": "They are very senior commanders in the Royal Air Force."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "broadcasts"
+    }
    }
   },
   {
@@ -151,6 +555,61 @@
    "clue": {
     "text": "Heard old hag going over ancient city for foreign cash",
     "enumeration": "6"
+   },
+   "solution": "KRONUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "foreign cash",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "going over",
+       "at": 14,
+       "note": "going over something means being above it, so in a down entry this piece comes first"
+      }
+     ],
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "KRON",
+       "indicators": [
+        {
+         "text": "Heard",
+         "at": 0,
+         "note": "what is heard is taken by its sound and not by its spelling"
+        }
+       ],
+       "parts": [
+        {
+         "words": "old hag",
+         "at": 6,
+         "gives": "CRONE",
+         "note": "a crone is a withered old woman"
+        }
+       ]
+      },
+      {
+       "words": "ancient city",
+       "at": 25,
+       "gives": "UR",
+       "note": "Ur was a city of ancient Mesopotamia"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gossip says an elderly woman is searching ruins for money from abroad.",
+     "walkthrough": "Several currencies look much alike; the ancient city settles that this is the Icelandic spelling.",
+     "definitionFit": "It is the plural of the unit of currency used in Iceland."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Heard"
+    }
    }
   },
   {
@@ -170,6 +629,45 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TACKEDON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "added",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Tasteless material",
+       "at": 0,
+       "gives": "TACK",
+       "note": "tack is cheap, vulgar stuff, the noun behind 'tacky'"
+      },
+      {
+       "words": "English",
+       "at": 19,
+       "gives": "E"
+      },
+      {
+       "words": "teacher",
+       "at": 27,
+       "gives": "DON",
+       "note": "a don is a university teacher, especially at Oxford or Cambridge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A schoolteacher slipped some vulgar content into the lesson.",
+     "walkthrough": "'English teacher' looks like one person; split it into an abbreviation and an academic.",
+     "definitionFit": "Something attached as an afterthought has been put on as an extra."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -183,6 +681,35 @@
    "clue": {
     "text": "Website specialist?",
     "enumeration": "13"
+   },
+   "solution": "ARACHNOLOGIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Website specialist?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Website specialist?",
+       "at": 0,
+       "note": "website suggests the internet, but split it in two and it is a site where a web is found"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An expert builds pages for the internet.",
+     "walkthrough": "Cut 'Website' into 'web' and 'site': the specialist studies the creatures that spin.",
+     "definitionFit": "This scientist studies spiders, and a spider's home is the site of a web."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Website"
+    }
    }
   },
   {
@@ -196,6 +723,60 @@
    "clue": {
     "text": "More than one playboy turned up alone after concert",
     "enumeration": "7"
+   },
+   "solution": "GIGOLOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "More than one playboy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 38,
+       "note": "after means the other piece comes later in the word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "concert",
+       "at": 44,
+       "gives": "GIG",
+       "note": "a gig is a live performance by a band"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turned up",
+         "at": 22,
+         "note": "turned up in a down entry means written from bottom to top, so read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "alone",
+         "at": 32,
+         "gives": "SOLO",
+         "note": "solo means on one's own"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Several ladies' men each came without a date once the show had finished.",
+     "walkthrough": "'Turned up' looks like 'arrived'; in a down clue it sends letters upwards.",
+     "definitionFit": "They are men who live off the attentions of richer women, hence playboys in the plural."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turned"
+    }
    }
   },
   {
@@ -215,6 +796,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TURRETSHELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a mollusc",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Tower's",
+       "at": 0,
+       "gives": "TURRETS",
+       "note": "a turret is a small tower, and the 's is kept"
+      },
+      {
+       "words": "a terrible place",
+       "at": 8,
+       "gives": "HELL",
+       "note": "hell is a place of torment"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shellfish would hate to live in the famous London fortress.",
+     "definitionFit": "It is a sea snail whose tall, tightly coiled spire looks like a little tower."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Tower's"
+    }
    }
   },
   {
@@ -228,6 +844,66 @@
    "clue": {
     "text": "Showy fellow entertains youngster in apartment",
     "enumeration": "10"
+   },
+   "solution": "FLAMBOYANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Showy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 34,
+       "note": "in means that some letters sit within others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "apartment",
+       "at": 37,
+       "gives": "FLAT",
+       "note": "a flat is the British word for an apartment"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "entertains",
+         "at": 13,
+         "note": "to entertain a guest is to have them in, so one piece takes in another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fellow",
+         "at": 6,
+         "gives": "MAN",
+         "note": "a man is a fellow"
+        },
+        {
+         "words": "youngster",
+         "at": 24,
+         "gives": "BOY",
+         "note": "a boy is a young male"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An extrovert has a teenager round to his home.",
+     "walkthrough": "'Showy fellow' reads as one person; split it, because 'Showy' alone is the definition.",
+     "definitionFit": "Someone who dresses or behaves in a colourful, exuberant way is showy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "entertains"
+    }
    }
   },
   {
@@ -241,6 +917,12 @@
    "clue": {
     "text": "Lead off,",
     "enumeration": "9"
+   },
+   "solution": "ALLEMANDE",
+   "annotationWithheld": {
+    "why": "The clue as held is only 'Lead off,' and the rest is missing: the text stops at a comma, no scan exists, and the two words left give no wordplay for the answer.",
+    "clue": "Lead off,",
+    "answer": "ALLEMANDE"
    }
   },
   {
@@ -254,6 +936,56 @@
    "clue": {
     "text": "Music used in overtures to long and rather grand operas",
     "enumeration": "5"
+   },
+   "solution": "LARGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Music",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "used in overtures to",
+       "at": 6,
+       "note": "an overture is an opening, so only the opening letter of each word that follows is used"
+      }
+     ],
+     "parts": [
+      {
+       "words": "long",
+       "at": 27
+      },
+      {
+       "words": "and",
+       "at": 32
+      },
+      {
+       "words": "rather",
+       "at": 36
+      },
+      {
+       "words": "grand",
+       "at": 43
+      },
+      {
+       "words": "operas",
+       "at": 49
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of music serves in the opening sections of lengthy, lavish stage works.",
+     "walkthrough": "The overtures belong to the words and not to the operas; Handel's famous one is itself from an opera.",
+     "definitionFit": "The word marks a slow, broad tempo, and a piece or movement played that way is called by the same name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "overtures"
+    }
    }
   },
   {
@@ -267,6 +999,52 @@
    "clue": {
     "text": "One who converts church leaders with great passion",
     "enumeration": "7"
+   },
+   "solution": "CHANGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who converts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "leaders",
+         "at": 24,
+         "note": "the leaders of a word are the letters at its front, here the opening two"
+        }
+       ],
+       "parts": [
+        {
+         "words": "church",
+         "at": 17,
+         "gives": "CH"
+        }
+       ]
+      },
+      {
+       "words": "great passion",
+       "at": 37,
+       "gives": "ANGER",
+       "note": "passion can mean rage, as in flying into a passion"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A missionary wins over senior clergy with fervent zeal.",
+     "walkthrough": "'Converts' suggests religion, but the definition only needs someone who alters things.",
+     "definitionFit": "To convert something is to alter it, so a person who converts is one who makes it different."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "converts"
+    }
    }
   },
   {
@@ -290,6 +1068,58 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "MEASUREFORMEASURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dark comedy",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "is linked with",
+       "at": 18,
+       "note": "being linked means being joined on, so the next pieces follow directly"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tune",
+       "at": 0,
+       "gives": "MEASURE",
+       "note": "a measure is an old or poetic word for a tune or dance"
+      },
+      {
+       "words": "to my mind",
+       "at": 6,
+       "gives": "FORME",
+       "note": "'for me' can introduce a personal opinion, as 'to my mind' does"
+      },
+      {
+       "words": "a",
+       "at": 33
+      },
+      {
+       "words": "certain",
+       "at": 35,
+       "gives": "SURE",
+       "note": "sure and certain both mean free from doubt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone thinks a melody belongs with a particular black comedy.",
+     "walkthrough": "'A certain' looks like one phrase meaning 'some'; split it, and 'certain' means having no doubt.",
+     "definitionFit": "Shakespeare's play about justice and hypocrisy in Vienna is grouped with his 'problem plays', comedies with a grim tone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "certain"
+    }
    }
   },
   {
@@ -303,6 +1133,59 @@
    "clue": {
     "text": "Everyone entertained by two-thirds of the orchestra",
     "enumeration": "5"
+   },
+   "solution": "HALLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "orchestra",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "entertained by",
+       "at": 9,
+       "note": "a guest entertained by a host is taken in, so one piece goes within the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "two-thirds of",
+         "at": 24,
+         "note": "two-thirds of a three-letter word is two of its letters, here the closing pair"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the",
+         "at": 38
+        }
+       ]
+      },
+      {
+       "words": "Everyone",
+       "at": 0,
+       "gives": "ALL",
+       "note": "all can mean every person"
+      }
+     ]
+    },
+    "spelling": "HALLÉ",
+    "explanation": {
+     "surface": "The whole audience enjoys a concert played by most of the musicians.",
+     "walkthrough": "The fraction looks as if it measures the orchestra, but it applies only to 'the'.",
+     "definitionFit": "It is a symphony orchestra based in Manchester, England, founded by the conductor Charles, who gave it his surname."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "entertained"
+    }
    }
   },
   {
@@ -316,6 +1199,59 @@
    "clue": {
     "text": "Pass one needs to go round grand European city",
     "enumeration": "7"
+   },
+   "solution": "COLOGNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "European city",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Pass",
+       "at": 0,
+       "gives": "COL",
+       "note": "a col is a pass between mountain peaks"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "needs to go round",
+         "at": 9,
+         "note": "going round something means surrounding it, so one piece encloses another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "one",
+         "at": 5,
+         "gives": "ONE",
+         "note": "the number is used just as it is written"
+        },
+        {
+         "words": "grand",
+         "at": 27,
+         "gives": "G",
+         "note": "G is an abbreviation for a grand, a thousand pounds or dollars"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A travel pass is required for touring a splendid city on the Continent.",
+     "walkthrough": "'Pass' looks like a ticket; it is a gap in the mountains.",
+     "definitionFit": "It is a German city on the Rhine, known for its cathedral and for giving its name to a scent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pass"
+    }
    }
   },
   {
@@ -329,6 +1265,48 @@
    "clue": {
     "text": "Freed from social conventions, dress down wearing hat",
     "enumeration": "9"
+   },
+   "solution": "LIBERATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Freed from social conventions",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "wearing",
+       "at": 42,
+       "note": "to be wearing something is to be inside it, so one piece goes within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hat",
+       "at": 50,
+       "gives": "LID",
+       "note": "lid is slang for a hat"
+      },
+      {
+       "words": "dress down",
+       "at": 31,
+       "gives": "BERATE",
+       "note": "to berate someone is to scold them, or give them a dressing-down"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Now that etiquette is relaxed, choose casual clothes and something on your head.",
+     "walkthrough": "'Dress down' looks like casual clothing; it also means to scold.",
+     "definitionFit": "A person released from traditional ideas about behaviour has been set free."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dress"
+    }
    }
   },
   {
@@ -342,6 +1320,58 @@
    "clue": {
     "text": "Player, one wearing new boots",
     "enumeration": "6"
+   },
+   "solution": "OBOIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Player",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "wearing",
+       "at": 12,
+       "note": "someone wearing clothes is inside them, so one piece goes within the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "new",
+         "at": 20,
+         "note": "new can mean made afresh, so the letters are put into a fresh order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "boots",
+         "at": 24
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 8,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A footballer is trying out a fresh pair of studs.",
+     "walkthrough": "The boots suggest a footballer, but this player sits in an orchestra.",
+     "definitionFit": "A player can be a musician, and this one performs on a double-reed woodwind instrument."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Player"
+    }
    }
   },
   {
@@ -355,6 +1385,59 @@
    "clue": {
     "text": "Giant firm (American) admits financial setback",
     "enumeration": "8"
+   },
+   "solution": "COLOSSUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Giant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "admits",
+       "at": 22,
+       "note": "to admit is to let in, so one piece is allowed inside others"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "firm",
+         "at": 6,
+         "gives": "CO",
+         "note": "Co is the abbreviation for company, a firm"
+        },
+        {
+         "words": "American",
+         "at": 12,
+         "gives": "US",
+         "note": "US serves as an adjective meaning American"
+        }
+       ]
+      },
+      {
+       "words": "financial setback",
+       "at": 29,
+       "gives": "LOSS",
+       "note": "a loss is what a business reports when it spends more than it earns"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A huge corporation in the States owns up to losing money.",
+     "walkthrough": "'Giant firm' reads as one corporation; cut it, because 'Giant' alone is the definition.",
+     "definitionFit": "The word names a gigantic statue, such as the one at Rhodes, and so any person or thing of enormous size."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Giant"
+    }
    }
   },
   {
@@ -368,6 +1451,29 @@
    "clue": {
     "text": "Punishment expressed in a few words",
     "enumeration": "8"
+   },
+   "solution": "SENTENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Punishment",
+      "at": 0,
+      "meaning": "this is what a judge hands down to a convicted criminal"
+     },
+     {
+      "text": "expressed in a few words",
+      "at": 11,
+      "meaning": "this is a grammatical unit, a handful of words that make a complete statement"
+     }
+    ],
+    "explanation": {
+     "surface": "A judge states a penalty very briefly.",
+     "walkthrough": "The surface runs the two halves together as one brief verdict; each is a separate meaning.",
+     "definitionFit": "A judge passes one on a criminal, and a writer uses one, usually a few words long, to express a thought."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -381,6 +1487,29 @@
    "clue": {
     "text": "Playwright's grand island house",
     "enumeration": "7"
+   },
+   "solution": "OSBORNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Playwright's",
+      "at": 0,
+      "meaning": "this points to John, the English dramatist who wrote Look Back in Anger"
+     },
+     {
+      "text": "grand island house",
+      "at": 13,
+      "meaning": "this is Queen Victoria's seaside residence on the Isle of Wight, an island off southern England"
+     }
+    ],
+    "explanation": {
+     "surface": "A successful dramatist owns a splendid home on an island.",
+     "walkthrough": "'Grand' and 'island' look like pieces of wordplay, but together they simply describe a real royal residence.",
+     "definitionFit": "It is the surname of the dramatist John, and also Queen Victoria's holiday home on the Isle of Wight."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -394,6 +1523,41 @@
    "clue": {
     "text": "Wild noises indicating a goal in Cyprus once?",
     "enumeration": "6"
+   },
+   "solution": "ENOSIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a goal in Cyprus once?",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Wild",
+       "at": 0,
+       "note": "wild means out of control, so the letters run into a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "noises",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Loud cheering says that a team has scored in a match on a Mediterranean island.",
+     "walkthrough": "'Goal' looks like football; it was a political aim of many Greek Cypriots.",
+     "definitionFit": "It was the aim, pursued by many Greek Cypriots in the 1950s, of political union with Greece."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "goal"
+    }
    }
   },
   {
@@ -407,6 +1571,75 @@
    "clue": {
     "text": "Commander initially put gunners through hell for a game",
     "enumeration": "8"
+   },
+   "solution": "CHARADES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a game",
+      "at": 49
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "put",
+       "at": 20,
+       "note": "to put things somewhere is to set them in place, here one after another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 10,
+         "note": "initially means at the start, so only the opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Commander",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "through",
+         "at": 32,
+         "note": "going through something means passing into its middle, so one piece sits inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hell",
+         "at": 40,
+         "gives": "HADES",
+         "note": "Hades is the underworld of Greek myth, used as a polite word for hell"
+        },
+        {
+         "words": "gunners",
+         "at": 24,
+         "gives": "RA",
+         "note": "RA stands for the Royal Artillery, a British Army regiment of gunners"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An officer began by making his artillery suffer terribly for sport.",
+     "walkthrough": "The Royal Artillery is the British Army's big-gun regiment, whose soldiers are called gunners.",
+     "definitionFit": "It is the party pastime in which players act out titles or phrases silently for others to guess."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -420,6 +1653,44 @@
    "clue": {
     "text": "European listened to American Indian, and one from Delhi?",
     "enumeration": "8"
+   },
+   "solution": "CROATIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "European",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "CROATIAN",
+     "indicators": [
+      {
+       "text": "listened to",
+       "at": 9,
+       "note": "when you listen you go by sound, so the spelling may differ from what is said"
+      }
+     ],
+     "parts": [
+      {
+       "words": "American Indian, and one from Delhi?",
+       "at": 21,
+       "gives": "CROWASIAN",
+       "note": "the Crow are a Native American people, and somebody from Delhi in India is an Asian"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody from the Continent hears out two very different kinds of Indian.",
+     "walkthrough": "The question mark covers the second Indian, who is only an example of the wider group.",
+     "definitionFit": "Someone from Zagreb or Dubrovnik is an example of a European."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "listened"
+    }
    }
   },
   {
@@ -433,6 +1704,45 @@
    "clue": {
     "text": "Largely affected cry from fencer",
     "enumeration": "6"
+   },
+   "solution": "TOUCHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cry from fencer",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Largely",
+       "at": 0,
+       "note": "largely means for the most part, so the final letter is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "affected",
+       "at": 8,
+       "gives": "TOUCHED",
+       "note": "touched means moved emotionally"
+      },
+      {
+       "gives": "D"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A swordsman lets out a rather theatrical shout.",
+     "walkthrough": "'Affected' looks like 'put on for show'; here it means stirred by feeling.",
+     "definitionFit": "A fencer calls this out, in French, to acknowledge a hit scored by the opponent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "affected"
+    }
    }
   },
   {
@@ -446,6 +1756,69 @@
    "clue": {
     "text": "Having entered exam after study. I left full of cheer",
     "enumeration": "9"
+   },
+   "solution": "CONVIVIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "full of cheer",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 20,
+       "note": "after means the other pieces come later in the word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "study",
+       "at": 26,
+       "gives": "CON",
+       "note": "to con is an old verb meaning to study or learn by heart"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "Having entered",
+         "at": 0,
+         "note": "to enter is to go in, so one piece goes within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "exam",
+         "at": 15,
+         "gives": "VIVA",
+         "note": "a viva is a spoken university examination"
+        },
+        {
+         "words": "I",
+         "at": 33
+        }
+       ]
+      },
+      {
+       "words": "left",
+       "at": 35,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A well-prepared student took the test and came out happy.",
+     "walkthrough": "The full stop in the clue is only for the surface: the 'I' after it is what enters the exam.",
+     "definitionFit": "It describes a jovial, sociable person or a merry atmosphere."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
    }
   },
   {
@@ -459,6 +1832,73 @@
    "clue": {
     "text": "Rumour about an artist turning up with first of drawings",
     "enumeration": "6"
+   },
+   "solution": "CANARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rumour",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "about",
+       "at": 7,
+       "gives": "C",
+       "note": "C is the abbreviation for circa, about"
+      },
+      {
+       "words": "an",
+       "at": 13
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turning up",
+         "at": 23,
+         "note": "turning up in a down entry means written from bottom to top, so read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "artist",
+         "at": 16,
+         "gives": "RA",
+         "note": "RA stands for Royal Academician, a member of Britain's Royal Academy of Arts"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first of",
+         "at": 39,
+         "note": "the first of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "drawings",
+         "at": 48
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gossip says that a painter is arriving with the earliest of some sketches.",
+     "walkthrough": "'Rumour about' runs together naturally, but 'about' belongs to the wordplay.",
+     "definitionFit": "It is a false story or piece of baseless gossip; the word is French for a duck."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -478,6 +1918,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LORDPROVOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an important person in Dundee",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Goodness!",
+       "at": 0,
+       "gives": "LORD",
+       "note": "'Lord!' is a mild exclamation of surprise, as 'Goodness!' is"
+      },
+      {
+       "words": "MP",
+       "at": 10,
+       "gives": "PROVOST",
+       "note": "MP is read as military policeman, and that is a sense of provost, as in provost marshal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "What a surprise: a member of parliament matters in a Scottish city.",
+     "walkthrough": "'MP' suggests a politician, but it is a military policeman.",
+     "definitionFit": "Dundee is a Scottish city, and this is the title held by the civic head of its council, like a mayor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "MP"
+    }
    }
   },
   {
@@ -497,6 +1972,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PERSIANCARPET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "providing coverage in the Near East?",
+      "at": 31,
+      "note": "the phrase describes what the thing does, covering a floor, where the answer is a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Distribution of",
+       "at": 0,
+       "note": "to distribute things is to spread them about, so the letters are scattered into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "certain papers",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some newspapers circulate and report the news in the Middle East.",
+     "walkthrough": "'Coverage' looks like journalism; here it is literal, and what gets covered is a floor.",
+     "definitionFit": "It is a rug from Iran, so it covers floors in that part of the world."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "coverage"
+    }
    }
   },
   {
@@ -510,6 +2021,52 @@
    "clue": {
     "text": "Concerned with circumstances, a learner gets assigned to job",
     "enumeration": "11"
+   },
+   "solution": "SITUATIONAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Concerned with circumstances",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gets assigned to",
+       "at": 40,
+       "note": "being assigned to something means being attached to it, so these pieces are fixed on its end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "job",
+       "at": 57,
+       "gives": "SITUATION",
+       "note": "a situation is a post of employment, as in 'situations vacant'"
+      },
+      {
+       "words": "a",
+       "at": 30
+      },
+      {
+       "words": "learner",
+       "at": 32,
+       "gives": "L",
+       "note": "L is the letter on a British learner driver's plate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Worried about conditions, a trainee is given some work to do.",
+     "walkthrough": "'Concerned' looks like 'worried', but here it means 'relating to'.",
+     "definitionFit": "The adjective describes whatever depends on the state of affairs at the time, as in comedy built on awkward predicaments."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Concerned"
+    }
    }
   },
   {
@@ -529,6 +2086,39 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "WATERPISTOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "harmless weapon?",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "waving",
+       "at": 15,
+       "note": "waving means moving about, so the letters are shifted around"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I startle POW",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone frightens a captured soldier by brandishing a gun that cannot hurt anyone.",
+     "definitionFit": "It is a toy gun that shoots nothing worse than a jet from the tap."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
    }
   },
   {
@@ -548,6 +2138,58 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "WAITINGROOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "part of railway station",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "WAIT",
+       "indicators": [
+        {
+         "text": "say",
+         "at": 6,
+         "note": "say means speak it, so the sound counts and not the spelling"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Load",
+         "at": 0,
+         "gives": "WEIGHT",
+         "note": "a weight is a load to be carried"
+        }
+       ]
+      },
+      {
+       "words": "in",
+       "at": 30
+      },
+      {
+       "words": "stable boy carries",
+       "at": 11,
+       "gives": "GROOM",
+       "note": "a groom looks after horses in a stable"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lad who looks after horses brings some luggage to the platform.",
+     "walkthrough": "'Carries in' looks like one verb, but 'in' is a piece, held up from below by the lad.",
+     "definitionFit": "It is where passengers sit until their train comes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "carries"
+    }
    }
   },
   {
@@ -567,6 +2209,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LINCOLNSINN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "legal society",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Former president's",
+       "at": 0,
+       "gives": "LINCOLNS",
+       "note": "Abraham Lincoln was the sixteenth US president, and the 's is kept"
+      },
+      {
+       "words": "local",
+       "at": 19,
+       "gives": "INN",
+       "note": "a British person's local is the nearby pub"
+      }
+     ]
+    },
+    "spelling": "LINCOLN'S INN",
+    "explanation": {
+     "surface": "Somebody who once led a country belongs to a law club near home.",
+     "walkthrough": "'Local' is a noun here: in Britain it is the neighbourhood pub.",
+     "definitionFit": "It is one of the four Inns of Court in London, the societies to which barristers in England and Wales belong."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "local"
+    }
    }
   },
   {
@@ -580,6 +2258,39 @@
    "clue": {
     "text": "Northerner destroyed rats in canal",
     "enumeration": "11"
+   },
+   "solution": "LANCASTRIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Northerner",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "destroyed",
+       "at": 11,
+       "note": "something destroyed is broken up, so the letters lose their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rats in canal",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody from up country killed the vermin in a waterway.",
+     "walkthrough": "Lancashire is a county in north-west England, so a native counts as a northerner.",
+     "definitionFit": "Someone from Lancashire, in north-west England, is an example of a person from the north."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -593,6 +2304,40 @@
    "clue": {
     "text": "Tear in certain quantity of delicate material",
     "enumeration": "10"
+   },
+   "solution": "LACERATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "delicate material",
+       "at": 28,
+       "gives": "LACE",
+       "note": "lace is a fine openwork fabric"
+      },
+      {
+       "words": "certain quantity",
+       "at": 8,
+       "gives": "RATION",
+       "note": "a ration is a fixed allowance"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is a rip in a length of fine cloth.",
+     "walkthrough": "The wordplay is one phrase, the quantity 'of' the material, so the material has to be named first.",
+     "definitionFit": "It is a jagged cut or rip, especially in the skin."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -616,6 +2361,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "NIGHTANDDAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cole Porter music",
+      "at": 0,
+      "meaning": "this is a song he wrote for the 1932 musical Gay Divorce"
+     },
+     {
+      "text": "24/7",
+      "at": 19,
+      "meaning": "this means twenty-four hours, seven days a week: all the time"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone plays an American songwriter's tunes without ever stopping.",
+     "walkthrough": "'24/7' looks like a date or a pair of clue numbers; it means round the clock.",
+     "definitionFit": "It is a famous song by Porter, and also a phrase meaning without a break."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "24/7"
+    }
    }
   },
   {
@@ -629,6 +2398,56 @@
    "clue": {
     "text": "In centre of Madrid one's spotted primates",
     "enumeration": "6"
+   },
+   "solution": "INDRIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "spotted primates",
+      "at": 26,
+      "note": "the animals have boldly patched black and white coats"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "In",
+       "at": 0
+      },
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "centre of",
+         "at": 3,
+         "note": "the centre of a word is its middle, here the middle pair of letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Madrid",
+         "at": 13
+        }
+       ]
+      },
+      {
+       "words": "one's",
+       "at": 20,
+       "gives": "IS",
+       "note": "one is written as the Roman numeral I, and 's is kept"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some apes were seen in the middle of the Spanish capital.",
+     "walkthrough": "'Spotted' looks like 'seen'; it can describe the animals' patched coats instead.",
+     "definitionFit": "These are large, short-tailed lemurs of Madagascar with black fur marked by white patches."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spotted"
+    }
    }
   },
   {
@@ -642,6 +2461,51 @@
    "clue": {
     "text": "On sandbank, clean out crustacean",
     "enumeration": "8"
+   },
+   "solution": "BARNACLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "crustacean",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "sandbank",
+       "at": 3,
+       "gives": "BAR",
+       "note": "a bar is a ridge of sand across a harbour or river mouth"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 19,
+         "note": "out can mean not in the proper place, so the letters need rearranging"
+        }
+       ],
+       "parts": [
+        {
+         "words": "clean",
+         "at": 13
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody scrubs a shellfish on a ridge beside the sea.",
+     "walkthrough": "'Clean out' looks like a single instruction, but one word is material and the other acts on it.",
+     "definitionFit": "It is the shelled creature that cements itself to rocks and hulls; despite its looks it is related to crabs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
    }
   },
   {
@@ -655,6 +2519,30 @@
    "clue": {
     "text": "Dodging a watery punishment?",
     "enumeration": "7"
+   },
+   "solution": "DUCKING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dodging",
+      "at": 0,
+      "meaning": "to dodge is to lower the head or move aside quickly to avoid something"
+     },
+     {
+      "text": "a watery punishment?",
+      "at": 8,
+      "meaning": "offenders were once tied to a stool and plunged into a pond"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is avoiding a penalty that involves getting wet.",
+     "walkthrough": "The surface makes the punishment the thing avoided; it is a separate definition, recalling the stool once used on scolds.",
+     "definitionFit": "Lowering your head avoids a blow, and being plunged into a pond was an old penalty for scolds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Dodging"
+    }
    }
   },
   {
@@ -668,6 +2556,31 @@
    "clue": {
     "text": "Birds from America seen in ones and twos?",
     "enumeration": "9"
+   },
+   "solution": "CARDINALS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Birds from America",
+      "at": 0,
+      "meaning": "the males of these songbirds are bright red"
+     },
+     {
+      "text": "seen in ones and twos?",
+      "at": 19,
+      "meaning": "ones and twos are counting numbers, as opposed to first and second"
+     }
+    ],
+    "explanation": {
+     "surface": "Feathered visitors from across the Atlantic turn up in very small groups.",
+     "walkthrough": "'In ones and twos' looks like small flocks; the numbers themselves are meant, the kind used for counting.",
+     "definitionFit": "They are red North American songbirds, and also the numbers used for counting: one, two, three."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "twos"
+    }
    }
   },
   {
@@ -681,6 +2594,30 @@
    "clue": {
     "text": "Type of hedge associated with the intelligentsia?",
     "enumeration": "8"
+   },
+   "solution": "QUICKSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Type of hedge",
+      "at": 0,
+      "meaning": "this is one grown from live plants, especially hawthorn"
+     },
+     {
+      "text": "associated with the intelligentsia?",
+      "at": 14,
+      "meaning": "a group of sharp-witted people could be described this way, with one word for clever and one for a social circle"
+     }
+    ],
+    "explanation": {
+     "surface": "Intellectuals seem to favour a certain kind of garden boundary.",
+     "walkthrough": "The second half splits the word in two: a lively-minded social circle.",
+     "definitionFit": "It is a hedge of living hawthorn, and split in two the word could describe a circle of clever people."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -694,6 +2631,58 @@
    "clue": {
     "text": "Nothing's been removed from restored ablutions in foreign city",
     "enumeration": "8"
+   },
+   "solution": "ISTANBUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "foreign city",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "restored",
+       "at": 28,
+       "note": "to restore is to put back into shape, so the letters are given a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "been removed from",
+         "at": 10,
+         "note": "something removed has been taken away, so a letter is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ablutions",
+         "at": 37
+        },
+        {
+         "words": "Nothing's",
+         "at": 0,
+         "gives": "O",
+         "note": "nothing is zero, written as the letter O"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Washing facilities abroad have been repaired, with everything still there.",
+     "walkthrough": "'Nothing's been removed' sounds as if all is intact; in fact a nothing is exactly what goes.",
+     "definitionFit": "It is Turkey's largest city, on the Bosphorus, so it is foreign to a British solver."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Nothing's"
+    }
    }
   },
   {
@@ -707,6 +2696,39 @@
    "clue": {
     "text": "Invective: it reads badly",
     "enumeration": "7"
+   },
+   "solution": "TIRADES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Invective",
+      "at": 0,
+      "note": "the clue uses a mass noun for abuse, where the answer is a plural"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "badly",
+       "at": 20,
+       "note": "badly means not done properly, so the letters are in the wrong order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "it reads",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of abusive writing is poorly composed.",
+     "definitionFit": "They are long, angry speeches full of abuse."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -720,6 +2742,48 @@
    "clue": {
     "text": "Horse runs when snakes appear",
     "enumeration": "6"
+   },
+   "solution": "COBRAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "snakes appear",
+      "at": 16,
+      "note": "only the snakes name the answer; they are said to appear once the pieces are joined"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Horse",
+       "at": 0,
+       "gives": "COB",
+       "note": "a cob is a sturdy, short-legged horse"
+      },
+      {
+       "words": "runs",
+       "at": 6,
+       "gives": "R",
+       "note": "R is the cricket abbreviation for runs"
+      },
+      {
+       "words": "when",
+       "at": 11,
+       "gives": "AS",
+       "note": "as can mean when, as in 'as I was leaving'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A startled animal bolts at the sight of reptiles.",
+     "walkthrough": "'Runs' looks like what the horse does; it is the cricket scorer's abbreviation.",
+     "definitionFit": "They are venomous serpents that rear up and spread a hood when alarmed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "runs"
+    }
    }
   },
   {
@@ -733,6 +2797,50 @@
    "clue": {
     "text": "Gun finally silences owl, perhaps",
     "enumeration": "7"
+   },
+   "solution": "SHOOTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gun",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "finally",
+         "at": 4,
+         "note": "finally means at the end, so only the closing letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "silences",
+         "at": 12
+        }
+       ]
+      },
+      {
+       "words": "owl, perhaps",
+       "at": 21,
+       "gives": "HOOTER",
+       "note": "an owl hoots, so it is one example of a creature that does"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A firearm puts a stop to the noise of a night bird.",
+     "definitionFit": "It is informal British slang for a firearm."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
    }
   },
   {
@@ -746,6 +2854,63 @@
    "clue": {
     "text": "Male criminal later given time (bird)",
     "enumeration": "7"
+   },
+   "solution": "MARTLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bird",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "given",
+       "at": 20,
+       "note": "to be given something is to have it added, so another piece joins on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Male",
+       "at": 0,
+       "gives": "M"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "criminal",
+         "at": 5,
+         "note": "criminal suggests something crooked, so the letters are bent out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "later",
+         "at": 14
+        }
+       ]
+      },
+      {
+       "words": "time",
+       "at": 26,
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crook is eventually sent to prison, which in slang is 'bird'.",
+     "walkthrough": "'Bird' is British slang for a prison sentence, which suits the criminal, but here it is a creature.",
+     "definitionFit": "It is an old name for the swift or house martin, and a footless bird on coats of arms."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bird"
+    }
    }
   },
   {
@@ -759,6 +2924,12 @@
    "clue": {
     "text": "Austrian physicist's gamble in play ADDRESS",
     "enumeration": "7"
+   },
+   "solution": "MACBETH",
+   "annotationWithheld": {
+    "why": "The clue as held is 'Austrian physicist's gamble in play ADDRESS'. The word ADDRESS in capitals is stray text the page ran into the clue; it has no job in the wordplay or definition, and no scan exists to confirm the printed wording.",
+    "clue": "Austrian physicist's gamble in play ADDRESS",
+    "answer": "MACBETH"
    }
   },
   {
@@ -778,6 +2949,46 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PROTEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for now",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "accepted by",
+       "at": 21,
+       "note": "something accepted is taken in, so one piece goes within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "prime minister",
+       "at": 33,
+       "gives": "PM"
+      },
+      {
+       "words": "Mechanical procedure",
+       "at": 0,
+       "gives": "ROTE",
+       "note": "rote is unthinking routine or repetition, as in learning by rote"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The country's leader agrees to a routine process until something better comes along.",
+     "walkthrough": "'Prime minister for now' suggests a caretaker leader; the last two words are the definition.",
+     "definitionFit": "It is short for a Latin phrase meaning for the time being."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -791,6 +3002,51 @@
    "clue": {
     "text": "A trail round Italian lake",
     "enumeration": "5"
+   },
+   "solution": "GARDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Italian lake",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 8,
+       "note": "to turn round is to face the other way, so the letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0
+        },
+        {
+         "words": "trail",
+         "at": 2,
+         "gives": "DRAG",
+         "note": "to drag is to trail along the ground"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A footpath circles a beauty spot in Italy.",
+     "walkthrough": "'Trail' looks like a footpath, but it is the verb, to pull along behind.",
+     "definitionFit": "It is the largest lake in Italy, in the north between Milan and Venice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "trail"
+    }
    }
   },
   {
@@ -810,6 +3066,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CORONATIONCHICKEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The crowning dish at a buffet?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The crowning dish at a buffet?",
+       "at": 0,
+       "note": "crowning suggests the best thing on the table, but it can be taken literally, as what happens to a monarch"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One item on the table is the finest of the whole spread.",
+     "walkthrough": "The cold dish, in a curried mayonnaise sauce, was created for the banquet when Elizabeth II was crowned in 1953.",
+     "definitionFit": "It is a cold curried poultry dish, often served at buffets, invented for the crowning of Elizabeth II."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "crowning"
+    }
    }
   },
   {
@@ -823,6 +3108,40 @@
    "clue": {
     "text": "Fencing taken down, with borders to be cleared",
     "enumeration": "5"
+   },
+   "solution": "KENDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fencing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "with borders to be cleared",
+       "at": 20,
+       "note": "clearing the borders takes away the outer letters, so what is left lies in the middle"
+      }
+     ],
+     "parts": [
+      {
+       "words": "taken down",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A garden barrier has been removed so that the flower beds can be tidied.",
+     "walkthrough": "'Fencing' looks like garden panels; it is the sport.",
+     "definitionFit": "It is the Japanese martial art of fighting with bamboo swords, a form of fencing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fencing"
+    }
    }
   },
   {
@@ -836,6 +3155,59 @@
    "clue": {
     "text": "English girl in classical work is a complex character",
     "enumeration": "7"
+   },
+   "solution": "OEDIPUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a complex character",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in means that some letters sit within others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "classical work",
+       "at": 16,
+       "gives": "OPUS",
+       "note": "an opus is a numbered piece by a composer"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "English",
+         "at": 0,
+         "gives": "E"
+        },
+        {
+         "words": "girl",
+         "at": 8,
+         "gives": "DI",
+         "note": "Di is short for Diana"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A British heroine in an ancient text has a many-sided personality.",
+     "walkthrough": "'Complex' looks like 'complicated'; it is Freud's kind, named after this figure.",
+     "definitionFit": "He is the king of Greek legend who killed his father and married his mother, and Freud named a complex after him."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "complex"
+    }
    }
   },
   {
@@ -849,6 +3221,39 @@
    "clue": {
     "text": "Extinct language of Britain, officially",
     "enumeration": "5"
+   },
+   "solution": "TAINO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Extinct language",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 17,
+       "note": "of can mean taken from, so the letters are part of the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Britain, officially",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dead tongue was once used by the British authorities.",
+     "walkthrough": "Celtic tongues are tempting because of 'Britain', but the language comes from the Caribbean.",
+     "definitionFit": "It was spoken by the people Columbus met in the Caribbean, and it has died out."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -862,6 +3267,35 @@
    "clue": {
     "text": "Bored out of one's head?",
     "enumeration": "9"
+   },
+   "solution": "TREPANNED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bored out of one's head?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bored out of one's head?",
+       "at": 0,
+       "note": "bored suggests tedium, but it can also mean drilled, and then the head is where the hole is made"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is finding life unbearably tedious.",
+     "walkthrough": "The phrase normally means extremely weary; here a surgeon has cut a hole in the skull.",
+     "definitionFit": "The word describes a patient whose skull has been drilled with a surgical saw, so a piece was bored out."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bored"
+    }
    }
   },
   {
@@ -875,6 +3309,73 @@
    "clue": {
     "text": "Inaccurate remarks girl intended to be heard, going round gallery",
     "enumeration": "12"
+   },
+   "solution": "MISSTATEMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inaccurate remarks",
+      "at": 0,
+      "note": "the clue is plural where the answer is singular; one false account may hold several remarks"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "going round",
+       "at": 46,
+       "note": "going round something means enclosing it, so pieces stand on either side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "girl",
+         "at": 19,
+         "gives": "MISS",
+         "note": "a miss is a girl or young unmarried woman"
+        },
+        {
+         "op": "homophone",
+         "spelt": "MENT",
+         "indicators": [
+          {
+           "text": "to be heard",
+           "at": 33,
+           "note": "what is heard is taken by its sound and not by its spelling"
+          }
+         ],
+         "parts": [
+          {
+           "words": "intended",
+           "at": 24,
+           "gives": "MEANT",
+           "note": "meant is the past tense of mean, to intend"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "gallery",
+       "at": 58,
+       "gives": "TATE",
+       "note": "the Tate is a British art gallery, with branches in London, Liverpool and St Ives"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman touring an exhibition wanted people to hear her get the facts wrong.",
+     "walkthrough": "The definition is a plural and the answer a singular, so read 'remarks' as what is said in one false account.",
+     "definitionFit": "It is an account that gives the facts wrongly, whether by mistake or on purpose."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "intended"
+    }
    }
   },
   {
@@ -888,6 +3389,68 @@
    "clue": {
     "text": "Start to pick on politician about his past",
     "enumeration": "10"
+   },
+   "solution": "PREHISTORY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "past",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 14,
+       "note": "on can mean attached to, so the pieces are joined together"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Start to",
+         "at": 0,
+         "note": "the start of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pick",
+         "at": 9
+        }
+       ]
+      },
+      {
+       "words": "about",
+       "at": 28,
+       "gives": "RE",
+       "note": "re means about or concerning, as at the head of a letter"
+      },
+      {
+       "words": "his",
+       "at": 34
+      },
+      {
+       "words": "politician",
+       "at": 17,
+       "gives": "TORY",
+       "note": "a Tory is a member of the UK Conservative Party"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone begins to harass an MP over things he did long ago.",
+     "walkthrough": "'His past' looks like one phrase, but 'past' alone is the definition; the politician comes last, whatever the clue's order.",
+     "definitionFit": "It is the part of the human past before any written records."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   }
  ]

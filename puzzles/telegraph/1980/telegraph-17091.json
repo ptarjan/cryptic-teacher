@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -45,9 +46,9 @@
    },
    "solution": "PAIDINADVANCE",
    "annotationWithheld": {
-    "why": "Clue held as 'Evidently settled hand (4,2,7)': it reads as cut short (likely 'settled beforehand'), and no scan or reprint gives the missing word",
+    "why": "Clue held as 'Evidently settled hand': it reads as cut short (probably 'settled beforehand'), more than three letters are missing, and no page image or reprint gives them.",
     "clue": "Evidently settled hand",
-    "recheck": "the page scan is now shown"
+    "answer": "PAIDINADVANCE"
    }
   },
   {
@@ -372,9 +373,9 @@
    },
    "solution": "LOGICALRESULT",
    "annotationWithheld": {
-    "why": "Clue held as 'It might well be the cense of rational discussion (7,6)': 'cense' is an OCR misread of an unknown word ('sense', 'close' or 'end'), and no scan or reprint settles it",
+    "why": "Clue held as 'It might well be the cense of rational discussion': 'cense' is a misread of an unknown word ('consequence', 'close' or 'sense'), and no page image or reprint settles which.",
     "clue": "It might well be the cense of rational discussion",
-    "recheck": "the page scan is now shown"
+    "answer": "LOGICALRESULT"
    }
   },
   {
@@ -437,9 +438,9 @@
    },
    "solution": "OLDSTER",
    "annotationWithheld": {
-    "why": "Clue held as 'A veteran in whom terribly disappointed (7)': no parse of 'in whom terribly disappointed' gives the letters, so the clue looks garbled as held, and no scan or reprint gives the rest",
+    "why": "Clue held as 'A veteran in whom terribly disappointed': no parse of 'in whom terribly disappointed' gives the letters, so words are lost or garbled, and no page image exists.",
     "clue": "A veteran in whom terribly disappointed",
-    "recheck": "the page scan is now shown"
+    "answer": "OLDSTER"
    }
   },
   {
@@ -492,14 +493,42 @@
    },
    "length": 4,
    "clue": {
-    "text": "Stops for refreshment Nova Scotia",
+    "text": "Stops for refreshment in Nova Scotia",
     "enumeration": "4"
    },
    "solution": "INNS",
-   "annotationWithheld": {
-    "why": "Clue held as 'Stops for refreshment Nova Scotia (4)': the wordplay IN + NS needs a word 'in' before 'Nova Scotia' that the feed does not print, and no scan gives it",
-    "clue": "Stops for refreshment Nova Scotia",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stops for refreshment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in",
+       "at": 22,
+       "gives": "IN"
+      },
+      {
+       "words": "Nova Scotia",
+       "at": 25,
+       "gives": "NS",
+       "note": "NS is the postal abbreviation for this Canadian province"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller through eastern Canada breaks the journey for a drink.",
+     "walkthrough": "'Stops' looks like a verb, something a traveller does; here it is a plural noun, the places themselves.",
+     "definitionFit": "These are pubs or small hotels, places where a traveller halts for food and drink."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stops"
+    }
    }
   },
   {
@@ -685,9 +714,9 @@
    },
    "solution": "AGELESS",
    "annotationWithheld": {
-    "why": "Clue held as 'Never seeming to get or younger? (7)': a word ('older') is missing after 'get', more than three letters, and no scan or reprint gives the full clue",
+    "why": "Clue held as 'Never seeming to get or younger?': a word (probably 'older') is missing after 'get', more than three letters, and no page image or reprint gives the full clue.",
     "clue": "Never seeming to get or younger?",
-    "recheck": "the page scan is now shown"
+    "answer": "AGELESS"
    }
   },
   {
@@ -704,9 +733,9 @@
    },
    "solution": "SOULFUL",
    "annotationWithheld": {
-    "why": "Clue held as 'Obsolete foreign abnormally full of intensity (7)': the wordplay wants SOU, an old French coin, but no word 'coin' is printed, so the clue looks cut short and no scan gives it",
+    "why": "Clue held as 'Obsolete foreign abnormally full of intensity': SOU needs a noun such as 'coin' after 'foreign', which is not printed, and no page image or reprint gives it.",
     "clue": "Obsolete foreign abnormally full of intensity",
-    "recheck": "the page scan is now shown"
+    "answer": "SOULFUL"
    }
   },
   {
@@ -727,7 +756,40 @@
      }
     ]
    },
-   "solution": "RINGOUT"
+   "solution": "RINGOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Clearly sound",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "organisation",
+       "at": 22,
+       "note": "organisation is the act of arranging things, so the letters are put into a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "touring",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A company that runs tours is clearly in good shape.",
+     "walkthrough": "'Sound' looks like an adjective, healthy or solvent, but it is a verb here: to make a noise.",
+     "definitionFit": "Bells that do this can be heard loud and clear, resounding across a distance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sound"
+    }
+   }
   },
   {
    "number": 20,
