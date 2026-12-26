@@ -16,8 +16,36 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-26",
+  "check": "32 entries, 62 crossings, 0 conflicts",
+  "looked": {
+   "11-across": {
+    "answer": "LAGERLOUT",
+    "sure": 97,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "PADDY",
+    "sure": 77,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "MERCHANT",
+    "sure": 98,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "ZOOKEEPER",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,6 +58,68 @@
    "clue": {
     "text": "Setback for American number two — no time for foreign food",
     "enumeration": "5"
+   },
+   "solution": "SUSHI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "foreign food",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Setback for",
+         "at": 0,
+         "note": "read as 'set back', it tells you to turn something round and write it the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "American",
+         "at": 12,
+         "gives": "US"
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "no",
+         "at": 34,
+         "note": "to have no something is to be without it, so a letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "number two",
+         "at": 21,
+         "gives": "SHIT",
+         "note": "a number two is a childish euphemism for faeces, and the blunter word is wanted"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The US vice-president suffers a reverse and is too busy to eat anything exotic.",
+     "walkthrough": "'American number two' looks like the vice-president; split it, and the number two is the lavatorial kind.",
+     "definitionFit": "The Japanese dish of vinegared rice, often with raw fish, is food from abroad for a British solver."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "number"
+    }
    }
   },
   {
@@ -43,6 +133,44 @@
    "clue": {
     "text": "Faulty-sounding fortune teller",
     "enumeration": "5"
+   },
+   "solution": "SIBYL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fortune teller",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "SIBYL",
+     "indicators": [
+      {
+       "text": "sounding",
+       "at": 7,
+       "note": "a word is taken as it is heard, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Faulty",
+       "at": 0,
+       "gives": "SYBIL",
+       "note": "heard as Fawlty, this gives the first name of Basil's wife in the BBC sitcom Fawlty Towers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The clairvoyant does not sound to be in working order.",
+     "walkthrough": "The sound works twice: 'Faulty' is heard as the surname from the sitcom, and Mrs Fawlty's first name is then heard as the prophetess.",
+     "definitionFit": "This was a prophetess of the ancient world, consulted about the future."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Faulty"
+    }
    }
   },
   {
@@ -56,6 +184,58 @@
    "clue": {
     "text": "Tired gag about being in Slough",
     "enumeration": "7"
+   },
+   "solution": "SHAGGED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tired",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Slough",
+       "at": 25,
+       "gives": "SHED",
+       "note": "to slough skin is to cast it off, as a snake does"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 10,
+         "note": "about can mean turned around or moved here and there, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gag",
+         "at": 6
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old joke is told about life in a dull Berkshire town.",
+     "walkthrough": "Slough is a town west of London that is often mocked; here it is the verb, rhyming with 'rough', for casting off skin.",
+     "definitionFit": "It is British slang for being worn out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Slough"
+    }
    }
   },
   {
@@ -84,11 +264,17 @@
      }
     ]
    },
+   "solution": "ITSGRIMUP",
    "group": [
     "3-down",
     "4-down",
     "23-down"
-   ]
+   ],
+   "annotationWithheld": {
+    "why": "The clue is sound but the file links its lights in the wrong order (3, 4, 23, giving ...LONDON NORTH). The enumeration (3,4,2,5,6) and the wordplay (IT-S + GRIM + UP + NORTH, way + LONDON, Jack) need 3, 23, 4. Fix the group order (GROUP_ORDER in tools/fetch_puzzle.py), then annotate.",
+    "clue": "The thing is, forbidding having an erection when having way with Jack is laughable to Eye readers",
+    "answer": "ITSGRIMUP"
+   }
   },
   {
    "number": 4,
@@ -101,6 +287,42 @@
    "clue": {
     "text": "Member's no longer to do what members are supposed to do",
     "enumeration": "9"
+   },
+   "solution": "LEGISLATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "do what members are supposed to do",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Member's",
+       "at": 0,
+       "gives": "LEGIS",
+       "note": "a member is a limb, here a leg, and the 's is short for 'is'"
+      },
+      {
+       "words": "no longer",
+       "at": 9,
+       "gives": "LATE",
+       "note": "someone who is no longer with us is late, meaning dead"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An MP has stopped carrying out the duties of the job.",
+     "walkthrough": "The same word is used two ways: the first member is a limb, the later ones sit in Parliament.",
+     "definitionFit": "Members of Parliament are elected to make laws, which is what this verb means."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Member's"
+    }
    }
   },
   {
@@ -119,7 +341,8 @@
       "mark": ","
      }
     ]
-   }
+   },
+   "solution": "LONDON"
   },
   {
    "number": 5,
@@ -138,6 +361,40 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "GOGETTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ambitious type",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Leave",
+       "at": 0,
+       "gives": "GO",
+       "note": "to depart"
+      },
+      {
+       "words": "securer",
+       "at": 6,
+       "gives": "GETTER",
+       "note": "someone who obtains or secures something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person who fastens things is abandoned for somebody keener to succeed.",
+     "definitionFit": "Someone with drive and determination to succeed is described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Leave"
+    }
    }
   },
   {
@@ -151,6 +408,49 @@
    "clue": {
     "text": "Bob mounts Hutch, the hack's delight",
     "enumeration": "5"
+   },
+   "solution": "SCOOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the hack's delight",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "mounts",
+       "at": 4,
+       "note": "in a down answer, a piece that mounts another sits on top of it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bob",
+       "at": 0,
+       "gives": "S",
+       "note": "a bob was slang for a shilling, the old British coin, abbreviated to S"
+      },
+      {
+       "words": "Hutch",
+       "at": 11,
+       "gives": "COOP",
+       "note": "a small cage or pen for animals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bob climbs on top of Hutch, to a reporter's great joy.",
+     "walkthrough": "The capital makes 'Hutch' look like a person, perhaps Starsky's partner; it is only a cage. The hack is a journalist, not a horse.",
+     "definitionFit": "An exclusive story is what every journalist dreams of."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "Hutch"
+    }
    }
   },
   {
@@ -164,6 +464,48 @@
    "clue": {
     "text": "It's a strain holding arse in the ideal place",
     "enumeration": "7"
+   },
+   "solution": "ARCADIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the ideal place",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holding",
+       "at": 14,
+       "note": "one piece has another in its grasp, so it goes round it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a strain",
+       "at": 5,
+       "gives": "ARIA",
+       "note": "a strain can be a melody, here a song from an opera"
+      },
+      {
+       "words": "arse",
+       "at": 22,
+       "gives": "CAD",
+       "note": "a contemptible man, in old-fashioned terms"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Clutching one's bottom in the perfect spot takes some effort.",
+     "walkthrough": "'Strain' suggests physical effort, but it is a tune, and the 'arse' is a person.",
+     "definitionFit": "In poetry and painting this Greek region is a rural paradise."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "strain"
+    }
    }
   },
   {
@@ -177,6 +519,58 @@
    "clue": {
     "text": "Interaction of a group naturally is awfully messy, etc, when love intervenes",
     "enumeration": "9"
+   },
+   "solution": "ECOSYSTEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Interaction of a group naturally",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "intervenes",
+       "at": 66,
+       "note": "to intervene is to come between, so one piece splits another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "awfully",
+         "at": 36,
+         "note": "in an awful state, so the letters are in disorder"
+        }
+       ],
+       "parts": [
+        {
+         "words": "messy, etc",
+         "at": 44
+        }
+       ]
+      },
+      {
+       "words": "love",
+       "at": 61,
+       "gives": "O",
+       "note": "love is a score of nil in tennis, written as O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Relations among friends get complicated once romance comes along.",
+     "walkthrough": "'Naturally' looks like 'of course'; it means 'in nature'.",
+     "definitionFit": "It is a community of living things interacting with one another and their environment."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "naturally"
+    }
    }
   },
   {
@@ -190,6 +584,49 @@
    "clue": {
     "text": "Underwear's being worn with centre point for beardie",
     "enumeration": "7"
+   },
+   "solution": "BRANSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "beardie",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "with centre",
+       "at": 23,
+       "note": "having something as its centre means that something sits in the middle"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Underwear's being worn",
+       "at": 0,
+       "gives": "BRASON",
+       "note": "a bra that someone is wearing is on, so the phrase becomes 'bra's on'"
+      },
+      {
+       "words": "point",
+       "at": 35,
+       "gives": "N",
+       "note": "N is north, a point of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bearded man's pants or bra come with a pointed middle.",
+     "walkthrough": "The beardie is Sir Richard, the Virgin tycoon, whose beard was a standing joke in the British press.",
+     "definitionFit": "Sir Richard, founder of Virgin, is a famously bearded businessman."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "point"
+    }
    }
   },
   {
@@ -203,6 +640,74 @@
    "clue": {
     "text": "Marx's great unending love that hurt inside",
     "enumeration": "7"
+   },
+   "solution": "GROUCHO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Marx",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 37,
+       "note": "one piece is placed within the others"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "unending",
+           "at": 13,
+           "note": "without its ending, so the tail of a word is cut off"
+          }
+         ],
+         "parts": [
+          {
+           "words": "great",
+           "at": 7,
+           "gives": "GREAT",
+           "note": "used as it stands, before its tail is lost"
+          },
+          {
+           "gives": "EAT"
+          }
+         ]
+        },
+        {
+         "words": "love",
+         "at": 22,
+         "gives": "O",
+         "note": "love is a score of nil in tennis, written as O"
+        }
+       ]
+      },
+      {
+       "words": "that hurt",
+       "at": 27,
+       "gives": "OUCH",
+       "note": "what you exclaim when something has just caused you pain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Karl's boundless passion caused him private pain.",
+     "walkthrough": "Karl is the first Marx to come to mind, but this one is a comedian. 'Unending' is loose here: it removes three letters, not just the last.",
+     "definitionFit": "He was the wisecracking Marx Brother with the greasepaint moustache and cigar."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Marx"
+    }
    }
   },
   {
@@ -222,6 +727,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LAGERLOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A tight pain in the arse unwelcome in public",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A tight pain in the arse unwelcome in public",
+       "at": 0,
+       "note": "tight is slang for drunk and a pain in the arse is an annoying person, so this is a rowdy boozer nobody wants around"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone suffers an embarrassing bottom complaint while out and about.",
+     "walkthrough": "It sounds like a medical matter; 'tight' is about drink. The British expression dates from the 1980s, for young men who get drunk on beer and cause trouble.",
+     "definitionFit": "It names a drunken, badly behaved young man who makes himself a nuisance in the street or pub."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tight"
+    }
    }
   },
   {
@@ -235,6 +769,31 @@
    "clue": {
     "text": "Softish, but would-be macho ex-leader?",
     "enumeration": "5"
+   },
+   "solution": "PADDY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Softish",
+      "at": 0,
+      "meaning": "rather like a cushion or a wad of stuffing"
+     },
+     {
+      "text": "would-be macho ex-leader",
+      "at": 13,
+      "meaning": "Ashdown, the former Royal Marine who led Britain's Liberal Democrats until 1999"
+     }
+    ],
+    "explanation": {
+     "surface": "A former leader is rather soft despite wanting to look tough.",
+     "walkthrough": "The first half is a playful coinage, 'like a pad'. The second is the first name of Ashdown, the Liberal Democrat leader who had been a commando.",
+     "definitionFit": "Something resembling a pad is a bit soft, and Ashdown was the ex-commando who had stepped down as Liberal Democrat leader."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Softish"
+    }
    }
   },
   {
@@ -248,6 +807,58 @@
    "clue": {
     "text": "Congress coming from behind as party gets extremely matey",
     "enumeration": "6"
+   },
+   "solution": "SODOMY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Congress coming from behind",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "as",
+       "at": 28,
+       "gives": "SO",
+       "note": "both words can mean 'in order that' or 'therefore', as in 'as it is in heaven'"
+      },
+      {
+       "words": "party",
+       "at": 31,
+       "gives": "DO",
+       "note": "a do is an informal word for a party"
+      },
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "extremely",
+         "at": 42,
+         "note": "at the extremes, so only the first and last letters are used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "matey",
+         "at": 52
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The American legislature catches up in the polls as a political party becomes friendlier.",
+     "walkthrough": "'Congress' suggests Washington, but it is also an old word for sexual intercourse.",
+     "definitionFit": "Congress can mean sex, and this is the anal kind."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Congress"
+    }
    }
   },
   {
@@ -261,6 +872,69 @@
    "clue": {
     "text": "One with a gift for drama, ole Posh's breaking Becks heart inside",
     "enumeration": "9"
+   },
+   "solution": "SOPHOCLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One with a gift for drama",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 59,
+       "note": "one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "breaking",
+         "at": 38,
+         "note": "something that breaks is in pieces, so the letters are scattered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ole Posh's",
+         "at": 27
+        }
+       ]
+      },
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "heart",
+         "at": 53,
+         "note": "the heart of a word is its middle letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Becks",
+         "at": 47
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Theatrical Victoria is secretly making David Beckham miserable.",
+     "walkthrough": "Posh and Becks are Victoria and David Beckham, the Spice Girl and the footballer. The gift for drama is a writer's talent, not a taste for making scenes.",
+     "definitionFit": "He was the Greek tragedian who wrote Oedipus Rex and Antigone."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "drama"
+    }
    }
   },
   {
@@ -274,6 +948,31 @@
    "clue": {
     "text": "Ivory connected to this trafficker?",
     "enumeration": "8"
+   },
+   "solution": "MERCHANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ivory connected to this",
+      "at": 0,
+      "meaning": "James Ivory's film-making partner was Ismail, whose surname came first in the company's name"
+     },
+     {
+      "text": "trafficker",
+      "at": 24,
+      "meaning": "someone who buys and sells goods"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is suspected of smuggling elephant tusks.",
+     "walkthrough": "The capital on 'Ivory' hides a surname: director James Ivory and his producer partner made A Room with a View and Howards End.",
+     "definitionFit": "Ismail was the producer paired with James Ivory in the film company, and a trafficker is a trader."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Ivory"
+    }
    }
   },
   {
@@ -293,6 +992,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CRIMEWAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Outbreak of illegal activities",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "wrong",
+       "at": 37,
+       "gives": "CRIME",
+       "note": "as a noun, a wrong is an unlawful or immoral act"
+      },
+      {
+       "words": "signal",
+       "at": 43,
+       "gives": "WAVE",
+       "note": "to signal to someone with the hand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A spate of lawbreaking sends out a bad message.",
+     "walkthrough": "'Wrong' looks like an adjective describing 'signal', but it is a noun.",
+     "definitionFit": "It is a sudden surge in the number of offences committed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wrong"
+    }
    }
   },
   {
@@ -306,6 +1040,87 @@
    "clue": {
     "text": "Pacino, Hurley act up after grand opening of film",
     "enumeration": "8"
+   },
+   "solution": "GODZILLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "film",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 22,
+       "note": "one piece follows another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "opening",
+         "at": 34,
+         "note": "the opening of a word is its initial letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "grand",
+         "at": 28
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 19,
+         "note": "in a down answer, up means written from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "Pacino",
+           "at": 0,
+           "gives": "AL",
+           "note": "the first name of the star of Scarface"
+          },
+          {
+           "words": "Hurley",
+           "at": 8,
+           "gives": "LIZ",
+           "note": "the short first name of the English actress and model"
+          },
+          {
+           "words": "act",
+           "at": 15,
+           "gives": "DO",
+           "note": "to act is to perform or carry something out"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two film stars misbehave once their movie has had its glitzy premiere.",
+     "walkthrough": "'Act up' and 'grand opening' both have to be split. One 'up' turns the two actors and 'act' together.",
+     "definitionFit": "It is a monster movie, first made in Japan in 1954 and remade by Hollywood in 1998."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -319,6 +1134,48 @@
    "clue": {
     "text": "Crappy beer given to the underprivileged",
     "enumeration": "8"
+   },
+   "solution": "PISSPOOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crappy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "given to",
+       "at": 12,
+       "note": "one piece is handed to the next, so they stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "beer",
+       "at": 7,
+       "gives": "PISS",
+       "note": "British slang for alcoholic drink, as in 'out on the ...'"
+      },
+      {
+       "words": "the underprivileged",
+       "at": 21,
+       "gives": "POOR",
+       "note": "people without money or advantages"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bad ale is handed out to those in need.",
+     "walkthrough": "'Crappy' seems to describe the beer, but it stands alone as the definition.",
+     "definitionFit": "Both are vulgar slang for being of very low quality."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Crappy"
+    }
    }
   },
   {
@@ -332,6 +1189,70 @@
    "clue": {
     "text": "One collared by crap, uppity American getting the Japanese treatment",
     "enumeration": "7"
+   },
+   "solution": "SHIATSU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the Japanese treatment",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "collared by",
+         "at": 4,
+         "note": "a collar goes round the neck, so one piece is surrounded by another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "crap",
+         "at": 16,
+         "gives": "SHIT",
+         "note": "a vulgar word for excrement"
+        },
+        {
+         "words": "One",
+         "at": 0,
+         "gives": "A",
+         "note": "the indefinite article can stand for one"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "uppity",
+         "at": 22,
+         "note": "a playful way to say 'going up', so in a down answer the piece is written upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "American",
+         "at": 29,
+         "gives": "US"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An arrogant Yank arrests someone, who is then handled Tokyo-style.",
+     "walkthrough": "'The Japanese treatment' sounds like rough handling; it is a therapy.",
+     "definitionFit": "It is a form of massage from Japan, done with finger pressure."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "treatment"
+    }
    }
   },
   {
@@ -345,6 +1266,64 @@
    "clue": {
     "text": "Patsy's famous rub endlessly administered to Henman",
     "enumeration": "6"
+   },
+   "solution": "VICTIM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Patsy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "administered to",
+       "at": 29,
+       "note": "one piece is applied to the next, so they are joined"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endlessly",
+         "at": 19,
+         "note": "without its end, so the last letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "famous rub",
+         "at": 8,
+         "gives": "VICK",
+         "note": "a well-known brand of menthol ointment rubbed on the chest for colds"
+        },
+        {
+         "gives": "K"
+        }
+       ]
+      },
+      {
+       "words": "Henman",
+       "at": 45,
+       "gives": "TIM",
+       "note": "the first name of the British tennis player Henman, a Wimbledon semi-finalist"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman called Patsy gives a tennis player a never-ending massage.",
+     "walkthrough": "The capital makes 'Patsy' look like a woman's name; in lower case a patsy is a dupe.",
+     "definitionFit": "A patsy is someone who is taken advantage of or left to carry the blame."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Patsy's"
+    }
    }
   },
   {
@@ -358,6 +1337,78 @@
    "clue": {
     "text": "Bill turns up after first class pot's brewed from starch",
     "enumeration": "7"
+   },
+   "solution": "TAPIOCA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "starch",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 14,
+       "note": "one piece follows another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "brewed",
+         "at": 38,
+         "note": "brewing mixes ingredients up, so the letters are stirred together"
+        }
+       ],
+       "parts": [
+        {
+         "words": "first class",
+         "at": 20,
+         "gives": "AI",
+         "note": "A1 means first-rate, with the figure 1 read as the letter I"
+        },
+        {
+         "words": "pot's",
+         "at": 32,
+         "gives": "POT",
+         "note": "used as fodder, with the 's left out as short for 'is'"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns up",
+         "at": 5,
+         "note": "in a down answer, a piece that turns up is written from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Bill",
+         "at": 0,
+         "gives": "AC",
+         "note": "a bill is an account, abbreviated to AC"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bill arrives once a splendid pot of something has been made out of starch.",
+     "walkthrough": "The capital opening the clue makes 'Bill' look like a man; he is only an account.",
+     "definitionFit": "It is a starchy food taken from cassava root, sold as pearls for milk puddings."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bill"
+    }
    }
   },
   {
@@ -371,6 +1422,41 @@
    "clue": {
     "text": "Mowlam the warmonger's haircut",
     "enumeration": "6"
+   },
+   "solution": "MOHAWK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "haircut",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Mowlam",
+       "at": 0,
+       "gives": "MO",
+       "note": "the first name of Mowlam, the Labour politician who was Northern Ireland Secretary"
+      },
+      {
+       "words": "the warmonger",
+       "at": 7,
+       "gives": "HAWK",
+       "note": "a politician who favours war, the opposite of a dove"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A belligerent politician called Mowlam has had her hair done.",
+     "walkthrough": "Mowlam was a popular minister in Tony Blair's government.",
+     "definitionFit": "It is the punk style with shaved sides and a central strip of hair."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "warmonger's"
+    }
    }
   },
   {
@@ -384,6 +1470,47 @@
    "clue": {
     "text": "Hunter performing outside the city",
     "enumeration": "5"
+   },
+   "solution": "ORION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hunter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 18,
+       "note": "one piece goes round the other, enclosing it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "performing",
+       "at": 7,
+       "gives": "ON",
+       "note": "an actor who is performing is on, that is, on stage"
+      },
+      {
+       "words": "the city",
+       "at": 26,
+       "gives": "RIO",
+       "note": "the Brazilian city famous for its carnival"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who stalks game does a show beyond the city limits.",
+     "definitionFit": "He was the giant huntsman of Greek myth, set among the stars as a constellation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "outside"
+    }
    }
   },
   {
@@ -396,7 +1523,8 @@
    "length": 5,
    "clue": {
     "text": "See 3"
-   }
+   },
+   "solution": "NORTH"
   },
   {
    "number": 24,
@@ -409,6 +1537,35 @@
    "clue": {
     "text": "One whom it pays to contain the beast within?",
     "enumeration": "9"
+   },
+   "solution": "ZOOKEEPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One whom it pays to contain the beast within",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One whom it pays to contain the beast within",
+       "at": 0,
+       "note": "a person who earns a wage by keeping real animals behind bars"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody would do well to control their own savage urges.",
+     "walkthrough": "'It pays to' suggests good advice about self-control; take it literally, as a salary, and the beast is a real one.",
+     "definitionFit": "This employee is paid to look after caged animals and stop them getting out."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "beast"
+    }
    }
   },
   {
@@ -422,6 +1579,53 @@
    "clue": {
     "text": "Shag alternative flips Andy, for one",
     "enumeration": "5"
+   },
+   "solution": "ROYAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Andy, for one",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "flips",
+       "at": 17,
+       "note": "flipping something turns it over, so it is all written the other way"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Shag",
+         "at": 0,
+         "gives": "LAY",
+         "note": "both are slang verbs for having sex with someone"
+        },
+        {
+         "words": "alternative",
+         "at": 5,
+         "gives": "OR",
+         "note": "the conjunction that introduces another choice"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The offer of a different bedmate drives a man called Andy wild.",
+     "walkthrough": "Andy is Prince Andrew, whose love life filled the British tabloids. One turn covers both pieces together.",
+     "definitionFit": "Prince Andrew is an example of a member of the monarch's family."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Andy"
+    }
    }
   },
   {
@@ -435,6 +1639,55 @@
    "clue": {
     "text": "Inflamed Brenda cosied up to gangster, just as it was written",
     "enumeration": "7"
+   },
+   "solution": "LITERAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "just as it was written",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "cosied up to",
+       "at": 16,
+       "note": "one piece snuggles against the next, so they are neighbours"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Inflamed",
+       "at": 0,
+       "gives": "LIT",
+       "note": "set on fire"
+      },
+      {
+       "words": "Brenda",
+       "at": 9,
+       "gives": "ER",
+       "note": "Private Eye's nickname for Queen Elizabeth II, whose royal cypher is ER"
+      },
+      {
+       "words": "gangster",
+       "at": 29,
+       "gives": "AL",
+       "note": "the first name of Capone, the Chicago gangster"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A passionate woman called Brenda snuggled up to a mobster, exactly as the story told it.",
+     "walkthrough": "Private Eye gives the royal family soap-opera names, and Brenda is the Queen.",
+     "definitionFit": "A word-for-word version keeps exactly to the text."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Brenda"
+    }
    }
   },
   {
@@ -448,6 +1701,52 @@
    "clue": {
     "text": "A division of members one may not change",
     "enumeration": "7"
+   },
+   "solution": "ANATOMY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A division of members",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "one",
+       "at": 22,
+       "gives": "A",
+       "note": "the indefinite article can stand for one, as in 'one pound'"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "change",
+         "at": 34,
+         "note": "to change letters is to put them in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "may not",
+         "at": 26
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A parliamentary vote is something nobody is allowed to alter.",
+     "walkthrough": "'Division' and 'members' suggest a vote in the House of Commons, where a division is a formal count; these members are limbs.",
+     "definitionFit": "Dissecting a body, separating its limbs and organs, is an old sense of the word."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "members"
+    }
    }
   },
   {
@@ -467,6 +1766,46 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SOUTHBANK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cultural area",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "excited",
+       "at": 31,
+       "note": "stirred up, so the letters are thrown into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a knob's",
+       "at": 17,
+       "gives": "AKNOB",
+       "note": "used as fodder, with the possessive 's left out"
+      },
+      {
+       "words": "thus",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An arty district belongs to somebody's aroused member.",
+     "walkthrough": "The definition is a stretch of the Thames in London, home to the National Theatre and the Royal Festival Hall.",
+     "definitionFit": "It is London's riverside arts quarter, with concert halls, theatres and galleries."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "knob's"
+    }
    }
   },
   {
@@ -480,6 +1819,60 @@
    "clue": {
     "text": "Stimulant needed by retarded pop group member for communication!",
     "enumeration": "5"
+   },
+   "solution": "EMAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "communication",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "needed by",
+       "at": 10,
+       "note": "by means next to, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Stimulant",
+       "at": 0,
+       "gives": "E",
+       "note": "E is short for ecstasy, the drug"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "retarded",
+         "at": 20,
+         "note": "held or put back, so a word is written backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pop group member",
+         "at": 29,
+         "gives": "LIAM",
+         "note": "the first name of Gallagher, singer with the band Oasis"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A slow-witted pop star has to take drugs before he can talk.",
+     "walkthrough": "'Retarded' looks like an insult to the singer; here it only means 'put back'.",
+     "definitionFit": "A message sent between computers is a means of keeping in touch."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "retarded"
+    }
    }
   }
  ]
