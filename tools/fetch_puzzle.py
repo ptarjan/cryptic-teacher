@@ -2534,6 +2534,11 @@ PRINTED_COUNT_WRONG = {
         "snow!\" (5,4), the clue the Eye owns up to in its APPALLING COCK-UP "
         "(\"the wrong clue for 14 dn ... the answer was indeed 'penis'\", issue "
         "858): the grid gives 14-down five cells and issue 858 prints PENIS"),
+    ("cyclops-173", "60-across"): (
+        "5-12", "5-11",
+        "issue 1018's page image prints \"Symbolic kiss with possibly oral "
+        "pumping (5-12)\"; the grid on the same page gives 60-across sixteen "
+        "cells and issue 1019 prints CROSS-EXAMINATION"),
     ("cyclops-177", "13-across"): (
         "2,5", "2,3",
         "MY EYE fills the five cells the grid gives 13-across, every one "
