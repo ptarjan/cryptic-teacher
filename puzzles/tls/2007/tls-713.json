@@ -15,8 +15,91 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-26",
+  "check": "30 entries, 62 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "SKETCH",
+    "sure": 98,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "RABBONI",
+    "sure": 99,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "BYZANTIUM",
+    "sure": 97,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "AWKWARD",
+    "sure": 99,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "RASSELAS",
+    "sure": 99,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "EMBEZZLER",
+    "sure": 98,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "RAKES",
+    "sure": 99,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "CROWN",
+    "sure": 97,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "DIVINACOMMEDIA",
+    "sure": 99,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "MADELEINE",
+    "sure": 99,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "DEADMANLEADING",
+    "sure": 98,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "FRASER",
+    "sure": 98,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "OMBRE",
+    "sure": 96,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "PROVINCES",
+    "sure": 95,
+    "flag": false
+   },
+   "25-down": {
+    "answer": "PEA",
+    "sure": 95,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +112,69 @@
    "clue": {
     "text": "Writers stall first essay in ship",
     "enumeration": "7"
+   },
+   "solution": "SCRIBES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Writers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 26,
+       "note": "in puts one part of the wordplay between the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ship",
+       "at": 29,
+       "gives": "SS",
+       "note": "SS, short for steamship, stands before a vessel's name"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "stall",
+         "at": 8,
+         "gives": "CRIB",
+         "note": "a crib is a stall or manger where cattle feed"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "first",
+           "at": 14,
+           "note": "first asks for just the opening letter of what it points at"
+          }
+         ],
+         "parts": [
+          {
+           "words": "essay",
+           "at": 20
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Authors delay the opening composition while on board a vessel.",
+     "walkthrough": "'Stall' reads as a verb meaning to delay, but it is a noun here, the kind found in a cowshed.",
+     "definitionFit": "Before printing, professional copyists wrote out books by hand, and the word is still used for authors."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stall"
+    }
    }
   },
   {
@@ -42,6 +188,35 @@
    "clue": {
     "text": "Sort of book Irving produced using crayon",
     "enumeration": "6"
+   },
+   "solution": "SKETCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sort of book Irving produced using crayon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sort of book Irving produced using crayon",
+       "at": 0,
+       "note": "crayon seems to be a drawing stick, but Washington Irving published a famous collection in 1819-20 under the pen name Geoffrey Crayon"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Irving made a book with a coloured drawing stick.",
+     "walkthrough": "'Using crayon' hides a pen name. The collection includes Rip Van Winkle and The Legend of Sleepy Hollow.",
+     "definitionFit": "Washington Irving's collection was The Sketch Book of Geoffrey Crayon, Gent., and an artist's sketch book might also be filled in crayon."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "crayon"
+    }
    }
   },
   {
@@ -55,6 +230,33 @@
    "clue": {
     "text": "\"Mary … said unto him —; which is to say, Master\" (St John's Gospel)",
     "enumeration": "7"
+   },
+   "solution": "RABBONI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Mary … said unto him —; which is to say, Master\" (St John's Gospel)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Mary … said unto him —; which is to say, Master\" (St John's Gospel)",
+       "at": 0,
+       "note": "a quotation with a gap: in John 20:16 Mary Magdalene recognises the risen Jesus and uses an Aramaic title, which the verse then translates"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In St John's Gospel, Mary addresses Jesus as her master.",
+     "walkthrough": "There is no wordplay to find: the clue is a straight quotation from the King James Bible with one word missing.",
+     "definitionFit": "This is the Aramaic title, a form of 'rabbi', that Mary Magdalene uses for Jesus in John 20:16."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -68,6 +270,31 @@
    "clue": {
     "text": "Lancaster destination reconnoitred by yeats",
     "enumeration": "9"
+   },
+   "solution": "BYZANTIUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lancaster destination",
+      "at": 0,
+      "meaning": "the cartoonist and writer Osbert Lancaster called his 1969 architectural guide 'Sailing to' this place"
+     },
+     {
+      "text": "reconnoitred by yeats",
+      "at": 22,
+      "meaning": "W. B. Yeats explored this city in two poems, one of them about sailing there"
+     }
+    ],
+    "explanation": {
+     "surface": "The target of a Lancaster bomber has been scouted in advance by Yeats.",
+     "walkthrough": "'Lancaster' with 'reconnoitred' suggests the wartime bomber, but this one is Osbert Lancaster, who borrowed the title of a Yeats poem.",
+     "definitionFit": "Osbert Lancaster and W. B. Yeats each wrote a work entitled Sailing to Byzantium, about the city that became Constantinople."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Lancaster"
+    }
    }
   },
   {
@@ -87,6 +314,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SILASMARNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "miser",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Dreadful",
+       "at": 0,
+       "note": "dreadful means very bad, so the letters are in a bad state and need sorting out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "siren alarms",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Terrible warning sirens frighten a man who hoards his money.",
+     "walkthrough": "'Alarms' looks like the verb of the sentence, but it is simply part of the letters to be rearranged.",
+     "definitionFit": "George Eliot's weaver of Raveloe hoards his gold until it is stolen and a child takes its place."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "alarms"
+    }
    }
   },
   {
@@ -106,6 +367,46 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ENCLAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "uncoded",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in coded form",
+       "at": 18,
+       "note": "putting something in code scrambles it, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Racine",
+       "at": 0
+      },
+      {
+       "words": "pupil",
+       "at": 12,
+       "gives": "L",
+       "note": "L is the abbreviation for learner, as on a learner driver's plate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The French dramatist and a student are written in cipher and also in plain text.",
+     "walkthrough": "The dramatist's name is only raw letters here. The answer is a French phrase used by diplomats and signallers.",
+     "definitionFit": "A message sent this way, French for 'in clear', is in plain language rather than cipher."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Racine"
+    }
    }
   },
   {
@@ -119,6 +420,39 @@
    "clue": {
     "text": "Fine art including musical gift",
     "enumeration": "3"
+   },
+   "solution": "EAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "musical gift",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "including",
+       "at": 9,
+       "note": "including means containing, so look within the neighbouring words for a run of letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fine art",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Painting and sculpture are said to embrace a talent for music.",
+     "definitionFit": "Someone with a natural talent for music, able to pick out tunes and pitch, is said to have a good ear."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gift"
+    }
    }
   },
   {
@@ -132,6 +466,46 @@
    "clue": {
     "text": "Sailors holding a Cavalier poet",
     "enumeration": "5"
+   },
+   "solution": "CAREW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cavalier poet",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holding",
+       "at": 8,
+       "note": "holding means having something in one's grasp, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sailors",
+       "at": 0,
+       "gives": "CREW",
+       "note": "a crew is the company of sailors who work a ship"
+      },
+      {
+       "words": "a",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Seamen have seized a Royalist writer of verse.",
+     "walkthrough": "'Cavalier' is the name of a group of poets who supported Charles I, among them Lovelace, Suckling and Herrick.",
+     "definitionFit": "Thomas Carew was one of the lyric writers at the court of Charles I."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "holding"
+    }
    }
   },
   {
@@ -145,6 +519,35 @@
    "clue": {
     "text": "Age of James",
     "enumeration": "7"
+   },
+   "solution": "AWKWARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Age of James",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Age of James",
+       "at": 0,
+       "note": "it sounds like a king's reign, but James is the novelist Henry James, and an adjective goes before 'Age' in the title of his 1899 novel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The words suggest the period when King James was on the throne.",
+     "walkthrough": "'Age of James' asks what kind of age Henry James wrote about.",
+     "definitionFit": "Henry James's novel The Awkward Age is about a girl on the uneasy threshold of adult society."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "James"
+    }
    }
   },
   {
@@ -157,6 +560,34 @@
    "length": 8,
    "clue": {
     "text": "Princely refugee from Happy Valley"
+   },
+   "solution": "RASSELAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Princely refugee from Happy Valley",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Princely refugee from Happy Valley",
+       "at": 0,
+       "note": "in Samuel Johnson's 1759 tale a prince of Abyssinia escapes from the pleasant valley where the royal children are confined"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A prince has fled from a place where everyone seems content.",
+     "walkthrough": "Happy Valley may suggest the hard-living colonial set in Kenya, but Johnson used the name long before.",
+     "definitionFit": "Samuel Johnson's hero is an Abyssinian prince who leaves the Happy Valley to find out how best to live."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "refugee"
+    }
    }
   },
   {
@@ -170,6 +601,31 @@
    "clue": {
     "text": "Thieving character carries the mark of Cain",
     "enumeration": "9"
+   },
+   "solution": "EMBEZZLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thieving character",
+      "at": 0,
+      "meaning": "a person who steals, here by fiddling an employer's money"
+     },
+     {
+      "text": "carries the mark of Cain",
+      "at": 19,
+      "meaning": "a novella bearing the name of its author, the American crime writer James M. Cain"
+     }
+    ],
+    "explanation": {
+     "surface": "A thief bears the biblical brand put on Abel's murderer.",
+     "walkthrough": "Cain looks like the brother in Genesis, but he is James M. Cain, author of Double Indemnity, and his 'mark' is his name on the book.",
+     "definitionFit": "Someone who steals funds held in trust is a thief, and James M. Cain wrote a novella with that person as its title."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Cain"
+    }
    }
   },
   {
@@ -183,6 +639,34 @@
    "clue": {
     "text": "Auden libretto showed his progress",
     "enumeration": "5"
+   },
+   "solution": "RAKES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Auden libretto showed his progress",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Auden libretto showed his progress",
+       "at": 0,
+       "note": "Auden and Chester Kallman wrote the words of a Stravinsky opera, based on Hogarth's pictures, whose title follows a wastrel's 'progress'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A libretto demonstrates how well the poet Auden was getting on.",
+     "walkthrough": "'His' seems to mean Auden's own, but the progress belongs to the title character. The answer is the possessive from the title, entered without its apostrophe.",
+     "definitionFit": "Stravinsky's opera The Rake's Progress, with words by Auden and Kallman, charts the ruin of Tom Rakewell."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "his"
+    }
    }
   },
   {
@@ -196,6 +680,34 @@
    "clue": {
     "text": "Life's was celebrated by Gissing and Knight",
     "enumeration": "5"
+   },
+   "solution": "CROWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Life's was celebrated by Gissing and Knight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Life's was celebrated by Gissing and Knight",
+       "at": 0,
+       "note": "George Gissing's 1899 novel and G. Wilson Knight's study of Shakespeare's last plays share a title, naming something 'of Life'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two men, one of them perhaps a knight, celebrated something belonging to life.",
+     "walkthrough": "'Knight' is a surname, the Shakespeare critic G. Wilson Knight. 'Life's' stands for the 'of Life' that ends both titles.",
+     "definitionFit": "Both Gissing and Wilson Knight wrote a book called The Crown of Life."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Knight"
+    }
    }
   },
   {
@@ -208,6 +720,48 @@
    "length": 9,
    "clue": {
     "text": "Spin on recording of letters from Lewis"
+   },
+   "solution": "SCREWTAPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of letters from Lewis",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 5,
+       "note": "on joins the two parts, the first sitting directly on the front of the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Spin",
+       "at": 0,
+       "gives": "SCREW",
+       "note": "to screw something is to twist or turn it round"
+      },
+      {
+       "words": "recording",
+       "at": 8,
+       "gives": "TAPE",
+       "note": "a tape is a recording of sound or pictures"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone puts a favourable slant on a recording of Lewis's correspondence.",
+     "walkthrough": "Lewis is C. S. Lewis, and the 'letters' are a published book: advice from a senior devil to his nephew Wormwood.",
+     "definitionFit": "This senior devil is the correspondent in C. S. Lewis's book The Screwtape Letters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "letters"
+    }
    }
   },
   {
@@ -222,6 +776,49 @@
     "text": "Collection of castles on corner? What a farce",
     "enumeration": "11",
     "countFrom": "grid"
+   },
+   "solution": "ROOKERYNOOK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What a farce",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 22,
+       "note": "on joins the two parts, the first sitting directly on top of the next in a down answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Collection of castles",
+       "at": 0,
+       "gives": "ROOKERY",
+       "note": "castle is another name for the rook in chess, so a colony of rooks is a whimsical collection of them"
+      },
+      {
+       "words": "corner",
+       "at": 25,
+       "gives": "NOOK",
+       "note": "a nook is a small, sheltered corner"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone finds it ridiculous that several castles stand on one corner.",
+     "walkthrough": "'What a farce' sounds like exasperation, but it names a stage farce, by Ben Travers, first seen at the Aldwych Theatre, London, in 1926.",
+     "definitionFit": "Ben Travers wrote this play, one of the best known of the Aldwych comedies of the 1920s."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "castles"
+    }
    }
   },
   {
@@ -236,6 +833,35 @@
     "text": "In which a poet gets some guidance from St Bernard",
     "enumeration": "14",
     "countFrom": "grid"
+   },
+   "solution": "DIVINACOMMEDIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In which a poet gets some guidance from St Bernard",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In which a poet gets some guidance from St Bernard",
+       "at": 0,
+       "note": "St Bernard suggests a mountain rescue dog, but he is the saint Bernard of Clairvaux, who guides Dante at the end of Paradiso"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lost poet is led to safety by a large Alpine rescue dog.",
+     "walkthrough": "The poet is Dante, who made himself the traveller in his own work. Virgil and Beatrice are his earlier guides.",
+     "definitionFit": "Dante's epic, given its Italian title, has Bernard of Clairvaux as the poet's last guide through Paradise."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bernard"
+    }
    }
   },
   {
@@ -249,6 +875,30 @@
    "clue": {
     "text": "Place in Paris recalled by Proust",
     "enumeration": "9"
+   },
+   "solution": "MADELEINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Place in Paris",
+      "at": 0,
+      "meaning": "'place' is the French word for a square, and this one has a great church built like a Greek temple"
+     },
+     {
+      "text": "recalled by Proust",
+      "at": 15,
+      "meaning": "a small shell-shaped cake whose taste brings back the narrator's childhood in Proust's novel"
+     }
+    ],
+    "explanation": {
+     "surface": "Proust remembers somewhere he knew in the French capital.",
+     "walkthrough": "The clue reads as one memory of the city, but it divides after 'Paris', and the thing Proust recalled was something to eat.",
+     "definitionFit": "La Madeleine is a church and square in Paris, and the little cake dipped in tea sets off memory in Proust."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Place"
+    }
    }
   },
   {
@@ -262,6 +912,57 @@
    "clue": {
     "text": "Publications said to be French, I find, in very long periods",
     "enumeration": "8"
+   },
+   "solution": "EDITIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Publications",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "find, in",
+       "at": 34,
+       "note": "to find something in a place is to come upon it there, so one part lies within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "very long periods",
+       "at": 43,
+       "gives": "EONS",
+       "note": "eons are immensely long stretches of time"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "said to be French",
+         "at": 13,
+         "gives": "DIT",
+         "note": "dit is the French word for 'said'"
+        },
+        {
+         "words": "I",
+         "at": 32
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone comes across works, supposedly French, from ages long past.",
+     "walkthrough": "'Said to be French' looks like doubt about where the books come from; it asks for the word 'said' as a French speaker would put it.",
+     "definitionFit": "The versions of a book or newspaper issued at particular times are things published."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "said"
+    }
    }
   },
   {
@@ -273,7 +974,7 @@
    },
    "length": 14,
    "clue": {
-    "text": "The Corpse in the Van, perhaps (V. S. Pritchett) 3,",
+    "text": "The Corpse in the Van, perhaps (V. S. Pritchett)",
     "enumeration": "4,3,7",
     "separators": [
      {
@@ -285,6 +986,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "DEADMANLEADING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Corpse in the Van, perhaps",
+      "at": 0,
+      "meaning": "the van is the front of an advancing force, so a corpse there is out ahead of everyone"
+     },
+     {
+      "text": "V. S. Pritchett",
+      "at": 32,
+      "meaning": "the author's name stands for one of his books, a 1937 novel about an expedition in Brazil"
+     }
+    ],
+    "explanation": {
+     "surface": "A story by V. S. Pritchett seems to concern a body found in a delivery vehicle.",
+     "walkthrough": "'Van' looks like a vehicle, but it is short for vanguard, as in 'in the van'.",
+     "definitionFit": "A corpse in the vanguard would be a dead man at the head of the column, and Pritchett's novel has that title."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Van"
+    }
    }
   },
   {
@@ -298,6 +1024,47 @@
    "clue": {
     "text": "Be in yearly account like Ms Lee in her tomb by the sea",
     "enumeration": "7"
+   },
+   "solution": "ANNABEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "like Ms Lee in her tomb by the sea",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 3,
+       "pick": 1,
+       "note": "in puts one part of the wordplay between the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "yearly account",
+       "at": 6,
+       "gives": "ANNAL",
+       "note": "an annal is a record of the events of a single year"
+      },
+      {
+       "words": "Be",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone should appear in a yearly record, as a dead woman lies in a seaside tomb.",
+     "walkthrough": "Ms Lee is from Edgar Allan Poe's last complete poem, which ends 'In her tomb by the sounding sea'.",
+     "definitionFit": "It is the first name of the dead beloved in Poe's poem Annabel Lee, so another woman with it is named like her."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "account"
+    }
    }
   },
   {
@@ -311,6 +1078,36 @@
    "clue": {
     "text": "Reviewed as neat (no rocks)",
     "enumeration": "7"
+   },
+   "solution": "NOTICED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reviewed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "NOT ICED",
+     "parts": [
+      {
+       "words": "neat (no rocks)",
+       "at": 12,
+       "note": "rocks are ice cubes, so a drink served without them has had no cooling added"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A critic judged the drink to be neat, served without ice.",
+     "walkthrough": "'Neat' looks like the reviewer's praise for something tidy, but it belongs at the bar with the 'rocks'.",
+     "definitionFit": "A notice is a review in the press, so a book or play given one has been written about by a critic."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "rocks"
+    }
    }
   },
   {
@@ -324,6 +1121,35 @@
    "clue": {
     "text": "St John Ervine made a play for his first wife",
     "enumeration": "6"
+   },
+   "solution": "FRASER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "St John Ervine made a play for his first wife",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "St John Ervine made a play for his first wife",
+       "at": 0,
+       "note": "to make a play for someone is to try to win them, but Ervine was a dramatist and wrote a 1929 stage comedy whose title has 'The First Mrs' before a surname"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "St John Ervine tried to win the heart of the woman he married first.",
+     "walkthrough": "'His' suggests Ervine's own wife, but the first wife belongs to the husband in the comedy, whose surname is wanted.",
+     "definitionFit": "Ervine's comedy was The First Mrs Fraser, so this is the husband whose first wife got a play."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "play"
+    }
    }
   },
   {
@@ -337,6 +1163,40 @@
    "clue": {
     "text": "Weird arty quean in play takes on two wives",
     "enumeration": "9"
+   },
+   "solution": "TANQUERAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in play takes on two wives",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Weird",
+       "at": 0,
+       "note": "weird means strange or out of the ordinary, so the letters fall in an unusual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "arty quean",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An odd, arty hussy in a drama takes on a pair of married women.",
+     "walkthrough": "'Quean' is an old word for a hussy, but only its letters matter. The play is Pinero's The Second Mrs Tanqueray, from 1893.",
+     "definitionFit": "Aubrey, the husband in Pinero's play The Second Mrs Tanqueray, marries twice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "takes"
+    }
    }
   },
   {
@@ -350,6 +1210,40 @@
    "clue": {
     "text": "Employers (in ballet, might be Russe)",
     "enumeration": "5"
+   },
+   "solution": "USERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Employers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in ballet, might be",
+       "at": 11,
+       "note": "in ballet things dance about, and 'might be' offers another possible arrangement, so the letters move"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Russe",
+       "at": 31
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The people who hire dancers may be Russian, as in the Ballets Russes.",
+     "walkthrough": "The Ballets Russes were Diaghilev's famous company, which makes the French word for 'Russian' look natural here.",
+     "definitionFit": "To employ something is to make use of it, so those who do so fit the word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Employers"
+    }
    }
   },
   {
@@ -363,6 +1257,40 @@
    "clue": {
     "text": "Instrumentalist in Mozart flute recording",
     "enumeration": "5"
+   },
+   "solution": "LUTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Instrumentalist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in says the answer is to be found inside the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mozart flute recording",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician plays on a disc of Mozart's music for flute.",
+     "walkthrough": "The surface suggests a flautist, but this player has strings to pluck. The word is a rare one, found in larger dictionaries.",
+     "definitionFit": "This is a rare word for a musician who plays the lute."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Instrumentalist"
+    }
    }
   },
   {
@@ -376,6 +1304,35 @@
    "clue": {
     "text": "Pope's game analysed by Sarah Battle",
     "enumeration": "5"
+   },
+   "solution": "OMBRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pope's game analysed by Sarah Battle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Pope's game analysed by Sarah Battle",
+       "at": 0,
+       "note": "Pope is the poet Alexander Pope, who put a card game in The Rape of the Lock; Sarah Battle is the keen card player in Charles Lamb's essay"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman called Sarah Battle studies the pontiff's favourite sport.",
+     "walkthrough": "In Lamb's 'Mrs Battle's Opinions on Whist' she plays through the hand from Pope's poem and explains it.",
+     "definitionFit": "This old three-handed card game is played by Belinda in Alexander Pope's The Rape of the Lock."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Pope's"
+    }
    }
   },
   {
@@ -389,6 +1346,34 @@
    "clue": {
     "text": "Whence came Giraudoux's earliest characters?",
     "enumeration": "9"
+   },
+   "solution": "PROVINCES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Whence came Giraudoux's earliest characters?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Whence came Giraudoux's earliest characters?",
+       "at": 0,
+       "note": "the title of Jean Giraudoux's first book, a 1909 set of stories called Provinciales, tells you where its people live"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks what inspired the first people the French writer Giraudoux created.",
+     "walkthrough": "Giraudoux is best known for plays, but his earliest characters are in short stories. The book's title points to the parts of France outside Paris.",
+     "definitionFit": "Giraudoux's first book was Provinciales, tales of people from the regions of France away from the capital."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "characters"
+    }
    }
   },
   {
@@ -403,6 +1388,35 @@
     "text": "Child (and children) associate it with princess",
     "enumeration": "3",
     "countFrom": "grid"
+   },
+   "solution": "PEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Child (and children) associate it with princess",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Child (and children) associate it with princess",
+       "at": 0,
+       "note": "Child is the author and illustrator Lauren Child, who retold the Hans Andersen tale of a girl kept awake by something under her mattresses"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Young people connect a certain thing with a royal daughter.",
+     "walkthrough": "The capital at the start of the clue disguises a surname: Lauren Child, creator of Charlie and Lola, published her version of the story in 2005.",
+     "definitionFit": "In the fairy tale The Princess and the Pea, one of these under a heap of mattresses proves that a girl is royal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Child"
+    }
    }
   },
   {
@@ -416,6 +1430,40 @@
    "clue": {
     "text": "Isle is a strange birthplace of Pope John Paul II",
     "enumeration": "7"
+   },
+   "solution": "SILESIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "birthplace of Pope John Paul II",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "strange",
+       "at": 10,
+       "note": "strange means odd or unfamiliar, so the letters take up an unfamiliar order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Isle is a",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An island is an odd place for a Polish pope to have been born.",
+     "walkthrough": "John Paul II was born at Wadowice in southern Poland. The town is usually placed in Lesser Poland, but it lies near the border of this region, to which the setter assigns it.",
+     "definitionFit": "This is a historic region mostly in southern Poland, where the setter places the Pope's home town, Wadowice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Isle"
+    }
    }
   },
   {
@@ -429,6 +1477,48 @@
    "clue": {
     "text": "Bell heroine shows strong support — a following of patriotic American women",
     "enumeration": "7"
+   },
+   "solution": "KEELDAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bell heroine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "a following of",
+       "at": 36,
+       "note": "a following is what comes behind, so the next part is placed after the one before"
+      }
+     ],
+     "parts": [
+      {
+       "words": "strong support",
+       "at": 19,
+       "gives": "KEEL",
+       "note": "a keel is the main timber or girder that holds up a ship's whole frame"
+      },
+      {
+       "words": "patriotic American women",
+       "at": 51,
+       "gives": "DAR",
+       "note": "DAR is short for Daughters of the American Revolution, a patriotic women's society"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A heroine named Bell is firmly backed by a crowd of patriotic American women.",
+     "walkthrough": "Bell is not the heroine's name but her author's: Charlotte Brontë published as Currer Bell.",
+     "definitionFit": "Shirley Keeldar is the title character of Shirley, which Charlotte Brontë published under the name Currer Bell."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bell"
+    }
    }
   }
  ]
