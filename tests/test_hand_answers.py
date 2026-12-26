@@ -170,5 +170,12 @@ flags = []
 puzzle_integrity.check_new_led_answer(shown, shown, flags)
 check("a held one is not", not flags)
 
+seen = {"id": "times-1", "solutions": {"origin": "model", "model": "m", "date": "2026-01-01", "check": "c",
+                                       "looked": {"1-across": {"answer": "CAT", "sure": 90, "flag": False}}},
+        "entries": [{"number": 1, "direction": "across", "length": 3, "solution": "CAT", "clue": {"text": "c"},
+                     "position": {"x": 0, "y": 0}}]}
+check("a light read off the print sheds its second solve",
+      H.fill(seen, 1, "across", "CAT", replace=True, today="2026-11-06") is None and "looked" not in seen["solutions"])
+
 print("FAILED" if fails else "ok")
 raise SystemExit(1 if fails else 0)

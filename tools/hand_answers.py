@@ -118,6 +118,8 @@ def fill(puzzle, number, direction, word, replace=False, today=None, together=()
     if not blog and "model" in provenance.solution_detail(puzzle):
         import file_archive_org_puzzles as archive
         archive.sync_printed(puzzle, {lid: word})
+        # The print settles what a second solve doubted; write_puzzle_file does this too, after apply's check.
+        provenance.drop_second_looks(puzzle, [lid])
     return None
 
 
