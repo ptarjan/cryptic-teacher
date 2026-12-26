@@ -454,18 +454,11 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
      (ctIdx.compose: the 300 newest rows, partial) and only then runs app.js, so
      the page downloads what it shows and the rest of the list on demand.
      If they do not load it retries a few times, then says so with a Retry
-     button; it never boots an empty page. The app (app-*.js, seven classic
-     scripts that share the page's scope; tools/app_src.js lists them) is
-     injected rather than written as script tags so it can wait for the index;
-     these preloads start the downloads at once and name the files, in the
-     order they run. -->
-<link rel="preload" as="script" href="app-core.js">
-<link rel="preload" as="script" href="app-view.js">
-<link rel="preload" as="script" href="app-play.js">
-<link rel="preload" as="script" href="app-teach.js">
-<link rel="preload" as="script" href="app-paint.js">
-<link rel="preload" as="script" href="app-picker.js">
-<link rel="preload" as="script" href="app-boot.js">
+     button; it never boots an empty page. The app (app.js, built from web/app/
+     by tools/web_build.js) is injected rather than written as a script tag so
+     it can wait for the index; this preload starts the download at once and
+     names the file. -->
+<link rel="preload" as="script" href="app.js">
 <script src="idx.js"></script>
 <script id="ct-boot">
 (function () {

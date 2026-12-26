@@ -155,7 +155,8 @@ jobs:
       # actions/cache step: it has to be here before the checkout.
       - name: Expose the cache credentials
         uses: ./.github/actions/cache-env
-      # No Set up Node: nothing this job runs calls node.
+      # No Set up Node: the runner image's own node runs what calls it (tools/app_src.py,
+      # tools/web_build.js), which needs no packages.
       # tools/row_cache.py's store: each puzzle's index row, difficulty inputs and
       # card facts, keyed on its file's git blob and the code that made them, so
       # the reindex re-reads only the puzzles a push changed. Per-commit key so
@@ -332,7 +333,7 @@ jobs:
       - name: Draw the page cards
         run: bash tools/make_og.sh --pages
       - name: Stamp the assets
-        run: python3 tools/stamp_assets.py
+        run: python3 tools/stamp_assets.py --publish
       # Only the site goes up, not the checkout: tools/stage_site.py names what
       # PUBLISH covers as a tar file list, and tar reads those files where they are.
       - name: List the site

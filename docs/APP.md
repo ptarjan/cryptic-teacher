@@ -830,6 +830,24 @@ existing annotation:
   be annotated yet. `--refresh-unsolved` re-fetches those each day, and the
   daily job runs it before annotating.
 
+## The app's files
+
+- **Source:** `web/app/`, classic scripts that share one scope. Each file's
+  first line is its own `"use strict";`. `tools/app_src.js` lists them in order
+  and joins them into one function; `tools/app_src.py` asks it. Tests, tools
+  and the page builder read that joined source. A new file goes in that list
+  and nowhere else.
+- **What ships:** `app.js`, the joined source without its comments and
+  indentation, written by `tools/web_build.js` (git-ignored; the stamper builds
+  it). Only the space between tokens changes, and line breaks stay, so it
+  reads to a browser as the source does (`tests/test_web_build.js`). The
+  parser is acorn, one file in `tools/vendor/`, never published.
+- **The deploy** also removes the comments from `index.html`
+  (`tools/stamp_assets.py --publish`).
+- **Retired names:** the builder also writes `app-core.js` and the six other
+  `app-*.js` files, which a page cached from before `app.js` loads in order:
+  `app-boot.js` holds the whole app and the rest are empty.
+
 ## Deploying
 
 ### Cache busting
@@ -848,7 +866,7 @@ changing a file's bytes means changing its URL.**
     bare or stale reference.
 - **Stamping is a build step, not a stored value.** The committed `index.html`
   has bare references. `.github/workflows/pages.yml` runs
-  `python3 tools/stamp_assets.py` on its own checkout, so what ships is stamped
+  `python3 tools/stamp_assets.py --publish` on its own checkout, so what ships is stamped
   and what is stored is not. A hash in a tracked file would change on every
   asset commit, which is churn and a source of nightly rebase conflicts.
 - **Do not commit a stamped `index.html`.** If you ran the stamper, run

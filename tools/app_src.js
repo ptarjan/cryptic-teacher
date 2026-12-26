@@ -1,19 +1,17 @@
-// The app is seven classic scripts that share the page's global scope (no build
-// step, no modules). They were one 10,000-line IIFE; this is the one place that
-// knows the pieces, and read() puts them back together as that single IIFE
-// source, byte for byte, for everything that greps or runs the app's code
-// (tools/smoke_test.js, tools/fake_dom.js, the tests/ that read its source).
+// The app's source is the files of web/app/: classic scripts sharing one scope (no modules yet). This is the one
+// place that lists them, and read() joins them into the single function the site ships (tools/web_build.js strips
+// its comments into app.js), for everything that builds, searches or runs the app's code.
 //
 //   - Each file's first line is a `"use strict";` wrapper, dropped here.
-//   - HEAD and TAIL are the IIFE's opening and closing lines.
-//   - Order is the load order; index.html preloads the same list.
-// Mirror: tools/app_src.py.
+//   - HEAD and TAIL are the function's opening and closing lines.
+//   - The names are full quoted paths: the smoke test's cache follows them (tools/ci_cache.js).
+// Python reads both through tools/app_src.py.
 const fs = require("fs");
 const path = require("path");
 
-const FILES = ["app-core.js", "app-view.js", "app-play.js", "app-teach.js",
-               "app-paint.js", "app-picker.js", "app-boot.js"];
-const HEAD = '/* Cryptic Teacher — vanilla JS, no build step. Works from file:// and any static host. */\n' +
+const FILES = ["web/app/app-core.js", "web/app/app-view.js", "web/app/app-play.js", "web/app/app-teach.js",
+               "web/app/app-paint.js", "web/app/app-picker.js", "web/app/app-boot.js"];
+const HEAD = '/* Cryptic Teacher: vanilla JS. */\n' +
              '(function () {\n  "use strict";\n';
 const TAIL = "})();\n";
 

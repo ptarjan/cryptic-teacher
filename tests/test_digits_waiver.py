@@ -90,8 +90,8 @@ schema = json.load(open("tools/data/puzzle.schema.json"))
 same("schema declares digits", schema["properties"]["digits"]["const"], True)
 
 # The app takes digits only under the same condition
-same("app-core hasDigits needs the flag and preamble", "P.digits === true && P.preamble" in open("app-core.js").read(), True)
-same("answer box uses squareChars", "squareChars(box.value)" in open("app-view.js").read(), True)
+same("app-core hasDigits needs the flag and preamble", "P.digits === true && P.preamble" in open("web/app/app-core.js").read(), True)
+same("answer box uses squareChars", "squareChars(box.value)" in open("web/app/app-view.js").read(), True)
 
 print("FAILED" if fails else "all ok")
 sys.exit(1 if fails else 0)

@@ -21,7 +21,7 @@ literal = re.compile(r'class="[^"]*\bbadge (?:diff|joy)\b|badge (?:diff|joy)\b[^
 got["PY_ONE_HELPER"] = not literal.search((root / "tools" / "build_seo_pages.py").read_text(encoding="utf-8"))
 got["PAGES_USE_HELPER"] = not any(literal.search((root / "tools" / f).read_text(encoding="utf-8"))
                                   for f in ("enjoyment_page.html", "difficulty_page.html"))
-apps = {f.name: f.read_text(encoding="utf-8") for f in root.glob("app-*.js")}
+apps = {f.name: f.read_text(encoding="utf-8") for f in root.glob("web/app/*.js")}
 got["JS_ONE_HELPER"] = [n for n, t in apps.items() if literal.search(t)] == [] and \
     "badge ${kind} ${kind}-${w}" in apps["app-picker.js"]
 

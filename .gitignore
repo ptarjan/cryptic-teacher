@@ -166,6 +166,17 @@ tools/_*
 # its table(). Generated output is only correct while it is current, so every
 # workflow that builds the site builds it, as it does the pages and the shims.
 /abbreviations.js
+# The app, built from web/app/ by tools/web_build.js; the app-*.js names are what
+# a page cached from before app.js still asks for.
+/app.js
+/app-core.js
+/app-view.js
+/app-play.js
+/app-teach.js
+/app-paint.js
+/app-picker.js
+/app-boot.js
+/.app*.part
 
 # The per-puzzle social cards, screenshotted by tools/make_og.sh. ~110MB of PNGs
 # that no page reads from the repo: .github/workflows/pages.yml draws them on the

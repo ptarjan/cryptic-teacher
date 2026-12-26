@@ -1,17 +1,21 @@
-"""The app's source as one string: the seven app-*.js scripts joined back into
-the single IIFE they were split from. Mirror of tools/app_src.js; see there."""
+"""The app's source as one string, the files of web/app/ joined into one function. tools/app_src.js holds the
+list and does the joining; this asks it, so there is one copy of both."""
 
+import json
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-FILES = ["app-core.js", "app-view.js", "app-play.js", "app-teach.js",
-         "app-paint.js", "app-picker.js", "app-boot.js"]
-HEAD = ('/* Cryptic Teacher — vanilla JS, no build step. Works from file:// and any static host. */\n'
-        '(function () {\n  "use strict";\n')
-TAIL = "})();\n"
+_JS = Path(__file__).resolve().with_name("app_src.js")
+
+
+def _ask(expression, *args):
+    return subprocess.run(["node", "-e", f"const app = require(process.argv[1]); process.stdout.write({expression})",
+                           str(_JS), *args], capture_output=True, check=True, encoding="utf-8").stdout
+
+
+FILES = json.loads(_ask("JSON.stringify(app.FILES)"))
 
 
 def read(root=ROOT):
-    root = Path(root)
-    return HEAD + "".join(
-        (root / f).read_text(encoding="utf-8").split("\n", 1)[1] for f in FILES) + TAIL
+    return _ask("app.read(process.argv[2])", str(root))

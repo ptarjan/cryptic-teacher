@@ -68,7 +68,7 @@ const { ROOT, appSrc, assert, builtPage, fs, onPages, path, readBuilt } = T;
   assert(assetBlock, "tools/stamp_assets.py still declares ASSETS = [...]");
   const stamped = (assetBlock ? assetBlock[1].match(/"([^"]+)"/g) || [] : [])
     .map((s) => s.slice(1, -1));
-  assert(stamped.includes("app-core.js") && stamped.includes("sync/merge.js"),
+  assert(stamped.includes("app.js") && stamped.includes("sync/merge.js"),
     "the stamped-asset list still covers the app and the sync merge rules");
   // The reference has to be there; the stamp does not. Stamping is a build
   // step, so index.html is stored bare and the deploy workflow rewrites it on

@@ -8,7 +8,7 @@
                                                SITE_INERT paths do not count either
     python3 tools/ci_scope.py decide --site --code-ok BASE
     -> "code <path>"                           as fast, but files under tools/ or the site's
-                                               static files (style.css, app-*.js ...) moved too:
+                                               static files (style.css, web/app/*.js ...) moved too:
                                                pages.yml then asks tools/cache_warmth.py
                                                whether its stores still fit that code
     python3 tools/ci_scope.py files BASE      # BASE = last commit whose tests-passed was green
@@ -88,7 +88,7 @@ TOOLS_MODULE = re.compile(r"tools/.+")
 #: pages only link them by a stamped URL that the stored pages are rewritten
 #: for (tools/page_cache.py LINKED_ONLY), and a file the pages are made from
 #: moves the page fingerprint, which tools/cache_warmth.py then reads as cold.
-SITE_STATIC = re.compile(r"(?:[^/]+\.(?:js|css|svg|png|ico|html)|sync/[^/]+\.js"
+SITE_STATIC = re.compile(r"(?:[^/]+\.(?:js|css|svg|png|ico|html)|sync/[^/]+\.js|web/.+\.js"
                          r"|tools/[^/]+\.sh|\.github/workflows/pages\.yml)")
 
 

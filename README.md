@@ -28,17 +28,19 @@ Puzzle and clue counts, per series, change every day, so they live on the site: 
 ## Run it locally
 
 The puzzle list and the script form of each puzzle are generated from the
-committed puzzle files. After a fresh clone, build them once (about ten
-seconds):
+committed puzzle files, and the app is built from `web/app/`. After a fresh
+clone, build them (about ten seconds; Node, no packages):
 
 ```
 python3 tools/fetch_puzzle.py --reindex
+python3 tools/build_abbreviations.py
+node tools/web_build.js
 ```
 
 Then open `index.html` in a browser (it works from `file://`), or run
 `python3 -m http.server 8017` in the repo root and visit
 <http://localhost:8017/>. Re-run the reindex after you fetch or annotate
-anything.
+anything, and `web_build.js` after you edit the app.
 
 ## Docs
 

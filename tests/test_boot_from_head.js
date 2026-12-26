@@ -118,7 +118,7 @@ function loader(root, files) {
   };
   ctx.document = {
     getElementById: (id) => onPage[id] || null,
-    querySelectorAll: () => ["app-core.js?v=1", "app-boot.js?v=1"].map((h) => ({ getAttribute: () => h })),
+    querySelectorAll: () => ["app.js?v=1"].map((h) => ({ getAttribute: () => h })),
     createElement: () => {
       const el = { children: [], style: {}, setAttribute() {}, getAttribute: attr };
       el.appendChild = (c) => { el.children.push(c); return c; };
@@ -157,7 +157,7 @@ function loader(root, files) {
     "the partial index is composed from the two heads");
   check(L.srcs().length === 1, "app.js is held back until the parser has reached the end of the page");
   L.ctx.ctBootParsed();
-  check(L.srcs().length === 3 && L.srcs()[1] === "app-core.js?v=1" && L.srcs()[2] === "app-boot.js?v=1",
+  check(L.srcs().length === 2 && L.srcs()[1] === "app.js?v=1",
     "then the app's scripts are injected, in order: " + L.srcs().join(", "));
   check(L.added.slice(1).every((e) => e.async === false), "and they are not async, so they run in the order added");
   check(!L.srcs().concat(L.asked).some((u) => /index(-core)?\.js/.test(u)),

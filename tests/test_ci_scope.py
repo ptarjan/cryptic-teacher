@@ -54,7 +54,7 @@ class Decide(unittest.TestCase):
         for path in ("README.md", "puzzles/times/index.json", ".gitignore"):
             self.assertEqual(code([("M", P), ("M", path)])[0], "full", path)
         self.assertEqual(code([("D", P), ("M", "tools/x.py")])[0], "full")
-        for path in ("style.css", "app-core.js", "index.html", "sync/merge.js", "tools/make_og.sh", ".github/workflows/pages.yml"):
+        for path in ("style.css", "web/app/app-core.js", "index.html", "sync/merge.js", "tools/make_og.sh", ".github/workflows/pages.yml"):
             self.assertEqual(code([("M", P), ("M", path)]), ("code", path), path)
         # Without it a module is full, as before.
         self.assertEqual(S.decide([("M", P), ("M", "tools/x.py")], site=True)[0], "full")

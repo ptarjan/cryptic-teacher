@@ -17,6 +17,9 @@
 //      adopted before it reloads, so the reloaded page boots on them, and a
 //      launch refresh still on the way with the older answer does not
 //      overwrite them (else the reloaded page sees "newer" again: the pill).
+//  10. A phone holding the home page from before app.js, its cache emptied,
+//      still gets every script it names; after the update the worker drops
+//      them, being named by no page.
 //
 //     node tests/test_sw_shell_recovery.js
 "use strict";
@@ -258,6 +261,27 @@ const page = (v) => `<!doctype html><link rel="stylesheet" href="style.css?v=${v
     await new Promise((ok) => setTimeout(ok, 20));
     const later = await shell.match(new Request(SCOPE + LIVE));
     assert(later && (await later.text()) === '{"v":3}', "a refresh begun after the adoption still replaces it");
+  }
+
+  // ---- 10. the home page from before app.js on an emptied cache, then the update
+  {
+    const { RETIRED } = require("../tools/web_build.js");
+    const html = (text) => new Response(text, { headers: { "content-type": "text/html" } });
+    const old = RETIRED.map((f) => `<link rel="preload" as="script" href="${f}?v=aaaa">`).join("");
+    const server = { "/": [page("bbbb"), "text/html"], "/style.css": ["css", "text/css"], "/app.js": ["new", "text/javascript"] };
+    for (const f of RETIRED) server["/" + f] = ["", "text/javascript"];
+    const h = harness(server);
+    const shell = await h.caches.open("ct-shell-1");
+    await shell.put(new Request(SCOPE), html(old));
+    const named = RETIRED.map((f) => SCOPE + f + "?v=aaaa");
+    for (const u of named) {
+      const res = await h.request(u);
+      assert(res && res.ok, "a retired name still answers the old page: " + u);
+    }
+    await shell.put(new Request(SCOPE), html(page("bbbb")));
+    await h.message({ type: "precache", urls: [SCOPE + "style.css?v=bbbb", SCOPE + "app.js?v=bbbb"] });
+    for (const u of named) assert(!(await shell.match(u)), "the update drops a file no page names: " + u);
+    assert(await shell.match(SCOPE + "app.js?v=bbbb"), "and holds app.js");
   }
 
   if (fails.length) { console.log("FAIL\n  " + fails.join("\n  ")); process.exit(1); }

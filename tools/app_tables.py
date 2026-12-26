@@ -13,18 +13,16 @@ caller raises rather than quietly working from an empty table.
 """
 import re
 import sys
-from pathlib import Path
 
-# The app is the seven app-*.js scripts (tools/app_src.py joins them); APP names
-# the single-file form they were split from. Where such a file exists it is read
-# instead, which is how tests/test_page_cache.py feeds this module a fake app.
-APP = Path(__file__).resolve().parent.parent / "app.js"
+#: What the app is called, in errors and in the puzzle pages' fingerprint
+#: (tools/page_cache.py DERIVED finds this name in the code a page is made by).
+APP = "app.js"
 
 
 def source():
-    """The app's source: APP if that file exists, else the pieces joined."""
+    """The app's source, never the built app.js, which may be older."""
     import app_src
-    return APP.read_text(encoding="utf-8") if APP.exists() else app_src.read(APP.parent)
+    return app_src.read()
 # A count or a puzzle number: three digits or more, or digits grouped by a comma.
 # Grid sizes (13x13) and a place in a book (No 18) stay writable.
 COUNT = re.compile(r"\d[\d,]*\d{2}|\d,\d")
@@ -32,7 +30,7 @@ COUNT = re.compile(r"\d[\d,]*\d{2}|\d,\d")
 
 def _block(src, opener, closer):
     if opener not in src:
-        raise SystemExit(f"app_tables: {APP.name} has no `{opener}` — the table "
+        raise SystemExit(f"app_tables: {APP} has no `{opener}` — the table "
                          f"moved or changed shape, and nothing else has a copy "
                          f"of it to fall back on.")
     return src.split(opener, 1)[1].split(closer, 1)[0]

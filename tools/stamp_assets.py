@@ -21,12 +21,15 @@ stored is not. `--unstamp` puts a working tree back to the stored form.
 
 Usage:
   python3 tools/stamp_assets.py           # rewrite index.html
+  python3 tools/stamp_assets.py --publish # the deploy: stamp, and drop its comments
   python3 tools/stamp_assets.py --check   # exit 1 if any stamp is stale
   python3 tools/stamp_assets.py --unstamp # strip stamps, for what gets committed
 """
 
+import functools
 import hashlib
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -35,7 +38,7 @@ INDEX_HTML = ROOT / "index.html"
 SITE = "https://cryptic.paultarjan.com/"
 # The generated pages write these as absolute URLs and index.html as relative
 # ones; both forms are stamped, so the same file is one cache entry either way.
-ASSETS = ["style.css", "app-core.js", "app-view.js", "app-play.js", "app-teach.js", "app-paint.js", "app-picker.js", "app-boot.js",
+ASSETS = ["style.css", "app.js",
           "reader.js", "analytics.js", "landing.js", "appnav.js", "abbreviations.js", "qr.js", "quotes.js", "idx.js", "sync/merge.js",
           "sync/events.js",
           "og.png", "favicon.svg", "favicon.ico", "apple-touch-icon.png"]
@@ -46,10 +49,22 @@ def _build_abbreviations():
     build_abbreviations.write(build_abbreviations.OUT, build_abbreviations.render())
 
 
+def _web_build(*args):
+    subprocess.run(["node", str(ROOT / "tools" / "web_build.js"), *args], check=True)
+
+
+@functools.cache
+def _build_app():
+    _web_build()
+
+
 # The gitignored assets a pure function of tracked files builds, so stamping a
 # checkout that has never built one builds it instead of stopping: a fresh
-# worktree has no abbreviations.js. 
-BUILDERS = {"abbreviations.js": _build_abbreviations}
+# worktree has no abbreviations.js.
+BUILDERS = {"abbreviations.js": _build_abbreviations, "app.js": _build_app}
+#: Built again even when on disk: a copy left from before an edit to web/app/
+#: would be stamped, and waited for, as the current one.
+REBUILT = {"app.js"}
 
 
 def digest(rel):
@@ -58,7 +73,7 @@ def digest(rel):
     # for the rest say which one is missing and that it is built rather than
     # let pathlib raise about a bare path.
     path = ROOT / rel
-    if not path.exists() and rel in BUILDERS:
+    if rel in BUILDERS and (rel in REBUILT or not path.exists()):
         BUILDERS[rel]()
     if not path.exists():
         raise SystemExit(f"cannot stamp {rel}: it is not on disk. It is generated "
@@ -142,6 +157,9 @@ def main():
         print("stamped: " + ", ".join(f"{a}?v={digest(a)}" for a in ASSETS))
     else:
         print("asset stamps already up to date")
+    # Only on the deploy's own checkout: --unstamp cannot put comments back.
+    if "--publish" in sys.argv:
+        _web_build("--html", str(INDEX_HTML))
     return 0
 
 

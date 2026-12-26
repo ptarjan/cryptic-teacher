@@ -50,7 +50,7 @@ entries = [{"solution": "RE#ED"}]
 same("sound flag", flags({**WAIVED, "entries": entries}), 0)
 same("flag with no preamble", flags({"symbols": True, "entries": entries}), 1)
 same("stale flag", flags({**WAIVED, "entries": [{"solution": "REED"}]}), 1)
-js = re.search(r'SYMBOL_CLASS = "(.*)";', (REPO / "app-core.js").read_text(encoding="utf-8")).group(1)
+js = re.search(r'SYMBOL_CLASS = "(.*)";', (REPO / "web/app/app-core.js").read_text(encoding="utf-8")).group(1)
 js = js.replace("\\\\", "\\")
 pattern = re.compile(f"[{js}]")
 same("the app takes the same set", "".join(sorted(c for c in map(chr, range(32, 0x2100)) if pattern.match(c))),

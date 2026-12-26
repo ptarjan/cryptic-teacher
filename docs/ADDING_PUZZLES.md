@@ -2,12 +2,15 @@
 
 ## Running the site
 
-There is one build step. The puzzle list the app opens with, and the script
-form of each puzzle, are generated from the committed puzzle files and are not
-committed. After a fresh clone, build them once. It takes about ten seconds:
+The puzzle list the app opens with, and the script form of each puzzle, are
+generated from the committed puzzle files, and `app.js` is built from
+`web/app/`. None of them is committed. After a fresh clone, build them. It takes
+about ten seconds, and needs Node but no packages:
 
 ```
 python3 tools/fetch_puzzle.py --reindex
+python3 tools/build_abbreviations.py
+node tools/web_build.js
 ```
 
 This writes `puzzles/index.json`, `puzzles/idx/`, and one
@@ -65,7 +68,7 @@ The smoke test reads `/learn/` and `/abbreviations/` the way a visitor gets
 them, so build those pages first (about half a minute). The smoke test tells
 you if they are missing.
 
-If you edit `style.css`, `app.js` or a puzzle file, rebuild and restamp the
+If you edit `style.css`, `web/app/` or a puzzle file, rebuild and restamp the
 static pages. Otherwise the suite fails on hundreds of stale `?v=` references:
 
 ```

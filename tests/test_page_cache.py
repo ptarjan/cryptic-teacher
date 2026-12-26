@@ -69,7 +69,7 @@ moved("a new signature on render_page", fp(edit("def render_page(i, mark):", "de
 moved("write_output's assertions", fp(edit("    assert_no_root_relative(p, text)", "    assert_no_root_relative(p, text + '')")))
 moved("restamp", fp(edit("def restamp(path, moved, check):", "def restamp(path, moved, check, unused=None):")))
 moved("clue_html", fp(edit("def clue_html(e, blog_note=True, pid=None, puz=None, anchor=None):", "def clue_html(e, blog_note=True, pid=None, puz=None, anchor=None, unused=None):")))
-# The app is the seven app-*.js files: pages are keyed on the ladder parsed from them, not their bytes.
+# The app is the files of web/app/: pages are keyed on the ladder parsed from them, not their bytes.
 import app_src
 Z0 = "0" * 40
 for f in app_src.FILES:
@@ -94,19 +94,16 @@ same("fetch_puzzle.with_blog_facts' body", fp(body_edit("fetch_puzzle", "with_bl
 same("indicator_keys.clue_pairs' body", fp(body_edit("indicator_keys", "clue_pairs")))
 same("the row cache's cached_map", fp(body_edit("row_cache", "cached_map")))
 moved("annotation.whole_answer, which a page calls itself", fp(body_edit("annotation", "whole_answer")))
-import tempfile
 import app_tables
-real_app = app_tables.APP
-app_src = app_tables.source()
+real_source = app_tables.source
+app_src = real_source()
 
 def app_fp(text):
-    with tempfile.TemporaryDirectory() as d:
-        app_tables.APP = Path(d) / "app.js"
-        app_tables.APP.write_text(text, encoding="utf-8")
-        try:
-            return pc.fingerprint()
-        finally:
-            app_tables.APP = real_app
+    app_tables.source = lambda: text
+    try:
+        return pc.fingerprint()
+    finally:
+        app_tables.source = real_source
 
 same("app.js with a comment added", app_fp(app_src + "\n// a comment\n"))
 same("app.js with browser code added", app_fp(app_src + "\nfunction unused() {}\n"))

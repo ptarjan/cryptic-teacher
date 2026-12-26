@@ -34,7 +34,7 @@
      the page may have read it before this worker had the page.
      Offline, the boot reads all of it from there.
    - sw.js itself is never cached here, so a new worker is always picked up.
-   Old stamped copies of a file are dropped when the page announces its current
+   Stamped copies no page uses are dropped when the page announces its current
    set of assets in a "precache" message (the first visit has no worker yet to
    see the page's own requests, so the page tells it what it loaded).
 
@@ -343,10 +343,10 @@ async function precache(urls) {
       try { if (!(await cache.match(url.href))) await cache.add(new Request(url.href)); } catch (e) { /* next time */ }
     }
   } catch (e) { /* unreadable: keep only the page's own */ }
-  // A stamped URL neither page uses, for a path they still do.
-  const paths = new Set([...keep].map((h) => h.split("?")[0]));
+  // A stamped URL neither page uses: an older stamp, or a file no page names
+  // any more, which would otherwise stay on the device for good.
   for (const k of await cache.keys()) {
-    if (k.url.includes("?v=") && paths.has(k.url.split("?")[0]) && !keep.has(k.url)) await cache.delete(k);
+    if (k.url.includes("?v=") && !keep.has(k.url)) await cache.delete(k);
   }
 }
 
