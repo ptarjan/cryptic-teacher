@@ -4765,8 +4765,15 @@ def write_index(index):
     in here, whichever way the rows were made (a full reindex, the deploy's
     index brought up to date, a few rows swapped in): each family's `n` is
     the sum of the rows' `famHits`, never a count kept in a file. A scoped
-    index (CT_REINDEX_IDS) counts only its own puzzles."""
+    index (CT_REINDEX_IDS) counts only its own puzzles.
+
+    `series` ({key: {name, blurb}}) and `words` (tools/data/site_words.json,
+    the hint steps' labels in ladder order) are put in the same way."""
     index["clueTypes"] = clue_types.with_counts(index["puzzles"] + index["unlisted"])
+    data = Path(__file__).resolve().parent / "data"
+    blurbs = json.loads((data / "series_blurbs.json").read_text(encoding="utf-8"))
+    index["series"] = {k: {"name": series_meta.badge(k), "blurb": v} for k, v in blurbs.items()}
+    index["words"] = json.loads((data / "site_words.json").read_text(encoding="utf-8"))
     # The progressive index beside it (tools/index_idx.py): build output too, made while the whole one is.
     import index_idx
     import parallel
