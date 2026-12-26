@@ -22,7 +22,7 @@ const check = (ok, msg) => { console.log((ok ? "ok   " : "FAIL ") + msg); if (!o
     };
     const env = {
       isOffline: () => false, listFull: () => true, loadShards: () => {}, isAppMode: () => false,
-      offlineBatch: () => [], offlineBusy: false, syncFails: false, P: null, BY_ID,
+      offlineBatch: () => [], offlineBusy: false, syncFails: false, S: { P: null }, BY_ID,
       savedProgress: () => ({ done1: {}, open1: {} }),
       pickerStatus: (p) => ({ done: p.id === "done1" }),
       store: { get: (k, d) => (k === "ct:offline-batch" ? ["done1.js", "gone.js"] : d), set() {} },

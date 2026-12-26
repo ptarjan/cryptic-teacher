@@ -57,16 +57,16 @@ check(words(B, [at(B, "toto naves"), at(B, "\u2014\u2014 \u2014\u2014")]) === "t
   // The shape that ships: `wordplaySource` on the ENTRY, none on the annotation; app-core's annOf
   // (run here as the app has it) adds wordplayClue from the source entry's printed clue.
   const aOf = src.indexOf("const annOf = (e) =>"), bOf = src.indexOf("// What the clue itself solves to", aOf);
-  const entryOf = new Function("byId", "holderOf", "blogAnn",
+  const entryOf = new Function("S", "holderOf", "blogAnn",
     src.slice(aOf, bOf) + "\nreturn annOf;");
   const source = { number: 6, direction: "down", clue: { text: "Pen in a lake" } };
   const shipped = { number: 1, direction: "across", clue: { text: clue }, wordplaySource: "6-down", annotation: base };
-  const real = entryOf({ "6-down": source }, (e) => e, () => null)(shipped);
+  const real = entryOf({ byId: { "6-down": source } }, (e) => e, () => null)(shipped);
   check(real.wordplayClue === "Pen in a lake" && real.wordplaySource === "6-down",
     "annOf puts the source clue's text on a swapped entry's annotation: " + JSON.stringify(real.wordplayClue));
   check(kinds(real) === "def|0", "swapped entry (the shipped shape) keeps only its definition: " + kinds(real));
   // A whole clue printed at another number (both sources one entry, listener-1591): nothing of it is lit in this clue.
-  const moved = entryOf({ "6-down": source }, (e) => e, () => null)({ ...shipped, definitionSource: "6-down" });
+  const moved = entryOf({ byId: { "6-down": source } }, (e) => e, () => null)({ ...shipped, definitionSource: "6-down" });
   check(moved.definitionClue === "Pen in a lake" && moved.wordplayClue === "Pen in a lake" && kinds(moved) === "|0",
     "an entry whose whole clue is printed elsewhere lights none of its own: " + kinds(moved));
   // A word the clue prints twice is lit where annotation.view() put it (markAt), not on the first

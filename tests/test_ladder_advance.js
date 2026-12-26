@@ -14,7 +14,7 @@ const check = (ok, msg) => { console.log((ok ? "ok   " : "FAIL ") + msg); if (!o
 
 function next(w) {
   const f = new Function("w", `
-    let guessing = w.guessing || null;
+    const S = { guessing: w.guessing || null };
     const groupSolved = () => !!w.solved, annOf = () => ({}), isShown = (e, k) => w.shown.includes(k),
       piecesToSell = () => w.left || 0, nextPiece = () => w.piece || 0, leadPiece = () => w.piece || 0, ladderSteps = () => w.steps.map((key) => ({ key })), ladderFor = ladderSteps,
       rungBase = (k) => String(k).replace(/\d+$/, ""), clueText = () => "", GUESSABLE = { type: 1, definition: 1, indicators: 1, blocks: 1 },
@@ -47,12 +47,12 @@ check(/ring\.dealt && ring\.letters\.length/.test(src), "a fully crossed-off whe
 // must belong to one step. A wrong answer opens nothing and keeps the question.
 const fg = src.slice(src.indexOf("  function finishGuess"), src.indexOf("  function earnedRungs"));
 const missPath = fg.slice(fg.indexOf("if (verdict && !right) {"), fg.indexOf("proved.forEach((u) => {\n      if (right"));
-check(/guessing = \{ key: guessing\.key, rung, step: guessing\.step, picked: guessing\.picked\.slice\(\)/.test(missPath) && /return;/.test(missPath),
+check(/S\.guessing = \{ key: S\.guessing\.key, rung, step: S\.guessing\.step, picked: S\.guessing\.picked\.slice\(\)/.test(missPath) && /return;/.test(missPath),
   "a wrong answer keeps the same question on the table with the picks kept");
 check(!/showHint|settlePiece|goOn/.test(missPath), "a wrong answer opens no step and goes on to nothing (it is charged, not shown)");
 // Hint rule 3: a wrong proof counts as asking. The miss is charged on the
 // saved ledger at once (chargeMiss), and a right answer after it is not worked out.
-check(/chargeMiss\(e, rung, guessing\.step\)/.test(missPath), "a wrong answer charges its unit on the ledger at once");
-check(/unitMissed\(e, u, guessing\.step\)/.test(fg) && /right && !unitMissed/.test(fg), "a step that was missed can never be marked worked out");
+check(/chargeMiss\(e, rung, S\.guessing\.step\)/.test(missPath), "a wrong answer charges its unit on the ledger at once");
+check(/unitMissed\(e, u, S\.guessing\.step\)/.test(fg) && /right && !unitMissed/.test(fg), "a step that was missed can never be marked worked out");
 check(/Not quite[^`]*try again/.test(src), "the wrong-answer line tells the solver to try again");
 process.exit(failures ? 1 : 0);

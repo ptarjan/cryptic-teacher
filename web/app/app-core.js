@@ -1,5 +1,40 @@
 "use strict"; // app part 1 of 7 (helpers, cross-device sync, catalogue, the list, state). Classic script sharing the page scope with its siblings; see tools/app_src.js.
 
+  // ---------- shared state ----------
+  // Every variable that more than one file writes. An imported variable cannot be
+  // assigned, a property of an imported object can. The notes on how each is used
+  // stand by the code that uses it.
+  const S = {
+    savedCache: null,      // savedProgress()'s result, until a ct: key is written
+    P: null,               // current puzzle object
+    meta: null,            // its index entry
+    cells: [],             // rows x cols of {x,y,sol,num,across,down,el,letter,wrong,revealed} | null
+    entries: [],           // puzzle entries in tab order (across by number, then down)
+    byId: {},
+    unclued: [],           // per P.unclued light, its cells in reading order
+    leaderOf: {},          // continuation id -> its linked group's leader id (buildLeaderOf)
+    holders: new Map(),    // entry -> the entry whose clue it is (holderOf)
+    legs: {},              // entryKey -> the entries of that clue, one or a linked group (buildModel)
+    cur: { x: 0, y: 0, dir: "across" },
+    leadPick: null,        // a virtual lead's id picked off the list (expandEntries)
+    jigsaw: false,
+    gridNumbers: true,     // false where the paper printed the grid unnumbered
+    pick: null,            // the clue chosen off a jigsaw's list
+    linkedClueSpent: false,
+    timing: {},            // the solve clock, saved with the progress
+    saveTimer: null,
+    touchAnchor: null,     // touchstart position, to distinguish taps from scrolls
+    clueTouchAt: 0,        // when a clue in the list was last touched
+    wheelOn: null,         // the entryKey whose wheel is open, or null
+    guessing: null,        // { key, rung, step, picked: [], chose? (the family chip a wrong try left chosen) }
+    lastGuess: null,       // { key, rung, tokens, known, mk: <verdict> }
+    hintFocus: null,       // the block of the hint panel the last tap made
+    drag: null,            // { base: [...picked], from, moved, ask }
+    swallowClick: false,
+    helpOn: null,          // { key, rung, step }: a chosen step with no question
+    tallyDrawn: false,
+  };
+
   // ---------- tiny helpers ----------
   const $ = (id) => document.getElementById(id);
   // Where the current clue lives. CLUE_PHONE_MQ: pinned (sticky) above the grid.
@@ -54,12 +89,12 @@
   // setter's preamble explains digits (`digits: true`, a themed puzzle with a
   // "1" or a numeral in the grid). Anything else is refused, so a stray key is
   // never a wrong square.
-  const isNumeric = () => !!(P && P.numeric);
-  const hasDigits = () => !!(P && P.digits === true && P.preamble);
+  const isNumeric = () => !!(S.P && S.P.numeric);
+  const hasDigits = () => !!(S.P && S.P.digits === true && S.P.preamble);
   // `symbols: true`, the same waiver for printed keyboard symbols (Genius 185's
   // RE#ED): the characters of fetch_puzzle.SYMBOL_NAMES, typed from the
   // keyboard's own symbol pages.
-  const hasSymbols = () => !!(P && P.symbols === true && P.preamble);
+  const hasSymbols = () => !!(S.P && S.P.symbols === true && S.P.preamble);
   const SYMBOL_CLASS = "#\\/£€$:;@,.?~^&+%*=\\-";
   const squareClass = () => (isNumeric() ? "0-9"
     : "A-Z" + (hasDigits() ? "0-9" : "") + (hasSymbols() ? SYMBOL_CLASS : ""));
@@ -135,7 +170,7 @@
   let myVotes = store.get(VOTES_KEY, {}) || {};
   let voteTally = {};
 
-  const voteTarget = (e) => (e ? `c:${P.id}:${entryKey(e)}` : `p:${P.id}`);
+  const voteTarget = (e) => (e ? `c:${S.P.id}:${entryKey(e)}` : `p:${S.P.id}`);
 
   let votesAsked = null;   // the puzzle id whose tally has been asked for
 
@@ -151,12 +186,12 @@
       .then((t) => {
         // The grid may have moved on while this was in the air; a tally is
         // about one puzzle and must never be shown against another.
-        if (!t || !P || P.id !== id) return;
+        if (!t || !S.P || S.P.id !== id) return;
         voteTally = t;
         renderHintPanel();
         // The finish panel draws once and then holds still, so the arrival of
         // the numbers is the one thing allowed to make it draw again.
-        tallyDrawn = false;
+        S.tallyDrawn = false;
         celebrate(wasComplete === true, false);
       })
       .catch(() => {}));
@@ -170,7 +205,7 @@
     // than waiting for a round trip it is not going to look at.
     const t = (voteTally[target] = voteTally[target] || { up: 0, down: 0 });
     t[verdict]++;
-    tallyDrawn = false;
+    S.tallyDrawn = false;
     const body = `${target}|${verdict}`;
     // A tally is a count like any other, so it waits on the same gate (reader.js).
     if (!SYNC_ENDPOINT || !window.CTReader) return;
@@ -189,7 +224,7 @@
   // two buttons. Numbers only when there are any — "0 of 0 liked it" is a way
   // of saying nobody has been here, which is not a thing to tell a solver.
   function voteRowHTML(target, ask, yes, no) {
-    if (P) fetchVotes(P.id);
+    if (S.P) fetchVotes(S.P.id);
     const mine = myVotes[target];
     const t = voteTally[target] || { up: 0, down: 0 };
     const said = t.up + t.down;
@@ -291,15 +326,15 @@
     forEachCell((c) => { if (c.printed) return; total++; if (c.letter) filled++; });
     if (filled) eventsSent.add("letter");
     if (total && filled * 2 >= total) eventsSent.add("half");
-    if (entries.some(isEntrySolved)) eventsSent.add("entry");
-    if (entries.length && entries.every(isEntrySolved)) eventsSent.add("done");
+    if (S.entries.some(isEntrySolved)) eventsSent.add("entry");
+    if (S.entries.length && S.entries.every(isEntrySolved)) eventsSent.add("done");
   }
 
   // Halfway is where sampling has turned into solving, which is why it is the
   // one grid-fill mark worth a beacon. Driven from refreshAll because letters
   // arrive half a dozen ways and only some of them are typing.
   function checkHalfFilled() {
-    if (!entries.length || eventsSent.has("half")) return;
+    if (!S.entries.length || eventsSent.has("half")) return;
     let filled = 0, total = 0;
     forEachCell((c) => { if (c.printed) return; total++; if (c.letter) filled++; });
     if (total && filled * 2 >= total) beacon("half");
@@ -461,7 +496,7 @@
   // charges nothing. What is left in the row by then is the full walkthrough,
   // which charges, so the light leaves the ladder and the grid takes it.
   function nuxTypeIt(e) {
-    if (jigsaw || !nuxPointsAtRung() || !e || isEntrySolved(e)) return false;
+    if (S.jigsaw || !nuxPointsAtRung() || !e || isEntrySolved(e)) return false;
     const steps = ladderFor(e);
     if (!steps.length) return false;
     // A rung taken in pieces is not finished until its last piece is out.
@@ -478,7 +513,7 @@
   // takes the same pulse the rung itself wore — the tour points, it does not
   // read the answer out, because what has to be learned is the gesture and a
   // sentence naming the words teaches only this one clue.
-  function nuxPointing() { return nuxPointsAtRung() && !!guessing; }
+  function nuxPointing() { return nuxPointsAtRung() && !!S.guessing; }
 
   // The question the walk is pointing inside, if there is anything in it to
   // point at. A question with nothing pointable is left alone and the line goes
@@ -486,8 +521,8 @@
   function nuxAsk() {
     if (!nuxPointing()) return null;
     const e = currentEntry();
-    if (!e || entryKey(e) !== guessing.key) return null;
-    const ask = guessAsk(e, guessing.rung, guessing.step);
+    if (!e || entryKey(e) !== S.guessing.key) return null;
+    const ask = guessAsk(e, S.guessing.rung, S.guessing.step);
     if (!ask) return null;
     if (ask.choices) return ask.answer ? ask : null;
     return (ask.target || []).length ? ask : null;
@@ -508,7 +543,7 @@
   // newcomer looking for what to press next.
   function nuxPointsCheck(ask) {
     if (!ask || ask.choices || !nuxPointing()) return false;
-    const picked = guessing.picked || [];
+    const picked = S.guessing.picked || [];
     return picked.length > 0 && (ask.target || []).every((i) => picked.indexOf(i) >= 0);
   }
 
@@ -649,7 +684,7 @@
     // tests: the hole and the line are one instruction, so a hole that decided
     // for itself would sooner or later point at something the line is not
     // talking about. The panel's own markup says whether a question is up:
-    // `guessing` outlives the question it asked, so it cannot be the test.
+    // `S.guessing` outlives the question it asked, so it cannot be the test.
     // A step chosen with nothing to ask shows its "Show me" card under the
     // same marker; that is not a question, so it opens no hole.
     const open = !!(body && /class="hint-step guess"/.test(body.innerHTML || "")
@@ -664,7 +699,7 @@
       // words, and the light moves to the question below the moment the last
       // pointed word is taken.
       const lit = (ask && ask.target ? ask.target : [])
-        .filter((i) => nuxPointsWord(ask, i, (guessing && guessing.picked) || []))
+        .filter((i) => nuxPointsWord(ask, i, (S.guessing && S.guessing.picked) || []))
         .map((i) => $("gw-" + i)).filter((el) => !!el);
       if (lit.length) return lit;
       // Then "Lock in", the help button that grades it, off the class it is wearing, so the
@@ -947,7 +982,7 @@
     buildTables();
     // The row the open puzzle was drawn from may have been made from its own
     // file (fastOpen) before the real one arrived: adoptRow takes the real one.
-    if (meta && P && BY_ID[meta.id] !== meta) adoptRow(BY_ID[meta.id]);
+    if (S.meta && S.P && BY_ID[S.meta.id] !== S.meta) adoptRow(BY_ID[S.meta.id]);
     resetListCaches();
     migrateSavedIds();
     const panel = $("picker-panel");
@@ -1170,9 +1205,8 @@
   // id migration. The next reader rebuilds it. Invalidating from the writer
   // rather than from each caller is what stops a new save path shipping with a
   // picker that shows yesterday's progress.
-  let savedCache = null;
   function forgetSavedProgress(key) {
-    if (savedCache && String(key).indexOf("ct:") === 0) savedCache = null;
+    if (S.savedCache && String(key).indexOf("ct:") === 0) S.savedCache = null;
   }
   // The other writer, and the one store.set cannot see: another tab of this
   // site, where the same solver is typing into the same localStorage. A browser
@@ -1182,10 +1216,10 @@
   //
   // key is null when a tab cleared the store, which is every key at once.
   if (window.addEventListener) window.addEventListener("storage", (ev) => {
-    if (!ev || !ev.key || String(ev.key).indexOf("ct:") === 0) savedCache = null;
+    if (!ev || !ev.key || String(ev.key).indexOf("ct:") === 0) S.savedCache = null;
   });
   function savedProgress() {
-    if (savedCache) return savedCache;
+    if (S.savedCache) return S.savedCache;
     const found = {};
     try {
       for (const k of store.keys()) {
@@ -1197,8 +1231,8 @@
         if (prog && prog.letters && Object.keys(prog.letters).length) found[k.slice(3)] = prog;
       }
     } catch (e) { /* no enumeration: treat it as nothing started */ }
-    savedCache = found;
-    return savedCache;
+    S.savedCache = found;
+    return S.savedCache;
   }
 
   // The puzzles the picker needs the answers for: the ones with letters saved.
@@ -1216,25 +1250,12 @@
   }
 
   // ---------- state ----------
-  let P = null;          // current puzzle object
-  let meta = null;       // its index entry
-  let cells = [];        // rows x cols of {x,y,sol,num,across,down,el,letter,wrong,revealed} | null
-  let entries = [];      // puzzle entries in tab order (across by number, then down)
-  let byId = {};
-  let unclued = [];      // per P.unclued light, its cells in reading order
-  let leaderOf = {};     // continuation id -> its linked group's leader id (buildLeaderOf)
-  let holders = new Map();   // entry -> the entry whose clue it is (holderOf)
-  let legs = {};         // entryKey -> the entries of that clue, one or a linked group (buildModel)
-  let cur = { x: 0, y: 0, dir: "across" };
-  let leadPick = null;   // a virtual lead's id picked off the list (expandEntries)
+  // What more than one file writes is in S, at the top of this file.
   // A jigsaw (tools/puzzle_tags.is_jigsaw) withholds where each answer goes, so
-  // the clue chosen off the list is held apart from the cursor: `pick` is the
-  // clue the hint panel teaches, `cur` the square being typed into, and nothing
+  // the clue chosen off the list is held apart from the cursor: `S.pick` is the
+  // clue the hint panel teaches, `S.cur` the square being typed into, and nothing
   // on screen ties one to the other until a reveal writes the answer in.
-  let jigsaw = false;
   const isJigsaw = (m) => ((m && m.tags) || []).some((t) => t === "jigsaw" || t === "numbered-jigsaw");
-  let gridNumbers = true;  // false where the paper printed the grid unnumbered
-  let pick = null;
   // The clue the LINK asked for, read once and spent once.
   //
   // Read at load because opening a puzzle rewrites the address bar before it
@@ -1243,7 +1264,6 @@
   // arrived with: carrying it forward would drop you on 3 down of every puzzle
   // you opened afterwards.
   const linkedClue = (new URLSearchParams(location.search).get("c") || "").toUpperCase();
-  let linkedClueSpent = false;
   // entryKey -> array of rung keys revealed ("definition", "blocks", …), in the
   // order the solver asked for them. A SET, not a high-water mark: the ladder
   // has a recommended order but no required one, so wanting the indicators
@@ -1311,7 +1331,8 @@
   // index for the Guardian, the Independent, the Observer or the Telegraph —
   // see tools/difficulty.py. Whether a solve was clean stays derivable from
   // hintsShown and revealsUsed rather than being copied in here.
-  let timing = {};
+  // All of it is in S.timing.
+  //
   // Elapsed time is not solving time: a crossword is done on a bus, then in an
   // evening, and the wall clock counts the day in between. Only gaps short
   // enough to be one sitting are added up. Long is deliberate — staring at a
@@ -1337,10 +1358,8 @@
     piecesPaid = s.piecesPaid || {};
     solvedWith = s.solvedWith || {};
   }
-  let saveTimer = null;
-  let touchAnchor = null; // touchstart position, to distinguish taps from scrolls
 
-  const stateKey = () => "ct:" + P.id;
+  const stateKey = () => "ct:" + S.P.id;
   // A linked answer is one clue: only its leader carries `group` (itself first)
   // and the annotation, and each continuation belongs to the first leader in
   // the puzzle's entry order whose group lists it.
@@ -1386,7 +1405,7 @@
     return out;
   };
   // Kept for the open puzzle's entries (holders, set with byId): every redraw asks it of every clue, many times over.
-  const holderOf = (e) => holders.get(e) || byId[leaderOf[entryId(e)]] || e;
+  const holderOf = (e) => S.holders.get(e) || S.byId[S.leaderOf[entryId(e)]] || e;
   const entryKey = (e) => entryId(holderOf(e));
   // An annotation explains the clue's own word; an entry the preamble or clue
   // alters before entry (`alteration`) holds other letters in the grid, so the
@@ -1396,7 +1415,7 @@
     let ann = h.annotation || blogAnn(h);
     if (ann && h.alteration) ann = { ...ann, alteration: h.alteration, entered: h.solution };
     // A preamble that swaps wordplay between clues: the wordplay is quoted from another entry's clue.
-    const src = ann && h.wordplaySource ? byId[h.wordplaySource] : null;
+    const src = ann && h.wordplaySource ? S.byId[h.wordplaySource] : null;
     // Both sources one entry: the whole clue is printed there (a preamble that says clues are wrongly numbered).
     if (src && h.definitionSource === h.wordplaySource) {
       const text = (src.clue && src.clue.text) || "";
@@ -1405,7 +1424,7 @@
     if (src) return { ...ann, wordplaySource: h.wordplaySource, wordplayClue: (src.clue && src.clue.text) || "" };
     // The mirror: a preamble that prints this clue's definition in another clue (`definitionSource`), the wordplay
     // staying in its own: the definitions' words (and their `at`) are that clue's.
-    const dsrc = ann && h.definitionSource ? byId[h.definitionSource] : null;
+    const dsrc = ann && h.definitionSource ? S.byId[h.definitionSource] : null;
     return dsrc ? { ...ann, definitionSource: h.definitionSource, definitionClue: (dsrc.clue && dsrc.clue.text) || "" } : ann;
   };
   // What the clue itself solves to: `alteration.from` where the grid holds
@@ -1440,7 +1459,7 @@
     if (!b) return null;
     const defs = b.definitions || [];
     // A linked answer is built from all its lights, joined in group order.
-    const lights = (e.group || []).map((id) => (id === entryId(e) ? e : byId[id]));
+    const lights = (e.group || []).map((id) => (id === entryId(e) ? e : S.byId[id]));
     const answer = lights.length > 1 && lights.every((l) => l && l.solution)
       ? lights.map((l) => (l === e ? clueAnswer(l) : l.solution)).join("") : clueAnswer(e);
     const ann = { fromBlog: true, answer, type: b.type || [], indicators: b.indicators || [],
@@ -1502,7 +1521,7 @@
     const sq = lightSquares(puz);
     return Object.keys(Object.assign({}, save.letters, save.letterAt)).every((k) => sq[k] || k.endsWith("-offgrid"));
   }
-  const hasSolutions = () => entries.every((e) => e.solution);
+  const hasSolutions = () => S.entries.every((e) => e.solution);
 
   /* ---------- paper mode ----------
      Solving the way the paper is solved: no tick when a clue goes in, no
@@ -1530,13 +1549,13 @@
   const PAPER_KEY = "ct:paper";
   let paper = store.get(PAPER_KEY, null) || {};
   const onPaper = (id) => !!(paper.open && paper.open[id]);
-  const paperHides = () => !!P && onPaper(P.id);
+  const paperHides = () => !!S.P && onPaper(S.P.id);
   function writePaper(on, open) {
     // A puzzle opened on paper and left without a letter is not being solved;
     // dropping it here keeps the set to the grids actually under way.
     const saves = savedProgress();
     const kept = {};
-    Object.keys(open).forEach((id) => { if (saves[id] || (P && id === P.id)) kept[id] = 1; });
+    Object.keys(open).forEach((id) => { if (saves[id] || (S.P && id === S.P.id)) kept[id] = 1; });
     paper = { on: !!on, open: kept };
     store.set(PAPER_KEY, paper);
   }
@@ -1547,7 +1566,7 @@
   };
   // Anything to hide: a grid with no answers cannot be checked at the end, and
   // a finished one has nothing left to hide.
-  const paperable = () => hasSolutions() && !entries.every(lettersRight);
+  const paperable = () => hasSolutions() && !S.entries.every(lettersRight);
   // The reader pressed "I'm done". A grid that is all right ends paper mode
   // and is checked exactly as Check grid checks it, every correct clue
   // credited first so the finish is scored. A grid that is not gets a verdict
@@ -1557,22 +1576,22 @@
   // marked. paperVerdict holds the id the verdict was given for, so it is
   // never carried to another puzzle.
   let paperVerdict = null;
-  const paperAsked = () => !!P && paperVerdict === P.id;
+  const paperAsked = () => !!S.P && paperVerdict === S.P.id;
   // Is it right? Verify only: solved finishes as below, anything else is
   // a verdict that marks nothing and counts no wrong letters. endPaper is the
   // other button, "Show what's wrong", which ends paper mode regardless.
   function verifyPaper() {
-    if (entries.every(lettersRight) && uncluedSolved()) { endPaper(); return; }
+    if (S.entries.every(lettersRight) && uncluedSolved()) { endPaper(); return; }
     let blank = 0;
     forEachCell((c) => { if (!c.letter) blank++; });
-    paperVerdict = P.id;
+    paperVerdict = S.P.id;
     announceVerdict(blank);
     refreshAll();
   }
   function endPaper() {
     paperVerdict = null;
-    setOnPaper(P.id, false);
-    const credited = entries.filter((e) => isEntrySolved(e) && solvedWith[entryId(e)] === undefined).length;
+    setOnPaper(S.P.id, false);
+    const credited = S.entries.filter((e) => isEntrySolved(e) && solvedWith[entryId(e)] === undefined).length;
     checkSolvedEntries();
     if (credited) noteMilestone(true);
     const all = [];
@@ -1581,7 +1600,7 @@
   }
   function togglePaper(on) {
     if (on) {
-      writePaper(true, Object.assign({}, paper.open, P && paperable() ? { [P.id]: 1 } : {}));
+      writePaper(true, Object.assign({}, paper.open, S.P && paperable() ? { [S.P.id]: 1 } : {}));
     } else {
       // Off means feedback back on everywhere, not only here: a puzzle left on
       // paper with the setting off would hide its ticks with no switch on
@@ -1590,6 +1609,6 @@
       writePaper(false, {});
       if (was) { checkSolvedEntries(); saveState(); }
     }
-    if (P) refreshAll();
+    if (S.P) refreshAll();
   }
 

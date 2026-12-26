@@ -18,6 +18,6 @@ check(vis({ maxTouchPoints: 0 }, false) === true, "desktop (no touch): cursor st
 check(vis({}, false) === true, "no touch signal at all: cursor stays");
 // refreshGrid draws the cursor off that answer, and the entry's other squares
 // take its place in the highlight while it is away.
-check(/showCur && c\.x === cur\.x/.test(src) && /toggle\("sel", showCur/.test(src), "refreshGrid gates .sel on cursorVisible");
+check(/showCur && c\.x === S\.cur\.x/.test(src) && /toggle\("sel", showCur/.test(src), "refreshGrid gates .sel on cursorVisible");
 check(/visualViewport\.addEventListener\("resize", syncCursor\)/.test(src), "the keyboard coming or going redraws the cursor");
 process.exit(failures ? 1 : 0);

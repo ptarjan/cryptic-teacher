@@ -18,7 +18,7 @@ let failures = 0;
 const check = (ok, msg) => { console.log((ok ? "ok   " : "FAIL ") + msg); if (!ok) failures++; return !!ok; };
 
 // The app is one closed scope: a hook on a copy of it reaches the ladder.
-const HOOK = "window.__hooked = { byId, annOf, ladderFor, showHint, refreshAll, clueText, cpToIdx };\n";
+const HOOK = "window.__hooked = { byId: S.byId, annOf, ladderFor, showHint, refreshAll, clueText, cpToIdx };\n";
 const hooked = path.join(os.tmpdir(), "ct-filed-mark-app-" + process.pid + ".js");
 fs.writeFileSync(hooked, appSrc.read(path.join(__dirname, "..")).replace(/\}\)\(\);\n$/, HOOK + "})();\n"));
 process.on("exit", () => { try { fs.unlinkSync(hooked); } catch (_) { /* gone */ } });
