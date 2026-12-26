@@ -53,9 +53,17 @@ const { ROOT, allPuzzles, assert, currentEntry, docListeners, document, entryId,
 {
   const win = global.window;
   const panel = registry["hint-panel"];
-  const clues = Object.keys(registry).filter((k) => /^clue-/.test(k))
-    .map((k) => registry[k]).filter((r) => r.listeners && r.listeners.click);
-  assert(clues.length >= 2, "found clue rows to click: " + clues.length);
+  // The ladder below needs clues that have one, and the puzzle the sections
+  // above left open may be only partly explained: open one with the most.
+  const loaded = global.window.CRYPTIC_PUZZLES;
+  const explained = (id) => (loaded[id].entries || []).filter((e) => e.annotation && !e.annotation.redo && !e.offGrid);
+  const listed = allPuzzles.map((p) => p.id).filter((id) => loaded[id]);
+  const most = listed.reduce((a, id) => (!a || explained(id).length > explained(a).length ? id : a), null);
+  openFromPicker(most);
+  registry["reset-puzzle"].onclick();   // a sweep may have opened its hints
+  const clues = explained(most).map((e) => registry["clue-" + entryId(e)])
+    .filter((r) => r && r.listeners && r.listeners.click);
+  assert(clues.length >= 2, `${most}: found explained clue rows to click: ${clues.length}`);
 
   // The stacked layout: panel below the grid, clue lists below the panel, and
   // the solver reading the clue lists.
