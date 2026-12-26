@@ -23,7 +23,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -849,7 +850,30 @@
     "text": "Get rid of germs to perform a vasectomy?",
     "enumeration": "9"
    },
-   "solution": "STERILIZE"
+   "solution": "STERILIZE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get rid of germs",
+      "at": 0,
+      "meaning": "to disinfect something, as with surgical instruments"
+     },
+     {
+      "text": "perform a vasectomy",
+      "at": 20,
+      "meaning": "to carry out the operation that leaves a man unable to father children"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is cleaning up thoroughly before a delicate operation on a man.",
+     "walkthrough": "It reads as a surgeon scrubbing up before the operation; cut it at 'to' and each half means the same word.",
+     "definitionFit": "Both are medical senses: to make something free of microbes, and to make a person unable to have children."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "germs"
+    }
+   }
   },
   {
    "number": 18,
