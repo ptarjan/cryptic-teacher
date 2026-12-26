@@ -78,6 +78,14 @@ SIZE = 15
 #: The Times Quick Cryptic: its own series, quick-flagged in the dataset, on 13x13.
 QUICK = "timesquick"
 QUICK_SIZE = 13
+#: {(day, number, direction): (clue, answer, enumeration, printed at)} of the
+#: clues the dataset lacks and another source prints. The Quick's alone.
+SUPPLIED = {
+    ("2018-01-09", "18", "down"): (
+        "Girl originally from Hebridean island (5)", "fiona", "(5)",
+        "https://www.crosswordgiant.com/crossword-puzzle/124345/The-Times-Cryptic/"
+        "Times-Quick-Cryptic-No-1001/2018-01-09"),
+}
 MAX_NODES = 3_000_000
 CAPITAL_SHARE = 0.9
 CAPITAL_MIN = 3
@@ -178,6 +186,11 @@ def buckets(rows, skipped, quick=False):
                 day = day_of(r["date"])
                 out[(QUICK, day)].append(r)
                 dated[QUICK].add(day)
+        for (iso, number, direction), (clue, answer, enumeration, _url) in SUPPLIED.items():
+            rs = out.get((QUICK, datetime.date.fromisoformat(iso)))
+            if rs and not any((str(r["number"]), r["orientation"]) == (number, direction) for r in rs):
+                rs.append(dict(rs[0], number=number, orientation=direction, clue=clue,
+                               answer=answer, enumeration=enumeration))
         return out, dated
     raw = collections.defaultdict(list)
     for r in rows:

@@ -149,8 +149,9 @@ The 2015-2016 Times gap is mostly weekday runs of five (26095-26099,
   write-ups print a definition and the wordplay, never the clue. A search only
   caches, so run `--file` after it; the coverage ledger lists what is cached
   and not filed as times-feed cached-not-filed. Five are not in it.
-  Cryptonite had three of them whole (`file_cryptonite.py DATA_DIR --quick`);
-  681 lacks two clues there and 1001 one (QUICK_LOST).
+  Cryptonite had three of them whole (`file_cryptonite.py DATA_DIR --quick`)
+  and a fourth, 1001, but for one clue another site prints (SUPPLIED); 681
+  lacks two clues there (QUICK_LOST).
 - **Times Club Monthly, all 169 numbers not held:** 20000-20109 were online for
   members only and have no write-up; 20110-20164 and 20172, 20176, 20178, 20179
   were written up with no clue text (file_livejournal_puzzles LOST_CAUSES,
