@@ -18,6 +18,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +34,29 @@
     "text": "Sleeping place is rubbish",
     "enumeration": "4"
    },
-   "solution": "BUNK"
+   "solution": "BUNK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sleeping place",
+      "at": 0,
+      "meaning": "a narrow bed, often one of a stacked pair or on a ship"
+     },
+     {
+      "text": "rubbish",
+      "at": 18,
+      "meaning": "an informal word for nonsense or empty talk"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as a complaint about a poor bed; cut it at 'is' and each half means the same word.",
+     "definitionFit": "Both are everyday nouns: a simple bed fixed to a wall or stacked, and slang for nonsense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rubbish"
+    }
+   }
   },
   {
    "number": 4,
@@ -45,7 +70,30 @@
     "text": "Pause, likely to be lost?",
     "enumeration": "8"
    },
-   "solution": "HESITATE"
+   "solution": "HESITATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pause",
+      "at": 0,
+      "meaning": "to stop briefly before acting or speaking"
+     },
+     {
+      "text": "likely to be lost?",
+      "at": 7,
+      "meaning": "the proverb warns that he who holds back in doubt is lost"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second half leans on the proverb 'He who hesitates is lost': anyone who does this is likely to be lost.",
+     "definitionFit": "To waver is to stop for a moment, and the proverb says that whoever does so is lost."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lost"
+    }
+   }
   },
   {
    "number": 8,
@@ -59,7 +107,31 @@
     "text": "Well now, we've got enough runs",
     "enumeration": "1,7"
    },
-   "solution": "IDECLARE"
+   "solution": "IDECLARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Well now",
+      "at": 0,
+      "meaning": "an old-fashioned exclamation of surprise"
+     },
+     {
+      "text": "we've got enough runs",
+      "at": 10,
+      "meaning": "what a cricket captain announces on closing the innings early, the score being high enough"
+     }
+    ],
+    "explanation": {
+     "surface": "A cricket team chats contentedly about its healthy score.",
+     "walkthrough": "In cricket, a captain whose side has scored enough runs may end its innings early, and the word for that is the second half of the answer.",
+     "definitionFit": "One sense is a dated cry of mild astonishment; the other is a cricket captain's announcement that the side will stop batting."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Well"
+    }
+   }
   },
   {
    "number": 9,
@@ -73,7 +145,70 @@
     "text": "Crack! Pine tree falls back at rear of forest",
     "enumeration": "4"
    },
-   "solution": "RIFT"
+   "solution": "RIFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crack!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at",
+       "at": 28,
+       "note": "at places one piece next to another, here at the finish"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "falls back",
+         "at": 17,
+         "note": "to fall back is to retreat, so the letters run in the opposite direction"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Pine tree",
+         "at": 7,
+         "gives": "FIR",
+         "note": "a fir is an evergreen conifer of the pine family"
+        }
+       ]
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "rear of",
+         "at": 31,
+         "note": "the rear is the hindmost part, so only the final letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "forest",
+         "at": 39
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "With a loud snap, a conifer topples over at the back of the wood.",
+     "walkthrough": "'Crack!' sounds like the noise of falling timber, but it is a noun meaning a split.",
+     "definitionFit": "A split or fissure, in rock or in a friendship, can go by either name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Crack"
+    }
+   }
   },
   {
    "number": 10,
@@ -87,7 +222,48 @@
     "text": "Observe what is captured by daring",
     "enumeration": "6"
    },
-   "solution": "BEHOLD"
+   "solution": "BEHOLD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Observe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is captured by",
+       "at": 13,
+       "note": "something captured is held within its captor, so one piece is enclosed by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "daring",
+       "at": 28,
+       "gives": "BOLD",
+       "note": "someone daring is bold"
+      },
+      {
+       "words": "what",
+       "at": 8,
+       "gives": "EH",
+       "note": "'eh?' is an informal way of saying 'what?'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Look at the prize that a brave raid has seized.",
+     "walkthrough": "'What' looks like a plain pronoun, but it is the question 'What?' asked by someone who has not heard.",
+     "definitionFit": "Both are verbs for looking at something, one of them rather biblical."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "what"
+    }
+   }
   },
   {
    "number": 11,
@@ -101,7 +277,57 @@
     "text": "Garden tool received initially wrapped in cloth",
     "enumeration": "6"
    },
-   "solution": "TROWEL"
+   "solution": "TROWEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Garden tool",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "wrapped in",
+       "at": 31,
+       "note": "something wrapped is covered on both sides, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cloth",
+       "at": 42,
+       "gives": "TOWEL",
+       "note": "a towel is a cloth for drying"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 21,
+         "note": "initially means at the start, so only the opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "received",
+         "at": 12
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardening gift arrives bundled up in fabric.",
+     "definitionFit": "This is a small hand-held scoop used for planting and digging."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "initially"
+    }
+   }
   },
   {
    "number": 12,
@@ -115,7 +341,31 @@
     "text": "Book Row Z? Don't be pushy",
     "enumeration": "4,1,4,4"
    },
-   "solution": "TAKEABACKSEAT"
+   "solution": "TAKEABACKSEAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Book Row Z?",
+      "at": 0,
+      "meaning": "to reserve a place in the row furthest from the stage"
+     },
+     {
+      "text": "Don't be pushy",
+      "at": 12,
+      "meaning": "let others lead and stay out of the limelight"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone buying theatre tickets is advised not to shove.",
+     "walkthrough": "Theatre rows are lettered from the front, so Row Z is right at the rear; 'Book' is a verb here.",
+     "definitionFit": "Reserving a place in the last row does it literally; letting others take charge does it as an idiom."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Book"
+    }
+   }
   },
   {
    "number": 16,
@@ -129,7 +379,34 @@
     "text": "Complaint that takes one's breath away",
     "enumeration": "6"
    },
-   "solution": "ASTHMA"
+   "solution": "ASTHMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Complaint that takes one's breath away",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Complaint that takes one's breath away",
+       "at": 0,
+       "note": "'complaint' is an illness, not a grumble, and losing one's breath is meant literally rather than as amazement"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has made a protest so astonishing that it leaves listeners speechless.",
+     "definitionFit": "This is a chronic illness that narrows the airways and makes the sufferer short of breath."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Complaint"
+    }
+   }
   },
   {
    "number": 17,
@@ -143,7 +420,50 @@
     "text": "Tie up female, having a gun",
     "enumeration": "6"
    },
-   "solution": "FASTEN"
+   "solution": "FASTEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tie up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "having",
+       "at": 15,
+       "note": "having means possessing, so one piece has the others joined on to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "female",
+       "at": 7,
+       "gives": "F"
+      },
+      {
+       "words": "a",
+       "at": 22
+      },
+      {
+       "words": "gun",
+       "at": 24,
+       "gives": "STEN",
+       "note": "a Sten is a British submachine gun of the Second World War"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An armed robber is told to bind a woman, or perhaps she is the armed one.",
+     "definitionFit": "To secure something, such as a shoelace or a boat, is to do either."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Tie"
+    }
+   }
   },
   {
    "number": 19,
@@ -157,7 +477,51 @@
     "text": "Extremely tricky exercise for model",
     "enumeration": "4"
    },
-   "solution": "TYPE"
+   "solution": "TYPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "model",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "Extremely",
+         "at": 0,
+         "note": "the extremes of a word are its outside edges, so only the first and last letters are kept"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tricky",
+         "at": 10
+        }
+       ]
+      },
+      {
+       "words": "exercise",
+       "at": 17,
+       "gives": "PE",
+       "note": "PE is physical education, exercise at school"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fashion model faces a very demanding workout.",
+     "walkthrough": "'Extremely' looks like 'very', and 'model' like a person on a catwalk; here it is an example that represents its kind.",
+     "definitionFit": "A person or thing that serves as the perfect example of a class, as in 'the very type of a gentleman'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Extremely"
+    }
+   }
   },
   {
    "number": 20,
@@ -171,7 +535,31 @@
     "text": "Appreciative of a small delivery of coal?",
     "enumeration": "8"
    },
-   "solution": "GRATEFUL"
+   "solution": "GRATEFUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Appreciative",
+      "at": 0,
+      "meaning": "feeling or showing thanks"
+     },
+     {
+      "text": "a small delivery of coal?",
+      "at": 16,
+      "meaning": "as much fuel as one fireplace holds, on the pattern of 'spoonful' and 'handful'"
+     }
+    ],
+    "explanation": {
+     "surface": "A chilly householder gives thanks for a modest load of fuel.",
+     "walkthrough": "The question mark warns of an invented word: the metal frame in a fireplace holds the coal, so a measure is named after it.",
+     "definitionFit": "Someone thankful is this; so, by a made-up measure like 'bucketful', is the coal that one fireplace holds."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "delivery"
+    }
+   }
   },
   {
    "number": 21,
@@ -185,7 +573,59 @@
     "text": "Militant type horribly scared about sport",
     "enumeration": "8"
    },
-   "solution": "CRUSADER"
+   "solution": "CRUSADER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Militant type",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 30,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "horribly",
+         "at": 14,
+         "note": "horribly means in a nasty, disordered way, so the letters are put into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "scared",
+         "at": 23
+        }
+       ]
+      },
+      {
+       "words": "sport",
+       "at": 36,
+       "gives": "RU",
+       "note": "RU is the abbreviation for rugby union"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An aggressive activist turns out to be terrified of games.",
+     "walkthrough": "'Scared about sport' reads as a phobia; 'about' really means 'around'.",
+     "definitionFit": "A medieval soldier of the Cross, or anyone who campaigns aggressively for a cause."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 22,
@@ -199,7 +639,55 @@
     "text": "Almost spill over edges",
     "enumeration": "4"
    },
-   "solution": "LIPS"
+   "solution": "LIPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "edges",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 13,
+       "note": "over can mean turned over, so the letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Almost",
+         "at": 0,
+         "note": "almost means not quite all, so the last letter is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "spill",
+         "at": 7
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A liquid comes close to running over the rim of its container.",
+     "walkthrough": "'Spill over' looks like one phrase; split it, because 'over' is an instruction.",
+     "definitionFit": "The rims of cups, jugs and craters are called this, as well as the edges of the mouth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
+   }
   },
   {
    "number": 2,
@@ -213,7 +701,40 @@
     "text": "Excessive peacekeeping force expected",
     "enumeration": "5"
    },
-   "solution": "UNDUE"
+   "solution": "UNDUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Excessive",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "peacekeeping force",
+       "at": 10,
+       "gives": "UN",
+       "note": "the UN, the United Nations, sends peacekeeping troops to conflict zones"
+      },
+      {
+       "words": "expected",
+       "at": 29,
+       "gives": "DUE",
+       "note": "something due is expected, like a train due at noon"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Far too many international troops are thought to be on their way.",
+     "definitionFit": "Something beyond what is proper or warranted is either, as in 'undue haste'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "expected"
+    }
+   }
   },
   {
    "number": 3,
@@ -227,7 +748,39 @@
     "text": "Like son's cheek — dreadful to be idly hanging around",
     "enumeration": "4,4,5"
    },
-   "solution": "KICKONESHEELS"
+   "solution": "KICKONESHEELS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to be idly hanging around",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "dreadful",
+       "at": 19,
+       "note": "dreadful means in a terrible state, so the letters are in a mess and need rearranging"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Like son's cheek",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A parent is as appalled by idle loitering as by a boy's impudence.",
+     "definitionFit": "This idiom means to pass time with nothing to do, usually while kept waiting."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Like"
+    }
+   }
   },
   {
    "number": 4,
@@ -241,7 +794,53 @@
     "text": "Treasure love in difficult surroundings",
     "enumeration": "5"
    },
-   "solution": "HOARD"
+   "solution": "HOARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Treasure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "in means one piece sits within another"
+      },
+      {
+       "text": "surroundings",
+       "at": 27,
+       "note": "surroundings are what lies all around, so the neighbouring piece forms the outside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "difficult",
+       "at": 17,
+       "gives": "HARD",
+       "note": "a difficult task is a hard one"
+      },
+      {
+       "words": "love",
+       "at": 9,
+       "gives": "O",
+       "note": "love is a score of nil in tennis, so it gives the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cherish romance when times and places are tough.",
+     "walkthrough": "'Treasure' looks like a verb meaning cherish, with 'love' as its object; here it is a store of valuables.",
+     "definitionFit": "A hidden stock of gold or coins, such as archaeologists dig up, is called by either name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "love"
+    }
+   }
   },
   {
    "number": 5,
@@ -255,7 +854,49 @@
     "text": "Infected, filled with cold? I don't believe",
     "enumeration": "7"
    },
-   "solution": "SCEPTIC"
+   "solution": "SCEPTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I don't believe",
+      "at": 28,
+      "note": "the words are what such a person would say, so they stand for the speaker, a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "filled with",
+       "at": 10,
+       "note": "something filled has contents, so one piece holds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Infected",
+       "at": 0,
+       "gives": "SEPTIC",
+       "note": "a septic wound is an infected one"
+      },
+      {
+       "words": "cold",
+       "at": 22,
+       "gives": "C",
+       "note": "C is the abbreviation for cold, as on a tap"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone doubts that they have really caught a nasty bug.",
+     "walkthrough": "The definition is a remark, and the answer is the kind of person who makes it.",
+     "definitionFit": "A doubter, someone unconvinced by claims, would say exactly these words."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "cold"
+    }
+   }
   },
   {
    "number": 6,
@@ -269,7 +910,31 @@
     "text": "Cat that protects a reptile?",
     "enumeration": "13"
    },
-   "solution": "TORTOISESHELL"
+   "solution": "TORTOISESHELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cat",
+      "at": 0,
+      "meaning": "a domestic pet with a mottled black, brown and orange coat"
+     },
+     {
+      "text": "that protects a reptile?",
+      "at": 4,
+      "meaning": "the hard casing on the back of a slow-moving land animal"
+     }
+    ],
+    "explanation": {
+     "surface": "A pet cat stands guard over a scaly companion.",
+     "walkthrough": "The second half works once an apostrophe and a space are added to the answer.",
+     "definitionFit": "One is a feline with a mottled coat; the other is the armour carried by a slow, plodding creature."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "protects"
+    }
+   }
   },
   {
    "number": 7,
@@ -283,7 +948,59 @@
     "text": "Force iron into so long a fabric",
     "enumeration": "7"
    },
-   "solution": "TAFFETA"
+   "solution": "TAFFETA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a fabric",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 11,
+       "note": "into means going inside, so one piece is put within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "so long",
+       "at": 16,
+       "gives": "TATA",
+       "note": "'ta-ta' is an informal British goodbye, like 'so long'"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Force",
+         "at": 0,
+         "gives": "F",
+         "note": "F is the physics symbol for force"
+        },
+        {
+         "words": "iron",
+         "at": 6,
+         "gives": "FE",
+         "note": "Fe is the chemical symbol for iron"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone presses an iron hard on a very long piece of cloth.",
+     "walkthrough": "'So long a fabric' reads as a measurement, but 'so long' is a farewell.",
+     "definitionFit": "This is a crisp, shiny cloth, often silk, used for ball gowns."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "long"
+    }
+   }
   },
   {
    "number": 10,
@@ -297,7 +1014,29 @@
     "text": "Part was effective",
     "enumeration": "3"
    },
-   "solution": "BIT"
+   "solution": "BIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part",
+      "at": 0,
+      "meaning": "a small piece or portion of something"
+     },
+     {
+      "text": "was effective",
+      "at": 5,
+      "meaning": "began to have a real, often unwelcome, effect, as new taxes or sanctions did"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as praise for an actor's role; cut it after 'Part' and each half means the same word.",
+     "definitionFit": "One is a small piece; the other is the past tense of a verb used when measures start to hurt, as in 'the recession bit'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Part"
+    }
+   }
   },
   {
    "number": 13,
@@ -311,7 +1050,41 @@
     "text": "Like speaker to be judge of metals",
     "enumeration": "7"
    },
-   "solution": "ASSAYER"
+   "solution": "ASSAYER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "judge of metals",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Like",
+       "at": 0,
+       "gives": "AS",
+       "note": "'as' and 'like' both make comparisons"
+      },
+      {
+       "words": "speaker",
+       "at": 5,
+       "gives": "SAYER",
+       "note": "a sayer is a person who says things, as in 'soothsayer'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An orator seems set to adjudicate at a metalwork contest.",
+     "walkthrough": "'Speaker' suggests an orator or a chairman of Parliament, but it is simply one who speaks.",
+     "definitionFit": "This is a person who tests ore or gold to find out how pure it is."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Like"
+    }
+   }
   },
   {
    "number": 14,
@@ -325,7 +1098,47 @@
     "text": "Claimed to hold pounds, scrounged",
     "enumeration": "7"
    },
-   "solution": "BLAGGED"
+   "solution": "BLAGGED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "scrounged",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to hold",
+       "at": 8,
+       "note": "to hold something is to have it inside, so one piece contains another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Claimed",
+       "at": 0,
+       "gives": "BAGGED",
+       "note": "to have bagged a seat is to have claimed it"
+      },
+      {
+       "words": "pounds",
+       "at": 16,
+       "gives": "L",
+       "note": "L is the abbreviation for pounds, from the Latin 'libra'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cadger said he had money, yet still sponged off others.",
+     "definitionFit": "In British slang, both mean got something for nothing by wheedling or clever talk."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Claimed"
+    }
+   }
   },
   {
    "number": 15,
@@ -339,7 +1152,40 @@
     "text": "Not over weight",
     "enumeration": "3"
    },
-   "solution": "TON"
+   "solution": "TON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "weight",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 4,
+       "note": "over can mean turned over, and in a down clue that means reading upwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Not",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has stayed within the limit on the scales.",
+     "walkthrough": "'Over weight' wants to be read as one idea, too heavy; split it, and only 'weight' defines the answer.",
+     "definitionFit": "This is a unit used for heavy loads, 2,240 pounds in Britain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
+   }
   },
   {
    "number": 17,
@@ -353,7 +1199,42 @@
     "text": "Natural talent is to blaze up, we hear",
     "enumeration": "5"
    },
-   "solution": "FLAIR"
+   "solution": "FLAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Natural talent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "FLAIR",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 31,
+       "note": "we hear points to the ear, so a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "blaze up",
+       "at": 21,
+       "gives": "FLARE",
+       "note": "to flare is to burn with a sudden bright flame"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gossip says that a gifted person is about to burst into brilliance.",
+     "definitionFit": "This is an instinctive aptitude, as in having a gift for languages."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "blaze"
+    }
+   }
   },
   {
    "number": 18,
@@ -367,7 +1248,57 @@
     "text": "Supply with joke at end of programme",
     "enumeration": "5"
    },
-   "solution": "EQUIP"
+   "solution": "EQUIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Supply",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at",
+       "at": 17,
+       "note": "at places one piece next to another, here straight after it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "end of",
+         "at": 20,
+         "note": "the end is the closing part, so only the final letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "programme",
+         "at": 27
+        }
+       ]
+      },
+      {
+       "words": "joke",
+       "at": 12,
+       "gives": "QUIP",
+       "note": "a quip is a witty remark"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A comedian is asked to provide a gag to close the show.",
+     "definitionFit": "To provide someone with the gear or tools they need is to do either."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "end"
+    }
+   }
   }
  ]
 }
