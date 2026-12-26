@@ -15,7 +15,7 @@ one "<item>/<edition dir>" a line when that edition's folder (and its saved read
     is never marked). Any other unit that
     reaches a file not here, or lists a folder there, waits; a folder listing is answered only once <ready>.got says
     "listed" of "!gale-crosswords/<folder>" (TLS/Fetched: every name is here, the uncopied ones as unreadable files).
-  - Fetches and the Trove and Nation units wait while the copy is in use; so do Listener pages, never marked ready.
+  - Fetches and the Trove units wait while the copy is in use; so do Listener pages, never marked ready.
   - No new plan is made: the saved one stands, less the reads done since it was made.
 
 Unset: every function here is a no-op."""
@@ -174,7 +174,7 @@ def waits(unit):
 
 
 def _waits(unit):
-    if unit.get("kind") == "fetch" or unit.get("paper") in ("trove", "nationmag"):
+    if unit.get("kind") == "fetch" or unit.get("paper") == "trove":
         return True
     ready = _STATE["ready"]
     if any(rel not in ready and not _page_here(rel) for rel in (unit["rel"], *(unit.get("needs") or ()))):

@@ -820,10 +820,6 @@ if _snapshot is not None:
 PAPERS = ["gale", "listener", "times", "telegraph", "guardian", "ft",
           "galeindependent", "galesundaytimes", "galetls", "galesundaytelegraph", "galeindysunday", "trove",
           "nationmag"]
-#: The papers whose units run behind every other paper's, scans and reads alike (behind_last): the Nation's page
-#: scans, laid out by the "nation" fetch source, are read in what the front of the plan cannot use. Their never-read
-#: pages are scouted like any paper's (first_reads: behind_last runs first, so the scouts stand ahead of the rest).
-LAST_PAPERS = ("nationmag",)
 #: Reads at once: mostly waits on the desktop (mem_gate and desktop_room
 #: hold the rest back when either host is short of memory).
 WORKERS = 25
@@ -1073,16 +1069,6 @@ def plan(papers, cache=fa.CACHE, reread=None, out=None):
         give_back_memory()
 
 
-def behind_last(planned):
-    """`planned` (scans, reads, ...) with the units of LAST_PAPERS after every other paper's in each list, the order
-    within each group kept: the plan's own urgency tiers put them anywhere. arrange_first_reads comes after, so the
-    scouts it takes from their never-read pages lead, and the rest of them stay last (first_reads.arrange keeps each
-    never-read slot's paper)."""
-    def sort(units):
-        return [u for u in units if u.get("paper") not in LAST_PAPERS] + [u for u in units if u.get("paper") in LAST_PAPERS]
-    return (sort(planned[0]), sort(planned[1]), *planned[2:])
-
-
 FIRST_READS_TALLY = first_reads.Tally()
 #: The same tally for the "again" reads (again_first): what each paper-decade's rereads of unsaved pages bring an hour.
 AGAIN_TALLY = first_reads.Tally(lambda: first_reads.tally_path().with_name("again_reads.json"))
@@ -1096,7 +1082,7 @@ def arrange_first_reads(planned, out=None):
     try:
         counts = FIRST_READS_TALLY.counts(plan_saved.tally_identity())
         first_reads.warm_shapes([u["rel"] for u in reads if first_reads.is_first_read(u)], fetch_ao.downloads.ARCHIVE_ORG)
-        new, scouts, held = first_reads.arrange(reads, counts, newest_first_papers() | {"times"}, LAST_PAPERS,
+        new, scouts, held = first_reads.arrange(reads, counts, newest_first_papers() | {"times"},
                                                  order=FIRST_READS_TALLY.standing())
         if scouts or held:
             line = first_reads.log_line(new, scouts, held)
@@ -2171,8 +2157,7 @@ def _plan_kept(papers, cache, reread, out):
     result = _plan(papers, cache, reread, notes, asked, stamps)
     # An edition dated before cryptics existed (cryptic_epoch) can file nothing: neither scanned nor read. Left out
     # here, before the lists are kept, so a plan that reuses them hands back the same lists, not filtered copies.
-    # LAST_PAPERS' units go behind here for the same reason.
-    result = behind_last((cryptic_epoch.without_early(result[0]), cryptic_epoch.without_early(result[1]), *result[2:]))
+    result = (cryptic_epoch.without_early(result[0]), cryptic_epoch.without_early(result[1]), *result[2:])
     if out is not None:
         out.extend(notes)
     # Notes about a slow plan describe that plan, not the one that reuses it.
@@ -2569,7 +2554,7 @@ def fresh(papers, cache=fa.CACHE, now=None):
     scans, reads = [], []
     for key in papers:
         paper = fa.FILERS.get(key)
-        if paper is None or key in LAST_PAPERS:  # LAST_PAPERS read behind the plan, never ahead of it as just laid out
+        if paper is None:
             continue
         found, rows = [], None
         for staged, d in laid:
@@ -4031,12 +4016,12 @@ def ordered_by_urgency(units, serves=frozenset(), fixing=frozenset(), newest=fro
 
 def fresh_worse(fresh, planned, counts=None):
     """The `fresh` units whose paper-decade's first reads measure below those of the first never-read unit in `planned`
-    (arrange_first_reads puts the best group first); a scout or a LAST_PAPERS unit leads by no yield. None when the
+    (arrange_first_reads puts the best group first); a scout leads by no yield. None when the
     plan holds no such unit. `counts`: first_reads.standing_counts' (the live tally when None)."""
     if not fresh:
         return []
     lead = next((u for u in planned if u.get("reason") in ("never read", "never scanned") and not u.get("scout")
-                 and not u.get("heldPuzzles") and u.get("paper") not in LAST_PAPERS
+                 and not u.get("heldPuzzles")
                  and u.get("paper") not in newest_first_papers() and u.get("paper") != "times"), None)
     if lead is None:
         return []
