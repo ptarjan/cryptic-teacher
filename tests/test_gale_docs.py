@@ -382,6 +382,12 @@ for prod, line in (("TGRH", "Quick Crossword 123"), ("FTHA", "Crossword fans gat
 check("the Telegraph's masthead is a bare title", True, bool(gd.MASTHEAD.search("The Daily Telegraph")))
 check("the Independent is searched by title only", False, "INDA" in gd.TEXT_PRODUCTS)
 
+PRIZES = (["Beelzebub Prize Crossword No 6", "Independent on Sunday Crosswords"], ["Beeizebub Prize Crossword No 631", "Sunday Crosswords"],
+          ["Concise Crossword", "Cryptic Crossword"], ["Concise Crossword No. 908", "The Prize Crossword"])
+check("the Independent on Sunday's Prize Crossword, not the Beelzebub or the Concise", [1] * 4,
+      [gd.inda_prize_article(t) for t in PRIZES])
+check("nor a page with neither", None, gd.inda_prize_article(["Beelzebub Prize Crossword", "Concise Crossword", "Booker Prize"]))
+
 back = issue([("Births", 28, 1), ("Across", 28, 1), ("City", 2, 1), ("Sport", 26, 1)], 28)
 e = gd.page_guess("TGRH", D(1964, 2, 26), [back], {"TGRH/1964-02-19": {"doc": "X", "page": 26}})
 check("an untitled Telegraph puzzle: the back page, then the weekday's usual one", (28, [26]),

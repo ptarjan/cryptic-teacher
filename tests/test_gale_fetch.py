@@ -446,7 +446,7 @@ assert gf.in_window(kw["limits"], kw["fetched"], clock())[1] == 4
 #     no crossword for, or whose document is got, is left out.
 import dir_cache, gale_inbox, gale_listener
 D = datetime.date
-saved = {k: getattr(gale_inbox, k) for k in ("wanted", "aside_days", "staged_matches", "other_wanted", "misfiled", "sunday_wanted")}
+saved = {k: getattr(gale_inbox, k) for k in ("wanted", "aside_days", "staged_matches", "other_wanted", "misfiled", "sunday_wanted", "prize_wanted")}
 saved_wanted = gale_listener.wanted
 gale_listener.wanted = lambda: []
 dir_cache.load = lambda *a: None
@@ -469,6 +469,7 @@ gale_inbox.aside_days = lambda: {}
 gale_inbox.staged_matches = lambda: {}
 gale_inbox.misfiled = lambda prod="TGRH": []  # it reads the media manifest, absent here
 gale_inbox.sunday_wanted = lambda prod: []  # tested below
+gale_inbox.prize_wanted = lambda: []
 gale_inbox.other_wanted = lambda prod: {"TGRH": [D(2000, 1, 4), D(2000, 1, 3)], "FTHA": [D(2010, 1, 4)]}.get(prod, [])
 saved_tld = gf.times_listener_days
 gf.REQUESTS = Path("/nonexistent/requests.txt")  # not the machine's real request list
@@ -480,6 +481,10 @@ gale_inbox.wanted = lambda: [(D(2001, 1, 2), "no-scan")]
 assert gf.plan(set(), 0) == [("TTDA", D(2001, 1, 2), None), ("TGRH", D(2000, 1, 4), None),
                              ("FTHA", D(2010, 1, 4), {"doc": "HS1"})], gf.plan(set(), 0)
 assert ("FTHA", D(2010, 1, 4), {"doc": "HS1"}) not in gf.plan({"HS1"}, 0)
+gale_inbox.prize_wanted = lambda: [D(1997, 3, 9)]
+assert ("INDA", D(1997, 3, 9), None, None, False, "inda-prize") in gf.plan(set(), 0), "the Independent on Sunday's Prize is planned"
+assert gf.fetched_dir("INDA", "inda-prize", D(1997, 3, 9)).endswith("/Independent on Sunday Prize/Fetched")
+gale_inbox.prize_wanted = lambda: []
 # --only drops other products' asked dates, but not one marked urgent with "!".
 gf.REQUESTS = Path(tempfile.mkdtemp()) / "requests.txt"
 gf.REQUESTS.write_text("INDA/1995-01-02 !INDA/1995-01-03\n")
@@ -686,6 +691,9 @@ assert gf.requested_days(req) == []
 req.write_text("1981-06-20 bad 1930-04-18\n1981-06-20\n")
 assert gf.requested_days(req) == [D(1981, 6, 20), D(1930, 4, 18)], gf.requested_days(req)
 req.write_text("1981-06-20 INDA/1995-01-01 NOPE/1995-01-08 INDA/bad 1930-04-18\n")
+kinds = req.with_name("kinds.txt")
+kinds.write_text("!INDA/inda-prize/1997-03-09 INDA/nothing/1997-03-09")
+assert gf.requested_rows(kinds) == gf.urgent_rows(kinds) == [("INDA", D(1997, 3, 9), "inda-prize")], gf.requested_rows(kinds)
 assert gf.requested_rows(req) == [("TTDA", D(1981, 6, 20)), ("INDA", D(1995, 1, 1)), ("TTDA", D(1930, 4, 18))], gf.requested_rows(req)
 assert gf.requested_days(req) == [D(1981, 6, 20), D(1930, 4, 18)]
 hold = req.parent / "holds.txt"

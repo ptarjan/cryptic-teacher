@@ -267,6 +267,13 @@ _sd = g.lay_out_fetched(D(2008, 6, 1), "IO0700000003", _pdf.getvalue(),
                         {"doc": "IO0700000003", "title": "Beelzebub Prize Crossword No 954", "page": 30}, cache, prod="INDA")
 check("and an Independent on Sunday page too", cache / "GaleIndependentSunday2008UKEnglish" / "2008-06-01", _sd)
 shutil.rmtree(_sd.parent)
+_pz = lambda: D(2008, 6, 1) in g.prize_wanted(today=D(2020, 1, 1))
+check("its Prize Crossword is wanted still", True, _pz())
+_sd = g.lay_out_fetched(D(2008, 6, 1), "IO0700000004", _pdf.getvalue(), {"doc": "IO0700000004", "title": "The Prize Crossword",
+                        "page": 64, "kind": "inda-prize"}, cache, prod="INDA")
+check("and lands under an item of its own", cache / "GaleIndependentSundayPrize2008UKEnglish" / "2008-06-01", _sd)
+check("then wanted no more", False, _pz())
+shutil.rmtree(_sd.parent)
 g.archive_coverage.corpus = _corpus
 
 # Not on Gale: no issue, or no crossword listed and the page saved for the

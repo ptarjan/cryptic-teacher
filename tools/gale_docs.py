@@ -520,6 +520,25 @@ def mephisto_solution_article(titles, number=None):
     return cands[0] if cands else None
 
 
+#: The Independent on Sunday's Prize Crossword, its plain cryptic, printed on another page than the barred
+#: Beelzebub crosswords() picks for a Sunday of INDA: "Independent on Sunday Crosswords" (1990), "Sunday
+#: Crosswords" (to 1995), "Cryptic Crossword" (1996-98), "The Prize Crossword" (2005-10). A row of its own kind.
+INDA_PRIZE_KIND = "inda-prize"
+MATCHER[INDA_PRIZE_KIND] = 1
+INDA_PRIZE_ARTICLES = (re.compile(r"^\W*(?:the\W+)?prize\W+" + CROSSWORD_OCR + r"s?\b", re.IGNORECASE),
+                       re.compile(r"^\W*(?:the\W+)?cryptic\W+" + CROSSWORD_OCR + r"s?\b", re.IGNORECASE),
+                       re.compile(r"\bsunday(?:'s)?\W+" + CROSSWORD_OCR + r"s?\W*$", re.IGNORECASE))
+INDA_PRIZE_NOT = re.compile(r"\bb\w{3,8}bub|solutions?\b|winners|concise|quick|answers", re.IGNORECASE)
+
+
+def inda_prize_article(titles, number=None):
+    """The index into `titles` of the Independent on Sunday's Prize Crossword, or None: the likeliest title first
+    (INDA_PRIZE_ARTICLES)."""
+    cands = [(k, i) for i, t in enumerate(titles) if not INDA_PRIZE_NOT.search(t)
+             for k, p in enumerate(INDA_PRIZE_ARTICLES) if p.search(t)]
+    return min(cands)[1] if cands else None
+
+
 #: The Jumbo's solution, printed one or two Saturdays after the puzzle (same
 #: Saturday/Bank Holiday issues, on the puzzles page): "Solution to Jumbo 477",
 #: "Solution to Bank Holiday Jumbo 168", "Solution to Jumbo Corssword 169"
@@ -573,7 +592,8 @@ def jumbo_answers_entry(prod, dvis, gale):
 
 #: The finder of each kind of row in TTDA beside the daily cryptic.
 KINDS = {LISTENER_KIND: listener_article, JUMBO_KIND: jumbo_article, JUMBO_SOLUTION_KIND: jumbo_solution_article,
-         MEPHISTO_KIND: mephisto_article, MEPHISTO_SOLUTION_KIND: mephisto_solution_article}
+         MEPHISTO_KIND: mephisto_article, MEPHISTO_SOLUTION_KIND: mephisto_solution_article,
+         INDA_PRIZE_KIND: inda_prize_article}
 
 
 #: Documents known not to be the day's cryptic (one line each, last word the

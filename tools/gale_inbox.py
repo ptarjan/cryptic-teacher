@@ -28,6 +28,7 @@ import contextlib
 import copy
 import datetime
 import errno
+import functools
 import hashlib
 import html
 import io
@@ -493,6 +494,15 @@ def layout_there(data):
     return layout_pages(data)
 
 
+@functools.lru_cache(maxsize=1)
+def layout(data):
+    """layout_pages(data), run on the desktop when it answers. The last page's is kept: the fetcher looks for its
+    lattice (gale_fetch.lattice_in), then lays the same page out."""
+    import ocr_remote
+    got = ocr_remote.call("gale_layout", data=data)
+    return got if got is not None else layout_pages(data)
+
+
 def lay_out_fetched(day, doc, data, entry, cache=CACHE, prod="TTDA", staging=None):
     """Lay out the page PDF `data` tools/gale_fetch.py downloaded for `day`
     (Gale document `doc` of product `prod`, gale_docs cache `entry`) as that
@@ -509,7 +519,8 @@ def lay_out_fetched(day, doc, data, entry, cache=CACHE, prod="TTDA", staging=Non
     record. A folder already there is never changed: this page's is then
     <date>~<doc>."""
     import tempfile
-    item = ITEM if prod == "TTDA" else other_of(prod, day).item
+    prize = entry.get("kind") == gale_docs.INDA_PRIZE_KIND
+    item = ITEM if prod == "TTDA" else (PRIZE if prize else other_of(prod, day)).item
     url = DOC_URL.format(doc) if prod == "TTDA" else gale_docs.PERMALINK.format(doc=doc, prod=prod)
     d = Path(staging or cache) / item.format(day.year) / day.isoformat()
     if staging and d.exists():
@@ -519,9 +530,7 @@ def lay_out_fetched(day, doc, data, entry, cache=CACHE, prod="TTDA", staging=Non
                 break
             d = d.with_name(f"{day.isoformat()}~{doc}~{k}")
     name = f"GALE_{doc}.pdf"
-    import ocr_remote
-    got = ocr_remote.call("gale_layout", data=data)
-    laid, jpegs = got if got is not None else layout_pages(data)
+    laid, jpegs = layout(data)
     d.parent.mkdir(parents=True, exist_ok=True)
     # Beside the edition, not at the cache's top: a file keeps the access entries of the folder it was made in.
     work = Path(tempfile.mkdtemp(prefix=".gale_fetch-", dir=d.parent))
@@ -904,7 +913,12 @@ SUNDAYS = {
 }
 
 
-SUNDAY_SERIES = {o.series for o in SUNDAYS.values()}
+#: The Independent on Sunday's Prize Crossword, on another page of the same Sundays than the Beelzebub SUNDAYS
+#: lays out, so under items of its own.
+PRIZE = Other("indysunday", *SUNDAYS["INDA"][1:3], "Independent on Sunday Prize", "GaleIndependentSundayPrize{}UKEnglish")
+
+
+SUNDAY_SERIES = {o.series for o in (*SUNDAYS.values(), PRIZE)}
 
 
 def other_of(prod, day):
@@ -936,14 +950,25 @@ def other_wanted(prod, today=None, laid=None, sundays=False):
     """[date] of each edition of OTHERS[prod] in its Gale years with no
     puzzle filed and none laid out (the EDITIONS manifest), newest first;
     with `sundays`, those of its SUNDAYS paper instead."""
-    other = SUNDAYS[prod] if sundays else OTHERS[prod]
+    until = LAST_PRINTED.get(prod) if sundays else None
+    return unlaid(SUNDAYS[prod] if sundays else OTHERS[prod], today, laid, until)
+
+
+def prize_wanted(today=None, laid=None):
+    """[date] of each Sunday whose Prize Crossword (PRIZE) is neither filed nor laid out, newest first."""
+    return unlaid(PRIZE, today, laid, LAST_PRINTED["INDA"])
+
+
+def unlaid(other, today=None, laid=None, last=None):
+    """[date] of each edition of the Other `other` in its Gale years, to `last` (its last issue, if known), with no
+    puzzle filed and none laid out, newest first."""
     today = today or datetime.datetime.now().astimezone().date()
     filed = archive_coverage.corpus(other.series)[0]
     laid = set(editions()) if laid is None else laid
     out = []
     until = min(today, datetime.date(other.years[-1], 12, 31))
-    if sundays and prod in LAST_PRINTED:
-        until = min(until, LAST_PRINTED[prod])
+    if last:
+        until = min(until, last)
     for d in printed(other, until):
         if d.year not in other.years or d.isoformat() in filed:
             continue
