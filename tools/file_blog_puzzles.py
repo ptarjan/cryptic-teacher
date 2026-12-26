@@ -195,9 +195,17 @@ def _nearest(slots, guesses, latest):
 C1 = re.compile(r"[\x80-\x9f]")
 
 
+#: A count's comma typed twice, "(4,,4)": no count has an empty word.
+DOUBLED_COMMA = re.compile(r"(?<=\d),(?:\s*,)+(?=\s*\d)")
+
+
+def single_commas(text):
+    return DOUBLED_COMMA.sub(",", text) if text else text
+
+
 def clean(clue):
-    """The clue as text: the blog's markup, lost bytes and doubled spaces removed."""
-    return " ".join(C1.sub("", fetch_puzzle.plain_text(clue)).split()) if clue else clue
+    """The clue as text: the blog's markup, lost bytes, doubled spaces and a count's doubled commas removed."""
+    return single_commas(" ".join(C1.sub("", fetch_puzzle.plain_text(clue)).split())) if clue else clue
 
 
 #: How far from a post the sequence around it is read.
@@ -355,7 +363,8 @@ def build(rec, row, series, date, setter, typed=None, pairs=False, loose_counts=
     rec = tg.numbered_by(tg.headed_by(tg.split_by(rec, row["grid"]), row["grid"]), row["grid"])
     if rec.get("unsplit"):
         return None, CAUSES["unsplit-link"]
-    entries = [dict(e, clue=worded(clean(e.get("clue")), e.get("enumeration")))
+    entries = [dict(e, enumeration=single_commas(e.get("enumeration")),
+                    clue=worded(clean(e.get("clue")), single_commas(e.get("enumeration"))))
                for e in tg.answers(rec, row)]
     # Only the clues are mandatory: a record with no answers at all files
     # unsolved, and the nightly backfill solves it.

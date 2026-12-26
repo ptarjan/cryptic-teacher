@@ -645,6 +645,11 @@ check("a twin posted before its number's print day takes the missing slip",
       {("times", 29694): ["b"], ("times", 29693): ["a"]},
       {k: [r["post_id"] for r, _ in v] for k, v in _claims.items()})
 
+# A count's comma typed twice is one comma (times-27015's "(4,,4)").
+check("a doubled comma in a count is single",
+      ("Kiss cheek (4,4)", "3,7,3", "A, , B (4)"),
+      (B.clean("Kiss cheek (4,,4)"), B.single_commas("3,,7,,3"), B.clean("A, , B (4)")))
+
 if fails:
     print(f"{len(fails)} failed")
     sys.exit(1)
