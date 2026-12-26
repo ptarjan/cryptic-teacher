@@ -47,7 +47,7 @@ try:
     # 1. the command line
     ran = []
     real_reindex = index_build.reindex
-    index_build.reindex = lambda unless_cold=False: ran.append(1) or {"puzzles": [], "latest": None}
+    index_build.reindex = F.reindex = lambda unless_cold=False: ran.append(1) or {"puzzles": [], "latest": None}
     check("plain --reindex is refused (exit 2)", 2, F.main(["--reindex"]))
     check("and rebuilt nothing", [], ran)
     os.environ["CT_REINDEX_IDS"] = "x"
@@ -62,7 +62,7 @@ try:
 
     # 2. the miss guard, on the real reindex() with an empty cache: 4 rows
     # missing against a limit of 3 stops it before anything is made or scored.
-    index_build.reindex = real_reindex
+    index_build.reindex = F.reindex = real_reindex
     index_build.FULL_SCAN_MISSES = 3
     try:
         index_build.reindex()

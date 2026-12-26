@@ -31,7 +31,7 @@ from pathlib import Path
 sys.path.insert(0, sys.argv[1])
 import puzzle_paths
 puzzle_paths.PUZZLE_DIR = Path.cwd() / "puzzles"
-import fetch_puzzle
+import index_build
 index_build.SIDECAR_LISTING_MIN = 0   # the sidecars listed off git, as over the whole corpus
 import light_index
 light_index.HASHES = Path(sys.argv[2])

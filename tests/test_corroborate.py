@@ -26,7 +26,9 @@ from pathlib import Path
 import corroborate as c
 import enumeration
 import fetch_puzzle
+import puzzle_io
 import puzzle_paths
+import puzzle_write
 from groups import entry_id
 
 tmp = Path(os.environ["TMP"])

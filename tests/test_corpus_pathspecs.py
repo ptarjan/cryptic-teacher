@@ -64,6 +64,7 @@ finally:
 import importlib
 from unittest import mock
 import fetch_puzzle
+import index_build
 
 PUZZLES = Path(tempfile.mkdtemp())
 
@@ -106,7 +107,7 @@ def reindexed(fetcher, run):
     """Which reindexers `run` of tools/fetch_<fetcher>.py called, in order."""
     called, m = [], importlib.import_module(f"fetch_{fetcher}")
     note = {"reindex": lambda *a, **k: called.append("full"), "reindex_changed": lambda *a, **k: called.append("changed")}
-    with mock.patch.multiple(fetch_puzzle, **note), mock.patch.object(puzzle_paths, "PUZZLE_DIR", PUZZLES):
+    with mock.patch.multiple(index_build, **note), mock.patch.multiple(fetch_puzzle, **note), mock.patch.object(puzzle_paths, "PUZZLE_DIR", PUZZLES):
         with mock.patch.multiple(m, create=True, **note):
             try:
                 run(m)

@@ -129,7 +129,7 @@ def hits(src):
 #: A module is a source reader when its name says it fetches, files or parses a
 #: paper's puzzles, or when it imports an OCR / PDF / image library or the OCR
 #: readers: that catches a new reader under any name.
-READER_NAME = re.compile(r"(fetch_|file_|parse_|.*_puzzles|privateeye_|andlit_|gale_|archive_org_|ft_|ctc_|trove_|"
+READER_NAME = re.compile(r"(puzzle_io|puzzle_write|source_rows|group_repair|shims|fetch_|file_|parse_|.*_puzzles|privateeye_|andlit_|gale_|archive_org_|ft_|ctc_|trove_|"
                          r"cyclops_|listener_|scan_|train_|clues_only|apply_solution|acquire_|book_|recover_)")
 READER_IMPORT = {"ocr_clues", "pypdf", "pdfplumber", "fitz", "pytesseract", "rapidocr_onnxruntime", "PIL", "cv2"}
 

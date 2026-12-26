@@ -30,6 +30,8 @@ def count(pattern, path, flags=0):
 
 PROG = r'''import copy
 import annotate_check as AC
+import puzzle_io
+import source_rows
 import validate_annotations as V
 from _draft import step
 

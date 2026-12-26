@@ -471,7 +471,7 @@ finally:
 # can move a file to another year folder, drops the listing.
 r = in_tools("""
 from pathlib import Path
-import cross_validate as cv, fetch_puzzle
+import cross_validate as cv, puzzle_write
 globs = []
 cv.puzzle_files = lambda: globs.append(1) or [Path('p/cryptic/2026/cryptic-1.json'), Path('p/everyman/2026/everyman-2.json')]
 cv._LISTING = None
