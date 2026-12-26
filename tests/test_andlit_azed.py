@@ -338,6 +338,17 @@ check('a page with /Rotate reads the same',
 check('an image-only PDF is a scan, not not-text',
       'scan (40, 40)', line('scan-routed'))
 
+import andlit_azed
+
+check("a count's print slips are read, the text's extra words kept",
+      "['6', '8', '10', '5', '7']",
+      str([andlit_azed.entry_of((1, "across"), t, {})["enumeration"] for t in (
+          "Look out! (6", "Jelly? (8))", "Sea fish (10, words)", "Stone struck (5); AZED 2,166 Solution & notes",
+          "Not very (7. 2 words)")]))
+check("a number marked apart, or followed by an ellipsis, opens its clue",
+      "[(32, '*Things (7)'), (33, '... Such as this? (7)')]",
+      str([andlit_azed.opened(t) for t in ("* 32 Things (7)", "33 ... Such as this? (7)")]))
+
 if len(fails) == 0:
     print("all passed")
 else:

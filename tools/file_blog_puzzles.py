@@ -414,6 +414,15 @@ def build(rec, row, series, date, setter, typed=None, pairs=False, loose_counts=
     for e in out:
         enum = e.pop("enumeration")
         group = groups.get(entry_id(e), [entry_id(e)])
+        # The paper printed this count wrong: the clue keeps it, the word
+        # breaks follow the row's.
+        pid = series_meta.puzzle_id(series, row["number"])
+        if meant := fetch_puzzle.printed_count_wrong(pid, entry_id(e), enum):
+            try:
+                seps_of.update(separators([entry_id(e)], by_id, meant))
+            except SystemExit:
+                return None, CAUSES["word-breaks-misfit"]
+            continue
         if not enum:
             if group[0] == entry_id(e) and not (loose_counts and len(group) == 1):
                 return None, CAUSES["no-enumeration"]
