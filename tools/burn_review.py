@@ -73,11 +73,11 @@ import json
 import os
 import pathlib
 import re
-import subprocess
 import sys
 import traceback
 from zoneinfo import ZoneInfo
 
+import gitio
 import wake_room
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -119,18 +119,6 @@ def cap_of(paren):
         if paren and word in paren:
             return label
     return "none"
-
-
-def main_checkout():
-    env = os.environ.get("CT_MAIN_CHECKOUT")
-    if env:
-        return pathlib.Path(env)
-    try:
-        common = subprocess.run(["git", "-C", str(REPO), "rev-parse", "--path-format=absolute", "--git-common-dir"],
-                                capture_output=True, text=True, check=True, timeout=20).stdout.strip()
-        return pathlib.Path(common).parent
-    except (OSError, subprocess.SubprocessError):
-        return REPO
 
 
 # ---- the burn log --------------------------------------------------------
@@ -601,7 +589,7 @@ def main(argv=None):
         return backfill(args.dry_run)
     now = datetime.datetime.now(datetime.timezone.utc)
     try:
-        row = build_row(now, pathlib.Path(args.log) if args.log else main_checkout() / ".prereset.log")
+        row = build_row(now, pathlib.Path(args.log) if args.log else gitio.live_checkout(REPO) / ".prereset.log")
     except Exception as exc:  # a broken review still writes its row and tells the room
         traceback.print_exc()
         row = error_row(now, exc)

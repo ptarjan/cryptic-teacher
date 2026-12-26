@@ -20,6 +20,8 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import gitio
+
 REPO = "repos/ptarjan/cryptic-teacher"
 SKIP = {"CI lab"}  # hand-dispatched experiments, not a push's verdict
 #: The log lines that name a cause, past each line's timestamp.
@@ -31,13 +33,12 @@ FILE_SUBJECT = re.compile(r"^(File \S|OCR\b)")
 
 
 def gh(*args, timeout=120):
-    for attempt in (1, 2):
-        try:
-            done = subprocess.run(["gh", *args], check=False, capture_output=True, text=True, errors="replace", timeout=timeout)
-        except subprocess.TimeoutExpired:
-            continue
+    try:
+        done = gitio.gh(args, retries=(0,), errors="replace", timeout=timeout)
         if done.returncode == 0:
             return done.stdout
+    except subprocess.TimeoutExpired:
+        pass
     print(f"ci_reds: gh {' '.join(args[:3])} failed", file=sys.stderr)
     return ""
 
@@ -113,8 +114,7 @@ def read_run(run, cache):
 
 
 def git_log(since, *more):
-    return subprocess.run(["git", "log", "-n", "30000", f"--since={since}", *more, "origin/master"],
-                          capture_output=True, text=True, check=True, timeout=180).stdout
+    return gitio.out("log", "-n", "30000", f"--since={since}", *more, "origin/master", timeout=180)
 
 
 def commits(since, names):
@@ -168,7 +168,7 @@ def main():
         args.cache.mkdir(parents=True, exist_ok=True)
     today = datetime.datetime.now(datetime.UTC).date()
     since = str(today - datetime.timedelta(days=args.days))
-    subprocess.run(["git", "fetch", "-q", "origin", "master"], check=False, timeout=60)
+    gitio.run("fetch", "-q", "origin", "master", timeout=60, stdout=None, stderr=None)
     start = str(today - datetime.timedelta(days=args.days + 2))
     log = commits(start, names=False)
     at = {c[0]: n for n, c in enumerate(log)}

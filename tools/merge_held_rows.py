@@ -38,6 +38,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import gitio
 import json_merge
 
 #: How many commits that touched the file are searched for the common version.
@@ -45,8 +46,7 @@ HISTORY = 400
 
 
 def git(*args):
-    r = subprocess.run(["git", *args], capture_output=True, text=True)
-    return r.stdout if r.returncode == 0 else None
+    return gitio.out(*args, check=False)
 
 
 def parse(text):
@@ -96,18 +96,8 @@ def commits_of(path):
 def versions(path, head):
     """The texts of `path`: HEAD's, then those of the last commits that touched it, newest first."""
     shas = commits_of(path)
-    r = subprocess.run(["git", "cat-file", "--batch"], input="".join(f"{s}:{path}\n" for s in shas).encode(),
-                       capture_output=True)
-    out, buf, i = [head], r.stdout, 0
-    while i < len(buf):
-        nl = buf.index(b"\n", i)
-        fields = buf[i:nl].split()
-        i = nl + 1
-        if len(fields) == 3 and fields[1] == b"blob":
-            size = int(fields[2])
-            out.append(buf[i:i + size].decode("utf-8", "replace"))
-            i += size + 1
-    return out
+    held = gitio.blobs(f"{s}:{path}" for s in shas)
+    return [head, *(b.decode("utf-8", "replace") for b in held if b is not None)]
 
 
 def common_version(path, head, work):

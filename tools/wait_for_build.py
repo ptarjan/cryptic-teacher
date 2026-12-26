@@ -15,6 +15,8 @@ import subprocess
 import sys
 import time
 
+import gitio
+
 #: The last build step the deployed site depends on (tools/stop_unshippable.py
 #: leaves a build that has passed it alone).
 READY_STEP = "Wait for the site checks"
@@ -24,9 +26,8 @@ SHARDS = 3
 
 
 def run_jobs(repo, run_id, attempt):
-    out = subprocess.run(["gh", "api", "--paginate", "--jq", ".jobs[] | tojson",
-                          f"repos/{repo}/actions/runs/{run_id}/attempts/{attempt}/jobs?per_page=100"],
-                         capture_output=True, text=True, check=True).stdout
+    out = gitio.gh(["api", "--paginate", "--jq", ".jobs[] | tojson",
+                    f"repos/{repo}/actions/runs/{run_id}/attempts/{attempt}/jobs?per_page=100"], check=True).stdout
     return [json.loads(line) for line in out.splitlines() if line.strip()]
 
 

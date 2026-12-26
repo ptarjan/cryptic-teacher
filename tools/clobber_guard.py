@@ -38,6 +38,8 @@ import subprocess
 import sys
 import tempfile
 
+import gitio
+
 RED = 4
 BLIND = 5
 WINDOW = 400               # commits behind each one looked back over
@@ -53,8 +55,7 @@ class Blind(Exception):
 
 
 def git(repo, *args):
-    return subprocess.run(["git", "-C", repo, "-c", "core.quotePath=false", *args], capture_output=True,
-                          text=True, errors="surrogateescape", check=True).stdout
+    return gitio.out("-c", "core.quotePath=false", *args, repo=repo, errors="surrogateescape")
 
 
 def log(repo, tip, count):

@@ -120,7 +120,7 @@ rows() { printf '[\n'; local i=0 r; for r in "$@"; do [ $i -gt 0 ] && printf ',\
 ids_of() { python3 -c 'import json,sys; print(" ".join(r["id"].split("#")[1] for r in json.load(open(sys.argv[1]))))' "$1"; }
 has() { case " $1 " in *" $2 "*) return 0;; esac; return 1; }
 cd "$t/m"; g pull -q origin master 2>/dev/null
-mkdir -p tools/data/shape_reannotate; cp "$here/json_merge.py" "$here/merge_held_rows.py" tools/
+mkdir -p tools/data/shape_reannotate; cp "$here/json_merge.py" "$here/merge_held_rows.py" "$here/gitio.py" tools/
 # merge_held_rows.py takes the list's lock; the temp repo has no list code, so a no-op one.
 printf 'import contextlib\n@contextlib.contextmanager\ndef locked():\n    yield\n' > tools/shape_queue.py
 printf 'tools/data/shape_reannotate/*.json merge=json-keys\n' > .gitattributes

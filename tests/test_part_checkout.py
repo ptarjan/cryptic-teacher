@@ -54,7 +54,7 @@ def repo(tmp, name, scripts):
     root = Path(tmp) / name
     (root / "tools").mkdir(parents=True)
     (root / "tests").mkdir()
-    for tool in ("run_scripts.py", "part_checkout.py"):
+    for tool in ("run_scripts.py", "part_checkout.py", "gitio.py"):
         shutil.copy(REPO / "tools" / tool, root / "tools")
     for path in NAMES:
         (root / path).parent.mkdir(parents=True, exist_ok=True)

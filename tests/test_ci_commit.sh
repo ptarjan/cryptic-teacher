@@ -16,7 +16,7 @@ unset GIT_AUTHOR_NAME GIT_AUTHOR_EMAIL GIT_COMMITTER_NAME GIT_COMMITTER_EMAIL
 mkdir -p "$HOME" "$tmp/r/tools" "$tmp/r/puzzles/x/2017"
 cd "$tmp/r" || exit 1
 git init -q -b master .
-cp "$here"/{ci_commit.sh,commit_puzzles.sh,commit_subject.py,renamed_ids.py,gitlog_cache.py} tools/ || exit 1
+cp "$here"/{ci_commit.sh,commit_puzzles.sh,commit_subject.py,renamed_ids.py,gitlog_cache.py,gitio.py} tools/ || exit 1
 printf 'print("Trailer: t")\n' >tools/provenance.py
 echo base >ledger.txt
 

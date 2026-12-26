@@ -20,15 +20,11 @@ import os
 import subprocess
 from pathlib import Path
 
+import gitio
+
 
 def _git(cwd, *args):
-    return subprocess.run(
-        ["git", "--no-optional-locks", *args],
-        cwd=cwd,
-        capture_output=True,
-        text=True,
-        check=True,
-    ).stdout
+    return gitio.out("--no-optional-locks", *args, cwd=cwd)
 
 
 _UNSAFE = ("-n", "--max-count", "--skip", "--since", "--until", "--after",
@@ -65,9 +61,7 @@ def _incremental(cwd, cache, key, head, args):
     for old_path in cache.glob(f"{key}-*.txt"):
         old = old_path.stem.split("-", 1)[1]
         try:
-            subprocess.run(
-                ["git", "--no-optional-locks", "merge-base", "--is-ancestor", old, head],
-                cwd=cwd, check=True, capture_output=True)
+            _git(cwd, "merge-base", "--is-ancestor", old, head)
             base = old_path.read_text(encoding="utf-8")
             new = _git(cwd, "log", *_range_args(args, old))
         except (subprocess.CalledProcessError, OSError):

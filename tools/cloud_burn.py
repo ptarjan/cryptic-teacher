@@ -75,6 +75,8 @@ import sys
 import time
 from pathlib import Path
 
+import gitio
+
 REPO = Path(__file__).resolve().parent.parent
 BRANCH = "claude/burn-"
 REF = "refs/cloud-burn/"
@@ -662,7 +664,7 @@ def send(batch, ids, run=subprocess.run):
         if not tool:
             import local_config
             tool = local_config.path("household_dir") + "/tools/cloud_worker.py"
-        got = run([tool, "send", "--repo", os.environ.get("CT_MAIN_CHECKOUT") or str(REPO), "--label",
+        got = run([tool, "send", "--repo", str(gitio.live_checkout(REPO)), "--label",
                    f"Hint batch: {len(ids)} puzzles", "--hours", f"{HOURS:g}",
                    *(["--model", outer] if outer else []), str(path)],
                   capture_output=True, text=True, timeout=900)
@@ -690,14 +692,12 @@ def send(batch, ids, run=subprocess.run):
 # --- what comes back --------------------------------------------------------------
 
 def git(*args, text=True):
-    return subprocess.run(["git", "-C", str(REPO), *args], capture_output=True, text=text, check=True,
-                          timeout=300).stdout
+    return gitio.out(*args, repo=REPO, text=text, timeout=300)
 
 
 def have(commit):
     """Whether this repo holds `commit`."""
-    return not subprocess.run(["git", "-C", str(REPO), "cat-file", "-e", commit + "^{commit}"], capture_output=True,
-                              check=False).returncode
+    return not gitio.run("cat-file", "-e", commit + "^{commit}", repo=REPO).returncode
 
 
 def note_master(commit):
@@ -899,15 +899,11 @@ def batch_report(ref):
                     anns.append((lead, blob))
                 elif rel.startswith("ann/") and rel.endswith(".json"):
                     anns.append((rel[4:-5], blob))
-        got = subprocess.run(["git", "-C", str(REPO), "cat-file", "--batch"], capture_output=True, check=True,
-                             input="".join(blob + "\n" for _, blob in anns).encode(), timeout=300).stdout
+        got = gitio.blobs([blob for _, blob in anns], repo=REPO, timeout=300)
     except subprocess.CalledProcessError:
         return None
-    clues, pos = {}, 0
-    for pid, _ in anns:
-        end = got.index(b"\n", pos)
-        size = int(got[pos:end].split()[-1])
-        data, pos = got[end + 1:end + 1 + size], end + size + 2
+    clues = {}
+    for (pid, _), data in zip(anns, got):
         with contextlib.suppress(ValueError, AttributeError):
             clues[pid] = sum(isinstance(v, dict) for v in json.loads(data).values())
     usage = [{"model": m[1], **dict(zip(USAGE_KEYS, map(int, m.groups()[1:])))} for m in USAGE.finditer(message)]
@@ -1094,7 +1090,7 @@ def poll(now=None):
                         record_usage(batch)
                 if sha:
                     git("push", "-q", "origin", f":refs/heads/{BRANCH}{batch}")
-                subprocess.run(["git", "-C", str(REPO), "update-ref", "-d", ref], capture_output=True, check=False)
+                gitio.run("update-ref", "-d", ref, repo=REPO)
                 _batch_path(batch).unlink(missing_ok=True)
             continue
         got, waiting, notes = set(rec.get("got", ())), 0, {}

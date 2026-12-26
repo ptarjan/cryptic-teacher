@@ -38,6 +38,7 @@ import threading
 from pathlib import Path
 
 import code_facts
+import gitio
 
 #: The exit status of a queue that ended to be reloaded (EX_TEMPFAIL).
 RELOAD_RC = 75
@@ -263,10 +264,9 @@ def grace_seconds(env=None):
 def git(repo, *args, timeout=60):
     """stdout of `git -C repo args`, or None when it fails or times out."""
     try:
-        done = subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True, timeout=timeout)
+        return gitio.out(*args, repo=repo, check=False, timeout=timeout)
     except (OSError, subprocess.TimeoutExpired):
         return None
-    return done.stdout if done.returncode == 0 else None
 
 
 class Watcher:
