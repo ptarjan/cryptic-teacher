@@ -70,7 +70,7 @@ fi
 # worktree setup, a fetch, a follow and a reset of the whole tree (~3 s of
 # CPU). A full tick still runs every FULL_EVERY, which carries a pushed fix in.
 if [ "${CT_IN_WORKTREE:-0}" != 1 ] && [ $# -eq 0 ] && [ -z "${UNIT_QUEUE_DRY:-}" ]; then
-  python3 "$REPO/tools/unit_queue.py" idle books
+  python3 "$REPO/tools/unit_queue.py" idle books && exit 0
 fi
 # shellcheck disable=SC2034  # read by the sourced nightly_worktree.sh
 CT_GENERATED=none

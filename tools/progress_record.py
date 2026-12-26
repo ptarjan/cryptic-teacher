@@ -65,7 +65,7 @@ def puzzle_row(path):
     sol = p.get("solutions") or {}
     # The index's own tests (hasSolutions, annotated), so a night's row and the
     # page build's overlay (progress.index_counts) count the same puzzles.
-    solved = max(got, sol.get("date") or got) if fetch_puzzle.puzzle_is_solved(p) else None
+    solved = max(got, sol.get("date") or got) if sol else None
     return p["id"], series, got, solved, fetch_puzzle.puzzle_is_annotated(p)
 
 

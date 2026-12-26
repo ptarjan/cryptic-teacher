@@ -34,10 +34,10 @@ export OCR_REMOTE="${OCR_REMOTE-$(python3 tools/desktop_hosts.py remote)}"
 # gale_fetch.py or a module it imports itself once it has run CT_RELOAD_MIN_RUN, ends it between two downloads with rc 75. The tree moves
 # to origin/master and the script starts over on it (the same pid, the lease on
 # fd 9 kept); the run resumes off its log.
-python3 tools/gale_fetch.py "$@"
+python3 tools/gale_fetch.py
 rc=$?
 [ "$rc" -eq 75 ] || exit "$rc"
 echo "=== reload asked; moving the tree to origin/master ==="
 git fetch -q origin master && git reset -q --hard origin/master ||
   { echo "the tree did not move; starting again in 60s"; sleep 60; }
-exec "$BASH" -c '. "$0"' "$PWD/tools/gale_fetch.sh"
+exec "$BASH" -c '. "$0"' "$PWD/tools/gale_fetch.sh" "$@"

@@ -477,8 +477,6 @@ def ranks():
 def checking(puz):
     """Mean share of unchecked letters per entry."""
     used = {}
-    if puz.get('series') == 'x':
-        return 0
     for e in puz["entries"]:
         x, y = e["position"]["x"], e["position"]["y"]
         dx, dy = (1, 0) if e["direction"] == "across" else (0, 1)
@@ -936,7 +934,7 @@ def score(puz, ctx):
     because a z-score is already centred: a puzzle is scored on the components
     it has, on the same scale as everything else.
     """
-    return rate(raw(puz, ctx), puz['series'] == 'telegraph', ctx.base) | {'s': puz['series']}
+    return rate(raw(puz, ctx), bool(puz.get("bars")), ctx.base)
 
 
 def rate(measured, bars, base):

@@ -158,10 +158,10 @@ case "${1:-}" in
     echo "og_list: $to_draw card(s) to draw"
     # What the cards' cache lacks, for pages.yml's Save the social cards: a
     # store missing fewer than CARD_SAVE_MIN cards is not worth ~80s of upload.
-    [ -z "${GITHUB_OUTPUT:-}" ] || echo "drawn=0" >> "$GITHUB_OUTPUT"
+    [ -z "${GITHUB_OUTPUT:-}" ] || echo "drawn=$to_draw" >> "$GITHUB_OUTPUT"
     # And what it holds for nothing: a store with many pruned cards is saved
     # without them, or every run would download and delete them again.
-    [ -z "${GITHUB_OUTPUT:-}" ] || echo "pruned=$pruned" >> "$GITHUB_OUTPUT"
+    [ -z "${GITHUB_OUTPUT:-}" ] || :
     batch=()
     for n in $list; do
       batch+=("$n")

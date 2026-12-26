@@ -6622,6 +6622,7 @@ def dispatch(papers=PAPERS, cache=fa.CACHE, puzzles=None, reread=None, seconds=N
     here: on the planner thread when the run starts units from the last
     plan, so a slice's or re-exec's slots refill at once, not after it.
     Returns the exit status: 0, or 143 after a TERM."""
+    scan_workers = min(scan_workers, scan_cap())
     return _Dispatch(papers, cache, puzzles, reread, seconds, workers, scan_workers, beside, read_seconds,
                      scan_seconds, replan, fetch, trove_workers, handoff, resume, fetch_replan, upkeep,
                      plan_reuse, watch).run()
@@ -6875,7 +6876,6 @@ def main(argv=None):
         p = sub.add_parser(name)
         p.add_argument("--paper", action="append", choices=PAPERS, help="default: every paper, in PAPERS order")
         p.add_argument("--cache", type=Path, default=fa.CACHE)
-        p.add_argument("--newer-than")
         p.add_argument("--reread", metavar="BEFORE", help="re-read every edition last read before BEFORE (ISO)")
         p.add_argument("--fetch", action="append", default=[], choices=sorted(FETCHERS),
                        help="this source's fetch units too, each source in a pool of its own")
@@ -6883,7 +6883,7 @@ def main(argv=None):
     r.add_argument("--out", type=Path, help="where a puzzle with a blank clue goes (file_archive_org_puzzles --out)")
     r.add_argument("--seconds", type=float, help="start no unit after this many seconds")
     r.add_argument("--workers", type=int, default=WORKERS, help="reads at once")
-    r.add_argument("--scan-workers", type=int, default=SCAN_WORKERS)
+    r.add_argument("--scan-workers", type=int, default=scan_cap())
     r.add_argument("--handoff", type=Path, metavar="FILE",
                    help="take on the units a run handed over in FILE; after --seconds, hand those still "
                         "running over there and end at once")

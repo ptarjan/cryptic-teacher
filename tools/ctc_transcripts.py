@@ -1537,8 +1537,7 @@ def hintcheck(subs_dir):
         e = entries_of(pid).get(eid)
         if not e or not e.get("annotation"):
             continue
-        import compare_mc
-        steps = compare_mc.ladder_steps(e['annotation'], '')
+        steps = shown.get(pid, {}).get(eid)
         if steps is None:       # the app offers no ladder on this clue
             continue
         explain = " ".join(re.sub(r"\s+", " ", o[0]).strip() for o in obs)

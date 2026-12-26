@@ -314,7 +314,7 @@ def r_del_single(node, parent, ctx):
         if lf.get("unchecked") or W.letters(text) in lit.split() or len(got) < 2:   # one letter left: an abbreviation, not a cut word
             continue
         # the clue's own word, else a whole word the tables attest for those clue words (every > ALL)
-        usage = V._attested()[1].get(re.sub(r"[^A-Z]", "", lf["words"].upper()), {})
+        usage = V._frozen_attested()[1].get(re.sub(r"[^A-Z]", "", lf["words"].upper()), {})
         fulls = {lit} | {W.letters(a) for a in usage if usage[a] >= 3} | {W.letters(a) for a in _abbreviations(lf["words"])}
         for full in fulls:
             gone = _cut_of(full, got, kinds[0])

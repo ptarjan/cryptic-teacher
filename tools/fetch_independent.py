@@ -574,7 +574,7 @@ def backfill(ymds):
         if isinstance(err, puzzle_integrity.RefusedWrite):
             return f"skip {ymd}: {_refusal_line(err)}"
 
-    fetch_common.walk(ymds, None, one, finish=reindex, explain=refused,
+    fetch_common.walk(ymds, None, one, finish=reindex_changed, explain=refused,
                       summary="backfill done: {fetched} fetched, {skipped} skipped, "
                               "{missing} unavailable")
 
@@ -597,7 +597,7 @@ def one_date(argv):
     if not re.fullmatch(r"\d{6}", argv[0]):
         raise SystemExit(f"Expected a YYMMDD date, got: {argv[0]}")
     if fetch_day(argv[0]):
-        reindex()
+        reindex_changed()
 
 
 def main(argv):

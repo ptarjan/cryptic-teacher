@@ -2827,7 +2827,7 @@ drop_failed() {
         "$(grep -v '^[[:space:]]*$' "/tmp/ct-prereset-$id.txt" | tail -8 | tr '\n' ' ')")
       rc=$?
       echo "$out" | sed 's/^/  /'
-      if [ "$rc" -eq 4 ]; then
+      if [ "$rc" -eq 3 ]; then
         echo "  [$id] transient failure — its conversation is kept to resume at the next start"
         for m in $ids; do discard_puzzle "$m"; done
         continue
@@ -2851,7 +2851,7 @@ commit_puzzle() {   # id what
 }
 finish_puzzle() {   # id what -> worker_finish's status, with WORKER_BAG_AGAIN and WORKER_BAG_REQUEUE
   WORKER_BAG_AGAIN="" WORKER_BAG_REQUEUE=""
-  WORKER_KEEP_CUTOFF_FIX=1 worker_finish "$1" "$2" "$RUNS/$1.sid" "/tmp/ct-prereset-$1.txt"
+  worker_finish "$1" "$2" "$RUNS/$1.sid" "/tmp/ct-prereset-$1.txt"
 }
 # What that status asks of the queue. A puzzle whose unparsed model answers were reopened is solved again next.
 finished_puzzle() {   # id what status again requeue
