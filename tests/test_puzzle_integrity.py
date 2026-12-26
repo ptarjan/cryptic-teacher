@@ -983,6 +983,7 @@ def block_out12d():
     row = ("puzzle_integrity", {"_summary"})
     print("DATA", row_cache.data_files(*row))
     code_reach._kept, pi.ISO_DAY = lambda question, answer: answer(), Path(row_cache.__file__).resolve().parent / "data" / "books.json"
+    row_cache._DATA_FILES.clear()  # held by the code key, which this constant's new value has not moved
     print("DATA_NAMED", [p.name for p in row_cache.data_files(*row)],
           row_cache.code_for(row[0], "_summary") != row_cache.code_for(row[0], "_summary", as_bytes={"books.json": b"edited"}))
 
