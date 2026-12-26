@@ -802,9 +802,14 @@ LOST_BRACKET = re.compile(r"\s(\d{1,2}(?:[,\-]\s?\d{1,2})*(?:,\s*(?:\d|two|three
 NUMBERED_CLUE = re.compile(r"^(?:(\*)\s*)?(\d{1,2})\s+(\d\S*(?:\s.*)?)$")
 
 
+#: A clue shared with a linked light ("25, 1 Across Dog going berserk (9)"): it
+#: opens the first number's clue, the other light printing "See 25".
+LINKED_CLUE = re.compile(r"^(?:(\*)\s*)?(\d{1,2}), \d{1,2} (?:[Aa]cross|[Dd]own)\s+(\S.*)$")
+
+
 def opened(line):
     """(number, clue text) of a line that opens a clue, the number's "*" moved onto the text; else None."""
-    m = CLUE_START.match(line) or NUMBERED_CLUE.match(line)
+    m = CLUE_START.match(line) or NUMBERED_CLUE.match(line) or LINKED_CLUE.match(line)
     return (int(m.group(2)), (m.group(1) or "") + m.group(3)) if m else None
 
 
@@ -1350,7 +1355,9 @@ def assemble(number, copy, url, date, post, kind=""):
     row = {"grid": grid, "number": number, "how": "andlit"}
     puzzle, why = file_blog_puzzles.build(rec, row, SERIES, date, azed_puzzles.SETTER,
                                           loose_counts=is_special)
-    if why and is_special and post:
+    # A post whose answers do not cross (2360's LIME, the definition's word,
+    # for TEIL) is left out whole: the backfill solves the puzzle.
+    if why and post and (is_special or "disagree" in why):
         post = None
         rec = dict(rec, post_id=f"andlit-{number}", link=url, date=None,
                    entries=[dict(e, answer=None) for e in entries])

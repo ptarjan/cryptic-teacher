@@ -363,6 +363,9 @@ check("cell numbers glued across three cells are split",
       "{(0, 0): 3, (0, 1): 4, (0, 2): 5}",
       str(andlit_azed.split_numbers({(0, 0): "345"}, {(0, 0): 3, (0, 1): 4, (0, 2): 5})))
 
+check("a clue shared with a linked light opens the first number's",
+      "(25, 'Dog going berserk (9)')", str(andlit_azed.opened("25, 1 Across Dog going berserk (9)")))
+
 if len(fails) == 0:
     print("all passed")
 else:
