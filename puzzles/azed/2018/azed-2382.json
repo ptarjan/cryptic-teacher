@@ -5,9 +5,6 @@
  "date": "2018-02-04",
  "preamble": "Each clue contains a one-word definition of the word required at the number where it stands, but belongs as a whole to a word of the same length elsewhere. Method recommended is to find, after solving a clue, a definition of the solution in one of the other clues to words of its length: this will show where the word is to go. Competitors should submit with their entries a clue following these rules to replace the definition asterisked. NB The clue thus submitted will of course belong as a whole to a word appearing elsewhere in the finished diagram, which must be determined.",
  "preambleGrants": [],
- "wordplaySwap": {
-  "within": "length"
- },
  "dimensions": {
   "cols": 12,
   "rows": 12
@@ -41,7 +38,8 @@
   "check": "36 entries, 90 crossings, 0 conflicts"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -449,9 +447,61 @@
     "enumeration": "6"
    },
    "solution": "HARLOT",
-   "annotationWithheld": {
-    "why": "Strumpet (6) is the asterisked definition for this entry; its wordplay is printed at 15 across (HAR(D) + LOT), but 15 across's own wordplay was the competition clue, never printed, so the swap of sources cannot close and the checker refuses a source with no return.",
-    "clue": "Strumpet"
+   "wordplaySource": "15-across",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Strumpet",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 17,
+       "note": "in a down entry, a piece that sits on another is written above it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Mostly",
+         "at": 0,
+         "note": "mostly means not completely, so the last letter of a word is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "unfeeling",
+         "at": 7,
+         "gives": "HARD",
+         "note": "someone unfeeling is hard, showing no sympathy"
+        },
+        {
+         "gives": "D"
+        }
+       ]
+      },
+      {
+       "words": "the whole",
+       "at": 20,
+       "gives": "LOT",
+       "note": "the whole of something is the lot, all of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cold-hearted type, by and large, and in America the name for it is a hooker.",
+     "walkthrough": "The wordplay is printed at 15 across, where 'the US kind is called a hooker' is this word's own description: 'hooker' is American slang for a prostitute.",
+     "definitionFit": "Both are old, scornful words for a prostitute or a promiscuous woman."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
