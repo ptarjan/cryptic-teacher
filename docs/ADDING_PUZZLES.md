@@ -68,7 +68,7 @@ The smoke test reads `/learn/` and `/abbreviations/` the way a visitor gets
 them, so build those pages first (about half a minute). The smoke test tells
 you if they are missing.
 
-If you edit `style.css`, `web/app/` or a puzzle file, rebuild and restamp the
+If you edit `web/` or a puzzle file, rebuild and restamp the
 static pages. Otherwise the suite fails on hundreds of stale `?v=` references:
 
 ```

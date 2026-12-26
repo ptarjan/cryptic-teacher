@@ -508,7 +508,7 @@ const { ROOT, allPuzzles, assert, currentEntry, docListeners, document, entryId,
   // nesting it back in there would silently make it absolute again. Neither half
   // is visible in the rendered DOM, so both are checked in the source.
   const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
-  const css = fs.readFileSync(path.join(ROOT, "style.css"), "utf8");
+  const css = require("../css_src.js").read(ROOT);
   const wrap = /<div id="grid-wrap">([\s\S]*?)<\/div>\s*<div/.exec(html);
   assert(wrap && !/id="kbd"/.test(wrap[1]),
     "#kbd stays out of #grid-wrap, or position:fixed resolves against the container");

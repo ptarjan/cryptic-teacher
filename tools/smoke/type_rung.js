@@ -57,7 +57,7 @@ const { isAsking, CLUE_TYPES, ROOT, TYPE_FAMILY, assert, clueText, entryId, fs, 
   // last-of-an-odd-count rule that spans it is load-bearing and is checked
   // here rather than left to the eye.
   {
-    const bare = fs.readFileSync(path.join(ROOT, "style.css"), "utf8")
+    const bare = require("../css_src.js").read(ROOT)
       .replace(/\/\*[\s\S]*?\*\//g, "");
     assert(/\.guess-choices\s*\{[^}]*grid-template-columns:\s*1fr 1fr/.test(bare),
       "the family strip is two equal columns, not one squeezed row");

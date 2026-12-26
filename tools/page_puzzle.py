@@ -50,7 +50,7 @@ def clue_html(e, blog_note=True, pid=None, puz=None, anchor=None):
     ann = e.get("annotation") or blog_annotation(e, puz) or {}
     answer = (None if ann.get("fromBlog") else ann.get("answer")) or annotation.whole_answer(e, puz) or ""  # a linked lead shows its whole answer
     num = f"{e['number']} {e['direction']}"
-    # Bare elements, one line per clue: style.css styles them by position
+    # Bare elements, one line per clue: web/site.css styles them by position
     # under .s-list, because this runs once per clue on the site and a class on
     # each piece was the bulk of what the pages weighed.
     # The clue's own words are its heading. Most of these pages' search

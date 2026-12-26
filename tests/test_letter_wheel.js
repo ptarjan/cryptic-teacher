@@ -34,7 +34,7 @@ main(async () => {
   wheel.ringBackspace();
   check(drawn() === "3 tiles, selected -, struck 2", "Backspace with nothing selected deletes the last letter: " + drawn());
 
-  const css = fs.readFileSync(path.join(ROOT, "style.css"), "utf8");
+  const css = require("../tools/css_src").read(ROOT);
   const sel = (/\.ana-tile\.sel \{([^}]*)\}/.exec(css) || [])[1] || "";
   check(/background: var\(--cell-sel, var\(--sel\)\)/.test(sel), "the selected tile is filled like the cursor, with a colour defined outside #grid");
   check(!/transform/.test(sel), "and sets no transform, which would move the tile off its place in the ring");

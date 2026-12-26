@@ -41,7 +41,7 @@ const { ROOT, appSrc, assert, builtPage, canonicalLink, document, fs, onPages, p
 // module count and quiet zone drawSyncQr uses, which is the only case the sync
 // panel ever produces.
 {
-  const CTQR = require("../../qr.js");
+  const CTQR = require("../../web/qr.js");
   const jsQR = require("../../vendor/jsQR-1.4.0.js");
   const url = "https://cryptic.paultarjan.com/?sync=AEQ5FEY5";
   const rows = CTQR.encode(url);
@@ -288,7 +288,7 @@ const { ROOT, appSrc, assert, builtPage, canonicalLink, document, fs, onPages, p
 // --cellcap. Asserted here because it is invisible in a headless DOM and the
 // only place it shows up is on a real tablet.
 {
-  const all = fs.readFileSync(path.join(ROOT, "style.css"), "utf8");
+  const all = require("../css_src.js").read(ROOT);
   // The one sanctioned exception: the `@supports not (width: 1cqi)` branch that
   // keeps pre-2023 browsers from getting no grid at all.
   const css = all.replace(/@supports not \(width: 1cqi\)\s*\{[^{}]*\{[^}]*\}[^}]*\}/g, "");
@@ -321,7 +321,7 @@ const { ROOT, appSrc, assert, builtPage, canonicalLink, document, fs, onPages, p
   // The wide-screen frame (no page scroll, grid sized to height, lists scroll on
   // their own) keeps the check buttons out of the bottom-left, where a webcam sits.
   assert(/@media \(min-width: 1280px\)[^{]*\{[\s\S]*?#app \.clue-list\s*\{[^}]*overflow-y:\s*auto/.test(all),
-    "style.css keeps the wide-screen layout with independently scrolling clue lists");
+    "the stylesheets keeps the wide-screen layout with independently scrolling clue lists");
   assert(/@media \(min-width: 1280px\)[^{]*\{[\s\S]*?\.toolbar\s*\{[^}]*grid-column:\s*2;\s*grid-row:\s*1/.test(all),
     "the wide layout puts the paper-mode check row top-right, never bottom-left");
 
@@ -332,7 +332,7 @@ const { ROOT, appSrc, assert, builtPage, canonicalLink, document, fs, onPages, p
   const media = [...all.matchAll(/@media([^{]+)\{((?:[^{}]|\{[^{}]*\})*)\}/g)]
     .map((m) => ({ q: m[1].trim(), body: m[2] }));
   const tablet = media.filter((b) => /max-width:\s*10\d\dpx/.test(b.q));
-  assert(tablet.length, "style.css still has a tablet breakpoint to check");
+  assert(tablet.length, "the stylesheets still has a tablet breakpoint to check");
   tablet.forEach((b) => {
     if (!/--cellcap|font-size/.test(b.body)) return;
     assert(/pointer:\s*coarse/.test(b.q),

@@ -107,7 +107,7 @@ same("the indicator lexicon, re-matched per stored page",
      fp(blob_of={"tools/data/lexicons/indicators.json": Z}))
 same("the blocks lexicon, read only to stamp an asset each page re-checks",
      fp(blob_of={"tools/data/lexicons/blocks.json": Z, "tools/data/lexicons/abbreviations.json": Z}))
-same("the stylesheet, linked by a stamp the stored pages are rewritten for", fp(blob_of={"style.css": Z}))
+same("the stylesheet, linked by a stamp the stored pages are rewritten for", fp(blob_of={"site.css": Z}))
 same("a test, a doc", fp(blob_of={"tests/test_validate_scope.sh": Z, "docs/APP.md": Z}))
 same("setter_error.json, keyed per puzzle in page_key", fp(blob_of={"tools/data/setter_error.json": Z}))
 same("the homepage, restamped by every reindex", fp(blob_of={"index.html": Z}))
@@ -120,7 +120,7 @@ gone = [o for o in pc.OPAQUE if o.startswith("page_") and not hasattr(__import__
 assert not gone, f"test_page_cache: OPAQUE names nothing: {gone}"
 left = sorted(k for k in code if k[0] == "code_reach")
 assert not left, f"test_page_cache: code_reach is in the page fingerprint again: {left[:3]}"
-paths =["tools/data/lexicons/indicators.json", "style.css", "index.html", "docs/indicators.json",
+paths =["tools/data/lexicons/indicators.json", "site.css", "index.html", "docs/indicators.json",
          "puzzles/times/2002/times-21965.json", "puzzles/times/2002/times-21965.blog", "tools/fetch_puzzle.py",
          "tools/data/clue_types.json", "tools/data/lexicons/blocks.json"]
 got = pc.inputs(code, paths)
@@ -261,19 +261,19 @@ if showcase.with_meta(showcase.file_facts(puz), fresh) != showcase.facts(puz, fr
 # stamps give: the old ?v= values, in every form the page carries them, become
 # the new ones and nothing else changes.
 import tempfile
-stamps = {"style.css": "11111111", "og/x-1.png": "22222222"}
+stamps = {"site.css": "11111111", "og/x-1.png": "22222222"}
 real_asset = R._asset
 R._asset = lambda rel: f"{B.BASE}/{rel}?v={stamps[rel]}"
 try:
     def render():
         return B.relative_links(
-            f'<link href="{R._asset("style.css")}"><meta property="og:image" content="{R._asset("og/x-1.png")}">\n'
+            f'<link href="{R._asset("site.css")}"><meta property="og:image" content="{R._asset("og/x-1.png")}">\n'
             f'<script>{{"image": "{R._asset("og/x-1.png")}"}}</script>', B.PUZZLE_ROOT)
     old_text = render()
     asked = [(rel, R._asset(rel)) for rel in sorted(stamps)]
-    stamps = {"style.css": "33333333", "og/x-1.png": "22222222"}
+    stamps = {"site.css": "33333333", "og/x-1.png": "22222222"}
     moved = [(rel, url) for rel, url in asked if R._asset(rel) != url]
-    assert [rel for rel, _ in moved] == ["style.css"], moved
+    assert [rel for rel, _ in moved] == ["site.css"], moved
     with tempfile.TemporaryDirectory() as d:
         f = Path(d) / "index.html"
         f.write_bytes(old_text.encode("utf-8"))

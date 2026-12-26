@@ -106,9 +106,9 @@ try:
 
         code, _, n = run(live_page)
         print(f"live {code} fetched {n}")
-        code, note, n = run(live_page.replace("style.css?v=" + want["style.css"],
-                                              "style.css?v=deadbeef"))
-        print(f"stale {code} fetched {n} names {'style.css' in note and 'deadbeef' in note}")
+        code, note, n = run(live_page.replace("app.css?v=" + want["app.css"],
+                                              "app.css?v=deadbeef"))
+        print(f"stale {code} fetched {n} names {'app.css' in note and 'deadbeef' in note}")
     real_run = subprocess.run
     try:
         out = section(live)

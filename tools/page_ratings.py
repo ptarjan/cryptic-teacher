@@ -67,7 +67,7 @@ def difficulty_bands(idx):
 
 
 def svg(w, h, body, label):
-    """An inline chart. Colours come from style.css (.chart), so it follows
+    """An inline chart. Colours come from web/site.css (.chart), so it follows
     the site's light and dark themes."""
     return (f'<figure class="chart"><svg viewBox="0 0 {w} {h}" role="img" '
             f'aria-label="{esc(label)}">{body}</svg><figcaption>{esc(label)}</figcaption></figure>')
@@ -250,7 +250,7 @@ CTC_CHANNEL = "https://www.youtube.com/@CrackingTheCryptic"
 
 
 def hbars(rows, label):  # a row's label is HTML: pass esc()'d text or a badge
-    """Horizontal bars as HTML (style.css .hbars): text stays its size, a label
+    """Horizontal bars as HTML (web/site.css .hbars): text stays its size, a label
     shows in full, and on a phone it sits above its bar. Each row is (label,
     [(css class, fraction of the bar)], note): a stacked bar for the parts of a
     whole, a single part for a share. Nothing for no rows."""

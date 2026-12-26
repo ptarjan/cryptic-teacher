@@ -149,6 +149,9 @@ async function trimPuzzles(cache, keep) {
 // stamps a later "precache" dropped, or that were never fetched) falls back to
 // any other stamp of the same file: last week's stylesheet beats none, and
 // "none" is a page of bare Times text with every panel open (Paul, 10-30).
+// A renamed file has no other stamp yet, so the held copy under its old name
+// stands in (a refreshed home page can name it before it is fetched).
+const FORMER = { "app.css": "style.css", "site.js": "appnav.js" };
 async function cacheFirst(req, name) {
   const cache = await caches.open(name);
   const hit = await cache.match(req);
@@ -160,7 +163,9 @@ async function cacheFirst(req, name) {
     if (name === PUZZLES) await trimPuzzles(cache);
     return res;
   }
-  const older = await cache.match(req, { ignoreSearch: true });
+  let older = await cache.match(req, { ignoreSearch: true });
+  const was = req.url.startsWith(SCOPE) && FORMER[req.url.slice(SCOPE.length).split("?")[0]];
+  if (!older && was) older = await cache.match(SCOPE + was, { ignoreSearch: true });
   if (older) return older;
   if (res) return res;
   throw new TypeError("offline and not cached: " + req.url);
@@ -168,8 +173,8 @@ async function cacheFirst(req, name) {
 
 // Where a page the worker cannot fetch is sent instead. The home HTML links
 // its CSS and JS relatively, so it must never be served at another address:
-// at /puzzles/<id>/ (where the app itself puts the bar) "style.css" means
-// /puzzles/<id>/style.css, nothing loads, and the app shows as raw HTML. So
+// at /puzzles/<id>/ (where the app itself puts the bar) "app.css" means
+// /puzzles/<id>/app.css, nothing loads, and the app shows as raw HTML. So
 // it is a redirect to the front door, keeping the puzzle as ?p=<id>.
 function offlineHome(url) {
   const rest = url.pathname.slice(new URL(SCOPE).pathname.length);

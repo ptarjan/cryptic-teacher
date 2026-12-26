@@ -591,7 +591,7 @@ const { APP_BLOCKS, ARMED, CLUE_TYPES, ROOT, assert, clueText, confirmArmed, def
     "the indicator rung picks in the indicator's colour: " + indPick);
   // And those classes are wired to the site's two colours rather than to a third:
   // a class name nothing paints is the same bug wearing a better name.
-  const pickCss = fs.readFileSync(ROOT + "/style.css", "utf8");
+  const pickCss = require("../css_src.js").read(ROOT);
   assert(/\.guess-clue\s*\{[^}]*--pick-bg:\s*var\(--ind-bg\)/.test(pickCss),
     "picking is the indicator's colour by default");
   assert(/\.pick-definition\s*\{[^}]*--pick-bg:\s*var\(--def-bg\)/.test(pickCss),

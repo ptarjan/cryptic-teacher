@@ -121,7 +121,7 @@ def site_card_alt():
 
 # The viewport, the same as index.html's. viewport-fit=cover is what makes iOS
 # report the home indicator's height (env(safe-area-inset-bottom)); without it
-# the value is 0. The home-screen app's tab bar (appnav.js, style.css) pads
+# the value is 0. The home-screen app's tab bar (web/appnav.js, web/shared.css) pads
 # itself by that inset, so a page without it drew the bar lower than the app
 # did, and tapping Learn, the one tab that opens one of these pages, made the
 # tabs jump.
@@ -171,10 +171,8 @@ def head(title, description, canonical, extra="", image=None, image_alt=None):
 <meta property="og:image:height" content="{page_card.HEIGHT}">
 <meta property="og:image:alt" content="{esc(image_alt)}">
 <meta name="twitter:card" content="summary_large_image">
-{extra}<link rel="stylesheet" href="{asset("style.css")}">
-<script src="{asset("reader.js")}"></script>
-<script src="{asset("analytics.js")}"></script>
-<script src="{asset("appnav.js")}"></script>
+{extra}<link rel="stylesheet" href="{asset("site.css")}">
+<script src="{asset("site.js")}"></script>
 </head>
 <body class="static-page">
 """

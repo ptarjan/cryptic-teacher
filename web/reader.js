@@ -38,10 +38,10 @@
    it; the gate is set where a real reader always is and a farm of unattended
    headless pages is not.
 
-   Loaded by every page before analytics.js, as its own file: it must not
-   share a name a blocker drops, because the KV counters are the copy meant to
-   survive one. If it fails to load, CTReader is missing and every caller
-   counts nothing. */
+   Loaded by every page as the start of site.js, ahead of analytics.js: the
+   file must not have a name a blocker drops, because the KV counters are the
+   copy meant to survive one. If it fails to load, CTReader is missing and
+   every caller counts nothing. */
 (function () {
   "use strict";
   var DWELL_MS = 3000;
