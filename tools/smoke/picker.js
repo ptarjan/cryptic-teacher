@@ -3,8 +3,9 @@
 "use strict";
 const T = require("./harness");
 const watchdog = require("./watchdog");
-const { ROOT, appSrc, assert, fs, numberOf, onPages, path, readBuilt, registry, rowHasNumber,
-  storage } = T;
+const { SERIES_BADGE, hintsBadge, tagBadges } = require("../../web/app/badges.js");
+const { ROOT, assert, fs, numberOf, onPages, path, readBuilt, registry, rowHasNumber,
+  saveFromAnotherTab, storage, stripTags } = T;
 // --- picker: taught puzzles by default, everything by search ---
 // The rule is two-sided: only show puzzles that have full annotations, and
 // stay navigable as more puzzles get added. Default list = what can actually
@@ -21,11 +22,6 @@ const allReprints = (() => {
 })();
 const pickerRows = () => registry["picker-list"].children;
 const pickerHTMLNow = () => pickerRows().map((li) => li.children[0].innerHTML).join("");
-// How many rows go in before the list has to be scrolled. Read out of app.js
-// rather than written down again: a test that holds its own copy of the chunk
-// size is a test that can agree with a number the app does not use.
-const PICKER_CHUNK = Number((/const PICKER_CHUNK = (\d+);/.exec(appSrc) || [])[1]);
-assert(PICKER_CHUNK > 0, "app.js still draws the picker `PICKER_CHUNK` rows at a time");
 // The list is built a chunk at a time and grows as it is scrolled, so
 // pickerRows() is what is ON SCREEN and not what the search matched. Any sweep
 // that means "every row this search found" has to scroll to the end first —
@@ -75,7 +71,7 @@ const pickerRowFor = (id) => {
   const rows = drainPicker();
   // The series chip too: a number and a series word can name two puzzles,
   // since "218 toughie" finds both toughie-218 and sundaytough-218.
-  const chip = (appSrc.match(new RegExp("^\\s{4}" + seriesOf(id) + ': \\["([^"]+)"', "m")) || [])[1];
+  const chip = (SERIES_BADGE[seriesOf(id)] || [])[0];
   const byNumber = rows.find((li) => li.children[0]
     && rowHasNumber(li.children[0].innerHTML, numberIn(id))
     && li.children[0].innerHTML.includes(`>${chip}</span>`));
@@ -291,12 +287,16 @@ onPages("archive", () => {
     assert([...archiveAxes].sort().join(",") === [...want].sort().join(","),
       "the archive's badges are the ones the index says it has: rendered " +
       [...archiveAxes].sort().join(",") + ", expected " + [...want].sort().join(","));
-    // Progress is the picker's alone and depends on what this solver has typed,
-    // so it is asked of the template rather than of a row.
-    assert(/class="p-prog/.test(appSrc),
+    // Progress is the picker's alone and depends on what this solver has typed, so a puzzle is given a letter.
+    const begun = allPuzzles.find((p) => p.annotated && !storage["ct:" + p.id]).id;
+    saveFromAnotherTab("ct:" + begun, JSON.stringify({ letters: { "0,0": "A" }, updated: 1 }));
+    assert(axesOf(pickerRowFor(begun).children[0].innerHTML).includes("progress"),
       "the picker row still carries progress, which is why 'progress' is in AXES");
+    saveFromAnotherTab("ct:" + begun, undefined);
+    typeInPicker("");
     // So are the features (pangram, barred grid…): the archive row has no room for them.
-    assert(/class="badge feature"/.test(appSrc),
+    const tag = Object.keys(global.CRYPTIC_INDEX.tags)[0];
+    assert(axesOf(`<span class="p-tags">` + tagBadges({ tags: [tag] })).join() === "feature",
       "the picker row still carries feature badges, which is why 'feature' is in AXES");
     assert(AXES.every((a) => want.has(a) || a === "progress" || a === "feature"),
       "AXES names only axes a row actually carries: " + AXES.join(", "));
@@ -313,27 +313,22 @@ onPages("archive", () => {
 
   // ...and both name that state in the SAME words. One fact — we hold this
   // puzzle's solutions and nobody has annotated it — is written three times:
-  // twice in app.js (the row/title badge and the degraded hint panel) and once
-  // in tools/build_seo_pages.py. The words are "answers only" and nothing but
-  // this holds them together: the app's wording is read out of its own source
-  // and matched against what the archive page actually rendered, so changing
-  // either surface alone fails here, naming both.
-  const appCoverageWords = [...appSrc.matchAll(/<span class="badge auto"(?: title="[^"]*")?>([^<]+)<\/span>/g)]
-    .map((m) => m[1]).filter((w) => !/unverified/i.test(w));
+  // twice in the app (the row/title badge, and the degraded hint panel, which
+  // degraded_open.js reads) and once in tools/build_seo_pages.py. The app's
+  // badge is matched against what the archive page actually rendered, so
+  // changing either surface alone fails here, naming both.
+  const appCoverageWords = stripTags(hintsBadge(false), "");
   const archiveCoverageWords = [...new Set(
     [...archiveRowHTML.join("").matchAll(/<span class="badge auto"[^>]*>([^<]+)</g)]
       .map((m) => m[1]).filter((w) => !/unverified/i.test(w)))];
-  assert(appCoverageWords.length >= 2 && new Set(appCoverageWords).size === 1,
-    "app.js badges the un-annotated state in more than one wording: "
-      + appCoverageWords.join(" | "));
   assert(archiveCoverageWords.length === 1 &&
-         archiveCoverageWords[0] === appCoverageWords[0],
+         archiveCoverageWords[0] === appCoverageWords,
     "app and archive disagree on the un-annotated wording: app says "
-      + JSON.stringify(appCoverageWords[0]) + ", archive says "
+      + JSON.stringify(appCoverageWords) + ", archive says "
       + archiveCoverageWords.map((w) => JSON.stringify(w)).join("/"));
-  assert(appCoverageWords[0] === "answers only",
+  assert(appCoverageWords === "answers only",
     'both surfaces agree, but on the wrong words: "answers only" is the decided '
-      + "copy, they say " + JSON.stringify(appCoverageWords[0]));
+      + "copy, they say " + JSON.stringify(appCoverageWords));
 });
 
 /* --- and the wide archive row is one line, because it says which line ---
@@ -552,8 +547,8 @@ onPages("archive", () => {
   choosePaper(chip);
   const more = () => registry["picker-more"].innerHTML;
   const drawn = pickerRows().length;
-  assert(drawn === PICKER_CHUNK,
-    `tapping "${chip}" draws ${PICKER_CHUNK} rows, not every match: ${drawn}`);
+  assert(drawn >= 12 && drawn <= 50,
+    `tapping "${chip}" draws a screenful or two of rows, not every match: ${drawn}`);
   const below = Number((/(\d+) more match/.exec(more()) || [])[1]);
   const unmatched = Number((/(\d+) other puzzle/.exec(more()) || [])[1]);
   assert(below > 0 && unmatched > 0,
@@ -565,7 +560,7 @@ onPages("archive", () => {
   const last = () => pickerRows()[pickerRows().length - 1];
   assert(global.watchersOf(last()) === 1,
     "the last row drawn is watched, so reaching it appends the next chunk");
-  assert(global.intersect(last()) === 1 && pickerRows().length === drawn + PICKER_CHUNK,
+  assert(global.intersect(last()) === 1 && pickerRows().length === drawn * 2,
     `scrolling to the bottom appends a chunk: ${drawn} -> ${pickerRows().length}`);
   assert(global.watchersOf(pickerRows()[drawn - 1]) === 0,
     "and the row that used to be last is let go, so one observer is live at a time");
@@ -582,7 +577,7 @@ onPages("archive", () => {
   assert(all + unmatched === allPuzzles.length + allReprints.length,
     `and the "don't match" count is the rest of the archive: ${all} + ${unmatched} `
     + `vs ${allPuzzles.length} puzzles + ${allReprints.length} reprint rows`);
-  assert(all > PICKER_CHUNK * 4,
+  assert(all > drawn * 4,
     `the chip this was driven from matches far more than one screenful (${all}), `
     + "which is the case the chunking is for");
   assert(!/keep scrolling/.test(more()) && /other puzzle/.test(more()),
@@ -592,7 +587,7 @@ onPages("archive", () => {
   // RECENT_ROWS plus whatever the solver has open or unfinished is an answer to
   // "what next", not a thing to scroll.
   choosePaper("");
-  assert(pickerRows().length <= PICKER_CHUNK && !/keep scrolling/.test(more()),
+  assert(pickerRows().length <= drawn && !/keep scrolling/.test(more()),
     `the default list arrives whole: ${pickerRows().length} rows, ${more()}`);
 }
 

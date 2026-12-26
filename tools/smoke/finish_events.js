@@ -2,7 +2,7 @@
 // Part of tools/smoke_test.js: required in order, on the harness' shared object.
 "use strict";
 const T = require("./harness");
-const { EVENTS, ROOT, assert, beacons, clueText, defTexts, entryId, ev, fs, isAsking, kd,
+const { EVENTS, LADDER, ROOT, assert, beacons, clueText, defTexts, entryId, ev, fs, isAsking, kd,
   openFromPicker, panelHTML, path, pickerRowFor, registry, reported } = T;
 // --- finishing the grid is an event, not a number going up ---
 // "There should be some celebration when you complete." Two properties, and the
@@ -424,18 +424,13 @@ const { EVENTS, ROOT, assert, beacons, clueText, defTexts, entryId, ev, fs, isAs
     "app.js reports each tour line by id: " + nuxIds.join());
   nuxIds.forEach((i) => assert(EVENTS.indexOf("nux-" + i) >= 0, `tour line "${i}" has no "nux-${i}" on the list in sync/events.js`));
   // The rung beacons are named for the rung rather than written out, so the
-  // grep above cannot see them: take the rungs from the ladder itself — every
-  // key of RUNG_TIER, plus the answer rung, which sits outside the tiers — and
+  // grep above cannot see them: take the rungs from the ladder itself, plus the
+  // answer rung, which sits outside it (ladder_typing.js hears them reported), and
   // hold the two lists together in BOTH directions. A rung the app can reveal
   // with no name on the list is a hint the Worker drops on the floor; a name on
   // the list with no rung behind it is a column that reads zero forever, and
   // neither is an error anywhere else.
-  assert(/beacon\("hint-" \+ rungBase\(rung\)\)/.test(app),
-    "app.js reports a hint rung by its name");
-  const tiers = app.match(/const RUNG_TIER = \{([^}]*)\}/);
-  assert(tiers, "app.js still declares RUNG_TIER");
-  const rungKeys = [...tiers[1].matchAll(/(\w+)\s*:/g)].map((m) => m[1])
-    .concat((app.match(/const ANSWER_RUNG = "([^"]+)"/) || [, null])[1] || []);
+  const rungKeys = LADDER.map((r) => r.key).concat("answer");
   assert(rungKeys.length === 6, "the ladder still has its six rungs: " + rungKeys.join(","));
   rungKeys.forEach((r) => assert(EVENTS.indexOf("hint-" + r) >= 0,
     `app.js can reveal the "${r}" rung, and "hint-${r}" is not on the list in sync/events.js`));

@@ -11,7 +11,7 @@
 "use strict";
 const CTMerge = require("../sync/merge.js");
 const { page } = require("./_page.js");
-const { noted: assert, fails } = require("./_check.js");
+const { plain: assert, fails } = require("./_check.js");
 
 const p = page();
 let blobs = [], pulls = 0, copies = 0;
@@ -154,9 +154,5 @@ async function fileOf(b) {
   assert(empty.blobs.length === 0 && /no progress/.test(empty.notes()[0]), "an empty browser makes no file");
 }
 
-if (fails.length) {
-  fails.forEach((f) => console.error("FAIL: " + f));
-  process.exit(1);
-}
-console.log("ok: the progress file round-trips, merges and refuses bad files");
+process.exit(fails.length ? 1 : 0);
 })();

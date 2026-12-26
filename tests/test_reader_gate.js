@@ -11,7 +11,7 @@ const path = require("path");
 
 const ROOT = path.resolve(__dirname, "..");
 const SRC = fs.readFileSync(path.join(ROOT, "reader.js"), "utf8");
-const { noted: assert, fails } = require("./_check.js");
+const { plain: assert, fails } = require("./_check.js");
 
 // A page with a controllable clock, focus and visibility.
 function page({ webdriver = false, ua = "Mozilla/5.0 (Windows NT 10.0) Chrome/131.0", languages = ["en-GB"],
@@ -161,6 +161,7 @@ assert(!/skipGate|isTrusted|webdriver|hasFocus/.test(landing), "landing.js keeps
 }
 
 // The app's counters, votes and vote tally: nothing leaves before the gate passes, and then each goes once.
+process.exitCode = 1;   // until the last check has run
 (async () => {
   const p = require("./_page.js").page();
   await p.clear();
@@ -205,6 +206,5 @@ assert(!/skipGate|isTrusted|webdriver|hasFocus/.test(landing), "landing.js keeps
   beacon("done");
   assert(sent.length === 0, "with reader.js blocked nothing is counted: " + said());
 
-  if (fails.length) { console.error(fails.join("\n")); process.exit(1); }
-  console.log("ok");
+  process.exit(fails.length ? 1 : 0);
 })();

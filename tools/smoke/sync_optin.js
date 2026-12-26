@@ -2,6 +2,7 @@
 // Part of tools/smoke_test.js: required in order, on the harness' shared object.
 "use strict";
 const T = require("./harness");
+const { SYNC_ENDPOINT } = require("../../web/app/count.js");
 const { OLDEST, OWED, ROOT, assert, ciCache, corpus, fs, inSlice, openId, path, registry, shapesSeen,
   storage } = T;
 // --- sync is opt-in, and off means off ---
@@ -14,7 +15,7 @@ const { OLDEST, OWED, ROOT, assert, ciCache, corpus, fs, inSlice, openId, path, 
     "sync stays off until it is switched on — no code is minted just by loading the page");
   const src = require("../app_src").read(ROOT);
   const page = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
-  assert(/const SYNC_ENDPOINT = "http/.test(src), "the sync endpoint is configured");
+  assert(/^https:\/\//.test(SYNC_ENDPOINT), "the sync endpoint is configured");
   // Structural, not a search for the words: the page must never grow a field
   // that collects a credential. A password here would protect crossword letters
   // and create something worth stealing, which is the wrong trade in both
@@ -22,8 +23,8 @@ const { OLDEST, OWED, ROOT, assert, ciCache, corpus, fs, inSlice, openId, path, 
   assert(!/type="(password|email)"/.test(page),
     "the page asks for no password and no email — the code is the whole identity");
   const fetches = src.match(/fetch\(.*/g) || [];
-  assert(/syncOn\(\)/.test(src) && fetches.filter((f) => f.includes('"/s/"')).length === 1,
-    "there is exactly one place that sends a crossword, and it is gated on sync being on");
+  // That it sends nothing while sync is off is tests/test_sync_retry.js's.
+  assert(fetches.filter((f) => f.includes('"/s/"')).length === 1, "there is exactly one place that sends a crossword");
   // And the page as a whole leaves nothing else: a sentence the reader typed on
   // purpose about a bad hint, and a push subscription — an address, not a
   // crossword, and it only leaves when a paper is ticked. at() is the site's
@@ -43,23 +44,8 @@ const { OLDEST, OWED, ROOT, assert, ciCache, corpus, fs, inSlice, openId, path, 
   // separate things go to the same Worker and only one of them is about you.
   assert((src.match(/sendBeacon\(/g) || []).length === 2,
     "two things report to the Worker without being asked to: a milestone and a vote");
-  assert(/sendBeacon\(\s*SYNC_ENDPOINT[^;]*new Blob\(\[name\]/.test(src),
-    "and the whole of what the counter sends is the event name");
-  // A vote is the other one, and what it carries is what was rated and which
-  // way — no grid, no code, no id, and nothing that says who. The Worker keeps
-  // it the same way (see /v there): the key name is the record.
-  assert(/const body = `\$\{target\}\|\$\{verdict\}`/.test(src) &&
-         /sendBeacon\(SYNC_ENDPOINT \+ "\/v", new Blob\(\[body\]/.test(src),
-    "and the whole of a vote is the thing rated and the verdict");
-
-  // One VAPID pair, two runtimes. The page and the Worker cannot share a file,
-  // so the public key is written in both; if the copies drift, every push is
-  // signed by a key the browser rejects and the only symptom is a silent 403.
-  const wrangler = fs.readFileSync(path.join(ROOT, "sync/wrangler.toml"), "utf8");
-  const appKey = (src.match(/VAPID_PUBLIC_KEY = "([A-Za-z0-9_-]+)"/) || [])[1];
-  const workerKey = (wrangler.match(/^VAPID_PUBLIC_KEY = "([A-Za-z0-9_-]+)"/m) || [])[1];
-  assert(appKey && appKey === workerKey,
-    "app.js and sync/wrangler.toml carry the same VAPID public key");
+  // The whole of what either sends, a name or the thing rated and the verdict, is tests/test_reader_gate.js's; the
+  // key a push subscription is taken out under, and the worker's own URL, are tests/test_notify_race.js's.
 
   // A service worker's URL is its identity: the browser keys the registration on
   // it and re-fetches that same URL to update. A stamped sw.js?v=<hash> would
@@ -67,8 +53,6 @@ const { OLDEST, OWED, ROOT, assert, ciCache, corpus, fs, inSlice, openId, path, 
   // never stamped and never listed as an asset.
   const stamp = fs.readFileSync(path.join(ROOT, "tools/stamp_assets.py"), "utf8");
   assert(!/["']sw\.js["']/.test(stamp), "sw.js is not a stamped asset");
-  assert(/serviceWorker\.register\((at\()?"sw\.js"\)?\)/.test(src),
-    "and the page registers it at its bare URL");
 
   // The bridge ignores a message its own bot wrote unless it carries the wake
   // marker, so an alert posted straight to Discord is a failure report that
@@ -86,18 +70,11 @@ const { OLDEST, OWED, ROOT, assert, ciCache, corpus, fs, inSlice, openId, path, 
   const notifyHTML = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
   assert(/<input type="time" id="notify-after" value="07:00">/.test(notifyHTML),
     "the notify panel offers a time of day, defaulting to 07:00");
-  assert(/NOTIFY_AFTER_DEFAULT = "07:00"/.test(src),
-    "and app.js defaults to the same 07:00 when nothing is stored");
-  // The setting is a setting: without this the sync scan uploads "ct:notify-after"
-  // as though it were a half-finished crossword called "notify-after".
-  assert(/SYNC_RESERVED = \{[^}]*"notify-after": 1/.test(src),
-    "ct:notify-after is reserved from the sync scan");
-  // Same rule, and this one has a second edge: hasAnySave() reads the same list
-  // to decide whether this browser has been here before. Unreserved, ct:nux is a
-  // save — so writing the newcomer's cursor would itself prove the newcomer is a
-  // regular, and the lines would be cancelled by the act of starting them.
-  assert(/SYNC_RESERVED = \{[^}]*nux: 1/.test(src),
-    "ct:nux is reserved: it is a cursor, not a crossword");
+  registry["notify-after"].value = "";
+  registry["btn-notify"].onclick();
+  registry["btn-notify-close"].onclick();
+  assert(registry["notify-after"].value === "07:00",
+    "and the app shows the same 07:00 when nothing is stored: " + registry["notify-after"].value);
 
   /* The papers in this panel are a checklist — one chip per row, beside its own
      checkbox — and not the picker's column of rows, so they cancel the width

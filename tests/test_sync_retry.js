@@ -12,7 +12,7 @@
 "use strict";
 const CTMerge = require("../sync/merge.js");
 const { page } = require("./_page.js");
-const { noted: assert, fails } = require("./_check.js");
+const { plain: assert, fails } = require("./_check.js");
 
 const p = page();
 const CODE = "ABCD2345";
@@ -22,6 +22,7 @@ global.setTimeout = (fn, ms) => { const id = ++seq; timers.push({ id, at: now + 
 global.clearTimeout = (id) => { timers = timers.filter((t) => t.id !== id); };
 // The Worker's side of /s/<code>, as sync/worker.js answers.
 global.fetch = (url, { method, body }) => {
+  server.asked++;
   if (!url.endsWith("/s/" + CODE)) return Promise.reject(new Error("not the sync address: " + url));
   const answer = (status, value) => Promise.resolve({ status, ok: status < 300, headers: new Headers(), json: () => Promise.resolve(value) });
   if (server.down) return server.kind === "network" ? Promise.reject(new TypeError("Failed to fetch")) : answer(Number(server.kind));
@@ -34,7 +35,7 @@ global.fetch = (url, { method, body }) => {
 async function harness() {
   await p.clear({ "ct:sync": CODE });
   timers = [];
-  server = { down: false, kind: "503", stored: null, gets: 0, puts: 0 };
+  server = { down: false, kind: "503", stored: null, asked: 0, gets: 0, puts: 0 };
   const api = await import("../web/app/sync.js?" + ++copies);
   const local = new Proxy({}, {   // the saves, by puzzle id
     get: (_, id) => p.data["ct:" + id],
@@ -155,9 +156,16 @@ async function harness() {
     assert(h.server.puts === 3 && h.pending().length === 0, "and leaves no push behind to go again");
   }
 
-  if (fails.length) {
-    fails.forEach((f) => console.error("FAIL: " + f));
-    process.exit(1);
+  {
+    // Off means off: with no code, nothing is asked or sent.
+    const h = await harness();
+    delete p.data["ct:sync"];
+    h.type("azed-2", "H");
+    h.api.syncPull();
+    h.api.syncPush();
+    await h.advance(5 * 60 * 1000);
+    assert(h.server.asked === 0, `with sync off nothing leaves the device: ${h.server.asked} requests`);
   }
-  console.log("ok: sync retries failed pushes and never drops a save");
+
+  process.exit(fails.length ? 1 : 0);
 })();
