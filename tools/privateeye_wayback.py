@@ -848,8 +848,13 @@ def from_rows(num, rows, answers=None, image=None, fixes=None, jumbo=None):
     # its own clue and 23 down too) points at the head by number alone,
     # "See 23": named for the grouping, "See 23 across", then put back.
     printed = named_tails(rows, entries)
-    normalise_record({"puzzle": {"entries": entries}, "fill": {}})
-    grouped = resolve_groups(entries)
+    # Answers sharing a light are laid by their heads' numbers (shared_runs): no
+    # pointer can say which of two runs it is, so those lights are left out here.
+    shared = shared_runs(rows, entries)
+    held = {i for run in shared.values() for i in run}
+    others = [e for e in entries if entry_id(e) not in held]
+    normalise_record({"puzzle": {"entries": others}, "fill": {}})
+    grouped = resolve_groups(others)
     # The preamble's order of the unclued lights (1/29/40/78/58/60) is the order
     # the caption's counts run in, not the numbers' order.
     if jumbo and "unclued" in jumbo:
@@ -862,7 +867,7 @@ def from_rows(num, rows, answers=None, image=None, fixes=None, jumbo=None):
     for e in entries:
         e["clue"] = printed.get(entry_id(e), e["clue"])
     by_id = {entry_id(e): e for e in entries}
-    share_lights(grouped, shared_runs(rows, entries), by_id)
+    share_lights(grouped, shared, by_id)
     seps = {}
     for e in entries:
         if not e.get("enumeration"):

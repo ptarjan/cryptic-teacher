@@ -315,10 +315,12 @@ def build_spec(puzzle):
                              f"other direction's list; not synthesised as {d}")
                 continue
             hit = slots.pop(number, None)
-            # A tail that heads a linked answer of its own is that light (Cyclops 18's 21 down,
-            # in "10/21" and "21/12"), not a second one in this direction.
-            if hit is None and number in heads[od] and not any(lg[0] == number for lg in parsed[d]):
-                notes.append(f"{od} {number}: heads its own linked answer and is in {leader}'s; one light")
+            # A tail that heads a linked answer of its own is that light (Cyclops 18's 21 down in
+            # "10/21" and "21/12", 250's 17 across in "12/17/21" and "17/14"), not a second one.
+            headed = [x for x, y in ((d, od), (od, d))
+                      if number in heads[x] and not any(lg[0] == number for lg in parsed[y])]
+            if hit is None and headed:
+                notes.append(f"{headed[0]} {number}: heads its own linked answer and is in {leader}'s; one light")
                 continue
             if hit is not None:
                 # Found by number now: an insertion since _redirect_slots
