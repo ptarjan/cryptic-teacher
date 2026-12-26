@@ -28,6 +28,7 @@ Denominators:
   book              each book's printed_count (tools/data/books.json, where measured), else its
                     estimated_puzzle_count (tools/data/book_candidates.json, guessed from its
                     images, an upper bound), or the puzzles its last read split, if more
+                    (book_length)
 
 Each missing puzzle is claimed by the sources that know about it, and every
 claim is a (source, cause) pair from CAUSES, read off the pipeline's own
@@ -1127,6 +1128,12 @@ def trove():
 BOOK_ELSEWHERE = ("reprint", "duplicate-in-read", "split-moved")
 
 
+def book_length(printed, estimate, split, rows, held):
+    """How many puzzles a book prints: its measured count, which a misnumbered read never raises; with none,
+    the estimate, or past it the most its reads `split`, its report's `rows` or the `held` positions prove."""
+    return printed or max([estimate or 0, split, *(n for n in rows if isinstance(n, int)), *held])
+
+
 def books():
     import acquire_book
     import book_queue
@@ -1160,9 +1167,7 @@ def books():
             report_deferred = media_manifest.on_media(report_path) and downloads.disk_missing()
         rows = {r.get("book_number"): r for r in report.get("puzzles", [])}
         split = (reads.get(ident) or {}).get("found") or 0
-        # The measured count, else the estimate; a read or a filed puzzle past it proves more exist.
-        count = max([b.get("printed_count") or est.get(ident) or 0, split]
-                    + [n for n in rows if isinstance(n, int)] + list(got))
+        count = book_length(b.get("printed_count"), est.get(ident), split, rows, got)
         if not count:
             unmeasured.append(ident)
         due = book_queue.due(ident)
