@@ -1,0 +1,34 @@
+# A job's state between runs: saved under <prefix><run id>, and the older saves deleted, as
+# only the newest is ever restored. The caller restores with key <prefix><run id> and
+# restore-keys <prefix>, and the same path.
+name: Save run state
+description: Save paths to actions/cache under a new key and delete the older saves
+inputs:
+  path:
+    description: The paths, one a line, spelled as the restore spells them
+    required: true
+  prefix:
+    description: The key without the run id, ending in "-"
+    required: true
+  prune:
+    description: '"newest" keeps the newest of the prefix; "superseded" prunes against this run''s save (tools/prune_caches.py)'
+    default: newest
+runs:
+  using: composite
+  steps:
+    - uses: actions/cache/save@v5
+      with:
+        path: ${{ inputs.path }}
+        key: ${{ inputs.prefix }}${{ github.run_id }}
+    - name: Delete the older saves
+      if: "!cancelled() && inputs.prune == 'newest'"
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: python3 tools/prune_caches.py newest "${{ inputs.prefix }}"
+    - name: Delete the older saves
+      if: "!cancelled() && inputs.prune == 'superseded'"
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: python3 tools/prune_caches.py superseded "${{ inputs.prefix }}$GITHUB_RUN_ID"

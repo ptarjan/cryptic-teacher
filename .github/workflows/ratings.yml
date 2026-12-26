@@ -120,17 +120,12 @@ jobs:
           tools/ci_commit.sh --staged "daily ratings"
       - name: Save the run state
         if: "!cancelled()"
-        uses: actions/cache/save@v5
+        uses: ./.github/actions/save-state
         with:
+          prefix: ratings-state-
           path: |
             ~/.cache/cryptic-progress-rows.json
             .git/ct-rows.sqlite*
-          key: ratings-state-${{ github.run_id }}
-      - name: Delete the older saves of the run state
-        if: "!cancelled()"
-        shell: bash
-        run: |
-          python3 tools/prune_caches.py newest ratings-state-
       - name: Push, rebasing when master moved
         shell: bash
         run: |

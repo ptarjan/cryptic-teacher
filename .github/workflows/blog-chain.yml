@@ -73,16 +73,12 @@ jobs:
           key: blog-${{ matrix.blog }}-${{ github.run_id }}
           restore-keys: blog-${{ matrix.blog }}-
       - name: Seed evicted posts from the draft release asset
-        shell: bash
-        run: |
-          [ ! -d "$CT_DOWNLOADS/$BLOG/posts" ] || exit 0
-          id=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq \
-            "[[.[] | select(.tag_name==\"ci-cache-seeds\")][0].assets[] | select(.name==\"$BLOG-seed.tgz\" or .name==\"next-$BLOG-seed.tgz\")] | sort_by(.name != \"$BLOG-seed.tgz\") | .[0].id // empty")
-          [ -n "$id" ] || { echo "::error::no post seed asset for $BLOG"; exit 1; }
-          mkdir -p "$CT_DOWNLOADS/$BLOG"
-          gh api -H "Accept: application/octet-stream" "repos/$GITHUB_REPOSITORY/releases/assets/$id" > /tmp/posts.tgz
-          tar -xzf /tmp/posts.tgz -C "$CT_DOWNLOADS/$BLOG"
-          rm /tmp/posts.tgz
+        uses: ./.github/actions/seed-cache
+        with:
+          asset: ${{ matrix.blog }}-seed.tgz
+          folder: /tmp/cryptic-downloads/${{ matrix.blog }}
+          required: true
+          unless-dir: /tmp/cryptic-downloads/${{ matrix.blog }}/posts
       - name: Restore the Telegraph's calendar
         if: matrix.paper == 'telegraph'
         uses: actions/cache/restore@v5
@@ -105,18 +101,12 @@ jobs:
           key: blogchain-${{ matrix.paper }}-${{ github.run_id }}
           restore-keys: blogchain-${{ matrix.paper }}-
       - name: Seed an empty state from the draft release asset
-        id: seed
         if: steps.state.outputs.cache-matched-key == ''
-        shell: bash
-        run: |
-          id=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq \
-            "[.[] | select(.tag_name==\"ci-cache-seeds\")][0].assets[] | select(.name==\"$PAPER-chain-seed.tgz\") | .id")
-          [ -n "$id" ] || { echo "::error::no chain seed asset for $PAPER"; exit 1; }
-          gh api -H "Accept: application/octet-stream" "repos/$GITHUB_REPOSITORY/releases/assets/$id" > /tmp/seed.tgz
-          mkdir -p "$CT_DOWNLOADS"
-          tar -xzf /tmp/seed.tgz -C "$CT_DOWNLOADS"
-          rm /tmp/seed.tgz
-          echo "seeded=1" >> "$GITHUB_OUTPUT"
+        uses: ./.github/actions/seed-cache
+        with:
+          asset: ${{ matrix.paper }}-chain-seed.tgz
+          folder: /tmp/cryptic-downloads
+          required: true
       - name: Build the manifests
         shell: bash
         run: |
@@ -157,8 +147,9 @@ jobs:
           git log --format='%h %s' origin/master..HEAD | head -20
       - name: Save the chain's state
         if: "!cancelled()"
-        uses: actions/cache/save@v5
+        uses: ./.github/actions/save-state
         with:
+          prefix: blogchain-${{ matrix.paper }}-
           path: |
             /tmp/cryptic-downloads/${{ matrix.blog }}/parsed.jsonl
             /tmp/cryptic-downloads/${{ matrix.blog }}/grids.jsonl
@@ -167,12 +158,6 @@ jobs:
             /tmp/cryptic-downloads/${{ matrix.blog }}/categories.json
             /tmp/cryptic-downloads/${{ matrix.blog }}/posts_read.jsonl
             /tmp/cryptic-downloads/times-listing
-          key: blogchain-${{ matrix.paper }}-${{ github.run_id }}
-      - name: Delete the older saves of the state
-        if: "!cancelled()"
-        shell: bash
-        run: |
-          python3 tools/prune_caches.py newest "blogchain-$PAPER-"
       - name: Push, rebasing when master moved
         if: "!cancelled() && !(github.event_name == 'workflow_dispatch' && !inputs.push)"
         shell: bash

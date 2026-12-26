@@ -1,0 +1,63 @@
+# After a fetch into a cache folder that tools/cache_delta.py noted before it: the new files
+# go up as an artifact (the home server's cache-sync unit lands them on the media disk and
+# deletes it), the folder is saved to actions/cache when it gained anything, and a run that
+# seeded brings the seed asset up to its cache.
+name: Publish a fetch cache
+description: Upload a fetch's new cache files, save the cache, refresh its seed
+inputs:
+  folder:
+    description: The cache folder, spelled as the restore spells it (the path is part of the cache's version)
+    required: true
+  artifact:
+    description: The artifact's name
+    required: true
+  key:
+    description: The key the cache is saved under
+    required: true
+  seed-asset:
+    description: The asset of ci-cache-seeds a seeded run replaces
+    required: true
+  seeded:
+    description: The seed-cache step's output
+    default: ""
+  prune:
+    description: A key prefix whose older saves are deleted after a save; empty deletes none
+    default: ""
+runs:
+  using: composite
+  steps:
+    - name: Stage the new cache files
+      id: new
+      shell: bash
+      env:
+        FOLDER: ${{ inputs.folder }}
+      run: python3 tools/cache_delta.py new "$FOLDER" /tmp/cache-new
+    - name: Upload the new cache files
+      if: steps.new.outputs.count != '0'
+      uses: actions/upload-artifact@v5
+      with:
+        name: ${{ inputs.artifact }}
+        path: /tmp/cache-new
+        retention-days: 90
+        if-no-files-found: error
+    - name: Save the cache
+      if: steps.new.outputs.count != '0' || inputs.seeded == '1'
+      uses: actions/cache/save@v5
+      with:
+        path: ${{ inputs.folder }}
+        key: ${{ inputs.key }}
+    - name: Bring the seed asset up to the cache
+      if: inputs.seeded == '1'
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        ASSET: ${{ inputs.seed-asset }}
+        FOLDER: ${{ inputs.folder }}
+      run: python3 tools/refresh_seed.py "$ASSET" "$FOLDER"
+    - name: Delete the older saves of the cache
+      if: (steps.new.outputs.count != '0' || inputs.seeded == '1') && inputs.prune != ''
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        PREFIX: ${{ inputs.prune }}
+      run: python3 tools/prune_caches.py newest "$PREFIX"

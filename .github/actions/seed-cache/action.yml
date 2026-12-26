@@ -1,0 +1,48 @@
+# A cache the runner no longer holds (first run, or evicted) is filled from an asset of the
+# draft release ci-cache-seeds (a draft is not public; raw cache contents never go in the
+# repo). The caller's `if` says when the cache is empty.
+name: Seed a cache
+description: Unpack a seed asset of the ci-cache-seeds release into a folder
+inputs:
+  asset:
+    description: The asset's name (next-<name>, a replacement half uploaded, stands in for it)
+    required: true
+  folder:
+    description: Where it is unpacked
+    required: true
+  required:
+    description: '"true" fails the job when there is no such asset; else a warning, and an empty cache'
+    default: "false"
+  unless-dir:
+    description: Seed nothing when this folder exists
+    default: ""
+outputs:
+  seeded:
+    description: '"1" when the asset was unpacked'
+    value: ${{ steps.seed.outputs.seeded }}
+runs:
+  using: composite
+  steps:
+    - id: seed
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        ASSET: ${{ inputs.asset }}
+        FOLDER: ${{ inputs.folder }}
+        REQUIRED: ${{ inputs.required }}
+        UNLESS: ${{ inputs.unless-dir }}
+      run: |
+        [ -z "$UNLESS" ] || [ ! -d "$UNLESS" ] || exit 0
+        id=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq \
+          "[[.[] | select(.tag_name==\"ci-cache-seeds\")][0].assets[] | select(.name==\"$ASSET\" or .name==\"next-$ASSET\")] | sort_by(.name != \"$ASSET\") | .[0].id // empty")
+        if [ -z "$id" ]; then
+          [ "$REQUIRED" != true ] || { echo "::error::no seed asset $ASSET"; exit 1; }
+          echo "::warning::no seed asset $ASSET; starting from an empty cache"
+          exit 0
+        fi
+        mkdir -p "$FOLDER"
+        gh api -H "Accept: application/octet-stream" "repos/$GITHUB_REPOSITORY/releases/assets/$id" > /tmp/seed.tgz
+        tar -xzf /tmp/seed.tgz -C "$FOLDER"
+        rm /tmp/seed.tgz
+        echo "seeded $(find "$FOLDER" -type f | wc -l) files"
+        echo "seeded=1" >> "$GITHUB_OUTPUT"

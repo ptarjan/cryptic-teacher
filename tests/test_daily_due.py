@@ -14,6 +14,7 @@ REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "tools"))
 import daily_due as due
 from _check import quiet_want_got as check, fails
+from _workflow import expanded
 
 
 def at(d, h, m=0):
@@ -54,7 +55,7 @@ check("the outputs the workflow reads", {"units": f" {' '.join(ALL)} ", "mark": 
       out("units", "--manual", "", "--done", ""))
 check("no mark is empty", {"units": " solutions ", "mark": ""}, out("units", "--done", "true"))
 
-yml = (REPO / ".github" / "workflows" / "daily-units.yml").read_text(encoding="utf-8")
+yml = expanded("daily-units.yml")
 check("a dispatch's default is every unit", sorted(ALL),
       sorted(re.search(r"\n        default: (.*)\n", yml).group(1).split()))
 check("the marker is looked up only, and a failed lookup does not stop the run", True,

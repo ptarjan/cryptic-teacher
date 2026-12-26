@@ -21,6 +21,7 @@ import _path  # puts tools/ on sys.path
 
 import prune_caches as P
 from _check import want_got_expected_brackets as check, fails
+from _workflow import expanded
 
 
 A, B, C = "a" * 40, "b" * 40, "c" * 40
@@ -99,7 +100,7 @@ pages = (REPO / ".github" / "workflows" / "pages.yml").read_text(encoding="utf-8
 build_env = re.search(r"\n    env:\n((?:      .*\n)+)    steps:", pages).group(1)
 check("the build job has the token the prune needs", True, "GH_TOKEN: ${{ github.token }}" in build_env)
 check("and the permission to delete caches", True, "\n  actions: write" in pages)
-du = (REPO / ".github" / "workflows" / "daily-units.yml").read_text(encoding="utf-8")
+du = expanded("daily-units.yml")
 check("daily-units may delete caches and prunes the fetchers' state after saving it", (True, True),
       ("\n  actions: write" in du, 'prune_caches.py superseded "fetchers-state-$GITHUB_RUN_ID"' in du))
 

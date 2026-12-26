@@ -241,16 +241,11 @@ jobs:
           [ "$(months)" = "$had" ] || echo "months=1" >> "$GITHUB_OUTPUT"
       - name: Save the blog's months
         if: "!cancelled() && steps.writeups.outputs.months == '1'"
-        uses: actions/cache/save@v5
+        uses: ./.github/actions/save-state
         with:
+          prefix: blog-months-
+          prune: superseded
           path: ~/.cache/cryptic-teacher/tftt
-          key: blog-months-${{ github.run_id }}
-      - name: Delete the older saves of the months
-        if: "!cancelled() && steps.writeups.outputs.months == '1'"
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python3 tools/prune_caches.py superseded "blog-months-$GITHUB_RUN_ID"
       - name: xval-globe
         id: xval
         if: contains(steps.due.outputs.units, ' xval-globe ')
@@ -321,8 +316,10 @@ jobs:
           PUSH_TRIES=8 PUSH_SKIP_CONFLICTS=1 tools/push_checked.sh
       - name: Save the fetchers' caches
         if: "!cancelled() && (contains(steps.due.outputs.units, ' xval-globe ') || contains(steps.due.outputs.units, ' genius ') || contains(steps.due.outputs.units, ' azed '))"
-        uses: actions/cache/save@v5
+        uses: ./.github/actions/save-state
         with:
+          prefix: fetchers-state-
+          prune: superseded
           path: |
             /tmp/cryptic-downloads/genius
             /tmp/cryptic-downloads/andlit-azed
@@ -330,14 +327,6 @@ jobs:
             /tmp/cryptic-downloads/cross-validate
             /tmp/cryptic-downloads/globe-source
             ~/.cache/rapidocr
-          key: fetchers-state-${{ github.run_id }}
-      # Only the newest is ever restored; the older ones would only fill the allowance.
-      - name: Delete the older saves of the fetchers' caches
-        if: "!cancelled() && (contains(steps.due.outputs.units, ' xval-globe ') || contains(steps.due.outputs.units, ' genius ') || contains(steps.due.outputs.units, ' azed '))"
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python3 tools/prune_caches.py superseded "fetchers-state-$GITHUB_RUN_ID"
       # Last, so a stale series never holds back the solutions' push. Red is the alert.
       - name: series-health
         id: health

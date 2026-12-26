@@ -56,23 +56,13 @@ jobs:
       - name: Seed an empty cache from the draft release asset
         id: seed
         if: steps.cache.outputs.cache-hit == '' && steps.cache.outputs.cache-matched-key == ''
-        shell: bash
-        run: |
-          id=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq \
-            '[[.[] | select(.tag_name=="ci-cache-seeds")][0].assets[] | select(.name=="telegraph-source-seed.tgz" or .name=="next-telegraph-source-seed.tgz")] | sort_by(.name != "telegraph-source-seed.tgz") | .[0].id // empty')
-          [ -n "$id" ] || { echo "::warning::no seed asset; starting from an empty cache"; exit 0; }
-          mkdir -p "$CACHE_DIR"
-          gh api -H "Accept: application/octet-stream" "repos/$GITHUB_REPOSITORY/releases/assets/$id" > /tmp/seed.tgz
-          tar -xzf /tmp/seed.tgz -C "$CACHE_DIR"
-          rm /tmp/seed.tgz
-          echo "seeded $(find "$CACHE_DIR" -type f | wc -l) files"
-          echo "seeded=1" >> "$GITHUB_OUTPUT"
+        uses: ./.github/actions/seed-cache
+        with:
+          asset: telegraph-source-seed.tgz
+          folder: ${{ env.CACHE_DIR }}
       - name: List the cache before
         shell: bash
-        run: |
-          mkdir -p "$CACHE_DIR"
-          (cd "$CACHE_DIR" && find . -type f | sort) > /tmp/cache-before.txt
-          wc -l < /tmp/cache-before.txt
+        run: python3 tools/cache_delta.py before "$CACHE_DIR" --names
       - name: Fetch every hole, commit each new puzzle
         shell: bash
         run: |
@@ -81,37 +71,14 @@ jobs:
           python3 tools/fetch_telegraph.py --holes all --budget-seconds 2700 || rc=$?
           tools/ci_commit.sh "Daily bucket:telegraph"
           echo "fetch_rc=$rc" >> "$GITHUB_ENV"
-      - name: Stage the new cache files
-        id: new
-        shell: bash
-        run: |
-          (cd "$CACHE_DIR" && find . -type f | sort) > /tmp/cache-after.txt
-          mkdir -p /tmp/cache-new
-          comm -13 /tmp/cache-before.txt /tmp/cache-after.txt | while read -r f; do
-            mkdir -p "/tmp/cache-new/$(dirname "$f")"
-            cp "$CACHE_DIR/$f" "/tmp/cache-new/$f"
-          done
-          n=$(find /tmp/cache-new -type f | wc -l)
-          echo "new cache files: $n"
-          echo "count=$n" >> "$GITHUB_OUTPUT"
-      - name: Upload the new cache files
-        if: steps.new.outputs.count != '0'
-        uses: actions/upload-artifact@v5
+      - name: Publish the new cache files
+        uses: ./.github/actions/publish-cache
         with:
-          name: cache-telegraph-source-${{ github.run_id }}
-          path: /tmp/cache-new
-          retention-days: 90
-          if-no-files-found: error
-      - name: Save the cache
-        if: steps.new.outputs.count != '0' || steps.seed.outputs.seeded == '1'
-        uses: actions/cache/save@v5
-        with:
-          path: /tmp/cryptic-downloads/telegraph-source
+          folder: ${{ env.CACHE_DIR }}
+          artifact: cache-telegraph-source-${{ github.run_id }}
           key: telegraph-source-${{ github.run_id }}
-      - name: Bring the seed asset up to the cache
-        if: steps.seed.outputs.seeded == '1'
-        shell: bash
-        run: python3 tools/refresh_seed.py telegraph-source-seed.tgz "$CACHE_DIR"
+          seed-asset: telegraph-source-seed.tgz
+          seeded: ${{ steps.seed.outputs.seeded }}
       - name: Push, rebasing when master moved
         shell: bash
         run: |

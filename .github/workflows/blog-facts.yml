@@ -168,19 +168,14 @@ jobs:
           tools/ci_commit.sh --staged "daily blog-facts"
       - name: Save the run state
         if: "!cancelled()"
-        uses: actions/cache/save@v5
+        uses: ./.github/actions/save-state
         with:
+          prefix: blogfacts-state-
           path: |
             /tmp/cryptic-downloads/blog_facts_cache
             /tmp/ct-blogfacts-state
             .git/ct-rows.sqlite*
             .git/ct-letter-facts.sqlite*
-          key: blogfacts-state-${{ github.run_id }}
-      - name: Delete the older saves of the run state
-        if: "!cancelled()"
-        shell: bash
-        run: |
-          python3 tools/prune_caches.py newest blogfacts-state-
       - name: Push, rebasing when master moved
         shell: bash
         run: |

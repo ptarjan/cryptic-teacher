@@ -19,6 +19,7 @@ os.chdir(REPO)
 import _path  # puts tools/ on sys.path
 import daily_units as du
 from _check import got_want_wanted_line as check, fails
+from _workflow import expanded
 
 
 class Ledger:
@@ -48,10 +49,10 @@ for f in du.SLOW_FETCHERS:
 # The TLS's newest issue is looked for in CI, beside its backfill, and not here.
 check("fetch:tls_puzzles is not planned locally", "fetch:tls_puzzles" in keys, False)
 check("tls-backfill.yml runs tls_puzzles --latest",
-      "tools/tls_puzzles.py --latest" in (REPO / ".github" / "workflows" / "tls-backfill.yml").read_text(), True)
+      "tools/tls_puzzles.py --latest" in expanded("tls-backfill.yml"), True)
 # The steps .github/workflows/daily-units.yml took over (2026-11-15) run there and
 # nowhere in daily_update.sh, so none runs twice.
-units_yml = (REPO / ".github" / "workflows" / "daily-units.yml").read_text()
+units_yml = expanded("daily-units.yml")
 daily_sh = (REPO / "tools" / "daily_update.sh").read_text()
 for step in ["fetch_puzzle.py --refresh-unsolved", "fetch_observer.py --refresh-unsolved",
              "fetch_privateeye.py --refresh-unsolved", "fetch_privateeye.py --backfill-dates",
@@ -62,7 +63,7 @@ for step in ["fetch_puzzle.py --refresh-unsolved", "fetch_observer.py --refresh-
            and (step.split()[-1] in ln or step.endswith(".py"))], [])
 # bucket:telegraph (2026-11-15) runs in telegraph-bucket.yml and nowhere else; its raw cache
 # comes back to the media disk by the add-only cache-sync unit.
-bucket_yml = (REPO / ".github" / "workflows" / "telegraph-bucket.yml").read_text()
+bucket_yml = expanded("telegraph-bucket.yml")
 check("fetch_telegraph.py --holes all runs in telegraph-bucket.yml", "tools/fetch_telegraph.py --holes all" in bucket_yml, True)
 check("fetch_telegraph.py --holes is not run by daily_update.sh",
       [ln for ln in daily_sh.splitlines() if "fetch_telegraph.py" in ln and "--holes" in ln and not ln.lstrip().startswith("#")], [])
@@ -74,7 +75,7 @@ check("telegraph-bucket.yml uploads the artifact cache-sync lands", "cache-teleg
 import cache_sync
 # The fifteensquared fetches of the ft, azed and genius units (2026-11-15) run in
 # fifteensquared-fetch.yml; the filers stay in the units (desktop search/OCR, media-disk copies).
-fsq_yml = (REPO / ".github" / "workflows" / "fifteensquared-fetch.yml").read_text()
+fsq_yml = expanded("fifteensquared-fetch.yml")
 for cat in ('--category FT', '--category Azed', '--category "Guardian Genius"'):
     check(f"fifteensquared-fetch.yml fetches {cat}", cat in fsq_yml, True)
 check("fetch_fifteensquared.py is not run by daily_update.sh",
@@ -86,13 +87,13 @@ check("the ft unit still files; azed, genius and xval:globe left for CI", [f"uni
 check("every unit logs its wall time", "unit-time $key" in daily_sh, True)
 # The blog fetches (posts, and the Times comments) run in blog-fetch.yml; the parse, grid
 # rebuild and filing of blog:times and blog:telegraph run in blog-chain.yml.
-blog_yml = (REPO / ".github" / "workflows" / "blog-fetch.yml").read_text()
+blog_yml = expanded("blog-fetch.yml")
 check("blog-fetch.yml fetches both blogs", "blog: [timesforthetimes, bigdave44]" in blog_yml, True)
 check("blog-fetch.yml uploads the artifact cache-sync lands", "cache-${{ matrix.blog }}-${{ github.run_id }}" in blog_yml, True)
 check("blog:times and blog:telegraph are not units any more",
       [k for k in ("blog:times", "blog:telegraph") if k in [p[0] for p in du.PHASES]], [])
 check("daily_update.sh has no unit_blog_* function", "unit_blog_" in daily_sh, False)
-chain_yml = (REPO / ".github" / "workflows" / "blog-chain.yml").read_text()
+chain_yml = expanded("blog-chain.yml")
 check("blog-chain.yml runs both chains", all(s in chain_yml for s in ("file_times_puzzles.py", "file_telegraph_puzzles.py", "times_grids.py")), True)
 check("fetch_wp_blog.py is not run by daily_update.sh",
       [ln for ln in daily_sh.splitlines() if "fetch_wp_blog.py" in ln and not ln.lstrip().startswith("#")], [])
@@ -109,7 +110,7 @@ check("a post is never merged", cache_sync.merged("posts/1.json", b'{"a": 1}', b
 check("cache_sync mirrors the telegraph-source folder", cache_sync.CACHES["telegraph-source"], cache_sync.downloads.TELEGRAPH)
 check("slow fetchers stay out of after_tick's FETCHERS", set(du.SLOW_FETCHERS) & set(du.FETCHERS), set())
 # The CI fetchers run in .github/workflows/fetch-puzzles.yml and nowhere else.
-workflow = (REPO / ".github" / "workflows" / "fetch-puzzles.yml").read_text()
+workflow = expanded("fetch-puzzles.yml")
 for f in du.CI_FETCHERS:
     check(f"fetch:{f} is not planned locally", f"fetch:{f}" in keys, False)
     check(f"{f} is in fetch-puzzles.yml", f in workflow, True)
