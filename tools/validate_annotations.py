@@ -662,9 +662,9 @@ def check_bare_signal_where_unsignalled(style, pid, tag, ann, errors, warnings):
 
 
 def preamble_flag_refused(puzzle, entry):
-    """Whether `entry`'s hint leaves its definition to a preamble that does not supply it (preamble_grants). An
-    authored puzzle and one with no preamble are left to the checks of their own."""
-    return ((entry.get("annotation") or {}).get("definedByPreamble") is True and bool(puzzle.get("preamble"))
+    """Whether `entry`'s hint leaves its definition to a preamble or theme clue that does not supply it
+    (preamble_grants). An authored puzzle and one with neither are left to the checks of their own."""
+    return ((entry.get("annotation") or {}).get("definedByPreamble") is True and bool(theme_source(puzzle))
             and not is_authored(puzzle)
             and not preamble_grants.allows(puzzle, preamble_grants.NO_DEFINITION, entry_id(entry)))
 
@@ -716,13 +716,13 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
                               f"{_uncovered_hint(key, ann, clue)}")
         # A themed answer the puzzle's preamble defines ("the unclued answers
         # are birds") has no definition in its clue. Only a puzzle that prints
-        # a preamble can say so, and the flag replaces the definition rather
-        # than sitting beside one.
+        # a preamble, or names the clue stating its theme, can say so, and the
+        # flag replaces the definition rather than sitting beside one.
         if "definedByPreamble" in ann:
             if ann["definedByPreamble"] is not True:
                 errors.append(f"{tag}: definedByPreamble is true or absent, "
                               f"never {ann['definedByPreamble']!r}")
-            elif not puzzle.get("preamble"):
+            elif not theme_source(puzzle):
                 errors.append(f"{tag}: definedByPreamble, but the puzzle has no "
                               f"preamble to define it. Write the clue's definition as "
                               f"`def` and drop the flag; if no clue word defines it, the "
@@ -741,7 +741,7 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
                 # reason FLAG_REFUSAL_REASON): a warning until the redo lands, so CI stays green.
                 (warnings if queued_outside_era(puzzle.get("id"), tag, flag) else errors).append(msg)
         if preamble_flag_refused(puzzle, e):
-            msg = (f"{tag}: definedByPreamble is not allowed for this clue: the preamble, as read in the puzzle's "
+            msg = (f"{tag}: definedByPreamble is not allowed for this clue: {theme_source(puzzle)}, as read in the puzzle's "
                    f"preambleGrants, does not say it lacks a definition. Find the defining word and write it as `def`")
             (warnings if queued_outside_era(puzzle.get("id"), tag, "definedByPreamble") else errors).append(msg)
         if "wordplayOnly" in ann and style.allows_flag("wordplayOnly"):

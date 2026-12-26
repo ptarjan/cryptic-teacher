@@ -548,13 +548,13 @@ def mend_clues(puzzle, rewriting=(), path=None):
 
 def drop_spare_preamble_flag(new, puzzle):
     """`new` without a `definedByPreamble` it gives beside a definition, in a puzzle that
-    prints no preamble: the clue defines the answer, so the flag is spare, and the validator
+    prints no preamble and names no theme clue: the clue defines the answer, so the flag is spare, and the validator
     would refuse it ("definedByPreamble, but the puzzle has no preamble", the audit's 10-30
-    cause: 17 sessions). Unambiguous, so mended here instead of sent back. A puzzle with a
-    preamble, or one not given, is left to the validator; a flag with no definition is the
+    cause: 17 sessions). Unambiguous, so mended here instead of sent back. A puzzle with
+    either, or one not given, is left to the validator; a flag with no definition is the
     preamble we lack and stays (puzzle_worker.sh holds the puzzle for it)."""
     if (isinstance(new, dict) and isinstance(puzzle, dict) and "entries" in puzzle
-            and not puzzle.get("preamble") and new.get("definedByPreamble") is True
+            and not puzzle.get("preamble") and not puzzle.get("themeClue") and new.get("definedByPreamble") is True
             and new.get("definitions")):
         return {k: v for k, v in new.items() if k != "definedByPreamble"}
     return new

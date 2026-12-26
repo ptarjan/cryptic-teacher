@@ -4,7 +4,8 @@
     python3 tools/file_preambles.py [--dry-run] [ID ...]
 
 tools/data/preambles.json holds, per puzzle id, the `preamble` (and/or the
-`themeClue`) to put on its file, with the `source` it was read from, and
+`themeClue`, with the `preambleGrants` that quote it: tools/preamble_grants.py)
+to put on its file, with the `source` it was read from, and
 `cluesUnplaced` for a prize whose clues carry no grid numbers (fetch_puzzle.convert
 reads it too). A themed
 puzzle filed from a blog post or a page that left the paper's note off cannot
@@ -39,9 +40,9 @@ DATA = puzzle_paths.ROOT / "tools" / "data" / "preambles.json"
 
 
 def apply(puzzle, row):
-    """`puzzle` with `row`'s preamble and themeClue on it, and whether it changed."""
+    """`puzzle` with `row`'s preamble, themeClue and preambleGrants on it, and whether it changed."""
     out = dict(puzzle)
-    for key in ("preamble", "themeClue"):
+    for key in ("preamble", "themeClue", "preambleGrants"):
         if row.get(key):
             out[key] = row[key]
     if row.get("cluesUnplaced"):

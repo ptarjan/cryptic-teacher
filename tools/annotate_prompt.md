@@ -190,7 +190,7 @@ A note keyed by a word `wp` does not write (a joining "with", "by", "company") i
 - **Defined by the preamble**: an answer the preamble defines (a theme list) has no
   `def`: set `"definedByPreamble": true`, only where the clue has no defining word and the
   puzzle's `preambleGrants` (what its preamble allows, and to which clues) says `noDefinition`. A puzzle
-  file with no `preamble` still takes the flag for such a clue (never a made-up `def`): the
+  file with no `preamble` and no `themeClue` still takes the flag for such a clue (never a made-up `def`): the
   check then says the puzzle is held for its preamble; end the run, do not search or withdraw.
 - **Wordplay only** (old Times clues such as "Charles X" = CHAS + TEN), only when your puzzle file
   has `"flagsAllowed": ["wordplayOnly"]`. Where it has `flagsRefused`, never set the flag: a clue
@@ -247,7 +247,8 @@ the indicators and `misdirectedWord` are then words of that clue, and nothing is
 Never write a `printedClue` to move a clue. Each printed clue belongs to one answer; no `wordplaySwap` or `definitionSwap` is needed.
 
 Letters the puzzle's preamble supplies are a bare piece with no clue words: `[can]LOO + E`.
-A puzzle's `themeClue` names the clue that states its theme; treat it as a preamble.
+A puzzle's `themeClue` names the clue that states its theme; treat it as a preamble. Its `preambleGrants` name
+the clues with no definition; every other clue needs its `def`.
 
 A redacted word of a clue is printed as a run of `$`, one mark a letter (Genius 265's D-notice: "Gross, $$$$ $$ $$$
 live bird"). The words under it are not in any copy; the likeliest word is for you to work out from the answer and the wordplay. Quote the run

@@ -1310,8 +1310,9 @@ worker_only_blanks() {   # id vlog
 
 # Mark $1, discarded, as awaiting the preamble its entries $2 need
 # (tools/await_preamble.py), and commit and push that, so neither picker sends
-# it again until a preamble is filed. When any step fails it is parked on its
-# inputs instead (tools/failed_inputs.py).
+# it again until a preamble is filed. When any step fails, or the mark is not in
+# the file afterwards, it is parked on its inputs instead (tools/failed_inputs.py):
+# a puzzle neither held nor parked is picked and paid for again on every pass.
 worker_await_preamble() {   # id entries
   local id="$1" out
   local -a specs
@@ -1322,12 +1323,19 @@ worker_await_preamble() {   # id entries
       if git diff --cached --quiet -- "${specs[@]}"; then
         # Already marked: a sibling run of the same puzzle, picked before the
         # mark landed, committed it first (11-01 nation-3403, sundaytel-2776).
+        # Only the committed file's own mark says so.
+        if git grep -q --cached '"awaitsPreamble": true' -- "$(puzzle_spec "$id")"; then
+          index_unlock
+          echo "  [$id] awaits its preamble ($2), marked already"
+          return 0
+        fi
         index_unlock
-        echo "  [$id] awaits its preamble ($2), marked already"
+        out="marking it changed nothing, and its committed file holds no mark"
+      elif worker_commit "Await the preamble for $id"$'\n\n'"Its annotation left $2 to a preamble the puzzle does not hold, and failed on nothing else." \
+        "${specs[@]}"; then
+        echo "  [$id] awaits its preamble ($2)"
         return 0
       fi
-      worker_commit "Await the preamble for $id"$'\n\n'"Its annotation left $2 to a preamble the puzzle does not hold, and failed on nothing else." \
-        "${specs[@]}" && { echo "  [$id] awaits its preamble ($2)"; return 0; }
     else
       git reset -q -- "${specs[@]}"
       index_unlock
@@ -1336,7 +1344,7 @@ worker_await_preamble() {   # id entries
   fi
   alert "$WORKER_JOB could not mark $id as awaiting its preamble ($2), so it is parked on its inputs instead: $(printf '%s' "$out" | tail -3)"
   python3 tools/failed_inputs.py record annotate "$id" --judged \
-    --reason "definedByPreamble ($2), but the puzzle has no preamble" || true
+    --reason "definedByPreamble ($2), but the puzzle could not be marked as awaiting its preamble" || true
 }
 
 # A run the API refused outright ("safeguards flagged this message",

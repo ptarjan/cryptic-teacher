@@ -1094,10 +1094,10 @@ def committed_copy(puzzle):
 
 
 def keep_reading(old, puzzle):
-    """Give `puzzle` the held file's `preambleGrants` while its preamble is the one they were read from."""
+    """Give `puzzle` the held file's `preambleGrants` while its preamble and theme clue are the ones they were read from."""
     if old is None or "preambleGrants" not in old:
         return
-    if puzzle.get("preamble") == old.get("preamble"):
+    if all(puzzle.get(k) == old.get(k) for k in ("preamble", "themeClue")):
         puzzle.setdefault("preambleGrants", old["preambleGrants"])
     elif puzzle.get("preambleGrants") == old["preambleGrants"]:
         puzzle.pop("preambleGrants")
@@ -1178,9 +1178,9 @@ def write_puzzle_file(path, puzzle, generator=None, dry_run=False, awaits=True):
     # The setter's instructions recorded for this puzzle (PREAMBLE_ROWS) go on
     # whatever rewrites it: a page reader brings clues and no preamble.
     if corpus and not puzzle.get("preamble"):
-        noted = PREAMBLE_ROWS.get(puzzle["id"], {}).get("preamble")
-        if noted:
-            puzzle = {**puzzle, "preamble": noted}
+        row = PREAMBLE_ROWS.get(puzzle["id"], {})
+        puzzle = {**puzzle, **{k: row[k] for k in ("preamble", "themeClue", "preambleGrants")
+                               if row.get(k) and not puzzle.get(k)}}
     # A paper's publishing notes in the preamble go, and its erratum fixes
     # its clue, whoever wrote the file: tools/boilerplate.py, tools/errata.py.
     boilerplate.apply(puzzle)

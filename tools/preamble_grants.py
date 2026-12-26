@@ -12,6 +12,11 @@ it can cover, for a preamble that counts its clues and does not say which. Every
 the strict rules. `[]` is a preamble that was read and grants nothing; no key is one not read yet,
 which grants nothing either.
 
+A puzzle that prints no preamble but names the clue stating its theme (`themeClue`) may carry grants
+too, filed by hand (a row of tools/data/preambles.json). A clue only hints at its theme, so these are
+held tighter: `words` are the theme clue's own, `clues` lists by id every clue covered, never a whole
+direction or none, and `noDefinition` is all it can grant.
+
 The readings are made apart from the hints: tools/read_preamble.py asks a run of its own before
 the first hint is written, apply_annotations refuses the key in a run's answers, and
 validate_committed.check_hand_filed_unchanged refuses a run that edits it. They stay on the puzzle,
@@ -243,13 +248,34 @@ def over(puzzle, by_kind):
     return out
 
 
+def theme_problems(puzzle):
+    """What is wrong with grants that quote the clue `themeClue` names, on a puzzle with no preamble."""
+    theme = puzzle["themeClue"]
+    ids = {entry_id(e): e for e in puzzle.get("entries") or []}
+    text = " ".join(str((ids.get(theme, {}).get("clue") or {}).get("text") or "").split())
+    out = []
+    for g in puzzle["preambleGrants"]:
+        words = " ".join(str(g.get("words") or "").split())
+        if len(words) < 8 or words not in text:
+            out.append(f"preambleGrants: {g.get('words')!r} is not words of the theme clue {theme}; quote it verbatim")
+        if g["grants"] != [NO_DEFINITION]:
+            out.append(f"preambleGrants: a theme clue grants {NO_DEFINITION} and nothing else, not {', '.join(g['grants'])}")
+        if not g.get("clues"):
+            out.append("preambleGrants: a grant quoting a theme clue names by id every clue it covers")
+        out += [f"preambleGrants: {c} is no clue a theme clue can cover: name each by its id"
+                for c in g.get("clues") or [] if c not in ids]
+    return out
+
+
 def problems(puzzle):
     """What is wrong with the reading itself: words the preamble does not print, a clue the puzzle
-    does not have, grants with no preamble."""
+    does not have, grants with neither a preamble nor a theme clue to quote."""
     grants = puzzle.get("preambleGrants")
     if grants is None:
         return []
     preamble = " ".join(str(puzzle.get("preamble") or "").split())
+    if not preamble and puzzle.get("themeClue"):
+        return theme_problems(puzzle)
     if not preamble:
         return ["preambleGrants, but the puzzle has no preamble"]
     ids = {entry_id(e) for e in puzzle.get("entries") or []}

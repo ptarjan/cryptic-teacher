@@ -522,6 +522,10 @@ tree.
   not which). `letters` on a `letterStep` says which letters, when not one. `[]`: read, grants nothing; absent:
   not read yet, strict. `tools/read_preamble.py` reads a new preamble before its puzzle is hinted; a person may
   file or correct one. An annotator may not (`check_hand_filed_unchanged`). `tools/preamble_grants.py` reads it.
+  On a puzzle with a `themeClue` and no preamble a person files them, in the puzzle's row of
+  `tools/data/preambles.json`, and they are held tighter: `words` quotes the theme clue, `clues` names every
+  clue covered by its id (never `across`, `down` or no `clues` at all), and only `noDefinition`
+  is granted.
 - `"device": true` on an indicator-less op: stamped by code (never the annotator) where `preambleGrants` signs
   the op for that clue, or, under a `letterStep`, on a deletion taking only bare letters or a container holding
   them (`validate_shape_ops.letter_step_ops`, `letter_step_allowed`), in `wordplay` and each `alsoWordplay` route. `check_device_ops` refuses it anywhere else.
@@ -561,7 +565,7 @@ tree.
   puzzle through `puzzle_as_read`), which hands it the clue it is solved from. `tools/apply_solution.py` lets a fill state a
   definition found at an end of any covered clue of that letter count, no two answers taking one clue.
 - `"definedByPreamble": true` replaces `definitions` on an answer the preamble
-  defines and the clue does not. It is valid only where `preambleGrants` gives
+  (or the theme clue) defines and the clue does not. It is valid only where `preambleGrants` gives
   the clue `noDefinition`, and never beside `definitions`.
 - `"wordplayOnly": true` replaces `definitions` on a clue with no defining word
   at all (old Times clues: "Charles X" = CHAS + TEN). The validator accepts it
@@ -581,8 +585,12 @@ tree.
   review, after reading the puzzle. The annotator sees it and may not set,
   change or drop it: apply_annotations refuses the key and
   `check_hand_filed_unchanged` refuses a file whose value differs from HEAD's.
-  It counts as a preamble in one rule only. A block with no `clueFragment`,
-  letters the theme supplies, is allowed, and that clue is their source.
+  It counts as a preamble in two rules only. A block with no `clueFragment`,
+  letters the theme supplies, is allowed, and that clue is their source. And
+  `preambleGrants` may quote it, so the clues they name may be `definedByPreamble`;
+  the `themeClue` alone leaves every clue needing its definition. Such a puzzle never
+  takes `awaitsPreamble`: a run refused for a missing grant is parked on its inputs,
+  which filing the grant changes.
   `puzzle_integrity.check_theme_clue` requires an entry of the puzzle with
   clue words. A clues-only record may carry it under the id its printed
   number will take, and `clues_only.promote` copies it onto the grid puzzle.

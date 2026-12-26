@@ -2,7 +2,8 @@
 # Fixture-only checks for the device-specific allowances the Genius specials needed:
 # a linked answer counted light by light when one light is altered (80, 93), a whole-word
 # replacement only where the preamble says so (105, 212), digits stated by a preamble (204),
-# a definition anywhere in a clue where the preamble says (99), and preambleGrants quoting a themeClue (cyclops-216).
+# a definition anywhere in a clue where the preamble says (99), and how narrowly preambleGrants may quote a
+# themeClue (cyclops-216): its words, clues named by id, noDefinition alone.
 #
 #     python3 tests/test_genius_format_fixes.py
 import copy
@@ -100,8 +101,24 @@ themed = {"id": "x-3", "themeClue": "2-across", "preambleGrants": [
     "entries": [{"number": 1, "direction": "down", "clue": {"text": "Jerk", "enumeration": "4"}},
                 {"number": 2, "direction": "across", "clue": {"text": "Observer's warning about habitual tendency to 24 25 etc.?",
                                                               "enumeration": "7"}}]}
-same("grants on a puzzle with no preamble are refused, a themeClue notwithstanding",
-     len(preamble_grants.problems(themed)), 1)
+
+
+def theme_grant(**change):
+    grant = {k: v for k, v in {**themed["preambleGrants"][0], **change}.items() if v is not None}
+    return len(preamble_grants.problems({**themed, "preambleGrants": [grant]}))
+
+
+same("a grant may quote the theme clue for the clues it names", theme_grant(), 0)
+same("but only its words", theme_grant(words="words that appear nowhere"), 1)
+same("not another clue's", theme_grant(words="Jerk"), 1)
+same("a grant naming no clue is refused", theme_grant(clues=None), 1)
+same("so is a whole direction", theme_grant(clues=["down"]), 1)
+same("and a clue the puzzle lacks", theme_grant(clues=["9-down"]), 1)
+same("a theme clue grants nothing but noDefinition", theme_grant(grants=["noDefinition", "anagram"]), 1)
+same("with neither preamble nor themeClue grants are refused",
+     len(preamble_grants.problems({k: v for k, v in themed.items() if k != "themeClue"})), 1)
+same("the words of a themeClue the puzzle lacks are no words",
+     len(preamble_grants.problems({**themed, "themeClue": "7-across"})), 1)
 
 if fails:
     print(f"{fails} failed")

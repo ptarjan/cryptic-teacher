@@ -1167,12 +1167,17 @@
           this clue are the wordplay.</p>`)
       });
     } else if (ann.definedByPreamble) {
-      // Nothing in the clue to point at, so the rung tells rather than asks.
+      // Nothing in the clue to point at, so the rung tells rather than asks. A puzzle that
+      // prints no preamble names the clue that states its theme (`themeClue`).
+      const theme = !P.preamble && P.entries.find((x) => `${x.number}-${x.direction}` === P.themeClue);
       steps.push({
         key: "definition",
         label: LABELS.definition,
-        html: `<p>No words in this clue define the answer: the puzzle's preamble
-          does: <q>${esc((P && P.preamble) || "")}</q></p>`
+        html: theme
+          ? `<p>No words in this clue define the answer: the puzzle's theme does, stated in the clue of ${
+            esc(P.themeClue.replace("-across", "A").replace("-down", "D"))}: <q>${escClue(theme.clue.text)}</q></p>`
+          : `<p>No words in this clue define the answer: the puzzle's preamble
+          does: <q>${esc(P.preamble || "")}</q></p>`
       });
     } else if (ann.wordplayOnly && !defs.length) {
       // An old-style clue that is wordplay from end to end: nothing to underline,
@@ -1437,7 +1442,7 @@
       ? `<p class="def-fit"><b class="wt-part">Why that's the answer</b>The whole clue is the definition too:
         read straight, it describes <span class="gives">${esc(word)}</span>.</p>`
       : prose.definitionFit && ann.definedByPreamble
-      ? `<p class="def-fit"><b class="wt-part">Why that's the answer</b>the preamble → <span class="gives">${esc(word)}</span>: ${esc(prose.definitionFit)}</p>`
+      ? `<p class="def-fit"><b class="wt-part">Why that's the answer</b>the ${P.preamble ? "preamble" : "theme"} → <span class="gives">${esc(word)}</span>: ${esc(prose.definitionFit)}</p>`
       : prose.definitionFit
       ? `<p class="def-fit"><b class="wt-part">Why that's the answer</b>${(ann.definitions || []).map((d, k) =>
           `<mark class="${k ? "def2" : "def"}">${escClue(d.text)}</mark>`).join(" and ")

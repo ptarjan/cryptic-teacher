@@ -15,7 +15,9 @@ validator refuses both on a puzzle with no preamble. Another run fails
 the same way, and no change to the clues mends it, so the verdict is kept on
 the puzzle: `awaitsPreamble`. puzzle_integrity.awaits_preamble reads it, the
 index row carries it, and both annotation pickers leave the puzzle out until a
-preamble is filed, when write_puzzle_file drops the flag.
+preamble or a themeClue is filed, when write_puzzle_file drops the flag. A
+puzzle that has either is never marked: what it lacks is a grant
+(tools/preamble_grants.py).
 
 --which reads the file as the run left it, before the burn discards it. It
 lists the entries only when the missing preamble is the run's sole failure:
@@ -86,10 +88,11 @@ def undefined_allowed(puzzle):
 
 def which(path, puzzle):
     """The entries that make the run's file wait for its preamble, or [] when
-    the file fails for anything else too, or has a preamble already. Errors
-    that are only blank clues are ignored (see the module docstring)."""
+    the file fails for anything else too, or has a preamble already, or names
+    the clue that stands in for one. Errors that are only blank clues are
+    ignored (see the module docstring)."""
     tags = left_to_preamble(puzzle)
-    if puzzle.get("preamble") or not tags or undefined_allowed(puzzle):
+    if validate_annotations.theme_source(puzzle) or not tags or undefined_allowed(puzzle):
         return []
     given = puzzle_schema.order(dict(copy.deepcopy(puzzle), preamble=STAND_IN, preambleGrants=STAND_IN_GRANTS))
     # The stand-in grants are ours, so HEAD's file always differs from `given` in them: that refusal is
@@ -157,11 +160,13 @@ def main(argv):
     if undefined_allowed(puzzle):
         print(f"await_preamble: {argv[0]}'s paper printed clues with no definition then (wordplayOnly)", file=sys.stderr)
         return 1
-    if puzzle.get("preamble"):
-        print(f"await_preamble: {argv[0]} holds a preamble already", file=sys.stderr)
+    if validate_annotations.theme_source(puzzle):
+        print(f"await_preamble: {argv[0]} holds a preamble or a themeClue already", file=sys.stderr)
         return 1
     puzzle["awaitsPreamble"] = True
-    write_puzzle_file(path, puzzle)
+    if read_puzzle_file(write_puzzle_file(path, puzzle)).get("awaitsPreamble") is not True:
+        print(f"await_preamble: {argv[0]}: the write dropped the mark", file=sys.stderr)
+        return 1
     print(f"await_preamble: {argv[0]} awaits its preamble")
     list_quoted(argv[0])
     return 0

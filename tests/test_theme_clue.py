@@ -3,6 +3,8 @@
 # puzzle that prints no preamble. It lets a block with no clue words stand as
 # a preamble would, must name a worded entry, re-queues a recorded annotate
 # failure, survives clues-only promotion, and no annotation may set or change it.
+# Grants quoting it let the clues they name go undefined, and no others; a puzzle
+# that has one never awaits a preamble.
 import _path  # puts tools/ on sys.path
 import os
 import sys
@@ -62,6 +64,70 @@ check("integrity refuses an id the puzzle lacks", bool(flags), flags)
 flags = []
 puzzle_integrity.check_theme_clue(puzzle(themeClue="1-across"), flags)
 check("integrity takes a worded entry", not flags, flags)
+
+# An undefined answer needs a grant that names its clue.
+UNDEFINED = annotation.from_model({"wp": "BASS + [zero]O + [on]ON", "definedByPreamble": True,
+                                   "explanation": {"walkthrough": "w"}}, ENTRY)
+GRANT = [{"grants": ["noDefinition"], "clues": ["1-across"], "words": "Instrument: zero"}]
+
+
+def undefined(**top):
+    p = puzzle(**top)
+    p["entries"][0]["annotation"] = copy.deepcopy(UNDEFINED)
+    return p
+
+
+def undefined_errors(p):
+    return [e for e in v.validate_puzzle(p)[1] if "definedByPreamble" in e]
+
+
+got = undefined_errors(undefined(themeClue="1-across", preambleGrants=GRANT))
+check("a clue the theme clue's grant names may be undefined", not got, got)
+got = undefined_errors(undefined(themeClue="1-across", preambleGrants=[{**GRANT[0], "clues": ["2-down"]}]))
+check("a clue it does not name is refused", bool(got) and "1-across" in got[0], got)
+got = undefined_errors(undefined(themeClue="1-across"))
+check("a themeClue with no grant licenses nothing", bool(got), got)
+
+import await_preamble
+lacking = undefined()
+check("the undefined answer is one left to a preamble", await_preamble.left_to_preamble(lacking) == ["1A"])
+check("a puzzle with a themeClue is not read as lacking its preamble",
+      await_preamble.which(Path("t-1.json"), undefined(themeClue="1-across")) == [])
+
+# Marking it fails, and so does a mark the write drops, whatever drops it.
+real_io = await_preamble.puzzle_paths.find, await_preamble.read_puzzle_file, await_preamble.write_puzzle_file
+await_preamble.list_quoted = lambda pid: None
+
+
+def mark(top, dropped):
+    """main()'s exit code marking a puzzle, whose write drops the mark if `dropped`."""
+    disk = {"p": puzzle(**top)}
+
+    def write(path, p):
+        disk["p"] = {k: x for k, x in p.items() if not (dropped and k == "awaitsPreamble")}
+        return path
+    await_preamble.puzzle_paths.find = lambda pid: Path("t-1.json")
+    await_preamble.read_puzzle_file = lambda path: copy.deepcopy(disk["p"])
+    await_preamble.write_puzzle_file = write
+    try:
+        return await_preamble.main(["nation-1"])
+    finally:
+        (await_preamble.puzzle_paths.find, await_preamble.read_puzzle_file, await_preamble.write_puzzle_file) = real_io
+
+
+check("a puzzle with no preamble is marked", mark({}, False) == 0)
+check("one with a themeClue is not", mark({"themeClue": "1-across"}, False) == 1)
+check("a mark that does not stick is a failure", mark({}, True) == 1)
+
+# A rewrite that brings no theme clue loses the grants that quote it.
+import fetch_puzzle
+old = {"themeClue": "1-across", "preambleGrants": GRANT}
+new = {"themeClue": "1-across"}
+fetch_puzzle.keep_reading(old, new)
+check("the grants stay with their theme clue", new.get("preambleGrants") == GRANT, new)
+new = {}
+fetch_puzzle.keep_reading(old, new)
+check("and go without it", "preambleGrants" not in new, new)
 
 # The annotator may not add, change or drop it.
 real = vc.committed_top

@@ -52,6 +52,8 @@ check("flag with no definition stays (the preamble we lack)", False,
       [] if A.drop_spare_preamble_flag(bare, {"entries": []}) == bare else ["changed"])
 check("a puzzle with a preamble is the validator's", False,
       [] if A.drop_spare_preamble_flag(defd, {"entries": [], "preamble": "Birds."}) == defd else ["changed"])
+check("so is one with a theme clue", False,
+      [] if A.drop_spare_preamble_flag(defd, {"entries": [], "themeClue": "1-across"}) == defd else ["changed"])
 check("no puzzle given, nothing mended", False,
       [] if A.drop_spare_preamble_flag(defd, None) == defd else ["changed"])
 # the refusal says what to write
