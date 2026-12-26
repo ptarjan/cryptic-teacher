@@ -18,6 +18,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +34,29 @@
     "text": "Fussy individual",
     "enumeration": "10"
    },
-   "solution": "PARTICULAR"
+   "solution": "PARTICULAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fussy",
+      "at": 0,
+      "meaning": "hard to please, insisting on every detail being right"
+     },
+     {
+      "text": "individual",
+      "at": 6,
+      "meaning": "single or specific, as in 'this one case and no other'"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two words look like a description of one picky person; 'individual' is an adjective here, not a noun.",
+     "definitionFit": "Someone choosy insists on exact details, and a specific case is a single one picked out from the rest."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "individual"
+    }
+   }
   },
   {
    "number": 8,
@@ -45,7 +70,47 @@
     "text": "Composer at court for jury's decision",
     "enumeration": "7"
    },
-   "solution": "VERDICT"
+   "solution": "VERDICT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "jury's decision",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at",
+       "at": 9,
+       "note": "at means close by, so one piece is set right beside the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Composer",
+       "at": 0,
+       "gives": "VERDI",
+       "note": "Giuseppe Verdi was the Italian composer of Aida and La Traviata"
+      },
+      {
+       "words": "court",
+       "at": 12,
+       "gives": "CT",
+       "note": "CT is the abbreviation for court, as in addresses"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician stands in the dock, waiting to hear what the jurors have decided.",
+     "definitionFit": "After the trial, the jurors announce whether they find the accused guilty or not guilty."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Composer"
+    }
+   }
   },
   {
    "number": 9,
@@ -59,7 +124,44 @@
     "text": "Small drink? A litre in all!",
     "enumeration": "5"
    },
-   "solution": "TOTAL"
+   "solution": "TOTAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in all",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Small drink",
+       "at": 0,
+       "gives": "TOT",
+       "note": "a tot is a small measure of spirits, such as rum"
+      },
+      {
+       "words": "A",
+       "at": 13
+      },
+      {
+       "words": "litre",
+       "at": 15,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone protests that a so-called small drink actually came to a whole litre.",
+     "walkthrough": "'In all' looks like part of the exclamation about the litre, but it is the definition.",
+     "definitionFit": "Both describe the full sum once everything has been added together."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "all"
+    }
+   }
   },
   {
    "number": 10,
@@ -73,7 +175,40 @@
     "text": "Northern listener just round the corner",
     "enumeration": "4"
    },
-   "solution": "NEAR"
+   "solution": "NEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "just round the corner",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Northern",
+       "at": 0,
+       "gives": "N"
+      },
+      {
+       "words": "listener",
+       "at": 9,
+       "gives": "EAR",
+       "note": "an ear is the organ that listens"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person from the north who is eavesdropping lurks a few steps away.",
+     "walkthrough": "The 'listener' is a part of the body, not a person.",
+     "definitionFit": "Something just round the corner is only a short distance or a short time away."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "listener"
+    }
+   }
   },
   {
    "number": 11,
@@ -87,7 +222,56 @@
     "text": "Swell, unfinished song (country)",
     "enumeration": "8"
    },
-   "solution": "BULGARIA"
+   "solution": "BULGARIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "country",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "unfinished",
+         "at": 7,
+         "note": "something unfinished stops short of its end, so the last letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Swell",
+         "at": 0,
+         "gives": "BULGE",
+         "note": "to bulge is to swell outwards"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "words": "song",
+       "at": 18,
+       "gives": "ARIA",
+       "note": "an aria is a solo song in an opera"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A splendid country music number was never completed.",
+     "walkthrough": "'Song (country)' suggests Nashville, but the bracketed word is the definition and means a nation.",
+     "definitionFit": "It is a nation in the Balkans, with Sofia as its capital."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "country"
+    }
+   }
   },
   {
    "number": 13,
@@ -101,7 +285,60 @@
     "text": "Assist, over in tavern, to produce a type of Asian meal?",
     "enumeration": "6"
    },
-   "solution": "INDIAN"
+   "solution": "INDIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a type of Asian meal",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in says that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tavern",
+       "at": 16,
+       "gives": "INN",
+       "note": "an inn is a tavern"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "over",
+         "at": 8,
+         "note": "over can mean turned over, so the letters it goes with run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Assist",
+         "at": 0,
+         "gives": "AID",
+         "note": "to aid is to assist"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone lends a hand at the pub so that an Asian dinner can be served.",
+     "walkthrough": "In Britain people say 'going for' one of these, using the nationality alone to mean the restaurant meal.",
+     "definitionFit": "In British speech the word on its own can mean a curry-house dinner, as in 'going out for' one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
+   }
   },
   {
    "number": 14,
@@ -115,7 +352,41 @@
     "text": "Seize crack at university",
     "enumeration": "4,2"
    },
-   "solution": "SNAPUP"
+   "solution": "SNAPUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Seize",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "crack",
+       "at": 6,
+       "gives": "SNAP",
+       "note": "to snap is to crack or break suddenly"
+      },
+      {
+       "words": "at university",
+       "at": 12,
+       "gives": "UP",
+       "note": "up is the traditional British term for being in residence at university, especially Oxford or Cambridge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Police are told to confiscate a hard drug found on a campus.",
+     "walkthrough": "'Crack' suggests the drug, but here it means to break.",
+     "definitionFit": "To seize a bargain or an opportunity is to grab it quickly and eagerly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "crack"
+    }
+   }
   },
   {
    "number": 17,
@@ -129,7 +400,76 @@
     "text": "A male playing sitar by front of restaurant in a Punjabi city",
     "enumeration": "8"
    },
-   "solution": "AMRITSAR"
+   "solution": "AMRITSAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a Punjabi city",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 21,
+       "note": "by means next to, so one piece is placed beside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "male",
+       "at": 2,
+       "gives": "M"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "playing",
+         "at": 7,
+         "note": "playing suggests moving about freely, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sitar",
+         "at": 15
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "front of",
+         "at": 24,
+         "note": "the front of a word is its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "restaurant",
+         "at": 33
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician entertains passers-by outside an eating place in northern India.",
+     "definitionFit": "It is the Sikh holy city in the Indian state of Punjab, home of the Golden Temple."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "playing"
+    }
+   }
   },
   {
    "number": 19,
@@ -143,7 +483,29 @@
     "text": "Release without charge",
     "enumeration": "4"
    },
-   "solution": "FREE"
+   "solution": "FREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Release",
+      "at": 0,
+      "meaning": "to let go or liberate, as with a prisoner"
+     },
+     {
+      "text": "without charge",
+      "at": 8,
+      "meaning": "costing nothing, as with a gift or a sample"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as one police instruction, letting a suspect go with no case brought; cut it in two and 'charge' is a price.",
+     "definitionFit": "To let a captive go is one sense, and costing nothing is the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "charge"
+    }
+   }
   },
   {
    "number": 21,
@@ -157,7 +519,42 @@
     "text": "Who may have inspired some versifier at Olympus?",
     "enumeration": "5"
    },
-   "solution": "ERATO"
+   "solution": "ERATO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Who may have inspired",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "some",
+       "at": 22,
+       "note": "some says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "versifier at Olympus",
+       "at": 27,
+       "gives": "ERATO",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders who stirred a poet on the Greek gods' mountain to write.",
+     "walkthrough": "The rest of the clue helps the definition along: in Greek myth she was the Muse of lyric and love poetry.",
+     "definitionFit": "She was one of the nine Muses, the Greek goddesses believed to give poets and artists their ideas."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "some"
+    }
+   }
   },
   {
    "number": 22,
@@ -171,7 +568,41 @@
     "text": "Fancy better cereal",
     "enumeration": "7"
    },
-   "solution": "CAPRICE"
+   "solution": "CAPRICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fancy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "better",
+       "at": 6,
+       "gives": "CAP",
+       "note": "to cap something is to better or outdo it, as in 'cap that story'"
+      },
+      {
+       "words": "cereal",
+       "at": 13,
+       "gives": "RICE",
+       "note": "rice is a cereal crop"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shopper would like a superior breakfast food.",
+     "walkthrough": "'Better' is a verb here, meaning to outdo, and 'fancy' is a noun.",
+     "definitionFit": "A fancy can be a whim, a sudden and unpredictable change of mind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "better"
+    }
+   }
   },
   {
    "number": 23,
@@ -185,7 +616,47 @@
     "text": "Shuttle diplomacy must include time for thought",
     "enumeration": "10"
    },
-   "solution": "MEDITATION"
+   "solution": "MEDITATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "thought",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "must include",
+       "at": 18,
+       "note": "including something means having it within, so one piece contains another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Shuttle diplomacy",
+       "at": 0,
+       "gives": "MEDIATION",
+       "note": "mediation is the work of a go-between, as when a diplomat travels back and forth between opposing sides"
+      },
+      {
+       "words": "time",
+       "at": 31,
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A peace envoy flying between capitals needs pauses to reflect.",
+     "walkthrough": "'Time for thought' reads as one phrase, but it splits: 'time' belongs to the wordplay and 'thought' is the definition.",
+     "definitionFit": "Both can mean deep and quiet reflection."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "time"
+    }
+   }
   },
   {
    "number": 2,
@@ -199,7 +670,57 @@
     "text": "Help to engage Irish artist to depict bombardment from above?",
     "enumeration": "3,4"
    },
-   "solution": "AIRRAID"
+   "solution": "AIRRAID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bombardment from above",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to engage",
+       "at": 5,
+       "note": "to engage can mean to take in or hold, so one piece goes round the others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Help",
+       "at": 0,
+       "gives": "AID",
+       "note": "aid is help"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Irish",
+         "at": 15,
+         "gives": "IR"
+        },
+        {
+         "words": "artist",
+         "at": 21,
+         "gives": "RA",
+         "note": "RA stands for Royal Academician, a member of London's Royal Academy of Arts"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone assists in hiring a painter from Dublin to portray the bombing of a city.",
+     "definitionFit": "It is an attack in which planes drop bombs on a target below."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "engage"
+    }
+   }
   },
   {
    "number": 3,
@@ -213,7 +734,77 @@
     "text": "Follow it up having received a lead from looker-on",
     "enumeration": "4"
    },
-   "solution": "TAIL"
+   "solution": "TAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Follow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "having received",
+         "at": 13,
+         "note": "to receive is to take in, so one piece has another within it"
+        }
+       ],
+       "parts": [
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "up",
+           "at": 10,
+           "note": "in a down clue, up means the letters are read from bottom to top"
+          }
+         ],
+         "parts": [
+          {
+           "words": "it",
+           "at": 7
+          }
+         ]
+        },
+        {
+         "words": "a",
+         "at": 29
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "lead from",
+         "at": 31,
+         "note": "the lead is what comes at the front, so take the first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "looker-on",
+         "at": 41
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A detective pursues an inquiry after a bystander supplies a tip.",
+     "walkthrough": "'Follow it up' reads as one phrase, but only 'Follow' is the definition.",
+     "definitionFit": "A detective who follows a suspect secretly is shadowing them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lead"
+    }
+   }
   },
   {
    "number": 4,
@@ -227,7 +818,48 @@
     "text": "Suited solicitor to support copper",
     "enumeration": "3,3"
    },
-   "solution": "CUTOUT"
+   "solution": "CUTOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suited",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to support",
+       "at": 17,
+       "note": "in a down clue, what supports something stands underneath it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "copper",
+       "at": 28,
+       "gives": "CU",
+       "note": "Cu is the chemical symbol for copper"
+      },
+      {
+       "words": "solicitor",
+       "at": 7,
+       "gives": "TOUT",
+       "note": "a tout is someone who solicits custom, such as a person pestering passers-by to buy tickets"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A smartly dressed lawyer is there to back a police officer.",
+     "walkthrough": "'Suited' suggests clothes, 'solicitor' a lawyer and 'copper' a policeman, and all three mean something else.",
+     "definitionFit": "Someone naturally fitted for a job is said to be this for it, as in 'not ... for teaching'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "solicitor"
+    }
+   }
   },
   {
    "number": 5,
@@ -241,7 +873,58 @@
     "text": "Party to lawsuit inflamed by giant confusion",
     "enumeration": "8"
    },
-   "solution": "LITIGANT"
+   "solution": "LITIGANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Party to lawsuit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 26,
+       "note": "by means next to, so one piece is placed beside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "inflamed",
+       "at": 17,
+       "gives": "LIT",
+       "note": "lit can mean set on fire, as inflamed can"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "confusion",
+         "at": 35,
+         "note": "confusion is disorder, so the letters are mixed up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "giant",
+         "at": 29
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in a court case is enraged by an enormous mix-up.",
+     "walkthrough": "'Inflamed' suggests anger, but here it is taken literally, as set alight.",
+     "definitionFit": "A person who is suing or being sued is one of the sides in a legal case."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "inflamed"
+    }
+   }
   },
   {
    "number": 6,
@@ -255,7 +938,42 @@
     "text": "Such as turns up and down?",
     "enumeration": "5"
    },
-   "solution": "ROTOR"
+   "solution": "ROTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such as turns",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "palindrome",
+     "indicators": [
+      {
+       "text": "up and down",
+       "at": 14,
+       "note": "in a down entry, reading up and reading down give the same letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Such as turns",
+       "at": 0,
+       "gives": "ROTOR",
+       "note": "these definition words give the whole answer, and the answer is itself the palindrome: it reads the same from either end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something keeps revolving, first one way and then the other.",
+     "walkthrough": "'Up and down' looks like the direction of travel, but it describes how the entry can be read in the grid.",
+     "definitionFit": "It is a spinning part of a machine, like the blades that keep a helicopter in the air."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "down"
+    }
+   }
   },
   {
    "number": 7,
@@ -269,7 +987,41 @@
     "text": "Replicate a vandalised work of art in a church",
     "enumeration": "10"
    },
-   "solution": "ALTARPIECE"
+   "solution": "ALTARPIECE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "work of art in a church",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "vandalised",
+       "at": 12,
+       "note": "something vandalised has been wrecked, so the letters are broken up and rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Replicate a",
+       "at": 0,
+       "note": "these two clue words supply all the letters for the anagram"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked to copy a damaged religious painting.",
+     "walkthrough": "'Vandalised' seems to describe the work of art, but it acts on the words before it.",
+     "definitionFit": "It is a painting or carving set above and behind the table where Communion is celebrated."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Replicate"
+    }
+   }
   },
   {
    "number": 8,
@@ -283,7 +1035,46 @@
     "text": "Supported very mean daughter",
     "enumeration": "10"
    },
-   "solution": "VINDICATED"
+   "solution": "VINDICATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Supported",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "very",
+       "at": 10,
+       "gives": "V"
+      },
+      {
+       "words": "mean",
+       "at": 15,
+       "gives": "INDICATE",
+       "note": "to indicate is to mean or signify, as a sign does"
+      },
+      {
+       "words": "daughter",
+       "at": 20,
+       "gives": "D",
+       "note": "D is the abbreviation for daughter, as used in family trees"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A parent kept paying for a nasty, ungrateful girl.",
+     "walkthrough": "'Mean' looks like an adjective for the unkind daughter, but it is the verb 'signify'.",
+     "definitionFit": "A claim supported by later evidence has been shown to be right."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mean"
+    }
+   }
   },
   {
    "number": 12,
@@ -297,7 +1088,31 @@
     "text": "Burgers, for example — something to eat during Lent?",
     "enumeration": "4,4"
    },
-   "solution": "FASTFOOD"
+   "solution": "FASTFOOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Burgers, for example",
+      "at": 0,
+      "meaning": "burgers are a typical takeaway meal, served within minutes"
+     },
+     {
+      "text": "something to eat during Lent",
+      "at": 23,
+      "meaning": "Lent is the Christian period of going without before Easter, so this would be what is eaten in a time of abstinence"
+     }
+    ],
+    "explanation": {
+     "surface": "Burgers are suggested as a suitable meal for the weeks before Easter.",
+     "walkthrough": "The second part plays on the first word: it normally means quick, but here it is a period of abstinence.",
+     "definitionFit": "Burgers are quickly served takeaway fare, and whatever is eaten in Lent is a meal for a time of abstinence."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Lent"
+    }
+   }
   },
   {
    "number": 15,
@@ -311,7 +1126,63 @@
     "text": "Entrance to building in harbour, one on outskirts of Cairo",
     "enumeration": "7"
    },
-   "solution": "PORTICO"
+   "solution": "PORTICO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Entrance to building",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 37,
+       "note": "in a down clue, a piece that is on another sits above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "harbour",
+       "at": 24,
+       "gives": "PORT",
+       "note": "a port is a harbour"
+      },
+      {
+       "words": "one",
+       "at": 33,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "outskirts of",
+         "at": 40,
+         "note": "the outskirts are the outer edges, so take the first and last letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Cairo",
+         "at": 53
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller finds doorways by the docks and at the edge of the Egyptian capital.",
+     "definitionFit": "It is a roof held up by columns, forming a grand porch at the front of a building."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "outskirts"
+    }
+   }
   },
   {
    "number": 16,
@@ -325,7 +1196,47 @@
     "text": "Maiden on racecourse, one bringing good fortune",
     "enumeration": "6"
    },
-   "solution": "MASCOT"
+   "solution": "MASCOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one bringing good fortune",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 7,
+       "note": "in a down clue, a piece that is on another sits above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Maiden",
+       "at": 0,
+       "gives": "M",
+       "note": "M is the cricket abbreviation for a maiden, an over in which no runs are scored"
+      },
+      {
+       "words": "racecourse",
+       "at": 10,
+       "gives": "ASCOT",
+       "note": "Ascot is an English racecourse, famous for its royal meeting in June"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman at the races brings luck to those around her.",
+     "definitionFit": "A team adopts a person, animal or toy like this in the belief that it brings luck."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Maiden"
+    }
+   }
   },
   {
    "number": 18,
@@ -339,7 +1250,39 @@
     "text": "Province in actual miles",
     "enumeration": "5"
    },
-   "solution": "REALM"
+   "solution": "REALM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Province",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "actual",
+       "at": 12,
+       "gives": "REAL",
+       "note": "real means actual"
+      },
+      {
+       "words": "miles",
+       "at": 19,
+       "gives": "M"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The size of a region is given in true distances.",
+     "definitionFit": "Each can mean a field of activity or knowledge, as well as a territory."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "miles"
+    }
+   }
   },
   {
    "number": 20,
@@ -353,7 +1296,40 @@
     "text": "See son with trophy",
     "enumeration": "4"
    },
-   "solution": "SPOT"
+   "solution": "SPOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "See",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "son",
+       "at": 4,
+       "gives": "S",
+       "note": "S is the abbreviation for son, as used in family trees"
+      },
+      {
+       "words": "trophy",
+       "at": 13,
+       "gives": "POT",
+       "note": "a pot is an informal word for a silver cup won as a prize"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A proud parent watches their boy hold up the cup he has won.",
+     "definitionFit": "To see someone in a crowd is to notice or catch sight of them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "See"
+    }
+   }
   }
  ]
 }

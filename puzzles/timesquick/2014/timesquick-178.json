@@ -18,6 +18,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +34,29 @@
     "text": "Destroy food container",
     "enumeration": "4"
    },
-   "solution": "DISH"
+   "solution": "DISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Destroy",
+      "at": 0,
+      "meaning": "to ruin or wreck, as in spoiling somebody's hopes"
+     },
+     {
+      "text": "food container",
+      "at": 8,
+      "meaning": "a shallow vessel for cooking or serving a meal"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as an order to smash up some crockery; the ruining sense is informal and now a little dated, as in wrecking someone's chances.",
+     "definitionFit": "Informally it is to ruin someone's hopes, and in the kitchen it is a shallow bowl or plate."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Destroy"
+    }
+   }
   },
   {
    "number": 4,
@@ -45,7 +70,30 @@
     "text": "CITIES? THEY'RE SEEN HERE",
     "enumeration": "8"
    },
-   "solution": "CAPITALS"
+   "solution": "CAPITALS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "CITIES?",
+      "at": 0,
+      "meaning": "places such as Paris, Rome and Madrid; the question mark says these are only examples of the type"
+     },
+     {
+      "text": "THEY'RE SEEN HERE",
+      "at": 8,
+      "meaning": "look at the print: every letter of this clue is upper case"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The shouting typeface is not a slip: 'HERE' means the clue itself, so look at how its letters are printed.",
+     "definitionFit": "Seats of government such as Paris are one kind, and the large letters in which this clue is printed are the other."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "HERE"
+    }
+   }
   },
   {
    "number": 8,
@@ -59,7 +107,40 @@
     "text": "Maybe Sicilian spread darn lies",
     "enumeration": "8"
    },
-   "solution": "ISLANDER"
+   "solution": "ISLANDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Maybe Sicilian",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "spread",
+       "at": 15,
+       "note": "to spread things is to scatter them about, so the letters are strewn into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "darn lies",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone from Sicily, perhaps, has been putting falsehoods about.",
+     "walkthrough": "'Maybe' marks a definition by example: a Sicilian is just one of many such people.",
+     "definitionFit": "Sicily is surrounded by the Mediterranean, so a native of it is one example of such a person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spread"
+    }
+   }
   },
   {
    "number": 9,
@@ -73,7 +154,41 @@
     "text": "Creature in salt water lake",
     "enumeration": "4"
    },
-   "solution": "SEAL"
+   "solution": "SEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Creature",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "salt water",
+       "at": 12,
+       "gives": "SEA",
+       "note": "the sea is a great body of salt water"
+      },
+      {
+       "words": "lake",
+       "at": 23,
+       "gives": "L",
+       "note": "L is the map abbreviation for lake"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An animal is swimming in a briny inland lake.",
+     "walkthrough": "'Salt water lake' looks like a single place such as the Dead Sea; split it after 'water'.",
+     "definitionFit": "It is a flippered marine mammal, one example of an animal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lake"
+    }
+   }
   },
   {
    "number": 10,
@@ -87,7 +202,56 @@
     "text": "From French town on the Loire, endless deviation",
     "enumeration": "6"
    },
-   "solution": "DETOUR"
+   "solution": "DETOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "deviation",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "From French",
+       "at": 0,
+       "gives": "DE",
+       "note": "the French word for 'from' is de"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endless",
+         "at": 31,
+         "note": "something endless has no end, so a final letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "town on the Loire",
+         "at": 12,
+         "gives": "TOURS",
+         "note": "Tours is a historic town on the River Loire in France"
+        },
+        {
+         "gives": "S"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Leaving a French riverside town, a traveller faces a diversion that goes on for ever.",
+     "walkthrough": "'From French town' runs together as a starting point; 'French' really belongs with 'From', asking for that word in translation.",
+     "definitionFit": "Both are a departure from the direct route, as when roadworks send drivers another way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "endless"
+    }
+   }
   },
   {
    "number": 11,
@@ -101,7 +265,40 @@
     "text": "Shy cop dispatched in Hitchcock movie",
     "enumeration": "6"
    },
-   "solution": "PSYCHO"
+   "solution": "PSYCHO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hitchcock movie",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "dispatched",
+       "at": 8,
+       "note": "to dispatch is to send off, so the letters are sent off to new positions"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Shy cop",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A timid police officer is killed off in a suspense film.",
+     "walkthrough": "'Dispatched' suggests the officer has been murdered, which would suit the film in question.",
+     "definitionFit": "Alfred Hitchcock directed this 1960 thriller, famous for the shower murder at the Bates Motel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dispatched"
+    }
+   }
   },
   {
    "number": 12,
@@ -115,7 +312,30 @@
     "text": "Look how to avoid buying supermarket meat?",
     "enumeration": "4,1,8"
    },
-   "solution": "HAVEABUTCHERS"
+   "solution": "HAVEABUTCHERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Look",
+      "at": 0,
+      "meaning": "to take a glance, which British slang expresses through Cockney rhyme"
+     },
+     {
+      "text": "how to avoid buying supermarket meat?",
+      "at": 5,
+      "meaning": "a shopper with a specialist local shop to go to has no need of the supermarket's meat counter"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "In Cockney rhyming slang, 'butcher's hook' stands for 'look' and is cut to its first word. The second half takes the phrase literally, with a shop of that kind available to you.",
+     "definitionFit": "Rhyming slang makes it mean taking a glance, while literally it is to possess a specialist meat shop."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Look"
+    }
+   }
   },
   {
    "number": 16,
@@ -129,7 +349,41 @@
     "text": "Plump girl's dad",
     "enumeration": "6"
    },
-   "solution": "FATHER"
+   "solution": "FATHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dad",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Plump",
+       "at": 0,
+       "gives": "FAT",
+       "note": "plump means carrying extra weight, or fat"
+      },
+      {
+       "words": "girl's",
+       "at": 6,
+       "gives": "HER",
+       "note": "'girl's' is possessive, so it becomes the pronoun her"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An overweight girl has a dad.",
+     "walkthrough": "'Plump' seems to describe the girl, but the two words are separate pieces, and the possessive in 'girl's' matters.",
+     "definitionFit": "Dad is the informal, affectionate word for a male parent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Plump"
+    }
+   }
   },
   {
    "number": 17,
@@ -143,7 +397,30 @@
     "text": "Sort of bandage that gets in your hair?",
     "enumeration": "6"
    },
-   "solution": "ROLLER"
+   "solution": "ROLLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sort of bandage",
+      "at": 0,
+      "meaning": "a long strip of material wound up into a cylinder before use"
+     },
+     {
+      "text": "that gets in your hair?",
+      "at": 16,
+      "meaning": "a cylinder that hair is wound round to curl it"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "To get in someone's hair is to annoy them, so the dressing sounds like a nuisance; take the phrase literally, at the hairdresser's.",
+     "definitionFit": "One is a long dressing kept wound up, and the other is a tube used to put curls in."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "gets"
+    }
+   }
   },
   {
    "number": 19,
@@ -157,7 +434,29 @@
     "text": "Fish without accompaniment?",
     "enumeration": "4"
    },
-   "solution": "SOLE"
+   "solution": "SOLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fish",
+      "at": 0,
+      "meaning": "a flatfish popular on menus, often served meunière"
+     },
+     {
+      "text": "without accompaniment?",
+      "at": 5,
+      "meaning": "single, with nothing or nobody alongside"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It sounds like a restaurant order of fish with no chips or vegetables; the last two words simply mean alone.",
+     "definitionFit": "It is an edible flatfish, and as an adjective it means only or alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "accompaniment"
+    }
+   }
   },
   {
    "number": 20,
@@ -171,7 +470,40 @@
     "text": "Positions in part of theatre",
     "enumeration": "8"
    },
-   "solution": "INSTALLS"
+   "solution": "INSTALLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Positions",
+      "at": 0,
+      "note": "a verb here: puts something in its place"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in",
+       "at": 10
+      },
+      {
+       "words": "part of theatre",
+       "at": 13,
+       "gives": "STALLS",
+       "note": "the stalls are the ground-floor seats of a British theatre"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There are various places to be found in one area of a playhouse.",
+     "walkthrough": "'Positions' looks like a plural noun, perhaps seats, but it is a verb.",
+     "definitionFit": "To position equipment, such as a new boiler, is to put it in place ready for use."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Positions"
+    }
+   }
   },
   {
    "number": 21,
@@ -185,7 +517,48 @@
     "text": "OK to enter mid-evening? That makes sense",
     "enumeration": "8"
    },
-   "solution": "EYESIGHT"
+   "solution": "EYESIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sense",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to enter",
+       "at": 3,
+       "note": "to enter is to go into something, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mid-evening?",
+       "at": 12,
+       "gives": "EIGHT",
+       "note": "eight o'clock is about the middle of the evening; the question mark admits that it is only one possible time"
+      },
+      {
+       "words": "OK",
+       "at": 0,
+       "gives": "YES",
+       "note": "OK is a way of agreeing, or saying yes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Being allowed in halfway through the evening seems quite reasonable.",
+     "walkthrough": "'That makes sense' reads as a nod of approval, but only the last word defines, and it means one of the five.",
+     "definitionFit": "Vision is one of the five faculties, along with hearing, smell, taste and touch."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sense"
+    }
+   }
   },
   {
    "number": 22,
@@ -199,7 +572,58 @@
     "text": "Very small home within outskirts of Torquay",
     "enumeration": "4"
    },
-   "solution": "TINY"
+   "solution": "TINY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Very small",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "within",
+       "at": 16,
+       "note": "within means inside, so one piece sits between the parts of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "outskirts of",
+         "at": 23,
+         "note": "outskirts are the outer edges of a town, so only the first and last letters are wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Torquay",
+         "at": 36
+        }
+       ]
+      },
+      {
+       "words": "home",
+       "at": 11,
+       "gives": "IN",
+       "note": "to be home is to be in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has a minute house on the edge of a Devon seaside resort.",
+     "walkthrough": "'Very small home' reads as one phrase, but the definition stops before 'home'. Torquay is a resort on the south-west coast of England.",
+     "definitionFit": "Both describe something minute, such as an insect or a newborn's fingernail."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "home"
+    }
+   }
   },
   {
    "number": 2,
@@ -213,7 +637,29 @@
     "text": "Publication reveals topic for debate",
     "enumeration": "5"
    },
-   "solution": "ISSUE"
+   "solution": "ISSUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Publication",
+      "at": 0,
+      "meaning": "a single number of a magazine or newspaper"
+     },
+     {
+      "text": "topic for debate",
+      "at": 20,
+      "meaning": "a matter that people argue about, such as a political question"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as a magazine breaking a controversial story; each side of 'reveals' is a separate meaning.",
+     "definitionFit": "It can be one edition of a magazine, or a matter that people are arguing over."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Publication"
+    }
+   }
   },
   {
    "number": 3,
@@ -227,7 +673,47 @@
     "text": "School principal finished with rotters in love",
     "enumeration": "4,4,5"
    },
-   "solution": "HEADOVERHEELS"
+   "solution": "HEADOVERHEELS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in love",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "School principal",
+       "at": 0,
+       "gives": "HEAD",
+       "note": "the teacher in charge of a school is its head"
+      },
+      {
+       "words": "finished",
+       "at": 17,
+       "gives": "OVER",
+       "note": "something finished is over"
+      },
+      {
+       "words": "rotters",
+       "at": 31,
+       "gives": "HEELS",
+       "note": "heels is dated slang for contemptible men, or rotters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A headteacher has given up on romances with unsuitable partners.",
+     "walkthrough": "'Finished with rotters in love' sounds like the end of some bad romances; the definition is just the last two words.",
+     "definitionFit": "Somebody completely smitten is said to have fallen this way, as if tumbling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "finished"
+    }
+   }
   },
   {
    "number": 4,
@@ -241,7 +727,40 @@
     "text": "Doctor cared for tree",
     "enumeration": "5"
    },
-   "solution": "CEDAR"
+   "solution": "CEDAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tree",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Doctor",
+       "at": 0,
+       "note": "to doctor something is to tamper with it, so the letters are altered in their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cared",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tree surgeon with a kindly manner has looked after a patient.",
+     "walkthrough": "'Doctor' looks like a caring medic, but it is a verb telling you to tamper.",
+     "definitionFit": "It is a tall evergreen conifer, the kind shown on the flag of Lebanon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Doctor"
+    }
+   }
   },
   {
    "number": 5,
@@ -255,7 +774,41 @@
     "text": "Defence work — member of airborne troops ducks",
     "enumeration": "7"
    },
-   "solution": "PARAPET"
+   "solution": "PARAPET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Defence work",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "member of airborne troops",
+       "at": 15,
+       "gives": "PARA",
+       "note": "para is short for paratrooper, a soldier who drops from aircraft"
+      },
+      {
+       "words": "ducks",
+       "at": 41,
+       "gives": "PET",
+       "note": "ducks is a British term of endearment, like pet, dear or love"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "At a fortification, a paratrooper lowers his head to avoid being hit.",
+     "walkthrough": "'Ducks' looks like a soldier's evasive action, but in parts of England it is what a friendly shopkeeper might call you.",
+     "definitionFit": "In fortification it is a wall or bank of earth that shields soldiers from enemy fire."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ducks"
+    }
+   }
   },
   {
    "number": 6,
@@ -269,7 +822,30 @@
     "text": "Aim of the most taciturn person, without any exaggeration",
     "enumeration": "2,3,3,5"
    },
-   "solution": "TOSAYTHELEAST"
+   "solution": "TOSAYTHELEAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Aim of the most taciturn person",
+      "at": 0,
+      "meaning": "someone who hates talking wants to utter fewer words than anybody else"
+     },
+     {
+      "text": "without any exaggeration",
+      "at": 33,
+      "meaning": "a remark added to show that one is, if anything, understating the matter"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The first part takes a stock phrase literally, as the ambition of somebody competing to be the quietest.",
+     "definitionFit": "Someone quiet would want to speak less than anyone else, and the idiom signals that a statement is no overstatement."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Aim"
+    }
+   }
   },
   {
    "number": 7,
@@ -283,7 +859,58 @@
     "text": "Whip leader of exiles in agitated state",
     "enumeration": "7"
    },
-   "solution": "LEATHER"
+   "solution": "LEATHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Whip",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "in means that one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "agitated state",
+       "at": 25,
+       "gives": "LATHER",
+       "note": "someone in a lather is worked up and flustered"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader of",
+         "at": 5,
+         "note": "a leader is at the front, so only the opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "exiles",
+         "at": 15
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The party disciplinarian heading a group of exiles is in a panic.",
+     "walkthrough": "'Whip leader' suggests politics, where a whip keeps party members in line; here 'Whip' is a verb.",
+     "definitionFit": "As a verb it means to beat or thrash, originally with a strap made of hide."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Whip"
+    }
+   }
   },
   {
    "number": 10,
@@ -297,7 +924,30 @@
     "text": "Note Homer's word of exasperation",
     "enumeration": "3"
    },
-   "solution": "DOH"
+   "solution": "DOH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Note",
+      "at": 0,
+      "meaning": "the first degree of the scale in the sol-fa system"
+     },
+     {
+      "text": "Homer's word of exasperation",
+      "at": 5,
+      "meaning": "the cartoon character Homer Simpson's cry when something goes wrong"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Note' looks like an instruction to observe the Greek poet's vocabulary; this Homer is the father in The Simpsons.",
+     "definitionFit": "It is the first note of the sol-fa scale, and Homer Simpson's catchphrase when he blunders."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Homer's"
+    }
+   }
   },
   {
    "number": 13,
@@ -311,7 +961,55 @@
     "text": "A cat can be included in any scientific study",
     "enumeration": "7"
    },
-   "solution": "ANATOMY"
+   "solution": "ANATOMY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "scientific study",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "can be included in",
+       "at": 6,
+       "note": "to be included in something is to be contained by it, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "any",
+       "at": 25
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0
+        },
+        {
+         "words": "cat",
+         "at": 2,
+         "gives": "TOM",
+         "note": "a tom is a male cat"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Research of every kind may find room for a feline.",
+     "walkthrough": "'Any scientific study' reads as one phrase, but 'any' belongs to the wordplay.",
+     "definitionFit": "It is the branch of biology concerned with the structure of bodies, learnt by medical students."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "any"
+    }
+   }
   },
   {
    "number": 14,
@@ -325,7 +1023,29 @@
     "text": "Nuts from Greater London location",
     "enumeration": "7"
    },
-   "solution": "BARKING"
+   "solution": "BARKING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nuts",
+      "at": 0,
+      "meaning": "an informal word for mad or crazy"
+     },
+     {
+      "text": "Greater London location",
+      "at": 10,
+      "meaning": "a town in the east of the capital, once part of Essex"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Nuts' looks like food produced in the capital, but it means crazy, as in the British phrase that adds 'mad' to this word.",
+     "definitionFit": "British slang uses it for crazy, and it is also a town in east London."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Nuts"
+    }
+   }
   },
   {
    "number": 15,
@@ -339,7 +1059,48 @@
     "text": "Teacher, first to sign in register",
     "enumeration": "3"
    },
-   "solution": "SIR"
+   "solution": "SIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Teacher",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "first to",
+       "at": 9,
+       "note": "first points to the start, so take the opening letter of each word that comes next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sign",
+       "at": 18
+      },
+      {
+       "words": "in",
+       "at": 23
+      },
+      {
+       "words": "register",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The earliest member of staff to arrive puts a name in the book.",
+     "walkthrough": "'First to sign in' sounds like the most punctual member of staff; 'first' applies to each of the last three words.",
+     "definitionFit": "British pupils use it to address a male member of staff."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "first"
+    }
+   }
   },
   {
    "number": 17,
@@ -353,7 +1114,48 @@
     "text": "Second go at exam, one taken during holiday",
     "enumeration": "5"
    },
-   "solution": "RESIT"
+   "solution": "RESIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Second go at exam",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "taken during",
+       "at": 23,
+       "note": "something taken during a period falls within it, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "holiday",
+       "at": 36,
+       "gives": "REST",
+       "note": "a holiday is a break from work, or a rest"
+      },
+      {
+       "words": "one",
+       "at": 19,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student has to sit a paper again in the middle of the vacation.",
+     "walkthrough": "'One' seems to refer to the exam, but it is a number to be written the Roman way.",
+     "definitionFit": "A candidate who fails may take the paper again, and that further attempt has this name in Britain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
+   }
   },
   {
    "number": 18,
@@ -367,7 +1169,40 @@
     "text": "Not entirely repellent name for woman",
     "enumeration": "5"
    },
-   "solution": "ELLEN"
+   "solution": "ELLEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "name for woman",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Not entirely",
+       "at": 0,
+       "note": "not entirely means only in part, so just a portion of the text is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "repellent",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman has been called something fairly disgusting.",
+     "walkthrough": "'Repellent name' sounds like an insult, but 'repellent' matters only for its letters.",
+     "definitionFit": "It is a female forename, borne by the actress Terry and the comedian DeGeneres."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "repellent"
+    }
+   }
   }
  ]
 }
