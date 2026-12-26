@@ -1,7 +1,34 @@
 # The puzzles the fast tier has on disk (fast-tests.yml, Have the puzzles the scripts name): its checkout has no
-# others. They are the files the scripts of tests/fast_tier.txt open by name, or copy into a corpus of their own, by
-# a trace of each (22 Dec), and each one's blog sidecar. A script that sweeps the corpus does not belong there: it
-# would pass on these alone. One pattern of git's sparse checkout per line.
+# others. They are the files the scripts of the fast tier open by name, or copy into a corpus of their own, by
+# a trace of each (22 Dec), and each one's blog sidecar. One pattern of git's sparse checkout per line.
+#
+# A script that sweeps the corpus would pass on these alone, so one that lists a folder of them fails the run
+# (tools/run_scripts.py, --light) and belongs in tests/corpus_tier.txt. These are fast and list folders all the same,
+# by a trace of each (26 Dec):
+lists: tests/test_alteration.py
+lists: tests/test_ann_normalize.py
+lists: tests/test_annotate_filed_rows.py
+lists: tests/test_apply_refusal.py
+lists: tests/test_blog_facts.sh
+lists: tests/test_corroborate.py
+lists: tests/test_coverage.py
+lists: tests/test_failed_inputs.sh
+lists: tests/test_file_gale_listener.py
+lists: tests/test_first_screen.js
+lists: tests/test_full_reindex_ban.py
+lists: tests/test_gale_fetch.py
+lists: tests/test_gale_inbox.py
+lists: tests/test_genius_instructions.py
+lists: tests/test_indy_puzzles.py
+lists: tests/test_light_index.py
+lists: tests/test_puzzle_format.py
+lists: tests/test_puzzle_integrity.py
+lists: tests/test_reindex_changed.py
+lists: tests/test_solve_misses.py
+lists: tests/test_times_dates.py
+lists: tests/test_unclued_printed.py
+lists: tests/test_under_crossing.py
+lists: tests/test_vlm_reader.py
 /puzzles/azed/2009/azed-1940.json
 /puzzles/azed/2011/azed-2053.blog
 /puzzles/azed/2011/azed-2053.json

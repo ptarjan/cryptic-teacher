@@ -17,6 +17,10 @@ behind fails the run, as the corpus tier's per-script check does.
 --probe OUT is for finding scripts that could join the tier: nothing fails the
 run, and OUT gets the scripts that passed, one per line. A script that fails
 here needs something this checkout lacks (the corpus, the index, the pages).
+
+--light FILE is for the fast tier's checkout, which has only the puzzles FILE (tests/light_puzzles.txt) names. A sweep
+of the corpus would pass on those few, so a script that lists a folder of them fails the run. FILE's `lists:` lines
+name the scripts that may; they run in a copy of the checkout, so that the folders the others are watched by are not theirs.
 """
 import argparse
 import json
@@ -59,9 +63,9 @@ class Counted(subprocess.Popen):
         return pid, status
 
 
-def run(item, building=False, lead=True):
+def run(item, building=False, lead=True, root=ROOT):
     """(item, exit status, seconds, output) for one script; `building` while the index is being built
-    beside it, `lead` for one that keeps its full share of the cores."""
+    beside it, `lead` for one that keeps its full share of the cores, `root` the checkout it runs in."""
     script = item.split(" ")[0]
     cmd = RUNNERS[Path(script).suffix] + [script]
     env = dict(os.environ)
@@ -76,7 +80,7 @@ def run(item, building=False, lead=True):
         RUNNING.add(item)
     with tempfile.TemporaryDirectory(prefix="fast-") as scratch:
         env["TMPDIR"] = scratch
-        with Counted(cmd, cwd=ROOT, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+        with Counted(cmd, cwd=root, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
                      stderr=subprocess.PIPE, text=True, errors="replace") as child:
             try:
                 out, err = child.communicate(timeout=TIMEOUT_SECONDS)
@@ -114,11 +118,11 @@ def annotate(item, lines):
     print(f"::error::{text}")
 
 
-def tree_state(building=False):
+def tree_state(building=False, root=ROOT):
     # While the index builds beside the scripts, index.html (the one tracked file the build
     # restamps) changes under them; everything else the build writes is ignored by git.
     cmd = ["git", "status", "--porcelain"] + (["--", ".", ":!index.html"] if building else [])
-    return subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True).stdout
+    return subprocess.run(cmd, cwd=root, capture_output=True, text=True).stdout
 
 
 class Turns:
@@ -215,6 +219,7 @@ def main():
     # not read it; the ones in FILE (tests/needs_index.txt) start as soon as it is made.
     ap.add_argument("--late", metavar="FILE")
     ap.add_argument("--build", metavar="COMMAND")
+    ap.add_argument("--light", metavar="FILE")
     args = ap.parse_args()
     if bool(args.late) != bool(args.build):
         ap.error("--late and --build go together")
@@ -244,11 +249,21 @@ def main():
     # A checkout with some of the puzzles (tools/part_checkout.py): the others are names alone, and a script that opened
     # one read no puzzle, whatever it then said. The kernel's word is taken while the scripts run and as each ends, always
     # under the lock that RUNNING changes under, so that the one that did it is among those named.
-    absent, trips = part_checkout.watch(ROOT), {}
+    absent, trips = part_checkout.watch_light(ROOT) if args.light else part_checkout.watch(ROOT), {}
+    may_list, roots, aside = set(), [ROOT], None
+    if args.light:
+        rows = Path(args.light).read_text(encoding="utf-8").splitlines()
+        scripts = {row.removeprefix("lists: ") for row in rows if row.startswith("lists: ")}
+        may_list = {item for item in items if item.split(" ")[0] in scripts}
+    if may_list:
+        aside = tempfile.TemporaryDirectory(prefix="light-")
+        roots.append(Path(aside.name) / ROOT.name)
+        subprocess.run(["cp", "-a", ROOT, roots[1]], check=True)
+        absent.opened()   # by the copying
 
     def hear():
         for folder in absent.opened():
-            trips.setdefault(folder, set()).update(RUNNING)
+            trips.setdefault(folder, set()).update(RUNNING - may_list)
 
     def listener():
         while not stop.is_set():
@@ -267,7 +282,7 @@ def main():
             item, building = got
             status = 1
             try:
-                _, status, secs, cpu, out = run(item, building, item in turns.lead)
+                _, status, secs, cpu, out = run(item, building, item in turns.lead, roots[item in may_list])
             finally:  # the turn is given back even when the run itself raised (counted below as never run)
                 verdict = turns.ended(item, building, status)
             with say:
@@ -306,10 +321,15 @@ def main():
     if absent:
         ear.join()
         hear()   # what a process that outlived its script did
+        said = {}   # a sweep opens every folder: one line for all that the same scripts may have opened
         for folder, scripts in sorted(trips.items()):
-            item = f"(a puzzle of {folder}/ was opened and is not checked out)"
+            said.setdefault((", ".join(sorted(scripts)) or "unknown", None if args.light else folder), []).append(folder)
+        for (scripts, _), folders in said.items():
+            item = (f"({folders[0]}/ was listed{f', and {len(folders) - 1} more' * (len(folders) > 1)}: a sweep of the few puzzles that are here)"
+                    if args.light else f"(a puzzle of {folders[0]}/ was opened and is not checked out)")
             failed.append(item)
-            why[item] = [f"running then: {', '.join(sorted(scripts)) or 'unknown'}",
+            why[item] = [f"running then: {scripts}",
+                         "a script that needs the corpus belongs in tests/corpus_tier.txt" if args.light else
                          f"say in {part_checkout.TABLE} what the script reads, or take its line out"]
         print(f"(absent puzzles are watched: {len(absent.folders)} folders, {len(trips)} opened)")
     if not args.probe and not had_corpus and corpus.exists():
@@ -322,7 +342,7 @@ def main():
         for item in failed:
             print(f"  needs: {item}")
         return 0
-    after = tree_state(bool(args.build))
+    after = next((state for root in roots if (state := tree_state(bool(args.build), root)) != before), before)
     if after != before:
         print("the scripts left the working tree changed:")
         print(after)

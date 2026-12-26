@@ -196,30 +196,31 @@ def whole(root=ROOT):
 
 
 class Watch:
-    """The kernel's word of each open of an absent puzzle (inotify, by inode: any process, any name or link)."""
+    """The kernel's word of each open of one of these files or folders, {path: what to call it}, by inode: any process, any
+    name or link. A folder is opened when it is listed; opening what is in it does not count."""
     OPEN = 0x20
     OVERFLOW = 0x4000
 
-    def __init__(self, hold):
+    def __init__(self, paths):
         libc = ctypes.CDLL(None, use_errno=True)
         self.fd = libc.inotify_init1(os.O_CLOEXEC | os.O_NONBLOCK)
         self.folders = {}
         if self.fd < 0:
             raise OSError(ctypes.get_errno(), "inotify_init1")
-        for one in sorted(Path(hold).iterdir()):
+        for one, name in paths.items():
             wd = libc.inotify_add_watch(self.fd, os.fsencode(one), self.OPEN)
             if wd < 0:
                 raise OSError(ctypes.get_errno(), f"cannot watch {one}")
-            self.folders[wd] = one.name.replace(",", "/")
+            self.folders[wd] = name
         if not self.folders:
-            raise SystemExit(f"{hold} is there and empty: which puzzles are absent is not known")
+            raise SystemExit("nothing to watch: which puzzles are absent is not known")
 
     def waiting(self, seconds):
         """Whether an open is there to be told, or comes within so many seconds."""
         return bool(select.select([self.fd], [], [], seconds)[0])
 
     def opened(self):
-        """The folders with an absent puzzle opened since the last call."""
+        """What was opened since the last call, by its name (for an absent puzzle, its folder's)."""
         got = set()
         while self.waiting(0):
             data = os.read(self.fd, 1 << 16)
@@ -229,7 +230,7 @@ class Watch:
                 at += 16 + size
                 if mask & self.OVERFLOW:
                     got.add("(so many that the kernel lost count)")
-                elif mask & self.OPEN:
+                elif mask & self.OPEN and not size:   # with a size, a file in a watched folder
                     got.add(self.folders[wd])
         return got
 
@@ -240,7 +241,12 @@ def watch(root=ROOT):
         hold = git_dir(root) / ABSENT
     except (OSError, subprocess.CalledProcessError):
         return None   # no repository: a fixture's folder
-    return Watch(hold) if hold.exists() else None
+    return Watch({one: one.name.replace(",", "/") for one in sorted(hold.iterdir())}) if hold.exists() else None
+
+
+def watch_light(root=ROOT):
+    """A Watch of every folder of puzzles, for a checkout that has a few of them and no names of the others."""
+    return Watch({one: str(one.relative_to(root)) for one in sorted(Path(root).glob("puzzles/*/*")) if one.is_dir()})
 
 
 if __name__ == "__main__":
