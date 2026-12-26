@@ -94,7 +94,7 @@ def              exact clue words that define the answer; ["first", "second"] fo
 notes            {"<words as written in wp or def>": "why these words do this job here"}: every indicator and every leaf with letters
 surface          one sentence, 25 words max: what the clue pretends to be about
 walkthrough      1-2 sentences, 45 words max: what the parse cannot show; "none" if it shows everything
-definitionFit    one sentence, 30 words max: why the answer means the definition (a double definition: one string covering both, never a list; none for a wordplayOnly clue)
+definitionFit    one sentence, 30 words max: why the answer means the definition (a double definition: one string covering both, never a list; with definedByPreamble, why the preamble's or theme's description takes in the answer, never `null`; `null` only for a wordplayOnly clue)
 misdirectedWord  the one clue word, spelt as printed, whose surface sense is furthest from its job; "none" if no word misleads
 joke             "pun", "absurd" or "none"; always written
 aptDefinition    true or false: is the definition itself witty? always written
@@ -192,6 +192,9 @@ A note keyed by a word `wp` does not write (a joining "with", "by", "company") i
   puzzle's `preambleGrants` (what its preamble allows, and to which clues) says `noDefinition`. A puzzle
   file with no `preamble` and no `themeClue` still takes the flag for such a clue (never a made-up `def`): the
   check then says the puzzle is held for its preamble; end the run, do not search or withdraw.
+  No `def` still owes a `definitionFit`, unlike wordplayOnly: the page prints it as "the theme → ANSWER: ...", so
+  say what the answer is and how that fits the preamble or theme ("Teal is a small dabbling duck, one of the
+  birds the unclued lights name"); where the preamble names no group, say what the answer is.
 - **Wordplay only** (old Times clues such as "Charles X" = CHAS + TEN), only when your puzzle file
   has `"flagsAllowed": ["wordplayOnly"]`. Where it has `flagsRefused`, never set the flag: a clue
   whose wordplay uses every word is settled in the first write, one of the ways listed there
