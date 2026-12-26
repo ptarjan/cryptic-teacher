@@ -301,6 +301,16 @@ def place_fragments(ann, clue):
     return placed
 
 
+def indicator_marks(ann, clue):
+    """`markAt.indicators` for an annotation that stores no offsets (a blog's marks): where place_fragments() puts
+    each of ann["indicators"], in their order; -1 for one the clue does not hold."""
+    at = collections.defaultdict(list)
+    for kind, text, i in place_fragments(ann, clue):
+        if kind == "ind":
+            at[text].append(i)
+    return [at[t].pop(0) if at[t] else -1 for t in indicator_texts(ann)]
+
+
 def check_indicator_does_not_straddle_a_definition(tag, ann, clue, errors):
     """An indicator may not straddle a definition's edge.
 
