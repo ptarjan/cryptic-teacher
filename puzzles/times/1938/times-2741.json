@@ -19,7 +19,8 @@
   "previousOrigin": "model"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -713,10 +714,32 @@
     "enumeration": "7"
    },
    "solution": "RESPITE",
-   "annotationWithheld": {
-    "why": "'Peter is at rest' for RESPITE: 'Peter is' is an exact anagram of the answer and 'rest' defines it, but the clue as printed has no word that signals an anagram ('at' cannot).",
-    "clue": "Peter is at rest",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rest",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Peter is",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called Peter is lying down, or perhaps has died and found peace.",
+     "walkthrough": "'Peter is' reads as a man and his verb, but the two words are only a supply of letters; Times setters of this period sometimes printed no signal for that.",
+     "definitionFit": "Both words can mean a short break or pause from work or trouble."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Peter"
+    }
    }
   },
   {
