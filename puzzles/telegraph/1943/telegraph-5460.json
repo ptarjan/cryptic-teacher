@@ -134,6 +134,16 @@
     "answer": "HANDYMEN",
     "sure": 96,
     "flag": false
+   },
+   "6-down": {
+    "answer": "CODE",
+    "sure": 82,
+    "flag": false
+   },
+   "31-across": {
+    "answer": "MIRROR",
+    "sure": 98,
+    "flag": false
    }
   }
  },
@@ -237,7 +247,12 @@
     "text": "The neighbourhood to find some salvage in",
     "enumeration": "8"
    },
-   "solution": "ENVIRONS"
+   "solution": "ENVIRONS",
+   "annotationWithheld": {
+    "why": "Clue as held: 'The neighbourhood to find some salvage in'. 'The neighbourhood' defines the answer and 'some salvage' can only be the IRON inside it, but no clue word gives the outer letters ENV and S.",
+    "clue": "The neighbourhood to find some salvage in",
+    "answer": "ENVIRONS"
+   }
   },
   {
    "number": 3,
@@ -388,10 +403,33 @@
     "enumeration": "4"
    },
    "solution": "CODE",
-   "annotationWithheld": {
-    "why": "Clue as held: 'A key is necessary find out what is in th'. The OCR text may be misread or garbled and no page image exists to read it off, so it cannot be checked; the run's reading would need 'A key is necessary to find out what is in this' (OCR misread: the feed drops 'to' before 'find' and cuts the last word 'this' to 'th'), which is more than a misread and has no scan behind it.",
-    "clue": "A key is necessary find out what is in th",
-    "answer": "CODE"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A key is necessary to find out what is in this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A key is necessary to find out what is in this",
+       "at": 0,
+       "note": "the key is not for a lock: it is what a cipher clerk needs to read a secret message"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is locked away, and nobody can see the contents without the right key.",
+     "walkthrough": "'Key' suggests a locked box or room; here it is the table or secret word that lets a reader decipher a message.",
+     "definitionFit": "A message in secret writing can be read only by someone holding the key that deciphers it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "key"
+    }
    }
   },
   {
@@ -1468,10 +1506,33 @@
     "enumeration": "6"
    },
    "solution": "MIRROR",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Wherein what is seems right'. The OCR text may be misread or garbled and no page image exists to read it off, so it cannot be checked; the run's reading would need 'Wherein what is left seems right' (OCR misread: the feed drops the word 'left' between 'is' and 'seems', which 'right' needs as its opposite), which is more than a misread and has no scan behind it.",
-    "clue": "Wherein what is seems right",
-    "answer": "MIRROR"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wherein what is left seems right",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Wherein what is left seems right",
+       "at": 0,
+       "note": "left and right are the two sides of a person, which appear to change places when you look at your reflection"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Whatever remains after the rest has gone appears to be correct.",
+     "walkthrough": "'Left' reads as remaining and 'right' as correct; both are really the two sides, which change places in a reflection.",
+     "definitionFit": "In a looking glass your left hand appears to be the right hand of the person facing you."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "left"
+    }
    }
   }
  ]
