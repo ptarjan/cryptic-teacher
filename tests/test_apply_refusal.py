@@ -96,6 +96,17 @@ check("an unlisted compound with a rival order is refused, the rival named", "SN
 check("a rival the crossings rule out does not fire", not orders(
     "SPINEFISH", {(i, 0): {"a": 1, "b": 1} for i in range(9)}))
 check("notCompound lets the answer stand", not orders("SPINEFISH", rejects={"15-across": "SNIPEFISH"}))
+# timesjumbo-1019 TONING UP, answered TUNING UP: the clue's words spell the rival, one unchecked letter away.
+tone = {**hw, "entries": [{**hw["entries"][0], "length": 8, "position": {"x": 0, "y": 0}, "direction": "across",
+                           "clue": {"text": "Popular boxer knocked over by heavyweight, training", "enumeration": "6,2"}}]}
+tone_cells = {(i, 0): {"a": 1, "b": 1} if i % 2 == 0 else {"a": 1} for i in range(8)}
+spells = lambda ans, cells=tone_cells, **kw: apply_solution.check_charade(
+    tone, {"15-across": ans}, {"15-across": "training"}, cells, **kw)
+check("a rival the clue's words spell is refused, named", "spell TONINGUP" in "".join(spells("TUNING UP")))
+check("the answer they spell passes", not spells("TONING UP"))
+check("a rival differing in a checked cell does not fire", not spells(
+    "TUNING UP", {(i, 0): {"a": 1, "b": 1} for i in range(8)}))
+check("notCharade lets the answer stand", not spells("TUNING UP", rejects={"15-across": "TONING UP"}))
 # book-30071 EFFLORESCENT, book-30088 FANCIFUL: it stands between the anagram's letters and their indicator.
 for text, d, ans in (("Effect loners achieve to make blossoming possible", "blossoming", "EFFLORESCENT"),
                      ("Una and Cliff in imaginative dance", "imaginative", "FANCIFUL")):

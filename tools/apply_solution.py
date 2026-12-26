@@ -989,6 +989,78 @@ def check_anagram(puzzle, fill, defs, cells, rejects=None, skip=()):
     return problems
 
 
+#: How many clues must read a word as a piece for check_charade to build a rival from it.
+CHARADE_CLUES = 10
+
+
+def _charades(options, answer, checked, slips):
+    """The strings made by laying pieces of `options`, (first word, word after the last, letters), end to end in any
+    order, two or more of them and no clue word used twice, that differ from `answer` in exactly `slips` letters, none
+    of them `checked`."""
+    at_cell = defaultdict(list)
+    for i, j, piece in options:
+        for at in range(len(answer) - len(piece) + 1):
+            off = [at + k for k, c in enumerate(piece) if c != answer[at + k]]
+            if len(off) <= slips and not any(checked[k] for k in off):
+                at_cell[at].append((i, j, piece, len(off)))
+    found, stack = set(), [("", (), 0)]
+    while stack:
+        run, used, slipped = stack.pop()
+        for i, j, piece, off in at_cell[len(run)]:
+            if slipped + off > slips or any(i < b and a < j for a, b in used):
+                continue
+            if len(run) + len(piece) < len(answer):
+                stack.append((run + piece, (*used, (i, j)), slipped + off))
+            elif used and slipped + off == slips:
+                found.add(run + piece)
+    return found
+
+
+def check_charade(puzzle, fill, defs, cells, rejects=None, skip=()):
+    """Answers the clue's words are not known to spell where they spell a rival, as problems: readings of two or more
+    clue words outside the definition (blocks.json, each forwards or reversed) laid end to end make an answer
+    one unchecked letter away (TUNING UP for "Popular boxer knocked over by heavyweight, training", which is
+    TON + IN + PUG reversed). Over a sample of 452 puzzles it fires on 4 of 13,386 correct answers.
+    `rejects`, entry id -> the rivals (the fill's "notCharade"), lets such an answer stand."""
+    problems, blocks = [], None
+    for entry in puzzle["entries"]:
+        eid, clue = entry_id(entry), entry["clue"]
+        answer, d = normalise(fill.get(eid) or ""), _fold(defs.get(eid) or "")
+        text = _fold(LINKED_PREFIX.sub("", clue.get("text", "")))
+        size = len(answer)
+        # Under six letters, chance spellings are most of what it finds.
+        if eid in skip or size < 6 or size != entry["length"] or not d or d not in text:
+            continue
+        x, y = entry["position"]["x"], entry["position"]["y"]
+        across = entry["direction"] == "across"
+        checked = [len(cells.get((x + i, y) if across else (x, y + i), ())) > 1 for i in range(size)]
+        breaks = [int(n) for n in re.findall(r"\d+", str(clue.get("enumeration") or ""))]
+        if all(checked) or sum(breaks) != size:
+            continue
+        if blocks is None:
+            path = Path(__file__).resolve().parent / "data" / "lexicons" / "blocks.json"
+            blocks = json.loads(path.read_text(encoding="utf-8"))
+        # The definition's place is kept as a mark no reading has, so no piece runs across it.
+        words = re.findall(r"[a-z]+|\|", text.replace(d, " | ", 1).replace("'", ""))
+        options = {(i, j, piece, clues) for i in range(len(words)) for j in range(i + 1, min(i + 3, len(words)) + 1)
+                   for reading, clues in blocks.get("".join(words[i:j]).upper(), {}).items()
+                   if reading.isalpha() and len(reading) > 1 for piece in (reading, reading[::-1])}
+        # A rival needs readings many clues use; any reading at all is enough to clear the answer.
+        rivals = _charades([o[:3] for o in options if o[3] >= CHARADE_CLUES], answer, checked, 1)
+        if not rivals or _charades([o[:3] for o in options], answer, checked, 0):
+            continue
+        kept = {normalise(w) for w in re.split(r"[,/]", str((rejects or {}).get(eid) or ""))}
+        ends = [sum(breaks[:n + 1]) for n in range(len(breaks))]
+        rivals = sorted(w for w in rivals - kept
+                        if all(w[e - n:e] in wordplay._lexicon_words() for n, e in zip(breaks, ends)))
+        if rivals:
+            problems.append(
+                f"{eid}: the clue's words spell {', '.join(rivals)} piece by piece, which fits every crossing as well as "
+                f"{answer}, and no such spelling of {answer} is known. Reparse it, letter by letter; if {answer} has full "
+                f'wordplay, keep it and add "notCharade": "{",".join(rivals)}" to the entry')
+    return problems
+
+
 def fill_problems(puzzle, fill, defs, asked=None, froms=(), deferred=None, kept=None, claims=None, aside=None):
     """The checks an answer passes before it is filed, whoever gives it (a solve's fill, or a hint that answers a
     light sent back: file_reopened): (cells, crossings, the problems of the grid and the answers, the refusals of
@@ -997,8 +1069,8 @@ def fill_problems(puzzle, fill, defs, asked=None, froms=(), deferred=None, kept=
 
     `asked`: the entry ids this run answers, None for all. The grid is judged whole either way; the checks that
     read one clue against its own answer pass over the others, whose answers passed them when they were filed.
-    `kept`: the fill's own words for an answer these checks doubt, {"notHidden" | "notSwap" | "notCompound":
-    {entry id: words}}.
+    `kept`: the fill's own words for an answer these checks doubt, {"notHidden" | "notSwap" | "notCompound" |
+    "notCharade": {entry id: words}}.
     `claims`: the run's entries as it gave them, for the answerTypo among them (answer_typos). `aside`: the lights
     to leave blank, their held answer not asked of the fill; a claim may add to it.
     """
@@ -1020,6 +1092,7 @@ def fill_problems(puzzle, fill, defs, asked=None, froms=(), deferred=None, kept=
         rest += check_hidden(puzzle, fill, defs, cells, kept.get("notHidden"), known)
         rest += check_replaced(puzzle, fill, defs, cells, kept.get("notSwap"), known)
         rest += check_anagram(puzzle, fill, defs, cells, kept.get("notCompound"), known)
+        rest += check_charade(puzzle, fill, defs, cells, kept.get("notCharade"), known)
     return cells, crossings, rest + typo_problems, refused, middle, typos
 
 
@@ -1352,6 +1425,7 @@ def main():
     rejects = {eid: v["notHidden"] for eid, v in fill.items() if isinstance(v, dict) and v.get("notHidden")}
     unswapped = {eid: v["notSwap"] for eid, v in fill.items() if isinstance(v, dict) and v.get("notSwap")}
     uncompounded = {eid: v["notCompound"] for eid, v in fill.items() if isinstance(v, dict) and v.get("notCompound")}
+    uncharaded = {eid: v["notCharade"] for eid, v in fill.items() if isinstance(v, dict) and v.get("notCharade")}
     fill, defs = split_fill(fill)
     # A preamble that says squares hold figures lets the fill's digits stand: the puzzle files `digits: true`
     # (the flag a run may not hand-edit), so the checks below read the grid with digits.
@@ -1364,7 +1438,8 @@ def main():
     deferred = [] if waiting is not None else None
     cells, crossings, rest, refused, middle, typos = fill_problems(
         puzzle, fill, defs, froms=froms, deferred=deferred,
-        kept={"notHidden": rejects, "notSwap": unswapped, "notCompound": uncompounded}, claims=claims, aside=aside)
+        kept={"notHidden": rejects, "notSwap": unswapped, "notCompound": uncompounded, "notCharade": uncharaded},
+        claims=claims, aside=aside)
     retry = bool(provenance.model_partial(puzzle))
     # Another puzzle's answers are given up only for a whole fill: never a partial one.
     mid = [] if retry or foreign else partial_plan(puzzle, rest, refused, middle)
