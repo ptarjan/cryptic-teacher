@@ -41,8 +41,8 @@ main(async () => {
     "Solvers' pick: its sentence the same two ways, in the nice mark's own style: " + pick[0]);
   check(!/score|rating|rated|★|\d/i.test(nice[0].replace(/<[^>]*>/g, "")), "it is not called a score or a rating");
   // Each popup says where the rule is written down, on the enjoyment page.
-  check(/<a href="enjoyment\/#nice-clue"/.test(nice[0]), "the Nice clue popup links to its section of /enjoyment/");
-  check(/<a href="enjoyment\/#solvers-pick"/.test(pick[0]), "the Solvers' pick popup links to its section");
+  check(/<a href="https:\/\/x\.test\/enjoyment\/#nice-clue"/.test(nice[0]), "the Nice clue popup links to its section of /enjoyment/");
+  check(/<a href="https:\/\/x\.test\/enjoyment\/#solvers-pick"/.test(pick[0]), "the Solvers' pick popup links to its section");
 
   const css = require("../tools/css_src").read(__dirname + "/..");
   const rule = (css.match(/^[^{}\n]*\.nice-clue\b[^{}]*\{[^}]*\}/gm) || []).join("\n");

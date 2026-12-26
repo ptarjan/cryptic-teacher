@@ -182,17 +182,9 @@ const { APP_BLOCKS, ARMED, CLUE_TYPES, ROOT, assert, clueText, confirmArmed, def
     // Which words the annotation calls the definition, counted off the clue's own
     // words. A wrong Lock in marks nothing, so the step's own highlight of the
     // definition is asserted separately below instead.
-    // Numbered by the app's own clueTokens (the chips are its tokens, a spaced dash
-    // included), over the definition's character span in the clue. It is passed no
-    // fragment edges: they only ever split a dashed compound, and the clue was
-    // picked with no dash up to the definition's end, so the chips that matter are
-    // numbered the same with or without them.
-    const tokens = (() => {
-      const src = require("../app_src").read(ROOT);
-      const from = src.indexOf("function clueTokens");
-      const to = src.indexOf("\n  }\n", from) + 4;
-      return new Function(src.slice(from, to) + "\nreturn clueTokens;")()(clueText(found.e), []);
-    })();
+    // Numbered by the app's own words of the clue (the chips are its tokens, a spaced dash
+    // included), over the definition's character span in it.
+    const tokens = T.app.tokensOfClue(found.e);
     const defStart = clueText(found.e).indexOf(defTexts(found.e.annotation)[0]);
     const defEnd = defStart + defTexts(found.e.annotation)[0].length;
     const marks = tokens.map((t, n) => (t.i < defEnd && defStart < t.i + t.text.length ? n : -1))
@@ -270,8 +262,8 @@ const { APP_BLOCKS, ARMED, CLUE_TYPES, ROOT, assert, clueText, confirmArmed, def
   const labels = () => registry["hint-rungs"].children.map((b) => b.textContent || "").join(" | ");
   let pure = null, third = null, straightThird = null;
   // A puzzle that is not a cryptic has no blocks rung (app.js straightLadder),
-  // so there the split names every sense instead. APP_BLOCKS runs without the
-  // open puzzle's index row, so its senseBlock is the cryptic ladder's.
+  // so there the split names every sense instead. APP_BLOCKS has no
+  // puzzle open, so what it calls a sense is the cryptic ladder's.
   const straight = (id) => ((global.CRYPTIC_INDEX.puzzles || []).find((p) => p.id === id) || {}).style
     === "straight";
   for (const id of Object.keys(puzzles).sort()) {
@@ -283,7 +275,7 @@ const { APP_BLOCKS, ARMED, CLUE_TYPES, ROOT, assert, clueText, confirmArmed, def
       if (!pure && bl.length === 2 && bl.every((b) => isDef(a, b) && plain(b))) pure = { id, e, bl };
       // A file holds a third sense as a third definition, whose block carries
       // its `meaning` as the note and no letters.
-      const extra = bl.filter((b) => !APP_BLOCKS.senseBlock(a, b) && plain(b) && isDef(a, b));
+      const extra = bl.filter((b) => APP_BLOCKS.buildingBlocks({ ...a, blocks: [b] }).length && plain(b) && isDef(a, b));
       if (!extra.length) continue;
       const flat = straight(id) && !(a.indicators || []).length;
       if (!flat && !third) third = { id, e };

@@ -11,7 +11,7 @@ import { stopScan } from "./sync.js";
 import { setHTML } from "./redraw.js";
 import { toggleStats } from "./stats.js";
 import {
-  DIFFICULTY_PAGE, difficultyBadge, hasTag, hintsBadge, JOY, joyBadge, seriesBadge, seriesName, setterFansBadge,
+  difficultyBadge, hasTag, hintsBadge, JOY, joyBadge, seriesBadge, seriesName, setterFansBadge,
   sourceBadge, tagBadges
 } from "./badges.js";
 import { at, openPuzzle } from "./open.js";
@@ -412,7 +412,7 @@ import { isOffline, offlineFiles, offlineHas, offlineList, offlineRefresh, probe
     btn.onclick = (ev) => {
       const rating = ev && ev.target && ev.target.closest && ev.target.closest(".badge.diff, .badge.joy");
       if (rating) {
-        location.href = (/\bjoy\b/.test(rating.className) ? "enjoyment/" : DIFFICULTY_PAGE) + encodeURIComponent(String(rating.textContent).trim().toLowerCase()) + "/";
+        location.href = at((/\bjoy\b/.test(rating.className) ? "enjoyment/" : "difficulty/") + encodeURIComponent(String(rating.textContent).trim().toLowerCase()) + "/");
         return;
       }
       if (held === false) {

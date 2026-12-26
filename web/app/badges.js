@@ -8,7 +8,6 @@ import { INDEX } from "./ids.js";
   // an absolute rating is not something the data supports. The tooltip carries
   // that caveat, because a bare word like "Brutal" reads as a fact, and the
   // badge itself opens /difficulty/, which explains the rest (pickerRow()).
-  export const DIFFICULTY_PAGE = "difficulty/";
   export function difficultyBadge(p) {
     const d = p.difficulty;
     if (!d) return "";

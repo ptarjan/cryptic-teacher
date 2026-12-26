@@ -11,6 +11,9 @@
 //   const dom = boot({ query: "?p=30078" });
 //   dom.registry["hint-body"].innerHTML
 //
+// The app is one closed function; boot({ expose: ["annOf", "S"] }) hands out names from inside it, as dom.app.annOf:
+// the running page's own, exported or not. A name the app does not have throws at boot.
+//
 // Each boot() is independent: its own registry, its own localStorage, its own
 // FakeEl class closing over that registry. Call it once per puzzle. It does reassign
 // the Node globals app.js reads (window/document/localStorage/confirm/location),
@@ -667,9 +670,12 @@ function bootApp(opts) {
   // beacon sink is this instance's array, and a later boot() replaces the global
   // one, which would silently send an earlier instance's beacons to the newer
   // instance's list.
-  new Function("window", "document", "localStorage", "confirm", "navigator",
-    abbrevSrc + "\n" + appSrc)(global.window, document, global.window.localStorage,
-                               global.confirm, navigator);
+  // Getters, so a variable the app assigns again reads as it stands now.
+  const app = {}, end = appSrc.lastIndexOf("})();");
+  const exposed = (options.expose || []).map((name) => `\n__app(${JSON.stringify(name)}, () => ${name}); ${name};`).join("");
+  new Function("window", "document", "localStorage", "confirm", "navigator", "__app",
+    abbrevSrc + "\n" + appSrc.slice(0, end) + exposed + "\n" + appSrc.slice(end))(global.window, document, global.window.localStorage,
+      global.confirm, navigator, (name, get) => Object.defineProperty(app, name, { get, enumerable: true }));
 
   // Nothing is counted until reader.js sees a reader (a trusted gesture on a
   // focused page, or a few seconds of attention), so a boot presses once, as a
@@ -753,7 +759,7 @@ function bootApp(opts) {
     pending.clear();
   };
   return { registry, document, storage, docListeners, winListeners, canonicalLink, FakeEl,
-           appSrc, beacons, window: global.window, stop };
+           app, appSrc, beacons, window: global.window, stop };
 }
 
 const boot = bootApp;

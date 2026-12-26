@@ -75,6 +75,24 @@ function pickerSays(t) {
   return t.reg["picker-list"].children.map((li) => li.children[0].innerHTML).join("");
 }
 
+// Where each id of a page stands: id -> for each element that has it, the "#id" and ".class" names of all it is inside.
+function around(html) {
+  const out = {}, open = [];
+  const tags = /<(\/?)([a-z][\w-]*)((?:[^>"']|"[^"]*"|'[^']*')*)>/gi;
+  for (const [, shut, tag, attrs] of html.replace(/<!--[\s\S]*?-->/g, "").matchAll(tags)) {
+    if (shut) {
+      const at = open.map((o) => o.tag).lastIndexOf(tag);
+      if (at >= 0) open.length = at;
+      continue;
+    }
+    const [id, cls] = ["id", "class"].map((a) => (new RegExp(`\\s${a}="([^"]*)"`).exec(attrs) || [, ""])[1]);
+    if (id) (out[id] = out[id] || []).push(open.flatMap((o) => o.names));
+    if (!/^(input|meta|link|br|img|hr)$/.test(tag))
+      open.push({ tag, names: ["#" + id, ...cls.split(/\s+/).map((c) => "." + c)] });
+  }
+  return out;
+}
+
 // --- 1, 2: typing one correct answer, with the setting on and off ---
 for (const paperOn of [true, false]) if (part()) {
   const tag = paperOn ? "on paper" : "mirror, off paper";
@@ -162,21 +180,18 @@ if (part()) {
 
 // --- 5: the switch lives in the puzzle, and works there ---
 if (part()) {
-  const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
-  const main = html.slice(html.indexOf('<main id="app"'), html.indexOf("</main>"));
-  check(html.split('id="paper-toggle"').length === 2, "switchInPuzzle: one paper switch in the page");
-  check(main.includes('id="paper-toggle"') && main.includes('id="paper-switch"'),
-    "switchInPuzzle: it is inside the puzzle view");
+  const places = around(fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8"));
+  const within = (id, box) => (places[id] || []).some((up) => up.includes(box));
+  check((places["paper-toggle"] || []).length === 1, "switchInPuzzle: one paper switch in the page");
+  check(within("paper-toggle", "#app") && within("paper-switch", "#app"),
+    "switchInPuzzle: it is inside the puzzle view, not on the puzzle list");
   // Menu, not toolbar: paper mode, clear word and reset puzzle are off the
   // solving path, behind the button on the title row.
-  const menu = main.slice(main.indexOf('id="puzzle-menu"'), main.indexOf('<div class="layout">'));
-  check(menu.includes('id="paper-toggle"') && menu.includes('id="clear-entry"') && menu.includes('id="reset-puzzle"'),
+  const offPath = ["paper-toggle", "clear-entry", "reset-puzzle"];
+  check(offPath.every((id) => within(id, "#puzzle-menu")),
     "menu: paper mode, clear word and reset puzzle are in the title row's menu");
-  const bar = main.slice(main.indexOf('<div class="toolbar">'), main.indexOf('id="check-result"'));
-  check(!/paper-toggle|clear-entry|reset-puzzle/.test(bar) && /paper-done/.test(bar),
+  check(!offPath.some((id) => within(id, ".toolbar")) && within("paper-done", ".toolbar"),
     "menu: the solving-path toolbar holds only paper mode's own checks");
-  const picker = html.slice(html.indexOf('id="picker-panel"'), html.indexOf('<main id="app"'));
-  check(!/paper-toggle|paper-switch/.test(picker), "switchInPuzzle: and not on the puzzle list");
 
   const t = open({});
   const entry = t.puz.entries.find((e) => e.solution && e.length >= 5);

@@ -332,7 +332,7 @@ const { APP_BLOCKS, ROOT, assert, clueText, defTexts, dismissNext, docListeners,
   const bare = (t) => String(t || "").replace(/[^A-Za-z]/g, "").toUpperCase();
   // The pieces the formula's blank chips stand for: every building block
   // that names words in the clue and shows letters that are not those same
-  // words. What a block shows is app.js's blockLetters (see APP_BLOCKS).
+  // words. What a block shows is the app's own blockLetters (APP_BLOCKS).
   const { blockLetters, buildingBlocks } = APP_BLOCKS;
   const pairsOf = (e) => {
     const a = e.annotation;

@@ -38,7 +38,6 @@ function inOneSlice(name, load) {
 }
 section("static_checks", () => require("./smoke/static_checks"));
 section("corpus", () => require("./smoke/corpus"), true);
-section("app_source", () => require("./smoke/app_source"));
 section("open_puzzle", () => require("./smoke/open_puzzle"), true);
 section("chrome", () => require("./smoke/chrome"));
 section("newcomer", () => require("./smoke/newcomer"));

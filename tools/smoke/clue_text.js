@@ -149,11 +149,7 @@ const listing = () => listed || (listed = T.FULL
 // against every answer in the corpus: wherever it claims a division, the answer
 // really does break there.
 {
-  const src = require("../app_src").read(ROOT);
-  const from = src.indexOf("const ENUM_SEPS");
-  const to = src.indexOf("\n  }", src.indexOf("function enumBreaks")) + 4;
-  assert(from > 0 && to > from, "enumBreaks is still in app.js to be tested");
-  const enumBreaks = new Function(src.slice(from, to) + "\n  return enumBreaks;")();
+  const { enumBreaks } = T.app;
   // Letters per word. An apostrophe break is dropped: it is drawn in the strip
   // but it does not start a new word, so DON'T is one four-square word either way.
   const shape = (clue, n) => {

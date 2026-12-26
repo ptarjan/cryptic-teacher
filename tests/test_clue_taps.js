@@ -1,6 +1,5 @@
 /* Paul 11-08: "I want to be able to select words right off the bat without a
-   click and then the definition without a click etc." and "the wheel for
-   removing letters" (tap selects a tile, a second tap or Backspace crosses it off).
+   click and then the definition without a click etc."
 
      node tests/test_clue_taps.js
 
@@ -10,21 +9,21 @@
       the next render.
    3. typing: the answer can still be typed while the question is up, and a clue
       solved that way keeps its "no hints" star; a solved clue is not quizzed.
-   4. wheel: tapRingTile/ringBackspace, lifted out of the app source. */
+   4. tour: nothing is asked while the newcomer's lines are up.
+   5. wheel: letters and Backspace typed at the letter wheel are the wheel's. */
 "use strict";
 const { boot } = require("../tools/fake_dom.js");
-const src = require("../tools/app_src").read(__dirname + "/..");
 
 const { plain: check, fails } = require("./_check.js");
 const entryId = (e) => e.number + "-" + e.direction;
 const ID = "quiptic-1396";
 
-function open() {
-  const d = boot({ query: "?p=" + ID, storage: { "ct:nux": "9" } });
+function open(nux = "9") {
+  const d = boot({ query: "?p=" + ID, storage: { "ct:nux": nux }, expose: ["S", "annOf", "dealWheel", "renderHintPanel", "showHint"] });
   const reg = d.registry;
   const kd = d.docListeners["keydown"][0];
   return {
-    reg,
+    reg, app: d.app,
     puz: global.window.CRYPTIC_PUZZLES[ID],
     pick: (e) => reg["clue-" + entryId(e)].listeners.click[0](),
     key: (k) => kd({ key: k, preventDefault() {}, shiftKey: false, target: reg["kbd"] }),
@@ -71,54 +70,31 @@ if (e && other) {
   u.pick(e);
   check(!u.asking(), "typing: nor when you come back to it");
 }
-const arrive = (/function arriveAt[\s\S]*?\n  \}/.exec(src) || [""])[0];
-const advance = (/function advanceLadder[\s\S]*?\n  \}/.exec(src) || [""])[0];
-check(/advanceLadder\(e\)/.test(arrive) && /nextQuestion\(e\)/.test(advance),
-  "arriving asks through nextQuestion/advanceLadder, the same free-question-only chain as a right answer");
-check(/tourHoldsQuestions\(\)/.test(arrive) && /line\.id === "welcome" \|\| line\.id === "ladder"/.test(src),
-  "arriving asks nothing while the tour is teaching the row of hint buttons");
 
-// --- 4: the letter wheel ---
-const a = src.indexOf("  function tapRingTile"), b = src.indexOf("  // ---------- typing into the ring");
-check(a > 0 && b > a, "tapRingTile is in the app source");
-function wheel(letters) {
-  const w = { advanced: 0, popped: 0 };
-  const f = new Function("w", `
-    let ring = { letters: w.letters, struck: {}, sel: null, dealt: true };
-    const S = { wheelOn: "k" };
-    const currentEntry = () => ({}), advanceLadder = () => { w.advanced++; },
-      renderHintPanel = () => {}, removeLastRingLetter = () => { w.popped++; };
-    ${src.slice(a, b)}
-    return { ring, tap: tapRingTile, back: ringBackspace };`);
-  return Object.assign(w, f(Object.assign(w, { letters })));
+// --- 4: while the tour teaches the row of hint buttons ("ct:nux" 0 and 1), nothing is asked over it ---
+for (const line of ["0", "1"]) {
+  const tour = open(line);
+  tour.pick(e);
+  check(!tour.asking(), `tour: line ${line} holds the question back`);
 }
+
+// --- 5: Backspace typed at the wheel is the wheel's (tests/test_letter_wheel.js has what it does) ---
 {
-  const w = wheel(["A", "B", "C"]);
-  w.tap("0");
-  check(w.ring.sel === "0" && !w.ring.struck[0], "wheel: one tap selects the tile and crosses nothing off");
-  w.tap("1");
-  check(w.ring.sel === "1" && !w.ring.struck[0] && !w.ring.struck[1], "wheel: tapping another tile moves the selection");
-  w.tap("1");
-  check(w.ring.struck[1] && w.ring.sel === null, "wheel: a second tap on the selected tile crosses it off");
-  w.tap("1");
-  check(!w.ring.struck[1] && w.ring.sel === null, "wheel: a crossed-off tile comes back on one tap");
-  w.tap("2");
-  w.back();
-  check(w.ring.struck[2] && w.ring.sel === null && w.popped === 0, "wheel: Backspace crosses off the selected tile");
-  w.back();
-  check(w.popped === 1, "wheel: Backspace with nothing selected deletes the last typed letter as before");
-  check(w.advanced === 0, "wheel: not finished, so nothing advances");
-  w.tap("0"); w.tap("0"); w.tap("1"); w.tap("1");
-  check(w.advanced === 1, "wheel: crossing off the last tile finishes the wheel and asks the next question");
+  const w = open();
+  const { S, annOf, dealWheel, renderHintPanel, showHint } = w.app;
+  const whole = cands.find((c) => { w.pick(c); return dealWheel(S.byId[entryId(c)], annOf(c)); });
+  if (check(whole, "wheel: some clue is a whole-answer anagram with a wheel")) {
+    // The Letters tab is there once the clue type is known, and in front with no question on the table.
+    showHint(S.byId[entryId(whole)], "type");
+    S.guessing = null;
+    const type = (key) => w.reg["ana-kbd"].listeners.keydown[0]({ key, preventDefault() {} });
+    const tiles = () => { renderHintPanel(); return (w.reg["hint-body"].innerHTML.match(/class="ana-tile/g) || []).length; };
+    ["a", "b", "c"].forEach(type);
+    check(tiles() === 3, `wheel: letters typed at it are tiles: ${tiles()}`);
+    type("Backspace");
+    check(tiles() === 2, `wheel: and Backspace takes the last one off: ${tiles()}`);
+  }
 }
-check(/tapRingTile\(i\)/.test(src) && /"Backspace"\) \{ ringBackspace\(\)/.test(src),
-  "the tile's tap and the ring's Backspace go through tapRingTile / ringBackspace");
-check(/\$\{chosen\(idx\) \? " sel" : ""\}/.test(src), "the selected tile is drawn with .sel");
-
-const css = require("../tools/css_src").read(__dirname + "/..");
-const sel = (/\.ana-tile\.sel \{([^}]*)\}/.exec(css) || [])[1] || "";
-check(/background: var\(--cell-sel, var\(--sel\)\)/.test(sel), "the selected tile is filled like the cursor, with a colour defined outside #grid");
-check(!/transform/.test(sel), "and sets no transform, which would move the tile off its place in the ring");
 
 console.log(fails.length ? `${fails.length} FAILURE(S)` : "all passed");
 process.exit(fails.length ? 1 : 0);

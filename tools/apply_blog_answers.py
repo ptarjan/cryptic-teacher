@@ -314,7 +314,7 @@ def genius_records(puzzle):
         for rows in (table_lines(body), break_lines(body)):
             if rows:
                 found.append({"number": number, "link": post["link"], "date": post["date"][:10],
-                              "rows": rows, "blog": "fifteensquared"})
+                              "rows": rows, "blog": "fifteensquared", "post": post})
     return found
 
 
@@ -386,8 +386,9 @@ def cache_records(puzzle, read=None):
     it; when none does, the first reading, so the refusal says why."""
     found = []
     for row, body in post_posts(puzzle, read):
+        post = as_post(row, body)
         recs = [{"number": puzzle["number"], "link": row["link"], "date": row["date"][:10],
-                 "rows": rows, "blog": "fifteensquared"}
+                 "rows": rows, "blog": "fifteensquared", "post": post}
                 for rows in post_rows(body)]
         for partial in (False, True):
             good = [rec for rec in recs if not judge(puzzle, rec, partial)[1]]
@@ -395,7 +396,7 @@ def cache_records(puzzle, read=None):
                 found.append(good[0])
                 break
         else:       # a post none of the readings finds a line in is still a post
-            found += recs[:1] or [{"number": puzzle["number"], "link": row["link"],
+            found += recs[:1] or [{"number": puzzle["number"], "link": row["link"], "post": post,
                                    "date": row["date"][:10], "rows": [], "blog": "fifteensquared"}]
     return found
 
@@ -1021,8 +1022,19 @@ def judge(puzzle, rec, partial=False):
     return fill, []
 
 
+def as_post(row, body):
+    """A cached post as genius_puzzles.post_setter reads one."""
+    return {"title": {"rendered": row.get("title") or ""}, "content": {"rendered": body}}
+
+
 def keyed(puzzle, rec, fill):
-    """`puzzle` with the write-up's answers `fill` in it, marked as that blog's."""
+    """`puzzle` with the write-up's answers `fill` in it, marked as that blog's. A Genius
+    filed with no setter takes the one its write-up names (`rec["post"]`), as a filing does."""
+    import genius_puzzles
+    if puzzle["id"].startswith("genius-") and not puzzle.get("setter"):
+        setter = genius_puzzles.setter_of(puzzle["number"], rec.get("post"))
+        if setter:
+            puzzle["setter"] = setter
     omitted = [entry_id(e) for e in puzzle["entries"] if entry_id(e) not in fill]
     held = {entry_id(e) for e in puzzle["entries"] if (e.get("solution") or "").strip()}
     for entry in puzzle["entries"]:
@@ -1047,7 +1059,13 @@ def keyed(puzzle, rec, fill):
 
 
 def write(path, puzzle, rec, fill):
-    write_puzzle_file(path, keyed(puzzle, rec, fill))
+    """Write `puzzle` keyed; the refusal, else None."""
+    import genius_puzzles
+    new = keyed(puzzle, rec, fill)
+    if genius_puzzles.setter_missing(new):
+        return genius_puzzles.NO_SETTER
+    write_puzzle_file(path, new)
+    return None
 
 
 def grade_post(path, puzzle, recs, check_only, log):
@@ -1079,6 +1097,10 @@ def grade_post(path, puzzle, recs, check_only, log):
         return "would grade"
     guessed = provenance.model_answers(puzzle)
     new = keyed(copy.deepcopy(puzzle), rec, fill)
+    import genius_puzzles
+    if genius_puzzles.setter_missing(new):
+        log(f"{pid}: model solve not graded: {genius_puzzles.NO_SETTER} <{rec['link']}>")
+        return genius_puzzles.NO_SETTER
     wrong = fetch_puzzle.grade_model_fill(new, guessed, held=puzzle)
     missed = {eid for eid, _mine, _theirs in wrong}
     for e in new["entries"]:          # a linked answer's hint is its leader's
@@ -1131,7 +1153,8 @@ def process(series, year, only, check_only, log, partial=False, live=False):
                 posts = [{**rec, "readings": [rec["rows"]]} for rec in posts]
             else:
                 posts = [{"link": row["link"], "date": row["date"][:10], "blog": "fifteensquared",
-                          "readings": post_rows(body)} for row, body in post_posts(puzzle)]
+                          "readings": post_rows(body), "post": as_post(row, body)}
+                         for row, body in post_posts(puzzle)]
             if posts:
                 out[grade_post(path, puzzle, posts, check_only, log)] += 1
             continue
@@ -1162,10 +1185,14 @@ def process(series, year, only, check_only, log, partial=False, live=False):
             log(f"{pid}: OK {rec['link']}")
             continue
         try:
-            write(path, puzzle, rec, fill)
+            refused = write(path, puzzle, rec, fill)
         except (Exception, SystemExit) as e:
             out["write refused"] += 1
             log(f"{pid}: REFUSED on write: {str(e)[:200]}")
+            continue
+        if refused:
+            out[refused] += 1
+            log(f"{pid}: REFUSED {refused} <{rec['link']}>")
             continue
         out["answered"] += 1
         log(f"{pid}: ANSWERED {rec['link']}")

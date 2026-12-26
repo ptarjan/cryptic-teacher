@@ -1,4 +1,4 @@
-/* The Solution says each fact once ("What could be taken from floundering
+/* The Solution's steps, and that it says each fact once ("What could be taken from floundering
    bather? (6)" = BREATH read as a wall of text: the type's glossary, the
    surface, a step whose note re-said the step, a "Why" re-saying the steps and
    a fit re-saying the surface). Pinned here:
@@ -13,6 +13,7 @@
 const { app } = require("./_app.js");
 const { main, plain: check } = require("./_check.js");
 const { types } = require("../tools/data/clue_types.json");
+const { htmlText } = require("../tools/fake_dom.js");
 
 main(async () => {
   const { wordplaySteps: steps } = await app("walkthrough"), { ladderSteps } = await app("ladder"), { learnHref } = await app("steps");
@@ -47,6 +48,55 @@ main(async () => {
     const tree = { op: "charade", parts: [{ words: "sailor", gives: "AB", note: "NOTE-LEAF" }, { words: "le", gives: "LE" }] };
     const wp = steps(tree, "ABLE", "sailor le", []);
     check(wp.lines.some((l) => l.includes("NOTE-LEAF")), "a leaf's note (why the words give those letters) always shows");
+  }
+
+  // The steps go through the wordplay tree: each indicator named, each intermediate result shown (worked out
+  // from the siblings when the tree does not store it), and a liberty named when an indicator is not next to its
+  // fodder. The three clues are ones Paul could not follow.
+  {
+    const text = (h) => htmlText(h.replace(/<[^>]*>/g, ""));
+    const dominate = steps({ op: "container",
+      indicators: [{ text: "getting into", at: 13, note: "getting into says the jumbled letters enter the building" }],
+      parts: [{ words: "13 millennium 11", at: 26, gives: "DOME", note: "the naff Millennium project was the Dome" },
+        { op: "anagram", indicators: [{ text: "Wildly", at: 0, note: "wildly says the letters are thrown about" }],
+          parts: [{ words: "anti", at: 7, note: "taken as written" }] }] },
+      "DOMINATE", "Wildly anti, getting into 13 millennium 11? That's 8", []);
+    const dom = dominate.lines.map(text);
+    check(dom.length === 3, "DOMINATE shows DOME, the anagram and the container: " + dom.join(" | "));
+    check(/→ DOME/.test(dom[0]), "DOMINATE: the 13 millennium 11 piece gives DOME: " + dom[0]);
+    check(/Wildly — rearrange the letters of ANTI → INAT/.test(dom[1]),
+      "DOMINATE: the anagram node gets its derived result INAT: " + dom[1]);
+    check(/getting into — put INAT inside DOME → DOMINATE/.test(dom[2]),
+      "DOMINATE: INAT goes inside DOME: " + dom[2]);
+    check(dominate.liberties.length === 0, "DOMINATE takes no liberty: " + dominate.liberties);
+
+    const enthral = steps({ op: "charade", parts: [
+      { op: "deletion", indicators: [{ text: "non", at: 10, note: "non says the standard is absent" }],
+        parts: [{ words: "parent", at: 23 }, { words: "standard", at: 14, gives: "PAR", note: "par is the standard score" }] },
+      { words: "time", at: 35, gives: "HR", note: "hr is the abbreviation for hour" },
+      { words: "other things", at: 44, gives: "AL", note: "al. is short for alia" }] },
+      "ENTHRAL", "Fascinate non-standard parent with time for other things", []);
+    const ent = enthral.lines.map(text);
+    check(ent.some((l) => /“time” → HR/.test(l)) && ent.some((l) => /“other things” → AL/.test(l)),
+      "ENTHRAL names HR (time) and AL (other things): " + ent.join(" | "));
+    check(ent.some((l) => /non — take PAR out of PARENT → ENT/.test(l)), "ENTHRAL: the deletion leaves ENT: " + ent.join(" | "));
+    check(/join ENT \+ HR \+ AL in order → ENTHRAL/.test(ent[ent.length - 1]), "ENTHRAL ends joining the pieces into the answer: " + ent[ent.length - 1]);
+
+    const ewe = steps({ op: "anagram", indicators: [{ text: "may come to", at: 13, note: "letters that come to another word become it once rearranged" }],
+      parts: [{ words: "wee", at: 4, note: "taken as written" }] }, "EWE", "The wee lamb may come to this.", []);
+    check(ewe.lines.length === 1 && /may come to — rearrange the letters of WEE → EWE/.test(text(ewe.lines[0])),
+      "EWE names the indicator may come to: " + ewe.lines.map(text));
+    check(ewe.liberties.length === 1 &&
+      ewe.liberties[0] === "This clue takes a liberty: 'may come to' isn't next to its fodder (it is separated by 'lamb').",
+      "times-8 56d takes the liberty of an indicator apart from its fodder: " + ewe.liberties);
+    // A joining word in the gap is no liberty, and an insertion that fits two ways shows no guessed result.
+    const near = steps({ op: "anagram", indicators: [{ text: "wild", at: 0 }],
+      parts: [{ words: "wee", at: 8 }] }, "EWE", "wild is wee", []);
+    check(near.liberties.length === 0, "a joining word between indicator and fodder is no liberty: " + near.liberties);
+    const twice = steps({ op: "container", indicators: [{ text: "in", at: 5 }],
+      parts: [{ words: "abab", at: 0, gives: "ABAB" }, { op: "anagram", indicators: [{ text: "odd", at: 8 }], parts: [{ words: "ab", at: 12 }] }] },
+      "ABABAB", "abab in odd ab", []);
+    check(!/→/.test(text(twice.lines[0])), "an insertion that fits two ways shows no guessed result: " + twice.lines.map(text).join(" | "));
   }
 
   // The walkthrough's body.
