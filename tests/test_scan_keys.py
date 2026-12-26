@@ -22,7 +22,7 @@ from _check import want_got_expected as check, fails
 # that no verdict covers makes the edition due.
 import code_reach
 reached = {d for m, d in code_reach.reach("file_archive_org_puzzles", f.SCAN_ROOTS)
-           if m == "file_archive_org_puzzles"}
+           if m == "file_archive_org_puzzles" or m.startswith("fa_")}  # fa_*: the stages split off it
 check("the scan key follows every name scan() reaches: the title pattern, the title OCR, the Gale page's "
       "headings and their band re-reads, the 1930 headings, the Paper method scan calls", set(),
       {"TITLE", "SOLUTION", "ocr_titles", "ocr_headings", "mend_misreads", "solution_bands", "band_solutions", "SOLUTION_BAND",
@@ -83,20 +83,20 @@ check("scan() reaches each thread-pool sizing definition, and its key leaves the
 # only: adding a paper (and listing it in the tables) or changing one moves
 # that paper's key and no other, so it never re-scans the corpus; a change
 # to the shared scan code moves every key.
-src = Path("file_archive_org_puzzles.py").read_text()
+src, papers = Path("file_archive_org_puzzles.py").read_text(), Path("fa_papers.py").read_text()
 opaque = code_reach.TRANSPORT + code_reach.SIZING
 keys = f.scan_keys(opaque)
-added = src.replace('''TELEGRAPH = Paper("telegraph", "telegraph", re.compile(r"(?:TheDaily|Sunday)Telegraph(19\\d\\d)UKEnglish$"),
+added = papers.replace('''TELEGRAPH = Paper("telegraph", "telegraph", re.compile(r"(?:TheDaily|Sunday)Telegraph(19\\d\\d)UKEnglish$"),
                   "Telegraph cryptic crossword No {:,}", telegraph_expected_number, telegraph_headings, margin=15,''',
                     '''TELEGRAPH = Paper("telegraph", "telegraph", re.compile(r"(?:TheDaily|Sunday)Telegraph(19\\d\\d)UKEnglish$"),
                   "Telegraph cryptic crossword No {:,}", telegraph_expected_number, telegraph_headings, margin=16,''')
 added = added.replace("FILERS = {**PAPERS, ", "NEWP = Paper('newp', 'newp', re.compile('NewP$'), "
                       "'New No {:,}', expected_number, ft_headings)\nFILERS = {**PAPERS, NEWP.key: NEWP, ")
-moved = f.scan_keys(opaque, {"file_archive_org_puzzles": added})
+moved = f.scan_keys(opaque, {"fa_papers": added})
 shared = f.scan_keys(opaque, {"file_archive_org_puzzles": src.replace(
     "    if paper is TIMES and not found[\"puzzles\"]:", "    if paper is TIMES and not found[\"puzzles\"] and leaves:")})
 check("adding a paper and changing another moves only the changed one's scan key; the new one gets its own",
-      (added != src, {"TELEGRAPH"}, True),
+      (added != papers, {"TELEGRAPH"}, True),
       (added.count("NEWP") == 3, {k for k in keys if moved[k] != keys[k]}, "NEWP" in moved and moved["NEWP"] not in keys.values()))
 check("(mirror) a change to the shared scan code moves every paper's scan key",
       set(keys), {k for k in keys if shared[k] != keys[k]})
