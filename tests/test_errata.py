@@ -170,6 +170,9 @@ kept_note = {"id": "x", "preamble": count_note,
              "entries": [{"number": 12, "direction": "across", "clue": {"text": "Some clue", "enumeration": "4"}}]}
 check("and applying it changes nothing and leaves the preamble", errata.apply(kept_note) == set()
       and kept_note["preamble"] == count_note, kept_note["preamble"])
+coins = ("Each of eight entries, clued in italics, including the unclued 26 Across, hides a coin. "
+         "Competitors should submit a clue like the other italicized clues to the entry at 26.")
+check("a sentence naming the italicised clues as a set is no erratum", errata.find(coins) == [], errata.find(coins))
 jigsaw = ("Clues marked * have been wrongly numbered; their solutions should be entered where there is another "
           "marked clue in that section of the diagram where provision has been made for them (see 12 and 25 across).")
 check("a setter's wrongly-numbered-clues instruction is no erratum", errata.find(jigsaw) == [] and not errata.CORRECTED.search(jigsaw))
