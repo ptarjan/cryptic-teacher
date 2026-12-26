@@ -16,9 +16,9 @@
  },
  "solutions": {
   "origin": "model",
-  "model": "clue-wordplay+wordnet",
-  "date": "2026-11-01",
-  "check": "28 entries; each light the paper's grid did not give solved here from its clue's wordplay (an anagram or hidden word, the one listed word fitting every crossing) and its definition (WordNet), as the answer another puzzle gave the same clue, or as the one past answer its crossings left that the printed letters allow, agrees with the 21 answers the paper printed",
+  "model": "opus",
+  "date": "2026-12-26",
+  "check": "28 entries, 60 crossings, 0 conflicts, agrees with the 21 answers the paper printed",
   "printed": {
    "1-across": "POLICETRAP",
    "1-down": "POMP",
@@ -51,7 +51,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -72,7 +73,35 @@
      }
     ]
    },
-   "solution": "POLICETRAP"
+   "solution": "POLICETRAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jehu wasn't in fear of this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Jehu wasn't in fear of this",
+       "at": 0,
+       "note": "Jehu is the biblical king known for driving his chariot furiously; ask what a reckless modern driver dreads that he never had to"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Old Testament king faces some danger without flinching.",
+     "walkthrough": "In 2 Kings, a watchman recognises Jehu from afar because 'he driveth furiously', so his name became a byword for a speeding driver. The clue judges him by the hazards of the motoring age.",
+     "definitionFit": "Officers lying in wait for speeding motorists did not exist in biblical times, so the furious charioteer had no need to worry about them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "fear"
+    }
+   }
   },
   {
    "number": 1,
@@ -332,6 +361,7 @@
     "text": "The person to whom Harry belongs?",
     "enumeration": "7"
    },
+   "solution": "ARIZONA",
    "annotationWithheld": {
     "why": "Clue held as 'The person to whom Harry belongs?': no reading found that ties Harry to the US state, so the definition cannot be explained honestly",
     "clue": "The person to whom Harry belongs?"
@@ -695,6 +725,7 @@
     "text": "Steps turning conversely out of Piccadilly",
     "enumeration": "5"
    },
+   "solution": "STAIR",
    "annotationWithheld": {
     "why": "Clue held as 'Steps turning conversely out of Piccadilly': no parse found that gives the answer from 'turning conversely' and 'Piccadilly', and two of its letters are unchecked",
     "clue": "Steps turning conversely out of Piccadilly"
@@ -712,10 +743,41 @@
     "text": "The girl gets back property",
     "enumeration": "5"
    },
-   "annotationWithheld": {
-    "why": "Clue held as 'The girl gets back of': cut short; the wordplay needs a word after 'of' whose reverse gives the name, and it is missing",
-    "clue": "The girl gets back of",
-    "recheck": "the page scan is now shown"
+   "solution": "TESSA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "gets back",
+       "at": 9,
+       "note": "to get back is to return, so what it points at is read from its far end to its start"
+      }
+     ],
+     "parts": [
+      {
+       "words": "property",
+       "at": 19,
+       "gives": "ASSET",
+       "note": "a piece of property is an asset, something of value that is owned"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman has her stolen belongings returned to her.",
+     "walkthrough": "'Gets back' looks like recovering lost goods; here it is an instruction about direction.",
+     "definitionFit": "A female first name, a short form of Theresa; crosswords often define a name simply as a girl."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -769,10 +831,49 @@
     "text": "Minced veal in, cages",
     "enumeration": "9"
    },
-   "annotationWithheld": {
-    "why": "Clue held as 'Minced veal in cages, wear it?': the wordplay (VEAL anagrammed inside CAGES) is sound but 'wear it?' does not define the answer, apparently an OCR garble",
-    "clue": "Minced veal in cages, wear it?",
-    "recheck": "the page scan is now shown"
+   "solution": "CLEAVAGES",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "in shows that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cages",
+       "at": 16
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Minced",
+         "at": 0,
+         "note": "minced food is chopped up small, so the letters it applies to are broken up and rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "veal",
+         "at": 7
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Chopped calf meat has been put behind bars.",
+     "walkthrough": "No word here defines the answer: the whole clue is wordplay, as Times clues of the 1930s sometimes were. The printed comma can be ignored."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Minced"
+    }
    }
   },
   {
@@ -929,6 +1030,7 @@
     "text": "Topping little pet, by the sound of it",
     "enumeration": "4"
    },
+   "solution": "PEKE",
    "annotationWithheld": {
     "why": "Clue held as 'Topping little pet, by the sound of it': the grid answer is doubtful (two letters unchecked) and no word sounding like a little pet and meaning topping fits it",
     "clue": "Topping little pet, by the sound of it"
@@ -1006,6 +1108,48 @@
    "clue": {
     "text": "In time a girl becomes mean",
     "enumeration": "7"
+   },
+   "solution": "AVERAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mean",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in shows that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "time",
+       "at": 3,
+       "gives": "AGE",
+       "note": "an age is a long period of time"
+      },
+      {
+       "words": "a girl",
+       "at": 8,
+       "gives": "VERA",
+       "note": "Vera is a girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "As the years pass, a young woman turns stingy or unkind.",
+     "walkthrough": "'Mean' suggests a nasty or miserly character; it is the arithmetical sense that is wanted.",
+     "definitionFit": "In arithmetic, both words name the total of a set of numbers divided by how many there are."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mean"
+    }
    }
   },
   {
