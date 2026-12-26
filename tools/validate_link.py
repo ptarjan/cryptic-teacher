@@ -243,6 +243,10 @@ def _indicator_ats(ann, clue):
     return out
 
 
+def is_letter(c):
+    return c.isascii() and c.isalpha()
+
+
 def place_fragments(ann, clue):
     """Where app.js placedFragments() puts each fragment: (kind, text, index).
 
@@ -253,7 +257,6 @@ def place_fragments(ann, clue):
     and free, then whole word, then free, earliest on a tie. An edge binds only
     where it is a letter, so "'s" may weld to the word before it.
     """
-    is_letter = lambda c: c.isascii() and c.isalpha()
     frags = [("def", d.get("text"), d.get("at")) for d in ann.get("definitions") or []
              if isinstance(d, dict)]
     # annotation.view()'s markAt is where the page lights each indicator and link word; a stale
@@ -267,6 +270,12 @@ def place_fragments(ann, clue):
     links = [t for t in ann.get("linkWords") or [] if isinstance(t, str)]
     frags += [("link", t, at_of("linkWords", k) if len(links) == len(ann.get("linkWords") or []) else None)
               for k, t in enumerate(links)]
+    return _place(frags, clue)
+
+
+def _place(frags, clue):
+    """(kind, text, index) of each of `frags`, (kind, text, stored offset or None) in the annotation's order, that the
+    clue holds: place_fragments()'s rule, once it is known what to place."""
     held = lambda t, at: isinstance(at, int) and at >= 0 and clue[at:at + len(t)] == t
     frags = [(k, t, at if k == "def" or held(t, at) else None, n) for n, (k, t, at) in enumerate(frags) if t]
     taken, placed = [], []
@@ -299,6 +308,17 @@ def place_fragments(ann, clue):
             taken.append((i, len(t)))
             placed.append((k, t, i))
     return placed
+
+
+def indicator_marks(ann, clue):
+    """`markAt.indicators` for an annotation that stores no offsets and no tree (a blog's marks): where the page
+    lights each of ann["indicators"], in their order; -1 for one the clue does not hold."""
+    texts, at = indicator_texts(ann), collections.defaultdict(list)
+    for kind, text, i in _place([("def", d["text"], d.get("at")) for d in ann.get("definitions") or []]
+                                + [("ind", t, None) for t in texts], clue):
+        if kind == "ind":
+            at[text].append(i)
+    return [at[t].pop(0) if at[t] else -1 for t in texts]
 
 
 def check_indicator_does_not_straddle_a_definition(tag, ann, clue, errors):
