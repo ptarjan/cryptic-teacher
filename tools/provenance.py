@@ -337,6 +337,10 @@ ACQUIRED_BY = {
         "channel": "publisher",
         "what": "the Guardian's printable Genius PDF on uploads.guim.co.uk, its "
                 "clues and grid read from it, the answers fifteensquared's"},
+    "tools/genius_posts.py": {
+        "channel": "blog",
+        "what": "a fifteensquared write-up that quotes every clue of a Guardian Genius the "
+                "Guardian's site has no page for, the grid rebuilt from its numbers and entries"},
     "tools/tls_puzzles.py": {
         "channel": "publisher",
         "what": "the TLS's own page image of its crossword on www.the-tls.com, "
@@ -425,6 +429,7 @@ ACQUISITION_BY_SOURCE = {
     ("azed", "static.guim.co.uk"): ("tools/andlit_azed.py",),
     ("azed", "uploads.guim.co.uk"): ("tools/andlit_azed.py",),
     ("genius", "www.theguardian.com"): ("tools/genius_puzzles.py",),
+    ("genius", "fifteensquared.net"): ("tools/genius_posts.py",),
     ("tls", "www.the-tls.com"): ("tools/tls_puzzles.py", "tools/gale_tls_read.py"),
     ("nation", "www.thenation.com"): ("tools/fetch_nation.py",),
     ("nation", "archive.org"): ("tools/nation_scans.py", "tools/file_archive_org_puzzles.py"),

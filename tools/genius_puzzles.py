@@ -1249,9 +1249,9 @@ SCHEMA_GAP = {}
 #: Why a Genius is in no free source: tools/coverage.py's ("guardian", key)
 #: causes, so these leave its none/no-source bucket. In 2007 the Genius was for
 #: subscribers (a capture of guardian.co.uk/crossword/genius redirects to
-#: /subscribe). fifteensquared's Genius posts start at No 44 and print answers
-#: and wordplay, not clues (No 52's has its answers only); the Guardian's
-#: annotated solutions start at No 89.
+#: /subscribe). fifteensquared's Genius posts start at No 44; those to No 114
+#: print answers and wordplay, not clues. From No 118 many quote every clue:
+#: tools/genius_posts.py files those.
 LOST_CAUSES = {
     "not-on-guardian": "the Guardian's Genius series never posted it (its dated URL 404s) "
                        "and no archive or blog holds a free copy: only a print copy files it",
@@ -1262,7 +1262,11 @@ LOST_CAUSES = {
                      "archive or blog holds them",
     "not-migrated": "the Guardian never migrated it to an article page (not on the series "
                     "listing or its date pages, no /article/ or genius-no-N URL; Wayback has no "
-                    "capture): fifteensquared prints answers, not clues, so only a print copy files it",
+                    "capture): its fifteensquared post prints answers, not clues, so only a print copy files it",
+    "wrong-page": "the Guardian's article for it prints the clues of No 118 (and the last five of its own), and "
+                  "its fifteensquared post prints answers, not clues: only a print copy files it",
+    "post-held": "only its fifteensquared post prints its clues, and tools/genius_posts.py holds them: No 119's "
+                 "writes answers over two clue references; No 122's counts and preamble (its `held` reason)",
 }
 #: Checked 2026-10-12 on theguardian.com, fifteensquared and web.archive.org
 #: (whose captures of these 403'd or 503'd: re-check it when it answers).
@@ -1273,8 +1277,9 @@ LOST = {6: "not-on-guardian", 20: "not-on-guardian", 33: "not-on-guardian",
         144: "counts-only",
         64: "headings-only", 72: "headings-only",
         # Checked 2026-10-13: series date pages, /article/ and genius-no-N slugs, Wayback.
-        **{n: "not-migrated" for n in (68, 86, 113, *range(118, 129), 130, 132, 133, 134,
-                                         136, 137, 139)}}
+        68: "not-migrated", 86: "not-migrated", 113: "not-migrated",
+        # Checked 2026-12-26 against both posts.
+        114: "wrong-page", 119: "post-held", 122: "post-held"}
 
 
 def printed_order(puzzle, clues):
