@@ -26,6 +26,7 @@ that enumeration counts, in whichever order the blogger printed them.
 import argparse
 import collections
 import datetime
+import functools
 import html
 import json
 import re
@@ -36,13 +37,13 @@ import downloads
 import fetch_fifteensquared as fsq
 import media_manifest
 import file_blog_puzzles
+import filing
 import file_times_puzzles as ftp
 import parse_timesforthetimes as tftt
 import puzzle_integrity
 import series as series_meta
 import times_grids as tg
 from fetch_puzzle import (
-    correct_source_answers,
     puzzle_files,
     puzzle_path,
     read_puzzle_file,
@@ -607,7 +608,7 @@ def file(write=True, limit=None):
     dates.update(listing_dates(dates))
     claims =collections.Counter(r["number"] for r in recs.values() if r.get("number"))
     skipped, filed = collections.Counter(), []
-    on_disk = None  # read only once a puzzle is built, which most nights none is
+    on_disk = functools.cache(held_by_content)  # read only once a puzzle is built, which most nights none is
     # Filed puzzles go first, so a redate that moves a run of them is settled
     # before a new puzzle is checked against its neighbours' dates.
     rows.sort(key=lambda r: not (r.get("number") and puzzle_path(SERIES, r["number"]).exists()))
@@ -673,20 +674,9 @@ def file(write=True, limit=None):
             if why:
                 skipped[why] += 1
                 continue
-            if on_disk is None:
-                on_disk = held_by_content()
-            key = puzzle_integrity.content_hash(puzzle)
-            if key in on_disk:
-                skipped[f"reprint of {on_disk[key]}"] += 1
+            if refused := filing.place(puzzle, puzzle_path(SERIES, number), GENERATOR, held=on_disk, write=write):
+                skipped[filing.reason(refused, 120)] += 1
                 continue
-            if write:
-                try:
-                    correct_source_answers(puzzle["id"], puzzle["entries"])
-                    write_puzzle_file(puzzle_path(SERIES, number), puzzle, generator=GENERATOR)
-                except ValueError as e:     # puzzle_integrity's write check
-                    skipped[f"refused on write: {str(e).split(': ', 1)[-1][:120]}"] += 1
-                    continue
-            on_disk[key] = puzzle["id"]
             filed.append(puzzle["id"])
     flush_redates()
     return filed, skipped

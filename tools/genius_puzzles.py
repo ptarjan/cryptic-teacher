@@ -35,6 +35,7 @@ import clue_text
 import collections
 import datetime
 import difflib
+import functools
 import html
 import json
 import re
@@ -45,6 +46,7 @@ import enumeration
 from validate_base import letters  # an answer's A-Z, accents folded
 import fetch_fifteensquared as fsq
 import file_blog_puzzles
+import filing
 import groups
 import ft_pdf_puzzles as fpp
 import puzzle_integrity
@@ -54,7 +56,7 @@ import downloads
 import media_manifest
 import provenance
 import reconstruct_grid as rg
-from fetch_puzzle import correct_source_answers, puzzle_path, write_puzzle_file
+from fetch_puzzle import puzzle_path
 from http_fetch import polite_bytes as get
 
 SERIES = "genius"
@@ -1771,11 +1773,7 @@ def unsolved(number, pdf, date, url, withheld=(), unclued=(), loose=False):
     # build() wants words and a count on every light; the blank goes in after.
     entries += [{"number": n, "direction": d, "answer": None, "clue": "Unclued",
                  "enumeration": str(len(lights[(n, d)]))} for n, d in unclued]
-    rec = {"post_id": None, "link": url, "date": None, "series": CATEGORY, "number": number,
-           "setter": pdf["setter"], "entries": entries}
-    row = {"grid": pdf["grid"], "number": number, "how": pdf["origin"]}
-    puzzle, why = file_blog_puzzles.build(rec, row, SERIES, date, pdf["setter"], pairs=True,
-                                          loose_counts=loose)
+    puzzle, why = filing.unsolved(SERIES, CATEGORY, number, pdf, entries, date, url, pairs=True, loose_counts=loose)
     if why:
         return None, (why, "unsolved")
     blank = set(unclued)
@@ -1794,9 +1792,6 @@ def unsolved(number, pdf, date, url, withheld=(), unclued=(), loose=False):
     for e in puzzle["entries"]:
         if (e["number"], e["direction"]) in held:
             e["clue"].pop("enumeration", None)
-    if pdf["preamble"]:
-        puzzle["preamble"] = pdf["preamble"]
-    puzzle["source"] = {"url": url, "gridOrigin": "published"}
     return puzzle, None
 
 
@@ -2575,7 +2570,7 @@ def file(write=True, numbers=None, log=print):
     filed, blocked = [], collections.defaultdict(list)
     counts = collections.Counter(indexed=len(idx), pdf_linked=sum(bool(r.get("pdf")) for r in idx.values()),
                                  posts=len(posts))
-    on_disk = None
+    on_disk = functools.cache(fpp.ft_puzzles.held_by_content)
     for n in sorted((int(k) for k in idx), reverse=True):
         if numbers and not numbers[0] <= n <= numbers[1]:
             continue
@@ -2633,22 +2628,13 @@ def file(write=True, numbers=None, log=print):
             continue
         if puzzle is not None and not puzzle.get("preamble") and instructions_unheld(pdf):
             puzzle["awaitsPreamble"] = True
+        if puzzle is not None and (refused := filing.place(
+                puzzle, puzzle_path(SERIES, n), GENERATOR, write=write, held=lambda: on_disk(SERIES),
+                unfit=lambda: setter_missing(puzzle) and (NO_SETTER, f"neither the puzzle nor its post {posts.get(n)} names one"))):
+            puzzle, why = None, (refused if isinstance(refused, tuple) else
+                                 ("reprint", refused) if isinstance(refused, str) else
+                                 ("refused on write", str(refused).split(": ", 1)[-1][:160]))
         if puzzle is not None:
-            if on_disk is None:
-                on_disk = fpp.ft_puzzles.held_by_content(SERIES)
-            key = puzzle_integrity.content_hash(puzzle)
-            if key in on_disk:
-                puzzle, why = None, ("reprint", on_disk[key])
-        if puzzle is not None and setter_missing(puzzle):
-            puzzle, why = None, (NO_SETTER, f"neither the puzzle nor its post {posts.get(n)} names one")
-        if puzzle is not None and write:
-            try:
-                correct_source_answers(puzzle["id"], puzzle["entries"])
-                write_puzzle_file(puzzle_path(SERIES, n), puzzle, generator=GENERATOR)
-            except ValueError as e:
-                puzzle, why = None, ("refused on write", str(e).split(": ", 1)[-1][:160])
-        if puzzle is not None:
-            on_disk[key] = puzzle["id"]
             filed.append(puzzle["id"])
             log(f"  filed {puzzle['id']}")
         else:
