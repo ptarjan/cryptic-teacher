@@ -25,6 +25,24 @@ under HEADROOM_MB + LOAD_MB); either leaves HOLD so no session starts it again
 for HOLD_SECONDS. desktop_busy's probe ends it with the sessions (its command
 line names "serve") and leaves its CUDA work out of the 3D load. It exits
 after IDLE_EXIT seconds unused, freeing the VRAM. Its log: LOG.
+
+The queue on the PC (Linux, OCR_REMOTE= empty) uses the second half of this
+file instead: the card is a small container's, and what travels is one model
+run (an input tensor, its outputs), so every caller of the recogniser and the
+detector is served (the readers that run the recogniser's batches themselves
+too).
+
+    python ocr_gpu.py card     # in the GPU container: holds no card memory, keeps one `worker` while allowed
+    python ocr_gpu.py gate     # in the queue's container: writes GATE (games, video, talk) for the card
+    python ocr_gpu.py status   # the gate and the worker's counts
+
+Units use it while BOX/use.json ({"host", "port"}) is there (install_sessions,
+edition_queue). Whatever the server does not answer (absent, busy, paced,
+talk, too big, another version) the unit runs on its own CPU session at once.
+The worker holds at most CARD_BUDGET_MB of card memory (an arena limit a
+model, CARD_MODELS), starts only with CARD_START_MB free, runs one input at a
+time, paced (Pacer), and is gone at once when the voice talk flag is touched,
+BOX/off is there, or GATE says so or goes stale. A sizing: no word or key moves.
 """
 import csv
 import hashlib
@@ -152,7 +170,7 @@ class Client:
 
 
 _CLIENT = Client()
-_STATS = {"gpu": 0, "cpu": 0, "busy": 0, "absent": 0, "off": 0, "gpu_cpu_s": 0.0, "cpu_cpu_s": 0.0}
+_STATS = {"gpu": 0, "cpu": 0, "busy": 0, "absent": 0, "off": 0, "refused": 0, "gpu_cpu_s": 0.0, "cpu_cpu_s": 0.0}
 _STATS_AT = [0.0]
 
 
@@ -415,12 +433,653 @@ def serve():
             stop(f"idle {IDLE_EXIT}s after {server.reads} reads", keep_away=False)
 
 
-if __name__ == "__main__":
-    if sys.argv[1:] == ["serve"]:
+# ------------------------------------------------- the card: one model run at a time, across containers
+
+#: Switches, gate and packages of the card server, on the volume both containers mount (the GPU one read-only).
+BOX = Path(os.environ.get("CT_GPU_BOX") or "/data/home/.cache/ocr_gpu_1226")
+SITE = BOX / "site"  # onnxruntime-gpu and its CUDA wheels, pip install --target
+USE = BOX / "use.json"  # {"host", "port"}: units use the card server while it is there
+GATE = BOX / "gate.json"  # {"t", "why", "duty"}, written by `gate` every second
+CARD_OFF = BOX / "off"  # present: no worker, no unit asks
+DUTY_FILE = BOX / "duty"  # a number in (0, 1]: the pacing, read by `gate`
+OCR_OFF_UNTIL = Path("/data/home/.cache/corpus_queue/ocr_off_until")
+#: The voice talk flag (tools_local/memory_brake.py's SIGNAL and HOLD: a talk while its mtime is fresh).
+TALK = Path(os.environ.get("CT_TALK") or "/mnt/d/cryptic-archive/voice-talk")
+TALK_HOLD = 130
+GATE_STALE = 10
+CARD_PORT = 47311
+#: The models the card runs, by file name: each one's arena limit in MB (gpu_mem_limit). Their sum plus the CUDA
+#: context and libraries (under CARD_BUDGET_MB - sum) is what the worker can hold.
+CARD_MODELS = {"ch_PP-OCRv4_det_infer.onnx": 1200, "ch_PP-OCRv4_rec_infer.onnx": 600,
+               "en_PP-OCRv5_rec_mobile_infer.onnx": 400}
+CARD_BUDGET_MB = 3072  # #desktop: the whole process, context included
+CARD_START_MB = 4096  # card memory free before a worker starts
+CARD_FLOOR_MB = 300  # less than this free while it runs: another program needs the card
+#: Largest inputs sent: the detector's pixels, the recogniser's lines x width. Fewer columns than MIN_COLUMNS (one
+#: short word) is not worth a trip: it would be a burst of its own for milliseconds of CPU.
+DET_PIXELS = 2048 * 2048
+REC_COLUMNS = 6 * 2000
+MIN_COLUMNS = 400
+#: Requests inside the worker (the one running and those waiting) before it answers busy.
+CARD_QUEUE = 6
+CONNECT_S = 0.5
+REPLY_S = 15
+MAX_BYTES = 64 << 20
+#: Pacing: the share of the time the card may be busy, reached from RAMP_FROM over RAMP_S after REST_S of no work.
+DUTY = 0.5
+RAMP_FROM = 0.1
+RAMP_S = 30
+REST_S = 5
+MAX_GAP_S = 1.0
+EXIT_MEMORY = 3
+
+
+def say(line):
+    print(f"{time.strftime('%Y-%m-%d %H:%M:%S')} ocr_gpu [{os.getpid()}] {line}", file=sys.stderr, flush=True)
+
+
+def talking():
+    try:
+        return time.time() - TALK.stat().st_mtime < TALK_HOLD
+    except OSError:
+        return False
+
+
+def read_json(path):
+    try:
+        got = json.loads(path.read_text())
+    except (OSError, ValueError):
+        return None
+    return got if isinstance(got, dict) else None
+
+
+def card_off():
+    """Why the card may hold nothing of ours now, or None."""
+    if CARD_OFF.exists():
+        return f"switched off ({CARD_OFF})"
+    if not TALK.parent.is_dir():
+        return f"the talk flag's folder {TALK.parent} is not visible"
+    if talking():
+        return "voice talk"
+    got = read_json(GATE)
+    if got is None or time.time() - got.get("t", 0) > GATE_STALE:
+        return "no fresh gate (python ocr_gpu.py gate)"
+    return got.get("why")
+
+
+_HASHES = {}
+
+
+def model_hash(path):
+    if path not in _HASHES:
+        _HASHES[path] = hashlib.sha1(Path(path).read_bytes()).hexdigest()[:12]
+    return _HASHES[path]
+
+
+# ---------------- the unit's side
+
+
+class Sessions:
+    """One unit's connections to the card server: run() is onnxruntime.InferenceSession.run's answer from the card,
+    or None (the caller runs it itself)."""
+
+    def __init__(self, host, port=CARD_PORT):
+        self.addr = (host, int(port))
+        self.lock = threading.Lock()
+        self.idle, self.refused = [], set()
+        self.down_until = self.answered = 0.0
+        self.talk = (-1.0, False)
+        self.why = None
+
+    def serving(self):
+        """True while the card answered in the last seconds (ocr_parallel then leaves a batch whole)."""
+        return time.monotonic() - self.answered < 2
+
+    def plan(self, sess, output_names, feed, run_options):
+        """(model path, the input) of a run the card may make, or None."""
+        path = str(getattr(sess, "_model_path", "") or "")
+        name = os.path.basename(path)
+        if name not in CARD_MODELS or name in self.refused or run_options is not None or len(feed) != 1:
+            return None
+        x = next(iter(feed.values()))
+        if getattr(x, "ndim", 0) != 4 or x.shape[1] != 3 or str(x.dtype) != "float32":
+            return None
+        n, _, h, w = x.shape
+        if "_det_" in name:
+            if n * h * w > DET_PIXELS:
+                return None
+        elif not MIN_COLUMNS <= n * w <= REC_COLUMNS:
+            return None
+        if sess.get_providers() != ["CPUExecutionProvider"]:
+            return None
+        if output_names is not None and list(output_names) != [o.name for o in sess.get_outputs()]:
+            return None
+        return path, x
+
+    def run(self, sess, output_names, feed, run_options=None):
+        got = self.plan(sess, output_names, feed, run_options)
+        if got is None:
+            return None
+        if time.monotonic() - self.talk[0] > 0.5:
+            self.talk = (time.monotonic(), CARD_OFF.exists() or not USE.exists() or talking())
+        if self.talk[1]:
+            self.why = "off"
+        elif time.monotonic() < self.down_until:
+            self.why = "absent"
+        else:
+            t = time.process_time()
+            out, self.why = self.ask(*got)
+            if out is not None:
+                self.answered = time.monotonic()
+                count(gpu=1, gpu_cpu_s=time.process_time() - t)
+                return out
+        count(cpu=1, **{self.why: 1})
+        return None
+
+    def connect(self):
+        conn = socket.create_connection(self.addr, timeout=CONNECT_S)
+        conn.settimeout(REPLY_S)
+        return conn, conn.makefile("rb")
+
+    def ask(self, path, x):
+        """(the outputs, None), or (None, "busy" | "refused" | "absent")."""
+        import numpy as np
+        x = np.ascontiguousarray(x)
+        head = {"v": VERSION, "op": "run", "model": os.path.basename(path), "sha": model_hash(path),
+                "shape": list(x.shape), "bytes": x.nbytes}
+        while True:
+            with self.lock:
+                pooled = self.idle.pop() if self.idle else None
+            conn = f = None
+            try:
+                conn, f = pooled or self.connect()
+                conn.sendall(json.dumps(head).encode() + b"\n")
+                conn.sendall(memoryview(x).cast("B"))
+                got = json.loads(f.readline() or b"null")
+                if not isinstance(got, dict):
+                    raise ConnectionError("server closed the connection")
+                out = None
+                if "shapes" in got:
+                    out = [np.empty(shape, dtype=np.float32) for shape in got["shapes"]]
+                    for a in out:
+                        view = memoryview(a).cast("B")
+                        while view.nbytes:
+                            n = f.readinto(view)
+                            if not n:
+                                raise ConnectionError("server closed mid-answer")
+                            view = view[n:]
+            except (OSError, ValueError) as e:
+                if conn is not None:
+                    conn.close()
+                if pooled is not None and not isinstance(e, TimeoutError):
+                    continue  # a connection to a worker that has since restarted: once more, on a new one
+                self.drop()
+                return None, "absent"
+            if out is not None or "busy" in got or "refuse" in got:
+                with self.lock:
+                    self.idle.append((conn, f))
+                if "unserved" in got:
+                    self.refused.add(head["model"])
+                return out, None if out is not None else "busy" if "busy" in got else "refused"
+            conn.close()
+            self.drop()
+            return None, "absent"
+
+    def drop(self):
+        self.down_until = time.monotonic() + DOWN_FOR
+        with self.lock:
+            idle, self.idle = self.idle, []
+        for conn, _ in idle:
+            conn.close()
+
+
+def install_sessions():
+    """Have this process's recogniser and detector runs made by the card server while USE is there; nothing is
+    changed without it. Before ort_memo.install(), so a detector answer ort_memo keeps is never sent."""
+    global STATS
+    use = read_json(USE)
+    if not use or not use.get("host"):
+        return None
+    try:
+        import onnxruntime
+    except ImportError:
+        return None
+    run = onnxruntime.InferenceSession.run
+    if getattr(run, "gpu_sessions", None) is not None:
+        return run.gpu_sessions
+    client = Sessions(use["host"], use.get("port") or CARD_PORT)
+    STATS = BOX / "stats"
+
+    def routed(self, output_names, input_feed, run_options=None):
+        out = client.run(self, output_names, input_feed, run_options)
+        return run(self, output_names, input_feed, run_options) if out is None else out
+    routed.gpu_sessions = client
+    onnxruntime.InferenceSession.run = routed
+    import atexit
+    atexit.register(save_stats)
+    import ocr_parallel
+    ocr_parallel.REMOTE = client.serving
+    return client
+
+
+# ---------------- the card's side
+
+
+class Pacer:
+    """Gaps between the card's runs: busy at most `duty` of the time, a soft start after a rest, so the load is a
+    steady trickle and not a jump from nothing to everything."""
+
+    def __init__(self, ramp=RAMP_S, clock=time.monotonic, sleep=time.sleep):
+        self.ramp, self.clock, self.sleep = ramp, clock, sleep
+        self.next_at, self.end, self.began = 0.0, None, 0.0
+
+    def before(self):
+        wait = self.next_at - self.clock()
+        if wait > 0:
+            self.sleep(wait)
+        if self.end is None or self.clock() - self.end > REST_S:
+            self.began = self.clock()
+
+    def after(self, took, duty):
+        self.end = self.clock()
+        frac = min(1.0, (self.end - self.began) / self.ramp) if self.ramp > 0 else 1.0
+        d = max(0.01, min(duty, RAMP_FROM + (duty - RAMP_FROM) * frac))
+        self.next_at = self.end + min(MAX_GAP_S, took * (1 - d) / d)
+
+
+def duty_now():
+    got = (read_json(GATE) or {}).get("duty")
+    try:
+        d = float(got if got is not None else os.environ.get("CT_GPU_DUTY") or DUTY)
+    except (TypeError, ValueError):
+        return DUTY
+    return d if 0 < d <= 1 else DUTY
+
+
+class CardServer:
+    """The units' requests, run one at a time by `run(model, x)` -> the outputs, of `models` {name: hash}."""
+
+    def __init__(self, run, models, pacer=None, off=card_off, duty=duty_now, version=VERSION):
+        self.run, self.models, self.off, self.duty, self.version = run, models, off, duty, version
+        self.pacer = pacer or Pacer()
+        self.lock, self.turn = threading.Lock(), threading.Lock()
+        self.inside, self.failed, self.memory = 0, 0, {}
+        self.reset()
+
+    def reset(self):
+        self.tally = {"runs": 0, "busy": 0, "refused": 0, "run_s": 0.0}
+        self.since, self.cpu0 = time.monotonic(), time.process_time()
+
+    def stats(self):
+        return {**self.tally, "seconds": time.monotonic() - self.since, "cpu_s": time.process_time() - self.cpu0,
+                "duty": self.duty(), **self.memory}
+
+    def answer(self, head, data):
+        """(the reply's line, its outputs)."""
+        import numpy as np
+        if head.get("v") != self.version:
+            return {"error": f"version {self.version}, not {head.get('v')}"}, []
+        name = head.get("model")
+        if self.models.get(name) != head.get("sha"):
+            return {"refuse": f"{name} is not loaded here, or another file", "unserved": True}, []
+        with self.lock:
+            if self.inside >= CARD_QUEUE:
+                self.tally["busy"] += 1
+                return {"busy": True}, []
+            self.inside += 1
         try:
-            serve()
-        except Exception as e:  # the log is all a detached process has; re-raised
+            with self.turn:
+                self.pacer.before()
+                why = self.off()
+                if why:
+                    return {"error": why}, []
+                t = time.monotonic()
+                try:
+                    out = self.run(name, np.frombuffer(data, dtype=np.float32).reshape(head["shape"]))
+                finally:
+                    took = time.monotonic() - t
+                    self.pacer.after(took, self.duty())
+                self.tally["runs"] += 1
+                self.tally["run_s"] += took
+                self.failed = 0
+            return {"shapes": [list(a.shape) for a in out]}, out
+        except Exception as e:  # any raise (the arena's limit among them): the unit runs it on its CPU, the log says why
+            self.tally["refused"] += 1
+            self.failed += 1
+            say(f"run of {name} {head.get('shape')} failed: {type(e).__name__}: {str(e)[:300]}")
+            if self.failed >= 20:
+                say("exiting: 20 runs in a row failed")
+                os._exit(1)
+            return {"refuse": type(e).__name__}, []
+        finally:
+            with self.lock:
+                self.inside -= 1
+
+    def handle(self, conn):
+        try:
+            with conn, conn.makefile("rb") as f:
+                while True:
+                    line = f.readline(4096)
+                    if not line:
+                        return
+                    head, out = json.loads(line), []
+                    if head.get("op") == "stats":
+                        reply = self.stats()
+                        if head.get("reset"):
+                            self.reset()
+                            self.memory.pop("peak_rise_mb", None)
+                    else:
+                        size = int(head["bytes"])
+                        if not 0 < size <= MAX_BYTES:
+                            return
+                        data = bytearray(size)
+                        view = memoryview(data)
+                        while view.nbytes:
+                            n = f.readinto(view)
+                            if not n:
+                                return
+                            view = view[n:]
+                        reply, out = self.answer(head, data)
+                    conn.sendall(json.dumps(reply).encode() + b"\n")
+                    for a in out:
+                        conn.sendall(memoryview(a).cast("B"))
+        except (OSError, ValueError, KeyError) as e:  # a unit that went away or sent nonsense: its connection only
+            say(f"connection dropped: {type(e).__name__}: {e}")
+
+    def accept(self, sock):
+        while True:
+            conn, _ = sock.accept()
+            threading.Thread(target=self.handle, args=(conn,), daemon=True).start()
+
+
+def smi():
+    """nvidia-smi: under WSL it is in the mounted driver folder, not on the PATH."""
+    wsl = "/usr/lib/wsl/lib/nvidia-smi"
+    return wsl if os.path.exists(wsl) else "nvidia-smi"
+
+
+def card_memory():
+    """(used, free) card memory in MB, or None."""
+    try:
+        out = subprocess.run([smi(), "--query-gpu=memory.used,memory.free", "--format=csv,noheader,nounits"],
+                             capture_output=True, text=True, timeout=30, check=False).stdout
+        used, free = out.splitlines()[0].split(",")
+        return int(used), int(free)
+    except (OSError, ValueError, IndexError, subprocess.TimeoutExpired):
+        return None
+
+
+class Watch:
+    """The card's memory and power while the worker runs, sample by sample: the worker's budget is checked as the
+    rise in card memory use since before it loaded (WSL names no process's own use)."""
+
+    def __init__(self, base, memory):
+        self.base, self.memory, self.over, self.power = base, memory, 0, []
+
+    def sample(self, line):
+        """Why the worker must go, or None."""
+        try:
+            used, free, power = [p.strip() for p in line.split(",")]
+            used, free = int(used), int(free)
+        except ValueError:
+            return None
+        rise = used - self.base
+        self.memory["peak_rise_mb"] = max(rise, self.memory.get("peak_rise_mb", 0))
+        self.memory["free_mb"], self.memory["base_mb"] = free, self.base
+        try:
+            self.memory["power_w"] = float(power)
+            self.memory["power_max_w"] = max(float(power), self.memory.get("power_max_w", 0))
+        except ValueError:
+            pass
+        self.over = self.over + 1 if rise > CARD_BUDGET_MB else 0
+        if self.over >= 3:
+            return f"card memory use rose {rise} MB > {CARD_BUDGET_MB} MB"
+        if free < CARD_FLOOR_MB:
+            return f"card memory free {free} MB < {CARD_FLOOR_MB} MB"
+        return None
+
+
+def card_sessions(paths):
+    """({name: hash}, run) of CUDA sessions of `paths` {name: file}, each arena capped."""
+    sys.path.insert(0, str(SITE))
+    import onnxruntime
+    if not str(Path(onnxruntime.__file__)).startswith(str(SITE)):
+        raise RuntimeError(f"onnxruntime {onnxruntime.__file__} is not {SITE}'s")
+    onnxruntime.preload_dlls(directory="")
+    made = {}
+    for name, path in paths.items():
+        o = onnxruntime.SessionOptions()
+        o.log_severity_level = 3
+        o.intra_op_num_threads, o.inter_op_num_threads = 1, 1
+        o.enable_mem_pattern = False
+        o.use_deterministic_compute = True
+        cuda = {**CUDA, "gpu_mem_limit": CARD_MODELS[name] << 20}
+        made[name] = onnxruntime.InferenceSession(str(path), o, providers=[("CUDAExecutionProvider", cuda),
+                                                                          "CPUExecutionProvider"])
+        if made[name].get_providers()[0] != "CUDAExecutionProvider":
+            raise RuntimeError(f"{name} did not get CUDA: {made[name].get_providers()}")
+        say(f"loaded {name}; card (used, free) MB {card_memory()}")
+    # After each run the arena gives back what it took for it, so the card holds the weights and one run at most.
+    shrink = onnxruntime.RunOptions()
+    shrink.add_run_config_entry("memory.enable_memory_arena_shrinkage", "gpu:0")
+
+    def run(name, x):
+        sess = made[name]
+        return sess.run(None, {sess.get_inputs()[0].name: x}, shrink)
+    return {name: model_hash(str(path)) for name, path in paths.items()}, run
+
+
+def model_paths():
+    """{name: file} of CARD_MODELS found here (CT_GPU_MODELS: a comma list of name parts to load only those)."""
+    import importlib.util
+    spec = importlib.util.find_spec("rapidocr_onnxruntime")
+    folders = [Path(spec.origin).parent / "models"] if spec and spec.origin else []
+    folders.append(Path(os.path.expanduser("~/.cache/rapidocr")))
+    want = [w for w in os.environ.get("CT_GPU_MODELS", "").split(",") if w]
+    return {name: folder / name for name in CARD_MODELS for folder in folders
+            if (folder / name).exists() and (not want or any(w in name for w in want))}
+
+
+def worker():
+    """The one process that holds card memory: leaves at once when card_off() says so."""
+    why = card_off()
+    if why:
+        say(f"not starting: {why}")
+        return
+    mem = card_memory()
+    if mem is None or mem[1] < CARD_START_MB:
+        say(f"not starting: card (used, free) MB {mem}, {CARD_START_MB} MB free needed")
+        sys.exit(EXIT_MEMORY)
+
+    memory = {}
+    watch = Watch(mem[0], memory)
+
+    def flags():
+        while True:
+            why = card_off()
+            if why:
+                say(f"leaving the card: {why}")
+                os._exit(0)
+            time.sleep(0.1)
+
+    def gauge():
+        proc = subprocess.Popen([smi(), "--query-gpu=memory.used,memory.free,power.draw",
+                                 "--format=csv,noheader,nounits", "-lms", "200"], stdout=subprocess.PIPE, text=True)
+        for line in proc.stdout:
+            why = watch.sample(line)
+            if why:
+                say(f"leaving the card: {why}; most seen {memory}")
+                os._exit(EXIT_MEMORY)
+        say("leaving the card: nvidia-smi ended")
+        os._exit(EXIT_MEMORY)
+
+    threading.Thread(target=flags, daemon=True).start()
+    threading.Thread(target=gauge, daemon=True).start()
+    models, run = card_sessions(model_paths())
+    server = CardServer(run, models)
+    server.memory = memory
+    sock = socket.socket()
+    sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+    sock.bind((os.environ.get("CT_GPU_BIND") or "0.0.0.0", CARD_PORT))
+    sock.listen(64)
+    say(f"serving on {CARD_PORT}, version {VERSION}, duty {duty_now()}, {sorted(models)}")
+    threading.Thread(target=server.accept, args=(sock,), daemon=True).start()
+    while True:
+        time.sleep(60)
+        say(f"{server.stats()}")
+
+
+class Supervisor:
+    """Keeps one worker while the card is allowed: step() every tenth of a second. `spawn()` is a Popen."""
+
+    def __init__(self, spawn, off=card_off, memory=card_memory, clock=time.monotonic):
+        self.spawn, self.off, self.memory, self.clock = spawn, off, memory, clock
+        self.child, self.next_at, self.fails, self.said = None, 0.0, 0, None
+
+    def say_once(self, line):
+        if line != self.said:
+            self.said = line
+            say(line)
+
+    def stop(self):
+        if self.child is not None:
+            self.child.kill()
+            self.child.wait()
+            self.child = None
+
+    def step(self):
+        why, now = self.off(), self.clock()
+        if self.child is not None:
+            rc = self.child.poll()
+            if why:  # it leaves by itself; this is for one stuck in a driver call
+                self.stop()
+                self.say_once(f"no worker: {why}")
+            elif rc is not None:
+                self.child = None
+                if rc:
+                    self.fails += 1
+                    wait = HOLD_SECONDS if rc == EXIT_MEMORY else min(HOLD_SECONDS, 30 * 2 ** (self.fails - 1))
+                    self.next_at = now + wait
+                    self.say_once(f"worker ended with {rc}: next in {wait} s")
+        elif why:
+            self.say_once(f"no worker: {why}")
+        elif now >= self.next_at:
+            mem = self.memory()
+            if mem is None or mem[1] < CARD_START_MB:
+                self.next_at = now + 30
+                self.say_once(f"no worker: card memory free {mem and mem[1]} MB < {CARD_START_MB} MB")
+            else:
+                self.say_once(f"starting a worker; card memory free {mem[1]} MB")
+                self.child = self.spawn()
+
+
+def card():
+    """The GPU container's first process. It never loads CUDA."""
+    import signal
+    sup = Supervisor(lambda: subprocess.Popen([sys.executable, str(Path(__file__).resolve()), "worker"]))
+
+    def end(*_):
+        sup.stop()
+        say("stopped")
+        os._exit(0)
+    signal.signal(signal.SIGTERM, end)
+    signal.signal(signal.SIGINT, end)
+    say(f"card supervisor, version {VERSION}")
+    while True:
+        sup.step()
+        time.sleep(0.1)
+
+
+def write_gate(why):
+    try:
+        duty = float(DUTY_FILE.read_text())
+    except (OSError, ValueError):
+        duty = None
+    tmp = GATE.with_suffix(f".{os.getpid()}.part")
+    tmp.write_text(json.dumps({"t": time.time(), "why": why, "duty": duty}))
+    tmp.replace(GATE)
+
+
+def gate_why(reading, now):
+    """What the card server must hear: `reading` is (when, desktop_busy.busy's answer) of the last probe."""
+    if CARD_OFF.exists():
+        return "switched off"
+    if talking():
+        return "voice talk"
+    try:
+        if now < float(OCR_OFF_UNTIL.read_text()):
+            return "OCR off at Paul's request"
+    except (OSError, ValueError):
+        pass
+    at, why = reading
+    if now - at > 90:  # one probe can take 60 s
+        return "no reading of the desktop's games"
+    return why
+
+
+def gate():
+    """Run beside the queue (it has the ssh to the desktop the card container has not): the card server's permission,
+    rewritten every second; a server that reads none for GATE_STALE seconds leaves the card."""
+    import signal
+
+    import desktop_busy
+    hosts = [h for h in os.environ.get("CT_YIELD_HOSTS", "").split(",") if h] or [
+        f"{desktop_busy.USER}@{a}" for a in desktop_busy.DESKTOPS]
+    if not hosts:
+        sys.exit("no desktop to watch (CT_YIELD_HOSTS)")
+    BOX.mkdir(parents=True, exist_ok=True)
+    reading = [(0.0, None)]
+
+    def probe():
+        while True:
+            why = desktop_busy.busy(hosts)
+            reading[0] = (time.time(), why)
+            time.sleep(5)
+
+    def end(*_):
+        write_gate("the gate stopped")
+        os._exit(0)
+    signal.signal(signal.SIGTERM, end)
+    signal.signal(signal.SIGINT, end)
+    thread = threading.Thread(target=probe, daemon=True)
+    thread.start()
+    said = object()
+    while thread.is_alive():
+        why = gate_why(reading[0], time.time())
+        write_gate(why)
+        if why != said:
+            said = why
+            say(f"gate: {why or 'open'}")
+        time.sleep(1)
+    write_gate("the gate stopped")
+    sys.exit("the game probe died")
+
+
+def card_stats(reset=False):
+    """The worker's counts, or None when none answers."""
+    use = read_json(USE) or {}
+    host = os.environ.get("CT_GPU_HOST") or use.get("host")
+    if not host:
+        return None
+    try:
+        with socket.create_connection((host, use.get("port") or CARD_PORT), timeout=2) as conn:
+            conn.sendall(json.dumps({"op": "stats", "reset": reset}).encode() + b"\n")
+            return json.loads(conn.makefile("rb").readline())
+    except (OSError, ValueError):
+        return None
+
+
+MODES = {"serve": serve, "card": card, "worker": worker, "gate": gate,
+         "status": lambda: print(json.dumps({"off": card_off(), "gate": read_json(GATE), "server": card_stats()}))}
+
+
+if __name__ == "__main__":
+    mode = sys.argv[1] if len(sys.argv) == 2 else None
+    if mode not in MODES:
+        sys.exit(f"usage: ocr_gpu.py {'|'.join(MODES)}")
+    try:
+        MODES[mode]()
+    except Exception as e:  # the log is all a detached process has; re-raised
+        if mode == "serve":
             log(f"crashed: {type(e).__name__}: {e}")
-            raise
-    else:
-        sys.exit("usage: ocr_gpu.py serve")
+        raise

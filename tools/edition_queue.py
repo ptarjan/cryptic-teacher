@@ -678,6 +678,10 @@ if _spec.get("unit", {}).get("kind") in ("scan", "read"):
     # trove_solution_ocr.framings() kept by its picture (a sizing: no key moves, the answers are the same).
     import framing_memo
     framing_memo.install()
+    # Recogniser and detector runs made by the card server while one is switched on (tools/ocr_gpu.py use.json; nothing without
+    # it; a sizing: the same words, no key moves). Before ort_memo, so a kept detector answer is never sent.
+    import ocr_gpu
+    ocr_gpu.install_sessions()
     # RapidOCR's detectors' answers kept by their input (a sizing: the same input, the same answer).
     import ort_memo
     ort_memo.install()
