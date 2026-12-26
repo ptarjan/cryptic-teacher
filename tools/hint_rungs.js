@@ -8,19 +8,15 @@
 // all, because ladderSteps() in app.js is the only place the wording lives: a
 // Python copy of it (compare_mc.ladder_steps) drifted, and did not mask the
 // answer, so hintcheck flagged rungs the learner never sees. The rung keys come
-// from the LABELS table in app.js itself, read off its source.
+// from tools/data/site_words.json, as the app's labels do.
 "use strict";
-const fs = require("fs");
-const path = require("path");
-const { boot, ROOT, htmlText } = require("./fake_dom.js");
+const { boot, htmlText } = require("./fake_dom.js");
 
 const ids = process.argv.slice(2);
 if (!ids.length) { console.error("usage: node tools/hint_rungs.js <puzzle-id>..."); process.exit(2); }
 
-const src = require("./app_src").read(ROOT);
-const table = src.match(/const LABELS = \{([^}]*)\}/)[1];
 const keyOf = {};
-for (const m of table.matchAll(/(\w+): "([^"]+)"/g)) keyOf[m[2]] = m[1];
+for (const [key, label] of Object.entries(require("./data/site_words.json").steps)) keyOf[label] = key;
 
 const text = htmlText;
 

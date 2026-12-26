@@ -5,31 +5,38 @@
 
    A shared square once belonged to whichever answer was laid last, so
    clicking it, or typing along the first answer into the overlap, jumped to
-   the second and highlighted the wrong squares. Now the square lists both
-   (clues.js c.shares) and gridEntry's sharedPick keeps the answer being
-   worked on, else takes the one starting there, else the earlier one. */
+   the second and highlighted the wrong squares. Now the square keeps the answer
+   being worked on, else takes the one starting there, else the earlier one. */
 "use strict";
-const path = require("path");
-const ROOT = path.resolve(__dirname, "..");
-const app = require("../tools/app_src").read(ROOT);
+const { boot } = require("../tools/fake_dom.js");
 const { plain: check, fails } = require("./_check.js");
 
-const src = (app.match(/function sharedPick\(ids, keep, startsHere\) \{[\s\S]*?\n  \}/) || [])[0];
-check(!!src, "app.js defines sharedPick");
-const sharedPick = new Function(src + "\nreturn sharedPick;")();
+const ID = "genius-267", ROW = 13;
+// The puzzle is a jigsaw, whose clue list ties no clue to its squares: opened here as an ordinary one.
+const d = boot({ query: "?p=" + ID, storage: { "ct:nux": "9" },
+                 index: (all) => { delete all.puzzles.concat(all.unlisted || []).find((p) => p.id === ID).tags; } });
+const reg = d.registry;
+const { cols } = global.window.CRYPTIC_PUZZLES[ID].dimensions;
+const row = () => reg["grid"].children.slice(ROW * cols, (ROW + 1) * cols);
+// The row's lit squares, "first-last": 29 across runs 0-10, 30 across 8-14.
+const lit = () => {
+  const xs = row().map((el, x) => (/\b(hl|sel)\b/.test(el.className) ? x : -1)).filter((x) => x >= 0);
+  return xs.length && xs.length === xs[xs.length - 1] - xs[0] + 1 ? xs[0] + "-" + xs[xs.length - 1] : xs.join();
+};
+const pick = (id) => reg["clue-" + id].listeners.click[0]();
+const click = (x) => row()[x].listeners.mousedown[0]({ preventDefault() {} });
+const key = (k) => d.docListeners["keydown"][0]({ key: k, preventDefault() {}, shiftKey: false, target: reg["kbd"] });
 
-// Row 13 of No 267: 29-across INFLUENCING from x 0, 30-across INGRATE from x 8.
-const pos = { "29-across": 0, "30-across": 8 };
-const at = (x) => (id) => pos[id] === x;
-const both = ["29-across", "30-across"];
-check(sharedPick(both, "29-across", at(9)) === "29-across", "typing along 29-across carries on through the overlap");
-check(sharedPick(both, "30-across", at(9)) === "30-across", "the answer picked off the clue list keeps the shared square");
-check(sharedPick(both, "4-down", at(8)) === "30-across", "a click from elsewhere on the square an answer starts in takes that answer");
-check(sharedPick(both, null, at(9)) === "29-across", "a click from elsewhere inside the overlap takes the earlier answer");
-
-check(/c\.shares\[e\.direction\] = c\.shares\[e\.direction\] \|\| \[c\[e\.direction\]\]\)\.push\(entryId\(e\)\)/.test(app),
-      "a square two answers of one direction cover lists them both, the first laid kept as its own");
-check(/if \(all\) id = sharedPick\(all, sharedKeep,/.test(app), "gridEntry asks sharedPick on a shared square");
-check(/sharedKeep = e\.vid \? e\.base : entryId\(e\);/.test(app), "picking a clue off the list makes it the answer a shared square keeps");
-
+pick("29-across");
+check(lit() === "0-10", "29 across off the clue list lights its own squares: " + lit());
+[..."INFLUENCI"].forEach(key);
+check(lit() === "0-10", "typing along 29 across carries on through the overlap: " + lit());
+pick("30-across");
+check(lit() === "8-14", "30 across off the clue list keeps the squares it shares: " + lit());
+pick("25-down");
+click(8);
+check(lit() === "8-14", "a click from elsewhere on the square an answer starts in takes that answer: " + lit());
+pick("25-down");
+click(10);
+check(lit() === "0-10", "a click from elsewhere inside the overlap takes the earlier answer: " + lit());
 process.exit(fails.length ? 1 : 0);

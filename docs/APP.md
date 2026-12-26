@@ -30,10 +30,10 @@ Terms used below:
   definition and the walkthrough, and `#puzzle-style` says above the clues why.
   Difficulty, the family counts and the hinting queues leave these puzzles
   out or take them last.
-- **The order has one source: the key order of `LABELS` in `app.js`.**
-  `RUNG_ORDER` is `Object.keys(LABELS)`. `tools/build_readme.py` numbers the
-  README's rung list from the same map. The smoke test parses it out of
-  `app.js` and asserts every clue numbers its rungs in that order. Never write
+- **The order has one source: the key order of `steps` in
+  `tools/data/site_words.json`.** The index carries it to the app as `words`, and
+  `tools/build_readme.py` numbers the README's rung list from the same file. The
+  smoke test asserts every clue numbers its rungs in that order. Never write
   the order down anywhere else. The current order is indicators, definition,
   type, blocks, walkthrough:
   - the indicator rung is the cheapest (it names the mechanism and leaves the
@@ -146,7 +146,7 @@ Terms used below:
   no indicator rung and no blocks rung. Availability is computed from this
   clue's steps, not a fixed list.
 - **Rung names do not vary by clue.** A rung's label is a function of its key
-  alone (`LABELS` in `app.js`). The names of unbought rungs are on screen the
+  alone (`steps` in `tools/data/site_words.json`). The names of unbought rungs are on screen the
   whole time, so a name that varied by type would be a free hint. On a
   semi-&lit hidden word, a button reading "How can the whole clue be the
   definition?" gives away the whole trick. The same goes for "Where does the
@@ -398,7 +398,12 @@ device is never handed back by another.
   `$defs/blogFacts` in `tools/data/puzzle.schema.json`, checked in CI by
   `tools/puzzle_schema.py`.
   `fetch_puzzle.write_shim` merges them into the puzzle's shim for entries with
-  no annotation, and drops any fact whose words are no longer in the clue. The
+  no annotation, and drops any fact whose words are no longer in the clue. It
+  adds what follows from them (`with_blog_marks`): `markAt`, where each
+  indicator is lit, and a hidden word's carrier note on its block. The shim's
+  `solveNote` (`provenance.solve_note`) is the line that says which answers are
+  our own solve. The app still works out all three; `tests/test_browser_marks.py`
+  holds the two alike. The
   index carries only the blog's name, as `blog`, on a puzzle not all ours that
   has at least one such fact (`fetch_puzzle.has_blog_hints`), so the picker and
   the archive can badge it without loading the puzzle.
@@ -551,7 +556,7 @@ device is never handed back by another.
   share one "Other papers" group. An option's value is the series keys it
   covers, so the filter matches keys and never a paper's name: "times" is
   inside "times quick" and "sunday times". Adding a series needs nothing in
-  the picker. Only `SERIES_BADGE` needs its label.
+  the picker. Only `tools/data/series_blurbs.json` needs its sentence.
 - **Badge the exception, never the norm.** There is no "full hints" badge
   anywhere in the app, neither on picker rows nor on the puzzle title. Every
   listed puzzle is annotated, so that badge would say nothing. The

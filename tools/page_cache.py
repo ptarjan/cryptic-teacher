@@ -8,8 +8,9 @@ store from an actions/cache, and a page is re-rendered only when its key or
 its checks say so. A page is reused when all of these are what they were:
 
   - the code a puzzle page runs: every definition tools/code_reach.py says
-    build_seo_pages' puzzle-page path (ROOTS) reaches, by its syntax tree
-    without docstrings. An edit to a fetcher, a test, the hub page's code or
+    build_seo_pages' puzzle-page path (ROOTS) reaches, by its name and syntax
+    tree without docstrings, not by the file that holds it
+    (code_reach.named_code). An edit to a fetcher, a test, the hub page's code or
     a comment leaves every page reusable; an edit to anything a puzzle page
     runs re-renders them all;
   - the data that code names: every tracked file, outside the per-page
@@ -62,7 +63,6 @@ import subprocess
 import sys
 from pathlib import Path
 
-import app_src
 import puzzle_paths
 
 ROOT = puzzle_paths.ROOT
@@ -119,10 +119,6 @@ OPAQUE = ("stamp_assets.asset_url", "annotation.abbreviation_pairs",
 #: writes one in code_reach's hashed form.
 NAMED = re.compile(r"Constant\(value='(?:[^'\\]*/)?([\w.\-]+\.(?:json|tsv|txt|md|csv|yaml|yml|html|js|"
                    r"css|webmanifest|svg|png|ico|xml))'")
-#: Data files read only through a parser that keeps part of them: the page is
-#: made from that part, so it (not the file's bytes) is in the key. An edit to
-#: app.js's comments or its browser code leaves every page reusable.
-DERIVED = {"app.js", *app_src.FILES}
 TOOLS_PY = re.compile(r"tools/[^/]+\.py")
 #: Files a puzzle page only links, by a stamped URL (page_html.asset()):
 #: the page is made from the URL, which each stored entry records and
@@ -157,25 +153,8 @@ def inputs(code, paths):
     (the code itself is hashed by definition) and not a per-page input."""
     names = {m for v in code.values() for m in NAMED.findall(v)}
     return sorted(p for p in paths if p.rsplit("/", 1)[-1] in names
-                  and p not in DERIVED and not _per_page(p) and not TOOLS_PY.fullmatch(p)
+                  and not _per_page(p) and not TOOLS_PY.fullmatch(p)
                   and p not in LINKED_ONLY)
-
-
-def derived(code):
-    """[(name, value)] for the DERIVED files the reached `code` names: what
-    app_tables parses out of app.js, or the file's bytes if it does not parse."""
-    names = {m for v in code.values() for m in NAMED.findall(v)}
-    if not names & DERIVED:
-        return []
-    import app_tables
-    try:
-        src = app_tables.source()
-        return [("app.js", repr((app_tables.ladder(src), app_tables.series_blurbs(src))))]
-    except (OSError, SystemExit):
-        try:
-            return [("app.js", hashlib.sha256(app_tables.source().encode()).hexdigest())]
-        except OSError:
-            return [("app.js", "gone")]
 
 
 #: {ROOT-relative path: git blob id} of every tracked file git's own stat check
@@ -205,6 +184,7 @@ def blob_id(path):
 def fingerprint(texts=None):
     """A hash of the code a puzzle page runs and of the data files that code
     names. None outside a git checkout, which turns the store off."""
+    import code_reach  # here, as in reached()
     try:
         listed = _git("ls-files", "-s", "-z")
         changed = set(_git("ls-files", "-m", "-z").split("\0"))
@@ -222,16 +202,14 @@ def fingerprint(texts=None):
     _CLEAN.clear()
     _CLEAN.update((p, b) for p, b in blobs.items() if b)
     h = hashlib.sha256(f"page-cache {VERSION}\0".encode())
-    for k, v in sorted(code.items()):
-        h.update(f"{k}\0{v}\0".encode("utf-8", "surrogateescape"))
+    for name, text in code_reach.named_code(code):
+        h.update(f"{name}\0{text}\0".encode("utf-8", "surrogateescape"))
     for path in inputs(code, blobs):
         blob = blobs[path]
         if blob is None:  # dirty or untracked: its bytes
             p = ROOT / path
             blob = hashlib.sha1(p.read_bytes()).hexdigest() if p.exists() else "gone"
         h.update(f"{path}\0{blob}\0".encode("utf-8", "surrogateescape"))
-    for name, value in derived(code):
-        h.update(f"{name}\0{value}\0".encode("utf-8", "surrogateescape"))
     return h.hexdigest()
 
 

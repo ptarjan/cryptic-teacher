@@ -1,6 +1,5 @@
 // The shared ground every section stands on: the DOM stub and booted app, the
-// assertion counter, and the small helpers (and the app helpers read out of
-// the app) that the sections use.
+// assertion counter, and the small helpers that the sections use.
 // Part of tools/smoke_test.js (the entry point); see tools/smoke/ for the sections.
 "use strict";
 const fs = require("fs");
@@ -103,33 +102,15 @@ T.onPages = (name, check, any) => {
 // One stub, so a grader can never mark a rung the app does not actually show.
 const { registry, document, storage, docListeners, winListeners, canonicalLink, FakeEl,
         appSrc, beacons } = require("../fake_dom.js").boot();
-// What this file needs of the app's own helpers, cut out of the source it just
-// booted rather than retyped: a copy is how this file and the page came to
-// disagree about what an entry's id or a clue's printed line is. Each is a
-// one-statement definition at the IIFE's top level; a rename or a move is a
-// failure here, not a silent fork.
-const APP_HELPERS = (() => {
-  const names = ["esc", "cpToIdx", "entryId", "clueText", "reconstructedHTML", "enumHTML"];
-  const lines = appSrc.split("\n");
-  let code = "";
-  for (const name of names) {
-    const at = lines.findIndex((l) => new RegExp(`^  (const|function) ${name}\\b`).test(l));
-    if (at < 0) { console.error(`FAIL: ${name} is no longer a top-level helper in the app to be read`); process.exit(1); }
-    // The definition ends at the first line, at or after its own, where the
-    // text so far parses and the next line starts back at the IIFE's margin.
-    for (let end = at; end < lines.length; end++) {
-      const text = lines.slice(at, end + 1).join("\n");
-      try { new Function(text); } catch (e) { continue; }
-      if (/^  \S/.test(lines[end + 1] || "") || /^\s*$/.test(lines[end + 1] || "")) { code += text + "\n"; break; }
-    }
-  }
-  return new Function(code + `return { ${names.join(", ")} };`)();
-})();
-const { esc: htmlEsc, cpToIdx, entryId, clueText } = APP_HELPERS;
+// The app's own helpers, imported rather than retyped: a copy is how this file and the page came to disagree about
+// what an entry's id or a clue's printed line is.
+const { esc: htmlEsc } = require("../../web/app/text.js");
+const { cpToIdx, entryId } = require("../../web/app/entry.js");
+const { clueText, enumHTML } = require("../../web/app/marks.js");
 // The line a solver reads: the words curled, then "(enumeration)" — the app's
 // enumHTML with its markup taken off, minus the "reconstructed" tag it appends.
 const printedClue = (e) => CTQuotes.curl(clueText(e)) + stripTags(
-  APP_HELPERS.enumHTML({ clue: Object.assign({}, e.clue, { reconstructed: false }) }), "")
+  enumHTML({ clue: Object.assign({}, e.clue, { reconstructed: false }) }), "")
   .replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
 // Another tab of this site saving progress. Several tests plant a save rather
 // than typing two hundred letters into a grid, and a plant written straight
@@ -217,18 +198,8 @@ function rungTemplateProse(src) {
   return out;
 }
 
-// The ladder, read off app.js's ordered LABELS map rather than copied here. The
-// map's key order is the ladder's order — app.js sorts by Object.keys(LABELS)
-// and tools/build_readme.py numbers README.md off the same map — so this file
-// cannot hold an order that disagrees with the app.
-const LADDER = (() => {
-  const block = /const LABELS = \{([\s\S]*?)\n    \};/.exec(appSrc);
-  if (!assert(block, "app.js still declares the ladder as `const LABELS = { … };`")) return [];
-  if (!assert(/const RUNG_ORDER = Object\.keys\(LABELS\);/.test(appSrc),
-      "the ladder's order is Object.keys(LABELS), not a second list beside it — "
-      + "a copy is what let the README publish an order the app had abandoned")) return [];
-  return [...block[1].matchAll(/(\w+):\s*"([^"]+)"/g)].map((m) => ({ key: m[1], label: m[2] }));
-})();
+// The ladder: the order of site_words.json's steps, which the index carries to the app.
+const LADDER = Object.entries(global.CRYPTIC_INDEX.words.steps).map(([key, label]) => ({ key, label }));
 assert(LADDER.length === 5, "the ladder has five rungs: " + LADDER.map((r) => r.key).join(", "));
 
 // An annotation's definitions, as clue text; `at` counts code points, so

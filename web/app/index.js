@@ -4,7 +4,7 @@ import { SYNC_RESERVED } from "./count.js";
 import { store } from "./store.js";
 import { ALIAS, buildTables, BY_ID, BY_NUMBER, canonicalId, INDEX, IS_ID } from "./ids.js";
 import { savedProgress } from "./progress.js";
-import { SERIES_BADGE } from "./badges.js";
+import { seriesName } from "./badges.js";
 import { renderPicker, resetListCaches } from "./picker.js";
 import { adoptRow, at } from "./open.js";
 
@@ -122,7 +122,7 @@ import { adoptRow, at } from "./open.js";
     const out = [];
     Object.keys(idxManifest()).forEach((k) => {
       const s = k.split("/")[0];
-      if (out.indexOf(s) < 0 && (s === term || (SERIES_BADGE[s] || [""])[0].toLowerCase() === term)) out.push(s);
+      if (out.indexOf(s) < 0 && (s === term || seriesName(s).toLowerCase() === term)) out.push(s);
     });
     return out;
   }

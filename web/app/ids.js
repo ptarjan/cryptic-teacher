@@ -8,6 +8,10 @@ import { puzzleDate } from "./text.js";
                     "index.html's boot builds it from puzzles/idx/head-live.json");
   }
   export const INDEX = window.CRYPTIC_INDEX;
+  // The hint steps' labels in ladder order (`steps`) and the tooltips' sentences (`tips`), from
+  // tools/data/site_words.json. An index older than the app may lack either: nothing may count on one.
+  export const STEP_LABELS = (INDEX.words || {}).steps || {};
+  export const TIPS = (INDEX.words || {}).tips || {};
   window.CRYPTIC_PUZZLES = window.CRYPTIC_PUZZLES || {};
 
   // ---------- ids ----------

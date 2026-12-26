@@ -121,6 +121,18 @@ check("the answer they spell passes", not spells("TONING UP"))
 check("a rival differing in a checked cell does not fire", not spells(
     "TUNING UP", {(i, 0): {"a": 1, "b": 1} for i in range(8)}))
 check("notCharade lets the answer stand", not spells("TUNING UP", rejects={"15-across": "TONING UP"}))
+# genius-163 GREY, answered GRAY: GREASY less a chemical symbol. E and S stand apart in it; As does not.
+cut_cells = {(i, 0): {"a": 1, "b": 1} if i % 2 else {"a": 1} for i in range(4)}
+cut = lambda ans, whole="GREASY", cells=cut_cells, **kw: apply_solution.check_cut(
+    hunt, {"15-across": ans}, {"15-across": whole}, cells, **kw)
+check("letters taken from two places are refused where one cut fits, named", "GREY" in "".join(cut("GRAY")))
+check("the answer one cut leaves passes", not cut("GREY"))
+check("a rival cut the crossings rule out does not fire", not cut(
+    "GRAY", cells={(i, 0): {"a": 1, "b": 1} for i in range(4)}))
+check("an alteration that is no deletion does not fire", not cut("GRAY", "STREETS"))
+check("notCut lets the answer stand", not cut("GRAY", rejects={"15-across": "GREY"}))
+check("a solve's checks ask it", "do not stand together" in "".join(apply_solution.fill_problems(
+    hunt, {"15-across": "GRAY"}, {"15-across": "Pursuit"}, froms={"15-across": "GREASY"})[2]))
 # book-30071 EFFLORESCENT, book-30088 FANCIFUL: it stands between the anagram's letters and their indicator.
 for text, d, ans in (("Effect loners achieve to make blossoming possible", "blossoming", "EFFLORESCENT"),
                      ("Una and Cliff in imaginative dance", "imaginative", "FANCIFUL")):

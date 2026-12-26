@@ -69,7 +69,7 @@ def of(*jobs):
 
 
 CODE, made, extra = ["code one"], [], {}
-code_reach.key = lambda *a, **k: CODE[0]
+code_reach.text_key = lambda *a, **k: CODE[0]
 
 
 def parse(path):
@@ -225,7 +225,7 @@ check("rows whose shims are not here are shared out as rows not held are", fresh
       sorted([*(s for s in of(OWN) if odd(s)), wrong]))
 
 # A map one job alone reads: that one says whether it is cold, and the others make their parts on its word.
-code_reach.key = lambda *a, **k: "code asked"
+code_reach.text_key = lambda *a, **k: "code asked"
 M = row_share.Shared("parsed", row_share.JOBS, lambda: mapped(), asked=True)
 row_share.SHARED, row_share.ASKED_S, row_share.LATE_CHUNK = {"row_cache.parse": M}, 0.5, 2
 READER, HELPER = row_share.JOBS[0], row_share.JOBS[1]

@@ -4,7 +4,7 @@ import { CODE_ALPHABET, INTERNAL_KEY, SYNC_ENDPOINT, SYNC_RESERVED } from "./cou
 import { store } from "./store.js";
 import { canonicalId } from "./ids.js";
 import { flushState, restoreState } from "./progress.js";
-import { keepView, refreshAll } from "./open.js";
+import { at, keepView, refreshAll } from "./open.js";
 
   /* ---------- sync engine ----------
      No account, no password: the eight-character code IS the identity. There is
@@ -261,7 +261,7 @@ import { keepView, refreshAll } from "./open.js";
   const SYNC_QUIET = 4;    // modules of margin, as the standard requires
   const SYNC_QR_CSS_PX = 176;
 
-  const syncJoinURL = (code) => new URL("?sync=" + encodeURIComponent(code), location.href).href;
+  const syncJoinURL = (code) => at("?sync=" + encodeURIComponent(code));
 
   function drawSyncQr(code) {
     const canvas = $("sync-qr");
@@ -301,7 +301,6 @@ import { keepView, refreshAll } from "./open.js";
      BarcodeDetector does it in Chrome and costs nothing. Safari has none, so
      vendor/jsQR-1.4.0.js is fetched on the first press of the button and never
      otherwise — see vendor/README.md for why that is a quarter of a megabyte. */
-  const JSQR_SRC = "vendor/jsQR-1.4.0.js";
   let scanStop = null;
 
   // Resolves to decode(canvas) -> Promise of the text in the square, or null.
@@ -321,7 +320,7 @@ import { keepView, refreshAll } from "./open.js";
     if (window.jsQR) return Promise.resolve(reader());
     return new Promise((ok, fail) => {
       const s = document.createElement("script");
-      s.src = JSQR_SRC;
+      s.src = at("vendor/jsQR-1.4.0.js");
       s.onload = () => (window.jsQR ? ok(reader()) : fail(new Error("no decoder")));
       s.onerror = () => fail(new Error("no decoder"));
       document.head.appendChild(s);

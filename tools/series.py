@@ -733,8 +733,8 @@ def badge(series):
     """What the picker chip and the archive row call this series.
 
     The key is a storage token and need not read as a word ("indysunday"),
-    so the label is a field. Mirrors SERIES_BADGE in app.js, which carries
-    the prose that goes with it.
+    so the label is a field. The index's `series` carries it to the app, with
+    the prose of tools/data/series_blurbs.json.
 
     Per SERIES, and the shelf is one series: a chip per book would be a list
     of publishers' imprints and not a list of crosswords. The

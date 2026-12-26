@@ -52,6 +52,7 @@ import quotes
 import series as series_meta
 import downloads
 import media_manifest
+import provenance
 import reconstruct_grid as rg
 from fetch_puzzle import correct_source_answers, puzzle_path, write_puzzle_file
 from http_fetch import polite_bytes as get
@@ -1036,8 +1037,9 @@ def blog_post(post_id):
     return json.loads((fsq.POSTS / f"{post_id}.json").read_text(encoding="utf-8"))
 
 
-#: "Guardian Genius 156 / Pasquale", "Genius 81 by Paul", "Guardian Genius 188 – Enigmatist".
-POST_SETTER = re.compile(r"Genius\D{0,12}\d{1,3}\s*(?:by|/|–|-|:)\s*([A-Z][A-Za-z]+)\s*$")
+#: "Guardian Genius 156 / Pasquale", "Genius 81 by Paul", "Guardian Genius 188 – Enigmatist",
+#: "Guardian Genius 149, Jack".
+POST_SETTER = re.compile(r"Genius\D{0,12}\d{1,3}\s*(?:by|/|–|-|:|,)\s*([A-Z][A-Za-z]+)\s*$")
 #: Or the setter, then a dash and the post's own headline: "Guardian Genius
 #: 96 / Araucaria – A Masochist's Delight"; or a headline ending ", by Paul";
 #: or "Guardian Genius 82, Lavatch: Regression to the mean".
@@ -1047,6 +1049,18 @@ POST_SETTER_HEADED = re.compile(r"Genius\D{0,12}\d{1,3}\s*[/:]\s*([A-Z][a-z]+)\s
 
 #: The post's first words naming the setter: "Lavatch is a setter whose".
 POST_BODY_SETTER = re.compile(r"([A-Z][a-z]+)\s+is\s+a\s+setter\b")
+
+
+#: Setters read by hand where no title or "X is a setter" opening names one:
+#: {number: (setter, where it is printed)}.
+BYLINES = {
+    99: ("Enigmatist", "the body of fifteensquared's post, titled only \"Genius 99\""),
+}
+
+
+def setter_of(number, post):
+    """The setter of Genius `number` where the puzzle itself names none: BYLINES', else `post`'s."""
+    return BYLINES[number][0] if number in BYLINES else post_setter(post)
 
 
 def post_setter(post):
@@ -1455,7 +1469,7 @@ def assemble(number, pdf, post, date, url):
         return None, ("PDF has no text", "")
     if pdf["number"] not in (None, number):
         return None, ("PDF is another puzzle", f"PDF says No {pdf['number']}")
-    pdf["setter"] = pdf["setter"] or post_setter(post)
+    pdf["setter"] = pdf["setter"] or setter_of(number, post)
     if number in SCHEMA_GAP:
         return None, SCHEMA_GAP[number]
     if not pdf["clues"]:
@@ -2539,6 +2553,20 @@ def unanswered(path):
     return not any((e.get("solution") or "").strip() for e in puzzle.get("entries") or [])
 
 
+NO_SETTER = "post names no setter"
+
+
+def setter_missing(puzzle):
+    """Whether the integrity check would refuse `puzzle` for want of a setter."""
+    # Judged on the origin the write will stamp (a write-up's answers, not the
+    # model's they replace).
+    held = puzzle.get("solutions") or {}
+    origin = provenance.solution_origin_from_file(puzzle) or held.get("origin")
+    flags = []
+    puzzle_integrity.check_setter({**puzzle, "solutions": {**held, "origin": origin}}, flags)
+    return bool(flags)
+
+
 def file(write=True, numbers=None, log=print):
     """File every fetched PDF not yet in puzzles/, newest first.
     Returns (filed, {class: [numbers]}, counts)."""
@@ -2584,17 +2612,17 @@ def file(write=True, numbers=None, log=print):
             if why and why[0] in UNSOLVED_FALLBACK:
                 # Read afresh: the tries above share leaders and stand in counts.
                 fresh = read_puzzle(n, post)
-                fresh["setter"] = fresh["setter"] or post_setter(post)
+                fresh["setter"] = fresh["setter"] or setter_of(n, post)
                 bare, also = unsolved(n, fresh, date, idx[str(n)]["url"])
                 puzzle, why = (bare, None) if bare else (None, (why[0], f"{why[1]}; unsolved: {also[0]}"))
             if why and why[0] in SPECIAL_UNSOLVED:
                 fresh = read_puzzle(n, post)
-                fresh["setter"] = fresh["setter"] or post_setter(post)
+                fresh["setter"] = fresh["setter"] or setter_of(n, post)
                 bare, also = unsolved_special(n, fresh, date, idx[str(n)]["url"])
                 puzzle, why = (bare, None) if bare else (None, (why[0], f"{why[1]}; unsolved: {also}"))
             if why and why[0] in GRID_MISFIT and pdf["clues"]:
                 fresh = read_puzzle(n, post)
-                fresh["setter"] = fresh["setter"] or post_setter(post)
+                fresh["setter"] = fresh["setter"] or setter_of(n, post)
                 held, also = hold_clues(n, fresh, date, idx[str(n)]["url"], write)
                 why = (held, also) if held else (why[0], f"{why[1]}; not held: {also}")
         except Exception as e:  # any raise: a malformed PDF is one puzzle
@@ -2611,6 +2639,8 @@ def file(write=True, numbers=None, log=print):
             key = puzzle_integrity.content_hash(puzzle)
             if key in on_disk:
                 puzzle, why = None, ("reprint", on_disk[key])
+        if puzzle is not None and setter_missing(puzzle):
+            puzzle, why = None, (NO_SETTER, f"neither the puzzle nor its post {posts.get(n)} names one")
         if puzzle is not None and write:
             try:
                 correct_source_answers(puzzle["id"], puzzle["entries"])

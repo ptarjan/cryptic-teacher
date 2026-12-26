@@ -49,7 +49,7 @@ import json
 import re
 import sys
 from pathlib import Path
-import app_tables  # app.js's tables, read from app.js
+import site_words
 from annotation import whole_anagram  # tools/annotation.py
 import clue_types
 import quotes  # curl(): clue text is stored straight, shown curled
@@ -417,9 +417,9 @@ def indicator_gloss(ann, ind, family):
     return head
 
 
-# The order the app numbers its rungs, read from app.js's LABELS. The card sorts
+# The order the app numbers its rungs (tools/data/site_words.json). The card sorts
 # its rungs by this, so a reordered ladder reorders every card with no edit here.
-LADDER = [key for key, _ in app_tables.ladder()]
+LADDER = [key for key, _ in site_words.ladder()]
 
 
 def rungs_for(p):
@@ -702,8 +702,7 @@ KEY_PREFIX = "html:"
 def _salt():
     """A hash of what a puzzle's cached card row depends on beyond its file and
     the code it runs (row_cache's code reach already covers this script and
-    clue_types' code): the app.js tables it renders from, as parsed (not the
-    whole file, or every edit to the app would work every row out again), and
+    clue_types' code): the clue families and the step order it renders from, and
     og_card.html with the card region cut out. That region is whatever card
     was drawn last, so hashing it whole would call every row stale every time
     the site card moved. Only og_list.py's row cache reads this; it decides

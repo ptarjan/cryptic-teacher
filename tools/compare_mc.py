@@ -27,7 +27,7 @@ import json
 import pathlib
 import re
 import statistics
-import app_tables  # needs the sys.path line above
+import site_words  # needs the sys.path line above
 import clue_types
 from validate_base import letters as _whole_word
 
@@ -203,9 +203,9 @@ def ladder_steps(ann, clue_text):
     return steps
 
 
-# Read from app.js's LABELS (tools/app_tables.py), not transcribed: a hand-kept
-# order beside the app's drifts from it.
-OUR_RUNG_ORDER = [key for key, _label in app_tables.ladder()]
+# The app's own order (tools/data/site_words.json), not transcribed: a hand-kept
+# one drifts from it.
+OUR_RUNG_ORDER = [key for key, _label in site_words.ladder()]
 
 
 # ---------- loading ----------

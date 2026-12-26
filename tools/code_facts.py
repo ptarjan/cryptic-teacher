@@ -37,6 +37,8 @@ import code_reach
 
 #: Records kept per module, the newest: worktrees on different commits share the store.
 KEEP = 4
+#: The questions of code_reach._kept that _answer() can answer for a later tree.
+ANSWERED = ("modules", "key", "text_key")
 #: A record used is marked so (its mtime) at most this often, seconds.
 TOUCH = 86400
 #: Statements of a module's top level that code_reach follows by name. `top` hashes the others, which run at import
@@ -298,6 +300,8 @@ def _answer(question):
     if question[0] == "key":
         # A text for a module there is none of: key() then answers without a look at the store, once for each question.
         return code_reach.key(question[1], set(question[2]), texts={"": ""}, opaque=tuple(question[3]))
+    if question[0] == "text_key":
+        return code_reach.text_key_of(code_reach.reach(question[1], question[2], opaque=tuple(question[3])))
     return None
 
 
@@ -325,7 +329,7 @@ def warm():
         return 0
     _make_all()
     seed()
-    asked = [q for q in asked if q and q[0] in ("modules", "key") and code_reach._source(q[1])]
+    asked = [q for q in asked if q and q[0] in ANSWERED and code_reach._source(q[1])]
     kept_many(asked, lambda i: _answer(asked[i]))
     return len(asked)
 
@@ -338,7 +342,7 @@ def keep_asked():
             into.update(json.loads(path.read_text()))
         except (OSError, ValueError):
             pass
-    want = sorted(q for q in asked | now if json.loads(q)[0] in ("modules", "key") and code_reach._source(json.loads(q)[1]))
+    want = sorted(q for q in asked | now if json.loads(q)[0] in ANSWERED and code_reach._source(json.loads(q)[1]))
     if want != sorted(asked):
         _asked().parent.mkdir(parents=True, exist_ok=True)
         _asked().write_text(json.dumps(want))

@@ -18,7 +18,7 @@
    (--list prints every failure; --out writes the bad-data clues as re-annotation rows)
 
    CT_FORMULA_PASSES=file (tests.yml): the shims whose every formula added up, by the md5 of
-   their bytes, under a key of the code that says so (the pieces of the app this file runs, APP_CODE,
+   their bytes, under a key of the code that says so (the modules of the app this file runs, appCode(),
    and this file: keyed on all of the app, each app push checked all ~104,000 again). One in
    it is counted, not read clue by clue again; one with a fault of either kind never is. */
 "use strict";
@@ -27,36 +27,23 @@ const fs = require("fs");
 const path = require("path");
 
 const ROOT = path.join(__dirname, "..");
-const SRC = require("../tools/app_src").read(ROOT);
+const { app } = require("./_app.js");
 
-// formulaOf and the helpers it calls, lifted out of app.js by source range so
-// the check runs the app's own code, never a copy of it.
-function region(fromMark, toMark) {
-  const from = SRC.indexOf(fromMark);
-  const to = SRC.indexOf(toMark, from);
-  if (from < 0 || to <= from) throw new Error(`app.js no longer holds ${fromMark} … ${toMark}`);
-  return SRC.slice(from, to);
+// The app's own formulaOf and the helpers it calls, once `ready`. The puzzle open in the app is S.P there: what a
+// square may hold (hasSymbols, squareChars) is asked of it.
+const appFormula = {};
+const ready = (async () => {
+  const { S } = await app("state"), { formulaOf, builtLetters } = await app("formula"), { buildingBlocks, letterCount } = await app("blocks");
+  Object.assign(appFormula, { formulaOf, builtLetters, buildingBlocks, letterCount, open: (puzzle) => { S.P = puzzle; } });
+})();
+// The modules that is: formula.js and every one it imports.
+function appCode(file = "formula.js", seen = new Map()) {
+  if (seen.has(file)) return seen;
+  const text = fs.readFileSync(path.join(ROOT, "web", "app", file), "utf8");
+  seen.set(file, text);
+  for (const m of text.matchAll(/ from "\.\/(\w+\.js)"/g)) appCode(m[1], seen);
+  return seen;
 }
-function lineAt(mark) {
-  const from = SRC.indexOf(mark);
-  if (from < 0) throw new Error(`app.js no longer holds ${mark}`);
-  return SRC.slice(from, SRC.indexOf("\n", from));
-}
-// All of the app this file runs: these pieces, given two identity functions and a separator.
-// The puzzle open in the app is S.P there: what a square may hold (hasSymbols, squareChars) is asked of it.
-const APP_CODE = [
-  "const S = { P: null }; const open = (puzzle) => { S.P = puzzle; };",
-  region("const isNumeric = ", "\n  const WEEKDAYS"),
-  lineAt("const letterCount = "),
-  region("function maskAnswer", "\n  // The letters a block may show"),
-  region("function wholeWord", "\n  const senseBlocks = "),
-  region("const WP_FUNCTION_WORDS", "\n  // \"Entered as SAPIR"),
-  region("function formulaOf", "\n  }\n") + "\n  }",
-  region("function builtEntered", "\n  }\n") + "\n  }",
-  region("function builtLetters", "\n  }\n") + "\n  }",
-  "return { formulaOf, buildingBlocks, letterCount, builtLetters, open };",
-].join("\n");
-const appFormula = new Function("esc", "escClue", "LIST_SEP", APP_CODE)((s) => String(s), (s) => String(s), " · ");
 
 // The answer a clue's tree builds: the app's own rule (builtLetters in formula.js).
 const built = (ann) => appFormula.builtLetters(ann);
@@ -199,7 +186,7 @@ function puzzlesOf(src) {
 // The standing passes: { key, passed: { md5 of a shim: its clues with blocks } }, none when the code moved.
 const PASSES = process.env.CT_FORMULA_PASSES;
 const md5 = (x) => crypto.createHash("md5").update(x).digest("hex");
-const passKey = () => md5(APP_CODE + "\0" + fs.readFileSync(__filename, "utf8"));
+const passKey = () => md5([...appCode().values()].join("\0") + "\0" + fs.readFileSync(__filename, "utf8"));
 function readPasses(file, key) {
   try {
     const held = JSON.parse(fs.readFileSync(file, "utf8"));
@@ -356,11 +343,12 @@ function runSlices() {
 const sliceArg = process.argv.find((a) => a.startsWith("--slice="));
 if (require.main === module && sliceArg) {
   const [i, n] = sliceArg.slice("--slice=".length).split("/").map(Number);
-  process.stdout.write(JSON.stringify(checkSlice([i, n])));
+  ready.then(() => process.stdout.write(JSON.stringify(checkSlice([i, n]))));
 } else if (require.main === module) {
   const list = process.argv.includes("--list");
   const t0 = Date.now();
-  runSlices().then((parts) => {
+  process.exitCode = 1;   // until the verdict below
+  ready.then(runSlices).then((parts) => {
   const failures = fixtures().map((why) => ({ why }));
   const badData = [];
   let clues = 0, fresh = 0;
@@ -391,4 +379,4 @@ if (require.main === module && sliceArg) {
   }).catch((err) => { console.error("FAIL: " + err.message); process.exit(1); });
 }
 
-module.exports = { piecesAddUp, mathFault, evaluate, fixtures, treeMissesAnswer, appFormula, blank };
+module.exports = { ready, piecesAddUp, mathFault, evaluate, fixtures, treeMissesAnswer, appFormula, blank };

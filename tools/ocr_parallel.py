@@ -321,6 +321,15 @@ def run_rows(run, batch, extra):
     return [np.concatenate(column) for column in zip(*out)]
 
 
+#: Set by ocr_gpu.install_sessions: true while the card server makes the model runs. A batch then stays whole (split, it
+#: is several small runs for the card and nothing gained on a core).
+REMOTE = None
+
+
+def elsewhere():
+    return REMOTE is not None and REMOTE()
+
+
 def install_rows(session_class):
     """Wrap the model session's call once, for the readers that run the
     recogniser's batches themselves (ocr_clues.windowed_words, narrow_words)."""
@@ -329,7 +338,7 @@ def install_rows(session_class):
         return
 
     def call(self, batch):
-        if (os.environ.get("CT_OCR_PARALLEL") == "0" or getattr(_LOCAL, "busy", False)
+        if (os.environ.get("CT_OCR_PARALLEL") == "0" or getattr(_LOCAL, "busy", False) or elsewhere()
                 or getattr(batch, "ndim", 0) != 4 or len(batch) < 2
                 or self.session.get_providers() != ["CPUExecutionProvider"]):
             return original(self, batch)
@@ -488,7 +497,7 @@ def install():
     original = cls.__call__
 
     def call(self, img_list, return_word_box=False):
-        if os.environ.get("CT_OCR_PARALLEL") == "0":
+        if os.environ.get("CT_OCR_PARALLEL") == "0" or elsewhere():
             return original(self, img_list, return_word_box)
         if not isinstance(img_list, (list, tuple)) or len(img_list) <= self.rec_batch_num:
             return original(self, img_list, return_word_box)

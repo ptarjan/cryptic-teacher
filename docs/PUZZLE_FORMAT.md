@@ -115,6 +115,7 @@ filed, and the expression cannot write one. The tree, in brief:
   The app (`placedFragments`) and `validate_link.place_fragments` read it and search only a word
   with no offset, so a word the clue prints twice (a link `of` beside one inside the wordplay) is lit
   on the copy that does the work.
+  A blog hint's `markAt` ({indicators: [at]}) is made for the browser's file by `fetch_puzzle.with_blog_marks`.
 - A node is an op `{op, indicators?, parts, spelt?, reading?, n?}` or a leaf
   `{words, at?, gives?, note?}`. A leaf without `gives` is its own letters.
   `gives` on a checked op is refused, because the evaluator works it out.

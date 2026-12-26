@@ -115,17 +115,13 @@ RUNG_NOTES = {
 
 
 def build_ladder():
-    """The ladder, named with app.js's own button labels and in its own order."""
+    """The ladder, named with the app's own button labels and in its own order."""
     app = app_src.read(REPO)
-    import app_tables
-    # The numbering is app.js's own: `ladder()` reads the ordered LABELS map the
-    # app sorts its rungs by, and raises if app.js stops deriving the order from
-    # it. A copy of the order here would keep printing the old order after the
-    # app reordered its rungs.
-    labels = app_tables.ladder(app)
+    import site_words
+    labels = site_words.ladder()
     missing = [k for k, _ in labels if k not in RUNG_NOTES]
     if missing:
-        fail("these rungs are in app.js but have no line in RUNG_NOTES in this "
+        fail("these rungs are in site_words.json but have no line in RUNG_NOTES in this "
              "script, so the README would not say what they teach: "
              + ", ".join(missing))
     fill = re.search(r'const FILL_LABEL = "([^"]+)"', app)

@@ -25,6 +25,8 @@ $ours = @(Get-Process -Name $Vlm -ErrorAction SilentlyContinue | ForEach-Object 
 $ours += @(Get-Process -ErrorAction SilentlyContinue | Where-Object { $p = $_.Path; $p -and ($NotGameDirs | Where-Object { $p.StartsWith($_, 'OrdinalIgnoreCase') }) } | ForEach-Object { "pid_$($_.Id)_" })
 # A Python script in a $NotGameDirs folder (an image render) is another job of ours, whatever folder its python.exe is in.
 $ours += @($py | Where-Object { $c = "$($_.CommandLine)"; $NotGameDirs | Where-Object { $c.IndexOf($_, [StringComparison]::OrdinalIgnoreCase) -ge 0 } } | ForEach-Object { "pid_$($_.ProcessId)_" })
+# And WSL's own machine: its CUDA work (tools/ocr_gpu.py's card server) is not a game.
+$ours += @(Get-Process -Name vmmem*, vmwp -ErrorAction SilentlyContinue | ForEach-Object { "pid_$($_.Id)_" })
 $others = $sets.CounterSamples | Where-Object { $i = $_.InstanceName; $i -like '*engtype_3D' -and -not ($ours | Where-Object { $i.StartsWith($_) }) }
 # A program the video decoder worked for in any sample is playing video.
 $decPids = @($sets.CounterSamples | Where-Object { $_.InstanceName -like '*engtype_VideoDecode' -and $_.CookedValue -gt 0 } | ForEach-Object { if ($_.InstanceName -match '^pid_(\d+)_') { [int]$Matches[1] } } | Sort-Object -Unique)

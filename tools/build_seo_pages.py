@@ -131,7 +131,7 @@ from page_badges import (
     rating_badge, series_badge, setter_fans_badge, setter_fans_said)
 from page_lists import (
     RECENT, UNDATED, hub_link, hub_page, hub_row, listing_key, listing_page, listing_pages, listing_path, listings,
-    london_today, reprint_rows, series_blurb, series_blurbs, series_name, series_page, series_pages, series_path,
+    london_today, reprint_rows, series_blurb, series_name, series_page, series_pages, series_path,
     showcase_list_pages, showcase_page, type_key, year_links)
 from page_ratings import (
     COMPONENT, CTC_CHANNEL, DIFFICULTY_TEMPLATE, ENJOYMENT_TEMPLATE, EXAMPLE_CLUE, LABEL_CAP, SETTER_MIN_RATED,

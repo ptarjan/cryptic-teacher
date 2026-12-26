@@ -7,7 +7,7 @@ import { maskAnswer } from "./blocks.js";
 import { annOf, entryKey } from "./entry.js";
 import { lastPiece, pieceOut, piecesToSell } from "./pieces.js";
 import { clueText } from "./marks.js";
-import { INDEX } from "./ids.js";
+import { INDEX, TIPS } from "./ids.js";
 import { saveState } from "./progress.js";
 import { nuxRungTaken } from "./newcomer.js";
 import { groupSolved } from "./check.js";
@@ -419,7 +419,7 @@ import { addressUrl } from "./open.js";
       // A solved clue lists every piece (paced), so its chips are all filled too.
       if (groupSolved(e) || pieceOut(e, i)) return `<span class="formula-chip got">${esc(f.fills[i])}</span>`;
       // The piece held back for the Solution: never filled, never a button.
-      if (i === lastPiece(e)) return `<span class="formula-chip last" title="Last piece: the Solution shows it">${label}</span>`;
+      if (i === lastPiece(e)) return `<span class="formula-chip last"${TIPS.lastPiece ? ` title="${esc(TIPS.lastPiece)}"` : ""}>${label}</span>`;
       return `<button type="button" class="formula-chip${i === cur ? " cur" : ""}" data-piece="${i}">${label}</button>`;
     };
     // A word told once its chips are out (formulaOf's `when`): the letters a
