@@ -31,9 +31,9 @@ from pathlib import Path
 import downloads
 import fetch_fifteensquared as fsq
 import file_blog_puzzles
+import filing
 import file_times_puzzles as ftp
 import ft_puzzles as ft
-import puzzle_integrity
 import puzzle_paths
 import times_grids as tg
 from fetch_puzzle import puzzle_files, puzzle_path, read_puzzle_file, write_puzzle_file
@@ -306,7 +306,7 @@ def file(posted, write=True, limit=None):
     dates[DAILY].update(printed_days(by_series[DAILY]))
     claims = collections.Counter((p["series"], p["number"]) for p in posted)
     filed = []
-    on_disk = {}
+    on_disk = functools.cache(ft.held_by_content)
     for row in rows:
         rec = recs.get(row["post_id"])
         series, number = row["series"], row.get("number")
@@ -326,19 +326,10 @@ def file(posted, write=True, limit=None):
             if why:
                 skipped[why] += 1
                 continue
-            if series not in on_disk:
-                on_disk[series] = ft.held_by_content(series)
-            key = puzzle_integrity.content_hash(puzzle)
-            if key in on_disk[series]:
-                skipped[f"reprint of {on_disk[series][key]}"] += 1
+            if refused := filing.place(puzzle, puzzle_path(series, number), GENERATOR, write=write, correct=False,
+                                       held=functools.partial(on_disk, series)):
+                skipped[filing.reason(refused, 120)] += 1
                 continue
-            if write:
-                try:
-                    write_puzzle_file(puzzle_path(series, number), puzzle, generator=GENERATOR)
-                except ValueError as e:     # puzzle_integrity's write check
-                    skipped[f"refused on write: {str(e).split(': ', 1)[-1][:120]}"] += 1
-                    continue
-            on_disk[series][key] = puzzle["id"]
             filed.append(puzzle["id"])
     return filed, skipped
 
