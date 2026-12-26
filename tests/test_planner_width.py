@@ -10,7 +10,7 @@ import sys
 
 import _path  # puts tools/ on sys.path
 from _check import report, wrong
-from _planner import _utc
+from _planner import WHY_CASES, _utc
 import footprint
 import mem_gate
 import mem_pressure
@@ -207,20 +207,6 @@ CPU_RUNS_CASES = [
     (5, "", 5),           # the first interval, or after a nap
     (5, None, 5),
     (5, "junk", 5),
-]
-
-
-WHY_CASES = [
-    # (w, need, mem, cpu, busy, held, night, detail) -> reason
-    ((0, 5, 4, 3, None, None, (0, 1_700_000_000), None),
-     "holding back so the other rooms alone can't use up the weekly quota before the owner wakes ("
-     + pp.abt(1_700_000_000) + ")"),
-    ((0, 5, 0, None, None, None, None, "memory 1.1 GB available less 2 GB kept free"),
-     "waiting for memory: 1.1 GB available less 2 GB kept free"),
-    ((0, 5, 4, None, None, 0, None, None), "memory pressure on the machine"),
-    ((0, 5, 4, None, 0, None, None, None), "the machine is busy"),
-    ((0, 0, 4, None, None, None, None, None), "on pace: the weekly quota is on track without more runs"),
-    ((3, 9, 4, None, None, None, None, None), None),
 ]
 
 

@@ -495,7 +495,8 @@ check(lifted(25), ([], 0), "a hold is quiet, and under 30 minutes after it is no
 check(lifted(35), ([], 1), "a hold is quiet, and 30 minutes idle after it is starved")
 # The planner's own reasons: the chosen ones are holds, the machine's are not.
 import prereset_plan
-check([prereset_plan.held_by_plan(why) for _, why in prereset_plan.WHY_CASES if why],
+from _planner import WHY_CASES
+check([prereset_plan.held_by_plan(why) for _, why in WHY_CASES if why],
       [True, False, False, False, True], "which of the planner's reasons for width 0 are holds")
 
 sys.exit(1 if fails else 0)
