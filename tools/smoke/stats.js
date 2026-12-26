@@ -2,6 +2,7 @@
 // Part of tools/smoke_test.js: required in order, on the harness' shared object.
 "use strict";
 const T = require("./harness");
+const { localDay } = require("../../web/app/text.js");
 const { ROOT, assert, entryId, fs, groupsOf, isAsking, nuxLine, path, stripTags } = T;
 // --- the first-visit cursor, on browsers this harness cannot be ---
 // Down here with the other fresh boots, not up beside the rest of the NUX
@@ -288,15 +289,7 @@ const { ROOT, assert, entryId, fs, groupsOf, isAsking, nuxLine, path, stripTags 
   // clues solved, a clean finish ringed.
   const cells = [...html.matchAll(/<rect [^>]*class="(l\d)( clean)?"><title>([^<]*)<\/title>/g)];
   assert(cells.length === 51 * 7 + START.getDay() + 1, "52 weeks of days up to today: " + cells.length);
-  // The day as app.js's localDay writes it, read out of app.js so the two cannot drift.
-  const dayLabel = (() => {
-    const src = require("../app_src").read(ROOT);
-    const from = src.indexOf("const MONTHS = ");
-    const to = src.indexOf("\n", src.indexOf("function localDay", from));
-    assert(from > 0 && to > from, "MONTHS and localDay are still in app.js to be read");
-    const localDay = new Function(src.slice(from, to) + "\n  return localDay;")();
-    return (t) => localDay(new Date(t));
-  })();
+  const dayLabel = (t) => localDay(new Date(t));
   const cellOn = (t) => cells.find((m) => m[3].startsWith(dayLabel(t) + ":"));
   assert(cellOn(noon(2))[3].startsWith(`${dayLabel(noon(2))}: ${clueCount(A)} clues`) && cellOn(noon(2))[2],
     "two days ago holds A's clues and is ringed for its clean finish: " + cellOn(noon(2))[0]);
@@ -380,21 +373,28 @@ const { ROOT, assert, entryId, fs, groupsOf, isAsking, nuxLine, path, stripTags 
 // way. Every clue type and every family needs a rule, and every `learn` id has
 // to be an id in tools/tutorial.html, or the link lands at the top of the page.
 {
-  const src = require("../app_src").read(ROOT);
-  const tableOf = (name) => {
-    const at = src.indexOf(`const ${name} = {`);
-    assert(at >= 0, `app.js defines ${name}`);
-    return src.slice(at, src.indexOf("\n  };\n", at));
-  };
-  const keysOf = (t) => [...t.matchAll(/^ {4}(\w+): \{ learn: "([a-z-]+)"/gm)].map((m) => [m[1], m[2]]);
-  const devices = keysOf(tableOf("DEVICE_RULES")), families = keysOf(tableOf("FAMILY_RULES"));
+  // Last in this section: the hint modules listen on the page they load in, and nothing here drives it after this.
+  const { DEVICE_RULES, familyRuleHTML } = require("../../web/app/steps.js");
+  const { ladderSteps } = require("../../web/app/ladder.js");
   const types = JSON.parse(fs.readFileSync(path.join(ROOT, "tools", "data", "clue_types.json"), "utf8"));
-  const missingT = types.types.map((t) => t.name).filter((n) => !devices.some(([k]) => k === n));
+  const missingT = types.types.map((t) => t.name).filter((n) => !DEVICE_RULES[n]);
   assert(!missingT.length, "every clue type has a rule in DEVICE_RULES — missing " + missingT);
-  const missingF = types.families.map((f) => f.name).filter((n) => !families.some(([k]) => k === n));
-  assert(!missingF.length, "every family has a rule in FAMILY_RULES — missing " + missingF);
+  const ruleOf = (f) => familyRuleHTML(f, "", { answer: "" });
+  const missingF = types.families.filter((f) => !ruleOf(f)).map((f) => f.name);
+  assert(!missingF.length, "every family has a rule — missing " + missingF);
   const lesson = fs.readFileSync(path.join(ROOT, "tools", "tutorial.html"), "utf8");
-  const dead = [...devices, ...families].filter(([, id]) => !lesson.includes(`id="${id}"`));
+  const links = Object.keys(DEVICE_RULES).map((k) => [k, DEVICE_RULES[k].learn])
+    .concat(types.families.map((f) => [f.name, (/learn\/#([a-z-]+)"/.exec(ruleOf(f)) || [])[1]]));
+  const dead = links.filter(([, id]) => !lesson.includes(`id="${id}"`));
   assert(!dead.length, "every rule's lesson link has its section in tools/tutorial.html — missing "
     + dead.map(([k, id]) => `${k} → #${id}`).join(", "));
+
+  // A piece that is a convention (doctor = DR) links to its own row of the glossary, a page apart from the lesson.
+  global.ABBREVIATIONS = { DR: ["doctor"] };
+  const pieces = ladderSteps({ answer: "DRONE", type: ["charade"], definitions: [], indicators: [],
+    blocks: [{ clueFragment: "doctor", gives: "DR" }, { clueFragment: "single", gives: "ONE" }] }, "Doctor single bee")
+    .find((x) => x.key === "blocks");
+  assert(pieces && /href="[^"]*abbreviations\/#abbr-doctor"/.test(pieces.html),
+    "a hint's glossary link points at the /abbreviations/ page: " + (pieces && pieces.html));
+  delete global.ABBREVIATIONS;
 }

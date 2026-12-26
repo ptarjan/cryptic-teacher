@@ -3,7 +3,7 @@
 // Part of tools/smoke_test.js: required in order, on the harness' shared object.
 "use strict";
 const T = require("./harness");
-const { ROOT, appSrc, assert, builtPage, fs, onPages, path, readBuilt } = T;
+const { ROOT, appSrc, assert, builtPage, canonicalLink, document, fs, onPages, path, readBuilt, registry } = T;
 // --- the vendored decoder is the build vendor/README.md pins ---
 // A dependency nobody can diff is one nobody reads. The hash is written down in
 // prose next to the licence, and this is what stops the prose and the file
@@ -22,8 +22,16 @@ const { ROOT, appSrc, assert, builtPage, fs, onPages, path, readBuilt } = T;
       assert(got === pinned[1],
         `vendor/${named[1]} hashes to the sha256 in vendor/README.md (got ${got})`);
     }
-    assert(require("../app_src").read(ROOT).includes(`"vendor/${named[1]}"`),
-      "app.js fetches the decoder by the pinned filename, so a bump cannot leave a 404 behind");
+    // Scanning a code on a browser with no reader of its own asks for the file; the camera never answers.
+    const scripts = [], append = document.head.appendChild;
+    document.head.appendChild = (el) => { scripts.push(el.src); return el; };
+    global.navigator.mediaDevices = { getUserMedia: () => new Promise(() => {}) };
+    registry["sync-scan"].onclick();
+    registry["sync-scan-stop"].onclick();
+    delete global.navigator.mediaDevices;
+    document.head.appendChild = append;
+    assert(scripts.join() === "vendor/" + named[1],
+      "the app fetches the decoder by the pinned filename, so a bump cannot leave a 404 behind: " + scripts);
   }
 }
 
@@ -153,10 +161,10 @@ const { ROOT, appSrc, assert, builtPage, fs, onPages, path, readBuilt } = T;
     + "the address bar says /puzzles/<id>/, so that resolves one level deeper and "
     + "404s — wrap it in at() (or addressUrl() for the address bar): "
     + offenders.map((o) => `app.js:${o.n} ${o.l.trim()}`).join(" | "));
-  assert(/function at\(rel\) \{ return new URL\(rel, homeUrl\(\)\)\.href; \}/.test(appSrc),
-    "app.js still resolves the URLs it builds against the front door, with at()");
-  assert(/function addressUrl\(rel\) \{[^}]*homeUrl\(\)/.test(appSrc),
-    "app.js's addressUrl() still resolves against the front door, as at() does");
+  // What the page asked for as it opened its first puzzle; what it puts in the bar is tests/test_share_url.js's.
+  const home = canonicalLink.href, loaded = document.head.children.map((el) => el.src || "").filter((u) => /puzzles\//.test(u));
+  assert(/^https:/.test(home) && loaded.length > 0 && loaded.every((u) => u.startsWith(home + "puzzles/")),
+    "the app resolves the URLs it builds against the front door: " + loaded);
 }
 
 // The same hazard in index.html's own links: the page stays loaded while the
@@ -183,12 +191,6 @@ const { ROOT, appSrc, assert, builtPage, fs, onPages, path, readBuilt } = T;
   { cwd: path.join(ROOT, "tools"), encoding: "utf8" }));
   assert(JSON.stringify(table) === JSON.stringify(fresh),
     "abbreviations.js is build_abbreviations.table() (run tools/build_abbreviations.py)");
-
-  // The hint's link has to land on the glossary's page, which has its own URL,
-  // separate from the lesson at /learn/.
-  const appSrcGloss = require("../app_src").read(ROOT);
-  assert(appSrcGloss.includes('"abbreviations/#abbr-"'),
-    "a hint's glossary link points at the /abbreviations/ page");
 
   // And the glossary the solver can READ is the same table again, so a new
   // convention reaches the page the solver is sent to as well as the one the

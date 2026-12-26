@@ -5,6 +5,7 @@
      const { loadPuzzle } = await import("../web/app/index.js");
 
    A test of what the page shows boots tools/fake_dom.js instead; this one has no index to build and draws nothing.
+   A script that uses this ends with process.exit: one that stops waiting for something fails (exitCode, below).
    The app reads the index once, so a script calls page() once; clear() gives it an empty browser again. A module
    imported as "...sync.js?2" is a second copy with its own variables, on the same page and the same shared state. */
 "use strict";
@@ -29,6 +30,7 @@ class El {
 }
 
 function page({ puzzles = [], at = "https://cryptic.test/" } = {}) {
+  process.exitCode = 1;
   const p = { data: {}, els: {}, winListeners: {}, made: [] };
   // What is saved, as values: p.data["ct:x"] is what the app's store reads.
   global.localStorage = {

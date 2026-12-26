@@ -3,7 +3,8 @@
 // Part of tools/smoke_test.js: required in order, on the harness' shared object.
 "use strict";
 const T = require("./harness");
-const { FULL, ROOT, SLICE, appSrc, assert, fs, path, pp, registry, stripTags } = T;
+const { SERIES_BADGE } = require("../../web/app/badges.js");
+const { FULL, ROOT, SLICE, assert, fs, path, pp, registry, stripTags } = T;
 // --- letter pattern strip: one box per cell, checked vs unchecked marked ---
 const patHTML = () => registry["hint-pattern"].innerHTML;
 // note the space: it must not also match the "pat-boxes" wrapper
@@ -108,10 +109,7 @@ if (SLICE.i === 0) {
   // The badge names which paper a row is from, for every series: the Guardian
   // is not a default, and an unbadged row reads as one nobody got round to
   // labelling.
-  const badgeBlock = appSrc.slice(appSrc.indexOf("const SERIES_BADGE"),
-                                 appSrc.indexOf("function seriesBadge"));
-  const badged = [...badgeBlock.matchAll(/^\s{4}(\w+):/gm)].map((m) => m[1]);
-  assert(badged.length > 3, "SERIES_BADGE parsed from app.js: " + badged.length);
+  const badged = Object.keys(SERIES_BADGE);
   const indexSeries = [...new Set((global.CRYPTIC_INDEX.puzzles || [])
     .map((p) => p.series || "cryptic"))];
   indexSeries.forEach((s) => assert(badged.includes(s),
@@ -256,11 +254,7 @@ if (SLICE.i === 0) {
   assert(!CTNotify.zone("Mars/Olympus") && !CTNotify.zone("") && !CTNotify.zone("../../etc"),
     "and a zone Intl does not know is not stored at all");
 
-  // The page has to send BOTH. "07:00" without a zone is seven o'clock nowhere.
-  assert(/after: notifyAfter\(\), tz: notifyZone\(\)/.test(appSrc),
-    "putNotify carries the chosen time and the device's zone alongside the papers");
-  assert(/Intl\.DateTimeFormat\(\)\.resolvedOptions\(\)\.timeZone/.test(appSrc),
-    "and the zone is the browser's own IANA name, not an offset");
+  // The page sends both, the time and the zone it is in: tests/test_notify_race.js.
 
   // The bookkeeping around that arithmetic (n:seen is written before the fan-out)
   // is a real run of scheduled(), tests/test_push_hold.js, which CI runs itself.

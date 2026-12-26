@@ -14,7 +14,7 @@ const { execFileSync } = require("child_process");
 const ROOT = path.resolve(__dirname, "..");
 const SRC = fs.readFileSync(path.join(ROOT, "landing.js"), "utf8");
 const EVENTS = require("../sync/events.js");
-const { noted: assert, fails } = require("./_check.js");
+const { plain: assert, fails } = require("./_check.js");
 
 // Three clues stacked 300px apart; the viewport is 800 tall.
 function run({ referrer = "https://www.google.com/", scrollY = 0, hash = "", navType = "navigate",
@@ -155,9 +155,9 @@ for (const ref of ["5A", "3D"])
 assert(/<article id="5-across"><h3>Test clue \(4\)<\/h3><p><span>5 across<\/span> <a [^>]*>Try with hints<\/a><\/p>.*<details><summary>Reveal answer<\/summary><p><b>TEST<\/b><\/p>/.test(rows),
   "the clue is the row's heading, the number under it, the answer behind Reveal answer: " + rows);
 
+process.exitCode = 1;   // until the last check has run
 import("../web/app/count.js").then(({ SYNC_ENDPOINT }) => {
   const [url] = run({ scrollY: 600 }).sent[0];
   assert(url === SYNC_ENDPOINT + "/e", `landing.js posts to the app's SYNC_ENDPOINT: ${url} vs ${SYNC_ENDPOINT}`);
-  if (fails.length) { console.error(fails.join("\n")); process.exit(1); }
-  console.log("ok");
+  process.exit(fails.length ? 1 : 0);
 });

@@ -39,8 +39,10 @@ const sub = { toJSON: () => ({ endpoint: "https://example.invalid/p/1" }),
 global.Notification = { permission: "granted",
                         requestPermission: () => Promise.resolve("granted") };
 global.window.PushManager = function PushManager() {};
+let registered = null, underKey = null;
 navigator.serviceWorker = {
-  register: () => Promise.resolve({ pushManager: { getSubscription: () => Promise.resolve(sub) } }),
+  register: (url) => { registered = url; return Promise.resolve({ pushManager: { getSubscription: () => Promise.resolve(null),
+    subscribe: (opt) => { underKey = opt.applicationServerKey; return Promise.resolve(sub); } } }); },
 };
 
 // The Worker, made to answer when this test says so. Every PUT is parked here
@@ -48,8 +50,10 @@ navigator.serviceWorker = {
 // real Worker does: with the list it just stored.
 const parked = [];
 const sentSeries = [];
+let body = null;
 global.fetch = (url, opt) => {
-  const series = JSON.parse(opt.body).series;
+  body = JSON.parse(opt.body);
+  const series = body.series;
   sentSeries.push(series.join(","));
   return new Promise((resolve) => parked.push(() => resolve({
     ok: true, status: 200, json: () => Promise.resolve({ series }),
@@ -62,6 +66,7 @@ const stored = () => JSON.parse(global.localStorage.getItem("ct:notify") || "[]"
 const tick = (series, on) => (registry["notify-list"].listeners.change || [])
   .forEach((fn) => fn({ target: { dataset: { series }, checked: on } }));
 
+process.exitCode = 1;   // until the last check has run
 (async () => {
   registry["btn-notify"].onclick();
   check(!registry["notify-panel"].classList.contains("hidden"), "the notify panel opens");
@@ -69,6 +74,15 @@ const tick = (series, on) => (registry["notify-list"].listeners.change || [])
   tick("cryptic", true);
   await settle();
   check(parked.length === 1, "the first tick is on the wire: " + parked.length);
+  // "07:00" without a zone is seven o'clock nowhere, so the page sends both, the zone by its own IANA name.
+  check(body.after === "07:00" && body.tz === Intl.DateTimeFormat().resolvedOptions().timeZone,
+    `it carries the earliest time and this device's zone: ${body.after} ${body.tz}`);
+  // A stamped sw.js?v=<hash> would be a second worker beside the one holding the subscription.
+  check(/\/sw\.js$/.test(registered), "the worker is registered at its bare URL: " + registered);
+  // One key pair, two runtimes: under another key than the Worker signs with, every push is a silent 403.
+  const wrangler = require("fs").readFileSync(require("path").join(__dirname, "../sync/wrangler.toml"), "utf8");
+  check(Buffer.from(underKey).toString("base64url") === (/^VAPID_PUBLIC_KEY = "([^"]+)"/m.exec(wrangler) || [])[1],
+    "and the subscription is taken out under the key sync/wrangler.toml signs with");
 
   // The second and third tick land while that PUT is still unanswered — which
   // is the whole bug. They must be remembered, not dropped.
