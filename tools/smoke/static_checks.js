@@ -30,7 +30,7 @@ const { ROOT, appSrc, assert, builtPage, canonicalLink, document, fs, onPages, p
     registry["sync-scan-stop"].onclick();
     delete global.navigator.mediaDevices;
     document.head.appendChild = append;
-    assert(scripts.join() === "vendor/" + named[1],
+    assert(scripts.join() === canonicalLink.href + "vendor/" + named[1],
       "the app fetches the decoder by the pinned filename, so a bump cannot leave a 404 behind: " + scripts);
   }
 }
@@ -147,20 +147,39 @@ const { ROOT, appSrc, assert, builtPage, canonicalLink, document, fs, onPages, p
 }
 
 // --- the app's own URLs resolve against the front door, not the address bar ---
-// Opening a puzzle replaceState's the address bar to /puzzles/<id>/, so a bare
-// relative "puzzles/..." built anywhere in app.js resolves one level deeper —
-// /puzzles/<id>/puzzles/... — and 404s.
+// Opening a puzzle replaceState's the address bar to /puzzles/<id>/, so a
+// relative URL built anywhere in web/app/ ("puzzles/…", "vendor/x.js", "?sync=")
+// resolves one level deeper — /puzzles/<id>/… — and 404s.
 // A source rule, because this harness's DOM has no URL resolution and so cannot
-// fail on the thing a browser fails on.
+// fail on the thing a browser fails on. Read off the syntax tree: a string that
+// begins like a relative path, or a link written with one, has to be inside an
+// at() or addressUrl() call, or be resolved by new URL(…, homeUrl()).
 {
-  const offenders = appSrc.split("\n").map((l, i) => ({ l, n: i + 1 }))
-    .filter(({ l }) => /["'`]puzzles\//.test(l))
-    .filter(({ l }) => !/\b(at|addressUrl)\(/.test(l) && !/new URL\(/.test(l) && !/^\s*(\/\/|\*)/.test(l));
+  const acorn = require("../vendor/acorn.js");
+  const PATH = /^(?!(application|text|image|audio|video)\/)(\.{1,2}\/|[\w-]+\/)|^[\w./-]+\.(js|json|html|gz|png|svg|css|webmanifest)($|[?#])/;
+  const LINK = /\b(href|src|action)=["'](?!#|https?:|mailto:|\/|$)/;
+  const calls = (n, name) => n && n.type === "CallExpression" && n.callee.name === name;
+  const offenders = [];
+  for (const { file, text } of require("../app_src").modules(ROOT)) {
+    (function walk(node, safe) {
+      if (/^(Import|Export)/.test(node.type) && node.source) return;
+      const base = node.type === "NewExpression" && node.callee.name === "URL" && node.arguments[1];
+      // A base read off the page or its address is the address bar again.
+      const stray = base && /\b(location|document)\b/.test(text.slice(base.start, base.end))
+        && !/\borigin\b/.test(text.slice(base.start, base.end));
+      safe = safe || calls(node, "at") || calls(node, "addressUrl") || calls(base, "homeUrl");
+      const said = node.type === "Literal" && typeof node.value === "string" ? [node.value]
+        : node.type === "TemplateLiteral" ? node.quasis.map((q) => q.value.cooked) : [];
+      if (stray || (!safe && said.length && (PATH.test(said[0]) || said.some((t) => LINK.test(t))))) {
+        offenders.push(`${file}:${text.slice(0, node.start).split("\n").length} ${text.slice(node.start, node.end).slice(0, 80)}`);
+      }
+      for (const v of Object.values(node).flat()) if (v && typeof v.type === "string") walk(v, safe);
+    })(acorn.parse(text, { ecmaVersion: "latest", sourceType: "module" }), false);
+  }
   assert(!offenders.length,
-    "app.js builds a URL from a bare \"puzzles/…\" literal. Once a puzzle is open "
-    + "the address bar says /puzzles/<id>/, so that resolves one level deeper and "
-    + "404s — wrap it in at() (or addressUrl() for the address bar): "
-    + offenders.map((o) => `app.js:${o.n} ${o.l.trim()}`).join(" | "));
+    "web/app/ builds a URL relative to the address bar. Once a puzzle is open the "
+    + "bar says /puzzles/<id>/, so that resolves one level deeper and 404s — wrap "
+    + "it in at() (or addressUrl() for the address bar): " + offenders.join(" | "));
   // What the page asked for as it opened its first puzzle; what it puts in the bar is tests/test_share_url.js's.
   const home = canonicalLink.href, loaded = document.head.children.map((el) => el.src || "").filter((u) => /puzzles\//.test(u));
   assert(/^https:/.test(home) && loaded.length > 0 && loaded.every((u) => u.startsWith(home + "puzzles/")),
