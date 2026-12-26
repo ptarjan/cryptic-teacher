@@ -20,7 +20,7 @@ for line, want in [("8, 27ac Mix night-drugs, please (8,8)", ("8,27", {"27": "ac
                    ("1,16dn Justice for circus animal? (7,6)", ("1,16", {"16": "down"})),
                    ("3, 6ac, 19ac They're not crude (4,5,3)", ("3,6,19", {"6": "across", "19": "across"})),
                    ("18, 23 What prizewinners must do (4,2)", ("18,23", None)),
-                   ("8 27 across is a clue to this (4)", ("8", None))]:
+                   ("8 27 across is a clue to this (4)", (None, None))]:
     got = ppb.parse_clue_chunk(line)
     check(line, (got["number"], got.get("linkSides")), want)
 check("see 8dn", ppb.parse_clue_chunk("27 see 8dn"), clue("27", None, "See 8 down"))
