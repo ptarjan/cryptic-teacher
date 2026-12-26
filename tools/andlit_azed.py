@@ -446,7 +446,9 @@ def own_size(runs, size):
                 below[round(s, 1)] += len(t.strip())
         if below and 0.6 <= abs((own := below.most_common(1)[0][0]) - size) < 2.6:
             lists.append((hx, hy, own))
-    return lambda r: any(-10 < r[1] - hx < 150 and r[2] < hy and abs(r[3] - own) < 0.6 for hx, hy, own in lists)
+    # Below its heading, or anywhere in a later column the list runs on into.
+    return lambda r: any((-10 < r[1] - hx < 150 and r[2] < hy or r[1] - hx >= 150) and abs(r[3] - own) < 0.6
+                         for hx, hy, own in lists)
 
 
 def lone_opening(run, near, size):
