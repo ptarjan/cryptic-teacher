@@ -19,8 +19,8 @@ click) and publishes it to the Mac (publish).
     python3 tools/gale_inbox.py checklist [--out FILE]
     python3 tools/gale_inbox.py shrink            # lay out smaller every staged leaf over MAX_PAGE_PIXELS
 
-Every minute (the cryptic-gale-inbox plugin) a sync re-renders the progress
-page when tools/gale_fetch.py logged a download, or RENDER_EVERY.
+Every minute (the cryptic-gale-inbox plugin) a sync starts the full pass when
+a fresh edition waits; it re-renders the progress page every RENDER_EVERY.
 """
 import argparse
 import collections
@@ -69,8 +69,9 @@ CHECKLIST = HOME / CHECKLIST_NAME
 
 
 LOCK = HOME / "sync.lock"
-#: A tick re-renders the progress page when tools/gale_fetch.py logged a
-#: download, else this often, so a puzzle the full pass filed leaves it.
+#: How often a tick re-renders the progress page. PUBLISH_EVERY lets no newer
+#: copy out sooner, and a render reads every wanted date and, after a filer
+#: replaced filed.jsonl, the whole ledger.
 RENDER_EVERY = 3600
 #: An edition laid out this recently and unread is one the full pass's queue
 #: reads first (edition_queue.fresh); a tick that finds one while no pass
@@ -1235,8 +1236,7 @@ def locked(wait=True):
 
 
 def sync(out=sys.stdout, force=False):
-    """One tick: publish the Times progress page when tools/gale_fetch.py
-    logged a download since the last (or RENDER_EVERY passed); then start
+    """One tick: publish the Times progress page every RENDER_EVERY; then start
     the full pass if none runs to read the editions tools/gale_fetch.py
     laid out (kick). Skipped when another sync is running, or until the
     EDITIONS manifest is built (build-manifest)."""
@@ -1261,8 +1261,7 @@ def sync(out=sys.stdout, force=False):
 def _sync_locked(out, force):
     """sync's work under the lock."""
     publish_mephisto(out=out)
-    if (force or time.time() - last_render() > RENDER_EVERY
-            or (FETCHED.exists() and FETCHED.stat().st_mtime > last_render())):
+    if force or time.time() - last_render() > RENDER_EVERY:
         CHECKLIST.parent.mkdir(parents=True, exist_ok=True)
         CHECKLIST.write_text(checklist())
         if publish(out=out):
