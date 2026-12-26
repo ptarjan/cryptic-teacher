@@ -124,7 +124,11 @@ ENUM = clue_text.ENUM_OR_SEE
 SEE_TAIL = r"See (?:\d{1,2}\s*(?:ac|dn|across|down)?|Preamble)\.?"
 CLUE = re.compile(r"(?:^|(?<=\s))(\d{1,2}(?:\s*/\s*\d{1,2}(?:" + LINK_SIDE + r")?)*)\s+(.*?)\s*(" + ENUM + "|"
                   + SEE_TAIL + r")(?=\s+\d{1,2}\s*[/\s(A-Za-z\"'£]|\s*$)", re.I)
-ANSWER = re.compile(r"(\d{1,2}(?:/\d{1,2})*)\s+([^\d]+?)(?=\s+\d{1,2}[\s/]|\s*\.?\s*$)")
+#: A printed solution's number, a link's tail maybe naming its direction ("5/7 ac.", No 147).
+ANSWER_KEY = r"(\d{1,2}(?:/\d{1,2}(?:\s*(?:ac|dn)\b\.?)?)*)"
+ANSWER = re.compile(ANSWER_KEY + r"\s+([^\d]+?)(?=\s+\d{1,2}[\s/]|\s*\.?\s*$)")
+#: The last answer before the page's next item, ending at its full stop ("26 Mimic. ur) .1S", No 271).
+LAST_ANSWER = re.compile(r"\s*" + ANSWER_KEY + r"\s+([^\d.]+?)\.(?=\s)")
 
 
 def text_of(raw, encoding="cp1252", plain=False):
@@ -202,10 +206,22 @@ def answer_rows(part, direction):
     out = []
     # The page's next item runs on after the last answer ("23 Blair. MONDAY,
     # MARCH 3, 44 BC ..."): it swallowed No 73's 23dn and added keys 0, 4, 94.
-    part = re.split(r"\.\s+(?=[A-Z]{4,}\b)", part)[0]
+    # A headline in capitals needs no stop before it ("26 Dick STOP THIS INHUMAN", No 18).
+    part = re.split(r"\.\s+(?=[A-Z]{4,}\b)|(?<=[a-z])\s+(?=[A-Z]{3,}\s+[A-Z]{3,}\b)", part)[0]
     part = clue_text.mend_numbered_run(part)
     seen = set()
-    for key, words in ANSWER.findall(part):
+    found = []
+    matches = [m for m in ANSWER.finditer(part) if len(re.sub(r"[^A-Za-z]", "", m.group(2))) <= 40]
+    for m, after in zip(matches, matches[1:] + [None]):
+        found.append(m.groups())
+        # A break after a full stop ends the list: the rest is the page's next item (No 287).
+        if after is None or after.start() > m.end() + 1:
+            last = LAST_ANSWER.match(part, m.end())
+            if last:
+                found.append(last.groups())
+                break
+    for key, words in found:
+        key = re.sub(r"[\s.]", "", key)
         words = _unjunk(words)
         # "28 See. factor": the column broke inside the linked "12/14 Feel-good
         # factor"; the lowercase tail belongs to the last linked answer (No 27).
@@ -215,10 +231,11 @@ def answer_rows(part, direction):
             k, d, lt = out[linked[-1]]
             out[linked[-1]] = (k, d, lt + re.sub(r"[^A-Z]", "", wrap.group(2).upper()))
             words = wrap.group(1)
-        if re.match(r"\s*\(?see\b(?!\.)", words, re.I) or key in seen:
+        # "7 (see 5 ac.)": the pointer's direction is no answer.
+        if re.match(r"\s*(?:\(?see\b(?!\.)|(?:ac|dn)\b\.?\))", words, re.I) or key in seen:
             continue
         letters = re.sub(r"[^A-Z]", "", unicodedata.normalize("NFKD", words).upper())
-        if letters and len(letters) <= 40 and 0 < int(key.split("/")[0]) <= 40:
+        if letters and len(letters) <= 40 and 0 < int(re.match(r"\d+", key)[0]) <= 40:
             seen.add(key)
             out.append((key, direction, letters))
     return out
