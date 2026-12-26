@@ -14,7 +14,8 @@
 #                  puzzle still holding blank answers whose write-up is among the posts
 #                  fifteensquared-fetch.yml caches is filled from it (only those puzzles are
 #                  opened, and no request is made; timesjumbo asks its blog for the months of
-#                  its own, each once); the rest wait for a cold solve. The home tick notes
+#                  its own, each once); the rest wait for a cold solve. A genius or timesjumbo a
+#                  model already filled is graded against its cached post. The home tick notes
 #                  what lands (daily_units.py keyed --scan). The vote over every copy
 #                  (cross_validate all --model) stays local: it reads the media disk, the
 #                  write-ups' puzzles too.
@@ -34,8 +35,8 @@
 # moved; a GITHUB_TOKEN push reaches the site on pages.yml's 15-minute tick.
 # Each step's commits are pushed as it ends (the write-ups' series by series), so little can
 # collide; a commit that does is left out with a warning and the rest go (PUSH_SKIP_CONFLICTS).
-# A later run fetches it again, except a write-up's key for a puzzle a model filled
-# meanwhile: apply_blog_answers opens only puzzles with a blank.
+# A later run fetches it again; a write-up's key for a genius or timesjumbo a model filled
+# meanwhile grades that solve.
 #
 # A tool that ends 75 (downloads.DEFERRED_RC: a blog that did not answer after every retry, the
 # media disk away) deferred: the step is not failed, it prints a ::warning (tools/ci_unit_rc.sh)

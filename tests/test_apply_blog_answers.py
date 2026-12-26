@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
 """apply_blog_answers reads an answer off a write-up line however the era prints it."""
+import json
+import tempfile
+from pathlib import Path
+
 import _path  # puts tools/ on sys.path
 import apply_blog_answers as a
 
@@ -278,6 +282,43 @@ def main():
         a._index.clear()
         a._index.update(held)
     print("ok   apply_blog_answers grades a puzzle of ours against its cached post")
+    model_solve_graded()
+
+
+def model_solve_graded():
+    """A model's solve whose write-up arrives later takes the blog's answers, records the miss
+    and loses that clue's hint; a graded one or a post short of a light is left alone."""
+    def entry(direction, answer):
+        return {"number": 1, "direction": direction, "length": 3, "position": {"x": 0, "y": 0},
+                "solution": answer, "annotation": {"definitions": []}}
+    puz = {"id": "timesjumbo-9999", "number": 9999, "date": "2013-03-30", "dimensions": {"cols": 3, "rows": 3},
+           "entries": [entry("across", "COT"), entry("down", "COW")],
+           "solutions": {"origin": "model", "model": "opus", "date": "2026-01-01"}}
+    assert a.ungraded_solve(puz)
+    assert not a.ungraded_solve({**puz, "solutions": {}})
+    assert not a.ungraded_solve({**puz, "solutions": {**puz["solutions"], "graded": {"1-down": "x"}}})
+
+    def rec(*rows):
+        return {"link": "https://x/1", "date": "2013-04-01", "readings": [list(rows)]}
+    wrote, root, write = [], a.fetch_puzzle.ROOT, a.write_puzzle_file
+    with tempfile.TemporaryDirectory() as tmp:
+        a.fetch_puzzle.ROOT = Path(tmp)
+        a.write_puzzle_file = lambda path, puzzle: wrote.append(puzzle)
+        try:
+            short = rec(("across", 1, "CAT"))
+            assert a.grade_post(None, puz, [short], False, lambda line: None) != "graded"
+            assert not wrote
+            full = rec(("across", 1, "CAT"), ("down", 1, "COW"))
+            assert a.grade_post(None, puz, [full], False, lambda line: None) == "graded"
+            misses = json.loads((Path(tmp) / "tools" / "data" / "blind_misses.json").read_text())
+        finally:
+            a.fetch_puzzle.ROOT, a.write_puzzle_file = root, write
+    across, down = wrote[0]["entries"]
+    assert across["solution"] == "CAT" and "annotation" not in across, across
+    assert down["solution"] == "COW" and "annotation" in down, down
+    assert wrote[0]["solutions"]["blog"] and "model" not in wrote[0]["solutions"], wrote[0]["solutions"]
+    assert misses == {"timesjumbo-9999": {"1-across": "COT"}}, misses
+    print("ok   apply_blog_answers grades a model's solve against its write-up")
 
 
 if __name__ == "__main__":

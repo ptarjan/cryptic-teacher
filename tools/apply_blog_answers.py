@@ -17,6 +17,10 @@ held puzzle's lights by number, direction and length, and written only when
 Written answers are marked as the blog's write-up (solutions.blog/url/date),
 which is what a write-up keyed grid is everywhere else in the corpus.
 
+A genius or timesjumbo a model solved before its write-up was read is graded
+here too (grade_post): neither the publisher refresh nor cross_validate's vote
+marks every one of them (GRADED_HERE).
+
 Posts are fetched over the web from the blog's WordPress API a month at a time
 (at the blog's crawl delay, tools/http_fetch.py) and cached under ~/.cache/cryptic-teacher/tftt, not
 in the repo.
@@ -26,6 +30,7 @@ in the repo.
   python3 tools/apply_blog_answers.py --series timesjumbo
 """
 import argparse
+import copy
 import datetime
 import itertools
 import json
@@ -40,6 +45,7 @@ import apply_solution
 import bigdave_layout
 import blog_comment_rows
 import clue_text
+import fetch_puzzle
 import fetch_wp_blog
 import lean_tables
 import parse_timesforthetimes as ptt
@@ -54,6 +60,10 @@ CACHE = Path.home() / ".cache" / "cryptic-teacher" / "tftt"
 PUZZLES = Path(__file__).resolve().parent.parent / "puzzles"
 #: Blog categories (parse_timesforthetimes.SERIES) that hold each series.
 CATEGORIES = {"times": (11, 21, 26), "timesjumbo": (14,)}
+#: Series with model solves no other grader is sure to mark: fetch_puzzle's refresh does not fetch
+#: them, cross_validate holds no copy of a genius, and its copies of a Jumbo need clue text, which
+#: the blog's old posts lack.
+GRADED_HERE = ("genius", "timesjumbo")
 #: Puzzle numbers a series' posts can carry; anything else is another puzzle.
 NUMBER_RANGE = {"times": (20000, 29999), "timesjumbo": (1, 3999)}
 
@@ -69,11 +79,14 @@ def get(url):
         raise
 
 
-def month_posts(cat, year, month):
-    """Every post of category `cat` dated in the month, cached on disk."""
+def month_posts(cat, year, month, cached_only=False):
+    """Every post of category `cat` dated in the month, cached on disk; with
+    `cached_only`, none when the month is not cached."""
     path = CACHE / f"{cat}-{year}-{month:02d}.json"
     if path.exists():
         return json.loads(path.read_text(encoding="utf-8"))
+    if cached_only:
+        return []
     after = datetime.date(year, month, 1)
     before = datetime.date(year + (month == 12), month % 12 + 1, 1)
     posts, page = [], 1
@@ -90,12 +103,12 @@ def month_posts(cat, year, month):
     return posts
 
 
-def blog_records(series, year, month):
+def blog_records(series, year, month, cached_only=False):
     """number -> [parsed post record] for posts dated in or right after the month."""
     lo, hi = NUMBER_RANGE[series]
     found = {}
     for cat in CATEGORIES[series]:
-        for post in month_posts(cat, year, month):
+        for post in month_posts(cat, year, month, cached_only):
             number = ptt.puzzle_number(post)
             if number and lo <= number <= hi:
                 rows = (table_lines(post["content"]["rendered"])
@@ -117,11 +130,20 @@ def with_comments(rec):
 
 
 def held(series, year):
-    """(path, puzzle) for each file of the series dated `year` with a blank light."""
+    """(path, puzzle) for each file of the series dated `year` with a blank light,
+    and in a GRADED_HERE series each one a model filled that nothing has graded."""
     for path in sorted((PUZZLES / series / str(year)).glob(f"{series}-*.json")):
         puzzle = read_puzzle_file(path)
-        if any(not (e.get("solution") or "").strip() for e in puzzle["entries"]):
+        if (any(not (e.get("solution") or "").strip() for e in puzzle["entries"])
+                or series in GRADED_HERE and ungraded_solve(puzzle)):
             yield path, puzzle
+
+
+def ungraded_solve(puzzle):
+    """Whether every answer of `puzzle` is a model's, none printed by a source or graded by a copy."""
+    guessed = provenance.model_answers(puzzle)
+    return (len(guessed) == len(puzzle["entries"]) and all(guessed.values())
+            and not (puzzle.get("solutions") or {}).get("partial"))
 
 
 AZED_API = "https://fifteensquared.net/wp-json/wp/v2/posts"
@@ -422,7 +444,7 @@ def unchecked_dissent(puzzle, fill, cells, sure=90):
     return out
 
 
-def fitting_fill(puzzle, read=None):
+def fitting_fill(puzzle, read=None, posts=None):
     """(outcome, fill, link): how a puzzle's own answers stand against its cached post.
     A post is taken only when one reading of it gives more than half the lights an answer
     of the right length that agrees at every crossing (the lights it leaves out are left
@@ -434,13 +456,14 @@ def fitting_fill(puzzle, read=None):
     (the fill is returned). "unreadable" is a post no reading of which fits; "no post"
     the lack of one."""
     import apply_solution
-    posts = post_posts(puzzle, read)
+    if posts is None:
+        posts = [(row, post_rows(body)) for row, body in post_posts(puzzle, read)]
     if not posts:
         return "no post", None, None
     size = len(puzzle["entries"])
     seen = None
-    for row, body in posts:
-        for rows in post_rows(body):
+    for row, readings in posts:
+        for rows in readings:
             fill, _problems = blog_fill(puzzle, {"rows": rows, "blog": "fifteensquared"}, True)
             if len(fill) * 2 <= size:
                 continue
@@ -998,7 +1021,8 @@ def judge(puzzle, rec, partial=False):
     return fill, []
 
 
-def write(path, puzzle, rec, fill):
+def keyed(puzzle, rec, fill):
+    """`puzzle` with the write-up's answers `fill` in it, marked as that blog's."""
     omitted = [entry_id(e) for e in puzzle["entries"] if entry_id(e) not in fill]
     held = {entry_id(e) for e in puzzle["entries"] if (e.get("solution") or "").strip()}
     for entry in puzzle["entries"]:
@@ -1019,8 +1043,55 @@ def write(path, puzzle, rec, fill):
         # The file held answers before the post: only the lights filled here are the write-up's
         # (provenance.writeup_answers), and a later solve keeps the others as printed.
         detail["graded"] = new
-    puzzle = provenance.with_solution_detail(puzzle, detail)
-    write_puzzle_file(path, puzzle)
+    return provenance.with_solution_detail(puzzle, detail)
+
+
+def write(path, puzzle, rec, fill):
+    write_puzzle_file(path, keyed(puzzle, rec, fill))
+
+
+def grade_post(path, puzzle, recs, check_only, log):
+    """Grade a model's solve (ungraded_solve) against its write-ups as the publisher refresh
+    grades one against the paper's key: the blog's answers replace ours and
+    fetch_puzzle.grade_model_fill marks the guesses. A post is taken only as fitting_fill
+    takes one, and only when it answers every light. Returns the outcome."""
+    pid = puzzle["id"]
+    taken = []
+    for rec in recs:
+        outcome, fill, _link = fitting_fill(puzzle, posts=[(rec, rec["readings"])])
+        if outcome in ("confirmed", "changed"):
+            if len(fill) < len(puzzle["entries"]):
+                outcome = "partial"
+            elif any(unaltered_answer(e, fill[entry_id(e)]) for e in puzzle["entries"]):
+                outcome = "altered"
+        taken.append((outcome, fill, rec))
+    good = [(fill, rec) for outcome, fill, rec in taken if outcome in ("confirmed", "changed")]
+    if not good:
+        outcome, _fill, rec = taken[0]
+        log(f"{pid}: model solve not graded: post is {outcome} <{rec['link']}>")
+        return f"model solve: {outcome}"
+    fill, rec = good[0]
+    if any(f != fill for f, _ in good):
+        log(f"{pid}: model solve not graded: two posts give different answers")
+        return "posts disagree"
+    if check_only:
+        log(f"{pid}: OK would grade {rec['link']}")
+        return "would grade"
+    guessed = provenance.model_answers(puzzle)
+    new = keyed(copy.deepcopy(puzzle), rec, fill)
+    wrong = fetch_puzzle.grade_model_fill(new, guessed, held=puzzle)
+    missed = {eid for eid, _mine, _theirs in wrong}
+    for e in new["entries"]:          # a linked answer's hint is its leader's
+        if missed & set(e.get("group") or ()):
+            e.pop("annotation", None)
+    try:
+        write_puzzle_file(path, new)
+    except (Exception, SystemExit) as e:
+        fetch_puzzle.record_misses(pid, [], guessed)
+        log(f"{pid}: REFUSED on write: {str(e)[:200]}")
+        return "write refused"
+    fetch_puzzle.print_grade(new, wrong, guessed, "the blog's answers")
+    return "graded"
 
 
 def source_for(series, live=False):
@@ -1038,16 +1109,32 @@ def process(series, year, only, check_only, log, partial=False, live=False):
     if not todo:
         return out
     recs = {}
+    solved = {path for path, puzzle in todo.items() if series in GRADED_HERE and ungraded_solve(puzzle)}
     if series in CATEGORIES:
-        months = sorted({(date.year, date.month) for puzzle in todo.values()
-                         for date in [datetime.date.fromisoformat(puzzle["date"])]})
-        for y, m in months:
+        def months(paths):
             # A write-up is posted the day of the puzzle or soon after.
-            for yy, mm in {(y, m), (y + (m == 12), m % 12 + 1)}:
-                for number, items in blog_records(series, yy, mm).items():
-                    recs.setdefault(number, []).extend(items)
+            return {(y, m) for path in paths
+                    for date in [datetime.date.fromisoformat(todo[path]["date"])]
+                    for y, m in [(date.year, date.month), (date.year + (date.month == 12), date.month % 12 + 1)]}
+        # A month is asked of the blog for a blank puzzle only; a model's solve reads what is cached.
+        asked = months(set(todo) - solved)
+        for y, m in sorted(asked | months(solved)):
+            for number, items in blog_records(series, y, m, cached_only=(y, m) not in asked).items():
+                recs.setdefault(number, []).extend(items)
     for path, puzzle in todo.items():
         pid = puzzle["id"]
+        if path in solved:
+            if series in CATEGORIES:
+                # Comments only where already cached: no request for a solved puzzle.
+                posts = [with_comments(rec) if (CACHE / f"comments-{rec['post_id']}.json").exists() else rec
+                         for rec in recs.get(puzzle["number"], [])]
+                posts = [{**rec, "readings": [rec["rows"]]} for rec in posts]
+            else:
+                posts = [{"link": row["link"], "date": row["date"][:10], "blog": "fifteensquared",
+                          "readings": post_rows(body)} for row, body in post_posts(puzzle)]
+            if posts:
+                out[grade_post(path, puzzle, posts, check_only, log)] += 1
+            continue
         options = (recs.get(puzzle["number"], []) if series in CATEGORIES
                    else source_for(series, live)(puzzle))
         if not options:
@@ -1118,7 +1205,7 @@ def main():
         if counts or not cached:
             log(f"== {year}: {dict(counts)}")
     log(f"== total: {dict(total)}")
-    if not args.check_only and not args.no_reindex and total["answered"]:
+    if not args.check_only and not args.no_reindex and total["answered"] + total["graded"]:
         # The deploy's index brought up to these puzzles: reindex() makes every row of the corpus that the code has
         # moved under since this machine last made it, nearly all of them on most days (12-24: 90,608 for 22 answers).
         print(reindex_from_deploy_once())
