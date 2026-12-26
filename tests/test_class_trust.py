@@ -14,7 +14,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import file_archive_org_puzzles as f
 import trove_solution_ocr as t
-from _check import want_got_parens as check, fails
+from _check import indented as holds, want_got_parens as check, fails
 
 
 def probs_of(word_cells, top, wrong=()):
@@ -33,10 +33,10 @@ cells = [(r, c) for r in range(0, 20, 2) for c in range(5)]
 lts = {(1, "across"): cells[:25], (2, "across"): cells[25:50]}
 word = "ABCDE" * 5
 accepted = {(1, "across"): word, (2, "across"): word}
-check("trusted: every cell agrees", True, t.trusted(lts, accepted, probs_of(cells, word * 2)))
-check("trusted: 4 cells in 50 differ", True, t.trusted(lts, accepted, probs_of(cells, word * 2, set(cells[:4]))))
-check("trusted: 10 in 50 differ", False, t.trusted(lts, accepted, probs_of(cells, word * 2, set(cells[:10]))))
-check("trusted: too few accepted cells", False, t.trusted(lts, {(1, "across"): word}, probs_of(cells, word * 2)))
+holds("trusted: every cell agrees", t.trusted(lts, accepted, probs_of(cells, word * 2)) is True)
+holds("trusted: 4 cells in 50 differ", t.trusted(lts, accepted, probs_of(cells, word * 2, set(cells[:4]))) is True)
+holds("trusted: 10 in 50 differ", t.trusted(lts, accepted, probs_of(cells, word * 2, set(cells[:10]))) is False)
+holds("trusted: too few accepted cells", t.trusted(lts, {(1, "across"): word}, probs_of(cells, word * 2)) is False)
 
 # 2. printed_stale: a kept short reading of another print is read once more, a whole, refused, classified or trusted one not.
 ft = f.GALE_FT

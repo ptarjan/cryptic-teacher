@@ -33,19 +33,26 @@ function strip(code) {
   return out + "\n";
 }
 
-/* A page without its HTML comments, or the comments of its inline scripts and styles. */
+/* An inline script or style element without its comments; data and empty scripts stay as they are. */
+function stripElement([all, open, tag, attrs, body, close]) {
+  if (tag === "style") {
+    return open + body.replace(/("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|\/\*[\s\S]*?\*\//g,
+      (m, string) => string || " ") + close;
+  }
+  const type = (attrs.match(/\btype="([^"]*)"/) || [])[1];
+  if (!body.trim() || (type && type !== "text/javascript")) return all;
+  return open + strip(body) + close;
+}
+
+/* A page without its HTML comments, or the comments of its inline scripts and styles. It walks from one comment or
+   element to the next, so what looks like a comment inside an element is that element's own. */
 function stripHtml(html) {
-  return html.replace(/<!--[\s\S]*?-->|(<(script|style)\b([^>]*)>)([\s\S]*?)(<\/\2>)/g,
-    (all, open, tag, attrs, body, close) => {
-      if (!open) return "";
-      if (tag === "style") {
-        return open + body.replace(/("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|\/\*[\s\S]*?\*\//g,
-          (m, string) => string || " ") + close;
-      }
-      const type = (attrs.match(/\btype="([^"]*)"/) || [])[1];
-      if (!body.trim() || (type && type !== "text/javascript")) return all;
-      return open + strip(body) + close;
-    });
+  let out = "", end = 0;
+  for (const m of html.matchAll(/<!--[\s\S]*?-->|(<(script|style)\b([^>]*)>)([\s\S]*?)(<\/\2>)/g)) {
+    out += html.slice(end, m.index) + (m[1] ? stripElement(m) : "");
+    end = m.index + m[0].length;
+  }
+  return out + html.slice(end);
 }
 
 /* {file name: contents} of everything the build writes. Throws on a module that breaks a rule (tools/app_rules.js). */

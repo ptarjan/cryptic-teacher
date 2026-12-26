@@ -61,15 +61,17 @@ fs.rmSync(dir, { recursive: true });
 const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
 const small = stripHtml(html);
 // Code only: a script with a type (ld+json) is data, and acorn cannot read it.
-const scripts = (page) => [...page.replace(/<!--[\s\S]*?-->/g, "").matchAll(/<script(?![^>]*\b(?:src|type)=)[^>]*>([\s\S]*?)<\/script>/g)]
-  .map((m) => m[1]).filter((body) => body.trim());
+// A comment is matched too, so that a script inside one is passed over.
+const scripts = (page) => [...page.matchAll(/<!--[\s\S]*?-->|<script(?![^>]*\b(?:src|type)=)[^>]*>([\s\S]*?)<\/script>/g)]
+  .map((m) => m[1] || "").filter((body) => body.trim());
 const before = scripts(html), after = scripts(small);
 check(before.length > 0 && before.length === after.length && before.every((body, i) => same(tokens(body), tokens(after[i]))),
   "the published page's inline scripts keep their tokens: " + before.length);
 check(!small.includes("<!--") && !small.includes("/*") && small.length < html.length,
   "and it has no comments: " + small.length + " of " + html.length);
-const tags = (page) => page.replace(/<!--[\s\S]*?-->/g, "").replace(/<(script|style)\b([^>]*)>[\s\S]*?<\/\1>/g, "<$1$2>")
-  .match(/<[^>]+>/g);
+// Every tag outside a comment; a script or style element counts as its opening tag.
+const tags = (page) => [...page.matchAll(/<!--[\s\S]*?-->|<(script|style)\b([^>]*)>[\s\S]*?<\/\1>|<[^>]+>/g)]
+  .filter((m) => !m[0].startsWith("<!--")).map((m) => (m[1] ? `<${m[1]}${m[2]}>` : m[0]));
 check(same(tags(html), tags(small)), "and the same tags");
 
 let old = "";
