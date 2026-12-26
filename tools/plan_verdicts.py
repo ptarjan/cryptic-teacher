@@ -148,8 +148,10 @@ def _reason(tools, stem, memo):
                 h.update(m.encode() + b"\0reach\0" + digest.encode() + _top(tools, m, memo).encode())
                 data |= found
     except Exception:
-        # What this reason reaches cannot be told (a star import, a module that does not parse): its key moves with fa's bytes.
-        h.update(b"whole\0" + hashlib.sha1((tools / f"{FA}.py").read_bytes()).digest())
+        # What this reason reaches cannot be told (a star import, a module that does not parse): its key moves
+        # with the bytes of fa and its stages (fa_*.py).
+        h.update(b"whole\0" + b"".join(hashlib.sha1(p.read_bytes()).digest()
+                                       for p in (tools / f"{FA}.py", *sorted(tools.glob("fa_*.py")))))
     return {"key": h.hexdigest()[:16], "data": sorted(data)}
 
 
