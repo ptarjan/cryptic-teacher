@@ -5,6 +5,7 @@
 #     python3 tests/test_furniture_words.py
 import _path  # puts tools/ on sys.path
 from pathlib import Path
+from unittest import mock
 
 import furniture_words as F
 import validate_committed as V
@@ -144,7 +145,16 @@ check("mended returns the puzzle when nothing is cut", F.mended({"date": "2003-0
       and F.mended(puzzle, []) is puzzle)
 
 # The scan filer's read puts it to work on what it read.
-src = (Path(__file__).resolve().parent.parent / "tools" / "file_archive_org_puzzles.py").read_text(encoding="utf-8")
-start = src.index("def read_puzzle(d, found, hit, solutions, ocr_first=True):")
-check("read_puzzle cuts the furniture from the puzzle it read", "furniture_words.mended(puzzle" in src[start:start + 3000])
+import file_archive_org_puzzles as fa
+
+
+def filed(puzzle, windows):
+    """The puzzle read_puzzle files where the page's read gave `puzzle` and the readers' cached words are `windows`."""
+    with mock.patch.object(fa, "_read_puzzle", lambda *a, **k: ({"number": 1}, puzzle)), \
+            mock.patch.object(fa.heading_words, "readings", lambda *a, **k: windows):
+        return fa.read_puzzle(Path("GaleTimes1994UKEnglish/1994-12-28"), {}, {"number": 1, "leaf": 1}, {})[1]
+
+
+check("read_puzzle cuts the furniture from the puzzle it read",
+      [e["clue"]["text"] for e in filed(puzzle, FT)["entries"]] == ["A number being endlessly ambitious", "Plain clue"])
 raise SystemExit(1 if fails else 0)

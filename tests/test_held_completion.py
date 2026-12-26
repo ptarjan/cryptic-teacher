@@ -6,10 +6,11 @@
 #     python3 tests/test_held_completion.py
 #
 # Pure functions on made-up puzzles; the word lists and past answers are stubbed.
-import inspect
 import json
 import os
 import sys
+from pathlib import Path
+from unittest import mock
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
@@ -65,10 +66,36 @@ t.printed_fit, t.definition_linked, t.one_fit, f.wordplay_fit = fit_real
 t.lights, t.filed_clues, t.corpus_words, f.checked_answers, f.crop_cell_probs = real
 
 # 3. The gates of _answers_only name no paper any more.
-src = inspect.getsource(f._answers_only)
+class Checked(Exception):
+    """_answers_only reached the checks of the grid's answers: args[0] is the crop it gave them."""
+
+
+def crop_given(paper):
+    """(the held file _answers_only asked for, the crop the checks were given) for a page of `paper` whose clues are all held:
+    the solution grid's reading and the page's own facts are stubbed."""
+    asked, crop = [], Path(__file__)   # any file there is
+    held = {"id": "x-5", "source": {"acquiredBy": f.TOOL, "url": "u"},
+            "entries": [{"number": 1, "direction": "across", "solution": None, "clue": {"text": "Pet", "enumeration": "3"}}]}
+
+    def checked(es, answers, grid, enums, info, crop, **k):
+        raise Checked(crop)
+    with mock.patch.multiple(f, paper_of=lambda d: paper, filed_number=lambda *a: (5, None, None), page_url=lambda *a: "u",
+                             held_file=lambda *a: asked.append(a) or held, clues_misdated=lambda *a: None, filled=lambda p: (1, 1),
+                             faults=lambda p: [], solved=lambda *a, **k: ({}, {"blocks": 1.0}), lettered_clash=lambda *a: None,
+                             sure_page=lambda *a: False, wrong_grid=lambda *a, **k: None, solution_crop=lambda *a: crop,
+                             cells_trusted=lambda *a: False, fits_lights=lambda *a: True, checked_answers=checked), \
+            mock.patch.multiple(t, puzzle_grid=lambda p: "grid", light_enums=lambda es: {}), \
+            mock.patch("fetch_puzzle.duplicated_clues", lambda es: []):
+        try:
+            got = f._answers_only(Path("2001-01-02"), {}, {"number": 5, "leaf": 1}, {5: {"dir": Path("2001-01-03")}}, ask_vlm=False)
+        except Checked as reached:
+            got = "crop" if reached.args[0] == crop else reached.args[0]
+    return asked, got
+
+
+plain, trained = f.PAPERS["ft"], f.PAPERS["times"]
 check("_answers_only: no paper gate before the held file, the classifier a fact of the print (classified)",
-      [False, False, True],
-      ["filing_series(paper) != SERIES" in src, "not in PRINT_CLASSIFIED" in src, "classified = paper.key in CELLS_CLASSIFIED" in src])
+      [([(f.filing_series(plain), 5)], None), ([(f.filing_series(trained), 5)], "crop")], [crop_given(plain), crop_given(trained)])
 
 # 4. The reason.
 reason = fix_reasons.registered()["20261231_2359_held_completion"]

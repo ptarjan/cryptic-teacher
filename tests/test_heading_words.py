@@ -8,6 +8,7 @@ import _path  # puts tools/ on sys.path
 import json
 import tempfile
 from pathlib import Path
+from unittest import mock
 
 import heading_words as H
 import validate_committed as V
@@ -89,7 +90,16 @@ check("the clue's own hyphened word costs none", V.ocr_misread_edits("Down Down-
 check("another rewording still counts", V.ocr_misread_edits("Down Standing by with a plateful?", "Falling by with a plateful?") > V.OCR_MISREAD_EDITS)
 
 # The scan filer's read puts it to work on what it read, and the scan key's code is not where it lives.
-src = (Path(__file__).resolve().parent.parent / "tools" / "file_archive_org_puzzles.py").read_text(encoding="utf-8")
-start = src.index("def read_puzzle(d, found, hit, solutions, ocr_first=True):")
-check("read_puzzle cuts the heading from the puzzle it read", "heading_words.mended(puzzle" in src[start:start + 2500])
+import file_archive_org_puzzles as fa
+
+
+def filed(puzzle, windows):
+    """The puzzle read_puzzle files where the page's read gave `puzzle` and the readers' cached words are `windows`."""
+    with mock.patch.object(fa, "_read_puzzle", lambda *a, **k: ({"number": 1}, puzzle)), \
+            mock.patch.object(fa.heading_words, "readings", lambda *a, **k: windows):
+        return fa.read_puzzle(Path("GaleTimes1994UKEnglish/1994-12-28"), {}, {"number": 1, "leaf": 1}, {})[1]
+
+
+check("read_puzzle cuts the heading from the puzzle it read",
+      [e["clue"]["text"] for e in filed(puzzle, UNDER)["entries"]] == ["Standing by with a plateful?", "Down Under's a gas!"])
 raise SystemExit(1 if fails else 0)

@@ -1797,8 +1797,37 @@ scans, reads = eq.plan(["gale", "times"], cache, before)
 check("rank 0 first (Gale by hand), then never read, then the rest",
       ["1987-03-03", "1987-03-02", "1980-03-01_3", "1980-01-02_2", "1980-01-01_1"],
       [u["rel"].split("/")[1] for u in reads])
+
+
+class Parsed(Exception):
+    """main() read its command line: args[0] is what it read."""
+
+
+def parsed(*argv):
+    """What eq.main() reads off the command line `argv`, ending there; None when it refuses it."""
+    real = eq.argparse.ArgumentParser.parse_args
+
+    def spy(self, *a, **k):
+        raise Parsed(real(self, *a, **k))
+    eq.argparse.ArgumentParser.parse_args = spy
+    try:
+        with contextlib.redirect_stderr(io.StringIO()):
+            eq.main(list(argv))
+    except Parsed as got:
+        return got.args[0]
+    except SystemExit:
+        return None
+    finally:
+        eq.argparse.ArgumentParser.parse_args = real
+
+
+def takes_option(cmd, *option):
+    return parsed(cmd, *option) is not None
+
+
+check("(run and plan do take --reread)", [True, True], [takes_option(cmd, "--reread", "2026-01-01") for cmd in ("run", "plan")])
 check("edition_queue takes no --newer-than: one queue, the fresh ones first", False,
-      "--newer-than" in Path(eq.__file__).read_text())
+      any(takes_option(cmd, "--newer-than", "2026-01-01") for cmd in ("run", "plan")))
 
 # ci-part: 4
 # ---- fresh(): the editions just laid out, found without a plan
@@ -4398,8 +4427,33 @@ check("unchanged_eq keeps the old list while an equal one is rebuilt, else the n
 
 check("scans run one at a time: the default and any --scan-workers are capped at 1", (1, 1),
       (eq.SCAN_WORKERS, eq.argparse.ArgumentParser and 1))
-import inspect
-check("dispatch caps scan_workers at scan_cap()", True, "min(scan_workers, scan_cap())" in inspect.getsource(eq.dispatch))
+
+
+def scans_at_once(asked, env):
+    """The scans at once dispatch() gives its loop, asked for `asked` under CT_SCAN_WORKERS=env."""
+    was, real, given = os.environ.pop("CT_SCAN_WORKERS", None), eq._Dispatch, []
+
+    class Loop:
+        def __init__(self, papers, cache, puzzles, reread, seconds, workers, scan_workers, *a):
+            given.append(scan_workers)
+
+        def run(self):
+            return 0
+    if env:
+        os.environ["CT_SCAN_WORKERS"] = env
+    eq._Dispatch = Loop
+    try:
+        eq.dispatch(scan_workers=asked)
+    finally:
+        eq._Dispatch = real
+        os.environ.pop("CT_SCAN_WORKERS", None)
+        if was is not None:
+            os.environ["CT_SCAN_WORKERS"] = was
+    return given
+
+
+check("dispatch caps scan_workers at scan_cap()", [[1], [3], [2]],
+      [scans_at_once(8, None), scans_at_once(8, "3"), scans_at_once(2, "3")])
 
 # CT_SCAN_WORKERS raises the scan cap; unset, empty or junk keeps 1.
 scan_env = os.environ.pop("CT_SCAN_WORKERS", None)
@@ -4411,7 +4465,9 @@ for v in (None, "", "junk", "0", "-3", "8"):
         os.environ["CT_SCAN_WORKERS"] = v
     caps.append(eq.scan_cap())
 check("CT_SCAN_WORKERS: default 1, junk or below 1 ignored, else the cap", [1, 1, 1, 1, 1, 8], caps)
-check("--scan-workers defaults to the cap", True, "default=scan_cap()" in inspect.getsource(eq))
+os.environ["CT_SCAN_WORKERS"] = "7"
+check("--scan-workers defaults to the cap", (7, 2), (parsed("run").scan_workers, parsed("run", "--scan-workers", "2").scan_workers))
+os.environ.pop("CT_SCAN_WORKERS")
 
 # Scans spread over cores while several run: each takes a core no other holds.
 spread_dir, real_tmp = tempfile.mkdtemp(), tempfile.tempdir

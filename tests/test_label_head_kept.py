@@ -6,9 +6,12 @@
 #     python3 tests/test_label_head_kept.py
 import _path  # puts tools/ on sys.path
 import os
+import tempfile
 from pathlib import Path
+from unittest import mock
 
 os.chdir(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
+import fetch_puzzle
 import label_words
 import validate_committed as vc
 
@@ -21,9 +24,30 @@ def check(name, ok, *more):
     fails += not ok
 
 
-src = Path("fetch_puzzle.py").read_text(encoding="utf-8")
-check("the head is cut after the stamp",
-      src.index("provenance.stamp(puzzle, generator)") < src.index("label_words.mended(puzzle)"))
+
+
+class Cut(Exception):
+    """write_puzzle_file reached the cut: args[0] is the puzzle it was given."""
+
+
+def given_to_the_cut(puzzle):
+    """The puzzle write_puzzle_file hands label_words.mended, the stamp naming the channel as it does for a fresh filing."""
+    def cut(p):
+        raise Cut(p)
+    with tempfile.TemporaryDirectory() as tmp, \
+            mock.patch.object(fetch_puzzle.provenance, "stamp",
+                              lambda p, generator: {**p, "source": {**p["source"], "retrievedFrom": "stamped"}}), \
+            mock.patch.object(label_words, "mended", cut):
+        try:
+            fetch_puzzle.write_puzzle_file(Path(tmp) / f"{puzzle['id']}.json", puzzle, generator="tools/x.py")
+        except Cut as got:
+            return got.args[0]
+
+
+got = given_to_the_cut({"id": "nation-1", "number": 1, "source": {"url": "u"}, "dimensions": {"rows": 1, "cols": 3}, "entries": [
+    {"number": 1, "direction": "across", "length": 3, "position": {"x": 0, "y": 0}, "solution": "CAT",
+     "clue": {"text": "Pet", "enumeration": "3"}}]})
+check("the head is cut after the stamp", got is not None and got["source"].get("retrievedFrom") == "stamped", got)
 fresh = {"source": {"url": "u"}, "entries": [
     {"number": 14, "direction": "across", "group": ["14-across", "20-down"],
      "clue": {"text": "And down This takes perception", "enumeration": "12"}}]}
