@@ -135,6 +135,32 @@ expect("a comment in the validator", decide([("M", "tools/validate_annotations.p
 expect("a new rule", decide([("M", "tools/validate_annotations.py")], src.replace("POOL_MIN = 200", "POOL_MIN = 7")),
        "full", "POOL_MIN")
 expect("an added reached module", v.decide([("A", "tools/validate_annotations.py")]), "full")
+
+# The reach leaves scan_crop out (v.UNREACHED), which is right only while validate_committed.scan_read, the one
+# way into it, is asked of nothing but a clue that differs from HEAD's (the deploy checks HEAD).
+assert "scan_crop" not in {m for m, _ in v.reached()}
+import validate_committed as vc
+
+
+def scan_reads(now):
+    """The lights scan_read is asked about when an annotated OCR'd clue, "Pride goes first" at HEAD, reads `now`."""
+    def entry(text):
+        return {"number": 1, "direction": "across", "annotation": {}, "clue": {"text": text, "enumeration": "5"}}
+    real = vc.committed_entries, vc.corrected_clue, vc.scan_read
+    asked = []
+    vc.committed_entries = lambda path: {"1-across": entry("Pride goes first")}
+    vc.corrected_clue = lambda pid, eid: now
+    vc.scan_read = lambda pid, eid: asked.append(eid) or True
+    try:
+        vc.check_clue_unchanged({"id": "x-1", "source": {"retrievedFrom": "newspaper"}, "entries": [entry(now)]},
+                                Path("x"), [])
+    finally:
+        vc.committed_entries, vc.corrected_clue, vc.scan_read = real
+    return asked
+
+
+assert scan_reads("Pride goes first") == [], "scan_read asked of an unchanged clue"
+assert scan_reads("Another clue altogether") == ["1-across"], "scan_read not asked of a changed clue"
 print("test_validate_scope: scope ok")
 # ci-part-end
 

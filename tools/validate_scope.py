@@ -72,6 +72,11 @@ OTHER_WORKFLOW = re.compile(r"\.github/workflows/(?!pages\.yml$)[^/]+\.ya?ml")
 #: build, the deploy) cannot change a puzzle's answer.
 CHECK_JOBS = ("validate", "annotate")
 _HEAD = []
+#: Left out of the reach, beside the transports. validate_committed.scan_read asks scan_crop.can_crop only of a
+#: clue whose words differ from HEAD's, and the deploy checks HEAD, so that code cannot change an answer here.
+#: It reaches the scan filer (file_archive_org_puzzles), so following it made every edit of what it reaches
+#: there a full check.
+UNREACHED = (*code_reach.TRANSPORT, "scan_crop")
 
 
 def reached(texts=None):
@@ -82,7 +87,7 @@ def reached(texts=None):
         return _HEAD[0]
     out = {}
     for module, root in ROOTS:
-        out.update(code_reach.reach(module, [root], texts))
+        out.update(code_reach.reach(module, [root], texts, opaque=UNREACHED))
     if texts is None:
         _HEAD.append(out)
     return out
