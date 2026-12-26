@@ -6,24 +6,24 @@
   // solver did — so every path that reads localStorage as if it were the truth
   // (the sync envelope, and the merge that lands on top of it) flushes first.
   function saveState() {
-    clearTimeout(saveTimer);
-    saveTimer = setTimeout(writeState, 150);
+    clearTimeout(S.saveTimer);
+    S.saveTimer = setTimeout(writeState, 150);
   }
   function flushState() {
-    if (saveTimer === null) return;
-    clearTimeout(saveTimer);
+    if (S.saveTimer === null) return;
+    clearTimeout(S.saveTimer);
     writeState();
   }
   function writeState() {
-    saveTimer = null;
+    S.saveTimer = null;
     const now = Date.now();
     const prev = store.get(stateKey(), null) || {};
     const was = prev.letters || {};
     const letters = {};
     forEachCell((c) => { if (c.letter && !c.printed) letters[c.x + "," + c.y] = c.letter + (c.revealed ? "!" : ""); });
     // An off-grid clue's letters are held under its entry id, the whole answer in one value.
-    const offIds = entries.filter((e) => e.offGrid).map(entryId);
-    entries.forEach((e) => { if (e.offGrid && e.typed) letters[entryId(e)] = e.typed + (e.revealed ? "!" : ""); });
+    const offIds = S.entries.filter((e) => e.offGrid).map(entryId);
+    S.entries.forEach((e) => { if (e.offGrid && e.typed) letters[entryId(e)] = e.typed + (e.revealed ? "!" : ""); });
     // When each square last changed, carried forward from the previous save
     // and re-stamped only where something actually moved. Rubbing a letter
     // out leaves no letter behind, so without this the merge cannot tell a
@@ -41,17 +41,17 @@
     // off, so turning it on later does not treat today's work as undated.
     // saveState runs on every change a solver makes — a letter, a hint, a
     // reveal — so the gaps between consecutive saves are the sitting.
-    timing = Object.assign({}, prev.timing);
-    const gap = now - (timing.lastAt || now);
-    if (!timing.startedAt) timing.startedAt = now;
-    if (gap > 0 && gap <= IDLE_MS) timing.activeMs = (timing.activeMs || 0) + gap;
-    timing.lastAt = now;
-    if (!timing.solvedAt && entries.length && entries.every(isEntrySolved)) {
-      timing.solvedAt = now;
-      timing.solvedMs = timing.activeMs || 0;
+    S.timing = Object.assign({}, prev.timing);
+    const gap = now - (S.timing.lastAt || now);
+    if (!S.timing.startedAt) S.timing.startedAt = now;
+    if (gap > 0 && gap <= IDLE_MS) S.timing.activeMs = (S.timing.activeMs || 0) + gap;
+    S.timing.lastAt = now;
+    if (!S.timing.solvedAt && S.entries.length && S.entries.every(isEntrySolved)) {
+      S.timing.solvedAt = now;
+      S.timing.solvedMs = S.timing.activeMs || 0;
     }
-    store.set(stateKey(), Object.assign({ grid: gridPrint(P), letters, letterAt }, hintSave(),
-                                        { timing, clearedAt: prev.clearedAt || 0, updated: now }));
+    store.set(stateKey(), Object.assign({ grid: gridPrint(S.P), letters, letterAt }, hintSave(),
+                                        { timing: S.timing, clearedAt: prev.clearedAt || 0, updated: now }));
     syncPushSoon();
   }
   // Time only counts while the puzzle is in front of you. The gap between two
@@ -66,8 +66,8 @@
   function pauseTiming() {
     // Nothing typed yet and nothing pending: opening a puzzle and switching
     // away must not start its clock, or every puzzle glanced at is in progress.
-    if (saveTimer === null && !timingStarted()) return;
-    clearTimeout(saveTimer);
+    if (S.saveTimer === null && !timingStarted()) return;
+    clearTimeout(S.saveTimer);
     writeState();
   }
   function resumeTiming() {
@@ -75,19 +75,19 @@
     if (!s || !s.timing || !s.timing.lastAt) return;
     s.timing.lastAt = Date.now();
     store.set(stateKey(), s);
-    timing = s.timing;
+    S.timing = s.timing;
   }
   function restoreState() {
     let s = store.get(stateKey(), null);
     // A save typed into another grid is reset, not just skipped: the reset's
     // clearedAt is what stops a sync merge handing its letters back.
-    if (!fitsGrid(s, P)) {
+    if (!fitsGrid(s, S.P)) {
       const now = Date.now();
-      s = { grid: gridPrint(P), letters: {}, letterAt: {}, timing: {}, clearedAt: now, updated: now };
+      s = { grid: gridPrint(S.P), letters: {}, letterAt: {}, timing: {}, clearedAt: now, updated: now };
       store.set(stateKey(), s);
     }
     loadHints(s);
-    timing = (s && s.timing) || {};
+    S.timing = (s && s.timing) || {};
     // The save is the whole truth about the grid, so wipe it first. A merge can
     // decide a letter was deleted on another device; if that square is only ever
     // written and never cleared, the stale letter survives on screen, the next
@@ -99,7 +99,7 @@
         if (v) { c.letter = v[0]; c.revealed = v.length > 1; }
       });
     }
-    entries.forEach((e) => {
+    S.entries.forEach((e) => {
       if (!e.offGrid) return;
       const v = (s && s.letters && s.letters[entryId(e)]) || "";
       e.typed = v.replace("!", ""); e.revealed = v.endsWith("!");
@@ -170,7 +170,7 @@
     // Same rule one step earlier: an unwritten save is not in the store, so the
     // merge would not see it either.
     flushState();
-    const openId = P ? String(P.id) : null;
+    const openId = S.P ? String(S.P.id) : null;
     let openChanged = false;
     Object.keys(env.puzzles).forEach((raw) => {
       // A phone that has not reloaded is still uploading ct:30089. Map it on the
@@ -880,31 +880,31 @@
   }
 
   function forEachCell(fn) {
-    for (let y = 0; y < P.dimensions.rows; y++)
-      for (let x = 0; x < P.dimensions.cols; x++)
-        if (cells[y][x]) fn(cells[y][x]);
+    for (let y = 0; y < S.P.dimensions.rows; y++)
+      for (let x = 0; x < S.P.dimensions.cols; x++)
+        if (S.cells[y][x]) fn(S.cells[y][x]);
   }
 
   // ---------- build model ----------
   function buildModel() {
-    const { rows, cols } = P.dimensions;
-    cells = Array.from({ length: rows }, () => Array(cols).fill(null));
+    const { rows, cols } = S.P.dimensions;
+    S.cells = Array.from({ length: rows }, () => Array(cols).fill(null));
     const DIR_ORDER = { across: 0, down: 1, offgrid: 2 };
-    entries = expandEntries(P.entries).concat(offGridEntries(P)).sort((a, b) =>
+    S.entries = expandEntries(S.P.entries).concat(offGridEntries(S.P)).sort((a, b) =>
       DIR_ORDER[a.direction] - DIR_ORDER[b.direction] || a.number - b.number);
-    byId = {};
-    entries.forEach((e) => { byId[entryId(e)] = e; });
-    leaderOf = buildLeaderOf(entries);
-    holders = new Map(entries.map((e) => [e, byId[leaderOf[entryId(e)]] || e]));
-    legs = {};
-    entries.forEach((e) => { (legs[entryKey(e)] = legs[entryKey(e)] || []).push(e); });
-    entries.forEach((e) => {
+    S.byId = {};
+    S.entries.forEach((e) => { S.byId[entryId(e)] = e; });
+    S.leaderOf = buildLeaderOf(S.entries);
+    S.holders = new Map(S.entries.map((e) => [e, S.byId[S.leaderOf[entryId(e)]] || e]));
+    S.legs = {};
+    S.entries.forEach((e) => { (S.legs[entryKey(e)] = S.legs[entryKey(e)] || []).push(e); });
+    S.entries.forEach((e) => {
       if (e.vid || e.offGrid) return;
       for (let i = 0; i < e.length; i++) {
         const x = e.position.x + (e.direction === "across" ? i : 0);
         const y = e.position.y + (e.direction === "down" ? i : 0);
-        if (!cells[y][x]) cells[y][x] = { x, y, sol: null, num: null, across: null, down: null, letter: "", wrong: false, revealed: false };
-        const c = cells[y][x];
+        if (!S.cells[y][x]) S.cells[y][x] = { x, y, sol: null, num: null, across: null, down: null, letter: "", wrong: false, revealed: false };
+        const c = S.cells[y][x];
         // A square two answers of one direction share (sharedLights) lists
         // them both; gridEntry's sharedPick says which it means.
         if (c[e.direction] && c[e.direction] !== entryId(e)) {
@@ -917,9 +917,9 @@
     });
     // Unclued lights own their squares as entries do, but are walked by their
     // listed cells; printed letters are given, so they are filled and locked.
-    unclued = (P.unclued || []).map((u, n) => u.cells.map(({ x, y }, i) => {
-      if (!cells[y][x]) cells[y][x] = { x, y, sol: null, num: null, across: null, down: null, letter: "", wrong: false, revealed: false };
-      const c = cells[y][x];
+    S.unclued = (S.P.unclued || []).map((u, n) => u.cells.map(({ x, y }, i) => {
+      if (!S.cells[y][x]) S.cells[y][x] = { x, y, sol: null, num: null, across: null, down: null, letter: "", wrong: false, revealed: false };
+      const c = S.cells[y][x];
       if (c.light === undefined) c.light = n;
       c.unclued = true;
       c.sol = c.sol || (u.solution ? u.solution[i] : null);
@@ -929,8 +929,8 @@
   }
 
   function applyPrinted() {
-    (P.printed || []).forEach(({ x, y, letter }) => {
-      const c = cells[y] && cells[y][x];
+    (S.P.printed || []).forEach(({ x, y, letter }) => {
+      const c = S.cells[y] && S.cells[y][x];
       if (!c) return;
       c.printed = true; c.sol = c.sol || letter;
       c.letter = letter; c.wrong = false; c.revealed = false;
@@ -940,52 +940,52 @@
   // The unclued light the cursor is walking: only on a square no entry covers,
   // since a shared square is reached through its entry.
   function currentLight() {
-    const c = cells[cur.y] && cells[cur.y][cur.x];
+    const c = S.cells[S.cur.y] && S.cells[S.cur.y][S.cur.x];
     if (!c || c.across || c.down || c.light === undefined) return null;
-    return unclued[c.light];
+    return S.unclued[c.light];
   }
   function stepLight(delta) {
     const light = currentLight();
     if (!light) return;
-    const i = light.findIndex((c) => c.x === cur.x && c.y === cur.y);
+    const i = light.findIndex((c) => c.x === S.cur.x && c.y === S.cur.y);
     const c = light[Math.min(light.length - 1, Math.max(0, i + delta))];
-    cur.x = c.x; cur.y = c.y;
+    S.cur.x = c.x; S.cur.y = c.y;
   }
   function selectLight(light) {
-    hintFocus = null;
+    S.hintFocus = null;
     const c = light.find((q) => !q.letter && !q.across && !q.down)
       || light.find((q) => !q.across && !q.down) || light[0];
-    cur.x = c.x; cur.y = c.y;
-    if (!c.across && !c.down) cur.dir = "across";
-    else if (!c[cur.dir]) cur.dir = c.across ? "across" : "down";
+    S.cur.x = c.x; S.cur.y = c.y;
+    if (!c.across && !c.down) S.cur.dir = "across";
+    else if (!c[S.cur.dir]) S.cur.dir = c.across ? "across" : "down";
     refreshAll();
   }
   // A square no source answered counts once it is filled.
-  const uncluedSolved = () => unclued.every((l) => l.every((c) => (c.sol ? c.letter === c.sol : !!c.letter)));
+  const uncluedSolved = () => S.unclued.every((l) => l.every((c) => (c.sol ? c.letter === c.sol : !!c.letter)));
 
   // ---------- grid rendering ----------
   function renderGrid() {
     const grid = $("grid");
     grid.innerHTML = "";
-    grid.style.gridTemplateColumns = `repeat(${P.dimensions.cols}, var(--cellsize))`;
-    grid.style.setProperty("--cols", P.dimensions.cols);
+    grid.style.gridTemplateColumns = `repeat(${S.P.dimensions.cols}, var(--cellsize))`;
+    grid.style.setProperty("--cols", S.P.dimensions.cols);
     // The wide layout sizes the grid column off the puzzle's shape, and that
     // column is a sibling of the grid, so the numbers live on their shared parent.
     const lay = grid.closest && grid.closest(".layout");
     if (lay) {
-      lay.style.setProperty("--cols", P.dimensions.cols);
-      lay.style.setProperty("--rows", P.dimensions.rows);
+      lay.style.setProperty("--cols", S.P.dimensions.cols);
+      lay.style.setProperty("--rows", S.P.dimensions.rows);
     }
     if (!layoutTracked) { layoutTracked = true; trackLayoutTop(); }
-    for (let y = 0; y < P.dimensions.rows; y++) {
-      for (let x = 0; x < P.dimensions.cols; x++) {
+    for (let y = 0; y < S.P.dimensions.rows; y++) {
+      for (let x = 0; x < S.P.dimensions.cols; x++) {
         const div = document.createElement("div");
-        const c = cells[y][x];
+        const c = S.cells[y][x];
         if (!c) {
           div.className = "cell block";
         } else {
           div.className = "cell" + (c.unclued ? " unclued" : "") + (c.printed ? " printed" : "");
-          if (c.num && gridNumbers) div.innerHTML = `<span class="num">${c.num}</span>`;
+          if (c.num && S.gridNumbers) div.innerHTML = `<span class="num">${c.num}</span>`;
           const span = document.createElement("span");
           span.className = "letter";
           div.appendChild(span);
@@ -995,7 +995,7 @@
           // over the grid must not change the selection).
           div.addEventListener("touchstart", (ev) => {
             const t = ev.touches[0];
-            touchAnchor = { x: t.clientX, y: t.clientY };
+            S.touchAnchor = { x: t.clientX, y: t.clientY };
           }, { passive: true });
           div.addEventListener("touchend", (ev) => {
             const t = ev.changedTouches[0];
@@ -1005,7 +1005,7 @@
             // that HAD moved fall through to mousedown and select the cell
             // anyway, which is the exact thing this guard exists to stop.
             ev.preventDefault();
-            if (touchAnchor && Math.hypot(t.clientX - touchAnchor.x, t.clientY - touchAnchor.y) > 10) return;
+            if (S.touchAnchor && Math.hypot(t.clientX - S.touchAnchor.x, t.clientY - S.touchAnchor.y) > 10) return;
             onCellClick(c);
           }, { passive: false });
         }
@@ -1014,9 +1014,9 @@
     }
     // A barred grid's bars: "r" on a cell is a bar on its right, "b" one
     // below it, "+" both.
-    (P.bars || []).forEach((row, y) => {
+    (S.P.bars || []).forEach((row, y) => {
       [...row].forEach((ch, x) => {
-        const c = cells[y] && cells[y][x];
+        const c = S.cells[y] && S.cells[y][x];
         if (!c || !c.el) return;
         if (ch === "r" || ch === "+") c.el.classList.add("bar-r");
         if (ch === "b" || ch === "+") c.el.classList.add("bar-b");
@@ -1024,13 +1024,13 @@
     });
     // word-separator marks; a barred grid has none, as a thick line there
     // would read as a bar
-    if (!P.bars) entries.forEach((e) => {
+    if (!S.P.bars) S.entries.forEach((e) => {
       if (e.vid || e.offGrid) return;   // a virtual lead's squares are its base's; an off-grid clue has none
       (e.clue.separators || []).forEach(({ at: pos, mark }) => {
         if (pos <= 0 || pos >= e.length) return;
         const x = e.position.x + (e.direction === "across" ? pos - 1 : 0);
         const y = e.position.y + (e.direction === "down" ? pos - 1 : 0);
-        const c = cells[y][x];
+        const c = S.cells[y][x];
         if (!c || !c.el) return;
         const suffix = e.direction === "across" ? "r" : "b";
         c.el.classList.add((mark === "-" ? "dash-" : "sep-") + suffix);
@@ -1058,7 +1058,7 @@
   function refreshGrid() {
     const e = gridEntry();
     const showCur = cursorWasShown = cursorVisible();
-    const typeIt = !jigsaw && nuxTypeIt(e);
+    const typeIt = !S.jigsaw && nuxTypeIt(e);
     const light = currentLight();
     forEachCell((c) => {
       const el = c.el;
@@ -1068,8 +1068,8 @@
       el.classList.toggle("revealed", !!c.revealed);
       const inEntry = e && ((e.direction === "across" && c.y === e.position.y && c.x >= e.position.x && c.x < e.position.x + e.length)
         || (e.direction === "down" && c.x === e.position.x && c.y >= e.position.y && c.y < e.position.y + e.length));
-      el.classList.toggle("hl", !!(inEntry || (light && light.indexOf(c) >= 0)) && !(showCur && c.x === cur.x && c.y === cur.y));
-      el.classList.toggle("sel", showCur && c.x === cur.x && c.y === cur.y);
+      el.classList.toggle("hl", !!(inEntry || (light && light.indexOf(c) >= 0)) && !(showCur && c.x === S.cur.x && c.y === S.cur.y));
+      el.classList.toggle("sel", showCur && c.x === S.cur.x && c.y === S.cur.y);
       // The walk's last instruction is "type it in", and this is where that
       // happens: the empty squares wear the walk's pointer.
       el.classList.toggle("walk-point", !!inEntry && !c.letter && typeIt);
@@ -1087,10 +1087,9 @@
   // keeps every click they make. It also keeps this off the test harness, which
   // calls the click handlers directly and would otherwise lose every selection
   // it makes inside one millisecond.
-  let clueTouchAt = 0;
   const clueTapIsAnAccident = () => {
     const now = Date.now();
-    return now - clueTouchAt < CLUE_TAP_GUARD_MS && now - lastClueTap < CLUE_TAP_GUARD_MS;
+    return now - S.clueTouchAt < CLUE_TAP_GUARD_MS && now - lastClueTap < CLUE_TAP_GUARD_MS;
   };
   // A jigsaw's clues are one list in their answers' alphabetical order, as the
   // paper printed them: no number, no direction, nothing that says where.
@@ -1098,18 +1097,18 @@
     String(a.solution || "").localeCompare(String(b.solution || ""))
     || clueText(a).localeCompare(clueText(b)));
   function renderClues() {
-    $("clues-across-h").textContent = jigsaw ? "Clues" : "Across";
-    $("clues-down-section").classList.toggle("hidden", jigsaw);
-    $("offgrid-section").classList.toggle("hidden", jigsaw || !entries.some((e) => e.offGrid));
+    $("clues-across-h").textContent = S.jigsaw ? "Clues" : "Across";
+    $("clues-down-section").classList.toggle("hidden", S.jigsaw);
+    $("offgrid-section").classList.toggle("hidden", S.jigsaw || !S.entries.some((e) => e.offGrid));
     ["across", "down", "offgrid"].forEach((dir) => {
       const ol = $("clues-" + dir);
       ol.innerHTML = "";
-      const list = jigsaw ? (dir === "across" ? jigsawOrder(entries) : [])
-        : entries.filter((e) => e.direction === dir);
+      const list = S.jigsaw ? (dir === "across" ? jigsawOrder(S.entries) : [])
+        : S.entries.filter((e) => e.direction === dir);
       list.forEach((e) => {
         const li = document.createElement("li");
         li.id = "clue-" + entryId(e);
-        li.innerHTML = (jigsaw || e.offGrid ? "" : `<span class="clue-num">${e.number}</span>`) +
+        li.innerHTML = (S.jigsaw || e.offGrid ? "" : `<span class="clue-num">${e.number}</span>`) +
           `<span class="clue-text"></span><span class="checkers"></span>`;
         if (e.offGrid) li.appendChild(offGridBox(e));
         // No focusKbd: picking a clue off the list is not a decision to type,
@@ -1147,7 +1146,7 @@
     box.setAttribute("autocapitalize", "characters");
     box.setAttribute("aria-label", "Answer (" + (e.clue.enumeration || e.length) + ")");
     box.addEventListener("click", (ev) => ev.stopPropagation());
-    box.addEventListener("focus", () => { if (pick !== e) { hintFocus = null; pick = e; refreshAll(); } });
+    box.addEventListener("focus", () => { if (S.pick !== e) { S.hintFocus = null; S.pick = e; refreshAll(); } });
     box.addEventListener("input", () => {
       const v = squareChars(box.value).slice(0, e.length);
       box.value = v;
@@ -1163,8 +1162,8 @@
     const ol = $("clues-unclued");
     if (!ol) return;
     ol.innerHTML = "";
-    $("unclued-section").classList.toggle("hidden", !unclued.length);
-    (P.unclued || []).forEach((u, n) => {
+    $("unclued-section").classList.toggle("hidden", !S.unclued.length);
+    (S.P.unclued || []).forEach((u, n) => {
       const li = document.createElement("li");
       li.className = "unclued-light";
       li.innerHTML = `<span class="clue-text">${esc(u.note || "Unclued light")}</span>`
@@ -1172,7 +1171,7 @@
       li.addEventListener("click", () => {
         if (clueTapIsAnAccident()) return;
         lastClueTap = Date.now();
-        selectLight(unclued[n]);
+        selectLight(S.unclued[n]);
       });
       ol.appendChild(li);
     });
@@ -1475,7 +1474,7 @@
 
   function refreshClues() {
     const curE = currentEntry();
-    entries.forEach((e) => {
+    S.entries.forEach((e) => {
       const li = $("clue-" + entryId(e));
       if (!li) return;
       const holder = holderOf(e);
@@ -1484,7 +1483,7 @@
         + (solved && holder === e ? hiddenLetterHTML(e) : "");
       // Nothing to tell you about a clue you have finished — the row greys out
       // and a full row of dots would just be noise on every solved line.
-      li.querySelector(".checkers").innerHTML = (solved || jigsaw) ? "" : checkerDots(e);
+      li.querySelector(".checkers").innerHTML = (solved || S.jigsaw) ? "" : checkerDots(e);
       const box = e.offGrid && li.querySelector(".offgrid-answer");
       if (box) {
         if (box.value !== e.typed) box.value = e.typed;
@@ -1553,10 +1552,10 @@
   function renderHiddenMessage() {
     const el = $("hidden-message");
     if (!el) return;
-    const msgs = (P && P.messages) || [];
+    const msgs = (S.P && S.P.messages) || [];
     el.classList.toggle("hidden", !msgs.length || paperHides());
     el.innerHTML = msgs.map((m) => {
-      const givers = entries.filter((e) => holderOf(e) === e
+      const givers = S.entries.filter((e) => holderOf(e) === e
         && (!m.direction || e.direction === m.direction)
         && (hiddenLetterOf(e) || {}).kind === m.kind);
       const letterOf = (e) => (m.printed ? hiddenLetterOf(e).printed : hiddenLetterOf(e).letter);

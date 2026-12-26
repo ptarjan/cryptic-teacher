@@ -696,7 +696,7 @@
     // depends on the set emptying: progress saved for a puzzle that has since
     // left the corpus would otherwise hold the walk open to the last row.
     const want = new Set();
-    if (P && BY_ID[P.id]) want.add(P.id);
+    if (S.P && BY_ID[S.P.id]) want.add(S.P.id);
     Object.keys(savedProgress()).forEach((id) => {
       if (BY_ID[id] && !pickerStatus(BY_ID[id]).done) want.add(id);
     });
@@ -715,7 +715,7 @@
   function pickerRow(p) {
     const li = document.createElement("li");
     const opens = p.reprintOf || p.id;
-    if (P && opens === P.id) li.className = "current";
+    if (S.P && opens === S.P.id) li.className = "current";
     const st = pickerStatus(p);
     // Offline, the list says which puzzles this device can open.
     const held = offlineHas(p);
@@ -1155,22 +1155,22 @@
       if (puzzleLoad[id] !== 1) loadPuzzle(id, () => openPuzzle(id, chosen));
       return;
     }
-    P = puzzle;
+    S.P = puzzle;
     // A phone raises its number pad for a numerical puzzle, its letters otherwise.
-    $("kbd").setAttribute("inputmode", P.numeric ? "numeric" : "text");
-    meta = BY_ID[id] || { annotated: false };
+    $("kbd").setAttribute("inputmode", S.P.numeric ? "numeric" : "text");
+    S.meta = BY_ID[id] || { annotated: false };
     rowFlags();
-    pick = null;
+    S.pick = null;
     store.set("ct:last", id);
     if (chosen) pointUrlAtPuzzle(id);
     buildModel();
     loadHints(null);
-    timing = {};
+    S.timing = {};
     // Forget the last puzzle's completeness, so the first render of this one
     // only records where it stands. Opening a puzzle you finished last week is
     // not something to celebrate.
     wasComplete = null;
-    tallyDrawn = false;
+    S.tallyDrawn = false;
     forgetVotes();
     forgetPanel();
     // Forget the last puzzle's clue too, so syncClueUrl always writes the new
@@ -1192,14 +1192,14 @@
     // to "which one are you stuck on" should be a link, not a number to hunt for.
     // Unknown or absent falls back to the first clue rather than erroring — a
     // link that has outlived its puzzle should still open the puzzle.
-    const asked = linkedClueSpent ? "" : linkedClue;
-    linkedClueSpent = true;
+    const asked = S.linkedClueSpent ? "" : linkedClue;
+    S.linkedClueSpent = true;
     // The view this tab left on this puzzle (keptView) comes back as it was,
     // unless the link that opened the page names another clue.
     const kept = keptView(id, asked);
-    const first = entries.find((e) => tag(e) === asked) || entries[0];
-    cur = kept ? kept.cur : { x: first.position.x, y: first.position.y, dir: first.direction };
-    leadPick = kept ? kept.lead : null;
+    const first = S.entries.find((e) => tag(e) === asked) || S.entries[0];
+    S.cur = kept ? kept.cur : { x: first.position.x, y: first.position.y, dir: first.direction };
+    S.leadPick = kept ? kept.lead : null;
     showApp();
     // The day spelled out in full here, where there is room for it, and where a
     // solver about to start wants to know whether they picked a Monday or a
@@ -1232,9 +1232,9 @@
      is a request for that instead and wins. */
   const VIEW_KEY = "ct:view";
   function keepView() {
-    if (!P || !P.id) return;
-    store.session.set(VIEW_KEY, { id: String(P.id), cur: { x: cur.x, y: cur.y, dir: cur.dir },
-                                  lead: leadPick || null, y: Math.round(window.pageYOffset || 0) });
+    if (!S.P || !S.P.id) return;
+    store.session.set(VIEW_KEY, { id: String(S.P.id), cur: { x: S.cur.x, y: S.cur.y, dir: S.cur.dir },
+                                  lead: S.leadPick || null, y: Math.round(window.pageYOffset || 0) });
   }
   let viewSpent = false;
   function keptView(id, asked) {
@@ -1242,29 +1242,29 @@
     viewSpent = true;
     const v = store.session.get(VIEW_KEY, null);
     if (!v || v.id !== String(id) || !v.cur) return null;
-    const c = cells[v.cur.y] && cells[v.cur.y][v.cur.x];
-    const e = c && (v.cur.dir === "across" || v.cur.dir === "down") ? byId[c[v.cur.dir]] : null;
+    const c = S.cells[v.cur.y] && S.cells[v.cur.y][v.cur.x];
+    const e = c && (v.cur.dir === "across" || v.cur.dir === "down") ? S.byId[c[v.cur.dir]] : null;
     if (!e || (asked && tag(e) !== asked)) return null;
-    const lead = v.lead && byId[v.lead] && byId[v.lead].base === c[v.cur.dir] ? v.lead : null;
+    const lead = v.lead && S.byId[v.lead] && S.byId[v.lead].base === c[v.cur.dir] ? v.lead : null;
     return { cur: { x: v.cur.x, y: v.cur.y, dir: v.cur.dir }, lead, y: Math.max(0, Number(v.y) || 0) };
   }
 
   // What the open puzzle's index row sets for the grid.
   function rowFlags() {
-    jigsaw = isJigsaw(meta);
-    gridNumbers = !(meta.tags || []).includes("jigsaw");
+    S.jigsaw = isJigsaw(S.meta);
+    S.gridNumbers = !(S.meta.tags || []).includes("jigsaw");
   }
 
   // The open puzzle's index row arrived after the puzzle was drawn (from its
   // own file, before the shards): take it and redraw what the row feeds. The
   // solver's cell, direction and letters are not touched.
   function adoptRow(row) {
-    if (!row || row === meta) return;
-    const grid = [jigsaw, gridNumbers];
-    meta = row;
+    if (!row || row === S.meta) return;
+    const grid = [S.jigsaw, S.gridNumbers];
+    S.meta = row;
     rowFlags();
     drawHeading(row.id);
-    if (jigsaw !== grid[0] || gridNumbers !== grid[1]) renderGrid();
+    if (S.jigsaw !== grid[0] || S.gridNumbers !== grid[1]) renderGrid();
   }
 
   // A setter's name, linking to their page (/setters/<slug>/) when the index's
@@ -1278,29 +1278,29 @@
   // Everything on screen that reads `meta`: the title line and its badges, the
   // style note and the reprint line.
   function drawHeading(id) {
-    const when = puzzleDate(meta);
-    const setter = P.setter || "";
-    const heading = headingParts(P.name, meta);
+    const when = puzzleDate(S.meta);
+    const setter = S.P.setter || "";
+    const heading = headingParts(S.P.name, S.meta);
     $("puzzle-title").innerHTML =
       esc(heading.name) +
       (setter ? ` — set by <em>${setterLink(setter)}</em>` : "") +
       (when.words ? ` <span class="muted">· ${heading.date}</span>` : "") +
-      (meta.annotated ? "" : " " + hintsBadge(false, P.blog && entries.some((e) => e.blog) && P.blog.name)) +
+      (S.meta.annotated ? "" : " " + hintsBadge(false, S.P.blog && S.entries.some((e) => e.blog) && S.P.blog.name)) +
       // Prize puzzles publish their answers about a week late, and this site
       // solves them in the meantime rather than leaving its newest puzzle
       // hintless (tools/apply_solution.py). Every letter the checker marks wrong
       // is then measured against a machine's answer, not the paper's, and
       // someone being told they are wrong deserves to know who is telling them
       // — which the picker's own badge already says, in the same words.
-      (meta.solutionsUnofficial ? " " + sourceBadge(meta) : "") +
-      (meta.tags ? " " + tagBadges(meta) : "");
+      (S.meta.solutionsUnofficial ? " " + sourceBadge(S.meta) : "") +
+      (S.meta.tags ? " " + tagBadges(S.meta) : "");
     // A themed puzzle's special instructions, printed above the clues as the
     // paper prints them: some answers are defined by nothing else.
-    $("puzzle-preamble").textContent = P.preamble || "";
-    $("puzzle-preamble").classList.toggle("hidden", !P.preamble);
-    $("puzzle-unverified").textContent = unverifiedNote(meta, P);
-    $("puzzle-unverified").classList.toggle("hidden", !meta.solutionsUnofficial);
-    $("puzzle-style").classList.toggle("hidden", meta.style !== "straight");
+    $("puzzle-preamble").textContent = S.P.preamble || "";
+    $("puzzle-preamble").classList.toggle("hidden", !S.P.preamble);
+    $("puzzle-unverified").textContent = unverifiedNote(S.meta, S.P);
+    $("puzzle-unverified").classList.toggle("hidden", !S.meta.solutionsUnofficial);
+    $("puzzle-style").classList.toggle("hidden", S.meta.style !== "straight");
     const reprinted = reprintNote(id);
     $("puzzle-reprint").textContent = reprinted;
     $("puzzle-reprint").classList.toggle("hidden", !reprinted);
@@ -1314,13 +1314,13 @@
   // 41 minutes is owed those three numbers in one sentence.
   let wasComplete = null;      // null = not measured yet on this puzzle
   function checkComplete() {
-    const complete = entries.length > 0 && entries.every(isEntrySolved) && uncluedSolved();
+    const complete = S.entries.length > 0 && S.entries.every(isEntrySolved) && uncluedSolved();
     const earned = wasComplete === false && complete;
     wasComplete = complete;
     if (earned) {
       beacon("done");
       // A solved grid changes which puzzles come next: top the saved batch up.
-      savedCache = null;
+      S.savedCache = null;
       // Idle, not a guess at how long the celebration takes.
       const topUp = () => offlineAuto(true);
       if (window.requestIdleCallback) requestIdleCallback(topUp, { timeout: 10000 });
@@ -1355,8 +1355,7 @@
   // puzzle, not an event, and there is nothing to dismiss. Written once per
   // completion rather than on every render:
   // the minutes figure would otherwise tick over as you sat there and the
-  // sentence would rewrite itself under you.
-  let tallyDrawn = false;
+  // sentence would rewrite itself under you (S.tallyDrawn).
 
   // "Your hints by clue type": the hints in the tally line, grouped by the
   // device of the clue they were spent on, each linked to its lesson section,
@@ -1368,7 +1367,7 @@
   // the tally's clues-with-help figure.
   function recapCounts() {
     const used = {}, seen = {};
-    entries.forEach((e) => {
+    S.entries.forEach((e) => {
       const key = entryKey(e);
       if (seen[key]) return;
       seen[key] = true;
@@ -1401,17 +1400,17 @@
     const box = parts.box;
     box.classList.toggle("hidden", !complete);
     if (!complete) {
-      tallyDrawn = false;
+      S.tallyDrawn = false;
       // A grid that stops being full takes whatever is still in the air with it.
       if (burstInFlight(parts.burst)) burstState(parts.burst, "");
       return;
     }
-    if (tallyDrawn && !earned) return;
-    tallyDrawn = true;
-    const total = entries.filter((e) => !leaderOf[entryId(e)]).length;
+    if (S.tallyDrawn && !earned) return;
+    S.tallyDrawn = true;
+    const total = S.entries.filter((e) => !S.leaderOf[entryId(e)]).length;
     const counted = {};
     let noHints = 0, helped = 0;
-    entries.forEach((e) => {
+    S.entries.forEach((e) => {
       const key = entryKey(e);
       if (counted[key]) return;
       counted[key] = true;
@@ -1419,7 +1418,7 @@
       else helped++;
     });
     const levels = hintTotal();
-    const mins = Math.round((timing.solvedMs || timing.activeMs || 0) / 60000);
+    const mins = Math.round((S.timing.solvedMs || S.timing.activeMs || 0) / 60000);
     const bits = [`<strong>${total}</strong> clues`];
     if (noHints) bits.push(`<strong>${noHints}</strong> with no hint at all`);
     if (helped) bits.push(`<strong>${helped}</strong> with hints (${levels} hint${levels === 1 ? "" : "s"})`);
@@ -1588,10 +1587,10 @@
   let urlClue = null;
   function syncClueUrl() {
     const e = currentEntry();
-    const ref = e && !jigsaw ? tag(e) : null;
+    const ref = e && !S.jigsaw ? tag(e) : null;
     if (ref === urlClue) return;
     urlClue = ref;
-    if (!urlNamesPuzzle || !ref || !meta || !meta.id) return;
-    setAddress(shareUrl(meta.id, ref));
+    if (!urlNamesPuzzle || !ref || !S.meta || !S.meta.id) return;
+    setAddress(shareUrl(S.meta.id, ref));
   }
 
