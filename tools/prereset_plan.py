@@ -1704,6 +1704,18 @@ def set_natural_only(arg):
     return 0
 
 
+#: why_width's words for a hold the planner chose, which stops the cloud lane too: no machine is short of
+#: anything. tools/burn_log.py asks held_by_plan, so an idle pool in one raises no alarm.
+HOLD_OVERNIGHT = "holding back so the other rooms alone can't use up the weekly quota"
+HOLD_ON_PACE = "on pace: the weekly quota is on track without more runs"
+HOLD_BY_HAND = "limited by hand while other work has first call"
+
+
+def held_by_plan(why):
+    """True when a width of 0 for the reason `why` is meant, at home and in the cloud."""
+    return why.startswith((HOLD_OVERNIGHT, HOLD_ON_PACE, HOLD_BY_HAND))
+
+
 def why_width(w, need, mem, cpu, busy, held, night, detail=None):
     """The cap that set width `w`, in plain words (the first of these that is at or
     under `w`: memory pressure, a busy machine, memory, cpu, the overnight cap, the
@@ -1718,10 +1730,9 @@ def why_width(w, need, mem, cpu, busy, held, night, detail=None):
     if cpu is not None and cpu <= w:
         return "waiting for idle cores on the machine"
     if night is not None and night[0] <= w and (need is None or night[0] <= need):
-        return ("holding back so the other rooms alone can't use up the weekly quota "
-                f"before the owner wakes ({abt(night[1])})")
+        return f"{HOLD_OVERNIGHT} before the owner wakes ({abt(night[1])})"
     if need is not None and need <= w:
-        return "on pace: the weekly quota is on track without more runs"
+        return HOLD_ON_PACE
     return None
 
 
@@ -1878,7 +1889,7 @@ def widths(arg=None, floor=1):
     why = ("the disk is under the free-space floor" if full else
            "outside this machine's hours" if closed else
            "this machine's small-footprint ceiling" if top is not None and w >= top else "the weekly meter could not be read" if pct is None and w == 0 else
-           "limited by hand while other work has first call" if limit is not None and w >= limit else
+           HOLD_BY_HAND if limit is not None and w >= limit else
            why_width(w, runs_needed, mem, cpu, busy, held, night, detail))
     # A burn that starts nothing here needs no cores kept for it (mem_gate.burn_starved).
     publish(home / mem_gate.BURN_STATE, 0 if full or closed else runs_needed, ceiled(mem), cpu, w, why)
