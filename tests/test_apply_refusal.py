@@ -86,6 +86,20 @@ check("a swap in a checked cell does not fire", not swaps(
     "PRIMATES", "Churchmen", {(i, 0): {"a": 1, "b": 1} for i in range(8)}))
 check("notSwap lets the answer stand", not swaps(
     "PRIMATES", "Churchmen", rejects={"15-across": "PRIVATES"}))
+# timesjumbo-926 CELEBRATED, answered CEREBRATED: changing one side turns an R into L in an unchecked cell.
+side = {**hw, "entries": [{**hw["entries"][0], "length": 10, "position": {"x": 0, "y": 0}, "direction": "across",
+                           "clue": {"text": "Thought changing one side would make one famous here"}}]}
+side_cells = {(i, 0): {"a": 1, "b": 1} if i % 2 else {"a": 1} for i in range(10)}
+sided = lambda ans, d, cells=side_cells, puzzle=side, **kw: apply_solution.check_replaced(
+    puzzle, {"15-across": ans}, {"15-across": d}, cells, **kw)
+check("the word before a change of sides is refused, its rival named",
+      "CELEBRATED" in "".join(sided("CEREBRATED", "Thought")))
+check("a change of sides in a checked cell does not fire", not sided(
+    "CEREBRATED", "Thought", {(i, 0): {"a": 1, "b": 1} for i in range(10)}))
+check("notSwap lets the answer before a change of sides stand", not sided(
+    "CEREBRATED", "Thought", rejects={"15-across": "CELEBRATED"}))
+check("a clue that changes no side does not fire", not sided("CEREBRATED", "Thought", puzzle={
+    **side, "entries": [{**side["entries"][0], "clue": {"text": "Thought to be famous on one side"}}]}))
 # timesjumbo-1228 SNIPEFISH, answered SPINEFISH: an unlisted compound whose anagram makes another in the unchecked cells.
 snipe = {**hw, "entries": [{**hw["entries"][0], "length": 9, "position": {"x": 0, "y": 0}, "direction": "across",
                             "clue": {"text": "Swimmer, first in pool, finishes exercises", "enumeration": "9"}}]}

@@ -892,6 +892,9 @@ def check_hidden(puzzle, fill, defs, cells, rejects=None, skip=()):
 
 #: "A replacing B": the words just after it spell the letter that goes out.
 REPLACING = re.compile(r"\breplac(?:ing|es)\b((?:[^a-z]+[a-z']+){1,4})")
+#: "changing sides", "switching to the other side", "change of hands": an R becomes L, or an L becomes R.
+SIDE_SWAP = re.compile(r"\b(?:chang|switch|swap|exchang)(?:e|es|ed|ing|ping|ped|s)?\b(?:[^a-z]+[a-z']+){0,3}?"
+                       r"[^a-z]+(?:sides?|hands?)\b")
 
 
 def check_replaced(puzzle, fill, defs, cells, rejects=None, skip=()):
@@ -899,6 +902,9 @@ def check_replaced(puzzle, fill, defs, cells, rejects=None, skip=()):
     and the answer still has, in an unchecked cell, the first letter of a word of B, where another letter makes a
     lexicon word (PRIMATES for "Churchmen against replacing first of medieval organs", which is PRIVATES).
     Over the corpus it fires on 60 of 2,846,373 annotated answers (1,238 of their clues say it).
+    So too where the clue changes sides or hands and one unchecked R for L, or L for R, makes a lexicon word
+    (CEREBRATED for "Thought changing one side would make one famous here", which is CELEBRATED): over a sample of
+    2,632 puzzles that fires on 6 of 113,101 correct answers (36 of their clues say it).
     `rejects`, entry id -> the other words (the fill's "notSwap"), lets such an answer stand."""
     problems, lexicon = [], None
     for entry in puzzle["entries"]:
@@ -906,28 +912,32 @@ def check_replaced(puzzle, fill, defs, cells, rejects=None, skip=()):
         answer, d = normalise(fill.get(eid) or ""), _fold(defs.get(eid) or "")
         text = _fold(LINKED_PREFIX.sub("", entry["clue"].get("text", "")))
         # The definition's own words are not B.
-        m = REPLACING.search(text.replace(d, " ", 1) if d else text)
-        if not m or eid in skip or len(answer) != entry["length"]:
+        rest = text.replace(d, " ", 1) if d else text
+        m, sides = REPLACING.search(rest), SIDE_SWAP.search(rest)
+        if not (m or sides) or eid in skip or len(answer) != entry["length"]:
             continue
-        out = {w[0].upper() for w in re.findall(r"[a-z]+", m[1].replace("'", ""))
+        out = {w[0].upper() for w in re.findall(r"[a-z]+", m[1].replace("'", "") if m else "")
                if w not in ("a", "the", "of", "in", "first")}
         x, y = entry["position"]["x"], entry["position"]["y"]
         across = entry["direction"] == "across"
         kept = {normalise(w) for w in re.split(r"[,/]", str((rejects or {}).get(eid) or ""))}
         rivals = []
         for i, letter in enumerate(answer):
-            if letter not in out or len(cells.get((x + i, y) if across else (x, y + i), ())) > 1:
+            into = ("ABCDEFGHIJKLMNOPQRSTUVWXYZ" if letter in out
+                    else {"L": "R", "R": "L"}.get(letter, "") if sides else "")
+            if not into or len(cells.get((x + i, y) if across else (x, y + i), ())) > 1:
                 continue
             if lexicon is None:
                 path = Path(__file__).resolve().parent / "data" / "lexicon.tsv"
                 lexicon = {line.split("\t")[0] for line in path.read_text(encoding="utf-8").splitlines()}
-            rivals += [w for w in (answer[:i] + c + answer[i + 1:] for c in "ABCDEFGHIJKLMNOPQRSTUVWXYZ")
+            rivals += [w for w in (answer[:i] + c + answer[i + 1:] for c in into)
                        if w != answer and w in lexicon and w not in kept]
         if rivals:
             problems.append(
                 f"{eid}: the clue swaps a letter, and {answer} may be the word before the swap: "
-                f"{', '.join(rivals)} also fits every crossing. In \"A replacing B\" B goes out, A comes in, and "
-                f"the definition is of the word that results. Reparse it; if {answer} is that result, keep it and add "
+                f"{', '.join(rivals)} also fits every crossing. In \"A replacing B\" B goes out, A comes in; "
+                f"\"changing sides\" (or hands) turns an R into L or an L into R. Either way the definition is of the "
+                f"word that results, not the one the swap starts from. Reparse it; if {answer} is that result, keep it and add "
                 f'"notSwap": "{",".join(rivals)}" to the entry')
     return problems
 
