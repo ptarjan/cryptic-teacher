@@ -458,5 +458,18 @@ check("measured count-short stamped not due", False, gj.lost_short_due({**_short
 check("measured count-short whole not due", False, gj.lost_short_due({**_short, "whole": True}))
 check("other blank not count-short", False, gj.lost_short_due({**_short, "why": {"5-down": "no clue read for it"}}))
 
+# RUNS_CUT: a clue run on into another light's (number and count lost) is cut where the write gate refuses it (timesjumbo-321)
+_runs = {"34-across": ("Lunar being is absurd phenomenon to interest astronomers, Not following the pop charts?", "9", None),
+         "37-across": ("Not following the pop charts?", "7", None),
+         "1-across": ("St. George's Day, 1564.", "4", None), "5-down": ("St. George's Day, 1918.", "4", None)}
+_cut = gj.runs_cut(_runs)
+check("the run-on clue ends before the next one", "Lunar being is absurd phenomenon to interest astronomers", _cut["34-across"][0])
+check("the clues the gate passes are left", True, all(_cut[k] == _runs[k] for k in ("37-across", "1-across", "5-down")))
+_figs = {"59-across": ("Woman, deceptively fleeced 67, 2, Note central to Purcell", "7", None), "60-across": ("Note central to Purcell", "1", None)}
+check("a cut ending on figures (a garbled count) is not made", _figs, gj.runs_cut(_figs))
+check("a listed page read before PROVED_FIX is due", True, gj.proved_due({"file": "GALE_EX1200441208.pdf", "whole": True, "refusedWrite": "x"}))
+check("a stamped page is not", False, gj.proved_due({"file": "GALE_EX1200441208.pdf", "provedFix": gj.PROVED_FIX}))
+check("an unlisted page is not", False, gj.proved_due({"file": "x"}))
+
 print("FAILED" if fails else "all ok")
 sys.exit(1 if fails else 0)

@@ -251,8 +251,9 @@ def parse(text, per_list=False):
     return parsed, None
 
 
-#: A line that starts a clue: its number, then its words.
-LINE_CLUE = re.compile(r"^\W{0,2}(\d{1,2})\W{0,2}\s+(\S.*)$")
+#: A line that starts a clue: its number, then its words. "(10, two words)" alone on a line is the count of the clue
+#: above, no clue 10 (it stopped gale_listener.column_top short of the second column's first clue).
+LINE_CLUE = re.compile(r"^(?!\W{0,2}\d{1,2}\s*[,.]\s*\w{3,5}\s+words\b)\W{0,2}(\d{1,2})\W{0,2}\s+(\S.*)$")
 #: A note the list prints in the bracket of a light's number or count, saying
 #: how its answer is entered: "rev.", "anag.", "reversed", a direction letter
 #: in square brackets ("[R]", its closing one sometimes read "l"), "in 5"

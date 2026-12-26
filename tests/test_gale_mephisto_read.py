@@ -719,4 +719,21 @@ check("an incomplete page read before LISTS_READ is due", [True, False, False, F
       [gm.lists_due(r) for r in (_lr, {**_lr, "listsRead": gm.LISTS_READ}, {**_lr, "whole": True}, {**_lr, "refused": "x"})])
 
 print("FAILED" if fails else "all ok")
+# column_stop_cut: the left column's lines level with and under last week's answers' heading in the right column stay in
+# the cut (32-across under it), down to the Down heading; a left column with no clue there leaves the cut as it was
+import gale_listener as _gl
+_stop = (500, 1000, 600, 1020, "Solution")
+_left = [(100, 996, 300, 1016, "kingdom (7)"), (100, 996, 130, 1016, "16"), (135, 996, 200, 1016, "across"), (100, 1028, 130, 1048, "32"), (140, 1028, 300, 1048, "In retrospect"),
+         (100, 1060, 300, 1080, "cause suspension (7)"), (100, 1092, 180, 1112, "Down")]
+check("the cut runs on down the left column to its Down heading", ((90, 100, 900, 1090), [(490, 990, 900, 1090)]),
+      gm.column_stop_cut(_left + [_stop], _stop, (90, 100, 900, 1000), 20, _gl))
+check("no clue under the heading: the cut as it was", ((90, 100, 900, 1010), []),
+      gm.column_stop_cut([(100, 1004, 300, 1024, "Chess notes"), _stop], _stop, (90, 100, 900, 1000), 20, _gl))
+
+# column_foot_due: a listed page left incomplete is due once; a whole or restamped one is not
+_row = {"file": "GALE_FP1802762274.pdf", "version": gm.VERSION, "blank": ["27-across"]}
+check("a listed page is due", True, gm.column_foot_due(_row))
+check("stamped, whole and unlisted ones are not", [False] * 3,
+      [gm.column_foot_due({**_row, **x}) for x in ({"columnFoot": 1}, {"whole": True}, {"file": "other.pdf"})])
+
 sys.exit(1 if fails else 0)

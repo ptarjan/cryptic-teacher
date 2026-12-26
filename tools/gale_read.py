@@ -1,0 +1,321 @@
+"""What the readers of saved Gale pages share (gale_jumbo_read, gale_mephisto_read, gale_tls_read; gale_listener where its
+pages are the Times'): one copy, so a fix reaches every reader. What differs by paper (its citation's words, how its lists
+and grid are cut, what each fix stamp re-dues) stays in the paper's own module and comes here as an argument.
+"""
+import contextlib
+import datetime
+import json
+import re
+import signal
+import sys
+from pathlib import Path
+import file_archive_org_puzzles as fa
+import gale_inbox as gi
+import scan_queue
+
+
+# ------------------------------------------------------------ the citation
+
+def cited(cite, pattern):
+    """(title, date) of the Gale citation `cite` ('"Answers." Times, 15 Nov. 2014, p. 152'), or None when it is not of the
+    paper `pattern` names (groups: title, day, month, year)."""
+    m = pattern.search(re.sub(r"\s+", " ", cite or ""))
+    if not m:
+        return None
+    return m.group(1).strip(), datetime.date(int(m.group(4)), gi.MONTHS[m.group(3)[:3].lower()], int(m.group(2)))
+
+
+def figure(text, numbers):
+    """The number `text` spells ("1,033"), or None when the paper printed none such (`numbers`, a range)."""
+    n = int(re.sub(r"\D", "", text or "") or 0)
+    return n if n in numbers else None
+
+
+def cite_of(cite, pattern, numbered, number=int):
+    """(number or None, date) a page's citation gives, or None: `numbered` finds the number in its title, `number` reads it."""
+    got = cited(cite, pattern)
+    if got is None:
+        return None
+    n = numbered.search(got[0])
+    return (number(n.group(1)) if n else None), got[1]
+
+
+# ------------------------------------------------------------ the saved pages and the ledger
+
+def page_files(saved):
+    """The PDFs saved in the folder `saved`, by name; [] when it is not there."""
+    d = Path(saved)
+    return sorted(p for p in d.iterdir() if p.suffix.lower() == ".pdf" and p.is_file()
+                  and not p.name.startswith(".")) if d.is_dir() else []
+
+
+def load_rows(path, key="file"):
+    """{row[key]: its last row} of the ledger at `path` (scan_queue.ledger_rows)."""
+    return scan_queue.ledger_rows(Path(path), key)
+
+
+def append_row(path, row):
+    """Add `row` to the ledger at `path`, under its lock and the VLM rule (scan_queue.append): a read that lost the VLM it
+    wanted leaves no row, so the page stays due."""
+    scan_queue.append(Path(path), [row])
+
+
+# ------------------------------------------------------------ which row stands, and why a page is read again
+
+#: A page whose read crashed this many times is left as refused (a page that always raises).
+CRASH_LIMIT = 3
+#: CRASH_FIX 1: a crash row is a statement about the code that crashed. gale_listener.tesseract_safe (a tesseract killed
+#: by a signal, e.g. -8 SIGFPE on a thin sliver, is retried at other psm/bands) landed after pages hit CRASH_LIMIT, so a
+#: failed row without this stamp is due again (standing) with a fresh CRASH_LIMIT of attempts (only rows stamped at
+#: the current CRASH_FIX count). Bump it when a crash is fixed. 2: gale_listener.read_words_safe (the READERS loop and
+#: read_box read through ocr_clues.read_words, a path tesseract_safe never covered: pages re-crashed at CRASH_FIX 1).
+#: 3: gale_tls_read.row_of_columns breaks a set of columns wider than tesseract's 32767 px into rows ("Image too large: (34008, 896)").
+#: 4: gale_listener.tesseract_safe and read_words_safe read a picture over that width in parts, whichever code built it.
+#: 5: gale_listener.times_read refuses a page no block was cut on ("list index out of range").
+CRASH_FIX = 5
+
+
+#: A read the VLM's outage cut short is a deferral, never a crash: the page stays due, uncounted (rows written before
+#: the readers re-raised it read "crashed: Down: ...").
+DOWN_ROW = "crashed: Down:"
+
+
+def down_row(row):
+    return bool(row) and str(row.get("failed") or "").startswith(DOWN_ROW)
+
+
+def crash_attempts(row):
+    """The crashed attempts of `row` made at the current CRASH_FIX (older code's crashes and a VLM outage's row count
+    for nothing)."""
+    if down_row(row):
+        return 0
+    return (row or {}).get("attempts", 0) if (row or {}).get("crashFix") == CRASH_FIX else 0
+
+
+def standing(row, version):
+    """Whether a ledger row is a verdict of the reading at `version`: not a VLM outage's, nor a crash with attempts left
+    or of an older CRASH_FIX. What a fix stamp re-dues of these is each paper's read_done."""
+    return bool(row) and not down_row(row) and row.get("version") == version and not (
+        row.get("failed") and (row.get("attempts", 1) < CRASH_LIMIT or row.get("crashFix") != CRASH_FIX))
+
+
+#: UNREADABLE_FIX 1: a page with a clue read on every light, one of them (ocr_clues.suspect, ocr_clues' faults) text no
+#: write may hold, was refused whole. That clue is filed missing and the rest files (unreadable_blanked), as the edition
+#: filer files a clue the write gate refuses (scan_queue.file_puzzle `blank_flawed`); the doubtful text is never filed.
+UNREADABLE_FIX = 1
+UNREADABLE_REASON = "left unfiled for a doubtful clue before its fix"
+
+
+def unreadable_blanked(puzzle):
+    """(`puzzle` with each clue fa.complete refuses filed missing, those lights) when those clues are all that keeps
+    it from whole: every light has text, and the rest is complete and holds no clue twice. Else (None, [])."""
+    def lid(e):
+        return f"{e.get('number')}-{e.get('direction')}"
+    def words(e):
+        return ((e.get("clue") or {}).get("text") or "").strip()
+    entries = puzzle["entries"]
+    if not all(words(e) for e in entries):
+        return None, []
+    bad = {lid(e) for e in entries
+           if fa.suspect(words(e), printed=(e.get("clue") or {}).get("asPrinted") or ())} | set(fa.faults(puzzle))
+    if not bad or len(bad) >= len(entries):
+        return None, []
+    import fetch_puzzle
+    out = fetch_puzzle.blank_lights(puzzle, bad)
+    rest = {**out, "entries": [e for e in out["entries"] if lid(e) not in bad]}
+    if fa.faults(out) or not fa.complete(rest) or fa.read_twice(out):
+        return None, []
+    return out, sorted(bad)
+
+
+def file_unreadable(puzzle, verdict, tool, target):
+    """File `puzzle` (a reading not whole) at `target` with its doubtful clues missing (unreadable_blanked), the lights
+    noted on `verdict` as `unreadable`. A file already there is left alone: a reading short of a clue mends none."""
+    from fetch_puzzle import write_puzzle_file
+    blanked, lights = unreadable_blanked(puzzle)
+    if not lights:
+        return
+    verdict["unreadable"] = lights
+    if target.exists():
+        verdict["skip"] = "already held"
+        return
+    target.parent.mkdir(parents=True, exist_ok=True)
+    scan_queue.file_puzzle(write_puzzle_file, tool, target, blanked, verdict, blank_flawed=True)
+
+
+def unreadable_due(row):
+    """Whether a ledger row is a page left unfiled with no blank light and a clue no write may hold (its `unfit` or
+    `unwhole`), read before UNREADABLE_FIX."""
+    return bool(row) and row.get("unreadableFix", 0) < UNREADABLE_FIX and not row.get("whole") \
+        and not row.get("wrote") and not row.get("refused") and not row.get("failed") and not row.get("blank") \
+        and bool(row.get("unfit") or (row.get("unwhole") or {}).get("suspects") or (row.get("unwhole") or {}).get("faults"))
+
+
+NEVER_READ = "never read (Gale fetch)"
+#: The reason a page read at its reader's VERSION is planned under when a fix's stamp re-dues it: the Listener pool's
+#: fix-reread reason (gale_listener.SHORT). Under NEVER_READ such pages fell under edition_queue.LOW_YIELD, which starts none
+#: while the VLM has a backlog: 11-28 17:18 to 11-29 12:40 local no Mephisto page started, so no stamped fix was ever read again.
+STAMP_REREAD = "refused clues-short before its fix"
+
+
+def due_reason(row, version):
+    """Why a page not done is read: NEVER_READ for one with no ledger row, an older version's or a crash's (the whole page
+    unread at present code); STAMP_REREAD for one read at `version` that a fix stamp (CRASH_FIX too) re-dues."""
+    if not row or row.get("version") != version:
+        return NEVER_READ
+    if unreadable_due(row):
+        return UNREADABLE_REASON
+    if not row.get("failed") or row.get("crashFix") != CRASH_FIX or down_row(row):
+        return STAMP_REREAD
+    return NEVER_READ
+
+
+def plan_pages(prefix, pages, done, reason):
+    """One unit per saved page of `pages` (paths) not `done(name)`, newest first, each planned under `reason(name)`."""
+    todo = sorted((p for p in pages if not done(p.name)), key=lambda p: p.stat().st_mtime, reverse=True)
+    return [{"rel": prefix + p.name, "rank": fa.RANKS[r], "reason": r, "needs": []} for p in todo for r in (reason(p.name),)]
+
+
+# ------------------------------------------------------------ one page's unit
+
+def unit_name(rel, prefix):
+    """The page a unit's rel ("jumbo:NAME", or NAME by hand) names."""
+    return rel[len(prefix):] if rel.startswith(prefix) else rel
+
+
+def file_whole(puzzle, verdict, tool, target, mend=None):
+    """File the whole `puzzle` at `target`. A held file is not written over: `mend(old, puzzle, verdict)`, where the paper has
+    one, sets its faulty clues from this reading and returns the lights changed (the verdict's "corrected")."""
+    from fetch_puzzle import write_puzzle_file
+    if not target.exists():
+        target.parent.mkdir(parents=True, exist_ok=True)
+        scan_queue.file_puzzle(write_puzzle_file, tool, target, puzzle, verdict)
+        return
+    old = json.loads(target.read_text()) if mend else None
+    fixed = mend(old, puzzle, verdict) if mend else None
+    if fixed and scan_queue.file_puzzle(write_puzzle_file, tool, target, old, verdict):
+        verdict["corrected"] = fixed
+    else:
+        verdict["skip"] = "already held"
+
+
+def read_unit(name, before, read, append, version, tool, series, row, mend=None):
+    """Read the page `name` (its last ledger row `before`): `read()` gives (verdict, puzzle or None). A whole puzzle is filed
+    (file_whole), one short of a doubtful clue only is filed without it (file_unreadable), and `row(verdict)`, the verdict with
+    the paper's stamps, goes to `append`. A raise is a crash row, the page due again until CRASH_LIMIT of them; the VLM
+    going down is neither (scan_queue.vlm_down): nothing is recorded. Returns "read" or "failed"."""
+    from fetch_puzzle import puzzle_path
+    try:
+        verdict, puzzle = read()
+    except Exception as e:  # any raise: the page stays due (standing) until CRASH_LIMIT attempts
+        if scan_queue.vlm_down(e):
+            raise  # the VLM is down: a deferral, nothing recorded
+        attempts = crash_attempts(before) + 1
+        verdict = {"file": name, "failed": f"crashed: {type(e).__name__}: {e}", "attempts": attempts}
+        print(verdict["failed"], file=sys.stderr)
+        append({**verdict, "crashFix": CRASH_FIX, "version": version if attempts >= CRASH_LIMIT else None})
+        return "failed"
+    if verdict.get("failed"):  # the reader's own word that there is no page to read
+        append({**verdict, "crashFix": CRASH_FIX, "version": version})
+        return "failed"
+    scan_queue.vlm_guard(f"{name} row")  # a read the VLM spooled or lost is deferred before anything is filed
+    if puzzle is not None:
+        target = puzzle_path(series, verdict["number"])
+        if verdict.get("whole"):
+            file_whole(puzzle, verdict, tool, target, mend)
+        else:
+            file_unreadable(puzzle, verdict, tool, target)
+    append(row(verdict))
+    print(json.dumps(verdict))
+    return "read"
+
+
+# ------------------------------------------------------------ one puzzle's solution unit
+
+#: A solution unit stops itself after this long (the queue kills one at 1,800 s and records nothing).
+UNIT_SECONDS = 1200
+
+
+class UnitTimeout(Exception):
+    pass
+
+
+@contextlib.contextmanager
+def deadline(seconds):
+    """Raise UnitTimeout in the running code after `seconds` (SIGALRM; no deadline off the main thread)."""
+    def fire(signum, frame):
+        raise UnitTimeout(f"over {seconds} s")
+    try:
+        before = signal.signal(signal.SIGALRM, fire)
+    except ValueError:  # not the main thread
+        yield
+        return
+    signal.alarm(seconds)
+    try:
+        yield
+    finally:
+        signal.alarm(0)
+        signal.signal(signal.SIGALRM, before)
+
+
+def write_solved(target, old, new, tool):
+    """Write `new` (the held puzzle `old` with answers read) at `target`: None, or why it was refused (a provenance fault
+    `old` did not have, or the write gate's word: the file stands as held)."""
+    import copy
+    import provenance
+    from fetch_puzzle import write_puzzle_file
+    before = provenance.check(old)
+    try:
+        stamped = provenance.stamp(copy.deepcopy(new), (old.get("source") or {}).get("acquiredBy") or tool)
+    except ValueError as e:
+        return f"provenance: {e}"
+    faults = [f for f in provenance.check(stamped) if f not in before]
+    if faults:
+        return f"provenance: {faults[0]}"
+    try:
+        write_puzzle_file(target, new, generator=tool)
+    except Exception as e:  # the write gate's refusal
+        return f"write refused: {type(e).__name__}: {e}"
+    return None
+
+
+def take_solution(verdict, last, todo, solve, target, old, tool, judge=None, note=None):
+    """Fill the solved row `verdict` from `solve()` ((finding, the puzzle with its answers or None), over the pages `todo`)
+    and write the puzzle at `target`. `last` is the puzzle's row before, `judge(new, finding)` a paper's own refusal of the
+    answers (None when they stand), `note` what it adds to every finding. A raise or the deadline is a crash: no verdict,
+    so the row has no version and the puzzle stays due, until CRASH_LIMIT attempts. Returns the puzzle written, or None."""
+    try:
+        with deadline(UNIT_SECONDS):
+            found, new = solve()
+    except Exception as e:  # any raise (or the deadline): a bad page is a verdict
+        found, new = {"tried": todo, "refused": f"crashed: {type(e).__name__}: {e}"}, None
+        print(found["refused"], file=sys.stderr)
+    found.update(note or {})
+    verdict.update(found)
+    verdict["tried"] = sorted(set(found.get("tried") or ()) | set(last.get("tried") or ()))
+    if new is not None:
+        refused = (judge(new, found) if judge else None) or write_solved(target, old, new, tool)
+        if refused:
+            verdict["refused"] = refused
+            new = None
+        else:
+            verdict["wrote"] = True
+    if str(verdict.get("refused", "")).startswith("crashed"):
+        verdict["attempts"] = (last.get("attempts") or 0) + 1
+        if verdict["attempts"] < CRASH_LIMIT:
+            verdict.pop("version")
+    return new
+
+
+# ------------------------------------------------------------ the clue columns
+
+def lined_up(xs, step, least):
+    """The runs of `least` or more of the positions `xs`, each within `step` of the one before: where clue numbers line up,
+    a column's left edge."""
+    runs = []
+    for x in sorted(xs):
+        if runs and x - runs[-1][-1] <= step:
+            runs[-1].append(x)
+        else:
+            runs.append([x])
+    return [r for r in runs if len(r) >= least]

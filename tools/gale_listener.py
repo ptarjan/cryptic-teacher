@@ -68,6 +68,7 @@ from pathlib import Path
 import archive_org_listener as al
 import file_archive_org_puzzles as fa
 import gale_inbox as gi
+import gale_read
 import listener_puzzles as lp
 import media_manifest as mm
 import clue_text
@@ -428,11 +429,7 @@ def cited_day(cite):
 def times_cited(cite):
     """(number or None, date) a Times page's citation gives (TIMES_CITED),
     or None when it is no Times citation."""
-    m = TIMES_CITED.search(re.sub(r"\s+", " ", cite or ""))
-    if not m:
-        return None
-    n = TIMES_NUMBER.search(m.group(1))
-    return n and num(n.group(1)), datetime.date(int(m.group(4)), gi.MONTHS[m.group(3)[:3].lower()], int(m.group(2)))
+    return gale_read.cite_of(cite, TIMES_CITED, TIMES_NUMBER, num)
 
 
 def is_times(path):

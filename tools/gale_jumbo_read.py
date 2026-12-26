@@ -36,7 +36,10 @@ from pathlib import Path
 import dashes
 import downloads
 import gale_inbox as gi
+import gale_read
 import file_archive_org_puzzles as fa
+
+from gale_read import CRASH_FIX, CRASH_LIMIT, STAMP_REREAD, crash_attempts, down_row, file_unreadable, unreadable_due  # noqa: F401 (tests name them here)
 
 TOOLS = Path(__file__).resolve().parent
 ROOT = TOOLS.parent
@@ -96,79 +99,30 @@ FIT_FIX = 1
 
 
 def figure(text):
-    n = int(re.sub(r"\D", "", text or "") or 0)
-    return n if n in NUMBERS else None
+    return gale_read.figure(text, NUMBERS)
 
 
 def cite_of(cite):
     """(number or None, date) the page's citation gives, or None."""
-    m = CITED.search(re.sub(r"\s+", " ", cite or ""))
-    if not m:
-        return None
-    n = CITED_NUMBER.search(m.group(1))
-    day = datetime.date(int(m.group(4)), gi.MONTHS[m.group(3)[:3].lower()], int(m.group(2)))
-    return (figure(n.group(1)) if n else None), day
+    return gale_read.cite_of(cite, CITED, CITED_NUMBER, figure)
 
 
 def page_files(saved=SAVED):
-    d = Path(saved)
-    return sorted(p for p in d.iterdir() if p.suffix.lower() == ".pdf" and p.is_file()
-                  and not p.name.startswith(".")) if d.is_dir() else []
+    return gale_read.page_files(saved)
 
 
 def load_ledger(store=STORE):
-    out = {}
-    path = Path(store) / LEDGER
-    if path.exists():
-        for line in path.read_text().splitlines():
-            try:
-                row = json.loads(line)
-            except ValueError:
-                continue
-            out[row["file"]] = row
-    return out
+    return gale_read.load_rows(Path(store) / LEDGER)
 
 
 def append_row(row, store=STORE):
-    Path(store).mkdir(parents=True, exist_ok=True)
-    with open(Path(store) / LEDGER, "a") as f:
-        f.write(json.dumps(row) + "\n")
-
-
-#: A page whose read crashed this many times is left as refused (a page that always raises).
-CRASH_LIMIT = 3
-#: CRASH_FIX 1: a crash row is a statement about the code that crashed. gale_listener.tesseract_safe (a tesseract killed
-#: by a signal, e.g. -8 SIGFPE on a thin sliver, is retried at other psm/bands) landed after pages hit CRASH_LIMIT, so a
-#: failed row without this stamp is due again (read_done) with a fresh CRASH_LIMIT of attempts (only rows stamped at
-#: the current CRASH_FIX count). Bump it when a crash is fixed. 2: gale_listener.read_words_safe (the READERS loop and
-#: read_box read through ocr_clues.read_words, a path tesseract_safe never covered: pages re-crashed at CRASH_FIX 1).
-#: 3: gale_tls_read.row_of_columns breaks a set of columns wider than tesseract's 32767 px into rows ("Image too large: (34008, 896)").
-#: 4: gale_listener.tesseract_safe and read_words_safe read a picture over that width in parts, whichever code built it.
-#: 5: gale_listener.times_read refuses a page no block was cut on ("list index out of range").
-CRASH_FIX = 5
-
-
-#: A read the VLM's outage cut short is a deferral, never a crash: the page stays due, uncounted (rows written before
-#: the readers re-raised it read "crashed: Down: ...").
-DOWN_ROW = "crashed: Down:"
-
-
-def down_row(row):
-    return bool(row) and str(row.get("failed") or "").startswith(DOWN_ROW)
-
-
-def crash_attempts(row):
-    """The crashed attempts of `row` made at the current CRASH_FIX (older code's crashes and a VLM outage's row count
-    for nothing)."""
-    if down_row(row):
-        return 0
-    return (row or {}).get("attempts", 0) if (row or {}).get("crashFix") == CRASH_FIX else 0
+    gale_read.append_row(Path(store) / LEDGER, row)
 
 
 def read_done(row):
     """Whether a ledger row is a verdict of this VERSION: a crashed attempt (a "failed" row, no
     version while under CRASH_LIMIT) is not, so the page comes back as due."""
-    if down_row(row) or unreadable_due(row):
+    if down_row(row) or unreadable_due(row) or proved_due(row):
         return False
     if row and row.get("refused") == NO_NUMBER and row.get("numbered") != NUMBER_FIX:
         return False  # refused before the number reading was mended (NUMBER_FIX)
@@ -226,8 +180,7 @@ def read_done(row):
         return False  # a clue read off the print by eye was filed after the page's last read (PRINT_FIX)
     if mask_due(row):
         return False  # read before a column of the Concise's clues laid on the Jumbo's lights was blanked off the page (MASK_FIX)
-    return bool(row) and row.get("version") == VERSION and not (
-        row.get("failed") and (row.get("attempts", 1) < CRASH_LIMIT or row.get("crashFix") != CRASH_FIX))
+    return gale_read.standing(row, VERSION)
 
 
 #: PICK_FIX 1: a Times Jumbo page prints the Times2 Concise's lists as well (862, 820, 798, 1012, 871, 896, 885, 928, 949's
@@ -247,10 +200,7 @@ def pick_names():
     """The bare GALE_*.pdf names PICK_FIX is due on (PICK_FILE; none when it is missing)."""
     global _PICK_NAMES
     if _PICK_NAMES is None:
-        try:
-            _PICK_NAMES = frozenset(json.loads(PICK_FILE.read_text()))
-        except (OSError, ValueError):
-            _PICK_NAMES = frozenset()
+        _PICK_NAMES = gi.committed_names(PICK_FILE)
     return _PICK_NAMES
 
 
@@ -273,10 +223,7 @@ def number_names():
     """The bare GALE_*.pdf names NUMBER_GRID is due on (NUMBER_FILE; none when it is missing)."""
     global _NUMBER_NAMES
     if _NUMBER_NAMES is None:
-        try:
-            _NUMBER_NAMES = frozenset(json.loads(NUMBER_FILE.read_text()))
-        except (OSError, ValueError):
-            _NUMBER_NAMES = frozenset()
+        _NUMBER_NAMES = gi.committed_names(NUMBER_FILE)
     return _NUMBER_NAMES
 
 
@@ -296,10 +243,7 @@ _MASK_NAMES = None
 def mask_names():
     global _MASK_NAMES
     if _MASK_NAMES is None:
-        try:
-            _MASK_NAMES = frozenset(json.loads(MASK_FILE.read_text()))
-        except (OSError, ValueError):
-            _MASK_NAMES = frozenset()
+        _MASK_NAMES = gi.committed_names(MASK_FILE)
     return _MASK_NAMES
 
 
@@ -600,10 +544,7 @@ def lost_short_names():
     """The bare GALE_*.pdf names LOST_SHORT is due on (LOST_SHORT_FILE; none when it is missing)."""
     global _LOST_SHORT_NAMES
     if _LOST_SHORT_NAMES is None:
-        try:
-            _LOST_SHORT_NAMES = frozenset(json.loads(LOST_SHORT_FILE.read_text()))
-        except (OSError, ValueError):
-            _LOST_SHORT_NAMES = frozenset()
+        _LOST_SHORT_NAMES = gi.committed_names(LOST_SHORT_FILE)
     return _LOST_SHORT_NAMES
 
 
@@ -773,10 +714,7 @@ def opens_fix_names():
     """The bare GALE_*.pdf names OPENS_FIX is due on (OPENS_FIX_FILE; none when it is missing)."""
     global _OPENS_FIX_NAMES
     if _OPENS_FIX_NAMES is None:
-        try:
-            _OPENS_FIX_NAMES = frozenset(json.loads(OPENS_FIX_FILE.read_text()))
-        except (OSError, ValueError):
-            _OPENS_FIX_NAMES = frozenset()
+        _OPENS_FIX_NAMES = gi.committed_names(OPENS_FIX_FILE)
     return _OPENS_FIX_NAMES
 
 
@@ -803,10 +741,7 @@ def hang_fix_names():
     """The bare GALE_*.pdf names HANG_FIX is due on (HANG_FIX_FILE; none when it is missing)."""
     global _HANG_FIX_NAMES
     if _HANG_FIX_NAMES is None:
-        try:
-            _HANG_FIX_NAMES = frozenset(json.loads(HANG_FIX_FILE.read_text()))
-        except (OSError, ValueError):
-            _HANG_FIX_NAMES = frozenset()
+        _HANG_FIX_NAMES = gi.committed_names(HANG_FIX_FILE)
     return _HANG_FIX_NAMES
 
 
@@ -818,10 +753,7 @@ def vlm_all_names():
     """The bare GALE_*.pdf names VLM_ALL_FIX is due on (VLM_ALL_FILE; none when it is missing)."""
     global _VLM_ALL_NAMES
     if _VLM_ALL_NAMES is None:
-        try:
-            _VLM_ALL_NAMES = frozenset(json.loads(VLM_ALL_FILE.read_text()))
-        except (OSError, ValueError):
-            _VLM_ALL_NAMES = frozenset()
+        _VLM_ALL_NAMES = gi.committed_names(VLM_ALL_FILE)
     return _VLM_ALL_NAMES
 
 
@@ -831,22 +763,10 @@ def vlm_cap(agreed, lights):
     return max(lights, VLM_BLANKS) if lights and agreed >= LISTS_FOUND * lights else VLM_BLANKS
 
 
-#: The reason plan_pages gives a page read at VERSION that a fix stamp (OPENS_FIX, VLM_ALL_FIX) re-dues: the
-#: Listener pool's fix-reread reason (gale_listener.SHORT). Under "never read (Gale fetch)" such pages fell under
-#: edition_queue.LOW_YIELD, which starts none while the VLM has a backlog (as gale_mephisto_read.STAMP_REREAD).
-STAMP_REREAD = "refused clues-short before its fix"
-
-
 def due_reason(row):
-    """Why plan_pages reads a page: "never read (Gale fetch)" for one with no ledger row, an older VERSION's or a
-    crash's; STAMP_REREAD for one read at VERSION that a fix stamp re-dues."""
-    if row and row.get("asked"):
-        return ASKED_REASON  # a re-read asked for (request_page): not the low-yield Gale-fetch reason, and read first
-    if row and row.get("version") == VERSION and unreadable_due(row):
-        return UNREADABLE_REASON
-    if row and row.get("version") == VERSION and (not row.get("failed") or row.get("crashFix") != CRASH_FIX or down_row(row)):
-        return STAMP_REREAD
-    return "never read (Gale fetch)"
+    """Why plan_pages reads a page: ASKED_REASON for a re-read asked for (request_page: not the low-yield Gale-fetch
+    reason, and read first), else gale_read.due_reason."""
+    return ASKED_REASON if row and row.get("asked") else gale_read.due_reason(row, VERSION)
 
 
 #: The reason of a page a re-read was asked of (fa's "annotation asked": evidence, rank 1, not low-yield).
@@ -882,11 +802,8 @@ def asked_units(store=STORE, why=None):
 
 def plan_pages(saved=SAVED, store=STORE):
     """One unit per saved page not read at VERSION (or whose last attempt crashed), newest first."""
-    done = load_ledger(store)
-    todo = [p for p in page_files(saved) if not read_done(done.get(p.name))]
-    todo.sort(key=lambda p: p.stat().st_mtime, reverse=True)
-    return [{"rel": PREFIX + p.name, "rank": fa.RANKS[r], "reason": r, "needs": []}
-            for p in todo for r in (due_reason(done.get(p.name)),)]
+    rows = load_ledger(store)
+    return gale_read.plan_pages(PREFIX, page_files(saved), lambda n: read_done(rows.get(n)), lambda n: due_reason(rows.get(n)))
 
 
 def plan(saved=SAVED, store=STORE, solutions=SOLUTIONS, docs=DOCS):
@@ -903,10 +820,7 @@ TITLES = "solution_titles.json"
 
 def citation(cite):
     """(title, date) of a Gale citation ('"Answers." Times, 15 Nov. 2014, p. 152'), or None."""
-    m = CITED.search(re.sub(r"\s+", " ", cite or ""))
-    if not m:
-        return None
-    return m.group(1).strip(), datetime.date(int(m.group(4)), gi.MONTHS[m.group(3)[:3].lower()], int(m.group(2)))
+    return gale_read.cited(cite, CITED)
 
 
 def title_number(title):
@@ -993,22 +907,11 @@ def solution_files(folder=SOLUTIONS, docs=DOCS, store=None):
 
 
 def load_solved(store=STORE):
-    out = {}
-    path = Path(store) / SOLVED
-    if path.exists():
-        for line in path.read_text().splitlines():
-            try:
-                row = json.loads(line)
-            except ValueError:
-                continue
-            out[row["number"]] = row
-    return out
+    return gale_read.load_rows(Path(store) / SOLVED, "number")
 
 
 def append_solved(row, store=STORE):
-    Path(store).mkdir(parents=True, exist_ok=True)
-    with open(Path(store) / SOLVED, "a") as f:
-        f.write(json.dumps(row) + "\n")
+    gale_read.append_row(Path(store) / SOLVED, row)
 
 
 def candidates(row, files):
@@ -1165,10 +1068,7 @@ def tie_numbers():
     two grids of one size: read once before the tie was told apart)."""
     global _TIE_NUMBERS
     if _TIE_NUMBERS is None:
-        try:
-            _TIE_NUMBERS = frozenset(json.loads(TIE_FILE.read_text()))
-        except (OSError, ValueError):
-            _TIE_NUMBERS = frozenset()
+        _TIE_NUMBERS = gi.committed_names(TIE_FILE)
     return _TIE_NUMBERS
 
 
@@ -1271,9 +1171,7 @@ def solve_puzzle(old, names, solutions=SOLUTIONS, store=STORE, finder=None, read
 def solve_unit(rel, store=STORE, solutions=SOLUTIONS, docs=DOCS):
     """Take the solution page's answers into the filed puzzle `rel` ("jumbo:solution:N") names; the
     solved ledger row appended. Returns "read" or "current"."""
-    from fetch_puzzle import puzzle_path, read_puzzle_file, write_puzzle_file
-    import provenance
-    import copy
+    from fetch_puzzle import puzzle_path, read_puzzle_file
     n = int(rel[len(SOLUTION_PREFIX):])
     row = next((r for r in filed_rows(store) if r["number"] == n), None)
     names = candidates(row, solution_files(solutions, docs, store)) if row else []
@@ -1288,34 +1186,10 @@ def solve_unit(rel, store=STORE, solutions=SOLUTIONS, docs=DOCS):
     if old is None or (old.get("source") or {}).get("acquiredBy") != TOOL:
         verdict.update(tried=names, refused="the puzzle is not held as this tool filed it")
     else:
-        try:
-            found, new = solve_puzzle(old, todo, solutions, store, retake=retake, replace=0 < last.get("version", 0) < SOLVED_VERSION)
-        except Exception as e:  # any raise: a bad page is a verdict
-            found, new = {"tried": todo, "refused": f"crashed: {type(e).__name__}: {e}"}, None
-            print(found["refused"], file=sys.stderr)
-        verdict.update(found)
-        verdict["tried"] = sorted(set(found.get("tried") or ()) | set(last.get("tried") or ()))
-        if new is not None:
-            before = provenance.check(old)
-            try:
-                stamped = provenance.stamp(copy.deepcopy(new), old["source"]["acquiredBy"])
-            except ValueError as e:
-                stamped = None
-                verdict["refused"] = f"provenance: {e}"
-            if stamped is not None:
-                faults = [f for f in provenance.check(stamped) if f not in before]
-                if faults:
-                    verdict["refused"] = f"provenance: {faults[0]}"
-                else:
-                    try:
-                        # A retaken grid that replaces most held answers is refused here (check_rewrite): the verdict's "retaken"
-                        # lists it, to be checked against the print before its answers are withdrawn.
-                        write_puzzle_file(target, new, generator=TOOL)
-                        verdict["wrote"] = True
-                    except Exception as e:  # the write gate's refusal: the file stands as held
-                        verdict["refused"] = f"write refused: {type(e).__name__}: {e}"
-    if str(verdict.get("refused", "")).startswith("crashed"):
-        verdict.pop("version")  # a crash is no verdict: the puzzle stays due
+        # A retaken grid that replaces most held answers is refused by the write gate (check_rewrite): the verdict's "retaken"
+        # lists it, to be checked against the print before its answers are withdrawn.
+        gale_read.take_solution(verdict, last, todo, lambda: solve_puzzle(
+            old, todo, solutions, store, retake=retake, replace=0 < last.get("version", 0) < SOLVED_VERSION), target, old, TOOL)
     append_solved(verdict, store)
     print(json.dumps(verdict))
     return "read"
@@ -1564,10 +1438,7 @@ def cryptic_heads_names():
     """The bare GALE_*.pdf names CRYPTIC_HEADS_FIX is due on (CRYPTIC_HEADS_FILE; none when it is missing)."""
     global _CRYPTIC_HEADS_NAMES
     if _CRYPTIC_HEADS_NAMES is None:
-        try:
-            _CRYPTIC_HEADS_NAMES = frozenset(json.loads(CRYPTIC_HEADS_FILE.read_text()))
-        except (OSError, ValueError):
-            _CRYPTIC_HEADS_NAMES = frozenset()
+        _CRYPTIC_HEADS_NAMES = gi.committed_names(CRYPTIC_HEADS_FILE)
     return _CRYPTIC_HEADS_NAMES
 
 
@@ -1622,10 +1493,7 @@ def position_names():
     """The bare GALE_*.pdf names POSITION_FIX is due on (POSITION_FILE; none when it is missing)."""
     global _POSITION_NAMES
     if _POSITION_NAMES is None:
-        try:
-            _POSITION_NAMES = frozenset(json.loads(POSITION_FILE.read_text()))
-        except (OSError, ValueError):
-            _POSITION_NAMES = frozenset()
+        _POSITION_NAMES = gi.committed_names(POSITION_FILE)
     return _POSITION_NAMES
 
 
@@ -2473,14 +2341,7 @@ def numbers_of(located):
 def number_lefts(located, step=40, least=3):
     """The left edges of the clue columns: where lines opening on a number line up (gale_listener.column_lefts
     wants a stop after the number, which a Jumbo's lists do not print)."""
-    xs = sorted(w[0] for w in numbers_of(located))
-    runs = []
-    for x in xs:
-        if runs and x - runs[-1][-1] <= step:
-            runs[-1].append(x)
-        else:
-            runs.append([x])
-    return [min(r) - 15 for r in runs if len(r) >= least]
+    return [min(r) - 15 for r in gale_read.lined_up((w[0] for w in numbers_of(located)), step, least)]
 
 
 def vlm_strips(blocks, numbers, gl, lefts_of=None):
@@ -2557,6 +2418,46 @@ LABEL_TORN = re.compile(rf"(?:\(\s*(?:(?P<open>{_COUNT})\s*[,.]\s*)?{_COUNT_WORD
                         rf"|(?<![(\w,\-])(?:(?P<shut>{_COUNT})\s*[,.]\s*)?{_COUNT_WORDS}\s*\))\s*$", re.IGNORECASE)
 
 
+def runs_cut(laid):
+    """`laid` with each light the write gate would refuse for another light's clue (interleaved.interleaved_clues)
+    cut before that clue, where the gate's fault is that the two run together: ocr_clues.run_on finds the other
+    laid clue printed after a stop (its number and this one's count lost in the scan: timesjumbo-321's 34 across
+    ran on into 37 across, "... to interest astronomers, Not following the pop charts?"). A light the gate passes
+    is never touched, and a cut that leaves it still refused is not made."""
+    import interleaved
+    import ocr_clues
+    texts = {lid: t or "" for lid, (t, _, _) in laid.items()}
+    out = dict(laid)
+    for lid in interleaved.interleaved_clues(texts):
+        _, enum, group = laid[lid]
+        cut = ocr_clues.run_on(texts[lid], lid, laid)
+        if cut == texts[lid]:
+            continue
+        # the print opens a clue on a capital (or a quote, a figure), and a cut ending on figures is a garbled count
+        if texts[lid][len(cut):].lstrip()[:1].islower() or cut.rstrip(",; ")[-1:].isdigit():
+            continue
+        cut = cut.rstrip(",; ")
+        if lid not in interleaved.interleaved_clues({**texts, lid: cut}):
+            out[lid], texts[lid] = (cut, enum, group), cut
+    return out
+
+
+#: PROVED_FIX 1: due again, the pages in tools/data/gale_proved_whole.json, each proved on its cached readings to
+#: read whole and pass the gate's clue checks now. Among them pages read whole whose write the gate refused
+#: (refusedWrite): such a row was done for good, so no later fix of the readers ever reached it.
+PROVED_FIX = 1
+PROVED_FILE = Path(__file__).resolve().parent / "data" / "gale_proved_whole.json"
+_PROVED_NAMES = None
+
+
+def proved_due(row):
+    """Whether a ledger row is of a page of the PROVED_FIX list read before it."""
+    global _PROVED_NAMES
+    if _PROVED_NAMES is None:
+        _PROVED_NAMES = gi.committed_names(PROVED_FILE)
+    return bool(row) and not row.get("failed") and row.get("provedFix", 0) < PROVED_FIX and row.get("file") in _PROVED_NAMES
+
+
 def labels_cut(laid):
     """`laid` ({light: (text, count, group)}) with a torn count of words (LABEL_TORN) cut off each clue that pairs no
     bracket, its figures the count where the clue was laid none."""
@@ -2566,59 +2467,6 @@ def labels_cut(laid):
         if m and fa.ocr_clues.unpaired(text) is not None and (head := text[:m.start()].rstrip()):
             out[lid] = (head, enum or m.group("open") or m.group("shut"), group)
     return out
-
-
-#: UNREADABLE_FIX 1: a page with a clue read on every light, one of them (ocr_clues.suspect, ocr_clues' faults) text no
-#: write may hold, was refused whole. That clue is filed missing and the rest files (unreadable_blanked), as the edition
-#: filer files a clue the write gate refuses (scan_queue.file_puzzle `blank_flawed`); the doubtful text is never filed.
-UNREADABLE_FIX = 1
-UNREADABLE_REASON = "left unfiled for a doubtful clue before its fix"
-
-
-def unreadable_blanked(puzzle):
-    """(`puzzle` with each clue fa.complete refuses filed missing, those lights) when those clues are all that keeps
-    it from whole: every light has text, and the rest is complete and holds no clue twice. Else (None, [])."""
-    def lid(e):
-        return f"{e.get('number')}-{e.get('direction')}"
-    def words(e):
-        return ((e.get("clue") or {}).get("text") or "").strip()
-    entries = puzzle["entries"]
-    if not all(words(e) for e in entries):
-        return None, []
-    bad = {lid(e) for e in entries
-           if fa.suspect(words(e), printed=(e.get("clue") or {}).get("asPrinted") or ())} | set(fa.faults(puzzle))
-    if not bad or len(bad) >= len(entries):
-        return None, []
-    import fetch_puzzle
-    out = fetch_puzzle.blank_lights(puzzle, bad)
-    rest = {**out, "entries": [e for e in out["entries"] if lid(e) not in bad]}
-    if fa.faults(out) or not fa.complete(rest) or fa.read_twice(out):
-        return None, []
-    return out, sorted(bad)
-
-
-def file_unreadable(puzzle, verdict, tool, target):
-    """File `puzzle` (a reading not whole) at `target` with its doubtful clues missing (unreadable_blanked), the lights
-    noted on `verdict` as `unreadable`. A file already there is left alone: a reading short of a clue mends none."""
-    import scan_queue
-    from fetch_puzzle import write_puzzle_file
-    blanked, lights = unreadable_blanked(puzzle)
-    if not lights:
-        return
-    verdict["unreadable"] = lights
-    if target.exists():
-        verdict["skip"] = "already held"
-        return
-    target.parent.mkdir(parents=True, exist_ok=True)
-    scan_queue.file_puzzle(write_puzzle_file, tool, target, blanked, verdict, blank_flawed=True)
-
-
-def unreadable_due(row):
-    """Whether a ledger row is a page left unfiled with no blank light and a clue no write may hold (its `unfit` or
-    `unwhole`), read before UNREADABLE_FIX."""
-    return bool(row) and row.get("unreadableFix", 0) < UNREADABLE_FIX and not row.get("whole") \
-        and not row.get("wrote") and not row.get("refused") and not row.get("failed") and not row.get("blank") \
-        and bool(row.get("unfit") or (row.get("unwhole") or {}).get("suspects") or (row.get("unwhole") or {}).get("faults"))
 
 
 #: A ledger row read before the VLM's agreement kept a word the lexicon lacks (a rare word both the page and the
@@ -3204,7 +3052,7 @@ def read_one_page(path, store=STORE, asker=None, supplied=False, masked=False):
     verdict["why"] = {k: str(v)[:80] for k, v in sorted(blank.items())}
     doc = DOC_ID.search(path.name.upper())  # a 2010s document id has six letters, gale_inbox's only two
     url = f"https://link.gale.com/apps/doc/{doc.group(0)}/TTDA?sid=bookmark-TTDA" if doc else None
-    laid = labels_cut(laid)
+    laid = runs_cut(labels_cut(laid))
     puzzle = fa.build(n, day, g, "image", laid, None, 0, series=SERIES, name=f"Times jumbo cryptic crossword No {n:,}",
                       url=url, printed={**(read.get("asPrinted") or {}), **kept_words} or None)
     left = count_left(puzzle)
@@ -3255,47 +3103,26 @@ def unwhole_why(puzzle, voted, lengths, cap=8):
     return {k: (dict(list(v.items())[:cap]) if isinstance(v, dict) else v[:cap]) for k, v in out.items() if v}
 
 
+def held_fixed(old, puzzle, verdict):
+    """{light: new clue} a reread sets right in the held puzzle `old`: a Concise's list replaced, else a "()" mended."""
+    unproven = verdict.get("unproven") or ()
+    return held_replaced(old, puzzle, unproven, verdict.get("otherLines")) or held_mended(old, puzzle, unproven=unproven)
+
+
 def read_unit(rel, saved=SAVED, store=STORE):
-    """Read one saved page (a unit's rel, "jumbo:NAME" or NAME), file its
-    puzzle when whole and no file holds the number; the ledger row appended.
+    """Read one saved page (a unit's rel, "jumbo:NAME" or NAME) or solve one puzzle (SOLUTION_PREFIX); see gale_read.read_unit.
     Returns "read", "current" or "failed"."""
-    import scan_queue
-    from fetch_puzzle import puzzle_path, write_puzzle_file
     if rel.startswith(SOLUTION_PREFIX):
         return solve_unit(rel, store)
-    name = rel[len(PREFIX):] if rel.startswith(PREFIX) else rel
+    name = gale_read.unit_name(rel, PREFIX)
     path = Path(saved) / name
     before = load_ledger(store).get(name)
     if not path.exists() or read_done(before):
         return "current"
-    try:
-        verdict, puzzle = read_page_numbered(path, store)
-    except Exception as e:  # any raise: the page stays due (read_done) until CRASH_LIMIT attempts
-        if scan_queue.vlm_down(e):
-            raise  # the VLM is down: a deferral, nothing recorded
-        attempts = crash_attempts(before) + 1
-        verdict, puzzle = {"file": name, "failed": f"crashed: {type(e).__name__}: {e}", "attempts": attempts}, None
-        print(verdict["failed"], file=sys.stderr)
-        append_row({**verdict, "crashFix": CRASH_FIX, "version": VERSION if attempts >= CRASH_LIMIT else None}, store)
-        return "failed"
-    if puzzle is not None and verdict.get("whole"):
-        target = puzzle_path(SERIES, verdict["number"])
-        if target.exists():
-            old = json.loads(Path(target).read_text())
-            unproven = verdict.get("unproven") or ()
-            fixed = held_replaced(old, puzzle, unproven, verdict.get("otherLines")) or held_mended(old, puzzle, unproven=unproven)
-            if fixed and scan_queue.file_puzzle(write_puzzle_file, TOOL, target, old, verdict):
-                verdict["corrected"] = fixed
-            else:
-                verdict["skip"] = "already held"
-        else:
-            target.parent.mkdir(parents=True, exist_ok=True)
-            scan_queue.file_puzzle(write_puzzle_file, TOOL, target, puzzle, verdict)
-    elif puzzle is not None:
-        file_unreadable(puzzle, verdict, TOOL, puzzle_path(SERIES, verdict["number"]))
-    append_row({**verdict, "version": VERSION, "unreadableFix": UNREADABLE_FIX}, store)
-    print(json.dumps(verdict))
-    return "read"
+    return gale_read.read_unit(name, before, lambda: read_page_numbered(path, store), lambda row: append_row(row, store),
+                               VERSION, TOOL, SERIES, mend=held_fixed,
+                               row=lambda verdict: {**verdict, "version": VERSION, "unreadableFix": gale_read.UNREADABLE_FIX,
+                                                    "provedFix": PROVED_FIX})
 
 
 def cut_alike(extra, words):

@@ -419,4 +419,8 @@ assert ct.book_key_line(" it\u2019s \u2014 ok ") == "it's - ok"
 for text, want in [("|2 Foo", "12 Foo"), ("| 7 Foo", "17 Foo"), ("2! Foo", "21 Foo"), ("|| Foo", "11 Foo"),
                    ("| Foo", "1  Foo"), ("I Foo", "1 Foo"), ("5 Foo", "5 Foo")]:
     assert ct.bars_read_as_ones(text) == want, (text, ct.bars_read_as_ones(text))
+# split_words_count: a count of words broken over two lines is one count
+assert ct.split_words_count("aloft (9,\ntwo words)\n5 Next (4)") == "aloft (9)\n5 Next (4)"
+assert ct.split_words_count("aloft (9.\nthree words)") == "aloft (9)"
+assert ct.split_words_count("aloft (9, two words)") == "aloft (9, two words)"
 print("clue_text ok")

@@ -25,15 +25,16 @@ import itertools
 import json
 import os
 import re
-import signal
 import sys
 from pathlib import Path
 import clue_text
 import downloads
 import gale_inbox as gi
 import gale_listener
+import gale_read
 import file_archive_org_puzzles as fa
 import gale_jumbo_read as jr
+from gale_read import CRASH_LIMIT
 
 TOOLS = Path(__file__).resolve().parent
 SERIES = "tls"
@@ -52,41 +53,30 @@ TITLE_WORD = re.compile(r"^\W*t\W?l\W?s\W*$", re.IGNORECASE)
 NUMBERS = range(90, 1400)
 CITES = "cites2.json"  # r22: the cache holds the citation numbers (Nos 1-89 now kept); cites.json held none of them
 SIZES = (15,)
-CRASH_LIMIT = jr.CRASH_LIMIT
-#: Bumped when a crash is fixed: a failed row of an older fix is due again (once more) whatever its attempts.
-CRASH_FIX = jr.CRASH_FIX
-
 
 CITE_NUMBERS = range(1, 1400)
 
 
 def figure(text, numbers=NUMBERS):
-    n = int(re.sub(r"\D", "", text or "") or 0)
-    return n if n in numbers else None
+    return gale_read.figure(text, numbers)
 
 
 def cite_of(cite):
-    """(number or None, date) the page's citation gives, or None."""
-    m = CITED.search(re.sub(r"\s+", " ", cite or ""))
-    if not m:
-        return None
-    n = CITED_NUMBER.search(m.group(1))
-    day = datetime.date(int(m.group(4)), gi.MONTHS[m.group(3)[:3].lower()], int(m.group(2)))
-    # The citation's own number is typed text (no OCR): Nos 1-89 (1982-91) are real, where a number read off the
-    # page is held to NUMBERS.
-    return (figure(n.group(1), CITE_NUMBERS) if n else None), day
+    """(number or None, date) the page's citation gives, or None. The citation's own number is typed text (no OCR):
+    Nos 1-89 (1982-91) are real (CITE_NUMBERS), where a number read off the page is held to NUMBERS."""
+    return gale_read.cite_of(cite, CITED, CITED_NUMBER, lambda text: figure(text, CITE_NUMBERS))
 
 
 def page_files(saved=SAVED):
-    return jr.page_files(saved)
+    return gale_read.page_files(saved)
 
 
 def load_ledger(store=STORE):
-    return jr.load_ledger(store)
+    return gale_read.load_rows(Path(store) / LEDGER)
 
 
 def append_row(row, store=STORE):
-    jr.append_row(row, store)
+    gale_read.append_row(Path(store) / LEDGER, row)
 
 
 #: Bumped to read once more the pages a VLM answer may still fill (vlm_due). r13: 335 pages stood unfiled with
@@ -123,10 +113,9 @@ def vlm_due(row):
 def read_done(row):
     """Whether a ledger row is a verdict of this VERSION (a crashed attempt under CRASH_LIMIT is not; nor one
     whose blank lights the VLM may still fill, vlm_due)."""
-    return bool(row) and not jr.down_row(row) and row.get("version") == VERSION and not (
-        row.get("failed") and (row.get("attempts", 1) < CRASH_LIMIT or row.get("crashFix") != CRASH_FIX)) \
+    return gale_read.standing(row, VERSION) \
         and not vlm_due(row) and not cite_due(row) and not glue_due(row) and not tail_due(row) and not names_due(row) \
-        and not dash_due(row) and not printed_due(row) and not jr.unreadable_due(row) and not jr.resume_due(row) and not jr.window_read_due(row) and not jr.lost_due(row) and not jr.lost_many_due(row) and not jr.dispute_due(row) and not jr.lost_short_due(row)
+        and not dash_due(row) and not printed_due(row) and not jr.proved_due(row) and not gale_read.unreadable_due(row) and not jr.resume_due(row) and not jr.window_read_due(row) and not jr.lost_due(row) and not jr.lost_many_due(row) and not jr.dispute_due(row) and not jr.lost_short_due(row)
 
 
 #: r22: the 81 pages of Nos 1-89 (1982-10-22..1991-03-01) were refused "no TLS number: no numbered page on both
@@ -149,25 +138,16 @@ def cite_due(row):
 
 
 def due_reason(row):
-    """Why plan reads a page: "never read (Gale fetch)" for one with no ledger row, an older VERSION's or a crash's;
-    jr.STAMP_REREAD for one read at VERSION that a fix stamp re-dues (under "never read" it fell under
-    edition_queue.LOW_YIELD, which starts none while the VLM has a backlog)."""
-    if row and row.get("version") == VERSION and jr.unreadable_due(row):
-        return jr.UNREADABLE_REASON
-    if row and row.get("version") == VERSION and (not row.get("failed") or jr.down_row(row)):
-        return jr.STAMP_REREAD
-    return "never read (Gale fetch)"
+    """Why plan reads a page (gale_read.due_reason)."""
+    return gale_read.due_reason(row, VERSION)
 
 
 def plan(saved=SAVED, store=STORE):
     """One unit per saved page not read at VERSION (or whose last attempt crashed), newest first; then
     the solution units (plan_solutions)."""
-    done = load_ledger(store)
-    todo = [p for p in page_files(saved) if not read_done(done.get(p.name))]
-    todo.sort(key=lambda p: p.stat().st_mtime, reverse=True)
-    out = [{"rel": PREFIX + p.name, "rank": fa.RANKS[r], "reason": r, "needs": []}
-           for p in todo for r in (due_reason(done.get(p.name)),)]
-    return plan_solutions(store, saved) + out
+    rows = load_ledger(store)
+    return plan_solutions(store, saved) + gale_read.plan_pages(
+        PREFIX, page_files(saved), lambda n: read_done(rows.get(n)), lambda n: due_reason(rows.get(n)))
 
 
 #: A puzzle's solution is printed as a small grid captioned "SOLUTION TO CROSSWORD n" in the issue
@@ -430,32 +410,6 @@ def load_solved(store=STORE):
     return jr.load_solved(store)
 
 
-#: A solution unit stops itself after this long (the queue kills one at 1,800 s and records nothing).
-UNIT_SECONDS = 1200
-
-
-class UnitTimeout(Exception):
-    pass
-
-
-@contextlib.contextmanager
-def deadline(seconds):
-    """Raise UnitTimeout in the running code after `seconds` (SIGALRM; no deadline off the main thread)."""
-    def fire(signum, frame):
-        raise UnitTimeout(f"over {seconds} s")
-    try:
-        before = signal.signal(signal.SIGALRM, fire)
-    except ValueError:  # not the main thread
-        yield
-        return
-    signal.alarm(seconds)
-    try:
-        yield
-    finally:
-        signal.alarm(0)
-        signal.signal(signal.SIGALRM, before)
-
-
 def key_verdict(n, new, found, store=STORE, like=None):
     """(ok, why) for the key `new` (puzzle n, answers just read) takes from the page found["solutionFrom"]: a
     grid is reused by many TLS puzzles (tls-125 took tls-128's key off the issue-129 page, caption unread, the
@@ -484,9 +438,7 @@ def solve_unit(rel, store=STORE, saved=SAVED):
     """Take the solution grid printed in a later issue into the held puzzle `rel` ("tls:solution:N") names
     (a blank light only, as jr.solve_puzzle: refused when the grid's blocks are not the puzzle's or the
     reading does not fit its lights). The solved ledger row appended. Returns "read" or "current"."""
-    from fetch_puzzle import puzzle_path, read_puzzle_file, write_puzzle_file
-    import copy
-    import provenance
+    from fetch_puzzle import puzzle_path, read_puzzle_file
     n = int(rel[len(SOLUTION_PREFIX):])
     names = solution_pages(n, load_ledger(store))
     last = load_solved(store).get(n) or {}
@@ -501,49 +453,18 @@ def solve_unit(rel, store=STORE, saved=SAVED):
     elif not unsolved(old):
         verdict.update(tried=names, refused="every light already answered")
     else:
-        try:
-            with deadline(UNIT_SECONDS):
-                shaped = {}
-                found, new = jr.solve_puzzle(old, todo, saved, store, finder=captioned(n),
-                                             reader=functools.partial(read_crop, shaped=shaped), tool=TOOL,
-                                             reshape=lambda o: reshaped(o, shaped.get("grid")))
-        except Exception as e:  # any raise (or the deadline): a bad page is a verdict
-            found, new = {"tried": todo, "refused": f"crashed: {type(e).__name__}: {e}"}, None
-            print(found["refused"], file=sys.stderr)
-        found["tool"] = TOOL
-        verdict.update(found)
-        verdict["tried"] = sorted(set(found.get("tried") or ()) | set(last.get("tried") or ()))
-        if new is not None:
+        shaped = {}
+
+        def judge(new, found):
             if new["entries"] != old["entries"] and [e["length"] for e in new["entries"]] != [e["length"] for e in old["entries"]]:
                 found["reshaped"] = True  # the printed solution's own blocks cut lights of the grid printed with the clues
             ok, why = key_verdict(n, new, found, store, like=old)
-            if not ok:
-                verdict["refused"] = f"key not filed: {why}"
-                new = None
+            return None if ok else f"key not filed: {why}"
+        new = gale_read.take_solution(verdict, last, todo, lambda: jr.solve_puzzle(
+            old, todo, saved, store, finder=captioned(n), reader=functools.partial(read_crop, shaped=shaped), tool=TOOL,
+            reshape=lambda o: reshaped(o, shaped.get("grid"))), target, old, TOOL, judge, note={"tool": TOOL})
         if new is not None:
-            before = provenance.check(old)
-            try:
-                stamped = provenance.stamp(copy.deepcopy(new), (old.get("source") or {}).get("acquiredBy") or TOOL)
-            except ValueError as e:
-                stamped = None
-                verdict["refused"] = f"provenance: {e}"
-            if stamped is not None:
-                faults = [f for f in provenance.check(stamped) if f not in before]
-                if faults:
-                    verdict["refused"] = f"provenance: {faults[0]}"
-                else:
-                    try:
-                        write_puzzle_file(target, new, generator=TOOL)
-                        verdict["wrote"] = True
-                        verdict["whole"] = not unsolved(new)
-                    except Exception as e:  # the write gate's refusal: the file stands as held
-                        verdict["refused"] = f"write refused: {type(e).__name__}: {e}"
-    if str(verdict.get("refused", "")).startswith("crashed"):
-        # a crash is no verdict: the puzzle stays due, until CRASH_LIMIT attempts (the queue's 1,800-s
-        # kill writes nothing, so the deadline above is what records an attempt)
-        verdict["attempts"] = (last.get("attempts") or 0) + 1
-        if verdict["attempts"] < CRASH_LIMIT:
-            verdict.pop("version")
+            verdict["whole"] = not unsolved(new)
     jr.append_solved(verdict, store)
     print(json.dumps(verdict))
     return "read"
@@ -551,15 +472,17 @@ def solve_unit(rel, store=STORE, saved=SAVED):
 
 def cites(saved=SAVED, store=STORE):
     """[(name, date, printed number or None)] of every saved page, in date order, read off the PDFs' own text
-    (pypdf alone) and kept in the store: the anchors number_from_anchors dates a numberless page from."""
+    (pypdf alone) and kept in the store: the anchors number_from_anchors dates a numberless page from. Only a page
+    the store lacks is read, and a kept row stays when its PDF is not on this machine (a partial copy of the pages)."""
     path = Path(store) / CITES
-    files = page_files(saved)
-    if path.exists():
-        got = json.loads(path.read_text())
-        if len(got) == len(files):
-            return [(a, datetime.date.fromisoformat(b), c) for a, b, c in got]
-    import pypdf
     rows = []
+    if path.exists():
+        rows = [(a, datetime.date.fromisoformat(b), c) for a, b, c in json.loads(path.read_text())]
+    held = {r[0] for r in rows}
+    files = [p for p in page_files(saved) if p.name not in held]
+    if not files:
+        return rows
+    import pypdf
     for p in files:
         try:
             text = "\n".join(pg.extract_text() or "" for pg in pypdf.PdfReader(str(p)).pages)
@@ -1806,7 +1729,7 @@ def read_page_raw(path, store=STORE, asker=None, known=None):
     url = f"https://link.gale.com/apps/doc/{doc.group(0)}/TLSH?sid=bookmark-TLSH" if doc else None
     if known:
         url = known[2]
-    laid = jr.labels_cut(laid)
+    laid = jr.runs_cut(jr.labels_cut(laid))
     puzzle = fa.build(n, day, g, "image", laid, None, 0, series=SERIES, name=f"TLS crossword No {n:,}",
                       url=url, printed=printed)
     if known and verdict.get("setter"):
@@ -1840,54 +1763,30 @@ def unfit_why(puzzle):
     return out
 
 
-def held_corrected(target, puzzle, verdict, scan_queue, write_puzzle_file):
-    """A reread of a puzzle already held: the held file takes the reread's text of each clue that shows a glued tail
-    or a "()" (jr.held_mended), verdict "corrected" the lights; else verdict skip "already held"."""
-    old = json.loads(Path(target).read_text())
-    fixed = jr.held_mended(old, puzzle, verdict.get("tailCut"))
-    if fixed and scan_queue.file_puzzle(write_puzzle_file, TOOL, target, old, verdict):
-        verdict["corrected"] = fixed
-    else:
-        verdict["skip"] = "already held"
+def held_fixed(old, puzzle, verdict):
+    """{light: new clue} a reread sets right in the held puzzle `old`: a glued tail cut, or a "()" mended."""
+    return jr.held_mended(old, puzzle, verdict.get("tailCut"))
 
 
 def read_unit(rel, saved=SAVED, store=STORE):
-    """Read one saved page (a unit's rel, "tls:NAME" or NAME), file its puzzle when whole and no file holds
-    the number; the ledger row appended. Returns "read", "current" or "failed"."""
-    import scan_queue
-    from fetch_puzzle import puzzle_path, write_puzzle_file
+    """Read one saved page (a unit's rel, "tls:NAME" or NAME) or solve one puzzle (SOLUTION_PREFIX); see gale_read.read_unit.
+    Returns "read", "current" or "failed"."""
     if rel.startswith(SOLUTION_PREFIX):
         return solve_unit(rel, store, saved)
-    name = rel[len(PREFIX):] if rel.startswith(PREFIX) else rel
+    name = gale_read.unit_name(rel, PREFIX)
     path = Path(saved) / name
     before = load_ledger(store).get(name)
     if not path.exists() or read_done(before):
         return "current"
-    try:
-        verdict, puzzle = read_page(path, store)
-    except Exception as e:  # any raise: the page stays due (read_done) until CRASH_LIMIT attempts
-        if scan_queue.vlm_down(e):
-            raise  # the VLM is down: a deferral, nothing recorded
-        attempts = jr.crash_attempts(before) + 1
-        verdict, puzzle = {"file": name, "failed": f"crashed: {type(e).__name__}: {e}", "attempts": attempts}, None
-        print(verdict["failed"], file=sys.stderr)
-        append_row({**verdict, "crashFix": CRASH_FIX, "version": VERSION if attempts >= CRASH_LIMIT else None}, store)
-        return "failed"
-    if puzzle is not None and verdict.get("whole"):
-        target = puzzle_path(SERIES, verdict["number"])
-        if target.exists():
-            held_corrected(target, puzzle, verdict, scan_queue, write_puzzle_file)
-        else:
-            target.parent.mkdir(parents=True, exist_ok=True)
-            scan_queue.file_puzzle(write_puzzle_file, TOOL, target, puzzle, verdict)
-    elif puzzle is not None:
-        jr.file_unreadable(puzzle, verdict, TOOL, puzzle_path(SERIES, verdict["number"]))
-    tries = (before or {}).get("vlmTries", 0) + 1
-    # a read that asked the VLM (or left nothing for it to lay) is the page's retry; else it is due again
-    asked = bool(verdict.get("vlmColumns")) or not verdict.get("blank")
-    append_row({**verdict, "version": VERSION, "citeFix": CITE_FIX, "glueFix": GLUE_FIX, "tailFix": TAIL_FIX, "namesFix": NAMES_FIX, "dashFix": DASH_FIX, "unreadableFix": jr.UNREADABLE_FIX, "vlmTries": tries,**({"vlmFix": VLM_FIX} if asked else {})}, store)
-    print(json.dumps(verdict))
-    return "read"
+
+    def row(verdict):
+        # a read that asked the VLM (or left nothing for it to lay) is the page's retry; else it is due again
+        asked = bool(verdict.get("vlmColumns")) or not verdict.get("blank")
+        return {**verdict, "version": VERSION, "citeFix": CITE_FIX, "glueFix": GLUE_FIX, "tailFix": TAIL_FIX, "namesFix": NAMES_FIX,
+                "dashFix": DASH_FIX, "unreadableFix": gale_read.UNREADABLE_FIX, "provedFix": jr.PROVED_FIX,
+                "vlmTries": (before or {}).get("vlmTries", 0) + 1, **({"vlmFix": VLM_FIX} if asked else {})}
+    return gale_read.read_unit(name, before, lambda: read_page(path, store), lambda r: append_row(r, store),
+                               VERSION, TOOL, SERIES, row, held_fixed)
 
 
 #: The 60 modern back issues (2020-26) tools/tls_puzzles.py's reader could not read (no ruled square
@@ -1965,8 +1864,7 @@ def scaled_up(img, width=BACK_WIDTH):
 
 def back_done(row):
     """Whether a ledger row is a verdict of this BACK_VERSION (a crash under CRASH_LIMIT is not)."""
-    return bool(row) and not jr.down_row(row) and row.get("version") == BACK_VERSION and not (
-        row.get("failed") and (row.get("attempts", 1) < CRASH_LIMIT or row.get("crashFix") != CRASH_FIX))
+    return gale_read.standing(row, BACK_VERSION)
 
 
 def back_key(issue):
@@ -2171,38 +2069,13 @@ def read_back(n, root=None, store=STORE, asker=None):
 
 
 def read_back_unit(rel, root=None, store=STORE):
-    """Read one back issue (a unit's rel, "tlsback:N"), file its puzzle when whole and no file holds the
-    number; the ledger row appended. Returns "read", "current" or "failed"."""
-    import scan_queue
-    from fetch_puzzle import puzzle_path, write_puzzle_file
-    n = int(rel[len(BACK_PREFIX):] if rel.startswith(BACK_PREFIX) else rel)
+    """Read one back issue (a unit's rel, "tlsback:N"); see gale_read.read_unit. Returns "read", "current" or "failed"."""
+    n = int(gale_read.unit_name(rel, BACK_PREFIX))
     before = load_ledger(store).get(back_key(n))
     if n not in BACK_DATES or back_done(before):
         return "current"
-    try:
-        verdict, puzzle = read_back(n, root, store)
-    except Exception as e:  # any raise: the issue stays due (back_done) until CRASH_LIMIT attempts
-        if scan_queue.vlm_down(e):
-            raise  # the VLM is down: a deferral, nothing recorded
-        attempts = jr.crash_attempts(before) + 1
-        verdict = {"file": back_key(n), "failed": f"crashed: {type(e).__name__}: {e}", "attempts": attempts}
-        print(verdict["failed"], file=sys.stderr)
-        append_row({**verdict, "crashFix": CRASH_FIX, "version": BACK_VERSION if attempts >= CRASH_LIMIT else None},
-                   store)
-        return "failed"
-    if verdict.get("failed"):
-        append_row({**verdict, "crashFix": CRASH_FIX, "version": BACK_VERSION}, store)
-        return "failed"
-    if puzzle is not None and verdict.get("whole"):
-        target = puzzle_path(SERIES, n)
-        if target.exists():
-            held_corrected(target, puzzle, verdict, scan_queue, write_puzzle_file)
-        else:
-            target.parent.mkdir(parents=True, exist_ok=True)
-            scan_queue.file_puzzle(write_puzzle_file, TOOL, target, puzzle, verdict)
-    append_row({**verdict, "version": BACK_VERSION}, store)
-    print(json.dumps(verdict))
-    return "read"
+    return gale_read.read_unit(back_key(n), before, lambda: read_back(n, root, store), lambda row: append_row(row, store),
+                               BACK_VERSION, TOOL, SERIES, lambda verdict: {**verdict, "version": BACK_VERSION}, held_fixed)
 
 
 def main(argv=None):

@@ -193,4 +193,16 @@ assert [(e["position"]["x"], e["length"], e["clue"]["enumeration"]) for e in _ne
 assert _held["entries"][4]["length"] == 5 and t.reshaped(_held, None) is _held
 # a cut light whose count was printed (no countFrom) is not cut: the print says what the grid says
 assert t.reshaped({"entries": [dict(e, clue={**e["clue"], "countFrom": None}) for e in _held["entries"]]}, _cut)["entries"][4]["length"] == 5
+# the citation cache keeps a page whose PDF is not on this machine, and takes no new row from an unreadable one
+import json as _json, tempfile as _tf, pathlib as _pl
+with _tf.TemporaryDirectory() as _d:
+    _kept = [["GALE_EX1.pdf", "1983-05-13", 8]]
+    (_pl.Path(_d) / t.CITES).write_text(_json.dumps(_kept))
+    _was, t.page_files = t.page_files, lambda saved=None: [_pl.Path(_d) / "GALE_EX2.pdf"]
+    try:
+        _rows = t.cites(None, _d)
+    finally:
+        t.page_files = _was
+    assert [(a, b.isoformat(), c) for a, b, c in _rows] == [tuple(r) for r in _kept]
+    assert _json.loads((_pl.Path(_d) / t.CITES).read_text()) == _kept
 print("ok")

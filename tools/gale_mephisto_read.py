@@ -29,8 +29,10 @@ import sys
 from pathlib import Path
 import downloads
 import gale_inbox as gi
+import gale_read
 import gale_jumbo_read as jr
 import file_archive_org_puzzles as fa
+from gale_read import CRASH_FIX, CRASH_LIMIT, STAMP_REREAD  # noqa: F401 (tests name them here)
 
 TOOLS = Path(__file__).resolve().parent
 ROOT = TOOLS.parent
@@ -127,12 +129,7 @@ def estimate(day):
 
 def cite_of(cite):
     """(number or None, date) the page's citation gives, or None."""
-    m = CITED.search(re.sub(r"\s+", " ", cite or ""))
-    if not m:
-        return None
-    n = TITLE_NUMBER.search(m.group(1))
-    day = datetime.date(int(m.group(4)), gi.MONTHS[m.group(3)[:3].lower()], int(m.group(2)))
-    return (int(n.group(1)) if n else None), day
+    return gale_read.cite_of(cite, CITED, TITLE_NUMBER)
 
 
 def checked(n, day):
@@ -672,22 +669,15 @@ def number_of(cited, text, doc=None, near=()):
 
 
 def page_files(saved=SAVED):
-    return jr.page_files(saved)
+    return gale_read.page_files(saved)
 
 
 def load_ledger(store=STORE):
-    return jr.load_ledger(store)
+    return gale_read.load_rows(Path(store) / LEDGER)
 
 
 def append_row(row, store=STORE):
-    jr.append_row(row, store)
-
-
-#: A page whose read crashed this many times is left as refused (a page that always raises).
-CRASH_LIMIT = 3
-#: As gale_jumbo_read.CRASH_FIX (gale_listener.tesseract_safe landed after pages hit CRASH_LIMIT): a failed row of an
-#: older crash stamp is due again with a fresh CRASH_LIMIT of attempts.
-CRASH_FIX = __import__("gale_jumbo_read").CRASH_FIX
+    gale_read.append_row(Path(store) / LEDGER, row)
 
 
 #: What a page with no number the Gale list, its neighbours or its text give is refused with (from the docs-number
@@ -721,7 +711,7 @@ def read_done(row, done=None):
     holds too is read again."""
     if row and row.get("refused") == STALE_UNNUMBERED:
         return False
-    if __import__("gale_jumbo_read").down_row(row):
+    if gale_read.down_row(row):
         return False  # a VLM outage's row, not a verdict
     if row and row.get("refused") == UNNUMBERED and row.get("numberFix", 0) < NUMBER_FIX:
         # NUMBER_FIX 3 (run_number ignores a misread far off its run): only a page inside a run can read differently.
@@ -1051,14 +1041,15 @@ def read_done(row, done=None):
         # Refused "no reading parses" before the lists were looked for over the whole page outside the grid (WINDOW_READ 1;
         # gale_jumbo_read.window_retry, shared with the Jumbo and TLS readers).
         return False
-    if __import__("gale_jumbo_read").unreadable_due(row):
+    if gale_read.unreadable_due(row):
         return False  # left unfiled for a doubtful clue (gale_jumbo_read.UNREADABLE_FIX)
+    if column_foot_due(row):
+        return False  # its lists' left column was sliced at last week's answers' heading (COLUMN_FOOT 1)
     if lists_due(row):
         return False  # read before the lists' columns were followed past an article and over their breaks (LISTS_READ 1)
     if printed_due(row):
         return False  # read before the VLM's agreeing spelling of a word the lexicon lacks was kept (PRINTED_FIX 1)
-    return bool(row) and row.get("version") == VERSION and not (
-        row.get("failed") and (row.get("attempts", 1) < CRASH_LIMIT or row.get("crashFix") != CRASH_FIX))
+    return gale_read.standing(row, VERSION)
 
 
 #: PRINTED_FIX 1 (gale_jumbo_read.PRINTED_FIX, which the Jumbo already has: the Mephisto and TLS readers never passed
@@ -1096,30 +1087,13 @@ def printed_due(row):
 def plan(saved=SAVED, store=STORE):
     """One unit per saved page not read at VERSION (or whose last attempt crashed), newest first. The folder is
     listed each call: the fetch is still adding pages."""
-    done = load_ledger(store)
-    todo = [p for p in page_files(saved) if not read_done(done.get(p.name), done)]
-    todo.sort(key=lambda p: p.stat().st_mtime, reverse=True)
-    return [{"rel": PREFIX + p.name, "rank": fa.RANKS[r], "reason": r, "needs": []}
-            for p in todo for r in (due_reason(done.get(p.name)),)]
-
-
-#: The reason a page read at VERSION is planned under when a fix's stamp (FALL_FIX, REGROUP, ...) re-dues it: the
-#: Listener pool's fix-reread reason (gale_listener.SHORT). Under "never read (Gale fetch)" such pages fell under
-#: edition_queue.LOW_YIELD, which starts none while the VLM has a backlog: 11-28 17:18 to 11-29 12:40 local no
-#: Mephisto page started, so no stamped fix was ever read again.
-STAMP_REREAD = "refused clues-short before its fix"
+    rows = load_ledger(store)
+    return gale_read.plan_pages(PREFIX, page_files(saved), lambda n: read_done(rows.get(n), rows), lambda n: due_reason(rows.get(n)))
 
 
 def due_reason(row):
-    """Why plan reads a page: "never read (Gale fetch)" for one with no ledger row, an older VERSION's or a crash's
-    (the whole page unread at present code); STAMP_REREAD for one read at VERSION that a fix stamp re-dues."""
-    jr_ = __import__("gale_jumbo_read")
-    if row and row.get("version") == VERSION and jr_.unreadable_due(row):
-        return jr_.UNREADABLE_REASON
-    if row and row.get("version") == VERSION and (not row.get("failed") or row.get("crashFix") != CRASH_FIX
-                                                   or __import__("gale_jumbo_read").down_row(row)):
-        return STAMP_REREAD
-    return "never read (Gale fetch)"
+    """Why plan reads a page (gale_read.due_reason)."""
+    return gale_read.due_reason(row, VERSION)
 
 
 # ------------------------------------------------------------ the grid
@@ -2207,25 +2181,48 @@ def column_stop_names():
 
 
 def column_stop_cut(inside, stop, cut, lh, gl):
-    """(box, masks) of lists_cut's cut when its stop heading `stop` stands in a right-hand column: the left column's clue
-    lines under the heading (a numbered line, then lines with gaps of under three lines, to the next heading or stop)
-    join the cut, the right column from the heading down masked (it holds last week's answers). The cut as it was
-    when the left column holds no numbered line under the heading."""
+    """(box, masks) of lists_cut's cut when its stop heading `stop` stands in a right-hand column: the left column's lines
+    that run on past the heading's height (to the next heading or stop, or a gap) join the cut, the right column from the
+    heading down masked (it holds last week's answers). Without them the box's foot sliced through the left column's
+    line level with the heading and lost the clues under it ("32-across: no clue read for it"). A "Down" heading at the
+    left column's foot ends the lines above it (tail_strip stitches the Down list's head). The cut as it was when those
+    lines open on no clue number and close on no count."""
     left, top, right, bottom = cut
     x_cut = stop[0] - lh / 2
-    col = sorted((w for w in inside if w[1] >= stop[1] - 2 and (w[0] + w[2]) / 2 < x_cut), key=lambda w: w[1])
-    first = next((w for w in col if NUMBER_WORD.match(w[4]) and w[0] <= left + 0.1 * (right - left) + 2 * lh), None)
-    if first is None or first[1] - stop[1] > 3 * lh or any(gl.heading(w[4]) == "DOWN" for w in col):
-        return (int(left), int(top), int(right), int(bottom + lh / 2)), []
-    last = stop[3]
+    col = sorted((w for w in inside if w[3] > stop[1] and (w[0] + w[2]) / 2 < x_cut), key=lambda w: w[1])
+    last, end, clues = stop[3], None, False
     for w in col:
-        if w[1] - last > 2.5 * lh:
+        if w[1] - last > 2.5 * lh or STOP_WORD.match(w[4]):
             break
-        if gl.heading(w[4]) or STOP_WORD.match(w[4]):
+        edge = w[0] <= left + 0.1 * (right - left) + 2 * lh
+        # A heading opens its line: "across" inside a clue ("see 16 across") is its word.
+        if edge and gl.heading(w[4]) and not any(o[0] < w[0] and abs(o[1] + o[3] - w[1] - w[3]) < lh for o in col):
+            if gl.heading(w[4]) == "DOWN":
+                end = min(last + lh / 2, w[1] - 2)
             break
         last = max(last, w[3])
-    end = int(last + lh / 2)
+        clues = clues or bool(gl.COUNT_CLOSES.search(w[4])) or bool(edge and NUMBER_WORD.match(w[4]))
+    if not clues:
+        return (int(left), int(top), int(right), int(bottom + lh / 2)), []
+    end = int(last + lh / 2 if end is None else end)
     return (int(left), int(top), int(right), end), [(int(x_cut), int(stop[1] - lh / 2), int(right), end)]
+
+
+#: COLUMN_FOOT 1: column_stop_cut keeps the left column's lines beside and under the right column's stop heading, and a
+#: word count split over two lines is one count. Due again: the pages in tools/data/mephisto_column_foot.json, whose
+#: cached words left a light blank before and vote whole with the two fixes (a committed list nothing writes).
+COLUMN_FOOT = 1
+COLUMN_FOOT_FILE = ROOT / "tools" / "data" / "mephisto_column_foot.json"
+_COLUMN_FOOT_NAMES = None
+
+
+def column_foot_due(row):
+    """Whether a ledger row is an incomplete page of the COLUMN_FOOT list read before it."""
+    global _COLUMN_FOOT_NAMES
+    if _COLUMN_FOOT_NAMES is None:
+        _COLUMN_FOOT_NAMES = gi.committed_names(COLUMN_FOOT_FILE)
+    return bool(row) and row.get("version") == VERSION and row.get("columnFoot", 0) < COLUMN_FOOT \
+        and not row.get("whole") and not row.get("refused") and not row.get("failed") and row.get("file") in _COLUMN_FOOT_NAMES
 
 
 #: Bumped when the lists printed ABOVE the grid (the Mephisto title, then the Across and Down headings and the clues, the
@@ -3562,14 +3559,7 @@ def column_lefts(located, width, step=40, least=3):
     opening a wrapped line) lined up as a column and cut the real column to the strip of its number and first word,
     so the VLM and the tight crops were asked a fragment."""
     import gale_jumbo_read as gj
-    xs = sorted(w[0] for w in gj.numbers_of(located))
-    runs = []
-    for x in xs:
-        if runs and x - runs[-1][-1] <= step:
-            runs[-1].append(x)
-        else:
-            runs.append([x])
-    runs = [r for r in runs if len(r) >= least]
+    runs = gale_read.lined_up((w[0] for w in gj.numbers_of(located)), step, least)
     kept = [r for r in runs if not any(o is not r and len(o) > len(r) and abs(min(o) - min(r)) < MIN_COLUMN * width
                                        for o in runs)]
     return [min(r) - 15 for r in kept]
@@ -4488,39 +4478,9 @@ def keep_best(verdict, stamps, store=STORE):
     return {**verdict, **stamps}
 
 
-def read_unit(rel, saved=SAVED, store=STORE):
-    """Read one saved page (a unit's rel, "mephisto:NAME" or NAME), file its puzzle when whole and no file holds
-    the number; the ledger row appended. Returns "read", "current" or "failed"."""
-    import scan_queue
-    from fetch_puzzle import puzzle_path, write_puzzle_file
-    name = rel[len(PREFIX):] if rel.startswith(PREFIX) else rel
-    path = Path(saved) / name
-    ledger = load_ledger(store)
-    before = ledger.get(name)
-    if not path.exists() or read_done(before, ledger):
-        return "current"
-    try:
-        verdict, puzzle = read_page(path, store)
-    except Exception as e:  # any raise: the page stays due (read_done) until CRASH_LIMIT attempts
-        if scan_queue.vlm_down(e):
-            raise  # the VLM is down: a deferral, nothing recorded
-        attempts = 0 if jr.down_row(before) else (before or {}).get("attempts", 0) if (before or {}).get("crashFix") == CRASH_FIX else 0
-        attempts += 1
-        verdict = {"file": name, "failed": f"crashed: {type(e).__name__}: {e}", "attempts": attempts}
-        print(verdict["failed"], file=sys.stderr)
-        append_row({**verdict, "crashFix": CRASH_FIX, "version": VERSION if attempts >= CRASH_LIMIT else None}, store)
-        return "failed"
-    scan_queue.vlm_guard(f"{name} row")  # a read the VLM spooled or lost is deferred, not recorded (VLM_MISS_FIX)
-    if puzzle is not None and verdict.get("whole"):
-        target = puzzle_path(SERIES, verdict["number"])
-        if target.exists():
-            verdict["skip"] = "already held"
-        else:
-            target.parent.mkdir(parents=True, exist_ok=True)
-            scan_queue.file_puzzle(write_puzzle_file, TOOL, target, puzzle, verdict)
-    elif puzzle is not None:
-        jr.file_unreadable(puzzle, verdict, TOOL, puzzle_path(SERIES, verdict["number"]))
-    append_row(keep_best(verdict, {"version": VERSION, "unreadableFix": jr.UNREADABLE_FIX, "gridFix": GRID_FIX, "numberFix": NUMBER_FIX,
+def stamped(verdict, store=STORE):
+    """The ledger row of a read: `verdict` stamped with every fix this code reads by, or the better earlier row kept (keep_best)."""
+    return keep_best(verdict, {"version": VERSION, "unreadableFix": gale_read.UNREADABLE_FIX, "gridFix": GRID_FIX, "numberFix": NUMBER_FIX,
                 "tailFix": TAIL_FIX, "runFix": RUN_FIX, "countFix": COUNT_FIX, "bridgeFix": BRIDGE_FIX, "anchorFix": ANCHOR_FIX, "columnFix": COLUMN_FIX,
                 "bareFix": BARE_FIX, "listsFix": LISTS_FIX, "wrapFix": WRAP_FIX,
                 "leftFix": LEFT_FIX, "midFix": MID_FIX, "headFix": HEAD_FIX,
@@ -4528,9 +4488,20 @@ def read_unit(rel, saved=SAVED, store=STORE):
                 "latticeFix": LATTICE_FIX, "vlmAllFix": VLM_ALL_FIX, "enumFix": ENUM_FIX, "downGap": DOWN_GAP,
                 "vlmMissFix": VLM_MISS_FIX, "stripFix": STRIP_FIX, "hangFix": HANG_FIX, "downLeft": DOWN_LEFT, "leftGap": LEFT_GAP, "priorFix": PRIOR_FIX,
                 "strayFix": STRAY_FIX, "gapFix": GAP_FIX, "aboveFix": ABOVE_FIX, "sideFix": SIDE_FIX, "sideTail": SIDE_TAIL,
-                "tallHead": TALL_HEAD, "leadFix": LEAD_FIX, "columnStop": COLUMN_STOP, "headingGap": HEADING_GAP, "leftTitle": LEFT_TITLE, "aboveWide": ABOVE_WIDE, "wideBelow": WIDE_BELOW, "riseFix": RISE_FIX, "formFix": FORM_FIX, "barWindow": BAR_WINDOW, "barPitch": BAR_PITCH, "wideRefit": WIDE_REFIT, "answersFix": ANSWERS_FIX, "runFirstFix": RUN_FIRST_FIX, "bracketFix": BRACKET_FIX, "fallFix": FALL_FIX, "misreadFix": MISREAD_FIX, "headlessFix": HEADLESS_FIX, "numberedCut": NUMBERED_CUT, "noList": NO_LIST, "swapDir": SWAP_DIR, "noParse": NO_PARSE, "vlmGrid": VLM_GRID, "regroupFix": REGROUP, "listenerFix": LISTENER_FIX, "readTrial": READ_TRIAL, "alignedEdge": ALIGNED_EDGE, "numberless": NUMBERLESS, "lowTrial": LOW_TRIAL, "renumber": RENUMBER, "renumberGap": RENUMBER_GAP, "keepBest": KEEP_BEST, "lostMany": LOST_MANY, "gapClue": GAP_CLUE, "gapEdge": GAP_EDGE, "printedFix": PRINTED_FIX, "windowFix": WINDOW, "windowRead": WINDOW_READ, "splitFix": SPLIT_FIX, "listsRead": LISTS_READ}, store), store)
-    print(json.dumps(verdict))
-    return "read"
+                "tallHead": TALL_HEAD, "leadFix": LEAD_FIX, "columnStop": COLUMN_STOP, "headingGap": HEADING_GAP, "leftTitle": LEFT_TITLE, "aboveWide": ABOVE_WIDE, "wideBelow": WIDE_BELOW, "riseFix": RISE_FIX, "formFix": FORM_FIX, "barWindow": BAR_WINDOW, "barPitch": BAR_PITCH, "wideRefit": WIDE_REFIT, "answersFix": ANSWERS_FIX, "runFirstFix": RUN_FIRST_FIX, "bracketFix": BRACKET_FIX, "fallFix": FALL_FIX, "misreadFix": MISREAD_FIX, "headlessFix": HEADLESS_FIX, "numberedCut": NUMBERED_CUT, "noList": NO_LIST, "swapDir": SWAP_DIR, "noParse": NO_PARSE, "vlmGrid": VLM_GRID, "regroupFix": REGROUP, "listenerFix": LISTENER_FIX, "readTrial": READ_TRIAL, "alignedEdge": ALIGNED_EDGE, "numberless": NUMBERLESS, "lowTrial": LOW_TRIAL, "renumber": RENUMBER, "renumberGap": RENUMBER_GAP, "keepBest": KEEP_BEST, "lostMany": LOST_MANY, "gapClue": GAP_CLUE, "gapEdge": GAP_EDGE, "printedFix": PRINTED_FIX, "windowFix": WINDOW, "windowRead": WINDOW_READ, "splitFix": SPLIT_FIX, "listsRead": LISTS_READ, "columnFoot": COLUMN_FOOT}, store)
+
+
+def read_unit(rel, saved=SAVED, store=STORE):
+    """Read one saved page (a unit's rel, "mephisto:NAME" or NAME); see gale_read.read_unit. A held puzzle is left as it is.
+    Returns "read", "current" or "failed"."""
+    name = gale_read.unit_name(rel, PREFIX)
+    path = Path(saved) / name
+    ledger = load_ledger(store)
+    before = ledger.get(name)
+    if not path.exists() or read_done(before, ledger):
+        return "current"
+    return gale_read.read_unit(name, before, lambda: read_page(path, store), lambda row: append_row(row, store),
+                               VERSION, TOOL, SERIES, row=lambda verdict: stamped(verdict, store))
 
 
 def main(argv=None):

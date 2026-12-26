@@ -1108,6 +1108,12 @@ def _line_slips(line):
     return _inline_slips(line)
 
 
+def split_words_count(text):
+    """`text` with a count of words broken over two lines ("(9," / "two words)") made the one "(9)": read line by
+    line its count was lost and the clue ran on into the next one."""
+    return WORDS_COUNT.sub(lambda m: f"({m[1]})" if "\n" in m[0] else m[0], text)
+
+
 def tidy_ocr_clues(text, *, scope="column", running_head=False, extra_headings=None, line_hook=None,
                    torn_counts="mend", cells=None, lights=(), ones=True):
     """The one tidy-up every OCR reader sends its clue text through, so a fix
@@ -1163,10 +1169,11 @@ def tidy_ocr_clues(text, *, scope="column", running_head=False, extra_headings=N
     count's i for 1 unread (ones_in_count): the vote ranks its readings on
     the print as read, so the mend only ever adds clues to the list that
     leads, never makes a noisier reading lead."""
+    if scope == "lines":  # a list of lines, not one text
+        return mend_link_tails(text)
+    text = split_words_count(text)
     if scope == "run":
         return mend_scan_text(text)
-    if scope == "lines":
-        return mend_link_tails(text)
     if scope == "line":
         return mend_count(_line_slips(mend_opening(text.translate(BRACKETS))))
     if scope == "piece":
