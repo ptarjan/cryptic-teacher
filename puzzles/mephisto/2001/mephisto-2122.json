@@ -29,8 +29,41 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-26",
+  "check": "36 entries, 92 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "DEED",
+    "sure": 96,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "UPPERCRUST",
+    "sure": 88,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "ENDED",
+    "sure": 82,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "EST",
+    "sure": 97,
+    "flag": false
+   },
+   "30-down": {
+    "answer": "SEN",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -43,6 +76,62 @@
    "clue": {
     "text": "Head off funny business with drug in inland port",
     "enumeration": "8"
+   },
+   "solution": "DUISBURG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "inland port",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "funny",
+       "at": 9,
+       "note": "funny can mean peculiar or out of order, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "off",
+         "at": 5,
+         "note": "off can mean removed, so one run of letters is taken away from a longer word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "business",
+         "at": 15
+        },
+        {
+         "words": "Head",
+         "at": 0,
+         "gives": "NESS",
+         "note": "a ness is a headland, as in Orford Ness"
+        }
+       ]
+      },
+      {
+       "words": "drug",
+       "at": 29
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone goes to a harbour to stop suspicious dealings involving narcotics.",
+     "walkthrough": "'Head off' looks like a verb meaning 'intercept', but here the head is a piece of coastline, and it goes.",
+     "definitionFit": "The German city lies far from the sea, where the Rhine meets the Ruhr, and has one of the world's largest river harbours."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Head"
+    }
    }
   },
   {
@@ -56,6 +145,30 @@
    "clue": {
     "text": "Exploit documentary evidence",
     "enumeration": "4"
+   },
+   "solution": "DEED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Exploit",
+      "at": 0,
+      "meaning": "a notable or daring act"
+     },
+     {
+      "text": "documentary evidence",
+      "at": 8,
+      "meaning": "a signed legal paper, such as one proving ownership of a house"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone makes use of written proof.",
+     "walkthrough": "'Exploit' reads as a verb, 'make use of', but it is the noun for a heroic feat.",
+     "definitionFit": "A brave feat is one sense, and a legal document proving a transaction is the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Exploit"
+    }
    }
   },
   {
@@ -69,6 +182,31 @@
    "clue": {
     "text": "Sal perhaps meets the aristocracy…",
     "enumeration": "10"
+   },
+   "solution": "UPPERCRUST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sal perhaps",
+      "at": 0,
+      "meaning": "sal, also called sial, is a geologist's word for the outer part of the earth's surface, rich in silica and alumina"
+     },
+     {
+      "text": "the aristocracy",
+      "at": 18,
+      "meaning": "an informal name for the highest social class"
+     }
+    ],
+    "explanation": {
+     "surface": "A girl called Sally is introduced to some titled people.",
+     "walkthrough": "'Sal' looks like a girl's name, but it is a term from geology.",
+     "definitionFit": "Sal is the top layer of the earth's rocky shell, and the nobility are the top layer of society."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Sal"
+    }
    }
   },
   {
@@ -82,6 +220,45 @@
    "clue": {
     "text": "… as father's almost finished formal address",
     "enumeration": "3"
+   },
+   "solution": "SIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "formal address",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "almost finished",
+       "at": 14,
+       "note": "almost finished means not quite complete, so the last letter is missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "father",
+       "at": 5,
+       "gives": "SIRE",
+       "note": "a sire is a father, especially of a horse"
+      },
+      {
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dad is nearing the end of an official speech.",
+     "walkthrough": "'Address' suggests a speech, but it is a way of speaking to someone.",
+     "definitionFit": "It is a polite title used when speaking or writing to a man, as at the start of a letter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "address"
+    }
    }
   },
   {
@@ -95,6 +272,48 @@
    "clue": {
     "text": "Originally voiced commendation for cook",
     "enumeration": "6"
+   },
+   "solution": "BRAISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cook",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "Originally voiced",
+       "at": 0,
+       "note": "in phonetics a voiced consonant uses the vocal cords, so the original letter changes to its voiced partner"
+      }
+     ],
+     "parts": [
+      {
+       "words": "commendation",
+       "at": 18,
+       "gives": "PRAISE",
+       "note": "praise is commendation or approval"
+      },
+      {
+       "gives": "P"
+      },
+      {
+       "gives": "B"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's first spoken compliment went to the chef.",
+     "walkthrough": "'Voiced' is not a homophone signal here: P and B are made with the same lip movement, but only B uses the voice.",
+     "definitionFit": "It is a way of preparing meat: fry it lightly, then stew it slowly in a closed pan."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "voiced"
+    }
    }
   },
   {
@@ -108,6 +327,59 @@
    "clue": {
     "text": "Fruit and nuts out of date, as below",
     "enumeration": "7"
+   },
+   "solution": "UTINFRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "as below",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "nuts",
+       "at": 10,
+       "note": "nuts means crazy, so the letters go into a disordered arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fruit",
+       "at": 0
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "out of",
+         "at": 15,
+         "note": "out of means lacking or having run out of, so a letter is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "and",
+         "at": 6
+        },
+        {
+         "gives": "D"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some snacks are past their best, as noted further down the page.",
+     "walkthrough": "'And' looks like a mere joining word between two snacks, but it supplies letters.",
+     "definitionFit": "It is a Latin phrase used in texts to direct the reader to something further down."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nuts"
+    }
    }
   },
   {
@@ -121,6 +393,43 @@
    "clue": {
     "text": "Jar? That sounds splendid!",
     "enumeration": "5"
+   },
+   "solution": "GRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jar",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "GRATE",
+     "indicators": [
+      {
+       "text": "sounds",
+       "at": 10,
+       "note": "sounds means a word is taken as it is heard, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "splendid",
+       "at": 17,
+       "gives": "GREAT",
+       "note": "great means splendid or excellent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is delighted to be offered a pot of something.",
+     "walkthrough": "'Jar' looks like a container or a glass of beer, but it is a verb.",
+     "definitionFit": "Both verbs mean to have an irritating or harsh effect on someone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Jar"
+    }
    }
   },
   {
@@ -134,6 +443,48 @@
    "clue": {
     "text": "Against dismissing American poetry",
     "enumeration": "4"
+   },
+   "solution": "VERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "poetry",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "dismissing",
+       "at": 8,
+       "note": "dismissing means sending away, so some letters are thrown out of a longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Against",
+       "at": 0,
+       "gives": "VERSUS",
+       "note": "versus means against, as in a sporting fixture"
+      },
+      {
+       "words": "American",
+       "at": 19,
+       "gives": "US",
+       "note": "US is the abbreviation used for American"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone objects to people being scornful of poems from the United States.",
+     "walkthrough": "The surface runs 'dismissing American poetry' together; the poetry is a separate item, and only 'American' is dismissed.",
+     "definitionFit": "It is the French word for verse, met in English in the phrase 'vers libre'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dismissing"
+    }
    }
   },
   {
@@ -147,6 +498,46 @@
    "clue": {
     "text": "Tight grip needed to control English governor's wife",
     "enumeration": "9"
+   },
+   "solution": "VICEREINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "governor's wife",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Tight grip",
+       "at": 0,
+       "gives": "VICE",
+       "note": "a vice is a tool with jaws that hold an object firmly"
+      },
+      {
+       "words": "needed to control",
+       "at": 11,
+       "gives": "REIN",
+       "note": "a rein is a strap needed to control a horse"
+      },
+      {
+       "words": "English",
+       "at": 29,
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A strong hand is required to keep a colonial ruler's spouse in check.",
+     "walkthrough": "'English governor' tempts you to keep the two words together, but only the second belongs to the definition.",
+     "definitionFit": "The wife of a viceroy, who governs a country or province in a monarch's name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "grip"
+    }
    }
   },
   {
@@ -160,6 +551,58 @@
    "clue": {
     "text": "One had to keep breakfast hot, and urge shy son to come in",
     "enumeration": "7"
+   },
+   "solution": "EGGCOSY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One had to keep breakfast hot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "urge",
+       "at": 35,
+       "gives": "EGG",
+       "note": "to egg someone on is to urge them"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "to come in",
+         "at": 48,
+         "note": "to come in is to enter, so one piece goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "shy",
+         "at": 40,
+         "gives": "COY",
+         "note": "coy means shy or bashful"
+        },
+        {
+         "words": "son",
+         "at": 44,
+         "gives": "S"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A parent keeps the food warm while coaxing a timid boy to the table.",
+     "walkthrough": "'One' is an object and not a person, and 'had' means 'owned'.",
+     "definitionFit": "It is a small padded cover put over a boiled egg at table so that it does not cool."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "One"
+    }
    }
   },
   {
@@ -173,6 +616,60 @@
    "clue": {
     "text": "As type of building becomes weak, set up, and had a look at underpinning",
     "enumeration": "8"
+   },
+   "solution": "STOREYED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As type of building",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "underpinning",
+       "at": 60,
+       "note": "underpinning is supporting from below, so in a down clue one piece goes beneath another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "set up",
+         "at": 34,
+         "note": "in a down clue, set up means placed to read upwards, so a word is reversed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "becomes weak",
+         "at": 20,
+         "gives": "ROTS",
+         "note": "rots means decays and so loses strength"
+        }
+       ]
+      },
+      {
+       "words": "had a look at",
+       "at": 46,
+       "gives": "EYED",
+       "note": "eyed means looked at"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A surveyor inspects the foundations of a structure that is growing unsound.",
+     "walkthrough": "'Underpinning' reads as a noun, the support under a wall, but it tells you where a piece goes.",
+     "definitionFit": "It describes a structure with more than one floor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "underpinning"
+    }
    }
   },
   {
@@ -186,6 +683,71 @@
    "clue": {
     "text": "Rejecting ridicule, mean to secure Home Rule as an entitlement",
     "enumeration": "10"
+   },
+   "solution": "BIRTHRIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an entitlement",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Rejecting",
+         "at": 0,
+         "note": "rejecting is throwing back, so a word is written backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ridicule",
+         "at": 10,
+         "gives": "RIB",
+         "note": "to rib someone is to tease or make fun of them"
+        }
+       ]
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "to secure",
+         "at": 25,
+         "note": "to secure something is to hold it fast, so one piece is held inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "mean",
+         "at": 20,
+         "gives": "TIGHT",
+         "note": "tight means mean or stingy with money"
+        },
+        {
+         "words": "Home Rule",
+         "at": 35,
+         "gives": "HR",
+         "note": "HR is the abbreviation for Home Rule, self-government as once sought for Ireland"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Campaigners brush off mockery and are determined to win self-government as something they are owed.",
+     "walkthrough": "'Mean' reads as 'intend' in the surface, but it is the adjective for a miser.",
+     "definitionFit": "It is something a person is owed simply by having been born, such as an inheritance or a freedom."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mean"
+    }
    }
   },
   {
@@ -199,6 +761,44 @@
    "clue": {
     "text": "I hamper developing tribe",
     "enumeration": "7"
+   },
+   "solution": "EPHRAIM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tribe",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "developing",
+       "at": 9,
+       "note": "developing means changing and taking a new form, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I",
+       "at": 0
+      },
+      {
+       "words": "hamper",
+       "at": 2
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person admits to holding back an emerging people.",
+     "walkthrough": "'Developing' appears to describe the tribe, as in a developing nation, but it acts on the words before it.",
+     "definitionFit": "One of the twelve tribes of Israel, traced to a son of Joseph."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "developing"
+    }
    }
   },
   {
@@ -212,6 +812,40 @@
    "clue": {
     "text": "Suddenly realised, having to admit it's threatening to fall",
     "enumeration": "10"
+   },
+   "solution": "TUMBLEDOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "threatening to fall",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Suddenly realised",
+       "at": 0,
+       "gives": "TUMBLED",
+       "note": "tumbled, usually with 'to', is informal for suddenly understood"
+      },
+      {
+       "words": "having to admit",
+       "at": 19,
+       "gives": "OWN",
+       "note": "to own, or own up to, something is to admit it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has just noticed that a structure is close to collapse and must confess it.",
+     "definitionFit": "The word describes a dilapidated building that looks ready to collapse."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "realised"
+    }
    }
   },
   {
@@ -225,6 +859,77 @@
    "clue": {
     "text": "On a downward curve, community gets nothing reversed in time",
     "enumeration": "9"
+   },
+   "solution": "DECLINATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "On a downward curve",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 53,
+       "note": "in shows that some letters sit within another word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "time",
+       "at": 56,
+       "gives": "DATE",
+       "note": "a date is a particular point in time"
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "gets",
+         "at": 31,
+         "note": "gets means acquires, so one piece picks up another beside it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "community",
+         "at": 21,
+         "gives": "EC",
+         "note": "EC is the European Community, forerunner of the European Union"
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "reversed",
+           "at": 44,
+           "note": "reversed means turned round, so a word is written backwards"
+          }
+         ],
+         "parts": [
+          {
+           "words": "nothing",
+           "at": 36,
+           "gives": "NIL",
+           "note": "nil means nothing, as in a football score"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A neighbourhood in decline cannot turn its fortunes round soon enough.",
+     "definitionFit": "In botany the word describes a stem or other part that bends or curves downwards."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "community"
+    }
    }
   },
   {
@@ -238,6 +943,45 @@
    "clue": {
     "text": "Readership — those voting for leader's resignation",
     "enumeration": "9"
+   },
+   "solution": "LECTORATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Readership",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "for leader's resignation",
+       "at": 26,
+       "note": "a leader's resignation is the one in front giving up the place, so a first letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "those voting",
+       "at": 13,
+       "gives": "ELECTORATE",
+       "note": "the electorate is everyone entitled to vote"
+      },
+      {
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Newspaper subscribers want the head of the party to step down.",
+     "walkthrough": "'Readership' suggests people who buy a newspaper, but here it is a university post.",
+     "definitionFit": "A reader is a senior university teacher, and in some universities the holder of this post is called a lector."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Readership"
+    }
    }
   },
   {
@@ -251,6 +995,42 @@
    "clue": {
     "text": "Wretch had police running about",
     "enumeration": "3"
+   },
+   "solution": "CUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wretch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "running about",
+       "at": 18,
+       "note": "running about suggests turning round and going the other way, so the letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "police",
+       "at": 11,
+       "gives": "RUC",
+       "note": "the RUC was the Royal Ulster Constabulary, the police force of Northern Ireland until 2001"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A miserable criminal kept the officers busy chasing him.",
+     "walkthrough": "'Running about' might suggest an anagram, but the police force simply turns round.",
+     "definitionFit": "Besides a mongrel dog, the word means a contemptible person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "police"
+    }
    }
   },
   {
@@ -264,6 +1044,60 @@
    "clue": {
     "text": "Steps once taken by king to get old throne back",
     "enumeration": "5"
+   },
+   "solution": "GREES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Steps once",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to get",
+       "at": 25,
+       "note": "to get means to acquire, so one piece picks up another beside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "king",
+       "at": 20,
+       "gives": "GR",
+       "note": "GR stands for Georgius Rex, King George, as seen on old postboxes"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 43,
+         "note": "back means going the other way, so a word is written backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "old throne",
+         "at": 32,
+         "gives": "SEE",
+         "note": "see is an old word for a throne, a sense that survives in a bishop's see"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A deposed monarch once took measures to regain power.",
+     "walkthrough": "'Steps' looks like measures taken, but they are the kind you climb, and 'once' says the word is obsolete.",
+     "definitionFit": "An obsolete word for a flight of stairs, so 'once' warns that it is no longer used."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Steps"
+    }
    }
   },
   {
@@ -277,6 +1111,48 @@
    "clue": {
     "text": "Sullen girl given bit of grass?",
     "enumeration": "8"
+   },
+   "solution": "GLUMELLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bit of grass",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "given",
+       "at": 12,
+       "note": "given means supplied with, so one piece has another added to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sullen",
+       "at": 0,
+       "gives": "GLUM",
+       "note": "glum means sullen or gloomy"
+      },
+      {
+       "words": "girl",
+       "at": 7,
+       "gives": "ELLA",
+       "note": "Ella is a girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A moody young woman is handed a little cannabis.",
+     "walkthrough": "'Grass' suggests cannabis, but this is a botanist's term for part of the plant.",
+     "definitionFit": "It is a botanical name for the palea, the inner bract of a grass floret."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "grass"
+    }
    }
   },
   {
@@ -290,6 +1166,41 @@
    "clue": {
     "text": "First person seen in Paris and another capital is a writer",
     "enumeration": "6"
+   },
+   "solution": "JEROME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a writer",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "First person seen in Paris",
+       "at": 0,
+       "gives": "JE",
+       "note": "je is the French for I, the first person in grammar"
+      },
+      {
+       "words": "another capital",
+       "at": 31,
+       "gives": "ROME",
+       "note": "Rome is the capital of Italy, another one after Paris"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The earliest person spotted in two European cities turns out to be an author.",
+     "walkthrough": "'First person' is a grammatical term, not the earliest arrival.",
+     "definitionFit": "Jerome K. Jerome wrote Three Men in a Boat; the saint of that name translated the Bible into Latin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "First"
+    }
    }
   },
   {
@@ -303,6 +1214,58 @@
    "clue": {
     "text": "Fiery rallies round court change current form",
     "enumeration": "7"
+   },
+   "solution": "RECTIFY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "change current form",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 14,
+       "note": "round means surrounding, so one piece goes outside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "rallies",
+         "at": 6,
+         "note": "rallies means regroups, so the letters are brought together in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Fiery",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "court",
+       "at": 20,
+       "gives": "CT"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Aggressive exchanges on a tennis court alter how a player is performing.",
+     "walkthrough": "'Current form' sounds like a player's recent results, but the current is electric.",
+     "definitionFit": "In electrical work it means to convert alternating flow to direct flow."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "current"
+    }
    }
   },
   {
@@ -316,6 +1279,68 @@
    "clue": {
     "text": "Previously uncivil chap passing port round table endlessly",
     "enumeration": "7"
+   },
+   "solution": "RUDESBY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Previously uncivil chap",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "passing",
+       "at": 24,
+       "note": "passing here goes with 'round': the outer word passes on either side of the inner one"
+      },
+      {
+       "text": "round",
+       "at": 37,
+       "note": "round means surrounding, so one word goes outside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "port",
+       "at": 32,
+       "gives": "RUBY",
+       "note": "ruby is a type of port, named after its deep red colour"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endlessly",
+         "at": 49,
+         "note": "endlessly means without an end, so a last letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "table",
+         "at": 43,
+         "gives": "DESK",
+         "note": "a desk is a table for writing or working at"
+        },
+        {
+         "gives": "K"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A formerly boorish guest now shares the after-dinner wine with everyone, again and again.",
+     "walkthrough": "'Round' belongs with 'passing' and not with 'table'. 'Previously' marks the word as archaic, not the man as reformed.",
+     "definitionFit": "It is an archaic word for a rude or insolent fellow, used by Shakespeare."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Previously"
+    }
    }
   },
   {
@@ -329,6 +1354,59 @@
    "clue": {
     "text": "One service provider I installed without cause?",
     "enumeration": "7"
+   },
+   "solution": "UNBEGOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "without cause",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "UN",
+       "note": "un is a dialect form of one, as in 'a good un'"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "installed",
+         "at": 23,
+         "note": "installed means put in place within something, so one piece goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "service provider",
+         "at": 4,
+         "gives": "BT",
+         "note": "BT is British Telecom, a British telephone and internet company"
+        },
+        {
+         "words": "I",
+         "at": 21,
+         "gives": "EGO",
+         "note": "ego is the I, or the self"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A customer has set up an internet connection for no reason.",
+     "walkthrough": "'Without cause' reads as 'for no reason', but it is literal: having nothing that brought it into being.",
+     "definitionFit": "Something never generated has no origin, as is said of God in theology."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cause"
+    }
    }
   },
   {
@@ -342,6 +1420,58 @@
    "clue": {
     "text": "In vessel, heat volatile compound",
     "enumeration": "7"
+   },
+   "solution": "URETHAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "compound",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in shows that some letters sit within another word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "vessel",
+       "at": 3,
+       "gives": "URN",
+       "note": "an urn is a vessel for ashes or for hot drinks"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "volatile",
+         "at": 16,
+         "note": "volatile means unstable and liable to change, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "heat",
+         "at": 11
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A laboratory instruction to warm an unstable substance in a container.",
+     "walkthrough": "'Volatile compound' is a natural phrase in chemistry, but the two words must be separated.",
+     "definitionFit": "It is a chemical substance, ethyl carbamate, also spelt with a final E."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "volatile"
+    }
    }
   },
   {
@@ -355,6 +1485,48 @@
    "clue": {
     "text": "Badgers Royal Institution, brought in to identify mineral",
     "enumeration": "6"
+   },
+   "solution": "CERITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mineral",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "brought in",
+       "at": 27,
+       "note": "brought in means carried inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Badgers",
+       "at": 0,
+       "gives": "CETE",
+       "note": "cete is the collective noun for a group of badgers"
+      },
+      {
+       "words": "Royal Institution",
+       "at": 8,
+       "gives": "RI",
+       "note": "RI is the abbreviation for the Royal Institution, the London scientific body"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone pesters a scientific body that was asked to name a rock.",
+     "walkthrough": "'Badgers' looks like a verb meaning 'pesters', but it is a group of the animals.",
+     "definitionFit": "It is a silicate ore from which the metallic element cerium is obtained."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Badgers"
+    }
    }
   },
   {
@@ -368,6 +1540,69 @@
    "clue": {
     "text": "Membrane: a type of film holding oxygen back",
     "enumeration": "6"
+   },
+   "solution": "MUCOSA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Membrane",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 40,
+       "note": "back means going the other way, so the letters are read in the opposite direction"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 10
+        },
+        {
+         "op": "container",
+         "indicators": [
+          {
+           "text": "holding",
+           "at": 25,
+           "note": "holding means having within its grasp, so one piece goes inside another"
+          }
+         ],
+         "parts": [
+          {
+           "words": "type of film",
+           "at": 12,
+           "gives": "SCUM",
+           "note": "scum is a film of dirt or froth on the surface of a liquid"
+          },
+          {
+           "words": "oxygen",
+           "at": 33,
+           "gives": "O",
+           "note": "O is the chemical symbol for oxygen"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thin layer acts as a barrier to a gas.",
+     "walkthrough": "'Holding back' reads as one verb, but each word has its own job. The film is the sort left on dirty bathwater.",
+     "definitionFit": "It is the moist lining of the nose, mouth and other passages of the body."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -381,6 +1616,49 @@
    "clue": {
     "text": "They were bound to work with South African plot on board ship",
     "enumeration": "5"
+   },
+   "solution": "SERFS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They were bound to work",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "on board",
+       "at": 48,
+       "note": "on board means inside a vessel, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ship",
+       "at": 57,
+       "gives": "SS",
+       "note": "SS stands for steamship and is put before a vessel's name"
+      },
+      {
+       "words": "South African plot",
+       "at": 29,
+       "gives": "ERF",
+       "note": "an erf is a South African word for a plot of land, usually for building"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Conspirators were sure to succeed with a scheme hatched at sea.",
+     "walkthrough": "'Bound to work' reads as 'certain to succeed', and 'plot' as a conspiracy; one is about servitude and the other about land.",
+     "definitionFit": "Under the feudal system they were labourers tied to their lord's land."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bound"
+    }
    }
   },
   {
@@ -394,6 +1672,29 @@
    "clue": {
     "text": "Done over?",
     "enumeration": "5"
+   },
+   "solution": "ENDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Done",
+      "at": 0,
+      "meaning": "finished, as when a job is complete"
+     },
+     {
+      "text": "over",
+      "at": 5,
+      "meaning": "at a close, as when a match has stopped"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Together the words suggest something redecorated or someone beaten up; taken separately, each one gives the answer.",
+     "definitionFit": "Something finished has been brought to a close, and something no longer going on has come to a stop."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
    }
   },
   {
@@ -407,6 +1708,30 @@
    "clue": {
     "text": "Time Americans adopted psychological programme",
     "enumeration": "3"
+   },
+   "solution": "EST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Time Americans adopted",
+      "at": 0,
+      "meaning": "the abbreviation for Eastern Standard Time, kept in New York in winter"
+     },
+     {
+      "text": "psychological programme",
+      "at": 23,
+      "meaning": "Erhard Seminars Training, a self-improvement course of the 1970s known by its initials"
+     }
+    ],
+    "explanation": {
+     "surface": "People in the United States once took up a form of therapy.",
+     "walkthrough": "'Adopted' seems to be the verb of the sentence, but it belongs to the time: the hours kept by the eastern states.",
+     "definitionFit": "The initials serve both for the clock time on the American east coast and for Werner Erhard's training course."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Time"
+    }
    }
   },
   {
@@ -420,6 +1745,71 @@
    "clue": {
     "text": "Note following taking an age, about to conclude mass votes",
     "enumeration": "9"
+   },
+   "solution": "REFERENDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mass votes",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "taking",
+       "at": 15,
+       "note": "taking means acquiring, so one piece picks up the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Note",
+       "at": 0,
+       "gives": "RE",
+       "note": "re is a note in the tonic sol-fa scale, as in do, re, mi"
+      },
+      {
+       "words": "following",
+       "at": 5,
+       "gives": "F"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 30,
+         "note": "about can mean surrounding, so one word goes outside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "an age",
+         "at": 22,
+         "gives": "ERA",
+         "note": "an era is an age or period of history"
+        },
+        {
+         "words": "to conclude",
+         "at": 36,
+         "gives": "END",
+         "note": "to end is to conclude or finish"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A memo that took ages to write is finally about to bring some ballots to a close.",
+     "walkthrough": "'About to conclude' reads as 'nearly finished', but 'about' is an instruction and 'to conclude' a separate item.",
+     "definitionFit": "They are ballots in which the whole electorate decides a single question."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -433,6 +1823,48 @@
    "clue": {
     "text": "Skill securing European traditional award",
     "enumeration": "4"
+   },
+   "solution": "ARET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "traditional award",
+      "at": 24,
+      "note": "'award' is a verb here, and 'traditional' marks the word as an old one"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "securing",
+       "at": 6,
+       "note": "securing means holding fast, so one piece is held inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Skill",
+       "at": 0,
+       "gives": "ART",
+       "note": "art is skill, as in the art of conversation"
+      },
+      {
+       "words": "European",
+       "at": 15,
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's talent wins them a long-established prize on the Continent.",
+     "walkthrough": "'Award' looks like a noun, a prize, but it is a verb, and 'traditional' says the word is archaic.",
+     "definitionFit": "An old verb used by Spenser, meaning to entrust or to adjudge something to someone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "award"
+    }
    }
   },
   {
@@ -446,6 +1878,60 @@
    "clue": {
     "text": "Officer in charge of cattle returned schedule including soldiers",
     "enumeration": "7"
+   },
+   "solution": "AGISTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Officer in charge of cattle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "including",
+       "at": 46,
+       "note": "including means having within, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returned",
+         "at": 28,
+         "note": "returned means sent back, so a word is written backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "schedule",
+         "at": 37,
+         "gives": "ROTA",
+         "note": "a rota is a schedule of duties"
+        }
+       ]
+      },
+      {
+       "words": "soldiers",
+       "at": 56,
+       "gives": "GIS",
+       "note": "GIs are American soldiers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A farm official sends back a timetable that lists some troops.",
+     "walkthrough": "The definition is a historical one: the official looked after livestock grazing in the royal forests of England.",
+     "definitionFit": "To agist is to take in livestock to graze for payment, and this official managed that in a royal forest."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Officer"
+    }
    }
   },
   {
@@ -459,6 +1945,31 @@
    "clue": {
     "text": "Nurse found very little change in the Far East",
     "enumeration": "3"
+   },
+   "solution": "SEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nurse",
+      "at": 0,
+      "meaning": "the abbreviation for a State Enrolled Nurse, a former British qualification"
+     },
+     {
+      "text": "very little change in the Far East",
+      "at": 12,
+      "meaning": "a Japanese coin worth a hundredth of a yen, or a small coin in some other Asian countries"
+     }
+    ],
+    "explanation": {
+     "surface": "A medical worker returned to Asia to see that things were much the same.",
+     "walkthrough": "'Change' seems to mean alteration, but it is money.",
+     "definitionFit": "The first is an old British nursing qualification, by its initials; the second is a tiny sum of money in Japan."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "change"
+    }
    }
   },
   {
@@ -472,6 +1983,41 @@
    "clue": {
     "text": "Catholic quit soccer…",
     "enumeration": "10"
+   },
+   "solution": "LEFTFOOTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Catholic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "quit",
+       "at": 9,
+       "gives": "LEFT",
+       "note": "left means quit or departed"
+      },
+      {
+       "words": "soccer",
+       "at": 14,
+       "gives": "FOOTER",
+       "note": "footer is dated British school slang for football"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A religious man gave up playing football.",
+     "walkthrough": "The definition is British and Irish slang, often derogatory, and is said to come from which foot was used to push a spade.",
+     "definitionFit": "It is an informal, often offensive, British and Irish term for a member of the Roman Church."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quit"
+    }
    }
   },
   {
@@ -484,6 +2030,12 @@
    "length": 4,
    "clue": {
     "text": "…one Scots used to keep in"
+   },
+   "solution": "ABYE",
+   "annotationWithheld": {
+    "why": "The clue as held, '…one Scots used to keep in', is cut short: it has no letter count and no definition. AE (one, Scots) can go round BY, but the clue holds no words for BY or for the answer's meaning, and there is no scan.",
+    "clue": "…one Scots used to keep in",
+    "answer": "ABYE"
    }
   },
   {
@@ -498,6 +2050,58 @@
     "text": "Like some special stamps, ecstatic about neat resting",
     "enumeration": "8",
     "countFrom": "grid"
+   },
+   "solution": "SETENANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like some special stamps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 35,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ecstatic",
+       "at": 26,
+       "gives": "SENT",
+       "note": "sent is dated slang for being in raptures, as by music"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "resting",
+         "at": 46,
+         "note": "resting is a loose signal: letters have come to lie in different places, so they are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "neat",
+         "at": 41
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A collector is thrilled by a set of stamps lying tidily in the album.",
+     "walkthrough": "'Resting' is an unusual signal for a rearrangement; crossings and definition confirm it. The definition comes from philately.",
+     "definitionFit": "In stamp collecting it describes unlike stamps printed joined together, as in some commemorative issues."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "neat"
+    }
    }
   }
  ]
