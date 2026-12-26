@@ -311,7 +311,7 @@ import { burstState, celebrateParts, checkComplete } from "./celebrate.js";
   // says they have one. Only where the name is not inside a button.
   function setterLink(name) {
     const slug = (INDEX.setterPages || {})[name];
-    return slug ? `<a href="setters/${esc(slug)}/">${esc(name)}</a>` : esc(name);
+    return slug ? `<a href="${esc(at(`setters/${slug}/`))}">${esc(name)}</a>` : esc(name);
   }
 
   // Everything on screen that reads `meta`: the title line and its badges, the

@@ -13,26 +13,18 @@
      it quotes any of that clue's words, with the Pieces step open or not;
    - the newcomer tour names the word the pieces make, then the entered form. */
 "use strict";
-const fs = require("fs");
-const os = require("os");
-const path = require("path");
 const { boot } = require("../tools/fake_dom.js");
-const appSrc = require("../tools/app_src");
 const { walkthroughNames } = require("../tools/smoke/clue_checks.js");
 
 const { plain: check, fails } = require("./_check.js");
 
-// The app is one closed scope: a hook on a copy of it reaches the ladder.
-const HOOK = "window.__hooked = { byId: S.byId, annOf, ladderFor, showHint, refreshAll, formulaOf, buildingBlocks, typeItLine };\n";
-const hooked = path.join(os.tmpdir(), "ct-altered-app-" + process.pid + ".js");
-fs.writeFileSync(hooked, appSrc.read(path.join(__dirname, "..")).replace(/\}\)\(\);\n$/, HOOK + "})();\n"));
-process.on("exit", () => { try { fs.unlinkSync(hooked); } catch (_) { /* gone */ } });
+const expose = ["S", "annOf", "ladderFor", "showHint", "refreshAll", "formulaOf", "buildingBlocks", "typeItLine"];
 
 function open(id) {
-  const d = boot({ query: "?p=" + id, storage: { "ct:nux": "9" }, appPath: hooked });
-  const L = global.window.__hooked;
+  const d = boot({ query: "?p=" + id, storage: { "ct:nux": "9" }, expose });
+  const L = d.app;
   // These walk the ladder's wording, not the redo queue.
-  const entry = (key) => { const e = L.byId[key]; if (e.annotation) e.annotation.redo = undefined; return e; };
+  const entry = (key) => { const e = L.S.byId[key]; if (e.annotation) e.annotation.redo = undefined; return e; };
   const select = (key) => d.registry["clue-" + key].listeners.click[0]();
   return { d, L, entry, select };
 }

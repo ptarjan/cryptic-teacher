@@ -7,20 +7,12 @@
    nightly's rule (tools/smoke/clue_checks.js) asks for that place and no other; with no place
    filed it still asks for a whole word. */
 "use strict";
-const fs = require("fs");
-const os = require("os");
-const path = require("path");
 const { boot } = require("../tools/fake_dom.js");
-const appSrc = require("../tools/app_src");
 const { indicatorMarked } = require("../tools/smoke/clue_checks.js");
 
 const { plain: check, fails } = require("./_check.js");
 
-// The app is one closed scope: a hook on a copy of it reaches the ladder.
-const HOOK = "window.__hooked = { byId: S.byId, annOf, ladderFor, showHint, refreshAll, clueText, cpToIdx };\n";
-const hooked = path.join(os.tmpdir(), "ct-filed-mark-app-" + process.pid + ".js");
-fs.writeFileSync(hooked, appSrc.read(path.join(__dirname, "..")).replace(/\}\)\(\);\n$/, HOOK + "})();\n"));
-process.on("exit", () => { try { fs.unlinkSync(hooked); } catch (_) { /* gone */ } });
+const expose = ["S", "annOf", "ladderFor", "showHint", "refreshAll", "clueText", "cpToIdx"];
 
 // The indexes of the clue on screen that wear the indicator's colour.
 function litIndicator(html) {
@@ -39,9 +31,9 @@ function litIndicator(html) {
 }
 
 [["book-43079", "10-across", 27], ["times-13482", "25-across", 3]].forEach(([id, key, place]) => {
-  const d = boot({ query: "?p=" + id, storage: { "ct:nux": "9" }, appPath: hooked });
-  const L = global.window.__hooked;
-  const e = L.byId[key];
+  const d = boot({ query: "?p=" + id, storage: { "ct:nux": "9" }, expose });
+  const L = d.app;
+  const e = L.S.byId[key];
   e.annotation.redo = undefined;   // the marks are under test, not the redo queue
   d.registry["clue-" + key].listeners.click[0]();
   L.ladderFor(e).filter((s) => /^indicator/.test(s.key)).forEach((s) => L.showHint(e, s.key));
