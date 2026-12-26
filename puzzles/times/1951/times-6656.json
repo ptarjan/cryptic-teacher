@@ -23,7 +23,8 @@
  },
  "annotatedBy": [
   "claude-opus-5-5",
-  "claude-sonnet-5-5"
+  "claude-sonnet-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -245,10 +246,32 @@
     "enumeration": "8"
    },
    "solution": "LOMBARDY",
-   "annotationWithheld": {
-    "why": "Domain of Mary Bold (8): LOMBARDY is MARY BOLD rearranged, but no clue word signals the anagram ('of' only links)",
-    "clue": "Domain of Mary Bold",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Domain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Mary Bold",
+       "at": 10,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The clue speaks of the lands belonging to a lady called Mary Bold.",
+     "walkthrough": "Mary Bold is a character in Trollope's 'Barchester Towers', so the clue looks like a question about the novel; only the letters of the name matter.",
+     "definitionFit": "This region of northern Italy, around Milan, was once a territory ruled by dukes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Domain"
+    }
    }
   },
   {
@@ -345,9 +368,30 @@
     "enumeration": "9"
    },
    "solution": "OTHERWISE",
-   "annotationWithheld": {
-    "why": "Hero is wet (anag.) (9): an old-style bare anagram giving OTHERWISE; the clue has no definition word, and no preamble defines it",
-    "clue": "Hero is wet (anag.)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "anag. is short for anagram, so the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hero is wet",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is a bare anagram with no definition, a type The Times printed at this period."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -738,10 +782,52 @@
     "enumeration": "9"
    },
    "solution": "ACROPOLIS",
-   "annotationWithheld": {
-    "why": "A crop of mixed oils (9): A + CROP + anagram of OILS gives ACROPOLIS, but every word is wordplay and none defines the answer, with no preamble to supply one",
-    "clue": "A crop of mixed oils",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 7,
+       "note": "of joins what comes before it to what follows, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "crop",
+       "at": 2
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mixed",
+         "at": 10,
+         "note": "mixed means stirred together, so the letters change their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "oils",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A farmer harvests plants that yield several kinds of oil.",
+     "walkthrough": "No word defines the answer, as sometimes happened in The Times at this period: the wordplay has to do all the work."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "crop"
+    }
    }
   },
   {
@@ -976,9 +1062,9 @@
    },
    "solution": "ESPY",
    "annotationWithheld": {
-    "why": "Observe a Scots river (4): ESPY is SPEY (Scots river) rearranged or 'a Spey' run together, but the clue has no anagram or homophone indicator to signal either",
+    "why": "The scan prints the clue as 'Observe a Scots river' (4). ESPY means observe, and the Scots river is the SPEY, but no word signals the rearrangement of SPEY, which is a synonym and not printed fodder, and 'a' has no job.",
     "clue": "Observe a aScots river",
-    "recheck": "the page scan is now shown"
+    "answer": "ESPY"
    }
   },
   {
@@ -1000,10 +1086,30 @@
     ]
    },
    "solution": "WINEBIBBER",
-   "annotationWithheld": {
-    "why": "Nib we bribe (anag.) (4,6): the anagram of NIB WE BRIBE gives WINE BIBBER, the answer now held, but the clue has no word defining it and the puzzle allows no wordplay-only clue.",
-    "clue": "Nib we bribe (anag.)",
-    "answer": "WINEBIBBER"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 14,
+       "note": "anag. is short for anagram, so the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Nib we bribe",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is a bare anagram with no definition, a type The Times printed at this period."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
