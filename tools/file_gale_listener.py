@@ -1881,15 +1881,18 @@ def asks_answered(keys):
     return all(vlm.answered(k) for k in keys)
 
 
-def stale_refused(store=gl.STORE, inbox=gl.SAVED, limit=REJOIN_PER_UNIT, cache=GRIDS):
-    """The first `limit` numbers (ascending) the ledger holds refused (a verdict with "lacks", nothing
-    written or held, or whose write the gate refused) under other join code than join_key(), each with a reading and every page's grids
-    cached: joined again they read no page. A number filed, written or held is never listed."""
+def refused_now(store=gl.STORE, inbox=gl.SAVED, limit=None, cache=GRIDS):
+    """{"ready", "unfound", "away": [number]} (ascending) of the numbers the ledger holds refused (a verdict with
+    "lacks", nothing written or held, or whose write the gate refused) under other join code than join_key(), each
+    with a reading: "ready", every saved page's grids cached at listener_grid's code, joined again with no page read;
+    "unfound", a saved page's grids not cached so (GRID_CODE's key moved), to be found again first; "away", no
+    ledgered page of it among the saved files here (a machine without them): joined, it would be refused for want
+    of a grid it has. A number filed, written or held is in none. Ends at `limit` ready ones."""
     key = join_key()
     ledger = gl.read_json(store / LEDGER) or {}
-    where = {p.name: p for p in gl.page_files(inbox)}
+    where = {p.name for p in gl.page_files(inbox)}
     pages = None
-    out = []
+    out = {"ready": [], "unfound": [], "away": []}
     for k in sorted(ledger, key=int):
         v = ledger[k]
         # A refused number is one the join found lacking (lacks) or the write gate refused (refusedWrite, which
@@ -1903,18 +1906,39 @@ def stale_refused(store=gl.STORE, inbox=gl.SAVED, limit=REJOIN_PER_UNIT, cache=G
         if not (store / f"listener-{n}.json").exists():
             continue
         if pages is None:
-            pages = joined_pages(gl.load_ledger(store), where)
-        if any(cached_grids(sha, cache) is None for sha, e in pages if e.get("number") == n):
-            continue
-        out.append(n)
-        if len(out) >= limit:
+            pages = {}
+            for sha, e in gl.load_ledger(store).items():
+                pages.setdefault(e.get("number"), []).append((sha, e["file"]))
+        here = [sha for sha, name in pages.get(n, ()) if name in where]
+        out["away" if not here else "unfound" if any(cached_grids(sha, cache) is None for sha in here)
+            else "ready"].append(n)
+        if limit is not None and len(out["ready"]) >= limit:
             break
     return out
 
 
+def stale_refused(store=gl.STORE, inbox=gl.SAVED, limit=REJOIN_PER_UNIT, cache=GRIDS):
+    """refused_now()'s first `limit` "ready" numbers."""
+    return refused_now(store, inbox, limit, cache)["ready"]
+
+
+#: How many numbers a unit finds the grids of again (~35 s a page, up to REPORT_WITHIN + 1 pages a number).
+REFIND_PER_UNIT = 2
+
+
 def rejoin_refused(store=gl.STORE, inbox=gl.SAVED, limit=REJOIN_PER_UNIT, out=sys.stdout):
     """Join the refused numbers stale_refused() lists again, from their saved readings and cached grids
-    (none found, no page read), under the filing lock. Returns the numbers joined."""
+    (no page read), under the filing lock; when none is ready, REFIND_PER_UNIT of the "unfound" have their pages'
+    grids found first, outside the lock. Says how many it passes over for a grid or a page it lacks: unsaid, no
+    refused number was joined from 12-04 to 12-26. Returns the numbers joined."""
+    due = refused_now(store, inbox)
+    if due["unfound"] or due["away"]:
+        print(f"refused Nos to rejoin: {len(due['ready'])} ready, {len(due['unfound'])} skipped (grids not cached at "
+              f"this code), {len(due['away'])} skipped (no saved page here)", file=out)
+    if not due["ready"] and due["unfound"]:
+        nums = due["unfound"][:REFIND_PER_UNIT]
+        print(f"finding the grids of refused Nos {nums} again", file=out)
+        find_grids(store, inbox, set(nums))
     if not stale_refused(store, inbox, 1):
         return []
     with scan_queue.lock(store / "filing", wait_for_it=True):
@@ -1933,7 +1957,7 @@ _rejoin_seen = {}
 
 
 def plan_rejoin(store=None, inbox=None, now=None):
-    """The queue's one rejoin unit ([] or a one-item list), planned while stale_refused() lists a number:
+    """The queue's one rejoin unit ([] or a one-item list), planned while refused_now() has a ready or unfound number:
     refused numbers joined under older join code are otherwise retried only at the end of a page read,
     and nearly every page is read already. Cheap: stale_refused() runs once per (join_key(), filed.json
     mtime) and for REJOIN_PLAN_SECONDS, no matter how often the queue plans."""
@@ -1947,7 +1971,8 @@ def plan_rejoin(store=None, inbox=None, now=None):
     now = time.monotonic() if now is None else now
     seen = _rejoin_seen.get(stamp)
     if seen is None or now - seen[0] > REJOIN_PLAN_SECONDS:
-        seen = _rejoin_seen[stamp] = (now, bool(stale_refused(store, inbox, 1)))
+        due = refused_now(store, inbox, 1)
+        seen = _rejoin_seen[stamp] = (now, bool(due["ready"] or due["unfound"]))
     if len(_rejoin_seen) > 8:
         for k in [k for k in _rejoin_seen if k != stamp]:
             del _rejoin_seen[k]
@@ -1959,7 +1984,7 @@ def plan_rejoin(store=None, inbox=None, now=None):
 
 def rejoin_unit(rel=None, store=None, inbox=None, out=sys.stdout):
     """Run the rejoin unit: REJOIN_PER_UNIT stale refused numbers joined again under the filing lock, from
-    saved readings and cached grids (no OCR, no VLM). Returns "read" when any was joined, else "current"."""
+    saved readings and cached grids (found again first where listener_grid's code moved). Returns "read" when any was joined, else "current"."""
     nums = rejoin_refused(gl.STORE if store is None else store, gl.SAVED if inbox is None else inbox, out=out)
     return "read" if nums else "current"
 
