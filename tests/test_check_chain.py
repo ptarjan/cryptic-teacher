@@ -6,7 +6,6 @@
 Stub checks in a scratch tools/: each logs its command, says a line and exits as `rc-<name>` says.
 """
 import os
-import re
 import shutil
 import subprocess
 import sys
@@ -121,11 +120,8 @@ class Chain(unittest.TestCase):
             self.assertIn("read rewritten by validate_annotations held []", self.result(name, "out"), name)
 
     def test_the_worker_takes_a_result_only_for_the_same_command(self):
-        source = (REPO / "tools" / "puzzle_worker.sh").read_text()
-        helpers = "".join(re.findall(r'^(?:WORKER_CHAIN=""\n|worker_chain_end\(\) [^\n]*\n|worker_chain\(\) .*?^\}\n|'
-                                     r'worker_check\(\) .*?^\}\n)', source, re.M | re.S))
         self.set("rc-check_annotation_loss", "3")
-        script = helpers + """
+        script = f'. "{REPO}/tools/puzzle_worker.sh"\n' + """
 worker_chain finish P
 python3() { echo "ran $*"; return 9; }
 a=$(worker_check validate tools/validate_annotations.py P 2>&1); echo "validate $? $(wc -l <<<"$a")"

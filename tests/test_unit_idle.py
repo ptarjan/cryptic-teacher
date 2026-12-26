@@ -10,6 +10,7 @@
 # A fake queue and state in a temp dir; no network.
 import os
 import shutil
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -94,8 +95,32 @@ def plan(ledger, now):
 finally:
     shutil.rmtree(tmp, ignore_errors=True)
 
+
+
+def tick(script, idle_rc):
+    """(rc, what ran) of one tick of tools/<script> in a scratch tree where unit_queue.py's `idle` exits `idle_rc`; the
+    worktree's setup is a stub that notes it was reached and ends the run with 7."""
+    with tempfile.TemporaryDirectory() as tmp:
+        tools, bin_, ran = Path(tmp, "tools"), Path(tmp, "bin"), Path(tmp, "ran")
+        tools.mkdir()
+        bin_.mkdir()
+        shutil.copy(REPO / "tools" / script, tools)
+        (tools / "yield_cpu.sh").write_text("")
+        (tools / "nightly_worktree.sh").write_text(f"echo worktree >> {ran}\nexit 7\n")
+        (bin_ / "python3").write_text(f"""#!/bin/sh
+case "$1 $2" in *"/unit_queue.py idle") echo idle >> {ran}; exit {idle_rc} ;; esac
+exit 1
+""")
+        (bin_ / "python3").chmod(0o755)
+        env = {k: v for k, v in os.environ.items() if k not in ("CT_IN_WORKTREE", "UNIT_QUEUE_DRY")}
+        done = subprocess.run(["bash", str(tools / script)], cwd=tmp, capture_output=True, text=True, timeout=60,
+                              env={**env, "PATH": f"{bin_}:{env['PATH']}"})
+        return done.returncode, ran.read_text().split() if ran.exists() else []
+
+
 for f in ("acquire_books.sh", "daily_update.sh"):
-    if 'unit_queue.py" idle' not in (REPO / "tools" / f).read_text():
-        print(f"FAIL {f} lacks the idle guard")
+    got = {rc: tick(f, rc) for rc in (0, 1)}
+    if got != {0: (0, ["idle"]), 1: (7, ["idle", "worktree"])}:
+        print(f"FAIL {f} lacks the idle guard: {got}")
         sys.exit(1)
     print(f"ok   {f} asks idle before its worktree")

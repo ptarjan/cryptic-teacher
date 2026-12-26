@@ -9,8 +9,10 @@
 # for a while after every save and GitHub evicted the entries used least often: fetchers-state,
 # fifteensquared, blog-timesforthetimes (read by the Daily units run, which then ran cold and
 # died). No network here: the listings are made up and `gh` is never run.
+import json
 import os
 import re
+import shutil
 import subprocess
 import tempfile
 from datetime import UTC, datetime, timedelta
@@ -91,11 +93,33 @@ check("without a clock it takes every older entry", [f"og-all-{B}", f"og-all-{A}
       P.stale_families([entry(f"og-all-{C}", 1), entry(f"og-all-{B}", 1), entry(f"og-all-{A}", 900)]))
 
 # 4. The wiring: a save prunes its family at once, in the background beside the deploy.
-bg = (REPO / "tools" / "cache_bg.sh").read_text(encoding="utf-8")
-check("cache_bg.sh prunes after a save, never failing it",
-      True, bool(re.search(r'\[ "\$mode" = save \].*GH_TOKEN.*\n\s+python3 "\$here/prune_caches.py" superseded "\$CB_KEY" \|\| ', bg)))
-check("and only after the action ran (the prune follows the node call)",
-      True, bg.index('"$node" "$entry"') < bg.rindex('prune_caches.py" superseded'))
+
+
+def cache_bg(mode, prune_rc=0, action_rc=0, **env):
+    """(rc, what ran in order) of `tools/cache_bg.sh run MODE x`, the cache action and prune_caches.py stubbed."""
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        (tmp / "tools").mkdir()
+        shutil.copy(REPO / "tools" / "cache_bg.sh", tmp / "tools")
+        (tmp / "tools" / "prune_caches.py").write_text(
+            f"import sys\nopen({str(tmp / 'ran')!r}, 'a').write('prune ' + ' '.join(sys.argv[1:]) + '\\n')\nsys.exit({prune_rc})\n")
+        for each in ("save", "restore"):
+            entry = tmp / "action" / "dist" / f"{each}-only" / "index.js"
+            entry.parent.mkdir(parents=True)
+            entry.write_text(f"require('fs').appendFileSync({json.dumps(str(tmp / 'ran'))}, '{each}\\n'); process.exit({action_rc})\n")
+        base = {k: v for k, v in os.environ.items() if k not in ("GH_TOKEN", "GITHUB_REPOSITORY") and not k.startswith("CB_")}
+        p = subprocess.run(["bash", str(tmp / "tools" / "cache_bg.sh"), "run", mode, "x"], capture_output=True, text=True, timeout=60,
+                           env={**base, "RUNNER_TEMP": str(tmp), "CB_ACTION_DIR": str(tmp / "action"), "CB_KEY": "row-cache-1", "CB_PATH": "p",
+                                "ACTIONS_RUNTIME_TOKEN": "t", **env})
+        return p.returncode, (tmp / "ran").read_text().splitlines()
+
+
+TOKEN = {"GH_TOKEN": "t", "GITHUB_REPOSITORY": "o/r"}
+check("cache_bg.sh prunes the key's family after a save, once the action ran", (0, ["save", "prune superseded row-cache-1"]),
+      cache_bg("save", **TOKEN))
+check("a prune that fails never fails the save", (0, ["save", "prune superseded row-cache-1"]), cache_bg("save", prune_rc=1, **TOKEN))
+check("a save that failed, a job with no token and a restore prune nothing", [(1, ["save"]), (0, ["save"]), (0, ["restore"])],
+      [cache_bg("save", action_rc=1, **TOKEN), cache_bg("save"), cache_bg("restore", **TOKEN)])
 pages = (REPO / ".github" / "workflows" / "pages.yml").read_text(encoding="utf-8")
 build_env = re.search(r"\n    env:\n((?:      .*\n)+)    steps:", pages).group(1)
 check("the build job has the token the prune needs", True, "GH_TOKEN: ${{ github.token }}" in build_env)

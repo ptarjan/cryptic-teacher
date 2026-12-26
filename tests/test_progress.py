@@ -341,10 +341,16 @@ assert [d for _, _, _, d, *_ in trs][-2:] == [B.WAITING, "done"], trs
 night["2026-10-09"]["times"] = [10, 3, 4, 3, 2, 30, 4]
 P.save(night, path)
 # One counting path: a night's row and the overlay apply the index's own tests.
-import inspect, fetch_puzzle
-assert "puzzle_is_solved(p)" in inspect.getsource(fetch_puzzle.index_row)
-src = inspect.getsource(R.puzzle_row)
-assert "puzzle_is_solved(p)" in src and "puzzle_is_annotated(p)" in src, src
+import fetch_puzzle
+from unittest import mock
+
+
+def told(solved, annotated, f):
+    """What a night's row and the index's row say of puzzle file `f` where the index's two tests answer `solved` and `annotated`."""
+    with mock.patch.multiple(fetch_puzzle, puzzle_is_solved=lambda p: solved, puzzle_is_annotated=lambda p: annotated,
+                             shim_path=lambda p: Path(os.environ["TMP"]) / "told.js"):
+        night_row, index_row = R.puzzle_row(f), fetch_puzzle.index_row(f)
+    return night_row[3] is not None, night_row[4], index_row["hasSolutions"]
 
 # puzzle_row views only fully annotated files (2026-10-15: viewing all ~55k
 # serially under nice ran past 900s), and still counts as the view does: an
@@ -361,6 +367,10 @@ for f in puzzle_paths.puzzle_files("times"):
     if len(picked) == 2:
         break
 assert len(picked) == 2, picked
+for f in picked.values():
+    for solved in (True, False):
+        for annotated in (True, False):
+            assert told(solved, annotated, f) == (solved, annotated, solved), (f, solved, annotated, told(solved, annotated, f))
 work = Path(os.environ["TMP"]) / "puzzles"
 work.mkdir()
 broken = json.loads(picked[True].read_text())

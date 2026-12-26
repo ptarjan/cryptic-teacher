@@ -3,8 +3,8 @@
 # fresh annotations.
 #
 #     python3 tests/test_repairs_menders.py
-import ast
-import inspect
+import contextlib
+import io
 import itertools
 import json
 import tempfile
@@ -21,10 +21,34 @@ from _draft import step
 # The steps on the _ann file hold every stage but the last once, in STAGES' order; check() ends with that one.
 stage_of = {m.name: m.stage for m in R.MENDERS}
 reached = [stage for stage, _ in itertools.groupby(stage_of[s.name] for s in C.STEPS if s.name in stage_of)]
-applied = [n for n in ast.walk(ast.parse(inspect.getsource(C.check)))
-           if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id == "applied_mends"]
+
+
+class Noted:
+    """Stands in for one of annotate_check's steps: notes its mender's stage and mends nothing."""
+    def __init__(self, name):
+        self.name = name
+
+    def run(self, draft):
+        ran.append(stage_of[self.name])
+
+    def sentences(self, done, draft):
+        return []
+
+
+ran = []
+with tempfile.TemporaryDirectory() as d:
+    path, pending = Path(d) / "t-1.json", Path(d) / "pending.json"
+    path.write_text(json.dumps({"id": "t-1", "entries": [
+        {"number": 1, "direction": "across", "solution": "CAT", "clue": {"text": "Pet (3)"}}]}), encoding="utf-8")
+    pending.write_text(json.dumps({"1-across": {"def": "Pet"}}), encoding="utf-8")
+    nothing = {n: mock.Mock(return_value=[]) for n in ("hint_leak_report", "leaks", "renarrated", "notes", "awaiting_preamble", "write_view")}
+    with mock.patch.multiple(C, STEPS=[Noted(s.name) for s in C.STEPS if s.name in stage_of], resolve_puzzle=lambda arg: path,
+                             default_input=lambda p: pending, run_apply=lambda argv: (0, ""),
+                             applied_mends=lambda p, shown: ran.append("applied") or [], **nothing), \
+            mock.patch.object(C.validate_annotations, "main", lambda argv: 0), contextlib.redirect_stdout(io.StringIO()):
+        C.check(["t-1"])
 check("annotate_check reaches every stage once, in order",
-      tuple(reached) + ("applied",) * len(applied) == R.STAGES)
+      tuple(stage for stage, _ in itertools.groupby(ran)) == R.STAGES and ran.count("applied") == 1 and tuple(reached) == R.STAGES[:-1])
 check("the steps hold every fresh mender once, in the order they run",
       [s.name for s in C.STEPS if s.name in stage_of] == [m.name for m in R.MENDERS if m.stage != "applied"])
 check("every mender is at a stage", all(m.stage in R.STAGES for m in R.MENDERS))

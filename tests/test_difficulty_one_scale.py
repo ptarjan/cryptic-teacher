@@ -9,8 +9,11 @@
 # these functions; the blend is restandardised onto the series' own clue index.)
 import _path  # puts tools/ on sys.path
 import inspect
+import json
 import os
 import sys
+import types
+from unittest import mock
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 os.environ["PYTHONPATH"] = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")
 
@@ -54,9 +57,55 @@ check("rate() takes no series", "series" not in inspect.signature(D.rate).parame
 check("rate() is a pure function of the measurements",
       D.rate(measured, False, base) == D.rate(dict(measured), False, base))
 
-for fn in (D.rarity, D.rate, D.raw, D.score, D.clue_parts, D.checking, D.device,
-           D.machinery, D.question_marks, D.clue_count, D.definition_unrelated,
-           D.band_of, D.banding, D.reference):
-    src = inspect.getsource(fn)
-    check(f"{fn.__name__}() names no series", "series" not in src and "SNITCH" not in src)
+
+
+def tripped(*a, **k):
+    raise AssertionError("asked for the series, or the SNITCH")
+
+
+class NoSeries(dict):
+    """A puzzle (or its measurements) that raises when its series, or the id that holds it, is asked for."""
+    def __getitem__(self, key):
+        return tripped() if key in ("series", "id") else super().__getitem__(key)
+
+    def get(self, key, default=None):
+        return tripped() if key in ("series", "id") else super().get(key, default)
+
+    def __contains__(self, key):
+        return tripped() if key in ("series", "id") else super().__contains__(key)
+
+
+def annotated(series, bars=False):
+    """Five clues with hints, so that every component has something to measure."""
+    puz = puzzle(series, ["CAT", "DOG", "THE", "FORTIS", "VERITAS"])
+    for n, e in enumerate(puz["entries"], 1):
+        e.update(number=n, annotation={"type": ["charade"], "definitions": [{"text": "Clue"}],
+                                       "blocks": [{"clueFragment": "Clue", "gives": e["solution"]}]})
+        e["clue"]["text"] += "?" if n % 2 else ""
+    return {**puz, **({"bars": True} if bars else {})}
+
+
+names = [n for n in vars(D) if "SNITCH" in n]
+index = 0.4
+CALLS = {
+    "rarity": lambda p: D.rarity(p, RANK), "checking": D.checking, "device": D.device, "machinery": D.machinery,
+    "question_marks": D.question_marks, "clue_count": D.clue_count,
+    "reference": lambda p: [D.reference(c, p) for c in ("checking", "rarity")],
+    "rate": lambda p: D.rate(NoSeries(measured), bool(p.get("bars")), base),
+    "band_of": lambda p: D.band_of(index, NoSeries(base)), "banding": lambda p: D.banding(index, NoSeries(base)),
+}
+with mock.patch.multiple(D, **{n: tripped for n in names}):
+    for name, call in CALLS.items():
+        try:
+            got = [call(NoSeries(annotated("times", bars))) for bars in (False, True)]
+        except AssertionError as err:
+            got = str(err)
+        check(f"{name}() measures a puzzle without its series or the SNITCH", not isinstance(got, str), str(got))
+    # These four look the puzzle's own blog facts or clue history up by its id: with none held, every paper measures the same.
+    papers = [annotated(s) for s in ("times", "telegraph", "ftcryptic")]
+    ctx = types.SimpleNamespace(rank=RANK, base=base, history={})
+    for name, call in {"raw": lambda p: D.raw(p, ctx), "score": lambda p: D.score(p, ctx),
+                       "clue_parts": lambda p: D.clue_parts(p, RANK), "definition_unrelated": D.definition_unrelated}.items():
+        got = [json.dumps(call(p), sort_keys=True, default=str) for p in papers]
+        check(f"{name}() is the same for every paper", len(set(got)) == 1, str(got))
 sys.exit(1 if fails else 0)
