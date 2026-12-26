@@ -799,11 +799,11 @@ def text_is_crossword(lines, prod="TTDA"):
     return any(len(t) < 80 and (TEXT_PUZZLE.search(t) or TEXT_SOLUTION.search(t)) for t in lines)
 
 
-def near_pages(prod, day, docs):
+def near_pages(prod, day, docs, weeks=NEAR_WEEKS):
     """The pages the nearest found issues on `day`'s weekday had their
-    crossword on, nearest first (NEAR_WEEKS weeks either side)."""
+    crossword on, nearest first (`weeks` weeks either side)."""
     out = []
-    for w in range(1, NEAR_WEEKS + 1):
+    for w in range(1, weeks + 1):
         for sign in (-1, 1):
             e = docs.get(f"{prod}/{day + datetime.timedelta(weeks=sign * w)}")
             if e and "doc" in e and e.get("page") not in out:
@@ -935,7 +935,8 @@ def preview_pages(prod, day, last, docs, kind=None):
     """The pages of an issue of `last` pages to preview for its crossword, likeliest first: the neighbouring weeks'
     (near_pages), then those round them, nearest first. Not the page of the other puzzle of a Sunday Times (its
     cryptic or its Mephisto)."""
-    near = near_pages(f"{prod}/{kind}" if kind else prod, day, docs)
+    row = f"{prod}/{kind}" if kind else prod
+    near = near_pages(row, day, docs) or near_pages(row, day, docs, 52)
     other = docs.get(f"{prod}/{day}" if kind else f"{prod}/{MEPHISTO_KIND}/{day}") if prod == "STHA" else None
     pages = near + [p + sign * k for k in range(1, NEIGHBOURS + 1) for p in near for sign in (-1, 1)]
     return [p for p in dict.fromkeys(pages) if 0 < p <= last and p != (other or {}).get("page")][:PREVIEWS]
