@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -34,10 +35,40 @@
     "enumeration": "6"
    },
    "solution": "SALLOW",
-   "annotationWithheld": {
-    "why": "Clue held as 'The greedy beast devours everything (6)': SOW around ALL gives the letters, but no word defines SALLOW (pale, or a willow); the definition seems lost from the OCR text.",
-    "clue": "The greedy beast devours everything",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "devours",
+       "at": 17,
+       "note": "to devour is to swallow up, so one piece takes another inside itself"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The greedy beast",
+       "at": 0,
+       "gives": "SOW",
+       "note": "a sow is a female pig, an animal proverbial for greed"
+      },
+      {
+       "words": "everything",
+       "at": 25,
+       "gives": "ALL",
+       "note": "all means the whole lot"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gluttonous animal eats up all the food there is.",
+     "walkthrough": "Nothing here defines the answer: old Times clues sometimes gave the wordplay alone, and every word belongs to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "devours"
+    }
    }
   },
   {
@@ -807,10 +838,32 @@
     "enumeration": "10"
    },
    "solution": "STREPITANT",
-   "annotationWithheld": {
-    "why": "Clue held as 'Its pattern is noisy - (10)': the letters of ITS PATTERN rearrange to the answer and 'noisy' defines it, but no word signals the anagram, and the dangling dash suggests the OCR text is cut short.",
-    "clue": "Its pattern is noisy -",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "noisy",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Its pattern",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The design on something is loud and garish.",
+     "walkthrough": "'Noisy' suggests a loud, garish design, but it is meant literally, of sound. The word it defines is a rare one, from the Latin for making a din.",
+     "definitionFit": "This rare adjective describes something making a loud din or clatter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "noisy"
+    }
    }
   },
   {

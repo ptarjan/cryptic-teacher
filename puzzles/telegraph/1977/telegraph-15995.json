@@ -19,7 +19,8 @@
   "previousOrigin": "model"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -672,10 +673,46 @@
     "enumeration": "5"
    },
    "solution": "PICOT",
-   "annotationWithheld": {
-    "why": "'Hungry ancient Briton in a knot' is PICT (ancient Briton) with O inside, defined by 'a knot', but 'Hungry' does two jobs: it alone supplies the O (nothing) and it alone says the O goes inside; no other clue word gives either",
-    "clue": "Hungry ancient Briton in a knot",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a knot",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "the clue word that signals this step"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ancient Briton",
+       "at": 7,
+       "gives": "PICT",
+       "note": "the Picts were an ancient people of northern Britain"
+      },
+      {
+       "words": "Hungry",
+       "at": 0,
+       "gives": "O",
+       "note": "hungry means with nothing in, that is, with an O in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A starving early inhabitant of Britain is tied up or tense.",
+     "walkthrough": "'In a knot' suggests a stomach cramped by hunger, but the knot is one made in lace or embroidery.",
+     "definitionFit": "In needlework it is a small ornamental loop or knot of thread, often along a lace edging."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "knot"
+    }
    }
   },
   {

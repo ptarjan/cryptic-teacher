@@ -65,7 +65,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1123,10 +1124,33 @@
     "enumeration": "10"
    },
    "solution": "MARASCHINO",
-   "annotationWithheld": {
-    "why": "'Charm Sonia with cherries': CHARM SONIA is an exact anagram of the answer and 'cherries' defines it, but no word of the clue signals an anagram ('with' only joins).",
-    "clue": "Charm Sonia with cherries",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cherries",
+      "at": 17,
+      "note": "the plural names the fruit by the liqueur it is preserved in, which is also the name of the variety"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Charm Sonia",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Win over a girl by giving her fruit.",
+     "walkthrough": "'Charm' reads as an instruction to win Sonia over, but only its letters matter.",
+     "definitionFit": "It is the sweet liqueur in which cocktail fruit is preserved, and so gives that fruit its name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Charm"
+    }
    }
   },
   {

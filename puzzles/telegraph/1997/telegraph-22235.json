@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -719,10 +720,60 @@
     "enumeration": "6"
    },
    "solution": "AERATE",
-   "annotationWithheld": {
-    "why": "Make effervescent return after a disastrous tea (6): A + anagram of TEA gives A...ATE, but nothing gives the remaining ER; 'return' supplies no recognised RE/ER, so the clue as held (OCR) seems garbled",
-    "clue": "Make effervescent return after a disastrous tea",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make effervescent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 25,
+       "note": "after says that one part of the wordplay comes behind another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 31
+      },
+      {
+       "words": "return",
+       "at": 18,
+       "gives": "ER",
+       "note": "split as 're-turn', it tells you to turn RE round"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "disastrous",
+         "at": 33,
+         "note": "something disastrous has gone badly wrong, so the letters end up in disorder"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tea",
+         "at": 44
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bubbly spirits need to be restored once a tea party has gone horribly wrong.",
+     "walkthrough": "Pause after 'a': 'return after a' is one step and 'disastrous tea' the next. 'Return' is itself split, as 're-turn'.",
+     "definitionFit": "Putting gas into a liquid gives it bubbles, as with fizzy drinks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "return"
+    }
    }
   },
   {

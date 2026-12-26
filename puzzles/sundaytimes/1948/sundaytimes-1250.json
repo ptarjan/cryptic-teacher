@@ -47,10 +47,18 @@
    "25-across": "FERNPOT",
    "26-across": "EVENLY",
    "27-across": "GRIDIRON"
+  },
+  "looked": {
+   "20-down": {
+    "answer": "CLOTEN",
+    "sure": 96,
+    "flag": false
+   }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -73,9 +81,9 @@
    },
    "solution": "STARTURN",
    "annotationWithheld": {
-    "why": "The clue as held, 'Set the tea apparatus motion; it's a good', is cut: 'in' is missing before 'motion' and the closing word after 'a good', which completes the definition, is lost; no page image exists to read them from.",
+    "why": "Held as 'Set the tea apparatus motion; it's a good': START + URN is visible, but 'in' is missing before 'motion' and the closing word after 'a good', which completes the definition, is lost; no page image exists.",
     "clue": "Set the tea apparatus motion; it's a good",
-    "recheck": "the page scan is now shown"
+    "answer": "STARTURN"
    }
   },
   {
@@ -235,9 +243,9 @@
    },
    "solution": "READTHERIOTACT",
    "annotationWithheld": {
-    "why": "One way to break up the PRIZEWINNERS: the stray word 'PRIZEWINNERS' is a column heading run into the clue, and the clue's own last word or words are lost; no page image exists to read them from.",
+    "why": "Held as 'One way to break up the PRIZEWINNERS.': the stray word 'PRIZEWINNERS' is a column heading run into the clue, and the clue's own closing word is lost; no page image exists.",
     "clue": "One way to break up the PRIZEWINNERS.",
-    "recheck": "the page scan is now shown"
+    "answer": "READTHERIOTACT"
    }
   },
   {
@@ -382,9 +390,9 @@
    },
    "solution": "HOLIDAYS",
    "annotationWithheld": {
-    "why": "Naturally SOLUTION TO No they make'. hay with lidos: the stray words 'SOLUTION TO No' are a heading from the page run into the clue, and no page image exists to read the clue off.",
+    "why": "Held as 'Naturally SOLUTION TO No they make'. hay with lidos.': the stray words 'SOLUTION TO No' are a heading run into the clue, and no page image exists to read the clue off.",
     "clue": "Naturally SOLUTION TO No they make'. hay with lidos.",
-    "recheck": "the page scan is now shown"
+    "answer": "HOLIDAYS"
    }
   },
   {
@@ -891,14 +899,34 @@
    },
    "length": 6,
    "clue": {
-    "text": "His step sister. 8 called puttock.",
+    "text": "His step sister called puttock.",
     "enumeration": "6"
    },
    "solution": "CLOTEN",
-   "annotationWithheld": {
-    "why": "His step sister. 8 called puttock: the '8' is a misread word or mark and what was printed there cannot be recovered, as no page image exists; the sentence does not read without it.",
-    "clue": "His step sister. 8 called puttock.",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His step sister called puttock",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His step sister called puttock",
+       "at": 0,
+       "note": "a puttock is a kite, a scavenging bird; in Shakespeare's Cymbeline, Imogen uses the word as an insult for the Queen's son"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This tests knowledge of Cymbeline: Imogen says she chose an eagle, her husband Posthumus, and avoided a puttock, the oafish suitor her stepmother wanted her to marry.",
+     "definitionFit": "He is the Queen's boorish son in Cymbeline, whom Imogen compares to a kite when defending her marriage to Posthumus."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -914,10 +942,32 @@
     "enumeration": "9"
    },
    "solution": "PNEUMATIC",
-   "annotationWithheld": {
-    "why": "Full of wind and in a mute panic: the letters of 'mute panic' make the answer, but the only word that could signal an anagram is 'panic', which is already fodder, so it would do two jobs.",
-    "clue": "Full of wind and in a mute panic:",
-    "recheck": "Anagrams with no signal word are now accepted for this source and year: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Full of wind",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "mute panic",
+       "at": 22,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is bloated with gas and silently terrified.",
+     "walkthrough": "'Full of wind' suggests an upset stomach or a windbag, but it means worked by or filled with air, as a tyre is.",
+     "definitionFit": "It describes things filled with or driven by air, such as tyres and road drills."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "wind"
+    }
    }
   },
   {

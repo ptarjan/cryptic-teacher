@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -226,10 +227,32 @@
     "enumeration": "8"
    },
    "solution": "INTRUDER",
-   "annotationWithheld": {
-    "why": "'I turn red when an unwelcome visitor': the anagram of I TURN RED has no indicator, unless 'turn' also serves as fodder, doing two jobs",
-    "clue": "I turn red when an unwelcome visitor",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an unwelcome visitor",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "I turn red",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker blushes on receiving a guest nobody wants.",
+     "walkthrough": "'Turn' looks like a signal, but its own letters are needed.",
+     "definitionFit": "Someone who enters where they are not wanted, such as a burglar, is just such a caller."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
    }
   },
   {
@@ -733,10 +756,33 @@
     "enumeration": "8"
    },
    "solution": "LEINSTER",
-   "annotationWithheld": {
-    "why": "'A listener in Ireland': LISTENER is rearranged to give the Irish province, but no clue word signals the anagram",
-    "clue": "A listener in Ireland",
-    "recheck": "Anagrams with no signal word are accepted for the Times of 1930-1959: where every other clue word is the definition or a link, file a bare ana([the fodder]) for the whole answer, note \"no word signals the shuffle; setters of the day left that out\"."
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Ireland",
+      "at": 11,
+      "note": "this gives a location for the place wanted, not a synonym for it"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "listener",
+       "at": 2,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody in Dublin or Cork is hearing the radio.",
+     "walkthrough": "The definition only says where the place is: look for one of the four Irish provinces.",
+     "definitionFit": "It is the eastern province that contains Dublin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "listener"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -604,14 +605,44 @@
    },
    "length": 5,
    "clue": {
-    "text": "Is inane, though it may pro provide cordial flavouring",
+    "text": "Is inane, though it may provide cordial flavouring",
     "enumeration": "5"
    },
    "solution": "ANISE",
-   "annotationWithheld": {
-    "why": "Is inane, though it may pro provide cordial flavouring: wordplay is IS in ANE, which needs 'inane' to be both the container indicator and the letters ANE, and 'pro provide' is garbled",
-    "clue": "Is inane, though it may pro provide cordial flavouring",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it may provide cordial flavouring",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "inane",
+       "at": 3,
+       "gives": "ANE",
+       "note": "inane means in ANE, once it is split after its second letter"
+      },
+      {
+       "words": "Is",
+       "at": 0,
+       "gives": "IS",
+       "note": "the word is used just as it stands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something silly may still add taste to a soothing drink.",
+     "walkthrough": "'Inane' looks like a word for silly; split it as 'in ANE' and it says where 'Is' goes. A cordial is a sweet drink or liqueur.",
+     "definitionFit": "The seed of this plant gives a liquorice taste to drinks and liqueurs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "inane"
+    }
    }
   },
   {
