@@ -198,13 +198,13 @@ assert stages == [32, 10, 10, 10, 15, 35] and sum(stages) == nest_tot[0] and min
 assert [B.done_by(w, "2026-12-08") for w in (None, 0, .2, 5, 120)] == \
     ["no date yet", "done", "9 Dec", "13 Dec", "Apr 2027"]
 
-# The three outflow stages read a date, or WAITING at no pace, and "done" at 0; each names its work.
-for n, shown in ((7, B.WAITING), (0, "done")):
+# What waits on a fix or a find reads NO_DATE, and "done" at 0; each stage names its work.
+for n, shown in ((7, B.NO_DATE), (0, "done")):
     rows6 = B.stage_table([5, 4, 3, 2, n, n], [0, 1, 2, 3, *[None if n else 0] * 2], "2026-12-08").split("<tr>")[-2:]
     for last in rows6:
         assert f"<td>{shown}</td><td>" in last, last
 assert [c for c, _ in B.STAGES][-2:] == ["reread", "known"]
-assert B.OUTFLOW == {"filed": 3, "reread": 1, "known": 5} and set(B.WORK) == {c for c, _ in B.STAGES}
+assert B.DATED == ("solved", "filed", "queued") and set(B.WORK) == {c for c, _ in B.STAGES}
 assert all(B.WORK[c] for c, _ in B.STAGES[1:]) and not hasattr(B, "UNDATED_STAGES")
 assert B.UNDATED == "undated"   # the listing year of an undated puzzle, a different thing
 tab = B.stage_table([5, 4, 3, 2, 1, 1], [0, 1, 2, 3, 4, 5], "2026-12-08")
