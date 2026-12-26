@@ -2495,8 +2495,18 @@ SOURCE_LIGHT_WRONG = {
 # the paper did not print) nothing printed is replaced: `clue.enumeration`
 # stays as printed, and the answer's `separators` follow the intended count.
 # mend_printed_counts lays them out on every write, so a re-fetch keeps them;
-# puzzle_integrity.check_printed_counts holds the file to each row.
+# puzzle_integrity.check_printed_counts holds the file to each row. A printed
+# count of None: the paper printed none, and none is filed.
 PRINTED_COUNT_WRONG = {
+    ("cyclops-253", "6-across"): (
+        None, "5",
+        "issue 1098's page image prints \"Posh associate of Burns\" with no count; "
+        "the grid gives 6-across five cells and issue 1099 prints BECKS"),
+    ("cyclops-267", "8-across"): (
+        None, "5",
+        "issue 1112's page image prints \"Press reveals \u201cRussell gets end away "
+        "on date!\u201d\" with no count; the grid gives 8-across five cells and "
+        "issue 1113 prints CROWD"),
     ("azed-1940", "12-across"): (
         "9", "5",
         "the Observer's PDF prints \"Whence one may flush out treasure in "

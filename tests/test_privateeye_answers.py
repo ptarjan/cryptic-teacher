@@ -29,4 +29,10 @@ grid = {"entries": [{"number": n} for n in (39, 41, 82)]}
 kept = pw.grid_rows(grid, [("39", "across", "APT"), ("82", "across", "SWILL"), ("98", "across", "STRAY")])
 check("a number over 40 that names no light of the grid is dropped",
       [k for k, _d, _w in kept] == ["39", "82"], kept)
+a = pw.clue_rows("6 Posh associate of Burns (no count) 9 Bloke (7)", True)
+check("a page seen to print no count is read as none (No 253)",
+      [(r["number"], r["enumeration"]) for r in a] == [("6", None), ("9", "7")], a)
+kept = pw.paper_printed_counts(253, {"across": a, "down": []})
+check("and takes its count from the recorded row, which keeps the printed none",
+      kept[0]["across"][0]["enumeration"] == "5" and kept[1] == {"6-across": None}, kept)
 sys.exit(1 if fails else 0)

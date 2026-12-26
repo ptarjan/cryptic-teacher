@@ -636,7 +636,8 @@ tree.
     answer's leader prints the whole group's count, and some prints say what
     separators cannot. A count the paper itself printed wrong stays as
     printed ("0,11" over RHODE ISLAND); `fetch_puzzle.PRINTED_COUNT_WRONG`
-    names it with the count the answer reads by, every write lays the
+    names it with the count the answer reads by (a row's printed count of
+    none: the paper printed none, and none is filed), every write lays the
     `separators` out from that one, and `puzzle_integrity` holds the file to
     the row.
   - `separators`: the marks inside this light's answer, in order, as

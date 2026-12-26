@@ -550,7 +550,7 @@ def worded_entries(entries, seps, grouped, paper_counts=()):
     """`entries` (each with its printed "enumeration" and plain "clue" text) as puzzle entries: the clue
     a clue record (enumeration.clue) with the `seps` its group's counts give it, the group listed on its
     leader (`grouped`: {entry id: ids}), no solution yet; a count in `paper_counts` ({entry id: count})
-    is kept as the paper printed it."""
+    is kept as the paper printed it (None: it printed none, and none is filed)."""
     import enumeration
     from fetch_puzzle import has_words
     from groups import entry_id
@@ -564,7 +564,9 @@ def worded_entries(entries, seps, grouped, paper_counts=()):
             e["group"] = list(grouped[entry_id(e)])
         e["solution"] = None
         if entry_id(e) in paper_counts:
-            e["clue"] = {**e["clue"], "enumeration": paper_counts[entry_id(e)]}
+            kept = paper_counts[entry_id(e)]
+            clue = {k: v for k, v in e["clue"].items() if k != "enumeration" or kept}
+            e["clue"] = {**clue, "enumeration": kept} if kept else clue
         out.append(e)
     return out
 

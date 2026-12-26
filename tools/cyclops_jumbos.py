@@ -1,4 +1,4 @@
-"""Cyclops jumbos with a preamble: unclued lights and a perimeter ring.
+"""Cyclops jumbos with a preamble: unclued lights, shaded words and a perimeter ring.
 
 Two kinds of Cyclops puzzle print a caption the clue list does not carry
 (tools/data/cyclops_jumbos.json holds each caption, read off the page image
@@ -14,6 +14,11 @@ and checked against the issue's archive.org OCR text):
       ring_masked() turns every ring square no clued light crosses black
       before the grid is matched to the clue list. "keep" names the edges
       that are clued (No 205's top row is 1 across, "see preamble").
+  "shaded": across lights of unclued words, [x, y, length] each, which the
+      print neither numbers nor lists (No 251). The squares no down light
+      crosses are turned black for matching the grid to the clue list, and
+      each light is filed whole in `unclued`, with "shadedAnswers", the words
+      the next issue's printed solution gives them, in the same order.
 """
 
 import json
@@ -61,6 +66,22 @@ def ring_masked(grid, keep=()):
     return ["".join(r) for r in rows]
 
 
+def shaded_masked(grid, runs):
+    """(`grid` with each square of the `runs` no down light crosses turned
+    black, None), or (None, why) when a run is not a whole across light."""
+    size = len(grid)
+    white = lambda x, y: 0 <= x < size and 0 <= y < size and grid[y][x] == "."
+    rows = [list(r) for r in grid]
+    for x, y, length in runs:
+        cells = range(x, x + length)
+        if white(x - 1, y) or white(x + length, y) or not all(white(c, y) for c in cells):
+            return None, f"the shaded word at ({x}, {y}) is not a {length}-square across light of the scan's grid"
+        for c in cells:
+            if not white(c, y - 1) and not white(c, y + 1):
+                rows[y][c] = "#"
+    return ["".join(r) for r in rows], None
+
+
 def apply(puzzle, cfg):
     """Carry the preamble into `puzzle`, make its unclued light(s), or return
     (None, why)."""
@@ -75,6 +96,14 @@ def apply(puzzle, cfg):
             if sum(int(n) for n in enum.split(",")) != len(ring):
                 return None, f"the ring's counts {enum} do not make its {len(ring)} squares"
             light["enumeration"] = enum
+        unclued.append(light)
+    words = cfg.get("shadedAnswers")
+    for n, (x, y, length) in enumerate(cfg.get("shaded", ())):
+        light = {"cells": [{"x": x + i, "y": y} for i in range(length)]}
+        if words:
+            if len(words[n]) != length:
+                return None, f"the shaded answer {words[n]} does not make its {length} squares"
+            light["solution"] = words[n]
         unclued.append(light)
     if unclued:
         puzzle["unclued"] = unclued

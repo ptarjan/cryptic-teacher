@@ -34,6 +34,7 @@ import json
 import pickle
 import re
 import sys
+import time
 import unicodedata
 import urllib.parse
 from pathlib import Path
@@ -122,8 +123,11 @@ LINK_SIDE = r"\s*(?:across|down|ac|dn)\b\.?|[ad]\b\.?"
 ENUM = clue_text.ENUM_OR_SEE
 #: "See Preamble" is a clue's whole text too (Cyclops 199's 1/29/40/78/58/60).
 SEE_TAIL = r"See (?:\d{1,2}\s*(?:ac|dn|across|down)?|Preamble)\.?"
+#: Written by hand into a page reading where the page was seen to print no count;
+#: the light files only with a fetch_puzzle.PRINTED_COUNT_WRONG row (printed None).
+NO_COUNT = "(no count)"
 CLUE = re.compile(r"(?:^|(?<=\s))(\d{1,2}(?:\s*/\s*\d{1,2}(?:" + LINK_SIDE + r")?)*)\s+(.*?)\s*(" + ENUM + "|"
-                  + SEE_TAIL + r")(?=\s+\d{1,2}\s*[/\s(A-Za-z\"'£]|\s*$)", re.I)
+                  + SEE_TAIL + "|" + re.escape(NO_COUNT) + r")(?=\s+\d{1,2}\s*[/\s(A-Za-z\"'£]|\s*$)", re.I)
 #: A printed solution's number, a link's tail maybe naming its direction ("5/7 ac.", No 147).
 ANSWER_KEY = r"(\d{1,2}(?:/\d{1,2}(?:\s*(?:ac|dn)\b\.?)?)*)"
 ANSWER = re.compile(ANSWER_KEY + r"\s+([^\d]+?)(?=\s+\d{1,2}[\s/]|\s*\.?\s*$)")
@@ -180,6 +184,10 @@ def clue_rows(part, scan=False):
         text, tail = m.group(2).strip(), m.group(3)
         if re.match(r"see preamble", tail, re.I) and not text:
             rows.append({"number": ",".join(nums), "clue": "See Preamble", "enumeration": None})
+            continue
+        if tail.lower() == NO_COUNT:
+            rows.append({"number": ",".join(nums), "clue": text, "enumeration": None,
+                         **({"linkSides": sides} if sides else {})})
             continue
         see = re.match(r"\(?\s*see (\d{1,2})", tail, re.I)
         if see and not text:
@@ -322,15 +330,30 @@ def read_capture(raw, encoding="cp1252", plain=False, issue=None):
     return out
 
 
-def index():
-    """{number: {"clues": [(ts, rows)], "answers": [(ts, rows)], "puz": path|None}}."""
+#: Seconds between saves of index()'s readings, so a killed run resumes.
+SAVE_EVERY = 60
+
+#: The issues, counted from number + ISSUE_OFFSET, whose scans can hold a
+#: number's clues or its answers: the offset drifts by one, and the answers
+#: are printed up to two issues on.
+ISSUES_AROUND = range(-1, 4)
+
+
+def index(numbers=None):
+    """{number: {"clues": [(ts, rows)], "answers": [(ts, rows)], "puz": path|None}}.
+    With `numbers`, only the captures that can hold them are read (every web
+    capture; a scan by its issue), so the other numbers are partial: never
+    summarize such a result."""
     got = {}
     kept, read = load_readings(), {}
+    wanted = None if numbers is None else {n + ISSUE_OFFSET + k for n in numbers for k in ISSUES_AROUND}
+    scans = [p for pattern in ("*_djvu.txt", "*_page.txt") for p in sorted((DIR / "ia").glob(pattern))
+             if wanted is None or int(p.stem.split("_")[0]) in wanted]
+    saved = time.monotonic()
     # Web captures, then the archive.org print scans (IA/<issue>_djvu.txt, UTF-8).
     # Last, a scan's clues read off its page image (privateeye_scans.py), so
     # build() takes them over the same scan's OCR text.
-    for path in (sorted(DIR.glob("*.html")) + sorted((DIR / "ia").glob("*_djvu.txt"))
-                 + sorted((DIR / "ia").glob("*_page.txt"))):
+    for path in sorted(DIR.glob("*.html")) + scans:
         try:
             scan = path.suffix == ".txt"
             st = path.stat()
@@ -341,6 +364,9 @@ def index():
                 path.read_bytes(), "utf-8" if scan else "cp1252", plain=scan,
                 issue=int(path.stem.split("_")[0]) if scan else None)
             read[key] = cap
+            if key not in kept and time.monotonic() - saved >= SAVE_EVERY:
+                save_readings({**kept, **read})
+                saved = time.monotonic()
         except Exception as e:  # one odd capture never stops the rest
             print(f"{path.name}: {type(e).__name__}: {e}", file=sys.stderr)
             continue
@@ -354,6 +380,8 @@ def index():
     for path in sorted((DIR / "files").glob("*_cyclops*.puz")):
         n = int(re.search(r"cyclops(\d+)\.puz", path.name).group(1))
         got.setdefault(n, {})["puz"] = str(path)
+    if numbers is not None:  # what was not looked at stays kept
+        read = {**kept, **read}
     if read.keys() != kept.keys():
         save_readings(read)
     return got
@@ -769,6 +797,33 @@ def sides_by_grid(rows, grid):
     return out
 
 
+def only_pairing(options):
+    """[n per row] when exactly one way gives each row a different one of its
+    `options` (sets, as many rows as numbers), else None. A sole pairing
+    always leaves some row or number with one choice, so peeling those finds
+    it: no walk of every permutation (a jumbo off by hundreds never ended)."""
+    left = {i: set(o) for i, o in enumerate(options)}
+    out = [None] * len(options)
+    while left:
+        forced = next(((i, next(iter(o))) for i, o in left.items() if len(o) == 1), None)
+        if forced is None:
+            takers = {}
+            for i, o in left.items():
+                for n in o:
+                    takers.setdefault(n, []).append(i)
+            forced = next(((t[0], n) for n, t in takers.items() if len(t) == 1), None)
+        if forced is None:
+            return None
+        i, n = forced
+        out[i] = n
+        del left[i]
+        for o in left.values():
+            o.discard(n)
+        if not all(left.values()):
+            return None
+    return out
+
+
 def renumbered_by_grid(rows, grid):
     """`rows` with each clue number the scan's grid shows no light for put
     right (No 26's "3 (8)" for 8 across, the 8 misread), when the grid's
@@ -789,12 +844,10 @@ def renumbered_by_grid(rows, grid):
         def size(r):
             nums = re.findall(r"\d+", r.get("enumeration") or "")
             return sum(map(int, nums)) if nums and "," not in str(r.get("number")) else None
-        import itertools
-        fits = [perm for perm in itertools.permutations(free)
-                if all(size(r) in (None, have[n]) for r, n in zip(bad, perm))]
-        if len(fits) != 1:
+        fit = only_pairing([{n for n in free if size(r) in (None, have[n])} for r in bad])
+        if fit is None:
             continue
-        for r, n in zip(bad, fits[0]):
+        for r, n in zip(bad, fit):
             tail = str(r["number"])[len(head(r)):]
             r["number"] = f"{n}{tail}"
         out[d].sort(key=lambda r: int(head(r)) if head(r).isdigit() else 0)
@@ -828,6 +881,12 @@ def from_rows(num, rows, answers=None, image=None, fixes=None, jumbo=None):
         for r in rows["across"] + rows["down"]:
             if r.get("clue") == "See Preamble" and not r.get("enumeration"):
                 r["enumeration"] = jumbo["unclued"]["enumeration"]
+    # Unclued shaded words are neither numbered nor listed: masked before
+    # anything holds the scan's grid to the clue list.
+    if image and jumbo and "shaded" in jumbo:
+        image, why = cyclops_jumbos.shaded_masked(image, jumbo["shaded"])
+        if image is None:
+            return None, why
     if image:
         rows = sides_by_grid(rows, image)
         fixed_rows = renumbered_by_grid(rows, image)
@@ -946,7 +1005,7 @@ def file(numbers=None, dry_run=False, daily=False):
     from fetch_puzzle import puzzle_path, write_puzzle_file
     import budget
     import puzzle_paths
-    got = index()
+    got = index(numbers)
     filed, why = [], {}
     tried = set(json.loads(REFUSED.read_text())) if daily and REFUSED.exists() else set()
     todo = sorted(numbers or got, reverse=daily)
@@ -986,7 +1045,8 @@ def file(numbers=None, dry_run=False, daily=False):
             refused.pop(str(n), None)
         refused.update({str(n): r for n, r in why.items()})
         REFUSED.write_text(json.dumps(refused, indent=1, sort_keys=True) + "\n")
-        save_summary(got)
+        if not numbers:  # a by-number run read only its own captures
+            save_summary(got)
     return filed, why
 
 
