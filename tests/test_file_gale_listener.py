@@ -662,8 +662,8 @@ check("the pages joined for No 5 are No 5's to REPORT_WITHIN on, of those saved"
 rstore = tmp / "rejoin-store"
 rstore.mkdir()
 (rstore / f.LEDGER).write_text(json.dumps({"7": {"lacks": "a clue", "joinKey": "old"}}))
-real_stale, real_rejoin, calls = f.stale_refused, f.rejoin_refused, []
-f.stale_refused = lambda store, inbox, limit=1: calls.append(limit) or [7]
+real_refused, real_rejoin, calls = f.refused_now, f.rejoin_refused, []
+f.refused_now = lambda store, inbox, limit=1: calls.append(limit) or {"ready": [7], "unfound": [], "away": []}
 f._rejoin_seen.clear()
 units = f.plan_rejoin(rstore, tmp, now=0.0)
 check("a stale refused number plans one rejoin unit", [f.REJOIN_PREFIX + "refused"], [u["rel"] for u in units])
@@ -671,7 +671,10 @@ f.plan_rejoin(rstore, tmp, now=1.0)
 check("the plan is cached between plans", 1, len(calls))
 f.plan_rejoin(rstore, tmp, now=f.REJOIN_PLAN_SECONDS + 5)
 check("the cache lapses", 2, len(calls))
-f.stale_refused = lambda store, inbox, limit=1: []
+f.refused_now = lambda store, inbox, limit=1: {"ready": [], "unfound": [7], "away": []}
+f._rejoin_seen.clear()
+check("a number whose grids must be found again plans the unit too", 1, len(f.plan_rejoin(rstore, tmp, now=0.0)))
+f.refused_now = lambda store, inbox, limit=1: {"ready": [], "unfound": [], "away": [7]}
 f._rejoin_seen.clear()
 check("no stale number, no unit", [], f.plan_rejoin(rstore, tmp, now=0.0))
 check("no ledger, no unit", [], f.plan_rejoin(tmp / "nowhere", tmp, now=0.0))
@@ -679,7 +682,36 @@ f.rejoin_refused = lambda store, inbox, out=None: [7]
 check("the unit reads when it rejoined a number", "read", f.rejoin_unit("rejoin:refused", rstore, tmp, out=io.StringIO()))
 f.rejoin_refused = lambda store, inbox, out=None: []
 check("the unit is current when none was stale", "current", f.rejoin_unit("rejoin:refused", rstore, tmp, out=io.StringIO()))
-f.stale_refused, f.rejoin_refused = real_stale, real_rejoin
+f.refused_now, f.rejoin_refused = real_refused, real_rejoin
+# Refused numbers by what joining them again needs. When listener_grid's key moved, every number's grids counted as
+# not cached and none was joined for three weeks, unsaid.
+(rstore / f.LEDGER).write_text(json.dumps({str(n): {"lacks": "a clue", "joinKey": "old"} for n in (7, 8, 9)}
+                                          | {"6": {"wrote": "x", "joinKey": "old"}}))
+for n in (6, 7, 8, 9):
+    (rstore / f"listener-{n}.json").write_text("{}")
+rgrids, rinbox = rstore / "grids", rstore / "inbox"
+rgrids.mkdir()
+rinbox.mkdir()
+for name in ("p7.pdf", "p8.pdf"):
+    (rinbox / name).write_bytes(b"x")
+(rstore / f.gl.LEDGER).write_text("")
+real_ledger = f.gl.load_ledger
+f.gl.load_ledger = lambda store: {f"s{n}": {"file": f"p{n}.pdf", "number": n} for n in (6, 7, 8, 9)}
+gkey = f.code_key(f.lg, *f.GRID_CODE)
+(rgrids / "s7.json").write_text(json.dumps({"code": gkey, "grids": []}))
+(rgrids / "s8.json").write_text(json.dumps({"code": "older", "grids": []}))
+check("ready with its grids cached, unfound under older grid code, away with no saved page",
+      {"ready": [7], "unfound": [8], "away": [9]}, f.refused_now(rstore, rinbox, cache=rgrids))
+check("only a ready number is joined", [7], f.stale_refused(rstore, rinbox, cache=rgrids))
+real_found, real_run, asked = f.find_grids, f.run, []
+f.refused_now = lambda store, inbox, limit=None, cache=None: {"ready": [], "unfound": [8, 11, 12], "away": [9]}
+f.find_grids = lambda store, inbox, nums: asked.append(sorted(nums))
+said = io.StringIO()
+f.rejoin_refused(rstore, rinbox, out=said)
+check("with none ready, the first unfound numbers' grids are found again", [[8, 11]], asked)
+check("the skipped are counted", True, "3 skipped (grids not cached" in said.getvalue()
+      and "1 skipped (no saved page here)" in said.getvalue())
+f.find_grids, f.run, f.refused_now, f.gl.load_ledger = real_found, real_run, real_refused, real_ledger
 # A grid whose box reaches the page's edge is cut by it (No 563's page ends one column short of its grid).
 check("a grid reaching the page's right edge is cut", True, f.cut_off((1328, 1844, 2088, 2620), (3078, 2088)))
 check("a grid inside the page is not", False, f.cut_off((100, 200, 900, 1000), (3078, 2088)))

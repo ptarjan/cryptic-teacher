@@ -800,22 +800,35 @@ def grid_page(prod, day, e, gale, get, log=print):
     """(PDF, its entry) of the first page holding a grid, entry `e`'s own
     indexed page having held none: the scans round it, nearest first, then
     each other candidate article's page (e["others"], gale_docs.crosswords)
-    and the scans round that; None when none does. `get(entry)` downloads a
+    and the scans round that; None when none does. For a guessed Telegraph
+    page (gale_docs.even_guess) every candidate's own page comes before any scan
+    round one. `get(entry)` downloads a
     page; a scan already tried is not fetched twice."""
     tried = {tuple(e["records"])}
     cands = [e, *(e.get("others") or ())]
-    for k, cand in enumerate(cands):
-        own = [] if k == 0 else [{**cand, "how": f"indexed p.{cand['page']}"}]
-        for near in own + gale_docs.neighbour_entries(prod, day, cand, gale):
-            if tuple(near["records"]) in tried:
-                continue
-            tried.add(tuple(near["records"]))
-            body = get(near)
-            if lattice_in(body):
-                how = near["how"] if k == 0 else f"candidate {k + 1} of {len(cands)} ({cand['title']}): {near['how']}"
-                near = {**{f: v for f, v in near.items() if f != "others"}, "how": how}
-                log(f"{day} {near['doc']}: grid on {how}")
-                return body, near
+    own = [(k, {**c, "how": f"indexed p.{c['page']}"}) for k, c in enumerate(cands) if k]
+    guessed = gale_docs.even_guess(prod, day, e)
+
+    def pages():
+        if guessed:
+            yield from own
+        for k, cand in enumerate(cands):
+            if k and not guessed:
+                yield own[k - 1]
+            for near in gale_docs.neighbour_entries(prod, day, cand, gale):
+                yield k, near
+
+    for k, near in pages():
+        cand = cands[k]
+        if tuple(near["records"]) in tried:
+            continue
+        tried.add(tuple(near["records"]))
+        body = get(near)
+        if lattice_in(body):
+            how = near["how"] if k == 0 else f"candidate {k + 1} of {len(cands)} ({cand['title']}): {near['how']}"
+            near = {**{f: v for f, v in near.items() if f != "others"}, "how": how}
+            log(f"{day} {near['doc']}: grid on {how}")
+            return body, near
     return None
 
 

@@ -386,6 +386,11 @@ back = issue([("Births", 28, 1), ("Across", 28, 1), ("City", 2, 1), ("Sport", 26
 e = gd.page_guess("TGRH", D(1964, 2, 26), [back], {"TGRH/1964-02-19": {"doc": "X", "page": 26}})
 check("an untitled Telegraph puzzle: the back page, then the weekday's usual one", (28, [26]),
       (e["page"], [o["page"] for o in e["others"]]))
+old = issue([("News", p, 1) for p in range(1, 23)], 22)
+e = gd.page_guess("TGRH", D(1937, 3, 6), [old], {"TGRH/1937-02-27": {"doc": "X", "page": 16}})
+check("before 1950 the weekday's usual page, then the back page", (16, [22]), (e["page"], [o["page"] for o in e["others"]]))
+e = gd.page_guess("TGRH", D(1938, 7, 14), [old], {})
+check("with no neighbouring week, its usual places inside", (16, [18, 22]), (e["page"], [o["page"] for o in e["others"]]))
 check("no page is guessed for the Times", None, gd.page_guess("TTDA", D(1964, 2, 26), [back], {}))
 check("nor for a Sunday", None, gd.page_guess("TGRH", D(1964, 2, 23), [back], {}))
 

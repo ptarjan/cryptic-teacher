@@ -845,6 +845,11 @@ def text_entry(prod, day, dvis, gale, docs=None):
 CLUE_SCRAP = re.compile(r"^\W*(?:across|[nm]o\W{0,2}\s?\d{1,2}[,.]?\s?\d{3})\W*$", re.IGNORECASE)
 #: The last year the Telegraph's weekday crossword ran on the back page.
 BACK_PAGE_TO = 1986
+#: Before 1950 it ran inside, on the page of the neighbouring weeks' (of 2,180 known 1940s dates 94% are on the
+#: nearest one's page, 99% on one of the nearest two; 1933-35 55% and 84%), so those are tried before the back page.
+BACK_PAGE_FROM = 1950
+#: Where no neighbouring week is known: that many pages before the last (1933-36's usual places), likeliest first.
+INSIDE = (6, 4, 8, 2)
 GUESSES = 2
 
 
@@ -862,8 +867,8 @@ def page_guess(prod, day, dvis, docs=None):
                 if str(a["docId"]).upper() not in REJECTED_DOCS]
         by_page = {int(p["pageNumber"]): p["mediaRecordId"] for p in dvi.get("pageDocuments") or ()}
         pages = [int(a["startingPage"]) for a in arts if prod == "TGRH" and CLUE_SCRAP.search(a["docTitle"] or "")]
-        if prod == "TGRH" and day.year <= BACK_PAGE_TO and by_page:
-            pages.append(max(by_page))
+        if prod == "TGRH":
+            pages += telegraph_pages(day, near, max(by_page, default=0))
         for page in dict.fromkeys(pages + near):
             a = next((a for a in arts if int(a["startingPage"]) == page), None)
             if a and page in by_page:
@@ -871,6 +876,22 @@ def page_guess(prod, day, dvis, docs=None):
                               "how": "page guess"})
     found = found[:GUESSES + 1]
     return {**found[0], **({"others": found[1:]} if found[1:] else {})} if found else None
+
+
+def telegraph_pages(day, near, last):
+    """The pages to guess for the Telegraph of `day`, likeliest first: `near` the neighbouring weeks' (near_pages),
+    `last` the issue's back page (0: no scans)."""
+    if not last or day.year > BACK_PAGE_TO:
+        return []
+    if day.year >= BACK_PAGE_FROM:
+        return [last]
+    return [p for p in near or [last - k for k in INSIDE] if 0 < p <= last][:GUESSES] + [last]
+
+
+def even_guess(prod, day, e):
+    """Whether `e` is a guessed Telegraph page, whose neighbours are worth a download only on even pages: the
+    crossword is on one on 97% or more of the known dates of nearly every year from 1932."""
+    return prod == "TGRH" and day.year >= 1932 and e.get("how") == "page guess"
 
 
 def jumbo_solution_window(prod, day, gale):
@@ -955,6 +976,8 @@ def neighbour_entries(prod, day, e, gale):
     out = []
     for k in range(1, NEIGHBOURS + 1):
         for page in (e["page"] - k, e["page"] + k):
+            if page % 2 and even_guess(prod, day, e):
+                continue
             if page in pages and pages[page] not in e["records"]:
                 out.append({**e, "page": page, "records": [pages[page]], "how": f"scan {page}: indexed p.{e['page']}"})
     return out
