@@ -41,6 +41,10 @@ def collect(dest):
                                     "wp": wp, "defs": ann.get("definitions") or [], "andLit": bool(ann.get("andLit"))}) + "\n")
 
 
+def L(s):
+    return cs.letters(s)
+
+
 def nodes(wp):
     out = [wp]
     for p in (wp.get("parts") or []):

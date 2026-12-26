@@ -45,10 +45,17 @@ async function withPhone(body) {
   // `up` false is a dead connection: every request, the service worker's too,
   // has its socket dropped unanswered.
   let up = true;
+  // The app as the deploy builds it: a checkout holds only its sources (web/app/).
+  const app = require("./web_build.js").outputs(ROOT);
   const server = http.createServer((req, res) => {
     if (!up) { req.socket.destroy(); return; }
     let rel = decodeURIComponent(req.url.split("?")[0].split("#")[0]);
     if (rel.endsWith("/")) rel += "index.html";
+    if (Object.hasOwn(app, rel.slice(1))) {
+      res.writeHead(200, { "content-type": TYPES[".js"] });
+      res.end(app[rel.slice(1)]);
+      return;
+    }
     // Each path is resolved and checked against the checkout before any file
     // access, so nothing outside it is served.
     const p = path.resolve(ROOT, "." + rel);
