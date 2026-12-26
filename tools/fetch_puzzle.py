@@ -2970,6 +2970,36 @@ PRINTED_COUNT_WRONG = {
         "the Guardian's copy prints \"It’s often performed in vitro (not very complicated) (3)\", "
         "but the grid gives 16-across 4 cells and the Observer's solution grid (on No 2337's "
         "copy) spells TRIO there"),
+    ("azed-1916", "25-across"): (
+        None, "7",
+        "the Guardian's copy prints \"Deliverer of obit once failed to gel encompassing lives? "
+        "(13, two words)\", but the grid gives 25-across 7 cells and the Observer's solution grid "
+        "(on No 1919's copy) spells ELOGIST there"),
+    ("azed-2095", "6-down"): (
+        "6", "5",
+        "the Guardian's copy prints \"Summons that has one appearing in court alas, when "
+        "discharged (6)\", but the grid gives 6-down 5 cells and the Observer's solution grid (on "
+        "No 2098's copy) spells CITAL there"),
+    ("azed-2095", "12-down"): (
+        None, "11",
+        "the Guardian's copy prints \"Dine, in being taken out, with tasty eats demolished? Such "
+        "equilibrium results (12, two words)\", but the grid gives 12-down 11 cells and the "
+        "Observer's solution grid (on No 2098's copy) spells STEADYSTATE there"),
+    ("azed-2289", "1-across"): (
+        None, "13",
+        "the Guardian's copy prints \"Label displayed by driver: ‘Heart goes after big drinks’ "
+        "(12, two words)\", but the grid gives 1-across 13 cells and the Observer's solution grid "
+        "(on No 2292's copy) spells BUMPERSTICKER there"),
+    ("azed-2455", "10-down"): (
+        None, "10",
+        "the Guardian's copy prints \"Low-level parachuter in worthless woolly (9, two words)\", "
+        "but the grid gives 10-down 10 cells and the Observer's solution grid (on No 2458's "
+        "copy) spells BASEJUMPER there"),
+    ("azed-2455", "11-down"): (
+        "9", "10",
+        "the Guardian's copy prints \"Crazy about former garçon, one follower of religion (9)\", "
+        "but the grid gives 11-down 10 cells and the Observer's solution grid (on No 2458's "
+        "copy) spells MAHOMMEDAN there"),
 }
 
 

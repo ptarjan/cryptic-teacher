@@ -1222,7 +1222,7 @@ def uncounted(number, entries, lights, is_special):
     bad = []
     for e in sized:
         enum, group = e["enumeration"], groups.get(entry_id(e))
-        if printed_count_wrong(pid, entry_id(e), enum):
+        if printed_count_wrong(pid, entry_id(e), file_blog_puzzles.filed_count(e["clue"], enum)):
             continue
         if enum is None:
             if not (group and group[0] != entry_id(e)) \
