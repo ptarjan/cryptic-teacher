@@ -36,19 +36,28 @@ too).
     python ocr_gpu.py gate     # in the queue's container: writes GATE (games, video, talk) for the card
     python ocr_gpu.py status   # the gate and the worker's counts
 
-Units use it while BOX/use.json ({"host", "port"}) is there (install_sessions,
-edition_queue). Whatever the server does not answer (absent, busy, paced,
-talk, too big, another version) the unit runs on its own CPU session at once.
+Units use it while BOX/use.json names a "host" (install_sessions,
+edition_queue). Whatever the server does not answer (absent, busy, talk, too
+big, another version) the unit runs on its own CPU session at once.
 The worker holds at most CARD_BUDGET_MB of card memory (an arena limit a
-model, CARD_MODELS), starts only with CARD_START_MB free, runs one input at a
-time, paced (Pacer), and is gone at once when the voice talk flag is touched,
-BOX/off is there, or GATE says so or goes stale. A sizing: no word or key moves.
+model, CARD_MODELS), starts only with CARD_START_MB free, and runs one input at
+a time, each as the unit sent it (none merged or split).
+
+The load must be steady (fast on/off swings of the card cut the PC's power):
+one thread runs the card, busy `level` of the time (Pacer). The level climbs
+slowly to the cap, USE's "load" (GENTLEST without one, read while it runs), and
+winds down after a dry spell or on a normal stop (BOX/off, SIGTERM, OCR off,
+the gate stopped). With nothing asked the card idles. A voice talk, a game, a stale gate or the memory
+budget end the worker at once. A sizing: no word or key moves.
 """
+import collections
 import csv
 import hashlib
 import io
 import json
+import math
 import os
+import queue
 import socket
 import subprocess
 import sys
@@ -440,9 +449,8 @@ def serve():
 BOX = Path(os.environ.get("CT_GPU_BOX") or Path.home() / ".cache" / "corpus_queue" / "ocr_card")
 SITE = BOX / "site"  # onnxruntime-gpu and its CUDA wheels, pip install --target
 USE = BOX / "use.json"  # {"host", "port"}: units use the card server while it is there
-GATE = BOX / "gate.json"  # {"t", "why", "duty"}, written by `gate` every second
+GATE = BOX / "gate.json"  # {"t", "why"}, written by `gate` every second
 CARD_OFF = BOX / "off"  # present: no worker, no unit asks
-DUTY_FILE = BOX / "duty"  # a number in (0, 1]: the pacing, read by `gate`
 OCR_OFF_UNTIL = Path.home() / ".cache" / "corpus_queue" / "ocr_off_until"
 #: The voice talk flag (tools_local/memory_brake.py's SIGNAL and HOLD: a talk while its mtime is fresh).
 TALK = Path(os.environ.get("CT_TALK") or "/mnt/d/cryptic-archive/voice-talk")
@@ -466,17 +474,27 @@ CARD_QUEUE = 6
 CONNECT_S = 0.5
 REPLY_S = 15
 MAX_BYTES = 64 << 20
-#: Pacing: the share of the time the card may be busy, reached from RAMP_FROM over RAMP_S after REST_S of no work.
-DUTY = 0.5
-RAMP_FROM = 0.1
-RAMP_S = 30
-REST_S = 5
-MAX_GAP_S = 1.0
+#: The load: the share of the time the card runs our inputs. Its cap is USE's "load" in (0, 1]; no file, no "load"
+#: or anything else there is GENTLEST. 1 is back to back.
+GENTLEST = 0.1
+#: The level climbs from nothing to the cap over RAMP_S, holds through WARM_S without a request, then falls to nothing
+#: over WIND_S, or over STOP_S on a normal stop. No gap the load asks for is over MAX_GAP_S (runs long enough to
+#: need a longer one get more than the cap).
+RAMP_S = 120
+WARM_S = 30
+WIND_S = 60
+STOP_S = 20
+KILL_AFTER = 5  # past STOP_S, a worker that has not left is killed
+MAX_GAP_S = 0.5
+IDLE_WAIT = 0.1
+LOG_S = 10
+#: card_off()'s reasons that wind down; every other one ends the worker at once.
+SOFT = ("switched off", "OCR off at Paul's request", "the gate stopped")
 EXIT_MEMORY = 3
 
 
 def say(line):
-    print(f"{time.strftime('%Y-%m-%d %H:%M:%S')} ocr_gpu [{os.getpid()}] {line}", file=sys.stderr, flush=True)
+    print(f"{time.strftime('%Y-%m-%d %H:%M:%S%z')} ocr_gpu [{os.getpid()}] {line}", file=sys.stderr, flush=True)
 
 
 def talking():
@@ -496,16 +514,26 @@ def read_json(path):
 
 def card_off():
     """Why the card may hold nothing of ours now, or None."""
-    if CARD_OFF.exists():
-        return f"switched off ({CARD_OFF})"
     if not TALK.parent.is_dir():
         return f"the talk flag's folder {TALK.parent} is not visible"
     if talking():
         return "voice talk"
+    if CARD_OFF.exists():
+        return f"switched off ({CARD_OFF})"
     got = read_json(GATE)
     if got is None or time.time() - got.get("t", 0) > GATE_STALE:
         return "no fresh gate (python ocr_gpu.py gate)"
     return got.get("why")
+
+
+def soft(why):
+    """True when `why` (card_off's) lets the load wind down first."""
+    return why.startswith(SOFT)
+
+
+def load_cap():
+    got = (read_json(USE) or {}).get("load")
+    return float(got) if type(got) in (int, float) and 0 < got <= 1 else GENTLEST
 
 
 _HASHES = {}
@@ -667,53 +695,79 @@ def install_sessions():
 
 
 class Pacer:
-    """Gaps between the card's runs: busy at most `duty` of the time, a soft start after a rest, so the load is a
-    steady trickle and not a jump from nothing to everything."""
+    """The load now and the gaps that make it: the card busy `level` of the time. `level` moves slowly: up to the cap
+    over `ramp` s, down to nothing over `wind` s once no request came for WARM_S, over `stop` s on a normal stop."""
 
-    def __init__(self, ramp=RAMP_S, clock=time.monotonic, sleep=time.sleep):
-        self.ramp, self.clock, self.sleep = ramp, clock, sleep
-        self.next_at, self.end, self.began = 0.0, None, 0.0
+    def __init__(self, ramp=RAMP_S, wind=WIND_S, stop=STOP_S, clock=time.monotonic, sleep=time.sleep):
+        self.ramp, self.wind, self.stop, self.clock, self.sleep = ramp, wind, stop, clock, sleep
+        self.level = 0.0
+        self.next_at, self.at, self.asked = 0.0, clock(), -math.inf
+
+    def request(self):
+        self.asked = self.clock()
+
+    def move(self, cap, stopping=False):
+        """The level after the time since the last call."""
+        now = self.clock()
+        dt, self.at = min(now - self.at, 2.0), now
+        target = 0.0 if stopping or now - self.asked > WARM_S else cap
+        if self.level < target:
+            self.level = min(target, self.level + cap * dt / self.ramp) if self.ramp > 0 else target
+        elif self.level > target:
+            over = self.stop if stopping else self.wind
+            self.level = max(target, self.level - max(self.level, cap) * dt / over) if over > 0 else target
+        return self.level
 
     def before(self):
         wait = self.next_at - self.clock()
         if wait > 0:
             self.sleep(wait)
-        if self.end is None or self.clock() - self.end > REST_S:
-            self.began = self.clock()
 
-    def after(self, took, duty):
-        self.end = self.clock()
-        frac = min(1.0, (self.end - self.began) / self.ramp) if self.ramp > 0 else 1.0
-        d = max(0.01, min(duty, RAMP_FROM + (duty - RAMP_FROM) * frac))
-        self.next_at = self.end + min(MAX_GAP_S, took * (1 - d) / d)
-
-
-def duty_now():
-    got = (read_json(GATE) or {}).get("duty")
-    try:
-        d = float(got if got is not None else os.environ.get("CT_GPU_DUTY") or DUTY)
-    except (TypeError, ValueError):
-        return DUTY
-    return d if 0 < d <= 1 else DUTY
+    def after(self, took):
+        d = max(0.01, self.level)
+        self.next_at = self.clock() + min(MAX_GAP_S, took * (1 - d) / d)
 
 
 class CardServer:
-    """The units' requests, run one at a time by `run(model, x)` -> the outputs, of `models` {name: hash}."""
+    """The units' requests, run one at a time by `run(model, x)` -> the outputs, of `models` {name: hash}; `duty()` is
+    the load's cap. One thread (drive) makes every run."""
 
-    def __init__(self, run, models, pacer=None, off=card_off, duty=duty_now, version=VERSION):
+    def __init__(self, run, models, pacer=None, off=card_off, duty=load_cap, version=VERSION):
         self.run, self.models, self.off, self.duty, self.version = run, models, off, duty, version
         self.pacer = pacer or Pacer()
-        self.lock, self.turn = threading.Lock(), threading.Lock()
+        self.lock, self.jobs, self.runner = threading.Lock(), queue.Queue(), None
         self.inside, self.failed, self.memory = 0, 0, {}
+        self.stopping = False  # winding down to leave: no new request is taken
+        self.lap, self.batches, self.lap_at = collections.Counter(), collections.Counter(), time.monotonic()
         self.reset()
 
     def reset(self):
         self.tally = {"runs": 0, "busy": 0, "refused": 0, "run_s": 0.0}
         self.since, self.cpu0 = time.monotonic(), time.process_time()
 
+    def note(self, key, n=1):
+        self.tally[key] += n
+        self.lap[key] += n
+
     def stats(self):
         return {**self.tally, "seconds": time.monotonic() - self.since, "cpu_s": time.process_time() - self.cpu0,
-                "duty": self.duty(), **self.memory}
+                "duty": self.duty(), "level": self.pacer.level, **self.memory}
+
+    def line(self):
+        """The log line of the time since the last one, or None when the card was left alone."""
+        now = time.monotonic()
+        lap, self.lap = self.lap, collections.Counter()
+        batches, self.batches = self.batches, collections.Counter()
+        secs, self.lap_at = max(now - self.lap_at, 1e-9), now
+        peak = self.memory.pop("power_lap_w", None)
+        if not lap and self.pacer.level <= 0:
+            return None
+        sizes = ", ".join(f"{k} x{n}" for k, n in sorted(batches.items())) or "none"
+        mem = self.memory
+        return (f"last {secs:.0f} s: requests {lap['runs']} (busy {lap['busy']}, refused {lap['refused']}), "
+                f"batches {sizes}; load {self.pacer.level:.3f} of cap {self.duty()}, ran "
+                f"{100 * lap['run_s'] / secs:.0f}% of the time; card used {mem.get('used_mb')} MB (rise "
+                f"{mem.get('peak_rise_mb')}), free {mem.get('free_mb')} MB; power max {peak} W")
 
     def answer(self, head, data):
         """(the reply's line, its outputs)."""
@@ -724,37 +778,71 @@ class CardServer:
         if self.models.get(name) != head.get("sha"):
             return {"refuse": f"{name} is not loaded here, or another file", "unserved": True}, []
         with self.lock:
-            if self.inside >= CARD_QUEUE:
-                self.tally["busy"] += 1
+            if self.stopping or self.inside >= CARD_QUEUE:
+                self.note("busy")
                 return {"busy": True}, []
             self.inside += 1
+            if self.runner is None:
+                self.runner = threading.Thread(target=self.drive, daemon=True)
+                self.runner.start()
         try:
-            with self.turn:
-                self.pacer.before()
-                why = self.off()
-                if why:
-                    return {"error": why}, []
-                t = time.monotonic()
-                try:
-                    out = self.run(name, np.frombuffer(data, dtype=np.float32).reshape(head["shape"]))
-                finally:
-                    took = time.monotonic() - t
-                    self.pacer.after(took, self.duty())
-                self.tally["runs"] += 1
-                self.tally["run_s"] += took
-                self.failed = 0
-            return {"shapes": [list(a.shape) for a in out]}, out
-        except Exception as e:  # any raise (the arena's limit among them): the unit runs it on its CPU, the log says why
-            self.tally["refused"] += 1
-            self.failed += 1
-            say(f"run of {name} {head.get('shape')} failed: {type(e).__name__}: {str(e)[:300]}")
-            if self.failed >= 20:
-                say("exiting: 20 runs in a row failed")
-                os._exit(1)
-            return {"refuse": type(e).__name__}, []
+            job = {"name": name, "data": data, "shape": head.get("shape"), "done": threading.Event(), "out": []}
+            self.jobs.put(job)
+            job["done"].wait()
+            return job["reply"], job["out"]
         finally:
             with self.lock:
                 self.inside -= 1
+
+    def drive(self):
+        try:
+            while True:
+                self.step()
+        except BaseException as e:  # no card thread, no server: the supervisor starts another
+            say(f"exiting: the card thread died: {type(e).__name__}: {e}")
+            os._exit(1)
+
+    def step(self):
+        """One turn of the card: the gap, then the request waiting longest, if any."""
+        self.pacer.before()
+        if not self.jobs.empty():
+            self.pacer.request()
+        self.pacer.move(self.duty(), self.stopping)
+        try:
+            job = self.jobs.get(timeout=IDLE_WAIT)
+        except queue.Empty:
+            return
+        self.pacer.request()
+        why = self.off()
+        if why and not soft(why):  # nothing more on the card
+            job["reply"] = {"error": why}
+            job["done"].set()
+            return
+        name = job["name"]
+        t = time.monotonic()
+        try:
+            import numpy as np
+            x = np.frombuffer(job["data"], dtype=np.float32).reshape(job["shape"])
+            out = self.run(name, x)
+        except Exception as e:  # any raise (the arena's limit among them): the unit runs it on its CPU, the log says why
+            self.failed += 1
+            self.note("refused")
+            say(f"run of {name} {job['shape']} failed: {type(e).__name__}: {str(e)[:300]}")
+            if self.failed >= 20:
+                say("exiting: 20 runs in a row failed")
+                os._exit(1)
+            job["reply"] = {"refuse": type(e).__name__}
+        else:
+            self.failed = 0
+            self.note("runs")
+            self.batches[f"{'det' if '_det_' in name else 'rec'} n={x.shape[0]}"] += 1
+            job["out"], job["reply"] = out, {"shapes": [list(a.shape) for a in out]}
+        finally:
+            took = time.monotonic() - t
+            self.note("run_s", took)
+            self.pacer.after(took)
+            job.setdefault("reply", {"error": "the run did not finish"})
+            job["done"].set()
 
     def handle(self, conn):
         try:
@@ -826,10 +914,11 @@ class Watch:
             return None
         rise = used - self.base
         self.memory["peak_rise_mb"] = max(rise, self.memory.get("peak_rise_mb", 0))
-        self.memory["free_mb"], self.memory["base_mb"] = free, self.base
+        self.memory["used_mb"], self.memory["free_mb"], self.memory["base_mb"] = used, free, self.base
         try:
             self.memory["power_w"] = float(power)
             self.memory["power_max_w"] = max(float(power), self.memory.get("power_max_w", 0))
+            self.memory["power_lap_w"] = max(float(power), self.memory.get("power_lap_w", 0))
         except ValueError:
             pass
         self.over = self.over + 1 if rise > CARD_BUDGET_MB else 0
@@ -882,7 +971,11 @@ def model_paths():
 
 
 def worker():
-    """The one process that holds card memory: leaves at once when card_off() says so."""
+    """The one process that holds card memory: leaves when card_off() says so, at once or winding down (SOFT)."""
+    import signal
+    told, made = [], []
+    signal.signal(signal.SIGTERM, lambda *_: told.append("stopped"))
+    signal.signal(signal.SIGINT, lambda *_: told.append("stopped"))
     why = card_off()
     if why:
         say(f"not starting: {why}")
@@ -896,11 +989,22 @@ def worker():
     watch = Watch(mem[0], memory)
 
     def flags():
+        said = False
         while True:
             why = card_off()
-            if why:
+            if why and not soft(why):
                 say(f"leaving the card: {why}")
                 os._exit(0)
+            why = why or (told[0] if told else None)
+            server = made[0] if made else None
+            if server:
+                server.stopping = bool(why)
+            if why and (server is None or server.pacer.level <= 0 and not server.inside):
+                say(f"left the card: {why}")
+                os._exit(0)
+            if why and not said:
+                say(f"winding down over {STOP_S} s: {why}")
+            said = bool(why)
             time.sleep(0.1)
 
     def gauge():
@@ -919,15 +1023,19 @@ def worker():
     models, run = card_sessions(model_paths())
     server = CardServer(run, models)
     server.memory = memory
+    made.append(server)
     sock = socket.socket()
     sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
     sock.bind((os.environ.get("CT_GPU_BIND") or "0.0.0.0", CARD_PORT))
     sock.listen(64)
-    say(f"serving on {CARD_PORT}, version {VERSION}, duty {duty_now()}, {sorted(models)}")
+    say(f"serving on {CARD_PORT}, version {VERSION}, load cap {load_cap()}, card (used, free) MB {card_memory()}, "
+        f"{sorted(models)}")
     threading.Thread(target=server.accept, args=(sock,), daemon=True).start()
     while True:
-        time.sleep(60)
-        say(f"{server.stats()}")
+        time.sleep(LOG_S)
+        line = server.line()
+        if line:
+            say(line)
 
 
 class Supervisor:
@@ -936,6 +1044,7 @@ class Supervisor:
     def __init__(self, spawn, off=card_off, memory=card_memory, clock=time.monotonic):
         self.spawn, self.off, self.memory, self.clock = spawn, off, memory, clock
         self.child, self.next_at, self.fails, self.said = None, 0.0, 0, None
+        self.leaving = None  # since when the worker has had a reason to go
 
     def say_once(self, line):
         if line != self.said:
@@ -948,11 +1057,24 @@ class Supervisor:
             self.child.wait()
             self.child = None
 
+    def leave(self):
+        """SIGTERM the worker and give it its wind-down, then make sure."""
+        if self.child is not None:
+            self.child.terminate()
+            try:
+                self.child.wait(STOP_S + KILL_AFTER)
+            except subprocess.TimeoutExpired:
+                pass
+        self.stop()
+
     def step(self):
         why, now = self.off(), self.clock()
         if self.child is not None:
             rc = self.child.poll()
-            if why:  # it leaves by itself; this is for one stuck in a driver call
+            self.leaving = (self.leaving if self.leaving is not None else now) if why else None
+            # It leaves by itself; the kill is for one stuck in a driver call, or past its wind-down.
+            if why and (rc is not None or not soft(why) or now - self.leaving > STOP_S + KILL_AFTER):
+                self.leaving = None
                 self.stop()
                 self.say_once(f"no worker: {why}")
             elif rc is not None:
@@ -980,7 +1102,7 @@ def card():
     sup = Supervisor(lambda: subprocess.Popen([sys.executable, str(Path(__file__).resolve()), "worker"]))
 
     def end(*_):
-        sup.stop()
+        sup.leave()
         say("stopped")
         os._exit(0)
     signal.signal(signal.SIGTERM, end)
@@ -992,12 +1114,8 @@ def card():
 
 
 def write_gate(why):
-    try:
-        duty = float(DUTY_FILE.read_text())
-    except (OSError, ValueError):
-        duty = None
     tmp = GATE.with_suffix(f".{os.getpid()}.part")
-    tmp.write_text(json.dumps({"t": time.time(), "why": why, "duty": duty}))
+    tmp.write_text(json.dumps({"t": time.time(), "why": why}))
     tmp.replace(GATE)
 
 
