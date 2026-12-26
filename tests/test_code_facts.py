@@ -258,16 +258,20 @@ fresh()
 QS = [("main", ["Thing"]), ("helper", ["shared"])]
 was = [code_reach.key(m, set(r)) for m, r in QS]
 code_reach.modules("main")
-check("asked: the questions of this tree are kept for the next", True, code_facts.keep_asked() >= 3)
+was_text = code_reach.text_key("helper", {"shared"})
+check("asked: the questions of this tree are kept for the next", True, code_facts.keep_asked() >= 4)
 put("helper", (tree / "helper.py").read_text() + "\n\ndef shared(x):\n    return x, 'edited'\n")
 fresh()
-check("warm answers each of them", True, code_facts.warm() >= 3)
+check("warm answers each of them", True, code_facts.warm() >= 4)
 following, code_reach.reach = code_reach.reach, None   # an answer not kept would call it
 code_reach._MEMO.clear()
 kept = [code_reach.key(m, set(r)) for m, r in QS]
+kept_text = code_reach.text_key("helper", {"shared"})
 code_reach.reach = following
 parsed = [code_reach.key(m, set(r), texts={"": ""}) for m, r in QS]
 check("... for the code as it now is", (True, False), (kept == parsed, kept[1] == was[1]))
+check("... text_key's among them", (True, False),
+      (kept_text == code_reach.text_key_of(code_reach.reach("helper", ["shared"])), kept_text == was_text))
 code_facts._asked().write_text('["[')
 check("... and a list cut off is no list", 0, code_facts.warm())
 

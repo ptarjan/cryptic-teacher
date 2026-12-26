@@ -134,6 +134,12 @@ expect("a reached module with no old text", v.decide([("M", "tools/validate_anno
 expect("a comment in the validator", decide([("M", "tools/validate_annotations.py")], src + "\n# a comment\n"), "files")
 expect("a new rule", decide([("M", "tools/validate_annotations.py")], src.replace("POOL_MIN = 200", "POOL_MIN = 7")),
        "full", "POOL_MIN")
+# HEAD's POOL_MIN as if the base had it in a file of its own, now deleted.
+for was, mode, why in ((200, "files", ""), (7, "full", "POOL_MIN")):
+    expect(f"a definition moved between files, {was} before the move", v.decide(
+        [("M", "tools/validate_annotations.py"), ("D", "tools/no_such_module.py")],
+        lambda p, was=was: f"POOL_MIN = {was}\n" if p == "tools/no_such_module.py"
+        else src.replace("POOL_MIN = 200", "from no_such_module import POOL_MIN")), mode, why)
 expect("an added reached module", v.decide([("A", "tools/validate_annotations.py")]), "full")
 
 # The reach leaves scan_crop out (v.UNREACHED), which is right only while validate_committed.scan_read, the one

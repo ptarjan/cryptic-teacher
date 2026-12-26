@@ -63,22 +63,22 @@ files[1].write_text(json.dumps({"id": "b-2", "v": 9}))
 check("an edited file alone is parsed, and its row changes", run(), ([0, 9, 2], ["b-2"]))
 extra["c-3"] = "new blog facts"
 check("a changed deps() value re-parses that row alone", run(), ([0, 9, 2], ["c-3"]))
-key = code_reach.key
-code_reach.key = lambda *a, **k: "other code"
+key = code_reach.text_key
+code_reach.text_key = lambda *a, **k: "other code"
 check("a changed code key re-parses every file", run(), ([0, 9, 2], ["a-1", "b-2", "c-3"]))
 # A store of CI's own names its rows' code beside itself, for the key the workflow saves it under.
 scratch, row_cache.STORE = row_cache.STORE, None
 os.environ[row_cache.STORE_ENV] = str(tmp / "ci" / "judged.sqlite")
 noted = []
-for code_reach.key in (lambda *a, **k: "one code", lambda *a, **k: "other code", lambda *a, **k: "one code"):
+for code_reach.text_key in (lambda *a, **k: "one code", lambda *a, **k: "other code", lambda *a, **k: "one code"):
     run()
     noted.append((tmp / "ci" / "judged.sqlite.key").read_text())
 check("the store's .key is 40 hex digits", [len(k) for k in noted if int(k, 16)], [40, 40, 40])
 check("the .key moves with the code and comes back with it", (noted[0] == noted[2], noted[0] == noted[1]), (True, False))
 del os.environ[row_cache.STORE_ENV]
 row_cache.STORE = scratch
-code_reach.key = lambda *a, **k: "other code"
-code_reach.key = key
+code_reach.text_key = lambda *a, **k: "other code"
+code_reach.text_key = key
 check("back on the first code, its rows are still stored", run(), ([0, 9, 2], []))
 
 # KEEP_NEWEST (on under CI; off above, where older codes' rows are reused): a map that makes rows
@@ -86,15 +86,15 @@ check("back on the first code, its rows are still stored", run(), ([0, 9, 2], []
 import pickle
 import sqlite3
 row_cache.KEEP_NEWEST = True
-code_reach.key = lambda *a, **k: "newest A"
+code_reach.text_key = lambda *a, **k: "newest A"
 check("a first code under KEEP_NEWEST makes its rows", run(), ([0, 9, 2], ["a-1", "b-2", "c-3"]))
 check("and keeps them", run(), ([0, 9, 2], []))
-code_reach.key = lambda *a, **k: "newest B"
+code_reach.text_key = lambda *a, **k: "newest B"
 check("a newer code makes its own", run(), ([0, 9, 2], ["a-1", "b-2", "c-3"]))
-code_reach.key = lambda *a, **k: "newest A"
+code_reach.text_key = lambda *a, **k: "newest A"
 check("the code it replaced has lost its rows", run(), ([0, 9, 2], ["a-1", "b-2", "c-3"]))
 with sqlite3.connect(row_cache.STORE) as db:
-    code_reach.key = lambda *a, **k: "newest A"
+    code_reach.text_key = lambda *a, **k: "newest A"
     code = row_cache.code_for("row_cache", "parse")
     mark = db.execute("SELECT val FROM rows WHERE key LIKE 'C:row_cache.parse:%'").fetchone()
     check("one marker names the newest", mark and pickle.loads(mark[0]), row_cache._prefix(code))
@@ -118,7 +118,7 @@ def traced():
 
 
 row_cache._open, row_cache.COLD_MISSING = traced, 0
-code_reach.key = lambda *a, **k: "newest C"
+code_reach.text_key = lambda *a, **k: "newest C"
 check("a cold map stored in batches makes its rows", run(), ([0, 9, 2], ["a-1", "b-2", "c-3"]))
 row_cache._open, row_cache.COLD_MISSING = opened, cold_missing
 begun = [after.split()[0] for before, after in zip(sql, sql[1:]) if before.startswith("BEGIN")]
@@ -127,14 +127,14 @@ check("no transaction starts with a read", [s for s in begun if s == "SELECT"], 
 with sqlite3.connect(row_cache.STORE) as db:
     db.execute("DELETE FROM rows WHERE key LIKE 'C:%'")  # the legacy-key test below counts keys with a colon
 row_cache.KEEP_NEWEST = False
-code_reach.key = key
+code_reach.text_key = key
 
 # Under a unit's deadline (tools/budget.py), a cold map makes a batch, stores
 # it and stops cleanly (budget.Stopped, the unit marked "backlog left"); the
 # next run reuses that batch and makes the rest. Nothing is killed.
 import os as _os
 import budget
-code_reach.key = lambda *a, **k: "deadline code"
+code_reach.text_key = lambda *a, **k: "deadline code"
 row_cache.BATCH, _os.environ["CT_DEADLINE"] = 2, "0"
 more = tmp / "more"
 _os.environ["UNIT_MORE"] = str(more)
@@ -158,7 +158,7 @@ import types
 now = [_time.time()]
 clock = types.SimpleNamespace(**{**vars(_time), "time": lambda: now[0]})
 row_cache.time = budget.time = clock
-code_reach.key = lambda *a, **k: "paced code"
+code_reach.text_key = lambda *a, **k: "paced code"
 row_cache.BATCH, row_cache.FIRST_BATCH = 1024, 1
 _os.environ["CT_DEADLINE"] = str(now[0] + 0.8)
 parsed.clear()
@@ -179,7 +179,7 @@ check("under a deadline the batches are cut to the time left at the pace measure
       (stopped, len(parsed)), (0, 2))
 # With only seconds of work left the map ends it, though the deadline has passed.
 row_cache.NEARLY_DONE_S = nearly
-code_reach.key = lambda *a, **k: "nearly done code"
+code_reach.text_key = lambda *a, **k: "nearly done code"
 _os.environ["CT_DEADLINE"] = str(now[0] - 5)
 parsed.clear()
 check("past the deadline a map seconds from its last row makes it",
@@ -188,7 +188,7 @@ check("batch_size: the rows the time left holds, at least one, at most BATCH",
       [row_cache.batch_size(10, 0.5), row_cache.batch_size(-3, 0.5), row_cache.batch_size(1e9, 0.001),
        row_cache.batch_size(5, 0)], [20, 1, 1024, 1024])
 del _os.environ["CT_DEADLINE"]
-code_reach.key, row_cache.BATCH, row_cache.FIRST_BATCH = key, 1024, 64
+code_reach.text_key, row_cache.BATCH, row_cache.FIRST_BATCH = key, 1024, 64
 row_cache.time = budget.time = _time
 
 # Keys sort by their code, so a map reads its rows in one range scan; a row
@@ -362,19 +362,25 @@ import shape_queue
 sq_text = Path("tools/shape_queue.py").read_text(encoding="utf-8")
 sig = "def exempt_reason(pid, reason, puzzle=None):"
 check("shape_queue.exempt_reason is where this test edits it", sq_text.count(sig), 1)
+
+
+def code_key(module, roots, texts=None, opaque=code_reach.TRANSPORT):
+    return code_reach.text_key_of(code_reach.reach(module, roots, texts, opaque=opaque))
+
+
 edited = {"shape_queue": sq_text.replace(sig, "def exempt_reason(pid, reason, puzzle=None, unused=None):")}
 idx_roots = IDX[1]
 opaque = row_cache.opaque_for(*IDX)
 check("an edit to a shape rule leaves the index row's code key",
-      code_reach.key("fetch_puzzle", idx_roots, edited, opaque=opaque), code_reach.key("fetch_puzzle", idx_roots, opaque=opaque))
+      code_key("fetch_puzzle", idx_roots, edited, opaque=opaque), code_key("fetch_puzzle", idx_roots, opaque=opaque))
 check("it moves the verdict's key",
-      code_reach.key("shape_queue", {"verdict"}, edited) != code_reach.key("shape_queue", {"verdict"}), True)
+      code_key("shape_queue", {"verdict"}, edited) != code_key("shape_queue", {"verdict"}), True)
 check("(and would have moved the row key before: the edit is reached through the verdict)",
-      code_reach.key("fetch_puzzle", idx_roots, edited) != code_reach.key("fetch_puzzle", idx_roots), True)
+      code_key("fetch_puzzle", idx_roots, edited) != code_key("fetch_puzzle", idx_roots), True)
 check("an edit to the index row's own code still moves its key",
-      code_reach.key("fetch_puzzle", idx_roots, {"fetch_puzzle": Path("tools/fetch_puzzle.py").read_text(encoding="utf-8").replace(
+      code_key("fetch_puzzle", idx_roots, {"fetch_puzzle": Path("tools/fetch_puzzle.py").read_text(encoding="utf-8").replace(
           'def view_hash(view):', 'def view_hash(view, unused=None):')}, opaque=opaque)
-      != code_reach.key("fetch_puzzle", idx_roots, opaque=opaque), True)
+      != code_key("fetch_puzzle", idx_roots, opaque=opaque), True)
 check("the verdict's data files are keyed through verdict_code, not the row key",
       {p.name for p in row_cache.keyed_inputs("shape_queue", {"verdict"})[0]} - {p.name for p in row_cache.keyed_inputs(*IDX)[0]} != set(), True)
 # How the queue's files are listed, read and held is no part of the row key: a row takes its own puzzle's entry, which is
@@ -383,7 +389,7 @@ for name in ("stamp", "rows", "files", "load_all", "read", "_listed_by_puzzle"):
     head = next(line for line in sq_text.splitlines() if line.startswith(f"def {name}("))
     loader = {"shape_queue": sq_text.replace(head, head + "\n    unused = None", 1)}
     check(f"an edit to shape_queue.{name} leaves the index row's code key",
-          code_reach.key("fetch_puzzle", idx_roots, loader, opaque=opaque), code_reach.key("fetch_puzzle", idx_roots, opaque=opaque))
+          code_key("fetch_puzzle", idx_roots, loader, opaque=opaque), code_key("fetch_puzzle", idx_roots, opaque=opaque))
     check(f"(it is reached, but for that: {name})", ("shape_queue", name) in code_reach.reach(
         "fetch_puzzle", idx_roots, opaque=[d for d in opaque if d != "shape_queue._listed_by_puzzle"]), True)
 check("and the row reads the queue by no other way",

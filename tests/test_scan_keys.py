@@ -57,6 +57,22 @@ check("a definition named opaque (code_reach.SIZING's form) leaves the key: its 
       [code_reach.key("m", {"scan"}, texts=base, opaque=helper_out), False],
       [code_reach.key("m", {"scan"}, texts={**base, "n": base["n"].replace("return x + 1", "return x + 2")},
                       opaque=helper_out), code_reach.key("m", {"scan"}, texts=base, opaque=helper_out) == k0])
+# text_key (rows, pages and the deploy's scope) is told the same code by its names and text, not by its files.
+def text_key_of(texts, roots=("scan",)):
+    return code_reach.text_key_of(code_reach.reach("m", roots, texts=texts))
+P_CLASS = base["m"][base["m"].index("class P:"):base["m"].index("K = 1")]
+split = {**base, "m": base["m"].replace(P_CLASS, "from o import P\n"), "o": "import n\nfrom m import K\n" + P_CLASS}
+t0 = text_key_of(base)
+check("text_key: a class moved to a new file and imported back keeps it, and key() moves", (t0, False),
+      (text_key_of(split), code_reach.key("m", {"scan"}, texts=split) == k0))
+check("text_key: a one-token edit, a changed constant and a renamed definition each move it, moved file or not", 6,
+      len({t0} | {text_key_of({**texts, mod: texts[mod].replace(old, new)}) for texts, mod, old, new in (
+          (base, "n", "x + 1", "x + 2"), (base, "m", "K = 1", "K = 2"), (split, "o", "n.helper(x)", "n.helper(x) * 2"),
+          (split, "o", "class P:", "class P(int):"))} | {text_key_of({k: v.replace("helper", "aided") for k, v in base.items()})}))
+twins = {"m": "import n\ndef f():\n    return 1\ndef scan():\n    return f() + n.f()\n", "n": "def f():\n    return 1\n"}
+check("text_key: two modules' definitions of one name both count: alike, they are not one; each one's edit moves it", 4,
+      len({text_key_of(twins), text_key_of({**twins, "n": ""}), text_key_of({**twins, "n": twins["n"].replace("1", "2")}),
+           text_key_of({**twins, "m": twins["m"].replace("return 1", "return 3")})}))
 sized = {f"{m}.{d}" for m, d in code_reach.reach("file_archive_org_puzzles", f.SCAN_ROOTS)}
 narrow = {f"{m}.{d}" for m, d in code_reach.reach("file_archive_org_puzzles", f.SCAN_ROOTS,
                                                   opaque=code_reach.TRANSPORT + code_reach.SIZING)}
