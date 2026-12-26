@@ -34,7 +34,7 @@ class Setter(unittest.TestCase):
 
     def refresh(self, title):
         """The outcome and the puzzle written when a model-solved Genius is graded by a post titled `title`."""
-        puzzle = {"id": "genius-9999", "number": 9999, "date": "2015-01-05", "entries": copy.deepcopy(self.ENTRIES),
+        puzzle = {"id": "genius-999", "number": 999, "date": "2015-01-05", "entries": copy.deepcopy(self.ENTRIES),
                   "solutions": {"origin": "model", "model": "opus", "date": "2026-01-01"}}
         rows = [("across", 1, "CAT"), ("down", 1, "COW")]
         rec = {"link": "https://example.test/post", "date": "2015-02-01", "blog": "fifteensquared",
@@ -48,13 +48,14 @@ class Setter(unittest.TestCase):
         self.assertEqual(genius_puzzles.post_setter(self.post("Guardian Genius 149, Jack")), "Jack")
 
     def test_a_refresh_from_model_answers_carries_the_setter(self):
-        outcome, wrote = self.refresh("Guardian Genius 9999, Jack")
+        outcome, wrote = self.refresh("Guardian Genius 999, Jack")
         self.assertEqual(outcome, "graded")
         self.assertEqual(wrote[0]["setter"], "Jack")
-        self.assertEqual(wrote[0]["solutions"]["previousOrigin"], "model")
+        self.assertEqual(wrote[0]["solutions"]["blog"], "fifteensquared")
+        self.assertNotIn("model", wrote[0]["solutions"])
 
     def test_a_post_naming_no_setter_is_said_and_not_filed(self):
-        self.assertEqual(self.refresh("Genius 9999"), (genius_puzzles.NO_SETTER, []))
+        self.assertEqual(self.refresh("Genius 999"), (genius_puzzles.NO_SETTER, []))
 
 
 if __name__ == "__main__":
