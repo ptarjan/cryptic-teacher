@@ -2506,7 +2506,6 @@ def check(argv):
               f"{shown} as it stands")
 
     issues += applied_mends(path, shown)
-    issues += applied_mends(path, shown)
 
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf):

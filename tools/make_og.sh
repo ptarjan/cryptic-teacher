@@ -161,7 +161,7 @@ case "${1:-}" in
     [ -z "${GITHUB_OUTPUT:-}" ] || echo "drawn=$to_draw" >> "$GITHUB_OUTPUT"
     # And what it holds for nothing: a store with many pruned cards is saved
     # without them, or every run would download and delete them again.
-    [ -z "${GITHUB_OUTPUT:-}" ] || :
+    [ -z "${GITHUB_OUTPUT:-}" ] || echo "pruned=$pruned" >> "$GITHUB_OUTPUT"
     batch=()
     for n in $list; do
       batch+=("$n")

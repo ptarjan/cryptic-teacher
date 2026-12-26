@@ -2851,7 +2851,7 @@ commit_puzzle() {   # id what
 }
 finish_puzzle() {   # id what -> worker_finish's status, with WORKER_BAG_AGAIN and WORKER_BAG_REQUEUE
   WORKER_BAG_AGAIN="" WORKER_BAG_REQUEUE=""
-  worker_finish "$1" "$2" "$RUNS/$1.sid" "/tmp/ct-prereset-$1.txt"
+  WORKER_KEEP_CUTOFF_FIX=1 worker_finish "$1" "$2" "$RUNS/$1.sid" "/tmp/ct-prereset-$1.txt"
 }
 # What that status asks of the queue. A puzzle whose unparsed model answers were reopened is solved again next.
 finished_puzzle() {   # id what status again requeue
@@ -2869,7 +2869,6 @@ finished_puzzle() {   # id what status again requeue
        return 0 ;;
     3) # Its validation-fix run was cut off: resumed, like any cut-off run.
        worker_failed "$id" "$what" "/tmp/ct-prereset-$id.resume" "$RUNS/$id.sid" || true
-       WAVE_FAILED_IDS+=("$id")
        return 1 ;;
     2) queue=("${queue[@]:0:$at}" "$id" "${queue[@]:$at}")
        echo "  [$id] its lights sent back are solved next"

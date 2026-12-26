@@ -21211,9 +21211,7 @@ def _answers_only(d, found, hit, solutions, ask_vlm=True, crossed=True):
     # The cell classifier reads only a print it was trained on (CELLS_CLASSIFIED, PRINT_CLASSIFIED): on any other
     # paper's the grid's reading, the held answers, the enumerations and the clues are the evidence (no crop is
     # given to a step, so none asks the classifier, and a strip has no probabilities to be judged by).
-    classified = paper.key in CELLS_CLASSIFIED
-    if filing_series(paper) != SERIES:
-        return None
+    classified = paper.key in CELLS_CLASSIFIED or paper_of(sol["dir"]).key in PRINT_CLASSIFIED
     old = held_file(filing_series(paper), number)
     es = (old or {}).get("entries") or ()
     if not es or (old.get("source") or {}).get("acquiredBy") != TOOL \
