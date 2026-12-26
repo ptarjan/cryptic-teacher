@@ -468,6 +468,9 @@ const { EVENTS, ROOT, assert, beacons, clueText, defTexts, entryId, ev, fs, isAs
       const words = clueText(e).split(/\s+/);
       const n = defs[0].trim().split(/\s+/).length;
       if (!clueText(e).startsWith(defs[0] + " " + link + " ") || n + 1 >= words.length) continue;
+      // By place, not by spelling: the "a" after a definition can be wordplay
+      // while a later "a" in the clue is the link word.
+      if (((e.annotation.markAt || {}).linkWords || [])[0] !== defs[0].length + 1) continue;
       found = { id, e, n };
       break;
     }
