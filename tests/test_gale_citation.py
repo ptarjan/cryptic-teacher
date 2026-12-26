@@ -11,16 +11,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 import file_archive_org_puzzles as fa
 import gale_citation as g
-
-BAD = 0
-
-
-def check(name, got, want):
-    global BAD
-    if got != want:
-        BAD += 1
-        print(f"FAIL {name}: got {got!r}, want {want!r}", file=sys.stderr)
-
+from _check import quiet_got_want_stderr as check, fails
 
 # --- parsing, the forms the 1925-69 Telegraph and the FT cite ---
 for text, want in (
@@ -207,5 +198,5 @@ check("polymath page not an edition of the list", reason.due({**prow, "edition":
 check("polymath page read since", reason.due({**prow, "readAt": "2999-01-01T00:00:00+00:00"}), False)
 check("polymath scan stamped", reason.rescan({**prow, "scan": {**prow["scan"], fa.CITED_SERIES: True}}), False)
 
-print(f"gale citation check FAILED: {BAD}" if BAD else "gale citation check: all cases pass")
-sys.exit(1 if BAD else 0)
+print(f"gale citation check FAILED: {len(fails)}" if fails else "gale citation check: all cases pass")
+sys.exit(1 if fails else 0)

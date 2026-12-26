@@ -14,18 +14,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 import kept_fill
 import puzzle_paths
-
-fails = 0
-
-
-def check(name, got, want=True):
-    global fails
-    if got == want:
-        print(f"  ok: {name}")
-    else:
-        fails += 1
-        print(f"  FAIL: {name}\n    expected: {want}\n    got:      {got}")
-
+from _check import got_want_below as check, fails
 
 PID = "times-1"
 PUZZLE = {"id": PID, "dimensions": {"cols": 15, "rows": 15}, "entries": [
@@ -76,5 +65,5 @@ with tempfile.TemporaryDirectory() as tmp:
     other["clues"]["across"][0]["clue"]["text"] = "Meadow"
     check("a clues-only record has a digest, and its clue counts", kept_fill.digest(record) != kept_fill.digest(other))
 
-print("kept fill: all checks passed" if not fails else f"kept fill: {fails} FAILED")
+print("kept fill: all checks passed" if not fails else f"kept fill: {len(fails)} FAILED")
 sys.exit(bool(fails))

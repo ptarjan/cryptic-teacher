@@ -8,15 +8,10 @@ import sys
 os.chdir(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
 
 from indicator_keys import clue_pairs
+from _check import want_got_args as check, fails
 
 LEX = {"anagram": {"VARIETY": 9, "TOUCHED": 5, "OF": 1, "ALL OVER": 3, "OVER": 2},
        "charade": {"ON": 4}, "reversal": {"UPSIDEDOWN": 3}}
-
-fails = 0
-def check(name, want, got):
-    global fails
-    fails += got != want
-    print(("ok  " if got == want else "FAIL"), name, "" if got == want else got)
 
 A = lambda text, t="anagram": {"text": text, "for": t}
 check("a phrase that is a key is an exact match",
@@ -78,4 +73,4 @@ try:
     check("a marker for a type /indicators/ has no section is refused", True, False)
 except SystemExit:
     check("a marker for a type /indicators/ has no section is refused", True, True)
-raise SystemExit(fails)
+raise SystemExit(1 if fails else 0)

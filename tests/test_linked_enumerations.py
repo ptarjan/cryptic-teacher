@@ -56,20 +56,11 @@ import provenance
 
 from normalise_linked_enumerations import normalise_record, resolve_groups
 from groups import entry_id
-
-fails = []
+from _check import got_want_below_repr as same, fails
 
 
 def ok(name):
     print(f"  ok: {name}")
-
-
-def same(name, got, want):
-    if got == want:
-        ok(name)
-    else:
-        fails.append(name)
-        print(f"  FAIL: {name}\n    want {want!r}\n    got  {got!r}")
 
 
 def refuses(name, record, wanted):

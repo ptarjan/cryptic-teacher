@@ -26,15 +26,7 @@ from pathlib import Path
 import gale_docs as gd
 import gale_inbox as gi
 import gale_listener as gl
-
-fails = 0
-def check(what, want, got):
-    global fails
-    if want == got:
-        print(f"ok   {what}")
-    else:
-        fails += 1
-        print(f"FAIL {what}: expected {want!r}, got {got!r}")
+from _check import want_got_expected as check, fails
 
 D = datetime.date
 tmp = Path(sys.argv[1])
@@ -502,5 +494,5 @@ check("a misspelt TLS title is the crossword", 0, gd.crossword("TLSH", ["T.L.S. 
 check("a TLS find of matcher 2 stands, its miss is looked up again", (False, True),
       (gd.stale("TLSH", {"doc": "X", "matcher": 2}), gd.stale("TLSH", {"why": gd.NO_CROSSWORD, "matcher": 2})))
 
-print(f"{fails} failure(s)")
+print(f"{len(fails)} failure(s)")
 sys.exit(1 if fails else 0)

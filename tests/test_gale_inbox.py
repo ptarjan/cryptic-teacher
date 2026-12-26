@@ -36,6 +36,7 @@ from pathlib import Path
 from PIL import Image
 import file_archive_org_puzzles as fa
 import gale_inbox as g
+from _check import want_got_expected as check, fails
 # The Mac's own document cache must not leak in; CI has none.
 g.gale_docs.load = lambda cache=None: {}
 # Nothing here may reach the Mac; CI has none.
@@ -44,15 +45,6 @@ def _no_mac(command, **kw):
 g.ssh = _no_mac
 # Nor read the live caches (~/.cache).
 g.HOME = Path(sys.argv[1]) / "home"
-
-fails = 0
-def check(what, want, got):
-    global fails
-    if want == got:
-        print(f"ok   {what}")
-    else:
-        fails += 1
-        print(f"FAIL {what}: expected {want!r}, got {got!r}")
 
 D = datetime.date
 for name, want in [("1988-01-12.pdf", D(1988, 1, 12)), ("Times 19880112 p18.jpg", D(1988, 1, 12)),
@@ -493,5 +485,5 @@ big = Path(tmp) / "big.pdf"
 Image.new("L", (9000, 9000), 255).save(big, "PDF")
 check("images() reads a page scan past pypdf's default image buffer", [(9000, 9000)],
       [i.size for i, _ in g.images(big)])
-print("FAILS", fails)
+print("FAILS", len(fails))
 sys.exit(1 if fails else 0)

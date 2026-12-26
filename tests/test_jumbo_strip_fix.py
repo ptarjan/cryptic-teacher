@@ -7,14 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 import gale_jumbo_read as gj
-
-fails = []
-
-
-def check(label, want, got):
-    if want != got:
-        fails.append(f"{label}: wanted {want!r}, got {got!r}")
-
+from _check import silent_noted_want_got as check, fails
 
 # the 1011 and 879 shapes: lists found, the VLM asked, one light blank
 row = {"file": "x", "version": gj.VERSION, "vlmColumns": 4, "agreed": 57, "lights": 58, "blank": ["7-down"],

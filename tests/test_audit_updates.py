@@ -6,13 +6,7 @@ import sys
 import _path  # puts tools/ on sys.path
 
 import audit_updates as A
-
-failed = []
-
-
-def check(what, want, got):
-    if want != got:
-        failed.append(f"{what}: want {want!r}, got {got!r}")
+from _check import silent_noted_want_got as check, fails
 
 
 def pair(old, new, old_enum="5", new_enum="5"):
@@ -77,7 +71,7 @@ check("alerts: a new class and a spike", [True, True],
        any("e:unbalanced spiking: 5" in a for a in got)])
 check("alerts: no history long enough to call a class new", [], A.alerts(new, history[:3], 0.5))
 
-if failed:
-    print("\n".join(failed))
+if fails:
+    print("\n".join(fails))
     sys.exit(1)
 print("ok")

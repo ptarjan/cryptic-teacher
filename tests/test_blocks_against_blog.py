@@ -9,6 +9,7 @@ os.chdir(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))
 
 import validate_annotations as v
 import validate_blog
+from _check import want_any_got as check, fails
 
 def run(clue, blocks, theirs):
     puzzle = {"entries": [{"number": 1, "direction": "across",
@@ -18,13 +19,6 @@ def run(clue, blocks, theirs):
     warnings = []
     v.check_blocks_against_blog(puzzle, warnings)
     return warnings
-
-fails = 0
-def check(name, want, got):
-    global fails
-    ok = bool(got) == want
-    fails += not ok
-    print(("ok  " if ok else "FAIL"), name, "" if ok else got)
 
 b = lambda frag, gives: {"clueFragment": frag, "gives": gives}
 fodder = lambda frag, gives: {"clueFragment": frag, "gives": gives, "anagramOf": True}
@@ -75,5 +69,5 @@ check("ours as a cryptic definition against named wordplay is the other check's"
 v.BLOG_DISAGREE[("x-2", "1-across")] = ("definition,type", "the blog's charade misses the second definition")
 check("a clue filed as kept is silent", False, family(["double_definition"], ["charade"], pid="x-2"))
 if fails:
-    raise SystemExit(fails)
+    raise SystemExit(1 if fails else 0)
 print("all check_blocks_against_blog checks passed")

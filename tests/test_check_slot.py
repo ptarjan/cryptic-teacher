@@ -10,16 +10,7 @@ from pathlib import Path
 TOOLS = Path(__file__).resolve().parent.parent / "tools"
 sys.path.insert(0, str(TOOLS))
 import check_slot as C
-
-bad = 0
-
-
-def check(label, got, want):
-    global bad
-    if got != want:
-        print(f"FAIL {label}: {got!r} (want {want!r})")
-        bad += 1
-
+from _check import quiet_got_want as check, fails
 
 check("no limit, no cap", C.slots(None), 0)
 check("6.8 GB room", C.slots(6798422016 // 1024), 4)
@@ -65,5 +56,5 @@ try:
 except SystemExit as e:
     check("an orphan ends", e.code, 3)
 
-print("FAILED" if bad else "ok")
-sys.exit(1 if bad else 0)
+print("FAILED" if fails else "ok")
+sys.exit(1 if fails else 0)

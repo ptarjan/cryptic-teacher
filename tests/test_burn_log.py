@@ -9,13 +9,7 @@ import sys
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import _path  # puts tools/ on sys.path
 import burn_log as B
-
-fails = 0
-def check(got, want, what):
-    global fails
-    ok = got == want
-    print(f"  {'ok' if ok else 'FAIL'}: {what}" + ("" if ok else f"\n    got {got!r}, wanted {want!r}"))
-    fails += not ok
+from _check import label_last_indented as check, fails
 
 T = 1_800_000_000  # a fixed instant; only the clock text depends on the zone
 def run(lines, t=T):

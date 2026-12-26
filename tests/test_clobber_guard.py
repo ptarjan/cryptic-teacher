@@ -21,12 +21,7 @@ import tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import clobber_guard as G
-
-fails = 0
-def check(name, ok, said=""):
-    global fails
-    print(("  ok: " if ok else "  FAIL: ") + name + ("" if ok or not said else "\n" + said))
-    fails += not ok
+from _check import detailed_below as check, fails
 
 tmp = tempfile.mkdtemp()
 os.environ.update(GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t", GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@t")

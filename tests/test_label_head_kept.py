@@ -14,15 +14,7 @@ os.chdir(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))
 import fetch_puzzle
 import label_words
 import validate_committed as vc
-
-fails = 0
-
-
-def check(name, ok, *more):
-    global fails
-    print(("  ok: " if ok else "  FAIL: ") + name, *([] if ok else more))
-    fails += not ok
-
+from _check import detailed_below as check, fails
 
 
 

@@ -17,12 +17,7 @@ import ocr_clues
 import parse_penguin_book
 import provenance
 import puzzle_integrity
-
-fails = 0
-def check(name, want, got):
-    global fails
-    fails += want != got
-    print(("ok  " if want == got else "FAIL"), name, "" if want == got else f"want {want!r} got {got!r}")
+from _check import want_got_args as check, fails
 
 CASES = [
     # Leaked numbers (book-43001 5-across, the reader's commit e0ec2947ff).
@@ -112,5 +107,5 @@ jig = {"id": "book-1", "cluesUnplaced": True,
        "clues": {"unplaced": [{"clue": {"text": "Fine"}}, {"clue": {"text": "'7 It is unsuitable"}}]}}
 check("jigsaw LEAD names unplaced clue 2", ["unplaced clue 2"], lead_flags(jig))
 
-print("FAILS", fails)
+print("FAILS", len(fails))
 raise SystemExit(1 if fails else 0)

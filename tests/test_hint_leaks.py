@@ -3,15 +3,7 @@
 # LATER piece. (The indicator rung prints no model prose at all: see APP.md.)
 import _path  # puts tools/ on sys.path
 import hint_leaks as H
-
-fails = 0
-
-
-def check(name, got, want):
-    global fails
-    ok = got == want
-    fails += not ok
-    print(("ok  " if ok else "FAIL"), name, "" if ok else f"want {want!r}, got {got!r}")
+from _check import got_want_wanted_line as check, fails
 
 
 def ann(first, second="a cat"):

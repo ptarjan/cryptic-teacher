@@ -8,6 +8,7 @@ import _path  # puts tools/ on sys.path
 import sys
 
 import file_archive_org_puzzles as fa
+from _check import plain_label_last as check, fails
 
 FT = "Financial Times"
 CUT = [
@@ -20,15 +21,6 @@ CUT = [
 ]
 HELD = ["River shed", "Divine drink with 10 for 100 in 2004", "Newspaperman rioted dis gracefully"]
 
-failed = 0
-
-
-def check(ok, name):
-    global failed
-    print(("ok   " if ok else "FAIL ") + name)
-    failed += not ok
-
-
 for was, now in CUT:
     check(fa.ft_fragments_mended(FT, was, now), f"cut clue replaced by the whole one: {was!r}")
     check(not fa.ft_fragments_mended("The Times", was, now), f"only the FT takes it: {was!r}")
@@ -37,4 +29,4 @@ for was in HELD:
 check(not fa.ft_fragments_mended(FT, "Boy gets beaten", "Boy gets beater"), "a changed whole word is not a fragment")
 check(not fa.ft_fragments_mended(FT, "Take it or leave it", "Take it or leave"), "a dropped whole word is not a fragment")
 
-sys.exit(1 if failed else 0)
+sys.exit(1 if fails else 0)

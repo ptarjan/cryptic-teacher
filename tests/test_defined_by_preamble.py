@@ -8,6 +8,7 @@ os.chdir(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))
 
 import puzzle_schema
 import validate_annotations as v
+from _check import want_any_got as check, fails
 
 def errors(ann, preamble=None):
     base = {"type": ["charade"], "answer": "TURNSTONE", "explanation": {"walkthrough": "w"},
@@ -23,13 +24,6 @@ def errors(ann, preamble=None):
     return [e for e in v.validate_puzzle(puzzle_schema.order(puzzle))[1]
             if "missing annotation field 'blocks'" not in e
             and ("definition" in e or "Preamble" in e or "preamble" in e)]
-
-fails = 0
-def check(name, want_error, got):
-    global fails
-    ok = bool(got) == want_error
-    fails += not ok
-    print(("ok  " if ok else "FAIL"), name, "" if ok else got)
 
 check("flag with a preamble replaces the definition", False,
       errors({"definedByPreamble": True}, "Unclued answers are birds."))
@@ -105,5 +99,5 @@ check("a queued clue is a warning, not an error", False, e)
 check("a queued clue warns", True, w)
 
 if fails:
-    raise SystemExit(fails)
+    raise SystemExit(1 if fails else 0)
 print("all definedByPreamble checks passed")

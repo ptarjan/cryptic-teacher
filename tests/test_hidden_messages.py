@@ -13,6 +13,7 @@ import annotation
 import hidden_messages as hm
 import puzzle_schema
 import validate_annotations as v
+from _check import want_any_got as check, fails
 
 PREAMBLE = ("Wordplay in each across clue omits a letter from the entry. In order, "
             "the omissions form a hint, which must be written below the grid.")
@@ -65,14 +66,6 @@ def seen(e):
 
 
 MSG = [{"text": "HI", "kind": "omitted", "direction": "across", "order": "clues", "placement": "belowGrid"}]
-fails = 0
-
-
-def check(name, want, got):
-    global fails
-    ok = bool(got) == want
-    fails += not ok
-    print(("ok  " if ok else "FAIL"), name, "" if ok else got)
 
 
 def problems(p):
@@ -306,5 +299,5 @@ cube_n = entry(23, "across", "Power line for telephone", "CUE",
 check("a homophone alone gives no letter", True, hm.entry_letter(seen(cube_n), cube_n) is None or [])
 
 if fails:
-    raise SystemExit(fails)
+    raise SystemExit(1 if fails else 0)
 print("all hidden-message checks passed")

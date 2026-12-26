@@ -11,6 +11,7 @@ import sys
 
 import indicator_doubt as D
 import wordplay
+from _check import silent_noted_got_want as check, fails
 
 CHURCH = "Organisation of people in church in American state"
 CHURCH_TREE = {"op": "container", "indicators": [{"text": "in"}],
@@ -22,15 +23,6 @@ def located(tree, clue, at=None):
     if at is not None:
         t["indicators"][0]["at"] = at
     return t
-
-
-failures = []
-
-
-def check(name, got, want):
-    if got != want:
-        failures.append(f"{name}: got {got!r}, wanted {want!r}")
-
 
 # The first free "in" (23) is not beside both parts; the second (33) is.
 check("church first copy doubtful", D.doubtful(located(CHURCH_TREE, CHURCH), CHURCH), True)
@@ -114,7 +106,7 @@ finally:
     shape_queue.findings = real
 check("the constant names it", "indicator_copy" in shape_queue.SHOWING_DETECTORS, True)
 
-if failures:
-    print("\n".join(failures))
+if fails:
+    print("\n".join(fails))
     sys.exit(1)
 print("ok")

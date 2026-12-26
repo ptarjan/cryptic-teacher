@@ -5,14 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 import gale_jumbo_read as gj
-
-fails = []
-
-
-def check(label, want, got):
-    if want != got:
-        fails.append(f"{label}: wanted {want!r}, got {got!r}")
-
+from _check import silent_noted_want_got as check, fails
 
 # a cryptic list of 12 long clues (numbers 1-12, counts 5) then the Concise's of 12 short ones on the same numbers and counts
 cryptic = [(n, "Long cryptic clue number %d with many words" % n, "5") for n in range(1, 13)]

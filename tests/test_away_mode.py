@@ -17,18 +17,7 @@ for k in [k for k in os.environ if k.startswith("CT_AWAY") or k in ("CT_SEVERE_F
 tmp = tempfile.mkdtemp()
 os.environ["CT_UNIT_CEILING_FILE"] = os.path.join(tmp, "unit_ceiling")
 import mem_gate as mg
-
-failed = 0
-
-
-def check(name, want, got):
-    global failed
-    if want != got:
-        failed += 1
-        print(f"FAIL {name}: want {want!r}, got {got!r}")
-    else:
-        print(f"ok   {name}")
-
+from _check import want_got_colon as check, fails
 
 # --- the idle reading
 NOW = 1796552312
@@ -205,4 +194,4 @@ c._run()
 check("cpu: readings from before the ceiling moved do not average in, and one 98% after it holds", 13, int(open(ceiling_path).read().split()[0]))
 check("cpu: a sustained 95% cuts on the second probe", 9, cpu_probes([95, 95, 95], ceiling=11))
 
-sys.exit(1 if failed else 0)
+sys.exit(1 if fails else 0)

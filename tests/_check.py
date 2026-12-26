@@ -72,6 +72,12 @@ def quiet_args(name, ok, *detail):
         print("FAIL", name, *detail)
 
 
+# (ok, label)
+
+def plain_label_last(ok, name):
+    plain(name, ok)
+
+
 # (label, want, got)
 
 def want_got_expected(what, want, got):
@@ -139,6 +145,11 @@ def want_got_colon(name, want, got):
     print(("ok   " if ok else "FAIL ") + name + ("" if ok else f": want {want!r}, got {got!r}"))
 
 
+# `want` says whether `got`, a list of complaints or the like, should hold anything
+def want_any_got(name, want, got):
+    detailed(name, bool(got) == want, got)
+
+
 def quiet_want_got(name, want, got):
     if not _judge(want == got, name):
         print(f"FAIL {name}: want {want!r}, got {got!r}")
@@ -151,7 +162,7 @@ def quiet_want_got_args(name, want, got):
 
 # (label, got, want)
 
-def got_want_below(name, got, want):
+def got_want_below(name, got, want=True):
     if _judge(got == want, name):
         print(f"  ok: {name}")
     else:
@@ -209,6 +220,10 @@ def quiet_got_want_stderr(name, got, want):
         print(f"FAIL {name}: got {got!r}, want {want!r}", file=sys.stderr)
 
 
+def silent_noted_want_got(name, want, got):
+    _judge(want == got, f"{name}: want {want!r}, got {got!r}")
+
+
 def silent_noted_got_want(name, got, want):
     _judge(got == want, f"{name}: got {got!r}, want {want!r}")
 
@@ -227,3 +242,19 @@ def label_last(got, want, what):
 def label_last_indented(got, want, what):
     ok = _judge(got == want, what)
     print(f"  {'ok' if ok else 'FAIL'}: {what}" + ("" if ok else f"\n    got {got!r}, wanted {want!r}"))
+
+
+# (text, part, label): the text holds the part, or does not
+
+def contains(text, part, name):
+    if _judge(part in text, name):
+        print(f"  ok: {name}")
+    else:
+        print(f"  FAIL: {name}\n    wanted to find: {part}\n    in: {text}")
+
+
+def absent(text, part, name):
+    if _judge(part not in text, name):
+        print(f"  ok: {name}")
+    else:
+        print(f"  FAIL: {name}\n    did not want to find: {part}\n    in: {text}")

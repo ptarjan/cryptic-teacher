@@ -6,14 +6,7 @@ import sys
 import _path  # puts tools/ on sys.path
 
 import learn_postproc as L
-
-failed = []
-
-
-def check(what, want, got):
-    if want != got:
-        failed.append(f"{what}: want {want!r}, got {got!r}")
-
+from _check import silent_noted_want_got as check, fails
 
 for what, a, b, want in (
         ("a stray stop", ".", "", "stray-token:."),
@@ -58,7 +51,7 @@ def drop_letter(text, enum):
 check("score: a rule that is right", [("r", 1, 0, 0, 0)], L.score(pairs, {"r": drop_figure}))
 check("score: a rule that is wrong", [("r", 0, 0, 1, 1)], L.score(pairs, {"r": drop_letter}))
 
-if failed:
-    print("\n".join(failed))
+if fails:
+    print("\n".join(fails))
     sys.exit(1)
 print("ok")

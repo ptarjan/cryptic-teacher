@@ -23,13 +23,9 @@ sys.argv[1:] = [tmp]
 import json, os, sys
 from pathlib import Path
 import gale_idle as g
+from _check import want_got_expected as check, fails
 
 tmp = Path(sys.argv[1])
-fails = 0
-def check(what, want, got):
-    global fails
-    print(("ok   " if want == got else "FAIL ") + what + ("" if want == got else f": expected {want!r}, got {got!r}"))
-    fails += want != got
 
 for name in ("CHECKLIST", "FETCHED", "EDITIONS", "RUNNING", "STATE", "FULL"):
     setattr(g, name, tmp / name)

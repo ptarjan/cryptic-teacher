@@ -32,15 +32,7 @@ from pathlib import Path
 from PIL import Image
 import archive_org_listener as al
 import gale_listener as g
-
-fails = 0
-def check(what, want, got):
-    global fails
-    if want == got:
-        print(f"ok   {what}")
-    else:
-        fails += 1
-        print(f"FAIL {what}: expected {want!r}, got {got!r}")
+from _check import want_got_expected as check, fails
 
 D = datetime.date
 page = """<tr><td class="num">	1	</td><td class="title">	A Musical Crossword	</td>
@@ -1652,5 +1644,5 @@ check("a tail is taken only under a clue left without its count", [1, 0],
       [g.broken_tail([(0, 26, 0, 90, "Leonardo (7)")], [(0, 26, 0, 90, t) for t in ("a (4)", "b (5)", "c (6)", last)])
        for last in ("32 In spirit a copy wasn't far to go for", "32 In spirit a copy (7)")])
 
-print(f"FAILS {fails}")
+print(f"FAILS {len(fails)}")
 sys.exit(1 if fails else 0)

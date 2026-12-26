@@ -7,16 +7,7 @@ import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
 import file_archive_org_puzzles as fa
-
-bad = 0
-
-
-def check(name, want, got):
-    global bad
-    if want != got:
-        bad += 1
-        print(f"FAIL {name}: want {want!r} got {got!r}")
-
+from _check import quiet_want_got as check, fails
 
 for tok, want in (("pH", True), ("PhD,", True), ("MoD", True), ("ChildLine", True), ("MySpace?", True),
                   ("pAroduction", False), ("TheycloseMadejskiStadium", False), ("DieFeencomposed", False)):
@@ -31,5 +22,5 @@ check("short glued run parted", "He walked to the land of dreams",
 check("short run, parts no words", "He walked zzqxyland of dreams",
       fa.split_glued_line("He walked zzqxyland of dreams", "He walked zzqxy land of dreams"))
 check("word left alone", "He walked home", fa.split_glued_line("He walked home", "He walked ho me"))
-print("ok" if not bad else f"{bad} failed")
-sys.exit(1 if bad else 0)
+print("ok" if not fails else f"{len(fails)} failed")
+sys.exit(1 if fails else 0)

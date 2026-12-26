@@ -11,12 +11,7 @@ os.chdir(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))
 import copy
 import dashes
 import puzzle_integrity
-
-fails = 0
-def check(name, want, got):
-    global fails
-    fails += want != got
-    print(("ok  " if want == got else "FAIL"), name, "" if want == got else f"want {want!r} got {got!r}")
+from _check import want_got_args as check, fails
 
 CASES = [
     # A dash between words, in any spelling.
@@ -251,4 +246,4 @@ check("doubled apostrophe: leaf and indicator", ["Guardian's", "it's"],
 clean = {"entries": [{"clue": {"text": "Guardian's big bird"}}]}
 check("doubled apostrophe: clean puzzle returned as is", True, quotes.straighten(clean) is clean)
 
-raise SystemExit(fails)
+raise SystemExit(1 if fails else 0)

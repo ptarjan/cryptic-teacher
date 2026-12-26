@@ -26,18 +26,7 @@ import json
 from pathlib import Path
 import file_archive_org_puzzles as fa
 import gale_jumbo_read as gj
-
-fails = 0
-
-
-def check(what, want, got):
-    global fails
-    if want == got:
-        print(f"ok   {what}")
-    else:
-        fails += 1
-        print(f"FAIL {what}: expected {want!r}, got {got!r}")
-
+from _check import want_got_expected as check, fails
 
 D = datetime.date
 root = Path(tmp)

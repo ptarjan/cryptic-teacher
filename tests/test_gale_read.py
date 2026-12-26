@@ -18,15 +18,7 @@ import gale_mephisto_read as mephisto
 import gale_read as g
 import gale_tls_read as tls
 import vlm_reader
-
-FAILS = []
-
-
-def check(what, want, got):
-    if want != got:
-        FAILS.append(what)
-        print(f"FAIL {what}: wanted {want!r}, got {got!r}")
-
+from _check import quiet_want_got as check, fails
 
 D = datetime.date
 check("each paper's citation is its own", [(392, D(2002, 3, 9)), None, None],
@@ -115,6 +107,6 @@ def solved(attempts):
 check("a crashed solve stays due", (None, 1, ["a", "b"]), solved(0))
 check("until the limit", (4, g.CRASH_LIMIT, ["a", "b"]), solved(g.CRASH_LIMIT - 1))
 
-if FAILS:
-    sys.exit(f"{len(FAILS)} failed")
+if fails:
+    sys.exit(f"{len(fails)} failed")
 print("ok")

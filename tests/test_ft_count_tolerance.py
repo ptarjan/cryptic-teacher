@@ -5,18 +5,9 @@ import sys
 
 import _path  # puts tools/ on sys.path
 import file_archive_org_puzzles as fa
+from _check import got_want_line as check, fails
 
 D = datetime.date
-bad = []
-
-
-def check(name, got, want):
-    if got != want:
-        bad.append(name)
-        print(f"FAIL {name}: got {got!r}, want {want!r}")
-    else:
-        print(f"ok   {name}")
-
 
 held = {2415: D(1974, 3, 4), 2417: D(1974, 3, 6), 2419: D(1974, 3, 8), 2427: D(1974, 3, 18), 2428: D(1974, 3, 19)}
 check("2420 on 03-16 refused", fa.ft_count_off(2420, D(1974, 3, 16), held) is not None, True)
@@ -26,4 +17,4 @@ far = {5000: D(2000, 1, 3), 5050: D(2000, 3, 11)}
 check("a far neighbour keeps a wider tolerance", fa.ft_count_off(5033, D(2000, 2, 20), far), None)
 check("tolerance grows with the gap, capped", [fa.count_tolerance(g) for g in (0, 6, 40, 10000)],
       [3, 3, 8, fa.STEADY_TOLERANCE])
-sys.exit(1 if bad else 0)
+sys.exit(1 if fails else 0)

@@ -2,18 +2,7 @@
 import sys
 import _path  # puts tools/ on sys.path
 import byline
-
-bad = 0
-
-
-def check(name, got, want):
-    global bad
-    if got != want:
-        bad += 1
-        print(f"FAIL {name}: {got!r} != {want!r}")
-    else:
-        print(f"ok {name}")
-
+from _check import got_want_line as check, fails
 
 check("independent weekday", byline.name_in("No.5466 Saturday 24 April by Phi ACROSS"), "Phi")
 check("upper BY", byline.name_in("CRYPTIC CROSSWORD 7344 BY PHI ACROSS"), "Phi")
@@ -23,4 +12,4 @@ check("ft 1980 unprinted", byline.is_unprinted("ftcryptic", "1982-01-02"), True)
 check("ft 1990 printed", byline.is_unprinted("ftcryptic", "1990-01-02"), False)
 check("tls 2008 unprinted", byline.is_unprinted("tls", "2008-05-16"), True)
 check("independent printed", byline.is_unprinted("independent", "2004-04-24"), False)
-sys.exit(1 if bad else 0)
+sys.exit(1 if fails else 0)
