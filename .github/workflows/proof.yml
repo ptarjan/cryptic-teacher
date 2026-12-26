@@ -1,0 +1,90 @@
+name: cw-20b22457ad proof
+on:
+  push:
+    branches: [claude/cw-20b22457ad-proof]
+permissions:
+  contents: read
+jobs:
+  mutants:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with: {ref: 2032263ba5d5df947cb1c2252641f9415e479363}
+      - run: pip install -q numpy pillow pypdf opencv-python-headless setproctitle pyyaml
+      - name: green as it stands
+        run: python3 tests/test_prepared.py
+      - name: a planted wrong mend turns it red
+        run: |
+          sed -i 's/e\["clue"\].items() if k not in marks/e["clue"].items() if k not in ()/' tools/source_rows.py
+          ! git diff --quiet tools/source_rows.py
+          if python3 tests/test_prepared.py; then echo "::error::the wrong mend passed"; exit 1; fi
+          echo "::notice::the wrong mend turned it red"
+          git checkout -q tools
+      - name: a swallowed refusal turns it red
+        run: |
+          python3 - <<'PY'
+          p = "tools/puzzle_write.py"
+          s = open(p).read()
+          old = "    puzzle_integrity.refuse_bad_write(puzzle, old)\n"
+          assert s.count(old) == 1
+          new = "    try:\n        puzzle_integrity.refuse_bad_write(puzzle, old)\n    except Exception:\n        pass\n"
+          open(p, "w").write(s.replace(old, new))
+          PY
+          if python3 tests/test_prepared.py; then echo "::error::the swallowed refusal passed"; exit 1; fi
+          echo "::notice::the swallowed refusal turned it red"
+  index:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: master, ref: 5609ecec4eabc2c049c0e456fae61d1b8375dbab}
+          - {name: step11, ref: ebab4bdf614b001d0ac87c97a7c60a988a8d88dc}
+          - {name: step12, ref: b47297242e5fc9924a3e3aeb29c39f83e1b22f6f}
+          - {name: step13, ref: 2032263ba5d5df947cb1c2252641f9415e479363}
+    steps:
+      - uses: actions/checkout@v5
+        with: {ref: "${{ matrix.ref }}"}
+      - run: pip install -q numpy pillow pypdf opencv-python-headless setproctitle pyyaml
+      - name: build the whole index
+        run: python3 tools/fetch_puzzle.py --reindex
+      - name: hash every output, the index without its build stamp
+        env:
+          NAME: ${{ matrix.name }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib
+          root = pathlib.Path("puzzles")
+          index = json.loads((root / "index.json").read_text(encoding="utf-8"))
+          index.pop("build")
+          files = sorted([*root.glob("*.js"), *(root / "idx").rglob("*")])
+          with open(f"manifest-{os.environ['NAME']}.txt", "w") as out:
+              out.write("index.json " + hashlib.sha256(json.dumps(index, ensure_ascii=False).encode()).hexdigest() + "\n")
+              for f in files:
+                  if f.is_file():
+                      out.write(f"{f} {hashlib.sha256(f.read_bytes()).hexdigest()}\n")
+          PY
+          wc -l manifest-*.txt
+      - uses: actions/upload-artifact@v6
+        with: {name: "manifest-${{ matrix.name }}", path: "manifest-*.txt", retention-days: 3}
+  compare:
+    needs: index
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/download-artifact@v5
+        with: {pattern: "manifest-*", merge-multiple: true}
+      - run: |
+          wc -l manifest-*.txt
+          rc=0
+          for n in step11 step12 step13; do
+            if cmp manifest-master.txt manifest-$n.txt; then
+              echo "::notice::$n: $(wc -l < manifest-$n.txt) outputs identical to master"
+            else
+              echo "::error::$n differs from master: $(diff manifest-master.txt manifest-$n.txt | grep -c '^>') lines"
+              diff manifest-master.txt manifest-$n.txt | head -20
+              rc=1
+            fi
+          done
+          exit $rc
