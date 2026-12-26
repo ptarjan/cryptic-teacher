@@ -59,3 +59,17 @@ for served in ("Doubt – in making signs... perhaps", "Doubt -- in making signs
         print(f"FAIL: {served!r} re-fetched as {got}")
         sys.exit(1)
     print(f"ok: {served!r} keeps its annotation")
+
+# A clue withheld from its hint stays withheld over a re-fetch, until its words or answer change.
+NOTE = {"why": "its definition sits mid-clue", "clue": STORED, "answer": "WAVERING"}
+def refetched(page):
+    fetcher.merge_annotations(page, one(STORED, annotationWithheld=dict(NOTE)))
+    return page["entries"][0]
+changed = one(STORED)
+changed["entries"][0]["solution"] = "WANDERED"
+for what, page, want in (("the same clue", one(STORED), True), ("a reworded clue", one("Doubt in signs"), False),
+                         ("a changed answer", changed, False)):
+    if fetcher.withheld_stands(refetched(page)) != want:
+        print(f"FAIL: {what} re-fetched, withheld should be {want}")
+        sys.exit(1)
+    print(f"ok: {what} re-fetched, withheld {want}")

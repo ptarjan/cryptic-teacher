@@ -3361,9 +3361,13 @@ def merge_annotations(new_puzzle, old_puzzle):
     old = {entry_id(e): e for e in old_puzzle.get("entries", [])}
     for e in new_puzzle["entries"]:
         held = old.get(entry_id(e))
-        if (held and held.get("annotation") is not None
-                and clue_words(held["clue"].get("text", "")) == clue_words(e["clue"].get("text", ""))):
+        if not held or clue_words(held["clue"].get("text", "")) != clue_words(e["clue"].get("text", "")):
+            continue
+        if held.get("annotation") is not None:
             e["annotation"] = held["annotation"]
+        elif withheld_recorded(held):
+            # Or the clue is bought again. An answer that changes ends the note (withheld_recorded).
+            e[WITHHELD] = held[WITHHELD]
 
     # A waiver a solve filed (`digits`, `symbols`) and the preamble it stands on: no fetch states the flag,
     # and the kept fill is refused without it.
