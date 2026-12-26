@@ -4,8 +4,8 @@
 # A model cannot solve a puzzle whose clues the paper printed blank, so handing
 # it one costs a full run and ends in an alert blaming the solver for a hole in
 # the data. The index says how much clue text each puzzle actually has, and the
-# selection block in tools/daily_update.sh is read OUT of that file by its own
-# first and last lines and driven against a made-up index here, rather than
+# selection line in tools/daily_update.sh (prereset_plan.nightly_solve) is read
+# OUT of that file and driven against a made-up index here, rather than
 # copied — a queue rule asserted against a copy is a rule about the copy.
 #
 #     bash tests/test_solve_queue_clues.sh
@@ -20,7 +20,7 @@ fails=0
 check() { if [ "$2" = "$3" ]; then echo "  ok: $1"; else
   echo "  FAIL: $1"$'\n'"    expected: $3"$'\n'"    got:      $2"; fails=$((fails + 1)); fi; }
 
-pick=$(awk '/^unsolved=\$\(python3 /,/^\)$/' tools/daily_update.sh)
+pick=$(grep '^unsolved=\$(python3 ' tools/daily_update.sh)
 [ -n "$pick" ] ||
   { echo "FAIL: the solve-queue block is no longer where this test reads it from"; exit 1; }
 
@@ -163,7 +163,7 @@ import json, sys
 json.dump([p["id"] for p in json.load(open(sys.argv[1]))["puzzles"]], open(sys.argv[2], "w"))
 EOF
 export BURN_REQUESTS="$sand/requests.json"
-run() (  # the block itself against the sandbox; the skip note goes to $sand/note
+run() (  # the line itself against the sandbox; the skip note goes to $sand/note
   cd "$sand" && SOLVE_MAX=${1:-5} solve_blocked="ct-tried ct-answered" \
     eval "$pick" 2>"$sand/note" && printf '%s\n' "$unsolved"
 )

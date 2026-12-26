@@ -15,7 +15,7 @@ check() { if [ "$2" = "$3" ]; then echo "  ok: $1"; else
   echo "  FAIL: $1"$'\n'"    expected: $3"$'\n'"    got:      $2"; fails=$((fails + 1)); fi; }
 tree_before=$(git status --porcelain)
 
-pick=$(awk '/^annotate_blocked=/,/^)$/' tools/daily_update.sh)
+pick=$(awk '/^annotate_blocked=/,/keyed --recent\)"\)$/' tools/daily_update.sh)
 charge=$(awk '/^record_annotate_failure\(\)/,/^}$/' tools/daily_update.sh)
 for block in pick charge; do
   [ -n "${!block}" ] ||

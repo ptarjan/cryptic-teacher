@@ -75,6 +75,8 @@ rest in round-robin order). The cover never reorders that tail.
     ids | tools/prereset_plan.py --cold-held-many   # those of the ids the burn starts no cold solve of now (cold_hold)
     tools/prereset_plan.py --media-held ID    # exit 0 when ID's filing needs the media disk's blog posts and it is missing
     ids | tools/prereset_plan.py --cover-first "PINNED"   # the queue, cover first
+    tools/prereset_plan.py --nightly-pick annotate MAX BLOCKED KEYED  # the nightly's queue (nightly_annotate)
+    tools/prereset_plan.py --nightly-pick solve MAX BLOCKED  # the nightly's cold solves (nightly_solve)
     tools/prereset_plan.py --rush [MINUTES]   # burn flat out until the weekly meter hits 100% or its reset (MINUTES is optional, unused)
     tools/prereset_plan.py --weekly           # pace the weekly meter, a window per manual reset (the default)
     tools/prereset_plan.py --refresh-bridge-mean [HOME]  # measure the bridge over 7 days into HOME/.prereset.bridge_mean
@@ -5414,7 +5416,125 @@ def plan_command():
     return print_backlog(args[0], args[1])
 
 
+def nightly_annotate(limit, blocked, keyed_recent, today=None):
+    """(fresh, older, keyed): the nightly's annotation queue (tools/daily_update.sh), over puzzles/index.json
+    under the current directory, leaving out `blocked` (failed on their current inputs). IDs, not numbers: an id is
+    what every step names and what tools/puzzle_paths.py finds a file by, and two papers can share a number.
+
+    fresh: dated in the last two days or in `keyed_recent` (tools/daily_units.py keyed --recent), newest first,
+    never cut. older: at most `limit` of the rest: the priority series (priority_ids, the burn's order too), then
+    the small series nearest to fully hinted (small_series, likewise), then a series' first puzzle, then a partly
+    annotated one, which costs only its missing clues; a puzzle that is not a cryptic (`style`,
+    tools/puzzle_style.py) goes last. This is not head_of_queue()'s order, and need not be. keyed: the
+    keyed_recent puzzles in fresh only because their answers just landed."""
+    import index_store
+    listed = index_store.listed_rows("puzzles/index.json")
+    cutoff = (today or dt.date.today()) - dt.timedelta(days=2)
+    todo = sorted(((series.puzzle_day(p) or dt.date.min, p["id"]) for p in listed
+                   if not p["annotated"] and p.get("hasSolutions")
+                   and not p.get("awaitsPreamble") and p["id"] not in blocked), reverse=True)
+    fresh = [i for d, i in todo if d >= cutoff or i in keyed_recent]
+    small = small_series()
+    prio = priority_ids(listed)
+    series_of = {p["id"]: p.get("series") for p in listed}
+    straight = {p["id"] for p in listed if p.get("style")}
+    partial = {p["id"]: p["unannotated"] for p in listed if p.get("unannotated")}
+
+    def rank(i):
+        return small.index(series_of[i]) if series_of[i] in small else len(small)
+
+    older = sorted((i for _, i in todo if i not in fresh),
+                   key=lambda i: (i in straight, prio.index(i) if i in prio else len(prio), rank(i),
+                                  not series.is_first_issue(i), i not in partial, partial.get(i, 0)))
+    return fresh, older[:limit], [i for d, i in todo if d < cutoff and i in keyed_recent]
+
+
+def nightly_solve(limit, tried, today=None):
+    """At most `limit` answerless puzzles for the nightly to solve and annotate, over puzzles/index.json and
+    clues_only/ under the current directory (the same tree), leaving out `tried` (failed on their current inputs).
+
+    A puzzle with too little clue text is not queued, only named on stderr: a grid nobody can read is not a solve
+    a model can fail, the fix is fetching the clues again, and queued it would be the newest answerless puzzle every
+    night. The line is fetch_puzzle.cold_solvable, which the burn's queue shares. A puzzle keyed from a blog's
+    write-up is neither queued nor named: its blank light is the blog parser's to mend. A partial key
+    (solutions.partial, the lights the blog left out on purpose) is queued, and the solve fills only those lights.
+
+    Order: the last two days first (a prize puzzle withholds its key for a week), then the small series
+    (small_series), then a series' first puzzle, newest first. Puzzles held as their clues alone
+    (tools/clues_only.py) are solved here too, those a builder can promote; dateless reprints, they go last within
+    their series' place. A puzzle that is not a cryptic (`style`) goes last of all."""
+    import clues_only
+    import index_store
+    from fetch_puzzle import clue_index, cold_solvable
+    listed = index_store.listed_rows("puzzles/index.json")
+    unsolved_ids = {p["id"] for p in listed if not p.get("hasSolutions")}
+    readable = {}  # id -> (present, total), only for puzzles the index flags
+    unsolvable = set()
+    for p in listed:
+        if p["id"] in unsolved_ids and not cold_solvable(p):
+            unsolvable.add(p["id"])
+            if not p.get("writeupKeyed"):
+                readable[p["id"]] = (p["clues"]["present"], p["clues"]["total"])
+    if readable:
+        print("not queued for a cold solve, too little clue text to read: "
+              + ", ".join(f"{i} ({readable[i][0]}/{readable[i][1]} clues)"
+                          for i in sorted(readable)), file=sys.stderr)
+    small = small_series()
+    # Cold solves are held (cold_hold, the burn's own gate): only the hand requests and the puzzles
+    # solutions_wanted.released lets go are offered.
+    by_id = {p["id"]: p for p in listed}
+    records = held_rows_cached(Path("clues_only"))
+
+    def is_copy(pid):
+        # Clues that are a held puzzle's: its solve would be refused at filing. The question reads the clue index of
+        # the whole corpus off the disk, so it is asked of the few the order below reaches, not of every record held.
+        return clues_only.copy_of(clues_only.read(pid, Path("clues_only")), clue_index()) is not None
+
+    unsolved_rows = [by_id[i] for i in unsolved_ids]
+    asked = set(requested([]))
+    # re-evaluates the release when the last evaluation is RELEASE_EVERY old
+    refresh_release(lambda: [r for r in unsolved_rows + [c for c in records if not is_copy(c["id"])]
+                             if r["id"] not in asked])
+    tried = set(tried) | cold_hold(unsolved_rows + records, asked)
+    cutoff = (today or dt.date.today()) - dt.timedelta(days=2)
+    straight = {p["id"] for p in listed if p.get("style")}
+
+    def key(name, day, pid):
+        return (pid not in straight, day >= cutoff, -(small.index(name) if name in small else len(small)),
+                series.is_first_issue(pid), day, pid)
+
+    todo = sorted([(key(p.get("series"), series.puzzle_day(p) or dt.date.min, p["id"]), False)
+                   for p in listed
+                   if p["id"] in unsolved_ids and p["id"] not in unsolvable
+                   and not p.get("awaitsPreamble")
+                   and p["id"] not in tried]
+                  + [(key(r.get("series"), dt.date.min, r["id"]), True) for r in records
+                     if r["id"] not in tried], reverse=True)
+    chosen = []
+    for (*_, pid), clues_alone in todo:
+        if len(chosen) == limit:
+            break
+        if not (clues_alone and is_copy(pid)):
+            chosen.append(pid)
+    return chosen
+
+
+def nightly_pick(argv):
+    """`annotate MAX BLOCKED KEYED_RECENT` prints three lines (fresh, older, keyed); `solve MAX BLOCKED` prints
+    one. The id lists are space- or newline-separated."""
+    if argv[0] == "annotate":
+        limit, blocked, keyed = argv[1:]
+        for ids in nightly_annotate(int(limit), set(blocked.split()), set(keyed.split())):
+            print(" ".join(ids))
+    else:
+        limit, tried = argv[1:]
+        print(" ".join(nightly_solve(int(limit), set(tried.split()))))
+    return 0
+
+
 def main():
+    if "--nightly-pick" in sys.argv:
+        return nightly_pick(sys.argv[sys.argv.index("--nightly-pick") + 1:])
     if "--second-look" in sys.argv:
         at = sys.argv.index("--second-look")
         # --second-look N [ID ...]: the ids after N are skipped (in flight, failed)
