@@ -3,6 +3,8 @@ base=c0a5d6d846aae93b044e4ae6b2f76f08caa2dfc5   # master before the refactor
 head=$(git rev-parse HEAD)
 tools3="tools/prereset_plan.py tools/weekly_usage.py tools/solutions_wanted.py"
 rc=0
+mkdir -p _proof/before
+for f in $tools3; do git show "$base:$f" > "_proof/before/${f#tools/}"; done
 
 echo "::group::cases"
 python3 _proof/cases.py old /tmp/old.json > /tmp/old.txt || { echo OLD RED; rc=1; }
@@ -24,7 +26,7 @@ mutate test_planner_width.py prereset_plan.py 's/^LOAD_PER_CORE = 4/LOAD_PER_COR
 mutate test_planner_spend.py prereset_plan.py 's/^NO_TRANSCRIPTS = frozenset({"tool-results", /NO_TRANSCRIPTS = frozenset({/'
 mutate test_planner_resets.py prereset_plan.py 's/^NATURAL_SLACK_S = 3600/NATURAL_SLACK_S = 0/'
 mutate test_planner_queue.py prereset_plan.py 's/^COMMON_TAGS = {"pangram", "barred"}/COMMON_TAGS = {"barred"}/'
-mutate test_planner_backlog.py prereset_plan.py 's/^DOUBTS_MOST = 3/DOUBTS_MOST = 9/'
+mutate test_planner_backlog.py prereset_plan.py 's/^LAST = \["canberra"\]/LAST = []/'
 mutate test_planner_rows.py prereset_plan.py '/^FULL_WALK_SECS = /s/6 \* 3600))/0))/'
 mutate test_solutions_wanted.py solutions_wanted.py 's/^MOSTLY = 0.8/MOSTLY = 0.9/'
 mutate test_weekly_usage.py weekly_usage.py 's/^PCT_MAX_AGE_HOURS = 6/PCT_MAX_AGE_HOURS = 600/'
@@ -60,6 +62,8 @@ done
 echo "FLAGS old vs old again (noise):"; diff /tmp/flags-old.txt /tmp/flags-old2.txt | head -60
 echo "FLAGS old vs new:"; diff /tmp/flags-old.txt /tmp/flags-new.txt | head -120
 echo "FLAGS end"; grep -E '^(\$|->)' /tmp/flags-new.txt
-echo "KEY $(python3 tools/code_reach.py file_archive_org_puzzles scan | tail -1)"
+git stash -u -q; git checkout -q "$base"; echo "KEY before $(python3 tools/code_reach.py file_archive_org_puzzles scan | tail -1)"; git checkout -q "$head"
+echo "FAILING in both:"; awk '/^\$ .*(--backlog|solve 5|--tsv|--refresh-bridge)/{p=1;n=0} p{n++; if (n<3 || /rror|Traceback|refus/) print} /^-> /{if(p) print; p=0}' /tmp/flags-new.txt | head -60
+echo "KEY after $(python3 tools/code_reach.py file_archive_org_puzzles scan | tail -1)"
 echo "::endgroup::"
 exit $rc
