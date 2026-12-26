@@ -181,12 +181,13 @@ jobs:
         name: Run this shard's scripts side by side
         env:
           PROBE: ${{ inputs.tier_probe }}
-          ALONE: ${{ github.event_name == 'workflow_dispatch' }}
+          ALONE: "true"
         run: |
           bash tools/cache_bg.sh wait restore facts
           touch "$RUNNER_TEMP/restored"
           export CT_SOLVED="$HOME/.cache/cryptic-teacher/solved"
           python3 tools/code_facts.py warm   # once, and not in each of the scripts that ask
+          if [ "$SHARD" = 0 ]; then node -e 'const t = require("./tools/ci_shards.js").tiers(); for (const k of ["fast", "corpus"]) for (const f of t[k]) console.log("TIER " + k + " " + f)'; fi
           part=fast
           if [ "$ALONE" = true ]; then part=alone; SHARDS=$((SHARDS - 1)); fi   # tests.yml, which has the last one, runs too otherwise
           if [ "$PROBE" = true ]; then part=all; fi
