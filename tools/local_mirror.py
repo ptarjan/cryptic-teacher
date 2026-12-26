@@ -10,7 +10,9 @@ one "<item>/<edition dir>" a line when that edition's folder (and its saved read
     "dir" (exists, not listed), "listed" (every file of the folder is here) or "gone" (not on the share: from
     then on it reads as absent). A read error there is never answered, so its unit keeps waiting.
   - "Gale crosswords" is beside the share's root. Of it the copier fetches only one-page PDFs by name (Mephisto, Jumbo,
-    TLS): it appends such a unit's rel ("mephisto:GALE_x.pdf") to the ready file, and the unit runs. Any other unit that
+    TLS): it appends such a unit's rel ("mephisto:GALE_x.pdf") to the ready file, and the unit runs. It does so only in the
+    pass it makes at its start, so such a unit also runs once its page is here (one copied later, when asked for by name,
+    is never marked). Any other unit that
     reaches a file not here, or lists a folder there, waits; a folder listing is answered only once <ready>.got says
     "listed" of "!gale-crosswords/<folder>" (TLS/Fetched: every name is here, the uncopied ones as unreadable files).
   - Fetches and the Trove and Nation units wait while the copy is in use; so do Listener pages, never marked ready.
@@ -36,6 +38,8 @@ GALE = "!gale-crosswords"
 #: cite (file_archive_org_puzzles.CITED_NEAR_DAYS, 10) and the issues printing its solutions (HOST_REACH, 11). The
 #: copier brings one a round trip in plan order: unasked, no unit got past its first missing neighbour (12-23).
 REACH = 11
+#: The one-page PDFs' rel prefixes and their folders of "Gale crosswords" (tools_local/media_copy.py PDFS).
+PDF_FOLDERS = {"mephisto": "Mephisto", "jumbo": "TimesJumbo", "tls": "TLS"}
 
 _STATE = {"path": None, "at": 0.0, "ready": set(), "got": {}, "wants": {}, "wants_at": 0, "sig": None}
 _KEYS = {}
@@ -145,6 +149,21 @@ def _gone(rel):
     return any("gone" in _STATE["got"].get("/".join(parts[:n]), ()) for n in range(1, len(parts) + 1))
 
 
+def _page_here(rel):
+    """Whether `rel` is a one-page PDF's unit whose page is on this PC: a file is renamed into place whole, and an uncopied
+    page's placeholder has no "%PDF" to read."""
+    kind, _, name = rel.partition(":")
+    top = os.environ.get("CT_DOWNLOADS")
+    if kind not in PDF_FOLDERS or not name or "/" in name or not top:
+        return False
+    page = os.path.join(os.path.dirname(os.path.abspath(top)), "Gale crosswords", PDF_FOLDERS[kind], "Fetched", name)
+    try:
+        with io.open(page, "rb") as f:
+            return f.read(4) == b"%PDF"
+    except OSError:
+        return False
+
+
 def waits(unit):
     """Whether `unit` must wait for the copy."""
     if not path():
@@ -158,7 +177,7 @@ def _waits(unit):
     if unit.get("kind") == "fetch" or unit.get("paper") in ("trove", "nationmag"):
         return True
     ready = _STATE["ready"]
-    if any(rel not in ready for rel in (unit["rel"], *(unit.get("needs") or ()))):
+    if any(rel not in ready and not _page_here(rel) for rel in (unit["rel"], *(unit.get("needs") or ()))):
         return True
     return not all(_satisfied(*w) for w in _STATE["wants"].get(_key(unit), ()))
 

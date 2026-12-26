@@ -1,4 +1,4 @@
-"""On a partial PC copy a one-page Gale PDF's unit runs once the copier marked it ready; everything else of "Gale crosswords"
+"""On a partial PC copy a one-page Gale PDF's unit runs once the copier marked it ready or its page is here; everything else of "Gale crosswords"
 still waits, and TLS/Fetched may be listed only once the copier says every name is there."""
 import os
 import sys
@@ -32,6 +32,18 @@ def missed(f, *a):
 units = [unit(r) for r in ("mephisto:GALE_FP1.pdf", "mephisto:GALE_FP2.pdf", "tls:GALE_EX1.pdf", "GM2500195201.pdf", "rejoin:9")]
 units += [unit("tls:GALE_EX1.pdf", "trove"), unit("tls:GALE_EX1.pdf", "nationmag"), unit("tls:GALE_EX1.pdf", kind="fetch")]
 assert lm.ready_only(units) == [units[0], units[2]]
+
+# a page copied after the copier's own pass is never marked: its being here is enough
+jumbo = base / "Gale crosswords" / "TimesJumbo" / "Fetched"
+jumbo.mkdir(parents=True)
+late = unit("jumbo:GALE_J1.pdf")
+assert lm.waits(late)
+(jumbo / "GALE_J1.pdf").write_bytes(b"%PDF-1")
+assert not lm.waits(late)
+(jumbo / "GALE_J2.pdf").write_bytes(b"")
+(jumbo / "GALE_J3.pdf").symlink_to(base / "Gale crosswords" / ".awaited.not-copied")
+assert lm.waits(unit("jumbo:GALE_J2.pdf")) and lm.waits(unit("jumbo:GALE_J3.pdf"))
+assert lm.waits(unit("GALE_J1.pdf")) and lm.waits(unit("jumbo:GALE_J1.pdf", "trove"))
 
 (tls / "GALE_EX1.pdf").write_bytes(b"%PDF-1")
 (base / "Gale crosswords" / ".not-copied").touch(mode=0)
