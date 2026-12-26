@@ -18,7 +18,7 @@
 # What it backfills, in priority order (the planner, tools/prereset_plan.py,
 # sets the queue; explicit hand requests in tools/data/burn_requests.json come
 # first, then the recent tier below, then the rest as listed):
-#   0. Recent tier, owner 10-20: "puzzles newer than a year should go first".
+#   0. Recent tier, the owner's rule: "puzzles newer than a year should go first".
 #      Queued puzzles dated within 365 days of today: never-annotated ones
 #      first, newest date first, then that tier's redo/backlog work, newest
 #      first. Everything older keeps the order below behind it.
@@ -47,9 +47,8 @@
 
 set -uo pipefail
 # A closed pipe must never end the burn. Its output goes through a tee into
-# tools/burn_log.py; on 11-08 04:30 a deploy took that pipeline down first and
-# the burn's next echo died of SIGPIPE ("plugin cryptic-prereset: exited -13"),
-# skipping the EXIT trap. Trapped, a broken write is an error message instead,
+# tools/burn_log.py; a deploy can take that pipeline down first, and the burn's next
+# echo then dies of SIGPIPE, skipping the EXIT trap. Trapped, a broken write is an error message instead,
 # and log_pipe_check reopens the pipeline. A trapped signal is reset to the
 # default in every program this shell starts, so their pipes behave as before.
 LOG_PIPE_LOST=0
@@ -268,18 +267,17 @@ WORKER_MODEL="$MODEL" WORKER_EFFORT="$ANNOTATE_EFFORT" WORKER_WRAP="nice -n 19"
 # While the rush is armed (tools/prereset_plan.py auto_rush: two or more manual resets
 # free, so the week's quota is to be spent flat out), each run is RUSH_MODEL's, Fable.
 # Rushing, memory is what binds (250 MB a run whatever the model), and an Opus run moves the
-# meter only ~0.3 pts per run-hour, so on 11-17 the burn sat at width 1 with ~15 points of the
-# week headed for expiry. Fable took the same wall time as Opus on the 30078 benchmark at
+# meter only ~0.3 pts per run-hour, so the burn can sit at width 1 with much of the
+# week headed for expiry. Fable takes the same wall time as Opus on the 30078 benchmark at
 # ~3x the cost (docs/APP.md), so it spends ~3x the quota per MB, and it is the annotator
 # Opus is graded against. Paced (no rush), each point is scarce, so runs stay ANNOTATE_MODEL.
 # Empty RUSH_MODEL turns this off. The choice is made at each launch and kept in
 # $RUNS/<id>.model for the fill's provenance (solve_applied).
-# 11-18: Paul, "And you can go back to opus". Opus/high was the best A/B arm ($0.45 a
-# puzzle, 100% pass), so RUSH_MODEL is opus and RUSH_AB defaults to 0 (no Fable arms):
-# every run is Opus. The Fable text above is why it was once the default.
-# Later 11-18, Paul: "Why opus high effort and not medium?" No rush run at opus/medium had
-# been logged, so RUSH_AB defaults to 1 again with tools/ab_arm.py ARMS opus/medium vs
-# opus/high; tools/ab_report.py compares them.
+# The owner's choice is Opus: opus/high was the best A/B arm ($0.45 a puzzle, 100%
+# pass), so RUSH_MODEL is opus and every run is Opus; the Fable text above is why it
+# was once the default. RUSH_AB defaults to 1 because the owner asked "why opus high
+# effort and not medium?" and no rush run at opus/medium had been logged:
+# tools/ab_arm.py ARMS is opus/medium vs opus/high, and tools/ab_report.py compares them.
 RUSH_MODEL="${RUSH_MODEL-opus}"
 # Rushing, a run at higher effort spends more of the expiring week for the same
 # 250 MB of memory, and thinks harder over the parse.
@@ -314,8 +312,8 @@ wave_width() {
   # One line when the width or its caps change, not at every checkpoint.
   # The width line is the planner's LAST stderr line: a throttled meter read (HTTP 429) puts
   # "note:" lines before it, and reading only the first line dropped it from the log for as
-  # long as the reads were throttled (12-04 20:20: the status stayed at "waiting: nothing may
-  # start right now · usage pace" while 40 bags ran).
+  # long as the reads are throttled, and the status stays at "waiting: nothing may
+  # start right now · usage pace" while bags run.
   wline=$(grep -m1 '^width ' "$err")
   key=${wline%% · *}
   # Printed when the width changes (its caps move with the load every minute). stderr: this
@@ -368,8 +366,8 @@ else
 fi
 
 # RESET_AT from $resets_in at epoch $1. For some minutes after the turnover the meter can still
-# read as the old window's (12-09 05:04: 77%, "resets in -0.1h"), which put the deadline in the past
-# and stopped the burn once its startup was done. A reset already past is a fresh week, as
+# read as the old window's ("resets in -0.1h"), which would put the deadline in the past
+# and stop the burn once its startup was done. A reset already past is a fresh week, as
 # prereset_plan.paced_need takes it: the next one is a week on, and OLD_WINDOW=1 says the percent
 # read with it is the old window's, so it neither ends the start as spent nor is the new landing.
 OLD_WINDOW=0
@@ -429,7 +427,7 @@ echo "$$" > "$LOCK/pid"
 # USR1 is the hot reload (tools/hot_reload.py), not a stop: see reload_burn. HUP
 # asks the same, but a burn started under track-job/deprioritize has SIGHUP
 # ignored (SigIgn 0x7), and a non-interactive bash cannot trap a signal that was
-# ignored when it started, so HUP did nothing there (10-23): USR1 is never ignored.
+# ignored when it started, so HUP does nothing there: USR1 is never ignored.
 RELOAD_ASKED=0
 WATCH_PID=""
 trap 'RELOAD_ASKED=1' USR1 HUP
@@ -469,9 +467,8 @@ LANDING_OK="${LANDING_OK:-90}"
 # New puzzles or answers on origin/master since the backlog was last read: commits that touch puzzles/
 # (or the cold-release rules, tools/solutions_wanted.py and tools/data/cold_hold.tsv: they free puzzles to solve)
 # other than the hinting's own. work_read marks where the reading stood ($RUNS/.work_seen: the sha; its
-# mtime is when), so it outlives a re-exec and the burn's end. 12-10 09:41-09:52: 200 puzzles filed at
-# 09:44 waited while the burn, with every slot free, sat in the blog re-check; and a burn that had
-# ended rested 30 minutes whatever arrived.
+# mtime is when), so it outlives a re-exec and the burn's end. Without it, newly filed puzzles wait
+# while the burn, every slot free, sits in the blog re-check, or rests after ending.
 WORK_SEEN="$RUNS/.work_seen"
 WORK_POLL_SECS=120       # how often origin is asked
 WORK_MIN_SECS=600        # the backlog (40 s of planning) is not read again within this long
@@ -531,8 +528,7 @@ weekly_now=""
 # reset) gives it room. A fire is the waiting here, and it survives what a
 # sleeping process would not: a deploy, a restart, an OOM kill. It is said in the
 # human log (fd 3, the plugin's log) on the first spent fire and then hourly, so
-# the log shows the burn waiting rather than dead (11-08: 14 silent hours read as
-# "the burn died").
+# the log shows the burn waiting rather than dead.
 SPENT_SAID="$RUNS/.spent_said"
 if [ -n "$weekly_now" ] && awk -v n="$weekly_now" -v e="$EXHAUSTED" 'BEGIN{exit !(n >= e)}'; then
   echo "weekly window is spent (${weekly_now}%) — nothing to do until it resets in ${resets_in}h"
@@ -815,7 +811,7 @@ handle_failed_run() {
 #
 # Launches are POOL_LAUNCH_GAP seconds apart, so the runs' setup and validators
 # do not all hit the CPU in the same second. 0.2s: at 5s, with ~4s of clue_bag work per
-# launch, a launch took ~9s and held in-flight at ~14 runs (12-03) at load 12 of 24 cores.
+# launch, a launch takes ~9s and holds in-flight at ~14 runs at load 12 of 24 cores.
 POOL_LAUNCH_GAP_US=$(awk -v s="${POOL_LAUNCH_GAP:-0.2}" 'BEGIN{printf "%d", s * 1000000}')
 # A checkpoint (pool_checkpoint) logs the meters, judges failures, re-reads the
 # width and re-plans the queue. It runs this often, and at once after any failed
@@ -826,7 +822,7 @@ POOL_SYNC_SECS="${POOL_SYNC_SECS:-3600}"
 # The longest the tree may go without reaching origin/master (sync_wave). Past
 # it, what will not publish is parked under refs/prereset-parked/ and the tree
 # moves anyway, so a stale copy of a gate cannot hold the burn on old code for
-# hours (10-13: 05:05-08:35, 16 annotations held by a check master had fixed).
+# moves anyway, so a stale copy of a gate cannot hold the burn on old code for hours.
 SYNC_STALL_SECS="${SYNC_STALL_SECS:-7200}"
 SYNC_OK_US=${EPOCHREALTIME/[.,]/}  # when the tree last reached origin/master
 SYNC_BEHIND=0                      # syncs in a row that left the tree behind
@@ -882,7 +878,7 @@ pool_session() {
 }
 # The last thing a run does: the second look's calls its landing will want (tools/second_look.py --ask), one short
 # call a puzzle that has such clues. A call waits for its start behind the machine's other work, up to 5 minutes
-# (12-24: 251 s), and made in the landing it kept a lane and the tree's moves waiting. Here it keeps neither, nor a
+# (251 s seen), and made in the landing it kept a lane and the tree's moves waiting. Here it keeps neither, nor a
 # slot (pool_session), and an exec adopts the run as any other. The landing judges the replies.
 pool_ask_looks() {   # id
   local f="/tmp/ct-prereset-$1" ids
@@ -931,7 +927,7 @@ pool_nothing_due() {
 
 # The launch's window answers are read beside this shell: the reads run at the lowest share of the CPU and the disk
 # (low_cpu.sh), so on a busy machine one takes from 25 s to over two minutes, and this shell, waiting for it, landed
-# nothing meanwhile (12-24: blocked in 26 of 29 samples, 23 finished runs in line for free lanes).
+# nothing meanwhile (finished runs queue for free lanes).
 # pool_ahead NAME N ID CMD...: 0 when CMD's answer for a window with ID in it is in hand (AHEAD_WIN its ids, AHEAD_OUT
 # the output, AHEAD_RC the status), 1 while it is being read, and the launch then asks again (pool_launch's 2). With
 # nothing in flight there is nothing to keep waiting: it waits.
@@ -987,7 +983,7 @@ COLD_HELD_TTL=600   # a kept answer is asked again after this many seconds (a so
 pool_cold_held() {
   local id="$1" k
   # A held answer is kept for COLD_HELD_TTL only: a puzzle solved by the nightly, a hand fill or a pull after the
-  # window was read stayed "held" for the whole run (12-16 times-2950: all 30 answers filed, skipped "no answers yet").
+  # window was read would stay "held" for the whole run.
   [ "${COLD_HELD[$id]:-0}" != 1 ] || [ $(( EPOCHSECONDS - ${COLD_HELD_AT[$id]:-0} )) -lt "$COLD_HELD_TTL" ] || pool_cold_forget "$id"
   if [ -z "${COLD_HELD[$id]:-}" ]; then
     pool_ahead cold 400 "$id" tools/low_cpu.sh python3 tools/prereset_plan.py --cold-held-many || return 2
@@ -1004,7 +1000,7 @@ pool_cold_held() {
 
 # A run that ends has changed its puzzle's answers (a cold solve filed them, a hand fill landed): the kept "held"
 # answer for $1 is stale. Left in place it made the launch skip "no answers yet" a puzzle the run itself had
-# solved and annotated (12-16 times-2950, times-2856), when its later reread made the withheld record stale and
+# solved and annotated, when its later reread made the withheld record stale and
 # the planner rightly queued it again. The next launch asks again. So with whether it is a tail: no whole puzzle is,
 # and one solved whole whose one doubted answer is sent back is one now, for a bag.
 pool_cold_forget() {
@@ -1100,15 +1096,14 @@ pool_launch() {
   case "$pfile" in */clues_only/*|clues_only/*)
     [ "$WAVE_WHAT" = Annotate ] || { echo "  [$id] held as clues alone, no puzzle file to backfill, skipped"; return 1; } ;;
   esac
-  # Cold solves are held (owner 12-10, prereset_plan.cold_hold): no run STARTS a solve of a puzzle
+  # Cold solves are held (the owner's rule, prereset_plan.cold_hold): no run STARTS a solve of a puzzle
   # without all its answers unless it is a hand request or the release rule lets it go. A conversation
   # that began with a solve and a finished fill finish. First of the checks, and answered from a window
   # (pool_cold_held): a held id costs no process, and pool_held_tick drops them from the queue at once.
   [ "$cold" = 0 ] &&
     { echo "  [$id] skipped: no answers yet, so its solution is awaited (cold solves are held)"; return 1; }
   # The nightly's own unit for this puzzle is running (its lock is held): it
-  # buys the annotation, so the burn does not buy it a second time (12-05
-  # timesjumbo-445, annotated by both at once). The daily skips the burn's
+  # buys the annotation, so the burn does not buy it a second time. The daily skips the burn's
   # in-flight puzzles the same way (daily_update.sh, burn_has_in_flight).
   [ "$DRY_RUN" != 1 ] && pool_refused "$id" nightly &&
     { echo "  [$id] skipped: the nightly is annotating it now"; return 1; }
@@ -1138,8 +1133,8 @@ pool_launch() {
   # a stuck reading cannot stall the burn: worker count is untouched, launches
   # are just spaced out while it hurts.
   # The hold is a status, not a wait (2: nothing was launched, the caller goes on with its turn and asks again
-  # at the next), so minutes of it keep neither finished work nor the cloud's results waiting (12-24: 44 of
-  # them, while this shell slept here). The bound counts from the first hold, across those returns.
+  # at the next), so minutes of it keep neither finished work nor the cloud's results waiting. The bound
+  # counts from the first hold, across those returns.
   if awk -v max="${POOL_PSI_HOLD:-1}" '/^some/ { split($2, a, "="); hot = a[2] > max } END { exit !hot }' "$POOL_PSI_FILE" 2>/dev/null; then
     [ "$POOL_PSI_SINCE_US" != 0 ] || POOL_PSI_SINCE_US=${EPOCHREALTIME/[.,]/}
     [ $(( (${EPOCHREALTIME/[.,]/} - POOL_PSI_SINCE_US) / 1000000 )) -ge "${POOL_PSI_MAX_SECS:-300}" ] || return 2
@@ -1149,7 +1144,7 @@ pool_launch() {
   # A run whose filing compares the answers with the blog posts cached on the media disk
   # (apply_solution's last check, and annotate_check's own, every annotate run of a blog series)
   # is not bought while the disk is missing: the run could not file it, and nothing is saved
-  # without that comparison (12-14: four sessions polled the share and were parked). Not recorded: a later plan
+  # without that comparison (sessions poll the share and are parked). Not recorded: a later plan
   # queues it again once the disk is back. Puzzles that do not read the posts carry on.
   [ "$WAVE_WHAT" = Annotate ] && [ "$DRY_RUN" != 1 ] && [ ! -s "$RUNS/$id.fill" ] &&
     python3 tools/prereset_plan.py --media-held "$id" 2>/dev/null &&
@@ -1237,8 +1232,8 @@ bag_rule() {
 
 # Whether the pool running now bags its tails: Annotate, and the shape-rule
 # backfills, whose puzzles are hinted with a clue or two on the shape redo list
-# (290 puzzles / 317 clues for wordplay.anagramCharade, 11-03): one session each
-# paid ~28k tokens of fixed cost for ~3.5k of work. A field backfill (a note or
+# (290 puzzles / 317 clues for wordplay.anagramCharade): one session each
+# pays ~28k tokens of fixed cost for ~3.5k of work. A field backfill (a note or
 # a sentence added in place to every clue) is not a tail's work and runs alone.
 # The fields a bag backfills, one clue at a time (the validator warns clue by clue what it lacks:
 # annotate_check.field_due). Not messages: its warning is the puzzle's (a preamble device), which a
@@ -1256,7 +1251,7 @@ pool_bags() {
   [ "$DRY_RUN" != 1 ] || return 1
   [ "$WAVE_WHAT" = Annotate ] && return 0
   [ -n "$(bag_field)" ] && return 0
-  # The blog re-check: 1-3 clues a puzzle, ~7.3k tokens a clue alone (11-03), bagged like a tail.
+  # The blog re-check: 1-3 clues a puzzle, ~7.3k tokens a clue alone, bagged like a tail.
   [ "$WAVE_WHAT" = "Re-check against its blog:" ] && return 0
   case "$WAVE_WHAT" in "Backfill wordplay.unchecked for") return 1 ;; "Backfill wordplay."*) return 0 ;; esac
   return 1
@@ -1272,7 +1267,7 @@ pool_bags() {
 # Whether $1 is a tail by the index (clue_bag.py --tails), from one python start per window of
 # 400 queued ids rather than one per launch: a leader that is no tail bags nothing (bag_of
 # returns just [leader]), so the Annotate launcher need not start clue_bag.py (~3 s, serial,
-# at every launch: 12-03 it held in-flight at ~14 runs) to learn that. 2 when it is not known yet.
+# at every launch holds in-flight at ~14 runs) to learn that. 2 when it is not known yet.
 declare -A TAIL_OF=()
 pool_is_tail() {
   local id="$1" k
@@ -1296,7 +1291,7 @@ pool_bag() {
     local any=()
     # A shape bag shrinks to the free slots, this one among them: a bag of 30
     # clues when the whole list left is 30 holds one slot while the rest idle
-    # (11-03 11:33-11:49, one bag of 30 puzzles at width 14). Not Annotate's: its
+    # (one bag of 30 puzzles at width 14). Not Annotate's: its
     # whole puzzles fill the other slots.
     local free=$(( ${wide:-1} - $(pool_live) ))
     [ "$free" -ge 1 ] || free=1
@@ -1317,12 +1312,12 @@ pool_bag() {
     [ "$held" = 0 ] || return 0
     # One puzzle's tail on its own is still a bag for every kind but Annotate (a whole puzzle
     # is its own session's worth): the view, the one write and the one check cost far fewer turns
-    # than a solo run reading, checking and editing the file (blog re-check, 11-03).
+    # than a solo run reading, checking and editing the file.
     [ "$(wc -l <<<"$ids")" -gt 1 ] || [ "$(bag_rule)" != annotate ] || return 0
     [ -n "$ids" ] || return 0
     due=$(awk '{n += $2} END {print n + 0}' <<<"$ids")
     # Nothing due on any of them (the leader awaits its preamble, or its listed clues have no
-    # published text): a session would only park it again (11-03: nation-3403, listener-93).
+    # published text): a session would only park it again.
     [ "$due" -gt 0 ] || [ "$(bag_rule)" = annotate ] || return 1
     awk '{print $1}' <<<"$ids" >"$RUNS/$id.bag"
     # Every bag gets the same turn budget from its clue count (tools/bag_turns.py).
@@ -1340,8 +1335,8 @@ pool_bag() {
 
 # Take the ids listed in file $1 out of the queue past queue[at]. One grep over the whole
 # tail, never one per queued id: the queue holds ~50k ids and a fork each took 30 minutes
-# per bag on a loaded box (10-17 06:49 to 07:20), during which the pool reaped and
-# committed nothing.
+# tail, never one per queued id: the queue holds ~50k ids and a fork each takes 30 minutes
+# per bag on a loaded box, during which the pool reaps and commits nothing.
 pool_unqueue() {
   local rest=("${queue[@]:$((at + 1))}") kept=()
   [ ${#rest[@]} -eq 0 ] || mapfile -t kept < <(printf '%s\n' "${rest[@]}" | grep -vxFf "$1")
@@ -1400,7 +1395,7 @@ pool_rc() {   # id
   case "$POOL_RC" in ''|*[!0-9]*) POOL_RC=1 ;; esac
 }
 # Whether another landing may start its checks. One that waits for its turn to commit (on_commit_turn) holds no
-# lane: with the lanes all in that line, the next ones' checks began only when the turn was over (12-24). Up to
+# lane: with the lanes all in that line, the next ones' checks begin only when the turn is over. Up to
 # three times the lanes are under way in all.
 pool_lane_free() {
   local p busy=0
@@ -1573,9 +1568,8 @@ pool_plan_due() { [ "$(pool_plan_key)" = "$POOL_PLAN_KEY" ] || POOL_REPLAN_DUE=1
 # a background subshell (which runs functions, as `timeout` cannot), while this
 # shell keeps the pool topped up at the width already in force and lands what
 # finishes. Past POOL_PLAN_SECS the subshell and everything under it are killed
-# and the queue keeps its order: 10-14 17:23-17:38 a re-plan sat on
-# .git/ct-rows.sqlite writes with swap full while nothing was launched, and the
-# pool drained from 17 runs to 0. sqlite rolls a killed writer back.
+# and the queue keeps its order: a re-plan stuck on .git/ct-rows.sqlite writes
+# with swap full launches nothing, and the pool drains to 0. sqlite rolls a killed writer back.
 POOL_PLAN_SECS="${POOL_PLAN_SECS:-600}"
 POOL_PLAN_POLL="${POOL_PLAN_POLL:-1}"
 pool_replan() {
@@ -1585,7 +1579,7 @@ pool_replan() {
   f=$(mktemp "${TMPDIR:-/tmp}/ct-prereset-plan.XXXXXX") || return
   POOL_LAND_HOLD=0  # the tree moves once this is over: what finishes meanwhile is landed
   # A USR1 waits (reload_due) for the plan to end: an exec now would orphan the planner, and a plan
-  # killed for a reload was minutes of CPU thrown away and begun again (12-24: 15 of 26).
+  # killed for a reload is minutes of CPU thrown away and begun again.
   POOL_PLAN_BUSY=1
   key=$(pool_plan_key)  # of the tree the planner reads: it does not move until the plan is over
   printf '%s\n' "${queue[@]:$at}" >"$f.in"
@@ -1618,8 +1612,7 @@ pool_replan() {
     # backlog holds it again: --backlog reads every file written since the
     # index (prereset_plan.fresh_rows), so a puzzle annotated here reads as
     # annotated and a failed one stays out through the ledger, until its
-    # puzzle is repaired (10-14: quiptic-71/166/230/321, repaired after their
-    # runs failed, waited for the next run).
+    # puzzle is repaired.
     if [ "$POOL_PLANNED" = 1 ]; then
       for id in "${queue[@]:$at}" "${POOL_RUNS[@]}" $(cat "$RUNS"/*.bag 2>/dev/null) $(cloud_ids) ${POOL_WAITING[@]+"${POOL_WAITING[@]}"}; do held[$id]=1; done
       mapfile -t blocked < <(python3 tools/failed_inputs.py skipped annotate solve)
@@ -1721,9 +1714,9 @@ pool_replan() {
   rm -f "$f" "$f.in" "$f.wait" "$f.new" "$f.out" "$f.done" "$f.rc" "$f.secs" "$f.back" "$f.held" "$f.why" "$f.early" "$f.early.tmp"
   POOL_PLAN_BUSY=""
 }
-# The held ids leave the queue in one go when the hold or its release list changes (owner 12-10: the
-# cold hold left ~3,000 held ids in the queue, which the launch skipped one at a time until the hourly
-# re-plan). The signature is the
+# The held ids leave the queue in one go when the hold or its release list changes: held ids left
+# in the queue (thousands, under the cold hold) are skipped by the launch one at a time until the
+# re-plan. The signature is the
 # release state file (solutions_wanted.refresh writes it) and the three files that hold the rules (the
 # hold list tools/data/cold_hold.tsv among them); a start
 # or a reload leaves it empty, so the first tick after either drops what the hold now keeps. The drop is
@@ -1816,15 +1809,15 @@ pool_kill_tree() {
   kill -CONT "$1" 2>/dev/null
   for p in $kids; do pool_kill_tree "$p"; done
   # A python under load can sit on the TERM (or a timeout wrapper wait on it):
-  # 11-04 re-plans ran 855-1142s on a 600s limit. Whatever is left is killed.
+  # re-plans run far past a 600s limit. Whatever is left is killed.
   ( sleep 5; kill -KILL "$1" $kids 2>/dev/null ) >/dev/null 2>&1 &
 }
 # While a re-plan runs: free slots filled up to the width already in force.
 # Not at the first plan (no width yet), past the deadline, or once a run failed
 # this interval while the weekly meter is at EXHAUSTED: after_wave stops the
 # run then. A failure below it is the puzzle's own, so the pool goes on. It used
-# to stop at any failure, and a re-plan lasts up to POOL_PLAN_SECS: 10-15 the
-# pool sank from 7 runs to 2 through one, at a planned width of 6-8.
+# to stop at any failure, and a re-plan lasts up to POOL_PLAN_SECS, so the
+# pool sank far below its planned width through one.
 pool_topup_room() {
   local w
   [ ${#WAVE_FAILED_IDS[@]} -eq 0 ] && return 0
@@ -1850,7 +1843,7 @@ pool_yield_due() {
 POOL_HOLD=0          # 1 while the pool drains or stops: nothing new starts
 # Whether runs are in flight and every task stalls on memory (PSI full avg10 over
 # mem_pressure.HOT_PSI): nothing new starts then, for as long as it lasts. pool_launch's own
-# wait gives up after POOL_PSI_MAX_SECS and launched into a room that had stopped (12-04). With
+# wait gives up after POOL_PSI_MAX_SECS and launches into a room that has stopped. With
 # nothing in flight the pressure is not ours to end, and that bounded wait is all there is.
 pool_pressed() {
   [ ${#POOL_RUNS[@]} -gt 0 ] &&
@@ -1927,7 +1920,7 @@ pool_checkpoint() {
 #   $3   1 to re-plan the queue's order at every checkpoint
 # Returns non-zero when the run should stop: the deadline, or after_wave said so.
 # Either way no new run starts and the ones in flight finish and are handled.
-# Each burn checkpoint measures its own annotate cost (owner 10-20, "hill climb on the
+# Each burn checkpoint measures its own annotate cost (the owner: "hill climb on the
 # cost"): one ledger row for the window since the last, and the wake rule over the
 # ledger (tools/annotate_ledger.py). Code only, no model call. Detached, niced and
 # time-boxed so it can neither hold the pool nor fail the burn.
@@ -1935,7 +1928,7 @@ ledger_tick() {
   [ "$DRY_RUN" = 1 ] && return 0
   ( setsid nice -n 19 timeout 600 python3 "$REPO/tools/annotate_ledger.py" record \
       </dev/null >>"${CT_MAIN_CHECKOUT:-$REPO}/.prereset.debug.log" 2>&1 & ) 2>/dev/null || true
-  # A new GitHub security alert wakes the room (owner 10-23); the script gates itself
+  # A new GitHub security alert wakes the room; the script gates itself
   # to once an hour. Same detached, niced, time-boxed shape.
   ( setsid nice -n 19 timeout 120 python3 "$REPO/tools/security_alert_watch.py" \
       </dev/null >>"${CT_MAIN_CHECKOUT:-$REPO}/.prereset.debug.log" 2>&1 & ) 2>/dev/null || true
@@ -2139,8 +2132,8 @@ footprint_hold() {
   esac
   FOOT_LANE=1 LOOK_WIDTH=1
   case "${wide:-}" in ''|*[!0-9]*) return 0 ;; esac
-  # The floor's 0 is no planner's width, so it does not stand until the next checkpoint (12-24: a dip kept the
-  # pool at 0 for 10 minutes, a re-plan among them): over the floor again, the width is asked for at once. So it is
+  # The floor's 0 is no planner's width, so it does not stand until the next checkpoint (a dip would keep the
+  # pool at 0): over the floor again, the width is asked for at once. So it is
   # when the hours open.
   if [ "$why" = closed ]; then
     POOL_FOOT_HAND=${hand:-1}
@@ -2287,14 +2280,14 @@ run_pool() {
     for (( n = 0; n < POOL_LANES * 2; n++ )); do [ -n "$(pool_finished)" ] || break; pool_reap; done
     local launched=0 tried=0 launch_rc=0
     while [ "$stop" = 0 ] && pool_room && ! pool_pressed && ! reload_due; do
-      # A reload asked (reload_due) is taken at the loop top: 12-10 a long run of skips never got there,
-      # and the reload that would have dropped them waited for the skips to end.
+      # A reload asked (reload_due) is taken at the loop top: a long run of skips would never get there,
+      # and the reload that would drop them would wait for the skips to end.
       # A pause made during the fill (each launch can wait minutes) stops it here.
       [ "$tried" = 0 ] || ! past_deadline || break
       tried=$((tried + 1))
       # A skip is no launch: it starts nothing, so it neither fills a slot nor counts toward the 8
-      # (12-10: with ~3,000 held ids in the queue, 294 skips and 8 starts in 7 minutes, each commit
-      # waiting behind 8 skips and each skip a python start). What ended meanwhile is
+      # (with thousands of held ids in the queue, each commit would
+      # wait behind 8 skips, and each skip is a python start). What ended meanwhile is
       # seen to at once (pool_finished), then the loop goes on past the skips.
       pool_launch "${queue[$at]}"; launch_rc=$?
       [ "$launch_rc" -ne 2 ] || break   # held for memory, or its reads are not in: asked again next turn
@@ -2302,7 +2295,7 @@ run_pool() {
         launched=$((launched + 1))
         at=$((at + 1))
         # What has ended is seen to between launches, not after the pool is full: at a
-        # width of 117 the fill took ~20 min (12-03: no commit for 8 min).
+        # width of 117 the fill takes ~20 min).
         [ "$launched" -lt 8 ] || [ -z "$(pool_finished)" ] || break
       else
         at=$((at + 1))
@@ -2369,7 +2362,7 @@ run_pool() {
 # with the queue where the old one stopped. Nothing in flight is stopped or
 # run again.
 # tools/burn_log.py is here too: its filter only restarts on a re-exec, so a change to it
-# alone moved the tree but left the old filter warning (11-12 23:40, a fixed false alert).
+# alone would move the tree but leave the old filter warning.
 SHELL_FILES=("$REPO/tools/prereset_backfill.sh" "$REPO/tools/puzzle_worker.sh"
   "$REPO/tools/cloud_lane.sh" "$REPO/tools/claude_session.sh" "$REPO/tools/alert.sh" "$REPO/tools/claude_path.sh"
   "$REPO/tools/burn_log.py")
@@ -2408,7 +2401,7 @@ reexec_self() {
   SHELL_SUM=$(shell_sum)
 }
 # --- hot reload ----------------------------------------------------------------
-# owner 10-18: "I hate wait queue cycles... kill hup them." Two triggers, as for
+# The owner's rule: "I hate wait queue cycles... kill hup them." Two triggers, as for
 # tools/edition_queue.py (tools/hot_reload.py): `kill -USR1` this shell (the pid
 # whose command line is `. "$0"`; HUP too, but track-job starts the burn with
 # SIGHUP ignored, which bash cannot trap, so USR1 is the one that works), or the
@@ -2491,7 +2484,7 @@ sync_attempt() {
 # of one conflicting (see partial_replay there), so nothing is lost.
 #
 # A commit the waiting batch holds already (--sync-target) is passed over: each sync offered all of
-# them again, one fetch from GitHub each (12-09: 57 commits, 75 s with nothing launching, at each
+# them again, one fetch from GitHub each, with nothing launching meanwhile, at each
 # of 65 reloads and syncs). The last is still offered, so a batch whose flusher died gets another.
 # A batch origin moved under names no sync target until the first offer has replayed it: asked again then.
 publish_commits() {
@@ -2562,7 +2555,7 @@ sync_tree() {
 # source-correction tables: merge=json-keys in .gitattributes) and ships with
 # their puzzle's commit are dirty at nearly every sync, so reset --keep and
 # sync_tree_around_dirty keep the tree's copy whole and the rows origin added
-# never arrive (12-05: 49 live redo rows here, 443 on master). Once the tree has
+# never arrive. Once the tree has
 # moved, each such file is merged per row with origin's, from the version both
 # started from (tools/merge_held_rows.py): origin's additions and removals
 # arrive, the tree's own edits stay, in the redo list only those of a puzzle whose
@@ -2618,8 +2611,8 @@ json_unchanged() {
 # under tools/data/; the worker commits only those (puzzle_worker.sh), so an
 # edit a run made to tracked CODE (tools/*.py, say) is neither published nor
 # put back. Left in the tree, it makes every sync_tree refuse once origin
-# changes the same file, and the burn stops reaching origin (genius-263's
-# tools/hidden_messages.py, 10-13). The burn does not publish code: the edit is
+# changes the same file, and the burn stops reaching origin.
+# The burn does not publish code: the edit is
 # saved as a patch under $PRERESET_SHELF for someone to land with tests, put
 # back as HEAD has it, and said out loud. Only files origin/master changed are
 # shelved, the ones reset --keep would refuse on. Fails, touching nothing, when
@@ -2662,8 +2655,7 @@ shelve_code_edits() {
 #
 # Derived tables origin's own jobs regenerate (OWNED_BY_ORIGIN) are left out too:
 # a long-lived tree rebuilt them from the inputs it started with, and committing
-# them reverted what origin pushed since (ac3108cc360 held 7 such files as of
-# 12:31, clobber_guard refused it and every sync failed, 10-19). A run may write
+# them reverts what origin pushed since (clobber_guard refuses such a commit and every sync fails). A run may write
 # them for its own reading; they are never published from here. The blog facts
 # are now the puzzles/*/*/*.blog sidecars (tools/blog_store.py), outside the
 # tools/data/ that publish_shared_data adds, so they are never published here
@@ -2674,10 +2666,10 @@ publish_shared_data() {
   # A sharded ledger's old one-file form (tools/sharded_table.py SHARDED) is
   # never published: a tree that synced across the split while a run had it
   # modified kept it as a stray, and this step re-added the 1.6 MB file
-  # (cd05aba, 11-20). Every row of it is in the shards, so it is removed here.
+  # and this step would re-add the 1.6 MB file.
   # The repair queue's one file (tools/shape_queue.py LEGACY) goes only once its
   # folder is there: before the data move it is still the live list.
-  # source_answer_wrong's (12-07) was committed rows and all: a commit still editing it is folded into the
+  # source_answer_wrong's was committed rows and all: a commit still editing it is folded into the
   # shards where it replays (tools/push_puzzle_commit.sh legacy_table_resolve).
   # A run in flight across the split filed rows in the stray that no commit holds: those move to the shards first.
   if [ -f tools/data/source_answer_wrong.json ] && [ -d tools/data/source_answer_wrong ]; then
@@ -2713,7 +2705,7 @@ sync_wave() {
   # kept after a cut-off: its puzzle, the clues-only file its solve removes, and
   # shared data under tools/, which publish_shared_data has just committed.
   # A tree-wide checkout holds index.lock for seconds, so a run staging then
-  # failed on every retry (genius-177, 10-17): taken in turn with them.
+  # failed on every retry: taken in turn with them.
   # Named from `diff --name-only` (fsmonitor-aware), not `checkout -- .`: that read the whole
   # 110k-file index and stat'd the tree on every wave, ~180 MB/min of disk reads.
   local _mod=()
@@ -2822,7 +2814,7 @@ drop_failed() {
       # blip) says nothing about the puzzle, and its conversation is still good:
       # failed_inputs refuses it as transient (exit 3), and then the session is
       # KEPT, so the next start resumes it (worker_put_back) rather than buying
-      # the puzzle again (10-12..16: 59 repeat starts were fresh conversations).
+      # the puzzle again.
       out=$(python3 tools/failed_inputs.py record annotate "$id" --reason \
         "$(grep -v '^[[:space:]]*$' "/tmp/ct-prereset-$id.txt" | tail -8 | tr '\n' ' ')")
       rc=$?
@@ -2879,10 +2871,9 @@ finished_puzzle() {   # id what status again requeue
 }
 
 # The shape rules drain as one pool, not one pool each. Each rule's own list,
-# less what the bags already took, held 0-7 puzzles (11-03 11:04-11:52: 18 rule
+# less what the bags already took, held 0-7 puzzles, and the first launch's bag (clue_bag.py --any-listed, 30
 # pools, 8 empty), and the first launch's bag (clue_bag.py --any-listed, 30
-# clues) took all of them, so each pool ran one bag at a time: 1.12 runs in
-# flight on average against a width of 10.1, with 1,041 puzzles still listed
+# flight on average against a width of 10, with 1,041 puzzles still listed
 # across the rules. So the first shape rule's queue is every listed puzzle not
 # already in flight, $1's own first, then each rule's in key order, and the
 # rules after it this round find nothing left. Each puzzle keeps the rule that
@@ -2991,10 +2982,9 @@ ANNOTATE_PROMPT="Annotate the crossword @ in this repo, whose clues and answers 
 python3 "$REPO/tools/build_annotate_prompt.py"
 
 # Rounds: Annotate, the field and shape backfills, the blog re-check, and then
-# Annotate again while the deadline is ahead. A burn used to make one pass:
-# 11-03 09:2x an Annotate pool that bailed on a bad width (37fb42e60bc, fixed in
-# 3eb60373a36) left 35,142 puzzles queued, and the burn spent the rest of the
-# week's window on backfill lists a bag or two long, never coming back to them.
+# Annotate again while the deadline is ahead. With one pass only, an Annotate pool
+# that bails leaves the queue unworked while the burn spends the rest of the week's
+# window on backfill lists a bag or two long, never coming back to it.
 while :; do
 # Reordered at every checkpoint (pool_interval_start). A stop here still runs
 # the backfills below, which stop at once if it was the deadline.
@@ -3035,7 +3025,7 @@ for ((; field_i < ${#fields[@]}; field_i++)); do
   nums=$(python3 tools/backfill_fields.py ids "$field")
   # A puzzle this field's run already answered "nothing to change", its puzzle and the rules unchanged since,
   # is not asked again (tools/asked_nothing.py): the list names it for as long as a clue lacks the field, and
-  # the burn bought the same answer at every start (12-10: independent-12429, `features`, five runs).
+  # the burn would buy the same answer at every start.
   if [[ $field != wordplay.* && -n $nums ]]; then
     # shellcheck disable=SC2086  # $nums is a list of puzzle ids
     nums=$(python3 tools/asked_nothing.py filter "$field" $nums | tr '\n' ' ')
@@ -3056,8 +3046,8 @@ for ((; field_i < ${#fields[@]}; field_i++)); do
     at=0
   elif [[ $field == wordplay.* && $field != wordplay.unchecked ]] && [ "$at" -lt ${#queue[@]} ]; then
     # ...but held to the same filter as $nums: a queue carried across re-execs from
-    # before the filter (11-03 10:41: 176 of wordplay.anagramCharade's, none with a
-    # clue on the shape list) is no tail to clue_bag.py, so every one of them ran
+    # before the filter (a whole rule's puzzles with no
+    # clue on the shape list) is no tail to clue_bag.py, so every one of them runs
     # alone at ~18k tokens a clue. Kept: what the list holds, and a conversation
     # already under way (its sid file).
     mapfile -t kept < <(printf '%s\n' "${queue[@]:$at}" | python3 tools/backfill_fields.py kept "$RUNS")
@@ -3082,7 +3072,7 @@ unset CT_BACKFILL_FIELD
 # the run fixes ours where the blog is right and files why ours stands where it
 # is not (tools/data/blog_disagree/), which takes the clue off the list.
 # Re-planned when the phase starts, so tonight's filed rows count. The comparison reads the whole
-# corpus (9 minutes on 12-10, every slot empty), so a round repeats it only BLOG_EVERY_SECS after the
+# corpus (9 minutes, every slot empty), so a round repeats it only BLOG_EVERY_SECS after the
 # last list was drained, and it is dropped when puzzles or answers land meanwhile.
 BLOG_SWEPT="$RUNS/.blog_swept" BLOG_EVERY_SECS="${BLOG_EVERY_SECS:-21600}"
 if [ "$POOL_PHASE" != blog-recheck ] &&

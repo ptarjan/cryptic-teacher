@@ -27,8 +27,7 @@
 # per-puzzle step below (set aside, put back, failed, finish) runs once per
 # puzzle still listed there, each puzzle validated on its own and all that
 # validated committed together as one "Annotate N puzzles: ..." commit
-# (worker_commit_batch; 10-17, Paul: origin was flooded with a commit per
-# puzzle), and a puzzle that fails costs only itself: it is left out of the
+# (worker_commit_batch: a commit per puzzle floods origin), and a puzzle that fails costs only itself: it is left out of the
 # batch. worker_bag_ids lists them.
 #
 # What stays the caller's is only scheduling: which ids, when, how many at
@@ -232,7 +231,7 @@ worker_put_back() {   # id what notefile sidfile
 # Before a cold solve of id $1 is paid for: a clues-only puzzle whose clue list
 # no grid can hold (tools/clues_only.py implausible: an OCR'd light lost or
 # doubled) can only end "no single grid holds these answers", after the whole
-# solve (10-08..12: grid-search failures were 4.5% of the burn's spend). So it
+# solve (grid-search failures were 4.5% of the burn's spend). So it
 # is recorded against its inputs instead of run. 0 when it was recorded and
 # must not be launched.
 worker_implausible() {   # id
@@ -245,11 +244,11 @@ worker_implausible() {   # id
 }
 
 # Before an annotate session for id $1 is paid for: a puzzle whose clue text
-# belongs to another puzzle than its answers (tools/clue_answer_fit.py: 11-16,
-# eleven Sunday Times files each cost a session before it withdrew with "every
+# belongs to another puzzle than its answers (tools/clue_answer_fit.py: each such
+# file costs a session before it withdraws with "every
 # clue is from a different puzzle") is recorded against its inputs instead of
-# run. The refusal needs the clues to show a NEIGHBOUR's answers (12-03: showing
-# few of their own parked 1,267 old puzzles whose clues fit). The reason names
+# run. The refusal needs the clues to show a NEIGHBOUR's answers (showing
+# few of their own would park old puzzles whose clues fit). The reason names
 # clue_answer_fit.py, so a fix to it releases the record; --judged, and it also
 # releases itself when the puzzle's file is refetched. 0 when it was recorded and must not be launched.
 worker_misfiled() {   # id
@@ -262,8 +261,8 @@ worker_misfiled() {   # id
 }
 
 # Before an annotate session for id $1 is paid for: a scan-read puzzle whose grid is not half-turn
-# symmetric (a white cell read as black at an edge, so a light is short; 12-05 about 33 sessions
-# withdrew with "the stored grid is wrong") is recorded against its inputs, held for #cryptic-desktop's
+# symmetric (a white cell read as black at an edge, so a light is short; such a run
+# withdraws with "the stored grid is wrong") is recorded against its inputs, held for #cryptic-desktop's
 # scan fix (tools/grid_halfturn.py). --judged: the correction of the grid (tools/grid_halfturn.py mend,
 # or the reread) changes the puzzle's hash and releases it. 0 when it was recorded and must not be launched.
 worker_gridcut() {   # id
@@ -428,16 +427,16 @@ worker_annotate() {   # id log sidfile task [note] [fill]
 # The one line that says why output $1 failed, for logs and the solve ledger.
 # An applier verdict (tools/apply_solution.py: "REJECTED — N problem(s)" over
 # an indented list) gives its FIRST problem and how many more: the list puts
-# answers before definitions, so its last line read "no definition given" for
-# a solve that had left a third of the grid unanswered (genius-41: 16 of 28,
-# 10-13), and the burn's log blamed the definitions. Anything else gives its
+# answers before definitions, so its last line reads "no definition given" for
+# a solve that left much of the grid unanswered. Anything else gives its
+# last non-blank line.
 # last non-blank line, as before.
 #
 # The lines of a check's output (annotate_check, apply_annotations) that say what stopped a
 # write, for an alert: each apply_annotations refusal (its header and the errors listed under
 # it, up to six, to the blank line), and the last line of each Python traceback, which names
-# no apply_annotations line (book-27016, 12-07: a ValueError out of mend_clues; the alert showed
-# only the validator's preview and nobody could tell what had refused the hints).
+# no apply_annotations line (a ValueError out of mend_clues would otherwise show
+# only the validator's preview, and nobody could tell what had refused the hints).
 worker_refusal_lines() {   # file
   awk '
     /^apply_annotations/ { on = 1; n = 0 }
@@ -616,8 +615,8 @@ worker_apply() {   # id fill log verdict sidfile [notefile]
   else
     echo "the run finished without writing a fill to $fill at all" >"$verdict"
     # The reason is the run's real cause (timeout, quota, refusal, turns), read
-    # from its output by tools/solve_feedback.py; its last line of chatter said
-    # "GUESS: none" for ~90 puzzles (10-10..13). A transient cause matches
+    # from its output by tools/solve_feedback.py; its last line of chatter is often just
+    # "GUESS: none". A transient cause matches
     # failed_inputs.TRANSIENT, so the record below refuses it.
     noreason=$(python3 tools/solve_feedback.py why-no-fill "$log" 2>/dev/null)
   fi
@@ -646,12 +645,12 @@ worker_apply() {   # id fill log verdict sidfile [notefile]
 
 # Whether a refused cold solve (verdict $3) is worth resuming instead of
 # discarding, and if so the note to resume it with, written to $5. Two
-# refusals waste a whole solve over a few minutes' work (10-08..12):
+# discarding, and if so the note to resume it with, written to $5. Two
+# refusals waste a whole solve over a few minutes' work:
 #   - no fill at all (2.2% of the burn's spend): the run stopped without
 #     writing one, so the next solve started from nothing;
 #   - a fill refused only for entries it left out or counted wrong (a
-#     definition 1.7% of the burn's spend, then 12-03 an answer: azed-2578
-#     27-down, azed-2144, tls-1616, listener-4's 3-letter HYA for 4 lights):
+#     definition 1.7% of the burn's spend, then an answer):
 #     the rest placed, a field or an answer short.
 # Once per conversation (the .mended mark beside its sid file), and only for a
 # conversation that still exists to resume: a second refusal is recorded as
@@ -688,7 +687,7 @@ worker_mendable() {   # id fill verdict sidfile notefile
 # Whether hints that did not land on an accepted fill (annotate_check STOPPED,
 # verdict $3) go back to their conversation instead of being thrown away with
 # the fill: usually one clue's fault, and a fresh run buys the whole solve and
-# every other hint again (nation-3447, 10-12). Once per conversation, sharing
+# every other hint again. Once per conversation, sharing
 # worker_mendable's mark. 0 when the note was written to $5.
 worker_mend_hints() {   # id fill verdict sidfile notefile
   local id="$1" fill="$2" verdict="$3" sidfile="$4" notefile="$5" mark="${4%.sid}.mended"
@@ -715,7 +714,7 @@ worker_mend_hints() {   # id fill verdict sidfile notefile
 # The series folder is the id's part before its last "-" (series.parse_id,
 # puzzle_paths.series_folder), so it is spelled out: a `*` there matches
 # each of the ~66k untracked puzzles/<id>/ shim folders too, and `ls-files -o`,
-# `status` and `clean` then open every one, ~2 s of CPU a call against
+# ~0.02 s. A bare-number id keeps the wildcard.
 # ~0.02 s (10-15). A bare-number id keeps the wildcard.
 puzzle_spec() {
   case $1 in
@@ -826,8 +825,7 @@ worker_in_turn() {   # command...
 # One git command that rewrites the index (a checkout, a reset --keep, which on
 # this tree's index run for seconds) taken in turn with the runs' stage and
 # commit. Unlocked, the sync's tree-wide checkout held index.lock long enough to
-# fail genius-177's stage on all five tries (10-17 12:26, with the retries then
-# sleeping 8s in all). For callers NOT holding ct-index.lock: it waits on a
+# fail a sibling's stage on all five tries. For callers NOT holding ct-index.lock: it waits on a
 # fresh fd, 7, and goes ahead after five minutes rather than deadlock.
 under_index_lock() {
   local lock
@@ -854,8 +852,7 @@ worker_salvage() {
   [ -n "$p" ] && [ -s "$p" ] && cp -p "$p" "$dir/puzzle.json"
   runs=$(worker_runs_root 2>/dev/null)
   # The session id is kept even when the run wrote nothing else: a run that exits cleanly with no
-  # annotation left no trace, and its transcript is the only way to say why (12-04: 451 of 453 such
-  # records had nothing to read).
+  # annotation leaves no other trace, and its transcript is the only way to say why.
   for p in "$runs"/*/"$id.sid"; do [ -s "$p" ] && worker_sid "$p" >"$dir/session"; done
   if [ -n "$(ls -A "$dir")" ]; then
     for p in "$runs"/*/"$id.fill"; do [ -s "$p" ] && cp -p "$p" "$dir/fill.json"; done
@@ -880,8 +877,7 @@ discard_puzzle() {
     alert "$WORKER_JOB could not put back $1's rows of tools/fetch_puzzle.py after discarding it; the sweep at the end of the run may carry rows its file does not show."
 }
 # Wait out a held index.lock, and take over one nobody holds. The rule for a
-# stale one, and the incidents behind it (10-17: an empty lock with no git alive
-# left four puzzles uncommitted until removed by hand), are in tools/index_lock.sh,
+# stale one, and why, are in tools/index_lock.sh,
 # which tools/nightly_worktree.sh shares. Nothing else ever clears it, and every
 # stage and commit after it fails the same way. Callers hold ct-index.lock,
 # so no sibling run's git is the one waited on. Without a lock path (a stubbed
@@ -904,7 +900,7 @@ clear_stale_index_lock() {
 }
 # Drop each puzzle's source_clue_wrong rows its file does not show or that
 # correct nothing, before they are staged: CI's tests/test_source_answer_wrong.py
-# refuses them after the commit landed (telegraph-19919 13-across, 11-21).
+# refuses them after the commit landed.
 drop_bad_clue_rows() {   # id...
   python3 tools/discard_clue_rows.py "$@" >&2 || true
 }
@@ -955,9 +951,9 @@ worker_commit() {   # subject paths...
   # the next run's commit under that run's name. Only a held lock is retried.
   # The commit names its pathspecs (git's --only form), so whatever else is
   # staged in the shared index, a sibling's file that a git outside
-  # ct-index.lock put there (10-17: azed-2778 swept into book-12035), is never
+  # ct-index.lock put there, is never
   # in this commit.
-  # 10-17: `-- <paths>` takes the WORKING-TREE content of those paths, and the
+  # `-- <paths>` takes the WORKING-TREE content of those paths, and the
   # shared correction tables (tools/data/*.json) hold every sibling session's
   # rows there, so puzzle B's rows landed in puzzle A's commit. The commit now
   # comes from the index alone: stage_puzzle(s) put the puzzle files in it
@@ -979,7 +975,7 @@ worker_commit() {   # subject paths...
     echo "worker: not committing ${#stray[@]} staged puzzle file(s) outside $subject: ${stray[*]:0:5}" >&2
     git reset -q -- "${stray[@]}" >&2
   fi
-  # Said to the room too: 12-10 464 commits went out without their ftcryptic-00 correction rows, unnoticed.
+  # Said to the room too: otherwise commits go out without their correction rows, unnoticed.
   local big=0
   python3 tools/check_file_sizes.py --staged --unstage >&2 || big=$?
   [ "$big" != 1 ] ||
@@ -987,8 +983,8 @@ worker_commit() {   # subject paths...
   for try in 1 2 3 4 5; do
     out=$(git commit -q -m "$(printf '%s\n\n%s%s' "$subject" "${body:+$body$'\n\n'}" "$(python3 tools/provenance.py trailer)")" 2>&1) && { ok=1; break; }
     rc=$?
-    # A git killed by a signal (10-17: exit 135, SIGBUS, three finished puzzles
-    # left staged, said nothing) most likely had a pack or the index replaced
+    # A git killed by a signal (SIGBUS leaves finished puzzles staged and says
+    # nothing) most likely had a pack or the index replaced
     # under its mmap by a gc elsewhere; the same commit a few minutes later
     # landed. Tried again, still under ct-index.lock, three tries in all.
     if [ "$rc" -gt 128 ]; then
@@ -1002,7 +998,7 @@ worker_commit() {   # subject paths...
   done
   if [ "$ok" = 0 ]; then
     # -q hides "nothing to commit", so a refusal can arrive with no words at all
-    # (10-17: the alert for azed-2778 ended at its colon). Say what is known.
+    # (an alert would end at its colon). Say what is known.
     [ -n "$out" ] || out="git commit exited $rc and said nothing; status of $*: $(git --no-optional-locks status --porcelain -- "$@" 2>&1 | tr '\n' ' ')"
     # push_puzzle_commit.sh would find HEAD already on origin and exit 0, so a
     # refused commit has to stop here or the log says "committed".
@@ -1031,10 +1027,9 @@ worker_commit() {   # subject paths...
 # fails; the puzzle is then parked like any other.
 # The answers kept off the run's file include a misread printed answer the run
 # corrected, which the write refuses without its source_answer_wrong row
-# (times-2592, 12-08: ORAN for OBAN), and a hint explains the clue as the run
+# (ORAN for OBAN), and a hint explains the clue as the run
 # corrected it, which the check refuses without its source_clue_wrong row, or the
-# setter's slip it filed (12-24: 122 of 164 reopened puzzles lost every hint over
-# that); the discard before this took the rows out, so they are put back from
+# setter's slip it filed; without those rows a reopened puzzle loses every hint; the discard before this took the rows out, so they are put back from
 # $2.rows (worker_rows_aside) and committed with the file. A row whose entry does
 # not change in the commit stays out of it (own_rows.py), and stage_puzzle drops a
 # clue row the file does not show.
@@ -1322,7 +1317,7 @@ worker_await_preamble() {   # id entries
     if out=$(git add -A -- "${specs[@]}" 2>&1); then
       if git diff --cached --quiet -- "${specs[@]}"; then
         # Already marked: a sibling run of the same puzzle, picked before the
-        # mark landed, committed it first (11-01 nation-3403, sundaytel-2776).
+        # mark landed, committed it first.
         # Only the committed file's own mark says so.
         if git grep -q --cached '"awaitsPreamble": true' -- "$(puzzle_spec "$id")"; then
           index_unlock
@@ -1350,7 +1345,7 @@ worker_await_preamble() {   # id entries
 # A run the API refused outright ("safeguards flagged this message",
 # [reasoning_extraction]) is not a limit and not a bad puzzle: the conversation
 # itself is what is flagged, so resuming it flags again at once, every run, for
-# good (10-12: 13 runs, azed-1866/1869/1876, toughie-3351...). Its session, resume
+# good. Its session, resume
 # note, edits and fill are forgotten, so the next launch starts a fresh
 # conversation, and the caller must not treat it as a lockout to requeue and
 # resume. A fresh conversation (no resume note: the run was not a resume) that is
@@ -1392,9 +1387,9 @@ worker_flagged() {   # id notefile sidfile output [resumed]
 # permissions refuse git. So it runs `annotate_check.py <id> --withdraw`,
 # which leaves tools/_withdrawn_<id>.txt, and the harness puts the file back
 # (worker_withdraw). A run whose last words ask for a git command to undo its
-# edits is taken at its word the same way: genius-268 (10-13) rejected its own
-# run, was refused `git checkout`, and its 29 hints and guessed fills were
-# committed as "Annotate genius-268". Lowercase only, so an answer in a
+# edits is taken at its word the same way, or a run that rejected its own work and
+# was refused `git checkout` would have its hints and guessed fills committed.
+# Lowercase only, so an answer in a
 # confidence line (RESET, RESTORED) is not read as a request.
 worker_withdrawn() {   # id [output]
   local marker="tools/_withdrawn_$1.txt" asked
@@ -1644,7 +1639,7 @@ worker_mark_alone() {
   [ $# -eq 0 ] || python3 tools/reopen_answers.py --alone "$@" 2>/dev/null || true
 }
 # The two checks a sound bag passes whole, asked of all its puzzles in one process each: every python start
-# reads the corpus tables again, and a bag of 20 paid it 20 times a check (12-23: 1 s and more a puzzle).
+# reads the corpus tables again, and a bag of 20 would pay it 20 times a check (1 s and more a puzzle).
 # The same check of the same files, so a yes for all of them is a yes for each, and _worker_finish does not
 # ask again (WORKER_BAG_VALID, WORKER_BAG_WHOLE). Any other answer says nothing here: each puzzle is then
 # checked by itself, as a puzzle that is no bag's is, and its own errors go to its own fix run. A withdrawn
@@ -1683,8 +1678,8 @@ worker_bag_drop_all() {   # sidfile id...
 # (_fill_<id>.json, _patch_<id>.json, _withdrawn_<id>.txt...). Done with once
 # the puzzle is committed or discarded; a discard has salvaged them already
 # (worker_salvage). "_<id>." so cryptic-301 never matches cryptic-30111's.
-# Without this they waited for the sweep at the very end of a run, which a
-# burn that re-execs and gets stopped rarely reaches (2,427 of them, 10-14).
+# Without this they wait for the sweep at the very end of a run, which a
+# burn that re-execs and gets stopped rarely reaches.
 worker_clean() {   # id
   rm -f tools/_*_"$1".*
 }
@@ -1741,7 +1736,7 @@ _worker_finish() {
     worker_chain_end
     file=$(python3 tools/puzzle_paths.py "$id")
     # Only a preamble the puzzle lacks is wrong: no fix run can mend it (the run was told
-    # to stop), so the puzzle is held now instead of buying a second session (audit 10-30).
+    # to stop), so the puzzle is held now instead of buying a second session.
     wants=$(python3 tools/await_preamble.py "$id" --which) || wants=""
     if [ -n "$wants" ]; then
       discard_puzzle "$id"
@@ -1780,8 +1775,8 @@ _worker_finish() {
     declare -F on_fix_run >/dev/null && on_fix_run 1
     worker_annotate "$id" "$log" "$sidfile" "$fix" "$fix" || fix_rc=$?
     declare -F on_fix_run >/dev/null && on_fix_run 0
-    # The fix run may take the work back instead (genius-268, 10-13: the
-    # validator passed what the run had asked to revert, and it shipped).
+    # The fix run may take the work back instead (the validator can pass
+    # what the run asked to revert).
     if why=$(worker_withdrawn "$id" "$log"); then
       rm -f "$vlog"
       worker_withdraw "$id" "$why" "${sidfile%.sid}.fill"
@@ -1834,7 +1829,7 @@ _worker_finish() {
     # Wrong only in clues left blank, and nothing reopened them: the hints
     # that did validate ship, and the blanks stay pending (the deploy's rules:
     # a hole is queued, the puzzle indexes as unannotated). One clue no run
-    # can parse used to discard every other hint with it (nation-3405, 10-12).
+    # can parse must not discard every other hint with it.
     # Recorded against its inputs as a parked puzzle is, so the hole is not
     # bought again until a person changes the clue.
     if [ -z "$reopen" ] && worker_only_blanks "$id" "$vlog"; then
@@ -1927,8 +1922,8 @@ _worker_finish() {
   worker_chain_end
   if [ -z "$(git --no-optional-locks status --porcelain -- "$(puzzle_spec "$id")")" ]; then
     # A blog re-check that filed "ours stands" (blog_compare.py --keep) wrote tools/data/blog_disagree/ (a shard)
-    # and left the puzzle's file alone: that is the work, not a wasted run (11-03 12:25: 8 of 12 runs
-    # logged "nothing to change" and never committed their rows). Its rows ride out in the commit below.
+    # and left the puzzle's file alone: that is the work, not a wasted run, and
+    # its rows ride out in the commit below.
     blog_kept=0
     case "$what" in "Re-check against its blog"*) blog_kept=$(python3 tools/blog_compare.py --unshipped "$id" 2>/dev/null || echo 0) ;; esac
     if [ "${blog_kept:-0}" -gt 0 ]; then
@@ -1938,8 +1933,8 @@ _worker_finish() {
     else
     echo "$what $id produced no change"
     # A field backfill's answer "nothing to change" is recorded against the puzzle and the rules, so the
-    # field's list does not offer the puzzle again until one of them changes (tools/asked_nothing.py;
-    # 12-10: independent-12429's one clue was asked for `features` at every burn start, five paid runs).
+    # field's list does not offer the puzzle again until one of them changes (tools/asked_nothing.py),
+    # or the same paid run is bought at every burn start.
     # Not a run that stopped at its turn limit: that one never answered.
     case "$what" in
       "Backfill wordplay."*) ;;
@@ -1973,16 +1968,14 @@ _worker_finish() {
     fi
     # A shape-rule backfill that left the file as it was has declined every clue it was shown;
     # no _ann key was filed for them, so apply's done() never marked them tried and the rule
-    # queued the puzzle again (11-03: 6 of 7 no-change runs an hour were ddMissesWordplay's).
-    # Marked now, and the rows committed like any queue-only change (worker_commit_batch).
+    # queues the puzzle again. Marked now, and the rows committed like any queue-only change (worker_commit_batch).
     # Committed whenever the puzzle's rows differ from HEAD, not only when --mark-tried
     # marked one: apply's done() may have marked them during the run, and then nothing
-    # shipped them (11-03 12:07: 5 of 10 no-change marks never left the burn tree).
+    # else ships them.
     WORKER_ROWS_ONLY=""
     # An Annotate run that kept every queued clue's old hint (the checker refused each fix) marks
     # those rows tried too, so they count toward MAX_TRIES instead of going back to the model
-    # untried whenever the puzzle's inputs change (12-03: ~15% of annotate runs changed nothing,
-    # their rows never marked). Its commit then records the failure rather than clearing it.
+    # untried whenever the puzzle's inputs change. Its commit then records the failure rather than clearing it.
     local rows_op=--unshipped
     case "$what" in "Backfill wordplay."*) rows_op=--mark-tried ;; esac
     [ "$what" = Annotate ] && python3 tools/shape_queue.py --mark-tried "$id" >/dev/null 2>&1
@@ -2008,7 +2001,7 @@ _worker_finish() {
 
 # worker_commit_one's outcome for a puzzle, in one commit with the others that wait for the turn at the same time: a
 # commit and its push are ten python and git starts whether they carry one puzzle or eight, ~15 s in turn, so one by
-# one at most ~240 puzzles an hour landed (12-24). Whoever has the turn commits all that wait (worker_commit_batch, as
+# one at most ~240 puzzles an hour land. Whoever has the turn commits all that wait (worker_commit_batch, as
 # a bag's); each finds its own done when its turn comes. A commit that is refused is each one's own again.
 WORKER_COMMIT_MOST=16
 worker_commit_soon() {   # id what partial verdict pending
@@ -2158,7 +2151,7 @@ worker_commit_batch() {   # what
   if [ "${#named[@]}" -eq 1 ]; then subject="$what ${named[0]}"
   elif [ "${#named[@]}" -eq 0 ]; then subject="$what: queue rows of ${#ids[@]} puzzles, no puzzle file changed"
   else
-    # Git convention (Paul 10-20): a short subject, the ids in the body.
+    # Git convention, the owner's choice: a short subject, the ids in the body.
     subject="$what ${#named[@]} puzzles"
     WORKER_COMMIT_BODY="$(printf '%s' "${named[*]}" | fold -s -w 72)"
   fi

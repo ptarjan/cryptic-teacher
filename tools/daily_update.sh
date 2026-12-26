@@ -299,8 +299,7 @@ unit_wayback_privateeye() {
 }
 
 # --- The Times and the Telegraph, rebuilt from the blogs that solve them ---
-# Run in GitHub Actions now (Paul 2026-11-15: "Check every single thing we run regularly and
-# move them to ci if possible"): the fetches in .github/workflows/blog-fetch.yml, then the
+# Run in GitHub Actions: the fetches in .github/workflows/blog-fetch.yml, then the
 # parse, the grid rebuild and the filing in .github/workflows/blog-chain.yml, which keeps the
 # chains' own derivatives (parsed.jsonl, grids.jsonl, ...) in an actions/cache. The cache-sync
 # unit still lands the raw post caches on the media disk.
@@ -352,8 +351,8 @@ unit_ft() {
   return $rc
 }
 
-# Paul, 2026-10-15: "Zero jobs should ever be killed by timeouts. Don't make
-# timeouts longer fix the jobs to scale as our repo scales." A unit whose
+# The owner's rule: no job is ever killed by a timeout; jobs are fixed to scale
+# with the repo, not given longer limits. A unit whose
 # passes keep their progress takes the soft deadline tools/unit_queue.py sets
 # (tools/budget.py, a share of its limit): a long pass stops there cleanly,
 # stored as far as it got, and says the unit has backlog left, so the next
@@ -385,8 +384,7 @@ unit_progress_counts() {
 # A series that has stopped arriving, and the puzzles themselves. Daily.
 unit_checks() {
   # Each step's output is captured until it ends, so a run killed at its limit
-  # logged only its header (2026-10-15) and nobody could say which step it was
-  # in. One line per step, before it starts, names it.
+  # would log only its header. One line per step, before it starts, names it.
   # Each pass keeps its rows (tools/row_cache.py); past the unit's deadline one
   # stops with them stored (with_deadline, rc 0) and the steps left are put off
   # to the next tick, which goes on from there.
@@ -1149,17 +1147,16 @@ index_ready() {
     git diff --quiet "$(cat "$index_stamp")" HEAD -- tools/fetch_puzzle.py tools/series.py 2>/dev/null
 }
 # The full rebuild re-makes every row whenever the code a row reaches moves
-# (annotation.py, wordplay.py, ... ~10 commits a day), ~2000 CPU-s a time at
-# 63k puzzles (2026-10-24: 0 of 63,310 rows stored for master's code, the
-# rebuild 2h+ behind and never catching up). This tick reads only per-puzzle
+# (annotation.py, wordplay.py, ... many commits a day), ~2000 CPU-s a time at
+# 63k puzzles, so a rebuild on every change never catches up. This tick reads only per-puzzle
 # fields that fetch_puzzle.py writes (annotated, hasSolutions, awaitsPreamble,
 # unannotated, style), never the corpus-wide ratings, so it rebuilds in full
 # only when fetch_puzzle.py or series.py moved since the last FULL rebuild,
 # or that is a day old; otherwise --reindex-changed re-reads the puzzle files
 # newer than the index and keeps every other row. The "full" one is
 # --reindex-from-deploy: the deploy's index, all rows made by CI, with only
-# the puzzles changed since made here (the machine's full reindex moved to
-# CI, 2026-10-24); when that index is not this code's it re-reads the changed
+# the puzzles changed since made here (CI does the machine's full reindex);
+# when that index is not this code's it re-reads the changed
 # files and the next tick tries again. The stamp of the last full rebuild
 # is "$index_stamp.full".
 index_rebuild_mode() {
@@ -1386,8 +1383,8 @@ if [ -n "$kept" ] && [ -n "$burn_up" ]; then
   kept=""
 fi
 # New arrivals stay here, except one the burn already has a run on: it started
-# its run first, and a second annotation of the same puzzle only races it (12-05
-# timesjumbo-445). The burn skips the puzzles this job has running in the same way.
+# its run first, and a second annotation of the same puzzle only races it. The burn
+# skips the puzzles this job has running in the same way.
 # The burn's record of a run in flight is its log /tmp/ct-prereset-<id>.txt with
 # no /tmp/ct-prereset-<id>.rc yet (written when the run ends, removed at launch).
 burn_has_in_flight() {  # id
