@@ -10,6 +10,8 @@ with fewer rated puzzles than its floor says too little to rank.
 """
 from collections import Counter
 
+import site_words
+
 #: The thirds of a paper's rated puzzles, easiest first, and how many each needs to be compared.
 THIRDS = ("easiest", "middle", "hardest")
 MIN_THIRD = 60
@@ -24,11 +26,8 @@ TIE = 0.06
 #: What each enjoyment word says, as the picker's tooltip and the label pages put it.
 JOY_MEANING = {"loved": "much more than most", "liked": "more than most",
                "average": "about as much as most", "mixed": "less than most"}
-#: What the app's popups say (ladder.js NICE_CLUE and PICK_CLUE); the page
-#: shows the marks as they look there, and tests/test_enjoyment_page.py holds the
-#: two to one wording.
-NICE_SENTENCE = "A witty clue with no wasted words, or one where every word is both definition and wordplay"
-PICK_SENTENCE = "Singled out by two or more solvers commenting on the puzzle, or by Cracking the Cryptic"
+#: What the app's popups say; the page shows the marks as they look there.
+NICE_SENTENCE, PICK_SENTENCE = (site_words.tips()[k] for k in ("nice", "pick"))
 
 
 def praise(counts):

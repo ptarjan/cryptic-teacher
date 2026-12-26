@@ -98,23 +98,9 @@ same("fetch_puzzle.with_blog_facts' body", fp(body_edit("fetch_puzzle", "with_bl
 same("indicator_keys.clue_pairs' body", fp(body_edit("indicator_keys", "clue_pairs")))
 same("the row cache's cached_map", fp(body_edit("row_cache", "cached_map")))
 moved("annotation.whole_answer, which a page calls itself", fp(body_edit("annotation", "whole_answer")))
-import app_tables
-real_source = app_tables.source
-app_src = real_source()
-
-def app_fp(text):
-    app_tables.source = lambda: text
-    try:
-        return pc.fingerprint()
-    finally:
-        app_tables.source = real_source
-
-same("app.js with a comment added", app_fp(app_src + "\n// a comment\n"))
-same("app.js with browser code added", app_fp(app_src + "\nfunction unused() {}\n"))
-first = app_tables.ladder(app_src)[0][0]
-moved("app.js with a rung label changed", app_fp(app_src.replace(f'{first}: "', f'{first}: "X', 1)))
 Z = "0" * 40
 moved("a table the page reads", fp(blob_of={"tools/data/clue_types.json": Z}))
+same("the app's source", fp(blob_of={"web/app/ladder.js": Z, "web/app/index.js": Z}))
 # The two lexicons every "daily blog-facts" commit rewrites: a page's own
 # checks cover them (page_cache PER_ENTRY, OPAQUE), so they re-render nothing.
 same("the indicator lexicon, re-matched per stored page",

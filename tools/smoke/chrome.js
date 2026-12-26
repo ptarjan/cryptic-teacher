@@ -3,7 +3,6 @@
 // Part of tools/smoke_test.js: required in order, on the harness' shared object.
 "use strict";
 const T = require("./harness");
-const { SERIES_BADGE } = require("../../web/app/badges.js");
 const { FULL, ROOT, SLICE, assert, fs, path, pp, registry, stripTags } = T;
 // --- letter pattern strip: one box per cell, checked vs unchecked marked ---
 const patHTML = () => registry["hint-pattern"].innerHTML;
@@ -104,16 +103,17 @@ if (SLICE.i === 0) {
   }
 }
 
-// --- every series in the index must have a badge in app.js ---
+// --- every series in the index must have a badge ---
 {
   // The badge names which paper a row is from, for every series: the Guardian
   // is not a default, and an unbadged row reads as one nobody got round to
   // labelling.
-  const badged = Object.keys(SERIES_BADGE);
+  const badged = Object.keys(global.CRYPTIC_INDEX.series || {});
+  assert(badged.length > 3, "the index names its series: " + badged.length);
   const indexSeries = [...new Set((global.CRYPTIC_INDEX.puzzles || [])
     .map((p) => p.series || "cryptic"))];
   indexSeries.forEach((s) => assert(badged.includes(s),
-    `series '${s}' has a badge in app.js's SERIES_BADGE`));
+    `series '${s}' has a name and a blurb in the index's series`));
 
   /* --- a push notification says WHICH PAPER, and there is still one table ---
 
@@ -125,12 +125,12 @@ if (SLICE.i === 0) {
      temptation is a second list of papers in the Worker — the list that would
      still say five the night a sixth arrives. Instead the paper is carried in
      puzzles/index.json, which the fan-out already fetches, written there by
-     tools/fetch_puzzle.py out of tools/series.py. That makes the index and
-     SERIES_BADGE two views of the same fact, written from opposite ends, so
+     tools/fetch_puzzle.py out of tools/series.py. That makes `papers` and
+     `series` two views of the same fact, written from opposite ends, so
      what is checked here is that every series the index names can be badged.
 
      One direction only. `papers` is derived from the puzzles actually on disk,
-     while a series is registered in tools/series.py and SERIES_BADGE before its
+     while a series is registered in tools/series.py and series_blurbs.json before its
      first puzzle is filed -- a new feed is wired up before it is first fetched.
      So a badge with no puzzles yet is the normal state, and only the reverse is
      a defect: a paper in the index with no badge to render ships a blank pill
@@ -140,7 +140,7 @@ if (SLICE.i === 0) {
     "puzzles/index.json carries a `papers` table: " + JSON.stringify(papers));
   const unbadged = Object.keys(papers).filter((s) => !badged.includes(s));
   assert(unbadged.length === 0,
-    "every series in index.json's `papers` has an entry in app.js's SERIES_BADGE; "
+    "every series in index.json's `papers` has an entry in its `series`; "
     + "unbadged: " + unbadged.join(",") + " (badged: " + badged.slice().sort().join(",") + ")");
 
   const CTNotify = require("../../sync/notify.js");

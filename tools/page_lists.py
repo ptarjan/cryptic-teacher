@@ -3,13 +3,12 @@
 Part of tools/build_seo_pages.py, which imports every name here.
 """
 
-import functools
 from datetime import date, datetime
 
-import app_tables  # the app's own sentence about each series
 import build_abbreviations  # one glossary, rendered into every page that shows it
 import clue_types  # the one list of clue types, their labels and blurbs
 import series as series_meta  # what each series IS; see tools/series.py
+import site_words
 from page_html import BASE, FOOTER, ROOT, breadcrumb_ld, esc, head, ld, masthead, site_url, solve_url
 from page_rows import datestr, display_number, kind, named, number_day, papers, position, row_date
 from page_badges import BADGE_KEY, diff_badge, difficulty_strip, joy_badge, series_badge
@@ -75,12 +74,6 @@ def type_key(puz):
     return list(seen.values())
 
 
-@functools.cache
-def series_blurbs():
-    """{series: the app's sentence about it}, read from app.js once per run."""
-    return app_tables.series_blurbs()
-
-
 def series_blurb(series, ps, books_listed=True):
     """The app's sentence about a series, as HTML, for a page listing the puzzles ps.
 
@@ -88,7 +81,7 @@ def series_blurb(series, ps, books_listed=True):
     the registry also holds books not acquired yet. The all-puzzles page,
     with books_listed False, gives only how many.
     """
-    text = series_blurbs().get(series)
+    text = site_words.series_blurbs().get(series)
     para = f"<p>{esc(text)}</p>" if text else ""
     if not series_meta.is_book(series):
         return para

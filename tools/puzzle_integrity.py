@@ -186,7 +186,6 @@ belongs in the fetcher or in a re-fetch, not in a repair pass over the files.
 
 import copy
 import hashlib
-import inspect
 import json
 import os
 import pickle
@@ -2831,13 +2830,10 @@ def published(files):
 
 
 def _fingerprint():
-    here = Path(__file__).resolve().parent
-    h = hashlib.sha1()
-    for name in ("clue_index.py", "series.py"):
-        h.update((here / name).read_bytes())
-    h.update(inspect.getsource(content_hash).encode())
-    h.update(inspect.getsource(date_of).encode())
-    return h.hexdigest()
+    """A hash of the code _summary() makes a stored row by and the data files it reads (row_cache.code_for), so a
+    comment, a docstring or a definition moved to another file re-reads none of the ~117k puzzles."""
+    import row_cache
+    return hashlib.sha1(row_cache.code_for("puzzle_integrity", "_summary").encode()).hexdigest()
 
 
 def cache_path(fp):

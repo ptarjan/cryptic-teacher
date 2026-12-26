@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 # Does /puzzles/ describe each series without counting it?
-# A series blurb with a count or puzzle number must be refused, the hub must
-# not print a series' puzzle total, and each series with enough rated puzzles
+# The hub must not print a series' puzzle total, and each series with enough rated puzzles
 # gets a difficulty strip whose median sits where its middle puzzle is.
 # Each series has a landing page at /puzzles/series/<series>/ that leads with
 # its newest puzzle ("today's No 29" only when it is dated today, else
@@ -28,19 +27,7 @@ def result(key, ok):
 
 
 import re
-import app_tables as A
 import build_seo_pages as B
-
-def refused(text):
-    try:
-        A.series_blurbs(f'  const SERIES_BADGE = {{\n    x: ["x", `{text}`],\n  }};')
-    except SystemExit:
-        return True
-    return False
-
-result("COUNT", refused("now near 5,200") and refused("past 12400"))
-result("GRID", not refused("a 13x13 grid, Penguin book 5 No 18"))
-result("APP", bool(A.series_blurbs()))
 
 ps = [{"series": "times", "number": i, "id": f"times-{i}", "date": "2025-01-01",
        "hasSolutions": True,
@@ -95,21 +82,18 @@ result("LEGEND", all(B.BADGE_KEY in pg for pg in (page, today, listing))
       and "Gentle, Moderate" not in page)
 result("YEARSTRIP", listing.count('class="chart strip"') == 1)
 result("HUBLINK", all(B.hub_link() in pg and "All papers" not in pg for pg in (today, listing)))
-import pathlib, series as S
+import pathlib
 src = __import__("builder_src").read(pathlib.Path(B.__file__).parent.parent)
 app = __import__("app_src").read(pathlib.Path(B.__file__).parent.parent)
 result("ONEWAY", src.count("def rating_badge(") == 1 and src.count('class="badge series"') == 1
       and src.count("harder than ") == 1
       and B.harder_than("${d.percentile}") in app and app.count("function ratingBadge(") == 1)
-chips = dict(re.findall(r'^\s{4}(\w+): \["([^"]*)"', app.split("const SERIES_BADGE = {", 1)[1]
-                        .split("\n  };", 1)[0], re.M))
 # Clue counts beside words (/learn/, /indicators/, /abbreviations/) come from
 # build_abbreviations.count_html() alone; a showcase note wears the app's
 # feature-tag look, not the coverage badge's.
 result("COUNTS", not re.search(r'class="muted[^"]*">\{[^}]*:,\}', src))
 result("NOTE", '<span class="badge feature">65 letters</span>' in B.hub_row(ps[0], "65 letters")
       and 'class="badge feature"' in app)
-result("CHIPS", bool(chips) and all(S.badge(k) == v for k, v in chips.items()))
 # A reprinting paper keeps its series page, listed by its reprint rows, each
 # linking to the original's answer page; a reprint of a puzzle without answers
 # is not listed.

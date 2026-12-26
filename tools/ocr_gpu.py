@@ -435,14 +435,15 @@ def serve():
 
 # ------------------------------------------------- the card: one model run at a time, across containers
 
-#: Switches, gate and packages of the card server, on the volume both containers mount (the GPU one read-only).
-BOX = Path(os.environ.get("CT_GPU_BOX") or "/data/home/.cache/ocr_gpu_1226")
+#: Switches, gate and packages of the card server, on the volume both containers mount (the GPU one
+#: read-only, and with CT_GPU_BOX naming its path there when its home is another).
+BOX = Path(os.environ.get("CT_GPU_BOX") or Path.home() / ".cache" / "corpus_queue" / "ocr_card")
 SITE = BOX / "site"  # onnxruntime-gpu and its CUDA wheels, pip install --target
 USE = BOX / "use.json"  # {"host", "port"}: units use the card server while it is there
 GATE = BOX / "gate.json"  # {"t", "why", "duty"}, written by `gate` every second
 CARD_OFF = BOX / "off"  # present: no worker, no unit asks
 DUTY_FILE = BOX / "duty"  # a number in (0, 1]: the pacing, read by `gate`
-OCR_OFF_UNTIL = Path("/data/home/.cache/corpus_queue/ocr_off_until")
+OCR_OFF_UNTIL = Path.home() / ".cache" / "corpus_queue" / "ocr_off_until"
 #: The voice talk flag (tools_local/memory_brake.py's SIGNAL and HOLD: a talk while its mtime is fresh).
 TALK = Path(os.environ.get("CT_TALK") or "/mnt/d/cryptic-archive/voice-talk")
 TALK_HOLD = 130

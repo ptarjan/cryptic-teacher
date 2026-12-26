@@ -198,18 +198,8 @@ function rungTemplateProse(src) {
   return out;
 }
 
-// The ladder, read off app.js's ordered LABELS map rather than copied here. The
-// map's key order is the ladder's order — app.js sorts by Object.keys(LABELS)
-// and tools/build_readme.py numbers README.md off the same map — so this file
-// cannot hold an order that disagrees with the app.
-const LADDER = (() => {
-  const block = /const LABELS = \{([\s\S]*?)\n    \};/.exec(appSrc);
-  if (!assert(block, "app.js still declares the ladder as `const LABELS = { … };`")) return [];
-  if (!assert(/const RUNG_ORDER = Object\.keys\(LABELS\);/.test(appSrc),
-      "the ladder's order is Object.keys(LABELS), not a second list beside it — "
-      + "a copy is what let the README publish an order the app had abandoned")) return [];
-  return [...block[1].matchAll(/(\w+):\s*"([^"]+)"/g)].map((m) => ({ key: m[1], label: m[2] }));
-})();
+// The ladder: the order of site_words.json's steps, which the index carries to the app.
+const LADDER = Object.entries(global.CRYPTIC_INDEX.words.steps).map(([key, label]) => ({ key, label }));
 assert(LADDER.length === 5, "the ladder has five rungs: " + LADDER.map((r) => r.key).join(", "));
 
 // An annotation's definitions, as clue text; `at` counts code points, so

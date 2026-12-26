@@ -1,32 +1,29 @@
 #!/usr/bin/env python3
-# Do the index's `series` and `words` say what tools/app_tables.py parses out of
-# the app? The app still has its own copy of both, so the two must not part.
+# Are the words the index carries (tools/data/series_blurbs.json and site_words.json) fit to show?
+# A blurb says what a series is like, never how many puzzles or issues it has: we hold part of
+# each archive, so a count describes our shelf, and a puzzle number goes stale.
 #
 #     python3 tests/test_index_words.py
-import json
-import os
+import re
 import sys
 
-os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import _path  # puts tools/ on sys.path
-import app_tables
 import series
+import site_words
 
+# A count or a puzzle number: three digits or more, or digits grouped by a comma.
+# Grid sizes (13x13) and a place in a book (No 18) stay writable.
+COUNT = re.compile(r"\d[\d,]*\d{2}|\d,\d")
 
-def data(name):
-    with open(f"tools/data/{name}.json", encoding="utf-8") as f:
-        return json.load(f)
-
-
-fails = []
-blurbs, words = data("series_blurbs"), data("site_words")
-if list(blurbs.items()) != list(app_tables.series_blurbs().items()):
-    fails.append("series_blurbs.json differs from SERIES_BADGE")
-if list(words["steps"].items()) != app_tables.ladder():
-    fails.append("site_words.json's steps differ from LABELS, order included")
-unknown = [k for k in blurbs if k not in series.SERIES]
-if unknown:
-    fails.append(f"series_blurbs.json names no such series: {unknown}")
+fails = [f"COUNT: the rule is wrong about {text!r}" for text, bad in (
+    ("now near 5,200", True), ("past 12400", True), ("a 13x13 grid, Penguin book 5 No 18", False))
+    if bool(COUNT.search(text)) != bad]
+blurbs = site_words.series_blurbs()
+fails += [f"series_blurbs.json: {k} says {m.group(0)!r}" for k, v in blurbs.items() if (m := COUNT.search(v))]
+fails += [f"series_blurbs.json names no such series: {k}" for k in blurbs if k not in series.SERIES]
+fails += [f"empty: {k}" for k, v in [*blurbs.items(), *site_words.ladder(), *site_words.tips().items()] if not v.strip()]
+if not blurbs or len(site_words.ladder()) != 5 or set(site_words.tips()) != {"lastPiece", "nice", "pick"}:
+    fails.append("a table is empty, or a step or tooltip the app shows is missing")
 
 print("\n".join(f"FAIL: {f}" for f in fails) if fails else "ok")
 sys.exit(1 if fails else 0)
