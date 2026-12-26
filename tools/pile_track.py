@@ -489,7 +489,7 @@ def alarms(state, now):
             line = (f"last worked on {local(max(pile.get('work', 0), pile.get('done', 0)))}" if pile.get("work") else
                     f"no work seen; it shrank before the count of {local(pile.get('fell'))}")
         elif at == "dark" and now - last_done(pile) >= DARK_IDLE and (
-                plan.owner == SITE or now - last_word(state) < FEED_STALE):
+                plan.owner == SITE or now - last_word(state) < FEED_STALE <= now - state.get("feed_since", now)):
             line = f"last finished one {local(last_done(pile))}; no record of the work between reaches the tracker"
         else:
             continue
