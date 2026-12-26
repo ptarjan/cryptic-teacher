@@ -242,6 +242,12 @@ check("the Listener article among a Saturday's titles", [1, None, None, 1],
                                           ["The Times Crossword 23,296", "Crossword 67 Miscellany"],
                                           ["Report on Listener Crossword No 3,890", "Listener crossword solution"],
                                           ["Times2 Crossword", "Listener crossword"])])
+# Gale's contents also name the article by its number and setter alone, or garble "Crossword".
+check("a Listener article titled by number and setter, or a garbled name", [1, 0, 0, 0, None],
+      [gd.listener_article(ts) for ts in (["The Times Crossword No 19,488", "No. 3307: Across the Divide by Phi"],
+                                          ["No 3405:25 Across by Psyche"], ["The Listener Crossworld 3855"],
+                                          ["The Listener Crossword No 4289 Popularity Contest"],
+                                          ["Solution to Listener Crossword No 3438 by Radix"])])
 check("the numbered Listener article first", 1, gd.listener_article(["Listener Crossword 3889", "Listener Crossword 3890"], 3890))
 check("the daily pick never takes it", None, gd.crossword("TTDA", ["The Listener Crossword 3890"]))
 # The Saturday Times' Jumbo cryptic: its own kind, picked beside the daily

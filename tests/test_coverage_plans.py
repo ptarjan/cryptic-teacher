@@ -23,11 +23,18 @@ assert not out & {("guardian", "post-held"), ("andlit", "form"), ("andlit", "ocr
 # A measured book is as long as it was measured, whatever a read numbered; an unmeasured one as long as proven.
 assert coverage.book_length(240, 300, 215, {292: {}, None: {}}, {214}) == 240
 assert coverage.book_length(None, 100, 90, {104: {}, None: {}}, {7}) == 104 and coverage.book_length(None, None, 0, {}, set()) == 0
-stages = {cls for cls, _ in page.STAGES}
 for plan in (*cp.PLANS.values(), *cp.PAPER.values()):
     assert plan.owner in cp.OWNERS and plan.owner not in plan.text, plan
-    assert plan.stage in stages and plan.state in cp.STATES and plan.text.endswith("."), plan
-    assert not re.search(r"\.py|\.sh|\bGale\b|OCR|ledger|Paul|desktop|subscri|paid", plan.text), plan.text
+    assert plan.stage in page.STAGES and plan.state in cp.STATES and plan.text.endswith("."), plan
+    # Every pile in the target has a kind to be counted under; only those out of it have none.
+    assert plan.kind in cp.KINDS if plan.state != "none" else plan.kind is None, plan
+# A kind is dated as one row, so its piles share a stage, a paper's own plan included.
+dated_by = {}
+for plan in (*cp.PLANS.values(), *cp.PAPER.values()):
+    assert dated_by.setdefault(plan.kind, plan.stage) == plan.stage, plan
+assert set(cp.KINDS) == set(dated_by) - {None} and len(cp.KINDS) <= 9
+for text in [p.text for p in (*cp.PLANS.values(), *cp.PAPER.values())] + [w for k in cp.KINDS.values() for w in k]:
+    assert not re.search(r"\.py|\.sh|\bGale\b|OCR|ledger|Paul|desktop|subscri|paid", text), text
 
 # The nightly ledger names a pile with no plan, so the room hears of it.
 led = {"at": "x", "series": {"times": {"filed": 1, "buckets": [
@@ -60,8 +67,12 @@ assert P.split([None, None, 3, 2, 1, None, None, None], {}).target == 3
 # The unread pages are dated by their own nightly fall, new downloads taken off.
 assert P.read_pace([("2026-12-01", 100), ("2026-12-02", 80), ("2026-12-03", 60), ("2026-12-04", 70)]) == 20
 assert P.read_pace([("2026-12-01", 10), ("2026-12-02", 30)]) == 0 == P.read_pace([])
-# A paper's bar is its target's stages, and each of its piles is told with its count.
-assert sum(page.split_stages(got)) == got.target
+# A paper's bar is its hinted and its kinds of work, and each of its piles is told with its count.
+assert sum(page.split_stages(got)) == got.target == got.hinted + sum(page.split_kinds("times", got).values())
+# A pile's own sentence shows only where it says more than its kind's.
+assert 'class="more"' not in page.pile_line(cp.PLANS["reread"], 3, page.NO_DATE)
+assert cp.PLANS["copy"].text in page.pile_line(cp.PLANS["copy"], 3, page.NO_DATE)
+assert cp.PAPER[("indysunday", "download")].text != cp.KINDS["download"].text
 told = page.pile_list("times", got, [0] + [None] * 5, "2026-12-26", {"reread": "2026-12-24"})
 assert told.count("last moved 24 Dec") == 1 and "cryptic-desktop" not in told, told
 assert [int(n) for n in re.findall(r"<b>(\d+)</b>", told)] == sorted(got.piles.values(), reverse=True), told

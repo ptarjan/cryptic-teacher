@@ -455,9 +455,13 @@ TIMES_CRYPTIC = re.compile(r"\btimes\W+" + CROSSWORD_OCR + r"\W*(puzzle\W*)?(no\
 #: crossword page (crossword() still rejects "listener" titles).
 LISTENER_KIND = "listener"
 #: Matcher version of that kind (own entry: the daily MATCHER is not moved).
-MATCHER[LISTENER_KIND] = 1
-LISTENER_ARTICLE = re.compile(r"\blistener\b.*\b(cross-? ?w[oa]rd|puzzle)|(cross-? ?w[oa]rd|puzzle).*\blistener\b",
-                              re.IGNORECASE)
+MATCHER[LISTENER_KIND] = 2
+LISTENER_ARTICLE = re.compile(r"\blistener\b.*\b(cross-? ?w[oa]rl?d|grossword|puzzle)|"
+                              r"(cross-? ?w[oa]rd|puzzle).*\blistener\b", re.IGNORECASE)
+#: A title that opens as the puzzle's own heading ("No. 3307: Across the Divide by Phi", "The Listener
+#: Crossword No 4289 ..."): its words are the puzzle's title, so LISTENER_NOT does not read them.
+LISTENER_HEADING = re.compile(r"\W*(no\.? ?[34]\d{3} ?:.*\bby\s+\S|"
+                              r"(the )?listener (cross-? ?w[oa]rl?d|grossword) (no\.? ?)?[34]\d{3}\b)", re.IGNORECASE)
 LISTENER_NOT = re.compile(r"report on|solution|winners|competition|champion\b|\bcontest|miscellany|"
                           r"today's weather|concise|quick", re.IGNORECASE)
 
@@ -465,7 +469,8 @@ LISTENER_NOT = re.compile(r"report on|solution|winners|competition|champion\b|\b
 def listener_article(titles, number=None):
     """The index into `titles` of the Saturday Times' Listener crossword
     article, or None: the one naming `number` first."""
-    cands = [i for i, t in enumerate(titles) if LISTENER_ARTICLE.search(t) and not LISTENER_NOT.search(t)]
+    cands = [i for i, t in enumerate(titles)
+             if LISTENER_HEADING.match(t) or LISTENER_ARTICLE.search(t) and not LISTENER_NOT.search(t)]
     if number is not None:
         cands.sort(key=lambda i: not named(number).search(titles[i]))
     return cands[0] if cands else None
