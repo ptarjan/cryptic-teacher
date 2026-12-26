@@ -17,7 +17,7 @@
    subscriber who only wants the Independent must not be woken for an Everyman
    and then have nothing to show. One puzzle per push, named in the payload.
 
-   Nothing in here is specific to crosswords; sync/worker.js is the caller. */
+   Nothing in here is specific to crosswords; sync/push.js is the caller. */
 import { HOUR } from "./common.js";
 
 const enc = new TextEncoder();

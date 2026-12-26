@@ -18,7 +18,7 @@ from collections import defaultdict
 
 import kv
 
-VOTE_TTL = 60 * 60 * 24 * 365  # sync/worker.js VOTE_TTL
+VOTE_TTL = 60 * 60 * 24 * 365  # sync/votes.js VOTE_TTL
 VERDICTS = ("up", "down")
 
 

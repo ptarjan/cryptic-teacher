@@ -6,7 +6,7 @@ entirely in localStorage — so a visitor who read one clue and left and one who
 filled the whole grid look identical from outside. app.js reports a handful of
 milestones instead (sync/events.js), and this counts them.
 
-The counting is a key listing. sync/worker.js stores each event as a KEY NAME
+The counting is a key listing. sync/counts.js stores each event as a KEY NAME
 with an empty value — `e:<date>:<event>:<random>` — so a count is a prefix list
 and no value is ever read. That is also the whole of what is stored: there is no
 address, no cookie, no id and no clock finer than the day anywhere in it, so
@@ -64,7 +64,7 @@ def main():
         if m:
             by_day[m.group(1)][m.group(2)] += 1
     # Since 2026-10-14 events are counted in a Durable Object and copied hourly
-    # into the one key `e:tally`, {day: {name: n}} (sync/worker.js). The old
+    # into the one key `e:tally`, {day: {name: n}} (sync/counts.js). The old
     # per-event keys above expire within 90 days; the two never overlap.
     if not args.file and any((k["name"] if isinstance(k, dict) else k) == "e:tally" for k in keys):
         out = kv.get_key("e:tally")
