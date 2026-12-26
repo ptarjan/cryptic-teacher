@@ -15,8 +15,67 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-26",
+  "check": "30 entries, 57 crossings, 0 conflicts, agrees with the 24 answers the paper printed",
+  "printed": {
+   "3-down": "ORCHID",
+   "4-down": "CHOUGH",
+   "7-down": "PASTORALE",
+   "8-down": "CASHPRIZE",
+   "9-across": "ALPACA",
+   "11-across": "SWITCH",
+   "13-across": "ADORER",
+   "14-down": "CHECKMATE",
+   "15-down": "ASSISTANT",
+   "16-down": "STILLROOM",
+   "17-across": "ALP",
+   "17-down": "ATE",
+   "18-down": "POD",
+   "19-across": "HESITATIONWALTZ",
+   "20-across": "END",
+   "21-across": "CHILLY",
+   "22-down": "ENDEAR",
+   "23-down": "MYSTIC",
+   "24-down": "SNORES",
+   "25-across": "TWENTYONE",
+   "26-across": "MATURE",
+   "27-across": "INVENTORY",
+   "28-across": "TENDON",
+   "29-across": "OSTRACISE"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "HOROSCOPE",
+    "sure": 98,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "OSIERS",
+    "sure": 96,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "PREVAILINGWINDS",
+    "sure": 98,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "BLOWNDOWN",
+    "sure": 96,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "FRYINGPAN",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +88,34 @@
    "clue": {
     "text": "A heaven-sent guide to the future?",
     "enumeration": "9"
+   },
+   "solution": "HOROSCOPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A heaven-sent guide to the future?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A heaven-sent guide to the future?",
+       "at": 0,
+       "note": "'heaven-sent' is taken literally: the guidance comes from the stars and planets in the sky, not from good fortune"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Heaven-sent' usually means luckily timed; here the forecast is drawn from the positions of heavenly bodies.",
+     "definitionFit": "An astrologer's forecast claims to read coming events from the positions of the stars and planets."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "heaven-sent"
+    }
    }
   },
   {
@@ -42,6 +129,34 @@
    "clue": {
     "text": "They are commonly seen in housewives' baskets",
     "enumeration": "6"
+   },
+   "solution": "OSIERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are commonly seen in housewives' baskets",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They are commonly seen in housewives' baskets",
+       "at": 0,
+       "note": "think of what the baskets are made from, not of the shopping carried in them"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'In' suggests groceries sitting in the basket, but these are in its very fabric, woven into the wickerwork.",
+     "definitionFit": "These willow shoots are woven to make wickerwork, so they are visible in any wicker shopping basket."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -56,7 +171,51 @@
     "text": "A mixed choir to many is a beauty of nature",
     "enumeration": "6"
    },
-   "solution": "ORCHID"
+   "solution": "ORCHID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a beauty of nature",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mixed",
+         "at": 2,
+         "note": "mixed means jumbled together, so the letters it describes are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "choir",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "many",
+       "at": 17,
+       "gives": "D",
+       "note": "D is the Roman numeral for 500, a large number"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A choir of men and women strikes many listeners as one of nature's lovely things.",
+     "walkthrough": "A 'mixed choir' is a real thing, one with both male and female voices, which disguises the instruction. Old clues often use 'many' for a large Roman numeral.",
+     "definitionFit": "This exotic flower is prized for its showy blooms, so it is one of nature's lovely things."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mixed"
+    }
+   }
   },
   {
    "number": 4,
@@ -70,7 +229,12 @@
     "text": "This crow ends with an exclamation of disgust, probably after contemplating his red legs!",
     "enumeration": "6"
    },
-   "solution": "CHOUGH"
+   "solution": "CHOUGH",
+   "annotationWithheld": {
+    "why": "This crow ends with an exclamation of disgust, probably after contemplating his red legs! Only the closing UGH is clued; no clue word gives the opening CHO, so the wordplay does not build the whole answer",
+    "clue": "This crow ends with an exclamation of disgust, probably after contemplating his red legs!",
+    "answer": "CHOUGH"
+   }
   },
   {
    "number": 5,
@@ -89,6 +253,33 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PREVAILINGWINDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In the days of sail these were skilfully utilised for steady progress",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In the days of sail these were skilfully utilised for steady progress",
+       "at": 0,
+       "note": "think of what drove a sailing ship along, and of the kind a captain could rely on to keep coming from one direction"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue sounds like it wants a piece of ship's equipment, but what the sailors used was the weather.",
+     "definitionFit": "Sailing ships planned their routes round the air currents that usually blow from one direction, which kept them moving steadily."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "utilised"
+    }
    }
   },
   {
@@ -108,6 +299,33 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BLOWNDOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Levelled by blast",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Levelled by blast",
+       "at": 0,
+       "note": "a blast can be a strong gust as well as an explosion, and levelled means knocked flat"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Blast' suggests a bomb, but a gust of air flattens things too.",
+     "definitionFit": "Something flattened by a gale has been knocked over by a powerful gust."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "blast"
+    }
    }
   },
   {
@@ -122,7 +340,12 @@
     "text": "A simple opera, partly spoken, with its origins in bygone days",
     "enumeration": "9"
    },
-   "solution": "PASTORALE"
+   "solution": "PASTORALE",
+   "annotationWithheld": {
+    "why": "A simple opera, partly spoken, with its origins in bygone days: 'bygone days' gives PAST and 'spoken' gives ORAL, but no clue word gives the final E, so the wordplay does not build the whole answer",
+    "clue": "A simple opera, partly spoken, with its origins in bygone days",
+    "answer": "PASTORALE"
+   }
   },
   {
    "number": 8,
@@ -142,7 +365,33 @@
      }
     ]
    },
-   "solution": "CASHPRIZE"
+   "solution": "CASHPRIZE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Money for the winning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Money for the winning",
+       "at": 0,
+       "note": "'for the winning' is close to the phrase 'for the taking', but here the money really goes to whoever comes first"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It echoes 'money for the asking', as if the sum were easily had; it has to be won in a contest.",
+     "definitionFit": "A sum of money awarded to the victor of a competition is there to be won."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "winning"
+    }
+   }
   },
   {
    "number": 9,
@@ -156,7 +405,42 @@
     "text": "Mountain, a chartered accountant, a S. American animal",
     "enumeration": "6"
    },
-   "solution": "ALPACA"
+   "solution": "ALPACA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a S. American animal",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Mountain",
+       "at": 0,
+       "gives": "ALP",
+       "note": "an alp is a high mountain, especially in Switzerland"
+      },
+      {
+       "words": "a",
+       "at": 10
+      },
+      {
+       "words": "chartered accountant",
+       "at": 12,
+       "gives": "CA"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A list sets a peak, a finance professional and a beast from the Andes side by side.",
+     "definitionFit": "This woolly relative of the llama is kept in herds in Peru and Bolivia."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -167,8 +451,47 @@
    },
    "length": 9,
    "clue": {
-    "text": "As revealed it nay be a record to lose so many",
+    "text": "As revealed it may be a record to lose so many",
     "enumeration": "9"
+   },
+   "solution": "DISCLOSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As revealed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "record",
+       "at": 24,
+       "gives": "DISC",
+       "note": "a disc is a gramophone record"
+      },
+      {
+       "words": "lose",
+       "at": 34
+      },
+      {
+       "words": "many",
+       "at": 42,
+       "gives": "D",
+       "note": "D is the Roman numeral for 500, a large number"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Losing such a large number may turn out to be the worst defeat yet.",
+     "walkthrough": "'Record' looks like an unmatched achievement, but it is the kind played on a gramophone. Old clues often use 'many' for a large Roman numeral.",
+     "definitionFit": "Information that has been made known is no longer secret."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "record"
+    }
    }
   },
   {
@@ -183,7 +506,34 @@
     "text": "Sometimes the light-minded lend a hand to it",
     "enumeration": "6"
    },
-   "solution": "SWITCH"
+   "solution": "SWITCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sometimes the light-minded lend a hand to it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sometimes the light-minded lend a hand to it",
+       "at": 0,
+       "note": "'light-minded' is taken literally as having a lamp in mind, and the hand is what works the control on the wall"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Light-minded' normally means frivolous; here these people are thinking of the electric light, and the hand they lend is a real one.",
+     "definitionFit": "Anyone wanting the lamp on puts a hand to this control on the wall."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "light-minded"
+    }
+   }
   },
   {
    "number": 12,
@@ -202,6 +552,34 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "FRYINGPAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bacon in this perhaps gave Shakespeare some early food for contemplation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bacon in this perhaps gave Shakespeare some early food for contemplation",
+       "at": 0,
+       "note": "bacon here is the breakfast rasher, and 'early food' is meant literally, so think of where it would be cooked"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Francis Bacon is the writer some people credit with Shakespeare's plays, so the two names suggest literature. 'Bacon' is only breakfast.",
+     "definitionFit": "Breakfast rashers are cooked in this piece of kitchenware, so Shakespeare might have gazed at his bacon in one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bacon"
+    }
    }
   },
   {
@@ -216,7 +594,34 @@
     "text": "His worship you may be sure has a fair target",
     "enumeration": "6"
    },
-   "solution": "ADORER"
+   "solution": "ADORER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His worship you may be sure has a fair target",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His worship you may be sure has a fair target",
+       "at": 0,
+       "note": "'his worship' is the devotion he gives, not a mayor's title, and 'fair' means beautiful, as in a fair lady"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'His worship' is the British style for a mayor or magistrate; here it is a man's devotion, aimed at a fair lady.",
+     "definitionFit": "A devoted admirer worships someone, traditionally a beautiful woman."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "worship"
+    }
+   }
   },
   {
    "number": 14,
@@ -230,7 +635,42 @@
     "text": "Restrain a friend, but only in play",
     "enumeration": "9"
    },
-   "solution": "CHECKMATE"
+   "solution": "CHECKMATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "only in play",
+      "at": 23,
+      "note": "the play is a game of chess, where this is the winning position"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Restrain",
+       "at": 0,
+       "gives": "CHECK",
+       "note": "to check something is to hold it back"
+      },
+      {
+       "words": "a friend",
+       "at": 9,
+       "gives": "MATE",
+       "note": "mate is an informal British word for a friend"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "You hold a pal back, though it is only a bit of fun.",
+     "walkthrough": "'Only in play' suggests harmless fun between friends, but the play is a game of chess.",
+     "definitionFit": "Trapping the enemy king like this happens only in a game of chess."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "play"
+    }
+   }
   },
   {
    "number": 15,
@@ -244,7 +684,33 @@
     "text": "He normally plays no part in solo effort",
     "enumeration": "9"
    },
-   "solution": "ASSISTANT"
+   "solution": "ASSISTANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He normally plays no part in solo effort",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He normally plays no part in solo effort",
+       "at": 0,
+       "note": "a solo effort is made by one person alone, so think of someone whose whole job is to help another"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Plays' and 'solo' suggest a musician, but the clue is about work: a helper is needed only when someone is not working alone.",
+     "definitionFit": "A helper works alongside someone else, so a job done single-handed has no place for one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "solo"
+    }
+   }
   },
   {
    "number": 16,
@@ -264,7 +730,34 @@
      }
     ]
    },
-   "solution": "STILLROOM"
+   "solution": "STILLROOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A quiet corner for stock-piling in the stately home?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A quiet corner for stock-piling in the stately home?",
+       "at": 0,
+       "note": "think of the place in a great house where preserves and liqueurs were kept; 'quiet' plays on the first half of its name"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Quiet' puns on the first word, which really refers to distilling: the housekeeper of a large British house made and stored cordials, liqueurs and preserves there.",
+     "definitionFit": "In a large country house this was where the housekeeper stored preserves, liqueurs, tea and cakes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "quiet"
+    }
+   }
   },
   {
    "number": 17,
@@ -278,7 +771,40 @@
     "text": "Characteristic feature in alluvial plains",
     "enumeration": "3"
    },
-   "solution": "ALP"
+   "solution": "ALP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Characteristic feature",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "in tells you to look inside the words that come next for a run of letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "alluvial plains",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A geographer describes what is typical of flat land laid down by rivers.",
+     "walkthrough": "The surface points to flat river land, while the word found there is the opposite kind of landscape.",
+     "definitionFit": "A high mountain is a landscape feature, and one characteristic of Switzerland."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "feature"
+    }
+   }
   },
   {
    "number": 17,
@@ -292,7 +818,12 @@
     "text": "Dated but not using numbers",
     "enumeration": "3"
    },
-   "solution": "ATE"
+   "solution": "ATE",
+   "annotationWithheld": {
+    "why": "Dated but not using numbers: the wordplay removes both Ds (Roman 500s) from 'Dated' and uses every word, so no word is left to define the answer",
+    "clue": "Dated but not using numbers",
+    "answer": "ATE"
+   }
   },
   {
    "number": 18,
@@ -307,7 +838,34 @@
     "enumeration": "3",
     "countFrom": "grid"
    },
-   "solution": "POD"
+   "solution": "POD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The case of the seedy inmates",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The case of the seedy inmates",
+       "at": 0,
+       "note": "'seedy' is taken literally as being seeds, and the case is the outer covering that holds them"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a detective story about shabby prisoners; the inmates are peas or beans.",
+     "definitionFit": "Peas and beans grow inside this protective shell, so its inmates really are seeds."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "seedy"
+    }
+   }
   },
   {
    "number": 19,
@@ -327,7 +885,39 @@
      }
     ]
    },
-   "solution": "HESITATIONWALTZ"
+   "solution": "HESITATIONWALTZ",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's that sort of dance!",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 23,
+       "note": "anag. is the standard short form of anagram, so the letters before it are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Wait. Hazel, sit not",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hazel is told to pause and not to take a seat, because of the kind of dance it is.",
+     "walkthrough": "Old newspaper clues often print the plain label '(anag.)' in place of a disguised signal. The command to wait suits a dance with a pause in its step.",
+     "definitionFit": "This ballroom number in triple time has pauses built into its steps, the sort that makes a dancer wait."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -341,7 +931,29 @@
     "text": "Object there's no more to come",
     "enumeration": "3"
    },
-   "solution": "END"
+   "solution": "END",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Object",
+      "at": 0,
+      "meaning": "an object is an aim or purpose, as in a means to this"
+     },
+     {
+      "text": "there's no more to come",
+      "at": 7,
+      "meaning": "this is what the closing words of a film or story tell the audience"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Object' reads as a verb of protest, but it is the noun meaning a purpose.",
+     "definitionFit": "An object is a purpose or goal, and when nothing more is to come the thing has reached its finish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Object"
+    }
+   }
   },
   {
    "number": 21,
@@ -355,7 +967,12 @@
     "text": "Anything but warm and mostly anything but level",
     "enumeration": "6"
    },
-   "solution": "CHILLY"
+   "solution": "CHILLY",
+   "annotationWithheld": {
+    "why": "Anything but warm and mostly anything but level: 'anything but level' gives HILLY, which is most of the answer, but no clue word gives the opening C, so the wordplay does not build the whole answer",
+    "clue": "Anything but warm and mostly anything but level",
+    "answer": "CHILLY"
+   }
   },
   {
    "number": 22,
@@ -369,7 +986,48 @@
     "text": "Render highly valued finish before a sound receiver",
     "enumeration": "6"
    },
-   "solution": "ENDEAR"
+   "solution": "ENDEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Render highly valued",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 28,
+       "note": "before tells you that one piece stands in front of the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "finish",
+       "at": 21,
+       "gives": "END",
+       "note": "to finish something is to end it"
+      },
+      {
+       "words": "a sound receiver",
+       "at": 35,
+       "gives": "EAR",
+       "note": "an ear is the organ that receives sound"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to add a costly surface coating in front of a radio set in good order.",
+     "walkthrough": "'Sound receiver' suggests a radio or telephone in good condition, but it is a part of the body.",
+     "definitionFit": "To make someone dear to others is to cause them to be greatly cherished."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "receiver"
+    }
+   }
   },
   {
    "number": 23,
@@ -383,7 +1041,54 @@
     "text": "My staff is nearly all here, but is esoteric",
     "enumeration": "6"
    },
-   "solution": "MYSTIC"
+   "solution": "MYSTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "esoteric",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "My",
+       "at": 0
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "nearly all here",
+         "at": 12,
+         "note": "nearly all means not quite the whole word is present, so its last letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "staff",
+         "at": 3,
+         "gives": "STICK",
+         "note": "a staff is a long stick used for walking or as a weapon"
+        },
+        {
+         "gives": "K"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An employer says that almost every worker has turned up, though they are an obscure lot.",
+     "walkthrough": "'Staff' looks like a body of employees, but it is the kind you lean on.",
+     "definitionFit": "Something with a hidden spiritual meaning is understood only by the initiated few."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "staff"
+    }
+   }
   },
   {
    "number": 24,
@@ -397,7 +1102,59 @@
     "text": "No engineers in the ship? Someone needs waking up, obviously",
     "enumeration": "6"
    },
-   "solution": "SNORES"
+   "solution": "SNORES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Someone needs waking up, obviously",
+      "at": 26,
+      "note": "the noises heard from a sleeper are the obvious evidence that somebody is still asleep"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in tells you that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the ship",
+       "at": 16,
+       "gives": "SS",
+       "note": "SS stands for steamship and comes before a ship's name"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "No",
+         "at": 0
+        },
+        {
+         "words": "engineers",
+         "at": 3,
+         "gives": "RE",
+         "note": "RE is the abbreviation for the Royal Engineers, a corps of the British Army"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ship has sailed without its engine crew, so somebody has been asleep on the job.",
+     "walkthrough": "'Needs waking up' looks like a complaint about a careless officer, but the clue means it literally: the noise gives the sleeper away.",
+     "definitionFit": "These loud noises in the night show that somebody is asleep, and a listener would like them roused."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "waking"
+    }
+   }
   },
   {
    "number": 25,
@@ -417,7 +1174,34 @@
      }
     ]
    },
-   "solution": "TWENTYONE"
+   "solution": "TWENTYONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of the key numbers?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of the key numbers?",
+       "at": 0,
+       "note": "the key is the traditional key of the door, given to a young person on coming of age"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Key' looks like 'important'. In Britain a birthday was marked with a key to the family home, as in the song line 'I've got the key of the door'.",
+     "definitionFit": "This was the age of majority in Britain, when a young adult was traditionally given the key to the house."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "key"
+    }
+   }
   },
   {
    "number": 26,
@@ -431,7 +1215,49 @@
     "text": "Have you ever tried rum with your tea? A perfected mixture, you will find",
     "enumeration": "6"
    },
-   "solution": "MATURE"
+   "solution": "MATURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "perfected",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Have you ever tried",
+       "at": 0,
+       "note": "the question invites you to experiment with the ingredients that follow and see what they make"
+      },
+      {
+       "text": "mixture",
+       "at": 51,
+       "note": "a mixture has its ingredients stirred together, so the letters are blended into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rum",
+       "at": 20
+      },
+      {
+       "words": "tea",
+       "at": 34
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone recommends a splash of spirits in a cuppa as an ideal blend.",
+     "walkthrough": "The recipe is literal: the drinks named in the question are the ingredients.",
+     "definitionFit": "Something brought to full development, such as a well-aged cheese or wine, has been perfected by time."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mixture"
+    }
+   }
   },
   {
    "number": 27,
@@ -445,7 +1271,40 @@
     "text": "Some list not in very different order",
     "enumeration": "9"
    },
-   "solution": "INVENTORY"
+   "solution": "INVENTORY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some list",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "different order",
+       "at": 22,
+       "note": "a different order means the same letters are arranged in a new sequence"
+      }
+     ],
+     "parts": [
+      {
+       "words": "not in very",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A few items have been listed in much the same sequence as before.",
+     "walkthrough": "'Not in very different order' reads as one phrase meaning 'almost the same'; it has to be cut after 'very'.",
+     "definitionFit": "A detailed record of goods in stock or items in a house is one kind of list."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 28,
@@ -459,7 +1318,36 @@
     "text": "Encouragement to a nurse, but a sore point with Achilles",
     "enumeration": "6"
    },
-   "solution": "TENDON"
+   "solution": "TENDON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a sore point with Achilles",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "TEND ON",
+     "parts": [
+      {
+       "words": "Encouragement to a nurse",
+       "at": 0,
+       "note": "a nurse looks after patients, so urging one to continue means telling them to keep caring"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nurse is cheered by something that Achilles would rather not discuss.",
+     "walkthrough": "'Sore point' normally means a touchy subject; here it is a spot on the body. The Greek hero could be wounded only at the heel, and the cord behind it is named after him.",
+     "definitionFit": "The cord joining the calf muscle to the heel is named after Achilles, whose heel was his one weak spot."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sore"
+    }
+   }
   },
   {
    "number": 29,
@@ -473,7 +1361,40 @@
     "text": "To banish in one way is to scare another way",
     "enumeration": "9"
    },
-   "solution": "OSTRACISE"
+   "solution": "OSTRACISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To banish in one way",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "another way",
+       "at": 33,
+       "note": "another way means a different arrangement, so the letters before it are to be reordered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "is to scare",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Driving someone out by one method means frightening them by a different one.",
+     "walkthrough": "'One way' and 'another way' look like a matching pair, but only the second is an instruction. Athenians voted on broken pottery to send a citizen away.",
+     "definitionFit": "Shutting a person out of a group is one form of exile, as ancient Athens did by popular vote."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
+   }
   }
  ]
 }
