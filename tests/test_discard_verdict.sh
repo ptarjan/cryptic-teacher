@@ -5,9 +5,8 @@
 #     bash tests/test_discard_alert.sh
 set -uo pipefail
 cd "$(dirname "$0")/.." || exit 1
-fails=0
-check() { if [ "$2" = "$3" ]; then echo "  ok: $1"; else
-  echo "  FAIL: $1"$'\n'"    expected: $3"$'\n'"    got:      $2"; fails=$((fails + 1)); fi; }
+. tests/_check.sh
+check() { got_want_indented "$@"; }
 d=$(mktemp -d); trap 'rm -rf "$d"' EXIT
 j() { python3 -I -c '
 import sys, json; sys.path.insert(0, "tools")

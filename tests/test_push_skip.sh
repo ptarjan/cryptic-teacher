@@ -9,9 +9,8 @@
 # sides changed different fields is merged by tools/json_merge.py, not left out.
 set -uo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
-fails=0
-check() { if [ "$2" = "$3" ]; then echo "  ok: $1"; else
-  echo "  FAIL: $1"$'\n'"    expected: $3"$'\n'"    got:      $2"; fails=$((fails + 1)); fi; }
+. "$REPO/tests/_check.sh"
+check() { got_want_indented "$@"; }
 
 sand=$(mktemp -d)
 trap 'rm -rf "$sand"' EXIT

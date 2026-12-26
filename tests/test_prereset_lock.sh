@@ -14,11 +14,8 @@
 # pid the kernel has since handed to something else, and a real live run.
 set -uo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
-fails=0
-check() {  # check <what> <expected> <got>
-  if [ "$2" = "$3" ]; then echo "ok   $1"; else
-    echo "FAIL $1: expected [$2], got [$3]"; fails=$((fails + 1)); fi
-}
+. "$REPO/tests/_check.sh"
+check() { want_got "$@"; }
 
 block="$(sed -n '/^lock_is_dead() {/,/^}/p' "$REPO/tools/prereset_backfill.sh")"
 if [ -z "$block" ]; then

@@ -18,9 +18,8 @@
 #     bash tests/test_push_race.sh
 set -uo pipefail
 cd "$(dirname "$0")/.." || exit 1
-fails=0
-check() { if [ "$2" = "$3" ]; then echo "ok   $1"; else
-  echo "FAIL $1"; echo "       want $3"; echo "       got  $2"; fails=$((fails + 1)); fi; }
+. tests/_check.sh
+check() { got_want "$@"; }
 
 # Sourcing pulls in the CT_IN_WORKTREE re-exec dance too, so it must see
 # itself already "in the worktree" or it tries to exec a job that doesn't

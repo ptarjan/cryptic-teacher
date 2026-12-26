@@ -11,8 +11,8 @@
 #     bash tests/test_cloud_publish.sh
 set -uo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
-fails=0
-check() { if [ "$2" = "$3" ]; then echo "ok   $1"; else echo "FAIL $1: expected [$2], got [$3]"; fails=$((fails + 1)); fi; }
+. "$REPO/tests/_check.sh"
+check() { want_got "$@"; }
 
 d="$(mktemp -d)"
 P="pubtest$$"   # a series of its own: the run files are in /tmp

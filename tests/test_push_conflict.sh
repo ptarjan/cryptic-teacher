@@ -22,9 +22,8 @@
 set -uo pipefail
 cd "$(dirname "$0")/.." || exit 1
 REPO="$PWD"
-fails=0
-check() { if [ "$2" = "$3" ]; then echo "  ok: $1"; else
-  echo "  FAIL: $1"$'\n'"    expected: $3"$'\n'"    got:      $2"; fails=$((fails + 1)); fi; }
+. "$REPO/tests/_check.sh"
+check() { got_want_indented "$@"; }
 
 fn=$(awk '/^    rebuild_generated_conflicts\(\) \{$/,/^    \}$/' tools/daily_update.sh)
 [ -n "$fn" ] ||

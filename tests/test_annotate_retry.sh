@@ -19,9 +19,8 @@
 # tests/test_puzzle_worker.sh holds both scripts to it.
 set -uo pipefail
 cd "$(dirname "$0")/.."
-fails=0
-check() { if [ "$2" = "$3" ]; then echo "  ok: $1"; else
-  echo "  FAIL: $1"$'\n'"    expected: $3"$'\n'"    got:      $2"; fails=$((fails + 1)); fi; }
+. tests/_check.sh
+check() { got_want_indented "$@"; }
 
 block=$(awk '/^      ann_note="\$ann_resume"$/,/^      done$/' tools/daily_update.sh)
 [ -n "$block" ] ||

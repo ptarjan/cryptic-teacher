@@ -13,10 +13,8 @@ set -euo pipefail
 here="$(cd "$(dirname "$0")/../tools" && pwd)"
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
-fails=0
-check() {  # check <what> <expected> <got>
-  if [ "$2" = "$3" ]; then echo "ok   $1"; else echo "FAIL $1: expected [$2], got [$3]"; fails=$((fails + 1)); fi
-}
+. "$here/../tests/_check.sh"
+check() { want_got "$@"; }
 
 R="$tmp/repo"
 mkdir -p "$R/tools/data" "$R/puzzles/a/2020"

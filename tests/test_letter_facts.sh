@@ -4,14 +4,13 @@
 #     bash tests/test_letter_facts.sh
 set -uo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
-fails=0
+. "$REPO/tests/_check.sh"
 check() {  # check <what> <expected type> <clue> <answer> [--definition D] [--block L=words]...
   what=$1 want=$2
   shift 2
   got=$(python3 "$REPO/tools/letter_facts.py" --clue "$@" | python3 -c \
     'import json,sys; r=json.load(sys.stdin); print("NONE" if r is None else " + ".join(r.get("type") or ["UNDECIDED"]))')
-  if [ "$want" = "$got" ]; then echo "ok   $what"; else
-    echo "FAIL $what: expected [$want], got [$got]"; fails=$((fails + 1)); fi
+  want_got "$what" "$want" "$got"
 }
 . "$REPO/tests/_slices.sh"
 parts 3  # every case below sets what it reads
@@ -55,8 +54,7 @@ import letter_facts as l
 print(l.written(["anagram"]), l.written(["container", "letter_selection"]), l.written(["charade"]),
       l.stated({"type": ["container"], "typeCore": True, "inferred": ["type"], "definition": ["d"]}))')
 want="(['anagram'], False) (['container'], True) None {'definition': ['d']}"
-if [ "$written" = "$want" ]; then echo "ok   a trusted reading is written whole, a core-trusted one as its core, marked"; else
-  echo "FAIL written/stated: expected [$want], got [$written]"; fails=$((fails + 1)); fi
+want_got "a trusted reading is written whole, a core-trusted one as its core, marked" "$want" "$written"
 
 # Indicators read off a lexicon of what blogs named in other clues: "holding"
 # and "within" are container indicators, "the" a word blogs leave over and never name.
@@ -75,8 +73,7 @@ print(read("Teacher expresses disapproval holding the minerals (8)"),
       read("Teacher expresses disapproval holding the minerals (8)", type=["container"]),
       l.stated({"indicators": [{"text": "holding"}], "inferred": ["indicators"], "definition": ["d"]}))')
 want="[{'text': 'holding'}] None None [] [{'text': 'holding', 'for': 'container'}] {'definition': ['d']}"
-if [ "$inds" = "$want" ]; then echo "ok   the one indicator the blocks want is read, not two rivals or an unknown word, and is not the blog's"; else
-  echo "FAIL indicators: expected [$want], got [$inds]"; fails=$((fails + 1)); fi
+want_got "the one indicator the blocks want is read, not two rivals or an unknown word, and is not the blog's" "$want" "$inds"
 
 # Our annotations are a second source of indicators, but a clue never
 # confirms itself: its own annotation is taken out of the lexicon it is read with.
@@ -94,8 +91,7 @@ print(read(l.Indicators(blogs, extra=box("holding", l.MIN_INDICATOR) + [own])),
       read(l.Indicators(blogs, extra=box("holding", l.MIN_INDICATOR - 1) + [own])),
       read(l.Indicators(blogs + box("holding", l.MIN_INDICATOR - 1) + [own])))')
 want="[{'text': 'holding', 'for': 'container'}] None [{'text': 'holding', 'for': 'container'}]"
-if [ "$ours" = "$want" ]; then echo "ok   our annotations add indicators, never a clue's own"; else
-  echo "FAIL annotations as indicators: expected [$want], got [$ours]"; fails=$((fails + 1)); fi
+want_got "our annotations add indicators, never a clue's own" "$want" "$ours"
 
 # Each indicator votes for its own `for` only; one without `for` votes for nothing.
 votes=$(cd "$REPO/tools" && python3 -c '
@@ -104,8 +100,7 @@ ind = [{"text": "holding", "for": "container"}, {"text": "mixed"}]
 rows = [("p", "e", "Box holding mixed key", "X", {"type": ["container", "anagram"], "definition": ["Box"], "indicators": ind})]
 print(dict(l.Indicators(rows).votes), dict(l.indicator_votes(rows)))')
 want="{('HOLDING',): Counter({'container': 1})} {'holding': Counter({'container': 1})}"
-if [ "$votes" = "$want" ]; then echo "ok   an indicator votes for its own for only, never the clue's other types"; else
-  echo "FAIL votes by for: expected [$want], got [$votes]"; fails=$((fails + 1)); fi
+want_got "an indicator votes for its own for only, never the clue's other types" "$want" "$votes"
 
 # Our annotations are a second source of the published block lexicon ("zorp" read as AB).
 ours=$(cd "$REPO/tools" && python3 -c '
@@ -113,8 +108,7 @@ import letter_facts as l
 zorp = lambda n: [(f"z{i}", "e", "Zorp here (3)", "ABX", {"blocks": [["AB", "zorp"]]}) for i in range(n)]
 print(l.Lexicon([], extra=zorp(l.MIN_SEEN)).spellings(("ZORP",)), l.Lexicon(zorp(1), extra=zorp(l.MIN_SEEN - 2)).spellings(("ZORP",)))')
 want="{'AB'} set()"
-if [ "$ours" = "$want" ]; then echo "ok   our annotations add readings to the block lexicon"; else
-  echo "FAIL annotations as blocks: expected [$want], got [$ours]"; fails=$((fails + 1)); fi
+want_got "our annotations add readings to the block lexicon" "$want" "$ours"
 
 # A definition read off the ones blogs underlined for the same answer: "Teacher"
 # for TUTORESS in other clues. The word inside it must be wordplay or one blogs
@@ -137,8 +131,7 @@ print(read("Teacher expresses disapproval over minerals (8)"),
       read("Teacher expresses disapproval over minerals (8,4)"),
       l.stated({"definition": ["Teacher"], "inferred": ["definition"], "type": ["charade"]}))')
 want="['Teacher'] ['Teacher'] None [] [] [] {'type': ['charade']}"
-if [ "$defs" = "$want" ]; then echo "ok   a definition blogs underlined for the answer is read where wordplay or a link word bounds it, and is not the blog's"; else
-  echo "FAIL definitions: expected [$want], got [$defs]"; fails=$((fails + 1)); fi
+want_got "a definition blogs underlined for the answer is read where wordplay or a link word bounds it, and is not the blog's" "$want" "$defs"
 
 # Blocks a write-up gives in prose (blog_facts.leads): its capitals, from clue
 # words blogs read so or that it glosses them with, and fodder where it names
@@ -161,8 +154,7 @@ print(read("Misrepresent female intuition (6)", "BELIEF", {"caps": ["BELIE"], "p
 print(json.dumps(l.with_blocks({}, [("SCENE", "Scene", "anagrammed")])["blocks"]))')
 want="[('BELIE', 'Misrepresent'), ('F', 'female')] [('GAFFE', 'blunder'), ('R', 'right')] [] [('AB', 'sailor'), ('SCENE', 'Scene', 'anagrammed')] [] None
 [[\"SCENE\", \"Scene\", \"inferred\", \"anagrammed\"]]"
-if [ "$fuzzy" = "$want" ]; then echo "ok   blocks a write-up gives in prose are read where its leads and the letters agree on one split"; else
-  echo "FAIL fuzzy blocks: expected [$want], got [$fuzzy]"; fails=$((fails + 1)); fi
+want_got "blocks a write-up gives in prose are read where its leads and the letters agree on one split" "$want" "$fuzzy"
 
 # A word beside a new block that blogs take into blocks now and then ("in",
 # 10% of the time) is left out of it where it ends one seldom and the words
@@ -185,8 +177,7 @@ def fodder(clue):
 print(read([10, 90]), read([30, 70]), fodder("Indian side in arena with band playing (4,5)"),
       fodder("Indian side in arena band playing (4,5)"))')
 want="[('GAFFE', 'blunder'), ('R', 'right')] None [('BAND', 'band', 'anagrammed')] []"
-if [ "$edges" = "$want" ]; then echo "ok   a word blogs seldom take into a block is left out of it, and fodder apart in the clue is anagrammed as one"; else
-  echo "FAIL edges and fodder: expected [$want], got [$edges]"; fails=$((fails + 1)); fi
+want_got "a word blogs seldom take into a block is left out of it, and fodder apart in the clue is anagrammed as one" "$want" "$edges"
 
 # A hidden word's block is its carrier, the one run of words outside the
 # definition that spells it (backwards for a reversal, or for a "hidden word"
@@ -200,8 +191,7 @@ print(carrier, l.infer_carrier("Bird spotted in Leatherhead (4)", "RHEA", {**h, 
       l.infer_carrier("Bird in Leatherhead or Leatherhead (4)", "RHEA", h), l.needed("RHEA", carrier),
       l.infer_carrier("Ruler rejects any dubious packages from the East (6)", "DYNAST", {"type": ["hidden_word"]}))')
 want="[('RHEA', 'Leatherhead')] [] [] {'hidden_word'} [('DYNAST', 'rejects any dubious')]"
-if [ "$blockless" = "$want" ]; then echo "ok   a hidden word's carrier is read where one run spells it"; else
-  echo "FAIL block-less types: expected [$want], got [$blockless]"; fails=$((fails + 1)); fi
+want_got "a hidden word's carrier is read where one run spells it" "$want" "$blockless"
 
 # A forward hidden word, an anagram or a container the lexicon reads no
 # indicator for takes the free words, one run, less an end word blogs leave
@@ -221,8 +211,7 @@ print(run("Region situated in Far East (4)", "Far East", {("R", "IN"): False}),
       run("Region situated in Far East today (4)", "Far East", {}),
       run("Region criminal’s Far East (4)", "Far East", {}))')
 want="['situated'] None None ['criminal']"
-if [ "$hiding" = "$want" ]; then echo "ok   a one-part clue's indicator is its free words, one run, less the end words blogs leave out"; else
-  echo "FAIL hiding run: expected [$want], got [$hiding]"; fails=$((fails + 1)); fi
+want_got "a one-part clue's indicator is its free words, one run, less the end words blogs leave out" "$want" "$hiding"
 
 fi  # part
 
@@ -246,8 +235,7 @@ want="[['TON', 'beer cask', {'soundsLike': 'TUN'}]] [['MORSE', 'common', {'sound
 [['ARRIVAL', 'a competitor', {'soundsLike': 'A RIVAL'}]]
 [['UP', 'getting out of bed']] [['ARSE', 'bottom']] [['TUN', 'x']]
 full {'homophone'} {'spoonerism'}"
-if [ "$heard" = "$want" ]; then echo "ok   a homophone's and a spoonerism's blocks are heard where they sound like the answer, and want their indicator"; else
-  echo "FAIL heard blocks: expected [$want], got [$heard]"; fails=$((fails + 1)); fi
+want_got "a homophone's and a spoonerism's blocks are heard where they sound like the answer, and want their indicator" "$want" "$heard"
 
 # Where blog_facts.sounds_alike's spelling rules miss, a homophone's blog
 # block is heard by the pronouncing dictionary, British (no R before a
@@ -266,8 +254,7 @@ print(l.infer_heard("Get a letter read out (3)", "SEE", {"type": ["homophone"], 
       l.infer_heard("Skin trouble said to be found in London (4)", "ACNE", {"type": ["homophone"], "blocks": [["HACKNEY", "found in London"]]}))')
 want="[['BARD', 'banned', {'soundsLike': 'BARRED'}]] {'type': ['homophone'], 'blocks': [['BARRED', 'banned']]}
 [['SEE', 'a letter', {'soundsLike': 'C'}]] [['SOLDOUT', 'only uncertainty', {'soundsLike': 'SOLE DOUBT'}]] True False []"
-if [ "$cmu" = "$want" ]; then echo "ok   a homophone's block is heard by the pronouncing dictionary where the spelling rules miss"; else
-  echo "FAIL dictionary homophones: expected [$want], got [$cmu]"; fails=$((fails + 1)); fi
+want_got "a homophone's block is heard by the pronouncing dictionary where the spelling rules miss" "$want" "$cmu"
 
 # An anagram the blog gave no blocks has the fodder the letters read for its
 # block, as blogs write it (its letters, not the answer's); untyped, none. A
@@ -287,8 +274,7 @@ print(l.infer_fuzzy_blocks("Lead with pressure on bad back (8)", "PLUMBAGO", {},
                                   {"caps": ["LUMBAGO", "P"], "near": [["LUMBAGO", "Lead"]]})))')
 want="[('MEN ON PHONE', 'Men on phone', 'anagrammed')] []
 None [('LUMBAGO', 'Lead'), ('P', 'pressure')]"
-if [ "$own" = "$want" ]; then echo "ok   an anagram with no blocks gets its fodder, and a clue's own answer is not read from its definition"; else
-  echo "FAIL fodder and own answer: expected [$want], got [$own]"; fails=$((fails + 1)); fi
+want_got "an anagram with no blocks gets its fodder, and a clue's own answer is not read from its definition" "$want" "$own"
 
 # Clue words the write-up prints in capitals, with the answer's letters but
 # neither in a row nor reversed, are anagram fodder though it names no anagram.
@@ -300,8 +286,7 @@ print(l.infer_fuzzy_blocks("Great Dane wrecked open-air restaurant (3,6)", "TEAG
                            lex, dlex, {"caps": ["GREATDANE"], "printed": ["Great Dane"]}),
       l.infer_fuzzy_blocks("Ivan turning up (4)", "NAVI", {}, lex, dlex, {"caps": ["IVAN"], "printed": ["Ivan"]}))')
 want="[('GREATDANE', 'Great Dane', 'anagrammed')] []"
-if [ "$caps" = "$want" ]; then echo "ok   fodder printed in capitals is an anagram's, a reversal's is not"; else
-  echo "FAIL fodder in capitals: expected [$want], got [$caps]"; fails=$((fails + 1)); fi
+want_got "fodder printed in capitals is an anagram's, a reversal's is not" "$want" "$caps"
 
 # A timed step prints a heartbeat while it runs and its wall and CPU time when
 # it ends; a step that ends before the first beat prints only its end.
@@ -316,8 +301,7 @@ with l.timed("quick"):
 want="1 quick: done in Ns wall, Ns CPU
 1 slow: done in Ns wall, Ns CPU
 3 slow: running, Ns wall, Ns CPU"
-if [ "$beats" = "$want" ]; then echo "ok   a long step beats while it runs, a short one only reports its end"; else
-  echo "FAIL timed: expected [$want], got [$beats]"; fails=$((fails + 1)); fi
+want_got "a long step beats while it runs, a short one only reports its end" "$want" "$beats"
 
 # The desktop watchdog fires after a silence, not after a total: results
 # coming steadily past the limit keep it quiet, and a gap past it fires it.
@@ -331,8 +315,7 @@ steady.cancel()
 quiet = l._Silence(0.3, lambda: None)
 time.sleep(0.5)
 print(steady.fired, quiet.fired)')
-if [ "$silence" = "False True" ]; then echo "ok   the desktop is given up on after a silence, not a total"; else
-  echo "FAIL _Silence: expected [False True], got [$silence]"; fails=$((fails + 1)); fi
+want_got "the desktop is given up on after a silence, not a total" "False True" "$silence"
 
 # The local pool exits naming the stall when no result comes in LOCAL_SILENCE,
 # and reads every puzzle in order when results come.
@@ -349,9 +332,8 @@ try:
     list(l._read_clues(corpus, {}, 2))
 except SystemExit as e:
     print("nothing in 1s" in str(e))' 2>/dev/null)
-if [ "$pool" = "True
-True" ]; then echo "ok   the local pool reads in order, and exits on a stall"; else
-  echo "FAIL local pool: expected [True True], got [$pool]"; fails=$((fails + 1)); fi
+want_got "the local pool reads in order, and exits on a stall" "True
+True" "$pool"
 
 # A desktop connection that goes silent is replaced for the unread puzzles,
 # up to DESKTOP_TRIES; a busy desktop is not retried; either way the rest are
@@ -380,8 +362,7 @@ print(run([(3, "silent", False), (0, "busy", True)]))' 2>/dev/null)
 want="(True, ['p0', 'p3', 'p5'], 0)
 (True, ['p0', 'p3', 'p5'], 4)
 (True, ['p0', 'p3'], 7)"
-if [ "$retry" = "$want" ]; then echo "ok   a silent desktop is reconnected for the rest, a busy one falls back here"; else
-  echo "FAIL desktop retry: expected [$want], got [$retry]"; fails=$((fails + 1)); fi
+want_got "a silent desktop is reconnected for the rest, a busy one falls back here" "$want" "$retry"
 
 # The fallback here takes at most FALLBACK_JOBS, fewer when local_jobs has no room.
 fallback=$(cd "$REPO/tools" && python3 -c '
@@ -390,8 +371,7 @@ l.local_jobs = lambda: 6
 a = l.fallback_jobs()
 l.local_jobs = lambda: 1
 print(a == l.FALLBACK_JOBS, l.fallback_jobs() == 1)')
-if [ "$fallback" = "True True" ]; then echo "ok   the fallback here is a small share of this machine"; else
-  echo "FAIL fallback_jobs: expected [True True], got [$fallback]"; fails=$((fails + 1)); fi
+want_got "the fallback here is a small share of this machine" "True True" "$fallback"
 
 # The desktop's clue workers fit its free memory above SERVE_FLOOR, at most
 # DESKTOP_JOBS and at least one, so none is paged out mid-read.
@@ -400,8 +380,7 @@ import letter_facts as l
 G = 1 << 30
 print(l.serve_jobs(G, l.SERVE_FLOOR + 3 * G) == 3, l.serve_jobs(G, 1 << 50) == l.DESKTOP_JOBS,
       l.serve_jobs(G, l.SERVE_FLOOR - G) == 1, l.serve_jobs(0, 1 << 50) == l.DESKTOP_JOBS)')
-if [ "$serve" = "True True True True" ]; then echo "ok   the desktop runs as many clue workers as its free memory holds"; else
-  echo "FAIL serve_jobs: expected all True, got [$serve]"; fails=$((fails + 1)); fi
+want_got "the desktop runs as many clue workers as its free memory holds" "True True True True" "$serve"
 
 # The local pool takes the CPUs the load leaves and no more forks of this
 # process than the memory above the floor holds; at least this one process.
@@ -411,8 +390,7 @@ n, G = os.cpu_count(), 1 << 30
 print(l.local_jobs(load=0, avail=1 << 50, rss=G) == n, l.local_jobs(load=n - 1.5, avail=1 << 50, rss=G) == 1,
       l.local_jobs(load=0, avail=mem_gate.FLOOR + 2 * G + 1, rss=G) == min(n, 2),
       l.local_jobs(load=0, avail=mem_gate.FLOOR - G, rss=G) == 1, l.local_jobs(load=n * 4, avail=1 << 50, rss=G) == 1)')
-if [ "$jobs" = "True True True True True" ]; then echo "ok   the local pool is sized to the idle CPUs and the free memory"; else
-  echo "FAIL local_jobs: expected all True, got [$jobs]"; fails=$((fails + 1)); fi
+want_got "the local pool is sized to the idle CPUs and the free memory" "True True True True True" "$jobs"
 
 # A local pool worker whose parent is killed exits within seconds, printing nothing.
 orphan=$(cd "$REPO/tools" && python3 -c '
@@ -435,8 +413,7 @@ kid.wait()
 time.sleep(3)
 alive = [w for w in workers if subprocess.run(["kill", "-0", str(w)], capture_output=True).returncode == 0]
 print(len(workers) == 2, alive == [], kid.stderr.read() == "")')
-if [ "$orphan" = "True True True" ]; then echo "ok   a killed run leaves no pool worker reading on, and no traceback"; else
-  echo "FAIL orphaned workers: expected [True True True], got [$orphan]"; fails=$((fails + 1)); fi
+want_got "a killed run leaves no pool worker reading on, and no traceback" "True True True" "$orphan"
 
 fi  # part
 
@@ -458,8 +435,7 @@ l._desktop = lambda flag, request: iter([l.BEAT, l.BEAT, ("built", flag)])
 print(l._lexicons(corpus, ours, None))' 2>/dev/null)
 want="True True
 ('built', '--serve-lexicons')"
-if [ "$lexicons" = "$want" ]; then echo "ok   the lexicons build on the desktop, else here in a pool as in one process"; else
-  echo "FAIL lexicons: expected [$want], got [$lexicons]"; fails=$((fails + 1)); fi
+want_got "the lexicons build on the desktop, else here in a pool as in one process" "$want" "$lexicons"
 
 # Lexicon.pair is Lexicon(corpus) and Lexicon(corpus, extra=ours) off one
 # pass: equal, down to the order of every dict, so an export ranks ties alike.
@@ -474,8 +450,7 @@ def shape(x):
     return {k: [(a, list(b.items()) if hasattr(b, "items") else b) for a, b in v.items()] for k, v in vars(x).items()}
 lex, both = l.Lexicon.pair(rows, ours)
 print(shape(lex) == shape(l.Lexicon(rows)), shape(both) == shape(l.Lexicon(rows, extra=ours)), shape(both) != shape(lex))' 2>/dev/null)
-if [ "$pair" = "True True True" ]; then echo "ok   the blog and blog+ours lexicons come off one pass, as two would build them"; else
-  echo "FAIL Lexicon.pair: expected [True True True], got [$pair]"; fails=$((fails + 1)); fi
+want_got "the blog and blog+ours lexicons come off one pass, as two would build them" "True True True" "$pair"
 
 # The desktop silence limit counts from the last sign of life either way: a
 # request crossing a slow link (here a reader taking 64 KB per 50 ms, a
@@ -498,17 +473,15 @@ try:
     list(l._desktop("--serve-lexicons", [b"x" * (3 << 20)]))
 except l._Unavailable as e:
     print("neither took the request nor sent anything in 0.5s" in str(e))' 2>&1)
-if [ "$feed" = "True
-True" ]; then echo "ok   a slow transfer to the desktop is not silence, a dead desktop is"; else
-  echo "FAIL desktop feed: expected [True True], got [$feed]"; fails=$((fails + 1)); fi
+want_got "a slow transfer to the desktop is not silence, a dead desktop is" "True
+True" "$feed"
 
 # blog_facts runs at NICE from a lower niceness, and never lowers a higher one.
 nice=$(cd "$REPO/tools" && python3 -c '
 import os, blog_facts as b
 b.renice(b.NICE); a = os.nice(0)
 b.renice(b.NICE - 5); print(a == max(b.NICE, a), os.nice(0) == a)')
-if [ "$nice" = "True True" ]; then echo "ok   blog_facts renices up to NICE and never down"; else
-  echo "FAIL renice: expected [True True], got [$nice]"; fails=$((fails + 1)); fi
+want_got "blog_facts renices up to NICE and never down" "True True" "$nice"
 
 # rows() reads the clues through row_cache, found off one listing: the same rows
 # as a find and a parse per puzzle, cold and warm, and an unheld id skipped.
@@ -539,8 +512,7 @@ def old():
 want = list(old())
 print(len(want) > 0, list(l.rows()) == want, list(l.rows()) == want, len(l._held_clues(ids)) == len(ids) - 1)' "$rowsd" 2>&1)
 rm -rf "$rowsd"
-if [ "$cached" = "True True True True" ]; then echo "ok   rows() through the row cache matches a find and parse per puzzle"; else
-  echo "FAIL cached rows: expected [True True True True], got [$cached]"; fails=$((fails + 1)); fi
+want_got "rows() through the row cache matches a find and parse per puzzle" "True True True True" "$cached"
 
 # The lexicons off the store's chunk counts are the lexicons one pass builds,
 # down to the order of every dict, cold and warm; a changed puzzle recounts
@@ -622,8 +594,7 @@ True True
 True True True
 True True True True
 True True True True True True"
-if [ "$store" = "$want" ]; then echo "ok   the stored lexicon chunks and clue results match a full build, and a deadline stops cleanly"; else
-  echo "FAIL store: expected [$want], got [$store]"; fails=$((fails + 1)); fi
+want_got "the stored lexicon chunks and clue results match a full build, and a deadline stops cleanly" "$want" "$store"
 fi  # part
 
 [ "$fails" -eq 0 ] && echo "all letter_facts checks passed" || { echo "$fails failed"; exit 1; }

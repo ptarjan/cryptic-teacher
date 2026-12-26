@@ -10,11 +10,8 @@
 set -uo pipefail
 export DESKTOP_HOSTS_STATIC=1  # desktop_hosts.ranked: the json order, no network probe
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
-fails=0
-check() {  # check <what> <expected> <got>
-  if [ "$2" = "$3" ]; then echo "ok   $1"; else
-    echo "FAIL $1: expected [$2], got [$3]"; fails=$((fails + 1)); fi
-}
+. "$REPO/tests/_check.sh"
+check() { want_got "$@"; }
 
 facts() {  # facts <blog> <clue> <html> <answer> -> the facts of that one clue that ship, as the parser holds them (fact_json below gives the file shape)
   REPO="$REPO" python3 - "$1" "$2" "$3" "$4" <<'PY'

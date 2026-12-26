@@ -13,11 +13,8 @@
 # must hold both rows and every original one, still one row per line.
 set -uo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-fails=0
-check() {  # check <what> <got> <want>
-  if [ "$2" = "$3" ]; then echo "ok   $1"; else
-    echo "FAIL $1: got [$2], want [$3]"; fails=$((fails + 1)); fi
-}
+. "$ROOT/tests/_check.sh"
+check() { want_got "$1" "$3" "$2"; }
 
 # The file each table's rows are tested in: the first azed shard both folders hold.
 SHARD="$(comm -12 <(cd "$ROOT/tools/data/source_clue_wrong" && ls azed-*.json | sort) \

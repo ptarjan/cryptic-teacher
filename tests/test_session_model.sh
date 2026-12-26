@@ -8,9 +8,8 @@
 # is the evidence of authorship, and only for the puzzle it names.
 set -uo pipefail
 cd "$(dirname "$0")/.."
-fails=0
-check() { if [ "$1" = "$2" ]; then echo "  ok: $3"; else
-  echo "  FAIL: $3"$'\n'"    wanted: $2"$'\n'"    got: $1"; fails=$((fails + 1)); fi; }
+. tests/_check.sh
+check() { got_want_indented "$3" "$1" "$2"; }
 
 work=$(mktemp -d); trap 'rm -rf "$work"' EXIT
 sid=00000000-beef-0000-0000-000000000000

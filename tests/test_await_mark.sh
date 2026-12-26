@@ -16,9 +16,8 @@ SCRIPT="$REPO/tools/puzzle_worker.sh"
 block="$(sed -n '/^worker_await_preamble() {/,/^}/p' "$SCRIPT")"
 if [ -z "$block" ]; then echo "FAIL tools/puzzle_worker.sh no longer defines worker_await_preamble()"; exit 1; fi
 eval "$block"
-fails=0
-check() { if [ "$2" = "$3" ]; then echo "ok   $1"; else
-  echo "FAIL $1"$'\n'"    expected: $3"$'\n'"    got:      $2"; fails=$((fails + 1)); fi; }
+. "$REPO/tests/_check.sh"
+check() { got_want "$@"; }
 
 ALERTS="" PARKED="" DISCARDED="" LOCKED=0 MARK=write
 alert() { ALERTS="$ALERTS$*"$'\n'; }

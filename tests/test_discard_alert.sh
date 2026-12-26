@@ -16,11 +16,8 @@
 # --which), the puzzle is marked to await it and committed: no alert, no park.
 set -uo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
-fails=0
-check() {  # check <what> <expected> <got>
-  if [ "$2" = "$3" ]; then echo "ok   $1"; else
-    echo "FAIL $1: expected [$2], got [$3]"; fails=$((fails + 1)); fi
-}
+. "$REPO/tests/_check.sh"
+check() { want_got "$@"; }
 
 scratch="$(mktemp -d)"
 trap 'rm -rf "$scratch"' EXIT

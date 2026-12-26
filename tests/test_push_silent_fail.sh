@@ -16,9 +16,8 @@ push="$(cd "$(dirname "$0")/../tools" && pwd)/push_puzzle_commit.sh"
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 ulimit -c 0
-fails=0
-check() { if [ "$2" = "$3" ]; then echo "ok   $1"; else
-  echo "FAIL $1"; echo "       want $3"; echo "       got  $2"; fails=$((fails + 1)); fi; }
+. "$(dirname "$0")/_check.sh"
+check() { got_want "$@"; }
 
 export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@t GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@t
 real_git="$(command -v git)"

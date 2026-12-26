@@ -13,9 +13,8 @@
 #     bash tests/test_puzzle_worker.sh
 set -uo pipefail
 cd "$(dirname "$0")/.." || exit 1
-fails=0
-check() { if [ "$2" = "$3" ]; then echo "  ok: $1"; else
-  echo "  FAIL: $1"$'\n'"    expected: $3"$'\n'"    got:      $2"; fails=$((fails + 1)); fi; }
+. tests/_check.sh
+check() { got_want_indented "$@"; }
 
 # Code only: tests, prose and data may name the prompts freely.
 code=$(git ls-files -- '*.sh' '*.py' '*.toml' '*.js' '*.mjs' '*.yml' '*.yaml' |

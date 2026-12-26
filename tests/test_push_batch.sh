@@ -12,9 +12,8 @@
 #     bash tests/test_push_batch.sh
 set -uo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-fails=0
-check() { if [ "$2" = "$3" ]; then echo "ok   $1"; else
-  echo "FAIL $1"; echo "       want $3"; echo "       got  $2"; fails=$((fails + 1)); fi; }
+. "$ROOT/tests/_check.sh"
+check() { got_want "$@"; }
 
 export PUSH_BATCH_SECS=300 PUSH_BATCH_FLUSHER=0
 unset PUSH_NOW
