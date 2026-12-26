@@ -370,6 +370,14 @@ assert datetime.date.fromordinal(at(4100)) > datetime.date(2008, 6, 14)
 assert cov.estimated_dates({})(5) is None
 saved_p = cov.periodical_dates
 cov.periodical_dates = lambda series: []
+saved_d, cov.listener_dates = cov.listener_dates, lambda: {}
+# The Listener's index dates a number where it has it, and a week with no crossword is no puzzle.
+cov.listener_dates = lambda: {1050: D(2008, 6, 14), 1051: None}
+led = cov.Ledger("listener", "numbers")
+led.exists, led.filed = {1050, 1051}, set()
+cov.claim_numbered_sources(led, "listener", by_number)
+assert led.exists == {1050} and led.claims == {1050: ("gale", "by-hand-only")}, (led.exists, led.claims)
+cov.listener_dates = lambda: {}
 led = cov.Ledger("listener", "numbers")
 led.exists, led.filed = {1050, 3000, 4100, 4500}, {1000}
 cov.claim_numbered_sources(led, "listener", by_number)
@@ -390,6 +398,7 @@ cov.claim_numbered_sources(led, "nation", by_number)
 assert led.claims[1052] == ("archive.org", "not-read"), led.claims
 assert led.claims[1050] == ("archive.org", "page-held") and 3000 not in led.claims, led.claims
 cov.periodical_dates, cov.laid_out_dates = saved_p, saved_l
+cov.listener_dates = saved_d
 assert cov.CAUSES[("archive.org", "not-fetched")].actionable
 # no_source.json lists the runs of the keys with no source, in key order.
 assert cov.runs_of([1, 2, 3, 4, 5, 6], {1, 2, 4, 6}) == [[1, 2], [4, 4], [6, 6]]

@@ -723,6 +723,14 @@ def laid_out_dates(series):
             if r.get("date") and r.get("leaves")}
 
 
+def listener_dates():
+    """{number: print date, or None for a week the paper printed no crossword} of the Listener, from its
+    index pages already on disk (gale_listener.index); a year whose page is not there has none."""
+    import gale_listener
+    return {r["number"]: r["date"] if gale_listener.printed(r) else None
+            for r in gale_listener.index(fetch=False, times=True)}
+
+
 def claim_numbered_sources(led, series, by_number):
     """Claim each missing number of `series` no recoverable source claimed yet:
     its page read (pages_read) or, by its estimated print date, downloaded
@@ -741,6 +749,12 @@ def claim_numbered_sources(led, series, by_number):
 
         def at(n):
             return gale_jumbo.date_of(n)[0].toordinal()
+    elif series == "listener":  # its index dates every number: an estimate misses the double issues by weeks
+        dates = listener_dates()
+        led.exists -= {n for n, d in dates.items() if d is None} - led.filed
+
+        def at(n):
+            return dates[n].toordinal() if dates.get(n) else led.estimate(n)
     read = pages_read(series) if span else set()
     ordinals = [datetime.date.fromisoformat(d).toordinal() for d in issues]
     held = {datetime.date.fromisoformat(d).toordinal(): done for d, done in laid.items()}
