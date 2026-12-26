@@ -747,20 +747,25 @@ def pdf_preamble(runs, lines, size, xs, ys):
 
 
 def split_numbers(printed, starts):
-    """{cell: number}. Two cell numbers side by side can come out of the
-    text as one string ("89" on 8's cell where 9 starts the next), or as the
-    digits split across the two cells ("91" and "0" for 9 and 10): such strings
-    are taken as the grid's numbers when the grid's own numbering reads so and
-    the next cell holds no number of its own."""
+    """{cell: number}. Cell numbers side by side can come out of the text as
+    one string ("89" on 8's cell where 9 starts the next, "345" across three),
+    or as the digits split across two cells ("91" and "0" for 9 and 10): such
+    strings are taken as the grid's numbers when the grid's own numbering reads
+    so and the cells run into hold no number of their own."""
     out = {}
     for (y, x), t in sorted(printed.items()):
         if (y, x) in out:
             continue
+        run, joined, nxt = [], "", x
+        while (y, nxt) in starts and len(joined) < len(t) and (nxt == x or (y, nxt) not in printed):
+            run.append((y, nxt))
+            joined += str(starts[(y, nxt)])
+            nxt += 1
         a, b = starts.get((y, x)), starts.get((y, x + 1))
-        nxt = printed.get((y, x + 1))
-        if a is not None and b is not None and t == f"{a}{b}" and nxt is None:
-            out[(y, x)], out[(y, x + 1)] = a, b
-        elif a is not None and b is not None and nxt is not None and t + nxt == f"{a}{b}":
+        after = printed.get((y, x + 1))
+        if len(run) > 1 and joined == t:
+            out.update({cell: starts[cell] for cell in run})
+        elif a is not None and b is not None and after is not None and t + after == f"{a}{b}":
             out[(y, x)], out[(y, x + 1)] = a, b
         else:
             out[(y, x)] = int(t)
