@@ -18,6 +18,9 @@
  "solutions": {
   "origin": "published"
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +34,31 @@
     "text": "Amount of money made by a pastry-cook?",
     "enumeration": "8"
    },
-   "solution": "TURNOVER"
+   "solution": "TURNOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Amount of money",
+      "at": 0,
+      "meaning": "the total takings of a business over a period"
+     },
+     {
+      "text": "made by a pastry-cook",
+      "at": 16,
+      "meaning": "a folded pastry with a fruit filling, such as an apple one"
+     }
+    ],
+    "explanation": {
+     "surface": "A baker's earnings are being questioned.",
+     "walkthrough": "It reads as one question about a baker's income; cut it after 'money' and the second half describes something baked.",
+     "definitionFit": "A firm's total takings go by this name, and so does a folded fruit pastry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "made"
+    }
+   }
   },
   {
    "number": 5,
@@ -45,7 +72,53 @@
     "text": "Fish caught in unhappy environment",
     "enumeration": "4"
    },
-   "solution": "SCAD"
+   "solution": "SCAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "in places one piece within another"
+      },
+      {
+       "text": "environment",
+       "at": 23,
+       "note": "an environment is what surrounds something, so one piece forms the surroundings"
+      }
+     ],
+     "parts": [
+      {
+       "words": "unhappy",
+       "at": 15,
+       "gives": "SAD",
+       "note": "sad means unhappy"
+      },
+      {
+       "words": "caught",
+       "at": 5,
+       "gives": "C",
+       "note": "C is the cricket scorebook abbreviation for caught"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An angler lands a fish that was living in miserable surroundings.",
+     "walkthrough": "'Fish caught' belongs together only in the angling picture; 'caught' is the scorebook abbreviation.",
+     "definitionFit": "It is a spiny-finned sea creature related to the horse mackerel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "caught"
+    }
+   }
   },
   {
    "number": 8,
@@ -59,7 +132,41 @@
     "text": "Like one who pinches lamp — touched?",
     "enumeration": "5-8"
    },
-   "solution": "LIGHTFINGERED"
+   "solution": "LIGHTFINGERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like one who pinches",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "lamp",
+       "at": 21,
+       "gives": "LIGHT",
+       "note": "a light is a lamp"
+      },
+      {
+       "words": "touched",
+       "at": 28,
+       "gives": "FINGERED",
+       "note": "fingered means touched or handled"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone seems to be nipping a lamp, or perhaps is a little mad.",
+     "walkthrough": "To pinch is informal British English for to steal, so nobody is being nipped.",
+     "definitionFit": "To pinch is to steal, and this adjective describes a habitual thief."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pinches"
+    }
+   }
   },
   {
    "number": 10,
@@ -73,7 +180,51 @@
     "text": "Inhale, beginning to sense nasty smell",
     "enumeration": "5"
    },
-   "solution": "SNIFF"
+   "solution": "SNIFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inhale",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "beginning to",
+         "at": 8,
+         "note": "the beginning of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sense",
+         "at": 21
+        }
+       ]
+      },
+      {
+       "words": "nasty smell",
+       "at": 27,
+       "gives": "NIFF",
+       "note": "niff is informal British English for an unpleasant smell"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone breathes in and gradually notices a stink.",
+     "walkthrough": "'Beginning to sense' sounds like slowly noticing, but it asks only for the start of a word.",
+     "definitionFit": "Both mean to draw air in, here through the nose."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "beginning"
+    }
+   }
   },
   {
    "number": 11,
@@ -87,7 +238,30 @@
     "text": "Calculate dimensions of bar in America?",
     "enumeration": "7"
    },
-   "solution": "MEASURE"
+   "solution": "MEASURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Calculate dimensions of",
+      "at": 0,
+      "meaning": "to find the size of something, as with a ruler"
+     },
+     {
+      "text": "bar in America",
+      "at": 24,
+      "meaning": "the American term for a bar of music, the notes between two vertical lines on the stave"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody is sizing up an American drinking place.",
+     "walkthrough": "The bar is musical, not a saloon: Americans have a different name for that division of a score.",
+     "definitionFit": "To find something's size is one sense; the other is the American name for a bar of music."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bar"
+    }
+   }
   },
   {
    "number": 12,
@@ -101,7 +275,41 @@
     "text": "Catch sight of article — and fume!",
     "enumeration": "6"
    },
-   "solution": "SEETHE"
+   "solution": "SEETHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fume",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Catch sight of",
+       "at": 0,
+       "gives": "SEE",
+       "note": "to see something is to catch sight of it"
+      },
+      {
+       "words": "article",
+       "at": 15,
+       "gives": "THE",
+       "note": "the is the definite article in grammar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reader spots a piece in the newspaper and is furious.",
+     "walkthrough": "The article is a grammatical one, not something in a newspaper.",
+     "definitionFit": "Both mean to be boiling with anger, often without showing it openly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
+   }
   },
   {
    "number": 13,
@@ -115,7 +323,48 @@
     "text": "Language used in motor yacht in northern river",
     "enumeration": "6"
    },
-   "solution": "MERSEY"
+   "solution": "MERSEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "northern river",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "used in",
+       "at": 9,
+       "note": "used in tells you that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "motor yacht",
+       "at": 17,
+       "gives": "MY",
+       "note": "MY is the abbreviation for motor yacht, seen before ships' names"
+      },
+      {
+       "words": "Language",
+       "at": 0,
+       "gives": "ERSE",
+       "note": "Erse is a name for the Gaelic language, especially Irish"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sailors are swearing or chatting aboard a boat on a river in the north.",
+     "walkthrough": "The river is in the north of England.",
+     "definitionFit": "Liverpool stands on this river in north-west England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Language"
+    }
+   }
   },
   {
    "number": 16,
@@ -129,7 +378,46 @@
     "text": "Give authority to English politician, one with debts?",
     "enumeration": "7"
    },
-   "solution": "EMPOWER"
+   "solution": "EMPOWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Give authority to",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "English",
+       "at": 18,
+       "gives": "E"
+      },
+      {
+       "words": "politician",
+       "at": 26,
+       "gives": "MP",
+       "note": "an MP is a Member of Parliament"
+      },
+      {
+       "words": "one with debts",
+       "at": 38,
+       "gives": "OWER",
+       "note": "an ower is a person who owes money"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An English politician who is in the red is to be put in charge.",
+     "walkthrough": "'English politician, one with debts' reads as one person, but it is three separate pieces.",
+     "definitionFit": "To grant someone the right or ability to act is to do this to them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
+   }
   },
   {
    "number": 18,
@@ -143,7 +431,54 @@
     "text": "Form of expression originally in Douglas, Isle of Man",
     "enumeration": "5"
    },
-   "solution": "IDIOM"
+   "solution": "IDIOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Form of expression",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "originally",
+         "at": 19,
+         "note": "originally means at the origin, so take the letter each word starts with"
+        }
+       ],
+       "parts": [
+        {
+         "words": "in",
+         "at": 30
+        },
+        {
+         "words": "Douglas",
+         "at": 33
+        }
+       ]
+      },
+      {
+       "words": "Isle of Man",
+       "at": 42,
+       "gives": "IOM"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A turn of phrase first came from the Manx capital.",
+     "walkthrough": "Douglas is the capital of the Isle of Man, so the address looks like a single unit; 'originally' also covers the little word 'in'.",
+     "definitionFit": "A phrase such as 'over the moon', peculiar to a language, is one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "originally"
+    }
+   }
   },
   {
    "number": 20,
@@ -157,7 +492,59 @@
     "text": "Fly parent yearns to entertain cricket side",
     "enumeration": "5-4-4"
    },
-   "solution": "DADDYLONGLEGS"
+   "solution": "DADDYLONGLEGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "parent",
+       "at": 4,
+       "gives": "DADDY",
+       "note": "daddy is a child's word for a father, who is a parent"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "to entertain",
+         "at": 18,
+         "note": "to entertain is to have someone in as a guest, so one piece takes in another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "yearns",
+         "at": 11,
+         "gives": "LONGS",
+         "note": "longs means yearns"
+        },
+        {
+         "words": "cricket side",
+         "at": 31,
+         "gives": "LEG",
+         "note": "leg is one side of a cricket pitch, the side behind the batsman's legs as he stands to bat"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mother or father who flies longs to play host to a cricket team.",
+     "walkthrough": "The cricket side is half of the field, not a team of eleven.",
+     "definitionFit": "In Britain this is the popular name for the crane fly, a spindly winged insect."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "side"
+    }
+   }
   },
   {
    "number": 21,
@@ -171,7 +558,30 @@
     "text": "Register sound made by drum",
     "enumeration": "4"
    },
-   "solution": "ROLL"
+   "solution": "ROLL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Register",
+      "at": 0,
+      "meaning": "an official list of names, such as the one a teacher calls at school"
+     },
+     {
+      "text": "sound made by drum",
+      "at": 9,
+      "meaning": "the continuous rumble of rapid drumbeats"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone notices the noise of a drum.",
+     "walkthrough": "'Register' looks like a verb meaning notice, but it is a noun, a list of names.",
+     "definitionFit": "A school's list of names is one sense, and a rapid run of drumbeats is the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Register"
+    }
+   }
   },
   {
    "number": 22,
@@ -185,7 +595,48 @@
     "text": "One giving away drink, including something to carry it on?",
     "enumeration": "8"
    },
-   "solution": "BETRAYER"
+   "solution": "BETRAYER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One giving away",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "including",
+       "at": 23,
+       "note": "including means containing, so one piece has another within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "drink",
+       "at": 16,
+       "gives": "BEER",
+       "note": "beer is an alcoholic drink"
+      },
+      {
+       "words": "something to carry it",
+       "at": 33,
+       "gives": "TRAY",
+       "note": "a tray is what a waiter carries drinks on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A generous host hands out drinks and even throws in something to carry them on.",
+     "walkthrough": "'Giving away drink' sounds generous; stop after 'away' and the giving away is of a secret or a friend.",
+     "definitionFit": "To give someone away can mean to be disloyal and expose them, as a traitor does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "giving"
+    }
+   }
   },
   {
    "number": 1,
@@ -199,7 +650,39 @@
     "text": "Stories read in regimental establishments",
     "enumeration": "5"
    },
-   "solution": "TALES"
+   "solution": "TALES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stories read",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in says that the letters wanted lie within the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "regimental establishments",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Soldiers enjoy some reading in their barracks.",
+     "definitionFit": "Narratives in a book, such as Chaucer's from Canterbury, are stories that people read."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "establishments"
+    }
+   }
   },
   {
    "number": 2,
@@ -213,7 +696,36 @@
     "text": "When students raise money for jazzy piano music?",
     "enumeration": "7"
    },
-   "solution": "RAGTIME"
+   "solution": "RAGTIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "jazzy piano music",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "RAG TIME",
+     "parts": [
+      {
+       "words": "When students raise money",
+       "at": 0,
+       "note": "British students hold a rag, a run of stunts and events for charity, so this is the period when that happens"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Students are collecting funds to support jazz piano.",
+     "walkthrough": "A rag, or rag week, is a British university tradition of raising money for charity through stunts.",
+     "definitionFit": "Scott Joplin's syncopated piano pieces, such as 'The Entertainer', belong to this style."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "When"
+    }
+   }
   },
   {
    "number": 3,
@@ -227,7 +739,30 @@
     "text": "Uncommon, aggressive order to move to one side?",
     "enumeration": "3-2-3-3"
    },
-   "solution": "OUTOFTHEWAY"
+   "solution": "OUTOFTHEWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Uncommon",
+      "at": 0,
+      "meaning": "unusual, or far from the ordinary"
+     },
+     {
+      "text": "aggressive order to move to one side",
+      "at": 10,
+      "meaning": "what someone barging through a crowd might shout"
+     }
+    ],
+    "explanation": {
+     "surface": "An unusually hostile command is given to step aside.",
+     "walkthrough": "Hyphens make it an adjective; without them it is a shout at someone blocking the path.",
+     "definitionFit": "As an adjective it means unusual or remote; as a shout it tells people to stop blocking the path."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 4,
@@ -241,7 +776,40 @@
     "text": "Riddle resolved in game",
     "enumeration": "6"
    },
-   "solution": "ENIGMA"
+   "solution": "ENIGMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Riddle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "resolved",
+       "at": 7,
+       "note": "resolved can be read as solved again, or worked out into a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in game",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A puzzle is worked out during play.",
+     "walkthrough": "'Resolved' seems to say the riddle has been answered, but it is an instruction about the letters.",
+     "definitionFit": "Both are words for a puzzle or mystery that is hard to explain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "resolved"
+    }
+   }
   },
   {
    "number": 6,
@@ -255,7 +823,57 @@
     "text": "Greek island company gets fur distributed",
     "enumeration": "5"
    },
-   "solution": "CORFU"
+   "solution": "CORFU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Greek island",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gets",
+       "at": 21,
+       "note": "gets means acquires, so one piece has another added to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "company",
+       "at": 13,
+       "gives": "CO"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "distributed",
+         "at": 30,
+         "note": "distributed means spread around, so the letters are given new places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fur",
+         "at": 26
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A firm on a Greek island arranges for its furs to be delivered.",
+     "walkthrough": "'Greek island company' looks like one business; the island stands alone.",
+     "definitionFit": "It is one of the Ionian islands, off the north-west coast of Greece."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "distributed"
+    }
+   }
   },
   {
    "number": 7,
@@ -269,7 +887,58 @@
     "text": "Tottering stranger in outskirts of Derby",
     "enumeration": "7"
    },
-   "solution": "DODDERY"
+   "solution": "DODDERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tottering",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "outskirts of",
+         "at": 22,
+         "note": "outskirts are the outer edges, so take the first and last letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Derby",
+         "at": 35
+        }
+       ]
+      },
+      {
+       "words": "stranger",
+       "at": 10,
+       "gives": "ODDER",
+       "note": "odder means stranger, that is, more strange"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unknown person staggers about on the edge of an English city.",
+     "walkthrough": "'Stranger' looks like a person, but it is a comparative adjective, 'more strange'.",
+     "definitionFit": "Both describe someone unsteady on their feet, usually through old age."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stranger"
+    }
+   }
   },
   {
    "number": 9,
@@ -283,7 +952,54 @@
     "text": "Good party supported by Aussie churchyard worker",
     "enumeration": "11"
    },
-   "solution": "GRAVEDIGGER"
+   "solution": "GRAVEDIGGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "churchyard worker",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "supported by",
+       "at": 11,
+       "note": "in a down answer, a piece that supports another stands underneath it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Good",
+       "at": 0,
+       "gives": "G",
+       "note": "G is the abbreviation for good, as in school marks"
+      },
+      {
+       "words": "party",
+       "at": 5,
+       "gives": "RAVE",
+       "note": "a rave is a large, loud dance party"
+      },
+      {
+       "words": "Aussie",
+       "at": 24,
+       "gives": "DIGGER",
+       "note": "digger is an informal word for an Australian, especially a soldier"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Australian employed at a church backs a worthy political party.",
+     "walkthrough": "'Good party' could be a decent political group, but the party is a noisy all-night one.",
+     "definitionFit": "This person prepares the ground for burials beside a church."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "party"
+    }
+   }
   },
   {
    "number": 12,
@@ -297,7 +1013,58 @@
     "text": "Slim girl finally invested in transmitter",
     "enumeration": "7"
    },
-   "solution": "SLENDER"
+   "solution": "SLENDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Slim",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "invested in",
+       "at": 18,
+       "note": "invested in means put into, as money is put into a business"
+      }
+     ],
+     "parts": [
+      {
+       "words": "transmitter",
+       "at": 30,
+       "gives": "SENDER",
+       "note": "a sender is a person or thing that transmits"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "finally",
+         "at": 10,
+         "note": "finally points to the end of a word, so take its closing letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "girl",
+         "at": 5
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thin young woman at last puts her money into radio equipment.",
+     "walkthrough": "'Slim girl' looks like one person, but the two words do separate jobs.",
+     "definitionFit": "Both describe a figure that is attractively thin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "invested"
+    }
+   }
   },
   {
    "number": 14,
@@ -311,7 +1078,57 @@
     "text": "Boss's last greeting, extremely tremulous",
     "enumeration": "7"
    },
-   "solution": "SHIVERY"
+   "solution": "SHIVERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tremulous",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "last",
+         "at": 7,
+         "note": "last asks for the letter at the end of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Boss's",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "greeting",
+       "at": 12,
+       "gives": "HI",
+       "note": "hi is an informal greeting"
+      },
+      {
+       "words": "extremely",
+       "at": 22,
+       "gives": "VERY",
+       "note": "very means extremely"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An employer's farewell is spoken in a trembling voice.",
+     "walkthrough": "'Extremely' often asks for the outer letters of a word, but here it is simply replaced by a synonym.",
+     "definitionFit": "Both mean trembling, as from cold or fear."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "last"
+    }
+   }
   },
   {
    "number": 15,
@@ -325,7 +1142,57 @@
     "text": "Furrow observed initially in small wood",
     "enumeration": "6"
    },
-   "solution": "GROOVE"
+   "solution": "GROOVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Furrow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 26,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "small wood",
+       "at": 29,
+       "gives": "GROVE",
+       "note": "a grove is a small wood"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 16,
+         "note": "initially asks for the initial, the letter a word starts with"
+        }
+       ],
+       "parts": [
+        {
+         "words": "observed",
+         "at": 7
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone first notices a rut in the ground among some trees.",
+     "definitionFit": "Each is a long narrow channel cut into a surface."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "initially"
+    }
+   }
   },
   {
    "number": 17,
@@ -339,7 +1206,42 @@
     "text": "Reportedly sell bicycle part",
     "enumeration": "5"
    },
-   "solution": "PEDAL"
+   "solution": "PEDAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bicycle part",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "PEDAL",
+     "indicators": [
+      {
+       "text": "Reportedly",
+       "at": 0,
+       "note": "reportedly means a word is taken as it is heard, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sell",
+       "at": 11,
+       "gives": "PEDDLE",
+       "note": "to peddle is to sell, especially from door to door"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumour has it that a piece of a bike is to be sold off.",
+     "definitionFit": "It is the lever that a cyclist pushes round with a foot."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Reportedly"
+    }
+   }
   },
   {
    "number": 19,
@@ -353,7 +1255,45 @@
     "text": "Skinflint identified with endless unhappiness?",
     "enumeration": "5"
    },
-   "solution": "MISER"
+   "solution": "MISER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Skinflint",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "endless",
+       "at": 26,
+       "note": "endless means without an end, so the closing letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "unhappiness",
+       "at": 34,
+       "gives": "MISERY",
+       "note": "misery is great unhappiness"
+      },
+      {
+       "gives": "Y"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mean person is associated with permanent gloom.",
+     "walkthrough": "'Endless' suggests gloom that goes on for ever, but it is about where a word stops.",
+     "definitionFit": "Both are names for someone who hoards money and hates spending it, like Scrooge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "endless"
+    }
+   }
   }
  ]
 }
