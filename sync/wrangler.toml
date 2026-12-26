@@ -19,7 +19,7 @@ id = "85f9de552ea64b229c113df624fb6ca0"
 # minutes is well inside the gap between the run finishing and anyone waking up.
 # Analytics counters (POST /e). One SQLite-backed Durable Object, which the free
 # plan includes, so a beacon is not a KV write; the cron copies the counts into
-# the KV key "e:tally" at most hourly. See EventCounter in worker.js.
+# the KV key "e:tally" at most hourly. See EventCounter in counts.js.
 [[durable_objects.bindings]]
 name = "EVENTS"
 class_name = "EventCounter"
@@ -49,4 +49,4 @@ VAPID_PUBLIC_KEY = "BBaYG5WN1oquOhkTinUjxhbyxNcNM-0VrN_XJ83tnxwH1LoboNch3QIvUFHL
 #   wrangler secret put INTERNAL_CODES         # the owner's sync code(s), comma-separated
 # Kept out of the file because a code is the whole account. A code listed there
 # gets an x-ct-internal header on its sync replies, and its browsers then send
-# no analytics at all (see worker.js).
+# no analytics at all (see saves.js).

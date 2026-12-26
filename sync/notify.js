@@ -6,7 +6,7 @@
    that does not name the paper reads as somebody else's crossword. A hold that
    is off by a zone wakes a phone at four in the morning, which is exactly the
    thing it was added to stop. So they live here rather than inside
-   sync/worker.js's fan-out loop, where the only way to check them would be to
+   sync/push.js's fan-out loop, where the only way to check them would be to
    send a real push at a real phone.
 
    Loaded by the Worker with `import` and by tools/smoke_test.js with

@@ -404,7 +404,10 @@ const { EVENTS, ROOT, assert, beacons, clueText, defTexts, entryId, ev, fs, isAs
 // it is a counter that reads zero, which looks exactly like a thing nobody does.
 {
   const app = require("../app_src").read(ROOT);
-  const worker = fs.readFileSync(path.join(ROOT, "sync/worker.js"), "utf8");
+  const counts = fs.readFileSync(path.join(ROOT, "sync/counts.js"), "utf8");
+  // Every file of the Worker but the list itself.
+  const worker = fs.readdirSync(path.join(ROOT, "sync")).filter((f) => /\.js$/.test(f) && f !== "events.js")
+    .map((f) => fs.readFileSync(path.join(ROOT, "sync", f), "utf8")).join("\n");
   const page = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
 
   assert(Array.isArray(EVENTS) && new Set(EVENTS).size === EVENTS.length && EVENTS.length > 0,
@@ -440,8 +443,8 @@ const { EVENTS, ROOT, assert, beacons, clueText, defTexts, entryId, ev, fs, isAs
     assert(rungKeys.indexOf(n.slice(5)) >= 0,
       `sync/events.js lists "${n}", which is not a rung app.js can reveal`));
 
-  assert(/import CTEvents from "\.\/events\.js"/.test(worker) &&
-         /CTEvents\.indexOf\(name\) < 0/.test(worker),
+  assert(/import CTEvents from "\.\/events\.js"/.test(counts) &&
+         /CTEvents\.indexOf\(name\) < 0/.test(counts),
     "the Worker validates against the same file rather than a copy of the list");
   // Structural, not a spelling check: a second list in the Worker is the drift
   // this file exists to prevent, so no event name may appear in it as a literal.

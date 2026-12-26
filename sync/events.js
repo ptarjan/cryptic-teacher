@@ -4,7 +4,7 @@
    read the first clue and left is indistinguishable from one who filled the
    whole grid. These names are the difference, and they are the only difference:
    each one is a fact about a puzzle session, and there is nothing in any of them
-   about a person. See sync/worker.js for how one is stored and why two of them
+   about a person. See sync/counts.js for how one is stored and why two of them
    cannot be put back together into a visitor.
 
    Shared verbatim by the browser and the Worker so there is exactly one copy of
