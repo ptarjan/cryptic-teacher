@@ -378,9 +378,10 @@ def read_by_eye(rec, table):
     entries = [e for e in rec["entries"] if (e["number"], e["direction"]) not in fix]
     for (number, way), light in fix.items():
         if light:
-            answer, count, clue, spaced = (*light, None)[:4]
+            answer, count, clue, spaced, run = (*light, None, None)[:5]
             entries.append({"number": number, "direction": way, "answer": answer, "clue": clue,
-                            "enumeration": count, **({"answer_spaced": spaced} if spaced else {})})
+                            "enumeration": count, **({"answer_spaced": spaced} if spaced else {}),
+                            **({"run": run} if run else {})})
     entries.sort(key=lambda e: (e["direction"], e["number"]))
     unsplit = [g for g in rec.get("unsplit") or () if not any(tuple(x) in fix for x in g["lights"])]
     return {**{k: v for k, v in rec.items() if k != "unsplit"}, "entries": entries,
