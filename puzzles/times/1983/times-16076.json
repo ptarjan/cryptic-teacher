@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -176,9 +177,27 @@
     "enumeration": "6"
    },
    "solution": "TELLER",
-   "annotationWithheld": {
-    "why": "Cashier spill the beans (6): 'Cashier' gives TELLER, but 'spill the beans' is a verb meaning TELL, not the noun TELLER; no parse makes the second half define or build the full answer as printed",
-    "clue": "Cashier spill the beans"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cashier",
+      "at": 0,
+      "meaning": "a bank clerk who pays out and takes in money at the counter"
+     },
+     {
+      "text": "who spills the beans",
+      "at": 8,
+      "meaning": "to spill the beans is to let out a secret, so this is a person who reveals things"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as one indiscreet bank clerk; cut it after the first word and each part means the same word.",
+     "definitionFit": "One sense is the bank clerk who counts out money; the other is anybody who gives a secret away."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spills"
+    }
    }
   },
   {
@@ -735,9 +754,59 @@
     "enumeration": "9"
    },
    "solution": "INTENSIVE",
-   "annotationWithheld": {
-    "why": "Concentrated numbers, have concluded (9): TENS (numbers) and I'VE (have) give TENSIVE, but nothing in the clue as held supplies the opening IN; a word looks missing",
-    "clue": "Concentrated numbers, have concluded"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Concentrated",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in",
+       "at": 13
+      },
+      {
+       "words": "numbers",
+       "at": 16,
+       "gives": "TENS",
+       "note": "tens are numbers, as in the column to the left of the units"
+      },
+      {
+       "words": "numbers",
+       "at": 16,
+       "gives": "IV",
+       "note": "IV is the Roman numeral for four, a second number"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "concluded",
+         "at": 30,
+         "note": "something concluded has reached its finish, so only the closing letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "have",
+         "at": 25
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People gathered in large crowds have come to a decision.",
+     "walkthrough": "'Concentrated in numbers' looks like a crowd massing, but the first word stands alone as the definition. The plural 'numbers' covers two different ones, the second in Roman figures.",
+     "definitionFit": "A concentrated course of study or treatment packs a great deal of effort into a short time."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Concentrated"
+    }
    }
   },
   {
