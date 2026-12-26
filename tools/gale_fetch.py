@@ -807,7 +807,9 @@ def file_page(body, prod, day, doc, e):
             gale_listener.lay_out_fetched(day, doc, body, report="day" in e)
         return
     import gale_inbox
+    import page_push
     gale_inbox.lay_out_fetched(day, doc, body, e, prod=prod)
+    page_push.send_soon()  # in its own thread: the PC off or slow holds up no download
 
 
 def push_staged(log=print):

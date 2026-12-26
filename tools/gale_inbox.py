@@ -517,8 +517,13 @@ def lay_out_fetched(day, doc, data, entry, cache=CACHE, prod="TTDA", staging=Non
     to take, instead of in `cache`: the PDF inside the folder, manifest.json
     (every other file's name, size and sha256) written last, no edition
     record. A folder already there is never changed: this page's is then
-    <date>~<doc>."""
+    <date>~<doc>.
+
+    A page laid out in the fetchers' own CACHE is kept for the gaming PC's disk too (page_push.stage), from the
+    bytes in hand."""
     import tempfile
+
+    import page_push
     prize = entry.get("kind") == gale_docs.INDA_PRIZE_KIND
     item = ITEM if prod == "TTDA" else (PRIZE if prize else other_of(prod, day)).item
     url = DOC_URL.format(doc) if prod == "TTDA" else gale_docs.PERMALINK.format(doc=doc, prod=prod)
@@ -536,39 +541,39 @@ def lay_out_fetched(day, doc, data, entry, cache=CACHE, prod="TTDA", staging=Non
     work = Path(tempfile.mkdtemp(prefix=".gale_fetch-", dir=d.parent))
     tmp = work / day.isoformat()
     tmp.mkdir()
-    leaves, grid, at = [], False, 0
+    leaves, grid, at, files = [], False, 0, {}
     for p in laid["pages"]:
         grid |= p["found"]
         leaf = len(leaves)
-        (tmp / f"leaf_{leaf:04d}.jpg").write_bytes(jpegs[at:at + p["bytes"]])
+        files[f"leaf_{leaf:04d}.jpg"] = jpegs[at:at + p["bytes"]]
         at += p["bytes"]
         leaves.append({"leaf": leaf, "width": p["width"], "height": p["height"], "file": name})
     m = {"file": name, "date": day.isoformat(), "how": FETCHED_HOW, "docId": doc,
          "cited": (entry.get("title") or "").strip().rstrip(". ") or None, "page": entry.get("page"), "grid": grid,
          "lattice": any(p.get("lattice") for p in laid["pages"]), "how_page": entry.get("how"),
          "prod": prod, "matcher": gale_docs.MATCHER[prod]}
-    (tmp / "pages.json").write_text(json.dumps({
+    files[f"sources-{hashlib.sha256(data).hexdigest()[:16]}.json"] = json.dumps([m], indent=1).encode()
+    files["pages.json"] = json.dumps({
         "item": item.format(day.year), "edition": day.isoformat(), "date": day.isoformat(), "leaves": len(leaves),
-        "crossword_pages": leaves, "url": url}, indent=1))
-    (tmp / f"sources-{hashlib.sha256(data).hexdigest()[:16]}.json").write_text(json.dumps([m], indent=1))
+        "crossword_pages": leaves, "url": url}, indent=1).encode()
+    for n, body in files.items():
+        (tmp / n).write_bytes(body)
     if staging:
         (tmp / name).write_bytes(data)
-        files = [{"name": f.name, "size": f.stat().st_size, "sha256": hashlib.sha256(f.read_bytes()).hexdigest()}
+        named = [{"name": f.name, "size": f.stat().st_size, "sha256": hashlib.sha256(f.read_bytes()).hexdigest()}
                  for f in sorted(tmp.iterdir())]
-        (tmp / "manifest.json").write_text(json.dumps({"files": files}, indent=1))
+        (tmp / "manifest.json").write_text(json.dumps({"files": named}, indent=1))
         tmp.rename(d)
         work.rmdir()
         return d
-    if d.exists():
-        merge_edition(d, tmp, m)
+    if d.exists() or not move_dir(tmp, d):  # or an edition appeared meanwhile: this page joins it
+        files = merge_edition(d, tmp, m, files)
         shutil.rmtree(work)
-        return d
-    if not move_dir(tmp, d):  # an edition appeared meanwhile: this page joins it
-        merge_edition(d, tmp, m)
-        shutil.rmtree(work)
-        return d
-    work.rmdir()
-    note_edition(d, [m])
+    else:
+        work.rmdir()
+        note_edition(d, [m])
+    if files and cache == CACHE:
+        page_push.stage(d.parent.name, d.name, files)
     return d
 
 
@@ -609,21 +614,23 @@ def copy_in(src, dst):
     os.replace(part, dst)
 
 
-def merge_edition(d, tmp, m):
+def merge_edition(d, tmp, m, files):
     """Add the page laid out in `tmp` (its source `m`) to the edition `d` already on disk, which is never
     replaced or emptied: its leaves, its pages.json entries and its source files stay, the new leaves are
     numbered after them. A page whose document `d` already holds is left out. Each file is written whole
-    (a temp name, then a rename), pages.json last."""
+    (a temp name, then a rename), pages.json last. `files` is what `tmp` holds, {name: bytes}: returned under the
+    names it now has in `d`, or {} when left out."""
     have = json.loads((d / "pages.json").read_text()) if (d / "pages.json").exists() else {}
     held = {s.get("docId") for f in d.glob("sources-*.json") for s in json.loads(f.read_text())}
     if m["docId"] in held:
-        return
+        return {}
     start = max([int(p.stem.split("_")[1]) for p in d.glob("leaf_*.jpg")] + [-1]) + 1
-    new = json.loads((tmp / "pages.json").read_text())
-    leaves = []
+    new = json.loads(files["pages.json"])
+    leaves, now = [], {}
     for leaf in new["crossword_pages"]:
         at = start + len(leaves)
         copy_in(tmp / f"leaf_{leaf['leaf']:04d}.jpg", d / f"leaf_{at:04d}.jpg")
+        now[f"leaf_{at:04d}.jpg"] = files[f"leaf_{leaf['leaf']:04d}.jpg"]
         leaves.append({**leaf, "leaf": at})
     src = next(tmp.glob("sources-*.json"))
     # Never over a source file already there (two documents may hash alike): another name, then the move.
@@ -632,9 +639,11 @@ def merge_edition(d, tmp, m):
         name = f"{name[:-len('.json')]}-{m['docId']}.json"
     copy_in(src, d / name)
     merged = {**new, **have, "leaves": start + len(leaves), "crossword_pages": [*have.get("crossword_pages", []), *leaves]}
-    (d / ".pages.json.part").write_text(json.dumps(merged, indent=1))
+    now[name], now["pages.json"] = files[src.name], json.dumps(merged, indent=1).encode()
+    (d / ".pages.json.part").write_bytes(now["pages.json"])
     os.replace(d / ".pages.json.part", d / "pages.json")
     note_edition(d, [*(editions().get(f"{d.parent.name}/{d.name}", {}).get("sources") or []), m])
+    return now
 
 
 def note_edition(d, sources=None):
