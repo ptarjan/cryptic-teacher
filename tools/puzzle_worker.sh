@@ -1550,7 +1550,6 @@ worker_finish() {   # id what sidfile log
   worker_chain_end
   # 3 (only with WORKER_KEEP_CUTOFF_FIX set): the fix run was cut off (a limit, a crash) and the file still fails, so
   # the conversation and its scratch are kept for the caller to resume.
-  [ "$rc" -eq 3 ] && return 3
   worker_forget "$3"
   worker_clean "$1"
   return $rc

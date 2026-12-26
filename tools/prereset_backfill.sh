@@ -1525,7 +1525,7 @@ pool_landed() {   # pid
     { read -r rc; read -r again; read -r requeue; } <"$f"
     rm -f "$f" "$f".{out,fix,tmp,base,turn} "/tmp/ct-prereset-$id.asked"
     for a in $again; do pool_cold_forget "$a"; done
-    :
+    finished_puzzle "$id" "$what" "$rc" "$again" "$requeue"
     # A bag out of turns is a failure of the wave as well, judged now that what it finished is in.
     case "$mode" in turn*) [ "$rc" = 3 ] || WAVE_FAILED_IDS+=("$id") ;; esac
     return 0
