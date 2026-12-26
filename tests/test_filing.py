@@ -18,16 +18,25 @@ import sys
 import tempfile
 from pathlib import Path
 
-import _path  # noqa: F401  (puts tools/ on sys.path)
+import _path  # puts tools/ on sys.path
 from _check import detailed_repr as check, fails
 
 if os.environ.get("CT_TOOLS"):
     sys.path.insert(0, os.environ["CT_TOOLS"])
 
+import andlit_azed
 import fetch_puzzle as fp
+import ft_pdf_puzzles
+import ft_puzzles
+import genius_posts
+import genius_puzzles
 import groups
+import indy_puzzles
 import puzzle_integrity
 import puzzle_paths
+import tls_image_keys
+import tls_pdf_keys
+import tls_puzzles
 
 TMP = Path(tempfile.mkdtemp())
 OUT = TMP / "out"
@@ -44,19 +53,13 @@ def writer(path, puzzle, generator=None, dry_run=False, awaits=True):
     return got
 
 
-# Before any filer is imported: each binds these names as it is imported.
-fp.write_puzzle_file = writer
-fp.puzzle_path = lambda series, number: OUT / f"{series}-{number}.json"
-
-import andlit_azed  # noqa: E402
-import ft_pdf_puzzles  # noqa: E402
-import ft_puzzles  # noqa: E402
-import genius_posts  # noqa: E402
-import genius_puzzles  # noqa: E402
-import indy_puzzles  # noqa: E402
-import tls_image_keys  # noqa: E402
-import tls_pdf_keys  # noqa: E402
-import tls_puzzles  # noqa: E402
+# Every module that bound these names as it was imported (an older tools/ has no filing.py).
+for mod in [fp, sys.modules.get("filing"), andlit_azed, ft_pdf_puzzles, ft_puzzles, genius_posts, genius_puzzles,
+            indy_puzzles, tls_image_keys, tls_pdf_keys, tls_puzzles]:
+    for name, stand_in in (("write_puzzle_file", writer),
+                           ("puzzle_path", lambda series, number: OUT / f"{series}-{number}.json")):
+        if hasattr(mod, name):
+            setattr(mod, name, stand_in)
 
 NEW, REPRINT, REFUSED, UNSOLVED, CORRECTED = range(5)
 DAY = datetime.date(2024, 1, 5)
