@@ -212,19 +212,6 @@ assert "<td>3</td><td>10 Dec</td><td>" + B.WORK["filed"] in tab and "Work on it"
 
 P.HISTORY = path
 
-# Where the Gale downloader is: recorded nightly from its plan (its state is
-# on the downloader's host).
-from datetime import date as _d
-rows = [("TTDA", _d(1935, 1, 16), None), ("TTDA", _d(1935, 1, 15), None), ("TTDA", _d(1934, 12, 31), None),
-        ("LSNR", _d(1935, 1, 1), None)]
-cur = R.fetching(rows, {"TTDA": "The Times"})
-assert cur == {"paper": "The Times", "year": 1935, "left": 2, "back": True}, cur
-assert R.fetching([]) is None
-assert R.fetching([("TLSH", _d(1992, 1, 3)), ("TLSH", _d(1992, 1, 10))])["back"] is False
-P.FETCHING = Path(tempfile.mkdtemp()) / "fetching.json"
-assert P.load_fetching() == {}
-P.save_fetching({"at": "2026-10-18", **cur})
-assert P.load_fetching()["year"] == 1935
 idx = {"puzzles": [{"series": "times", "hasSolutions": True, "annotated": True}] * 4
                   + [{"series": "times", "hasSolutions": False, "annotated": False}]}
 def ided(idx):
@@ -445,12 +432,12 @@ try:
     assert len(reads) == 1 and len(got) == 1, (reads, got)
     assert R.UNREAD == 1, R.UNREAD
     # ...and a night cut off so records no row (a partial count is a fake drop).
-    R.corpus, corpus_was, R.gale_cursor, cursor_was = (lambda: got), R.corpus, (lambda t: None), R.gale_cursor
+    R.corpus, corpus_was = (lambda: got), R.corpus
     try:
         assert R.record("2099-01-01") is None
         assert R.main(["progress_record.py", "record"]) == R.SKIPPED == 3, "a skipped row exits 3: step not done"
     finally:
-        R.corpus, R.gale_cursor = corpus_was, cursor_was
+        R.corpus = corpus_was
 finally:
     R.puzzle_row = real
 
