@@ -123,8 +123,9 @@ BACKOFF = 60.0
 #: at most IDLE_MAX times in a row, then end.
 IDLE, IDLE_MAX = 180.0, 20
 #: The queue is worked out again after this many downloads (wanted() and
-#: the staged dates move only with a sync).
-REPLAN = 15
+#: the staged dates move only with a sync): not sooner, for a plan takes about three minutes on the busy server
+#: (17:27 to 17:30, 2026-12-26), as long as six downloads.
+REPLAN = 45
 #: A Gale page PDF is a whole newspaper page: far more than this.
 MIN_PDF = 20_000
 FETCHED = Path(os.path.expanduser("~/.cache/gale_inbox/fetched.json"))
