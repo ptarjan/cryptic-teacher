@@ -4,6 +4,8 @@
     python3 tools/carry_reprint_answers.py            # list what would carry
     python3 tools/carry_reprint_answers.py --write    # write it
     python3 tools/carry_reprint_answers.py book-43065 # only the pairs naming these ids
+    python3 tools/carry_reprint_answers.py --unsolved --write  # every unsolved puzzle whose other print, a book's or
+                                                      # a newspaper's, is found by its clues (the nightly's solutions unit)
 
 Every pair of clue_index.REPRINTS whose two files are held, and which
 reprints.mismatch() finds one grid with agreeing answers, is looked at: where
@@ -14,8 +16,17 @@ A model-filled copy of a puzzle whose other print is published takes that
 key. Nothing is deleted and no clue words or annotations change. A pair where
 both answer is otherwise left as it is, and named when the copies' origins
 differ so it can be settled by hand.
+
+A pair with no REPRINTS row: --unsolved looks each puzzle with no answer up in
+the clue index (clues_only.copy_of, the test by which the burn leaves it out of
+its queue: prereset_plan.without_copies) and pairs it with the copy when exactly
+one of the two is a book, the rule reprints.same_print goes by. 12-25: seven
+newspaper and book puzzles sat with no answers beside a solved and hinted copy.
+Two newspaper files alike are a rerun, or one filed under a wrong number: a
+person says which, in a REPRINTS row.
 """
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -24,7 +35,7 @@ import provenance
 import puzzle_integrity
 import puzzle_paths
 import reprints
-from fetch_puzzle import grade_model_fill, read_puzzle_file, write_puzzle_file
+from fetch_puzzle import grade_model_fill, is_book, read_puzzle_file, write_puzzle_file
 
 
 #: A model fill and the paper's key may differ in this many lights; the key wins (reprints.MAX_DIFFERING).
@@ -37,10 +48,42 @@ def pairs(only=()):
     return [p for p in out if not only or set(p) & set(only)]
 
 
-def plan(only=()):
-    """({target id: (source id, carried puzzle, target path)}, [notes])."""
+def unsolved_ids():
+    """The ids the index gives no answer at all, or not all of them (plan() reads the file)."""
+    index = json.loads((puzzle_paths.PUZZLE_DIR / "index.json").read_text(encoding="utf-8"))
+    return [r["id"] for r in index["puzzles"]
+            if not r.get("hasSolutions") and not r.get("annotated") and not r.get("modelPartial")]
+
+
+def found_pairs(ids, read=None, copies=None):
+    """[(unsolved id, id of its other print)] for the `ids` that hold no answer: each puzzle whose clues are its
+    own (`copies(puzzle)`: ids, default the clue index's), one of the two a book and the other not, and each
+    REPRINTS partner."""
+    read = read or (lambda pid: read_puzzle_file(p) if (p := puzzle_paths.find(pid)) else None)
+    copies = copies or held_copies
+    out = []
+    for pid in ids:
+        puzzle = read(pid)
+        if puzzle is None or any(e.get("solution") for e in puzzle["entries"]):
+            continue
+        listed = [b if a == pid else a for a, b in pairs([pid])]
+        out += [(pid, other) for other in listed + [c for c in copies(puzzle) if is_book(pid) != is_book(c)]]
+    return out
+
+
+def held_copies(puzzle):
+    """Every held puzzle whose clues are `puzzle`'s, best first."""
+    import clues_only
+    found = []
+    clues_only.copy_of(puzzle, None, lambda other: found.append(other) and False)
+    return list(dict.fromkeys(found))
+
+
+def plan(only=(), found=()):
+    """({target id: (source id, carried puzzle, target path)}, [notes]), of pairs(only) or, where given, of
+    `found` alone (found_pairs)."""
     todo, notes = {}, []
-    for a, b in pairs(only):
+    for a, b in found or pairs(only):
         paths = [puzzle_paths.find(i) for i in (a, b)]
         if None in paths:
             continue
@@ -51,6 +94,8 @@ def plan(only=()):
         origins = [p["solutions"]["origin"] for p in (pa, pb)]
         before = len(todo)
         for (t, s, path) in ((pa, pb, paths[0]), (pb, pa, paths[1])):
+            if t["id"] in todo:
+                continue
             if (new := reprints.carried(t, s)) is not None:
                 todo[t["id"]] = (s["id"], new, path)
         if len(todo) == before and origins[0] != origins[1] and "unsolved" not in origins:
@@ -87,13 +132,13 @@ def write_carried(tid, sid, new, path, err=sys.stderr, generator=None, dry_run=F
     return True
 
 
-def carry(only=(), write=False, err=sys.stderr):
+def carry(only=(), write=False, err=sys.stderr, found=()):
     """Carry what plan(only) finds; with `write`, write each carried file.
 
     ([(target id, source id, origin)] carried, or only listed when not `write`,
     [notes]). A copy that cannot be written (provenance findings, a refused
     write) is named on `err` and left out of the list; the others still go."""
-    todo, notes = plan(only)
+    todo, notes = plan(only, found) if found else plan(only)
     done = []
     for tid, (sid, new, path) in sorted(todo.items()):
         if write and not write_carried(tid, sid, new, path, err):
@@ -106,8 +151,13 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("ids", nargs="*", help="only the pairs naming these ids")
     ap.add_argument("--write", action="store_true")
+    ap.add_argument("--unsolved", action="store_true", help="the pairs found by clues (above), of these ids or all")
     a = ap.parse_args(argv)
-    done, notes, found = carry(a.ids, a.write)
+    prints = found_pairs(a.ids or unsolved_ids()) if a.unsolved else ()
+    if a.unsolved and not prints:
+        print("no unsolved puzzle has another print held")
+        return 0
+    done, notes, found = carry(a.ids, a.write, found=prints)
     for tid, sid, origin in done:
         print(f"{tid} <- {sid} ({origin})")
     for n in notes:

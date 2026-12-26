@@ -1956,7 +1956,7 @@ def self_test():
     bad = (cover_self_test(covers) + width_self_test() + tag_self_test()
            + first_self_test() + backlog_self_test() + small_self_test() + fresh_self_test()
            + reannotate_self_test() + redo_pin_self_test() + best_effort_self_test()
-           + withheld_blank_self_test() + clue_doubts_self_test()
+           + withheld_blank_self_test() + clue_doubts_self_test() + left_out_self_test()
            + anchor_self_test() + away_self_test())
     n = (len(covers) + len(WIDTH_CASES) + len(NEED_CASES) + len(MEM_CASES) + len(MEM_DETAIL_CASES)
          + len(CPU_CASES) + len(LOAD_CASES) + len(METER_CASES) + len(REPLAY_CASES) + 21 + len(TAG_CASES) + 2 + len(FIRST_CASES) + 3 + 4
@@ -3593,7 +3593,45 @@ BY_DEMAND = ["everyman", "indysunday", "quiptic", "cryptic", "independent"]
 LAST = ["canberra"]
 
 
-def backlog(rows, annotate_blocked=(), solve_blocked=(), only=(), index=None, known=frozenset()):
+def row_hold(row):
+    """Why the index row alone keeps an unhinted puzzle out of the queue, None when it does not. backlog() leaves
+    out exactly these, and print_backlog names them with this reason."""
+    from fetch_puzzle import cold_solvable
+    if not series.is_cryptic(row["series"]):
+        return "not a cryptic series"
+    if row.get("numeric"):
+        return "numerical, parked"
+    if row.get("awaitsPreamble"):
+        return "awaits its preamble (puzzle_integrity.awaits_preamble)"
+    if row.get("hasSolutions") or row.get("modelPartial") or cold_solvable(row):
+        return None
+    if row.get("writeupKeyed"):
+        return "keyed by a blog whose answers were not all read (provenance.writeup_keyed): mend the reader"
+    return "too few of its clues are held to solve it (fetch_puzzle.cold_solvable)"
+
+
+def rejudged(rows, read=None):
+    """`rows`, each unhinted one that row_hold keeps out read again off its file by the code as it is now. The index
+    is built once, at the burn's start, and fresh_rows reads only files written since, so a hold ended by a change of
+    CODE went on for the whole run (12-25: times-15043 and times-22214, "see instructions" in a sentence no longer a
+    pointer to a preamble, waited on). They are under a hundred, off the row cache. `read(ids)`: {id: row}."""
+    held = [r["id"] for r in rows if not r["annotated"] and row_hold(r)]
+    if not held:
+        return rows
+    now = (read or rows_now)(held)
+    return [now.get(r["id"], r) for r in rows]
+
+
+def rows_now(ids):
+    """{id: the index row of its file} for the `ids` with a file in the index's own tree."""
+    import puzzle_paths
+    with puzzle_paths.listed_once():
+        files = [puzzle_paths.find_listed(i) for i in ids]
+    tree = Path(INDEX).resolve().parent
+    return {r["id"]: r for r in read_rows([f for f in files if f and tree in Path(f).resolve().parents])}
+
+
+def backlog(rows, annotate_blocked=(), solve_blocked=(), only=(), index=None, known=frozenset(), copies=None):
     """The burn's queue: every un-annotated row, round-robin across the series,
     newest first inside each one.
 
@@ -3623,20 +3661,17 @@ def backlog(rows, annotate_blocked=(), solve_blocked=(), only=(), index=None, kn
     day; undated sorts last inside its lane and never raises. only, when given,
     narrows the queue to those series keys. With the clue `index`, a row to be
     solved cold whose clues are a held puzzle's is left out (without_copies),
-    but one of `known` (queued_already()), judged when it was queued."""
-    from fetch_puzzle import cold_solvable
+    but one of `known` (queued_already()), judged when it was queued. A dict
+    passed as `copies` is given {id left out as a copy: the puzzle it copies}."""
     annotate_blocked, solve_blocked, only = set(annotate_blocked), set(solve_blocked), set(only)
     todo = [p for p in rows
-            if not p["annotated"] and p["id"] not in annotate_blocked
-            and not p.get("awaitsPreamble") and not p.get("numeric")
-            and series.is_cryptic(p["series"])
-            and (p.get("hasSolutions") or p.get("modelPartial")
-                 or (cold_solvable(p) and p["id"] not in solve_blocked))
+            if not p["annotated"] and p["id"] not in annotate_blocked and not row_hold(p)
+            and (p.get("hasSolutions") or p.get("modelPartial") or p["id"] not in solve_blocked)
             and (not only or p["series"] in only)]
     import puzzle_paths
     with puzzle_paths.listed_once():   # it reads each cold solve's file: one listing a series, not one an id
-        todo = without_copies(todo, rows, index, known=known)
-    todo = without_reprint_twins(todo)
+        todo = without_copies(todo, rows, index, known=known, copies=copies)
+    todo = without_reprint_twins(todo, copies)
     return round_robin(todo) + reannotate_tier(rows, annotate_blocked, only, {p["id"] for p in todo})
 
 
@@ -3657,12 +3692,14 @@ def queued_now(rows, held_out=None, held=None):
                    os.environ.get("CT_SERIES", "").split())
 
 
-def without_copies(todo, rows, index=None, read=None, known=frozenset()):
+def without_copies(todo, rows, index=None, read=None, known=frozenset(), copies=None):
     """`todo` less the puzzles of puzzles/ whose cold solve would be paid for and
     then refused: they have no answers and their clues are a held puzzle's
     (clues_only.copy_of, as clues_only_rows leaves out a clues-only record).
     book-19039 (26 of 32 clues are book-23195's) was solved cold, then refused
-    at filing as a near-duplicate. The file stays.
+    at filing as a near-duplicate. The file stays, and where one of the two is a
+    book it takes the other's answers (tools/carry_reprint_answers.py --unsolved,
+    the nightly's solutions unit), which queues it as an answered puzzle.
     A match counts as the original when it holds answers or hints (or is not an
     index row), or is itself a cold solve in `todo` that sorts first (a newspaper id before a book's, which
     fetch_puzzle.unsolved_book_yields lets give way; then the smaller id): of two
@@ -3689,8 +3726,11 @@ def without_copies(todo, rows, index=None, read=None, known=frozenset()):
             if row is None or row.get("hasSolutions") or row.get("annotated") or row.get("modelPartial"):
                 return True
             return other in cold and copy_rank(other) < copy_rank(pid)
-        if not clues_only.copy_of(puzzle, index, original):
+        copy = clues_only.copy_of(puzzle, index, original)
+        if not copy:
             kept.append(p)
+        elif copies is not None:
+            copies[pid] = copy[0]
     return kept
 
 
@@ -3700,7 +3740,7 @@ def copy_rank(pid):
     return (pid.startswith("book-"), pid)
 
 
-def without_reprint_twins(todo):
+def without_reprint_twins(todo, copies=None):
     """`todo` less each cold-solve row whose known reprint partner (clue_index.REPRINTS)
     is a cold solve in `todo` that ranks first (copy_rank): of a pair both unsolved
     only one is solved, and tools/carry_reprint_answers.py gives the other its
@@ -3714,9 +3754,81 @@ def without_reprint_twins(todo):
         a, b = sorted(pair)
         partners.setdefault(a, set()).add(b)
         partners.setdefault(b, set()).add(a)
-    return [p for p in todo
-            if p["id"] not in cold
-            or not any(o in cold and copy_rank(o) < copy_rank(p["id"]) for o in partners.get(p["id"], ()))]
+    kept = []
+    for p in todo:
+        pid = p["id"]
+        first = min((o for o in partners.get(pid, ()) if o in cold), key=copy_rank, default=None)
+        if pid not in cold or first is None or copy_rank(first) > copy_rank(pid):
+            kept.append(p)
+        elif copies is not None:
+            copies[pid] = first
+    return kept
+
+
+def left_out(rows, queued, reasons):
+    """{reason: [each unhinted puzzle of `rows` it keeps out of `queued`, with its own detail]}: every one, under the
+    first of `reasons` that has it, [(reason, ids or {id: detail})] in order; row_hold's own reasons come first. One no
+    reason has is under UNNAMED, a filter that does not say what it drops: until 12-25 eleven puzzles sat out so."""
+    out = {}
+    for r in rows:
+        pid = r["id"]
+        if r["annotated"] or pid in queued:
+            continue
+        why, detail = row_hold(r), None
+        if why is None:
+            why, got = next(((name, ids) for name, ids in reasons if pid in ids), (UNNAMED, ()))
+            detail = got[pid] if isinstance(got, dict) else None
+        out.setdefault(why, []).append(f"{pid} ({detail})" if detail else pid)
+    return out
+
+
+UNNAMED = "NO REASON NAMED (a filter of prereset_plan.backlog that left_out is not told of)"
+
+
+def print_left_out(held):
+    """left_out()'s lines, each with all its ids, on stderr (the burn's log), and in $CT_PLAN_HELD (a file) where the
+    caller drops the rest of stderr (a re-plan)."""
+    lines = [f"  left out, {why} ({len(ids)}): {' '.join(sorted(ids))}"
+             for why, ids in sorted(held.items(), key=lambda kv: (-len(kv[1]), kv[0]))]
+    print("\n".join(lines), file=sys.stderr)
+    if path := os.environ.get("CT_PLAN_HELD"):
+        Path(path).write_text("".join(f"{ln}\n" for ln in lines), encoding="utf-8")
+
+
+def left_out_self_test():
+    bad = 0
+    row = {"series": "times", "annotated": False, "hasSolutions": True}
+    rows = [{**row, "id": "times-1"}, {**row, "id": "times-2", "awaitsPreamble": True}, {**row, "id": "times-3"},
+            {**row, "id": "times-4", "hasSolutions": False}, {**row, "id": "times-5"}, {**row, "id": "times-6"},
+            {**row, "id": "times-7", "annotated": True},
+            {**row, "id": "times-8", "hasSolutions": False, "writeupKeyed": True}]
+    got = left_out(rows, {"times-1"}, [("reread", {"times-3"}), ("copy", {"times-4": "book-1", "times-3": "late"}),
+                                       ("cut", {"times-5": "8-down"})])
+    want = {row_hold(rows[1]): ["times-2"], "reread": ["times-3"], "copy": ["times-4 (book-1)"],
+            "cut": ["times-5 (8-down)"], UNNAMED: ["times-6"], row_hold(rows[7]): ["times-8"]}
+    if got != want:
+        print(f"FAIL left_out = {got}, want {want}", file=sys.stderr)
+        bad += 1
+    # what the row holds is what backlog() leaves out, and a hold the code has ended since the index is ended here
+    if {r["id"] for r in backlog(rows)} != {r["id"] for r in rows if not r["annotated"] and not row_hold(r)}:
+        print("FAIL backlog and row_hold leave out different puzzles", file=sys.stderr)
+        bad += 1
+    asked = []
+
+    def read(ids):
+        asked.extend(ids)
+        return {"times-2": {**row, "id": "times-2"}}
+    now = {r["id"]: row_hold(r) for r in rejudged(rows, read)}
+    if asked != ["times-2", "times-8"] or now["times-2"] or not now["times-8"]:
+        print(f"FAIL rejudged: re-read {asked}, times-2 {now['times-2']}, times-8 {now['times-8']}", file=sys.stderr)
+        bad += 1
+    copies = {}
+    pair = [{**row, "id": i, "hasSolutions": False} for i in ("book-43065", "sundaytimes-2520")]
+    if [p["id"] for p in without_reprint_twins(pair, copies)] != ["sundaytimes-2520"] or copies != {
+            "book-43065": "sundaytimes-2520"}:
+        print(f"FAIL without_reprint_twins names {copies}", file=sys.stderr)
+        bad += 1
+    return bad
 
 
 def read_listed(pid):
@@ -4397,6 +4509,7 @@ def print_backlog(annotate_blocked, solve_blocked):
     (clue_doubts, doubt_holds). $CT_SERIES, a space-separated list of series keys, narrows it to
     those papers. Clues-only puzzles join it as clues_only_rows()."""
     import clue_cutoff
+    import failed_inputs
     import scan_queue
     began = time.time()
     try:
@@ -4408,6 +4521,7 @@ def print_backlog(annotate_blocked, solve_blocked):
     requests = scan_queue.open_requests()
     rows = fresh_rows(index["puzzles"])
     del index  # ~130 MB of objects, not needed again
+    rows = rejudged(rows)
     _progress(f"{len(rows)} rows, those written since the index re-read", began)
     known = queued_already()
     apart = redo_apart(requests, rows, known=known)
@@ -4444,8 +4558,9 @@ def print_backlog(annotate_blocked, solve_blocked):
     if by_hand:
         print(f"  {len(by_hand)} puzzles wait for a hand correction of their clues, left out", file=sys.stderr)
     rereads = (rereads - free) | cold | by_hand
+    copies, only = {}, os.environ.get("CT_SERIES", "").split()
     todo = backlog(rows + held, annotate_blocked.split() + sorted(rereads), solve_blocked.split(),
-                   os.environ.get("CT_SERIES", "").split(), index=held_index, known=known)
+                   only, index=held_index, known=known, copies=copies)
     _progress(f"queue of {len(todo)} ordered, {len(held)} held clues-only", began)
     for p in todo[:5]:
         when = (f"{p['year']:<10}" if "year" in p
@@ -4469,7 +4584,21 @@ def print_backlog(annotate_blocked, solve_blocked):
         todo = [p for p in todo if p["id"] not in cut]
         queued -= set(cut)
         print(f"  {len(cut)} puzzles hold a clue cut short or garbled (tools/clue_cutoff.py), left out until "
-              f"their source is read again: {' '.join(sorted(cut)[:5])}", file=sys.stderr)
+              "their source is read again", file=sys.stderr)
+    failed = set(annotate_blocked.split()) - set(full := failed_inputs.full_held())
+    print_left_out(left_out(rows + held, queued | known, [
+        ("not one of $CT_SERIES", {r["id"] for r in rows + held if only and r["series"] not in only}),
+        ("held from hints too by tools/data/cold_hold.tsv (`all`)", set(full)),
+        ("clues being corrected by hand (scan_queue.BY_HAND)", set(by_hand)),
+        ("lacks answers, its solution is being looked for (tools/data/cold_hold.tsv)", cold),
+        ("its hinting failed on these inputs (tools/failed_inputs.py)", failed),
+        ("waits on its solution reread", waiting),
+        ("waits on a re-read of its scan", rereads),
+        ("its solve failed on these inputs (tools/failed_inputs.py)", set(solve_blocked.split())),
+        ("its clues are another held puzzle's: a book and a newspaper share answers nightly (tools/carry_reprint_answers.py), "
+         "two newspapers need a clue_index.REPRINTS row", copies),
+        ("a clue cut short or garbled (tools/clue_cutoff.py)",
+         {pid: why.get("*") or "in doubt: " + ", ".join(sorted(why)) for pid, why in cut.items()})]))
     print(f"  {sum(1 for r in held if r['id'] in queued)} of those are held clues-only; "
           "their solve derives the grid", file=sys.stderr)
     _progress("clue cut-short gate done, queue final", began)

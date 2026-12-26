@@ -85,6 +85,16 @@ run((
 ))
 C.plan = real_plan
 
+# --unsolved: a puzzle with no answer is paired with the held one its clues are, one of the two a book
+# (12-25: sundaytimes-2367 = book-42011). Two newspapers alike wait for a REPRINTS row.
+files = {p["id"]: p for p in (unsolved, model, published, puzzle("times-9", "unsolved", [None, None]))}
+alike = {"book-1": ["sundaytimes-1"], "times-9": ["sundaytimes-2", "book-1"], "sundaytimes-1": ["book-1"]}
+run((
+    ("an unsolved book takes its newspaper copy, a newspaper its book, and an answered or unheld one nothing",
+     C.found_pairs(["book-1", "times-9", "sundaytimes-1", "gone-1"], files.get, lambda p: alike[p["id"]]),
+     [("book-1", "sundaytimes-1"), ("times-9", "book-1")]),
+))
+
 # A model fill and the paper's key may differ in up to two lights, the key winning;
 # mismatch() stays strict by default.
 wrong = puzzle("book-3", "model", ["CAT", "DOG", "EEL"], model="opus", date="2026-12-01", check="3 entries")

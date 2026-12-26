@@ -32,6 +32,18 @@ def main():
     rows = a.break_lines(BREAKS)
     assert [(d, n) for d, n, _ in rows] == [("across", 1), ("across", 9), ("down", 2)], rows
     assert a.candidates(rows[0][2], 8) == ["MEALYBUG"]
+    # The number's cell spans the clue's row and the answer's, whose one cell is no heading; the
+    # blogger's solving order stands before the answer (times-25975).
+    spanned = ('<table><tr><td colspan="2"><strong>Across</strong></td></tr>'
+               '<tr><td rowspan="2">1</td><td><u>Painting</u>, dull sort, capturing daughter poorly (8,4)</td></tr>'
+               '<tr><td><strong>(16) FLATFORD MILL</strong> &#8211; FLAT + FORM around D, + ILL</td></tr>'
+               '<tr><td colspan="2"><strong>Down</strong></td></tr>'
+               '<tr><td rowspan="2">1</td><td>Pro, slack, finds excuse (7)</td></tr>'
+               '<tr><td><strong>FORGIVE</strong> &#8211; FOR + GIVE</td></tr></table>')
+    rows = a.table_lines(spanned)
+    assert [(d, n) for d, n, _ in rows] == [("across", 1), ("down", 1)], rows
+    assert a.candidates(rows[0][2], 12)[0] == "FLATFORDMILL", rows
+    assert a.candidates(rows[1][2], 7)[0] == "FORGIVE", rows
     print("ok   apply_blog_answers reads table and <br> write-ups")
 
     daily = ("<p><strong>Across<br />\n</strong></p><p>1. Spider (5)<br />\n"

@@ -43,6 +43,9 @@ REPRINTS = {
     frozenset(pair): why for pair, why in (
         (("ftcryptic-2961", "ftcryptic-3935"), "the Financial Times of 1975-12-20, re-run on 1979-03-30 with six clues reworded"),
         (("ftcryptic-2817", "ftcryptic-3751"), "the Financial Times of 1975-07-01, re-run on 1978-08-22 with five clues rewritten"),
+        (("ftcryptic-2833", "ftcryptic-3928"), "the Financial Times of 1975-07-19, re-run on 1979-03-22 with several clues reworded"),
+        (("ftcryptic-2963", "ftcryptic-3936"), "the Financial Times of 1975-12-23, re-run on 1979-03-31 with several clues reworded"),
+        (("ftcryptic-5534", "ftcryptic-6031"), "the Financial Times of 1984-10-04, re-run on 1986-05-27 with six clues reworded"),
         (("times-25205", "times-25451"), "the Times of 2012-07-03, re-run on 2013-04-17 with five clues rewritten (7 across HOB became HUB)"),
         (("book-17061", "ftcryptic-1873"), "Financial Times of 1972-05-18, reprinted in the Penguin Book of Financial Times Crosswords vol 1 No 61"),
         (("book-11069", "times-23096"), "Times Cryptic Crossword Book 13 No 69, reprinting the Times of 2005-10-01 (the book's OCR garbles four clues)"),

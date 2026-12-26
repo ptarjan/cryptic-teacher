@@ -505,6 +505,8 @@ DELETION = re.compile(r"\([a-z]+\)")
 PIECE = re.compile(r"(?<![A-Za-z'’])[A-Z](?:[A-Z.]*[A-Z])?\.?(?![A-Za-z])")
 LOWER_ANSWER = re.compile(r"^((?:[A-Za-z'’]+ ?){1,5}?)\s*(?:[–—]|\s-\s)")
 LEADING = re.compile(r"^[\s\[\]()+A-Z'’,\-]+")
+#: The place of a light in the blogger's solving order, put before its answer: "(16) FLATFORD MILL".
+SOLVING_ORDER = re.compile(r"^\(\d{1,2}\)\s*(?=[A-Z]{2})")
 
 
 def cell_text(raw):
@@ -587,6 +589,9 @@ def table_lines(html_text, last_only=False):
                 direction = "across"
             elif head.startswith("down"):
                 direction = "down"
+            elif direction and rows and cells[0][0] == "d" and CLUE_ALONE.search(rows[-1][2]):
+                # The number's cell spans both rows (rowspan=2): the clue beside it, the answer alone in the next.
+                rows[-1] = (*rows[-1][:2], SOLVING_ORDER.sub("", cell_text(cells[0][1])))
             continue
         if len(cells) >= 2 and direction:
             num = re.fullmatch(r"(\d{1,2})\s*(?:ac|dn|a|d|across|down)?\.?", cell_text(cells[0][1]), re.I)

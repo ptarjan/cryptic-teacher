@@ -477,6 +477,8 @@ solutions_step() {
 unit_solutions() {
   local refreshed graded written
   with_deadline
+  # A puzzle with no answers beside its solved other print (a book's of a newspaper's) takes them.
+  solutions_step carry_reprint_answers.py --unsolved --write
   written=$(python3 tools/daily_units.py keyed --written-up)
   refreshed=$( { solutions_step cross_validate.py all --model --apply ${written:+--also $written}; } 2>&1 | tee /dev/stderr)
   # A step that never began (the media disk is not there): quiet, retried next tick.
