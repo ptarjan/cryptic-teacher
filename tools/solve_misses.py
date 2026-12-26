@@ -2,7 +2,7 @@
 """The blind solves' graded misses, and which of them have been learned from.
 
 tools/data/blind_misses.json says which entries a model got wrong once the
-paper's key arrived (fetch_puzzle.record_misses). This file keeps the other
+paper's key arrived (puzzle_write.record_misses). This file keeps the other
 half: tools/data/diagnosed_misses.json, one record per miss that a diagnosis
 run (tools/solve_miss_prompt.md) has looked at, so each miss is paid for once.
 It is a sibling rather than a field in blind_misses.json because that file's

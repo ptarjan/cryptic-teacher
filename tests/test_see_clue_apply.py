@@ -13,6 +13,7 @@ import tempfile
 from pathlib import Path
 import apply_annotations as A
 import fetch_puzzle as F
+import puzzle_write
 import puzzle_io
 import groups
 import shape_queue
@@ -34,7 +35,7 @@ try:
         e.pop("annotation", None)
         e.pop(puzzle_io.WITHHELD, None)
     p.pop("annotatedBy", None)
-    F.write_puzzle_file(path, p)
+    puzzle_write.write_puzzle_file(path, p)
 
     def nulls(**given):
         return {**{groups.entry_id(e): None for e in puzzle_io.read_puzzle_file(path)["entries"]}, **given}
@@ -49,7 +50,7 @@ try:
         e.pop("annotation", None)
     next(e for e in p["entries"] if groups.entry_id(e) == "15-down")[puzzle_io.WITHHELD] = {"why": "no clue words",
                                                                                      "clue": "See 10"}
-    F.write_puzzle_file(path, p)
+    puzzle_write.write_puzzle_file(path, p)
     A.apply(path, nulls(**{"15-down": {"withheld": "no clue words of its own"}}), by="human")
     e = light(path)
     check("a withheld word on the light is released by the stamp",

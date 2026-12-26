@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 import _path  # puts tools/ on sys.path
-import fetch_puzzle
+import source_rows
 import puzzle_io
 import genius_puzzles
 import puzzle_integrity as pi
@@ -19,7 +19,7 @@ PRE = ("Before insertion in the diagram, figures must be substituted for any of 
        "(whether singly or in groups): I, V, X, L, C, D, M.")
 op = pi.ALTERATION_OPS["numeral"]
 
-same("its words state digits", fetch_puzzle.digits_stated({"preamble": PRE}), True)
+same("its words state digits", source_rows.digits_stated({"preamble": PRE}), True)
 GRANT = {"grants": ["numeralsAsFigures"],
          "words": "figures must be substituted for any of the following Roman numerals"}
 GRANTED = {"preamble": PRE, "preambleGrants": [GRANT]}

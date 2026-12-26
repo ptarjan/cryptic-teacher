@@ -28,7 +28,7 @@ import puzzle_integrity
 import puzzle_paths
 import series
 import validate_annotations
-from fetch_puzzle import write_puzzle_file
+from puzzle_write import write_puzzle_file
 
 fails = []
 with tempfile.TemporaryDirectory() as scratch:
@@ -153,7 +153,7 @@ with tempfile.TemporaryDirectory() as scratch:
         if hasattr(fetch_puzzle, gone):
             fails.append(f"fetch_puzzle.{gone} can still remove a held book file")
 
-    # The one exception (fetch_puzzle.unsolved_book_yields, failure shapes r29): a book file with no answer
+    # The one exception (puzzle_write.unsolved_book_yields, failure shapes r29): a book file with no answer
     # and no annotation in any entry gives way to a newspaper copy holding every answer. The copy is filed,
     # the book's file, shim and rows go, and renamed_ids.json sends the book's id to the copy. A book with
     # a single answer or a single annotation, or a copy one answer short, is refused as before.

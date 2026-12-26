@@ -19,7 +19,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 import _path  # puts tools/ on sys.path
 os.chdir(REPO)
-import fetch_puzzle as fp
+import source_rows
 import apply_solution
 import puzzle_integrity
 from _check import got_want_below as same, fails
@@ -51,14 +51,14 @@ def shape_flags(p):
 
 
 # The fetcher's rule
-same("flag + preamble: digits allowed", fp.is_grid_answer("1ST", with_(digits=True, preamble=PRE)), True)
-same("flag without preamble: refused", fp.is_grid_answer("1ST", with_(digits=True)), False)
-same("preamble without flag: refused", fp.is_grid_answer("1ST", with_(preamble=PRE)), False)
-same("blank preamble does not waive", fp.is_grid_answer("1ST", with_(digits=True, preamble="  ")), False)
-same("waiver still refuses punctuation", fp.is_grid_answer("1-ST", with_(digits=True, preamble=PRE)), False)
-same("plain puzzle: letters", fp.is_grid_answer("FIRST", BASE), True)
-same("numerical unchanged", fp.is_grid_answer("1048576", with_(numeric=True)), True)
-same("numerical refuses letters", fp.is_grid_answer("1ST", with_(numeric=True, digits=True, preamble=PRE)), False)
+same("flag + preamble: digits allowed", source_rows.is_grid_answer("1ST", with_(digits=True, preamble=PRE)), True)
+same("flag without preamble: refused", source_rows.is_grid_answer("1ST", with_(digits=True)), False)
+same("preamble without flag: refused", source_rows.is_grid_answer("1ST", with_(preamble=PRE)), False)
+same("blank preamble does not waive", source_rows.is_grid_answer("1ST", with_(digits=True, preamble="  ")), False)
+same("waiver still refuses punctuation", source_rows.is_grid_answer("1-ST", with_(digits=True, preamble=PRE)), False)
+same("plain puzzle: letters", source_rows.is_grid_answer("FIRST", BASE), True)
+same("numerical unchanged", source_rows.is_grid_answer("1048576", with_(numeric=True)), True)
+same("numerical refuses letters", source_rows.is_grid_answer("1ST", with_(numeric=True, digits=True, preamble=PRE)), False)
 
 # The integrity check
 flags, bare = shape_flags(with_(digits=True, preamble=PRE))
@@ -84,7 +84,7 @@ flags = []
 puzzle_integrity.check_digits(p, flags)
 same("a numerical has no digits flag and passes", flags, [])
 same("numerical solutions are still grid answers",
-     all(fp.is_grid_answer(e["solution"], p) for e in p["entries"]), True)
+     all(source_rows.is_grid_answer(e["solution"], p) for e in p["entries"]), True)
 
 # The schema knows the key
 schema = json.load(open("tools/data/puzzle.schema.json"))

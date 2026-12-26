@@ -54,7 +54,9 @@ import downloads
 import media_manifest
 import provenance
 import reconstruct_grid as rg
-from fetch_puzzle import correct_source_answers, puzzle_path, write_puzzle_file
+from fetch_puzzle import puzzle_path
+from puzzle_write import write_puzzle_file
+from source_rows import correct_source_answers
 from http_fetch import polite_bytes as get
 
 SERIES = "genius"

@@ -250,7 +250,8 @@ same("a refile puts the printed marks back over ours, the annotation's quotation
      ("Tom’s far-reaching pet", "Tom’s far-reaching pet", []))
 # A refile from the PDF whose post's answers fail against its clues files the
 # PDF unsolved and keeps the held answers, the grid being the same.
-import fetch_puzzle, fetch_telegraph, ft_pdf_puzzles as fpp
+import fetch_telegraph, ft_pdf_puzzles as fpp
+import puzzle_write
 from pathlib import Path
 held = {**copy.deepcopy(ours), "date": "2010-06-15", "source": {"acquiredBy": "tools/ft_puzzles.py"},
         "solutions": {"origin": "writeup"}}
@@ -265,8 +266,8 @@ fpp.assemble, fpp.read_pdf = assemble, lambda path: pdf
 fpp.load_post = lambda row: row
 cv.read_puzzle_file = lambda path: copy.deepcopy(held)
 written = {}
-fetch_puzzle.write_puzzle_file = lambda path, puzzle, **kw: written.update(puzzle=puzzle, **kw)
-fetch_puzzle.merge_annotations = lambda new, old: None
+puzzle_write.write_puzzle_file = lambda path, puzzle, **kw: written.update(puzzle=puzzle, **kw)
+puzzle_write.merge_annotations = lambda new, old: None
 fetch_telegraph.refile = lambda new, old: (new, [])
 adapter = cv.FT()
 adapter.posts, adapter.index = {13412: {"id": 1}}, {}
@@ -477,7 +478,7 @@ cv._LISTING = None
 assert cv.held_paths(('cryptic',)) == {'cryptic-1': Path('p/cryptic/2026/cryptic-1.json')}
 assert cv.held_paths(('everyman',)) == {'everyman-2': Path('p/everyman/2026/everyman-2.json')}
 assert len(globs) == 1, globs
-fetch_puzzle.write_puzzle_file = lambda path, puzzle, **kw: path
+puzzle_write.write_puzzle_file = lambda path, puzzle, **kw: path
 cv._write(Path('x.json'), {})
 cv.held_paths(('cryptic',))
 assert len(globs) == 2, globs

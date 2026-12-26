@@ -70,7 +70,9 @@ import clue_text
 import downloads
 import enumeration
 import times_grids as tg
-from fetch_puzzle import correct_source_answers, puzzle_path, write_puzzle_file
+from fetch_puzzle import puzzle_path
+from puzzle_write import write_puzzle_file
+from source_rows import correct_source_answers
 from groups import pointer_target
 
 TOOLS = Path(__file__).resolve().parent

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Is a book puzzle and a newspaper puzzle answering alike throughout accepted by the
-# duplicate check (reprints.same_print, fetch_puzzle.check_not_copy, the audit's
+# duplicate check (reprints.same_print, puzzle_write.check_not_copy, the audit's
 # NEARDUP) without a clue_index.REPRINTS row, while two papers, two books, differing
 # answers and too few answers are still refused? Are the hand rows honoured?
 #
@@ -15,7 +15,7 @@ from pathlib import Path
 os.chdir(Path(__file__).resolve().parent.parent / "tools")
 import _path  # puts tools/ on sys.path
 import clue_index
-import fetch_puzzle
+import puzzle_write
 import puzzle_integrity
 import puzzle_paths
 import reprints
@@ -57,7 +57,7 @@ check("few lights, all answered, are too few to judge",
 scratch = Path(tempfile.mkdtemp())
 real_dir = puzzle_paths.PUZZLE_DIR
 puzzle_paths.PUZZLE_DIR = scratch / "puzzles"
-fetch_puzzle._CLUE_INDEX = None
+puzzle_write._CLUE_INDEX = None
 
 
 def hold(p):
@@ -69,11 +69,11 @@ def hold(p):
 def refused(new, held):
     """Whether filing `new` over a corpus holding `held` is refused as a copy."""
     shutil.rmtree(puzzle_paths.PUZZLE_DIR, ignore_errors=True)
-    fetch_puzzle._CLUE_INDEX = None
+    puzzle_write._CLUE_INDEX = None
     for p in held:
         hold(p)
     try:
-        fetch_puzzle.check_not_copy(new, record=False)
+        puzzle_write.check_not_copy(new, record=False)
     except puzzle_integrity.RefusedWrite:
         return True
     return False
@@ -115,7 +115,7 @@ try:
     check("same clues, whole corpus: a paper not held", groups([["book-4", "times-99"]]), [["book-4", "times-99"]])
 finally:
     puzzle_paths.PUZZLE_DIR = real_dir
-    fetch_puzzle._CLUE_INDEX = None
+    puzzle_write._CLUE_INDEX = None
     shutil.rmtree(scratch, ignore_errors=True)
 
 # The hand rows are honoured on the path an annotation takes: the index's matches() leaves a

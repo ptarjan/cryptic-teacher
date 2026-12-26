@@ -17,7 +17,7 @@ os.chdir(REPO)
 import _path  # puts tools/ on sys.path
 
 import enumeration
-import fetch_puzzle as F
+import puzzle_write
 import puzzle_io
 from groups import entry_id
 from _check import indented as check, fails
@@ -64,11 +64,11 @@ check("a clue that opens like a pointer is wordplay",
 fetched = {"id": "cryptic-22529", "entries": [entry("1-across", " (5)"), entry("2-down", " (5)")]}
 stored = {"id": "cryptic-22529", "entries": [
     entry("1-across", "See special instructions (5)"), entry("2-down", "See clues page (5)")]}
-F.carry_recovered_clues(fetched, stored)
+puzzle_write.carry_recovered_clues(fetched, stored)
 check("a stored placeholder is not carried over a re-fetch",
       all(e["clue"].get("missing") and "text" not in e["clue"] for e in fetched["entries"]))
 stored["entries"][0] = entry("1-across", "Recovered from the clue page (5)")
-F.carry_recovered_clues(fetched, stored)
+puzzle_write.carry_recovered_clues(fetched, stored)
 check("a recovered clue still is",
       fetched["entries"][0]["clue"].get("text") == "Recovered from the clue page")
 

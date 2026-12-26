@@ -41,7 +41,8 @@ import reopen_answers as R
 import reprints
 import second_look as S
 import validate_annotations
-from fetch_puzzle import resolve_puzzle, write_puzzle_file
+from fetch_puzzle import resolve_puzzle
+from puzzle_write import write_puzzle_file
 from puzzle_io import read_puzzle_file
 from groups import entry_id
 

@@ -21,6 +21,7 @@ REPO = Path(__file__).resolve().parent.parent
 import _path  # puts tools/ on sys.path
 os.chdir(REPO)
 import fetch_puzzle as fetcher
+import puzzle_write
 import puzzle_io
 
 old = puzzle_io.read_puzzle_file(fetcher.resolve_puzzle("cryptic-30140"))
@@ -29,11 +30,11 @@ for e in fresh["entries"]:
     e.pop("annotation", None)
     e["clue"]["text"] = e["clue"]["text"].replace("'", "’")
 curled = sum(1 for e in fresh["entries"] if "’" in e["clue"]["text"])
-fetcher.merge_annotations(fresh, old)
+puzzle_write.merge_annotations(fresh, old)
 with tempfile.TemporaryDirectory() as d:
     path = Path(d) / "cryptic-30140.json"
     path.write_text(json.dumps(old))
-    fetcher.write_puzzle_file(path, fresh)
+    puzzle_write.write_puzzle_file(path, fresh)
     back = json.loads(path.read_text())
 
 held = sum(1 for e in old["entries"] if e.get("annotation"))
@@ -54,8 +55,8 @@ ann = {"definitions": [{"text": "Doubt — in making signs… perhaps", "at": 0}
        "wordplay": {"op": "hidden", "indicators": [{"text": "perhaps", "at": STORED.index("perhaps")}]}}
 for served in ("Doubt – in making signs... perhaps", "Doubt -- in making signs... perhaps"):
     stored, page = one(STORED, annotation=copy.deepcopy(ann)), one(served)
-    fetcher.merge_annotations(page, stored)
-    got = fetcher.drop_stale_annotations(page, puzzle_io.written_against(stored))["entries"][0]
+    puzzle_write.merge_annotations(page, stored)
+    got = puzzle_write.drop_stale_annotations(page, puzzle_io.written_against(stored))["entries"][0]
     if got["clue"]["text"] != STORED or got.get("annotation") != ann:
         print(f"FAIL: {served!r} re-fetched as {got}")
         sys.exit(1)
@@ -64,7 +65,7 @@ for served in ("Doubt – in making signs... perhaps", "Doubt -- in making signs
 # A clue withheld from its hint stays withheld over a re-fetch, until its words or answer change.
 NOTE = {"why": "its definition sits mid-clue", "clue": STORED, "answer": "WAVERING"}
 def refetched(page):
-    fetcher.merge_annotations(page, one(STORED, annotationWithheld=dict(NOTE)))
+    puzzle_write.merge_annotations(page, one(STORED, annotationWithheld=dict(NOTE)))
     return page["entries"][0]
 changed = one(STORED)
 changed["entries"][0]["solution"] = "WANDERED"

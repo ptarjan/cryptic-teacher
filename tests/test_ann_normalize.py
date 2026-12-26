@@ -12,6 +12,7 @@ import copy
 from pathlib import Path
 import apply_annotations as A
 import fetch_puzzle as F
+import puzzle_write
 import puzzle_io
 from _check import indented as check, fails
 
@@ -100,7 +101,7 @@ try:
     victim = next(x for x in pz3["entries"] if x.get("alteration") and x.get("annotation"))
     vid, alt = groups.entry_id(victim), victim["alteration"]
     del victim["alteration"]
-    F.write_puzzle_file(path, pz3)
+    puzzle_write.write_puzzle_file(path, pz3)
     A.apply(path, {**full, vid: {**full[vid], "alteration": alt}}, by="human")
     got = next(x for x in puzzle_io.read_puzzle_file(path)["entries"] if groups.entry_id(x) == vid)
     check("alteration moves onto the entry", got.get("alteration") == alt)

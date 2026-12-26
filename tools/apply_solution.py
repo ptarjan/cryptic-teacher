@@ -62,7 +62,9 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from fetch_puzzle import SYMBOL_NAMES, digits_stated, digits_waived, resolve_puzzle, symbols_stated, symbols_waived, write_puzzle_file
+from fetch_puzzle import resolve_puzzle
+from puzzle_write import write_puzzle_file
+from source_rows import SYMBOL_NAMES, digits_stated, digits_waived, symbols_stated, symbols_waived
 from index_build import reindex
 from puzzle_io import WITHHELD, withheld_note, read_puzzle_file, withheld_recorded
 from grid_fill import MIN_CHECKED_RATIO  # the authoring rulebook's floor
@@ -87,8 +89,8 @@ def normalise(answer, numeric=False, digits=False, symbols=False):
     the word breaks live in the clue's separators, which come from the paper.
     A numerical puzzle's (`numeric: true`) are bare digits instead, and a
     themed puzzle whose preamble waives digits (`digits`, see
-    fetch_puzzle.digits_waived) keeps its digits beside the letters, and one
-    that waives symbols (`symbols`, fetch_puzzle.symbols_waived) those of
+    source_rows.digits_waived) keeps its digits beside the letters, and one
+    that waives symbols (`symbols`, source_rows.symbols_waived) those of
     SYMBOL_NAMES."""
     if numeric:
         return re.sub(r"[^0-9]", "", str(answer).upper())
@@ -1478,7 +1480,7 @@ def main():
     # (the flag a run may not hand-edit), so the checks below read the grid with digits.
     if digits_stated(puzzle) and any(re.search(r"[0-9]", str(v)) for v in fill.values()):
         puzzle["digits"] = True
-    # The same for printed symbols (`symbols: true`, fetch_puzzle.SYMBOLS_STATED).
+    # The same for printed symbols (`symbols: true`, source_rows.SYMBOLS_STATED).
     if symbols_stated(puzzle) and any(c in SYMBOL_NAMES for v in fill.values() for c in str(v)):
         puzzle["symbols"] = True
 

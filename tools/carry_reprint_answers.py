@@ -35,7 +35,7 @@ import provenance
 import puzzle_integrity
 import puzzle_paths
 import reprints
-from fetch_puzzle import grade_model_fill, is_book, write_puzzle_file
+from puzzle_write import grade_model_fill, is_book, write_puzzle_file
 from puzzle_io import read_puzzle_file
 
 
@@ -111,7 +111,7 @@ def write_carried(tid, sid, new, path, err=sys.stderr, generator=None, dry_run=F
     write_puzzle_file will stamp it.
 
     Where a model's fill is replaced by a key (new answers published, or a model solve now
-    carrying the paper's `printed` answers), the misses are graded first: the fetch_puzzle.grade_model_fill
+    carrying the paper's `printed` answers), the misses are graded first: the puzzle_write.grade_model_fill
     that records them and drops the annotation of each light the model had wrong."""
     # A puzzle with no file yet (a clues-only record just promoted, tools/book_keys.py) has nothing to grade
     # and no findings of its own to forgive.

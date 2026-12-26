@@ -20,7 +20,7 @@ grid is not symmetric, under a reason naming #cryptic-desktop's scan fix. The re
 here releases it, and the correction of the grid (the puzzle's hash moves) releases it with no clear. Only series
 measured to print asymmetric grids from their own source are exempt (ASYMMETRIC_SERIES); a barred grid is not held.
 A puzzle whose file says `asymmetric: true` (its printed grid is itself lopsided, confirmed from the page) is not
-held either, and failed_inputs.due releases its held record at once. fetch_puzzle.write_puzzle_file keeps the
+held either, and failed_inputs.due releases its held record at once. puzzle_write.write_puzzle_file keeps the
 attribute across a rewrite of the same grid (carry()).
 """
 import json

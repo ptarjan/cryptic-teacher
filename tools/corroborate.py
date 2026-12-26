@@ -5,7 +5,7 @@
     python3 tools/corroborate.py --sweep --apply    # ...and write what it resolves
     python3 tools/corroborate.py cryptic-23053      # one puzzle, report only
 
-fetch_puzzle.write_puzzle_file calls corroborate() on every puzzle it writes
+puzzle_write.write_puzzle_file calls corroborate() on every puzzle it writes
 into puzzles/, so every fetcher gets this without asking for it. A source here only ever
 reads a local cache, which keeps a write cheap and offline: a puzzle whose
 series no cache covers simply has no second source, and that is not an error.
@@ -32,7 +32,7 @@ rule the ledger names:
                crossers are solved jointly, as a constraint problem over the
                candidates.
   sequence     dates: the date sits between the numbers either side on disk
-               (fetch_puzzle.fits_sequence).
+               (source_rows.fits_sequence).
   enumeration  clues: the printed enumeration counts the light's cells.
   votes        the candidate backed by the most independent origins. Copies of
                one origin (fifteensquared's own cache and georgeho's scrape of
@@ -804,7 +804,7 @@ def answer_disputes(puzzle, records):
 
 def field_disputes(puzzle, records):
     """Setter, date and blank-clue disputes and fills."""
-    import fetch_puzzle
+    import source_rows
     _, origin = primary_origins(puzzle)
     out = []
     # A book puzzle is dated by its `year`, which no source corrects.
@@ -830,7 +830,7 @@ def field_disputes(puzzle, records):
             if name == "date":
                 series, number = series_meta.of(puzzle), puzzle["number"]
                 tests = [("sequence", {v for v in d.candidates
-                                       if fetch_puzzle.fits_sequence(series, number, v)})]
+                                       if source_rows.fits_sequence(series, number, v)})]
             if len(d.candidates) == 1:
                 d.winner, d.rule = next(iter(d.candidates)), "filled"
             else:
@@ -881,14 +881,14 @@ def source_orders(puzzle, records):
     rule would keep the misordered one, since the source's letters do not fit
     the lights in the stored order: independent-8407's A NICE LITTLE EARNER
     over A NICE + EARNER + LITTLE, where every order reads as words."""
-    import fetch_puzzle
+    import group_repair
     out = {}
     for lead, members in units(puzzle).items():
         ids = [entry_id(m) for m in members]
         own = unit_value(members)
         if (own is None or len(members) < 3 or len(set(ids)) != len(ids)
-                or len(members) > fetch_puzzle.ORDER_LIMIT
-                or (puzzle["id"], lead) in fetch_puzzle.GROUP_ORDER):
+                or len(members) > group_repair.ORDER_LIMIT
+                or (puzzle["id"], lead) in group_repair.GROUP_ORDER):
             continue
         said = {rec.answers.get((members[0]["number"], members[0]["direction"]))
                 for rec in records} - {None, own}
@@ -982,8 +982,8 @@ def corroborate(puzzle, sources=None, ledger=None):
     records = records_for(puzzle, sources)
     orders = source_orders(puzzle, records)
     if orders:
-        import fetch_puzzle
-        puzzle = fetch_puzzle.order_groups(puzzle, orders)
+        import group_repair
+        puzzle = group_repair.order_groups(puzzle, orders)
     disputes = resolve(puzzle, records=records)
     if not disputes:
         return puzzle
@@ -994,7 +994,7 @@ def corroborate(puzzle, sources=None, ledger=None):
 # ------------------------------------------------------------------- the sweep
 
 def sweep(write=False):
-    import fetch_puzzle
+    import puzzle_write
     import puzzle_paths
     import puzzle_io
     per_source = Counter()
@@ -1033,7 +1033,7 @@ def sweep(write=False):
             record(puzzle["id"], disputes)
             fixed = apply(puzzle, disputes)
             if fixed != puzzle:
-                fetch_puzzle.write_puzzle_file(path, fixed)
+                puzzle_write.write_puzzle_file(path, fixed)
     print("coverage (puzzles with a record, by source and series):")
     for (origin, series), n in sorted(per_source.items()):
         print(f"  {origin:16} {series:14} {n}")

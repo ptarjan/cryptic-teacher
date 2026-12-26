@@ -32,7 +32,7 @@ import file_blog_puzzles
 import provenance
 import puzzle_integrity
 import puzzle_paths
-from fetch_puzzle import write_puzzle_file
+from puzzle_write import write_puzzle_file
 from puzzle_io import read_puzzle_file
 from groups import cells, entry_id, unaltered_answer
 

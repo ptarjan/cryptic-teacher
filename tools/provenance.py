@@ -1132,7 +1132,7 @@ def stamp(puzzle, tool):
     """source/solutions/annotatedBy for a puzzle being written right now, by
     `tool`.
 
-    Called from fetch_puzzle.write_puzzle_file, so EVERY write of a puzzle file
+    Called from puzzle_write.write_puzzle_file, so EVERY write of a puzzle file
     goes through it and no fetcher can forget to record where its puzzle came
     from. `acquiredOn` is today only for a file that has never had it:
     the date a puzzle arrived does not change because something rewrote its
@@ -1162,7 +1162,7 @@ def check(puzzle):
     solutions = puzzle.get("solutions")
     if not isinstance(source, dict) or not isinstance(solutions, dict):
         return ["no source or no solutions block — where this puzzle and its "
-                "answers came from is unrecorded (fetch_puzzle.write_puzzle_file "
+                "answers came from is unrecorded (puzzle_write.write_puzzle_file "
                 "stamps them)"]
 
     for key in SOURCE_REQUIRED:

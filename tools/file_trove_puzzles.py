@@ -108,7 +108,9 @@ import series as series_meta
 import trove_grid
 import trove_solution_ocr
 import vlm_reader as vlm
-from fetch_puzzle import puzzle_path, source_clue, write_puzzle_file
+from fetch_puzzle import puzzle_path
+from puzzle_write import write_puzzle_file
+from source_rows import source_clue
 from puzzle_io import read_puzzle_file
 from file_penguin_puzzle import separators
 from groups import entry_id, join_shared

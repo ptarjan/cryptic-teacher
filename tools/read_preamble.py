@@ -32,7 +32,7 @@ import preamble_grants
 import puzzle_paths
 import puzzle_schema
 from enumeration import printed
-from fetch_puzzle import write_puzzle_file
+from puzzle_write import write_puzzle_file
 from puzzle_io import read_puzzle_file
 from groups import entry_id
 

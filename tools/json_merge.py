@@ -98,7 +98,7 @@ def puzzle_text(puzzle):
 
 def save_puzzle(path, puzzle):
     """A sweep's rewrite of the file at `path`, whole or not at all. A fetcher or an annotator
-    files through fetch_puzzle.write_puzzle_file instead, which checks what it writes."""
+    files through puzzle_write.write_puzzle_file instead, which checks what it writes."""
     write_atomic(path, puzzle_text(puzzle))
 
 

@@ -20,8 +20,9 @@ import apply_annotations as A
 import annotate_check as AC
 import annotation
 import fetch_puzzle as F
-import index_build
+import puzzle_write
 import source_rows
+import index_build
 import puzzle_io
 import groups
 from _check import indented as check, fails
@@ -49,7 +50,7 @@ try:
     for e in p["entries"]:
         if groups.entry_id(e) in (a, b):
             del e["annotation"]
-    F.write_puzzle_file(path, p)
+    puzzle_write.write_puzzle_file(path, p)
     before = {groups.entry_id(e): json.dumps(e.get("annotation"), sort_keys=True)
               for e in puzzle_io.read_puzzle_file(path)["entries"]}
 
@@ -107,7 +108,7 @@ try:
     # Another fix clears c mid-run: it joins the list rather than being frozen out.
     p = puzzle_io.read_puzzle_file(path)
     del next(e for e in p["entries"] if groups.entry_id(e) == c)["annotation"]
-    F.write_puzzle_file(path, p)
+    puzzle_write.write_puzzle_file(path, p)
     AC.write_view(path)
     check("a newly cleared entry joins the list",
           json.loads(AC.view_path(path).read_text())["annotateOnly"] == [a, b, c])
@@ -117,7 +118,7 @@ try:
     p = puzzle_io.read_puzzle_file(path)
     for e in p["entries"]:
         e.pop("annotation", None)
-    F.write_puzzle_file(path, p)
+    puzzle_write.write_puzzle_file(path, p)
     AC.write_view(path)
     check("a puzzle with no hints is annotated whole", "annotateOnly" not in json.loads(AC.view_path(path).read_text()))
     A.apply(path, {k: (full[k] if k == a else None) for k in full}, by="human")
@@ -181,15 +182,15 @@ try:
     pid = "times-1"
     source_rows.SOURCE_CLUE_WRONG[(pid, "3-across")] = ("","Restored from the scan", "Scan reads: Restored from the scan (5)")
     check("a blank clue takes a row whose served text is empty",
-          F.source_clue(pid, "3-across", "") == "Restored from the scan")
+          source_rows.source_clue(pid, "3-across", "") == "Restored from the scan")
     check("and a served clue keeps its text against that row",
-          F.source_clue(pid, "3-across", "Something served") == "Something served")
+          source_rows.source_clue(pid, "3-across", "Something served") == "Something served")
     source_rows.SOURCE_CLUE_WRONG[(pid, "3-across")] = ("Somethin", "Something else", "OCR misread: test")
-    check("a served opening still corrects", F.source_clue(pid, "3-across", "Something served") == "Something else")
-    check("and a blank clue is not mistaken for that opening", F.source_clue(pid, "3-across", "") == "")
+    check("a served opening still corrects", source_rows.source_clue(pid, "3-across", "Something served") == "Something else")
+    check("and a blank clue is not mistaken for that opening", source_rows.source_clue(pid, "3-across", "") == "")
     source_rows.SOURCE_CLUE_WRONG[(pid, "3-across")] = ("Anti — gang", "Anti - gangster game", "Scan reads: hyphen")
     check("a row that only respells a dash corrects nothing",
-          F.source_clue(pid, "3-across", "Anti — gangster game") == "Anti — gangster game")
+          source_rows.source_clue(pid, "3-across", "Anti — gangster game") == "Anti — gangster game")
     del source_rows.SOURCE_CLUE_WRONG[(pid, "3-across")]
 
     # A write that changes an annotated clue's text (an OCR re-read, a
@@ -215,7 +216,7 @@ try:
         seven_down(p)["clue"]["text"] = text
         if ann is not None:
             seven_down(p)["annotation"] = ann
-        F.write_puzzle_file(ft, p)
+        puzzle_write.write_puzzle_file(ft, p)
         return puzzle_io.read_puzzle_file(ft)
     clean = "Bring a well qualified person in with all speed"
     out = rewrite(clean)

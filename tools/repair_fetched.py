@@ -19,7 +19,7 @@ WHAT IT REPAIRS
 
 Accented or mixed-case solutions. A cell holds one bare capital, so "ACORUÑA",
 "eVEREST" and "office" are not what a solver writes. Normalised through
-fetch_puzzle.bare_letters, which strips accents and raises case and touches
+source_rows.bare_letters, which strips accents and raises case and touches
 nothing else.
 
 Masked solutions. An unexpired prize puzzle serves the SHAPE of an answer with
@@ -35,7 +35,7 @@ own cells in full is a finished answer, whatever group the paper put it in — i
 is the parser reading wordplay as a cross-reference. Cryptic-27,884's 20-across
 "See 5 across out to find another date (10)" got grouped with 5-across LURCHED
 "(7)", storing RESCHEDULE as part of a seventeen-letter answer nobody wrote.
-fetch_puzzle.dissolve_false_groups weighs that per light and not per group, so a
+group_repair.dissolve_false_groups weighs that per light and not per group, so a
 stranger hung off a real quotation leaves alone and the quotation keeps its other
 lights; a group with nothing left that carries a clue goes whole. A bare "See 22"
 leg never counts as the stranger, however the paper counted it. Gated off for the
@@ -45,7 +45,7 @@ Linked answers the paper never grouped. The same markup that invented links also
 lost real ones, leaving an enumeration that counts more letters than the lights
 it was given — cryptic-23,816's 9-across TREAD "(5,3,6)" over five cells, with THE
 BOARDS in 10-across under the clue "See above" and in no group at all.
-fetch_puzzle.reconstruct_groups puts back the lights the counts cut into, taking
+group_repair.reconstruct_groups puts back the lights the counts cut into, taking
 only lights the paper itself left spare (a pointer naming the clue, or no clue at
 all) and only when the enumeration settles which — one membership that fits it,
 or, where several hold the letters it counts, the one the clue list puts next
@@ -134,10 +134,13 @@ from pathlib import Path
 
 import enumeration
 import fetch_puzzle as fetcher  # the rules being applied live there
+import group_repair
+import puzzle_write
 import source_rows
 import puzzle_io
 import shims
 import groups
+from json_merge import puzzle_text, write_atomic
 import lesson_checks
 import link_see_pointers
 import punctuation
@@ -153,7 +156,7 @@ def normalise_solutions(puzzle):
     changed = []
     for entry in puzzle["entries"]:
         was = entry.get("solution")
-        now = fetcher.bare_letters(was)
+        now = source_rows.bare_letters(was)
         if now != was:
             entry["solution"] = now
             changed.append((entry_id(entry), was, now))
@@ -169,7 +172,7 @@ def unmask_solutions(puzzle):
     as in convert(), so an accent is not mistaken for a mask.
     """
     masked = [(entry_id(e), e["solution"]) for e in puzzle["entries"]
-              if e.get("solution") and not fetcher.is_bare_letters(e["solution"])]
+              if e.get("solution") and not source_rows.is_bare_letters(e["solution"])]
     if not masked:
         return []
     print(f"WARNING: {puzzle['id']}: solution masked on "
@@ -188,7 +191,7 @@ def dissolve(puzzle):
     It reads the per-light shape, every member carrying its group, so repair()
     spreads the stored leader-only groups before calling it.
     """
-    return fetcher.dissolve_false_groups(puzzle["entries"], series_meta.of(puzzle))
+    return group_repair.dissolve_false_groups(puzzle["entries"], series_meta.of(puzzle))
 
 
 def rebuild(puzzle):
@@ -197,7 +200,7 @@ def rebuild(puzzle):
     The fetcher's own rule, called where convert() calls it: after dissolve, which
     is what settles whether a link is real before anything is rebuilt from one.
     """
-    return fetcher.reconstruct_groups(puzzle["entries"], series_meta.of(puzzle))
+    return group_repair.reconstruct_groups(puzzle["entries"], series_meta.of(puzzle))
 
 
 #: The filer whose OCR'd files the two repairs below mend: a printed count and
@@ -219,12 +222,12 @@ def restore_word_breaks(puzzle):
     "(13)". Only a count the grid gave (clue "countFrom": "grid": no reader's
     enumeration survived) is restored; a bare count a reader read is the
     print's own and stays. The same letters are the same phrase in every puzzle that clues
-    them, so the breaks come from there (fetch_puzzle.settled_breaks), hyphens
+    them, so the breaks come from there (source_rows.settled_breaks), hyphens
     and all; a light the other puzzles print both ways is left for the print
     (flagged_word_breaks)."""
     by_id = {entry_id(e): e for e in puzzle["entries"]}
     restored, done = [], []
-    for eid, now in fetcher.lost_word_breaks(puzzle).items():
+    for eid, now in source_rows.lost_word_breaks(puzzle).items():
         if now is None:
             continue
         e = by_id[eid]
@@ -247,14 +250,14 @@ def restore_word_breaks(puzzle):
 def flagged_word_breaks(puzzle):
     """The lights of `puzzle` whose bare count the other puzzles print both
     ways, settling on neither: only the print says."""
-    return [eid for eid, now in fetcher.lost_word_breaks(puzzle).items() if now is None]
+    return [eid for eid, now in source_rows.lost_word_breaks(puzzle).items() if now is None]
 
 
 def write_breaks(path=None):
-    """Write the BREAKS file (fetch_puzzle.BREAKS, or `path`) from the files
+    """Write the BREAKS file (source_rows.BREAKS, or `path`) from the files
     this corpus holds that no OCR reader wrote: every unlinked answer's
     printed enumerations, {enumeration: puzzles}, settled by
-    fetch_puzzle.settled_breaks into {"breaks", "mixed"}. Returns
+    source_rows.settled_breaks into {"breaks", "mixed"}. Returns
     (answers settled, answers mixed)."""
     seen = {}
     for p in fetcher.puzzle_files():
@@ -268,14 +271,14 @@ def write_breaks(path=None):
                 seen.setdefault(solution, Counter())[enum] += 1
     breaks, mixed = {}, []
     for solution, printed in sorted(seen.items()):
-        settled = fetcher.settled_breaks(printed)
+        settled = source_rows.settled_breaks(printed)
         if settled:
             breaks[solution] = settled
         else:
             broken = sum(n for e, n in printed.items() if not re.fullmatch(r"\d+", e))
             if broken >= 2 and broken >= sum(printed.values()) - broken:
                 mixed.append(solution)
-    Path(path or fetcher.BREAKS).write_text(
+    Path(path or source_rows.BREAKS).write_text(
         json.dumps({"breaks": breaks, "mixed": mixed}, separators=(",", ":"), ensure_ascii=False) + "\n",
         encoding="utf-8")
     return len(breaks), len(mixed)
@@ -335,7 +338,7 @@ def mend_clue_text(puzzle, learned_only=False, skip=(), log=None):
     its words, a neighbour's count and number run into it, a drop capital, a
     word broken by a space, a one-letter misread of a word nobody prints),
     in place, annotation and italics moved with the words. Returns {light:
-    its clue now}. The lights fetch_puzzle.clue_leftovers names are mended
+    its clue now}. The lights source_rows.clue_leftovers names are mended
     by the same function, so what it reports and what this repairs agree.
     `learned_only`: just clue_repair.learned_mends, the rules measured on the
     rereads (tools/learn_postproc.py), none of the older ones."""
@@ -410,7 +413,7 @@ def _other_phrase(counts, group, by_id, gid):
         return False
     before = "".join(sols[:group.index(gid)])
     joined = "".join(sols)
-    breaks, _mixed = fetcher.answer_breaks()
+    breaks, _mixed = source_rows.answer_breaks()
     return any(p != joined and len(p) == len(joined) and p.startswith(before) and enumeration.counts(v) == counts
                for p, v in breaks.items())
 
@@ -447,7 +450,7 @@ def prefer_pointers(puzzle):
                         or not tc.get("enumeration") or sum(enumeration.counts(tc["enumeration"])) != tail["length"]):
                     continue
                 now = [pid if g == gid else g for g in group]
-                if fetcher._cuts_into(counts, [by_id[g]["length"] for g in now]):
+                if group_repair._cuts_into(counts, [by_id[g]["length"] for g in now]):
                     fits.append((gid, now))
             if len(fits) == 1:
                 gid, now = fits[0]
@@ -462,7 +465,7 @@ def self_clue_tails(puzzle):
     pairs named.
 
     A tail with a clue of its own (words, not a pointer) and its own printed count filling its own cells, under a
-    head whose printed count cuts into the whole group's lights at word breaks (fetch_puzzle._cuts_into), is the double duty tools/groups.py
+    head whose printed count cuts into the whole group's lights at word breaks (group_repair._cuts_into), is the double duty tools/groups.py
     models: cryptic-21100's 6-down GAINED "(6)" is a clue of its own and the middle of 9-down's "(7,2,4,6,7,2,4)"
     RICHARD OF YORK GAINED BATTLES IN VAIN; ftcryptic-6802's 17-down GREENWOOD and 26-down TREE finish 12-across's
     "(5,3,9,4)". Nothing reader-side set `selfClued` (it was written by hand), so the gate held each tail's own
@@ -477,7 +480,7 @@ def self_clue_tails(puzzle):
         clue = h.get("clue") or {}
         counts = enumeration.counts(clue.get("enumeration"))
         if (not counts or clue.get("countFrom") == "grid" or any(g not in by_id for g in group)
-                or not fetcher._cuts_into(counts, [by_id[g]["length"] for g in group])):
+                or not group_repair._cuts_into(counts, [by_id[g]["length"] for g in group])):
             continue
         # A head whose words open on the print's direction label ("Across ...") names the direction of its next lights:
         # a group whose tail runs the other way is not the print's (independent-4026's "Across" over 22-down).
@@ -551,7 +554,7 @@ def misfiled_dates(dated):
     hiccup puts a puzzle a day out — so each candidate is then measured against
     the window its surviving neighbours leave it: the date of the last good
     puzzle below it and the first good one above. Only a date more than
-    fetch_puzzle.MISFILED outside that window is reported, which is the same
+    source_rows.MISFILED outside that window is reported, which is the same
     month convert() refuses a live page for.
 
     Returns {number: (stored, earliest, latest)}, the bounds being None where
@@ -586,7 +589,7 @@ def misfiled_dates(dated):
         latest = min(above) if above else None
         out_by = max((earliest - stored) if earliest is not None else timedelta(0),
                      (stored - latest) if latest is not None else timedelta(0))
-        if out_by > fetcher.MISFILED:
+        if out_by > source_rows.MISFILED:
             flagged[number] = (stored, earliest, latest)
     return flagged
 
@@ -688,7 +691,7 @@ def repair_ft_dates(apply_it=False):
         if fixed and apply_it:
             puzzle = puzzle_io.read_puzzle_file(paths[n])
             puzzle["date"] = fixed.isoformat()
-            fetcher.write_puzzle_file(paths[n], puzzle)
+            puzzle_write.write_puzzle_file(paths[n], puzzle)
     return found
 
 
@@ -852,7 +855,7 @@ def repair(path, puzzle, apply_it, padding_only=False, learned=False, mends=Fals
         if apply_it:
             import puzzle_integrity
             try:
-                fetcher.write_puzzle_file(path, fixed)
+                puzzle_write.write_puzzle_file(path, fixed)
             except puzzle_integrity.RefusedWrite as refused:
                 return f"{path.stem}: left alone, the write was refused: {refused}"
         return line
@@ -869,7 +872,7 @@ def repair(path, puzzle, apply_it, padding_only=False, learned=False, mends=Fals
         if apply_it:
             import puzzle_integrity
             try:
-                fetcher.write_puzzle_file(path, fixed)
+                puzzle_write.write_puzzle_file(path, fixed)
             except puzzle_integrity.RefusedWrite as refused:
                 # A defect the mend did not make and cannot mend: the file stays as it is.
                 return f"{path.stem}: left alone, the write was refused: {refused}"
@@ -879,7 +882,7 @@ def repair(path, puzzle, apply_it, padding_only=False, learned=False, mends=Fals
         if not unpadded:
             return None
         if apply_it:
-            fetcher.write_puzzle_file(path, fixed)
+            puzzle_write.write_puzzle_file(path, fixed)
         return f"{path.stem}: link words taken out of the wordplay: " \
                + ", ".join(f"{eid} {w!r}" for eid, w in unpadded)
     letters = normalise_solutions(fixed)
@@ -918,7 +921,7 @@ def repair(path, puzzle, apply_it, padding_only=False, learned=False, mends=Fals
     if apply_it:
         # No generator argument: write_puzzle_file keeps the acquirer the file
         # already names, and a repair is not an acquisition.
-        fetcher.write_puzzle_file(path, fixed)
+        puzzle_write.write_puzzle_file(path, fixed)
     return f"{path.stem}: " + "; ".join(notes)
 
 
@@ -981,7 +984,7 @@ def repair_spoiled_clues(since="2026-10-20", apply_it=False, ref="origin/master"
                     e["annotation"] = lost[lid]["annotation"]
                 restored.append((pid, lid, was, now))
         if done and apply_it:
-            fetcher.write_puzzle_file(path, puzzle)
+            puzzle_write.write_puzzle_file(path, puzzle)
     return restored
 
 
@@ -1026,7 +1029,7 @@ def repair_regressed_clues(since="5 days ago", apply_it=False, ref="origin/maste
                     cur["annotation"] = h["annotation"]
                 changed = True
         if changed and apply_it:
-            fetcher.write_puzzle_file(path, puzzle)
+            puzzle_write.write_puzzle_file(path, puzzle)
     return restored
 
 
@@ -1071,7 +1074,7 @@ def repair_misread_names(apply_it=False, rows=MISREAD_NAMES):
                     blanked.append((pid, lid, word))
                     changed = True
         if changed and apply_it:
-            fetcher.write_puzzle_file(path, puzzle)
+            puzzle_write.write_puzzle_file(path, puzzle)
     return blanked
 
 
@@ -1271,7 +1274,7 @@ def repair_uncrossed(since=UNCROSSED_SINCE, apply_it=False, workers=1, answered=
                 e.pop("annotation", None)
         blanked += [(pid, k, a, rival) for k, a, rival in rows]
         if apply_it:
-            fetcher.write_puzzle_file(path, puzzle)
+            puzzle_write.write_puzzle_file(path, puzzle)
     return blanked
 
 
@@ -1353,7 +1356,7 @@ def repair_rivals(apply_it=False, blanked=None, crops=None):
             if entry_id(e) in took and not e.get("solution"):
                 e["solution"] = took[entry_id(e)]
         if apply_it:
-            fetcher.write_puzzle_file(path, puzzle)
+            puzzle_write.write_puzzle_file(path, puzzle)
     return filled
 
 
@@ -1443,7 +1446,7 @@ def repair_unwritten_answers(apply_it=False, rows=None, last_commit=None):
             took.append((pid, entry_id(e), word))
         filled += took
         if took and apply_it:
-            fetcher.write_puzzle_file(path, puzzle)
+            puzzle_write.write_puzzle_file(path, puzzle)
     return filled
 
 
@@ -1501,7 +1504,7 @@ def renumber_file(path, puzzle, number, apply_it=False):
     if not apply_it:
         return dest
     moved = dict(puzzle, id=pid, number=number)
-    fetcher.write_atomic(dest, fetcher.puzzle_text(moved))
+    write_atomic(dest, puzzle_text(moved))
     path.unlink()
     shim = puzzle_paths.shim_path(path)
     if shim.exists():
@@ -1649,7 +1652,7 @@ def repair_side_answers(apply_it=False, side=None, crops=None):
     puzzle the corpus holds with blank lights: those lights take the copy's answers that side_fills
     passes, merged as decide()'s heldWhole merge does (file_archive_org_puzzles.merge_answers keep:
     no held answer changes or goes; a blog-keyed file's partial list kept). Written through
-    fetch_puzzle.write_puzzle_file (its shim, provenance.stamp's origin: "published" once our reads
+    puzzle_write.write_puzzle_file (its shim, provenance.stamp's origin: "published" once our reads
     answer it, as an answers-only merge leaves it), a file provenance.check faults left unwritten.
     {"filled": [(id, light, answer)], "whole": [ids now fully answered], "refused": [(id, light,
     answer or None, why)], "files": n}. With `apply_it` False nothing is written."""
@@ -1699,7 +1702,7 @@ def repair_side_answers(apply_it=False, side=None, crops=None):
             continue
         if apply_it:
             try:
-                fetcher.write_puzzle_file(path, new)
+                puzzle_write.write_puzzle_file(path, new)
             except Exception as err:  # the write gate's refusal: the file stands as held
                 out["refused"] += [(pid, lid, w, f"write refused: {type(err).__name__}") for lid, w in sorted(changed.items())]
                 continue
@@ -1795,7 +1798,7 @@ def _write_fills(path, held, took, apply_it, out, tier=None):
         return
     if apply_it:
         try:
-            fetcher.write_puzzle_file(path, new)
+            puzzle_write.write_puzzle_file(path, new)
         except Exception as err:  # the write gate's refusal: the file stands as held
             out["refused"] += [(pid, day, lid, w, f"write refused: {type(err).__name__}: {err}")
                                for lid, w in sorted(changed.items())]
@@ -1810,7 +1813,7 @@ def repair_crossing_fills(apply_it=False, paths=None):
     """Each held Times file (the archive filer's) with a blank light its crossing answers spell
     whole (crossing_fills) has the light filled, merged as repair_side_answers merges (file_archive_org_
     puzzles.merge_answers keep: no held answer changes or goes, a blog-keyed file's write-up answers
-    stand, its solutions.partial follows) and written through fetch_puzzle.write_puzzle_file
+    stand, its solutions.partial follows) and written through puzzle_write.write_puzzle_file
     (provenance.stamp's origin), a file provenance.check faults left unwritten. `paths`: the files
     looked at (default every puzzles/times file). {"filled": [(id, date, light, word)], "whole":
     [ids now fully answered], "refused": [(id, date, light, word, why)], "files": n}. With
@@ -1861,7 +1864,7 @@ def repair_crossing_misreads(apply_it=False, rows=CROSSING_MISREADS):
     the VLM word's there. The crossing answer is replaced. The blank light then takes the VLM word when
     it is blank still and the word stands as answers-only rereads' would: listed to the clue's count
     (file_archive_org_puzzles._pieces_listed), the count fitting the light, no other light's held answer,
-    every held crossing letter its own. Written through fetch_puzzle.write_puzzle_file, a file
+    every held crossing letter its own. Written through puzzle_write.write_puzzle_file, a file
     provenance.check faults left unwritten. With `apply_it` False nothing is written."""
     import file_archive_org_puzzles as archive
     import provenance
@@ -1937,7 +1940,7 @@ def repair_crossing_misreads(apply_it=False, rows=CROSSING_MISREADS):
             continue
         if apply_it:
             try:
-                fetcher.write_puzzle_file(path, new)
+                puzzle_write.write_puzzle_file(path, new)
             except Exception as err:  # the write gate's refusal: the file stands as held
                 out["left"] += [(pid, k, w, f"write refused: {type(err).__name__}: {err}") for k, _, w in replaced]
                 continue
@@ -2060,7 +2063,7 @@ def repair_clue_fills(apply_it=False, paths=None, define=False):
     solve (clue_fills) filled, recorded as answers-only rereads record clue_solved_reads' words: merged by
     file_archive_org_puzzles.merge_answers keep (no held answer changes or goes), then mark_clue_solved
     (solutions model CLUE_SOLVER, origin "model" at stamp, the paper's own answers in solutions.printed),
-    written through fetch_puzzle.write_puzzle_file (provenance.stamp, puzzle_integrity.refuse_bad_write), a
+    written through puzzle_write.write_puzzle_file (provenance.stamp, puzzle_integrity.refuse_bad_write), a
     file provenance.check faults left unwritten. `paths`: the files looked at (default every puzzles/times
     file). {"filled": [(id, date, light, word, tier)], "whole": [ids], "refused": [(id, date, light, word,
     why)], "files": n}. With `apply_it` False nothing is written."""
@@ -2345,7 +2348,7 @@ def annotated_mends(puzzle, is_word):
                 else:                 # a misprint the scan is not blamed for: a reread reads the same
                     left.append((lid, bad, good, why + "; the note does not blame the scan", note))
             if (not named and not m and SCAN_NAMED.search(note) and SCAN_DEFECT.search(note)
-                    and fetcher.corrected_clue(puzzle.get("id"), lid) != text):
+                    and source_rows.corrected_clue(puzzle.get("id"), lid) != text):
                 unsettled.append((lid, None, None, "the note gives no edit", note))
         if any(r[0] == lid and r[3].startswith("the paper's misprint") for r in left):
             unsettled = []            # the paper printed it: a reread reads the same
@@ -2510,7 +2513,7 @@ def repair_annotated_mends(apply_it=False, paths=None, request=True):
                 mended, took = [], []
             elif apply_it:
                 try:
-                    fetcher.write_puzzle_file(path, new)
+                    puzzle_write.write_puzzle_file(path, new)
                 except Exception as err:  # the write gate's refusal: the file stands as held
                     out["refused"] += [(pid, lid, f"write refused: {type(err).__name__}: {err}")
                                        for lid in {r[1] for r in mended + took}]
@@ -2632,13 +2635,13 @@ def build_parser():
                     help="write the archive.org files whose word breaks only the print can give "
                          f"(default {FLAGS}): the queue reads those again, and no others for them")
     ap.add_argument("--write-breaks", action="store_true",
-                    help=f"rebuild {fetcher.BREAKS} (the word breaks other puzzles print for an answer) and stop")
+                    help=f"rebuild {source_rows.BREAKS} (the word breaks other puzzles print for an answer) and stop")
     return ap
 
 
 def report_write_breaks():
     settled, mixed = write_breaks()
-    print(f"{settled} answers with settled word breaks, {mixed} printed both ways -> {fetcher.BREAKS}")
+    print(f"{settled} answers with settled word breaks, {mixed} printed both ways -> {source_rows.BREAKS}")
     return 0
 
 

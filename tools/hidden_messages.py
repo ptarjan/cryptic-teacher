@@ -666,7 +666,7 @@ def main(argv):
             tally[_series.of(puzzle)][status] += 1
             print(f"{puzzle['id']}\t{status}\t{detail}")
             if write and new is not None:
-                from fetch_puzzle import write_puzzle_file
+                from puzzle_write import write_puzzle_file
                 write_puzzle_file(path, new)
         else:
             raise SystemExit(f"hidden_messages: unknown command {cmd!r}")

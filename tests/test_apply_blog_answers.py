@@ -140,7 +140,6 @@ def main():
 
     import contextlib
     import io
-    import fetch_puzzle
     import source_rows
     saved = dict(source_rows.SOURCE_ANSWER_WRONG)
     try:
@@ -150,10 +149,10 @@ def main():
                  "alteration": {"from": "ABC"}}]
         err = io.StringIO()
         with contextlib.redirect_stderr(err):
-            fetch_puzzle.correct_source_answers("p-1", ents)
+            source_rows.correct_source_answers("p-1", ents)
         assert ents[0]["solution"] == "ABD" and "altered" in err.getvalue(), (ents, err.getvalue())
         del ents[0]["alteration"]
-        fetch_puzzle.correct_source_answers("p-1", ents)
+        source_rows.correct_source_answers("p-1", ents)
         assert ents[0]["solution"] == "ABC"
     finally:
         source_rows.SOURCE_ANSWER_WRONG.clear()
@@ -301,9 +300,10 @@ def model_solve_graded():
 
     def rec(*rows):
         return {"link": "https://x/1", "date": "2013-04-01", "readings": [list(rows)]}
-    wrote, root, write = [], a.fetch_puzzle.ROOT, a.write_puzzle_file
+    import puzzle_write
+    wrote, root, write = [], puzzle_write.ROOT, a.write_puzzle_file
     with tempfile.TemporaryDirectory() as tmp:
-        a.fetch_puzzle.ROOT = Path(tmp)
+        puzzle_write.ROOT = Path(tmp)
         a.write_puzzle_file = lambda path, puzzle: wrote.append(puzzle)
         try:
             short = rec(("across", 1, "CAT"))
@@ -313,7 +313,7 @@ def model_solve_graded():
             assert a.grade_post(None, puz, [full], False, lambda line: None) == "graded"
             misses = json.loads((Path(tmp) / "tools" / "data" / "blind_misses.json").read_text())
         finally:
-            a.fetch_puzzle.ROOT, a.write_puzzle_file = root, write
+            puzzle_write.ROOT, a.write_puzzle_file = root, write
     across, down = wrote[0]["entries"]
     assert across["solution"] == "CAT" and "annotation" not in across, across
     assert down["solution"] == "COW" and "annotation" in down, down

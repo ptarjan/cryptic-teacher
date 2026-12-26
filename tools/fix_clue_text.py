@@ -17,6 +17,7 @@ import sys
 
 import definitions
 import fetch_puzzle as fetcher
+import puzzle_write
 import puzzle_io
 from groups import entry_id
 import sharded_table
@@ -73,7 +74,7 @@ def main(argv):
         _, row = fix(puzzle, eid, text, why)
     except ValueError as err:
         raise SystemExit(str(err))
-    fetcher.write_puzzle_file(path, puzzle)
+    puzzle_write.write_puzzle_file(path, puzzle)
     sharded_table.update(TABLE, {f"{pid}/{eid}": row})
     print(f"{pid} {eid}: {text!r}")
 

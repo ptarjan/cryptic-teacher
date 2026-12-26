@@ -380,7 +380,7 @@ check("it moves the verdict's key",
 check("(and would have moved the row key before: the edit is reached through the verdict)",
       code_key("fetch_puzzle", idx_roots, edited) != code_key("fetch_puzzle", idx_roots), True)
 check("an edit to the index row's own code still moves its key",
-      code_key("fetch_puzzle", idx_roots, {"fetch_puzzle": Path("tools/fetch_puzzle.py").read_text(encoding="utf-8").replace(
+      code_key("fetch_puzzle", idx_roots, {"index_build": Path("tools/index_build.py").read_text(encoding="utf-8").replace(
           'def view_hash(view):', 'def view_hash(view, unused=None):')}, opaque=opaque)
       != code_key("fetch_puzzle", idx_roots, opaque=opaque), True)
 check("the verdict's data files are keyed through verdict_code, not the row key",

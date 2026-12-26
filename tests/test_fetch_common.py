@@ -25,7 +25,7 @@ import fetch_ipaper as ip
 import fetch_metro as mt
 import fetch_observer as obs
 import fetch_privateeye as pe
-import fetch_puzzle
+import puzzle_write
 import puzzle_io
 import puzzle_integrity
 import series as series_meta
@@ -41,7 +41,7 @@ def write(path, puzzle, generator=None):
     return path
 
 
-fetch_puzzle.write_puzzle_file = write
+puzzle_write.write_puzzle_file = write
 fetch_common.time.sleep = lambda seconds: None
 
 
@@ -226,11 +226,11 @@ def refuse(path, puzzle, generator=None):
     raise puzzle_integrity.RefusedWrite("requested a-1 but the page served the clues of b-2", [])
 
 
-fetch_puzzle.write_puzzle_file = refuse
+puzzle_write.write_puzzle_file = refuse
 check("indy refused day", run(fi, "--backfill", "3"),
       (0, [f"skip {TODAY}: HTTP 404", f"skip {BEFORE}: source served b-2's clues for a-1; skipping, will retry",
            "backfill done: 0 fetched, 1 skipped, 2 unavailable"]))
-fetch_puzzle.write_puzzle_file = write
+puzzle_write.write_puzzle_file = write
 fi.RERUNS_FROM = "000000"
 check("indy rerun day", run(fi, "--backfill", "3"),
       (0, [f"skip {TODAY}: HTTP 404", f"skip {BEFORE}: rerun {other} (feed replays old puzzles)",

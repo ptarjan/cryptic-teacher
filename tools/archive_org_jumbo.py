@@ -282,7 +282,8 @@ def editions(cache=fa.CACHE):
 def run(cache=fa.CACHE, out_dir=None, write=True, puzzles=None, out=sys.stdout):
     """Read every cached Jumbo; file the complete ones (into `puzzles`, else
     the corpus) and write the rest to `out_dir`. Returns the counts."""
-    from fetch_puzzle import puzzle_path, write_puzzle_file
+    from fetch_puzzle import puzzle_path
+    from puzzle_write import write_puzzle_file
     scans = {d: scan(d) for d in editions(cache)}
     solutions = solutions_of(scans)
     counts = {"found": 0, "read": 0, "complete": 0, "filed": 0}

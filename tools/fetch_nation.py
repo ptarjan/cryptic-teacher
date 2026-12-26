@@ -38,8 +38,9 @@ import enumeration  # a clue's printed counts; tools/enumeration.py
 import light_spec
 import reconstruct_grid as rg
 from clues_only import entries_from_grid, worded_entries
-from fetch_puzzle import (PRINTED_COUNT_WRONG, SOURCE_DATE_WRONG, correct_source_date,
-                          printed_count_wrong, puzzle_path, write_puzzle_file)
+from fetch_puzzle import puzzle_path
+from puzzle_write import write_puzzle_file
+from source_rows import PRINTED_COUNT_WRONG, SOURCE_DATE_WRONG, correct_source_date, printed_count_wrong
 from file_penguin_puzzle import separators
 from groups import entry_id, is_pointer
 from normalise_linked_enumerations import normalise_record, resolve_groups
@@ -665,7 +666,7 @@ def solution_disagreements(page, across, down):
 
 def apply_solution_counts(pid, page, across, down):
     """Give each plain light the length its page's solution block spells,
-    where a fetch_puzzle.PRINTED_COUNT_WRONG row records that the page misprints
+    where a source_rows.PRINTED_COUNT_WRONG row records that the page misprints
     the count (the paper's, or its 2008 retyping). Returns the disagreements
     no row covers: a misprint still to record, or the block's own typo (it has
     them), which a person tells apart (`fetch_nation.py solutions`). Nothing
@@ -909,7 +910,7 @@ def build(page, url, known=None, grid=None, origin="reconstructed"):
     if grid is None:
         import nation_images
         # The picture outranks the printed counts (nation_images.misprints):
-        # each count it overrules must be a fetch_puzzle.PRINTED_COUNT_WRONG
+        # each count it overrules must be a source_rows.PRINTED_COUNT_WRONG
         # row, so the misprint is recorded and puzzle_integrity holds the
         # file to it; the light then takes the picture's length.
         misprinted = []
@@ -929,7 +930,7 @@ def build(page, url, known=None, grid=None, origin="reconstructed"):
             row = PRINTED_COUNT_WRONG.get((pid, f"{n}-{d}"))
             if not row or row[0] != fmt or sum(enumeration.counts(row[1])) != cells:
                 return None, (f"the grid picture gives {n}-{d} {cells} cells where the page "
-                              f"prints ({fmt}): add fetch_puzzle.PRINTED_COUNT_WRONG"
+                              f"prints ({fmt}): add source_rows.PRINTED_COUNT_WRONG"
                               f"[({pid!r}, '{n}-{d}')] = ({fmt!r}, <count of {cells}>, why)")
             lg[1] = cells
         # A linked light prints no length of its own: read_page filled it from

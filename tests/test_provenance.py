@@ -48,6 +48,7 @@ os.chdir(REPO)
 import _path  # puts tools/ on sys.path
 
 import fetch_puzzle
+import puzzle_write
 import puzzle_io
 import file_archive_org_puzzles as f
 import prefill_hidden
@@ -338,7 +339,7 @@ moved = []
 for pid in SAMPLE:
     path = fetch_puzzle.resolve_puzzle(pid)
     puzzle = puzzle_io.read_puzzle_file(path)
-    prov = p.derive(puzzle, fetch_puzzle.generator_of(path), (puzzle.get("source") or {}).get("acquiredOn"))
+    prov = p.derive(puzzle, puzzle_write.generator_of(path), (puzzle.get("source") or {}).get("acquiredOn"))
     if any(puzzle.get(k) != prov[k] for k in ("source", "solutions", "annotatedBy")):
         moved.append(pid)
 same("nothing left to change", moved, [])

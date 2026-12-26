@@ -94,7 +94,7 @@ def unaltered_answer(e, word):
     A light the file marks `alteration` (a Genius or Azed whose rule enters a letter other than the
     answer's) holds the entered word; `alteration.from` is the answer before the alteration, and its
     crossing partners are altered too. No answer writer (hand_answers, apply_blog_answers,
-    fetch_puzzle.correct_source_answers) may put that word in the light: the rule lives here once."""
+    source_rows.correct_source_answers) may put that word in the light: the rule lives here once."""
     unaltered = "".join(c for c in ((e.get("alteration") or {}).get("from") or "").upper() if "A" <= c <= "Z")
     if unaltered and (word or "").upper() == unaltered:
         return (f"{entry_id(e)} is entered altered by the puzzle's own rule: the grid holds "

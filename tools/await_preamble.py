@@ -55,7 +55,8 @@ import puzzle_schema
 import style_profile
 import validate_annotations
 import validate_committed
-from fetch_puzzle import entry_id, write_puzzle_file
+from fetch_puzzle import entry_id
+from puzzle_write import write_puzzle_file
 from puzzle_io import WITHHELD, read_puzzle_file, withheld_note
 
 # Grants what licenses leaving an answer to it (preamble_grants).

@@ -8,7 +8,8 @@ os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import copy
 import _path  # puts tools/ on sys.path
-import apply_annotations as A, fetch_puzzle, provenance, reopen_answers as R
+import apply_annotations as A, provenance, reopen_answers as R
+import puzzle_write
 import source_rows
 import puzzle_io
 from groups import entry_id
@@ -368,12 +369,12 @@ try:
     check("a key overturning a model answer without grading it is refused",
           [f[0] for f in flags] == ["UNGRADED"] and d_eid in flags[0][2])
     recorded = []
-    real_record = fetch_puzzle.record_misses
-    fetch_puzzle.record_misses = lambda pid, wrong, marked=None: recorded.extend(wrong)
+    real_record = puzzle_write.record_misses
+    puzzle_write.record_misses = lambda pid, wrong, marked=None: recorded.extend(wrong)
     try:
-        fetch_puzzle.grade_model_fill(keyed, provenance.model_answers(sla))
+        puzzle_write.grade_model_fill(keyed, provenance.model_answers(sla))
     finally:
-        fetch_puzzle.record_misses = real_record
+        puzzle_write.record_misses = real_record
     check("grade_model_fill records the miss and drops the old hint",
           recorded == [(d_eid, word, twin)]
           and "annotation" not in next(x for x in keyed["entries"] if entry_id(x) == d_eid))

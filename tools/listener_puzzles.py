@@ -48,7 +48,8 @@ import series as series_meta
 import puzzle_paths
 import provenance
 from validate_base import letters as _alpha
-from fetch_puzzle import grade_model_fill, print_grade, puzzle_path, write_puzzle_file
+from fetch_puzzle import puzzle_path
+from puzzle_write import grade_model_fill, print_grade, write_puzzle_file
 from puzzle_io import read_puzzle_file
 from groups import is_pointer
 from http_fetch import polite_bytes

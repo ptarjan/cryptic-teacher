@@ -99,7 +99,7 @@ import blog_post
 import blog_prefetch
 import discard_alert
 import downloads
-import fetch_puzzle
+import puzzle_write
 import source_rows
 import puzzle_io
 import clue_types
@@ -374,7 +374,7 @@ def grid_rows(puzzle):
         if x is None or y is None:
             continue
         # A numerical puzzle's squares hold digits (puzzle["numeric"]).
-        letters = fetch_puzzle.grid_alphabet(puzzle).sub("", (e.get("solution") or "").upper())
+        letters = source_rows.grid_alphabet(puzzle).sub("", (e.get("solution") or "").upper())
         for i in range(e.get("length") or len(letters)):
             cx, cy = (x + i, y) if e.get("direction") == "across" else (x, y + i)
             if cy < rows and cx < cols:
@@ -1332,7 +1332,7 @@ def file_printed_rows(draft, page_get=None):
     for name, rows in tables.items():
         sharded_table.update(name, rows, draft.data)
     if fixes:
-        fetch_puzzle.write_puzzle_file(draft.path, puzzle)
+        puzzle_write.write_puzzle_file(draft.path, puzzle)
     take_into_scope(draft.path, puzzle, ann, [eid for field, eid, _ in wants if field == "printedClue"])
     return [f"{field} {eid}" for field, eid, _ in wants]
 
@@ -1366,7 +1366,7 @@ def applied_mends(path, shown):
         puzzle = read_puzzle_file(path)
         done, left = repairs.mender_fn(m, "stored")(puzzle, path)
         if done:
-            fetch_puzzle.write_puzzle_file(path, puzzle)
+            puzzle_write.write_puzzle_file(path, puzzle)
             print(f"\n{m.said} in {shown}: {', '.join(done)}")
         if left:
             print(f"\n{m.left_said}:")

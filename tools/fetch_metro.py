@@ -48,7 +48,8 @@ import urllib.error
 
 import enumeration  # a clue's printed counts; tools/enumeration.py
 import fetch_common  # the --latest contract the daily fetchers share
-from fetch_puzzle import http_bytes, merge_annotations, puzzle_path, write_puzzle_file
+from fetch_puzzle import http_bytes, puzzle_path
+from puzzle_write import merge_annotations, write_puzzle_file
 from puzzle_io import enumeration_separators, flatten_clue, has_words, read_puzzle_file
 from fetch_wayback import maybe_gunzip  # shared Wayback plumbing
 import series as series_meta  # puzzle_id(), default_setter(), day_count_number()

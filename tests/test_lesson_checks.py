@@ -69,7 +69,7 @@ for solution, bare, now, spelling in (("KEEPONESSHIRTON", "15", "4,4,5,2", "KEEP
                                       ("BLOWONESTOP", "11", "4,4,3", "BLOW ONE'S TOP")):
     unsaid = {"id": "1a", "solution": solution, "clue": {"text": "x", "enumeration": bare},
               "annotation": {"definitions": []}}
-    R.fetcher.lost_word_breaks = lambda puzzle, now=now: {"1a": now}
+    R.source_rows.lost_word_breaks = lambda puzzle, now=now: {"1a": now}
     R.puzzle_io.enumeration_separators = lambda entries: None
     R.entry_id = lambda e: e["id"]
     R.restore_word_breaks({"entries": [unsaid]})

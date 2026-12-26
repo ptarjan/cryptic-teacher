@@ -92,7 +92,7 @@ repeat whose first printing is held or fetched, which is every date we lack.
 
 THE COUNT. The pages drop the enumeration. One the page prints is kept;
 otherwise it is the word breaks other puzzles settle on for the same letters
-(fetch_puzzle.answer_breaks), else those the page's answer is spaced by, else
+(source_rows.answer_breaks), else those the page's answer is spaced by, else
 the light's length marked `countFrom`
 "grid", the mark for a count that may have lost its breaks.
 
@@ -119,7 +119,7 @@ import clue_refs
 import downloads
 import enumeration
 import fetch_anagrammer
-import fetch_puzzle
+import source_rows
 import puzzle_io
 import fetch_telegraph
 import file_blog_puzzles
@@ -130,7 +130,8 @@ import puzzle_paths
 import reconstruct_grid as rg
 import repair_cryptonite as rc
 import series as series_meta
-from fetch_puzzle import puzzle_path, write_puzzle_file
+from fetch_puzzle import puzzle_path
+from puzzle_write import write_puzzle_file
 from puzzle_io import read_puzzle_file
 from file_georgeho_puzzles import blog_answers, count_of
 
@@ -536,7 +537,7 @@ def library(series, held, day, rivals=(), gives=all_gives):
 def build(page, number, grid, fill):
     """(puzzle, None) or (None, why)."""
     series, day = page["series"], page["day"]
-    breaks, _ = fetch_puzzle.answer_breaks()
+    breaks, _ = source_rows.answer_breaks()
     entries, guessed = [], set()
     for (n, d), j in sorted(fill.items(), key=lambda kv: (kv[0][1], kv[0][0])):
         clue, count, answer, spelt = page["rows"][j]

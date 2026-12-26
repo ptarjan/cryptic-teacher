@@ -45,7 +45,7 @@ unique only, up to PROMOTE_NODES) and files the puzzle answered, only where the 
 with every entry of the key. Anything ambiguous or imperfect stays held.
 
 The write is carry_reprint_answers.write_carried, the one path a published answer takes over a model
-fill: the key wins, the model's wrong lights are graded (fetch_puzzle.grade_model_fill: the stale
+fill: the key wins, the model's wrong lights are graded (puzzle_write.grade_model_fill: the stale
 annotation goes, tools/data/blind_misses.json records the miss), and the provenance findings of the
 file may not grow. Clue words are never touched.
 """

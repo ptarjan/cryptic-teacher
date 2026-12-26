@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # A held unsolved book file beside its newspaper copy of every answer: is it passed by the audit's
-# NEARDUP (puzzle_integrity.one_puzzle) and retired by fetch_puzzle.retire_held_yielded_books, while a
+# NEARDUP (puzzle_integrity.one_puzzle) and retired by puzzle_write.retire_held_yielded_books, while a
 # pair that is not clearly the same puzzle is refused and left?
 #
 #     python3 tests/test_retire_held_books.py
@@ -13,7 +13,7 @@ from pathlib import Path
 
 os.chdir(Path(__file__).resolve().parent.parent / "tools")
 import _path  # puts tools/ on sys.path
-import fetch_puzzle
+import puzzle_write
 import puzzle_integrity
 import puzzle_paths
 from _check import got_want_expected as check, fails
@@ -43,7 +43,7 @@ puzzle_paths.PUZZLE_DIR = scratch / "puzzles"
 
 def reset(held):
     shutil.rmtree(scratch, ignore_errors=True)
-    fetch_puzzle._CLUE_INDEX = None
+    puzzle_write._CLUE_INDEX = None
     for p in held:
         path = puzzle_paths.PUZZLE_DIR / puzzle_paths.series_folder(p["id"]) / "2005" / f"{p['id']}.json"
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -79,7 +79,7 @@ try:
     data.mkdir(parents=True)
     (data / "ninas.json").write_text(json.dumps({"book-1": "a nina"}) + "\n")
     (data / "book_twins.json").write_text(json.dumps({"book-1": "times-1"}) + "\n")
-    done = fetch_puzzle.retire_held_yielded_books()
+    done = puzzle_write.retire_held_yielded_books()
     check("retires the one yielding book", done, [("book-1", "times-1")])
     check("the book file is gone", held("book-1"), False)
     check("the newspaper file stays", held("times-1"), True)
@@ -90,19 +90,19 @@ try:
           {"book-1": "times-1"})
     check("its table row moved", json.loads((data / "ninas.json").read_text()), {"times-1": "a nina"})
     check("its twin row dropped", json.loads((data / "book_twins.json").read_text()), {})
-    fetch_puzzle._CLUE_INDEX = None
-    check("a second run finds nothing", fetch_puzzle.retire_held_yielded_books(), [])
+    puzzle_write._CLUE_INDEX = None
+    check("a second run finds nothing", puzzle_write.retire_held_yielded_books(), [])
 
     # a dry run changes nothing; a pair on another grid is left
     reset([puzzle("book-1"), puzzle("times-1", full)])
-    check("dry run lists it", fetch_puzzle.retire_held_yielded_books(write=False), [("book-1", "times-1")])
+    check("dry run lists it", puzzle_write.retire_held_yielded_books(write=False), [("book-1", "times-1")])
     check("dry run keeps the file", held("book-1"), True)
     reset([puzzle("book-1"), puzzle("times-1", full, length=6)])
-    check("another grid is left", fetch_puzzle.retire_held_yielded_books(), [])
+    check("another grid is left", puzzle_write.retire_held_yielded_books(), [])
     check("another grid keeps the book", held("book-1"), True)
 finally:
     puzzle_paths.PUZZLE_DIR = real_dir
-    fetch_puzzle._CLUE_INDEX = None
+    puzzle_write._CLUE_INDEX = None
     shutil.rmtree(scratch, ignore_errors=True)
 
 sys.exit(1 if fails else 0)

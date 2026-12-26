@@ -78,7 +78,7 @@ def span(text):
 def save(puzzle, path, generator, note=""):
     """File a fetched puzzle at `path`, carrying our annotations across from the
     file already there, and say which it was (then `note`). Returns the puzzle."""
-    from fetch_puzzle import merge_annotations, write_puzzle_file
+    from puzzle_write import merge_annotations, write_puzzle_file
     from puzzle_io import read_puzzle_file
     is_new = not path.exists()
     if not is_new:

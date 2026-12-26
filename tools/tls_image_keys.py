@@ -95,7 +95,7 @@ def main(argv=None):
     ap.add_argument("--numbers", type=int, nargs="*", help="puzzle numbers (not page numbers)")
     args = ap.parse_args(argv)
     import tls_pdf_keys
-    from fetch_puzzle import write_puzzle_file
+    from puzzle_write import write_puzzle_file
     from puzzle_io import read_puzzle_file
     from trove_solution_ocr import fill as put
     jobs = []

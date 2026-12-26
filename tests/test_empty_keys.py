@@ -30,6 +30,7 @@ from _check import got_want_below as same, fails
 
 def writers():
     import fetch_puzzle as fetcher
+    import puzzle_write
     import puzzle_io
     import puzzle_integrity
     from groups import entry_id
@@ -60,7 +61,7 @@ def writers():
     # down — absent keys and all — and the bytes must hold neither empty form.
     with tempfile.TemporaryDirectory() as d:
         path = Path(d) / "cryptic-30066.json"
-        fetcher.write_puzzle_file(path, puzzle)
+        puzzle_write.write_puzzle_file(path, puzzle)
         text = path.read_text(encoding="utf-8")
         back = puzzle_io.read_puzzle_file(path)
         print("TRIP", back["entries"] == puzzle["entries"])
@@ -71,10 +72,10 @@ def writers():
     # leaves the key out rather than writing a null back.
     # Its ledger is stubbed: this is a test, and a test must not file a miss
     # against tools/data/blind_misses.json that no solve ever made.
-    fetcher.record_misses = lambda *a, **k: None
+    puzzle_write.record_misses = lambda *a, **k: None
     entries = [{"number": 1, "direction": "across", "clue": {"text": "x", "enumeration": "5"}, "solution": "WRONG",
                 "annotation": {"type": ["anagram"]}}]
-    fetcher.grade_model_fill({"id": "cryptic-1", "entries": entries},
+    puzzle_write.grade_model_fill({"id": "cryptic-1", "entries": entries},
                              {"1-across": "RIGHT"})
     print("BLANKED", "annotation" in entries[0])
 
@@ -100,6 +101,7 @@ def readers():
 
 def schema():
     import fetch_puzzle as fetcher
+    import puzzle_write
     import puzzle_io
     import puzzle_integrity, puzzle_schema, validate_annotations
 
@@ -119,7 +121,7 @@ def schema():
                        "blocks": [{"clueFragment": "x", "gives": ""}]}
     with tempfile.TemporaryDirectory() as d:
         path = Path(d) / "cryptic-30066.json"
-        fetcher.write_puzzle_file(path, p)
+        puzzle_write.write_puzzle_file(path, p)
         back = json.loads(path.read_text(encoding="utf-8"))
     b0 = back["entries"][0]
     print("PRUNED", "setter" in back, "solution" in b0, "annotation" in b0,
@@ -137,7 +139,7 @@ def schema():
     print("SCRAMBLED", any("the schema's order" in x for x in puzzle_schema.validate(scrambled)))
     with tempfile.TemporaryDirectory() as d:
         path = Path(d) / "cryptic-30066.json"
-        fetcher.write_puzzle_file(path, scrambled)
+        puzzle_write.write_puzzle_file(path, scrambled)
         back = json.loads(path.read_text(encoding="utf-8"))
     print("REORDERED", puzzle_schema.validate(back), list(back)[:3])
     import blog_facts

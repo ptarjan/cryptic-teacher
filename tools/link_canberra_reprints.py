@@ -112,7 +112,7 @@ def rounds(found):
 def link(found):
     """Stamp reprintOf on each of `found` (listed pending, which the write
     path demands) and fold it. Returns the number folded."""
-    import fetch_puzzle
+    import puzzle_write
     import puzzle_io
     import fold_reprints
     import puzzle_paths
@@ -126,7 +126,7 @@ def link(found):
             path = puzzle_paths.find(cid)
             c = puzzle_io.read_puzzle_file(path)
             c["source"] = {**c["source"], "reprintOf": found[cid]}
-            fetch_puzzle.write_puzzle_file(path, c)
+            puzzle_write.write_puzzle_file(path, c)
         before = len(reprints.pending())
         fold_reprints.main(ids)
         folded += before - len(reprints.pending())

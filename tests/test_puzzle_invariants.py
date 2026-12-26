@@ -3,7 +3,7 @@
 #
 #     python3 tests/test_puzzle_invariants.py
 #
-# fetch_puzzle.write_puzzle_file runs puzzle_integrity.check_puzzle on every
+# puzzle_write.write_puzzle_file runs puzzle_integrity.check_puzzle on every
 # write, so a fetcher cannot put a corpus-sweep defect on disk.
 # Each case below takes a healthy puzzle from the corpus, gives it one defect,
 # and expects the write to be refused naming it; the
@@ -34,6 +34,7 @@ import copy
 import corroborate
 import datetime
 import fetch_puzzle as fetcher
+import puzzle_write
 import source_rows
 import puzzle_io
 import json
@@ -70,7 +71,7 @@ def cases():
         elif path.exists():
             path.unlink()
         try:
-            fetcher.write_puzzle_file(path, puzzle)
+            puzzle_write.write_puzzle_file(path, puzzle)
         except ValueError as err:
             flag = str(err).split(": ", 1)[1].split(" ", 1)[0]
             print(f"REFUSED {name} {flag}")
@@ -129,7 +130,7 @@ def cases():
         e.pop("solution", None)
         e.pop("annotation", None)
     try:
-        fetcher.write_puzzle_file(tmp / f"{p['id']}.json", p, generator="tools/file_archive_org_puzzles.py")
+        puzzle_write.write_puzzle_file(tmp / f"{p['id']}.json", p, generator="tools/file_archive_org_puzzles.py")
         print("WROTE scan-no-byline-no-answers")
     except ValueError as err:
         print(f"REFUSED scan-no-byline-no-answers {err}")

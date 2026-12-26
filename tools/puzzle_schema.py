@@ -16,7 +16,7 @@ refuses a file whose keys are out of that order.
 The rule: an absent key means empty. No puzzle file holds null, "", [] or {}
 as a value, except `preambleGrants: []` (EMPTY_LIST_MEANS); a clue the paper printed blank is `"clue": {"missing": true}`.
 prune() is how every write obeys it:
-fetch_puzzle.write_puzzle_file calls it, so a fetcher or an annotation that
+puzzle_write.write_puzzle_file calls it, so a fetcher or an annotation that
 hands over `"setter": None` or `"indicators": []` writes no key at all.
 
 The schema is JSON Schema 2020-12, checked here by a small validator for the

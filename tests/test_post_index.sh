@@ -5,7 +5,7 @@
 #
 #     bash tests/test_post_index.sh
 #
-# The write gate (fetch_puzzle.write_puzzle_file -> corroborate) used to read
+# The write gate (puzzle_write.write_puzzle_file -> corroborate) used to read
 # all 20k+ posts off the media share whenever one had been added, which took a
 # Genius write over twenty minutes. Everything here is a temp cache; nothing
 # touches the network or the corpus.

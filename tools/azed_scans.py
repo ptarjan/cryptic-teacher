@@ -486,7 +486,8 @@ def main(argv):
         dup = {n: v for n, v in by.items() if len(v) > 1}
         print("numbers", len(by), "duplicates", dup, "unnumbered", len(why))
         return 0
-    from fetch_puzzle import puzzle_path, write_puzzle_file
+    from fetch_puzzle import puzzle_path
+    from puzzle_write import write_puzzle_file
     held = held_dates()
     filed = partial = 0
     refused = {}

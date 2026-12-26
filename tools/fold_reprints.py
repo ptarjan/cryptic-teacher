@@ -34,6 +34,7 @@ import sys
 from pathlib import Path
 import downloads
 import fetch_puzzle
+import puzzle_write
 import puzzle_io
 import puzzle_paths
 import reprints
@@ -361,9 +362,9 @@ def main(argv=None):
         kept = {f: f.read_bytes() for f in (path, shim) if f.exists()}
         path.unlink()
         shim.unlink(missing_ok=True)
-        fetch_puzzle.clue_index().discard(rid)
+        puzzle_write.clue_index().discard(rid)
         try:
-            fetch_puzzle.write_puzzle_file(fetch_puzzle.puzzle_path(*series_meta.parse_id(oid)),
+            puzzle_write.write_puzzle_file(fetch_puzzle.puzzle_path(*series_meta.parse_id(oid)),
                                            original, generator=generator)
         except Exception as e:
             for f, data in kept.items():

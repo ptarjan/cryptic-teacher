@@ -132,7 +132,7 @@ def enum_side(old_e, new_e, new_text=""):
     enumeration.structure_lost), "fixed" when it gained them; g:enum-dropped
     "introduced" when it went missing, "fixed" when it came back. A lone count
     over breaks ("5,2" to "7") is no class: the print's count over the corpus's
-    guessed breaks (fetch_puzzle.settled_breaks) in each of 20 pages looked at
+    guessed breaks (source_rows.settled_breaks) in each of 20 pages looked at
     (The Times 1953-99: CATCHUP "(7)", TIMEWORN "(8)"). A clue that is a
     cross-reference ("See 1 ac") has none of its own. (None, None) otherwise."""
     if old_e == new_e or SEE_ONLY.match(new_text or ""):

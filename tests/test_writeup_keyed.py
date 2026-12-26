@@ -18,6 +18,7 @@ import copy, shutil, sys, tempfile
 from pathlib import Path
 import apply_solution
 import fetch_puzzle as F
+import puzzle_write
 import index_build
 import puzzle_io
 import provenance
@@ -40,7 +41,7 @@ try:
 
     blank = puzzle_io.read_puzzle_file(path)
     blank["entries"][0]["solution"] = None
-    F.write_puzzle_file(path, blank)
+    puzzle_write.write_puzzle_file(path, blank)
     row = index_build.index_row(path)
     check("a blank light on a blog puzzle marks the row", row.get("writeupKeyed") is True)
     check("so no solve queue offers it", not puzzle_io.cold_solvable(row))
@@ -53,7 +54,7 @@ try:
     check("a partial key naming the blank light is not writeup-keyed", not provenance.writeup_keyed(partial))
     check("the solve gate lets a fill through", apply_solution.check_writeup(partial) == [])
     check("the provenance check accepts the marker", not [f for f in provenance.check(partial) if "partial" in f])
-    F.write_puzzle_file(path, partial)
+    puzzle_write.write_puzzle_file(path, partial)
     row = index_build.index_row(path)
     check("the row is not marked writeupKeyed", "writeupKeyed" not in row)
     check("the row says how many lights are open", row.get("partial") == 1)

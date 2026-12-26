@@ -177,7 +177,7 @@ SERIES = {
         "coverDateLead": 3,
         "badge": "cyclops",
         # A linked clue's count covers its own light, not the whole answer
-        # (fetch_puzzle.PER_LIGHT_ENUMERATION).
+        # (group_repair.PER_LIGHT_ENUMERATION).
         "perLightEnumeration": True,
     },
     # The Nation's weekly cryptic (US), 1943 to April 2020: Frank W. Lewis set

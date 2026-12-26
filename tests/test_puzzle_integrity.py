@@ -282,7 +282,7 @@ def block_out_await():
     from datetime import date
     from pathlib import Path
     import await_preamble
-    import fetch_puzzle
+    import puzzle_write
     import puzzle_integrity as pi
     import puzzle_paths
 
@@ -334,10 +334,10 @@ def block_out_await():
         "[See special instructions]", "(See preamble, but there's nothing there!)", "Unclued (see the preamble)")])
     out = Path(os.environ["SCRATCH"]) / f"{real['id']}.json"
     out.parent.mkdir(parents=True)
-    fetch_puzzle.write_puzzle_file(out, copy.deepcopy(flagged))
-    fetch_puzzle.write_puzzle_file(out, copy.deepcopy(bare))
+    puzzle_write.write_puzzle_file(out, copy.deepcopy(flagged))
+    puzzle_write.write_puzzle_file(out, copy.deepcopy(bare))
     print("KEPT", json.loads(out.read_text()).get("awaitsPreamble"))
-    fetch_puzzle.write_puzzle_file(out, dict(copy.deepcopy(flagged), preamble="Unclued answers are birds."))
+    puzzle_write.write_puzzle_file(out, dict(copy.deepcopy(flagged), preamble="Unclued answers are birds."))
     print("DROPPED", "awaitsPreamble" not in json.loads(out.read_text()))
 
 def block_out2():

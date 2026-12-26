@@ -119,7 +119,8 @@ import enumeration  # a clue's printed counts; tools/enumeration.py
 import fetch_common  # the command line and date walk the daily fetchers share
 import puzzle_paths
 import reprints
-from fetch_puzzle import http_bytes, write_puzzle_file
+from fetch_puzzle import http_bytes
+from puzzle_write import write_puzzle_file
 from index_build import reindex_changed
 from puzzle_io import flatten_clue, separators, read_puzzle_file
 import series as series_meta

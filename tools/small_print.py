@@ -11,9 +11,9 @@ beside it, with the scan's misspellings ("declslon", "Siinday", "Mechisto").
 find(text)    the small print a clue's text still holds ([] when none)
 cut(text)     the text without it
 mapper(text)  cut() as a rewrite_entry mapper, so italics and annotations move with it
-mend(puzzle)  `puzzle` with every clue cut, annotations kept (fetch_puzzle.write_puzzle_file)
+mend(puzzle)  `puzzle` with every clue cut, annotations kept (puzzle_write.write_puzzle_file)
 
-fetch_puzzle.write_puzzle_file cuts it on every write; puzzle_integrity.check_new_small_print
+puzzle_write.write_puzzle_file cuts it on every write; puzzle_integrity.check_new_small_print
 refuses a clue it still holds. Every phrase is one the page prints as a whole, so a clue
 that only mentions an editor or a dictionary ("also seen in Chambers") is not a hit.
 Measured on Mephisto, Azed, Listener, Everyman, Sunday Times, Sunday Telegraph, Times, TLS,

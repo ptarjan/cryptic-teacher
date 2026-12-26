@@ -86,7 +86,8 @@ import urllib.error
 from pathlib import Path
 
 import puzzle_paths
-from fetch_puzzle import convert, http_bytes, puzzle_path, write_puzzle_file
+from fetch_puzzle import convert, http_bytes, puzzle_path
+from puzzle_write import write_puzzle_file
 from index_build import reindex_changed
 from puzzle_io import puzzle_is_solved
 import series as series_meta

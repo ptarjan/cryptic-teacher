@@ -80,7 +80,9 @@ import validate_cut_letters
 import wordplay
 from validate_annotations import committed_entries
 from validate_committed import committed_clue_row
-from fetch_puzzle import corrected_clue, reconstructed_clue, resolve_puzzle, source_clue, write_puzzle_file
+from fetch_puzzle import resolve_puzzle
+from puzzle_write import write_puzzle_file
+from source_rows import corrected_clue, reconstructed_clue, source_clue
 from puzzle_io import WITHHELD, withheld_note, read_puzzle_file, withheld_recorded
 
 yield_cpu.yield_autogroup()  # idempotent; the import already did it
@@ -494,7 +496,7 @@ def mend_clues(puzzle, rewriting=(), path=None):
     too where `path`, its file, is given (superseded_clue). A row that
     gives a blank clue its printed words makes it a clue with words, so it
     stops being marked missing; one whose words are a reconstruction
-    (fetch_puzzle.RECONSTRUCTED) marks the clue `reconstructed`.
+    (source_rows.RECONSTRUCTED) marks the clue `reconstructed`.
 
     A hint on file that quotes the words a row corrects cannot follow the new text
     (definitions.set_clue_text raises). For a clue in `rewriting` (the ids this run

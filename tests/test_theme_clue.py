@@ -114,13 +114,13 @@ check("one with a themeClue is not", mark({"themeClue": "1-across"}, False) == 1
 check("a mark that does not stick is a failure", mark({}, True) == 1)
 
 # A rewrite that brings no theme clue loses the grants that quote it.
-import fetch_puzzle
+import puzzle_write
 old = {"themeClue": "1-across", "preambleGrants": GRANT}
 new = {"themeClue": "1-across"}
-fetch_puzzle.keep_reading(old, new)
+puzzle_write.keep_reading(old, new)
 check("the grants stay with their theme clue", new.get("preambleGrants") == GRANT, new)
 new = {}
-fetch_puzzle.keep_reading(old, new)
+puzzle_write.keep_reading(old, new)
 check("and go without it", "preambleGrants" not in new, new)
 
 # The annotator may not add, change or drop it.

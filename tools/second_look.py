@@ -484,7 +484,8 @@ def second_look_bag(pids, via="live", ask=call_claude, reps_out=None):
     its answers stay (see published()). `reps_out`, a dict, gets each puzzle's
     report (checked, failed, ...) for a caller that must tell a call that failed
     from one with nothing flagged."""
-    from fetch_puzzle import resolve_puzzle, write_puzzle_file
+    from fetch_puzzle import resolve_puzzle
+    from puzzle_write import write_puzzle_file
     from puzzle_io import read_puzzle_file
     loaded, reps = [], {}
     for pid in pids:

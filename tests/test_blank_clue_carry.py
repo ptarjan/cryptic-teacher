@@ -9,7 +9,7 @@
 # so a re-fetch of any of them is a page full of blanks arriving on top of work that
 # cannot be fetched again.
 #
-# fetch_puzzle.carry_recovered_clues is what stops that, and this is the test
+# puzzle_write.carry_recovered_clues is what stops that, and this is the test
 # that it stops it. It also holds the line the other way: the paper is still the
 # authority, so a clue that arrives WITH words replaces whatever is stored, and
 # a clue the paper prints blank on purpose (cryptic-30098's 12-across) stays
@@ -33,6 +33,7 @@ sys.stdout = io.StringIO()
 import json
 import enumeration
 import fetch_puzzle as fetcher
+import puzzle_write
 import puzzle_io
 from groups import entry_id
 
@@ -60,7 +61,7 @@ stored = {"id": "cryptic-23370", "entries": [
     entry("2-down", "Leg of a linked answer (5,5)", group=["2-down", "3-down"]),
     entry("3-down", "See 2 (5)"),
 ]}
-fetcher.carry_recovered_clues(fetched, stored)
+puzzle_write.carry_recovered_clues(fetched, stored)
 by = {entry_id(e): e for e in fetched["entries"]}
 print("KEPT", enumeration.printed(by["1-across"]["clue"]))
 print("FLAG", by["1-across"]["clue"].get("missing"))
@@ -76,7 +77,7 @@ stored = {"id": "cryptic-1", "entries": [
     entry("1-across", "Something we wrote (5)"),
     entry("2-down", " (5)"),
 ]}
-fetcher.carry_recovered_clues(fetched, stored)
+puzzle_write.carry_recovered_clues(fetched, stored)
 by = {entry_id(e): e for e in fetched["entries"]}
 print("PAPER", enumeration.printed(by["1-across"]["clue"]))
 print("BLANK", enumeration.printed(by["2-down"]["clue"]), by["2-down"]["clue"].get("missing"))
@@ -93,7 +94,7 @@ stored = {"id": "cryptic-2", "entries": [
     entry("1-across", "Music producer sis trumpeted for a while (7)", annotation=note),
     entry("2-down", "Cafe au lait (5)", annotation=note),
 ]}
-fetcher.merge_annotations(fetched, stored)
+puzzle_write.merge_annotations(fetched, stored)
 by = {entry_id(e): e for e in fetched["entries"]}
 print("REWORDED", by["1-across"].get("annotation"))
 print("RETYPED", by["2-down"]["annotation"] is note)
@@ -102,7 +103,7 @@ print("RETYPED", by["2-down"]["annotation"] is note)
 fetched = {"id": "cryptic-3", "entries": [entry("1-across", " (5)")]}
 stored = {"id": "cryptic-3", "entries": [entry("1-across", " (5)")]}
 stored["entries"][0]["clue"]["missingNote"] = "Printed blank on purpose."
-fetcher.merge_annotations(fetched, stored)
+puzzle_write.merge_annotations(fetched, stored)
 print("NOTE", json.dumps(fetched["entries"][0]["clue"]))
 
 # A puzzle seen for the first time has nothing to carry, and says so loudly

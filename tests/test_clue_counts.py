@@ -95,8 +95,8 @@ bad = copy.deepcopy(puzzle)
 bad["entries"][0]["clue"]["text"] += " (3);"
 check("the first of two counts is kept", shape(bad), [])
 # A scan's clue ends at its own count: what the reader left of it (a comma or a digit lost, the tail, nothing)
-# is cut, wherever the writer or a repair meets it (enumeration.left_count, fetch_puzzle.mend_left_counts).
-import fetch_puzzle
+# is cut, wherever the writer or a repair meets it (enumeration.left_count, source_rows.mend_left_counts).
+import source_rows
 for name, text, totals, want in [
         ("a comma lost", "Place to study, round at the museum (74)", {11}, "Place to study, round at the museum"),
         ("a digit misread", "An Italian poet, moving unhurriedly (37)", {7}, "An Italian poet, moving unhurriedly"),
@@ -122,37 +122,37 @@ def scan(text, **clue):
         {"number": 1, "direction": "across", "length": 7, "clue": {"text": text, **clue}}]}
 
 
-got = fetch_puzzle.mend_left_counts(scan("Poet moving unhurriedly (37)", enumeration="7"))["entries"][0]["clue"]
+got = source_rows.mend_left_counts(scan("Poet moving unhurriedly (37)", enumeration="7"))["entries"][0]["clue"]
 check("the writer cuts it and keeps the enumeration", got, {"text": "Poet moving unhurriedly", "enumeration": "7"})
-got = fetch_puzzle.mend_left_counts(scan("Poet moving unhurriedly (37)"))["entries"][0]["clue"]
+got = source_rows.mend_left_counts(scan("Poet moving unhurriedly (37)"))["entries"][0]["clue"]
 check("it invents no enumeration from misread digits", got, {"text": "Poet moving unhurriedly"})
-got = fetch_puzzle.mend_left_counts(scan("Poet moving unhurriedly (7)"))["entries"][0]["clue"]
+got = source_rows.mend_left_counts(scan("Poet moving unhurriedly (7)"))["entries"][0]["clue"]
 check("a count that fills the light becomes the enumeration", got, {"text": "Poet moving unhurriedly", "enumeration": "7"})
 twice = scan("Penman penned (4)", enumeration="7")
 twice["entries"].append({"number": 2, "direction": "across", "length": 4, "clue": {"text": "Penman penned", "enumeration": "4"}})
 check("a clue read onto a second light stays on the one its count fills",
-      [e["clue"] for e in fetch_puzzle.mend_left_counts(twice)["entries"]],
+      [e["clue"] for e in source_rows.mend_left_counts(twice)["entries"]],
       [{"enumeration": "7", "missing": True}, {"text": "Penman penned", "enumeration": "4"}])
 blog = scan("Poet moving unhurriedly (37)", enumeration="7")
 blog["source"]["retrievedFrom"] = "blog"
-check("a blog's second count is left alone", fetch_puzzle.mend_left_counts(blog), blog)
+check("a blog's second count is left alone", source_rows.mend_left_counts(blog), blog)
 # A puzzle a page reader has just built names no channel (provenance.stamp gives it after the mend runs), so the
 # writer's own generator is the channel: a first read ending "()" or "(0)" was refused whole by the SHAPE gate
 # (12-10: independent-2008, 2041, 2042, 2050, telegraph-14407, sundaytimes-597, independent-1997).
 fresh = scan("The French coach is about to pass through ()")
 del fresh["source"]
 check("a fresh page's count is cut by its generator's channel",
-      fetch_puzzle.mend_left_counts(fresh, "tools/file_archive_org_puzzles.py")["entries"][0]["clue"],
+      source_rows.mend_left_counts(fresh, "tools/file_archive_org_puzzles.py")["entries"][0]["clue"],
       {"text": "The French coach is about to pass through"})
-check("with no generator and no channel it is left alone", fetch_puzzle.mend_left_counts(fresh), fresh)
+check("with no generator and no channel it is left alone", source_rows.mend_left_counts(fresh), fresh)
 fresh = scan("A quarter should come to nothing (0)")
 del fresh["source"]
 check("a count of nothing is cut too",
-      fetch_puzzle.mend_left_counts(fresh, "tools/file_archive_org_puzzles.py")["entries"][0]["clue"],
+      source_rows.mend_left_counts(fresh, "tools/file_archive_org_puzzles.py")["entries"][0]["clue"],
       {"text": "A quarter should come to nothing"})
 blog = scan("Poet moving unhurriedly (37)", enumeration="7")
 del blog["source"]
-check("a blog tool's fresh puzzle is left alone", fetch_puzzle.mend_left_counts(blog, "tools/fetch_puzzle.py"), blog)
+check("a blog tool's fresh puzzle is left alone", source_rows.mend_left_counts(blog, "tools/fetch_puzzle.py"), blog)
 left = copy.deepcopy(puzzle)
 left["source"] = {**left.get("source", {}), "retrievedFrom": "newspaper"}
 left["entries"][0]["clue"]["text"] += " (3)"
@@ -175,7 +175,7 @@ for name, text, enum, want in [
     cells = sum(enumeration.counts(enum))
     check(name, count_leak.mended(text, enum, cells, {1, 2, 3, 8}), want)
 worded = {"text": "Bend gold into shape, say (6, hyphenated)", "enumeration": "6", "countFrom": "grid"}
-got = fetch_puzzle.mend_left_counts(scan(worded["text"], enumeration="6", countFrom="grid"))["entries"][0]["clue"]
+got = source_rows.mend_left_counts(scan(worded["text"], enumeration="6", countFrom="grid"))["entries"][0]["clue"]
 check("a count of words over the grid's bare total is one count", got, {"text": worded["text"]})
 check("a broken count of words is kept", count_leak.worded_twice({"text": "Pair (5, 2 words)", "enumeration": "2,3"}), False)
 sys.exit(1 if fails else 0)

@@ -72,7 +72,8 @@ from zoneinfo import ZoneInfo
 
 import enumeration  # a clue's printed counts; tools/enumeration.py
 import fetch_common  # the command line, save, walk and refresh the daily fetchers share
-from fetch_puzzle import http_bytes, grade_model_fill, print_grade, puzzle_files, puzzle_path, write_puzzle_file
+from fetch_puzzle import http_bytes, puzzle_files, puzzle_path
+from puzzle_write import grade_model_fill, print_grade, write_puzzle_file
 from index_build import reindex_changed
 from puzzle_io import read_puzzle_view, flatten_clue, read_puzzle_file
 from fetch_common import span

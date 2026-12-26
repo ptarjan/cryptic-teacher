@@ -17,7 +17,6 @@ import json
 import subprocess
 import sys
 
-import fetch_puzzle as fetcher
 import source_rows
 from groups import entry_id
 
@@ -42,7 +41,7 @@ def row_problems(pid, eid, row, puzzle):
         out.append(f"{pid} {eid}: corrects {served!r} to itself")
     if len(served) != len(corrected) or len(corrected) != entry["length"]:
         out.append(f"{pid} {eid}: {served}/{corrected} against a light of {entry['length']}")
-    if not (fetcher.is_bare_letters(served) and fetcher.is_bare_letters(corrected)):
+    if not (source_rows.is_bare_letters(served) and source_rows.is_bare_letters(corrected)):
         out.append(f"{pid} {eid}: {served}/{corrected} is not bare letters")
     if len(why) < 40:
         out.append(f"{pid} {eid}: the note is not evidence")

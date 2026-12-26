@@ -700,15 +700,16 @@ check("not after the fix, nor what PUNCT_MENDED rereads, nor an apostrophes faul
                                                                     "the page's text: 'x (3) 5 Y'; cut it"}]}),
        f.gap_vote_due({**_gvrow, "edition": "FinancialTimes1980UKEnglish/1980-01-21_0"})])
 # ---- a Times page with every answer read whose write was refused as a copy of a held book file with no answer and
-# no annotation (fetch_puzzle.unsolved_book) is due once (fa.BOOK_YIELDS: such a book gives way), unfiled-first.
-import fetch_puzzle as _fp
+# no annotation (puzzle_write.unsolved_book) is due once (fa.BOOK_YIELDS: such a book gives way), unfiled-first.
+import fetch_puzzle
+import puzzle_write
 _by = {"id": "times-9999992", "number": 9999992, "complete": False, "clues": 30, "lights": 30, "answers": 30,
        "refusedWrite": "requested times-9999992 but the page served the clues of book-99015 (26 of 30 clues are the "
                        "same) — refusing to file a copy"}
 _byrow = {"edition": "GaleTimes2005UKEnglish/2005-03-02", "verdicts": [_by], "readAt": "2026-10-28T19:14:00+00:00",
           "scan": {"item": "GaleTimes2005UKEnglish", "date": "2005-03-02", "puzzles": [{"number": 9999992}]}}
-_by_real = _fp.unsolved_book
-_fp.unsolved_book = lambda pid: Path("/x/book-99015.json") if pid == "book-99015" else None
+_by_real = puzzle_write.unsolved_book
+puzzle_write.unsolved_book = fetch_puzzle.unsolved_book = lambda pid: Path("/x/book-99015.json") if pid == "book-99015" else None
 try:
     check("a Times page refused over an unsolved book copy is due as BOOK_YIELDS, ranked, evidence, fix-landed, "
           "unfiled-first, blanket-passing",
@@ -724,7 +725,7 @@ try:
            f.book_yields_due({**_byrow, "verdicts": [{**_by, "refusedWrite": _by["refusedWrite"].replace("99015", "99016")}]}),
            f.book_yields_due({**_byrow, "edition": "FinancialTimes1990UKEnglish/1990-03-02_0"})])
 finally:
-    _fp.unsolved_book = _by_real
+    puzzle_write.unsolved_book = fetch_puzzle.unsolved_book = _by_real
 # ---- an untitled verdict-less 1935-39 Gale Times page never looked over for its footer (fa.footer_rescan) is due
 # FOOTER_TITLE: ranked, evidence, fix-landed, unfiled-first, its scans planned with it ("fix").
 check("an untitled 1938 Gale Times page due FOOTER_TITLE is ranked, evidence, fix-landed, unfiled-first",

@@ -26,6 +26,7 @@ from pathlib import Path
 
 import annotation
 import fetch_puzzle as fp
+import puzzle_write
 import index_build
 import puzzle_io
 import shims
@@ -118,7 +119,7 @@ for differs in (False, True):
     with tempfile.TemporaryDirectory() as d:
         path = Path(d) / f"{p['id']}.json"
         path.write_text(json.dumps(held), encoding="utf-8")
-        fp.write_puzzle_file(path, p)
+        puzzle_write.write_puzzle_file(path, p)
         got = [x.get("spelling") for _, h, x in S.annotations(puzzle_io.read_puzzle_file(path))
                if (h["number"], h["direction"]) == (e["number"], e["direction"])]
     check(f"writing a solution {'keeps a differing' if differs else 'drops a now-derived'} held `spelling`",
@@ -189,12 +190,12 @@ check("from_model refuses an old-prompt annotation, naming its unknown keys",
 check("is_model tells a model clue (def/wp) from a stored annotation",
       annotation.is_model({"def": "x", "wp": "y"}) and not annotation.is_model(e["annotation"]))
 
-# ---- the write path (fetch_puzzle.write_puzzle_file -> puzzle_integrity.refuse_bad_write) ----
+# ---- the write path (puzzle_write.write_puzzle_file -> puzzle_integrity.refuse_bad_write) ----
 # A file stores no series: puzzle_integrity reads it off the id (series.of).
 # In a temp dir outside the corpus.
 def write(p, d):
     try:
-        fp.write_puzzle_file(Path(d) / f"{p['id']}.json", p)
+        puzzle_write.write_puzzle_file(Path(d) / f"{p['id']}.json", p)
         return None
     except PI.RefusedWrite as e:
         return str(e)

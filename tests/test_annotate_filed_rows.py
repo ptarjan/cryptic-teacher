@@ -22,6 +22,7 @@ from pathlib import Path
 import apply_annotations as A
 import annotate_check as AC
 import fetch_puzzle as F
+import puzzle_write
 import source_rows
 import puzzle_io
 import validate_annotations as V
@@ -68,7 +69,7 @@ try:
           and all(AC.sharded_table.shard_of(k) == AC.sharded_table.shard_of('times-18749') for k in keys))
     ann = json.loads(pending.read_text())
     check("the fields leave the entries", "printedClue" not in ann[a] and "setterError" not in ann[b])
-    check("this process sees the rows", F.corrected_clue("times-18749", a) == mended
+    check("this process sees the rows", source_rows.corrected_clue("times-18749", a) == mended
           and V.SETTER_ERROR[("times-18749", b)][1] == "FUMBLER")
 
     # Siblings filing at the same moment, in this shard and another, keep their rows
@@ -145,7 +146,7 @@ try:
     puzzle = puzzle_io.read_puzzle_file(src)
     by_id = {entry_id(e): e for e in puzzle["entries"]}
     by_id["15-down"]["solution"] = "MINISCULE"
-    F.write_puzzle_file(path, puzzle)
+    puzzle_write.write_puzzle_file(path, puzzle)
     pending = A.default_input(path)
     crossing = by_id["14-across"]["solution"]
     EVIDENCE = "the wordplay MIN(US)CULE spells MINUSCULE, not MINISCULE"  # over the 40-character floor
@@ -188,7 +189,7 @@ try:
     puzzle = puzzle_io.read_puzzle_file(src)
     for e in puzzle["entries"]:
         e["solution"] = {"22-down": "FRAMES", "30-across": "AENEAS"}.get(entry_id(e), e["solution"])
-    F.write_puzzle_file(path, puzzle)
+    puzzle_write.write_puzzle_file(path, puzzle)
     pending = A.default_input(path)
     framed = {"answerTypo": ["FRAMED", "both halves of the clue define FRAMED, and neither gives FRAMES"]}
     pending.write_text(json.dumps({"22-down": framed}))

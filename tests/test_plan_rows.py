@@ -25,6 +25,7 @@ import clue_index
 import clues_only
 import code_reach
 import fetch_puzzle
+import puzzle_write
 import puzzle_io
 import indicator_cover
 import plan_rows
@@ -197,9 +198,9 @@ def killed():
 
 
 held = {name: getattr(prereset_plan, name) for name in (*stubs, "showcase_wanted")}
-stdin, index_reader = sys.stdin, fetch_puzzle.clue_index
+stdin, index_reader = sys.stdin, puzzle_write.clue_index
 os.environ["CT_PLAN_EARLY"] = str(early)
-fetch_puzzle.clue_index = dict
+puzzle_write.clue_index = dict
 try:
     for name, stub in {**stubs, "showcase_wanted": killed}.items():
         setattr(prereset_plan, name, stub)
@@ -209,7 +210,7 @@ try:
 except Killed as err:
     left = err.args[0]
 finally:
-    sys.stdin, fetch_puzzle.clue_index = stdin, index_reader
+    sys.stdin, puzzle_write.clue_index = stdin, index_reader
     del os.environ["CT_PLAN_EARLY"]
     for name, was in held.items():
         setattr(prereset_plan, name, was)

@@ -35,7 +35,9 @@ from pathlib import Path
 import file_blog_puzzles
 import genius_puzzles as gp
 import reconstruct_grid as rg
-from fetch_puzzle import puzzle_path, source_clue, write_puzzle_file
+from fetch_puzzle import puzzle_path
+from puzzle_write import write_puzzle_file
+from source_rows import source_clue
 
 GENERATOR = "tools/genius_posts.py"
 READS = Path(__file__).resolve().parent / "data" / "genius_posts.json"

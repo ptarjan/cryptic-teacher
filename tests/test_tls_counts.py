@@ -11,7 +11,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 import _path  # puzzles tools/ on sys.path
-import fetch_puzzle
+import source_rows
 import puzzle_io
 import genius_puzzles
 import puzzle_integrity
@@ -119,5 +119,5 @@ assert rc == 1 and puzzle is None and "went unread" in said[-1], said
 for text, waived in (("Some of the enumerations are wrong.", True), ("Wrong counts are given for six clues.", True),
                      ("Each across clue contains a misprint in the definition.", False),
                      ("Numbers in brackets are the lengths of the entries.", False)):
-    assert fetch_puzzle.counts_waived({"preamble": text}) is waived, text
+    assert source_rows.counts_waived({"preamble": text}) is waived, text
 print("ok")

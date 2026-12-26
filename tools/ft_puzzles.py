@@ -41,7 +41,9 @@ import parse_timesforthetimes as tftt
 import puzzle_integrity
 import series as series_meta
 import times_grids as tg
-from fetch_puzzle import correct_source_answers, puzzle_files, puzzle_path, write_puzzle_file
+from fetch_puzzle import puzzle_files, puzzle_path
+from puzzle_write import write_puzzle_file
+from source_rows import correct_source_answers
 from puzzle_io import read_puzzle_file
 from unit_more import backlog_left
 

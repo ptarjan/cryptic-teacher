@@ -59,7 +59,9 @@ import puzzle_paths
 import series as series_meta
 from validate_base import letters as _letters
 from fetch_common import span
-from fetch_puzzle import duplicated_clues, puzzle_files, puzzle_path, source_clue, write_puzzle_file
+from fetch_puzzle import puzzle_files, puzzle_path
+from puzzle_write import write_puzzle_file
+from source_rows import duplicated_clues, source_clue
 from puzzle_io import flatten_clue, is_continuation, read_puzzle_file, separators
 from unit_more import backlog_left
 

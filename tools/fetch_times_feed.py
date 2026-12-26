@@ -504,7 +504,8 @@ def series_checked_out(folder):
 
 
 def file_all(write=True, log=print, only=None, kind=QUICK):
-    from fetch_puzzle import puzzle_path, write_puzzle_file
+    from fetch_puzzle import puzzle_path
+    from puzzle_write import write_puzzle_file
 
     key = SERIES[kind]
     if write and not series_checked_out(Path(__file__).resolve().parent.parent / "puzzles" / key):

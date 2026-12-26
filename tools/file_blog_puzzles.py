@@ -42,12 +42,13 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from urllib.parse import urlparse
 import enumeration
-import fetch_puzzle
+import source_rows
 import puzzle_io
 import reconstruct_grid as rg
 import series as series_meta
 import times_grids as tg
-from fetch_puzzle import puzzle_path, write_puzzle_file
+from fetch_puzzle import puzzle_path
+from puzzle_write import write_puzzle_file
 from puzzle_io import clue_words, has_words, read_puzzle_file
 from file_penguin_puzzle import separators
 from groups import cells, entry_id, share_lights
@@ -454,7 +455,7 @@ def build(rec, row, series, date, setter, typed=None, pairs=False, loose_counts=
         # line spliced into it): SOURCE_CLUE_WRONG prints it, as for every
         # other converter.
         text = e["clue"].get("text", "")
-        if (printed := fetch_puzzle.source_clue(series_meta.puzzle_id(series, row["number"]),
+        if (printed := source_rows.source_clue(series_meta.puzzle_id(series, row["number"]),
                                                 entry_id(e), text)) != text:
             e["clue"]["text"] = printed
             e["clue"].pop("italics", None)

@@ -64,7 +64,7 @@ ALLOWED = {
     ("apply_solution.py", "_fold"): "folds an answer to a lookup key (definitions.LOOKALIKES); answers, not clue text",
     ("ctc_transcripts.py", "norm"): "word key for matching transcript words; never written back",
     ("fetch_abbreviations.py", "expansions"): "HTML parsing: drops bracketed/quoted notes round an abbreviation's meanings",
-    ("fetch_puzzle.py", "separators"): "a format string's apostrophe, not clue text",
+    ("puzzle_io.py", "separators"): "a format string's apostrophe, not clue text",
     ("ft_pdf_puzzles.py", "parse_clues"): "possessive 's stripped to compare words for a layout test",
     ("genius_puzzles.py", "read_pdf"): "layout: drops the numbers of a jigsaw's alphabetical list from its preamble",
     ("gale_tls_read.py", "dashed_affix"): "Gale TLS only: a quotation's blanked-answer dash set back before a lone s/d, kept only when ocr_clues.suspect flags fewer words; in a central module it would move every paper's scan key",

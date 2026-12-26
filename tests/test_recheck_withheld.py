@@ -21,6 +21,7 @@ from pathlib import Path
 import apply_annotations as A
 import annotate_check as AC
 import fetch_puzzle as F
+import puzzle_write
 import source_rows
 import puzzle_io
 import groups
@@ -115,7 +116,7 @@ def noted(preamble=None):
     return p
 
 def marks(old, new):
-    F.recheck_for_preamble(old, new)
+    puzzle_write.recheck_for_preamble(old, new)
     return {groups.entry_id(e) for e in new["entries"] if e.get(puzzle_io.WITHHELD, {}).get(puzzle_io.RECHECK) == puzzle_io.RECHECK_PREAMBLE}
 
 check("a preamble filed marks the withheld clue only", marks(noted(), noted("Ignore one word.")) == {"1-across"})
@@ -180,7 +181,7 @@ try:
     base_record = copy.deepcopy(ea[puzzle_io.WITHHELD])
     J.save_puzzle(path, p)
     check("withheld: nothing is due", puzzle_io.puzzle_is_annotated(puzzle_io.read_puzzle_file(path)))
-    F.write_puzzle_file(path, {**puzzle_io.read_puzzle_file(path), "preamble": "Each across answer is entered as usual."})
+    puzzle_write.write_puzzle_file(path, {**puzzle_io.read_puzzle_file(path), "preamble": "Each across answer is entered as usual."})
     check("a write that files a preamble makes it due",
           by_id(puzzle_io.read_puzzle_file(path))[a][puzzle_io.WITHHELD] == {**base_record, puzzle_io.RECHECK: puzzle_io.RECHECK_PREAMBLE})
     J.save_puzzle(path, p)

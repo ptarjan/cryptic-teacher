@@ -276,7 +276,7 @@ def main(argv):
     if not files or not ({"--write", "--check"} & set(argv)):
         print(__doc__.strip())
         return 2
-    import fetch_puzzle
+    import puzzle_write
     import puzzle_paths
     import puzzle_io
     total = 0
@@ -291,7 +291,7 @@ def main(argv):
             print(f"{path.stem} {i} {(e['clue'] or {}).get('text')!r} <- {(e.get('annotation') or {}).get(KEY)} (was {was})")
         total += len(ids)
         if write and ids:
-            fetch_puzzle.write_puzzle_file(path, puzzle)
+            puzzle_write.write_puzzle_file(path, puzzle)
     print(json.dumps({"lights": total}))
     return 0
 

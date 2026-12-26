@@ -17,7 +17,7 @@ import label_words
 import provenance
 import sharded_table
 import web_clue_proof
-from fetch_puzzle import corrected_clue, source_clue
+from source_rows import corrected_clue, source_clue
 from source_rows import SOURCE_CLUE_WRONG
 from puzzle_io import clue_words, has_words, leaders_named
 from groups import entry_id

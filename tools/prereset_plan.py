@@ -2075,7 +2075,7 @@ def without_copies(todo, rows, index=None, read=None, known=frozenset(), copies=
     the nightly's solutions unit), which queues it as an answered puzzle.
     A match counts as the original when it holds answers or hints (or is not an
     index row), or is itself a cold solve in `todo` that sorts first (a newspaper id before a book's, which
-    fetch_puzzle.unsolved_book_yields lets give way; then the smaller id): of two
+    puzzle_write.unsolved_book_yields lets give way; then the smaller id): of two
     unsolved copies one is solved, the other then refused as the copy. A match
     that is unsolved and not queued (blocked, unreadable) holds no original.
     No `index`, no check, nor of an id in `known`. `read(id)` is the puzzle of an id, None where it has
@@ -2359,7 +2359,7 @@ def clues_only_rows(filed=(), cache_path=None, index=None):
     rows already read from puzzles/) is skipped: its puzzle file is the row,
     and a second row would queue it twice. Files are read through
     held_rows_cached(), so only those changed since the last call are parsed.
-    With the clue `index` (fetch_puzzle.clue_index(), which the real queues
+    With the clue `index` (puzzle_write.clue_index(), which the real queues
     pass), a puzzle whose clues are a held puzzle's is left out (clues_only.copy_of):
     its solve would be paid for and then refused at filing as a copy (book-11052
     and times-23059). It is judged here, not in the row cache: a puzzle filed
@@ -2383,7 +2383,7 @@ def clues_only_rows_of(ids):
         record = clues_only.read(pid, held_dir())
         row = record and _held_row(record)
         if row:
-            from fetch_puzzle import clue_index
+            from puzzle_write import clue_index
             if not clues_only.copy_of(record, clue_index()):
                 out.append(row)
     return out
@@ -2744,7 +2744,7 @@ def print_backlog(annotate_blocked, solve_blocked):
               "answered ones with only a clue in doubt do not", file=sys.stderr)
     whole = {r["id"] for r in rows if r.get("hasSolutions") and not r["annotated"]}
     _progress("redos of a clue no re-read is about told apart", began)
-    from fetch_puzzle import clue_index
+    from puzzle_write import clue_index
     held_index = clue_index()
     held = clues_only_rows({r["id"] for r in rows}, index=held_index)
     # A listed puzzle whose solution reread is still due is put off, not solved and hinted on answers the checker
@@ -3027,7 +3027,7 @@ def held_rows():
     """The index rows (and promotable clues-only ones) that lack answers and are no hand request: what the
     hold keeps waiting before any release (solutions_wanted)."""
     import failed_inputs
-    from fetch_puzzle import clue_index
+    from puzzle_write import clue_index
     rows = fresh_rows(index_rows(INDEX))
     rows = rows + clues_only_rows({r["id"] for r in rows}, index=clue_index())
     solve = failed_inputs.skipped_all(failed_inputs.load(), holds=False)["solve"]
@@ -3379,7 +3379,7 @@ def cover_first(pinned):
     # fresh_rows, as --backlog's: off the run-start index a puzzle that gained
     # answers since reads as cold and is deferred
     rows = fresh_rows(index_rows())
-    from fetch_puzzle import clue_index
+    from puzzle_write import clue_index
     rows = rows + clues_only_rows({r["id"] for r in rows}, index=clue_index())
     given = list(dict.fromkeys(sys.stdin.read().split()))
     if not given:
@@ -3659,7 +3659,7 @@ def nightly_solve(limit, tried, today=None):
     their series' place. A puzzle that is not a cryptic (`style`) goes last of all."""
     import clues_only
     import index_store
-    from fetch_puzzle import clue_index
+    from puzzle_write import clue_index
     from puzzle_io import cold_solvable
     listed = index_store.listed_rows("puzzles/index.json")
     unsolved_ids = {p["id"] for p in listed if not p.get("hasSolutions")}

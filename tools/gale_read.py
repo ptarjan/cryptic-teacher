@@ -200,8 +200,8 @@ def unreadable_blanked(puzzle, gated=()):
            if fa.suspect(words(e), printed=(e.get("clue") or {}).get("asPrinted") or ())} | set(fa.faults(puzzle))
     if not bad or len(bad) >= len(entries):
         return None, []
-    import fetch_puzzle
-    out = fetch_puzzle.blank_lights(puzzle, bad)
+    import source_rows
+    out = source_rows.blank_lights(puzzle, bad)
     rest = {**out, "entries": [e for e in out["entries"] if lid(e) not in bad]}
     if fa.faults(out) or not fa.complete(rest) or fa.read_twice(out):
         return None, []
@@ -211,7 +211,7 @@ def unreadable_blanked(puzzle, gated=()):
 def file_unreadable(puzzle, verdict, tool, target):
     """File `puzzle` (a reading not whole) at `target` with its doubtful clues missing (unreadable_blanked), the lights
     noted on `verdict` as `unreadable`. A file already there is only given the clues it lacks (gaps_filled)."""
-    from fetch_puzzle import write_puzzle_file
+    from puzzle_write import write_puzzle_file
     blanked, lights = unreadable_blanked(puzzle, set(verdict.get("gated") or ()))
     if not lights:
         return
@@ -265,7 +265,7 @@ def unit_name(rel, prefix):
 
 def file_whole(puzzle, verdict, tool, target, mend=None):
     """File the whole `puzzle` at `target`; a held file is mended from it instead (file_held)."""
-    from fetch_puzzle import write_puzzle_file
+    from puzzle_write import write_puzzle_file
     if target.exists():
         file_held(puzzle, verdict, tool, target, mend)
         return
@@ -277,7 +277,7 @@ def file_held(puzzle, verdict, tool, target, mend=None):
     """Mend the held file at `target` from the reading `puzzle`, never written over it: the lights it has no clue on take the
     reading's (gaps_filled), and `mend(old, puzzle, verdict)`, where the paper has one, sets its faulty clues and returns
     the lights changed. The verdict's "corrected" names both."""
-    from fetch_puzzle import write_puzzle_file
+    from puzzle_write import write_puzzle_file
     old = json.loads(target.read_text())
     fixed = {**(mend(old, puzzle, verdict) if mend else {}), **gaps_filled(old, puzzle, verdict.get("unproven") or ())}
     if fixed and scan_queue.file_puzzle(write_puzzle_file, tool, target, old, verdict):
@@ -352,7 +352,7 @@ def write_solved(target, old, new, tool):
     `old` did not have, or the write gate's word: the file stands as held)."""
     import copy
     import provenance
-    from fetch_puzzle import write_puzzle_file
+    from puzzle_write import write_puzzle_file
     before = provenance.check(old)
     try:
         stamped = provenance.stamp(copy.deepcopy(new), (old.get("source") or {}).get("acquiredBy") or tool)

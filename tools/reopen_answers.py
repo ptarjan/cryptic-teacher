@@ -61,7 +61,8 @@ import puzzle_paths
 import puzzle_schema
 import validate_annotations
 import validate_committed
-from fetch_puzzle import resolve_puzzle, write_puzzle_file
+from fetch_puzzle import resolve_puzzle
+from puzzle_write import write_puzzle_file
 from puzzle_io import read_puzzle_file
 from groups import entry_id
 

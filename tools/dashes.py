@@ -5,7 +5,7 @@ Sources print the same dash as " — " (Times, Telegraph), " – " (FT, Azed),
 book's closed-up "word—word", and the same ellipsis as "…", "..." or
 ". . .", so a corpus that kept what each served would hold one clue five
 ways. Every puzzle file therefore stores one spelling of each, as it does
-straight quotes (tools/quotes.py): fetch_puzzle.write_puzzle_file puts every
+straight quotes (tools/quotes.py): puzzle_write.write_puzzle_file puts every
 write through normalise(), puzzle_integrity's DASH check refuses a clue that
 normalise() would still change, and the site shows the text as stored.
 

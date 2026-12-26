@@ -206,13 +206,13 @@ real = puzzle_io.read_puzzle_file(
 c.SOURCES = (source("fifteensquared", "fifteensquared", setter="Tramp",
                     answers={entry_id(e): e["solution"] for e in real["entries"]}),)
 path = fetch_puzzle.puzzle_path("cryptic", 24104)
-path = fetch_puzzle.write_puzzle_file(path, {**real, "setter": None}, generator="tools/fetch_puzzle.py")
+path = puzzle_write.write_puzzle_file(path, {**real, "setter": None}, generator="tools/fetch_puzzle.py")
 print("WRITE_PATH", puzzle_io.read_puzzle_file(path)["setter"])
 
 # but only into the corpus: a fixture written elsewhere is left as it came
 elsewhere = tmp / "fixtures"
 elsewhere.mkdir()
-fetch_puzzle.write_puzzle_file(elsewhere / "cryptic-24104.json", {**real, "setter": None},
+puzzle_write.write_puzzle_file(elsewhere / "cryptic-24104.json", {**real, "setter": None},
                                generator="tools/fetch_puzzle.py")
 print("FIXTURE", repr(puzzle_io.read_puzzle_file(elsewhere / "cryptic-24104.json").get("setter")))
 

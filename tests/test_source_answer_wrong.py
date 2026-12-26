@@ -45,7 +45,6 @@ os.chdir(REPO)
 import _path  # puts tools/ on sys.path
 from _source_rows import cut_pointer, edit_distance, linked_pointer, _whole_distance
 
-import fetch_puzzle as fetcher
 import source_rows
 import provenance
 import puzzle_integrity as pi
@@ -74,16 +73,16 @@ served = [entry("18-across", "GETSTEADY"), entry("15-down", "XETOPHILY"),
           entry("1-across", "GETSTEADY")]
 quiet = io.StringIO()
 with redirect_stderr(quiet):
-    fetcher.correct_source_answers("cryptic-23053", served)
+    source_rows.correct_source_answers("cryptic-23053", served)
     by = {entry_id(e): e["solution"] for e in served}
 
     other = [entry("18-across", "GETSTEADY")]
-    fetcher.correct_source_answers("cryptic-30000", other)
+    source_rows.correct_source_answers("cryptic-30000", other)
 
     # A prize puzzle published without its key: nothing to correct and nothing to
     # complain about either.
     unsolved = [entry("18-across", None), entry("15-down", None)]
-    fetcher.correct_source_answers("cryptic-23053", unsolved)
+    source_rows.correct_source_answers("cryptic-23053", unsolved)
 same("the wrong across answer is corrected", by["18-across"], "GETSREADY")
 same("the wrong down answer is corrected", by["15-down"], "XEROPHILY")
 same("a light the table does not name keeps the paper's answer", by["1-across"], "GETSTEADY")
@@ -101,15 +100,15 @@ with redirect_stderr(stale_err):
     # a correction outlives the error it was written for.
     fixed = [{"number": 18, "direction": "across", "length": 9, "solution": "GETSREADY"},
              {"number": 15, "direction": "down", "length": 9, "solution": "XEROPHILY"}]
-    fetcher.correct_source_answers("cryptic-23053", fixed)
+    source_rows.correct_source_answers("cryptic-23053", fixed)
 
     # Or the page changes under the table some other way.
     changed = [{"number": 18, "direction": "across", "length": 9, "solution": "SOMETHING"},
                {"number": 15, "direction": "down", "length": 9, "solution": "SOMEOTHER"}]
-    fetcher.correct_source_answers("cryptic-23053", changed)
+    source_rows.correct_source_answers("cryptic-23053", changed)
 
     # Or the light the key names stops being in the puzzle at all.
-    fetcher.correct_source_answers("cryptic-23053", [])
+    source_rows.correct_source_answers("cryptic-23053", [])
 stale = stale_err.getvalue().splitlines()
 same("the paper's own fix is kept as published", f"{fixed[0]['solution']} {fixed[1]['solution']}",
      "GETSREADY XEROPHILY")
@@ -141,7 +140,7 @@ same("because the two wrong lights agree about the cell they share",
 
 print("SOURCE_LIGHT_WRONG: the corpus holds every corrected light, and the served one is refused")
 slw_err = io.StringIO()
-table = fetcher.SOURCE_LIGHT_WRONG
+table = source_rows.SOURCE_LIGHT_WRONG
 bad, refused = [], 0
 for pid in sorted({pid for pid, _ in table}):
     held = pi.read_puzzle_file(pi.puzzle_paths.find(pid))
@@ -154,7 +153,7 @@ for pid in sorted({pid for pid, _ in table}):
         if eid not in by_id:
             bad.append(f"{pid} {eid}: no such entry")
             continue
-        if {f: fetcher._light_field(by_id[eid], f) for f in now} != now:
+        if {f: source_rows._light_field(by_id[eid], f) for f in now} != now:
             bad.append(f"{pid} {eid}: the file does not hold {now}")
         if set(was) != set(now) or was == now or len(why) < 40:
             bad.append(f"{pid} {eid}: corrects nothing, or says no why")
@@ -166,7 +165,7 @@ for pid in sorted({pid for pid, _ in table}):
     # The page as served, corrected again, is the file on disk.
     again = copy.deepcopy(srv)
     with redirect_stderr(slw_err):
-        fetcher.correct_source_lights(pid, again["entries"])
+        source_rows.correct_source_lights(pid, again["entries"])
     if again["entries"] != held["entries"]:
         bad.append(f"{pid}: correcting the served page does not give the file")
     try:
@@ -178,7 +177,7 @@ for pid in sorted({pid for pid, _ in table}):
 fixed = [{"number": 11, "direction": "across", "position": {"x": 0, "y": 3},
           "length": 7, "clue": {}, "solution": "HANDLED"}]
 with redirect_stderr(slw_err):
-    fetcher.correct_source_lights("cryptic-21730", fixed)
+    source_rows.correct_source_lights("cryptic-21730", fixed)
 same("every key holds on disk and corrects something", "; ".join(bad) or "none", "none")
 same("the page as served is refused by the writer, every puzzle",
      refused == len({pid for pid, _ in table}), True)
