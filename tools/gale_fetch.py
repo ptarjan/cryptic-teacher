@@ -653,7 +653,7 @@ def requested_rows(path=None):
             head, _, d = w.rpartition("/")
             prod, _, kind = head.partition("/")
             try:
-                if prod and prod not in gale_inbox.OTHERS or kind and kind not in gale_docs.KINDS:
+                if prod and prod not in ("TTDA", *gale_inbox.OTHERS) or kind and kind not in gale_docs.KINDS:
                     continue
                 out.append((prod or "TTDA", datetime.date.fromisoformat(d), *([kind] if kind else [])))
             except ValueError:

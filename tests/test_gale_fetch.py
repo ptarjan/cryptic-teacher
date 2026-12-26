@@ -702,8 +702,9 @@ req.write_text("1981-06-20 bad 1930-04-18\n1981-06-20\n")
 assert gf.requested_days(req) == [D(1981, 6, 20), D(1930, 4, 18)], gf.requested_days(req)
 req.write_text("1981-06-20 INDA/1995-01-01 NOPE/1995-01-08 INDA/bad 1930-04-18\n")
 kinds = req.with_name("kinds.txt")
-kinds.write_text("!INDA/inda-prize/1997-03-09 INDA/nothing/1997-03-09")
-assert gf.requested_rows(kinds) == gf.urgent_rows(kinds) == [("INDA", D(1997, 3, 9), "inda-prize")], gf.requested_rows(kinds)
+kinds.write_text("!INDA/inda-prize/1997-03-09 INDA/nothing/1997-03-09 !TTDA/listener/1994-11-26")
+assert gf.requested_rows(kinds) == gf.urgent_rows(kinds) == [("INDA", D(1997, 3, 9), "inda-prize"),
+                                                             ("TTDA", D(1994, 11, 26), "listener")], gf.requested_rows(kinds)
 assert gf.requested_rows(req) == [("TTDA", D(1981, 6, 20)), ("INDA", D(1995, 1, 1)), ("TTDA", D(1930, 4, 18))], gf.requested_rows(req)
 assert gf.requested_days(req) == [D(1981, 6, 20), D(1930, 4, 18)]
 hold = req.parent / "holds.txt"
