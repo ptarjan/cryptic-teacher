@@ -19,6 +19,7 @@ id=zz-look-test
 d=$(mktemp -d)
 trap 'rm -rf "$d"; rm -f "tools/_ann_$id.json"' EXIT
 calls="$d/calls"
+WORKER_VERDICT_LOG="$d/verdicts"
 alert() { echo "ALERT $*" >>"$calls"; }
 # Every step that would touch the tree or the index is recorded instead.
 discard_puzzle() { echo "DISCARD $1" >>"$calls"; }
@@ -169,6 +170,8 @@ echo "the burn calls the sweep last, and does not define it"
 check "prereset_backfill.sh calls worker_second_look_sweep once" "$(grep -c '^worker_second_look_sweep' tools/prereset_backfill.sh)" 1
 check "after the dry-run exit" \
   "$(awk '/dry run — nothing spent/{d=1} /^worker_second_look_sweep/{print d}' tools/prereset_backfill.sh)" 1
+
+shadow_agrees "$d/verdicts" "reopen ship ship ship ship"
 
 echo
 [ "$fails" -eq 0 ] && echo ok || { echo "$fails FAILED"; exit 1; }

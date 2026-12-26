@@ -23,6 +23,7 @@ scratch="$(mktemp -d)"
 trap 'rm -rf "$scratch"' EXIT
 cd "$REPO" || exit 1
 . tools/puzzle_worker.sh
+WORKER_VERDICT_LOG="$scratch/verdicts"
 ALERTS="$scratch/alerts"; RECORDS="$scratch/records"; FIXES="$scratch/fixes"
 DROP=0; ANNOTATED=""; VERDICT=alert; WHICH=""; REOPEN_OK=1; VALID=1; CHANGED=1; WANTS=""; AWAIT_OK=1
 export WORKER_JOB="the test"  # read by the sourced puzzle_worker.sh
@@ -134,5 +135,8 @@ check "a failure naming no clue: still discarded (1)" "1" "$?"
 check "a failure naming no clue: not committed" "0" "$(count "$RECORDS" 'commit ')"
 check "a failure naming no clue: parked and alerted as before" "1 1" "$(count "$RECORDS" 'record annotate times-19116') $(count "$ALERTS" 'was discarded')"
 DROP=0; ANNOTATED=""
+
+shadow_agrees "$scratch/verdicts" "fix reopen fix park fix park ship no-change await-preamble await-preamble\
+ fix retry fix park fix park fix ship-partial fix ship-partial fix ship-partial fix park"
 
 if [ "$fails" = 0 ]; then echo "all passed"; else echo "$fails failed"; exit 1; fi

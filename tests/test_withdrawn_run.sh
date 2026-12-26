@@ -20,6 +20,7 @@ id=zz-withdraw-test
 d=$(mktemp -d)
 trap 'rm -rf "$d"; rm -f "tools/_withdrawn_$id.txt" "tools/_ann_$id.json"' EXIT
 calls="$d/calls"
+WORKER_VERDICT_LOG="$d/verdicts"
 alert() { echo "ALERT $*" >>"$calls"; }
 # Every step that would touch the tree or the index is recorded instead.
 discard_puzzle() { echo "DISCARD $1" >>"$calls"; }
@@ -304,6 +305,9 @@ solve_run
 check "a fill kept for audit alone (a refused one) is not reused" \
   "$(grep -c 'Do not solve it again' "$d/argv") $([ -s "$d/seen" ] && echo seeded || echo blank)" "0 blank"
 unset CT_MAIN_CHECKOUT
+
+echo "the shadow verdict on every run above"
+shadow_agrees "$d/verdicts" "withdraw withdraw fix withdraw withdraw"
 
 [ "$fails" = 0 ] && echo "withdrawn run: all checks passed" || echo "withdrawn run: $fails FAILED"
 exit $((fails > 0))

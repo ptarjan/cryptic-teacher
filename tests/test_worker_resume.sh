@@ -196,6 +196,7 @@ echo '{"clues": "BROKEN"}' >"$tree/puzzles/s/2026/s-f.json"
 echo '{"1a": "hint"}' >"$tree/tools/_ann_s-f.json"
 : >"$t/flog"
 worker_annotate() { return 1; }
+WORKER_VERDICT_LOG="$t/verdicts"
 (cd "$tree" && WORKER_KEEP_CUTOFF_FIX=1 worker_finish s-f Annotate "$runs/s-f.sid" "$t/flog" >/dev/null 2>&1); rc=$?
 check "cut-off fix run: returns 3, session and scratch kept" "3 yes yes" \
   "$rc $([ -s "$runs/s-f.sid" ] && echo yes || echo no) $([ -e "$tree/tools/_ann_s-f.json" ] && echo yes || echo no)"
@@ -206,6 +207,8 @@ echo '{"clues": "BROKEN"}' >"$tree/puzzles/s/2026/s-f.json"
 printf 'API Error: safeguards flagged this message (x)\n' >"$t/flog"
 (cd "$tree" && WORKER_KEEP_CUTOFF_FIX=1 worker_finish s-f Annotate "$runs/s-f.sid" "$t/flog" >/dev/null 2>&1); rc=$?
 check "a flagged fix run is not kept" "1 no" "$rc $([ -s "$runs/s-f.sid" ] && echo yes || echo no)"
+check "the shadow verdict is the shell's each time, the kept conversation's first" "fix resume" \
+  "$(awk '$3 != "same" {print} {sub("shell=", "", $5); if (NR < 3) print $5}' "$t/verdicts" | xargs)"
 
 if [ "$fails" -gt 0 ]; then echo "worker resume: $fails check(s) failed"; exit 1; fi
 echo "worker resume: all checks passed"

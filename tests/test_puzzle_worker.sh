@@ -836,6 +836,7 @@ check "a re-plan, a pool refill and the shape sweep hold the ids in running bags
 echo "a run that changed nothing marks its queue rows tried (12-03: ~15% of annotate runs, rows never counted)"
 # shellcheck disable=SC2329  # its stubs are called by the sourced worker
 nochange() (   # what
+  WORKER_VERDICT_LOG="$stub/verdicts"
   # shellcheck disable=SC2034  # read by the sourced worker
   WORKER_JOB=test
   . tools/puzzle_worker.sh
@@ -884,6 +885,7 @@ echo "deferred: permission denied on the media disk (/m/a.pdf) -- STOP NOW: x" >
 out=$(LOG="$stub/denied.log" nochange Annotate)
 check "a run that changed nothing after the media disk refused it a file is deferred, nothing recorded or tried" \
   "$(got rc)|$(got recorded)|$(got marked)|$(got post)" "1 returned=1|0|0|none"
+shadow_agrees "$stub/verdicts" "ship-rows ship-rows ship-rows no-change put-back ship-rows put-back"
 
 [ "$fails" = 0 ] && echo "puzzle worker: all checks passed" || echo "puzzle worker: $fails FAILED"
 exit $((fails > 0))

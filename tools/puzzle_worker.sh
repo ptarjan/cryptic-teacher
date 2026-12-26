@@ -1300,7 +1300,8 @@ worker_only_blanks() {   # id vlog
   errs=$(grep -E '^  ERROR' "$2") || return 1
   grep -qvE '^  ERROR: [0-9]+[AD](,[0-9]+[AD])*: no annotation\.' <<<"$errs" && return 1
   grep -qE '^[^ ].*: [1-9][0-9]*/[0-9]+ annotated' "$2" || return 1
-  python3 tools/validate_annotations.py --deploy "$(python3 tools/puzzle_paths.py "$1")" >/dev/null 2>&1
+  python3 tools/validate_annotations.py --deploy "$(python3 tools/puzzle_paths.py "$1")" >/dev/null 2>&1 &&
+    WORKER_FACTS[deploys]=1
 }
 
 # Mark $1, discarded, as awaiting the preamble its entries $2 need
@@ -1697,13 +1698,54 @@ worker_sweep_scratch() {   # [minutes]
     done
   return 0
 }
+
+# --- the shadow verdict ----------------------------------------------------------
+# _worker_finish decides. Beside each decision it also asks tools/worker_verdict.py, a table of the same rules, and
+# logs both answers and the facts: nothing here reads the Python answer. The facts are noted in WORKER_FACTS where
+# the function comes to know them; that file's docstring names each one, and says how to count the disagreements.
+declare -gA WORKER_FACTS=()
+worker_fact_log() {   # fact validation-log: the lines of it the rules read
+  { WORKER_FACTS[$1]=$(grep -aE '^  ERROR|^[^ ].*: [0-9]+/[0-9]+ annotated' "$2" | tr -d '\0'); } 2>/dev/null
+  return 0
+}
+# One line in .prereset.verdict.log, beside the burn's debug log. Always 0, and bounded: a Python that crashes,
+# hangs or is missing is logged as python=none and costs at most WORKER_VERDICT_WAIT seconds, and one more to kill it.
+worker_shadow() {   # id shell-verdict
+  local out rc=0 word="" said="" mark=DIFFERENT log k v facts=""
+  {
+    log="${WORKER_VERDICT_LOG:-}"
+    if [ -z "$log" ]; then
+      log="${CT_MAIN_CHECKOUT:-$(dirname "$(worker_runs_root)")}/.prereset.verdict.log"
+    fi
+    out=$(for k in "${!WORKER_FACTS[@]}"; do printf '%s\0%s\0' "$k" "${WORKER_FACTS[$k]}"; done |
+      timeout -k 1 "${WORKER_VERDICT_WAIT:-5}" python3 "$(dirname "${BASH_SOURCE[0]}")/worker_verdict.py" 2>&1) || rc=$?
+    if [ "$rc" -eq 0 ]; then
+      word="${out%%$'\n'*}" said="${out#*$'\n'}"
+      [ "$word" != "$2" ] || mark=same
+    else
+      word=none said="exit $rc: ${out##*$'\n'}"
+    fi
+    # Not a process substitution: it would change the $! of whoever called.
+    for k in $(printf '%s\n' "${!WORKER_FACTS[@]}" | LC_ALL=C sort); do
+      v="${WORKER_FACTS[$k]:0:600}"
+      facts+="$k=${v//[$'\n\r']/ / }; "
+    done
+    said="${said//[$'\n\r']/ / }"
+    printf '%(%F %T)T %s %s shell=%s python=%s {%s} %s\n' -1 "$mark" "$1" "$2" "$word" "${facts%; }" "${said:0:400}" >>"$log"
+  } 2>/dev/null
+  return 0
+}
 _worker_finish() {
   local id="$1" what="$2" sidfile="$3" log="$4" vlog file reopen ran loss wants pending="" nochange_why="" why fix_rc=0 partial="" verdict="" first_ok=""
   WORKER_ROWS_ONLY=""   # set below when a no-change run still has queue rows to commit
+  WORKER_FACTS=([what]="$what")
+  [ -z "${WORKER_TURN_LIMIT:-}" ] || WORKER_FACTS[turn_limit]=1
   WORKER_BLOG_KEPT=""   # set below when a blog re-check only filed "ours stands" (its rows ship, the puzzle's file does not change)
   # A run that took its work back ships none of it, however it validates.
   if why=$(worker_withdrawn "$id" "$log"); then
+    WORKER_FACTS[withdrawn]="$why"
     worker_withdraw "$id" "$why" "${sidfile%.sid}.fill"
+    worker_shadow "$id" withdraw
     return 1
   fi
   # The media share is away and the run left the puzzle's file as it was: annotate_check, apply or the
@@ -1712,11 +1754,12 @@ _worker_finish() {
   # serves. The session's _ann file is salvaged (worker_salvage) but not applied later without a new run.
   # So too a file the media disk refused this account (worker_annotate's line in the log, alerted
   # by downloads.py): a disk that is there and serving, so --away says no.
-  if [ -z "$(git --no-optional-locks status --porcelain -- "$(puzzle_spec "$id")")" ] &&
-     { grep -q '^deferred: permission denied on the media disk (' "$log" 2>/dev/null ||
-       python3 tools/downloads.py --away >/dev/null 2>&1; }; then
+  if [ -z "$(git --no-optional-locks status --porcelain -- "$(puzzle_spec "$id")")" ] && WORKER_FACTS[untouched]=1 &&
+     { { grep -q '^deferred: permission denied on the media disk (' "$log" 2>/dev/null && WORKER_FACTS[disk_refused]=1; } ||
+       { python3 tools/downloads.py --away >/dev/null 2>&1 && WORKER_FACTS[disk_away]=1; }; }; then
     echo "  [$id] the media disk did not serve the run and $what changed nothing: deferred, not recorded, it stays due"
     discard_puzzle "$id"
+    worker_shadow "$id" put-back
     WORKER_RETURNED=1
     return 1
   fi
@@ -1734,14 +1777,18 @@ _worker_finish() {
   fi
   if [ -z "${WORKER_BAG_VALID[$id]:-}" ] && ! worker_check validate tools/validate_annotations.py "$id" >"$vlog" 2>&1; then
     worker_chain_end
+    WORKER_FACTS[first]=failed
+    worker_fact_log log "$vlog"
     file=$(python3 tools/puzzle_paths.py "$id")
     # Only a preamble the puzzle lacks is wrong: no fix run can mend it (the run was told
     # to stop), so the puzzle is held now instead of buying a second session.
     wants=$(python3 tools/await_preamble.py "$id" --which) || wants=""
     if [ -n "$wants" ]; then
+      WORKER_FACTS[wants]="$wants"
       discard_puzzle "$id"
       rm -f "$vlog"
       worker_await_preamble "$id" "$wants"
+      worker_shadow "$id" await-preamble
       return 1
     fi
     # A bag stopped by its turn limit was cut off mid-edit on this one: no fix run into that
@@ -1750,6 +1797,7 @@ _worker_finish() {
       echo "  [$id] was mid-edit when the bag hit its turn limit — file put back, it stays due"
       discard_puzzle "$id"
       rm -f "$vlog"
+      worker_shadow "$id" put-back
       WORKER_RETURNED=1
       return 1
     fi
@@ -1763,6 +1811,7 @@ _worker_finish() {
         alert "$what $id: validate_annotations.py failed before checking it, so its file was put back and it stays due:"$'\n'"\`\`\`"$'\n'"$(worker_validate_errors "$vlog" | head -5)"$'\n'"\`\`\`"
       discard_puzzle "$id"
       rm -f "$vlog"
+      worker_shadow "$id" put-back
       WORKER_RETURNED=1
       return 1
     fi
@@ -1770,33 +1819,44 @@ _worker_finish() {
     local fix
     fix=$(printf '%s\n\n%s\n\n%s\n' "$file does not validate:" "$(worker_validate_errors "$vlog")" \
       "Fix those clues in $file and nothing else, following tools/annotate_prompt.md, then run python3 tools/annotate_check.py $id until it reports clean. Do not commit. If they cannot be fixed honestly, run python3 tools/annotate_check.py $id --withdraw \"<why>\" instead and stop: the puzzle file is put back for you.")
+    worker_shadow "$id" fix
     # Even a fix run the limit cuts off may have landed its edit, so the second
     # validation runs either way and decides on what is on disk.
     declare -F on_fix_run >/dev/null && on_fix_run 1
     worker_annotate "$id" "$log" "$sidfile" "$fix" "$fix" || fix_rc=$?
     declare -F on_fix_run >/dev/null && on_fix_run 0
+    WORKER_FACTS[fixed]=1 WORKER_FACTS[fix_rc]="$fix_rc" WORKER_FACTS[second]=ok
     # The fix run may take the work back instead (the validator can pass
     # what the run asked to revert).
     if why=$(worker_withdrawn "$id" "$log"); then
       rm -f "$vlog"
+      WORKER_FACTS[withdrawn]="$why"
+      WORKER_FACTS[second]=""   # not looked at
       worker_withdraw "$id" "$why" "${sidfile%.sid}.fill"
+      worker_shadow "$id" withdraw
       return 1
     fi
   else
     # Passed on the first look and nothing has touched the file since: a
     # second pass would parse and check the same input again (~2 CPU-s).
     first_ok=1
+    WORKER_FACTS[first]=ok
   fi
   if [ -z "$first_ok" ] && ! python3 tools/validate_annotations.py "$id" >"$vlog" 2>&1; then
     tail -5 "$vlog"
+    WORKER_FACTS[second]=failed
+    worker_fact_log log2 "$vlog"
+    [ -z "${WORKER_KEEP_CUTOFF_FIX:-}" ] || WORKER_FACTS[keep_cutoff]=1
     # The fix run died before it could answer (not the API's refusal, which
     # worker_flagged-style handling keeps fresh): its conversation is not
     # evidence the clues cannot be fixed, so it is kept and resumed, not
     # discarded and bought again from scratch.
-    if [ "$fix_rc" -ne 0 ] && [ -n "${WORKER_KEEP_CUTOFF_FIX:-}" ] && ! grep -q "safeguards flagged this message" "$log" 2>/dev/null &&
-       session_exists "$(worker_sid "$sidfile")"; then
+    if [ "$fix_rc" -ne 0 ] && [ -n "${WORKER_KEEP_CUTOFF_FIX:-}" ] &&
+       ! { grep -q "safeguards flagged this message" "$log" 2>/dev/null && WORKER_FACTS[api_refused]=1; } &&
+       session_exists "$(worker_sid "$sidfile")" && WORKER_FACTS[session]=1; then
       echo "  [$id] its fix run was cut off (exit $fix_rc) and the file still fails — keeping the conversation to resume"
       rm -f "$vlog"
+      worker_shadow "$id" resume
       return 3
     fi
     # A model's answer the run could not parse may be the wrong word, and a
@@ -1808,12 +1868,18 @@ _worker_finish() {
     # answers are copied aside before the discard and reopened from there.
     reopen=$(python3 tools/reopen_answers.py "$id" --which) || reopen=""
     if [ -n "$reopen" ]; then
+      WORKER_FACTS[reopen]="$reopen"
       ran="$vlog.ran.json"
       cp "$(python3 tools/puzzle_paths.py "$id")" "$ran"
       worker_rows_aside "$ran.rows"
       discard_puzzle "$id"
       # shellcheck disable=SC2086 # $reopen is a list of entry ids
-      worker_reopen "$id" "$ran" $reopen && { rm -rf "$vlog" "$ran" "$ran.rows"; return 2; }
+      worker_reopen "$id" "$ran" $reopen && {
+        WORKER_FACTS[reopened]=1
+        rm -rf "$vlog" "$ran" "$ran.rows"
+        worker_shadow "$id" reopen
+        return 2
+      }
       rm -rf "$ran" "$ran.rows"
     fi
     # Answers left to a preamble the puzzle lacks, and nothing else wrong:
@@ -1821,9 +1887,11 @@ _worker_finish() {
     # it, so the puzzle is marked to await its preamble instead of parked.
     wants=$(python3 tools/await_preamble.py "$id" --which) || wants=""
     if [ -n "$wants" ]; then
+      WORKER_FACTS[wants]="$wants"
       discard_puzzle "$id"
       rm -f "$vlog"
       worker_await_preamble "$id" "$wants"
+      worker_shadow "$id" await-preamble
       return 1
     fi
     # Wrong only in clues left blank, and nothing reopened them: the hints
@@ -1848,9 +1916,13 @@ _worker_finish() {
       cp "$vlog" "$vlog.first"
       cp "$pfile" "$vlog.file"
       if dropped=$(python3 tools/drop_failed_clues.py "$id" 2>/dev/null) && [ -n "$dropped" ] &&
-         { python3 tools/validate_annotations.py "$id" >"$vlog" 2>&1 || true; worker_only_blanks "$id" "$vlog"; }; then
+         { WORKER_FACTS[drops]="$dropped"
+           python3 tools/validate_annotations.py "$id" >"$vlog" 2>&1 || true
+           worker_fact_log log3 "$vlog"
+           worker_only_blanks "$id" "$vlog"; }; then
         ddir="$(worker_runs_root)/discards"
         verdict=$(python3 tools/discard_alert.py judge "$id" "$vlog.first" --dir "$ddir" 2>/dev/null) || verdict=alert
+        WORKER_FACTS[judge]="$verdict"
         partial=1
         pending=$(grep -E '^  ERROR' "$vlog.first" | head -1 | cut -c1-200)
         echo "  [$id] clues still failing ($dropped) dropped — shipping the hints that validated, those clues left due"
@@ -1870,10 +1942,12 @@ _worker_finish() {
       # its error class is new.
       ddir="$(worker_runs_root)/discards"
       verdict=$(python3 tools/discard_alert.py judge "$id" "$vlog" --dir "$ddir" 2>/dev/null) || verdict=alert
+      WORKER_FACTS[judge]="$verdict"
       if [ "$verdict" = retry ]; then
         echo "  [$id] discarded once — left unparked for one more try, no alert"
         discard_puzzle "$id"
         rm -f "$vlog"
+        worker_shadow "$id" retry
         return 1
       fi
     fi
@@ -1892,6 +1966,7 @@ _worker_finish() {
           --reason "$(worker_validate_errors "$vlog" | head -1)" || true
       discard_puzzle "$id"
       rm -f "$vlog"
+      worker_shadow "$id" park
       return 1
     fi
   fi
@@ -1905,8 +1980,9 @@ _worker_finish() {
   local flagged=""
   flagged=$(worker_check look tools/second_look.py "$id" ${WORKER_ASKED:+--asked "$WORKER_ASKED"} 2>/dev/null | sed -n 's/^flagged: //p') || flagged=""
   if [ -n "$flagged" ]; then
+    WORKER_FACTS[look]="$flagged"
     # shellcheck disable=SC2086 # $flagged is a list of entry ids
-    worker_look_reopen "$id" $flagged && return 2
+    worker_look_reopen "$id" $flagged && { WORKER_FACTS[look_reopened]=1; worker_shadow "$id" reopen; return 2; }
   fi
   # Solved-but-short is not a failure: the nulled clues ship as "answers only".
   # Say so, once, per puzzle.
@@ -1921,6 +1997,7 @@ _worker_finish() {
   else worker_check reread tools/annotate_check.py --reread "$id" || true; fi
   worker_chain_end
   if [ -z "$(git --no-optional-locks status --porcelain -- "$(puzzle_spec "$id")")" ]; then
+    WORKER_FACTS[unchanged]=1
     # A blog re-check that filed "ours stands" (blog_compare.py --keep) wrote tools/data/blog_disagree/ (a shard)
     # and left the puzzle's file alone: that is the work, not a wasted run, and
     # its rows ride out in the commit below.
@@ -1930,6 +2007,7 @@ _worker_finish() {
       echo "$what $id kept ours on $blog_kept clues"
       WORKER_ROWS_ONLY=1
       WORKER_BLOG_KEPT=1
+      WORKER_FACTS[blog_kept]="$blog_kept"
     else
     echo "$what $id produced no change"
     # A field backfill's answer "nothing to change" is recorded against the puzzle and the rules, so the
@@ -1979,11 +2057,14 @@ _worker_finish() {
     local rows_op=--unshipped
     case "$what" in "Backfill wordplay."*) rows_op=--mark-tried ;; esac
     [ "$what" = Annotate ] && python3 tools/shape_queue.py --mark-tried "$id" >/dev/null 2>&1
-    [ "$(python3 tools/shape_queue.py "$rows_op" "$id" 2>/dev/null || echo 0)" -gt 0 ] && WORKER_ROWS_ONLY=1
+    [ "$(python3 tools/shape_queue.py "$rows_op" "$id" 2>/dev/null || echo 0)" -gt 0 ] && WORKER_ROWS_ONLY=1 WORKER_FACTS[rows]=1
     [ "$what" = Annotate ] && [ -n "$WORKER_ROWS_ONLY" ] && pending="$nochange_why"
-    [ -n "$WORKER_ROWS_ONLY" ] || return 0
+    [ -n "$WORKER_ROWS_ONLY" ] || { worker_shadow "$id" no-change; return 0; }
     fi
   fi
+  if [ -n "$WORKER_ROWS_ONLY" ]; then worker_shadow "$id" ship-rows
+  elif [ -n "$partial$pending" ]; then worker_shadow "$id" ship-partial
+  else worker_shadow "$id" ship; fi
   # -A, so a file that changed year folders goes in as a rename rather than as
   # a new copy beside the old one, and a cold solve's promoted clues-only file
   # goes in as its deletion. Its rows of fetch_puzzle.py go with it, and only
