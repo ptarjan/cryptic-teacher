@@ -9,10 +9,19 @@ from datetime import datetime, timedelta
 import coverage_plans
 import progress  # the phase history /progress/ draws
 from coverage_plans import PLANS
-from page_html import BASE, FOOTER, breadcrumb_ld, esc, head, ld, masthead, site_url
+from page_html import (
+    BASE,
+    FOOTER,
+    asset,
+    breadcrumb_ld,
+    esc,
+    head,
+    ld,
+    masthead,
+    site_url,
+)
 from page_lists import listings, series_name, series_path
 from page_ratings import svg
-
 
 # -------------------------------------------------------------- progress page
 
@@ -34,6 +43,9 @@ SOLVED_LINK = 3
 #: The stages a measured pace dates. The last two have none: what empties them is a fix or a find, not a rate.
 DATED = ("solved", "filed", "queued")
 NO_DATE = "no date yet"
+#: When each pile was last worked on, pushed every five minutes by tools/pile_track.py; GitHub keeps an answer five
+#: minutes and lets any site read it. piles.js reads it, so the times move with no deploy.
+LIVE_PILES = "https://raw.githubusercontent.com/ptarjan/cryptic-teacher/live-status/piles.json"
 
 
 def short_day(iso):
@@ -196,16 +208,16 @@ def hint_chart(days, today, wait):
     return svg(W, H, "".join(body), label)
 
 
-def pile_line(plan, n, when, moved=None):
+def pile_line(plan, n, when, moved=None, pile=""):
     """One pile of one paper: how many, its kind of work, the date it is done or how it stands, the day it last
-    shrank, and its plan where that says more than the kind's."""
+    shrank, and its plan where that says more than the kind's. `pile`, "<paper>/<key>", is what piles.js knows it by:
+    it puts when the pile was last worked on in place of the day."""
     kind = coverage_plans.KINDS[plan.kind]
     notes = [coverage_plans.STATES[plan.state] if when == NO_DATE else f"done by {when}"]
-    if moved:
-        notes.append(f"last moved {short_day(moved)}")
     more = "" if plan.text == kind.text else f'<span class="more">{esc(plan.text)}</span>'
     return (f'<li><span class="key-dot ph-{plan.kind}"></span><b>{n:,}</b> {kind.name} '
-            f'<span class="muted">\u00b7 {" \u00b7 ".join(notes)}</span>{more}</li>')
+            f'<span class="muted">\u00b7 {" \u00b7 ".join(notes)}'
+            f'<span class="live" data-pile="{pile}">{f" \u00b7 last moved {short_day(moved)}" if moved else ""}</span></span>{more}</li>')
 
 
 def pile_list(series, sp, wait, today, moved=None):
@@ -213,7 +225,7 @@ def pile_list(series, sp, wait, today, moved=None):
     out = []
     for key, n in sorted(sp.piles.items(), key=lambda kv: -kv[1]):
         plan = coverage_plans.plan(series, key)
-        out.append(pile_line(plan, n, done_by(wait[STAGES.index(plan.stage)], today), (moved or {}).get(key)))
+        out.append(pile_line(plan, n, done_by(wait[STAGES.index(plan.stage)], today), (moved or {}).get(key), f"{series}/{key}"))
     return f'<ul class="piles">{"".join(out)}</ul>'
 
 
@@ -307,13 +319,13 @@ def progress_page(idx, today=None, now=None, counts=None):
             f'<p class="takeaway">{lead}</p>',
             f'<div class="hbars">{kind_bar(stages[0], kinds)}</div>',
             "<h2>What\u2019s left</h2>", left_table(kinds, wait, today),
-            "<h2>By paper</h2>", "<p>Open a paper to see its piles.</p>",
+            "<h2>By paper</h2>", f'<p>Open a paper to see its piles.<span id="piles-age" data-from="{LIVE_PILES}"></span></p>',
             paper_bars(splits, wait, today, set(listings(idx)), moved),
             "<h2>On the site</h2>", f"<p>{here}</p>", hint_chart(days, today, site),
             outside_section(splits),
-            f'<p class="muted small-note">As of {as_of}. Dates assume the usual day of the last week. '
-            'A pile waiting for a fix or a download has no date until its pace can be measured.</p>',
+            (f'<p class="muted small-note">As of {as_of}. Dates assume the usual day of the last week. '
+             'A pile waiting for a fix or a download has no date until its pace can be measured.</p>'),
             f'<p class="s-cta"><a class="cta" href="{BASE}/">Pick a puzzle &rarr;</a></p>',
-            "</main>"]
+            "</main>", f'<script src="{asset("piles.js")}" defer></script>']
     return head(title, desc, canonical, ld(page_ld) + ld(breadcrumb_ld(crumbs))) \
         + "\n".join(body) + "\n" + FOOTER

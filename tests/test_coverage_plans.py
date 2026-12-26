@@ -74,6 +74,7 @@ assert 'class="more"' not in page.pile_line(cp.PLANS["reread"], 3, page.NO_DATE)
 assert cp.PLANS["copy"].text in page.pile_line(cp.PLANS["copy"], 3, page.NO_DATE)
 assert cp.PAPER[("indysunday", "download")].text != cp.KINDS["download"].text
 told = page.pile_list("times", got, [0] + [None] * 5, "2026-12-26", {"reread": "2026-12-24"})
+assert 'data-pile="times/reread"> \u00b7 last moved 24 Dec<' in told, told  # piles.js writes the live time there
 assert told.count("last moved 24 Dec") == 1 and "cryptic-desktop" not in told, told
 assert [int(n) for n in re.findall(r"<b>(\d+)</b>", told)] == sorted(got.piles.values(), reverse=True), told
 
