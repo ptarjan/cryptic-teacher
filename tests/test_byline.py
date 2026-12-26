@@ -19,9 +19,6 @@ check("independent weekday", byline.name_in("No.5466 Saturday 24 April by Phi AC
 check("upper BY", byline.name_in("CRYPTIC CROSSWORD 7344 BY PHI ACROSS"), "Phi")
 check("ft set by", byline.name_in("CROSSWORD No.7,124 Set by CINEPHILE"), "Cinephile")
 check("not a day", byline.name_in("solutions received by Wednesday March 23"), None)
-words = [(215, 1726, 567, 1763, "No.5466 Saturday 24 April"), (854, 1722, 956, 1767, "by Phi"),
-         (1843, 1663, 2377, 1706, "CONCISE CROSSWORD by Eimi")]
-check("near title", byline.near_title(words, (215, 1649, 1286, 1763), right=200), "Phi")
 check("ft 1980 unprinted", byline.is_unprinted("ftcryptic", "1982-01-02"), True)
 check("ft 1990 printed", byline.is_unprinted("ftcryptic", "1990-01-02"), False)
 check("tls 2008 unprinted", byline.is_unprinted("tls", "2008-05-16"), True)

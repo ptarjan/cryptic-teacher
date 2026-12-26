@@ -121,15 +121,6 @@ check("number inside words kept", ppb.segment_clues(["8 Take 2 and 3 tenors for 
       ["8 Take 2 and 3 tenors for a song (5)", "9 Next (4)"])
 check("not in order", ppb._in_order(7, 9, "it)"), False)
 
-# One digit changed in one count makes the grid: the only edit is the correction; two are none.
-def rec(across, down):
-    return {"id": "book-1", "clues": {
-        "across": [{"clue": {"text": "a", "enumeration": str(n)}, "length": n} for n in across],
-        "down": [{"clue": {"text": "d", "enumeration": str(n)}, "length": n} for n in down]}}
-check("either side could carry it", clues_only.digit_repair(rec((5, 7, 9, 6, 5), (5, 5, 7, 7, 9))), None)
-check("grid already", clues_only.digit_repair(rec((5, 7, 9, 7, 5), (5, 5, 7, 7, 9))), None)
-check("two ways", clues_only.digit_repair(rec((5, 7, 9, 8, 5, 9), (5, 5, 7, 7, 9, 9))), None)
-
 # A count with a speck after it, or a letter inside it, still closes its clue.
 check("speck after count", ppb.restore_count("It holds fish caught on rod (5) ag"), "It holds fish caught on rod (5)")
 check("digit after count", ppb.restore_count("(6) 3"), "(6)")

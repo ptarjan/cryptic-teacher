@@ -70,9 +70,6 @@ echo '{"read-one": {"on": "9999-01-01"}, "unread-best": {"on": "2000-01-01", "no
   > "$tree/tools/data/book_reads.json"
 check "a not-lendable book is never offered, due or not" "unread-worse unranked " \
   "$(cd "$tree" && python3 tools/book_queue.py | cut -f1 | tr '\n' ' ')"
-(cd "$tree" && python3 -c 'import sys; sys.path.insert(0, "tools"); import book_queue as q; q.record_not_lendable("unread-worse", "no copies")')
-check "record_not_lendable drops the book and keeps its reason" "unranked no copies" \
-  "$(cd "$tree" && python3 tools/book_queue.py --next) $(cd "$tree" && python3 -c 'import sys; sys.path.insert(0, "tools"); import book_queue as q; print(q.not_lendable("unread-worse"))')"
 echo '{"read-one": {"on": "9999-01-01"}}' > "$tree/tools/data/book_reads.json"
 
 # A book with puzzles filed whose text is gone, once due, takes its ranking

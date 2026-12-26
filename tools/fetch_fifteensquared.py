@@ -126,19 +126,6 @@ def cached_post_ids():
     return media_manifest.post_ids(POSTS)
 
 
-def post_categories():
-    """{post id: its categories} for every cached post, off the same manifest.
-    A cached post is never refetched, so an entry never goes stale."""
-    downloads.require_disk(POSTS)
-    return {i: r["categories"] for i, r in media_manifest.posts(POSTS).items()}
-
-
-def category_post_files(cat_id):
-    """The cached post files in category `cat_id`, in file-name order."""
-    return sorted(POSTS / f"{post_id}.json"
-                  for post_id, cats in post_categories().items() if cat_id in cats)
-
-
 def cached_comment_ids():
     """The posts whose comments are cached, off the manifest fetch_comments appends to."""
     downloads.require_disk(COMMENTS)

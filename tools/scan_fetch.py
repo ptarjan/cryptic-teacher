@@ -133,20 +133,6 @@ def issue_date(item):
     return m.group(1) if m else None
 
 
-def best_per_date(docs):
-    """{date: doc} of issue docs ({"item", "pages", optional "date"}), one a date: some dates have two items (a
-    "_0" copy of the same issue). The one with most crossword leaves wins; a tie goes to the plain identifier."""
-    best = {}
-    for doc in docs:
-        day = doc.get("date") or issue_date(doc.get("item"))
-        if not day:
-            continue
-        had = best.get(day)
-        if had is None or (len(doc.get("pages") or ()), -len(doc["item"])) > (len(had.get("pages") or ()), -len(had["item"])):
-            best[day] = {**doc, "date": day}
-    return best
-
-
 #: One JSON line a fetched issue, kept beside index.json (which only a whole `scan_fetch.py nation` run writes) by
 #: the queue's fetch source, tools/fetch_nation_scans.py: {"item", "date", "public", "pages", "leaves"}.
 LEDGER = "issues.jsonl"

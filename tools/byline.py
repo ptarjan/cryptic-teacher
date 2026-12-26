@@ -26,16 +26,6 @@ def name_in(text):
     return None
 
 
-def near_title(words, box, above=40, below=130, left=150, right=500):
-    """The setter named by the words round a title `box` (x0, y0, x1, y1): words are
-    (x0, y0, x1, y1, text), read in row then column order."""
-    x0, y0, x1, y1 = box
-    band = [w for w in words
-            if y0 - above <= (w[1] + w[3]) / 2 <= y1 + below and x0 - left <= w[0] <= x1 + right]
-    band.sort(key=lambda w: (round(w[1] / 20), w[0]))
-    return name_in(" ".join(w[4] for w in band))
-
-
 def unprinted():
     """{paper: [{"from": date or None, "to": date or None, ...}]} the eras measured to print no setter."""
     return json.loads(UNPRINTED.read_text())["eras"]

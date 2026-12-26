@@ -29,16 +29,6 @@ def test_issue_date_reads_the_identifier():
     assert sf.issue_date("sim_nation_july-december-1961_193_index") is None
 
 
-def test_best_per_date_keeps_one_item_a_date():
-    plain, zero = item("1949-02-12", "168_7"), item("1949-02-12", "168_7", zero=True)
-    got = sf.best_per_date([{"item": zero, "pages": [3]}, {"item": plain, "pages": [3, 4]}])
-    assert got["1949-02-12"]["item"] == plain
-    got = sf.best_per_date([{"item": zero, "pages": [3]}, {"item": plain, "pages": [3]}])
-    assert got["1949-02-12"]["item"] == plain, "a tie goes to the plain identifier"
-    got = sf.best_per_date([{"item": plain, "pages": []}, {"item": zero, "pages": [5]}])
-    assert got["1949-02-12"]["item"] == zero
-
-
 def test_plan_lists_the_collection_first_when_it_has_no_listing():
     with tempfile.TemporaryDirectory() as t:
         assert [u["rel"] for u in fns.plan(t)] == ["_listing", "_volumes"]

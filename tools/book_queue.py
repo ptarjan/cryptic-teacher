@@ -32,6 +32,7 @@ already holds, so a solved puzzle is never overwritten by its unsolved self.
 NOT LENDABLE. A book archive.org lends to no one and will not let this account
 read (an archive.org lending refusal) is recorded in book_reads.json with a
 "not_lendable" reason and never queued again, whatever REREAD_BEFORE says.
+Delete the row to ask again.
 """
 import hashlib
 import json
@@ -118,19 +119,6 @@ def record_read(identifier, found, filed):
     now = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
     rows[identifier] = {"on": now,
                         "found": found, "filed": filed}
-    READS.write_text(dump_lines(rows),
-                     encoding="utf-8")
-
-
-def record_not_lendable(identifier, reason):
-    """Note that archive.org lends identifier to no one and will not let this
-    account read it: no reader change or wait brings its text, so it leaves
-    the queue for good, the reason kept beside it. Delete the row to ask
-    again."""
-    import datetime
-    rows = reads()
-    now = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
-    rows[identifier] = {"on": now, "not_lendable": reason}
     READS.write_text(dump_lines(rows),
                      encoding="utf-8")
 
