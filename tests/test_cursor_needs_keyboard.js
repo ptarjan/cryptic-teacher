@@ -4,19 +4,25 @@
 
      node tests/test_cursor_needs_keyboard.js */
 "use strict";
-const src = require("../tools/app_src").read(__dirname + "/..");
-const a = src.indexOf("  function cursorVisible"), b = src.indexOf("  // Redraw only on a change");
-const h = src.indexOf("  const softKeyboardPossible");
-const code = src.slice(h, src.indexOf("  const isTouchPrimary")) + src.slice(a, b);
+const { boot } = require("../tools/fake_dom.js");
 const { plain: check, fails } = require("./_check.js");
-const vis = (nav, up) => new Function("navigator", "keyboardUp", code + "; return cursorVisible();")(nav, () => up);
 
-check(vis({ maxTouchPoints: 5 }, false) === false, "touch screen, keyboard down: no cursor");
-check(vis({ maxTouchPoints: 5 }, true) === true, "touch screen, keyboard up: cursor");
-check(vis({ maxTouchPoints: 0 }, false) === true, "desktop (no touch): cursor stays");
-check(vis({}, false) === true, "no touch signal at all: cursor stays");
-// refreshGrid draws the cursor off that answer, and the entry's other squares
-// take its place in the highlight while it is away.
-check(/showCur && c\.x === S\.cur\.x/.test(src) && /toggle\("sel", showCur/.test(src), "refreshGrid gates .sel on cursorVisible");
-check(/visualViewport\.addEventListener\("resize", syncCursor\)/.test(src), "the keyboard coming or going redraws the cursor");
+const reg = boot({ query: "?p=cryptic-30066", storage: { "ct:nux": "9" } }).registry;
+const screen = global.window.visualViewport;
+const count = (cls) => reg["grid"].children.filter((el) => el.classList.contains(cls)).length;
+// "<cursor squares>+<the entry's other squares>"; 9 across has seven.
+const drawn = () => count("sel") + "+" + count("hl");
+
+reg["clue-9-across"].listeners.click[0]();
+check(drawn() === "0+7", "touch screen, keyboard down: no cursor, its square lit as the entry's others are: " + drawn());
+screen.raiseKeyboard(400);
+check(drawn() === "1+6", "the keyboard coming up draws the cursor: " + drawn());
+screen.raiseKeyboard(0);
+check(drawn() === "0+7", "and its going away takes the cursor back: " + drawn());
+global.navigator.maxTouchPoints = 0;
+screen.raiseKeyboard(0);
+check(drawn() === "1+6", "desktop (no touch): the cursor shows with no keyboard on the screen: " + drawn());
+delete global.navigator.maxTouchPoints;
+reg["clue-9-across"].listeners.click[0]();
+check(drawn() === "1+6", "no touch signal at all: the cursor stays: " + drawn());
 process.exit(fails.length ? 1 : 0);

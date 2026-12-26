@@ -4,57 +4,69 @@
 
      node tests/test_keyboard_scroll.js */
 "use strict";
-const src = require("../tools/app_src").read(__dirname + "/..");
-const s = src.indexOf("  const SCROLL_BLUR_GUARD_MS"), e = src.indexOf('document.addEventListener("scroll", onPageScroll)');
+const { page } = require("./_page.js");
 const { plain: check, fails } = require("./_check.js");
+page();
+const win = Object.assign(global.window, { innerHeight: 1000, visualViewport: { addEventListener() {} } });
+const onScroll = [];
+global.document.addEventListener = (type, fn) => { if (type === "scroll") onScroll.push(fn); };
 
-const h = src.indexOf("  const softKeyboardPossible");
-const helper = src.slice(h, src.indexOf("  const isTouchPrimary"));
+(async () => {
+  const { movePage } = await import("../web/app/typing.js");
+  const scrollTo = (y) => { win.pageYOffset = y; onScroll.forEach((f) => f()); };
+  let timers = [];
+  global.setTimeout = (fn) => timers.push(fn);
+  global.clearTimeout = () => {};
 
-function run(deltas, up = true, touch = 5) {
-  const el = { id: "kbd", blurred: false, blur() { this.blurred = true; } };
-  const win = { pageYOffset: 0 };
-  const f = new Function("navigator", "document", "window", "keyboardUp",
-    helper + src.slice(s, e) + "; return { onPageScroll, markOwnScroll };");
-  const api = f({ maxTouchPoints: touch }, { activeElement: el }, win, () => up);
-  api.onPageScroll();                       // baseline
-  for (const y of deltas) { win.pageYOffset = y; api.onPageScroll(); }
-  return el.blurred;
-}
-check(!run([10, 30, 60, 90]), "a small adjustment (90px in ticks) keeps the keyboard");
-check(!run([40, 0, 50]), "a bounce keeps the keyboard");
-check(run([50, 100, 150, 200]), "a real scroll (200px) still drops the keyboard");
-// A touchscreen laptop has touch points but no soft keyboard: the wheel must not blur.
-check(!run([50, 100, 150, 200], false), "touch points but no keyboard up (touchscreen laptop): a real scroll keeps focus");
-check(!run([50, 100, 150, 200], true, 0), "no touch screen at all: a real scroll keeps focus");
+  // The page at its top with the answer input focused; `up`: the keyboard shows.
+  function focused(up = true, touch = 5) {
+    const el = { id: "kbd", blurred: false, blur() { this.blurred = true; } };
+    global.document.activeElement = null;
+    win.visualViewport.height = 600;
+    global.navigator.maxTouchPoints = 5;
+    scrollTo(0);   // with nothing focused, which forgets where the last run began
+    win.visualViewport.height = up ? 600 : 1000;
+    global.navigator.maxTouchPoints = touch;
+    global.document.activeElement = el;
+    scrollTo(0);
+    return el;
+  }
+  function run(places, up, touch) {
+    const el = focused(up, touch);
+    places.forEach(scrollTo);
+    return el.blurred;
+  }
+  check(!run([10, 30, 60, 90]), "a small adjustment (90px in ticks) keeps the keyboard");
+  check(!run([40, 0, 50]), "a bounce keeps the keyboard");
+  check(run([50, 100, 150, 200]), "a real scroll (200px) still drops the keyboard");
+  // A touchscreen laptop has touch points but no soft keyboard: the wheel must not blur.
+  check(!run([50, 100, 150, 200], false), "touch points but no keyboard up (touchscreen laptop): a real scroll keeps focus");
+  check(!run([50, 100, 150, 200], true, 0), "no touch screen at all: a real scroll keeps focus");
 
-// movePage: every app-initiated scroll is marked as the app's own, honours
-// reduced motion, and the guard ends on scrollend where the browser has it.
-function move(reduced, hasScrollend) {
-  const el = { id: "kbd", blurred: false, blur() { this.blurred = true; } };
-  const calls = [], handlers = [], timers = [];
-  const win = { pageYOffset: 0, scrollTo: (o) => calls.push(o), addEventListener: (t, f) => handlers.push([t, f]), removeEventListener() {} };
-  if (hasScrollend) win.onscrollend = null;
-  const target = { scrollIntoView: (o) => calls.push(o) };
-  win.matchMedia = () => ({ matches: reduced });
-  const f = new Function("navigator", "document", "window", "keyboardUp", "reduceMotion", "setTimeout", "clearTimeout",
-    helper + src.slice(s, e) + "; return { onPageScroll, movePage };");
-  const api = f({ maxTouchPoints: 5 }, { activeElement: el }, win, () => true,
-    () => reduced, (fn) => timers.push(fn), () => {});
-  api.onPageScroll();
-  api.movePage(target, { block: "center" });
-  win.pageYOffset = 500; api.onPageScroll();
-  return { el, calls, handlers, win, api };
-}
-let m = move(false, false);
-check(m.calls[0].behavior === "smooth" && m.calls[0].block === "center", "movePage scrolls smoothly");
-check(!m.el.blurred, "an app scroll never drops the keyboard");
-check(m.handlers.length === 0, "no scrollend listener where the browser lacks it (the timer is the guard)");
-m = move(true, true);
-check(m.calls[0].behavior === "auto", "reduced motion gets an instant jump");
-check(m.handlers.some((h) => h[0] === "scrollend"), "scrollend ends the guard where it exists");
-m.handlers[0][1]();
-m.api.onPageScroll();
-m.win.pageYOffset = 900; m.api.onPageScroll();
-check(m.el.blurred, "after scrollend a real scroll drops the keyboard again");
-process.exit(fails.length ? 1 : 0);
+  // movePage: every app-initiated scroll is marked as the app's own, honours
+  // reduced motion, and the guard ends on scrollend where the browser has it.
+  function move(reduced, hasScrollend) {
+    const el = focused(), calls = [], ends = [];
+    timers = [];
+    win.matchMedia = () => ({ matches: reduced });
+    win.addEventListener = (type, fn) => { if (type === "scrollend") ends.push(fn); };
+    if (hasScrollend) win.onscrollend = null;
+    movePage({ scrollIntoView: (o) => calls.push(o) }, { block: "center" });
+    scrollTo(500);
+    return { el, calls, ends };
+  }
+  let m = move(false, false);
+  check(m.calls[0].behavior === "smooth" && m.calls[0].block === "center", "movePage scrolls smoothly");
+  check(!m.el.blurred, "an app scroll never drops the keyboard");
+  check(m.ends.length === 0 && timers.length === 1, "no scrollend listener where the browser lacks it (the timer is the guard)");
+  timers[0]();
+  scrollTo(900);
+  check(m.el.blurred, "after the timer a real scroll drops the keyboard again");
+  m = move(true, true);
+  check(m.calls[0].behavior === "auto", "reduced motion gets an instant jump");
+  check(m.ends.length === 1 && !m.el.blurred, "scrollend ends the guard where it exists");
+  m.ends[0]();
+  scrollTo(900);
+  check(m.el.blurred, "after scrollend a real scroll drops the keyboard again");
+  process.exit(fails.length ? 1 : 0);
+})();
