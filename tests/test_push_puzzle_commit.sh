@@ -15,10 +15,15 @@
 set -uo pipefail
 export PUSH_BATCH_SECS=0  # every push at once, not batched 5 min apart (tools/push_puzzle_commit.sh)
 here="$(cd "$(dirname "$0")/../tools" && pwd)"
-push="$here/push_puzzle_commit.sh"
 rounds="${ROUNDS:-25}"
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
+# The puzzles here are stubs the validator refuses, so the script runs without push_checks.py, which would hold
+# them back; tests/test_push_puzzle_holds.sh is the test of what it holds.
+mkdir "$tmp/tools"
+ln -s "$here"/* "$tmp/tools/"
+rm "$tmp/tools/push_checks.py"
+push="$tmp/tools/push_puzzle_commit.sh"
 
 g() { git -c user.name=t -c user.email=t@t -c advice.detachedHead=false "$@"; }
 # The script under test runs plain git, which CI gives no identity to commit with.
@@ -294,7 +299,6 @@ s = {"origin": origin, **({"model": "m"} if origin == "model" else {})}
 open(f, "w").write(json.dumps({"id": "kk-1", "solutions": s, "entries": es}, indent=1) + "\n")
 EOF
 }
-# The rows are ones that hold against their puzzles: the push leaves off a row that does not (test_push_puzzle_holds.sh).
 why="the page crop shows the printed answer, not the one served"
 mkdir -p puzzles/kk tools/data/source_answer_wrong
 key_puzzle puzzles/kk/kk-1.json unsolved "" CAT ""

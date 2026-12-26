@@ -90,13 +90,14 @@ check("untouched dir left alone", mm.edition_files(a), rows["SomeItem/1999-01-02
 check("noticed once", [], mm.notice_refetched())
 
 # A touched dir whose files are the same is not re-recorded.
-os.utime(a, None)
+os.utime(a, (time.time() + 60,) * 2)  # past its row's date, however fast this ran
 os.utime(root / "SomeItem", None)
 rows_before = mm.path(mm.ARCHIVE_EDITIONS).read_text()
 check("same hash, nothing recorded", [], mm.notice_refetched())
 check("no row appended", rows_before, mm.path(mm.ARCHIVE_EDITIONS).read_text())
 
-# The cap leaves the rest for the next call.
+# The cap leaves the rest for the next call. It counts dirs hashed, so the touched one goes back to its date.
+os.utime(a, (old, old))
 for day in ("1999-02-01", "1999-02-02", "1999-02-03"):
     lay("SomeItem", day, "dddd", time.time())
 first = mm.notice_refetched(cap=2)

@@ -202,5 +202,20 @@ def test_a_puzzle_the_validator_refuses_does_not_go_out(tmp_path, monkeypatch):
     assert puzzle == json.loads(annotated())
 
 
+def test_a_new_puzzle_held_back_keeps_its_clues_only_file(tmp_path, monkeypatch):
+    path, clues = "puzzles/t/2000/t-1.json", "clues_only/t/t-1.json"
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    for name, value in (("user.name", "t"), ("user.email", "t@t")):
+        subprocess.run(["git", "-C", str(tmp_path), "config", name, value], check=True)
+    push(tmp_path, {clues: "{}"})
+    (tmp_path / clues).unlink()
+    push(tmp_path, {path: annotated("Pet now act out")})
+    monkeypatch.setattr(push_checks, "REPO", tmp_path)
+    base, tip = push_checks.git("rev-parse", "HEAD^", "HEAD", text=True).split()
+    out, lines = push_checks.hold_puzzles(base, tip, [clues, path])
+    assert lines
+    assert push_checks.blobs(out, [clues, path]) == {clues: b"{}"}
+
+
 if __name__ == "__main__":
     _calls.run(globals())

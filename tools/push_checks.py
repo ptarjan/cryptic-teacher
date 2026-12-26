@@ -453,7 +453,8 @@ def hold_puzzles(base, tip, changed):
     lines = annotation_problems(base, changed, push)
     if lines:
         stems = {Path(line.split(": ", 1)[0]).stem for line in lines}
-        paths = [p for p in changed if p.startswith("puzzles/") and Path(p).stem in stems]
+        # A new puzzle's clues-only file, which its commit deletes, comes back with it held: else it is in neither.
+        paths = [p for p in changed if p.startswith(("puzzles/", "clues_only/")) and Path(p).stem in stems]
         was = blobs(base, paths)
         push = commit_files(push, {p: was.get(p) for p in paths},
                             f"Hold {len(stems)} puzzle(s) that fail validation\n\n" + "\n".join(lines))
