@@ -128,13 +128,9 @@ for (const [why, opts] of [
   assert(r.landed.length === 1 && r.sent.length === 0 && r.gtagged.length === 0, "ct-internal browsers send nothing");
 }
 
-// The contract: names on the shared list, the same Worker as app.js.
+// The contract: names on the shared list (and, at the end, the same Worker as the app).
 for (const n of [...SRC.matchAll(/beacon\("([^"]+)"\)/g)].map((m) => m[1]))
   assert(EVENTS.indexOf(n) >= 0, `landing.js reports "${n}", which is not on sync/events.js's list`);
-const app = require("../tools/app_src").read(ROOT);
-const ep = (s) => (s.match(/SYNC_ENDPOINT = "([^"]+)"/) || [])[1];
-assert(ep(app) && ep(app) === ep(SRC), `landing.js posts to app.js's SYNC_ENDPOINT: ${ep(SRC)} vs ${ep(app)}`);
-
 // Every puzzle page loads it, with its id.
 const page = execFileSync("python3", ["-c", `
 import build_seo_pages as B
@@ -159,5 +155,9 @@ for (const ref of ["5A", "3D"])
 assert(/<article id="5-across"><h3>Test clue \(4\)<\/h3><p><span>5 across<\/span> <a [^>]*>Try with hints<\/a><\/p>.*<details><summary>Reveal answer<\/summary><p><b>TEST<\/b><\/p>/.test(rows),
   "the clue is the row's heading, the number under it, the answer behind Reveal answer: " + rows);
 
-if (fails.length) { console.error(fails.join("\n")); process.exit(1); }
-console.log("ok");
+import("../web/app/count.js").then(({ SYNC_ENDPOINT }) => {
+  const [url] = run({ scrollY: 600 }).sent[0];
+  assert(url === SYNC_ENDPOINT + "/e", `landing.js posts to the app's SYNC_ENDPOINT: ${url} vs ${SYNC_ENDPOINT}`);
+  if (fails.length) { console.error(fails.join("\n")); process.exit(1); }
+  console.log("ok");
+});

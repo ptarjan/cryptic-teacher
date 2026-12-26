@@ -43,6 +43,13 @@ check(rows().length === 1 && of(average) !== "", "choosing Average lists only th
 // A filter saved before the bands changed is still a word the menu offers.
 choose("");
 check(rows().length > 2, "choosing nothing lists the rest again");
-check(/closest\("\.badge\.diff, \.badge\.joy"\)[\s\S]*"enjoyment\/" : DIFFICULTY_PAGE\) \+/.test(require("../tools/app_src").read(__dirname + "/..")),
-  "a tap on a rating badge opens the page for that label, under /enjoyment/ or /difficulty/");
+// A tap on a row's rating opens the page for that label, not the puzzle.
+const tapped = (cls, label) => {
+  const badge = { className: `badge ${cls} ${cls}-x`, textContent: ` ${label} ` };
+  global.location.href = "";
+  reg["picker-list"].children[0].children[0].onclick({ target: { closest: (sel) => (sel.includes(".badge." + cls) ? badge : null) } });
+  return global.location.href;
+};
+check(/(^|\/)enjoyment\/loved\/$/.test(tapped("joy", "Loved")), "a tap on an enjoyment badge opens /enjoyment/<label>/: " + global.location.href);
+check(/(^|\/)difficulty\/hard\/$/.test(tapped("diff", "Hard")), "and one on a difficulty badge /difficulty/<label>/: " + global.location.href);
 process.exit(fails.length ? 1 : 0);

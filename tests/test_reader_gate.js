@@ -133,7 +133,6 @@ for (const [why, opts] of [
 const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
 const analytics = read("analytics.js");
 const landing = read("landing.js");
-const app = require("../tools/app_src").read(ROOT);
 // GA's automatic page_view and session start come from "config"; it and the
 // script fetch must sit inside the gate's callback, not at load.
 {
@@ -144,19 +143,7 @@ const app = require("../tools/app_src").read(ROOT);
   assert(/if \(!window\.CTReader\) return;/.test(analytics), "without reader.js, analytics.js sends nothing");
 }
 // Every send to GA or the Worker is reached only through the gate.
-for (const [name, src] of [["app.js", app], ["landing.js", landing]]) {
-  assert(!/skipGate|isTrusted|webdriver|hasFocus/.test(src), `${name} keeps no gate of its own: reader.js is the one`);
-}
-{
-  const beacon = (app.match(/function beacon\(name\) \{([\s\S]*?)\n  \}/) || [])[1] || "";
-  assert(/CTReader\.when\(\(\) => sendEvent\(name\)\)/.test(beacon), "app.js's beacon() sends only through CTReader.when");
-  assert((app.match(/sendEvent\(/g) || []).length === 2, "and sendEvent has no other caller");
-  assert(!/beacon\("[^"]+", /.test(app), "no beacon() call carries a second argument to step around the gate");
-  const vote = (app.match(/function castVote\([\s\S]*?\n  \}/) || [""])[0];
-  assert(/CTReader\.when\(\(\) => \{[\s\S]*sendBeacon\(SYNC_ENDPOINT \+ "\/v"/.test(vote), "a vote is sent through the gate");
-  const votes = (app.match(/function fetchVotes\([\s\S]*?\n  \}/) || [""])[0];
-  assert(/CTReader\.when\(\(\) => fetch\(/.test(votes), "the vote tally is read through the gate");
-}
+assert(!/skipGate|isTrusted|webdriver|hasFocus/.test(landing), "landing.js keeps no gate of its own: reader.js is the one");
 {
   const beacon = (landing.match(/function beacon\(name\) \{([\s\S]*?)\n  \}/) || [])[1] || "";
   assert(/CTReader\.when\(function \(\) \{ send\(name\); \}\)/.test(beacon), "landing.js's beacon() sends only through CTReader.when");
@@ -173,5 +160,51 @@ for (const [name, src] of [["app.js", app], ["landing.js", landing]]) {
   assert(loads > 0 && pairs === loads, `every page the builder writes loads reader.js just before analytics.js (${pairs} of ${loads})`);
 }
 
-if (fails.length) { console.error(fails.join("\n")); process.exit(1); }
-console.log("ok");
+// The app's counters, votes and vote tally: nothing leaves before the gate passes, and then each goes once.
+(async () => {
+  const p = require("./_page.js").page();
+  await p.clear();
+  const waiting = [], sent = [];
+  window.CTReader = { when: (f) => { waiting.push(f); } };
+  const passes = () => waiting.splice(0).forEach((f) => f());
+  // The app keeps no gate of its own: once reader.js passes, this page counts, focus or not.
+  Object.assign(navigator, { webdriver: true, sendBeacon: (url, body) => { sent.push([new URL(url).pathname, body.parts.join("")]); return true; } });
+  document.hasFocus = () => false;
+  global.Blob = class { constructor(parts) { this.parts = parts; } };
+  global.fetch = (url) => { sent.push([new URL(url).pathname, "asked"]); return Promise.resolve({ ok: false }); };
+  global.CTEvents = require("../sync/events.js");
+
+  const { S } = await import("../web/app/state.js");
+  const { beacon } = await import("../web/app/count.js");
+  const { voteRowHTML, wireVotes } = await import("../web/app/votes.js");
+  const said = () => sent.splice(0).map((x) => x.join(" ")).join(", ");
+  beacon("done");
+  assert(sent.length === 0, "a count waits for the gate: " + said());
+  passes();
+  assert(said() === "/e done", "and goes once it passes");
+  beacon("done");
+  passes();
+  assert(sent.length === 0, "a second time on the same puzzle it is not sent again: " + said());
+  beacon("no-such-event");
+  passes();
+  assert(sent.length === 0, "a name that is not in sync/events.js is never sent: " + said());
+
+  S.P = { id: "cryptic-1" };
+  voteRowHTML("p:cryptic-1", "Good?", "Yes", "No");
+  assert(sent.length === 0, "the vote tally is not asked for before the gate passes: " + said());
+  passes();
+  assert(said() === "/v asked", "and is asked for once it passes");
+  const button = { getAttribute: () => "p:cryptic-1|up" };
+  wireVotes({ querySelectorAll: () => [button] }, () => {});
+  button.onclick();
+  assert(sent.length === 0, "a vote waits for the gate: " + said());
+  passes();
+  assert(said() === "/v p:cryptic-1|up", "and goes, the thing rated and the verdict alone, once it passes");
+  delete window.CTReader;
+  S.eventsSent.clear();
+  beacon("done");
+  assert(sent.length === 0, "with reader.js blocked nothing is counted: " + said());
+
+  if (fails.length) { console.error(fails.join("\n")); process.exit(1); }
+  console.log("ok");
+})();
