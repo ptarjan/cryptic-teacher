@@ -2096,7 +2096,7 @@ if b.get("ps"):
     say(unit["rel"] + "\\t" + subprocess.run(["ps", "-o", "args=", "-p", str(os.getpid())],
                                             capture_output=True, text=True).stdout.strip())
 else:
-    say(f"{{time.monotonic():.3f}} start {{unit['kind']}} {{unit['rel']}} {{VERSION}}")
+    say(f"{{time.monotonic():.6f}} start {{unit['kind']}} {{unit['rel']}} {{VERSION}}")
 if b.get("env"):
     say(f"desktop {{unit['rel']}} {{os.environ.get('OCR_REMOTE')!r}}")
 if unit["rel"] == b.get("rewrite_on"):
@@ -2115,7 +2115,7 @@ until = time.monotonic() + 600
 while held and not os.path.exists(held) and time.monotonic() < until:
     time.sleep(0.1)
 if b.get("ends", True) and not b.get("ps"):
-    say(f"{{time.monotonic():.3f}} end {{unit['kind']}} {{unit['rel']}}")
+    say(f"{{time.monotonic():.6f}} end {{unit['kind']}} {{unit['rel']}}")
 outcome = b.get("outcome", {{}}).get(unit["rel"], "read" if unit["kind"] == "read" else "fetched")
 sys.exit({eq.EXITS!r}.get(outcome, 1))
 """)
