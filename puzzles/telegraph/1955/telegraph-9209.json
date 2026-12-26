@@ -15,8 +15,86 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-26",
+  "check": "34 entries, 69 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "SLIGHT",
+    "sure": 98,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "RATTLE",
+    "sure": 98,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "FULLSTOP",
+    "sure": 98,
+    "flag": false
+   },
+   "7-across": {
+    "answer": "DRIFTING",
+    "sure": 97,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "DENT",
+    "sure": 97,
+    "flag": false
+   },
+   "8-across": {
+    "answer": "PLUMED",
+    "sure": 95,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "NIHILIST",
+    "sure": 98,
+    "flag": false
+   },
+   "12-down": {
+    "answer": "TRESTLE",
+    "sure": 97,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "PACIFIC",
+    "sure": 99,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "WRANGLER",
+    "sure": 98,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "MALLET",
+    "sure": 97,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "CARVER",
+    "sure": 93,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "TRIALS",
+    "sure": 96,
+    "flag": false
+   },
+   "30-across": {
+    "answer": "HECTOR",
+    "sure": 94,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +107,12 @@
    "clue": {
     "text": "Unfriendly action finally prevailing",
     "enumeration": "6"
+   },
+   "solution": "STRIFE",
+   "annotationWithheld": {
+    "why": "Unfriendly action finally prevailing: 'finally prevailing' puts RIFE at the end, but no clue word gives the opening letters S and T, so the wordplay is incomplete",
+    "clue": "Unfriendly action finally prevailing",
+    "answer": "STRIFE"
    }
   },
   {
@@ -40,8 +124,32 @@
    },
    "length": 6,
    "clue": {
-    "text": "Not a very serious afront",
+    "text": "Not a very serious affront",
     "enumeration": "6"
+   },
+   "solution": "SLIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a very serious",
+      "at": 0,
+      "meaning": "minor or trifling, as of an injury"
+     },
+     {
+      "text": "affront",
+      "at": 19,
+      "meaning": "an insult, or a failure to show proper respect"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone has been insulted, but only mildly.",
+     "walkthrough": "The clue reads as one phrase about a mild insult; divide it before the last word.",
+     "definitionFit": "Something minor is small in degree, and an insult is a snub."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "serious"
+    }
    }
   },
   {
@@ -55,6 +163,35 @@
    "clue": {
     "text": "One would not want one's baby 'car to have one!",
     "enumeration": "6"
+   },
+   "solution": "RATTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One would not want one's baby 'car to have one!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One would not want one's baby 'car to have one!",
+       "at": 0,
+       "note": "a baby is glad to have this toy, but in a small car it is an annoying noise from something loose"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A parent or driver is worried about something small and precious.",
+     "walkthrough": "'Baby car' is an old British term for a very small car; what pleases a baby in its pram would worry the driver of one.",
+     "definitionFit": "It is a toy that a baby shakes, and also the noise of loose parts in a car."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "baby"
+    }
    }
   },
   {
@@ -68,6 +205,57 @@
    "clue": {
     "text": "If up on a snug home cannot be bettered",
     "enumeration": "6"
+   },
+   "solution": "FINEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cannot be bettered",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 6,
+       "note": "in a down clue, one piece on another stands directly above it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 3,
+         "note": "in a down clue, up means the letters climb the column, so they read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "If",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "a snug home",
+       "at": 9,
+       "gives": "NEST",
+       "note": "a nest is a cosy home, as for a bird"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Life in a cosy house up high is as good as it gets.",
+     "definitionFit": "Something of the very highest quality has nothing above it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -81,6 +269,41 @@
    "clue": {
     "text": "Little swimmers in a cleft stick",
     "enumeration": "4"
+   },
+   "solution": "EFTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Little swimmers",
+      "at": 0,
+      "note": "small newts that live in ponds"
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "the word in points inside the phrase that follows, where a run of letters is waiting"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a cleft stick",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tiny swimming creatures have got themselves into an awkward predicament.",
+     "walkthrough": "'In a cleft stick' is an old British idiom for being in a dilemma; here the phrase only matters as a string of letters.",
+     "definitionFit": "An eft is a newt, a small amphibian that swims in ponds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stick"
+    }
    }
   },
   {
@@ -100,6 +323,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FULLSTOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Appropriate spot from which make a capital start",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Appropriate spot from which make a capital start",
+       "at": 0,
+       "note": "the spot is a dot on the page, and the capital is a large letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller looks for a good place to set out from London.",
+     "walkthrough": "'Capital' suggests a city and 'spot' a location; both belong to writing. Americans call this mark a period.",
+     "definitionFit": "This punctuation mark ends a sentence, so the next one begins with a large letter."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "capital"
+    }
    }
   },
   {
@@ -113,6 +365,41 @@
    "clue": {
     "text": "It's a mule masquerading as ape",
     "enumeration": "8"
+   },
+   "solution": "SIMULATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ape",
+      "at": 28,
+      "note": "a verb here, meaning to copy or mimic"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "masquerading as",
+       "at": 12,
+       "note": "masquerading means going about in disguise, so the letters appear in a different arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It's a mule",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One animal is pretending to be another.",
+     "walkthrough": "'Ape' looks like a second animal beside the mule, but it is a verb.",
+     "definitionFit": "To copy the look or behaviour of something is to imitate it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ape"
+    }
    }
   },
   {
@@ -126,6 +413,35 @@
    "clue": {
     "text": "At the mercy of current tendencies",
     "enumeration": "8"
+   },
+   "solution": "DRIFTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "At the mercy of current tendencies",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "At the mercy of current tendencies",
+       "at": 0,
+       "note": "current is a flow of water, so its tendencies are the ways it carries a boat with no power"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is helplessly ruled by the fashions of the day.",
+     "walkthrough": "'Current' reads as 'present-day', but it is a noun here: moving water.",
+     "definitionFit": "A boat without engine or sail goes wherever the stream carries it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "current"
+    }
    }
   },
   {
@@ -139,6 +455,35 @@
    "clue": {
     "text": "To the owner of a new car this might mean depression",
     "enumeration": "4"
+   },
+   "solution": "DENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To the owner of a new car this might mean depression",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "To the owner of a new car this might mean depression",
+       "at": 0,
+       "note": "a depression is a hollow, as in a knocked panel, and also the low spirits it would cause"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Buying a new car has left somebody feeling miserable.",
+     "walkthrough": "'Depression' works both ways: the hollow in the metal and the owner's mood on seeing it.",
+     "definitionFit": "It is a hollow knocked into a surface such as a car's bodywork."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "depression"
+    }
    }
   },
   {
@@ -152,6 +497,35 @@
    "clue": {
     "text": "To be so is at least a feather in one's cap",
     "enumeration": "6"
+   },
+   "solution": "PLUMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To be so is at least a feather in one's cap",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "To be so is at least a feather in one's cap",
+       "at": 0,
+       "note": "take the idiom for an achievement literally: headgear with a feather attached"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Achieving this would be something to be proud of.",
+     "walkthrough": "'A feather in one's cap' normally means an honour; here it is a real feather on a real hat.",
+     "definitionFit": "Someone decorated with a large feather has one on the hat or helmet."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "feather"
+    }
    }
   },
   {
@@ -165,6 +539,36 @@
    "clue": {
     "text": "Measured treatment to encourage ailing vocalist .",
     "enumeration": "6"
+   },
+   "solution": "DOSING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Measured treatment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "DO SING",
+     "parts": [
+      {
+       "words": "to encourage ailing vocalist",
+       "at": 19,
+       "note": "these are the two words you might say to persuade a reluctant singer to perform"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unwell singer is given carefully controlled medical care.",
+     "walkthrough": "The sentence runs on into the next down clue, which is why it stops at a stray full stop.",
+     "definitionFit": "Giving medicine in fixed quantities is a treatment that is measured out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "encourage"
+    }
    }
   },
   {
@@ -178,6 +582,35 @@
    "clue": {
     "text": "To him nothing is any good",
     "enumeration": "8"
+   },
+   "solution": "NIHILIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To him nothing is any good",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "To him nothing is any good",
+       "at": 0,
+       "note": "a man who denies that anything has value, or for whom nothingness itself is the creed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man is impossible to please.",
+     "walkthrough": "It sounds like a fussy customer; think of a philosophical position instead.",
+     "definitionFit": "This thinker rejects all values and beliefs, so he finds worth in nothing at all."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "nothing"
+    }
    }
   },
   {
@@ -191,6 +624,36 @@
    "clue": {
     "text": ". not this note of advice",
     "enumeration": "7"
+   },
+   "solution": "INVOICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "note of advice",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IN VOICE",
+     "parts": [
+      {
+       "words": "not this",
+       "at": 2,
+       "note": "this continues from the clue before, whose ailing vocalist is not in a fit state to sing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A particular piece of written guidance is being rejected.",
+     "walkthrough": "Read it straight after the clue before, about an 'ailing vocalist'. 'Advice' is a commercial term here: formal notice of a transaction.",
+     "definitionFit": "It is a document notifying a buyer of goods sent and the sum due; advice is formal business notice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "advice"
+    }
    }
   },
   {
@@ -204,6 +667,35 @@
    "clue": {
     "text": "A supporter of the board",
     "enumeration": "7"
+   },
+   "solution": "TRESTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A supporter of the board",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A supporter of the board",
+       "at": 0,
+       "note": "the board is a flat piece of wood, such as a table top, and it needs something to hold it up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A loyal shareholder backs the company's directors.",
+     "walkthrough": "'Board' suggests directors and 'supporter' a loyal ally; both are more solid than that.",
+     "definitionFit": "It is a framework with splayed legs that holds up a table top."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "board"
+    }
    }
   },
   {
@@ -217,6 +709,42 @@
    "clue": {
     "text": "Added note to practical charity from the Bible",
     "enumeration": "6"
+   },
+   "solution": "PSALMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "from the Bible",
+      "at": 32,
+      "note": "pieces that come from a book of the Old Testament"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Added note",
+       "at": 0,
+       "gives": "PS",
+       "note": "PS stands for postscript, a note added at the end of a letter"
+      },
+      {
+       "words": "practical charity",
+       "at": 14,
+       "gives": "ALMS",
+       "note": "alms are money or food given to the poor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scriptural footnote has been attached to some good works.",
+     "walkthrough": "The definition is loose: it says only where the sacred songs are found.",
+     "definitionFit": "These sacred songs make up a book of the Old Testament."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
    }
   },
   {
@@ -230,6 +758,33 @@
    "clue": {
     "text": "A region where war made its name ironical",
     "enumeration": "7"
+   },
+   "solution": "PACIFIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A region where war made its name ironical",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A region where war made its name ironical",
+       "at": 0,
+       "note": "the region is an ocean whose name means peaceful, though fierce battles were fought there"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fighting has made nonsense of what a place is called.",
+     "walkthrough": "The puzzle appeared in the 1950s, when the naval and island battles of the Second World War were a recent memory.",
+     "definitionFit": "The ocean's name means peaceful, yet it was a major theatre of the Second World War."
+    },
+    "features": {
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -243,6 +798,55 @@
    "clue": {
     "text": "It's nearly all unusually entertaining so plead for it",
     "enumeration": "7"
+   },
+   "solution": "ENTREAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "so plead for it",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "unusually",
+       "at": 16,
+       "note": "unusually means in an uncommon way, so the letters take a different order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "nearly all",
+         "at": 5,
+         "note": "nearly all means that the word is not used complete, so its tail is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "entertaining",
+         "at": 26
+        },
+        {
+         "gives": "INING"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is urged to beg for an almost wholly amusing treat.",
+     "walkthrough": "'Nearly all' is generous: five of the twelve letters of 'entertaining' are dropped.",
+     "definitionFit": "To beg earnestly for something is to make a heartfelt request."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "all"
+    }
    }
   },
   {
@@ -256,6 +860,58 @@
    "clue": {
     "text": "Not going back after little house material",
     "enumeration": "6"
+   },
+   "solution": "COTTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "material",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 15,
+       "note": "after sets the order of the pieces: one comes later than the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "little house",
+       "at": 21,
+       "gives": "COT",
+       "note": "a cot is an old or poetic word for a small cottage"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "going back",
+         "at": 4,
+         "note": "going back means travelling the other way, so the letters run from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Not",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone refuses to return for some small thing left at the house.",
+     "walkthrough": "'Not going back' reads as a refusal to return; treat 'Not' as a word that is itself going back.",
+     "definitionFit": "It is a common fabric, used for shirts and sheets."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Not"
+    }
    }
   },
   {
@@ -269,6 +925,48 @@
    "clue": {
     "text": "Conspicuous portrayal of a parent on canvas",
     "enumeration": "6"
+   },
+   "solution": "PATENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Conspicuous",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 34,
+       "note": "in a down clue, one piece on another stands directly above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "portrayal of a parent",
+       "at": 12,
+       "gives": "PA",
+       "note": "pa is a familiar word for a father"
+      },
+      {
+       "words": "canvas",
+       "at": 37,
+       "gives": "TENT",
+       "note": "a tent is a shelter made of canvas, and 'under canvas' means camping"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A striking painting shows somebody's mother or father.",
+     "walkthrough": "The surface is an art gallery, but the canvas belongs on a campsite.",
+     "definitionFit": "Both adjectives describe something plainly obvious to anyone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "canvas"
+    }
    }
   },
   {
@@ -282,6 +980,48 @@
    "clue": {
     "text": "Taking the best part of large numbers in a winter sport",
     "enumeration": "8"
+   },
+   "solution": "SKIMMING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Taking the best part of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 38,
+       "note": "in tells you that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a winter sport",
+       "at": 41,
+       "gives": "SKIING",
+       "note": "skiing is a sport done on snow"
+      },
+      {
+       "words": "large numbers",
+       "at": 24,
+       "gives": "MM",
+       "note": "M is the Roman numeral for a thousand, so two of them are large numbers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Most of a big crowd is being drawn to an activity on snow.",
+     "walkthrough": "'The best part of' usually means 'most of'; here it is the richest part, as with cream.",
+     "definitionFit": "Lifting the cream from the top of milk removes its richest portion."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "best"
+    }
    }
   },
   {
@@ -295,6 +1035,51 @@
    "clue": {
     "text": "Row back to the vessel for adoration",
     "enumeration": "7"
+   },
+   "solution": "WORSHIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "adoration",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 4,
+         "note": "back tells you to take the letters from the end to the start"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Row",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "the vessel",
+       "at": 12,
+       "gives": "SHIP",
+       "note": "a ship is a large seagoing vessel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An oarsman returns to a boat where admirers are waiting.",
+     "walkthrough": "'Row' looks like an instruction to an oarsman, but only its letters count.",
+     "definitionFit": "Both words name deep reverence, as shown to a god."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Row"
+    }
    }
   },
   {
@@ -308,6 +1093,35 @@
    "clue": {
     "text": "The arguments he gets into are more likely to be calculated than accidental",
     "enumeration": "8"
+   },
+   "solution": "WRANGLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The arguments he gets into are more likely to be calculated than accidental",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The arguments he gets into are more likely to be calculated than accidental",
+       "at": 0,
+       "note": "calculated also suggests mathematics, and at Cambridge a top mathematician has a title that sounds quarrelsome"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A quarrelsome man picks his fights on purpose.",
+     "walkthrough": "At Cambridge University, a student placed in the first class in the final mathematics exams is given this title.",
+     "definitionFit": "The word means a person who disputes, and also a Cambridge student with first-class honours in mathematics."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "calculated"
+    }
    }
   },
   {
@@ -321,6 +1135,51 @@
    "clue": {
     "text": "Ask retreating Irish rebels for an African soldier",
     "enumeration": "6"
+   },
+   "solution": "ASKARI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an African soldier",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Ask",
+       "at": 0
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "retreating",
+         "at": 4,
+         "note": "retreating means moving backwards, so the letters are read in the opposite direction"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Irish rebels",
+         "at": 15,
+         "gives": "IRA",
+         "note": "the IRA is the Irish Republican Army"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Withdrawing Irish insurgents are asked to supply a fighter from Africa.",
+     "walkthrough": "The word comes from Arabic and Swahili, and was used of local troops serving the European colonial powers in East Africa.",
+     "definitionFit": "It was the name for a local soldier serving a colonial army in East Africa."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ask"
+    }
    }
   },
   {
@@ -334,6 +1193,40 @@
    "clue": {
     "text": "Airman's demand for evidence of approbation",
     "enumeration": "7"
+   },
+   "solution": "ACCLAIM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "evidence of approbation",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Airman's",
+       "at": 0,
+       "gives": "AC",
+       "note": "AC stands for aircraftman, the lowest rank in Britain's Royal Air Force"
+      },
+      {
+       "words": "demand",
+       "at": 9,
+       "gives": "CLAIM",
+       "note": "to claim something is to demand it as a right"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A flier insists on proof that people approve of him.",
+     "definitionFit": "Enthusiastic public praise shows that people approve."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "demand"
+    }
    }
   },
   {
@@ -347,6 +1240,60 @@
    "clue": {
     "text": "Shrewd exclamation in troubled waters",
     "enumeration": "6"
+   },
+   "solution": "ASTUTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shrewd",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "in tells you that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "troubled",
+         "at": 22,
+         "note": "troubled means disturbed, so the letters are stirred into a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "waters",
+         "at": 31,
+         "gives": "SEA",
+         "note": "the sea is a great body of water"
+        }
+       ]
+      },
+      {
+       "words": "exclamation",
+       "at": 7,
+       "gives": "TUT",
+       "note": "tut is a sound of disapproval or impatience"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone makes a canny remark during a difficult time.",
+     "walkthrough": "The word for 'waters' has to be found before it is rearranged, a step most modern setters avoid.",
+     "definitionFit": "Both adjectives describe someone quick to judge a situation to their own advantage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "waters"
+    }
    }
   },
   {
@@ -360,6 +1307,35 @@
    "clue": {
     "text": "It can lower peg after peg and still remain hard headed",
     "enumeration": "6"
+   },
+   "solution": "MALLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It can lower peg after peg and still remain hard headed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It can lower peg after peg and still remain hard headed",
+       "at": 0,
+       "note": "a peg is a drink of spirits, but also a tent pin that is driven down into the ground"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seasoned drinker downs one spirit after another without getting drunk.",
+     "walkthrough": "'Peg' is old British slang, especially in India, for a measure of spirits, and a hard-headed drinker holds it well. The pegs here secure a tent.",
+     "definitionFit": "It is a hammer with a solid head, used for knocking tent pegs into the ground."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "peg"
+    }
    }
   },
   {
@@ -373,6 +1349,35 @@
    "clue": {
     "text": "One must naturally expect him to finish the course behind the others",
     "enumeration": "6"
+   },
+   "solution": "CARVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One must naturally expect him to finish the course behind the others",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One must naturally expect him to finish the course behind the others",
+       "at": 0,
+       "note": "the course is part of a meal, and he serves everyone else before starting his own"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A slow runner is sure to come in last.",
+     "walkthrough": "'Course' suggests a racetrack, but it is the meat course at dinner.",
+     "definitionFit": "The person who slices the joint serves the other diners first, so is last to eat."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
    }
   },
   {
@@ -386,6 +1391,41 @@
    "clue": {
     "text": "Bent wire contraption that can give some indication of the current",
     "enumeration": "4"
+   },
+   "solution": "WEIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "contraption that can give some indication of the current",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Bent",
+       "at": 0,
+       "note": "bent means twisted out of shape, so the letters are twisted into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wire",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A twisted piece of metal is being used as an electrical meter.",
+     "walkthrough": "'Current' suggests electricity after 'wire', but it is the flow of a river.",
+     "definitionFit": "It is a low dam across a river, and it can be used to measure the flow of water."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "current"
+    }
    }
   },
   {
@@ -399,6 +1439,42 @@
    "clue": {
     "text": "Peer's hesitating answer to enquiry as to ownership of robe?",
     "enumeration": "6"
+   },
+   "solution": "ERMINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "robe",
+      "at": 55
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Peer's hesitating",
+       "at": 0,
+       "gives": "ER",
+       "note": "er is the sound of a speaker, here a lord, who hesitates"
+      },
+      {
+       "words": "answer to enquiry as to ownership of",
+       "at": 18,
+       "gives": "MINE",
+       "note": "mine is a reply to the question 'Whose is this?'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lord is unsure whether the robe he is being asked about belongs to him.",
+     "walkthrough": "Members of the House of Lords wear ceremonial robes trimmed with this white fur, so the peer is a further hint to the garment.",
+     "definitionFit": "The white winter fur of the stoat trims a peer's ceremonial garment and gives its name to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Peer's"
+    }
    }
   },
   {
@@ -412,6 +1488,40 @@
    "clue": {
     "text": "Spade ace led to flighty conduct",
     "enumeration": "8"
+   },
+   "solution": "ESCAPADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flighty conduct",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "led to",
+       "at": 10,
+       "note": "led to says that one thing turned into another, so the letters become something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Spade ace",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Playing a high card brought on some frivolous behaviour.",
+     "walkthrough": "The surface is a card table: in bridge, to lead is to play the first card of a trick.",
+     "definitionFit": "A wild or reckless adventure is a piece of irresponsible behaviour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "led"
+    }
    }
   },
   {
@@ -425,6 +1535,31 @@
    "clue": {
     "text": "Sufferings on account of those men in the docks?",
     "enumeration": "6"
+   },
+   "solution": "TRIALS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sufferings",
+      "at": 0,
+      "meaning": "hardships or ordeals that a person has to bear"
+     },
+     {
+      "text": "on account of those men in the docks",
+      "at": 11,
+      "meaning": "the docks are the enclosures in court where accused people stand, so this is what is held because of them"
+     }
+    ],
+    "explanation": {
+     "surface": "Hardship is being blamed on the workers at the port.",
+     "walkthrough": "'Men in the docks' suggests dockers, perhaps on strike; the dock here is where a prisoner stands in a criminal court.",
+     "definitionFit": "Ordeals are hardships to be endured, and court hearings are held because someone stands accused."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "docks"
+    }
    }
   },
   {
@@ -438,6 +1573,36 @@
    "clue": {
     "text": "It might be wise to put it on after a strenuous tug-of-war",
     "enumeration": "8"
+   },
+   "solution": "PULLOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It might be wise to put it on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "PULL OVER",
+     "parts": [
+      {
+       "words": "after a strenuous tug-of-war",
+       "at": 30,
+       "note": "a tug-of-war is one long heave on a rope, and after it that heave has finished"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Competitors in a rope contest are advised to wrap up warmly afterwards.",
+     "walkthrough": "Outside Britain this garment is more often called a sweater.",
+     "definitionFit": "It is a knitted garment that keeps you warm, sensible to wear when you are cooling down."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "after"
+    }
    }
   },
   {
@@ -451,6 +1616,41 @@
    "clue": {
     "text": "It was surely in evidence when the wicked ogre was destroyed",
     "enumeration": "4"
+   },
+   "solution": "GORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It was surely in evidence when the wicked ogre was destroyed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "destroyed",
+       "at": 51,
+       "note": "destroyed means broken up, so the letters are left in a different arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ogre",
+       "at": 42
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A fairy-tale monster meets a messy end.",
+     "walkthrough": "The whole clue describes the answer, while two of its words also supply the letters.",
+     "definitionFit": "Blood that has been shed would be plain to see at a monster's violent death."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "destroyed"
+    }
    }
   },
   {
@@ -464,6 +1664,35 @@
    "clue": {
     "text": "This fellow should work like Trojan",
     "enumeration": "6"
+   },
+   "solution": "HECTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This fellow should work like Trojan",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This fellow should work like Trojan",
+       "at": 0,
+       "note": "to work like a Trojan is to work very hard, but this fellow really was a man of Troy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man is expected to put in a lot of hard work.",
+     "walkthrough": "The idiom is taken literally: look for a famous warrior of Troy.",
+     "definitionFit": "In Homer's Iliad he is the prince who leads the defence of Troy."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Trojan"
+    }
    }
   }
  ]
