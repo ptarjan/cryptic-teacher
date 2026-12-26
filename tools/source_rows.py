@@ -26,8 +26,6 @@ from puzzle_paths import puzzle_files, puzzle_path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-ROOT = Path(__file__).resolve().parent.parent
-
 
 def load_source_table(name):
     """{(puzzle id, entry id): (served, corrected, why)} from tools/data/<name>.json

@@ -8637,7 +8637,7 @@ f.read_puzzle = fake_read
 f.input_hash = lambda d: "h"
 f.held_numbers = lambda series="times": set()
 fetch_puzzle.puzzle_path = lambda series, n: Path(os.environ["TMP"]) / "corpus" / f"times-{n}.json"
-fetch_puzzle.write_puzzle_file = lambda path, puzzle, generator: wrote.append(path.parent.name + "/" + path.name)
+puzzle_write.write_puzzle_file = fetch_puzzle.write_puzzle_file = lambda path, puzzle, generator: wrote.append(path.parent.name + "/" + path.name)
 rows = f.run(cache=ed_dir.parent.parent, puzzles=Path(os.environ["TMP"]) / "unfiled",
              source=Path(os.environ["TMP"]) / "src", out=open(os.devnull, "w"))
 check("run files the complete puzzle in the corpus and the one with a blank clue in --out",
@@ -8654,7 +8654,7 @@ def failing_write(path, puzzle, generator):
         raise ValueError("times-18179 22-down: definition 'x' is not in the clue ''")
     wrote.append(path.parent.name + "/" + path.name)
 wrote.clear()
-fetch_puzzle.write_puzzle_file = failing_write
+puzzle_write.write_puzzle_file = fetch_puzzle.write_puzzle_file = failing_write
 summary, logged = io.StringIO(), io.StringIO()
 with contextlib.redirect_stderr(logged):  # the run logs the expected traceback: kept out of the passing output
     rows = f.run(cache=ed_dir.parent.parent, puzzles=Path(os.environ["TMP"]) / "unfiled",
@@ -8728,6 +8728,7 @@ check("without it, every due Gale edition is read, the never-read latest laid ou
       ["1987-06-01", "1987-03-04"], read)
 (f.edition_dirs, f.scan, f.read_puzzle, f.input_hash, f.held_numbers,
  fetch_puzzle.puzzle_path, fetch_puzzle.write_puzzle_file) = saved
+puzzle_write.write_puzzle_file = fetch_puzzle.write_puzzle_file
 check("unsettled: an unscanned edition holds back itself and the SOLUTION_DAYS before it, not after",
       ["1990-01-01_1", "1990-01-02_2"], sorted(d.name for d in f.unsettled(eds, [eds[1]])))
 check("unsettled: an edition the scan of a dir dated SOLUTION_DAYS later still holds back; one day more does not",

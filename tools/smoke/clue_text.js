@@ -98,8 +98,8 @@ const listing = () => listed || (listed = T.FULL
     + "clue apart from an unwritten one, same as app.js");
 
   // Both renderers, and the re-fetch that would otherwise drop the note.
-  const fetcher = fs.readFileSync(path.join(ROOT, "tools", "fetch_puzzle.py"), "utf8");
-  ["app.js", "the page builder", "tools/fetch_puzzle.py"].forEach((f, i) => {
+  const fetcher = fs.readFileSync(path.join(ROOT, "tools", "puzzle_write.py"), "utf8");
+  ["app.js", "the page builder", "tools/puzzle_write.py"].forEach((f, i) => {
     assert(/missingNote/.test([src, seo, fetcher][i]),
       `${f} drops clue.missingNote — a blank clue still has a reason it gives its `
       + "answer, and only a person can write it, so nothing may silently discard it");
