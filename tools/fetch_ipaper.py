@@ -19,17 +19,29 @@ register before playing; the data does not.
 
 The bundle holds every game of the day; the cryptic is gameId 1063. Each clue
 carries its number, 1-based row and column, text, enumeration and answer. It
-carries no puzzle number and no setter, so:
+carries no puzzle number, and names the setter ("creator") only from late
+December 2026, so:
 
 - the number is counted from series.py's knownIssue at six a week
   (series.counted_issue), and
 - fifteensquared's post for the puzzle, when there is one, is the authority on
-  both: its title prints "The i Paper Cryptic Crossword 4934 by eimi". A post
+  both: its title prints "The i Paper Cryptic Crossword 4934 by eimi", or
+  "The i Paper 4,955 / Eccles". A post
   is matched to a puzzle by its answers, not its date: the post prints every
   answer, so one that carries most of this grid's is this puzzle's write-up.
   Where the post's number differs from the count, the post wins and the run
-  says so. Until a post exists the setter is left empty, and each --latest run
-  re-asks for the recent puzzles that still have none.
+  says so. With neither a post nor a creator the setter is left empty, and each
+  --latest run re-asks for the recent puzzles that still have none.
+
+The feed can leave one light's answer blank. The puzzle files with that light
+unanswered, and --latest re-asks until the feed prints it.
+
+The feed can also give an answer that runs over two lights as the first light
+alone, with the whole count. The second light is then recovered from the grid
+(split_linked) and the two are filed as a linked group.
+
+A day that cannot be filed does not hold the others: --latest files the rest,
+reports it and exits 1.
 
 Days before 2026-11-28 are reprints of old Independent puzzles (Friday 27
 November is Independent No 11,355), held under "independent", and are never
@@ -47,8 +59,9 @@ from zoneinfo import ZoneInfo
 from validate_base import letters  # an answer's A-Z, accents folded
 import enumeration  # a clue's printed counts; tools/enumeration.py
 import fetch_common  # the command line the daily fetchers share
-from fetch_puzzle import (flatten_clue, http_bytes, merge_annotations, puzzle_files, puzzle_path,
-                          read_puzzle_file, separators, write_puzzle_file)
+from reconstruct_grid import grid_of, light_cells, lights_from_grid, lights_of
+from fetch_puzzle import (flatten_clue, http_bytes, merge_annotations, puzzle_files, puzzle_is_solved,
+                          puzzle_path, read_puzzle_file, separators, write_puzzle_file)
 import series as series_meta
 
 SERIES = "ipaper"
@@ -60,11 +73,14 @@ FIRST_DAY = date(2026, 11, 28)
 #: fifteensquared's "The i Paper" category.
 POSTS = ("https://fifteensquared.net/wp-json/wp/v2/posts?categories=358&per_page=100"
          "&_fields=id,date,link,title,content&after={after}T00:00:00")
-TITLE = re.compile(r"(\d[\d,]*)\s+by\s+(.+?)\s*$")
+TITLE = re.compile(r"(\d[\d,]*)\s*(?:\bby\b|/)\s*(.+?)\s*$")
 #: Share of the grid's answers a post must print to be this puzzle's write-up.
 MATCH_SHARE = 0.6
 #: How far back --latest looks, for a missed day and for a setter still unnamed.
 LOOKBACK_DAYS = 14
+#: How many of the newest days --latest asks again even when complete: the blog's
+#: post, which can correct the counted number, goes up hours after the puzzle.
+RECHECK_DAYS = 3
 GENERATOR = "tools/fetch_ipaper.py"
 
 
@@ -94,12 +110,14 @@ def blog_naming(data, posts):
 
 
 def entry(clue, direction):
-    """One feed clue as an entry. The feed gives each light whole, so a clue's
-    enumeration must account for exactly its own cells."""
+    """One feed clue as an entry. A clue's enumeration must account for exactly
+    its answer (split_linked moves what belongs to a second light). An answer the feed left
+    blank is None, and the enumeration gives the light's length."""
     answer = letters(clue["answer"])
     fmt = re.sub(r"\s+", "", clue["len"])
     counts = [int(n) for n in re.findall(r"\d+", fmt)]
-    if sum(counts) != len(answer):
+    length = len(answer) or sum(counts)
+    if not length or sum(counts) != length:
         raise ValueError(f"{clue['nb']} {direction}: enumeration ({fmt}) does not fit "
                          f"{answer!r}; a linked clue this fetcher does not read yet")
     text, italics = flatten_clue(clue["question"].strip())
@@ -107,11 +125,66 @@ def entry(clue, direction):
         "number": int(clue["nb"]),
         "direction": direction,
         "position": {"x": int(clue["c"]) - 1, "y": int(clue["r"]) - 1},
-        "length": len(answer),
-        "clue": enumeration.clue(f"{text} ({fmt})", separators=separators(fmt, [len(answer)])[0],
+        "length": length,
+        "clue": enumeration.clue(f"{text} ({fmt})", separators=separators(fmt, [length])[0],
                                  italics=italics),
-        "solution": answer,
+        "solution": answer or None,
     }
+
+
+def split_linked(entries, dimensions):
+    """`entries` with a linked answer the feed gave as one light split over its
+    two. Taken only when the lights as given do not number as their own grid
+    does, and exactly one split does: the grid is the other lights plus their
+    half-turn, the first light ends where that grid ends it, and the rest of
+    the count is a light there that has no clue. Anything else is returned as
+    it came, for the writer's numbering check to refuse."""
+    def puzzle(lights):
+        return {"dimensions": dimensions, "entries": lights}
+
+    def numbered(lights):
+        return sorted(lights_from_grid(grid_of(puzzle(lights)))) == sorted(lights_of(puzzle(lights)))
+
+    def start(e):
+        return (e["position"]["y"], e["position"]["x"]), e["direction"]
+
+    if numbered(entries):
+        return entries
+    found = []
+    for lead in entries:
+        others = [e for e in entries if e is not lead]
+        white = grid_of(puzzle(others))
+        turned = tuple("".join("." if "." in pair else "#" for pair in zip(row, mirror[::-1]))
+                       for row, mirror in zip(white, white[::-1]))
+        lights = light_cells(turned)
+        at = {(cells[0], direction): (number, cells) for (number, direction), cells in lights.items()}
+        head = at.get(start(lead))
+        if head is None:
+            continue
+        first = len(head[1])
+        rest = lead["length"] - first
+        if rest < 2:
+            continue
+        taken = {start(e) for e in entries}
+        fmt = lead["clue"]["enumeration"]
+        answer = lead["solution"] or ""
+        for (cell, direction), (number, cells) in at.items():
+            if len(cells) != rest or (cell, direction) in taken:
+                continue
+            breaks = separators(fmt, [first, rest])
+            group = [f"{lead['number']}-{lead['direction']}", f"{number}-{direction}"]
+            clue = {k: v for k, v in lead["clue"].items() if k != "separators"}
+            if breaks[0]:
+                clue["separators"] = breaks[0]
+            head_entry = {**lead, "length": first, "clue": clue, "group": group,
+                          "solution": answer[:first] or None}
+            tail = {"number": number, "direction": direction,
+                    "position": {"x": cell[1], "y": cell[0]}, "length": rest,
+                    "clue": enumeration.clue(f"See {lead['number']}", separators=breaks[1]),
+                    "solution": answer[first:] or None}
+            if numbered(others + [head_entry, tail]):
+                found.append(others + [head_entry, tail])
+    return found[0] if len(found) == 1 else entries
 
 
 def convert(bundle, day, posts=()):
@@ -121,7 +194,7 @@ def convert(bundle, day, posts=()):
     counted = series_meta.counted_issue(SERIES, day)
     if data is None or counted is None or day < FIRST_DAY:
         return None
-    number, setter, blog = counted, None, None
+    number, setter, blog = counted, (data.get("creator") or "").strip() or None, None
     named = blog_naming(data, posts)
     if named:
         number, setter, blog = named
@@ -130,6 +203,7 @@ def convert(bundle, day, posts=()):
                   f"No {counted:,}; filing the blog's number ({blog})")
     entries = ([entry(c, "across") for c in data["hor"]]
                + [entry(c, "down") for c in data["ver"]])
+    entries = split_linked(entries, {"cols": int(data["cols"]), "rows": int(data["rows"])})
     entries.sort(key=lambda e: (e["position"]["y"], e["position"]["x"], e["direction"]))
     return {
         "id": series_meta.puzzle_id(SERIES, number),
@@ -168,22 +242,33 @@ def held_by_day():
     return out
 
 
+def incomplete(puzzle):
+    """Does a held puzzle still lack its setter or the paper's own answers?"""
+    return not puzzle.get("setter") or fetch_common.needs_answers(puzzle)
+
+
 def file_day(day, posts, held):
-    """File one day if it is new, or if the blog now names what the file
-    lacks. Returns the id written, or None."""
-    puzzle = convert(fetch_bundle(day), day, posts)
+    """File one day if it is new, or if a source now has the setter or the
+    answers the file lacks. Returns the id written, or None."""
+    bundle = fetch_bundle(day)
+    puzzle = convert(bundle, day, posts)
     if puzzle is None:
         return None
     old = held.get(day)
     if old is not None:
         before = read_puzzle_file(old)
-        if before.get("setter") or not puzzle["setter"]:
+        named = puzzle["setter"] and not before.get("setter")
+        answered = puzzle_is_solved(puzzle) and fetch_common.needs_answers(before)
+        renumbered = puzzle["id"] != before["id"] and blog_naming(game(bundle), posts)
+        if not (named or answered or renumbered):
             return None
+        puzzle["setter"] = puzzle["setter"] or before.get("setter")
         merge_annotations(puzzle, before)
         if before["id"] != puzzle["id"]:
             print(f"renumbered {before['id']} -> {puzzle['id']} ({day}): the blog's number")
-            old.unlink()
     write_puzzle_file(puzzle_path(SERIES, puzzle["number"]), puzzle, generator=GENERATOR)
+    if old is not None and before["id"] != puzzle["id"]:
+        old.unlink()  # only once the new number is on disk
     print(("refreshed " if old else "fetched ") + f"{puzzle['id']} ({day}, "
           f"setter {puzzle['setter'] or 'not yet named'})")
     return puzzle["id"]
@@ -191,26 +276,39 @@ def file_day(day, posts, held):
 
 def latest():
     """Every printing day from LOOKBACK_DAYS ago to today not yet held, plus
-    held days whose setter is still unnamed. The ids written."""
+    held days still short of a setter or an answer and the last RECHECK_DAYS,
+    whose number the blog may yet correct. (ids written, days that failed)."""
     today = uk_today()
     start = max(FIRST_DAY, today - timedelta(days=LOOKBACK_DAYS))
     held = held_by_day()
     days = [start + timedelta(days=i) for i in range((today - start).days + 1)]
     days = [d for d in days if series_meta.counted_issue(SERIES, d) is not None
-            and (d not in held or not read_puzzle_file(held[d]).get("setter"))]
+            and (d not in held or (today - d).days < RECHECK_DAYS
+                 or incomplete(read_puzzle_file(held[d])))]
+    written, failed = [], []
     if not days:
-        return []
+        return written, failed
     posts = fetch_posts(days[0] - timedelta(days=1))
-    return [pid for d in days if (pid := file_day(d, posts, held))]
+    for d in days:
+        try:
+            if pid := file_day(d, posts, held):
+                written.append(pid)
+        except Exception as err:  # one bad day is reported, not the run's end
+            print(f"FAILED {d}: {type(err).__name__}: {err}")
+            failed.append(d)
+    return written, failed
 
 
 def latest_command():
-    written = latest()
+    written, failed = latest()
+    for pid in written:
+        print(pid)
+    if failed:
+        print("could not file: " + ", ".join(d.isoformat() for d in failed))
+        return 1
     if not written:
         print("up-to-date ipaper")
         return 3
-    for pid in written:
-        print(pid)
     return 0
 
 

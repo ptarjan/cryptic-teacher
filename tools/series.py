@@ -133,6 +133,8 @@ SERIES = {
         "badge": "i paper",
         "issuesPerWeek": 6,
         "knownIssue": [4934, "2026-11-28"],
+        # No paper on Christmas Day, so no number is used up.
+        "noIssueOn": ["12-25"],
         # The first original puzzle; the i's earlier numbers were reprints
         # of old Independent ones, held under "independent".
         "firstIssue": 4934,
@@ -920,15 +922,19 @@ def counted_issue(series, day):
     """The number an issuesPerWeek series is due to print on `day`, counted
     from its knownIssue, or None: for any other series, and on a day it does
     not print. Six a week is Monday to Saturday, seven every day, one the
-    weekday of the known issue. A count, not the paper's word: a source that
+    weekday of the known issue, less the "MM-DD" days in noIssueOn. A count, not the paper's word: a source that
     prints the number wins over it."""
     m = meta(series)
     if "issuesPerWeek" not in m or "knownIssue" not in m:
         return None
     known, on = m["knownIssue"][0], datetime.date.fromisoformat(m["knownIssue"][1])
     per_week = m["issuesPerWeek"]
-    prints = {7: lambda d: True, 6: lambda d: d.weekday() != 6,
-              1: lambda d: d.weekday() == on.weekday()}[per_week]
+    on_weekday = {7: lambda d: True, 6: lambda d: d.weekday() != 6,
+                  1: lambda d: d.weekday() == on.weekday()}[per_week]
+    no_issue = m.get("noIssueOn", ())
+
+    def prints(d):
+        return on_weekday(d) and f"{d:%m-%d}" not in no_issue
     if not prints(day):
         return None
     lo, hi = sorted((on, day))

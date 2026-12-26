@@ -339,6 +339,21 @@ check("ipaper one date", run(ip, "2026-11-28"), (0, ["nothing to file for 2026-1
 check("ipaper --check", run(ip, "--check"), (0, ["feed ok: 2026-11-28, 28 clues"]))
 check("ipaper --help", run(ip, "--help")[0], 0)
 
+
+def bundle_but_the_first_day(day):
+    if day == date(2026, 11, 28):
+        raise ValueError("boom")
+    return BUNDLE
+
+
+ipaper = Path(tempfile.mkdtemp())
+ip.uk_today = lambda: date(2026, 11, 30)
+ip.fetch_bundle = bundle_but_the_first_day
+ip.fetch_posts = lambda since: []
+check("ipaper --latest, one bad day", run(ip, "--latest"),
+      (1, ["FAILED 2026-11-28: ValueError: boom", "fetched ipaper-4935 (2026-11-30, setter not yet named)",
+           "ipaper-4935", "could not file: 2026-11-28"]))
+
 # ---------- Metro ----------
 
 metro = Path(tempfile.mkdtemp())

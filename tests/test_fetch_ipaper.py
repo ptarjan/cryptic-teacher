@@ -42,6 +42,9 @@ check("the Monday after", series.counted_issue("ipaper", date(2026, 11, 30)), 49
 check("a week on", series.counted_issue("ipaper", date(2026, 12, 5)), 4940)
 check("the day before", series.counted_issue("ipaper", date(2026, 11, 27)), 4933)
 
+check("Christmas Day prints none", series.counted_issue("ipaper", date(2026, 12, 25)), None)
+check("Boxing Day follows Christmas Eve", series.counted_issue("ipaper", date(2026, 12, 26)), 4957)
+
 # No post: the count, no setter.
 p = fi.convert(BUNDLE, DAY)
 check("id on the count", p["id"], "ipaper-4934")
@@ -65,6 +68,42 @@ check("blog number wins", p["id"], "ipaper-4936")
 p = fi.convert(BUNDLE, DAY, [post("The i Paper Cryptic Crossword 4935 by Phi",
                                   ["AGENT", "DECODED", "ANYOLDHOW"])])
 check("another grid's post ignored", (p["id"], p["setter"]), ("ipaper-4934", None))
+
+p = fi.convert(BUNDLE, DAY, [post("The i Paper 4,934/Eccles", ANSWERS)])
+check("a slash title names the setter", (p["id"], p["setter"]), ("ipaper-4934", "Eccles"))
+
+# The feed's own creator is the setter until a post says otherwise.
+named = json.loads(json.dumps(BUNDLE))
+fi.game(named)["creator"] = "Nimrod"
+check("feed creator", fi.convert(named, DAY)["setter"], "Nimrod")
+check("post over creator", fi.convert(named, DAY, [post("The i Paper 4934 by eimi", ANSWERS)])["setter"], "eimi")
+
+# An answer the feed left blank files unanswered, at its enumeration's length.
+blank = json.loads(json.dumps(BUNDLE))
+fi.game(blank)["hor"][0]["answer"] = ""
+light = next(e for e in fi.convert(blank, DAY)["entries"] if e["number"] == 1 and e["direction"] == "across")
+check("blank answer", (light["solution"], light["length"]), (None, 15))
+
+# A linked answer the feed gives as its first light alone, with the whole count:
+# the second light comes back from the grid's symmetry, answered or not.
+across = fi.game(BUNDLE)["hor"]
+i, first, second = next(
+    (i, a, b) for i, a in enumerate(across) for b in across[i + 1:i + 2]
+    if a["r"] == b["r"] and int(a["r"]) != (int(fi.game(BUNDLE)["rows"]) + 1) // 2
+    and int(a["c"]) + len(fi.letters(a["answer"])) + 1 == int(b["c"]))
+words = [fi.letters(first["answer"]), fi.letters(second["answer"])]
+for answer in ("", words[0] + words[1]):
+    linked = json.loads(json.dumps(BUNDLE))
+    fi.game(linked)["hor"][i].update(answer=answer, len=str(len(words[0] + words[1])))
+    del fi.game(linked)["hor"][i + 1]
+    p = fi.convert(linked, DAY)
+    by_id = {f"{e['number']}-{e['direction']}": e for e in p["entries"]}
+    ids = [f"{c['nb']}-across" for c in (first, second)]
+    head, tail = (by_id.get(k, {}) for k in ids)
+    check("linked group", head.get("group"), ids)
+    check("linked lengths", [head.get("length"), tail.get("length")], [len(w) for w in words])
+    check("linked pointer", tail.get("clue", {}).get("text"), f"See {first['nb']}")
+    check("linked answers", [head.get("solution"), tail.get("solution")], words if answer else [None, None])
 
 # Sundays and the reprint days before the switch are not filed.
 check("Sunday skipped", fi.convert(BUNDLE, date(2026, 11, 29)), None)
