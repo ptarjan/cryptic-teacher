@@ -1,5 +1,5 @@
 set -uo pipefail
-base=$(git rev-parse HEAD~2)   # master before the refactor
+base=c0a5d6d846aae93b044e4ae6b2f76f08caa2dfc5   # master before the refactor
 head=$(git rev-parse HEAD)
 tools3="tools/prereset_plan.py tools/weekly_usage.py tools/solutions_wanted.py"
 rc=0
