@@ -1,6 +1,5 @@
 """GARBLED_LINE: the blank-reason shapes garbled_blank takes, and the reason's verdict test."""
 import importlib.util
-import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -13,14 +12,8 @@ if __name__ == "__main__":
         "gl", Path(__file__).parent.parent / "tools" / "reasons" / "20261225_2359_garbled_line.py")
     gl = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(gl)
-    # The same pattern as file_archive_org_puzzles.GARBLED_WHY (importing that module is heavy).
-    src = (Path(__file__).parent.parent / "tools" / "file_archive_org_puzzles.py").read_text()
-    pat = re.compile(re.search(r'^GARBLED_WHY = re\.compile\(r"(.*)"\)$', src, re.M).group(1))
-
-    kind = re.compile(re.search(r'^GARBLED_KIND_WHY = re\.compile\(r"(.*)"\)$', src, re.M).group(1))
-
-    def shaped(why):
-        return bool(pat.match(str(why or ""))) or bool(kind.match(str(why or "")))
+    import file_archive_org_puzzles as fa
+    shaped, kind = fa.garbled_blank, fa.garbled_kind
 
     for why in ("'bk': not a word", "both read 'bk', not a word", "'l0ve': a digit inside a word", "\"it's\": a stray letter",
                 "'Mc': a letter lost from a name"):
@@ -28,8 +21,8 @@ if __name__ == "__main__":
     # GARBLED_KIND: the vote's lone word, a bracket never paired, an opening lost.
     for why in ("no other reading has 'sma'", "no other reading has \"Queen's\"", "holds a bracket it never pairs: 'ds required.)'",
                 "starts mid-clue"):
-        assert shaped(why) and kind.match(why), why
-    assert not kind.match("'bk': not a word") and not kind.match("both read 'bk', not a word")
+        assert shaped(why) and kind(why), why
+    assert not kind("'bk': not a word") and not kind("both read 'bk', not a word")
     for why in ("no reading laid a clue on it", "its count does not fill the light", "readings differ: a / b",
                 "holds a clue number and text: '4 Tom'", "glued: holds a run of 6 words or more of 3-down's clue",
                 "the same clue as 4-down", "another clue's number inside it", "starts mid-clue and more", "no other reading has"):

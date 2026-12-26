@@ -57,9 +57,43 @@ laptop_hold.add([laptop_hold.key(unit)], 0.1, hold, now=1000)
 check("add never cuts a hold short", 1000 + 3600, laptop_hold.load(hold)[laptop_hold.key(unit)])
 laptop_hold.release([laptop_hold.key(unit)], hold, now=1000)
 check("release drops it", {}, laptop_hold.load(hold))
-src = (REPO / "tools" / "rank_picker.py").read_text()  # the walk is _RankPicker's, moved out of edition_queue.py
-check("the queue's walk asks the hold before it starts a unit", True,
-      "if laptop_hold.held(u):" in src and src.index("if laptop_hold.held(u):") > src.index("def walk(self):"))
+
+
+def walked(units, held):
+    """(the first unit the queue's walk weighs for a start, how many it marks tried) with `held` on the laptop's list: the walk of
+    edition_queue's own loop, ended at the first unit it weighs."""
+    import edition_queue as eq
+
+    class Weighed(Exception):
+        pass
+
+    class Walk(eq._Dispatch):
+        def __init__(self):
+            keys = [eq.key_of(u) for u in units]
+            self.queue, self.qkeys, self.qslots, self.fill = units, keys, ["read"] * len(units), []
+            self.last_of, self.free, self.pools, self.tried = {"read": len(units)}, {"read": 1}, {"read": 1}, set()
+            self.may_start, self.skip_walk, self.overruns = (lambda: True), False, {}
+            self.media = types.SimpleNamespace(held=lambda: False)
+
+        def hint_picks(self):
+            return []
+
+        def trial_pass(self, u):
+            raise Weighed(u["rel"])
+    walk, real = Walk(), laptop_hold.held
+    laptop_hold.held = lambda u, *a, **k: u in held
+    try:
+        walk.walk()
+        return None, len(walk.tried)
+    except Weighed as got:
+        return got.args[0], len(walk.tried)
+    finally:
+        laptop_hold.held = real
+
+
+check("the queue's walk asks the hold before it starts a unit: a held one is passed over, and not asked again this pass",
+      [(unit["rel"], 0), (other["rel"], 1), (None, 2)],
+      [walked([unit, other], held) for held in ([], [unit], [unit, other])])
 
 # ---- request and result files
 data = lo.dump({"key": "k"}, b"payload")
@@ -775,8 +809,20 @@ def pool_tests():
         rc3 = lo.main(["fail", str(d / "svc" / "read_gone.req"), "--out", str(res), "--why", "x"])
     check("fail: a request that cannot be read is still answered, by its file name", (0, True), (rc3, (res / "read_gone.result").exists()))
     # a `one` killed midway: its result is written last, by rename, so there is none and the page can be run again
-    import inspect
-    check("one writes a result only through write_atomic", True, all("write_atomic" in l for l in inspect.getsource(lo.cmd_one).splitlines() if '.result"' in l))
+    one_prog = ("import os, signal, sys, types\nsys.path.insert(0, sys.argv[1])\nimport laptop_ocr as lo, ocr_remote\n"
+                "lo.expectations = lambda paper=None: {}\nlo.mismatch = lambda *a: None\nlo.restore_images = lambda tar, *a: tar\n"
+                "ocr_remote._scan_there = lambda tar, rel: ({'found': 1}, b'crops')\n"
+                "if sys.argv[4] == 'kill':\n    os.replace = lambda *a: os.kill(os.getpid(), signal.SIGKILL)\n"
+                "sys.exit(lo.cmd_one(types.SimpleNamespace(req=sys.argv[2], out=sys.argv[3], share='none', no_late=True)))\n")
+    onereq, oneout = d / "one_k.req", d / "one_out"
+    onereq.write_bytes(lo.dump({"key": "one_k", "kind": "scan", "rel": "r", "paper": "times", "expect": {}, "images": []}, b"tar"))
+    oneout.mkdir()
+    ones = []
+    for how in ("kill", "go"):
+        r_ = sp_.run([sys.executable, "-I", "-c", one_prog, str(REPO / "tools"), str(onereq), str(oneout), how], capture_output=True, text=True)
+        whole_ = (oneout / "one_k.result").exists() and lo.load(oneout / "one_k.result")[1]
+        ones.append((r_.returncode, whole_) if r_.returncode in (0, -9) else r_.stderr[-600:])
+    check("one killed as it puts its result in place leaves none; run again it leaves a whole one", [(-9, False), (0, b"crops")], ones)
     killdir = d / "killed"
     killdir.mkdir()
     prog = ("import os, signal, sys\nsys.path.insert(0, sys.argv[1])\nimport laptop_ocr as lo\n"

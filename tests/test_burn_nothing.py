@@ -8,7 +8,6 @@
 # start, five paid runs, the same "nothing to change" each time. tools/burn_nothing.py classes the sessions;
 # tools/asked_nothing.py remembers an answered ask against its inputs.
 import datetime
-import inspect
 import json
 import os
 import pathlib
@@ -150,8 +149,26 @@ check(pz["entries"][1]["annotation"]["features"], {"aptDefinition": True}, "a bl
 check(empty_features.mend(pz), [], "written once")
 
 # ---- rushing raises parallelism only -------------------------------------------------------------------------
+from unittest import mock
 import prereset_plan
-check("rush" in inspect.getsource(prereset_plan.backlog).lower(), False,
+
+
+class Tripped:
+    """Stands in for each of the plan's names about rushing: any use of it raises."""
+    def _use(self, *a, **k):
+        raise AssertionError("the queue's selection asked about rushing")
+    __call__ = __getattr__ = __fspath__ = __rtruediv__ = __eq__ = __bool__ = __str__ = __format__ = _use
+
+
+rush_names = [n for n in vars(prereset_plan) if "rush" in n.lower()]
+rows, *held_out = prereset_plan.BACKLOG_CASES[0][:4]
+queued = [p["id"] for p in prereset_plan.backlog(rows, *held_out)]
+with mock.patch.multiple(prereset_plan, **{n: Tripped() for n in rush_names}):
+    try:
+        rushed = [p["id"] for p in prereset_plan.backlog(rows, *held_out)]
+    except AssertionError as err:
+        rushed = str(err)
+check((bool(queued), "rush_active" in rush_names, rushed), (True, True, queued),
       "the queue's selection (backlog) takes no rush input: rushing does not lower the bar for what is queued")
 
 sys.exit(1 if fails else (print("BURN NOTHING PASSED") or 0))

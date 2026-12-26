@@ -42,14 +42,21 @@ check("a new key is no new puzzle", [(u.key, u.tag) for u in du.plan(Ledger(), 0
 
 # Every live series is fetched: the slow ones on their own cadence, each a
 # tools/<tool>.py whose --latest daily_update.sh's unit_fetch runs.
+def takes_latest(tool):
+    """Whether tools/<tool>.py's own help offers --latest."""
+    said = subprocess.run([sys.executable, f"tools/{tool}.py", "--help"], capture_output=True, text=True)
+    return said.returncode == 0 and "--latest" in said.stdout
+
+
 for f in du.SLOW_FETCHERS:
     check(f"fetch:{f} is planned", f"fetch:{f}" in keys, True)
     check(f"tools/{f}.py exists", os.path.exists(f"tools/{f}.py"), True)
-    check(f"tools/{f}.py takes --latest", os.path.exists(f"tools/{f}.py") and "--latest" in open(f"tools/{f}.py").read(), True)
+    check(f"tools/{f}.py takes --latest", takes_latest(f), True)
 # The TLS's newest issue is looked for in CI, beside its backfill, and not here.
 check("fetch:tls_puzzles is not planned locally", "fetch:tls_puzzles" in keys, False)
 check("tls-backfill.yml runs tls_puzzles --latest",
       "tools/tls_puzzles.py --latest" in expanded("tls-backfill.yml"), True)
+check("and tools/tls_puzzles.py takes it", takes_latest("tls_puzzles"), True)
 # The steps .github/workflows/daily-units.yml took over (2026-11-15) run there and
 # nowhere in daily_update.sh, so none runs twice.
 units_yml = expanded("daily-units.yml")

@@ -545,8 +545,32 @@ os.environ["CT_AUTO_RELOAD"] = "0"
 assert gf.main(["--only", "TGRH"]) == 0 and _asked == [{"TGRH"}, {"TGRH"}], _asked
 gf.run, gf.plan, gf.learned, gf.in_window, gf.gale_docs.compact = _kept[:5]
 os.environ.pop("CT_AUTO_RELOAD") if _kept[5] is None else os.environ.update(CT_AUTO_RELOAD=_kept[5])
-_sh = Path("gale_fetch.sh").read_text()
-assert 'python3 tools/gale_fetch.py "$@"' in _sh and '"$PWD/tools/gale_fetch.sh" "$@"' in _sh, "a reload drops the flags"
+
+
+def shell_runs(*flags):
+    """What tools/gale_fetch.sh asks of tools/gale_fetch.py when its first run ends to be reloaded (rc 75), and the exit status."""
+    import subprocess
+    with tempfile.TemporaryDirectory() as tmp:
+        tree, bin_ = Path(tmp) / "tree", Path(tmp) / "bin"
+        (tree / "tools").mkdir(parents=True)
+        bin_.mkdir()
+        shutil.copy("gale_fetch.sh", tree / "tools")
+        (tree / "tools" / "nightly_worktree.sh").write_text("")
+        (bin_ / "git").write_text("#!/bin/sh\nexit 0\n")
+        (bin_ / "python3").write_text(f"""#!/bin/sh
+[ "$1" = tools/gale_fetch.py ] || exit 0
+echo "$*" >> {tmp}/runs
+[ "$(wc -l < {tmp}/runs)" -gt 1 ] || exit 75
+exit 3
+""")
+        for f in bin_.iterdir():
+            f.chmod(0o755)
+        done = subprocess.run(["bash", "tools/gale_fetch.sh", *flags], cwd=tree, capture_output=True, text=True, timeout=60,
+                              env={**os.environ, "PATH": f"{bin_}:{os.environ['PATH']}"})
+        return (Path(tmp) / "runs").read_text().splitlines(), done.returncode
+
+
+assert shell_runs("--only", "TGRH") == (["tools/gale_fetch.py --only TGRH"] * 2, 3), "a reload drops the flags"
 # The Listener's rows come after the Times' and before the other papers',
 # each with its number and whether it is the report; a report is cached
 # under its own key, and one got is left out.

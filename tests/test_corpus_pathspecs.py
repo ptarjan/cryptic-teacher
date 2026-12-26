@@ -59,10 +59,64 @@ finally:
     import shutil
     shutil.rmtree(tmp, ignore_errors=True)
 
-# Every fetcher that reindexes after filing does it incrementally.
+# Every fetcher that reindexes after filing does it incrementally: each way it files a puzzle is run with the
+# fetch itself stubbed to say one arrived, and which of the two reindexers it called is noted.
+import importlib
+from unittest import mock
+import fetch_puzzle
+
+PUZZLES = Path(tempfile.mkdtemp())
+
+def stubbed(m, **names):
+    mock.patch.multiple(m, **names).start()   # reindexed() stops it
+
+
+def independent_day(m):
+    stubbed(m, fetch_day=lambda *a, **k: True)
+    m.one_date(["260101"])
+
+
+def telegraph_holes(m):
+    stubbed(m, calendar=lambda years: [], holes=lambda rows: [("telegraph", 1, "2026-01-01", "v", "s")],
+            blog_setters=dict, fetch=lambda *a, **k: (True, None))
+    m.main(["--holes", "1", "--reindex"])
+
+
+def observer_number(m):
+    stubbed(m, fetch_number=lambda *a, **k: True)
+    m.number_command(["1"])
+
+
+def wayback_range(m):
+    stubbed(m, puzzle_path=lambda *a: PUZZLES / "none.json", fetch_one=lambda *a: ({"id": "x-1"}, "url"),
+            write_puzzle_file=lambda path, *a, **k: path)
+    m.main(["--series", sorted(m.SERIES_CHOICES)[0], "--range", "1-1"])
+
+
+FILES_ONE = {
+    "independent": [lambda m: m.backfill([]), independent_day],
+    "telegraph": [telegraph_holes],
+    "globeandmail": [lambda m: m.run_dates([], PUZZLES, False)],
+    "observer": [lambda m: m.walk([]), observer_number],
+    "wayback": [wayback_range],
+}
+
+
+def reindexed(fetcher, run):
+    """Which reindexers `run` of tools/fetch_<fetcher>.py called, in order."""
+    called, m = [], importlib.import_module(f"fetch_{fetcher}")
+    note = {"reindex": lambda *a, **k: called.append("full"), "reindex_changed": lambda *a, **k: called.append("changed")}
+    with mock.patch.multiple(fetch_puzzle, **note), mock.patch.object(puzzle_paths, "PUZZLE_DIR", PUZZLES):
+        with mock.patch.multiple(m, create=True, **note):
+            try:
+                run(m)
+            finally:
+                mock.patch.stopall()
+    return called
+
+
 for f in ("independent", "telegraph", "globeandmail", "observer", "wayback"):
-    src = (REPO / "tools" / f"fetch_{f}.py").read_text(encoding="utf-8")
-    import re
-    check(f"fetch_{f} never calls the full reindex()", [], re.findall(r"^[ \t]+reindex\(\)", src, re.M))
+    check(f"fetch_{f} brings the index up to date with reindex_changed(), never the full reindex()",
+          ["changed"] * len(FILES_ONE[f]), [step for run in FILES_ONE[f] for step in reindexed(f, run)])
 
 sys.exit(1 if fails else 0)

@@ -4,17 +4,47 @@ The upload holds the build slot (~80s) and a store missing a few cards costs
 the next run a few seconds of drawing, so the bar is the number of cards the
 run drew, which is exactly what the restored store lacked.
 """
+import os
 import pathlib
 import re
+import shutil
+import subprocess
+import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES = (ROOT / ".github" / "workflows" / "pages.yml").read_text(encoding="utf-8")
-MAKE_OG = (ROOT / "tools" / "make_og.sh").read_text(encoding="utf-8")
+
+
+def make_og_outputs():
+    """What `tools/make_og.sh --all` writes to GITHUB_OUTPUT when tools/og_list.py lists two cards to draw and drops three of the
+    five held: the script itself in a scratch tree, its Python tools and Chrome stubbed."""
+    with tempfile.TemporaryDirectory() as tmp:
+        tree, bin_ = pathlib.Path(tmp, "tree"), pathlib.Path(tmp, "bin")
+        for folder in (tree / "tools", tree / "og", bin_):
+            folder.mkdir(parents=True)
+        shutil.copy(ROOT / "tools" / "make_og.sh", tree / "tools")
+        (tree / "tools" / "og_card.html").write_text("card")
+        for n in range(5):
+            (tree / "og" / f"held-{n}.png").write_text("png")
+        (bin_ / "python3").write_text(f"""#!/bin/sh
+case "$1" in */og_list.py) rm {tree}/og/held-0.png {tree}/og/held-1.png {tree}/og/held-2.png; echo a-1; echo a-2 ;; esac
+""")
+        (bin_ / "chrome").write_text("""#!/bin/sh
+for a; do case "$a" in --screenshot=*) echo png > "${a#--screenshot=}" ;; esac; done
+""")
+        for f in bin_.iterdir():
+            f.chmod(0o755)
+        out = pathlib.Path(tmp, "output")
+        subprocess.run(["bash", str(tree / "tools" / "make_og.sh"), "--all"], check=True, capture_output=True, timeout=60,
+                       env={**os.environ, "PATH": f"{bin_}:{os.environ['PATH']}", "CHROME": str(bin_ / "chrome"),
+                            "GITHUB_OUTPUT": str(out)})
+        assert (tree / "og" / "a-1.png").exists() and (tree / "og" / "a-2.png").exists()
+        return dict(line.split("=", 1) for line in out.read_text().splitlines())
 
 
 def test_the_draw_step_reports_how_many_cards_it_drew():
     assert re.search(r"- name: Draw the social cards\n\s+id: cards_drawn\n", PAGES)
-    assert 'echo "drawn=$to_draw" >> "$GITHUB_OUTPUT"' in MAKE_OG
+    assert make_og_outputs() == {"drawn": "2", "pruned": "3"}
 
 
 def test_no_cache_path_globs_the_puzzle_folder():
@@ -36,7 +66,6 @@ def test_the_cards_save_is_gated_on_the_drawn_count():
     cond = re.search(r"if: \$\{\{ (.*?) \}\}", step).group(1)
     assert cond == ("fromJSON(steps.cards_drawn.outputs.drawn || '0') >= 25"
                     " || fromJSON(steps.cards_drawn.outputs.pruned || '0') >= 500")
-    assert 'echo "pruned=$pruned" >> "$GITHUB_OUTPUT"' in MAKE_OG
 
 
 def test_the_bar_is_small_enough_that_a_skipped_save_costs_little():

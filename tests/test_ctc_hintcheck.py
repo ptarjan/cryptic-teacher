@@ -11,10 +11,11 @@ import _path  # puts tools/ on sys.path
 import collections
 import sys
 
-import inspect
 import json
 import subprocess
+import tempfile
 from pathlib import Path
+from unittest import mock
 
 import ctc_transcripts
 from ctc_transcripts import app_rungs, hint_differences
@@ -60,8 +61,30 @@ keys = [k for k, _ in steps]
 by = dict(steps)
 direct = json.loads(subprocess.run(["node", str(ROOT / "tools" / "hint_rungs.js"), "times-28739"],
                                    capture_output=True, text=True, check=True).stdout)
+
+
+def rungs_checked():
+    """The rungs hintcheck() writes for one clue a solver explains, the app's ladder and the Python one telling apart."""
+    import compare_mc
+    with tempfile.TemporaryDirectory() as tmp:
+        solves, out = Path(tmp) / "solves.json", Path(tmp) / "out.json"
+        solves.write_text(json.dumps({"clues": [{"video": "v1", "puzzle": "times-1", "entry": "1-across", "read": 5.0, "t": 60.0,
+                                                 "stuck": False, "read_to_solve": 55.0}]}))
+        (Path(tmp) / "v1.en.vtt").write_text(
+            "WEBVTT\n\n00:00:58.000 --> 00:01:00.000\nthe definition is firm legislator\n")
+        app = {"times-1": {"1-across": [("definition", "The app's rung: the definition is agreement.")]}}
+        python = mock.Mock(return_value=[("definition", "The Python ladder's rung.")])
+        with mock.patch.multiple(ctc_transcripts, SOLVES=solves, HINTCHECK=out, entries_of=lambda pid: {"1-across": E},
+                                 app_rungs=lambda pids: {p: app[p] for p in pids}), \
+                mock.patch.object(compare_mc, "ladder_steps", python), \
+                mock.patch.object(ctc_transcripts, "ladder_steps", python, create=True):
+            ctc_transcripts.hintcheck(tmp)
+        return [r["rungs"] for r in json.loads(out.read_text())["clues"]], python.called
+
+
 RUNG_CASES = [
-    ("hintcheck no longer uses the Python ladder", "ladder_steps" not in inspect.getsource(ctc_transcripts.hintcheck), True),
+    ("hintcheck judges the app's rungs and never asks the Python ladder",
+     rungs_checked(), ([{"definition": "The app's rung: the definition is agreement."}], False)),
     ("rungs are keys of the app's ladder", set(keys) <= set(APP_ORDER) and "walkthrough" in keys, True),
     ("rungs come in the app's order", keys == sorted(keys, key=APP_ORDER.index), True),
     ("same rungs per clue as the node tool's own output (wording varies between boots)",

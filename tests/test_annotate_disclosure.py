@@ -679,8 +679,33 @@ for sh, var in (("tools/prereset_backfill.sh", "ANNOTATE_PROMPT="), ("tools/dail
     same("the prompt in %s says the _ann file does not exist yet" % sh, str(sum(1 for ln in Path(sh).read_text().split("\n") if ln.strip().startswith(var) and "does not exist yet: create it with Write" in ln)), "1")
 same("the nightly reads the copy",
      count(r"ann_file=\$\((tools/low_cpu\.sh )?python3 tools/annotate_check.py --view", "tools/daily_update.sh"), "1")
+
+
+def worker_argv():
+    """The arguments tools/puzzle_worker.sh's worker_annotate starts the model with, `claude` and python3 stubbed."""
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        bin_ = Path(tmp, "bin")
+        bin_.mkdir()
+        (bin_ / "claude").write_text(f"#!/bin/sh\nfor a; do printf '%s\\n' \"$a\"; done > {tmp}/argv\n")
+        (bin_ / "python3").write_text("#!/bin/sh\nexit 0\n")
+        for f in bin_.iterdir():
+            f.chmod(0o755)
+        done = subprocess.run(["bash", "-c", f"""
+. "{REPO}/tools/claude_session.sh"
+. "{REPO}/tools/puzzle_worker.sh"
+session_id() {{ echo a-session; }}
+claude_warm() {{ :; }}
+PATH="{bin_}:$PATH" WORKER_MODEL=m WORKER_EFFORT=e WORKER_WRAP=""
+worker_annotate times-1 "{tmp}/log" "{tmp}/times-1.sid" "the task"
+"""], cwd=tmp, env={**os.environ, "HOME": tmp}, capture_output=True, text=True, timeout=60)
+        argv = Path(tmp, "argv")
+        return argv.read_text().split("\n") if argv.exists() else [done.stderr]
+
+
+argv = worker_argv()
 same("the worker hands the prompt over in the system prompt",
-     count(r"--append-system-prompt-file tools/annotate_prompt.md", "tools/puzzle_worker.sh"), "1")
+     argv[argv.index("--append-system-prompt-file") + 1] if "--append-system-prompt-file" in argv else argv, "tools/annotate_prompt.md")
 same("the prompt's worked annotations pass every check",
      subprocess.run([sys.executable, "-c", WORKED], text=True, stdout=subprocess.PIPE,
                     env=env).stdout.rstrip("\n"), "0")

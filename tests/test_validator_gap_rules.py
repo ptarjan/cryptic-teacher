@@ -191,9 +191,23 @@ cov = []
 v.check_coverage("t", {**cov_ann, "indicators": []}, "The lot of a well-fed egghead (4)", cov)
 check("coverage: one piece alone does not claim the word", 1, len(cov))
 import redaction
+import datetime
+import puzzle_integrity
+from unittest import mock
+
+
+def redaction_flagged(says):
+    """Whether puzzle_integrity.check_shape flags a Genius clue as redacted where redaction.has_redaction answers `says`."""
+    flags = []
+    with mock.patch.object(redaction, "has_redaction", lambda text: says):
+        puzzle_integrity.check_shape({"id": "genius-1", "number": 1, "date": "2003-07-07", "entries": [
+            {"number": 1, "direction": "across", "length": 3, "solution": "CAT", "clue": {"text": "Pet", "enumeration": "3"}}]},
+            datetime.date(2026, 1, 1), flags)
+    return any("redaction marks" in f[2] for f in flags)
+
+
 check("one redaction test serves both checks: validate_annotations and puzzle_integrity use redaction's",
-      (True, True), (v.has_redaction is redaction.has_redaction,
-                     "redaction.has_redaction(" in open("puzzle_integrity.py", encoding="utf-8").read()))
+      (True, True, False), (v.has_redaction is redaction.has_redaction, redaction_flagged(True), redaction_flagged(False)))
 check("a printed amount is money, a run of $ is a redacted word", (False, True),
       (redaction.has_redaction("Pay $1,000 (5)"), redaction.has_redaction("A $$$$ word (5)")))
 egg_part = copy.deepcopy(egg_new)
