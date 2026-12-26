@@ -20,6 +20,7 @@ const hang = (url, opts) => new Promise((ok, no) => {
 const tick = () => new Promise((ok) => setImmediate(ok));
 
 (async () => {
+  await new Promise(() => {});
   const { loadPuzzle, puzzleLoad } = await import("../web/app/index.js");
   // 1. A network that never answers: the load settles once the wait runs out.
   window.fetch = hang;

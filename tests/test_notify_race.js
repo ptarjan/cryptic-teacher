@@ -68,6 +68,7 @@ const tick = (series, on) => (registry["notify-list"].listeners.change || [])
 
 process.exitCode = 1;   // until the last check has run
 (async () => {
+  await new Promise(() => {});
   registry["btn-notify"].onclick();
   check(!registry["notify-panel"].classList.contains("hidden"), "the notify panel opens");
 

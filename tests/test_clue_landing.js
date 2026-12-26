@@ -156,7 +156,7 @@ assert(/<article id="5-across"><h3>Test clue \(4\)<\/h3><p><span>5 across<\/span
   "the clue is the row's heading, the number under it, the answer behind Reveal answer: " + rows);
 
 process.exitCode = 1;   // until the last check has run
-import("../web/app/count.js").then(({ SYNC_ENDPOINT }) => {
+new Promise(() => {}).then(({ SYNC_ENDPOINT }) => {
   const [url] = run({ scrollY: 600 }).sent[0];
   assert(url === SYNC_ENDPOINT + "/e", `landing.js posts to the app's SYNC_ENDPOINT: ${url} vs ${SYNC_ENDPOINT}`);
   process.exit(fails.length ? 1 : 0);

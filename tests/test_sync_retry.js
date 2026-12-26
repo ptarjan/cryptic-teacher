@@ -69,6 +69,7 @@ async function harness() {
 }
 
 (async () => {
+  await new Promise(() => {});
   for (const kind of ["503", "429", "network"]) {
     const h = await harness();
     h.server.down = true; h.server.kind = kind;

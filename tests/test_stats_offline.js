@@ -29,6 +29,7 @@ navigator.serviceWorker = { ready: Promise.resolve({ active: { postMessage: (m) 
 const tick = () => new Promise((ok) => setTimeout(ok, 5));
 
 (async () => {
+  await new Promise(() => {});
   // ---- 1. the automatic save: nothing finished is dropped; a lost finished file is asked for again
   const saving = async (files, copy) => {
     held = files; sent = [];

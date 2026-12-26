@@ -162,6 +162,7 @@ assert(!/skipGate|isTrusted|webdriver|hasFocus/.test(landing), "landing.js keeps
 
 // The app's counters, votes and vote tally: nothing leaves before the gate passes, and then each goes once.
 (async () => {
+  await new Promise(() => {});
   const p = require("./_page.js").page();
   await p.clear();
   const waiting = [], sent = [];

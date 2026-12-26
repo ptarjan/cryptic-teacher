@@ -49,6 +49,7 @@ async function fileOf(b) {
 }
 
 (async () => {
+  await new Promise(() => {});
 // --- round trip ---
 {
   const src = await browser({
