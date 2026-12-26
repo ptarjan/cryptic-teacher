@@ -89,8 +89,8 @@ names = [n for n in vars(D) if "SNITCH" in n]
 index = 0.4
 CALLS = {
     "rarity": lambda p: D.rarity(p, RANK), "checking": D.checking, "device": D.device, "machinery": D.machinery,
-    "question_marks": D.question_marks, "clue_count": D.clue_count, "definition_unrelated": D.definition_unrelated,
-    "clue_parts": lambda p: D.clue_parts(p, RANK), "reference": lambda p: [D.reference(c, p) for c in ("checking", "rarity")],
+    "question_marks": D.question_marks, "clue_count": D.clue_count,
+    "reference": lambda p: [D.reference(c, p) for c in ("checking", "rarity")],
     "rate": lambda p: D.rate(NoSeries(measured), bool(p.get("bars")), base),
     "band_of": lambda p: D.band_of(index, NoSeries(base)), "banding": lambda p: D.banding(index, NoSeries(base)),
 }
@@ -101,10 +101,11 @@ with mock.patch.multiple(D, **{n: tripped for n in names}):
         except AssertionError as err:
             got = str(err)
         check(f"{name}() measures a puzzle without its series or the SNITCH", not isinstance(got, str), str(got))
-    # raw() and score() look the puzzle's clue history up by its id: the same history gives the same measurements.
+    # These four look the puzzle's own blog facts or clue history up by its id: with none held, every paper measures the same.
     papers = [annotated(s) for s in ("times", "telegraph", "ftcryptic")]
     ctx = types.SimpleNamespace(rank=RANK, base=base, history={})
-    for fn in (D.raw, D.score):
-        got = [json.dumps(fn(p, ctx), sort_keys=True, default=str) for p in papers]
-        check(f"{fn.__name__}() is the same for every paper", len(set(got)) == 1, str(got))
+    for name, call in {"raw": lambda p: D.raw(p, ctx), "score": lambda p: D.score(p, ctx),
+                       "clue_parts": lambda p: D.clue_parts(p, RANK), "definition_unrelated": D.definition_unrelated}.items():
+        got = [json.dumps(call(p), sort_keys=True, default=str) for p in papers]
+        check(f"{name}() is the same for every paper", len(set(got)) == 1, str(got))
 sys.exit(1 if fails else 0)
