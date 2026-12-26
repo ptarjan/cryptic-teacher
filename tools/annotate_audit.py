@@ -471,7 +471,9 @@ def work_group(st, puzzles, clues):
     each = clues / puzzles
     band = ("no" if not clues else "up to 2" if each <= 2 else "2-5" if each <= 5
             else "5-12" if each < WHOLE_CLUES else f"{WHOLE_CLUES}+")
-    whole = not st["ids"] and clues >= WHOLE_CLUES    # a whole puzzle's cost goes by its paper
+    # A whole puzzle's cost goes by its paper. A solo cold solve works a whole grid and may write no
+    # clue, so its count cannot say so: a book's takes some seven times an FT's.
+    whole = not st["ids"] and (clues >= WHOLE_CLUES or job == "cold solve")
     return (f"{'bag' if st['ids'] else 'solo'} {st['source'] + ' ' if whole else ''}{job}{' with a page scan' if st.get('scan') else ''}, "
             f"{band} clues a puzzle")
 

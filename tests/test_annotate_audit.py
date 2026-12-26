@@ -236,7 +236,8 @@ check(job("Annotate the crossword x-1", '     3\t "scan": "tools/_scan_x-1.png: 
       "solo recheck of withheld clues with a page scan, up to 2 clues a puzzle", "a view read says the job")
 check(job('Annotate these crosswords: x-1 x-2. \nrecheck, clue by clue: 1-across: cut\nscan: "none: no page"'),
       "bag recheck of withheld clues, up to 2 clues a puzzle", "so does a bag's inline view")
-check(job("Solve the cryptic crossword x-1 cold first"), "solo cold solve, up to 2 clues a puzzle", "a cold solve")
+check(job("Solve the cryptic crossword x-1 cold first"), "solo x cold solve, up to 2 clues a puzzle",
+      "a cold solve is compared with its own paper's, however few clues it wrote")
 check(a.work_group({"ids": [], "source": "azed", "first_user": "Solve the cryptic crossword azed-1"}, 1, 36),
       "solo azed cold solve, 12+ clues a puzzle", "a whole puzzle is compared with its own paper's")
 def at(hours_ago, *names):
