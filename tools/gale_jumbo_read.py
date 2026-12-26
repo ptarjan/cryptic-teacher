@@ -2485,6 +2485,9 @@ def vlm_seconded(parts, laid, lengths, lays):
         if not text or lid not in lengths or re.match(r"(?i)see\b", text):
             continue
         cells = sum(lengths.get(i, 0) for i in group or [lid])
+        # A count still in the text goes first, as the count where the laid one does not fill the light (fa.text_counted):
+        # the readers' clues have theirs split off, so the vote would take it out as words they lack and leave the lost one.
+        text, enum = fa.text_counted(text, enum, cells)
         # two replies that print it alike but for how a dash or quote is set are one reading (a strip asked twice)
         found = {dashes.normal(quotes.straight(words)): (words, count) for words, count in vlm_said(parts, lid, lengths)
                  if fa.ftp.count(count) == cells and fa.ocr_clues.similar(words.lower(), text.lower()) >= ALIKE}

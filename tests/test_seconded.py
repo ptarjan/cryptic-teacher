@@ -49,6 +49,12 @@ check("a count a reader parts as the VLM does", "11", ocr_clues.seconded_count("
 check("the VLM's parting alone does not", "5,6", ocr_clues.seconded_count("5,6", "11", []))
 check("another total is not a parting", "5", ocr_clues.seconded_count("5", "11", ["11"]))
 
+# a count left in the text beside a misread laid one is the count: the vote does not take it out as words
+_t = "Midnight under this? That's one for the British summer"
+check("the text's count stands", {"54-across": (_t, "9,4,4", None)},
+      gj.vlm_seconded([f"54 {_t} (9,4,4)"], {"54-across": (f"{_t} (9,4,4)", "9,44", None)}, {"54-across": 17},
+                      [("page", {"54-across": (f"{_t} (9,4,4)", None, None)})]))
+
 # a number misread as "9. 10." linked two clues: the VLM and a reader print each on its own count
 _nine, _ten = "Term of life has to be reckoned", "Mangle, then untwist it and there'll be a mixture"
 _laid = {"9-down": (_ten, "7", ["9-down", "10-down"])}
