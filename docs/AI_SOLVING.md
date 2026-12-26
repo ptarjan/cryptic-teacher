@@ -4,9 +4,8 @@ Cryptic Teacher gives every clue a hint ladder: indicator, definition, clue
 type, building blocks, full walkthrough. Nobody writes those hints by hand.
 A language model writes them, a validator checks them, and scheduled jobs
 spend a fixed weekly quota writing as many as the quota buys. This document
-explains which models do what, how the procedure evolved from its start in
-late July 2026, how the system fits together, where it falls short, and what
-might come next. It describes how and why; live counts (puzzles filed,
+explains which models do what, how the system fits together, where it falls
+short, and what might come next. It describes how and why; live counts (puzzles filed,
 solved, hinted) are on the site's /progress/ page, not here.
 
 It is written for an outside technical reader. The operational details live
@@ -113,161 +112,6 @@ the vote uses a lexicon, WordNet and a count table of clue words and word
 pairs built from the corpus (`tools/build_clue_lm.py`), which leaves out the
 puzzles in the OCR gold set. Blog write-ups are parsed by rules, not a model
 (`tools/blog_facts.py`, checked against a hand-labelled gold file).
-
-## How the procedure evolved
-
-Every puzzle's hints land in their own "Annotate <id>" commit, so those
-commits counted by month tell the scaling story: a handful in July and
-August, thousands a month once the burn ran in September and October. The
-shifts below are the ones that changed how the model is used, not what it
-produced.
-
-### July: hand-run annotation and the first validator (07-26 to 07-31)
-
-The first commit day added the Guardian fetcher, the six-level hint ladder,
-the first two annotated puzzles and, the same day, a work-in-progress
-`tools/validate_annotations.py`. From the start the annotation was a
-structured JSON object (definitions, indicators, blocks of clue words with the
-letters they give) rather than prose, precisely so that a program could check
-it. Within days `STYLE.md` became a ledger of feedback, and each lesson in it
-became either a validator rule or a sentence in the style guide. A nightly job
-annotating newest-first appeared on 07-30.
-
-### August: picking the annotator, adding a solver (08-02 to 08-29)
-
-The annotator was first pinned to Fable, then moved to Opus on 08-08 after a
-one-puzzle benchmark (the table in [APP.md](APP.md)): Opus matched Fable's
-structure at about a third of the cost, Sonnet quietly filed the clues it
-could not solve as "cryptic definition", and Haiku fabricated. Two things in
-that benchmark shaped everything after. A validator-clean annotation is not a
-correct one, so the validator grew *cross-checks* (blocks must spell the
-answer, an indicator cannot sit inside its own fodder, at most two cryptic
-definitions per puzzle as a give-up tripwire). And the cost of a run is mostly
-the model reasoning, so prompt length and turn count matter.
-
-On 08-02 the first "spend the tail of the weekly window" script appeared: the
-origin of the burn (below). On 08-09 hints began to be graded by blind solve
-packets, asking whether a hint teaches rather than scoring it against a
-rubric, and early rungs stopped giving the answer away. On 08-12
-`tools/solve_prompt.md` was created so the model could cold-solve puzzles whose
-answers were not yet published. On 08-29 the annotation rules moved from
-"go and read STYLE.md" into a generated `tools/annotate_prompt.md`.
-
-### September: resume, measure, and lean prompts
-
-- **Resume, never re-buy (09-01, 09-07).** A run cut off by a usage lockout
-  is resumed in its own conversation (`claude -p --resume`) instead of being
-  restarted, so the reasoning already paid for is kept.
-- **Cold solves capped (09-05).** At most two solve attempts per puzzle.
-- **Fewer turns (09-06).** The run's questions to the tooling are answered in
-  one turn rather than ten, and the run stops re-deriving the validator by
-  reading its source.
-- **The prompt shrinks (09-13).** The annotate prompt went from 548 lines to
-  288; it was rewritten again on 09-25, and from 09-28 its generated
-  reference section fails CI when stale.
-- **Graded misses (09-14, 09-30).** When the official key arrives for a
-  puzzle the model solved, each wrong light is recorded and a nightly unit has
-  the model diagnose it (`tools/solve_misses.py`).
-- **Corroboration (09-25 onward).** `tools/corroborate.py` checks every write
-  against the other cached copies of the same puzzle, and on 09-27 a cold
-  model fill that disagreed with a blog's answer started being refused.
-- **Provenance (09-28).** Puzzle files split `source` (where the puzzle came
-  from) from `solutions` (where the answers came from) and record the model in
-  `annotatedBy`. From then on, every answer in the corpus says whether a
-  publisher, a blog or a model supplied it.
-- **Validator over prompt (09-30).** Paul's rule: every word in the solve or
-  annotate prompt is paid for on every run, while a check in the validator
-  costs nothing unless it fires. So a lesson from a miss or a bad-hint report
-  becomes a mechanical check first, measured for false positives on correct
-  work, and prompt text only when no check is possible. A test caps the
-  solve prompt's length. The same day `tools/annotate_check.py` began
-  telling a run when it is clean and finished, and the prompts moved into the
-  system prompt.
-- **Judges and authoring trials (09-29, 09-30).** Model judges were
-  calibrated against solvers' favourite votes, and the checks the votes
-  refuted were deleted (see the judge rows in the model table above).
-
-### October: one burn, fallible sources, never discard
-
-- **The burn becomes a pool (10-01).** The hourly backfill runs a rolling
-  pool of annotation runs at full width until the weekly meter reaches 99%.
-- **Sources can be wrong (10-01 to 10-04).** `tools/cross_validate.py`
-  compares copies of a puzzle from several sources and lets a majority of
-  three fix ours. Published answer keys turned out to have typos (MINISCULE
-  for MINUSCULE, a T where both crossing clues need an R), so
-  `tools/data/source_answer_wrong/` records corrections, and from 10-04
-  the annotator can file one itself with an `answerTypo` field when the
-  wordplay plainly builds a real word one or two letters from a printed
-  non-word. The validator refuses it if a crossing disagrees. Clue misprints
-  and OCR misreads get the same treatment (`printedClue`, `setterError`).
-  On an unsolved grid (no key printed) a solver's fill may give the same
-  `answerTypo` against a cached write-up's typo (HYDROGENBOMDS for
-  HYDROGENBOMBS): `apply_solution.answer_typos` judges it as any other (at
-  most two letters, crossings agree, 40 characters of evidence) and files the
-  row with the write-up's letters as the answer served.
-  A scan can also hold another puzzle's whole solution grid over this one's
-  clues, which is no misprint: when a complete fill with every crossing
-  agreeing keeps at most one in eight of four or more held answers (a slip
-  counts as kept) and claims each changed one with `answerTypo`,
-  `apply_solution.foreign_grid` blanks them, pins them in
-  `tools/data/wrong_grids.json` so no filer restores them, and files the fill
-  as a model solve.
-- **Scans read by a vote (10-01 to 10-02).** Archive editions are read by
-  several OCR engines and a vision-language model, and a clue is filed only
-  when the readings agree or the VLM picks among them.
-- **Answers that heal (10-03).** A model-solved answer the annotator cannot
-  parse is *reopened*: blanked once and solved again, with the solver shown
-  the answer that failed (`tools/reopen_answers.py`). A clue solved twice with
-  no parse ships with its answer and no hint, without an alert.
-- **A second look at definitions (12-06).** A cold solve's cryptic and double
-  definitions have no wordplay to prove the word, so it can fit every crossing
-  and still be wrong (10 of 2,010 on the graded book puzzles). After a puzzle
-  validates, one Opus medium call (`tools/second_look.py`) solves those lights
-  again from the clue, its enumeration and the crossing letters, never our
-  answer and with no tools; a light is flagged when its word differs or it is
-  70 sure or less. In the trial 6-8 of the 10 wrong ones were flagged and 0-2 of
-  300 right ones. A flagged light is reopened once (`solutions.reopened`), and
-  its solve is told only that a second solver was unsure or differed and that
-  keeping the answer is fine; the second solver's word is never shown, so a
-  right answer stands. Each light is looked at once (`solutions.looked`). A
-  call that fails ships the puzzle as it is. A puzzle already published (its
-  committed file has every answer) is never blanked: its flags are recorded and
-  `tools/resolve_flagged.py` solves the flagged lights again with the answers
-  left in place, through the burn's own solve-and-annotate run; a new answer
-  replaces the old, with its hint, only where it fits every crossing and the
-  file validates, and either way the light is settled and never asked again.
-  `python3 tools/second_look.py
-  --report` counts lights looked at, flagged, re-solved and changed (old to
-  new); the log is `.second_look.jsonl`. The same pass over puzzles already
-  published is the burn's last stage (`worker_second_look_sweep`), off unless
-  the file `second_look.switch_path()` names exists.
-- **Solve only when hinting (10-07).** Paul: "We shouldn't solve until we are
-  hinting." A solved but unhinted puzzle is spend with nothing shipped, and
-  splitting the solve and the hint into two conversations re-bought the
-  reasoning. From then on one run solves the puzzle and annotates it in the same
-  conversation, and both schedulers call the same per-puzzle worker
-  (`tools/puzzle_worker.sh`).
-- **Pacing (10-07).** The burn paces to the weekly reset.
-- **Blogs are read, not overwritten (10-09).** A puzzle with a solving blog's
-  write-up takes its key from the blog; a model is refused there.
-- **Never discard good work (10-08 to 10-12).** One clue failing validation
-  used to throw away a run's other 28 hints. Since then every clue that
-  validated is kept, only the failing entry goes back, a run cannot blank a committed hint
-  (a null or an absent key keeps it on every check, however the first apply normalised the
-  file; only `{"withheld": why}` blanks one; `apply_annotations.keep_on_null`, shared with
-  annotate_check's preview),
-  and before any discard the run's files are salvaged for two weeks
-  (`tools/salvaged.sh`). Lost runs have even been rebuilt by replaying the
-  writes in their session transcripts.
-- **Doubt is an error (10-12).** Grading 120 model-solved puzzles against
-  their later official keys found 6 wrong lights in 3,500, all on unchecked
-  cells or cells two weak answers shared, and in one case the annotator had
-  written "placeholder" and shipped. A hedged hint on a model answer became a
-  validator error that reopens the answer.
-
-The pattern across all of it: rules migrate out of prose and into code. A
-sentence in a prompt is a request; a check in the validator is a guarantee,
-and costs nothing on the runs that already comply.
 
 ## The shape of the system
 
@@ -427,7 +271,10 @@ exists, and only answers otherwise.
 validator rules by how often a run's first check fails on them, and wakes an
 agent with exactly one fix target: the rule costing the most retries. Fixes
 usually take the form of a safe automatic repair or a hint in the check's
-error message, not more prompt text. `tools/blog_compare.py` measures how
+error message, not more prompt text: every word of a solve or annotate prompt is
+paid for on every run, while a check costs nothing unless it fires, so a lesson
+from a miss or a report becomes a check first (measured for false positives on
+correct work) and prompt text only when no check is possible. `tools/blog_compare.py` measures how
 often our definitions, blocks and clue types disagree with the blogs that
 cover the same puzzles.
 

@@ -1,6 +1,7 @@
 # tools/data
 
-What is committed here, and what is fetched.
+What is committed here, and what is fetched. [GENERATED.md](GENERATED.md) gives the command that rebuilds
+each file code derives.
 
 ## Committed
 

@@ -1,122 +1,33 @@
 # Style profiles: annotation rules per source and era
 
-Status: DESIGN (phase 1). No code is changed by this document.
+The checker is strict by default. A source and era that printed clues another way gets a
+band that loosens named rules, on measured evidence. The bands in
+`tools/data/style_profiles.json` say which rule applies to which paper and years;
+`tools/style_profile.py` reads them. What each rule means is [STYLE.md](STYLE.md)'s and
+the checks' own. This page says how a profile works and holds the evidence the bands cite
+by section number.
 
 Paul's goal: "It would be good to be as strict as possible for puzzles that should
 follow it and then looser only when appropriate."
 
-Today the checker has one global rule set (modern, Ximenean-ish) plus a handful of
-unrelated exceptions added one at a time. This document (1) inventories the rules that
-encode a convention, (2) measures where setters really break each convention, (3)
-proposes a profile mechanism, and (4) a rollout gated on the stored corpus.
+## 1. What enforces a profile
 
-## 0. How the numbers below were made
+- `tools/validate_annotations.py` computes `style_profile.of(puzzle)` and applies it: the
+  flag gate, and every other check through `style_profile.emit`. It runs on each annotation
+  run's check (`tools/annotate_check.py`), on the changed puzzles of a push and over the whole
+  corpus in the deploy.
+- `tests/test_style_profile.py` fails a band without a unique id, series, valid dates, a
+  level and evidence per relaxation, or with an unknown rule id, and fails a check that
+  `_validate_puzzle` calls outside `emit`.
 
-All figures are from stored puzzles under `puzzles/` and from the failure ledgers. Nothing
-was run through the validator (no test runs on the home box); every count is a plain read
-of the stored JSON.
-
-- **Stratified sample.** For each series and decade, every k-th file in id order, up to 150
-  puzzles per band (up to 20 in a first pass; the two agree to within a point or two in
-  every band that matters). Small bands are read whole. Current totals are on /progress/, not here.
-  Script: a throwaway read-only script, not committed; phase 2 commits
-  `tools/style_evidence.py` so the whole corpus can be measured in CI (see 4.1).
-- **"Annotated" = the clue has an `annotation`.** Early bands are only partly annotated
-  (Times 1930s 30%), so their denominators are small.
-- **Survivorship.** Stored annotations already passed the global rules. A convention the
-  validator enforces will show ~0% in stored data whether or not the setter kept it,
-  because the clues that broke it were refused, blanked, or filed on the ratchet
-  (`annotation_backlog.json`). So the stored-data table can only prove the setters DID
-  break a rule where a flag or an exemption lets the breach be stored (wordplayOnly,
-  definedByPreamble, "(anag.)" label as indicator). For enforced rules the evidence is the
-  refusals and the allowances (section 2.3), which were also read by hand.
-- **model vs setter.** Where a stored allowance or refusal needed classifying, a sample was
-  read clue by clue (2.3).
-
-## 1. Inventory: rules that encode a convention
-
-"Gate" says who is checked today. Everything is global unless stated. Function names are in
-`tools/` at the commit the sample was taken (10-18).
-
-Rule ids (right column) are the proposed stable names a profile can relax. Dotted by family.
-
-### 1.1 A clue has its parts
-
-| Convention | Where | Gate today | Proposed id |
-|---|---|---|---|
-| A clue has a definition (`definitions` non-empty) | `_validate_puzzle` "missing annotation field" loop, `MISSING_FIELD_FIX`; `_uncovered_hint` | all; escape: `definedByPreamble`, `wordplayOnly`, `whole_rebus` | `definition.required` |
-| Definition-free flag `wordplayOnly` (no `def`, wordplay covers every clue word) | `wordplay_only_errors`, `wordplay_only_left`, `without_worded_hint`, `WORDPLAY_ONLY_JOINERS` | any series, any date | `flag.wordplayOnly` |
-| Preamble defines the answer (`definedByPreamble`) needs a preamble | `_validate_puzzle` (inline), `theme_source` | any series | `flag.definedByPreamble` |
-| Definition sits at the start or end of the clue | NOT ENFORCED. `definitions.candidates` rule 3 uses it only to pick between repeated occurrences | n/a | candidate: `definition.atEnd` (new) |
-| Definition text found at `at` | `definitions.span_ok`, `_validate_puzzle` | all | structural, never relaxed |
-| Every clue annotated once a puzzle is | `check_every_clue_is_annotated` (+ `blind_misses`, `withheld_clues`) | all | structural |
-| Type names from `clue_types.json`; answer matches grid | `check_type`, `_validate_puzzle` | all | structural |
-| `&lit` / semi-&lit (definition shares words with the fodder) must be typed `and_lit`, which then has no link word | `check_anagram_fodder_from_clue` (pool excludes definition unless `and_lit`), `check_link_word_is_clear_of_other_marks`, `check_definition_not_fodder`, `annotation.view` (`andLit`), `validate_shape_ops` L580 | all; published = warning | `andlit.flagged` |
-| Cap on cryptic definitions per puzzle | `check_cryptic_definition_cap`, `MAX_CRYPTIC_DEFINITIONS`, `check_cryptic_definition_blocks` | error only for authored, warning otherwise | `puzzle.cdefCap` |
-
-### 1.2 Indicators
-
-| Convention | Where | Gate today | id |
-|---|---|---|---|
-| Anagram / hidden / reversal / container / deletion / selection / homophone ... op has an indicator word | `unindicated_ops`, `NEEDS_INDICATOR`, `NO_INDICATOR` (ratchet `wordplay.noIndicator`), `preamble_ops` (the op the preamble signals is exempt), `check_unmarked_hidden_word` (hidden answer must be typed `hidden_word` unless the wordplay itself makes the run) | all; shape rules exempt for azed, genius via `shape_queue.exempt` | `indicator.required` |
-| Every indicator named, typed, explained | `check_indicators` (`for`, `note`, thin note) | all | `indicator.documented` |
-| Anagram indicator touches its fodder; not made of fodder letters | `ana_apart`, `ana_ind_in_fodder` (shape rules, tree-based) | every puzzle, counted by the ratchet | `shape.anaApart`, `shape.anaIndInFodder` |
-| Indicator does not straddle a definition | `check_indicator_does_not_straddle_a_definition` | all | `indicator.straddle` |
-| Reversal indicator points the way the entry runs | `check_reversal_direction` | authored only | `indicator.reversalDirection` |
-| Selection words are indicators, not leaf text | `check_selectors_are_indicators`, `selector_in_block` | all | `indicator.selector` |
-| Indicator on the op it signals; not doubled / shared / traded / folded / inside a leaf | `wrong_role_indicators`, `misplaced_indicators`, `double_indicators`, `shared_indicators`, `traded_indicators`, `folded_indicators`, `ind_in_leaf`, `own_ind_in_leaf`, `ind_leaf_overlap`, `split_shared_indicators` (all `validate_shape_*`, `BACKLOG_MARKERS` `wordplay.*`) | all; azed+genius `_convention_exempt` (every `wordplay.*` except `unchecked`, `ddMissesWordplay`) | `shape.<name>` (one id per BACKLOG_MARKERS field) |
-| An indicator label such as "(anag.)" counts as the indicator | no rule: handled by the annotation placing "(anag.)" as the indicator text | n/a | `indicator.label` (make explicit) |
-
-### 1.3 Anagram fodder (no indirect anagrams)
-
-| Convention | Where | Gate today | id |
-|---|---|---|---|
-| Fodder letters are the clue's own (or a block's) | `check_anagram_fodder_from_clue`, `check_anagram_letters`, `check_anagram_has_fodder`, `multiset_diff`; `SETTER_ERROR` rows excuse a misprint | published = warning, authored = error | `anagram.fodderFromClue` |
-| No synonym scrambled; no abbreviation stand-in; no anagram of a container | `anagram_synonyms` (ANAGRAM_SYNONYM), `ana_stand_in`, `anagram_of_container`, `ana_lone_edge`, `ana_literal_edge`, `ana_select_edge`, `ana_is_move` | all; azed/genius exempt | `shape.anagramSynonym` etc. |
-
-### 1.4 Link words and coverage
-
-| Convention | Where | Gate today | id |
-|---|---|---|---|
-| Link words limited to a vocabulary (`CORE_LINKS` + corpus-measured `clue_joints.json`) and each is an equals sign | `check_link_words_are_equivalences`, `link_vocabulary`, `joints`, `POSITIONAL_JOINERS`, `LINKING_WORDS` (validate_definition) | authored only | `link.vocabulary` |
-| A link word does not order the wordplay; is outside a block; clear of other marks | `check_link_word_is_not_an_order` (warn), `check_link_word_is_not_inside_a_block` (error on a write, warning on a corpus sweep), `check_link_word_is_clear_of_other_marks` | all | `link.clear`, `link.notAnOrder` |
-| Every content word is claimed by def / indicator / link / block | `check_coverage`, `clue_words_no_block_covers`, `FILLER_WORDS` | warning | `coverage.allWordsClaimed` |
-| No two-letter-end shorthand; no abbreviation notes restating | `check_no_two_end_letters`, `check_no_new_abbreviation_notes`, `ABBREVIATION_GLOSS` | all | house style, not source-dependent |
-
-### 1.5 Enumeration
-
-| Convention | Where | Gate today | id |
-|---|---|---|---|
-| Enumeration separators agree with the answer's word breaks | `check_answer_matches_separators`, `annotation.answer_marks`, `_enum_marks`, `ENUM_SHAPE` | all, except `annotation.LETTER_COUNT_ONLY = {azed, listener, mephisto}` (count is letters; stored spelling stands) | `enumeration.words` / profile `enumeration: "letters"` |
-| Linked clue's count is the light's own | `series.SERIES[...]["perLightEnumeration"]`, `fetch_puzzle.PER_LIGHT_ENUMERATION`, `puzzle_integrity` length check | series flag (cyclops, nation and others) | profile field `enumeration.perLight` (stays in series.py, see 3.5) |
-
-### 1.6 Explanation requirements (our teaching text, not a setter convention)
-
-`check_features`, `check_surface` (+ `SURFACE_OPTIONAL_TYPES`), `check_definition_fit` (30 words
-max, none for wordplayOnly), `check_walkthrough_opener/closer/budget`, `walkthrough_hedges`,
-`backtracks`, `check_part_of_speech` (note when def and answer disagree in number), the
-`BACKLOG_MARKERS` fields `explanation.surface`, `explanation.definitionFit`, `features`,
-`blocks.note`, `indicators.note`. These follow OUR style and are strict everywhere. They only
-relax where the clue has no such element (a wordplayOnly clue has no definitionFit; a
-cryptic definition has no wordplay). That is a consequence of the clue's shape, not a profile.
-
-### 1.7 Exceptions already in the code (the ad-hoc set a profile replaces)
-
-| Exception | Where | Intent |
-|---|---|---|
-| `annotation.LETTER_COUNT_ONLY` | annotation.py L209 | azed/listener/mephisto count letters |
-| `shape_queue.CONVENTION_SERIES = ("azed", "genius")`, `exempt`, `_convention_exempt`, `shape_finding` | shape_queue.py L325, validate_annotations L1104 | whole `wordplay.*` family off |
-| `series.perLightEnumeration` | series.py (8 series) | printing fact |
-| `is_authored(puzzle)` (`series == "authored"`) | validate_base L77 | the only existing strict/loose switch: strict for ours, calibrated lenient for published |
-| `validate_base.FORCE_AUTHORED_CHECKS` / `--unscoped` | calibration harness | "run the strict set on published puzzles" |
-| per-clue flags `wordplayOnly`, `definedByPreamble`, `andLit`, `hiddenLetter`, `alteration` | `annotation.MODEL_PASS` | escape hatches, allowed everywhere |
-| `SHAPE_GRACE_UNTIL`, `WARN_ONLY` | validate_shape_ops, shape_queue | rollout aids, not conventions |
-| `SETTER_ERROR` rows | tools/data/setter_error.json | a printed misprint, per clue |
-
-Observation: `is_authored` is already a two-profile system (strict/lenient). A profile
-generalises that switch from "ours / not ours" to "this source, this era".
+A new or wider band therefore needs its evidence written in the band and, when it cites a
+section here, the numbers in that section.
 
 ## 2. Evidence
+
+Sections 2.1 to 2.4 are a stratified sample of the stored puzzles taken 10-18: every k-th file of each series and
+decade, up to 150 puzzles a band. Stored annotations had already passed the checks, so an enforced rule shows
+about 0% whether or not the setters kept it; a breach shows only where a flag or exemption let it be stored.
 
 ### 2.1 Stored annotated puzzles: where the convention is visibly broken
 
@@ -172,15 +83,9 @@ Totals worth quoting:
   clues it could not parse (the cap's own docstring says as much), not the setters. Treat
   the old-era cdef shares as annotation debt (re-annotate), never as an era convention.
 
-### 2.1a Clue kinds the hint checker refuses: how common, per paper and decade
+### 2.1a Clue kinds the hint checker refuses: none is common in any paper
 
-Question (owner): if a refused kind is common, support it; is it confined to some papers? Measure only; no
-validator rule changed. Tool: `python3 tools/style_evidence.py --gaps` (module `tools/style_evidence_gaps.py`),
-run in CI through the `style-evidence.yml` workflow_dispatch (input `gaps`, default true); the artifact
-`style_evidence.txt` holds the three tables and `style_evidence.json` (key `gaps`) the counts, examples and
-the 300 most repeated bare initials.
-
-**Results (run 47482246026, 2026-12-05): none is common in any paper, so the checker stays as it is.**
+Measured over the whole corpus on 12-05 (shares of annotated clues), so the checker stays strict for them.
 
 - No indicator: stored hints have none on 0.0-0.1% of anagrams, homophones and hidden words in every daily paper.
   Genius reaches 1.9% (its preambles excuse more). The Canberra Times has the most: 51 clues queued for it out
@@ -191,24 +96,6 @@ the 300 most repeated bare initials.
   "concerning" for C occur twice; every other pair occurs once.
 
 Limit: a hint refused before the queue existed left no row, so these are floors.
-
-What each table counts (shares of annotated clues; table 1 also of the clues of that kind):
-
-1. Indicator-less anagram / homophone / hidden: a checked op of the kind, not excused by a preamble
-   (`preamble_ops`), that `unindicated_op_nodes(marks=True)` counts. `None` = no indicator and no "?" or "!" in the
-   clue; `Mark` = only a "?"/"!"/comma filed as indicator, or none filed but the clue carries "?" or "!".
-2. Link phrase outside the link list: `linkRun` = a stored link run holds a word outside the vocabulary
-   (`link_vocab_misuse`), by shape (to+verb, modal+verb, worth, in..of, other); `filedOther` = the words beside a
-   definition read "to + verb", "should + verb" or "worth" and the verb is filed as a leaf or indicator (an upper
-   bound: a genuine leaf or indicator also matches); `refused` = rows of `tools/data/shape_reannotate` whose reason
-   is linkVocab (hints never stored; only rows still queued, so a floor). Estimate = linkRun + refused; filedOther
-   is the ceiling on what was forced into other shapes.
-   Blind spots: link-vocabulary misuse skips capitalised words, words of 1-2 letters, and -s/-ed/-ing forms
-   ("writes", "reading"), so those never show; refusals logged in the model's own attempt ledger
-   (`~/.cache`, not in CI) are not read; a hint refused before the queue existed left no row.
-3. One-letter abbreviations in no dictionary: `bareInitial` leaves (a clue word of 5+ letters giving its first
-   letter with no selection op, `validate_shape_inside.bare_initial_leaves`, the same set the ratchet counts),
-   counted per (clue words, letter) with the series each recurs in; plus queued bareInitial refusals.
 
 ### 2.2 Why `noInd` in preamble series is licensed, not sloppy
 
@@ -221,63 +108,40 @@ is a definition plus a letter mixture, rearranged with no indicator"). So where 
 preamble that removes or replaces indicators, an unindicated op is the setter's, licensed by
 the preamble. That is keyable on `puzzle.preamble`, not just on series.
 
-### 2.3 Withdrawals and first-check failures: model, not setter
+### 2.3 Withdrawals and first-check failures are the model's, not the setters'
 
-Sources: `.failed_inputs.json` (1,276 annotate rows), `~/.cache/annotate_cost_ledger.jsonl`
-(1,209 ledger rows, 56,914 sessions, 2026-10-20 to 12-03), tools/data/shape_reannotate/
-(112 rows), the stored `noIndicator` allowances (read by hand).
+Measured 12-03 over the failure ledgers.
 
-- **1,276 failed annotate rows.** 1,200 of them (Times 767, Independent 215, Telegraph 134, FT
-  84, Sunday Times 18 ...) are one gate: "its clues do not belong to its answers: only N of N
-  clues show their answer's letters" (OCR or clue/answer misalignment). Not a convention.
-- **Only 36 are `--withdraw` rows** (plus 8 "exited cleanly but wrote no annotation"); 17 of the 36 are Times OCR garble. The convention-related
-  withdrawals are few and all of one kind: a preamble the file lacks or a preamble device
-  (Azed 3, Genius 4, FT 5: "puzzle has a rubric but the file has no preamble", "11 of 21 leader
-  clues are indicatorless anagrams defined only by a preamble the file lacks", Guardian 3:
-  cryptic-24355 "Every clue is a preamble-device hidden anagram (Araucaria) with no indicator
-  words at all; the check requires an indicator on every ana/hid op", cryptic-26014 splits the
-  word "unmoved" into fodder + indicator). **No withdrawal says a mainstream setter broke
-  Ximenean rules.**
-- **First-check failures** (ledger `top_causes`, summed; each is the session's top three, so a
-  floor): "wordplay does not give the answer" 4,654 sessions (model); "quote not in clue" 983;
-  `check_every_clue_is_annotated` 508; `missing annotation field ''` (no `def`) 276;
-  `wordplay.noIndicator` 203; `check_unmarked_hidden_word` 213; `wordplay_only_errors` 241
-  (new flag, still being learnt); `definedByPreamble ... but the puzzle has no preamble` 59.
-  Convention-linked first-check failures are about 1,000 of 56,914 sessions (1.8%).
-- **Hand classification of 21 stored `noIndicator` clues** (cryptic 5, Times 4, Azed 4,
-  Genius 8; random picks): 8 preamble-device (all Genius); 13 annotation gaps
-  (model): a first-letter leaf with the indicator folded into the leaf ("ringleader" =
-  ring + leader), a hidden word whose indicator ("Some kimono binder?") was not recorded, a
-  reverse clue's "out", Azed "In is only a link" cases. **0 of 21 is a setter dropping a
-  required indicator outside a preamble** (a small hand sample; the full-corpus run in 4.1 should
-  repeat it on ~100 clues). The other stored allowances are therefore
-  re-annotation work (the profile makes that explicit), not a reason to loosen the rule.
-- **Shape-rule exemption is over-wide.** `_convention_exempt` switches off every `wordplay.*`
-  rule for Azed and Genius, but the stored allowances for those two series sit in a short list:
-  Azed holds 24 of 26 `anagramOfContainer`, 29 of 34 `delStraddle`, 36 of 44 `halvedAsDeletion`,
-  67 of 69 `indLeafOverlap`, 69 of 86 `repeatInLeaf`, 52 of 68 `nestedSameOp`, 43 of 75
-  `splitSharedIndicator`; Genius adds 24/75 `splitSharedIndicator`, 10/18 `arityIns`, 13/45
-  `paddingLeaf`, 12/68 `nestedSameOp`. Rules with ~zero Azed/Genius allowances
-  (`cdefRepeat` 1, `deletionScattered` 1, `charadeInCharade` 1) are exempt today for no
-  reason the data supports; a named per-rule list is stricter.
+- Of 1,276 failed annotate rows, 1,200 were one gate: the clues do not belong to their answers (OCR or
+  misalignment). Of the 36 withdrawals, the convention-related ones were all one kind: a preamble the file
+  lacks, or a preamble device. No withdrawal said a mainstream setter broke Ximenean rules.
+- Convention-linked first-check failures were about 1,000 of 56,914 sessions on 12-03 (1.8%).
+- 21 stored `noIndicator` clues read by hand: 8 preamble devices (all Genius), 13 annotation gaps (an indicator
+  folded into a leaf, or not recorded), none a setter dropping a required indicator outside a preamble. A clue
+  like the hidden `&lit` "Some kimono binder?" is fixed by recording the indicator, not by a flag.
+- Stored shape-rule allowances for Azed and Genius sit in a short list: on 12-03 Azed held 24 of 26
+  `anagramOfContainer`, 29 of 34 `delStraddle`, 36 of 44 `halvedAsDeletion`, 67 of 69 `indLeafOverlap`,
+  69 of 86 `repeatInLeaf`, 52 of 68 `nestedSameOp` and 43 of 75 `splitSharedIndicator`; Genius added
+  24 of 75 `splitSharedIndicator`, 10 of 18 `arityIns`, 13 of 45 `paddingLeaf` and 12 of 68 `nestedSameOp`.
+  `cdefRepeat`, `deletionScattered` and `charadeInCharade` had about none.
 
 ### 2.4 What the evidence says, per source
 
 | Source / era | Convention actually relaxed by the setters | Evidence |
 |---|---|---|
-| Times 1930-1949 | no separate definition (wordplay-only clue) | wpOnly 11.6% / 10.6% vs 0.0% from 1950 |
+| Times 1930-1959 | no separate definition (wordplay-only clue) | wpOnly 11.6% / 10.6% in the 1930s / 40s; printed clues to 1959 (4.1) |
 | Times 1930-1959 (end uncertain: 1960s residual 0.1%) | "(anag.)" label stands for the indicator | label 3.6 / 3.1 / 2.1% then 0.1% |
 | Times 1930-1959 | a whole-answer anagram with no signal ("Dry aim of many" MYRIAD); `anagram.unsignalled`, filed bare with a fodder note that says so | some 3,100 withheld clues give this as the reason (text match on the reasons, 12-22, approximate); stored hints showed none only because the check refused them |
 | Times 1960-1969, Sunday Times 1948-1959, Financial Times 1966-1971, Nation 1944-1959, Listener 1940-1950 | the same unsignalled anagram; `anagram.unsignalled` | 2.4a |
 | Listener 1930s, Telegraph 1940s | same label | 2.2%, 1.8% (small n; annotation sparse) |
 | Genius (all); Listener and Azed puzzles WITH a preamble | indicators removed or replaced by the device; definition may be the preamble's | noInd 3-13%, defPre 6-7%; every sampled noIndicator clue was a device clue |
-| Azed, Listener, Mephisto (all eras) | enumeration counts letters, not words | code comment: Mephisto hyphens in 2 of 15,459; `answer_marks` |
+| Azed, Listener (all eras), Mephisto to 2017-04 | enumeration counts letters, not words | 4.5 |
 | Azed, Genius | specific shape rules (indicator sharing, halved deletion, nested containers, repeat-in-leaf ...) | allowance concentrations in 2.3 |
 | Everything else, every era in the sample | none observed | wpOnly 0, defPre 0, label 0, noInd <= 1.1% (model gaps) |
 
-Gaps in the evidence (stated, not hidden): Listener 1940s-1950s have no annotations;
+Gaps in the sample: Listener 1940s-1950s had no annotations;
 Telegraph 1940s has 15 annotated clues; Everyman 1940s 30. Eras for those stay strict until
-phase 2's full-corpus run says otherwise. Guardian/Araucaria is NOT a separate band: the
+measured. Guardian/Araucaria is NOT a separate band: the
 evidence is per puzzle (his preamble puzzles), and cryptic-24355/26014 are the two stored
 refusals; his ordinary puzzles meet every convention.
 
@@ -308,214 +172,28 @@ refusal. "make", "may be", "might", "into" and "used" are not refused. Stored ca
 redo list as `bareAnagramSignal`. Where the clue reads one way, code mends it (tools/mend_bare_signal.py,
 on fresh annotations too; `python3 tools/repairs.py bare_signal` sweeps the queued ones). A walkthrough sentence that only explains the word as the signal is replaced by one standard sentence, or dropped where the text already says the letters are rearranged; one that carries another fact is left to the model.
 
-## 3. Profile design
+## 3. How a profile works
 
-### 3.1 Principles
+- **Strict is the default and has no escape hatches.** An unlisted series or date, or a dated band against an
+  undated puzzle, gets the strict profile. `authored` puzzles are always strict.
+- **A relaxation names one rule for one source and date range, and cites its evidence.** Bands that match a
+  puzzle merge: relaxations union (the stricter level wins where two name one rule), flags union.
+- **Rule ids** are `style_profile.RULES`, plus `shape.<field>` for each `wordplay.<field>` the backlog counts.
+  Levels are `error`, `warn`, `allow`, `off`. The structural checks (the answer matches the grid, quotes are in
+  the clue, every clue is annotated, type names) have no rule id, so no band can relax them.
+- **A per-clue flag is legal only where a band lists it** (`style_profile.CLUE_FLAGS`).
+- **The run is told before it writes**: the annotate view carries `flagsAllowed`, `flagsRefused` (with the ways
+  out) and `unsignalledAnagrams` (`annotate_check.write_view`). A refusal message names the profile.
+- A band may match on `from`/`to` and on whether the puzzle prints a preamble or names a theme clue (`when`).
+- `series.py` keeps what each series is, `perLightEnumeration` included; a convention is a fact about a source
+  in an era and lives in the bands.
 
-1. **Strict is the default and has no escape hatches.** An unlisted series, date or file with
-   no date gets the strict profile.
-2. **A relaxation names ONE rule, ONE source, ONE date range, and cites its evidence row**
-   (a pointer to a row in this doc or a committed measurement). A relaxation without evidence
-   fails the profile data test.
-3. **Per-clue flags stay, but are legal only where the profile lists them.** The flag is
-   the annotator's way to say "this clue is an instance of the relaxed convention"; the
-   profile is what says whether that convention exists for this source.
-4. **Authored puzzles are always strict**, and strictest: `authored` keeps its extra
-   authored-only checks (adjacency, link vocabulary, reversal direction, surface). Profiles
-   do not touch it.
-5. **A relaxation lowers a rule to "warn" or "off" and never silences the structural
-   checks** (answer matches grid, quotes are in the clue, every clue annotated).
+## 4. The rules that follow a profile
 
-### 3.2 Where profiles live
+### 4.1 Times labels and no-definition clues: the corpus run
 
-`tools/data/style_profiles.json` (data, like `books.json` and `clue_joints.json`) plus
-`tools/style_profile.py` (the reader). NOT in `series.py`: that file is "what each series IS"
-(publisher, numbering, badge). A convention is a fact about a source in an era; one series has
-many, and `series.py` has no date notion. `series.py` keeps `perLightEnumeration` (a fact about
-how counts are PRINTED, read by the fetcher before any annotation exists); the profile reads
-it, it does not duplicate it.
-
-```json
-{
-  "_why": "Strict by default. A band loosens named rules only where docs/STYLE_PROFILES.md shows the source used the convention.",
-  "profiles": [
-    {
-      "id": "times-1930-1949",
-      "series": ["times"],
-      "from": "1930-01-01", "to": "1949-12-31",
-      "label": "Times 1930-1949",
-      "describe": "Some clues have no separate definition; '(anag.)' stands for an anagram indicator.",
-      "relax": {
-        "definition.required":   {"level": "off",  "evidence": "2.1 Times 1930s/40s wpOnly 11.6%/10.6%"},
-        "indicator.label":       {"level": "allow", "evidence": "2.1 label 3.6%/3.1%"}
-      },
-      "flags": ["wordplayOnly"]
-    },
-    {
-      "id": "times-1950-1959",
-      "series": ["times"], "from": "1950-01-01", "to": "1959-12-31",
-      "label": "Times 1950s",
-      "describe": "'(anag.)' labels stand for an anagram indicator.",
-      "relax": {"indicator.label": {"level": "allow", "evidence": "2.1 label 2.1%"}},
-      "flags": []
-    },
-    {
-      "id": "preamble-device",
-      "series": ["genius", "listener", "azed", "mephisto"],
-      "when": {"preamble": true},
-      "relax": {
-        "indicator.required": {"level": "warn", "evidence": "2.2"}
-      },
-      "flags": ["definedByPreamble"]
-    },
-    {
-      "id": "letter-count-enumeration",
-      "series": ["azed", "listener", "mephisto"],
-      "relax": {"enumeration.words": {"level": "off", "evidence": "annotation.py L205-209"}}
-    },
-    {
-      "id": "azed-genius-shape",
-      "series": ["azed", "genius"],
-      "relax": {"shape.anagramOfContainer": {"level": "warn", "evidence": "2.3"},
-                "shape.delStraddle": {"level": "warn", "evidence": "2.3"}}
-    }
-  ]
-}
-```
-
-Resolution: all bands whose `series` contains `series.of(puzzle)`, whose `from..to` contains
-`puzzle["date"]` (open ends allowed; a dated band never matches an undated puzzle) and whose
-`when` holds, are MERGED: relaxations union, the stricter level wins where two bands name the
-same rule, `flags` union. No match = the strict profile. A band may not name a rule id
-unknown to the rule registry (data test). `series.of(puzzle)` already exists
-(`series.py` L1077) and `puzzle["date"]` is the ISO date every non-`datedFromNeighbours`
-series carries (`puzzle_integrity` DATE).
-
-### 3.3 Reader API (`tools/style_profile.py`)
-
-```python
-@dataclass(frozen=True)
-class Profile:
-    ids: tuple[str, ...]            # bands that matched, [] = strict
-    relax: dict[str, str]           # rule id -> "warn" | "off" | "allow"
-    flags: frozenset[str]           # per-clue flags this source may use
-    describe: tuple[str, ...]
-
-    def level(self, rule) -> str    # "error" unless relaxed
-    def allows_flag(self, flag) -> bool
-
-def of(puzzle) -> Profile          # series.of(puzzle) + puzzle.get("date") (+ preamble)
-STRICT = Profile((), {}, frozenset(), ())
-```
-
-Cached per `(series, date, bool(preamble))`.
-
-### 3.4 How the checkers use it
-
-`validate_annotations._validate_puzzle` computes `style = style_profile.of(puzzle)` once.
-Two mechanisms, chosen to keep the diff small and each rule's message unchanged:
-
-1. **Sink wrapper.** Each existing check already appends to `errors` / `warnings`. A tiny
-   `emit(rule_id, check_fn, *args)` runs the check against scratch lists and routes what it
-   produced by `style.level(rule_id)`: error -> errors, warn -> warnings, off -> dropped.
-   Existing check functions are unchanged; the call sites in `_validate_puzzle` (a few dozen lines
-   listed in 1) gain a rule id. A test (3.8) asserts every call is wrapped, so a new check
-   cannot skip the profile.
-2. **Flag gate.** Before the "missing annotation field" loop:
-   `for flag in ("wordplayOnly","definedByPreamble","andLit"): if flag in ann and not style.allows_flag(flag): error`.
-   The message names the profile and the ways out (`style_profile.NO_DEFINITION_WAYS_OUT`): a
-   `def`, an &lit, or that one clue `withheld`; never the puzzle withdrawn. The existing
-   `wordplay_only_errors` stays and runs only when the flag is allowed.
-
-Shape rules: `shape_queue.CONVENTION_SERIES` / `exempt(pid)` / `_convention_exempt` /
-`shape_finding` are replaced by `style.level("shape.<field>")`, per BACKLOG_MARKERS field, so
-the exemption becomes a named list (2.3). `shape_queue.exempt(pid)` (which takes an id, not a
-puzzle) becomes `style_profile.of_id(pid)`, resolved from the puzzle file's date.
-
-`annotate_check` imports the same reader (`series.of(puzzle)` is already used in
-`write_view`); it needs no logic of its own, because it runs `validate_puzzle`. The first
-check and the apply gate therefore see the same profile.
-
-Enumeration: `annotation.LETTER_COUNT_ONLY` becomes
-`style_profile.of(puzzle).level("enumeration.words") == "off"`; `answer_marks(entry, puzzle)`
-already receives the puzzle.
-
-### 3.5 What the model sees
-
-The annotate prompt does not restate rules (`build_annotate_prompt.py`: "A rule a check can
-see being broken is explained in that check's own message"). So:
-
-- **Strict puzzle: one key, `flagsRefused`** (12-08): each refused flag and its ways out, the refusal's own
-  words. With nothing said, 390 of 10,608 runs set wordplayOnly and were refused, all 587 clues with no `def`.
-- **Relaxed puzzle:** `write_view` adds one key, `style`, to the run's view (a new entry in
-  `VIEW_KEYS`):
-  `"style": {"profile": "Times 1930-1949", "differences": ["some clues have no separate definition: set wordplayOnly", "'(anag.)' is the anagram indicator"], "flagsAllowed": ["wordplayOnly"]}`.
-  It is computed from `Profile.describe` and `flags`, so the text lives in the data file once.
-- **Refusal messages** name the profile and the evidence-based default ("This source's clues
-  have a definition; the flag is refused"). A run that cannot find the definition withdraws
-  rather than invents one.
-- `annotate_prompt.md` L163-170 (the `wordplayOnly` / `definedByPreamble` bullets) shrink to
-  "see `style` in your view: flags not listed there are refused".
-
-### 3.6 What the site might show
-
-Profile text is derived at build time from the profile and never stored in the puzzle file:
-a one-line note in the puzzle's intro/teach header ("Times 1940: in this era a clue may have
-no separate definition, and '(anag.)' stands for an anagram indicator") using `describe`. A
-strict puzzle shows nothing. This is optional and last in the rollout.
-
-### 3.7 Rule changes this enables (not in the first rollout)
-
-- `definition.atEnd`: a definition at one end of the clue (2.1 `defMid` 1-6% modern, 7-10%
-  Times <= 1969). Add as a **warning** under strict; relax per band (Times, Listener 1930s, 9-10%) when
-  evidence shows the era did it. Needs the full-corpus run to separate real middle-definitions
-  from mis-typed double definitions.
-- `link.vocabulary` for published puzzles (authored-only today) as a warning, using
-  `clue_joints.json`, which is measured per corpus; make the measurement per source/era in
-  `build_clue_joints.py` and let old Times carry its own list.
-- `andlit.flagged` as an error for series where the setter's `&lit` is visible (the sample's `andLit` is 0-5%; Times 1950s 5.1% is the highest).
-
-### 3.8 Tests (written with the code, listed here)
-
-`tests/test_style_profile.py` (plain script style like the existing `tests/test_*.py`):
-
-1. Data: every band has `id`, `series`, valid dates, `from <= to`; no two bands with the same
-   rule id overlap in series+date unless levels agree; every `relax` key is in the rule
-   registry; every `relax` has a non-empty `evidence`; every `flags` entry is in
-   `annotation.MODEL_PASS`; no band names `authored`.
-2. Resolution: `times` 1945 -> `wordplayOnly` allowed; `times` 1950 -> not allowed, label
-   allowed; `times` 1960 -> strict; `azed` 2010 with no preamble -> `wordplayOnly` refused,
-   `indicator.required` error; `genius` with preamble -> warn; undated Times -> strict;
-   unknown series -> strict; `authored` -> strict whatever the date.
-3. Equivalence (the no-op step, 4.2): `LETTER_COUNT_ONLY` == series whose profile relaxes
-   `enumeration.words`; `CONVENTION_SERIES` == series whose profile relaxes `shape.*`.
-4. Call-site coverage: an AST scan (as `annotate_audit.py` already does for the messages)
-   asserts every check function named in 1 is called through `emit(...)` with a known rule id.
-5. Fixture per band: one stored puzzle per profile passes with the profile and, with
-   `STRICT`, fails exactly the relaxed rule. A mutated copy with `wordplayOnly` injected into a
-   2010 Azed and a 1955 Times each fails with the profile-named message.
-6. `tests/test_mend_wordplay_only.py` extended: `mend_wordplay_only` does not add the flag
-   where the profile refuses it (it would loop: mend adds, check refuses).
-7. `tests/test_annotate_*`: the `style` key is in the view of a Times 1940 puzzle and absent
-   from a Times 2010 one.
-
-## 4. Rollout
-
-Each step is its own commit, gated before it lands. "Gate" = a CI job over the stored
-corpus (not run locally).
-
-### 4.1 Step 0: measurement tool (no behaviour change)
-
-Commit `tools/style_evidence.py` (the throwaway script of section 0, cleaned): reads every
-stored puzzle, writes `docs/style_evidence.json` and the section-2.1 table per series and
-decade, with `--series times --years 1930-1969` for drill-down and a `--list-flag wordplayOnly`
-mode printing every clue that carries a flag. Run once in CI (workflow_dispatch) and replace
-the sample numbers above with full-corpus numbers. Bands in 3.2 are edited to match; the
-Times cut-off (1959 vs 1969 for labels) is decided from this run, not from a guess.
-
-**Step 0 result (full corpus, `docs/style_evidence.json`, 12-03).** Times, share of ALL clues
-with a "(anag" / "(rev" / "(hid" / "(&lit" label, and of annotated clues with `wordplayOnly`
-(`tools/style_evidence.py --series times --years 1930-1979 --per year`):
+Full corpus, 12-03. Times, share of ALL clues with a "(anag" / "(rev" / "(hid" / "(&lit" label, and of
+annotated clues with `wordplayOnly`:
 
 | Times | label (all clues) | labelled, of annotated | wpOnly |
 |---|---|---|---|
@@ -527,192 +205,71 @@ with a "(anag" / "(rev" / "(hid" / "(&lit" label, and of annotated clues with `w
 
 By year: `wordplayOnly` is 6-14% every year 1931-1948 and exactly 0 from 1949 on; the label is
 3-4% to 1945, 1.7-2.7% 1946-1953, 1.1-1.6% 1954-1959, 0.5% 1960, 0.1% 1961 and 1962, 0.0% from
-1963. So the label cut-off is the end of 1962 (the last year with any), not 1959 or 1969, and the
-`wordplayOnly` band is 1930-1948 on the evidence (strict: 1949 shows none stored, so the doc's 1930-1949 is
-one year wide). Added at the coordinator's request: "(hidden)" in clue text is 0.2% of Times
+1963. The label band stops at 1959 (section 5). The stored `wordplayOnly` cliff at 1949 is the annotation record,
+not the setters: of printed clues (a clue whose letters, less an "(anag.)" label, are exactly the answer's has
+no definition), 12-04 counts 1.7-2.5% in 1946-48, 2.3% in 1949, 2.6% in 1950, 2.9% in 1951, 2.4% in 1952,
+2.1% in 1953, 1.5% in 1954, 1.0% in 1955, 1.4-1.5% in 1956-58, 1.2% in 1959, 0.5% in 1960, 0.1% in 1961-62
+and none from 1964.
+"(hidden)" in clue text is 0.2% of Times
 1930s clues and 0.0% in every later decade; a bare-count enumeration over a multi-word annotated
 answer (the HOVE-TO (6) habit) is 0 stored in every Times decade 1930-1979, which is survivorship
-(the validator refuses it, 2.3), so that convention is evidenced by refusals, not by this table.
+(the validator refuses it), so refusals are its evidence, not this table.
 
-### 4.2 Step 1: profiles reproduce today (zero behaviour change)
+### 4.3 `wordplayOnly` and the "(anag.)" label
 
-Add `style_profile.py`, the data file and the `emit` wrapper, with bands that reproduce
-EXACTLY today's behaviour: every series allows `wordplayOnly` and `definedByPreamble`;
-Azed/Listener/Mephisto letter-count; Azed/Genius exempt from `shape.*` (all of it). Replace
-`LETTER_COUNT_ONLY` and `CONVENTION_SERIES` with lookups.
-**Gate:** the full corpus validation output (`validate_annotations.py` whole corpus, all four
-shards) is identical before and after: same errors, same warnings, same backlog totals. Test 3
-above proves the equivalence.
+- `wordplayOnly` is allowed for Times 1930-1959, Nation 1947-1948 and Listener 1930 (the first year's grids hold
+  word fragments and the clue names the word and the cut, "Half a Finn." UGR; 1931-33 also print such clues but
+  were not read). Everywhere else every clue needs a `def`.
+- Where allowed, `wordplay_only_errors` still requires that every clue word be wordplay.
+- `definition.required` is relaxed nowhere: the flag is the only way out (section 5).
+- `indicator.label` is allowed for Times 1930-1959: "(anag.)" is filed as the anagram indicator. No check reads it.
+- A stored flag the profile refuses is queued in `tools/data/shape_reannotate/` as "wordplayOnly outside era" and
+  is a warning until redone; any other is an error. `mend_wordplay_only` adds the flag only where allowed.
 
-### 4.3 Step 2: Times, early eras first (the burn backlog is mostly old Times)
+### 4.4 Preamble devices
 
-The Times is where the `wordplayOnly` flag was added (12-03) and where the burn work sits
-(Times 785 of 1,276 failed annotate rows; 1,200 are the OCR-misalignment gate, not rules).
-Changes, in order:
+- `definedByPreamble` is no band's business: a clue may use it only where the puzzle's own `preambleGrants` give
+  that clue `noDefinition` (`tools/preamble_grants.py`, [PUZZLE_FORMAT.md](PUZZLE_FORMAT.md)). Stored uses outside
+  that are queued as "definedByPreamble outside preamble device".
+- An op the preamble signals is marked `"device": true` by code and counts as indicated.
+- `shape.noIndicator` is off for Azed and Genius puzzles with a preamble, and only for them. A puzzle with no
+  preamble on file stays strict.
 
-1. Flag gate: `wordplayOnly` allowed in `times` 1930-1948 only (the run showed 1949 is 3 clues, not a band) (and, if 4.1 finds hits,
-   the exact further bands the full run shows; nothing wider). Everything else refuses it.
-   **Gate:** `style_evidence --list-flag wordplayOnly` must list no stored clue outside the
-   allowed bands. A hit is a genuinely wrong stored annotation (a model gave up on a clue
-   that has a definition): each goes to `shape_reannotate.json` with reason
-   "wordplayOnly outside era", is re-annotated through the existing queue, and the profile
-   change lands only after the list is empty or the clues are queued. Sample says zero.
-2. `indicator.label`: make "(anag.)" an explicit allowed indicator word list for Times
-   <= 1959 (the cut-off from 4.1). **Gate:** zero change in pass/fail for the existing Times
-   puzzles; the labelled clues' indicator note text stays as filed.
-3. `definition.required` relaxed (as the flag) only 1930-1949; the 1950-1959 band keeps
-   it strict. This is the line that makes a 1955 Times clue with no `def` an error, so the
-   annotator must find the definition.
-   **Gate:** every stored 1950-1959 Times clue with a `def` still passes (0 `wordplayOnly`
-   observed in 2,440). Newly failing = none expected; list any and re-annotate.
-4. Burn consequence: the early-era Times puzzles the burn has not annotated are annotated
-   under their own profile (view shows `style`). The `wordplayOnly` mender
-   (`mend_wordplay_only`) only fires for a puzzle whose profile allows the flag.
+### 4.5 Shape exemptions and enumeration
 
-**Step 2 result (12-03).** Done: the `wordplayOnly` flag gate, the label band, the mender gate. One
-corpus pass, `style_evidence --list-flag wordplayOnly` (nice/ionice, 35 s): 7,185 stored clues carry the
-flag. 7,081 are Times 1930-1948 (every year 1930-1948 has 140-635), which is the allowed band. The other
-**104 sit outside it and are queued** in `tools/data/shape_reannotate/` with the reason
-"wordplayOnly outside era": Times 1949 3, 1950 2, 1951 8, 1952 13, 1953 9, 1954 4, 1962 1 (40 in all);
-Nation 1947-48 54 (24 + 30); Listener 1930 6; Azed 2009, cryptic 1998, ftcryptic 1976, Telegraph 1970 one
-each. Unlike the step-0 sample (0 from 1949), these exist because the flag only arrived on 12-03 and the
-mender added it to any clue with no `def` and every word covered; the 1949 cliff (464 clues in 1948, 3 in
-1949) says the setters stopped, so the band stays 1930-1948. **Corrected 12-04:** that cliff was the
-annotation record, not the setters. Counting the printed clues of every Times puzzle (a clue whose letters, less an
-"(anag.)" label, are exactly the answer's has no definition): 1946-48 1.7-2.5% of clues, 1949 2.3%, 1950 2.6%, 1951 2.9%,
-1952 2.4%, 1953 2.1%, 1954 1.5%, 1955 1.0%, 1956-58 1.4-1.5%, 1959 1.2%, 1960 0.5%, 1961-62 0.1%, 0 from 1964. The band
-(`times-1930-1959-wordplay`) now runs to 1959, as the label band does; the 1949-1959 queue rows are stale (`settled`). Until each is redone, the refusal for a queued
-clue is a warning, not an error (`validate_annotations.queued_outside_era`), so CI stays green; every other
-refusal is an error. `mend_wordplay_only` only fires where the profile allows the flag. Item 2 (`indicator.label`)
-is a declared band, no pass/fail change; item 3 (`definition.required`) is kept strict everywhere, per Q2.
+- Azed and Genius are exempt from nine shape rules, never the whole `wordplay.*` family: `anagramOfContainer`,
+  `delStraddle`, `halvedAsDeletion`, `indLeafOverlap`, `repeatInLeaf`, `nestedSameOp`, `splitSharedIndicator`,
+  `arityIns`, `paddingLeaf` (each at least 10 stored allowances and at least 25% of the rule's, section 2.3).
+- Enumeration counts letters, not words, for Azed and Listener (all years) and Mephisto to 2017-04-30. Azed
+  prints "(n, two words)" or a bare count (on 12-03, 8 of 792 stored puzzles showed a comma or hyphen, none after
+  2019). Listener prints bare counts. From mephisto-2958 (2017-05-07) 36 to 44 of every 42 to 49 Mephisto
+  puzzles a year print breaks such as (6,6).
 
-**Listener 1930 (12-04).** Band `listener-1930` allows `wordplayOnly` for Listener puzzles dated 1930. The first
-year's grids hold word fragments and the clue names the word and the cut ("Half a Finn." UGR, "First syllable of a
-special kind of spear." LEIST), so no clue word defines the entry. Evidence is in the band's `evidence` field;
-1931-33 also print fragment clues but were not read, so the band stops at 1930.
+### 4.7 Rules that reach published puzzles
 
-### 4.4 Step 3: preamble-device series (Genius, Listener, Azed, Mephisto)
+- Anagram indicator adjacency is two shape rules read from the wordplay tree, for every series: `anaApart` (only a
+  link word, a definition word or nothing between the indicator and the nearest fodder piece) and
+  `anaIndInFodder` (the indicator does not overlap a fodder leaf). By hand on 12-03, about 85% of `anaApart` hits
+  were real faults (Times, Telegraph), and all 3 `anaIndInFodder` hits.
+- A published clue's link words go through the shape rule `linkVocab` (`validate_shape_warn.link_vocab_misuse`,
+  vocabulary `link_vocabulary()`); `link.vocabulary` itself is checked for authored puzzles only. Read by hand on
+  12-03, every band was above 50% real faults (Times 1960+ 95%, Azed 82%), so it applies to all.
+- `indicator.reversalDirection` is authored-only: 25 of 2,087 published reversals failed it on 12-03.
 
-`definedByPreamble` is no band's business since 12-04: in every source, a clue may use it only where the
-puzzle's own `preambleGrants` gives that clue `noDefinition` (`tools/preamble_grants.py`, docs/PUZZLE_FORMAT.md).
+## 5. Settled choices
 
-Key on the preamble, not the series alone: `indicator.required` is `warn` only while the
-puzzle has a preamble (or `themeClue`); a Genius puzzle with no preamble on file is strict
-and already withheld (the withdrawal reasons "no preamble on file" are this case).
-**Gate:** the stored `wordplay.noIndicator` allowances are re-sorted: those in
-puzzles with a preamble keep their allowance; those without (everything outside Azed and Genius is the bulk, less any in
-preamble puzzles) become the
-**re-annotation list**: `tools/data/shape_reannotate/` rows with reason "no indicator,
-no preamble device", worked by the burn last (it is already the last tier). The hand sample
-(2.3) says these are model gaps, so the list is expected to shrink on re-annotation, not turn
-out to be setter violations. A clue that comes back as a genuine `&lit` hidden ("Some kimono
-binder?") is fixed by recording the indicator, not by a flag.
-
-### 4.5 Step 4: tighten the exemptions
-
-Replace the all-`wordplay.*` exemption for Azed/Genius with the named list from 2.3
-(`anagramOfContainer`, `delStraddle`, `halvedAsDeletion`, `indLeafOverlap`, `repeatInLeaf`,
-`nestedSameOp`, `splitSharedIndicator`, `arityIns`, `paddingLeaf`, ... threshold: >= 10
-stored allowances or 25% of the series' allowances). **Gate:** the rules that leave the
-list (`cdefRepeat`, `deletionScattered`, `charadeInCharade`, ...) produce a list of newly
-flagged stored clues (expected single digits, 2.3); those clues are queued
-(`tools/requeue_drift.py --write` already handles "a rule edit newly flags committed puzzles").
-
-**Step 3a/4 result (12-03, one corpus pass over 99,766 files, nice/ionice).**
-- `definedByPreamble` is allowed only for Genius, Listener, Azed and Mephisto while the puzzle prints a preamble
-  (or names a themeClue); the "every published series" band is gone. 1,250 stored uses are outside it and are queued in
-  `shape_reannotate.json` as "definedByPreamble outside preamble device" (a warning until redone): cryptic 1,194,
-  ftcryptic 50, independent 4, cyclops 2. `wordplayOnly` is now refused on authored puzzles too; the pass found one more
-  stored use outside the Times band (telegraph-20078, 2 clues), queued as "wordplayOnly outside era".
-- The Azed/Genius blanket `shape.*` exemption is replaced by the nine rules 2.3 names (`anagramOfContainer`, `delStraddle`,
-  `halvedAsDeletion`, `indLeafOverlap`, `repeatInLeaf`, `nestedSameOp`, `splitSharedIndicator`, `arityIns`, `paddingLeaf`;
-  each at least 10 stored and at least 25% of the rule's allowances), plus `noIndicator` while the puzzle has a preamble.
-  Every other rule applies. Rules with an Azed/Genius share but no convention behind them (`linkInLeaf` 58, `nestedContainer` 28,
-  `reversedCharadeOrder` 28, `poolGap` 27, `halfInLeaf` 24) were not added. Newly past their allowance (clues, all Azed or Genius):
-  `inDefinition` 119 (13 puzzles), `noIndicator` 9 (6 puzzles, no preamble), `bareInCharade` 7, `bareInitial` 4, `indFolded` 1,
-  `deletionInside` 1; the first, third to fifth are warning-only rules (no error, no queue). The 6 `noIndicator` puzzles (azed-120,
-  1816, 1835, 2367, 2542, 2635) had their allowance raised to the count (annotation_backlog.json); that rule is not in the redo gate
-  so no rows were queued. Stored allowances already held every other hit.
-
-### 4.6 Step 5: prompt, view, site
-
-`style` key in the annotate view (3.5), the prompt bullets shrunk, build-time site note
-(3.6). **Gate:** `build_annotate_prompt.py --check`; an annotate view for a strict puzzle is
-byte-identical to today's.
-
-### 4.7 Step 6: new strict rules
-
-`definition.atEnd` and published-puzzle `link.vocabulary` as warnings with per-source bands
-(3.7), after 4.1's full-corpus numbers; promote to errors per series when the warnings are
-drained, through the existing ratchet (`annotation_backlog.json` fields).
-
-**Step 6 result (12-03).** `indicator.adjacent` and `indicator.outsideFodder` first flagged 1,703 and 7,387 stored clues (not the ~24 of
-the old calibration): the hull of the blocks' fragments swallowed an indicator standing between two pieces of a split fodder ("A cut vein
-treated with oil"), and read a fodder's deletion word ("endlessly") as a gap. They are now the shape rules `anaApart` and `anaIndInFodder`,
-read from the located wordplay tree: the fodder is its leaves as separate pieces plus the nested ops' indicators; `anaApart` needs a link word,
-definition word or nothing between the indicator and the nearest piece on either side; `anaIndInFodder` needs the indicator not to overlap a leaf.
-Words joining one fodder piece to another ("associated with", "storing") are not the indicator's gap: a first, whole-chain reading flagged 242
-modern hits of which 16 of 30 sampled were such joiners (about 45% real); narrowing to the indicator's own gap left 56 modern hits, 19 of 30
-sampled real (a clue word with no job: an unfiled leaf for a letter, "ring", "ar", "2 hen", "intermittently"), 7 joiners filed as link words,
-2 unclear: about 63% real. `anaApart`: 112 stored hits in 111 puzzles (all series), `anaIndInFodder`: 3 (modern sample 1 of 2 real, a
-cross-reference clue the other); both are counted by the ratchet, their stored hits are queued for redo (115 clues, allowances seeded at the
-count), and a fresh annotation fails them in the validator and the redo gate (`shape_queue._validator_rules`). One corpus survey (99,790 files)
-and a re-survey of the 334 puzzles it flagged under the first reading.
-**Soundness pass (12-03, second).** `anaApart` and `anaIndInFodder` were re-read after a further filter: the clue words a deletion removes
-("not Roman Catholic", "denied independence", "only one gram": a letters-only leaf with no words) are the fodder's, not a gap (5 of 60 sampled
-`anaApart` hits). `anaApart`: 60 of 112 hits read by hand, 46 real (about 85% after the filter; Times 48, Telegraph 15 of the 105 left). `anaIndInFodder`: 3 stored hits,
-all 3 real (too few to sample 50). Both stay errors for every series (no band relaxes them); allowances reseeded at the count (104, 2).
-`link.vocabulary` stays authored-only; published clues go through the shape rule `linkVocab` (`validate_shape_warn.link_vocab_misuse`): a word
-of the link slot (the clue's runs no definition, indicator or leaf covers) outside `link_vocabulary()`. Its first reading was 8,217 hits of which 26 of 70
-sampled were false; it now leaves out clues with no wordplay tree, capitalised names, -s/-ed/-ing forms, contractions of vocabulary words, cross-reference
-and enumeration pointers, run-together words ("fora"), the conjunctions the vocabulary lacks (whilst, albeit, tho, till), stubs of one or two letters,
-annotations filed for another clue's text (`wordplaySwap` puzzles), and the link runs a letters-only leaf stands for. Real-fault share of the hits left,
-read by hand (clue, definition and tree): Times 1960+ 57 of 60 (95%), Times 1930-1959 about 39 of 45 (87%), Telegraph 54 of 55 (98%), Azed about 41 of 50
-(82%), Genius, Cyclops, Mephisto, Listener and book puzzles about 38 of 45 (85%), the other newspapers about 41 of 45 (90%): every band is above 50%,
-so the rule applies to all of them and the `times-link-vocabulary` band is gone. On 12-03, 6,447 stored clues in 5,811 puzzles were queued for redo
-(`shape_reannotate.json`, reason `linkVocab`), allowances seeded at the survey's count. The mechanical fixer is `r_link_indicator` (`repairs.RULES["linkVocab"]`,
-run on every fresh annotation by `apply_annotations.landed`, so by annotate_check): a link-slot word that touches an op's indicator and makes with it a phrase the
-corpus files under that op's type (20+ uses, 80%) joins the indicator. It changes 0 of 2,246 stored hits: the other faults (an unfiled content word, a definition cut short)
-need the model. Second fixer (12-06), `r_link_hidden_pad`: words no field holds that touch a hid() leaf of one plain leaf (spaces only) and carry a
-word outside the vocabulary are the rest of the phrase the answer hides in, so the leaf grows over them (the gate checks the answer is still in its letters). Replayed on the
-first checks of 155 sessions that failed on linkVocab on 12-05 (165 flagged clues): it clears 25 clues, 23 sessions, 19 of them with nothing else failing. The rule itself is
-untouched: verb phrases between wordplay and definition ("to incur", "will suffice", "recipe for") still fail and are for the owner to judge. `reversalDirection` stays authored-only (25 of 2,087 published reversals fail it).
-**Azed/Genius past their allowance (12-03, `queue_debt.py survey --series azed genius`, then `queue --exempted --write`).** With the
-blanket exemption gone, 933 annotated Azed/Genius puzzles were surveyed once. Newly past their allowance in rules the redo gate knows:
-inDefinition 119 clues (13 puzzles), unindicatedBare 443 (133 puzzles; the brief did not list it, but the validator refuses it too),
-bareInitial 4, deletionInside 1; all queued, allowances set to the count found (16 deletionInside and 3 delOnePiece allowances that
-were wider than their count cut back). noIndicator: the allowances the tightening worker raised for azed-120, 1816, 1835, 2367, 2542
-and 2635 equal their real counts (1, 1, 1, 2, 2, 2) and clash with nothing the debt worker wrote; 196 noIndicator clues of non-preamble Azed/Genius
-puzzles that the debt pass skipped as exempt are now queued. bareInCharade (7) and indFolded (1) are warn-only rules: nothing to queue.
-**Enumeration (step 5).** Azed prints "(n, two words)" or a bare count (8 of 792 stored puzzles show a comma or hyphen, none after
-2019): the exemption stays. Listener: bare counts: stays. Mephisto prints "(n, two words)" or a bare count to 2016 but from
-mephisto-2958 (2017-05-07) 36 to 44 of every 42 to 49 puzzles a year print breaks such as (6,6): its exemption now ends 2017-04-30.
-`SHAPE_GRACE_UNTIL` and `SHAPE_GRACE_FIELDS` are removed (the window had been 0).
-
-### 4.8 What "done" looks like per step
-
-A step is done when: the gate job passes; the committed `docs/style_evidence.json` numbers
-cited by the profile's `evidence` fields match a rerun; `tests/test_style_profile.py` passes
-in tests.yml; and every stored annotation the stricter rule newly refused is either on the
-re-annotation list with a reason or has been re-filed.
-
-## 5. Open questions for Paul (answered)
-
-1. Times label cut-off: **answered, narrower band.** The full run puts the last labelled clue in 1962
-   (0.5% of 1960, 0.1% of 1961 and 1962), but that residual does not clearly need a wider band, so
-   `indicator.label` is allowed for Times 1930-1959 (band `times-1930-1959`). A label in a 1960-62 clue is
-   not refused by anything today (no rule reads it), so the choice changes no pass/fail.
-2. For wordplay-only Times clues the doc relaxed `definition.required` fully. **Answered, keep the narrow
-   option:** `definition.required` is relaxed nowhere. The only way out is the `wordplayOnly` flag, which
-   `wordplay_only_errors` allows only when the clue is an anagram or charade with every word in the wordplay.
-3. Preamble keyed: **answered, strict.** A Genius/Listener/Azed/Mephisto puzzle with no preamble on file
-   stays strict (and so withheld, as now) rather than inheriting the series relaxation. (Step 3 builds this.)
+1. Times label cut-off: the narrower band, 1930-1959. The last labelled clue is in 1962 (0.5% of 1960, 0.1% of
+   1961 and 1962), a residual that does not clearly need a wider band, and no rule reads the label.
+2. `definition.required` is relaxed nowhere; only the `wordplayOnly` flag, on a clue whose wordplay covers every
+   word.
+3. A Genius, Listener, Azed or Mephisto puzzle with no preamble on file stays strict (and so withheld).
 
 ## 6. Published conventions by paper
 
-Research note (desk research; no code or data touched). Purpose: check the relaxations in
-2.4 and the strict defaults in section 1 against what editors, setters and bloggers have
-actually written. Rule ids are the ones in section 1.
+In these tables "Move" is what the source argues for; only the bands and checks above are in force.
+
+Desk research: what editors, setters and bloggers have written, beside the relaxations in
+2.4 and the strict default. Rule ids are those of section 3 or names for checks that do not exist.
 
 Solidity key (how much weight a profile may put on it):
 
@@ -759,7 +316,7 @@ Sources (short names used below):
 |---|---|---|---|---|
 | 6.1.1 | Modern Times: every clue has a definition and indicators ("woolly definitions and missing anagram indicators are not acceptable"; the Times and Guardian "aren't strictly Ximenean" otherwise) | `definition.required`, `indicator.required` | keep strict | A1 id51 - S |
 | 6.1.2 | 1930s-40s Times: clues with no definition were "commonplace" (Times 1940: MEANTIME, DECADENT, SHEARING, BYPASSES all wordplay-only; solvers "would have no problem") | `definition.required` | LOOSEN, confirms 2.4 row 1 | T2 - S. Ximenes counts three letters-only clues among the Across and three among the Down of Times No. 1 (1930), two in a later puzzle; "fairly common in the early days", still in "the most reputable circles": X2 - B |
-| 6.1.3 | Early bald "(anag.)" as the whole indication: "universal" when anagram clues were first thought of, "still sometimes used" in 1966; Ximenes does not want "that dull little (anag.) back" | `indicator.label`, `indicator.required` | LOOSEN, confirms 2.4 row 2. Shows the label outlived 1959 elsewhere, so the 1960s residual (open question 1) is plausibly real | X2, X5 - B |
+| 6.1.3 | Early bald "(anag.)" as the whole indication: "universal" when anagram clues were first thought of, "still sometimes used" in 1966; Ximenes does not want "that dull little (anag.) back" | `indicator.label`, `indicator.required` | LOOSEN, confirms 2.4 row 2. Shows the label outlived 1959 elsewhere, so the 1960s residual (section 5) is plausibly real | X2, X5 - B |
 | 6.1.4 | One Times No. 1 (1930) clue is an indirect anagram (a disguised anagram plus definition) | `anagram.fodderFromClue`, `shape.anagramSynonym` | possible LOOSEN for Times pre-1950 only. One data point: do not relax until a stored clue needs it | X2 - B |
 | 6.1.5 | Enumeration of the day: HOVE-TO printed as (6) in 1940 ("led some solvers to reject it") | `enumeration.words` | possible LOOSEN (new): Times pre-1950 may give a hyphenated or two-word answer as one letter count. Measure stored 1930s-40s Times first | T2 - S (one clue) |
 | 6.1.6 | Early "(hidden)" written in place of an indicator | `indicator.required` | extend the 6.1.3 label rule to "(hidden)" for the same era | X2 - B |
@@ -781,9 +338,9 @@ Sources (short names used below):
 |---|---|---|---|---|
 | 6.2.1 | A normal cryptic clue is judged as "a definition of the answer, and a grammatically and consistently worded description" of its construction; other clue types "by analogy with this" | `definition.required`, `indicator.required` | keep strict; the preamble device (6.2.4) is the only relaxation | L1 Notes_S8 - E |
 | 6.2.2 | Setters should avoid words, meanings and abbreviations not in Chambers (except familiar proper names); each homophone must be supported by Chambers | abbreviation/homophone notes | LOOSEN relative to the Times: Chambers-only abbreviations and pronunciations are acceptable | L1 Notes_S8 - E |
-| 6.2.3 | The editors' list of clueing errors: redundant words, double duty ("Short measures found in Chester"), ungrammatical or inconsistent wording ("Leading sailor had fish"), inaccurate indication, unobvious indirectness, uncalled-for past tense, two definitions with the same meaning, ambiguous answer, misleading punctuation, misleading word spacing | `shape.doubleIndicator`, `shape.sharedIndicator`, `link.notAnOrder` | TIGHTEN, not loosen: Listener is the strictest published authority available. It contradicts the whole-series `azed`/`genius` `_convention_exempt` unless the clue is a preamble-device clue (2.2) | L1 Notes_SA - E |
+| 6.2.3 | The editors' list of clueing errors: redundant words, double duty ("Short measures found in Chester"), ungrammatical or inconsistent wording ("Leading sailor had fish"), inaccurate indication, unobvious indirectness, uncalled-for past tense, two definitions with the same meaning, ambiguous answer, misleading punctuation, misleading word spacing | `shape.doubleIndicator`, `shape.sharedIndicator`, `link.notAnOrder` | TIGHTEN, not loosen: Listener is the strictest published authority available | L1 Notes_SA - E |
 | 6.2.4 | Preamble devices: omitted letter, added letter, Playfair, jumbles and others change what is entered; "wordplay and number in brackets refer to the grid entry"; an extra-letter puzzle's "wordplay indicates the answer with an extra letter" | `indicator.required`, `flag.definedByPreamble`, `enumeration.words` | confirms 2.2: the licence belongs to the preamble, so needs a preamble on file | L1 Notes_SB - E |
-| 6.2.5 | "Numbers in brackets refer to lengths of grid entries" | enumeration | supports `LETTER_COUNT_ONLY` for Listener. Azed and Mephisto are not covered by anything read; their entry stays evidence-only (the code comment) | L1 Notes_SB - E (Listener only) |
+| 6.2.5 | "Numbers in brackets refer to lengths of grid entries" | enumeration | supports letter-count enumeration for Listener. Azed and Mephisto are not covered by anything read; their entry rests on the stored puzzles (4.5) | L1 Notes_SB - E (Listener only) |
 | 6.2.6 | Listener and Enigmatic Variations must keep to strictly Ximenean standards because puzzles are thematic with obscure vocabulary; Azed is "staunchly Ximenean" | `anagram.fodderFromClue`, indirect anagram | keep strict; no 6.1.4-style licence here | A1 id200/id51 - S |
 | 6.2.7 | Azed disapproves of double duty (a commenter's view); the "Azed slip" is "Azed's Clue-writing School"; slips are collected at andlit.org.uk; Manley's *Chambers Crossword Manual* (4th ed., 2006) covers it on pp. 208-216 | `andlit.flagged`, shape rules | undecided. Read the slips before adding a rule | fifteensquared comment - O; Manley pages second-hand |
 
@@ -817,7 +374,7 @@ Sources (short names used below):
 | 6.5.3 | Indirect anagram: dislikes them, exceptions only with "virtually no alternatives" | `shape.anagramSynonym` | confirms strict | X5 - B |
 | 6.5.4 | Double duty: a word serving as indicator and fodder, "no right" | `shape.doubleIndicator`, `shape.sharedIndicator` | confirms strict; with 6.2.3 | X5 - B; L1 Notes_SA - E |
 | 6.5.5 | Definition by example needs "?" or "perhaps" (A to B does not mean B to A) | `definition.required` | tighten for pre-Browne Times and all non-Times; see 6.1.11 | X5 - B; A1 id200 - S |
-| 6.5.6 | Definition at the start or end of the clue: a near-universal solver convention; some non-Ximenean setters bend it deliberately. Not found in the Ximenes chapters read | `definition.atEnd` (candidate, 1.1) | warning only on published clues, error on authored. Source is solving guides, not an editor | The Nation (US) "Hidden Meanings"; Irish Times Crosaire guide - O |
+| 6.5.6 | Definition at the start or end of the clue: a near-universal solver convention; some non-Ximenean setters bend it deliberately. Not found in the Ximenes chapters read | `definition.atEnd` (candidate) | warning only on published clues, error on authored. Source is solving guides, not an editor | The Nation (US) "Hidden Meanings"; Irish Times Crosaire guide - O |
 | 6.5.7 | Beginnings, middles and ends must be exact ("Redhead" for R, "a happy ending", a long "tail" criticised) | partial-letter shapes | confirms strict | X5 - B |
 | 6.5.8 | In a down word use "rising", not "back" or "returns" | `indicator.reversalDirection` | confirms the authored-only gate: Ximenes calls it firm, but published clues routinely differ | X5 - B |
 | 6.5.9 | Omitting punctuation between the two parts of a clue is accepted as universal; misleading punctuation is not | none | do not complain about an unpunctuated join | X5 - B |
@@ -826,65 +383,6 @@ Sources (short names used below):
 | 6.5.12 | "Gateshead" = G from "head of gate" (no apostrophe) is called non-Ximenean though widely accepted | `coverage.allWordsClaimed` | flag only in authored | A1 id51 - S |
 | 6.5.13 | Afrit's injunction: "You need not mean what you say, but you must say what you mean" (*Armchair Crosswords*, 1949) | the whole family | rationale only | X5, Crossword Unclued Afrit post - B/S |
 | 6.5.14 | Capitals: removing a needed capital is forbidden ("No!"); adding a deceptive one is allowed "at a pinch", ideally at the clue's start | `clue.capitals` (candidate) | warning: a proper noun in wordplay without a capital unless it opens the clue | X5 - B |
-
-### 6.6 What this changes in the existing doc
-
-1. 2.4 row "Times 1930-1949: no separate definition" is now backed by a counted source
-   (Ximenes: three letters-only clues in each direction of Times No. 1) and a 1940 blog.
-2. 2.4 row "label stands for the indicator" is backed by Ximenes ("universal" at first,
-   "still sometimes used" in 1966). Do not narrow it below 1959 on a hunch.
-3. Section 1.7's whole-series `azed`/`genius` exemption of the `wordplay.*` family is wider
-   than any published convention supports: the Listener errors list (6.2.3) treats double
-   duty, redundancy and misleading spacing as errors. Narrow to puzzles with a preamble.
-4. Section 1.4's `link.vocabulary` is authored-only; the Times has two published one-way
-   links (6.1.9) that a warning could cover.
-
-### 6.7 Concrete profile changes suggested beyond the current doc
-
-Ordered by solidity of source, strongest first.
-
-1. **No new loosening is licensed for any modern (post-1950) paper.** Every source says
-   definition, indicator and no indirect anagram hold. The only documented exceptions are
-   Times before 1950 and preamble devices. Default stays strict. (X5, L1, A1.)
-2. **Narrow the azed/genius exemption** from "whole `wordplay.*` family, whole series" to
-   "clues in puzzles that have a preamble naming a device". (L1 Notes_SA/SB, E.) Confirms
-   open question 3: no preamble stays strict.
-3. **Era-limited label**: treat "(anag.)" and "(hidden)" as one relaxation, Times to the end
-   of the 1950s, other papers to be measured; do not fix the Times end below 1959 yet.
-   (X2, X5, B.)
-4. **Enumeration for Times pre-1950**: relax only if a stored 1930s-40s Times shows a
-   hyphenated answer given as one count (6.1.5); measure with the evidence script first.
-5. **Times link order** check for "for" and "from"; "'s" for "has" is not a link.
-   Warning on published, error on authored. (T1, S.)
-6. **Times puzzle caps** `puzzle.anagramCap` (5 pure anagrams) and `puzzle.hiddenCap`
-   (1 pure hidden), warnings only; the source is observational. (T1, X5.)
-7. **Definition by example** strict (needs "?" or "perhaps") before Browne's tenure and
-   for every non-Times paper, relaxed afterwards for the Times; needs the date of Browne's
-   appointment before it can be a profile field. (T1, X5.)
-8. **Abbreviation dictionary is profile text, not a check**: Times = Collins-leaning with a
-   short, unpublished one-letter list; Listener/Azed/Mephisto/Telegraph = Chambers;
-   Independent and FT = any common usage; Telegraph also rejects W/D/L. Show to the
-   annotator (3.5); the checker has no such data. (T1, U1, L1.)
-9. **Keep `link.notAnOrder` and the definition-at-ends idea warning-only** on published
-   clues; error only for authored. (A1, O.)
-10. **Capitalisation check** `clue.capitals` (warning). (X5, T1.)
-11. **Not worth encoding**: living people, brand names, a dictionary-coverage percentage,
-    theme frequency, the Telegraph editor's standards.
-12. **Read before adding more** (none was reachable as text in this pass): the Azed slips
-    (andlit.org.uk), the Listener 2019 notes PDF, Manley's *Chambers Crossword Manual*,
-    Robins' *Crossword Compiler's Handbook*. (The Cracking the Cryptic captions were read
-    afterwards: see 6.8.)
-13. **CtC remarks (6.8) add four things worth acting on**, all one-speaker grade: (a) the
-    Times hidden cap is weaker than 6.1.8 says: the editor has told the presenter more than
-    one hidden is now allowed, so `puzzle.hiddenCap` must not be an error and may not be
-    worth building (6.8.1); (b) the Times living-person ban has been lifted, so 6.1.14 is
-    out of date and must not become a rule (6.8.2); (c) the abbreviation test for the Times
-    is "in the dictionary the presenter shows on screen (usually named as Chambers)", with
-    S and L as the only standing exceptions and "obscure" entries still avoided, which
-    disagrees with T1's Collins lean (6.8.3 to 6.8.6); (d) the Times accepts RP
-    homophones, the Listener generally does not (6.8.7). Mining the Patreon-only Listener,
-    Mephisto and Independent solves, and CtC videos older than the 39 read, would fill the
-    non-Times gaps.
 
 ### 6.8 CtC remarks (Cracking the Cryptic captions)
 
