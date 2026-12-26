@@ -8,6 +8,14 @@
 `fails` holds one entry for each failed call, so it is true when anything failed and len(fails) counts them. It is
 one list for the process: a script reads it, and never binds the name again.
 
+A script of self-tests instead puts each case's condition of failure through `wrong` and ends with `report`, which
+counts the cases as they are asked:
+
+    if wrong(got != want):
+        print(f"FAIL ...", file=sys.stderr)
+    ...
+    sys.exit(report("what", globals()))
+
 The helpers differ in the order they take what was got and what was wanted, and in what they print. In the names,
 `got_want` and `want_got` are the order of the arguments after the label; `quiet` prints nothing for a call that passes;
 `noted` puts the whole line in `fails`, for a script that prints them at its end.
@@ -15,6 +23,29 @@ The helpers differ in the order they take what was got and what was wanted, and 
 import sys
 
 fails = []
+cases = 0
+
+
+def wrong(failed):
+    """One case: whether it failed, counted. The caller says how."""
+    global cases
+    cases += 1
+    if failed:
+        fails.append(cases)
+    return failed
+
+
+def fail(what):
+    print(f"FAIL {what}", file=sys.stderr)
+
+
+def report(what, names):
+    """Run every `self_test` and `*_self_test` of `names` (a script's globals()) in the order they stand; the exit status."""
+    for name, test in list(names.items()):
+        if name == "self_test" or name.endswith("_self_test"):
+            test()
+    print(f"{what} self-test FAILED: {len(fails)} of {cases}" if fails else f"{what} self-test: {cases} cases pass")
+    return 1 if fails else 0
 
 
 def _judge(ok, note):
