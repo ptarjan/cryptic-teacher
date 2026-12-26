@@ -1142,7 +1142,12 @@ def laid_on(rec, grid):
     (toughie-214's "1a (11, 5)"), gives a light the other direction (toughie-657's five), or
     names the lights out of order. So an answer whose named light does not hold it is tried in
     the lights nothing else names, always starting from a light of its own number, and over as
-    many as it needs. At least half the grid must be named and held by the post as it stands."""
+    many as it needs. At least half the grid must be named and held by the post as it stands.
+
+    Where that lays nothing, a linked answer may also run on through a light the post clues for
+    itself, when it holds that light's whole word there (toughie-1001's THOUSAND, in three
+    answers and clued as THOUSAND ISLAND DRESSING). Where answers share a light, each leader
+    carries `run`, its lights, which one "See N" per pointer cannot say."""
     lights, seen, kept, loose = rg.light_cells(grid), {}, {}, []
     for e in rec["entries"]:
         key = e["number"], e["direction"]
@@ -1162,14 +1167,16 @@ def laid_on(rec, grid):
     if any(not g.get("answer") for g, _ in loose):
         return None
 
-    def runs(answer, named, seen, used=()):
-        """Each run of free lights `answer` fills, those of the named numbers first."""
+    def runs(answer, named, seen, pool, used=()):
+        """Each run of the lights `pool` that `answer` fills, those of the named numbers first."""
         if not answer:
             if not named:
                 yield used, seen
             return
-        for key in free:
+        for key in pool:
             if key in used or len(lights[key]) > len(answer) or named and key[0] not in named:
+                continue
+            if key in kept and (not used or kept[key]["answer"] != answer[:len(lights[key])]):
                 continue
             if not used and key[0] != first:
                 continue
@@ -1178,27 +1185,33 @@ def laid_on(rec, grid):
                 rest = list(named)
                 if key[0] in rest:
                     rest.remove(key[0])
-                yield from runs(answer[len(letters):], rest, {**seen, **letters}, (*used, key))
+                yield from runs(answer[len(letters):], rest, {**seen, **letters}, pool, (*used, key))
 
-    layouts = [((), seen)]
-    for group, named in loose:
-        first = named[0]
-        layouts = [((*done, run), after) for done, cells in layouts
-                   for run, after in runs(group["answer"], named, cells)]
-        if len(layouts) > MAX_SPLITS:
-            return None
-    # Two linked answers may end in one light (toughie-2228's three on THE WALL), but only as a
-    # continuation; a light no answer reaches has no clue in the post.
-    good = [runs_ for runs_, _ in layouts
-            if {k for run in runs_ for k in run} == set(free)
-            and all(run[0] not in other for i, run in enumerate(runs_)
-                    for j, other in enumerate(runs_) if i != j)]
+    for pool in (free, [*free, *kept]):
+        layouts = [((), seen)]
+        for group, named in loose:
+            first = named[0]
+            layouts = [((*done, run), after) for done, cells in layouts
+                       for run, after in runs(group["answer"], named, cells, pool)]
+            if len(layouts) > MAX_SPLITS:
+                return None
+        # Two linked answers may end in one light (toughie-2228's three on THE WALL), but only as
+        # a continuation; a light no answer reaches has no clue in the post.
+        good = [runs_ for runs_, _ in layouts
+                if {k for run in runs_ for k in run} - set(kept) == set(free)
+                and all(run[0] not in other for i, run in enumerate(runs_)
+                        for j, other in enumerate(runs_) if i != j)]
+        if good:
+            break
     if len(good) != 1:
         return None
     entries, both = list(kept.values()), collections.Counter(n for n, _ in lights)
+    times = collections.Counter(k for run in good[0] for k in set(run))
+    shared = any(n > 1 or k in kept for k, n in times.items())
+    pointers = {}
     for (group, _), run in zip(loose, good[0]):
         (number, way), at = run[0], 0
-        see = f"See {number}" + (f" {way}" if both[number] > 1 else "")
+        see = f"{number}" + (f" {way}" if both[number] > 1 else "")
         for key in run:
             piece = group["answer"][at:at + len(lights[key])]
             at += len(piece)
@@ -1207,10 +1220,14 @@ def laid_on(rec, grid):
                 if group.get("answer_printed"):
                     own["answer_spaced"] = group["answer_printed"]
                 entries.append({**own, "number": number, "direction": way, "answer": piece,
-                                "clue": without_head(group.get("clue"), run)})
+                                "clue": without_head(group.get("clue"), run),
+                                **({"run": [f"{n}-{d}" for n, d in run]} if shared else {})})
+            elif key in pointers:
+                pointers[key]["clue"] += f", {see}"
             elif all((e["number"], e["direction"]) != key for e in entries):
-                entries.append({"number": key[0], "direction": key[1], "answer": piece,
-                                "clue": see, "enumeration": None})
+                pointers[key] = {"number": key[0], "direction": key[1], "answer": piece,
+                                 "clue": f"See {see}", "enumeration": None}
+                entries.append(pointers[key])
     return {**{k: v for k, v in rec.items() if k != "unsplit"}, "entries": entries}
 
 
