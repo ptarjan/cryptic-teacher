@@ -27,14 +27,13 @@
   // Every clue's wheel, by entryKey, so going to another clue and back finds the
   // letters as they were left (selected, crossed off, shuffled). In memory only.
   const rings = {};
-  let wheelOn = null;  // the entryKey whose wheel is open, or null
   // Clues whose wheel has already been dealt (by the Clue type pick or the
   // Pieces step), so a tab picked over it stays in front. In memory only: the
   // save format does not change.
   const wheelDealt = new Set();
   // A fresh attempt, or another puzzle: every clue's letters start over.
   function forgetWheels() {
-    wheelDealt.clear(); wheelOn = null;
+    wheelDealt.clear(); S.wheelOn = null;
     Object.keys(rings).forEach((k) => delete rings[k]); ring = null;
   }
 
@@ -114,7 +113,7 @@
     const pins = {};
     const e = currentEntry();
     // An altered entry's letter i is not its answer's letter i.
-    if (!e || !e.solution || jigsaw || e.alteration) return pins;
+    if (!e || !e.solution || S.jigsaw || e.alteration) return pins;
     if (key !== entryKey(e)) return pins;
     const sol = String(e.solution).toUpperCase().replace(/[^A-Z]/g, "");
     if (sol.split("").sort().join("") !== letters.slice().sort().join("")) return pins;
@@ -163,7 +162,7 @@
     if (!wheelFodder(ann)) return false;
     ring = rings[key] || (rings[key] = { key, letters: [], forbidden: [], order: [], struck: {} });
     ring.dealt = true;
-    wheelOn = key;
+    S.wheelOn = key;
     return true;
   }
 
@@ -485,7 +484,7 @@
     // tile finishes it, and the next free question takes the clue's words back.
     if (ring.dealt && ring.letters.length && ring.letters.every((_, j) => ring.struck[j])) {
       const cur = currentEntry();
-      if (cur && advanceLadder(cur)) wheelOn = null;
+      if (cur && advanceLadder(cur)) S.wheelOn = null;
     }
   }
   // Backspace in the ring: the selected tile is crossed off if there is one,
@@ -1009,7 +1008,7 @@
     const steps = ladderSteps(ann, clueText(e));
     if (!ann || !(ann.type || []).includes("double_definition") || (ann.definitions || []).length < 2) return steps;
     if (!isShown(e, "definition") || isShown(e, "type")) return steps;
-    if (guessing && guessing.key === entryKey(e) && guessing.rung === "type") return steps;
+    if (S.guessing && S.guessing.key === entryKey(e) && S.guessing.rung === "type") return steps;
     return steps.filter((s) => s.key !== "type");
   }
 
@@ -1169,15 +1168,15 @@
     } else if (ann.definedByPreamble) {
       // Nothing in the clue to point at, so the rung tells rather than asks. A puzzle that
       // prints no preamble names the clue that states its theme (`themeClue`).
-      const theme = !P.preamble && P.entries.find((x) => `${x.number}-${x.direction}` === P.themeClue);
+      const theme = !S.P.preamble && S.P.entries.find((x) => `${x.number}-${x.direction}` === S.P.themeClue);
       steps.push({
         key: "definition",
         label: LABELS.definition,
         html: theme
           ? `<p>No words in this clue define the answer: the puzzle's theme does, stated in the clue of ${
-            esc(P.themeClue.replace("-across", "A").replace("-down", "D"))}: <q>${escClue(theme.clue.text)}</q></p>`
+            esc(S.P.themeClue.replace("-across", "A").replace("-down", "D"))}: <q>${escClue(theme.clue.text)}</q></p>`
           : `<p>No words in this clue define the answer: the puzzle's preamble
-          does: <q>${esc(P.preamble || "")}</q></p>`
+          does: <q>${esc(S.P.preamble || "")}</q></p>`
       });
     } else if (ann.wordplayOnly && !defs.length) {
       // An old-style clue that is wordplay from end to end: nothing to underline,
@@ -1442,7 +1441,7 @@
       ? `<p class="def-fit"><b class="wt-part">Why that's the answer</b>The whole clue is the definition too:
         read straight, it describes <span class="gives">${esc(word)}</span>.</p>`
       : prose.definitionFit && ann.definedByPreamble
-      ? `<p class="def-fit"><b class="wt-part">Why that's the answer</b>the ${P.preamble ? "preamble" : "theme"} → <span class="gives">${esc(word)}</span>: ${esc(prose.definitionFit)}</p>`
+      ? `<p class="def-fit"><b class="wt-part">Why that's the answer</b>the ${S.P.preamble ? "preamble" : "theme"} → <span class="gives">${esc(word)}</span>: ${esc(prose.definitionFit)}</p>`
       : prose.definitionFit
       ? `<p class="def-fit"><b class="wt-part">Why that's the answer</b>${(ann.definitions || []).map((d, k) =>
           `<mark class="${k ? "def2" : "def"}">${escClue(d.text)}</mark>`).join(" and ")
@@ -1852,18 +1851,17 @@
   }
 
 
-  // A guess in progress, and the verdict on the one just made. Neither is
+  // A guess in progress (S.guessing), and the verdict on the one just made
+  // (S.lastGuess). Neither is
   // persisted: what survives a reload is what changed the score, a step worked
   // out (hintsEarned) or missed (hintsMissed). A half-made guess is not progress.
-  let guessing = null;   // { key, rung, step, picked: [], chose? (the family chip a wrong try left chosen) }
-  let lastGuess = null;  // { key, rung, tokens, known, mk: <verdict> }
-  // Which block of the panel the last tap on the ladder produced: a rung key
+
+  // S.hintFocus is which block of the panel the last tap on the ladder produced: a rung key
   // for a rung that opened, "guess" for a question that was asked. The panel
   // only ever grows, so what a tap made is always at the bottom and is the one
   // thing that has to be in front of you afterwards. Marked in the body as
   // #hint-focus and handed to scrollToHintPanel as the thing to place.
-  let hintFocus = null;
-  function focusHint(key) { hintFocus = key; scrollToHintPanel("hint-focus"); }
+  function focusHint(key) { S.hintFocus = key; scrollToHintPanel("hint-focus"); }
   // A single clue coming out gets no announcement of its own beyond the tint
   // (and a small burst when it was solved cold, celebrateSolve): 28 messages
   // would be 28 interruptions. The whole grid is the finish — see celebrate().
@@ -1969,9 +1967,7 @@
   //
   // The panel is deliberately not re-rendered mid-drag: rebuilding the DOM under
   // a live pointer ends the gesture. The words are repainted in place and the
-  // panel catches up when the finger lifts.
-  let drag = null;         // { base: [...picked], from, moved, ask }
-  let swallowClick = false;
+  // panel catches up when the finger lifts. The gesture in hand is S.drag.
 
   function wordAt(x, y) {
     if (!document.elementFromPoint) return -1;
@@ -1987,8 +1983,8 @@
     ask.tokens.forEach((t, i) => {
       if (ask.known.indexOf(i) >= 0) return;
       const el = $("gw-" + i);
-      if (el) el.className = "gw" + (guessing.picked.indexOf(i) >= 0 ? " on"
-        : (nuxPointsWord(ask, i, guessing.picked) ? " walk-point" : ""));
+      if (el) el.className = "gw" + (S.guessing.picked.indexOf(i) >= 0 ? " on"
+        : (nuxPointsWord(ask, i, S.guessing.picked) ? " walk-point" : ""));
     });
     // The help button reads Lock in exactly while something is picked, and
     // names the pick.
@@ -1996,28 +1992,28 @@
   }
 
   function dragOver(i) {
-    const ask = drag.ask;
+    const ask = S.drag.ask;
     if (i < 0 || i >= ask.tokens.length || ask.known.indexOf(i) >= 0) return;
     // Nothing happens until the pointer reaches a DIFFERENT word. A tap is a
     // pointerdown and a pointerup with a wobble in between, and a wobble that
     // counted as a one-word drag would pick the word and then let the click
     // that follows toggle it straight back off.
-    if (i === drag.from && !drag.moved) return;
-    drag.moved = true;
-    const lo = Math.min(drag.from, i), hi = Math.max(drag.from, i);
+    if (i === S.drag.from && !S.drag.moved) return;
+    S.drag.moved = true;
+    const lo = Math.min(S.drag.from, i), hi = Math.max(S.drag.from, i);
     const run = [];
     // Settled words inside the run are skipped rather than breaking it: a
     // definition can sit either side of a word the indicators rung already named.
     for (let n = lo; n <= hi; n++) {
-      if (ask.known.indexOf(n) < 0 && drag.base.indexOf(n) < 0) run.push(n);
+      if (ask.known.indexOf(n) < 0 && S.drag.base.indexOf(n) < 0) run.push(n);
     }
-    guessing.picked = drag.base.concat(run);
+    S.guessing.picked = S.drag.base.concat(run);
     paintPicked(ask);
   }
 
   if (document.addEventListener) {
     document.addEventListener("pointermove", (ev) => {
-      if (!drag || !guessing) return;
+      if (!S.drag || !S.guessing) return;
       // Until the finger has committed to going ACROSS the words, a move that is
       // mostly DOWN the page is the page scrolling: .gw is touch-action: pan-y,
       // so the browser will take that gesture, and it fires pointermoves for a
@@ -2025,26 +2021,26 @@
       // passed over and then hand the gesture away. Once a drag is really under
       // way the axis stops mattering; a run of words wraps, and following it
       // round the wrap is legitimate.
-      if (!drag.moved) {
-        const dx = Math.abs(ev.clientX - drag.x), dy = Math.abs(ev.clientY - drag.y);
-        if (dy > 8 && dy > dx) { drag = null; swallowClick = false; return; }
+      if (!S.drag.moved) {
+        const dx = Math.abs(ev.clientX - S.drag.x), dy = Math.abs(ev.clientY - S.drag.y);
+        if (dy > 8 && dy > dx) { S.drag = null; S.swallowClick = false; return; }
       }
       dragOver(wordAt(ev.clientX, ev.clientY));
     });
     document.addEventListener("pointerup", () => {
-      if (!drag) return;
-      const moved = drag.moved;
-      drag = null;
+      if (!S.drag) return;
+      const moved = S.drag.moved;
+      S.drag = null;
       // Only a real drag swallows the click. A plain tap must still toggle, and
       // a tap is a pointerdown and a pointerup on the same word.
-      swallowClick = moved;
+      S.swallowClick = moved;
       if (moved) renderHintPanel();
     });
     // Once a drag is under way the finger owns the gesture: a slide up or down
     // off the words must not become a page scroll, because the browser would
     // cancel the pointer mid-drag. Before that, pan-y still scrolls the page.
     document.addEventListener("touchmove", (ev) => {
-      if (drag && drag.moved && ev.cancelable) ev.preventDefault();
+      if (S.drag && S.drag.moved && ev.cancelable) ev.preventDefault();
     }, { passive: false });
     // A cancelled pointer is the browser taking the gesture away. A drag that
     // had already crossed words keeps its picks, since sliding off the words is
@@ -2053,11 +2049,11 @@
     // cancelled gesture never delivers the click that would have cleared it,
     // and a latched flag would eat the next real tap.
     document.addEventListener("pointercancel", () => {
-      if (!drag) return;
-      const moved = drag.moved;
-      drag = null;
-      swallowClick = false;
-      if (guessing && moved) renderHintPanel();
+      if (!S.drag) return;
+      const moved = S.drag.moved;
+      S.drag = null;
+      S.swallowClick = false;
+      if (S.guessing && moved) renderHintPanel();
     });
   }
 
@@ -2107,7 +2103,7 @@
     return `<p class="guess-choices">${
       ask.choices.map((c, i) =>
         `<button type="button" id="gc-${i}" class="gc${
-          guessing && guessing.chose === c ? " on" : ""}${
+          S.guessing && S.guessing.chose === c ? " on" : ""}${
           nuxPointing() && c === ask.answer ? " walk-point" : ""}">${esc(c)}</button>`).join("")}</p>`;
   }
 
@@ -2129,7 +2125,7 @@
     const answer = ask.choices
       ? guessChoicesHTML(ask)
       : inClue ? ""
-      : guessWordsHTML(ask.tokens, null, guessing.picked, ask.known, guessing.rung, ask.target);
+      : guessWordsHTML(ask.tokens, null, S.guessing.picked, ask.known, S.guessing.rung, ask.target);
     return `<div class="hint-step guess"><span class="step-label">${position} · ${esc(label)}</span>
       ${found || ""}<p>${ask.prompt}</p>
       ${tell || ""}${formula || ""}${answer}</div>`;
@@ -2167,7 +2163,7 @@
     // A link word picked along with the definition is no mistake: it only joins
     // the definition to the wordplay, and the rung shows it either way.
     const free = ask.free || [];
-    const picked = guessing.picked.filter((x) => free.indexOf(x) < 0).sort((a, b) => a - b);
+    const picked = S.guessing.picked.filter((x) => free.indexOf(x) < 0).sort((a, b) => a - b);
     const target = ask.target.slice().sort((a, b) => a - b);
     // The three sets, not just their sizes: guessHTML paints them onto the words.
     const hit = picked.filter((x) => target.indexOf(x) >= 0);
@@ -2189,7 +2185,7 @@
     // Either half of a double definition defines the answer on its own, so
     // pointing at one of them, whole and nothing else, answers the question.
     // The other half is painted in with the verdict.
-    if (guessing.rung === "definition" && !spare.length && hit.length && ask.spans && ask.spans.length > 1) {
+    if (S.guessing.rung === "definition" && !spare.length && hit.length && ask.spans && ask.spans.length > 1) {
       const one = ask.spans.find((sp) => picked.every((x) => sp.indexOf(x) >= 0)
         && sp.every((x) => picked.indexOf(x) >= 0 || edge.indexOf(x) >= 0));
       if (one) {
@@ -2206,7 +2202,7 @@
     // Pointing at nothing but indicators' words is right, and proves each
     // indicator it touches, as its own unit: a word of its own is all it takes
     // ("in" is often an entire indicator). The ones not touched stay to find.
-    if (rungBase(guessing.rung) === "indicators" && !spare.length && picked.length && ask.spans && ask.units) {
+    if (rungBase(S.guessing.rung) === "indicators" && !spare.length && picked.length && ask.spans && ask.units) {
       const proved = ask.spans.map((sp, k) => k).filter((k) => ask.spans[k].some((x) => picked.indexOf(x) >= 0));
       const words = proved.map((k) => ask.spans[k].map((x) => ask.tokens[x].text).join(" "));
       const whole = proved.reduce((a, k) => a.concat(ask.spans[k]), []);
@@ -2301,7 +2297,7 @@
   // the spotting steps have made free is stepped over too: it is asked when its
   // tab is tapped, never put in the way.
   function nextQuestion(e) {
-    if (!e || groupSolved(e) || guessing) return null;
+    if (!e || groupSolved(e) || S.guessing) return null;
     const ann = annOf(e);
     if (!ann) return null;
     if (piecesOpen(e)) {
@@ -2317,7 +2313,7 @@
   function advanceLadder(e) {
     const n = nextQuestion(e);
     if (!n) return false;
-    guessing = { key: entryKey(e), rung: n.rung, step: n.step, picked: [] };
+    S.guessing = { key: entryKey(e), rung: n.rung, step: n.step, picked: [] };
     return true;
   }
 
@@ -2331,16 +2327,16 @@
     if (rung === "type" && ann && choice === pickerOf(familyOf(["anagram"])).label && dealWheel(e, ann)) return;
     if (advanceLadder(e)) return;
     const t = helpTarget(e);
-    if (t && !t.asked && t.rung !== rung) helpOn = { key: entryKey(e), rung: t.rung, step: t.step };
+    if (t && !t.asked && t.rung !== rung) S.helpOn = { key: entryKey(e), rung: t.rung, step: t.step };
   }
 
   // Opens the rung and ends the guess, in the same tick as the tap that asked
   // for it. Nothing waits: the answer and the explanation of it arrive together
   // and both stay, so there is no moment the solver has to catch.
   function finishGuess(verdict, ask) {
-    if (!guessing) return;
+    if (!S.guessing) return;
     const e = currentEntry();
-    if (!e || entryKey(e) !== guessing.key) { guessing = null; return; }
+    if (!e || entryKey(e) !== S.guessing.key) { S.guessing = null; return; }
     const from = flipCapture();
     // A right answer opens the step as worked out and goes on to the next one.
     // A wrong one opens nothing and goes nowhere: the same question stays on the
@@ -2352,11 +2348,11 @@
     // being right afterwards or "Just tell me" adds nothing. "Show me" (no
     // verdict) opens the step as handed over, and has no line.
     const right = !!(verdict && verdict.right);
-    const rung = guessing.rung;
+    const rung = S.guessing.rung;
     // The units a right answer proves: the indicators it pointed at, each its
     // own step (gradeGuess); everywhere else, the step asked.
     const proved = right && verdict.units && verdict.units.length ? verdict.units : [rung];
-    lastGuess = verdict ? { key: guessing.key, rung: right ? proved[0] : rung, step: guessing.step, fresh: true,
+    S.lastGuess = verdict ? { key: S.guessing.key, rung: right ? proved[0] : rung, step: S.guessing.step, fresh: true,
                             tokens: ask.tokens, known: ask.known, mk: verdict } : null;
     // Earned means every piece taken was pointed at correctly. A rung asked in
     // pieces must not turn into three chances to have already won it, so a
@@ -2368,19 +2364,19 @@
     // not the ones after it.
     if (verdict && !right) {
       if (won >= 0) earnedRungs(e).splice(won, 1);
-      chargeMiss(e, rung, guessing.step);
-      guessing = { key: guessing.key, rung, step: guessing.step, picked: guessing.picked.slice(),
+      chargeMiss(e, rung, S.guessing.step);
+      S.guessing = { key: S.guessing.key, rung, step: S.guessing.step, picked: S.guessing.picked.slice(),
                    chose: verdict.choice };
       focusHint("guess");
       refreshAll();
       return;
     }
     proved.forEach((u) => {
-      if (right && !unitMissed(e, u, guessing.step) && givenRungs(e).indexOf(u) < 0
+      if (right && !unitMissed(e, u, S.guessing.step) && givenRungs(e).indexOf(u) < 0
         && earnedRungs(e).indexOf(u) < 0 && !isShown(e, u)) earnedRungs(e).push(u);
     });
     // Told a step that is free (openStep's rule): the ledger records it as given.
-    if (!verdict && !rungCosts(e, rung, true, guessing.step)) giveStep(e, rung);
+    if (!verdict && !rungCosts(e, rung, true, S.guessing.step)) giveStep(e, rung);
     if (!verdict && won >= 0) earnedRungs(e).splice(won, 1);
     // The piece just settled goes up, and only that one (blocksAt holds how many
     // are out). Told ("Just tell me"), it is one hint; right after a miss, the
@@ -2388,13 +2384,13 @@
     // Whether to go on to the next piece is the solver's call, and the rung is
     // theirs either way: a question is never a dead end.
     if (rung === "blocks") {
-      if (!groupSolved(e) && pieceSold(e, guessing.step) && !verdict) payPiece(e, guessing.step);
-      settlePiece(e, guessing.step);
+      if (!groupSolved(e) && pieceSold(e, S.guessing.step) && !verdict) payPiece(e, S.guessing.step);
+      settlePiece(e, S.guessing.step);
     }
     const guessing_rung = rung, guessing_choice = verdict && verdict.choice;
     focusHint(proved[0]);
     proved.forEach((u) => showHint(e, u));
-    guessing = null;
+    S.guessing = null;
     // A right answer finishes the rung well, and every step goes on the same way.
     if (right) goOn(e, guessing_rung, guessing_choice);
     else if (!verdict) advanceLadder(e);
@@ -2474,7 +2470,7 @@
       const cls = ["pat-box", isChecked ? "checked" : "unchecked"];
       if (c.wrong) cls.push("wrong");
       else if (c.revealed) cls.push("revealed");
-      if (c.x === cur.x && c.y === cur.y) cls.push("cur");
+      if (c.x === S.cur.x && c.y === S.cur.y) cls.push("cur");
       if (typeIt && !c.letter) cls.push("walk-point");
       const title = (c.letter ? esc(c.letter) : "blank") + (isChecked ? ", shared with a crossing answer" : ", no crossing answer");
       // A button, not a span: the strip doubles as a way to move the cursor

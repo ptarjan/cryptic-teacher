@@ -110,12 +110,12 @@ Terms used below:
   "Check my answer" (`#guess-check` is gone) and no "Skip for now": choosing
   another step is the skip. A right Lock in (`finishGuess`) opens the step as
   worked out with the green verdict; a wrong one opens nothing and keeps the same question on the table
-  (`guessing` is rebuilt with empty picks; the miss is charged on the ledger,
+  (`S.guessing` is rebuilt with empty picks; the miss is charged on the ledger,
   see "Hint costs", so the step can never be earned afterwards), with a `.step-result.miss` "Not quite — …" line
   from `carriedResultHTML` (`missText`: while picks are kept it says to change
   them or take them off to tap “Just tell me”; with none picked, "try again, or
   tap “Just tell me”"; `repaintTell` rewrites it as picks change), shown only while that
-  question is in front (`carriedFor`). A right one is kept in `lastGuess` (a
+  question is in front (`carriedFor`). A right one is kept in `S.lastGuess` (a
   tell clears it) and the next step's panel, a question or a no-question card
   (`nextCardHTML`), opens with "✓ <Step>: right", because a right answer moves
   straight on and its verdict goes behind its tab. The first lock-in on a step is the one that
@@ -837,6 +837,9 @@ existing annotation:
   and joins them into one function; `tools/app_src.py` asks it. Tests, tools
   and the page builder read that joined source. A new file goes in that list
   and nowhere else.
+- **Shared state:** a variable that more than one file assigns is a property of
+  `S`, declared at the top of `app-core.js`; one that a single file assigns is
+  that file's own `let`.
 - **What ships:** `app.js`, the joined source without its comments and
   indentation, written by `tools/web_build.js` (git-ignored; the stamper builds
   it). Only the space between tokens changes, and line breaks stay, so it
@@ -1004,4 +1007,4 @@ The two jobs are `tools/daily_update.sh` and `tools/prereset_backfill.sh` (see
   source of truth for what a series is.
 
 - **Pieces is the formula.** One blank chip in the formula is current; tapping a different blank chip makes it current and never spends. The solver taps clue words and uses the one help button (Lock in “<picks>” free while words are picked, "Just tell me" two-tap when none), which fills that one chip. A wrong Lock in charges that piece its one hint (`chargeMiss`) and keeps the question up, nothing red. There is no matching form and no paying by tapping a chip. One hint is one piece (`rungCosts` is `pieceSold` and not yet charged; `payPiece` records it in `piecesPaid`; see "Hint costs"). A piece with nothing to ask (`pieceFree`: no words or no letters to point at, or letters printed as they are) is out free as part of the shape. The piece that would complete the answer (`lastPiece`) is never asked, sold or filled: its chip is a plain `span.formula-chip.last` and the step lists "Last piece: that's the Solution." Once nothing is on sale (`piecesToSell`) the help button goes on to the Solution. `tests/test_pieces_economy.js` walks THAI and CHILDISH.
-- **One letter wheel per clue, behind the Letters tab.** The step track carries a "Letters" tab (after Clue type, before Pieces) once the clue is known to be an anagram, whole or in part: its type includes the anagram family and the Clue type or Pieces step is open (`lettersTab`). It is free, never a hint, and gone once the clue is solved. Tapping it (`lettersTap`) makes the wheel the front panel, putting away any question or chosen step. The wheel is one `ring` state per clue, kept in memory (`rings`; `wheelOn` names the open clue; `wheelDealt` is memory only). It opens empty from the tab, or dealt with the fodder (`wheelFodder`: whole-answer anagram of 4+ letters, never a part-anagram) after a right Anagram pick in Clue type or when Pieces shows a full anagram. While it is in front the clue's own words are its picker (`<button class="gw" data-aw>`). Crossing off every tile of a dealt wheel finishes Pieces.
+- **One letter wheel per clue, behind the Letters tab.** The step track carries a "Letters" tab (after Clue type, before Pieces) once the clue is known to be an anagram, whole or in part: its type includes the anagram family and the Clue type or Pieces step is open (`lettersTab`). It is free, never a hint, and gone once the clue is solved. Tapping it (`lettersTap`) makes the wheel the front panel, putting away any question or chosen step. The wheel is one `ring` state per clue, kept in memory (`rings`; `S.wheelOn` names the open clue; `wheelDealt` is memory only). It opens empty from the tab, or dealt with the fodder (`wheelFodder`: whole-answer anagram of 4+ letters, never a part-anagram) after a right Anagram pick in Clue type or when Pieces shows a full anagram. While it is in front the clue's own words are its picker (`<button class="gw" data-aw>`). Crossing off every tile of a dealt wheel finishes Pieces.
