@@ -18,6 +18,12 @@
 # nothing else: this script is the only place the rebase/retry policy lives. Run
 # under GitHub Actions it also writes the failure as an ::error:: annotation.
 #
+# PUSH_SKIP_CONFLICTS=1, only for scheduled workflows whose commits a later run fetches
+# again (daily-units, fetch-puzzles): the rebase runs with .gitattributes' field-level
+# merge drivers (tools/json_merge.py), and a commit that still conflicts is left out
+# whole, the rest rebased and pushed. Each one left out is named, with its files, in a
+# ::warning::. No conflict is resolved by taking a file from one side.
+#
 # The last stdout line is always exactly `PUSHED <short-sha>` (exit 0) or
 # `FAILED <reason>` (non-zero exit).
 #
@@ -68,6 +74,36 @@ else
   python3 "$here/push_checks.py" origin/master >&2 || fail 4 "push_checks refused the commits (see above)"
 fi
 
+# The drivers are named per command: a runner's clone has none configured, so git would
+# line-merge the puzzle files.
+merge_git() {
+  git -c "merge.puzzle-json.driver=python3 '$here/json_merge.py' --puzzle %O %A %B" \
+      -c "merge.json-keys.driver=python3 '$here/json_merge.py' %O %A %B" "$@"
+}
+
+abort_rebase() {
+  git rebase --abort >&2 2>/dev/null
+  fail 3 "rebase conflict, aborted"
+}
+
+# rebase_skipping <onto>: rebase, leaving out each commit that conflicts.
+rebase_skipping() {
+  local files said
+  merge_git rebase -q "$1" >&2 && return 0
+  while [ -d "$(git rev-parse --git-path rebase-merge)" ]; do
+    files="$(git diff --name-only --diff-filter=U | tr '\n' ' ')"
+    # No conflicted file: it stopped for some other reason, which is not ours to skip.
+    [ -n "$files" ] || abort_rebase
+    said="skipped commit $(git log -1 --format='%h "%s"' REBASE_HEAD), not pushed."
+    said="$said Conflicted: $files"
+    said="$said(all its files: $(git diff-tree --no-commit-id --name-only -r REBASE_HEAD | tr '\n' ' '))"
+    echo "::warning::push_checked: $said" >&2
+    [ -z "${GITHUB_STEP_SUMMARY:-}" ] || echo "- push_checked: $said" >> "$GITHUB_STEP_SUMMARY"
+    merge_git rebase --skip >&2 && return 0
+  done
+  fail 3 "rebase failed"
+}
+
 tries="${PUSH_TRIES:-3}"
 n=0
 while :; do
@@ -81,9 +117,10 @@ while :; do
   # fetch + rebase FETCH_HEAD, not pull: pull --rebase fails in a detached lease tree
   # ("no candidate for rebasing").
   git fetch -q origin master >&2 || { echo "fetch failed; trying again" >&2; continue; }
-  if ! git rebase -q FETCH_HEAD >&2; then
-    git rebase --abort >&2 2>/dev/null
-    fail 3 "rebase conflict, aborted"
+  if [ "${PUSH_SKIP_CONFLICTS:-}" = 1 ]; then
+    rebase_skipping FETCH_HEAD
+  else
+    git rebase -q FETCH_HEAD >&2 || abort_rebase
   fi
 done
 

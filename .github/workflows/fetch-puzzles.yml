@@ -74,7 +74,7 @@ jobs:
       - name: Push, rebasing when master moved
         shell: bash
         run: |
-          PUSH_TRIES=8 tools/push_checked.sh
+          PUSH_TRIES=8 PUSH_SKIP_CONFLICTS=1 tools/push_checked.sh
           if [ -n "$failed" ]; then
             echo "::error::failed fetchers:$failed"
             exit 1
