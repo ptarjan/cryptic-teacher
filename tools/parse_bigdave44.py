@@ -270,11 +270,16 @@ def headed(rendered):
     return out
 
 
+#: A star a blogger puts before a clue's number to mark it as part of the
+#: theme ("*6a", "*2, 25 & 5d"): left on, the line is no clue's head.
+STARRED = re.compile(r"^\*+\s*(?=\d{1,2}(?:\s*[ad]\b|\s*[,&/]\s*\d))")
+
+
 def rendered_lines(post):
     """The post body's non-empty text lines."""
     body = TYPOED_NBSP.sub(" ", post["content"]["rendered"])
     body = WHITE_ANSWER.sub(r"\1 – ", body)
-    return [ln for ln in tftt.lines(HIDDEN.sub(r"\1 – ", body)) if ln]
+    return [ln for ln in (STARRED.sub("", x) for x in tftt.lines(HIDDEN.sub(r"\1 – ", body))) if ln]
 
 
 def named_setter(post, cats):
