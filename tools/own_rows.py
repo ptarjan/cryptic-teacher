@@ -32,10 +32,10 @@ for everyone else before anything is written.
 import ast
 import contextlib
 import json
-import subprocess
 import sys
 from pathlib import Path
 
+import gitio
 import sharded_table
 
 TOOLS = Path(__file__).resolve().parent
@@ -66,8 +66,7 @@ def _empty(rel):
 def _head(rel):
     """HEAD's text of `rel`; a shard HEAD lacks is an empty table."""
     if _is_shard(rel):
-        r = subprocess.run(["git", "-C", str(TOOLS.parent), "show", f"HEAD:{rel}"],
-                           capture_output=True, text=True)
+        r = gitio.run("show", f"HEAD:{rel}", repo=TOOLS.parent)
         return r.stdout if r.returncode == 0 else _empty(rel)
     return git("show", f"HEAD:{rel}")
 
@@ -177,9 +176,8 @@ def _key(row):
     return ast.dump(row[1])
 
 
-def git(*args, stdin=None):
-    return subprocess.run(["git", "-C", str(TOOLS.parent), *args], input=stdin,
-                          capture_output=True, text=True, check=True).stdout
+def git(*args, **how):
+    return gitio.out(*args, repo=TOOLS.parent, **how)
 
 
 def splice_json(base, donor, pid):
@@ -199,7 +197,7 @@ def _stage_blob(rel, blob):
     if _is_shard(rel) and not json.loads(blob or _empty(rel)):
         # a shard left with no rows is deleted, or never made
         return f"0 {'0' * 40}\t{rel}\n" if held else ""
-    sha = git("hash-object", "-w", "--stdin", "--path", rel, stdin=blob).strip()
+    sha = git("hash-object", "-w", "--stdin", "--path", rel, input=blob).strip()
     mode = held[0] if held else "100644"
     return f"{mode} {sha}\t{rel}\n"
 
@@ -221,8 +219,7 @@ def _lists(*pids):
                 continue
             out.append(rel)
             continue
-        head = subprocess.run(["git", "-C", str(TOOLS.parent), "show", f"HEAD:{rel}"],
-                              capture_output=True, text=True)
+        head = gitio.run("show", f"HEAD:{rel}", repo=TOOLS.parent)
         try:
             ok = (path.is_file() and not path.is_symlink() and head.returncode == 0
                   and isinstance(json.loads(head.stdout), list)
@@ -237,8 +234,7 @@ def _lists(*pids):
 def files_changed():
     """The table files (a shard is one) the tree holds that differ from HEAD's,
     new ones too: what a worker sets aside with its run."""
-    out = subprocess.run(["git", "-C", str(TOOLS.parent), "ls-files", "-m", "-o", "--exclude-standard",
-                          "--", REL, *DATA_PATHS, *LIST_RELS], capture_output=True, text=True, check=True).stdout
+    out = gitio.out("ls-files", "-m", "-o", "--exclude-standard", "--", REL, *DATA_PATHS, *LIST_RELS, repo=TOOLS.parent)
     return out.split()
 
 
@@ -328,8 +324,7 @@ def changed_entries(pid):
             return None
         now = json.loads(path.read_text(encoding="utf-8")).get("entries") or []
         rel = path.resolve().relative_to(TOOLS.parent.resolve()).as_posix()
-        was = subprocess.run(["git", "-C", str(TOOLS.parent), "show", f"HEAD:{rel}"],
-                             capture_output=True, text=True)
+        was = gitio.run("show", f"HEAD:{rel}", repo=TOOLS.parent)
         if was.returncode:
             return None
         before = json.loads(was.stdout).get("entries") or []
@@ -389,7 +384,7 @@ def stage(*pids):
             text = drop_pruned(text, rel, set(pids))
             text = keep_unlanded(head, text, set(pids))   # after the drop: a pid's unsettled row stays
         info.append(_stage_blob(rel, text))
-    git("update-index", "--index-info", stdin="".join(info))
+    git("update-index", "--index-info", input="".join(info))
 
 
 def _guard(rel):

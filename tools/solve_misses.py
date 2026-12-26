@@ -2,7 +2,7 @@
 """The blind solves' graded misses, and which of them have been learned from.
 
 tools/data/blind_misses.json says which entries a model got wrong once the
-paper's key arrived (puzzle_write.record_misses). This file keeps the other
+paper's key arrived (fetch_puzzle.record_misses). This file keeps the other
 half: tools/data/diagnosed_misses.json, one record per miss that a diagnosis
 run (tools/solve_miss_prompt.md) has looked at, so each miss is paid for once.
 It is a sibling rather than a field in blind_misses.json because that file's
@@ -30,6 +30,7 @@ import time
 from pathlib import Path
 from fetch_puzzle import resolve_puzzle
 from puzzle_io import read_puzzle_view
+import gitio
 from groups import entry_id
 from json_merge import dump_lines
 from solve_packet import crossing_map, label
@@ -38,7 +39,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 MISSES = ROOT / "tools" / "data" / "blind_misses.json"
 DIAGNOSED = ROOT / "tools" / "data" / "diagnosed_misses.json"
-LOGS = Path(os.environ.get("CT_MAIN_CHECKOUT") or ROOT) / ".solve_logs"
+LOGS = gitio.live_checkout(ROOT) / ".solve_logs"
 VERDICTS = ("fixed", "nothing-generalises", "unfinished")
 LOG_DAYS = 45
 

@@ -71,6 +71,7 @@ import uuid
 from pathlib import Path
 
 import claude_call
+import gitio
 import provenance
 from validate_base import letters  # an answer's A-Z, accents folded
 from groups import cells, entry_id, leader_of
@@ -91,7 +92,7 @@ Reply with one JSON array and nothing else, an object per clue:
 
 
 def log_path():
-    return Path(os.environ.get("CT_MAIN_CHECKOUT") or ROOT) / ".second_look.jsonl"
+    return gitio.live_checkout(ROOT) / ".second_look.jsonl"
 
 
 def scanned_path():

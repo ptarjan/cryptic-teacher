@@ -19,6 +19,7 @@ import sys
 from multiprocessing import Pool
 
 import downloads
+import filing
 from groups import entry_id
 
 CACHE = downloads.ROOT / "tls"
@@ -95,7 +96,6 @@ def main(argv=None):
     ap.add_argument("--numbers", type=int, nargs="*", help="puzzle numbers (not page numbers)")
     args = ap.parse_args(argv)
     import tls_pdf_keys
-    from puzzle_write import write_puzzle_file
     from puzzle_io import read_puzzle_file
     from trove_solution_ocr import fill as put
     jobs = []
@@ -121,9 +121,7 @@ def main(argv=None):
             continue
         puzzle = read_puzzle_file(path)
         put(puzzle, fill)
-        try:
-            write_puzzle_file(path, puzzle, generator=GENERATOR)
-        except Exception as e:  # the write gate's refusal: the file stands as held
+        if e := filing.place(puzzle, path, GENERATOR, correct=False):  # refused: the file stands as held
             print(json.dumps({"number": number, "refused": f"{type(e).__name__}: {e}"}), flush=True)
             continue
         if all(e.get("solution") for e in puzzle["entries"]):

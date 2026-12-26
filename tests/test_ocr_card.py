@@ -20,7 +20,6 @@ import _path  # puts tools/ on sys.path
 
 os.environ["CT_GPU_BOX"] = tempfile.mkdtemp(prefix="ocr_card_")
 os.environ["CT_TALK"] = os.path.join(os.environ["CT_GPU_BOX"], "d", "voice-talk")
-os.environ.pop("CT_GPU_DUTY", None)
 import ocr_gpu as G
 import ocr_parallel
 
@@ -77,7 +76,12 @@ class Session:
 
 
 def card_run(name, x):
+    time.sleep(0.005)  # a run takes time
     return [(x.mean(axis=1) * np.float32(1 / 3)).astype(np.float32)]
+
+
+def quick():
+    return G.Pacer(ramp=0, wind=0, stop=0)  # no climb: these checks are not about the load
 
 
 def batch(w=320, n=2):
@@ -85,7 +89,7 @@ def batch(w=320, n=2):
 
 
 rec = Session(REC)
-server = G.CardServer(card_run, MODELS, off=lambda: None, duty=lambda: 1.0)
+server = G.CardServer(card_run, MODELS, pacer=quick(), off=lambda: None, duty=lambda: 1.0)
 client = G.Sessions("127.0.0.1", listen(server))
 G.USE.write_text(json.dumps({"host": "127.0.0.1"}))
 x = batch()
@@ -152,8 +156,8 @@ sys.modules["onnxruntime"] = fake
 plain = Inference.run
 G.install_sessions()
 check("without use.json nothing is patched", plain, Inference.run)
-G.USE.write_text(json.dumps({"host": "127.0.0.1", "port": listen(G.CardServer(card_run, MODELS, off=lambda: None,
-                                                                             duty=lambda: 1.0))}))
+G.USE.write_text(json.dumps({"host": "127.0.0.1", "port": listen(G.CardServer(card_run, MODELS, pacer=quick(),
+                                                                             off=lambda: None, duty=lambda: 1.0))}))
 made = G.install_sessions()
 check("with it a run goes to the card", card_run(REC, x)[0].tobytes(), Inference(REC).run(None, {"x": x})[0].tobytes())
 check("what the card does not take runs as before", ["cpu"], Inference(REC).run(None, {"x": batch(96, 1)}))
@@ -167,39 +171,72 @@ check("use.json gone: every unit is back on its CPU", ["cpu"], Inference(REC).ru
 G.USE.write_text(json.dumps({"host": "127.0.0.1"}))
 
 
-# The pacing.
+# The load: a slow climb to the cap, held through a short dry spell, then a slow fall; no long gap while warm.
 class Clock:
     t = 100.0
-    slept = []
 
     def now(self):
         return self.t
 
     def sleep(self, s):
-        self.slept.append(round(s, 3))
         self.t += s
 
 
+def run_for(p, c, seconds, cap=0.5, asked=True, stopping=False):
+    for _ in range(int(seconds * 10)):
+        c.t += 0.1
+        if asked:
+            p.request()
+        p.move(cap, stopping)
+    return round(p.level, 2)
+
+
 c = Clock()
-p = G.Pacer(ramp=10, clock=c.now, sleep=c.sleep)
-p.before()
-c.t += 0.01
-p.after(0.01, 0.5)
-check("a soft start: nine parts idle to one busy", 0.09, round(p.next_at - c.t, 3))
-for _ in range(400):
-    p.before()
-    c.t += 0.05
-    p.after(0.05, 0.5)
-check("then the duty asked: as long idle as busy", 0.05, round(p.next_at - c.t, 3))
-c.t += 60
-p.before()
-c.t += 0.01
-p.after(0.01, 0.5)
-check("after a rest it starts softly again", 0.09, round(p.next_at - c.t, 3))
-p.before()
-c.t += 5
-p.after(5, 0.1)
-check("one long run never stalls the queue past MAX_GAP_S", G.MAX_GAP_S, round(p.next_at - c.t, 3))
+p = G.Pacer(ramp=100, wind=10, stop=4, clock=c.now, sleep=c.sleep)
+check("nothing asked: no load", 0.0, run_for(p, c, 5, asked=False))
+check("half way up the climb half the cap", 0.25, run_for(p, c, 50))
+check("then the cap", 0.5, run_for(p, c, 60))
+check("a higher cap is climbed to, not jumped to", 0.55, run_for(p, c, 5, cap=1.0))
+run_for(p, c, 30)
+check("a short dry spell changes nothing", 0.5, run_for(p, c, G.WARM_S - 1, asked=False))
+run_for(p, c, 1, asked=False)
+check("a long one falls slowly", True, abs(run_for(p, c, 5, asked=False) - 0.25) <= 0.02)
+check("to nothing", 0.0, run_for(p, c, 6, asked=False))
+run_for(p, c, 120)
+check("a normal stop winds down", 0.25, run_for(p, c, 2, stopping=True))
+check("and ends", 0.0, run_for(p, c, 3, stopping=True))
+p.level = 0.5
+p.after(0.05)
+check("half load: as long idle as busy", 0.05, round(p.next_at - c.t, 3))
+p.level = 0.1
+p.after(5)
+check("no gap over MAX_GAP_S", G.MAX_GAP_S, round(p.next_at - c.t, 3))
+
+kept = G.USE.read_text()
+G.USE.unlink()
+check("no use.json: the gentlest", G.GENTLEST, G.load_cap())
+for bad in ({}, {"load": 2}, {"load": 0}, {"load": "1"}, {"load": True}, {"load": float("nan")}):
+    G.USE.write_text(json.dumps(bad))
+    check(f"{bad}: the gentlest", G.GENTLEST, G.load_cap())
+G.USE.write_text(json.dumps({"load": 0.4}))
+check("a cap as set", 0.4, G.load_cap())
+G.USE.write_text(kept)
+
+# With nothing asked the card idles; a normal stop takes nothing new.
+runs = []
+idle = G.CardServer(lambda n, a: runs.append(a.shape) or card_run(n, a), MODELS, pacer=quick(), off=lambda: None,
+                    duty=lambda: 0.5)
+client = G.Sessions("127.0.0.1", listen(idle))
+got = client.run(rec, None, {"x": x})
+time.sleep(0.5)
+check("the answer is the request's own", card_run(REC, x)[0].tobytes(), got[0].tobytes())
+check("one request is one run", [(2, 3, 48, 320)], runs)
+line = idle.line()
+check("the interval line counts it", True, all(w in line for w in ("requests 1", "rec n=2 x1", "cap 0.5")))
+idle.stopping = True
+check("winding down, a new request is the CPU's", (None, "busy"), (client.run(rec, None, {"x": x}), client.why))
+time.sleep(0.3)
+check("and the load has ended", 0.0, idle.pacer.level)
 
 # The memory budget.
 w = G.Watch(19000, {})
@@ -226,11 +263,11 @@ G.GATE.unlink(missing_ok=True)
 check("no gate: the card stays off", True, "gate" in G.card_off())
 G.write_gate(None)
 check("a fresh open gate", None, G.card_off())
-G.DUTY_FILE.write_text("0.25")
-G.write_gate(None)
-check("the duty file reaches the worker", 0.25, G.duty_now())
 G.CARD_OFF.touch()
-check("BOX/off", True, "switched off" in G.card_off())
+check("BOX/off winds down", (True, True), ("switched off" in G.card_off(), G.soft(G.card_off())))
+(tmp / "d" / "voice-talk").touch()
+check("a talk while switched off still ends at once", ("voice talk", False), (G.card_off(), G.soft(G.card_off())))
+os.utime(tmp / "d" / "voice-talk", (time.time() - G.TALK_HOLD - 5,) * 2)
 G.CARD_OFF.unlink()
 
 # The real supervisor and worker() processes (CUDA, the card's memory and nvidia-smi stood in): a talk that starts
@@ -244,8 +281,9 @@ stand.write_text(f'''import sys, time
 sys.path.insert(0, {str(TOOLS)!r})
 import ocr_gpu as G
 def run(name, x):
-    time.sleep(float(x[0, 0, 0, 0]))
+    time.sleep(max(0.01, float(x[0, 0, 0, 0])))
     return [x[:, 0]]
+G.Pacer.__init__.__defaults__ = (0.5, 60, 1.5, time.monotonic, time.sleep)  # climb 0.5 s, stop 1.5 s
 G.card_sessions = lambda paths: ({MODELS!r}, run)
 G.model_paths = lambda: {{}}
 G.card_memory = lambda: (19000, 5000)
@@ -320,11 +358,35 @@ sup.step()
 sup.step()
 check("one again after it", 2, len(spawned))
 check("which serves", True, up())
+
+
+def warm():
+    client = G.Sessions("127.0.0.1", PORT)
+    ok = client.run(rec, None, {"x": np.zeros((1, 3, 48, 640), np.float32)}) is not None
+    time.sleep(1)  # up the climb
+    return ok
+
+
+def gone():
+    began = time.monotonic()
+    while spawned[-1].poll() is None and time.monotonic() - began < 8:
+        sup.step()
+        time.sleep(0.05)
+    sup.step()
+    return spawned[-1].poll(), time.monotonic() - began > 1
+
+
+check("warmed", True, warm())
 G.CARD_OFF.touch()
-sup.step()
-check("BOX/off stops it", (True, None), (spawned[-1].poll() is not None, sup.child))
+check("BOX/off: it winds down, then leaves by itself", ((0, True), None), (gone(), sup.child))
 G.CARD_OFF.unlink()
+G.write_gate(None)
+sup.next_at = 0
+sup.step()
+check("and again", (True, True), (up(), warm()))
+began = time.monotonic()
+sup.leave()
+check("SIGTERM winds down too", (0, True), (spawned[-1].returncode, time.monotonic() - began > 1))
 keep_open.set()
-sup.stop()
 
 sys.exit(1 if fails else 0)

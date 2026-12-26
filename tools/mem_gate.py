@@ -38,13 +38,14 @@ and while its cpu cap holds it below what its need and memory allow, no
 unit starts, so the cores the queue would take go to the burn. A state
 older than BURN_STALE_S, or none, means no burn is planning: no gate."""
 import collections
-import functools
 import json
 import os
 import subprocess
 import threading
 import time
 from pathlib import Path
+
+import gitio
 
 #: Memory (bytes) that must stay available after a start, and one unit's share
 #: (CT_MEM_FLOOR overrides: tests run ticks on a host whose own memory must
@@ -1651,21 +1652,11 @@ BURN_STATE = ".prereset.width"
 BURN_STALE_S = 900
 
 
-@functools.lru_cache(maxsize=1)
-def main_checkout():
-    if os.environ.get("CT_MAIN_CHECKOUT"):
-        return Path(os.environ["CT_MAIN_CHECKOUT"])
-    common = subprocess.run(["git", "-C", str(Path(__file__).resolve().parent), "rev-parse",
-                             "--path-format=absolute", "--git-common-dir"],
-                            capture_output=True, text=True, check=True, timeout=10).stdout.strip()
-    return Path(common).parent
-
-
 def burn_state(path=None, now=None):
     """The burn's last plan as a dict, or None when there is none, it cannot
     be read, or it is older than BURN_STALE_S."""
     try:
-        path = Path(path or os.environ.get("CT_BURN_STATE") or main_checkout() / BURN_STATE)
+        path = Path(path or os.environ.get("CT_BURN_STATE") or gitio.live_checkout(strict=True) / BURN_STATE)
         if (now or time.time()) - path.stat().st_mtime > BURN_STALE_S:
             return None
         state = json.loads(path.read_text())

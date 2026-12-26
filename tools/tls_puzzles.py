@@ -41,7 +41,7 @@ from pathlib import Path
 
 import clue_text
 import downloads
-import file_blog_puzzles
+import filing
 import ft_pdf_puzzles as fpp
 import genius_puzzles
 import http_fetch
@@ -576,17 +576,8 @@ def unsolved(number, page, url):
     entries = fpp.entries_of(page, None, page["grid"])
     if entries is None:
         return None, "a light has no clue"
-    rec = {"post_id": None, "link": url, "date": None, "series": CATEGORY, "number": number,
-           "setter": page["setter"], "entries": entries}
-    row = {"grid": page["grid"], "number": number, "how": page["origin"]}
-    puzzle, why = file_blog_puzzles.build(rec, row, SERIES, datetime.date.fromisoformat(page["date"]), page["setter"],
-                                          loose_counts=counts_waived(page))
-    if why:
-        return None, why
-    if page["preamble"]:
-        puzzle["preamble"] = page["preamble"]
-    puzzle["source"] = {"url": url, "gridOrigin": "published"}
-    return puzzle, None
+    return filing.unsolved(SERIES, CATEGORY, number, page, entries, datetime.date.fromisoformat(page["date"]), url,
+                           loose_counts=counts_waived(page))
 
 
 def latest(log=print):

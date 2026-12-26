@@ -33,10 +33,10 @@ import sys
 from pathlib import Path
 
 import file_blog_puzzles
+import filing
 import genius_puzzles as gp
 import reconstruct_grid as rg
 from fetch_puzzle import puzzle_path
-from puzzle_write import write_puzzle_file
 from source_rows import source_clue
 
 GENERATOR = "tools/genius_posts.py"
@@ -165,10 +165,8 @@ def file(write=True, numbers=None, log=print):
             continue
         puzzle, why = build(number, read, post)
         if puzzle:
-            try:
-                write_puzzle_file(path, puzzle, generator=GENERATOR, dry_run=not write)
-            except ValueError as e:
-                why = str(e)
+            refused = filing.place(puzzle, path, GENERATOR, write=write, correct=False, check_dry=True)
+            why = refused and str(refused)
         if why:
             blocked[number] = why
             log(f"  {number}: {why}")

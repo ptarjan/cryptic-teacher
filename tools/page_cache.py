@@ -63,6 +63,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+import gitio
 import puzzle_paths
 
 ROOT = puzzle_paths.ROOT
@@ -135,8 +136,7 @@ def _per_page(path):
 
 
 def _git(*args):
-    return subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True,
-                          check=True).stdout.decode("utf-8", "surrogateescape")
+    return gitio.out(*args, repo=ROOT, text=False).decode("utf-8", "surrogateescape")
 
 
 def reached(texts=None):

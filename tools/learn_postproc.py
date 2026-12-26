@@ -31,9 +31,10 @@ import difflib
 import json
 import os
 import re
-import subprocess
 import sys
 from pathlib import Path
+
+import gitio
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
@@ -44,8 +45,7 @@ DEFAULT_OUT = os.environ.get("POSTPROC_LEARN_OUT") or str(
 
 
 def git(*args, check=True):
-    return subprocess.run(["git", "-C", ROOT, *args], capture_output=True,
-                          text=True, check=check).stdout
+    return gitio.run(*args, repo=ROOT, check=check).stdout
 
 
 def update_commits(ref, since):
@@ -59,23 +59,8 @@ def update_commits(ref, since):
 
 def blobs(paths_by_rev):
     """{(rev, path): text or None} through one git cat-file --batch."""
-    want = [f"{rev}:{p}" for rev, p in paths_by_rev]
-    if not want:
-        return {}
-    proc = subprocess.run(["git", "-C", ROOT, "cat-file", "--batch"],
-                          input=("\n".join(want) + "\n").encode(), capture_output=True)
-    data, got, i = proc.stdout, {}, 0
-    for key in paths_by_rev:
-        nl = data.index(b"\n", i)
-        head = data[i:nl].decode().split()
-        if len(head) == 3 and head[1] == "blob":
-            size = int(head[2])
-            got[key] = data[nl + 1:nl + 1 + size].decode("utf-8", "replace")
-            i = nl + 1 + size + 1
-        else:
-            got[key] = None
-            i = nl + 1
-    return got
+    held = gitio.blobs([f"{rev}:{p}" for rev, p in paths_by_rev], repo=ROOT)
+    return {key: None if b is None else b.decode("utf-8", "replace") for key, b in zip(paths_by_rev, held)}
 
 
 def clue_map(text):

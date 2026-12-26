@@ -21,9 +21,10 @@ edited by hand.
 """
 import json
 import re
-import subprocess
 import sys
 from pathlib import Path
+
+import gitio
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "tools" / "data"
@@ -92,15 +93,10 @@ def retire(old, new=None, root=ROOT):
     return written
 
 
-def _git(*args, root=ROOT):
-    return subprocess.run(["git", "-C", str(root), *args], capture_output=True,
-                          text=True, check=False)
-
-
 def staged_gone(root=ROOT):
     """{old id: new id or None} for each puzzle file the index deletes against
     HEAD and does not add back under its id: a rename git pairs gets its new id."""
-    out = _git("diff", "--cached", "-M", "--name-status", "--", "puzzles/", root=root).stdout
+    out = gitio.run("diff", "--cached", "-M", "--name-status", "--", "puzzles/", repo=root).stdout
     gone, came = {}, set()
     for line in out.splitlines():
         f = line.split("\t")
@@ -139,7 +135,7 @@ def check_staged(root=ROOT):
         return 0
 
     def read(rel):
-        r = _git("show", f":{rel}", root=root)
+        r = gitio.run("show", f":{rel}", repo=root)
         return r.stdout if r.returncode == 0 else None
 
     if left := leftovers(gone, read):

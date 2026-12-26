@@ -62,6 +62,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 import clues_only
 import enumeration
+import gitio
 import json_merge
 import puzzle_paths
 from groups import entry_id
@@ -69,7 +70,7 @@ from groups import entry_id
 yield_cpu.yield_autogroup()  # idempotent; the import already did it
 ROOT = Path(__file__).resolve().parent.parent
 LEDGER = Path(os.environ.get("FAILED_INPUTS_FILE")
-              or Path(os.environ.get("CT_MAIN_CHECKOUT") or ROOT) / ".failed_inputs.json")
+              or gitio.live_checkout(ROOT) / ".failed_inputs.json")
 
 if os.environ.get("FAILED_INPUTS_PUZZLES"):
     puzzle_paths.PUZZLE_DIR = Path(os.environ["FAILED_INPUTS_PUZZLES"])
@@ -117,10 +118,9 @@ ENTRY_INPUTS = ("clue", "solution", "length", "position", "direction")
 def _git(cwd, *args):
     """git's stdout in `cwd`, or None when it fails or there is no git."""
     try:
-        r = subprocess.run(["git", "-C", str(cwd), *args], capture_output=True, text=True)
+        return gitio.out(*args, repo=cwd, check=False)
     except OSError:
         return None
-    return r.stdout if r.returncode == 0 else None
 
 
 class _OneGit:

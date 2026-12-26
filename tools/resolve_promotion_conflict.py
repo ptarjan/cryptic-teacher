@@ -34,21 +34,18 @@ import subprocess
 import sys
 import tempfile
 
+import gitio
+
 CLUES_ONLY = re.compile(r"clues_only/([^/]+)/([^/]+)\.json")
 DIRECTIONS = ("across", "down")
 
 
-def git(*args, stdin=None, env=None):
-    return subprocess.run(("git",) + args, input=stdin, capture_output=True,
-                          text=True, check=True, env=env).stdout
+git = gitio.out
 
 
 def blob(rev, path):
     """The text of `path` at `rev`, or None when it is not there."""
-    try:
-        return git("cat-file", "-p", f"{rev}:{path}")
-    except subprocess.CalledProcessError:
-        return None
+    return git("cat-file", "-p", f"{rev}:{path}", check=False)
 
 
 def promoted_path(rev, series, pid):
@@ -166,7 +163,7 @@ def main(argv):
         for path in removals:
             git("update-index", "--force-remove", "--", path, env=env)
         for path, text in rewrites.items():
-            sha = git("hash-object", "-w", "--stdin", stdin=text).strip()
+            sha = git("hash-object", "-w", "--stdin", input=text).strip()
             git("update-index", "--cacheinfo", f"100644,{sha},{path}", env=env)
         print(git("write-tree", env=env).strip())
     return 0

@@ -50,6 +50,8 @@ import sys
 import tempfile
 from pathlib import Path
 
+import gitio
+
 ROOT = Path(__file__).resolve().parent.parent
 TABLES = ("source_clue_wrong", "source_answer_wrong")
 #: The commit judged.
@@ -70,22 +72,14 @@ IMPORT = re.compile(r"^([ \t]*)(?:from[ \t]+(\w+)[\w.]*[ \t]+import\b|import[ \t
 
 
 def git(*args, **how):
-    return subprocess.run(["git", "-C", str(REPO), *args], capture_output=True, check=True, **how).stdout
+    return gitio.out(*args, repo=REPO, **{"text": False, **how})
 
 
 def blobs(rev, paths):
     """{path: bytes} of those of `paths` that commit `rev` holds, read by one git."""
     paths = sorted(paths)
-    out = git("cat-file", "--batch", input="".join(f"{rev}:{p}\n" for p in paths).encode())
-    held, at = {}, 0
-    for path in paths:
-        end = out.index(b"\n", at)
-        head, at = out[at:end].split(), end + 1
-        if head[-1] == b"missing":
-            continue
-        size = int(head[-1])
-        held[path], at = out[at:at + size], at + size + 1
-    return held
+    held = gitio.blobs([f"{rev}:{p}" for p in paths], repo=REPO)
+    return {p: b for p, b in zip(paths, held) if b is not None}
 
 
 def noqa_problems(py):
@@ -420,7 +414,7 @@ def commit_files(tip, files, message):
             if data is None:
                 run("update-index", "--force-remove", "--", path, env=env)
             else:
-                sha = run("hash-object", "-w", "--stdin", stdin=data.decode("utf-8"))
+                sha = run("hash-object", "-w", "--stdin", input=data.decode("utf-8"))
                 run("update-index", "--add", "--cacheinfo", f"100644,{sha},{path}", env=env)
         return run("commit-tree", run("write-tree", env=env), "-p", tip, "-m", message)
 

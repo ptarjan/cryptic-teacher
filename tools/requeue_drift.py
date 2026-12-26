@@ -46,7 +46,6 @@ import json
 import multiprocessing
 import os
 import random
-import subprocess
 import sys
 import tempfile
 import time
@@ -54,6 +53,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import gitio
 import json_merge
 import shape_queue as Q
 import validate_annotations as V
@@ -205,8 +205,7 @@ def merged_drift(paths):
     return {f: v for f, v in out.items() if v}
 
 
-def _git(*args, stdin=None, env=None):
-    return subprocess.run(["git", *args], input=stdin, capture_output=True, text=True, env=env)
+_git = gitio.run
 
 
 DEPLOY_WHY = "Made by the deploy's full check (tools/requeue_drift.py --publish)."
@@ -257,7 +256,7 @@ def publish(over, fields, tries=30, sleep=time.sleep, why=DEPLOY_WHY):
             if text is None:   # a queue shard left with no rows
                 _git("update-index", "--force-remove", "--", path, env=index)
                 continue
-            blob = _git("hash-object", "-w", "--stdin", stdin=text).stdout.strip()
+            blob = _git("hash-object", "-w", "--stdin", input=text).stdout.strip()
             _git("update-index", "--add", "--cacheinfo", f"100644,{blob},{path}", env=index)
         tree = _git("write-tree", env=index).stdout.strip()
         msg = ("Requeue puzzles newly flagged by a validator rule or lexicon change\n\n"

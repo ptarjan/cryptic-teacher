@@ -19,7 +19,7 @@ from collections import Counter
 from pathlib import Path
 
 import downloads
-from puzzle_write import write_puzzle_file
+import filing
 from puzzle_io import puzzle_is_solved, read_puzzle_file
 from groups import entry_id
 
@@ -169,10 +169,8 @@ def main(argv=None):
             continue
         if args.write:
             put(puzzle, fill)
-            try:
-                write_puzzle_file(path, puzzle, generator=GENERATOR)
-            except ValueError as e:  # puzzle_integrity's write gate: that puzzle's reason, not the run's end
-                print(f"tls-{number}: refused on write: {str(e)[:160]}")
+            if refused := filing.place(puzzle, path, GENERATOR, correct=False):  # that puzzle's reason, not the run's end
+                print(f"tls-{number}: refused on write: {str(refused)[:160]}")
                 continue
         done += 1
         print(f"tls-{number}: filled from page {number + SOLUTION_LAG}")

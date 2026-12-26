@@ -104,6 +104,7 @@ import awake
 import batch_hold
 import check_slot
 import footprint
+import gitio
 import mem_gate
 import mem_pressure
 import provenance
@@ -656,11 +657,14 @@ def night_guard(pct, now, hours_left, plan, rate, bridge, sleep, natural=False, 
     fills when it can, not when the plan paces it, and a fill before his bedtime
     ends in a reset he is awake to press, so the hours up to it need no cap.
     `cloud` and `owed` are bridge_spend's: the cap leaves room for standing(bridge,
-    cloud) an hour and `owed` points once."""
+    cloud) an hour and `owed` points once. In the owner's free days
+    (batch_hold.free_days) nothing is held back before his bedtime."""
     if natural or pct is None or hours_left is None or hours_left <= 0 or not rate:
         return None
     until = now + hours_left * 3600
     bed, up = awake.next_sleep(now, sleep)
+    if now < bed and batch_hold.free_days(now):
+        return None
     fill = plan[1] if plan and plan[0] else until
     if reach and reach > 0:
         fill = min(fill, now + max(0.0, EXHAUSTED - pct) / reach * 3600)
@@ -1174,7 +1178,7 @@ def width_for(runs_needed, mem, cpu, current, floor=1):
 def set_rush(minutes=None):
     """--rush [MINUTES]: flat out until the weekly meter is spent or resets.
     MINUTES is accepted for old callers and unused."""
-    home = Path(os.environ.get("CT_MAIN_CHECKOUT") or REPO)
+    home = gitio.live_checkout(REPO)
     until = time.time() + weekly_usage.resets_in_hours("weekly")[0] * 3600
     (home / RUSH).write_text(f"{until:.0f}\n")
     (home / RUSH_SPENT_STAMP.format("weekly")).unlink(missing_ok=True)
@@ -1549,7 +1553,7 @@ def show_resets():
     pct = weekly_usage.usage_pct("weekly")
     until = now + hours_left * 3600
     used = used_resets(now)
-    home = Path(os.environ.get("CT_MAIN_CHECKOUT") or REPO)
+    home = gitio.live_checkout(REPO)
     away = owner_away(now)
     natural = no_manual_resets(home, now)
     anchor = known_left(_read(anchor_path()), used, now)
@@ -1623,7 +1627,7 @@ def set_natural_only(arg):
     except (TypeError, ValueError, *weekly_usage.READ_ERRORS) as exc:
         print(f"natural-only: no end time: {exc}", file=sys.stderr)
         return 1
-    home = Path(os.environ.get("CT_MAIN_CHECKOUT") or REPO)
+    home = gitio.live_checkout(REPO)
     (home / NATURAL_ONLY).write_text(f"{until:.0f}\n")
     print(f"natural-only until {dt.datetime.fromtimestamp(until, PACIFIC):%a %m-%d %H:%M} "
           f"Pacific ({until:.0f}) in {home / NATURAL_ONLY}")
@@ -1709,7 +1713,7 @@ def widths(arg=None, floor=1):
     the machine. The second is what the burn's cloud lane goes by: no cap of this machine's (its
     hours, disk, memory, cores, a burn limit's number of runs) is in it; None when the meter does
     not tell. The inputs go to stderr."""
-    home = Path(os.environ.get("CT_MAIN_CHECKOUT") or REPO)
+    home = gitio.live_checkout(REPO)
     lines = (_read(home / ".prereset.debug.log") or "").splitlines()
     current = current_width(arg, lines)
     runs_needed = bridge = rate = proj = pct = hours_left = plan = night = None
@@ -3770,7 +3774,7 @@ def main():
         return set_resets_left(rest[0] if rest else None)
     if "--refresh-bridge-mean" in sys.argv:
         rest = sys.argv[sys.argv.index("--refresh-bridge-mean") + 1:]
-        return refresh_bridge_mean(rest[0] if rest else Path(os.environ.get("CT_MAIN_CHECKOUT") or REPO))
+        return refresh_bridge_mean(rest[0] if rest else gitio.live_checkout(REPO))
     if "--natural-only" in sys.argv:
         rest = sys.argv[sys.argv.index("--natural-only") + 1:]
         return set_natural_only(rest[0] if rest and not rest[0].startswith("-") else None)
@@ -3782,7 +3786,7 @@ def main():
         return 0 if unsolved(sys.argv[sys.argv.index("--unsolved") + 1]) else 1
     if "--why" in sys.argv:  # the cap behind the last width, for the burn's pause line
         try:
-            home = Path(os.environ.get("CT_MAIN_CHECKOUT") or REPO)
+            home = gitio.live_checkout(REPO)
             print(json.loads((home / mem_gate.BURN_STATE).read_text()).get("why") or "")
         except (OSError, ValueError):
             print("")
