@@ -16,6 +16,7 @@ import annotation
 import validate_shape_ops as V
 import wordplay
 from _check import indented as check, fails
+from _draft import step
 
 
 RED = "A much sought after Communist job for Victoria?"
@@ -83,7 +84,7 @@ with tempfile.TemporaryDirectory() as d:
         {"number": 2, "direction": "down", "clue": {"text": POT, "enumeration": "(3,4)"}, "solution": "POTLUCK"}]}))
     pending = Path(d) / "pending.json"
     pending.write_text(json.dumps({"1-down": RED_M, "2-down": pot}))
-    changed = C.mend_phrase_recut(puzzle, pending)
+    changed = step("mend_phrase_recut", puzzle, pending)
     out = json.loads(pending.read_text())
     check("annotate_check mends the one with both notes and leaves the other",
           changed == ["1-down"] and "wp" not in out["1-down"] and out["2-down"] == pot)

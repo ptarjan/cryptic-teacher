@@ -25,6 +25,7 @@ import fetch_puzzle as F
 import validate_annotations as V
 from groups import entry_id
 from _check import indented as check, fails
+from _draft import step
 
 tmp = Path(tempfile.mkdtemp())
 A.TOOLS = tmp
@@ -316,10 +317,10 @@ try:
     eid, count = next((entry_id(x), x["clue"]["enumeration"]) for x in F.read_puzzle_file(path)["entries"]
                       if x["clue"].get("enumeration"))
     pending.write_text(json.dumps({eid: {"printedClue": [f"Printed words ({count})", "why"]}}))
-    check("a printedClue's own count is cut off it", AC.cut_printed_counts(path, pending) == [eid]
+    check("a printedClue's own count is cut off it", step("cut_printed_counts", path, pending) == [eid]
           and json.loads(pending.read_text())[eid]["printedClue"] == ["Printed words", "why"])
     pending.write_text(json.dumps({eid: {"printedClue": ["Printed words (99)", "why"]}}))
-    check("another figure in brackets is the clue's own", AC.cut_printed_counts(path, pending) == [])
+    check("another figure in brackets is the clue's own", step("cut_printed_counts", path, pending) == [])
 
     # A correction supersedes the asPrinted tokens of the text it replaces:
     # the misprints it mended are gone, the ones it kept stay.

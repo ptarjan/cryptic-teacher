@@ -24,6 +24,7 @@ import shape_queue
 import validate_annotations as v
 import wordplay
 from _check import want_got_args as check, fails
+from _draft import step
 
 
 def entry(n, text, solution):
@@ -178,7 +179,7 @@ try:
     with tempfile.TemporaryDirectory() as tmp:
         pending = Path(tmp) / "a_ann.json"
         pending.write_text(json.dumps({"1-across": {**RUNS["1-across"], "features": {"misdirectedWord": "Pet"}}}))
-        check("a misdirected word of the source clue is kept", ([], []), annotate_check.mend_misdirected_word(Path("x"), pending))
+        check("a misdirected word of the source clue is kept", {}, step("mend_misdirected_word", Path("x"), pending))
 finally:
     annotate_check.corrected_puzzle = real
 check("the run's view says where the clue is printed", True, "whole clue printed at 3-across" in annotate_check.view_line(e1, {}))

@@ -10,6 +10,7 @@ from pathlib import Path
 import _path  # puts tools/ on sys.path
 import annotate_check as C
 from _check import indented as check, fails
+from _draft import step
 
 
 def run(clue, answer, model):
@@ -20,7 +21,7 @@ def run(clue, answer, model):
         puzzle.write_text(json.dumps({"id": "independent-2028", "entries": [entry]}), encoding="utf-8")
         pending = Path(d) / "pending.json"
         pending.write_text(json.dumps({"1-down": model}), encoding="utf-8")
-        changed = C.mend_and_lit(puzzle, pending)
+        changed = step("mend_and_lit", puzzle, pending)
         return changed, json.loads(pending.read_text(encoding="utf-8"))["1-down"]
 
 

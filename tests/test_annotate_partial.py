@@ -22,6 +22,7 @@ import annotation
 import fetch_puzzle as F
 import groups
 from _check import indented as check, fails
+from _draft import step
 
 tmp = Path(tempfile.mkdtemp())
 A.TOOLS = tmp            # the view and the _ann file, away from the real tools/
@@ -61,7 +62,7 @@ try:
 
     pending = A.default_input(path)
     pending.write_text(json.dumps({a: full[a]}))
-    check("only the listed ids are filled in", AC.fill_missing(path, pending) == [b])
+    check("only the listed ids are filled in", step("fill_missing", path, pending) == [b])
     A.apply(path, json.loads(pending.read_text()), by="human")
     after = {groups.entry_id(e): json.dumps(e.get("annotation"), sort_keys=True)
              for e in F.read_puzzle_file(path)["entries"]}

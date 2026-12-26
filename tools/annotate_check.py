@@ -74,6 +74,7 @@ import yield_cpu  # a nice-19 burn's session yields too
 import check_slot  # run as the program, waits for a slot before the heavy imports below
 import regex_cache  # before the heavy imports: their patterns come compiled
 import contextlib
+import copy
 import io
 import json
 import os
@@ -84,6 +85,9 @@ import sys
 import tempfile
 import time
 import traceback
+from collections.abc import Callable
+from dataclasses import dataclass
+from functools import cached_property
 from pathlib import Path
 from annotate_audit import HOOK_CLEAN, HOOK_REPORT, rule_name, validator_templates
 import annotation
@@ -277,7 +281,7 @@ def unhinted(puzzle):
     text they still have (fetch_puzzle.unannotated). A redo that changed nothing is a
     failure of the puzzle only when this is not empty; with none, it kept every old hint."""
     missing = {cid for cid, _ in fetch_puzzle.unannotated(puzzle)}
-    if (puzzle.get("source") or {}).get("retrievedFrom") in provenance.OCR_CHANNELS:
+    if from_ocr(puzzle):
         # A clue the OCR lost is the run's too: the scan may print it, and
         # a source_clue_wrong row with "" served restores it.
         missing |= {cid for cid, e in fetch_puzzle.unannotated(puzzle, every=True)
@@ -404,6 +408,11 @@ def view_line(e, leaders, model=()):
     return f"{eid} | {group} | {solution} | {words}"
 
 
+def from_ocr(puzzle):
+    """Whether the puzzle's clues were read off a scan."""
+    return (puzzle.get("source") or {}).get("retrievedFrom") in provenance.OCR_CHANNELS
+
+
 def scan_path(puzzle):
     """tools/_scan_<id>.png, the printed clues of a puzzle OCR'd off an
     archive.org scan (tools/scan_crop.py), copied beside the run's view so
@@ -417,7 +426,7 @@ def no_page_image(puzzle):
     import scan_crop
     if not (edition_commit.off_a_scan(puzzle) or scan_crop.has_gale_doc(puzzle)):
         return True
-    if (puzzle.get("source") or {}).get("retrievedFrom") not in provenance.OCR_CHANNELS or downloads.share_unreachable():
+    if not from_ocr(puzzle) or downloads.share_unreachable():
         return False
     return not scan_crop.can_crop(puzzle["id"])
 
@@ -433,7 +442,7 @@ def scan_state(puzzle):
     import edition_commit
     import scan_crop
     off_scan = edition_commit.off_a_scan(puzzle) or scan_crop.has_gale_doc(puzzle)  # else scan_crop.crop raises NoCrop before reading anything
-    if (puzzle.get("source") or {}).get("retrievedFrom") not in provenance.OCR_CHANNELS:
+    if not from_ocr(puzzle):
         return None, not off_scan
     out = TOOLS / f"_scan_{puzzle['id']}.png"
     if out.exists():
@@ -902,64 +911,107 @@ def clue_as_shown(held, entry, committed):
     return text
 
 
-def cut_printed_counts(path, pending):
-    """Cut the light's own count off each `printedClue` that ends in it ("... senseless pun"
-    (7)); the ids changed. The file keeps the count apart from the words, so a row with it
+class Stopped(Exception):
+    """A step's refusal: what the run must put right before anything of its file is applied."""
+
+
+class Draft:
+    """The _ann file `pending` of the puzzle at `path`, as the STEPS mend it: parsed once, and what they
+    measure it against worked out once, when first asked for. write() saves a step's changes, and load() then
+    reads the file again, so a step always sees what the file holds."""
+
+    def __init__(self, path, pending, data=DATA):
+        self.path, self.pending, self.data = path, pending, data
+        self.load()
+
+    def load(self):
+        """Read the file, forgetting everything worked out from the last reading. `ann` is None when it holds no
+        object: apply_annotations says what is wrong with it."""
+        for name in ("puzzle", "held", "clue_rows", "committed", "corrected", "by_id"):
+            vars(self).pop(name, None)
+        self.changed = False
+        try:
+            ann = json.loads(self.pending.read_text(encoding="utf-8"))
+        except ValueError:
+            ann = None
+        self.ann = ann if isinstance(ann, dict) else None
+
+    def write(self):
+        """Save `ann` over the file, in the run's own layout."""
+        write_pending(self.pending, self.ann)
+        self.changed = True
+
+    @cached_property
+    def puzzle(self):
+        """The puzzle file as it stands."""
+        return read_puzzle_file(self.path)
+
+    @cached_property
+    def held(self):
+        """{entry id: the entry as the puzzle file holds it}"""
+        return {entry_id(e): e for e in self.puzzle["entries"]}
+
+    @cached_property
+    def clue_rows(self):
+        return sharded_table.of_puzzle("source_clue_wrong", self.puzzle.get("id"), self.data)
+
+    @cached_property
+    def committed(self):
+        return validate_annotations.committed_entries(self.path) or {}
+
+    @cached_property
+    def corrected(self):
+        """The puzzle with each clue's text as the apply will write it (corrected_puzzle)."""
+        return corrected_puzzle(self.path, self.ann)
+
+    @cached_property
+    def by_id(self):
+        """{entry id: the entry as its hint is read against it} (read_by_id), of the corrected puzzle."""
+        return read_by_id(self.corrected["entries"], self.ann)
+
+    def row(self, eid):
+        """The source_clue_wrong row filed for `eid`, or None."""
+        return self.clue_rows.get(f"{self.puzzle['id']}/{eid}")
+
+    def shown(self, eid):
+        """The clue a `printedClue` of `eid` corrects (clue_as_shown)."""
+        return clue_as_shown(self.row(eid), self.held[eid], self.committed)
+
+    def clue(self, eid):
+        """The corrected clue text of `eid`; "" for a key that names no clue."""
+        return str(((self.by_id.get(eid) or {}).get("clue") or {}).get("text") or "")
+
+
+def printed_clue(a, eid, draft):
+    """The `printedClue` list of `a` when it opens with a clue text and `eid` is a clue of the puzzle, else None."""
+    v = a.get("printedClue")
+    return v if isinstance(v, list) and v and isinstance(v[0], str) and eid in draft.held else None
+
+
+def cut_printed_counts(a, eid, draft):
+    """Cut the light's own count off a `printedClue` that ends in it ("... senseless pun"
+    (7)). The file keeps the count apart from the words, so a row with it
     prints a clue the file never holds, and the check refused the correction it had just
     filed (times-4649, 12-08). Another bracketed figure is the clue's own and stays."""
-    try:
-        ann = json.loads(pending.read_text(encoding="utf-8"))
-    except ValueError:
-        return []
-    if not isinstance(ann, dict) or not any(
-            isinstance(a, dict) and "printedClue" in a for a in ann.values()):
-        return []
     import enumeration
-    by_id = {entry_id(e): e for e in read_puzzle_file(path)["entries"]}
-    cut = []
-    for eid, a in ann.items():
-        v = a.get("printedClue") if isinstance(a, dict) else None
-        if not (isinstance(v, list) and v and isinstance(v[0], str) and eid in by_id):
-            continue
-        text, count = enumeration.split(v[0])
-        if text and count and count == by_id[eid]["clue"].get("enumeration"):
-            a["printedClue"] = [text, *v[1:]]
-            cut.append(eid)
-    if cut:
-        write_pending(pending, ann)
-    return cut
+    v = printed_clue(a, eid, draft)
+    text, count = enumeration.split(v[0]) if v else (None, None)
+    if not (text and count and count == draft.held[eid]["clue"].get("enumeration")):
+        return False
+    a["printedClue"] = [text, *v[1:]]
+    return True
 
 
-def drop_noop_printed_clue(path, pending, data=DATA):
-    """Drop each `printedClue` whose corrected clue is the clue as shown; the
-    ids dropped. It corrects nothing, so removing it is unambiguous: the run
-    meant the clue is fine (or copied it by mistake), and file_rows' "corrects
-    nothing" refusal was the top first-check failure in annotation sessions.
-    "Shown" is what file_rows measures against: the filed row's first value
-    when the key is filed, else the puzzle file's clue text."""
-    try:
-        ann = json.loads(pending.read_text(encoding="utf-8"))
-    except ValueError:
-        return []
-    if not isinstance(ann, dict) or not any(
-            isinstance(a, dict) and "printedClue" in a for a in ann.values()):
-        return []
-    puzzle = read_puzzle_file(path)
-    by_id = {entry_id(e): e for e in puzzle["entries"]}
-    clue_rows = sharded_table.of_puzzle("source_clue_wrong", puzzle.get("id"), data)
-    committed = validate_annotations.committed_entries(path)
-    dropped = []
-    for eid, a in ann.items():
-        v = a.get("printedClue") if isinstance(a, dict) else None
-        if not (isinstance(v, list) and v and isinstance(v[0], str) and eid in by_id):
-            continue
-        shown = clue_as_shown(clue_rows.get(f"{puzzle['id']}/{eid}"), by_id[eid], committed)
-        if v[0].strip() == shown.strip():
-            del a["printedClue"]
-            dropped.append(eid)
-    if dropped:
-        write_pending(pending, ann)
-    return dropped
+def drop_noop_printed_clue(a, eid, draft):
+    """Drop a `printedClue` whose corrected clue is the clue as shown. It corrects nothing, so
+    removing it is unambiguous: the run meant the clue is fine (or copied it by mistake), and
+    file_rows' "corrects nothing" refusal was the top first-check failure in annotation sessions.
+    "Shown" is what file_rows measures against (clue_as_shown)."""
+    v = printed_clue(a, eid, draft)
+    if not v or v[0].strip() != draft.shown(eid).strip():
+        return False
+    del a["printedClue"]
+    return True
 
 
 def clue_to_mend(held, text):
@@ -1017,33 +1069,19 @@ def read_by_id(entries, ann):
     return out
 
 
-def mend_misprinted_clues(path, pending, data=DATA):
-    """Give `printedClue` to each model-shaped entry of an OCR'd source whose quotes name a clue
-    word the clue prints misspelt (mend_misprinted_clue: the quote a word, the clue's not); the
-    entry ids changed. file_rows then files it, so no model turn goes on the refusal."""
-    try:
-        ann = json.loads(pending.read_text(encoding="utf-8"))
-        puzzle = read_puzzle_file(path)
-    except (ValueError, OSError, KeyError):
-        return []
-    if not isinstance(ann, dict) or (puzzle.get("source") or {}).get("retrievedFrom") not in provenance.OCR_CHANNELS:
-        return []
-    by_id = {entry_id(e): e for e in puzzle["entries"]}
-    clue_rows = sharded_table.of_puzzle("source_clue_wrong", puzzle.get("id"), data)
-    changed = []
-    for eid, a in ann.items():
-        if not (isinstance(a, dict) and annotation.is_model(a) and eid in by_id):
-            continue
-        shown = clue_to_mend(clue_rows.get(f"{puzzle['id']}/{eid}"), by_id[eid]["clue"].get("text") or "")
-        # a no-op printedClue (the clue as shown) is mended too, from its own evidence, so this
-        # runs before drop_noop_printed_clue throws that evidence away
-        row = mend_misprinted_clue.mend(a, shown, True)
-        if row:
-            a["printedClue"] = row
-            changed.append(eid)
-    if changed:
-        write_pending(pending, ann)
-    return changed
+def mend_misprinted_clues(a, eid, draft):
+    """Give `printedClue` to a clue of an OCR'd source whose quotes name a clue
+    word the clue prints misspelt (mend_misprinted_clue: the quote a word, the clue's not).
+    file_rows then files it, so no model turn goes on the refusal."""
+    if not from_ocr(draft.puzzle) or eid not in draft.held:
+        return False
+    shown = clue_to_mend(draft.row(eid), draft.held[eid]["clue"].get("text") or "")
+    # a no-op printedClue (the clue as shown) is mended too, from its own evidence, so this
+    # runs before drop_noop_printed_clue throws that evidence away
+    row = mend_misprinted_clue.mend(a, shown, True)
+    if row:
+        a["printedClue"] = row
+    return bool(row)
 
 
 def _short_misread_evidence(shown, printed, why):
@@ -1073,106 +1111,91 @@ def _short_misread_evidence(shown, printed, why):
     return f"OCR misread: {what}"
 
 
-def mend_short_misread_evidence(path, pending, data=DATA):
-    """Replace each `printedClue` evidence that is just "OCR misread: <word>" and under the filing
+def mend_short_misread_evidence(a, eid, draft):
+    """Replace a `printedClue` evidence that is just "OCR misread: <word>" and under the filing
     floor (validate_annotations.clue_row_problems) with the facts code checked: what the feed
     reads and what the corrected clue has there. The word was right; the note was terse, and
-    the refusal cost a model turn. Returns the entry ids changed."""
-    try:
-        ann = json.loads(pending.read_text(encoding="utf-8"))
-        puzzle = read_puzzle_file(path)
-    except (ValueError, OSError, KeyError):
-        return []
-    if not isinstance(ann, dict):
-        return []
-    by_id = {entry_id(e): e for e in puzzle["entries"]}
-    clue_rows = sharded_table.of_puzzle("source_clue_wrong", puzzle.get("id"), data)
-    short = lambda s, p, w: any("characters" in x
-                                for x in validate_annotations.clue_row_problems(s, p, w))
-    changed = []
-    for eid, a in ann.items():
-        v = a.get("printedClue") if isinstance(a, dict) else None
-        if not (isinstance(v, list) and len(v) == 2 and all(isinstance(x, str) for x in v)
-                and eid in by_id and v[1].startswith("OCR misread: ")):
-            continue
-        held = clue_rows.get(f"{puzzle['id']}/{eid}")
-        shown = held[0] if held else (by_id[eid]["clue"].get("text") or "")
-        if validate_annotations.is_blank_clue(shown) or shown.strip() == v[0].strip():
-            continue
-        if not short(shown, v[0], v[1]):
-            continue
-        why = _short_misread_evidence(shown, v[0], v[1])
-        if why and not short(shown, v[0], why):
-            a["printedClue"] = [v[0], why]
-            changed.append(eid)
-    if changed:
-        write_pending(pending, ann)
-    return changed
+    the refusal cost a model turn."""
+    v = printed_clue(a, eid, draft)
+    if not (v and len(v) == 2 and isinstance(v[1], str) and v[1].startswith("OCR misread: ")):
+        return False
+    held = draft.row(eid)
+    shown = held[0] if held else (draft.held[eid]["clue"].get("text") or "")
+    if validate_annotations.is_blank_clue(shown) or shown.strip() == v[0].strip():
+        return False
+    short = lambda why: any("characters" in x for x in validate_annotations.clue_row_problems(shown, v[0], why))
+    why = _short_misread_evidence(shown, v[0], v[1]) if short(v[1]) else None
+    if not why or short(why):
+        return False
+    a["printedClue"] = [v[0], why]
+    return True
 
 
-def drop_unread_rewords(path, pending, data=DATA):
-    """{entry id: what was done} for each OCR'd clue whose `printedClue` changes more than
+def drop_unread_rewords(draft):
+    """["<entry id> <what was done>"] for each OCR'd clue whose `printedClue` changes more than
     OCR_MISREAD_EDITS letters of the feed's text without evidence opening "Scan reads: ", on a puzzle
     with no scan to read it off (scan_state: certain none). The only outcome of file_rows' refusal
     there is a clue left without a hint, and it stopped the whole check: 10 of 67 burn sessions on
     12-20 lost 2-6 more checks of their bag (ftcryptic-11569 20-down, sundaytimes-2131 6-down,
-    independent-5452 11-across ...), none had a crop to look at. The row goes out of `pending` and
+    independent-5452 11-across ...), none had a crop to look at. The row goes out of the file and
     the clue's text is not touched; what is left of the entry depends on the hint:
-      "withheld": no committed hint. The entry becomes {"withheld": why} (apply_annotations.
+      withheld: no committed hint. The entry becomes {"withheld": why} (apply_annotations.
         take_withheld), why built from what the code holds: the clue as held, that no page image
         exists, the run's own reading and evidence quoted as what the wordplay would need. A bare
         null is "not done yet": the burn (prereset_plan) lists a blank clue again and again unless
         withheld_stands, and all_written calls the file unfinished.
-      "kept": a committed hint. A bare null keeps it (apply_annotations.keep_on_null: same answer
+      left null: a committed hint. A bare null keeps it (apply_annotations.keep_on_null: same answer
         and clue text), so the hint is not discarded and the run's reworded one is not written.
-      "row": the run already withheld the clue; only its stale printedClue goes (the patch merge
+      taken out: the run already withheld the clue; only its stale printedClue goes (the patch merge
         left it beside `withheld`).
     With a crop the refusal stays: the run may still read it off (tools/scan_crop.py)."""
-    try:
-        ann = json.loads(pending.read_text(encoding="utf-8"))
-        puzzle = read_puzzle_file(path)
-    except (ValueError, OSError, KeyError):
-        return {}
     V = validate_annotations
-    if (not isinstance(ann, dict) or (puzzle.get("source") or {}).get("retrievedFrom") not in provenance.OCR_CHANNELS
-            or not any(isinstance(a, dict) and "printedClue" in a for a in ann.values())):
-        return {}
-    by_id = {entry_id(e): e for e in puzzle["entries"]}
-    clue_rows = sharded_table.of_puzzle("source_clue_wrong", puzzle.get("id"), data)
-    committed = V.committed_entries(path) or {}
+    if not from_ocr(draft.puzzle):
+        return []
     out = {}
-    for eid, a in ann.items():
-        v = a.get("printedClue") if isinstance(a, dict) else None
-        if not (isinstance(v, list) and len(v) == 2 and all(isinstance(x, str) for x in v) and eid in by_id):
+    for eid, a in draft.ann.items():
+        v = printed_clue(a, eid, draft) if isinstance(a, dict) else None
+        if not (v and len(v) == 2 and isinstance(v[1], str)):
             continue
-        shown = clue_as_shown(clue_rows.get(f"{puzzle['id']}/{eid}"), by_id[eid], committed)
+        shown = draft.shown(eid)
         if (not V.is_blank_clue(shown) and not v[1].startswith((V.SCAN_READ, V.WEB_PAGE))
                 and V.ocr_misread_edits(shown, v[0]) > V.OCR_MISREAD_EDITS):
             out[eid] = (shown, v)
-    if not out or not scan_state(puzzle)[1]:
-        return {}
-    done = {}
+    if not out or not scan_state(draft.puzzle)[1]:
+        return []
+    done = []
     for eid, (shown, v) in out.items():
-        if "withheld" in ann[eid]:
-            del ann[eid]["printedClue"]
-            done[eid] = "row"
-        elif (committed.get(eid) or {}).get("annotation"):
-            ann[eid] = None
-            done[eid] = "kept"
+        if "withheld" in draft.ann[eid]:
+            del draft.ann[eid]["printedClue"]
+            how = "taken out of the withheld clue in"
+        elif (draft.committed.get(eid) or {}).get("annotation"):
+            draft.ann[eid] = None
+            how = "left null (the committed hint stays) in"
         else:
-            ann[eid] = {"withheld": (
+            draft.ann[eid] = {"withheld": (
                 f"Clue as held: {shown!r}. The OCR text may be misread or garbled and no page image "
                 f"exists to read it off, so it cannot be checked; the run's reading would need "
                 f"{v[0]!r} ({v[1]}), which is more than a misread and has no scan behind it.")}
-            done[eid] = "withheld"
-    write_pending(pending, ann)
+            how = "withheld in"
+        done.append(f"{eid} {how} {draft.pending.name}")
     return done
 
 
 def file_rows(path, pending, data=DATA, page_get=None):
-    """Move each entry's `printedClue`, `setterError` and `answerTypo` in `pending` into
-    their tables (FILED); returns (["<field> <entry id>" filed], what is wrong
-    or None).
+    """file_printed_rows on the _ann file `pending`: (["<field> <entry id>" filed], what is wrong or None)."""
+    draft = Draft(path, pending, data)
+    try:
+        filed = file_printed_rows(draft, page_get) if draft.ann is not None else []
+    except Stopped as err:
+        return [], str(err)
+    if filed:
+        draft.write()
+    return filed, None
+
+
+def file_printed_rows(draft, page_get=None):
+    """Move each entry's `printedClue`, `setterError` and `answerTypo` in the draft into
+    their tables (FILED); ["<field> <entry id>" filed]. Raises Stopped with what is wrong.
 
     printedClue's row is [clue as shown, clue as printed, evidence], and
     answerTypo's [answer printed, letters corrected, evidence]. What was shown
@@ -1183,32 +1206,23 @@ def file_rows(path, pending, data=DATA, page_get=None):
     A printedClue whose evidence opens "Web page: <url>" is judged by fetching that page here
     (web_clue_proof: the clue whole in a listing or post for the answer, ours a damaged copy of it)
     and files the proof in the row's evidence; `page_get(url)` stands in for the fetch in tests."""
-    try:
-        ann = json.loads(pending.read_text(encoding="utf-8"))
-    except ValueError:
-        return [], None
-    if not isinstance(ann, dict):
-        return [], None
+    ann, puzzle, by_id = draft.ann, draft.puzzle, draft.held
     wants = [(field, eid, a[field]) for field in FILED for eid, a in ann.items()
              if isinstance(a, dict) and field in a]
     if not wants:
-        return [], None
+        return []
     for field, eid, v in wants:
         width = FILED[field][1].count('"<')
         if not (isinstance(v, list) and len(v) == width
                 and all(isinstance(x, str) and x.strip() for x in v)):
-            return [], (f"{eid}: {field} must be {FILED[field][1]}, "
-                        f"e.g. {FILED[field][2]}; it is {json.dumps(v, ensure_ascii=False)}")
-    puzzle = read_puzzle_file(path)
-    by_id = {entry_id(e): e for e in puzzle["entries"]}
+            raise Stopped(f"{eid}: {field} must be {FILED[field][1]}, "
+                          f"e.g. {FILED[field][2]}; it is {json.dumps(v, ensure_ascii=False)}")
     unknown = sorted({eid for _, eid, _ in wants} - set(by_id))
     if unknown:
-        return [], f"{', '.join(unknown)}: not an entry of {puzzle['id']}, so nothing to file"
-    answer_rows = sharded_table.of_puzzle("source_answer_wrong", puzzle.get("id"), data)
-    clue_rows = sharded_table.of_puzzle("source_clue_wrong", puzzle.get("id"), data)
+        raise Stopped(f"{', '.join(unknown)}: not an entry of {puzzle['id']}, so nothing to file")
+    answer_rows = sharded_table.of_puzzle("source_answer_wrong", puzzle.get("id"), draft.data)
     printed = provenance.printed_answers(puzzle)
-    committed = validate_annotations.committed_entries(path)
-    fixes ={eid: letters(v[0]) for field, eid, v in wants if field == "answerTypo"}
+    fixes = {eid: letters(v[0]) for field, eid, v in wants if field == "answerTypo"}
     # A misprint crossing a wrong model answer is judged beside that answer's own correction
     # (`answer`, in the same file), which apply checks against the whole grid: judged against the
     # old answer, each correction waited for the other and both clues shipped wrong
@@ -1230,8 +1244,7 @@ def file_rows(path, pending, data=DATA, page_get=None):
                            else letters(printed.get(eid)))
             problems = answer_typo.judge(puzzle, eid, v, served[eid], crossing_fixes)
         elif field == "printedClue":
-            key = f"{puzzle['id']}/{eid}"
-            shown = clue_as_shown(clue_rows.get(key), by_id[eid], committed)
+            shown = draft.shown(eid)
             why = v[1]
             if why.startswith(validate_annotations.WEB_PAGE):
                 if validate_annotations.web_page_read(shown, v[0], why):
@@ -1261,7 +1274,7 @@ def file_rows(path, pending, data=DATA, page_get=None):
             # The corpus check's rule, held at filing: an OCR'd clue's row
             # mends a misread, never rewords the clue, unless read off the scan.
             V = validate_annotations
-            reworded = ((puzzle.get("source") or {}).get("retrievedFrom") in provenance.OCR_CHANNELS
+            reworded = (from_ocr(puzzle)
                         and V.ocr_misread_edits(shown, v[0]) > V.OCR_MISREAD_EDITS)
             # The validator must open the scan to accept such a row, and ends the whole run without a
             # verdict while the media disk is away (times-20658, 12-05: 29 checked clues put back).
@@ -1283,7 +1296,7 @@ def file_rows(path, pending, data=DATA, page_get=None):
         if problems:
             wrong.append(f"{eid}: {field} " + "; ".join(problems))
     if wrong:       # every one at once: told of the first only, a run spent a check on each
-        return [], "\n  also ".join(wrong)
+        raise Stopped("\n  also ".join(wrong))
     tables = {}
     for field, eid, v in wants:
         rows = tables.setdefault(FILED[field][0], {})   # this run's own, never a sibling's
@@ -1291,7 +1304,7 @@ def file_rows(path, pending, data=DATA, page_get=None):
         row = [x.strip() for x in v]
         if field == "printedClue":
             row[1] = proved.get(eid, row[1])
-            shown = clue_as_shown(clue_rows.get(key), by_id[eid], committed)
+            shown = draft.shown(eid)
             row = ["" if validate_annotations.is_blank_clue(shown) else shown] + row
             fetch_puzzle.SOURCE_CLUE_WRONG[(puzzle["id"], eid)] = tuple(row)
         elif field == "answerTypo":
@@ -1310,16 +1323,15 @@ def file_rows(path, pending, data=DATA, page_get=None):
         # and a write whose crossings disagree is refused.
         beside, problems = apply_annotations.model_corrections(puzzle, ann)
         if problems:
-            return [], ("an `answer` beside an answerTypo fails the grid: " + "; ".join(problems))
+            raise Stopped("an `answer` beside an answerTypo fails the grid: " + "; ".join(problems))
         if beside:
             puzzle = apply_annotations.with_corrections(puzzle, beside)
     for name, rows in tables.items():
-        sharded_table.update(name, rows, data)
+        sharded_table.update(name, rows, draft.data)
     if fixes:
-        fetch_puzzle.write_puzzle_file(path, puzzle)
-    take_into_scope(path, puzzle, ann, [eid for field, eid, _ in wants if field == "printedClue"])
-    write_pending(pending, ann)
-    return [f"{field} {eid}" for field, eid, _ in wants], None
+        fetch_puzzle.write_puzzle_file(draft.path, puzzle)
+    take_into_scope(draft.path, puzzle, ann, [eid for field, eid, _ in wants if field == "printedClue"])
+    return [f"{field} {eid}" for field, eid, _ in wants]
 
 
 def take_into_scope(path, puzzle, ann, corrected):
@@ -1339,26 +1351,6 @@ def take_into_scope(path, puzzle, ann, corrected):
     if due := [eid for eid in outside if eid not in hinted]:
         view["annotateOnly"] = only + due
         apply_annotations.view_path(path).write_text(json.dumps(view, ensure_ascii=False, indent=1), encoding="utf-8")
-
-
-def fresh_mends(stage, path, pending):
-    """Run each repairs.MENDERS of `stage` on the clues of the _ann file, saying what each changed."""
-    for m in repairs.MENDERS:
-        if m.stage != stage:
-            continue
-        try:
-            ann = json.loads(pending.read_text(encoding="utf-8"))
-            puzzle = corrected_puzzle(path, ann)
-            entries = puzzle["entries"]
-        except (ValueError, OSError, KeyError):
-            continue
-        by_id = read_by_id(entries, ann)
-        fresh = repairs.mender_fn(m, "fresh")
-        changed = [eid for eid, a in (ann.items() if isinstance(ann, dict) else ())
-                   if fresh(a, by_id.get(eid), entries, puzzle)]
-        if changed:
-            write_pending(pending, ann)
-            print(f"{m.said} in {pending.name}: {', '.join(changed)}\n")
 
 
 def applied_mends(path, shown):
@@ -1501,7 +1493,7 @@ def two_values_refusal(pending):
             f"with every clue in it, and nothing after its closing brace")
 
 
-def fix_directions(path, pending):
+def fix_directions(draft):
     """Rename each key naming a clue in the wrong direction (`21-down` in a puzzle
     whose only 21 is across), and drop each null keyed by no clue of the puzzle;
     returns ["21-down -> 21-across", "5-down (null, dropped)"].
@@ -1509,16 +1501,8 @@ def fix_directions(path, pending):
     Done only when the key is no clue of the puzzle, its other direction is one
     that has no annotation yet, and the two are the only possible reading: the
     run's typo cost a whole STOPPED turn (2 of 59, 11-04)."""
-    try:
-        ann = json.loads(pending.read_text(encoding="utf-8"))
-    except ValueError:
-        return []
-    if not isinstance(ann, dict):
-        return []
-    entries = read_puzzle_file(path)["entries"]
-    ids = {entry_id(e) for e in entries}
-    ids |= set(groups.leader_of(entries))
-    ids |= {cid for cid, _, _, _ in groups.also_clues(entries)}
+    ann, entries = draft.ann, draft.puzzle["entries"]
+    ids = {*draft.held, *groups.leader_of(entries), *(cid for cid, _, _, _ in groups.also_clues(entries))}
     flip = {"across": "down", "down": "across"}
     # A null for a clue the puzzle has not got ("21-down": null beside 21-across) says nothing, and
     # refused the whole file (46 runs, 12-09).
@@ -1532,556 +1516,466 @@ def fix_directions(path, pending):
         if key not in ids and num.isdigit() and other in ids and ann.get(other) is None \
                 and other not in renamed.values():
             renamed[key] = other
-    if renamed or stray:
-        mended = {}
-        for k, v in ann.items():
-            if k in renamed:
-                mended[renamed[k]] = v
-            elif not (v is None and k in renamed.values()):    # its null placeholder
-                mended[k] = v
-        write_pending(pending, mended)
+    draft.ann = {renamed.get(k, k): v for k, v in ann.items()
+                 if not (v is None and k in renamed.values())}    # a renamed key's null placeholder
     return [f"{k} -> {v}" for k, v in renamed.items()] + [f"{k} (null, dropped)" for k in stray]
 
 
-def fill_missing(path, pending):
-    """Write null into `pending` for every entry it has no key for; the ids filled.
+def fill_missing(draft):
+    """Write null for every entry the file has no key for; the ids filled.
 
     A missing key and a null mean the same thing to the run (not done yet), and
     refusing the whole file over it costs a turn to type nulls."""
-    try:
-        ann = json.loads(pending.read_text(encoding="utf-8"))
-    except ValueError:
-        return []
-    if not isinstance(ann, dict):
-        return []
-    puzzle = read_puzzle_file(path)
-    entries = puzzle["entries"]
+    entries = draft.puzzle["entries"]
     continuations = groups.leader_of(entries)
-    only = annotate_only(path)
-    missing = [entry_id(e) for e in entries
-               if entry_id(e) not in continuations and entry_id(e) not in ann
-               and (only is None or entry_id(e) in only)]
-    missing += [cid for cid, _, _, _ in groups.also_clues(entries)
-                if cid not in ann and (only is None or cid in only)]
-    missing += [cid for cid, _ in groups.off_grid(puzzle)
-                if cid not in ann and (only is None or cid in only)]
-    if missing:
-        ann.update(dict.fromkeys(missing))
-        write_pending(pending, ann)
+    only = annotate_only(draft.path)
+    ids = [entry_id(e) for e in entries if entry_id(e) not in continuations]
+    ids += [cid for cid, _, _, _ in groups.also_clues(entries)]
+    ids += [cid for cid, _ in groups.off_grid(draft.puzzle)]
+    missing = [i for i in ids if i not in draft.ann and (only is None or i in only)]
+    draft.ann.update(dict.fromkeys(missing))
     return missing
 
 
-def respell_answers(pending):
-    """Rewrite each `answer` typed with the enumeration's commas ("TITUS,
-    ANDRONICUS") in display form, spaced; the entry ids changed.
+def respell_answers(a, eid, draft):
+    """Rewrite an `answer` typed with the enumeration's commas ("TITUS,
+    ANDRONICUS") in display form, spaced.
 
     The comma is the enumeration's word break, and the letter strip counts it
     as a square; the separator check then fails on a fix no judgement goes into."""
-    try:
-        ann = json.loads(pending.read_text(encoding="utf-8"))
-    except ValueError:
-        return []
-    changed = []
-    for eid, a in (ann.items() if isinstance(ann, dict) else ()):
-        if isinstance(a, dict) and isinstance(a.get("answer"), str) and "," in a["answer"]:
-            a["answer"] = re.sub(r"\s*,\s*", " ", a["answer"]).strip()
-            changed.append(eid)
-    if changed:
-        write_pending(pending, ann)
-    return changed
+    if not (isinstance(a.get("answer"), str) and "," in a["answer"]):
+        return False
+    a["answer"] = re.sub(r"\s*,\s*", " ", a["answer"]).strip()
+    return True
 
 
-def drop_derived_keys(pending):
+def drop_derived_keys(a, eid, draft):
     """Remove the keys view() derives (`assembly`, `type`, `blocks`, `indicators`,
-    `linkWords`, and `definitions` beside a `def`) from each clue written in the
-    model's shape; the entry ids changed.
+    `linkWords`, and `definitions` beside a `def`).
     The validator's "Give `assembly.pieces`" warning invites a run to write them,
     and from_model refuses the whole file over "unknown key assembly" (658
     mentions in 48h): the key is derived from `wp`, so dropping it loses nothing
     and saves the turn."""
-    try:
-        ann = json.loads(pending.read_text(encoding="utf-8"))
-    except ValueError:
-        return []
-    changed = []
-    for eid, a in (ann.items() if isinstance(ann, dict) else ()):
-        if not (isinstance(a, dict) and "wp" in a and annotation.is_model(a)):
-            continue
-        # Stored-shape keys a run copies from the validator's own wording
-        # ("or the op is not in the clue" -> noIndicator; "spelling" is `answer`
-        # here; `andLit: false` is the key left out): "unknown key noIndicator"
-        # was 27 refusals, "spelling" 4, "andLit: false" 5, "wordplay" 3 in the
-        # 10-15..17 window. The model shape cannot say the first and last
-        # two, so dropping them loses nothing; `spelling` is renamed.
-        if "spelling" in a and "answer" not in a and isinstance(a["spelling"], str):
-            a["answer"] = a.pop("spelling")
-            changed.append(eid)
-        for k in annotation.DERIVED_KEYS + ("noIndicator", "spelling", "wordplay"):
-            if k in a and (k != "definitions" or "def" in a):
-                del a[k]
-                if eid not in changed:
-                    changed.append(eid)
-        if a.get("andLit") is False:
-            del a["andLit"]
-            if eid not in changed:
-                changed.append(eid)
+    if "wp" not in a:
+        return False
+    # Stored-shape keys a run copies from the validator's own wording
+    # ("or the op is not in the clue" -> noIndicator; "spelling" is `answer`
+    # here; `andLit: false` is the key left out): "unknown key noIndicator"
+    # was 27 refusals, "spelling" 4, "andLit: false" 5, "wordplay" 3 in the
+    # 10-15..17 window. The model shape cannot say the first and last
+    # two, so dropping them loses nothing; `spelling` is renamed.
+    changed = "spelling" in a and "answer" not in a and isinstance(a["spelling"], str)
     if changed:
-        write_pending(pending, ann)
-    return changed
+        a["answer"] = a.pop("spelling")
+    drop = [k for k in annotation.DERIVED_KEYS + ("noIndicator", "spelling", "wordplay")
+            if k in a and (k != "definitions" or "def" in a)] + ["andLit"] * (a.get("andLit") is False)
+    for k in drop:
+        del a[k]
+    return changed or bool(drop)
 
 
-def mend_charade_indicators(pending):
-    """Rewrite, in each clue written in the model's shape, a charade order word the parser
-    refuses (`A + B +<after>` with no piece after it, `A + B + +<after>` C, a prefix
-    `+<after>(A, B)`) in the shape it takes (wordplay.mend_charade_indicator); the entry
-    ids changed. Only a `wp` that fails to parse and parses once mended is touched."""
+def _parses(wp):
     try:
-        ann = json.loads(pending.read_text(encoding="utf-8"))
-    except (ValueError, OSError):
-        return []
-    changed = []
-    for eid, a in (ann.items() if isinstance(ann, dict) else ()):
-        wp = a.get("wp") if isinstance(a, dict) else None
-        if not (isinstance(wp, str) and "+" in wp and annotation.is_model(a)):
-            continue
-        try:
-            wordplay.parse(wp)
-            continue
-        except wordplay.WordplayError:
-            pass
-        mended = wordplay.mend_charade_indicator(wp)
-        if not mended:
-            continue
-        try:
-            wordplay.parse(mended)
-        except wordplay.WordplayError:
-            continue
-        a["wp"] = mended
-        changed.append(eid)
-    if changed:
-        write_pending(pending, ann)
-    return changed
+        wordplay.parse(wp)
+        return True
+    except wordplay.WordplayError:
+        return False
 
 
-def mend_wp_syntax(path, pending):
-    """Rewrite, in each clue written in the model's shape, a `wp` the grammar refuses in a way
-    wordplay.mend_syntax reads one way (a link word on the join inside an anagram, a comma list
-    where ana/hid take one piece, letters set off by a space, a join with nothing after it); the
-    entry ids changed. Only a `wp` that fails to parse and parses once mended is touched."""
-    try:
-        ann = json.loads(pending.read_text(encoding="utf-8"))
-        entries = corrected_puzzle(path, ann)["entries"]
-    except (ValueError, OSError, KeyError):
-        return []
-    clues = {i: (e.get("clue") or {}).get("text") for i, e in read_by_id(entries, ann).items()}
-    changed = []
-    for eid, a in (ann.items() if isinstance(ann, dict) else ()):
-        wp = a.get("wp") if isinstance(a, dict) else None
-        if not (isinstance(wp, str) and annotation.is_model(a)):
-            continue
-        try:
-            wordplay.parse(wp)
-            continue
-        except wordplay.WordplayError:
-            pass
-        mended = wordplay.mend_syntax(wp, clues.get(eid))
-        if not mended:
-            continue
-        try:
-            wordplay.parse(mended)
-        except wordplay.WordplayError:
-            continue
-        a["wp"] = mended
-        repairs.drop_join_notes(a, wp)
-        changed.append(eid)
-    if changed:
-        write_pending(pending, ann)
-    return changed
+def _mend_unparsed(a, mend):
+    """Put `mend`(wp) in place of a `wp` that fails to parse, when that parses; whether it did."""
+    wp = a.get("wp")
+    mended = mend(wp) if isinstance(wp, str) and not _parses(wp) else None
+    if not mended or not _parses(mended):
+        return False
+    a["wp"] = mended
+    return True
 
 
-def mend_model_shapes(path, pending):
-    """Run every repairs.MODEL_MENDS rewrite on each clue written in the model's shape;
-    {mend name: [entry ids it changed]}. Each mend keeps only a rewrite that still gives the answer."""
-    try:
-        ann = json.loads(pending.read_text(encoding="utf-8"))
-        entries = corrected_puzzle(path, ann)["entries"]
-    except (ValueError, OSError, KeyError):
-        return {}
-    by_id = read_by_id(entries, ann)
-    changed = {}
-    for eid, a in (ann.items() if isinstance(ann, dict) else ()):
-        e = by_id.get(eid) or {}
-        if isinstance(a, dict) and annotation.is_model(a):
-            for name in repairs.mend_wp(a, (e.get("clue") or {}).get("text"), e.get("solution")):
-                changed.setdefault(name, []).append(eid)
-    if changed:
-        write_pending(pending, ann)
-    return changed
+def mend_charade_indicators(a, eid, draft):
+    """Rewrite a charade order word the parser refuses (`A + B +<after>` with no piece after it,
+    `A + B + +<after>` C, a prefix `+<after>(A, B)`) in the shape it takes
+    (wordplay.mend_charade_indicator)."""
+    return _mend_unparsed(a, lambda wp: wordplay.mend_charade_indicator(wp) if "+" in wp else None)
 
 
-def mend_jokingly(path, pending):
-    """Drop the word "jokingly" from each walkthrough written in the model's shape that uses it in
-    its own voice; the entry ids changed. It is pure filler ("the pawnbroker is jokingly called
+def mend_wp_syntax(a, eid, draft):
+    """Rewrite a `wp` the grammar refuses in a way wordplay.mend_syntax reads one way (a link word
+    on the join inside an anagram, a comma list where ana/hid take one piece, letters set off by a
+    space, a join with nothing after it)."""
+    wp = a.get("wp")
+    if not _mend_unparsed(a, lambda wp: wordplay.mend_syntax(wp, draft.clue(eid))):
+        return False
+    repairs.drop_join_notes(a, wp)
+    return True
+
+
+def mend_model_shapes(a, eid, draft):
+    """Run every repairs.MODEL_MENDS rewrite; the names of those that changed the clue. Each mend
+    keeps only a rewrite that still gives the answer."""
+    return repairs.mend_wp(a, draft.clue(eid), (draft.by_id.get(eid) or {}).get("solution"))
+
+
+def mend_jokingly(a, eid, draft):
+    """Drop the word "jokingly" from a walkthrough that uses it in
+    its own voice. It is pure filler ("the pawnbroker is jokingly called
     'uncle'" says the same without it) and the one hedge validate_walkthrough.HEDGES refuses the
     model for over and over: 23 of the 23 hedge refusals in the 11-23 burn were this word. A
     walkthrough whose clue prints the word, or that quotes it, is left to the detector."""
-    try:
-        ann = json.loads(pending.read_text(encoding="utf-8"))
-        entries = corrected_puzzle(path, ann)["entries"]
-    except (ValueError, OSError, KeyError, TypeError):
-        return []
-    clues = {i: str((e.get("clue") or {}).get("text") or "").lower() for i, e in read_by_id(entries, ann).items()}
-    changed = []
-    for eid, a in (ann.items() if isinstance(ann, dict) else ()):
-        walk = a.get("walkthrough") if isinstance(a, dict) and annotation.is_model(a) else None
-        if not (isinstance(walk, str) and eid in clues and "jokingly" not in clues[eid]):
-            continue
-        new = re.sub(r"(^|(?<=[.!?]) )jokingly,? (\w)", lambda m: m[1] + m[2].upper(),
-                     re.sub(r"\s+jokingly\b(?![\w'\"’”])", "", walk, flags=re.I),
-                     flags=re.I)
-        if new != walk and not walkthrough_hedges(new, clues[eid]):
-            a["walkthrough"] = new
-            changed.append(eid)
-    if changed:
-        write_pending(pending, ann)
-    return changed
+    walk, clue = a.get("walkthrough"), draft.clue(eid).lower()
+    if not (isinstance(walk, str) and eid in draft.by_id and "jokingly" not in clue):
+        return False
+    new = re.sub(r"(^|(?<=[.!?]) )jokingly,? (\w)", lambda m: m[1] + m[2].upper(),
+                 re.sub(r"\s+jokingly\b(?![\w'\"’”])", "", walk, flags=re.I),
+                 flags=re.I)
+    if new == walk or walkthrough_hedges(new, clue):
+        return False
+    a["walkthrough"] = new
+    return True
 
 
-def mend_misdirected_word(path, pending):
+def mend_misdirected_word(a, eid, draft):
     """Make features.misdirectedWord (nested, or flat on the clue as the model writes it) a word of
-    the clue, on each clue in the model's shape; (the entry ids widened, those set to "none").
+    the clue; "widened" or "none", what was done.
     A word that is no clue word but sits inside exactly one is widened to it ("wreck" for
     "shipwreck": validate_features.containing_clue_word). Any other word the clue does not hold is
     "none", the flag's own no: it was a misread the run read past ("layers" for "lavers",
     "hatch" for "haten"), and refused, 4 runs of 5 bought a turn to name an arbitrary other word
     (12-20 audit). The clue is the one its `printedClue` gives, when it has one."""
-    try:
-        ann = json.loads(pending.read_text(encoding="utf-8"))
-        entries = corrected_puzzle(path, ann)["entries"]
-    except (ValueError, OSError, KeyError, TypeError):
-        return [], []
-    clues = {i: str((e.get("clue") or {}).get("text") or "") for i, e in read_by_id(entries, ann).items()}
-    widened, dropped = [], []
-    for eid, a in (ann.items() if isinstance(ann, dict) else ()):
-        if eid not in clues or not (isinstance(a, dict) and annotation.is_model(a)):
-            continue
-        # A flat key wins over the nested one (annotation.nest).
-        holder = a if "misdirectedWord" in a else a.get("features")
-        word = holder.get("misdirectedWord") if isinstance(holder, dict) else None
-        if not isinstance(word, str):
-            continue
-        word = re.sub(r"#\d+$", "", word.strip())
-        if len(word.split()) != 1 or word.rstrip(".").lower() == "none":
-            continue
-        clue = clues[eid]
-        if not clue.strip() or validate_features.word_in_clue(word, clue):
-            continue
-        whole = validate_features.containing_clue_word(word, clue)
-        holder["misdirectedWord"] = whole or "none"
-        (widened if whole else dropped).append(eid)
-    if widened or dropped:
-        write_pending(pending, ann)
-    return widened, dropped
+    # A flat key wins over the nested one (annotation.nest).
+    holder = a if "misdirectedWord" in a else a.get("features")
+    word = holder.get("misdirectedWord") if isinstance(holder, dict) else None
+    if not isinstance(word, str):
+        return None
+    word = re.sub(r"#\d+$", "", word.strip())
+    if len(word.split()) != 1 or word.rstrip(".").lower() == "none":
+        return None
+    clue = draft.clue(eid)
+    if not clue.strip() or validate_features.word_in_clue(word, clue):
+        return None
+    whole = validate_features.containing_clue_word(word, clue)
+    holder["misdirectedWord"] = whole or "none"
+    return "widened" if whole else "none"
 
 
-def mend_assembly_walkthroughs(path, pending):
-    """Drop, from each walkthrough written in the model's shape, the clauses that are nothing
-    but assembly ("'about' puts AN round GNOME": find_renarration.without_assembly), the entry
-    ids changed; a walkthrough left empty becomes "none", the word for a hint that shows
+def mend_assembly_walkthroughs(a, eid, draft):
+    """Drop, from a walkthrough, the clauses that are nothing
+    but assembly ("'about' puts AN round GNOME": find_renarration.without_assembly);
+    a walkthrough left empty becomes "none", the word for a hint that shows
     everything. The app draws every block and indicator step directly above the walkthrough, so
     such a clause adds nothing, and it was the largest single cause of a failed first check (301
     of 600 sampled burn runs, 12-10): the prompt's own rule asked for it. A clause with any
     other content (a convention, a false path, a gloss) stays, and the check still flags the
     clue if what is left names its pieces."""
-    try:
-        ann = json.loads(pending.read_text(encoding="utf-8"))
-    except (ValueError, OSError):
-        return []
-    changed = []
-    for eid, a in (ann.items() if isinstance(ann, dict) else ()):
-        walk = a.get("walkthrough") if isinstance(a, dict) and annotation.is_model(a) else None
-        new = without_assembly(walk) if isinstance(walk, str) else None
-        if new:
-            a["walkthrough"] = new
-            changed.append(eid)
-    if changed:
-        write_pending(pending, ann)
-    return changed
+    walk = a.get("walkthrough")
+    new = without_assembly(walk) if isinstance(walk, str) else None
+    if new:
+        a["walkthrough"] = new
+    return bool(new)
 
 
-def mend_thin_definition_notes(path, pending):
-    """Drop, in each clue written in the model's shape with one `def`, the `notes` entry for the
+def mend_thin_definition_notes(a, eid, draft):
+    """Drop, in a clue with one `def`, the `notes` entry for the
     definition's words when it is under 25 characters (validate_annotations: "definition note ... is
-    too thin"); the entry ids changed. Such a note ("noun", "plural ok") says nothing the
+    too thin"). Such a note ("noun", "plural ok") says nothing the
     part-of-speech check can use, and the message itself says "explain it or drop it": dropping adds
     no content, and if the definition did disagree with the answer that check now says so."""
-    try:
-        ann = json.loads(pending.read_text(encoding="utf-8"))
-    except (ValueError, OSError):
-        return []
-    changed = []
-    for eid, a in (ann.items() if isinstance(ann, dict) else ()):
-        if not (isinstance(a, dict) and annotation.is_model(a) and isinstance(a.get("notes"), dict)
-                and isinstance(a.get("def"), str)):
-            continue
-        note = a["notes"].get(a["def"])
-        wp = a.get("wp")
-        if (isinstance(note, str) and len(note.strip()) < 25
-                and not (isinstance(wp, str) and a["def"] in wp)):
-            del a["notes"][a["def"]]
-            changed.append(eid)
-    if changed:
-        write_pending(pending, ann)
-    return changed
+    words, notes, wp = a.get("def"), a.get("notes"), a.get("wp")
+    if not (isinstance(notes, dict) and isinstance(words, str)):
+        return False
+    note = notes.get(words)
+    if not (isinstance(note, str) and len(note.strip()) < 25) or (isinstance(wp, str) and words in wp):
+        return False
+    del notes[words]
+    return True
 
 
-def mend_wordplay_only(path, pending):
-    """Set `"wordplayOnly": true` on each clue written in the model's shape that has a `wp` and
+def mend_wordplay_only(a, eid, draft):
+    """Set `"wordplayOnly": true` on a clue that has a `wp` and
     no `def`, no `definedByPreamble` and no flag, when the flag would pass its own check
     (validate_annotations.wordplay_only_errors: every clue word a leaf or indicator of the
-    wordplay); the entry ids changed. A clue whose wordplay covers every word has no word left
+    wordplay). A clue whose wordplay covers every word has no word left
     to define the answer, so the missing `def` can only mean "no definition" (old Times
     "Toad in tripe (anag.)"): 145 + 124 first checks failed on "missing annotation field
     'definitions'" / the schema's `definitions` key over exactly these (12-02). A clue with a word
     left over is a `def` the run forgot, which only the run can name, so it is left. Only a puzzle
-    whose style profile allows the flag (Times 1930-1948) is mended: elsewhere the check refuses it."""
+    whose style profile allows the flag (Times 1930-1948) is mended (docs/STYLE_PROFILES.md 4.3):
+    elsewhere the check refuses it, and the run must find the def."""
+    if not (isinstance(a.get("wp"), str) and a["wp"] and not a.get("def") and eid in draft.by_id
+            and not any(k in a for k in ("wordplayOnly", "definedByPreamble", "andLit"))
+            and not a["wp"].lstrip().startswith("cd(")
+            and style_profile.of(draft.corrected).allows_flag("wordplayOnly")):
+        return False
     try:
-        ann = json.loads(pending.read_text(encoding="utf-8"))
-        puzzle = corrected_puzzle(path, ann)
-        entries = puzzle["entries"]
-    except (ValueError, OSError, KeyError):
-        return []
-    if not style_profile.of(puzzle).allows_flag("wordplayOnly"):
-        return []       # this source/era's profile refuses the flag (docs/STYLE_PROFILES.md 4.3): the run must find the def
-    by_id = read_by_id(entries, ann)
-    changed = []
-    for eid, a in (ann.items() if isinstance(ann, dict) else ()):
-        if not (annotation.is_model(a) and a.get("wp") and not a.get("def") and eid in by_id
-                and not any(k in a for k in ("wordplayOnly", "definedByPreamble", "andLit"))
-                and isinstance(a.get("wp"), str) and not a["wp"].lstrip().startswith("cd(")):
-            continue
-        try:
-            seen = seen_as(a, by_id[eid], entries)
-        except (ValueError, KeyError, TypeError, AttributeError):
-            continue
-        if seen.get("definitions") or seen.get("definedByPreamble") or not seen.get("blocks"):
-            continue
-        flagged = {**seen, "wordplayOnly": True}
-        clue = (by_id[eid].get("clue") or {}).get("text") or ""
-        if not validate_annotations.wordplay_only_errors(eid, flagged, clue):
-            a["wordplayOnly"] = True
-            changed.append(eid)
-    if changed:
-        write_pending(pending, ann)
-    return changed
+        seen = seen_as(a, draft.by_id[eid], draft.corrected["entries"])
+    except (ValueError, KeyError, TypeError, AttributeError):
+        return False
+    if (seen.get("definitions") or seen.get("definedByPreamble") or not seen.get("blocks")
+            or validate_annotations.wordplay_only_errors(eid, {**seen, "wordplayOnly": True}, draft.clue(eid))):
+        return False
+    a["wordplayOnly"] = True
+    return True
 
 
-def mend_and_lit(path, pending):
-    """Set `"andLit": true` on each clue written in the model's shape whose one `def` is the whole clue
+def mend_and_lit(a, eid, draft):
+    """Set `"andLit": true` on a clue whose one `def` is the whole clue
     and whose wordplay uses some of those words, which the check refuses (inDefinition) unless the
-    clue is &lit; the entry ids changed. A definition of every word beside a parse of the same words
+    clue is &lit. A definition of every word beside a parse of the same words
     is what &lit means, and the flag's place in a clue's array is the optional object after it: 0 of
     1,792 first checks failed so before the arrays, 9 of 454 after (12-10), each mended with this flag.
     A leaf that is itself the whole clue (a rebus, "HIJKLMNO") is no &lit and is left."""
+    if not (isinstance(a.get("wp"), str) and isinstance(a.get("def"), str)
+            and not any(k in a for k in ("wordplayOnly", "definedByPreamble", "andLit", "wordplaySource", "definitionSource"))):
+        return False
+    whole = letters(draft.clue(eid))
+    if not whole or letters(a["def"]) != whole:
+        return False
     try:
-        ann = json.loads(pending.read_text(encoding="utf-8"))
-        entries = corrected_puzzle(path, ann)["entries"]
-    except (ValueError, OSError, KeyError):
-        return []
-    by_id = read_by_id(entries, ann)
-    changed = []
-    for eid, a in (ann.items() if isinstance(ann, dict) else ()):
-        if not (annotation.is_model(a) and eid in by_id and isinstance(a.get("wp"), str) and isinstance(a.get("def"), str)
-                and not any(k in a for k in ("wordplayOnly", "definedByPreamble", "andLit", "wordplaySource", "definitionSource"))):
-            continue
-        whole = letters((by_id[eid].get("clue") or {}).get("text") or "")
-        if not whole or letters(a["def"]) != whole:
-            continue
-        try:
-            seen = normalize(a, by_id[eid], entries)
-            spans = [letters(str(s[k])) for s, k in wordplay._spans(wordplay.parse(a["wp"]))]
-        except (ValueError, KeyError, TypeError, AttributeError):
-            continue
-        if whole not in spans and validate_annotations.in_definition(seen):
-            a["andLit"] = True
-            changed.append(eid)
-    if changed:
-        write_pending(pending, ann)
-    return changed
+        seen = normalize(a, draft.by_id[eid], draft.corrected["entries"])
+        spans = [letters(str(s[k])) for s, k in wordplay._spans(wordplay.parse(a["wp"]))]
+    except (ValueError, KeyError, TypeError, AttributeError):
+        return False
+    if whole in spans or not validate_annotations.in_definition(seen):
+        return False
+    a["andLit"] = True
+    return True
 
 
-def mend_phrase_recut(path, pending):
-    """Write, into each clue written in the model's shape whose `wp` is a `phrase` cut where the
+def _rewrite(a, mended):
+    """Make clue `a` the annotation `mended`, when there is one; whether there was."""
+    if mended:
+        a.clear()
+        a.update(mended)
+    return bool(mended)
+
+
+def mend_phrase_recut(a, eid, draft):
+    """Write, into a clue whose `wp` is a `phrase` cut where the
     enumeration cuts (the refusal of validate_shape_ops.phrase_recut), the double definition that
-    refusal asks for (annotation.double_def_for_phrase_recut); the entry ids changed. Only the
+    refusal asks for (annotation.double_def_for_phrase_recut). Only the
     unambiguous shape, with the notes the clue already gives."""
-    try:
-        ann = json.loads(pending.read_text(encoding="utf-8"))
-        entries = corrected_puzzle(path, ann)["entries"]
-    except (ValueError, OSError, KeyError):
-        return []
-    by_id = read_by_id(entries, ann)
-    changed = []
-    for eid, a in (ann.items() if isinstance(ann, dict) else ()):
-        if not (annotation.is_model(a) and eid in by_id):
-            continue
-        clue = by_id[eid].get("clue") or {}
-        mended = annotation.double_def_for_phrase_recut(a, clue.get("text"), clue.get("enumeration"),
-                                                           by_id[eid].get("solution"))
-        if mended:
-            a.clear()
-            a.update(mended)
-            changed.append(eid)
-    if changed:
-        write_pending(pending, ann)
-    return changed
+    entry = draft.by_id.get(eid)
+    return entry is not None and _rewrite(a, annotation.double_def_for_phrase_recut(
+        a, draft.clue(eid), (entry.get("clue") or {}).get("enumeration"), entry.get("solution")))
 
 
-def mend_bare_cryptic_definition(path, pending):
-    """Write `wp` `cd([the clue])` into each clue written in the model's shape with one `def` that is
-    the whole clue and no `wp` (annotation.cryptic_wp_for_bare_def), dropping an `andLit` it carried;
-    the entry ids changed. The apply refused every one as "no `wp`: only a double definition has no
+def mend_bare_cryptic_definition(a, eid, draft):
+    """Write `wp` `cd([the clue])` into a clue with one `def` that is
+    the whole clue and no `wp` (annotation.cryptic_wp_for_bare_def), dropping an `andLit` it carried.
+    The apply refused every one as "no `wp`: only a double definition has no
     wordplay": 48 clues in 17 sessions of 12-12, each a cryptic definition whose run forgot the leaf."""
-    try:
-        ann = json.loads(pending.read_text(encoding="utf-8"))
-        entries = corrected_puzzle(path, ann)["entries"]
-    except (ValueError, OSError, KeyError):
-        return []
-    by_id = read_by_id(entries, ann)
-    changed = []
-    for eid, a in (ann.items() if isinstance(ann, dict) else ()):
-        if not (annotation.is_model(a) and eid in by_id):
-            continue
-        mended = annotation.cryptic_wp_for_bare_def(a, (by_id[eid].get("clue") or {}).get("text") or "")
-        if mended:
-            a.clear()
-            a.update(mended)
-            changed.append(eid)
-    if changed:
-        write_pending(pending, ann)
-    return changed
+    return eid in draft.by_id and _rewrite(a, annotation.cryptic_wp_for_bare_def(a, draft.clue(eid)))
 
 
 FEATURE_KEYS = ("features", "explanation", "misdirectedWord", "joke", "aptDefinition",
                 "surface", "walkthrough", "definitionFit")
 
 
-def mend_flag_features(pending):
-    """Give `"features": {}` to a clue written in the model's shape that carries `wordplayOnly` or
-    `definedByPreamble` and none of the explanation or feature keys; the entry ids changed. The
+def mend_flag_features(a, eid, draft):
+    """Give `"features": {}` to a clue that carries `wordplayOnly` or
+    `definedByPreamble` and none of the explanation or feature keys. The
     prompt says a wordplayOnly clue has no `definitionFit` to write, and a run may write only the flag,
     `wp` and `notes`; no `explanation` means no `features` block: "N clue(s) missing features" was
     576 of 580 clues in 424 first checks (12-07 window). `{}` is "no flag set", which
     annotation.from_model completes with aptDefinition false, as it does for any
     written clue."""
-    try:
-        ann = json.loads(pending.read_text(encoding="utf-8"))
-    except (ValueError, OSError):
-        return []
-    changed = []
-    for eid, a in (ann.items() if isinstance(ann, dict) else ()):
-        if (isinstance(a, dict) and annotation.is_model(a) and a.get("wp")
-                and (a.get("wordplayOnly") is True or a.get("definedByPreamble") is True)
-                and not any(k in a for k in FEATURE_KEYS)):
-            a["features"] = {}
-            changed.append(eid)
-    if changed:
-        write_pending(pending, ann)
-    return changed
+    if not (a.get("wp") and (a.get("wordplayOnly") is True or a.get("definedByPreamble") is True)) \
+            or any(k in a for k in FEATURE_KEYS):
+        return False
+    a["features"] = {}
+    return True
 
 
-def mend_refused_flag(path, pending):
+def mend_refused_flag(a, eid, draft):
     """Drop a per-clue flag (style_profile.CLUE_FLAGS) the puzzle's style profile refuses ("wordplayOnly
-    is not allowed for <source>") from each clue written in the model's shape that also has a `def`;
-    the entry ids changed. The flag says the clue has no defining word and the `def` says it has,
+    is not allowed for <source>") from a clue that also has a `def`.
+    The flag says the clue has no defining word and the `def` says it has,
     so the flag is the redundant half. The edit is kept only when the file, previewed with the flag
     gone, has no finding left for that clue; otherwise it is put back and the refusal still reaches
     the run. A clue with no `def` (the run must find it) or a `definedByPreamble` is left alone."""
+    flags = [f for f in style_profile.CLUE_FLAGS if f in a and not style_profile.of(draft.corrected).allows_flag(f)]
+    if not (flags and eid in draft.by_id and a.get("def") and not a.get("definedByPreamble")):
+        return False
+    entries = draft.corrected["entries"]
+    entry = next(e for e in entries if entry_id(e) == eid)
+    tag = f"{entry['number']}{'A' if entry['direction'] == 'across' else 'D'}:"
+    saved = {f: a.pop(f) for f in flags}
+    draft.write()
+    errors, _ = preview(draft.path, draft.pending)
+    # preview skips a clue whose wordplay is refused, so ask for that too
+    if any(m.startswith(tag) for m in errors) or apply_annotations.landed(
+            copy.deepcopy(a), copy.deepcopy(entry), entries, "", [], draft.corrected) is None:
+        a.update(saved)
+        draft.write()
+        return False
+    return True
+
+
+def unname_block_notes(a, eid, draft):
+    """Rewrite each block note that names its answer, where find_answer_leaks.unname
+    can do it without judgement, or else blank the answer's words in the note
+    ("...").
+    check_block_notes_dont_name_the_answer is the commonest rejection, and each
+    one it sends back costs a turn."""
+    by_id = draft.by_id
+    if not (isinstance(a.get("notes"), dict) and eid in by_id):
+        return False
+    # The model's notes are its blocks' notes: read each against the
+    # block it becomes (the view), rewrite it in `notes`.
     try:
-        ann = json.loads(pending.read_text(encoding="utf-8"))
-        puzzle = corrected_puzzle(path, ann)
-    except (ValueError, OSError, KeyError):
-        return []
-    style = style_profile.of(puzzle)
-    by_id = {entry_id(e): e for e in puzzle["entries"]}
-    changed = []
-    for eid, a in (ann.items() if isinstance(ann, dict) else ()):
-        flags = [f for f in style_profile.CLUE_FLAGS if isinstance(a, dict) and f in a and not style.allows_flag(f)]
-        if not (flags and eid in by_id and annotation.is_model(a) and a.get("def")
-                and not a.get("definedByPreamble")):
+        seen = seen_as(a, by_id[eid], draft.corrected["entries"])
+    except (ValueError, KeyError, TypeError):
+        return False
+    changed = False
+    lights = light_solutions(by_id[eid], by_id)
+    pieces = pieces_of(seen)
+    for key, note in list(a["notes"].items()):
+        if not isinstance(note, str):
             continue
-        entry = by_id[eid]
-        tag = f"{entry['number']}{'A' if entry['direction'] == 'across' else 'D'}:"
-        saved = {f: a.pop(f) for f in flags}
-        write_pending(pending, ann)
-        errors, _ = preview(path, pending)
-        # preview skips a clue whose wordplay is refused, so ask for that too
-        if any(m.startswith(tag) for m in errors) or apply_annotations.landed(
-                json.loads(json.dumps(a)), json.loads(json.dumps(entry)), puzzle["entries"], "", [], puzzle) is None:
-            a.update(saved)
-            write_pending(pending, ann)
-        else:
-            changed.append(eid)
+        # A block's note is the run's note, or one that leads with more (a
+        # rebus's reading, "XC; part of the word excessive is XC ...", a
+        # sounded charade's joined leaf notes) and holds it.
+        blocks = seen.get("blocks") or []
+        block = next((b for b in blocks if b.get("note") == note), None) \
+            or next((b for b in blocks if note in str(b.get("note"))), None)
+        if block is None:
+            continue
+        # Rewriting for one name can leave another ("William Tell ... Will
+        # Tell": TELL then WILL), so go round until no name is left.
+        for _ in range(3):
+            again = False
+            for name in names(seen["answer"], lights):
+                gives = block.get("gives") if name == seen["answer"] else ""
+                # What no rule clears is blanked ("...") rather than sent back:
+                # 10-24, 8 of 8 refusals were quotes or fragments (apron strings,
+                # 'P and A') the model would only have written the same way
+                # with a word taken out, at a turn each.
+                new = unname(note, name, gives, draft.clue(eid), pieces, blank=True)
+                if new:
+                    a["notes"][key] = note = new
+                    changed = again = True
+            if not again:
+                break
     return changed
 
 
-def unname_block_notes(path, pending):
-    """Rewrite each block note that names its answer, where find_answer_leaks.unname
-    can do it without judgement, or else blank the answer's words in the note
-    ("..."); the entry ids changed.
-    check_block_notes_dont_name_the_answer is the commonest rejection, and each
-    one it sends back costs a turn."""
-    try:
-        ann = json.loads(pending.read_text(encoding="utf-8"))
-        entries = corrected_puzzle(path, ann)["entries"]
-    except (ValueError, OSError, KeyError):
-        return []
-    clues = {i: (e.get("clue") or {}).get("text") or "" for i, e in read_by_id(entries, ann).items()
-             if isinstance(e.get("clue"), dict)}
-    by_id = read_by_id(entries, ann)
-    changed = []
-    for eid, a in (ann.items() if isinstance(ann, dict) else ()):
-        if annotation.is_model(a) and isinstance(a.get("notes"), dict) and eid in by_id:
-            # The model's notes are its blocks' notes: read each against the
-            # block it becomes (the view), rewrite it in `notes`.
-            try:
-                seen = seen_as(a, by_id[eid], entries)
-            except (ValueError, KeyError, TypeError):
-                continue
-            lights = light_solutions(by_id[eid], by_id)
-            pieces = pieces_of(seen)
-            for key, note in list(a["notes"].items()):
-                if not isinstance(note, str):
-                    continue
-                # A block's note is the run's note, or one that leads with more (a
-                # rebus's reading, "XC; part of the word excessive is XC ...", a
-                # sounded charade's joined leaf notes) and holds it.
-                blocks = seen.get("blocks") or []
-                block = next((b for b in blocks if b.get("note") == note), None) \
-                    or next((b for b in blocks if note in str(b.get("note"))), None)
-                if block is None:
-                    continue
-                # Rewriting for one name can leave another ("William Tell ... Will
-                # Tell": TELL then WILL), so go round until no name is left.
-                for _ in range(3):
-                    again = False
-                    for name in names(seen["answer"], lights):
-                        gives = block.get("gives") if name == seen["answer"] else ""
-                        # What no rule clears is blanked ("...") rather than sent back:
-                        # 10-24, 8 of 8 refusals were quotes or fragments (apron strings,
-                        # 'P and A') the model would only have written the same way
-                        # with a word taken out, at a turn each.
-                        new = unname(note, name, gives, clues.get(eid, ""), pieces,
-                                     blank=True)
-                        if new:
-                            a["notes"][key] = note = new
-                            changed.append(eid)
-                            again = True
-                    if not again:
-                        break
-    if changed:
-        write_pending(pending, ann)
-    return sorted(set(changed), key=changed.index)
+#: What a Step's function is given: each clue written in the model's shape, each clue, or the whole draft.
+MODEL, CLUE, DRAFT = "model", "clue", "draft"
+
+
+@dataclass(frozen=True)
+class Step:
+    """One mend of the _ann file. `do` is called as `of` says:
+
+      MODEL, CLUE   do(a, entry id, draft)   mends the clue `a` in place; whether it did, or what it did
+                                             (a name or names) when `said` has a sentence for each
+      DRAFT         do(draft)                mends draft.ann; the ids it changed
+
+    `said` is what the check prints of it, `{file}` the _ann file's name and `{ids}` what was changed."""
+    name: str
+    do: Callable
+    said: str | dict
+    of: str = MODEL
+    join: str = ", "
+
+    def run(self, draft):
+        """Mend `draft`, saved when anything changed: {what was done: [ids]}, the one key True when `said` is one
+        sentence."""
+        done = {}
+        if draft.ann is None:
+            return done
+        if self.of == DRAFT:
+            if ids := self.do(draft):
+                done[True] = ids
+        else:
+            for eid, a in draft.ann.items():
+                if annotation.is_model(a) if self.of == MODEL else isinstance(a, dict):
+                    what = self.do(a, eid, draft)
+                    for each in what if isinstance(what, list) else [what] if what else []:
+                        done.setdefault(each, []).append(eid)
+        if done:
+            draft.write()
+        if draft.changed:
+            draft.load()
+        return done
+
+    def sentences(self, done, draft):
+        """What the check prints of run()'s `done`, in the order of `said`."""
+        said = self.said if isinstance(self.said, dict) else {True: self.said}
+        return [text.format(file=draft.pending.name, ids=self.join.join(done[what])) + "\n"
+                for what, text in said.items() if done.get(what)]
+
+
+def menders(stage):
+    """The repairs.MENDERS of `stage` as Steps."""
+    def fresh(m):
+        return lambda a, eid, draft: bool(repairs.mender_fn(m, "fresh")(
+            a, draft.by_id.get(eid), draft.corrected["entries"], draft.corrected))
+    return [Step(m.name, fresh(m), m.said + " in {file}: {ids}", CLUE) for m in repairs.MENDERS if m.stage == stage]
+
+
+# In the order check() runs them.
+STEPS = (
+    Step("cut_printed_counts", cut_printed_counts,
+         "printedClue that ended in its light's count, cut to the clue's words in {file}: {ids}", CLUE),
+    Step("mend_misprinted_clues", mend_misprinted_clues,
+         "quotes of a clue word the OCR misspelt (the quote a word, the clue's not), "
+         "given a printedClue in {file}: {ids}"),
+    Step("mend_short_misread_evidence", mend_short_misread_evidence,
+         "printedClue evidence that was only the corrected word, rewritten in "
+         "{file} from the words that differ: {ids}", CLUE),
+    Step("drop_noop_printed_clue", drop_noop_printed_clue,
+         "printedClue that corrects nothing (it is the clue as shown), dropped from {file}: {ids}", CLUE),
+    Step("drop_unread_rewords", drop_unread_rewords,
+         f"printedClue that rewords the OCR's clue by more than {validate_annotations.OCR_MISREAD_EDITS} "
+         f"letters with no \"{validate_annotations.SCAN_READ}\" or \"{validate_annotations.WEB_PAGE}\" evidence, "
+         "and this puzzle has no scan to read it off, so the row is not filed (the clue's text is unchanged, "
+         "the rest of the puzzle is checked): {ids}. Do not file them again.", DRAFT, "; "),
+    Step("file_rows", file_printed_rows, "filed in tools/data/ and taken off {file}: {ids}", DRAFT),
+    Step("respell_answers", respell_answers, "answers written with commas, now spaced in {file}: {ids}", CLUE),
+    Step("drop_derived_keys", drop_derived_keys,
+         "keys worked out from `wp` (assembly, type, blocks, ...), dropped from {file}: {ids}"),
+    Step("unname_block_notes", unname_block_notes,
+         "block notes that named the answer, rewritten without it in {file}: {ids}"),
+    Step("mend_charade_indicators", mend_charade_indicators,
+         "charade order words the parser refuses, moved to the join they name in {file}: {ids}"),
+    Step("mend_wp_syntax", mend_wp_syntax,
+         "wordplay written in a form the grammar refuses, rewritten in the one form it "
+         "takes (no clue word changed) in {file}: {ids}"),
+    Step("mend_model_shapes", mend_model_shapes, {
+        **{m.name: m.said + " in {file}: {ids}" for m in repairs.MODEL_MENDS},
+        repairs.IN_NOTE: "notes saying a leaf's words mean being in its letters, given the words \"so it means in "
+                         "...\" that a bare `ins()` needs, in {file}: {ids}"}),
+    Step("mend_bare_cryptic_definition", mend_bare_cryptic_definition,
+         "clues whose one `def` is the whole clue and that had no `wp`, given the "
+         "cryptic definition `cd([the clue])` in {file}: {ids}"),
+    Step("mend_phrase_recut", mend_phrase_recut,
+         "a `phrase` reading cut where the enumeration cuts, written as the double definition "
+         "it is (two `def`s with the notes given, no `wp`) in {file}: {ids}"),
+    *menders("blocks"),
+    Step("mend_jokingly", mend_jokingly,
+         "walkthroughs using the hedge 'jokingly', the word dropped in {file}: {ids}"),
+    Step("mend_misdirected_word", mend_misdirected_word, {
+        "none": "misdirectedWord that is no word of the printed clue, set to \"none\" in "
+                "{file} (nothing to do): {ids}",
+        "widened": "misdirectedWord that sat inside one clue word, widened to the whole word in {file}: {ids}"}),
+    Step("mend_assembly_walkthroughs", mend_assembly_walkthroughs,
+         "walkthrough clauses that only placed the blocks' pieces (the app draws them), dropped in {file}: {ids}"),
+    *menders("signals"),
+    Step("mend_thin_definition_notes", mend_thin_definition_notes,
+         "definition notes too thin to say anything, dropped in {file}: {ids}"),
+    Step("mend_wordplay_only", mend_wordplay_only,
+         "clues with no `def` whose wordplay covers every clue word, flagged wordplayOnly in {file}: {ids}"),
+    Step("mend_and_lit", mend_and_lit,
+         "clues whose `def` is the whole clue the wordplay is built from, flagged andLit in {file}: {ids}"),
+    Step("mend_flag_features", mend_flag_features,
+         "flagged clues with no features block, given an empty one (no flag set) in {file}: {ids}"),
+    Step("mend_refused_flag", mend_refused_flag,
+         "clues with a `def` and a flag this source's style profile refuses, the flag dropped in {file}: {ids}"),
+    *menders("labels"),
+    Step("fix_directions", fix_directions, "keys naming no clue of this puzzle, mended in {file}: {ids}", DRAFT),
+    Step("fill_missing", fill_missing, "{file} had no key for {ids}: filled in as null (not done yet)", DRAFT),
+)
 
 
 def wrote(pending):
@@ -2561,119 +2455,14 @@ def check(argv):
         if refusal:
             print(f"annotate_check {stem}: STOPPED — {refusal}")
             return 2
-        counted = cut_printed_counts(path, pending)
-        if counted:
-            print(f"printedClue that ended in its light's count, cut to the clue's words in "
-                  f"{pending.name}: {', '.join(counted)}\n")
-        misprint = mend_misprinted_clues(path, pending)
-        if misprint:
-            print(f"quotes of a clue word the OCR misspelt (the quote a word, the clue's not), "
-                  f"given a printedClue in {pending.name}: {', '.join(misprint)}\n")
-        short = mend_short_misread_evidence(path, pending)
-        if short:
-            print(f"printedClue evidence that was only the corrected word, rewritten in "
-                  f"{pending.name} from the words that differ: {', '.join(short)}\n")
-        noop = drop_noop_printed_clue(path, pending)
-        if noop:
-            print(f"printedClue that corrects nothing (it is the clue as shown), dropped "
-                  f"from {pending.name}: {', '.join(noop)}\n")
-        unread = drop_unread_rewords(path, pending)
-        if unread:
-            how = {"withheld": "withheld in", "kept": "left null (the committed hint stays) in",
-                   "row": "taken out of the withheld clue in"}
-            print(f"printedClue that rewords the OCR's clue by more than {validate_annotations.OCR_MISREAD_EDITS} "
-                  f"letters with no \"{validate_annotations.SCAN_READ}\" or \"{validate_annotations.WEB_PAGE}\" evidence, and this puzzle has no scan to read "
-                  f"it off, so the row is not filed (the clue's text is unchanged, the rest of the puzzle is checked): "
-                  + "; ".join(f"{eid} {how[w]} {pending.name}" for eid, w in unread.items())
-                  + ". Do not file them again.\n")
-        filed, err = file_rows(path, pending)
-        if err:
+        draft = Draft(path, pending)
+        try:
+            for step in STEPS:
+                for line in step.sentences(step.run(draft), draft):
+                    print(line)
+        except Stopped as err:
             print(f"annotate_check {stem}: STOPPED — {err}")
             return 2
-        if filed:
-            print(f"filed in tools/data/ and taken off {pending.name}: "
-                  f"{', '.join(filed)}\n")
-        spaced = respell_answers(pending)
-        if spaced:
-            print(f"answers written with commas, now spaced in {pending.name}: "
-                  f"{', '.join(spaced)}\n")
-        derived = drop_derived_keys(pending)
-        if derived:
-            print(f"keys worked out from `wp` (assembly, type, blocks, ...), dropped "
-                  f"from {pending.name}: {', '.join(derived)}\n")
-        unnamed = unname_block_notes(path, pending)
-        if unnamed:
-            print(f"block notes that named the answer, rewritten without it in "
-                  f"{pending.name}: {', '.join(unnamed)}\n")
-        cim = mend_charade_indicators(pending)
-        if cim:
-            print(f"charade order words the parser refuses, moved to the join they name in "
-                  f"{pending.name}: {', '.join(cim)}\n")
-        wsm = mend_wp_syntax(path, pending)
-        if wsm:
-            print(f"wordplay written in a form the grammar refuses, rewritten in the one form it "
-                  f"takes (no clue word changed) in {pending.name}: {', '.join(wsm)}\n")
-        mended_shapes = mend_model_shapes(path, pending)
-        for m in repairs.MODEL_MENDS:
-            if mended_shapes.get(m.name):
-                print(f"{m.said} in {pending.name}: {', '.join(mended_shapes[m.name])}\n")
-        if mended_shapes.get(repairs.IN_NOTE):
-            print(f"notes saying a leaf's words mean being in its letters, given the words \"so it means in "
-                  f"...\" that a bare `ins()` needs, in {pending.name}: {', '.join(mended_shapes[repairs.IN_NOTE])}\n")
-        bcd = mend_bare_cryptic_definition(path, pending)
-        if bcd:
-            print(f"clues whose one `def` is the whole clue and that had no `wp`, given the "
-                  f"cryptic definition `cd([the clue])` in {pending.name}: {', '.join(bcd)}\n")
-        prc = mend_phrase_recut(path, pending)
-        if prc:
-            print(f"a `phrase` reading cut where the enumeration cuts, written as the double definition "
-                  f"it is (two `def`s with the notes given, no `wp`) in {pending.name}: {', '.join(prc)}\n")
-        fresh_mends("blocks", path, pending)
-        jk = mend_jokingly(path, pending)
-        if jk:
-            print(f"walkthroughs using the hedge 'jokingly', the word dropped in {pending.name}: "
-                  f"{', '.join(jk)}\n")
-        mdw, no_mdw = mend_misdirected_word(path, pending)
-        if no_mdw:
-            print(f"misdirectedWord that is no word of the printed clue, set to \"none\" in "
-                  f"{pending.name} (nothing to do): {', '.join(no_mdw)}\n")
-        if mdw:
-            print(f"misdirectedWord that sat inside one clue word, widened to the whole word in "
-                  f"{pending.name}: {', '.join(mdw)}\n")
-        asm = mend_assembly_walkthroughs(path, pending)
-        if asm:
-            print(f"walkthrough clauses that only placed the blocks' pieces (the app draws them), "
-                  f"dropped in {pending.name}: {', '.join(asm)}\n")
-        fresh_mends("signals", path, pending)
-        thin =mend_thin_definition_notes(path, pending)
-        if thin:
-            print(f"definition notes too thin to say anything, dropped in {pending.name}: "
-                  f"{', '.join(thin)}\n")
-        wpo = mend_wordplay_only(path, pending)
-        if wpo:
-            print(f"clues with no `def` whose wordplay covers every clue word, flagged "
-                  f"wordplayOnly in {pending.name}: {', '.join(wpo)}\n")
-        lit = mend_and_lit(path, pending)
-        if lit:
-            print(f"clues whose `def` is the whole clue the wordplay is built from, flagged "
-                  f"andLit in {pending.name}: {', '.join(lit)}\n")
-        ff = mend_flag_features(pending)
-        if ff:
-            print(f"flagged clues with no features block, given an empty one (no flag set) in "
-                  f"{pending.name}: {', '.join(ff)}\n")
-        rf = mend_refused_flag(path, pending)
-        if rf:
-            print(f"clues with a `def` and a flag this source's style profile refuses, the flag "
-                  f"dropped in {pending.name}: {', '.join(rf)}\n")
-        fresh_mends("labels", path, pending)
-        flipped = fix_directions(path, pending)
-        if flipped:
-            print(f"keys naming no clue of this puzzle, mended in {pending.name}: "
-                  f"{', '.join(flipped)}\n")
-        filled = fill_missing(path, pending)
-        if filled:
-            print(f"{pending.name} had no key for {', '.join(filled)}: filled in as null "
-                  f"(not done yet)\n")
         bare = unflagged(pending)
         if bare:
             # Asked for, never refused: the exit code is the validator's, and a clue left

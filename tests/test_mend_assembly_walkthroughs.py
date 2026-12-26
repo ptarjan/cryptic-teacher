@@ -12,6 +12,7 @@ import _path  # puts tools/ on sys.path
 import annotate_check as C
 from find_renarration import without_assembly as W
 from _check import indented as check, fails
+from _draft import step
 
 
 check("pure assembly becomes none", W("'about' puts AN round GNOME.") == "none")
@@ -34,7 +35,7 @@ with tempfile.TemporaryDirectory() as d:
     model = {"def": "Shop", "wp": "[pop]POP", "surface": "s"}
     p.write_text(json.dumps({"1-across": dict(model, walkthrough="'in' puts OD inside RHA."),
                              "2-across": dict(model, walkthrough="A tip.")}), encoding="utf-8")
-    changed = C.mend_assembly_walkthroughs(None, p)
+    changed = step("mend_assembly_walkthroughs", None, p)
     got = json.loads(p.read_text(encoding="utf-8"))
     check("only the clue with assembly changes", changed == ["1-across"])
     check("and says none", got["1-across"]["walkthrough"] == "none" and got["2-across"]["walkthrough"] == "A tip.")

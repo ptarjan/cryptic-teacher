@@ -10,6 +10,7 @@ from unittest import mock
 import _path  # puts tools/ on sys.path
 import annotate_check as C
 from _check import indented as check, fails
+from _draft import step
 
 
 def run(walk, clue="Shop relative's pop in"):
@@ -20,7 +21,7 @@ def run(walk, clue="Shop relative's pop in"):
         p.write_text(json.dumps({"1-across": a}), encoding="utf-8")
         with mock.patch.object(C, "read_puzzle_file", return_value={"entries": entries}), \
                 mock.patch.object(C, "entry_id", side_effect=lambda e: e["id"]):
-            changed = C.mend_jokingly(None, p)
+            changed = step("mend_jokingly", None, p)
         return changed, json.loads(p.read_text(encoding="utf-8"))["1-across"]["walkthrough"]
 
 

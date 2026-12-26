@@ -17,6 +17,7 @@ import annotate_check as C
 import apply_solution as A
 import style_profile
 from _check import indented as check, fails
+from _draft import step
 
 
 WP = "[Charles]CHAS + [X]TEN"
@@ -26,7 +27,7 @@ def mend(model):
     with tempfile.TemporaryDirectory() as d:
         pending = Path(d) / "pending.json"
         pending.write_text(json.dumps({"1-across": model}), encoding="utf-8")
-        changed = C.mend_flag_features(pending)
+        changed = step("mend_flag_features", None, pending)
         return changed, json.loads(pending.read_text(encoding="utf-8"))["1-across"]
 
 

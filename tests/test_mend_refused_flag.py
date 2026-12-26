@@ -11,6 +11,7 @@ from pathlib import Path
 import _path  # puts tools/ on sys.path
 import annotate_check as C
 from _check import indented as check, fails
+from _draft import step
 
 
 WP = "[Charles]CHAS + [X]TEN"
@@ -24,7 +25,7 @@ def run(clue, model, date="1960-01-01"):
         puzzle.write_text(json.dumps({"id": "times-1", "date": date, "entries": [entry]}), encoding="utf-8")
         pending = Path(d) / "pending.json"
         pending.write_text(json.dumps({"1-across": model}), encoding="utf-8")
-        changed = C.mend_refused_flag(puzzle, pending)
+        changed = step("mend_refused_flag", puzzle, pending)
         return changed, json.loads(pending.read_text(encoding="utf-8"))["1-across"]
 
 

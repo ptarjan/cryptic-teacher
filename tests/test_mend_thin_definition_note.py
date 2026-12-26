@@ -9,13 +9,14 @@ from pathlib import Path
 import _path  # puts tools/ on sys.path
 import annotate_check as C
 from _check import indented as check, fails
+from _draft import step
 
 
 def run(a):
     with tempfile.TemporaryDirectory() as d:
         p = Path(d) / "pending.json"
         p.write_text(json.dumps({"1-across": a}), encoding="utf-8")
-        changed = C.mend_thin_definition_notes(None, p)
+        changed = step("mend_thin_definition_notes", None, p)
         return changed, json.loads(p.read_text(encoding="utf-8"))["1-across"]
 
 

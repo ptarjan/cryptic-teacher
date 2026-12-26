@@ -5,6 +5,7 @@
 #     python3 tests/test_repairs_menders.py
 import ast
 import inspect
+import itertools
 import json
 import tempfile
 from pathlib import Path
@@ -14,14 +15,18 @@ import _path  # puts tools/ on sys.path
 import annotate_check as C
 import repairs as R
 from _check import indented as check, fails
+from _draft import step
 
 
-# check() reaches every stage, in STAGES' order.
-reached = []
-for node in ast.walk(ast.parse(inspect.getsource(C.check))):
-    if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in ("fresh_mends", "applied_mends"):
-        reached.append((node.lineno, node.args[0].value if node.func.id == "fresh_mends" else "applied"))
-check("annotate_check reaches every stage once, in order", tuple(s for _, s in sorted(reached)) == R.STAGES)
+# The steps on the _ann file hold every stage but the last once, in STAGES' order; check() ends with that one.
+stage_of = {m.name: m.stage for m in R.MENDERS}
+reached = [stage for stage, _ in itertools.groupby(stage_of[s.name] for s in C.STEPS if s.name in stage_of)]
+applied = [n for n in ast.walk(ast.parse(inspect.getsource(C.check)))
+           if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id == "applied_mends"]
+check("annotate_check reaches every stage once, in order",
+      tuple(reached) + ("applied",) * len(applied) == R.STAGES)
+check("the steps hold every fresh mender once, in the order they run",
+      [s.name for s in C.STEPS if s.name in stage_of] == [m.name for m in R.MENDERS if m.stage != "applied"])
 check("every mender is at a stage", all(m.stage in R.STAGES for m in R.MENDERS))
 check("menders are listed in the order they run",
       [R.STAGES.index(m.stage) for m in R.MENDERS] == sorted(R.STAGES.index(m.stage) for m in R.MENDERS))
@@ -42,7 +47,7 @@ with tempfile.TemporaryDirectory() as d:
                 C.applied_mends(path, "t-1")
                 check(f"{m.name}: swept, and run on the applied file", spies["stored"].call_count == 2)
             else:
-                C.fresh_mends(m.stage, path, pending)
+                step(m.name, path, pending)
                 check(f"{m.name}: swept, and run on fresh annotations",
                       spies["stored"].called and spies["fresh"].called)
 

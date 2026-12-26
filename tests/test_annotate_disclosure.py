@@ -31,6 +31,7 @@ def count(pattern, path, flags=0):
 PROG = r'''import copy
 import annotate_check as AC
 import validate_annotations as V
+from _draft import step
 
 
 def entry(eid, clue="Some words here (4)", sol="ABCD", group=None, **kw):
@@ -314,7 +315,7 @@ say("apply_keeps_solutions_detail",
 # A partial _ann file applies as it stands: absent keys become null.
 pending = path.parent / "_ann_cyclops-99998.json"
 pending.write_text(json.dumps({"1-across": charade}))
-filled = AC.fill_missing(path, pending)
+filled = step("fill_missing", path, pending)
 ann = json.loads(pending.read_text())
 say("missing_keys_filled_null", len(filled) == 29 and len(ann) == 30
     and ann["2-across"] is None and ann["1-across"] == charade)
@@ -368,7 +369,7 @@ say("patch_nulling_every_field_is_null", AC.patch(pending, fix) is None
 
 # An answer typed with the enumeration's comma is respelt with a space.
 pending.write_text(json.dumps({"1-across": {"answer": "TITUS, ANDRONICUS"}, "2-across": None}))
-say("comma_answer_spaced", AC.respell_answers(pending) == ["1-across"]
+say("comma_answer_spaced", step("respell_answers", None, pending) == ["1-across"]
     and json.loads(pending.read_text())["1-across"]["answer"] == "TITUS ANDRONICUS")
 
 # A block note naming its answer is rewritten without it when no judgement goes
@@ -385,7 +386,7 @@ pending.write_text(json.dumps({
                  "notes": {"Archbishop's": "William Temple was Archbishop of Canterbury"}},
     "3-across": {"def": "every day", "wp": "[Rag]DAILY",
                  "notes": {"Rag": "a rag is a newspaper, and one out every day is a daily"}}}))
-unnamed = AC.unname_block_notes(named, pending)
+unnamed = step("unname_block_notes", named, pending)
 notes_now = {k: next(iter(v["notes"].values())) for k, v in json.loads(pending.read_text()).items()}
 say("answer_opener_trimmed", unnamed == ["1-across", "2-across", "3-across"]
     and notes_now["1-across"] == "a grid of metal bars over a drain")
@@ -479,7 +480,7 @@ linked.write_text(json.dumps({"entries": [
 pending.write_text(json.dumps({"1-across": {
     "def": "high office", "wp": "[Prepare]PRIM + [English]E + [cleric]MINISTER",
     "notes": {"Prepare": "to prime is to prepare"}}}))
-say("light_name_unnamed", AC.unname_block_notes(linked, pending) == ["1-across"]
+say("light_name_unnamed", step("unname_block_notes", linked, pending) == ["1-across"]
     and json.loads(pending.read_text())["1-across"]["notes"]["Prepare"] == "to prepare")
 # Real refusals that outlived the mend (annotate audit 10-24/25). A rebus's block
 # note leads with its reading ("XC; ..."), so the run's note is found inside it;
@@ -491,7 +492,7 @@ rebus.write_text(json.dumps({"id": "cyclops-99994", "number": 99994, "entries": 
 pending.write_text(json.dumps({"1-across": {
     "def": "Number", "wp": 'rebus([Somewhat excessive], "XC")',
     "notes": {"Somewhat excessive": "part of the word excessive is XC, the Roman numeral for ninety"}}}))
-say("rebus_note_found_inside_block_note", AC.unname_block_notes(rebus, pending) == ["1-across"]
+say("rebus_note_found_inside_block_note", step("unname_block_notes", rebus, pending) == ["1-across"]
     and json.loads(pending.read_text())["1-across"]["notes"]["Somewhat excessive"]
     == "part of the word excessive is XC")
 # A stray closing bracket in the _ann file is removed (16 STOPPED first checks, 11-04); other
@@ -533,14 +534,14 @@ wrong.write_text(json.dumps({"id": "cyclops-99994", "number": 99994, "entries": 
     entry("21-across", "Archbishop's church (6)", "TEMPLE"),
     entry("2-down", "Rag every day (5)", "DAILY")]}))
 pending.write_text(json.dumps({"1-across": None, "21-down": {"def": "church"}, "2-down": None}))
-say("wrong_direction_renamed", AC.fix_directions(wrong, pending) == ["21-down -> 21-across"]
+say("wrong_direction_renamed", step("fix_directions", wrong, pending) == ["21-down -> 21-across"]
     and list(json.loads(pending.read_text())) == ["1-across", "21-across", "2-down"]
     and json.loads(pending.read_text())["21-across"] == {"def": "church"})
 pending.write_text(json.dumps({"1-across": None, "21-across": {"def": "c"}, "21-down": {"def": "d"}}))
-say("wrong_direction_kept_when_taken", AC.fix_directions(wrong, pending) == [])
+say("wrong_direction_kept_when_taken", step("fix_directions", wrong, pending) == [])
 # A null for a clue the puzzle has not got says nothing: dropped. Hints under such a key are not.
 pending.write_text(json.dumps({"1-across": None, "21-across": {"def": "c"}, "21-down": None, "9-down": {"def": "d"}}))
-say("stray_null_dropped", AC.fix_directions(wrong, pending) == ["21-down (null, dropped)"]
+say("stray_null_dropped", step("fix_directions", wrong, pending) == ["21-down (null, dropped)"]
     and list(json.loads(pending.read_text())) == ["1-across", "21-across", "9-down"])
 # A run is complete (and is stopped) only when its file leaves no clue null.
 say("half_written_not_complete", not AC.all_written(wrong, pending))
@@ -590,7 +591,7 @@ for pid, eid in B.EXAMPLES:
     bad += sum(x.startswith(f"{num}{d[0].upper()}:") for x in errs + warns)
 print(bad)'''
 
-env = {**os.environ, "PYTHONPATH": "tools"}
+env = {**os.environ, "PYTHONPATH": os.pathsep.join(("tools", "tests"))}
 out = subprocess.run([sys.executable, "-"], input=PROG, text=True, stdout=subprocess.PIPE,
                      env=env).stdout.rstrip("\n")
 for ln in out.split("\n"):

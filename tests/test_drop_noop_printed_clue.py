@@ -14,6 +14,7 @@ import annotate_check as AC
 import puzzle_paths
 import fetch_puzzle as fp
 from _check import indented as check, fails
+from _draft import step
 
 path = puzzle_paths.find("quiptic-619")
 puzzle = fp.read_puzzle_file(path)
@@ -27,11 +28,11 @@ with tempfile.TemporaryDirectory() as d:
         id0: {"printedClue": [shown + " ", "evidence that is long enough to be argued here"], "def": "d"},
         id1: {"printedClue": ["A different clue", "evidence that is long enough to be argued here"]},
     }))
-    check("the no-op is dropped", AC.drop_noop_printed_clue(path, f, d) == [id0])
+    check("the no-op is dropped", step("drop_noop_printed_clue", path, f, d) == [id0])
     left = json.loads(f.read_text())
     check("its other keys stay", left[id0] == {"def": "d"})
     check("a real correction stays", "printedClue" in left[id1])
-    check("a second pass changes nothing", AC.drop_noop_printed_clue(path, f, d) == [])
+    check("a second pass changes nothing", step("drop_noop_printed_clue", path, f, d) == [])
 
     # The file already holds corrected words HEAD does not and no row is filed (the row was
     # lost): the same printedClue is NOT a no-op, it is measured against HEAD's clue, so the
@@ -51,7 +52,7 @@ with tempfile.TemporaryDirectory() as d:
     AC.validate_annotations.committed_entries = lambda p: committed
     try:
         check("a printedClue the file shows but HEAD lacks is kept to be filed",
-              AC.drop_noop_printed_clue(path, f, d) == [] and "printedClue" in json.loads(f.read_text())[id0])
+              step("drop_noop_printed_clue", path, f, d) == [] and "printedClue" in json.loads(f.read_text())[id0])
     finally:
         AC.validate_annotations.committed_entries = was
 raise SystemExit(1 if fails else 0)

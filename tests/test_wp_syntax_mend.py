@@ -11,6 +11,7 @@ from unittest import mock
 
 import _path  # puts tools/ on sys.path
 import annotate_check as C
+from _draft import step
 import wordplay as w
 
 fails = 0
@@ -105,7 +106,7 @@ with tempfile.TemporaryDirectory() as d:
     p.write_text(json.dumps(ann), encoding="utf-8")
     with mock.patch.object(C, "read_puzzle_file", return_value={"entries": entries}), \
             mock.patch.object(C, "entry_id", side_effect=lambda e: e["id"]):
-        changed = C.mend_wp_syntax(None, p)
+        changed = step("mend_wp_syntax", None, p)
     after = json.loads(p.read_text(encoding="utf-8"))
     check("mend_wp_syntax names the entries it changed", changed == ["1-across", "2-across"], changed)
     check("hid merged", after["1-across"]["wp"] == "hid<sealed in>([bistro theoretically])", after["1-across"])

@@ -705,7 +705,7 @@ class Mender:
       fresh(a, entry, entries, puzzle) -> bool              mend one clue `a` of a run's _ann file in place
                                                             (`entry` None: a key naming no clue)
 
-    The walk, dry run, write and report are sweep()'s, and annotate_check's fresh_mends()/applied_mends()."""
+    The walk, dry run, write and report are sweep()'s, and annotate_check's STEPS and applied_mends()'s."""
     name: str          # the sweep's argument
     stage: str         # where annotate_check runs it (STAGES)
     module: str        # imported when it runs: the menders import modules that import this one

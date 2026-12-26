@@ -13,6 +13,7 @@ import annotate_check as C
 import annotation
 import wordplay
 from _check import indented as check, fails
+from _draft import step
 
 
 def entry(clue, answer):
@@ -33,7 +34,7 @@ def pending_run(clue, answer, model):
         puzzle.write_text(json.dumps({"id": "independent-2028", "entries": [entry(clue, answer)]}), encoding="utf-8")
         pending = Path(d) / "pending.json"
         pending.write_text(json.dumps({"1-down": model}), encoding="utf-8")
-        changed = C.mend_bare_cryptic_definition(puzzle, pending)
+        changed = step("mend_bare_cryptic_definition", puzzle, pending)
         return changed, json.loads(pending.read_text(encoding="utf-8"))["1-down"]
 
 

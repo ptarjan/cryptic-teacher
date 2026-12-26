@@ -12,6 +12,7 @@ import puzzle_paths
 import fetch_puzzle as fp
 import validate_annotations as V
 from _check import indented as check, fails
+from _draft import step
 
 S = AC._short_misread_evidence
 for shown, printed, said, want in [
@@ -51,11 +52,11 @@ with tempfile.TemporaryDirectory() as d:
         id1: {"printedClue": ["A different clue", "OCR misread: nothing like it"]},
         id2: {"printedClue": ["Another different clue", "Scan reads: x"]},
     }))
-    check("the short evidence is rewritten", AC.mend_short_misread_evidence(path, f, d) == [id0])
+    check("the short evidence is rewritten", step("mend_short_misread_evidence", path, f, d) == [id0])
     left = json.loads(f.read_text())
     check("the evidence names both words", w[-1] in left[id0]["printedClue"][1]
           and w[-1] + "x" in left[id0]["printedClue"][1])
     check("an unrelated note stays", left[id1]["printedClue"][1] == "OCR misread: nothing like it")
     check("a scan read stays", left[id2]["printedClue"][1] == "Scan reads: x")
-    check("a second pass changes nothing", AC.mend_short_misread_evidence(path, f, d) == [])
+    check("a second pass changes nothing", step("mend_short_misread_evidence", path, f, d) == [])
 raise SystemExit(1 if fails else 0)

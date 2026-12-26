@@ -14,6 +14,7 @@ import annotate_check as AC
 import fetch_puzzle as F
 from groups import entry_id
 from _check import indented as check, fails
+from _draft import step
 
 tmp = Path(tempfile.mkdtemp())
 try:
@@ -45,11 +46,12 @@ try:
     try:
         AC.scan_state = lambda p: (None, False)       # a crop may exist: nothing is decided here
         write()
-        check("with a crop to look at, nothing is taken out", AC.drop_unread_rewords(path, pending, data) == {})
+        check("with a crop to look at, nothing is taken out", step("drop_unread_rewords", path, pending, data) == [])
         AC.scan_state = lambda p: (None, True)        # certain: no page image
         write()
         check("the reword is withheld, a withheld clue loses its row",
-              AC.drop_unread_rewords(path, pending, data) == {a: "withheld", c: "row"})
+              step("drop_unread_rewords", path, pending, data) == [
+                  f"{a} withheld in {pending.name}", f"{c} taken out of the withheld clue in {pending.name}"])
     finally:
         AC.scan_state = real
     left = json.loads(pending.read_text())

@@ -11,6 +11,7 @@ import _path  # puts tools/ on sys.path
 import annotate_check as AC
 import mend_misprinted_clue as M
 from _check import indented as check, fails
+from _draft import step
 
 SERVED = "Thus Clevis, a Carolinglan, holding all his eggs in one basket!"
 PRINTED = "Thus Clovis, a Carolingian, holding all his eggs in one basket!"
@@ -60,13 +61,13 @@ check("corrected_puzzle: a printedClue in ann wins",
 
 pending = tmp / "_ann.json"
 pending.write_text(json.dumps(fresh()))
-shapes = AC.mend_model_shapes(puzzle_path, pending)
+shapes = step("mend_model_shapes", puzzle_path, pending)
 after = json.loads(pending.read_text())
 check("a filed correction: the narrow def stays narrow",
       not shapes.get("cdWhole") and after["26-across"]["def"] == "Swindled"
       and after["26-across"]["wp"] == "cd([Swindled])")
-widened, dropped = AC.mend_misdirected_word(puzzle_path, pending)
+moved = step("mend_misdirected_word", puzzle_path, pending)
 check("a filed correction: misdirectedWord in the corrected clue is kept",
-      not dropped and json.loads(pending.read_text())["28-down"]["features"]["misdirectedWord"] == "robin")
+      moved == {} and json.loads(pending.read_text())["28-down"]["features"]["misdirectedWord"] == "robin")
 
 raise SystemExit(1 if fails else 0)
