@@ -68,7 +68,7 @@ import ocr_clues
 
 # "See 15", "See 1 down": a redirect, naming its light's direction or not.
 SEE_RE = re.compile(
-    rf"^{clue_text.SEE_WORD}\s+({clue_text.SEE_NUMBER})(?:\s+(?:across|down))?\s*\.?$",
+    rf"^{clue_text.SEE_WORD}\s+({clue_text.SEE_NUMBER})(?:\s+(?:across|down))?(?:,\s*also\s+\d{{1,2}})?\s*\.?$",
     re.IGNORECASE)
 LEADING_NUM_RE = re.compile(r"^(\d{1,2})\b")
 # THE PRINTED CLUE NUMBER IS NOT PART OF THE CLUE. The book prints "23" and
@@ -298,7 +298,9 @@ def build_spec(puzzle):
                 return True
         return False
     placed = {}
+    heads = {d: {leader for _, _, leader in pending[d]} for d in ("across", "down")}
     for d in ("across", "down"):
+        od = "down" if d == "across" else "across"
         for number, length, leader in pending[d]:
             # A light two linked groups share (Cyclops 147's 52 down, "15/52dn"
             # across and "45/52" down): the first group placed it, the second
@@ -313,6 +315,11 @@ def build_spec(puzzle):
                              f"other direction's list; not synthesised as {d}")
                 continue
             hit = slots.pop(number, None)
+            # A tail that heads a linked answer of its own is that light (Cyclops 18's 21 down,
+            # in "10/21" and "21/12"), not a second one in this direction.
+            if hit is None and number in heads[od] and not any(lg[0] == number for lg in parsed[d]):
+                notes.append(f"{od} {number}: heads its own linked answer and is in {leader}'s; one light")
+                continue
             if hit is not None:
                 # Found by number now: an insertion since _redirect_slots
                 # ran may have moved it.

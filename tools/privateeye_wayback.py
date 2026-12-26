@@ -27,6 +27,7 @@ distinct digest), the CDX listing to cdx.txt beside them. They are untrusted
 downloads: this only reads them as text.
 """
 import argparse
+import collections
 import datetime
 import html
 import json
@@ -177,7 +178,10 @@ def clue_rows(part, scan=False):
             continue
         see = re.match(r"\(?\s*see (\d{1,2})", tail, re.I)
         if see and not text:
-            rows.append({"number": nums[0], "clue": f"See {see.group(1)}", "enumeration": None})
+            # "(see 15, also 45)": a light two linked answers share names both heads (No 147).
+            also = re.match(r"\(?\s*see \d{1,2},? also (\d{1,2})", tail, re.I)
+            rows.append({"number": nums[0], "enumeration": None,
+                         "clue": f"See {see.group(1)}" + (f", also {also.group(1)}" if also else "")})
             continue
         if see:
             return None
@@ -676,6 +680,31 @@ def named_tails(rows, entries):
     return printed
 
 
+def shared_runs(rows, entries):
+    """{leader id: ids} of the linked heads ("15,52") that share a light with another head's answer
+    (Nos 18, 147), for groups.share_lights: one "See N" per pointer cannot say both. {} where no light
+    is shared, or a head's tail number names two lights with no direction printed."""
+    from groups import entry_id
+    ids_of = {}
+    for e in entries:
+        ids_of.setdefault(str(e["number"]), {})[e["direction"]] = entry_id(e)
+    runs = {}
+    for side in ("across", "down"):
+        for row in rows.get(side) or []:
+            head, *tails = str(row.get("number") or "").split(",")
+            if not tails or not row.get("enumeration") or side not in ids_of.get(head, {}):
+                continue
+            run = [ids_of[head][side]]
+            for n in tails:
+                here = ids_of.get(n, {})
+                named = (row.get("linkSides") or {}).get(n)
+                run.append(here.get(named) if named else next(iter(here.values())) if len(here) == 1 else None)
+            if None not in run:
+                runs[run[0]] = run
+    held = collections.Counter(i for run in runs.values() for i in set(run))
+    return {lead: run for lead, run in runs.items() if any(held[i] > 1 for i in run)}
+
+
 def pin_word_lengths(groups, across, down):
     """Give a linked group's lights their lengths when its enumeration has one
     number per light ("6,7" over 11 across and 1 down): the words are the
@@ -745,7 +774,7 @@ def from_rows(num, rows, answers=None, image=None, fixes=None, jumbo=None):
     import reconstruct_grid as rg
     from fetch_nation import linked_groups
     from file_penguin_puzzle import separators
-    from groups import entry_id
+    from groups import entry_id, share_lights
     from normalise_linked_enumerations import normalise_record, resolve_groups
     rows = correct_counts(num, rows, fixes)
     rows, paper_counts = paper_printed_counts(num, rows)
@@ -833,6 +862,7 @@ def from_rows(num, rows, answers=None, image=None, fixes=None, jumbo=None):
     for e in entries:
         e["clue"] = printed.get(entry_id(e), e["clue"])
     by_id = {entry_id(e): e for e in entries}
+    share_lights(grouped, shared_runs(rows, entries), by_id)
     seps = {}
     for e in entries:
         if not e.get("enumeration"):

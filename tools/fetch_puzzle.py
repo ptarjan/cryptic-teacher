@@ -378,7 +378,7 @@ def is_continuation(clue):
 # paper's doing rather than a fetch's.
 _LEADER_REF = r"\d+\s*(?:across|down|ac|dn)?\.?"
 LEADERS_NAMED = re.compile(
-    rf"\s*See\s*({_LEADER_REF}(?:\s*(?:,|&|and)?\s*{_LEADER_REF})*)"
+    rf"\s*See\s*({_LEADER_REF}(?:\s*(?:,|&|and)?\s*(?:also\s+)?{_LEADER_REF})*)"
     r"\s*(?:\(\d+(?:[,-]\d+)*\))?\.?\s*", re.IGNORECASE)
 
 

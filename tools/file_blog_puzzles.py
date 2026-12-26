@@ -54,7 +54,7 @@ from fetch_puzzle import (
     write_puzzle_file,
 )
 from file_penguin_puzzle import separators
-from groups import cells, entry_id, is_pointer
+from groups import cells, entry_id, share_lights
 from normalise_linked_enumerations import (
     answer_parts,
     enumeration_parts,
@@ -400,16 +400,7 @@ def build(rec, row, series, date, setter, typed=None, pairs=False, loose_counts=
         return (all(own_count(by_id[m]) for m in g)
                 and all(str(by_id[m]["number"]) in named for m in g[1:]))
     groups = {gid: g for gid, g in groups.items() if not composite(g)}
-    # Answers that share a light (laid_on's `run`): each leader's lights are its run, and one
-    # that is clued for itself keeps its own group and is named in `selfClued`.
-    runs = {f"{e['number']}-{e['direction']}": e["run"] for e in entries if e.get("run")}
-    for leader, ids in runs.items():
-        groups[leader] = ids
-        for member in dict.fromkeys(m for m in ids[1:] if m != leader):
-            if not is_pointer(by_id[member]["clue"], counted=True):
-                by_id[leader].setdefault("selfClued", []).append(member)
-            else:
-                groups.setdefault(member, ids)
+    share_lights(groups, {f"{e['number']}-{e['direction']}": e["run"] for e in entries if e.get("run")}, by_id)
     recounted, seps_of = [], {}
     for e in out:
         enum = e.pop("enumeration")

@@ -44,7 +44,7 @@ import re
 # linked-enumeration normaliser, every parser and cross_validate read it here.
 POINTER = re.compile(
     r"(?i)^see(?![a-z])[\s\d,&.]*"
-    r"(?:(?:across|down|and|or|above|dn|ac|a|d)\b[\s\d,&.]*)*$")
+    r"(?:(?:across|down|and|or|also|above|dn|ac|a|d)\b[\s\d,&.]*)*$")
 # The leg's own cell count some papers print beside a pointer ("See 2 (6)").
 _POINTER_COUNT = re.compile(r"\s*\(\s*\d[\d\s,.;'’\-–]*\)\s*$")
 _WRAPPED = re.compile(r"(?i)^\(\s*(see\b[^()]*)\)")
@@ -67,6 +67,19 @@ def pointer_target(text, counted=False):
     if not is_pointer(text, counted):
         return None
     return int(_NUMBER.search(text).group())
+
+
+def share_lights(groups, runs, by_id):
+    """Lay answers that share a light into `groups` ({entry id: ids}): each leader's lights are its
+    run (`runs`: {leader id: ids in reading order}), and a member clued for itself (`by_id`'s clue
+    text) keeps its own group and is named in the leader's `selfClued`."""
+    for leader, ids in runs.items():
+        groups[leader] = ids
+        for member in dict.fromkeys(m for m in ids[1:] if m != leader):
+            if not is_pointer(by_id[member]["clue"], counted=True):
+                by_id[leader].setdefault("selfClued", []).append(member)
+            else:
+                groups.setdefault(member, ids)
 
 
 def entry_id(e):
