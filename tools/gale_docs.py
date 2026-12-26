@@ -1026,6 +1026,15 @@ def page_url(prod, doc):
     return f"{GALE}/i.do?{q}"
 
 
+def absent(prod, kind=None, docs=None):
+    """{ISO date} of `prod` (its `kind`'s rows, a KINDS key) looked up by the finder in use now with no crossword
+    found: no issue, or none its contents name. For the Prize Crossword (INDA_PRIZE_KIND) that is a Sunday Gale lacks:
+    a text search of 1999-2005 found only dates its contents name too."""
+    head = f"{prod}/{kind}/" if kind else f"{prod}/"
+    return {k[len(head):] for k, e in (load() if docs is None else docs).items()
+            if k.startswith(head) and len(k) == len(head) + 10 and "why" in e and not stale(prod, e)}
+
+
 def load(cache=CACHE):
     """The entries of `cache`: see read_log."""
     return read_log(cache)[0]

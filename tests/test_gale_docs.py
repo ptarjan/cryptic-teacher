@@ -388,6 +388,12 @@ PRIZES = (["Beelzebub Prize Crossword No 6", "Independent on Sunday Crosswords"]
 check("the Independent on Sunday's Prize Crossword, not the Beelzebub or the Concise", [1] * 6,
       [gd.inda_prize_article(t) for t in PRIZES])
 check("nor a page with neither", None, gd.inda_prize_article(["Beelzebub Prize Crossword", "Concise Crossword", "Booker Prize"]))
+_m = gd.MATCHER["inda-prize"]
+check("the Sundays Gale lacks: missed by the finder in use now, of that kind", {"2003-01-05"},
+      gd.absent("INDA", "inda-prize", {"INDA/inda-prize/2003-01-05": {"kind": "inda-prize", "why": "x", "matcher": _m},
+                                       "INDA/inda-prize/2003-01-12": {"kind": "inda-prize", "why": "x", "matcher": _m - 1},
+                                       "INDA/inda-prize/1997-03-09": {"kind": "inda-prize", "doc": "FQ1", "matcher": _m},
+                                       "INDA/2003-01-19": {"why": "x", "matcher": gd.MATCHER["INDA"]}}))
 
 back = issue([("Births", 28, 1), ("Across", 28, 1), ("City", 2, 1), ("Sport", 26, 1)], 28)
 e = gd.page_guess("TGRH", D(1964, 2, 26), [back], {"TGRH/1964-02-19": {"doc": "X", "page": 26}})
