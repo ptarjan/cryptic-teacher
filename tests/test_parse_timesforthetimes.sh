@@ -1024,5 +1024,11 @@ check "a clue with no count takes the ordinary-case answer under it, the post's 
 check "one such line in a post of no such style is not an answer" "" \
   "$(run "<p>Down</p>$odd" | grep SBLOOD)"
 
+# Club 20203 types its answers in small letters with no dash after them; the
+# capitals that follow are wordplay.
+small='<p>Across</p><p>11. Old-fashioned lift (5)<br />hoise HOUSE (college) with the U made into I</p>'
+check "a small-letter answer ahead of capital wordplay is the answer" \
+  "11|across|HOISE|5|Old-fashioned lift (5)" "$(run "$small")"
+
 if [ "$fails" -gt 0 ]; then echo "$fails FAILURE(S)"; exit 1; fi
 echo "all checks passed"

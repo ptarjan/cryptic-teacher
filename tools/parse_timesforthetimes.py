@@ -740,6 +740,13 @@ def answer_read_harder(line, enum):
         return _by_enum(re.sub(r"[^A-Z]", "", plain.group(1).upper()), enum)
     lead = PROSE_LEAD.match(clean)
     prose = lead and re.findall(r"[a-z]+", lead.group(0).lower())
+    # One small-letter word of the count's own length ahead of capitals is the
+    # answer, and the capitals its wordplay: "hoise HOUSE (college) with...",
+    # "buchu BUNCH UP, deprived of N and P".
+    first_word = lead and lead.group(0).strip()
+    if (first_word and len(counts) == 1 and first_word.isalpha() and first_word.islower()
+            and len(first_word) == total and first_word not in WORDPLAY_WORDS | PROSE_WORDS):
+        return first_word.upper()
     if prose and ("definition" in prose or not set(prose) & WORDPLAY_WORDS):
         words, pos = [], lead.end()
         for n in counts:

@@ -889,6 +889,7 @@ def settle(grid, rec, vocab, lenient=False):
 MISSPELT = {
     (49822, 33, "down"): "IDEOLOGICAL",   # Jumbo 1756: (Iago cold lie)*, blogged IDEALOGICAL
     (56106, 5, "down"): "ANTEMERIDIEM",   # Jumbo 1798: (entered Miami)*, blogged MERIDIEN
+    (36340, 21, "across"): "THANATOGNOMONIC",   # Club 283: (not a coma nothing)*, blogged -MINIC
     ("fifteensquared-136915", 1, "down"): "PROSTATITIS",   # Azed 2482: blogged PROSTATISIS, 28 across TARANDS crosses its T
 }
 
