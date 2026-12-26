@@ -20,6 +20,9 @@
 //  10. A phone holding the home page from before app.js, its cache emptied,
 //      still gets every script it names; after the update the worker drops
 //      them, being named by no page.
+//  11. A phone holding the home page from before app.css and site.js starts
+//      offline on its own files, and the new names, not held yet, fall back to
+//      the old ones; one online launch holds the new files.
 //
 //     node tests/test_sw_shell_recovery.js
 "use strict";
@@ -281,6 +284,53 @@ const page = (v) => `<!doctype html><link rel="stylesheet" href="style.css?v=${v
     await h.message({ type: "precache", urls: [SCOPE + "style.css?v=bbbb", SCOPE + "app.js?v=bbbb"] });
     for (const u of named) assert(!(await shell.match(u)), "the update drops a file no page names: " + u);
     assert(await shell.match(SCOPE + "app.js?v=bbbb"), "and holds app.js");
+  }
+
+  // ---- 11. the home page from before app.css and site.js: it starts offline, then updates
+  {
+    const { outputs } = require("../tools/web_build.js");
+    const built = outputs(path.join(__dirname, ".."));
+    const before = ["style.css", "reader.js", "analytics.js", "appnav.js", "app.js"];
+    const after = ["app.css", "site.js", "app.js"];
+    const linked = (names, v) => `<!doctype html>` + names.map((f) => f.endsWith(".css")
+      ? `<link rel="stylesheet" href="${f}?v=${v}">` : `<script src="${f}?v=${v}"></script>`).join("");
+    const server = { "/": [linked(after, "bbbb"), "text/html"] };
+    for (const f of [...before, ...after]) {
+      assert(built[f], "the build writes " + f);
+      server["/" + f] = [built[f], f.endsWith(".css") ? "text/css" : "text/javascript"];
+    }
+    const h = harness(server);
+    const shell = await h.caches.open("ct-shell-1");
+    const hold = (url, body, type) => shell.put(new Request(url), new Response(body, { headers: { "content-type": type } }));
+    await hold(SCOPE, linked(before, "aaaa"), "text/html");
+    for (const f of before) await hold(SCOPE + f + "?v=aaaa", "old " + f, server["/" + f][1]);
+    h.setOnline(false);
+    const home = await (await h.request(SCOPE, "navigate")).text();
+    assert(home.includes('href="style.css?v=aaaa"'), "offline, the old home page opens");
+    for (const f of before) {
+      const res = await h.request(SCOPE + f + "?v=aaaa");
+      assert(res && (await res.text()) === "old " + f, "offline, with its own " + f);
+    }
+    // A new home page held before its files were fetched: the old names stand in.
+    await hold(SCOPE, linked(after, "bbbb"), "text/html");
+    for (const [name, was] of [["app.css", "style.css"], ["site.js", "appnav.js"]]) {
+      const res = await h.request(SCOPE + name + "?v=bbbb");
+      assert(res && (await res.text()) === "old " + was, "offline, " + name + " not held yet, " + was + " answers");
+    }
+    // Online again: the update fetches the new files, then drops the old.
+    await hold(SCOPE, linked(before, "aaaa"), "text/html");
+    h.setOnline(true);
+    await h.request(SCOPE, "navigate");
+    await new Promise((ok) => setTimeout(ok, 20));
+    await h.message({ type: "precache", urls: after.map((f) => SCOPE + f + "?v=bbbb") });
+    h.setOnline(false);
+    const fresh = await (await h.request(SCOPE, "navigate")).text();
+    assert(fresh === server["/"][0], "after one online launch the new home page is held");
+    for (const f of after) {
+      const res = await h.request(SCOPE + f + "?v=bbbb");
+      assert(res && (await res.text()) === built[f], "and " + f + " is held whole");
+    }
+    for (const f of before.slice(0, -1)) assert(!(await shell.match(SCOPE + f + "?v=aaaa")), "the update drops " + f);
   }
 
   if (fails.length) { console.log("FAIL\n  " + fails.join("\n  ")); process.exit(1); }

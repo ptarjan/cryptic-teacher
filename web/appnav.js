@@ -18,8 +18,8 @@
    bottom toolbar, and a second bar under Safari's would eat a phone's screen
    for controls the header already has.
 
-   Loaded in <head>, not deferred, by index.html (data-app) and every page
-   tools/build_seo_pages.py templates, so html.standalone and the room the bar
+   Loaded in <head>, not deferred, as the end of site.js, by index.html
+   (data-app) and every page tools/build_seo_pages.py templates, so html.standalone and the room the bar
    needs are set before the first paint and nothing moves when it arrives.
    tests/test_app_nav.js runs it. */
 (function () {

@@ -35,7 +35,7 @@ def moved_page(slug, target, title, body):
 
 def bare_head(title, canonical, extra=""):
     """The <head> of a page that only points somewhere else: a title, where
-    the content really is, and analytics.js behind reader.js, its gate. A page
+    the content really is, and site.js (analytics behind its gate). A page
     somebody reads (a which-paper choice) is counted like any other; a refresh
     that leaves at once never has a reader, so an old address shows up, if at
     all, as the referrer of the page it sends to. No social tags: the card a
@@ -44,8 +44,7 @@ def bare_head(title, canonical, extra=""):
             f"<title>{esc(title)}</title>\n"
             f'<link rel="canonical" href="{esc(canonical)}">\n'
             + extra
-            + f'<script src="{asset("reader.js")}"></script>\n'
-            + f'<script src="{asset("analytics.js")}"></script>\n</head>\n')
+            + f'<script src="{asset("site.js")}"></script>\n</head>\n')
 
 
 def legacy_ids(solved, ids):
@@ -144,8 +143,7 @@ def legacy_redirects(solved):
         yield puzzle_paths.PUZZLE_DIR / num / "index.html", relative_links(
             bare_head(title, f"{BASE}/puzzles/",
                       VIEWPORT + '\n'
-                      f'<link rel="stylesheet" href="{asset("style.css")}">\n'
-                      f'<script src="{asset("appnav.js")}"></script>\n')
+                      f'<link rel="stylesheet" href="{asset("site.css")}">\n')
             + '<body class="static-page">\n'
             + masthead([("Cryptic Teacher", "/"), ("Puzzles", "/puzzles/"),
                         (f"No {pretty}", "")])

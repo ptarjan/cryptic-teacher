@@ -49,7 +49,7 @@ def modules(text):
     out = subprocess.run(
         ["node", "-e",
          "process.stdout.write(JSON.stringify(require(process.argv[1]).encode(process.argv[2])))",
-         str(ROOT / "qr.js"), text],
+         str(ROOT / "web" / "qr.js"), text],
         capture_output=True, text=True)
     if out.returncode:
         sys.exit(f"qr.js failed on {len(text)} bytes: {out.stderr.strip()}")

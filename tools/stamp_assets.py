@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Cache-bust asset URLs with content hashes.
 
-GitHub Pages serves style.css/app.js with `cache-control: max-age=14400`, so a
+GitHub Pages serves app.css/app.js with `cache-control: max-age=14400`, so a
 phone can keep showing a four-hour-old stylesheet even after a reload. Rewriting
-the references as `style.css?v=<hash>` makes every deploy a new URL, so changes
+the references as `app.css?v=<hash>` makes every deploy a new URL, so changes
 show up on the next load with no hard refresh.
 
 The social card is an asset like any other: Discord, Slack, iMessage and
@@ -13,7 +13,7 @@ page is stamped, and `--check` sweeps the generated pages too: an unstamped
 reference is a fix that will not reach anyone who has already seen the old one.
 
 Stamping happens at build time, not in the repository. The committed
-index.html carries bare `app.js` / `style.css` references: a hash written into a
+index.html carries bare `app.js` / `app.css` references: a hash written into a
 tracked file changes on every commit that touches an asset, which is pure churn
 and the one thing the nightly job's rebase conflicts in. The deploy workflow
 runs this script on its own checkout, so what ships is stamped and what is
@@ -38,8 +38,8 @@ INDEX_HTML = ROOT / "index.html"
 SITE = "https://cryptic.paultarjan.com/"
 # The generated pages write these as absolute URLs and index.html as relative
 # ones; both forms are stamped, so the same file is one cache entry either way.
-ASSETS = ["style.css", "app.js",
-          "reader.js", "analytics.js", "landing.js", "appnav.js", "abbreviations.js", "qr.js", "quotes.js", "idx.js", "sync/merge.js",
+ASSETS = ["app.css", "site.css", "app.js",
+          "site.js", "landing.js", "abbreviations.js", "qr.js", "quotes.js", "idx.js", "sync/merge.js",
           "sync/events.js",
           "og.png", "favicon.svg", "favicon.ico", "apple-touch-icon.png"]
 
@@ -61,10 +61,11 @@ def _build_app():
 # The gitignored assets a pure function of tracked files builds, so stamping a
 # checkout that has never built one builds it instead of stopping: a fresh
 # worktree has no abbreviations.js.
-BUILDERS = {"abbreviations.js": _build_abbreviations, "app.js": _build_app}
-#: Built again even when on disk: a copy left from before an edit to web/app/
+WEB_BUILT = {"app.css", "site.css", "app.js", "site.js", "landing.js", "qr.js"}   # tools/web_build.js
+BUILDERS = {"abbreviations.js": _build_abbreviations, **dict.fromkeys(WEB_BUILT, _build_app)}
+#: Built again even when on disk: a copy left from before an edit to web/
 #: would be stamped, and waited for, as the current one.
-REBUILT = {"app.js"}
+REBUILT = WEB_BUILT
 
 
 def digest(rel):

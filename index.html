@@ -44,7 +44,7 @@
  "author":{"@type":"Person","name":"Paul Tarjan","url":"https://paultarjan.com/"}}
 </script>
 
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="app.css">
 <!-- Booting: the 2 MB puzzle index and app.js parse before the grid can draw,
      and meanwhile #app is hidden, so the page was the header, the answers list
      for crawlers and the footer ("I see the big footer waiting", Paul, 10-24).
@@ -66,11 +66,9 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 </script>
 <!-- Not deferred: app.js reports its milestones through gtag, and a deferred
      script runs after the parser-blocking one at the end of the body, so the
-     first events of a session would find no gtag to call. reader.js first:
-     it is the gate analytics.js and every counter wait on. -->
-<script src="reader.js"></script>
-<script src="analytics.js"></script>
-<script src="appnav.js" data-app></script>
+     first events of a session would find no gtag to call. site.js is the reader
+     gate, analytics and the home-screen app's tab bar (web/). -->
+<script src="site.js" data-app></script>
 <!-- Merge rules, shared verbatim with the sync Worker so the two ends cannot
      drift apart on what "merge" means. -->
 <script src="sync/merge.js"></script>
@@ -275,7 +273,7 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 
 <!-- Boot skeleton: the same boxes as #app below (title row, grid, hint
      panel, the two clue lists), in the same layout classes, so the real puzzle
-     replaces it without the page moving. Sized in style.css (.bg-*). -->
+     replaces it without the page moving. Sized in web/app.css (.bg-*). -->
 <div id="boot-grid" aria-hidden="true">
   <div class="bg-title"></div>
   <div class="layout">

@@ -2,7 +2,7 @@
   export const $ = (id) => document.getElementById(id);
   // Where the current clue lives. CLUE_PHONE_MQ: pinned (sticky) above the grid.
   // PIN_CLUE_MQ: every layout whose page scrolls, so the clue is moved out of the
-  // panel. Must match the @media rules in style.css exactly.
+  // panel. Must match the @media rules in web/app.css exactly.
   export const CLUE_PHONE_MQ = "(max-width: 700px)";
   export const PIN_CLUE_MQ = CLUE_PHONE_MQ + ", ((max-width: 1079px) or (pointer: coarse)) and (not ((min-width: 1280px) and (min-aspect-ratio: 13/10) and (min-height: 560px)))";
   // A phone's grid is short, so the row sits above it, a thumb's reach from the

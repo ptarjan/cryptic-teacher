@@ -8,6 +8,8 @@
 //   4. The deploy's index.html has no comments and the same inline code.
 //   5. app.js needs nothing newer than ES2018.
 //   6. A module that breaks a rule of tools/app_rules.js is refused.
+//   7. Each stylesheet is its sources but for comments and whitespace, and
+//      site.js and the other scripts have their sources' tokens.
 //
 //     node tests/test_web_build.js
 "use strict";
@@ -16,7 +18,8 @@ const os = require("os");
 const path = require("path");
 const acorn = require("../tools/vendor/acorn.js");
 const app = require("../tools/app_src.js");
-const { RETIRED, outputs, stripHtml } = require("../tools/web_build.js");
+const { RETIRED, SCRIPTS, SITE_JS, outputs, stripHtml } = require("../tools/web_build.js");
+const css = require("../tools/css_src.js");
 const { faults } = require("../tools/app_rules.js");
 const { boot } = require("../tools/fake_dom.js");
 
@@ -105,5 +108,18 @@ for (const [want, a, b] of RULES) {
 const [first, ...rest] = app.modules(ROOT);
 check(!faults([first, ...rest]).length && faults([...rest, first]).some((f) => f.includes("before web/app/state.js has set it")),
   "the app's own modules keep the rules, and not in another order");
+
+// Strings, comments and runs of whitespace, read in one pass, so a "/*" in a string is the string's.
+const plainCss = (text) => text.replace(/("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|(?:\/\*[\s\S]*?\*\/|\s)+/g,
+  (m, string) => string || " ").trim();
+for (const [name, files] of [...Object.entries(css.SHEETS), ["style.css", css.ALL]]) {
+  const src = css.read(ROOT, files);
+  check(plainCss(built[name]) === plainCss(src), name + " is " + files.join(" + ") + " but for comments and whitespace");
+  check(!built[name].includes("/*") && built[name].length < src.length * 0.8,
+    "and its comments are gone: " + built[name].length + " of " + src.length);
+}
+const web = (name) => fs.readFileSync(path.join(ROOT, "web", name), "utf8");
+for (const name of SCRIPTS) check(same(tokens(web(name)), tokens(built[name])), name + " has its source's tokens and line breaks");
+check(same(tokens(SITE_JS.map(web).join("\n")), tokens(built["site.js"])), "site.js is " + SITE_JS.join(", ") + " in that order");
 
 process.exit(fails.length ? 1 : 0);

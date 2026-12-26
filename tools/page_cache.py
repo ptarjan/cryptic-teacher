@@ -129,8 +129,12 @@ TOOLS_PY = re.compile(r"tools/[^/]+\.py")
 #: page_reuse.reuse_page() compares and rewrites, never from the file's
 #: bytes. So they are not in the build-wide key: a stylesheet edit re-stamps
 #: the stored pages in place instead of rendering all of them again.
-LINKED_ONLY = {"style.css", "reader.js", "analytics.js", "appnav.js", "landing.js", "og.png",
-               "favicon.svg", "favicon.ico", "apple-touch-icon.png"}
+#: The web/ sources they are built from are listed too: a file name the code
+#: names matches any path that ends in it.
+LINKED_ONLY = {"site.css", "site.js", "landing.js", "og.png",
+               "favicon.svg", "favicon.ico", "apple-touch-icon.png",
+               "web/shared.css", "web/site.css", "web/reader.js", "web/analytics.js", "web/appnav.js",
+               "web/landing.js"}
 
 
 def _per_page(path):

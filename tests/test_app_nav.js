@@ -15,7 +15,7 @@ const path = require("path");
 const vm = require("vm");
 
 const ROOT = path.resolve(__dirname, "..");
-const SRC = fs.readFileSync(path.join(ROOT, "appnav.js"), "utf8");
+const SRC = fs.readFileSync(path.join(ROOT, "web/appnav.js"), "utf8");
 const ORIGIN = "https://cryptic.paultarjan.com";
 const { noted: assert, fails } = require("./_check.js");
 
@@ -60,7 +60,7 @@ function run({ page = "/learn/", referrer = "", standalone = true, iosFlag = fal
     byId[btn.id] = btn;
   });
   const script = new El("script");
-  script.src = ORIGIN + "/appnav.js?v=abc";
+  script.src = ORIGIN + "/site.js?v=abc";
   if (app) script.setAttribute("data-app", "");
   const store = (init) => ({ data: { ...init }, getItem(k) { return k in this.data ? this.data[k] : null; },
     setItem(k, v) { this.data[k] = String(v); } });
@@ -169,13 +169,14 @@ assert(run({ last: null }).tab("puzzle").href === ORIGIN + "/", "with no ct:last
 {
   const index = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
   const headPart = index.slice(0, index.indexOf("</head>"));
-  assert(/<script src="appnav\.js(\?v=[0-9a-f]+)?" data-app><\/script>/.test(headPart),
-    "index.html loads appnav.js with data-app in its <head>");
+  assert(/<script src="site\.js(\?v=[0-9a-f]+)?" data-app><\/script>/.test(headPart),
+    "index.html loads site.js with data-app in its <head>");
   const seo = require("../tools/builder_src").read(ROOT);
-  const n = (seo.match(/<script src="\{asset\("appnav\.js"\)\}"><\/script>/g) || []).length;
-  assert(n >= 2, `the page builder loads appnav.js in head() and the which-paper page (found ${n})`);
-  assert(!/defer|async/.test((seo.match(/.*asset\("appnav\.js"\).*/g) || []).join("")),
-    "appnav.js is not deferred: html.standalone must be set before the first paint");
+  const n = (seo.match(/<script src="\{asset\("site\.js"\)\}"><\/script>/g) || []).length;
+  assert(n >= 2, `the page builder loads site.js in head() and in the redirect pages' head (found ${n})`);
+  assert(!/defer|async/.test((seo.match(/.*asset\("site\.js"\).*/g) || []).join("")),
+    "site.js is not deferred: html.standalone must be set before the first paint");
+  assert(require("../tools/web_build").SITE_JS.includes("appnav.js"), "site.js holds appnav.js");
   const appJs = require("../tools/app_src").read(ROOT);
   assert(!/href="learn\//.test(appJs),
     "app.js writes no relative learn/ link: under /puzzles/<id>/ it resolves to /puzzles/<id>/learn/");
@@ -198,7 +199,7 @@ assert(run({ last: null }).tab("puzzle").href === ORIGIN + "/", "with no ct:last
     "every viewport the page builder writes has viewport-fit=cover, the same as the app's");
   const man = JSON.parse(fs.readFileSync(path.join(ROOT, "site.webmanifest"), "utf8"));
   assert(man.display === "standalone" && man.start_url === "./" && man.scope === "./", "manifest is standalone, start_url and scope the site root");
-  const css = fs.readFileSync(path.join(ROOT, "style.css"), "utf8");
+  const css = require("../tools/css_src").read(ROOT);
   assert(/\.tabbar a \{[^}]*touch-action: manipulation/.test(css), "tab links drop the tap delay");
   assert(!/\.tabbar a\.pressed/.test(css) && /\.tabbar a:active[^}]*background: none/.test(css), "tab links have no pressed pill");
   assert(/@view-transition \{ navigation: auto; \}/.test(css), "cross-document view transition is on");

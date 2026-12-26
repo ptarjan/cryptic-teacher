@@ -382,7 +382,7 @@ import {
   // One mark therefore arrives as a piece per word and a piece per space, and
   // the pieces have to paint as ONE band across the run: a pill's padding and
   // rounding on each piece would draw a bead per word. The pieces say which of
-  // them are the run's two ends (markUp's `edges`) and style.css does the rest —
+  // them are the run's two ends (markUp's `edges`) and web/app.css does the rest —
   // see `.guess-clue mark`.
   //
   // Called with no ask (rung not being asked right now) it still wraps every

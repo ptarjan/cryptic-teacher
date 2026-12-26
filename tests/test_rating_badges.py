@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # A difficulty or enjoyment label is drawn by ONE helper per language (rating_badge()
 # in tools/page_badges.py, ratingBadge() in badges.js) and nowhere else, so the
-# pages and the app cannot drift; each label has one colour variable in style.css that
+# pages and the app cannot drift; each label has one colour variable in the stylesheets that
 # the badge, the charts' bars and their keys all read; and every label has a page.
 #
 #     python3 tests/test_rating_badges.py
@@ -34,7 +34,7 @@ for kind, words in (("diff", [b.lower() for _, b in D.BANDS]), ("joy", list(E.BA
                                     and plain == f'<span class="badge {kind} {kind}-{w}">{w}</span>')
 got["NO_LABEL_NO_BADGE"] = B.rating_badge("joy", None) == "" and B.joy_badge(None) == ""
 
-css = (root / "style.css").read_text(encoding="utf-8")
+css = "".join((root / "web" / f"{n}.css").read_text(encoding="utf-8") for n in ("shared", "app", "site"))
 for kind, words in (("diff", [b.lower() for _, b in D.BANDS]), ("joy", list(E.BANDS))):
     for w in words:
         var = f"--{kind}-{w}"

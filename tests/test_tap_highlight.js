@@ -3,7 +3,7 @@
    Tapping a box selects it (.cur), drawn like the grid cursor. */
 "use strict";
 const fs = require("fs");
-const css = fs.readFileSync(__dirname + "/../style.css", "utf8");
+const css = require("../tools/css_src").read(__dirname + "/..");
 const { plain: check, fails } = require("./_check.js");
 const hoverOnly = (sel) => new RegExp("@media \\(hover: hover\\) \\{ " + sel.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ":hover \\{").test(css);
 check(hoverOnly(".pat-box"), ".pat-box:hover only under (hover: hover)");

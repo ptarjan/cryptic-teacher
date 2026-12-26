@@ -83,7 +83,7 @@ const { OLDEST, OWED, ROOT, assert, ciCache, corpus, fs, inSlice, openId, path, 
      "globe & mail") overrun anyway, which is nine checkboxes wearing pills at
      four different widths. Asserted on the cancelling rule, because the floor
      itself is right where it lives and must stay. */
-  const chipCss = fs.readFileSync(path.join(ROOT, "style.css"), "utf8");
+  const chipCss = require("../css_src.js").read(ROOT);
   const seriesFloor = (chipCss.match(/\.badge\.series\s*\{[^}]*\}/) || [""])[0];
   assert(/min-width:\s*[1-9]/.test(seriesFloor),
     "the series pill still carries a width floor for the picker's column: "

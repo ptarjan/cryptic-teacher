@@ -1,4 +1,4 @@
-/* Stacking order lives in one place: the --z-* layers in style.css :root.
+/* Stacking order lives in one place: the --z-* layers in web/shared.css :root.
 
    Every z-index is a named layer, or 0-2 for ordering inside one component; no
    script sets a z-index of its own. Layers keep their order (strip under the
@@ -9,7 +9,7 @@ const path = require("path");
 const root = path.join(__dirname, "..");
 const { plain: check, fails } = require("./_check.js");
 
-const css = fs.readFileSync(path.join(root, "style.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+const css = require("../tools/css_src").read(root).replace(/\/\*[\s\S]*?\*\//g, "");
 const layers = {};
 for (const m of css.matchAll(/--z-([a-z-]+):\s*(\d+)/g)) layers[m[1]] = Number(m[2]);
 const used = [...css.matchAll(/z-index:\s*([^;}]+)/g)].map((m) => m[1].trim());

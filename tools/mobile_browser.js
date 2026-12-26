@@ -52,7 +52,7 @@ async function withPhone(body) {
     let rel = decodeURIComponent(req.url.split("?")[0].split("#")[0]);
     if (rel.endsWith("/")) rel += "index.html";
     if (Object.hasOwn(app, rel.slice(1))) {
-      res.writeHead(200, { "content-type": TYPES[".js"] });
+      res.writeHead(200, { "content-type": TYPES[path.extname(rel)] });
       res.end(app[rel.slice(1)]);
       return;
     }

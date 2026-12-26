@@ -72,7 +72,7 @@ const { APP_BLOCKS, ROOT, assert, clueText, defTexts, dismissNext, docListeners,
   let html = panelHTML();
   // "guess-clue" alone does not tell asking apart from resting — the clue's
   // words are chip-wrapped in both states, so the box never resizes
-  // switching between them (see .gw.still in style.css). "ask" is the class
+  // switching between them (see .gw.still in web/app.css). "ask" is the class
   // that only the actually-asking form carries.
   assert(html.includes("guess-clue ask"), "the definition rung asks before it tells: " + html);
   // A handed-over step is a note (#hint-note-<key>); the question carries the
@@ -162,7 +162,7 @@ const { APP_BLOCKS, ROOT, assert, clueText, defTexts, dismissNext, docListeners,
     "the definition is highlighted once the rung is up");
   // And it is highlighted as one band. The picker prints the clue a word at a
   // time, so a run arrives as a piece per word and a piece per space; the pieces
-  // may differ only at the run's two ENDS, which is what style.css rounds off.
+  // may differ only at the run's two ENDS, which is what web/app.css rounds off.
   // An unmarked character anywhere between the first piece and the last is a
   // gap the band cannot cross.
   {

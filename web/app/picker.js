@@ -397,7 +397,7 @@ import { isOffline, offlineFiles, offlineHas, offlineList, offlineRefresh, probe
     const title = isDateNumbered(p) ? DATE_NUMBERED[p.series] : displayNumber(p);
     const btn = document.createElement("button");
     // Order here is the grid's, not the eye's: the badges are markup-last but
-    // render on their own second line (see .p-tags in style.css). Progress
+    // render on their own second line (see .p-tags in web/app.css). Progress
     // sits with them because it is a status like they are, and because
     // gluing it onto the date made the one nowrap element in the row long
     // enough to shove everything else off the line.
@@ -540,7 +540,7 @@ import { isOffline, offlineFiles, offlineHas, offlineList, offlineRefresh, probe
       // panel-height away, rather than after the scroll has already hit the end.
       //
       // Against the PANEL, not the viewport. The panel is the scroller — see
-      // `.panel { max-height: 70vh; overflow: auto }` in style.css — and a
+      // `.panel { max-height: 70vh; overflow: auto }` in web/app.css — and a
       // rootMargin only grows the root's own rectangle: with the default root
       // the margin would be applied to the window and then clipped back by the
       // panel it is inside, so the lookahead would silently be no lookahead and
@@ -553,7 +553,7 @@ import { isOffline, offlineFiles, offlineHas, offlineList, offlineRefresh, probe
     drawMore();
   }
   // The panels all live in one slot — same corner, same z-index, see .panel in
-  // style.css — so two open at once is two panels drawn on top of each other,
+  // web/app.css — so two open at once is two panels drawn on top of each other,
   // and the DOM order decides which one you see. The picker is last in
   // index.html, so pressing Sync with the picker up opened the sync panel
   // underneath it, and the button would look broken.

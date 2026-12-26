@@ -1,22 +1,27 @@
 #!/usr/bin/env node
-// Builds the app the site ships: web/app/ joined in order (tools/app_src.js) into one classic script with the
-// comments removed, written to app.js at the root (git-ignored; tools/stamp_assets.py runs this).
+// Builds what the site ships from web/, at the root (all git-ignored; tools/stamp_assets.py runs this):
+// web/app/ joined in order (tools/app_src.js) into one classic script, the two stylesheets (tools/css_src.js),
+// site.js (reader, analytics, appnav) and the other small scripts, all with the comments removed.
 //
-//     node tools/web_build.js                  # app.js and the retired names, at the root
+//     node tools/web_build.js                  # everything, and the retired names, at the root
 //     node tools/web_build.js --html FILE      # remove the comments from a page, in place (the deploy)
 //
-// The retired names are what a page cached from before app.js still asks for: it loads the seven in this order,
-// so the last holds the whole app and the other six are empty.
+// The retired names are what a page cached from before still asks for. From before app.js: it loads the seven
+// in this order, so the last holds the whole app and the other six are empty. From before site.js, app.css and
+// site.css: reader.js, analytics.js, appnav.js, and a style.css with both sheets' rules.
 "use strict";
 const fs = require("fs");
 const path = require("path");
 const acorn = require("./vendor/acorn.js");
 const app = require("./app_src.js");
+const css = require("./css_src.js");
 const { faults } = require("./app_rules.js");
 
 const ROOT = path.join(__dirname, "..");
 const RETIRED = ["app-core.js", "app-view.js", "app-play.js", "app-teach.js", "app-paint.js", "app-picker.js",
                  "app-boot.js"];
+const SITE_JS = ["reader.js", "analytics.js", "appnav.js"];   // site.js, in this order; each also a retired name
+const SCRIPTS = [...SITE_JS, "landing.js", "qr.js", "inflate.js"];   // web/<name> -> <name>
 
 /* `code` without its comments and indentation. Only what lies between two tokens is rewritten, so strings and
    templates are untouched; a gap that held a line break keeps one, so semicolon insertion reads it as before. */
@@ -33,11 +38,18 @@ function strip(code) {
   return out + "\n";
 }
 
+const COMMENT_OR_STRING = /("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|\/\*[\s\S]*?\*\//g;
+const uncomment = (text) => text.replace(COMMENT_OR_STRING, (m, string) => string || " ");
+
+/* A stylesheet without its comments, indentation and blank lines. */
+function stripCss(text) {
+  return uncomment(text).split("\n").map((line) => line.trim()).filter(Boolean).join("\n") + "\n";
+}
+
 /* An inline script or style element without its comments; data and empty scripts stay as they are. */
 function stripElement([all, open, tag, attrs, body, close]) {
   if (tag === "style") {
-    return open + body.replace(/("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|\/\*[\s\S]*?\*\//g,
-      (m, string) => string || " ") + close;
+    return open + uncomment(body) + close;
   }
   const type = (attrs.match(/\btype="([^"]*)"/) || [])[1];
   if (!body.trim() || (type && type !== "text/javascript")) return all;
@@ -61,6 +73,11 @@ function outputs(root) {
   if (wrong.length) throw new Error("web/app/ breaks a module rule:\n  " + wrong.join("\n  "));
   const built = strip(app.read(root));
   const out = { "app.js": built };
+  const script = {};
+  for (const name of SCRIPTS) out[name] = script[name] = strip(fs.readFileSync(path.join(root, "web", name), "utf8"));
+  out["site.js"] = SITE_JS.map((name) => script[name]).join("");
+  for (const [name, files] of Object.entries(css.SHEETS)) out[name] = stripCss(css.read(root, files));
+  out["style.css"] = stripCss(css.read(root));
   for (const name of RETIRED) out[name] = name === RETIRED[RETIRED.length - 1] ? built : "";
   return out;
 }
@@ -82,4 +99,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { RETIRED, outputs, strip, stripHtml };
+module.exports = { RETIRED, SCRIPTS, SITE_JS, outputs, strip, stripCss, stripHtml };

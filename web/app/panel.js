@@ -436,7 +436,7 @@ import {
     $("hint-clue").classList.toggle("marks-new", markSig !== lastMarkSig);
     lastMarkSig = markSig;
     const clueWrote = setHTML($("hint-clue"), clueLine);
-    // Only for the reveal flash (see .hint-clue.picking in style.css) — the
+    // Only for the reveal flash (see .hint-clue.picking in web/app.css) — the
     // clue's own size is fixed regardless of which form is in it, so this
     // class carries no metric that setHTML's markup comparison would need to
     // catch. Set on the element rather than baked into the markup, or the

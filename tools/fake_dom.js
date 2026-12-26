@@ -629,7 +629,7 @@ function bootApp(opts) {
   // reader.js, the gate every count waits on (window.CTReader). Loaded after the
   // fake clock above, as the page loads it before app.js, so its dwell timer is
   // one flushTimers can reach.
-  new Function("window", "document", "navigator", fs.readFileSync(path.join(ROOT, "reader.js"), "utf8"))(
+  new Function("window", "document", "navigator", fs.readFileSync(path.join(ROOT, "web/reader.js"), "utf8"))(
     global.window, document, navigator);
   // idx.js the same way: the progressive index's decoder, which app.js's
   // loadShards calls (window.ctIdx) to turn a fetched shard back into rows.

@@ -1,194 +1,14 @@
-/* Cryptic Teacher — no frameworks, light & dark friendly. */
+/* The app's own rules, after web/shared.css in app.css (tools/web_build.js). */
 
-:root {
-  /* Stacking layers, lowest to highest. Every z-index above 2 in this file and
-     in script names one of these, so the order is read here and nowhere else.
-     0-2 stay literal: they order things inside one component. */
-  --z-strip: 4;          /* the status-bar strip behind the clock */
-  --z-sticky: 5;         /* the pinned clue row */
-  --z-popover: 30;       /* menus and the panels under the header */
-  --z-page-panel: 40;    /* picker/stats as a tab page (standalone) */
-  --z-scrim: 50;         /* the tour's dimmer, and a deleted tile fading */
-  --z-tabbar: 55;
-  --z-toast: 60;         /* toasts and the welcome dialog */
-  --z-celebration: 70;   /* the firework canvas */
-  --z-update: 80;        /* the "updated, tap to reload" pill: over everything */
-  --bg: #faf9f6;
-  --fg: #1a1a1a;
-  --muted: #6b6b6b;
-  --card: #ffffff;
-  --line: #ddd8ce;
-  --accent: #14608a;
-  --accent-soft: #d9ecf7;
-  --sel: #ffd75e;
-  --wrong: #c8322b;
-  --ok: #2b7a3d;
-  --def-bg: #cdeccd;
-  --def-fg: #14501f;
-  --ind-bg: #f6d9f0;
-  --ind-fg: #7a1d66;
-  --typ-bg: #f7e6c8;
-  --typ-fg: #7a4a00;
-  --sol-bg: #e4dcf8;      /* Solution step: violet, 8.2:1 */
-  --sol-fg: #44278f;
-  --ltr-bg: #d3efea;      /* Letters tab: teal, 7.7:1 */
-  --ltr-fg: #0a5049;
-  /* Row badges get their own palette, deliberately not the hint-rung one above.
-     See the .badge block for what each colour is allowed to mean. */
-  --badge-cov-bg: #d5e9f5;   /* we have written hints for this puzzle */
-  --badge-cov-fg: #0f4d6f;
-  --badge-none-bg: #e7e3db;  /* we haven't; hints via a blog, or answers only */
-  --badge-none-fg: #5b564d;
-  --badge-series-bg: #e9def5; /* which crossword this is */
-  --badge-series-fg: #543a75;
-  /* One motion language for the hint panel. Everything in there is an entrance —
-     a mark arriving on the clue, a verdict arriving under it, the graded clue
-     travelling up to the rung it judged — and an entrance is one duration and
-     one curve or it is several panels pretending to be one. Five durations
-     between .32s and .45s and two different curves said nothing that one of
-     each does not — animation should read as one consistent language across the
-     hint panel. */
-  --mo-in: .36s;
-  --mo-ease: cubic-bezier(.2, .7, .3, 1);
-  /* The one thing in the panel that is not an entrance: a flash that says a line
-     has become tappable. Longer than an entrance because nothing arrived and
-     there is nothing to read — it has to be caught out of the corner of an eye
-     that is looking somewhere else — but on the same curve, so it belongs to
-     the same panel. Two words in the vocabulary, not seven loose numbers. */
-  --mo-pulse: .9s;
-  /* The three shells. Their own tokens rather than the badge backgrounds they
-     used to borrow: --ind-bg and --def-bg are made to sit BEHIND text, so on
-     the white card they came out at 1.3:1 — a 4px dot nobody has ever seen.
-     These are the same three hues at a strength that reads as a spark against
-     --card, which is the only thing they are ever drawn on. */
-  --burst-1: #d4568f;
-  --burst-2: #2e9e5b;
-  --burst-3: #2b7fb8;
-  /* The clue's leading and the size of the target a finger aims at in it are
-     ONE number. Every word of the clue is an inline-block chip (.gw) in every
-     state, and an inline-block's margin box is the FLOOR of the line box: a
-     line-height below the chip's own height is silently ignored, so the chip's
-     box is the gap between two lines of a clue that wrapped — and three
-     quarters of the corpus wraps at 1.3rem on a phone. Making the chip
-     thumb-sized therefore double-spaces the clue for the solver who is only
-     reading it, and no line-height can take that back. So the two are declared
-     together, here, once, for .hint-clue and .guess-clue both: --gw-box is the
-     target, --gw-line adds the only separation the reader gets between one
-     line's dashed boxes and the next's. In em, so the sum follows the clue
-     whatever size it is set at. */
-  --gw-box: calc(1.35em + 4px);   /* .gw: 1.35em of text, +1px padding +1px border a side */
-  --gw-line: calc(var(--gw-box) + 4px);
-  /* How far a mark's colour is painted past its own glyphs. Paint, not layout:
-     an inline box's vertical padding does not raise the line it sits on, and
-     the horizontal padding below is handed straight back as margin, so this
-     grows every coloured band on the page without moving one word of a clue.
-     It stops short of the .gw border it paints under — 1.6px of half-leading
-     plus the chip's own 1px of padding — so a banded word inside the picker
-     keeps its hairline box. Turn it up here, once, for every mark there is. */
-  --band-pad: 2px;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #171a1e;
-    --fg: #e8e6e1;
-    --muted: #9a9891;
-    --card: #21252b;
-    --line: #3a3f47;
-    --accent: #6db3d9;
-    --accent-soft: #253c4a;
-    --sel: #b98d00;
-    --wrong: #e06058;
-    --ok: #6dc282;
-    --def-bg: #234a2b;
-    --def-fg: #b9e4bf;
-    --ind-bg: #4a2342;
-    --ind-fg: #eab8de;
-    --typ-bg: #4a3a1c;
-    --typ-fg: #f0d29a;
-    --sol-bg: #33285c;
-    --sol-fg: #d3c8f8;
-    --ltr-bg: #1c4440;
-    --ltr-fg: #a8e2d8;
-    --badge-cov-bg: #1e3f52;
-    --badge-cov-fg: #a4d6ef;
-    --badge-none-bg: #2c3138;
-    --badge-none-fg: #a6a49c;
-    --badge-series-bg: #3a2b4d;
-    --badge-series-fg: #dcc4f2;
-    /* Brighter than their light-mode twins, not darker: a spark is a light
-       source, and on the dark card (#21252b) these land around 7:1. Dark mode
-       is the case that has to work — it is what the reports come from. */
-    --burst-1: #ff9ad8;
-    --burst-2: #86e6a0;
-    --burst-3: #93d4ff;
-  }
-}
-
-* { box-sizing: border-box; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
-html, body { margin: 0; padding: 0; }
-/* Every page is viewport-fit=cover under a translucent status bar, so a page
-   that scrolls passes under the status bar. This paints that strip over, so
-   nothing shows through behind the clock; it is zero-height wherever there is
-   no inset (and the wide frame, which does not scroll, never notices it). */
-body::before {
-  content: ""; position: fixed; left: 0; right: 0; top: 0; z-index: var(--z-strip);
-  height: env(safe-area-inset-top, 0px); background: var(--bg); pointer-events: none;
-}
-body {
-  background: var(--bg);
-  color: var(--fg);
-  font: 16px/1.5 Georgia, "Times New Roman", serif;
-  /* Every page is viewport-fit=cover (for the tab bar's home-indicator inset),
-     so the page reaches under the status bar on top and the notch at the sides
-     in landscape: keep text clear of both, or the header sits blurred under the
-     iPhone status bar. */
-  padding: env(safe-area-inset-top, 0px) max(16px, env(safe-area-inset-right, 0px)) 48px max(16px, env(safe-area-inset-left, 0px));
-  max-width: 1180px;
-  margin: 0 auto;
-}
-h1, h2, h3, .tool, .ghost, .badge, #scorebar, #streak, .clue-num {
-  font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
-}
-
-/* There was no base link rule at all, so every link the stylesheet didn't name
-   individually — the whole crawl index at the foot of the page, the footer —
-   fell through to the browser default: #0000EE blue, and #551A8B purple once
-   visited. Against a warm off-white the pair look like a 1997 directory, and
-   the purple made a read archive page look broken rather than read. One accent
-   colour instead, visited included, with the underline saved for hover so a
-   long list of puzzle numbers reads as a list and not as a rash. */
-a { color: var(--accent); text-decoration: none; }
-a:visited { color: var(--accent); }
-a:hover, a:focus-visible { text-decoration: underline; }
-
-header {
-  display: flex; flex-wrap: wrap; gap: 12px;
-  align-items: baseline; justify-content: space-between;
-  padding: 18px 0 10px; border-bottom: 2px solid var(--fg);
-}
-h1 { font-size: 1.6rem; margin: 0; letter-spacing: .5px; }
-.tagline { margin: 0; color: var(--muted); font-style: italic; }
 .header-controls { display: flex; gap: 8px; }
-
-/* The lesson is a page, so its control is a link and not a button — and it
-   still has to sit in the header row looking like the two beside it. */
-button, a.ghost {
-  cursor: pointer; border-radius: 6px; font-size: .9rem;
-  border: 1px solid var(--line); background: var(--card); color: var(--fg);
-  padding: 6px 12px;
-}
-button:hover, a.ghost:hover { border-color: var(--accent); }
 .ghost { background: transparent; }
 a.ghost { text-decoration: none; display: inline-block; background: transparent; }
 /* a.ghost outranks the bare .ghost rule above, so without this the Learn link
    kept the card fill its button siblings drop, and showed an underline. */
 a.ghost:visited { color: var(--fg); }
 a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
-.small { padding: 2px 8px; }
 .tool { font-size: .8rem; padding: 4px 10px; }
 .tool.danger:hover { border-color: var(--wrong); color: var(--wrong); }
-button:disabled { opacity: .45; cursor: default; }
-button:disabled:hover { border-color: var(--line); }
 
 /* A phone-width header has no room next to the four controls for the brand
    row too, so the controls get their own line — but that line still has to
@@ -204,9 +24,6 @@ button:disabled:hover { border-color: var(--line); }
   }
 }
 
-.hidden { display: none !important; }
-.muted { color: var(--muted); }
-
 /* ---------- picker ---------- */
 .panel {
   position: absolute; z-index: var(--z-popover); right: 16px; top: 64px;
@@ -219,7 +36,6 @@ button:disabled:hover { border-color: var(--line); }
   box-shadow: 0 10px 30px rgba(0,0,0,.25); padding: 12px 14px;
 }
 .panel-head { display: flex; justify-content: space-between; align-items: center; }
-.small-note { font-size: .82rem; }
 /* The filter box is the picker's navigation, not a nicety: the collection grows
    by a puzzle a night and the panel is 70vh tall, so scrolling stopped being a
    way to find anything at around thirty rows. Full width and first in the panel
@@ -250,24 +66,6 @@ button:disabled:hover { border-color: var(--line); }
 @media (hover: hover) { #picker-list button:hover { background: var(--accent-soft); } }
 #picker-list .p-num { min-width: 4.6em; }
 #picker-list li.current button { background: var(--accent-soft); }
-
-/* A puzzle row carries four things — number, paper and setter (one chip),
-   difficulty, hint badge, date — and they have never fitted across the 430px
-   picker panel. Laid out as one flex line they didn't overflow visibly;
-   instead the setter and the date wrapped inside their own boxes, so every row
-   came out a different height and the list read as rubble. The setter lives in
-   the paper's chip, not on the number's line, so a paper that prints none
-   leaves no empty slot. Two rows of grid instead: the number and the date
-   are pinned to opposite corners of the top line and the badges get a line of
-   their own, which holds its shape at any width rather than degrading into
-   whatever the text happened to do. */
-#picker-list button, .s-index a {
-  grid-template-columns: auto 1fr auto;
-  gap: 2px 10px; align-items: baseline;
-}
-.p-num { font-weight: 700; grid-column: 1; white-space: nowrap; }
-.p-meta { grid-column: 3; justify-self: end; white-space: nowrap; color: var(--muted); font-size: .8rem; }
-.p-tags { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .p-prog { color: var(--muted); font-size: .78rem; }
 /* Offline: a puzzle this device does not hold. */
 #picker-list li.no-offline button { opacity: .45; }
@@ -280,67 +78,6 @@ button:disabled:hover { border-color: var(--line); }
    the only green in the row, and green already means "right" everywhere else
    in the app (a checked letter, a solved clue in the list). */
 .p-prog.done { color: var(--ok); font-weight: 600; }
-/* No border. A badge is a filled shape or an outlined one, and which it is
-   belongs to the variant below, not to every badge: the picker's chips are
-   <button>s, and the generic button rule above hands every button a 1px
-   var(--line) edge. On a paper chip nothing overrode it, so the chip carried a
-   grey ring it never asked for — invisible while chosen, because the 2px
-   var(--fg) ring sits outside it, and left behind the moment you tapped it off.
-   The variants that DO want an edge (.diff, .term) declare their own
-   below and win on specificity. */
-.badge {
-  font-size: .68rem; padding: 1px 7px; border-radius: 999px; border: 0;
-  text-transform: uppercase; letter-spacing: .4px; white-space: nowrap;
-}
-/* A badge's colour names ONE axis, and no two axes may share a colour. There
-   are four of them on a puzzle row and they answer different questions:
-
-     which crossword it is   — series: independent, quiptic, everyman   (purple)
-     what this site has      — full hints / hints via a blog, answers only (blue / neutral)
-     how hard we found it    — gentle…brutal          (warm, outlined not filled)
-     how much it was enjoyed — loved, liked (pink heart, outlined), average, mixed (plain, no heart)
-
-   They used to collide. `series` and `full hints` were both var(--def-bg), the
-   same green pill: on the archive page an Independent puzzle and an annotated
-   one were indistinguishable at a glance, so the green read as "this one has
-   hints" on rows where it only meant "this one is the Independent". Worse, both
-   of those colours were the hint-rung palette — green is the definition
-   highlight and pink the indicator highlight in the solving view, where the
-   picker sits beside the grid — so a row badge was tinted with a meaning it
-   didn't have. Hence the separate --badge-* variables: the rungs own def/ind,
-   the rows own these, and neither borrows from the other.
-
-   Filled for the facts, outlined for the judgement. Series stays filled and
-   prominent because a solver hunting for something gentler should spot the
-   Quiptic without reading; the two ratings are opinions, so they stay outlined
-   and quieter than the facts around them. */
-.badge.full   { background: var(--badge-cov-bg);    color: var(--badge-cov-fg); }
-.badge.auto   { background: var(--badge-none-bg);   color: var(--badge-none-fg); }
-/* Padded to the widest FEED name — "independent", "indy sunday" — for the
-   same reason .badge.diff is: it is the FIRST badge in the row, so anything
-   variable about its width moves every badge behind it. Sizing only the
-   middle one lined that column up with itself and nothing else.
-   A floor, not a cap: the book shelves name a line as well as a paper
-   ("telegraph big book"), run past it and set their own width. They are read
-   in the picker beside each other rather than interleaved with the daily
-   feeds, and a chip abbreviated down to 7.2em would buy that column back by
-   giving up the thing the label is for. */
-.badge.series { background: var(--badge-series-bg); color: var(--badge-series-fg);
-                min-width: 7.2em; text-align: center; }
-/* The split chip: [GUARDIAN | Dice]. The paper half is the plain chip's look;
-   the setter half sits in the same pill behind a thin divider and a slightly
-   deeper shade, in normal case. min-width:0 on the chip and the setter is what
-   lets the setter's ellipsis fire inside a flex row: a flex item's default
-   min-width is auto, i.e. never shrink below the longest word. */
-.badge.series.has-setter { display: inline-flex; align-items: baseline; max-width: 100%;
-                           min-width: 0; padding: 1px 0 1px 7px; overflow: hidden; }
-.series-name { flex: none; padding-right: 7px; }
-.series-setter { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-                 text-transform: none; letter-spacing: 0; font-size: .72rem; padding: 0 8px 0 7px;
-                 border-left: 1px solid color-mix(in srgb, var(--badge-series-fg) 35%, transparent);
-                 background: color-mix(in srgb, var(--badge-series-fg) 10%, transparent); }
-.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
-           clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 /* The anagram ring: fodder laid out with no first letter and no last one, so
    there is no reading order for the eye to fall back into. Absolute placement
@@ -398,12 +135,6 @@ button:disabled:hover { border-color: var(--line); }
      by code that forgot to check. */
   .ana-tile, .ana-ghost { transition: none !important; }
 }
-/* Pinch zoom stays on (no maximum-scale in the viewport tag), so iOS would
-   zoom the page in whenever a field under 16px takes focus, the hidden #kbd
-   included. 16px on iOS alone keeps every field out of that rule. */
-@supports (-webkit-touch-callout: none) {
-  input, textarea, select { font-size: 16px !important; }
-}
 
 /* Off-screen and inert like #kbd, and for the same reason: a real input is the
    only way to take a hardware keyboard directly and raise a phone's on-screen
@@ -413,47 +144,8 @@ button:disabled:hover { border-color: var(--line); }
   position: fixed; opacity: 0; left: 0; top: 0; width: 1px; height: 1px;
   border: none; padding: 0; pointer-events: none;
 }
-
-/* The rating labels: difficulty (gentle, moderate, tough, brutal) and enjoyment (loved,
-   liked, average, mixed). ONE component for both, drawn by ratingBadge() in badges.js
-   and rating_badge() in tools/build_seo_pages.py, so the two cannot drift: an outlined
-   pill, one size, one font, one case, centred. Each label has ONE colour, set here as a
-   variable that the badge, the charts' bars and their keys all read. Outlined rather than
-   filled so it reads as a note about the puzzle and doesn't compete with the hint badges
-   beside it. Difficulty is warm as it gets harder; enjoyment is pink for praise, and
-   slate (average) and brown (mixed) for the rest. */
-:root {
-  --diff-gentle: #2f7d52; --diff-moderate: #7a6a1f; --diff-tough: #a3541b; --diff-brutal: #a33025;
-  --joy-loved: #a3205f; --joy-liked: #c4488a; --joy-average: #5f6b7a; --joy-mixed: #8a6a2f;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --diff-gentle: #6fc48f; --diff-moderate: #ccb455; --diff-tough: #e39055; --diff-brutal: #e8756a;
-    --joy-loved: #ff8ec4; --joy-liked: #cf79a6; --joy-average: #9aa7b8; --joy-mixed: #c9a46a;
-  }
-}
-.badge.diff, .badge.joy {
-  background: none; border: 1px solid currentColor; opacity: .9;
-  min-width: 5.4em; text-align: center; text-decoration: none;
-}
-.badge.diff-gentle   { color: var(--diff-gentle); }
-.badge.diff-moderate { color: var(--diff-moderate); }
-.badge.diff-tough    { color: var(--diff-tough); }
-.badge.diff-brutal   { color: var(--diff-brutal); }
-.badge.joy-loved     { color: var(--joy-loved); }
-.badge.joy-liked     { color: var(--joy-liked); }
-.badge.joy-average   { color: var(--joy-average); }
-.badge.joy-mixed     { color: var(--joy-mixed); }
-/* The heart says which rating this is: "mixed" alone could be anything. Only praise has one. */
-.badge.joy-loved::before, .badge.joy-liked::before { content: "\2665\FE0E\00A0"; }
-/* An unrated puzzle by a setter solvers mostly loved or liked: a forecast, so the outline is dashed. */
-.badge.setter-fans {
-  background: none; border: 1px dashed currentColor; opacity: .9; color: var(--joy-liked);
-  text-align: center; text-decoration: none; cursor: help;
-}
 /* In the picker a tap on one opens the page that explains it, not the puzzle. */
 #picker-list .badge.diff, #picker-list .badge.joy { cursor: help; }
-a.badge.diff, a.badge.joy { cursor: pointer; }
 
 /* The filter menus under the search box, two by two. Native selects, because
    the phone's own picker is the one that fits twenty papers, and the bar is as
@@ -524,10 +216,6 @@ a.badge.diff, a.badge.joy { cursor: pointer; }
 }
 /* Neutral: a setter's name has no colour the rows could teach it by. */
 .badge.term { background: none; border: 1px solid var(--line); color: inherit; }
-/* What is unusual about a puzzle (tagBadges in app.js): its own axis, so its
-   own look. Dashed and uncoloured, because it is a fact about the grid and no
-   colour another axis uses may stand for it. */
-.badge.feature { background: none; border: 1px dashed var(--muted); color: inherit; }
 #picker-note:empty { display: none; }
 @media (pointer: coarse) { .picker-filters button.badge { padding: 5px 10px; } }
 
@@ -749,50 +437,6 @@ a.badge.diff, a.badge.joy { cursor: pointer; }
    cannot disagree with the column the grid has to fit inside. The breakpoints
    below tune --cellcap only; nobody should be writing viewport maths again. */
 #grid-wrap { position: relative; container-type: inline-size; }
-/* The boot skeleton's grid (.bg-grid, 15x15 with no --cols) shares this one
-   sum, so the breakpoints below tune both through --cellcap. */
-#grid, .bg-grid {
-  --gridspace: calc(100cqi - 4px);   /* 4px = the grid's own 2px border each side */
-  --cellcap: 40px;
-  --cellsize: min(calc(var(--gridspace) / var(--cols, 15) - 1px), var(--cellcap));
-}
-#grid {
-  --gridline: #9199a3;
-  --blockfill: #14171a;
-  --cellbg: #ffffff;
-  --cellfg: #14171a;
-  --numfg: #5c5c5c;
-  --cell-hl: #cfe6f5;
-  --cell-sel: #ffd75e;
-  --cell-wrong: #b3261e;
-  --cell-revealed: #0f5c86;
-  display: grid; gap: 1px; background: var(--gridline);
-  border: 2px solid var(--blockfill); width: fit-content; max-width: 100%;
-  touch-action: manipulation; outline: none;
-}
-/* Safari has had container units since 16.0 and every other engine since 2022,
-   so the block above is what runs everywhere that matters. This is the pre-2023
-   branch only: without cq support --gridspace would compute to nothing, taking
-   --cellsize with it and collapsing the grid to auto-width, so those browsers
-   get the old viewport maths and its scroll wobble rather than no grid. It is
-   gated by `@supports not` on purpose — the smoke test forbids viewport units
-   in any #grid rule outside this one branch. */
-@supports not (width: 1cqi) {
-  #grid { --gridspace: calc(100vw - 40px); }
-}
-@media (prefers-color-scheme: dark) {
-  #grid {
-    --gridline: #6c737c;
-    --blockfill: #0b0e11;
-    --cellbg: #c9c5bd;      /* dimmed paper — still ~10:1 against the letters */
-    --cellfg: #101315;
-    --numfg: #4a4e52;
-    --cell-hl: #a8c2d4;
-    --cell-sel: #d9b249;
-    --cell-wrong: #8f1f19;
-    --cell-revealed: #0c4a6b;
-  }
-}
 .cell {
   width: var(--cellsize); height: var(--cellsize);
   background: var(--cellbg); color: var(--cellfg); position: relative;
@@ -956,21 +600,6 @@ a.badge.diff, a.badge.joy { cursor: pointer; }
 .hint-clue { font-size: 1.3rem; line-height: var(--gw-line); margin-bottom: 6px; }
 .hint-clue .entry-tag { font-weight: 700; font-family: -apple-system, Helvetica, sans-serif; margin-right: 6px; }
 #hint-meter { font-size: .8rem; margin-bottom: 8px; }
-
-/* Live letter pattern for the selected entry. Page-theme vars only (this strip
-   sits outside #grid), so it stays quiet in dark mode. Checked squares — the
-   ones a crossing clue can confirm — get a solid accent-underlined box; the
-   unchecked ones are dashed, because nothing will ever cross them. */
-/* A long answer used to come out as one word per line — (3,8,3) was three
-   almost-empty rows on a phone — because flexbox moves a
-   whole word to the next line rather than shrinking anything to make it fit, and
-   at full size fourteen boxes are wider than a phone. The strip sizes itself
-   down instead: patternHTML() reports --n boxes and --w word breaks, and the
-   rule on .pat-box below turns that into the largest font that still fits. It is
-   a container query so that rotating the phone re-fits with no resize listener,
-   and a browser without container units simply keeps the fixed size and wraps
-   the way it used to. */
-.pattern { container-type: inline-size; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 2px 0 8px; }
 .pat-boxes { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; }
 /* One row per word of the enumeration, so the divisions are visible and a long
    entry wraps between words in preference to inside one. The gap that says "new
@@ -1348,12 +977,6 @@ button.gw { border-style: dashed; border-color: var(--pick-fg); }
    readable size now that no layout depends on it. */
 .guess-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 8px 0 0; }
 .guess-choices .gc:last-child:nth-child(odd) { grid-column: 1 / -1; }
-/* A long label breaks inside its own cell, which is what the equal columns buy:
-   a broken label no longer costs the chip beside it any room. */
-.gc { padding: 8px 10px; font-size: .95rem; line-height: 1.25; }
-/* Vertical only. The touch target has to stay ~38px tall, but every pixel of
-   side padding is two off the column. */
-@media (pointer: coarse) { .gc { padding: 10px 10px; } }
 
 /* Grading, worn by the words. A count in a sentence cannot say WHICH words, and
    which words is the whole lesson — so the ones that were right keep the colour
@@ -1430,25 +1053,6 @@ button.gw { border-style: dashed; border-color: var(--pick-fg); }
   padding: 3px 10px; border-radius: 1em;
 }
 .step-result.miss { color: var(--muted, #666); }
-
-mark.def { background: var(--def-bg); color: var(--def-fg); padding: var(--band-pad) 2px; border-radius: 3px; }
-/* second half of a double definition — same family, distinguishable */
-mark.def2 {
-  background: var(--def-bg); color: var(--def-fg); padding: var(--band-pad) 2px; border-radius: 3px;
-  box-shadow: inset 0 -2px 0 var(--def-fg);
-}
-mark.ind { background: var(--ind-bg); color: var(--ind-fg); padding: var(--band-pad) 2px; border-radius: 3px; }
-/* One word doing both jobs: its own indicator AND the definition. The
-   indicator's colour carries the word; the definition shows underneath it. */
-mark.def.ind { background: var(--ind-bg); color: var(--ind-fg); box-shadow: inset 0 -3px 0 var(--def-bg); }
-/* pieces already shown: the Pieces step's own pair */
-mark.blk { background: var(--accent-soft); color: var(--accent); padding: var(--band-pad) 2px; border-radius: 3px; }
-/* link words carry no wordplay, so they are marked by absence — greyed and
-   struck through rather than coloured like the parts that do work */
-mark.link {
-  background: none; color: var(--muted); padding: 0 1px;
-  text-decoration: line-through; text-decoration-color: var(--line);
-}
 /* Everywhere but the picker a mark is one element around a whole phrase, and the
    padding and rounding above make it a pill. The picker prints the clue a word
    at a time — a .gw box per word, the spaces between them marked up on their own
@@ -1517,8 +1121,6 @@ mark.link {
 #celebrate .vote-ask { font-weight: 600; }
 #celebrate .vote-btn { font-size: .95rem; padding: 8px 16px; border-width: 2px; }
 #celebrate .vote-btn:first-of-type { border-color: var(--accent-soft); }
-
-.legend { font-size: .75rem; color: var(--muted); margin-top: 2px; }
 /* why a definition may fairly disagree with the answer's number or part of speech */
 .def-note {
   font-size: .85rem; color: var(--muted);
@@ -1537,147 +1139,10 @@ mark.link {
   color: var(--muted); margin-bottom: 1px;
 }
 
-/* "Nice clue": the last line of a walkthrough, so it appears only once the answer is out
-   (it would hint that the definition is a pun). A quiet outlined tag in the page's own muted
-   and line colours, which already switch for dark mode; a tap or click on it opens the one
-   line saying what it means. It is not a score, so it carries no number or star. */
-.nice-clue { margin: 10px 0 0; font-size: .8rem; color: var(--muted); }
-.nice-clue summary {
-  display: inline-block; list-style: none; cursor: help;
-  border: 1px solid var(--line); border-radius: 999px; padding: 1px 10px;
-}
-.nice-clue summary::-webkit-details-marker { display: none; }
-.nice-clue summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.nice-clue[open] summary { color: var(--fg); }
-.nice-clue[open] { line-height: 1.5; }
-/* The marks sit in one row (".clue-marks"), whichever of the two a clue has; an opened one takes the
-   whole row for its line, so the other waits below it. */
-.clue-marks { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 10px 0 0; }
-.clue-marks .nice-clue { margin: 0; }
-.clue-marks .nice-clue[open] { flex-basis: 100%; }
-
-/* ---------- the lesson, at /learn/ ---------- */
-/* Its sections land as h2, which .static-main already styles; these are the
-   subsections and the worked examples inside them. */
-.tutorial-static h3 { margin: 20px 0 4px; }
-.tutorial-static .mini {
-  background: var(--card); border: 1px solid var(--line); border-radius: 8px;
-  padding: 8px 12px; margin: 6px 0 14px; font-size: .95rem;
-}
-.tutorial-static .mini .clue { font-style: italic; }
-.tutorial-static table { border-collapse: collapse; font-size: .9rem; margin: 6px 0 12px; }
-.tutorial-static td, .tutorial-static th {
-  border: 1px solid var(--line); padding: 3px 10px; text-align: left;
-}
-/* /difficulty/'s charts, inline SVG drawn by tools/build_seo_pages.py. */
-.chart { margin: 10px 0 18px; }
-.chart svg { width: 100%; height: auto; display: block; }
-.chart text { fill: var(--muted); font-size: 11px; font-family: inherit; }
-.chart text.big { fill: var(--fg); font-size: 13px; font-weight: 700; }
-.chart .bar, .chart .dot { fill: var(--accent); }
-.chart .dot { opacity: .45; }
-.chart .band { fill: currentColor; opacity: .8; }
-.chart .axis { stroke: var(--line); stroke-width: 1; }
-.chart figcaption { color: var(--muted); font-size: .82rem; margin-top: 4px; }
-/* The hub's per-series difficulty strip: small, one per section. */
-.chart.strip { margin: 6px 0 8px; max-width: 420px; }
-.chart.strip text { font-size: 10px; }
-.chart .median { stroke: var(--fg); stroke-width: 2; }
-/* /progress/: one colour per phase, for its bars, lines and table key. */
-.ph-known { color: #8a8478; }
-.ph-filed { color: #a3541b; }
-.ph-solved { color: #14608a; }
-.ph-hinted { color: #2f7d52; }
-.ph-queued { color: #a8841a; }
-.ph-reread { color: #7a5aa6; }
-@media (prefers-color-scheme: dark) {
-  .ph-known { color: #9c968a; }
-  .ph-filed { color: #e39055; }
-  .ph-solved { color: #6cb6e0; }
-  .ph-hinted { color: #6fc48f; }
-  .ph-queued { color: #e0c060; }
-  .ph-reread { color: #b394dc; }
-}
-.chart rect[class^="ph-"] { fill: currentColor; }
-.chart .track { fill: var(--line); opacity: .6; }
-.chart .grid { stroke: var(--line); stroke-width: 1; opacity: .6; }
-/* /enjoyment/: bars of the four enjoyment words, in the badges' own colours. They are HTML,
-   not SVG, so the text keeps its size and a label shows in full: a grid of label, bar and
-   count, with the label above its bar on a phone. */
-.hbars .hgrid { display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content; gap: 6px 10px; align-items: center; }
-.hbars .hrow { display: contents; }
-.hbars .hl, .hbars .hn { font-size: .85rem; color: var(--muted); }
-.hbars .hn { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.hbars .hbar { display: flex; height: 16px; background: var(--line); border-radius: 2px; overflow: hidden; }
-.hbars .seg { display: block; height: 100%; }
-.hbars .hkey { display: flex; flex-wrap: wrap; gap: 6px 8px; margin-top: 10px; font-size: .8rem; color: var(--muted); align-items: center; }
-.hbars .hl .badge { vertical-align: middle; }
-/* Bars read the very variables the badges do. */
-.hbars .seg.joy-loved { background: var(--joy-loved); }
-.hbars .seg.joy-liked { background: var(--joy-liked); }
-.hbars .seg.joy-average { background: var(--joy-average); }
-.hbars .seg.joy-mixed { background: var(--joy-mixed); }
-.hbars .seg.diff-gentle { background: var(--diff-gentle); }
-.hbars .seg.diff-moderate { background: var(--diff-moderate); }
-.hbars .seg.diff-tough { background: var(--diff-tough); }
-.hbars .seg.diff-brutal { background: var(--diff-brutal); }
-.hbars .seg[class*="ph-"] { background: currentColor; }
-.hbars .seg.bar { background: var(--accent); }
-.chart .diff-gentle { color: var(--diff-gentle); }
-.chart .diff-moderate { color: var(--diff-moderate); }
-.chart .diff-tough { color: var(--diff-tough); }
-.chart .diff-brutal { color: var(--diff-brutal); }
-@media (max-width: 520px) {
-  .hbars .hgrid { grid-template-columns: minmax(0, 1fr) max-content; gap: 0 10px; }
-  .hbars .hl { grid-column: 1 / -1; margin-top: 8px; }
-}
-.takeaway { font-weight: 600; margin: 0 0 18px; }
-.legend .badge { margin-right: 6px; }
-.chart .line { fill: none; stroke: currentColor; stroke-width: 2.2; }
-.chart text.key { fill: currentColor; font-weight: 700; }
-.chart .pace { stroke: var(--fg); stroke-width: 1.2; stroke-dasharray: 4 3; opacity: .7; }
-.progress-table th, .progress-table td { padding: 3px 6px; }
-@media (max-width: 520px) {
-  .progress-table { font-size: .78rem; width: 100%; }
-  .progress-table th, .progress-table td { padding: 3px 4px; }
-}
-.key-dot { display: inline-block; width: .7em; height: .7em; border-radius: 50%;
-  background: currentColor; margin-right: .4em; }
-.tutorial-static code { font-family: ui-monospace, Menlo, monospace; font-size: .85em; }
-
-/* The glossary is long on purpose — it is a lookup table, not a lesson, and a
-   solver arrives at it holding one word. Word plain, letters loud, so the eye
-   runs down the column it came for. */
-.glossary-jump { font-weight: 700; word-spacing: .4em; }
-.glossary-families { margin: 4px 0 12px; font-size: .9rem; }
-.glossary-families > div { margin: 0 0 8px; }
-.glossary-families dt { font-weight: 700; }
-.glossary-families dd { margin: 0; line-height: 1.7; }
-.glossary-families strong { color: var(--def-fg); }
-dl.glossary { columns: 13em; column-gap: 24px; font-size: .88rem; margin: 4px 0 12px; }
-dl.glossary > div { break-inside: avoid; display: flex; gap: 8px; padding: 1px 4px;
-  scroll-margin-top: 80px; }
-dl.glossary dt { margin: 0; }
-dl.glossary dd { margin: 0 0 0 auto; text-align: right; font-weight: 700; color: var(--def-fg); }
-/* A reading's clue count: beside the letters, quieter than them. */
-.glossary-families .n, dl.glossary .n, .glossary-common .n { font-weight: 400; font-size: .85em; }
-.glossary-common { font-size: .9rem; line-height: 1.7; }
-.glossary-common strong { color: var(--def-fg); }
-/* Linked to from a hint, which arrives at one row in a thousand. The browser
-   scrolls it into view; :target is what makes it findable once you are there. */
-dl.glossary > div:target { background: var(--accent-soft); outline: 2px solid var(--accent); }
-/* A block's letters, when the glossary can explain them. Dotted rather than a
-   link's solid underline: it is an offer to look something up, not the next
-   thing to do, and it sits inside a list the solver is reading. */
-a.gloss { color: inherit; text-decoration: underline dotted var(--accent); text-underline-offset: 3px; }
-
 /* The app's page is wider than the documents'; the crawl links and the footer
    under it keep the documents' measure (.static-page's 760px less its 2 x 16px
    padding) so the footer wraps the same everywhere. */
 body:not(.static-page) .seo-nav, body:not(.static-page) footer { max-width: 728px; }
-footer { margin-top: 34px; border-top: 1px solid var(--line); font-size: .8rem; }
-/* Under the crawl links, which have their own rule, a second one read as a second footer. */
-.seo-nav + footer { margin-top: 0; border-top: 0; }
 
 /* Tablets sat in the desktop two-column layout and it never fitted. The left
    column's basis is 640px, but at 768-1024px it shrinks to ~430-600px while the
@@ -1692,23 +1157,7 @@ footer { margin-top: 34px; border-top: 1px solid var(--line); font-size: .8rem; 
 @media (max-width: 1079px) {
   .left-col, .clues-col { flex: 1 1 100%; }
 }
-
-/* How BIG things are is a different question from how many columns fit, and
-   bundling the two under one width query made an iPad shrink when you turned it
-   to the wider side: portrait is 820px so it stacked and got 56px cells and
-   tablet type, landscape is 1180px so it fell through to the desktop rules and
-   drew 40px cells at desktop type — the grid and the clue both got smaller on
-   the bigger screen.
-   Columns are a width question and stay above. Size is a question about the
-   hand holding the device, so it asks about the pointer instead, and a touch
-   screen keeps touch sizing at every width and in both orientations. */
 @media (max-width: 1079px), (pointer: coarse) {
-  /* Once the column is the whole screen the 40px desktop cap leaves the grid
-     floating in dead space — 619px of crossword in 788px of iPad. Let the cells
-     grow into the width they now have; bigger squares are also better targets
-     for a finger than for a mouse. Still capped, or a stacked landscape tablet
-     would draw 65px cells. */
-  #grid, .bg-grid { --cellcap: 56px; }
   /* Touch targets. .tool is 4px/.8rem — about 26px tall, which is fine under a
      cursor and mean under a thumb. */
   .toolbar { gap: 8px; }
@@ -1740,22 +1189,6 @@ footer { margin-top: 34px; border-top: 1px solid var(--line); font-size: .8rem; 
   .clue-list ol { font-size: 1.14rem; }
 }
 
-/* Phone: no cap at all, the grid takes the column. 999px is "uncapped" — min()
-   has no identity value and --cellcap has to stay a length.
-
-   Asked of the CONTAINER, not the window, because the cap and --gridspace have
-   to be decided by the same ruler. As a @media (max-width: 700px) rule it was a
-   second ruler, and on a resume the two disagreed for a frame: iOS reported the
-   window narrow while 100cqi already resolved against the full-width column, so
-   the grid drew uncapped at ~78px cells and then snapped back to 56 — huge,
-   then shrinking to the right size, when switching back to the installed
-   app from the home screen. One ruler cannot disagree with itself. Still gated on a
-   coarse pointer: a desktop .left-col is 640px, narrower than this, and its
-   40px cap is deliberate. */
-@media (pointer: coarse) {
-  @container (max-width: 700px) { #grid, .bg-grid { --cellcap: 999px; } }
-}
-
 /* Two columns, but on a touch screen. .left-col does not grow on the desktop —
    640px holds a 15x40px grid exactly and the spare width is better spent on the
    clue list. With touch-sized cells that stops being true: an iPad in landscape
@@ -1765,9 +1198,7 @@ footer { margin-top: 34px; border-top: 1px solid var(--line); font-size: .8rem; 
 @media (pointer: coarse) and (min-width: 1080px) {
   .left-col { flex: 1 1 640px; }
 }
-
 @media (max-width: 700px) {
-  body { padding: env(safe-area-inset-top, 0px) 8px 40px; }
   .layout { gap: 10px; }
 }
 
@@ -1802,20 +1233,7 @@ footer { margin-top: 34px; border-top: 1px solid var(--line); font-size: .8rem; 
   border-radius: 8px 8px 0 0;
 }
 #hint-clue.near-panel + #hint-panel { margin-top: 0; border-top: 0; border-radius: 0 0 8px 8px; padding-top: 0; }
-
-/* ---------- wide screens: one fixed frame, no page scroll ----------
-   Built for a full-screen browser on a 1080p video (Cracking the Cryptic: ~125%
-   zoom, a 1536x864 CSS viewport) but right for any landscape screen this size.
-   The puzzle fills the window under the header: the grid is sized to the HEIGHT
-   it has, the current clue and its hints sit under the clue lists on the right,
-   and each list scrolls on its own, so nothing the solver is reading moves when
-   the page does. The bottom-left corner holds nothing but the grid itself — a
-   webcam overlay lives there — so the check buttons ride above the clue lists.
-   Columns are a width question, so this asks about width and shape, never the
-   pointer; the sizes inside stay in the touch rules above. app.js writes --rows,
-   --cols and --lay-top (how far down the page the puzzle starts). */
 @media (min-width: 1280px) and (min-aspect-ratio: 13/10) and (min-height: 560px) {
-  body { max-width: none; padding: env(safe-area-inset-top, 0px) 28px 48px; }
   #app .layout {
     --wide-cap: calc((100dvh - var(--lay-top, 150px) - 16px) / var(--rows, 15) - 1px);
     --wide-col: min(calc(var(--cols, 15) * (var(--wide-cap) + 1px) + 4px), 52%);
@@ -1826,7 +1244,6 @@ footer { margin-top: 34px; border-top: 1px solid var(--line); font-size: .8rem; 
   }
   #app .left-col { display: contents; }
   #grid-wrap { grid-column: 1; grid-row: 1 / -1; align-self: start; }
-  #grid { --cellcap: var(--wide-cap); }
   .toolbar { grid-column: 2; grid-row: 1; margin: 0; gap: 10px; font-size: .95rem; }
   .tool { font-size: .95rem; padding: 8px 16px; }
   .puzzle-head .menu-wrap { --btn-font: .95rem; }
@@ -1850,155 +1267,6 @@ footer { margin-top: 34px; border-top: 1px solid var(--line); font-size: .8rem; 
   .clue-list ol { font-size: 1.1rem; }
   .hint-step p, .hint-step ul { font-size: 1.05rem; max-width: none; }
 }
-
-/* ---------- static pages (tools/build_seo_pages.py) ----------
-   The archive pages under /puzzles/<n>/ and /learn/ are plain documents with no
-   JavaScript, so they get a narrower measure and prose-first spacing rather than
-   the app's two-column solving layout. They share this stylesheet on purpose:
-   one set of colours, one dark mode, nothing to keep in sync. */
-.static-page { max-width: 760px; }
-.static-page .brand { padding-top: 18px; }
-.home-link { color: inherit; text-decoration: none; font-size: 1.35rem; }
-.home-link:hover { color: var(--accent); }
-.crumbs { font-size: .82rem; color: var(--muted); margin: 6px 0 22px; }
-.crumbs a { color: var(--muted); }
-.static-main h1 { font-size: 1.7rem; line-height: 1.25; margin: 0 0 10px; }
-.static-main h2 { font-size: 1.25rem; margin: 34px 0 6px;
-                  border-bottom: 1px solid var(--line); padding-bottom: 5px; }
-.s-facts { color: var(--muted); font-size: .9rem; margin: 0 0 16px; }
-.s-cta { margin: 18px 0 24px; }
-.cta, .cta:visited {
-  display: inline-block; background: var(--accent); color: var(--bg);
-  padding: 9px 16px; border-radius: 8px; text-decoration: none; font-weight: 700;
-}
-.cta:hover { filter: brightness(1.12); }
-/* An accent slab with near-black text is a light-mode button, and in a dark page
-   it reads as one — the brightest thing on the screen, and foreign to it. Tinted
-   instead, in the palette's own colours, so it is still plainly the thing to
-   press. */
-@media (prefers-color-scheme: dark) {
-  .cta, .cta:visited { background: var(--accent-soft); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
-}
-
-/* A clue, as tools/build_seo_pages.py clue_html() writes it, a million times
-   over: <article> holding the clue as its <h3>, then a <p> of number <span>,
-   answer <b> and the "Try with hints" <a>, the definition as <dfn>, fragments
-   and indicators as <mark>. Elements rather than classes, because a class repeated on every clue
-   of every page is most of what the site weighs. None of these elements is on
-   the clue-text whitelist (esc_clue), so a publisher's markup cannot pick one
-   of these styles up; <i> is, but only in the <h3>, so a note is an <i> in a <p> or <li>. */
-.s-list article { border-bottom: 1px solid var(--line); padding: 14px 0; }
-.s-list article:last-child { border-bottom: 0; }
-/* The clue a visitor arrived at (landing.js, or a #12-across link): marked the
-   way the glossary marks its :target, its Try with hints filled in. */
-.s-list article.s-landed, .s-list article:target {
-  background: var(--accent-soft); box-shadow: 0 0 0 8px var(--accent-soft); border-radius: 2px;
-}
-/* landing.js's box for a search visitor whose link named no clue. */
-.s-find { margin: 12px 0 18px; font-size: .92rem; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.s-find label { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: var(--muted); }
-.s-find input {
-  font: inherit; font-size: 16px; /* 16px stops iOS zooming in on focus */
-  padding: 6px 10px; min-width: 14em; max-width: 100%;
-  border: 1px solid var(--line); border-radius: 6px; background: transparent; color: inherit;
-}
-.s-find-said { color: var(--muted); }
-.s-list h3 { font-size: 1rem; font-style: italic; font-weight: 600; margin: 0 0 6px; }
-.s-list article > p { margin: 0 0 8px; font-size: .92rem; }
-.s-list h3 + p { display: flex; gap: 10px; flex-wrap: wrap; align-items: baseline; }
-.s-list h3 + p > span { color: var(--muted); min-width: 5.5em; }
-.s-list details { margin: 0 0 8px; }
-.s-list summary { display: inline-block; cursor: pointer; padding: 2px 12px; border-radius: 999px; font-size: .85rem; font-weight: 700; color: var(--muted); box-shadow: inset 0 0 0 1px var(--line); list-style: none; }
-.s-list summary::-webkit-details-marker { display: none; }
-.s-list details[open] > summary { margin-bottom: 8px; }
-.s-list details p { margin: 0 0 8px; font-size: .92rem; }
-.s-list summary + p > b { letter-spacing: 1px; }
-.s-list h3 + p > a, .s-list h3 + p > a:visited {
-  margin-left: auto; padding: 2px 12px; border-radius: 999px; font-size: .85rem; font-weight: 700;
-  color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); text-decoration: none;
-}
-@media (hover: hover) { .s-list h3 + p > a:hover { background: var(--accent-soft); } }
-.s-landed h3 + p > a, .s-landed h3 + p > a:visited, .s-list article:target h3 + p > a { background: var(--accent); color: var(--bg); }
-.s-list dfn { font-style: normal; font-weight: 700; background: var(--def-bg); color: var(--def-fg); padding: 0 4px; border-radius: 3px; }
-.s-list small { color: var(--muted); font-size: inherit; }
-.s-list ul { margin: 0 0 8px; padding-left: 20px; font-size: .92rem; }
-.s-list li { margin-bottom: 3px; }
-.s-list mark { background: var(--ind-bg); color: var(--ind-fg); padding: 0 4px; border-radius: 3px; }
-.s-list p > i, .s-list li > i { color: var(--muted); font-style: normal; }
-.s-list article > p.s-walk { margin: 0; font-size: .95rem; }
-.s-list article > p.muted { font-size: .9rem; margin: 1em 0; }
-
-/* ONE grid for the whole list, not one grid per row. Every <a> used to be its
-   own grid container, so each row sized its own columns from its own contents
-   and nothing lined up down the page: thirty-four setter names and thirty-four
-   dates each starting at a different x, which is what made the archive look
-   like a pile rather than a table. Subgrid is what lets the row keep being a
-   real anchor — its own padding, hover and single click target — while taking
-   its column positions from the list above it. A browser without subgrid drops
-   the declaration and falls back to the shared per-row template, i.e. exactly
-   the old ragged-but-working layout, so there is nothing to guard. */
-/* /setters/: every setter's name, flowing into as many columns as fit. */
-.s-setters { list-style: none; padding: 0; margin: 14px 0 0; columns: 14em; column-gap: 20px; }
-.s-setters li { break-inside: avoid; padding: 4px 0; color: var(--muted); }
-.s-index {
-  list-style: none; padding: 0; margin: 18px 0 0;
-  display: grid; grid-template-columns: auto 1fr auto; gap: 0 10px;
-}
-.s-index li { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; }
-.s-index a {
-  grid-column: 1 / -1; grid-row: 1; display: grid; grid-template-columns: subgrid;
-  padding: 9px 10px; border-radius: 8px; text-decoration: none; color: inherit;
-}
-@media (hover: hover) { .s-index a:hover { background: var(--accent-soft); } }
-.s-index a { -webkit-tap-highlight-color: transparent; }
-/* An archive row's small link to the answer page, beside the row link that
-   opens the puzzle in the app. Two-line rows put it at the end of the badge
-   line, which leaves it room; the wide row gives it a track of its own. */
-.s-index a.p-answers {
-  grid-column: -2 / -1; grid-row: 1; display: block; z-index: 1;
-  align-self: end; justify-self: end; padding: 0 10px 11px;
-  font-size: .78rem; color: var(--muted); text-decoration: underline;
-}
-.s-index li:has(.p-answers) .p-tags { padding-right: 4.5em; }
-.s-index .p-num { min-width: 5.4em; }
-.s-index .p-meta { font-size: .82rem; }
-/* The archive is a full-width page rather than a 430px panel, so once there is
-   room it collapses back to the single line the two-line row stands in for.
-   "Room" is 760px because that is .static-page's max-width: below it the list
-   is still growing with the window and the badges wrap, at it and above it the
-   list is 728px whatever the window does. A breakpoint that fires before the
-   page has stopped growing is a breakpoint that fires before it fits. */
-@media (min-width: 760px) {
-  /* No content-sized track on this list, because the list is twelve thousand
-     rows long and a content-sized track is as wide as its worst row. The
-     badges' track takes the slack, which is what keeps them on one line, and a
-     long setter in the paper chip uses the ellipsis .series-setter carries
-     rather than widening anything. */
-  .s-index { grid-template-columns: auto minmax(0, 1fr) auto auto; }
-  .s-index a { grid-column: 1 / -2; }
-  .s-index a.p-answers { grid-column: -2 / -1; align-self: center; padding: 4px 6px; }
-  .s-index li:has(.p-answers) .p-tags { padding-right: 0; }
-  .s-index a { align-items: center; }
-  /* Every item on this line names its row as well as its column. Grid's
-     auto-placement is sparse: the date is column 3 and comes before the badges
-     in the DOM, so a badge box that names only column 2 asks for a column the
-     cursor has already passed and is given a second line instead. One line
-     means saying so. */
-  .s-index .p-tags { grid-column: 2; grid-row: 1; justify-self: start; min-width: 0; }
-  .s-index .p-meta { grid-column: 3; grid-row: 1; }
-}
-
-.s-pager { display: flex; justify-content: space-between; gap: 16px; margin: 32px 0 0; }
-
-/* The crawl path out of the app's homepage. Quiet — it sits below the puzzle
-   and is an index, not a call to action. */
-.seo-nav { margin: 40px 0 0; padding-top: 18px; border-top: 1px solid var(--line); }
-.seo-nav h2 { font-size: 1.05rem; margin: 18px 0 6px; }
-.seo-nav h2:first-child { margin-top: 0; }
-.seo-nav p { font-size: .9rem; color: var(--muted); margin: 0 0 10px; }
-.seo-latest { list-style: none; padding: 0; margin: 0 0 10px; font-size: .9rem; color: var(--muted); }
-.seo-latest li { margin: 0 0 3px; }
-.seo-latest a.p-answers { font-size: .82rem; color: var(--muted); }
 
 /* While app.js boots (html.ct-boot, set in index.html's head and cleared by
    showApp) the crawl links and footer wait, and an empty 15x15 stands where the
@@ -2127,42 +1395,6 @@ html.ct-boot #boot-grid { display: block; }
   bottom: calc(max(var(--tabbar-clear, 0px), env(safe-area-inset-bottom, 0px)) + 20px);
   padding: 8px 16px; border: 0; border-radius: 999px; font: inherit; font-weight: 600;
   background: var(--ok); color: var(--bg); box-shadow: 0 2px 10px rgba(0,0,0,.3);
-}
-.tabbar { display: none; }
-html.standalone { --tabbar-h: calc(56px + max(12px, env(safe-area-inset-bottom, 0px))); }
-html.standalone:not(.kbd-up) { --tabbar-clear: var(--tabbar-h); }
-html.standalone body { padding-bottom: calc(48px + var(--tabbar-h)); }
-html.standalone .tabbar {
-  display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--z-tabbar);
-  background: var(--bg); border-top: 1px solid var(--line);
-  padding: 0 env(safe-area-inset-right, 0px) max(12px, env(safe-area-inset-bottom, 0px)) env(safe-area-inset-left, 0px);
-}
-html.standalone.kbd-up .tabbar { display: none; }
-.tabbar a {
-  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px;
-  min-height: 56px; justify-content: center; box-sizing: border-box; padding-top: 4px;
-  font: 11px/1.2 -apple-system, system-ui, sans-serif; color: var(--muted);
-  text-decoration: none; -webkit-tap-highlight-color: transparent;
-}
-.tabbar a { touch-action: manipulation; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
-/* Like a UITabBar: no pressed pill, no outline; only the selected tab's icon
-   and label tint. */
-.tabbar a:active, .tabbar a:focus { background: none; outline: none; }
-.tabbar a[aria-current="page"] { color: var(--accent); }
-/* Between documents the bar is the same bar: it is lifted out of the page
-   transition, so a tab switch swaps the content with no fade and the bar never
-   blinks. Standalone only; a browser tab keeps its own navigation. */
-@media (display-mode: standalone) {
-  @view-transition { navigation: auto; }
-  html.standalone .tabbar { view-transition-name: tabbar; }
-  ::view-transition-group(root) { animation-duration: 0s; }
-  ::view-transition-group(tabbar) { animation: none; }
-}
-.tabbar svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.tabbar svg circle { fill: currentColor; stroke: none; }
-.app-back {
-  flex-basis: 100%; order: -1; margin-bottom: -6px;
-  font: 1rem/1.4 -apple-system, system-ui, sans-serif; color: var(--accent); text-decoration: none;
 }
 
 /* Home-screen app: the Puzzles and Stats tabs are pages, not sheets. Each fills

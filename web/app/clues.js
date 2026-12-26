@@ -212,7 +212,7 @@ import { refreshAll } from "./open.js";
     keepActiveClueInView();
   }
 
-  // The wide layout (style.css, "wide screens") gives each clue list its own
+  // The wide layout (web/app.css, "wide screens") gives each clue list its own
   // scrollbar, so the page no longer carries the active clue into view. Scroll
   // only that list's box (scrollWithin, margin from its CSS scroll-padding),
   // never the page; a no-op where the list does not scroll.

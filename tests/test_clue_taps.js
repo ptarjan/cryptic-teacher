@@ -115,7 +115,7 @@ check(/tapRingTile\(i\)/.test(src) && /"Backspace"\) \{ ringBackspace\(\)/.test(
   "the tile's tap and the ring's Backspace go through tapRingTile / ringBackspace");
 check(/\$\{chosen\(idx\) \? " sel" : ""\}/.test(src), "the selected tile is drawn with .sel");
 
-const css = require("fs").readFileSync(__dirname + "/../style.css", "utf8");
+const css = require("../tools/css_src").read(__dirname + "/..");
 const sel = (/\.ana-tile\.sel \{([^}]*)\}/.exec(css) || [])[1] || "";
 check(/background: var\(--cell-sel, var\(--sel\)\)/.test(sel), "the selected tile is filled like the cursor, with a colour defined outside #grid");
 check(!/transform/.test(sel), "and sets no transform, which would move the tile off its place in the ring");

@@ -202,7 +202,7 @@ onPages("archive", () => {
 
   const partsOf = (html) =>
     [...html.matchAll(/<span class="(p-num|p-meta|p-tags)"/g)].map((m) => m[1]);
-  // The coverage badge and the source badge are both .badge.auto — style.css's
+  // The coverage badge and the source badge are both .badge.auto — the stylesheets's
   // rule is one colour per axis, not per badge — so those two alone are told
   // apart by what they say.
   const axisOf = (cls, text) =>
@@ -337,7 +337,7 @@ onPages("archive", () => {
    halves of this are invisible to a headless DOM and only show up as a screen
    full of rubble, which is how they shipped. */
 {
-  const css = fs.readFileSync(path.join(ROOT, "style.css"), "utf8")
+  const css = require("../css_src.js").read(ROOT)
     .replace(/\/\*[\s\S]*?\*\//g, "");
   const rulesIn = (text) => [...text.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
     .map((m) => ({ sel: m[1].trim().replace(/\s+/g, " "), body: m[2] }));
@@ -350,7 +350,7 @@ onPages("archive", () => {
   };
   const media = [...css.matchAll(/@media([^{]+)\{((?:[^{}]|\{[^{}]*\})*)\}/g)];
   const wideBlock = media.find((m) => /\.s-index\s*\{/.test(m[2]));
-  assert(wideBlock, "style.css still has a wide branch for the archive list");
+  assert(wideBlock, "the stylesheets still has a wide branch for the archive list");
   const wide = rulesIn(wideBlock[2]);
   const base = rulesIn(css.replace(/@media[^{]+\{(?:[^{}]|\{[^{}]*\})*\}/g, ""));
   const PARTS = ["p-num", "p-meta", "p-tags"];

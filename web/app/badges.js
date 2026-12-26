@@ -25,7 +25,7 @@ import { INDEX } from "./ids.js";
   }
   // A rating label, the ONE way the app draws one: a difficulty band (kind "diff") or an
   // enjoyment word ("joy"). build_seo_pages.py rating_badge() draws the same pill on the
-  // archive pages; style.css gives each label its one colour. It is a span here because
+  // archive pages; web/shared.css gives each label its one colour. It is a span here because
   // it sits inside the picker's row button; a tap on it opens the page for that label.
   function ratingBadge(kind, word, title) {
     const w = esc(String(word).toLowerCase());
@@ -86,7 +86,7 @@ import { INDEX } from "./ids.js";
 
   // Shares the coverage axis (neutral) with the hints badge on purpose: both
   // answer "what has this site actually got for this puzzle", and the badge
-  // colour rule in style.css is one colour per axis, not per badge.
+  // colour rule in web/shared.css is one colour per axis, not per badge.
   //
   // The index says which kind of unverified in solutionsUnofficial: true (an
   // older puzzle whose printed solution we haven't found), "prize" (a recent
