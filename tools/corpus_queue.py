@@ -613,6 +613,9 @@ def status():
         print(f"held after {state.get('deadLaunches', 0)} dead launches; corpus_queue.py release")
     else:
         print("idle: the next tick starts the full pass" + (f" once the filer holding {held} ends" if held else ""))
+    import source_folders
+    for line in source_folders.saved():  # series whose folder the queue's local copy does not hold
+        print(line)
     last = state.get("lastExit")
     if last:
         print(f"last pass ended {last['at']}: " + ("killed" if last["rc"] is None else f"exit {last['rc']}"))

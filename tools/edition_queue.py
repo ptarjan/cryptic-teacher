@@ -5983,6 +5983,9 @@ class _Poller:
         if local_mirror.path():
             # Never plan against a partial copy: the planner reads pages all over the corpus and takes a refused
             # one as "no". The saved plan stands.
+            if notes is not None:  # a series whose folder is not in the copy starts nothing, silently: say so
+                import source_folders
+                notes.extend(source_folders.notes({k: fa.FILERS[k] for k in self.papers if k in fa.FILERS}))
             return local_mirror.saved_plan(self.plan_file)
         self.notice_refetches(notes)
         sc, rd = plan_on_disk(self.papers, self.cache, self.reread, notes)
