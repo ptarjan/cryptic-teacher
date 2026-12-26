@@ -304,10 +304,10 @@ gm.append_row({"file": "GALE_FP1.pdf", "version": gm.VERSION - 1}, store)
 check("an older version is read again", 2, len(gm.plan(saved, store)))
 check("never-read and older-version pages plan as never read", ["never read (Gale fetch)"] * 2,
       [u["reason"] for u in gm.plan(saved, store)])
-check("a page read at VERSION that a fix stamp re-dues plans as a fix reread", gm.STAMP_REREAD,
+check("a page read at VERSION that a fix stamp re-dues plans as a fix reread", gm.gale_read.STAMP_REREAD,
       gm.due_reason({"file": "GALE_FP1.pdf", "version": gm.VERSION, "blank": [1, 2]}))
 check("a crashed page at VERSION plans as never read", "never read (Gale fetch)",
-      gm.due_reason({"file": "GALE_FP1.pdf", "version": gm.VERSION, "failed": "crashed: X", "crashFix": gm.CRASH_FIX}))
+      gm.due_reason({"file": "GALE_FP1.pdf", "version": gm.VERSION, "failed": "crashed: X", "crashFix": gm.gale_read.CRASH_FIX}))
 refused = {"file": "GALE_FP1.pdf", "version": gm.VERSION, "refused": "grid unread: the bars are 0.10 symmetric"}
 check("a grid refusal before the comb search is due", False, gm.read_done(refused))
 import numpy as _np
@@ -686,8 +686,8 @@ check("a VLM outage from read_page re-raises", True, _raised)
 check("a VLM outage writes no ledger row", {}, gm.load_ledger(_td / "store"))
 _dr = {"file": "p.pdf", "failed": "crashed: Down: x", "attempts": 3, "version": gm.VERSION}
 check("a crashed Down row is due whatever its attempts", False, bool(gm.read_done(_dr)))
-check("a crashed Down row plans as a stamp reread", gm.STAMP_REREAD, gm.due_reason(_dr))
-check("a crashed Down row adds no attempts", 0, _gj.crash_attempts(_dr))
+check("a crashed Down row plans as a stamp reread", gm.gale_read.STAMP_REREAD, gm.due_reason(_dr))
+check("a crashed Down row adds no attempts", 0, _gj.gale_read.crash_attempts(_dr))
 
 # BAR_PITCH: the named pages are due once, a stamped one is done, an unnamed one is no more due.
 check("a named page read before BAR_PITCH is due", False, gm.read_done({"file": "GALE_FP1802187313.pdf", "number": 513, "version": gm.VERSION, "whole": True}))

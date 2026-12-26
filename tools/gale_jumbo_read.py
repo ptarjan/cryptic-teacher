@@ -39,7 +39,7 @@ import gale_inbox as gi
 import gale_read
 import file_archive_org_puzzles as fa
 
-from gale_read import CRASH_FIX, CRASH_LIMIT, STAMP_REREAD, crash_attempts, down_row, file_unreadable, unreadable_due  # noqa: F401 (tests name them here)
+from gale_read import down_row, unreadable_due
 
 TOOLS = Path(__file__).resolve().parent
 ROOT = TOOLS.parent

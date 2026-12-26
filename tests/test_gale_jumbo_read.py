@@ -95,20 +95,20 @@ for n in ("A.pdf", "B.pdf", "C.pdf", "D.pdf"):
     (saved / n).write_bytes(b"x")
 for row in ({"file": "A.pdf", "version": gj.VERSION, "refused": "no grid on the page"},
             {"file": "B.pdf", "failed": "crashed: NameError: x", "attempts": 1, "version": None},
-            {"file": "C.pdf", "failed": "crashed: NameError: x", "attempts": gj.CRASH_LIMIT, "version": gj.VERSION,
-             "crashFix": gj.CRASH_FIX}):
+            {"file": "C.pdf", "failed": "crashed: NameError: x", "attempts": gj.gale_read.CRASH_LIMIT, "version": gj.VERSION,
+             "crashFix": gj.gale_read.CRASH_FIX}):
     gj.append_row(row, store)
 check("a verdict and a page crashed too often are read; a crash and a page with no row are due",
       ["jumbo:B.pdf", "jumbo:D.pdf"], sorted(u["rel"] for u in gj.plan_pages(saved, store)))
 check("the pages' reason is a never-read one", {"never read (Gale fetch)"}, {u["reason"] for u in gj.plan_pages(saved, store)})
 # a page crashed out before CRASH_FIX (tesseract_safe) is due again, under the stamp reason, with fresh attempts
 (saved / "E.pdf").write_bytes(b"x")
-old = {"file": "E.pdf", "failed": "crashed: RuntimeError: tesseract failed (-8)", "attempts": gj.CRASH_LIMIT, "version": gj.VERSION}
+old = {"file": "E.pdf", "failed": "crashed: RuntimeError: tesseract failed (-8)", "attempts": gj.gale_read.CRASH_LIMIT, "version": gj.VERSION}
 check("a crash row of an older CRASH_FIX is due", False, gj.read_done(old))
-check("its reason is the stamp re-read", gj.STAMP_REREAD, gj.due_reason(old))
+check("its reason is the stamp re-read", gj.gale_read.STAMP_REREAD, gj.due_reason(old))
 check("a crash row of this CRASH_FIX at the limit is done", True,
-      gj.read_done({**old, "crashFix": gj.CRASH_FIX}))
-check("older crashes count for no attempts", 0, gj.crash_attempts(old))
+      gj.read_done({**old, "crashFix": gj.gale_read.CRASH_FIX}))
+check("older crashes count for no attempts", 0, gj.gale_read.crash_attempts(old))
 (saved / "E.pdf").unlink()
 
 # --- the number off the page's text
@@ -337,9 +337,9 @@ row = {"file": "x.pdf", "version": gj.VERSION, "whole": False, "opensFix": gj.OP
 check("a listed not-whole row is due once for the VLM", False, gj.read_done(row))
 check("stamped, it is done", True, gj.read_done({**row, "vlmAllFix": gj.VLM_ALL_FIX}))
 check("an unlisted row is done", True, gj.read_done({**row, "file": "y.pdf"}))
-check("a stamp re-due is planned under the fix reread reason", gj.STAMP_REREAD, gj.due_reason(row))
+check("a stamp re-due is planned under the fix reread reason", gj.gale_read.STAMP_REREAD, gj.due_reason(row))
 check("a page never read keeps its reason", "never read (Gale fetch)", gj.due_reason(None))
-check("the fix reread reason is ranked", True, gj.STAMP_REREAD in gj.fa.RANKS)
+check("the fix reread reason is ranked", True, gj.gale_read.STAMP_REREAD in gj.fa.RANKS)
 gj._VLM_ALL_NAMES = None
 
 # --- RESUME_FIX: a page read with fewer clues than lights (clues lost, not misread) is read again once

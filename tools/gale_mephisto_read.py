@@ -32,7 +32,6 @@ import gale_inbox as gi
 import gale_read
 import gale_jumbo_read as jr
 import file_archive_org_puzzles as fa
-from gale_read import CRASH_FIX, CRASH_LIMIT, STAMP_REREAD  # noqa: F401 (tests name them here)
 
 TOOLS = Path(__file__).resolve().parent
 ROOT = TOOLS.parent
