@@ -383,10 +383,11 @@ cov.claim_numbered_sources(led, "listener", by_number)
 assert led.claims[1050] == ("archive.org", "not-fetched"), led.claims
 assert led.claims[3000] == ("gale", "by-hand-only"), led.claims
 # An issue whose page is laid out is held, not to fetch.
-saved_l, cov.laid_out_dates = cov.laid_out_dates, lambda series: ["1950-12-23"]
+saved_l, cov.laid_out_dates = cov.laid_out_dates, lambda series: {"1950-12-23": True, "1951-01-06": False}
 led = cov.Ledger("nation", "numbers")
-led.exists, led.filed = {1050, 3000}, set()
+led.exists, led.filed = {1050, 1052, 3000}, set()
 cov.claim_numbered_sources(led, "nation", by_number)
+assert led.claims[1052] == ("archive.org", "not-read"), led.claims
 assert led.claims[1050] == ("archive.org", "page-held") and 3000 not in led.claims, led.claims
 cov.periodical_dates, cov.laid_out_dates = saved_p, saved_l
 assert cov.CAUSES[("archive.org", "not-fetched")].actionable

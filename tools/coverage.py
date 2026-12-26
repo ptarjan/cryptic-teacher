@@ -131,8 +131,7 @@ def _causes():
         "tools/ocr_full_pass.sh", "its Gale page is downloaded and not yet read: the standing full pass "
         "(tools/ocr_full_pass.sh) lays it out and reads it", True, False)
     out[("archive.org", "page-held")] = Cause(
-        "tools/edition_queue.py", "its magazine page is laid out and no puzzle filed: it waits for the desktop's reader "
-        "behind every other paper (edition_queue.LAST_PAPERS), or was read and refused (filed.jsonl)", True, False)
+        "tools/edition_queue.py", "its magazine page was read and no puzzle filed: filed.jsonl says why", True, False)
     import genius_puzzles
     for key, words in genius_puzzles.LOST_CAUSES.items():
         out[("guardian", key)] = Cause("tools/genius_puzzles.py", words, False, False)
@@ -713,18 +712,21 @@ def periodical_dates(series):
 
 
 def laid_out_dates(series):
-    """Sorted ISO dates of the magazine issues of `series` whose crossword page fetch_nation_scans laid out."""
+    """{ISO date: whether its page was read} of the magazine issues of `series` whose crossword page
+    fetch_nation_scans laid out."""
     import fetch_nation_scans
     if series != "nation":
-        return []
-    return sorted({r["date"] for r in jsonl(downloads.NATION_SCANS / fetch_nation_scans.scan_fetch.LEDGER)
-                   if r.get("date") and r.get("leaves")})
+        return {}
+    rows = archive_coverage.ledger()
+    return {r["date"]: "inputs" in rows.get(r["edition"], ())
+            for r in jsonl(downloads.NATION_SCANS / fetch_nation_scans.scan_fetch.LEDGER)
+            if r.get("date") and r.get("leaves")}
 
 
 def claim_numbered_sources(led, series, by_number):
     """Claim each missing number of `series` no recoverable source claimed yet:
     its page read (pages_read) or, by its estimated print date, downloaded
-    (gale page-held, or archive.org page-held: laid_out_dates); else on an archive.org periodical issue (archive.org
+    (gale page-held, or archive.org page-held or not-read: laid_out_dates); else on an archive.org periodical issue (archive.org
     not-fetched: fetch_archive_org_editions takes it); else inside a Gale
     archive's years (gale_cause)."""
     span = gale_spans().get(series)
@@ -741,11 +743,14 @@ def claim_numbered_sources(led, series, by_number):
             return gale_jumbo.date_of(n)[0].toordinal()
     read = pages_read(series) if span else set()
     ordinals = [datetime.date.fromisoformat(d).toordinal() for d in issues]
-    held = [datetime.date.fromisoformat(d).toordinal() for d in laid]
+    held = {datetime.date.fromisoformat(d).toordinal(): done for d, done in laid.items()}
+    held_days = sorted(held)
 
     def near(days, day):
+        """The day of sorted `days` nearest `day` within ISSUE_SLACK, or None."""
         i = bisect.bisect_left(days, day)
-        return any(abs(o - day) <= ISSUE_SLACK for o in days[max(i - 1, 0):i + 1])
+        return min((o for o in days[max(i - 1, 0):i + 1] if abs(o - day) <= ISSUE_SLACK),
+                   key=lambda o: abs(o - day), default=None)
     for n in sorted(led.exists - led.filed):
         if n in led.claims and CAUSES[led.claims[n]].actionable:
             continue
@@ -757,9 +762,10 @@ def claim_numbered_sources(led, series, by_number):
             continue
         iso = datetime.date.fromordinal(day).isoformat()
         gale = gale_cause(series, iso, ISSUE_SLACK) if span and span[0] <= iso <= span[1] else None
-        if near(held, day):
-            led.claim(n, "archive.org", "page-held")
-        elif gale != "page-held" and near(ordinals, day):
+        issue = near(held_days, day)
+        if issue is not None:
+            led.claim(n, "archive.org", "page-held" if held[issue] else "not-read")
+        elif gale != "page-held" and near(ordinals, day) is not None:
             led.claim(n, "archive.org", "not-fetched")
         elif gale:
             led.claim(n, "gale", gale)
