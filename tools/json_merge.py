@@ -574,8 +574,11 @@ if __name__ == "__main__":
     if sys.argv[1:] == ["--clean"]:
         sys.stdout.write(clean(sys.stdin.read()))
         sys.exit(0)
+    if len(sys.argv) == 3 and sys.argv[1] == "--same":  # stdin's JSON against FILE's, whatever their layouts
+        with open(sys.argv[2], encoding="utf-8") as f:
+            sys.exit(json.load(f) != json.load(sys.stdin))
     if len(sys.argv) == 5 and sys.argv[1] == "--puzzle":
         sys.exit(main_puzzle(*sys.argv[2:]))
     if len(sys.argv) != 4:
-        sys.exit("usage: json_merge.py [--puzzle] ANCESTOR CURRENT OTHER | json_merge.py --clean")
+        sys.exit("usage: json_merge.py [--puzzle] ANCESTOR CURRENT OTHER | json_merge.py --clean | json_merge.py --same FILE")
     sys.exit(main(*sys.argv[1:]))

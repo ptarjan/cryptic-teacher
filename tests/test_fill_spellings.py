@@ -7,6 +7,7 @@ import re
 import sys
 os.chdir(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
 
+import backfill_fields
 import fill_spellings as F
 import validate_annotations as v
 from _check import want_got_args as check, fails
@@ -31,7 +32,5 @@ check("prose spellings are distinct and upper case", ["FLÂNEUR"],
 
 check("the shape grace window is gone", True, not hasattr(v, "SHAPE_GRACE_UNTIL") and not hasattr(v, "SHAPE_GRACE_FIELDS"))
 
-sh = open("prereset_backfill.sh").read()
-check("the burn skips spelling.unsaid", True,
-      bool(re.search(r"spelling\.unsaid\)[^\n]*continue ;;", sh)))
+check("the burn skips spelling.unsaid", None, backfill_fields.prompt("spelling.unsaid", ""))
 raise SystemExit(len(fails))

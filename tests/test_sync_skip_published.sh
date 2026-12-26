@@ -7,6 +7,7 @@
 set -u
 export PUSH_BATCH_SECS=0  # every push at once, not batched 5 min apart (tools/push_puzzle_commit.sh)
 here=$(cd "$(dirname "$0")/../tools" && pwd)
+REPO=${here%/tools}
 eval "$(sed -n '/^sync_attempt() {/,/^}/p;/^publish_commits() {/,/^}/p;/^sync_tree() {/,/^}/p;/^json_unchanged() {/,/^}/p;/^shelve_code_edits() {/,/^}/p;/^sync_tree_around_dirty() {/,/^}/p;/^merge_edited_data() {/,/^}/p' "$here/prereset_backfill.sh")"
 eval "$(sed -n '/^under_index_lock() {/,/^}/p' "$here/puzzle_worker.sh")"
 alert() { echo "$*" >>"$t/alerts"; }

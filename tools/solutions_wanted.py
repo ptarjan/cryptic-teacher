@@ -680,6 +680,9 @@ def main():
         if until:
             print(until.isoformat())
         return 1 if until else 0
+    if "--state-path" in sys.argv:  # the release state's file, which the burn watches (pool_held_sig)
+        print(state_path())
+        return 0
     if "--self-test" in sys.argv:
         return 1 if self_test() else 0
     if "--tsv" in sys.argv:

@@ -13,6 +13,8 @@ import _path  # puts tools/ on sys.path
 import re
 from pathlib import Path
 
+import backfill_fields
+
 TOOLS = Path(__file__).resolve().parent.parent / "tools"
 burn = (TOOLS / "prereset_backfill.sh").read_text()
 worker = (TOOLS / "puzzle_worker.sh").read_text()
@@ -43,7 +45,8 @@ assert fin.index("-eq 3") < fin.index("worker_forget") < fin.index("worker_clean
 # Every "change nothing else" backfill prompt carries the shape exception.
 exc = re.search(r'^SHAPE_EXCEPTION="(.*)"$', burn, re.M)
 assert exc and "flagged" in exc.group(1) and "annotate_check.py --view" in exc.group(1)
-for marker in ("This is ADDITIVE", "has clues whose definition, type or building blocks disagree"):
+assert " EXCEPTION" in backfill_fields.prompt("features", " EXCEPTION")[1]
+for marker in ("has clues whose definition, type or building blocks disagree",):
     line = next(l for l in burn.splitlines() if marker in l)
     assert "$SHAPE_EXCEPTION" in line, marker
 print("resume not redo: all checks passed")

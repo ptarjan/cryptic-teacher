@@ -585,7 +585,7 @@ STOP_AT=$(( RESET_AT - 300 ))
 # macOS and a FILE's mtime on GNU, so the one spelling means two different
 # things and this argument is an epoch second. (The -r above it is a directory,
 # which both agree on.)
-echo "deadline $(python3 -c "import sys,time; print(time.strftime('%a %H:%M', time.localtime(int(sys.argv[1]))))" "$STOP_AT")"
+echo "deadline $(python3 tools/prereset_plan.py --deadline "$STOP_AT")"
 fi
 past_deadline() {
   [ "$(date +%s)" -ge "$STOP_AT" ] || [ -e "$PRERESET_PAUSE" ] || usage_held
@@ -1737,7 +1737,7 @@ POOL_HELD_CHECK_US=0     # when the signature was last read
 POOL_HELD_SECS="${POOL_HELD_SECS:-20}"  # how often
 COLD_STATE_FILE=""       # solutions_wanted.state_path(), read once
 pool_held_sig() {
-  [ -n "$COLD_STATE_FILE" ] || COLD_STATE_FILE=$(python3 -c 'import sys; sys.path.insert(0, "tools"); import solutions_wanted; print(solutions_wanted.state_path())' 2>/dev/null) || COLD_STATE_FILE=none
+  [ -n "$COLD_STATE_FILE" ] || COLD_STATE_FILE=$(python3 tools/solutions_wanted.py --state-path 2>/dev/null) || COLD_STATE_FILE=none
   printf '%s:%s' "$(stat -c %Y:%s "$COLD_STATE_FILE" 2>/dev/null)" \
     "$(git --no-optional-locks rev-parse HEAD:tools/solutions_wanted.py HEAD:tools/prereset_plan.py HEAD:tools/data/cold_hold.tsv 2>/dev/null | tr '\n' :)"
 }
@@ -2611,7 +2611,7 @@ sync_tree_around_dirty() {
 
 # True when the working copy of JSON file $1 parses to what HEAD has.
 json_unchanged() {
-  git show "HEAD:$1" 2>/dev/null | python3 -c 'import json,sys; sys.exit(json.load(open(sys.argv[1])) != json.load(sys.stdin))' "$1" 2>/dev/null
+  git show "HEAD:$1" 2>/dev/null | python3 "$REPO/tools/json_merge.py" --same "$1" 2>/dev/null
 }
 
 # A run authors its puzzle, the clues-only file its solve removes, and data
@@ -2897,29 +2897,7 @@ shape_widen() {
     queue+=("$id")
     SHAPE_RULE_OF[$id]=$rule
     n=$((n + 1))
-  done < <(python3 - "$lead" <<'PY'
-import json, sys
-sys.path.insert(0, "tools")
-import shape_queue, clue_bag
-lead = sys.argv[1]
-listed = clue_bag.pickable_ids()  # not the puzzles awaiting a preamble
-backlog = json.load(open("tools/annotation_backlog.json"))
-rules = sorted((k for k in backlog if k.startswith("wordplay.") and k != "wordplay.unchecked"),
-               key=lambda k: k != lead)
-seen = set()
-for rule in rules:
-    for pid, _ in sorted(backlog[rule].items(), key=lambda kv: kv[1]):
-        if pid in listed and pid not in seen:
-            seen.add(pid)
-            print(pid, rule)
-# a puzzle listed only by a detector row (poolGap, nestedContainer, ...) is named by that row's rule,
-# not by the lead's: 11-03 12:07 "wasted runs ... from wordplay.delSingle" were 10 such fill-ins
-pend = shape_queue.pending()
-for pid in sorted(listed - seen):
-    why = pend[pid][min(pend[pid])]
-    print(pid, "wordplay." + (why.split(":")[0].split(";")[0].strip() or lead.split(".", 1)[-1]))
-PY
-)
+  done < <(python3 tools/backfill_fields.py shape-ids "$lead")
   SHAPE_SWEPT=1
   echo "  $lead: the whole shape list drains in this pool — $n more puzzles from the other rules, $(( ${#queue[@]} - at )) queued"
 }
@@ -3025,7 +3003,7 @@ if [ "$POOL_PHASE" = "" ] || [ "$POOL_PHASE" = annotate ]; then
   if [ ${#queue[@]} -gt 0 ]; then run_pool "Annotate" "$ANNOTATE_PROMPT" 1 || annotate_stopped=1; fi
   # Read here, so a re-exec in the field backfills keeps the list it was
   # draining.
-  fields=($(python3 -c 'import json;print(" ".join(k for k in json.load(open("tools/annotation_backlog.json")) if not k.startswith("_")))'))
+  fields=($(python3 tools/backfill_fields.py fields))
   field_i=0
 fi
 
@@ -3054,21 +3032,7 @@ for ((; field_i < ${#fields[@]}; field_i++)); do
     echo "($field: drained in round 1; its list is re-read at the next start)"
     continue
   fi
-  # Smallest backlog first: with an unknown amount of quota left, finishing four
-  # puzzles beats getting most of the way through one.
-  nums=$(python3 -c 'import json,sys
-d=json.load(open("tools/annotation_backlog.json")).get(sys.argv[1],{})
-print(" ".join(n for n,_ in sorted(d.items(), key=lambda kv: kv[1])))' "$field")
-  # A wordplay.<rule> key is a shape rule, not a field: a run can only redo the
-  # clues tools/shape_queue.py still lists for the puzzle (its view's `flagged`).
-  # A puzzle with none pending has nothing a run can do, and was bought anyway:
-  # 20 of 27 such runs on 11-02..03 ended "produced no change", the model saying
-  # there is no field to add. Kept on the backlog; the queue decides.
-  if [[ $field == wordplay.* && $field != wordplay.unchecked && -n $nums ]]; then
-    # shellcheck disable=SC2086  # $nums is a list of puzzle ids
-    nums=$(python3 -c 'import sys; sys.path.insert(0, "tools"); import clue_bag
-p = clue_bag.pickable_ids(); print(" ".join(n for n in sys.argv[1:] if n in p))' $nums)
-  fi
+  nums=$(python3 tools/backfill_fields.py ids "$field")
   # A puzzle this field's run already answered "nothing to change", its puzzle and the rules unchanged since,
   # is not asked again (tools/asked_nothing.py): the list names it for as long as a clue lacks the field, and
   # the burn bought the same answer at every start (12-10: independent-12429, `features`, five runs).
@@ -3077,43 +3041,14 @@ p = clue_bag.pickable_ids(); print(" ".join(n for n in sys.argv[1:] if n in p))'
     nums=$(python3 tools/asked_nothing.py filter "$field" $nums | tr '\n' ' ')
   fi
   echo "$field backlog: ${nums:-none}"
-  name="\`$field\`"
   # CT_BACKFILL_FIELD: annotate_check.field_due, the clues a bag of this field's pool writes.
-  unset CT_BACKFILL_FIELD; MSG_COST=""
+  unset CT_BACKFILL_FIELD
   [[ $BAG_FIELDS == *" $field "* ]] && export CT_BACKFILL_FIELD=$field
-  case "$field" in
-    explanation.definitionFit) what="ONE sentence saying why the answer means the definition; it renders last in the walkthrough" ;;
-    indicators.note) name="\`note\` on each indicator object (the \`indicators\` on the \`wordplay\` tree's ops and on \`definitions\`)"
-      what="ONE sentence saying why THOSE words carry THAT instruction — never the generic sentence about what the device does, and never a word of the answer" ;;
-    blocks.note) name="\`notes\` entry on each block (the \`[words]LETTERS\` leaf in \`wp\`)"
-      what="ONE sentence saying why THOSE words give THOSE letters, keyed in \`notes\` by the leaf's words" ;;
-    explanation.surface) what="ONE sentence, 25 words max, of the picture the clue pretends to paint — never its mechanics" ;;
-    indicators.for) name="\`for\` on each indicator object"
-      what="the one name from the clue's own \`type\` whose operation those words signal" ;;
-    messages) MSG_COST=" Work from the output of python3 tools/annotate_check.py --view @ and the grammar in tools/annotate_prompt.md alone: do not Read the puzzle JSON (50 KB+), tools/hidden_messages.py, annotate_check.py, apply_annotations.py, annotation.py or wordplay.py, and do not read tools/ code to find out how a check works (84 turns of that cost 400k tokens on genius-211, 12-01). Only the clues the preamble's device touches change: write each in the _ann file with its hiddenLetter, plus the \"messages\" key, in one edit, then run annotate_check.py until clean. A bare letter the preamble supplies is a piece with no clue words (\`ins<in>(X, [two]I + T)\`: the T has no brackets); an extra letter is \`del(<part>, L)\` with no indicator. If the check still refuses after two edits, run python3 tools/annotate_check.py @ --withdraw \"<the check's own words>\" and stop: do not debug the tooling."
-      name="\`hiddenLetter\` on each clue the preamble's hidden-letter device touches, and the puzzle's \`messages\` (the _ann file's \"messages\" key),"
-      what="the letter the clue's wordplay adds, omits or misprints, and the phrase those letters spell, as tools/annotate_prompt.md describes; an omitted letter is written in the wordplay as the prompt's grammar says" ;;
-    # indicators.for and assembly.anagrams are derived (the op names the type;
-    # the evaluator works the shuffle out) and refused if written, so a puzzle
-    # leaves those lists at the --tighten that follows the migration and is
-    # never queued for them.
-    # Unchecked steps are a re-parse, not an additive field: not backfilled
-    # here (design/puzzle_format.md, step 8).
-    # Spelling is display only (the grid holds letters): tools/fill_spellings.py
-    # writes it where it is unambiguous, and the rest stays a warning. A model run
-    # costs more than the field is worth.
-    spelling.unsaid) echo "  not a backfill (tools/fill_spellings.py fills it); skipped"; continue ;;
-    wordplay.unchecked) echo "  not a backfill (a re-parse of the step); skipped"; continue ;;
-    assembly.anagrams) name="\`assembly.anagrams\` entry"
-      what="{fodder, gives} for the clue's shuffle: every letter that goes in, and what it becomes" ;;
-    *) what="the field as tools/annotate_prompt.md describes it" ;;
-  esac
-  FIELD_WHAT="$name, $what"
-  prompt="In this repo, add the missing $name to every annotated clue in @PATH@ that lacks one. It is $what. tools/annotate_prompt.md (appended to your system prompt) and docs/STYLE.md set the voice, and read an existing puzzle that already has the field so yours match. This is ADDITIVE: change nothing else, do not rewrite existing hints, types, indicator texts or assembly. Run python3 tools/annotate_check.py @ until it reports clean. Do not commit — the calling script commits.$SHAPE_EXCEPTION$MSG_COST"
-  # "Add the missing wordplay.anaStandIn" read as a field to add, and runs said
-  # there was none and stopped (7 of 27 no-change runs had a clue listed).
-  [[ $field == wordplay.* ]] &&
-    prompt="In this repo, the annotated crossword @ (@PATH@) has hints whose wordplay tree breaks the shape rule \`@RULE@\` (a validator check, not a field to add). Run python3 tools/annotate_check.py --view @: the entries it lists under \`flagged\` in tools/_puzzle_@.json are the ones to redo. Write a new annotation for each as the view says, following tools/annotate_prompt.md (appended to your system prompt), and change nothing else. Run python3 tools/annotate_check.py @ until it reports clean. Do not commit — the calling script commits."
+  # FIELD_WHAT is bag_prompt's wording of the field; the prompt is the per-puzzle run's.
+  if ! spec=$(python3 tools/backfill_fields.py prompt "$field" "$SHAPE_EXCEPTION"); then
+    echo "  ${spec:-tools/backfill_fields.py failed on $field; skipped}"; continue
+  fi
+  { IFS= read -r FIELD_WHAT; IFS= read -r prompt; } <<<"$spec"
   # The field a re-exec came back into keeps its queue.
   if [ "$POOL_PHASE" != "$field" ]; then
     POOL_PHASE=$field
@@ -3125,8 +3060,7 @@ p = clue_bag.pickable_ids(); print(" ".join(n for n in sys.argv[1:] if n in p))'
     # clue on the shape list) is no tail to clue_bag.py, so every one of them ran
     # alone at ~18k tokens a clue. Kept: what the list holds, and a conversation
     # already under way (its sid file).
-    mapfile -t kept < <(printf '%s\n' "${queue[@]:$at}" | python3 -c 'import sys, os; sys.path.insert(0, "tools"); import shape_queue, clue_bag
-p = clue_bag.pickable_ids(); print("\n".join(n for n in sys.stdin.read().split() if n in p or os.path.exists(os.path.join(sys.argv[1], n + ".sid"))))' "$RUNS" | grep .)
+    mapfile -t kept < <(printf '%s\n' "${queue[@]:$at}" | python3 tools/backfill_fields.py kept "$RUNS")
     [ ${#kept[@]} -lt $(( ${#queue[@]} - at )) ] &&
       echo "$field: $(( ${#queue[@]} - at - ${#kept[@]} )) carried-over puzzles have no clue on the shape list — dropped from the queue"
     queue=("${queue[@]:0:$at}" ${kept[@]+"${kept[@]}"})

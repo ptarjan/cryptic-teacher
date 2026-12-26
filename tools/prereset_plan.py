@@ -70,6 +70,7 @@ rest in round-robin order). The cover never reorders that tail.
 
     tools/prereset_plan.py [--may-pause] --width [CURRENT]  # runs to keep in flight here, and those the quota allows anywhere (widths)
     tools/prereset_plan.py --why  # the cap that set the last width, in words
+    tools/prereset_plan.py --deadline EPOCH  # it as "Wed 04:00"
     tools/prereset_plan.py --backlog "ANNOTATE_BLOCKED" "SOLVE_BLOCKED"  # the queue
     tools/prereset_plan.py --unsolved ID      # exit 0 when ID lacks any answer
     ids | tools/prereset_plan.py --cold-held-many   # those of the ids the burn starts no cold solve of now (cold_hold)
@@ -5593,6 +5594,9 @@ def main():
             print(json.loads((home / mem_gate.BURN_STATE).read_text()).get("why") or "")
         except (OSError, ValueError):
             print("")
+        return 0
+    if "--deadline" in sys.argv:  # EPOCH as the burn's log prints it, on the machine's own clock
+        print(time.strftime("%a %H:%M", time.localtime(int(sys.argv[sys.argv.index("--deadline") + 1]))))
         return 0
     if "--width" in sys.argv:
         at = sys.argv.index("--width")
