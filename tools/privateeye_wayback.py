@@ -235,10 +235,19 @@ def answer_rows(part, direction):
         if re.match(r"\s*(?:\(?see\b(?!\.)|(?:ac|dn)\b\.?\))", words, re.I) or key in seen:
             continue
         letters = re.sub(r"[^A-Z]", "", unicodedata.normalize("NFKD", words).upper())
-        if letters and len(letters) <= 40 and 0 < int(re.match(r"\d+", key)[0]) <= 40:
+        if letters and len(letters) <= 40 and int(re.match(r"\d+", key)[0]) > 0:
             seen.add(key)
             out.append((key, direction, letters))
     return out
+
+
+def grid_rows(puzzle, rows):
+    """answer_rows' rows less those numbered over 40 that name no light of this
+    grid: a jumbo's numbers run past 80, a number that size in the page's other
+    text is no answer."""
+    lights = {e["number"] for e in puzzle["entries"]}
+    return [r for r in rows
+            if int(re.match(r"\d+", r[0])[0]) <= 40 or int(re.match(r"\d+", r[0])[0]) in lights]
 
 
 def _unjunk(words):
@@ -505,7 +514,7 @@ def build(num, held):
         day = fp.fetch_cover_date(num + ISSUE_OFFSET)
         puzzle["date"] = day.isoformat() if day else None
     for ts, rows in held.get("answers") or []:
-        solutions, problem = fp.solve_from_rows(puzzle, rows)
+        solutions, problem = fp.solve_from_rows(puzzle, grid_rows(puzzle, rows))
         if solutions:
             for e in puzzle["entries"]:
                 e["solution"] = solutions[f"{e['number']}-{e['direction']}"]

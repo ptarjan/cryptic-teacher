@@ -23,4 +23,10 @@ check("the list ends before the next headline's capitals (No 18)", rows[-1] == (
 rows = got("5/7 ac. Jim Crow 7 (see 5 ac.) 9 Swill 15/52 dn. Nazi Party 16 Susan", "across")
 check("a tail's direction is no part of the answer (No 147)",
       rows == [("5/7ac", "JIMCROW"), ("9", "SWILL"), ("15/52dn", "NAZIPARTY"), ("16", "SUSAN")], rows)
+rows = got("39 Apt 41 Susan 82 Swill. MONDAY, MARCH 3, 44 BC", "across")
+check("a jumbo's numbers over 40 are read", rows == [("39", "APT"), ("41", "SUSAN"), ("82", "SWILL")], rows)
+grid = {"entries": [{"number": n} for n in (39, 41, 82)]}
+kept = pw.grid_rows(grid, [("39", "across", "APT"), ("82", "across", "SWILL"), ("98", "across", "STRAY")])
+check("a number over 40 that names no light of the grid is dropped",
+      [k for k, _d, _w in kept] == ["39", "82"], kept)
 sys.exit(1 if fails else 0)
