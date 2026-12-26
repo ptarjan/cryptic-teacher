@@ -4,6 +4,29 @@ Where the repo keeps things: `tools/` holds the scripts, `tests/` the tests, `do
 prose, `puzzles/` and `clues_only/` the data, and `.github/workflows/` the CI.
 For any one file, read its own docstring or header comment.
 
+## Layers in tools/
+
+`tools/` is flat. What keeps it apart is a table: `tools/data/layers.json` gives
+every `tools/*.py` a layer, and `tests/test_layers.py` fails on a tool with no
+layer and on an import against the direction. A new tool takes one line: its name
+in the `modules` of the layer whose job it does. Each layer imports itself and:
+
+| Layer | Holds | Also imports |
+|---|---|---|
+| base | paths, http, git, files, locks, caches; knows no puzzle | nothing |
+| model | what a puzzle, light, clue, count, annotation and wordplay tree is | base |
+| rules | is this right? validators, integrity, detectors; never writes | base, model |
+| store | put it on disk: writer, index, shims, held clues, difficulty | base, model, rules |
+| scan | pictures and OCR to clues and grids | base, model, rules, store |
+| sources | one filer or fetcher per paper, blog parsers, cross-checks | base, model, rules, store, scan |
+| hints | write, check, mend and queue annotations; cold solves; blog and letter facts | base, model, rules, store |
+| site | pages, cards, progress | base, model, rules, store, hints |
+| ops | burn width, queues, CI, reports | every layer; nothing else imports it |
+
+The wrong-way imports there already were are the table's `exceptions`, a list
+that only shrinks: removing one means deleting its line and lowering `CEILING` in
+the test.
+
 ## Downloaded source material
 
 Everything a fetcher downloads lives outside the repo under one root on a
