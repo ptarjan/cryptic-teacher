@@ -396,7 +396,7 @@ def puzzle_page(puz, meta, prev_p, next_p):
             "its solutions only as pictures of filled-in grids, with no puzzle number or date to "
             "match them by. Treat these answers as very likely right, not certain.</p>")
     elif ours:
-        # Worded as the app's unverifiedNote() is (app-picker.js).
+        # Worded as the app's unverifiedNote() is (badges.js).
         body.append(f'<p class="unofficial-note">{unverified_note(paper, ours)}</p>')
     if annotated:
         body.append(

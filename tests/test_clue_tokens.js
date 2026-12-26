@@ -43,7 +43,7 @@ check(words(B, [at(B, "toto naves"), at(B, "\u2014\u2014 \u2014\u2014")]) === "t
 // from another clue (annotation.wordplayClue), so only its definitions are placed
 // in its own clue, even where an indicator word also occurs there.
 {
-  const a = src.indexOf("const isLetter"), b = src.indexOf("// Which stretches of the clue are lit", a);
+  const a = src.indexOf("const isLetter"), b = src.indexOf("\n  }\n", src.indexOf("function placedPieces", a)) + 4;
   const make = (ann, text) => new Function("annOf", "clueText", "cpToIdx", "blockPieces",
     src.slice(a, b) + "\nreturn { placedFragments, placedPieces };")(
     () => ann, () => text, (s, n) => n, () => (ann.blocks || []));
@@ -53,7 +53,7 @@ check(words(B, [at(B, "toto naves"), at(B, "\u2014\u2014 \u2014\u2014")]) === "t
   const kinds = (ann) => { const m = make(ann, clue); return m.placedFragments({}).map((f) => f.kind).join(",") +
     "|" + m.placedPieces({}).length; };
   check(kinds(base) === "def,ind,link|1", "ordinary entry keeps definition, indicator, link and piece: " + kinds(base));
-  // The shape that ships: `wordplaySource` on the ENTRY, none on the annotation; app-core's annOf
+  // The shape that ships: `wordplaySource` on the ENTRY, none on the annotation; entry.js annOf
   // (run here as the app has it) adds wordplayClue from the source entry's printed clue.
   const aOf = src.indexOf("const annOf = (e) =>"), bOf = src.indexOf("// What the clue itself solves to", aOf);
   const entryOf = new Function("S", "holderOf", "blogAnn",
@@ -84,7 +84,7 @@ check(words(B, [at(B, "toto naves"), at(B, "\u2014\u2014 \u2014\u2014")]) === "t
 // indicator; the first is the link word. Searching would give the indicator the
 // first "in"; the tree's stored offset places it.
 {
-  const a = src.indexOf("const isLetter"), b = src.indexOf("// Which stretches of the clue are lit", a);
+  const a = src.indexOf("const isLetter"), b = src.indexOf("\n  }\n", src.indexOf("function placedPieces", a)) + 4;
   const clue = "This Eve's never in the same place in the street picked up";
   const make = (ann) => new Function("annOf", "clueText", "cpToIdx", "blockPieces",
     src.slice(a, b) + "\nreturn { placedFragments, placedPieces };")(
@@ -109,7 +109,7 @@ check(words(B, [at(B, "toto naves"), at(B, "\u2014\u2014 \u2014\u2014")]) === "t
   const pieces = make({ definitions: [], indicators: [], linkWords: [], blocks: [{ clueFragment: "in", gives: "X" }],
     wordplay: { op: "concat", parts: [{ words: "in", at: 35 }] } }).placedPieces({});
   check(pieces.length === 1 && pieces[0].i === 35, "piece takes its leaf's position, not the first copy");
-  // The blocks question is graded at placedPieces' position for piece k (app-teach
+  // The blocks question is graded at placedPieces' position for piece k (pieces.js
   // rungSpans), so two pieces of one word each get their own copy, by index.
   const two = make({ definitions: [], indicators: [], linkWords: [],
     blocks: [{ clueFragment: "in", gives: "X" }, { clueFragment: "in", gives: "Y" }],

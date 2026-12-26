@@ -1,0 +1,88 @@
+// The grid and entries of the open puzzle, built from its file.
+import { S } from "./state.js";
+import { buildLeaderOf, entryId, entryKey, expandEntries, offGridEntries } from "./entry.js";
+import { refreshAll } from "./open.js";
+
+  export function forEachCell(fn) {
+    for (let y = 0; y < S.P.dimensions.rows; y++)
+      for (let x = 0; x < S.P.dimensions.cols; x++)
+        if (S.cells[y][x]) fn(S.cells[y][x]);
+  }
+
+  // ---------- build model ----------
+  export function buildModel() {
+    const { rows, cols } = S.P.dimensions;
+    S.cells = Array.from({ length: rows }, () => Array(cols).fill(null));
+    const DIR_ORDER = { across: 0, down: 1, offgrid: 2 };
+    S.entries = expandEntries(S.P.entries).concat(offGridEntries(S.P)).sort((a, b) =>
+      DIR_ORDER[a.direction] - DIR_ORDER[b.direction] || a.number - b.number);
+    S.byId = {};
+    S.entries.forEach((e) => { S.byId[entryId(e)] = e; });
+    S.leaderOf = buildLeaderOf(S.entries);
+    S.holders = new Map(S.entries.map((e) => [e, S.byId[S.leaderOf[entryId(e)]] || e]));
+    S.legs = {};
+    S.entries.forEach((e) => { (S.legs[entryKey(e)] = S.legs[entryKey(e)] || []).push(e); });
+    S.entries.forEach((e) => {
+      if (e.vid || e.offGrid) return;
+      for (let i = 0; i < e.length; i++) {
+        const x = e.position.x + (e.direction === "across" ? i : 0);
+        const y = e.position.y + (e.direction === "down" ? i : 0);
+        if (!S.cells[y][x]) S.cells[y][x] = { x, y, sol: null, num: null, across: null, down: null, letter: "", wrong: false, revealed: false };
+        const c = S.cells[y][x];
+        // A square two answers of one direction share (sharedLights) lists
+        // them both; gridEntry's sharedPick says which it means.
+        if (c[e.direction] && c[e.direction] !== entryId(e)) {
+          c.shares = c.shares || {};
+          (c.shares[e.direction] = c.shares[e.direction] || [c[e.direction]]).push(entryId(e));
+        } else c[e.direction] = entryId(e);
+        if (i === 0) c.num = c.num || e.number;
+        if (e.solution) c.sol = e.solution[i];
+      }
+    });
+    // Unclued lights own their squares as entries do, but are walked by their
+    // listed cells; printed letters are given, so they are filled and locked.
+    S.unclued = (S.P.unclued || []).map((u, n) => u.cells.map(({ x, y }, i) => {
+      if (!S.cells[y][x]) S.cells[y][x] = { x, y, sol: null, num: null, across: null, down: null, letter: "", wrong: false, revealed: false };
+      const c = S.cells[y][x];
+      if (c.light === undefined) c.light = n;
+      c.unclued = true;
+      c.sol = c.sol || (u.solution ? u.solution[i] : null);
+      return c;
+    }));
+    applyPrinted();
+  }
+
+  export function applyPrinted() {
+    (S.P.printed || []).forEach(({ x, y, letter }) => {
+      const c = S.cells[y] && S.cells[y][x];
+      if (!c) return;
+      c.printed = true; c.sol = c.sol || letter;
+      c.letter = letter; c.wrong = false; c.revealed = false;
+    });
+  }
+
+  // The unclued light the cursor is walking: only on a square no entry covers,
+  // since a shared square is reached through its entry.
+  export function currentLight() {
+    const c = S.cells[S.cur.y] && S.cells[S.cur.y][S.cur.x];
+    if (!c || c.across || c.down || c.light === undefined) return null;
+    return S.unclued[c.light];
+  }
+  export function stepLight(delta) {
+    const light = currentLight();
+    if (!light) return;
+    const i = light.findIndex((c) => c.x === S.cur.x && c.y === S.cur.y);
+    const c = light[Math.min(light.length - 1, Math.max(0, i + delta))];
+    S.cur.x = c.x; S.cur.y = c.y;
+  }
+  export function selectLight(light) {
+    S.hintFocus = null;
+    const c = light.find((q) => !q.letter && !q.across && !q.down)
+      || light.find((q) => !q.across && !q.down) || light[0];
+    S.cur.x = c.x; S.cur.y = c.y;
+    if (!c.across && !c.down) S.cur.dir = "across";
+    else if (!c[S.cur.dir]) S.cur.dir = c.across ? "across" : "down";
+    refreshAll();
+  }
+  // A square no source answered counts once it is filled.
+  export const uncluedSolved = () => S.unclued.every((l) => l.every((c) => (c.sol ? c.letter === c.sol : !!c.letter)));

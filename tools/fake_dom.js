@@ -318,7 +318,7 @@ function bootApp(opts) {
   canonicalLink.href = (fs.readFileSync(path.join(ROOT, "index.html"), "utf8")
     .match(/<link rel="canonical" href="([^"]+)"/) || [])[1] || "";
   const document = {
-    visibilityState: "visible", // app-core's A/B visit waits on 3s of visibility
+    visibilityState: "visible", // newcomer.js's A/B visit waits on 3s of visibility
     // reader.js counts nothing on a page without focus; opts.unfocused is the
     // headless browser whose page never has it.
     hasFocus() { return !options.unfocused; },

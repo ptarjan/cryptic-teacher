@@ -415,7 +415,7 @@ button:disabled:hover { border-color: var(--line); }
 }
 
 /* The rating labels: difficulty (gentle, moderate, tough, brutal) and enjoyment (loved,
-   liked, average, mixed). ONE component for both, drawn by ratingBadge() in app-picker.js
+   liked, average, mixed). ONE component for both, drawn by ratingBadge() in badges.js
    and rating_badge() in tools/build_seo_pages.py, so the two cannot drift: an outlined
    pill, one size, one font, one case, centred. Each label has ONE colour, set here as a
    variable that the badge, the charts' bars and their keys all read. Outlined rather than
@@ -1771,15 +1771,15 @@ footer { margin-top: 34px; border-top: 1px solid var(--line); font-size: .8rem; 
   .layout { gap: 10px; }
 }
 
-/* Step 9: the one clue. app-boot.js moves #hint-clue out of the panel (below the
+/* Step 9: the one clue. boot.js moves #hint-clue out of the panel (below the
    fold) into .left-col, right before the hint panel, wherever the page scrolls
-   (PIN_CLUE_MQ in app-core.js). On a phone it is sticky there: in flow it sits
+   (PIN_CLUE_MQ in dom.js). On a phone it is sticky there: in flow it sits
    flush on top of the answer boxes, and once the page scrolls past that spot it
    sticks to the top of the visible area while the panel scrolls under it, so
    the clue never parts from the boxes it is the clue for. --vv-top is how far
    the iOS keyboard has panned the visible area down (0 with no keyboard; see
    trackVisualViewport). No ancestor sets overflow, so sticky has the whole
-   column. The 700px query is CLUE_PHONE_MQ in app-core.js; the two must stay
+   column. The 700px query is CLUE_PHONE_MQ in dom.js; the two must stay
    identical. */
 @media (max-width: 700px) {
   #hint-clue {
@@ -2120,7 +2120,7 @@ html.ct-boot #boot-grid { display: block; }
    paint, so nothing moves when the bar arrives and nothing hides under it.
    It stays put while a keyboard is up (kbd-up hides only the bar), because
    padding that came and went would reflow the grid under the solver's finger. */
-/* The "a new version is ready" pill (app-boot.js): clear of the tab bar when
+/* The "a new version is ready" pill (update.js): clear of the tab bar when
    there is one, of the home indicator when there is not. */
 .update-pill {
   position: fixed; left: 50%; transform: translateX(-50%); z-index: var(--z-update);

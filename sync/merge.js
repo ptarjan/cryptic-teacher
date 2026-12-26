@@ -183,7 +183,7 @@
     const hintsEarned = eachKey(ae, be, (k) => unionRungs(ae[k], be[k]));
 
     // Steps a wrong answer was given on, and steps opened free because their
-    // content was already on screen (app-core.js hintsMissed, hintsGiven):
+    // content was already on screen (hints.js hintsMissed, hintsGiven):
     // unions, like the two above. A miss stands even if the other device
     // worked the step out, so a sync never turns a charged miss into a free one.
     const am = liveA && isObj(a.hintsMissed) ? a.hintsMissed : {};
@@ -192,12 +192,12 @@
     const ag = liveA && isObj(a.hintsGiven) ? a.hintsGiven : {};
     const bg = liveB && isObj(b.hintsGiven) ? b.hintsGiven : {};
     const hintsGiven = eachKey(ag, bg, (k) => unionRungs(ag[k], bg[k]));
-    // Steps Reveal answer paid for (app-core.js hintsBought): a union too.
+    // Steps Reveal answer paid for (hints.js hintsBought): a union too.
     const abo = liveA && isObj(a.hintsBought) ? a.hintsBought : {};
     const bbo = liveB && isObj(b.hintsBought) ? b.hintsBought : {};
     const hintsBought = eachKey(abo, bbo, (k) => unionRungs(abo[k], bbo[k]));
 
-    // The squares a letter was revealed in (app-core.js lettersRevealed): a
+    // The squares a letter was revealed in (hints.js lettersRevealed): a
     // set, so the union. A letter revealed on either device was spent.
     const alr = liveA && isObj(a.lettersRevealed) ? a.lettersRevealed : {};
     const blr = liveB && isObj(b.lettersRevealed) ? b.lettersRevealed : {};

@@ -2,7 +2,7 @@
 //
 //     node tests/test_progress_file.js
 //
-// Runs app-view.js's "progress file" block and its applyEnvelope as written, in
+// Runs sync.js's "progress file" block and its applyEnvelope as written, in
 // a vm, against a fake store, the real sync/merge.js and a fake download.
 // Checked: a download restores into an empty browser exactly (round trip, with
 // the sync code); restoring merges, so a newer square, a reset and a rung
@@ -23,7 +23,7 @@ const a1 = APP.indexOf("// ---- end progress file ----");
 const b0 = APP.indexOf("function applyEnvelope(");
 const b1 = APP.indexOf("function syncFetch(");
 if (a0 < 0 || a1 < a0 || b0 < 0 || b1 < b0) {
-  console.error("FAIL: app-view.js has lost its progress file block or applyEnvelope");
+  console.error("FAIL: sync.js has lost its progress file block or applyEnvelope");
   process.exit(1);
 }
 const SRC = APP.slice(b0, b1) + "\n" + APP.slice(a0, a1);

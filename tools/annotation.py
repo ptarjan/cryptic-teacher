@@ -1189,7 +1189,7 @@ def view(ann, entry, puzzle=None):
         links = [run for _, run in found]
         # Where the page lights each indicator and link word: the located tree's own offsets, in the
         # order of `indicators` and `linkWords`. A word the clue prints twice has one true place here,
-        # where the app could only search for it (app-view.js placedFragments reads these).
+        # where the app could only search for it (marks.js placedFragments reads these).
         out["markAt"] = {"indicators": [i["at"] for i, _ in inds], "linkWords": [a for a, _ in found]}
     if links:
         out["linkWords"] = links

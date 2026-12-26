@@ -46,17 +46,19 @@ function lineAt(mark) {
 // The puzzle open in the app is S.P there: what a square may hold (hasSymbols, squareChars) is asked of it.
 const APP_CODE = [
   "const S = { P: null }; const open = (puzzle) => { S.P = puzzle; };",
-  region("const isNumeric = ", "\n  /* Every read and write of browser storage"),
+  region("const isNumeric = ", "\n  const WEEKDAYS"),
   lineAt("const letterCount = "),
   region("function maskAnswer", "\n  // The letters a block may show"),
   region("function wholeWord", "\n  const senseBlocks = "),
   region("const WP_FUNCTION_WORDS", "\n  // \"Entered as SAPIR"),
-  region("function formulaOf", "\n  // Build the rungs this particular clue deserves."),
+  region("function formulaOf", "\n  }\n") + "\n  }",
+  region("function builtEntered", "\n  }\n") + "\n  }",
+  region("function builtLetters", "\n  }\n") + "\n  }",
   "return { formulaOf, buildingBlocks, letterCount, builtLetters, open };",
 ].join("\n");
 const appFormula = new Function("esc", "escClue", "LIST_SEP", APP_CODE)((s) => String(s), (s) => String(s), " · ");
 
-// The answer a clue's tree builds: the app's own rule (builtLetters in app-teach.js).
+// The answer a clue's tree builds: the app's own rule (builtLetters in formula.js).
 const built = (ann) => appFormula.builtLetters(ann);
 const INF = Infinity;
 // What an operation word does to the letter count [lo, hi] of what follows it.

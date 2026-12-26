@@ -74,7 +74,7 @@ Terms used below:
   answer is appended from the help bar).
 - **One clue on the phone** (hints redesign step 9). At width 700px or less
   `#hint-clue` is moved out of `#hint-panel` to sit just before `#grid-wrap` in
-  `.left-col` (`placeClueRow`, app-boot.js, at boot and on the media query's
+  `.left-col` (`placeClueRow`, boot.js, at boot and on the media query's
   change; wider screens keep it as the panel's first child) and is
   `position: sticky` at the top of the page, so the clue stays on screen while
   the grid and panel scroll under it. A `visualViewport` scroll/resize listener
@@ -91,7 +91,7 @@ Terms used below:
   before a tap and what was open stays open. The "Good clue?" vote (`#hint-vote`) sits
   under the bar. The save format is unchanged.
 - **One help button** (`#guess-tell`, accent colour, drawn by `tellHTML` and
-  decided by `helpTarget`, app-paint.js). It sits in `#tell-slot` inside the
+  decided by `helpTarget`, help.js). It sits in `#tell-slot` inside the
   question card, right under the prompt (`guessHTML`'s `tell` argument), or,
   for a step with no question (Solution, a piece handed over, a step chosen on
   the track), in that step's card (`nextCardHTML`: the chosen step's panel
@@ -182,7 +182,7 @@ The rules, one per line:
 6. Free tools never deal what has not been shown.
 
 **One ledger.** The charges live in the save (`hintSave`/`loadHints`,
-app-core.js) and are read through one set of functions in app-play.js:
+hints.js) and are read through one set of functions in ledger.js:
 
 - **One indicator, one step.** A clue with several indicators has one step
   per indicator (`indicators`, `indicators2`, ...; `indicatorKey`), each shown,
@@ -190,7 +190,7 @@ app-core.js) and are read through one set of functions in app-play.js:
   The question asks for the indicators not yet open and a right Lock in proves
   whichever of them the words name, each as its own unit; a wrong one charges
   the step asked for, once. On screen the units are one step: one Indicator
-  chip and one panel (`indicatorGroup`, app-paint.js). While any is shut the
+  chip and one panel (`indicatorGroup`, help.js). While any is shut the
   chip asks for the next (the unit asked or chosen, else the first shut one),
   and the question lists the indicators found so far above it; with some open
   and some left the chip carries a "+" (more to find, never how many). Once
@@ -833,14 +833,21 @@ existing annotation:
 
 ## The app's files
 
-- **Source:** `web/app/`, classic scripts that share one scope. Each file's
-  first line is its own `"use strict";`. `tools/app_src.js` lists them in order
-  and joins them into one function; `tools/app_src.py` asks it. Tests, tools
-  and the page builder read that joined source. A new file goes in that list
-  and nowhere else.
+- **Source:** `web/app/`, ES modules that no browser loads: they ship joined
+  into one classic script. `tools/app_src.js` lists them in the order they are
+  joined, drops each `import` and the word `export`, and wraps the rest in one
+  function; `tools/app_src.py` asks it. Tests, tools and the page builder read
+  that joined source. A new file goes in that list and nowhere else.
+- **Module rules** (`tools/app_rules.js`; the build stops on a breach): named
+  exports only, on the declaration, and imported under the same name; no two
+  top-level names alike in the whole app; every name used is imported and every
+  import used; an import is never assigned. Modules may import each other in a
+  circle, but what a module reads while the app loads must come from one listed
+  before it that does not import its way back.
+- **Modules a test can import:** `marks`, `formula`, `walkthrough`, `pieces` and
+  `clock`, and all they import, touch neither `window` nor the index when loaded.
 - **Shared state:** a variable that more than one file assigns is a property of
-  `S`, declared at the top of `app-core.js`; one that a single file assigns is
-  that file's own `let`.
+  `S` (`state.js`); one that a single file assigns is that file's own `let`.
 - **What ships:** `app.js`, the joined source without its comments and
   indentation, written by `tools/web_build.js` (git-ignored; the stamper builds
   it). Only the space between tokens changes, and line breaks stay, so it

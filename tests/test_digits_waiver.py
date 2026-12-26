@@ -102,7 +102,7 @@ console.log(JSON.stringify(open.map((p) => { S.P = p; return hasDigits(); })));
 same("the app's hasDigits needs the flag and preamble",
      json.loads(subprocess.run(["node", "-e", APP_RULE], capture_output=True, check=True, text=True).stdout),
      [False, False, False, False, False, True])
-same("answer box uses squareChars", "squareChars(box.value)" in open("web/app/app-view.js").read(), True)
+same("answer box uses squareChars", "squareChars(box.value)" in open("web/app/clues.js").read(), True)
 
 print("FAILED" if fails else "all ok")
 sys.exit(1 if fails else 0)

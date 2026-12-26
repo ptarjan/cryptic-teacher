@@ -3,7 +3,7 @@
 "use strict";
 
 // The word the clue itself solves to: `alteration.from` where the grid holds it altered,
-// unless the wordplay builds the entry (builtLetters in app-teach.js).
+// unless the wordplay builds the entry (builtLetters in formula.js).
 const clueWord = (e) => (e.alteration && e.alteration.builds !== "entered" && e.alteration.from)
   || e.annotation.answer;
 

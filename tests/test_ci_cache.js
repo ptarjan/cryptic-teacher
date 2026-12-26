@@ -61,7 +61,7 @@ check(lines.length === 2 && lines[0][0] === "x.js:9" && lines[0][1] === 2 && lin
 
 // The code key follows the smoke test to the app and its data, and nowhere near Python.
 const keyed = [...codeFiles().keys()];
-for (const f of ["tools/smoke/links.js", "tools/fake_dom.js", "web/app/app-teach.js", "quotes.js", "index.html", "tools/data/clue_types.json"]) {
+for (const f of ["tools/smoke/links.js", "tools/fake_dom.js", "web/app/ladder.js", "quotes.js", "index.html", "tools/data/clue_types.json"]) {
   check(keyed.includes(f), `${f} is in the code key, or a pass would outlive a change to it`);
 }
 check(keyed.every((f) => /\.(js|json|css|html)$/.test(f)), "a Python or shell edit leaves every pass standing");

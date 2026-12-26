@@ -4,7 +4,7 @@
 #     python3 tests/test_shim_annotated_stamp.py
 #
 # The browser draws a puzzle from its own file before the index has its row
-# (app-boot.js fastOpen) and reads this stamp instead of working the verdict out
+# (boot.js fastOpen) and reads this stamp instead of working the verdict out
 # again, so the two must come from the one rule, fetch_puzzle.puzzle_is_annotated.
 # Two slices (tests/_slices.py), each with every other puzzle of the sample.
 import _slices; _slices.start(__file__, globals(), slices=2)

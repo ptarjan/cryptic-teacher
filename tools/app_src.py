@@ -1,4 +1,4 @@
-"""The app's source as one string, the files of web/app/ joined into one function. tools/app_src.js holds the
+"""The app's source as one string, the modules of web/app/ joined into one function. tools/app_src.js holds the
 list and does the joining; this asks it, so there is one copy of both."""
 
 import json

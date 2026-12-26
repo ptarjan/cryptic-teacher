@@ -951,7 +951,7 @@ def browser_puzzle(puzzle):
     # `solutions`, so these two are all the app has of it. Written only then.
     out.update(provenance.shim_facts(puzzle))
     # The index row's `annotated`, stamped so the browser never re-derives it
-    # (app-boot fastOpen draws from this file before the index has the row).
+    # (boot.js fastOpen draws from this file before the index has the row).
     out["annotated"] = puzzle_is_annotated(puzzle)
     picked = solver_pick.picks(out.get("id"))   # the clues solvers named, read at build like the Nice clue mark
     mostly = nice_clue.mostly_definitions(out)
@@ -2098,7 +2098,7 @@ def digits_stated(puzzle):
 
 #: The printed keyboard symbols a themed puzzle's square may hold (`symbols: true`), each with the words it
 #: stands for in an answer (RE#ED is REHASHED): what puzzle_integrity's `symbol` alteration step reads. A
-#: fixed set, never any character. No "!": the app's save marks a revealed letter with it. app-core.js
+#: fixed set, never any character. No "!": the app's save marks a revealed letter with it. text.js
 #: SYMBOL_CLASS is the same characters (tests/test_symbols_waiver.py).
 SYMBOL_NAMES = {
     "#": ("HASH", "SHARP", "NUMBER", "POUND"), "/": ("SLASH", "STROKE", "SOLIDUS", "OBLIQUE"),
@@ -4233,7 +4233,7 @@ def _reindex():
              "formerIds": {s: series_meta.meta(s)["formerIds"] for s in sorted(series_meta.SERIES)
                            if "formerIds" in series_meta.meta(s)},
              # Each setter who has a page (tools/setters.py), by the name the
-             # files spell, with its /setters/<slug>/: app-picker.js links the
+             # files spell, with its /setters/<slug>/: open.js links the
              # name under the puzzle's title from it.
              "setterPages": setters.table(puzzles),
              "tags": puzzle_tags.TAGS,

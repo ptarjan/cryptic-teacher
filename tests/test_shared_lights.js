@@ -6,7 +6,7 @@
    A shared square once belonged to whichever answer was laid last, so
    clicking it, or typing along the first answer into the overlap, jumped to
    the second and highlighted the wrong squares. Now the square lists both
-   (app-view.js c.shares) and gridEntry's sharedPick keeps the answer being
+   (clues.js c.shares) and gridEntry's sharedPick keeps the answer being
    worked on, else takes the one starting there, else the earlier one. */
 "use strict";
 const path = require("path");

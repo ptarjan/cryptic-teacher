@@ -41,7 +41,7 @@ B.enjoyment.CUTS = (0.8, 2 / 3, 1 / 3)
 changed = " ".join(B.enjoyment_page(idx, []).split())
 got["FOLLOWS_CODE"] = "0.25 or less" in changed and "3 different commenters" in changed and "The top 20% are loved" in changed
 
-app = (Path(__file__).resolve().parent.parent / "web/app/app-teach.js").read_text(encoding="utf-8")
+app = (Path(__file__).resolve().parent.parent / "web/app/ladder.js").read_text(encoding="utf-8")
 got["APP_WORDS"] = f'"{S.NICE_SENTENCE}"' in app and f'"{S.PICK_SENTENCE}"' in app
 
 name = str.title
@@ -63,7 +63,7 @@ got["SAME_PEOPLE"] = said == ("People who comment on both praise the Aa and the 
                               "often than the Ee and show no clear preference between the Cc and the Ee.")
 marks = [{"marks": {"clues": 30, "nice": 3}}, {"marks": {"clues": 10, "nice": 1}}, {}]
 got["NICE_SHARE"] = S.nice_takeaway(S.nice_counts(marks)) == "10% of the 40 clues we have explained carry the mark."
-got["JOY_WORDS"] = all(f'{w}: "{m}"' in (Path(__file__).resolve().parent.parent / "web/app/app-picker.js").read_text(encoding="utf-8")
+got["JOY_WORDS"] = all(f'{w}: "{m}"' in (Path(__file__).resolve().parent.parent / "web/app/badges.js").read_text(encoding="utf-8")
                        for w, m in S.JOY_MEANING.items())
 got["NAMED"] = "times as often" in S.named_takeaway((200, 100, 1000, 100)) and S.named_takeaway((10, 5, 1000, 100)) == ""
 

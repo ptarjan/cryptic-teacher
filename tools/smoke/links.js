@@ -181,9 +181,9 @@ const { clueWord, walkthroughNames, indicatorMarked } = require("./clue_checks.j
       // The help buttons' fixed words ("Just tell me" and "Show me" sit in the question and the step's card).
       "Show me", "Just tell me", "Lock in", "1 hint", "hints", "Reveal letter", "Reveal answer", "Letters", "Tap again · 1 hint", "worked out",
       // The Pieces step's line for the piece held back for the Solution
-      // (app-paint.js): "Last piece" reads as PIECE on any clue.
+      // (steps.js): "Last piece" reads as PIECE on any clue.
       "Last piece: that's the Solution.",
-      // The lead of the type line (app-teach.js), a plain template: "Mechanism" is not a leak of CHAN.
+      // The lead of the type line (formula.js), a plain template: "Mechanism" is not a leak of CHAN.
       "Mechanism",
       // The blog badge's provisional note (blogHintsBadge in app.js).
       "ours to come",
@@ -649,7 +649,7 @@ const { clueWord, walkthroughNames, indicatorMarked } = require("./clue_checks.j
       const anyMarked = new Set([].concat(...Object.values(covered).map((v) => [...v])));
       // A clue whose wordplay is quoted from another clue (wordplaySource: a preamble that
       // swaps wordplay between clues) has its indicators, link words and pieces in THAT clue
-      // (app-core.js annOf sets wordplayClue from the entry's wordplaySource; app-view.js
+      // (entry.js annOf sets wordplayClue from the entry's wordplaySource; marks.js
       // wordplayQuoted). Here only the definition may be lit: a word of the quoted wordplay that
       // this clue happens to contain ("in" inside "requiring") is not marked. Where the bought
       // indicator is shown is checked when its rung is taken (below).
@@ -769,7 +769,7 @@ const { clueWord, walkthroughNames, indicatorMarked } = require("./clue_checks.j
           const taken = btns[0];
           takeRung(taken);
           // A swapped clue's bought indicator is shown with the source clue's words, and says
-          // which clue that is (app-teach.js srcNote), since this clue does not light them.
+          // which clue that is (ladder.js srcNote), since this clue does not light them.
           if (e.wordplaySource && /indicator/i.test(taken.textContent || "")) {
             const src = (puzzles[id].entries || []).find((x) => entryId(x) === e.wordplaySource);
             const body = registry["hint-body"].innerHTML;
@@ -777,7 +777,7 @@ const { clueWord, walkthroughNames, indicatorMarked } = require("./clue_checks.j
             const plain = (h) => stripTags(h, "").replace(/&quot;/g, '"').replace(/&#39;/g, "'")
               .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
             const said = plain(note);
-            // The page curls quotes the data keeps straight (app-core.js escClue).
+            // The page curls quotes the data keeps straight (text.js escClue).
             const straight = (t) => t.replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"');
             assert(src && straight(said).includes(straight(src.clue.text)),
               `${id} ${entryId(e)}: the indicators rung does not show the source clue ` +
@@ -871,7 +871,7 @@ const { clueWord, walkthroughNames, indicatorMarked } = require("./clue_checks.j
           assert(!rulesIn(rungOf(registry["hint-body"].innerHTML)).length,
             `${s.id} ${entryId(s.e)}: a second tap closes the rule again`);
         }
-        // A swapped clue also says where its indicators' words are printed (app-teach.js srcNote).
+        // A swapped clue also says where its indicators' words are printed (ladder.js srcNote).
         const rest = (s.e.wordplaySource ? rung.replace(/<p class="wp-source">[\s\S]*?<\/p>/, "") : rung)
           .replace(/<span class="step-label">[^<]*<\/span>/, "")
           .replace(/<ul class="ind-notes">[\s\S]*?<\/ul>/, "").trim();

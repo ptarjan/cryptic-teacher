@@ -1,6 +1,6 @@
 /* A full browser store is told to the solver once; a missing one is not.
 
-   Every read and write of storage goes through `store` (app-core.js). When
+   Every read and write of storage goes through `store` (store.js). When
    setItem throws QuotaExceededError, progress silently stops saving, so the
    solver gets one short note per session in #toasts. When storage is just
    unavailable (private mode: any other error) nothing is shown. Nothing here

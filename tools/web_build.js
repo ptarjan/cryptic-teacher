@@ -12,6 +12,7 @@ const fs = require("fs");
 const path = require("path");
 const acorn = require("./vendor/acorn.js");
 const app = require("./app_src.js");
+const { faults } = require("./app_rules.js");
 
 const ROOT = path.join(__dirname, "..");
 const RETIRED = ["app-core.js", "app-view.js", "app-play.js", "app-teach.js", "app-paint.js", "app-picker.js",
@@ -47,8 +48,10 @@ function stripHtml(html) {
     });
 }
 
-/* {file name: contents} of everything the build writes. */
+/* {file name: contents} of everything the build writes. Throws on a module that breaks a rule (tools/app_rules.js). */
 function outputs(root) {
+  const wrong = faults(app.modules(root));
+  if (wrong.length) throw new Error("web/app/ breaks a module rule:\n  " + wrong.join("\n  "));
   const built = strip(app.read(root));
   const out = { "app.js": built };
   for (const name of RETIRED) out[name] = name === RETIRED[RETIRED.length - 1] ? built : "";

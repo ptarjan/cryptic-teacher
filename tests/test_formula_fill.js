@@ -27,8 +27,8 @@ const { plain: check, fails } = require("./_check.js");
 
 // formulaHTML, with the panel state it reads stubbed: which pieces are out.
 const from = SRC.indexOf("  function formulaHTML");
-const to = SRC.indexOf("\n  // ---------- a step that costs", from);
-if (from < 0 || to < 0) throw new Error("app.js no longer holds formulaHTML");
+const to = SRC.indexOf("\n  }\n", from) + 4;
+if (from < 0 || to < from) throw new Error("app.js no longer holds formulaHTML");
 let out = new Set();
 const formulaHTML = new Function("esc", "groupSolved", "pieceOut", "armedFor", "ARMED_TEXT", "helpTarget", "lastPiece",
   SRC.slice(from, to) + "\nreturn formulaHTML;")(

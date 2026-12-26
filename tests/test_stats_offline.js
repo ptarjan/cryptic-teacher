@@ -11,7 +11,7 @@ const { plain: check, fails } = require("./_check.js");
 // ---- 1. saveOffline: nothing finished is dropped; a lost finished file is asked for again
 {
   const a = src.indexOf("  function saveOffline(");
-  const b = src.indexOf("  /* Self-update.");
+  const b = src.indexOf("\n  }\n", a) + 4;
   const code = src.slice(a, b);
   const run = (held) => {
     const sent = [];

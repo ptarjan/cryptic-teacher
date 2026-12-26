@@ -24,7 +24,7 @@ TIE = 0.06
 #: What each enjoyment word says, as the picker's tooltip and the label pages put it.
 JOY_MEANING = {"loved": "much more than most", "liked": "more than most",
                "average": "about as much as most", "mixed": "less than most"}
-#: What the app's popups say (app-teach.js NICE_CLUE and PICK_CLUE); the page
+#: What the app's popups say (ladder.js NICE_CLUE and PICK_CLUE); the page
 #: shows the marks as they look there, and tests/test_enjoyment_page.py holds the
 #: two to one wording.
 NICE_SENTENCE = "A witty clue with no wasted words, or one where every word is both definition and wordplay"

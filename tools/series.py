@@ -63,7 +63,7 @@ import re
 #   oldest puzzle any source holds, where the ledger starts counting.
 # formerIds — [{"prefix", "upTo"}: the puzzles numbered up to `upTo` also answer to <prefix>-<same number>;
 #   {"prefix", "from", "to", "less"}: a number in from..to also answers to <prefix>-<number - less>] the ids
-#   the series' puzzles had before a renumbering (legacy_ids(); app-core.js legacyIds() reads the index's copy).
+#   the series' puzzles had before a renumbering (legacy_ids(); ids.js legacyIds() reads the index's copy).
 # lastIssue — the series has ended: this is its last number, and the coverage
 #   ledger counts it as existing up to here and no further (tools/coverage.py
 #   number_runs). A series without it is still running, so the ledger counts

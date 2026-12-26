@@ -6,6 +6,8 @@
 //   3. A page cached from before app.js loads the seven retired names in order
 //      and starts too.
 //   4. The deploy's index.html has no comments and the same inline code.
+//   5. app.js needs nothing newer than ES2018.
+//   6. A module that breaks a rule of tools/app_rules.js is refused.
 //
 //     node tests/test_web_build.js
 "use strict";
@@ -15,6 +17,7 @@ const path = require("path");
 const acorn = require("../tools/vendor/acorn.js");
 const app = require("../tools/app_src.js");
 const { RETIRED, outputs, stripHtml } = require("../tools/web_build.js");
+const { faults } = require("../tools/app_rules.js");
 const { boot } = require("../tools/fake_dom.js");
 
 const ROOT = path.join(__dirname, "..");
@@ -68,5 +71,37 @@ check(!small.includes("<!--") && !small.includes("/*") && small.length < html.le
 const tags = (page) => page.replace(/<!--[\s\S]*?-->/g, "").replace(/<(script|style)\b([^>]*)>[\s\S]*?<\/\1>/g, "<$1$2>")
   .match(/<[^>]+>/g);
 check(same(tags(html), tags(small)), "and the same tags");
+
+let old = "";
+try { acorn.parse(built["app.js"], { ecmaVersion: 2018 }); } catch (e) { old = e.message; }
+check(!old, "app.js parses as ES2018 " + old);
+
+// Two modules, a before b, and the one fault each pair has.
+const wrong = (a, b) => faults([{ file: "m/a.js", text: a }, { file: "m/b.js", text: b }]).join("; ");
+const RULES = [
+  ["", "export const x = 1;\nexport function f() { return g; }", 'import { f, x } from "./a.js";\nconst g2 = () => f(x);'],
+  ["", 'import { g } from "./b.js";\nexport const f = () => g();', 'import { f } from "./a.js";\nexport function g() { return f; }'],
+  ["exports other than", "const x = 1;\nexport { x };", ""],
+  ["exports other than", "export default 1;", ""],
+  ["renames x to y", "export const x = 1;", 'import { x as y } from "./a.js";\ny();'],
+  ["other than by name", "export const x = 1;", 'import * as a from "./a.js";\na.x();'],
+  ["declares x, as m/a.js does", "const x = 1;", "const x = 2;"],
+  ["without importing it", "export const x = 1;", "const f = () => x;"],
+  ["does not export", "const x = 1;", 'import { x } from "./a.js";\nconst f = () => x;'],
+  ["does not list", 'import { x } from "./c.js";\nx();', ""],
+  ["does not use it", "export const x = 1;", 'import { x } from "./a.js";'],
+  ["nothing imports", "export const x = 1;", ""],
+  ["assigns x, an import", "export let x = 1;", 'import { x } from "./a.js";\nconst f = () => { x = 2; };'],
+  ["before m/b.js has set it", 'import { x } from "./b.js";\nconst y = x + 1;', "export const x = 1;"],
+  ["before m/b.js has set it", 'import { f } from "./b.js";\nf();', "const x = 1;\nexport function f() { return x; }"],
+  ["imports its way back", 'import { f } from "./b.js";\nexport const x = () => f;', 'import { x } from "./a.js";\nexport function f() {}\nconst y = [x];'],
+];
+for (const [want, a, b] of RULES) {
+  const got = wrong(a, b);
+  check(want ? got.includes(want) : !got.replace(/[^;]*(exports g|exports f), which nothing imports/g, ""), (want || "sound modules pass") + ": " + got);
+}
+const [first, ...rest] = app.modules(ROOT);
+check(!faults([first, ...rest]).length && faults([...rest, first]).some((f) => f.includes("before web/app/state.js has set it")),
+  "the app's own modules keep the rules, and not in another order");
 
 process.exit(fails.length ? 1 : 0);

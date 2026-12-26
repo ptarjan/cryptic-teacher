@@ -7,7 +7,8 @@ const src = require("../tools/app_src").read(__dirname + "/..");
 const { plain: check, fails } = require("./_check.js");
 
 const a = src.indexOf("  const nextPiece"), b = src.indexOf("  // The pieces bought outright");
-const code = src.slice(a, b);
+const l = src.indexOf("  const leadPiece");
+const code = src.slice(a, b) + src.slice(l, src.indexOf("\n  };\n", l) + 5);
 function lead(pieces, askable, out) {
   return new Function("pieces", "askable", "out", `
     const blockPieces = () => pieces, pieceOut = (e, i) => out.includes(i),

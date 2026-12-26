@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # A difficulty or enjoyment label is drawn by ONE helper per language (rating_badge()
-# in tools/page_badges.py, ratingBadge() in app-picker.js) and nowhere else, so the
+# in tools/page_badges.py, ratingBadge() in badges.js) and nowhere else, so the
 # pages and the app cannot drift; each label has one colour variable in style.css that
 # the badge, the charts' bars and their keys all read; and every label has a page.
 #
@@ -24,7 +24,7 @@ got["PAGES_USE_HELPER"] = not any(literal.search((root / "tools" / f).read_text(
                                   for f in ("enjoyment_page.html", "difficulty_page.html"))
 apps = {f.name: f.read_text(encoding="utf-8") for f in root.glob("web/app/*.js")}
 got["JS_ONE_HELPER"] = [n for n, t in apps.items() if literal.search(t)] == [] and \
-    "badge ${kind} ${kind}-${w}" in apps["app-picker.js"]
+    "badge ${kind} ${kind}-${w}" in apps["badges.js"]
 
 for kind, words in (("diff", [b.lower() for _, b in D.BANDS]), ("joy", list(E.BANDS))):
     for w in words:

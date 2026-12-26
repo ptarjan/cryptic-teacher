@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Does annotation.view() say where each indicator and link word sits (markAt), so a word the
-# clue prints twice is lit on the copy that does the work? The app (app-view.js placedFragments)
+# clue prints twice is lit on the copy that does the work? The app (marks.js placedFragments)
 # and validate_link.place_fragments both read it; neither searches a word that has an offset.
 #
 #   cryptic-26369 1D     "of" twice: one inside the wordplay, one linking
