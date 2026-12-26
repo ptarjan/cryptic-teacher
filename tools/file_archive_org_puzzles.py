@@ -236,13 +236,13 @@ from fa_papers import (  # moved there; every name stays this module's too
     CLUE_COUNT_WORD, COMPETITION_SOLUTION, CROSSWORD_END, DIGIT_READS, FILED_AS, FILERS, FT, FT_ANCHORS, FT_GRID_SPAN,
     FT_LEAD_JUNK, FT_NOISY_TITLES, FT_NUMBER, FT_NUMBER_AFTER, FT_SETTER, FT_SET_LINE, FT_SOLUTION, FT_SOLUTION_SPAN,
     FT_TITLE, FT_TITLE_ONLY, FT_TITLE_WORD, FT_WEEKEND, FT_WINNERS, FT_WINNERS_GAP, FT_WINNERS_NUMBER,
-    FT_WINNERS_RISE, GALE, GALE_FT, GALE_INDEPENDENT, GALE_INDY_SUNDAY, GALE_ITEM, GALE_SUNDAY_TELEGRAPH,
+    FT_WINNERS_RISE, GALE, GALE_FT, GALE_INDEPENDENT, GALE_INDY_PRIZE, GALE_INDY_SUNDAY, GALE_ITEM, GALE_SUNDAY_TELEGRAPH,
     GALE_SUNDAY_TIMES, GALE_TELEGRAPH, GALE_TLS, GLUED_MARKS, GUARDIAN, GUARDIAN_ANCHORS, GUARDIAN_LEAD,
     GUARDIAN_LOOSE, GUARDIAN_LOOSE_NUMBER, GUARDIAN_SOLUTION, GUARDIAN_THIRD, GUARDIAN_TITLE, G_NUMBER, HOLIDAY_LAGS,
     INDEPENDENT_ANCHORS, INDEPENDENT_BARE_TITLE, INDEPENDENT_BY_TITLE, INDEPENDENT_COUNTED, INDEPENDENT_DATED_NUMBER,
     INDEPENDENT_DAY_SOLUTION, INDEPENDENT_GLUED_TITLE, INDEPENDENT_NUMBER_FIRST, INDEPENDENT_SOLUTION,
-    INDEPENDENT_TITLE, INDY_SUNDAY_ANCHORS, INDY_SUNDAY_TITLE, IOS_BEELZEBUB_LINE, IOS_BEELZEBUB_TITLE, IOS_ENTRIES,
-    IOS_ENTRIES_SEND, IOS_LAST_ISSUE, IOS_WINNERS, IOS_WINNERS_LAG, ITEM, JOIN_REACH, LOOSE_NUMBER, LOOSE_SOLUTION,
+    INDEPENDENT_TITLE, INDY_PRIZE_TITLE, INDY_SUNDAY_ANCHORS, INDY_SUNDAY_TITLE, IOS_BEELZEBUB_LINE, IOS_BEELZEBUB_TITLE,
+    IOS_ENTRIES, IOS_ENTRIES_SEND, IOS_LAST_ISSUE, IOS_WINNERS, IOS_WINNERS_LAG, ITEM, JOIN_REACH, LOOSE_NUMBER, LOOSE_SOLUTION,
     NATION, NATION_ANCHORS, NATION_SLACK, NATION_SOLUTION, NATION_TITLE, NUMBER, NUMBER_SLACK, NUMBER_UNDER, PAPERS,
     PRIZE_LAG, PRIZE_SOLUTION, PRIZE_UNDER, Paper, QUICK_ACROSS_DROP, QUICK_CAPTION, REPAIR_COST, RESUMED, SERIES,
     SHORT_NUMBER_LINE, SMALL_NUMBER, SOLUTION, SOLUTION_1930, SOLUTION_LAGS, SOLUTION_OVER, SOLUTION_TO_COMMA, SPECK,
@@ -255,10 +255,10 @@ from fa_papers import (  # moved there; every name stays this module's too
     TELEGRAPH_WINNERS_LEAD, TELEGRAPH_WINNERS_REACH, TELEGRAPH_WINNERS_SLACK, TIMES, TIMES_1930, TIMES_1930_CLOSED,
     TIMES_1930_FIRST, TIMES_1930_SLACK, TITLE, TITLE_1930, TITLE_1930_BARE, TITLE_NUMBER_LINE, TLS_ANCHORS, TLS_SLACK,
     TLS_SOLUTION, TLS_TITLE, YESTERDAY_SOLUTION, ZERO_HALVES, _FT_NO, _HEAD_1930, _PRIZE_ROUTE, _guardian_read,
-    anchored, box_of, centred, championship_number, clue_block_heading, expected_number, filing_series,
+    anchored, beelzebub_page, box_of, centred, championship_number, clue_block_heading, expected_number, filing_series,
     ft_expected_number, ft_headings, ft_unglued, ft_winners_box, gale_ft_headings, gale_telegraph_headings,
     guardian_expected_number, guardian_headings, headings, independent_bare_titles, independent_day_solutions,
-    independent_expected_number, independent_fits, independent_headings, indy_sunday_expected_number,
+    independent_expected_number, independent_fits, independent_headings, indy_prize_headings, indy_sunday_expected_number,
     indy_sunday_headings, ios_winners, joined_numbers, joined_titles, like, lines_under, lost_number_title,
     nation_expected_number, nation_headings, number_of, numbered_across, on_quick_row_or_under, paper_of_series,
     printed_lines, prize_words, read_cost, row_lines, solution_at, solution_headings, solution_number, solutions_over,
@@ -6480,7 +6480,10 @@ def ios_read_title(d, found):
                 m = IOS_ENTRIES.search(text) or IOS_ENTRIES_SEND.search(text)
                 if m:
                     entries.add(int(m.group(1)))
-            for n, box, _ in indy_sunday_headings(lines)[0]:
+            prize = paper_of(d) is GALE_INDY_PRIZE
+            if prize and beelzebub_page(lines):
+                continue
+            for n, box, _ in paper_of(d).headings(lines)[0]:
                 if abs(n - want) <= slack:
                     votes.setdefault(n, set()).add(ri)
                     boxes.setdefault(n, tuple(box))
@@ -6499,7 +6502,7 @@ def ios_titled(d, found):
     (never made here) where it is a Gale Independent on Sunday page scan() found no title on (ios_read_title). Stamped
     IOS_LOOKED. Outside scan(), whose key a change here would move: it titles only pages scan() titled none on."""
     if found.get("failed") or any(not p.get("fromSolutions") for p in found.get("puzzles") or ()) \
-            or paper_of(d) is not GALE_INDY_SUNDAY:
+            or paper_of(d) not in (GALE_INDY_SUNDAY, GALE_INDY_PRIZE):
         return found
     stamped = {**found, IOS_LOOKED: True}
     got = ios_read_title(d, found)
@@ -9838,7 +9841,7 @@ def indy_sunday_run_number(n, day, held):
 
 
 #: The weekly Gale papers, whose filed puzzles run one number a week (sunday_implied).
-WEEKLY_GALE = (GALE_SUNDAY_TIMES, GALE_SUNDAY_TELEGRAPH, GALE_INDY_SUNDAY)
+WEEKLY_GALE = (GALE_SUNDAY_TIMES, GALE_SUNDAY_TELEGRAPH, GALE_INDY_SUNDAY, GALE_INDY_PRIZE)
 
 
 def weekly_prior_week_number(n, day, held):
@@ -23054,7 +23057,9 @@ _SOLUTION_PINS = {# The split of this file into the fa_*.py stages: the same def
                   # read_stretched_or_raw (every paper's solution crop read as printed, faint_stretch's picture where that reads better;
                   # was a Gale FT's stretched picture alone): a read of a crop read short or refused for its blocks reads otherwise, due
                   # once as RAW_FIRST (raw_stale reads such a kept one again); the rest stand.
-                  "282105088f7942e0": "432a5818529a9b11"}
+                  "282105088f7942e0": "432a5818529a9b11",
+                   # GALE_INDY_PRIZE joins FILERS (read_solution reaches paper_of): a new paper's items, no old row moves.
+                   "2dd8aee8853ae727": "432a5818529a9b11"}
 #: {solution key a ledger row holds: the solution_key() whose code reads the same answers}, for a key move
 #: that no pin caught before rows were written under the new key (a pin now would move solution_key()
 #: off the key those rows hold). c69c4949fce (10-26 14:13 MDT, a lint fix: recognisers()'s
@@ -24055,7 +24060,9 @@ _SOLVED_CODE = []
 #: {_SOLVED_CODE of newer code: the one it stands in for}, for a change that reads the same: the
 #: readings kept under the old one stand. grid_ocr_cache (read_lights' recogniser outputs kept on
 #: disk by their input; outputs compared alike on cached crops, 10-26).
-_SOLVED_PINS = {# The split of this file into the fa_*.py stages: the same definitions, each hashed with its module's name.
+_SOLVED_PINS = {# GALE_INDY_PRIZE in FILERS (_SOLUTION_PINS): no kept reading moves.
+                "831179c4112798c1": "38e723ed4569aa42",
+                # The split of this file into the fa_*.py stages: the same definitions, each hashed with its module's name.
                 "58c8d4d080a035bd": "38e723ed4569aa42",
                 # read_framed's `fitted` (_SOLUTION_PINS): a kept reading is read again only where drifted_stale says so.
                 "778e8ed31d5ae975": "38e723ed4569aa42",

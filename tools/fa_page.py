@@ -285,7 +285,8 @@ def quick_set(parsed):
 
 #: Papers whose Gale reader has filed Concise sets as cryptics (Independent on Sunday 2011-1130, 2012-1149, ...): the
 #: write-time guard concise_gale refuses a list averaging under QUICK_WORDS over QUICK_CLUES non-blank clues.
-CONCISE_GUARDED = frozenset({"galeindependent", "galeindysunday", "galetelegraph", "galesundaytelegraph"})
+CONCISE_GUARDED = frozenset({"galeindependent", "galeindysunday", "galeindyprize", "galetelegraph",
+                             "galesundaytelegraph"})
 
 #: Papers whose page prints the Quick beside the cryptic, so the reader may lay ONE of the two lists of the Quick (Telegraph
 #: 2000: the whole Quick under the cryptic's grid, 46 files of 15566; Sunday Telegraph 1995-2000: the cryptic's Across with
@@ -4032,7 +4033,7 @@ _COUNT_END = re.compile(r"[(\uff08]?\s*\d{1,2}(?:\s*[,.\-]\s*\d{1,2})*\s*[)\uff0
 #: whose page MEASURES the layout it reads (grid side, overhang, gutter, heading position), tried only after a poor default
 #: read and kept only if _read_best scores it better, so no paper's filed page can get worse: the paper is not the evidence.
 ALT_WINDOW_PAPERS = frozenset({"gale", "galeft", "galeindependent", "galetelegraph", "galesundaytelegraph", "galesundaytimes",
-                               "galeindysunday"})
+                               "galeindysunday", "galeindyprize"})
 
 
 def alt_window_paper(paper):

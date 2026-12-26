@@ -1559,6 +1559,28 @@ def indy_sunday_headings(lines, titles=()):
     return puzzles, solutions
 
 
+#: The Prize Crossword's own title line, "The Prize Crossword No 1084".
+INDY_PRIZE_TITLE = re.compile(r"^\W*(?:t?he\s*)?(?:independent\s+on\s+sunday\s+)?prize\s*cr[o0]ss", re.IGNORECASE)
+
+
+def beelzebub_page(lines):
+    """Whether a line of `lines` is a Beelzebub heading."""
+    from fa_titles import IOS_HEAD_BEELZEBUB  # fa_titles imports this module
+    return any(IOS_BEELZEBUB_LINE.match(t) or IOS_HEAD_BEELZEBUB.search(t)
+               for t in (" ".join(str(w[4]) for w in ws) for ws in lines))
+
+
+def indy_prize_headings(lines, titles=()):
+    """indy_sunday_headings() of a page fetched as the Prize Crossword's: only titles printed as the Prize's, and nothing
+    at all off a page with a Beelzebub heading (the fetcher's matched page can be the Beelzebub's): it is left untitled."""
+    if beelzebub_page(lines):
+        return [], []
+    puzzles, solutions = indy_sunday_headings(lines, titles)
+    joined = lines + joined_titles(lines, INDY_SUNDAY_TITLE.match, under=True, number_line=SHORT_NUMBER_LINE)
+    own = {box_of(ws) for ws in joined if INDY_PRIZE_TITLE.match(" ".join(str(w[4]) for w in ws))}
+    return [p for p in puzzles if p[1] in own], solutions
+
+
 #: The TLS's title: "TLS CROSSWORD 835" over its clues (an unbylined weekly
 #: prize puzzle), never its entry address's "TLS Crossword 835," or "The
 #: winner of Crossword 831". Its solution heading, four weeks on, under the
@@ -1804,6 +1826,12 @@ GALE_SUNDAY_TELEGRAPH = Paper("galesundaytelegraph", "sundaytel",
 GALE_INDY_SUNDAY = Paper("galeindysunday", "indysunday", re.compile(r"GaleIndependentSunday((?:19|20)\d\d)UKEnglish$"),
                          "Independent on Sunday cryptic crossword No {:,}", indy_sunday_expected_number,
                          indy_sunday_headings, slack=SUNDAY_TIMES_SLACK)
+#: The same Sundays' Prize Crossword page (gale_inbox.PRIZE), the plain cryptic with the Concise beside it: items of its
+#: own, filed as `indysunday`. A number already held is the blog's or the publisher's and is not rewritten.
+GALE_INDY_PRIZE = Paper("galeindyprize", "indysunday",
+                        re.compile(r"GaleIndependentSundayPrize((?:19|20)\d\d)UKEnglish$"),
+                        "Independent on Sunday Prize crossword No {:,}", indy_sunday_expected_number,
+                        indy_prize_headings, slack=SUNDAY_TIMES_SLACK)
 GALE_TLS = Paper("galetls", "tls", re.compile(r"GaleTLS((?:19|20)\d\d)UKEnglish$"), "TLS crossword No {:,}",
                  tls_expected_number, tls_headings, slack=TLS_SLACK)
 #: The Nation's page scans (archive.org's pub_nation issues), one edition a dated issue under NationScans<year>
@@ -1817,7 +1845,7 @@ PAPERS = {p.key: p for p in (TIMES, FT, GUARDIAN, TELEGRAPH)}
 FILERS = {**PAPERS, GALE.key: GALE, GALE_INDEPENDENT.key: GALE_INDEPENDENT,
           GALE_SUNDAY_TIMES.key: GALE_SUNDAY_TIMES, GALE_TLS.key: GALE_TLS,
           GALE_SUNDAY_TELEGRAPH.key: GALE_SUNDAY_TELEGRAPH, GALE_INDY_SUNDAY.key: GALE_INDY_SUNDAY,
-          NATION.key: NATION}
+          GALE_INDY_PRIZE.key: GALE_INDY_PRIZE, NATION.key: NATION}
 #: The papers of the same series in other items whose editions a run of
 #: FILERS[key] reads too.
 ALSO = {TIMES.key: (TIMES_1930,), TELEGRAPH.key: (GALE_TELEGRAPH,), FT.key: (GALE_FT,)}

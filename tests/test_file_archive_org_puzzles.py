@@ -4114,7 +4114,7 @@ check("the special-title fix pins every paper but the Gale Sunday Telegraph over
        f.scan_key(f.GALE_INDY_SUNDAY) == _final("galeindysunday") != f._WINNERS_BAND_FIX["galeindysunday"][2],  # moved on, then pinned (_INDY_ENTRIES_FIX)
        all(f.CORPUS_KEYS[o] == {k: _final(k) if k != "galeindysunday" else f._WINNERS_BAND_FIX[k][2]}  # its pre-barred scans stay stale on purpose
            for k, v in f._SPECIAL_TITLE_FIX.items() for o in v[:2]),
-       sorted(set(f.FILERS) - set(f._SPECIAL_TITLE_FIX)) == ["galesundaytelegraph", "nationmag"],  # nationmag: no scan before this key
+       sorted(set(f.FILERS) - set(f._SPECIAL_TITLE_FIX)) == ["galeindyprize", "galesundaytelegraph", "nationmag"],  # no scan before this key
        not f.scan_current({"edition": "GaleSundayTelegraph2000UKEnglish/2000-12-31", "scanKey": "298202f644768e5f",
                            "filesHash": "h", "scan": {}}, "h"),
        # the solution reader's code key is one a _SOLUTION_PINS chain ends at (a change to read_solution that reads the
@@ -6117,6 +6117,17 @@ check("the Gale Sunday Telegraph and Independent on Sunday items are papers of t
       [(f.paper_of(f"x/{i}/d").key, f.paper_of(f"x/{i}/d").series)
        for i in ("GaleSundayTelegraph1970UKEnglish", "GaleIndependentSunday1995UKEnglish", "GaleIndependent1995UKEnglish")]
       + [f.GALE_INDEPENDENT.item.match("GaleIndependentSunday1995UKEnglish")])
+_ipz = [line("The Prize Crossword No 1084", 196, 2047)]
+check("a Prize item's page titles only the Prize's heading: a page headed Beelzebub, or a Concise title, gives none",
+      [[1084], [], []],
+      [[p[0] for p in f.indy_prize_headings(ls)[0]]
+       for ls in (_ipz, _ipz + [line("Beelzebub Crossword No 1086", 196, 3000)], [line("The Concise Crossword No 1073", 196, 2047)])])
+check("the Independent on Sunday Prize's own items file as indysunday with the Concise guard; the Beelzebub paper's regex "
+      "is none of them",
+      [("galeindyprize", "indysunday"), True, None],
+      [(f.paper_of("x/GaleIndependentSundayPrize1995UKEnglish/d").key,
+        f.filing_series(f.paper_of("x/GaleIndependentSundayPrize1995UKEnglish/d"))),
+       "galeindyprize" in f.CONCISE_GUARDED, f.GALE_INDY_SUNDAY.item.match("GaleIndependentSundayPrize1995UKEnglish")])
 check("a Gale Sunday Telegraph title: 'Crossword No. N', 'Two-in-One Crossword No N', a number-less one is none, "
       "a winners entry's colon is none, the solution heading kept",
       ([214], [1234], [], [], ([], [213])),

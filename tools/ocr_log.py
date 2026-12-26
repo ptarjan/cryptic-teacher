@@ -53,7 +53,8 @@ TS = re.compile(r"^(\d\d):(\d\d):(\d\d) (.*)$")
 SLICE = re.compile(r"^=== slice from (\d{4})-(\d\d)-(\d\d) (\d\d):(\d\d):(\d\d)")
 PAPERS = {"GaleTimes": "Times", "NewsUK": "Times", "GaleFT": "Financial Times",
           "FinancialTimes": "Financial Times", "GaleTelegraph": "Telegraph",
-          "GaleSundayTelegraph": "Sunday Telegraph", "GaleIndependentSunday": "Independent on Sunday"}
+          "GaleSundayTelegraph": "Sunday Telegraph", "GaleIndependentSunday": "Independent on Sunday",
+          "GaleIndependentSundayPrize": "Independent on Sunday Prize"}
 # (what the raw reason looks like, kind, plain words). First match wins.
 REFUSALS = (
     (re.compile(r"no reading parses"), "noparse", "none of its clues could be read"),
