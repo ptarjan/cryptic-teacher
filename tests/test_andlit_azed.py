@@ -349,6 +349,15 @@ check("a number marked apart, or followed by an ellipsis, opens its clue",
       "[(32, '*Things (7)'), (33, '... Such as this? (7)')]",
       str([andlit_azed.opened(t) for t in ("* 32 Things (7)", "33 ... Such as this? (7)")]))
 
+plain = {"preamble": "", "printed": {(0, 0): 1}, "lines": {"across": [], "down": []}}
+sets = dict(plain, preamble="Each clue is three.",
+            lines={"across": ["1, 7, 10 Beware a stinker"] * 5, "down": []})
+check("a special this reader cannot build is told apart from a fault it can mend",
+      "['form', 'no-clue-list', 'form', 'form', None, None]",
+      str([andlit_azed.unbuildable(*a) for a in (
+          ("‘Right & Left’", plain, 7), ("‘Playfair’", plain, 0), ("", plain, 0), ("‘Idle Thoughts’", sets, 0),
+          ("Plain", plain, 18), ("‘Playfair’", dict(plain, lines={"across": ["1 A clue"], "down": []}), 1))]))
+
 if len(fails) == 0:
     print("all passed")
 else:

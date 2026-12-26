@@ -47,6 +47,7 @@ PLANS = {
     "own-page": Plan("reread", "fix", SITE, "We have the paper's own page, but its clues and grid do not agree yet. This is being fixed."),
     "found": Plan("reread", "running", SITE, "A free copy was found. It is being added."),
     "copy": Plan("reread", "fix", SITE, "A free copy was found, but its clue list or grid came out wrong. The reader is being fixed."),
+    "form": Plan("known", "none", SITE, "It is a special puzzle of a kind whose diagram or clues we do not lay out yet."),
     "book": Plan("reread", "fix", SITE, "It is in a book we have. Its pages still have to be split into puzzles, or its clues matched to a grid."),
     "loan": Plan("reread", "next", SITE, "It is in a library book that is waiting to be borrowed."),
     "no-loan": Plan("known", "none", SITE, "It is in a book that no free library lends out."),
@@ -70,6 +71,9 @@ BUCKETS = {
     ("times-feed", "cached-not-filed"): "found", ("times-feed", "not-in-feed"): "no-clues",
     ("wayback", "answers-only"): "no-clues", ("wayback", "no-capture"): "no-clues", ("wayback", "not-read"): "found",
     ("andlit", "not-fetched"): "found", ("andlit", "not-read"): "found",
+    # Dead at source: only another copy helps. A form is ours to build.
+    **{("andlit", c): "no-clues" for c in ("not-text", "other-puzzle", "copy-of-another")},
+    **{("andlit", c): "form" for c in ("form", "no-clue-list")},
     ("ft-pdf", "not-fetched"): "download", ("ft-pdf", "not-read"): "read",
     ("trove", "canberra-reprint"): "found",
     **{("book", c): "loan" for c in ("no-saved-text", "no-credentials", "borrow-refused", "lending-limit",

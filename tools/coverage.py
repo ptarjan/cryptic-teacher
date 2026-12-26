@@ -187,7 +187,8 @@ def _causes():
     for key, means in andlit_azed.CAUSES.items():
         out[("andlit", key)] = Cause(
             "tools/andlit_azed.py", f"held.json: {means}",
-            key not in ("not-text", "other-puzzle", "special", "post-misses"), False)
+            key not in ("not-text", "other-puzzle", "copy-of-another", "form", "no-clue-list",
+                        "special", "post-misses"), False)
     out[("ft-pdf", "not-fetched")] = Cause("tools/ft_pdf_puzzles.py", "fetch its PDF", True, False)
     import ft_pdf_puzzles
     for key, means in ft_pdf_puzzles.FETCH_CAUSES.items():

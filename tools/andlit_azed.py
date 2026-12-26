@@ -96,6 +96,9 @@ HELD = CACHE / "held.json"
 CAUSES = {
     "not-text": "the Guardian's copy is an image or missing, not text",
     "other-puzzle": "the copy is of another Azed",
+    "copy-of-another": "the copy prints another held puzzle's clues",
+    "form": "a special whose diagram or clue list is of a form this reader does not build",
+    "no-clue-list": "a special whose copy prints no Across and Down clue list",
     "grid-unread": "no lattice of ruled lines read off the page",
     "numbers-differ": "the grid's numbering differs from the numbers printed in it",
     "clues-differ": "the clue list does not clue the grid's lights",
@@ -1178,6 +1181,34 @@ def fill_from_crossings(grid, entries):
     return out
 
 
+#: andlit's names for the specials whose diagram or clue list does not number
+#: a clue to each light.
+FORMS = re.compile(r"(?i)\b(?:carte blanche|jigsaw|eightsome reels|right (?:and|&) left|mixed foursomes"
+                   r"|christmas carol|overlaps)\b")
+#: A clue numbering several lights together ("1, 7, 10 I must ..."); a copy
+#: with this many is a form clueing its lights in sets.
+JOINT_CLUE = re.compile(r"^\*?\d{1,2}, \d{1,2}(?:, \d{1,2})? \D")
+JOINT_CLUES = 5
+#: A numbering this many cells off is another diagram, not a misread number.
+ANOTHER_DIAGRAM = 5
+
+
+def unbuildable(kind, copy, read):
+    """"form" or "no-clue-list" when a copy whose numbering or clue list does
+    not fit its grid is a special this reader does not build, else None.
+    `read`: how many of the grid's lights have a clue."""
+    if not special(kind, copy):
+        return None
+    lines = copy.get("lines") or {}
+    if FORMS.search(kind) or not kind \
+            or sum(bool(JOINT_CLUE.match(t)) for way in lines.values() for t in way) >= JOINT_CLUES \
+            or ("lines" in copy and not copy["printed"] and not read):
+        return "form"
+    if lines and not any(lines.values()):
+        return "no-clue-list"
+    return None
+
+
 def uncounted(number, entries, lights, is_special):
     """The entries whose count does not count their light: not their own, not
     their linked group's, and no fetch_puzzle.PRINTED_COUNT_WRONG row."""
@@ -1219,14 +1250,18 @@ def assemble(number, copy, url, date, post, kind=""):
     # clue list instead: each light's number in order and its count against the
     # light's length (the enumeration check below).
     if printed != starts and (copy["printed"] or "lines" not in copy):
-        return None, "numbers-differ", f"{len(set(printed.items()) ^ set(starts.items()))} cells"
+        off = len(set(printed.items()) ^ set(starts.items()))
+        read = len(set(clue_list(copy["lines"], set(lights))) & set(lights)) if "lines" in copy else 0
+        form = unbuildable(kind, copy, read) if off >= ANOTHER_DIAGRAM else None
+        return None, form or "numbers-differ", f"{off} cells"
     if "clues" in copy and not copy["clues"]:
         return None, "scan-no-clues", ""
     clues = copy["clues"] if "clues" in copy else clue_list(copy["lines"], set(lights))
     if blank := sorted(k for k in lights if k in clues and not clues[k]):
         return None, "ocr-blank", f"{len(blank)} clues, e.g. {blank[:3]}"
     if set(clues) != set(lights):
-        return None, "clues-differ", f"unread {sorted(set(lights) - set(clues))[:3]}"
+        why = unbuildable(kind, copy, len(set(clues) & set(lights)))
+        return None, why or "clues-differ", f"unread {sorted(set(lights) - set(clues))[:3]}"
     # Only the clues are mandatory (grid and answers are derived): a special
     # files like any puzzle, its preamble carried, its post's answers written
     # only where every crossing agrees and unsolved otherwise (a Playfair's
@@ -1317,8 +1352,10 @@ def file(write=True, numbers=None, log=print, scan_seconds=None, clock=time.mono
         # No `held`: the write itself refuses a copy (fetch_puzzle.check_not_copy), as "refused-on-write".
         if refused := filing.place(puzzle, puzzle_path(SERIES, n), GENERATOR, write=write,
                                    correct=puzzle["solutions"].get("origin") != "unsolved"):
-            held["refused-on-write"] += 1
-            why[n] = "refused-on-write"
+            cause = "copy-of-another" if any(f[0] == "NEARDUP" for f in getattr(refused, "flags", ())) \
+                else "refused-on-write"
+            held[cause] += 1
+            why[n] = cause
             log(f"  No {n}: refused on write: {str(refused)[:160]}")
             continue
         filed.append(puzzle["id"])
