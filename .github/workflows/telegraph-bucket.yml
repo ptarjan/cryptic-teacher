@@ -76,18 +76,10 @@ jobs:
       - name: Fetch every hole, commit each new puzzle
         shell: bash
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          tools/ci_commit.sh
           rc=0
           python3 tools/fetch_telegraph.py --holes all --budget-seconds 2700 || rc=$?
-          git add -A
-          python3 tools/renamed_ids.py --stage
-          tools/commit_puzzles.sh "daily bucket:telegraph"
-          if ! git diff --cached --quiet; then
-            git commit -q -m "$(printf 'Daily bucket:telegraph\n\n%s' "$(python3 tools/provenance.py trailer)")"
-          fi
-          left=$(git status --porcelain)
-          [ -z "$left" ] || echo "::warning::left behind: $left"
+          tools/ci_commit.sh "Daily bucket:telegraph"
           echo "fetch_rc=$rc" >> "$GITHUB_ENV"
       - name: Stage the new cache files
         id: new

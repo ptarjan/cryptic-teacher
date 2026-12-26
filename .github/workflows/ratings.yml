@@ -110,15 +110,14 @@ jobs:
       - name: Commit
         shell: bash
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          tools/ci_commit.sh
           git add tools/data/progress.json tools/data/progress_fetching.json tools/data/blog_comment_difficulty.json tools/data/enjoyment.json tools/data/solver_picks.json
           if git diff --cached --quiet; then echo "ratings: nothing changed"; exit 0; fi
           git diff --cached --shortstat
           if [ "${{ github.event_name == 'workflow_dispatch' && !inputs.push }}" = true ]; then
             echo "push=false: not committing"; exit 0
           fi
-          git commit -q -m "$(printf 'daily ratings\n\n%s' "$(python3 tools/provenance.py trailer)")"
+          tools/ci_commit.sh --staged "daily ratings"
       - name: Save the run state
         if: "!cancelled()"
         uses: actions/cache/save@v5

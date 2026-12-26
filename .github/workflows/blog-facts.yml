@@ -157,8 +157,7 @@ jobs:
         id: commit
         shell: bash
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          tools/ci_commit.sh
           git add -A
           git status --short | cut -c4- | sed 's#/[^/]*$##' | sort | uniq -c | sort -rn | head -15
           if git diff --cached --quiet; then echo "blog facts: nothing changed"; exit 0; fi
@@ -166,7 +165,7 @@ jobs:
           if [ "${{ github.event_name == 'workflow_dispatch' && !inputs.push }}" = true ]; then
             echo "push=false: not committing"; exit 0
           fi
-          git commit -q -m "$(printf 'daily blog-facts\n\n%s' "$(python3 tools/provenance.py trailer)")"
+          tools/ci_commit.sh --staged "daily blog-facts"
       - name: Save the run state
         if: "!cancelled()"
         uses: actions/cache/save@v5

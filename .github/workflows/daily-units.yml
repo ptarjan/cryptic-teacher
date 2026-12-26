@@ -98,8 +98,7 @@ jobs:
           DONE: ${{ steps.done.outputs.cache-hit }}
         run: |
           python3 tools/daily_due.py units --manual "$MANUAL" --done "$DONE" | tee -a "$GITHUB_OUTPUT"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          tools/ci_commit.sh
       - uses: actions/cache/restore@v5
         if: contains(steps.due.outputs.units, ' series-health ')
         with:
@@ -126,14 +125,7 @@ jobs:
             { echo '### Graded against published answers'; echo '```'; echo "$graded"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
             grep -q "^  miss " <<<"$graded" && echo "::warning::a puzzle we solved ourselves had misses; its annotations were dropped (see the summary)"
           fi
-          git add -A
-          python3 tools/renamed_ids.py --stage
-          tools/commit_puzzles.sh "daily solutions"
-          if ! git diff --cached --quiet; then
-            git commit -q -m "$(printf 'Daily solutions\n\n%s' "$(python3 tools/provenance.py trailer)")"
-          fi
-          left=$(git status --porcelain)
-          [ -z "$left" ] || echo "::warning::left behind after solutions: $left"
+          tools/ci_commit.sh "Daily solutions"
           echo "failed=$failed" >> "$GITHUB_ENV"
       # A failed push here stays red (Fail on a failed step); the last push tries again.
       - &push
@@ -151,9 +143,7 @@ jobs:
           python3 tools/fetch_snitch.py || rc=$?
           bash tools/ci_unit_rc.sh fetch_snitch.py "$rc" || { echo "the ratings already held stand"; echo "failed=$failed fetch_snitch" >> "$GITHUB_ENV"; }
           git add tools/data/snitch.json
-          if ! git diff --cached --quiet; then
-            git commit -q -m "$(printf 'Daily ratings: snitch\n\n%s' "$(python3 tools/provenance.py trailer)")"
-          fi
+          tools/ci_commit.sh --staged "Daily ratings: snitch"
       - *push
       # xval-globe, genius, azed (were local units: daily_update.sh unit_xval_globe, unit_genius,
       # unit_azed). Their fetch caches ride one actions/cache entry; the blogs' post caches are
@@ -244,12 +234,7 @@ jobs:
             rc=0
             PYTHONUNBUFFERED=1 python3 tools/apply_blog_answers.py --series "$series" --partial --no-reindex || rc=$?
             bash tools/ci_unit_rc.sh "apply_blog_answers.py --series $series" "$rc" || failed="$failed apply_blog_answers:$series"
-            git add -A
-            python3 tools/renamed_ids.py --stage
-            tools/commit_puzzles.sh "daily solutions"
-            if ! git diff --cached --quiet; then
-              git commit -q -m "$(printf 'Daily solutions\n\n%s' "$(python3 tools/provenance.py trailer)")"
-            fi
+            tools/ci_commit.sh "Daily solutions"
             PUSH_TRIES=8 PUSH_SKIP_CONFLICTS=1 tools/push_checked.sh || failed="$failed push:$series"
           done
           echo "failed=$failed" >> "$GITHUB_ENV"
@@ -277,12 +262,7 @@ jobs:
             bash tools/ci_unit_rc.sh "$step" "$rc" || echo "failed=$failed $step" >> "$GITHUB_ENV"
             [ "$rc" = 0 ] || break
           done
-          git add -A
-          python3 tools/renamed_ids.py --stage
-          tools/commit_puzzles.sh "daily xval:globe"
-          if ! git diff --cached --quiet; then
-            git commit -q -m "$(printf 'Daily xval:globe\n\n%s' "$(python3 tools/provenance.py trailer)")"
-          fi
+          tools/ci_commit.sh "Daily xval:globe"
       - *push
       - name: genius
         id: genius
@@ -292,12 +272,7 @@ jobs:
           rc=0
           PYTHONUNBUFFERED=1 python3 tools/genius_puzzles.py all 2>&1 | tee /tmp/genius.out || rc=$?
           bash tools/ci_unit_rc.sh genius_puzzles.py "$rc" || echo "failed=$failed genius" >> "$GITHUB_ENV"
-          git add -A
-          python3 tools/renamed_ids.py --stage
-          tools/commit_puzzles.sh "daily genius"
-          if ! git diff --cached --quiet; then
-            git commit -q -m "$(printf 'Daily genius\n\n%s' "$(python3 tools/provenance.py trailer)")"
-          fi
+          tools/ci_commit.sh "Daily genius"
       - *push
       # azed: the fifteensquared leg once, then andlit_azed.py nightly (15 min of fetching, 20 of
       # scanning) again for as long as it says backlog is left (UNIT_MORE, as the local queue did),
@@ -319,12 +294,7 @@ jobs:
             UNIT_MORE=/tmp/azed-more PYTHONUNBUFFERED=1 python3 tools/andlit_azed.py nightly \
               --budget-seconds 900 --scan-seconds 1200 2>&1 | grep -v '^  No ' || rc=${PIPESTATUS[0]}
             bash tools/ci_unit_rc.sh andlit_azed.py "$rc" || echo "failed=$failed andlit_azed" >> "$GITHUB_ENV"
-            git add -A
-            python3 tools/renamed_ids.py --stage
-            tools/commit_puzzles.sh "daily azed"
-            if ! git diff --cached --quiet; then
-              git commit -q -m "$(printf 'Daily azed\n\n%s' "$(python3 tools/provenance.py trailer)")"
-            fi
+            tools/ci_commit.sh "Daily azed"
             PUSH_TRIES=8 PUSH_SKIP_CONFLICTS=1 tools/push_checked.sh || echo "failed=$failed push:azed" >> "$GITHUB_ENV"
             [ -e /tmp/azed-more ] && [ "$rc" = 0 ] && [ $((SECONDS - start)) -lt 2700 ] || break
           done
@@ -343,12 +313,7 @@ jobs:
           rc=0
           PYTHONUNBUFFERED=1 python3 tools/fetch_puzzle.py --retire-yielded-books 2>&1 | tee /tmp/retire-books.out || rc=${PIPESTATUS[0]}
           bash tools/ci_unit_rc.sh "fetch_puzzle.py --retire-yielded-books" "$rc" || echo "failed=$failed retire-books" >> "$GITHUB_ENV"
-          git add -A
-          python3 tools/renamed_ids.py --stage
-          tools/commit_puzzles.sh "daily retire-books"
-          if ! git diff --cached --quiet; then
-            git commit -q -m "$(printf 'Daily retire-books\n\n%s' "$(python3 tools/provenance.py trailer)")"
-          fi
+          tools/ci_commit.sh "Daily retire-books"
       - name: Push, rebasing when master moved
         if: always()
         shell: bash

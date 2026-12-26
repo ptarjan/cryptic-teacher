@@ -71,15 +71,10 @@ jobs:
       - name: Newest issue
         shell: bash
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          tools/ci_commit.sh
           rc=0
           python3 tools/tls_puzzles.py --latest || rc=$?
-          git add -A
-          python3 tools/renamed_ids.py --stage
-          tools/commit_puzzles.sh "daily fetch:tls_puzzles"
-          git diff --cached --quiet ||
-            git commit -q -m "$(printf 'Daily fetch:tls_puzzles\n\n%s' "$(python3 tools/provenance.py trailer)")"
+          tools/ci_commit.sh "Daily fetch:tls_puzzles"
           for c in $(git rev-list --reverse origin/master..HEAD); do PUSH_BATCH_FLUSHER=0 tools/push_puzzle_commit.sh "$c"; done
           if [ "$rc" = 3 ]; then echo "tls_puzzles: the newest issue is held or already filed"
           elif [ "$rc" != 0 ]; then echo "::error::tls_puzzles --latest failed (rc=$rc)"; echo "latest_failed=1" >> "$GITHUB_ENV"; fi
@@ -88,8 +83,6 @@ jobs:
         env:
           RETRY: ${{ inputs.retry_failed && '--retry-failed' || '' }}
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           rc=0
           # Ends before the job's limit so the state is saved and the batch flushed.
           timeout 300m python3 tools/tls_puzzles.py --backfill $RETRY || rc=$?
@@ -115,8 +108,6 @@ jobs:
         if: always()
         shell: bash
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           PUSH_BATCH_FLUSHER=0 tools/push_puzzle_commit.sh --flush
           git fetch -q origin master
           echo "left unpublished: $(git rev-list --count origin/master..HEAD) local commits (replayed copies are on master)"

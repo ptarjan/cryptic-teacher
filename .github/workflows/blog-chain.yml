@@ -124,8 +124,7 @@ jobs:
           ls "$CT_DOWNLOADS/$BLOG/posts" | wc -l
           python3 tools/media_manifest.py build "posts-$BLOG"
           if [ "$PAPER" = times ]; then python3 tools/fetch_times_listing.py --build-manifest; fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          tools/ci_commit.sh
       - name: Run the chain
         shell: bash
         run: |
@@ -154,13 +153,7 @@ jobs:
         if: "!cancelled()"
         shell: bash
         run: |
-          git add -A
-          python3 tools/renamed_ids.py --stage
-          tools/commit_puzzles.sh "daily blog $PAPER"
-          if ! git diff --cached --quiet; then
-            git commit -q -m "$(printf 'Daily %s blog\n\n%s' "$PAPER" "$(python3 tools/provenance.py trailer)")"
-          fi
-          git status --porcelain | head -5
+          tools/ci_commit.sh "Daily $PAPER blog" "daily blog $PAPER"
           git log --format='%h %s' origin/master..HEAD | head -20
       - name: Save the chain's state
         if: "!cancelled()"

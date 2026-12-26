@@ -48,8 +48,7 @@ jobs:
       - name: Fetch, commit each new puzzle
         shell: bash
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          tools/ci_commit.sh
           failed=""
           for f in $FETCHERS; do
             echo "=== $f $(date -u +%H:%M) ==="
@@ -61,14 +60,7 @@ jobs:
               echo "::error::$f --latest failed (rc=$rc)"
               failed="$failed $f"
             fi
-            git add -A
-            python3 tools/renamed_ids.py --stage
-            tools/commit_puzzles.sh "daily fetch:$f"
-            if ! git diff --cached --quiet; then
-              git commit -q -m "$(printf 'Daily fetch:%s\n\n%s' "$f" "$(python3 tools/provenance.py trailer)")"
-            fi
-            left=$(git status --porcelain)
-            [ -z "$left" ] || echo "::warning::left behind after $f: $left"
+            tools/ci_commit.sh "Daily fetch:$f"
           done
           echo "failed=$failed" >> "$GITHUB_ENV"
       - name: Push, rebasing when master moved
