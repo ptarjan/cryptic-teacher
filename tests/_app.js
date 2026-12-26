@@ -55,7 +55,8 @@ function page() {
   Object.assign(global, {
     window: global, addEventListener: none, removeEventListener: none, CTQuotes: require("../quotes.js"),
     matchMedia: () => ({ matches: false, addEventListener: none }), requestAnimationFrame: none,
-    CRYPTIC_INDEX: { puzzles: [], clueTypes: require("../tools/data/clue_types.json") },
+    CRYPTIC_INDEX: { puzzles: [], clueTypes: require("../tools/data/clue_types.json"),
+                     words: require("../tools/data/site_words.json") },
     localStorage: { getItem: () => null, setItem: none, removeItem: none, key: () => null, length: 0 },
     location: { search: "", hash: "", pathname: "/", origin: "https://x.test", href: "https://x.test/", hostname: "x.test" },
     document: { getElementById: byId, createElement: element, addEventListener: none,

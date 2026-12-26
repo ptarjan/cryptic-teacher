@@ -41,9 +41,6 @@ B.enjoyment.CUTS = (0.8, 2 / 3, 1 / 3)
 changed = " ".join(B.enjoyment_page(idx, []).split())
 got["FOLLOWS_CODE"] = "0.25 or less" in changed and "3 different commenters" in changed and "The top 20% are loved" in changed
 
-app = (Path(__file__).resolve().parent.parent / "web/app/ladder.js").read_text(encoding="utf-8")
-got["APP_WORDS"] = f'"{S.NICE_SENTENCE}"' in app and f'"{S.PICK_SENTENCE}"' in app
-
 name = str.title
 loved = Counter(loved=30, liked=30, average=20, mixed=20)
 poor = Counter(loved=0, liked=10, average=50, mixed=40)

@@ -11,7 +11,7 @@ import { stopScan } from "./sync.js";
 import { setHTML } from "./redraw.js";
 import { toggleStats } from "./stats.js";
 import {
-  DIFFICULTY_PAGE, difficultyBadge, hasTag, hintsBadge, JOY, joyBadge, SERIES_BADGE, seriesBadge, setterFansBadge,
+  DIFFICULTY_PAGE, difficultyBadge, hasTag, hintsBadge, JOY, joyBadge, seriesBadge, seriesName, setterFansBadge,
   sourceBadge, tagBadges
 } from "./badges.js";
 import { at, openPuzzle } from "./open.js";
@@ -101,7 +101,7 @@ import { isOffline, offlineFiles, offlineHas, offlineList, offlineRefresh, probe
     const series = p.series || "cryptic";
     return [p.number, String(p.number).replace(/(\d)(\d{3})$/, "$1,$2"),
       displayNumber(p), p.setter, dd.iso, dd.words, dd.day,
-      series, (SERIES_BADGE[series] || [""])[0],
+      series, seriesName(series),
       p.difficulty ? p.difficulty.band : "", p.joy || "",
       ...(p.tags || []).map((k) => ((INDEX.tags || {})[k] || {}).label || "")].join(" ").toLowerCase();
   }
@@ -243,7 +243,7 @@ import { isOffline, offlineFiles, offlineHas, offlineList, offlineRefresh, probe
     const { papers, size, multi, single } = paperGroups();
     const opt = (keys, label) => `<option value="${keys.join(",")}">${esc(label)} (${
       size(keys).toLocaleString("en-GB")})</option>`;
-    const seriesOpt = (s) => opt([s], titleCase((SERIES_BADGE[s] || [s])[0]));
+    const seriesOpt = (s) => opt([s], titleCase(seriesName(s)));
     paperMenu = `<option value="">Paper</option>`
       + multi.map((g) => `<optgroup label="${esc(papers[g[0]])}">`
         + opt(g, "All " + papers[g[0]]) + g.map(seriesOpt).join("") + "</optgroup>").join("")

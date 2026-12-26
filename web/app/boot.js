@@ -32,7 +32,7 @@ import { addRingLetter, forgetWheels, ring, ringBackspace } from "./wheel.js";
 import { focusHint, guessAsk } from "./ask.js";
 import { renderHintPanel } from "./panel.js";
 import { toggleStats } from "./stats.js";
-import { SERIES_BADGE } from "./badges.js";
+import { seriesKeys } from "./badges.js";
 import { applyRoute, PICKER_MENUS, renderPicker, showPanel, togglePicker } from "./picker.js";
 import { adoptRow, at, openPuzzle, pointUrlAtPuzzle, refreshAll, setAddress, shareUrl, showApp } from "./open.js";
 import { offlineInit } from "./offline.js";
@@ -199,9 +199,9 @@ import { autoUpdateInit } from "./update.js";
       if (!series) return;
       const on = new Set(notifyWanted());
       if (box.checked) on.add(series); else on.delete(series);
-      // Ordered off SERIES_BADGE, so what goes on the wire does not depend on
+      // Ordered off seriesKeys(), so what goes on the wire does not depend on
       // which box was tapped first.
-      saveNotify(Object.keys(SERIES_BADGE).filter((s) => on.has(s)));
+      saveNotify(seriesKeys().filter((s) => on.has(s)));
     });
     /* The time is stored first and asserted second, so a browser with no papers
        ticked still remembers it — saveNotify([]) is the unsubscribe, and running

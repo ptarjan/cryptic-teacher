@@ -107,7 +107,7 @@ defaults). Each region sits between `<!-- NAME-START -->` and
   default has been renamed. A rung renamed in
   `app.js` renames itself in the README.
 - Each region has one builder function in `tools/build_readme.py`:
-  `build_ladder()` reads `LABELS` in `app.js` for the rung list, and
+  `build_ladder()` reads `tools/data/site_words.json` for the rung list, and
   `build_knobs()` parses the defaults out of the shell scripts (`KNOB_FILES`).
 - To put a number in the prose, add it to the builder in
   `tools/build_readme.py`. A number typed by hand is never checked again.

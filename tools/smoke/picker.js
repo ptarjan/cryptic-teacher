@@ -3,8 +3,8 @@
 "use strict";
 const T = require("./harness");
 const watchdog = require("./watchdog");
-const { SERIES_BADGE, hintsBadge, tagBadges } = require("../../web/app/badges.js");
-const { ROOT, assert, fs, numberOf, onPages, path, readBuilt, registry, rowHasNumber,
+const { hintsBadge, seriesName, tagBadges } = require("../../web/app/badges.js");
+const { ROOT, assert, fs, htmlEsc, numberOf, onPages, path, readBuilt, registry, rowHasNumber,
   saveFromAnotherTab, storage, stripTags } = T;
 // --- picker: taught puzzles by default, everything by search ---
 // The rule is two-sided: only show puzzles that have full annotations, and
@@ -71,7 +71,7 @@ const pickerRowFor = (id) => {
   const rows = drainPicker();
   // The series chip too: a number and a series word can name two puzzles,
   // since "218 toughie" finds both toughie-218 and sundaytough-218.
-  const chip = (SERIES_BADGE[seriesOf(id)] || [])[0];
+  const chip = htmlEsc(seriesName(seriesOf(id)));
   const byNumber = rows.find((li) => li.children[0]
     && rowHasNumber(li.children[0].innerHTML, numberIn(id))
     && li.children[0].innerHTML.includes(`>${chip}</span>`));

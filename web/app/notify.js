@@ -1,7 +1,7 @@
 import { $ } from "./dom.js";
 import { SYNC_ENDPOINT } from "./count.js";
 import { store } from "./store.js";
-import { SERIES_BADGE, seriesChip } from "./badges.js";
+import { seriesChip, seriesKeys } from "./badges.js";
 import { paperGroups } from "./picker.js";
 import { at } from "./open.js";
 
@@ -77,11 +77,11 @@ import { at } from "./open.js";
     return ios && navigator.standalone !== true;
   }
 
-  // Read back through SERIES_BADGE, so a paper that leaves that table stops
+  // Read back through seriesKeys(), so a paper that leaves the table stops
   // being ticked here rather than being asserted to the Worker forever.
   const notifySeries = () => {
     const saved = store.get(NOTIFY_KEY, null);
-    return Array.isArray(saved) ? saved.filter((s) => SERIES_BADGE[s]) : [];
+    return Array.isArray(saved) ? saved.filter((s) => seriesKeys().includes(s)) : [];
   };
 
   export function notifyNote(msg) {
@@ -89,9 +89,8 @@ import { at } from "./open.js";
     if (el) el.textContent = msg;
   }
 
-  // The list of papers is SERIES_BADGE and nothing else, for the reason the
-  // table's own comment gives: it is what keeps the papers complete as they are
-  // added, and a second list is the one that would not be.
+  // The list of papers is seriesKeys() and nothing else: a second list is the
+  // one that would not be complete as papers are added.
   export function renderNotifyPanel() {
     const list = $("notify-list");
     if (!list) return;
@@ -113,7 +112,7 @@ import { at } from "./open.js";
     const { multi, single } = paperGroups();
     const order = multi.flat().concat(single);
     const rank = (s) => (order.includes(s) ? order.indexOf(s) : order.length);
-    list.innerHTML = Object.keys(SERIES_BADGE).sort((a, b) => rank(a) - rank(b)).map((s) =>
+    list.innerHTML = seriesKeys().sort((a, b) => rank(a) - rank(b)).map((s) =>
       `<li><label><input type="checkbox" data-series="${s}"${on.has(s) ? " checked" : ""}>`
       + `${seriesChip(s)}</label></li>`).join("");
   }

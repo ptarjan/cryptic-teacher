@@ -1,5 +1,6 @@
 // The steps a clue's ladder has, each with what it says.
 import { S } from "./state.js";
+import { STEP_LABELS, TIPS } from "./ids.js";
 import { esc, escClue, LIST_SEP } from "./text.js";
 import {
   ANAGRAM_PART, blockLetters, blockShows, buildingBlocks, CHARADE_MOVED, maskAnswer, movedCharade, partAnagram,
@@ -123,19 +124,16 @@ import {
     // every annotated clue there is. Type-specific wording belongs in the body,
     // which is what you are paying for.
     //
-    // Written in ladder order, and that order is the only copy of it: the sort
-    // below is Object.keys(LABELS), and tools/build_readme.py reads this same
-    // map to number the rungs in README.md. Reorder these five lines and the
-    // app, the README and tools/smoke_test.js all move together — there is
-    // nowhere left to write a ladder that disagrees with itself.
-    const LABELS = {
-      indicators: "Spot the indicator words",
-      definition: "Where is the definition?",
-      type: "What kind of clue is this?",
-      blocks: "The building blocks",
-      walkthrough: "Full walkthrough"
+    // The labels are the index's words.steps (tools/data/site_words.json), written in ladder
+    // order, and that order is the only copy of it: the sort below and the README's numbering
+    // both take it from there.
+    const LABELS = STEP_LABELS;
+    // A label this index lacks (one older than the app) is the rung's key.
+    const named = (rungs) => {
+      rungs.forEach((s) => { s.label = s.label || rungBase(s.key); });
+      return rungs;
     };
-    if (ann.seeClue) return seeClueSteps(ann, LABELS);
+    if (ann.seeClue) return named(seeClueSteps(ann, LABELS));
     const t = ann.type || [];
     const isDD = t.includes("double_definition");
     const isCD = t.includes("cryptic_definition");
@@ -540,18 +538,19 @@ import {
     // part shown, so the version after the Pieces step agrees with the other.
     const trick = prose.walkthrough && !wp.lines.length
       ? `<p><b class="wt-part">The trick</b>${esc(prose.walkthrough)}</p>` : "";
+    // A mark's label with what it means, as a tooltip and as the text a tap opens; the label alone
+    // when this index has no words for it.
+    const mark = (label, tip) => (tip ? `<summary title="${esc(tip)}">${label}</summary>${esc(tip)}` : `<summary>${label}</summary>`);
     // The "Nice clue" mark (ann.nice, set at build by tools/nice_clue.py). It lives in the
     // walkthrough and nowhere earlier: that rung gives the answer, and the mark would hint
     // that the definition is a pun. A <details> so a tap shows what it means, as a hover does.
-    const NICE_CLUE = "A witty clue with no wasted words, or one where every word is both definition and wordplay";
     const nice = ann.nice
-      ? `<details class="nice-clue"><summary title="${esc(NICE_CLUE)}">Nice clue</summary>${esc(NICE_CLUE)} <a href="enjoyment/#nice-clue" target="_blank" rel="noopener">How this is decided</a></details>` : "";
+      ? `<details class="nice-clue">${mark("Nice clue", TIPS.nice)} <a href="enjoyment/#nice-clue" target="_blank" rel="noopener">How this is decided</a></details>` : "";
     // "Solvers' pick" (ann.pick, set at build from tools/data/solver_picks.json): two or more
     // commenters on the blogs, or Cracking the Cryptic, singled the clue out. Shown the same way and in the same place, and
     // for the same reason; a clue with both marks shows them side by side in one row.
-    const PICK_CLUE = "Singled out by two or more solvers commenting on the puzzle, or by Cracking the Cryptic";
     const pick = ann.pick
-      ? `<details class="nice-clue pick-clue"><summary title="${esc(PICK_CLUE)}">Solvers' pick</summary>${esc(PICK_CLUE)} <a href="enjoyment/#solvers-pick" target="_blank" rel="noopener">How this is decided</a></details>` : "";
+      ? `<details class="nice-clue pick-clue">${mark("Solvers' pick", TIPS.pick)} <a href="enjoyment/#solvers-pick" target="_blank" rel="noopener">How this is decided</a></details>` : "";
     const marks = nice || pick ? `<div class="clue-marks">${nice}${pick}</div>` : "";
     const wtBody = (wpPart, mech) => mech + joke + wpPart + trick + fit + note +
       // The fit line above already names the answer; print it once.
@@ -595,5 +594,5 @@ import {
         html: `<p class="redo-note"><b class="wt-part">Being rewritten</b>This hint is being rewritten. The step-by-step for this clue was flagged by our checker, so we are not showing it until it is fixed.</p>` });
     }
     steps.sort((a, b) => RUNG_ORDER.indexOf(rungBase(a.key)) - RUNG_ORDER.indexOf(rungBase(b.key)));
-    return steps;
+    return named(steps);
   }

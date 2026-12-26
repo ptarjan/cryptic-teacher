@@ -13,7 +13,7 @@ import { lettersCharged } from "./ledger.js";
 import { setHTML } from "./redraw.js";
 import { cleanSolve, frozenCharge } from "./score.js";
 import { fireworksAt } from "./fireworks.js";
-import { SERIES_BADGE, seriesChip } from "./badges.js";
+import { seriesChip } from "./badges.js";
 import { showPanel, syncRoute } from "./picker.js";
 import { at } from "./open.js";
 import { offlineHas } from "./offline.js";
@@ -309,7 +309,7 @@ import { offlineHas } from "./offline.js";
     const done = {}, touched = {};
     Object.keys(savedProgress()).forEach((id) => { if (BY_ID[id]) touched[BY_ID[id].series] = true; });
     Object.keys(st.finished).forEach((id) => { if (BY_ID[id]) done[BY_ID[id].series] = (done[BY_ID[id].series] || 0) + 1; });
-    const list = Object.keys(touched).filter((s) => SERIES_BADGE[s])
+    const list = Object.keys(touched)
       .sort((a, b) => (done[b] || 0) - (done[a] || 0) || a.localeCompare(b));
     if (!list.length) return "";
     const top = Math.max(1, ...list.map((s) => done[s] || 0));
