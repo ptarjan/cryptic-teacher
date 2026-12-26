@@ -41,7 +41,9 @@ STANDS = {
     # tools/data/listener_block_clues.json move; refused numbers elsewhere are not rejoined.
     "81c518f4d7ada2e9": "286e728875b34dcc",  # file_gale_listener's join_key
     # file_archive_org_puzzles' leaves moved to the fa_*.py stages: the same definitions under other modules' names
-    # (tools/pure_move.py: named_code of read_edition is equal), so a page warmed or read under the old readKey stands.
-    "35770a0726353fe5": "f7b295c018bdf3b1",  # the readKey: laptop_ocr.read_key, warm_first
-    "edf102a69248f277": "849fe8618238769d",  # the same, file_gale_listener's join_key: no refused number is joined again
+    # (tools/pure_move.py), so a page warmed or read under the old readKey stands. The fetch_puzzle split moved the same
+    # way (puzzle_io, puzzle_write, source_rows, group_repair, index_build, shims): the bodies that differ name the new
+    # module, in code or in a message, and write_puzzle_file's first half is its own function, puzzle_write.prepared.
+    "b238c9acb14cda5d": "9dad4add12b3b5f8",  # the readKey: laptop_ocr.read_key, warm_first
+    "128a50ebf9f644d1": "a88ee481f0faede1",  # the same, file_gale_listener's join_key: no refused number is joined again
 }
