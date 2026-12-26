@@ -9,6 +9,7 @@
 # check, apply_solution.normalise, and the app's squares. Without the preamble
 # the flag waives nothing; without the flag a stray digit (an OCR l/1) is still
 # refused; a numerical (listener-111) is unchanged.
+import subprocess
 import copy
 import json
 import os
@@ -90,7 +91,17 @@ schema = json.load(open("tools/data/puzzle.schema.json"))
 same("schema declares digits", schema["properties"]["digits"]["const"], True)
 
 # The app takes digits only under the same condition
-same("app-core hasDigits needs the flag and preamble", "S.P.digits === true && S.P.preamble" in open("web/app/app-core.js").read(), True)
+APP_RULE = """
+const src = require("./tools/app_src.js").read(".");
+const line = src.match(/^ *const hasDigits = .*$/m)[0];
+const S = {};
+const hasDigits = new Function("S", line + " return hasDigits;")(S);
+const open = [null, {}, { digits: true }, { preamble: "x" }, { digits: "yes", preamble: "x" }, { digits: true, preamble: "x" }];
+console.log(JSON.stringify(open.map((p) => { S.P = p; return hasDigits(); })));
+"""
+same("the app's hasDigits needs the flag and preamble",
+     json.loads(subprocess.run(["node", "-e", APP_RULE], capture_output=True, check=True, text=True).stdout),
+     [False, False, False, False, False, True])
 same("answer box uses squareChars", "squareChars(box.value)" in open("web/app/app-view.js").read(), True)
 
 print("FAILED" if fails else "all ok")
