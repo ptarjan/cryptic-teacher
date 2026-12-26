@@ -41,16 +41,6 @@ def linked_label(text):
     return ",".join(map(str, numbers)), {n: side for n, side in parts if side}, text[m.end():]
 
 
-SEE_SIDE_RE = re.compile(rf"^see\s+({clue_text.SEE_NUMBER})\s*({_SIDE})\.?$", re.IGNORECASE)
-
-
-def see_side(text):
-    """"See 8 down" for a cross-reference printed "see 8dn" ("see lac" is
-    1ac: the scan reads its 1 as an l), the form light_spec knows, else None."""
-    m = SEE_SIDE_RE.match(clue_text.see_one(text.strip()))
-    return m and f"See {clue_text.see_number(m.group(1))} {_SIDES[m.group(2).lower()]}"
-
-
 # ---------------------------------------------------------------- the count
 
 MAX_LIGHT = 15

@@ -903,8 +903,7 @@ def parse_clue_chunk(chunk: str) -> dict:
     elif SEE_REFERENCE_RE.match(text.strip()):
         count = None  # by design: a cross-reference clue has none
 
-    text = text.strip(" ,")
-    clue = {"number": number, "clue": book_text.see_side(text) or text, "enumeration": count}
+    clue = {"number": number, "clue": text.strip(" ,"), "enumeration": count}
     if linked:
         clue["linkSides"] = {str(n): side for n, side in sides.items()}
     return clue

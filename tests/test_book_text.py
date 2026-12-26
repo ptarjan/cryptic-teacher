@@ -23,9 +23,7 @@ for line, want in [("8, 27ac Mix night-drugs, please (8,8)", ("8,27", {"27": "ac
                    ("8 27 across is a clue to this (4)", (None, None))]:
     got = ppb.parse_clue_chunk(line)
     check(line, (got["number"], got.get("linkSides")), want)
-check("see 8dn", ppb.parse_clue_chunk("27 see 8dn"), clue("27", None, "See 8 down"))
-check("see lac", book_text.see_side("see lac"), "See 1 across")
-check("a clue that opens with See", book_text.see_side("See 8 downed trees"), None)
+check("see 8dn", ppb.parse_clue_chunk("27 see 8dn"), clue("27", None, "see 8dn"))
 across, down, _, damage = build_spec(
     {"across": [clue("1", "6"), ppb.parse_clue_chunk("27 see 8dn")],
      "down": [clue("2", "6"), ppb.parse_clue_chunk("8, 27ac Mix night-drugs, please (8,8)")]})
