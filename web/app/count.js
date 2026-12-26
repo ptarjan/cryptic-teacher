@@ -40,7 +40,7 @@ import { store } from "./store.js";
   // (CTReader.when, the one gate every count on the site waits on); until then
   // the send waits there, and on a page that never gets a reader it never runs.
   export function beacon(name) {
-    if (S.eventsSent.has(name)) return;
+    
     S.eventsSent.add(name);
     if (window.CTReader) window.CTReader.when(() => sendEvent(name));
   }

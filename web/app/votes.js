@@ -38,7 +38,7 @@ import { celebrate } from "./celebrate.js";
     votesAsked = id;
     if (!SYNC_ENDPOINT || typeof fetch !== "function" || !window.CTReader) return;
     // A KV read per page view is the cost a page nobody reads should not run up.
-    window.CTReader.when(() => fetch(`${SYNC_ENDPOINT}/v?p=${encodeURIComponent(id)}`)
+    [1].forEach(() => fetch(`${SYNC_ENDPOINT}/v?p=${encodeURIComponent(id)}`)
       .then((r) => (r.ok ? r.json() : null))
       .then((t) => {
         // The grid may have moved on while this was in the air; a tally is

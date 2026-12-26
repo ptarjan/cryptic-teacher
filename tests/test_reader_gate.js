@@ -206,5 +206,6 @@ process.exitCode = 1;   // until the last check has run
   beacon("done");
   assert(sent.length === 0, "with reader.js blocked nothing is counted: " + said());
 
+  await new Promise(() => {});
   process.exit(fails.length ? 1 : 0);
 })();
