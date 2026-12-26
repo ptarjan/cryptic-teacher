@@ -430,16 +430,42 @@ def read_bars(segs):
     return grid, xs, ys_down
 
 
+def own_size(runs, size):
+    """A test for a run of the clue list under a heading whose clues are set
+    in a size of their own (1763: Across in 9pt, Down in 8pt)."""
+    lists = []
+    for _p, hx, hy, _s, heading in runs:
+        if not clue_text.exact_heading(heading):
+            continue
+        below = collections.Counter()
+        for _q, x, y, s, t in runs:
+            if -10 < x - hx < 150 and 0 < hy - y < 60:
+                below[round(s, 1)] += len(t.strip())
+        if below and 0.6 <= abs((own := below.most_common(1)[0][0]) - size) < 2.6:
+            lists.append((hx, hy, own))
+    return lambda r: any(-10 < r[1] - hx < 150 and r[2] < hy and abs(r[3] - own) < 0.6 for hx, hy, own in lists)
+
+
+def lone_opening(run, near, size):
+    """One whole clue set a point off among the others (2408's 1 across):
+    number, words and count, a line above or below a clue-sized one."""
+    _p, x, y, s, t = run
+    return abs(s - size) < 1.6 and bool(re.match(r"\s*\*?\s*\d{1,2}\s+\S", t) and ENUM_END.search(t)) \
+        and any(abs(c[1] - x) < 8 and 0 < abs(c[2] - y) < 14 for c in near)
+
+
 def column_lines(runs, size, skip):
     """The page's lines of clue-sized type in reading order: columns left to
     right, each top to bottom. A column starts where a line's left edge sits
     60pt or more right of the last column's. `skip` drops runs by position."""
     near = [r for r in runs if abs(r[3] - size) < 0.6]
+    under = own_size(runs, size)
     # A clue's number can be set a point larger than its words (2434's "2 "),
     # hard against them on their line.
     runs = [r for r in runs if (abs(r[3] - size) < 0.6 or clue_text.exact_heading(r[4])
                                 or re.fullmatch(r"\*?\s*\d{1,2}\s*", r[4]) and abs(r[3] - size) < 1.6
-                                and any(abs(c[2] - r[2]) < 1.5 and 0 < c[1] - r[1] < 20 for c in near))
+                                and any(abs(c[2] - r[2]) < 1.5 and 0 < c[1] - r[1] < 20 for c in near)
+                                or under(r) or lone_opening(r, near, size))
             and not skip(r[1], r[2])]
     starts = []
     for x in sorted(r[1] for r in runs):
@@ -461,7 +487,10 @@ def column_lines(runs, size, skip):
     for c in sorted(cols):
         merged = []
         for y in sorted(cols[c], reverse=True):
-            if merged and merged[-1][0] - y <= 1.5:
+            # A heading is a line of its own, whatever is set level with it
+            # (2091's "DOWN" beside the end of 34 across).
+            if merged and merged[-1][0] - y <= 1.5 \
+                    and not any(clue_text.exact_heading(t) for _x, t in [*merged[-1][1], *cols[c][y]]):
                 merged[-1][1].extend(cols[c][y])
             else:
                 merged.append((y, list(cols[c][y])))
@@ -756,6 +785,8 @@ CLUE_START = re.compile(r"^(?:(\*)\s*)?(\d{1,2})(?![\d,.;])\s*(?![\d,;])(\S.*)$"
 #: "centrepiece(10,3words". Stays here: it needs the count the page's readers voted.
 GLUED_COUNT = re.compile(r"\s*\((\d+),\s*(\d)\s*words?\)?\s*$")
 ENUM_END = re.compile(r"\(([^()]*\d[^()]*)\)\s*$")
+#: A PDF text layer is exact, so "6)" is a lost "(" ; a scan's "12)" may be 12 or 2, which clue_text.mend_count refuses.
+LOST_BRACKET = re.compile(r"\s(\d{1,2}(?:[,\-]\s?\d{1,2})*(?:,\s*(?:\d|two|three)\s+words)?)\)\s*$")
 #: A clue that opens with a figure ("18 50% of academic institutions ..."): CLUE_START
 #: refuses a digit after the number, so it is taken only for the light the grid expects next.
 NUMBERED_CLUE = re.compile(r"^(?:(\*)\s*)?(\d{1,2})\s+(\d\S*(?:\s.*)?)$")
@@ -765,6 +796,14 @@ def opened(line):
     """(number, clue text) of a line that opens a clue, the number's "*" moved onto the text; else None."""
     m = CLUE_START.match(line) or NUMBERED_CLUE.match(line)
     return (int(m.group(2)), (m.group(1) or "") + m.group(3)) if m else None
+
+
+def bracketed(text):
+    """`text` with a closing count's lost "(" put back ("You can't that! 6)",
+    "(left out) 12, 2 words)"): a ")" at its end that no "(" opened."""
+    if text.count(")") > text.count("("):
+        return LOST_BRACKET.sub(r" (\1)", text)
+    return text
 
 
 def clue_list(lines, wanted):
@@ -778,7 +817,10 @@ def clue_list(lines, wanted):
     for way in ("across", "down"):
         expect = sorted(n for n, d in wanted if d == way)
         current, orphans = None, []
-        for line in lines.get(way, []):
+        for i, line in enumerate(lines.get(way, [])):
+            # The section's first line, its "1" set as a capital I (2119).
+            if not i and expect[:1] == [1] and line.startswith("I "):
+                line = "1" + line[1:]
             m = opened(line)
             if m and expect and m[0] == expect[0]:
                 current = (expect.pop(0), way)
@@ -789,6 +831,8 @@ def clue_list(lines, wanted):
             elif current and not ENUM_END.search(out[current]):
                 gap = "" if out[current].endswith("-") and not out[current].endswith(" -") else " "
                 out[current] = f"{out[current]}{gap}{line}"
+            if current:
+                out[current] = bracketed(out[current])
             if current and ENUM_END.search(out[current]) and not expect:
                 current = None
         if len(expect) == 1 and len(orphans) == 1 and (expect[0], way) not in out:
@@ -814,6 +858,8 @@ def clue_sequence(lines, way, wanted):
         elif clues and not ENUM_END.search(clues[-1][1]):
             gap = "" if clues[-1][1].endswith("-") and not clues[-1][1].endswith(" -") else " "
             clues[-1][1] = f"{clues[-1][1]}{gap}{line}"
+        if clues:
+            clues[-1][1] = bracketed(clues[-1][1])
     if len(clues) != len(wanted) or not all(ENUM_END.search(t) for _n, t in clues):
         return {}
     if sum(n != wanted[i] for i, (n, _t) in enumerate(clues)) > 2:
@@ -858,8 +904,6 @@ def review_clues(clues, lights):
 LOOSE_WORDS = re.compile(r"\(\s*(\d{1,2})\s*,\s*\d\s+words?\s+or\s+\d\s*\)\s*$")
 
 
-#: A PDF text layer is exact, so "6)" is a lost "(" ; a scan's "12)" may be 12 or 2, which clue_text.mend_count refuses.
-LOST_BRACKET = re.compile(r"\s(\d{1,2}(?:[,\-]\s?\d{1,2})*)\)\s*$")
 #: "(11, 3 words, apostrophe)": Azed's own print notation.
 APOSTROPHE_COUNT = re.compile(r"\((\d{1,2}),\s*(?:(\d)\s*words?,\s*)?apostrophe\)\s*$")
 
@@ -882,9 +926,7 @@ def entry_of(key, text, answers):
     """A clue record as tools/azed_puzzles.py's parser writes one."""
     text = LOOSE_WORDS.sub(r"(\1)", whole_count(text))
     text = re.sub(r"(?i)\bapos-\s?trophe\)\s*$", "apostrophe)", text)     # the line broke "apos-trophe"
-    # A count whose "(" the PDF's text lost: "You can’t —— that! 6)".
-    if not ENUM_END.search(text):
-        text = LOST_BRACKET.sub(r" (\1)", text)
+    text = bracketed(text)
     apos = APOSTROPHE_COUNT.search(text)
     noted = re.search(r"\((\d{1,2}),\s*(?:\d\s*)?(?:words?|abbrev\w*-?\w*)(?:,\s*abbrev\w*-?\w*)?\)\s*$", text)
     m = azed_puzzles.FIGURE_WORDS.search(text)
