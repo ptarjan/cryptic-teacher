@@ -364,17 +364,23 @@ VIEWED = {("fetch_puzzle", "index_row"), ("difficulty", "difficulty_row"), ("dif
 VIEW_OPAQUE = ("annotation.view_puzzle",)
 
 
+#: Definitions a row's function reaches for what the row does not hold, left out of its key: {(module, function): them}.
+#: puzzle_integrity's cross-puzzle row takes the id, entries, size, number, day and series of a view, never its
+#: annotations or its name.
+UNHELD = {("puzzle_integrity", "_summary"): ("annotation.view", "series.display_name")}
+
+
 def is_viewed(name, roots):
     return any(module == name and fn in roots for module, fn in VIEWED)
 
 
 def opaque_for(name, roots):
     """The `opaque` definitions of a map over `roots` in module `name`: the transport
-    modules, the VERDICTS its rows carry in their deps, the style bands (STYLE) and
-    the view (VIEWED)."""
+    modules, the VERDICTS its rows carry in their deps, what its rows do not hold (UNHELD),
+    the style bands (STYLE) and the view (VIEWED)."""
     return (*code_reach.TRANSPORT,
             *(VIEW_OPAQUE if is_viewed(name, roots) else ()),
-            *(v for (module, fn), vs in sorted(VERDICTS.items()) if module == name and fn in roots for v in vs),
+            *(v for (module, fn), vs in sorted({**VERDICTS, **UNHELD}.items()) if module == name and fn in roots for v in vs),
             *(("style_profile.bands",) if any(module == name and fn in roots for module, fn in STYLE) else ()))
 
 

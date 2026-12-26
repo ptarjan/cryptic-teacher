@@ -934,6 +934,58 @@ def block_out12c():
     conn = pi._open_cache()
     print("CACHED_ONLY", conn.execute("SELECT COUNT(*) FROM rows").fetchone()[0])
 
+def block_out12d():
+    from pathlib import Path
+    import code_reach
+    import puzzle_integrity as pi
+    import row_cache
+
+    def fingerprint(**texts):
+        """pi._fingerprint() were the tools files named to read as given."""
+        real, code_reach.text_key = code_reach.text_key, lambda m, roots, opaque: code_reach.text_key_of(
+            code_reach.reach(m, roots, texts, opaque=opaque))
+        try:
+            return pi._fingerprint()
+        finally:
+            code_reach.text_key = real
+
+    def edited(module, old, new):
+        src = (code_reach.TOOLS / f"{module}.py").read_text(encoding="utf-8")
+        assert src.count(old) == 1, f"{module}.py holds {old!r} {src.count(old)} times, not once"
+        return {module: src.replace(old, new)}
+
+    base = pi._fingerprint()
+    norm = 'def norm(text):\n    return re.sub(r"[^a-z0-9]+", "", text.lower())\n'
+    kept = {
+        "nothing": {},
+        "a comment in series.py": edited("series", "def of(puzzle):", "# why\ndef of(puzzle):  # and how"),
+        "a comment in clue_index.py": edited("clue_index", "def clue_keys(puzzle):", "# why\ndef clue_keys(puzzle):  # and how"),
+        "a docstring": edited("clue_index", '"""The set of normalised clue texts', '"""The normalised clue texts'),
+        "a definition moved to another file": {**edited("clue_index", norm, "from clue_norm import norm\n"), "clue_norm": "import re\n" + norm},
+        "the annotations' evaluator": edited("annotation", "def view(ann, entry, puzzle=None):", "def view(ann, entry, puzzle=()):"),
+        "a rule about pairs, which no row holds": edited("clue_index", "\nTHRESHOLD = 0.8\n", "\nTHRESHOLD = 0.7\n"),
+    }
+    moved = {
+        "clue_keys": edited("clue_index", "keys.add(k)", "keys.add(text)"),
+        "norm": edited("clue_index", norm, norm.replace("a-z0-9", "a-z")),
+        "content_hash": edited("puzzle_integrity", 'dims.get("cols"), dims.get("rows"), entries', 'dims.get("rows"), dims.get("cols"), entries'),
+        "enumeration.printed": edited("enumeration", 'return f"{text} ({enumeration})" if text', 'return f"{text}({enumeration})" if text'),
+        "series.of": edited("series", 'return puzzle.get("series") or (parse_id', 'return puzzle.get("paper") or (parse_id'),
+        "date_of": edited("puzzle_integrity", "ISO_DAY.fullmatch(date)", "ISO_DAY.match(date)"),
+        "series.puzzle_day": edited("series", 'datetime.date(puzzle["year"], 1, 1)', 'datetime.date(puzzle["year"], 1, 2)'),
+        "the constant ISO_DAY": edited("puzzle_integrity", r'ISO_DAY = re.compile(r"\d{4}', r'ISO_DAY = re.compile(r"\d{2}'),
+        "the view's entries": edited("annotation", "        entries.append(x)\n    out[", "        entries.append(e)\n    out["),
+    }
+    print("KEPT", [what for what, texts in kept.items() if fingerprint(**texts) != base])
+    prints = {what: fingerprint(**texts) for what, texts in moved.items()}
+    print("MOVED", [what for what, fp in prints.items() if fp == base], len(set(prints.values())) == len(moved))
+    # None of them reads a data file now. Were a constant they use to name one, its bytes would be in the key.
+    row = ("puzzle_integrity", {"_summary"})
+    print("DATA", row_cache.data_files(*row))
+    code_reach._kept, pi.ISO_DAY = lambda question, answer: answer(), Path(row_cache.__file__).resolve().parent / "data" / "books.json"
+    print("DATA_NAMED", [p.name for p in row_cache.data_files(*row)],
+          row_cache.code_for(row[0], "_summary") != row_cache.code_for(row[0], "_summary", as_bytes={"books.json": b"edited"}))
+
 def block_out13():
     import copy, json, glob
     import puzzle_integrity as pi
@@ -1175,6 +1227,15 @@ try:
     check(out12, "SEPARATE True", "a different source fingerprint opens its own cache file")
     check(out12, "LEGACY_GONE True", "the old shared single-file cache is removed")
     check(out12, "STALE_PRUNED True", "stale caches of other fingerprints are pruned")
+
+    # The cache is keyed by the code a stored row is made by: a comment edited in series.py had another machine read
+    # 117,000 puzzles again.
+    out12d, _ = run_block(block_out12d, merge=False)
+    died(out12d, "the fingerprint fixture")
+    check(out12d, "KEPT []", "a comment, a docstring, a move or a rule no row holds keeps the fingerprint")
+    check(out12d, "MOVED [] True", "a one-token edit of any code or constant a stored row is made by moves it")
+    check(out12d, "DATA []", "no data file is read for a stored row")
+    check(out12d, "DATA_NAMED ['books.json'] True", "one that came to be would be keyed by its bytes")
 
     # A bulk rewrite leaves thousands of rows to read: they are stored batch by batch, so a
     # run that dies part way (the 15-minute timeout) keeps what it read, and the next resumes.
