@@ -4313,6 +4313,7 @@ for src, (name, _) in sorted(eq.FETCH_UNITS.items()):
                            f"{eq.EXITS['busy']} True []", fetch_probe))
 # A scan or read unit loads its paper's module and what that may load
 # (lazy imports too), not the queue's other filers and fetchers.
+# mem_gate comes with footprint, which downloads asks for the disk's free space.
 for kind, paper, fn in (("scan", "gale", "scan_unit"),):  # the read unit goes the same path
     name = eq.UNIT_MODULES.get(paper, eq.UNIT_MODULES[None])
     unit_probe = (f"import importlib, json, os, runpy, sys\n"
@@ -4323,7 +4324,7 @@ for kind, paper, fn in (("scan", "gale", "scan_unit"),):  # the read unit goes t
                   f"try:\n    runpy.run_path('edition_queue.py', run_name='__main__')\n"
                   f"except SystemExit as e:\n"
                   f"    print(e.code, 'puzzle_integrity' in sys.modules,\n"
-                  f"          [n for n in ('fetch_trove', 'gale_listener', 'mem_gate') if n in sys.modules],"
+                  f"          [n for n in ('fetch_trove', 'gale_listener') if n in sys.modules],"
                   f" file=sys.stderr)")
     probe_jobs.append((f"a {kind} {paper} unit loads {name}'s reach, not the queue's, and exits its outcome",
                        f"{eq.EXITS['busy']} True []", unit_probe))
