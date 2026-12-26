@@ -110,7 +110,7 @@ def pdf_bytes(name):
     if not path.exists():
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(polite_bytes(f"{SITE}/PDF/Archive/{name}"))
-    return path.read_bytes()
+    return downloads.read_bytes(path)
 
 
 # ------------------------------------------------------------------ the PDF
@@ -836,8 +836,8 @@ def file_times(write=True, log=print):
         log(f"  {number}: skipped, {TIMES_SKIP[number]}")
     for number in sorted(TIMES):
         try:
-            page = (CACHE / "times" / f"{number}.html").read_text(encoding="utf-8", errors="replace")
-            notes = (CACHE / "times" / f"Notes_{number}.html").read_text(encoding="utf-8", errors="replace")
+            page = downloads.read_text(CACHE / "times" / f"{number}.html", errors="replace")
+            notes = downloads.read_text(CACHE / "times" / f"Notes_{number}.html", errors="replace")
             puzzle, why = assemble_times(number, page, notes)
         except Exception as e:  # any raise: one malformed page is one puzzle
             puzzle, why = None, f"unreadable: {type(e).__name__}: {e}"[:200]

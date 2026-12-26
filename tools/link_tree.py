@@ -38,7 +38,6 @@ room for whole trees, and a quiet 4.3 GB each would fill its disk.
 `refresh` never fails a run: what it cannot share stays the tree's own.
 """
 import contextlib
-import fcntl
 import os
 import re
 import shutil
@@ -119,6 +118,7 @@ def protected(tree):
 def main_still(main, wait):
     """Hold the main checkout's fast-forward off for up to `wait` seconds'
     asking; yields whether it is held. Another git may still move it."""
+    import fcntl
     with open(git_path(main, "--git-common-dir") / FOLLOW_LOCK, "a") as f:
         until, held = time.monotonic() + wait, False
         while not held:

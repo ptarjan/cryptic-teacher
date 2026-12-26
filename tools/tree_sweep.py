@@ -33,7 +33,6 @@ The shared-state symlinks (.claude, .alert-state, ...) are removed with the tree
 by `git worktree remove --force`, which unlinks a symlink and never follows it.
 """
 import argparse
-import fcntl
 import os
 import re
 import shutil
@@ -120,6 +119,7 @@ def sweep(main, root, names, log=print, dry=False, force=False):
     """Remove each idle tree among `names` under `root`; `main` is the main checkout.
     Does nothing while the disk has room (disk_low), unless `force`.
     Returns the names removed (with `dry`, the names that would be)."""
+    import fcntl
     gone = []
     if not force:
         if not disk_low(root):

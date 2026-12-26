@@ -1160,7 +1160,7 @@ def books():
         led.filed |= {f"{i}:{p}" for p in got}
         report_path = acquire_book.DEFAULT_OUT / ident / "report.json"
         try:
-            report = json.loads(report_path.read_text())
+            report = json.loads(downloads.read_text(report_path))
             report_deferred = False
         except (OSError, ValueError):
             report = {}

@@ -52,7 +52,6 @@ What it changes:
     at once, and the burn's cloud lane goes on picking, sending and landing.
 """
 import datetime
-import fcntl
 import json
 import os
 import re
@@ -162,6 +161,7 @@ def turn(wait, pid, record=None, room=None):
     off, else once no other side job runs and SIDE_FREE is available, asked for
     up to `wait` seconds. The turn is the record "pid start-time", which ends
     with the process, however that ends."""
+    import fcntl
     if not on():
         return True
     import mem_gate

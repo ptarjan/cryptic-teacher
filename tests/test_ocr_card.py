@@ -211,6 +211,12 @@ check("half load: as long idle as busy", 0.05, round(p.next_at - c.t, 3))
 p.level = 0.1
 p.after(5)
 check("no gap over MAX_GAP_S", G.MAX_GAP_S, round(p.next_at - c.t, 3))
+p.level = 1.0
+p.after(0.02)
+check("short runs at full load still start MIN_PERIOD_S apart", round(G.MIN_PERIOD_S - 0.02, 3),
+      round(p.next_at - c.t, 3))
+p.after(0.3)
+check("long ones follow at once", 0.0, round(p.next_at - c.t, 3))
 
 kept = G.USE.read_text()
 G.USE.unlink()
@@ -237,6 +243,54 @@ idle.stopping = True
 check("winding down, a new request is the CPU's", (None, "busy"), (client.run(rec, None, {"x": x}), client.why))
 time.sleep(0.3)
 check("and the load has ended", 0.0, idle.pacer.level)
+
+# The arenas: kept between runs while there is room, given back without it.
+calls, may = [], [True]
+
+
+def raw(name, a, shrinking):
+    calls.append((name, a.shape, shrinking))
+    if not shrinking and a.shape[0] == 5:
+        raise RuntimeError("Failed to allocate memory")
+    return card_run(name, a)
+
+
+arenas = G.Arenas(raw, lambda: may[0])
+arenas(REC, x)
+arenas(DET, x)
+check("with room a run keeps its arena", ([False, False], True), ([c[2] for c in calls], arenas.last_kept))
+may[0], calls[:] = False, []
+arenas(REC, x)
+check("without it every kept arena gives back, then the run does",
+      [(REC, (1, 3, 48, 32), True), (DET, (1, 3, 32, 32), True), (REC, x.shape, True)],
+      sorted(calls[:2], key=lambda c: c[0] != REC) + calls[2:])
+check("and nothing is left to give", (set(), False), (arenas.kept, arenas.last_kept))
+may[0], calls[:] = True, []
+five = batch(n=5)
+check("a run that fails with arenas kept is run again without", card_run(REC, five)[0].tobytes(),
+      arenas(REC, five)[0].tobytes())
+check("after giving back", [(five.shape, False), ((1, 3, 48, 32), True), (five.shape, True)],
+      [(c[1], c[2]) for c in calls])
+use = tmp / "keep.json"
+mem = {"used_mb": 21000, "free_mb": 3000, "base_mb": 20000}
+check("room with memory free", True, G.room(mem, use))
+check("none while the card is near full", False, G.room({**mem, "free_mb": G.KEEP_FREE_MB - 1}, use))
+check("none past our rise", False, G.room({**mem, "used_mb": 20001 + G.KEEP_RISE_MB}, use))
+check("none before the first sample", False, G.room({}, use))
+use.write_text(json.dumps({"keep": False}))
+check("none when switched off", False, G.room(mem, use))
+
+# The server gives the arenas back after RELEASE_S without a request, and counts the runs that kept theirs.
+may[0], calls[:] = True, []
+held = G.CardServer(G.Arenas(raw, lambda: may[0]), MODELS, pacer=quick(), off=lambda: None, duty=lambda: 1.0)
+check("a kept run is the card's answer", card_run(REC, x)[0].tobytes(),
+      G.Sessions("127.0.0.1", listen(held)).run(rec, None, {"x": x})[0].tobytes())
+time.sleep(0.3)
+check("and counted", (1, 1), (held.stats()["kept"], held.stats()["runs"]))
+check("kept while requests are recent", {REC}, held.run.kept)
+held.ran_at -= G.RELEASE_S
+time.sleep(0.4)
+check("given back after a while without", (set(), True), (held.run.kept, calls[-1][2]))
 
 # The memory budget.
 w = G.Watch(19000, {})
@@ -284,7 +338,7 @@ def run(name, x):
     time.sleep(max(0.01, float(x[0, 0, 0, 0])))
     return [x[:, 0]]
 G.Pacer.__init__.__defaults__ = (0.5, 60, 1.5, time.monotonic, time.sleep)  # climb 0.5 s, stop 1.5 s
-G.card_sessions = lambda paths: ({MODELS!r}, run)
+G.card_sessions = lambda paths, memory: ({MODELS!r}, run)
 G.model_paths = lambda: {{}}
 G.card_memory = lambda: (19000, 5000)
 G.smi = lambda: {str(smi)!r}

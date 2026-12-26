@@ -481,6 +481,9 @@ gale_inbox.wanted = lambda: [(D(2001, 1, 2), "no-scan")]
 assert gf.plan(set(), 0) == [("TTDA", D(2001, 1, 2), None), ("TGRH", D(2000, 1, 4), None),
                              ("FTHA", D(2010, 1, 4), {"doc": "HS1"})], gf.plan(set(), 0)
 assert ("FTHA", D(2010, 1, 4), {"doc": "HS1"}) not in gf.plan({"HS1"}, 0)
+docs["TTDA/2001-01-02"] = {"why": "no crossword in the issue's contents", "matcher": 1}
+assert [r[0] for r in gf.plan(set(), 0)] == ["TGRH", "FTHA", "TTDA"], "a date asked again after a miss goes last"
+del docs["TTDA/2001-01-02"]
 gale_inbox.prize_wanted = lambda: [D(1997, 3, 9)]
 assert ("INDA", D(1997, 3, 9), None, None, False, "inda-prize") in gf.plan(set(), 0), "the Independent on Sunday's Prize is planned"
 assert gf.fetched_dir("INDA", "inda-prize", D(1997, 3, 9)).endswith("/Independent on Sunday Prize/Fetched")
@@ -492,6 +495,7 @@ assert gf.requested_rows() == [("INDA", D(1995, 1, 2)), ("INDA", D(1995, 1, 3))]
 assert gf.urgent_rows() == [("INDA", D(1995, 1, 3))], gf.urgent_rows()
 assert gf.plan(set(), 0, {"TGRH"})[0] == ("INDA", D(1995, 1, 3), None), gf.plan(set(), 0, {"TGRH"})
 assert ("INDA", D(1995, 1, 2), None) not in gf.plan(set(), 0, {"TGRH"})
+assert [r[1] for r in gf.plan(set(), 0)[:2]] == [D(1995, 1, 3), D(1995, 1, 2)], "an urgent date goes before the asked ones"
 gf.REQUESTS = Path("/nonexistent/requests.txt")
 # The Sunday papers' rows are not gated by the Times' backlog: they follow its
 # rows at once, whatever their number.

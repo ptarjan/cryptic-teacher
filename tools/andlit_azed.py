@@ -443,7 +443,9 @@ def own_size(runs, size):
                 below[round(s, 1)] += len(t.strip())
         if below and 0.6 <= abs((own := below.most_common(1)[0][0]) - size) < 2.6:
             lists.append((hx, hy, own))
-    return lambda r: any(-10 < r[1] - hx < 150 and r[2] < hy and abs(r[3] - own) < 0.6 for hx, hy, own in lists)
+    # Below its heading, or anywhere in a later column the list runs on into.
+    return lambda r: any((-10 < r[1] - hx < 150 and r[2] < hy or r[1] - hx >= 150) and abs(r[3] - own) < 0.6
+                         for hx, hy, own in lists)
 
 
 def lone_opening(run, near, size):
@@ -956,7 +958,7 @@ def blog_records():
     path = azed_puzzles.CACHE / "parsed.jsonl"
     if not path.exists():
         return {}
-    recs = [json.loads(line) for line in path.open(encoding="utf-8")]
+    recs = [json.loads(line) for line in downloads.read_text(path).split("\n") if line]
     claims = collections.Counter(r["number"] for r in recs)
     return {r["number"]: r for r in recs if claims[r["number"]] == 1}
 
@@ -980,7 +982,7 @@ def page_image(path):
     """The copy's page as a PIL image: a scanned PDF's largest image, or the
     copy itself when the router served an image. None when it has neither."""
     from PIL import Image, UnidentifiedImageError
-    data = path.read_bytes()
+    data = downloads.read_bytes(path)
     if data[:4] != b"%PDF":
         try:
             return Image.open(io.BytesIO(data)).convert("RGB")
@@ -1005,11 +1007,11 @@ def read_scan(path, number, ocr=True):
     not `ocr`. "clues" maps each light to its voted
     text, "" where the readings do not agree; "printed" is the grid's own
     numbering only when every number read agrees with it."""
-    data = path.read_bytes()
+    data = downloads.read_bytes(path)
     sha = hashlib.sha256(data).hexdigest()
     store = SCAN_STORE / f"{number}.json"
     if store.exists():
-        got = json.loads(store.read_text())
+        got = json.loads(downloads.read_text(store))
         if got["sha"] == sha and got["version"] == SCAN_VERSION:
             return scan_copy(got)
     if not ocr:
@@ -1151,7 +1153,7 @@ def scan_copy(got):
 def read(path, number=None, scans=True):
     """The copy dict of a cached copy. A scan not read before is read only
     when `scans` (else "scan" is returned, for the caller to hold)."""
-    data = path.read_bytes()
+    data = downloads.read_bytes(path)
     if path.suffix == ".html":
         return read_html(data.decode("utf-8", "replace"))
     if path.suffix == ".pdf":
@@ -1184,7 +1186,7 @@ def post_answers(post, entries, lights):
     if len(fits) < len(lights):
         raw = fsq.POSTS / f"{post['post_id'].removeprefix('fifteensquared-')}.json"
         if raw.exists():
-            rendered = json.loads(raw.read_text(encoding="utf-8"))["content"]["rendered"]
+            rendered = json.loads(downloads.read_text(raw))["content"]["rendered"]
             clues = [{"lights": [(e["number"], e["direction"])], "enumeration": e["enumeration"],
                       "clue": e["clue"]} for e in entries if e["enumeration"]]
             for key, word in fpp.blog_answers(rendered, clues).items():

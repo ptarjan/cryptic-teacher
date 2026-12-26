@@ -620,13 +620,13 @@ def index_by_date(out, year):
     if year not in _INDEX:
         by = {}
         try:
-            with open(os.path.join(out, "index", f"{year}.jsonl"), encoding="utf-8") as f:
-                for h in map(json.loads, f):
-                    try:
-                        day = datetime.datetime.strptime(h["date"], "%A %d %B %Y").date()
-                    except (KeyError, TypeError, ValueError):
-                        continue
-                    by.setdefault(day, []).append((str(h["id"]), h.get("title") or "", h.get("snippet") or ""))
+            text = downloads.read_text(os.path.join(out, "index", f"{year}.jsonl"))
+            for h in map(json.loads, filter(None, text.split("\n"))):
+                try:
+                    day = datetime.datetime.strptime(h["date"], "%A %d %B %Y").date()
+                except (KeyError, TypeError, ValueError):
+                    continue
+                by.setdefault(day, []).append((str(h["id"]), h.get("title") or "", h.get("snippet") or ""))
         except OSError:
             pass
         _INDEX[year] = by
@@ -1272,8 +1272,8 @@ def main():
         years = [a.year] if a.year else [] if ids else sorted(
             int(os.path.basename(p)[:-6]) for p in glob.glob(os.path.join(a.out, "index", "*.jsonl")))
         for year in years:
-            with open(os.path.join(a.out, "index", f"{year}.jsonl")) as f:
-                ids += [json.loads(line)["id"] for line in f]
+            text = downloads.read_text(os.path.join(a.out, "index", f"{year}.jsonl"))
+            ids += [json.loads(line)["id"] for line in text.split("\n") if line]
         # Cached articles are skipped before any request, so a run with
         # nothing new costs a stat per indexed article.
         ids = [aid for aid in dict.fromkeys(ids) if not os.path.exists(os.path.join(a.out, str(aid), "meta.json"))]

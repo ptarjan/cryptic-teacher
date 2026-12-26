@@ -42,6 +42,8 @@ big, another version) the unit runs on its own CPU session at once.
 The worker holds at most CARD_BUDGET_MB of card memory (an arena limit a
 model, CARD_MODELS), starts only with CARD_START_MB free, and runs one input at
 a time, each as the unit sent it (none merged or split).
+Between runs its arenas keep what they took while the card has room (Arenas); status gives "kept" and "kept_s",
+the runs that did and their time, beside "runs" and "run_s".
 
 The load must be steady (fast on/off swings of the card cut the PC's power):
 one thread runs the card, busy `level` of the time (Pacer). The level climbs
@@ -464,6 +466,12 @@ CARD_MODELS = {"ch_PP-OCRv4_det_infer.onnx": 1200, "ch_PP-OCRv4_rec_infer.onnx":
 CARD_BUDGET_MB = 3072  # #desktop: the whole process, context included
 CARD_START_MB = 4096  # card memory free before a worker starts
 CARD_FLOOR_MB = 300  # less than this free while it runs: another program needs the card
+#: The arenas keep what they took between runs (with each run giving it all back and the next taking it again, a run
+#: of one short line took 0.14 s on 2026-12-26, at a new shape or a repeated one), and give it back while the card has less than KEEP_FREE_MB free or its use has risen past KEEP_RISE_MB, after
+#: RELEASE_S without a request, and with "keep": false in USE (read before every run).
+KEEP_FREE_MB = 1500
+KEEP_RISE_MB = 2048
+RELEASE_S = 10
 #: Largest inputs sent: the detector's pixels, the recogniser's lines x width. Fewer columns than MIN_COLUMNS (one
 #: short word) is not worth a trip: it would be a burst of its own for milliseconds of CPU.
 DET_PIXELS = 2048 * 2048
@@ -486,6 +494,8 @@ WIND_S = 60
 STOP_S = 20
 KILL_AFTER = 5  # past STOP_S, a worker that has not left is killed
 MAX_GAP_S = 0.5
+#: No two runs start closer than this, so shorter runs do not make the card as much busier.
+MIN_PERIOD_S = 0.1
 IDLE_WAIT = 0.1
 LOG_S = 10
 #: card_off()'s reasons that wind down; every other one ends the worker at once.
@@ -725,7 +735,7 @@ class Pacer:
 
     def after(self, took):
         d = max(0.01, self.level)
-        self.next_at = self.clock() + min(MAX_GAP_S, took * (1 - d) / d)
+        self.next_at = self.clock() + max(min(MAX_GAP_S, took * (1 - d) / d), MIN_PERIOD_S - took)
 
 
 class CardServer:
@@ -737,12 +747,13 @@ class CardServer:
         self.pacer = pacer or Pacer()
         self.lock, self.jobs, self.runner = threading.Lock(), queue.Queue(), None
         self.inside, self.failed, self.memory = 0, 0, {}
+        self.ran_at = -math.inf
         self.stopping = False  # winding down to leave: no new request is taken
         self.lap, self.batches, self.lap_at = collections.Counter(), collections.Counter(), time.monotonic()
         self.reset()
 
     def reset(self):
-        self.tally = {"runs": 0, "busy": 0, "refused": 0, "run_s": 0.0}
+        self.tally = {"runs": 0, "busy": 0, "refused": 0, "run_s": 0.0, "kept": 0, "kept_s": 0.0}
         self.since, self.cpu0 = time.monotonic(), time.process_time()
 
     def note(self, key, n=1):
@@ -764,7 +775,9 @@ class CardServer:
             return None
         sizes = ", ".join(f"{k} x{n}" for k, n in sorted(batches.items())) or "none"
         mem = self.memory
-        return (f"last {secs:.0f} s: requests {lap['runs']} (busy {lap['busy']}, refused {lap['refused']}), "
+        each = f"{1000 * lap['run_s'] / lap['runs']:.0f}" if lap["runs"] else "-"
+        return (f"last {secs:.0f} s: requests {lap['runs']} (busy {lap['busy']}, refused {lap['refused']}, "
+                f"arenas kept {lap['kept']}), {each} ms a run, "
                 f"batches {sizes}; load {self.pacer.level:.3f} of cap {self.duty()}, ran "
                 f"{100 * lap['run_s'] / secs:.0f}% of the time; card used {mem.get('used_mb')} MB (rise "
                 f"{mem.get('peak_rise_mb')}), free {mem.get('free_mb')} MB; power max {peak} W")
@@ -811,6 +824,8 @@ class CardServer:
         try:
             job = self.jobs.get(timeout=IDLE_WAIT)
         except queue.Empty:
+            if getattr(self.run, "kept", None) and time.monotonic() - self.ran_at > RELEASE_S:
+                self.run.release()
             return
         self.pacer.request()
         why = self.off()
@@ -839,7 +854,11 @@ class CardServer:
             job["out"], job["reply"] = out, {"shapes": [list(a.shape) for a in out]}
         finally:
             took = time.monotonic() - t
+            self.ran_at = t + took
             self.note("run_s", took)
+            if job.get("out") and getattr(self.run, "last_kept", False):
+                self.note("kept")
+                self.note("kept_s", took)
             self.pacer.after(took)
             job.setdefault("reply", {"error": "the run did not finish"})
             job["done"].set()
@@ -929,8 +948,47 @@ class Watch:
         return None
 
 
-def card_sessions(paths):
-    """({name: hash}, run) of CUDA sessions of `paths` {name: file}, each arena capped."""
+class Arenas:
+    """run(model, x) over `raw(model, x, shrink)`. A model's arena keeps what a run took for the next one while
+    `room()`; `shrink` gives it back at the end of the run. Only when memory is freed differs, not what is computed."""
+
+    def __init__(self, raw, room):
+        self.raw, self.room = raw, room
+        self.kept, self.last_kept = set(), False
+
+    def __call__(self, name, x):
+        keep = self.room()
+        if keep:
+            self.kept.add(name)  # before the run: one that fails may leave memory behind too
+            try:
+                out = self.raw(name, x, False)
+            except Exception as e:  # kept pieces can leave no room for a larger one: give all back, run once more
+                say(f"run of {name} {x.shape} failed with arenas kept, again without: {type(e).__name__}")
+                keep = False
+        if not keep:
+            self.release()
+            out = self.raw(name, x, True)
+        self.last_kept = keep
+        return out
+
+    def release(self):
+        """Every kept arena gives back what it holds, by a run of the smallest input that shrinks it."""
+        import numpy as np
+        while self.kept:
+            name = self.kept.pop()
+            self.raw(name, np.zeros((1, 3, 32, 32) if "_det_" in name else (1, 3, 48, 32), dtype=np.float32), True)
+
+
+def room(memory, use=USE):
+    """True while the arenas may stay as they are: `memory` is Watch's latest sample."""
+    if (read_json(use) or {}).get("keep") is False:
+        return False
+    used, free, base = memory.get("used_mb"), memory.get("free_mb"), memory.get("base_mb")
+    return used is not None and free >= KEEP_FREE_MB and used - base <= KEEP_RISE_MB
+
+
+def card_sessions(paths, memory):
+    """({name: hash}, run) of CUDA sessions of `paths` {name: file}, each arena capped; `memory` is Watch's."""
     sys.path.insert(0, str(SITE))
     import onnxruntime
     if not str(Path(onnxruntime.__file__)).startswith(str(SITE)):
@@ -949,14 +1007,14 @@ def card_sessions(paths):
         if made[name].get_providers()[0] != "CUDAExecutionProvider":
             raise RuntimeError(f"{name} did not get CUDA: {made[name].get_providers()}")
         say(f"loaded {name}; card (used, free) MB {card_memory()}")
-    # After each run the arena gives back what it took for it, so the card holds the weights and one run at most.
+    # Shrinkage: at the end of a run the arena frees what it took beyond the weights.
     shrink = onnxruntime.RunOptions()
     shrink.add_run_config_entry("memory.enable_memory_arena_shrinkage", "gpu:0")
 
-    def run(name, x):
+    def raw(name, x, shrinking):
         sess = made[name]
-        return sess.run(None, {sess.get_inputs()[0].name: x}, shrink)
-    return {name: model_hash(str(path)) for name, path in paths.items()}, run
+        return sess.run(None, {sess.get_inputs()[0].name: x}, shrink if shrinking else None)
+    return {name: model_hash(str(path)) for name, path in paths.items()}, Arenas(raw, lambda: room(memory))
 
 
 def model_paths():
@@ -1020,7 +1078,7 @@ def worker():
 
     threading.Thread(target=flags, daemon=True).start()
     threading.Thread(target=gauge, daemon=True).start()
-    models, run = card_sessions(model_paths())
+    models, run = card_sessions(model_paths(), memory)
     server = CardServer(run, models)
     server.memory = memory
     made.append(server)

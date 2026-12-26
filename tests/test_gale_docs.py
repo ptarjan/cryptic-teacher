@@ -383,8 +383,9 @@ check("the Telegraph's masthead is a bare title", True, bool(gd.MASTHEAD.search(
 check("the Independent is searched by title only", False, "INDA" in gd.TEXT_PRODUCTS)
 
 PRIZES = (["Beelzebub Prize Crossword No 6", "Independent on Sunday Crosswords"], ["Beeizebub Prize Crossword No 631", "Sunday Crosswords"],
-          ["Concise Crossword", "Cryptic Crossword"], ["Concise Crossword No. 908", "The Prize Crossword"])
-check("the Independent on Sunday's Prize Crossword, not the Beelzebub or the Concise", [1] * 4,
+          ["Concise Crossword", "Cryptic Crossword"], ["Concise Crossword No. 908", "The Prize Crossword"],
+          ["Red Cross", "Crosswords"], ["Concise", "Cryptic"])
+check("the Independent on Sunday's Prize Crossword, not the Beelzebub or the Concise", [1] * 6,
       [gd.inda_prize_article(t) for t in PRIZES])
 check("nor a page with neither", None, gd.inda_prize_article(["Beelzebub Prize Crossword", "Concise Crossword", "Booker Prize"]))
 

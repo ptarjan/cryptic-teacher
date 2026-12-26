@@ -508,7 +508,7 @@ def plan(got, skip=SKIP, only=None):
     (gale_jumbo.solution_days); the Times' in next_up order past its first `skip` rows (wanted, not staged, set aside
     or gone from Gale); then the Sunday papers' (gale_inbox.sunday_wanted); then the Times Jumbos
     (gale_jumbo.wanted); then, with fewer
-    than REPLAN so far, the Listener's (gale_listener.wanted; ask is its (number, report)); then,
+    than REPLAN so far (dates asked again after a miss, which come last of all, not counted), the Listener's (gale_listener.wanted; ask is its (number, report)); then,
     still fewer, each OTHERS paper's other_wanted; none a document in
     `got`, none Gale has no crossword for. None: not looked up yet (run
     looks it up). `only` (product codes): no other product's row, nor does one count
@@ -516,6 +516,13 @@ def plan(got, skip=SKIP, only=None):
     import gale_inbox
     rows = gale_inbox.wanted()
     docs = gale_docs.load()
+
+    def relook(r):
+        """Whether row `r` only asks again for a crossword an older lookup did not find."""
+        return r[2] is None and "why" in (docs.get(key(r[0], r[1], *r[3:])) or ())
+
+    def few():
+        return sum(not relook(r) for r in out) < REPLAN
     aside = gale_inbox.aside_days()
     passed = {d for d, ms in gale_inbox.staged_matches().items() if not superseded(d, ms, docs)} | set(aside)
     passed |= {d for d, _ in rows if gale_inbox.not_on_gale(d, docs, aside)}
@@ -528,7 +535,7 @@ def plan(got, skip=SKIP, only=None):
     # the cache is missing or stale, or its document is not yet in `got`.
     # A tagged token (INDA/1995-01-01) is that product's, a Sunday in its Sunday paper (other_of).
     urgent = set(urgent_rows())
-    for row in requested_rows():
+    for row in sorted(requested_rows(), key=lambda r: r not in urgent):  # the urgent first, else in file order
         prod, day, *kind = row
         (out.extend if row in urgent else take)(want(prod, day, docs, got, kind=kind[0] if kind else None))
     # The Independent on Sunday's Prize Crossword, which no page of the Beelzebub's holds.
@@ -565,18 +572,21 @@ def plan(got, skip=SKIP, only=None):
     for prod in gale_inbox.PUZZLE_TITLE:
         for day in gale_inbox.misfiled(prod):
             take(want(prod, day, docs, got))
-    if len(out) < REPLAN:
+    if few():
         import gale_listener
         for day, number, report in gale_listener.wanted():
             take(want("LSNR", day, docs, got, number, report))
-    if len(out) < REPLAN:
+    if few():
         # The Saturday Times' own Listener articles, 1991-2014.
         for day in times_listener_days(docs):
             take(want("TTDA", day, docs, got, kind=gale_docs.LISTENER_KIND))
-    if len(out) < REPLAN:
+    if few():
         for prod in gale_inbox.OTHERS:
             for day in gale_inbox.other_wanted(prod):
                 take(want(prod, day, docs, got))
+    # A date looked up before with nothing found is asked again only once no page is known or new to ask for: 260 such
+    # TLS dates held up every download for half an hour (2026-12-26).
+    out.sort(key=relook)
     return out
 
 
