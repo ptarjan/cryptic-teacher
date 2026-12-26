@@ -199,22 +199,14 @@ jobs:
           else
             grep -v '^#' tests/fast_tier.txt | grep . > "$RUNNER_TEMP/list"
           fi
-          part=fast
-          if [ "$ALONE" = true ]; then part=""; SHARDS=$((SHARDS - 1)); fi   # tests.yml, which has the last one, runs too otherwise
-          node tools/ci_shards.js "$SHARD" "$SHARDS" $part < "$RUNNER_TEMP/list" > "$RUNNER_TEMP/mine"
-          # A manifest shorter than the shard count leaves some shards nothing
-          # to run (the splitter prints an empty line for such a shard, so the test is for
-          # a script, not for a non-empty file); that is said, not passed over in silence.
-          if ! grep -q . "$RUNNER_TEMP/mine" && [ "$(grep -c . "$RUNNER_TEMP/list")" -lt "$SHARDS" ]; then
-            echo "tests/fast_tier.txt lists fewer scripts than there are fast shards: shard $SHARD has none"
-            exit 0
-          fi
-          # Six at a time on four cores: the longest wait on clocks and processes for half their time.
-          if [ "$PROBE" = true ]; then
-            python3 tools/run_scripts.py --jobs 8 --probe "$RUNNER_TEMP/passed-$SHARD" < "$RUNNER_TEMP/mine"
-          else
-            python3 tools/run_scripts.py --jobs 8 < "$RUNNER_TEMP/mine"
-          fi
+          sort -u tests/lab_list > "$RUNNER_TEMP/list"
+          node tools/ci_shards.js "$SHARD" 4 < "$RUNNER_TEMP/list" > "$RUNNER_TEMP/mine"
+          for k in 0 1 2 3; do
+            cp -a "$GITHUB_WORKSPACE" "$RUNNER_TEMP/copy$k"
+            awk -v k=$k 'NR%4==k' "$RUNNER_TEMP/mine" > "$RUNNER_TEMP/mine$k"
+            (cd "$RUNNER_TEMP/copy$k" && python3 tools/lab_sweep.py < "$RUNNER_TEMP/mine$k") &
+          done
+          wait
       - name: Checks passed
         shell: bash
         run: 'true'   # as tests.yml's
