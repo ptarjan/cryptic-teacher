@@ -34,12 +34,32 @@ def uncalled(source):
     return [t for t in tests if t not in named]
 
 
+def silent(source):
+    """Does `source` count failures in _check's `fails` and then never exit on them?"""
+    tree = ast.parse(source)
+    if not any(isinstance(n, ast.ImportFrom) and n.module == "_check" and any(a.name == "fails" for a in n.names) for n in tree.body):
+        return False
+    return not any(isinstance(n, (ast.Assert, ast.Raise)) or isinstance(n, ast.Call)
+                   and (getattr(n.func, "attr", "") or getattr(n.func, "id", "")) in ("exit", "_exit") for n in ast.walk(tree))
+
+
 class Called(unittest.TestCase):
     def test_every_file_calls_its_tests(self):
         files = sorted(HERE.glob("test_*.py"))
         self.assertGreater(len(files), 300)
         dead = {f.name: u for f in files if (u := uncalled(f.read_text(encoding="utf-8")))}
         self.assertEqual(dead, {}, "end each with `if __name__ == \"__main__\": _calls.run(globals())` (tests/_calls.py)")
+
+    def test_every_file_exits_on_its_failures(self):
+        self.assertEqual([f.name for f in sorted(HERE.glob("test_*.py")) if silent(f.read_text(encoding="utf-8"))], [],
+                         "end each with `sys.exit(1 if fails else 0)`")
+
+    def test_what_counts_as_silent(self):
+        one = "from _check import got as check, fails\ncheck('a', 1, 1)\nprint(len(fails))\n"
+        self.assertTrue(silent(one))
+        self.assertFalse(silent(one + "sys.exit(1 if fails else 0)\n"))
+        self.assertFalse(silent(one + "assert not fails\n"))
+        self.assertFalse(silent("print('no shared helper')\n"))
 
     def test_what_counts_as_called(self):
         one = "def test_a():\n    pass\n"

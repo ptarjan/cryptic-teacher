@@ -66,3 +66,4 @@ try:
 except RuntimeError:
     check("two differing bad copies raise", 2, fx.calls)
 print(f"FAILS {len(fails)}")
+sys.exit(1 if fails else 0)
