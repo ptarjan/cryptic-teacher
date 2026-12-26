@@ -52,6 +52,7 @@ import quotes
 import series as series_meta
 import downloads
 import media_manifest
+import provenance
 import reconstruct_grid as rg
 from fetch_puzzle import correct_source_answers, puzzle_path, write_puzzle_file
 from http_fetch import polite_bytes as get
@@ -2557,8 +2558,12 @@ NO_SETTER = "post names no setter"
 
 def setter_missing(puzzle):
     """Whether the integrity check would refuse `puzzle` for want of a setter."""
+    # Judged on the origin the write will stamp (a write-up's answers, not the
+    # model's they replace).
+    held = puzzle.get("solutions") or {}
+    origin = provenance.solution_origin_from_file(puzzle) or held.get("origin")
     flags = []
-    puzzle_integrity.check_setter(puzzle, flags)
+    puzzle_integrity.check_setter({**puzzle, "solutions": {**held, "origin": origin}}, flags)
     return bool(flags)
 
 
