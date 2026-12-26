@@ -42,7 +42,7 @@ function browser(initial) {
   const ctx = {
     CTMerge, JSON, Object, Array, Math, Number, Date, String, isFinite, Promise,
     store, notes, downloads,
-    P: null, syncFails: 0, pulls: 0,
+    S: { P: null }, syncFails: 0, pulls: 0,
     CODE_ALPHABET: "23456789ABCDEFGHJKMNPQRSTVWXYZ",
     // The app's own list, so a setting it forgets fails here.
     SYNC_RESERVED: JSON.parse(JSON.stringify(vm.runInNewContext("(" + APP.match(/const SYNC_RESERVED = (\{[^}]*\})/)[1] + ")"))),

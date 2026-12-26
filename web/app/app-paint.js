@@ -72,7 +72,7 @@
             tabPick.set(tabKeyOf(cur), { note: b.note, sig: pendingSig() });
             // Choosing an open tab lets go of a closed one chosen earlier, so
             // the help button goes back to its default step.
-            helpOn = null;
+            S.helpOn = null;
             renderHintPanel();
           }
           const n = $("hint-note-" + b.note);
@@ -111,15 +111,15 @@
         tabPick.delete(tabKeyOf(on));
         const asked = GUESSABLE[rungBase(b.rung)] && !groupSolved(on) && guessAsk(on, b.rung, at);
         if (asked) {
-          helpOn = null;
-          guessing = { key: entryKey(on), rung: b.rung, step: at, picked: [] };
+          S.helpOn = null;
+          S.guessing = { key: entryKey(on), rung: b.rung, step: at, picked: [] };
           focusHint("guess");
         } else if (b.rung && rungCosts(on, b.rung, false, at)) {
           // Whatever was being asked is off the table: this button is the
           // solver saying they want this step instead, and a question left
           // hanging would be the one "Show me" answered.
-          guessing = null;
-          helpOn = { key: entryKey(on), rung: b.rung, step: at };
+          S.guessing = null;
+          S.helpOn = { key: entryKey(on), rung: b.rung, step: at };
           // The chosen step's card is the block this tap produced, drawn at the
           // foot of the panel like a question: bring it into view the same way.
           focusHint("guess");
@@ -137,8 +137,8 @@
   // handler that survived a skipped rebuild grades what is being asked now.
   function currentAsk() {
     const e = currentEntry();
-    if (!e || !guessing || guessing.key !== entryKey(e)) return null;
-    return guessAsk(e, guessing.rung, guessing.step);
+    if (!e || !S.guessing || S.guessing.key !== entryKey(e)) return null;
+    return guessAsk(e, S.guessing.rung, S.guessing.step);
   }
 
   // ---------- the help button ----------
@@ -173,29 +173,29 @@
   //
   // The button keeps the id the question's own tell button had (#guess-tell):
   // the id is what the keyboard-focus restore and the checks find it by.
-  let helpOn = null;     // { key, rung, step }: a chosen step with no question
+  // S.helpOn is the chosen step.
   let helpMore = null;   // the entry key whose "More" is open
   const STEP_NAMES = { indicators: "Indicator", definition: "Definition",
                        type: "Clue type", blocks: "Pieces", walkthrough: "Solution" };
   // A question on a step that is already open has been answered some other way.
   const stepName = (rung) => STEP_NAMES[rungBase(rung)] || rung;
   function staleAsk(e) {
-    return !!guessing && guessing.rung !== "blocks" && isShown(e, guessing.rung);
+    return !!S.guessing && S.guessing.rung !== "blocks" && isShown(e, S.guessing.rung);
   }
   function helpTarget(e) {
     const ann = e && annOf(e);
     if (!ann) return null;
     const key = entryKey(e);
-    if (guessing && guessing.key === key && currentAsk() && !staleAsk(e)) {
-      return { rung: guessing.rung, step: guessing.step, asked: true };
+    if (S.guessing && S.guessing.key === key && currentAsk() && !staleAsk(e)) {
+      return { rung: S.guessing.rung, step: S.guessing.step, asked: true };
     }
     const steps = ladderFor(e);
     const has = (r) => steps.some((s) => s.key === r);
     const selling = piecesOpen(e);
-    if (helpOn && helpOn.key === key && has(helpOn.rung)) {
-      const r = helpOn.rung;
-      if (r === "blocks" ? (!isShown(e, r) ? rungAvailable(e, steps, r) : selling && pieceSold(e, helpOn.step))
-          : !isShown(e, r) && rungAvailable(e, steps, r)) return { rung: r, step: helpOn.step };
+    if (S.helpOn && S.helpOn.key === key && has(S.helpOn.rung)) {
+      const r = S.helpOn.rung;
+      if (r === "blocks" ? (!isShown(e, r) ? rungAvailable(e, steps, r) : selling && pieceSold(e, S.helpOn.step))
+          : !isShown(e, r) && rungAvailable(e, steps, r)) return { rung: r, step: S.helpOn.step };
     }
     if (selling) return { rung: "blocks", step: leadPiece(e) };
     const s = steps.find((x) => !isShown(e, x.key) && !(x.key === "type" && typeOnScreen(e))
@@ -205,23 +205,23 @@
   // The step chosen on the track that is still to open and still the help
   // button's target (helpTarget), or null: what draws its own card in front.
   function chosenStep(e) {
-    if (!helpOn || helpOn.key !== entryKey(e) || isShown(e, helpOn.rung)) return null;
+    if (!S.helpOn || S.helpOn.key !== entryKey(e) || isShown(e, S.helpOn.rung)) return null;
     const t = helpTarget(e);
-    return t && t.rung === helpOn.rung ? ladderFor(e).find((s) => s.key === helpOn.rung) || null : null;
+    return t && t.rung === S.helpOn.rung ? ladderFor(e).find((s) => s.key === S.helpOn.rung) || null : null;
   }
   const helpArm = (t) => t.asked ? t.rung + "-tell" : t.rung === "blocks" ? "blocks-" + t.step : t.rung;
   // Whether the question on the table has an answer ready to lock in: a word
   // picked in the clue. A family
   // chip is its own answer (one tap), so a choice question never has one.
   function lockReady(a) {
-    if (!a || a.choices || !guessing) return false;
-    return guessing.picked.length > 0;
+    if (!a || a.choices || !S.guessing) return false;
+    return S.guessing.picked.length > 0;
   }
   // The picked words as the clue reads them, shortened with an ellipsis when
   // the pick is long enough to crowd the button off a phone's width.
   const LOCK_WORDS_MAX = 26;
   function pickedWords(a) {
-    const words = guessing.picked.slice().sort((x, y) => x - y)
+    const words = S.guessing.picked.slice().sort((x, y) => x - y)
       .map((i) => a.tokens[i].text).join(" ");
     return words.length > LOCK_WORDS_MAX ? words.slice(0, LOCK_WORDS_MAX - 1).trimEnd() + "\u2026" : words;
   }
@@ -259,8 +259,8 @@
       ? formulaHTML(e, steps[at].formula, true) : "";
     // A right answer that led here (a step with no question to ask) still says
     // so, as it does over a question.
-    const carried = front && carriedFor(e, lastGuess, null)
-      ? carriedResultHTML(lastGuess, stepName(lastGuess.rung)) : "";
+    const carried = front && carriedFor(e, S.lastGuess, null)
+      ? carriedResultHTML(S.lastGuess, stepName(S.lastGuess.rung)) : "";
     return `<div class="${front ? "hint-step guess" : "help-next"}" data-nonask>${carried}${
       at >= 0 ? `<span class="step-label">${stepNumber(steps, t.rung)} \u00b7 ${esc(steps[at].label)}</span>` : ""}
       ${front ? foundIndicatorsHTML(e, steps, t.rung) : ""}${tellSlotHTML(e, t)}${fm}</div>`;
@@ -301,8 +301,8 @@
   // Opens one step, or the next piece of Pieces, as handed over rather than
   // worked out. Shared by "Show me" and by a step button whose step is free.
   function openStep(on, rung, at) {
-    guessing = null;
-    helpOn = null;
+    S.guessing = null;
+    S.helpOn = null;
     focusHint(rung);
     // One piece on sale is handed over and charged, and only that one. With
     // none on sale (every piece out, or only the one held for the Solution)
@@ -382,18 +382,18 @@
     const el = $("rp-note");
     const note = ((el && el.value) || "").trim();
     if (!note) return;
-    const key = entryKey(e), from = P;
+    const key = entryKey(e), from = S.P;
     fetch(SYNC_ENDPOINT.replace(/\/$/, "") + "/r", {
       method: "POST", headers: { "content-type": "application/json" },
-      body: JSON.stringify({ puzzle: P && P.id, clue: entryId(e),
+      body: JSON.stringify({ puzzle: S.P && S.P.id, clue: entryId(e),
                              rung: shownRungs(e).slice(-1)[0] || "", note }),
     }).then((r) => {
       if (!r.ok) throw new Error("HTTP " + r.status);
-      if (P !== from) return;   // the panel is another puzzle's by now
+      if (S.P !== from) return;   // the panel is another puzzle's by now
       report = { key, phase: "sent" };
       refreshAll();
     }).catch((err) => {
-      if (P !== from) return;
+      if (S.P !== from) return;
       report = { key, phase: "failed", msg: (err && err.message) || String(err) };
       refreshAll();
     });
@@ -443,14 +443,14 @@
   // clue. The badge says whose marks the rungs were built from, the way
   // "unverified answers" says whose answers the checker uses.
   function blogLinkHTML(e, ann) {
-    if (!P.blog || (ann && !ann.fromBlog) || e.clue.missing) return "";
-    return `<a class="blog-link small" href="${esc(P.blog.url)}" target="_blank" rel="noopener">Full explanation on ${esc(P.blog.name)} →</a>`;
+    if (!S.P.blog || (ann && !ann.fromBlog) || e.clue.missing) return "";
+    return `<a class="blog-link small" href="${esc(S.P.blog.url)}" target="_blank" rel="noopener">Full explanation on ${esc(S.P.blog.name)} →</a>`;
   }
   // Credits the blog with what it marked and nothing else: a definition, a type,
   // indicators or a block read off the letters (ann.inferred, block.inferred) are
   // said to be ours, and a clue whose hints are all ours is not badged with the blog's name.
   function blogHintsBadge(ann) {
-    const name = esc(P.blog.name);
+    const name = esc(S.P.blog.name);
     const ours = (ann.inferred || []).includes("type");
     const ourDef = (ann.inferred || []).includes("definitions");
     const ourInds = (ann.inferred || []).includes("indicators");
@@ -481,7 +481,7 @@
     const key = e ? entryKey(e) : null;
     if (key === arrivedAt) return;
     arrivedAt = key;
-    if (!e || guessing || tourHoldsQuestions()) return;
+    if (!e || S.guessing || tourHoldsQuestions()) return;
     advanceLadder(e);
   }
   // What the panel remembers is keyed by clue ("1-down"), and every puzzle has
@@ -489,8 +489,8 @@
   // indicator would be asked of a clue that has only one, so openPuzzle drops
   // all of it.
   function forgetPanel() {
-    guessing = lastGuess = helpOn = helpMore = report = null;
-    arrivedAt = hintFocus = drag = null;
+    S.guessing = S.lastGuess = S.helpOn = helpMore = report = null;
+    arrivedAt = S.hintFocus = S.drag = null;
     tabPick.clear();
     rulesOpen.clear();
     disarmBlock(false);
@@ -512,8 +512,8 @@
   // no question, so it stays their card. A wrong answer keeps its question on
   // the table, so a miss moves nothing either.
   function standingQuestion(e) {
-    if (!e || guessing || groupSolved(e) || tourHoldsQuestions()) return null;
-    if (wheelOn === entryKey(e)) return null;
+    if (!e || S.guessing || groupSolved(e) || tourHoldsQuestions()) return null;
+    if (S.wheelOn === entryKey(e)) return null;
     const t = helpTarget(e);
     if (!t || t.asked || !GUESSABLE[rungBase(t.rung)]) return null;
     return guessAsk(e, t.rung, t.step) ? { rung: t.rung, step: t.step } : null;
@@ -576,9 +576,9 @@
   function lettersTap() {
     const e = currentEntry();
     if (!e || !lettersTab(e, annOf(e))) return;
-    wheelOn = entryKey(e);
-    guessing = null;
-    helpOn = null;
+    S.wheelOn = entryKey(e);
+    S.guessing = null;
+    S.helpOn = null;
     tabPick.delete(tabKeyOf(e));
     // Focus first so the ring's focus outline is on the first draw and
     // the solver can type straight away, as a tap on the disc does.
@@ -597,7 +597,7 @@
       const light = currentLight();
       if (!light) { panel.classList.add("hidden"); return; }
       panel.classList.remove("hidden");
-      guessing = null;
+      S.guessing = null;
       ["hint-pattern", "hint-meter", "hint-body", "hint-vote"].forEach((id) => setHTML($(id), ""));
       setHTML($("hint-clue"), `<span class="entry-tag">Unclued</span>`);
       setButtons($("hint-track"), []);
@@ -631,20 +631,20 @@
     // nothing bought gets the gold star, anything else the green check — the
     // same glyph and the same two tiers the clue list uses, so one mark means
     // one thing wherever it is drawn.
-    let clueLine = jigsaw ? "" : `<span class="entry-tag">${e.offGrid ? "Off the grid" : tag(e)}</span>`;
+    let clueLine = S.jigsaw ? "" : `<span class="entry-tag">${e.offGrid ? "Off the grid" : tag(e)}</span>`;
     if (solved) {
       const clean = noHintsSolve(e);
       clueLine += `<span class="clue-done${clean ? " clean" : ""}" title="${
         clean ? "Solved with no hints at all" : "Solved"}">${clean ? "★" : "✓"}</span>`;
     }
-    if (holder !== e && !jigsaw) clueLine += `<span class="muted">(one answer whose letters are divided between ${tag(e)} and ${tag(holder)}; its clue is printed at ${tag(holder)} and shown here) </span>`;
+    if (holder !== e && !S.jigsaw) clueLine += `<span class="muted">(one answer whose letters are divided between ${tag(e)} and ${tag(holder)}; its clue is printed at ${tag(holder)} and shown here) </span>`;
     // The strip shows the grid's letters in the clue's squares: in a jigsaw,
     // where the answer goes.
-    setHTML($("hint-pattern"), jigsaw || e.offGrid ? "" : patternHTML(e));
+    setHTML($("hint-pattern"), S.jigsaw || e.offGrid ? "" : patternHTML(e));
     // On paper the panel is the clue and its letters, and nothing that could
     // say whether they are right: no meter, no ladder, no reveal, no vote.
     if (paperHides()) {
-      guessing = null;
+      S.guessing = null;
       arrivedAt = key;
       setHTML($("hint-clue"), clueLine + pickableClueHTML(holder, null, [], null));
       ["hint-meter", "hint-body", "hint-escape", "hint-vote"].forEach((id) => setHTML($(id), ""));
@@ -703,8 +703,8 @@
       const steps = ladderFor(e);
       // A guess belongs to the clue it was asked about. Moving on abandons it —
       // carrying it would mean checking an answer against a different question.
-      if (guessing && guessing.key !== key) guessing = null;
-      if (lastGuess && lastGuess.key !== key) lastGuess = null;
+      if (S.guessing && S.guessing.key !== key) S.guessing = null;
+      if (S.lastGuess && S.lastGuess.key !== key) S.lastGuess = null;
       arriveAt(e);
       // The wheel and a question never share the clue's words. Every piece Pieces sells out
       // and the whole answer an anagram: the wheel opens holding the fodder,
@@ -715,25 +715,25 @@
       // button and the wheel would hide it; the Letters tab bringing the
       // wheel to the front puts both away (lettersTap).
       if (!solved && isShown(e, "blocks") && !piecesToSell(e) && !wheelDealt.has(key) && dealWheel(e, ann)) {
-        guessing = null;
-        helpOn = null;
-      } else if (wheelOn === key && ((guessing && guessing.key === key) || chosenStep(e))) wheelOn = null;
+        S.guessing = null;
+        S.helpOn = null;
+      } else if (S.wheelOn === key && ((S.guessing && S.guessing.key === key) || chosenStep(e))) S.wheelOn = null;
       // Computed before the rungs are drawn, not after them: an earlier rung's
       // verdict has to know whether the clue line above is currently a set of
       // buttons, and that is only knowable from the question being asked now.
-      ask = guessing ? guessAsk(e, guessing.rung, guessing.step) : null;
-      if (guessing && (!ask || staleAsk(e))) { guessing = null; ask = null; }
+      ask = S.guessing ? guessAsk(e, S.guessing.rung, S.guessing.step) : null;
+      if (S.guessing && (!ask || staleAsk(e))) { S.guessing = null; ask = null; }
       const due = !finished && standingQuestion(e);
       if (due) {
-        guessing = { key, rung: due.rung, step: due.step, picked: [] };
+        S.guessing = { key, rung: due.rung, step: due.step, picked: [] };
         ask = guessAsk(e, due.rung, due.step);
       }
       // One panel at a time, like tabs. A question or the wheel on the table
       // is the front panel until a step's tab is picked; with nothing pending
       // the front panel is the picked step's note, else the last one opened.
       chosen = !finished && !ask ? chosenStep(e) : null;
-      pendingFront = !finished && !!(ask || (wheelOn === key && lettersTab(e, ann)) || chosen) && !pickedStep(e);
-      tapping = !!(ask && !ask.choices && guessing && holder === e && pendingFront);
+      pendingFront = !finished && !!(ask || (S.wheelOn === key && lettersTab(e, ann)) || chosen) && !pickedStep(e);
+      tapping = !!(ask && !ask.choices && S.guessing && holder === e && pendingFront);
       // The blocks rung as much of it as has been handed over. A solved clue
       // gets the lot: its score is settled, and the rest of the ladder is free
       // from that moment, so there is nothing left for the pacing to protect.
@@ -743,7 +743,7 @@
       // or, when no piece has a question to ask (the lone piece is all the
       // clue has left, so pointing at it is no question), the step's "Show
       // me" card. The pieces are there to pick either way.
-      const frontRung = finished ? null : ask ? guessing.rung : (helpTarget(e) || {}).rung;
+      const frontRung = finished ? null : ask ? S.guessing.rung : (helpTarget(e) || {}).rung;
       const formulaAsks = frontRung === "blocks" && !isShown(e, "blocks");
       const paced = (s) => {
         // Each fact once: with the blocks listed above, the walkthrough keeps only
@@ -791,28 +791,28 @@
         // clue with it, so what you pointed at and what was actually there can
         // be read side by side against the explanation, for as long as you like.
         let chunk = "";
-        const verdict = lastGuess && keys.includes(lastGuess.rung) ? verdictHTML(lastGuess, tapping) : "";
+        const verdict = S.lastGuess && keys.includes(S.lastGuess.rung) ? verdictHTML(S.lastGuess, tapping) : "";
         const fold = { hidden: pendingFront || !keys.includes(selectedStep(e)), verdict };
         chunk += hintStepHTML(paced(s), stepNumber(steps, s.key), keys.every((k) => earnedRungs(e).indexOf(k) >= 0),
           rulesOpen.has(entryKey(e) + "|" + s.key), fold);
         // The verdict travels with the rung it judged, so the anchor goes round
         // both: you were told whether you were right, and then told why.
-        bodyHTML += keys.includes(hintFocus) ? `<div id="hint-focus">${chunk}</div>` : chunk;
+        bodyHTML += keys.includes(S.hintFocus) ? `<div id="hint-focus">${chunk}</div>` : chunk;
       });
       // A rung that has been asked for but not yet handed over: the solver is
       // being asked to point at the words first. It goes last in the body, under
       // everything they have already bought, because that is where the next
       // thing to do has always been.
       if (ask) {
-        const at = steps.map((s) => s.key).indexOf(guessing.rung);
+        const at = steps.map((s) => s.key).indexOf(S.guessing.rung);
         const fm = formulaAsks && steps[at].formula ? formulaHTML(e, steps[at].formula, true) : "";
         // How the last lock-in went heads the next question, whose panel is
         // now the one in front (carriedResultHTML).
-        const carried = carriedFor(e, lastGuess, guessing) ? carriedResultHTML(lastGuess,
-          lastGuess.rung === "blocks" ? "That piece" : stepName(lastGuess.rung)) : "";
-        const q = carried + guessHTML(ask, stepNumber(steps, guessing.rung), steps[at].label, holder === e, fm,
-          tellSlotHTML(e, helpTarget(e)), foundIndicatorsHTML(e, steps, guessing.rung));
-        pendingHTML += hintFocus === "guess" ? `<div id="hint-focus">${q}</div>` : q;
+        const carried = carriedFor(e, S.lastGuess, S.guessing) ? carriedResultHTML(S.lastGuess,
+          S.lastGuess.rung === "blocks" ? "That piece" : stepName(S.lastGuess.rung)) : "";
+        const q = carried + guessHTML(ask, stepNumber(steps, S.guessing.rung), steps[at].label, holder === e, fm,
+          tellSlotHTML(e, helpTarget(e)), foundIndicatorsHTML(e, steps, S.guessing.rung));
+        pendingHTML += S.hintFocus === "guess" ? `<div id="hint-focus">${q}</div>` : q;
       }
 
 
@@ -852,7 +852,7 @@
       // (or last, on a clue with neither). Selected while the wheel is the
       // front panel. Not a step: it opens nothing and costs nothing, so it is
       // never "avail", "open" or "locked".
-      const lettersSel = pendingFront && !ask && !chosen && wheelOn === key;
+      const lettersSel = pendingFront && !ask && !chosen && S.wheelOn === key;
       let letters = lettersTab(e, ann) ? { wheel: true, tab: true, sel: lettersSel,
         label: "Letters: shuffle the clue's letters on a wheel, free",
         cls: "step letters ltr" + (lettersSel ? " sel" : ""),
@@ -866,7 +866,7 @@
         let s = step, more = "";
         if (rungBase(step.key) === "indicators") {
           if (step.key !== inds.units[0].key) return;
-          const busy = [ask && guessing.rung, chosen && chosen.key, target && target.rung]
+          const busy = [ask && S.guessing.rung, chosen && chosen.key, target && target.rung]
             .find((r) => same(r, "indicators") && !isShown(e, r));
           s = inds.left.find((x) => x.key === busy) || inds.left[0] || inds.shown[0];
           // Some open and some left: the chip says more remain, never how many.
@@ -897,9 +897,9 @@
         }
         if (open.some((o) => o.s.key === s.key)) {
           trackSpec.push({ rung: s.key, label, tab: true,
-            sel: pendingFront && (ask ? guessing.rung === s.key : !!chosen && chosen.key === s.key),
+            sel: pendingFront && (ask ? S.guessing.rung === s.key : !!chosen && chosen.key === s.key),
             cls: "step avail" + tint + (same(s.key, lead) && !left ? " lead" : "")
-              + (target && same(target.rung, s.key) ? " cur" + (pendingFront && (ask ? guessing.rung === s.key : chosen && chosen.key === s.key) ? " sel" : "") : "")
+              + (target && same(target.rung, s.key) ? " cur" + (pendingFront && (ask ? S.guessing.rung === s.key : chosen && chosen.key === s.key) ? " sel" : "") : "")
               + (same(s.key, lead) && !left && nuxFreeRung(e, s.key, finished) ? " rung-point" : ""),
             text: name });
           return;
@@ -913,18 +913,18 @@
       // just assembled it is being made to copy their own work into the grid
       // square by square. Still offered last, under the rungs,
       // because it is the way out of the clue rather than a step in it.
-      if (!guessing && canCheck() && !solved && (!togo.length || isShown(e, "blocks"))) offerFill = true;
+      if (!S.guessing && canCheck() && !solved && (!togo.length || isShown(e, "blocks"))) offerFill = true;
     }
     // The wheel is the Letters tab's panel and sits where the question would,
     // under whatever the ladder has shown: while it is open there is no
     // question (see arriveAt above).
-    const wheelOpen = wheelOn === key && lettersTab(e, ann);
+    const wheelOpen = S.wheelOn === key && lettersTab(e, ann);
     if (wheelOpen) pendingHTML += wheelHTML(e, ann);
     else if (chosen && !ask) {
       // A step chosen on the track that has no question to ask: its panel is
       // its card, with the help button in it, since there is no note to read yet.
       const card = nextCardHTML(e, helpTarget(e), true);
-      pendingHTML += hintFocus === "guess" ? `<div id="hint-focus">${card}</div>` : card;
+      pendingHTML += S.hintFocus === "guess" ? `<div id="hint-focus">${card}</div>` : card;
     }
     if (pendingHTML) bodyHTML += `<div class="hint-pending" role="tabpanel"${pendingFront ? "" : " hidden"}>${pendingHTML}</div>`;
     // No question and no chosen step: the current step still has its button,
@@ -941,7 +941,7 @@
     // border round each word. The words feed the wheel only while its tab is
     // the one in front: behind a note they would add letters out of sight.
     clueLine += tapping
-      ? pickableClueHTML(e, ask, guessing.picked, guessing.rung)
+      ? pickableClueHTML(e, ask, S.guessing.picked, S.guessing.rung)
       : pickableClueHTML(holder, null, [], null, wheelOpen && pendingFront && holder === e ? (ring.words || {}) : null);
     // The marks fade in, which is an arrival: it must play when a mark arrives
     // and at no other time. Picking words rewrites the clue too — the picked
@@ -1004,11 +1004,11 @@
         el.onclick = () => {
           // A drag ends in a click on the word it started from. That click has
           // already been answered by the drag.
-          if (swallowClick) { swallowClick = false; return; }
+          if (S.swallowClick) { S.swallowClick = false; return; }
           const a = currentAsk();
           if (!a) return;
-          const j = guessing.picked.indexOf(i);
-          if (j >= 0) guessing.picked.splice(j, 1); else guessing.picked.push(i);
+          const j = S.guessing.picked.indexOf(i);
+          if (j >= 0) S.guessing.picked.splice(j, 1); else S.guessing.picked.push(i);
           // Repainted in place, exactly as a drag across the same words already
           // is. A tap changes which words are lit and whether the help button
           // reads Lock in or "Just tell me", and nothing else on the page says either — so rebuilding
@@ -1025,10 +1025,10 @@
             // read by the click that follows it, and a drag whose finger lifts
             // off the words sends no click at all — so without this it would stay
             // set until the next tap, which it would then eat.
-            swallowClick = false;
+            S.swallowClick = false;
             const a = currentAsk();
             if (a) {
-              drag = { base: guessing.picked.slice(), from: i, moved: false, ask: a,
+              S.drag = { base: S.guessing.picked.slice(), from: i, moved: false, ask: a,
                        x: (ev && ev.clientX) || 0, y: (ev && ev.clientY) || 0 };
             }
           });
@@ -1128,7 +1128,7 @@
   // the two menu items go (Paul 11-27). Not in paper mode, where nothing is
   // known to be solved until the verdict.
   function puzzleSolved() {
-    return !paperHides() && entries.length > 0 && entries.every((e) => groupSolved(e));
+    return !paperHides() && S.entries.length > 0 && S.entries.every((e) => groupSolved(e));
   }
   function drawPaperTools() {
     const on = paperHides();
@@ -1166,10 +1166,10 @@
       drawScoreExtras();
       return;
     }
-    const total = entries.filter((e) => !leaderOf[entryId(e)]).length;
+    const total = S.entries.filter((e) => !S.leaderOf[entryId(e)]).length;
     let solved = 0, noHints = 0;
     const counted = {};
-    entries.forEach((e) => {
+    S.entries.forEach((e) => {
       const key = entryKey(e);
       if (counted[key]) return;
       counted[key] = true;
@@ -1554,7 +1554,7 @@
   }
   function toggleStatsPanel(show) {
     if (!showPanel("stats-panel", show)) return false;
-    if (P) flushState();
+    if (S.P) flushState();
     whenStartedLoaded(() => { if (!$("stats-panel").classList.contains("hidden")) renderStats(); }, true);
     return true;
   }
@@ -1569,11 +1569,11 @@
   // this check's, whatever its letters' stamps say.
   const STREAK_STEPS = [3, 7, 14, 30, 50, 100, 200, 365, 500, 1000];
   function noteMilestone(any) {
-    clearTimeout(saveTimer);
+    clearTimeout(S.saveTimer);
     writeState();
-    const id = P.id, stamp = (store.get(stateKey(), null) || {}).updated;
+    const id = S.P.id, stamp = (store.get(stateKey(), null) || {}).updated;
     whenStartedLoaded(() => {
-      if (!P || P.id !== id) return;
+      if (!S.P || S.P.id !== id) return;
       achievementsReached(Date.now(), id, (at) => any || at === stamp).forEach(toastAchievement);
     });
   }

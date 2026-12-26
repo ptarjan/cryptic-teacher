@@ -141,7 +141,7 @@ const squareOf = (e, i) => (e.position.x + (e.direction === "across" ? i : 0)) +
 }
 
 // --- 3 to 6: Reveal answer's price ---
-const HOOK = `window.__ledger = { byId, entryKey, plan: revealPlan, fillHTML, fillAnswer, showHint, earnedRungs,
+const HOOK = `window.__ledger = { byId: S.byId, entryKey, plan: revealPlan, fillHTML, fillAnswer, showHint, earnedRungs,
   payPiece, settlePiece, ladderFor, guessAsk, pieceProved, ringProves, fodderRight, dealWheel, rings, annOf, wheelFodder, pieceSold, ringAnagram, typeOnScreen, giveStep, rungCosts, paidPieces, letterTargets, letterOffered, squareFixed, revealLetter, blockPieces, pieceFree, pieceTaken, lastPiece, refreshAll, saveState };\n`;
 const hooked = path.join(os.tmpdir(), "ct-ledger-app-" + process.pid + ".js");
 fs.writeFileSync(hooked, appSrc.read(path.join(__dirname, "..")).replace(/\}\)\(\);\n$/, HOOK + "})();\n"));
