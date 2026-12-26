@@ -6,9 +6,9 @@ from pathlib import Path
 import sys
 import time
 
-import _path  # noqa: F401
+import _path  # puts tools/ on sys.path
 from _check import report, wrong
-import _planner  # noqa: F401
+import _planner  # reads none of the live lists, and no fixture counts as recent
 import prereset_plan as pp
 
 def tree_self_test():

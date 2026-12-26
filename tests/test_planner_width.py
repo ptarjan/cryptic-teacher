@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 import sys
 
-import _path  # noqa: F401
+import _path  # puts tools/ on sys.path
 from _check import report, wrong
 from _planner import _utc
 import footprint

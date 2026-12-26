@@ -7,7 +7,7 @@ from pathlib import Path
 import sys
 import time
 
-import _path  # noqa: F401
+import _path  # puts tools/ on sys.path
 from _check import fail, report, wrong
 from _planner import _utc
 import awake

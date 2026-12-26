@@ -5,7 +5,8 @@ import json
 from pathlib import Path
 import sys
 
-import _path  # noqa: F401
+import _path  # puts tools/ on sys.path
+import _planner  # the hold cases ask the planner: no live list, and no fixture counts as recent
 from _check import report, wrong
 import solutions_wanted as sw
 
@@ -149,6 +150,7 @@ def self_test_full(sw, prereset_plan, lst, cache):
     lst.write_text(f"times-1\t{far}\twhy\tAll\ntimes-2\t{far}\twhy\t\ntimes-3\t{far}\twhy\tall\tx\n", encoding="utf-8")
     if wrong(len(sw.hold_errors()) != 3):
         bad.append(("a fourth column other than `all` is refused", sw.hold_errors()))
+    return bad
 
 
 def self_test_mostly(sw, rows, cl, tmp):

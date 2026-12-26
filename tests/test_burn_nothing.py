@@ -151,6 +151,7 @@ check(empty_features.mend(pz), [], "written once")
 # ---- rushing raises parallelism only -------------------------------------------------------------------------
 from unittest import mock
 import prereset_plan
+from test_planner_backlog import BACKLOG_CASES
 
 
 class Tripped:
@@ -161,7 +162,7 @@ class Tripped:
 
 
 rush_names = [n for n in vars(prereset_plan) if "rush" in n.lower()]
-rows, *held_out = prereset_plan.BACKLOG_CASES[0][:4]
+rows, *held_out = BACKLOG_CASES[0][:4]
 queued = [p["id"] for p in prereset_plan.backlog(rows, *held_out)]
 with mock.patch.multiple(prereset_plan, **{n: Tripped() for n in rush_names}):
     try:

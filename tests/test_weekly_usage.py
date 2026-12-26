@@ -12,7 +12,7 @@ import tempfile
 import time
 import urllib.request
 
-import _path  # noqa: F401
+import _path  # puts tools/ on sys.path
 from _check import report, wrong
 import weekly_usage as wu
 
