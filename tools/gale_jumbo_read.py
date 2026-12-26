@@ -1710,6 +1710,20 @@ def count_left(puzzle):
     return sum(1 for e in puzzle.get("entries", ()) if COUNT_LEFT.search(((e.get("clue") or {}).get("text") or "").strip()))
 
 
+#: What is left of a count at the end of a clue whose own is known: "()", "(1u)", "(3,234.6)", never a word ("(anag)").
+COUNT_ENDS = re.compile(r"\s*\((?!\s*\d{4}\s*\))(?:\s*|(?=[^()]*\d)[\dSIlOu,.\-\u2013\u2014 ]+)\)\W*$")
+
+
+def counts_cut(puzzle):
+    """Take off, in place, what is left of a count at the end of each clue of `puzzle` whose own count is known (count_left has
+    met it by then, the sign of columns merged). A clue of nothing else stays."""
+    for e in puzzle.get("entries", ()):
+        clue = e.get("clue") or {}
+        text = clue.get("text") or ""
+        if clue.get("enumeration") and (cut := COUNT_ENDS.sub("", text)):
+            clue["text"] = cut
+
+
 def concise_titles(words):
     """The boxes of each "T2 clues" / "times2 clues" / "Concise clues" line on a page's words (cryptic_titles' shape)."""
     out = []
@@ -3093,6 +3107,7 @@ def read_one_page(path, store=STORE, asker=None, supplied=False, masked=False):
             verdict["masked"] = 0
         verdict["refused"] = CONCISE_REFUSAL
         return verdict, None
+    counts_cut(puzzle)
     verdict["whole"] = bool(fa.complete(puzzle))
     if not verdict["whole"]:
         verdict["unwhole"] = unwhole_why(puzzle, voted, lengths)
