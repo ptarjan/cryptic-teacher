@@ -42,6 +42,10 @@ with tempfile.TemporaryDirectory() as d:
                                   for k in ("A1", "B2")))
     assert [(e["paper"], e["action"]) for e in pt.gale_events({}, {})] == [
         ("indysunday", "lookup"), ("telegraph", "lookup"), ("indysunday", "download"), ("beelzebub", "download")]
+    # A page laid out from archive.org names its paper by its item.
+    pt.EDITIONS = Path(d) / "editions"
+    pt.EDITIONS.write_text("".join(json.dumps({"edition": e, "at": T}) + "\n" for e in ("NationScans1950/1950-02-04", "Other1/x")))
+    assert pt.edition_events({}) == [{"at": T, "paper": "nation", "key": "1950-02-04", "action": "download"}]
     # The desktop's days: every file is read on from where it was, and its queue says what waits.
     pt.FEED = Path(d) / "feed"
     assert pt.feed_events({}) == []
