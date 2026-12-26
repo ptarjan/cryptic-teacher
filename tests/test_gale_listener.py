@@ -1619,5 +1619,38 @@ check("two lists are no third list", False, g.third_list(three[:2]))
 check("a through in a sentence is none", False, g.third_list([(10, 100, 90, 140, "going"), (95, 100, 190, 140, "through"),
                                                               (195, 100, 260, 140, "it"), (314, 2435, 407, 2470, "Across")]))
 
+# The 1989-94 Mephisto's lists run over three columns, a chess article under the first two: the second column opens above
+# the ACROSS heading's line, the third on the end of the clue the second broke off, and the DOWN heading stands a gutter
+# right of the chess column's prose (No 1711, 1993-05-30, cut short).
+def _rows(x, y, *texts, wide=430):
+    return [(x, y + 30 * k, x + (wide if len(t) > 24 else 11 * len(t)), y + 30 * k + 26, t) for k, t in enumerate(texts)]
+
+
+meph = (_rows(20, 106, "Across", "1 The girl's beginning to put cattle on heather", "it's a little tender (12)",
+              "10 One interrupting meal to start", "something (6)", "11 Outstanding recipe as source of maple", "syrup? (4)")
+        + _rows(20, 360, "Bernard Cafferty", "computer Deep Thought at a series of exhibi-", "1 e4 c5 2 b4 cxb4 3 a3 d5 4 exd5 Qxd5",
+                "9 This, the best defence to the Wing Gambit, is", "based on 5 axb4? Qe5+ winning a rook")
+        + _rows(502, 17, "16 With second-sight you'd cash it when", "Crash occurs! (6)", "19 Polish fellow displaying cunning with small",
+                "body of soldiers (4)", "30 What's superior in a lethal amount of", "ancient Scotch! (4)",
+                "32 In spirit a copy wasn't far to go for")
+        + [(x, y, 960, y1, t) for x, y, _, y1, t in _rows(502, 290, "can exploit the doubled f-pawn, but White", "retains many pieces on the board for con-",
+                                                          "tinuous middle-game pressure on the king", "19 Bb2 Nc6 11 c4 Qg5 12 Qb3 and wins")]
+        + _rows(986, 112, "Leonardo (7)", "33 Homer's new and old fashioned", "humour (4)")
+        + _rows(986, 320, "Down", "1 Latin order to clear off word delivered", "with pained expression (12)", "2 Fabulous bird causes murmur seeks",
+                "opening in advertising (4)", "3 Standard is applied to lump of glass (7)"))
+cols = g.page_columns(meph)
+check("a second column is read from its own top, an article is passed over, and a clue broken over the columns is joined",
+      ["1", "it's", "10", "something", "11", "syrup?", "16", "Crash", "19", "body", "30", "ancient", "32", "Leonardo", "33", "humour"],
+      [l[4].split()[0] for l in cols[0]] if cols else None)
+check("the DOWN heading beside the next column's prose heads its list", ["1", "with", "2", "opening", "3"],
+      [l[4].split()[0] for l in cols[1]] if cols else None)
+check("prose quoting '8 Down' heads no list", [], g.headings([(20, 100, 60, 126, "8"), (66, 100, 130, 126, "Down"), (136, 100, 300, 126, "should have")]))
+_split = [(20, 106, 100, 132, "Across"), (20, 140, 40, 166, "1"), (46, 140, 300, 166, "A little tender"), (306, 140, 340, 166, "(12)")]
+check("a word-boxed count is its line's, a grid's lone number is not", [True, False],
+      [g.count_of_line(w, _split + [(700, 140, 720, 166, "14")]) for w in (_split[3], (700, 140, 720, 166, "14"))])
+check("a tail is taken only under a clue left without its count", [1, 0],
+      [g.broken_tail([(0, 26, 0, 90, "Leonardo (7)")], [(0, 26, 0, 90, t) for t in ("a (4)", "b (5)", "c (6)", last)])
+       for last in ("32 In spirit a copy wasn't far to go for", "32 In spirit a copy (7)")])
+
 print(f"FAILS {fails}")
 sys.exit(1 if fails else 0)

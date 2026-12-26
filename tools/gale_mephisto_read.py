@@ -1053,6 +1053,8 @@ def read_done(row, done=None):
         return False
     if __import__("gale_jumbo_read").unreadable_due(row):
         return False  # left unfiled for a doubtful clue (gale_jumbo_read.UNREADABLE_FIX)
+    if lists_due(row):
+        return False  # read before the lists' columns were followed past an article and over their breaks (LISTS_READ 1)
     if printed_due(row):
         return False  # read before the VLM's agreeing spelling of a word the lexicon lacks was kept (PRINTED_FIX 1)
     return bool(row) and row.get("version") == VERSION and not (
@@ -1066,6 +1068,20 @@ def read_done(row, done=None):
 #: A Mephisto prints rare words and names by design, so the lexicon lacks them most. Due again: a page the VLM was asked,
 #: left not whole with no blank light and a clue fa.suspect refuses (the row's `unfit` names "N-dir: suspect"), read before.
 PRINTED_FIX = 1
+
+
+#: LISTS_READ 1: the lists of a page set over three columns were half lost: a second column's first clue above the heading's
+#: line, the clue broken over two columns, the Down heading beside another column's prose, an article read on as clues
+#: (gale_listener.column_top, broken_tail, column_head, articles), a RapidOCR column of bare numbers (bare_stops), and the
+#: broken clue's end over the strip right of the grid (tail_end). Due again: every page read before it that a blank light
+#: keeps from whole; the page's own row says so, no list or year.
+LISTS_READ = 1
+
+
+def lists_due(row):
+    """Whether a ledger row is an incomplete page read before LISTS_READ: its lists found, a light left blank."""
+    return bool(row) and row.get("version") == VERSION and row.get("listsRead", 0) < LISTS_READ \
+        and not row.get("whole") and not row.get("refused") and not row.get("failed") and bool(row.get("lights")) and bool(row.get("blank"))
 
 
 def printed_due(row):
@@ -3000,6 +3016,8 @@ NUMBER_WORD = re.compile(r"^\d{1,2}[.,]?$")
 
 #: A clue number printed bare (1995-99 print "5 Cry echoed", no stop after it).
 BARE_NUMBER = re.compile(r"^\d{1,2}$")
+#: A clue line a RapidOCR reader boxes whole, its number bare ("18 Doctor fluids and they may not remain").
+BARE_LINE = re.compile(r"^(\d{1,2})(?=\s+[\"'\u2018\u201c(]?[A-Za-z])")
 #: Bare numbers standing within this of each other's left edge, at least BARE_RUN of them, are a clue column's.
 BARE_STEP, BARE_RUN = 12, 4
 
@@ -3103,12 +3121,12 @@ def bare_stops(words):
         words = split_down_numbers(words, gl)
     if gl.column_lefts(words):
         return words
-    nums = [w for w in words if BARE_NUMBER.match(w[4])]
+    nums = [w for w in words if BARE_NUMBER.match(w[4]) or BARE_LINE.match(w[4])]
     aligned = [w for w in nums if sum(abs(o[0] - w[0]) <= BARE_STEP for o in nums) >= BARE_RUN]
     if len(aligned) < 2 * BARE_RUN:
         return words
     mark = {id(w) for w in aligned}
-    out = [(*w[:4], w[4] + ".") if id(w) in mark else w for w in words]
+    out = [(*w[:4], BARE_LINE.sub(r"\1.", w[4]) if BARE_LINE.match(w[4]) else w[4] + ".") if id(w) in mark else w for w in words]
     if not any(gl.heading(w[4]) == "ACROSS" for w in gl.headings(words)):
         left = min(w[0] for w in aligned)
         col = [w for w in aligned if w[0] - left <= BARE_STEP]
@@ -3349,7 +3367,33 @@ def side_tail(words, head, x1, lh):
             if (num is None and n <= TAIL_MOST) or (num is not None and 0 < num - n <= TAIL_STEP):
                 top, num = first[1], n
     # The Across list's last clues carry high numbers: low ones above a Down heading are another article's.
-    return None if top is None or num < TAIL_LEAST else int(top) - 6
+    if num is not None and num < TAIL_LEAST:
+        return None
+    ended = tail_end(lines, head[1] if top is None else top, lh) if TAIL_END else None
+    if ended is not None:
+        top = ended
+    return None if top is None else int(top) - 6
+
+
+#: Bumped when the strip right of the grid takes in the end of the clue the column under the grid broke off (tail_end):
+#: "29 Place for student wanting nng and source" at that column's foot, "of pearl (4)" the first line of the strip's,
+#: standing over its first clue number and cut off with whatever is above it.
+TAIL_END = 1
+
+
+def tail_end(lines, below, lh):
+    """The top y of the `lines` ({bucket: words}) that end a clue broken over the columns, standing right over the strip's
+    first line at y `below`, or None: the nearest closes on a count, none of them opens on a clue number, and each is
+    the next line's own spacing above it (a clue's lines at most, gale_listener.CLUE_ROWS)."""
+    import gale_listener as gl
+    top = None
+    rows = fa.merge_rows([(w[1], w[3], w[0], w[2], w[4]) for ws in lines.values() for w in ws if (w[1] + w[3]) / 2 < below])
+    for k, (y, _, _, _, text) in enumerate(rows[:-gl.CLUE_ROWS:-1]):
+        if below - y > gl.NOTICE_GAP * lh or gl.al.LINE_CLUE.match(text) or gl.heading(text) or \
+                bool(gl.COUNT_CLOSES.search(text)) != (k == 0):
+            break
+        top = below = y
+    return top
 
 
 #: Bumped when the Across list's last clues standing above the Down heading right of the grid are in the Down strip too
@@ -3995,6 +4039,7 @@ def read_page(path, store=STORE, asker=None):
     import gale_listener as gl
     import archive_org_listener as al
     was, gl.WORD_FIX = gl.WORD_FIX, bare_stops
+    votes, gl.PAGE_VOTES = gl.PAGE_VOTES, False
     clues_was, lay_was = al.clues, al.lay
 
     def clues(text):
@@ -4021,7 +4066,7 @@ def read_page(path, store=STORE, asker=None):
     try:
         return page_read(path, store, asker)
     finally:
-        gl.WORD_FIX = was
+        gl.WORD_FIX, gl.PAGE_VOTES = was, votes
         al.clues, al.lay = clues_was, lay_was
         _LAY.clear()
 
@@ -4483,7 +4528,7 @@ def read_unit(rel, saved=SAVED, store=STORE):
                 "latticeFix": LATTICE_FIX, "vlmAllFix": VLM_ALL_FIX, "enumFix": ENUM_FIX, "downGap": DOWN_GAP,
                 "vlmMissFix": VLM_MISS_FIX, "stripFix": STRIP_FIX, "hangFix": HANG_FIX, "downLeft": DOWN_LEFT, "leftGap": LEFT_GAP, "priorFix": PRIOR_FIX,
                 "strayFix": STRAY_FIX, "gapFix": GAP_FIX, "aboveFix": ABOVE_FIX, "sideFix": SIDE_FIX, "sideTail": SIDE_TAIL,
-                "tallHead": TALL_HEAD, "leadFix": LEAD_FIX, "columnStop": COLUMN_STOP, "headingGap": HEADING_GAP, "leftTitle": LEFT_TITLE, "aboveWide": ABOVE_WIDE, "wideBelow": WIDE_BELOW, "riseFix": RISE_FIX, "formFix": FORM_FIX, "barWindow": BAR_WINDOW, "barPitch": BAR_PITCH, "wideRefit": WIDE_REFIT, "answersFix": ANSWERS_FIX, "runFirstFix": RUN_FIRST_FIX, "bracketFix": BRACKET_FIX, "fallFix": FALL_FIX, "misreadFix": MISREAD_FIX, "headlessFix": HEADLESS_FIX, "numberedCut": NUMBERED_CUT, "noList": NO_LIST, "swapDir": SWAP_DIR, "noParse": NO_PARSE, "vlmGrid": VLM_GRID, "regroupFix": REGROUP, "listenerFix": LISTENER_FIX, "readTrial": READ_TRIAL, "alignedEdge": ALIGNED_EDGE, "numberless": NUMBERLESS, "lowTrial": LOW_TRIAL, "renumber": RENUMBER, "renumberGap": RENUMBER_GAP, "keepBest": KEEP_BEST, "lostMany": LOST_MANY, "gapClue": GAP_CLUE, "gapEdge": GAP_EDGE, "printedFix": PRINTED_FIX, "windowFix": WINDOW, "windowRead": WINDOW_READ, "splitFix": SPLIT_FIX}, store), store)
+                "tallHead": TALL_HEAD, "leadFix": LEAD_FIX, "columnStop": COLUMN_STOP, "headingGap": HEADING_GAP, "leftTitle": LEFT_TITLE, "aboveWide": ABOVE_WIDE, "wideBelow": WIDE_BELOW, "riseFix": RISE_FIX, "formFix": FORM_FIX, "barWindow": BAR_WINDOW, "barPitch": BAR_PITCH, "wideRefit": WIDE_REFIT, "answersFix": ANSWERS_FIX, "runFirstFix": RUN_FIRST_FIX, "bracketFix": BRACKET_FIX, "fallFix": FALL_FIX, "misreadFix": MISREAD_FIX, "headlessFix": HEADLESS_FIX, "numberedCut": NUMBERED_CUT, "noList": NO_LIST, "swapDir": SWAP_DIR, "noParse": NO_PARSE, "vlmGrid": VLM_GRID, "regroupFix": REGROUP, "listenerFix": LISTENER_FIX, "readTrial": READ_TRIAL, "alignedEdge": ALIGNED_EDGE, "numberless": NUMBERLESS, "lowTrial": LOW_TRIAL, "renumber": RENUMBER, "renumberGap": RENUMBER_GAP, "keepBest": KEEP_BEST, "lostMany": LOST_MANY, "gapClue": GAP_CLUE, "gapEdge": GAP_EDGE, "printedFix": PRINTED_FIX, "windowFix": WINDOW, "windowRead": WINDOW_READ, "splitFix": SPLIT_FIX, "listsRead": LISTS_READ}, store), store)
     print(json.dumps(verdict))
     return "read"
 

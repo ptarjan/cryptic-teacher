@@ -657,7 +657,7 @@ check("a whole page is not due", False, gm.printed_due({**_pf, "whole": True}))
 
 # WINDOW: a page whose lists parsed to under half its lights' clues is tried with the lists read over the page outside the grid
 _wn = sorted(gm.window_names())
-_wr = {"file": _wn[0] if _wn else "x", "version": gm.VERSION, "whole": False, "lights": 36, "clues": 7, "blank": ["1-across"] * 4,
+_wr = {"file": _wn[0] if _wn else "x", "version": gm.VERSION, "whole": False, "lights": 36, "listsRead": gm.LISTS_READ, "clues": 7, "blank": ["1-across"] * 4,
        "columnFix": gm.COLUMN_FIX, "vlmColumns": 2, "stripFix": gm.STRIP_FIX, "numberless": gm.NUMBERLESS, "keepBest": gm.KEEP_BEST,
        "renumber": gm.RENUMBER, "renumberGap": gm.RENUMBER_GAP, "gapEdge": gm.GAP_EDGE}
 check("every window name is a page the stamp rereads", True, len(_wn) == len(json.loads(gm.WINDOW_FILE.read_text())) and bool(_wn))
@@ -707,6 +707,16 @@ _sp = {"file": "x.pdf", "number": 1, "version": gm.VERSION, "whole": True}
 check("a named whole page read before SPLIT_FIX is due", False, gm.read_done(_sp))
 check("the same page at SPLIT_FIX stands", True, bool(gm.read_done({**_sp, "splitFix": gm.SPLIT_FIX})))
 check("an unnamed page is not due for SPLIT_FIX", True, bool(gm.read_done({**_sp, "file": "y.pdf"})))
+
+# LISTS_READ: whole-line boxes with bare numbers get their stop; the strip right of the grid takes in a broken clue's end
+_bl = [(10, 40 * k, 400, 40 * k + 26, f"{k} Doctor fluids and they") for k in range(1, 9)] + [(500, 40 * k, 900, 40 * k + 26, f"{k + 10} Soldiers covered in") for k in range(1, 9)]
+check("a whole-line box's bare number is given its stop", True, any(w[4] == "3. Doctor fluids and they" for w in gm.bare_stops(_bl)))
+_te = {k: [(500, y, 700, y + 26, t)] for k, (y, t) in enumerate([(40, "Another article's line"), (130, "of pearl (4)"), (160, "30 New Zealand attempt")])}
+check("the end of a clue broken over the columns is found over the strip's first number", 130, gm.tail_end(_te, 160, 30))
+check("a line with no count over it is none", None, gm.tail_end({0: _te[0], 1: [(500, 130, 700, 156, "of the article")], 2: _te[2]}, 160, 30))
+_lr = {"file": "x.pdf", "version": gm.VERSION, "whole": False, "blank": ["3-down"], "lights": 36}
+check("an incomplete page read before LISTS_READ is due", [True, False, False, False],
+      [gm.lists_due(r) for r in (_lr, {**_lr, "listsRead": gm.LISTS_READ}, {**_lr, "whole": True}, {**_lr, "refused": "x"})])
 
 print("FAILED" if fails else "all ok")
 sys.exit(1 if fails else 0)

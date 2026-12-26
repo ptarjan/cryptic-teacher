@@ -1162,10 +1162,31 @@ def heading(text):
 def headings(words):
     """The words that are a list's heading alone on their line (ALONE), but
     for a CLUES word left of it: a report's prose quoting "for 1 Across
-    (see notes)" heads no list."""
-    return [w for w in words if heading(w[4]) and not any(
-        o is not w and not (CLUES.fullmatch(o[4]) and o[2] <= w[0]) and abs((o[1] + o[3]) / 2 - (w[1] + w[3]) / 2) < (w[3] - w[1]) / 2
-        and min(abs(o[0] - w[2]), abs(w[0] - o[2])) < ALONE for o in words)]
+    (see notes)" heads no list. The next column's prose ending just left of a
+    heading that stands on its own column's edge (column_head) is not on its line."""
+    out = []
+    for w in words:
+        if not heading(w[4]):
+            continue
+        beside = [o for o in words if o is not w and not (CLUES.fullmatch(o[4]) and o[2] <= w[0])
+                  and abs((o[1] + o[3]) / 2 - (w[1] + w[3]) / 2) < (w[3] - w[1]) / 2
+                  and min(abs(o[0] - w[2]), abs(w[0] - o[2])) < ALONE]
+        if not beside or all(o[2] <= w[0] for o in beside) and column_head(w, words):
+            out.append(w)
+    return out
+
+
+#: A clue line's opening as any reader boxes it: the number alone ("12", "12.") or with its words ("12 Kind").
+NUMBER_OPENS = re.compile(r"^[^\w(]{0,2}\d{1,2}(?:[.,:]?$|[.,:]?\s+[^\d\s])")
+
+
+def column_head(head, words):
+    """Whether the heading word `head` stands on the left edge of a clue column: COLUMN_MIN lines or more under it open
+    on a clue number at its own x (within half its height), so the words ending left of it are the column's beside it
+    (the 1989-94 Mephisto prints its Down heading 30 pixels right of a chess column)."""
+    near = (head[3] - head[1]) / 2
+    return sum(1 for w in words if w[1] >= head[3] - near and abs(w[0] - head[0]) <= near
+               and NUMBER_OPENS.match(w[4])) >= COLUMN_MIN
 
 
 def list_heads(words):
@@ -1541,6 +1562,97 @@ def resumed(rows, k, taken):
     return 0
 
 
+#: A line that closes on its clue's count: "tender (12)", "exterior {7}", "nothing (4,3)", "(7, two words)", one bracket
+#: of it lost or not ("vegetable 7)", "round form (8").
+_COUNT = r"\d{1,2}(?:\s*[,.\-]\s*\d{1,2})*(?:\W{0,2}\s*\w+\s+words?)?"
+COUNT_CLOSES = re.compile(rf"(?:[\[({{]\s*{_COUNT}\s*[\])}}]?|(?<![\w.]){_COUNT}\s*[\])}}])\W*$", re.IGNORECASE)
+#: The most lines one clue prints on: a run of more without a count, in a list that prints them, is no clue's.
+CLUE_ROWS = 4
+
+
+def column_pitch(rows):
+    """The median step from one of a column's lines (`rows`) to the next, or None for fewer than three."""
+    steps = sorted(b[0] - a[0] for a, b in itertools.pairwise(rows) if b[0] > a[0])
+    return steps[len(steps) // 2] if len(steps) > 1 else None
+
+
+def articles(rows):
+    """The indices of a column's lines (`rows`) that are another article's: in a column whose clues print their counts
+    (COLUMN_MIN lines close on one), the paragraphs set off from the clues by a gap of over NOTICE_GAP pitches, CLUE_ROWS
+    lines or more in a row of them, none of which closes on a count or is a list's heading (the chess column under the
+    1989-94 Mephisto's Across clues: "19 Rhe1 Qf2" read as clue 19, and the clue broken over the columns lost its end)."""
+    pitch = column_pitch(rows)
+    if not pitch or sum(bool(COUNT_CLOSES.search(r[4])) for r in rows) < COLUMN_MIN:
+        return set()
+    parts = [[0]]
+    for k in range(1, len(rows)):
+        if rows[k][0] - rows[k - 1][0] > NOTICE_GAP * pitch:
+            parts.append([])
+        parts[-1].append(k)
+    out, run = set(), []
+    for part in [*parts, None]:
+        if part is not None and not any(COUNT_CLOSES.search(rows[k][4]) or heading(rows[k][4]) for k in part):
+            run += part
+            continue
+        if len(run) >= CLUE_ROWS:
+            out.update(run)
+        run = []
+    return out
+
+
+def count_of_line(w, words):
+    """Whether the word `w` is a count in brackets closing a line: a word of letters ends just left of it."""
+    h, mid = w[3] - w[1], (w[1] + w[3]) / 2
+    return bool(COUNT_CLOSES.fullmatch(w[4]) and any(
+        o[0] < w[0] and w[0] - o[2] <= max(40, BESIDE * h) and o[1] <= mid <= o[3] and re.search(r"[A-Za-z]", o[4])
+        for o in words))
+
+
+def broken_tail(rows, before):
+    """How many of the column's first lines (`rows`) end the clue the column before broke off: the lines read so far
+    (`before`) stop on a line with no count, in a list that prints them, and these, none opening on a clue number, run to
+    the first line that closes on one ("32 In spirit a copy wasn't far to go for", "Leonardo (7)" at the next column's
+    top); 0 when they do not."""
+    if not before or COUNT_CLOSES.search(before[-1][4]) or sum(bool(COUNT_CLOSES.search(r[4])) for r in before) < COLUMN_MIN:
+        return 0
+    for k, r in enumerate(rows[:CLUE_ROWS - 1]):
+        if al.LINE_CLUE.match(r[4]) or heading(r[4]):
+            return 0
+        if COUNT_CLOSES.search(r[4]):
+            return k + 1
+    return 0
+
+
+def column_top(rows, top, before):
+    """The index in a column's lines (`rows`, all of them) its list starts at: the first line lying below `top` (the
+    ACROSS heading's height), or a line above it that goes on up the same list: at the column's own pitch, its clue number
+    under the one below it and past the last one read in the columns before (`before`), with the lines over the topmost
+    that end the clue broken there (broken_tail). The heading stands over the first column only: the second starts at the
+    lists' top, higher than the heading's line."""
+    at = next((k for k, r in enumerate(rows) if (r[0] + r[1]) / 2 >= top), len(rows))
+    pitch = column_pitch(rows[at:])
+    under = list(itertools.takewhile(lambda r: not heading(r[4]), rows[at:]))
+    first, *rest = [int(m.group(1)) for r in under if (m := al.LINE_CLUE.match(r[4]))][:2] or [None]
+    if not at or not pitch or first is None or rest and rest[0] <= first:
+        return at  # numbers that fall ("34" over "22", No 15's) are the end of the other list, no line of this one
+    floor = max([int(m.group(1)) for r in before if (m := al.LINE_CLUE.match(r[4]))] or [0])
+    start, opens = at, al.LINE_CLUE.match(rows[at][4])
+    for k in range(at - 1, -1, -1):
+        if rows[k + 1][0] - rows[k][0] > NOTICE_GAP * pitch or heading(rows[k][4]):
+            break
+        m = al.LINE_CLUE.match(rows[k][4])
+        if m and not floor < int(m.group(1)) < first:
+            break
+        if m:
+            first, start, opens = int(m.group(1)), k, m
+    if not opens:
+        return at
+    for k in range(max(0, start - CLUE_ROWS + 1), start):
+        if broken_tail(rows[k:], before) == start - k and rows[start][0] - rows[k][0] <= (start - k) * NOTICE_GAP * pitch:
+            return k
+    return start
+
+
 def list_lines(words, across, down, reach):
     """{"ACROSS": lines, "DOWN": lines} read from the column the ACROSS
     heading is in, its clue numbers up to reach left of it."""
@@ -1550,7 +1662,10 @@ def list_lines(words, across, down, reach):
     # A heading may be centred over its column (No 103's), its clue numbers
     # far left of it: the column starts where they line up.
     left = max((x for x in column_lefts(below) if across[0] - reach <= x <= across[0]), default=across[0] - 40)
-    body = [w for w in words_only(below) if w[0] >= left]
+    # A reader that boxes each word prints a clue's count apart ("tender", "(12)"): no word right of it, but its clue's left.
+    kept = set(words_only(words))
+    kept |= {w for w in words if w not in kept and count_of_line(w, words)}
+    body = [w for w in below if w[0] >= left and w in kept]
     spans = []
     # A speck ("|", "-") prints no word: one in the gutter bridges it.
     for x0, _, x1, _, _ in sorted(w for w in body if re.search(r"\w", w[4])):
@@ -1570,13 +1685,29 @@ def list_lines(words, across, down, reach):
     spans = [[max(x0, a), min(x1, b - 1)] for x0, x1 in spans
              for a, b in zip([x0] + cuts, cuts + [x1 + 1]) if max(x0, a) < min(x1, b - 1)]
     lines = {"ACROSS": [], "DOWN": []}
-    side = "ACROSS"
+    side, edges = "ACROSS", cuts
     cuts = notice_cuts([fa.merge_rows([(w[1], w[3], w[0], w[2], w[4]) for w in body if x0 <= w[0] <= x1])
                         for x0, x1 in spans])
+    over = [w for w in words if (w[1] + w[3]) / 2 < top and w in kept]
+
+    def stands(w):
+        """The x a word is put in its column by: its own, but a bare count ending left of a column's numbers closes a line
+        of the column before (Tesseract boxes a short line's count at the column's right edge)."""
+        if COUNT_CLOSES.fullmatch(w[4]):
+            edge = next((x for x in edges if x <= w[0] and w[2] <= x + GUTTER + LEFT_MARGIN), None)
+            return w[0] if edge is None else max((b for a, b in spans if a < edge), default=w[0])
+        return w[0]
     for i, (x0, x1) in enumerate(spans):
-        col = [(w[1], w[3], w[0], w[2], w[4]) for w in body if x0 <= w[0] <= x1]
+        col = [(w[1], w[3], w[0], w[2], w[4]) for w in body if x0 <= stands(w) <= x1]
         rows = fa.merge_rows(col)
-        if i and not any(al.LINE_CLUE.match(r[4]) or heading(r[4]) for r in rows[:2]):
+        if not rows:
+            continue  # a sliver between a line's end and the next column's edge: no column
+        if i and over:
+            rows = fa.merge_rows(col + [(w[1], w[3], w[0], w[2], w[4]) for w in over if x0 - RUN_ON <= stands(w) <= x1])
+            rows = rows[column_top(rows, top, lines[side]):]
+        between = articles(rows)
+        head = broken_tail(rows, lines[side]) if i else 0
+        if i and not any(al.LINE_CLUE.match(r[4]) or heading(r[4]) for r in rows[head:head + 2]):
             # A column opening on prose (No 88's report beside its lists)
             # holds no more of them.
             break
@@ -1592,6 +1723,9 @@ def list_lines(words, across, down, reach):
                 last, notice = None, None  # the text between is no clue's: the column's numbers go on under it
                 if resume > k:
                     continue
+            elif k in between and not (notice is not None and line[0] >= notice):
+                last = line[1]  # an article between the clues: passed over, the column goes on under it
+                continue
             elif last is not None and line[0] - last > 2 * fa.GAP or al.END.match(line[4]) or (
                     notice is not None and line[0] >= notice):
                 break
@@ -1734,6 +1868,10 @@ def hanging_left(words, across, down, edge):
     return max(runs, key=len)[0] if runs else edge
 
 
+#: How far left of its clue numbers a column's edge is put (column_lefts).
+LEFT_MARGIN = 15
+
+
 def column_lefts(words):
     """The left edges of the page's clue columns: where clue numbers line up."""
     xs = sorted(w[0] for w in words_only(words) if OPENS.match(w[4]))
@@ -1743,7 +1881,7 @@ def column_lefts(words):
             runs[-1].append(x)
         else:
             runs.append([x])
-    return [min(r) - 15 for r in runs if len(r) >= COLUMN_MIN]
+    return [min(r) - LEFT_MARGIN for r in runs if len(r) >= COLUMN_MIN]
 
 
 def numbered_columns(words):
@@ -2393,6 +2531,19 @@ def third_list(words):
     return False
 
 
+#: Whether the page-scale Tesseract words vote beside the same engine's reading of the enlarged bands ("times"): two readings
+#: of one engine are no two votes (ocr_clues.FAMILIES), and the page-scale one loses more ("com" for "corn", a lone "I").
+#: A reader measured better without it sets this False while it reads (gale_mephisto_read.read_page).
+PAGE_VOTES = True
+
+
+def clues_laid(words):
+    """How many clues one reading's `words` parse to in its lists."""
+    cols = page_columns(words)
+    parsed = al.parse(fa.tidy(al.ellipsis_heads(al.notes_taken(al.text_of(cols))[0])), per_list=True)[0] if cols else None
+    return sum(map(len, parsed.values())) if parsed else 0
+
+
 def read_page(img, key, lengths=None, keep=None):
     """(verdict, {light: (text, enumeration, None)} or None) for one page:
     the whole page read by every ocr_clues.READERS reader band by band, each
@@ -2448,6 +2599,8 @@ def read_page(img, key, lengths=None, keep=None):
         words = {k: ocr_clues.with_blanks(w, blanks) for k, w in words.items()}
     if keep is not None:
         keep.update(words)
+    if not PAGE_VOTES and 0 < clues_laid(words["page"]) <= clues_laid(words.get("times") or []):
+        words = {k: w for k, w in words.items() if k != "page"}
     verdict, laid = al.vote(words, verdict, cols=page_columns, lengths=lengths, figures=True)
     if laid and not all(t for t, _, _ in laid.values()):
         laid = greek_mended(img, key, words, verdict, laid)
