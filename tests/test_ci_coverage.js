@@ -13,14 +13,14 @@
 
    A test can also fail to run by being named something no glob catches, so the
    convention is asserted too: a file in tests/ (or tools/*_test.*) that looks like a test must be
-   matched by the globs in tests.yml. A new test is wired in by being named, and
+   of a tier (tools/ci_shards.js, tiers). A new test is wired in by being named, and
    a test named something nobody thought of fails here instead of quietly never
    running.
 
-   tests.yml runs those matched files across parallel shards, which adds a third
-   way to go quiet: a file the globs match but no shard is handed. So this
-   drives tools/ci_shards.js — the same splitter the workflow pipes the glob
-   list into — over the real file list at the real shard count and asserts the
+   The workflows run each tier across parallel shards, which adds a third
+   way to go quiet: a file of a tier that no shard is handed. So this
+   drives tools/ci_shards.js — the splitter the workflows ask —
+   at the real shard count and asserts the
    shards partition it: every file in one, none in two, no empty shard.
 
    And a failure has to reach a check name: `tests-passed` is the one job that
@@ -30,7 +30,7 @@
 "use strict";
 const fs = require("fs");
 const path = require("path");
-const { deal, shards, fast, parts, partReads, lateSet, SLICED, LATE_SHARDS, CHROME } = require("../tools/ci_shards.js");
+const { tiers, listed, deal, shards, fast, parts, partReads, lateSet, PAGES, PARTS, SLICED, LATE_SHARDS, CHROME } = require("../tools/ci_shards.js");
 const ROOT = path.join(__dirname, "..");
 const WORKFLOWS = path.join(ROOT, ".github/workflows");
 
@@ -66,21 +66,14 @@ assert(grouped("pages.yml"),
   "pages.yml still declares a concurrency group, which is what makes a check " +
   "reachable only from there optional");
 
-/* --- every test entry point is matched by the globs in tests.yml --- */
-// The globs are read out of the workflow rather than restated here; a second
-// copy of the list of what gets run is a copy to disagree with.
+/* --- every test entry point is of a tier, or a reader of the built pages --- */
 const body = undecorated(read("tests.yml"));
-const loop = body.match(/for\s+t\s+in\s+([^;\n]+?)\s*;?\s*do/);
-assert(loop, "tests.yml still collects its tests from a `for t in <globs>; do` loop");
-const globs = loop ? loop[1].trim().split(/\s+/) : [];
-assert(globs.length >= 2, "and the loop names more than one glob: " + globs.join(" "));
-const matches = (rel) => globs.some((g) =>
-  new RegExp("^" + g.replace(/[.+^${}()|[\]\\]/g, "\\$&").replace(/\*/g, "[^/]*") + "$")
-    .test(rel));
+const tier = tiers();
+const matches = (rel) => tier.all.includes(rel) || PAGES.includes(rel);
 
 /* A file in tools/ "looks like a test" if its name says so. Anything matching
    that is an entry point unless it is named below — an exclusion has to be
-   written down and defended, never inferred from a glob that happens to miss
+   written down and defended, never inferred from a pattern that happens to miss
    it. Empty today, and that is the honest state: every such file is a test. */
 const NOT_A_TEST = [];
 const candidates = ["tests", "tools"].flatMap((d) => fs.readdirSync(path.join(ROOT, d))
@@ -94,23 +87,23 @@ NOT_A_TEST.forEach((f) => assert(candidates.includes(f),
 
 const entryPoints = candidates.filter((f) => !NOT_A_TEST.includes(f));
 entryPoints.forEach((f) => assert(matches(f),
-  `${f} is a test that nothing uncancellable runs: it matches none of the ` +
-  `globs in tests.yml (${globs.join(" ")}). Name it so one of them catches it, ` +
-  "or widen the loop — do not leave it reachable only from the deploy."));
+  `${f} is a test that nothing uncancellable runs: tools/ci_shards.js, ENTRY does ` +
+  "not match its name. Name it so it does, " +
+  "or widen ENTRY — do not leave it reachable only from the deploy."));
+assert(tier.all.every((f) => entryPoints.includes(f)) && !tier.all.some((f) => path.basename(f).startsWith("_")),
+  "a tier holds test entry points alone, and no underscore helper");
 
 // The file this was written for, named so the check cannot pass by finding
 // nothing: if smoke_test.js is ever renamed this says so instead of going quiet.
 assert(entryPoints.includes("tools/smoke_test.js"),
   "tools/smoke_test.js is still the load-bearing test and still covered here");
 
-/* --- what the loop leaves out runs in the smoke and pages jobs ---
-   The readers of the built pages. The loop's own `continue` names them, so a
-   script cannot be left out of both. */
-const left = ((body.match(/case\s+"\$t"\s+in\s+(\S+)\)\s*continue/) || [])[1] || "").split("|").filter(Boolean);
+/* --- the readers of the built pages, of neither tier, run in the smoke and pages jobs --- */
+const left = PAGES;
 const smokeJob = body.slice(body.search(/^ {2}smoke:$/m), body.search(/^ {2}pages:$/m));
 const pagesJob = body.slice(body.search(/^ {2}pages:$/m), body.search(/^ {2}test:$/m));
 assert(left.length > 0 && left.every((f) => entryPoints.includes(f)),
-  "the loop leaves out only test entry points: " + left.join(", "));
+  "the tiers leave out only test entry points: " + left.join(", "));
 left.forEach((f) => assert(f === "tools/smoke_test.js" ? smokeJob.includes("node tools/smoke_run.js run") : pagesJob.includes(`node ${f}`),
   `${f} is left out of the shards, so the smoke job or the pages job has to run it`));
 // The smoke job is a matrix, each runner taking its own share of the slices: the halves it lists have to be the ones
@@ -164,25 +157,26 @@ assert(/^\s*CT_SMOKE_PART=pages node tools\/smoke_test\.js; \} > "\$t\/checks\.l
 const sections = fs.readdirSync(path.join(ROOT, "tools/smoke")).filter((f) => f.endsWith(".js"))
   .map((f) => fs.readFileSync(path.join(ROOT, "tools/smoke", f), "utf8")).join("\n");
 const paged = [...sections.matchAll(/\bonPages\("(\w+)"/g)].map((m) => m[1]).sort();
-const listed = [...((/PAGE_CHECKS = \[([^\]]*)\]/.exec(fs.readFileSync(path.join(ROOT, "tools/smoke_test.js"), "utf8")) || [])[1] || "")
+const pageChecks = [...((/PAGE_CHECKS = \[([^\]]*)\]/.exec(fs.readFileSync(path.join(ROOT, "tools/smoke_test.js"), "utf8")) || [])[1] || "")
   .matchAll(/"(\w+)"/g)].map((m) => m[1]).sort();
-assert(paged.length > 0 && paged.join() === listed.join(),
-  `the smoke test holds itself to every check of the built pages: it lists ${listed}, the sections have ${paged}`);
+assert(paged.length > 0 && paged.join() === pageChecks.join(),
+  `the smoke test holds itself to every check of the built pages: it lists ${pageChecks}, the sections have ${paged}`);
 
-/* --- the fast tier is a list that names real, fixture-only scripts --- */
-// tests/fast_tier.txt is the one place a script is declared fast. The `fast`
-// job runs exactly these in a checkout without the corpus; every other entry
-// point is the corpus tier's, below. A page reader or the smoke test can never
-// be fast, and a name that is not a test (a typo, a deleted file) would run nothing.
-const fastTier = fs.readFileSync(path.join(ROOT, "tests/fast_tier.txt"), "utf8")
-  .split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("#"));
-const fastSeen = new Set();
-fastTier.forEach((f) => {
-  assert(entryPoints.includes(f), `tests/fast_tier.txt names ${f}, which is not a test entry point`);
-  assert(!left.includes(f), `${f} reads the built pages, so it cannot be in the fast tier`);
-  assert(!fastSeen.has(f), `tests/fast_tier.txt lists ${f} twice`);
-  fastSeen.add(f);
+/* --- fast is the default, and the corpus tier is a list that names real scripts --- */
+// tests/corpus_tier.txt is the one place a script is declared to need the corpus; the `fast` job runs every other one in a
+// checkout without it. A name that is no test (a typo, a deleted or renamed file) would leave its script in the wrong tier.
+const corpusTier = listed("corpus_tier.txt"), fastTier = tier.fast;
+corpusTier.forEach((f, i) => {
+  assert(tier.all.includes(f), `tests/corpus_tier.txt names ${f}, which is ${left.includes(f) ? "of neither tier" : "not a test entry point"}`);
+  assert(corpusTier.indexOf(f) === i, `tests/corpus_tier.txt lists ${f} twice`);
 });
+assert(tier.corpus.length === corpusTier.length && tier.fast.length + tier.corpus.length === tier.all.length &&
+  tier.all.every((f) => tier.fast.includes(f) === !corpusTier.includes(f)), "a script is fast when tests/corpus_tier.txt does not list it, and only then");
+// So a script lands in the fast tier by mistake when nobody lists it, and tools/run_scripts.py, --light is what fails it there.
+listed("light_puzzles.txt").filter((l) => l.startsWith("lists: ")).forEach((l) => assert(fastTier.includes(l.slice(7)),
+  `tests/light_puzzles.txt has "${l}", which is not a script of the fast tier`));
+["tests.yml", "fast-tests.yml"].forEach((f) => assert((read(f).match(/run_scripts\.py --jobs 8 --light tests\/light_puzzles\.txt /g) || []).length === 2 &&
+  !/run_scripts\.py --jobs 8 (?!--light)/.test(read(f)), `${f} runs the fast tier with its few puzzles watched`));
 // The fast jobs are a matrix, its verdict job and tests.yml's (tests/test_ci_scope.py holds each to its shard): between
 // them they run every script of the list, each slice of a sliced one, once. So do a hand-started run's own, one fewer.
 const fastShards = Number((read("fast-tests.yml").match(/^\s*SHARDS: &shards (\d+)/m) || [])[1]);
@@ -191,14 +185,16 @@ fastDeals.forEach((bins) => {
   const dealt = bins.flat();
   assert(fastShards > 2 && bins.every((b) => b.length) && dealt.length === fastWant.length &&
     new Set(dealt).size === fastWant.length && fastWant.every((f) => dealt.includes(f)),
-    `the ${bins.length} fast shards run each script of tests/fast_tier.txt once`);
+    `the ${bins.length} fast shards run each script of the fast tier once`);
 });
 
-/* --- the shards partition what the globs matched --- */
-// Asserting the splitter is only worth anything while the workflow is the thing
-// calling it.
-assert(/node\s+tools\/ci_shards\.js/.test(body),
-  "tests.yml still pipes its glob list through tools/ci_shards.js to pick a shard");
+/* --- the shards partition the corpus tier --- */
+// Asserting the splitter is only worth anything while the workflows are the thing calling it, for parts it knows.
+const asked = (f) => [...undecorated(read(f)).matchAll(/node tools\/ci_shards\.js "\$SHARD" "\$SHARDS" (\S+) > /g)].map((m) => m[1]);
+const chosen = (f) => [...undecorated(read(f)).matchAll(/\bpart=(\w+)/g)].map((m) => m[1]);
+assert(asked("tests.yml").join() === "early,late,$part" && asked("fast-tests.yml").join() === "$part" &&
+  ["tests.yml", "fast-tests.yml"].every((f) => chosen(f).join() === "fast,alone,all") && [...asked("tests.yml").slice(0, 2), ...chosen("tests.yml")].every((p) => PARTS[p]),
+  "the workflows ask tools/ci_shards.js for their shards: the corpus tier's two parts, and the fast tier's");
 // The corpus tier's matrix: the `test` job, not the fast or pages jobs' own.
 const testJob = body.slice(body.search(/^ {2}test:$/m));
 const shardList = testJob.match(/^\s*shard:\s*\[([^\]]*)\]/m);
@@ -212,8 +208,7 @@ assert(shardIds.join(",") === shardIds.map((_, i) => String(i)).join(","),
   `index alongside strategy.job-total: ${shardIds.join(",")}`);
 
 if (shardIds.length >= 2) {
-  // The corpus tier: every entry point that neither the fast tier nor the smoke job runs.
-  const files = entryPoints.filter((f) => !fastSeen.has(f) && !left.includes(f));
+  const files = tier.corpus;
   // A shard that builds no index has a part of the puzzles (tools/part_checkout.py), and runs only what says which it reads.
   const { reads, groups } = partReads();
   assert(groups.length === shardIds.length - LATE_SHARDS, `tests/part_puzzles.txt has ${groups.length} groups for ${shardIds.length - LATE_SHARDS} shards`);
@@ -242,13 +237,13 @@ if (shardIds.length >= 2) {
   // be cut in that many: tests/_slices.py runs a fenced part only in the slice its number names.
   const want = files.flatMap((f) => (SLICED[f] ? Array.from({ length: SLICED[f] }, (_, i) => `${f} ${i}/${SLICED[f]}`) : [f]));
   want.forEach((f) => assert(seen.has(f),
-    `${f} is matched by the globs but lands in no shard, so it runs nowhere`));
+    `${f} is of the corpus tier but lands in no shard, so it runs nowhere`));
   assert(placed.length === want.length,
-    `the shards hold ${placed.length} scripts and slices and the globs matched ${want.length}`);
+    `the shards hold ${placed.length} scripts and slices and the tier has ${want.length}`);
   Object.entries(SLICED).forEach(([f, n]) => {
     const own = fs.readFileSync(path.join(ROOT, f), "utf8")
       .match(f.endsWith(".js") ? /require\("\.\/_slices\.js"\)\.parts\((\d+)\)/ : f.endsWith(".sh") ? /^parts (\d+)\b/m : /_slices\.start\(__file__, globals\(\)(?:, slices=(\d+))?(?:, deal="\w+")?\)/);
-    assert((files.includes(f) || fastSeen.has(f)) && own && Number(own[1] || 3) === n,
+    assert((files.includes(f) || fastTier.includes(f)) && own && Number(own[1] || 3) === n,
       `tools/ci_shards.js deals ${f} in ${n} slices, and the script cuts itself in ${own && (own[1] || 3)}`);
   });
   // What drives a real Chrome is on shard 0, the one shard that fetches it (tools/arm_chrome.sh).
