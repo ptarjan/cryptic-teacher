@@ -463,11 +463,11 @@ def alarms(log, start, minutes, *first, pool=None):
         got += log.feed(NO_CLOUD, T + 60 * at + 1)
         got += log.feed(pool or "sync: tree at x", T + 60 * at + 2)
     return [x for x in got if "starved:" in x or "in flight against" in x]
-def busy(flights=14):
-    """A burn 20 minutes into a width of 14 with the cloud idle and 6 puzzles waiting for it."""
+def busy(flights=14, minutes=20):
+    """A burn `minutes` into a width of 14 with the cloud idle and 6 puzzles waiting for it."""
     log = B.Log()
     log.feed(WIDTH, T)
-    for at in range(0, 21, 5):
+    for at in range(0, minutes + 1, 5):
         log.feed(NO_CLOUD, T + 60 * at + 1)
         log.feed(AT_14.format(n=flights), T + 60 * at + 2)
     return log
@@ -475,21 +475,27 @@ for name, nap in (("overnight", OVERNIGHT), ("on pace", ON_PACE)):
     check(alarms(busy(), 25, 45, AT_0.format(n=0), nap), [], f"{name} hold: an idle cloud is no alarm")
 QUOTA_0 = "width 0 (cap: memory 4, cpu 3, load 3, quota pace 0, overnight 0) · weekly 80% now, 20h to its reset"
 check(alarms(busy(), 25, 45, QUOTA_0, AT_0.format(n=3)), [], "a hold with runs still in flight, no nap line yet")
-check(alarms(busy(flights=3), 21, 25, QUOTA_0), [], "nor is the pool short between the hold's width and pool lines")
+check(alarms(busy(flights=3, minutes=10), 11, 25, QUOTA_0), [], "nor is the pool short between the hold's width and pool lines")
 # This machine's own width 0 leaves the cloud lane going: an idle cloud with puzzles waiting is still a fault.
 MEMORY_0 = "width 0 (cap: memory 0, cpu 3, load 3, quota pace 9) · weekly 80% now, 20h to its reset"
 CLOSED = "--- paused: outside this machine's hours, hand requests aside; the cloud lane goes on ---"
+held = alarms(busy(), 25, 30, AT_0.format(n=0), OVERNIGHT)
 for name, lines in (("memory", (MEMORY_0,)), ("closed hours", (MEMORY_0, CLOSED))):
     got = alarms(busy(), 25, 30, *lines, AT_0.format(n=0))
-    check(["the cloud ran 0.0 of 6.0" in x for x in got], [True], f"width 0 for {name}: the idle cloud alarms")
+    check((held, ["the cloud ran 0.0 of 6.0" in x for x in got]), ([], [True]),
+          f"width 0 for {name}, unlike a hold: the idle cloud alarms")
 def lifted(minutes):
     """40 minutes of overnight hold, then `minutes` at a width of 14 with nothing going anywhere."""
     log = busy()
     during = alarms(log, 25, 40, AT_0.format(n=0), OVERNIGHT)
-    return during, alarms(log, 70, minutes, "width 14 (cap: memory 14, quota pace 20)", AT_14.format(n=0),
-                          pool=AT_14.format(n=0))
-check([x for x in lifted(25)[1] if "starved:" in x], [], "under 30 minutes after a hold is not yet starved")
-check(lifted(25)[0], [], "and the hold itself was quiet")
-check(len([x for x in lifted(35)[1] if "starved:" in x]), 1, "30 minutes idle after a hold is starved")
+    after = alarms(log, 70, minutes, "width 14 (cap: memory 14, quota pace 20)", AT_14.format(n=0),
+                   pool=AT_14.format(n=0))
+    return [x for x in during if "starved:" in x], len([x for x in after if "starved:" in x])
+check(lifted(25), ([], 0), "a hold is quiet, and under 30 minutes after it is not yet starved")
+check(lifted(35), ([], 1), "a hold is quiet, and 30 minutes idle after it is starved")
+# The planner's own reasons: the chosen ones are holds, the machine's are not.
+import prereset_plan
+check([prereset_plan.held_by_plan(why) for _, why in prereset_plan.WHY_CASES if why],
+      [True, False, False, False, True], "which of the planner's reasons for width 0 are holds")
 
 sys.exit(1 if fails else 0)
