@@ -92,14 +92,14 @@ const listing = () => listed || (listed = T.FULL
     + "which promises a ladder that can never be written");
 
   // The static page makes the same promise to the same reader.
-  const seo = fs.readFileSync(path.join(ROOT, "tools", "build_seo_pages.py"), "utf8");
+  const seo = require("../builder_src").read(ROOT);
   assert(/\["clue"\]\.get\("missing"\)/.test(seo),
-    "tools/build_seo_pages.py reads clue.missing — the puzzle page has to tell a blank "
+    "the page builder reads clue.missing — the puzzle page has to tell a blank "
     + "clue apart from an unwritten one, same as app.js");
 
   // Both renderers, and the re-fetch that would otherwise drop the note.
   const fetcher = fs.readFileSync(path.join(ROOT, "tools", "fetch_puzzle.py"), "utf8");
-  ["app.js", "tools/build_seo_pages.py", "tools/fetch_puzzle.py"].forEach((f, i) => {
+  ["app.js", "the page builder", "tools/fetch_puzzle.py"].forEach((f, i) => {
     assert(/missingNote/.test([src, seo, fetcher][i]),
       `${f} drops clue.missingNote — a blank clue still has a reason it gives its `
       + "answer, and only a person can write it, so nothing may silently discard it");

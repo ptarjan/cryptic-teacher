@@ -758,7 +758,7 @@ existing annotation:
   `<link rel=canonical>`, `og:url`, `og:image`, the JSON-LD, `sitemap.xml`,
   `robots.txt`, `CNAME`, `sync/wrangler.toml` and several tools (grep for the
   host). If it ever moves, they all change together. In
-  `tools/build_seo_pages.py` it is `BASE`.
+  `tools/page_html.py` it is `BASE`.
 - **A puzzle's id is its series and its number**: `cryptic-30089`,
   `everyman-4165`. Every paper numbers from its own 1, so a number alone would
   eventually collide across papers.
@@ -791,7 +791,7 @@ existing annotation:
     otherwise the homepage.
   - A reload of `/puzzles/<id>/` in a tab that was solving goes back into the
     app. The app sets a `sessionStorage` flag, and the page's `<head>`
-    (`app_return` in `tools/build_seo_pages.py`) redirects a flagged load to
+    (`app_return` in `tools/page_puzzle.py`) redirects a flagged load to
     `?p=<id>&c=<ref>`. Crawlers and fresh visitors have no flag and get the
     static page.
   - **Only when the reader chose.** Booting on the remembered puzzle is not a
@@ -808,7 +808,8 @@ existing annotation:
   - Every URL the app builds is resolved against the canonical homepage
     (`at()` in `app.js`), never against the address bar, because the address
     bar may be `/puzzles/<id>/`.
-- **Generated links have one joiner.** In `tools/build_seo_pages.py`,
+- **Generated links have one joiner.** In the page builder
+  (`tools/build_seo_pages.py` runs it, the pages are in `tools/page_*.py`),
   `site_url()` is the only function that joins a path to `BASE`, and both
   `breadcrumb_ld()` and `masthead()` go through it. `assert_no_root_relative()`
   fails the build on any `href="/…"` or `src="/…"`. Links are absolute
@@ -818,7 +819,7 @@ existing annotation:
   paper on a puzzle page is right. Doing it in a site title, meta description
   or heading is a claim about the whole collection. The archive page's title and
   description are derived from the publishers present (`papers()` in
-  `tools/build_seo_pages.py`). `assert_names_all_papers()` checks the
+  `tools/page_rows.py`). `assert_names_all_papers()` checks the
   hand-written homepage `<head>` against the same list and fails the build.
   Where a stable phrase is wanted, prefer "broadsheet".
 - **The Guardian publishes six cryptics a week, Monday to Saturday.** There is
@@ -862,7 +863,7 @@ changing a file's bytes means changing its URL.**
 
 - Every static file a page references carries `?v=<content hash>`: CSS, JS,
   `og.png` and the icons.
-  - `asset()` in `tools/build_seo_pages.py` stamps generated pages.
+  - `asset()` in `tools/page_html.py` stamps generated pages.
   - `tools/stamp_assets.py` stamps the hand-written homepage.
   - Puzzle files use the `v` field in `puzzles/index.json`.
   - `python3 tools/stamp_assets.py --check` sweeps every page and exits 1 on a

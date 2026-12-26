@@ -19,13 +19,13 @@ its checks say so. A page is reused when all of these are what they were:
     or docstring mentions is not read. A name built at run time would be
     missed; the reached code builds only per-page ones (a puzzle's own file,
     its blog facts, its card), which page_key covers;
-  - the page's own inputs, which build_seo_pages.page_key() lists: its
+  - the page's own inputs, which page_reuse.page_key() lists: its
     puzzle file's git blob id (blob_id()), the hash of the puzzle as the solver's view of it
     gives it (the index row's "pageView": the solver's code is not in the
     build-wide key, only what it made of this puzzle, so a solver commit
     re-renders the pages whose view it changed), its blog-facts sidecar's
     blob id, the part of its index row
-    the page prints (build_seo_pages.page_row()), its pager
+    the page prints (page_puzzle.page_row()), its pager
     neighbours and whether its card is on disk;
   - every stamped asset URL the render asked for (asset(): the card's ?v=,
     the stylesheet's), recomputed and compared before reuse;
@@ -49,7 +49,7 @@ time for the few hundred whose text moved:
   - indicators.json (PER_ENTRY): a page's HTML does not read it; only the
     /indicators/ candidates matched against it do, and a stored page keeps
     its candidates unmatched with the lexicon's hash, so a moved lexicon
-    re-matches them (build_seo_pages.indicator_found) without a render.
+    re-matches them (page_lexicon.indicator_found) without a render.
 
 A stale or missing store is never wrong, only slow. Each run rewrites the
 store with exactly this run's pages, so it does not grow.
@@ -80,12 +80,13 @@ NOT_GLOBAL = ("docs/", "tools/data/blog_facts/")
 #: Data the stored entry itself is checked against (see the docstring).
 PER_ENTRY = {"tools/data/lexicons/indicators.json"}
 #: A table keyed "puzzle id/entry id": wordplay.slipped_run reads it, but a
-#: page's key holds its own puzzle's rows (build_seo_pages.setter_rows), so a
+#: page's key holds its own puzzle's rows (page_reuse.setter_rows), so a
 #: row filed for another puzzle (a burn commit, ~10 a day) re-renders nothing.
 PER_PUZZLE = {"tools/data/setter_error.json"}
 NOT_GLOBAL_FILES = {"index.html"} | PER_ENTRY | PER_PUZZLE
-#: Where a puzzle page's code starts, in build_seo_pages: what outputs() runs
-#: per page in its workers, and the list and pager those pages are made from.
+#: Where a puzzle page's code starts, as names in build_seo_pages (which imports
+#: each from its tools/page_*.py; code_reach follows the import): what outputs()
+#: runs per page in its workers, and the list and pager those pages are made from.
 #: render_page is the page-writing half of puzzle_page_job: the job's reuse, timing and
 #: bookkeeping are not fingerprinted. write_output asserts on every page it writes, so a new
 #: assertion must run on all of them; restamp rewrites a reused page.
@@ -95,7 +96,7 @@ ROOTS = ("render_page", "write_output", "restamp", "page_key", "puzzles", "serie
 OPAQUE = ("stamp_assets.asset_url", "annotation.abbreviation_pairs",
           # The solver: a page is made from what it printed of these, whose
           # output the index row hashes (fetch_puzzle.index_row's "pageView",
-          # build_seo_pages.page_key), so a solver commit moves the hash of the
+          # page_reuse.page_key), so a solver commit moves the hash of the
           # puzzles it changed and no other page's key. annotation.whole_answer
           # and whole_anagram are called by the page itself and stay code.
           "fetch_puzzle.read_puzzle_view", "fetch_puzzle.with_blog_facts", "annotation.view_puzzle",
@@ -103,15 +104,15 @@ OPAQUE = ("stamp_assets.asset_url", "annotation.abbreviation_pairs",
           # that stores them, whose edits re-rendered every page twice on 2026-12-10.
           "provenance.unverified",
           # Matched again, not rendered again, when its code moves (the stored
-          # lexicon hash, build_seo_pages.indicator_lexicon_hash).
+          # lexicon hash, page_lexicon.indicator_lexicon_hash).
           "indicator_keys.clue_pairs",
-          # The machine that hashes clue_pairs' code (build_seo_pages.indicator_lexicon_hash):
+          # The machine that hashes clue_pairs' code (page_lexicon.indicator_lexicon_hash):
           # its edits (a faster parse, a memo) change how the hash is found, never a page; what
           # it hashes is compared per stored page above. In the fingerprint, one such edit
           # (a67681bfb9) re-rendered all 74k pages: 887 s instead of 61.
           "code_reach.key",
           # Laps of render timing inside render_page: they time a page, never change it.
-          "build_seo_pages._lap",
+          "page_reuse._lap",
           # The row machinery behind puzzles(): its code moves rows, not pages.
           "row_cache.cached_map", "puzzle_integrity", "budget", "unit_more")
 #: A file name (the last part of a path) in a string constant, as ast.dump
@@ -123,9 +124,9 @@ NAMED = re.compile(r"Constant\(value='(?:[^'\\]*/)?([\w.\-]+\.(?:json|tsv|txt|md
 #: app.js's comments or its browser code leaves every page reusable.
 DERIVED = {"app.js", *app_src.FILES}
 TOOLS_PY = re.compile(r"tools/[^/]+\.py")
-#: Files a puzzle page only links, by a stamped URL (build_seo_pages.asset()):
+#: Files a puzzle page only links, by a stamped URL (page_html.asset()):
 #: the page is made from the URL, which each stored entry records and
-#: build_seo_pages.reuse_page() compares and rewrites, never from the file's
+#: page_reuse.reuse_page() compares and rewrites, never from the file's
 #: bytes. So they are not in the build-wide key: a stylesheet edit re-stamps
 #: the stored pages in place instead of rendering all of them again.
 LINKED_ONLY = {"style.css", "reader.js", "analytics.js", "appnav.js", "landing.js", "og.png",
@@ -249,7 +250,7 @@ def load():
 
 def by_other_code(fp, env=os.environ):
     """Whether the restored store was made under another page fingerprint than `fp`: then none of its
-    keys can be a page's of this build (build_seo_pages.page_key hashes the fingerprint first), and
+    keys can be a page's of this build (page_reuse.page_key hashes the fingerprint first), and
     asking page by page is ~20 s spent on a known no. PAGE_STORE_MATCHED is the restored cache's key,
     which names the fingerprint; unset (a local build), the pages are asked."""
     matched = env.get("PAGE_STORE_MATCHED", "")

@@ -168,10 +168,10 @@ for (const [name, src] of [["app.js", app], ["landing.js", landing]]) {
   const html = read("index.html");
   const r = html.indexOf('<script src="reader.js"></script>'), a = html.indexOf('<script src="analytics.js"></script>');
   assert(r >= 0 && a > r, "index.html loads reader.js before analytics.js");
-  const seo = read("tools/build_seo_pages.py");
+  const seo = require("../tools/builder_src").read(ROOT);
   const loads = seo.split('asset("analytics.js")').length - 1;
   const pairs = (seo.match(/asset\("reader\.js"\)\}"><\/script>(\\n'\n\s*\+ f'|\n)<script src="\{asset\("analytics\.js"\)/g) || []).length;
-  assert(loads > 0 && pairs === loads, `every page tools/build_seo_pages.py writes loads reader.js just before analytics.js (${pairs} of ${loads})`);
+  assert(loads > 0 && pairs === loads, `every page the builder writes loads reader.js just before analytics.js (${pairs} of ${loads})`);
 }
 
 if (fails.length) { console.error(fails.join("\n")); process.exit(1); }

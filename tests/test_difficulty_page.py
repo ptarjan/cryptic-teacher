@@ -19,6 +19,7 @@ import _path  # puts tools/ on sys.path
 import build_seo_pages as B
 import difficulty as D
 import difficulty_check as C
+import page_ratings
 
 tmp = Path(tempfile.mkdtemp())
 got = {}
@@ -46,9 +47,9 @@ try:
     page = B.difficulty_page(idx)
     got["STALE"] = "+0.12" not in page and "0.32" not in page and "re-measured" in page
 
-    tpl = B.DIFFICULTY_TEMPLATE.read_text(encoding="utf-8")
-    B.DIFFICULTY_TEMPLATE = tmp / "page.html"
-    B.DIFFICULTY_TEMPLATE.write_text(re.sub(r"<!-- component: clue_count .*", "", tpl, flags=re.S))
+    tpl = page_ratings.DIFFICULTY_TEMPLATE.read_text(encoding="utf-8")
+    page_ratings.DIFFICULTY_TEMPLATE = tmp / "page.html"
+    page_ratings.DIFFICULTY_TEMPLATE.write_text(re.sub(r"<!-- component: clue_count .*", "", tpl, flags=re.S))
     try:
         B.difficulty_page(idx)
         got["MISSING"] = False

@@ -12,6 +12,7 @@ os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import sys
 from pathlib import Path
 import _path  # puts tools/ on sys.path
+import builder_src
 import page_cache as pc
 
 src = open("tools/build_seo_pages.py", encoding="utf-8").read()
@@ -49,8 +50,11 @@ def moved(label, got):
         sys.exit(f"test_page_cache: {label}: reuses stale pages")
 
 def edit(old, new):
-    assert src.count(old) == 1, f"test_page_cache: {old!r} is not in build_seo_pages.py once"
-    return {"build_seo_pages": src.replace(old, new)}
+    """The builder module that holds `old`, with it replaced."""
+    texts = {f.stem: f.read_text(encoding="utf-8") for f in builder_src.files(".")}
+    held = [m for m, text in texts.items() for _ in range(text.count(old))]
+    assert len(held) == 1, f"test_page_cache: {old!r} is in the page builder {len(held)} times, not once"
+    return {held[0]: texts[held[0]].replace(old, new)}
 
 same("the same tree twice", pc.fingerprint())
 same("a comment", fp({"build_seo_pages": src + "\n# a comment\n"}))
@@ -123,6 +127,11 @@ same("setter_error.json, keyed per puzzle in page_key", fp(blob_of={"tools/data/
 same("the homepage, restamped by every reindex", fp(blob_of={"index.html": Z}))
 
 code = pc.reached()
+# A root or an OPAQUE name that names nothing drops out silently, and its pages stop updating.
+gone = sorted(set(pc.ROOTS) - {name for _, name in code})
+assert not gone, f"test_page_cache: ROOTS that reach nothing: {gone}"
+gone = [o for o in pc.OPAQUE if o.startswith("page_") and not hasattr(__import__(o.split(".")[0]), o.split(".")[1])]
+assert not gone, f"test_page_cache: OPAQUE names nothing: {gone}"
 left = sorted(k for k in code if k[0] == "code_reach")
 assert not left, f"test_page_cache: code_reach is in the page fingerprint again: {left[:3]}"
 paths =["tools/data/lexicons/indicators.json", "style.css", "index.html", "docs/indicators.json",
@@ -138,6 +147,8 @@ assert got == ["tools/data/clue_types.json"], f"test_page_cache: inputs {got}"
 # page_row(), and the reused page's showcase facts take the row's fresh.
 import copy
 import build_seo_pages as B
+import page_lexicon
+import page_reuse as R  # where the render, the reuse check and the restamp look their globals up
 import showcase
 from pathlib import Path
 
@@ -149,11 +160,11 @@ puz = {"id": "cryptic-30000", "number": 30000, "series": "cryptic", "date": "202
 pf = Path("tests/test_page_cache.py")
 
 def key(r):
-    B._PAGES = [(pf, {"id": row["id"], "series": "cryptic"})], [(None, None)], {row["id"]: r}, True, "fp", {}
+    R._PAGES = [(pf, {"id": row["id"], "series": "cryptic"})], [(None, None)], {row["id"]: r}, True, "fp", {}
     try:
         return B.page_key(0)
     finally:
-        B._PAGES = None
+        R._PAGES = None
 
 def changed(**edits):
     r = copy.deepcopy(row)
@@ -187,12 +198,12 @@ if key(changed(pageView="view0")) != k0:
 # puzzle's rows, so a row filed for another puzzle (a burn commit) moves no key.
 import json
 import tempfile
-real_root = B.ROOT
+real_root = R.ROOT
 with tempfile.TemporaryDirectory() as tmp:
     (Path(tmp) / "tools/data").mkdir(parents=True)
     table = Path(tmp) / "tools/data/setter_error.json"
     rows = {"cryptic-30000/1-across": ["a", "b", "why"], "cryptic-30001/2-down": ["c", "d", "why"]}
-    B.ROOT, B._SETTER_ROWS = Path(tmp), (None, {})
+    R.ROOT, R._SETTER_ROWS = Path(tmp), (None, {})
     try:
         def keyed(rs):
             table.write_text(json.dumps(rs), encoding="utf-8")
@@ -205,7 +216,7 @@ with tempfile.TemporaryDirectory() as tmp:
         if keyed(mine) == base:
             sys.exit("test_page_cache: this puzzle's setter_error row did not move its key")
     finally:
-        B.ROOT, B._SETTER_ROWS = real_root, (None, {})
+        R.ROOT, R._SETTER_ROWS = real_root, (None, {})
 
 # A stored page keeps its indicator candidates unmatched: matched against a
 # moved lexicon they give what a fresh render's clue_indicators() would.
@@ -214,45 +225,45 @@ ipuz = {"id": "cryptic-30000", "number": 30000, "series": "cryptic", "date": "20
             "indicators": [{"text": "wildly", "for": "anagram"}, {"text": "about", "for": "container"}]}}]}
 ipage = 'id="1-across"'
 cands = B.indicator_candidates(ipuz, ipage)
-real = B.indicator_lexicon
+real = page_lexicon.indicator_lexicon
 for lex in ({"anagram": {"WILDLY": 3}}, {"anagram": {"WILD": 1}, "container": {"ABOUT": 9}}, {}):
-    B.indicator_lexicon = lambda lex=lex: lex
+    page_lexicon.indicator_lexicon = lambda lex=lex: lex
     try:
         want = {}
         B.clue_indicators(want, ipuz, ipage)
     finally:
-        B.indicator_lexicon = real
+        page_lexicon.indicator_lexicon = real
     if B.indicator_found(cands, lexicon=lex) != want:
         sys.exit(f"test_page_cache: re-matched candidates under {lex} are not a fresh render's")
 if not B.indicator_found(cands, lexicon={"anagram": {"WILDLY": 3}}):
     sys.exit("test_page_cache: the candidates matched nothing")
 # A worker matches a moved entry's candidates again (rematched) and the parent
 # puts them in its result and its entry; an unmoved entry's stand as stored.
-B.indicator_lexicon = lambda: {"anagram": {"WILDLY": 3}}
+page_lexicon.indicator_lexicon = lambda: {"anagram": {"WILDLY": 3}}
 try:
     now = B.indicator_lexicon_hash()
     entry = lambda lex: ((), "digest", {}, cands, lex, {"stored": 1}, {"tags": []}, ())
-    B._PAGES = [(pf, {"id": "cryptic-30000"})], [(None, None)], {}, True, "fp", {"moved": entry("old"), "same": entry(now)}
+    R._PAGES = [(pf, {"id": "cryptic-30000"})], [(None, None)], {}, True, "fp", {"moved": entry("old"), "same": entry(now)}
     want = B.indicator_found(cands)
     for k, found in (("moved", want), ("same", {"stored": 1})):
         got = B.reused_from_store(0, k, B.rematched(k))
         if got[3] != found or got[5][1][5] != found or got[5][1][4] != now:
             sys.exit(f"test_page_cache: the {k} entry's indicators are {got[3]}, not {found}")
     # A build that waits for its index matches the moved entries meanwhile, and only those.
-    B.match_ahead(B._PAGES[5])
+    B.match_ahead(R._PAGES[5])
     if B._MATCHED != {"moved": want}:
         sys.exit(f"test_page_cache: matched ahead {B._MATCHED}, not the moved entry's {want}")
 finally:
     B._MATCHED.clear()
-    B.indicator_lexicon, B._PAGES = real, None
+    page_lexicon.indicator_lexicon, R._PAGES = real, None
 # /indicators/ lists only words with an example clue to click.
-real_roles = B.role_lexicon
-B.indicator_lexicon = lambda: {"anagram": {"WILDLY": 3, "NOVEL": 2}}
-B.role_lexicon = lambda: {}
+real_roles = page_lexicon.role_lexicon
+page_lexicon.indicator_lexicon = lambda: {"anagram": {"WILDLY": 3, "NOVEL": 2}}
+page_lexicon.role_lexicon = lambda: {}
 try:
     ipg = B.indicators_page({("anagram", "WILDLY"): ((), "cryptic-30000", "1-across")})
 finally:
-    B.indicator_lexicon, B.role_lexicon = real, real_roles
+    page_lexicon.indicator_lexicon, page_lexicon.role_lexicon = real, real_roles
 if "wildly" not in ipg or "novel" in ipg:
     sys.exit("test_page_cache: /indicators/ lists a word with no example clue")
 
@@ -265,17 +276,17 @@ if showcase.with_meta(showcase.file_facts(puz), fresh) != showcase.facts(puz, fr
 # the new ones and nothing else changes.
 import tempfile
 stamps = {"style.css": "11111111", "og/x-1.png": "22222222"}
-real_asset = B._asset
-B._asset = lambda rel: f"{B.BASE}/{rel}?v={stamps[rel]}"
+real_asset = R._asset
+R._asset = lambda rel: f"{B.BASE}/{rel}?v={stamps[rel]}"
 try:
     def render():
         return B.relative_links(
-            f'<link href="{B._asset("style.css")}"><meta property="og:image" content="{B._asset("og/x-1.png")}">\n'
-            f'<script>{{"image": "{B._asset("og/x-1.png")}"}}</script>', B.PUZZLE_ROOT)
+            f'<link href="{R._asset("style.css")}"><meta property="og:image" content="{R._asset("og/x-1.png")}">\n'
+            f'<script>{{"image": "{R._asset("og/x-1.png")}"}}</script>', B.PUZZLE_ROOT)
     old_text = render()
-    asked = [(rel, B._asset(rel)) for rel in sorted(stamps)]
+    asked = [(rel, R._asset(rel)) for rel in sorted(stamps)]
     stamps = {"style.css": "33333333", "og/x-1.png": "22222222"}
-    moved = [(rel, url) for rel, url in asked if B._asset(rel) != url]
+    moved = [(rel, url) for rel, url in asked if R._asset(rel) != url]
     assert [rel for rel, _ in moved] == ["style.css"], moved
     with tempfile.TemporaryDirectory() as d:
         f = Path(d) / "index.html"
@@ -286,5 +297,5 @@ try:
         if B.restamp(f, moved, False) is not None:
             sys.exit("test_page_cache: a page lacking the old stamp was restamped")
 finally:
-    B._asset = real_asset
+    R._asset = real_asset
 print("test_page_cache: all passed")

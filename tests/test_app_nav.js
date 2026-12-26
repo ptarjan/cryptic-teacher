@@ -172,9 +172,9 @@ assert(run({ last: null }).tab("puzzle").href === ORIGIN + "/", "with no ct:last
   const headPart = index.slice(0, index.indexOf("</head>"));
   assert(/<script src="appnav\.js(\?v=[0-9a-f]+)?" data-app><\/script>/.test(headPart),
     "index.html loads appnav.js with data-app in its <head>");
-  const seo = fs.readFileSync(path.join(ROOT, "tools/build_seo_pages.py"), "utf8");
+  const seo = require("../tools/builder_src").read(ROOT);
   const n = (seo.match(/<script src="\{asset\("appnav\.js"\)\}"><\/script>/g) || []).length;
-  assert(n >= 2, `tools/build_seo_pages.py loads appnav.js in head() and the which-paper page (found ${n})`);
+  assert(n >= 2, `the page builder loads appnav.js in head() and the which-paper page (found ${n})`);
   assert(!/defer|async/.test((seo.match(/.*asset\("appnav\.js"\).*/g) || []).join("")),
     "appnav.js is not deferred: html.standalone must be set before the first paint");
   const appJs = require("../tools/app_src").read(ROOT);
@@ -185,8 +185,8 @@ assert(run({ last: null }).tab("puzzle").href === ORIGIN + "/", "with no ct:last
 // Opening as a real app, and feeling like one.
 {
   const idx = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
-  const seo = fs.readFileSync(path.join(ROOT, "tools/build_seo_pages.py"), "utf8");
-  for (const [name, src] of [["index.html", idx], ["build_seo_pages.py head()", seo]]) {
+  const seo = require("../tools/builder_src").read(ROOT);
+  for (const [name, src] of [["index.html", idx], ["page_html.py head()", seo]]) {
     assert(/<link rel="manifest" href="[^"]*site\.webmanifest">/.test(src), `${name} links the manifest: a page without one is outside the installed app`);
     assert(/<meta name="apple-mobile-web-app-capable" content="yes">/.test(src), `${name} sets apple-mobile-web-app-capable`);
     assert(/<meta name="mobile-web-app-capable" content="yes">/.test(src), `${name} sets mobile-web-app-capable`);
@@ -196,7 +196,7 @@ assert(run({ last: null }).tab("puzzle").href === ORIGIN + "/", "with no ct:last
     assert(/<meta name="viewport" content="[^"]*viewport-fit=cover/.test(src), `${name} sets viewport-fit=cover`);
   }
   assert(!/<meta name="viewport" content="(?![^"]*viewport-fit=cover)/.test(seo),
-    "every viewport tools/build_seo_pages.py writes has viewport-fit=cover, the same as the app's");
+    "every viewport the page builder writes has viewport-fit=cover, the same as the app's");
   const man = JSON.parse(fs.readFileSync(path.join(ROOT, "site.webmanifest"), "utf8"));
   assert(man.display === "standalone" && man.start_url === "./" && man.scope === "./", "manifest is standalone, start_url and scope the site root");
   const css = fs.readFileSync(path.join(ROOT, "style.css"), "utf8");

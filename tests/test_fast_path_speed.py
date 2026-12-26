@@ -13,6 +13,7 @@ os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import _path  # puts tools/ on sys.path
 import build_seo_pages as b
 import page_cache
+import page_reuse
 import puzzle_paths
 import stage_site
 
@@ -66,14 +67,14 @@ assert other("c" * 64, env), "a store of another fingerprint: no key of it is a 
 assert not other(fp, env), "the store of this fingerprint is asked page by page"
 assert not other(fp, {}) and not other(None, env), "nothing said of the store, or no fingerprint: asked"
 asked = []
-kept_verdict, b.reuse_verdict = b.reuse_verdict, lambda i: asked.append(i)
+kept_verdict, page_reuse.reuse_verdict = page_reuse.reuse_verdict, lambda i: asked.append(i)
 try:
     assert b.reuse_first(3, none_can=True) == ({}, [0, 1, 2]), "every page is left to carry or render"
 finally:
-    b.reuse_verdict = kept_verdict
+    page_reuse.reuse_verdict = kept_verdict
 assert asked == [0], "one page is asked, for the tables the workers share, and no other"
 # none_current(): one entry whose every asset is as it was asked for is enough to ask the pages.
-kept_asset, b._asset = b._asset, lambda rel: f"{rel}?v=2"
+kept_asset, page_reuse._asset = page_reuse._asset, lambda rel: f"{rel}?v=2"
 try:
     now, old = (("a.js", "a.js?v=2"),), (("a.js", "a.js?v=2"), ("b.css", "b.css?v=1"))
     assert b.none_current({"k": (old,), "l": (old,)}), "each entry holds a moved stamp"
@@ -82,9 +83,9 @@ try:
     assert b.none_current({}), "an empty store has no page to give"
     # Cards cut to their headers share one stamp, read once; whole cards are each asked.
     with tempfile.TemporaryDirectory() as d:
-        kept_root, b.ROOT = b.ROOT, Path(d)
+        kept_root, page_reuse.ROOT = page_reuse.ROOT, Path(d)
         read = []
-        b._asset = lambda rel: read.append(rel) or f"{rel}?v=2"
+        page_reuse._asset = lambda rel: read.append(rel) or f"{rel}?v=2"
         try:
             (Path(d) / "og").mkdir()
             cards = {i: ((("og/%d.png" % i, "og/%d.png?v=1" % i),),) for i in range(3)}
@@ -100,9 +101,9 @@ try:
                 assert b.none_current({9: ((("og/9.png", "og/9.png?v=1"),),), **cards}), "a card not on disk counts as moved"
                 assert "og/9.png" not in read and len(set(read)) == asked_of, f"{size}-byte cards: read {read}"
         finally:
-            b.ROOT = kept_root
+            page_reuse.ROOT = kept_root
 finally:
-    b._asset = kept_asset
+    page_reuse._asset = kept_asset
 
 # --- gzip_shim(): reads only a shim newer than its .gz.
 with tempfile.TemporaryDirectory() as d:

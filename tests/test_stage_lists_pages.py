@@ -10,10 +10,11 @@ import sys
 from pathlib import Path
 
 import _path  # puts tools/ on sys.path
+import builder_src
 import stage_site
 
 root = Path(__file__).resolve().parent.parent
-src = (root / "tools" / "build_seo_pages.py").read_text(encoding="utf-8")
+src = builder_src.read(root)
 pages = sorted(set(re.findall(r'yield ROOT / "(\w+)" / "index\.html"', src)))
 ignored = (root / ".gitignore").read_text(encoding="utf-8").split()
 bad = []

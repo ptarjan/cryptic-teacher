@@ -5,7 +5,7 @@ from pathlib import Path
 
 TOOLS = Path(__file__).resolve().parent.parent / "tools"
 #: Reused names that stood when this check was written: never add one, give the new value its own name.
-KNOWN = {("build_seo_pages.py", "INDICATOR_TYPES"), ("file_archive_org_puzzles.py", "CLUE_OPENING")}
+KNOWN = {("page_lexicon.py", "INDICATOR_TYPES"), ("file_archive_org_puzzles.py", "CLUE_OPENING")}
 
 
 def reused(source):

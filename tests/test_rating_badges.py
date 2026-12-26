@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # A difficulty or enjoyment label is drawn by ONE helper per language (rating_badge()
-# in tools/build_seo_pages.py, ratingBadge() in app-picker.js) and nowhere else, so the
+# in tools/page_badges.py, ratingBadge() in app-picker.js) and nowhere else, so the
 # pages and the app cannot drift; each label has one colour variable in style.css that
 # the badge, the charts' bars and their keys all read; and every label has a page.
 #
@@ -11,6 +11,7 @@ from pathlib import Path
 
 import _path  # puts tools/ on sys.path
 import build_seo_pages as B
+import builder_src
 import difficulty as D
 import enjoyment as E
 
@@ -18,7 +19,7 @@ root = Path(__file__).resolve().parent.parent
 got = {}
 literal = re.compile(r'class="[^"]*\bbadge (?:diff|joy)\b|badge (?:diff|joy)\b[^"]*"')
 
-got["PY_ONE_HELPER"] = not literal.search((root / "tools" / "build_seo_pages.py").read_text(encoding="utf-8"))
+got["PY_ONE_HELPER"] = not literal.search(builder_src.read(root))
 got["PAGES_USE_HELPER"] = not any(literal.search((root / "tools" / f).read_text(encoding="utf-8"))
                                   for f in ("enjoyment_page.html", "difficulty_page.html"))
 apps = {f.name: f.read_text(encoding="utf-8") for f in root.glob("web/app/*.js")}

@@ -96,7 +96,7 @@ result("LEGEND", all(B.BADGE_KEY in pg for pg in (page, today, listing))
 result("YEARSTRIP", listing.count('class="chart strip"') == 1)
 result("HUBLINK", all(B.hub_link() in pg and "All papers" not in pg for pg in (today, listing)))
 import pathlib, series as S
-src = pathlib.Path(B.__file__).read_text()
+src = __import__("builder_src").read(pathlib.Path(B.__file__).parent.parent)
 app = __import__("app_src").read(pathlib.Path(B.__file__).parent.parent)
 result("ONEWAY", src.count("def rating_badge(") == 1 and src.count('class="badge series"') == 1
       and src.count("harder than ") == 1

@@ -78,11 +78,11 @@ const { ROOT, appSrc, assert, builtPage, fs, onPages, path, readBuilt } = T;
   // what catches a stamp that has gone stale.
   // An asset only the generated puzzle pages load (landing.js) is referenced
   // from the page builder, not from index.html, so that source counts too.
-  const seoSrc = fs.readFileSync(path.join(ROOT, "tools/build_seo_pages.py"), "utf8");
+  const seoSrc = require("../builder_src").read(ROOT);
   let stampedHere = 0;
   stamped.filter((rel) => rel.endsWith(".js") || rel.endsWith(".css")).forEach((rel) => {
     assert(html.includes(`${rel}?v=`) || html.includes(`${rel}"`) || seoSrc.includes(`"${rel}"`),
-      `neither index.html nor tools/build_seo_pages.py still references ${rel}, which tools/stamp_assets.py stamps`);
+      `neither index.html nor the page builder still references ${rel}, which tools/stamp_assets.py stamps`);
     if (html.includes(`${rel}?v=`)) stampedHere++;
   });
 

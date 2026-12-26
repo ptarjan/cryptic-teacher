@@ -8,6 +8,7 @@ import _path  # puts tools/ on sys.path
 import re
 
 import build_seo_pages as B
+import page_puzzle
 from _check import detailed_got as check, fails
 
 ANSWER = "ZEPHYRS"
@@ -46,7 +47,7 @@ check("the definition stays visible", "Soft breezes" in outside)
 # The page-level text may not spell an answer in meta or og descriptions either.
 puz = {"id": "x-1", "series": "everyman", "number": 4172, "setter": None, "date": "2026-10-04",
        "name": "x", "entries": [entry, plain], "dimensions": {"cols": 15, "rows": 15}}
-B.site_card_alt = lambda: "A cryptic clue explained in three steps."  # the real one reads the corpus
+page_puzzle.site_card_alt =lambda: "A cryptic clue explained in three steps."  # the real one reads the corpus
 page = B.puzzle_page(puz, None, None, None)
 head = page.split("</head>")[0]
 check("no answer in the page's head (meta, og, JSON-LD)", ANSWER not in head and "CAT" not in head)

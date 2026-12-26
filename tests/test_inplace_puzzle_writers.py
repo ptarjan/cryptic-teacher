@@ -28,7 +28,7 @@ PUZZLE = re.compile(r"PUZZLES|PUZZLE_DIR|puzzle_files|puzzle_path\b|puzzle_paths
 OWN = {
     "archive_org_jumbo.py run": "--out, a folder of readings",
     "archive_org_listener.py run": "--out, a folder of readings",
-    "build_seo_pages.py reuse_page": "a page, generated and not tracked",
+    "page_reuse.py reuse_page": "a page, generated and not tracked",
     "fetch_puzzle.py retire_yielded_book": "the table of book twins, under tools/data/",
     "fetch_puzzle.py write_index": "puzzles/index.json, generated and not tracked",
     "fetch_telegraph.py bucket_puzzle": "the fetch cache",
