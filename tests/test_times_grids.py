@@ -560,6 +560,9 @@ place = lambda o: [(e["number"], e["direction"], e["answer"] == gone["answer"])
                    for e in T.place_orphans(TINY, dict(gappy, orphans=o))]
 print("PLACED", place([lost]), place([dict(lost, answer="Z" * len(gone["answer"]))]),
       place([dict(lost, after=2)]), place([lost, dict(lost)]))
+placed_row = {"placed": T.place_orphans(TINY, dict(gappy, orphans=[lost]))}
+once = dict(gappy, post_id=0, entries=T.answers(dict(gappy, post_id=0), placed_row))
+print("PLACED_ONCE", len(once["entries"]) - len(gappy["entries"]), T.answers(once, placed_row) == once["entries"])
 # Each correction goes into the shared table under blog -> post, beside the
 # blogger's original; one set there by reading the wordplay is kept; the
 # table keeps its one-line-per-post layout.
@@ -671,6 +674,7 @@ check('a typo no word fixes is refused strictly but blanked on a tolerant grid, 
 check('a fix a word determines is the same either way', 'True None', field('LENIENT_KEEPS_FIX'))
 check('a clue printed with no number goes to the light the grid leaves it, never where a crossing, '
       'its place in the list or a rival disagrees', "[(2, 'down', True)] [] [] []", field('PLACED'))
+check('a placed clue is published, and added only once', '1 True', field('PLACED_ONCE'))
 check('a grid with a light the post skipped is refused for its missing clue', 'True True', field('NO_CLUE'))
 check("corrections go in the shared table beside the blogger's original, wordplay ones kept", '1 KEPT T True unknown True georgeho bigdave44', field('TABLE'))
 check('a guessed continuation is split both ways, a placed one its own', "[[(8, 'down'), (17, 'down')]] [[(8, 'down'), (17, 'across')], [(8, 'down'), (17, 'down')]]", field('GUESSED'))

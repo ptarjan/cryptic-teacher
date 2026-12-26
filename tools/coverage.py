@@ -135,7 +135,8 @@ def _causes():
         "fetch_times_feed.py --file (--daily-series, --jumbo-series or --series-file for the others)", True, False)
     out[("times-feed", "not-in-feed")] = Cause(
         "tools/fetch_times_feed.py", "searched for in the Times feed and not there (QUICK_LOST), and the blog's "
-        "post prints no clue text: only the printed page's clues can file it", False, False)
+        "post prints no clue text; Cryptonite has all but one or two of its clues (listed there): "
+        "another source has to print those", False, False)
     out[("none", "no-source")] = Cause(
         "tools/first_issue.py", "no source we know prints it: find one (tools/first_issue.py SOURCES)", False, False)
     import file_blog_puzzles

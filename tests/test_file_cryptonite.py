@@ -53,6 +53,20 @@ def test_number_for():
     assert fc.number_for("telegraph", D(2002, 1, 5), anchors, printed)[1] == "date already held"
 
 
+def test_quick_rows():
+    # The Quick Cryptic's rows are kept apart from the daily's, and only on request.
+    day = 1476748800000   # 18 October 2016
+    row = lambda quick, paper: {"publisher": "Times", "sub_publisher": paper, "date": day, "number": "1",
+                                "orientation": "across", "clue": "c", "answer": "a", "quick": quick}
+    rows = [row(True, "The Times"), row(False, "The Times"), row(True, "The Sunday Times")]
+    import collections
+    groups, dated = fc.buckets(rows, collections.Counter(), quick=True)
+    assert dict(groups) == {("timesquick", D(2016, 10, 18)): rows[:1]}, groups
+    assert dated["timesquick"] == {D(2016, 10, 18)}
+    groups, _ = fc.buckets(rows, collections.Counter())
+    assert ("times", D(2016, 10, 18)) in groups and all(s != "timesquick" for s, _ in groups), groups
+
+
 def test_recase():
     caps = {"london": "London"}
     assert fc.recase("i hear london's rotten (5)", caps) == "I hear London's rotten (5)"
@@ -70,6 +84,7 @@ def test_mend_clue():
 
 
 if __name__ == "__main__":
+    test_quick_rows()
     test_mend_clue()
     test_place()
     test_number_for()

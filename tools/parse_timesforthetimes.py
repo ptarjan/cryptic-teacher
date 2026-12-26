@@ -867,6 +867,39 @@ def answer_words(printed):
                         for part in WORD_BREAK.split(printed)) if w]
 
 
+def typed_count(clue):
+    """The count of a clue whose enumeration ends in a stray mark ENUM does not
+    read, "(4,5).", as the enumeration it means; None if it has none."""
+    loose = LOOSE_ENUM.search(clue or "")
+    return re.sub(r"[.\s]+", ",", loose.group(1).strip()) if loose else None
+
+
+#: How many of a post's counted clues must have their answer in ordinary case
+#: on the next line for that to be the post's style, and what share of them.
+PLAIN_MIN, PLAIN_SHARE = 10, 0.5
+
+
+def answers_plain(rendered):
+    """Does this post print its answers in ordinary case, "appalti \u2013 APP...",
+    each on the line under its clue? Judged where the clue's own count proves
+    the answer (answer_by_enum)."""
+    counted = plain = 0
+    for clue, below in zip(rendered, rendered[1:]):
+        e = ENUM.search(clue)
+        if e:
+            counted += 1
+            plain += bool(plain_answer(below) and answer_by_enum(below, e.group(1)))
+    return plain >= PLAIN_MIN and plain >= PLAIN_SHARE * counted
+
+
+def plain_answer(line):
+    """The ordinary-case answer opening a line, up to its dash, or None."""
+    m = PLAIN_ANSWER.match(line.lstrip("\u2018\u2019\u201c'\""))
+    if not m or ENUM.search(line) or len(m.group(1).split()) > 4:
+        return None
+    return m.group(1).upper()
+
+
 def link_lights(match, direction):
     """The lights a linked head names, in the order the answer runs through them.
 
@@ -1132,6 +1165,7 @@ def read_entries(rendered, orphans=None):
     # their own (tls-1121's "16 & 6" under Across, "6 (See 16 Across)" under
     # Down): place_continuations turns the one by the other.
     guessed, pointers = set(), {}
+    plain_style = answers_plain(rendered)
 
     def flush(printed):
         nonlocal last, clue, enum
@@ -1356,6 +1390,14 @@ def read_entries(rendered, orphans=None):
                                           and not enum_fits(printed, enum)
                                           and not DASH_ENDED.match(ln))):
             printed = answer_by_enum(ln, enum) or answer_read_harder(ln, enum) or printed
+        if printed is None and clued and enum is None and clue and len(lights) == 1:
+            # "...sailors' bogy (4,5)." over "Davy Jones \u2013", or no count at
+            # all in a post whose answers are all in ordinary case.
+            count = typed_count(clue)
+            if count:
+                printed = answer_by_enum(ln, count)
+            elif plain_style and just_clued == CLUED_REACH - 1 and not WORDED_ENUM.search(clue):
+                printed = plain_answer(ln)
         if printed and lights is not None:
             flush(printed)
             lights, clue, enum = None, None, None

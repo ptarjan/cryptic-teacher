@@ -5,6 +5,7 @@
     python3 tools/file_cryptonite.py DATA_DIR --pilot 20         # a few of each gap
     python3 tools/file_cryptonite.py DATA_DIR                    # file every one that passes
     python3 tools/file_cryptonite.py DATA_DIR --validate         # check the rules on held puzzles
+    python3 tools/file_cryptonite.py DATA_DIR --quick            # the Times Quick Cryptic's gaps instead
     python3 tools/file_cryptonite.py DATA_DIR --download         # fetch the dataset into it
 
 DATA_DIR holds cryptonite-{train,val,test}.jsonl, unzipped from
@@ -20,7 +21,8 @@ all of this holds, else it is skipped and counted under the reason:
     a Sunday is the Sunday Telegraph and any other day the daily. A Times row
     labelled "" counts only where no labelled row shares its date (the blank
     label is mostly the Saturday Jumbo beside the daily). Quick-flagged rows are
-    dropped; a date whose remaining rows repeat a (number, direction) holds two
+    dropped (--quick takes only those labelled The Times, the Quick Cryptic,
+    into its 13x13 grid); a date whose remaining rows repeat a (number, direction) holds two
     cryptics (the Saturday Jumbo, or the Toughie beside the back-page puzzle),
     which numbering alone cannot share out, so it is skipped.
   * No puzzle held for that date, and none for the number it maps to.
@@ -73,6 +75,9 @@ ROOT = Path(__file__).resolve().parent.parent
 SERIES = ("telegraph", "sundaytel", "times", "sundaytimes")
 SUNDAY = {"sundaytel", "sundaytimes"}
 SIZE = 15
+#: The Times Quick Cryptic: its own series, quick-flagged in the dataset, on 13x13.
+QUICK = "timesquick"
+QUICK_SIZE = 13
 MAX_NODES = 3_000_000
 CAPITAL_SHARE = 0.9
 CAPITAL_MIN = 3
@@ -110,7 +115,7 @@ def _rows_file(data_dir):
     return cache
 
 
-def grouped(data_dir, skipped=None):
+def grouped(data_dir, skipped=None, quick=False):
     """buckets() of the whole dataset, one publisher at a time (memory is
     tight: a row's dict is built only for its publisher's turn). The one
     reading of the dataset every tool takes."""
@@ -120,7 +125,7 @@ def grouped(data_dir, skipped=None):
     skipped = collections.Counter() if skipped is None else skipped
     groups, dated = {}, collections.defaultdict(set)
     for pub in sorted({t[0] for t in tuples}):
-        got, days = buckets((dict(zip(FIELDS, t)) for t in tuples if t[0] == pub), skipped)
+        got, days = buckets((dict(zip(FIELDS, t)) for t in tuples if t[0] == pub), skipped, quick)
         groups.update(got)
         for series, ds in days.items():
             dated[series] |= ds
@@ -162,9 +167,18 @@ def download(data_dir):
     tmp.replace(data_dir / "cryptonite.zip")
 
 
-def buckets(rows, skipped):
+def buckets(rows, skipped, quick=False):
     """{(series, day): [rows]} of the non-quick rows, and every Cryptonite day
-    each series printed something on (dated)."""
+    each series printed something on (dated). With `quick`, the Times Quick
+    Cryptic's rows alone."""
+    if quick:
+        out, dated = collections.defaultdict(list), collections.defaultdict(set)
+        for r in rows:
+            if r["quick"] and r["sub_publisher"] == "The Times":
+                day = day_of(r["date"])
+                out[(QUICK, day)].append(r)
+                dated[QUICK].add(day)
+        return out, dated
     raw = collections.defaultdict(list)
     for r in rows:
         raw[(r["publisher"], r["sub_publisher"] or "", day_of(r["date"]))].append(r)
@@ -199,13 +213,13 @@ def two_puzzles(rs):
 
 # ------------------------------------------------------------ held puzzles
 
-def corpus(root=ROOT):
-    """One read of every held puzzle in SERIES: ({series: {number: date}},
+def corpus(root=ROOT, series=SERIES):
+    """One read of every held puzzle in `series`: ({series: {number: date}},
     {series: {date: set of answers}}, casing's {word: form})."""
-    have = {s: {} for s in SERIES}
-    answers = {s: {} for s in SERIES}
+    have = {s: {} for s in series}
+    answers = {s: {} for s in series}
     forms = collections.defaultdict(collections.Counter)
-    for s in SERIES:
+    for s in series:
         for p in (root / "puzzles" / s).glob("*/*.json"):
             j = json.loads(p.read_text(encoding="utf-8"))
             if j.get("number") and j.get("date"):
@@ -310,8 +324,8 @@ def place(entries, size=SIZE, max_nodes=MAX_NODES):
     return sols[0], None
 
 
-def _place_job(entries):
-    return place(entries)
+def _place_job(entries, size=SIZE):
+    return place(entries, size)
 
 
 # ------------------------------------------------------------------- case
@@ -420,14 +434,18 @@ def pilot_pick(cands, n):
     return out + rest[:: max(1, len(rest) // per)][:per]
 
 
-def run(data_dir, write=True, pilot=None, workers=None, report=None):
+def run(data_dir, write=True, pilot=None, workers=None, report=None, quick=False):
+    size = QUICK_SIZE if quick else SIZE
+    fewest, most = (18, 32) if quick else (20, 40)
+    # The Quick's clue case is learnt off the daily Times's clues too.
+    every = (QUICK, "times") if quick else SERIES
     skipped = collections.Counter()
     filed = collections.Counter()
-    groups, dated = grouped(data_dir, skipped)
-    have, answers, caps = corpus()
+    groups, dated = grouped(data_dir, skipped, quick)
+    have, answers, caps = corpus(series=every)
     unlike = disagreeing_years(groups, answers)
-    anchors = {s: sorted((d, n) for n, d in have[s].items()) for s in SERIES}
-    held_days = {s: set(have[s].values()) for s in SERIES}
+    anchors = {s: sorted((d, n) for n, d in have[s].items()) for s in every}
+    held_days = {s: set(have[s].values()) for s in every}
     cands = []
     for (series, day), rs in sorted(groups.items(), key=lambda kv: (kv[0][0], kv[0][1])):
         why = None
@@ -437,8 +455,8 @@ def run(data_dir, write=True, pilot=None, workers=None, report=None):
             why = "dataset disagrees with our held puzzles that year"
         elif two_puzzles(rs):
             why = "two cryptics on the date, not separable by numbering"
-        elif not 20 <= len(rs) <= 40:
-            why = "clue count unlike a 15x15 cryptic"
+        elif not fewest <= len(rs) <= most:
+            why = f"clue count unlike a {size}x{size} cryptic"
         elif any(not letters(r["answer"]) for r in rs):
             why = "a clue without an answer"
         elif any(clue_text.count_total(r["enumeration"].strip("() ")) not in (None, len(letters(r["answer"])))
@@ -467,7 +485,8 @@ def run(data_dir, write=True, pilot=None, workers=None, report=None):
     workers = workers or min(2, os.cpu_count() or 1)
     with concurrent.futures.ProcessPoolExecutor(
             workers, mp_context=multiprocessing.get_context("spawn")) as pool:
-        placed = pool.map(_place_job, [entries_of(rs) for *_, rs in cands], chunksize=4)
+        placed = pool.map(_place_job, [entries_of(rs) for *_, rs in cands],
+                          [size] * len(cands), chunksize=4)
         for (series, day, number, rs), (grid, why) in zip(cands, placed):
             if why is None:
                 puzzle, why = puzzle_of(series, number, day, rs, grid, caps)
@@ -523,6 +542,7 @@ def main(argv=None):
     ap.add_argument("--report", default="/tmp/cryptonite_report.json")
     ap.add_argument("--validate", action="store_true")
     ap.add_argument("--download", action="store_true")
+    ap.add_argument("--quick", action="store_true", help="file the Times Quick Cryptic's gaps instead")
     args = ap.parse_args(argv)
     if args.download:
         download(args.data_dir)
@@ -531,7 +551,7 @@ def main(argv=None):
         validate(args.data_dir)
         return 0
     run(args.data_dir, write=not args.dry_run, pilot=args.pilot, workers=args.workers,
-        report=args.report)
+        report=args.report, quick=args.quick)
     return 0
 
 

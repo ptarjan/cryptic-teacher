@@ -491,6 +491,7 @@ ACQUISITION_BY_SOURCE = {
     ("sundaytel", "github.com"): ("tools/file_cryptonite.py",),
     ("times", "github.com"): ("tools/file_cryptonite.py",),
     ("sundaytimes", "github.com"): ("tools/file_cryptonite.py",),
+    ("timesquick", "github.com"): ("tools/file_cryptonite.py",),
 }
 #: Hosts of clue datasets with no grid: every puzzle off one is rebuilt.
 DATASET_HOSTS = {"github.com", "www.anagrammer.com"}

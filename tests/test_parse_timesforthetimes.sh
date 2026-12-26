@@ -1007,5 +1007,22 @@ check "a leading word that is not the count's length is left in the clue" \
   "9|across||9|– BOOK – Where one can write (9)" \
   "$(echo "$got" | sed -n 3p)"
 
+# Club 20173 types a full stop after 14 down's count, and 20170 gives 21 down no
+# count at all; both print their answers in ordinary case.
+club='<p>Down</p>'
+n=1
+for w in appalti carap nagor nudie vexillary skry xenia auxin twoc deeve; do
+  club="$club<p>$n. Clue to a word (${#w})<br />$w &#8211; its wordplay</p>"; n=$((n + 1))
+done
+odd='<p>11. See joy dissolving (4,5).<br />Davy Jones &#8211; V + *(JOY)</p>
+<p>12. Stop that old curse!<br />&#8216;sblood &#8211; LO in DOBS</p>'
+got="$(run "$club$odd")"
+check "a count with a stray full stop still proves an ordinary-case answer" \
+  "11|down|DAVYJONES|4,5|See joy dissolving (4,5)" "$(echo "$got" | sed -n 11p)"
+check "a clue with no count takes the ordinary-case answer under it, the post's style" \
+  "12|down|SBLOOD|6|Stop that old curse! (6)" "$(echo "$got" | sed -n 12p)"
+check "one such line in a post of no such style is not an answer" "" \
+  "$(run "<p>Down</p>$odd" | grep SBLOOD)"
+
 if [ "$fails" -gt 0 ]; then echo "$fails FAILURE(S)"; exit 1; fi
 echo "all checks passed"

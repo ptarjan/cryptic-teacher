@@ -739,9 +739,12 @@ def filed_jumbos(key="timesjumbo"):
 
 INDEX = CACHE / "index.json"
 #: Quick numbers searched for on 2026-12-26 (--quick: the print date and two days
-#: either side, 600 ids round every known id that week) and not in the feed. The
-#: blog's posts of them print no clue text.
-QUICK_LOST = (318, 676, 681, 686, 1001)
+#: either side, 600 ids round every known id that week) and not in the feed. Their
+#: blog posts print answers and no clues, the Wayback index lists no capture of the
+#: feed for their dates (it failed for some of the queries), and Cryptonite lacks a
+#: few of their clues: 681 lacks 3 and 7 down (CHARACTER, YARD), 1001 lacks 18 down
+#: (FIONA).
+QUICK_LOST = (681, 1001)
 
 
 def cached_numbers():

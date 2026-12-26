@@ -899,8 +899,11 @@ def answers(rec, row):
     numbered (`placed`, place_orphans)."""
     fix = {(n, d): a for (post, n, d), a in MISSPELT.items() if post == rec["post_id"]}
     fix.update({(c["number"], c["direction"]): c["answer"] for c in row.get("corrections", ())})
+    # A record that has been through here already holds its placed clues.
+    have = {(e["number"], e["direction"]) for e in rec["entries"]}
+    placed = [e for e in row.get("placed", ()) if (e["number"], e["direction"]) not in have]
     return [dict(e, answer=fix.get((e["number"], e["direction"]), e["answer"]))
-            for e in rec["entries"] + row.get("placed", [])]
+            for e in rec["entries"] + placed]
 
 
 def solve_barred(rec, n):

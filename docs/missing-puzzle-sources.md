@@ -148,12 +148,13 @@ The 2015-2016 Times gap is mostly weekday runs of five (26095-26099,
   cannot give these: its Tuesday (and in 2014-15 its Wednesday to Friday)
   write-ups print a definition and the wordplay, never the clue. A search only
   caches, so run `--file` after it; the coverage ledger lists what is cached
-  and not filed as times-feed cached-not-filed. Five are not in it
-  (QUICK_LOST: 318, 676, 681, 686, 1001).
-- **Times Club Monthly, all 174 numbers not held:** 20000-20109 were online for
+  and not filed as times-feed cached-not-filed. Five are not in it.
+  Cryptonite had three of them whole (`file_cryptonite.py DATA_DIR --quick`);
+  681 lacks two clues there and 1001 one (QUICK_LOST).
+- **Times Club Monthly, all 169 numbers not held:** 20000-20109 were online for
   members only and have no write-up; 20110-20164 and 20172, 20176, 20178, 20179
   were written up with no clue text (file_livejournal_puzzles LOST_CAUSES,
-  ANSWERS_ONLY). The rest are posts with clues and no grid. No 270 (post of
+  ANSWERS_ONLY). No 270 (post of
   February 2024) follows 20279 (January 2024): the two numberings share no puzzle.
 - **Sunday Times and Mephisto: not yet probed** (the probe was held by the
   risk gate; probe a few Sundays with a wide window before ruling them out).
