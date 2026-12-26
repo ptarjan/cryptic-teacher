@@ -1,0 +1,26 @@
+# Temporary: the old-against-new proof of the stylesheet split. Not for master.
+name: Temporary split proof
+on:
+  push:
+    branches: [claude/cloud-worker-vnbyfd]
+permissions:
+  contents: read
+jobs:
+  lab:
+    name: ${{ format('lab {0}', matrix.job) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        job: [2]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: .github
+          path: .lab
+      - name: Run the comparison
+        env:
+          LAB_JOB: ${{ matrix.job }}
+          TOKEN: ${{ github.token }}
+        run: bash -eo pipefail .lab/.github/tmp-split-proof.sh
