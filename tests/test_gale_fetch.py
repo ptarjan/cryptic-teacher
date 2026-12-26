@@ -718,6 +718,13 @@ got_pages.clear()
 assert gf.grid_page("STHA", sun, {**first, "others": [{**first["others"][0], "records": ["R56"], "page": 56}]},
                     Pages(), lambda e: got_pages.append(e["records"][0]) or "none", log=lambda *a: None) is None
 assert got_pages.count("R56") == 1, got_pages
+# A guessed Telegraph page: every candidate's own page first, then only the even pages round each.
+got_pages.clear()
+guess = {"doc": "G1", "title": "Crossword", "page": 16, "records": ["R16"], "how": "page guess",
+         "others": [{"doc": "G2", "title": "Crossword", "page": 20, "records": ["R20"], "how": "page guess"}]}
+assert gf.grid_page("TGRH", D(1937, 3, 6), guess, Pages(), lambda e: got_pages.append(e["records"][0]) or "none",
+                    log=lambda *a: None) is None
+assert got_pages == ["R20", "R14", "R18", "R22"], got_pages
 gf.lattice_in = real_lattice
 
 # 13. have_docs: a document fetched with no grid found by an older matcher is
