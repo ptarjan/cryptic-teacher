@@ -59,7 +59,7 @@ class ReadByEye(unittest.TestCase):
         rec = record([entry(1, "across", "WRONG"), entry(9, "across", "MADEUP")],
                      unsplit=[{"lights": [[2, "down"], [1, "across"]], "answer": "X"}])
         table = {"1": {"_": "why", "1 across": ["RIGHT", "5", "Clue (5)"], "2 down": ["ADDED", None, "See 1"], "9 across": None}}
-        read = parse_bigdave44.read_by_eye(rec, table)
+        read = parse_bigdave44.tftt.read_by_eye(rec, table)
         self.assertEqual([(e["number"], e["direction"], e["answer"]) for e in read["entries"]],
                          [(1, "across", "RIGHT"), (2, "down", "ADDED")])
         self.assertNotIn("unsplit", read)

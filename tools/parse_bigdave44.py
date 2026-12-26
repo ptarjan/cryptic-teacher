@@ -368,26 +368,6 @@ def rising(dates):
     return keep
 
 
-def read_by_eye(rec, table):
-    """rec with the lights BY_EYE holds for its post laid over the parser's; a linked answer any
-    of whose lights is named there is the table's whole."""
-    fix = {(int(k.split()[0]), k.split()[1]): v
-           for k, v in table.get(str(rec["post_id"]), {}).items() if k != "_"}
-    if not fix:
-        return rec
-    entries = [e for e in rec["entries"] if (e["number"], e["direction"]) not in fix]
-    for (number, way), light in fix.items():
-        if light:
-            answer, count, clue, spaced, run = (*light, None, None)[:5]
-            entries.append({"number": number, "direction": way, "answer": answer, "clue": clue,
-                            "enumeration": count, **({"answer_spaced": spaced} if spaced else {}),
-                            **({"run": run} if run else {})})
-    entries.sort(key=lambda e: (e["direction"], e["number"]))
-    unsplit = [g for g in rec.get("unsplit") or () if not any(tuple(x) in fix for x in g["lights"])]
-    return {**{k: v for k, v in rec.items() if k != "unsplit"}, "entries": entries,
-            **({"unsplit": unsplit} if unsplit else {})}
-
-
 def records(posts):
     """One record per (series, number): the fullest post's entries, its
     setter or another post's, and the print date its posts prove, or the
@@ -432,7 +412,7 @@ def records(posts):
         rec["setter"] = best["setter"] or (setters.pop() if len(setters) == 1 else None)
         day = dates[series].get(number) if len(key) == 2 else None
         rec["printed"] = day and day.isoformat()
-        yield read_by_eye(rec, by_eye)
+        yield tftt.read_by_eye(rec, by_eye)
     for note in sorted(notes):
         print(f"  date: {note}")
 

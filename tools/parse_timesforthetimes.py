@@ -22,10 +22,14 @@ import json
 import re
 import sys
 import unicodedata
+from pathlib import Path
 import clue_text
 import downloads
 import media_manifest
 from groups import pointer_target
+
+#: The lights this parser cannot read, transcribed from their posts.
+BY_EYE = Path(__file__).resolve().parent / "data" / "timesforthetimes_lights.json"
 
 CACHE = downloads.TIMESFORTHETIMES
 POSTS = CACHE / "posts"
@@ -1112,6 +1116,30 @@ def trim_continuations(entries):
             leader["answer"] = leader["answer"][:-len(e["answer"])]
 
 
+def read_by_eye(rec, table):
+    """rec with the lights `table` (a BY_EYE file) holds for its post laid over the parser's; a
+    linked answer any of whose lights is named there is the table's whole, as is an unnumbered
+    clue whose answer the table numbers."""
+    fix = {(int(k.split()[0]), k.split()[1]): v
+           for k, v in table.get(str(rec["post_id"]), {}).items() if k != "_"}
+    if not fix:
+        return rec
+    entries = [e for e in rec["entries"] if (e["number"], e["direction"]) not in fix]
+    for (number, way), light in fix.items():
+        if light:
+            answer, count, clue, spaced, run = (*light, None, None)[:5]
+            entries.append({"number": number, "direction": way, "answer": answer, "clue": clue,
+                            "enumeration": count, **({"answer_spaced": spaced} if spaced else {}),
+                            **({"run": run} if run else {})})
+    entries.sort(key=lambda e: (e["direction"], e["number"]))
+    numbered = {light[0] for light in fix.values() if light}
+    left = {"unsplit": [g for g in rec.get("unsplit") or ()
+                        if not any(tuple(x) in fix for x in g["lights"])],
+            "orphans": [o for o in rec.get("orphans") or () if o["answer"] not in numbered]}
+    return {**{k: v for k, v in rec.items() if k not in left}, "entries": entries,
+            **{k: v for k, v in left.items() if v}}
+
+
 def parse_post(post):
     """One post to its entries. Returns None for anything that is not a puzzle."""
     cats = post.get("categories", [])
@@ -1135,7 +1163,7 @@ def parse_post(post):
         rec["unsplit"] = unsplit
     if orphans:
         rec["orphans"] = orphans
-    return rec
+    return read_by_eye(rec, json.loads(BY_EYE.read_text(encoding="utf-8")))
 
 
 def read_entries(rendered, orphans=None):
@@ -1546,7 +1574,8 @@ def run(write=True, limit=None, full=False):
     records into OUT, and reads them all (`full`) only when this parser
     changed, the manifest was rebuilt, or OUT is missing."""
     name = media_manifest.posts_name(POSTS)
-    version = media_manifest.source_version("parse_timesforthetimes.py", "groups.py")
+    version = media_manifest.source_version("parse_timesforthetimes.py", "groups.py",
+                                            "data/timesforthetimes_lights.json")
     new, whole, mark = media_manifest.unread(name, READER, version)
     whole = whole or full or bool(limit) or not write
     #: {file name: its OUT line}: the records an earlier run kept, when this one adds to them.
