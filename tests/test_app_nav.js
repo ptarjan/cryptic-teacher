@@ -17,8 +17,7 @@ const vm = require("vm");
 const ROOT = path.resolve(__dirname, "..");
 const SRC = fs.readFileSync(path.join(ROOT, "appnav.js"), "utf8");
 const ORIGIN = "https://cryptic.paultarjan.com";
-const fails = [];
-const assert = (ok, msg) => { if (!ok) fails.push(msg); };
+const { noted: assert, fails } = require("./_check.js");
 
 function run({ page = "/learn/", referrer = "", standalone = true, iosFlag = false, last = "cryptic-30135",
                appFlags = [], app = false, panels = {}, historyLength = 3 } = {}) {

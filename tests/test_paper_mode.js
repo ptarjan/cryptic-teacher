@@ -32,11 +32,7 @@ const ID = "cryptic-30066";
 const KEY = "ct:" + ID;
 const entryId = (e) => e.number + "-" + e.direction;
 
-let failures = 0;
-const check = (ok, msg) => {
-  console.log((ok ? "ok   " : "FAIL ") + msg);
-  if (!ok) failures++;
-};
+const { plain: check, fails } = require("./_check.js");
 
 // One boot per scenario: booting again reassigns the globals app.js reads.
 function open(storage) {
@@ -250,7 +246,7 @@ if (part()) {
   check(Object.keys((t.saved() || {}).solvedWith || {}).length === 0, "verifyOnly: and credits no clue");
 }
 
-if (failures) { console.log(failures + " failure(s)"); process.exit(1); }
+if (fails.length) { console.log(fails.length + " failure(s)"); process.exit(1); }
 console.log("paper mode: all checks passed");
 // Every check above has run. Left to end by itself, Node waits out the app's timers: a finished puzzle's sync is set
 // for a minute ahead (app-view.js, SYNC_MIN_GAP_MS), and that was 60 of this script's 63 seconds.

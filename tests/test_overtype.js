@@ -13,8 +13,7 @@ const path = require("path");
 const { boot } = require("../tools/fake_dom.js");
 
 const ID = "cryptic-30066";
-let failures = 0;
-const check = (ok, msg) => { console.log((ok ? "ok   " : "FAIL ") + msg); if (!ok) failures++; };
+const { plain: check, fails } = require("./_check.js");
 
 const d = boot({ query: "?p=" + ID, storage: { "ct:nux": "9" }, appPath: process.argv[2] && path.resolve(process.argv[2]) });
 const reg = d.registry;
@@ -59,4 +58,4 @@ check(soft.join() === "1,2,3,5", "the input-event path overtypes the same way: "
 select("21-across");
 key("M"); check(sel().x === 1, "an empty square still advances normally");
 
-process.exit(failures ? 1 : 0);
+process.exit(fails.length ? 1 : 0);

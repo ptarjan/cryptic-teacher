@@ -15,8 +15,7 @@ let frags = [];
 const { clueTokens, clueCuts } = new Function("placedFragments",
   src.slice(from, to) + "\nreturn { clueTokens, clueCuts };")(() => frags);
 
-let failures = 0;
-const check = (ok, msg) => { console.log((ok ? "ok   " : "FAIL ") + msg); if (!ok) failures++; };
+const { plain: check, fails } = require("./_check.js");
 const words = (t, f) => { frags = f || []; return clueTokens(t, clueCuts({})).map((x) => x.text).join("|"); };
 const at = (t, s) => ({ i: t.indexOf(s), text: s });
 
@@ -117,4 +116,4 @@ check(words(B, [at(B, "toto naves"), at(B, "\u2014\u2014 \u2014\u2014")]) === "t
     wordplay: { op: "concat", parts: [{ words: "in", at: 17 }, { words: "in", at: 35 }] } }).placedPieces({});
   check(two.map((p) => p.k + ":" + p.i).join() === "0:17,1:35", "pieces k0/k1 sit at their own copy: " + two.map((p) => p.k + ":" + p.i));
 }
-process.exit(failures ? 1 : 0);
+process.exit(fails.length ? 1 : 0);

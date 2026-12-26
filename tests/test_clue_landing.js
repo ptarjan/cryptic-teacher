@@ -14,8 +14,7 @@ const { execFileSync } = require("child_process");
 const ROOT = path.resolve(__dirname, "..");
 const SRC = fs.readFileSync(path.join(ROOT, "landing.js"), "utf8");
 const EVENTS = require("../sync/events.js");
-const fails = [];
-const assert = (ok, msg) => { if (!ok) fails.push(msg); };
+const { noted: assert, fails } = require("./_check.js");
 
 // Three clues stacked 300px apart; the viewport is 800 tall.
 function run({ referrer = "https://www.google.com/", scrollY = 0, hash = "", navType = "navigate",

@@ -9,8 +9,7 @@
 "use strict";
 const { boot } = require("../tools/fake_dom.js");
 
-let failures = 0;
-const check = (ok, msg) => { console.log((ok ? "ok   " : "FAIL ") + msg); if (!ok) failures++; };
+const { plain: check, fails } = require("./_check.js");
 
 const d = boot({ query: "?p=cryptic-30066" });
 const reg = d.registry;
@@ -46,4 +45,4 @@ choose("");
 check(rows().length > 2, "choosing nothing lists the rest again");
 check(/closest\("\.badge\.diff, \.badge\.joy"\)[\s\S]*"enjoyment\/" : DIFFICULTY_PAGE\) \+/.test(require("../tools/app_src").read(__dirname + "/..")),
   "a tap on a rating badge opens the page for that label, under /enjoyment/ or /difficulty/");
-process.exit(failures ? 1 : 0);
+process.exit(fails.length ? 1 : 0);

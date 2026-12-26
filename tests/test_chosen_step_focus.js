@@ -17,8 +17,7 @@
 const { boot } = require("../tools/fake_dom.js");
 
 const ID = "toughie-678";
-let failures = 0;
-const check = (ok, msg) => { console.log((ok ? "ok   " : "FAIL ") + msg); if (!ok) failures++; return !!ok; };
+const { plain: check, fails } = require("./_check.js");
 
 const d = boot({ query: "?p=" + ID, storage: { "ct:nux": "9" } });
 const reg = d.registry;
@@ -36,4 +35,4 @@ if (check(e, "toughie-678 has 1-across")) {
       "the card is the anchored block, so the page is taken to it: " + html.slice(0, 160));
   }
 }
-process.exit(failures ? 1 : 0);
+process.exit(fails.length ? 1 : 0);

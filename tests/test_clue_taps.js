@@ -15,8 +15,7 @@
 const { boot } = require("../tools/fake_dom.js");
 const src = require("../tools/app_src").read(__dirname + "/..");
 
-let failures = 0;
-const check = (ok, msg) => { console.log((ok ? "ok   " : "FAIL ") + msg); if (!ok) failures++; };
+const { plain: check, fails } = require("./_check.js");
 const entryId = (e) => e.number + "-" + e.direction;
 const ID = "quiptic-1396";
 
@@ -121,5 +120,5 @@ const sel = (/\.ana-tile\.sel \{([^}]*)\}/.exec(css) || [])[1] || "";
 check(/background: var\(--cell-sel, var\(--sel\)\)/.test(sel), "the selected tile is filled like the cursor, with a colour defined outside #grid");
 check(!/transform/.test(sel), "and sets no transform, which would move the tile off its place in the ring");
 
-console.log(failures ? `${failures} FAILURE(S)` : "all passed");
-process.exit(failures ? 1 : 0);
+console.log(fails.length ? `${fails.length} FAILURE(S)` : "all passed");
+process.exit(fails.length ? 1 : 0);

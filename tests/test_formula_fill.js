@@ -23,11 +23,7 @@ const path = require("path");
 const { appFormula, blank, mathFault } = require("./test_formula_math.js");
 const SRC = require("../tools/app_src").read(path.join(__dirname, ".."));
 
-let failures = 0;
-const check = (ok, msg) => {
-  console.log((ok ? "ok   " : "FAIL ") + msg);
-  if (!ok) failures++;
-};
+const { plain: check, fails } = require("./_check.js");
 
 // formulaHTML, with the panel state it reads stubbed: which pieces are out.
 const from = SRC.indexOf("  function formulaHTML");
@@ -160,5 +156,5 @@ for (const [name, c] of Object.entries(CLUES)) {
   check(one.full.includes("( last letter of DOGS → S )"), `a lone letter says letter: ${one.full}`);
 }
 
-console.log(failures ? `${failures} failed` : "all ok");
-process.exit(failures ? 1 : 0);
+console.log(fails.length ? `${fails.length} failed` : "all ok");
+process.exit(fails.length ? 1 : 0);

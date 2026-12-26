@@ -7,8 +7,7 @@
 "use strict";
 const fs = require("fs");
 const path = require("path");
-const fails = [];
-const assert = (ok, msg) => { if (!ok) fails.push(msg); };
+const { noted: assert, fails } = require("./_check.js");
 
 const d = require("../tools/fake_dom.js").boot({ query: "?p=listener-111" });
 const reg = d.registry;

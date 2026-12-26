@@ -30,11 +30,7 @@ const ID = "cryptic-30066";
 const ARMED = "Tap again · 1 hint";
 const entryId = (e) => e.number + "-" + e.direction;
 
-let failures = 0;
-const check = (ok, msg) => {
-  console.log((ok ? "ok   " : "FAIL ") + msg);
-  if (!ok) failures++;
-};
+const { plain: check, fails } = require("./_check.js");
 
 function open(storage) {
   const d = boot({ query: "?p=" + ID, storage: storage || { "ct:nux": "9" }, twoTap: true });
@@ -209,5 +205,5 @@ check(done, "found a clue with a formula and three pieces to walk");
     "merged: picks from two devices are ORed together, whichever way round");
 }
 
-console.log(failures ? `${failures} FAILURE(S)` : "all passed");
-process.exit(failures ? 1 : 0);
+console.log(fails.length ? `${fails.length} FAILURE(S)` : "all passed");
+process.exit(fails.length ? 1 : 0);

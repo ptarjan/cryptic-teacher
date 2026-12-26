@@ -25,8 +25,7 @@ function stripTags(s, rep) {
   return s;
 }
 
-let failures = 0;
-const check = (ok, msg) => { console.log((ok ? "ok   " : "FAIL ") + msg); if (!ok) failures++; };
+const { plain: check, fails } = require("./_check.js");
 
 const JIGSAW = "cryptic-24331";
 const NUMBERED = "cryptic-22297";
@@ -111,5 +110,5 @@ for (const [id, isJigsaw] of [[JIGSAW, true], [PLAIN, false]]) {
     "gridNumbers: and its clue list still has none");
 }
 
-if (failures) { console.log(`${failures} failure(s)`); process.exit(1); }
+if (fails.length) { console.log(`${fails.length} failure(s)`); process.exit(1); }
 console.log("all jigsaw checks passed");

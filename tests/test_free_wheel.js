@@ -17,8 +17,7 @@ const fs = require("fs");
 const path = require("path");
 const { boot } = require("../tools/fake_dom.js");
 
-let failures = 0;
-const check = (ok, msg) => { console.log((ok ? "ok   " : "FAIL ") + msg); if (!ok) failures++; };
+const { plain: check, fails } = require("./_check.js");
 const entryId = (e) => e.number + "-" + e.direction;
 
 // The anagram family, read off the clue types the app grades by.
@@ -109,5 +108,5 @@ check(!!letters(), "the tab is still there after leaving the clue and coming bac
 letters().onclick();
 check(tiles().length === word.length - 1, "and so are the letters: " + tiles().join(""));
 
-if (failures) { console.error(failures + " failed"); process.exit(1); }
+if (fails.length) { console.error(fails.length + " failed"); process.exit(1); }
 console.log("all passed");

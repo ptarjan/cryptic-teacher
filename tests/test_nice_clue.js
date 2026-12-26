@@ -10,8 +10,7 @@
 "use strict";
 const fs = require("fs");
 const src = require("../tools/app_src").read(__dirname + "/..");
-let failures = 0;
-const check = (ok, msg) => { console.log((ok ? "ok   " : "FAIL ") + msg); if (!ok) failures++; };
+const { plain: check, fails } = require("./_check.js");
 
 const SENTENCE = "A witty clue with no wasted words, or one where every word is both definition and wordplay";
 check((src.match(/Nice clue/g) || []).length === 2, "the app names the mark in one place (its comment and its label)");
@@ -46,4 +45,4 @@ const css = fs.readFileSync(__dirname + "/../style.css", "utf8");
 const rule = css.slice(css.indexOf(".nice-clue {"), css.indexOf("/* ---------- the lesson"));
 check(rule.length > 0 && /var\(--muted\)/.test(rule) && /var\(--line\)/.test(rule), "its style uses the page's colour variables");
 check(!/#[0-9a-f]{3,6}\b|rgb\(/i.test(rule), "no colour of its own, so dark mode needs no second rule");
-process.exit(failures ? 1 : 0);
+process.exit(fails.length ? 1 : 0);

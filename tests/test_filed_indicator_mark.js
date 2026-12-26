@@ -14,8 +14,7 @@ const { boot } = require("../tools/fake_dom.js");
 const appSrc = require("../tools/app_src");
 const { indicatorMarked } = require("../tools/smoke/clue_checks.js");
 
-let failures = 0;
-const check = (ok, msg) => { console.log((ok ? "ok   " : "FAIL ") + msg); if (!ok) failures++; return !!ok; };
+const { plain: check, fails } = require("./_check.js");
 
 // The app is one closed scope: a hook on a copy of it reaches the ladder.
 const HOOK = "window.__hooked = { byId: S.byId, annOf, ladderFor, showHint, refreshAll, clueText, cpToIdx };\n";
@@ -60,4 +59,4 @@ function litIndicator(html) {
     `${id}: lighting the other "in" (${whole}) is not lighting the filed one`);
 });
 
-process.exit(failures ? 1 : 0);
+process.exit(fails.length ? 1 : 0);

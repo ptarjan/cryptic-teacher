@@ -10,8 +10,7 @@ const path = require("path");
 const { codeFiles, owed, readCaches, taken } = require("../tools/ci_cache.js");
 const { grouped, lostShapes, lostToAll, merge, oldestPass } = require("../tools/smoke_run.js");
 
-let failures = 0;
-const check = (cond, msg) => { if (!cond) { failures++; console.error("FAIL:", msg); } };
+const { quiet: check, fails } = require("./_check.js");
 
 // Passed with this code, passed with older code (long ago, lately), edited since, never seen.
 const cache = { shapes: {}, done: { ok: ["h", "code", 9], old: ["h", "was", 2], late: ["h", "was", 8], edited: ["h0", "code", 9] } };
@@ -67,5 +66,5 @@ for (const f of ["tools/smoke/links.js", "tools/fake_dom.js", "web/app/app-teach
 }
 check(keyed.every((f) => /\.(js|json|css|html)$/.test(f)), "a Python or shell edit leaves every pass standing");
 
-console.log(failures ? `${failures} failure(s)` : "ok: the smoke test's cache and summary");
-process.exit(failures ? 1 : 0);
+console.log(fails.length ? `${fails.length} failure(s)` : "ok: the smoke test's cache and summary");
+process.exit(fails.length ? 1 : 0);

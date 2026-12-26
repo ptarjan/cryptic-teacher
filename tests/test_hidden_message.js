@@ -8,11 +8,7 @@
    solving 7-across badges that row alone and puts S in the first slot. */
 "use strict";
 const ID = "genius-273";
-let failures = 0;
-const check = (ok, msg) => {
-  console.log((ok ? "ok   " : "FAIL ") + msg);
-  if (!ok) failures++;
-};
+const { plain: check, fails } = require("./_check.js");
 // Strip tags until nothing changes, so "<scr<b>ipt" cannot reassemble.
 function stripTags(s, rep) {
   let prev;
@@ -52,4 +48,4 @@ check(letters().join("") === "S", "only S is filled: " + letters().join(""));
 check(open.every((e) => !/hidden-letter/.test(rowOf(e.number, e.direction))),
   "no other clue shows a letter");
 
-process.exit(failures ? 1 : 0);
+process.exit(fails.length ? 1 : 0);

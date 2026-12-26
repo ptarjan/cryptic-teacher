@@ -6,8 +6,7 @@
 "use strict";
 const src = require("../tools/app_src").read(__dirname + "/..");
 const s = src.indexOf("  const SCROLL_BLUR_GUARD_MS"), e = src.indexOf('document.addEventListener("scroll", onPageScroll)');
-let failures = 0;
-const check = (ok, msg) => { console.log((ok ? "ok   " : "FAIL ") + msg); if (!ok) failures++; };
+const { plain: check, fails } = require("./_check.js");
 
 const h = src.indexOf("  const softKeyboardPossible");
 const helper = src.slice(h, src.indexOf("  const isTouchPrimary"));
@@ -58,4 +57,4 @@ m.handlers[0][1]();
 m.api.onPageScroll();
 m.win.pageYOffset = 900; m.api.onPageScroll();
 check(m.el.blurred, "after scrollend a real scroll drops the keyboard again");
-process.exit(failures ? 1 : 0);
+process.exit(fails.length ? 1 : 0);

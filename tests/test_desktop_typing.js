@@ -12,8 +12,7 @@ const path = require("path");
 const { boot } = require("../tools/fake_dom.js");
 
 const ID = "cryptic-30066";
-let failures = 0;
-const check = (ok, msg) => { console.log((ok ? "ok   " : "FAIL ") + msg); if (!ok) failures++; };
+const { plain: check, fails } = require("./_check.js");
 
 const d = boot({ query: "?p=" + ID, storage: { "ct:nux": "9" }, fine: true,
                  appPath: process.argv[2] && path.resolve(process.argv[2]) });
@@ -41,4 +40,4 @@ check(global.document.activeElement !== reg["kbd"], "clicking a square does not 
 key("Q");
 check(letterAt(2, 2) === "Q", "a typed letter goes straight into the clicked square: " + letterAt(2, 2));
 
-process.exit(failures ? 1 : 0);
+process.exit(fails.length ? 1 : 0);

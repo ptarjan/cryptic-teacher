@@ -57,8 +57,7 @@ const appSrc = require("../tools/app_src");
 const ID = "timesquick-3468";
 const KEY = "ct:" + ID;
 const entryId = (e) => e.number + "-" + e.direction;
-let failures = 0;
-const check = (ok, msg) => { console.log((ok ? "ok   " : "FAIL ") + msg); if (!ok) failures++; return !!ok; };
+const { plain: check, fails } = require("./_check.js");
 
 function open(storage) {
   const d = boot({ query: "?p=" + ID, storage: Object.assign({ "ct:nux": "9" }, storage || {}) });
@@ -625,5 +624,5 @@ const hintWord = (n) => n + (n === 1 ? " hint" : " hints");
   }
 }
 
-console.log(failures ? `${failures} FAILURE(S)` : "all passed");
-process.exit(failures ? 1 : 0);
+console.log(fails.length ? `${fails.length} FAILURE(S)` : "all passed");
+process.exit(fails.length ? 1 : 0);

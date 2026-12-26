@@ -9,8 +9,7 @@ const ID = "cryptic-30066";
 require("../tools/reindex.js").scoped([ID]);
 const { boot } = require("../tools/fake_dom.js");
 
-let failures = 0;
-const check = (ok, msg) => { console.log((ok ? "ok   " : "FAIL ") + msg); if (!ok) failures++; };
+const { plain: check, fails } = require("./_check.js");
 const errors = [];
 const realError = console.error;
 console.error = (...a) => { errors.push(a.join(" ")); realError(...a); };
@@ -56,5 +55,5 @@ check(hidden(r2, "welcome"), "and the dialog stays shut");
 check(errors.length === 0, "no console errors or exceptions: " + errors.slice(0, 3).join(" | "));
 d.stop(); d2.stop();
 console.error = realError;
-if (failures) { console.log(failures + " failure(s)"); process.exit(1); }
+if (fails.length) { console.log(fails.length + " failure(s)"); process.exit(1); }
 console.log("all first-screen checks passed");

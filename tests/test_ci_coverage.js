@@ -34,8 +34,7 @@ const { deal, shards, fast, parts, partReads, lateSet, SLICED, LATE_SHARDS, CHRO
 const ROOT = path.join(__dirname, "..");
 const WORKFLOWS = path.join(ROOT, ".github/workflows");
 
-let failures = 0;
-const assert = (cond, msg) => { if (!cond) { failures++; console.error("FAIL:", msg); } return !!cond; };
+const { quiet: assert, fails } = require("./_check.js");
 
 // Full-line comments only: this file's own prose says "concurrency:" and the
 // workflows' prose says it too, and neither is a declaration.
@@ -293,8 +292,8 @@ assert(/^ {2}tests-passed:[\s\S]*?^\s*if:\s*always\(\)\s*$/m.test(body),
   "and it runs with `if: always()`, or a failed shard skips it, and a green run " +
   "that skips it leaves the red-CI alarm standing");
 
-console.log(failures
-  ? `${failures} failure(s)`
+console.log(fails.length
+  ? `${fails.length} failure(s)`
   : `ok: ${entryPoints.length} test entry point(s), all run by tests.yml across ` +
     `${shardIds.length} shard(s)`);
-process.exit(failures ? 1 : 0);
+process.exit(fails.length ? 1 : 0);

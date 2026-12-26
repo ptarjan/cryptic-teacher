@@ -8,8 +8,7 @@ const src = require("../tools/app_src").read(__dirname + "/..");
 const a = src.indexOf("  function cursorVisible"), b = src.indexOf("  // Redraw only on a change");
 const h = src.indexOf("  const softKeyboardPossible");
 const code = src.slice(h, src.indexOf("  const isTouchPrimary")) + src.slice(a, b);
-let failures = 0;
-const check = (ok, msg) => { console.log((ok ? "ok   " : "FAIL ") + msg); if (!ok) failures++; };
+const { plain: check, fails } = require("./_check.js");
 const vis = (nav, up) => new Function("navigator", "keyboardUp", code + "; return cursorVisible();")(nav, () => up);
 
 check(vis({ maxTouchPoints: 5 }, false) === false, "touch screen, keyboard down: no cursor");
@@ -20,4 +19,4 @@ check(vis({}, false) === true, "no touch signal at all: cursor stays");
 // take its place in the highlight while it is away.
 check(/showCur && c\.x === S\.cur\.x/.test(src) && /toggle\("sel", showCur/.test(src), "refreshGrid gates .sel on cursorVisible");
 check(/visualViewport\.addEventListener\("resize", syncCursor\)/.test(src), "the keyboard coming or going redraws the cursor");
-process.exit(failures ? 1 : 0);
+process.exit(fails.length ? 1 : 0);

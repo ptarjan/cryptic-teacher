@@ -9,8 +9,7 @@ const a = src.indexOf("  function nextQuestion"), b = src.indexOf("  // Opens th
 // piecesOpen, which it asks first, is the app's own too.
 const p = src.indexOf("  const piecesOpen = ");
 const code = src.slice(p, src.indexOf(";\n", p) + 2) + src.slice(a, b);
-let failures = 0;
-const check = (ok, msg) => { console.log((ok ? "ok   " : "FAIL ") + msg); if (!ok) failures++; };
+const { plain: check, fails } = require("./_check.js");
 
 function next(w) {
   const f = new Function("w", `
@@ -55,4 +54,4 @@ check(!/showHint|settlePiece|goOn/.test(missPath), "a wrong answer opens no step
 check(/chargeMiss\(e, rung, S\.guessing\.step\)/.test(missPath), "a wrong answer charges its unit on the ledger at once");
 check(/unitMissed\(e, u, S\.guessing\.step\)/.test(fg) && /right && !unitMissed/.test(fg), "a step that was missed can never be marked worked out");
 check(/Not quite[^`]*try again/.test(src), "the wrong-answer line tells the solver to try again");
-process.exit(failures ? 1 : 0);
+process.exit(fails.length ? 1 : 0);

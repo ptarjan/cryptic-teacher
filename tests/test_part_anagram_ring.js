@@ -13,8 +13,7 @@ const code = slice("  const wpLetters", "\n") + "\n" +
   slice("  function wheelFodder", "\n  }\n") + "\n  }\n";
 const fodder = new Function(code + "\n return wheelFodder;")();
 
-let failures = 0;
-const check = (ok, msg) => { console.log((ok ? "ok   " : "FAIL ") + msg); if (!ok) failures++; };
+const { plain: check, fails } = require("./_check.js");
 check(fodder({ type: ["anagram"], answer: "CHOMPED", assembly: { anagrams: [{ fodder: "COD HE", gives: "CHOED" }] } }) === "",
   "a part-anagram (CHO(MP)ED) deals nothing");
 check(fodder({ type: ["anagram"], answer: "ORDNELSON", assembly: { anagrams: [{ fodder: "LONDONERS", gives: "ORDNELSON" }] } }) === "LONDONERS",
@@ -23,4 +22,4 @@ check(fodder({ type: ["anagram"], answer: "TAR", assembly: { anagrams: [{ fodder
   "three letters deal nothing");
 check(fodder({ type: ["charade"], answer: "ORDNELSON", assembly: { anagrams: [{ fodder: "LONDONERS", gives: "ORDNELSON" }] } }) === "",
   "a clue not typed anagram deals nothing");
-process.exit(failures ? 1 : 0);
+process.exit(fails.length ? 1 : 0);

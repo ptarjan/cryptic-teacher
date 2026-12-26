@@ -15,8 +15,7 @@
 "use strict";
 const { boot } = require("../tools/fake_dom.js");
 
-let failures = 0;
-const check = (ok, msg) => { console.log((ok ? "ok   " : "FAIL ") + msg); if (!ok) failures++; };
+const { plain: check, fails } = require("./_check.js");
 const bare = (s) => String(s || "").toUpperCase().replace(/[^A-Z]/g, "");
 const entryId = (e) => e.number + "-" + e.direction;
 
@@ -94,5 +93,5 @@ function openRing(id, words) {
   check(line[0].fixed && line[0].ch === t.e.solution[0], "with the typed letter fixed in slot 1");
 }
 
-if (failures) { console.error(failures + " failed"); process.exit(1); }
+if (fails.length) { console.error(fails.length + " failed"); process.exit(1); }
 console.log("all passed");
