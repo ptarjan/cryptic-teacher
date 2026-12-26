@@ -19,7 +19,8 @@
   "previousOrigin": "model"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1297,14 +1298,64 @@
    },
    "length": 5,
    "clue": {
-    "text": "Small infected area doctor and find is in the feet",
+    "text": "Small infected area doctor and I find is in the feet",
     "enumeration": "5"
    },
    "solution": "IAMBI",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Small infected area doctor and find is in the feet'. 'feet' defines IAMBI and doctor gives MB, but no sound source is found for the I and A before it ('Small infected area') or the final I ('find is in'); the OCR may have misread a word.",
-    "clue": "Small infected area doctor and find is in the feet",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "feet",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Small",
+         "at": 0,
+         "note": "small can mean cut down to an abbreviation, so each word keeps only its initial"
+        }
+       ],
+       "parts": [
+        {
+         "words": "infected",
+         "at": 6
+        },
+        {
+         "words": "area",
+         "at": 15
+        }
+       ]
+      },
+      {
+       "words": "doctor",
+       "at": 20,
+       "gives": "MB",
+       "note": "MB is Bachelor of Medicine, a British medical degree, so it stands for a doctor"
+      },
+      {
+       "words": "I",
+       "at": 31,
+       "gives": "I",
+       "note": "the clue's own pronoun is used just as it is printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker and a medic have traced a patch of infection to somebody's feet.",
+     "walkthrough": "The infection makes you think of toes and heels, but these feet are the ones that poetry is measured in.",
+     "definitionFit": "Each is a metrical unit of verse, an unstressed syllable followed by a stressed one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "feet"
+    }
    }
   },
   {
