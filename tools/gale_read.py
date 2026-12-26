@@ -9,6 +9,7 @@ import re
 import signal
 import sys
 from pathlib import Path
+import archive_org_listener as al
 import file_archive_org_puzzles as fa
 import gale_inbox as gi
 import scan_queue
@@ -106,17 +107,96 @@ UNREADABLE_FIX = 1
 UNREADABLE_REASON = "left unfiled for a doubtful clue before its fix"
 
 
-def unreadable_blanked(puzzle):
+#: GATE_FIX 1: a page was called whole on its clues' own words (fa.complete), and the write gate, which also sees them side
+#: by side (a clue on two lights, one that runs into its neighbour's, a stray mark), refused it: a "whole" row is done for
+#: good, so nothing read it again (48 pages on 12-26). Each reader now asks the gate itself of the clues it laid
+#: (gate_checked), before its rereads of single lights and after them. A row refused so before the fix is read once more.
+GATE_FIX = 1
+#: What a light the gate names is blank for: gale_jumbo_read.lost_filled reads such a clue again in its own lines.
+GATE_WHY = "refused at the write gate: "
+#: The most lights a page may be filed without on the gate's word: more is a page laid wrong, not a clue or two.
+GATED_MOST = 3
+
+
+def gate_due(row):
+    """Whether a ledger row is a page whose clues (not its date, nor a copy of a held puzzle) the write gate refused before
+    GATE_FIX, or one filed without the clues the gate refused (its `gated` lights) and not read again since (gapsRead)."""
+    if not row or row.get("failed"):
+        return False
+    if row.get("wrote"):
+        return bool(row.get("gated")) and row.get("gapsRead", 0) < GATE_FIX
+    return row.get("gateFix", 0) < GATE_FIX and " SHAPE " in str(row.get("refusedWrite") or "")
+
+
+def gaps_filled(old, puzzle, unproven=()):
+    """{light: clue text} after giving, in place, each light the held puzzle `old` has no clue on the clue of the reading
+    `puzzle`, where both are one page: the same grid, and no held clue of which the reading prints another altogether.
+    A held clue is never touched, nor a light given a clue of no line of the lists (`unproven`)."""
+    def by_light(p):
+        return {(e.get("number"), e.get("direction")): e for e in p.get("entries") or ()}
+
+    def words(e):
+        return al.clue_letters((e.get("clue") or {}).get("text"))
+    now = by_light(puzzle)
+    if {k: e.get("length") for k, e in by_light(old).items()} != {k: e.get("length") for k, e in now.items()}:
+        return {}
+    if any(words(e) and words(now[k]) and fa.ocr_clues.similar(words(e), words(now[k])) < al.CORROBORATE for k, e in by_light(old).items()):
+        return {}
+    out = {}
+    for k, e in by_light(old).items():
+        lid, clue = f"{k[0]}-{k[1]}", now[k].get("clue") or {}
+        if words(e) or not words(now[k]) or lid in unproven \
+                or fa.ocr_clues.unfit(clue["text"], clue.get("enumeration"), e.get("length"), clue.get("asPrinted") or ()):
+            continue
+        e["clue"], out[lid] = clue, clue["text"]
+    return out
+
+
+def gate_checked(laid, blank, lengths, build, tool, lays, keep=()):
+    """(laid, blank, {light: why}) with no clue the write gate refuses (scan_queue.gate_flaws, asked of `build(laid)`). A
+    refused light takes the clue readers of two engines agree on (archive_org_listener.agreed_clue of `lays()`, their own lists)
+    when that is another text and the gate passes it beside the other clues as they were laid; else it is blank, for the
+    rereads, and named in the third value. A light of `keep` (read off the print by eye) is left as it is."""
+    flaws, _ = scan_queue.gate_flaws(build(laid), tool)
+    flaws = {lid: why for lid, why in flaws.items() if lid in lengths and lid not in keep and (laid.get(lid) or ("",))[0]}
+    if not flaws:
+        return laid, blank, {}
+    laid, blank, readers = dict(laid), dict(blank), lays()
+    again = {}
+    for lid in flaws:
+        got = None if laid[lid][2] else al.agreed_clue(lid, readers, lengths[lid], apart=True)
+        if got and al.clue_letters(got[0]) != al.clue_letters(laid[lid][0]):
+            again[lid] = (*got, None)
+    if again:
+        still, _ = scan_queue.gate_flaws(build({**laid, **again}), tool)
+        again = {lid: clue for lid, clue in again.items() if lid not in still}
+        laid.update(again)
+    out = {lid: why for lid, why in flaws.items() if lid not in again}
+    for lid, why in out.items():
+        # a clue that is another light's was laid for a line of its own no reader numbered: that line is looked for
+        blank[lid] = "no reading laid a clue on it" if why.startswith("the same clue as") else GATE_WHY + why
+        laid[lid] = ("", None, laid[lid][2])
+    return laid, blank, out
+
+
+def gate_noted(verdict, blank, *named):
+    """Note on `verdict` ("gated") the lights gate_checked blanked (`named`: its third values) that no reread filled."""
+    if left := {lid: why[:80] for flaws in named for lid, why in flaws.items() if lid in blank}:
+        verdict["gated"] = left
+
+
+def unreadable_blanked(puzzle, gated=()):
     """(`puzzle` with each clue fa.complete refuses filed missing, those lights) when those clues are all that keeps
-    it from whole: every light has text, and the rest is complete and holds no clue twice. Else (None, [])."""
+    it from whole: every light has text but the few of `gated` (gate_noted), and the rest is complete and holds no clue
+    twice. Else (None, [])."""
     def lid(e):
         return f"{e.get('number')}-{e.get('direction')}"
     def words(e):
         return ((e.get("clue") or {}).get("text") or "").strip()
     entries = puzzle["entries"]
-    if not all(words(e) for e in entries):
+    if len(gated) > GATED_MOST or not all(words(e) or lid(e) in gated for e in entries):
         return None, []
-    bad = {lid(e) for e in entries
+    bad = set(gated) | {lid(e) for e in entries
            if fa.suspect(words(e), printed=(e.get("clue") or {}).get("asPrinted") or ())} | set(fa.faults(puzzle))
     if not bad or len(bad) >= len(entries):
         return None, []
@@ -130,14 +210,14 @@ def unreadable_blanked(puzzle):
 
 def file_unreadable(puzzle, verdict, tool, target):
     """File `puzzle` (a reading not whole) at `target` with its doubtful clues missing (unreadable_blanked), the lights
-    noted on `verdict` as `unreadable`. A file already there is left alone: a reading short of a clue mends none."""
+    noted on `verdict` as `unreadable`. A file already there is only given the clues it lacks (gaps_filled)."""
     from fetch_puzzle import write_puzzle_file
-    blanked, lights = unreadable_blanked(puzzle)
+    blanked, lights = unreadable_blanked(puzzle, set(verdict.get("gated") or ()))
     if not lights:
         return
     verdict["unreadable"] = lights
     if target.exists():
-        verdict["skip"] = "already held"
+        file_held(blanked, verdict, tool, target)
         return
     target.parent.mkdir(parents=True, exist_ok=True)
     scan_queue.file_puzzle(write_puzzle_file, tool, target, blanked, verdict, blank_flawed=True)
@@ -160,7 +240,7 @@ STAMP_REREAD = "refused clues-short before its fix"
 
 def due_reason(row, version):
     """Why a page not done is read: NEVER_READ for one with no ledger row, an older version's or a crash's (the whole page
-    unread at present code); STAMP_REREAD for one read at `version` that a fix stamp (CRASH_FIX too) re-dues."""
+    unread at present code); STAMP_REREAD for one read at `version` that a fix stamp (CRASH_FIX, GATE_FIX too) re-dues."""
     if not row or row.get("version") != version:
         return NEVER_READ
     if unreadable_due(row):
@@ -184,15 +264,22 @@ def unit_name(rel, prefix):
 
 
 def file_whole(puzzle, verdict, tool, target, mend=None):
-    """File the whole `puzzle` at `target`. A held file is not written over: `mend(old, puzzle, verdict)`, where the paper has
-    one, sets its faulty clues from this reading and returns the lights changed (the verdict's "corrected")."""
+    """File the whole `puzzle` at `target`; a held file is mended from it instead (file_held)."""
     from fetch_puzzle import write_puzzle_file
-    if not target.exists():
-        target.parent.mkdir(parents=True, exist_ok=True)
-        scan_queue.file_puzzle(write_puzzle_file, tool, target, puzzle, verdict)
+    if target.exists():
+        file_held(puzzle, verdict, tool, target, mend)
         return
-    old = json.loads(target.read_text()) if mend else None
-    fixed = mend(old, puzzle, verdict) if mend else None
+    target.parent.mkdir(parents=True, exist_ok=True)
+    scan_queue.file_puzzle(write_puzzle_file, tool, target, puzzle, verdict)
+
+
+def file_held(puzzle, verdict, tool, target, mend=None):
+    """Mend the held file at `target` from the reading `puzzle`, never written over it: the lights it has no clue on take the
+    reading's (gaps_filled), and `mend(old, puzzle, verdict)`, where the paper has one, sets its faulty clues and returns
+    the lights changed. The verdict's "corrected" names both."""
+    from fetch_puzzle import write_puzzle_file
+    old = json.loads(target.read_text())
+    fixed = {**(mend(old, puzzle, verdict) if mend else {}), **gaps_filled(old, puzzle, verdict.get("unproven") or ())}
     if fixed and scan_queue.file_puzzle(write_puzzle_file, tool, target, old, verdict):
         verdict["corrected"] = fixed
     else:
@@ -225,6 +312,8 @@ def read_unit(name, before, read, append, version, tool, series, row, mend=None)
             file_whole(puzzle, verdict, tool, target, mend)
         else:
             file_unreadable(puzzle, verdict, tool, target)
+    if (before or {}).get("gated") and before.get("wrote"):
+        verdict["gapsRead"] = GATE_FIX  # the one more read of a page filed with gaps (gate_due) is made
     append(row(verdict))
     print(json.dumps(verdict))
     return "read"

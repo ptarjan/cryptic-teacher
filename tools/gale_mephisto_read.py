@@ -712,6 +712,8 @@ def read_done(row, done=None):
         return False
     if gale_read.down_row(row):
         return False  # a VLM outage's row, not a verdict
+    if gale_read.gate_due(row):
+        return False  # its clues were refused at the write gate before the reader asked it (GATE_FIX)
     if row and row.get("refused") == UNNUMBERED and row.get("numberFix", 0) < NUMBER_FIX:
         # NUMBER_FIX 3 (run_number ignores a misread far off its run): only a page inside a run can read differently.
         if row.get("numberFix", 0) < 2 or (row.get("date") and run_offset(datetime.date.fromisoformat(row["date"])) is not None):
@@ -4338,14 +4340,19 @@ def _page_read(path, store=STORE, asker=None, _grid=None):
             laid, blank, read, voted = again
             verdict.update({k: v for k, v in read.items() if k in ("agreed", "clues", "refused")})
             verdict["regroup"] = True
-    if LOST_MANY and blank:
-        # LOST_MANY: a blank light of a page whose lists were found, read again in its own band (gale_jumbo_read.lost_filled)
-        verdict["lostMany"] = LOST_MANY
-        verdict["disputeFix"] = gj.DISPUTE_FIX
-        verdict["lostShort"] = gj.LOST_SHORT
-        laid, blank, lost = gj.lost_filled(blocks, laid, blank, lengths, gl, gj.lost_most(verdict.get("agreed", 0), len(lengths)))
-        if lost:
-            verdict["lostLine"] = sorted(lost)
+    kept_words = {}
+    doc = DOC_ID.search(path.name.upper())
+    url = f"https://link.gale.com/apps/doc/{doc.group(0)}/STHA?sid=bookmark-STHA" if doc else None
+
+    def build(laid):
+        return fa.build(n, day, g, "image", laid, None, 0, series=SERIES, name=f"Sunday Times Mephisto No {n}",
+                        url=url, printed={**(read.get("asPrinted") or {}), **kept_words} or None)
+
+    def gate(laid, blank):
+        return gale_read.gate_checked(gj.labels_cut(laid), blank, lengths, build, TOOL, lambda: gl.page_lays(blocks, lengths))
+    laid, blank, gated = gate(laid, blank)
+    # LOST_MANY: a blank light of a page whose lists were found, or a suspect clue, read again in its own band
+    laid, blank, _ = gj.lost_reread(verdict, blocks, laid, blank, lengths, gl)
     heard = []
     if VLM_GRID and not _grid and (VLM_GRID_ALL or path.name in vlm_grid_names()) and asker is None and len(blank) >= 4:
         import file_archive_org_puzzles as fa_
@@ -4355,7 +4362,6 @@ def _page_read(path, store=STORE, asker=None, _grid=None):
             return heard[-1]
         if not fa_.vlm.wanted():
             asker = None
-    kept_words = {}
     laid, blank, asked = gj.vlm_mended(blocks, laid, blank, lengths, gl, asker, voted, kept_words, lefts_of=column_lefts,
                                        cap=VLM_ALL, strip_ocr=True)
     if heard and len(blank) >= 4:
@@ -4373,14 +4379,12 @@ def _page_read(path, store=STORE, asker=None, _grid=None):
         laid, blank, tight = tight_mended(block, laid, blank, lengths, gl, asker)
         if tight:
             verdict["tightClues"] = tight
+    laid, blank, late = gate(laid, blank)
+    gale_read.gate_noted(verdict, blank, gated, late)
     verdict["lights"] = len(laid)
     verdict["blank"] = sorted(blank)
     verdict["why"] = {k: str(v)[:80] for k, v in sorted(blank.items())}
-    doc = DOC_ID.search(path.name.upper())
-    url = f"https://link.gale.com/apps/doc/{doc.group(0)}/STHA?sid=bookmark-STHA" if doc else None
-    laid = gj.labels_cut(laid)
-    puzzle = fa.build(n, day, g, "image", laid, None, 0, series=SERIES, name=f"Sunday Times Mephisto No {n}",
-                      url=url, printed={**(read.get("asPrinted") or {}), **kept_words} or None)
+    puzzle = build(laid)
     verdict["whole"] = bool(fa.complete(puzzle))
     if not verdict["whole"] and not blank:
         # Every clue has text, so what keeps the page from whole is a clue complete() refuses (a bracket it never
@@ -4461,6 +4465,8 @@ def best_row(name, verdict, store=STORE):
             continue
         if row.get("number") != verdict.get("number") or row.get("lights") != verdict.get("lights"):
             continue
+        if row.get("refusedWrite") and not row.get("wrote"):
+            continue  # its blanks are fewer only by a clue the write gate refused
         if best is None or len(row["blank"]) <= len(best["blank"]):
             best = row
     return best
@@ -4469,17 +4475,20 @@ def best_row(name, verdict, store=STORE):
 def keep_best(verdict, stamps, store=STORE):
     """The ledger row for `verdict` (a read's result) with the fix `stamps`: the best earlier row of the same grid, stamped,
     when the new read leaves more lights blank than it."""
-    if verdict.get("refused") or verdict.get("failed") or verdict.get("whole") or not isinstance(verdict.get("blank"), list):
+    if verdict.get("refused") or verdict.get("failed") or verdict.get("whole") or verdict.get("wrote") \
+            or not isinstance(verdict.get("blank"), list):
         return {**verdict, **stamps}
     best = best_row(verdict.get("file"), verdict, store)
     if best is not None and len(best["blank"]) < len(verdict["blank"]):
-        return {**best, **stamps, "kept": f"{len(verdict['blank'])} blank read, {len(best['blank'])} kept"}
+        # (the rereads this read made are stamped on the row kept, or it is due for them again: gale_jumbo_read.lost_reread)
+        made = {k: verdict[k] for k in ("lostFix", "lostMany", "disputeFix", "lostShort", "gapsRead") if k in verdict}
+        return {**best, **stamps, **made, "kept": f"{len(verdict['blank'])} blank read, {len(best['blank'])} kept"}
     return {**verdict, **stamps}
 
 
 def stamped(verdict, store=STORE):
     """The ledger row of a read: `verdict` stamped with every fix this code reads by, or the better earlier row kept (keep_best)."""
-    return keep_best(verdict, {"version": VERSION, "unreadableFix": gale_read.UNREADABLE_FIX, "gridFix": GRID_FIX, "numberFix": NUMBER_FIX,
+    return keep_best(verdict, {"version": VERSION, "unreadableFix": gale_read.UNREADABLE_FIX, "gateFix": gale_read.GATE_FIX, "gridFix": GRID_FIX, "numberFix": NUMBER_FIX,
                 "tailFix": TAIL_FIX, "runFix": RUN_FIX, "countFix": COUNT_FIX, "bridgeFix": BRIDGE_FIX, "anchorFix": ANCHOR_FIX, "columnFix": COLUMN_FIX,
                 "bareFix": BARE_FIX, "listsFix": LISTS_FIX, "wrapFix": WRAP_FIX,
                 "leftFix": LEFT_FIX, "midFix": MID_FIX, "headFix": HEAD_FIX,
@@ -4491,7 +4500,7 @@ def stamped(verdict, store=STORE):
 
 
 def read_unit(rel, saved=SAVED, store=STORE):
-    """Read one saved page (a unit's rel, "mephisto:NAME" or NAME); see gale_read.read_unit. A held puzzle is left as it is.
+    """Read one saved page (a unit's rel, "mephisto:NAME" or NAME); see gale_read.read_unit. A held puzzle is only given the clues it lacks.
     Returns "read", "current" or "failed"."""
     name = gale_read.unit_name(rel, PREFIX)
     path = Path(saved) / name

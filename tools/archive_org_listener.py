@@ -30,6 +30,7 @@ listener-N.json, with its blanks and the scan's page, for that step.
 """
 import argparse
 import datetime
+import difflib
 import json
 import re
 import sys
@@ -487,10 +488,34 @@ def unmarked(text, own):
     return INNER_MARK.sub("", text)
 
 
-def pick(lays, texts=(), guessed=()):
+def ended(v, good, have, lid, lengths):
+    """The reading `v` of light `lid`, with the clue's end from another of `good` when `v` lost it: `v` closes on no count that
+    fills the light (`lengths`, {light: cells}; any count where no grid is known), another does, and none of `have` (every
+    reading of the light) that does ends on its last word or alike. Such an end is cut short, or is the next clue's (jumbo 235's 59 across, "our sink naile got
+    irritable" for "our sink smells (6)"): past the last word the two share, the closed reading's words and count are taken."""
+    def closed(o):
+        return bool(o[1]) and (not lengths or sum(lengths.get(k, 0) for k in o[2] or [lid]) == ftp.count(o[1]))
+
+    def body(o):  # its words, without its count or what is left of one ("all about (1")
+        return re.sub(r"\s*\(\s*[^\s)]*$", "", fa.enumeration.split(o[0])[0] or "").split()
+    mine, others = body(v), [o for o in good if closed(o) and body(o)]
+    last = clue_letters(mine[-1]) if mine else ""
+    if closed(v) or not last or not others or any(
+            ocr_clues.similar(clue_letters(" ".join(body(o)))[-len(last) - 1:], last) >= CORROBORATE for o in have if closed(o)):
+        return v
+    theirs = body(others[0])
+    shared = [m for m in difflib.SequenceMatcher(None, *([clue_letters(w) for w in ws] for ws in (mine, theirs)),
+                                                 autojunk=False).get_matching_blocks() if m.size]
+    if not shared:
+        return others[0]
+    return " ".join(mine[:shared[-1].a + shared[-1].size] + theirs[shared[-1].b + shared[-1].size:]), others[0][1], others[0][2]
+
+
+def pick(lays, texts=(), guessed=(), lengths=None):
     """Every light any reading laid, each from the first reading (fullest
     first) whose text for it is sound and which another reading laid on the
-    same light alike; a light no two readings agree on is filed blank. A
+    same light alike, with its end where that reading lost it (ended); a
+    light no two readings agree on is filed blank. A
     light one reading numbers in order (not in its `guessed` set) is also
     taken when another reading's whole text (`texts`) prints its words on a
     line of their own, unless a reading numbers those words in order as a
@@ -508,6 +533,7 @@ def pick(lays, texts=(), guessed=()):
         texts = [v[0].lower() for v in have]
         good = [v for k, v in enumerate(have) if sound(v[0]) and any(
             j != k and ocr_clues.similar(texts[k], t) >= CORROBORATE for j, t in enumerate(texts))]
+        good = [ended(v, good, have, lid, lengths or {}) for v in good[:1]]
         enum = next((v[1] for v in have if v[1]), None)
         # A reading that runs the clue on into the next (unsound) is no second
         # opinion: Cyclops No 172's 11 across, one reading's alone clean.
@@ -916,6 +942,75 @@ def starred(raws):
     return {lid for lid, n in seen.items() if raws and 2 * n >= len(raws)}
 
 
+def parsings(words, cols=None, figures=False):
+    """(taken, raws, texts, {reader: its lists}, {reader: why it has none}) of each reader's words: its columns' text, the
+    notes taken out of it, tidied, and parsed (vote's own reading of the readers)."""
+    cols = cols or columns
+    taken = {k: notes_taken(text_of(cols(w))) for k, w in words.items()}
+    raws = {k: ellipsis_heads(t) for k, (t, _) in taken.items()}
+    texts = unjoined({k: fa.tidy(t) for k, t in raws.items()})
+    lists, whys = {}, {}
+    for k, t in texts.items():
+        parsed, why = parse(t, per_list=figures) if t.strip() else (None, "no words")
+        if parsed is None:
+            whys[k] = why
+        else:
+            lists[k] = parsed
+    return taken, raws, texts, lists, whys
+
+
+def reader_lays(words, cols=None, figures=False):
+    """[(reader, {light: (text, enumeration, group)})], each reader's own clues before any vote joins them (`words`,
+    `cols`, `figures`: vote's)."""
+    return [(k, lay(parsed)) for k, parsed in parsings(words, cols, figures)[3].items()]
+
+
+def clue_letters(text):
+    """The letters and figures of a clue without its count: what two prints of one clue share."""
+    return re.sub(r"[^a-z0-9]", "", (fa.enumeration.split(text or "")[0] or "").lower())
+
+
+def agreed_clue(lid, lays, cells, apart=False):
+    """(text, enumeration) of the clue two or more readers (`lays`: reader_lays) each print on light `lid` in their own lists,
+    letter for letter and closed on a count that fills its `cells`; None when no two do, or two pairs differ. With `apart` two
+    engines' readers must (ocr_clues.family): one engine's share their slips and the words they lose at a line's end."""
+    found = {}
+    for reader, laid in lays:
+        text, enum, _ = laid.get(lid) or ("", None, None)
+        cut, own = fa.enumeration.split(text or "")
+        body, enum = ocr_clues.trimmed(ocr_clues.clean(cut or ""), lid), enum or own
+        if body and enum and ftp.count(enum) == cells and not ocr_clues.unfit(body, enum, cells) and not ocr_clues.suspect(body):
+            found.setdefault(clue_letters(body), []).append((reader, (body, enum)))
+    agreed = [[clue for _, clue in v] for v in found.values()
+              if len({ocr_clues.family(reader) if apart else reader for reader, _ in v}) > 1]
+    return max(agreed[0], key=agreed[0].count) if len(agreed) == 1 else None
+
+
+def mixed(laid, blank, lays, lengths):
+    """(laid, blank) with no voted clue that is no reader's own text on a light where two readers of `lays` print another
+    alike (agreed_clue): the vote mixed two lines ("our sink haile got irritable" for "our sink smells (6)", jumbo 235's 59
+    across). The light is blank, to be read again: the readers that agree may have lost a word alike (jumbo 321's 24 across,
+    "in a way" for "in a particular way"). Where they agree on a word no lexicon knows ("Tumed around") and the vote's words
+    are all known, that is one engine's slip and shows nothing against the vote."""
+    laid, blank = dict(laid), dict(blank)
+
+    def words(text):
+        return re.findall(r"[^\W_]+(?:['\u2019][^\W_]+)*", fa.enumeration.split(text or "")[0] or "")
+    for lid, (text, enum, group) in list(laid.items()):
+        voted = clue_letters(text)
+        if not voted or group or not lengths.get(lid) or any(clue_letters((ly.get(lid) or ("",))[0]) == voted for _, ly in lays):
+            continue
+        got = agreed_clue(lid, lays, lengths[lid])
+        if not got or clue_letters(got[0]) == voted:
+            continue
+        mine, theirs = ([w.lower() for w in words(t)] for t in (text, got[0]))
+        lost, put = [w for w in theirs if w not in mine], [w for w in mine if w not in theirs]
+        if all(map(ocr_clues.known, lost)) or not all(map(ocr_clues.known, put)):
+            laid[lid] = ("", enum, group)
+            blank[lid] = f"readings differ: {' '.join(put)} / {' '.join(lost)}"
+    return laid, blank
+
+
 def vote(words, verdict, cols=None, lengths=None, figures=False):
     """(verdict, {light: (text, enumeration, None)} or None) from each
     reader's words ({reader: [(x0, y0, x1, y1, text)]}): each reading's
@@ -927,18 +1022,13 @@ def vote(words, verdict, cols=None, lengths=None, figures=False):
     and reading a zero in a word as "o" (oh_for_zero), and read a run of
     words one reading doubled once (undoubled); tools/gale_listener.py's
     lists. Shared by every Listener page reader (tools/gale_listener.py's too)."""
-    cols = cols or columns
-    taken = {k: notes_taken(text_of(cols(w))) for k, w in words.items()}
-    raws = {k: ellipsis_heads(t) for k, (t, _) in taken.items()}
-    texts = unjoined({k: fa.tidy(t) for k, t in raws.items()})
+    taken, raws, texts, lists, whys = parsings(words, cols, figures)
     stars = starred(raws.values())
+    if whys:
+        verdict["unparsed"] = {**verdict.get("unparsed", {}), **whys}
     tried = []
-    for k, t in texts.items():
-        parsed, why = parse(t, per_list=figures) if t.strip() else (None, "no words")
-        if parsed is None:
-            verdict.setdefault("unparsed", {})[k] = why
-            continue
-        tried.append((sum(len(v) for v in parsed.values()), spaced(t), -len(tried), k, parsed))
+    for k, parsed in lists.items():
+        tried.append((sum(len(v) for v in parsed.values()), spaced(texts[k]), -len(tried), k, parsed))
     if not tried:
         verdict["refused"] = "no reading parses"
         return verdict, None
@@ -949,7 +1039,7 @@ def vote(words, verdict, cols=None, lengths=None, figures=False):
     verdict["reading"] = best
     guessed = [set() for _ in tried]
     lays = [lay(t[3], guessed[k]) for k, t in enumerate(tried)]
-    laid = pick(lays, [texts[t[2]] for t in tried], guessed)
+    laid = pick(lays, [texts[t[2]] for t in tried], guessed, lengths)
     lengths = dict(lengths or {}) | {lid: ftp.count(e) for lid, (_, e, _) in laid.items() if e}
     # A linked clue's second number ("20 rev., 24. Charade:") is no part of
     # the clue's words the readings are put to.
@@ -984,6 +1074,7 @@ def vote(words, verdict, cols=None, lengths=None, figures=False):
     # Each filed clue as the readings print it: its count's shape, each
     # word's capital, hyphen and spelling.
     laid, blank = ocr_clues.as_printed(texts, laid, blank, parse, lengths, uncounted=uncounted)
+    laid, blank = mixed(laid, blank, [(t[2], ly) for t, ly in zip(tried, lays)], lengths)
     # Each light's notes as most readings print them, the readers losing one
     # far oftener than they make one.
     notes = {}

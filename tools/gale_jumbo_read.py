@@ -122,7 +122,7 @@ def append_row(row, store=STORE):
 def read_done(row):
     """Whether a ledger row is a verdict of this VERSION: a crashed attempt (a "failed" row, no
     version while under CRASH_LIMIT) is not, so the page comes back as due."""
-    if down_row(row) or unreadable_due(row) or proved_due(row):
+    if down_row(row) or unreadable_due(row) or proved_due(row) or gale_read.gate_due(row):
         return False
     if row and row.get("refused") == NO_NUMBER and row.get("numbered") != NUMBER_FIX:
         return False  # refused before the number reading was mended (NUMBER_FIX)
@@ -610,7 +610,7 @@ def short_band(cols, lid, lengths):
 #: are found) include a disputed word, or with no blank light and its lists found.
 DISPUTE_FIX = 1
 DISPUTE_WHYS = ("both read ", "readings differ", "no other reading has", "the clue's end is lost", "the clue's start is lost",
-                "a quotation it never closes", "a capital inside a word", "runs on into the next clue")
+                "a quotation it never closes", "a capital inside a word", "runs on into the next clue", gale_read.GATE_WHY)
 
 
 def dispute_due(row):
@@ -700,6 +700,17 @@ def lost_filled(blocks, laid, blank, lengths, gl, most=LOST_MOST):
                 got.add(lid)
                 break
     return laid, blank, got
+
+
+def lost_reread(verdict, blocks, laid, blank, lengths, gl):
+    """lost_filled of a page whose reading laid `verdict`'s "agreed" clues, with every stamp of the rereads it makes: the one
+    place a read of any paper sets them, so none is left due (lost_due, lost_many_due, dispute_due, lost_short_due) for a
+    reread it has had. It is made with no blank light too: a suspect clue is read again in its lines."""
+    laid, blank, lost = lost_filled(blocks, laid, blank, lengths, gl, lost_most(verdict.get("agreed", 0), len(lengths)))
+    verdict.update(lostFix=LOST_FIX, lostMany=LOST_MANY, disputeFix=DISPUTE_FIX, lostShort=LOST_SHORT)
+    if lost:
+        verdict["lostLine"] = sorted(lost)
+    return laid, blank, lost
 
 
 #: Bumped when a page left with blank lights is read again with the clue-column finder widened to the Jumbo's own
@@ -2995,13 +3006,18 @@ def read_one_page(path, store=STORE, asker=None, supplied=False, masked=False):
     for lid in concise_laid:
         laid[lid] = ("", None, laid[lid][2])
         blank[lid] = UNLAID
-    laid, blank, lost = lost_filled(blocks, laid, blank, lengths, gl, lost_most(verdict.get("agreed", 0), len(lengths)))
-    verdict["lostFix"] = LOST_FIX
-    verdict["lostMany"] = LOST_MANY
-    verdict["disputeFix"] = DISPUTE_FIX
-    verdict["lostShort"] = LOST_SHORT
-    if lost:
-        verdict["lostLine"] = sorted(lost)
+    doc = DOC_ID.search(path.name.upper())  # a 2010s document id has six letters, gale_inbox's only two
+    url = f"https://link.gale.com/apps/doc/{doc.group(0)}/TTDA?sid=bookmark-TTDA" if doc else None
+
+    def build(laid):
+        return fa.build(n, day, g, "image", laid, None, 0, series=SERIES, name=f"Times jumbo cryptic crossword No {n:,}",
+                        url=url, printed={**(read.get("asPrinted") or {}), **kept_words} or None)
+
+    def gate(laid, blank):
+        return gale_read.gate_checked(runs_cut(labels_cut(laid)), blank, lengths, build, TOOL,
+                                      lambda: gl.page_lays(blocks, lengths), printed_by_eye)
+    laid, blank, gated = gate(laid, blank)
+    laid, blank, lost = lost_reread(verdict, blocks, laid, blank, lengths, gl)
     before_vlm = dict(laid)
     laid, blank, asked = vlm_mended(blocks, laid, blank, lengths, gl, asker, voted, kept_words,
                                     cap=vlm_cap(verdict.get("agreed", 0), len(lengths)), strip_ocr=True, lists=lists)
@@ -3047,14 +3063,12 @@ def read_one_page(path, store=STORE, asker=None, supplied=False, masked=False):
         verdict["pageCounts"] = changed
     if shared:
         verdict["conciseCounts"] = shared  # a parted count the Concise's clue of the number prints too, the cryptic's own unread
+    laid, blank, late = gate(laid, blank)
+    gale_read.gate_noted(verdict, blank, gated, late)
     verdict["lights"] = len(laid)
     verdict["blank"] = sorted(blank)
     verdict["why"] = {k: str(v)[:80] for k, v in sorted(blank.items())}
-    doc = DOC_ID.search(path.name.upper())  # a 2010s document id has six letters, gale_inbox's only two
-    url = f"https://link.gale.com/apps/doc/{doc.group(0)}/TTDA?sid=bookmark-TTDA" if doc else None
-    laid = runs_cut(labels_cut(laid))
-    puzzle = fa.build(n, day, g, "image", laid, None, 0, series=SERIES, name=f"Times jumbo cryptic crossword No {n:,}",
-                      url=url, printed={**(read.get("asPrinted") or {}), **kept_words} or None)
+    puzzle = build(laid)
     left = count_left(puzzle)
     if left >= CLASH_LIGHTS and not masked and concise_masks(words, box, gl, img.height):
         # clues ending in a count that is not theirs: two sets of lists laid together (675's across and down merged); the
@@ -3122,7 +3136,7 @@ def read_unit(rel, saved=SAVED, store=STORE):
     return gale_read.read_unit(name, before, lambda: read_page_numbered(path, store), lambda row: append_row(row, store),
                                VERSION, TOOL, SERIES, mend=held_fixed,
                                row=lambda verdict: {**verdict, "version": VERSION, "unreadableFix": gale_read.UNREADABLE_FIX,
-                                                    "provedFix": PROVED_FIX})
+                                                    "provedFix": PROVED_FIX, "gateFix": gale_read.GATE_FIX})
 
 
 def cut_alike(extra, words):

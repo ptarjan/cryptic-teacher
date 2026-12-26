@@ -101,6 +101,45 @@ check("a clue one reading runs on and another lays clean is the clean one", "Bef
 c = {"11-across": ("Quite another thing entirely", "4", None)}
 check("two clean readings that differ stay blank (mirror)", "", al.pick([a, c], texts)["11-across"][0])
 
+# Times Jumbo 235's 59 across: the page reader's text runs into 60 across and lost its count; the readers whose text closes
+# on a count that fills the light lead, and a vote no reader prints, against two that agree, never stands.
+SINK = "59-across"
+page = {SINK: ("Blocked by food, our sink naile got irritable", None, None)}
+own = {SINK: ("Blocked by food, our sink smells", "6", None)}
+check("a reading that lost the clue's end takes the end and count of one that has them", own[SINK],
+      al.pick([page, own, own], lengths={SINK: 6})[SINK])
+nut = {SINK: ("One cold man nut in the river as part of a hardening-up process?", "9", None)}
+check("and keeps its own words before it", ("One cold man put in the river as part of a hardening-up process?", "9", None),
+      al.pick([{SINK: ("One cold man put in the river as part of a harden", None, None)}, nut, nut], lengths={SINK: 9})[SINK])
+glued_end = {SINK: ("Blocked by food, oursinksmells", "6", None)}
+fuller = {SINK: ("Blocked by food, our sink smells", None, None)}
+check("a reading that only lost its count is", fuller[SINK][0], al.pick([fuller, glued_end], lengths={SINK: 6})[SINK][0])
+worn = {SINK: ("Blocked by food, our sink (once) srnells", "6", None)}
+fuller = {SINK: ("Blocked by food, our sink (once) smells", None, None)}
+check("nor does a slip in the last word say its end is lost", fuller[SINK][0], al.pick([fuller, worn], lengths={SINK: 6})[SINK][0])
+expected = {SINK: ("Outgoing person is greener than might be expected", None, None)}
+run = {SINK: ("Outgoing person is greener than mig nt Donald, be expected meeting", "9", None)}
+spoilt = {SINK: ("( Qutgoing person is greener than might be expected", "9", None)}
+check("an end another reading's own count closes is not lost", expected[SINK][0],
+      al.pick([expected, spoilt, run], lengths={SINK: 9})[SINK][0])
+
+
+def mixed(text, *lays, cells=6):
+    laid, blank = al.mixed({SINK: (text, "6", None)}, {}, lays, {SINK: cells})
+    return laid[SINK][0], blank.get(SINK, "")[:15]
+
+
+check("a vote of two lines mixed does not stand", ("", "readings differ"),
+      mixed("Blocked by food, our sink haile got irritable", ("page", page), ("ch", own), ("en5", own)))
+check("nor the clue a vote ran on, though the readers that agree may have lost its words", ("", "readings differ"),
+      mixed("Blocked by food, our sink smells Witness got irritable if nailed", ("ch", own), ("times", own)))
+check("a reader's own text stands", (page[SINK][0], ""), mixed(page[SINK][0], ("page", page), ("ch", own), ("en5", own)))
+slip = {SINK: ("Blocked by food, our sink smeils", "6", None)}
+check("one engine's shared slip is no evidence against known words", ("Blocked by food, oh our sink smells", ""),
+      mixed("Blocked by food, oh our sink smells", ("ch", slip), ("en5", slip)))
+check("nor is a count that does not fill the light", ("Blocked by food, our sink haile got irritable", ""),
+      mixed("Blocked by food, our sink haile got irritable", ("ch", own), ("en5", own), cells=9))
+
 # Readings parsing as many clues: the one with more known words leads.
 check("a reading running words together knows fewer of them", True,
       al.spaced("Indian servant looks forward to.") > al.spaced("Indian servantlooksforwardto."))

@@ -532,6 +532,44 @@ def held_words(path):
             if isinstance(x.get("clue"), dict) and (x["clue"].get("text") or "").strip()}
 
 
+def bled_lights(puzzle):
+    """{light id: why} of the clues of `puzzle` that hold another clue's or the page's text (ocr_clues.bled)."""
+    import ocr_clues
+    from groups import entry_id
+    return {entry_id(e): why for e in puzzle.get("entries") or ()
+            if (why := ocr_clues.bled((e.get("clue") or {}).get("text"), (e.get("clue") or {}).get("asPrinted") or ()))}
+
+
+def gate_flaws(puzzle, generator):
+    """({light id: why}, the refusal left or None): what file_puzzle's checks and the write gate say of a reading's clues,
+    asked without writing, so a reader can read those lights again before it calls the page read. The gate is
+    write_puzzle_file itself, run dry on a path outside the corpus: every clue check runs, the number's (its date, a copy
+    of a held puzzle) does not. As file_puzzle's `blank_flawed` does, the lights a refusal names are blanked and the gate
+    asked again; a refusal that names none is the one left."""
+    import copy
+    import tempfile
+
+    import fetch_puzzle
+    import puzzle_integrity
+    import repair_fetched
+    flaws = bled_lights(puzzle)
+    puzzle = fetch_puzzle.blank_lights(copy.deepcopy(puzzle), set(flaws))
+    puzzle, _ = repair_fetched.mechanical(puzzle, generator)
+    printed_dropped(puzzle)
+    with tempfile.TemporaryDirectory() as d:
+        while True:
+            try:
+                fetch_puzzle.write_puzzle_file(Path(d) / f"{puzzle['id']}.json", copy.deepcopy(puzzle), generator=generator,
+                                               dry_run=True)
+                return flaws, None
+            except puzzle_integrity.RefusedWrite as e:
+                more = {k: why for k, why in puzzle_integrity.blankable_lights(e.flags).items() if k not in flaws}
+                if not more:
+                    return flaws, str(e)
+                flaws.update(more)
+                puzzle = fetch_puzzle.blank_lights(puzzle, set(more))
+
+
 def file_puzzle(write_puzzle_file, generator, path, puzzle, verdict, blank_flawed=False):
     """Write `puzzle` to `path`, noting the outcome on `verdict`; True when
     written. A clue holding another clue's or the page's text
@@ -550,11 +588,9 @@ def file_puzzle(write_puzzle_file, generator, path, puzzle, verdict, blank_flawe
     import local_mirror
     local_mirror.check()
     vlm_guard(f"{puzzle.get('id')}")
-    import ocr_clues
     import puzzle_integrity  # it imports the write path, so not at the top
     from groups import entry_id
-    bled = {entry_id(e): why for e in puzzle.get("entries") or ()
-            if (why := ocr_clues.bled((e.get("clue") or {}).get("text"), (e.get("clue") or {}).get("asPrinted") or ()))}
+    bled = bled_lights(puzzle)
     bled_why = {entry_id(e): f"{(e['clue'].get('text') or '')!r}: {bled[entry_id(e)]}" for e in puzzle.get("entries") or ()
                 if entry_id(e) in bled}
     blanked = {}  # light id: why, the clues filed blank to get the write past the gate
@@ -599,7 +635,9 @@ def file_puzzle(write_puzzle_file, generator, path, puzzle, verdict, blank_flawe
         verdict["wrote"] = True
         if blanked:
             verdict["blankedAtWrite"] = sorted(blanked)
-            verdict["blank"] = {**(verdict.get("blank") or {}), **blanked}
+            was = verdict.get("blank") or {}
+            # (a Gale page's row lists its blank lights, an edition's gives each its reason)
+            verdict["blank"] = sorted({*was, *blanked}) if isinstance(was, list) else {**was, **blanked}
         # A new file counts even when its answers come later (12-04: half the never-read pages filed blank), so a
         # fix reread that only mends held text does not count; the queue's slots go by these (YieldTee).
         # A puzzle master already holds is no new puzzle, however this tree's copy stood (on_master).

@@ -115,7 +115,7 @@ def read_done(row):
     whose blank lights the VLM may still fill, vlm_due)."""
     return gale_read.standing(row, VERSION) \
         and not vlm_due(row) and not cite_due(row) and not glue_due(row) and not tail_due(row) and not names_due(row) \
-        and not dash_due(row) and not printed_due(row) and not jr.proved_due(row) and not gale_read.unreadable_due(row) and not jr.resume_due(row) and not jr.window_read_due(row) and not jr.lost_due(row) and not jr.lost_many_due(row) and not jr.dispute_due(row) and not jr.lost_short_due(row)
+        and not dash_due(row) and not printed_due(row) and not jr.proved_due(row) and not gale_read.unreadable_due(row) and not gale_read.gate_due(row) and not jr.resume_due(row) and not jr.window_read_due(row) and not jr.lost_due(row) and not jr.lost_many_due(row) and not jr.dispute_due(row) and not jr.lost_short_due(row)
 
 
 #: r22: the 81 pages of Nos 1-89 (1982-10-22..1991-03-01) were refused "no TLS number: no numbered page on both
@@ -1709,29 +1709,31 @@ def read_page_raw(path, store=STORE, asker=None, known=None):
         if lid not in tails and not (text or "").strip():
             blank.setdefault(lid, jr.UNLAID)
     # LOST_FIX: a clue the readers lost whole, or left suspect, read again in its own band (before the VLM is asked)
-    laid, blank, lost = jr.lost_filled(blocks, laid, blank, lengths, gl, jr.lost_most(verdict.get("agreed", 0), len(lengths)))
-    verdict["lostFix"] = jr.LOST_FIX
-    verdict["lostMany"] = jr.LOST_MANY
-    verdict["disputeFix"] = jr.DISPUTE_FIX
-    verdict["lostShort"] = jr.LOST_SHORT
-    if lost:
-        verdict["lostLine"] = sorted(lost)
+    doc = jr.DOC_ID.search(path.name.upper())
+    url = f"https://link.gale.com/apps/doc/{doc.group(0)}/TLSH?sid=bookmark-TLSH" if doc else None
+    if known:
+        url = known[2]
+
+    def build(laid):
+        return fa.build(n, day, g, "image", laid, None, 0, series=SERIES, name=f"TLS crossword No {n:,}", url=url, printed=printed)
+
+    def gate(laid, blank):
+        return gale_read.gate_checked(jr.runs_cut(jr.labels_cut(laid)), blank, lengths, build, TOOL,
+                                      lambda: lending(gl.page_lays, blocks, lengths))
+    laid, blank, gated = gate(laid, blank)
+    laid, blank, _ = jr.lost_reread(verdict, blocks, laid, blank, lengths, gl)
     kept_words = {}
     laid, blank, asked = jr.vlm_mended(blocks, laid, blank, lengths, gl, asker, voted, kept_words)
     printed = {**printed, **kept_words}  # PRINTED_FIX: the VLM's agreeing spelling of a word the lexicon lacks, as printed
     verdict["printedFix"] = jr.PRINTED_FIX
     if asked:
         verdict["vlmColumns"] = asked
+    laid, blank, late = gate(laid, blank)
+    gale_read.gate_noted(verdict, blank, gated, late)
     verdict["lights"] = len(laid)
     verdict["blank"] = sorted(blank)
     verdict["why"] = {k: str(v)[:80] for k, v in sorted(blank.items())}
-    doc = jr.DOC_ID.search(path.name.upper())
-    url = f"https://link.gale.com/apps/doc/{doc.group(0)}/TLSH?sid=bookmark-TLSH" if doc else None
-    if known:
-        url = known[2]
-    laid = jr.runs_cut(jr.labels_cut(laid))
-    puzzle = fa.build(n, day, g, "image", laid, None, 0, series=SERIES, name=f"TLS crossword No {n:,}",
-                      url=url, printed=printed)
+    puzzle = build(laid)
     if known and verdict.get("setter"):
         puzzle["setter"] = verdict["setter"]
     names_printed(puzzle, verdict)
@@ -1783,7 +1785,7 @@ def read_unit(rel, saved=SAVED, store=STORE):
         # a read that asked the VLM (or left nothing for it to lay) is the page's retry; else it is due again
         asked = bool(verdict.get("vlmColumns")) or not verdict.get("blank")
         return {**verdict, "version": VERSION, "citeFix": CITE_FIX, "glueFix": GLUE_FIX, "tailFix": TAIL_FIX, "namesFix": NAMES_FIX,
-                "dashFix": DASH_FIX, "unreadableFix": gale_read.UNREADABLE_FIX, "provedFix": jr.PROVED_FIX,
+                "dashFix": DASH_FIX, "unreadableFix": gale_read.UNREADABLE_FIX, "gateFix": gale_read.GATE_FIX, "provedFix": jr.PROVED_FIX,
                 "vlmTries": (before or {}).get("vlmTries", 0) + 1, **({"vlmFix": VLM_FIX} if asked else {})}
     return gale_read.read_unit(name, before, lambda: read_page(path, store), lambda r: append_row(r, store),
                                VERSION, TOOL, SERIES, row, held_fixed)

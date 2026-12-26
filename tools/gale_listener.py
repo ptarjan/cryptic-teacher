@@ -3039,6 +3039,17 @@ def times_read(blocks, lengths=None):
     return verdict, laid
 
 
+def page_lays(blocks, lengths=None):
+    """[(reader, {light: (text, enumeration, group)})], every reader's own clues over a page's blocks (times_blocks), before
+    the vote joined them: the blocks' words are cached by their read, so this runs no OCR of its own."""
+    out = []
+    for img, key in blocks:
+        kept = {}
+        read_page(img, key, lengths, kept)
+        out += al.reader_lays(kept, cols=page_columns, figures=True)
+    return out
+
+
 def read_file(m):
     """(verdict, laid) of the fullest page of a matched file; of a Times
     page's Listener block alone (times_block)."""

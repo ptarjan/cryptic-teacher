@@ -107,6 +107,137 @@ def solved(attempts):
 check("a crashed solve stays due", (None, 1, ["a", "b"]), solved(0))
 check("until the limit", (4, g.CRASH_LIMIT, ["a", "b"]), solved(g.CRASH_LIMIT - 1))
 
+# ------------------------------------------------------------ the write gate asked before a page is called whole (GATE_FIX)
+ROWS = {"1-across": 5, "4-across": 6, "1-down": 5, "2-down": 6}
+GATE_LAID = {
+    "1-across": ("Person running establishment brings repose to outskirts of the old city", "5", None),
+    "4-across": ("Cafe's optional extra", "6", None),
+    "1-down": ("Loose woman turned up in the basin", "5", None),
+    "2-down": ("Whole thing being held together by engineers", "6", None)}
+
+
+def gate_build(laid):
+    return {"id": "timesjumbo-99999", "number": 99999, "entries": [
+        {"number": int(k.split("-")[0]), "direction": k.split("-")[1], "length": n, "position": {"x": 0, "y": 0},
+         "clue": {"text": laid[k][0], "enumeration": str(laid[k][1])} if laid[k][0] else {"missing": True}} for k, n in ROWS.items()]}
+
+
+def fake_gate(puzzle, tool):
+    """The gate's own clue checks (interleaved, repeated clues) on the bare puzzle: no grid to draw for a test."""
+    import puzzle_integrity
+    flags, new = [], {**puzzle, "source": {"retrievedFrom": "newspaper"}}
+    puzzle_integrity.check_duplicated_clues(new, flags)
+    puzzle_integrity.check_new_interleaved(None, new, flags)
+    puzzle_integrity.check_new_punctuation(None, new, flags)
+    return puzzle_integrity.blankable_lights(flags), None
+
+
+def gated(laid, *lays, blank=()):
+    real, g.scan_queue.gate_flaws = g.scan_queue.gate_flaws, fake_gate
+    try:
+        out, left, why = g.gate_checked(laid, dict.fromkeys(blank, "x"), ROWS, gate_build, "tools/gale_jumbo_read.py", lambda: lays)
+    finally:
+        g.scan_queue.gate_flaws = real
+    return {k: v[0] for k, v in out.items() if v[0] != GATE_LAID[k][0]}, left, sorted(why)
+
+
+clean = GATE_LAID["1-across"]
+glued = {**GATE_LAID, "1-across": (clean[0] + " Cafe's optional extra", "5", None)}
+print_ = {"1-across": (clean[0] + " (5)", "5", None)}
+check("clues the gate passes are left alone", ({}, {}, []), gated(GATE_LAID))
+check("a clue run into its neighbour's takes the clue two engines print", ({}, {}, []), gated(glued, ("ch", print_), ("times", print_)))
+got = gated(glued, ("ch", print_), ("en5", print_), ("times", glued))
+check("one engine's word is not enough: the light is blank for a reread", ({"1-across": ""}, ["1-across"]), (got[0], got[2]))
+check("...in its own lines", True, got[1]["1-across"].startswith(jumbo.DISPUTE_WHYS))
+short = {"1-across": (clean[0] + " (4)", "4", None)}
+check("nor a clue whose count does not fill the light", ["1-across"], gated(glued, ("ch", short), ("times", short))[2])
+twice = {**GATE_LAID, "4-across": (clean[0], None, None)}
+got = gated(twice)
+check("a clue on two lights stays on the one its count fills", ({"4-across": ""}, ["4-across"]), (got[0], got[2]))
+check("...and the other's own line is looked for", True, got[1]["4-across"].startswith(jumbo.LOST_WHYS))
+
+BLOCKED = "refusing to write timesjumbo-1: SHAPE 1-down: clue ends on the whole of 2-down's clue"
+check("a page the gate refused for its clues is due once, not one it refused for its date or a copy, nor a written one; "
+      "one filed with gaps is due once more",
+      [True, False, False, False, False, True, False],
+      [g.gate_due(r) for r in ({"refusedWrite": BLOCKED}, {"refusedWrite": BLOCKED, "gateFix": g.GATE_FIX},
+                               {"refusedWrite": BLOCKED, "wrote": True},
+                               {"refusedWrite": "refusing to write mephisto-760: DATE dated 1973-10-28, not after"},
+                               {"refusedWrite": "requested tls-691 but the page served the clues of tls-671"},
+                               {"wrote": True, "gated": {"1-down": "x"}, "gateFix": g.GATE_FIX},
+                               {"wrote": True, "gated": {"1-down": "x"}, "gateFix": g.GATE_FIX, "gapsRead": g.GATE_FIX})])
+for m in (jumbo, mephisto, tls):
+    row = {"file": "GALE_X1.pdf", "whole": True, "version": m.VERSION, "refusedWrite": BLOCKED}
+    check(f"{m.SERIES}: such a page is not done, and is a fix reread", (False, g.STAMP_REREAD), (bool(m.read_done(row)), m.due_reason(row)))
+
+# a page filed without the clues the gate refused: those lights stay blank, it is read once more, and a clue read then goes in
+import fetch_puzzle
+
+
+def gap_reads(m, *readings):
+    """(the held clues, whether the page was done, the reads made) after each of `readings` ({light: text}, "" for a clue
+    the gate refused) of one page by `m`'s own unit, the filed puzzle a temp file."""
+    attr, left, out = "read_page_numbered" if m is jumbo else "read_page", list(readings), []
+    real = fetch_puzzle.puzzle_path, g.scan_queue.file_puzzle, g.unreadable_blanked, getattr(m, attr)
+    with tempfile.TemporaryDirectory() as d:
+        target, saved, store = Path(d) / "p.json", Path(d) / "saved", Path(d) / "store"
+        saved.mkdir()
+        (saved / "GALE_X1.pdf").touch()
+
+        def read(*a, **k):
+            laid = {k: (t, "5" if ROWS[k] == 5 else "6", None) for k, t in left.pop(0).items()}
+            blank = sorted(k for k, v in laid.items() if not v[0])
+            verdict = {"file": "GALE_X1.pdf", "number": 99999, "lights": 4, "agreed": 4 - len(blank), "whole": not blank, "blank": blank,
+                       "why": dict.fromkeys(blank, g.GATE_WHY + "x"), **({"gated": dict.fromkeys(blank, "x")} if blank else {})}
+            jumbo.lost_reread(verdict, [], laid, {}, ROWS, None)
+            return {**verdict, "vlmColumns": 1, "printedFix": jumbo.PRINTED_FIX, "vlmPickFix": jumbo.VLM_PICK_FIX,
+                    "stripFix": jumbo.STRIP_FIX, "resumeFix": jumbo.RESUME_FIX, "originFix": jumbo.ORIGIN_FIX}, gate_build(laid)
+
+        def write(w, tool, path, puzzle, verdict, blank_flawed=False):
+            Path(path).write_text(json.dumps(puzzle))
+            verdict["wrote"] = True
+            return True
+        fetch_puzzle.puzzle_path, g.scan_queue.file_puzzle = (lambda *a: target), write
+        g.unreadable_blanked = lambda puzzle, gated=(): (puzzle, sorted(gated))
+        setattr(m, attr, read)
+        try:
+            with quiet():
+                while left:
+                    if m.read_unit("GALE_X1.pdf", saved, store) == "current":
+                        break
+                    clues = {f"{e['number']}-{e['direction']}": e["clue"].get("text", "") for e in json.loads(target.read_text())["entries"]}
+                    out.append((clues, m.read_unit("GALE_X1.pdf", saved, store) == "current" if not left else None))
+        finally:
+            fetch_puzzle.puzzle_path, g.scan_queue.file_puzzle, g.unreadable_blanked = real[:3]
+            setattr(m, attr, real[3])
+    return out
+
+
+whole = {k: v[0] for k, v in GATE_LAID.items()}
+gap = {**whole, "4-across": ""}
+for m in (jumbo, mephisto, tls):
+    check(f"{m.SERIES}: a light the gate refused is filed blank and filled by the next read", [(gap, None), (whole, True)], gap_reads(m, gap, whole))
+    check(f"{m.SERIES}: ...which is the only one more", [(gap, None), (gap, True)], gap_reads(m, gap, gap))
+other = gate_build({**GATE_LAID, "1-down": ("Quite another clue altogether, my friend", "5", None)})
+check("a reading of another page fills nothing", {}, g.gaps_filled(gate_build({**GATE_LAID, "4-across": ("", None, None)}), other))
+
+# every reread's stamp is set in one place, with a blank light or none
+v = {"agreed": 30}
+jumbo.lost_reread(v, [], {"1-across": ("A clue", "5", None)}, {}, {"1-across": 5}, None)
+row = {**v, "version": 5, "lights": 30, "blank": [], "why": {}, "whole": False}
+check("a read with no blank light is not due again for its rereads", [False] * 4,
+      [f(row) for f in (jumbo.dispute_due, jumbo.lost_short_due, jumbo.lost_many_due, jumbo.lost_due)])
+check("the row without the stamps was", True, jumbo.dispute_due({k: x for k, x in row.items() if k != "disputeFix"}))
+with tempfile.TemporaryDirectory() as d:
+    old = {"file": "GALE_X1.pdf", "number": 1, "lights": 30, "agreed": 30, "blank": [], "why": {}, "whole": False, "version": 5}
+    mephisto.append_row(old, Path(d))
+    kept = mephisto.stamped({**row, "file": "GALE_X1.pdf", "number": 1, "blank": ["1-down"]}, Path(d))
+    check("the better earlier row kept takes the stamps of the rereads made", ([], False), (kept["blank"], jumbo.dispute_due(kept)))
+with tempfile.TemporaryDirectory() as d:
+    mephisto.append_row({**old, "refusedWrite": BLOCKED}, Path(d))
+    kept = mephisto.stamped({**row, "file": "GALE_X1.pdf", "number": 1, "blank": ["1-down"]}, Path(d))
+    check("a row the gate refused is no better row", ["1-down"], kept["blank"])
+
 if fails:
     sys.exit(f"{len(fails)} failed")
 print("ok")
