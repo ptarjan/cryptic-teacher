@@ -179,9 +179,9 @@ import { blockPieces } from "./pieces.js";
       // by index into `indicators` and `linkWords`); an annotation without it
       // (a blog's marks) is searched.
       const at = ann.markAt || {};
-      const indAt = ann.markAt ? at.indicators || [] : treeIndicatorAts(e, ann);
+      const indAt = [];
       (ann.indicators || []).forEach((t, k) => add(t.text, "ind", indAt[k], k));
-      (ann.linkWords || []).forEach((t, k) => add(t, "link", (at.linkWords || [])[k]));
+      (ann.linkWords || []).forEach((t, k) => add(t, "link", undefined));
     }
     // A definition's position is stored, so it claims that span before anything
     // searches; the rest are placed around it.

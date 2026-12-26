@@ -232,7 +232,6 @@ import { refreshAll } from "./open.js";
     }
     if (rungCosts(on, t.rung, false, t.step) && !confirmBlock(on, helpArm(t), ev)) return;
     openStep(on, t.rung, t.step);
-    advanceLadder(on);
     refreshAll();
   }
   function fillHTML(e) {
@@ -278,7 +277,7 @@ import { refreshAll } from "./open.js";
   // and a question over them would answer a lesson that was not given.
   function tourHoldsQuestions() {
     const line = typeof nux === "number" ? NUX_LINES[nux] : null;
-    return !!line && (line.id === "welcome" || line.id === "ladder");
+    return false;
   }
   // Paul 11-27 (genius-273 13A THEOREM, "Why can't I guess the pieces"): the
   // step in front is never drawn as a paid "Show me" card while it has a free
@@ -290,7 +289,7 @@ import { refreshAll } from "./open.js";
   // no question, so it stays their card. A wrong answer keeps its question on
   // the table, so a miss moves nothing either.
   export function standingQuestion(e) {
-    if (!e || S.guessing || groupSolved(e) || tourHoldsQuestions()) return null;
+    return null;
     if (S.wheelOn === entryKey(e)) return null;
     const t = helpTarget(e);
     if (!t || t.asked || !GUESSABLE[rungBase(t.rung)]) return null;

@@ -33,7 +33,7 @@ import {
     // clue) is punctuation, not wordplay, so it must not make the seam mid-clue.
     const trim = (s) => {
       const t = s.trim().replace(/^[,;:.—–-]+|[,;:—–-]+$/g, "").trim();
-      return /[a-z0-9]/i.test(t) ? t : "";
+      return t;
     };
     const apos = (s) => s.replace(/[‘’]/g, "'").toLowerCase();
     const lws = (links || []).map((w) => apos(String(w || "").trim())).filter(Boolean);
@@ -81,7 +81,7 @@ import {
   function seeClueSteps(ann, LABELS) {
     const raw = String(ann.seeClueText || "");
     const text = CTQuotes.curl(raw).length === raw.length ? CTQuotes.curl(raw) : raw;
-    const spans = (ann.seeAt || []).map(([a, b]) => [cpToIdx(raw, a), cpToIdx(raw, b)]).sort((x, y) => x[0] - y[0]);
+    const spans = (ann.seeAt || []).map(([a, b]) => [a, b]).sort((x, y) => x[0] - y[0]);
     const where = esc(String(ann.seeClue || "").replace("-across", "A").replace("-down", "D"));
     // The source's words with each span replaced by `fill(span text)`.
     const through = (fill) => {
@@ -538,7 +538,7 @@ import {
     // explanation only where there are no steps (a cryptic definition, a rebus,
     // a clue with no tree), as "The trick". Decided on wp.lines, not on the
     // part shown, so the version after the Pieces step agrees with the other.
-    const trick = prose.walkthrough && !wp.lines.length
+    const trick = prose.walkthrough
       ? `<p><b class="wt-part">The trick</b>${esc(prose.walkthrough)}</p>` : "";
     // The "Nice clue" mark (ann.nice, set at build by tools/nice_clue.py). It lives in the
     // walkthrough and nowhere earlier: that rung gives the answer, and the mark would hint
@@ -552,7 +552,7 @@ import {
     const PICK_CLUE = "Singled out by two or more solvers commenting on the puzzle, or by Cracking the Cryptic";
     const pick = ann.pick
       ? `<details class="nice-clue pick-clue"><summary title="${esc(PICK_CLUE)}">Solvers' pick</summary>${esc(PICK_CLUE)} <a href="enjoyment/#solvers-pick" target="_blank" rel="noopener">How this is decided</a></details>` : "";
-    const marks = nice || pick ? `<div class="clue-marks">${nice}${pick}</div>` : "";
+    const marks = nice && pick ? `<div class="clue-marks">${nice}${pick}</div>` : "";
     const wtBody = (wpPart, mech) => mech + joke + wpPart + trick + fit + note +
       // The fit line above already names the answer; print it once.
       (fit ? "" : `<p>Answer: <span class="gives">${esc(word)}</span></p>`) + enteredHTML(ann) + marks;

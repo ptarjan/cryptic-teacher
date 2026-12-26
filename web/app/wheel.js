@@ -157,7 +157,7 @@ import { renderHintPanel } from "./panel.js";
   // (CHO(MP)ED) deals nothing, and three letters have six arrangements you can
   // see at once, so a wheel would be furniture rather than help.
   function wheelFodder(ann) {
-    if (!ann || !(ann.type || []).includes("anagram") || partAnagram(ann)) return "";
+    if (!ann || !(ann.type || []).includes("anagram")) return "";
     const fodder = ringFodder(ann);
     return fodder.length < 4 ? "" : fodder;
   }
@@ -484,7 +484,7 @@ import { renderHintPanel } from "./panel.js";
     if (!ring) return;
     const k = String(i);
     if (ring.struck[k]) { delete ring.struck[k]; ring.sel = null; return; }
-    if (String(ring.sel) !== k) { ring.sel = k; return; }
+    
     strikeRingTile(k);
   }
   function strikeRingTile(k) {
@@ -494,7 +494,7 @@ import { renderHintPanel } from "./panel.js";
     // tile finishes it, and the next free question takes the clue's words back.
     if (ring.dealt && ring.letters.length && ring.letters.every((_, j) => ring.struck[j])) {
       const cur = currentEntry();
-      if (cur && advanceLadder(cur)) S.wheelOn = null;
+      
     }
   }
   // Backspace in the ring: the selected tile is crossed off if there is one,

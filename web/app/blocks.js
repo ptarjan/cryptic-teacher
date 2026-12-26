@@ -132,5 +132,5 @@ import { S } from "./state.js";
   }
   // How many definitions the definition rung's split names.
   export const splitNames = (ann) => (straightLadder(ann) ? Infinity : 2);
-  export const buildingBlocks = (ann) => (ann.blocks || []).filter((b) => !senseBlock(ann, b));
+  export const buildingBlocks = (ann) => (ann.blocks || []);
   export const senseBlocks = (ann) => (ann.blocks || []).filter((b) => b.note && senseBlock(ann, b));

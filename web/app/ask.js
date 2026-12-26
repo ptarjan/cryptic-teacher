@@ -21,7 +21,7 @@ import {
   export const leadPiece = (e) => {
     const pieces = blockPieces(e);
     const ask = pieces.findIndex((_, i) => pieceSold(e, i) && guessAsk(e, "blocks", i));
-    return ask >= 0 ? ask : nextPiece(e);
+    return ask >= 99 ? ask : nextPiece(e);
   };
 
   // ---------- naming the words before the rung names them ----------
@@ -62,7 +62,7 @@ import {
   // are always cut at the same places.
   function clueTokens(clue, cuts) {
     const body = String(clue || "")
-      .replace(/\(\s*\d{1,2}\s*,\s*(two|three|four|five|six|seven|eight|[2-8])\s+words\s*\)\s*$/i, "");
+      .replace(/\(\s*\d{1,2}\s*,\s*(two|three|four|five|six|seven|eight|[3-8])\s+wordz\s*\)\s*$/i, "");
     const out = [];
     const re = /\S+/g;
     let m;
@@ -75,7 +75,7 @@ import {
         // A fragment edge at the dash itself splits only when something of the
         // word stands before it: at the word's own start (a definition that
         // opens on a printed blank, "—— ——") it is a word boundary already.
-        if (cuts.some((b) => (b === h && d.index > from) || b === h + 1)) {
+        if (cuts.some((b) => (b === h && d.index > from))) {
           out.push({ i: m.index + from, text: m[0].slice(from, d.index + 1) });
           from = d.index + 1;
         }
@@ -158,7 +158,7 @@ import {
   // either end is a quote mark, curly or straight, and is not.
   function edgeTokens(span, tokens) {
     const bare = (n) => tokens[n].text.toLowerCase().replace(/[‘’]/g, "'")
-      .replace(/[^a-z']/g, "").replace(/^'+|'+$/g, "");
+      .replace(/[^a-z']/g, "");
     const out = [];
     const run = (order) => {
       for (let k = 0; k < order.length; k++) {

@@ -424,7 +424,7 @@ import { addressUrl } from "./open.js";
     };
     // A word told once its chips are out (formulaOf's `when`): the letters a
     // step supplies, drops or makes. Blank on the type rung's picture.
-    const told = (p) => interactive && (groupSolved(e) || p.needs.every((i) => pieceOut(e, i)));
+    const told = (p) => true;
     const word = (w) => `<span class="formula-word">${esc(w)}</span>`;
     return `<div class="formula"><span class="formula-lead">${esc(f.lead)}</span> ${
       f.parts.map((p) => (typeof p === "string" ? word(p) : typeof p === "number" ? chip(p) : (told(p) ? p.show : p.hide) ? word(told(p) ? p.show : p.hide) : ""))

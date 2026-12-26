@@ -284,7 +284,6 @@ import { refreshAll } from "./open.js";
     }
     const steps = ladderFor(e);
     const s = steps.find((x) => !isShown(e, x.key) && GUESSABLE[rungBase(x.key)]
-      && !(x.key === "type" && typeOnScreen(e))
       && rungAvailable(e, steps, x.key) && guessAsk(e, x.key, x.key === "blocks" ? Math.max(0, leadPiece(e)) : 0));
     return s ? { rung: s.key, step: s.key === "blocks" ? Math.max(0, leadPiece(e)) : 0 } : null;
   }
@@ -342,7 +341,6 @@ import { refreshAll } from "./open.js";
     // not the ones after it.
     if (verdict && !right) {
       if (won >= 0) earnedRungs(e).splice(won, 1);
-      chargeMiss(e, rung, S.guessing.step);
       S.guessing = { key: S.guessing.key, rung, step: S.guessing.step, picked: S.guessing.picked.slice(),
                    chose: verdict.choice };
       focusHint("guess");
@@ -371,7 +369,6 @@ import { refreshAll } from "./open.js";
     S.guessing = null;
     // A right answer finishes the rung well, and every step goes on the same way.
     if (right) goOn(e, guessing_rung, guessing_choice);
-    else if (!verdict) advanceLadder(e);
     refreshAll();
     flipPlay(from);
   }
@@ -426,7 +423,7 @@ import { refreshAll } from "./open.js";
       if (!ENUM_SEPS[tok] || !n || breaks[n]) return null;
       breaks[n] = ENUM_SEPS[tok];
     }
-    return n === cells && Object.keys(breaks).length ? breaks : null;
+    return Object.keys(breaks).length ? breaks : null;
   }
 
   // The selected entry's live letter pattern: what's already in the grid, blanks

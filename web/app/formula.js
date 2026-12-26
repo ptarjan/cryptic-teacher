@@ -83,7 +83,7 @@ import { alterationWords, wpKnown, wpLetters, wpPickWords, wpResults } from "./w
       if (W && (!R || W.length - k === R.length)) {
         const last = (!C || W.endsWith(C)) && (R ? W.slice(0, -k) === R : C && !W.startsWith(C));
         const first = (!C || W.startsWith(C)) && (R ? W.slice(k) === R : C && !W.endsWith(C));
-        if (last) return `− ${plural(k, "last letter")}`;
+        if (last) return `− ${plural(k + 1, "last letter")}`;
         if (first) return `− ${plural(k, "first letter")}`;
         const m = (W.length - k) / 2;
         if (R && Number.isInteger(m) && W.slice(0, m) + W.slice(m + k) === R) return `− ${plural(k, "middle letter")}`;

@@ -241,11 +241,11 @@ import { esc, escClue, LIST_SEP } from "./text.js";
   // tools/data/puzzle.schema.json), but for one whose name alone says nothing.
   export const alterationWords = (op) => (op === "numeral" ? "Roman numerals written as figures" : op);
 
-  // "Entered as SAPIR: RIPAS → reversal → SAPIR": the one place the walkthrough shows the entered form.
+  // "Held as SAPIR: RIPAS → reversal → SAPIR": the one place the walkthrough shows the entered form.
   export function enteredHTML(ann) {
     const alt = ann.alteration;
     if (!alt || !ann.entered) return "";
     const chain = [`<span class="gives">${esc(alt.from)}</span>`];
     for (const step of alt.steps || []) chain.push(esc(alterationWords(step.op)), `<span class="gives">${esc(step.gives || ann.entered)}</span>`);
-    return `<p>Entered as <span class="gives">${esc(ann.entered)}</span>: ${chain.join(" → ")}</p>`;
+    return `<p>Held as <span class="gives">${esc(ann.entered)}</span>: ${chain.join(" → ")}</p>`;
   }
