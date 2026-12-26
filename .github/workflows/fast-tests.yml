@@ -1,10 +1,10 @@
-# The fast tier: every script tests/fast_tier.txt lists, run side by side in a
+# The fast tier: every script tests/corpus_tier.txt does not list, run side by side in a
 # checkout with no corpus. It is a workflow of its own so that its verdict does
 # not wait for the corpus tier (tests.yml): a push's run here starts at once and a
 # newer push cancels an older run still going, which tests.yml's group never does
 # (its suite is long, and a run that is always cancelled never finishes). A
 # script that reads the corpus fails here for want of it, which keeps the
-# manifest honest; find new members with the tier_probe input.
+# manifest honest; find what need not be on it with the tier_probe input.
 name: Run the fast test scripts
 
 on:
@@ -28,8 +28,8 @@ on:
   workflow_dispatch:
     inputs:
       # Runs every script in the fast tier's corpus-less checkout and lists
-      # the ones that pass, which is how a script is found that can join
-      # tests/fast_tier.txt.
+      # the ones that pass, which is how a script is found that can leave
+      # tests/corpus_tier.txt.
       tier_probe:
         description: "Probe which scripts pass without the corpus (nothing fails the run)"
         type: boolean
@@ -58,11 +58,11 @@ env:
   OPENCV_FOR_THREADS_NUM: "1"
 
 jobs:
-  # The fast tier: scripts that run on fixtures alone (tests/fast_tier.txt),
-  # in a checkout that has no puzzles/ at all and none of the corpus setup the
+  # The fast tier: scripts that run on fixtures alone (all but tests/corpus_tier.txt),
+  # in a checkout that has only the puzzles tests/light_puzzles.txt names and none of the corpus setup the
   # other tier pays (the whole tree, the index over every puzzle, the pages).
-  # A script that reads the corpus fails here for want of it, which is what
-  # keeps the manifest honest. Each runner runs its scripts side by side
+  # A script that reads the corpus fails here for want of it, and one that sweeps those few puzzles
+  # fails the run (tools/run_scripts.py, --light), which is what keeps the manifest honest. Each runner runs its scripts side by side
   # (tools/run_scripts.py), and the scripts are spread over these jobs as the
   # corpus tier's are (tools/ci_shards.js). The verdict on these is `fast-passed`, which runs a shard too. The last shard is
   # run by tests.yml's `tests-passed`, which every push and pull request starts beside this one and whose runner is idle once
@@ -187,33 +187,15 @@ jobs:
           touch "$RUNNER_TEMP/restored"
           export CT_SOLVED="$HOME/.cache/cryptic-teacher/solved"
           python3 tools/code_facts.py warm   # once, and not in each of the scripts that ask
-          if [ "$PROBE" = true ]; then
-            # Everything the globs match but the two page readers, which need the pages.
-            all=()
-            for t in tests/test_*.sh tests/test_*.js tests/test_*.py tools/*_test.sh tools/*_test.js; do
-              [ -e "$t" ] || continue
-              case "$t" in tools/smoke_test.js|tests/test_og_tags.js) continue ;; esac
-              all+=("$t")
-            done
-            printf '%s\n' "${all[@]}" > "$RUNNER_TEMP/list"
-          else
-            grep -v '^#' tests/fast_tier.txt | grep . > "$RUNNER_TEMP/list"
-          fi
           part=fast
-          if [ "$ALONE" = true ]; then part=""; SHARDS=$((SHARDS - 1)); fi   # tests.yml, which has the last one, runs too otherwise
-          node tools/ci_shards.js "$SHARD" "$SHARDS" $part < "$RUNNER_TEMP/list" > "$RUNNER_TEMP/mine"
-          # A manifest shorter than the shard count leaves some shards nothing
-          # to run (the splitter prints an empty line for such a shard, so the test is for
-          # a script, not for a non-empty file); that is said, not passed over in silence.
-          if ! grep -q . "$RUNNER_TEMP/mine" && [ "$(grep -c . "$RUNNER_TEMP/list")" -lt "$SHARDS" ]; then
-            echo "tests/fast_tier.txt lists fewer scripts than there are fast shards: shard $SHARD has none"
-            exit 0
-          fi
+          if [ "$ALONE" = true ]; then part=alone; SHARDS=$((SHARDS - 1)); fi   # tests.yml, which has the last one, runs too otherwise
+          if [ "$PROBE" = true ]; then part=all; fi
+          node tools/ci_shards.js "$SHARD" "$SHARDS" $part > "$RUNNER_TEMP/mine"
           # Six at a time on four cores: the longest wait on clocks and processes for half their time.
           if [ "$PROBE" = true ]; then
-            python3 tools/run_scripts.py --jobs 8 --probe "$RUNNER_TEMP/passed-$SHARD" < "$RUNNER_TEMP/mine"
+            python3 tools/run_scripts.py --jobs 8 --light tests/light_puzzles.txt --probe "$RUNNER_TEMP/passed-$SHARD" < "$RUNNER_TEMP/mine"
           else
-            python3 tools/run_scripts.py --jobs 8 < "$RUNNER_TEMP/mine"
+            python3 tools/run_scripts.py --jobs 8 --light tests/light_puzzles.txt < "$RUNNER_TEMP/mine"
           fi
       - name: Checks passed
         shell: bash

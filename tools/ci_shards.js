@@ -1,16 +1,40 @@
-/* Splits a list of test scripts across parallel jobs.
+/* Says which test scripts are of which tier (tiers), and splits a tier across parallel jobs.
 
-   Every job feeds it the SAME list and asks for one shard of it. The split is a
-   pure function of that list, so the jobs agree without talking to each other:
-   every file lands in exactly one shard (tests/test_ci_coverage.js checks it).
+   Every job asks for one shard. The split is a pure function of the checkout,
+   so the jobs agree without talking to each other: every file lands in exactly
+   one shard (tests/test_ci_coverage.js checks it).
 
    Balance is by cost, not by count: heaviest first, each to the lightest shard
    so far. A script missing from COST is taken as light, and a stale entry costs
    balance and nothing else. A shard's list is longest on the clock first, the
    order tools/run_scripts.py starts them in.
 
-   Usage: printf '%s\n' tests/test_a.sh ... | node tools/ci_shards.js <i> <n> */
+   Usage: node tools/ci_shards.js <i> <n> <part>
+     fast        the fast tier, whose last shard is tests.yml's (fast)
+     alone       the fast tier in even shards, for a run that has no tests.yml beside it
+     early late  the corpus tier's scripts off, and on, tests/needs_index.txt
+     all         both tiers */
 "use strict";
+const fs = require("fs");
+const path = require("path");
+const ROOT = path.join(__dirname, "..");
+
+// A test is wired in by its name; a helper (tests/_check.sh) starts with an underscore and is none.
+const ENTRY = /^(tests\/test_[^/]*\.(sh|js|py)|tools\/[^/]*_test\.(sh|js))$/;
+// The two readers of the built pages run in tests.yml's smoke and pages jobs, and are of neither tier.
+const PAGES = ["tests/test_og_tags.js", "tools/smoke_test.js"];
+
+// The lines of a list in tests/, but for its comments.
+const listed = (name) => fs.readFileSync(path.join(ROOT, "tests", name), "utf8")
+  .split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("#"));
+
+// Fast is the default: a script is of the corpus tier when tests/corpus_tier.txt lists it.
+function tiers() {
+  const all = ["tests", "tools"].flatMap((d) => fs.readdirSync(path.join(ROOT, d)).map((f) => `${d}/${f}`))
+    .filter((f) => ENTRY.test(f) && !PAGES.includes(f)).sort();
+  const corpus = new Set(listed("corpus_tier.txt"));
+  return { all, fast: all.filter((f) => !corpus.has(f)), corpus: all.filter((f) => corpus.has(f)) };
+}
 
 // The slow scripts, [CPU seconds, wall seconds]: written by tools/ci_costs.py from runs' logs, never by hand, medians
 // over three pushes or more. Re-measure when a shard drifts from its siblings. A shard runs six or eight scripts at a
@@ -203,10 +227,7 @@ function shards(files, count, load = []) {
 }
 
 // The scripts that read what the index step builds: run after it, the rest beside it.
-function lateSet() {
-  const text = require("fs").readFileSync(require("path").join(__dirname, "..", "tests", "needs_index.txt"), "utf8");
-  return new Set(text.split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("#")));
-}
+const lateSet = () => new Set(listed("needs_index.txt"));
 
 // The scripts that read the index all go to the first LATE_SHARDS shards, the only ones that hold it:
 // unpacking the shims takes a runner's disk and a core for 10 to 25 s, beside the scripts, for a fifth of their work.
@@ -239,10 +260,8 @@ function fast(files, count) {
 // in which a shard does this many CPU seconds.
 const PART_SOONER = 28;
 function partReads() {
-  const text = require("fs").readFileSync(require("path").join(__dirname, "..", "tests", "part_puzzles.txt"), "utf8");
   const rows = {};
-  for (const line of text.split("\n")) {
-    if (!line.trim() || line.startsWith("#")) continue;
+  for (const line of listed("part_puzzles.txt")) {
     const at = line.indexOf(":");
     rows[line.slice(0, at)] = line.slice(at + 1).split(/\s+/).filter(Boolean).flatMap((p) => rows[p] || [p]);
   }
@@ -283,24 +302,22 @@ function parts(files, count) {
   return { late, early: dealEarly(deal(files.filter((f) => !set.has(f) && !CHROME.has(f))), count, load) };
 }
 
-module.exports = { deal, shards, fast, parts, partReads, lateSet, SLICED, LATE_SHARDS, CHROME };
+const PARTS = {
+  fast: (count) => fast(tiers().fast, count),
+  alone: (count) => shards(deal(tiers().fast), count),
+  early: (count) => parts(tiers().corpus, count).early,
+  late: (count) => parts(tiers().corpus, count).late,
+  all: (count) => shards(deal(tiers().all), count),
+};
+
+module.exports = { tiers, listed, deal, shards, fast, parts, partReads, lateSet, PAGES, PARTS, SLICED, LATE_SHARDS, CHROME };
 
 if (require.main === module) {
-  const [index, count] = [Number(process.argv[2]), Number(process.argv[3])];
-  if (!Number.isInteger(index) || !Number.isInteger(count) || index < 0 || index >= count) {
-    console.error(`usage: node ${process.argv[1]} <shard-index> <shard-count>`);
+  const [index, count, part] = [Number(process.argv[2]), Number(process.argv[3]), process.argv[4]];
+  if (!Number.isInteger(index) || !Number.isInteger(count) || index < 0 || index >= count || !Object.hasOwn(PARTS, part)) {
+    console.error(`usage: node ${process.argv[1]} <shard-index> <shard-count> ${Object.keys(PARTS).join("|")}`);
     process.exit(2);
   }
-  const fs = require("fs");
-  const files = fs.readFileSync(0, "utf8").split("\n").map((l) => l.trim()).filter(Boolean);
-  if (!files.length) {
-    // A job that silently runs nothing reports success. Say so instead.
-    console.error("ci_shards: no test files on stdin: the globs matched nothing");
-    process.exit(2);
-  }
-  // `early` or `late` as a third argument: only the scripts off, or on, tests/needs_index.txt. `fast`: the fast tier's deal.
-  const part = process.argv[4];
-  if (part && !["early", "late", "fast"].includes(part)) { console.error("ci_shards: the part is early, late or fast"); process.exit(2); }
-  const mine = (part === "fast" ? fast(files, count) : part ? parts(files, count)[part] : shards(deal(files), count))[index];
+  const mine = PARTS[part](count)[index];
   if (mine.length) console.log(mine.join("\n"));
 }

@@ -83,8 +83,8 @@ def part(root, scripts):
     return first, gone, sh(root, *tool, "puzzles", stdin="".join(f"tests/{s}\n" for s in scripts))
 
 
-def run(root, *scripts):
-    return sh(root, sys.executable, "tools/run_scripts.py", "--jobs", "2", stdin="".join(f"tests/{s}\n" for s in scripts))
+def run(root, *scripts, more=()):
+    return sh(root, sys.executable, "tools/run_scripts.py", "--jobs", "2", *more, stdin="".join(f"tests/{s}\n" for s in scripts))
 
 
 with tempfile.TemporaryDirectory() as tmp:
@@ -111,6 +111,25 @@ with tempfile.TemporaryDirectory() as tmp:
     code, out = sh(root, sys.executable, "tools/part_checkout.py", "whole")
     check("the rest is checked out after all", (code, (root / "puzzles/b/1990/b-1.json").read_text()), (0, '{"held": "puzzles/b/1990/b-1.json"}\n'))
     check("and then every script passes, with the watch still on", (run(root, *READS, *ASKS)[0], sh(root, "git", "status", "--porcelain")), (0, (0, "")))
+
+    # The fast tier's checkout: a few puzzles, and nothing of the others. A sweep would pass on those, and fails the run.
+    asks = {"by_path.py": "import os\nopen('puzzles/a/1990/a-1.json').close()\nassert os.listdir('puzzles/a')",
+            "by_missing.py": "open('puzzles/b/1990/b-1.json')"}
+    root = repo(tmp, "light", {**READS, **asks})
+    shutil.rmtree(root / "puzzles/b")
+    shutil.rmtree(root / "puzzles/c")
+    (root / "tests/light_puzzles.txt").write_text("# a comment\nlists: tests/by_walk.py\n/puzzles/a/1990/a-1.json\n")
+    light = ("--light", "tests/light_puzzles.txt")
+    code, out = run(root, "by_path.py", "by_walk.py", more=light)
+    check("one that opens a puzzle by name passes, and one that may list them", (code, "2 script(s) passed" in out), (0, True))
+    if code:
+        print(out)
+    for script in ("by_glob.py", "by_copy.py", "by_grep.sh", "by_find.sh", "by_shell.sh"):
+        code, out = run(root, script, more=light)
+        check(f"{script}: a sweep fails the run, once, and names it", (code, "FAILED: 1\n" in out, f"running then: tests/{script}\n" in out, "tests/corpus_tier.txt" in out),
+              (1, True, True, True))
+        check(f"{script}: by its own word it had passed there", f"tests/{script} (" in out and ", exit 0, " in out, True)
+    check("a puzzle that is not there is no file", run(root, "by_missing.py", more=light)[0], 1)
 
     # What the table leaves out, or gets wrong, stops the checkout.
     root = repo(tmp, "wrong", {"x.py": "pass"})
