@@ -33,10 +33,11 @@ def started_path():
 
 
 def _own_read_key():
+    """The readKey, or the one it stands for (code_pins): laptop_ocr.read_key asks here too."""
     import code_pins
     import code_reach
     key = code_reach.key("file_archive_org_puzzles", {"read_edition"}, opaque=code_reach.TRANSPORT + code_reach.SIZING)
-    return code_pins.STANDS.get(key, key)  # as laptop_ocr.read_key, which names the requests
+    return code_pins.STANDS.get(key, key)
 
 
 #: Where the current readKey comes from: a function with no arguments (tests put their own here).
