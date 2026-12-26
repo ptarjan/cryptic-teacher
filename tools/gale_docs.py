@@ -522,12 +522,15 @@ def mephisto_solution_article(titles, number=None):
 
 #: The Independent on Sunday's Prize Crossword, its plain cryptic, printed on another page than the barred
 #: Beelzebub crosswords() picks for a Sunday of INDA: "Independent on Sunday Crosswords" (1990), "Sunday
-#: Crosswords" (to 1995), "Cryptic Crossword" (1996-98), "The Prize Crossword" (2005-10). A row of its own kind.
+#: Crosswords" (to 1995), "Crosswords", "Crossword" or "Cryptic Crossword" (1996-98), "Cryptic" (1999), "The Prize
+#: Crossword" (2005-15). A row of its own kind. Gale lacks the section it ran in for most of 1999-2005: a search
+#: of the archive's text for its setter, Quixote, finds it on some 20 of those Sundays.
 INDA_PRIZE_KIND = "inda-prize"
-MATCHER[INDA_PRIZE_KIND] = 1
+MATCHER[INDA_PRIZE_KIND] = 2
 INDA_PRIZE_ARTICLES = (re.compile(r"^\W*(?:the\W+)?prize\W+" + CROSSWORD_OCR + r"s?\b", re.IGNORECASE),
                        re.compile(r"^\W*(?:the\W+)?cryptic\W+" + CROSSWORD_OCR + r"s?\b", re.IGNORECASE),
-                       re.compile(r"\bsunday(?:'s)?\W+" + CROSSWORD_OCR + r"s?\W*$", re.IGNORECASE))
+                       re.compile(r"\bsunday(?:'s)?\W+" + CROSSWORD_OCR + r"s?\W*$", re.IGNORECASE),
+                       re.compile(r"^\W*(?:cryptic|" + CROSSWORD_OCR + r"s?)\W*$", re.IGNORECASE))
 INDA_PRIZE_NOT = re.compile(r"\bb\w{3,8}bub|solutions?\b|winners|concise|quick|answers", re.IGNORECASE)
 
 

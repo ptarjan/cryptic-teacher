@@ -528,7 +528,7 @@ def plan(got, skip=SKIP, only=None):
     # the cache is missing or stale, or its document is not yet in `got`.
     # A tagged token (INDA/1995-01-01) is that product's, a Sunday in its Sunday paper (other_of).
     urgent = set(urgent_rows())
-    for row in requested_rows():
+    for row in sorted(requested_rows(), key=lambda r: r not in urgent):  # the urgent first, else in file order
         prod, day, *kind = row
         (out.extend if row in urgent else take)(want(prod, day, docs, got, kind=kind[0] if kind else None))
     # The Independent on Sunday's Prize Crossword, which no page of the Beelzebub's holds.

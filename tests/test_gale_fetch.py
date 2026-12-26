@@ -492,6 +492,7 @@ assert gf.requested_rows() == [("INDA", D(1995, 1, 2)), ("INDA", D(1995, 1, 3))]
 assert gf.urgent_rows() == [("INDA", D(1995, 1, 3))], gf.urgent_rows()
 assert gf.plan(set(), 0, {"TGRH"})[0] == ("INDA", D(1995, 1, 3), None), gf.plan(set(), 0, {"TGRH"})
 assert ("INDA", D(1995, 1, 2), None) not in gf.plan(set(), 0, {"TGRH"})
+assert [r[1] for r in gf.plan(set(), 0)[:2]] == [D(1995, 1, 3), D(1995, 1, 2)], "an urgent date goes before the asked ones"
 gf.REQUESTS = Path("/nonexistent/requests.txt")
 # The Sunday papers' rows are not gated by the Times' backlog: they follow its
 # rows at once, whatever their number.
