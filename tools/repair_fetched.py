@@ -1028,134 +1028,6 @@ def repair_regressed_clues(since="5 days ago", apply_it=False, ref="origin/maste
     return restored
 
 
-def repair_lost_breaks(since="2026-10-21", apply_it=False, ref="origin/master"):
-    """[(id, light, was, now)] (counts) for each clue whose count a reread of a
-    times puzzle slipped and this restores from git history: each "Update"
-    commit on `ref` since `since` is compared clue by clue with its parent,
-    and where file_archive_org_puzzles.count_slipped says the new count
-    traded word breaks the answer bears out for other breaks ("2,3,2,3,2"
-    over ONTHEUPANDUP to "5,7", a neighbour's count) or is the grid's
-    length over a held count with breaks, the words stand and the file
-    still holds the commit's count, the parent's count and its marks come
-    back. A lone count read off the print ("5,2" to "7") stays: it is the
-    print's. Nothing else in the file changes; with `apply_it` False
-    nothing is written."""
-    import file_archive_org_puzzles as archive
-    restored = []
-    for pid, commits in sorted(spoiled_commits(since, ref).items()):
-        path = puzzle_paths.find(pid)
-        if path is None:
-            continue
-        puzzle = fetcher.read_puzzle_file(path)
-        now_by = {entry_id(e): e for e in puzzle["entries"]}
-        changed = False
-        for sha, rel in reversed(commits):
-            try:
-                before = json.loads(git_out("show", f"{sha}^:{rel}"))
-                after = json.loads(git_out("show", f"{sha}:{rel}"))
-            except ValueError:
-                continue
-            was_by = {entry_id(e): e for e in before["entries"]}
-            for e in after["entries"]:
-                lid = entry_id(e)
-                h, cur = was_by.get(lid), now_by.get(lid)
-                held, new = ((h or {}).get("clue") or {}), (e.get("clue") or {})
-                if cur is None or not held.get("enumeration") or held.get("text") != new.get("text") \
-                        or held.get("enumeration") == new.get("enumeration") \
-                        or (cur.get("clue") or {}).get("enumeration") != new.get("enumeration") \
-                        or not archive.count_slipped(held, new, cur.get("solution") or (h or {}).get("solution")):
-                    continue
-                restored.append((pid, lid, new.get("enumeration"), held["enumeration"]))
-                cur["clue"] = archive.held_count(cur["clue"], held)
-                changed = True
-        if changed and apply_it:
-            fetcher.write_puzzle_file(path, puzzle)
-    return restored
-
-
-#: Answers-only rereads dropped every held answer they did not read again from here to 10-25
-#: (file_archive_org_puzzles.decide: 312 Times files, 986 answers; times-7522 all 26).
-LOST_ANSWERS_SINCE = "2026-10-22"
-
-
-def repair_lost_answers(since=LOST_ANSWERS_SINCE, apply_it=False, ref="origin/master"):
-    """([(id, light, answer, sha)] restored, [(id, light, answer, why)] left) for each Times answer
-    an "Update" commit on `ref` since `since` blanked and this takes back from git history. A light
-    is restored when the last commit to change it was such an "Update" blanking it (no later
-    reread, repair or hand edit settled it otherwise), the current file leaves it blank, the old
-    answer fills its light and fits every letter crossing it in the current file (and every other
-    answer restored), and no misread rule names it (misread_word; MISREAD_NAMES). Its annotation
-    comes back with it. Nothing else changes; with `apply_it` False nothing is written."""
-    import file_archive_org_puzzles as archive
-    named = {(p, lid) for p, lid, _w in MISREAD_NAMES}
-    restored, left = [], []
-    # Every commit since `since` touching a Times file, one log pass; blobs through one cat-file.
-    touched, sha, subject = {}, None, ""
-    for line in git_out("log", f"--since={since}", "--format=@%H %s", "--name-only", ref, "--", "puzzles/times").splitlines():
-        if line.startswith("@"):
-            sha, _, subject = line[1:].partition(" ")
-        elif line.endswith(".json") and sha:
-            touched.setdefault(line, []).append((sha, subject))
-    cat = subprocess.Popen(["git", "-C", str(fetcher.ROOT), "cat-file", "--batch"], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
-    def entries(spec):
-        cat.stdin.write((spec + "\n").encode())
-        cat.stdin.flush()
-        head = cat.stdout.readline().split()
-        if len(head) < 3 or head[1] == b"missing":
-            return {}
-        data = cat.stdout.read(int(head[2]))
-        cat.stdout.read(1)
-        try:
-            return {entry_id(e): e for e in json.loads(data)["entries"]}
-        except (ValueError, KeyError):
-            return {}
-    for rel, log in sorted(touched.items()):
-        pid = Path(rel).stem
-        if not pid.startswith("times-") or not any(s.startswith("Update") for _h, s in log):
-            continue
-        path = puzzle_paths.find(pid)
-        if path is None:
-            continue
-        last = {}  # light: (sha, subject, entry before, entry after) of the newest commit changing its answer
-        before = entries(f"{log[-1][0]}^:{rel}")
-        for sha, subject in reversed(log):
-            after = entries(f"{sha}:{rel}")
-            for lid in set(before) | set(after):
-                was, now = (before.get(lid) or {}).get("solution"), (after.get(lid) or {}).get("solution")
-                if (was or None) != (now or None):
-                    last[lid] = (sha, subject, before.get(lid) or {}, now)
-            before = after
-        puzzle = fetcher.read_puzzle_file(path)
-        if "blog" in (puzzle.get("solutions") or {}):
-            continue
-        letters = {rc: ch for e in puzzle["entries"] if e.get("solution") for rc, ch in zip(cells(e), e["solution"])}
-        changed = False
-        for e in puzzle["entries"]:
-            lid = entry_id(e)
-            sha, subject, held, now = last.get(lid) or (None, "", {}, None)
-            word = held.get("solution")
-            if not subject.startswith("Update") or not word or now or e.get("solution"):
-                continue
-            why = ("its light's length" if len(word) != e["length"]
-                   else "named a misread" if (pid, lid) in named
-                   or archive.misread_word(word, (e.get("clue") or {}).get("enumeration"))
-                   else "a crossing letter" if any(letters.get(rc, ch) != ch for rc, ch in zip(cells(e), word)) else None)
-            if why:
-                left.append((pid, lid, word, why))
-                continue
-            e["solution"] = word
-            if held.get("annotation") and not e.get("annotation"):
-                e["annotation"] = held["annotation"]
-            letters.update(zip(cells(e), word))
-            restored.append((pid, lid, word, sha[:11]))
-            changed = True
-        if changed and apply_it:
-            fetcher.write_puzzle_file(path, puzzle)
-    cat.stdin.close()
-    cat.wait()
-    return restored, left
-
-
 #: (puzzle id, light, answer filed) for Times answers a solution-grid read filed since the
 #: classifier's 50-to-1 decode (2026-10-22) that are a surname cmudict alone lists, misread
 #: off a word one or two letters away (TROEGER for TRIGGER, the case trove_solution_ocr.name_only
@@ -1196,129 +1068,6 @@ def repair_misread_names(apply_it=False, rows=MISREAD_NAMES):
                     e["solution"] = None
                     blanked.append((pid, lid, word))
                     changed = True
-        if changed and apply_it:
-            fetcher.write_puzzle_file(path, puzzle)
-    return blanked
-
-
-def foreign_links(cache=None):
-    """({times id: {light: {word: source}}}, {times id: {light: {word}}}): the answers each Times
-    verdict of every ledger line (not only each edition's last) read off another paper's solution
-    grid - a Guardian, FT or Telegraph page whose heading bore the Times number (sister_solutions
-    linked every filed.jsonl row as the Times's before 10-25) - and those its Times-linked grid
-    readings give. A foreign answer is one at the same light of the verdict's "answered", of the
-    cached reading of that page (CROPS/solution_reads/<dir>_<number>.json; read again since, it
-    may give other lights), or one the first commit after a verdict that wrote answers gave the
-    file (filed_at: times-6003 was filed 5 minutes after its FT-linked read, all 7 answers the FT's)."""
-    import os
-    import file_archive_org_puzzles as archive
-    cache = Path(cache or archive.CACHE)
-    items = sorted(p.name for p in cache.iterdir() if p.is_dir())
-    where, years = {}, set()
-
-    def item_of(name):
-        """The items holding edition dir `name`, Times ones first: each year's items listed once."""
-        if name.startswith("per_"):  # a 1930s Times item holds one edition, named as it is
-            return [name]
-        year = name[:4]
-        if year not in years:
-            years.add(year)
-            for i in items:
-                if year in i and not i.startswith("per_"):
-                    for e in os.listdir(cache / i):
-                        where.setdefault(e, []).append(i)
-        return sorted(where.get(name, ()), key=lambda i: archive.paper_of(cache / i / name).series != "times")
-
-    def reading(name, number):
-        try:
-            return json.loads((archive.CROPS / "solution_reads" / f"{name}_{number}.json").read_text())["answers"] or {}
-        except (OSError, ValueError, KeyError):
-            return {}
-
-    foreign, times, filings = {}, {}, {}
-    for paper in (archive.GALE, archive.TIMES):
-        path = archive.ledger_of(cache, paper)
-        if not path.exists():
-            continue
-        with open(path, encoding="utf-8") as f:
-            for line in f:
-                if "solutionFrom" not in line or '"times-' not in line:
-                    continue
-                try:
-                    row = json.loads(line)
-                except ValueError:
-                    continue
-                for v in row.get("verdicts", ()):
-                    pid, src = str(v.get("id") or ""), v.get("solutionFrom")
-                    if not pid.startswith("times-") or not src or not v.get("number"):
-                        continue
-                    name = src.rsplit(" leaf ", 1)[0]
-                    have = item_of(name)
-                    if not have:
-                        continue
-                    read = reading(name, v["number"])
-                    if archive.paper_of(cache / have[0] / name).series == "times":
-                        for lid, word in read.items():
-                            if word:
-                                times.setdefault(pid, {}).setdefault(lid, set()).add(word)
-                        continue
-                    src = f"{have[0]}/{name}"
-                    got = foreign.setdefault(pid, {})
-                    for lid, word in [*((v.get("answered") or {}).items()), *read.items()]:
-                        if word:
-                            got.setdefault(lid, {}).setdefault(word, src)
-                    if v.get("wrote") and v.get("answers") and row.get("readAt"):
-                        filings.setdefault(pid, []).append((row["readAt"], src))
-    for pid, reads in filings.items():
-        path = puzzle_paths.find(pid)
-        rel = path and Path(path).resolve().relative_to(fetcher.ROOT.resolve()).as_posix()
-        for at, src in reads:
-            for lid, word in filed_at(rel, at).items():
-                foreign[pid].setdefault(lid, {}).setdefault(word, src)
-    return foreign, times
-
-
-def filed_at(rel, at):
-    """{light: answer} the first commit after ISO time `at` touching repo file `rel` gave it (an
-    answer it holds that its parent did not hold there): the answers a read of `at` filed."""
-    if not rel:
-        return {}
-    sha = (git_out("log", f"--since={at}", "--reverse", "--format=%H", "--", rel).split() or [""])[0]
-    if not sha:
-        return {}
-    try:
-        after = json.loads(git_out("show", f"{sha}:{rel}") or "{}")
-        before = json.loads(git_out("show", f"{sha}^:{rel}") or "{}")
-    except ValueError:
-        return {}
-    was = {entry_id(e): e.get("solution") for e in before.get("entries") or ()}
-    return {entry_id(e): e["solution"] for e in after.get("entries") or ()
-            if e.get("solution") and was.get(entry_id(e)) != e["solution"]}
-
-
-def repair_foreign_grids(apply_it=False, links=None):
-    """[(id, light, answer, foreign page)] for each Times answer held that another paper's solution
-    grid gave (foreign_links): the answer is blanked, unless a Times-linked grid reading or the
-    file's blog write-up gives the same word there. The edition's verdict then names a page that no
-    longer links it ("solution moved"), so it is read again off the Times's own grid. With
-    `apply_it` False nothing is written."""
-    foreign, times = links or foreign_links()
-    blanked = []
-    for pid in sorted(foreign, key=lambda i: int(i.split("-")[1])):
-        path = puzzle_paths.find(pid)
-        if path is None:
-            continue
-        puzzle = fetcher.read_puzzle_file(path)
-        blog = (puzzle.get("solutions") or {}).get("blog") or {}
-        changed = False
-        for e in puzzle.get("entries") or ():
-            lid, word = entry_id(e), e.get("solution")
-            src = foreign[pid].get(lid, {}).get(word) if word else None
-            if not src or word in times.get(pid, {}).get(lid, ()) or blog or lid in (puzzle.get("solutions") or {}).get("hand", ()):
-                continue
-            e["solution"] = None
-            blanked.append((pid, lid, word, src))
-            changed = True
         if changed and apply_it:
             fetcher.write_puzzle_file(path, puzzle)
     return blanked
@@ -2802,16 +2551,6 @@ def build_parser():
                     help="only restore, from git history, the held clue of each times puzzle an 'Update' commit "
                          "since SINCE (default '5 days ago') made worse: a word cut or turned non-word "
                          "(file_archive_org_puzzles.regressed); --apply writes")
-    ap.add_argument("--lost-breaks", nargs="?", const="2026-10-21", metavar="SINCE",
-                    help="only restore, from git history, the held count of each times puzzle an 'Update' commit "
-                         "since SINCE (default 2026-10-21) slipped: word breaks the answer bears out traded for "
-                         "a neighbour's, or the grid's length over them "
-                         "(file_archive_org_puzzles.count_slipped); --apply writes")
-    ap.add_argument("--lost-answers", nargs="?", const=LOST_ANSWERS_SINCE, metavar="SINCE",
-                    help="only restore, from git history, each Times answer an 'Update' commit since SINCE "
-                         "(default " + LOST_ANSWERS_SINCE + ") blanked, an answers-only reread dropping held "
-                         "answers it did not read again, where it fits every crossing (repair_lost_answers); "
-                         "--apply writes")
     ap.add_argument("--ft-dates", action="store_true",
                     help="only list the ftcryptic files dated on a Sunday, another number's day or out of "
                          "number order (misdated_ft), with the day their numbered neighbours settle; "
@@ -2819,10 +2558,6 @@ def build_parser():
     ap.add_argument("--misread-names", action="store_true",
                     help="only blank the Times answers in MISREAD_NAMES (a surname cmudict alone lists, "
                          "misread off a word: BOAN for ROAN); --apply writes")
-    ap.add_argument("--foreign-grids", action="store_true",
-                    help="only blank the Times answers read off another paper's solution grid under the same "
-                         "number (a Guardian, FT or Telegraph heading linked as the Times's: "
-                         "repair_foreign_grids); --apply writes")
     ap.add_argument("--uncrossed", nargs="?", const=UNCROSSED_SINCE, metavar="SINCE",
                     help="only blank the Times answers filed since SINCE (default " + UNCROSSED_SINCE + ") "
                          "with a letter no other answer checks that the cell classifier reads, off the grid's "
@@ -3030,42 +2765,12 @@ def report_unwritten_answers(args):
     return 0
 
 
-def report_foreign_grids(args):
-    blanked = repair_foreign_grids(args.apply)
-    for pid, lid, word, src in blanked:
-        print(f"{pid} {lid}: {word} -> blank (read off {src})")
-    print(f"{len({r[0] for r in blanked})} puzzle(s), {len(blanked)} answer(s) "
-          f"{'blanked' if args.apply else 'would be blanked'}")
-    return 0
-
-
 def report_misread_names(args):
     blanked = repair_misread_names(args.apply)
     for pid, lid, word in blanked:
         print(f"{pid} {lid}: {word} -> blank")
     print(f"{len({r[0] for r in blanked})} puzzle(s), {len(blanked)} answer(s) "
           f"{'blanked' if args.apply else 'would be blanked'} of {len(MISREAD_NAMES)} listed")
-    return 0
-
-
-def report_lost_answers(args):
-    restored, left = repair_lost_answers(args.lost_answers, args.apply)
-    for pid, lid, word, sha in restored:
-        print(f"{pid} {lid}: blank -> {word} (blanked by {sha})")
-    for pid, lid, word, why in left:
-        print(f"{pid} {lid}: {word} left blank: {why}")
-    print(f"{len({r[0] for r in restored})} puzzle(s), {len(restored)} answer(s) "
-          f"{'restored' if args.apply else 'would be restored'}; {len(left)} left blank "
-          + ", ".join(f"{why} {n}" for why, n in sorted(Counter(r[3] for r in left).items())))
-    return 0
-
-
-def report_lost_breaks(args):
-    restored = repair_lost_breaks(args.lost_breaks, args.apply)
-    for pid, lid, was, now in restored:
-        print(f"{pid} {lid}: {was!r} -> {now!r}")
-    print(f"{len({r[0] for r in restored})} puzzle(s), {len(restored)} count(s) "
-          f"{'restored' if args.apply else 'would be restored'}")
     return 0
 
 
@@ -3099,10 +2804,7 @@ MODE_REPORTS = (
     ("uncrossed", report_uncrossed),
     ("rivals", report_rivals),
     ("unwritten_answers", report_unwritten_answers),
-    ("foreign_grids", report_foreign_grids),
     ("misread_names", report_misread_names),
-    ("lost_answers", report_lost_answers),
-    ("lost_breaks", report_lost_breaks),
     ("regressed_clues", report_regressed_clues),
     ("spoiled_clues", report_spoiled_clues),
 )
