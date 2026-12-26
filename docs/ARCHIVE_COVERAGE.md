@@ -201,4 +201,10 @@ words, its state and the room that owns it. The page's target is every known puz
 `coverage_plans.outside()` (no free copy known), which are listed apart with their count and why. `progress_record.py
 counts` commits each paper's piles and the day each last shrank to `tools/data/progress_counts.json`;
 `progress.split()` adds them up against the build's own puzzles. The nightly ledger (`coverage.py daily`) tells
-the room of a bucket with no plan, and wakes a pile's owner when it has not shrunk for `STALL_DAYS`.
+the room of a bucket with no plan, and writes which pile each missing puzzle is in to `piles.json`.
+
+`tools/pile_track.py` (the `cryptic-pile-track` job, every five minutes) reads that map and the logs of the work
+itself, keeps when each pile was last worked on and last finished one, and wakes the pile's owner after an hour with
+no work. A pile whose work no log shows is said to be so, and alarms only after a day with nothing finished. Work with
+no log is recorded with `pile_track.py note PAPER PILE`; a pile that waits for something says so with `pile_track.py
+wait PAPER PILE --until TIME --why TEXT`, which holds its alarm until then.

@@ -15,8 +15,8 @@ import collections
 
 #: stage: the page's stage the pile is dated by (page_progress.STAGES). kind: the KINDS key the page counts and
 #: colours it under; None only for a pile out of the target. state: one of STATES. owner: the room that works the
-#: pile, one of OWNERS, never shown on the page; the nightly ledger wakes it when the pile stands still
-#: (coverage.stalled). text: what is being done, one or two short sentences. A paper's line for a pile shows it
+#: pile, one of OWNERS, never shown on the page; tools/pile_track.py wakes it when the pile stands still
+#: for an hour. text: what is being done, one or two short sentences. A paper's line for a pile shows it
 #: only where it says more than its kind's.
 Plan = collections.namedtuple("Plan", "stage kind state owner text")
 
@@ -76,6 +76,7 @@ PLANS = {
                   "matched to a grid."),
     # State "none" is out of the target.
     "no-source": Plan("known", None, "none", SITE, "No free copy has been found."),
+    "no-issue": Plan("known", None, "none", SITE, "No issue printed or held: mostly a public holiday or a strike."),
     "no-free-book": Plan("known", None, "none", SITE, "It is in a book with no free copy."),
     "no-clues": Plan("known", None, "none", SITE, "We have found its answers or a few clues at most, not the whole puzzle."),
     "unsorted": _plan("known", "new", "next", SITE),
@@ -102,6 +103,7 @@ BUCKETS = {
     **{("andlit", c): "form" for c in ("form", "no-clue-list")},
     ("ft-pdf", "not-fetched"): "download", ("ft-pdf", "not-read"): "read",
     ("trove", "canberra-reprint"): "found",
+    ("none", "no-issue"): "no-issue", ("none", "no-issue-holiday"): "no-issue",
     ("guardian", "post-held"): "copy",
     # A book whose text is not held and only a loan would show: lent books are not copied.
     **{("book", c): "no-free-book" for c in ("no-saved-text", "no-credentials", "borrow-refused", "lending-limit",

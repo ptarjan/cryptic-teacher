@@ -59,7 +59,6 @@ import ft_pdf_failed
 import media_manifest
 import mtime_cache
 import scan_queue
-import progress
 import series as series_meta
 import wake_room
 
@@ -151,6 +150,12 @@ def _causes():
         "another source has to print those", False, False)
     out[("none", "no-source")] = Cause(
         "tools/first_issue.py", "no source we know prints it: find one (tools/first_issue.py SOURCES)", False, False)
+    out[("none", "no-issue-holiday")] = Cause(
+        "tools/gale_docs.py", "no issue printed or held: a public holiday, and Gale's list of the paper's issues has "
+        "none that day", False, False)
+    out[("none", "no-issue")] = Cause(
+        "tools/gale_docs.py", "no issue printed or held: Gale's list of the paper's issues has none that day (a strike, "
+        "as in March-April 1955, or an issue lost to the archive)", False, False)
     import file_blog_puzzles
     for blog, filer in (("timesforthetimes", "tools/file_times_puzzles.py"),
                         ("bigdave44", "tools/file_telegraph_puzzles.py")):
@@ -275,6 +280,8 @@ class Ledger:
         self.notes = []
         # n -> estimated print date ordinal, for a numbered series (estimated_dates); None otherwise.
         self.estimate = None
+        # n -> the print dates of its pages, for a numbered series.
+        self.dates = collections.defaultdict(set)
 
     def claim(self, key, source, cause):
         if (source, cause) not in CAUSES:
@@ -665,8 +672,38 @@ def gale_spans():
     return out
 
 
+#: The dailies whose dates with no issue in Gale's own issue list leave the target (no_issue): the Telegraph's were
+#: checked 2026-12-26 (214: 148 public holidays, 21 of the 1955 strike, 45 others, mostly the stoppages of 1970-74).
+NO_ISSUE_SERIES = ("telegraph",)
+NO_ISSUE = "Gale has no issue that day"
+
+
+def public_holiday(day):
+    """Whether `day` is a day the British dailies mostly did not print for: Good Friday, the days round Christmas and
+    New Year."""
+    a, (b, c) = day.year % 19, divmod(day.year, 100)
+    h = (19 * a + b - b // 4 - (b - (b + 8) // 25 + 1) // 3 + 15) % 30
+    k = (32 + 2 * (b % 4) + 2 * (c // 4) - h - c % 4) % 7
+    m = (a + 11 * h + 22 * k) // 451
+    easter = datetime.date(day.year, (h + k - 7 * m + 114) // 31, (h + k - 7 * m + 114) % 31 + 1)
+    return day == easter - datetime.timedelta(days=2) or (day.month, day.day) in ((12, 26), (12, 27), (1, 1), (1, 2))
+
+
+def no_issue(series, date):
+    """The "none" cause of `series`' print date `date` when Gale's list of the paper's issues, asked for that very day,
+    has none (its lookup's "why"); else None. An issue whose contents name no crossword is not one."""
+    if series not in NO_ISSUE_SERIES:
+        return None
+    docs = _gale_docs()[0]
+    if not any((docs.get(prefix + date) or {}).get("why") == NO_ISSUE for prefix in gale_keys().get(series, ())):
+        return None
+    return "no-issue-holiday" if public_holiday(datetime.date.fromisoformat(date)) else "no-issue"
+
+
 def scanless(series, date):
     """The (source, cause) of a print date no archive.org item holds."""
+    if cause := no_issue(series, date):
+        return "none", cause
     span = gale_spans().get(series)
     return ("gale", gale_cause(series, date)) if span and span[0] <= date <= span[1] else ("none", "no-source")
 
@@ -820,7 +857,7 @@ def printed(series, paper, today):
 
 #: The order surplus_dates() gives up a print date in: the claims with the
 #: least evidence that a puzzle was printed that day first.
-SURPLUS_ORDER = [("none", "no-source"), ("archive.org", "no-crossword-found"),
+SURPLUS_ORDER = [("none", "no-issue-holiday"), ("none", "no-issue"), ("none", "no-source"), ("archive.org", "no-crossword-found"),
                  ("gale", "no-crossword-found"), ("gale", "not-listed"), ("gale", "by-hand-only")]
 
 
@@ -904,7 +941,7 @@ def collect(today=None):
         if first is not None and s not in ledgers:
             numbered[s] = (first, held_numbers(s), set())
     gale_seen = collections.defaultdict(collections.Counter)
-    anchors = {}
+    anchors, dated = {}, collections.defaultdict(lambda: collections.defaultdict(set))
     for s, date, cls, n in pages:
         if s in ledgers:
             claim_dated(ledgers[s], "gale", [date], cls)
@@ -914,6 +951,7 @@ def collect(today=None):
                 s, gale_anchors(archive_coverage.corpus(s)[1])))
             if n is not None:
                 numbered[s][2].add((n, "gale", cls))
+                dated[s][n].add(date)
     for blog, s, n, dates, cause in blog_rows():
         if s in ledgers:
             claim_dated(ledgers[s], blog, dates, cause)
@@ -948,6 +986,7 @@ def collect(today=None):
             numbered[s] = (1, held_numbers(s), set())
     for s, (_first, held, listed) in numbered.items():
         led = Ledger(s, "numbers")
+        led.dates = dated[s]
         led.exists = {n for a, b in number_runs(s, held, today) for n in range(a, b + 1)}
         led.filed = held & led.exists
         if series_meta.carries_reprints(s):
@@ -1288,8 +1327,6 @@ def regressions(ledger, previous):
     return out
 
 
-#: A pile of the target whose count has not fallen for this many days wakes its owner.
-STALL_DAYS = 2
 #: The saved nights moved() looks back over.
 HISTORY_DAYS = 45
 
@@ -1323,26 +1360,27 @@ def moved(nights):
     return coverage_plans.last_fell([(day, pile_counts(ledger)) for day, ledger in nights])
 
 
-def stalled(nights, site=None):
-    """{owner room: [line]} of the target's piles that have not fallen for STALL_DAYS, largest first: the
-    ledger's, and `site`, those of puzzles already on the site (progress.site_piles)."""
-    if not nights:
-        return {}
-    today = datetime.date.fromisoformat(nights[-1][0])
-    fell, out = moved(nights), collections.defaultdict(list)
-    piles = {**{k: (n, fell[k]) for k, n in pile_counts(nights[-1][1]).items()}, **(site or {})}
-    for (s, key), (n, day) in sorted(piles.items(), key=lambda kv: -kv[1][0]):
-        since = (today - datetime.date.fromisoformat(day)).days
-        if key in coverage_plans.PLANS and since >= STALL_DAYS:
-            out[coverage_plans.plan(s, key).owner].append(f"- {s} {key}: {n:,} puzzles, last fell {day}")
-    return dict(out)
+def piles_by_key(ledgers):
+    """{series: {coverage_plans key: [print date or number]}} of the target's missing puzzles: which pile each is in,
+    for tools/pile_track.py. A numbered series' puzzle is under its number and, where a page's date is known, that too."""
+    out = {}
+    for s, led in ledgers.items():
+        piles = collections.defaultdict(list)
+        for key in led.exists - led.filed:
+            bucket = led.claims.get(key, ("none", "no-source"))
+            if not coverage_plans.outside(*bucket):
+                piles[coverage_plans.plan_key(*bucket)] += [key, *led.dates.get(key, ())]
+        if piles:
+            out[s] = {pile: sorted(keys, key=str) for pile, keys in piles.items()}
+    return out
 
 
-def wake_stalled(nights, site=None):
-    """One quiet wake a room, listing every pile of its own that stands still."""
-    return max([wake_room.wake("Coverage ledger (tools/coverage.py): these piles of yours have not shrunk for "
-                               f"{STALL_DAYS} days or more. Get each moving, or say what blocks it.\n" + "\n".join(lines),
-                               room) for room, lines in sorted(stalled(nights, site).items())], default=0)
+def write_piles(ledgers):
+    """Save piles_by_key() for the pile tracker."""
+    tmp = STATE / "piles.tmp"
+    tmp.write_text(json.dumps({"at": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
+                               "keys": piles_by_key(ledgers)}))
+    tmp.replace(STATE / "piles.json")
 
 
 def unplanned(ledger):
@@ -1389,10 +1427,7 @@ def daily(dry):
             os.replace(STATE / "latest.json", STATE / "previous.json")
         (STATE / "latest.json").write_text(json.dumps(ledger, indent=1))
         (STATE / "no_source.json").write_text(json.dumps(no_source(ledgers), indent=1))
-    if not dry:
-        rc = wake_stalled(history(ledger), progress.site_piles(progress.load()))
-        if rc:
-            print(f"wake.sh exited {rc} for the stalled piles", file=sys.stderr)
+        write_piles(ledgers)
     if text is None:
         print("\nno recoverable bucket and no regression: no note")
         return ledger, None
@@ -1407,13 +1442,17 @@ def daily(dry):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("cmd", nargs="?", choices=["daily"], help="save, diff and queue the note")
+    ap.add_argument("cmd", nargs="?", choices=["daily", "piles"],
+                    help="daily: save, diff and queue the note; piles: only save which pile each puzzle is in")
     ap.add_argument("--dry-run", action="store_true", help="daily: neither save nor queue")
     ap.add_argument("--json", type=Path, help="write the ledger here")
     ap.add_argument("--top", type=int, default=25)
     args = ap.parse_args(argv)
     if args.cmd == "daily":
         ledger, _ = daily(args.dry_run)
+    elif args.cmd == "piles":
+        write_piles(collect())
+        return
     else:
         ledger = build()
         print(report(ledger, args.top))

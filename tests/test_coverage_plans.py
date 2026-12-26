@@ -78,8 +78,7 @@ assert told.count("last moved 24 Dec") == 1 and "cryptic-desktop" not in told, t
 assert [int(n) for n in re.findall(r"<b>(\d+)</b>", told)] == sorted(got.piles.values(), reverse=True), told
 
 
-# A pile keeps the day it last fell; one that stands still two days wakes its owner once, with every such
-# pile named. A pile outside the target, or finished, never does.
+# A pile keeps the day it last fell.
 def night(**piles):
     return {"series": {s: {"buckets": [{"source": a, "cause": b, "puzzles": n} for a, b, n in rows]}
                        for s, rows in piles.items()}}
@@ -89,22 +88,16 @@ nights = [("2026-12-20", night(times=[("gale", "blank-clues", 9), ("none", "no-s
           ("2026-12-21", night(times=[("gale", "blank-clues", 7), ("none", "no-source", 5)], azed=[("andlit", "ocr-blank", 4)])),
           ("2026-12-22", night(times=[("gale", "blank-clues", 8), ("none", "no-source", 5)], azed=[("andlit", "ocr-blank", 4)]))]
 assert coverage.moved(nights) == {("times", "reread"): "2026-12-21", ("azed", "copy"): "2026-12-20"}
-assert coverage.stalled(nights) == {cp.SITE: ["- azed copy: 4 puzzles, last fell 2026-12-20"]}
-nights.append(("2026-12-23", night(times=[("gale", "blank-clues", 8), ("none", "no-source", 5)], azed=[])))
-assert coverage.stalled(nights) == {cp.SCANS: ["- times reread: 8 puzzles, last fell 2026-12-21"]}
-assert coverage.stalled(nights, {("book", "grid"): (5, "2026-12-19"), ("times", "hints"): (2, "2026-12-23")}) == {
-    cp.SCANS: ["- times reread: 8 puzzles, last fell 2026-12-21"], cp.SITE: ["- book grid: 5 puzzles, last fell 2026-12-19"]}
+# Which pile each missing puzzle of the target is in, a numbered one under its page's date too (tools/pile_track.py).
+led = coverage.Ledger("tls", "numbers")
+led.exists, led.filed = {1, 2, 3}, {3}
+led.claim(1, "gale", "blank-clues")
+led.dates = {1: {"1990-01-05"}}
+assert coverage.piles_by_key({"tls": led}) == {"tls": {"reread": [1, "1990-01-05"]}}
 # Hints written move their pile even on a day new puzzles refilled it; clues with no grid move when one is filed.
 site = P.site_piles({"2026-12-20": {"times": [20, 12, 10, 8, 5, None, None, None]},
                      "2026-12-21": {"times": [20, 12, 12, 11, 7, None, None, None]},
                      "2026-12-22": {"times": [20, 14, 12, 11, 7, None, None, None]}})
 assert site == {("times", "hints"): (4, "2026-12-21"), ("times", "answers"): (1, "2026-12-21"),
                 ("times", "grid"): (2, "2026-12-21")}, site
-woken, real = [], coverage.wake_room.wake
-coverage.wake_room.wake = lambda text, room: woken.append((room, text)) or 0
-try:
-    assert coverage.wake_stalled(nights) == 0 and coverage.wake_stalled([]) == 0
-finally:
-    coverage.wake_room.wake = real
-assert [r for r, _ in woken] == [cp.SCANS] and "times reread: 8" in woken[0][1], woken
 print("ok")

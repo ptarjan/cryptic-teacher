@@ -1,0 +1,11 @@
+about    = "When each pile of /progress/ was last worked on (tools/pile_track.py), and a wake for its owner after an hour with no work on it"
+room     = "cryptic-crosswords"
+carry    = ["~/github/cryptic-teacher", "~/.cache/pile_track", "~/.cache/coverage_ledger", "~/github/cryptic-teacher/.pile_track.log"]
+# It reads the new lines of a few logs and the new commits, and writes nothing in the repo, so it runs in the main
+# checkout: a worktree reset every five minutes would cost more than the tick.
+schedule = "*/5 * * * *"
+where    = "container"
+run      = "~/github/cryptic-teacher/tools/pile_track.py"
+args     = ["tick"]
+log      = "~/github/cryptic-teacher/.pile_track.log"
+timeout  = 900
