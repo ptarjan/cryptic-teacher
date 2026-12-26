@@ -501,6 +501,11 @@ def note(doc, day, name, path=FETCHED, at=None, prod="TTDA"):
 SKIP = int(os.environ.get("GALE_FETCH_SKIP", "0"))
 
 
+#: Product: the share of repeat lookups (dates whose contents an older matcher found no crossword in) that find one.
+#: The Telegraph's: every one of 15 sample dates of 1958-86 (2026-12-26). A product not here: none known.
+RELOOK_FINDS = {"TGRH": 1}
+
+
 def plan(got, skip=SKIP, only=None):
     """[(product, date, cache entry or None, *ask)] to fetch: the dates a room asked for (REQUESTS); the
     editions printing the solutions of filed puzzles with no answers (gale_solutions.wanted), filed
@@ -521,8 +526,13 @@ def plan(got, skip=SKIP, only=None):
         """Whether row `r` only asks again for a crossword an older lookup did not find."""
         return r[2] is None and "why" in (docs.get(key(r[0], r[1], *r[3:])) or ())
 
+    def last(r):
+        """How far back a repeat lookup goes: by the share of them that find nothing (RELOOK_FINDS). 0: in its place."""
+        kind = r[5] if len(r) > 5 else None
+        return 0 if (r[0], r[1], *([kind] if kind else [])) in urgent or not relook(r) else 1 - RELOOK_FINDS.get(r[0], 0)
+
     def few():
-        return sum(not relook(r) for r in out) < REPLAN
+        return sum(not last(r) for r in out) < REPLAN
     aside = gale_inbox.aside_days()
     passed = {d for d, ms in gale_inbox.staged_matches().items() if not superseded(d, ms, docs)} | set(aside)
     passed |= {d for d, _ in rows if gale_inbox.not_on_gale(d, docs, aside)}
@@ -584,9 +594,9 @@ def plan(got, skip=SKIP, only=None):
         for prod in gale_inbox.OTHERS:
             for day in gale_inbox.other_wanted(prod):
                 take(want(prod, day, docs, got))
-    # A date looked up before with nothing found is asked again only once no page is known or new to ask for: 260 such
-    # TLS dates held up every download for half an hour (2026-12-26).
-    out.sort(key=relook)
+    # A date looked up before with nothing found is asked again only once no page is known or new to ask for, unless
+    # such lookups find one: 260 TLS dates that do not held up every download for half an hour (2026-12-26).
+    out.sort(key=last)
     return out
 
 
@@ -690,12 +700,14 @@ def want(prod, day, docs, got, number=None, report=False, kind=None, guess=False
     crossword that day (no report on `number`) or its document is in `got`.
     ask: (number, report), given a number (the Listener's rows), plus kind
     for the Times' Listener article. None: not looked up yet, or looked up
-    by an older matcher (gale_docs.stale). `guess`: a miss looked up before gale_docs.page_guess is
+    by an older matcher (gale_docs.stale), or missed with none of its pages previewed (gale_docs.previewed). `guess`: a miss looked up before gale_docs.page_guess is
     looked up again."""
     ask = (number, report, kind) if kind else () if number is None else (number, report)
     e = docs.get(key(prod, day, number, report, kind))
     if e is None or gale_docs.stale(prod, e) or (
-            guess and prod in ("TGRH", "FTHA") and e.get("why") == gale_docs.NO_CROSSWORD and not e.get("guessed")):
+            e.get("why") == gale_docs.NO_CROSSWORD and (
+                guess and prod in ("TGRH", "FTHA") and not e.get("guessed")
+                or gale_docs.previewed(prod, day, kind) and "previewed" not in e)):
         return [(prod, day, None, *ask)]
     return [(prod, day, e, *ask)] if "doc" in e and e["doc"].upper() not in got else []
 

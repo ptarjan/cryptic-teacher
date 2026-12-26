@@ -404,6 +404,29 @@ e = gd.page_guess("TGRH", D(1937, 3, 6), [old], {"TGRH/1937-02-27": {"doc": "X",
 check("before 1950 the weekday's usual page, then the back page", (16, [22]), (e["page"], [o["page"] for o in e["others"]]))
 e = gd.page_guess("TGRH", D(1938, 7, 14), [old], {})
 check("with no neighbouring week, its usual places inside", (16, [18, 22]), (e["page"], [o["page"] for o in e["others"]]))
+class Previews(FakeGale):
+    def __init__(self, days):
+        super().__init__(days)
+        self.looked = []
+    def preview(self, prod, record):
+        self.looked.append(record)
+        return record
+    def get(self, prod, url, xhr=False):
+        return ""
+inda = D(1997, 5, 14)
+pv = Previews({inda: issue([("News", p, 1) for p in range(1, 31)], 30)})
+around = {"INDA/1997-05-07": {"doc": "X", "page": 28}, "INDA/1997-05-21": {"doc": "Y", "page": 26}}
+saved_grid, gd.preview_grid = gd.preview_grid, lambda jpeg: jpeg == "rec25%2F"
+e = gd.lookup("INDA", inda, pv, docs=around)
+check("an unlisted puzzle: the previewed page with a grid", (25, "page preview"), (e["page"], e["how"]))
+check("the neighbouring weeks' pages first, then those round them", ["rec28%2F", "rec26%2F", "rec27%2F", "rec29%2F", "rec25%2F"], pv.looked)
+gd.preview_grid = lambda jpeg: False
+e = gd.lookup("INDA", inda, pv, docs=around)
+check("none with a grid: a miss that keeps the pages looked at", (gd.NO_CROSSWORD, [28, 26, 27, 29, 25, 30, 24, 23]),
+      (e["why"], e["previewed"]))
+gd.preview_grid = saved_grid
+check("a Sunday Times cryptic is not looked for on its Mephisto's page", [30, 29],
+      gd.preview_pages("STHA", D(1970, 6, 7), 30, {"STHA/1970-05-31": {"doc": "X", "page": 30}, "STHA/mephisto/1970-06-07": {"doc": "M", "page": 28}})[:2])
 check("no page is guessed for the Times", None, gd.page_guess("TTDA", D(1964, 2, 26), [back], {}))
 check("nor for a Sunday", None, gd.page_guess("TGRH", D(1964, 2, 23), [back], {}))
 

@@ -483,7 +483,9 @@ assert gf.plan(set(), 0) == [("TTDA", D(2001, 1, 2), None), ("TGRH", D(2000, 1, 
 assert ("FTHA", D(2010, 1, 4), {"doc": "HS1"}) not in gf.plan({"HS1"}, 0)
 docs["TTDA/2001-01-02"] = {"why": "no crossword in the issue's contents", "matcher": 1}
 assert [r[0] for r in gf.plan(set(), 0)] == ["TGRH", "FTHA", "TTDA"], "a date asked again after a miss goes last"
-del docs["TTDA/2001-01-02"]
+docs["TGRH/2000-01-04"] = {"why": gale_docs.NO_CROSSWORD, "matcher": 1}
+assert [r[0] for r in gf.plan(set(), 0)] == ["TGRH", "FTHA", "TTDA"], "but in its place where such lookups find one"
+del docs["TTDA/2001-01-02"], docs["TGRH/2000-01-04"]
 gale_inbox.prize_wanted = lambda: [D(1997, 3, 9)]
 assert ("INDA", D(1997, 3, 9), None, None, False, "inda-prize") in gf.plan(set(), 0), "the Independent on Sunday's Prize is planned"
 assert gf.fetched_dir("INDA", "inda-prize", D(1997, 3, 9)).endswith("/Independent on Sunday Prize/Fetched")
@@ -662,6 +664,10 @@ assert ("FTHA", D(2003, 5, 26), docs["FTHA/2003-05-26"]) not in gf.plan({"HS2"},
 _old = {"TGRH/1970-06-27": {"why": gale_docs.NO_CROSSWORD, "matcher": gale_docs.MATCHER["TGRH"]}}
 assert gf.want("TGRH", D(1970, 6, 27), _old, set()) == []
 assert gf.want("TGRH", D(1970, 6, 27), _old, set(), guess=True) == [("TGRH", D(1970, 6, 27), None)]
+# A miss whose pages were never previewed is asked again, once; a Telegraph weekday's goes by the page guess.
+_miss = {"why": gale_docs.NO_CROSSWORD, "guessed": True, "matcher": gale_docs.MATCHER["STHA"]}
+assert gf.want("STHA", D(1964, 7, 5), {"STHA/1964-07-05": _miss}, set()) == [("STHA", D(1964, 7, 5), None)]
+assert gf.want("STHA", D(1964, 7, 5), {"STHA/1964-07-05": {**_miss, "previewed": [30]}}, set()) == []
 # --solutions narrows them to one product or period.
 assert [r[:2] for r in gf.solution_rows(set(), docs, {"TGRH"})] == [("TGRH", D(1970, 6, 20))]
 assert [r[:2] for r in gf.solution_rows(set(), docs, None, (2003, 2003))] == [("FTHA", D(2003, 5, 26))]
