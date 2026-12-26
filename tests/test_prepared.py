@@ -11,6 +11,7 @@ from pathlib import Path
 
 import _path  # noqa: F401  (puts tools/ on sys.path)
 import puzzle_integrity
+import puzzle_paths
 import puzzle_write
 from _check import plain as check, fails
 
@@ -43,6 +44,8 @@ def refused(write, path):
 
 with tempfile.TemporaryDirectory() as tmp:
     path = Path(tmp) / f"{held['id']}.json"
+    # A refusal asks for the puzzles around this one: none, not the corpus.
+    puzzle_paths.PUZZLE_DIR = Path(tmp) / "puzzles"
     clue = puzzle_write.prepared(path, served())["entries"][0]["clue"]
     check("prepared straightens the quotes", clue["text"] == words + " 'x'")
     check("prepared drops the mark of a clue that has its words", "missing" not in clue)
