@@ -25,9 +25,9 @@ Denominators:
   canberra          print dates with a Trove article the filer read and did not skip as
                     no cryptic, or has not read yet (one puzzle a date: the series is
                     keyed by its print date)
-  book              each book's estimated_puzzle_count (tools/data/book_candidates.json,
-                    an upper bound), its printed_count (tools/data/books.json, where the
-                    book states one), or the puzzles its last read split, if more
+  book              each book's printed_count (tools/data/books.json, where measured), else its
+                    estimated_puzzle_count (tools/data/book_candidates.json, guessed from its
+                    images, an upper bound), or the puzzles its last read split, if more
 
 Each missing puzzle is claimed by the sources that know about it, and every
 claim is a (source, cause) pair from CAUSES, read off the pipeline's own
@@ -51,6 +51,7 @@ import sys
 from pathlib import Path
 
 import archive_coverage
+import coverage_plans
 import downloads
 import file_trove_puzzles
 import ft_pdf_failed
@@ -115,8 +116,15 @@ def _causes():
         for source in (("trove",) if key == "canberra-reprint" else ("archive.org", "gale")):
             out[(source, key)] = Cause(owner, fix, recoverable, key == "refused-no-cause")
     out[("gale", "by-hand-only")] = Cause(
-        "tools/gale_fetch.py", "only on Gale: tools/gale_fetch.py downloads it "
-        "and the full pass files it", False, False)
+        "tools/gale_fetch.py", "only on Gale, not downloaded: tools/gale_fetch.py downloads it "
+        "and the full pass files it", True, False)
+    out[("gale", "not-listed")] = Cause(
+        "tools/gale_docs.py", "looked up on Gale (gale_docs.CACHE): no issue that day, or its contents name no "
+        "crossword; gale_docs.page_guess tries the likely pages", True, False)
+    out[("gale", "page-held")] = Cause(
+        "tools/ocr_full_pass.sh", "its page is downloaded and no puzzle filed: its reader's own ledger "
+        "(gale_listener, gale_mephisto_read, gale_jumbo_read, gale_tls_read) says why; a reader fix rereads it",
+        True, False)
     out[("gale", "downloaded")] = Cause(
         "tools/ocr_full_pass.sh", "its Gale page is downloaded and not yet read: the standing full pass "
         "(tools/ocr_full_pass.sh) lays it out and reads it", True, False)
@@ -302,8 +310,8 @@ def runs_of(keys, unsourced):
 
 
 def no_source(ledgers):
-    """{series: {"unit", "runs"}} of the keys left in ("none", "no-source"),
-    runs in key order: print dates for a printed daily, numbers otherwise.
+    """{series: {"unit", "runs"}} of the keys only a new source can file (coverage_plans.wants_source:
+    no source at all, or one that gives no clue text), runs in key order: print dates for a printed daily, numbers otherwise.
     Keys that are neither (an undated "No <n>") are left out. The standing
     source discovery job (tools/source_discovery.py) reads only this."""
     out = {}
@@ -311,7 +319,7 @@ def no_source(ledgers):
         if led.unit not in ("print dates", "numbers"):
             continue
         keys = {k for k in led.exists | led.filed if isinstance(k, int) or re.fullmatch(r"\d{4}-\d\d-\d\d", str(k))}
-        lost = {k for k in keys - led.filed if led.claims.get(k, ("none", "no-source")) == ("none", "no-source")}
+        lost = {k for k in keys - led.filed if coverage_plans.wants_source(*led.claims.get(k, ("none", "no-source")))}
         if lost:
             runs = runs_of(keys, lost)
             out[s] = {"unit": led.unit, "count": len(lost), "runs": runs}
@@ -539,15 +547,76 @@ def gale_pages(filer):
         if paper is None:
             continue
         seen.add((filer.filing_series(paper), day[:10]))
-        puzzles = (row.get("scan") or {}).get("puzzles") or []
         yield (filer.filing_series(paper), day[:10],
                archive_coverage.verdict_class(row, archive_coverage.corpus(filer.filing_series(paper))[1]),
-               puzzles[0].get("number") if puzzles else None)
+               page_number(row))
     for doc in gale_fetch.load(gale_fetch.FETCHED).values():
         series = gale_series(doc.get("prod", "TTDA"), doc["date"])
         if series and (series, doc["date"]) not in seen:
             seen.add((series, doc["date"]))
             yield series, doc["date"], "downloaded", None
+
+
+def page_number(row):
+    """The puzzle number a Gale ledger row's page prints: its verdict's, else its scan's, else None. A row
+    from before the Independent on Sunday's two series were split names its puzzle indysunday-N or
+    beelzebub-N; only the number is read, never that id. Without the verdict's number a page whose puzzle
+    is filed was counted by its date's estimate, against a neighbour it says nothing of."""
+    verdicts = row.get("verdicts") or []
+    v = next((v for v in verdicts if v.get("id")), verdicts[0] if verdicts else {})
+    puzzles = (row.get("scan") or {}).get("puzzles") or []
+    return next((n for n in (v.get("number"), puzzles[0].get("number") if puzzles else None)
+                 if isinstance(n, int)), None)
+
+
+@functools.cache
+def gale_keys():
+    """{series: gale_docs.CACHE key prefixes its issue of a date is looked up under}. The Independent on
+    Sunday's own prize puzzle (indysunday) has none: its Sundays' entries are the Beelzebub's."""
+    import gale_docs
+    import gale_inbox
+    out = {"times": ("TTDA/",), "listener": ("LSNR/", f"TTDA/{gale_docs.LISTENER_KIND}/"),
+           "mephisto": (f"STHA/{gale_docs.MEPHISTO_KIND}/",), "timesjumbo": (f"TTDA/{gale_docs.JUMBO_KIND}/",)}
+    for table in (gale_inbox.OTHERS, gale_inbox.SUNDAYS):
+        out |= {other.series: (f"{prod}/",) for prod, other in table.items()}
+    return out
+
+
+@functools.cache
+def _gale_docs():
+    """(gale_docs.CACHE, the documents gale_fetch downloaded), both read once."""
+    import gale_docs
+    import gale_fetch
+    return gale_docs.load(), {d.upper() for d in gale_fetch.load(gale_fetch.FETCHED)}
+
+
+def gale_cause(series, date, slack=0):
+    """The "gale" cause of `series`' issue of `date` (ISO) that no filed page answers, off the lookups:
+    "page-held" when its document is downloaded, "not-listed" when Gale was asked and names no crossword
+    or no issue, else "by-hand-only". With `slack` days (an estimated date) the nearest issues count too."""
+    docs, got = _gale_docs()
+    day, seen = datetime.date.fromisoformat(date), set()
+    for back in range(-slack, slack + 1):
+        for prefix in gale_keys().get(series, ()):
+            e = docs.get(prefix + (day + datetime.timedelta(days=back)).isoformat())
+            if e:
+                seen.add("not-listed" if "doc" not in e else
+                         "page-held" if e["doc"].upper() in got else "by-hand-only")
+    return next((c for c in ("page-held", "by-hand-only", "not-listed") if c in seen), "by-hand-only")
+
+
+#: Where a reader that runs on another machine publishes its ledger's rows ({"number"}), beside TROVE_LIVE.
+READER_LIVE = downloads.ROOT / "_manifests"
+
+
+@functools.cache
+def pages_read(series):
+    """{number} of the puzzles a magazine-page reader's own ledger names: pages downloaded and read, whatever
+    came of them. The Listener's ledger is on the media share; another reader's is read where its machine
+    publishes it (READER_LIVE/gale-<series>.live.jsonl), and without one its pages are known by gale_cause."""
+    import gale_listener
+    path = gale_listener.STORE / gale_listener.LEDGER if series == "listener" else READER_LIVE / f"gale-{series}.live.jsonl"
+    return {r["number"] for r in jsonl(path) if isinstance(r.get("number"), int)}
 
 
 @functools.cache
@@ -560,6 +629,7 @@ def gale_spans():
     lists hold nothing from 2015 on (read 2026-10-21), so gale_inbox.YEARS
     ends 2014."""
     import gale_inbox
+    import gale_jumbo
     import gale_listener
     import gale_mephisto
 
@@ -568,7 +638,8 @@ def gale_spans():
 
     out = {"times": span(gale_inbox.YEARS[0], gale_inbox.YEARS[-1]),
            "listener": span(gale_listener.FIRST_YEAR, gale_listener.TIMES_LAST_YEAR),
-           "mephisto": (gale_mephisto.FIRST.isoformat(), gale_mephisto.LAST.isoformat())}
+           "mephisto": (gale_mephisto.FIRST.isoformat(), gale_mephisto.LAST.isoformat()),
+           "timesjumbo": (gale_jumbo.FIRST.isoformat(), gale_jumbo.LAST.isoformat())}
     for other in (*gale_inbox.OTHERS.values(), *gale_inbox.SUNDAYS.values()):
         out[other.series] = span(other.years[0], other.years[-1])
     # The Independent on Sunday's numbered series is the INDA Sundays.
@@ -579,7 +650,7 @@ def gale_spans():
 def scanless(series, date):
     """The (source, cause) of a print date no archive.org item holds."""
     span = gale_spans().get(series)
-    return ("gale", "by-hand-only") if span and span[0] <= date <= span[1] else ("none", "no-source")
+    return ("gale", gale_cause(series, date)) if span and span[0] <= date <= span[1] else ("none", "no-source")
 
 
 def estimated_dates(by_number):
@@ -635,28 +706,40 @@ def periodical_dates(series):
 
 
 def claim_numbered_sources(led, series, by_number):
-    """Claim each missing number of `series` no source claimed yet whose
-    estimated print date falls inside a Gale archive's years (gale
-    by-hand-only) or on an archive.org periodical issue (archive.org
-    not-fetched: fetch_archive_org_editions takes it)."""
+    """Claim each missing number of `series` no recoverable source claimed yet:
+    its page read (pages_read) or, by its estimated print date, downloaded
+    (gale page-held); else on an archive.org periodical issue (archive.org
+    not-fetched: fetch_archive_org_editions takes it); else inside a Gale
+    archive's years (gale_cause)."""
     span = gale_spans().get(series)
     issues = periodical_dates(series)
     led.estimate = estimated_dates(by_number)
     if not span and not issues:
         return
     at = led.estimate
+    if series == "timesjumbo":  # its holidays shift the weekly pace: gale_jumbo counts them
+        import gale_jumbo
+
+        def at(n):
+            return gale_jumbo.date_of(n)[0].toordinal()
+    read = pages_read(series) if span else set()
     ordinals = [datetime.date.fromisoformat(d).toordinal() for d in issues]
     for n in sorted(led.exists - led.filed):
-        if n in led.claims:
+        if n in led.claims and CAUSES[led.claims[n]].actionable:
+            continue
+        if n in read:
+            led.claim(n, "gale", "page-held")
             continue
         day = at(n)
         if day is None:
             continue
+        iso = datetime.date.fromordinal(day).isoformat()
+        gale = gale_cause(series, iso, ISSUE_SLACK) if span and span[0] <= iso <= span[1] else None
         i = bisect.bisect_left(ordinals, day)
-        if any(abs(o - day) <= ISSUE_SLACK for o in ordinals[max(i - 1, 0):i + 1]):
+        if gale != "page-held" and any(abs(o - day) <= ISSUE_SLACK for o in ordinals[max(i - 1, 0):i + 1]):
             led.claim(n, "archive.org", "not-fetched")
-        elif span and span[0] <= datetime.date.fromordinal(day).isoformat() <= span[1]:
-            led.claim(n, "gale", "by-hand-only")
+        elif gale:
+            led.claim(n, "gale", gale)
 
 
 def printed(series, paper, today):
@@ -683,7 +766,7 @@ def printed(series, paper, today):
 #: The order surplus_dates() gives up a print date in: the claims with the
 #: least evidence that a puzzle was printed that day first.
 SURPLUS_ORDER = [("none", "no-source"), ("archive.org", "no-crossword-found"),
-                 ("gale", "no-crossword-found"), ("gale", "by-hand-only")]
+                 ("gale", "no-crossword-found"), ("gale", "not-listed"), ("gale", "by-hand-only")]
 
 
 def number_spans(led, by_number, first):
@@ -1019,6 +1102,10 @@ def trove():
     return led
 
 
+#: The book statuses of a leaf whose puzzle is held already, under another id or position: none is missing.
+BOOK_ELSEWHERE = ("reprint", "duplicate-in-read", "split-moved")
+
+
 def books():
     import acquire_book
     import book_queue
@@ -1052,8 +1139,8 @@ def books():
             report_deferred = media_manifest.on_media(report_path) and downloads.disk_missing()
         rows = {r.get("book_number"): r for r in report.get("puzzles", [])}
         split = (reads.get(ident) or {}).get("found") or 0
-        # The positions an estimate, a read or a filed puzzle proves exist, at least.
-        count = max([b.get("printed_count") or 0, est.get(ident) or 0, split]
+        # The measured count, else the estimate; a read or a filed puzzle past it proves more exist.
+        count = max([b.get("printed_count") or est.get(ident) or 0, split]
                     + [n for n in rows if isinstance(n, int)] + list(got))
         if not count:
             unmeasured.append(ident)
@@ -1064,7 +1151,6 @@ def books():
         for p in range(1, count + 1):
             if p in got:
                 continue
-            led.exists.add(f"{i}:{p}")
             if book_queue.not_lendable(ident):
                 cause = "not-lendable"
             elif stop and ("book", stop) in CAUSES:
@@ -1081,6 +1167,9 @@ def books():
                 cause = "media-down"
             else:
                 cause = "read-no-report"
+            if cause in BOOK_ELSEWHERE:
+                continue
+            led.exists.add(f"{i}:{p}")
             led.claim(f"{i}:{p}", "book", cause)
     if no_id:
         # Not a position: the position is filed, by another puzzle of the book.
@@ -1138,11 +1227,79 @@ def regressions(ledger, previous):
     return out
 
 
+#: A pile of the target whose count has not fallen for this many days wakes its owner.
+STALL_DAYS = 2
+#: The saved nights moved() looks back over.
+HISTORY_DAYS = 45
+
+
+def history(ledger=None):
+    """[(day, ledger)] of the saved nightly ledgers (STATE), oldest first, `ledger` standing for its own day."""
+    days = {}
+    for path in sorted(STATE.glob("20??-??-??.json"))[-HISTORY_DAYS:]:
+        try:
+            days[path.stem] = json.loads(path.read_text())
+        except (OSError, ValueError):
+            continue
+    if ledger:
+        days[ledger["at"][:10]] = ledger
+    return sorted(days.items())
+
+
+def pile_counts(ledger):
+    """{(series, coverage_plans key): puzzles} of the ledger's buckets in the target."""
+    out = collections.Counter()
+    for s, r in ledger["series"].items():
+        for b in r["buckets"]:
+            if (b["source"], b["cause"]) not in coverage_plans.OUTSIDE:
+                out[(s, coverage_plans.plan_key(b["source"], b["cause"]))] += b["puzzles"]
+    return +out
+
+
+def moved(nights):
+    """{(series, key): the day its count last fell} for the piles of the last of `nights` (history()), the first
+    night a pile was seen where it never fell."""
+    last, before = {}, {}
+    for day, ledger in nights:
+        now = pile_counts(ledger)
+        last = {k: day if k not in before or n < before[k] else last[k] for k, n in now.items()}
+        before = now
+    return last
+
+
+def stalled(nights):
+    """{owner room: [line]} of the target's piles that have not fallen for STALL_DAYS, largest first."""
+    if not nights:
+        return {}
+    today = datetime.date.fromisoformat(nights[-1][0])
+    fell, now, out = moved(nights), pile_counts(nights[-1][1]), collections.defaultdict(list)
+    for (s, key), n in now.most_common():
+        since = (today - datetime.date.fromisoformat(fell[(s, key)])).days
+        if key in coverage_plans.PLANS and since >= STALL_DAYS:
+            out[coverage_plans.plan(s, key).owner].append(f"- {s} {key}: {n:,} puzzles, last fell {fell[(s, key)]}")
+    return dict(out)
+
+
+def wake_stalled(nights):
+    """One quiet wake a room, listing every pile of its own that stands still."""
+    return max([wake_room.wake("Coverage ledger (tools/coverage.py): these piles of yours have not shrunk for "
+                               f"{STALL_DAYS} days or more. Get each moving, or say what blocks it.\n" + "\n".join(lines),
+                               room) for room, lines in sorted(stalled(nights).items())], default=0)
+
+
+def unplanned(ledger):
+    """The nonzero buckets of the ledger /progress/ has no plan for (tools/coverage_plans.py), said in full."""
+    return [f"{s}: {b['puzzles']:,} puzzles in {b['source']} {b['cause']} have no plan in tools/coverage_plans.py"
+            for s, r in ledger["series"].items() for b in r["buckets"]
+            if b["puzzles"] and (b["source"], b["cause"]) not in coverage_plans.OUTSIDE
+            and coverage_plans.plan_key(b["source"], b["cause"]) not in coverage_plans.PLANS]
+
+
 def note(ledger, previous):
     """The note for the room, or None when there is nothing to act on. It
     carries the work itself: the top buckets and any regression."""
     top = ranked(ledger)[:TOP]
-    regs = regressions(ledger, previous)
+    regs = regressions(ledger, previous) + unplanned(ledger)
     if not top and not regs:
         return None
     before = (previous or {}).get("series", {})
@@ -1175,6 +1332,10 @@ def daily(dry):
             os.replace(STATE / "latest.json", STATE / "previous.json")
         (STATE / "latest.json").write_text(json.dumps(ledger, indent=1))
         (STATE / "no_source.json").write_text(json.dumps(no_source(ledgers), indent=1))
+    if not dry:
+        rc = wake_stalled(history(ledger))
+        if rc:
+            print(f"wake.sh exited {rc} for the stalled piles", file=sys.stderr)
     if text is None:
         print("\nno recoverable bucket and no regression: no note")
         return ledger, None

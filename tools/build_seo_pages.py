@@ -45,9 +45,10 @@ So this writes real HTML files alongside the app:
                            every setter with setters.MIN_PUZZLES or more puzzles:
                            typical difficulty and enjoyment, then their puzzles
                            by paper (tools/setters.py decides who has a page).
-  progress/index.html     what is left to do and when it will be done, for the
-                           site, every known puzzle and each paper, from
-                           tools/data/progress.json (tools/progress.py) with
+  progress/index.html     how much of the target (every puzzle a free copy is known
+                           of) is hinted, each paper's piles and their plans
+                           (tools/coverage_plans.py), and the puzzles left out, from
+                           tools/data/progress.json and progress_counts.json with
                            this build's index as today, so filed/solved/hinted
                            are current at every deploy; known and downloaded
                            are the newest recorded night's.
@@ -140,8 +141,8 @@ from page_ratings import (
     setter_href, setter_link, setter_page, setter_pages, setters_index, signed, spaced, svg, typical, weights_chart)
 from page_puzzle import app_return, clue_html, landing_script, page_row, puzzle_page, unverified_note
 from page_progress import (
-    CHART_DAYS, OUTFLOW, PACE_DAYS, READING_DAYS, STAGES, WAITING, WORK, at_stages, done_by, hint_chart, nice_step,
-    paper_bars, progress_page, short_day, stage_bar, stage_table, waits)
+    CHART_DAYS, DATED, NO_DATE, PACE_DAYS, READING_DAYS, STAGES, WORK, at_stages, done_by, hint_chart, nice_step,
+    outside_section, paper_bars, pile_list, progress_page, short_day, split_stages, stage_bar, stage_table, waits)
 from page_lexicon import (
     COMMON_TOP, INDICATOR_KINDS, INDICATOR_TYPES, INDICATORS, KIND_TITLES, LEARN_INLINE, _NOT_AZ09,
     POSITIONAL_DELETIONS, ROLE_INDICATOR_TYPES, ROLE_MIN_SHARE, ROLE_MIN_USES, abbreviations_page, clue_blocks,

@@ -220,25 +220,25 @@ def ided(idx):
                       for i, p in enumerate(idx["puzzles"])]
     return idx
 ided(idx)
-html = B.progress_page(idx, today=date(2026, 10, 8))
+html = B.progress_page(idx, today=date(2026, 10, 8), counts={})
 import re
+import page_progress
 main = html.split("<main", 1)[1].split("</main>")[0]
 assert main.count("<svg") == 1 and "<polyline" in main, main[:2000]
 # The key under the bar is the bar: the same stages and numbers, adding up to
 # the one known total the page gives.
-want = B.at_stages(P.nested_totals(P.with_today(P.load(path), P.index_counts(idx["puzzles"]), "2026-10-08")["2026-10-08"]))
+splits = {s: P.split(c, {}) for s, c in
+          P.with_today(P.load(path), P.index_counts(idx["puzzles"]), "2026-10-08")["2026-10-08"].items()}
+want = [sum(col) for col in zip(*map(page_progress.split_stages, splits.values()))]
 trs = re.findall(r'<tr><td><span class="key-dot ph-([a-z]+)"></span>([^<]+)</td><td>([\d,]+)</td>', main)
 assert [(c, l) for c, l, _ in trs] == list(B.STAGES), trs
 assert [int(n.replace(",", "")) for *_, n in trs] == want, (trs, want)
-assert f"<h2>All {sum(want):,} puzzles" in main and len({c for c, _ in B.STAGES}) == 6 == len(want)
+assert f"of the {sum(want):,} puzzles in our target" in main and len({c for c, _ in B.STAGES}) == 6 == len(want)
 assert f"{want[1] + want[2]:,} of the {sum(want[:3]):,} puzzles on the site still need hints" in main, main[:600]
 # Dates: a queue that grew has none; Need answers is dated by the answers arriving (10 a day, 30 left).
 fall = {f"2026-10-0{i}": {"times": [200, None, 100, 50 + i * 10, 50, 150, 10 + i]} for i in (1, 2)}
-# Still to find is paced by its outflow: the unread scans grew 1 a day (10 + i), puzzles that
-# left it for the queue, so its 88 are dated at 88 days.
-assert B.waits(fall, "2026-10-02") == [0, None, 3.0, None, 0, 88.0], B.waits(fall, "2026-10-02")
-# Found, to retry is paced by what it sends on (downloaded's gain), not by its own fall: it
-# fell 100 a day here with nothing filed or downloaded, so it waits.
+# What waits on a fix or a find has no pace, so no date.
+assert B.waits(fall, "2026-10-02") == [0, None, 3.0, None, 0, None], B.waits(fall, "2026-10-02")
 retry = {f"2026-10-0{i}": {"times": [400, None, 100, 50, 50, 150, 10, 410 - i * 100]} for i in (1, 2)}
 assert B.at_stages(P.nested_totals(retry["2026-10-02"])) == [50, 0, 50, 10, 200, 90], \
     B.at_stages(P.nested_totals(retry["2026-10-02"]))
@@ -309,22 +309,26 @@ assert live == {"times": [10, 3, 10, 8, 6, 30, 4, None], "azed": [None, None, 1,
 chain = P.nested_totals(live)
 assert chain == [11, 11, 11, 9, 7, 11], chain   # times: known 10, downloaded 10 + min(4, 0)
 assert all(a >= b for a, b in zip(chain[:5], chain[1:5])) and chain[0] >= chain[5] >= chain[1], chain
-html = B.progress_page(idx2, now=datetime(2026, 10, 9, 14, 5))
+html = B.progress_page(idx2, now=datetime(2026, 10, 9, 14, 5), counts={})
 want = "As of 14:05 on 9 Oct."
 assert want in html, re.search(r"As of[^<]*", html).group(0)
 assert P.load(path)["2026-10-09"]["times"][2:5] == [4, 3, 2], "the build never writes the history"
-# The page shows the stage between the scans and what has no source: known 30,
-# 10 filed, 4 unread, 20 recoverable of which the 4 are the unread, so 16 are to
-# retry, leaving none with no source; the six rows add up to the known.
+# The page draws last night's piles: known 40, 10 filed, 4 pages unread, 16 with a copy that is not
+# finished, 10 with no free copy, which are told apart from the target and never dropped.
 night["2026-10-09"]["times"] = [30, 3, 4, 3, 2, 30, 4, 20]
 P.save(night, path)
-html = B.progress_page(idx2, now=datetime(2026, 10, 9, 14, 5))
+tally = {"series": {"times": [40, 10]},
+         "piles": {"times": {"gale/downloaded": 4, "gale/blank-clues": 16, "none/no-source": 10}}}
+html = B.progress_page(idx2, now=datetime(2026, 10, 9, 14, 5), counts=tally)
+assert "Not in our target: no free source found</h2><p><b>10</b> more" in html, html
+assert "of all 41 puzzles we know of, 34 are still missing" in html, html
+assert "no finish date yet" in html and "<b>16</b> The page was read" in html, html
 main = html.split("<main", 1)[1].split("</main>")[0]
 trs = re.findall(r'<tr><td><span class="key-dot ph-([a-z]+)"></span>([^<]+)</td><td>([\d,]+)</td><td>([^<]*)</td>', main)
 assert [(c, l) for c, l, *_ in trs] == list(B.STAGES), trs
 shown = [int(n.replace(",", "")) for _, _, n, _ in trs]
 assert shown == [7, 2, 2, 4, 16, 0] and sum(shown) == 31, shown   # times' 30 known + azed's 1
-assert [d for _, _, _, d, *_ in trs][-2:] == [B.WAITING, "done"], trs
+assert [d for _, _, _, d, *_ in trs][-2:] == ["no date yet", "done"], trs
 night["2026-10-09"]["times"] = [10, 3, 4, 3, 2, 30, 4]
 P.save(night, path)
 # One counting path: a night's row and the overlay apply the index's own tests.
@@ -448,7 +452,7 @@ papers = html.split("<h2>By paper</h2>", 1)[1].split("</main>")[0]
 pages = {"/" + str(p.relative_to(B.ROOT).parent) + "/" for p, _ in B.series_pages(idx2)}
 for s in B.listings(idx2):
     assert B.series_path(s) in pages and f'<a href="{B.site_url(B.series_path(s))}">' in papers, (s, papers)
-assert "<a " not in B.paper_bars(live, ()), "no page, no link"
+assert "<a " not in B.paper_bars({s: P.split(c, {}) for s, c in live.items()}, [0] * 6, "2026-10-09"), "no page, no link"
 assert "Finished:" in papers and papers.index(" left") < papers.index("Finished:"), papers
 print("ok")
 

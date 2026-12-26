@@ -345,7 +345,20 @@ assert cov.scanless("telegraph", "2001-06-01") == ("none", "no-source")
 assert cov.scanless("cryptic", "1971-01-01") == ("none", "no-source")
 assert cov.scanless("times", "2014-12-31") == ("gale", "by-hand-only")
 assert cov.scanless("times", "2015-06-01") == ("none", "no-source")
-assert not cov.CAUSES[("gale", "by-hand-only")].actionable
+assert cov.CAUSES[("gale", "by-hand-only")].actionable
+# Inside the span the lookups say more: a downloaded page is held, an issue whose contents name no
+# crossword is not listed, a found document not downloaded is still to download.
+_docs = cov._gale_docs
+cov._gale_docs = lambda: ({"TGRH/1971-01-01": {"doc": "a1"}, "TGRH/1971-01-02": {"why": "no crossword"},
+                           "TGRH/1971-01-04": {"doc": "b2"}, "LSNR/1950-12-20": {"doc": "a1"}}, {"A1"})
+assert [cov.scanless("telegraph", f"1971-01-0{d}")[1] for d in (1, 2, 4, 5)] == \
+    ["page-held", "not-listed", "by-hand-only", "by-hand-only"]
+assert cov.gale_cause("listener", "1950-12-23") == "by-hand-only"
+assert cov.gale_cause("listener", "1950-12-23", 4) == "page-held"
+cov._gale_docs = _docs
+# A page's number is its verdict's, whatever series its old id names.
+assert cov.page_number({"verdicts": [{"id": "indysunday-954", "number": 954}], "scan": {"puzzles": [{"number": 12}]}}) == 954
+assert cov.page_number({"scan": {"puzzles": [{"number": 12}]}}) == 12 and cov.page_number({}) is None
 
 # A numbered series' missing number whose estimated date is inside a Gale
 # archive's years is Gale's by hand, not "no source"; one near an archive.org

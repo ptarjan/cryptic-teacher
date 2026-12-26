@@ -1631,6 +1631,13 @@ mark.link {
   .hbars .hgrid { grid-template-columns: minmax(0, 1fr) max-content; gap: 0 10px; }
   .hbars .hl { grid-column: 1 / -1; margin-top: 8px; }
 }
+/* /progress/ by paper: each row opens to its piles. */
+.papers summary { display: grid; grid-template-columns: 11.5rem minmax(0, 1fr) 6rem; gap: 6px 10px; align-items: center; padding: 4px 0; cursor: pointer; }
+.papers .piles { list-style: none; margin: 4px 0 14px; padding: 0 0 0 10px; border-left: 2px solid var(--line); font-size: .9rem; }
+.papers .piles li { margin: 6px 0; }
+@media (max-width: 520px) {
+  .papers summary { grid-template-columns: minmax(0, 1fr) max-content; gap: 0 10px; }
+}
 .takeaway { font-weight: 600; margin: 0 0 18px; }
 .legend .badge { margin-right: 6px; }
 .chart .line { fill: none; stroke: currentColor; stroke-width: 2.2; }
