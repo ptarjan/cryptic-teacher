@@ -1,0 +1,19 @@
+name: proof (temporary)
+on:
+  push:
+    branches: [claude/cloud-worker-k6s3qe]
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 3
+      - uses: ./.github/actions/setup
+        with:
+          node-version: "24"
+          pip: numpy pillow pypdf opencv-python-headless setproctitle pyyaml
+      - run: bash _proof/run.sh
