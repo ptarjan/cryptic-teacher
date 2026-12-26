@@ -414,7 +414,7 @@ def commit_files(tip, files, message):
             if data is None:
                 run("update-index", "--force-remove", "--", path, env=env)
             else:
-                sha = run("hash-object", "-w", "--stdin", stdin=data.decode("utf-8"))
+                sha = run("hash-object", "-w", "--stdin", input=data.decode("utf-8"))
                 run("update-index", "--add", "--cacheinfo", f"100644,{sha},{path}", env=env)
         return run("commit-tree", run("write-tree", env=env), "-p", tip, "-m", message)
 

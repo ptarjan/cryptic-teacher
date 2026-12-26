@@ -37,6 +37,8 @@ ROOT = Path(__file__).resolve().parent.parent
 #: A git command that fails in any repository and prints nothing.
 BAD = ("rev-parse", "--verify", "-q", "no-such-ref")
 
+#: Calls that hand those words to a subprocess.run given to them as an argument.
+STAND_INS = {"cloud_burn.py run", "first_issue.py run", "run_scripts.py Counted"}
 #: Each behaviour, and the callers that have it.
 FAILURES = {
     "raises": {
@@ -197,21 +199,24 @@ def test_gh(monkeypatch):
 
 
 def test_no_caller_clashes_with_gitio_output():
-    """run() sets stdout, stderr and text itself. A caller may give its own of each; `capture_output` on top of them
-    is a ValueError that only shows when that line runs, so no call anywhere in tools/ may pass it."""
+    """run() sets stdout, stderr and text itself. A caller may give its own of each. `capture_output` on top of them,
+    or text as `stdin=` (it is `input=`), fails only when that line runs, often through a helper that forwards its
+    keywords, so no call in tools/ may pass either. `stdin=` is left to subprocess and to a helper that names it."""
     assert gitio.run("--version", stdout=None, stderr=None).stdout is None
     assert isinstance(gitio.out("--version", text=False), bytes)
     assert gitio.out("--version", encoding="utf-8", errors="replace").startswith("git")
     bad = []
     for path in sorted((ROOT / "tools").glob("*.py")):
-        source = path.read_text(encoding="utf-8")
-        if "gitio" not in source:
-            continue
-        for call in ast.walk(ast.parse(source)):
-            if isinstance(call, ast.Call) and ast.unparse(call.func) in ("git", "_git", "gh", "gitio.run", "gitio.out",
-                                                                        "gitio.blobs", "gitio.gh"):
-                if any(k.arg in ("capture_output", "universal_newlines") for k in call.keywords):
-                    bad.append(f"{path.name}:{call.lineno}")
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+        named = {f.name for f in ast.walk(tree) if isinstance(f, ast.FunctionDef)
+                 and "stdin" in [a.arg for a in (*f.args.args, *f.args.kwonlyargs)]}
+        for call in (c for c in ast.walk(tree) if isinstance(c, ast.Call)):
+            func = ast.unparse(call.func)
+            if func.startswith("subprocess.") or f"{path.name} {func}" in STAND_INS:
+                continue
+            keys = {k.arg for k in call.keywords}
+            if "capture_output" in keys or ("stdin" in keys and func not in named):
+                bad.append(f"{path.name}:{call.lineno}")
     assert not bad, bad
 
 
