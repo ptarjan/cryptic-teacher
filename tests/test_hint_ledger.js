@@ -44,15 +44,11 @@
       asked for once, Reveal answer prices each unopened one, and a reload
       agrees.
 
-   3 to 14 call the ledger's own functions through a hook appended to a copy of
-   the app source (the app is one closed scope), so a state the buttons cannot
-   reach in one move (pieces unpaid with no question up) can be set and priced. */
+   3 to 14 call the ledger's own functions in the running page (fake_dom.js's
+   `expose`), so a state the buttons cannot reach in one move (pieces unpaid
+   with no question up) can be set and priced. */
 "use strict";
-const fs = require("fs");
-const os = require("os");
-const path = require("path");
 const { boot } = require("../tools/fake_dom.js");
-const appSrc = require("../tools/app_src");
 
 const ID = "timesquick-3468";
 const KEY = "ct:" + ID;
@@ -140,20 +136,20 @@ const squareOf = (e, i) => (e.position.x + (e.direction === "across" ? i : 0)) +
 }
 
 // --- 3 to 6: Reveal answer's price ---
-const HOOK = `window.__ledger = { byId: S.byId, entryKey, plan: revealPlan, fillHTML, fillAnswer, showHint, earnedRungs,
-  payPiece, settlePiece, ladderFor, guessAsk, pieceProved, ringProves, fodderRight, dealWheel, rings, annOf, wheelFodder, pieceSold, ringAnagram, typeOnScreen, giveStep, rungCosts, paidPieces, letterTargets, letterOffered, squareFixed, revealLetter, blockPieces, pieceFree, pieceTaken, lastPiece, refreshAll, saveState };\n`;
-const hooked = path.join(os.tmpdir(), "ct-ledger-app-" + process.pid + ".js");
-fs.writeFileSync(hooked, appSrc.read(path.join(__dirname, "..")).replace(/\}\)\(\);\n$/, HOOK + "})();\n"));
-process.on("exit", () => { try { fs.unlinkSync(hooked); } catch (_) { /* gone */ } });
+const expose = ["S", "entryKey", "revealPlan", "fillHTML", "fillAnswer", "showHint", "earnedRungs", "payPiece",
+  "settlePiece", "ladderFor", "guessAsk", "pieceProved", "ringProves", "fodderRight", "dealWheel", "rings", "annOf",
+  "wheelFodder", "pieceSold", "ringAnagram", "typeOnScreen", "giveStep", "rungCosts", "paidPieces", "letterTargets",
+  "letterOffered", "squareFixed", "revealLetter", "blockPieces", "pieceFree", "pieceTaken", "lastPiece",
+  "refreshAll", "saveState"];
 
 function openHooked(storage, id) {
-  const d = boot({ query: "?p=" + (id || ID), storage: Object.assign({ "ct:nux": "9" }, storage || {}), appPath: hooked });
+  const d = boot({ query: "?p=" + (id || ID), storage: Object.assign({ "ct:nux": "9" }, storage || {}), expose });
   const puz = global.window.CRYPTIC_PUZZLES[id || ID];
-  const L = global.window.__ledger;
+  const L = d.app;
   const score = () => d.registry["scorebar"].innerHTML;
   const hints = () => Number((/<strong>(\d+)<\/strong> hints?\b/.exec(score()) || [])[1]);
   const save = () => { global.flushTimers(1000); return JSON.parse(d.storage[KEY] || "{}"); };
-  const entry = (answer) => { const e = find({ puz }, answer); return { e, key: entryId(e), ent: L.byId[entryId(e)] }; };
+  const entry = (answer) => { const e = find({ puz }, answer); return { e, key: entryId(e), ent: L.S.byId[entryId(e)] }; };
   // The clue is the one worked on, as it is when its buttons are tapped.
   const select = (c) => d.registry["clue-" + c.key].listeners.click[0]();
   const label = (c) => (/<button id="hx-entry"[^>]*>([^<]*)<\/button>/.exec(L.fillHTML(c.ent)) || [])[1];
@@ -180,7 +176,7 @@ const hintWord = (n) => n + (n === 1 ? " hint" : " hints");
   const bill = climbBill(t, c);
   check(bill.asks === 3, "revealCold: CHILDISH sells CHI, L and DISH, one held back: " + bill.asks);
   t.select(c);
-  const plan = t.L.plan(c.ent);
+  const plan = t.L.revealPlan(c.ent);
   check(plan.price === bill.price && !plan.byLetters,
     `revealCold: the price is the climb's bill, ${bill.price}: ${plan.price}`);
   check(t.label(c) === "Reveal answer \u00b7 " + hintWord(bill.price), "revealCold: the button shows it before the tap: " + t.label(c));
@@ -192,7 +188,7 @@ const hintWord = (n) => n + (n === 1 ? " hint" : " hints");
     "revealCold: the pieces on sale are paid in the save: " + JSON.stringify(sv.piecesPaid));
   const r = openHooked({ [KEY]: JSON.stringify(sv) });
   check(r.hints() === bill.price, "revealCold: after a reload the price is still charged, once: " + r.score());
-  check(t.L.plan(c.ent).price === 0 && /^Reveal answer$/.test(t.label(c)),
+  check(t.L.revealPlan(c.ent).price === 0 && /^Reveal answer$/.test(t.label(c)),
     "revealCold: a revealed clue offers it free: " + t.label(c));
 }
 
@@ -207,8 +203,8 @@ const hintWord = (n) => n + (n === 1 ? " hint" : " hints");
   t.L.showHint(c.ent, first);
   t.L.refreshAll();
   check(t.hints() === 1, "revealPartly: a step shown unproved is one hint: " + t.score());
-  check(t.L.plan(c.ent).price === bill.price - 1,
-    `revealPartly: Reveal no longer charges it (${bill.price} -> ${t.L.plan(c.ent).price})`);
+  check(t.L.revealPlan(c.ent).price === bill.price - 1,
+    `revealPartly: Reveal no longer charges it (${bill.price} -> ${t.L.revealPlan(c.ent).price})`);
   // A second step worked out: proved, so free whatever else.
   const second = bill.steps.find((k) => k !== first && k !== "type");
   if (second) {
@@ -216,10 +212,10 @@ const hintWord = (n) => n + (n === 1 ? " hint" : " hints");
     t.L.earnedRungs(c.ent).push(second);
     t.L.refreshAll();
     check(t.hints() === 1, "revealPartly: a step worked out costs nothing: " + t.score());
-    check(t.L.plan(c.ent).price === bill.price - 2,
-      `revealPartly: and Reveal does not charge it either (${t.L.plan(c.ent).price})`);
+    check(t.L.revealPlan(c.ent).price === bill.price - 2,
+      `revealPartly: and Reveal does not charge it either (${t.L.revealPlan(c.ent).price})`);
   }
-  const before = t.hints(), price = t.L.plan(c.ent).price;
+  const before = t.hints(), price = t.L.revealPlan(c.ent).price;
   t.L.fillAnswer();
   const proved = second ? 1 : 0;
   check(t.hints() === before + price && t.hints() === bill.price - proved,
@@ -239,7 +235,7 @@ const hintWord = (n) => n + (n === 1 ? " hint" : " hints");
   const c = t.entry("CHILDISH");
   const bill = climbBill(t, c);
   t.select(c);
-  const plan = t.L.plan(c.ent);
+  const plan = t.L.revealPlan(c.ent);
   check(bill.price > 2 && plan.price === 2 && plan.byLetters,
     `revealCap: two empty squares cap a ${bill.price}-hint reveal at 2: ${plan.price}`);
   check(t.label(c) === "Reveal answer \u00b7 2 hints", "revealCap: the button shows the capped price: " + t.label(c));
@@ -272,7 +268,7 @@ const hintWord = (n) => n + (n === 1 ? " hint" : " hints");
   t.L.refreshAll();
   check(t.L.lastPiece(c.ent) === 1, "revealHeldMiss: L is the piece held for the Solution: " + t.L.lastPiece(c.ent));
   check(t.hints() === 1, "revealHeldMiss: its miss is not charged separately (only CHI): " + t.score());
-  check(t.L.plan(c.ent).price === 1 && t.label(c) === "Reveal answer \u00b7 1 hint",
+  check(t.L.revealPlan(c.ent).price === 1 && t.label(c) === "Reveal answer \u00b7 1 hint",
     "revealHeldMiss: Reveal is just the Solution: " + t.label(c));
   t.L.fillAnswer();
   check(t.hints() === 2, "revealHeldMiss: CHI and the Solution: " + t.score());
@@ -317,7 +313,7 @@ const hintWord = (n) => n + (n === 1 ? " hint" : " hints");
     const sq = squareOf(c.e, at);
     check(t.L.squareFixed(c.ent, at), "crossingFree: a letter fixed by a complete crossing light is free");
     check(!t.L.letterTargets(c.ent).includes(at), "crossingFree: Reveal letter never offers it");
-    check(!t.L.plan(c.ent).squares.includes(sq), "crossingFree: Reveal answer's letter count leaves it out");
+    check(!t.L.revealPlan(c.ent).squares.includes(sq), "crossingFree: Reveal answer's letter count leaves it out");
     let n = 0;
     while (t.L.letterOffered(c.ent) && n++ < 20) t.L.revealLetter();
     const sv = t.save();
@@ -338,7 +334,7 @@ const hintWord = (n) => n + (n === 1 ? " hint" : " hints");
   const targets = t.L.letterTargets(c.ent);
   check(targets.length === c.e.length - 3 && targets.every((i) => i >= 3),
     "pieceFree: Reveal letter offers only the other squares: " + JSON.stringify(targets));
-  check(t.L.plan(c.ent).squares.length === c.e.length - 3, "pieceFree: Reveal answer's cap counts only those");
+  check(t.L.revealPlan(c.ent).squares.length === c.e.length - 3, "pieceFree: Reveal answer's cap counts only those");
   t.L.revealLetter();
   const sv = t.save();
   check(!(squareOf(c.e, 0) in (sv.lettersRevealed || {})) && t.hints() === 2,
@@ -358,15 +354,15 @@ const hintWord = (n) => n + (n === 1 ? " hint" : " hints");
   cold.select(cc);
   check(!cold.L.pieceProved(cc.ent, 0) && cold.L.rungCosts(cc.ent, "blocks", false, 0),
     "pieceTyped: with nothing typed, piece CHI is a hint");
-  const coldPrice = cold.L.plan(cc.ent).price;
+  const coldPrice = cold.L.revealPlan(cc.ent).price;
 
   const t = typed("CHI");
   const c = t.entry("CHILDISH");
   t.select(c);
   check(t.L.pieceProved(c.ent, 0) && !t.L.rungCosts(c.ent, "blocks", false, 0),
     "pieceTyped: CHI typed in place proves the piece, so its Pieces hint is free");
-  check(t.L.plan(c.ent).price === coldPrice - 1,
-    `pieceTyped: and Reveal answer does not charge it (${coldPrice} -> ${t.L.plan(c.ent).price})`);
+  check(t.L.revealPlan(c.ent).price === coldPrice - 1,
+    `pieceTyped: and Reveal answer does not charge it (${coldPrice} -> ${t.L.revealPlan(c.ent).price})`);
   t.L.payPiece(c.ent, 0); t.L.settlePiece(c.ent, 0);
   t.L.refreshAll();
   check(t.L.paidPieces(c.ent).length === 0 && t.hints() === 0,
@@ -384,20 +380,20 @@ const hintWord = (n) => n + (n === 1 ? " hint" : " hints");
 // --- 11: typeShown ---
 {
   const t = openHooked();
-  const ent = Object.keys(t.L.byId).map((k) => t.L.byId[k])
+  const ent = Object.keys(t.L.S.byId).map((k) => t.L.S.byId[k])
     .find((x) => { const k = t.L.ladderFor(x).map((s) => s.key); return k.includes("indicators") && k.includes("type"); });
   if (check(ent, "typeShown: some clue has an indicators step and a type step")) {
     const c = { ent, key: entryId(ent) };
     t.select(c);
     check(t.L.rungCosts(ent, "type", false) && !t.L.typeOnScreen(ent), "typeShown: cold, the Clue type is a hint");
-    const before = t.L.plan(ent).price;
+    const before = t.L.revealPlan(ent).price;
     t.L.showHint(ent, "indicators");
     t.L.earnedRungs(ent).push("indicators");
     t.L.refreshAll();
     check(t.hints() === 0 && t.L.typeOnScreen(ent), "typeShown: indicators worked out put the family on screen, free: " + t.score());
     check(!t.L.rungCosts(ent, "type", false) && !t.L.rungCosts(ent, "type", true),
       "typeShown: so the Clue type opens free (label)");
-    check(!t.L.plan(ent).steps.includes("type"), "typeShown: and Reveal answer does not charge it");
+    check(!t.L.revealPlan(ent).steps.includes("type"), "typeShown: and Reveal answer does not charge it");
     t.L.giveStep(ent, "type");
     t.L.showHint(ent, "type");
     t.L.refreshAll();
@@ -413,7 +409,7 @@ const hintWord = (n) => n + (n === 1 ? " hint" : " hints");
 {
   const start = () => {
     const t = openHooked();
-    const ent = Object.keys(t.L.byId).map((k) => t.L.byId[k])
+    const ent = Object.keys(t.L.S.byId).map((k) => t.L.S.byId[k])
       .find((x) => { const k = t.L.ladderFor(x).map((s) => s.key); return k.includes("indicators") && k.includes("blocks") && t.L.guessAsk(x, "type", 0); });
     t.select({ key: entryId(ent) });
     t.L.showHint(ent, "indicators");
@@ -464,7 +460,7 @@ const hintWord = (n) => n + (n === 1 ? " hint" : " hints");
     const g = { fodder: "CAFÉ", gives: "FACE" }, h = { fodder: "ABC", gives: "CAB" };
     check(L.ringAnagram({ answer: "XXXX", assembly: { anagrams: [h, g] } }) === g, "ringAnagram: CAFÉ is four letters, the longer fodder");
   }
-  const all = Object.keys(L.byId).map((k) => L.byId[k]);
+  const all = Object.keys(L.S.byId).map((k) => L.S.byId[k]);
   const whole = all.find((x) => x.solution && L.wheelFodder(L.annOf(x)));
   if (check(whole, "wheelFodder: some clue is a whole-answer anagram with a wheel")) {
     L.dealWheel(whole, L.annOf(whole));
@@ -492,7 +488,7 @@ const hintWord = (n) => n + (n === 1 ? " hint" : " hints");
     return g ? L.blockPieces(x).findIndex((b, k) => (g.blocks || []).some((i) => a.blocks[i] === b) && L.pieceSold(x, k)) : -1;
   };
   ((L) => {
-    const all = Object.keys(L.byId).map((k) => L.byId[k]);
+    const all = Object.keys(L.S.byId).map((k) => L.S.byId[k]);
     const part = all.find((x) => x.solution === "GAMUT");
     const k = part ? fodderPiece(L, part) : -1;
     if (check(k >= 0, "wheelFodder: GAMUT sells its anagram's piece")) {
@@ -513,7 +509,7 @@ const hintWord = (n) => n + (n === 1 ? " hint" : " hints");
   // "likewise" piece has the shuffle's letters but is no fodder of it, so the
   // wheel holding PURE does not prove it and it stays a hint.
   ((L) => {
-    const all = Object.keys(L.byId).map((k) => L.byId[k]);
+    const all = Object.keys(L.S.byId).map((k) => L.S.byId[k]);
     const sd = all.find((x) => bare(x.solution) === "SUPERDUPER");
     if (check(sd, "wheelFodder: cryptic-25749 has SUPER-DUPER")) {
       const a = L.annOf(sd), g = L.ringAnagram(a), pieces = L.blockPieces(sd);
@@ -534,8 +530,8 @@ const hintWord = (n) => n + (n === 1 ? " hint" : " hints");
   const t = openHooked();
   const L = t.L;
   let asked = 0, leaked = 0;
-  Object.keys(L.byId).forEach((k) => {
-    const e = L.byId[k];
+  Object.keys(L.S.byId).forEach((k) => {
+    const e = L.S.byId[k];
     L.blockPieces(e).forEach((b, i) => {
       if (!L.pieceSold(e, i)) return;
       const a = L.guessAsk(e, "blocks", i);
@@ -563,7 +559,7 @@ const hintWord = (n) => n + (n === 1 ? " hint" : " hints");
   check(keys.includes("indicators") && keys.includes("indicators2") && keys.length === new Set(keys).size,
     "indicatorUnits: two indicators are two steps: " + keys);
   t.select(c);
-  const before = L.plan(c.ent);
+  const before = L.revealPlan(c.ent);
   check(before.steps.includes("indicators") && before.steps.includes("indicators2"),
     "indicatorUnits: Reveal answer prices each indicator: " + before.steps);
   const rungBtns = () => t.d.registry["hint-rungs"].children.filter((b) => /indicator/i.test(b.textContent || "") && b.onclick);
@@ -589,7 +585,7 @@ const hintWord = (n) => n + (n === 1 ? " hint" : " hints");
       "indicatorUnits: one Indicator chip, asking for the next: " + chip.map((b) => b.className + "|" + b.textContent));
     check(/class="ind-found"/.test(t.d.registry["hint-body"].innerHTML),
       "indicatorUnits: the next indicator's question lists the one found");
-    const after = L.plan(c.ent);
+    const after = L.revealPlan(c.ent);
     // Rule 5: the Solution plus every unit left, capped at the blanks.
     const unitsLeft = 1 + after.steps.length + after.pieces.filter((i) => !L.pieceProved(c.ent, i)
       && L.paidPieces(c.ent).indexOf(i) < 0).length;
@@ -619,7 +615,7 @@ const hintWord = (n) => n + (n === 1 ? " hint" : " hints");
         "indicatorUnits: the indicators open so far are one panel");
     }
     const rc = r.entry("HEY");
-    check(!r.L.rungCosts(rc.ent, "indicators", false, 0) && r.L.plan(rc.ent).steps.indexOf("indicators") < 0,
+    check(!r.L.rungCosts(rc.ent, "indicators", false, 0) && r.L.revealPlan(rc.ent).steps.indexOf("indicators") < 0,
       "indicatorUnits: the charged unit carries no price and Reveal does not charge it again");
   }
 }

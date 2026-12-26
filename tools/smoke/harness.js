@@ -101,12 +101,15 @@ T.onPages = (name, check, any) => {
 // tools/make_hint_packets.js boots the same app to walk the same hint ladder.
 // One stub, so a grader can never mark a rung the app does not actually show.
 const { registry, document, storage, docListeners, winListeners, canonicalLink, FakeEl,
-        appSrc, beacons } = require("../fake_dom.js").boot();
+        app, appSrc, beacons } = require("../fake_dom.js").boot({ expose: ["ladderSteps", "tokensOfClue", "enumBreaks"] });
 // The app's own helpers, imported rather than retyped: a copy is how this file and the page came to disagree about
 // what an entry's id or a clue's printed line is.
 const { esc: htmlEsc } = require("../../web/app/text.js");
 const { cpToIdx, entryId } = require("../../web/app/entry.js");
 const { clueText, enumHTML } = require("../../web/app/marks.js");
+// Which blocks are building blocks and what each shows. Imported, it has no puzzle open, so its rules are the
+// cryptic ladder's whatever puzzle the page has (straightLadder).
+const APP_BLOCKS = require("../../web/app/blocks.js");
 // The line a solver reads: the words curled, then "(enumeration)" — the app's
 // enumHTML with its markup taken off, minus the "reconstructed" tag it appends.
 const printedClue = (e) => CTQuotes.curl(clueText(e)) + stripTags(
@@ -198,18 +201,10 @@ function rungTemplateProse(src) {
   return out;
 }
 
-// The ladder, read off app.js's ordered LABELS map rather than copied here. The
-// map's key order is the ladder's order — app.js sorts by Object.keys(LABELS)
-// and tools/build_readme.py numbers README.md off the same map — so this file
-// cannot hold an order that disagrees with the app.
-const LADDER = (() => {
-  const block = /const LABELS = \{([\s\S]*?)\n    \};/.exec(appSrc);
-  if (!assert(block, "app.js still declares the ladder as `const LABELS = { … };`")) return [];
-  if (!assert(/const RUNG_ORDER = Object\.keys\(LABELS\);/.test(appSrc),
-      "the ladder's order is Object.keys(LABELS), not a second list beside it — "
-      + "a copy is what let the README publish an order the app had abandoned")) return [];
-  return [...block[1].matchAll(/(\w+):\s*"([^"]+)"/g)].map((m) => ({ key: m[1], label: m[2] }));
-})();
+// The ladder: the steps the app gives a clue that has every kind of them, in its order and under its names.
+// tools/app_tables.py holds the README's copy to the same table.
+const LADDER = app.ladderSteps({ answer: "AB", type: ["charade"], definitions: [{ text: "here", at: 7 }], indicators: [{ text: "by" }],
+  blocks: [{ clueFragment: "Sailor", gives: "AB" }, { clueFragment: "by", gives: "X" }] }, "Sailor here by").map(({ key, label }) => ({ key, label }));
 assert(LADDER.length === 5, "the ladder has five rungs: " + LADDER.map((r) => r.key).join(", "));
 
 // An annotation's definitions, as clue text; `at` counts code points, so
@@ -220,7 +215,7 @@ const defTexts = (a) => ((a && a.definitions) || []).map((d) => d.text);
 // as something else. Quoted, so 1183 cannot match the row of 11830.
 const rowHasNumber = (html, num) => html.includes(`data-number="${num}"`);
 
-Object.assign(T, { CTQuotes, EVENTS, LADDER, ROOT, appSrc, assert, beacons, canonicalLink, clueText,
+Object.assign(T, { APP_BLOCKS, CTQuotes, EVENTS, LADDER, ROOT, app, appSrc, assert, beacons, canonicalLink, clueText,
   cpToIdx, defTexts, dismissNext, docListeners, document, entryId, fs, groupsOf, htmlEsc, numberOf,
   builtPage, nuxLine, panelHTML, path, piecesTold, pp, printedClue, readBuilt, registry, reported, rowHasNumber,
   rungTemplateProse, saveFromAnotherTab, settledWords, storage, stripTags, winListeners });

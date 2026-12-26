@@ -9,7 +9,8 @@
 
    A module that draws needs a page to stand on. The first app() lays a bare one: elements that take
    whatever is written to them, no puzzle, no index rows. A test of what a real puzzle shows boots
-   tools/fake_dom.js instead, which needs the corpus. One page and one app a process. */
+   tools/fake_dom.js instead, which needs the corpus; one of saves, counting or loading, where nothing is drawn, takes
+   _page.js. One page and one app a process. */
 "use strict";
 const path = require("path");
 const { pathToFileURL } = require("url");
