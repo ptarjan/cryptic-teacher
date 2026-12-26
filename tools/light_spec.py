@@ -298,6 +298,10 @@ def build_spec(puzzle):
                 return True
         return False
     placed = {}
+    # A tail's direction where the clue list says it (a head's `linkSides`: "23/4dn", or the
+    # caller's grid), for one with no "See" entry of its own.
+    sides = {int(n): side for d in ("across", "down") for row in puzzle.get(d, [])
+             for n, side in (row.get("linkSides") or {}).items()}
     heads = {d: {leader for _, _, leader in pending[d]} for d in ("across", "down")}
     for d in ("across", "down"):
         od = "down" if d == "across" else "across"
@@ -345,7 +349,9 @@ def build_spec(puzzle):
                 # "See" entry the OCR lost (Cyclops 123, 287).
                 od = "down" if d == "across" else "across"
                 own = any(lg[0] == number for lg in parsed[d])
-                if own and not any(lg[0] == number for lg in parsed[od]):
+                if number in sides:
+                    ins = sides[number]
+                elif own and not any(lg[0] == number for lg in parsed[od]):
                     ins = od
                     notes.append(f"{od} {number}: linked to {leader} but {d} prints its own "
                                  f"{number} and {od} none; filed as {od}")

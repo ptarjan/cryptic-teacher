@@ -142,8 +142,9 @@ def text_of(raw, encoding="cp1252", plain=False):
 def split_dirs(part):
     """'ACROSS ... DOWN ...' -> (across text, down text) or None."""
     # Headings by case and a following number, so a clue's "going down on" isn't one
-    # (or a scan's "|", "l", "I" misread for 1 before a capital: "DOWN | Picture").
-    m = re.search(r"\b(?:ACROSS|Across)\b\s*:?(.*?)\b(?:DOWN|Down)\b\s*:?(?=\s*(?:\d|[|lIi]\s+(?:[A-Z]|\(see)))(.*)$", part, re.S)
+    # (or a scan's "|", "l", "I" misread for 1 before a capital: "DOWN | Picture"),
+    # and not the direction of a pointer ("13 See 4 Down", No 271).
+    m = re.search(r"\b(?:ACROSS|Across)\b\s*:?(.*?)\b(?<!\d )(?:DOWN|Down)\b\s*:?(?=\s*(?:\d|[|lIi]\s+(?:[A-Z]|\(see)))(.*)$", part, re.S)
     return (m.group(1).strip(), m.group(2).strip()) if m else None
 
 
@@ -724,6 +725,24 @@ def pin_word_lengths(groups, across, down):
     return left
 
 
+def sides_by_grid(rows, grid):
+    """`rows` with each linked tail that prints no direction and has no entry of its own (No 328's
+    "/22") given, in the head's `linkSides`, the one direction the scan's grid numbers a light so."""
+    import reconstruct_grid as rg
+    lit = {}
+    for n, d, _size in rg.lights_from_grid(grid):
+        lit.setdefault(str(n), set()).add(d)
+    listed = {str(r.get("number") or "") for d in ("across", "down") for r in rows.get(d) or []}
+    out = {}
+    for d in ("across", "down"):
+        out[d] = []
+        for r in rows.get(d) or []:
+            tails = str(r.get("number") or "").split(",")[1:]
+            found = {n: next(iter(lit[n])) for n in tails if n not in listed and len(lit.get(n, ())) == 1}
+            out[d].append({**r, "linkSides": {**found, **(r.get("linkSides") or {})}} if found else r)
+    return out
+
+
 def renumbered_by_grid(rows, grid):
     """`rows` with each clue number the scan's grid shows no light for put
     right (No 26's "3 (8)" for 8 across, the 8 misread), when the grid's
@@ -784,6 +803,7 @@ def from_rows(num, rows, answers=None, image=None, fixes=None, jumbo=None):
             if r.get("clue") == "See Preamble" and not r.get("enumeration"):
                 r["enumeration"] = jumbo["unclued"]["enumeration"]
     if image:
+        rows = sides_by_grid(rows, image)
         fixed_rows = renumbered_by_grid(rows, image)
         if fixed_rows != rows:
             f_across, f_down, _n, f_damage = light_spec.build_spec(fixed_rows)
