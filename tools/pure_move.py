@@ -13,9 +13,13 @@ Its tools/ is unpacked beside, and each tree answers for itself in a process of 
     code_reach.named_code (which leaves out the module that holds a definition), are equal.
 
 A key as filed (code_reach.key) hashes each definition with its module's name, so a move changes it though the code is the
-same. The pins printed say which old key each new one stands for: _SPLIT_FIX, _SOLUTION_PINS and _SOLVED_PINS in fa (scans,
-solution readings, solved grids) and code_pins.STANDS (the readKey of laptop_ocr and warm_first). ast.dump, so every key,
-differs between Python versions: run this with the queue's (3.12). It says so when BASE's own pins do not name BASE's keys."""
+same. The pins printed say which old key each new one stands for: a _SPLIT_FIX table, _SOLUTION_PINS and _SOLVED_PINS in fa
+(scans, solution readings, solved grids) and code_pins.STANDS (the readKey of laptop_ocr and warm_first). A _SPLIT_FIX's
+"gale" key goes in prize_rescan's list too, or that paper's 2005-06 days are scanned again. The readKey covers _SOLVED_PINS:
+write the pins in fa first, run this again, and take the STANDS line from that second run. "stand: yes" ends it.
+
+ast.dump, so every key, differs between Python versions: run this with the queue's (3.12). It says so when BASE's own pins do
+not name BASE's keys. code_reach's store does not tell the versions apart, so this uses one of its own."""
 import ast
 import json
 import os
@@ -48,9 +52,12 @@ def keys():
             "solution": fa._SOLUTION_KEY[0], "solved": c.key(me, {"read_solution", "page"}, opaque=opaque),
             **{r: c.key(me, {r}, opaque=opaque) for r in %r}}
 out = {"keys": keys(), "names": {n: type(v).__name__ for n, v in vars(fa).items()}, "solutionStands": fa.solution_key(),
+       "readStands": __import__("laptop_ocr").read_key(),
        "solutionPins": fa._SOLUTION_PINS, "solvedPins": fa._SOLVED_PINS,
        "current": {p.key: sorted(fa.current_keys(p)) for p in vars(fa).values() if type(p) is fa.Paper}}
-real, c.key = c.key, lambda module, roots, texts=None, opaque=c.TRANSPORT: c.text_key_of(c.reach(module, roots, texts, opaque=opaque))
+# _SOLVED_PINS is reached by a read, and pinning a split edits it: it says only that a kept reading stands.
+c.key = lambda module, roots, texts=None, opaque=c.TRANSPORT: c.text_key_of(
+    c.reach(module, roots, texts, opaque=opaque + (me + "._SOLVED_PINS",)))
 out["code"] = keys()
 print(json.dumps(out))
 ''' % (ROOTS,)
@@ -113,7 +120,8 @@ def main(argv):
     lost = {p: ks for p, ks in lost.items() if ks}
     unpinned = [*lost, *(["solution"] if was["solutionStands"] != now["solutionStands"] else []),
                 *(["solved"] if was["solvedPins"].get(w["solved"], w["solved"]) != now["solvedPins"].get(n["solved"], n["solved"]) else [])]
-    print("scans, solution readings and solved grids read before stand:", "yes" if not unpinned else f"NOT YET: {', '.join(unpinned)}")
+    unpinned += ["readKey"] if was["readStands"] != now["readStands"] else []
+    print("scans, solution readings, solved grids and warmed reads made before stand:", "yes" if not unpinned else f"NOT YET: {', '.join(unpinned)}")
     if "--brief" not in argv:
         print("_SPLIT_FIX = {")
         for p in sorted(w["scan"]):

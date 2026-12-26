@@ -3,7 +3,7 @@
 A code key (tools/code_reach.py) moves with any edit to the code it covers, and what was read under
 the old key is then read again. An edit that moves no result (memory held, a cache, a log line) is
 pinned here instead: the key of the code after the edit, as computed, to the key the results stand
-under. file_gale_listener.code_key answers the pinned key; the next edit computes a key no pin names,
+under. file_gale_listener.code_key, laptop_ocr.read_key and warm_first answer the pinned key; the next edit computes a key no pin names,
 and moves as ever. This module is left out of the reach of the keys it pins (a pin cannot be part of
 the code whose key it names). The archive.org scans' keys have their own pins
 (file_archive_org_puzzles.CORPUS_KEYS)."""
@@ -40,4 +40,7 @@ STANDS = {
     # fit (BLOCK_FIX), so listener_gaps.fill_columns reads the clue columns of a number that now joins: only the pages of
     # tools/data/listener_block_clues.json move; refused numbers elsewhere are not rejoined.
     "81c518f4d7ada2e9": "286e728875b34dcc",  # file_gale_listener's join_key
+    # file_archive_org_puzzles' leaves moved to the fa_*.py stages: the same definitions under other modules' names
+    # (tools/pure_move.py: named_code of read_edition is equal), so a page warmed or read under the old readKey stands.
+    "35770a0726353fe5": "f7b295c018bdf3b1",  # the readKey: laptop_ocr.read_key, warm_first
 }

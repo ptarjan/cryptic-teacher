@@ -22380,7 +22380,7 @@ def prize_rescan(paper, key, rel):
                         _WINNERS_NUMBER_FIX["gale"][2], _WINNERS_1996_FIX["gale"][2],
                         _SUNDAY_WEEKLY_FIX["gale"][2], _FT_SMALL_FIX["gale"][2], _SUNTEL_BARE_FIX["gale"][2],
                         _PLANES_FIX["gale"][2], _GRIDS_CLOSE_FIX["gale"][2], _TESS_WIDE_FIX["gale"][2],
-                        _GREY_PLANE_FIX["gale"][2], _TESS_BAND_FIX["gale"][2])
+                        _GREY_PLANE_FIX["gale"][2], _TESS_BAND_FIX["gale"][2], _SPLIT_FIX["gale"][2])
             and BAND_RESCAN[0] <= day <= BAND_RESCAN[1])
 
 
@@ -22567,6 +22567,32 @@ for _paper, _pins in _TESS_BAND_FIX.items():
             _keys[_paper] = _pins[2]
     CORPUS_KEYS.update({old: {_paper: _pins[2]} for old in _pins[:2]})
 
+#: {paper key: (scan_key, sized_scan_key, scan_key after)} before this file's leaves moved to fa_papers, fa_page, fa_titles, fa_lights
+#: and fa_clues: a key hashes each definition with its module's name, and not one definition changed (tools/pure_move.py: named_code
+#: is equal for every paper), so the scans under the old keys stand. That script prints these pins, the ones of _SOLUTION_PINS and
+#: _SOLVED_PINS below and code_pins.STANDS' (the readKey) anew.
+_SPLIT_FIX = {
+    "ft": ("9587be07d531e83a", "0a7304d9f4a80421", "49deb38e3d91cf8f"),
+    "gale": ("df0e272c77952193", "bb2dfa414e5a84ef", "41174f87f35973b7"),
+    "galeft": ("c6f1c0e498a7db7b", "154816260729ea8f", "39d73bc2e88c8463"),
+    "galeindependent": ("d99fc7efd8ce3b24", "c8a9a24941d4db03", "c188b59ceec063d5"),
+    "galeindysunday": ("18b16b79e245c3ac", "ff95ad647344fdbe", "2bea4d75d095f947"),
+    "galesundaytelegraph": ("5dafc1ad581c3a78", "d129d28fba7f62fb", "21c88b1d970c78f3"),
+    "galesundaytimes": ("95f07a136068d601", "2680a06e7fd1961d", "a1513f627daffff4"),
+    "galetelegraph": ("263dde7c6956644a", "3ed8960d8118b4d0", "03a8946d1ac9d447"),
+    "galetls": ("e2f5d6e6b13f4e95", "d50e3f0faded63ee", "6804fa5939466265"),
+    "guardian": ("c1f57e580ddd57d4", "aba25ba01b4e72c9", "939723cc78f6dae7"),
+    "nationmag": ("80412bb4e97ce990", "d0495b4983d30071", "41f5cecf9a9d88cd"),
+    "telegraph": ("502911a4e22301c0", "50878d76ad1bdbf4", "600bb2667d01824c"),
+    "times": ("3014b037161e5124", "7b8feeb2916e35b6", "dba2fc50b4474380"),
+    "times1930": ("639b41ee67f5bc6b", "ee87944947cd2c3b", "e76352966001b930"),
+}
+for _paper, _pins in _SPLIT_FIX.items():
+    for _keys in CORPUS_KEYS.values():
+        if _keys.get(_paper) == _pins[0]:
+            _keys[_paper] = _pins[2]
+    CORPUS_KEYS.update({old: {_paper: _pins[2]} for old in _pins[:2]})
+
 
 def current_keys(paper):
     """The scanKeys a scan of one of `paper`'s editions stands under."""
@@ -22666,7 +22692,9 @@ _SOLUTION_KEY = []
 #: only a grid every ink box was refused for: those rows are due once as REFUSED_GRID. So is
 #: name_only (a surname cmudict alone lists decodes only where every cell is sure: TROEGER), which
 #: only takes fewer lights: a row read before it reads no more for it.
-_SOLUTION_PINS = {# read_lattice reads nothing on a lattice whose cells are not near square (cells_square): no grid's, no
+_SOLUTION_PINS = {# The split of this file into the fa_*.py stages: the same definitions, each hashed with its module's name.
+                "a8338ad5a800e172": "432a5818529a9b11",
+                # read_lattice reads nothing on a lattice whose cells are not near square (cells_square): no grid's, no
                 # letter of a grid's moves.
                 "36450ebc30bf36b0": "432a5818529a9b11",
                 # read_solution reads the whole grid a window cut off first and leaves its best picture, not its last: solved() reads a
@@ -23867,7 +23895,9 @@ _SOLVED_CODE = []
 #: {_SOLVED_CODE of newer code: the one it stands in for}, for a change that reads the same: the
 #: readings kept under the old one stand. grid_ocr_cache (read_lights' recogniser outputs kept on
 #: disk by their input; outputs compared alike on cached crops, 10-26).
-_SOLVED_PINS = {# read_framed's `fitted` (_SOLUTION_PINS): a kept reading is read again only where drifted_stale says so.
+_SOLVED_PINS = {# The split of this file into the fa_*.py stages: the same definitions, each hashed with its module's name.
+                "58c8d4d080a035bd": "38e723ed4569aa42",
+                # read_framed's `fitted` (_SOLUTION_PINS): a kept reading is read again only where drifted_stale says so.
                 "778e8ed31d5ae975": "38e723ed4569aa42",
                 "74f41a65571eea1a": "38e723ed4569aa42",  # the same merged with the batch's read_solution
                 # read_lattice reads nothing on a lattice whose cells are not near square (cells_square): no grid's, no

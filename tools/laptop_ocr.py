@@ -153,8 +153,10 @@ def restore_images(tar_bytes, images, cache):
 
 def read_key():
     """The readKey of expectations(), made without importing the corpus (code_reach reads the sources): 14 s, 0.4 GB."""
+    import code_pins
     import code_reach
-    return code_reach.key("file_archive_org_puzzles", {"read_edition"}, opaque=code_reach.TRANSPORT + code_reach.SIZING)
+    key = code_reach.key("file_archive_org_puzzles", {"read_edition"}, opaque=code_reach.TRANSPORT + code_reach.SIZING)
+    return code_pins.STANDS.get(key, key)
 
 
 def expectations(paper=None):
