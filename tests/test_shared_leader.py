@@ -26,17 +26,7 @@ import groups
 import puzzle_integrity
 import puzzle_schema
 import validate_annotations
-
-fails = 0
-
-
-def check(name, got, want):
-    global fails
-    if got == want:
-        print(f"  ok: {name}")
-    else:
-        fails += 1
-        print(f"  FAIL: {name}\n    want {want!r}\n    got  {got!r}")
+from _check import got_want_below_repr as check, fails
 
 
 def entry(n, d, x, y, length, solution, text, enum=None, **more):

@@ -6,14 +6,7 @@ from pathlib import Path
 
 import _path  # puts tools/ on sys.path
 import file_archive_org_puzzles as fa
-
-fails = []
-
-
-def check(name, ok):
-    print(("ok   " if ok else "FAIL ") + name)
-    if not ok:
-        fails.append(name)
+from _check import plain as check, fails
 
 
 lengths = {"1-across": 5, "2-across": 6, "3-across": 6, "4-across": 4}

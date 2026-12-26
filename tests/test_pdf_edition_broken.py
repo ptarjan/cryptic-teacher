@@ -16,15 +16,7 @@ os.chdir(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))
 import hashlib, io
 from PIL import Image
 import fetch_archive_org_editions as fa
-
-fails = 0
-def check(what, want, got):
-    global fails
-    if want == got:
-        print(f"ok   {what}")
-    else:
-        fails += 1
-        print(f"FAIL {what}: expected {want!r}, got {got!r}")
+from _check import want_got_expected as check, fails
 
 buf = io.BytesIO()
 pages = [Image.new("1", (400, 600), 1) for _ in range(3)]
@@ -73,4 +65,4 @@ try:
     check("two differing bad copies raise", "RuntimeError", None)
 except RuntimeError:
     check("two differing bad copies raise", 2, fx.calls)
-print(f"FAILS {fails}")
+print(f"FAILS {len(fails)}")

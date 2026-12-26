@@ -11,17 +11,7 @@ import copy
 
 import puzzle_integrity
 import repair_fetched
-
-fails = 0
-
-
-def check(name, got, want):
-    global fails
-    if got == want:
-        print(f"  ok: {name}")
-    else:
-        fails += 1
-        print(f"  FAIL: {name}\n    want {want!r}\n    got  {got!r}")
+from _check import got_want_below_repr as check, fails
 
 
 def entry(n, d, solution, text, enum=None, **more):
@@ -61,5 +51,5 @@ fixed, notes = repair_fetched.mechanical(copy.deepcopy(puzzle), repair_fetched.A
 check("mechanical makes it for an archive reading", fixed["entries"][2]["group"], ["18-down", "15-down"])
 check("and does not name 1-down selfClued", fixed["entries"][2].get("selfClued"), None)
 
-print(f"prefer_pointers: {'all checks passed' if not fails else f'{fails} FAILED'}")
+print(f"prefer_pointers: {'all checks passed' if not fails else f'{len(fails)} FAILED'}")
 raise SystemExit(1 if fails else 0)

@@ -12,14 +12,7 @@ os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from PIL import Image
 import gale_listener as gl
 import listener_gaps as lgaps
-
-fails = 0
-
-
-def check(what, want, got):
-    global fails
-    print(("ok   " if want == got else "FAIL ") + what + ("" if want == got else f": expected {want}, got {got}"))
-    fails += want != got
+from _check import want_got_expected_str as check, fails
 
 
 def entry(n, way, length, text=""):

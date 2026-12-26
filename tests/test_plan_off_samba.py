@@ -26,15 +26,7 @@ import book_queue
 import downloads
 import file_archive_org_puzzles as f
 import media_manifest
-
-fails = 0
-def check(what, want, got):
-    global fails
-    if want == got:
-        print(f"ok   {what}")
-    else:
-        fails += 1
-        print(f"FAIL {what}: expected {want!r}, got {got!r}")
+from _check import want_got_expected as check, fails
 
 def disk_key(names):
     """reprint_key's hash as it was made when each reading was stat'ed off the disk."""

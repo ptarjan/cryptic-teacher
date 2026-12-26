@@ -27,14 +27,7 @@ import row_cache
 import series as series_meta
 import style_profile as S
 import view_digest
-
-fails = 0
-
-
-def check(name, ok):
-    global fails
-    print(("  ok: " if ok else "  FAIL: ") + name)
-    fails += not ok
+from _check import indented as check, fails
 
 
 JSON = S.DATA.name

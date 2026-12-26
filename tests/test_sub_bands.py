@@ -14,15 +14,7 @@ from pathlib import Path
 
 os.environ["HOME"] = tempfile.mkdtemp()
 import file_archive_org_puzzles as fa
-
-fails = 0
-
-
-def check(name, want, got):
-    global fails
-    if want != got:
-        fails += 1
-        print("FAIL", name, "want", want, "got", got)
+from _check import quiet_want_got_args as check, fails
 
 
 def line(y0, x0, text, w=170, h=22):
@@ -214,5 +206,5 @@ held_1308 = puzzle(**{"25_across": "Nothing gets (5). no- 13 May be seen in the 
 check("a clue number after a line-end hyphen is a fault whatever run the clue shares", ["25-across"], sorted(fa.interleaved_lights(held_1308)))
 
 if fails:
-    raise SystemExit(f"{fails} failed")
+    raise SystemExit(f"{len(fails)} failed")
 print("ok")

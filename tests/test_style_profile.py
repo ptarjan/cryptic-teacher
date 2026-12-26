@@ -18,14 +18,7 @@ import series as series_meta
 import shape_queue
 import style_profile as S
 import validate_annotations as V
-
-fails = 0
-
-
-def check(name, ok):
-    global fails
-    print(("  ok: " if ok else "  FAIL: ") + name)
-    fails += not ok
+from _check import indented as check, fails
 
 
 DATA = json.loads(S.DATA.read_text(encoding="utf-8"))

@@ -11,14 +11,7 @@ import tempfile
 
 import _path  # puts tools/ on sys.path
 import mend_garbled_clues as M
-
-fails = 0
-
-
-def check(name, ok):
-    global fails
-    print(("  ok: " if ok else "  FAIL: ") + name)
-    fails += not ok
+from _check import indented as check, fails
 
 
 def box(x, y, text, w=300):

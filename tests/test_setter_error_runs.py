@@ -12,13 +12,7 @@ from pathlib import Path
 import validate_anagram as va
 import validate_annotations as v
 import wordplay
-
-fails = 0
-def check(name, want, got):
-    global fails
-    ok = want == got
-    fails += not ok
-    print(("ok  " if ok else "FAIL"), name, "" if ok else f"want {want!r}, got {got!r}")
+from _check import want_got_args as check, fails
 
 # run_slip: a run of the text with one wrong letter or two swapped; nothing else.
 check("one wrong letter is a slip", True, wordplay.run_slip("XXTORARYXX", "TORERY"))
@@ -76,4 +70,4 @@ PUZ = {"id": "p-1", "entries": [
 P = lambda row: len(v.setter_error_problems(PUZ, "8-down", row, {}))
 check("a hidden run a swap out of the print is filed", 0, P(["bolero rottenly", "OREROT", "e"]))
 check("a hidden run three out is refused", 1, P(["bolero rottenly", "OXEXOT", "e"]))
-raise SystemExit(fails)
+raise SystemExit(len(fails))

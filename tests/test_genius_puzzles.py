@@ -21,8 +21,8 @@ import _path  # puts tools/ on sys.path
 os.chdir(REPO)
 import enumeration as E
 import file_blog_puzzles as F
+from _check import got_want_expected_brackets as check, fails
 
-fails = 0
 lines = []
 
 
@@ -36,15 +36,6 @@ def get(key):
         if l.startswith(key + " "):
             return l.split(" ", 1)[1]
     return ""
-
-
-def check(what, got, want):
-    global fails
-    if got == want:
-        print(f"ok   {what}")
-    else:
-        print(f"FAIL {what}: expected [{want}], got [{got}]")
-        fails += 1
 
 
 import glob, json
@@ -742,6 +733,6 @@ check("blacking squares blocks them", G.blacked_grid(grid, [(1, 0), (4, 2)]), ["
 check("a square blocked already is refused", G.blacked_grid(grid, [(4, 0)]), None)
 
 if fails:
-    print(f"{fails} failed")
+    print(f"{len(fails)} failed")
     sys.exit(1)
 print("all passed")

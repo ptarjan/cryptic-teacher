@@ -12,15 +12,7 @@ import tempfile
 
 os.environ["HOME"] = tempfile.mkdtemp()
 import file_archive_org_puzzles as fa
-
-fails = 0
-
-
-def check(name, want, got):
-    global fails
-    if want != got:
-        fails += 1
-        print("FAIL", name, "want", want, "got", got)
+from _check import quiet_want_got_args as check, fails
 
 
 def box(x0, y0, text, w=150, h=20):
@@ -66,5 +58,5 @@ check("a word no other clue holds is lost", True, fa.drops_orphans(
     "City famed for its dogs are in the war-good temper, ren already hidden", "City famed for its good temper.", {"2-down": "Come along."}))
 
 if fails:
-    raise SystemExit(f"{fails} failed")
+    raise SystemExit(f"{len(fails)} failed")
 print("ok")

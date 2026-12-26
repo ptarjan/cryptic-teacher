@@ -10,16 +10,9 @@ import _path  # puts tools/ on sys.path
 
 import file_archive_org_puzzles as fa
 import fix_reasons
+from _check import quiet_want_got as same, fails
 
 assert _path.__file__
-fails = 0
-
-
-def same(label, want, got):
-    global fails
-    if want != got:
-        fails += 1
-        print(f"FAIL {label}: want {want!r}, got {got!r}")
 
 
 OCR = "ACROSS\n1Mediterranean\nisland (5)\n4 A count was lost here\n7 Garden flower (4)\nDOWN\n1 Feline pet (3)\n"

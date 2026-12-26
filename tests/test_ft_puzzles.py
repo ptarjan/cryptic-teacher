@@ -14,17 +14,7 @@ import sys
 from pathlib import Path
 
 import _path  # puts tools/ on sys.path
-
-fails = 0
-
-
-def check(what, expected, got):
-    global fails
-    if expected == got:
-        print(f"ok   {what}")
-    else:
-        print(f"FAIL {what}: expected [{expected}], got [{got}]")
-        fails += 1
+from _check import want_got_expected_brackets as check, fails
 
 
 # Every fixture below prints one `KEY value` line per result into a buffer.
@@ -358,6 +348,6 @@ check('an FT reprint under a new number skipped as the puzzle it repeats',
       field('REPRINT'))
 
 if fails:
-    print(f"{fails} failure(s)")
+    print(f"{len(fails)} failure(s)")
     sys.exit(1)
 print("all ok")

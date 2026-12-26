@@ -19,15 +19,9 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "tools"))
 import handed_index as H
+from _check import detailed_below as check, fails
 
-fails = 0
 OLD = 1_700_000_000   # when the deploy's shims were written
-
-
-def check(name, ok, seen=""):
-    global fails
-    print(("  ok: " if ok else "  FAIL: ") + name + ("" if ok else f"\n    {seen}"))
-    fails += not ok
 
 
 def git(root, *args):
@@ -245,5 +239,5 @@ with tempfile.TemporaryDirectory() as scratch:
         at = Path(scratch) / part.__name__
         at.mkdir()
         part(at)
-print(f"{fails} failure(s)" if fails else "all passed")
+print(f"{len(fails)} failure(s)" if fails else "all passed")
 sys.exit(1 if fails else 0)

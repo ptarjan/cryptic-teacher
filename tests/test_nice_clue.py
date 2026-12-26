@@ -13,15 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 import annotation
 import fetch_puzzle
 import nice_clue
-
-fails = 0
-
-
-def check(name, want, got):
-    global fails
-    ok = want == got
-    fails += not ok
-    print(("ok  " if ok else "FAIL"), name, "" if ok else f"want {want!r}, got {got!r}")
+from _check import want_got_args as check, fails
 
 
 # Real clues, as stored: the approved (ROLLING STONES, BUTTERFLY EFFECT, WASP; NEGLIGENT no longer) and

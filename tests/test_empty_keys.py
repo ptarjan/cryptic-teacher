@@ -25,6 +25,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 os.chdir(REPO)
 import _path  # puts tools/ on sys.path
+from _check import got_want_below as same, fails
 
 
 def writers():
@@ -197,17 +198,6 @@ if len(sys.argv) > 1:
     GROUPS[sys.argv[1]]()
     sys.exit(0)
 
-fails = 0
-
-
-def same(name, got, want):
-    global fails
-    if got == want:
-        print(f"  ok: {name}")
-    else:
-        print(f"  FAIL: {name}\n    want {want}\n    got  {got}")
-        fails += 1
-
 
 def run(group):
     """Run a group in a fresh interpreter; return {first word: whole line}."""
@@ -306,6 +296,6 @@ if js != "JSONSCHEMA skipped":
     same("jsonschema agrees on the schema and the puzzle", js, "JSONSCHEMA True")
 
 if fails:
-    print(f"empty_keys: {fails} check(s) failed")
+    print(f"empty_keys: {len(fails)} check(s) failed")
     sys.exit(1)
 print("empty_keys: all checks passed")

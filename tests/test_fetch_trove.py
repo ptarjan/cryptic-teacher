@@ -18,6 +18,7 @@ sys.path.insert(0, TOOLS)
 import fetch_trove as ft
 ft.BACKOFF = 0
 import tempfile
+from _check import plain as check, fails
 tv = ft.Trove(tempfile.mkdtemp(), 0, 600)
 calls = []
 def script(*steps):
@@ -27,10 +28,7 @@ def script(*steps):
         if isinstance(s, Exception): raise s
         return s
     tv._open = op
-fails = 0
-def check(what, ok):
-    global fails
-    print(("ok   " if ok else "FAIL ") + what); fails += not ok
+
 script(socket.timeout("timed out"), (500, b"x"), (200, b"fine"))
 check("timeout then 500 then ok", tv.get("/a")[1] == b"fine" and len(calls) == 3)
 script(*[(500, b"boom")] * 4)

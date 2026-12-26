@@ -9,16 +9,9 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import file_archive_org_puzzles as fa
+from _check import want_got_parens as check, fails
 
 D = datetime.date.fromisoformat
-fails = 0
-
-
-def check(name, want, got):
-    global fails
-    ok = want == got
-    print(("  ok: " if ok else "  FAIL: ") + name + ("" if ok else f" (want {want!r}, got {got!r})"))
-    fails += not ok
 
 
 held = {8388: D("1994-02-24"), 8389: D("1994-02-25")}

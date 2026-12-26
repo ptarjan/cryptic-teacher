@@ -11,14 +11,7 @@ import types
 
 import _path  # puts tools/ on sys.path
 import edition_queue as Q
-
-fails = []
-
-
-def check(name, ok, *detail):
-    if not ok:
-        fails.append(name)
-        print("FAIL", name, *detail)
+from _check import quiet_args as check, fails
 
 
 NOW = 1000000.0

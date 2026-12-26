@@ -7,14 +7,7 @@
 import _path  # puts tools/ on sys.path
 import wordplay
 from validate_shape_leaf import attested_cut
-
-fails = 0
-
-
-def check(name, ok):
-    global fails
-    print(("  ok: " if ok else "  FAIL: ") + name)
-    fails += not ok
+from _check import indented as check, fails
 
 
 def translated(wp, clue, answer):

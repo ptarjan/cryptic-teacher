@@ -15,18 +15,13 @@ from groups import entry_id
 # committed list by working on a temp copy.
 import shape_queue, shutil, tempfile
 from pathlib import Path
+from _check import indented as check, fails
 _shape_tmp = tempfile.mkdtemp()
 if shape_queue.PATH.is_dir():   # a folder of shards (tools/shape_queue.py)
     shutil.copytree(shape_queue.PATH, Path(_shape_tmp) / shape_queue.PATH.name)
 else:
     shutil.copy(shape_queue.PATH, _shape_tmp)
 shape_queue.PATH = Path(_shape_tmp) / shape_queue.PATH.name
-
-fails = 0
-def check(name, ok):
-    global fails
-    print(("  ok: " if ok else "  FAIL: ") + name)
-    fails += not ok
 
 # A frozen copy of times-17379 as the model first solved it (13 printed answers, one
 # reopened): the live file moves with every annotation, correction and re-OCR pass.

@@ -7,17 +7,10 @@ import os
 import _path  # puts tools/ on sys.path
 
 import file_archive_org_puzzles as fa
+from _check import quiet_want_got as same, fails
 
 assert _path.__file__
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-fails = 0
-
-
-def same(label, want, got):
-    global fails
-    if want != got:
-        fails += 1
-        print(f"FAIL {label}: want {want!r}, got {got!r}")
 
 
 THEIRS = "1 It requires a Murat tocausesuch a wound (6)."
@@ -103,5 +96,5 @@ finally:
     fa.filed_state, fa.specific_fix_reason = real_state, real_fix
 
 if fails:
-    raise SystemExit(f"{fails} failed")
+    raise SystemExit(f"{len(fails)} failed")
 print("ok")

@@ -13,15 +13,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 import puzzle_integrity as pi
 import scan_queue
-
-fails = 0
-
-
-def check(name, ok):
-    global fails
-    if not ok:
-        fails += 1
-        print("FAIL", name)
+from _check import quiet as check, fails
 
 
 def entry(n, d, text, length=5, **clue):
@@ -81,7 +73,7 @@ with tempfile.TemporaryDirectory() as d:
     ok = scan_queue.file_puzzle(writer_for({"2-down"}), "tools/file_archive_org_puzzles.py", held, puzzle(), verdict, blank_flawed=True)
     check("held words stay", not ok and verdict.get("refusedWrite") and "blankedAtWrite" not in verdict)
 
-print(f"FAILS {fails}")
+print(f"FAILS {len(fails)}")
 if fails:
     print("test_blank_at_write: failed")
     sys.exit(1)

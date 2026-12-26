@@ -11,13 +11,7 @@ import copy
 import json
 import shape_queue as Q
 import validate_annotations as v
-
-fails = 0
-def check(name, want, got):
-    global fails
-    ok = want == got
-    fails += not ok
-    print(("ok  " if ok else "FAIL"), name, "" if ok else f"want {want!r}, got {got!r}")
+from _check import want_got_args as check, fails
 
 # folded_indicators: everyman-4162 25a, the indicator folded into a leaf
 folded = {"op": "homophone", "spelt": "EASE", "indicators": [{"text": "pronouncedly", "at": 39}],
@@ -364,4 +358,4 @@ if v._lexicon_letters():
         {"op": "charade", "parts": [{"words": "Greasy", "gives": "OLY", "note": "OILY, with its I moved down"}, {"words": "x", "gives": "X"}]}))
     check("a one-leaf deletion giving a word one letter short is counted", 1, v.deletion_no_cut(
         {"op": "deletion", "indicators": [{"text": "not quite"}], "parts": [{"words": "target", "gives": "GOA"}]}))
-raise SystemExit(fails)
+raise SystemExit(len(fails))

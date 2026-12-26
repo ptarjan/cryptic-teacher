@@ -11,12 +11,7 @@ import annotate_check as AC
 import puzzle_paths
 import fetch_puzzle as fp
 import validate_annotations as V
-
-fails = 0
-def check(name, ok):
-    global fails
-    print(("  ok: " if ok else "  FAIL: ") + name)
-    fails += not ok
+from _check import indented as check, fails
 
 S = AC._short_misread_evidence
 for shown, printed, said, want in [

@@ -30,16 +30,11 @@ os.environ["CT_DOWNLOADS"] = str(tmp / "cryptic-setter-data")
 
 import downloads
 import scan_crop
+from _check import plain as check, fails
 
 gale, crops = tmp / "Gale crosswords", tmp / "crops"
 check_root = downloads.GALE_CROSSWORDS == gale
 downloads.GALE_CROSSWORDS = gale
-
-fails = 0
-def check(what, ok):
-    global fails
-    print(("ok   " if ok else "FAIL ") + what)
-    fails += not ok
 
 
 check("the scratch folder is the Gale root", check_root)
@@ -231,5 +226,5 @@ if fitz is not None:
     except scan_crop.NoCrop:
         check("a PDF that will not open is NoCrop", True)
 
-print(f"scan_crop gale: {'all checks passed' if not fails else f'{fails} FAILED'}")
-sys.exit(fails > 0)
+print(f"scan_crop gale: {'all checks passed' if not fails else f'{len(fails)} FAILED'}")
+sys.exit(len(fails) > 0)

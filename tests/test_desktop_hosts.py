@@ -30,15 +30,7 @@ tempfile.tempdir = None
 os.chdir(TOOLS)
 import _path  # puts tools/ on sys.path
 import desktop_hosts as dh
-
-fails = 0
-def check(what, want, got):
-    global fails
-    if want == got:
-        print(f"ok   {what}")
-    else:
-        fails += 1
-        print(f"FAIL {what}: expected {want!r}, got {got!r}")
+from _check import want_got_expected as check, fails
 
 def server(addr, banner):
     """A listener on addr: says `banner` to each connection (None: says nothing)."""
@@ -152,6 +144,6 @@ check("resolve: the dead LAN URL loses to the next live LAN one", "http://192.0.
 check(f"resolve: one timeout in parallel, not one per URL ({took:.1f}s)", True, took < vlm.CONNECT_TIMEOUT + 1.5)
 check("resolve: every URL asked", 3, len(set(asked)))
 
-print("FAILS", fails)
+print("FAILS", len(fails))
 sys.stdout.flush()
 sys.exit(1 if fails else 0)

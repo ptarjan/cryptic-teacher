@@ -13,15 +13,7 @@ import tempfile
 
 os.environ["HOME"] = tempfile.mkdtemp()
 import file_archive_org_puzzles as fa
-
-fails = 0
-
-
-def check(name, want, got):
-    global fails
-    if want != got:
-        fails += 1
-        print("FAIL", name, "want", want, "got", got)
+from _check import quiet_want_got_args as check, fails
 
 
 def box(x0, y0, x1, text, h=28):
@@ -68,5 +60,5 @@ fa.GROWN_BOX.reset(token)
 check("reset: as laid", [(3062, 3620, 3620, 3685), (3620, 4116, 4116, 3685)], fa.windows(grid, None, 40, over))
 
 if fails:
-    raise SystemExit(f"{fails} failed")
+    raise SystemExit(f"{len(fails)} failed")
 print("ok")

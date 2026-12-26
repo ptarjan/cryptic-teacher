@@ -404,6 +404,7 @@ print("TIME_BUDGET", list(calls), first, T.run(where=w, solver=slow, budget_seco
 # the other two all finish only when they run together.
 import threading
 import ocr_remote
+from _check import want_got_expected_brackets as check, fails as nfail
 real_hosts, real_call, real_slots = ocr_remote.hosts, ocr_remote.call, ocr_remote.SEARCH_SLOTS
 there = []
 def over_json(name, *args, data=b"", **kwargs):  # call() as the desktop answers it
@@ -574,17 +575,6 @@ sys.stdout = _stdout
 out = _buf.getvalue()
 print(out.rstrip("\n"))
 
-nfail = 0
-
-
-def check(what, expected, got):
-    global nfail
-    if expected == got:
-        print(f"ok   {what}")
-    else:
-        print(f"FAIL {what}: expected [{expected}], got [{got}]")
-        nfail += 1
-
 
 def field(key):
     return "\n".join(" ".join(ln.split()[1:]) for ln in out.splitlines()
@@ -676,6 +666,6 @@ check("corrections go in the shared table beside the blogger's original, wordpla
 check('a guessed continuation is split both ways, a placed one its own', "[[(8, 'down'), (17, 'down')]] [[(8, 'down'), (17, 'across')], [(8, 'down'), (17, 'down')]]", field('GUESSED'))
 
 if nfail:
-    print(f"{nfail} FAILURE(S)")
+    print(f"{len(nfail)} FAILURE(S)")
     sys.exit(1)
 print("times_grids: all checks passed")

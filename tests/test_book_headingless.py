@@ -5,13 +5,7 @@
 #     python3 tests/test_book_headingless.py
 import _path  # puts tools/ on sys.path
 import parse_penguin_book as ppb
-
-failed = []
-
-
-def check(name, got, want):
-    if got != want:
-        failed.append(f"{name}: got {got!r}, want {want!r}")
+from _check import silent_noted_got_want as check, fails as failed
 
 
 across = [f"{n} Clue words number {n} (5)" for n in (1, 5, 9, 10, 11, 12, 14, 16, 19, 21, 24, 25, 27)]

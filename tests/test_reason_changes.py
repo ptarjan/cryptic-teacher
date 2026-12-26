@@ -17,13 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 import edition_queue as eq
 import first_reads
 import reason_changes as RC
-
-fails = []
-
-
-def check(name, got, want):
-    if got != want:
-        fails.append(f"{name}: got {got!r}, want {want!r}")
+from _check import silent_noted_got_want as check, fails
 
 
 NOW = 1_000_000.0

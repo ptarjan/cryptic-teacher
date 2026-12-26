@@ -28,14 +28,7 @@ import groups
 import puzzle_schema
 import shape_queue
 import validate_annotations as V
-
-fails = 0
-
-
-def check(name, ok):
-    global fails
-    print(("  ok: " if ok else "  FAIL: ") + name)
-    fails += not ok
+from _check import indented as check, fails
 
 
 def entry(eid, clue="Some words here (4)", sol="ABCD", **kw):

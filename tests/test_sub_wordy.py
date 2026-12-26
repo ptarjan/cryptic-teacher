@@ -14,15 +14,7 @@ import tempfile
 
 os.environ["HOME"] = tempfile.mkdtemp()
 import file_archive_org_puzzles as fa
-
-fails = 0
-
-
-def check(name, want, got):
-    global fails
-    if want != got:
-        fails += 1
-        print("FAIL", name, "want", want, "got", got)
+from _check import quiet_want_got_args as check, fails
 
 
 def box(x0, y0, x1, text, h=20):
@@ -106,5 +98,5 @@ check("... not one on another line", False, fa.line_continued(box(946, 3900, 102
 check("... not one far from the line", False, fa.line_continued(last, [box(658, 3820, 800, "5 Produces", h=24)], 60))
 
 if fails:
-    raise SystemExit(f"{fails} failed")
+    raise SystemExit(f"{len(fails)} failed")
 print("ok")

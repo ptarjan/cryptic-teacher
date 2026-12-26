@@ -11,17 +11,9 @@ from pathlib import Path
 import _path  # puts tools/ on sys.path
 import legacy_table
 import sharded_table
+from _check import quiet_got_want as same, fails
 
 ROOT = Path(__file__).resolve().parent.parent
-
-fails = 0
-
-
-def same(what, got, want):
-    global fails
-    if got != want:
-        fails += 1
-        print(f"FAIL {what}: got {got!r}, want {want!r}")
 
 
 same("part 0 keeps the bucket's name", sharded_table.shard_of("telegraph-10007/1-down"), "telegraph-02")
@@ -75,5 +67,5 @@ same("a clean replay's rows go to their own shards, an unchanged one dropped", g
       D + "telegraph-02-14.json": {C: ["newer"]}})
 same("a tree with nothing misfiled is kept as it is", legacy_table.rehome(mine, tree), git("rev-parse", tree))
 
-print("legacy_table: all checks passed" if not fails else f"legacy_table: {fails} FAILED")
+print("legacy_table: all checks passed" if not fails else f"legacy_table: {len(fails)} FAILED")
 sys.exit(1 if fails else 0)

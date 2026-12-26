@@ -10,12 +10,7 @@
 import _path  # puts tools/ on sys.path
 import annotate_check as AC
 import mend_misprinted_clue as M
-
-fails = 0
-def check(name, ok):
-    global fails
-    print(("  ok: " if ok else "  FAIL: ") + name)
-    fails += not ok
+from _check import indented as check, fails
 
 SERVED = "Thus Clevis, a Carolinglan, holding all his eggs in one basket!"
 PRINTED = "Thus Clovis, a Carolingian, holding all his eggs in one basket!"

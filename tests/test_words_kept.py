@@ -17,12 +17,7 @@ os.environ["CT_DOWNLOADS"] = TMP
 os.chdir(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
 
 import file_archive_org_puzzles as fa
-
-fails = 0
-def check(name, ok, detail=""):
-    global fails
-    fails += not ok
-    print(("ok  " if ok else "FAIL"), name, "" if ok else detail)
+from _check import detailed as check, fails
 
 
 W8057 = ("Open the door on a French Watergate", "Open the door of Watergate")

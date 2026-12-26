@@ -10,15 +10,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 import file_archive_org_puzzles as fa
-
-BAD = 0
-
-
-def check(name, got, want):
-    global BAD
-    if got != want:
-        BAD += 1
-        print(f"FAIL {name}: got {got!r}, want {want!r}", file=sys.stderr)
+from _check import quiet_got_want_stderr as check, fails as BAD
 
 
 grid = (2042, 2500, 2805, 3265)

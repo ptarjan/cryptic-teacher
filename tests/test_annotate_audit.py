@@ -13,13 +13,7 @@ os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import sys
 import _path  # puts tools/ on sys.path
 import annotate_audit as a
-
-fails = 0
-def check(got, want, what):
-    global fails
-    ok = got == want
-    print(f"  {'ok' if ok else 'FAIL'}: {what}" + ("" if ok else f"\n    got {got!r}, wanted {want!r}"))
-    fails += not ok
+from _check import label_last_indented as check, fails
 
 src = '''
 def check_thin(tag, ann, errors):

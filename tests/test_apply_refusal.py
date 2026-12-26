@@ -8,12 +8,7 @@ os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from pathlib import Path
 import _path  # puts tools/ on sys.path
 import apply_annotations as A, fetch_puzzle, puzzle_integrity, groups
-
-fails = 0
-def check(name, ok):
-    global fails
-    print(("  ok: " if ok else "  FAIL: ") + name)
-    fails += not ok
+from _check import indented as check, fails
 
 # A real annotated puzzle (a frozen copy in tools/fixtures) whose first
 # annotated entry's definition loses its words.

@@ -16,6 +16,7 @@ import json, pathlib, sys, tempfile
 import _path  # puts tools/ on sys.path
 import fetch_puzzle as fp
 import puzzle_paths
+from _check import indented as check, fails
 
 DAY = 86_400_000
 puzzle_paths.PUZZLE_DIR = pathlib.Path(tempfile.mkdtemp())
@@ -32,12 +33,6 @@ def page(number, date, published):
                          "position": {"x": 0, "y": 0}, "length": 3,
                          "clue": "Feline (3)", "solution": "CAT", "group": ["1-across"],
                          "separatorLocations": {}}]}
-
-fails = 0
-def check(why, ok):
-    global fails
-    print(("  ok: " if ok else "  FAIL: ") + why)
-    fails += not ok
 
 def refused(data):
     try:
@@ -125,5 +120,5 @@ check("a rewrite that stays under the threshold is allowed",
 check("a file already over the threshold is not refused again on rewrite",
       raises(fp.check_not_become_copy, {"id": "book-23998", "entries": clues("beta")},
              {"id": "book-23998", "entries": clues("beta")}) is None)
-print("FAILED: %d" % fails if fails else "all ok")
+print("FAILED: %d" % len(fails) if fails else "all ok")
 sys.exit(1 if fails else 0)

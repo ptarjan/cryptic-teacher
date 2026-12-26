@@ -20,17 +20,7 @@ from PIL import Image
 import file_trove_puzzles as ftp
 import ocr_remote
 import trove_solution_ocr as tso
-
-fails = 0
-
-
-def check(what, want, got):
-    global fails
-    if want == got:
-        print("ok  ", what)
-    else:
-        print(f"FAIL {what}: expected {want!r}, got {got!r}")
-        fails += 1
+from _check import want_got_expected as check, fails
 
 
 @contextmanager
@@ -92,5 +82,5 @@ else:
             check("match taken from the desktop, the same", here, tso.fits_anywhere(solution, grid, [solution]))
         check("match sends each image's size", [("solution_fits", [solution.stat().st_size] * 2)], packed)
 
-print("all ok" if not fails else f"{fails} failed")
+print("all ok" if not fails else f"{len(fails)} failed")
 sys.exit(1 if fails else 0)

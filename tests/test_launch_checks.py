@@ -21,17 +21,7 @@ import launch_checks
 import puzzle_paths
 import quick_set_held
 import unit_queue
-
-fails = 0
-
-
-def check(why, got, want):
-    global fails
-    if got == want:
-        print("  ok: %s" % why)
-    else:
-        print("  FAIL: %s\n    want %r\n    got  %r" % (why, want, got))
-        fails += 1
+from _check import got_want_below_repr as check, fails
 
 
 class Idle:

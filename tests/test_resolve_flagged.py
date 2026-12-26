@@ -16,12 +16,7 @@ from pathlib import Path
 import _path  # puts tools/ on sys.path
 import fetch_puzzle, provenance, reopen_answers as R, resolve_flagged as F, second_look as S, solve_packet
 from groups import entry_id
-
-fails = 0
-def check(name, ok):
-    global fails
-    print(("  ok: " if ok else "  FAIL: ") + name)
-    fails += not ok
+from _check import indented as check, fails
 
 base = fetch_puzzle.read_puzzle_file(Path("tools/fixtures/times-17379-model-solved.json"))
 OLD_HINT = {"definitions": [{"text": "x", "at": 0, "meaning": "old"}]}

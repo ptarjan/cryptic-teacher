@@ -12,16 +12,10 @@ import tempfile
 import _path  # puts tools/ on sys.path
 import first_reads as F
 import unit_value as V
+from _check import quiet_args as check, fails
 
 F._SHAPES_LOADED.append(True)
 F._SHAPES.clear()
-fails = []
-
-
-def check(name, ok, *detail):
-    if not ok:
-        fails.append(name)
-        print("FAIL", name, *detail)
 
 
 NEVER = ("never read",)

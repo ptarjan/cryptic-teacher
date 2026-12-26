@@ -10,13 +10,7 @@ import sys
 os.chdir(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
 
 import validate_annotations as v
-
-fails = 0
-def check(name, want, got):
-    global fails
-    ok = want == got
-    fails += not ok
-    print(("ok  " if ok else "FAIL"), name, "" if ok else f"want {want!r}, got {got!r}")
+from _check import want_got_args as check, fails
 
 EWE = "The wee lamb may come to this."
 ewe = {"op": "anagram",
@@ -66,4 +60,4 @@ blog = v.follow_warnings("56D", {"wordplay": ewe, "fromBlog": True, "explanation
                          {"clue": {"text": EWE}, "solution": "EWE", "length": 3}, {})
 check("a blog ladder shows no step list, so its prose must follow the tree", True,
       any(v.WALKTHROUGH_GAP in w for w in blog))
-raise SystemExit(fails)
+raise SystemExit(len(fails))

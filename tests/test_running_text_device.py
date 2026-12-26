@@ -7,13 +7,7 @@ import sys
 
 import definitions
 import validate_shape_warn
-
-fails = []
-
-
-def same(what, got, want):
-    if got != want:
-        fails.append(f"{what}: got {got!r}, want {want!r}")
+from _check import silent_noted_what_got_want as same, fails
 
 
 REVIEW = ("Each 'mini-review' contains both a definition (one word or more) and a mixture or reversal of the "

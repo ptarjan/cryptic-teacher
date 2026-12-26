@@ -8,12 +8,7 @@ os.chdir(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))
 
 import boilerplate
 import puzzle_integrity
-
-fails = 0
-def check(name, ok, got=""):
-    global fails
-    fails += not ok
-    print(("ok  " if ok else "FAIL"), name, "" if ok else repr(got))
+from _check import detailed_repr as check, fails
 
 GONE = {
     "prize blurb": "£15 book tokens for the first five correct solutions opened. Solutions "
@@ -148,5 +143,5 @@ flags = []
 puzzle_integrity.check_preamble({"id": "x", "preamble": KEEP[0]}, flags)
 check("the write gate passes instructions", not flags, flags)
 if fails:
-    raise SystemExit(fails)
+    raise SystemExit(len(fails))
 print("all boilerplate checks passed")

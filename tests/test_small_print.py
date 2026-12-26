@@ -18,17 +18,7 @@ os.environ["PYTHONPATH"] = os.path.join(os.path.dirname(os.path.dirname(os.path.
 
 import puzzle_integrity
 import small_print
-
-fails = 0
-
-
-def check(name, got, want):
-    global fails
-    if got == want:
-        print(f"  ok: {name}")
-    else:
-        fails += 1
-        print(f"  FAIL: {name}\n    want {want!r}\n    got  {got!r}")
+from _check import got_want_below_repr as check, fails
 
 
 CUT = [
@@ -98,5 +88,5 @@ done = small_print.mend(dirty)
 check("mend cuts in place", dirty["entries"][0]["clue"]["text"], CUT[0][2])
 check("mend reports the clue", len(done), 1)
 
-print("small_print: all checks passed" if not fails else f"small_print: {fails} FAILED")
+print("small_print: all checks passed" if not fails else f"small_print: {len(fails)} FAILED")
 raise SystemExit(1 if fails else 0)

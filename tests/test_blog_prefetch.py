@@ -12,14 +12,7 @@ from datetime import date
 os.environ["CT_BLOG_PREFETCH"] = tempfile.mkdtemp()
 import _path  # puts tools/ on sys.path
 import blog_prefetch as bp
-
-fails = 0
-
-
-def check(what, want, got):
-    global fails
-    print(("ok   " if want == got else "FAIL ") + what + ("" if want == got else f": expected {want!r}, got {got!r}"))
-    fails += want != got
+from _check import want_got_expected as check, fails
 
 
 def post(pid, title, day="2026-10-01"):

@@ -5,14 +5,7 @@ import _path  # puts tools/ on sys.path
 import file_archive_org_puzzles as fa
 import fix_reasons
 import edition_queue
-
-fails = 0
-
-
-def check(name, ok):
-    global fails
-    print(("ok   " if ok else "FAIL ") + name)
-    fails += 0 if ok else 1
+from _check import plain as check, fails
 
 
 # 1994-01-08's geometry: grid x 1110-1826 (716 wide), headings x 386 and 792 (724 and 318 left of it), lines from x 237.

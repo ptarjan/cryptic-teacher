@@ -16,14 +16,7 @@ import _path  # puts tools/ on sys.path
 
 import clue_types
 import make_og_card as m
-
-fails = 0
-
-
-def check(name, ok):
-    global fails
-    print(("  ok: " if ok else "  FAIL: ") + name)
-    fails += not ok
+from _check import indented as check, fails
 
 
 fam = {"name": "anagram", "label": "Anagram"}

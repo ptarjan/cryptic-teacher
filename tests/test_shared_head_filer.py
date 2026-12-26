@@ -23,17 +23,7 @@ import ft_pdf_puzzles as fpp
 import groups
 import puzzle_integrity
 import validate_annotations
-
-fails = 0
-
-
-def check(name, got, want):
-    global fails
-    if got == want:
-        print(f"  ok: {name}")
-    else:
-        fails += 1
-        print(f"  FAIL: {name}\n    want {want!r}\n    got  {got!r}")
+from _check import got_want_below_repr as check, fails
 
 
 # 1-across heads two clues (1+2 down, 1+3 down); every light is five cells.

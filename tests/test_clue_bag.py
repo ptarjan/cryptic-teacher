@@ -15,15 +15,9 @@ import clue_bag
 import fetch_puzzle as F
 import groups
 import shape_queue
+from _check import indented as check, fails
 
 shape_queue.PATH = Path(tempfile.mkdtemp()) / "none.json"  # not the live re-annotation list
-fails = 0
-
-
-def check(name, ok):
-    global fails
-    print(("  ok: " if ok else "  FAIL: ") + name)
-    fails += not ok
 
 
 print("a bag is the leader and the next tails, to about 30 clues")
@@ -259,5 +253,5 @@ check("main --hold: only tails queued, the bag goes", run_main(["h2"], "--hold")
 check("main --hold: a hand request goes", run_main(["w1", "h2"], "--hold", asked=["h1"])[0] == 0)
 
 print("the bag is committed per puzzle: the worker's side is in tests/test_puzzle_worker.sh")
-print("clue_bag: all checks passed" if not fails else f"clue_bag: {fails} FAILED")
+print("clue_bag: all checks passed" if not fails else f"clue_bag: {len(fails)} FAILED")
 sys.exit(1 if fails else 0)

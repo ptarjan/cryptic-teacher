@@ -20,17 +20,7 @@ from datetime import date
 import _path  # puts tools/ on sys.path
 import fetch_puzzle
 import puzzle_integrity
-
-fails = 0
-
-
-def check(name, got, want):
-    global fails
-    if got == want:
-        print(f"  ok: {name}")
-    else:
-        fails += 1
-        print(f"FAIL: {name}: got {got!r}, want {want!r}")
+from _check import got_want_colon as check, fails
 
 
 def light(n, d, x, y, length, clue, solution):

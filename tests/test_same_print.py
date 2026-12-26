@@ -19,15 +19,7 @@ import fetch_puzzle
 import puzzle_integrity
 import puzzle_paths
 import reprints
-
-fails = 0
-
-
-def check(what, have, want):
-    global fails
-    ok = have == want
-    fails += not ok
-    print(("ok   " if ok else "FAIL ") + what + ("" if ok else f": expected {want!r}, got {have!r}"))
+from _check import got_want_expected as check, fails
 
 
 WORDS = ["alpha", "bravo", "charlie", "delta", "echo", "foxtrot", "golf", "hotel", "india", "juliet"]

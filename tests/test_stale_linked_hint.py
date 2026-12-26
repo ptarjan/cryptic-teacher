@@ -20,17 +20,11 @@ import file_archive_org_puzzles as archive
 import hand_answers
 import shape_queue
 import sharded_table
+from _check import indented as check, fails
 
 tmp = Path(tempfile.mkdtemp())
 listed = shape_queue.stamp()
 (tmp / "data").mkdir()
-fails = 0
-
-
-def check(name, ok):
-    global fails
-    print(("  ok: " if ok else "  FAIL: ") + name)
-    fails += not ok
 
 
 def due(held):

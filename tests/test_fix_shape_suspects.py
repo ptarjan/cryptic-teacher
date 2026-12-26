@@ -9,12 +9,7 @@ import _path  # puts tools/ on sys.path
 
 import fix_shape_suspects as F
 import validate_annotations as V
-
-fails = 0
-def check(name, ok):
-    global fails
-    print(("  ok: " if ok else "  FAIL: ") + name)
-    fails += not ok
+from _check import indented as check, fails
 
 def leaf(words, gives):
     return {"words": words, "gives": gives}

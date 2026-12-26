@@ -20,14 +20,7 @@ os.chdir(os.path.join(ROOT, "tools"))
 
 import file_archive_org_puzzles as fa
 import mend_garbled_clues as mg
-
-fails = 0
-
-
-def check(name, ok, detail=""):
-    global fails
-    fails += not ok
-    print(("ok  " if ok else "FAIL"), name, "" if ok else detail)
+from _check import detailed as check, fails
 
 
 WORDS = ["Garden", "Bird", "Stone", "Silver", "Winter", "Quiet", "Harbour", "Orchard", "Candle", "Ribbon", "Meadow", "Lantern"]

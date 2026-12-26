@@ -9,6 +9,7 @@ os.chdir(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))
 import copy
 import errata
 import puzzle_integrity
+from _check import detailed_got as check, fails
 
 def entry(number, direction, text, enum, **more):
     return {"number": number, "direction": direction, "length": 9,
@@ -31,12 +32,6 @@ BASE = {"id": "cryptic-1", "entries": [
     entry(17, "across", "Painting, inaccurate portrayal of Moliere plot", "6,5"),
     entry(10, "across", "See 1", "5"),
 ]}
-
-fails = 0
-def check(name, ok, got=""):
-    global fails
-    fails += not ok
-    print(("ok  " if ok else "FAIL"), name, "" if ok else got)
 
 def run(preamble):
     p = copy.deepcopy(BASE)
@@ -179,5 +174,5 @@ jigsaw = ("Clues marked * have been wrongly numbered; their solutions should be 
 check("a setter's wrongly-numbered-clues instruction is no erratum", errata.find(jigsaw) == [] and not errata.CORRECTED.search(jigsaw))
 check("a paper's wrongly numbered slip still is", bool(errata.CORRECTED.search("Clue 5 was wrongly numbered in the paper.")))
 if fails:
-    raise SystemExit(fails)
+    raise SystemExit(len(fails))
 print("all errata checks passed")

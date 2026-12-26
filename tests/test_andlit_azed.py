@@ -10,18 +10,9 @@ import _path  # puts tools/ on sys.path
 import subprocess
 import sys
 from pathlib import Path
+from _check import want_got_expected_brackets as check, fails
 
 REPO = Path(__file__).resolve().parent.parent
-fails = 0
-
-
-def check(what, expected, got):
-    global fails
-    if expected == got:
-        print(f"ok   {what}")
-    else:
-        print(f"FAIL {what}: expected [{expected}], got [{got}]")
-        fails += 1
 
 
 PROG = r'''import andlit_azed as A
@@ -344,8 +335,8 @@ check('a page with /Rotate reads the same',
 check('an image-only PDF is a scan, not not-text',
       'scan (40, 40)', line('scan-routed'))
 
-if fails == 0:
+if len(fails) == 0:
     print("all passed")
 else:
-    print(f"{fails} failed")
+    print(f"{len(fails)} failed")
     sys.exit(1)

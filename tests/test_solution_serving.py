@@ -21,14 +21,7 @@ os.environ.update(HOME=_home, CT_LOCAL_CONFIG="/nonexistent", CT_DESKTOP_USER="t
                   DESKTOP_HOSTS_STATIC="1", CT_AUTO_RELOAD="0", CT_NEWEST_FIRST="gale")
 import edition_queue as eq
 import solution_serving as ss
-
-failed = []
-
-
-def check(name, got, want):
-    if got != want:
-        failed.append(name)
-        print(f"FAIL {name}: got {got!r}, wanted {want!r}")
+from _check import quiet_got_wanted as check, fails as failed
 
 
 D = datetime.date

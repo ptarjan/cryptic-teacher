@@ -17,15 +17,7 @@ import burn_cloud as C
 import burn_nothing as N
 import burn_review as B
 import cloud_burn as cb
-
-fails = 0
-
-
-def check(got, want, what):
-    global fails
-    if got != want:
-        fails += 1
-        print(f"FAIL {what}: got {got!r}, want {want!r}")
+from _check import label_last as check, fails
 
 
 T = 1_800_000_000

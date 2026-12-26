@@ -10,12 +10,7 @@ import copy
 import fetch_puzzle as fp
 import puzzle_paths
 import showcase as sc
-
-fails = 0
-def check(name, ok, got=""):
-    global fails
-    fails += not ok
-    print(("ok  " if ok else "FAIL"), name, "" if ok else got)
+from _check import detailed_got as check, fails
 
 def real(pid):
     # As build_seo_pages and corpus_facts hand it to facts(): the view.
@@ -234,5 +229,5 @@ check("a feature section takes exactly the puzzles the filter's tag test does",
 check("the first-letters and in-the-grid features say which in their names",
       "first letters" in pt.TAGS["alphabetical"]["label"] and "grid" in pt.TAGS["pangram"]["label"])
 
-print("\n%d failure(s)" % fails)
-raise SystemExit(fails > 0)
+print("\n%d failure(s)" % len(fails))
+raise SystemExit(len(fails) > 0)

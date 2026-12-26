@@ -27,12 +27,7 @@ import apply_annotations as A
 import fetch_puzzle as fp
 import puzzle_schema as S
 import wordplay as W
-
-fails = 0
-def check(name, ok, detail=""):
-    global fails
-    fails += not ok
-    print(("ok  " if ok else "FAIL"), name, "" if ok else detail)
+from _check import detailed as check, fails
 
 # A frozen copy (tools/fixtures), so the corpus can move on under it.
 p = fp.read_puzzle_file(Path("fixtures/quiptic-619.json"))
@@ -260,5 +255,5 @@ fit = annotation.nest({"explanation": {"surface": "s"}, "definitionFit": ["x", 3
 check("a definitionFit list that is not all strings is left for the schema to refuse",
       fit["explanation"]["definitionFit"] == ["x", 3], str(fit))
 
-print("model shape:", "all checks passed" if not fails else f"FAILED {fails}")
+print("model shape:", "all checks passed" if not fails else f"FAILED {len(fails)}")
 raise SystemExit(1 if fails else 0)

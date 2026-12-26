@@ -7,15 +7,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 import clue_repair
 import file_archive_org_puzzles as fa
-
-fails = 0
-
-
-def check(name, want, got):
-    global fails
-    if want != got:
-        fails += 1
-        print("FAIL", name, "want", want, "got", got)
+from _check import quiet_want_got_args as check, fails
 
 
 words = lambda t: clue_repair._clue_tokens(t)

@@ -14,13 +14,7 @@ os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import _path  # puts tools/ on sys.path
 import annotate_audit as aud
 import refusal_replay as r
-
-fails = 0
-def check(got, want, what):
-    global fails
-    ok = got == want
-    print(f"  {'ok' if ok else 'FAIL'}: {what}" + ("" if ok else f"\n    got {got!r}, wanted {want!r}"))
-    fails += not ok
+from _check import label_last_indented as check, fails
 
 def refused(eid, ans, wp):
     return f"  {eid}: the wordplay does not give {ans}: {wp} gives XX; the answer needs {ans}\n"

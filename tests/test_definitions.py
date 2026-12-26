@@ -11,13 +11,7 @@ os.chdir(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))
 import definitions as D
 import puzzle_schema
 import validate_annotations as v
-
-fails = 0
-def check(name, want, got):
-    global fails
-    ok = want == got
-    fails += not ok
-    print(("ok  " if ok else "FAIL"), name, "" if ok else f"want {want!r}, got {got!r}")
+from _check import want_got_args as check, fails
 
 def at(clue, *texts):
     return [d["at"] for d in D.place([{"text": t} for t in texts], clue)]
@@ -232,5 +226,5 @@ check("refusal with no near span stays plain", True, "nearest words" not in _ref
 check("nearest_span: a word the scan inserted is spanned", "killed while I hunting",
       D.nearest_span("killed while hunting", "Sold killed while I hunting"))
 if fails:
-    raise SystemExit(fails)
+    raise SystemExit(len(fails))
 print("all definition placement checks passed")

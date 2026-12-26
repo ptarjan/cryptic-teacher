@@ -13,18 +13,9 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from _check import got_want_below as same, fails
 
 REPO = Path(__file__).resolve().parent.parent
-fails = 0
-
-
-def same(name, got, want):
-    global fails
-    if got == want:
-        print(f"  ok: {name}")
-    else:
-        print(f"  FAIL: {name}\n    want {want}\n    got  {got}")
-        fails += 1
 
 
 PROG = r'''import datetime
@@ -375,5 +366,5 @@ finally:
     import shutil
     shutil.rmtree(TMP, ignore_errors=True)
 
-print("corroborate: all checks passed" if fails == 0 else f"corroborate: {fails} FAILED")
+print("corroborate: all checks passed" if len(fails) == 0 else f"corroborate: {len(fails)} FAILED")
 sys.exit(1 if fails else 0)

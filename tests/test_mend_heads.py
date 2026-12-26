@@ -6,14 +6,7 @@
 #     python3 tests/test_mend_heads.py
 import _path  # puts tools/ on sys.path
 import mend_garbled_clues as M
-
-fails = 0
-
-
-def check(name, ok):
-    global fails
-    print(("  ok: " if ok else "  FAIL: ") + name)
-    fails += not ok
+from _check import indented as check, fails
 
 
 def word(x, y, text, w=60):
@@ -59,5 +52,5 @@ puz = {"id": "test-1", "entries": [dict(entry, annotationWithheld={"why": "the f
 done, left, rows = M.mend_puzzle(puz, {}, times=both)
 check("a mend drops the withheld note that said the words were missing and quoted the cut clue",
       "annotationWithheld" not in puz["entries"][0] and puz["entries"][0]["clue"]["text"].startswith("Famous"))
-print("fails:", fails)
+print("fails:", len(fails))
 raise SystemExit(1 if fails else 0)

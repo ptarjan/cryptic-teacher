@@ -10,17 +10,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 import _path  # puts tools/ on sys.path
 import fetch_times_feed as f
-
-fails = 0
-
-
-def check(what, expected, got):
-    global fails
-    if expected == got:
-        print(f"ok   {what}")
-    else:
-        print(f"FAIL {what}: expected [{expected}], got [{got}]")
-        fails += 1
+from _check import want_got_expected_brackets as check, fails
 
 
 def convert(drop_clue):
@@ -438,6 +428,6 @@ check("a cache write is retried through a share drop",
       "written after 3 tries, waited [60, 60]", drop())
 
 if fails:
-    print(f"{fails} check(s) failed")
+    print(f"{len(fails)} check(s) failed")
     sys.exit(1)
 print("all checks passed")

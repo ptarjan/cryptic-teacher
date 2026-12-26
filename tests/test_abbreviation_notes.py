@@ -23,12 +23,7 @@ import fetch_puzzle as fp
 import puzzle_paths
 import validate_annotations as V
 import wordplay as W
-
-fails = 0
-def check(name, ok, detail=""):
-    global fails
-    fails += not ok
-    print(("ok  " if ok else "FAIL"), name, "" if ok else detail)
+from _check import detailed as check, fails
 
 p = fp.read_puzzle_file(puzzle_paths.find("quiptic-619"))
 i = next(k for k, e in enumerate(p["entries"]) if e["number"] == 11 and e["direction"] == "across")
@@ -180,5 +175,5 @@ vw = {"answer": "FOO", "blocks": [{"clueFragment": "hospital", "gives": "H"}],
 A.name_clue_words_in_indicator_notes(vw)
 check("an indicator note names the clue words, not the letters", "“hospital”" in vw["indicators"][0]["note"], vw)
 
-print("abbreviation notes:", "all checks passed" if not fails else f"FAILED {fails}")
+print("abbreviation notes:", "all checks passed" if not fails else f"FAILED {len(fails)}")
 raise SystemExit(1 if fails else 0)

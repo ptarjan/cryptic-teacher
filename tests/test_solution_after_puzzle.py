@@ -11,16 +11,9 @@ from pathlib import Path
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import file_archive_org_puzzles as fa
+from _check import want_got_parens as check, fails
 
 D = datetime.date.fromisoformat
-fails = 0
-
-
-def check(name, want, got):
-    global fails
-    ok = want == got
-    print(("  ok: " if ok else "  FAIL: ") + name + ("" if ok else f" (want {want!r}, got {got!r})"))
-    fails += not ok
 
 
 # ftcryptic-7578 (1991-06-26) took its answers off a Gale page of 06-22, four days before it: inside the week's slack

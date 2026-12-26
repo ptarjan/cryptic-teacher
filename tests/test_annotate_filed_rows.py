@@ -24,12 +24,7 @@ import annotate_check as AC
 import fetch_puzzle as F
 import validate_annotations as V
 from groups import entry_id
-
-fails = 0
-def check(name, ok):
-    global fails
-    print(("  ok: " if ok else "  FAIL: ") + name)
-    fails += not ok
+from _check import indented as check, fails
 
 tmp = Path(tempfile.mkdtemp())
 A.TOOLS = tmp

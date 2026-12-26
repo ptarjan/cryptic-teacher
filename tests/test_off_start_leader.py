@@ -24,17 +24,7 @@ import fetch_puzzle
 import groups
 import puzzle_integrity
 import validate_annotations
-
-fails = 0
-
-
-def check(name, got, want):
-    global fails
-    if got == want:
-        print(f"  ok: {name}")
-    else:
-        fails += 1
-        print(f"  FAIL: {name}\n    want {want!r}\n    got  {got!r}")
+from _check import got_want_below_repr as check, fails
 
 
 def entry(n, d, x, y, solution, text=None, enum=None, **more):
@@ -160,5 +150,5 @@ flags = []
 puzzle_integrity.check_length(fixed, fixed["entries"], flags)
 check("the length check measures the intended count", flags, [])
 
-print("off_start_leader: all checks passed" if not fails else f"off_start_leader: {fails} FAILED")
+print("off_start_leader: all checks passed" if not fails else f"off_start_leader: {len(fails)} FAILED")
 raise SystemExit(1 if fails else 0)

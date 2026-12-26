@@ -3,14 +3,7 @@
 import _path  # puts tools/ on sys.path
 import file_archive_org_puzzles as fa
 import fix_reasons
-
-fails = []
-
-
-def check(name, ok):
-    print(("ok   " if ok else "FAIL ") + name)
-    if not ok:
-        fails.append(name)
+from _check import plain as check, fails
 
 
 def norm(text):

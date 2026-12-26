@@ -16,20 +16,12 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 import _solved
 import file_archive_org_puzzles as fa
 import _held
+from _check import quiet_want_got as same, fails
 _held.keep(fa)
 
 # Fitting the lattices is 40 of this script's 52 seconds, the same pictures and answers every push.
 for _name in ("partial_lattice", "own_lattice"):
     setattr(fa, _name, _solved.keeping(fa, _name))
-
-fails = 0
-
-
-def same(label, want, got):
-    global fails
-    if want != got:
-        fails += 1
-        print(f"FAIL {label}: want {want!r}, got {got!r}")
 
 
 def pattern(seed, n=15):
@@ -140,5 +132,5 @@ try:
 finally:
     fa.filed_state, fa.specific_fix_reason = real_state, real_fix
 
-print("reframed grid: all checks passed" if not fails else f"reframed grid: {fails} FAILED")
+print("reframed grid: all checks passed" if not fails else f"reframed grid: {len(fails)} FAILED")
 sys.exit(1 if fails else 0)

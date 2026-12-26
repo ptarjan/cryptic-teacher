@@ -24,20 +24,10 @@ import numpy as np
 import grid_ocr_cache as G
 import grid_parallel as GP
 import ocr_parallel as P
+from _check import want_got_brackets as check, fails
 
 P.CORES_DIR = Path(tempfile.mkdtemp()) / "ocr_cores"
 G.version = lambda models: "test"
-
-fails = 0
-
-
-def check(what, want, got):
-    global fails
-    if want == got:
-        print(f"ok   {what}")
-    else:
-        print(f"FAIL {what}: want [{want}] got [{got}]")
-        fails += 1
 
 
 def img(w, h=10):

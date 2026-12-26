@@ -13,12 +13,7 @@ import fetch_puzzle as F
 import groups
 import puzzle_paths
 import validate_annotations as V
-
-fails = 0
-def check(name, ok):
-    global fails
-    print(("  ok: " if ok else "  FAIL: ") + name)
-    fails += not ok
+from _check import indented as check, fails
 
 def fully_hinted(path):
     p = F.read_puzzle_file(path)

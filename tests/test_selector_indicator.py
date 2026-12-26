@@ -9,13 +9,7 @@ os.chdir(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))
 
 import copy, json
 import validate_annotations as v
-
-fails = 0
-def check(name, want, got):
-    global fails
-    ok = want == got
-    fails += not ok
-    print(("ok  " if ok else "FAIL"), name, "" if ok else f"want {want!r}, got {got!r}")
+from _check import want_got_args as check, fails
 
 def found(fragment, gives):
     return v.selector_in_block({"clueFragment": fragment, "gives": gives})
@@ -75,4 +69,4 @@ check("a model leaf with its selector inside is refused", 1,
       len(landed("[Capital of Bahrain]B + [oar]OAR")))
 check("the selector as the op's indicator passes", [],
       landed("first<Capital of>([Bahrain]) + [oar]OAR"))
-raise SystemExit(fails)
+raise SystemExit(len(fails))

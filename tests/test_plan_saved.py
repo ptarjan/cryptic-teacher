@@ -21,15 +21,7 @@ os.environ["HOME"] = str(tmp / "home")
 os.environ.pop("CT_PLAN_SAVED", None)
 
 import plan_saved
-
-fails = 0
-def check(what, want, got):
-    global fails
-    if want == got:
-        print(f"ok   {what}")
-    else:
-        fails += 1
-        print(f"FAIL {what}: expected {want!r}, got {got!r}")
+from _check import want_got_expected as check, fails
 
 # --- code identity: the planner's own files, not the rest of tools/
 fake = tmp / "tools"

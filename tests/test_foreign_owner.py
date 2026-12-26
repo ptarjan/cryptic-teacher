@@ -7,15 +7,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import file_archive_org_puzzles as fa
-
-fails = 0
-
-
-def same(label, want, got):
-    global fails
-    if want != got:
-        fails += 1
-        print(f"FAIL {label}: want {want!r}, got {got!r}")
+from _check import quiet_want_got as same, fails
 
 
 WORDS = ["WITHOUT", "NITPICK", "TOUCHED", "GOULASH", "EARTHLY", "TANGELO"]
@@ -49,5 +41,5 @@ row = {"inputs": "x", "readAt": "2026-11-01T00:00:00+00:00", "verdicts": [{"id":
 same("a row of one of the 39 is due", True, bool(mod.due(row)))
 same("another puzzle's row is not", False, bool(mod.due({**row, "verdicts": [{"id": "times-5"}]})))
 same("a row read after the push is not", False, bool(mod.due({**row, "readAt": "2999-01-01T00:00:00+00:00"})))
-print("foreign_owner: all checks passed" if not fails else f"foreign_owner: {fails} FAILED")
+print("foreign_owner: all checks passed" if not fails else f"foreign_owner: {len(fails)} FAILED")
 sys.exit(1 if fails else 0)

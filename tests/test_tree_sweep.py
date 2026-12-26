@@ -17,14 +17,7 @@ REPO = Path(__file__).resolve().parent.parent
 os.chdir(REPO)
 import _path  # puts tools/ on sys.path
 import tree_sweep as ts
-
-fails = []
-
-
-def check(what, got, want):
-    print(("ok   " if got == want else "FAIL ") + what + ("" if got == want else f": want {want!r}, got {got!r}"))
-    if got != want:
-        fails.append(what)
+from _check import got_want_wanted_line as check, fails
 
 
 Usage = namedtuple("Usage", "total used free")

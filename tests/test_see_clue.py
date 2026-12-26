@@ -16,14 +16,7 @@ import puzzle_schema
 import see_clue
 import shape_queue
 import validate_annotations as v
-
-fails = 0
-
-
-def check(name, ok, detail=""):
-    global fails
-    fails += not ok
-    print(("ok  " if ok else "FAIL"), name, "" if ok else detail)
+from _check import detailed as check, fails
 
 
 def light(number, direction, text, solution, enum=None, **extra):

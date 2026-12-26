@@ -13,17 +13,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 import _path  # puts tools/ on sys.path
-
-fails = 0
-
-
-def check(what, want, got):
-    global fails
-    if want == got:
-        print(f"ok   {what}")
-    else:
-        print(f"FAIL {what}: expected [{want}], got [{got}]")
-        fails += 1
+from _check import want_got_expected_brackets as check, fails
 
 
 # Readers find cached posts off the SSD manifests (media_manifest): a fresh
@@ -182,6 +172,6 @@ check('a post with no date is not a record',
 
 
 if fails:
-    print(f"{fails} FAILURE(S)")
+    print(f"{len(fails)} FAILURE(S)")
     sys.exit(1)
 print("file_georgeho_puzzles: all checks passed")

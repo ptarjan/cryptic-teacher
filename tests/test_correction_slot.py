@@ -15,14 +15,7 @@ from pathlib import Path
 import _path  # puts tools/ on sys.path
 import edition_queue as Q
 import hint_slot
-
-fails = []
-
-
-def check(name, ok, *detail):
-    if not ok:
-        fails.append(name)
-        print("FAIL", name, *detail)
+from _check import quiet_args as check, fails
 
 
 def unit(rel, reason, **more):

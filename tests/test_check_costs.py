@@ -11,15 +11,9 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from _check import indented as check, fails
 
 TOOLS = Path(_path.__file__).resolve().parent.parent / "tools"
-fails = 0
-
-
-def check(name, ok):
-    global fails
-    print(("  ok: " if ok else "  FAIL: ") + name)
-    fails += not ok
 
 
 # ---- regex_cache: a module's patterns are kept, a run's own are not, and a torn file is no file

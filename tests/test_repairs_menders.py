@@ -13,14 +13,7 @@ from unittest import mock
 import _path  # puts tools/ on sys.path
 import annotate_check as C
 import repairs as R
-
-fails = 0
-
-
-def check(name, ok):
-    global fails
-    print(("  ok: " if ok else "  FAIL: ") + name)
-    fails += not ok
+from _check import indented as check, fails
 
 
 # check() reaches every stage, in STAGES' order.

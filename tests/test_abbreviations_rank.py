@@ -10,6 +10,7 @@ os.chdir(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))
 import json, re, tempfile
 from pathlib import Path
 import build_abbreviations as b
+from _check import want_got_below as check, fails
 
 d = Path(tempfile.mkdtemp())
 (d / "blocks.json").write_text(json.dumps({
@@ -27,12 +28,7 @@ b._USAGE, b._TABLE = None, None
 b.FAMILIES = [("Cards", "ace A, queen Q, king K"), ("Royals", "king R, rex R"),
               ("Others", "about A, caught C, abbess ABB")]
 b.SYSTEMATIC = frozenset({"Cards"})
-fails = 0
-def check(name, want, got):
-    global fails
-    ok = want == got
-    fails += not ok
-    print(f"  {'ok' if ok else 'FAIL'}: {name}" + ("" if ok else f"\n    want {want}\n    got  {got}"))
+
 plain = lambda h: re.sub(r"<[^>]+>|&nbsp;|&middot;|,", " ", h).split()
 senses = b.by_word()
 
@@ -57,4 +53,4 @@ check("an A-to-Z row's readings most used first, each with its count",
 check("a rare word still shows its one clue",
       ["ABB", "1"], plain(re.search(r'id="abbr-abbess"><dt>abbess</dt><dd>(.*?)</dd>',
                                     b.table_html(senses)).group(1)))
-raise SystemExit(fails)
+raise SystemExit(len(fails))

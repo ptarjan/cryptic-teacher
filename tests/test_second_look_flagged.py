@@ -6,15 +6,7 @@ from pathlib import Path
 import _path  # puts tools/ on sys.path
 
 import file_archive_org_puzzles as fa
-
-fails = 0
-
-
-def same(label, want, got):
-    global fails
-    if want != got:
-        fails += 1
-        print(f"FAIL {label}: want {want!r}, got {got!r}")
+from _check import quiet_want_got as same, fails
 
 
 t = fa.trove_solution_ocr
@@ -67,5 +59,5 @@ same("not asked", (answers, {}), (out, info))
 
 fa.misread_word, fa.solution_crop, fa.vlm_lights, fa.vlm.wanted, t.crop_strips, t.lights = real
 if fails:
-    raise SystemExit(f"{fails} failed")
+    raise SystemExit(f"{len(fails)} failed")
 print("ok")

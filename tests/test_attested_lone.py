@@ -10,16 +10,9 @@ from pathlib import Path
 import _path  # puts tools/ on sys.path
 
 import file_archive_org_puzzles as fa
+from _check import quiet_want_got as same, fails
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-fails = 0
-
-
-def same(label, want, got):
-    global fails
-    if want != got:
-        fails += 1
-        print(f"FAIL {label}: want {want!r}, got {got!r}")
 
 
 t = fa.trove_solution_ocr
@@ -84,5 +77,5 @@ try:
 finally:
     fa.CROPS = real_crops
 
-print("attested lone: all checks passed" if not fails else f"attested lone: {fails} FAILED")
+print("attested lone: all checks passed" if not fails else f"attested lone: {len(fails)} FAILED")
 raise SystemExit(1 if fails else 0)

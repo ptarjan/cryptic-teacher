@@ -32,16 +32,7 @@ import groups
 import parse_timesforthetimes as tftt
 import puzzle_paths
 from normalise_linked_enumerations import continuation_target, resolve_groups
-
-fails = []
-
-
-def check(name, got, want):
-    if got == want:
-        print(f"  ok: {name}")
-    else:
-        fails.append(name)
-        print(f"FAIL: {name}: got {got!r}, want {want!r}")
+from _check import got_want_colon as check, fails
 
 
 CLUE = "See 2 if confused about final two parts of clues"

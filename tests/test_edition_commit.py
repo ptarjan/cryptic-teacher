@@ -33,15 +33,7 @@ import edition_commit as ec
 ec.load()
 loaded = set(sys.modules)
 import fetch_puzzle, ocr_remote, scan_queue, vlm_reader
-
-fails = 0
-def check(what, want, got):
-    global fails
-    if want == got:
-        print(f"ok   {what}")
-    else:
-        fails += 1
-        print(f"FAIL {what}: expected {want!r}, got {got!r}")
+from _check import want_got_expected as check, fails
 
 corpus = tmp / "corpus"
 corpus.mkdir()

@@ -8,12 +8,7 @@ import sys
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import _path  # puts tools/ on sys.path
 import apply_annotations as A
-
-fails = 0
-def check(name, ok):
-    global fails
-    print(("  ok: " if ok else "  FAIL: ") + name)
-    fails += not ok
+from _check import indented as check, fails
 
 plain = {"solution": "POET", "clue": {"text": "x"}}
 check("no alteration: the answer", A.whole_answer(plain) == "POET")

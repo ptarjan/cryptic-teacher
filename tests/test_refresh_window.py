@@ -26,17 +26,7 @@ os.chdir(REPO)
 import fetch_observer as obs
 import fetch_puzzle as fetcher
 import series
-
-fails = 0
-
-
-def same(what, got, want):
-    global fails
-    if got == want:
-        print(f"  ok: {what}")
-    else:
-        print(f"  FAIL: {what}\n    want {want}\n    got  {got}")
-        fails += 1
+from _check import got_want_below as same, fails
 
 
 def git_status():
@@ -185,6 +175,6 @@ print("the working tree is untouched")
 same("git status unchanged", git_status(), tree_before)
 
 if fails:
-    print(f"refresh_window: {fails} check(s) failed")
+    print(f"refresh_window: {len(fails)} check(s) failed")
     sys.exit(1)
 print("refresh_window: all checks passed")

@@ -9,12 +9,7 @@ import sys
 os.chdir(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
 
 import fetch_puzzle as fp
-
-fails = 0
-def check(name, ok, got=""):
-    global fails
-    fails += not ok
-    print(("ok  " if ok else "FAIL"), name, "" if ok else repr(got))
+from _check import detailed_repr as check, fails
 
 NOTE_23646 = ('<a href="http://www.guardian.co.uk/crossword/page/0,13867,1672130,00.html">Click here</a> '
               'for clues and special instructions. <br /><br />Please note the numbers on this grid '
@@ -70,4 +65,4 @@ PAGE_23598 = ('<TD><B>Method</B><BR>Solve the clues and enter solutions in the g
 got = fp.clue_page_instructions(PAGE_23598)
 check("a stray </b> in the note is not the title", got == "Solve the clues and enter solutions in the grid "
       "jigsaw-wise, wherever they will go.", got)
-raise SystemExit(fails)
+raise SystemExit(len(fails))

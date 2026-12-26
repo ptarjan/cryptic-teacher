@@ -15,16 +15,10 @@ import file_trove_puzzles as ftp
 import reconstruct_grid as R
 import trove_grid
 from fetch_puzzle import read_puzzle_file, resolve_puzzle
+from _check import detailed_tail as check, fails
 
 # Its answers are kept between CI runs (tests/_solved.py): the picture of nothing but blocks is a search to its end.
 ftp.rebuild_picture = _solved.keeping(ftp, "rebuild_picture")
-fails = []
-
-
-def check(name, ok, detail=""):
-    print(("ok   " if ok else "FAIL ") + name + (f" {detail}" if detail and not ok else ""))
-    if not ok:
-        fails.append(name)
 
 
 puz = read_puzzle_file(resolve_puzzle("cyclops-278"))

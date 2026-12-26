@@ -11,14 +11,7 @@ import sys
 
 import enjoyment as E
 import enjoyment_gather as G
-
-fails = 0
-
-
-def check(name, ok, got=""):
-    global fails
-    fails += not ok
-    print("ok  " if ok else "FAIL", name, "" if ok else got)
+from _check import detailed_got as check, fails
 
 
 # --- stars: against the reviewer's own average ---
@@ -255,5 +248,5 @@ check("a Toughie is flagged",
       E.setter_fans([fan_row(f"toughie-{n}", 2000 + n, series="toughie") for n in range(1, 13)],
                     {f"toughie-{n}": "liked" for n in range(1, 11)}).get("toughie-12") == [10, 10])
 
-print(f"\n{fails} failure(s)")
-sys.exit(fails > 0)
+print(f"\n{len(fails)} failure(s)")
+sys.exit(len(fails) > 0)

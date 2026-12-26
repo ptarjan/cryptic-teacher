@@ -9,13 +9,7 @@ os.chdir(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))
 
 import fill_spellings as F
 import validate_annotations as v
-
-fails = 0
-def check(name, want, got):
-    global fails
-    ok = want == got
-    fails += not ok
-    print(("ok  " if ok else "FAIL"), name, "" if ok else f"want {want!r}, got {got!r}")
+from _check import want_got_args as check, fails
 
 prose = lambda text: {"explanation": {"walkthrough": text}}
 held = lambda sol, enum: {"solution": sol, "clue": {"text": "x", "enumeration": enum}}
@@ -40,4 +34,4 @@ check("the shape grace window is gone", True, not hasattr(v, "SHAPE_GRACE_UNTIL"
 sh = open("prereset_backfill.sh").read()
 check("the burn skips spelling.unsaid", True,
       bool(re.search(r"spelling\.unsaid\)[^\n]*continue ;;", sh)))
-raise SystemExit(fails)
+raise SystemExit(len(fails))

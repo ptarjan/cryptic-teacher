@@ -20,15 +20,7 @@ os.environ.pop("CT_PLAN_FAST", None)
 
 import file_archive_org_puzzles as fa
 import plan_fast
-
-fails = 0
-def check(what, want, got):
-    global fails
-    if want == got:
-        print(f"ok   {what}")
-    else:
-        fails += 1
-        print(f"FAIL {what}: expected {want!r}, got {got!r}")
+from _check import want_got_expected as check, fails
 
 rapid = tmp / "crops" / "rapid"
 rapid.mkdir(parents=True)

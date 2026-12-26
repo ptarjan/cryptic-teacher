@@ -31,15 +31,7 @@ import annotate_check as AC
 import fetch_puzzle as F
 import prereset_plan as P
 import scan_queue as q
-
-fails = 0
-def check(what, want, got):
-    global fails
-    if want == got:
-        print(f"ok   {what}")
-    else:
-        fails += 1
-        print(f"FAIL {what}: expected {want!r}, got {got!r}")
+from _check import want_got_expected as check, fails
 
 pid = "times-18749"
 src = F.puzzle_paths.find(pid)

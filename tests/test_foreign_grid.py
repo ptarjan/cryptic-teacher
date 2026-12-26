@@ -15,14 +15,7 @@ import blank_wrong_grid as B
 import clue_answer_fit
 import fetch_puzzle as F
 import puzzle_integrity as P
-
-fails = 0
-
-
-def check(name, ok):
-    global fails
-    print(("  ok: " if ok else "  FAIL: ") + name)
-    fails += not ok
+from _check import indented as check, fails
 
 
 LIGHTS = {"1-across": (0, 0, 4), "5-across": (0, 2, 4), "1-down": (0, 0, 3), "2-down": (2, 0, 3)}

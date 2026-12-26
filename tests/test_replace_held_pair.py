@@ -18,14 +18,7 @@ os.environ["HOME"] = str(tmp / "home")
 import _path  # puts tools/ on sys.path
 import file_archive_org_puzzles as fa
 import replace_held_pair as rhp
-
-fails = 0
-
-
-def check(name, ok):
-    global fails
-    print(("ok   " if ok else "FAIL ") + name)
-    fails += 0 if ok else 1
+from _check import plain as check, fails
 
 
 def git(tree, *a):
@@ -86,5 +79,5 @@ check("files already in HEAD are never deleted", rhp.replace_pair(tree, why, fa,
 
 check("a finding naming one file is no pair", rhp.pairs_of({p61: why[a]}) == [])
 
-print(f"{fails} failed" if fails else "all passed")
+print(f"{len(fails)} failed" if fails else "all passed")
 sys.exit(1 if fails else 0)

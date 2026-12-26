@@ -25,14 +25,7 @@ import file_archive_org_puzzles as fa
 import numpy as np
 import ocr_clues
 from PIL import Image
-
-fails = 0
-
-
-def check(name, ok, detail=""):
-    global fails
-    fails += not ok
-    print(("ok  " if ok else "FAIL"), name, "" if ok else detail)
+from _check import detailed as check, fails
 
 
 # suspect: repeated word asPrinted keeps; lone letter stays flagged

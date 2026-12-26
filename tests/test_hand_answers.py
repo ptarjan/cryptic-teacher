@@ -11,14 +11,7 @@ import _path  # puts tools/ on sys.path
 import file_archive_org_puzzles as archive
 import hand_answers as H
 import provenance
-
-fails = 0
-
-
-def check(name, ok):
-    global fails
-    print(("  ok: " if ok else "  FAIL: ") + name)
-    fails += not ok
+from _check import indented as check, fails
 
 
 def entry(number, direction, x, y, word, solution):

@@ -19,12 +19,7 @@ import fetch_puzzle as F
 import groups
 import own_rows as OR
 import shape_queue as Q
-
-fails = 0
-def check(name, ok):
-    global fails
-    print(("  ok: " if ok else "  FAIL: ") + name)
-    fails += not ok
+from _check import indented as check, fails
 
 # A tried row is re-armed when the annotate code changed since (Q.rearmed); the tests below
 # hold the code still (no sha) so a tried row stays tried, and this block sets one.

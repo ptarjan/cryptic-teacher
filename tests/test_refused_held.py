@@ -15,17 +15,7 @@ os.chdir(TOOLS)
 import _path  # puts tools/ on sys.path
 
 import file_archive_org_puzzles as f
-
-fails = 0
-
-
-def check(what, want, got):
-    global fails
-    if want == got:
-        print(f"ok   {what}")
-    else:
-        fails += 1
-        print(f"FAIL {what}: wanted {want!r}, got {got!r}")
+from _check import want_got_wanted as check, fails
 
 
 DAY = datetime.date(2003, 6, 20)
@@ -68,6 +58,6 @@ finally:
     f.fix_reason, f.filed_number, f.filed_state = saved
 
 if fails:
-    print(f"{fails} failed")
+    print(f"{len(fails)} failed")
     sys.exit(1)
 print("all ok")

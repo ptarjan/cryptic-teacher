@@ -12,15 +12,7 @@ from pathlib import Path
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import _path  # puts tools/ on sys.path
 import fetch_puzzle as F
-
-fails = 0
-
-
-def check(name, want, got):
-    global fails
-    ok = want == got
-    print(("  ok: " if ok else "  FAIL: ") + name + ("" if ok else f"\n    want {want}\n    got  {got}"))
-    fails += not ok
+from _check import want_got_below as check, fails
 
 
 class Rows(Exception):

@@ -6,15 +6,7 @@ import sys
 import tempfile
 
 from share_reread_requests import share
-
-fails = 0
-
-
-def check(name, want, got):
-    global fails
-    ok = want == got
-    fails += not ok
-    print(("ok  " if ok else "FAIL"), name, "" if ok else f"want {want!r}, got {got!r}")
+from _check import want_got_args as check, fails
 
 
 with tempfile.TemporaryDirectory() as d:

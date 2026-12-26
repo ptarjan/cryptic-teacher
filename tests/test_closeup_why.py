@@ -4,14 +4,7 @@ import inspect
 
 import _path  # puts tools/ on sys.path
 import file_archive_org_puzzles as fa
-
-fails = []
-
-
-def check(name, ok):
-    print(("ok   " if ok else "FAIL ") + name)
-    if not ok:
-        fails.append(name)
+from _check import plain as check, fails
 
 
 lengths = {f"{n}-down": 5 for n in range(1, 6)}

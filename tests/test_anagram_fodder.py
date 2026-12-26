@@ -7,13 +7,7 @@ import sys
 os.chdir(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
 
 import validate_annotations as v
-
-fails = 0
-def check(name, want, got):
-    global fails
-    ok = want == got
-    fails += not ok
-    print(("ok  " if ok else "FAIL"), name, "" if ok else f"want {want!r}, got {got!r}")
+from _check import want_got_args as check, fails
 
 def flagged(clue, fodder, definition, authored=False, blocks=(), types=("anagram",)):
     ann = {"type": list(types), "definitions": [{"text": definition}], "blocks": list(blocks),
@@ -34,4 +28,4 @@ check("a block's letters count", (0, 0),
               blocks=[{"clueFragment": "nothing", "gives": "O"}]))
 check("ours scattered, not in order nor from blocks", (1, 0),
       flagged("Crushed grain makes a complaint", "NIARG", "a complaint", authored=True))
-raise SystemExit(fails)
+raise SystemExit(len(fails))

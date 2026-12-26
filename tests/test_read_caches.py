@@ -17,14 +17,7 @@ from pathlib import Path
 import _path  # puts tools/ on sys.path
 import failed_inputs
 import prereset_plan
-
-fails = []
-
-
-def check(what, got, want):
-    if got != want:
-        fails.append(what)
-        print(f"FAIL {what}: got {got!r}, want {want!r}", file=sys.stderr)
+from _check import quiet_got_want_stderr as check, fails
 
 
 with tempfile.TemporaryDirectory() as tmp:

@@ -10,17 +10,11 @@ import _path  # puts tools/ on sys.path
 from PIL import Image, ImageDraw
 
 import file_archive_org_puzzles as fa
+from _check import quiet_want_got as same, fails
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-fails = 0
+
 SURE = fa.trove_solution_ocr.SURE_BLOCKS
-
-
-def same(label, want, got):
-    global fails
-    if want != got:
-        fails += 1
-        print(f"FAIL {label}: want {want!r}, got {got!r}")
 
 
 # --- crop_rank: blocks count up to SURE_BLOCKS, then lights, then blocks; higher is better
@@ -159,5 +153,5 @@ try:
 finally:
     fa.filed_state, fa.specific_fix_reason = real_state, real_fix
 
-print("raw first: all checks passed" if not fails else f"raw first: {fails} FAILED")
+print("raw first: all checks passed" if not fails else f"raw first: {len(fails)} FAILED")
 raise SystemExit(1 if fails else 0)

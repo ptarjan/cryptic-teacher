@@ -31,15 +31,9 @@ import _path  # puts tools/ on sys.path
 
 import make_og_card as m
 import puzzle_paths
+from _check import indented as check, fails
 
 tmp = Path(tempfile.mkdtemp())
-fails = 0
-
-
-def check(name, ok):
-    global fails
-    print(("  ok: " if ok else "  FAIL: ") + name)
-    fails += 0 if ok else 1
 
 
 def run():

@@ -14,14 +14,7 @@ os.chdir(REPO)
 import _path  # puts tools/ on sys.path
 
 import validate_annotations as v
-
-fails = 0
-
-
-def check(name, ok):
-    global fails
-    fails += not ok
-    print("ok  " if ok else "FAIL", name)
+from _check import plain as check, fails
 
 
 def warns(ann):

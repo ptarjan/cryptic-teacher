@@ -15,6 +15,7 @@ os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 os.environ["PYTHONPATH"] = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")
 
 import difficulty as D
+from _check import detailed_below as check, fails
 
 # An all-Latin grid: nothing here is in the lexicon.
 RANK = {"THE": 1, "CAT": 2000, "DOG": 3000}
@@ -25,15 +26,6 @@ def puzzle(series, words):
                 "solution": w, "clue": {"text": f"Clue {i}", "separators": []}}
                for i, w in enumerate(words)]
     return {"id": f"{series}-1", "series": series, "entries": entries}
-
-
-fails = 0
-
-
-def check(name, ok, detail=""):
-    global fails
-    print(("  ok: " if ok else "  FAIL: ") + name + ("" if ok else "\n    " + detail))
-    fails += not ok
 
 
 latin = ["AMOR", "VINCIT", "OMNIA", "FORTIS", "VERITAS"]

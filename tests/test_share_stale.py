@@ -26,14 +26,7 @@ os.environ["CT_DOWNLOADS"] = os.path.join(tmp, "dl")
 Path(os.environ["CT_DOWNLOADS"]).mkdir()
 import annotate_check as AC
 import downloads
-
-fails = 0
-
-
-def check(name, ok):
-    global fails
-    print(f"  {'ok' if ok else 'FAIL'}: {name}")
-    fails += not ok
+from _check import indented as check, fails
 
 
 ROOT = str(downloads.ROOT)

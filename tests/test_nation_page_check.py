@@ -18,16 +18,7 @@ import file_archive_org_puzzles as fa
 import http_fetch
 import mend_garbled_clues as mg
 import nation_key as nk
-
-fails = []
-
-
-def check(name, got, want):
-    if got == want:
-        print(f"  ok: {name}")
-    else:
-        fails.append(name)
-        print(f"FAIL: {name}: got {got!r}, want {want!r}")
+from _check import got_want_colon as check, fails
 
 
 PAGE = """THE NATION/June 10, 1968

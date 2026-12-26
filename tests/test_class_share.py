@@ -12,13 +12,7 @@ os.environ.update(CT_LOCAL_CONFIG="/nonexistent", CT_DESKTOP_USER="tester", CT_V
                   CT_DESKTOP_ADDRESSES="192.0.2.198 192.0.2.180 100.64.0.15", CT_DESKTOP_HOME="C:\\Users\\tester\\ocrw")
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 import edition_queue as eq
-
-fails = []
-
-
-def check(name, got, want):
-    if got != want:
-        fails.append(f"{name}: got {got!r}, want {want!r}")
+from _check import silent_noted_got_want as check, fails
 
 
 fix_reason = eq.FIRST_FIXES[0]

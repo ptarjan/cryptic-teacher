@@ -14,15 +14,7 @@ os.chdir(Path(__file__).resolve().parent.parent / "tools")
 import _path  # puts tools/ on sys.path
 import provenance
 import build_seo_pages as seo
-
-fails = 0
-
-
-def same(what, have, want):
-    global fails
-    ok = have == want
-    fails += not ok
-    print(("ok   " if ok else "FAIL ") + what + ("" if ok else f": expected {want!r}, got {have!r}"))
+from _check import got_want_expected as same, fails
 
 
 def puzzle(date, n=10, printed=0, blank=(), detail=None, series_id="cryptic-30066"):
@@ -109,5 +101,5 @@ n = note(graded(bigdave44=2, fifteensquared=3))
 same("two write-ups are both named",
      n.startswith("The bigdave44 and fifteensquared write-ups give 5 of 10 answers."), True)
 
-print("unverified: all checks passed" if not fails else f"unverified: {fails} FAILED")
+print("unverified: all checks passed" if not fails else f"unverified: {len(fails)} FAILED")
 sys.exit(1 if fails else 0)

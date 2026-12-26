@@ -21,14 +21,7 @@ import apply_solution as S
 import fetch_puzzle as F
 import puzzle_paths
 import shape_queue
-
-fails = 0
-
-
-def check(name, ok):
-    global fails
-    print(("  ok: " if ok else "  FAIL: ") + name)
-    fails += not ok
+from _check import indented as check, fails
 
 
 CLUE = "Cold anger makes him turn tail"

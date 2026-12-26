@@ -5,13 +5,7 @@
 #     python3 tests/test_book_continued_down.py
 import _path  # puts tools/ on sys.path
 import parse_penguin_book as ppb
-
-failed = []
-
-
-def check(name, got, want):
-    if got != want:
-        failed.append(f"{name}: got {got!r}, want {want!r}")
+from _check import silent_noted_got_want as check, fails as failed
 
 
 def down(*lines):

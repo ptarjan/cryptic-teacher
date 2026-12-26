@@ -12,12 +12,7 @@ import copy
 from pathlib import Path
 import apply_annotations as A
 import fetch_puzzle as F
-
-fails = 0
-def check(name, ok):
-    global fails
-    print(("  ok: " if ok else "  FAIL: ") + name)
-    fails += not ok
+from _check import indented as check, fails
 
 import annotation, wordplay
 def leaves(node):

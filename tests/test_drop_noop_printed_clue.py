@@ -13,12 +13,7 @@ import _path  # puts tools/ on sys.path
 import annotate_check as AC
 import puzzle_paths
 import fetch_puzzle as fp
-
-fails = 0
-def check(name, ok):
-    global fails
-    print(("  ok: " if ok else "  FAIL: ") + name)
-    fails += not ok
+from _check import indented as check, fails
 
 path = puzzle_paths.find("quiptic-619")
 puzzle = fp.read_puzzle_file(path)

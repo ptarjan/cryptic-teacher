@@ -15,12 +15,7 @@ from pathlib import Path
 import _path  # puts tools/ on sys.path
 import fetch_puzzle, provenance, reopen_answers as R, second_look as S
 from groups import entry_id
-
-fails = 0
-def check(name, ok):
-    global fails
-    print(("  ok: " if ok else "  FAIL: ") + name)
-    fails += not ok
+from _check import indented as check, fails
 
 _published = S.published
 S.published = lambda pid: False   # the fixture is no file of this tree: these tests are of a puzzle not yet published

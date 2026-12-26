@@ -13,17 +13,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 import _path  # puts tools/ on sys.path
-
-fails = 0
-
-
-def check(what, want, got):
-    global fails
-    if want == got:
-        print(f"ok   {what}")
-    else:
-        print(f"FAIL {what}: expected [{want}], got [{got}]")
-        fails += 1
+from _check import want_got_expected_brackets as check, fails
 
 
 # What the shell's $(...) captured: everything the checks below print.
@@ -263,6 +253,6 @@ check('No 111: the note above ACROSS is the preamble',
 
 
 if fails:
-    print(f"{fails} failed")
+    print(f"{len(fails)} failed")
     sys.exit(1)
 print("all passed")

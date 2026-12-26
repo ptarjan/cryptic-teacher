@@ -12,8 +12,8 @@ import sys
 import _path  # puts tools/ on sys.path
 import ft_pdf_puzzles as F
 import genius_puzzles as G
+from _check import got_want_expected_brackets as check, fails
 
-fails = 0
 lines = []
 
 
@@ -36,15 +36,6 @@ def line(key):
 def last(prefix):
     hits = [l for l in lines if l.startswith(prefix)]
     return hits[-1].split(" ", 1)[1] if hits else ""
-
-
-def check(what, got, want):
-    global fails
-    if got == want:
-        print(f"ok   {what}")
-    else:
-        print(f"FAIL {what}: expected [{want}], got [{got}]")
-        fails += 1
 
 
 # SATIN / OPERA / TENTS across; SHOOT, TWEEN, NEARS down.
@@ -712,5 +703,5 @@ with patched((F.downloads, "ROOT", _media), (F.media_manifest, "DIR", _ssd), (F,
 if not fails:
     print("all passed")
 else:
-    print(f"{fails} failed")
+    print(f"{len(fails)} failed")
     sys.exit(1)

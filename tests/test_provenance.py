@@ -53,22 +53,13 @@ import prefill_hidden
 import provenance as p
 import puzzle_integrity
 import series as series_table
+from _check import got_want_below as same, fails
 
 # One puzzle per value of every enum: published/reconstructed grids; published,
 # writeup, model and unsolved answers; publisher, blog, wayback, newspaper,
 # book and unknown channels; a model fill since confirmed (everyman-4165).
 SAMPLE = ("cyclops-526 book-3027 book-8001 cryptic-30078 cryptic-12575 cryptic-26407 "
           "everyman-4165 everyman-3551 canberra-670714 metro-10048").split()
-fails = 0
-
-
-def same(what, got, want):
-    global fails
-    if got == want:
-        print(f"  ok: {what}")
-    else:
-        print(f"  FAIL: {what}\n    want {want}\n    got  {got}")
-        fails += 1
 
 
 def load(pid):
@@ -413,5 +404,5 @@ same("a filer's first write from a host with no row is refused",
 same("another tool's file is left to derive as before",
      stamped_from("https://example.org/page", held="tools/fetch_puzzle.py"), "unknown")
 
-print("provenance: all checks passed" if not fails else f"provenance: {fails} FAILED")
+print("provenance: all checks passed" if not fails else f"provenance: {len(fails)} FAILED")
 sys.exit(1 if fails else 0)

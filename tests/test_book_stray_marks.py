@@ -4,13 +4,7 @@
 #     python3 tests/test_book_stray_marks.py
 import _path  # puts tools/ on sys.path
 import parse_penguin_book as ppb
-
-failed = []
-
-
-def check(name, got, want):
-    if got != want:
-        failed.append(f"{name}: got {got!r}, want {want!r}")
+from _check import silent_noted_got_want as check, fails as failed
 
 
 for line, want in [("26 = Sailor boy in his hammock awaiting Santa? (4)", "26 Sailor boy in his hammock awaiting Santa? (4)"),

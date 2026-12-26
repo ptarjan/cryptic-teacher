@@ -26,12 +26,7 @@ import json
 from pathlib import Path
 
 import file_archive_org_puzzles as fa
-
-fails = 0
-def check(name, ok, detail=""):
-    global fails
-    fails += not ok
-    print(("ok  " if ok else "FAIL"), name, "" if ok else detail)
+from _check import detailed as check, fails
 
 
 def entry(number, y, length, text, enum, solution=None):

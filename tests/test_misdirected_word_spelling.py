@@ -5,14 +5,7 @@
 #     python3 tests/test_misdirected_word_spelling.py
 import _path  # puts tools/ on sys.path
 from validate_features import word_in_clue as W
-
-fails = 0
-
-
-def check(name, ok):
-    global fails
-    print(("  ok: " if ok else "  FAIL: ") + name)
-    fails += not ok
+from _check import indented as check, fails
 
 
 check("plain whole word", W("Fake", "Fake folio made a Tory"))

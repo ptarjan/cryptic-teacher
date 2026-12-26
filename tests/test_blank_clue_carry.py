@@ -21,18 +21,8 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 import _path  # puts tools/ on sys.path
+from _check import got_want_below as same, fails
 os.chdir(REPO)
-
-fails = 0
-
-
-def same(what, got, want):
-    global fails
-    if got == want:
-        print(f"  ok: {what}")
-    else:
-        print(f"  FAIL: {what}\n    want {want}\n    got  {got}")
-        fails += 1
 
 
 # What the shell's $(...) captured: everything the checks below print.
@@ -181,6 +171,6 @@ same('every recovered prize puzzle still carries all its clues',
 
 
 if fails:
-    print(f"blank_clue_carry: {fails} check(s) failed")
+    print(f"blank_clue_carry: {len(fails)} check(s) failed")
     sys.exit(1)
 print("blank_clue_carry: all checks passed")

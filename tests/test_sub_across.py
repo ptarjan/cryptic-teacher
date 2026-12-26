@@ -15,15 +15,7 @@ import tempfile
 os.environ["HOME"] = tempfile.mkdtemp()
 import file_archive_org_puzzles as fa
 import fix_reasons
-
-fails = 0
-
-
-def check(name, want, got):
-    global fails
-    if want != got:
-        fails += 1
-        print("FAIL", name, "want", want, "got", got)
+from _check import quiet_want_got_args as check, fails
 
 
 def box(x0, y0, text, w=160, h=13):
@@ -98,5 +90,5 @@ for stem in ("20261231_2359_count_spliced", "20261229_2359_spliced_pieces", "202
     check(f"{stem} is a correcting reread", True, registered[stem].corrects)
 
 if fails:
-    raise SystemExit(f"{fails} failed")
+    raise SystemExit(f"{len(fails)} failed")
 print("ok")

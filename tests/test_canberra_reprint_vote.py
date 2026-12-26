@@ -24,15 +24,7 @@ import json, sys
 from pathlib import Path
 import file_archive_org_puzzles as fa
 import ocr_clues as oc
-
-fails = 0
-def check(what, want, got):
-    global fails
-    if want == got:
-        print(f"ok   {what}")
-    else:
-        fails += 1
-        print(f"FAIL {what}: expected {want!r}, got {got!r}")
+from _check import want_got_expected as check, fails
 
 tmp = Path(sys.argv[1])
 trove = tmp / "trove"
@@ -94,5 +86,5 @@ z2.mkdir(parents=True)
 (z2 / "read.en5.txt").write_text(lists)
 check("a reprint's columns read after it makes the edition due again", True,
       fa.inputs_of("abc", found, "times") != first)
-print("FAILS", fails)
+print("FAILS", len(fails))
 sys.exit(1 if fails else 0)

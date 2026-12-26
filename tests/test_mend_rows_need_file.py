@@ -11,14 +11,7 @@ import fetch_puzzle
 import mend_garbled_clues as mg
 import puzzle_paths
 import sharded_table
-
-fails = []
-
-
-def check(what, ok):
-    print(("ok   " if ok else "FAIL ") + what)
-    if not ok:
-        fails.append(what)
+from _check import plain as check, fails
 
 
 wrote = []

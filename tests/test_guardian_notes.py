@@ -7,17 +7,7 @@ import sys
 
 import _path  # puts tools/ on sys.path
 import guardian_notes as g
-
-fails = 0
-
-
-def check(what, want, got):
-    global fails
-    if want == got:
-        print(f"ok   {what}")
-    else:
-        fails += 1
-        print(f"FAIL {what}: expected {want!r}, got {got!r}")
+from _check import want_got_expected as check, fails
 
 
 # TheGuardian1985UKEnglish, May 11 1985 and Jun 01 1985, _djvu.txt around each heading.

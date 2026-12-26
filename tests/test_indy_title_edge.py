@@ -4,14 +4,7 @@ import _path  # puts tools/ on sys.path
 import file_archive_org_puzzles as fa
 import fix_reasons
 import edition_queue
-
-fails = 0
-
-
-def check(name, ok):
-    global fails
-    print(("ok   " if ok else "FAIL ") + name)
-    fails += 0 if ok else 1
+from _check import plain as check, fails
 
 
 paper = fa.paper_of(fa.Path("GaleIndependent2007UKEnglish/2007-12-08"))

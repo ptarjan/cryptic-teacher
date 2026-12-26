@@ -14,15 +14,7 @@ os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import _path  # puts tools/ on sys.path
 os.environ["CT_CLOUD_DIR"] = tempfile.mkdtemp()   # no live batches in the money
 import burn_review as B
-
-fails = 0
-
-
-def check(got, want, what):
-    global fails
-    if got != want:
-        fails += 1
-        print(f"FAIL {what}: got {got!r}, want {want!r}")
+from _check import label_last as check, fails
 
 
 LOG = """23:50 ── 1 at once (held by pressure) · 20 done/h · 0 no-change/h (0%) · 100 queued · rushing, 9 of 25 manual resets left

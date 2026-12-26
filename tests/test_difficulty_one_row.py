@@ -22,14 +22,7 @@ from pathlib import Path
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import difficulty as D
-
-fails = 0
-
-
-def check(name, ok, detail=""):
-    global fails
-    print(("  ok: " if ok else "  FAIL: ") + name + ("" if ok else "\n    " + detail))
-    fails += not ok
+from _check import detailed_below as check, fails
 
 
 def puzzle(pid, date, words):

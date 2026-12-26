@@ -14,16 +14,10 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import fetch_trove as ft
+from _check import plain as check, fails
 
 FIX = ROOT / "tests" / "fixtures" / "trove_tall_thumbs"
 grid = json.loads((FIX / "grid.json").read_text())["grid"]
-fails = 0
-
-
-def check(what, ok):
-    global fails
-    print(("ok   " if ok else "FAIL ") + what)
-    fails += not ok
 
 
 def frame(name):

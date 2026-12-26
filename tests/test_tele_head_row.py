@@ -9,20 +9,12 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import file_archive_org_puzzles as fa
+from _check import want_got_parens as check, fails
 
 fa.specific_fix_reason = lambda r: None  # an older reason may claim a row read this early; this checks the reason's own shape
 spec = importlib.util.spec_from_file_location("tele_head_row", os.path.join(ROOT, "tools", "reasons", "20261210_2359_tele_head_row.py"))
 mod = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(mod)
-
-fails = 0
-
-
-def check(name, want, got):
-    global fails
-    ok = want == got
-    print(("  ok: " if ok else "  FAIL: ") + name + ("" if ok else f" (want {want!r}, got {got!r})"))
-    fails += not ok
 
 
 why = "no ACROSS and DOWN lists under the grid"

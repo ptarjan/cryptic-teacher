@@ -15,21 +15,12 @@ from pathlib import Path
 import _path  # puts tools/ on sys.path
 
 import unit_profile as U
+from _check import want_got_brackets as check, fails
 
 tmp = Path(tempfile.mkdtemp())
 U.FILE = tmp / "unit_profile.jsonl"
 HERE = os.path.dirname(os.path.realpath(__file__)) + os.sep
 U._TOOLS = HERE  # this file stands for "our own code"
-fails = 0
-
-
-def check(what, want, got):
-    global fails
-    if want == got:
-        print(f"ok   {what}")
-    else:
-        print(f"FAIL {what}: want [{want}] got [{got}]")
-        fails += 1
 
 
 def reset():

@@ -23,15 +23,7 @@ import cross_validate as cv
 import fetch_puzzle
 import provenance
 import sharded_table
-
-fails = 0
-
-
-def same(what, got, want):
-    global fails
-    ok = got == want
-    fails += not ok
-    print(("ok   " if ok else "FAIL ") + what + ("" if ok else f": got {got!r}, want {want!r}"))
+from _check import got_want_line as same, fails
 
 
 root = Path(tempfile.mkdtemp())
@@ -238,5 +230,5 @@ writeup["entries"][3]["solution"] = None
 same("a write-up's answers are the ones a solve must keep",
      sorted(provenance.printed_answers(writeup)), ["1-across", "1-down", "2-down"])
 
-print("FAILED:", fails if fails else "none")
+print("FAILED:", len(fails) if fails else "none")
 sys.exit(1 if fails else 0)

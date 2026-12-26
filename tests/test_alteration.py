@@ -25,8 +25,8 @@ import puzzle_integrity
 import puzzle_schema
 import quotes
 import validate_annotations as va
+from _check import got_want_below as same, fails
 
-fails = 0
 lines = []
 
 
@@ -36,15 +36,6 @@ def emit(*parts):
 
 def grep(prefix):
     return "\n".join(l for l in lines if l.startswith(prefix))
-
-
-def same(what, got, want):
-    global fails
-    if got == want:
-        print(f"  ok: {what}")
-    else:
-        print(f"  FAIL: {what}\n    want {want}\n    got  {got}")
-        fails += 1
 
 
 OPS = puzzle_integrity.ALTERATION_OPS
@@ -261,6 +252,6 @@ del unaltered["entries"][0]["alteration"]
 same("the same count with no alteration is still refused", length_flags(unaltered), ["LENGTH"])
 
 if fails:
-    print(f"{fails} failed")
+    print(f"{len(fails)} failed")
     sys.exit(1)
 print("all passed")

@@ -14,15 +14,9 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from _check import detailed_below as check, fails
 
 REPO = Path(__file__).resolve().parent.parent
-fails = 0
-
-
-def check(name, ok, seen=""):
-    global fails
-    print(("  ok: " if ok else "  FAIL: ") + name + ("" if ok else f"\n    {seen}"))
-    fails += not ok
 
 
 def git(root, *args):
@@ -202,5 +196,5 @@ def main(tmp):
 
 with tempfile.TemporaryDirectory() as scratch:
     main(Path(scratch).resolve())
-print(f"{fails} failure(s)" if fails else "all passed")
+print(f"{len(fails)} failure(s)" if fails else "all passed")
 sys.exit(1 if fails else 0)

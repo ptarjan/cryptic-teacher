@@ -8,15 +8,7 @@ from pathlib import Path
 
 import _path  # puts tools/ on sys.path
 import file_archive_org_puzzles as fa
-
-fails = 0
-
-
-def same(label, want, got):
-    global fails
-    if want != got:
-        fails += 1
-        print(f"FAIL {label}: want {want!r}, got {got!r}")
+from _check import quiet_want_got as same, fails
 
 
 tmp = Path(tempfile.mkdtemp())
@@ -77,5 +69,5 @@ same("another grid is another reading", 4, len(calls))
 for i in range(fa.SOLVED_HELD_KEEP + 5):
     fa.solved(sol, grid, enums={(1, "across"): str(10 + i)})
 same("held readings are bounded", True, len(fa._SOLVED_HELD) <= fa.SOLVED_HELD_KEEP)
-print("ok" if not fails else f"{fails} FAILED")
+print("ok" if not fails else f"{len(fails)} FAILED")
 raise SystemExit(1 if fails else 0)

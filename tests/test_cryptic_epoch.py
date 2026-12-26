@@ -9,15 +9,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 import cryptic_epoch as ce
 import puzzle_integrity as pi
-
-BAD = 0
-
-
-def check(name, got, want):
-    global BAD
-    if got != want:
-        BAD += 1
-        print(f"FAIL {name}: got {got!r}, want {want!r}", file=sys.stderr)
+from _check import quiet_got_want_stderr as check, fails as BAD
 
 
 check("one constant", pi.EARLIEST_YEAR, ce.EARLIEST_YEAR)

@@ -9,13 +9,7 @@ sys.path.insert(0, ".")
 
 import annotation
 import wordplay as W
-
-fails = 0
-def check(name, want, got):
-    global fails
-    ok = want == got
-    fails += not ok
-    print(("ok  " if ok else "FAIL"), name, "" if ok else f"want {want!r}, got {got!r}")
+from _check import want_got_args as check, fails
 
 def refused(text, answer, clue=None):
     try:
@@ -47,4 +41,4 @@ check("its indicator signals the move", [{"text": "dropping", "for": "move"}],
       [{k: i[k] for k in ("text", "for")} for i in v["indicators"]])
 check("its blocks are the fodder and the moved letter", [("England", "ALBION"), ("ball", "O")],
       [(b.get("clueFragment"), b.get("gives")) for b in v["blocks"]])
-raise SystemExit(fails)
+raise SystemExit(len(fails))

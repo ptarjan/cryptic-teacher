@@ -6,15 +6,7 @@ from pathlib import Path
 import _path  # puts tools/ on sys.path
 
 import file_archive_org_puzzles as fa
-
-fails = 0
-
-
-def check(name, want, got):
-    global fails
-    ok = want == got
-    print(("ok   " if ok else "FAIL ") + name + ("" if ok else f": want {want!r}, got {got!r}"))
-    fails += 0 if ok else 1
+from _check import want_got_colon as check, fails
 
 
 def entry(n, direction, x, y, length):

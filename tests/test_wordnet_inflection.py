@@ -9,15 +9,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import trove_solution_ocr as t
-
-fails = 0
-
-
-def check(name, want, got):
-    global fails
-    ok = want == got
-    print(("  ok: " if ok else "  FAIL: ") + name + ("" if ok else f" (want {want!r}, got {got!r})"))
-    fails += not ok
+from _check import want_got_parens as check, fails
 
 
 check("a noun takes a plural only", {"bullbats"}, t.inflected("bullbat", "n"))

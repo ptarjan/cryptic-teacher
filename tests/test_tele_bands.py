@@ -10,14 +10,7 @@ from pathlib import Path
 
 os.environ.setdefault("CT_OCR_WORDS_CACHE", "0")
 import file_archive_org_puzzles as fa
-
-fails = 0
-
-
-def check(name, ok):
-    global fails
-    print(("  ok: " if ok else "  FAIL: ") + name)
-    fails += not ok
+from _check import indented as check, fails
 
 
 class Img:  # what the hunts take of a page image: its width

@@ -19,6 +19,7 @@ os.environ["CT_DOWNLOADS"] = TMP
 os.chdir(REPO)
 import _path  # puts tools/ on sys.path
 import cache_sync as cs
+from _check import plain as check, fails
 
 
 def zipped(files):
@@ -28,15 +29,6 @@ def zipped(files):
             zf.writestr(name, data)
     buf.seek(0)
     return zipfile.ZipFile(buf)
-
-
-fails = 0
-
-
-def check(what, ok):
-    global fails
-    print(("ok   " if ok else "FAIL ") + what)
-    fails += not ok
 
 
 dest = Path(TMP) / "fifteensquared"

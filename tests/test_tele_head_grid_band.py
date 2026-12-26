@@ -5,21 +5,13 @@
 import importlib.util
 import os
 import sys
+from _check import want_got_parens as check, fails
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 spec = importlib.util.spec_from_file_location("tele_head_grid_band", os.path.join(ROOT, "tools", "reasons", "20261227_2359_tele_head_grid_band.py"))
 mod = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(mod)
-
-fails = 0
-
-
-def check(name, want, got):
-    global fails
-    ok = want == got
-    print(("  ok: " if ok else "  FAIL: ") + name + ("" if ok else f" (want {want!r}, got {got!r})"))
-    fails += not ok
 
 
 blank = {f"{n}-down": "no reading laid a clue on it" for n in range(2, 8)}

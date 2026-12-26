@@ -11,15 +11,7 @@ from pathlib import Path
 os.chdir(Path(__file__).resolve().parent.parent / "tools")
 import _path  # puts tools/ on sys.path
 import link_canberra_reprints as L
-
-fails = 0
-
-
-def check(what, have, want):
-    global fails
-    ok = have == want
-    fails += not ok
-    print(("ok   " if ok else "FAIL ") + what + ("" if ok else f": expected {want!r}, got {have!r}"))
+from _check import got_want_expected as check, fails
 
 
 def puzzle(texts):

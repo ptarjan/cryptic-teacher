@@ -15,14 +15,7 @@ import _path  # puts tools/ on sys.path
 os.chdir(REPO)
 import file_trove_puzzles as ftp
 import file_archive_org_puzzles as fa
-
-fails = 0
-
-
-def check(what, ok):
-    global fails
-    print(("ok   " if ok else "FAIL ") + what)
-    fails += not ok
+from _check import plain as check, fails
 
 
 def first(text):
@@ -110,5 +103,5 @@ check("the light that points back is a true partner", refused(tail, ["1-down", "
 slip = down("6, 24 A plant that has no flower (5) 24 Set 6. (3)")
 check("a misread pointer is no clue of its own", refused(slip, ["6-down", "24-down"], {"6-down": 3, "24-down": 3}) is None)
 
-print(f"linked head glue: {'all checks passed' if not fails else f'{fails} FAILED'}")
-sys.exit(fails > 0)
+print(f"linked head glue: {'all checks passed' if not fails else f'{len(fails)} FAILED'}")
+sys.exit(len(fails) > 0)

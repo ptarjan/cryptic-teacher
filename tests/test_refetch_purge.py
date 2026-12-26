@@ -15,15 +15,7 @@ os.environ["HOME"] = str(tmp / "home")
 os.environ["CT_MANIFEST"] = str(tmp / "manifest")
 import _path  # puts tools/ on sys.path
 import refetch_purge as rp
-
-fails = 0
-
-
-def check(what, want, got):
-    global fails
-    print(("ok   " if want == got else "FAIL ") + what
-          + ("" if want == got else f": expected {str(want)[:60]!r}, got {str(got)[:60]!r}"))
-    fails += want != got
+from _check import want_got_expected_short as check, fails
 
 
 crops = tmp / "crops"

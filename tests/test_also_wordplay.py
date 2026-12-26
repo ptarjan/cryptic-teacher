@@ -12,15 +12,7 @@ import preamble_grants
 import wordplay
 import validate_annotations as v
 import validate_shape_ops as shape_ops
-
-fails = 0
-
-
-def check(name, want, got):
-    global fails
-    ok = want == got
-    fails += not ok
-    print(("ok  " if ok else "FAIL"), name, "" if ok else f"want {want!r}, got {got!r}")
+from _check import want_got_args as check, fails
 
 
 def entry(text, answer, enum):

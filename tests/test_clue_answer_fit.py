@@ -14,15 +14,7 @@ from pathlib import Path
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import _path  # puts tools/ on sys.path
 import clue_answer_fit as F
-
-fails = 0
-
-
-def check(got, want, what):
-    global fails
-    if got != want:
-        fails += 1
-        print(f"FAIL {what}: got {got!r}, want {want!r}")
+from _check import label_last as check, fails
 
 
 # (clue, answer) pairs whose clue shows its answer: hidden, anagram, acrostic, shared run.

@@ -11,14 +11,7 @@ from pathlib import Path
 
 import heading_words as H
 import validate_committed as V
-
-fails = 0
-
-
-def check(name, ok):
-    global fails
-    print(("  ok: " if ok else "  FAIL: ") + name)
-    fails += not ok
+from _check import indented as check, fails
 
 
 def box(x0, y0, x1, y1, text):

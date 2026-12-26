@@ -15,14 +15,7 @@ import annotate_check as C
 import annotation
 import validate_shape_ops as V
 import wordplay
-
-fails = 0
-
-
-def check(name, ok):
-    global fails
-    print(("  ok: " if ok else "  FAIL: ") + name)
-    fails += not ok
+from _check import indented as check, fails
 
 
 RED = "A much sought after Communist job for Victoria?"

@@ -23,12 +23,7 @@ import fetch_puzzle as F
 import groups
 import shape_queue as Q
 from groups import entry_id
-
-fails = 0
-def check(name, ok):
-    global fails
-    print(("  ok: " if ok else "  FAIL: ") + name)
-    fails += not ok
+from _check import indented as check, fails
 
 tmp = Path(tempfile.mkdtemp())
 A.TOOLS = tmp

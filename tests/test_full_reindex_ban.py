@@ -20,17 +20,7 @@ import _path  # puts tools/ on sys.path
 import fetch_puzzle as F
 import puzzle_paths
 import row_cache
-
-fails = 0
-
-
-def check(what, want, got):
-    global fails
-    if want == got:
-        print("ok  ", what)
-    else:
-        fails += 1
-        print(f"FAIL {what}: expected {want!r}, got {got!r}")
+from _check import want_got_expected as check, fails
 
 
 for var in ("GITHUB_ACTIONS", "CT_ALLOW_FULL_REINDEX", "CT_REINDEX_IDS"):

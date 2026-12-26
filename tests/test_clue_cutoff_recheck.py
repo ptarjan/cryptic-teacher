@@ -9,15 +9,7 @@ import sys
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import clue_cutoff
-
-fails = 0
-
-
-def check(name, got, want):
-    global fails
-    if got != want:
-        fails += 1
-        print(f"FAIL {name}: got {got!r}, wanted {want!r}")
+from _check import quiet_got_wanted as check, fails
 
 
 SPLICED = "Ruffian (anag.) (two lubber lay)"

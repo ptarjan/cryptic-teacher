@@ -11,16 +11,10 @@ import tempfile
 
 import _path  # puts tools/ on sys.path
 import first_reads as F
+from _check import quiet_args as check, fails
 
 F._SHAPES_LOADED.append(True)  # the groups below are named by decade, whatever this machine's shapes file says
 F._SHAPES.clear()
-fails = []
-
-
-def check(name, ok, *detail):
-    if not ok:
-        fails.append(name)
-        print("FAIL", name, *detail)
 
 
 NOW, CODE = 1_000_000.0, "c1"

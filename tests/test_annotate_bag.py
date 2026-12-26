@@ -12,14 +12,7 @@ import _path  # puts tools/ on sys.path
 import annotate_bag
 import annotate_check
 import apply_annotations
-
-fails = 0
-
-
-def check(name, ok):
-    global fails
-    print(("  ok: " if ok else "  FAIL: ") + name)
-    fails += not ok
+from _check import indented as check, fails
 
 
 view = {
@@ -178,5 +171,5 @@ check("a _keep row is filed through blog_compare.keep_ours",
 check("a malformed _keep row is reported, not filed",
       len(annotate_bag.file_keeps("p-1", {"5-down": "because"})) == 1 and len(filed) == 1)
 
-print("annotate_bag: all checks passed" if not fails else f"annotate_bag: {fails} FAILED")
+print("annotate_bag: all checks passed" if not fails else f"annotate_bag: {len(fails)} FAILED")
 sys.exit(1 if fails else 0)

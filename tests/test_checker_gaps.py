@@ -10,12 +10,7 @@ import validate_features as VF
 import validate_shape_folds as F
 import validate_shape_order as O
 import wordplay
-
-fails = 0
-def check(name, ok, detail=""):
-    global fails
-    fails += not ok
-    print(("ok  " if ok else "FAIL"), name, "" if ok else detail)
+from _check import detailed as check, fails
 
 def tree(clue, answer, model):
     entry = {"clue": {"text": clue, "enumeration": str(len(answer))}, "solution": answer}

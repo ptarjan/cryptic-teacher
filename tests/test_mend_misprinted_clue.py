@@ -6,14 +6,7 @@
 import _path  # puts tools/ on sys.path
 import mend_misprinted_clue as M
 import wordplay
-
-fails = 0
-
-
-def check(name, ok):
-    global fails
-    print(("  ok: " if ok else "  FAIL: ") + name)
-    fails += not ok
+from _check import indented as check, fails
 
 
 CLUE = "An arrempt to accommodate old folk that could be a disaster"
@@ -182,4 +175,4 @@ check("a word the evidence does not name is not put in", _dropped(
     "It is quite enough forfeit all claim today", "It is quite enough to forfeit all claim today",
     "OCR misread: the feed has lost a word that the sentence needs") is None)
 
-raise SystemExit(fails > 0)
+raise SystemExit(len(fails) > 0)

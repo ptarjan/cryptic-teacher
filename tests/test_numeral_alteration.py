@@ -11,17 +11,7 @@ import _path  # puts tools/ on sys.path
 import fetch_puzzle
 import genius_puzzles
 import puzzle_integrity as pi
-
-fails = 0
-
-
-def same(what, got, want):
-    global fails
-    if got == want:
-        print(f"  ok: {what}")
-    else:
-        print(f"  FAIL: {what}\n    want {want}\n    got  {got}")
-        fails += 1
+from _check import got_want_below as same, fails
 
 
 PRE = ("Before insertion in the diagram, figures must be substituted for any of the following Roman numerals "
@@ -92,6 +82,6 @@ pi.check_alterations(spoilt, out)
 same("and a word its entry does not spell is flagged", [f[0] for f in out], ["ALTERED"])
 
 if fails:
-    print(f"{fails} failed")
+    print(f"{len(fails)} failed")
     sys.exit(1)
 print("all passed")

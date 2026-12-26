@@ -7,13 +7,7 @@ import sys
 os.chdir(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
 
 import validate_annotations as v
-
-fails = 0
-def check(name, want, got):
-    global fails
-    ok = want == got
-    fails += not ok
-    print(("ok  " if ok else "FAIL"), name, "" if ok else f"want {want!r}, got {got!r}")
+from _check import want_got_args as check, fails
 
 def warned(answer, blocks, link_words):
     ann = {"type": ["anagram"], "definitions": [{"text": "kidney trouble"}],
@@ -32,4 +26,4 @@ check("a link word that is not the missing letters: no edit named", True,
 w = warned("NEPHRITIS", [{"clueFragment": "hipster", "gives": "HIPSTER"},
                          {"clueFragment": "in", "gives": "IN"}], ["in"])
 check("blocks already add up: no warning", [], w)
-raise SystemExit(fails)
+raise SystemExit(len(fails))

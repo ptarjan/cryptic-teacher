@@ -15,17 +15,7 @@ os.chdir(TOOLS)
 import _path  # puts tools/ on sys.path
 import file_archive_org_puzzles as f
 import code_facts; code_facts.seed()  # what tools/ code reaches is read from the facts kept by each file's bytes, not parsed again here
-
-fails = 0
-
-
-def check(what, want, got):
-    global fails
-    if want == got:
-        print(f"ok   {what}")
-    else:
-        fails += 1
-        print(f"FAIL {what}: expected {want!r}, got {got!r}")
+from _check import want_got_expected as check, fails
 
 
 # A scan cached by older heading code is made again, and a title it finds
@@ -97,5 +87,5 @@ check("(mirror) a change to the shared scan code moves every paper's scan key",
 check("a paper's scan key is its own: no two papers share one; scan_key() is the Times's",
       (len(keys), keys["TIMES"], keys["GALE_TELEGRAPH"]),
       (len(set(keys.values())), f.scan_key(), f.scan_key(f.GALE_TELEGRAPH)))
-print(f"test_scan_keys: {fails} FAILED" if fails else "test_scan_keys: all passed")
+print(f"test_scan_keys: {len(fails)} FAILED" if fails else "test_scan_keys: all passed")
 sys.exit(1 if fails else 0)

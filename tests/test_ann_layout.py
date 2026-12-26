@@ -10,12 +10,7 @@ os.chdir(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))
 
 import json, pathlib, tempfile
 import annotate_check as C
-
-fails = 0
-def check(name, ok):
-    global fails
-    print(("  ok: " if ok else "  FAIL: ") + name)
-    fails += not ok
+from _check import indented as check, fails
 
 # The layout the runs write: one entry's fields packed a few to a line.
 WRITTEN = '''{
@@ -70,5 +65,5 @@ pending.write_text("{not json", encoding="utf-8")
 C.write_pending(pending, {"a": 1})
 check("a file that does not parse is written whole", json.loads(pending.read_text()) == {"a": 1})
 if fails:
-    raise SystemExit(fails)
+    raise SystemExit(len(fails))
 print("all _ann layout checks passed")

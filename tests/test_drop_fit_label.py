@@ -4,14 +4,7 @@
 #     python3 tests/test_drop_fit_label.py
 import _path  # puts tools/ on sys.path
 import validate_definition as V
-
-fails = 0
-
-
-def check(name, ok):
-    global fails
-    print(("  ok: " if ok else "  FAIL: ") + name)
-    fails += not ok
+from _check import indented as check, fails
 
 
 def ann(fit):

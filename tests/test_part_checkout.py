@@ -13,15 +13,9 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from _check import got_want_below_repr as check, fails
 
 REPO = Path(__file__).resolve().parent.parent
-fails = 0
-
-
-def check(name, got, want):
-    global fails
-    print(("  ok: " if got == want else "  FAIL: ") + name + ("" if got == want else f"\n    want {want!r}\n    got  {got!r}"))
-    fails += got != want
 
 
 def sh(root, *cmd, stdin=None):
@@ -147,5 +141,5 @@ with tempfile.TemporaryDirectory() as tmp:
         code, out = sh(root, sys.executable, "tools/part_checkout.py", "puzzles", stdin="tests/x.py\n")
         check(f"refused: {said}", (code, why in out), (1, True))
 
-print("part_checkout: all checks passed" if not fails else f"part_checkout: {fails} FAILED")
+print("part_checkout: all checks passed" if not fails else f"part_checkout: {len(fails)} FAILED")
 sys.exit(1 if fails else 0)

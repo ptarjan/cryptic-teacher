@@ -12,13 +12,7 @@ import hidden_mechanical as H
 import prefill_hidden as P
 import puzzle_schema
 import validate_annotations as v
-
-fails = 0
-def check(name, want, got):
-    global fails
-    ok = want == got
-    fails += not ok
-    print(("ok  " if ok else "FAIL"), name, "" if ok else f"want {want!r}, got {got!r}")
+from _check import want_got_args as check, fails
 
 def parse(clue, answer):
     f = H.find(clue, answer)

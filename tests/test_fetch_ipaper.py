@@ -16,6 +16,7 @@ os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import _path  # puts tools/ on sys.path
 import fetch_ipaper as fi
 import series
+from _check import silent_noted_what_got_want as check, fails as failures
 
 BUNDLE = json.load(open("tests/fixtures/ipaper-2026-11-28.json", encoding="utf-8"))
 DAY = date(2026, 11, 28)
@@ -25,14 +26,6 @@ ANSWERS = [e["answer"] for e in fi.game(BUNDLE)["hor"] + fi.game(BUNDLE)["ver"]]
 def post(title, answers):
     body = "".join(f"<p>1a Some clue (5) <b>{a}</b> — wordplay</p>" for a in answers)
     return {"title": {"rendered": title}, "content": {"rendered": body}, "link": "https://example/"}
-
-
-failures = []
-
-
-def check(what, got, want):
-    if got != want:
-        failures.append(f"{what}: got {got!r}, want {want!r}")
 
 
 # The count: Monday to Saturday, nothing on a Sunday.

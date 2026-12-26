@@ -10,14 +10,9 @@ import _path  # puts tools/ on sys.path
 import apply_annotations as A
 import fix_shape_suspects as F
 import repairs as R
+from _check import indented as check, fails
 
 counters = {n: r.count for n, r in R.RULES.items()}
-
-fails = 0
-def check(name, ok):
-    global fails
-    print(("  ok: " if ok else "  FAIL: ") + name)
-    fails += not ok
 
 # delSelection is no validator rule (its rows come from --ids): nothing can fire it.
 NO_DETECTOR = {"delSelection"}

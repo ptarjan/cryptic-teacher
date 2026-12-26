@@ -19,15 +19,7 @@ import copy
 import sys
 
 import cross_validate as cv
-
-fails = 0
-
-
-def same(what, got, want):
-    global fails
-    ok = got == want
-    fails += not ok
-    print(("ok   " if ok else "FAIL ") + what + ("" if ok else f": got {got!r}, want {want!r}"))
+from _check import got_want_line as same, fails
 
 
 def entry(n, d, x, y, sol, text, enum=None):
@@ -435,7 +427,7 @@ same("authority: a clue an annotation quotes stays ours", (vs, e["clue"]["text"]
 vs, e = kinds(bee("BYE", filed="blog"), (paper(), bee("BOE")), (blog(), bee()))
 same("authority: three votes and no majority is a lead, whoever prints them",
      vs, [("ANSWER", "split", False)])
-print("FAILED:", fails if fails else "none")
+print("FAILED:", len(fails) if fails else "none")
 
 def in_tools(code, **env):
     """Run a snippet in a fresh interpreter from tools/, as the shell test did."""

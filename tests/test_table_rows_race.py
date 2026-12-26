@@ -23,15 +23,9 @@ import json_merge
 import merge_held_rows
 import own_rows
 import sharded_table
+from _check import indented as check, fails
 
 TOOLS = Path(sharded_table.__file__).resolve().parent
-fails = 0
-
-
-def check(name, ok):
-    global fails
-    print(("  ok: " if ok else "  FAIL: ") + name)
-    fails += not ok
 
 
 ROW = ["as served", "as printed", "why"]

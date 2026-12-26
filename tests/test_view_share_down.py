@@ -21,14 +21,7 @@ import annotate_check as AC
 import downloads
 import edition_commit
 import scan_crop
-
-fails = 0
-
-
-def check(name, ok):
-    global fails
-    print(f"  {'ok' if ok else 'FAIL'}: {name}")
-    fails += not ok
+from _check import indented as check, fails
 
 
 real_silent, downloads._share_server_silent = downloads._share_server_silent, lambda: None   # no server asked

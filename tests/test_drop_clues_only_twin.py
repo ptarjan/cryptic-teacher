@@ -12,17 +12,7 @@ os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import _path  # puts tools/ on sys.path
 import drop_clues_only_twin as twin
-
-fails = 0
-
-
-def check(why, got, want):
-    global fails
-    if got == want:
-        print("  ok: %s" % why)
-    else:
-        print("  FAIL: %s\n    want %r\n    got  %r" % (why, want, got))
-        fails += 1
+from _check import got_want_below_repr as check, fails
 
 
 def entry(direction, text, length):
@@ -52,5 +42,5 @@ check("a light whose words are not in the puzzle stays unplaced",
       twin.merge(lost, {"clues": {"across": [light("Stuck up", "MIRED")]}}),
       (False, ["across MIRED"]))
 
-print("FAILED: %d" % fails if fails else "all ok")
+print("FAILED: %d" % len(fails) if fails else "all ok")
 sys.exit(1 if fails else 0)

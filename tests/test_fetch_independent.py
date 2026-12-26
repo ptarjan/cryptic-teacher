@@ -22,6 +22,7 @@ import sys
 
 import _path  # puts tools/ on sys.path
 import fetch_independent as fi
+from _check import got_want_below_repr as check, fails
 
 CELLS = "".join(
     '<cell x="%d" y="1" solution="%s"%s></cell>'
@@ -67,17 +68,6 @@ CASES = [
     ("a heading that prints the date is still corrected to the real number",
      "150612", "", "<b>Phi-150613...Across</b>", "independent-8942", "Phi"),
 ]
-
-fails = 0
-
-
-def check(why, got, want):
-    global fails
-    if got == want:
-        print("  ok: %s" % why)
-    else:
-        print("  FAIL: %s\n    want %r\n    got  %r" % (why, want, got))
-        fails += 1
 
 
 def named(xml, ymd):
@@ -142,5 +132,5 @@ for why, ymd, title, want_id, want_date in [
     p = fi.parse(doc(title, "<b>Across</b>"), ymd)
     check(why, (p["id"], p["date"]), (want_id, want_date))
 
-print("FAILED: %d" % fails if fails else "all ok")
+print("FAILED: %d" % len(fails) if fails else "all ok")
 sys.exit(1 if fails else 0)

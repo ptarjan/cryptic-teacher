@@ -17,14 +17,7 @@ os.chdir(REPO)
 import _path  # puts tools/ on sys.path
 import transcript_prune as tp
 import turn_cost as tc
-
-fails = []
-
-
-def check(what, got, want):
-    print(("ok   " if got == want else "FAIL ") + what + ("" if got == want else f": want {want!r}, got {got!r}"))
-    if got != want:
-        fails.append(what)
+from _check import got_want_wanted_line as check, fails
 
 
 with tempfile.TemporaryDirectory() as t:

@@ -13,14 +13,7 @@ import annotate_audit
 import annotate_check as C
 import annotate_rows
 import apply_annotations
-
-fails = 0
-
-
-def check(name, ok):
-    global fails
-    print(("  ok: " if ok else "  FAIL: ") + name)
-    fails += not ok
+from _check import indented as check, fails
 
 
 def refused(clue):

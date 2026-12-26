@@ -23,20 +23,10 @@ import fetch_puzzle as fetcher
 import provenance
 import puzzle_integrity
 import puzzle_schema
+from _check import got_want_below as same, fails
 # Two lights are not a whole puzzle; the write gate has its own test,
 # tests/test_puzzle_invariants.py.
 puzzle_integrity.refuse_bad_write = lambda puzzle, old=None: None
-
-fails = 0
-
-
-def same(name, got, want):
-    global fails
-    if got == want:
-        print(f"  ok: {name}")
-    else:
-        print(f"  FAIL: {name}\n    want {want}\n    got  {got}")
-        fails += 1
 
 
 def entry(eid, num, solution="ANSWERED"):
@@ -154,6 +144,6 @@ for r in ["R_DETAIL", "R_NOBLOG", "R_BOTH", "R_REPEAT", "R_BADBLOG"]:
     same(r, line(r), f"{r} True")
 
 if fails:
-    print(f"{fails} failure(s)")
+    print(f"{len(fails)} failure(s)")
     sys.exit(1)
 print("PASS")

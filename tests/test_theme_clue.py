@@ -21,6 +21,7 @@ import validate_annotations as v
 import validate_committed as vc
 
 import annotation
+from _check import detailed_got as check, fails
 
 ENTRY = {"number": 1, "direction": "across", "position": {"x": 0, "y": 0}, "length": 7,
          "clue": {"text": "Instrument: zero on", "enumeration": "7"}, "solution": "BASSOON"}
@@ -39,13 +40,6 @@ def puzzle(**top):
 
 def block_errors(p):
     return [e for e in v.validate_puzzle(p)[1] if "clueFragment" in e]
-
-
-fails = 0
-def check(name, ok, got=""):
-    global fails
-    fails += not ok
-    print(("ok  " if ok else "FAIL"), name, "" if ok else got)
 
 
 got = block_errors(puzzle())
@@ -161,5 +155,5 @@ check("promote carries themeClue", p and p.get("themeClue") == "1-across", probs
 p, probs = clues_only.promote({**record, "themeClue": "4-down"}, {})
 check("promote refuses an id the grid lacks", p is None and probs, probs)
 if fails:
-    raise SystemExit(fails)
+    raise SystemExit(len(fails))
 print("all themeClue checks passed")

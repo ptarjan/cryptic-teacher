@@ -4,14 +4,7 @@ import sys
 
 import _path  # puts tools/ on sys.path
 import file_archive_org_puzzles as fa
-
-fails = 0
-
-
-def check(name, ok):
-    global fails
-    print(("ok   " if ok else "FAIL ") + name)
-    fails += not ok
+from _check import plain as check, fails
 
 
 def clue(tokens, text, enums):
@@ -41,5 +34,5 @@ check("equal counts laid one a light", got.get("1-across", ("",))[0] == "First" 
 # a count that fits no run lays nothing
 bad = [clue([], "Odd", ["7,5"]), clue([8], "Goes ahead", ["6"])]
 check("no fitting split lays nothing", "1-across" not in lay(lengths, bad, {"8-across"}))
-print("fails", fails)
+print("fails", len(fails))
 sys.exit(1 if fails else 0)

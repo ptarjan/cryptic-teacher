@@ -14,15 +14,7 @@ import sys
 os.chdir(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
 
 import archive_org_listener as al
-
-fails = 0
-def check(what, want, got):
-    global fails
-    if want == got:
-        print(f"ok   {what}")
-    else:
-        fails += 1
-        print(f"FAIL {what}: expected {want!r}, got {got!r}")
+from _check import want_got_expected as check, fails
 
 def line(text, x=100, y=100):
     out = []
@@ -297,5 +289,5 @@ check("... but one most readings print twice stands (mirror)", "Whit oh then, th
       al.undoubled("Whit oh then, then oh oh then, then oh: This", ["Whit oh then, then oh oh then, then oh: This"] * 2))
 check("a refrain's capital keeps it apart (mirror)", _oh, al.undoubled(_oh, [_oh]))
 
-print("FAILS", fails)
+print("FAILS", len(fails))
 raise SystemExit(1 if fails else 0)

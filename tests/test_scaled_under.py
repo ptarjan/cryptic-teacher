@@ -16,15 +16,7 @@ os.chdir(TOOLS)
 import _path  # puts tools/ on sys.path
 from PIL import Image, ImageDraw
 import file_archive_org_puzzles as f
-
-fails = 0
-
-
-def check(what, want, got):
-    global fails
-    ok = want == got
-    fails += not ok
-    print(("ok   " if ok else "FAIL ") + what + ("" if ok else f": want {want!r}, got {got!r}"))
+from _check import want_got_colon as check, fails
 
 
 def page(width, side, frame=True):

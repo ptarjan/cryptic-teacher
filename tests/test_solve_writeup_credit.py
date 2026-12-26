@@ -23,14 +23,7 @@ import fetch_puzzle
 import provenance
 import puzzle_paths
 from groups import entry_id
-
-fails = 0
-
-
-def check(name, ok):
-    global fails
-    print(("  ok: " if ok else "  FAIL: ") + name)
-    fails += not ok
+from _check import indented as check, fails
 
 
 source = fetch_puzzle.read_puzzle_file(puzzle_paths.find("book-8001"))

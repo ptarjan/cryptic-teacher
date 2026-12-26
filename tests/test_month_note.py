@@ -5,14 +5,7 @@
 import _path  # puts tools/ on sys.path
 import sys
 import validate_annotations as V
-
-fails = 0
-
-
-def check(name, ok):
-    global fails
-    print(("ok   " if ok else "FAIL ") + name)
-    fails += not ok
+from _check import plain as check, fails
 
 
 def found(date, words, gives, note, walkthrough=""):

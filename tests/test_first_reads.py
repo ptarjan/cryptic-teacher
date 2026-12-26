@@ -7,16 +7,9 @@
 # never-read reads keep their places; a failure past FAIL_HOURS no longer counts.
 import _path  # puts tools/ on sys.path
 import first_reads as F
+from _check import quiet_args as check, fails
 
 F.TARGET = 20  # the pages below are laid out for groups of this size
-
-fails = []
-
-
-def check(name, ok, *detail):
-    if not ok:
-        fails.append(name)
-        print("FAIL", name, *detail)
 
 
 def page(paper, series, date, reason="never read", kind="read"):

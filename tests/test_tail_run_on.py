@@ -5,14 +5,7 @@ from pathlib import Path
 
 import _path  # puts tools/ on sys.path
 import clue_repair
-
-fails = []
-
-
-def check(name, ok):
-    print(("ok   " if ok else "FAIL ") + name)
-    if not ok:
-        fails.append(name)
+from _check import plain as check, fails
 
 
 def clue(number, text, enum=None):

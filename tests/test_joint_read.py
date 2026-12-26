@@ -6,18 +6,11 @@ import os
 import _path  # puts tools/ on sys.path
 
 import file_archive_org_puzzles as fa
+from _check import quiet_want_got as same, fails
 
 assert _path.__file__
 t = fa.trove_solution_ocr
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-fails = 0
-
-
-def same(label, want, got):
-    global fails
-    if want != got:
-        fails += 1
-        print(f"FAIL {label}: want {want!r}, got {got!r}")
 
 
 # A 3-letter across 1 (cells (0,0..2)) crossed by two downs, 1-down (cells (0,0),(1,0),(2,0)) and 2-down (cells (0,2),(1,2),(2,2)).
@@ -104,5 +97,5 @@ same("due: puzzle not on the replay list", False, mod.due(row))
 same("ids: the data file opens with its header", "id", open(os.path.join(ROOT, "tools", "data", "joint_read_ids.tsv")).readline().split("\t")[0])
 
 if fails:
-    raise SystemExit(f"{fails} failed")
+    raise SystemExit(f"{len(fails)} failed")
 print("ok")

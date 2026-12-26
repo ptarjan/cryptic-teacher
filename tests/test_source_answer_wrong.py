@@ -51,15 +51,7 @@ import puzzle_integrity as pi
 import validate_annotations as V
 from check_source_answer_table import row_problems
 from groups import entry_id, is_pointer
-
-fails = 0
-def same(what, got, want):
-    global fails
-    if got == want:
-        print(f"  ok: {what}")
-    else:
-        print(f"  FAIL: {what}\n    want {want}\n    got  {got}")
-        fails += 1
+from _check import got_want_below as same, fails
 
 
 # That every row names a real entry which holds what the row says is asked where every puzzle is read, in
@@ -270,5 +262,5 @@ for table in sharded_table.SHARDED:
 same("every shard of the ledgers holds only its own rows", misfiled, {})
 
 print("source_answer_wrong: all checks passed" if not fails
-      else f"source_answer_wrong: {fails} FAILED")
+      else f"source_answer_wrong: {len(fails)} FAILED")
 sys.exit(1 if fails else 0)

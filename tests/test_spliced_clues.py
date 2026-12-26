@@ -17,17 +17,7 @@ os.environ["PYTHONPATH"] = os.path.join(os.path.dirname(os.path.dirname(os.path.
 import clue_repair
 import fetch_puzzle
 import puzzle_integrity
-
-fails = 0
-
-
-def check(name, got, want):
-    global fails
-    if got == want:
-        print(f"  ok: {name}")
-    else:
-        fails += 1
-        print(f"  FAIL: {name}\n    want {want!r}\n    got  {got!r}")
+from _check import got_want_below_repr as check, fails
 
 
 FIVE = "… \"First rehearsal, please! Cast to fall back …"
@@ -87,5 +77,5 @@ found = fetch_puzzle.mend_found_words(found)
 check("the marks go with words", sorted(found["entries"][0]["clue"]), ["enumeration", "text"])
 check("and stay without", found["entries"][1]["clue"]["missing"], True)
 
-print("spliced_clues: all checks passed" if not fails else f"spliced_clues: {fails} FAILED")
+print("spliced_clues: all checks passed" if not fails else f"spliced_clues: {len(fails)} FAILED")
 raise SystemExit(1 if fails else 0)

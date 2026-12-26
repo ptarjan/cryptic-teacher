@@ -31,13 +31,9 @@ import io, json, sys
 from pathlib import Path
 import fetch_puzzle
 import file_gale_listener as f
+from _check import want_got_expected as check, fails
 
 tmp = Path(sys.argv[1])
-fails = 0
-def check(what, want, got):
-    global fails
-    print(("ok   " if want == got else "FAIL ") + what + ("" if want == got else f": expected {want!r}, got {got!r}"))
-    fails += want != got
 
 SQUARE = ["CARD", "AREA", "REAR", "DART"]
 OPEN = ["....", "....", "....", "...."]

@@ -15,14 +15,7 @@ import apply_annotations as A
 import fetch_puzzle as F
 import groups
 import shape_queue
-
-fails = 0
-
-
-def check(name, ok):
-    global fails
-    print(("  ok: " if ok else "  FAIL: ") + name)
-    fails += not ok
+from _check import indented as check, fails
 
 
 def light(path, eid="15-down"):

@@ -7,17 +7,10 @@ import os
 import _path  # puts tools/ on sys.path
 
 import file_archive_org_puzzles as fa
+from _check import quiet_want_got as same, fails
 
 assert _path.__file__
 here = os.path.dirname(os.path.abspath(__file__))
-fails = 0
-
-
-def same(label, want, got):
-    global fails
-    if want != got:
-        fails += 1
-        print(f"FAIL {label}: want {want!r}, got {got!r}")
 
 
 same("x and the multiplication sign", True, fa.reader_equals("Wordsworth made it 3ft × 2ft this way", ["Wordsworth made it 3ft x 2ft this way"]))
@@ -41,5 +34,5 @@ spec = importlib.util.spec_from_file_location("lookalike_fold", os.path.join(her
 reason = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(reason)
 same("reason: no row, not due", False, reason.due({}))
-print("ok" if not fails else f"{fails} failed")
+print("ok" if not fails else f"{len(fails)} failed")
 assert not fails

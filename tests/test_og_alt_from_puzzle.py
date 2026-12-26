@@ -25,14 +25,7 @@ import _path  # puts tools/ on sys.path
 import fetch_puzzle
 import make_og_card as m
 import puzzle_paths
-
-fails = 0
-
-
-def check(name, ok):
-    global fails
-    print(("  ok: " if ok else "  FAIL: ") + name)
-    fails += 0 if ok else 1
+from _check import indented as check, fails
 
 
 def sample():

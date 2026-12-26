@@ -12,14 +12,7 @@ REPO = Path(__file__).resolve().parent.parent
 
 import reconstruct_grid as R
 from fetch_puzzle import read_puzzle_file, resolve_puzzle
-
-fails = []
-
-
-def check(name, ok, detail=""):
-    print(("ok   " if ok else "FAIL ") + name + (f" {detail}" if detail and not ok else ""))
-    if not ok:
-        fails.append(name)
+from _check import detailed_tail as check, fails
 
 
 # 1. A list with many unknown lengths used to nest in_run/branch_down far past

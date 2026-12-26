@@ -27,13 +27,7 @@ import fetch_puzzle
 import puzzle_paths
 import row_cache
 import view_digest
-
-fails = []
-
-
-def check(what, got, want):
-    if got != want:
-        fails.append(f"{what}: got {got!r}, want {want!r}")
+from _check import silent_noted_what_got_want as check, fails
 
 
 tmp = Path(tempfile.mkdtemp())

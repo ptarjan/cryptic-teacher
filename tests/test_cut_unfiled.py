@@ -9,17 +9,10 @@ from pathlib import Path
 import _path  # puts tools/ on sys.path
 
 import file_archive_org_puzzles as fa
+from _check import quiet_want_got as same, fails
 
 assert _path.__file__
 here = os.path.dirname(os.path.abspath(__file__))
-fails = 0
-
-
-def same(label, want, got):
-    global fails
-    if want != got:
-        fails += 1
-        print(f"FAIL {label}: want {want!r}, got {got!r}")
 
 
 old = fa.CROPS, dict(fa._HELD_PATH), fa.CUT_UNFILED
@@ -111,5 +104,5 @@ same("the same page read after the stamp is not due", False,
      reason.due({"edition": pages[0], "inputs": "x", "readAt": "2999-01-01T00:00:00+00:00"}))
 same("another page is not due", False,
      reason.due({"edition": "GaleTelegraph1900UKEnglish/1900-01-01", "inputs": "x", "readAt": "2026-12-01T00:00:00+00:00"}))
-print("ok" if not fails else f"{fails} failed")
+print("ok" if not fails else f"{len(fails)} failed")
 assert not fails

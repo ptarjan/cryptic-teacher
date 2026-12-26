@@ -21,12 +21,7 @@ from pathlib import Path
 
 import annotation as A
 import build_corpus_abbreviations as C
-
-fails = 0
-def check(name, ok, detail=""):
-    global fails
-    fails += not ok
-    print(("ok  " if ok else "FAIL"), name, "" if ok else detail)
+from _check import detailed as check, fails
 
 root = Path(tempfile.mkdtemp())
 files = []
@@ -85,5 +80,5 @@ check("every committed pair clears the thresholds", all(
     r["puzzles"] >= C.MIN_PUZZLES and r["series"] >= C.MIN_SERIES and r["setters"] >= C.MIN_SETTERS
     for ws in committed.values() for r in ws.values()))
 
-print("corpus abbreviations:", "all checks passed" if not fails else f"FAILED {fails}")
+print("corpus abbreviations:", "all checks passed" if not fails else f"FAILED {len(fails)}")
 raise SystemExit(1 if fails else 0)

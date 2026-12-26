@@ -22,6 +22,7 @@ from pathlib import Path
 TOOLS = Path(__file__).resolve().parent.parent / "tools"
 os.chdir(TOOLS)
 import _path  # puts tools/ on sys.path
+from _check import got_want_below as same, fails
 
 tmp = tempfile.mkdtemp()
 os.environ["CT_DOWNLOADS"] = os.path.join(tmp, "dl")
@@ -35,16 +36,6 @@ wake.chmod(0o755)
 os.environ["ALERT_ENV_FILE"] = os.path.join(tmp, "household", ".env")
 os.environ["ALERT_STATE_DIR"] = os.path.join(tmp, "alerts")
 os.environ.pop("CT_MEDIA_REFUSED_LOG", None)
-fails = 0
-
-
-def same(name, got, want):
-    global fails
-    if got == want:
-        print(f"  ok: {name}")
-    else:
-        print(f"  FAIL: {name}\n    want {want}\n    got  {got}")
-        fails += 1
 
 
 try:
@@ -181,5 +172,5 @@ try:
 finally:
     shutil.rmtree(tmp, ignore_errors=True)
 
-print("media outage: all checks passed" if fails == 0 else f"media outage: {fails} FAILED")
+print("media outage: all checks passed" if len(fails) == 0 else f"media outage: {len(fails)} FAILED")
 sys.exit(1 if fails else 0)

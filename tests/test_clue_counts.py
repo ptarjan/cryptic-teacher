@@ -18,17 +18,7 @@ import _path  # puts tools/ on sys.path
 import enumeration
 import count_leak
 import puzzle_integrity as pi
-
-fails = 0
-
-
-def check(name, got, want):
-    global fails
-    if got == want:
-        print(f"  ok: {name}")
-    else:
-        fails += 1
-        print(f"FAIL: {name}: got {got!r}, want {want!r}")
+from _check import got_want_colon as check, fails
 
 
 check("echoed count is cut", enumeration.split("Set meal (5,1’4) (5,5)"), ("Set meal", "5,5"))

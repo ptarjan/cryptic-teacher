@@ -31,12 +31,7 @@ import puzzle_schema as S
 import series as series_meta
 import validate_annotations as V
 import wordplay
-
-fails = 0
-def check(name, ok, detail=""):
-    global fails
-    fails += not ok
-    print(("ok  " if ok else "FAIL"), name, "" if ok else detail)
+from _check import detailed as check, fails
 
 def refused(puzzle, needle):
     probs = S.validate(puzzle)
@@ -338,5 +333,5 @@ run = subprocess.run(["node", "-e", js, str(tmp)], capture_output=True, text=Tru
 check(f"every fixture's shim unpacks to browser_puzzle() ({len(want)})",
       run.returncode == 0 and not run.stdout, run.stdout or run.stderr[-300:])
 
-print("PASS" if not fails else f"{fails} FAILED")
+print("PASS" if not fails else f"{len(fails)} FAILED")
 sys.exit(1 if fails else 0)

@@ -11,15 +11,7 @@ os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import _path  # puts tools/ on sys.path
 import extend_archive as ea
 import gitlog_cache
-
-fails = 0
-
-
-def same(what, got, want):
-    global fails
-    ok = got == want
-    fails += not ok
-    print(("ok   " if ok else "FAIL ") + what + ("" if ok else f": got {got!r}, want {want!r}"))
+from _check import got_want_line as same, fails
 
 
 DAY = 86400
@@ -45,5 +37,5 @@ same("the target counts the last seven days of them", ea.capacity(done, NOW), 1)
 same("a week with nothing still asks for a queue that is not empty",
      [ea.floor(0), ea.floor(1), ea.floor(5000)], [1, 1, 5000])
 
-print("FAILED:", fails if fails else "none")
+print("FAILED:", len(fails) if fails else "none")
 sys.exit(1 if fails else 0)

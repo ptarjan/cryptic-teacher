@@ -15,13 +15,7 @@ os.environ.update(CT_LOCAL_CONFIG="/nonexistent", CT_DESKTOP_USER="tester", CT_V
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 import edition_queue as eq
 import reason_trials as RT
-
-fails = []
-
-
-def check(name, got, want):
-    if got != want:
-        fails.append(f"{name}: got {got!r}, want {want!r}")
+from _check import silent_noted_got_want as check, fails
 
 
 NOW = 2_000_000_000.0

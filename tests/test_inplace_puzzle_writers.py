@@ -18,6 +18,7 @@ import ast
 import re
 import sys
 from pathlib import Path
+from _check import got_want_wanted_line as check, fails
 
 REPO = Path(__file__).resolve().parent.parent
 #: What names a puzzle's path. The module tools/puzzle_paths.py is none by itself: its ROOT is the whole repo.
@@ -141,15 +142,6 @@ def in_place_shell(text):
     return [i for i, line in enumerate(text.splitlines(), 1)
             if not line.lstrip().startswith("#")
             and re.search(rf"\bcp (?:[^;&|]* )?(?:{to})\s*(?:$|[;&|)])|(?<![0-9&])>>? *(?:{to})|\btee (?:-a )?(?:{to})", line)]
-
-
-fails = []
-
-
-def check(what, got, want):
-    print(("ok   " if got == want else "FAIL ") + what + ("" if got == want else f": want {want!r}, got {got!r}"))
-    if got != want:
-        fails.append(what)
 
 
 check("a write into a puzzle found by name is seen",

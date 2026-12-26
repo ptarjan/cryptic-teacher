@@ -12,12 +12,7 @@ import tempfile
 from pathlib import Path
 import _path  # puts tools/ on sys.path
 import annotate_check as AC
-
-fails = 0
-def check(name, ok):
-    global fails
-    print(("  ok: " if ok else "  FAIL: ") + name)
-    fails += not ok
+from _check import indented as check, fails
 
 with tempfile.TemporaryDirectory() as d:
     f = Path(d) / "_ann_x.json"

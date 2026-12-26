@@ -8,14 +8,7 @@ import _path  # puts tools/ on sys.path
 import apply_annotations
 import validate_cut_letters as C
 import wordplay
-
-fails = 0
-
-
-def check(name, ok):
-    global fails
-    print(("  ok: " if ok else "  FAIL: ") + name)
-    fails += not ok
+from _check import indented as check, fails
 
 
 def leaf(words, gives=None):

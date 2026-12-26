@@ -7,13 +7,7 @@ import sys
 os.chdir(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
 
 import validate_annotations as v
-
-fails = 0
-def check(name, want, got):
-    global fails
-    ok = want == got
-    fails += not ok
-    print(("ok  " if ok else "FAIL"), name, "" if ok else f"want {want!r}, got {got!r}")
+from _check import want_got_args as check, fails
 
 NOTE = "about means around, so each piece wraps around a T for time"
 def repeat_errors(clue, times):
@@ -26,4 +20,4 @@ TWICE = "Acrobatic toy was high – about time? That is about time (5,4)"
 check("printed twice, listed twice", [], repeat_errors(TWICE, 2))
 check("printed twice, listed three times", 1, len(repeat_errors(TWICE, 3)))
 check("printed once, listed twice", 1, len(repeat_errors("Time about (4)", 2)))
-raise SystemExit(fails)
+raise SystemExit(len(fails))

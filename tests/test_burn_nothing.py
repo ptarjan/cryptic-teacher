@@ -17,15 +17,7 @@ import tempfile
 
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import _path  # puts tools/ on sys.path
-
-fails = 0
-
-
-def check(got, want, what):
-    global fails
-    if got != want:
-        fails += 1
-        print(f"FAIL {what}: got {got!r}, want {want!r}")
+from _check import label_last as check, fails
 
 
 tmp = pathlib.Path(tempfile.mkdtemp())

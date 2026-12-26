@@ -4,14 +4,7 @@
 #     python3 tests/test_label_words.py
 import _path  # puts tools/ on sys.path
 import label_words as L
-
-fails = 0
-
-
-def check(name, ok):
-    global fails
-    print(("  ok: " if ok else "  FAIL: ") + name)
-    fails += not ok
+from _check import indented as check, fails
 
 
 check("Down label", L.cut("Down Bird's body on fish") == "Bird's body on fish")

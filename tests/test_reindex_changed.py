@@ -20,17 +20,7 @@ import _path  # puts tools/ on sys.path
 
 import fetch_puzzle as F
 import puzzle_paths
-
-fails = 0
-
-
-def check(what, want, got):
-    global fails
-    if want == got:
-        print("ok  ", what)
-    else:
-        fails += 1
-        print(f"FAIL {what}: expected {want!r}, got {got!r}")
+from _check import want_got_expected as check, fails
 
 
 src = sorted(puzzle_paths.PUZZLE_DIR.glob("times/2008/times-*.json"))[:6]
@@ -202,6 +192,6 @@ finally:
     shutil.rmtree(tmp, ignore_errors=True)
 
 if fails:
-    print(f"{fails} failed")
+    print(f"{len(fails)} failed")
     sys.exit(1)
 print("all reindex_changed checks pass")

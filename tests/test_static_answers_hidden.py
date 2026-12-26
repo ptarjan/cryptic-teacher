@@ -8,12 +8,7 @@ import _path  # puts tools/ on sys.path
 import re
 
 import build_seo_pages as B
-
-fails = 0
-def check(name, ok, got=""):
-    global fails
-    fails += not ok
-    print(("ok  " if ok else "FAIL"), name, "" if ok else got)
+from _check import detailed_got as check, fails
 
 ANSWER = "ZEPHYRS"
 entry = {

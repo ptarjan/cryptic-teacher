@@ -9,14 +9,7 @@ import copy
 import _path  # puts tools/ on sys.path
 import mend_bare_signal as M
 import validate_shape_ops as S
-
-fails = 0
-
-
-def check(name, ok):
-    global fails
-    print(("  ok: " if ok else "  FAIL: ") + name)
-    fails += not ok
+from _check import indented as check, fails
 
 
 def stored(clue, definition, ind, fodder, walk=None, gives=None, misdirected=None):

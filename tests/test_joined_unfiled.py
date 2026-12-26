@@ -20,14 +20,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(os.path.join(ROOT, "tools"))
 
 import file_archive_org_puzzles as fa
-
-fails = 0
-
-
-def check(name, ok, detail=""):
-    global fails
-    fails += not ok
-    print(("ok  " if ok else "FAIL"), name, "" if ok else detail)
+from _check import detailed as check, fails
 
 
 WORDS = ["Garden", "Bird", "Stone", "Silver", "Winter", "Quiet", "Harbour", "Orchard", "Candle", "Ribbon", "Meadow", "Lantern"]
@@ -135,5 +128,5 @@ fa.filed_state, fa.scan_queue.read_before = real_filed, real_read
 stems = [stem for stem in fix_reasons.registered() if not stem.endswith(("held_fileable", "lopsided_grid"))]
 check("registered first in name order, rank 1, on the unfiled-first list", stems[0].endswith("joined_unfiled") and reason.REASON.rank == 1 and reason.REASON.unfiled_first, repr(stems[:2]))
 
-print("FAILED" if fails else "all ok", fails)
+print("FAILED" if fails else "all ok", len(fails))
 sys.exit(1 if fails else 0)

@@ -19,17 +19,7 @@ os.chdir(REPO)
 import _path  # puts tools/ on sys.path
 
 import puzzle_integrity as P
-
-fails = 0
-
-
-def same(name, got, want):
-    global fails
-    if got == want:
-        print(f"  ok: {name}")
-    else:
-        print(f"  FAIL: {name}\n    want {want}\n    got  {got}")
-        fails += 1
+from _check import got_want_below as same, fails
 
 
 def flagged(text, retrieved="blog"):
@@ -54,6 +44,6 @@ same("lowercase-opening clues that are clues pass", "".join(flagged(t) for t in 
 same("only a blog transcription is held to it", flagged("a Bizarre eponym", retrieved="publisher"), "n")
 
 if fails:
-    print(f"{fails} failed")
+    print(f"{len(fails)} failed")
     sys.exit(1)
 print("all passed")

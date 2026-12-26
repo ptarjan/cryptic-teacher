@@ -5,14 +5,7 @@
 #     python3 tests/test_mend_cryptic_definition.py
 import _path  # puts tools/ on sys.path
 import mend_cryptic_definition as M
-
-fails = 0
-
-
-def check(name, ok):
-    global fails
-    print(("  ok: " if ok else "  FAIL: ") + name)
-    fails += not ok
+from _check import indented as check, fails
 
 
 def ann(blocks, typ=("cryptic_definition",), answer="WATCHSTRAP"):

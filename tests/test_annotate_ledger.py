@@ -14,6 +14,7 @@ os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import _path  # puts tools/ on sys.path
 import annotate_audit as A
 import annotate_ledger as L
+from _check import label_last_indented as check, fails
 
 # Hermetic: the live /progress/ backlog must not decide these checks. 1,000 clues left makes
 # a $0.01/clue cause save $5 (< the $6 fix cost) and a $0.025/clue one $12.50.
@@ -22,13 +23,6 @@ L.clues_left = lambda mean_clues, days=None: CLUES_LEFT  # set via left(n) below
 L.NO_LEVER = pathlib.Path("/nonexistent/annotate_no_lever.json")
 L.PENDING_NO_LEVER = pathlib.Path("/nonexistent/annotate_no_lever_pending.json")
 L.in_main_checkout = lambda repo=None: False   # CI runs in a main checkout; each check below sets its own
-
-fails = 0
-def check(got, want, what):
-    global fails
-    ok = got == want
-    print(f"  {'ok' if ok else 'FAIL'}: {what}" + ("" if ok else f"\n    got {got!r}, wanted {want!r}"))
-    fails += not ok
 
 T0 = datetime.datetime(2026, 10, 20, 0, 0, tzinfo=datetime.timezone.utc)
 def row(i, per_clue, top="rule:a"):

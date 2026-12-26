@@ -15,17 +15,7 @@ import fetch_puzzle
 import genius_puzzles
 import preamble_grants
 import puzzle_integrity as pi
-
-fails = 0
-
-
-def same(what, got, want):
-    global fails
-    if got == want:
-        print(f"  ok: {what}")
-    else:
-        print(f"  FAIL: {what}\n    want {want}\n    got  {got}")
-        fails += 1
+from _check import got_want_below as same, fails
 
 
 linked = {"id": "x-1", "preamble": "Down solutions lose a letter.", "entries": [
@@ -121,6 +111,6 @@ same("the words of a themeClue the puzzle lacks are no words",
      len(preamble_grants.problems({**themed, "themeClue": "7-across"})), 1)
 
 if fails:
-    print(f"{fails} failed")
+    print(f"{len(fails)} failed")
     sys.exit(1)
 print("all passed")

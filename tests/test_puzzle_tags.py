@@ -9,12 +9,7 @@ os.chdir(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))
 import copy
 import fetch_puzzle as fp
 import puzzle_tags as pt
-
-fails = 0
-def check(name, ok, got=""):
-    global fails
-    fails += not ok
-    print(("ok  " if ok else "FAIL"), name, "" if ok else got)
+from _check import detailed_got as check, fails
 
 def real(pid):
     return fp.read_puzzle_file(fp.resolve_puzzle(pid))
@@ -137,5 +132,5 @@ check("a row with nothing unusual has no tags key", "tags" not in plain, plain.g
 check("every label and blurb is a sentence without a count of the archive",
       all(not any(ch.isdigit() for ch in v["label"] + v["blurb"]) for v in pt.TAGS.values()))
 if fails:
-    raise SystemExit(fails)
+    raise SystemExit(len(fails))
 print("all puzzle tag checks passed")

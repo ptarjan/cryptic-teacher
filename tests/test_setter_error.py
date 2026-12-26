@@ -10,13 +10,7 @@ os.chdir(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))
 
 import validate_annotations as v
 import validate_anagram
-
-fails = 0
-def check(name, want, got):
-    global fails
-    ok = want == got
-    fails += not ok
-    print(("ok  " if ok else "FAIL"), name, "" if ok else f"want {want!r}, got {got!r}")
+from _check import want_got_args as check, fails
 
 validate_anagram.SETTER_ERROR = {("p-1", "13-down"): ("skis Elf oil", "KISSOFLIFE", "the page prints it"),
                   ("p-1", "2-down"): ("abcdef", "ghijkl", "too far out")}
@@ -100,4 +94,4 @@ from puzzle_paths import find
 for (pid, eid), row in v.load_source_table("setter_error").items():
     check(f"{pid}/{eid} fits a setter_error shape", [],
           v.setter_error_problems(read_puzzle_file(find(pid)), eid, row))
-raise SystemExit(fails)
+raise SystemExit(len(fails))

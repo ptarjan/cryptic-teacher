@@ -20,12 +20,7 @@ import annotation
 import fetch_puzzle as F
 import groups
 import shape_queue as Q
-
-fails = 0
-def check(name, ok):
-    global fails
-    print(("  ok: " if ok else "  FAIL: ") + name)
-    fails += not ok
+from _check import indented as check, fails
 
 # bones(): prose is not the tree.
 old = {"definitions": [{"text": "d"}],

@@ -13,6 +13,7 @@ import annotation, wordplay
 import validate_annotations as v
 import tidy_wordplay_shapes as T
 import validate_shape_folds as folds
+from _check import want_got_args as check, fails
 
 # The lexicon is rebuilt nightly, and a word near the listing bar comes and goes ("to start": 245 uses
 # one night, unlisted the next), so the words the misplaced checks below name are held at fixed counts.
@@ -24,13 +25,6 @@ for _type, _words in {"letter_selection": ("CLOSE TO", "TO START", "TO START WIT
         for _listed in _lex.values():
             _listed.pop(_w, None)
         _lex[_type][_w] = 1000
-
-fails = 0
-def check(name, want, got):
-    global fails
-    ok = want == got
-    fails += not ok
-    print(("ok  " if ok else "FAIL"), name, "" if ok else f"want {want!r}, got {got!r}")
 
 def tree(expr, clue):
     return wordplay.parse(expr, clue)
@@ -876,4 +870,4 @@ except wordplay.WordplayError:
     check("a reversal that fits neither way is refused", True, True)
 check("in-place pieces are PAM + PER", ["PAM", "PER"], annotation._pieces(pam, {id(pam): "PAMPER", id(pam["parts"][0]): "MAPREP", id(pam["parts"][0]["parts"][0]): "MAP", id(pam["parts"][0]["parts"][1]): "REP"}))
 
-raise SystemExit(fails)
+raise SystemExit(len(fails))

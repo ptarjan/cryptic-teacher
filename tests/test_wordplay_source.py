@@ -15,15 +15,7 @@ import puzzle_integrity as PI
 import puzzle_schema
 import validate_annotations as v
 import wordplay
-
-fails = 0
-
-
-def check(name, want, got):
-    global fails
-    ok = want == got
-    fails += not ok
-    print(("ok  " if ok else "FAIL"), name, "" if ok else f"want {want!r}, got {got!r}")
+from _check import want_got_args as check, fails
 
 
 def entry(n, text, solution):
@@ -117,5 +109,5 @@ check("a plain puzzle is clean", [], flags({"id": "t-2", "entries": [E1, E2]}))
 check("the schema takes the field and the puzzle key", [], [m for m in puzzle_schema.validate(puzzle_schema.order(copy.deepcopy(p))) if not m.startswith(("$: missing required key", "$: matches none"))])
 
 if fails:
-    raise SystemExit(fails)
+    raise SystemExit(len(fails))
 print("all wordplaySource checks passed")

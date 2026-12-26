@@ -18,15 +18,7 @@ import sys
 
 import _path  # puts tools/ on sys.path
 import fetch_telegraph as ft
-
-fails = 0
-
-
-def same(what, got, want):
-    global fails
-    ok = got == want
-    fails += not ok
-    print(("ok   " if ok else "FAIL ") + what + ("" if ok else f": got {got!r}, want {want!r}"))
+from _check import got_want_line as same, fails
 
 
 def doc(title, date, setter=""):
@@ -245,5 +237,5 @@ same("a bucket puzzle with other answers is another puzzle, the same one is not"
 same("the bucket's era is its own", [ft.served("telegraph", 27737), ft.served("telegraph", 27738),
                                      ft.served("toughie", 2486), ft.served("times", 30000)],
      [False, True, True, False])
-print("FAILED:", fails if fails else "none")
+print("FAILED:", len(fails) if fails else "none")
 sys.exit(1 if fails else 0)

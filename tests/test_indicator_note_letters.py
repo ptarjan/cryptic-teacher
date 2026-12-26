@@ -8,13 +8,7 @@ import sys
 os.chdir(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
 
 import validate_annotations as v
-
-fails = 0
-def check(name, want, got):
-    global fails
-    ok = want == got
-    fails += not ok
-    print(("ok  " if ok else "FAIL"), name, "" if ok else f"want {want!r}, got {got!r}")
+from _check import want_got_args as check, fails
 
 star = {"answer": "STAR", "blocks": [{"clueFragment": "Rats", "gives": "RATS"}]}
 check("a block's clue words", [],
@@ -36,4 +30,4 @@ v.check_indicator_notes_name_no_block("1A", {
     "blocks": [{"clueFragment": "Nurse", "gives": "TEND"}],
     "indicators": [{"text": "at first", "note": "the lips come first, before TEND"}]}, errors)
 check("an error on any note, not only a new one", 1, len(errors))
-raise SystemExit(fails)
+raise SystemExit(len(fails))

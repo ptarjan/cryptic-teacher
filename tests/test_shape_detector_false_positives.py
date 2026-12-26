@@ -10,13 +10,7 @@ os.chdir(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))
 
 import shape_queue as Q
 import validate_annotations as V
-
-fails = 0
-def check(name, want, got):
-    global fails
-    ok = want == got
-    fails += not ok
-    print(("ok  " if ok else "FAIL"), name, "" if ok else f"want {want!r}, got {got!r}")
+from _check import want_got_args as check, fails
 
 def kinds(clue, sol, wp, defs=()):
     entry = {"clue": {"text": clue}, "solution": sol,

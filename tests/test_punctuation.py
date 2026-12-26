@@ -27,17 +27,7 @@ import puzzle_integrity as pi
 import edition_commit
 import file_archive_org_puzzles as fa
 import ocr_clues as oc
-
-fails = 0
-
-
-def check(what, want, got):
-    global fails
-    if want == got:
-        print(f"ok   {what}")
-    else:
-        fails += 1
-        print(f"FAIL {what}: expected {want!r}, got {got!r}")
+from _check import want_got_expected as check, fails
 
 
 rules = lambda t: [why for why, _ in p.faults(t)]
@@ -221,5 +211,5 @@ with tempfile.TemporaryDirectory() as d:
             got = f"{type(err).__name__}: {err}"[:200]
         check(f"write path via {gen}", want, got)
 
-print(f"{fails} failures")
+print(f"{len(fails)} failures")
 sys.exit(1 if fails else 0)

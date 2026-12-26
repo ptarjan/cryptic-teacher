@@ -16,17 +16,7 @@ from pathlib import Path
 import _path  # puts tools/ on sys.path
 import indy_puzzles as I
 import ft_puzzles as F
-
-fails = 0
-
-
-def check(what, expected, got):
-    global fails
-    if expected == got:
-        print(f"ok   {what}")
-    else:
-        print(f"FAIL {what}: expected [{expected}], got [{got}]")
-        fails += 1
+from _check import want_got_expected_brackets as check, fails
 
 
 def route(title):
@@ -112,6 +102,6 @@ check("a held file of this tool's is tidied; the feed's is not",
       "['Spoil steep-sided passage']", str(written))
 
 if fails:
-    print(f"{fails} failed")
+    print(f"{len(fails)} failed")
     sys.exit(1)
 print("all passed")

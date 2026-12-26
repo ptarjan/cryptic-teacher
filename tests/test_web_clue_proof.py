@@ -17,12 +17,7 @@ import fetch_puzzle as F
 import validate_annotations as V
 import web_clue_proof as W
 from groups import entry_id
-
-fails = 0
-def check(name, ok):
-    global fails
-    print(("  ok: " if ok else "  FAIL: ") + name)
-    fails += not ok
+from _check import indented as check, fails
 
 def no_sleep(_s):
     pass

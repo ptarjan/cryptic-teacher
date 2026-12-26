@@ -10,13 +10,7 @@ import hidden_messages
 import puzzle_schema
 import validate_shape_warn
 from validate_shape_ops import check_device_ops, letter_step_allowed, letter_step_ops, stamp_device_ops
-
-fails = []
-
-
-def same(what, got, want):
-    if got != want:
-        fails.append(f"{what}: got {got!r}, want {want!r}")
+from _check import silent_noted_what_got_want as same, fails
 
 
 def tree_of(ann, grants):

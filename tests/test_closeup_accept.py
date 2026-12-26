@@ -8,17 +8,10 @@ import _path  # puts tools/ on sys.path
 
 import file_archive_org_puzzles as fa
 import code_facts; code_facts.seed()  # what tools/ code reaches is read from the facts kept by each file's bytes, not parsed again here
+from _check import quiet_want_got as same, fails
 
 assert _path.__file__
 here = os.path.dirname(os.path.abspath(__file__))
-fails = 0
-
-
-def same(label, want, got):
-    global fails
-    if want != got:
-        fails += 1
-        print(f"FAIL {label}: want {want!r}, got {got!r}")
 
 
 # garbled_own: a reply opening on the number is cut at its own count
@@ -63,5 +56,5 @@ spec.loader.exec_module(reason)
 same("reason: no row, not due", False, reason.due({}))
 same("reason: a row with no blank, not due", False, reason.due({"edition": "GaleIndependent1994UKEnglish/1994-11-19", "inputs": "x", "readAt": "2026-12-01T00:00:00+00:00",
                                                                "verdicts": [{"number": 1, "blank": {}}]}))
-print("ok" if not fails else f"{fails} failed")
+print("ok" if not fails else f"{len(fails)} failed")
 assert not fails

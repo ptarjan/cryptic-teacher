@@ -19,6 +19,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 import listener_grid as lg
 import trove_solution_ocr as ts
+from _check import want_got_expected_str as check, fails
 
 if ts.available():
     print("skip: " + ts.available())
@@ -37,11 +38,7 @@ for r, word in enumerate(WORDS):
     for c, ch in enumerate(word):
         d.text((X0 + c * P + P // 2, Y0 + r * P + P // 2), ch, fill=20, font=font, anchor="mm")
 gray = np.asarray(img, dtype=np.uint8)
-fails = 0
-def check(what, want, got):
-    global fails
-    print(("ok   " if want == got else "FAIL ") + what + ("" if want == got else f": expected {want}, got {got}"))
-    fails += want != got
+
 grids = [g for g in lg.find_grids(gray) if g["rows"]]
 check("one filled grid", (1, True), (len(grids), bool(grids) and grids[0]["filled"] > 0.5))
 if grids:

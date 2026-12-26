@@ -11,14 +11,7 @@ from pathlib import Path
 import _path  # puts tools/ on sys.path
 import annotate_check as C
 from find_renarration import without_assembly as W
-
-fails = 0
-
-
-def check(name, ok):
-    global fails
-    print(("  ok: " if ok else "  FAIL: ") + name)
-    fails += not ok
+from _check import indented as check, fails
 
 
 check("pure assembly becomes none", W("'about' puts AN round GNOME.") == "none")

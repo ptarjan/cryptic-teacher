@@ -14,12 +14,7 @@ from pathlib import Path
 import fetch_puzzle as fp
 import prereset_plan as pp
 import puzzle_style as ps
-
-fails = 0
-def check(name, ok, got=""):
-    global fails
-    fails += not ok
-    print(("ok  " if ok else "FAIL"), name, "" if ok else got)
+from _check import detailed_got as check, fails
 
 # times-18 as judged, frozen (tools/fixtures/times-18.json): the live file has
 # 11 plain definitions waiting for the burn to annotate them again, too thinly
@@ -91,4 +86,4 @@ check("head_of_queue pins no straight puzzle, though it is the listener's No 1 a
       "listener-1" not in pinned and "listener-2" in pinned, pinned)
 check("(mirror) a lockout's own pin still holds it",
       pp.head_of_queue([r["id"] for r in rows], ["listener-1"], rows)[1][0] == "listener-1")
-raise SystemExit(fails)
+raise SystemExit(len(fails))

@@ -9,14 +9,7 @@
 import _path  # puts tools/ on sys.path
 import apply_solution as S
 import fetch_puzzle as F
-
-fails = 0
-
-
-def check(name, ok):
-    global fails
-    print(("  ok: " if ok else "  FAIL: ") + name)
-    fails += not ok
+from _check import indented as check, fails
 
 
 WHY = "the clue's wordplay builds DOPE (drug); the scan prints COPE, a misread D"

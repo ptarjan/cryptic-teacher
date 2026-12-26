@@ -13,17 +13,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 import _path  # puts tools/ on sys.path
-
-fails = 0
-
-
-def check(what, want, got):
-    global fails
-    if want == got:
-        print(f"ok   {what}")
-    else:
-        print(f"FAIL {what}: want [{want}] got [{got}]")
-        fails += 1
+from _check import want_got_brackets as check, fails
 
 
 # What the shell's $(...) captured: everything the checks below print.
@@ -100,6 +90,6 @@ check('a number out of place between neighbours is the one gap number',
       "['1', '3', '4', '5']", got("MISREAD"))
 
 if fails:
-    print(f"{fails} failed")
+    print(f"{len(fails)} failed")
     sys.exit(1)
 print("all ok")

@@ -15,17 +15,7 @@ os.chdir(REPO)
 import fetch_puzzle as fp
 import apply_solution
 import puzzle_integrity
-
-fails = 0
-
-
-def same(what, got, want):
-    global fails
-    if got == want:
-        print(f"  ok: {what}")
-    else:
-        print(f"  FAIL: {what}\n    want {want}\n    got  {got}")
-        fails += 1
+from _check import got_want_below as same, fails
 
 
 PRE = "These must be adjusted so that each square contains only one character."

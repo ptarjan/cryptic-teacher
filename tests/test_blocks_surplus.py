@@ -7,13 +7,7 @@ import sys
 os.chdir(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
 
 import validate_annotations as v
-
-fails = 0
-def check(name, want, got):
-    global fails
-    ok = want == got
-    fails += not ok
-    print(("ok  " if ok else "FAIL"), name, "" if ok else f"want {want!r}, got {got!r}")
+from _check import want_got_args as check, fails
 
 def warned(answer, blocks, types=("charade",)):
     ann = {"type": list(types), "definitions": [{"text": "fixation"}], "blocks": blocks}
@@ -144,4 +138,4 @@ for ans, d, wp, clue in [
         ("LANGUOR", "Lethargy", "sound<say>([Left]L +<facing> [irritation]ANGER, LANGUOR)", "Lethargy of Left facing irritation, say")]:
     errs, blocks = sound_errors(ans, d, wp, clue)
     check(f"{ans}: words between the leaves stay refused", True, bool(errs) and "what is said aloud" in errs[0])
-raise SystemExit(fails)
+raise SystemExit(len(fails))

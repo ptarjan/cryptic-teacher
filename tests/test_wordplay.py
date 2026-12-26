@@ -13,12 +13,7 @@ os.chdir(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))
 import copy
 import annotation
 import wordplay as w
-
-fails = 0
-def check(name, ok, detail=""):
-    global fails
-    fails += not ok
-    print(("ok  " if ok else "FAIL"), name, "" if ok else detail)
+from _check import detailed as check, fails
 
 def gives(expr, answer, clue=None):
     """Parses, gives the answer, and renders back to the same tree."""
@@ -1129,4 +1124,4 @@ check("phrase near miss: a cut with an unattested piece is still refused",
       not _phrase_ok('phrase([part of a store], "AD EPT")', "ADEPT")
       and not _phrase_ok('phrase([reported to Lady Godiva], "TOM SAWY ER")', "TOMSAWYER"))
 
-raise SystemExit(fails > 0)
+raise SystemExit(len(fails) > 0)

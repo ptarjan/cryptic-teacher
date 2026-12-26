@@ -14,17 +14,7 @@ import sys
 import _path  # puts tools/ on sys.path
 import barred_grid as bg
 import reconstruct_grid as rg
-
-fails = 0
-
-
-def check(what, got, want):
-    global fails
-    if got == want:
-        print(f"ok   {what}")
-    else:
-        print(f"FAIL {what}: expected [{want}], got [{got}]")
-        fails += 1
+from _check import got_want_expected_brackets as check, fails
 
 
 LETTERS = ("ABCDE", "FGHIJ", "KLMNO", "PQRST", "UVWXY")
@@ -87,4 +77,4 @@ check("a light's candidates: the crossings keep the one that fits",
 check("candidates of different lengths are refused", bg.solve_words(mixed, size=5), None)
 check("an unnumbered unclued light goes back where it was",
       (len(ufound), ufound[0][2] == [(word, y * 6 + x, alone[1])]), (1, True))
-sys.exit(fails)
+sys.exit(len(fails))

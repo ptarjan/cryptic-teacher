@@ -7,13 +7,7 @@ import sys
 os.chdir(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
 
 import validate_annotations as v
-
-fails = 0
-def check(name, want, got):
-    global fails
-    ok = want == got
-    fails += not ok
-    print(("ok  " if ok else "FAIL"), name, "" if ok else f"want {want!r}, got {got!r}")
+from _check import want_got_args as check, fails
 
 # favourite = F (FAIR "Favourite tune, not bad"); damned D stays refused
 check("favourite F is attested", 0, v.bare_initials({"op": "charade", "parts": [
@@ -77,5 +71,5 @@ check("[upfront]U names its own pick (AUGUR)", 0, v.bare_initials({"op": "charad
 # (words under BARE_INITIAL_MIN_LETTERS, 6, are never flagged, so the plain word must have 6+ letters)
 check("[upended]U is still a bare initial", 1, v.bare_initials({"op": "charade", "parts": [{"words": "upended", "gives": "U"}]}))
 
-print("FAILED" if fails else "all ok", fails)
+print("FAILED" if fails else "all ok", len(fails))
 sys.exit(1 if fails else 0)

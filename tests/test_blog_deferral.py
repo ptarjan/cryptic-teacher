@@ -25,17 +25,7 @@ REPO = Path(__file__).resolve().parent.parent
 TMP = tempfile.mkdtemp()
 os.environ["CT_DOWNLOADS"] = TMP
 import _path  # puts tools/ on sys.path
-
-fails = 0
-
-
-def check(what, expected, got):
-    global fails
-    if expected == got:
-        print(f"ok   {what}")
-    else:
-        print(f"FAIL {what}: expected [{expected}], got [{got}]")
-        fails += 1
+from _check import want_got_expected_brackets as check, fails
 
 
 def outcome(fn, *args):
@@ -210,6 +200,6 @@ finally:
     shutil.rmtree(TMP, ignore_errors=True)
 
 if fails:
-    print(f"{fails} failure(s)")
+    print(f"{len(fails)} failure(s)")
     sys.exit(1)
 print("all ok")

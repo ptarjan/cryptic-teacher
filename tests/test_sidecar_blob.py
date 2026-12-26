@@ -18,13 +18,7 @@ from pathlib import Path
 import _path  # puts tools/ on sys.path
 import fetch_puzzle as fp
 import puzzle_paths
-
-fails = []
-
-
-def check(what, got, want):
-    if got != want:
-        fails.append(f"{what}: got {got!r}, want {want!r}")
+from _check import silent_noted_what_got_want as check, fails
 
 
 def git(*args):

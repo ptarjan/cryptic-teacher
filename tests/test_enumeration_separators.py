@@ -16,17 +16,7 @@ import sys
 import _path  # puts tools/ on sys.path
 from fetch_puzzle import enumeration_separators
 import enumeration
-
-fails = 0
-
-
-def check(name, got, want):
-    global fails
-    if got == want:
-        print(f"  ok: {name}")
-    else:
-        fails += 1
-        print(f"FAIL: {name}: got {got!r}, want {want!r}")
+from _check import got_want_colon as check, fails
 
 
 def seps(*entries):
@@ -127,5 +117,5 @@ check("a figure count fits the answer's words",
       (enumeration.fits_worded((7, 2), [(3, ","), (4, "")]), enumeration.fits_worded((6, 3), [(3, ","), (3, "")])),
       (True, False))
 
-print(f"FAILED: {fails}" if fails else "all ok")
+print(f"FAILED: {len(fails)}" if fails else "all ok")
 sys.exit(1 if fails else 0)

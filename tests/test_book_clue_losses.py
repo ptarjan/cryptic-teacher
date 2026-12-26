@@ -8,13 +8,7 @@
 import _path  # puts tools/ on sys.path
 import parse_penguin_book as ppb
 import clues_only
-
-failed = []
-
-
-def check(name, got, want):
-    if got != want:
-        failed.append(f"{name}: got {got!r}, want {want!r}")
+from _check import silent_noted_got_want as check, fails as failed
 
 
 # A count that lost its "(" is written back; a "(see 5)" and a whole count are not touched.

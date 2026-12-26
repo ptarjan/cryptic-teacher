@@ -13,15 +13,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 os.environ.setdefault("HOME", tempfile.mkdtemp())
 import file_archive_org_puzzles as fa
-
-fails = 0
-
-
-def check(name, want, got):
-    global fails
-    ok = want == got
-    print(("  ok: " if ok else "  FAIL: ") + name + ("" if ok else f" (want {want!r:.200}, got {got!r:.200})"))
-    fails += not ok
+from _check import want_got_parens_short as check, fails
 
 
 ios = fa.GALE_INDY_SUNDAY

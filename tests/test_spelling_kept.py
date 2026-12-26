@@ -11,18 +11,12 @@ os.chdir(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))
 from pathlib import Path
 import validate_annotations as v
 import validate_committed as vc
+from _check import detailed_got as check, fails
 
 
 def puzzle(solution="APERCU", **ann):
     return {"entries": [{"number": 22, "direction": "down", "solution": solution,
                          "annotation": {"definitions": [], **ann}}]}
-
-
-fails = 0
-def check(name, ok, got=""):
-    global fails
-    fails += not ok
-    print(("ok  " if ok else "FAIL"), name, "" if ok else got)
 
 
 real = vc.committed_entries
@@ -68,5 +62,5 @@ new = {"definitions": []}
 ap.keep_spelling(new, entry, puzzle("OTHER", spelling="OTHER'S")["entries"][0])
 check("another answer's spelling is not carried over", "spelling" not in new, new)
 if fails:
-    raise SystemExit(fails)
+    raise SystemExit(len(fails))
 print("all spelling-kept checks passed")

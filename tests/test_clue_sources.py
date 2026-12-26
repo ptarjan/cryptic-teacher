@@ -23,15 +23,7 @@ import puzzle_schema
 import shape_queue
 import validate_annotations as v
 import wordplay
-
-fails = 0
-
-
-def check(name, want, got):
-    global fails
-    ok = want == got
-    fails += not ok
-    print(("ok  " if ok else "FAIL"), name, "" if ok else f"want {want!r}, got {got!r}")
+from _check import want_got_args as check, fails
 
 
 def entry(n, text, solution):
@@ -192,5 +184,5 @@ finally:
 check("the run's view says where the clue is printed", True, "whole clue printed at 3-across" in annotate_check.view_line(e1, {}))
 
 if fails:
-    raise SystemExit(fails)
+    raise SystemExit(len(fails))
 print("all whole-clue source checks passed")

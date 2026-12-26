@@ -40,19 +40,10 @@ import puzzle_integrity as pi
 import quotes
 import series as series_meta
 import tempfile
+from _check import got_want_below as same, fails
 
 SLICE, SLICES = (int(x) for x in os.environ["CI_SLICE"].split("/"))
 tmp_dirs = []
-fails = 0
-
-
-def same(what, got, want):
-    global fails
-    if got == want:
-        print(f"  ok: {what}")
-    else:
-        print(f"  FAIL: {what}\n    want {want}\n    got  {got}")
-        fails += 1
 
 
 def cases():
@@ -337,6 +328,6 @@ same("the corpus's setters and dates are clean", grep('^CORPUS '), "CORPUS clean
 if fails:
     print("\n".join([l for l in out.splitlines()
                      if not re.match(r"(WROTE|REFUSED|DATES|ACQUIRED|ASTRAY|READ|ROWS|CORPUS) ", l)][:20]))
-    print(f"puzzle_invariants: {fails} check(s) failed")
+    print(f"puzzle_invariants: {len(fails)} check(s) failed")
     sys.exit(1)
 print("puzzle_invariants: all checks passed")

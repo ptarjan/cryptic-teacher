@@ -19,17 +19,7 @@ os.environ["HOME"] = _tmp  # before anything reads ~/.cache
 os.environ.update(CT_LOCAL_CONFIG="/nonexistent", CT_AUTO_RELOAD="0")
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 import edition_queue as eq
-
-fails = 0
-
-
-def check(what, want, got):
-    global fails
-    if want == got:
-        print(f"ok   {what}")
-    else:
-        fails += 1
-        print(f"FAIL {what}: expected {want!r}, got {got!r}")
+from _check import want_got_expected as check, fails
 
 
 FAR = "Gale Times page before 2014 refused for its clue columns, the strip right of the grid tried on it as a last window since"
@@ -77,5 +67,5 @@ check("a reason averaging 5/3 new asks a read stays a fill", True, eq.fills_gpu(
 for k in range(eq.ASK_REASONS_MAX + 5):
     eq.ask_yield_note(f"r{k}", 1)
 check("the file keeps at most ASK_REASONS_MAX reasons", eq.ASK_REASONS_MAX, len(eq.ask_yield_load(path)))
-print("fails:", fails)
+print("fails:", len(fails))
 sys.exit(1 if fails else 0)

@@ -6,17 +6,10 @@ import os
 import _path  # puts tools/ on sys.path
 
 import file_archive_org_puzzles as fa
+from _check import quiet_want_got as same, fails
 
 assert _path.__file__
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-fails = 0
-
-
-def same(label, want, got):
-    global fails
-    if want != got:
-        fails += 1
-        print(f"FAIL {label}: want {want!r}, got {got!r}")
 
 
 puzzle = {"entries": [{"number": 1, "direction": "across", "clue": {"enumeration": "4,5"}},
@@ -60,5 +53,5 @@ try:
 finally:
     fa.filed_state, fa.specific_fix_reason = real_state, real_fix
 
-print("full enums: all checks passed" if not fails else f"full enums: {fails} FAILED")
+print("full enums: all checks passed" if not fails else f"full enums: {len(fails)} FAILED")
 raise SystemExit(1 if fails else 0)

@@ -11,17 +11,7 @@ import sys
 
 import _path  # puts tools/ on sys.path
 import difficulty as D
-
-fails = 0
-
-
-def check(what, got, want):
-    global fails
-    if got == want:
-        print(f"ok   {what}")
-    else:
-        print(f"FAIL {what}: expected [{want}], got [{got}]")
-        fails += 1
+from _check import got_want_expected_brackets as check, fails
 
 
 rnd = random.Random(1)
@@ -49,4 +39,4 @@ check("too few stated times leaves the clue index",
 check("no comments leaves the clue index", D.blend("times-0", idx["times-0"], {}, cm), None)
 check("slower stated times rate the puzzle harder",
       D.blend("times-0", idx["times-0"], {"times-0": slow}, cm) > b["times-0"], True)
-sys.exit(fails)
+sys.exit(len(fails))

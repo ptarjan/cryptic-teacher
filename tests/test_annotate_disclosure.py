@@ -16,19 +16,10 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+from _check import got_want_below as same, fails
 
 REPO = Path(__file__).resolve().parent.parent
 os.chdir(REPO)
-fails = 0
-
-
-def same(name, got, want):
-    global fails
-    if got == want:
-        print(f"  ok: {name}")
-    else:
-        print(f"  FAIL: {name}\n    want {want}\n    got  {got}")
-        fails += 1
 
 
 def count(pattern, path, flags=0):
@@ -763,7 +754,7 @@ same("the prompt is the one place that says when the check runs: no task repeats
       count(r"including running 'python3 tools/annotate_check.py", "tools/prereset_backfill.sh"),
       count(r"including running 'python3 tools/annotate_check.py", "tools/daily_update.sh")), (True, "0", "0"))
 
-if fails > 0:
-    print(f"FAILED: {fails}")
+if len(fails) > 0:
+    print(f"FAILED: {len(fails)}")
     sys.exit(1)
 print("all passed")

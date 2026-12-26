@@ -8,12 +8,7 @@ import sys
 os.chdir(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
 
 import clue_preamble as cp
-
-fails = 0
-def check(name, ok, got=""):
-    global fails
-    fails += not ok
-    print(("ok  " if ok else "FAIL"), name, "" if ok else repr(got))
+from _check import detailed_repr as check, fails
 
 # (x0, y0, x1, y1, text) boxes, as the readers' windows hold them
 EN5 = [

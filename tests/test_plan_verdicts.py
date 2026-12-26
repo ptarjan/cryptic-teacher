@@ -26,15 +26,7 @@ os.environ.pop("CT_PLAN_VERDICTS", None)
 
 import plan_saved
 import plan_verdicts
-
-fails = 0
-def check(what, want, got):
-    global fails
-    if want == got:
-        print(f"ok   {what}")
-    else:
-        fails += 1
-        print(f"FAIL {what}: expected {want!r}, got {got!r}")
+from _check import want_got_expected as check, fails
 
 # --- the fakes: a tools tree with a data dir, a cache with a ledger, a registry of reasons, fa's functions
 TT = tmp / "tools"

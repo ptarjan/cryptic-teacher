@@ -6,12 +6,7 @@
 import _path  # puts tools/ on sys.path
 import os, subprocess, tempfile
 import git_ancestry
-
-fails = 0
-def check(name, ok):
-    global fails
-    print(("  ok: " if ok else "  FAIL: ") + name)
-    fails += not ok
+from _check import indented as check, fails
 
 def commit(d, name, when):
     env = {**os.environ, "GIT_AUTHOR_DATE": when, "GIT_COMMITTER_DATE": when,

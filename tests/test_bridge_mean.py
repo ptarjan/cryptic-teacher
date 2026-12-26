@@ -18,14 +18,7 @@ os.environ["CT_CLOUD_DIR"] = tempfile.mkdtemp()
 import cloud_burn
 import prereset_plan as P
 import token_prices
-
-fails = 0
-
-
-def check(name, ok):
-    global fails
-    print(("  ok: " if ok else "  FAIL: ") + name)
-    fails += not ok
+from _check import indented as check, fails
 
 
 R = 2.09 / 6.37  # points per run-hour, as in the planner's own cases

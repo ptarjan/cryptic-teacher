@@ -23,17 +23,7 @@ import corroborate
 import fetch_puzzle
 import puzzle_integrity
 from groups import entry_id
-
-fails = 0
-
-
-def check(name, got, want):
-    global fails
-    if got == want:
-        print(f"  ok: {name}")
-    else:
-        fails += 1
-        print(f"FAIL: {name}: got {got!r}, want {want!r}")
+from _check import got_want_colon as check, fails
 
 
 def light(n, d, sol, text, enum=None, group=None, x=0, y=0):

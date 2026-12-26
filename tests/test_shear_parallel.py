@@ -24,20 +24,10 @@ except ImportError:
 import ocr_parallel as P
 import shear_parallel as S
 import trove_solution_ocr as T
+from _check import want_got_brackets as check, fails
 
 P.CORES_DIR = Path(tempfile.mkdtemp()) / "ocr_cores"
 P._cores = lambda: P.RESERVE + 1 + 6  # six idle cores beside this one unit
-
-fails = 0
-
-
-def check(what, want, got):
-    global fails
-    if want == got:
-        print(f"ok   {what}")
-    else:
-        print(f"FAIL {what}: want [{want}] got [{got}]")
-        fails += 1
 
 
 def free_tokens():

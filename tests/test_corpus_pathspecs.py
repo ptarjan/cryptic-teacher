@@ -16,17 +16,7 @@ import _path  # puts tools/ on sys.path
 
 import puzzle_integrity
 import puzzle_paths
-
-fails = 0
-
-
-def check(what, want, got):
-    global fails
-    if want == got:
-        print("ok  ", what)
-    else:
-        fails += 1
-        print(f"FAIL {what}: expected {want!r}, got {got!r}")
+from _check import want_got_expected as check, fails
 
 
 for name, shim in [("cryptic-30085", True), ("12345", True), ("cryptic", False), ("times", False),

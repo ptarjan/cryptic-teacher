@@ -14,17 +14,7 @@ os.chdir(REPO)
 
 import fix_shape_notes as F
 import validate_annotations as V
-
-fails = 0
-
-
-def same(what, got, want):
-    global fails
-    if got == want:
-        print(f"  ok: {what}")
-    else:
-        print(f"  FAIL: {what}\n    want {want!r}\n    got  {got!r}")
-        fails += 1
+from _check import got_want_below_repr as same, fails
 
 
 def note(words, gives):

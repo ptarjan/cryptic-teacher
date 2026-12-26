@@ -9,13 +9,7 @@ os.chdir(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))
 
 import lesson_checks as L
 import validate_annotations as v
-
-fails = 0
-def check(name, want, got):
-    global fails
-    ok = want == got
-    fails += not ok
-    print(("ok  " if ok else "FAIL"), name, "" if ok else f"want {want!r}, got {got!r}")
+from _check import want_got_args as check, fails
 
 DD = {"definitions": [{"text": "a", "at": 0}, {"text": "b", "at": 2}]}
 check("an anagram of whole clue words filed as a double definition",
@@ -80,4 +74,4 @@ for solution, bare, now, spelling in (("KEEPONESSHIRTON", "15", "4,4,5,2", "KEEP
     R.entry_id = lambda e: e["id"]
     R.restore_word_breaks({"entries": [unsaid]})
     check(f"a restored break writes the spelling of {spelling}", spelling, unsaid["annotation"].get("spelling"))
-raise SystemExit(fails)
+raise SystemExit(len(fails))

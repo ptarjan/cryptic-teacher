@@ -19,15 +19,7 @@ import numpy as np
 from pathlib import Path
 import archive_org_jumbo as aj
 import trove_solution_ocr as so
-
-fails = 0
-def check(what, want, got):
-    global fails
-    if want == got:
-        print(f"ok   {what}")
-    else:
-        fails += 1
-        print(f"FAIL {what}: expected {want!r}, got {got!r}")
+from _check import want_got_expected as check, fails
 
 check("banner number", 174, aj.number(aj.TITLE.match("JUMBO CROSSWORD 174")))
 check("prize text number", 177, aj.number(aj.ENTRY.search(
@@ -138,5 +130,5 @@ with tempfile.NamedTemporaryFile(suffix=".png") as f:
 check("rows counted from their neighbours", [0, 1, 2, 4, 5],
       trove_grid.steps([0.0, 1.04, 2.1, 4.2, 5.25]))
 
-print("FAILS", fails)
+print("FAILS", len(fails))
 raise SystemExit(1 if fails else 0)

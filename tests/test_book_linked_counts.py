@@ -5,13 +5,7 @@
 import _path  # puts tools/ on sys.path
 import parse_penguin_book as ppb
 import light_spec
-
-failed = []
-
-
-def check(name, got, want):
-    if got != want:
-        failed.append(f"{name}: got {got!r}, want {want!r}")
+from _check import silent_noted_got_want as check, fails as failed
 
 
 chunks = ppb.segment_clues(["18 One in possession, the Commander upset copper (8)",

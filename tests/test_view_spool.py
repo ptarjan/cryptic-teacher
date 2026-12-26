@@ -15,14 +15,7 @@ os.chdir(Path(__file__).resolve().parent.parent)
 import _path  # puts tools/ on sys.path
 import code_reach
 import view_spool
-
-fails = 0
-
-
-def check(name, ok):
-    global fails
-    print(("  ok: " if ok else "  FAIL: ") + name)
-    fails += 0 if ok else 1
+from _check import indented as check, fails
 
 
 tmp = Path(tempfile.mkdtemp())

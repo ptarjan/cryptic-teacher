@@ -13,15 +13,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "tools"))
 import daily_due as due
-
-fails = 0
-
-
-def check(name, want, got):
-    global fails
-    if want != got:
-        fails += 1
-        print(f"FAIL {name}: want {want!r}, got {got!r}")
+from _check import quiet_want_got as check, fails
 
 
 def at(d, h, m=0):
@@ -76,6 +68,6 @@ for unit in due.DAILY:
           bool(step) and f"steps.{step.group(1)}.outcome != 'skipped'" in save)
 
 if fails:
-    print(f"{fails} failure(s)")
+    print(f"{len(fails)} failure(s)")
     sys.exit(1)
 print("ok")

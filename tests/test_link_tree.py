@@ -18,17 +18,11 @@ import _path  # puts tools/ on sys.path
 import link_tree
 import tree_sweep
 from json_merge import write_atomic
+from _check import got_want_wanted_line as check, fails
 
 for key, value in (("GIT_CONFIG_NOSYSTEM", "1"), ("GIT_CONFIG_GLOBAL", os.devnull), ("GIT_AUTHOR_NAME", "t"),
                    ("GIT_AUTHOR_EMAIL", "t@t"), ("GIT_COMMITTER_NAME", "t"), ("GIT_COMMITTER_EMAIL", "t@t")):
     os.environ[key] = value
-fails = []
-
-
-def check(what, got, want):
-    print(("ok   " if got == want else "FAIL ") + what + ("" if got == want else f": want {want!r}, got {got!r}"))
-    if got != want:
-        fails.append(what)
 
 
 def git(d, *args):

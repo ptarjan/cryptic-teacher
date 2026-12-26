@@ -14,17 +14,7 @@ import copy
 import groups
 import puzzle_integrity
 import repair_fetched
-
-fails = 0
-
-
-def check(name, got, want):
-    global fails
-    if got == want:
-        print(f"  ok: {name}")
-    else:
-        fails += 1
-        print(f"  FAIL: {name}\n    want {want!r}\n    got  {got!r}")
+from _check import got_want_below_repr as check, fails
 
 
 def entry(n, d, solution, text, enum=None, **more):
@@ -83,5 +73,5 @@ check("lights that begin another attested phrase are left", repair_fetched.self_
 fixed, notes = repair_fetched.mechanical(copy.deepcopy(puzzle()), repair_fetched.ARCHIVE_FILER)
 check("mechanical names it for an archive reading", fixed["entries"][0].get("selfClued"), ["6-down"])
 
-print(f"self_clue_tails: {'all checks passed' if not fails else f'{fails} FAILED'}")
+print(f"self_clue_tails: {'all checks passed' if not fails else f'{len(fails)} FAILED'}")
 raise SystemExit(1 if fails else 0)

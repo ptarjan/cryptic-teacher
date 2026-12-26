@@ -15,15 +15,7 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 import edition_queue as eq
 import file_archive_org_puzzles as fa
 import fix_reasons
-
-fails = 0
-
-
-def check(name, want, got):
-    global fails
-    ok = want == got
-    print(("  ok: " if ok else "  FAIL: ") + name + ("" if ok else f" (want {want!r:.200}, got {got!r:.200})"))
-    fails += not ok
+from _check import want_got_parens_short as check, fails
 
 
 with open(os.path.join(ROOT, "tests", "fixtures", "fix_reasons_frozen.json"), encoding="utf-8") as f:

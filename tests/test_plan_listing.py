@@ -17,15 +17,7 @@ import _path  # puts tools/ on sys.path
 
 import plan_listing
 import plan_verdicts
-
-fails = 0
-
-
-def check(what, want, got):
-    global fails
-    if want != got:
-        fails += 1
-        print(f"FAIL {what}: want {want!r}, got {got!r}")
+from _check import quiet_want_got as check, fails
 
 
 tmp = Path(tempfile.mkdtemp())

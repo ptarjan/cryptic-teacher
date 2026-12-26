@@ -9,14 +9,7 @@ import sys
 import file_trove_puzzles as ftp
 import reconstruct_grid as R
 from fetch_puzzle import read_puzzle_file, resolve_puzzle
-
-fails = []
-
-
-def check(name, ok, detail=""):
-    print(("ok   " if ok else "FAIL ") + name + (f" {detail}" if detail and not ok else ""))
-    if not ok:
-        fails.append(name)
+from _check import detailed_tail as check, fails
 
 
 puz = read_puzzle_file(resolve_puzzle("cyclops-278"))

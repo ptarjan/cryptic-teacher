@@ -10,17 +10,7 @@ import sys
 
 import _path  # puts tools/ on sys.path
 import repair_fetched as R
-
-fails = 0
-
-
-def same(name, got, want):
-    global fails
-    if got == want:
-        print(f"  ok: {name}")
-    else:
-        print(f"  FAIL: {name}\n    want {want}\n    got  {got}")
-        fails += 1
+from _check import got_want_below as same, fails
 
 
 def entry(leaf):
@@ -74,5 +64,5 @@ before = copy.deepcopy(e)
 same("near miss kept: charade with fields of its own would be left one-piece",
      (R.unpad_charades(e, puzzle), e == before), ([], True))
 
-print("repair_padding: all checks passed" if fails == 0 else f"repair_padding: {fails} FAILED")
+print("repair_padding: all checks passed" if len(fails) == 0 else f"repair_padding: {len(fails)} FAILED")
 sys.exit(1 if fails else 0)

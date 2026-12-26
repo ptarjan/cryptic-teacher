@@ -3,16 +3,9 @@ changed, and a row whose close-up found the band but could not ask the VLM is du
 import _path  # puts tools/ on sys.path
 
 import file_archive_org_puzzles as fa
+from _check import quiet_want_got as same, fails
 
 assert _path.__file__
-fails = 0
-
-
-def same(label, want, got):
-    global fails
-    if want != got:
-        fails += 1
-        print(f"FAIL {label}: want {want!r}, got {got!r}")
 
 
 for why in ("readings differ: Stirk / Stick", "holds a clue number and text: '24 Hours - time f'", "the same clue as 4-down",
@@ -33,5 +26,5 @@ same("a crop too small is not unasked", False, fa.closeup_unasked({"verdicts": [
 same("a filed verdict is not due", False, fa.closeup_unasked({"verdicts": [{**row["verdicts"][0], "unfiled": 0}]}))
 same("a refused page is not due", False, fa.closeup_unasked({"verdicts": [{**row["verdicts"][0], "refused": "x"}]}))
 same("no verdicts", False, fa.closeup_unasked({}))
-print("FAIL" if fails else "ok", fails)
+print("FAIL" if fails else "ok", len(fails))
 raise SystemExit(1 if fails else 0)

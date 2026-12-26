@@ -15,15 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import file_archive_org_puzzles as fa
 import fetch_puzzle
-
-fails = 0
-
-
-def check(name, want, got):
-    global fails
-    ok = want == got
-    print(("  ok: " if ok else "  FAIL: ") + name + ("" if ok else f" (want {want!r}, got {got!r})"))
-    fails += not ok
+from _check import want_got_parens as check, fails
 
 
 ANN = {"definitions": [{"text": "x", "at": 0}]}

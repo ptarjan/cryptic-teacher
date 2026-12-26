@@ -15,16 +15,7 @@ os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import _path  # puts tools/ on sys.path
 import nation_key as nk
 import ocr_clues
-
-fails = []
-
-
-def check(name, got, want):
-    if got == want:
-        print(f"  ok: {name}")
-    else:
-        fails.append(name)
-        print(f"FAIL: {name}: got {got!r}, want {want!r}")
+from _check import got_want_colon as check, fails
 
 
 PAGE = """THE NATION/June 10, 1968

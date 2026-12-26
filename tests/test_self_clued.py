@@ -21,17 +21,7 @@ import groups
 import puzzle_integrity
 import puzzle_schema
 import validate_annotations
-
-fails = 0
-
-
-def check(name, got, want):
-    global fails
-    if got == want:
-        print(f"  ok: {name}")
-    else:
-        fails += 1
-        print(f"  FAIL: {name}\n    want {want!r}\n    got  {got!r}")
+from _check import got_want_below_repr as check, fails
 
 
 def entry(n, d, x, y, solution, text, enum=None, **more):
@@ -111,5 +101,5 @@ puzzle_integrity.check_length(short, short["entries"], flags)
 check("the leader still counts the whole answer", any(f[2].startswith("1-across + 2-down + 3-across")
                                                      for f in flags if f[0] == "LENGTH"), True)
 
-print(f"self_clued: {'all checks passed' if not fails else f'{fails} FAILED'}")
+print(f"self_clued: {'all checks passed' if not fails else f'{len(fails)} FAILED'}")
 raise SystemExit(1 if fails else 0)

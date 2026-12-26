@@ -18,6 +18,7 @@ import sys
 import numpy as np
 from PIL import Image, ImageDraw
 import listener_grid as lg
+from _check import want_got_expected_str as check, fails
 
 ROWS = ("..r..b..#",
         "b...+....",
@@ -54,12 +55,8 @@ for (n, _), cells in sorted(lg.rg.light_cells(ROWS).items()):
     d.text((X0 + x * P + 6, Y0 + y * P + 5), str(n), fill=20)
 img = img.rotate(0.3, fillcolor=235)
 
-fails = 0
 grids = [g for g in lg.find_grids(np.asarray(img, dtype=np.uint8)) if g["rows"]]
-def check(what, want, got):
-    global fails
-    print(("ok   " if want == got else "FAIL ") + what + ("" if want == got else f": expected {want}, got {got}"))
-    fails += want != got
+
 check("one grid on the page", 1, len(grids))
 if grids:
     check("rows, blocks and bars read back", list(ROWS), grids[0]["rows"])

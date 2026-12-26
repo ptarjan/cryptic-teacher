@@ -11,13 +11,7 @@ os.chdir(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))
 import copy, json
 import annotation, wordplay, validate_annotations as v
 import flatten_anagram_fodder as F
-
-fails = 0
-def check(name, want, got):
-    global fails
-    ok = want == got
-    fails += not ok
-    print(("ok  " if ok else "FAIL"), name, "" if ok else f"want {want!r}, got {got!r}")
+from _check import want_got_args as check, fails
 
 CLUE = "Dreadfully slay with a cut, producing this?"
 t = wordplay.parse("ana<Dreadfully>([slay] + [a] + [cut])", CLUE)
@@ -81,4 +75,4 @@ check("the ratchet counts it under wordplay.anagramCharade", 1,
       v.count_backlog(warn)["wordplay.anagramCharade"])
 check("and refuses one more than a puzzle is allowed", 1,
       len(v.backlog_errors("x-1", warn, {"wordplay.anagramCharade": {}})))
-raise SystemExit(fails)
+raise SystemExit(len(fails))

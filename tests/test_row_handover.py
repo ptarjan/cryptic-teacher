@@ -12,15 +12,10 @@ cold before the reindex fills it.
 import re
 import sys
 from pathlib import Path
+from _check import silent_noted_what_got_want as check, fails
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = (ROOT / ".github/workflows/pages.yml").read_text(encoding="utf-8")
-fails = []
-
-
-def check(what, got, want):
-    if got != want:
-        fails.append(f"{what}: got {got!r}, want {want!r}")
 
 
 def step(name, job_start=0):
