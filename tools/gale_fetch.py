@@ -510,7 +510,7 @@ def plan(got, skip=SKIP, only=None):
     still fewer, each OTHERS paper's other_wanted; none a document in
     `got`, none Gale has no crossword for. None: not looked up yet (run
     looks it up). `only` (product codes): no other product's row, nor does one count
-    toward REPLAN."""
+    toward REPLAN, but an asked date marked urgent in REQUESTS."""
     import gale_inbox
     rows = gale_inbox.wanted()
     docs = gale_docs.load()
@@ -525,8 +525,9 @@ def plan(got, skip=SKIP, only=None):
     # Dates a room asked for (REQUESTS), first, filed or not: a row only where
     # the cache is missing or stale, or its document is not yet in `got`.
     # A tagged token (INDA/1995-01-01) is that product's, a Sunday in its Sunday paper (other_of).
+    urgent = set(urgent_rows())
     for prod, day in requested_rows():
-        take(want(prod, day, docs, got))
+        (out.extend if (prod, day) in urgent else take)(want(prod, day, docs, got))
     # The editions that print the answers to puzzles we hold unanswered (gale_solutions), whether or not
     # that date's own puzzle is filed: ahead of every generic backlog, so a solution is never waiting on one.
     take(solution_rows(got, docs))
@@ -588,7 +589,8 @@ def solution_rows(got, docs=None, prods=None, years=None):
 #: Dates a room wants fetched ahead of the queue, any whitespace between:
 #: a bare ISO date is the Times'; PROD/date (INDA/1995-01-01, the gale_docs
 #: cache-key form) another Gale product's (never rewritten here; a date with
-#: nothing to fetch costs nothing once looked up).
+#: nothing to fetch costs nothing once looked up). A leading "!" marks a date
+#: urgent: a run narrowed by --only fetches it too, whatever its product.
 REQUESTS = Path(os.path.expanduser("~/.cache/gale_inbox/requests.txt"))
 
 
@@ -616,7 +618,7 @@ def requested_rows(path=None):
     except OSError:
         return []
     seen, out = set(), []
-    for w in words:
+    for w in (word.lstrip("!") for word in words):
         if w not in seen:
             seen.add(w)
             prod, _, d = w.rpartition("/")
@@ -627,6 +629,17 @@ def requested_rows(path=None):
             except ValueError:
                 pass
     return out
+
+
+def urgent_rows(path=None):
+    """The REQUESTS rows marked urgent with a leading "!"."""
+    try:
+        words = (path or REQUESTS).read_text().split()
+    except OSError:
+        return []
+    marked = {w.lstrip("!") for w in words if w.startswith("!")}
+    return [(p, d) for p, d in requested_rows(path)
+            if f"{p}/{d.isoformat()}" in marked or p == "TTDA" and d.isoformat() in marked]
 
 
 def requested_days(path=None):

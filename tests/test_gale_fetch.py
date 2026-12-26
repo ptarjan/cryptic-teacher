@@ -480,6 +480,14 @@ gale_inbox.wanted = lambda: [(D(2001, 1, 2), "no-scan")]
 assert gf.plan(set(), 0) == [("TTDA", D(2001, 1, 2), None), ("TGRH", D(2000, 1, 4), None),
                              ("FTHA", D(2010, 1, 4), {"doc": "HS1"})], gf.plan(set(), 0)
 assert ("FTHA", D(2010, 1, 4), {"doc": "HS1"}) not in gf.plan({"HS1"}, 0)
+# --only drops other products' asked dates, but not one marked urgent with "!".
+gf.REQUESTS = Path(tempfile.mkdtemp()) / "requests.txt"
+gf.REQUESTS.write_text("INDA/1995-01-02 !INDA/1995-01-03\n")
+assert gf.requested_rows() == [("INDA", D(1995, 1, 2)), ("INDA", D(1995, 1, 3))]
+assert gf.urgent_rows() == [("INDA", D(1995, 1, 3))], gf.urgent_rows()
+assert gf.plan(set(), 0, {"TGRH"})[0] == ("INDA", D(1995, 1, 3), None), gf.plan(set(), 0, {"TGRH"})
+assert ("INDA", D(1995, 1, 2), None) not in gf.plan(set(), 0, {"TGRH"})
+gf.REQUESTS = Path("/nonexistent/requests.txt")
 # The Sunday papers' rows are not gated by the Times' backlog: they follow its
 # rows at once, whatever their number.
 gale_inbox.sunday_wanted = lambda prod: {"TGRH": [D(2000, 12, 31), D(2000, 12, 24)], "INDA": [D(2016, 12, 25)]}.get(prod, [])
