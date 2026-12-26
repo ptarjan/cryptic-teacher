@@ -56,10 +56,14 @@ def claude(prompt, model, effort, timeout=1800):
     # bridge's own claude variables gone.
     env = claude_call.env()
     with tempfile.TemporaryDirectory() as cwd:
-        r = subprocess.run(["claude", "-p", "--model", model, "--effort", effort,
-                            "--tools", "", "--no-session-persistence"],
-                           input=prompt, capture_output=True, text=True, cwd=cwd,
-                           env=env, timeout=timeout, check=False)
+        try:
+            r = subprocess.run(["claude", "-p", "--model", model, "--effort", effort,
+                                "--tools", "", "--no-session-persistence"],
+                               input=prompt, capture_output=True, text=True, cwd=cwd,
+                               env=env, timeout=timeout, check=False)
+        except subprocess.TimeoutExpired:
+            # failed_inputs.TRANSIENT reads these words.
+            raise RuntimeError(f"model call timed out: claude ({model}) gave no reply in {timeout}s") from None
     if r.returncode:
         raise RuntimeError(f"claude exited {r.returncode}: {r.stderr[-500:]}")
     return r.stdout
@@ -239,7 +243,7 @@ def main():
                 authored[e] = res
                 print(f"{e} {res['answer']}: {len(res['final'])} valid, "
                       f"{res['dropped']} dropped", flush=True)
-            except (RuntimeError, ValueError, OSError, subprocess.TimeoutExpired) as err:
+            except (RuntimeError, ValueError, OSError) as err:
                 failed.append(e)
                 print(f"{e}: author failed: {err}", flush=True)
     if failed or any(not r["final"] for r in authored.values()):

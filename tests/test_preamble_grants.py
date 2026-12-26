@@ -2,12 +2,17 @@
 # preambleGrants: what a preamble lets its clues leave out, to which clues, in whose words
 # (tools/preamble_grants.py), who may write it, and how a new one is read (tools/read_preamble.py).
 import _path  # puts tools/ on sys.path
+import contextlib
 import copy
+import io
+import subprocess
 import sys
 from pathlib import Path
+from unittest import mock
 
 import apply_annotations
 import apply_solution
+import claude_call
 import fetch_puzzle
 import preamble_grants as G
 import puzzle_integrity
@@ -243,5 +248,23 @@ with tempfile.TemporaryDirectory() as tmp:
     held_already = puzzle(grants=[HOMOPHONE], preamble=SOUND)
     same("a grant already held is nothing new",
          read_preamble.reread(held_already, asked_for, "x", reader(HOMOPHONE), mark), None)
+
+
+# A model call out of time is one line and exit 1, not a traceback.
+def out_of_time(cmd, **kwargs):
+    raise subprocess.TimeoutExpired(cmd, kwargs["timeout"])
+
+
+unread = {k: v for k, v in puzzle().items() if k != "preambleGrants"}
+said = io.StringIO()
+with mock.patch.object(subprocess, "run", out_of_time), \
+        mock.patch.object(claude_call, "env", lambda: {}), \
+        mock.patch.object(read_preamble.puzzle_paths, "find", lambda pid: Path(f"{pid}.json")), \
+        mock.patch.object(read_preamble, "read_puzzle_file", lambda path: unread), \
+        mock.patch.object(sys, "argv", ["read_preamble.py", "ct-1", "--model", "opus"]), \
+        contextlib.redirect_stderr(said):
+    code = read_preamble.main()
+same("a timed-out reading fails in one line", [code, said.getvalue()],
+     [1, "read_preamble: ct-1: model call timed out: claude (opus) gave no reply in 600s\n"])
 
 sys.exit(1 if fails else 0)
