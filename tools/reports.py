@@ -37,10 +37,10 @@ import datetime
 import json
 import os
 import re
-import subprocess
 import sys
 from pathlib import Path
 
+import gitio
 import kv
 
 PREFIX = "r:"
@@ -50,13 +50,7 @@ def done_file():
     """The dealt-with list, one for every worktree: beside the shared .git."""
     if os.environ.get("REPORTS_DONE_FILE"):
         return Path(os.environ["REPORTS_DONE_FILE"])
-    main = os.environ.get("CT_MAIN_CHECKOUT")
-    if not main:
-        git = subprocess.run(["git", "rev-parse", "--path-format=absolute", "--git-common-dir"],
-                             cwd=Path(__file__).resolve().parent, check=True,
-                             capture_output=True, text=True).stdout.strip()
-        main = Path(git).parent
-    return Path(main) / ".reports_done"
+    return gitio.live_checkout(strict=True) / ".reports_done"
 
 
 def done_keys():

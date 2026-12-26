@@ -21,12 +21,14 @@ import subprocess
 from concurrent.futures import ThreadPoolExecutor
 import sys
 
+import gitio
+
 #: The pages.yml step that runs only once a deploy landed. A deploy attempt that timed out shows as a success too.
 LIVE_STEP = "Site is live"
 
 
 def gh(path):
-    out = subprocess.run(["gh", "api", path], capture_output=True, text=True, timeout=60)
+    out = gitio.gh(["api", path], timeout=60)
     if out.returncode:
         raise RuntimeError(f"gh api {path}: {out.stderr.strip()[:300]}")
     return json.loads(out.stdout)

@@ -57,6 +57,7 @@ import zipfile
 from pathlib import Path
 
 import downloads
+import gitio
 import media_manifest
 
 REPO = "ptarjan/cryptic-teacher"
@@ -151,27 +152,16 @@ def gh(*args, out=None, delays=(5, 20), timeout=API_TIMEOUT):
     """`gh api` output as text (or streamed to the file object `out`). Transient network
     failures, and a call that hangs past `timeout` seconds, are retried after each of
     `delays` seconds."""
-    for attempt in range(len(delays) + 1):
-        if out is not None and attempt:
-            out.seek(0)
-            out.truncate()
-        try:
-            r = subprocess.run(["gh", "api", *args], stdout=out or subprocess.PIPE, stderr=subprocess.PIPE,
-                               text=out is None, timeout=timeout, check=False)
-        except subprocess.TimeoutExpired:
-            if attempt < len(delays):
-                time.sleep(delays[attempt])
-                continue
-            raise RuntimeError(f"gh api {' '.join(args)}: no answer in {timeout}s, {attempt + 1} tries")
-        if not r.returncode:
-            return r.stdout
-        err = r.stderr if isinstance(r.stderr, str) else (r.stderr or b"").decode("utf-8", "replace")
-        if attempt < len(delays) and TRANSIENT.search(err):
-            time.sleep(delays[attempt])
-            continue
-        if RATE_LIMIT.search(err):
-            raise RateLimited(f"gh api {' '.join(args)}: {err[-300:]}")
-        raise RuntimeError(f"gh api {' '.join(args)}: {r.stderr[-300:] if r.stderr else b''}")
+    try:
+        r = gitio.gh(["api", *args], delays, TRANSIENT, stdout=out or subprocess.PIPE, text=out is None, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        raise RuntimeError(f"gh api {' '.join(args)}: no answer in {timeout}s, {len(delays) + 1} tries")
+    if not r.returncode:
+        return r.stdout
+    err = r.stderr if isinstance(r.stderr, str) else (r.stderr or b"").decode("utf-8", "replace")
+    if RATE_LIMIT.search(err):
+        raise RateLimited(f"gh api {' '.join(args)}: {err[-300:]}")
+    raise RuntimeError(f"gh api {' '.join(args)}: {r.stderr[-300:] if r.stderr else b''}")
 
 
 #: workflow -> {run key: run id} of the completed runs listed this sync that were not yet handled.

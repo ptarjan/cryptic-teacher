@@ -30,12 +30,12 @@ The dependencies, all here:
 import json
 import os
 import re
-import subprocess
 import sys
 import time
 from pathlib import Path
 
 import footprint
+import gitio
 from unit_queue import STATE, Unit, main_checkout
 
 TOOLS = Path(__file__).resolve().parent
@@ -370,8 +370,7 @@ def write_up(text):
 
 
 def git(*args):
-    run = subprocess.run(["git", *args], capture_output=True, text=True, check=False)
-    return run.stdout if run.returncode == 0 else ""
+    return gitio.out(*args, check=False) or ""
 
 
 def record_keyed():
@@ -391,22 +390,8 @@ def record_keyed():
 
 
 def blobs(specs):
-    """The text of each `<rev>:<path>` in specs, None where it does not exist:
-    one `git cat-file --batch` for the lot, not a process per file."""
-    run = subprocess.run(["git", "cat-file", "--batch"], input="".join(s + "\n" for s in specs).encode(),
-                         capture_output=True, check=False)
-    out, i, texts = run.stdout, 0, []
-    for _ in specs:
-        end = out.index(b"\n", i)
-        head = out[i:end].split()
-        if len(head) != 3:  # "<spec> missing"
-            texts.append(None)
-            i = end + 1
-            continue
-        size = int(head[2])
-        texts.append(out[end + 1:end + 1 + size].decode("utf-8", "replace"))
-        i = end + 1 + size + 1
-    return texts
+    """The text of each `<rev>:<path>` in specs, None where it does not exist."""
+    return [None if b is None else b.decode("utf-8", "replace") for b in gitio.blobs(specs)]
 
 
 def scan_keyed(ref="origin/master"):
@@ -425,7 +410,7 @@ def scan_keyed(ref="origin/master"):
     except FileNotFoundError:
         last = ""
     rows = []
-    if last and last != head and subprocess.run(["git", "merge-base", "--is-ancestor", last, head],
+    if last and last != head and gitio.run("merge-base", "--is-ancestor", last, head,
                                                 capture_output=True, check=False).returncode == 0:
         paths = git("diff", "--name-only", "--diff-filter=M", last, head, "--", "puzzles/*.json").split()
         texts = blobs([f"{rev}:{p}" for p in paths for rev in (last, head)])

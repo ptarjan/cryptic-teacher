@@ -51,6 +51,7 @@ import sys
 import time
 import zlib
 
+import gitio
 import lean_tables
 import token_prices
 import wake_room
@@ -78,7 +79,7 @@ def validator_source():
 
 # The scheduled run executes in a worktree (tools/annotate_audit.sh); what it
 # last told the room lives in the main checkout so it survives the worktree.
-STATE_DIR = pathlib.Path(os.environ.get("CT_MAIN_CHECKOUT", REPO)) / ".annotate_audit"
+STATE_DIR = gitio.live_checkout(REPO) / ".annotate_audit"
 ROOM = os.environ.get("HOUSEHOLD_ROOM", "cryptic-crosswords")
 
 # Priced by the session's own model id (token_prices), so runs with no .effort ("fable/?") cost the same.

@@ -221,7 +221,7 @@ jobs:
             rm -f .git/shallow.lock; sleep 3
           done
           # What starts the restores, ahead of the rest.
-          git checkout -q refs/remotes/origin/master -- .github tools/cache_bg.sh tools/bg_job.sh tools/cache_tar.sh tools/ci_shards.js tools/arm_chrome.sh tools/part_checkout.py
+          git checkout -q refs/remotes/origin/master -- .github tools/cache_bg.sh tools/bg_job.sh tools/cache_tar.sh tools/ci_shards.js tools/arm_chrome.sh tools/part_checkout.py tools/gitio.py
       # Each puzzle file's schema verdict by its content (row_cache): a push checks what it changed. The integrity
       # check's two stores: the cross-puzzle facts, which check.yml reads too, and each puzzle's own findings. The
       # index's rows, and the index `tests-passed` builds without the puzzle files, which is held to one built here.

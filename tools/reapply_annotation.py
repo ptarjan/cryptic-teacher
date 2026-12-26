@@ -43,12 +43,11 @@ import subprocess
 import sys
 import tempfile
 
+import gitio
 import json_merge
 
 
-def git(*args, stdin=None, env=None):
-    return subprocess.run(("git",) + args, input=stdin, capture_output=True,
-                          text=True, check=True, env=env).stdout
+git = gitio.out
 
 
 def blob(rev, path):
@@ -110,7 +109,7 @@ def with_files(tree, rewrites):
         env = {**os.environ, "GIT_INDEX_FILE": os.path.join(tmp, "index")}
         git("read-tree", tree, env=env)
         for path, text in rewrites.items():
-            sha = git("hash-object", "-w", "--stdin", stdin=text).strip()
+            sha = git("hash-object", "-w", "--stdin", input=text).strip()
             git("update-index", "--cacheinfo", f"100644,{sha},{path}", env=env)
         return git("write-tree", env=env).strip()
 

@@ -56,6 +56,7 @@ from pathlib import Path
 
 import batch_hold
 import footprint
+import gitio
 import mem_gate
 from unit_more import backlog_left as backlog_left
 
@@ -109,11 +110,7 @@ def queue_module(name):
 
 def main_checkout():
     """The checkout every tree shares state with (its logs, the tree leases)."""
-    if os.environ.get("CT_MAIN_CHECKOUT"):
-        return Path(os.environ["CT_MAIN_CHECKOUT"])
-    common = subprocess.run(["git", "-C", str(TOOLS), "rev-parse", "--path-format=absolute", "--git-common-dir"],
-                            capture_output=True, text=True, check=True).stdout.strip()
-    return Path(common).parent
+    return gitio.live_checkout(strict=True)
 
 
 def lock_path(queue, key):

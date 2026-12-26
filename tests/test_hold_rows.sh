@@ -9,7 +9,7 @@ export HOME="$tmp/home"; mkdir -p "$HOME"
 git config --global user.email t@example.com; git config --global user.name t
 git config --global init.defaultBranch master
 R="$tmp/repo"; git init -q "$R"; mkdir -p "$R/tools/data/source_clue_wrong" "$R/puzzles"
-cp tools/hold_rows_without_file.py tools/json_merge.py tools/sharded_table.py tools/unstage_unparsable.sh "$R/tools/"
+cp tools/hold_rows_without_file.py tools/gitio.py tools/json_merge.py tools/sharded_table.py tools/unstage_unparsable.sh "$R/tools/"
 # stubs for the two checks the real tool reuses: a puzzle file is {"light": "clue text"}
 cat >"$R/tools/discard_clue_rows.py" <<'EOF'
 import json, subprocess

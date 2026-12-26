@@ -24,10 +24,10 @@ current() turns the rows into {old id: the id its puzzle has now}.
 """
 import json
 import re
-import subprocess
 import sys
 from pathlib import Path
 
+import gitio
 import gitlog_cache
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -39,8 +39,7 @@ README = ("Every puzzle id renamed: {old id: new id}. Written by "
 
 
 def _git(root, *args):
-    out = subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True,
-                         check=False)
+    out = gitio.run(*args, repo=root)
     if out.returncode != 0:
         raise SystemExit(f"git {' '.join(args[:4])} in {root} failed "
                          f"({out.returncode}): {out.stderr.strip()}")
