@@ -1361,7 +1361,10 @@ def cmd_collect(a):
     if a.warm:
         return cmd_collect_warm(a)
     import file_archive_org_puzzles as fa
+    import edition_commit  # noqa: F401 -- these two before any guard, as in a queue's unit: importing scan_queue
     import laptop_hold
+    import local_mirror
+    import scan_queue  # noqa: F401 -- looks for files the copy need not hold (the old Trove ledger)
     root = batch_dir(a.share)
     results = Path(a.results or root / "out")
     state = Path(a.state)
@@ -1403,8 +1406,15 @@ def cmd_collect(a):
             if a.strict:
                 counts["refused"] = counts.get("refused", 0) + 1
                 continue
-        outcome = collect_one(a, fa, header, payload, pending)
-        print(f"{key}: {outcome}")
+        # Filed as the queue's unit is (local_mirror.run): a page the PC copy does not hold yet (a neighbour a late titler opens)
+        # is asked of the copier and this answer left pending, the next filed; one still waited for is not tried again.
+        unit = {"kind": pending["kind"], "paper": pending["paper"], "rel": pending["rel"]}
+        need = next(iter(local_mirror.unmet(unit)), None)
+        if need is None:
+            outcome, need = local_mirror.run(unit, lambda: collect_one(a, fa, header, payload, pending))
+        if need is not None:
+            outcome = f"later: waits for {need}"
+        print(f"{key}: {outcome}", flush=True)
         counts[outcome.split(":")[0]] = counts.get(outcome.split(":")[0], 0) + 1
         if not outcome.startswith("later") and not (a.compare or pending.get("compare")):
             write_atomic(done, json.dumps({"outcome": outcome, "at": time.time(), "sha1": header["sha1"]}).encode())

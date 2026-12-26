@@ -592,17 +592,13 @@ def unit_main(spec):
     self_deadline(spec.get("limit"))
     unit = spec["unit"]
     import local_mirror
-    local_mirror.guard()
-    try:
-        status = unit_status(unit, lambda: run_unit(unit, Path(spec["cache"]), spec["puzzles"] and Path(spec["puzzles"]),
-                                                    scan_queue.when(spec["reread"])))
-        local_mirror.check()
+    status, need = local_mirror.run(unit, lambda: unit_status(unit, lambda: run_unit(
+        unit, Path(spec["cache"]), spec["puzzles"] and Path(spec["puzzles"]), scan_queue.when(spec["reread"]))))
+    if need is None:
         return status
-    except local_mirror.NotCopied as e:
-        local_mirror.want(unit, *e.args)
-        print(f"{unit['kind']} {unit['rel']}: waits for the copy of {e.args[0]}", file=sys.stderr, flush=True)  # log() comes later in this file
-        import edition_commit
-        return edition_commit.EXITS["deferred"]
+    print(f"{unit['kind']} {unit['rel']}: waits for the copy of {need}", file=sys.stderr, flush=True)  # log() comes later in this file
+    import edition_commit
+    return edition_commit.EXITS["deferred"]
 
 
 def load_reach(names, reach):
