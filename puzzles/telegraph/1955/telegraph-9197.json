@@ -15,8 +15,77 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-26",
+  "check": "36 entries, 60 crossings, 0 conflicts, agrees with the 24 answers the paper printed",
+  "printed": {
+   "1-down": "MELODRAMA",
+   "2-down": "DEBACLE",
+   "3-down": "LILY",
+   "4-across": "TRUMPETER",
+   "4-down": "TRACTOR",
+   "5-down": "UPSTART",
+   "6-down": "PEAK",
+   "7-down": "TALKOUT",
+   "9-across": "LOBELIA",
+   "10-across": "SHALLOW",
+   "11-across": "DACE",
+   "14-down": "GIANT",
+   "16-across": "ATELIER",
+   "17-across": "TWISTED",
+   "18-down": "DESIGNATE",
+   "19-across": "ANDANTE",
+   "20-down": "DRESSER",
+   "22-across": "FRANCIS",
+   "22-down": "FRAGILE",
+   "23-down": "CENTAUR",
+   "26-across": "SNUG",
+   "28-down": "ODIN",
+   "29-across": "ROSSINI",
+   "30-across": "INDIANA"
+  },
+  "looked": {
+   "13-across": {
+    "answer": "PONY",
+    "sure": 98,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "ENGLISH",
+    "sure": 97,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "PEEL",
+    "sure": 99,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "PORCH",
+    "sure": 97,
+    "flag": false
+   },
+   "27-down": {
+    "answer": "WINE",
+    "sure": 95,
+    "flag": false
+   },
+   "31-across": {
+    "answer": "HORSESHOE",
+    "sure": 98,
+    "flag": false
+   },
+   "32-across": {
+    "answer": "NURSE",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +98,12 @@
    "clue": {
     "text": "Fashion started by one skilled in medicine",
     "enumeration": "5"
+   },
+   "solution": "MODEL",
+   "annotationWithheld": {
+    "why": "'Fashion started by one skilled in medicine': the medical officer gives only the opening MO of MODEL; no clue word gives the remaining letters DEL.",
+    "clue": "Fashion started by one skilled in medicine",
+    "answer": "MODEL"
    }
   },
   {
@@ -43,7 +118,56 @@
     "text": "Do actors give sound mature performances In it?",
     "enumeration": "9"
    },
-   "solution": "MELODRAMA"
+   "solution": "MELODRAMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Do actors give sound mature performances In it?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "MELO",
+       "indicators": [
+        {
+         "text": "sound",
+         "at": 15,
+         "note": "sound tells you to take a word as it is heard, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "mature",
+         "at": 21,
+         "gives": "MELLOW",
+         "note": "mellow means mature, softened by age"
+        }
+       ]
+      },
+      {
+       "words": "performances",
+       "at": 28,
+       "gives": "DRAMA",
+       "note": "drama is theatrical performance"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A sceptic asks whether actors do serious, grown-up work in a certain kind of show.",
+     "walkthrough": "'Sound' looks like praise for the acting; it points to the ear. The whole question also describes a kind of play known for anything but restraint.",
+     "definitionFit": "This is a sensational, overacted kind of play, so one may well ask whether its performances are ever sound and mature."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sound"
+    }
+   }
   },
   {
    "number": 2,
@@ -57,7 +181,65 @@
     "text": "What's the result of turning the bed and shaking Alec?",
     "enumeration": "7"
    },
-   "solution": "DEBACLE"
+   "solution": "DEBACLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What's the result",
+      "at": 0,
+      "note": "the wording is loose: it asks for an outcome, here a disastrous one"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turning",
+         "at": 21,
+         "note": "turning something round makes it face the other way, so it is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the bed",
+         "at": 29,
+         "gives": "BED",
+         "note": "the bed gives its own three letters"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "shaking",
+         "at": 41,
+         "note": "shaking something jumbles what is in it, so letters are thrown into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Alec",
+         "at": 49
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tips up a mattress and rattles poor Alec awake, and we ask what comes of it.",
+     "walkthrough": "The definition is loose: it asks for an outcome and leaves you to see that the outcome is a disastrous one.",
+     "definitionFit": "Such a fiasco is the kind of disastrous outcome that rough treatment of bed and sleeper might bring."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "shaking"
+    }
+   }
   },
   {
    "number": 3,
@@ -71,7 +253,34 @@
     "text": "Elaine was such a maid",
     "enumeration": "4"
    },
-   "solution": "LILY"
+   "solution": "LILY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Elaine was such a maid",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Elaine was such a maid",
+       "at": 0,
+       "note": "in Tennyson's Arthurian poem, Elaine of Astolat is called a maid of a certain white flower"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl called Elaine once worked as a servant.",
+     "walkthrough": "This is a quotation to be recalled: Tennyson's 'Lancelot and Elaine' opens with Elaine the fair and names the flower that describes her as a maid of Astolat.",
+     "definitionFit": "Tennyson calls Elaine by this flower's name, a sign of her pale purity, before the word 'maid'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "maid"
+    }
+   }
   },
   {
    "number": 4,
@@ -85,7 +294,35 @@
     "text": "Might this swan accompany a swan song?",
     "enumeration": "9"
    },
-   "solution": "TRUMPETER"
+   "solution": "TRUMPETER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Might this swan accompany a swan song?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Might this swan accompany a swan song",
+       "at": 0,
+       "note": "a large North American swan is named after a brass player, who could back a singer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One swan might provide the backing music while another sings its last.",
+     "walkthrough": "'Accompany' means play along with a singer; the bird is a species named for its brassy call.",
+     "definitionFit": "This is a North American swan, and also a brass player who could provide the music for a singer."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "accompany"
+    }
+   }
   },
   {
    "number": 4,
@@ -99,7 +336,39 @@
     "text": "A stretch of land or what is used on it",
     "enumeration": "7"
    },
-   "solution": "TRACTOR"
+   "solution": "TRACTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "what is used on it",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A stretch of land",
+       "at": 0,
+       "gives": "TRACT",
+       "note": "a tract is an expanse of land"
+      },
+      {
+       "words": "or",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The clue seems to offer a choice between an area of ground and something employed there.",
+     "walkthrough": "'Or' looks like the join between two definitions, but it supplies letters of its own.",
+     "definitionFit": "The farm vehicle is a machine used on a stretch of land, for ploughing and hauling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "or"
+    }
+   }
   },
   {
    "number": 5,
@@ -113,7 +382,51 @@
     "text": "Sudden riser puts another interpretation on skill",
     "enumeration": "7"
    },
-   "solution": "UPSTART"
+   "solution": "UPSTART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sudden riser",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "another interpretation on",
+         "at": 18,
+         "note": "another interpretation is a different reading, so the same letters are read in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "puts",
+         "at": 13
+        }
+       ]
+      },
+      {
+       "words": "skill",
+       "at": 44,
+       "gives": "ART",
+       "note": "art can mean skill, as in the art of conversation"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who leaps up offers a fresh view of what ability means.",
+     "walkthrough": "'Puts' looks like the verb of the sentence, but it is the raw material for the rearrangement.",
+     "definitionFit": "Someone who has risen abruptly to wealth or power is called this, usually with disdain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "puts"
+    }
+   }
   },
   {
    "number": 6,
@@ -127,7 +440,39 @@
     "text": "In Europe a kingdom is at the top",
     "enumeration": "4"
    },
-   "solution": "PEAK"
+   "solution": "PEAK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "at the top",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in says to look inside the words that come next, where a run of letters is waiting"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Europe a kingdom",
+       "at": 3
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One European monarchy leads all the others.",
+     "definitionFit": "Peak performance or peak condition is performance or condition at its highest point."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "In"
+    }
+   }
   },
   {
    "number": 7,
@@ -147,7 +492,35 @@
      }
     ]
    },
-   "solution": "TALKOUT"
+   "solution": "TALKOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What some clock-watcher may do to get rid of Bill",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What some clock-watcher may do to get rid of Bill",
+       "at": 0,
+       "note": "Bill is proposed legislation, and the person watching the clock is an MP speaking until time runs out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bored office worker wants a tiresome man called Bill to go away.",
+     "walkthrough": "In the British Parliament a bill can be killed if an opponent keeps speaking until the time allotted for the debate has gone.",
+     "definitionFit": "An MP blocks proposed legislation by speaking until the debate's time expires, so watching the clock matters."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bill"
+    }
+   }
   },
   {
    "number": 8,
@@ -160,6 +533,12 @@
    "clue": {
     "text": "Disorderly, so naturally starts with a disturbance",
     "enumeration": "5"
+   },
+   "solution": "ROWDY",
+   "annotationWithheld": {
+    "why": "'Disorderly, so naturally starts with a disturbance': the disturbance gives only the opening ROW of ROWDY; no clue word gives the remaining letters DY.",
+    "clue": "Disorderly, so naturally starts with a disturbance",
+    "answer": "ROWDY"
    }
   },
   {
@@ -174,7 +553,42 @@
     "text": "Toss the essayist a plant",
     "enumeration": "7"
    },
-   "solution": "LOBELIA"
+   "solution": "LOBELIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a plant",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Toss",
+       "at": 0,
+       "gives": "LOB",
+       "note": "to lob is to toss something in a high arc"
+      },
+      {
+       "words": "the essayist",
+       "at": 5,
+       "gives": "ELIA",
+       "note": "Elia was the pen name of the English essayist Charles Lamb"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is told to throw a piece of greenery to a writer.",
+     "walkthrough": "Charles Lamb published his 'Essays of Elia' in the 1820s, and crosswords have leaned on the pen name ever since.",
+     "definitionFit": "It is a garden flower, often blue, popular in borders and hanging baskets."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Toss"
+    }
+   }
   },
   {
    "number": 10,
@@ -188,7 +602,47 @@
     "text": "The whole amount is put in the pageant but not very deep",
     "enumeration": "7"
    },
-   "solution": "SHALLOW"
+   "solution": "SHALLOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not very deep",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is put in",
+       "at": 17,
+       "note": "being put in something means going inside it, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the pageant",
+       "at": 27,
+       "gives": "SHOW",
+       "note": "a pageant is a spectacular show"
+      },
+      {
+       "words": "The whole amount",
+       "at": 0,
+       "gives": "ALL",
+       "note": "all is the whole amount of something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Every penny goes into a spectacle that turns out to have little substance.",
+     "definitionFit": "Water of little depth is described this way, as is a person without serious thoughts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "deep"
+    }
+   }
   },
   {
    "number": 11,
@@ -202,7 +656,12 @@
     "text": "Fish, mostly in one spot",
     "enumeration": "4"
    },
-   "solution": "DACE"
+   "solution": "DACE",
+   "annotationWithheld": {
+    "why": "'Fish, mostly in one spot': one spot gives ACE, which is most of DACE, but no clue word gives the D.",
+    "clue": "Fish, mostly in one spot",
+    "answer": "DACE"
+   }
   },
   {
    "number": 12,
@@ -215,6 +674,41 @@
    "clue": {
     "text": "This creature can make toast",
     "enumeration": "5"
+   },
+   "solution": "STOAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This creature",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "can make",
+       "at": 14,
+       "note": "can make says the letters are able to form something else when put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "toast",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An animal turns out to be handy at preparing breakfast.",
+     "walkthrough": "'Make toast' sounds like cooking, but the creature is made from the word itself.",
+     "definitionFit": "It is a small, slender carnivorous mammal related to the weasel, known as ermine in its white winter coat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "toast"
+    }
    }
   },
   {
@@ -228,6 +722,29 @@
    "clue": {
     "text": "25 horse",
     "enumeration": "4"
+   },
+   "solution": "PONY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "25",
+      "at": 0,
+      "meaning": "in British betting slang, the word for twenty-five pounds"
+     },
+     {
+      "text": "horse",
+      "at": 3,
+      "meaning": "a small breed of horse, such as a Shetland"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The number looks like a reference to another clue, 25 across, but it is a sum of money: British gamblers have a slang name for £25.",
+     "definitionFit": "It is slang for twenty-five pounds, and also a small equine that children often learn to ride on."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "25"
+    }
    }
   },
   {
@@ -242,7 +759,41 @@
     "text": "It's monstrous to take gin at sixes and sevens!",
     "enumeration": "5"
    },
-   "solution": "GIANT"
+   "solution": "GIANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's monstrous",
+      "at": 0,
+      "note": "monstrous here means of enormous size"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "sixes and sevens",
+       "at": 30,
+       "note": "to be at sixes and sevens is to be in confusion, so letters are thrown into disorder"
+      }
+     ],
+     "parts": [
+      {
+       "words": "gin at",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Drinking spirits in a state of confusion is an outrage.",
+     "walkthrough": "'Monstrous' reads as moral outrage, but here it is about size. The 'at' of 'at sixes and sevens' belongs with the drink.",
+     "definitionFit": "Monstrous can mean enormous, and a creature of enormous size is a monster of folklore."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "monstrous"
+    }
+   }
   },
   {
    "number": 15,
@@ -255,6 +806,43 @@
    "clue": {
     "text": "This wealthy fellow makes the girls scatter",
     "enumeration": "5"
+   },
+   "solution": "MIDAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This wealthy fellow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "scatter",
+       "at": 36,
+       "note": "to scatter things is to send them in all directions, so letters end up in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the girls",
+       "at": 26,
+       "gives": "MAIDS",
+       "note": "maids is an old word for girls"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rich man walks in and the young women all run away.",
+     "walkthrough": "The girls must first be swapped for another word for them, and it is that word which is rearranged.",
+     "definitionFit": "He was the legendary king of Phrygia whose touch turned everything to gold."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "scatter"
+    }
    }
   },
   {
@@ -269,7 +857,46 @@
     "text": "A workroom that is later modified",
     "enumeration": "7"
    },
-   "solution": "ATELIER"
+   "solution": "ATELIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A workroom",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "modified",
+       "at": 25,
+       "note": "modified means altered, so the letters are changed round into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "that is",
+       "at": 11,
+       "gives": "IE",
+       "note": "i.e., short for the Latin id est, means that is"
+      },
+      {
+       "words": "later",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A room for working in gets altered at some point afterwards.",
+     "walkthrough": "'That is' reads as part of the sentence, but it stands for its Latin abbreviation.",
+     "definitionFit": "It is an artist's or designer's studio, a word borrowed from French."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "that"
+    }
+   }
   },
   {
    "number": 17,
@@ -283,7 +910,49 @@
     "text": "Distorted Oliver and little Edward",
     "enumeration": "7"
    },
-   "solution": "TWISTED"
+   "solution": "TWISTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Distorted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "and",
+       "at": 17,
+       "note": "and simply adds the next piece on to the one before"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Oliver",
+       "at": 10,
+       "gives": "TWIST",
+       "note": "Oliver Twist is the workhouse boy in Dickens's novel"
+      },
+      {
+       "words": "little Edward",
+       "at": 21,
+       "gives": "ED",
+       "note": "Ed is a short form of the name Edward"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two boys, Oliver and young Edward, have been bent out of shape.",
+     "walkthrough": "'Distorted' looks like an anagram signal at work on Oliver, but it is the definition; Oliver just needs his surname.",
+     "definitionFit": "Something bent or wrenched out of its natural shape has been distorted."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Distorted"
+    }
+   }
   },
   {
    "number": 18,
@@ -297,7 +966,40 @@
     "text": "Particularise the pattern consumed",
     "enumeration": "9"
    },
-   "solution": "DESIGNATE"
+   "solution": "DESIGNATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Particularise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the pattern",
+       "at": 14,
+       "gives": "DESIGN",
+       "note": "a design is a pattern, as on wallpaper"
+      },
+      {
+       "words": "consumed",
+       "at": 26,
+       "gives": "ATE",
+       "note": "ate means consumed, as food is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An instruction to describe in detail the design that was used up.",
+     "definitionFit": "To particularise is to specify or name something individually."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "consumed"
+    }
+   }
   },
   {
    "number": 19,
@@ -311,7 +1013,47 @@
     "text": "An infernal genius is altogether quite slow",
     "enumeration": "7"
    },
-   "solution": "ANDANTE"
+   "solution": "ANDANTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "quite slow",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "altogether",
+       "at": 22,
+       "note": "altogether is taken as 'all together', so the pieces are joined in one word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "An",
+       "at": 0
+      },
+      {
+       "words": "infernal genius",
+       "at": 3,
+       "gives": "DANTE",
+       "note": "Dante is the Italian poet who wrote the Inferno, a journey through Hell"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fiendishly clever person turns out to be rather dim.",
+     "walkthrough": "'Infernal' means to do with Hell, the subject of the poet's most famous work; 'slow' is a musical speed.",
+     "definitionFit": "In music this is a direction to play at a moderately slow, walking pace."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "infernal"
+    }
+   }
   },
   {
    "number": 20,
@@ -325,7 +1067,31 @@
     "text": "Welsh in the home maybe and a help in the theatre",
     "enumeration": "7"
    },
-   "solution": "DRESSER"
+   "solution": "DRESSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Welsh in the home maybe",
+      "at": 0,
+      "meaning": "Welsh can describe a piece of kitchen furniture with shelves for plates"
+     },
+     {
+      "text": "a help in the theatre",
+      "at": 28,
+      "meaning": "someone backstage who looks after an actor's costumes"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone from Wales keeps house and also lends a hand on stage.",
+     "walkthrough": "'Welsh' looks like a person or a language, but it is the word that goes before a sideboard with open shelves for displaying crockery.",
+     "definitionFit": "A Welsh one is a sideboard with plate shelves, and a theatrical one helps actors into their costumes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Welsh"
+    }
+   }
   },
   {
    "number": 21,
@@ -338,6 +1104,34 @@
    "clue": {
     "text": "You may not belong to this race but to know it helps here",
     "enumeration": "7"
+   },
+   "solution": "ENGLISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You may not belong to this race but to know it helps here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "You may not belong to this race but to know it helps here",
+       "at": 0,
+       "note": "the race is a nation, 'it' is the nation's language, and 'here' is this crossword"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An outsider would do well to be familiar with a certain people.",
+     "walkthrough": "'Race' means a nation, and 'it' slides from the people to the language that shares their name; 'here' is the crossword itself.",
+     "definitionFit": "The word names both a people and the language in which this crossword is written."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "race"
+    }
    }
   },
   {
@@ -352,7 +1146,47 @@
     "text": "I am in the money abroad: a little bird may tell you my name",
     "enumeration": "7"
    },
-   "solution": "FRANCIS"
+   "solution": "FRANCIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a little bird may tell you my name",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "am in",
+       "at": 2,
+       "note": "being in something means sitting inside it, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the money abroad",
+       "at": 8,
+       "gives": "FRANCS",
+       "note": "francs were the money of France, and still are of Switzerland"
+      },
+      {
+       "words": "I",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man with foreign wealth hints that gossip will reveal who he is.",
+     "walkthrough": "'A little bird told me' is what people say to hide the source of a secret; here the birds are the ones the saint of Assisi preached to.",
+     "definitionFit": "The saint of Assisi famously preached to the birds, so a little bird might well know what he was called."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bird"
+    }
+   }
   },
   {
    "number": 22,
@@ -366,7 +1200,53 @@
     "text": "Cram a bit of cloth in something rough — it's easily snapped",
     "enumeration": "7"
    },
-   "solution": "FRAGILE"
+   "solution": "FRAGILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it's easily snapped",
+      "at": 41,
+      "note": "the phrase describes a thing that breaks readily, and the entry is the adjective for it"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Cram",
+       "at": 0,
+       "note": "to cram is to stuff something into a space, so one piece is pushed within another"
+      },
+      {
+       "text": "in",
+       "at": 20,
+       "note": "in marks the piece that does the holding, with the other placed inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "something rough",
+       "at": 23,
+       "gives": "FILE",
+       "note": "a file is a tool with a rough surface for smoothing"
+      },
+      {
+       "words": "a bit of cloth",
+       "at": 5,
+       "gives": "RAG",
+       "note": "a rag is a scrap of cloth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Stuffing material into a coarse object is risky because it breaks.",
+     "definitionFit": "Something delicate or brittle is easily snapped, which is why parcels of glass carry this word as a warning."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rough"
+    }
+   }
   },
   {
    "number": 23,
@@ -377,10 +1257,38 @@
    },
    "length": 7,
    "clue": {
-    "text": "You have never seen such a per-feet horseman as he",
+    "text": "You have never seen such a perfect horseman as he",
     "enumeration": "7"
    },
-   "solution": "CENTAUR"
+   "solution": "CENTAUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You have never seen such a perfect horseman as he",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "You have never seen such a perfect horseman as he",
+       "at": 0,
+       "note": "horseman is taken literally as a creature part horse and part man, found only in myth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rider is praised as the finest anyone has ever watched.",
+     "walkthrough": "'Never seen' sounds like high praise, but it is plain fact, as the creature is mythical. 'Horseman' is to be split into horse and man.",
+     "definitionFit": "He is the mythical creature with a man's upper body on a horse's body and legs, so nobody has seen one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "horseman"
+    }
+   }
   },
   {
    "number": 24,
@@ -393,6 +1301,31 @@
    "clue": {
     "text": "A fruity covering for Sir Robert",
     "enumeration": "4"
+   },
+   "solution": "PEEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A fruity covering",
+      "at": 0,
+      "meaning": "the skin or rind of an orange or a banana"
+     },
+     {
+      "text": "Sir Robert",
+      "at": 22,
+      "meaning": "the British Prime Minister who founded the Metropolitan Police"
+     }
+    ],
+    "explanation": {
+     "surface": "A knight is given a wrap that smells of fruit.",
+     "walkthrough": "Sir Robert was a nineteenth-century British Prime Minister; London policemen are called 'bobbies' after him.",
+     "definitionFit": "It is the skin of a fruit, and also the surname of the statesman Sir Robert who founded London's police."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "covering"
+    }
    }
   },
   {
@@ -406,6 +1339,34 @@
    "clue": {
     "text": "Such an entrance is covered",
     "enumeration": "5"
+   },
+   "solution": "PORCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such an entrance is covered",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such an entrance is covered",
+       "at": 0,
+       "note": "covered means having a roof, as a shelter built out over a doorway does"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody's arrival is reported by the press, or hidden from view.",
+     "walkthrough": "'Entrance' could be an actor's arrival and 'covered' a journalist's job, but both words are about a building.",
+     "definitionFit": "It is a roofed shelter in front of the door of a house or church."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "covered"
+    }
    }
   },
   {
@@ -419,6 +1380,46 @@
    "clue": {
     "text": "In Surrey it falls a little short of high tea",
     "enumeration": "5"
+   },
+   "solution": "EGHAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In Surrey",
+      "at": 0,
+      "note": "this points to a town in Surrey, a county south-west of London"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "it falls a little short of",
+       "at": 10,
+       "note": "falling a little short means not quite reaching the full length, so a letter is missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "high tea",
+       "at": 37,
+       "gives": "EGGHAM",
+       "note": "high tea is a cooked early-evening meal in Britain, for which egg and ham is a typical dish"
+      },
+      {
+       "gives": "G"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A meal served in the Home Counties is slightly disappointing.",
+     "walkthrough": "High tea is a British early-evening meal with something cooked, typically egg and ham. The definition only says where the place is.",
+     "definitionFit": "It is a town in Surrey, near Runnymede, where King John sealed Magna Carta."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "short"
+    }
    }
   },
   {
@@ -433,7 +1434,43 @@
     "text": "Weapons comfortably arranged",
     "enumeration": "4"
    },
-   "solution": "SNUG"
+   "solution": "SNUG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "comfortably",
+      "at": 8,
+      "note": "an adverb in the clue; the entry can serve as an adverb too, as in 'to lie' this way in bed"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "arranged",
+       "at": 20,
+       "note": "arranged means put into some order, here a different order of the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Weapons",
+       "at": 0,
+       "gives": "GUNS",
+       "note": "guns are weapons"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An armoury has been laid out in a pleasing way.",
+     "walkthrough": "'Comfortably arranged' reads as one phrase, but the two words do separate jobs.",
+     "definitionFit": "To lie cosily and warmly tucked in is to lie comfortably, and this short word can be used for that."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "arranged"
+    }
+   }
   },
   {
    "number": 27,
@@ -446,6 +1483,35 @@
    "clue": {
     "text": "This is drunk but its sap is eaten, oddly enough",
     "enumeration": "4"
+   },
+   "solution": "WINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This is drunk but its sap is eaten, oddly enough",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This is drunk but its sap is eaten, oddly enough",
+       "at": 0,
+       "note": "add 'sap' to the name of this drink and you have a red American apple"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is strange that people swallow a plant's juice as food and the rest as drink.",
+     "walkthrough": "'Sap' is not juice here: it is three letters to be added to the drink's name, which gives a variety of apple, and an apple is eaten.",
+     "definitionFit": "It is a drink made from grapes, and its name with 'sap' on the end is a dark red apple."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sap"
+    }
    }
   },
   {
@@ -460,7 +1526,49 @@
     "text": "It's nothing to the noise he is supposed to have made",
     "enumeration": "4"
    },
-   "solution": "ODIN"
+   "solution": "ODIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he is supposed to have made",
+      "at": 26,
+      "note": "the words point loosely to a god, one whom legend calls a maker"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 13,
+       "note": "to adds one piece on to the next, as in putting this to that"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nothing",
+       "at": 5,
+       "gives": "O",
+       "note": "O looks like a zero, so it stands for nothing"
+      },
+      {
+       "words": "the noise",
+       "at": 16,
+       "gives": "DIN",
+       "note": "a din is a loud noise"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One racket is trivial beside the row a certain man reputedly caused.",
+     "walkthrough": "'Nothing to' reads as 'trivial compared with', but the words supply separate pieces. The definition is loose, pointing to a figure of legend.",
+     "definitionFit": "In Norse myth he is the chief god, said to have made the world and the first people with his brothers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nothing"
+    }
+   }
   },
   {
    "number": 29,
@@ -474,7 +1582,45 @@
     "text": "Composer of Wye town in self",
     "enumeration": "7"
    },
-   "solution": "ROSSINI"
+   "solution": "ROSSINI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Composer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Wye town",
+       "at": 12,
+       "gives": "ROSS",
+       "note": "Ross-on-Wye is a town in Herefordshire, England, on the River Wye"
+      },
+      {
+       "words": "in",
+       "at": 21
+      },
+      {
+       "words": "self",
+       "at": 24,
+       "gives": "I",
+       "note": "I is the word for oneself"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician has a little English town inside his soul.",
+     "walkthrough": "The Wye is a river on the border of England and Wales, and the town is Ross-on-Wye.",
+     "definitionFit": "He was the Italian who wrote the operas 'The Barber of Seville' and 'William Tell'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "self"
+    }
+   }
   },
   {
    "number": 30,
@@ -488,7 +1634,39 @@
     "text": "State in the huntress",
     "enumeration": "7"
    },
-   "solution": "INDIANA"
+   "solution": "INDIANA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "State",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in",
+       "at": 6
+      },
+      {
+       "words": "the huntress",
+       "at": 9,
+       "gives": "DIANA",
+       "note": "Diana is the Roman goddess of hunting"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hunting woman's condition is being discussed.",
+     "walkthrough": "'State' could be a condition or a verb meaning 'say', but it is a place on the map.",
+     "definitionFit": "It is one of the American states, in the Midwest, with Indianapolis as its capital."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "State"
+    }
+   }
   },
   {
    "number": 31,
@@ -501,6 +1679,34 @@
    "clue": {
     "text": "This bend may encourage good fortune",
     "enumeration": "9"
+   },
+   "solution": "HORSESHOE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This bend may encourage good fortune",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This bend may encourage good fortune",
+       "at": 0,
+       "note": "bend is a curved object, the U of iron that people hang on a door for luck"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A turn in the road could lead to better times.",
+     "walkthrough": "'Bend' suggests a road or river; it is the curve of a metal object traditionally nailed over a door to bring luck.",
+     "definitionFit": "It is a U-shaped piece of iron from a stable, thought to bring luck, and it also names a sharp curve."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bend"
+    }
    }
   },
   {
@@ -514,6 +1720,35 @@
    "clue": {
     "text": "One whose charges are often low",
     "enumeration": "5"
+   },
+   "solution": "NURSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One whose charges are often low",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One whose charges are often low",
+       "at": 0,
+       "note": "charges are people in someone's care, and low means in poor health or spirits"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Here is a tradesman who seldom asks much money for the work.",
+     "walkthrough": "'Charges' looks like prices, but they are people being looked after, and 'low' is how they feel.",
+     "definitionFit": "This person looks after patients, who are often weak or in poor spirits."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "charges"
+    }
    }
   }
  ]
