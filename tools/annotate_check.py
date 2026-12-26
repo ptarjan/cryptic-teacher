@@ -100,6 +100,7 @@ import blog_prefetch
 import discard_alert
 import downloads
 import fetch_puzzle
+import source_rows
 import puzzle_io
 import clue_types
 import definitions
@@ -1308,7 +1309,7 @@ def file_printed_rows(draft, page_get=None):
             row[1] = proved.get(eid, row[1])
             shown = draft.shown(eid)
             row = ["" if validate_annotations.is_blank_clue(shown) else shown] + row
-            fetch_puzzle.SOURCE_CLUE_WRONG[(puzzle["id"], eid)] = tuple(row)
+            source_rows.SOURCE_CLUE_WRONG[(puzzle["id"], eid)] = tuple(row)
         elif field == "answerTypo":
             answer_typo.file_row(puzzle["id"], by_id[eid], served[eid], fixes[eid], row[1], rows)
             del ann[eid][field]

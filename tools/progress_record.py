@@ -35,7 +35,7 @@ import series as series_meta
 ROWS_CACHE = Path.home() / ".cache" / "cryptic-progress-rows.json"
 
 #: The modules a row is derived by: a change to any of them re-reads every file.
-ROW_CODE = ("progress_record", "fetch_puzzle", "annotation", "wordplay", "groups",
+ROW_CODE = ("progress_record", "puzzle_io", "annotation", "wordplay", "groups",
             "series", "puzzle_schema")
 
 

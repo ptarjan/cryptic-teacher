@@ -84,9 +84,9 @@ def unfixable():
 
 @functools.lru_cache(maxsize=1)
 def exempt():
-    import fetch_puzzle
+    import source_rows
     import validate_annotations
-    return set(fetch_puzzle.SOURCE_CLUE_WRONG) | set(validate_annotations.SETTER_ERROR)
+    return set(source_rows.SOURCE_CLUE_WRONG) | set(validate_annotations.SETTER_ERROR)
 
 
 #: A clue of no letters with this many numbers is a block of sudoku digits, not a clue (measured over origin/master

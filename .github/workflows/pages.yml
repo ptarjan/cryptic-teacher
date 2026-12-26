@@ -180,7 +180,7 @@ jobs:
           CB_PATH: ~/.cache/cryptic-teacher/clue-keys-*.sqlite*
         run: bash tools/cache_bg.sh bg restore clue
       # Last run's puzzles/<id>.js shims. A stored index row is reused only when
-      # the shim on disk is the one it wrote (fetch_puzzle.index_row_deps hashes
+      # the shim on disk is the one it wrote (index_build.index_row_deps hashes
       # it, by stat off tools/shim_record.py's record, which travels in the same
       # tar); a fresh checkout has none, so every row would be made again. One
       # tar, not a glob over puzzles/ (see tools/cache_tar.sh). Started with the

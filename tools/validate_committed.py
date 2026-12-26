@@ -17,7 +17,8 @@ import label_words
 import provenance
 import sharded_table
 import web_clue_proof
-from fetch_puzzle import corrected_clue, source_clue, SOURCE_CLUE_WRONG
+from fetch_puzzle import corrected_clue, source_clue
+from source_rows import SOURCE_CLUE_WRONG
 from puzzle_io import clue_words, has_words, leaders_named
 from groups import entry_id
 
@@ -510,7 +511,7 @@ def check_clue_unchanged(puzzle, path, errors):
     """An annotation explains the clue it was written against, and the clue is
     the source's. An annotated entry whose clue's words differ from the
     committed file's is a run that rewrote the clue to suit its parse, unless
-    the new words are the ones fetch_puzzle.SOURCE_CLUE_WRONG prints for that
+    the new words are the ones source_rows.SOURCE_CLUE_WRONG prints for that
     light: a correction filed there is what every re-fetch writes, so the
     annotation written for it stands in the same run. An OCR'd clue
     (provenance.OCR_CHANNELS) takes one only within OCR_MISREAD_EDITS letters,

@@ -4,7 +4,7 @@
 #
 #     python3 tests/test_source_answer_wrong.py
 #
-# fetch_puzzle.SOURCE_ANSWER_WRONG names answers the PAPER got wrong: cell (4,8)
+# source_rows.SOURCE_ANSWER_WRONG names answers the PAPER got wrong: cell (4,8)
 # of cryptic 23,053, where the Guardian's own key holds T in both lights that
 # cross there and its clues give R. Nothing else in this repo can notice that —
 # the two lights agree with each other, so CROSS is silent, and both hold the
@@ -46,6 +46,7 @@ import _path  # puts tools/ on sys.path
 from _source_rows import cut_pointer, edit_distance, linked_pointer, _whole_distance
 
 import fetch_puzzle as fetcher
+import source_rows
 import provenance
 import puzzle_integrity as pi
 import validate_annotations as V
@@ -122,7 +123,7 @@ print("why the table exists: the paper's letters break no corpus check at all")
 today = datetime.now(timezone.utc).date()
 puzzle = copy.deepcopy(pi.read_puzzle_file(pi.puzzle_paths.find("cryptic-23053")))
 by_id = {entry_id(e): e for e in puzzle["entries"]}
-for (pid, eid), (srv, corrected, _) in fetcher.SOURCE_ANSWER_WRONG.items():
+for (pid, eid), (srv, corrected, _) in source_rows.SOURCE_ANSWER_WRONG.items():
     if pid == puzzle["id"]:
         assert by_id[eid]["solution"] == corrected, "fixture assumption broken"
         by_id[eid]["solution"] = srv

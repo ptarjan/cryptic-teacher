@@ -195,7 +195,7 @@ RETRIEVAL_CHANNELS = {
 }
 
 #: The channels whose clue text is OCR of a printed page: there a clue can be
-#: misread (fetch_puzzle.SOURCE_CLUE_WRONG mends a letter or two) or read onto
+#: misread (source_rows.SOURCE_CLUE_WRONG mends a letter or two) or read onto
 #: two lights, losing the other's (puzzle_integrity.check_duplicated_clues).
 #: A publisher's feed, a blog and a capture serve each light's clue as text.
 OCR_CHANNELS = ("newspaper", "book")
@@ -872,7 +872,7 @@ def key_corrected(pid, printed):
     """`printed` with SOURCE_ANSWER_WRONG's letters in place of the key's
     misprints: a misprint is not the answer the paper meant, and a row added
     after the fill recorded `printed` must still win over it."""
-    from fetch_puzzle import SOURCE_ANSWER_WRONG
+    from fetch_puzzle import SOURCE_ANSWER_WRONG   # the old name: a new one here moves the index row's code key
     out = dict(printed)
     for eid, answer in printed.items():
         row = SOURCE_ANSWER_WRONG.get((pid, eid))

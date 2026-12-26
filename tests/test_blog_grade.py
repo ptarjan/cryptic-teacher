@@ -21,6 +21,7 @@ from pathlib import Path
 import _path  # puts tools/ on sys.path
 import cross_validate as cv
 import fetch_puzzle
+import source_rows
 import provenance
 import sharded_table
 from _check import got_want_line as same, fails
@@ -129,11 +130,11 @@ same("so blind_misses.json has nothing for it", misses(), {})
 
 # A blog's typo the model got right is SOURCE_ANSWER_WRONG's: the copy is put
 # right before it votes (witness()), so the model is not marked down for it.
-fetch_puzzle.SOURCE_ANSWER_WRONG[("toughie-1", "3-across")] = ("BYE", "BEE", "blog typo")
+source_rows.SOURCE_ANSWER_WRONG[("toughie-1", "3-across")] = ("BYE", "BEE", "blog typo")
 held = [(Blog(), cv.witness(copy_of("BYE")))]
 new, wrong, _, _ = grade(grid(), *held)
 same("a blog typo in the answer table is no miss", (wrong, new["entries"][3]["solution"]), ([], "BEE"))
-del fetch_puzzle.SOURCE_ANSWER_WRONG[("toughie-1", "3-across")]
+del source_rows.SOURCE_ANSWER_WRONG[("toughie-1", "3-across")]
 
 # A blog's typo the model's exact wordplay refutes (timesjumbo-998 30-across: the
 # blog's AGNESGRAY against the anagram of "Eyre's gang" that spells AGNESGREY, its
@@ -167,7 +168,7 @@ same("the misprint is filed in source_answer_wrong",
      [v[:2] for v in sharded_table.load("source_answer_wrong").values()], [["BEE", "BYE"]])
 same("under the puzzle and light", list(sharded_table.load("source_answer_wrong")),
      ["toughie-1/3-across"])
-fetch_puzzle.SOURCE_ANSWER_WRONG.pop(("toughie-1", "3-across"), None)
+source_rows.SOURCE_ANSWER_WRONG.pop(("toughie-1", "3-across"), None)
 
 # The published answer wins where a crossing holds its letters (timesjumbo-1006 51-down:
 # ours ERICA by an anagram of "I care", published EVITA, whose V and T the two downs

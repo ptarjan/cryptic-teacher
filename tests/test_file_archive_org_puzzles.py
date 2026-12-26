@@ -8616,6 +8616,7 @@ check("complete() is every clue having text, none with a made-up word", [True, F
        f.complete({"entries": [{"clue": {"text": "A"}}, {"clue": {"text": "Start trom Hint"}}]})])
 
 import fetch_puzzle
+import source_rows
 ed_dir = Path(os.environ["TMP"]) / "runcache" / "NewsUK1990UKEnglish" / "1990-01-01_1"
 ed_dir.mkdir(parents=True)
 wrote = []
@@ -9629,26 +9630,27 @@ check("an annotated held clue keeps its words and annotation", None,
 del held["entries"][1]["annotation"]
 path.write_text(json.dumps(held))
 import fetch_puzzle
-fetch_puzzle.SOURCE_CLUE_WRONG[("times-13998", "15-across")] = ("Occasional", "Occasional raid cops turn out", "x")
+import source_rows
+source_rows.SOURCE_CLUE_WRONG[("times-13998", "15-across")] = ("Occasional", "Occasional raid cops turn out", "x")
 check("a held clue a source_clue_wrong row names keeps its words", None,
       f.mend_held(held_13998(["A man's man", "Occasional raid cops turn out for", "Sporadic"]), path))
-del fetch_puzzle.SOURCE_CLUE_WRONG[("times-13998", "15-across")]
+del source_rows.SOURCE_CLUE_WRONG[("times-13998", "15-across")]
 # A clue printed twice on purpose (ftcryptic-9888's "Fruit Bats", across and down) is no misread: a light a row names is
 # never blanked nor loses its annotation, whichever mend or reread reaches it.
 twice = held_13998(["A man's man", occasional, occasional])
 twice["entries"][1]["annotation"] = {"definitions": [{"text": "Occasional", "at": 0}]}
 twice["entries"][2]["annotation"] = {"definitions": [{"text": "Occasional", "at": 0}]}
 path.write_text(json.dumps(twice))
-fetch_puzzle.SOURCE_CLUE_WRONG[("times-13998", "15-across")] = ("", occasional, "x")
-fetch_puzzle.SOURCE_CLUE_WRONG[("times-13998", "18-across")] = ("", occasional, "x")
+source_rows.SOURCE_CLUE_WRONG[("times-13998", "15-across")] = ("", occasional, "x")
+source_rows.SOURCE_CLUE_WRONG[("times-13998", "18-across")] = ("", occasional, "x")
 check("lights a source_clue_wrong row names keep their repeated clue and annotation", None, f.mend_held(None, path))
 check("no reread of them blanks them either", None,
       f.mend_held(held_13998(["A man's man", "An Athenian acted in any element", occasional]), path))
-del fetch_puzzle.SOURCE_CLUE_WRONG[("times-13998", "18-across")]
+del source_rows.SOURCE_CLUE_WRONG[("times-13998", "18-across")]
 mended, now = f.mend_held(None, path)
 check("a repeated clue on one light a row does not name still goes blank", ({"18-across": ""}, True, True),
       (now, mended["entries"][1]["annotation"] is not None, mended["entries"][2]["clue"].get("missing")))
-del fetch_puzzle.SOURCE_CLUE_WRONG[("times-13998", "15-across")]
+del source_rows.SOURCE_CLUE_WRONG[("times-13998", "15-across")]
 path.write_text(json.dumps(held_13998(["A man's man", "Occasional raid cops turn out", ""])))
 check("a reading that improves() the file is no correction: it replaces the file", None,
       f.mend_held(held_13998(["A man's man", "Occasional raid cops turn out for", "Sporadic"]), path))

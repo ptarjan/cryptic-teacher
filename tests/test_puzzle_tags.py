@@ -8,6 +8,7 @@ os.chdir(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))
 
 import copy
 import fetch_puzzle as fp
+import index_build
 import puzzle_io
 import puzzle_tags as pt
 from _check import detailed_got as check, fails
@@ -126,9 +127,9 @@ check("a series with no usual size is held to the corpus's: only its grid past 1
 check("a usual-sized grid is not big", not pt.big_grids(areas) & {"d-0", "q-0", "l-1"})
 
 # --- the index carries them ---
-row = fp.index_row(fp.resolve_puzzle("independent-9740"))
+row = index_build.index_row(fp.resolve_puzzle("independent-9740"))
 check("the index row carries the tags", row.get("tags") == ["quintuple-pangram"], row.get("tags"))
-plain = fp.index_row(fp.resolve_puzzle("cryptic-30066"))
+plain = index_build.index_row(fp.resolve_puzzle("cryptic-30066"))
 check("a row with nothing unusual has no tags key", "tags" not in plain, plain.get("tags"))
 check("every label and blurb is a sentence without a count of the archive",
       all(not any(ch.isdigit() for ch in v["label"] + v["blurb"]) for v in pt.TAGS.values()))

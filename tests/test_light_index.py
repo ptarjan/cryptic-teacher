@@ -32,12 +32,12 @@ sys.path.insert(0, sys.argv[1])
 import puzzle_paths
 puzzle_paths.PUZZLE_DIR = Path.cwd() / "puzzles"
 import fetch_puzzle
-fetch_puzzle.SIDECAR_LISTING_MIN = 0   # the sidecars listed off git, as over the whole corpus
+index_build.SIDECAR_LISTING_MIN = 0   # the sidecars listed off git, as over the whole corpus
 import light_index
 light_index.HASHES = Path(sys.argv[2])
 light_index.FEW = int(os.environ.get("FEW", light_index.FEW))
 if sys.argv[3] == "full":
-    fetch_puzzle.reindex()
+    index_build.reindex()
 elif sys.argv[3] == "list":
     if sys.argv[4] == "git":
         light_index.look_to_git()

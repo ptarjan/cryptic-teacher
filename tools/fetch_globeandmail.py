@@ -102,7 +102,7 @@ the puzzle away from every future run, not just this one.
 The Globe's No N is the Times Quick Cryptic No N, so it is never filed as a
 puzzle of its own: each print is recorded on the held timesquick-N as
 source.reprintedIn (tools/reprints.py, fetch_date), then the index is rebuilt
-via fetch_puzzle.reindex(). --out writes the converted print to that
+via index_build.reindex(). --out writes the converted print to that
 directory instead, as it is, and skips reindex().
 """
 
@@ -119,7 +119,8 @@ import enumeration  # a clue's printed counts; tools/enumeration.py
 import fetch_common  # the command line and date walk the daily fetchers share
 import puzzle_paths
 import reprints
-from fetch_puzzle import http_bytes, reindex_changed, write_puzzle_file
+from fetch_puzzle import http_bytes, write_puzzle_file
+from index_build import reindex_changed
 from puzzle_io import flatten_clue, separators, read_puzzle_file
 import series as series_meta
 

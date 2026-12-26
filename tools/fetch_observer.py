@@ -60,7 +60,7 @@ the mechanism differs (there it's the Saturday prize withholding a week; here
 it's every single week).
 
 Writes puzzles/everyman/<year>/everyman-<number>.json (preserving any existing per-clue
-annotations), same file format and same fetch_puzzle.reindex() as every other
+annotations), same file format and same index_build.reindex() as every other
 fetcher here.
 """
 
@@ -72,7 +72,8 @@ from zoneinfo import ZoneInfo
 
 import enumeration  # a clue's printed counts; tools/enumeration.py
 import fetch_common  # the command line, save, walk and refresh the daily fetchers share
-from fetch_puzzle import http_bytes, grade_model_fill, print_grade, puzzle_files, puzzle_path, reindex_changed, write_puzzle_file
+from fetch_puzzle import http_bytes, grade_model_fill, print_grade, puzzle_files, puzzle_path, write_puzzle_file
+from index_build import reindex_changed
 from puzzle_io import read_puzzle_view, flatten_clue, read_puzzle_file
 from fetch_common import span
 import provenance

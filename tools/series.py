@@ -634,7 +634,7 @@ def meta(series):
 def unlisted(series):
     """Whether this series' puzzles open only by a direct ?p=<id> link.
 
-    fetch_puzzle.reindex() files them under the index's `unlisted` key instead
+    index_build.reindex() files them under the index's `unlisted` key instead
     of `puzzles`, so every page, sitemap, listing, picker and notification that
     walks `puzzles` never sees them; build_seo_pages.py writes them no page, and
     app.js marks them noindex when one is open.

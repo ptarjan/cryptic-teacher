@@ -720,7 +720,7 @@ def block_out8():
 
 def block_out9():
     import copy
-    import fetch_puzzle
+    import source_rows
     import puzzle_integrity as pi
 
     # cryptic-23115 prints "Big hitting" on 16 and 17 down (THUMPING, WHOPPING):
@@ -738,9 +738,9 @@ def block_out9():
 
     print("FEED", dups(held))
     print("OCR", dups(ocr))
-    fetch_puzzle.SOURCE_CLUE_WRONG[("cryptic-23115", "17-down")] = ("Big hitting", "Printed clue", "evidence")
+    source_rows.SOURCE_CLUE_WRONG[("cryptic-23115", "17-down")] = ("Big hitting", "Printed clue", "evidence")
     print("FIXED", dups(ocr))
-    del fetch_puzzle.SOURCE_CLUE_WRONG[("cryptic-23115", "17-down")]
+    del source_rows.SOURCE_CLUE_WRONG[("cryptic-23115", "17-down")]
     # Listener No 3 prints "An exclamation." for 32 across and 2 down: one clue
     # in both lists is printed twice, no misread.
     lists = copy.deepcopy(ocr)
@@ -783,9 +783,9 @@ def block_out9():
     # quiptic-71's 20-down: the feed serves a placeholder, which SOURCE_CLUE_WRONG
     # prints as nothing; blanking it loses nothing, and only that light.
     served = next(e for e in held["entries"] if (e["number"], e["direction"]) == (16, "down"))["clue"]["text"]
-    fetch_puzzle.SOURCE_CLUE_WRONG[("cryptic-23115", "16-down")] = (served, "", "evidence")
+    source_rows.SOURCE_CLUE_WRONG[("cryptic-23115", "16-down")] = (served, "", "evidence")
     print("REWRITE_PLACEHOLDER", blanks(held))
-    del fetch_puzzle.SOURCE_CLUE_WRONG[("cryptic-23115", "16-down")]
+    del source_rows.SOURCE_CLUE_WRONG[("cryptic-23115", "16-down")]
 
 def block_out10():
     import copy

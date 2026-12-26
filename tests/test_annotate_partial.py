@@ -20,6 +20,8 @@ import apply_annotations as A
 import annotate_check as AC
 import annotation
 import fetch_puzzle as F
+import index_build
+import source_rows
 import puzzle_io
 import groups
 from _check import indented as check, fails
@@ -39,7 +41,7 @@ try:
     annotation.drop_retired_flags(puzzle)     # the corpus copy may still carry the retired flag a write drops
     path.write_text(json.dumps(puzzle, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     full = {groups.entry_id(e): e["annotation"] for e in clues}
-    check("a fully annotated puzzle has no count", "unannotated" not in F.index_row(path))
+    check("a fully annotated puzzle has no count", "unannotated" not in index_build.index_row(path))
     a, b, c = (groups.entry_id(e) for e in clues[:3])
 
     # A data fix cleared a and b.
@@ -51,7 +53,7 @@ try:
     before = {groups.entry_id(e): json.dumps(e.get("annotation"), sort_keys=True)
               for e in puzzle_io.read_puzzle_file(path)["entries"]}
 
-    row = F.index_row(path)
+    row = index_build.index_row(path)
     check("index counts the missing clues", row.get("unannotated") == 2 and not row["annotated"])
 
     view = json.loads(AC.write_view(path).read_text())
@@ -177,18 +179,18 @@ try:
     check("--nothing-due-many keys each id: done 1, work 0, unreadable 0",
           rc == 0 and out.getvalue().split("\n")[:3] == ["a-1 1", "a-2 0", "a-gone 0"])
     pid = "times-1"
-    F.SOURCE_CLUE_WRONG[(pid, "3-across")] = ("","Restored from the scan", "Scan reads: Restored from the scan (5)")
+    source_rows.SOURCE_CLUE_WRONG[(pid, "3-across")] = ("","Restored from the scan", "Scan reads: Restored from the scan (5)")
     check("a blank clue takes a row whose served text is empty",
           F.source_clue(pid, "3-across", "") == "Restored from the scan")
     check("and a served clue keeps its text against that row",
           F.source_clue(pid, "3-across", "Something served") == "Something served")
-    F.SOURCE_CLUE_WRONG[(pid, "3-across")] = ("Somethin", "Something else", "OCR misread: test")
+    source_rows.SOURCE_CLUE_WRONG[(pid, "3-across")] = ("Somethin", "Something else", "OCR misread: test")
     check("a served opening still corrects", F.source_clue(pid, "3-across", "Something served") == "Something else")
     check("and a blank clue is not mistaken for that opening", F.source_clue(pid, "3-across", "") == "")
-    F.SOURCE_CLUE_WRONG[(pid, "3-across")] = ("Anti — gang", "Anti - gangster game", "Scan reads: hyphen")
+    source_rows.SOURCE_CLUE_WRONG[(pid, "3-across")] = ("Anti — gang", "Anti - gangster game", "Scan reads: hyphen")
     check("a row that only respells a dash corrects nothing",
           F.source_clue(pid, "3-across", "Anti — gangster game") == "Anti — gangster game")
-    del F.SOURCE_CLUE_WRONG[(pid, "3-across")]
+    del source_rows.SOURCE_CLUE_WRONG[(pid, "3-across")]
 
     # A write that changes an annotated clue's text (an OCR re-read, a
     # corroborated reading) keeps the annotation only on the same words, every

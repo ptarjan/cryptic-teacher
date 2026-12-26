@@ -8,7 +8,7 @@ scan). Both give [letters corrected, evidence]; the row filed is
 [answer printed, letters corrected, evidence] in tools/data/source_answer_wrong/ (shards).
 """
 import corroborate
-import fetch_puzzle
+import source_rows
 from groups import entry_id
 from validate_base import letters
 
@@ -245,7 +245,7 @@ def file_row(puzzle_id, entry, served, corrected, why, rows):
     this process's SOURCE_ANSWER_WRONG, the corrected letters into `entry`'s
     grid. Returns the row."""
     row = [served, corrected, why.strip()]
-    fetch_puzzle.SOURCE_ANSWER_WRONG[(puzzle_id, entry_id(entry))] = tuple(row)
+    source_rows.SOURCE_ANSWER_WRONG[(puzzle_id, entry_id(entry))] = tuple(row)
     entry["solution"] = corrected
     rows[f"{puzzle_id}/{entry_id(entry)}"] = row
     return row

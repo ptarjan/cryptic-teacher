@@ -240,7 +240,8 @@ from clue_index import (
     clue_keys,
     known_copy,
 )
-from fetch_puzzle import PER_LIGHT_ENUMERATION, PRINTED_COUNT_WRONG, count_lights, clue_rivals, corrected_clue, duplicated_clues, group_orders, printed_count_wrong, is_bare_letters, is_grid_answer, digits_waived, symbols_waived, counts_waived, grid_alphabet, SYMBOL_NAMES, held_book_yields, prints_own_count, SOURCE_ANSWER_WRONG, source_clue
+from fetch_puzzle import PER_LIGHT_ENUMERATION, PRINTED_COUNT_WRONG, count_lights, clue_rivals, corrected_clue, duplicated_clues, group_orders, printed_count_wrong, is_bare_letters, is_grid_answer, digits_waived, symbols_waived, counts_waived, grid_alphabet, SYMBOL_NAMES, held_book_yields, prints_own_count, source_clue
+from source_rows import SOURCE_ANSWER_WRONG
 from puzzle_io import clued, has_words, is_continuation, read_puzzle_file, read_puzzle_view
 from groups import entry_id
 from reconstruct_grid import grid_of, lights_from_grid, lights_of
@@ -1986,7 +1987,7 @@ def check_duplicated_clues(puzzle, flags):
     """An OCR-read puzzle (provenance.OCR_CHANNELS) holds no clue on two
     lights of one list (fetch_puzzle.duplicated_clues, `one_list`), where it
     is a misread that lost the others' clues, unless
-    fetch_puzzle.SOURCE_CLUE_WRONG prints one of them or PRINTED_TWICE says
+    source_rows.SOURCE_CLUE_WRONG prints one of them or PRINTED_TWICE says
     the page prints both; one clue under ACROSS
     and DOWN is printed in each list. Elsewhere each light's clue is served
     as text, and a clue on two lights is the setter's."""
@@ -2663,13 +2664,13 @@ ROW_CACHE_MIN = 500
 
 
 def _own_rows(data=None):
-    """{puzzle id: a digest of its rows} in the tools/data tables that fetch_puzzle.load_source_table reads by a
+    """{puzzle id: a digest of its rows} in the tools/data tables that source_rows.load_source_table reads by a
     computed name, which row_cache.data_files() cannot follow; _one_file reaches SOURCE_ANSWER_WRONG and
     SOURCE_CLUE_WRONG, and asks each only of the puzzle's own id (corrected_clue, provenance.key_corrected). So a row of
     these keys its own puzzle's cached row alone: hashed whole into the code key, as they were, one correction filed
     (most of the annotator's commits hold one) voided all ~111k rows, 8 minutes of every CI run."""
     data = data or Path(__file__).resolve().parent / "data"
-    src = (Path(__file__).resolve().parent / "fetch_puzzle.py").read_text(encoding="utf-8")
+    src = (Path(__file__).resolve().parent / "source_rows.py").read_text(encoding="utf-8")
     own = {}
     for name in sorted(set(re.findall(r'load_source_table\("(\w+)"\)', src))):
         for key, row in sorted(sharded_table.load(name, data).items()):

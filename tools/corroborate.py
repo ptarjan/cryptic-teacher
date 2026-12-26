@@ -43,7 +43,7 @@ Nothing here raises on a disagreement. One no rule settles is printed as a
 WARNING naming every candidate and left as the file had it. Every disagreement,
 settled or not, and every fill, is recorded in LEDGER.
 
-An answer fetch_puzzle.SOURCE_ANSWER_WRONG says the paper got wrong is the
+An answer source_rows.SOURCE_ANSWER_WRONG says the paper got wrong is the
 file's corrected value; a source repeating the paper's wrong letters is
 dropped, not counted.
 """
@@ -726,10 +726,10 @@ def same_puzzle(puzzle, rec):
 
 def answer_disputes(puzzle, records):
     """Disputes over answers, with the grid rule already applied jointly."""
-    import fetch_puzzle
+    import source_rows
     answer_origin, _ = primary_origins(puzzle)
     wrong = {eid: letters(served) for (tpid, eid), (served, _c, _w)
-             in fetch_puzzle.SOURCE_ANSWER_WRONG.items() if tpid == puzzle["id"]}
+             in source_rows.SOURCE_ANSWER_WRONG.items() if tpid == puzzle["id"]}
     all_units = units(puzzle)
     disputes = {}
     for lead, members in all_units.items():
@@ -955,12 +955,12 @@ def record(pid, disputes, ledger=None):
 
 
 def known_wrong(puzzle):
-    """`puzzle` with fetch_puzzle.SOURCE_ANSWER_WRONG's corrections in, on
+    """`puzzle` with source_rows.SOURCE_ANSWER_WRONG's corrections in, on
     every write and not only on the one fetcher that reads the Guardian: a
     correction any tool can write back over is no correction."""
-    import fetch_puzzle
+    import source_rows
     # Asked per light, so only this puzzle's shard is read (lean_tables.ShardRows).
-    held = {eid: fetch_puzzle.SOURCE_ANSWER_WRONG.get((puzzle["id"], eid)) for eid in map(entry_id, puzzle["entries"])}
+    held = {eid: source_rows.SOURCE_ANSWER_WRONG.get((puzzle["id"], eid)) for eid in map(entry_id, puzzle["entries"])}
     fixes = {eid: (row[0], row[1]) for eid, row in held.items() if row}
     if not any(entry_id(e) in fixes and e.get("solution") == fixes[entry_id(e)][0]
                for e in puzzle["entries"]):

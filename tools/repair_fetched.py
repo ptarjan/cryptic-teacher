@@ -134,6 +134,7 @@ from pathlib import Path
 
 import enumeration
 import fetch_puzzle as fetcher  # the rules being applied live there
+import source_rows
 import puzzle_io
 import shims
 import groups
@@ -2468,17 +2469,17 @@ def repair_annotated_mends(apply_it=False, paths=None, request=True):
                              for was, now, *_ in steps)
             row = [served, fixed, f"OCR misread: the annotator's note on the scan: {said}"
                                   f" ({steps[0][3][:160]})"]
-            saved = fetcher.SOURCE_CLUE_WRONG.get((pid, lid))
-            fetcher.SOURCE_CLUE_WRONG[(pid, lid)] = tuple(row)
+            saved = source_rows.SOURCE_CLUE_WRONG.get((pid, lid))
+            source_rows.SOURCE_CLUE_WRONG[(pid, lid)] = tuple(row)
             idx = new["entries"].index(e)
             new["entries"][idx] = trial
             errs = [x for x in V.run_errors(path, new) if x not in base]
             if errs:
                 new["entries"][idx] = e
                 if saved is None:
-                    fetcher.SOURCE_CLUE_WRONG.pop((pid, lid), None)
+                    source_rows.SOURCE_CLUE_WRONG.pop((pid, lid), None)
                 else:
-                    fetcher.SOURCE_CLUE_WRONG[(pid, lid)] = saved
+                    source_rows.SOURCE_CLUE_WRONG[(pid, lid)] = saved
                 out["refused"].append((pid, lid, errs[0]))
                 asks.setdefault(lid, steps[0][3])
                 continue

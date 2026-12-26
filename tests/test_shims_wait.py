@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Does a reindex told to wait for the browser's puzzle files (fetch_puzzle.SHIMS_WAIT) start only what needs none
+# Does a reindex told to wait for the browser's puzzle files (index_build.SHIMS_WAIT) start only what needs none
 # of them first, and make or reuse no index row until they are there?
 #
 #     python3 tests/test_shims_wait.py
@@ -11,7 +11,7 @@ from pathlib import Path
 
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import _path  # puts tools/ on sys.path
-import fetch_puzzle as F
+import index_build
 from _check import want_got_below as check, fails
 
 
@@ -41,24 +41,24 @@ def rows(*a, **k):
     raise Rows
 
 
-F._scores, F.index_rows, F.puzzle_files = scores, rows, lambda: []
-F._views_first = lambda: note("views")
+index_build._scores, index_build.index_rows, index_build.puzzle_files = scores, rows, lambda: []
+index_build._views_first = lambda: note("views")
 os.environ["CT_JOBS"] = "2"   # a process of their own on a one-core machine too
 
 
 def run(command):
     seen.write_text("")
     arrived.unlink(missing_ok=True)
-    os.environ.pop(F.SHIMS_WAIT, None)
+    os.environ.pop(index_build.SHIMS_WAIT, None)
     if command:
-        os.environ[F.SHIMS_WAIT] = command
+        os.environ[index_build.SHIMS_WAIT] = command
     try:
-        F._reindex()
+        index_build._reindex()
     except Exception as err:
         return [(w, there == "True") for w, there in (x.split() for x in seen.read_text().splitlines())] + [
             type(err).__name__]
     finally:
-        os.environ.pop(F.SHIMS_WAIT, None)
+        os.environ.pop(index_build.SHIMS_WAIT, None)
 
 
 check("the views and scores before the shims are there, the rows after",
@@ -67,8 +67,8 @@ check("a wait that fails stops the run: no row is made without the shims",
       [("views", False), ("scores", False), "CalledProcessError"], run(f"{BEGUN}exit 3"))
 check("(mirror) nothing to wait for: the rows come first, as the miss guard needs", [("rows", False), "Rows"], run(None))
 os.environ["CT_REINDEX_IDS"] = "cryptic-1"
-F.index_row = lambda path: rows()
-F.puzzle_files = lambda: [Path("cryptic-1.json")]
+index_build.index_row = lambda path: rows()
+index_build.puzzle_files = lambda: [Path("cryptic-1.json")]
 check("a scoped index scores nothing and waits for nothing", [("rows", False), "Rows"], run(f"touch '{arrived}'"))
 
 print("shims wait: " + ("FAILED" if fails else "all checks passed"))

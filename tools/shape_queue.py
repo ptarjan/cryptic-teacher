@@ -241,7 +241,7 @@ def rows():
 
 def listed_ids(pid):
     """Puzzle `pid`'s rows as sorted (clue, reason) pairs: what of the list its index row reads
-    (fetch_puzzle.index_row_deps keys the row on it, a folder not being a keyed data file)."""
+    (index_build.index_row_deps keys the row on it, a folder not being a keyed data file)."""
     return _with_kept(pid, _listed_by_puzzle(), _kept_by_puzzle())
 
 

@@ -322,7 +322,7 @@ DERIVED = {"build_abbreviations.table": lambda: __import__("build_abbreviations"
 
 #: Definitions a map's rows reach whose code is left out of the row key, because each row
 #: carries their code key in its deps() instead, and only where they can run: {(module,
-#: function): the definitions}. fetch_puzzle.index_row reaches the shape detectors (about
+#: function): the definitions}. index_build.index_row reaches the shape detectors (about
 #: 400 definitions, the rules that edit most) through shape_queue.hidden, which runs them
 #: only for a puzzle the repair queue lists, a few hundred of ~70k. index_row_deps adds
 #: verdict_code() to the deps of exactly those rows, so a rule edit re-makes their rows and
@@ -340,7 +340,7 @@ DERIVED = {"build_abbreviations.table": lambda: __import__("build_abbreviations"
 VERDICTS = {("fetch_puzzle", "index_row"): ("shape_queue.verdict", "row_cache.verdict_code", "solver_pick.load",
                                             "shape_queue._listed_by_puzzle",
                                             "shape_queue._kept_by_puzzle", "shim_record.md5",
-                                            "fetch_puzzle.sidecar_blob", "fetch_puzzle.answer_rows"),
+                                            "index_build.sidecar_blob", "index_build.answer_rows"),
             ("plan_rows", "plan_row"): ("puzzle_tags.blogged_ninas",)}
 
 
@@ -484,7 +484,7 @@ def code_for(name, fn_name, roots=(), salt="", as_bytes=None):
     salt=salt) makes: the code fn reaches plus the data files it reads. Two
     checkouts with the same answer make the same row from the same file, so
     an index another machine built for that answer is the one this machine
-    would build (fetch_puzzle.reindex_from_deploy)."""
+    would build (index_build.reindex_from_deploy)."""
     code_key = code_reach.text_key(name, {fn_name, *roots}, opaque=opaque_for(name, {fn_name, *roots}))
     return f"{name}.{fn_name}:{code_key}:{salt}:{_data_salt(name, {fn_name, *roots}, code_key, as_bytes)}"
 

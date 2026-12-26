@@ -21,6 +21,7 @@ from pathlib import Path
 import apply_annotations as A
 import annotate_check as AC
 import fetch_puzzle as F
+import source_rows
 import puzzle_io
 import groups
 import json_merge as J
@@ -149,7 +150,7 @@ check("the merge keeps a mark whose clue is unchanged", J.annotated_for_clue(pz(
 tmp = Path(tempfile.mkdtemp())
 A.TOOLS = tmp
 shape_queue.PATH = tmp / "none.json"
-saved_disk, saved_rows = AC.downloads.disk_missing, dict(F.SOURCE_CLUE_WRONG)
+saved_disk, saved_rows = AC.downloads.disk_missing, dict(source_rows.SOURCE_CLUE_WRONG)
 try:
     for src in F.puzzle_files():
         puzzle = puzzle_io.read_puzzle_file(src)
@@ -247,10 +248,10 @@ try:
           and ea.get("annotation") == full[a] and puzzle_io.WITHHELD not in ea)
     check("the puzzle is annotated", puzzle_io.puzzle_is_annotated(p) and not puzzle_schema.validate(p))
     check("the row is the one the validator reads as read off the scan",
-          V.page_read(F.SOURCE_CLUE_WRONG[(pid, a)][2]))
+          V.page_read(source_rows.SOURCE_CLUE_WRONG[(pid, a)][2]))
 finally:
-    F.SOURCE_CLUE_WRONG.clear()
-    F.SOURCE_CLUE_WRONG.update(saved_rows)
+    source_rows.SOURCE_CLUE_WRONG.clear()
+    source_rows.SOURCE_CLUE_WRONG.update(saved_rows)
     shutil.rmtree(tmp, ignore_errors=True)
 
 sys.exit(1 if fails else 0)

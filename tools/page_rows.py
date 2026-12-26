@@ -20,7 +20,7 @@ STUB_KEYS = ("id", "series", "number", "date", "year")
 
 def solved_stub(path):
     """(path, stub) for a listed puzzle with every solution, else None: the
-    rule fetch_puzzle.reindex() uses for hasSolutions, which decides whether
+    rule index_build.reindex() uses for hasSolutions, which decides whether
     the listing page a puzzle page links to exists.
 
     The raw file, not read_puzzle_view(): a stub needs only the series that
@@ -50,7 +50,7 @@ def puzzles():
     files = list(puzzle_files())
     rows = row_cache.cached_map("page_rows",solved_stub_row, files, roots={"solved_stub"})
     out = [(path, stub) for path, stub in zip(files, rows) if stub]
-    # Chronological, matching fetch_puzzle.reindex(). Sorting on the number
+    # Chronological, matching index_build.reindex(). Sorting on the number
     # would not be: quiptics (~1,400) sit alongside cryptics (~30,000), and
     # every quiptic would file at the end of time.
     out.sort(key=lambda t: (series_meta.puzzle_day(t[1]) or date.min,

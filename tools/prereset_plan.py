@@ -2503,18 +2503,18 @@ def read_rows(files):
     the whole corpus, and one cached_map over it held every blob and row at once."""
     if not files:
         return []
-    import fetch_puzzle
+    import index_build
     import row_cache
     out = []
     for i in range(0, len(files), CHUNK):
-        out += row_cache.cached_map("fetch_puzzle", fetch_puzzle.index_row, files[i:i + CHUNK],
-                                    roots={"index_row_deps"}, deps=fetch_puzzle.index_row_deps)
+        out += row_cache.cached_map("fetch_puzzle", index_build.index_row, files[i:i + CHUNK],
+                                    roots={"index_row_deps"}, deps=index_build.index_row_deps)
     return out
 
 
 def fresh_rows(rows, index_path=None, files=None, row_of=None, state_path=None):
     """The index's rows, each puzzle file written since the index was rebuilt
-    read again (fetch_puzzle.index_row), and a file the index lacks added.
+    read again (index_build.index_row), and a file the index lacks added.
 
     The burn rebuilds the index once, as it starts, and a run lasts days. Its
     re-plan reads the backlog again so that what was filed or repaired since
@@ -2658,7 +2658,7 @@ def _gate_stamp():
     """What the gate's verdicts depend on besides the puzzle files: its code
     and data files, by size and mtime."""
     out = []
-    for n in ("clue_cutoff.py", "fetch_puzzle.py", "validate_annotations.py", "provenance.py",
+    for n in ("clue_cutoff.py", "fetch_puzzle.py", "puzzle_io.py", "source_rows.py", "validate_annotations.py", "provenance.py",
               "data/lexicon.tsv", "data/reread_unfixable.json"):
         try:
             st = (Path(__file__).resolve().parent / n).stat()

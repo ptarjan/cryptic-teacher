@@ -69,6 +69,7 @@ same("a source clue with no words is no witness",
      [])
 
 import fetch_puzzle as fp
+import source_rows
 data = {"id": "crosswords/quiptic/1090", "number": 1090, "name": "Quiptic No 1,090",
         "creator": {"name": "Pan"}, "date": 1600000000000, "dimensions": {"cols": 3, "rows": 3},
         "entries": [{"id": "1-across", "number": 1, "direction": "across",
@@ -155,15 +156,16 @@ same("a space in the feed's format is the comma it stands for (independent-12317
      cv.independent_shape(INDY.replace(b'format="3.3"', b'format="3 3"'), "260105")
      ["entries"][2]["clue"]["enumeration"], "3,3")
 import fetch_puzzle as fp
+import source_rows
 indy_pid = fi.parse(INDY, "260105")["id"]
-fp.SOURCE_CLUE_WRONG[(indy_pid, "1-down")] = ("Tax", "Cab", "test")
+source_rows.SOURCE_CLUE_WRONG[(indy_pid, "1-down")] = ("Tax", "Cab", "test")
 same("a clue the feed garbles is read as printed, by the converter and the reader alike",
      [[e["clue"]["text"] for e in got["entries"] if (e["number"], e["direction"]) == (1, "down")]
       for got in (fi.parse(INDY, "260105"), cv.independent_shape(INDY, "260105"))],
      [["Cab"], ["Cab"]])
 same("and a feed that prints something else is taken as it is",
      fi.source_clue(indy_pid, "1-down", "Hackney carriage"), "Hackney carriage")
-del fp.SOURCE_CLUE_WRONG[(indy_pid, "1-down")]
+del source_rows.SOURCE_CLUE_WRONG[(indy_pid, "1-down")]
 # (That the filed independent-12407 holds this printed clue is the state of the data:
 # tests/test_source_answer_wrong.py checks every SOURCE_CLUE_WRONG key against the file on disk.)
 same("independent-12407 4-down keeps its printed clue across a re-fetch (the feed garbles it)",

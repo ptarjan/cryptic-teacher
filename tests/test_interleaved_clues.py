@@ -5,7 +5,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 import file_archive_org_puzzles as fa
 import puzzle_integrity as pi
-import fetch_puzzle
+import source_rows
 from _check import quiet_want_got_args as check, fails
 
 
@@ -70,9 +70,9 @@ def gate(texts):
 
 def rows(*lights, text=None):
     for lid in shared:
-        fetch_puzzle.SOURCE_CLUE_WRONG.pop(("x-2", lid), None)
+        source_rows.SOURCE_CLUE_WRONG.pop(("x-2", lid), None)
     for lid in lights:
-        fetch_puzzle.SOURCE_CLUE_WRONG[("x-2", lid)] = ("", text or shared[lid], "Scan reads: " + (text or shared[lid]))
+        source_rows.SOURCE_CLUE_WRONG[("x-2", lid)] = ("", text or shared[lid], "Scan reads: " + (text or shared[lid]))
 
 
 every = {"19-across", "22-across", "2-down", "4-down"}
@@ -87,7 +87,7 @@ rows("19-across", text="It would take a pro to make him discontinue meeting")
 check("a row printing other words clears nothing", every, gate(shared))
 marked = dict(shared, **{"19-across": shared["19-across"] + " across the columns"})
 rows(*every)
-fetch_puzzle.SOURCE_CLUE_WRONG[("x-2", "19-across")] = ("", marked["19-across"], "Scan reads: it")
+source_rows.SOURCE_CLUE_WRONG[("x-2", "19-across")] = ("", marked["19-across"], "Scan reads: it")
 check("a row does not clear a stray mark", {"19-across"}, gate(marked))
 rows()
 print("FAILED" if fails else "ok")

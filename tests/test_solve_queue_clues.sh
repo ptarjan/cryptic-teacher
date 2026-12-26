@@ -63,7 +63,7 @@ from pathlib import Path
 sys.path.insert(0, "tools")
 import puzzle_paths
 puzzle_paths.PUZZLE_DIR = Path(sys.argv[1]) / "puzzles"
-import fetch_puzzle as F
+import fetch_puzzle as F, index_build
 from puzzle_io import read_puzzle_file
 
 
@@ -89,7 +89,7 @@ for k, p in enumerate(made[:2]):
 for p in made:
     put(p)
 os.environ["CT_REINDEX_IDS"] = ",".join(p["id"] for p in made)   # reindex(): just these
-F.reindex()
+index_build.reindex()
 
 
 # Counted here rather than imported: a test that asks the writer what the writer

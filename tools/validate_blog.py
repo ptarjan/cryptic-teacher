@@ -6,7 +6,7 @@ Moved out of validate_annotations.py unchanged; that module re-exports every nam
 import re
 import clue_types
 import definitions
-from fetch_puzzle import load_source_table
+from source_rows import load_source_table
 from puzzle_io import blog_facts_for
 from groups import entry_id
 

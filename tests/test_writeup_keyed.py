@@ -18,6 +18,7 @@ import copy, shutil, sys, tempfile
 from pathlib import Path
 import apply_solution
 import fetch_puzzle as F
+import index_build
 import puzzle_io
 import provenance
 import solve_packet
@@ -33,14 +34,14 @@ try:
                if blog(p := puzzle_io.read_puzzle_file(f)) and all(e.get("solution") for e in p["entries"]))
     path = tmp / src.name
     shutil.copy(src, path)
-    row = F.index_row(path)
+    row = index_build.index_row(path)
     check("a blog puzzle with every light answered is not marked", "writeupKeyed" not in row)
     check("and may be queued", puzzle_io.cold_solvable(row))
 
     blank = puzzle_io.read_puzzle_file(path)
     blank["entries"][0]["solution"] = None
     F.write_puzzle_file(path, blank)
-    row = F.index_row(path)
+    row = index_build.index_row(path)
     check("a blank light on a blog puzzle marks the row", row.get("writeupKeyed") is True)
     check("so no solve queue offers it", not puzzle_io.cold_solvable(row))
     check("the solve gate asks the same question", apply_solution.check_writeup(blank) != [])
@@ -53,7 +54,7 @@ try:
     check("the solve gate lets a fill through", apply_solution.check_writeup(partial) == [])
     check("the provenance check accepts the marker", not [f for f in provenance.check(partial) if "partial" in f])
     F.write_puzzle_file(path, partial)
-    row = F.index_row(path)
+    row = index_build.index_row(path)
     check("the row is not marked writeupKeyed", "writeupKeyed" not in row)
     check("the row says how many lights are open", row.get("partial") == 1)
     check("so a solve queue offers it", puzzle_io.cold_solvable(row))

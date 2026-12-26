@@ -26,6 +26,7 @@ from pathlib import Path
 
 import annotation
 import fetch_puzzle as fp
+import index_build
 import puzzle_io
 import shims
 import puzzle_integrity as PI
@@ -269,9 +270,9 @@ for n in cryptics:
         puzzle_integrity.check_puzzle(puzzle_io.read_puzzle_view(path), __import__("datetime").date(2099, 1, 1), flags)
         return flags
     readers = {
-        "fetch_puzzle.corpus_row (the corpus counts)": fp.corpus_row,
-        "fetch_puzzle.index_row (the reindex's index row)":
-            lambda p: {k: v for k, v in fp.index_row(p).items() if k != "hash"},
+        "index_build.corpus_row (the corpus counts)": index_build.corpus_row,
+        "index_build.index_row (the reindex's index row)":
+            lambda p: {k: v for k, v in index_build.index_row(p).items() if k != "hash"},
         "puzzle_style.style": lambda p: puzzle_style.style(puzzle_io.read_puzzle_view(p)),
         "difficulty.difficulty_row": difficulty.difficulty_row,
         "showcase.file_facts": lambda p: showcase.file_facts(puzzle_io.read_puzzle_view(p)),

@@ -1345,7 +1345,7 @@ def diff(ours, theirs, exact=False):
 
 
 def witness(theirs):
-    """The source's copy with the answers fetch_puzzle.SOURCE_ANSWER_WRONG
+    """The source's copy with the answers source_rows.SOURCE_ANSWER_WRONG
     proves the paper got wrong put right, as every write to the corpus puts
     them right: a known error in the source's key is not a finding."""
     import corroborate

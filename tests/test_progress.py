@@ -328,7 +328,7 @@ assert [d for _, _, _, d, *_ in trs][-2:] == [B.WAITING, "done"], trs
 night["2026-10-09"]["times"] = [10, 3, 4, 3, 2, 30, 4]
 P.save(night, path)
 # One counting path: a night's row and the overlay apply the index's own tests.
-import fetch_puzzle
+import index_build
 import puzzle_io
 from unittest import mock
 
@@ -336,9 +336,9 @@ from unittest import mock
 def told(solved, annotated, f):
     """What a night's row and the index's row say of puzzle file `f` where the index's two tests answer `solved` and `annotated`."""
     with mock.patch.multiple(puzzle_io, puzzle_is_solved=lambda p: solved, puzzle_is_annotated=lambda p: annotated), \
-         mock.patch.multiple(fetch_puzzle, puzzle_is_solved=lambda p: solved,
+         mock.patch.multiple(index_build, puzzle_is_solved=lambda p: solved,
                              shim_path=lambda p: Path(os.environ["TMP"]) / "told.js"):
-        night_row, index_row = R.puzzle_row(f), fetch_puzzle.index_row(f)
+        night_row, index_row = R.puzzle_row(f), index_build.index_row(f)
     return night_row[3] is not None, night_row[4], index_row["hasSolutions"]
 
 # puzzle_row views only fully annotated files (2026-10-15: viewing all ~55k

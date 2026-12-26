@@ -18,6 +18,7 @@ os.chdir(REPO)
 import _path  # puts tools/ on sys.path
 
 import fetch_puzzle as F
+import index_build
 import puzzle_paths
 import row_cache
 from _check import want_got_expected as check, fails
@@ -35,18 +36,18 @@ try:
     puzzle_paths.PUZZLE_DIR = tmp
     row_cache.STORE = str(tmp / "rows.sqlite")
 
-    check("local, no override: not allowed", False, F.full_reindex_allowed())
+    check("local, no override: not allowed", False, index_build.full_reindex_allowed())
     os.environ["GITHUB_ACTIONS"] = "true"
-    check("CI is exempt", True, F.full_reindex_allowed())
+    check("CI is exempt", True, index_build.full_reindex_allowed())
     del os.environ["GITHUB_ACTIONS"]
     os.environ["CT_ALLOW_FULL_REINDEX"] = "1"
-    check("CT_ALLOW_FULL_REINDEX=1 allows", True, F.full_reindex_allowed())
+    check("CT_ALLOW_FULL_REINDEX=1 allows", True, index_build.full_reindex_allowed())
     del os.environ["CT_ALLOW_FULL_REINDEX"]
 
     # 1. the command line
     ran = []
-    real_reindex = F.reindex
-    F.reindex = lambda unless_cold=False: ran.append(1) or {"puzzles": [], "latest": None}
+    real_reindex = index_build.reindex
+    index_build.reindex = lambda unless_cold=False: ran.append(1) or {"puzzles": [], "latest": None}
     check("plain --reindex is refused (exit 2)", 2, F.main(["--reindex"]))
     check("and rebuilt nothing", [], ran)
     os.environ["CT_REINDEX_IDS"] = "x"
@@ -56,15 +57,15 @@ try:
     os.environ.pop("CT_ALLOW_FULL_REINDEX", None)
     os.environ["CT_ALLOW_PLAIN_REINDEX"] = "1"
     check("CT_ALLOW_PLAIN_REINDEX=1 lets the command start", 0, F.main(["--reindex"]))
-    check("but is not a full-scan permit", False, F.full_reindex_allowed())
+    check("but is not a full-scan permit", False, index_build.full_reindex_allowed())
     del os.environ["CT_ALLOW_PLAIN_REINDEX"]
 
     # 2. the miss guard, on the real reindex() with an empty cache: 4 rows
     # missing against a limit of 3 stops it before anything is made or scored.
-    F.reindex = real_reindex
-    F.FULL_SCAN_MISSES = 3
+    index_build.reindex = real_reindex
+    index_build.FULL_SCAN_MISSES = 3
     try:
-        F.reindex()
+        index_build.reindex()
         got = "rebuilt"
     except SystemExit as err:
         got = str(err)
@@ -76,7 +77,7 @@ try:
     # The plain-reindex flag does not skip the guard; the full flag does.
     os.environ["CT_ALLOW_PLAIN_REINDEX"] = "1"
     try:
-        F.reindex()
+        index_build.reindex()
         got = "rebuilt"
     except SystemExit as err:
         got = str(err)
@@ -85,8 +86,8 @@ try:
     os.environ["CT_ALLOW_FULL_REINDEX"] = "1"
     try:
         rows_full = row_cache.cached_map(
-            "fetch_puzzle", F.index_row, F.puzzle_files(), roots={"index_row_deps"},
-            deps=F.index_row_deps, max_miss=None if F.full_reindex_allowed() else 3)
+            "fetch_puzzle", index_build.index_row, F.puzzle_files(), roots={"index_row_deps"},
+            deps=index_build.index_row_deps, max_miss=None if index_build.full_reindex_allowed() else 3)
         got = len(rows_full)
     except row_cache.TooManyMisses:
         got = "raised"
@@ -142,13 +143,13 @@ try:
         W.tempfile.mkdtemp = real_mkdtemp
 
     # Under the threshold the guard stays out of the way.
-    F.FULL_SCAN_MISSES = 4
-    rows = row_cache.cached_map("fetch_puzzle", F.index_row, F.puzzle_files(),
-                                roots={"index_row_deps"}, deps=F.index_row_deps, max_miss=4)
+    index_build.FULL_SCAN_MISSES = 4
+    rows = row_cache.cached_map("fetch_puzzle", index_build.index_row, F.puzzle_files(),
+                                roots={"index_row_deps"}, deps=index_build.index_row_deps, max_miss=4)
     check("at the threshold: rows made", 4, len(rows))
     try:
-        row_cache.cached_map("fetch_puzzle", F.index_row, F.puzzle_files(),
-                             roots={"index_row_deps"}, deps=F.index_row_deps, max_miss=0)
+        row_cache.cached_map("fetch_puzzle", index_build.index_row, F.puzzle_files(),
+                             roots={"index_row_deps"}, deps=index_build.index_row_deps, max_miss=0)
         got = "ok"
     except row_cache.TooManyMisses:
         got = "raised"

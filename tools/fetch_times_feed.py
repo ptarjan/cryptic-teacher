@@ -1251,8 +1251,8 @@ def main(argv=None):
             return 1
         cache_path(*FIRST).write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
         file_all(only=1)
-        import fetch_puzzle
-        fetch_puzzle.reindex()
+        import index_build
+        index_build.reindex()
         return 0
     if a.daily_narrow:
         CACHE.mkdir(parents=True, exist_ok=True)
@@ -1353,8 +1353,8 @@ def main(argv=None):
                        {"sundaytimes": SUNDAY_TIMES, "mephisto": MEPHISTO}.get(a.series_file) or
                        (DAILY if a.daily_series else QUICK)))
         if not a.dry_run:
-            import fetch_puzzle
-            fetch_puzzle.reindex()
+            import index_build
+            index_build.reindex()
     return 0
 
 

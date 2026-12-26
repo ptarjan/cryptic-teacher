@@ -141,10 +141,11 @@ def main():
     import contextlib
     import io
     import fetch_puzzle
-    saved = dict(fetch_puzzle.SOURCE_ANSWER_WRONG)
+    import source_rows
+    saved = dict(source_rows.SOURCE_ANSWER_WRONG)
     try:
-        fetch_puzzle.SOURCE_ANSWER_WRONG.clear()
-        fetch_puzzle.SOURCE_ANSWER_WRONG[("p-1", "1-across")] = ("ABD", "ABC", "test")
+        source_rows.SOURCE_ANSWER_WRONG.clear()
+        source_rows.SOURCE_ANSWER_WRONG[("p-1", "1-across")] = ("ABD", "ABC", "test")
         ents = [{"number": 1, "direction": "across", "length": 3, "solution": "ABD",
                  "alteration": {"from": "ABC"}}]
         err = io.StringIO()
@@ -155,8 +156,8 @@ def main():
         fetch_puzzle.correct_source_answers("p-1", ents)
         assert ents[0]["solution"] == "ABC"
     finally:
-        fetch_puzzle.SOURCE_ANSWER_WRONG.clear()
-        fetch_puzzle.SOURCE_ANSWER_WRONG.update(saved)
+        source_rows.SOURCE_ANSWER_WRONG.clear()
+        source_rows.SOURCE_ANSWER_WRONG.update(saved)
     print("ok   correct_source_answers leaves an altered light alone")
 
     # A post whose answers differ from the annotated answers is another puzzle's.

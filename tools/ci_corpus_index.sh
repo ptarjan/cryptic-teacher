@@ -4,7 +4,7 @@
 # and run the scripts that do not read its output meanwhile.
 # Needs the restored caches (the action restores them first) and the toolchain.
 # CT_SHIMS_WAIT: a command that ends once the shims are unpacked, for a caller whose restore of them still
-# runs; the reindex does what needs none of them first (fetch_puzzle.SHIMS_WAIT).
+# runs; the reindex does what needs none of them first (index_build.SHIMS_WAIT).
 # CT_INDEX_HAND=TAR: pack the index once it is built, for the run's other jobs (tools/handed_index.py): beside what the
 # caller does next, which waits for it with `bg_job.sh wait pack-index` and fails if it did.
 # CT_INDEX_TAKE=TAR: take the one a job of this run has built, which `cache_bg.sh bg restore handed` brings; one that
@@ -24,7 +24,7 @@ take() {  # take NAME TAR: put the index in place that `cache_bg.sh bg restore N
   [ -f "$2" ] || return 1
   bash -c "${CT_SHIMS_WAIT:?the shims come from the deploy, not with the index}" || exit 1
   python3 tools/handed_index.py take "$2" || return 1
-  [ -z "${CT_INDEX_READY:-}" ] || touch "$CT_INDEX_READY"   # as the reindex does (fetch_puzzle.INDEX_READY)
+  [ -z "${CT_INDEX_READY:-}" ] || touch "$CT_INDEX_READY"   # as the reindex does (index_build.INDEX_READY)
 }
 if [ -n "${CT_INDEX_LIGHT:-}" ] && take light "$CT_INDEX_LIGHT"; then
   # Nothing to hand on: what waits for the packing is told it is done.

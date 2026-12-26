@@ -62,7 +62,7 @@ way carry solutions detail (the same block apply_solution.py fills for a
 model's own solve) and the site marks them unofficial. A puzzle too new to be blogged yet,
 or whose blog post fails verification against the grid, gets solution: None
 instead — same shape the app already uses for a prize puzzle whose answers
-haven't been published (see hasSolutions in fetch_puzzle.reindex).
+haven't been published (see hasSolutions in index_build.reindex).
 
 Writes <out>/cyclops-<number>.json (preserving any existing per-clue annotations
 via merge_annotations). It does not rebuild puzzles/index.json or puzzles/idx/:

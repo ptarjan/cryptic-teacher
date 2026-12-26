@@ -52,7 +52,7 @@ import annotate_check
 import apply_solution
 import await_preamble
 import clues_only
-import fetch_puzzle
+import source_rows
 import puzzle_io
 import groups
 import provenance
@@ -122,7 +122,7 @@ def hint_holders(puzzle):
 
 def run_corrected(pid, entry):
     """Whether `entry`'s clue reads as its source_clue_wrong row prints it: a correction the run filed."""
-    row = fetch_puzzle.SOURCE_CLUE_WRONG.get((pid, entry_id(entry)))
+    row = source_rows.SOURCE_CLUE_WRONG.get((pid, entry_id(entry)))
     return bool(row) and not validate_committed.clue_row_disk_problems(entry["clue"].get("text") or "", *row)
 
 
@@ -131,8 +131,8 @@ def forget_unshown(puzzle):
     sent back, or of a hint dropped. The caller's staging takes the same rows off the disk (discard_clue_rows.py)."""
     for e in puzzle["entries"]:
         key = puzzle["id"], entry_id(e)
-        if key in fetch_puzzle.SOURCE_CLUE_WRONG and not run_corrected(puzzle["id"], e):
-            del fetch_puzzle.SOURCE_CLUE_WRONG[key]
+        if key in source_rows.SOURCE_CLUE_WRONG and not run_corrected(puzzle["id"], e):
+            del source_rows.SOURCE_CLUE_WRONG[key]
 
 
 def with_runs_hints(puzzle, ran, ids, drop=()):

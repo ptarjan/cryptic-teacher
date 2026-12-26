@@ -3,7 +3,7 @@
 
      node tests/test_reprints.js
 
-   1. fetch_puzzle.reprint_rows() turns an original's source.reprintedIn into
+   1. index_build.reprint_rows() turns an original's source.reprintedIn into
       one `reprints` row per reprint, newest first, named in the reprinting
       paper's style, and takes the field off the puzzle row.
    2. ?p=<reprint id> goes to the original; progress saved under the reprint id
@@ -31,13 +31,13 @@ const { plain: check, fails } = require("./_check.js");
   const out = execFileSync("python3", ["-c", `
 import json, sys
 sys.path.insert(0, ${JSON.stringify(require("path").join(__dirname, "..", "tools"))})
-import fetch_puzzle as F
+import fetch_puzzle as F, index_build
 rows = [{"id": "timesquick-3146", "date": "2026-05-22", "reprintedIn": [
           {"series": "globeandmail", "number": 3146, "date": "2026-07-10"}]},
         {"id": "timesquick-3147", "date": "2026-05-25", "reprintedIn": [
           {"series": "globeandmail", "number": 3147, "date": "2026-07-13"}]},
         {"id": "times-1", "date": "2026-05-25", "reprintedIn": []}]
-print(json.dumps({"reprints": F.reprint_rows(rows), "left": [sorted(r) for r in rows]}))
+print(json.dumps({"reprints": index_build.reprint_rows(rows), "left": [sorted(r) for r in rows]}))
 `], { encoding: "utf8" });
   const { reprints, left } = JSON.parse(out);
   check(reprints.length === 2 && reprints[0].id === "globeandmail-3147",
@@ -56,7 +56,7 @@ print(json.dumps({"reprints": F.reprint_rows(rows), "left": [sorted(r) for r in 
 import json, sys, tempfile
 from pathlib import Path
 sys.path.insert(0, ${JSON.stringify(require("path").join(__dirname, "..", "tools"))})
-import fetch_puzzle as F, coverage as C
+import fetch_puzzle as F, coverage as C, index_build
 rows = [{"id": "times-18574", "series": "times", "date": "1991-06-01", "reprintedIn": []},
         {"id": "times-13714", "series": "times", "date": "1974-05-30", "reprintedIn": []},
         {"id": "timesquick-3150", "series": "timesquick", "date": "2026-05-28", "reprintedIn": []},
@@ -75,7 +75,7 @@ renamed = {"book-35006": "times-18574",          # out of the book: a reprint ro
            "globeandmail-3150": "timesquick-3150", # no reprintedIn: a row, undated
            "canberra-740705": "times-13714",      # dated by its number
            "herald-12": "book-35011"}             # herald is gone from the table: none
-got = F.reprint_rows(rows, renamed)
+got = index_build.reprint_rows(rows, renamed)
 tmp = Path(tempfile.mkdtemp())
 folded = {"source": {"reprintedIn": [{"series": "canberra", "number": 740601, "date": "1974-06-01"}]}}
 for rel, body in (("puzzles/times/1991/times-18574.json", {}), ("puzzles/book/1993/book-35009.json", {}),

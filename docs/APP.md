@@ -925,7 +925,7 @@ times as long. So:
   tests.yml each job makes a part and takes the others' through a cache
   named by the run (`tools/row_share.py`). An index row's making writes
   the puzzle's shim: a share carries the shims that changed, and a shim
-  that did not is not written again (`fetch_puzzle.index_row`).
+  that did not is not written again (`index_build.index_row`).
   The burn's re-plan has minutes and shares them, so its rows
   (`tools/plan_rows.py`: the showcase's facts and the indicator cover's
   phrases, one read a file) are off the raw file and keyed on no view and

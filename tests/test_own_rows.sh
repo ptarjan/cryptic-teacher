@@ -74,7 +74,7 @@ alert() { echo "$*" >>"$ALERTS"; }
 PYTHONPATH=tools python3 - "$A" "$B" <<'PY'
 import json, sys
 from pathlib import Path
-import fetch_puzzle as fetcher, puzzle_io
+import fetch_puzzle as fetcher, puzzle_io, source_rows
 from groups import entry_id
 
 from json_merge import dump_lines
@@ -91,7 +91,7 @@ def file_row(table, key, row):
 for pid in sys.argv[1:]:
     path = fetcher.puzzle_paths.find(pid)
     puzzle = json.loads(path.read_text())
-    held = {e for (p, e) in fetcher.SOURCE_CLUE_WRONG if p == pid}
+    held = {e for (p, e) in source_rows.SOURCE_CLUE_WRONG if p == pid}
     entry = next(e for e in puzzle["entries"] if entry_id(e) not in held)
     served = entry["clue"]["text"]
     entry["clue"]["text"] = "Mended " + served
@@ -128,11 +128,11 @@ check "after B's discard the tree is clean" "" "$(git status --porcelain)"
 check "no alert" "" "$(cat "$ALERTS" 2>/dev/null)"
 
 bad=$(PYTHONPATH=tools python3 - <<'PY'
-import fetch_puzzle as fetcher, puzzle_io
+import fetch_puzzle as fetcher, puzzle_io, source_rows
 from groups import entry_id
 
 bad = []
-for (pid, eid), (_served, printed, _why) in fetcher.SOURCE_CLUE_WRONG.items():
+for (pid, eid), (_served, printed, _why) in source_rows.SOURCE_CLUE_WRONG.items():
     path = fetcher.puzzle_paths.find(pid)
     if path is None:
         continue

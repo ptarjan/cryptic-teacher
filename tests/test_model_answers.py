@@ -9,6 +9,7 @@ os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import copy
 import _path  # puts tools/ on sys.path
 import apply_annotations as A, fetch_puzzle, provenance, reopen_answers as R
+import source_rows
 import puzzle_io
 from groups import entry_id
 
@@ -117,11 +118,11 @@ del lost["solutions"]["printed"]
 check("provenance refuses a partly printed model fill without its printed list",
       any("solutions.printed lists 0" in f for f in provenance.check(lost)))
 misprint = copy.deepcopy(base)
-fetch_puzzle.SOURCE_ANSWER_WRONG[(base["id"], p_eid)] = ("MISQUOTEZ", "MISQUOTES", "test")
+source_rows.SOURCE_ANSWER_WRONG[(base["id"], p_eid)] = ("MISQUOTEZ", "MISQUOTES", "test")
 misprint["solutions"]["printed"][p_eid] = "MISQUOTEZ"
 check("a key misprint SOURCE_ANSWER_WRONG corrects is not ground truth",
       not provenance.check(misprint) and provenance.printed_answers(misprint)[p_eid] == "MISQUOTES")
-del fetch_puzzle.SOURCE_ANSWER_WRONG[(base["id"], p_eid)]
+del source_rows.SOURCE_ANSWER_WRONG[(base["id"], p_eid)]
 check("without the row the misprint still binds",
       any("the paper printed MISQUOTEZ" in f for f in provenance.check(misprint)))
 
@@ -221,7 +222,7 @@ for pid in ("ftcryptic-984", "ftcryptic-1008", "ftcryptic-1018", "ftcryptic-1148
     opened = R.reopen(opened, sent, force=True)
     for key, row in rows.items():   # each, those of a clue the reopened file leaves as it was included
         if key[0] == pid:
-            fetch_puzzle.SOURCE_CLUE_WRONG[key] = row
+            source_rows.SOURCE_CLUE_WRONG[key] = row
             sent_back_rows += key[1] in sent
     out = R.hinted_if_valid(path_, opened, run, sent)
     old, new = ({entry_id(e): e for e in (p or opened)["entries"]} for p in (run, out))

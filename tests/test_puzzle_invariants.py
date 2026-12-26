@@ -34,6 +34,7 @@ import copy
 import corroborate
 import datetime
 import fetch_puzzle as fetcher
+import source_rows
 import puzzle_io
 import json
 import part_checkout
@@ -321,7 +322,7 @@ if SLICE == 0:
     same("book years are not a sequence", grep('^DATES book-years '), "DATES book-years 0")
 same("each file is in its series' folder, named by its series, which the slices go by, and there once", grep('^ASTRAY '), "ASTRAY []")
 print(grep('^READ '))
-same("the answer table is not empty", bool(fetcher.SOURCE_ANSWER_WRONG), True)
+same("the answer table is not empty", bool(source_rows.SOURCE_ANSWER_WRONG), True)
 same("every SOURCE_ANSWER_WRONG key names a real entry whose stored answer is the corrected one", grep('^ROWS answers '), "ROWS answers none")
 same("every SOURCE_CLUE_WRONG key holds its printed clue on disk and corrects something", grep('^ROWS clues '), "ROWS clues none")
 same("the corpus's setters and dates are clean", grep('^CORPUS '), "CORPUS clean")

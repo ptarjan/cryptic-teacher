@@ -27,6 +27,7 @@ REPO = Path(__file__).resolve().parent.parent
 import _path  # puts tools/ on sys.path
 import _swept
 import fetch_puzzle as fp
+import index_build
 import puzzle_io
 import shims
 import shape_queue
@@ -118,7 +119,7 @@ def write_shims(out):
     KEPT = _swept.Kept(f"shim_format-{SLICE}", {"shims": {"shim_text", "browser_puzzle"}, "puzzle_io": {"read_puzzle_file"}}, __file__,
                        more=subprocess.run(["node", "--version"], capture_output=True, text=True, check=True).stdout)
     sample = [f for f in files[::STRIDE][SLICE::SLICES] if f.stem not in frozen]
-    keys = {f: KEPT.key(f, *fp.index_row_deps(f, {"id": f.stem})) for f in sample} if KEPT.at else {}
+    keys = {f: KEPT.key(f, *index_build.index_row_deps(f, {"id": f.stem})) for f in sample} if KEPT.at else {}
     for f in sample:
         if keys.get(f) in KEPT:
             KEPT.get(keys[f])

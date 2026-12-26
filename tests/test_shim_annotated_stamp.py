@@ -15,7 +15,7 @@ from pathlib import Path
 import _path  # puts tools/ on sys.path
 import annotation
 import _swept
-import fetch_puzzle as fp
+import index_build
 import puzzle_io
 import shims
 import shape_queue
@@ -29,14 +29,14 @@ def main():
     held = shape_queue.stamp()
     shape_queue.stamp = lambda: held
     mine, of = (int(x) for x in os.environ["CI_SLICE"].split("/"))
-    files = sorted(fp.puzzle_files())[::STRIDE][mine::of]
+    files = sorted(index_build.puzzle_files())[::STRIDE][mine::of]
     bad = []
     seen = {True: 0, False: 0}
     # In CI a puzzle both were found to agree on is asked again when it, what they read of it or their code moves.
-    kept = _swept.Kept(f"shim_annotated_stamp-{mine}", {"fetch_puzzle": {"corpus_row"}, "shims": {"browser_puzzle"}, "puzzle_io": {"read_puzzle_file"}}, __file__)
+    kept = _swept.Kept(f"shim_annotated_stamp-{mine}", {"index_build": {"corpus_row"}, "shims": {"browser_puzzle"}, "puzzle_io": {"read_puzzle_file"}}, __file__)
     before = 0
     for f in files:
-        key = kept.key(f, *fp.index_row_deps(f, {"id": f.stem})) if kept.at else None
+        key = kept.key(f, *index_build.index_row_deps(f, {"id": f.stem})) if kept.at else None
         if key in kept:
             seen[kept.get(key)] += 1
             before += 1
@@ -44,9 +44,9 @@ def main():
         # One read and one view of each file, handed to both.
         puzzle = puzzle_io.read_puzzle_file(f)
         view = view_puzzle(puzzle)
-        puzzle_io.read_puzzle_view = fp.read_puzzle_view = lambda path, view=view: view
+        puzzle_io.read_puzzle_view = index_build.read_puzzle_view = lambda path, view=view: view
         annotation.view_puzzle = lambda p, view=view: view
-        row = fp.corpus_row(f)[1]
+        row = index_build.corpus_row(f)[1]
         stamp = shims.browser_puzzle(puzzle).get("annotated")
         seen[row] += 1
         if stamp is not row:
