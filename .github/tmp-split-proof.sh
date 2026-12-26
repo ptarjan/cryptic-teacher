@@ -171,8 +171,11 @@ case $LAB_JOB in
   ;;
 2)
   tree old "$OLD"; tree new "$NEW"
-  index old & a=$!; index new & b=$!; wait $a; wait $b; echo "indexed at $(date +%T)"
-  build old --reuse-first --render-limit 300 & a=$!; build new --reuse-first --render-limit 300 & b=$!; wait $a; wait $b; echo "built at $(date +%T)"
+  index old; echo "indexed at $(date +%T)"
+  # Same puzzles in both trees: the second takes the first's generated data.
+  (cd old && git ls-files -o -i --exclude-standard -z puzzles abbreviations.js idx.js | tar --null -T - -cf -) | (cd new && tar -xf -)
+  echo "copied at $(date +%T)"
+  build old --reuse-first --render-limit 300; build new --reuse-first --render-limit 300; echo "built at $(date +%T)"
   cd "$W"
   (cd new && node tools/web_build.js)
   # The old app is built from its own tree.
