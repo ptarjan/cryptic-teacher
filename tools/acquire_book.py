@@ -69,6 +69,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import signal
 import sys
 import time
@@ -76,6 +77,7 @@ import urllib.error
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 import book_queue
+import book_text
 import grid_verdict
 import http_fetch
 import ocr_clues
@@ -376,6 +378,25 @@ def is_jigsaw(p):
 JIGSAW_MIN_CLUES = 12
 
 
+def jigsaw_gap(clues):
+    """Why a jigsaw's list is not whole by its own labels, or None: a list
+    numbered 1, 2, 3 ... skips a number or closes a clue on no count, one
+    lettered A, B, C ... skips a letter. A list with neither says nothing."""
+    numbers = [int(c["number"]) if (c.get("number") or "").isdigit() else None for c in clues]
+    if sum(n is not None for n in numbers) > len(clues) / 2:
+        wrong = [i for i, n in enumerate(numbers, 1) if n is not None and n != i]
+        if wrong:
+            return f"its numbered list is not whole: clue {wrong[0]} is printed {numbers[wrong[0] - 1]}"
+    letters = [m.group(1) for c in clues if (m := re.match(r"([A-Z])(?:['\u2019]s)?\b", c.get("clue") or ""))]
+    if len(set(letters)) >= 15:
+        lost = sorted(set("ABCDEFGHIJKLMNOPQRSTUVWXYZ") - set(letters))
+        if lost:
+            return f"its lettered list is not whole: no clue for {', '.join(lost)}"
+    if missing := [i for i, c in enumerate(clues, 1) if not c.get("enumeration")]:
+        return f"clue {missing[0]} closes on no count"
+    return None
+
+
 def file_jigsaw(p, identifier, clues_dir, write=True):
     """The report row for a Method: jigsaw, held clues-only as `unplaced` with
     `cluesUnplaced` (clues_only.from_jigsaw) when `write`. Each clue is
@@ -387,13 +408,16 @@ def file_jigsaw(p, identifier, clues_dir, write=True):
     bn = p["book_number"]
     clues, reasons = [], []
     for i, c in enumerate(p["clues"], 1):
-        text = ocr_clues.alone(c.get("clue"), f"{i}-jigsaw", c.get("enumeration"))
+        text = book_text.mended(ocr_clues.alone(c.get("clue"), f"{i}-jigsaw", c.get("enumeration")),
+                                c.get("enumeration"))
         clues.append((text, c.get("enumeration")))
         why = ocr_clues.unfit(text, c.get("enumeration"))
         if why:
             reasons.append(f"clue {i}: {why}")
     if len(clues) < JIGSAW_MIN_CLUES:
         reasons.insert(0, f"only {len(clues)} clues read under its Method: line")
+    if gap := jigsaw_gap(p["clues"]):
+        reasons.append(gap)
     row = {"book_number": bn, "setter": p.get("setter"), "jigsaw": True,
            "lights_recovered": len(clues), "reasons": reasons}
     if reasons:
@@ -725,6 +749,10 @@ def screen_puzzles(args, puzzles, quality, rows, clues_dir):
             clues_filed += 1 if rows[bn].get("filed") else 0
             continue
         across, down, notes, damage = build_spec(p)
+        for light in across + down:
+            printed = light[3] if len(light) > 3 else None
+            if printed and not printed.get("synthesised"):
+                printed["clue"] = book_text.mended(printed.get("clue"), printed.get("enumeration"))
         copy = reprint_of(pid, across, down) if args.file else None
         if copy:
             path = book_queue.save_reprint(copy, args.identifier, bn, across, down)
