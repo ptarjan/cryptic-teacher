@@ -424,6 +424,50 @@ check("a title with the number alone still numbers the puzzle",
           "Times Cryptic Jumbo 1296", "Mephisto 3000", "Times Cryptic No 26826",
           "Times Cryptic Jumbo No 1284")]))
 
+def italic():
+    """A clue the feed marks up files as plain text with its italics beside it."""
+    data = {"headline": "Times Quick Cryptic No 9", "copy": {
+        "title": "Times Quick Cryptic No 9", "id": "100", "setter": "Des",
+        "crosswordtype": "Quick Cryptic", "gridsize": {"cols": "3", "rows": "3"},
+        "settings": {"solution": "CATO EWED"},
+        "clues": [
+            {"title": "Across", "clues": [
+                {"number": "1", "clue": "See <i>Pet</i>", "format": "3", "answer": "CAT"},
+                {"number": "3", "clue": "Married", "format": "1-2", "answer": "W-ED"}]},
+            {"title": "Down", "clues": [
+                {"number": "1", "clue": "Dairy animal", "format": "3", "answer": "COW"},
+                {"number": "2", "clue": "Digit", "format": "3", "answer": "TED"}]}]}}
+    clue = f.convert(data, datetime.date(2014, 3, 20))[0]["entries"][0]["clue"]
+    return f"{clue['text']} {clue.get('italics')}"
+
+
+check("a clue's italics leave its text and travel beside it",
+      "See Pet [{'at': 4, 'length': 3}]", italic())
+
+
+def index():
+    """What is cached is listed off the index, each file read once."""
+    import json
+    import tempfile
+    held = f.CACHE, f.INDEX
+    f.CACHE = Path(tempfile.mkdtemp())
+    f.INDEX = f.CACHE / "index.json"
+    puzzle = {"copy": {"title": "Times Quick Cryptic No 1371", "crosswordtype": "Quick Cryptic"}}
+    (f.CACHE / "20190611-43830.json").write_text(json.dumps(puzzle))
+    first = f.cached_numbers()
+    (f.CACHE / "20190611-43830.json").write_text("not read again")
+    f.forget(f.CACHE)
+    again = f.cached_numbers()
+    f.CACHE, f.INDEX = held
+    return f"{first} {first == again}"
+
+
+check("the cached puzzles are listed by series, number and date, each file read once",
+      "[('timesquick', 1371, '2019-06-11')] True", index())
+
+check("a missing Quick is dated from its nearest held neighbour",
+      "2019-06-11", f.jumbo_dates(1371, {}, {1372: datetime.date(2019, 6, 12)}, f.QUICK)[0].isoformat())
+
 check("a cache write is retried through a share drop",
       "written after 3 tries, waited [60, 60]", drop())
 

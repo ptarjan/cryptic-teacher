@@ -765,6 +765,26 @@ def _real(w, words, vocab):
     return split(w, words)
 
 
+def place_orphans(grid, rec):
+    """The clues the post printed with no number (rec `orphans`), numbered by
+    `grid`: each goes to the light no entry has that lies in its direction
+    between the numbers printed round it, is its answer's length and agrees
+    with every letter crossing it. One that fits two such lights, or a light
+    two of them fit, is left out."""
+    lights = rg.light_cells(grid)
+    entries = {(e["number"], e["direction"]): e for e in rec["entries"]}
+    known = {c: ch for k, e in entries.items() if k in lights and len(e["answer"] or "") == len(lights[k])
+             for c, ch in zip(lights[k], e["answer"])}
+    fits = [(o, k) for o in rec.get("orphans", ()) for k, cells in lights.items()
+            if k not in entries and o["clue"] and o["answer"] and k[1] == o["direction"]
+            and o["after"] < k[0] and (o["before"] is None or k[0] < o["before"])
+            and len(o["answer"]) == len(cells)
+            and all(known.get(c, ch) == ch for c, ch in zip(cells, o["answer"]))]
+    return [dict({f: v for f, v in o.items() if f not in ("after", "before")}, number=k[0])
+            for o, k in fits
+            if sum(x is o for x, _ in fits) == 1 and sum(j == k for _, j in fits) == 1]
+
+
 def settle(grid, rec, vocab, lenient=False):
     """(corrections, None) when the answers as blogged fit this grid, or can be
     made to by correcting the fewest answers in exactly one way; else
@@ -873,11 +893,12 @@ MISSPELT = {
 
 def answers(rec, row):
     """This puzzle's entries with the grid row's corrections applied: the
-    answers to publish, which are not always the blog's."""
+    answers to publish, which are not always the blog's, and the clues the grid
+    numbered (`placed`, place_orphans)."""
     fix = {(n, d): a for (post, n, d), a in MISSPELT.items() if post == rec["post_id"]}
     fix.update({(c["number"], c["direction"]): c["answer"] for c in row.get("corrections", ())})
     return [dict(e, answer=fix.get((e["number"], e["direction"]), e["answer"]))
-            for e in rec["entries"]]
+            for e in rec["entries"] + row.get("placed", [])]
 
 
 def solve_barred(rec, n):
@@ -1373,6 +1394,8 @@ def light_key(rec):
                      e.get("heading") or "") for e in rec["entries"])
     unsplit = [(g["lights"], g.get("answer") or g.get("answer_printed"), g.get("enumeration"))
                for g in rec.get("unsplit") or ()]
+    if rec.get("orphans"):
+        unsplit += [(o["direction"], o["after"], o["before"], o["answer"]) for o in rec["orphans"]]
     raw = json.dumps([lights, unsplit], ensure_ascii=False, sort_keys=True)
     return hashlib.sha1(raw.encode("utf-8")).hexdigest()[:12]
 
@@ -1456,7 +1479,7 @@ def has_clues(rec):
     return bool(es) and sum(bool(e.get("clue")) for e in es) >= 0.9 * len(es)
 
 
-def row(rec, grid, how, fixes):
+def row(rec, grid, how, fixes, placed=()):
     """One line of grids.jsonl. `corrections` is only there when the blog got
     an answer wrong; read the answers through answers(), never off the post."""
     r = {"post_id": rec["post_id"], "series": rec["series"],
@@ -1464,6 +1487,8 @@ def row(rec, grid, how, fixes):
          "how": how}
     if fixes:
         r["corrections"] = fixes
+    if placed:
+        r["placed"] = placed
     return r
 
 
@@ -1566,11 +1591,13 @@ def run(limit_puzzles=None, series=None, write=True, seed=None,
     start, due, tried = clock(), len(recs), 0
 
     def solved(rec, made, lit, grids, why):
-        fixes = []
+        fixes, placed = [], []
         if rec["series"] not in BARRED:
             grids, why = held_tiebreak(rec, grids, why)
         if len(grids) == 1:
-            fixes, refused = settle(grids[0], rec, vocab, lenient="tolerant" in why)
+            placed = place_orphans(grids[0], rec)
+            fixes, refused = settle(grids[0], dict(rec, entries=rec["entries"] + placed),
+                                    vocab, lenient="tolerant" in why)
             if refused:
                 grids, why = [], refused
         # A bucket is a category, not a sentence: the two outcomes that carry
@@ -1592,7 +1619,7 @@ def run(limit_puzzles=None, series=None, write=True, seed=None,
         if not grids:
             holes.append((rec["series"], rec["slug"], len(rec["entries"])))
         elif out and len(grids) == 1:
-            out.write(json.dumps(row(rec, grids[0], why, made + fixes),
+            out.write(json.dumps(row(rec, grids[0], why, made + fixes, placed),
                                  ensure_ascii=False) + "\n")
             out.flush()   # hours per run; a killed one keeps what it solved
 

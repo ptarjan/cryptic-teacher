@@ -964,8 +964,10 @@ CLUED_REACH = 2
 ORPHAN = 0
 
 
-def number_orphans(entries):
-    """Give each unnumbered clue the one number it can be, or drop it.
+def number_orphans(entries, orphans=None):
+    """Give each unnumbered clue the one number it can be, or drop it into
+    `orphans` with the numbers printed `after` and `before` it, for the grid to
+    place (times_grids.place_orphans).
 
     A list runs in number order, so an unnumbered clue printed between 11 and
     13 across is a light numbered 12 -- the one number between its neighbours
@@ -986,6 +988,9 @@ def number_orphans(entries):
         mine = same.index(e)
         before = [x["number"] for x in same[:mine] if x["number"] != ORPHAN]
         after = [x["number"] for x in same[mine + 1:] if x["number"] != ORPHAN]
+        if orphans is not None:
+            orphans.append(dict(e, after=before[-1] if before else 0,
+                                before=after[0] if after else None))
         if not after:
             continue
         taken = {x["number"] for x in same}
@@ -1001,6 +1006,8 @@ def number_orphans(entries):
         if len(free) == 1:
             e["number"] = free[0]
             kept.append(e)
+            if orphans is not None:
+                orphans.pop()
     entries[:] = kept
 
 
@@ -1072,7 +1079,8 @@ def parse_post(post):
     if series is None:
         return None
 
-    entries, unsplit = read_entries(lines(post["content"]["rendered"]))
+    orphans = []
+    entries, unsplit = read_entries(lines(post["content"]["rendered"]), orphans)
     if not entries and not unsplit:
         return None
     number = puzzle_number(post)
@@ -1085,13 +1093,16 @@ def parse_post(post):
     }
     if unsplit:
         rec["unsplit"] = unsplit
+    if orphans:
+        rec["orphans"] = orphans
     return rec
 
 
-def read_entries(rendered):
+def read_entries(rendered, orphans=None):
     """(entries, unsplit) off a post's flattened lines: every light the clue
     list names, with its clue, answer and enumeration, and the linked clues
-    whose split the post does not settle."""
+    whose split the post does not settle. `orphans`, a list, takes the clues
+    printed with no number that their place in the list does not settle."""
     entries, unsplit = [], []
     direction, lights, clue, enum, head_clue = None, None, None, None, None
     # A bare number cell owns the line after it: in the table eras the clue
@@ -1374,7 +1385,7 @@ def read_entries(rendered):
             just_clued = CLUED_REACH
 
     unanswered()
-    number_orphans(entries)
+    number_orphans(entries, orphans)
     place_continuations(entries, unsplit, guessed, pointers)
     one_entry_per_light(entries)
     trim_continuations(entries)

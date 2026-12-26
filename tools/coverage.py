@@ -130,6 +130,9 @@ def _causes():
     import file_livejournal_puzzles
     for key, words in file_livejournal_puzzles.LOST_CAUSES.items():
         out[key] = Cause("tools/file_livejournal_puzzles.py", words, False, False)
+    out[("times-feed", "cached-not-filed")] = Cause(
+        "tools/fetch_times_feed.py", "the Times feed's copy is cached and never filed: "
+        "fetch_times_feed.py --file (--daily-series, --jumbo-series or --series-file for the others)", True, False)
     out[("none", "no-source")] = Cause(
         "tools/first_issue.py", "no source we know prints it: find one (tools/first_issue.py SOURCES)", False, False)
     import file_blog_puzzles
@@ -774,6 +777,12 @@ def collect(today=None):
             claim_dated(ledgers[s], blog, dates, cause)
         elif s in numbered:
             numbered[s][2].add((n, blog, cause))
+    import fetch_times_feed
+    for s, n, date in fetch_times_feed.cached_numbers():
+        if s in ledgers:
+            claim_dated(ledgers[s], "times-feed", [date], "cached-not-filed")
+        elif s in numbered:
+            numbered[s][2].add((n, "times-feed", "cached-not-filed"))
     if "genius" in numbered:
         import genius_puzzles
         for n, cause in genius_puzzles.LOST.items():

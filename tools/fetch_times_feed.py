@@ -6,6 +6,7 @@ numbers nothing else holds.
     python3 tools/fetch_times_feed.py --gaps      # look again for numbers it skipped
     python3 tools/fetch_times_feed.py --file      # file the cached ones not on disk
     python3 tools/fetch_times_feed.py --first     # fetch and file No 1 alone
+    python3 tools/fetch_times_feed.py --quick     # find every Quick number missing between held ones
     python3 tools/fetch_times_feed.py --dry-run --file
     python3 tools/fetch_times_feed.py --daily 26801 26802     # find Daily Cryptics by number
     python3 tools/fetch_times_feed.py --daily-missing 2017-01-01 2018-12-31
@@ -31,6 +32,11 @@ on and a day later, and a week's batch may sit hundreds of ids from the last,
 so the search widens outward from the last id, and from the ids the blog's
 own links to the feed give for the fortnight ahead, until it finds the next. Only found puzzles are cached, one file per puzzle in
 downloads.TIMES_FEED.
+
+A search only caches; `--file` files, and only the kind it is told. Coverage
+(tools/coverage.py) lists every cached number still unfiled as times-feed
+cached-not-filed, read off index.json, so a search whose --file was never run
+shows.
 
 Filing goes through write_puzzle_file like any fetcher; a number already on
 disk (rebuilt from the timesforthetimes blog) is never rewritten.
@@ -427,6 +433,7 @@ def convert(data, date):
     import enumeration
     import reconstruct_grid as rg
     import series as series_meta
+    from fetch_puzzle import flatten_clue
 
     number = number_of(data)
     if not number:
@@ -444,7 +451,8 @@ def convert(data, date):
             if key not in lights:
                 return None, f"{key[0]} {direction} is no light in the grid"
             cells = lights[key]
-            text = re.sub(r"\s+", " ", html.unescape(c.get("clue") or "")).strip()
+            # The feed marks italics with tags; kept as ranges beside the text.
+            text, italics = flatten_clue(re.sub(r"\s+", " ", html.unescape(c.get("clue") or "")).strip())
             if not text:
                 return None, f"{key[0]} {direction} has no clue"
             fmt = (c.get("format") or "").strip()
@@ -461,7 +469,7 @@ def convert(data, date):
                 "number": key[0], "direction": direction,
                 "position": {"x": cells[0][1], "y": cells[0][0]},
                 "length": len(cells),
-                "clue": enumeration.clue(f"{text} ({fmt})" if fmt else text),
+                "clue": enumeration.clue(f"{text} ({fmt})" if fmt else text, italics=italics),
             }
             if len(answer) == len(cells):
                 entry["solution"] = answer
@@ -729,6 +737,29 @@ def filed_jumbos(key="timesjumbo"):
     return out
 
 
+INDEX = CACHE / "index.json"
+
+
+def cached_numbers():
+    """[(series, number, date)] of the numbered puzzles cached. INDEX keeps each
+    file's [series, number], so only files new to it are read off the slow share."""
+    try:
+        index = json.loads(INDEX.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        index = {}
+    paths = [p for p in listing(CACHE) if PUZZLE_FILE.match(p.name)]
+    new = [p for p in paths if p.name not in index]
+    for p in new:
+        data = json.loads(p.read_text(encoding="utf-8"))
+        index[p.name] = [SERIES.get(kind_of(data)), number_of(data)]
+    if new:
+        tmp = INDEX.with_suffix(".tmp")
+        tmp.write_text(json.dumps(index), encoding="utf-8")
+        tmp.replace(INDEX)
+    return [(series, number, f"{name[:4]}-{name[4:6]}-{name[6:8]}")
+            for name, (series, number) in sorted(index.items()) if series and number]
+
+
 def cache_ids():
     """{date: [id, ...]} of every cached puzzle, from the file names alone."""
     import collections
@@ -746,7 +777,11 @@ def jumbo_dates(number, known, soft, kind=JUMBO):
     the nearest Jumbo the feed gave (`known` {number: date}), then from the
     nearest filed one with a date (`soft`), each with its JUMBO_SHIFT days
     either side. Sundays never print a Jumbo; the Sunday Times and the Mephisto
-    print on Sundays only, with no shift."""
+    print on Sundays only, with no shift. The Quick prints daily, so its date is
+    counted in printing days from its nearest neighbour."""
+    if kind == QUICK:
+        have = {**soft, **known}
+        return daily_dates(number, have) if have else []
     sunday = kind != JUMBO
     shift = 0 if sunday else JUMBO_SHIFT
     out = []
@@ -906,7 +941,11 @@ def find_jumbos(numbers, log=print, retry=False, kind=JUMBO, threads=JUMBO_THREA
                 log(f"No {n}: dated {dates[0]}, within 12 weeks of the feed's start; "
                     f"searching its first {FEED_FIRST_WEEKS} Saturdays")
                 dates = first_saturdays()
-            near = min(ids_of, key=lambda m: abs(m - n), default=None)
+            if kind == QUICK:
+                # A daily's date is known, so the ids cached round it are the centres.
+                near = None
+            else:
+                near = min(ids_of, key=lambda m: abs(m - n), default=None)
             last = ids_of[near] if near is not None and abs(near - n) <= 3 else None
             projected = (ids_of[near] + JUMBO_ID_STEP * (n - near)
                          if near is not None and 3 < abs(near - n) <= JUMBO_ID_REACH else None)
@@ -916,6 +955,7 @@ def find_jumbos(numbers, log=print, retry=False, kind=JUMBO, threads=JUMBO_THREA
                              kind=kind)
             if hit:
                 known[n], ids_of[n] = hit[0], hit[1]
+                ids_by_date.setdefault(hit[0], []).append(hit[1])
             else:
                 def note(n=n):
                     with open(NOT_FOUND, "a") as fh:
@@ -1158,6 +1198,9 @@ def main(argv=None):
                     metavar=("FROM", "TO"), help="like --daily-narrow, but only for dates with "
                     "no cached Quick within a week, seeded by interpolating between Quicks")
     ap.add_argument("--daily-series", action="store_true", help="--file files the Dailies")
+    ap.add_argument("--quick", type=int, nargs="*", metavar="N",
+                    help="find these Quick numbers, or with none every number missing "
+                    "between the held ones")
     ap.add_argument("--jumbo", type=int, nargs="+", metavar="N", help="find these Jumbo numbers")
     ap.add_argument("--jumbo-missing", nargs=2, type=int, metavar=("LO", "HI"),
                     help="find every Jumbo number from LO to HI not on disk")
@@ -1169,7 +1212,7 @@ def main(argv=None):
     ap.add_argument("--series-file", choices=("sundaytimes", "mephisto"),
                     help="with --file, file the cached Sunday Times or Mephisto puzzles")
     ap.add_argument("--threads", type=int, default=JUMBO_THREADS,
-                    help="threads for the Jumbo, Sunday Times and Mephisto search")
+                    help="threads for the Quick (--quick), Jumbo, Sunday Times and Mephisto search")
     ap.add_argument("--control", nargs=3, metavar=("SUNDAY", "LO", "HI"),
                     help="probe ids LO..HI on that Sunday and the days either side, "
                     "logging every puzzle answered, whatever its type")
@@ -1189,7 +1232,7 @@ def main(argv=None):
     ap.add_argument("--ascending", action="store_true",
                     help="search the numbers lowest first, not nearest the known ones first")
     ap.add_argument("--retry", action="store_true",
-                    help="search again for Jumbo numbers an earlier run did not find")
+                    help="search again for numbers an earlier run did not find")
     ap.add_argument("--file", action="store_true", help="file the cached Quicks not on disk")
     ap.add_argument("--dry-run", action="store_true", help="count, write nothing")
     a = ap.parse_args(argv)
@@ -1284,7 +1327,10 @@ def main(argv=None):
         with concurrent.futures.ThreadPoolExecutor(a.threads) as pool:
             n = control(day, lo, hi, pool, log=lambda s: print(s, flush=True))
         print(f"{n} probes", flush=True)
-    for numbers, kind in ((a.sunday, SUNDAY_TIMES), (a.mephisto, MEPHISTO)):
+    if a.quick is not None and not a.quick:
+        held = filed_jumbos(SERIES[QUICK])
+        a.quick = [n for n in range(min(held, default=0), max(held, default=0)) if n not in held]
+    for numbers, kind in ((a.quick, QUICK), (a.sunday, SUNDAY_TIMES), (a.mephisto, MEPHISTO)):
         if numbers:
             find_jumbos(numbers, log=lambda s: print(s, flush=True), retry=a.retry,
                         kind=kind, threads=a.threads)
@@ -1294,7 +1340,7 @@ def main(argv=None):
     if a.gaps:
         fill_gaps(log=lambda s: print(s, flush=True))
     if a.file:
-        if a.jumbo or a.jumbo_missing or a.sunday or a.mephisto or a.gaps or a.daily or a.daily_missing:
+        if a.jumbo or a.jumbo_missing or a.sunday or a.mephisto or a.quick or a.gaps or a.daily or a.daily_missing:
             forget(CACHE)
         file_all(write=not a.dry_run,
                  kind=(JUMBO if a.jumbo_series else

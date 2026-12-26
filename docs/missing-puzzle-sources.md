@@ -143,6 +143,17 @@ The 2015-2016 Times gap is mostly weekday runs of five (26095-26099,
   `python3 tools/fetch_times_feed.py --jumbo-missing LO HI`, then
   `--jumbo-series --file`. Numbers it does not find are listed in the cache's
   jumbo-not-found.txt and skipped until `--retry`.
+- **Times Quick Cryptic: in the feed too.** `--quick` searches it for every
+  number missing between held ones, dating each from its neighbours. The blog
+  cannot give these: its Tuesday (and in 2014-15 its Wednesday to Friday)
+  write-ups print a definition and the wordplay, never the clue. A search only
+  caches, so run `--file` after it; the coverage ledger lists what is cached
+  and not filed as times-feed cached-not-filed.
+- **Times Club Monthly, all 174 numbers not held:** 20000-20109 were online for
+  members only and have no write-up; 20110-20164 and 20172, 20176, 20178, 20179
+  were written up with no clue text (file_livejournal_puzzles LOST_CAUSES,
+  ANSWERS_ONLY). The rest are posts with clues and no grid. No 270 (post of
+  February 2024) follows 20279 (January 2024): the two numberings share no puzzle.
 - **Sunday Times and Mephisto: not yet probed** (the probe was held by the
   risk gate; probe a few Sundays with a wide window before ruling them out).
 

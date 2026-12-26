@@ -552,6 +552,14 @@ print("LENIENT_KEEPS_FIX", T.settle(TINY, one, {len(right): {right}}, lenient=Tr
       == T.settle(TINY, one, {len(right): {right}}), T.settle(TINY, one, {len(right): {right}})[1])
 print("NO_CLUE", T.settle(TINY, gappy, {}, lenient=True)[1].startswith(T.NO_CLUE),
       T.settle(TINY, gappy, {})[1].startswith(T.LIGHTS_DIFFER))
+# A clue the post printed without its number is numbered by the grid: only in
+# its own direction, between its neighbours' numbers, crossing letters agreeing.
+gone = next(e for e in rec["entries"] if (e["number"], e["direction"]) == (2, "down"))
+lost = dict(gone, number=0, clue="Printed with no number", after=1, before=None)
+place = lambda o: [(e["number"], e["direction"], e["answer"] == gone["answer"])
+                   for e in T.place_orphans(TINY, dict(gappy, orphans=o))]
+print("PLACED", place([lost]), place([dict(lost, answer="Z" * len(gone["answer"]))]),
+      place([dict(lost, after=2)]), place([lost, dict(lost)]))
 # Each correction goes into the shared table under blog -> post, beside the
 # blogger's original; one set there by reading the wordplay is kept; the
 # table keeps its one-line-per-post layout.
@@ -661,6 +669,8 @@ check('a skipped number is put back as an across, a down or both; past MAX_GAPS,
 check('a skipped light and a wrong answer together are both recovered', 'True True True', field('TOLERANT_GAP_TYPO'))
 check('a typo no word fixes is refused strictly but blanked on a tolerant grid, blogged kept', "None refused ['', ''] None ['A', 'Z']", field('LENIENT'))
 check('a fix a word determines is the same either way', 'True None', field('LENIENT_KEEPS_FIX'))
+check('a clue printed with no number goes to the light the grid leaves it, never where a crossing, '
+      'its place in the list or a rival disagrees', "[(2, 'down', True)] [] [] []", field('PLACED'))
 check('a grid with a light the post skipped is refused for its missing clue', 'True True', field('NO_CLUE'))
 check("corrections go in the shared table beside the blogger's original, wordplay ones kept", '1 KEPT T True unknown True georgeho bigdave44', field('TABLE'))
 check('a guessed continuation is split both ways, a placed one its own', "[[(8, 'down'), (17, 'down')]] [[(8, 'down'), (17, 'across')], [(8, 'down'), (17, 'down')]]", field('GUESSED'))
