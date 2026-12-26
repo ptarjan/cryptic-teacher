@@ -1071,6 +1071,39 @@ def check_charade(puzzle, fill, defs, cells, rejects=None, skip=()):
     return problems
 
 
+def check_cut(puzzle, fill, froms, cells, rejects=None):
+    """Altered entries cut in the wrong place, as problems: the answer is its `from` less letters that do not stand
+    together there, where taking out as many adjacent letters leaves another lexicon word that differs only in
+    unchecked cells (GRAY for GREASY less a chemical symbol, which is GREY: As is one, E and S stand apart).
+    Over the 111 Genius puzzles with altered entries it fires on 0 of 1,556 correct ones (79 lose letters from
+    more than one place). `froms`, entry id -> the answer as clued. `rejects`, entry id -> the other words (the fill's "notCut"), lets
+    such an answer stand."""
+    problems = []
+    for entry in puzzle["entries"]:
+        eid = entry_id(entry)
+        answer, whole = normalise(fill.get(eid) or ""), normalise(dict(froms).get(eid) or "")
+        size, gone = len(answer), len(whole) - len(answer)
+        if gone < 2 or not size or size != entry["length"]:
+            continue
+        left = iter(whole)
+        cuts = {whole[:i] + whole[i + gone:] for i in range(size + 1)}
+        if answer in cuts or not all(c in left for c in answer):    # one cut already, or no plain deletion
+            continue
+        x, y = entry["position"]["x"], entry["position"]["y"]
+        across = entry["direction"] == "across"
+        checked = [len(cells.get((x + i, y) if across else (x, y + i), ())) > 1 for i in range(size)]
+        kept = {normalise(w) for w in re.split(r"[,/]", str((rejects or {}).get(eid) or ""))}
+        rivals = sorted(w for w in cuts - kept if w in wordplay._lexicon_words()
+                        and not any(c and a != b for a, b, c in zip(w, answer, checked)))
+        if rivals:
+            problems.append(
+                f"{eid}: {answer} takes letters out of {whole} that do not stand together, and {', '.join(rivals)}, "
+                f"which takes out {gone} adjacent letters, fits every crossing too. Reparse the alteration: is what the "
+                f"preamble removes one unbroken string, as in the other altered entries? If {answer} is right, keep it "
+                f'and add "notCut": "{",".join(rivals)}" to the entry')
+    return problems
+
+
 def fill_problems(puzzle, fill, defs, asked=None, froms=(), deferred=None, kept=None, claims=None, aside=None):
     """The checks an answer passes before it is filed, whoever gives it (a solve's fill, or a hint that answers a
     light sent back: file_reopened): (cells, crossings, the problems of the grid and the answers, the refusals of
@@ -1080,7 +1113,7 @@ def fill_problems(puzzle, fill, defs, asked=None, froms=(), deferred=None, kept=
     `asked`: the entry ids this run answers, None for all. The grid is judged whole either way; the checks that
     read one clue against its own answer pass over the others, whose answers passed them when they were filed.
     `kept`: the fill's own words for an answer these checks doubt, {"notHidden" | "notSwap" | "notCompound" |
-    "notCharade": {entry id: words}}.
+    "notCharade" | "notCut": {entry id: words}}.
     `claims`: the run's entries as it gave them, for the answerTypo among them (answer_typos). `aside`: the lights
     to leave blank, their held answer not asked of the fill; a claim may add to it.
     """
@@ -1093,6 +1126,8 @@ def fill_problems(puzzle, fill, defs, asked=None, froms=(), deferred=None, kept=
     middle = []
     refused = check_definitions(puzzle, defs, middle, deferred, fill, asked)
     rest += check_printed(puzzle, fill, [*typos, *aside]) + check_filed(puzzle, fill)
+    if froms:
+        rest += check_cut(puzzle, fill, froms, cells, (kept or {}).get("notCut"))
     if not misplaced_definitions(puzzle):
         # A wrongly numbered clue's answer is not tested against the words printed at its own number.
         known = {*froms, *provenance.printed_answers(puzzle), *preamble_grants.misnumbered(puzzle)}
@@ -1436,6 +1471,7 @@ def main():
     unswapped = {eid: v["notSwap"] for eid, v in fill.items() if isinstance(v, dict) and v.get("notSwap")}
     uncompounded = {eid: v["notCompound"] for eid, v in fill.items() if isinstance(v, dict) and v.get("notCompound")}
     uncharaded = {eid: v["notCharade"] for eid, v in fill.items() if isinstance(v, dict) and v.get("notCharade")}
+    uncut = {eid: v["notCut"] for eid, v in fill.items() if isinstance(v, dict) and v.get("notCut")}
     fill, defs = split_fill(fill)
     # A preamble that says squares hold figures lets the fill's digits stand: the puzzle files `digits: true`
     # (the flag a run may not hand-edit), so the checks below read the grid with digits.
@@ -1448,7 +1484,8 @@ def main():
     deferred = [] if waiting is not None else None
     cells, crossings, rest, refused, middle, typos = fill_problems(
         puzzle, fill, defs, froms=froms, deferred=deferred,
-        kept={"notHidden": rejects, "notSwap": unswapped, "notCompound": uncompounded, "notCharade": uncharaded},
+        kept={"notHidden": rejects, "notSwap": unswapped, "notCompound": uncompounded, "notCharade": uncharaded,
+              "notCut": uncut},
         claims=claims, aside=aside)
     retry = bool(provenance.model_partial(puzzle))
     # Another puzzle's answers are given up only for a whole fill: never a partial one.
