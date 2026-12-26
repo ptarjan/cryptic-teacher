@@ -1,0 +1,35 @@
+name: cw-20b22457ad mutants
+on:
+  push:
+    branches: [claude/cw-20b22457ad-proof]
+permissions:
+  contents: read
+jobs:
+  mutants:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with: {ref: 50e1235e7c006bf5fa24f8f5abb8d591fff98b83}
+      - run: pip install -q numpy pillow pypdf opencv-python-headless setproctitle pyyaml
+      - name: green as it stands
+        run: python3 tests/test_prepared.py
+      - name: a planted wrong mend turns it red
+        run: |
+          sed -i 's/e\["clue"\].items() if k not in marks/e["clue"].items() if k not in ()/' tools/source_rows.py
+          ! git diff --quiet tools/source_rows.py
+          if python3 tests/test_prepared.py; then echo "::error::the wrong mend passed"; exit 1; fi
+          echo "::notice::the wrong mend turned it red"
+          git checkout -q tools
+      - name: a swallowed refusal turns it red
+        run: |
+          python3 - <<'PY'
+          p = "tools/puzzle_write.py"
+          s = open(p).read()
+          old = "    puzzle_integrity.refuse_bad_write(puzzle, old)\n"
+          assert s.count(old) == 1
+          new = "    try:\n        puzzle_integrity.refuse_bad_write(puzzle, old)\n    except Exception:\n        pass\n"
+          open(p, "w").write(s.replace(old, new))
+          PY
+          if python3 tests/test_prepared.py; then echo "::error::the swallowed refusal passed"; exit 1; fi
+          echo "::notice::the swallowed refusal turned it red"
