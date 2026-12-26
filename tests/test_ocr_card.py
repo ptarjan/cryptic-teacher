@@ -16,15 +16,17 @@ from pathlib import Path
 
 import numpy as np
 
-tmp = Path(tempfile.mkdtemp(prefix="ocr_card_"))
-(tmp / "d").mkdir()
-os.environ.update(CT_GPU_BOX=str(tmp / "box"), CT_TALK=str(tmp / "d" / "voice-talk"))
+import _path  # puts tools/ on sys.path
+
+os.environ["CT_GPU_BOX"] = tempfile.mkdtemp(prefix="ocr_card_")
+os.environ["CT_TALK"] = os.path.join(os.environ["CT_GPU_BOX"], "d", "voice-talk")
 os.environ.pop("CT_GPU_DUTY", None)
-(tmp / "box").mkdir()
-TOOLS = Path(__file__).resolve().parent.parent / "tools"
-sys.path.insert(0, str(TOOLS))
-import ocr_gpu as G  # noqa: E402
-import ocr_parallel  # noqa: E402
+import ocr_gpu as G
+import ocr_parallel
+
+tmp = Path(os.environ["CT_GPU_BOX"])
+(tmp / "d").mkdir()
+TOOLS = Path(_path.__file__).resolve().parent.parent / "tools"
 
 fails = 0
 
