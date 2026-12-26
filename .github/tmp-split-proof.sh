@@ -173,6 +173,7 @@ case $LAB_JOB in
   tree old "$OLD"; tree new "$NEW"
   index old; index new
   build old; build new
+  cd "$W"
   (cd new && node tools/web_build.js)
   # The old app is built from its own tree.
   (cd old && node tools/web_build.js)
