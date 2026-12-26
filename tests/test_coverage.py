@@ -382,7 +382,13 @@ led.exists, led.filed = {1050, 3000}, set()
 cov.claim_numbered_sources(led, "listener", by_number)
 assert led.claims[1050] == ("archive.org", "not-fetched"), led.claims
 assert led.claims[3000] == ("gale", "by-hand-only"), led.claims
-cov.periodical_dates = saved_p
+# An issue whose page is laid out is held, not to fetch.
+saved_l, cov.laid_out_dates = cov.laid_out_dates, lambda series: ["1950-12-23"]
+led = cov.Ledger("nation", "numbers")
+led.exists, led.filed = {1050, 3000}, set()
+cov.claim_numbered_sources(led, "nation", by_number)
+assert led.claims[1050] == ("archive.org", "page-held") and 3000 not in led.claims, led.claims
+cov.periodical_dates, cov.laid_out_dates = saved_p, saved_l
 assert cov.CAUSES[("archive.org", "not-fetched")].actionable
 # no_source.json lists the runs of the keys with no source, in key order.
 assert cov.runs_of([1, 2, 3, 4, 5, 6], {1, 2, 4, 6}) == [[1, 2], [4, 4], [6, 6]]

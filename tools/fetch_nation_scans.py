@@ -83,7 +83,7 @@ VOLUME_PAD = 2.1
 REGULAR = (2, 3, 4)
 #: The words of the clue lists' headings, and of a page that names a crossword.
 ACROSS_DOWN = (re.compile(r"\bACROSS\b"), re.compile(r"\bDOWN\b"))
-CROSSWORD = re.compile(r"crossword", re.IGNORECASE)
+CROSSWORD = re.compile(r"cross-?\s?word", re.IGNORECASE)  # "Cross-Word Puzzle No. 6" (1943)
 #: How many of an issue's last leaves a page with the clue lists is looked for in, and most leaves one issue lays out.
 TAIL = 8
 MOST_LEAVES = 3
