@@ -33,7 +33,7 @@ from groups import entry_id
 
 tmp = Path(os.environ["TMP"])
 c.LEDGER = tmp / "ledger.json"
-fetch_puzzle.ROOT = tmp
+fetch_puzzle.ROOT = puzzle_write.ROOT = tmp
 puzzle_paths.PUZZLE_DIR = tmp / "puzzles"
 puzzle_paths.PUZZLE_DIR.mkdir()
 
