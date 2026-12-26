@@ -5,19 +5,26 @@ getting a scan or a borrowed book back costs hours of crawling or another
 loan). Every folder a fetcher fills is named here and nowhere else;
 tests/test_downloads.py fails on a path spelled anywhere else in tools/.
 Derived caches a tool can rebuild from these (crops, OCR and VLM readings,
-the integrity index) stay in ~/.cache. Gale's pages are the one exception:
+the integrity index) stay in ~/.cache. A script that reads many files of the media disk reads them
+through read_bytes, read_text or local_copy (below). Gale's pages are the one exception:
 they stay on the media disk, under its "Gale crosswords" folder
 (tools/gale_inbox.py).
 
-    python3 tools/downloads.py      # print ROOT, for shell scripts
+    python3 tools/downloads.py                 # print ROOT, for shell scripts
+    python3 tools/downloads.py local FILE...   # print a local copy of each file of the media disk
+    python3 tools/downloads.py local --clear   # delete the copies
 """
+import contextlib
 import errno
+import io
 import os
 import re
 import shutil
 import socket
 import subprocess
 import sys
+import threading
+import time
 from pathlib import Path
 
 import dir_cache
@@ -315,6 +322,172 @@ def _refreshed(src, dst):
     return dst
 
 
+# The media disk spins and has had bad sectors, so a script that reads many of its files loads it
+# as little as it can: one reader on this machine at a time, at READ_RATE at most, and each file
+# once, its copy on the machine's own disk read from then on while the file's size and mtime stand.
+# read_bytes, read_text and local_copy are the way in. A job reading the one file it is processing
+# may open it, and a write never waits here.
+
+#: The copies, each at its file's full path under this folder. The reading lock stands beside it.
+COPIES = Path(os.environ.get("CT_MEDIA_COPIES") or Path.home() / ".cache" / "cryptic-teacher" / "media-copies")
+#: Bytes a second read off the media disk, at most.
+READ_RATE = 2_000_000
+#: A file counts as at least this many bytes, so many small ones are paced by their number (20 a second).
+FILE_BYTES = 100_000
+#: Bytes read in one turn of the lock: a long copy lets the next reader in every half second.
+TURN_BYTES = 1 << 20
+#: The copies hold no more than this.
+COPIES_CAP = 2 * 10 ** 9
+#: A copy unused this long is deleted.
+COPY_UNUSED = 12 * 3600
+#: A copy used this recently is never dropped to make room: a script may be about to open it.
+COPY_IN_USE = 15 * 60
+#: No copy is made that would leave the machine's disk (footprint.free_bytes) less free than this.
+COPY_FLOOR = 30 * 10 ** 9
+
+
+@contextlib.contextmanager
+def _drive_turn():
+    """The right to read the media disk, one reader on this machine at a time. An flock, so a holder
+    that dies lets go. A reader holds `.turn` while it waits for `.lock`, so the one that just let
+    go queues behind it: a long copy cannot keep a short read out. Never nest it."""
+    try:
+        import fcntl
+    except ImportError:     # Windows (the desktop): its reads of the share wait on nothing here
+        yield
+        return
+    COPIES.parent.mkdir(parents=True, exist_ok=True)
+    with open(COPIES.with_name("media-read.lock"), "a") as lock:
+        with open(COPIES.with_name("media-read.turn"), "a") as turn:
+            fcntl.flock(turn, fcntl.LOCK_EX)
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            fcntl.flock(turn, fcntl.LOCK_UN)
+        try:
+            yield
+        finally:
+            fcntl.flock(lock, fcntl.LOCK_UN)
+
+
+def _paced_chunks(src):
+    """`src`'s bytes, TURN_BYTES at a time, each read in its own turn at no more than READ_RATE.
+    The lock is not held while the caller works on a chunk."""
+    f = None
+    try:
+        while True:
+            with _drive_turn():
+                start, floor = time.monotonic(), 0
+                if f is None:
+                    f, floor = open(src, "rb"), FILE_BYTES
+                chunk = f.read(TURN_BYTES)
+                time.sleep(max(0.0, max(len(chunk), floor) / READ_RATE - (time.monotonic() - start)))
+            if chunk:
+                yield chunk
+            if len(chunk) < TURN_BYTES:
+                return
+    finally:
+        if f is not None:
+            f.close()
+
+
+def paced_bytes(src):
+    """`src`'s bytes, read off the media disk in turn and paced, and not kept: for a caller that
+    keeps its own copy. Elsewhere, a plain read."""
+    return b"".join(_paced_chunks(src)) if on_media(src) else Path(src).read_bytes()
+
+
+def _copy(src, dst, mtime_ns):
+    """Write `dst` whole from `src`, stamped `mtime_ns` (the source's, taken before the read, so a
+    file written meanwhile is read again)."""
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dst.with_name(f".{dst.name}.{os.getpid()}.{threading.get_ident()}.tmp")
+    try:
+        with open(tmp, "wb") as out:
+            for chunk in _paced_chunks(src) if on_media(src) else [Path(src).read_bytes()]:
+                out.write(chunk)
+        os.utime(tmp, ns=(time.time_ns(), mtime_ns))
+        os.replace(tmp, dst)
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
+def _make_room(size):
+    """Whether a copy of `size` bytes more may be kept. Deletes the copies unused for COPY_UNUSED,
+    then, while there is no room, the longest unused, never one used in the last COPY_IN_USE."""
+    import footprint
+    now, held = time.time(), []
+    COPIES.mkdir(parents=True, exist_ok=True)
+    for folder, _, names in os.walk(COPIES):
+        for name in names:
+            path = Path(folder, name)
+            try:
+                st = path.stat()
+                if name.endswith(".tmp"):       # a copy being written, or one a killed run left
+                    if now - st.st_mtime > COPY_IN_USE:
+                        path.unlink()
+                elif now - st.st_atime > COPY_UNUSED:
+                    path.unlink()
+                else:
+                    held.append((st.st_atime, st.st_size, path))
+            except FileNotFoundError:
+                pass                            # another reader's prune
+    total = sum(n for _, n, _ in held)
+    free = footprint.free_bytes(COPIES)
+    for used, n, path in sorted(held):
+        short = total + size > COPIES_CAP or free - size < COPY_FLOOR
+        if not short or now - used < COPY_IN_USE:
+            break
+        path.unlink(missing_ok=True)
+        total, free = total - n, free + n
+    return total + size <= COPIES_CAP and free - size >= COPY_FLOOR
+
+
+def _kept(src):
+    """The current local copy of the media file `src`, made if need be; None when there is no room
+    to keep one. FileNotFoundError when `src` is not there."""
+    want = os.stat(src)
+    dst = COPIES / os.path.splitdrive(os.path.abspath(src))[1].lstrip(os.sep)
+    try:
+        have = dst.stat()
+    except FileNotFoundError:
+        have = None
+    if have and (have.st_size, have.st_mtime_ns) == (want.st_size, want.st_mtime_ns):
+        os.utime(dst, ns=(time.time_ns(), want.st_mtime_ns))    # used now (_make_room)
+        return dst
+    if not _make_room(want.st_size):
+        return None
+    _copy(src, dst, want.st_mtime_ns)
+    return dst
+
+
+def local_copy(src):
+    """A path on the machine's own disk holding `src`'s bytes: `src` itself off the media disk,
+    else its copy. For a reader that needs a path; one that wants the bytes calls read_bytes,
+    which also serves a file there is no room to keep."""
+    if not on_media(src):
+        return Path(src)
+    dst = _kept(src)
+    if dst is None:
+        raise OSError(errno.ENOSPC, "no room to keep a copy (downloads.read_bytes reads it without one)", str(src))
+    return dst
+
+
+def read_bytes(src):
+    """Path(src).read_bytes(), off the local copy when `src` is on the media disk."""
+    if not on_media(src):
+        return Path(src).read_bytes()
+    dst = _kept(src)
+    return paced_bytes(src) if dst is None else dst.read_bytes()
+
+
+def read_text(src, encoding="utf-8", errors=None):
+    """read_bytes, decoded as Path(src).read_text does it."""
+    return io.TextIOWrapper(io.BytesIO(read_bytes(src)), encoding=encoding, errors=errors).read()
+
+
+def clear_copies():
+    shutil.rmtree(COPIES, ignore_errors=True)
+
+
 class SourceUnavailable(Exception):
     """A site we read from did not answer properly after every retry: unreachable, a 5xx or 429
     that outlasted the backoff, or a body that was not the JSON asked for (an empty or challenge
@@ -493,4 +666,11 @@ def migrate():
 if __name__ == "__main__":
     if sys.argv[1:] == ["--away"]:     # exit 0 when the share is away (puzzle_worker.sh), 1 when it serves
         sys.exit(0 if away() else 1)
+    if sys.argv[1:2] == ["local"]:
+        if sys.argv[2:] == ["--clear"]:
+            clear_copies()
+        else:
+            for name in sys.argv[2:]:
+                print(local_copy(name), flush=True)
+        sys.exit(0)
     print(os.fspath(ROOT))

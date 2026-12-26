@@ -472,7 +472,7 @@ def local_bytes(src, name, at):
     except FileNotFoundError:
         pass
     time.sleep(READ_PAUSE)
-    data = src.read_bytes()
+    data = downloads.paced_bytes(src)
     copy.parent.mkdir(parents=True, exist_ok=True)
     tmp = copy.with_name(f".{name}.{os.getpid()}.tmp")
     tmp.write_bytes(data)

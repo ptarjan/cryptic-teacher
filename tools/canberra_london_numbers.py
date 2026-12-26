@@ -115,7 +115,7 @@ def _ruled_out(cache, last):
     out = set()
     for path in Path(cache, "index").glob("*.jsonl"):
         try:
-            for line in path.read_text(encoding="utf-8").splitlines():
+            for line in downloads.read_text(path).splitlines():
                 h = json.loads(line)
                 day = datetime.datetime.strptime(h["date"], "%A %d %B %Y").date().isoformat()
                 if day > last or "quick" in (h.get("title") or "").lower():
