@@ -13,12 +13,13 @@ media disk. The nightly count (progress_counts.json) resets the piles' sizes; ti
 
   commits      a puzzle added (its pile shrinks, "answers" or "hints" grows), answered, or hinted
   FETCHED      tools/gale_fetch.py's downloads; DOCS, its lookups
-  FT_ATTEMPTS  tools/ft_pdf_puzzles.py's reads (a line carries no time: it is dated when it is seen)
+  FT_ATTEMPTS  tools/ft_pdf_puzzles.py's reads (a line carries no time: the file's is taken)
+  BOOK_PAGES   tools/acquire_book.py's pages that print a held puzzle; BOOK_READS, committed after each book
   NOTES        `note` and `wait` lines, from a tool or a worker whose work leaves no other record
   FEED         the desktop reader's own events, a file a day, copied by sftp from local.json's pile_feed folder
 
-A puzzle's pile is the one the nightly ledger had it in (coverage.write_piles); one it does not name goes to the
-first of DEFAULTS the paper has. Any lookup, read or refusal is work; a puzzle filed, ruled out or moved to the next
+A puzzle's pile is the one the nightly ledger had it in (coverage.write_piles); one it does not name is
+taken from the likeliest of DEFAULTS. Any lookup, read or refusal is work; a puzzle filed, ruled out or moved to the next
 pile also finishes one.
 
 status() is "idle" only where a record of the work reaches here. Without one the pile is "dark", and only a day
@@ -42,7 +43,7 @@ import local_config
 import progress
 import series as series_meta
 import wake_room
-from coverage_plans import SCANS, SITE
+from coverage_plans import SITE
 
 ROOT = Path(__file__).resolve().parent.parent
 HOME = Path.home()
@@ -53,6 +54,8 @@ PILES = Path(os.environ.get("COVERAGE_STATE", HOME / ".cache" / "coverage_ledger
 FETCHED = HOME / ".cache" / "gale_inbox" / "fetched.json"
 DOCS = HOME / ".cache" / "gale_inbox" / "docs.json"
 FT_ATTEMPTS = HOME / ".cryptic-teacher" / "media-manifest" / "ft-pdf-attempts.jsonl"
+BOOK_PAGES = FT_ATTEMPTS.with_name("book-reprints.jsonl")
+BOOK_READS = "tools/data/book_reads.json"
 MASTER = "refs/remotes/origin/master"
 #: The one-commit branch /progress/ reads LIVE from; no workflow runs on it, since it holds no workflow.
 BRANCH, LIVE = "live-status", "piles.json"
@@ -61,9 +64,11 @@ HOUR = 3600
 IDLE = HOUR              # no work for this long alarms
 AGAIN = 3 * HOUR         # and the same spell again after this
 ROOM_GAP = HOUR          # a room is woken at most this often
+LISTED = 15              # piles a wake gives a line each; the rest it names
 TURN_MAX = 3 * HOUR      # how long "its worker is busy on another paper" excuses a pile
 DARK_IDLE = 24 * HOUR    # nothing finished for this long, where no record of the work reaches here
 FEED_STALE = HOUR        # the desktop feed is down: its newest line is older (it writes one every ten minutes)
+COUNT_HOUR = 6           # the nightly count's hour
 #: A first run reads this much of each log's end, and this far back in the commits.
 FIRST_BYTES, FIRST_AGE = 8_000_000, 24 * HOUR
 #: Piles nobody is asked to hurry: special forms are built one by one, by hand; "unsorted" is the next count's.
@@ -75,8 +80,11 @@ GALE = {"TTDA": ("times", None), "LSNR": ("listener", "listener"), "TGRH": ("tel
         "TLSH": ("tls", "tls")}
 #: The first word of a lookup's kind (gale_docs.KINDS), "inda-prize" whole.
 KINDS = {"inda-prize": "indysunday", "mephisto": "mephisto", "jumbo": "timesjumbo", "listener": "listener"}
+#: The desktop reader's names of papers, where they are not the series'.
+FEED_PAPERS = {"ft": "ftcryptic", "guardian": "cryptic", "sunday-times": "sundaytimes", "sunday-telegraph": "sundaytel",
+               "independent-on-sunday": "beelzebub", "times-jumbo": "timesjumbo"}
 FETCH_PAPERS = {p for pair in GALE.values() for p in pair if p} | set(KINDS.values())
-#: Where a puzzle the nightly map does not name is taken from: the first of these piles the paper has.
+#: Where a puzzle the nightly map does not name is taken from: the unread pages, else the largest of these piles.
 FETCH = ("download", "unlisted", "wrong-page")
 READ = ("read", "reread", "wrong-page", "mismatch", "reprint")
 FILED = (*READ, "found", "copy", "own-page", "blog", "book", "grid", "form", "download", "unlisted", "unsorted")
@@ -171,11 +179,17 @@ def gale_events(marks, kinds):
     return out
 
 
-def ft_events(marks, now):
-    if FT_ATTEMPTS.name not in marks:  # its lines carry no time, so what it holds already dates nothing
-        marks[FT_ATTEMPTS.name] = FT_ATTEMPTS.stat().st_size if FT_ATTEMPTS.exists() else 0
-    return [{"at": now, "paper": "ftcryptic", "pile": "own-page", "action": "refused"}
-            for row in new_lines(FT_ATTEMPTS, marks) if not row.get("filed")]
+def ft_events(marks):
+    """One read of the FT's own pages when tools/ft_pdf_puzzles.py added any, at the file's own time."""
+    if not new_lines(FT_ATTEMPTS, marks):
+        return []
+    return [{"at": FT_ATTEMPTS.stat().st_mtime, "paper": "ftcryptic", "pile": "own-page", "action": "read"}]
+
+
+def book_events(marks):
+    """The book pages found to print a held puzzle; each read of a whole book is a commit (commit_events)."""
+    return [{"at": row["at"], "paper": "book", "pile": "book", "action": "read"} for row in new_lines(BOOK_PAGES, marks)
+            if epoch(row.get("at"))]
 
 
 def noted_events(marks):
@@ -192,7 +206,7 @@ def feed_events(marks):
             at = epoch(row.get("at"))
             if not at or not row.get("paper"):
                 continue
-            ev = {"at": at, "paper": row["paper"], "feed": True}
+            ev = {"at": at, "paper": FEED_PAPERS.get(row["paper"], row["paper"]), "feed": True}
             if row.get("kind") == "queue":
                 out.append({**ev, "action": "queue", "until": epoch(row.get("starts"))})
             elif row.get("kind") == "page":
@@ -221,19 +235,21 @@ def blobs(shas):
 
 
 def commits(old, new):
-    """[(time, {puzzle id: (old blob or None, new blob)}, {clues-only ids dropped})] of old..new, oldest first."""
+    """[(time, {puzzle id: (old blob or None, new blob)}, {clues-only ids dropped}, whether a book was read)] of
+    old..new, oldest first."""
     text = git("log", "--reverse", "--format=%x00%ct", "--raw", "--no-abbrev", "--no-renames", "--no-merges",
-               f"{old}..{new}", "--", "puzzles", "clues_only").decode()
+               f"{old}..{new}", "--", "puzzles", "clues_only", BOOK_READS).decode()
     out = []
     for block in text.split("\0")[1:]:
         lines = block.splitlines()
-        was, now, dropped = {}, {}, set()
+        was, now, dropped, book = {}, {}, set(), False
         for line in lines[1:]:
             if not line.startswith(":") or not line.endswith(".json"):
                 continue
             meta, path = line.split("\t", 1)
             _, _, before, after, _ = meta.split()
             pid = Path(path).stem
+            book = book or path == BOOK_READS
             if path.startswith("clues_only/"):
                 if not after.strip("0"):
                     dropped.add(pid)
@@ -242,7 +258,7 @@ def commits(old, new):
                     was[pid] = before
                 if after.strip("0"):
                     now[pid] = after
-        out.append((int(lines[0]), {p: (was.get(p), sha) for p, sha in now.items()}, dropped))
+        out.append((int(lines[0]), {p: (was.get(p), sha) for p, sha in now.items()}, dropped, book))
     return out
 
 
@@ -256,7 +272,9 @@ def stage(puzzle):
 
 def commit_events(old, new):
     out = []
-    for at, files, dropped in commits(old, new):
+    for at, files, dropped, book in commits(old, new):
+        if book:
+            out.append({"at": at, "paper": "book", "pile": "book", "action": "read"})
         held = blobs([s for pair in files.values() for s in pair if s])
         for pid, (before, after) in files.items():
             puzzle, (series, number) = held[after], series_meta.parse_id(pid)
@@ -295,9 +313,8 @@ def counted(state, now):
     for name in sizes.keys() | state["piles"].keys():
         pile = state["piles"].setdefault(name, {})
         pile["n"] = sizes.get(name, 0)
-        # Until an event is seen, the day the nightly count last fell is all that is known: its end.
-        if "done" not in pile and name in fell:
-            pile["done"] = min(epoch(fell[name]) + 24 * HOUR, now)
+        if name in fell:  # the pile shrank before that morning's count: a bound for a pile no event has reached
+            pile["fell"] = epoch(fell[name]) + COUNT_HOUR * HOUR
     state["counted"], state["counted_at"] = stamp, epoch(load(PILES, {}).get("at")) or now
 
 
@@ -314,7 +331,8 @@ def index(state):
 
 
 def pile_of(state, known, ev):
-    """The pile an event belongs to, or None: its own word, the nightly map's (`known`, the paper's), or a guess."""
+    """The pile an event belongs to, or None: its own word, the nightly map's (`known`, the paper's), or
+    a guess."""
     if ev.get("pile"):
         return ev["pile"]
     for k in (ev.get("key"), ev.get("number")):
@@ -322,7 +340,8 @@ def pile_of(state, known, ev):
             return known[str(k)]
     if known and ev["action"] in ("lookup", "download"):
         return None  # asked for a puzzle that is filed already, or outside the target
-    return next((k for k in DEFAULTS.get(ev["action"], READ) if state["piles"].get(f"{ev['paper']}/{k}", {}).get("n")), None)
+    sizes = {k: state["piles"].get(f"{ev['paper']}/{k}", {}).get("n", 0) for k in DEFAULTS.get(ev["action"], READ)}
+    return "read" if sizes.get("read") else max((k for k in sizes if sizes[k]), key=sizes.get, default=None)
 
 
 def next_pile(ev, pile):
@@ -341,6 +360,8 @@ def record(state, where, ev):
     if not s:
         return
     if ev.get("feed"):
+        if at - last_word(state) >= FEED_STALE:  # it wrote nothing before this: what was read till now is not known
+            state["feed_since"] = at
         papers = state.setdefault("feed_papers", {})
         papers[s] = max(papers.get(s, 0), at)
     if action == "queue":
@@ -356,7 +377,11 @@ def record(state, where, ev):
     if not pile:
         return
     row = piles.setdefault(f"{s}/{pile}", {"n": 0})
-    row["work"] = max(row.get("work", 0), at)
+    # With no map of the paper there is no telling apart the piles one worker takes: it worked on each.
+    guess = () if known or ev.get("pile") or action == "filed" else FETCH if action in ("lookup", "download") else READ
+    for key in {pile, *guess}:
+        if key == pile or f"{s}/{key}" in piles:
+            piles[f"{s}/{key}"]["work"] = max(piles[f"{s}/{key}"].get("work", 0), at)
     if ev.get("noted"):
         row["noted"] = at
     to = next_pile(ev, pile)
@@ -382,7 +407,7 @@ def update(state, now):
     where = index(state)
     new = git("rev-parse", MASTER).decode().strip()
     old = state.get("commit") or git("rev-list", "-1", f"--before={int(now - FIRST_AGE)}", new).decode().strip()
-    events = [*gale_events(marks, state.setdefault("kinds", {})), *ft_events(marks, now), *noted_events(marks),
+    events = [*gale_events(marks, state.setdefault("kinds", {})), *ft_events(marks), *book_events(marks), *noted_events(marks),
               *feed_events(marks), *(commit_events(old, new) if old != new else ())]
     state["commit"] = new
     for ev in sorted(events, key=lambda e: e["at"]):
@@ -398,10 +423,13 @@ def update(state, now):
 # -------------------------------------------------------------- what stands still
 
 def worker(name):
-    """The shared worker of a pile, which takes one paper at a time: the archive fetcher, the hints, the answers."""
+    """The shared worker of a pile, which takes one paper at a time: the archive fetcher, the scan reader, the hints,
+    the answers. None: no such worker."""
     s, key = name.split("/", 1)
     if key in ("hints", "answers"):
         return key
+    if key in READ:
+        return "reader"
     return "fetch" if key in ("download", "unlisted") and s in FETCH_PAPERS else None
 
 
@@ -413,13 +441,17 @@ def last_word(state):
 def recorded(state, name, now):
     """Whether a record of the work on this pile reaches here, so that silence means nobody is at it."""
     s, key = name.split("/", 1)
-    if worker(name) or name == "ftcryptic/own-page" or state["piles"][name].get("noted"):
+    if key not in READ and worker(name) or name in ("ftcryptic/own-page", "book/book") or state["piles"][name].get("noted"):
         return True
-    return coverage_plans.plan(s, key).owner == SCANS and s in state.get("feed_papers", {}) and now - last_word(state) < FEED_STALE
+    return key in READ and s in state.get("feed_papers", {}) and now - last_word(state) < FEED_STALE
+
+
+def last_done(pile):
+    return max(pile.get("done", 0), pile.get("fell", 0))
 
 
 def last_touch(pile):
-    return max(pile.get("work", 0), pile.get("done", 0))
+    return max(pile.get("work", 0), last_done(pile))
 
 
 def statuses(state, now):
@@ -430,13 +462,16 @@ def statuses(state, now):
     del busy[None]
 
     def status(name, pile):
-        still = now - last_touch(pile)
-        if still < IDLE:
+        seen = state.get("feed_since", 0) if name.split("/", 1)[1] in READ else 0
+        still = now - max(last_touch(pile), seen)
+        if now - last_touch(pile) < IDLE:
             return "working"
         if (pile.get("until") or 0) > now:
             return "wait"
         if not recorded(state, name, now):
             return "dark"
+        if still < IDLE:
+            return "dark"  # its record began less than an hour ago
         return "turn" if still < TURN_MAX and now - busy[worker(name)] < IDLE else "idle"
     return {name: status(name, pile) for name, pile in state["piles"].items()
             if pile.get("n") and name.split("/", 1)[1] in coverage_plans.PLANS}
@@ -451,10 +486,11 @@ def alarms(state, now):
         if key in NO_ALARM:
             continue
         if at == "idle":
-            line = f"last worked on {local(last_touch(pile))}"
-        elif at == "dark" and now - pile.get("done", 0) >= DARK_IDLE and (
-                plan.owner == SITE or now - last_word(state) < FEED_STALE):
-            line = f"last finished one {local(pile.get('done'))}; no record of the work between reaches the tracker"
+            line = (f"last worked on {local(max(pile.get('work', 0), pile.get('done', 0)))}" if pile.get("work") else
+                    f"no work seen; it shrank before the count of {local(pile.get('fell'))}")
+        elif at == "dark" and now - last_done(pile) >= DARK_IDLE and (
+                plan.owner == SITE or now - last_word(state) < FEED_STALE <= now - state.get("feed_since", now)):
+            line = f"last finished one {local(last_done(pile))}; no record of the work between reaches the tracker"
         else:
             continue
         out[plan.owner].append((name, f"- {s} {key}: {pile['n']:,} puzzles, {line}"))
@@ -471,9 +507,11 @@ def wake(state, now, tell=wake_room.wake):
     for room, rows in alarms(state, now).items():
         if all(told(name) for name, _ in rows) or now - rooms.get(room, 0) < ROOM_GAP:
             continue
+        small = [name.replace("/", " ") for name, _ in rows[LISTED:]]
+        rest = f"\nAnd {len(small)} smaller: {', '.join(small)}." if small else ""
         text = ("Pile tracker (tools/pile_track.py): nothing has worked on these piles of yours for an hour or more. Get "
                 "each moving, or say what it waits for: `python3 tools/pile_track.py wait PAPER PILE --until TIME --why "
-                "TEXT`. Work that no log shows is recorded with `note PAPER PILE`.\n" + "\n".join(line for _, line in rows))
+                "TEXT`. Work that no log shows is recorded with `note PAPER PILE`.\n" + "\n".join(line for _, line in rows[:LISTED]) + rest)
         if tell(text, room, quiet=False) == 0:
             rooms[room] = now
             for name, _ in rows:

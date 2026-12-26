@@ -333,7 +333,7 @@ tally = {"series": {"times": [40, 10]},
          "piles": {"times": {"gale/downloaded": 4, "gale/blank-clues": 16, "none/no-source": 10}}}
 html = B.progress_page(idx2, now=datetime(2026, 10, 9, 14, 5), counts=tally)
 assert "Not in our target: no free source found</h2><p><b>10</b> more" in html, html
-assert "of all 41 puzzles we know of, 34 are still missing" in html, html
+assert "34 of all 41 puzzles we know of are still missing" in html, html
 assert "<b>16</b> Read badly" in html and "finish date" not in html, html
 main = html.split("<main", 1)[1].split("</main>")[0]
 # times' 30 known + azed's 1: 7 hinted of 31, and the 24 left in four rows. The total of every known puzzle is

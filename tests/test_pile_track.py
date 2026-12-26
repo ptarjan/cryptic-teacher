@@ -47,11 +47,11 @@ with tempfile.TemporaryDirectory() as d:
     assert pt.feed_events({}) == []
     pt.FEED.mkdir()
     for day, row in (("26", {"at": T, "kind": "page", "paper": "tls", "number": 7, "action": "filed", "cause": None}),
-                     ("27", {"at": T + 9, "kind": "queue", "paper": "tls", "waiting": 3, "starts": T + 7200})):
+                     ("27", {"at": T + 9, "kind": "queue", "paper": "ft", "waiting": 3, "starts": T + 7200})):
         (pt.FEED / f"events-2026-12-{day}.jsonl").write_text(json.dumps(row) + "\n")
     marks = {}
-    assert [(e["action"], e.get("key"), e.get("until")) for e in pt.feed_events(marks)] == [
-        ("read", 7, None), ("queue", None, T + 7200)]
+    assert [(e["paper"], e["action"], e.get("key"), e.get("until")) for e in pt.feed_events(marks)] == [
+        ("tls", "read", 7, None), ("ftcryptic", "queue", None, T + 7200)]
     assert pt.feed_events(marks) == []
 
 # A downloaded page leaves its pile for the unread ones, and the map follows it to the commit that files it.
@@ -92,6 +92,15 @@ assert pt.statuses(state, T + 120 * MIN) == {"telegraph/unlisted": "turn", "indy
 assert not heard(state, T + 120 * MIN)
 state["piles"]["indysunday/download"]["work"] = T + 181 * MIN
 assert "telegraph unlisted" in heard(state, T + 182 * MIN)[0][1]
+# With no nightly map, a fetch is work on each of its paper's fetched piles, and one off the largest.
+state = fresh(telegraph__unlisted=5, telegraph__download=2)
+pt.record(state, {}, {"at": T + 9, "paper": "telegraph", "key": "1958-06-28", "action": "download"})
+assert [state["piles"][f"telegraph/{k}"]["work"] for k in ("unlisted", "download")] == [T + 9] * 2
+assert [state["piles"][f"telegraph/{k}"]["n"] for k in ("unlisted", "download")] == [4, 2]
+# A long list names its smaller piles without a line each.
+many = heard({**fresh(), "piles": {f"{s}/unlisted": {"n": i + 1} for i, s in enumerate(sorted(pt.FETCH_PAPERS))}
+              | {f"{s}/hints": {"n": 1} for s in ("azed", "book", "nation", "cryptic", "genius", "cyclops")}}, T)[0][1]
+assert many.count("\n- ") == pt.LISTED and "And " in many and "smaller: " in many, many
 # No record reaches here: said to be so, and alarms only after a day with nothing finished.
 state = fresh(azed__copy=219)
 assert pt.statuses(state, T + 120 * MIN) == {"azed/copy": "dark"}
@@ -101,12 +110,15 @@ assert "no record" in heard(state, T + 25 * 60 * MIN)[0][1]
 state = fresh(times__reread=8)
 assert pt.statuses(state, T + 48 * 60 * MIN) == {"times/reread": "dark"}
 assert not heard(state, T + 48 * 60 * MIN)
-state["feed_papers"] = {"times": T}
+pt.record(state, {}, {"at": T, "paper": "times", "action": "queue", "until": None, "feed": True})
 assert [r for r, _ in heard(state, T + 61 * MIN)] == [pt.SITE]
 assert not heard(state, T + 90 * MIN)
-state["feed_papers"] = {"times": T + 85 * MIN}
-assert pt.statuses(state, T + 90 * MIN) == {"times/reread": "idle"}
-assert [r for r, _ in heard(state, T + 90 * MIN)] == [pt.SCANS]
+# Back up, it says nothing of what was read while it was down: only an hour of it silent on a pile is idle.
+for at in (85, 140, 146):
+    pt.record(state, {}, {"at": T + at * MIN, "paper": "times", "action": "queue", "until": None, "feed": True})
+assert pt.statuses(state, T + 90 * MIN) == {"times/reread": "dark"}
+assert pt.statuses(state, T + 146 * MIN) == {"times/reread": "idle"}
+assert [r for r, _ in heard(state, T + 146 * MIN)] == [pt.SCANS]
 
 # What the page gets holds times and sizes only.
 state = fresh(ftcryptic__own_page=16)
