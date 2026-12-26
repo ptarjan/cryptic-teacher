@@ -8,17 +8,7 @@ import _path  # puts tools/ on sys.path
 import sys
 
 import fetch_puzzle as F
-
-fails = 0
-
-
-def check(what, want, got):
-    global fails
-    if want == got:
-        print("ok  ", what)
-    else:
-        fails += 1
-        print(f"FAIL {what}: want {want!r}, got {got!r}")
+from _check import want_got_colon as check, fails
 
 
 def row(n, **extra):

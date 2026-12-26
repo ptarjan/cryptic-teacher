@@ -25,36 +25,9 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from _check import contains as check, absent, got_want_below as same, fails
 
 REPO = Path(__file__).resolve().parent.parent
-fails = 0
-
-
-def check(got, want, name):
-    global fails
-    if want in got:
-        print(f"  ok: {name}")
-    else:
-        print(f"  FAIL: {name}\n    wanted to find: {want}\n    in: {got}")
-        fails += 1
-
-
-def absent(got, want, name):
-    global fails
-    if want in got:
-        print(f"  FAIL: {name}\n    did not want to find: {want}\n    in: {got}")
-        fails += 1
-    else:
-        print(f"  ok: {name}")
-
-
-def same(name, got, want):
-    global fails
-    if got == want:
-        print(f"  ok: {name}")
-    else:
-        print(f"  FAIL: {name}\n    want {want}\n    got  {got}")
-        fails += 1
 
 
 def sh(args, cwd, env=None, stdin=None):
@@ -1033,5 +1006,5 @@ same("glyph_confusion: c/e, l/t and digits are the OCR's; o/e and a lost letter 
                                              ("Modes", "Medes"), ("overhead", "overheard"))],
      [True, True, True, False, False])
 
-print("repair_fetched: all checks passed" if fails == 0 else f"repair_fetched: {fails} FAILED")
+print("repair_fetched: all checks passed" if not fails else f"repair_fetched: {len(fails)} FAILED")
 sys.exit(1 if fails else 0)

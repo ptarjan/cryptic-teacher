@@ -23,16 +23,7 @@ for k in [k for k in os.environ if k.startswith("CT_") and k.split("_", 1)[1].lo
 os.environ["CT_LOCAL_CONFIG"] = str(cfg)
 sys.path.insert(0, str(HERE))
 import local_config as lc
-
-bad = 0
-
-
-def check(name, want, got):
-    global bad
-    if want != got:
-        bad += 1
-        print(f"FAIL {name}: want {want!r}, got {got!r}", file=sys.stderr)
-
+from _check import quiet_want_got as check, fails
 
 check("the file's string", "tester", lc.get("desktop_user"))
 check("the file's list", ["192.0.2.1", "100.64.0.1"], lc.get("desktop_addresses"))
@@ -54,6 +45,6 @@ check("no file: defaults", "", lc.get("desktop_user"))
 got = subprocess.run([sys.executable, str(HERE / "local_config.py"), "desktop_user"], capture_output=True, text=True,
                      env={**os.environ, "CT_DESKTOP_USER": "cli"})
 check("the shell form prints the value", "cli\n", got.stdout)
-if bad:
+if fails:
     sys.exit(1)
 print("ok: local_config reads the file, the environment over it, and defaults to no real machine")

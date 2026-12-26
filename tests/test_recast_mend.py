@@ -5,19 +5,15 @@
 #     python3 tests/test_recast_mend.py
 import _path  # puts tools/ on sys.path
 import wordplay
-
-fails = 0
+from _check import got_want_below_repr, fails
 
 
 def check(name, wp, clue, answer, want):
-    global fails
     try:
         got = wordplay.render(wordplay.translate({"wp": wp, "notes": {}}, clue, answer))
     except wordplay.WordplayError:
         got = None
-    ok = got == want
-    print(("  ok: " if ok else "  FAIL: ") + name + ("" if ok else f" -> {got}"))
-    fails += not ok
+    got_want_below_repr(name, got, want)
 
 
 check("the start of a looked-up word", "hid<in>([the highest mountain]EVEREST)",

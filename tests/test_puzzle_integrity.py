@@ -36,8 +36,8 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 os.chdir(REPO)
 import _path  # puts tools/ on sys.path
+from _check import contains as check, absent, fails
 scratch = Path(tempfile.mkdtemp())
-fails = 0
 
 
 def frozen(pid):
@@ -82,31 +82,12 @@ def run_block(fn, merge=True, **env):
         return cap.read(), os.waitstatus_to_exitcode(status)
 
 
-def check(out, wanted, what):
-    global fails
-    if wanted in out:
-        print(f"  ok: {what}")
-    else:
-        print(f"  FAIL: {what}\n    wanted to find: {wanted}\n    in: {out}")
-        fails += 1
-
-
-def absent(out, unwanted, what):
-    global fails
-    if unwanted in out:
-        print(f"  FAIL: {what}\n    did not want to find: {unwanted}\n    in: {out}")
-        fails += 1
-    else:
-        print(f"  ok: {what}")
-
-
 def same(what, got, want, fix=""):
-    global fails
     if got == want:
         print(f"  ok: {what}")
     else:
         print(f"  FAIL: {what}\n    want {want}\n    got  {got}" + (f"\n    fix  {fix}" if fix else ""))
-        fails += 1
+        fails.append(what)
 
 
 def field(key, out):
@@ -149,11 +130,10 @@ def cut_f2(text):
 
 def died(out, what):
     """A block that died prints no fields, and empty fields say nothing of why."""
-    global fails
     if re.search(r"^Traceback", out, re.M):
         print(f"  FAIL: {what} crashed:")
         print("\n".join("    " + l for l in out.splitlines()))
-        fails += 1
+        fails.append(what)
 
 
 
@@ -1305,7 +1285,7 @@ try:
         same(f"{table}: {change} moves times-1 alone",
              (now.get("times-1") != held["times-1"], now["times-2"] == held["times-2"]), (True, True))
 
-    print("puzzle_integrity: all checks passed" if not fails else f"puzzle_integrity: {fails} FAILED")
+    print("puzzle_integrity: all checks passed" if not fails else f"puzzle_integrity: {len(fails)} FAILED")
 
 finally:
     shutil.rmtree(scratch, ignore_errors=True)

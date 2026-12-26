@@ -10,16 +10,7 @@ import tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import nation_key
-
-fails = 0
-
-
-def check(name, want, got):
-    global fails
-    ok = want == got
-    print(("  ok: " + name) if ok else f"  FAIL: {name} (want {want!r:.200}, got {got!r:.200})")
-    fails += not ok
-
+from _check import want_got_parens_short as check, fails
 
 with tempfile.TemporaryDirectory() as tmp:
     cache = pathlib.Path(tmp) / "key-text"

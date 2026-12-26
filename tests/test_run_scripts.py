@@ -12,15 +12,9 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from _check import detailed_below as check, fails
 
 REPO = Path(__file__).resolve().parent.parent
-fails = 0
-
-
-def check(name, ok, seen=""):
-    global fails
-    print(("  ok: " if ok else "  FAIL: ") + name + ("" if ok else f"\n{seen}"))
-    fails += not ok
 
 
 def main():
@@ -95,7 +89,7 @@ def main():
         r = subprocess.run([sys.executable, "tools/run_scripts.py"], cwd=root, input="", text=True, capture_output=True)
         check("no scripts at all fails the run", r.returncode != 0, r.stdout + r.stderr)
     if fails:
-        sys.exit(f"{fails} failed")
+        sys.exit(f"{len(fails)} failed")
     print("ok")
 
 

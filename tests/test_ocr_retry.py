@@ -17,18 +17,7 @@ import _path  # puts tools/ on sys.path
 os.environ["CT_OCR_RETRY"] = "1"
 
 import ocr_retry as R
-
-fails = 0
-
-
-def check(what, want, got):
-    global fails
-    if want == got:
-        print(f"ok   {what}")
-    else:
-        print(f"FAIL {what}: want [{want}] got [{got}]")
-        fails += 1
-
+from _check import want_got_brackets as check, fails
 
 os.environ.pop("CT_OCR_RETRY")
 check("off unless asked for", False, R.enabled())

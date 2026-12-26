@@ -7,16 +7,7 @@ import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
 import file_archive_org_puzzles as fa
-
-bad = 0
-
-
-def check(name, want, got):
-    global bad
-    if want != got:
-        bad += 1
-        print(f"FAIL {name}: want {want!r} got {got!r}")
-
+from _check import quiet_want_got as check, fails
 
 ch = "27 Last (but not least),oneof the human virtues (9)\n5 The promised land:a door led into it (2,6)"
 en = "27 Last (but not least), one of the human virtues (9)\n5 The promised land: a door led into it (2, 6)"
@@ -35,5 +26,5 @@ out, n = fa.respace_flagged({"ch": "so mostof the day", "en5": "x most of y"})
 check("no neighbour", "so mostof the day", out["ch"])
 out, n = fa.respace_flagged({"ch": "so mostof the day", "en5": "so most of the day"})
 check("plain glued", "so most of the day", out["ch"])
-print("ok" if not bad else f"{bad} failed")
-sys.exit(1 if bad else 0)
+print("ok" if not fails else f"{len(fails)} failed")
+sys.exit(1 if fails else 0)

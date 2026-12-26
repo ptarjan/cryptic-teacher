@@ -14,16 +14,7 @@ import _path  # puts tools/ on sys.path
 import ask_log_fold
 import file_archive_org_puzzles as fa
 import vlm_reader as vlm
-
-fails = 0
-
-
-def check(what, want, got):
-    global fails
-    ok = want == got
-    fails += not ok
-    print(("  ok: " if ok else f"  FAIL (want {want!r}, got {got!r}): ") + what)
-
+from _check import want_got_parens as check, fails
 
 B = [(0, 0, 9, 9), (5, 5, 6, 6), (1, 1, 8, 8), (2, 2, 7, 7)]
 check("every column is planned, a heading before the first and third",

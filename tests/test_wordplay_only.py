@@ -9,6 +9,7 @@ os.chdir(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))
 import annotation
 import puzzle_schema
 import validate_annotations as v
+from _check import want_any_got as check, fails
 
 def run(clue, solution, model):
     entry = {"number": 9, "direction": "across", "clue": {"text": clue, "enumeration": str(len(solution))},
@@ -17,13 +18,6 @@ def run(clue, solution, model):
     entry["annotation"] = annotation.from_model(model, entry, puzzle)
     return [e for e in v.validate_puzzle(puzzle_schema.order(puzzle))[1]
             if "wordplayOnly" in e or "definition" in e or "missing annotation field" in e]
-
-fails = 0
-def check(name, want_error, got):
-    global fails
-    ok = bool(got) == want_error
-    fails += not ok
-    print(("ok  " if ok else "FAIL"), name, "" if ok else got)
 
 WP = "[Charles]CHAS + [X]TEN"
 check("Charles X is wordplay only", False, run("Charles X", "CHASTEN", {"wp": WP, "wordplayOnly": True}))

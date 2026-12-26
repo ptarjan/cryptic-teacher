@@ -7,6 +7,7 @@ import sys
 
 import _path  # puts tools/ on sys.path
 import pages_deploy as D
+from _check import indented as check, fails
 
 
 def run(script):
@@ -21,16 +22,6 @@ def run(script):
         return now
     ok = D.follow(status, lambda: t[0], lambda s: t.__setitem__(0, t[0] + s), lambda *a, **k: None)
     return ok, t[0]
-
-
-fails = 0
-
-
-def check(name, ok):
-    global fails
-    print(("ok: " if ok else "FAIL: ") + name)
-    fails += not ok
-
 
 busy, sync = "deployment_in_progress", "syncing_files"
 check("success is success", run([(0, busy), (60, sync), (120, "succeed")])[0] is True)

@@ -13,18 +13,7 @@ import sys
 import enjoyment_gather as G
 import fetch_puzzle
 import solver_pick as S
-
-fails = 0
-
-
-def check(what, want, got):
-    global fails
-    if want == got:
-        print("ok  ", what)
-    else:
-        fails += 1
-        print(f"FAIL {what}: want {want!r}, got {got!r}")
-
+from _check import want_got_colon as check, fails
 
 ANSWERS = [("1-across", "PLOUGHSHARE"), ("15-across", "TRANSLATE"), ("22-down", "DROOL"), ("9-down", "WAPITI"),
            ("13-across", "GENTILITY"), ("4-down", "VICTORIA"), ("24-across", "ALPHABET"), ("2-down", "ZEBRA"),

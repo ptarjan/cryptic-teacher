@@ -19,15 +19,7 @@ import puzzle_integrity
 import puzzle_schema
 import read_preamble
 import validate_committed as VC
-
-fails = []
-
-
-def same(what, got, want):
-    print("  ok: " if got == want else "  FAIL:", what, "" if got == want else f"got {got!r}, want {want!r}")
-    if got != want:
-        fails.append(what)
-
+from _check import got_want_below_repr as same, fails
 
 SAYS = "Two across clues are undefined. Wordplay in each down clue omits a letter."
 TWO = {"grants": ["noDefinition"], "clues": ["across"], "count": 2, "words": "Two across clues are undefined"}

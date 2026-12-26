@@ -15,15 +15,7 @@ import sys
 os.chdir(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
 
 import annotation
-
-failures = 0
-
-
-def check(ok, msg):
-    global failures
-    print(("ok   " if ok else "FAIL ") + msg)
-    if not ok:
-        failures += 1
+from _check import plain_label_last as check, fails
 
 
 def entry(text, enum, solution, ann):
@@ -101,5 +93,5 @@ for name, e, want in CASES:
               f"{name}: the blocks give VOYEUR, EU, AGE (got {[b.get('gives') for b in v['blocks']]})")
     check(repr(e["annotation"]) == stored, f"{name}: the stored annotation is left as it was")
 
-print(f"{failures} failed" if failures else "all ok")
-sys.exit(1 if failures else 0)
+print(f"{len(fails)} failed" if fails else "all ok")
+sys.exit(1 if fails else 0)

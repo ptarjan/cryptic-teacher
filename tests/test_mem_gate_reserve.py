@@ -14,18 +14,9 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
 os.environ.pop("CT_VM_UP_UNITS", None)
 import mem_gate as mg
+from _check import want_got_colon as check, fails
 
 M = 1 << 20
-failed = 0
-
-
-def check(name, want, got):
-    global failed
-    if want != got:
-        failed += 1
-        print(f"FAIL {name}: want {want!r}, got {got!r}")
-    else:
-        print(f"ok   {name}")
 
 
 def hist(**kinds):
@@ -399,4 +390,4 @@ with tempfile.TemporaryDirectory() as root:
     check("room_oom_kills: reads oom_kill of the cgroup /proc/self/cgroup names", 2, mg.room_oom_kills(root, f"{root}/proc_cgroup"))
     check("room_oom_kills: no memory.events -> None", None, mg.room_oom_kills(f"{root}/rooms", f"{root}/proc_cgroup"))
 
-sys.exit(1 if failed else 0)
+sys.exit(1 if fails else 0)

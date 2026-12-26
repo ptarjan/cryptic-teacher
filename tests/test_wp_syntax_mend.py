@@ -13,14 +13,7 @@ import _path  # puts tools/ on sys.path
 import annotate_check as C
 from _draft import step
 import wordplay as w
-
-fails = 0
-
-
-def check(name, ok, got=None):
-    global fails
-    print(("  ok: " if ok else "  FAIL: ") + name + ("" if ok else f"  got {got!r}"))
-    fails += not ok
+from _check import detailed_below as check, fails
 
 
 def refused(text):

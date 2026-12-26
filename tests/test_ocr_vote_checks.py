@@ -18,15 +18,7 @@ os.chdir(Path(__file__).resolve().parent.parent / "tools")
 sys.path.insert(0, os.getcwd())
 import ocr_clues as oc
 import file_archive_org_puzzles as fa
-
-fails = 0
-def check(what, want, got):
-    global fails
-    if want == got:
-        print(f"ok   {what}")
-    else:
-        fails += 1
-        print(f"FAIL {what}: expected {want!r}, got {got!r}")
+from _check import want_got_expected as check, fails
 
 # The lexicon ranks a word with "'s" as the word: "that's" is common.
 check("rank of that's is that's", oc.rank("that"), oc.rank("that's"))
@@ -1719,7 +1711,7 @@ for was, now, other, want in (
         ("The end of the part", "The end of the", "Set apart", False)):
     check(f"neighbour_tail: {was}", want, fa.neighbour_tail(was, now, [other]))
 
-print(f"FAILS {fails}")
+print(f"FAILS {len(fails)}")
 if fails:
     print("test_ocr_vote_checks: failed")
     sys.exit(1)

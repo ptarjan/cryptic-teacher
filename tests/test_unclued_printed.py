@@ -26,26 +26,15 @@ import puzzle_schema
 import quotes
 from apply_solution import check_geometry
 from reconstruct_grid import grid_of
-
-fails = 0
-
-
-def same(what, got, want):
-    global fails
-    if got == want:
-        print(f"  ok: {what}")
-    else:
-        print(f"  FAIL: {what}\n    want {want}\n    got  {got}")
-        fails += 1
+from _check import got_want_below as same, fails
 
 
 def has(key, needle, what):
-    global fails
     if needle in out[key]:
         print(f"  ok: {what}")
     else:
         print(f"  FAIL: {what}\n    want {needle} in\n    {key} {out[key]}")
-        fails += 1
+        fails.append(what)
 
 
 real = fetcher.read_puzzle_file(fetcher.resolve_puzzle("cryptic-30066"))
@@ -139,6 +128,6 @@ same("difficulty.checking counts the squares an unclued light checks", cnt["CHEC
 same("craft_report.grid_mechanics counts them too", cnt["CRAFT"], "CRAFT True")
 
 if fails:
-    print(f"unclued_printed: {fails} check(s) failed")
+    print(f"unclued_printed: {len(fails)} check(s) failed")
     sys.exit(1)
 print("unclued_printed: all checks passed")

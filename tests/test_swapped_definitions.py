@@ -7,20 +7,12 @@
 import _path  # puts tools/ on sys.path
 import annotation
 import shape_queue
+from _check import quiet_got_want as same, fails
 
 SRC = {"number": 17, "direction": "across", "clue": {"text": "Allow painter to cover house plant"},
        "annotation": {"definitions": [{"text": "house plant", "at": 23}]}}
 ENT = {"number": 1, "direction": "down", "clue": {"text": "Finally, will John fade away"},
        "wordplaySource": "17-across"}
-bad = 0
-
-
-def same(name, got, want):
-    global bad
-    if got != want:
-        bad += 1
-        print(f"FAIL: {name}: got {got!r}, want {want!r}")
-
 
 swap = {"entries": [SRC, ENT], "wordplaySwap": {"within": "initial"}}
 same("a swap puzzle gives the source's definition", annotation.swapped_definitions(ENT, swap),
@@ -31,5 +23,5 @@ same("the queue judges a list of definitions as given", shape_queue._defs_for([{
      [{"text": "x", "at": 0}])
 same("the queue drops a misplaced entry's own", shape_queue._defs_for(True, {"definitions": [1]}), [])
 same("the queue keeps any other entry's own", shape_queue._defs_for(False, {"definitions": [1]}), [1])
-print(f"{6 - bad}/6 swapped-definition cases")
-raise SystemExit(1 if bad else 0)
+print(f"{6 - len(fails)}/6 swapped-definition cases")
+raise SystemExit(1 if fails else 0)

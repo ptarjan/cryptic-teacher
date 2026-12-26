@@ -9,18 +9,7 @@ import sys
 
 import _path  # puts tools/ on sys.path
 import file_archive_org_puzzles as fa
-
-fails = 0
-
-
-def check(what, want, got):
-    global fails
-    if want == got:
-        print(f"ok   {what}")
-    else:
-        fails += 1
-        print(f"FAIL {what}: want {want!r}, got {got!r}")
-
+from _check import want_got_colon as check, fails
 
 col = [
     (3661, 3704, 352, 600, "advocate of women's rights"),

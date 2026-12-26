@@ -28,6 +28,7 @@ from PIL import Image
 import file_archive_org_puzzles as filer
 import scan_crop
 import validate_annotations as V
+from _check import plain as check, fails
 
 tmp = Path(tempfile.mkdtemp())
 atexit.register(shutil.rmtree, tmp, True)
@@ -44,11 +45,6 @@ reading.parent.mkdir(parents=True)
 clue_words = sorted(scan_crop._wanted(scan_crop.read_puzzle_file(scan_crop.resolve_puzzle("times-18826"))))
 reading.write_text(json.dumps({"box": [10, 300, 210, 580], "words": [[10, 300, 210, 580, " ".join(clue_words)]]}))
 
-fails = 0
-def check(what, ok):
-    global fails
-    print(("ok   " if ok else "FAIL ") + what)
-    fails += not ok
 
 def written():  # every file but the ledger's id index, which is no crop
     return {p: p.stat().st_mtime_ns for p in tmp.rglob("*") if p.is_file() and "index" not in p.parts}
@@ -209,5 +205,5 @@ try:
 finally:
     os.listdir = real_listdir
 
-print(f"scan_crop: {'all checks passed' if not fails else f'{fails} FAILED'}")
-sys.exit(fails > 0)
+print(f"scan_crop: {'all checks passed' if not fails else f'{len(fails)} FAILED'}")
+sys.exit(1 if fails else 0)

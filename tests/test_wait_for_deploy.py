@@ -25,18 +25,9 @@ os.chdir(REPO)
 import _path  # puts tools/ on sys.path
 import stamp_assets
 import wait_for_deploy as w
+from _check import got_want_below as check, fails
 
-fails = 0
 sand = Path(tempfile.mkdtemp())
-
-
-def check(what, got, expected):
-    global fails
-    if got == expected:
-        print(f"  ok: {what}")
-    else:
-        print(f"  FAIL: {what}\n    expected: {expected}\n    got:      {got}")
-        fails += 1
 
 
 def section(fn):
@@ -190,5 +181,5 @@ try:
 finally:
     shutil.rmtree(sand, ignore_errors=True)
 
-print("wait for deploy: all checks passed" if not fails else f"wait for deploy: {fails} FAILED")
+print("wait for deploy: all checks passed" if not fails else f"wait for deploy: {len(fails)} FAILED")
 sys.exit(1 if fails else 0)

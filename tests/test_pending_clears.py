@@ -7,12 +7,8 @@ import _path  # puts tools/ on sys.path
 import contextlib, io, json, os, subprocess, tempfile
 from pathlib import Path
 import pending_clears
+from _check import detailed_below as check, fails
 
-fails = 0
-def check(name, ok, got=""):
-    global fails
-    print(("  ok: " if ok else "  FAIL: ") + name + ("" if ok else f"\n    got: {got}"))
-    fails += not ok
 
 def git(d, *args):
     env = {**os.environ, "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t",

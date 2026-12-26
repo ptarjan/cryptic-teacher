@@ -19,15 +19,7 @@ os.environ["CT_WORKTREE_ROOT"] = home.name
 import annotate_check
 import reflag
 from fetch_puzzle import read_puzzle_file
-
-fails = 0
-
-
-def check(name, want, got):
-    global fails
-    fails += want != got
-    print(("ok  " if want == got else "FAIL"), name, "" if want == got else f"wanted {want!r}, got {got!r}")
-
+from _check import want_got_args as check, fails
 
 check("the prompt's flag block is found", True, "aptDefinition" in reflag.flags_text() and "BARNACLE" in reflag.flags_text())
 check("replies are read, chatter is not", {1: (None, False), 2: ("pun", True), 13: ("absurd", False)},

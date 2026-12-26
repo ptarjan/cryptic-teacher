@@ -57,6 +57,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 os.chdir(REPO)
 import _path  # puts tools/ on sys.path
+from _check import contains as check, fails
 
 
 def series_size_groups(paths):
@@ -438,43 +439,29 @@ if len(sys.argv) > 1:
     GROUPS[sys.argv[1]]()
     sys.exit(0)
 
-fails = 0
-
-
-def check(blob, want, name):
-    global fails
-    if want in blob:
-        print(f"  ok: {name}")
-    else:
-        print(f"  FAIL: {name}\n    wanted to find: {want}\n    in: {blob}")
-        fails += 1
-
 
 def same(name, got, want):
-    global fails
     if str(got) == str(want):
         print(f"  ok: {name}")
     else:
         print(f"  FAIL: {name}\n    want {want}\n    got  {got}")
-        fails += 1
+        fails.append(name)
 
 
 def least(name, got, want):
-    global fails
     if int(got) >= int(want):
         print(f"  ok: {name} ({got} >= {want})")
     else:
         print(f"  FAIL: {name}\n    want at least {want}\n    got  {got}")
-        fails += 1
+        fails.append(name)
 
 
 def most(name, got, want):
-    global fails
     if int(got) <= int(want):
         print(f"  ok: {name} ({got} <= {want})")
     else:
         print(f"  FAIL: {name}\n    want at most {want}\n    got  {got}")
-        fails += 1
+        fails.append(name)
 
 
 def field(key, blob):
@@ -690,7 +677,7 @@ same("a number run into a one-letter answer start",
      [("7", "down", "HOMESECRETARY"), ("8", "down", "SANDM"), ("14", "down", "THEHAGUE")])
 
 if fails:
-    print(f"reconstruct_grid: {fails} FAILED")
+    print(f"reconstruct_grid: {len(fails)} FAILED")
 else:
     print("reconstruct_grid: all checks passed")
 sys.exit(1 if fails else 0)

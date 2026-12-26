@@ -13,14 +13,7 @@ import _path  # puts tools/ on sys.path
 os.environ.pop("CT_JOBS", None)
 
 import parallel as par
-
-fails = []
-
-
-def check(name, want, got):
-    if want != got:
-        fails.append(f"{name}: want {want!r}, got {got!r}")
-
+from _check import silent_noted_want_got as check, fails
 
 cores = os.cpu_count() or 1
 niced = os.nice(0) > 0

@@ -19,6 +19,7 @@ REPO = Path(__file__).resolve().parent.parent
 os.chdir(REPO)
 import _path  # puts tools/ on sys.path
 import solve_misses as sm
+from _check import got_want_below as check, fails
 
 rc = 0
 
@@ -29,16 +30,6 @@ def tree():
 
 tree_before = tree()
 scratch = Path(tempfile.mkdtemp(prefix="solve-misses."))
-fails = 0
-
-
-def check(name, got, want):
-    global fails
-    print(f"  {'ok' if got == want else 'FAIL'}: {name}")
-    if got != want:
-        print(f"    expected: {want}\n    got:      {got}")
-        fails += 1
-
 
 try:
     sm.MISSES = scratch / "blind_misses.json"

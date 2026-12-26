@@ -21,15 +21,7 @@ os.environ.update(HOME=_home, CT_LOCAL_CONFIG="/nonexistent", CT_DESKTOP_USER="t
                   CT_DESKTOP_ADDRESSES="192.0.2.198 192.0.2.180 100.64.0.15", CT_DESKTOP_HOME="C:\\Users\\tester\\ocrw",
                   DESKTOP_HOSTS_STATIC="1", CT_AUTO_RELOAD="0", CT_NEWEST_FIRST="gale")
 import edition_queue as eq
-
-failed = []
-
-
-def check(name, got, want):
-    if got != want:
-        failed.append(name)
-        print("FAILED:", name, "got", got, "want", want)
-
+from _check import quiet_got_want as check, fails
 
 NOW = 1_000_000_000.0
 EARLIER = NOW - 3600
@@ -140,6 +132,6 @@ finally:
     eq.fix_reread_gone, eq.is_fix_reread, eq.registered_texts, eq.time.monotonic, eq.log = _real_gone, _real_fix, _real_reg, _real_mono, _real_log
 
 shutil.rmtree(_home, ignore_errors=True)
-if failed:
+if fails:
     sys.exit(1)
 print("ok")

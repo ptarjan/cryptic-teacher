@@ -15,13 +15,7 @@ os.environ["HOME"] = HOME
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import _path  # puts tools/ on sys.path
 import ocr_log as O
-
-fails = 0
-def check(got, want, what):
-    global fails
-    ok = got == want
-    print(f"  {'ok' if ok else 'FAIL'}: {what}" + ("" if ok else f"\n    got {got!r}, wanted {want!r}"))
-    fails += not ok
+from _check import label_last_indented as check, fails
 
 DAY = datetime.date(2026, 10, 30)
 def run(lines, repo=None, flush=True):

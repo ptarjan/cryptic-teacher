@@ -8,6 +8,7 @@ from pathlib import Path
 import _path  # puts tools/ on sys.path
 import provenance
 import scan_queue as q
+from _check import want_got_expected as check, fails
 
 tmp = Path(tempfile.mkdtemp())
 row = lambda i: {"id": i, "filer": "archive", "source": f"ed/{i}", "clues": "c", "why": ["w"], "requestedAt": "2026-12-04T00:00:00+00:00"}
@@ -15,14 +16,6 @@ write = lambda p, *ids: p.write_text("".join(json.dumps(row(i)) + "\n" for i in 
 q.REQUESTS, q.SHARED_REQUESTS = tmp / "own.jsonl", tmp / "shared.jsonl"
 ids = lambda: [r["id"] for r in q.requests()]
 write(q.REQUESTS, "a", "b")
-fails = 0
-
-
-def check(what, want, got):
-    global fails
-    fails += want != got
-    print("ok  " if want == got else "FAIL", what, "" if want == got else f"expected {want!r}, got {got!r}")
-
 
 check("no shared copy", ["a", "b"], ids())
 write(q.SHARED_REQUESTS, "b", "c")
@@ -64,4 +57,4 @@ check("one of other clues is", True, bool(q.request_reread(puzzle, [("2d", "y")]
 check("and is in the list at once", len(first[0]) + 1, len(q.requests()))
 check("every held row names a puzzle and why", True,
       all(why for why in json.loads((Path(q.__file__).parent / "data" / "reread_by_hand.json").read_text()).values()))
-sys.exit(fails > 0)
+sys.exit(1 if fails else 0)

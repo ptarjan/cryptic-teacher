@@ -19,20 +19,10 @@ import _path  # puts tools/ on sys.path
 import numpy as np
 
 import ocr_parallel as P
+from _check import want_got_brackets as check, fails
 
 P.CORES_DIR = Path(tempfile.mkdtemp()) / "ocr_cores"
 _real_cores = P._cores  # the token checks below stub it
-
-fails = 0
-
-
-def check(what, want, got):
-    global fails
-    if want == got:
-        print(f"ok   {what}")
-    else:
-        print(f"FAIL {what}: want [{want}] got [{got}]")
-        fails += 1
 
 
 def img(w, h=10):
