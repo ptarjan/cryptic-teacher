@@ -37,10 +37,6 @@ LIGHT_TABLE = "tools/fetch_puzzle.py"
 PUZZLE_FILE = re.compile(r"^puzzles/(?:.*/)?([a-z][a-z0-9]*-\d+)\.json$")
 
 
-def table_path(name, root=ROOT):
-    return Path(root) / "tools" / "data" / f"{name}.json"
-
-
 def load_table(name, root=ROOT):
     """Table `name`'s rows (a sharded one whole), {} when it is not there."""
     import sharded_table

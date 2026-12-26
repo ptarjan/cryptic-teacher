@@ -21,7 +21,7 @@ The rule, per clue:
   - short (at most MAX_WORDS words) and self-contained: no cross-reference to
     another clue ("See 14", "13 down"), no leading or trailing ellipsis;
   - ranked: a clue a blog commenter named as a favourite first, then the
-    surface grade tools/favourite_grading.py gave it, then the site's own
+    surface grade a favourite-grading run gave it, then the site's own
     feature notes (aptDefinition, misdirectedWord: a surface built to mislead),
     then fewer words.
 """
@@ -86,7 +86,7 @@ def clue_type(ann):
 
 def pool(extra=()):
     """The puzzles a shortlist reads: every one holding a clue
-    tools/favourite_grading.py graded (blog commenters' favourites and their
+    the favourite-grading run graded (blog commenters' favourites and their
     neighbours), plus any named. Not the whole corpus: that is CI's to scan."""
     key = json.loads((GRADES / "key.json").read_text(encoding="utf-8"))
     return sorted({v["puzzle"] for v in key.values()} | set(extra))

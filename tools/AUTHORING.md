@@ -238,7 +238,7 @@ Our clue beat the best human clue for the same answer on 1 of 20. Judges asked
 to spot the machine-written clue were right 50% of the time, against 25% chance.
 
 Read the table as a diagnosis. **Soundness is solved; it is not what is
-missing.** Nor is it a lead. `tools/favourite_grading.py` scored 700 pairs of
+missing.** Nor is it a lead. A favourite-grading run (`tools/data/favourite_grading/`) scored 700 pairs of
 a solver-named favourite and a clue from the same puzzle on these five axes.
 Misdirection (58% of pairs, p=0.001) and penny-drop (57%, p=0.003) favour the
 named clue. Surface is flat (52%). Fairness runs the other way: the favourite

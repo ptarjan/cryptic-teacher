@@ -95,7 +95,7 @@ The 2015-2016 Times gap is mostly weekday runs of five (26095-26099,
     puzzle 21 days earlier (the paper prints a solution three weeks after its
     puzzle, and the page's solution block was joined to the page's puzzle).
     tools/repair_cryptonite.py fills the missing answers and replaces those
-    (ledger: docs/cryptonite_repairs.json). With the repaired corpus the
+    (each light's old and new answer is in git history). With the repaired corpus the
     "disagree" skip fell from 71 dates to 14 (2001: 5, 2002: 9; those years
     still sit under 90% agreement), and a dry run of file_cryptonite now
     would file 39 Sunday Times puzzles of 2003-06 (2003: 7, 2004: 17, 2005:

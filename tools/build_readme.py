@@ -29,7 +29,6 @@ default changed without the README following, fails it rather than rotting
 quietly.
 """
 import re
-import subprocess
 import sys
 from pathlib import Path
 
@@ -53,12 +52,6 @@ KNOB_FILES = {
 def fail(msg):
     print(f"build_readme: {msg}", file=sys.stderr)
     raise SystemExit(1)
-
-
-def tracked_files():
-    out = subprocess.run(["git", "-C", str(REPO), "ls-files"],
-                         capture_output=True, text=True, check=True).stdout
-    return [p for p in out.splitlines() if p]
 
 
 def read_knobs():
