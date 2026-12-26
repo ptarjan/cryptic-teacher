@@ -46,4 +46,12 @@ STANDS = {
     # module, in code or in a message, and write_puzzle_file's first half is its own function, puzzle_write.prepared.
     "b238c9acb14cda5d": "9dad4add12b3b5f8",  # the readKey: laptop_ocr.read_key, warm_first
     "128a50ebf9f644d1": "a88ee481f0faede1",  # the same, file_gale_listener's join_key: no refused number is joined again
+    # Over the splits, two edits of master's. errata.ITALIC_COUNT also takes "italicised clues" with no number and
+    # "clued in italics" (261d1bd25c8): errata.apply, old against new, on every filed preamble that names italics and
+    # tools/data/preambles.json differs on Azed 2376 alone, filed from the paper's PDF, not read from a scan.
+    # local_config.DEFAULTS gains pile_feed (f0c36b81590), which only tools/pile_track.py gets. With just those two
+    # undone the tree computes the splits' own keys above, so fa.unread_titles no longer skipping a solOnly row (which
+    # pages are due) and fetch_trove.MODULES move neither key.
+    "8b12149eb57e604c": "9dad4add12b3b5f8",  # the readKey: laptop_ocr.read_key, warm_first
+    "1e08daba3760e22f": "a88ee481f0faede1",  # the same, file_gale_listener's join_key
 }
