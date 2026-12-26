@@ -79,11 +79,13 @@ from source_rows import (
     correct_source_lights, corrected_clue, fits_sequence, is_bare_letters, reconstructed_clue, source_clue)
 # Not used here: names tools/file_archive_org_puzzles.py and what only it reaches still import from this module, and
 # index_row with its deps, which the row cache reaches from here (cached_map("fetch_puzzle", ...)).
-from clue_index import clue_keys  # noqa: F401
-from index_build import index_row, index_row_deps  # noqa: F401
-from puzzle_io import WITHHELD, clue_words, is_continuation  # noqa: F401
-from puzzle_write import clue_index, grade_model_fill, unsolved_book  # noqa: F401
-from source_rows import SOURCE_ANSWER_WRONG, SOURCE_CLUE_WRONG, duplicated_clues, load_source_table  # noqa: F401
+from clue_index import clue_keys as clue_keys
+from index_build import index_row as index_row, index_row_deps as index_row_deps
+from puzzle_io import WITHHELD as WITHHELD, clue_words as clue_words, is_continuation as is_continuation
+from puzzle_write import clue_index as clue_index, grade_model_fill as grade_model_fill, unsolved_book as unsolved_book
+from source_rows import (
+    SOURCE_ANSWER_WRONG as SOURCE_ANSWER_WRONG, SOURCE_CLUE_WRONG as SOURCE_CLUE_WRONG,
+    duplicated_clues as duplicated_clues, load_source_table as load_source_table)
 
 ROOT = Path(__file__).resolve().parent.parent
 # The three series this fetcher can reach, each with its own number sequence and

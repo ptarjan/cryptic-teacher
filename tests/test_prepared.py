@@ -9,7 +9,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-import _path  # noqa: F401  (puts tools/ on sys.path)
+import _path  # puts tools/ on sys.path
 import puzzle_integrity
 import puzzle_paths
 import puzzle_write
