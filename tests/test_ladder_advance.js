@@ -4,54 +4,92 @@
 
      node tests/test_ladder_advance.js */
 "use strict";
-const src = require("../tools/app_src").read(__dirname + "/..");
-const a = src.indexOf("  function nextQuestion"), b = src.indexOf("  // Opens the rung and ends the guess");
-// piecesOpen, which it asks first, is the app's own too.
-const p = src.indexOf("  const piecesOpen = ");
-const code = src.slice(p, src.indexOf(";\n", p) + 2) + src.slice(a, b);
-const { plain: check, fails } = require("./_check.js");
+const { app, element, openClue } = require("./_app.js");
+const { main, plain: check } = require("./_check.js");
 
-function next(w) {
-  const f = new Function("w", `
-    const S = { guessing: w.guessing || null };
-    const groupSolved = () => !!w.solved, annOf = () => ({}), isShown = (e, k) => w.shown.includes(k),
-      piecesToSell = () => w.left || 0, nextPiece = () => w.piece || 0, leadPiece = () => w.piece || 0, ladderSteps = () => w.steps.map((key) => ({ key })), ladderFor = ladderSteps,
-      rungBase = (k) => String(k).replace(/\d+$/, ""), clueText = () => "", GUESSABLE = { type: 1, definition: 1, indicators: 1, blocks: 1 },
-      rungAvailable = (e, s, k) => !w.locked.includes(k), guessAsk = (e, r) => (w.asks.includes(r) ? {} : null),
-      typeOnScreen = () => !!w.typeFree, entryKey = () => "k";
-    ${code}
-    return nextQuestion({});`);
-  return f(w);
-}
-const base = { shown: [], steps: ["definition", "indicators", "type", "blocks", "walkthrough"], locked: [], asks: ["definition", "indicators", "type", "blocks"] };
-check(next({ ...base, shown: ["definition"] }).rung === "indicators", "after the definition, the indicators question is next");
-check(next({ ...base, shown: ["definition", "indicators", "type"], locked: [] }).rung === "blocks", "after the type, the blocks question");
-check(next({ ...base, shown: ["definition", "indicators"], typeFree: true }).rung === "blocks", "a Clue type the spotting steps made free is not put in front: its tab asks it");
-check(next({ ...base, shown: ["definition", "indicators", "type", "blocks"], left: 2, piece: 1 }).step === 1, "blocks with pieces left asks the next piece");
-check(next({ ...base, steps: ["definition", "indicators", "type", "walkthrough"], shown: ["blocks"], left: 2, piece: 1 }).rung === "definition",
-  "a clue flagged after its Pieces were opened has no blocks step, so no piece is asked");
-check(next({ ...base, shown: ["definition", "indicators", "type", "blocks"], left: 0 }) === null, "walkthrough has no question, so nothing is bought for you");
-check(next({ ...base, shown: ["definition"], asks: ["definition"] }) === null, "nothing further askable: no question, nothing opened");
-check(next({ ...base, shown: ["definition"], asks: ["blocks"] }).rung === "blocks", "indicators has nothing to ask but blocks does: the blocks question is asked");
-check(next({ ...base, shown: ["definition", "type"], asks: ["blocks"], locked: ["indicators"] }).rung === "blocks", "a locked or unaskable rung is skipped, not stopped at");
-check(next({ ...base, shown: ["definition", "indicators", "type"], asks: [] }) === null, "no askable rung left asks nothing");
-check(next({ ...base, shown: ["definition"], locked: ["indicators", "type", "blocks"] }) === null, "rungs that are all locked are not asked");
-check(next({ ...base, solved: true }) === null, "a solved clue (every leg of a linked one: groupSolved) is not quizzed");
-check(next({ ...base, guessing: {} }) === null, "no new question over one already on the table");
-check(/if \(right\) goOn\(e, guessing_rung, guessing_choice\);\s*else if \(!verdict\) advanceLadder\(e\)/.test(src),
-  "finishGuess: right and told advance to a free question (goOn / advanceLadder), wrong stays put");
-check(/function goOn[\s\S]*?if \(advanceLadder\(e\)\) return;/.test(src), "goOn is the one place a right answer advances the ladder");
-check(/ring\.dealt && ring\.letters\.length/.test(src), "a fully crossed-off wheel advances too");
-// Paul 11-27: after a wrong answer the tab in front, its content and every button
-// must belong to one step. A wrong answer opens nothing and keeps the question.
-const fg = src.slice(src.indexOf("  function finishGuess"), src.indexOf("  function earnedRungs"));
-const missPath = fg.slice(fg.indexOf("if (verdict && !right) {"), fg.indexOf("proved.forEach((u) => {\n      if (right"));
-check(/S\.guessing = \{ key: S\.guessing\.key, rung, step: S\.guessing\.step, picked: S\.guessing\.picked\.slice\(\)/.test(missPath) && /return;/.test(missPath),
-  "a wrong answer keeps the same question on the table with the picks kept");
-check(!/showHint|settlePiece|goOn/.test(missPath), "a wrong answer opens no step and goes on to nothing (it is charged, not shown)");
-// Hint rule 3: a wrong proof counts as asking. The miss is charged on the
-// saved ledger at once (chargeMiss), and a right answer after it is not worked out.
-check(/chargeMiss\(e, rung, S\.guessing\.step\)/.test(missPath), "a wrong answer charges its unit on the ledger at once");
-check(/unitMissed\(e, u, S\.guessing\.step\)/.test(fg) && /right && !unitMissed/.test(fg), "a step that was missed can never be marked worked out");
-check(/Not quite[^`]*try again/.test(src), "the wrong-answer line tells the solver to try again");
-process.exit(fails.length ? 1 : 0);
+// Every rung, and three pieces to point at.
+const CLUE = { text: "Sailor finds broken chair before noon here", answer: "ABCHAIRN", annotation: {
+  type: ["charade", "anagram"], definitions: [{ text: "here", at: 38 }], indicators: [{ text: "broken", for: "anagram" }],
+  blocks: [{ clueFragment: "Sailor", gives: "AB" }, { clueFragment: "chair", gives: "CHIAR" }, { clueFragment: "noon", gives: "N" }] } };
+const but = (more) => ({ ...CLUE, annotation: { ...CLUE.annotation, ...more } });
+// An indicator that is nowhere in the clue: its step is there and has nothing to point at.
+const NO_INDICATOR_QUESTION = but({ indicators: [{ text: "elsewhere", for: "anagram" }] });
+
+main(async () => {
+  const { S } = await app("state"), hints = await app("hints");
+  const { advanceLadder, finishGuess } = await app("guess"), { gradeGuess } = await app("ask"), { currentAsk } = await app("help");
+  const { renderHintPanel } = await app("panel"), wheel = await app("wheel");
+  const KEY = "1-offgrid", of = (field) => hints[field][KEY] || [];
+
+  // The question the ladder goes on to from `hintsShown`, or null when it asks nothing.
+  async function next(clue, hintsShown, more) {
+    const e = await openClue(clue, { hintsShown, ...more });
+    const asked = advanceLadder(e);
+    check(asked === !!S.guessing && of("hintsShown").join() === hintsShown.join(), `from [${hintsShown}]: a question at most, and no step opened`);
+    return S.guessing;
+  }
+  const rung = async (...args) => (await next(...args) || {}).rung;
+  check(await rung(CLUE, ["definition"]) === "indicators", "after the definition, the indicators question is next");
+  check(await rung(CLUE, ["definition", "indicators", "type"]) === "blocks", "after the type, the blocks question");
+  check(await rung(CLUE, ["definition", "indicators"]) === "blocks",
+    "a Clue type the spotting steps made free is not put in front: its tab asks it");
+  const ALL = ["definition", "indicators", "type", "blocks"];
+  check((await next(CLUE, ALL, { blocksAt: 1 }) || {}).step === 1, "blocks with pieces left asks the next piece");
+  check(await rung(but({ redo: true }), ["blocks"]) === "indicators",
+    "a clue flagged after its Pieces were opened has no blocks step, so no piece is asked");
+  check(await next(CLUE, ALL, { blocksAt: 3 }) === null, "walkthrough has no question, so nothing is bought for you");
+  check(await next(but({ redo: true }), ["definition", "indicators"]) === null, "nothing further askable: no question, nothing opened");
+  check(await rung(NO_INDICATOR_QUESTION, ["definition"]) === "type", "a step with nothing to ask is stepped over, not stopped at");
+  check(await next(NO_INDICATOR_QUESTION, ["definition", "type"]) === null, "and a rung it keeps locked is not asked");
+
+  let e = await openClue(CLUE);
+  e.typed = CLUE.answer;
+  check(!advanceLadder(e) && !S.guessing, "a solved clue is not quizzed");
+  e = await openClue(CLUE);
+  advanceLadder(e);
+  const up = S.guessing;
+  check(!advanceLadder(e) && S.guessing === up, "no new question over one already on the table");
+
+  // Answers `picked` to the question on the table; null is "Just tell me".
+  const answer = (picked) => {
+    const ask = currentAsk();
+    if (picked) S.guessing.picked = picked.slice();
+    finishGuess(picked && gradeGuess(ask), ask);
+  };
+  const said = () => element("hint-body").innerHTML;
+  const asked = () => (S.guessing || {}).rung;
+
+  // Paul 11-27: after a wrong answer the tab in front, its content and every button
+  // must belong to one step. A wrong answer opens nothing and keeps the question.
+  answer([0]);
+  check(asked() === "indicators" && S.guessing.picked.join() === "0", "a wrong answer keeps the same question on the table with the picks kept");
+  check(!of("hintsShown").length, "a wrong answer opens no step");
+  // Hint rule 3: a wrong proof counts as asking.
+  check(of("hintsMissed").join() === "indicators", "a wrong answer charges its unit on the ledger at once");
+  check(/Not quite/.test(said()), "and the panel says so over the question");
+  S.guessing.picked = [];
+  renderHintPanel();
+  check(/Not quite[^<]*try again/.test(said()), "with the picks taken off, the line tells the solver to try again");
+  answer(currentAsk().target);
+  check(of("hintsShown").join() === "indicators" && asked() === "definition", "a right answer opens its step and asks the next question");
+  check(!of("hintsEarned").length, "a step that was missed can never be marked worked out");
+  answer(currentAsk().target);
+  check(of("hintsEarned").join() === "definition" && asked() === "blocks", "one right first time is worked out, and the next question is up");
+  advanceLadder(await openClue(CLUE));
+  answer(null);
+  check(of("hintsShown").join() === "indicators" && !of("hintsEarned").length && asked() === "definition",
+    "a step told is not worked out, and the next question is put up all the same");
+
+  // Every letter of the Pieces step's wheel crossed off is the wheel finished.
+  e = await openClue({ text: "Londoners sailing for an admiral", answer: "ORDNELSON", annotation: { type: ["anagram"],
+    definitions: [{ text: "admiral", at: 25 }], indicators: [{ text: "sailing", for: "anagram" }],
+    assembly: { anagrams: [{ fodder: "LONDONERS", gives: "ORDNELSON" }] } } });
+  S.arrivedAt = KEY;   // the question asked on arriving is behind us
+  wheel.dealWheel(e, e.annotation);
+  [..."LONDONERS"].forEach(wheel.addRingLetter);
+  const strike = (i) => { wheel.tapRingTile(i); wheel.tapRingTile(i); };
+  for (let i = 0; i < 8; i++) strike(i);
+  check(S.wheelOn === KEY && !S.guessing, "a wheel with a letter left stays in front");
+  strike(8);
+  check(S.wheelOn === null && asked() === "indicators", "a fully crossed-off wheel advances too");
+});

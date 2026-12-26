@@ -4,22 +4,23 @@
 
      node tests/test_part_anagram_ring.js */
 "use strict";
-const src = require("../tools/app_src").read(__dirname + "/..");
-const slice = (from, to) => { const a = src.indexOf(from); return src.slice(a, src.indexOf(to, a)); };
-// partAnagram and the helpers wheelFodder reads, run against the real source.
-const code = slice("  const wpLetters", "\n") + "\n" +
-  slice("  function ringAnagram", "  // The answer's words, one ring each") +
-  slice("  const letterCount", "  // Fixed prose") +
-  slice("  function wheelFodder", "\n  }\n") + "\n  }\n";
-const fodder = new Function(code + "\n return wheelFodder;")();
+const { app, openClue } = require("./_app.js");
+const { main, plain: check } = require("./_check.js");
 
-const { plain: check, fails } = require("./_check.js");
-check(fodder({ type: ["anagram"], answer: "CHOMPED", assembly: { anagrams: [{ fodder: "COD HE", gives: "CHOED" }] } }) === "",
-  "a part-anagram (CHO(MP)ED) deals nothing");
-check(fodder({ type: ["anagram"], answer: "ORDNELSON", assembly: { anagrams: [{ fodder: "LONDONERS", gives: "ORDNELSON" }] } }) === "LONDONERS",
-  "a whole-answer anagram deals its fodder");
-check(fodder({ type: ["anagram"], answer: "TAR", assembly: { anagrams: [{ fodder: "RAT", gives: "TAR" }] } }) === "",
-  "three letters deal nothing");
-check(fodder({ type: ["charade"], answer: "ORDNELSON", assembly: { anagrams: [{ fodder: "LONDONERS", gives: "ORDNELSON" }] } }) === "",
-  "a clue not typed anagram deals nothing");
-process.exit(fails.length ? 1 : 0);
+main(async () => {
+  const { S } = await app("state"), { addRingLetter, dealWheel, fodderRight } = await app("wheel");
+  async function deals(answer, fodder, gives, type = "anagram") {
+    const e = await openClue({ text: "A clue", answer, annotation: { type: [type], assembly: { anagrams: [{ fodder, gives }] } } });
+    const dealt = dealWheel(e, e.annotation);
+    check(dealt === (S.wheelOn === "1-offgrid"), `${answer}: the wheel is in front exactly when it was dealt`);
+    return dealt;
+  }
+  check(!await deals("CHOMPED", "COD HE", "CHOED"), "a part-anagram (CHO(MP)ED) deals nothing");
+  check(!await deals("TAR", "RAT", "TAR"), "three letters deal nothing");
+  check(!await deals("ORDNELSON", "LONDONERS", "ORDNELSON", "charade"), "a clue not typed anagram deals nothing");
+  check(await deals("ORDNELSON", "LONDONERS", "ORDNELSON"), "a whole-answer anagram deals a wheel");
+  [..."LONDONER"].forEach(addRingLetter);
+  check(!fodderRight(S.pick), "which is not confirmed a letter short");
+  addRingLetter("S");
+  check(fodderRight(S.pick), "and is once it holds the fodder");
+});
