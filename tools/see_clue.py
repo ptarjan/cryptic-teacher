@@ -230,24 +230,36 @@ def _pointer_only(ann, text):
     return bool(defs) and all(_letters(d.get("text")) == _letters(text) and not d.get("note") for d in defs)
 
 
-def stamp(puzzle, replace_pointer_defs=True):
-    """Stamp `seeClue` on every light of `puzzle` the rules accept (mutates). A light with no hint,
-    or a withheld one, or (replace_pointer_defs) one whose only definition is its own pointer, gets
-    {"seeClue": id}; its withheld record goes. A hint with any real definition stays. A stamp that
-    no longer qualifies is deleted. Returns the ids stamped or cleared."""
+def drop_stale(puzzle):
+    """Delete each stored stamp the rules no longer accept, and correct one naming another source
+    (mutates). Adds none to a light without one. Returns the ids changed."""
     entries = puzzle["entries"]
     done = []
     for e in entries:
         ann = e.get("annotation")
-        src, _ = source(entries, e)
-        if isinstance(ann, dict) and KEY in ann:
-            if src is None or ann != {KEY: groups.entry_id(src)}:
-                del e["annotation"]
-                if src is not None:
-                    e["annotation"] = {KEY: groups.entry_id(src)}
-                done.append(groups.entry_id(e))
+        if not (isinstance(ann, dict) and KEY in ann):
             continue
-        if src is None:
+        src, _ = source(entries, e)
+        if src is not None and ann == {KEY: groups.entry_id(src)}:
+            continue
+        del e["annotation"]
+        if src is not None:
+            e["annotation"] = {KEY: groups.entry_id(src)}
+        done.append(groups.entry_id(e))
+    return done
+
+
+def stamp(puzzle, replace_pointer_defs=True):
+    """Stamp `seeClue` on every light of `puzzle` the rules accept (mutates). A light with no hint,
+    or a withheld one, or (replace_pointer_defs) one whose only definition is its own pointer, gets
+    {"seeClue": id}; its withheld record goes. A hint with any real definition stays. A stamp that
+    no longer qualifies is deleted (drop_stale). Returns the ids stamped or cleared."""
+    entries = puzzle["entries"]
+    done = drop_stale(puzzle)
+    for e in entries:
+        ann = e.get("annotation")
+        src, _ = source(entries, e)
+        if src is None or (isinstance(ann, dict) and KEY in ann):
             continue
         text = (e.get("clue") or {}).get("text")
         if ann and not (replace_pointer_defs and _pointer_only(ann, text)):

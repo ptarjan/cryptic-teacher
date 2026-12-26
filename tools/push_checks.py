@@ -14,7 +14,7 @@ the week to 2026-12-24, tools/ci_reds.py):
     (tools/provenance.py's check);
   * a changed annotated puzzle has no error of `validate_annotations.py --deploy`, and no wordplay `at` that a clue
     text change left behind (change clue text with definitions.set_clue_text); in a push of more than
-    VALIDATE_ALL_UP_TO annotated puzzles, only those whose clue text changed are asked;
+    VALIDATE_ALL_UP_TO annotated puzzles, only those whose clue text or linked answers changed are asked;
   * a changed .py or .sh under tools/, tests/ or sync/:
       - parses (a .py);
       - binds no name of a module it imports to something else and then uses it as the module;
@@ -28,12 +28,17 @@ Only what BASE did not already have wrong is refused.
 
     python3 tools/push_checks.py --hold BASE TIP     # tools/push_puzzle_commit.sh, at each push
 
-Refuses nothing: the scan filer and the hint burn would stall on a failed push, and drop or set aside the commit.
-The row check alone, of TIP against BASE, in the repo it is run in. A row the push adds or edits that does not
-hold is taken back to what BASE has, by a commit on top of TIP (the commits themselves are left as they are, so
-their trees still know them as published). A row nobody edited, whose puzzle the push changed from under it, is
-only named: the puzzle is finished work and the row a correction, so neither is taken out. Prints the commit to
-push, then a line per row held or named.
+Refuses nothing whole: the scan filer and the hint burn would stall on a failed push, and drop or set aside the
+commit. Run in the repo being pushed, it judges TIP against BASE and puts commits on top of TIP (the commits
+themselves are left as they are, so their trees still know them as published):
+
+  * a `seeClue` stamp a later edit left stale is cleared;
+  * a changed puzzle that still has a validator error BASE did not is put back as BASE has it;
+  * a correction row the push adds or edits that does not hold is taken back to what BASE has. A row nobody
+    edited, whose puzzle the push changed from under it, is only named: the puzzle is finished work and the row
+    a correction, so neither is taken out.
+
+Prints the commit to push, then a line per thing held or named.
 """
 import ast
 import collections
@@ -42,6 +47,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -349,11 +355,16 @@ def clue_texts(node):
             yield from clue_texts(child)
 
 
-def annotation_problems(base, changed):
-    """What the changed annotated puzzles have wrong at HEAD that they had not at `base`, one line each: the errors
+def linked_shape(puzzle):
+    """What a puzzle's hints hang on besides themselves: its clue texts and linked answers."""
+    return list(clue_texts(puzzle)), [e.get("group") for e in puzzle.get("entries") or ()]
+
+
+def annotation_problems(base, changed, head=None):
+    """What the changed annotated puzzles have wrong at `head` (HEAD) that they had not at `base`, one line each: the errors
     of `validate_annotations.py --deploy`, as CI runs it, and each wordplay `at` that no longer holds its words."""
-    now = {p: b for p, b in blobs(HEAD, [p for p in changed if p.startswith("puzzles/") and p.endswith(".json")]).items()
-           if b'"annotation"' in b}
+    puzzles = [p for p in changed if p.startswith("puzzles/") and p.endswith(".json")]
+    now = {p: b for p, b in blobs(head or HEAD, puzzles).items() if b'"annotation"' in b}
     if not now:
         return []
     paths = puzzle_paths(base, {Path(p).stem for p in now})
@@ -361,7 +372,7 @@ def annotation_problems(base, changed):
     if len(now) > VALIDATE_ALL_UP_TO:
         def edited(path, source):
             was = old.get(paths.get(Path(path).stem))
-            return was is not None and list(clue_texts(json.loads(source))) != list(clue_texts(json.loads(was)))
+            return was is not None and linked_shape(json.loads(source)) != linked_shape(json.loads(was))
 
         now = {p: b for p, b in now.items() if edited(p, b)}
     import validate_annotations as va
@@ -395,29 +406,83 @@ def annotation_problems(base, changed):
     return out
 
 
+def commit_files(tip, files, message):
+    """A commit on `tip` with each {path: bytes} of `files` written, or removed where None."""
+    import legacy_table
+
+    def run(*args, **how):
+        return legacy_table.git("-C", str(REPO), *args, **how).strip()
+
+    with tempfile.TemporaryDirectory() as scratch:
+        env = {"GIT_INDEX_FILE": f"{scratch}/index"}
+        run("read-tree", tip, env=env)
+        for path, data in files.items():
+            if data is None:
+                run("update-index", "--force-remove", "--", path, env=env)
+            else:
+                sha = run("hash-object", "-w", "--stdin", stdin=data.decode("utf-8"))
+                run("update-index", "--add", "--cacheinfo", f"100644,{sha},{path}", env=env)
+        return run("commit-tree", run("write-tree", env=env), "-p", tip, "-m", message)
+
+
+def restamped(tip, changed):
+    """{path: bytes} of the changed puzzles holding a `seeClue` stamp at `tip` that a later edit (a new group,
+    a reread clue) left stale, with it cleared (see_clue.drop_stale)."""
+    out = {}
+    puzzles = [p for p in changed if p.startswith("puzzles/") and p.endswith(".json")]
+    for path, source in blobs(tip, puzzles).items():
+        if b'"seeClue"' not in source:
+            continue
+        import see_clue
+
+        puzzle = json.loads(source)
+        if ids := see_clue.drop_stale(puzzle):
+            import json_merge
+
+            print(f"push_checks: {path}: stale seeClue cleared on {', '.join(ids)}", file=sys.stderr)
+            out[path] = json_merge.puzzle_text(puzzle).encode("utf-8")
+    return out
+
+
+def hold_puzzles(base, tip, changed):
+    """(the commit to push for `tip`, what was held out of it): stale stamps cleared, and each puzzle that
+    would still turn CI's validator red put back as `base` has it (or left off, when new)."""
+    push = tip
+    if stamps := restamped(tip, changed):
+        push = commit_files(push, stamps, "Clear stale seeClue stamps")
+    lines = annotation_problems(base, changed, push)
+    if lines:
+        stems = {Path(line.split(": ", 1)[0]).stem for line in lines}
+        paths = [p for p in changed if p.startswith("puzzles/") and Path(p).stem in stems]
+        was = blobs(base, paths)
+        push = commit_files(push, {p: was.get(p) for p in paths},
+                            f"Hold {len(stems)} puzzle(s) that fail validation\n\n" + "\n".join(lines))
+    return push, lines
+
+
 def hold(base, tip):
     """(the commit to push for `tip`, what was held out of it, what goes out wrong), the last two one line each."""
     changed = git("diff-tree", "-r", "--no-renames", "--name-only", base, tip, text=True).split("\n")
     changed = [p for p in changed if p]
-    misfiled, faults = ledger_faults(base, base, changed, tip)
+    push, puzzle_lines = hold_puzzles(base, tip, changed)
+    misfiled, faults = ledger_faults(base, base, changed, push)
     held = {k: f for k, f in faults.items() if f.row != f.was}
     lines = [f"{table} {p}" for (table, _), f in sorted(held.items()) for p in f.problems]
-    push = tip
     if held:
         import legacy_table
 
-        shards = {f.shard: json.loads(blobs(tip, [f.shard])[f.shard]) for f in held.values()}
+        shards = {f.shard: json.loads(blobs(push, [f.shard])[f.shard]) for f in held.values()}
         for (_, key), f in held.items():
             if f.was is None:
                 del shards[f.shard][key]
             else:
                 shards[f.shard][key] = f.was
         message = (f"Hold {len(held)} correction row(s) their puzzle files do not show\n\n" + "\n".join(lines))
-        push = git("commit-tree", legacy_table.write_rows(tip, shards), "-p", tip, "-m", message, text=True).strip()
+        push = git("commit-tree", legacy_table.write_rows(push, shards), "-p", push, "-m", message, text=True).strip()
         # A held row put back to BASE's may still be wrong of the puzzle as pushed: that one only gets named.
         misfiled, faults = ledger_faults(base, base, changed, push)
     wrong = sorted(misfiled | {f"{table} {p}" for (table, _), f in faults.items() for p in f.problems})
-    return push, lines, wrong
+    return push, puzzle_lines + lines, wrong
 
 
 def main(argv):

@@ -163,5 +163,44 @@ def test_a_big_push_asks_only_the_puzzles_whose_clue_text_changed(tmp_path, monk
     assert moved(tmp_path / "hints", monkeypatch, annotated(), annotated(fodder=1)) == []
 
 
+def linked(group):
+    """A pair lit "with 14" and "See 13"; 14-down's stamp holds only while no group links them."""
+    head = {"number": 13, "direction": "down", "length": 4, "solution": "MAKE",
+            "clue": {"text": "Shift up a bit with 14 and build", "enumeration": "4"}}
+    tail = {"number": 14, "direction": "down", "length": 4, "solution": "ROOM", "clue": {"text": "See 13"},
+            "annotation": {"seeClue": "13-down"}}
+    if group:
+        head["group"] = ["13-down", "14-down"]
+        head["clue"]["enumeration"] = "4,4"
+    return json.dumps({"id": "t-1", "entries": [head, tail]})
+
+
+def held(repo, monkeypatch, was, now):
+    """(the pushed puzzle, the lines held) of a push that turns puzzle `was` into `now`."""
+    path = "puzzles/t/2000/t-1.json"
+    subprocess.run(["git", "init", "-q", str(repo)], check=True)
+    for name, value in (("user.name", "t"), ("user.email", "t@t")):
+        subprocess.run(["git", "-C", str(repo), "config", name, value], check=True)
+    push(repo, {path: was})
+    push(repo, {path: now})
+    monkeypatch.setattr(push_checks, "REPO", repo)
+    base, tip = push_checks.git("rev-parse", "HEAD^", "HEAD", text=True).split()
+    out, lines = push_checks.hold_puzzles(base, tip, [path])
+    return json.loads(push_checks.blobs(out, [path])[path]), lines
+
+
+def test_a_stamp_a_new_group_left_stale_is_cleared_at_push(tmp_path, monkeypatch):
+    puzzle, lines = held(tmp_path, monkeypatch, linked(False), linked(True))
+    assert lines == []
+    assert "annotation" not in puzzle["entries"][1]
+    assert puzzle["entries"][0]["group"] == ["13-down", "14-down"]
+
+
+def test_a_puzzle_the_validator_refuses_does_not_go_out(tmp_path, monkeypatch):
+    puzzle, lines = held(tmp_path, monkeypatch, annotated(), annotated("Pet now act out"))
+    assert lines and all(line.startswith("puzzles/t/2000/t-1.json: ") for line in lines), lines
+    assert puzzle == json.loads(annotated())
+
+
 if __name__ == "__main__":
     _calls.run(globals())

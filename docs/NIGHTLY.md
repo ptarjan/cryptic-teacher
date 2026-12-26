@@ -104,11 +104,13 @@ committed is never filed again. Three mechanisms, one shared helper
 - **Commit as it goes.** While a job files, what it filed is committed and
   pushed every `DURABLE_EVERY` seconds by `tools/push_puzzle_commit.sh`,
   which does not touch the working tree the job is still writing into.
-- **A bad correction row never stops a push.** That script holds each push's
-  `source_clue_wrong` and `source_answer_wrong` rows against its puzzle files
-  (`tools/push_checks.py --hold`). A new or edited row that does not hold is
-  left off `origin/master` by a commit on top and kept at `refs/push-held/<commit>`;
-  a row the push broke by changing its puzzle is pushed and named in an alert.
+- **A bad puzzle or correction row never stops a push, and does not go out.**
+  That script checks each push (`tools/push_checks.py --hold`). A stale
+  `seeClue` stamp is cleared. A changed puzzle with a new validator error, and a
+  new or edited `source_clue_wrong` or `source_answer_wrong` row that does not
+  hold, are left off `origin/master` by a commit on top and kept at
+  `refs/push-held/<commit>`; a row the push broke by changing its puzzle is
+  pushed and named in an alert.
 - **Commit on stop.** SIGTERM, SIGINT or SIGHUP ends the job's child, commits
   and pushes, then exits; `tools/corpus_queue.py stop` sends the pass TERM and
   waits up to `STOP_GRACE` seconds before it kills anything.

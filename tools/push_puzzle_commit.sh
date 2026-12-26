@@ -29,14 +29,16 @@
 # that no longer replays is kept as refs/push-batch/conflicts/<commit> and
 # alerted. Conflicts with the batch itself are found at once, as with origin.
 #
-# Before each push, the source correction rows it adds or edits are held against
-# its puzzle files (tools/push_checks.py --hold): one that does not hold is taken
-# out by a commit on top, so the commits pushed stay patch-identical to the
-# callers' own, and the rest goes out. The push is never refused for a row.
+# Before each push (tools/push_checks.py --hold), a `seeClue` stamp the batch left
+# stale is cleared, a changed puzzle that would turn CI's validator red goes back
+# to origin/master's copy, and a source correction row it adds or edits that its
+# puzzle file does not show is taken out: each by a commit on top, so the commits
+# pushed stay patch-identical to the callers' own, and the rest goes out. The
+# whole push is never refused for one puzzle or row.
 #
 # PUSH_WITH="<sha> <branch> <the sha the branch must be at, or nothing for no branch>" (with PUSH_NOW=1;
 # tools/cloud_publish.sh) moves a second branch in the same atomic push: both move or neither does. The commit
-# then goes out whole or not at all: a puzzle that conflicts or a row that does not hold fails it (exit 1 or
+# then goes out whole or not at all: a puzzle that conflicts or anything held fails it (exit 1 or
 # CONFLICT) with nothing pushed, and so does the second branch having moved.
 #
 # A 3-way merge rather than copying this commit's blobs over origin/master, so
@@ -211,9 +213,9 @@ schedule_flush() {
     "${run[@]}" bash "$here/push_puzzle_commit.sh" --flush >>"$common/push_batch.log" 2>&1 </dev/null & )
 }
 
-# check_rows <sha> <base>: the correction rows <base>..<sha> answers for, held
-# against its puzzle files (tools/push_checks.py --hold), before it is pushed.
-# Sets PUSH_SHA to what to push and ROW_REPORT to the rows held out of it or
+# check_rows <sha> <base>: the puzzles and correction rows <base>..<sha> answers
+# for, checked (tools/push_checks.py --hold) before it is pushed.
+# Sets PUSH_SHA to what to push and ROW_REPORT to what was held out of it or
 # going out wrong. Never fails: an unchecked push beats a stalled burn or filer.
 check_rows() {
   local out rc run=()
@@ -225,27 +227,27 @@ check_rows() {
         GIT_AUTHOR_EMAIL="${GIT_AUTHOR_EMAIL:-$GIT_COMMITTER_EMAIL}" \
         "${run[@]}" python3 "$here/push_checks.py" --hold "$2" "$1"); rc=$?
   if [ "$rc" != 0 ] || ! git rev-parse -q --verify "$(head -n 1 <<<"$out")^{commit}" >/dev/null; then
-    echo "push_puzzle_commit: push_checks.py --hold $(how_it_ended "$rc"); pushing with its rows unchecked" >&2
+    echo "push_puzzle_commit: push_checks.py --hold $(how_it_ended "$rc"); pushing it unchecked" >&2
     return 0
   fi
   PUSH_SHA=$(head -n 1 <<<"$out")
   ROW_REPORT=$(sed 1d <<<"$out")
 }
 
-# report_rows <sha>: once the push is out, say what check_rows found. A held row
+# report_rows <sha>: once the push is out, say what check_rows found. What was held
 # is still in <sha>, which refs/push-held/<sha> keeps.
 report_rows() {
   [ -n "$ROW_REPORT" ] || return 0
   local kept="" count shown
   if [ "$PUSH_SHA" != "$1" ] && git update-ref "refs/push-held/$1" "$1"; then
-    kept=" The held rows are in refs/push-held/$1; the puzzles went out."
+    kept=" What was held is in refs/push-held/$1; the rest went out."
   fi
-  printf 'push_puzzle_commit: correction rows their puzzle files do not show.%s\n%s\n' "$kept" "$ROW_REPORT" >&2
+  printf 'push_puzzle_commit: puzzles or correction rows that would turn CI red.%s\n%s\n' "$kept" "$ROW_REPORT" >&2
   count=$(wc -l <<<"$ROW_REPORT")
   shown=$(head -n 10 <<<"$ROW_REPORT")
   [ "$count" -le 10 ] || shown="$shown
 and $((count - 10)) more, in the pusher's log"
-  ( . "$here/alert.sh" && ALERT_KEY="push-rows $ROW_REPORT" alert "push_puzzle_commit: correction rows that do not hold against their puzzle files.$kept A \"held:\" row was left off master: add it again once its file shows it. An \"on master:\" one was pushed, and CI stays red until the row or the file is fixed.
+  ( . "$here/alert.sh" && ALERT_KEY="push-rows $ROW_REPORT" alert "push_puzzle_commit: puzzles or correction rows that would turn CI red.$kept A \"held:\" one was left off master: add it again once fixed. An \"on master:\" row was pushed, and CI stays red until the row or the file is fixed.
 $shown" ) >&2 9>&- || true
 }
 
@@ -269,7 +271,7 @@ publish() {
   local rc
   check_rows "$sha" "$base"
   if [ -n "${PUSH_WITH:-}" ] && [ -n "$ROW_REPORT" ]; then
-    printf 'push_puzzle_commit: not pushed, correction rows their puzzle files do not show:\n%s\n' "$ROW_REPORT" >&2
+    printf 'push_puzzle_commit: not pushed, puzzles or correction rows that would turn CI red:\n%s\n' "$ROW_REPORT" >&2
     return 1
   fi
   out=$(net_git push -q --no-verify "${with[@]:0:2}" origin "$PUSH_SHA:refs/heads/master" "${with[@]:2}" 2>&1); rc=$?
