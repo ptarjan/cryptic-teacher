@@ -39,8 +39,8 @@ def doc(title, date, setter=""):
 
 
 titled = doc("DGC3 grid53", "Friday, 05 June 2026", "Django")
-check("a puzzle served under a working title takes the calendar's number",
-      ft.parse(titled, "cryptic-crossword-1", 31258)["number"], 31258)
+same("a puzzle served under a working title takes the calendar's number",
+     ft.parse(titled, "cryptic-crossword-1", 31258)["number"], 31258)
 
 sun = ft.parse(doc("Prize Cryptic No 3380", "Sunday, 02 August 2026"), "prize-cryptic")
 same("a Sunday prize cryptic is the Sunday Telegraph's", sun["id"], "sundaytel-3380")
