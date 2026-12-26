@@ -108,6 +108,31 @@ check("a light with no clue is a blank clue where both readers print its number 
       (None, ["4-down"], ""), (f.lights_fit(OPEN, got), sorted(lost), got["4-down"]["text"]))
 got, lost = f.unread(OPEN, {"printed": [(*lts[(4, "down")][0], 5)]}, short)
 check("not where they print another number there (mirror)", ({}, "no clue for 4-down"), (lost, f.lights_fit(OPEN, got)))
+# A few counts off on an exact grid the other counts prove: misread clues, not a misread grid.
+length = {f"{n}-{d}": len(cells) for (n, d), cells in lts.items()}
+counted = {lid: {"text": "words", "enumeration": str(n)} for lid, n in length.items()}
+odd = {**counted, "4-down": {"text": "Hear case Gambling house", "enumeration": "9"}}
+got, lost = f.unread(OPEN, {"exact": True}, odd)
+check("a clue with another's count is blank, to be read again (No 3633's 3 down)",
+      (None, {"4-down": f.COUNT_NOTE}, {"text": ""}), (f.lights_fit(OPEN, got), lost, got["4-down"]))
+got, lost = f.unread(OPEN, {"exact": False}, odd)
+check("not on a grid whose fit is not exact (mirror)", ({}, "count disagrees for 4-down"), (lost, f.lights_fit(OPEN, got)))
+got, lost = f.unread(OPEN, {"exact": True}, odd, False)
+check("nor on a Times page, whose quick crossword's clue may be read for it (mirror)", {}, lost)
+few = {**counted, **{lid: {"text": "words", "enumeration": "9"} for lid in list(counted)[:3]}}
+got, lost = f.unread(OPEN, {"exact": True}, few)
+check("nor where many are off: a grid no count proves (mirror, No 1442)", {}, lost)
+got, lost = f.unread(OPEN, {"exact": True}, {**counted, "4-down": {"text": "Power from tinder (4)", "enumeration": "6"}})
+check("a clue whose own words end in the light's count takes it (No 4233's 28 across)",
+      (None, "Power from tinder", "4"), (f.lights_fit(OPEN, got), got["4-down"]["text"], got["4-down"]["enumeration"]))
+got, lost = f.unread(OPEN, {"exact": True}, {**counted, "4-down": {"text": "One clue (6) and another (4)", "enumeration": "6"}})
+check("not two clues run together, a count inside (mirror)", {"4-down": f.COUNT_NOTE}, lost)
+probe = {"entries": [{"number": 4, "direction": "down", "length": 4, "clue": {"text": "Hear case"}}]}
+check("a clue read again with no count is not borne out", ["4-down"], f.unproven(probe, {"4-down": f.COUNT_NOTE}))
+probe["entries"][0]["clue"]["enumeration"] = "4"
+check("one read again with its light's count is", [], f.unproven(probe, {"4-down": f.COUNT_NOTE}))
+check("a light with no clue read is unproven until it has words", ["4-down"],
+      f.unproven({"entries": [{**probe["entries"][0], "clue": {"text": "", "missing": True}}]}, {"4-down": f.BLOCK_NOTE}))
 cite = {k: v for k, v in named.items() if k != "4-down"} | {"2-down": {"text": "Wonderful 4."}}
 got, notes = f.mended(OPEN, cite)
 check("a light other clues cite is printed with no clue", (None, {"4-down": "printed with no clue: other clues cite it"}),
