@@ -13,10 +13,36 @@ It imports nothing, since the page build reads it with no ledger or corpus.
 """
 import collections
 
-#: stage: the page's stage the pile is drawn in (page_progress.STAGES).
-#: state: one of STATES. owner: the room that works the pile, one of OWNERS, never shown on the page; the nightly
-#: ledger wakes it when the pile stands still (coverage.stalled). text: what is being done, one or two short sentences.
-Plan = collections.namedtuple("Plan", "stage state owner text")
+#: stage: the page's stage the pile is dated by (page_progress.STAGES). kind: the KINDS key the page counts and
+#: colours it under; None only for a pile out of the target. state: one of STATES. owner: the room that works the
+#: pile, one of OWNERS, never shown on the page; the nightly ledger wakes it when the pile stands still
+#: (coverage.stalled). text: what is being done, one or two short sentences. A paper's line for a pile shows it
+#: only where it says more than its kind's.
+Plan = collections.namedtuple("Plan", "stage kind state owner text")
+
+#: One kind of work left, as the page's table and bars name it: a short name, and what is being done about it.
+Kind = collections.namedtuple("Kind", "name text")
+
+#: In the order the bars are drawn.
+KINDS = {
+    "hints": Kind("Hints to write", "Hints are written every day."),
+    "answers": Kind("Answers to find", "The answers are looked for in later papers, or worked out from the clues."),
+    "read": Kind("Waiting to be read", "The pages are downloaded. These go first."),
+    "download": Kind("To download", "The pages are in free newspaper archives. They are downloaded, then read."),
+    "page": Kind("Page to find", "The page with the crossword is being looked for."),
+    "badread": Kind("Read badly", "Clues or the grid came out unclear. The reader is being improved, then the pages "
+                    "are read again."),
+    "number": Kind("Number or date to sort out", "The puzzle\u2019s number or date does not fit the paper\u2019s. This is "
+                   "being sorted out."),
+    "grid": Kind("Grid to work out", "The grid is being worked out."),
+    "new": Kind("Newly counted", "Sorted into a pile on the next nightly count."),
+}
+
+
+def _plan(stage, kind, state, owner, more=None):
+    """A Plan of a kind of work; `more` where this pile's plan says more than its kind's."""
+    return Plan(stage, kind, state, owner, more or KINDS[kind].text)
+
 
 #: The room that reads scans, and the one that fetches, files and runs the site.
 SCANS, SITE = OWNERS = ("cryptic-desktop", "cryptic-crosswords")
@@ -29,30 +55,30 @@ OUTSIDE_PLAN = ("Every night a search looks for new free sources. When one turns
 
 PLANS = {
     # On the site already.
-    "hints": Plan("solved", "running", SITE, "On the site. Hints are written every day."),
-    "answers": Plan("filed", "running", SITE, "On the site. The answers are looked for in later papers, or worked out from the clues."),
+    "hints": _plan("solved", "hints", "running", SITE),
+    "answers": _plan("filed", "answers", "running", SITE),
     # Not on the site yet.
-    "read": Plan("queued", "running", SCANS, "The page is downloaded and waiting to be read. These go first."),
-    "reread": Plan("reread", "fix", SCANS, "The page was read, but some clues or the grid came out unclear. "
-                   "The reader is being improved, then the page is read again."),
-    "wrong-page": Plan("reread", "fix", SCANS, "We have that day's paper, but not the page with this crossword. The right page is being looked for."),
-    "mismatch": Plan("reread", "fix", SCANS, "The puzzle was read, but its number or date does not fit the paper's. This is being sorted out."),
-    "download": Plan("reread", "next", SITE, "The page is in a free newspaper archive. It is to be downloaded, then read."),
-    "unlisted": Plan("reread", "next", SITE, "The free archive has the paper, but its contents list names no crossword that day. "
-                     "The likely pages are tried next."),
-    "grid": Plan("reread", "fix", SITE, "We have the clues, but not the grid. The grid is being worked out."),
-    "blog": Plan("reread", "fix", SITE, "A solvers' blog has the clues, but no grid that fits them yet. The grid is being worked out."),
-    "reprint": Plan("reread", "fix", SCANS, "Another paper reprinted it, and that page was read with gaps. It is to be read again."),
-    "own-page": Plan("reread", "fix", SITE, "We have the paper's own page, but its clues and grid do not agree yet. This is being fixed."),
-    "found": Plan("reread", "running", SITE, "A free copy was found. It is being added."),
-    "copy": Plan("reread", "fix", SITE, "A free copy was found, but its clue list or grid came out wrong. The reader is being fixed."),
-    "form": Plan("reread", "fix", SITE, "It is a special puzzle of a kind whose diagram or clues we do not lay out yet."),
-    "book": Plan("reread", "fix", SITE, "It is in a book we have. Its pages still have to be split into puzzles, or its clues matched to a grid."),
+    "read": _plan("queued", "read", "running", SCANS),
+    "reread": _plan("reread", "badread", "fix", SCANS),
+    "wrong-page": _plan("reread", "page", "fix", SCANS, "We have that day\u2019s paper, but not the page with this crossword."),
+    "mismatch": _plan("reread", "number", "fix", SCANS),
+    "download": _plan("reread", "download", "next", SITE),
+    "unlisted": _plan("reread", "page", "next", SITE, "The paper\u2019s contents list names no crossword that day. "
+                      "The likely pages are tried next."),
+    "grid": _plan("reread", "grid", "fix", SITE),
+    "blog": _plan("reread", "grid", "fix", SITE, "A solvers\u2019 blog has the clues, but no grid that fits them yet."),
+    "reprint": _plan("reread", "badread", "fix", SCANS, "Another paper reprinted it. That page had gaps and is read again."),
+    "own-page": _plan("reread", "badread", "fix", SITE, "On the paper\u2019s own page, clues and grid do not agree yet."),
+    "found": _plan("reread", "download", "running", SITE, "A free copy was found. It is being added."),
+    "copy": _plan("reread", "badread", "fix", SITE, "A free copy came out with a wrong clue list or grid."),
+    "form": _plan("reread", "grid", "fix", SITE, "A special puzzle whose diagram or clues we do not lay out yet."),
+    "book": _plan("reread", "grid", "fix", SITE, "In a book we have. It is still to be split into puzzles, or its clues "
+                  "matched to a grid."),
     # State "none" is out of the target.
-    "no-source": Plan("known", "none", SITE, "No free copy has been found."),
-    "no-free-book": Plan("known", "none", SITE, "It is in a book with no free copy."),
-    "no-clues": Plan("known", "none", SITE, "We have found its answers or a few clues at most, not the whole puzzle."),
-    "unsorted": Plan("known", "next", SITE, "Newly counted. It is sorted into a pile on the next nightly count."),
+    "no-source": Plan("known", None, "none", SITE, "No free copy has been found."),
+    "no-free-book": Plan("known", None, "none", SITE, "It is in a book with no free copy."),
+    "no-clues": Plan("known", None, "none", SITE, "We have found its answers or a few clues at most, not the whole puzzle."),
+    "unsorted": _plan("known", "new", "next", SITE),
 }
 
 #: Every bucket of a source, but for the (source, cause) ones in BUCKETS.
@@ -84,8 +110,8 @@ BUCKETS = {
 
 #: (series, plan key) whose plan reads differently for one paper.
 PAPER = {
-    ("indysunday", "download"): Plan("reread", "next", SITE, "Its pages are in a free newspaper archive, so far used only for the "
-                                     "paper's other Sunday crossword. They are to be downloaded, then read."),
+    ("indysunday", "download"): _plan("reread", "download", "next", SITE, "The free archive has been used only for this "
+                                      "paper\u2019s other Sunday crossword so far."),
 }
 
 

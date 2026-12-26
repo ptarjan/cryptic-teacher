@@ -198,17 +198,31 @@ assert stages == [32, 10, 10, 10, 15, 35] and sum(stages) == nest_tot[0] and min
 assert [B.done_by(w, "2026-12-08") for w in (None, 0, .2, 5, 120)] == \
     ["no date yet", "done", "9 Dec", "13 Dec", "Apr 2027"]
 
-# What waits on a fix or a find reads NO_DATE, and "done" at 0; each stage names its work.
-for n, shown in ((7, B.NO_DATE), (0, "done")):
-    rows6 = B.stage_table([5, 4, 3, 2, n, n], [0, 1, 2, 3, *[None if n else 0] * 2], "2026-12-08").split("<tr>")[-2:]
-    for last in rows6:
-        assert f"<td>{shown}</td><td>" in last, last
-assert [c for c, _ in B.STAGES][-2:] == ["reread", "known"]
-assert B.DATED == ("solved", "filed", "queued") and set(B.WORK) == {c for c, _ in B.STAGES}
-assert all(B.WORK[c] for c, _ in B.STAGES[1:]) and not hasattr(B, "UNDATED_STAGES")
+assert B.STAGES[-2:] == ("reread", "known")
+assert B.DATED == ("solved", "filed", "queued") and not hasattr(B, "UNDATED_STAGES")
 assert B.UNDATED == "undated"   # the listing year of an undated puzzle, a different thing
-tab = B.stage_table([5, 4, 3, 2, 1, 1], [0, 1, 2, 3, 4, 5], "2026-12-08")
-assert "<td>3</td><td>10 Dec</td><td>" + B.WORK["filed"] in tab and "Work on it" in tab, tab
+
+
+import re
+
+import coverage_plans
+
+
+def left_rows(page):
+    """(kind, name, puzzles, done by) of each row of What's left, and the total it gives."""
+    rows = re.findall(r'<tr><td class="kind"><span class="key-dot ph-([a-z]+)"></span>([^<]+)</td>'
+                      r'<td class="n">([\d,]+)</td><td class="what">[^<]+</td><td class="by">([^<]+)</td>', page)
+    total = re.search(r'<tr class="total"><td class="kind">Total left</td><td class="n">([\d,]+)</td>', page)
+    return [(k, l, int(n.replace(",", "")), d) for k, l, n, d in rows], int(total.group(1).replace(",", ""))
+
+
+# What's left: the most first, no empty row, a date only where the kind's stage has a pace, and the sum.
+kinds = dict.fromkeys(coverage_plans.KINDS, 0)
+kinds.update(hints=3, answers=9, badread=20, new=1)
+got, total = left_rows(B.left_table(kinds, [0, 1, 2, 3, None, 0], "2026-12-08"))
+assert got == [("badread", "Read badly", 20, B.NO_DATE), ("answers", "Answers to find", 9, "10 Dec"),
+               ("hints", "Hints to write", 3, "9 Dec"), ("new", "Newly counted", 1, "done")], got
+assert total == 33
 
 P.HISTORY = path
 
@@ -225,15 +239,13 @@ import re
 import page_progress
 main = html.split("<main", 1)[1].split("</main>")[0]
 assert main.count("<svg") == 1 and "<polyline" in main, main[:2000]
-# The key under the bar is the bar: the same stages and numbers, adding up to
-# the one known total the page gives.
+# What's left adds up to the number left, and with the hinted to the target.
 splits = {s: P.split(c, {}) for s, c in
           P.with_today(P.load(path), P.index_counts(idx["puzzles"]), "2026-10-08")["2026-10-08"].items()}
 want = [sum(col) for col in zip(*map(page_progress.split_stages, splits.values()))]
-trs = re.findall(r'<tr><td><span class="key-dot ph-([a-z]+)"></span>([^<]+)</td><td>([\d,]+)</td>', main)
-assert [(c, l) for c, l, _ in trs] == list(B.STAGES), trs
-assert [int(n.replace(",", "")) for *_, n in trs] == want, (trs, want)
-assert f"of the {sum(want):,} puzzles in our target" in main and len({c for c, _ in B.STAGES}) == 6 == len(want)
+rows, total = left_rows(main)
+assert total == sum(n for _, _, n, _ in rows) == sum(want[1:]) and len(want) == len(B.STAGES) == 6, (rows, want)
+assert f"{want[0]:,} of the {sum(want):,} puzzles in our target" in main and f" {total:,} left" in main, main[:600]
 assert f"{want[1] + want[2]:,} of the {sum(want[:3]):,} puzzles on the site still need hints" in main, main[:600]
 # Dates: a queue that grew has none; Need answers is dated by the answers arriving (10 a day, 30 left).
 fall = {f"2026-10-0{i}": {"times": [200, None, 100, 50 + i * 10, 50, 150, 10 + i]} for i in (1, 2)}
@@ -322,13 +334,15 @@ tally = {"series": {"times": [40, 10]},
 html = B.progress_page(idx2, now=datetime(2026, 10, 9, 14, 5), counts=tally)
 assert "Not in our target: no free source found</h2><p><b>10</b> more" in html, html
 assert "of all 41 puzzles we know of, 34 are still missing" in html, html
-assert "no finish date yet" in html and "<b>16</b> The page was read" in html, html
+assert "<b>16</b> Read badly" in html and "finish date" not in html, html
 main = html.split("<main", 1)[1].split("</main>")[0]
-trs = re.findall(r'<tr><td><span class="key-dot ph-([a-z]+)"></span>([^<]+)</td><td>([\d,]+)</td><td>([^<]*)</td>', main)
-assert [(c, l) for c, l, *_ in trs] == list(B.STAGES), trs
-shown = [int(n.replace(",", "")) for _, _, n, _ in trs]
-assert shown == [7, 2, 2, 4, 16, 0] and sum(shown) == 31, shown   # times' 30 known + azed's 1
-assert [d for _, _, _, d, *_ in trs][-2:] == ["no date yet", "done"], trs
+# times' 30 known + azed's 1: 7 hinted of 31, and the 24 left in four rows. The total of every known puzzle is
+# told with the ones outside the target, not in the lead.
+assert "7 of the 31 puzzles in our target have full hints: 22.5%. 24 left.</p>" in main, main[:600]
+rows, total = left_rows(main)
+assert [(k, n) for k, _, n, _ in rows] == [("badread", 16), ("read", 4), ("hints", 2), ("answers", 2)], rows
+assert total == 24 and rows[0][3] == B.NO_DATE, rows
+assert main.index("<h2>What") < main.index("<h2>By paper") < main.index("<h2>On the site") < main.index("<h2>Not in our")
 night["2026-10-09"]["times"] = [10, 3, 4, 3, 2, 30, 4]
 P.save(night, path)
 # One counting path: a night's row and the overlay apply the index's own tests.

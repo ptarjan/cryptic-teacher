@@ -141,8 +141,9 @@ from page_ratings import (
     setter_href, setter_link, setter_page, setter_pages, setters_index, signed, spaced, svg, typical, weights_chart)
 from page_puzzle import app_return, clue_html, landing_script, page_row, puzzle_page, unverified_note
 from page_progress import (
-    CHART_DAYS, DATED, NO_DATE, PACE_DAYS, READING_DAYS, STAGES, WORK, at_stages, done_by, hint_chart, nice_step,
-    outside_section, paper_bars, pile_list, progress_page, short_day, split_stages, stage_bar, stage_table, waits)
+    CHART_DAYS, DATED, NO_DATE, PACE_DAYS, READING_DAYS, STAGES, at_stages, done_by, hint_chart, kind_bar, left_table,
+    nice_step, outside_section, paper_bars, pile_line, pile_list, progress_page, short_day, split_kinds, split_stages,
+    waits)
 from page_lexicon import (
     COMMON_TOP, INDICATOR_KINDS, INDICATOR_TYPES, INDICATORS, KIND_TITLES, LEARN_INLINE, _NOT_AZ09,
     POSITIONAL_DELETIONS, ROLE_INDICATOR_TYPES, ROLE_MIN_SHARE, ROLE_MIN_USES, abbreviations_page, clue_blocks,

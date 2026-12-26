@@ -16,12 +16,10 @@ from page_ratings import svg
 
 # -------------------------------------------------------------- progress page
 
-# Every puzzle of the target is at one stage: hinted, or at the next thing it needs. These six, with these
-# colours, in this order, are the bars and the key. The target is every known puzzle but those no free copy
-# is known of; those have a section of their own. Which stage a missing puzzle is at, and what is being done
-# about it, is its pile's plan (tools/coverage_plans.py, off the coverage ledger's buckets).
-STAGES = (("hinted", "Hinted"), ("solved", "Need hints"), ("filed", "Need answers, then hints"),
-          ("queued", "Pages to read"), ("reread", "Copy found, not finished"), ("known", "Newly counted"))
+# Every puzzle of the target is hinted, or in one pile with a plan (tools/coverage_plans.py, off the coverage
+# ledger's buckets). The page counts and colours the piles by their plan's kind, and dates them by its stage. The
+# target is every known puzzle but those no free copy is known of; those have a section of their own.
+STAGES = ("hinted", "solved", "filed", "queued", "reread", "known")
 CHART_DAYS = 45   # days of history /progress/ charts
 PACE_DAYS = 7     # the days a pace, and so every date, is measured over
 # Scans to read is dated only while scans were read in the last READING_DAYS:
@@ -36,13 +34,6 @@ SOLVED_LINK = 3
 #: The stages a measured pace dates. The last two have none: what empties them is a fix or a find, not a rate.
 DATED = ("solved", "filed", "queued")
 NO_DATE = "no date yet"
-# What drains each stage, in plain words; each paper's piles say more.
-WORK = {"hinted": "",
-        "solved": "Hints are written every day",
-        "filed": "Answers are looked for in later papers, or worked out from the clues",
-        "queued": "Downloaded pages are read, these first",
-        "reread": "Pages still to download, or read with gaps and being fixed",
-        "known": "Sorted into a pile on the next nightly count"}
 
 
 def short_day(iso):
@@ -66,7 +57,7 @@ def at_stages(chain):
 
 def split_stages(sp):
     """A progress.Split as the puzzles at each of STAGES; they add up to its target."""
-    out = dict.fromkeys((cls for cls, _ in STAGES), 0)
+    out = dict.fromkeys(STAGES, 0)
     out["hinted"] = sp.hinted
     for key, n in sp.piles.items():
         out[PLANS[key].stage] += n
@@ -101,13 +92,13 @@ def waits(days, today, counts=None):
     for i, n in enumerate(counts[1:], 1):
         points = [(d, c[i]) for d, c in hist]
         fell = -(progress.steady_rate(points, PACE_DAYS) or 0)
-        if STAGES[i][0] == "queued":
+        if STAGES[i] == "queued":
             fell = (progress.steady_rate(read, PACE_DAYS) or 0) - max(progress.rate(grabbed, PACE_DAYS) or 0, 0)
             if (progress.rate(read, READING_DAYS) or 0) < 1:
                 fell = 0   # not being read now: last week's pace says nothing
-        if STAGES[i][0] == "filed":
+        if STAGES[i] == "filed":
             fell = progress.steady_rate([(d, t[SOLVED_LINK]) for d, t in nest.items()], PACE_DAYS) or 0
-        if STAGES[i][0] not in DATED:
+        if STAGES[i] not in DATED:
             fell = 0
         out.append(0 if n <= 0 else n / fell if fell >= 1 else None)
     # Need hints is refilled as puzzles get answers, so it may stay level while hints
@@ -130,21 +121,36 @@ def done_by(wait, today):
     return when.strftime("%-d %b" if wait < 60 else "%b %Y")
 
 
-def stage_bar(counts):
-    """One bar, a piece a stage, as wide as its share of the known puzzles."""
-    total = sum(counts) or 1
+def split_kinds(series, sp):
+    """A Split's puzzles left, by kind of work; they add up to its target less its hinted."""
+    out = dict.fromkeys(coverage_plans.KINDS, 0)
+    for key, n in sp.piles.items():
+        out[coverage_plans.plan(series, key).kind] += n
+    return out
+
+
+def kind_bar(hinted, kinds):
+    """One bar, the hinted then a piece a kind, each as wide as its share."""
+    parts = [("hinted", "Hinted", hinted)] + [(k, coverage_plans.KINDS[k].name, n) for k, n in kinds.items()]
+    total = sum(n for *_, n in parts) or 1
     return '<span class="hbar">' + "".join(
         f'<span class="seg ph-{cls}" style="width:{100 * n / total:.2f}%" title="{label}: {n:,}"></span>'
-        for (cls, label), n in zip(STAGES, counts) if n > 0) + "</span>"
+        for cls, label, n in parts if n > 0) + "</span>"
 
 
-def stage_table(counts, wait, today):
-    """The bar's key: each stage, its puzzles, the day it is done, and WORK."""
-    rows = [f'<tr><td><span class="key-dot ph-{cls}"></span>{label}</td><td>{n:,}</td>'
-            f'<td>{done_by(wait[i], today) if i else ""}</td><td>{WORK[cls]}</td></tr>'
-            for i, ((cls, label), n) in enumerate(zip(STAGES, counts))]
-    return ('<table class="progress-table"><tr><th></th><th>Puzzles</th><th>Done by</th><th>Work on it</th></tr>'
-            + "".join(rows) + "</table>")
+def left_table(kinds, wait, today):
+    """What's left: a row a kind that has puzzles, the most first, and their total."""
+    # A kind's piles are all dated by one stage (tests/test_coverage_plans.py).
+    stage = {p.kind: STAGES.index(p.stage) for p in PLANS.values()}
+    rows = "".join(
+        f'<tr><td class="kind"><span class="key-dot ph-{k}"></span>{coverage_plans.KINDS[k].name}</td>'
+        f'<td class="n">{n:,}</td><td class="what">{coverage_plans.KINDS[k].text}</td>'
+        f'<td class="by">{done_by(wait[stage[k]], today)}</td></tr>'
+        for k, n in sorted(kinds.items(), key=lambda kv: -kv[1]) if n)
+    return ('<table class="progress-table left-table"><tr><th class="kind">Work</th><th class="n">Puzzles</th>'
+            '<th class="what">What is being done</th><th class="by">Done by</th></tr>'
+            f'{rows}<tr class="total"><td class="kind">Total left</td><td class="n">{sum(kinds.values()):,}</td>'
+            '<td class="what"></td><td class="by"></td></tr></table>')
 
 
 def hint_chart(days, today, wait):
@@ -190,24 +196,29 @@ def hint_chart(days, today, wait):
     return svg(W, H, "".join(body), label)
 
 
+def pile_line(plan, n, when, moved=None):
+    """One pile of one paper: how many, its kind of work, the date it is done or how it stands, the day it last
+    shrank, and its plan where that says more than the kind's."""
+    kind = coverage_plans.KINDS[plan.kind]
+    notes = [coverage_plans.STATES[plan.state] if when == NO_DATE else f"done by {when}"]
+    if moved:
+        notes.append(f"last moved {short_day(moved)}")
+    more = "" if plan.text == kind.text else f'<span class="more">{esc(plan.text)}</span>'
+    return (f'<li><span class="key-dot ph-{plan.kind}"></span><b>{n:,}</b> {kind.name} '
+            f'<span class="muted">\u00b7 {" \u00b7 ".join(notes)}</span>{more}</li>')
+
+
 def pile_list(series, sp, wait, today, moved=None):
-    """One paper's piles, largest first: how many, what gets them done, when (a stage with a measured pace) or
-    how it stands, and the day the pile last shrank (`moved`, by pile, off the nightly counts)."""
-    by_stage = {cls: wait[i] for i, (cls, _) in enumerate(STAGES)}
+    """One paper's piles, largest first. `moved` is the day each last shrank, by pile, off the nightly counts."""
     out = []
     for key, n in sorted(sp.piles.items(), key=lambda kv: -kv[1]):
         plan = coverage_plans.plan(series, key)
-        when = done_by(by_stage[plan.stage], today)
-        note = coverage_plans.STATES[plan.state] + (f", {NO_DATE}" if when == NO_DATE else f", done by about {when}")
-        if (moved or {}).get(key):
-            note += f"; last moved {short_day(moved[key])}"
-        out.append(f'<li><span class="key-dot ph-{plan.stage}"></span><b>{n:,}</b> {esc(plan.text)} '
-                   f'<span class="muted">{note}.</span></li>')
+        out.append(pile_line(plan, n, done_by(wait[STAGES.index(plan.stage)], today), (moved or {}).get(key)))
     return f'<ul class="piles">{"".join(out)}</ul>'
 
 
 def paper_bars(splits, wait, today, pages=(), moved=None):
-    """Each paper's own bar of STAGES over its target, the most left first, opening to its piles; the
+    """Each paper's own bar over its target, the most left first, opening to its piles; the
     finished ones are named in a line after. A paper in `pages` links to its page (Paul 10-12: "clicking By
     series should take you to that series")."""
     papers = {s: sp for s, sp in splits.items() if sp.target}
@@ -217,7 +228,8 @@ def paper_bars(splits, wait, today, pages=(), moved=None):
         return f'<a href="{site_url(series_path(s))}">{label}</a>' if s in pages else label
     left = sorted((s for s, sp in papers.items() if sp.piles), key=lambda s: -sum(papers[s].piles.values()))
     done = sorted((s for s in papers if s not in left), key=lambda s: -papers[s].hinted)
-    rows = "".join(f'<details class="paper"><summary><span class="hl">{name(s)}</span>{stage_bar(split_stages(papers[s]))}'
+    rows = "".join(f'<details class="paper"><summary><span class="hl">{name(s)}</span>'
+                   f'{kind_bar(papers[s].hinted, split_kinds(s, papers[s]))}'
                    f'<span class="hn">{sum(papers[s].piles.values()):,} left</span></summary>'
                    f'{pile_list(s, papers[s], wait, today, (moved or {}).get(s))}</details>' for s in left)
     return (f'<div class="hbars papers">{rows}</div>'
@@ -236,8 +248,12 @@ def outside_section(splits):
     reasons = "".join(f"<li><b>{n:,}</b> {esc(coverage_plans.PLANS[key].text)}</li>" for key, n in why.most_common())
     rows = "".join(f"<tr><td>{esc(series_name(s))}</td><td>{n:,}</td></tr>"
                    for s, n in sorted(out.items(), key=lambda kv: -kv[1]))
+    more = sum(out.values())
+    target = sum(sp.target for sp in splits.values())
+    left = target - sum(sp.hinted for sp in splits.values())
     return ("<h2>Not in our target: no free source found</h2>"
-            f"<p><b>{sum(out.values()):,}</b> more puzzles were printed, but we know of no free copy of them. "
+            f"<p><b>{more:,}</b> more puzzles were printed, but we know of no free copy of them. "
+            f"Counting them, {left + more:,} of all {target + more:,} puzzles we know of are still missing. "
             f'{coverage_plans.OUTSIDE_PLAN}</p><ul class="piles">{reasons}</ul>'
             f'<table class="progress-table"><tr><th>Paper</th><th>Puzzles</th></tr>{rows}</table>')
 
@@ -263,22 +279,18 @@ def progress_page(idx, today=None, now=None, counts=None):
     moved = {s: dict(fell) for s, fell in counts.get("moved", {}).items()}
     for (s, key), (_, day) in progress.site_piles(days).items():
         moved.setdefault(s, {})[key] = day
-    target, outside = sum(stages), sum(sp.outside for sp in splits.values())
+    target = sum(stages)
+    kinds = dict.fromkeys(coverage_plans.KINDS, 0)
+    for s, sp in splits.items():
+        for kind, n in split_kinds(s, sp).items():
+            kinds[kind] += n
     left, held, todo = target - stages[0], sum(stages[:3]), stages[1] + stages[2]
     share = f"{1000 * stages[0] // max(target, 1) / 10:.1f}%"
     # The site's puzzles are all hinted when the slower of their two queues is empty, the target when every one is.
     site = None if None in wait[1:3] else max(wait[1:3])
     whole = done_by(None if None in wait else max(wait), today)
-    lead = f"{stages[0]:,} of the {target:,} puzzles in our target have full hints: {share}. {left:,} are left"
-    if not left:
-        lead += "."
-    elif whole == NO_DATE:
-        lead += ". There is no finish date yet, because some piles have no measured pace."
-    else:
-        lead += f", done by about {whole}."
-    if outside:
-        lead += (f"</p><p>The target is every puzzle we know a free copy of. Another {outside:,} have none, "
-                 f"so of all {target + outside:,} puzzles we know of, {left + outside:,} are still missing.")
+    lead = f"{stages[0]:,} of the {target:,} puzzles in our target have full hints: {share}. {left:,} left"
+    lead += f", done by about {whole}." if left and whole != NO_DATE else "."
     here = f"All {held:,} puzzles on the site have hints."
     if todo:
         here = f"{todo:,} of the {held:,} puzzles on the site still need hints."
@@ -293,10 +305,11 @@ def progress_page(idx, today=None, now=None, counts=None):
                "url": canonical, "description": desc, "isAccessibleForFree": True}
     body = [masthead(crumbs), '<main class="static-main tutorial-static">', f"<h1>{title}</h1>",
             f'<p class="takeaway">{lead}</p>',
-            f'<div class="hbars">{stage_bar(stages)}</div>', stage_table(stages, wait, today),
-            "<h2>On the site</h2>", f"<p>{here}</p>", hint_chart(days, today, site),
-            "<h2>By paper</h2>", "<p>Open a paper to see what is left and what is being done about it.</p>",
+            f'<div class="hbars">{kind_bar(stages[0], kinds)}</div>',
+            "<h2>What\u2019s left</h2>", left_table(kinds, wait, today),
+            "<h2>By paper</h2>", "<p>Open a paper to see its piles.</p>",
             paper_bars(splits, wait, today, set(listings(idx)), moved),
+            "<h2>On the site</h2>", f"<p>{here}</p>", hint_chart(days, today, site),
             outside_section(splits),
             f'<p class="muted small-note">As of {as_of}. Dates assume the usual day of the last week. '
             'A pile waiting for a fix or a download has no date until its pace can be measured.</p>',
