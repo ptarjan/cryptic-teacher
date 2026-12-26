@@ -4,6 +4,7 @@ main checkout from any worktree, gh() retries.
 
     python3 tests/test_gitio.py
 """
+import ast
 import io
 import os
 import subprocess
@@ -193,6 +194,25 @@ def test_gh(monkeypatch):
     out = io.StringIO()
     gitio.gh(["x"], (0,), stdout=out)
     assert out.getvalue() == "part", "a new try starts the file afresh"
+
+
+def test_no_caller_clashes_with_gitio_output():
+    """run() sets stdout, stderr and text itself. A caller may give its own of each; `capture_output` on top of them
+    is a ValueError that only shows when that line runs, so no call anywhere in tools/ may pass it."""
+    assert gitio.run("--version", stdout=None, stderr=None).stdout is None
+    assert isinstance(gitio.out("--version", text=False), bytes)
+    assert gitio.out("--version", encoding="utf-8", errors="replace").startswith("git")
+    bad = []
+    for path in sorted((ROOT / "tools").glob("*.py")):
+        source = path.read_text(encoding="utf-8")
+        if "gitio" not in source:
+            continue
+        for call in ast.walk(ast.parse(source)):
+            if isinstance(call, ast.Call) and ast.unparse(call.func) in ("git", "_git", "gh", "gitio.run", "gitio.out",
+                                                                        "gitio.blobs", "gitio.gh"):
+                if any(k.arg in ("capture_output", "universal_newlines") for k in call.keywords):
+                    bad.append(f"{path.name}:{call.lineno}")
+    assert not bad, bad
 
 
 if __name__ == "__main__":

@@ -410,8 +410,7 @@ def scan_keyed(ref="origin/master"):
     except FileNotFoundError:
         last = ""
     rows = []
-    if last and last != head and gitio.run("merge-base", "--is-ancestor", last, head,
-                                                capture_output=True, check=False).returncode == 0:
+    if last and last != head and gitio.run("merge-base", "--is-ancestor", last, head).returncode == 0:
         paths = git("diff", "--name-only", "--diff-filter=M", last, head, "--", "puzzles/*.json").split()
         texts = blobs([f"{rev}:{p}" for p in paths for rev in (last, head)])
         for k, path in enumerate(paths):

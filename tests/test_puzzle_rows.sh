@@ -48,7 +48,7 @@ echo '{"README": "x"}' >tools/data/renamed_ids.json
 git add -A && git commit -qm start && git push -q origin master 2>/dev/null
 
 # retire, without git.
-cp tools/data/source_clue_wrong/x-00.json "$tmp/scw"
+cp tools/data/source_clue_wrong/x-00.json "$tmp/scw" || exit 1
 python3 tools/puzzle_rows.py retire x-1 >/dev/null
 check "a drop discards its rows and no other" '["x-2/3-down", "x-3/5-across"]' \
   "$(python3 -c 'import json; print(json.dumps(list(json.load(open("tools/data/source_clue_wrong/x-00.json")))))')"
