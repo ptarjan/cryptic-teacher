@@ -461,7 +461,8 @@ def build(num, held):
             return None, "two scans' page images print different clues under this number"
         import cyclops_jumbos
         jumbo = cyclops_jumbos.config(num)
-        puzzle, why = from_rows(num, rows, held.get("answers"), page_grid(ts), jumbo=jumbo)
+        puzzle, why = from_rows(num, rows, held.get("answers"),
+                                hand_grid(num) or page_grid(ts), jumbo=jumbo)
         if puzzle is not None and jumbo:
             puzzle, why = cyclops_jumbos.apply(puzzle, jumbo)
         if puzzle is None:
@@ -497,6 +498,15 @@ def build(num, held):
 
 #: The sizes a Cyclops grid prints: 15x15, and the yearly jumbo's 27x27.
 GRID_SIZES = (15, 27)
+
+
+#: Grids read off a page image where trove_grid reads none or misreads it,
+#: keyed by number: rows of "#" and ".". Held to the clue list like any grid.
+HAND_GRIDS = Path(__file__).parent / "data" / "cyclops_grids.json"
+
+
+def hand_grid(num):
+    return json.loads(HAND_GRIDS.read_text()).get(str(num))
 
 
 def page_grid(ts):
