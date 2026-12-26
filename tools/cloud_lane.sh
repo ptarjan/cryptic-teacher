@@ -256,6 +256,21 @@ cloud_published() {
   echo "  [${ids[*]}] checked and published in the cloud"
 }
 
+# What the cloud published leaves the queue while this tree still has the old file (cloud_burn.py LANDED). Neither
+# home nor a batch may take it, so a queue of nothing else would wait for the hourly sync; emptied, the pool ends
+# its round and syncs at once.
+cloud_unqueue_landed() {
+  local f batch id rest=()
+  local -A gone=()
+  [ "$at" -lt "${#queue[@]}" ] || return 0
+  for f in "$CLOUD_DIR"/lease/*; do
+    { read -r _ batch _ <"$f"; } 2>/dev/null && [ "$batch" = landed ] && gone[${f##*/}]=1
+  done
+  [ ${#gone[@]} -gt 0 ] || return 0
+  for id in "${queue[@]:$at}"; do [ -n "${gone[$id]:-}" ] || rest+=("$id"); done
+  queue=("${queue[@]:0:$at}" ${rest[@]+"${rest[@]}"})
+}
+
 # Land the result in/$1, but for the puzzles master has already (cloud_burn.py there). A puzzle of it that master
 # changed since the run read it: the result is about another puzzle, so its part goes and the puzzle is the queue's
 # again. The rest are landed as one run of the pool, a bag's under the first of them.
@@ -399,6 +414,7 @@ cloud_tick() {   # stop
   cloud_published
   [ "${1:-0}" = 0 ] || return 0
   cloud_requeue
+  cloud_unqueue_landed
   ! declare -p POOL_LANDING >/dev/null 2>&1 || landing=${#POOL_LANDING[@]}
   mapfile -t home < <(ls -tr "$CLOUD_DIR"/in/*/base 2>/dev/null)   # the longest home first
   for dir in "${home[@]%/base}"; do

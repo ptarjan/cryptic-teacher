@@ -344,5 +344,14 @@ worker_settle_clean() { echo "settled $*" >>"$d/calls"; }
 printf '%s\n' "$P-7" "$P-8" >"$CLOUD_DIR/published"
 cloud_tick 1 >/dev/null; cloud_tick 0 >/dev/null
 check "what a runner published is settled in the ledgers here, once" "settled $P-7 $P-8" "$(cat "$d/calls")"
+echo "9999999999 landed" >"$CLOUD_DIR/lease/$P-42"
+echo "9999999999 batch-z" >"$CLOUD_DIR/lease/$P-43"
+queue=(done "$P-41" "$P-42" "$P-43") at=1
+cloud_tick 0 >/dev/null
+check "one a runner published leaves the queue, one a batch holds stays" "done $P-41 $P-43" "${queue[*]}"
+queue=(done "$P-42") at=1
+cloud_tick 0 >/dev/null
+check "a queue of nothing else is emptied" "done" "${queue[*]}"
+rm -f "$CLOUD_DIR/lease/$P-42" "$CLOUD_DIR/lease/$P-43"
 
 [ "$fails" -eq 0 ] && echo "all passed" || { echo "$fails failed"; exit 1; }
