@@ -270,8 +270,7 @@ def record(today=None):
     return days[today]
 
 
-#: Numbers only: {"at": day, "series": {s: [known, acquired, downloaded, queued, recoverable]}}.
-COUNTS = progress.ROOT / "tools" / "data" / "progress_counts.json"
+COUNTS = progress.COUNTS
 
 
 def write_counts(today):
@@ -287,7 +286,15 @@ def write_counts(today):
                   *queue.get(s, [None, None]),
                   progress.recoverable(led[s]) if s in led else None]
               for s in sorted(led.keys() | queue.keys())}
-    COUNTS.write_text(json.dumps({"at": today, "series": series}, sort_keys=True, separators=(",", ":")) + "\n")
+    piles = {s: {f"{b['source']}/{b['cause']}": b["puzzles"] for b in r["buckets"] if b["puzzles"]}
+             for s, r in led.items()}
+    fell = collections.defaultdict(dict)
+    nights = [n for n in coverage.history() if n[0] <= today]
+    unread = [(day, sum(n for (_, key), n in coverage.pile_counts(led).items() if key == "read")) for day, led in nights]
+    for (s, key), day in coverage.moved(nights).items():
+        fell[s][str(key)] = day
+    COUNTS.write_text(json.dumps({"at": today, "moved": fell, "piles": piles, "readPace": progress.read_pace(unread),
+                                  "series": series}, sort_keys=True, separators=(",", ":")) + "\n")
     print(f"{len(series)} series' counts for {today} saved")
     return 0
 
