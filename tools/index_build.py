@@ -467,6 +467,7 @@ def _reindex():
     only = {i for i in os.environ.get("CT_REINDEX_IDS", "").split(",") if i}
     _phase("start")
     import parallel
+    import renamed_ids
     import row_cache
     scored = None
     if os.environ.get(SHIMS_WAIT) and not only:
@@ -481,13 +482,12 @@ def _reindex():
         # The rows first, so the miss guard stops a local cold rebuild before
         # the (also expensive) corpus-wide scoring starts.
         try:
-            puzzles = index_rows(puzzle_files(),
+            puzzles = index_rows(renamed_ids.without_copies(puzzle_files()),
                                  max_miss=None if full_reindex_allowed() else FULL_SCAN_MISSES)
         except row_cache.TooManyMisses as err:
             raise SystemExit(f"refusing a local full scan: {err}.\n{FULL_SCAN_ADVICE}")
     _phase("rows")
     big = puzzle_tags.big_grids([(row["id"], row["series"], row.pop("area")) for row in puzzles])
-    import renamed_ids
     reprints = reprint_rows(puzzles, renamed_ids.read())
     for row in puzzles:
         if row["id"] in big:

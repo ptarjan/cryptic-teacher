@@ -81,15 +81,15 @@ try:
     (data / "book_twins.json").write_text(json.dumps({"book-1": "times-1"}) + "\n")
     done = puzzle_write.retire_held_yielded_books()
     check("retires the one yielding book", done, [("book-1", "times-1")])
-    check("the book file is gone", held("book-1"), False)
+    check("the book file stays", held("book-1"), True)
     check("the newspaper file stays", held("times-1"), True)
     check("a book with an answer stays", held("book-2"), True)
     check("a book with no copy stays", held("book-3"), True)
     check("renamed_ids sends the book to the paper",
           {k: v for k, v in json.loads((data / "renamed_ids.json").read_text()).items() if k != "README"},
           {"book-1": "times-1"})
-    check("its table row moved", json.loads((data / "ninas.json").read_text()), {"times-1": "a nina"})
-    check("its twin row dropped", json.loads((data / "book_twins.json").read_text()), {})
+    check("its table row stays", json.loads((data / "ninas.json").read_text()), {"book-1": "a nina"})
+    check("its twin row stays", json.loads((data / "book_twins.json").read_text()), {"book-1": "times-1"})
     puzzle_write._CLUE_INDEX = None
     check("a second run finds nothing", puzzle_write.retire_held_yielded_books(), [])
 

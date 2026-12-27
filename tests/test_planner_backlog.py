@@ -156,6 +156,21 @@ def clues_only_self_test():
                 print(f"FAIL clues_only_rows(index) = {ids}: a copy of a held puzzle "
                       "(times-1) is queued, and its solve would be refused at filing",
                       file=sys.stderr)
+            # A copy found is kept, and looked up again once either side's content changes; a non-copy always is.
+            import clues_only
+            blobs, asked = {"times-1": "sha1"}, []
+            index = type("Index", (), {"content": staticmethod(blobs.get)})()
+            real_copy, kept = clues_only.copy_of, Path(tmp) / "copies.json"
+            clues_only.copy_of = lambda r, _: asked.append(r["id"]) or (("times-1", 8, 8) if r["id"] == "book-1" else None)
+            try:
+                records = [{"id": "book-1"}, {"id": "book-2"}]
+                got = [pp.held_copies(records, index, kept), pp.held_copies(records, index, kept)]
+                blobs["times-1"] = "sha2"
+                got.append(pp.held_copies(records, index, kept))
+            finally:
+                clues_only.copy_of = real_copy
+            if wrong(got != [{"book-1"}] * 3 or asked != ["book-1", "book-2", "book-2", "book-1", "book-2"]):
+                print(f"FAIL held_copies = {got}, looked up {asked}", file=sys.stderr)
         finally:
             pp.INDEX = real
 

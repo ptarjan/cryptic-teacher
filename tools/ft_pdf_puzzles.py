@@ -14,7 +14,9 @@ copy of the PDF is tried. The PDF is text, not a scan: pypdf reads the clue
 list, and the grid is vector art (a white square, then one filled rectangle per
 black cell) read straight out of the page's content stream, so the black
 squares are the FT's own. Where that art is missing or misread, the grid is the
-one the clue list's numbering fits, filed only when exactly one does.
+one the solution a later PDF prints draws, else the one the clue list's
+numbering fits, filed only when exactly one does. A list printed with no
+numbers (a jigsaw, a carte blanche) is put on its lights by ft_pdf_jigsaw.py.
 
 The answers are fifteensquared's: its write-ups of these years print the light
 number and the answer but seldom the clue. Each light the PDF lists is looked
@@ -58,6 +60,7 @@ import fetch_fifteensquared as fsq
 import file_blog_puzzles
 import filing
 import ft_pdf_failed
+import ft_pdf_jigsaw
 import ft_puzzles
 import http_fetch
 import media_manifest
@@ -91,7 +94,8 @@ READ_PAUSE = 0.5
 #: the whole import closure, which reaches nearly every module here.
 PARSER_FILES = ("ft_pdf_puzzles.py", "filing.py", "file_blog_puzzles.py", "reconstruct_grid.py",
                 "parse_timesforthetimes.py", "times_grids.py", "ft_puzzles.py", "groups.py",
-                "enumeration.py", "clue_text.py", "pdf_matrix.py", "data/lexicon.tsv")
+                "enumeration.py", "clue_text.py", "pdf_matrix.py", "ft_pdf_jigsaw.py", "jigsaw_fit.py",
+                "data/lexicon.tsv")
 #: And the write gate's, for a refusal it made (a "write-*" cause).
 GATE_FILES = ("puzzle_integrity.py", "puzzle_schema.py")
 #: The files that can change what solution_rows reads off a PDF.
@@ -893,8 +897,9 @@ ENUM = re.compile(rf"\(\s*(?:{COUNTS}\s*(?:\)\s*;?\s*\(|;)\s*)?(\d{{1,2}}(?={UNS
 # confused ... (7)" opens the same way and is a clue of its own.
 
 
-#: Where a line holds a second clue: after a closing count, a number and a capitalised word.
-SAME_LINE = re.compile(r"(?<=\))\s+(?=\d{1,2}\s+[A-Z“‘\"'])")
+#: Where a line holds a second clue: after a closing count, a number and a capitalised word
+#: ("(3,6)7  Fear in ...", with no space between, No 14,309).
+SAME_LINE = re.compile(r"(?<=\))\s*(?=\d{1,2}\s+[A-Z“‘\"'])")
 
 
 def one_edit(a, b):
@@ -909,6 +914,18 @@ def one_edit(a, b):
 
 SPACED_NUMBER = re.compile(r"^(\d) (\d)\s{2,}(?=\S)")
 POINTER_LETTER = re.compile(r"(?i)^(\s*\d{1,2}\s+See\s+\d{1,2}(?:\s*(?:across|down))?)\s*\(\s*[a-d]\s*\)\s*$")
+
+
+#: "21, 20 24, 2 3's 6 ..." (No 14,012): a linked head short of one comma.
+HEAD_GAP = re.compile(r"^(\d{1,2})((?:\s*,\s*\d{1,2})+)\s+(?=(\d{1,2})\s*,\s*\d{1,2}\s)")
+
+
+def head_gap_closed(ln, lines):
+    """`ln` with the comma its linked head lacks, when the number after the gap has its own "See N" at that head."""
+    m = HEAD_GAP.match(ln)
+    if m and any(re.match(rf"{m.group(3)}\s+See\s+{m.group(1)}\b", x) for x in lines):
+        return f"{m.group(1)}{m.group(2)}, {ln[m.end():]}"
+    return ln
 
 
 def same_line(ln):
@@ -998,6 +1015,7 @@ def parse_clues(text, lenient=False):
         lines = ["ACROSS" if re.fullmatch(r"[A-Z]{5,7}", ln) and one_edit(ln, "ACROSS") else ln for ln in lines]
     # No 14,322 spaces a two-digit number's digits out, with two spaces after: "1 0  Thoughtless".
     lines = [SPACED_NUMBER.sub(r"\1\2 ", ln) for ln in lines]
+    lines = [head_gap_closed(ln, lines) for ln in lines]
     m = next((HEADER.search(ln) for ln in lines if HEADER.search(ln)), None)
     if m is None and (c := CROSSWORD_NO.search(text)):
         number = int(c.group(1).replace(",", ""))
@@ -1192,7 +1210,7 @@ def read_pdf(path_or_bytes):
     out = parse_clues(text)
     out["preamble"] = page_note(frags, out["clue_lines"])
     out["grid"] = read_grid(filled_rects(ops))
-    out["text"] = text
+    out["text"], out["frags"] = text, frags
     return out
 
 
@@ -1206,6 +1224,7 @@ BUILD_REFUSALS = ("unsplit-link", "answers-disagree", "lights-mismatch", "no-clu
 REFUSAL_CAUSES = {
     "unreadable": "the PDF would not read (a malformed file, or a bug in the reader)",
     "wrong-number": "the PDF is another puzzle's, or names no number",
+    "unplaced": "the clues are printed with no numbers, and what places them (a write-up, a printed solution) falls short",
     "undated": "no print date from the FT's page, its numbered neighbours or a fit",
     "numbering-differs": "the grid's numbering differs from the clue list's",
     "unenumerated": "a clue has no enumeration and is no \"See N\"",
@@ -1264,7 +1283,9 @@ def grid_matches(grid, clues, forgiven=()):
 # ------------------------------------------------------------------ the blog
 
 LIGHT_HEAD = re.compile(r"^\s*\**\s*(\d{1,2})(?!\d)")
-STRIP_HEAD = re.compile(rf"^\s*\**\s*\d{{1,2}}(?:\s*{WAY}\b\.?)?(?:\s*[,/&]\s*\d{{1,2}}(?:\s*{WAY}\b\.?)?)*[\s.:)\-–]*")
+#: A direction in capitals is one only against its number ("29A SNICKERS"): "1 A MANNER OF" is an answer.
+HEAD_WAY = rf"(?:[AD]\b\.?|\s*{WAY}\b\.?)?"
+STRIP_HEAD = re.compile(rf"^\s*\**\s*\d{{1,2}}{HEAD_WAY}(?:\s*[,/&]\s*\d{{1,2}}{HEAD_WAY})*[\s.:)\-–]*")
 
 
 def blog_answers(rendered, clues, words=False):
@@ -1306,6 +1327,10 @@ def blog_answers(rendered, clues, words=False):
             for j in range(at, end):
                 ln = STRIP_HEAD.sub("", sec[j]) if j == at else sec[j]
                 a = tftt.answer_by_enum(ln, c["enumeration"])
+                # A line that is all answer ("AT A LOW EBB") needs only the count's total.
+                if not a and ft_puzzles.WHOLE_ANSWER.fullmatch(ln.strip()) \
+                        and len(re.sub(r"[^A-Z]", "", ln)) == clue_text.count_total(c["enumeration"]):
+                    a = ln.strip().replace("-", " ")
                 if a:
                     out[c["lights"][0]] = a.upper() if words else re.sub(r"[^A-Z]", "", a.upper())
                     break
@@ -1331,14 +1356,16 @@ def blog_posts():
     """{number: posts-manifest row} of every cached weekday-FT write-up, opening none of them
     (load_post does); a number two posts claim is left out, since nothing says which is the puzzle."""
     cat = ft_category()
+    unnumbered = {pid: n for n, pid in ft_pdf_jigsaw.UNNUMBERED_POSTS.items()}
     by, claims = {}, collections.Counter()
     for row in media_manifest.posts(fsq.POSTS).values():
         if cat not in row.get("categories", []):
             continue
         title = html.unescape(row.get("title") or "")
-        if ft_puzzles.OTHER_PUZZLE.search(title):
+        n = unnumbered.get(row["id"])
+        if not n and ft_puzzles.OTHER_PUZZLE.search(title):
             continue
-        n = ft_puzzles.post_number(title)
+        n = n or ft_puzzles.post_number(title)
         if n:
             claims[n] += 1
             by[n] = row
@@ -1418,10 +1445,15 @@ def entries_of(pdf, answers, grid):
     the grid's light lengths. None when a light has no answer; answers=None
     gives every light no answer, for a puzzle filed unsolved."""
     lights = rg.light_cells(grid)
-    out = []
-    for c in pdf["clues"]:
-        if c["enumeration"] is None:
-            continue      # "See N": its light takes its letters from the leader
+    linked = [l for c in pdf["clues"] for l in c["lights"][1:]]
+    # "See N", its count printed or not: its light takes its letters from the leader.
+    clues = [c for c in pdf["clues"] if c["enumeration"] is not None
+             and not (c["lights"][0] in linked and pointer_target(c["clue"], counted=True))]
+    heads = {c["lights"][0] for c in clues}
+    shared = {l for l in linked if l in heads or linked.count(l) > 1}
+    stubs = {c["lights"][0]: c["clue"] for c in pdf["clues"] if c["lights"][0] in linked and c["lights"][0] not in heads}
+    out, letters = [], {}
+    for c in clues:
         whole = "?" * sum(len(lights[l]) for l in c["lights"])
         if answers is not None:
             whole = answers.get(c["lights"][0])
@@ -1431,15 +1463,42 @@ def entries_of(pdf, answers, grid):
         lead, way = c["lights"][0]
         for i, light in enumerate(c["lights"]):
             k = len(lights[light])
+            answer, at = whole[at:at + k] if answers is not None else None, at + k
+            if light in letters and letters[light] != answer:
+                return None     # two answers that share a light disagree on it
+            again = light in letters
+            letters[light] = answer
+            if i and (again or light in heads):
+                continue        # filed under its own clue, or by an answer it also ends
             # A light running the other way names the leader's direction, or
             # "See 15" from 6 down is read as 15 down.
             see = f"See {lead}" if light[1] == way else f"See {lead} {way}"
-            out.append({"number": light[0], "direction": light[1],
-                        "answer": whole[at:at + k] if answers is not None else None,
+            if light in shared:
+                see = stubs.get(light, see)     # as printed: "See 4, 13, 28" names each answer it ends
+            out.append({"number": light[0], "direction": light[1], "answer": answer,
                         "clue": c["clue"] if i == 0 else see,
-                        "enumeration": c["enumeration"] if i == 0 else None})
-            at += k
+                        "enumeration": c["enumeration"] if i == 0 else None,
+                        # In the order the head prints them, which "See N" alone does not say.
+                        **({"run": [f"{n}-{d}" for n, d in c["lights"]]} if i == 0 and len(c["lights"]) > 1 else {})})
     return out
+
+
+def stubs_elsewhere(puzzle):
+    """Name in each leader's `selfClued` the pointer light whose stub sends the solver to another answer it
+    ends (groups.py: No 13,947's 3 down reads "See 24" and also ends "21, 3 ... (7,5)")."""
+    by_id = {groups.entry_id(e): e for e in puzzle["entries"]}
+    held = collections.defaultdict(set)
+    for e in puzzle["entries"]:
+        for eid in e.get("group") or []:
+            held[eid].add(e["number"])
+    for e in puzzle["entries"]:
+        for eid in (e.get("group") or [])[1:]:
+            text = by_id[eid]["clue"].get("text") or ""
+            named = {int(n) for n in re.findall(r"\d+", text)}
+            if groups.is_pointer(text) and e["number"] not in named and held[eid] & named \
+                    and eid not in e.get("selfClued", ()):
+                e.setdefault("selfClued", []).append(eid)
+    return puzzle
 
 
 def backsolve(clues, answers, pick=None):
@@ -1481,24 +1540,30 @@ def printed_grid(number):
     return pick
 
 
-def settle_grid(pdf, answers, number=None):
-    """((grid, why the PDF's vector grid was not used or None), None) or (None, a
-    Refusal): the PDF's own grid when it matches the clue list, else the one
-    grid the clue list's numbers and counts fit."""
-    grid, backsolved = pdf["grid"], None
+def settle_grid(pdf, answers, number=None, filled=lambda: None, rebuild=True):
+    """((grid, None or (how, why the PDF's vector grid was not used)), None) or (None, a
+    Refusal): the PDF's own grid when it matches the clue list, else the grid of the solution a
+    later PDF prints ("solution") when that matches it, else the one grid the clue list's numbers
+    and counts fit ("backsolved"), which `rebuild` False leaves untried. `filled()` is printed_letters."""
+    grid, other = pdf["grid"], None
     why = "PDF has no vector grid" if grid is None else grid_matches(grid, pdf["clues"])
     if why:
+        printed = [re.sub(r"[^#]", ".", row) for row in filled() or []]
+        if printed and not grid_matches(printed, pdf["clues"]):
+            return (printed, ("solution", why)), None
+        if not rebuild:
+            return None, why
         # The vector art is missing or misread: the clue list's numbers and
         # counts rebuild the grid, filed only when exactly one fits.
         grid, rebuilt = backsolve(pdf["clues"], answers, printed_grid(number) if number else None)
         if grid is None:
             return None, refuse(f"backsolve-{rebuilt.cause}",
                                 f"{why}; backsolving the clue list: {rebuilt}")
-        backsolved = why
+        other = "backsolved", why
         why = grid_matches(grid, pdf["clues"])
         if why:
             return None, why
-    return (grid, backsolved), None
+    return (grid, other), None
 
 
 def complete_enumerations(pdf, grid, rendered):
@@ -1556,11 +1621,33 @@ def adopt_unlisted(pdf):
     return (dict(pdf, clues=clues), adopted) if adopted else None
 
 
+def mended_by_stub(pdf):
+    """`pdf` with one linked head's misprinted number read as the light whose own "See N" names that head
+    (No 14,047: "15, 2 What angels do ..." with "23 See 15" under DOWN), noted in "mended", or None. The
+    slip and the stub must be the only ones of that head, each unaccounted for: no head lists the stub's
+    light, no stub answers the number printed."""
+    linked = {l for c in pdf["clues"] for l in c["lights"][1:]}
+    stubs = {c["lights"][0]: t for c in pdf["clues"] if (t := pointer_target(c["clue"], counted=True))}
+    for i, c in enumerate(pdf["clues"]):
+        lead = c["lights"][0]
+        slips = [l for l in c["lights"][1:] if stubs.get(l) != lead[0]]
+        spare = [l for l, t in stubs.items() if t == lead[0] and l not in linked]
+        if len(slips) == len(spare) == 1:
+            lights = [spare[0] if l == slips[0] else l for l in c["lights"]]
+            return dict(pdf, clues=[*pdf["clues"][:i], dict(c, lights=lights), *pdf["clues"][i + 1:]],
+                        mended=f"{lead[0]} {lead[1]}'s head prints {slips[0][0]} for {spare[0][0]} {spare[0][1]}, "
+                               f"which reads \"See {lead[0]}\"")
+    return None
+
+
 def readings(pdf):
     """(pdf, lights adopted) readings of one PDF's clue list, as printed first:
+    then with a misprinted linked number read by its "See N" (mended_by_stub),
     then with the lights a clue's enumeration counts but its head omits, then
     read leniently (a clue printed with no enumeration)."""
     yield pdf, []
+    if got := mended_by_stub(pdf):
+        yield got, []
     got = adopt_unlisted(pdf)
     if got:
         yield got
@@ -1571,6 +1658,10 @@ def readings(pdf):
             got = adopt_unlisted(alt)
             if got:
                 yield got
+
+
+#: "The 16 unnumbered clues are presented in alphabetical order of their solutions" (No 15,513).
+PART_NUMBERED = re.compile(r"(?i)\bunnumbered clues\b")
 
 
 def assemble(number, pdf, post, date, pdf_url, how):
@@ -1588,16 +1679,23 @@ def assemble(number, pdf, post, date, pdf_url, how):
     # answer, the puzzle files unsolved and the nightly backfill solves it.
     rendered = post["content"]["rendered"] if post else None
     first_why = None
-    for cand, adopted in readings(pdf):
-        answers = shared_answers(rendered, cand["clues"]) if post else {}
-        settled, why = settle_grid(cand, answers, number)
+    filled = functools.cache(lambda: printed_letters(number))
+    if not pdf["clues"] or PART_NUMBERED.search(pdf.get("preamble") or ""):
+        pdf, why = ft_pdf_jigsaw.numbered(number, pdf, rendered, filled(), sys.modules[__name__])
+        if why:
+            return None, refuse("unplaced", why)
+    # A grid the FT prints, under any reading, comes before one rebuilt from the numbering.
+    for (cand, adopted), rebuild in [(r, again) for again in (False, True) for r in readings(pdf)]:
+        answers = cand.get("answers") or (shared_answers(rendered, cand["clues"]) if post else {})
+        settled, why = settle_grid(cand, answers, number, filled, rebuild)
         if settled:
             break
-        first_why = first_why or why
+        if rebuild:
+            first_why = first_why or why
     else:
         return None, first_why
     pdf = cand
-    grid, backsolved = settled
+    grid, other = settled
     if adopted:
         # Which clue a missing head belongs to is the enumeration's word alone: the
         # write-up's answers, agreeing at every crossing, must confirm it.
@@ -1631,22 +1729,28 @@ def assemble(number, pdf, post, date, pdf_url, how):
     if why:
         return None, refuse(file_blog_puzzles.CAUSE_OF[why], why)
     groups.join_shared(puzzle, shared)
+    stubs_elsewhere(puzzle)
     if pdf.get("preamble"):
         puzzle["preamble"] = pdf["preamble"]
+    if pdf.get("jigsaw"):
+        puzzle["cluesUnplaced"] = True
     puzzle["source"] = {"url": pdf_url,
-                        "gridOrigin": "reconstructed" if backsolved else "published"}
+                        "gridOrigin": "reconstructed" if other and other[0] == "backsolved" else "published"}
     if unsolved:
         return puzzle, None
     puzzle["solutions"]["check"] = (
-        (f"clues read from the FT's printable PDF ({backsolved}), the grid "
-         f"backsolved from their numbering, the one grid that fits"
-         if backsolved else
+        (f"clues read from the FT's printable PDF ({other[1]}), the grid "
+         + ("backsolved from their numbering, the one grid that fits" if other[0] == "backsolved" else
+            "from the solution a later PDF prints, its numbering matching the clue list")
+         if other else
          "grid and clues read from the FT's printable PDF, its numbering matching "
          "the clue list")
         + ("" if not adopted else f"; the PDF's head omits {', '.join(f'{n} {d}' for n, d in adopted)}, "
            "which the enumeration of the clue counts")
         + ("" if not filled else f"; the enumeration of {', '.join(filled)} is not printed in the PDF: "
            "its count is the grid's, its word breaks the write-up's answer's")
+        + (f"; {pdf['mended']}" if pdf.get("mended") else "")
+        + ("" if not pdf.get("jigsaw") else "; each unnumbered clue on the light its fifteensquared answer fills")
         + "; every fifteensquared answer written into it with each crossing agreeing")
     return puzzle, None
 
@@ -1672,7 +1776,7 @@ def judged_on(number, cause, leans, pdfs, date, url, how, post):
     does not read the PDF again."""
     files = PARSER_FILES + (GATE_FILES if cause.startswith("write-") else ())
     printed = ([stamp(m, pdfs[m]) for m in range(number, number + SOLUTION_WINDOW + 1) if m in pdfs]
-               if cause.startswith("backsolve") else None)    # printed_grid read these
+               if cause.startswith(("backsolve", "unplaced")) else None)    # printed_letters read these
     return digest(parser_version(files), stamp(number, pdfs[number]), date and date.isoformat(), url, how,
                   post and [post.get("id"), post.get("at")], [[p, puzzle_digest(p)] for p in leans], printed)
 
@@ -1893,6 +1997,30 @@ def solution_rows(path_or_bytes):
     this PDF prints, each under its "Solution N" label. A row holds the letters
     of its white cells in order (a block prints nothing). A grid that does not
     read is left out."""
+    return {n: ["".join(t for _, t in row) for _, row in rows] for n, rows in solution_pieces(path_or_bytes).items()}
+
+
+def solution_letters_grid(rows):
+    """The filled grid ["SO#IT", ...] one solution's `rows` (solution_pieces) print: its cells are as
+    wide as its rows are apart, so where each piece of a row starts says its column. None unless
+    every letter falls in a cell of its own in a square grid."""
+    if len(rows) < 2:
+        return None
+    size, left = len(rows), min(x for _, row in rows for x, _ in row)
+    pitch = (rows[0][0] - rows[-1][0]) / (size - 1)
+    grid = []
+    for y, row in rows:
+        cells = [(round((x - left) / pitch) + i, c) for x, letters in row for i, c in enumerate(letters)]
+        at = dict(cells)
+        if len(at) != len(cells) or max(at) >= size:
+            return None
+        grid.append("".join(at.get(x, "#") for x in range(size)))
+    return grid
+
+
+def solution_pieces(path_or_bytes):
+    """{puzzle number: [(height on the page, [(x, letters)] left first) of each row, top first]} of the
+    solution grids this PDF prints: a piece is a run of letters the PDF draws together."""
     import pypdf
     data = path_or_bytes if isinstance(path_or_bytes, bytes) else Path(path_or_bytes).read_bytes()
     page = pypdf.PdfReader(io.BytesIO(data)).pages[0]
@@ -1907,6 +2035,29 @@ def solution_rows(path_or_bytes):
                      if sz >= SOLUTION_SIZE and (m := SOLUTION_LABEL.search(t.strip()))),
                     key=lambda l: l[0])
     out = {}
+    for t, x, y, sz in pieces:
+        # From 2016 the two labels are one piece of text ("Solution 15,523 Solution 15,513"): the grids under
+        # them are as wide as they are tall, so the first ends that far right of its left edge.
+        pair = [int(n.replace(",", "")) for n in re.findall(r"(?i)solution\s+(\d{1,2},?\d{3})", t)]
+        if sz < SOLUTION_SIZE or len(pair) != 2:
+            continue
+        small = [(px, py, letters) for u, px, py, usz in sorted(pieces, key=lambda q: -q[2])
+                 if usz < SOLUTION_SIZE and py < y - 2 and px >= x - 65
+                 and (letters := solution_letters(["".join(u.split())]))]
+        rows, tops = collections.defaultdict(list), []
+        for px, py, letters in small:
+            if not tops or tops[-1] - py > 2:
+                tops.append(py)
+            rows[tops[-1]].append((px, letters))
+        if len(tops) < 2:
+            continue
+        pitch = (tops[0] - tops[-1]) / (len(tops) - 1)
+        middle = min(px for px, _, _ in small) + (len(tops) - 0.5) * pitch
+        labels = [l for l in labels if l[2] not in pair]
+        for number, mine in zip(pair, (lambda px: px < middle, lambda px: px >= middle)):
+            half = [(top, sorted(p for p in rows[top] if mine(p[0]))) for top in tops]
+            if all(row for _, row in half):
+                out[number] = half
     for i, (x, y, number) in enumerate(labels):
         # Side by side, each label is centred over its grid: the boundary is half way between the centres.
         side = [labels[j] for j in (i - 1, i + 1) if 0 <= j < len(labels) and abs(labels[j][1] - y) < 4]
@@ -1923,7 +2074,7 @@ def solution_rows(path_or_bytes):
                     tops.append(py)
                 rows[tops[-1]].append((px, letters))
         if rows:
-            out[number] = ["".join(t for _, t in sorted(rows[r])) for r in sorted(rows, reverse=True)]
+            out[number] = [(r, sorted(rows[r])) for r in sorted(rows, reverse=True)]
     return out
 
 
@@ -1969,14 +2120,28 @@ def printed_of(number, row, log=print):
     return rows
 
 
-def printed_rows(number, log=print, pdfs=None):
-    """The solution rows of puzzle `number` as the first held PDF after it that prints its
-    "Solution N" gives them (solution_rows), or None."""
+def printed_in(number, log=print, pdfs=None):
+    """(m, the solution rows of puzzle `number`) from the first held PDF after it, No m, that
+    prints its "Solution N" (solution_rows), or None."""
     pdfs = held() if pdfs is None else pdfs
     for m in range(number, number + SOLUTION_WINDOW + 1):
         if m in pdfs and number in (rows := printed_of(m, pdfs[m], log)):
-            return rows[number]
+            return m, rows[number]
     return None
+
+
+def printed_rows(number, log=print, pdfs=None):
+    """The solution rows of puzzle `number` (printed_in), or None."""
+    return (printed_in(number, log, pdfs) or (None, None))[1]
+
+
+def printed_letters(number):
+    """The filled grid the printed solution of `number` draws (solution_letters_grid), or None."""
+    pdfs = held()
+    if not (got := printed_in(number, pdfs=pdfs)):
+        return None
+    m = got[0]
+    return solution_letters_grid(solution_pieces(pdf_bytes(m, pdfs[m]))[number])
 
 
 def light_cells(puzzle):

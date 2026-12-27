@@ -71,12 +71,14 @@ import datetime
 import http.client
 import json
 import os
+import pickle
 import random
 import re
 import shlex
 import signal
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 import urllib.error
@@ -84,6 +86,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+import dir_cache
 import gale_docs
 import hot_reload
 import local_config
@@ -126,6 +129,8 @@ IDLE, IDLE_MAX = 180.0, 20
 #: the staged dates move only with a sync): not sooner, for a plan takes about three minutes on the busy server
 #: (17:27 to 17:30, 2026-12-26), as long as six downloads.
 REPLAN = 45
+#: Seconds a planning process may take: 44 s on a quiet server, ten minutes on a stalled one.
+PLAN_TIMEOUT = 1800
 #: A Gale page PDF is a whole newspaper page: far more than this.
 MIN_PDF = 20_000
 FETCHED = Path(os.path.expanduser("~/.cache/gale_inbox/fetched.json"))
@@ -502,9 +507,13 @@ def note(doc, day, name, path=FETCHED, at=None, prod="TTDA"):
 SKIP = int(os.environ.get("GALE_FETCH_SKIP", "0"))
 
 
-#: Product: the share of repeat lookups (dates whose contents an older matcher found no crossword in) that find one.
-#: The Telegraph's: every one of 15 sample dates of 1958-86 (2026-12-26). A product not here: none known.
-RELOOK_FINDS = {"TGRH": 1}
+#: Product: the share of repeat lookups (dates whose contents an older lookup found no crossword in) that find one,
+#: on sample dates spread over the years (2026-12-26): the Telegraph 41 of 41 (its Sundays 4 of 6), the FT 6 of 6, the
+#: Sunday Times 6 of 6, the Independent 1 of 6 (its Sundays, "INDA Sunday", 5 of 6), the Listener 1 of 5; a kind's
+#: rows by PROD/kind, the Listener in the Times 5 of 5 and the Mephisto 0 of 6. The Prize Crossword's older finder knew
+#: fewer titles, so its misses keep their place. One not here: none known.
+RELOOK_FINDS = {"TGRH": 1, "FTHA": 1, "STHA": 1, "INDA": 0.2, "INDA Sunday": 1, "LSNR": 0.2, "TTDA/listener": 1,
+                "INDA/inda-prize": 1}
 
 
 def plan(got, skip=SKIP, only=None):
@@ -527,10 +536,15 @@ def plan(got, skip=SKIP, only=None):
         """Whether row `r` only asks again for a crossword an older lookup did not find."""
         return r[2] is None and "why" in (docs.get(key(r[0], r[1], *r[3:])) or ())
 
+    def finds(r):
+        if len(r) > 5 and r[5]:
+            return RELOOK_FINDS.get(f"{r[0]}/{r[5]}", 0)
+        return r[1].weekday() == 6 and RELOOK_FINDS.get(f"{r[0]} Sunday") or RELOOK_FINDS.get(r[0], 0)
+
     def last(r):
         """How far back a repeat lookup goes: by the share of them that find nothing (RELOOK_FINDS). 0: in its place."""
         kind = r[5] if len(r) > 5 else None
-        return 0 if (r[0], r[1], *([kind] if kind else [])) in urgent or not relook(r) else 1 - RELOOK_FINDS.get(r[0], 0)
+        return 0 if (r[0], r[1], *([kind] if kind else [])) in urgent or not relook(r) else 1 - finds(r)
 
     def few():
         return sum(not last(r) for r in out) < REPLAN
@@ -548,10 +562,9 @@ def plan(got, skip=SKIP, only=None):
     urgent = set(urgent_rows())
     for row in sorted(requested_rows(), key=lambda r: r not in urgent):  # the urgent first, else in file order
         prod, day, *kind = row
+        if kind == [gale_docs.INDA_PRIZE_KIND] and row not in urgent:
+            continue  # taken in its own place below
         (out.extend if row in urgent else take)(want(prod, day, docs, got, kind=kind[0] if kind else None))
-    # The Independent on Sunday's Prize Crossword, which no page of the Beelzebub's holds.
-    for day in gale_inbox.prize_wanted():
-        take(want("INDA", day, docs, got, kind=gale_docs.INDA_PRIZE_KIND))
     # The editions that print the answers to puzzles we hold unanswered (gale_solutions), whether or not
     # that date's own puzzle is filed: ahead of every generic backlog, so a solution is never waiting on one.
     take(solution_rows(got, docs))
@@ -583,6 +596,10 @@ def plan(got, skip=SKIP, only=None):
     for prod in gale_inbox.PUZZLE_TITLE:
         for day in gale_inbox.misfiled(prod):
             take(want(prod, day, docs, got))
+    # The Independent on Sunday's Prize Crossword, which no page of the Beelzebub's holds: behind the papers a reader
+    # reads now, until one reads it too (2026-12-26).
+    for day in gale_inbox.prize_wanted():
+        take(want("INDA", day, docs, got, kind=gale_docs.INDA_PRIZE_KIND))
     if few():
         import gale_listener
         for day, number, report in gale_listener.wanted():
@@ -599,6 +616,28 @@ def plan(got, skip=SKIP, only=None):
     # such lookups find one: 260 TLS dates that do not held up every download for half an hour (2026-12-26).
     out.sort(key=last)
     return out
+
+
+def planned(skip=SKIP, only=None, log=print, run=subprocess.run):
+    """(the documents already got, the next REPLAN rows of plan()) worked out in a process of its own: the lookup
+    cache, the editions' manifest and the filed list it reads take ~250 MB, which goes with it (2026-12-26: this
+    process stood at 490 MB between plans). One that fails is planned in this process, so no download waits on it."""
+    with tempfile.TemporaryDirectory(prefix="gale-plan-") as d:
+        out = Path(d) / "rows.pickle"
+        cmd = [sys.executable, __file__, "--plan-to", str(out), "--skip", str(skip),
+               *(["--only", ",".join(sorted(only))] if only else [])]
+        try:
+            run(cmd, check=True, timeout=PLAN_TIMEOUT)
+            return pickle.loads(out.read_bytes())
+        except (OSError, subprocess.SubprocessError, pickle.UnpicklingError, EOFError) as ex:
+            log(f"the planning process gave no rows ({type(ex).__name__}: {ex}); planned in this one")
+    return plan_now(skip, only)
+
+
+def plan_now(skip=SKIP, only=None):
+    """planned()'s answer, worked out in this process."""
+    got = have_docs() | {b["doc"] for b in load(BROKEN).get("docs", ())}
+    return got, plan(got, skip, only)[:REPLAN]
 
 
 def solution_rows(got, docs=None, prods=None, years=None):
@@ -871,14 +910,15 @@ def alert(text, quiet=False):
 
 def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None, got_of=None, log=print,
         fetched=FETCHED, text_of=None, skip=SKIP, lookup_of=None, keep=None, limits=LIMITS, tell=None, reload=None, broken=BROKEN,
-        check_page=None, lookups_only=False, push=None):
+        check_page=None, lookups_only=False, push=None, planner=None):
     """Fetch until `limit` downloads, no row left, or a stop. `lookups_only`
     (with a plan of rows not looked up, miss_rows): each is looked up and kept,
     nothing downloaded; `limit` counts the lookups and it ends with the last
     row. The hooks
     (`fetch(url) -> body`, `store(body, prod, day, doc, entry)`, `plan_of(got)`,
     `got_of()`, `lookup_of(prod, day)`, `fetched`, `limits`, `tell(text)`) stand
-    in for Gale, the Mac, the logs and the room in the test. Returns
+    in for Gale, the Mac, the logs and the room in the test. `planner() ->
+    (got, rows)` answers for got_of and plan_of at once (planned). Returns
     (downloads, why it ended); raises Stop to stop, and Reload between two
     downloads when `reload()` says so."""
     pacer = pacer or Pacer()
@@ -909,10 +949,12 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
         """At the window's cap, wait out the window, then start a new one;
         a window past its length is ended either way."""
         cap, span = learned(limits)
+        if cap is None:  # nothing to count against, and the count reads the whole download log: only start the window
+            if not load(limits).get("window"):
+                new_window(limits, pacer.clock())
+            return
         now = pacer.clock()
         start, count = in_window(limits, fetched, now)
-        if cap is None:
-            return
         if count >= cap and start + span > now:
             log(f"{count} downloads in the window since {iso(start)}, the cap is {cap}: waiting until"
                 f" {iso(start + span)}")
@@ -1004,8 +1046,11 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
     while limit is None or n < limit:
         if reload and reload():
             raise Reload("reload asked")
-        got = got_of() | {b["doc"] for b in load(broken).get("docs", ())}
-        todo = plan_of(got)[:REPLAN]
+        if planner:
+            got, todo = planner()
+        else:
+            got = got_of() | {b["doc"] for b in load(broken).get("docs", ())}
+            todo = plan_of(got)[:REPLAN]
         if not todo:
             if lookups_only:
                 return n, "no stale miss left"
@@ -1028,6 +1073,7 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
                     continue
                 try:
                     e = lookup_of(prod, day, *ask)
+                    dir_cache._trim_heap()  # a miss reads the lookup cache for the neighbouring weeks' pages
                 except (urllib.error.URLError, http.client.HTTPException, OSError, ValueError, KeyError) as ex:
                     if outage_of(ex) and day_alone(prod, day, ask, lookup_of, keep):
                         log(f"{day}: Gale answers 5xx for this day alone; set aside")
@@ -1174,6 +1220,8 @@ def main(argv=None):
     ap.add_argument("--years", nargs=2, type=int, metavar=("FIRST", "LAST"), help="with --solutions: only these years")
     ap.add_argument("--lookups-only", metavar="PROD", help="download nothing: look up again this product's dates"
                     " whose contents an older matcher found no crossword in, then end")
+    ap.add_argument("--plan-to", metavar="FILE", help="write the documents got and the next rows to FILE, pickled,"
+                    " and end (planned)")
     ap.add_argument("--window", nargs=2, metavar=("START", "BEFORE"),
                     help="start the count window at ISO time START with BEFORE downloads made elsewhere, then run")
     a = ap.parse_args(argv)
@@ -1186,6 +1234,9 @@ def main(argv=None):
             ap.error(f"--only: unknown product {', '.join(map(repr, sorted(unknown)))}")
         if a.solutions or a.lookups_only:
             ap.error("--only goes with neither --solutions (which names its own products) nor --lookups-only")
+    if a.plan_to:
+        Path(a.plan_to).write_bytes(pickle.dumps(plan_now(a.skip, products)))
+        return 0
     sys.stdout.reconfigure(line_buffering=True)
     for log in (FETCHED, gale_docs.CACHE):
         gale_docs.compact(log)  # once a run, if many lines have piled up
@@ -1217,9 +1268,7 @@ def main(argv=None):
     try:
         only = None if not a.solutions or a.solutions == "ALL" else set(a.solutions.split(","))
         plan_of = (lambda got: solution_rows(got, prods=only, years=a.years)) if a.solutions else None
-        if products:
-            plan_of = lambda got: plan(got, a.skip, products)
-        more = {}
+        more = {} if a.solutions else {"planner": lambda: planned(a.skip, products)}
         if a.lookups_only:
             plan_of = lambda got: miss_rows(a.lookups_only)
             print(f"{len(miss_rows(a.lookups_only))} {a.lookups_only} dates to look up again; no downloads")

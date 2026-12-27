@@ -68,6 +68,7 @@ PLANS = {
     "grid": _plan("reread", "grid", "fix", SITE),
     "blog": _plan("reread", "grid", "fix", SITE, "A solvers\u2019 blog has the clues, but no grid that fits them yet."),
     "reprint": _plan("reread", "badread", "fix", SCANS, "Another paper reprinted it. That page had gaps and is read again."),
+    "canberra": _plan("reread", "badread", "fix", SCANS, "Being reread from the Canberra Times, which reprinted it."),
     "own-page": _plan("reread", "badread", "fix", SITE, "On the paper\u2019s own page, clues and grid do not agree yet."),
     "found": _plan("reread", "download", "running", SITE, "A free copy was found. It is being added."),
     "copy": _plan("reread", "badread", "fix", SITE, "A free copy came out with a wrong clue list or grid."),
@@ -77,6 +78,8 @@ PLANS = {
     # State "none" is out of the target.
     "no-source": Plan("known", None, "none", SITE, "No free copy has been found."),
     "no-issue": Plan("known", None, "none", SITE, "No issue printed or held: mostly a public holiday or a strike."),
+    "no-reprint-page": Plan("known", None, "none", SITE, "The Canberra Times reprinted it, but that day\u2019s crossword "
+                            "page is missing from the free archive."),
     "not-in-gale": Plan("known", None, "none", SITE, "The archive\u2019s copy of that day\u2019s paper lists no such "
                         "crossword."),
     "no-free-book": Plan("known", None, "none", SITE, "It is in a book with no free copy."),
@@ -104,9 +107,9 @@ BUCKETS = {
     **{("andlit", c): "no-clues" for c in ("not-text", "other-puzzle", "copy-of-another")},
     **{("andlit", c): "form" for c in ("form", "no-clue-list")},
     ("ft-pdf", "not-fetched"): "download", ("ft-pdf", "not-read"): "read",
-    ("trove", "canberra-reprint"): "found",
+    ("trove", "canberra-reprint"): "canberra",
     ("none", "no-issue"): "no-issue", ("none", "no-issue-holiday"): "no-issue",
-    ("none", "not-in-gale"): "not-in-gale",
+    ("none", "not-in-gale"): "not-in-gale", ("none", "reprint-page-missing"): "no-reprint-page",
     ("guardian", "post-held"): "copy",
     # A book whose text is not held and only a loan would show: lent books are not copied.
     **{("book", c): "no-free-book" for c in ("no-saved-text", "no-credentials", "borrow-refused", "lending-limit",

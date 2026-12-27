@@ -363,6 +363,11 @@ class StoredClueIndex:
         """{file stem: the last name with it}: the file that is an id's when two are."""
         return {name[name.rfind("/") + 1:-5]: name for name in self.names}
 
+    def content(self, pid):
+        """The git blob sha of the file named for `pid` as listed at open(), None where there is none or this
+        process changed it (mine)."""
+        return None if pid in self.mine else self.files.get(self._last.get(pid))
+
     def _ids_of(self, rows):
         """{row: the ids it is the file of} for `rows`, their sizes left in `found`."""
         for part in _chunks([r for r in rows if r not in self.looked], 500):

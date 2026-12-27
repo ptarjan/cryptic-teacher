@@ -34,7 +34,6 @@ vote.
 import argparse
 import collections
 import datetime
-import glob
 import json
 import os
 import pathlib
@@ -44,6 +43,7 @@ import sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 import puzzle_paths
+import transcripts
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
 # One refusal line: "[  ]<id>[ ANS]: the wordplay does not give ANS: <message>". The message
@@ -151,36 +151,31 @@ def refusals(paths, since):
             continue
         calls, first_user, checks = {}, None, []
         try:
-            fh = open(path, encoding="utf-8", errors="replace")
+            recs = transcripts.records(path)
         except OSError:
             continue
-        with fh:
-            for line in fh:
-                try:
-                    rec = json.loads(line)
-                except ValueError:
+        for rec in recs:
+            content = (rec.get("message") or {}).get("content")
+            if rec.get("type") == "user" and first_user is None:
+                first_user = aud.text_of(content) if isinstance(content, (str, list)) else ""
+                if not aud.is_audited(first_user):
+                    break
+            if not isinstance(content, list):
+                continue
+            for b in content:
+                if not isinstance(b, dict):
                     continue
-                content = (rec.get("message") or {}).get("content")
-                if rec.get("type") == "user" and first_user is None:
-                    first_user = aud.text_of(content) if isinstance(content, (str, list)) else ""
-                    if not aud.is_audited(first_user):
-                        break
-                if not isinstance(content, list):
-                    continue
-                for b in content:
-                    if not isinstance(b, dict):
+                if b.get("type") == "tool_use":
+                    calls[b.get("id")] = (b.get("input") or {}).get("command") or ""
+                elif b.get("type") == "tool_result":
+                    cmd = calls.get(b.get("tool_use_id"), "")
+                    if "--try" in cmd:      # the model's own test of a wp, not a refusal
                         continue
-                    if b.get("type") == "tool_use":
-                        calls[b.get("id")] = (b.get("input") or {}).get("command") or ""
-                    elif b.get("type") == "tool_result":
-                        cmd = calls.get(b.get("tool_use_id"), "")
-                        if "--try" in cmd:      # the model's own test of a wp, not a refusal
-                            continue
-                        if "annotate_check" in cmd or "annotate_bag.py check" in cmd:
-                            reports = (aud.bag_reports(aud.text_of(b.get("content")))
-                                       if "annotate_bag.py check" in cmd
-                                       else [(aud.single_check_id(cmd), aud.text_of(b.get("content")))])
-                            checks.append((rec.get("timestamp"), reports))
+                    if "annotate_check" in cmd or "annotate_bag.py check" in cmd:
+                        reports = (aud.bag_reports(aud.text_of(b.get("content")))
+                                   if "annotate_bag.py check" in cmd
+                                   else [(aud.single_check_id(cmd), aud.text_of(b.get("content")))])
+                        checks.append((rec.get("timestamp"), reports))
         per = collections.defaultdict(list)       # pid -> [report text, in order]
         for _, reports in checks:
             for pid, text in reports:
@@ -325,7 +320,7 @@ def report(items, budget=1500):
 
 def audit_section(since, budget=1500):
     from turn_cost import CLAUDE_DIR
-    paths = glob.glob(str(CLAUDE_DIR / "projects" / "*cryptic*" / "*.jsonl"))
+    paths = transcripts.files(CLAUDE_DIR / "projects", project="*cryptic*")
     return report(replay(refusals(paths, since)), budget)
 
 

@@ -62,10 +62,11 @@ import sys
 import annotate_audit as audit
 import burn_cloud
 import token_prices
+import transcripts
 from turn_cost import CLAUDE_DIR
 
 NOTHING_MAX = 0.03      # the share of spend that may change nothing before the review raises it
-GLOB = "projects/*prereset*/*.jsonl"
+PROJECTS = "*prereset*"
 SOLO = re.compile(r"Annotate the crossword (\S+) in this repo")
 CHECK_ERRORS = re.compile(r"\b[1-9]\d* ERROR|\bSTOPPED\b")
 VALUE = ("first_hints", "reopened", "second_run", "redo_failing", "redo_passing")
@@ -83,60 +84,48 @@ def read(path):
     """One transcript's facts: {start, end, usd, first_user, wrote, clues, checked, last_check_failed, ended}, or
     None. `clues` counts the entries of the annotation files it Wrote."""
     first_user, start, end = None, None, None
-    turns, calls, checks, writes = {}, {}, {}, {}
+    turns, checks, writes = {}, {}, {}
     wrote = exited = False
     billed = None
-    last_type = last_stop = None
     last_check = None
     try:
-        fh = open(path, "rb")
+        recs = transcripts.records(path)
     except OSError:
         return None
-    with fh:
-        for raw in fh:
-            try:
-                rec = json.loads(raw)
-            except ValueError:
-                continue
-            if rec.get("type") == "cost-state":
-                # Written when the CLI exits by itself: the run's own bill. A killed run leaves none.
-                exited, billed = True, rec.get("totalCostUSD")
-                continue
-            if not rec.get("timestamp"):
-                continue
-            end = audit.parse_ts(rec["timestamp"])
-            start = start or end
-            msg = rec.get("message") or {}
-            kind = rec.get("type")
-            content = msg.get("content")
-            hooked = audit.hook_report(rec)
-            if hooked:      # the check a hook ran on the run's Write of its file
-                last_check = hooked[2]
-                continue
-            if kind == "user":
-                if first_user is None and not (isinstance(content, list) and any(
-                        isinstance(b, dict) and b.get("type") == "tool_result" for b in content)):
-                    first_user = audit.text_of(content)
-                for b in content if isinstance(content, list) else []:
-                    if isinstance(b, dict) and b.get("type") == "tool_result" and b.get("tool_use_id") in checks:
-                        last_check = audit.text_of(b.get("content"))
-                last_type = "user"
-            elif kind == "assistant":
-                mid = msg.get("id") or rec.get("uuid")
-                turns[mid] = (msg.get("model"), msg.get("usage") or {})
-                for b in content if isinstance(content, list) else []:
-                    if not isinstance(b, dict) or b.get("type") != "tool_use":
-                        continue
-                    inp = b.get("input") or {}
-                    target = inp.get("file_path") or ""
-                    cmd = inp.get("command") or ""
-                    if b.get("name") in ("Write", "Edit", "MultiEdit") and audit.WRITE_ANN.search(target):
-                        wrote = True
-                        if b.get("name") == "Write":
-                            writes[target] = len(audit.ENTRY_KEY.findall(inp.get("content") or ""))
-                    if b.get("name") == "Bash" and ("annotate_check" in cmd or "annotate_bag.py check" in cmd):
-                        checks[b.get("id")] = True
-                last_type, last_stop = "assistant", msg.get("stop_reason")
+    for rec in recs:
+        if rec.get("type") == "cost-state":
+            # Written when the CLI exits by itself: the run's own bill. A killed run leaves none.
+            exited, billed = True, rec.get("totalCostUSD")
+            continue
+        if not rec.get("timestamp"):
+            continue
+        end = audit.parse_ts(rec["timestamp"])
+        start = start or end
+        msg = rec.get("message") or {}
+        kind = rec.get("type")
+        content = msg.get("content")
+        hooked = audit.hook_report(rec)
+        if hooked:      # the check a hook ran on the run's Write of its file
+            last_check = hooked[2]
+            continue
+        if kind == "user":
+            if first_user is None and not transcripts.blocks(rec, "tool_result"):
+                first_user = audit.text_of(content)
+            for b in transcripts.blocks(rec, "tool_result"):
+                if b.get("tool_use_id") in checks:
+                    last_check = audit.text_of(b.get("content"))
+        elif kind == "assistant":
+            turns[transcripts.turn_id(rec)] = (msg.get("model"), msg.get("usage") or {})
+            for b in transcripts.blocks(rec, "tool_use"):
+                inp = b.get("input") or {}
+                target = inp.get("file_path") or ""
+                cmd = inp.get("command") or ""
+                if b.get("name") in ("Write", "Edit", "MultiEdit") and audit.WRITE_ANN.search(target):
+                    wrote = True
+                    if b.get("name") == "Write":
+                        writes[target] = len(audit.ENTRY_KEY.findall(inp.get("content") or ""))
+                if b.get("name") == "Bash" and ("annotate_check" in cmd or "annotate_bag.py check" in cmd):
+                    checks[b.get("id")] = True
     if first_user is None or not turns:
         return None
     costs = [token_prices.cost(m, u) for m, u in turns.values() if not str(m).startswith("<")]
@@ -253,7 +242,7 @@ def analyse(start, end=None):
     puzzle sent. `cloud_repeats` counts the home runs in the window of puzzles the cloud had landed."""
     floor = start.timestamp() - 86400
     sessions = []
-    for path in CLAUDE_DIR.glob(GLOB):
+    for path in transcripts.files(CLAUDE_DIR / "projects", project=PROJECTS):
         try:
             if path.stat().st_mtime < floor:
                 continue

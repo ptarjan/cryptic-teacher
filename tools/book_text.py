@@ -8,9 +8,10 @@ other clue, so a repair can free a puzzle but never excuses one.
 
   linked_label      "8, 27ac Mix night-drugs, please": a linked clue whose
                     label names the direction of each further light
-  joined_counts     "(3333)" for "(3,3,3,3)": a count whose commas were lost
+  joined_counts     "(3333)" for "(3,3,3,3)", "(23,3)": a count whose marks were lost
   mended            "found ona ship", "a litde way", "a ~ shabby fellow"
 """
+import itertools
 import re
 
 import clue_text
@@ -63,34 +64,69 @@ def _breaks(digits):
     return out
 
 
+def _mends(clue):
+    """Every way to put back the marks a clue's count lost, as counts; [] for
+    one that lost none. A figure over MAX_LIGHT is two or more closed up
+    ("(3333)", "(23,3)", "(3-23)"); the mark put back is the one the count
+    prints, where it prints one kind, else a comma. A light's words fill it, so
+    a lone clue's count is MAX_LIGHT at most; a linked group's is not."""
+    enum = clue["enumeration"] or ""
+    figures = re.findall(r"\d+", enum)
+    if not any(int(f) > MAX_LIGHT for f in figures):
+        return []
+    marks = set(re.findall(r"[,\-]", enum))
+    mark = marks.pop() if len(marks) == 1 else ","
+    ways = [enum]
+    for figure in sorted({f for f in figures if int(f) > MAX_LIGHT}):
+        ways = [re.sub(rf"(?<!\d){figure}(?!\d)", mark.join(map(str, parts)), way)
+                for way in ways for parts in _breaks(figure)]
+    linked = "," in (clue["number"] or "")
+    return [w for w in ways if linked or clue_text.count_total(w) <= MAX_LIGHT]
+
+
 def joined_counts(across, down):
-    """Put back, in place, the commas of a count no light can have ("(3333)").
+    """Put back, in place, the marks of a count no light can have ("(3333)",
+    "(4,21,3)").
 
-    Taken only when every other light of that list has its count, exactly one
-    way to break the digits (over all such clues of the puzzle together) makes
-    both lists a symmetric grid's, and so the lights opposite say what the
-    length is. Returns how many were put back."""
+    Taken only when exactly one way to break the figures (over all such clues
+    of the puzzle together) makes both lists a symmetric grid's, and another
+    light of the list answers each one's length: the light opposite it across,
+    one of its length down. A linked group's count is over several lights, so
+    it says nothing of any one's length and is put back when it breaks one way
+    only. Returns how many were put back."""
     def lengths(clues):
-        return [clue_text.count_total(c["enumeration"]) or None for c in clues]
-    hit = [(clues, c) for clues in (across, down) for c in clues
-           if (c["enumeration"] or "").isdigit() and int(c["enumeration"]) > MAX_LIGHT]
-    if not hit or len(hit) > 2 or any(None in lengths(clues) for clues, _ in hit):
-        return 0
-    was = [c["enumeration"] for _, c in hit]
-    fits = []
+        return [None if "," in (c["number"] or "") else clue_text.count_total(c["enumeration"]) or None
+                for c in clues]
 
-    def fill(k):
-        if k == len(hit):
-            if clues_only.implausible_lengths(lengths(across), lengths(down)) is None:
-                fits.append([c["enumeration"] for _, c in hit])
-            return
-        for parts in _breaks(was[k]):
-            hit[k][1]["enumeration"] = ",".join(map(str, parts))
-            fill(k + 1)
-    fill(0)
-    for (_, c), count in zip(hit, fits[0] if len(fits) == 1 else was):
+    def answered(clues, i):
+        got = lengths(clues)
+        if clues is across:
+            return 2 * i + 1 == len(got) or got[-1 - i] == got[i]
+        return got.count(got[i]) % 2 == 0
+    done = 0
+    hit = []
+    for clues in (across, down):
+        for i, c in enumerate(clues):
+            ways = _mends(c)
+            if ways and "," in (c["number"] or ""):
+                if len(ways) == 1:
+                    c["enumeration"] = ways[0]
+                    done += 1
+            elif any(int(f) > MAX_LIGHT for f in re.findall(r"\d+", c["enumeration"] or "")):
+                hit.append((clues, i, c, ways))
+    if not hit or len(hit) > 3:
+        return done
+    was = [c["enumeration"] for _, _, c, _ in hit]
+    fits = []
+    for picked in itertools.product(*(ways for _, _, _, ways in hit)):
+        for (_, _, c, _), way in zip(hit, picked):
+            c["enumeration"] = way
+        if clues_only.implausible_lengths(lengths(across), lengths(down)) is None \
+                and all(answered(clues, i) for clues, i, _, _ in hit):
+            fits.append(picked)
+    for (_, _, c, _), count in zip(hit, fits[0] if len(fits) == 1 else was):
         c["enumeration"] = count
-    return len(hit) if len(fits) == 1 else 0
+    return done + (len(hit) if len(fits) == 1 else 0)
 
 
 # ---------------------------------------------------------------- the words
@@ -104,6 +140,15 @@ PAIR_RATIO = 10
 #: A mark standing alone between two words is the scan's: no clue prints one.
 LONE_MARK_RE = re.compile(r"(?:(?<=\s)|^)[~«»©®^_]+(?=\s|$)")
 LONE_CLOSE_RE = re.compile(r"(?<=\s)\|?\)(?=\s)")
+#: A mark the scan set against a word, and what the print has there: a rule's
+#: speck before one ("~ground") or a caret after one is nothing; a backslash
+#: or a stop closed up between two is their space ("A\\little", "found.in"); a
+#: bar is the word I with its spaces lost ("Am|led").
+INNER_MARKS = ((re.compile(r"(?<![\w~])[~«»©®^_]+(?=[A-Za-z])"), ""),
+               (re.compile(r"[\"'’.]*\^+"), ""),
+               (re.compile(r"(?<=[A-Za-z])\\+(?=[A-Za-z])"), " "),
+               (re.compile(r"(?<=[a-z]{2})\.(?=[a-z]{2})"), " "),
+               (re.compile(r"(?<=[A-Za-z])\|(?=[a-z])"), " I "))
 WORD_RE = re.compile(r"[A-Za-z]+")
 
 
@@ -126,7 +171,7 @@ def _parted(word):
 #: (read, printed) shapes a book's scan confuses: "aiways", "poliee",
 #: "unscen", "litde", "altemative". Looser swaps are not taken: b for h makes
 #: "hint" of the real word "bint", r for t makes "arches" of "(h)atches".
-SHAPES = (("i", "l"), ("l", "i"), ("e", "c"), ("c", "e"), ("d", "tl"), ("m", "rn"))
+SHAPES = (("i", "l"), ("l", "i"), ("e", "c"), ("c", "e"), ("d", "tl"), ("m", "rn"), ("v", "y"))
 
 
 def _respelt(word, opens):
@@ -156,6 +201,8 @@ def mended(text, enum):
     if not text or not ocr_clues.unfit(text, enum):
         return text
     new = LONE_MARK_RE.sub("", text)
+    for mark, printed in INNER_MARKS:
+        new = mark.sub(printed, new)
     if new.count(")") > new.count("("):
         new = LONE_CLOSE_RE.sub("", new, count=new.count(")") - new.count("("))
     new = re.sub(r"\s+", " ", new).strip()

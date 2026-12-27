@@ -819,6 +819,20 @@ def count_total(enum):
     return sum(int(n) for n in re.findall(r"\d+", enum or ""))
 
 
+def count_marks_as_commas(count):
+    """A matched count (group 1 its inside) whose commas were read as slashes,
+    colons or quotes, with commas; as it was when a quote stands beside a figure no word is long as
+    ("(2,45'5)"): the quote may be a figure's own damage."""
+    if re.search(r"[’‘'*]", count[0]) and any(int(n) > 15 for n in re.findall(r"\d+", count[1])):
+        return count[0]
+    return "(" + re.sub(r"\s*[:/’‘'*]+\s*", ",", count[1]) + ")"
+
+
+def ones_from_l(figures):
+    """A clue number's figures with a 1 read as l put back: "2l" is "21"."""
+    return figures.replace("l", "1")
+
+
 #: A clean printed count ending a line, however its digits are spaced and
 #: joined: "(8)", "(3,7).", "(4-4)", "(2 , 3)". Strict (no OCR letters, a
 #: closed bracket); COUNT_END is the loose reading of a scan.

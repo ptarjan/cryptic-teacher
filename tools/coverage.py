@@ -52,6 +52,7 @@ import sys
 from pathlib import Path
 
 import archive_coverage
+import canberra_london_numbers
 import coverage_plans
 import downloads
 import file_trove_puzzles
@@ -150,6 +151,9 @@ def _causes():
         "another source has to print those", False, False)
     out[("none", "no-source")] = Cause(
         "tools/first_issue.py", "no source we know prints it: find one (tools/first_issue.py SOURCES)", False, False)
+    out[("none", "reprint-page-missing")] = Cause(
+        "tools/credit_canberra_reprints.py", "the Canberra Times reprinted it, on a day whose crossword page Trove does not "
+        "have (canberra_london_numbers.NO_PAGE), and no other source we know prints it", False, False)
     out[("none", "no-issue-holiday")] = Cause(
         "tools/gale_docs.py", "no issue printed or held: a public holiday, and Gale's list of the paper's issues has "
         "none that day", False, False)
@@ -379,12 +383,13 @@ def reprinted_ids(series):
 
 
 def _renamed(root):
-    """(renamed_ids.json's rows, the ids live to them). A clue list held at a renamed id is not live: it is a copy of
+    """(renamed_ids.json's rows, the ids live to them). A clue list or book held at a renamed id is not live: it is a copy of
     the puzzle its row names (clues_only.fold_copies)."""
     import renamed_ids
     path = root / "tools" / "data" / "renamed_ids.json"
     rows = renamed_ids.read(path) if path.exists() else {}
-    return rows, ({p.stem for p in (root / "puzzles").glob("*/*/*.json")}
+    grids = renamed_ids.without_copies(list((root / "puzzles").glob("*/*/*.json")), rows)
+    return rows, ({p.stem for p in grids}
                   | {p.stem for p in (root / "clues_only").glob("*/*.json")} - rows.keys())
 
 
@@ -865,12 +870,13 @@ def printed(series, paper, today):
     """A daily counted by print date: archive_coverage's classes, then the
     blogs, the FT PDFs and Gale where they can deliver what the scans cannot."""
     led = Ledger(series, "print dates")
+    pageless = canberra_london_numbers.reprint_dates(series, page=False)
     for date, cls, _ed in archive_coverage.unfiled(paper, today):
         led.exists.add(date)
         if cls is None:
             led.filed.add(date)
         elif cls == "no-scan":
-            led.claim(date, *scanless(series, date))
+            led.claim(date, *(("none", "reprint-page-missing") if date in pageless else scanless(series, date)))
         else:
             led.claim(date, "trove" if cls == "canberra-reprint" else "archive.org", cls)
     by_number = archive_coverage.corpus(series)[1]
@@ -949,6 +955,22 @@ def claim_dated(led, source, dates, cause):
             return
 
 
+def claim_posts(ledgers, numbered, rows, held):
+    """Claim each blog post's (blog, series, number, dates, cause) for its gap.
+    A dated series' post whose number `held(series)` already lists claims
+    nothing: an undated post's dates are its own day and the next, so a filed
+    Tuesday's post would otherwise claim a missing Wednesday."""
+    have = {}
+    for blog, s, n, dates, cause in rows:
+        if s in ledgers:
+            if s not in have:
+                have[s] = held(s)
+            if n not in have[s]:
+                claim_dated(ledgers[s], blog, dates, cause)
+        elif s in numbered:
+            numbered[s][2].add((n, blog, cause))
+
+
 def build(today=None):
     return render(collect(today))
 
@@ -979,11 +1001,7 @@ def collect(today=None):
             if n is not None:
                 numbered[s][2].add((n, "gale", cls))
                 dated[s][n].add(date)
-    for blog, s, n, dates, cause in blog_rows():
-        if s in ledgers:
-            claim_dated(ledgers[s], blog, dates, cause)
-        elif s in numbered:
-            numbered[s][2].add((n, blog, cause))
+    claim_posts(ledgers, numbered, blog_rows(), held_numbers)
     import fetch_times_feed
     for s, n, date in fetch_times_feed.cached_numbers():
         if s in ledgers:

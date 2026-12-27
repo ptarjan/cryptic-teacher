@@ -27,10 +27,10 @@ def main():
   *) echo "gh: Forbidden (HTTP 403)" >&2; exit 1 ;;
 esac
 """)
-    os.environ.update(WAKE_SH=str(tmp / "wake.sh"), GH_BIN=str(tmp / "gh"),
+    os.environ.update(WAKE_SH=str(tmp / "wake.sh"), PATH=f"{tmp}{os.pathsep}{os.environ['PATH']}",
                       SECURITY_WATCH_STATE=str(tmp / "state.json"))
     import security_alert_watch as w
-    w.GH, w.STATE = str(tmp / "gh"), tmp / "state.json"
+    w.STATE = tmp / "state.json"
 
     def wakes():
         return calls.read_text().count("New GitHub security") if calls.exists() else 0

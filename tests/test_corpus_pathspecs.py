@@ -72,6 +72,22 @@ def stubbed(m, **names):
     mock.patch.multiple(m, **names).start()   # reindexed() stops it
 
 
+def independent_walk(m):
+    stubbed(m, http_get=lambda *a: "", parse=lambda *a: {"series": "independent", "number": 1, "id": "x-1"},
+            puzzle_path=lambda *a: PUZZLES / "none.json", file_puzzle=lambda *a: None, RERUNS_FROM="999999")
+    m.backfill(["260101"])
+
+
+def globeandmail_walk(m):
+    stubbed(m, fetch_date=lambda *a: True)
+    m.run_dates(["260101"], PUZZLES, False)
+
+
+def observer_walk(m):
+    stubbed(m, puzzle_path=lambda *a: PUZZLES / "none.json", fetch_number=lambda *a: True)
+    m.walk([1])
+
+
 def independent_day(m):
     stubbed(m, fetch_day=lambda *a, **k: True)
     m.one_date(["260101"])
@@ -95,10 +111,10 @@ def wayback_range(m):
 
 
 FILES_ONE = {
-    "independent": [lambda m: m.backfill([]), independent_day],
+    "independent": [independent_walk, independent_day],
     "telegraph": [telegraph_holes],
-    "globeandmail": [lambda m: m.run_dates([], PUZZLES, False)],
-    "observer": [lambda m: m.walk([]), observer_number],
+    "globeandmail": [globeandmail_walk],
+    "observer": [observer_walk, observer_number],
     "wayback": [wayback_range],
 }
 

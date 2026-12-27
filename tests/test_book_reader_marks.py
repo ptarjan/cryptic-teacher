@@ -1,0 +1,80 @@
+#!/usr/bin/env python3
+# What a book's scan does to a clue page's counts, numbers, headings and columns, and what
+# tools/parse_penguin_book.py puts back only where the page itself leaves one reading.
+#
+#     python3 tests/test_book_reader_marks.py
+#
+# Fixtures are synthetic, written in the layouts rather than copied from scans.
+import _path  # puts tools/ on sys.path
+import book_text
+import parse_penguin_book as ppb
+from _check import silent_noted_got_want as check, fails as failed
+
+
+def clue(count, number=None, text="some words"):
+    return {"number": number, "clue": text, "enumeration": count}
+
+
+def counts(clues):
+    return [c["enumeration"] for c in clues]
+
+
+# Counts broken over a line, or with a comma read as another mark.
+check("broken after its mark", ppb.mend_marks("ill at Ascot (4—\n5).\nNext"), "ill at Ascot (4—5).\nNext")
+check("two counts are two", ppb.mend_marks("fine (8\n5) more"), "fine (8\n5) more")
+check("slash", ppb.mend_marks("dealt with separately (9/4)"), "dealt with separately (9,4)")
+check("quote", ppb.mend_marks("dispersing files (4’ 1-4)"), "dispersing files (4,1-4)")
+check("a quote that is a figure's damage", ppb.mend_marks("necessity (2,45'5)"), "necessity (2,45'5)")
+check("letter after a count", ppb.restore_count("brute to disprove (5) é"), "brute to disprove (5)")
+
+# Numbers and cross-references.
+check("rule after a number", ppb.mend_marks("25 ~=—see 17dn"), "25 see 17dn")
+check("a blank is the clue's", ppb.mend_marks("21 ----- Khan (5)"), "21 ----- Khan (5)")
+check("a rule on the next line is not the number's", ppb.mend_marks("66\n=\now"), "66\n=\now")
+check("l before a direction", ppb.mend_marks("17, lac, 25ac Persons (3,4)"), "17, 1ac, 25ac Persons (3,4)")
+check("see l", ppb.mend_marks("9 Seel2\n8 See2l"), "9 See 12\n8 See 21")
+
+# Counts whose marks are gone: put back when the opposite light says so, else left.
+across = [clue("7"), clue("23,3"), clue("5"), clue("8"), clue("7")]
+down = [clue("5"), clue("5")]
+check("joined figures", (book_text.joined_counts(across, down), counts(across)), (1, ["7", "2,3,3", "5", "8", "7"]))
+across = [clue("7"), clue("23,3"), clue("5"), clue(None), clue("7")]
+check("no light to answer it", (book_text.joined_counts(across, down), counts(across)[1]), (0, "23,3"))
+across = [clue("7"), clue("23,3"), clue("5"), clue("9"), clue("7")]
+check("the opposite light differs", (book_text.joined_counts(across, down), counts(across)[1]), (0, "23,3"))
+across = [clue("7"), clue("3-23"), clue("5"), clue("8"), clue("7")]
+check("the count's own mark", (book_text.joined_counts(across, down), counts(across)[1]), (1, "3-2-3"))
+
+# Down heading lost: the one cut that makes a grid's lists, and none when two do.
+lens = [6, 8, 7, 5, 9, 5, 7, 8, 6] + [7, 7, 4, 4, 9, 9, 5, 5, 11]
+check("cut by shape", ppb.cut_by_shape([clue(str(n)) for n in lens]), 9)
+check("two cuts are none", ppb.cut_by_shape([clue("7")] * 20), None)
+check("a count missing is none", ppb.cut_by_shape([clue(str(n)) for n in lens[:-1]] + [clue(None)]), None)
+
+# Across heading lost over a whole list.
+page = ["The Daily", "cross", "Fluke blue and red (4)"] + [f"Another good clue here ({n})" for n in range(3, 11)]
+check("across lost", ppb.lost_across([*page, "Down", "More words (5)"]), 2)
+check("a flat list is no pair", ppb.lost_across(page), None)
+
+# Two columns read across the page.
+leaf = "\n".join(["17", "ACROSS DOWN", "1 Keeps coppers supplied (9) 2 Get better soldiers to give",
+                  "9 Detail to make a mite miserable (7) protection (7)", "10 Article about foreign 3 Source of cash (7)",
+                  "nobility (7) 4 Daring (4-4)"])
+check("columns parted", ppb.part_columns(leaf).split("\n"),
+      ["17", "ACROSS", "1 Keeps coppers supplied (9)", "9 Detail to make a mite miserable (7)", "10 Article about foreign",
+       "nobility (7)", "DOWN", "2 Get better soldiers to give", "protection (7)", "3 Source of cash (7)", "4 Daring (4-4)"])
+doubt = leaf.replace("9 Detail to make a mite miserable (7) protection (7)", "9 Detail to make a mite protection (7)")
+check("a line that parts two ways leaves the page", ppb.part_columns(doubt), doubt)
+
+# The page's noise at a list's end, and a clue there that only lost its count.
+across, down = [clue("7"), clue("5"), clue("7"), clue(None, text="aes |")], [clue("5"), clue("5")]
+ppb.drop_page_scrap(across, down)
+check("scrap dropped", len(across), 3)
+across = [clue("7"), clue("5"), clue(None, text="Paul")]
+ppb.drop_page_scrap(across, down)
+check("a light it needs stays", len(across), 3)
+
+# Marks inside a clue's words.
+check("backslash", book_text.mended("A\\little girl went home", "5"), "A little girl went home")
+check("bar", book_text.mended("Am|led to the river", "5"), "Am I led to the river")
+raise SystemExit(1 if failed else 0)

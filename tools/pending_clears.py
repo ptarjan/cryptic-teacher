@@ -27,6 +27,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+import gitio
 import json_merge
 from git_ancestry import is_ancestor
 
@@ -41,9 +42,8 @@ ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]*")   # never a flag: `--all` would cl
 
 def green_shas(repo, workflow):
     """Commits of master where `workflow` succeeded, newest run first."""
-    out = subprocess.run(["gh", "run", "list", "--workflow", workflow, "--branch", "master",
-                          "--status", "success", "--limit", str(RUNS), "--json", "headSha,event,conclusion"],
-                         cwd=repo, capture_output=True, text=True, timeout=TIMEOUT, check=False)
+    out = gitio.gh(["run", "list", "--workflow", workflow, "--branch", "master", "--status", "success", "--limit", str(RUNS),
+                    "--json", "headSha,event,conclusion"], cwd=repo, timeout=TIMEOUT)
     if out.returncode:
         raise RuntimeError(f"gh run list {workflow}: {out.stderr.strip()[:300]}")
     # A pull request's run tests a merge commit, not the head it is listed under.

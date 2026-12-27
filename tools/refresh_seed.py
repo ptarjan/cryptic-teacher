@@ -28,11 +28,13 @@ import tempfile
 import urllib.request
 from pathlib import Path
 
+import gitio
+
 TAG = "ci-cache-seeds"
 
 
 def api(*args):
-    out = subprocess.run(["gh", "api", *args], capture_output=True, text=True, check=True).stdout
+    out = gitio.gh(["api", *args], check=True).stdout
     return json.loads(out) if out.strip() else None
 
 

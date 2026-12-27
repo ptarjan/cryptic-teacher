@@ -723,7 +723,8 @@ def held_book_yields(a_id, b_id):
 
 
 def retire_held_yielded_books(write=True):
-    """Retire every held unsolved book file whose newspaper copy is also held with
+    """Point every held unsolved book file at its newspaper copy (retire_yielded_book:
+    a renamed_ids.json row, no file deleted) when that copy is also held with
     every answer on the same grid and shares 80% of its clues (check_not_copy's
     rule, which runs only when a newspaper puzzle is filed: a pair already held
     when later clue corrections raised their overlap past the line was never
@@ -732,6 +733,9 @@ def retire_held_yielded_books(write=True):
     false), and prints how many book files read by the clue index sit below 80%
     of a newspaper puzzle that is the same grid (OCR differences; reported, not
     retired). Only a book with exactly one such newspaper copy is retired."""
+    import renamed_ids
+    table = puzzle_paths.PUZZLE_DIR.parent / "tools" / "data" / "renamed_ids.json"
+    pointed = renamed_ids.read(table) if table.exists() else {}
     index = clue_index()
     out, near = [], []
     for path in puzzle_files("book"):
@@ -740,6 +744,8 @@ def retire_held_yielded_books(write=True):
             continue
         keys = clue_keys(read_puzzle_file(path))
         mates = {m[0] for m in index.matches(book, keys) if not is_book(m[0])}
+        if pointed.get(book) in mates:
+            continue   # pointed at its copy by an earlier run
         yielding = [(h[1], h[2]) for other in sorted(mates) if (h := held_book_yields(book, other))]
         if len(yielding) == 1:
             out.append((book, yielding[0][0], yielding[0][1]))
@@ -760,29 +766,21 @@ def retire_held_yielded_books(write=True):
 
 
 def retire_yielded_book(book, path, new_id):
-    """Take the held file `path` of unsolved book `book` (unsolved_book_yields)
-    out of the corpus for `new_id`, the newspaper copy just filed: its file and
-    shim go, its clue-index entry goes, its table rows (tools/puzzle_rows.py)
-    move to `new_id` (its book_twins pair dropped: the book file is gone), and
-    tools/data/renamed_ids.json maps `book` to `new_id`, so a link to the book's
-    page lands on the newspaper puzzle."""
-    import book_twins
-    import puzzle_rows
+    """Point unsolved book `book` (unsolved_book_yields, held at `path`) at `new_id`, the newspaper copy held with
+    every answer: tools/data/renamed_ids.json maps `book` to it, as clues_only.fold_copies does for a clue list. A
+    puzzle once fetched is never deleted: the book's own file, its table rows and its book_twins pair all stay, being
+    what the book printed. Its clue-index entry goes, so the copy is not judged against the newspaper puzzle again.
+    Returns whether the row was not there yet."""
     import renamed_ids
-    root = puzzle_paths.PUZZLE_DIR.parent
-    twins = book_twins.read(root)
-    if book in twins:
-        from json_merge import dump_lines
-        twins.pop(book)
-        book_twins.path(root).write_text(dump_lines(twins), encoding="utf-8")
-    puzzle_rows.retire(book, new_id, root=root)
-    path.unlink(missing_ok=True)
-    puzzle_paths.shim_path(path).unlink(missing_ok=True)
     if _CLUE_INDEX is not None and _CLUE_INDEX_DIR == puzzle_paths.PUZZLE_DIR:
         _CLUE_INDEX.discard(book)
-    m = root / "tools" / "data" / "renamed_ids.json"
+    m = puzzle_paths.PUZZLE_DIR.parent / "tools" / "data" / "renamed_ids.json"
     m.parent.mkdir(parents=True, exist_ok=True)
-    renamed_ids.write({**(renamed_ids.read(m) if m.exists() else {}), book: new_id}, m)
+    rows = renamed_ids.read(m) if m.exists() else {}
+    if rows.get(book) == new_id:
+        return False
+    renamed_ids.write({**rows, book: new_id}, m)
+    return True
 
 
 def check_not_copy(puzzle, record=True):

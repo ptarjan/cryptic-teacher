@@ -148,7 +148,7 @@ SPECK_COUNT_RE = re.compile(r"\((\d{1,2}(?:\s*" + COUNT_MARK + r"\s*\d{1,2})*)[A
 # ag", "(8); te", "(6) 3"). Cut off, the count closes the clue; kept, the clue
 # runs on into the next one and a light is lost.
 STRAY_AFTER_COUNT_RE = re.compile(
-    r"^(.*?\(\d{1,2}(?:\s*" + COUNT_MARK + r"\s*\d{1,2})*\))(?=[\s.,;:%|*_'\"-]*[A-Za-z0-9]{0,2}$)[\s.,;:%|*_'\"-]*[A-Za-z0-9]{0,2}$")
+    r"^(.*?\(\d{1,2}(?:\s*" + COUNT_MARK + r"\s*\d{1,2})*\))(?=[\s.,;:%|*_'\"-]*\w{0,2}$)[\s.,;:%|*_'\"-]*\w{0,2}$")
 # Two clues OCR'd onto one line: an enumeration, then the next clue's number.
 # The line is cut after the enumeration so each clue closes its own chunk.
 RUN_ON_RE = re.compile(r"(?<=\))[.]?\s+(?=\d{1,2}\s+[A-Z‘“\"'])")
@@ -248,11 +248,126 @@ def restore_edges(line: str) -> str:
     return line
 
 
+# A count the line's end broke after or before one of its marks ("(4-" / "5)"):
+# read line by line, the first half is dropped and the second is the whole count.
+BROKEN_LINE_COUNT_RE = re.compile(
+    r"\((\d{1,2}(?:[ ]*[,\-–—.;][ ]*\d{1,2})*)[ ]*(?:([,\-–—.;])\s*\n\s*|\n\s*([,\-–—.;])[ ]*)"
+    r"(\d{1,2}(?:[ ]*[,\-–—.;][ ]*\d{1,2})*)[ ]*\)")
+# A count ending its line whose commas were read as other marks ("(9/4)",
+# "(4:3)", "(4’ 1-4)").
+ODD_MARK_COUNT_RE = re.compile(
+    r"\((\d{1,2}(?:\s*[,\-–—.;:/’‘'*]+\s*\d{1,2})+)\s*\)(?=[^\w()]{0,4}$)", re.MULTILINE)
+# Marks between a clue number and its words that hold a rule's or a speck's
+# glyph beside a dash ("25 ~=—see 17dn", "14 —_ Rotten ten years"). Dashes
+# alone are left: a clue may open on a blank ("21 ----- Khan").
+RULE_AFTER_NUMBER_RE = re.compile(
+    r"^(\d{1,2}(?:[ ]*[,&][ ]*\d{1,2})*)\.?[ ]*[—–\-]*[~_=«»•][~_=«»•*—–\-]*[ ]*(?=[A-Za-z“‘\"(])", re.MULTILINE)
+# The figure 1 read as l before a direction ("17, lac, 25ac", "see lac").
+ONE_AS_L_RE = re.compile(r"(\d\s*,\s*|\bsee\s+)l(?=\s?(?:ac|dn|across|down)\b)", re.IGNORECASE)
+# A lone cross-reference whose figures the OCR closed up or read as l ("9 Seel2", "8 See2l").
+SEE_AS_L_RE = re.compile(r"^((?:\d{1,2}\s+)?[Ss]ee)\s*([\dl]{1,2})[ ]*$", re.MULTILINE)
+
+
+# The rule of the page before a clue that lost its number, or its number 11,
+# read as a lone small i ("i Master copy of a client's order"): no word, since
+# a clue's own I is a capital.
+SMALL_I_OPENS_RE = re.compile(r"^i[ ]+(?=[A-Z“‘])", re.MULTILINE)
+
+
+def mend_marks(leaf: str) -> str:
+    """`leaf` with the slips of its counts, numbers and cross-references that
+    only have one reading put right before the shared pipeline reads it."""
+    leaf = BROKEN_LINE_COUNT_RE.sub(lambda m: f"({m[1]}{m[2] or m[3]}{m[4]})", leaf)
+    leaf = ODD_MARK_COUNT_RE.sub(clue_text.count_marks_as_commas, leaf)
+    leaf = RULE_AFTER_NUMBER_RE.sub(r"\1 ", leaf)
+    leaf = SMALL_I_OPENS_RE.sub("", leaf)
+    leaf = ONE_AS_L_RE.sub(r"\g<1>1", leaf)
+    return SEE_AS_L_RE.sub(lambda m: f"{m[1]} {clue_text.ones_from_l(m[2])}", leaf)
+
+
+#: Both headings on one line: the two lists set in columns side by side.
+BOTH_HEADINGS_RE = re.compile(r"^\W*ACROSS\W+DOWN\W*$", re.IGNORECASE)
+COLUMN_OPENS_RE = re.compile(r"^[^\w(“‘\"]*(\d{1,2})((?:\s*[&,]\s*\d{1,2})*)[\s.,/’'\-]*(?=[A-Z“‘\"(|])")
+COLUMN_NUMBER_RE = re.compile(r"(?<=\s)[_\-]?(\d{1,2})[\s.,\-]*(?=[A-Z“‘\"|])")
+MID_COUNT_RE = re.compile(r"\(\d{1,2}(?:\s*[,\-–—.;]\s*\d{1,2})*\)[.,]?(?=\s+\S)")
+#: The most a clue number stands above the one before it in its list.
+NUMBER_STEP = 9
+
+
+def part_columns(leaf: str) -> str:
+    """A leaf whose two columns the OCR read across the page, line by line
+    under one "ACROSS DOWN" line, with each line parted between the lists;
+    any other leaf, and one with a line that could be parted two ways, as it was.
+
+    The break of a line is proved, never judged: it is where the Down list's
+    next number stands, or after the count that closes the Across clue left
+    open. A line with neither is whole one column's, and only when the other
+    has no clue open."""
+    lines = leaf.split("\n")
+    head = next((i for i, ln in enumerate(lines) if BOTH_HEADINGS_RE.match(ln)), None)
+    if head is None:
+        return leaf
+    cols = ([], [])
+    last, is_open = [0, 0], [False, False]
+
+    def add(side, text, number=None):
+        text = restore_count(text.strip())
+        cols[side].append(text)
+        if number is not None:
+            last[side] = number
+        is_open[side] = not (ENUMERATION_RE.search(text) or SEE_REFERENCE_RE.match(text))
+
+    def follows(side, number):
+        return last[side] < number <= last[side] + NUMBER_STEP
+
+    for line in lines[head + 1:]:
+        line = re.sub(r"(?<=\d)[}\]]", ")", line.strip())
+        if not line or is_garbage_line(line):
+            continue
+        opens = COLUMN_OPENS_RE.match(line)
+        number = int(opens.group(1)) if opens else None
+        if number is not None and not is_open[0] and follows(0, number):
+            side = 0
+        elif number is not None and not is_open[1] and not is_open[0] and follows(1, number):
+            add(1, f"{number}{opens.group(2)} {line[opens.end():]}", number)
+            continue
+        elif is_open[0]:
+            side, number = 0, None
+        elif is_open[1]:
+            add(1, line)
+            continue
+        else:
+            return leaf
+        if number is not None:
+            label = f"{number}{opens.group(2)} "
+            line = label + line[opens.end():]
+        start = len(label) if number is not None else 0
+        cut = next((m for m in COLUMN_NUMBER_RE.finditer(line, start) if follows(1, int(m.group(1)))), None)
+        if cut and not is_open[1]:
+            add(0, line[:cut.start()], number)
+            add(1, f"{cut.group(1)} {line[cut.end():]}", int(cut.group(1)))
+            continue
+        if cut:
+            return leaf   # the Down clue left open never closed
+        if (count := MID_COUNT_RE.search(line, start)):
+            add(0, line[:count.end()], number)
+            rest = line[count.end():].strip()
+            if is_open[1]:
+                add(1, rest)
+            elif re.search(r"\w{3}", rest):
+                return leaf
+            continue
+        if is_open[1]:
+            return leaf   # both open and nothing on the line to part it by
+        add(0, line, number)
+    return "\n".join([*lines[:head], "ACROSS", *cols[0], "DOWN", *cols[1]])
+
+
 def tidy_leaf(leaf: str) -> str:
     """A clue leaf through clue_text.tidy_ocr_clues, the pipeline every OCR
     reader shares: running_head, because a book's leaf is known to hold its
     "Cryptic Across" / "| DOWN" heads, and a continuation line is never one."""
-    tidied = clue_text.tidy_ocr_clues(leaf, running_head=True)
+    tidied = clue_text.tidy_ocr_clues(part_columns(mend_marks(leaf)), running_head=True)
     # Its "? " marks a clue whose number the print lost: here no number, not a
     # word, and off the line so a lone "See 19" still reads as a cross-reference.
     tidied = re.sub(r"(?m)^\?\s+", "", tidied)
@@ -484,12 +599,35 @@ def find_content_start(lines: list[str]) -> tuple[int, str]:
             return j + 1, "jigsaw"
     if (head := jigsaw_heading(lines)) is not None:
         return head[1], "jigsaw"
+    if (at := lost_across(lines)) is not None:
+        return at, "across_down"
     if (at := numbering_restarts(lines)) is not None:
         return at, "headingless"
     for i, line in enumerate(lines):
         if ENUMERATION_RE.search(line.strip()):
             return i, "jigsaw"
     return len(lines), "unparsed"
+
+
+#: No 15x15's clue number is higher.
+MAX_NUMBER = 40
+#: Fewer counts than this above a Down heading are no Across list.
+MIN_LIST = 8
+
+
+def lost_across(lines: list[str]) -> int | None:
+    """The index of the first clue line of a page that prints a Down heading
+    under a whole list whose own Across heading the OCR lost or cut ("cross"),
+    else None. What stands above the first clue is the running head and specks:
+    one or two words, no count."""
+    down = next((i for i, ln in enumerate(lines) if clue_text.tolerant_heading(ln) == "DOWN"), None)
+    if down is None or sum(bool(ENUMERATION_RE.search(ln.strip())) for ln in lines[:down]) < MIN_LIST:
+        return None
+    for i, line in enumerate(lines[:down]):
+        words = [w for w in re.findall(r"[A-Za-z]{2,}", line) if ocr_clues.is_word(w.lower())]
+        if ENUMERATION_RE.search(line.strip()) or len(words) >= 3:
+            return i
+    return None
 
 
 # "42  Perimetrical  Jigsaw", "30  Alphabetical  Jigsaw  (of  a  sort)": the
@@ -750,6 +888,8 @@ def _opening_number(line: str) -> int | None:
     """The clue number a line opens with ("21 Approve of ...": 21), the first
     of a linked group's, or None."""
     m = LEADING_NUMBER_RE.match(line)
+    if not m and (linked := book_text.linked_label(line)):
+        return int(linked[0].split(",")[0])
     return int(re.match(r"\d+", m.group(1)).group()) if m else None
 
 
@@ -949,6 +1089,47 @@ def down_restart(clues: list[dict]) -> int | None:
     return best[1] if best else None
 
 
+def _lengths(clues: list[dict]) -> list[int | None]:
+    return [clue_text.count_total(c["enumeration"]) or None for c in clues]
+
+
+def cut_by_shape(clues: list[dict]) -> int | None:
+    """Where the Down list starts in one run of clues with neither its heading
+    nor the numbers to say so (down_restart): the only cut that leaves a
+    symmetric grid's across and down lengths and each list's numbers rising.
+    None when any count is missing, or no cut or several do."""
+    import clues_only
+    if None in _lengths([c for c in clues if not SEE_REFERENCE_RE.match(c["clue"])]):
+        return None
+
+    def rises(part):
+        numbers = [n for c in part if (n := _first_number(c)) is not None]
+        return all(a < b for a, b in itertools.pairwise(numbers))
+    fits = [k for k in range(MIN_LIST, len(clues) - MIN_LIST + 1)
+            if clues_only.implausible_lengths(_lengths(clues[:k]), _lengths(clues[k:])) is None
+            and rises(clues[:k]) and rises(clues[k:])]
+    return fits[0] if len(fits) == 1 else None
+
+
+def drop_page_scrap(across: list[dict], down: list[dict]) -> None:
+    """Drop, in place, a list's last chunk when it is the page's noise ("aes",
+    "eo 20 Aire One"): no number and no count, four words at most, none of
+    five letters that anyone knows, and the lists are a symmetric grid's
+    without it. A clue that lost its count is a light, and dropping it would
+    leave its opposite unpaired."""
+    import clues_only
+    for clues in (across, down):
+        if not clues or clues[-1]["number"] or clues[-1]["enumeration"]:
+            continue
+        words = re.findall(r"[A-Za-z]+", clues[-1]["clue"])
+        if SEE_REFERENCE_RE.match(clues[-1]["clue"]) or len(words) > 4 \
+                or any(len(w) >= 5 and ocr_clues.is_word(w.lower()) for w in words):
+            continue
+        scrap = clues.pop()
+        if clues_only.implausible_lengths(_lengths(across), _lengths(down)) is not None:
+            clues.append(scrap)
+
+
 def build_puzzle(seq_number: int, clue_leaf_idx: int, trailing_idxs: list[int],
                   leaves: list[str], section: str | None = None) -> dict:
     raw_lines = tidy_leaf(leaves[clue_leaf_idx]).split("\n")
@@ -978,6 +1159,18 @@ def build_puzzle(seq_number: int, clue_leaf_idx: int, trailing_idxs: list[int],
         cut = None if down else down_restart(across)
         if cut is not None:
             across, down = across[:cut], across[cut:]
+        elif not down or not across:
+            # One run of clues, under both headings or under one, and no
+            # numbers that restart; a clue or two of the Down list may stand on
+            # the next page.
+            run = across or down
+            last = max((n for c in run if (n := _first_number(c)) is not None), default=0)
+            more = [c for i in trailing_idxs[:1] for c in numbered_clues(tidy_leaf(leaves[i]).split("\n"))
+                    if c["enumeration"] and (_first_number(c) or 0) <= max(last, MAX_NUMBER)]
+            for whole in ([run + more] if more else []) + [run]:
+                if (cut := cut_by_shape(whole)) is not None:
+                    across, down = whole[:cut], whole[cut:]
+                    break
         rest = trailing_idxs
         if not down:
             # The Down list on a page of its own, after this one.
@@ -987,7 +1180,8 @@ def build_puzzle(seq_number: int, clue_leaf_idx: int, trailing_idxs: list[int],
                     rest = trailing_idxs[k + 1:]
                     break
         if down:
-            down += continued_down(down, rest, leaves)
+            down += [c for c in continued_down(down, rest, leaves) if c not in down]
+        drop_page_scrap(across, down)
         split_merged(across, down)
         book_text.joined_counts(across, down)
         record["across"], record["down"] = across, down
@@ -1105,7 +1299,7 @@ def continued_down(down: list[dict], trailing_idxs: list[int],
         unnumbered = []
         for chunk in chunks:
             clue = parse_clue_chunk(chunk)
-            n = _number(clue)
+            n = _first_number(clue)   # "22,6 Where ...": a linked group stands at its first
             if n is None:
                 if clue["enumeration"] and last is not None and found is not None:
                     unnumbered.append(clue)
@@ -1135,9 +1329,6 @@ def down_page_lines(leaf: str) -> list[str] | None:
         if ENUMERATION_RE.search(line.strip()):
             return None
     return None
-
-
-BOTH_HEADINGS_RE = re.compile(r"^\W*ACROSS\W+DOWN\W*$", re.IGNORECASE)
 
 
 def is_continuation_leaf(leaf: str) -> bool:

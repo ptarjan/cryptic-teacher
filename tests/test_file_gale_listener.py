@@ -789,4 +789,30 @@ check("a bar leaving a lone cell under a run of 4 is stray", True,
 check("a bar between a run of 2 and a run of 3 is the paper's", None,
       f.stray_bar(["..#", "b.#", "..#", "..#", "..#"]))
 check("a grid with no block has no stray bar", None, f.stray_bar(["b.", ".."]))
+# The lenient join lays a blank on every light unread, so a Times page's own cut joined however little it read (No 3207:
+# 1 of 53, its other cut 42): the cut with words on the most lights joins, the others' words on the lights it lacks.
+sq = ["...."] * 4
+lit = {f"{n}-{d}": {"text": f"Words {n} {d}", "enumeration": str(len(c))} for (n, d), c in f.rg.light_cells(sq).items()}
+few = {lid: lit[lid] for lid in list(lit)[:1]}
+most = {lid: lit[lid] for lid in list(lit)[1:-1]}
+sq_grid = {"grid": {"rows": sq, "sides": {}, "thin": 1.0},
+           "fit": {"rows": sq, "exact": True, "printed": [], "disagree": [], "numbering": "plain"}}
+two_cuts = {"number": 3207, "name": "x", "date": "1993-06-26", "source": {"url": "u"}, "clues": few,
+            "verdict": {"cut": 0}, "alternatives": [{"cut": 1, "clues": most}]}
+p, v, _ = f.join(two_cuts, [sq_grid], [], read_letters)
+check("the fullest cut joins, with the other's words", (len(lit) - 1, 0),
+      (sum(1 for e in p["entries"] if e["clue"].get("text")), v["alternative"][list(few)[0]]))
+check("a reading no other cut adds to is left as it is (mirror)", [],
+      f.fullest({**two_cuts, "clues": {**most, **few}, "alternatives": [{"cut": 1, "clues": few}]}, [sq_grid]))
+check("a blocked grid is no Listener's to choose a cut by", [], f.fullest(two_cuts, [
+    {**sq_grid, "fit": {**sq_grid["fit"], "rows": ["....", ".#.#", "....", ".#.#"]}}]))
+# The gap reader's columns off a Times page are the Listener's cuts', not the whole page's.
+import pathlib as _pl
+saved = f.gi.images, f.gl.times_blocks, f.gl.read_page, f.gl.image_key
+f.gi.images, f.gl.image_key = lambda p: [("whole", None)], lambda img: "k"
+f.gl.times_blocks = lambda img, key: [("cut", "c")]
+f.gl.read_page = lambda img, key, lengths=None, keep=None: (keep.update(page=[1]), ({}, {"1-across": 1}))[1]
+check("gap_pages cuts a Times page, and takes a magazine page whole", (["cut"], ["whole"]),
+      tuple([img for img, _, _ in f.gap_pages([_pl.Path(q)])] for q in ("Listener/Times/Fetched/a.pdf", "Listener/Fetched/b.pdf")))
+f.gi.images, f.gl.times_blocks, f.gl.read_page, f.gl.image_key = saved
 sys.exit(1 if fails else 0)

@@ -79,7 +79,18 @@ try:
     # The CLI: the map, and the ids whose number has no reading.
     assert c.main(["--cache", str(cache), "--source", str(src)]) == 0
     assert set(c.load(cache / "london_numbers.json")) == {"1", "2", "3", "4", "5", "7"}
-    print("ok   canberra_london_numbers: match, bracket, refusals, dates, map")
+
+    # The Guardian puzzles not held that Canberra printed, by their own dates: one on a day with no page is told apart.
+    kept = c.GUARDIANS
+    c.GUARDIANS = cache / "guardian_numbers.json"
+    assert c.reprint_dates("cryptic") == set()
+    c.GUARDIANS.write_text(json.dumps({"1982-06-25": {"number": 12963, "guardianDates": ["1971-06-18"]},
+                                       "1982-07-21": {"number": 12985, "guardianDates": ["1971-07-14"]},
+                                       "1982-07-22": {"number": 12986, "guardianDates": []}}))
+    assert c.reprint_dates("cryptic") == {"1971-06-18"}
+    assert c.reprint_dates("cryptic", page=False) == {"1971-07-14"} and c.reprint_dates("ftcryptic") == set()
+    c.GUARDIANS = kept
+    print("ok   canberra_london_numbers: match, bracket, refusals, dates, map, Guardians not held")
 
     r = subprocess.run([sys.executable, "tools/canberra_london_numbers.py", "--cache", str(cache),
                         "--source", str(src), "--ids", "scanless"], capture_output=True, text=True)

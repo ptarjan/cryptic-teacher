@@ -10,6 +10,7 @@ import _path  # puts tools/ on sys.path
 from _check import report, wrong
 import _planner  # reads none of the live lists, and no fixture counts as recent
 import prereset_plan as pp
+import transcripts
 
 def tree_self_test():
     """The burn's CPU is every process under the topmost prereset_backfill.sh,
@@ -57,9 +58,9 @@ def spend_self_test():
         (burn / "s1" / "tool-results").mkdir()
         (burn / "s1" / "tool-results" / "skipped.jsonl").write_text(
             rec(start + 3100, "/home", "t1", 999999) + "\n")
-        found = sorted(p.relative_to(tmp).as_posix() for p in pp.transcript_files(tmp))
+        found = sorted(p.relative_to(tmp).as_posix() for p in transcripts.files(tmp))
         if wrong(found != ["-bridge/a.jsonl", "-burn/s1.jsonl", "-burn/s1/subagents/x.jsonl"]):
-            print(f"FAIL transcript_files = {found}", file=sys.stderr)
+            print(f"FAIL transcripts.files = {found}", file=sys.stderr)
         other, mine, hours = pp.transcript_spend(tmp, "/burn", start, end)
         # An output token weighs its list price over token_prices.WEIGHT_UNIT: Opus 5.5 $20 -> 4, Haiku 4.5 $5 -> 1.
         # bridge: (100 + 200) x 4 + 500 haiku x 1; burn: 400 x 4 over 0.5h

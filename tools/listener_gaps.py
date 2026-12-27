@@ -275,7 +275,9 @@ def clues_in(lines):
     if sum(bool(al.LINE_CLUE.match(ln)) for ln in lines) < 3:
         lines = parenthesised(lines)
     for ln in lines:
-        m = al.LINE_CLUE.match(ln)
+        # A count set on a line of its own with a word in it, "(8, hyphen)" (No 2226's 17 across), is the clue's end,
+        # not a clue numbered 8: so read, it ended the column and lost every clue under it.
+        m = None if COUNT.fullmatch(ln) else al.LINE_CLUE.match(ln)
         if m and int(m.group(1)) > last:
             last = int(m.group(1))
             rows.append([m.group(1), m.group(2)])

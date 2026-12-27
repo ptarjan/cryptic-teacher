@@ -198,7 +198,8 @@ def image_day(name):
 
 
 MONTHS_SHORT = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
-DVI_KEPT = 48
+#: Issues' viewer data kept (issue): a row asks for its own day's and a few weeks' either side.
+DVI_KEPT = 12
 
 
 def true_day(dvi):
@@ -929,7 +930,10 @@ def page_guess(prod, day, dvis, docs=None):
 #: Telegraph's weekdays go by page_guess, whose pages are downloaded and checked.
 PREVIEW_PRODUCTS = ("FTHA", "INDA", "STHA", "TGRH", "LSNR")
 #: The kinds of row previewed too: a barred grid passes the same check (6 of 6 Listener pages of 1937-80, 2026-12-26).
-PREVIEW_KINDS = (("STHA", MEPHISTO_KIND), ("TTDA", LISTENER_KIND))
+#: Not the Sunday Times' Mephisto: none on the previews of 6 of its 301 unlisted dates (1957-2000).
+PREVIEW_KINDS = (("TTDA", LISTENER_KIND),)
+#: The rows of another puzzle the same issue prints, whose known page is not previewed for this one.
+OTHER_PUZZLES = (("STHA", MEPHISTO_KIND), ("TTDA", LISTENER_KIND))
 PREVIEWS = 12
 
 
@@ -943,10 +947,10 @@ def previewed(prod, day, kind=None):
 def preview_pages(prod, day, last, docs, kind=None):
     """The pages of an issue of `last` pages to preview for its crossword, likeliest first: the neighbouring weeks'
     (near_pages), then those round them, nearest first. Not the page known for the paper's other puzzle that day (a
-    PREVIEW_KINDS row's main cryptic, and the other way about)."""
+    OTHER_PUZZLES row's main cryptic, and the other way about)."""
     row = f"{prod}/{kind}" if kind else prod
     near = near_pages(row, day, docs) or near_pages(row, day, docs, 52)
-    others = [f"{prod}/{day}"] if kind else [f"{p}/{k}/{day}" for p, k in PREVIEW_KINDS if p == prod]
+    others = [f"{prod}/{day}"] if kind else [f"{p}/{k}/{day}" for p, k in OTHER_PUZZLES if p == prod]
     taken = {(docs.get(k) or {}).get("page") for k in others}
     pages = near + [p + sign * k for k in range(1, NEIGHBOURS + 1) for p in near for sign in (-1, 1)]
     return [p for p in dict.fromkeys(pages) if 0 < p <= last and p not in taken][:PREVIEWS]

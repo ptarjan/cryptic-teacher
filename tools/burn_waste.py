@@ -46,6 +46,7 @@ import sys
 import annotate_audit as audit
 import token_prices
 import cloud_burn
+import transcripts
 import turn_cost
 
 SAMPLE = 300
@@ -93,61 +94,53 @@ def read_facts(path):
     active = t0 = t1 = 0.0
     errs = collections.defaultdict(int)
     try:
-        fh = open(path, "rb")
+        recs = transcripts.records(path)
     except OSError:
         return None
-    with fh:
-        for raw in fh:
-            try:
-                rec = json.loads(raw)
-            except ValueError:
-                continue
-            if not rec.get("timestamp"):
-                continue
-            now = audit.parse_ts(rec["timestamp"]).timestamp()
-            t0 = t0 or now
-            t1 = now
-            if prev is not None and now > prev:
-                active += min(now - prev, IDLE_GAP_S)
-            msg = rec.get("message") or {}
-            if rec.get("type") == "assistant":
-                model = msg.get("model") or model
-                mid = msg.get("id") or rec.get("uuid")
-                t = turns.setdefault(mid, {"usage": None, "tools": 0, "wall_s": 0.0, "refused": 0, "key_usd": 0.0, "keys": 0, "model": model})
-                t["usage"] = msg.get("usage") or t["usage"]
-                t["model"] = model
-                t["wall_s"] += min(max(now - prev, 0.0), IDLE_GAP_S) if prev is not None else 0.0
-                for b in msg.get("content") or []:
-                    if isinstance(b, dict) and b.get("type") == "tool_use":
-                        t["tools"] += 1
-                        inp = b.get("input") or {}
-                        cmd = inp.get("command") or inp.get("file_path") or ""
-                        calls[b.get("id")] = (b.get("name"), cmd, mid)
-                        if b.get("name") == "Bash" and "annotate_check" in cmd and "annotate_bag" not in cmd:
-                            check_ids.add(b.get("id"))
-                        if b.get("name") == "Write" and audit.WRITE_ANN.search(cmd):
-                            body = str(inp.get("content") or "")
-                            try:
-                                keys = _key_count(json.loads(body))
-                            except ValueError:
-                                keys = 0
-                            t["keys"] += keys
-                            p = token_prices.price(model)
-                            if p:
-                                t["key_usd"] += keys * KEY_TOKENS * p[1] / 1e6
-            elif rec.get("type") == "user":
-                content = msg.get("content")
-                for b in content if isinstance(content, list) else []:
-                    if isinstance(b, dict) and b.get("type") == "tool_result" and first_check is None \
-                            and b.get("tool_use_id") in check_ids:
-                        first_check = audit.text_of(b.get("content"))
-                    if isinstance(b, dict) and b.get("type") == "tool_result" and b.get("is_error") and b.get("tool_use_id") in calls:
-                        tool, cmd, mid = calls[b["tool_use_id"]]
-                        kind = audit.tool_error_kind(tool, cmd, audit.text_of(b.get("content")))
-                        if kind in REFUSED_KINDS:
-                            turns[mid]["refused"] += 1
-                            errs[kind] += 1
-            prev = now
+    for rec in recs:
+        if not rec.get("timestamp"):
+            continue
+        now = audit.parse_ts(rec["timestamp"]).timestamp()
+        t0 = t0 or now
+        t1 = now
+        if prev is not None and now > prev:
+            active += min(now - prev, IDLE_GAP_S)
+        msg = rec.get("message") or {}
+        if rec.get("type") == "assistant":
+            model = msg.get("model") or model
+            mid = transcripts.turn_id(rec)
+            t = turns.setdefault(mid, {"usage": None, "tools": 0, "wall_s": 0.0, "refused": 0, "key_usd": 0.0, "keys": 0, "model": model})
+            t["usage"] = msg.get("usage") or t["usage"]
+            t["model"] = model
+            t["wall_s"] += min(max(now - prev, 0.0), IDLE_GAP_S) if prev is not None else 0.0
+            for b in transcripts.blocks(rec, "tool_use"):
+                t["tools"] += 1
+                inp = b.get("input") or {}
+                cmd = inp.get("command") or inp.get("file_path") or ""
+                calls[b.get("id")] = (b.get("name"), cmd, mid)
+                if b.get("name") == "Bash" and "annotate_check" in cmd and "annotate_bag" not in cmd:
+                    check_ids.add(b.get("id"))
+                if b.get("name") == "Write" and audit.WRITE_ANN.search(cmd):
+                    body = str(inp.get("content") or "")
+                    try:
+                        keys = _key_count(json.loads(body))
+                    except ValueError:
+                        keys = 0
+                    t["keys"] += keys
+                    p = token_prices.price(model)
+                    if p:
+                        t["key_usd"] += keys * KEY_TOKENS * p[1] / 1e6
+        elif rec.get("type") == "user":
+            for b in transcripts.blocks(rec, "tool_result"):
+                if first_check is None and b.get("tool_use_id") in check_ids:
+                    first_check = audit.text_of(b.get("content"))
+                if b.get("is_error") and b.get("tool_use_id") in calls:
+                    tool, cmd, mid = calls[b["tool_use_id"]]
+                    kind = audit.tool_error_kind(tool, cmd, audit.text_of(b.get("content")))
+                    if kind in REFUSED_KINDS:
+                        turns[mid]["refused"] += 1
+                        errs[kind] += 1
+        prev = now
     out = []
     for t in turns.values():
         cost = token_prices.cost(t["model"], t["usage"]) if t["usage"] else None
@@ -160,7 +153,7 @@ def sample_paths(start, end, n, seed):
     """(sampled paths, files modified in the window): the sample is seeded, so the same day reads the same files."""
     lo, hi = start.timestamp(), end.timestamp()
     found = []
-    for p in turn_cost.CLAUDE_DIR.glob("projects/*cryptic*/*.jsonl"):
+    for p in transcripts.files(turn_cost.CLAUDE_DIR / "projects", project="*cryptic*"):
         try:
             if lo <= p.stat().st_mtime <= hi:
                 found.append(p)

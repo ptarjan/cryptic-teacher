@@ -110,6 +110,7 @@ import mem_pressure
 import provenance
 import series
 import token_prices
+import transcripts
 import wake_room
 import weekly_usage
 
@@ -856,30 +857,18 @@ def same_tree(cwd, burn_cwd):
     return cwd == burn_cwd or (len(a) == 2 and a == b)
 
 
-# Directories under a project that hold no transcripts: a session's tool outputs, thousands of
-# files each. `glob("**/*.jsonl")` walked them all every call (~110 MB of directory reads a
-# minute, the page cache dropped under it); skipping them finds the same .jsonl files.
-NO_TRANSCRIPTS = frozenset({"tool-results", "memory", "node_modules", ".git"})
+def _spends(raw):
+    """Whether a transcript line (bytes) is one to count. One that str.splitlines cuts (a U+2028 in it) never was
+    (_tail), and is not here either: the planner's output does not move."""
+    return b'"usage"' in raw and len(raw.decode(errors="replace").splitlines()) == 1
 
 
-def transcript_files(projects):
-    """Every .jsonl under projects, the tree walked without the NO_TRANSCRIPTS directories."""
-    stack = [str(projects)]
-    while stack:
-        try:
-            with os.scandir(stack.pop()) as it:
-                entries = list(it)
-        except OSError:
-            continue
-        for e in entries:
-            try:
-                if e.is_dir(follow_symlinks=False):
-                    if e.name not in NO_TRANSCRIPTS:
-                        stack.append(e.path)
-                elif e.name.endswith(".jsonl"):
-                    yield Path(e.path)
-            except OSError:
-                continue
+def _since(path, start):
+    """The records with a usage of a transcript from about `start` on (_tail)."""
+    for line in _tail(path, start):
+        if '"usage"' in line:
+            with contextlib.suppress(ValueError):
+                yield json.loads(line)
 
 
 def transcript_spend(projects, burn_cwd, start, end):
@@ -913,55 +902,39 @@ def transcript_marks(projects, burn_cwd, start, end):
     cache["prices"] = token_prices.STAMP
     files = cache.setdefault("files", {})
     seen, dirty = set(), False
-    for path in transcript_files(projects):
+    for path in transcripts.files(projects):
         try:
             st = path.stat()
             if st.st_mtime < start:
                 continue
             key = str(path)
             ent = files.get(key)
-            # A replaced file (tools/transcript_prune.py cuts images out) is another inode:
-            # the offset read so far means nothing in it.
-            if ent and ent.get("ino") == st.st_ino and ent["off"] <= st.st_size:
-                if ent["off"] == st.st_size:
-                    lines, off = [], ent["off"]
-                else:
-                    with open(path, "rb") as fh:
-                        fh.seek(ent["off"])
-                        data = fh.read(st.st_size - ent["off"])
-                    cut = data.rfind(b"\n") + 1
-                    lines, off = data[:cut].decode(errors="replace").splitlines(), ent["off"] + cut
-                recs = ent["recs"]
+            tail = transcripts.Tail(ent.get("ino"), ent["off"]) if ent else transcripts.Tail()
+            if ent and not tail.moved(st):
+                fresh, recs = tail.records(path, _spends), ent["recs"]
             else:
-                lines = _tail(path, start)
-                off = st.st_size
-                recs = []
+                fresh, recs = _since(path, start), []
+                tail.off = st.st_size
         except OSError:
             continue
         seen.add(key)
         new = []
         try:
-            for line in lines:
-                if '"usage"' not in line:
-                    continue
-                try:
-                    rec = json.loads(line)
-                except ValueError:
-                    continue
+            for rec in fresh:
                 msg = rec.get("message")
                 when = _epoch(rec.get("timestamp") or "")
                 if (not isinstance(msg, dict) or not isinstance(msg.get("usage"), dict)
                         or when is None):
                     continue
-                new.append([when, same_tree(rec.get("cwd"), burn_cwd), msg.get("id") or rec.get("uuid"),
+                new.append([when, same_tree(rec.get("cwd"), burn_cwd), transcripts.turn_id(rec),
                             token_prices.weight(msg.get("model"), msg["usage"]), rec.get("sessionId"),
                             bool(rec.get("isSidechain"))])
         except OSError:  # the transcript went away mid-read
             continue
-        if new or not ent or off != ent.get("off") or ent.get("ino") != st.st_ino:
+        if new or not ent or tail.off != ent.get("off") or ent.get("ino") != st.st_ino:
             dirty = True
         recs = [r for r in recs + new if r[0] >= start - 3600]
-        files[key] = {"off": off, "ino": st.st_ino, "recs": recs}
+        files[key] = {"off": tail.off, "ino": st.st_ino, "recs": recs}
         for when, burn, mid, weight, sid, side in recs:
             if not start <= when <= end:
                 continue
@@ -2374,8 +2347,49 @@ def clues_only_rows(filed=(), cache_path=None, index=None):
     if index is None:
         return rows
     import clues_only
-    held = ((r, clues_only.read(r["id"], held_dir())) for r in rows)
-    return [r for r, record in held if record and not clues_only.copy_of(record, index)]
+    held = [(r, record) for r in rows if (record := clues_only.read(r["id"], held_dir()))]
+    copies = held_copies([record for _, record in held], index)
+    return [r for r, _ in held if r["id"] not in copies]
+
+
+def held_copies(records, index, path=None):
+    """The ids of the clues-only `records` whose clues are a held puzzle's (clues_only.copy_of). A copy found is kept
+    in ~/.cache with the content of both sides, and stands without a lookup while neither has changed: about 1,000 of
+    the 1,100 records are copies, each one's clues ~30 random reads of the clue store, and a plan asks three times
+    over. A record that is no copy is looked up every time, as a puzzle filed since may be its original."""
+    import clue_index
+    import clues_only
+    content = getattr(index, "content", None)
+    if content is None:   # an index in memory: no reads to save
+        return {r["id"] for r in records if clues_only.copy_of(r, index)}
+    key = hashlib.sha256(str(held_dir()).encode()).hexdigest()[:12]
+    path = Path(path or Path.home() / ".cache" / f"ct-held-copies-{key}.json")
+    code = hashlib.sha1(b"".join(Path(m.__file__).read_bytes() for m in (clue_index, clues_only))).hexdigest()
+    try:
+        saved = json.loads(path.read_text(encoding="utf-8"))
+        saved = saved["copies"] if saved["code"] == code else {}
+    except (OSError, ValueError, KeyError, TypeError):
+        saved = {}
+    out, kept = set(), {}
+    for record in records:
+        pid = record["id"]
+        sha = hashlib.sha1(json.dumps(record, sort_keys=True).encode()).hexdigest()
+        was = saved.get(pid)
+        if not (was and was[0] == sha and was[2] and content(was[1]) == was[2]):
+            hit = clues_only.copy_of(record, index)
+            was = hit and [sha, hit[0], content(hit[0])]
+        if was:
+            out.add(pid)
+            kept[pid] = was
+    if kept != saved:
+        try:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            tmp = path.with_suffix(f".{os.getpid()}.tmp")
+            tmp.write_text(json.dumps({"code": code, "copies": kept}), encoding="utf-8")
+            tmp.replace(path)
+        except OSError:
+            pass   # the next plan looks them up again
+    return out
 
 
 def clues_only_rows_of(ids):

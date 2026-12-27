@@ -167,6 +167,11 @@ check("an uncounted clue whose OCR line is longer stays out", False, "5-across" 
 check("own_line: a run-on text is not the line", False, lgaps.own_line("Fruit seen in flight, on the wing and the next clue's words", own_words, "3", "across"))
 check("own_line: a text opening on another number is not the line", False, lgaps.own_line("2. Square.", own_words, "1", "across"))
 check("own_line: other figures are not the line", False, lgaps.own_line("See 31 Down.", own_words, "4", "across"))
+# A count wrapped onto its own line with a word in it ("(8, hyphen)", No 2226) ends its clue, and is no clue 8.
+wrapped = lgaps.clues_in(["16. Poke dress (3)", "17. Where to find birds, if the hue shone differently", "(8, hyphen)",
+                          "18. To the ordinary seaman it helps", "(4)", "7. Another list's clue (5)"])
+check("a wrapped count with a word is the clue's end, and the clues under it are read", [("16", 3), ("17", 8), ("18", 4)],
+      [(n, c[1]) for n, c in wrapped.items()])
 gl.page_columns = gl_page_columns
 # ENUM_FIX: a copy of the kept enumeration at the text's end goes too (No 3756's "... (7)", enumeration "7").
 _b = fgl.build({"number": 1, "name": "x", "date": "2020-01-01", "source": {"url": "u"},

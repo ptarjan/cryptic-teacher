@@ -30,6 +30,8 @@ import statistics
 import sys
 import time
 
+import transcripts as session_logs
+
 # The same directory the CLI wrote them to, which is not under $HOME once the
 # run is not the Mac's: this is called with `|| true`, so a wrong path here
 # reports nothing at all rather than failing.
@@ -44,7 +46,7 @@ def transcripts():
     half a second, which every importer (annotate_check.py, through
     blog_facts) paid at import when this was a module constant, though only
     sessions() reads it."""
-    return sorted(CLAUDE_DIR.glob("projects/*cryptic*/*.jsonl"))
+    return sorted(session_logs.files(CLAUDE_DIR / "projects", project="*cryptic*"))
 ANNOTATE_PREFIX = "Annotate the crossword"
 # A cold-solve run (puzzle_worker.sh) opens with the solve and ends "by handing
 # you this task: Annotate the crossword ...", so the prefix is not at the start.
@@ -124,46 +126,20 @@ def sessions(since_days=None):
 
 def _parse(path):
     """[started, calls, text_turns, is_annotation] of one transcript, or None."""
-    started, first_user = None, None
-    # Keyed by the API's own message id, because the CLI writes one JSONL
-    # line PER CONTENT BLOCK and stamps every one of them with the whole
-    # turn's usage. Counting lines bills a turn once per block, and a line
-    # holding only the text half of a turn that also called a tool looks
-    # exactly like a turn that called nothing.
-    turns = {}
     try:
-        with path.open(encoding="utf-8", errors="replace") as fh:
-            for line in fh:
-                try:
-                    rec = json.loads(line)
-                except ValueError:
-                    continue
-                msg = rec.get("message") or {}
-                if started is None and rec.get("timestamp"):
-                    started = rec["timestamp"]
-                if first_user is None and rec.get("type") == "user":
-                    content = msg.get("content")
-                    if isinstance(content, list):
-                        content = " ".join(c.get("text", "") for c in content
-                                           if isinstance(c, dict))
-                    first_user = (content or "") if isinstance(content, str) else ""
-                if rec.get("type") != "assistant":
-                    continue
-                mid = msg.get("id") or rec.get("uuid")
-                if mid not in turns:
-                    turns[mid] = False
-                body = msg.get("content")
-                if isinstance(body, list) and any(
-                        isinstance(c, dict) and c.get("type") == "tool_use" for c in body):
-                    turns[mid] = True
+        held = session_logs.turns(path)
     except OSError:
         return None
-    if not started:
+    if not held.started:
         return None
+    first_user = held.opening
+    if isinstance(first_user, list):
+        first_user = " ".join(c.get("text", "") for c in first_user if isinstance(c, dict))
+    elif not isinstance(first_user, str):
+        first_user = ""
     is_annotation = is_annotate_session(first_user)
-    calls = len(turns)
-    text_turns = sum(1 for acted in turns.values() if not acted)
-    return [started.replace("Z", "+00:00"), calls, text_turns, is_annotation]
+    text_turns = sum(1 for turn in held.values() if not turn.tools)
+    return [held.started.replace("Z", "+00:00"), len(held), text_turns, is_annotation]
 
 
 def summarise(rows):

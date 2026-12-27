@@ -9,6 +9,7 @@
 A git that cannot be started, and a timeout, raise from all of them.
 """
 import functools
+import io
 import os
 import subprocess
 import time
@@ -36,19 +37,40 @@ def blobs(specs, repo=None, **how):
     specs = list(specs)
     if not specs:
         return []
-    data = out("cat-file", "--batch", repo=repo, text=False, input="".join(s + "\n" for s in specs).encode(), **how)
-    found, at = [], 0
-    for _ in specs:
-        end = data.index(b"\n", at)
-        head, at = data[at:end], end + 1
-        # The spec is echoed back whole here, spaces and all.
-        if head.endswith((b" missing", b" ambiguous")):
-            found.append(None)
-            continue
-        _, kind, size = head.split()
-        found.append(data[at:at + int(size)] if kind == b"blob" else None)
-        at += int(size) + 1
-    return found
+    data = io.BytesIO(out("cat-file", "--batch", repo=repo, text=False,
+                          input="".join(s + "\n" for s in specs).encode(), **how))
+    return [_blob(data.readline(), data) for _ in specs]
+
+
+def _blob(head, rest):
+    """The bytes of the `cat-file --batch` answer that opens with line `head` and goes on in `rest`, None for no blob."""
+    # The spec is echoed back whole here, spaces and all.
+    if head.endswith((b" missing\n", b" ambiguous\n")):
+        return None
+    _, kind, size = head.split()
+    body = rest.read(int(size))
+    rest.read(1)
+    return body if kind == b"blob" else None
+
+
+class Blobs:
+    """blobs() for specs that come one at a time: one `git cat-file --batch`, held open until close()."""
+
+    def __init__(self, repo):
+        self.proc = subprocess.Popen(["git", "-C", str(repo), "cat-file", "--batch"], stdin=subprocess.PIPE,
+                                     stdout=subprocess.PIPE)
+
+    def get(self, spec):
+        """The bytes of `spec`, None where there is no such blob or git has gone."""
+        self.proc.stdin.write(f"{spec}\n".encode())
+        self.proc.stdin.flush()
+        head = self.proc.stdout.readline()
+        return _blob(head, self.proc.stdout) if head else None
+
+    def close(self):
+        self.proc.stdin.close()
+        self.proc.stdout.close()
+        self.proc.wait()
 
 
 def live_checkout(root=None, strict=False):

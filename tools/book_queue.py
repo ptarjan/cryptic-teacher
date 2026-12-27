@@ -50,7 +50,7 @@ POSITIONS_PER_VOLUME = 1000
 # A reader change that should file more of a book's leaves moves this to the
 # time it lands, in UTC: the commit's own `git log -1 --format=%cI` converted.
 # Reads are stamped the same way, so the two compare as strings.
-REREAD_BEFORE = "2026-10-17T05:10:00+00:00"
+REREAD_BEFORE = "2026-12-27T01:45:00+00:00"
 # The queued set the room was last woken for. The tick never borrows: the room
 # does, through a vault-signed-in Chrome tab (tools/borrow_book_texts.py), so
 # the tick wakes it once per new set and not every ten minutes.
