@@ -354,6 +354,11 @@ ct_generated() {
   return 0
 }
 
+# Where a tree's setup spends its time: _ct_lap <step> after each, said at the end when it took over
+# CT_LAP_SAY seconds in all. On a busy disk a setup has taken 12 minutes, and nothing said in what.
+_ct_laps="" _ct_lap_at=$SECONDS _ct_lap_from=$SECONDS
+_ct_lap() { _ct_laps="$_ct_laps $1 $((SECONDS - _ct_lap_at))s"; _ct_lap_at=$SECONDS; }
+
 if [ "${CT_IN_WORKTREE:-0}" != 1 ] && [ "${CT_NO_WORKTREE:-0}" != 1 ]; then
   _ct_main="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
   # A job started from another job's worktree (corpus_queue.py launches the
@@ -506,10 +511,14 @@ if [ "${CT_IN_WORKTREE:-0}" != 1 ] && [ "${CT_NO_WORKTREE:-0}" != 1 ]; then
   if [ -n "$_ct_tree" ]; then
     # Objects come through the main checkout because that is where the remote
     # is configured; the worktree shares the store, so the fetch is one fetch.
+    _ct_lap tree
     _ct_net git -C "$_ct_main" fetch -q origin master || {
       echo "WORKTREE: fetch failed or timed out — working from whatever origin/master was last known" >&2
     }
-    _ct_follow_origin
+    _ct_lap fetch
+    # CT_NO_FOLLOW: a small unit's start leaves the main checkout to the jobs that take minutes anyway.
+    [ "${CT_NO_FOLLOW:-0}" = 1 ] || _ct_follow_origin
+    _ct_lap follow
     # A run the reset below would rob of its edits, stopped by a restart or its
     # unit's time limit, has them set aside beside its record first, for the
     # next launch of its puzzle to put back (tools/puzzle_worker.sh).
@@ -531,6 +540,7 @@ if [ "${CT_IN_WORKTREE:-0}" != 1 ] && [ "${CT_NO_WORKTREE:-0}" != 1 ]; then
     # read them as un-annotated, queued them and paid for each a second time (12-10: 187 of the 189
     # puzzles the burn started twice had been salvaged into the batch at the previous burn's end;
     # tools/durable.sh and the burn's sync_tree move onto the same --sync-target mid-run).
+    _ct_lap salvage
     _ct_onto=origin/master
     if [ -n "${CT_SALVAGE_PATHS+set}" ] && [ -n "$_ct_tree" ]; then
       _ct_pp="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/push_puzzle_commit.sh"
@@ -559,7 +569,9 @@ if [ "${CT_IN_WORKTREE:-0}" != 1 ] && [ "${CT_NO_WORKTREE:-0}" != 1 ]; then
 
   if [ -n "$_ct_tree" ]; then
     # A small footprint shares again, once a day, the puzzles both checkouts have replaced since.
+    _ct_lap reset
     [ -n "${CT_SPARSE:-}" ] || _ct_link refresh || true
+    _ct_lap link
     # When this tree last started a run: tools/tree_sweep.py removes a tree, when the disk is short,
     # whose job has not run for a while, and this is the clock it reads.
     touch "$(git -C "$_ct_tree" rev-parse --absolute-git-dir)/ct-last-run" 2>/dev/null || true
@@ -605,6 +617,7 @@ if [ "${CT_IN_WORKTREE:-0}" != 1 ] && [ "${CT_NO_WORKTREE:-0}" != 1 ]; then
     # the tree changed. A script that reads none of them sets
     # CT_GENERATED=none (unexported) before sourcing this and gets no rebuild;
     # one that needs them only on some path calls ct_generated there.
+    _ct_lap index
     [ "${CT_GENERATED:-}" = none ] || ct_generated "$_ct_tree"
     # One copy of each, in the main checkout, reached from everywhere.
     # tools/data/minutecryptic/ is the Minute Cryptic archive: its daily
@@ -615,6 +628,14 @@ if [ "${CT_IN_WORKTREE:-0}" != 1 ] && [ "${CT_NO_WORKTREE:-0}" != 1 ]; then
       [ -e "$_ct_main/$_ct_share" ] || continue
       ln -s "$_ct_main/$_ct_share" "$_ct_tree/$_ct_share"
     done
+    _ct_lap generated
+    [ $((SECONDS - _ct_lap_from)) -lt "${CT_LAP_SAY:-30}" ] ||
+      echo "WORKTREE: setup of $_ct_tree took $((SECONDS - _ct_lap_from))s:$_ct_laps"
+    # The unit's limit counts from here (tools/unit_queue.py UNIT_READY), and so does its soft deadline.
+    if [ -n "${UNIT_READY:-}" ]; then
+      : >"$UNIT_READY"
+      [ -z "${CT_UNIT_DEADLINE:-}" ] || export CT_UNIT_DEADLINE=$((CT_UNIT_DEADLINE + SECONDS - _ct_lap_from))
+    fi
     export CT_IN_WORKTREE=1
     export CT_MAIN_CHECKOUT="$_ct_main"
     echo "=== running in $_ct_tree @ $(git -C "$_ct_tree" rev-parse --short HEAD) ==="

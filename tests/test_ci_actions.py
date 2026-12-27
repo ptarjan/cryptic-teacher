@@ -59,7 +59,7 @@ for name in WORKFLOWS:
             if with_.get("prune") not in (None, "newest", "superseded"):
                 check(f"{name}: the prune deletes what was saved", key == with_["prune"] + "${{ github.run_id }}", with_["prune"])
 check("the three fetchers publish", seen.get("publish-cache") == 3, seen)
-check("and the state of ratings, blog-chain, blog-facts and daily-units' two is saved", seen.get("save-state") == 5, seen)
+check("and the state of ratings, blog-chain, ft-chain, blog-facts and daily-units' two is saved", seen.get("save-state") == 6, seen)
 
 # A seed asset that is not there: the step itself, run with a gh that finds none.
 SEED = yaml.safe_load((REPO / ".github/actions/seed-cache/action.yml").read_text(encoding="utf-8"))["runs"]["steps"][0]["run"]
@@ -83,7 +83,7 @@ check("any other warns and goes on", got == (0, "::warning::no seed asset x-seed
 got = seed_without_asset("true", "/")
 check("a folder already there seeds nothing", got == (0, ""), got)
 
-wanted = {"blog-chain.yml": [True, True], "blog-fetch.yml": [False], "fifteensquared-fetch.yml": [False],
+wanted = {"blog-chain.yml": [True, True], "ft-chain.yml": [True], "blog-fetch.yml": [False], "fifteensquared-fetch.yml": [False],
           "telegraph-bucket.yml": [False]}
 got = {name: [step["with"].get("required", False) for _, step in calls(name, "seed-cache")] for name in WORKFLOWS}
 check("blog-chain requires its seeds, the fetchers do not", {k: v for k, v in got.items() if v} == wanted, got)

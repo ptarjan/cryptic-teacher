@@ -114,7 +114,8 @@ with tempfile.TemporaryDirectory() as t:
     check("off: the floor is not read", footprint.disk_short(t), False)
 
     class Ledger:
-        last_end = {"ft": {"at": 1000, "more": True}}
+        last_end = {"ft": {"at": 1000, "more": True}, "always": {"at": 1000, "more": True}}
+        last_start = {"always": {"at": 1}, "late": {"at": 900}, "early": {"at": 100}}
 
     mk = d.Unit
     queue = [mk(key="annotate:a", argv=[], timeout=1, cls="claude", tag="backlog"),
@@ -123,6 +124,9 @@ with tempfile.TemporaryDirectory() as t:
     check("short units, then arrivals, the backfill, the backlog",
           [u.key for u in d.small_order(queue, Ledger, 1000 + d.BACKFILL_REST)],
           ["minute", "annotate:b", "ft", "annotate:a"])
+    phases = [mk(key=k, argv=[], timeout=1) for k in ("always", "late", "early")] + [queue[0]]
+    check("the short unit started longest ago goes first, one with work left last",
+          [u.key for u in d.small_order(phases, Ledger, 1001)], ["early", "late", "annotate:a", "always"])
     check("a backfill just run with work left rests",
           [u.key for u in d.small_order(queue, Ledger, 1001)], ["minute", "annotate:b", "annotate:a"])
 

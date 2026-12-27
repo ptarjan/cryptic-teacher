@@ -32,12 +32,15 @@ import json
 import re
 import sys
 import time
+from pathlib import Path
+
 import clue_text
 import downloads
 import fetch_fifteensquared as fsq
 import media_manifest
 import file_blog_puzzles
 import filing
+import json_merge
 import file_times_puzzles as ftp
 import parse_timesforthetimes as tftt
 import puzzle_integrity
@@ -532,16 +535,47 @@ def print_dates(recs):
     return file_blog_puzzles.fit_undated(dates, guess, posted, printing_day)
 
 
+#: The dates of ft_pdf_puzzles' index, tracked for the runs that hold no index: CI's (ft-chain.yml), without which a
+#: puzzle the FT's page dated would be moved back to the blog's fit. The home server's ft-pdf unit writes it.
+LISTED = Path(__file__).resolve().parent / "data" / "ft_listing_dates.json"
+
+
+def listed_dates():
+    """{number: date} of the index where it is held, else LISTED's."""
+    path = media_manifest.ssd_file(downloads.FT_PDF / "index.json", "ft-pdf-index.json", move=False)
+    if path.exists():
+        return {int(n): v["date"] for n, v in json.loads(path.read_text())["puzzles"].items() if v.get("date")}
+    return {int(n): day for n, day in json.loads(LISTED.read_text()).items()} if LISTED.exists() else {}
+
+
+def export_dates():
+    """LISTED written from the index held here."""
+    listed = listed_dates()
+    text = "{\n" + ",\n".join(f' "{n}": "{listed[n]}"' for n in sorted(listed)) + "\n}\n"
+    if not LISTED.exists() or LISTED.read_text() != text:
+        json_merge.write_atomic(LISTED, text)
+    print(f"{len(listed)} dates of the FT's own page in {LISTED.name}")
+
+
+def seed_filed(recs):
+    """With no grids yet (a run that begins with the posts alone), a row for each post whose puzzle is filed, so only
+    the others are searched. The row names no grid: file() reads one only for a puzzle not yet filed."""
+    out = CACHE / "grids.jsonl"
+    if out.exists():
+        return
+    rows = [{"post_id": r["post_id"], "series": r["series"], "number": r["number"], "date": r["date"], "grid": [], "how": "filed"}
+            for r in recs if r.get("number") and puzzle_path(SERIES, r["number"]).exists()]
+    json_merge.write_atomic(out, "".join(json.dumps(r) + "\n" for r in rows))
+    print(f"no grids held: {len(rows)} post(s) taken as solved, their puzzles being filed")
+
+
 def listing_dates(fitted):
     """{number: date} the FT's own crossword page gave (ft_pdf_puzzles' index),
     where it differs from the blog fit in `fitted` and is a printing day.
     The page is the paper's own record; the blog fit puts a Saturday prize on
     the Monday it was written up, which pushes the next numbers a day late.
     A listing that repeats a day (two numbers, one date) is not trusted."""
-    path = media_manifest.ssd_file(downloads.FT_PDF / "index.json", "ft-pdf-index.json", move=False)
-    if not path.exists():
-        return {}
-    listed = {int(n): v["date"] for n, v in json.loads(path.read_text())["puzzles"].items() if v.get("date")}
+    listed = listed_dates()
     days = collections.Counter(listed.values())
     out = {}
     for n, day in fitted.items():
@@ -689,12 +723,18 @@ def main(argv=None):
     ap.add_argument("--dry-run", action="store_true", help="file nothing")
     ap.add_argument("--max-nodes", type=int, default=tg.DEFAULT_MAX_NODES)
     ap.add_argument("--budget-seconds", type=float, help="start no rebuild once this many seconds have passed")
+    ap.add_argument("--export-dates", action="store_true", help="only write the FT's own dates to tools/data")
     a = ap.parse_args(argv)
+    if a.export_dates:
+        export_dates()
+        return 0
     # The budget runs from here, so the parse is spent out of it too.
     start = time.monotonic()
     recs, odd = parse()
     print(f"parsed {len(recs)} FT post(s); {len(odd)} more with an implausible light count "
           f"in {time.monotonic() - start:.0f}s")
+    if not a.dry_run:
+        seed_filed(recs)
     budget = (None if a.budget_seconds is None
               else max(0.0, a.budget_seconds - (time.monotonic() - start)))
     r = grids(a.limit, a.max_nodes, budget)

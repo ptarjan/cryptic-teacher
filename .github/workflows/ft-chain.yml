@@ -1,0 +1,98 @@
+# The ft unit moved off the home server: the Financial Times from fifteensquared's write-ups
+# (tools/ft_puzzles.py: parse the cached posts, rebuild the grids, file what passes), after
+# each fetch of those posts (fifteensquared-fetch.yml). The FT's printable PDFs stay home, as
+# the ft-pdf unit: they are on the media disk.
+#
+# What it reads:
+#   * the posts, restored (read only) from fifteensquared-fetch.yml's actions/cache saves, or
+#     from the draft seed asset when those are gone; the manifest is built from them;
+#   * the chain's own derivatives (fifteensquared/ft/: parsed.jsonl, grids.jsonl,
+#     attempts.jsonl, posts_read.jsonl), one actions/cache entry, ftchain-*. With none, a run
+#     begins from the filed puzzles (ft_puzzles.seed_filed) and searches only the others;
+#   * tools/data/ft_listing_dates.json, the dates the FT's own page gave;
+#   * puzzles/ and tools/data/, which are the checkout.
+# Filed puzzles are committed one per puzzle and pushed as blog-chain.yml does. The grid search
+# is bounded by wall clock (--budget-seconds), newest first; the rest stay due.
+name: FT chain
+
+on:
+  workflow_run:
+    workflows: ["Fifteensquared fetch"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      push:
+        description: Commit and push the result
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: ft-chain
+  cancel-in-progress: false
+
+jobs:
+  chain:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      CT_DOWNLOADS: /tmp/cryptic-downloads
+      OCR_REMOTE: ""
+      PYTHONUNBUFFERED: "1"
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 100
+          token: ${{ secrets.PUSH_TOKEN || github.token }}
+      - uses: ./.github/actions/setup
+        with:
+          pip: numpy pillow
+      - name: Restore the posts
+        uses: actions/cache/restore@v5
+        with:
+          path: /tmp/cryptic-downloads/fifteensquared
+          key: fifteensquared-${{ github.run_id }}
+          restore-keys: fifteensquared-
+      - name: Seed evicted posts from the draft release asset
+        uses: ./.github/actions/seed-cache
+        with:
+          asset: fifteensquared-seed.tgz
+          folder: /tmp/cryptic-downloads/fifteensquared
+          required: true
+          unless-dir: /tmp/cryptic-downloads/fifteensquared/posts
+      - name: Restore the chain's state
+        uses: actions/cache/restore@v5
+        with:
+          path: /tmp/cryptic-downloads/fifteensquared/ft
+          key: ftchain-${{ github.run_id }}
+          restore-keys: ftchain-
+      - name: Build the manifest
+        shell: bash
+        run: |
+          python3 tools/media_manifest.py build posts-fifteensquared
+          tools/ci_commit.sh
+      - name: Parse, rebuild and file
+        shell: bash
+        run: python3 tools/ft_puzzles.py --budget-seconds 3000
+      - name: Commit
+        if: "!cancelled()"
+        shell: bash
+        run: |
+          tools/ci_commit.sh "Daily FT blog" "daily blog ft"
+          git log --format='%h %s' origin/master..HEAD | head -20
+      - name: Save the chain's state
+        if: "!cancelled()"
+        uses: ./.github/actions/save-state
+        with:
+          prefix: ftchain-
+          path: /tmp/cryptic-downloads/fifteensquared/ft
+      - name: Push, rebasing when master moved
+        if: "!cancelled() && !(github.event_name == 'workflow_dispatch' && !inputs.push)"
+        shell: bash
+        run: |
+          PUSH_TRIES=8 tools/push_checked.sh

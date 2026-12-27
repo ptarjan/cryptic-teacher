@@ -51,6 +51,7 @@ import hashlib
 import importlib
 import json
 import os
+import resource
 import signal
 import subprocess
 import sys
@@ -93,6 +94,14 @@ class Unit:
     why: str = ""
     #: A label kept on its start row, which a queue counts budgets by.
     tag: str = ""
+    #: A small unit: seconds of CPU and little memory. It is charged its own
+    #: measured memory (memory_need), waits for no CPU gate (it runs at
+    #: UNIT_NICE) and not for the household's gate on long jobs.
+    light: bool = False
+    #: Reads nothing under puzzles/: it runs in one of the queue's TOOLS_SLOTS
+    #: trees (TOOLS_TREE-1 ...), which hold tools/ alone and are ready in
+    #: seconds, never in line for a whole tree.
+    tools_only: bool = False
     #: False: a failure is retried every `retry`, never further apart (a
     #: refusal that is news about the account, not the unit).
     doubling: bool = True
@@ -268,12 +277,34 @@ def due_units(mod, ledger, now=None):
     return out
 
 
+#: What a light unit is charged until it has run and been measured.
+LIGHT_NEED = 300 << 20
+LIGHT_MIN = 64 << 20
+#: A need is the highest of this many last measured runs, and a quarter more.
+NEED_RUNS = 5
+
+
+def memory_need(unit, ledger):
+    """Bytes `unit` is charged at its start: from its own measured peaks (the
+    "peak" MB of its end rows). Only a light unit is charged under
+    mem_gate.UNIT. A claude unit is charged UNIT: its growth is what
+    mem_gate.FLOOR keeps free."""
+    if unit.cls == "claude":
+        return mem_gate.UNIT
+    peaks = [r["peak"] for r in ledger.rows if r["key"] == unit.key and r["event"] == "end" and r.get("peak")]
+    measured = (max(peaks[-NEED_RUNS:]) << 20) * 5 // 4 if peaks else 0
+    if unit.light:
+        return max(LIGHT_MIN, measured) if peaks else LIGHT_NEED
+    return max(mem_gate.UNIT, measured)
+
+
 def spawn(queue, unit, logfile):
     """Start `unit`'s runner in a session of its own, holding none of this
     process's descriptors (the scheduler's lock, the tick's tree lease)."""
     env = {k: v for k, v in os.environ.items() if k not in ("CT_IN_WORKTREE", "CT_JOB")}
     argv = [sys.executable, str(TOOLS / "unit_queue.py"), "run", "--timeout", str(unit.timeout), "--cls", unit.cls,
-            *(["--tag", unit.tag] if unit.tag else []), queue, unit.key, "--", *unit.argv]
+            *(["--tag", unit.tag] if unit.tag else []), *(["--light"] if unit.light else []),
+            *(["--tools-only"] if unit.tools_only else []), queue, unit.key, "--", *unit.argv]
     with open(logfile, "a") as out:
         subprocess.Popen(argv, stdin=subprocess.DEVNULL, stdout=out, stderr=subprocess.STDOUT, env=env,
                          cwd=str(main_checkout()), start_new_session=True, close_fds=True)
@@ -311,6 +342,7 @@ BURN_READER = None
 
 
 def tick(queue, dry=False):
+    began = time.monotonic()
     mod = queue_module(queue)
     STATE.mkdir(parents=True, exist_ok=True)
     tl = try_lock(STATE / f"{queue}.tick.lock")
@@ -328,7 +360,10 @@ def tick(queue, dry=False):
     per_cls = {}
     for r in (*running.values(), *queued.values()):
         per_cls[r.get("cls", "")] = per_cls.get(r.get("cls", ""), 0) + 1
-    free = getattr(mod, "SLOTS", 0) - len(running) if getattr(mod, "SLOTS", 0) else None
+    small = sum(1 for r in running.values() if r.get("tools_only"))
+    free = getattr(mod, "SLOTS", 0) - (len(running) - small) if getattr(mod, "SLOTS", 0) else None
+    free_small = getattr(mod, "TOOLS_SLOTS", 0) - small
+    charged = 0
     started, waiting = [], []
     memory_bound = cpu_bound = burn_bound = False
     starved = mem_gate.burn_starved(BURN_READER)
@@ -347,7 +382,7 @@ def tick(queue, dry=False):
             later.append(unit.key)
             continue
         cap = mod.LIMITS.get(unit.cls)
-        if (free is not None and free <= 0) or (cap is not None and per_cls.get(unit.cls, 0) >= cap):
+        if (free_small <= 0 if unit.tools_only else free is not None and free <= 0) or (cap is not None and per_cls.get(unit.cls, 0) >= cap):
             waiting.append(unit.key)
             continue
         shared = getattr(mod, "SHARED_CAP", None)  # classes capped together
@@ -361,16 +396,17 @@ def tick(queue, dry=False):
                 print(f"{queue}: {mem_gate.burn_line(starved)}; due units wait for the next tick")
             continue
         floor = mem_gate.FLOOR if unit.cls == "claude" else LIGHT_FLOOR
-        if not mem_gate.room(len(started) * mem_gate.UNIT, MEM_READER, floor=floor):
+        need = memory_need(unit, ledger)
+        if not mem_gate.room(charged, MEM_READER, floor=floor, unit=need):
             waiting.append(unit.key)
             if not memory_bound:
                 memory_bound = True
-                print(f"{queue}: memory-bound: under {(floor + mem_gate.UNIT) >> 20} MB available; "
-                      "due units wait for the next tick")
+                print(f"{queue}: memory-bound: {unit.key} needs {need >> 20} MB beside {floor >> 20} MB kept free; "
+                      "it waits for the next tick")
             continue
-        if cpu_now is None:
+        if cpu_now is None and not unit.light:
             cpu_now = [(LOAD_READER or unit_load)()]  # one read a tick: unit_load samples for ~1 s
-        if not mem_gate.cpu_room(len(started), lambda: cpu_now[0]):
+        if not unit.light and not mem_gate.cpu_room(len(started), lambda: cpu_now[0]):
             waiting.append(unit.key)
             if not cpu_bound:
                 cpu_bound = True
@@ -380,20 +416,24 @@ def tick(queue, dry=False):
         if not dry:
             spawn(queue, unit, main_checkout() / mod.LOG)
         started.append(unit.key)
+        charged += need
         per_cls[unit.cls] = per_cls.get(unit.cls, 0) + 1
-        if free is not None:
+        if unit.tools_only:
+            free_small -= 1
+        elif free is not None:
             free -= 1
     print(f"{queue}: {len(running)} running ({' '.join(sorted(running)) or 'none'}), "
           f"{len(started)} started, {len(waiting)} due waiting for a slot"
           + (f" ({' '.join(waiting[:8])}{' ...' if len(waiting) > 8 else ''})" if waiting else "")
           + (f", {len(later)} due waiting for this machine's hours" if later else "")
-          + (f", {len(queued)} waiting for memory ({' '.join(sorted(queued))})" if queued else ""))
+          + (f", {len(queued)} waiting for memory ({' '.join(sorted(queued))})" if queued else "")
+          + f"; planned in {time.monotonic() - began:.1f}s")
     if hasattr(mod, "after_tick") and not dry:
         mod.after_tick(Ledger(queue), now)
     if not dry and getattr(mod, "SLOTS", 0) and not running and not started and not waiting:
         sweep_trees(mod)
     if not dry:
-        sweep_idle_trees()
+        start_idle_sweep(main_checkout() / mod.LOG)
         if footprint.on():
             trim_transcripts(main_checkout() / mod.LOG)
     return 0
@@ -423,6 +463,19 @@ def sweep_trees(mod):
 IDLE_SWEEP_EVERY = 3600
 
 
+def start_idle_sweep(logfile):
+    """sweep_idle_trees in a process of its own: it walks whole trees, and a tick only plans."""
+    try:
+        if time.time() - (STATE / "idle_sweep.stamp").stat().st_mtime < IDLE_SWEEP_EVERY:
+            return
+    except FileNotFoundError:
+        pass
+    with open(logfile, "a") as out:
+        subprocess.Popen([sys.executable, str(TOOLS / "unit_queue.py"), "sweep"], stdin=subprocess.DEVNULL,
+                         stdout=out, stderr=subprocess.STDOUT, cwd=str(main_checkout()), start_new_session=True,
+                         close_fds=True, preexec_fn=_niced)
+
+
 def sweep_idle_trees():
     """Drop every job tree (not only this queue's) whose job has not run for
     tree_sweep.UNUSED_DAYS, or for IDLE_HOURS while the disk is short of space
@@ -443,7 +496,9 @@ def sweep_idle_trees():
 
 
 #: A skipped tick still runs in full this often, which is what carries a
-#: pushed fix into the tick's worktree (tools/nightly_worktree.sh).
+#: pushed fix into the tick's worktree (tools/nightly_worktree.sh). For the
+#: daily queue the full run is its puzzle choice (daily_update.sh pick), in a
+#: process of its own: its tick plans from the last choice, every time.
 FULL_EVERY = 3600
 
 
@@ -487,15 +542,17 @@ def idle(queue):
     return 1
 
 
-def take_slot(mod):
+def take_slot(mod, tools_only=False):
     """(fd, tree name) of the first free tree of the queue's SLOTS, its lease
     (tools/nightly_worktree.sh) held on fd 9; (None, None) when all are busy,
     or when the free ones are not made yet and the disk is under a small
-    footprint's floor (tools/footprint.py)."""
+    footprint's floor (tools/footprint.py). `tools_only`: of its TOOLS_SLOTS
+    instead, each a few MB."""
     home = main_checkout()
-    short = footprint.disk_short()
-    for n in range(1, mod.SLOTS + 1):
-        name = f"{mod.TREE}-{n}"
+    short = not tools_only and footprint.disk_short()
+    base, slots = (mod.TOOLS_TREE, mod.TOOLS_SLOTS) if tools_only else (mod.TREE, mod.SLOTS)
+    for n in range(1, slots + 1):
+        name = f"{base}-{n}"
         if short and not (footprint.tree_root() / name).exists():
             continue
         f = try_lock(home / f".{name}.tree.lock")
@@ -570,8 +627,16 @@ def wait_for_memory(key, tool):
     return True
 
 
-def run(queue, key, timeout, cls, argv, tag=""):
+#: The longest a unit's tree may take to set up before its limit begins anyway.
+SETUP_MAX = 1800
+#: Seconds between looks at how much memory a running unit holds.
+PEAK_EVERY = 10
+
+
+def run(queue, key, timeout, cls, argv, tag="", light=False, tools_only=False):
     """One unit in the foreground: its lock, a tree, its time limit, its rows.
+    The limit counts from when its tree is ready (UNIT_READY, written by
+    tools/nightly_worktree.sh): on a busy disk that alone has taken 12 minutes.
     Its output, each line prefixed with its key, goes to this process's
     stdout (the queue's log). Returns its exit status."""
     mod = queue_module(queue)
@@ -581,7 +646,7 @@ def run(queue, key, timeout, cls, argv, tag=""):
         return 0
     # Before the tree and the clock: a wait costs the unit neither.
     tool = space_tool()
-    if timeout > SHORT_UNIT and tool.exists():
+    if timeout > SHORT_UNIT and not light and tool.exists():
         Ledger(queue).append({"key": key, "event": "wait", "at": time.time(), "cls": cls, "pid": os.getpid(),
                               **({"tag": tag} if tag else {})})
         if not wait_for_memory(key, tool):
@@ -592,11 +657,13 @@ def run(queue, key, timeout, cls, argv, tag=""):
     env = dict(os.environ)
     pass_fds = ()
     if getattr(mod, "SLOTS", 0):
-        fd, tree = take_slot(mod)
+        fd, tree = take_slot(mod, tools_only)
         if fd is None:
-            log(f"[{key}] every one of the {mod.SLOTS} {mod.TREE} trees is busy (or unmade, the disk being short); the next tick starts it")
+            log(f"[{key}] every one of the {mod.TOOLS_SLOTS if tools_only else mod.SLOTS} {mod.TOOLS_TREE if tools_only else mod.TREE} trees is busy (or unmade, the disk being short); the next tick starts it")
             return 0
         env["CT_JOB"] = tree
+        if tools_only:   # tools/ alone; the main checkout is brought up to date by the jobs that need it whole
+            env["CT_SPARSE"], env["CT_NO_FOLLOW"] = "tools", "1"
         # A lease nightly_worktree.sh finds taken after all is this exit, not
         # a 0 that would read as the unit done.
         env["CT_LEASE_BUSY_RC"] = str(LEASE_BUSY)
@@ -608,6 +675,10 @@ def run(queue, key, timeout, cls, argv, tag=""):
     waits = more.with_suffix(".queued")
     waits.unlink(missing_ok=True)
     env["UNIT_QUEUED"] = os.environ["UNIT_QUEUED"] = str(waits)   # budget.queued reads it here too
+    ready = more.with_suffix(".ready")
+    ready.unlink(missing_ok=True)
+    if pass_fds:
+        env["UNIT_READY"] = str(ready)
     ledger = Ledger(queue)
     t0 = time.time()
     # The unit's soft deadline (tools/budget.py), which a unit that opts in
@@ -616,7 +687,8 @@ def run(queue, key, timeout, cls, argv, tag=""):
     import budget
     env["CT_UNIT_DEADLINE"] = str(round(t0 + budget.SHARE * timeout))
     ledger.append({"key": key, "event": "start", "at": t0, "cls": cls, "pid": os.getpid(),
-                   "tree": env.get("CT_JOB"), **({"tag": tag} if tag else {})})
+                   "tree": env.get("CT_JOB"), **({"tag": tag} if tag else {}),
+                   **({"tools_only": True} if tools_only else {})})
     log(f"[{key}] start{' in ' + env['CT_JOB'] if 'CT_JOB' in env else ''} (limit {timeout}s)")
     child = subprocess.Popen(argv, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                              env=env, pass_fds=pass_fds, start_new_session=True, preexec_fn=_niced)
@@ -646,9 +718,23 @@ def run(queue, key, timeout, cls, argv, tag=""):
         signal.signal(s, on_signal)
     timed_out = False
     deadline = t0 + timeout
+    peak, looked = 0, 0.0
+
+    def setup_secs():
+        """Seconds the tree's setup has taken so far, or took."""
+        if not pass_fds:
+            return 0
+        try:
+            took = ready.stat().st_mtime - t0
+        except FileNotFoundError:
+            took = time.time() - t0
+        return min(max(0, took), SETUP_MAX)
     while True:
         if not timed_out:
-            deadline = t0 + timeout + budget.queued()
+            deadline = t0 + timeout + setup_secs() + budget.queued()
+        if time.monotonic() - looked >= PEAK_EVERY:
+            looked = time.monotonic()
+            peak = max(peak, mem_gate.tree_rss([child.pid]).get(child.pid, 0))
         try:
             rc = child.wait(timeout=min(5, max(0.1, deadline - time.time())) if not stopped else STOP_GRACE)
             break
@@ -682,13 +768,18 @@ def run(queue, key, timeout, cls, argv, tag=""):
     elif stopped:
         rc = 143
     secs = time.time() - t0
+    # A unit gone between two looks: the largest single process of it, at least.
+    peak = max(peak, resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss << (0 if sys.platform == "darwin" else 10))
+    setup = round(setup_secs())
+    ready.unlink(missing_ok=True)
     left = more.exists()
     more.unlink(missing_ok=True)
     waits.unlink(missing_ok=True)
     last_line = next((t.strip()[:200] for t in reversed(tail) if t.strip()), "")
     ledger.append({"key": key, "event": "end", "at": time.time(), "rc": rc, "secs": round(secs),
+                   "peak": peak >> 20, **({"setup": setup} if pass_fds else {}),
                    **({"more": True} if left else {}), **({"err": last_line} if rc and last_line else {})})
-    log(f"[{key}] end: rc={rc} in {secs:.0f}s{', backlog left' if left else ''}")
+    log(f"[{key}] end: rc={rc} in {secs:.0f}s, peak {peak >> 20} MB{f', {setup}s of it tree setup' if pass_fds else ''}{', backlog left' if left else ''}")
     if timed_out:
         last = "\n".join(t[:200] for t in tail[-6:])
         alert(f"the {queue} unit `{key}` ran past its {timeout // 60}m limit and was killed; it is retried later and "
@@ -721,6 +812,7 @@ def main(argv=None):
         p.add_argument("queue")
     sub.choices["tick"].add_argument("--dry-run", action="store_true")
     sub.add_parser("idle").add_argument("queue")
+    sub.add_parser("sweep")
     w = sub.add_parser("running")  # exit 0 when the unit's lock is held now
     w.add_argument("queue")
     w.add_argument("key")
@@ -730,12 +822,17 @@ def main(argv=None):
     r.add_argument("--timeout", type=int, required=True)
     r.add_argument("--cls", default="")
     r.add_argument("--tag", default="")
+    r.add_argument("--light", action="store_true")
+    r.add_argument("--tools-only", action="store_true")
     r.add_argument("argv", nargs=argparse.REMAINDER)
     args = ap.parse_args(argv)
     if args.cmd == "tick":
         return tick(args.queue, args.dry_run)
     if args.cmd == "idle":
         return idle(args.queue)
+    if args.cmd == "sweep":
+        sweep_idle_trees()
+        return 0
     if args.cmd == "running":
         return 0 if Ledger(args.queue).running(args.key) else 1
     if args.cmd == "plan":
@@ -747,7 +844,7 @@ def main(argv=None):
         status(args.queue)
         return 0
     argv = args.argv[1:] if args.argv[:1] == ["--"] else args.argv
-    return run(args.queue, args.key, args.timeout, args.cls, argv, args.tag)
+    return run(args.queue, args.key, args.timeout, args.cls, argv, args.tag, args.light, args.tools_only)
 
 
 if __name__ == "__main__":

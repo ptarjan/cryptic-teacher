@@ -264,22 +264,39 @@ LOG = "slots.log"
 LIMITS = {}
 SLOTS = 2
 TREE = "slot"
+TOOLS_SLOTS = 1
+TOOLS_TREE = "small"
 def plan(ledger, now):
     job = os.path.join(os.environ["CT_MAIN_CHECKOUT"], "tools", "slotjob.sh")
-    return [Unit(key=k, argv=["bash", job], timeout=60) for k in ("u1", "u2", "u3")]
+    return [Unit(key=k, argv=["bash", job], timeout=60, light=k == "u4", tools_only=k == "u4") for k in ("u1", "u2", "u3", "u4")]
 PY
 export CT_MAIN_CHECKOUT="$tmp/repo"
 out=$(q tick slots)
 grep -q "start u1" <<<"$out" && grep -q "start u2" <<<"$out" || fail "two slots did not start two units: $out"
 grep -q "start u3" <<<"$out" && fail "a third unit started with both trees taken: $out"
+grep -q "start u4" <<<"$out" || fail "a unit of tools/ alone waited for a whole tree: $out"
 log="$tmp/repo/slots.log"
 # `running` is what the burn asks before buying a puzzle the nightly has in flight.
 # The tick returns before the unit it spawned has taken its lock, so wait for that.
 for _ in $(seq 50); do q running slots u1 && break; sleep 0.1; done
 q running slots u1 || fail "running: a unit holding its lock was said not to run"
 q running slots u3 && fail "running: a unit that never started was said to run"
-for _ in $(seq 600); do [ "$(grep -c 'end: rc=0' "$log" 2>/dev/null)" = 2 ] && break; sleep 0.2; done
-[ "$(grep -c 'end: rc=0' "$log")" = 2 ] || { cat "$log"; fail "the slot units did not both end well"; }
+for _ in $(seq 600); do [ "$(grep -c 'end: rc=0' "$log" 2>/dev/null)" = 3 ] && break; sleep 0.2; done
+[ "$(grep -c 'end: rc=0' "$log")" = 3 ] || { cat "$log"; fail "the slot units did not all end well"; }
+grep -q "in small-1 main repo" "$log" || fail "u4 did not run in the tree of tools/ alone"
+python3 - "$UNIT_QUEUE_STATE/slots.jsonl" <<'PY' || fail "a unit's memory or setup time is not in its end row, or not what it is charged"
+import json, sys
+sys.path.insert(0, "tools")
+import mem_gate, unit_queue as u
+ends = [r for r in map(json.loads, open(sys.argv[1])) if r["event"] == "end"]
+assert all(r["peak"] > 0 and "setup" in r for r in ends), ends
+class L: rows = [{"key": "k", "event": "end", "peak": 100}, {"key": "k", "event": "end", "peak": 800}]
+unit = lambda **kw: u.Unit(key="k", argv=[], timeout=1, **kw)
+assert u.memory_need(unit(), L) == 1000 << 20
+assert u.memory_need(unit(cls="claude"), L) == mem_gate.UNIT
+L.rows = L.rows[:1]
+assert (u.memory_need(unit(), L), u.memory_need(unit(light=True), L)) == (mem_gate.UNIT, 125 << 20)
+PY
 q running slots u1 && fail "running: a unit that ended was said to run"
 # The nightly leaves a new arrival to the burn that already has a run on it
 # (tools/daily_update.sh, burn_has_in_flight): its log with no .rc yet.

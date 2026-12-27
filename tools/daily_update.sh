@@ -2,13 +2,16 @@
 # The nightly for Cryptic Teacher, as a queue of small units (tools/unit_queue.py).
 #
 #     tools/daily_update.sh                     # a tick: start every due unit, detached; returns in seconds
+#     tools/daily_update.sh pick                # choose the puzzles to annotate, for the ticks (a tick starts it)
 #     tools/daily_update.sh unit <key> [args]   # one unit, in a tree of its own (what a tick starts)
 #     python3 tools/unit_queue.py status daily  # what ran, how it ended, what runs now
 #     UNIT_QUEUE_DRY=1 tools/daily_update.sh    # a tick that says what it would start, and starts nothing
 #
-# The scheduler fires a tick every ten minutes. A tick chooses the puzzles to
-# annotate (below, under the usage gates) and hands them with the phases'
-# cadences to tools/daily_units.py, which says what is due; each due unit is
+# The scheduler fires a tick every ten minutes. A tick only plans, from the main
+# checkout, with no tree of its own: tools/daily_units.py says what is due of the
+# phases' cadences and of the puzzles last chosen; choosing them (`pick`, below,
+# under the usage gates) reads the whole set in a tree of its own, minutes on a busy
+# machine, so a tick starts it as a process beside itself. Each due unit is
 # then started as a process of its own, with its own lock, time limit, ledger
 # row and worktree. One slow phase holds up only itself, a failed unit is
 # retried on its own, and a puzzle that appears at 06:10 is fetched by 07:10
@@ -25,9 +28,8 @@
 #   (xval:globe, azed and genius run in CI: daily-units.yml. The Times and
 #                      the Telegraph, rebuilt from the blogs, run in CI: blog-chain.yml. (The Telegraph's own bucket is fetched in CI,
 #                      telegraph-bucket.yml; cache-sync lands its raw cache here.)
-#   ft                 (posts fetched in CI, fifteensquared-fetch.yml) the FT from fifteensquared;
-#                      a backfill: one that stops with backlog left runs again
-#                      at the next tick until it is drained.
+#   ft-pdf             the FT's printable PDFs on the media disk, weekly. (The FT from fifteensquared
+#                      runs in CI: ft-chain.yml.)
 #   (blog-facts, the blog caches re-read into the site's blog hints, runs in CI: blog-facts.yml)
 #   progress-counts    the coverage ledger's and media disk's counts, committed for
 #                      the /progress/ row ratings.yml records in CI.
@@ -85,24 +87,32 @@ set -uo pipefail
 . "$(dirname "${BASH_SOURCE[0]}")/yield_cpu.sh"
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$REPO" || exit 1
-# Most ticks start nothing (tools/unit_queue.py why_run): stop before the
-# worktree setup, a fetch, a follow and a reset of the whole tree (~3 s of
-# CPU). A full tick still runs every FULL_EVERY, which carries a pushed fix in.
-if [ "${CT_IN_WORKTREE:-0}" != 1 ] && [ $# -eq 0 ] && [ -z "${UNIT_QUEUE_DRY:-}" ]; then
-  python3 "$REPO/tools/unit_queue.py" idle daily && exit 0
+# The tick. It plans from the last choice of puzzles and starts the next choice
+# unless nothing could be started with it (tools/unit_queue.py why_run); one runs
+# at least every FULL_EVERY, and its tree setup carries a pushed fix into the main
+# checkout this tick runs from.
+if [ $# -eq 0 ]; then
+  if [ -z "${UNIT_QUEUE_DRY:-}" ] && ! python3 "$REPO/tools/unit_queue.py" idle daily; then
+    # Into the log itself, holding none of the scheduler's descriptors: a pipe left open would keep it waiting.
+    python3 -c 'import subprocess, sys
+with open(sys.argv[1], "a") as out:
+    subprocess.Popen(sys.argv[2:], stdin=subprocess.DEVNULL, stdout=out, stderr=out, start_new_session=True, close_fds=True)' \
+      "$REPO/.update.log" bash "$REPO/tools/daily_update.sh" pick
+  fi
+  exec python3 "$REPO/tools/unit_queue.py" tick daily ${UNIT_QUEUE_DRY:+--dry-run}
 fi
 # Re-exec in a checkout of nobody else's — see tools/nightly_worktree.sh for the
 # whole argument. Everything below can then assume one writer: what is modified
 # here was modified by this run.
-# A tick runs in the tree daily_update; a unit in one of tools/daily_units.py's
+# The choice of puzzles runs in the tree daily_update; a unit in one of tools/daily_units.py's
 # trees, daily_unit-1 .. -SLOTS, leased to it by tools/unit_queue.py (CT_JOB).
 # A dropped unit's commits are pushed by the next unit to take its tree; its
 # uncommitted annotation is not, since it is validated against that unit's
 # HEAD and may be one it was rejecting.
-# A tick rebuilds only the index, itself, below (CT_GENERATED=none): it reads
-# nothing else generated, and every tick finds HEAD moved.
+# The choice rebuilds only the index, itself, below (CT_GENERATED=none): it reads
+# nothing else generated, and every one finds HEAD moved.
 # shellcheck disable=SC2034  # read by the sourced nightly_worktree.sh
-[ $# -eq 0 ] && CT_GENERATED=none
+[ "${1:-}" = pick ] && CT_GENERATED=none
 # A unit gets them at start only if its kind reads them (daily_units.py
 # GENERATED); an unknown kind gets them.
 # shellcheck disable=SC2034  # read by the sourced nightly_worktree.sh
@@ -269,6 +279,18 @@ annotate_alert() {  # $1 = puzzle, $2 = what happened, $3 = session id
   alert "$msg"
 }
 
+# The burn's record of a run in flight is its log /tmp/ct-prereset-<id>.txt with
+# no /tmp/ct-prereset-<id>.rc yet (written when the run ends, removed at launch).
+burn_has_in_flight() {  # id
+  [ -e "/tmp/ct-prereset-$1.txt" ] && [ ! -e "/tmp/ct-prereset-$1.rc" ]
+}
+# Whether the burn (tools/prereset_backfill.sh) runs now; its pid in burn_pid. It runs in its own checkout, and its
+# lock there names its pid (see its own lock_is_dead).
+burn_alive() {
+  burn_pid=$(cat "${CT_WORKTREE_ROOT:-$HOME/.cryptic-teacher}/prereset_backfill/.prereset.lock/pid" 2>/dev/null)
+  [ -n "$burn_pid" ] && ps -o command= -p "$burn_pid" 2>/dev/null | grep prereset_backfill >/dev/null
+}
+
 # --- the units: each runs from origin/master in a tree of its own ---------
 
 unit_fetch() {  # fetcher: the newest puzzle of its series (exit 3 = nothing new, fine)
@@ -311,33 +333,10 @@ unit_wayback_privateeye() {
 unit_cache_sync() {
   python3 tools/cache_sync.py
 }
-# The Financial Times, rebuilt from fifteensquared's write-ups (the posts are fetched in CI,
-# .github/workflows/fifteensquared-fetch.yml; cache-sync lands them here). The same chain
-# in one tool: tools/ft_puzzles.py parses the cached posts, rebuilds the newest
-# untried grids, newest first, and files what passes. The search is CPU, so a
-# run starts no rebuild past FT_GRID_SECONDS and one that stopped with posts
-# untried runs again at the next tick (backlog_left) until none is left. The
-# searches run on Paul's desktop when it answers (tools/ocr_remote.py, which
-# yields it the moment he games), ocr_remote.SEARCH_SLOTS posts at once;
-# OCR_REMOTE= keeps them here.
-FT_GRID_SECONDS="${FT_GRID_SECONDS:-1200}"
-unit_ft() {
-  local ft_out step_rc rc=0
-  ft_out="$(mktemp "${TMPDIR:-/tmp}/cryptic-ft.XXXXXX")"
-  # Through tee and unbuffered, so each step's lines reach the log as they are
-  # printed, and a run killed at its limit still shows where it was.
-  OCR_REMOTE="${OCR_REMOTE-$(python3 "$(dirname "$0")/desktop_hosts.py" remote)}" PYTHONUNBUFFERED=1 \
-    python3 tools/ft_puzzles.py --budget-seconds "$FT_GRID_SECONDS" 2>&1 | tee "$ft_out"
-  step_rc=${PIPESTATUS[0]}
-  if deferred_rc $step_rc; then
-    rm -f "$ft_out"
-    return $step_rc
-  fi
-  if [ $step_rc -ne 0 ]; then
-    rc=1
-    alert "tools/ft_puzzles.py failed (rc=$step_rc), so no new FT puzzle is filed until it is fixed:"$'\n'"\`\`\`"$'\n'"$(tail -12 "$ft_out" | cut -c1-200)"$'\n'"\`\`\`"
-  fi
-  rm -f "$ft_out"
+# The Financial Times from fifteensquared's write-ups is parsed, rebuilt and filed in CI
+# (.github/workflows/ft-chain.yml). What stays is what reads the media disk.
+unit_ft_pdf() {
+  local pdf_step step_rc rc=0
   # The FT's printable PDFs (2006-2018): fetch those the index lists and not yet held, then
   # file every fetched one not yet filed, then give the filed puzzles with no answers those
   # a later PDF prints in its solution grids. Each resumes, and does nothing once all are done.
@@ -349,6 +348,7 @@ unit_ft() {
     fi
     [ $step_rc -eq 0 ] || rc=1
   done
+  python3 tools/ft_puzzles.py --export-dates || rc=1   # the FT's own dates, which CI's filing reads
   return $rc
 }
 
@@ -624,6 +624,12 @@ stop_alerted=""
 lost_ids=""
 unit_annotate() {  # id [solve]
   local pending="$1" unsolved=""
+  # The choice may be an hour old (daily_units.PICKS_KEEP): what it was made under is asked again. 75: not begun.
+  local burn_pid
+  if burn_alive && burn_has_in_flight "$1"; then echo "the burn already has a run on $1; leaving it"; return 75; fi
+  if [ "$(python3 tools/weekly_usage.py --gate "$ANNOTATE_MAX_WEEKLY_PCT")" != spend ]; then
+    echo "weekly usage not under ${ANNOTATE_MAX_WEEKLY_PCT}%: $1 waits"; return 75
+  fi
   [ "${2:-}" = solve ] && unsolved="$1"
   # Restate the controlled vocabulary in the prompt from the file that defines
   # it, BEFORE the run reads it. A rule the run has to go and grep for is a rule
@@ -843,6 +849,7 @@ unit_reports() {
   # the vault answers only a room's own session: a scheduled tick holds no
   # room token, so it hands the unit to #cryptic-crosswords, whose session
   # runs this same unit with its token in the environment.
+  # The queue runs it in a tree of tools/ alone, which is enough to wake the room; the fix pass needs a whole one.
   if [ -z "${HOUSEHOLD_ROOM_TOKEN:-}" ] && python3 tools/wake_room.py --path >/dev/null; then
     python3 tools/wake_room.py -c cryptic-crosswords \
       "Bad-hint queue check due (the tick has no vault token): run 'tools/daily_update.sh unit reports' in cryptic-teacher as a tracked job (household tools/track-job.sh; bare setsid is refused). It alerts on its own if reports remain or the read fails; report only then." ||
@@ -1096,7 +1103,7 @@ if [ "${1:-}" = unit ]; then
     fetch:*) unit_fetch "${key#fetch:}" ;;
     wayback:privateeye) unit_wayback_privateeye ;;
     cache-sync) unit_cache_sync ;;
-    ft) unit_ft ;;
+    ft-pdf) unit_ft_pdf ;;
     progress-counts) unit_progress_counts ;;
     canberra-reprints) unit_canberra_reprints ;;
     checks) unit_checks ;;
@@ -1119,8 +1126,9 @@ if [ "${1:-}" = unit ]; then
   exit "$unit_rc"
 fi
 
-# --- the tick: choose the puzzles to annotate, then start what is due --------
-echo "=== cryptic-teacher tick $(date '+%Y-%m-%d %H:%M') ==="
+[ "${1:-}" = pick ] || { echo "daily_update.sh: no command ${1:-}" >&2; exit 2; }
+# --- the choice of the puzzles to annotate, for the ticks ---------------------
+echo "=== cryptic-teacher puzzle choice $(date '+%Y-%m-%d %H:%M') ==="
 
 # Newest-first, deliberately. Oldest-first looks tidier — the backlog drains in
 # order — but it means today's puzzle is always the LAST one to get hints, so the
@@ -1157,9 +1165,8 @@ echo "=== cryptic-teacher tick $(date '+%Y-%m-%d %H:%M') ==="
 # written by whatever code ran last, not by this checkout's. Both queues read
 # fields off it and read a missing field as a puzzle with nothing wrong, so an
 # index older than a field silently answers "fine" for every puzzle.
-# A tick must return in seconds (the plugin kills it at 600), and a rebuild is
-# minutes beside the corpus job, so the index is rebuilt detached, after the
-# tick has read the last one (start_index_rebuild, at the end). This tick reads
+# A rebuild is minutes beside the corpus job, so the index is rebuilt detached,
+# after the choice has read the last one (start_index_rebuild, at the end). This tick reads
 # that index only when it was built by this checkout's indexer and no rebuild
 # is writing it; otherwise it chooses no puzzle, and the next tick does.
 index_lock="$(git rev-parse --path-format=absolute --git-common-dir)/daily-tick-index.lock"
@@ -1201,9 +1208,7 @@ start_index_rebuild() {  # detached, holding none of this tick's descriptors (th
   # what makes the mode --reindex-changed), so index_ready stays true.
   if [ "$(index_rebuild_mode)" = --reindex-changed ]; then
     local burn_pid
-    # The burn runs in its own checkout; its lock lives there, not in $REPO.
-    burn_pid=$(cat "${CT_WORKTREE_ROOT:-$HOME/.cryptic-teacher}/prereset_backfill/.prereset.lock/pid" 2>/dev/null)
-    if [ -n "$burn_pid" ] && ps -o command= -p "$burn_pid" 2>/dev/null | grep prereset_backfill >/dev/null; then
+    if burn_alive; then
       echo "the pre-reset backfill is running and reindexes at its end; skipping this tick's --reindex-changed"
       return 0
     fi
@@ -1227,7 +1232,7 @@ PY
 if ! index_ready; then
   echo "the annotation index is being rebuilt or is from other code; no puzzle is chosen this tick"
   start_index_rebuild
-  exec python3 tools/unit_queue.py tick daily ${UNIT_QUEUE_DRY:+--dry-run}
+  exit 0
 fi
 annotate_blocked=$(python3 tools/failed_inputs.py skipped annotate)
 # The keys CI's solutions job landed since the last tick (daily_units.py keyed --scan).
@@ -1266,10 +1271,9 @@ SOLVE_MAX="${SOLVE_MAX:-5}"
 # fails is usually us — a crashing applier, a moved prompt file — and a fix to
 # either changes the hash, so the puzzle comes back by itself.
 # The burn (tools/prereset_backfill.sh), when it runs, takes the whole backlog, these too (below), so they are
-# not looked for. Its lock names its pid (see its own lock_is_dead).
-burn_pid=$(cat "${CT_WORKTREE_ROOT:-$HOME/.cryptic-teacher}/prereset_backfill/.prereset.lock/pid" 2>/dev/null)
+# not looked for.
 burn_up=""
-[ -n "$burn_pid" ] && ps -o command= -p "$burn_pid" 2>/dev/null | grep prereset_backfill >/dev/null && burn_up=1
+burn_alive && burn_up=1
 # Telling a clue list from a held puzzle's lists every file of the corpus: seconds, but minutes on a stalled disk,
 # and the tick's own limit then killed it with none of its units started, at every tick until the disk was calm. Past
 # SOLVE_PICK_SECS the tick goes on without a cold solve, and the next one looks again.
@@ -1418,11 +1422,6 @@ fi
 # New arrivals stay here, except one the burn already has a run on: it started
 # its run first, and a second annotation of the same puzzle only races it. The burn
 # skips the puzzles this job has running in the same way.
-# The burn's record of a run in flight is its log /tmp/ct-prereset-<id>.txt with
-# no /tmp/ct-prereset-<id>.rc yet (written when the run ends, removed at launch).
-burn_has_in_flight() {  # id
-  [ -e "/tmp/ct-prereset-$1.txt" ] && [ ! -e "/tmp/ct-prereset-$1.rc" ]
-}
 if [ -n "$burn_up" ] && [ -n "$fresh" ]; then
   mine=""
   for num in $fresh; do
@@ -1438,4 +1437,5 @@ fi
 start_index_rebuild
 ANNOTATE_MAX="$ANNOTATE_MAX" ANNOTATE_MAX_MINUTES="$ANNOTATE_MAX_MINUTES" \
   DAILY_FRESH="$fresh" DAILY_KEYED="$keyed" DAILY_PENDING="$kept" DAILY_UNSOLVED="$unsolved" DAILY_MISSES="$misses" \
-  python3 tools/unit_queue.py tick daily ${UNIT_QUEUE_DRY:+--dry-run}
+  python3 tools/daily_units.py picks --save
+echo "puzzles chosen for the next ticks in ${SECONDS}s"

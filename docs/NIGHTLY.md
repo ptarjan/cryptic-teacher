@@ -1,10 +1,13 @@
 # Nightly jobs
 
 `tools/daily_update.sh` is a queue of small units (`tools/unit_queue.py`), not
-one long run. The scheduler fires a tick every ten minutes; the tick chooses the
-puzzles to annotate under the usage gates, asks `tools/daily_units.py` what is
-due, and starts each due unit as a detached process with its own lock, time
-limit, ledger row and worktree, then exits. The units are:
+one long run. The scheduler fires a tick every ten minutes. The tick only plans,
+in seconds and from the main checkout: it asks `tools/daily_units.py` what is due,
+and starts each due unit as a detached process with its own lock, time limit,
+ledger row and worktree. The puzzles to annotate are chosen beside it, by
+`tools/daily_update.sh pick`: that reads the whole set under the usage gates in a
+tree of its own (minutes on a busy machine), and leaves its choice in
+`daily-picks.json` for the ticks of the next two hours. The units are:
 
 1. `fetch:<fetcher>`, hourly: the newest puzzle of each series. Only
    `fetch:fetch_privateeye` (its Wayback pass reads the Media disk) is
@@ -16,11 +19,10 @@ limit, ledger row and worktree, then exits. The units are:
    why: the Listener's clues are printed only behind the Times' paywall, and
    the Nation's weekly cryptic ended in April 2020. `tools/series_health.py`
    `STALE_AFTER_DAYS` alarms on a series silent past its cadence;
-2. `ft`: the FT rebuilt from fifteensquared's write-ups, a backfill with no
-   per-run cap: it works to a wall-clock budget, and one that stops with
-   backlog left runs again at the next tick (`unit_queue.backlog_left`) until
-   it is drained. It stays local because the grid search runs on Paul's
-   desktop. `bucket:telegraph`, `xval:globe`, `azed` and `genius` run in CI
+2. `ft-pdf`, weekly: the FT's printable PDFs, on the media disk. The FT rebuilt
+   from fifteensquared's write-ups runs in CI (`ft-chain.yml`) after each fetch
+   of the posts, to a wall-clock budget; what it leaves is due at its next run.
+   `bucket:telegraph`, `xval:globe`, `azed` and `genius` run in CI
    (`telegraph-bucket.yml`, `daily-units.yml`), as do the Times and Telegraph
    blog chains (`blog-chain.yml`); each commits its own filings, e.g. "File
    azed-1738, azed-1739, azed-1740 and 14 more (azed backfill)";
@@ -48,6 +50,15 @@ A unit whose limit is over 30 minutes first waits, in its own process, for the
 household's memory gate (`job_after.py space`, where that tool is): the wait is
 outside its limit, holds no tree, counts against its class, and `status` shows
 it. The queue's own memory, CPU and burn-first gates still decide what starts.
+
+What a unit is charged at the memory gate is its own: `unit_queue.py run` writes
+each run's peak memory in its end row, and the next start needs a quarter more than
+the highest of the last five. Only the units `daily_units.LIGHT` names may be
+charged under 600 MB; they wait for no CPU gate either (seconds of CPU at nice 19).
+Those that read nothing under `puzzles/` (`TOOLS_ONLY`) run in trees with `tools/`
+alone, beside the whole trees, so an hour-long unit holds none of them up. A unit's
+limit counts from when its tree is ready; a setup over 30 s says in the log which
+step took it.
 
 Passes over most of the puzzle set go one at a time on a host (`tools/whole_set.py`):
 the cross-check while it lists the set and reads its sources' indexes, the burn's
@@ -195,18 +206,15 @@ main checkout's follow, a `reset --hard` of the whole tree: ~3 s of CPU each):
 exits there. It still runs a full tick every 15 minutes, which is what
 carries a pushed fix into its worktree.
 
-`cryptic-books` and `cryptic-daily` do the same through `python3
-tools/unit_queue.py idle <queue>` (`unit_queue.why_run`), asked by
-`tools/acquire_books.sh` and `tools/daily_update.sh` before their worktree
-setup. A tick is skipped when it could start nothing: the host is over the
-memory or CPU gate that makes `tick()` hold every due unit back (both queues),
-or, for books, the planner (`book_units.plan`, marked `SELF_PLANNING` because it
-reads only the ledger and `book_queue.py`) names no due unit. Daily's tick is
-planned by its shell (the annotation picks), so past the gates it always runs.
-Each queue still runs a full tick once an hour (`FULL_EVERY`, stamped in
-`$XDG_STATE_HOME/cryptic-teacher/units/<queue>.full_tick`). A skipped tick
-also skips `daily_units.after_tick`'s every-fetcher-down alert and the ledger
-compaction until the next full tick. `UNIT_QUEUE_DRY=1` never skips.
+`cryptic-books` does the same through `python3 tools/unit_queue.py idle books`
+(`unit_queue.why_run`), asked by `tools/acquire_books.sh` before its worktree setup:
+a tick is skipped when it could start nothing, as the host is over the memory or CPU
+gate, or the planner (`book_units.plan`, marked `SELF_PLANNING` because it reads only
+the ledger and `book_queue.py`) names no due unit. `cryptic-daily` always plans, with no
+tree; `idle daily` decides whether it starts a new choice of puzzles beside that, which
+it does not over those gates. Each queue still runs in full (daily: a choice) once an
+hour (`FULL_EVERY`, stamped in
+`$XDG_STATE_HOME/cryptic-teacher/units/<queue>.full_tick`).
 
 `tools/build_abbreviations.table()` (2.4 s of CPU to build, paid by every
 import of `blog_facts`) is cached in `~/.cache/cryptic-abbreviations-table.json`,

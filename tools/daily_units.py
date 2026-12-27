@@ -5,19 +5,22 @@
     python3 tools/daily_units.py keyed --scan     # note those keyed by commits that reached origin/master (CI)
     python3 tools/daily_units.py keyed --recent   # those noted within FRESH_DAYS, for the annotation queue
     python3 tools/daily_units.py keyed --written-up  # those a CI run answered from a blog within WRITTEN_UP_DAYS
+    python3 tools/daily_units.py picks --save     # keep the DAILY_* choice in the environment for the ticks
     python3 tools/daily_units.py job <key>        # the unit's name in its commit subject
     python3 tools/daily_units.py generated <key>  # "all" or "none": does it need the generated files at start
 
-tools/daily_update.sh with no argument is the tick: it chooses the puzzles to
-annotate (its selection blocks, under the usage gates) and hands them here in
-DAILY_FRESH (those of it there for a new key alone in DAILY_KEYED) /
-DAILY_PENDING / DAILY_UNSOLVED / DAILY_MISSES; plan() adds the
-fetch-and-file phases, each on its own cadence. Each unit runs
+tools/daily_update.sh with no argument is the tick: plan() and nothing else,
+from the main checkout, in seconds. The puzzles to annotate are chosen by
+`tools/daily_update.sh pick`, a process of its own the tick starts (its
+selection blocks, under the usage gates): it leaves them in PICKS
+(`daily_units.py picks --save`) as DAILY_FRESH (those of it there for a new key
+alone in DAILY_KEYED) / DAILY_PENDING / DAILY_UNSOLVED / DAILY_MISSES, and
+plan() adds the fetch-and-file phases, each on its own cadence. Each unit runs
 `tools/daily_update.sh unit <key> [args]` in one of SLOTS trees and commits
 and pushes what it changed itself.
 
 The dependencies, all here:
-  * every filing unit (fetch:*, blog:*, ft, azed) cross-checks and
+  * every filing unit (fetch:*, blog:*, ft-pdf, azed) cross-checks and
     commits its own filings, so nothing waits for a sibling to file;
   * blog-facts (the blog caches re-read after a blog fetch) runs in CI now,
     .github/workflows/blog-facts.yml;
@@ -36,6 +39,7 @@ from pathlib import Path
 
 import footprint
 import gitio
+import json_merge
 from unit_queue import STATE, Unit, main_checkout
 
 TOOLS = Path(__file__).resolve().parent
@@ -47,12 +51,21 @@ LOG = ".update.log"
 #: A machine with a small footprint (tools/footprint.py) has 1 by default.
 SLOTS = footprint.unit_trees() or 6
 TREE = "daily_unit"
+#: Trees with tools/ alone, for the units that read nothing under puzzles/
+#: (TOOLS_ONLY): ready in seconds, and beside the whole trees, so an hour-long
+#: unit holds none of these up.
+TOOLS_SLOTS = 2
+TOOLS_TREE = "daily_tools"
+TOOLS_ONLY = ("cache-sync", "minute", "reports")
+#: Units of little memory and seconds of CPU (unit_queue.Unit.light): each is
+#: charged what it was measured to hold, and waits for no CPU gate.
+LIGHT = (*TOOLS_ONLY, "progress-counts", "checks")
 #: Model runs (annotate, miss, reports) at once, and backfills draining at
 #: once: with both full, SLOTS - 4 trees are left for the fetchers and the
 #: rest, so a backfill that reruns until its backlog is done never makes a
 #: new puzzle wait.
 LIMITS = {"claude": 2, "backfill": 2}
-BACKFILLS = ("ft", "azed")
+BACKFILLS = ("ft-pdf", "azed")
 #: Small footprint, more than one tree: model runs and backfills together leave
 #: one for the fetchers and the rest (unit_queue.tick). With one tree it is
 #: plan()'s order that gives them their turn (small_order).
@@ -133,7 +146,7 @@ FRESH_DAYS = 2
 WRITTEN_UP_DAYS = 7
 
 #: (key, every, timeout seconds, trigger) of the phases that run on a cadence.
-#: A backfill (ft, azed) has no per-run cap: it works to a
+#: A backfill (ft-pdf, azed) has no per-run cap: it works to a
 #: wall-clock budget (daily_update.sh) at its source's own request pace, and
 #: one that stopped with backlog left runs again at the next tick
 #: (unit_queue.backlog_left), so `every` is only how often it looks for new
@@ -152,7 +165,9 @@ PHASES = [
     # has tried (privateeye_wayback.py file --daily); the fetch itself is CI's.
     ("wayback:privateeye", 6 * HOUR, 45 * 60, ()),
     ("solutions", 3 * HOUR, 60 * 60, ()),
-    ("ft", 6 * HOUR, 75 * 60, ()),
+    # The FT's printable PDFs, on the media disk: a closed set (2006-2018), nearly drained. The FT from
+    # fifteensquared's posts is filed in CI (.github/workflows/ft-chain.yml).
+    ("ft-pdf", 7 * DAY, 75 * 60, ()),
     # Lands the raw fetch caches CI writes (tools/cache_sync.py): add-only.
     ("cache-sync", 3 * HOUR, 30 * 60, ()),
     # azed, genius and xval:globe run in CI (.github/workflows/daily-units.yml); the minute
@@ -184,7 +199,7 @@ GENERATED = {
     "solutions": False,
     "cache-sync": False,
     "xval": False,
-    "ft": False,
+    "ft-pdf": False,
     "azed": False,
     "genius": False,
     "blog-facts": False,
@@ -242,13 +257,40 @@ def awaits_ledger(now):
     return t.tm_hour < LEDGER_WAIT_UNTIL and not (COVERAGE_STATE / f"{time.strftime('%Y-%m-%d', t)}.json").exists()
 
 
+#: What `daily_update.sh pick` last chose, and how old it may be. A tick starts
+#: a choice at least hourly (unit_queue.FULL_EVERY); one older than this is no
+#: evidence about the usage gate it was made under, so no puzzle is started.
+PICKS = STATE / "daily-picks.json"
+PICKS_KEEP = 2 * HOUR
+PICK_NAMES = ("DAILY_FRESH", "DAILY_KEYED", "DAILY_PENDING", "DAILY_UNSOLVED", "DAILY_MISSES")
+
+
+def save_picks(now=None):
+    """The choice in the environment (PICK_NAMES), kept for the ticks."""
+    PICKS.parent.mkdir(parents=True, exist_ok=True)
+    json_merge.write_atomic(PICKS, json.dumps({"at": time.time() if now is None else now,
+                                               **{n: os.environ.get(n, "") for n in PICK_NAMES}}), sync=False)
+
+
+def picks(now):
+    """{name: text} of the choice: the environment's when it holds one, else the saved one while it is fresh."""
+    if any(n in os.environ for n in PICK_NAMES):
+        return {n: os.environ.get(n, "") for n in PICK_NAMES}
+    try:
+        held = json.loads(PICKS.read_text())
+    except (OSError, ValueError):
+        return dict.fromkeys(PICK_NAMES, "")
+    return {n: held.get(n, "") if now - held.get("at", 0) < PICKS_KEEP else "" for n in PICK_NAMES}
+
+
 def plan(ledger, now):
     out = []
-    fresh = os.environ.get("DAILY_FRESH", "").split()
-    keyed_old = set(os.environ.get("DAILY_KEYED", "").split())
-    pending = os.environ.get("DAILY_PENDING", "").split()
-    unsolved = set(os.environ.get("DAILY_UNSOLVED", "").split())
-    misses = [line.split() for line in os.environ.get("DAILY_MISSES", "").splitlines() if line.strip()]
+    chosen = picks(now)
+    fresh = chosen["DAILY_FRESH"].split()
+    keyed_old = set(chosen["DAILY_KEYED"].split())
+    pending = chosen["DAILY_PENDING"].split()
+    unsolved = set(chosen["DAILY_UNSOLVED"].split())
+    misses = [line.split() for line in chosen["DAILY_MISSES"].splitlines() if line.strip()]
     miss_keys = tuple(f"miss:{pid}:{eid}" for pid, eid in misses)
     if not annotate_paused(ledger, now):
         for i in fresh:
@@ -271,6 +313,7 @@ def plan(ledger, now):
         if key == "progress-counts" and awaits_ledger(now):
             continue
         out.append(unit(key, timeout=timeout, every=every, trigger=trigger, after=trigger,
+                        light=key in LIGHT, tools_only=key in TOOLS_ONLY,
                         cls="claude" if key == "reports" else "backfill" if key in BACKFILLS else ""))
     return small_order(out, ledger, now) if footprint.on() else out
 
@@ -279,18 +322,24 @@ def small_order(units, ledger, now):
     """Small footprint: the few trees go to the short units first (fetches,
     bookkeeping; each due hours apart), then new arrivals and misses, then a
     backfill, the backlog and the reports. A backfill that stopped with work
-    left is otherwise due again at once, so it waits BACKFILL_REST."""
+    left is otherwise due again at once, so it waits BACKFILL_REST. Any other
+    unit that stopped with work left goes behind everything else that is due,
+    and the short ones go longest since their last start first, so one that is
+    always due (solutions, days at a time) cannot keep the tree."""
     def resting(u):
         end = ledger.last_end.get(u.key)
         return u.cls == "backfill" and end is not None and end.get("more") and now - end["at"] < BACKFILL_REST
 
+    def since(u):
+        return ledger.last_start.get(u.key, {}).get("at", 0) if not u.cls else 0
+
     def rank(u):
         if not u.cls:
-            return 0
+            return 5 if ledger.last_end.get(u.key, {}).get("more") else 0
         if u.tag in ("fresh", "keyed") or u.key.startswith("miss:"):
             return 1
         return 2 if u.cls == "backfill" else 3 if u.key.startswith("annotate:") else 4
-    return sorted((u for u in units if not resting(u)), key=rank)
+    return sorted((u for u in units if not resting(u)), key=lambda u: (rank(u), since(u)))
 
 
 def after_tick(ledger, now):
@@ -467,6 +516,9 @@ def main(argv):
             print(f"daily_units.py: no unit kind {argv[1]!r} in GENERATED", file=sys.stderr)
             return 2
         print("all" if reads_generated(argv[1]) else "none")
+        return 0
+    if argv == ["picks", "--save"]:
+        save_picks()
         return 0
     if argv[:2] == ["keyed", "--record"]:
         record_keyed()

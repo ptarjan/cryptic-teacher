@@ -108,7 +108,12 @@ def tick(script, idle_rc):
         (tools / "yield_cpu.sh").write_text("")
         (tools / "nightly_worktree.sh").write_text(f"echo worktree >> {ran}\nexit 7\n")
         (bin_ / "python3").write_text(f"""#!/bin/sh
-case "$1 $2" in *"/unit_queue.py idle") echo idle >> {ran}; exit {idle_rc} ;; esac
+case "$1 $2" in
+  *"/unit_queue.py idle") echo idle >> {ran}; exit {idle_rc} ;;
+  *"/unit_queue.py tick") for _ in $(seq 100); do [ {idle_rc} = 0 ] || grep -q worktree {ran} && break; sleep 0.1; done
+    echo tick >> {ran}; exit 0 ;;
+  "-c "*) exec {sys.executable} "$@" ;;
+esac
 exit 1
 """)
         (bin_ / "python3").chmod(0o755)
@@ -118,9 +123,14 @@ exit 1
         return done.returncode, ran.read_text().split() if ran.exists() else []
 
 
-for f in ("acquire_books.sh", "daily_update.sh"):
-    got = {rc: tick(f, rc) for rc in (0, 1)}
-    if got != {0: (0, ["idle"]), 1: (7, ["idle", "worktree"])}:
-        print(f"FAIL {f} lacks the idle guard: {got}")
-        sys.exit(1)
-    print(f"ok   {f} asks idle before its worktree")
+got = {rc: tick("acquire_books.sh", rc) for rc in (0, 1)}
+if got != {0: (0, ["idle"]), 1: (7, ["idle", "worktree"])}:
+    print(f"FAIL acquire_books.sh lacks the idle guard: {got}")
+    sys.exit(1)
+print("ok   acquire_books.sh asks idle before its worktree")
+# The daily tick always plans, in the checkout it starts from; the worktree is its puzzle choice's, a process beside it.
+got = {rc: tick("daily_update.sh", rc) for rc in (0, 1)}
+if (got[0], got[1][0], got[1][1][:1], sorted(got[1][1])) != ((0, ["idle", "tick"]), 0, ["idle"], ["idle", "tick", "worktree"]):
+    print(f"FAIL daily_update.sh's tick: {got}")
+    sys.exit(1)
+print("ok   daily_update.sh plans at every tick and chooses puzzles beside it")
