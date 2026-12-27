@@ -286,10 +286,12 @@ def file_held(puzzle, verdict, tool, target, mend=None):
         verdict["skip"] = "already held"
 
 
-def read_unit(name, before, read, append, version, tool, series, row, mend=None):
+def read_unit(name, before, read, append, version, tool, series, row, mend=None, refuse=None):
     """Read the page `name` (its last ledger row `before`): `read()` gives (verdict, puzzle or None). A whole puzzle is filed
     (file_whole), one short of a doubtful clue only is filed without it (file_unreadable), and `row(verdict)`, the verdict with
-    the paper's stamps, goes to `append`. A raise is a crash row, the page due again until CRASH_LIMIT of them; the VLM
+    the paper's stamps, goes to `append`. `refuse(puzzle)`, where the paper has one, names {light: why} of the clues that
+    keep a reading from being filed: no new file is written from it, a held file takes none of them, and the row is not
+    "whole" ("heldBack"). A raise is a crash row, the page due again until CRASH_LIMIT of them; the VLM
     going down is neither (scan_queue.vlm_down): nothing is recorded. Returns "read" or "failed"."""
     from fetch_puzzle import puzzle_path
     try:
@@ -308,7 +310,13 @@ def read_unit(name, before, read, append, version, tool, series, row, mend=None)
     scan_queue.vlm_guard(f"{name} row")  # a read the VLM spooled or lost is deferred before anything is filed
     if puzzle is not None:
         target = puzzle_path(series, verdict["number"])
-        if verdict.get("whole"):
+        if held_back := refuse(puzzle) if refuse else {}:
+            verdict["whole"] = False
+            verdict["heldBack"] = {lid: why[:200] for lid, why in held_back.items()}
+            verdict["unproven"] = sorted({*(verdict.get("unproven") or ()), *held_back})
+        if held_back and not target.exists():
+            pass  # stays unfiled, and due at the next fix
+        elif verdict.get("whole"):
             file_whole(puzzle, verdict, tool, target, mend)
         else:
             file_unreadable(puzzle, verdict, tool, target)

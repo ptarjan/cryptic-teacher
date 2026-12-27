@@ -702,12 +702,41 @@ def gj_cap():
     return gj.VLM_BLANKS
 
 
+#: CUT_FIX 1: a page is filed only with a clue on every light and neither list cut at one edge (filing_faults): a page was
+#: filed with up to two clues missing, and Nos 323 and 341 with their Down lines' ends cropped off. A page so held back,
+#: or named in tools/data/mephisto_cut.json (filed short or cut before this; a committed list nothing writes), is read
+#: once by each CUT_FIX.
+CUT_FIX = 1
+CUT_FILE = ROOT / "tools" / "data" / "mephisto_cut.json"
+_CUT_NAMES = None
+
+
+def cut_names():
+    """The bare GALE_*.pdf names filed with a blank clue or a cut list."""
+    global _CUT_NAMES
+    if _CUT_NAMES is None:
+        _CUT_NAMES = gi.committed_names(CUT_FILE)
+    return _CUT_NAMES
+
+
+def filing_faults(puzzle):
+    """{light: why} of the lights that keep the reading `puzzle` from being filed: no clue text, or a list cut at one edge
+    (clue_cutoff.cut_columns)."""
+    import clue_cutoff
+    from groups import entry_id
+    out = {entry_id(e): "no clue text" for e in puzzle["entries"] if not ((e.get("clue") or {}).get("text") or "").strip()}
+    return {**out, **clue_cutoff.cut_columns(puzzle)}
+
+
 def read_done(row, done=None):
     """Whether a ledger row is a verdict of this VERSION: a crashed attempt is not, so the page stays due. A page
     refused for want of a number before the Gale list's titles set it (STALE_UNNUMBERED) is read again once, and
     again at NUMBER_FIX (the titles grew, a misread title no longer breaks its neighbours, the page's printed
     number counts); a page whose one printed number (UNCONFIRMED) a page near it in `done` (the ledger) now
     holds too is read again."""
+    if row and row.get("cutFix", 0) < CUT_FIX and row.get("version") == VERSION and not row.get("failed") \
+            and (row.get("heldBack") or row.get("file") in cut_names()):
+        return False
     if row and row.get("refused") == STALE_UNNUMBERED:
         return False
     if gale_read.down_row(row):
@@ -4488,7 +4517,7 @@ def keep_best(verdict, stamps, store=STORE):
 
 def stamped(verdict, store=STORE):
     """The ledger row of a read: `verdict` stamped with every fix this code reads by, or the better earlier row kept (keep_best)."""
-    return keep_best(verdict, {"version": VERSION, "unreadableFix": gale_read.UNREADABLE_FIX, "gateFix": gale_read.GATE_FIX, "gridFix": GRID_FIX, "numberFix": NUMBER_FIX,
+    return keep_best(verdict, {"cutFix": CUT_FIX, "version": VERSION, "unreadableFix": gale_read.UNREADABLE_FIX, "gateFix": gale_read.GATE_FIX, "gridFix": GRID_FIX, "numberFix": NUMBER_FIX,
                 "tailFix": TAIL_FIX, "runFix": RUN_FIX, "countFix": COUNT_FIX, "bridgeFix": BRIDGE_FIX, "anchorFix": ANCHOR_FIX, "columnFix": COLUMN_FIX,
                 "bareFix": BARE_FIX, "listsFix": LISTS_FIX, "wrapFix": WRAP_FIX,
                 "leftFix": LEFT_FIX, "midFix": MID_FIX, "headFix": HEAD_FIX,
@@ -4509,7 +4538,7 @@ def read_unit(rel, saved=SAVED, store=STORE):
     if not path.exists() or read_done(before, ledger):
         return "current"
     return gale_read.read_unit(name, before, lambda: read_page(path, store), lambda row: append_row(row, store),
-                               VERSION, TOOL, SERIES, row=lambda verdict: stamped(verdict, store))
+                               VERSION, TOOL, SERIES, row=lambda verdict: stamped(verdict, store), refuse=filing_faults)
 
 
 def main(argv=None):
