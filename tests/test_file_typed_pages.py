@@ -188,16 +188,25 @@ def test_a_listener_loses_no_typed_clue_and_leaves_no_light_unread():
     assert "2-down" in listener(Fgl(lambda c: {k: v for k, v in c.items() if k != "2-down"}))[2]
 
 
-def rows_of_filed(series):
-    """A filed barred puzzle's "bars" rows, the form a .grid is typed in."""
-    for path in sorted((Path(typed.__file__).resolve().parent.parent / "puzzles" / series).rglob("*.json")):
-        puzzle = json.loads(path.read_text())
-        if puzzle.get("bars") and not puzzle.get("unnumberedRuns"):
-            return puzzle["bars"]
+#: A filed barred puzzle's "bars" rows (mephisto-3253), the form a .grid is typed in.
+BARRED = [
+    "b...b..+.b..",
+    "....br...br.",
+    "....b.r..b..",
+    "rrr+rrrr+rr.",
+    ".b.b.rb.b...",
+    "...b.bb.+rr.",
+    "rrrb.b..b.b.",
+    "...b.r..b...",
+    "rr+rrrr+rrr.",
+    "..b.r..b....",
+    "r.b.br.b...b",
+    "...r........",
+]
 
 
 def test_a_typed_barred_grid_is_one_our_reader_found_or_two_readers_that_fits():
-    rows = rows_of_filed("mephisto")
+    rows = BARRED
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp, "a.grid")
         path.write_text("\n".join(rows) + "\n")
