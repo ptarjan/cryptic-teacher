@@ -182,11 +182,10 @@ panelQuiet: {
   reg["clue-" + entryId(entry)].listeners.click[0]();
   assert(el("hint-rungs").children.length, "the clue opens with rungs to take");
 
-  const quiet = () => ["hint-body", "hint-track", "hint-next", "hint-escape"].map((id) => el(id).writes);
+  const quiet = () => ["hint-body", "hint-track", "hint-escape"].map((id) => el(id).writes);
   const before = quiet();
   const patBefore = el("hint-pattern").writes;
-  // The rungs live in the track now; hint-next keeps the lead-in and Reveal.
-  const buttons = el("hint-track").children.concat(el("hint-next").children);
+  const buttons = el("hint-track").children.slice();
   const bodyBefore = el("hint-body").innerHTML;
 
   // One letter short of the answer: the last one would solve the entry, and a
@@ -197,11 +196,11 @@ panelQuiet: {
     "the letters really went into the grid: " + el("hint-pattern").innerHTML.slice(0, 90));
   assert(el("hint-pattern").writes > patBefore, "the pattern row is what typing updates");
   assert(String(quiet()) === String(before),
-    `typing rewrote the hint panel: body/next/escape ${quiet()} vs ${before}`);
+    `typing rewrote the hint panel: body/track/escape ${quiet()} vs ${before}`);
   // Node identity, not equal markup. Equal markup is what a rebuild that happens
   // to produce the same string also gives you; the same objects can only mean no
   // teardown happened, which is the thing that costs a repaint.
-  const nowButtons = el("hint-track").children.concat(el("hint-next").children);
+  const nowButtons = el("hint-track").children;
   assert(nowButtons.length === buttons.length && buttons.every((b, i) => nowButtons[i] === b),
     "the rung buttons survive typing as the very same nodes");
 
@@ -217,7 +216,7 @@ panelQuiet: {
     `taking "${label}" after typing showed nothing: ` + el("hint-body").innerHTML.slice(0, 140));
   assert(el("hint-body").innerHTML !== bodyBefore, "the body says something new");
   assert(el("hint-body").writes > before[0], "a real change is written, not skipped");
-  assert(el("hint-track").children.length !== buttons.length - el("hint-next").children.length
+  assert(el("hint-track").children.length !== buttons.length
     || el("hint-track").children.some((b, i) => b !== buttons[i]),
     "and the rung row is rebuilt once the ladder actually moves");
 
