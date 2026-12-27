@@ -194,6 +194,28 @@ pt.record(state, {}, {"at": T, "paper": "times", "pile": "reread", "action": "wa
 pt.record(state, {}, {"at": T + 2 * MIN, "paper": "times", "action": "queue", "until": T + 900 * MIN, "feed": True})
 assert "why" not in state["piles"]["times/reread"]
 
+# A pile well past the size its wait's reason was given at no longer waits behind it, and its owner is asked at once,
+# though the pile is being worked on; a new `wait`, or a check at the new size, answers for what is there now.
+state = fresh(ftcryptic__hints=3, nation__hints=40)
+state["feed_told"] = pt.last_word(state)
+for paper in ("ftcryptic", "nation"):
+    pt.record(state, {}, {"at": T, "paper": paper, "pile": "hints", "action": "wait", "until": T + 9000 * MIN, "why": f"{paper} why"})
+state["piles"]["ftcryptic/hints"]["n"], state["piles"]["nation/hints"]["n"] = 12, 80   # 9 over; twice, not more
+assert set(pt.statuses(state, T + 70 * MIN).values()) == {"wait"} and not heard(state, T + 70 * MIN)
+state["piles"]["ftcryptic/hints"]["n"] = 513
+assert pt.statuses(state, T + 70 * MIN) == {"ftcryptic/hints": "idle", "nation/hints": "wait"}
+assert "until" not in pt.public(state, T + 70 * MIN)["piles"]["ftcryptic"]["hints"]
+text = dict(heard(state, T + 10 * MIN))[pt.SITE]
+assert "ftcryptic hints: 513" in text and "given for 3," in text and "nation" not in text, text
+assert not heard(state, T + 20 * MIN), "asked once in RECHECK"
+pt.record(state, {}, {"at": T + 30 * MIN, "paper": "ftcryptic", "pile": "hints", "action": "checked", "found": "all are queued"})
+assert pt.statuses(state, T + 70 * MIN)["ftcryptic/hints"] == "wait"
+# One given before the first count has no size to judge by.
+state = fresh(azed__hints=0)
+pt.record(state, {}, {"at": T, "paper": "azed", "pile": "hints", "action": "wait", "until": T + 9000 * MIN, "why": "x"})
+state["piles"]["azed/hints"]["n"] = 57
+assert pt.statuses(state, T + 70 * MIN) == {"azed/hints": "wait"}
+
 # A day's row counted again sets the sizes again, though the night's own piles are the same.
 progress, held = pt.progress, {n: getattr(pt.progress, n) for n in ("load_counts", "load", "clue_lists")}
 row = {"tls": [30, 20, 10, 9, 8, None, None, None]}

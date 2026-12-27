@@ -27,7 +27,7 @@ pile also finishes one.
 status() is "idle" only where a record of the work reaches here. Without one the pile is "dark", and only a day
 with nothing finished alarms. A desktop feed that is down, or that never wrote, makes its piles dark and alarms none
 of them; a feed that stopped is told once. A pile whose worker is busy on another paper is "turn" for TURN_MAX, one
-with a time to wait for "wait".
+with a time to wait for "wait", until it is well past the size its reason was given at (outgrown()).
 """
 import argparse
 import collections
@@ -69,6 +69,7 @@ IDLE = HOUR              # no work for this long alarms
 AGAIN = 3 * HOUR         # and the same spell again after this
 ROOM_GAP = HOUR          # a room is woken at most this often
 RECHECK = 3 * HOUR       # a wait nobody has checked for this long is asked about, and a room at most this often
+GREW = 10                # a pile at more than twice the size its wait's reason was given at, and this many over, has outgrown it
 LISTED = 15              # piles a wake gives a line each; the rest it names
 TURN_MAX = 3 * HOUR      # how long "its worker is busy on another paper" excuses a pile
 DARK_IDLE = 24 * HOUR    # nothing finished for this long, where no record of the work reaches here
@@ -406,13 +407,13 @@ def record(state, where, ev):
         return
     if action == "wait":
         row = piles.setdefault(f"{s}/{ev['pile']}", {"n": 0})
-        row.update(until=epoch(ev.get("until")), why=ev.get("why"), noted=at, checked=at, estimated=False)
+        row.update(until=epoch(ev.get("until")), why=ev.get("why"), noted=at, checked=at, estimated=False, sized=row["n"])
         row.pop("found", None)
         return
     if action == "checked":  # a look at why it waits: no work on the pile, and no later end
         row = piles.get(f"{s}/{ev['pile']}")
         if row is not None:
-            row.update(checked=at, found=ev.get("found"))
+            row.update(checked=at, found=ev.get("found"), sized=row["n"])
         return
     known = where.setdefault(s, {})
     pile = pile_of(state, known, ev)
@@ -497,8 +498,17 @@ def last_touch(pile):
     return max(pile.get("work", 0), pile.get("maybe", 0), last_done(pile))
 
 
+def outgrown(pile):
+    """Whether the pile is well past the size its wait's reason was given or last checked at: the reason was of those
+    puzzles, not of what came since (12-27: 513 Financial Times puzzles stood behind a reason for 3), so it holds no more.
+    A wait with no size on record (0: given before the first count) is not judged."""
+    sized = pile.get("sized") or 0
+    return bool(pile.get("why") and sized and pile["n"] > 2 * sized and pile["n"] - sized >= GREW)
+
+
 def statuses(state, now):
-    """{pile: working, wait, turn, dark or idle} of the target's piles with puzzles in them."""
+    """{pile: working, wait, turn, dark or idle} of the target's piles with puzzles in them. A wait whose pile has
+    outgrown its reason is none."""
     busy = collections.Counter()
     for name, pile in state["piles"].items():
         busy[worker(name)] = max(busy[worker(name)], pile.get("work", 0))
@@ -509,7 +519,7 @@ def statuses(state, now):
         still = now - max(last_touch(pile), seen)
         if now - last_touch(pile) < IDLE:
             return "working"
-        if (pile.get("until") or 0) > now:
+        if (pile.get("until") or 0) > now and not outgrown(pile):
             return "wait"
         if not recorded(state, name, now):
             return "dark"
@@ -532,7 +542,9 @@ def alarms(state, now):
             line = (f"last worked on {local(max(pile.get('work', 0), pile.get('done', 0)))}" if pile.get("work") else
                     f"no work seen; it shrank before the count of {local(pile['fell'])}" if pile.get("fell") else
                     "no work seen on it yet")
-            if pile.get("until"):
+            if outgrown(pile):
+                line += f"; its wait was given for {pile['sized']:,} of them"
+            elif pile.get("until"):
                 line += f"; it was to start by {local(pile['until'])}"
         elif at == "dark" and now - last_done(pile) >= DARK_IDLE and (
                 plan.owner == SITE or now - last_word(state) < FEED_STALE <= now - state.get("feed_since", now)):
@@ -544,19 +556,22 @@ def alarms(state, now):
 
 
 def unchecked(state, now):
-    """{room: [(pile, line)]} of the waiting piles whose reason nobody checked in RECHECK, the largest first."""
+    """{room: [(pile, line)]} of the waiting piles whose reason nobody checked in RECHECK, and of those that outgrew
+    theirs, whatever is being done on them and however lately it was checked; the largest first."""
     out = collections.defaultdict(list)
     for name, at in sorted(statuses(state, now).items(), key=lambda kv: -state["piles"][kv[0]]["n"]):
         s, key = name.split("/", 1)
         pile = state["piles"][name]
-        if at != "wait" or key in NO_ALARM or now - pile.get("checked", 0) < RECHECK:
+        over = outgrown(pile) and (pile.get("until") or 0) > now
+        if key in NO_ALARM or not over and (at != "wait" or now - pile.get("checked", 0) < RECHECK):
             continue
         why = pile.get("why") or ("none given: the start is the desktop reader's queue's"
                                   + (", an estimate" if pile.get("estimated") else ""))
         checked = local(pile["checked"]) if pile.get("checked") else "never"
         out[coverage_plans.plan(s, key).owner].append(
             (name, f"- {s} {key}: {pile['n']:,} puzzles, waits until {local(pile['until'])}, last checked {checked}. "
-                   f"Reason: {why}"))
+                   + (f"It has outgrown its reason, given for {pile['sized']:,}, and no longer counts as waiting. " if over else "")
+                   + f"Reason: {why}"))
     return dict(out)
 
 
@@ -567,8 +582,8 @@ def recheck(state, now, tell):
         if now - rooms.get(room, 0) < RECHECK:
             continue
         text = ("Pile tracker (tools/pile_track.py): these piles of yours are waiting, and their reasons have not been "
-                "checked for 3 hours or more. Prove that each reason still holds (look now, do not assume), and start "
-                "whatever can go. Then answer with `python3 tools/pile_track.py checked PAPER PILE [PAPER PILE ...] "
+                "checked for 3 hours or more, or were given when the pile was under half its size. Prove "
+                "that each reason still holds (look now, do not assume), and start whatever can go. Then answer with `python3 tools/pile_track.py checked PAPER PILE [PAPER PILE ...] "
                 "--found TEXT`, TEXT being what you looked at. That does not move an end time. Where a reason no longer "
                 "holds, give the pile its new one with `wait`, its --until now if nothing holds it.\n"
                 + "\n".join(line for _, line in rows))
@@ -682,7 +697,8 @@ def show(state, now):
         if (pile.get("until") or 0) > now:
             checked = local(pile["checked"]) if pile.get("checked") else "never"
             found = f" (found: {pile['found']})" if pile.get("found") else ""
-            why = f" until {local(pile['until'])}, checked {checked}{found}. {why}"
+            over = f", OUTGROWN: the reason is of {pile['sized']:,}" if outgrown(pile) else ""
+            why = f" until {local(pile['until'])}, checked {checked}{found}{over}. {why}"
         print(f"{at:8} {name:26} {pile['n']:6,}  worked {local(pile.get('work')):16} finished {local(pile.get('done')):16}"
               f" {sum(pile.get('hours', {}).values())} in a day {why}")
     for room, rows in alarms(state, now).items():
