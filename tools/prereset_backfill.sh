@@ -2358,7 +2358,8 @@ reexec_self() {
 # whose command line is `. "$0"`; HUP too, but track-job starts the burn with
 # SIGHUP ignored, which bash cannot trap, so USR1 is the one that works), or the
 # watcher below, which every CT_RELOAD_POLL (180s) sees origin/master's tools/
-# code differ from the tree's and sends USR1. The burn does not wind down to be reloaded, because
+# code differ from the tree's and sends USR1, CT_RELOAD_GAP (900s) after the last reload
+# at the soonest: a burst of pushes is one reload, as each holds the pool up for its sync. The burn does not wind down to be reloaded, because
 # nothing needs it to: a run is a fresh process off the tree, and the tree
 # reaches origin at once instead of at the next hourly sync_wave, and the shell
 # code re-execs onto it, adopting the runs in flight. So a reload never stops a
@@ -2386,11 +2387,9 @@ reload_watch() {  # one watcher at a time, firing once; reload_burn starts the n
   WATCH_PID=""
   [ "$DRY_RUN" = 1 ] && return 0
   (
-    while sleep "${CT_RELOAD_POLL:-180}"; do
-      python3 "$REPO/tools/hot_reload.py" check "$REPO" >/dev/null 2>&1 || continue
-      kill -USR1 $$
-      exit 0
-    done
+    sleep "${CT_RELOAD_GAP:-900}"
+    until python3 "$REPO/tools/hot_reload.py" check "$REPO" >/dev/null 2>&1; do sleep "${CT_RELOAD_POLL:-180}"; done
+    kill -USR1 $$
   ) 9>&- &  # not the tree's lease (fd 9): a sleep outliving the burn would hold it
   WATCH_PID=$!
 }
@@ -2520,7 +2519,7 @@ merge_edited_data() {
     [ "$(git check-attr merge -- "$p" | sed 's/^.*: //')" = json-keys ] && edited+=("$p")
   done < <(git --no-optional-locks diff --name-only HEAD -- tools/data
     git --no-optional-locks ls-files --others --exclude-standard -- tools/data/shape_reannotate) # shards origin removed
-  [ "${#edited[@]}" -eq 0 ] || python3 tools/merge_held_rows.py "${edited[@]}" || true
+  [ ! -e tools/merge_held_rows.py ] || python3 tools/merge_held_rows.py ${edited[@]+"${edited[@]}"} || true   # with none too: it notes that the tree was merged here
   return 0
 }
 

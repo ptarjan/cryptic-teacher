@@ -30,6 +30,7 @@ same way. A row the tree settled stays settled even when origin changed its text
 since: bringing those back would queue rows the tree's own detectors no longer
 flag, every sync. A copy the merge cannot read is left as it is, its path said
 on stderr."""
+import functools
 import json
 import subprocess
 import sys
@@ -65,6 +66,8 @@ def keys(x):
 
 #: The files this run was given: the first that needs its history reads them all (commits_of).
 asked = []
+#: Those this run left as they were: their copies are still of an older version.
+unmerged = []
 _commits = {}
 
 
@@ -157,11 +160,13 @@ def common_version(path, head, work):
     `reset --keep` leaves) is the version the copy grew from, so when it ties for the
     fewest it is taken before any guess; when it holds every row of the copy none has fewer, and no
     other is read. Nor is one whose text names none of the rows it lacks, which cannot have fewer: the
-    400 versions of 13 shards took a sync 12 minutes to parse, the pool standing still (2026-12-27)."""
+    400 versions of 13 shards took a sync 12 minutes to parse, the pool standing still (2026-12-27). And none
+    is read when the last sync's merge ended and the tree has only had its own commits since (merged_there): the
+    copy has been that version plus the runs' rows from then on."""
     mine = keys(work)
     was = moved_from(path)
     held = parse(was) if was is not None else None
-    if held is not None and mine <= keys(held):
+    if held is not None and (mine <= keys(held) or merged_there()):
         return was
     best, best_n = head, None
     lacked = mine - keys(held) if held is not None else set()
@@ -180,6 +185,24 @@ def common_version(path, head, work):
     return best
 
 
+#: In the tree's git folder: the commit whose tables the copies had all been merged with.
+DONE = "merge-held-done"
+
+
+@functools.cache
+def merged_there():
+    """Whether the copies were all merged with what the tree held up to ORIG_HEAD: the last merge ended, and
+    every commit from there to ORIG_HEAD is the tree's own. One of origin's says the tree moved with no merge after."""
+    try:
+        done = Path(git("rev-parse", "--git-path", DONE).strip()).read_text().strip()
+        if not done or gitio.run("merge-base", "--is-ancestor", done, "ORIG_HEAD").returncode:
+            return False
+        since = gitio.out("rev-list", f"{done}..ORIG_HEAD")
+        return since == gitio.out("rev-list", f"{done}..ORIG_HEAD", f"^{MASTER}")
+    except (OSError, AttributeError, subprocess.CalledProcessError):
+        return False
+
+
 def moved_from(path):
     """`path` as the commit the tree sat on before its last reset had it; None when there is none
     (a tree never moved, a file that commit lacked)."""
@@ -190,10 +213,12 @@ def moved_from(path):
 LIST_DIR = "tools/data/shape_reannotate/"
 
 
-def being_written():
-    """The ids of the puzzles whose file differs from HEAD's: a run's, not committed yet. Every
-    puzzle with a row on the list is tracked, so no walk for untracked files. None when git cannot say."""
-    out = git("--no-optional-locks", "diff", "--name-only", "HEAD", "--", "puzzles")
+def being_written(pids=None):
+    """The ids of the puzzles, or of `pids`, whose file differs from HEAD's: a run's, not committed yet. Every
+    puzzle with a row on the list is tracked, so no walk for untracked files. None when git cannot say. All of
+    them is a stat of each file of the set: 20 seconds on a busy disk, so a few are asked by name."""
+    of = [f":(glob)puzzles/**/{p}.json" for p in sorted(pids)] if pids is not None and len(pids) <= 200 else ["puzzles"]
+    out = git("--no-optional-locks", "diff", "--name-only", "HEAD", "--", *of) if of else ""
     return None if out is None else {Path(p).stem for p in out.splitlines()}
 
 
@@ -218,6 +243,7 @@ def merge_shard(path, busy):
     h, w = parse(head), parse(work)
     if not isinstance(h, list) or not isinstance(w, list):
         print(f"merge_held_rows: {path} does not parse; left as it is", file=sys.stderr)
+        unmerged.append(path)
         return False
     if h == w:
         return False
@@ -295,12 +321,15 @@ def merge_text(path):
     h, w = parse(head), {} if work is None else parse(work)
     if h is None or w is None:
         print(f"merge_held_rows: {path} does not parse; left as it is", file=sys.stderr)
+        unmerged.append(path)
         return work, None
     if h == w:
         return work, None
     merged = "{}" if work is None else three_way(path, head, work)
     if merged is not None and table:
-        rows = lost_rows_back(h, parse(merged), being_written(), gone=work is None)
+        rows = parse(merged)
+        absent = {k.partition("/")[0] for k in h if work is None or k not in rows}
+        rows = lost_rows_back(h, rows, being_written(absent), gone=work is None) if absent else rows
         merged = json_merge.dump_lines(rows)
     return work, None if merged is None or parse(merged) == w else merged
 
@@ -331,6 +360,7 @@ def three_way(path, head, work):
         a.write_text(head)   # %A: origin's
         b.write_text(work)   # %B: the tree's, which wins a field both changed
         if json_merge.main(str(o), str(a), str(b)) != 0:
+            unmerged.append(path)
             print(f"merge_held_rows: {path} would not merge; left as it is", file=sys.stderr)
             return None
         return a.read_text()
@@ -338,10 +368,16 @@ def three_way(path, head, work):
 
 def main(paths):
     asked[:] = paths
+    merged_there.cache_clear()
+    unmerged.clear()
+    at = git("rev-parse", "HEAD")
     n = merge_lists([p for p in paths if p.startswith(LIST_DIR)])
     n += sum(merge_file(p) for p in paths if not p.startswith(LIST_DIR))
     if n:
         print(f"sync: merged origin's rows into {n} edited data file(s)", file=sys.stderr)
+    done = git("rev-parse", "--git-path", DONE)
+    if at and done and not unmerged:
+        json_merge.write_atomic(Path(done.strip()), at)
     return 0
 
 

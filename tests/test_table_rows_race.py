@@ -148,8 +148,8 @@ with tempfile.TemporaryDirectory() as tmp:
 
 # The version a copy grew from is told from the one the sync moved off, no version parsed that cannot be nearer.
 with tempfile.TemporaryDirectory() as d:
-    real = merge_held_rows.moved_from, merge_held_rows.versions, merge_held_rows.parse
-    parsed = []
+    real = merge_held_rows.moved_from, merge_held_rows.versions, merge_held_rows.parse, merge_held_rows.merged_there
+    parsed, there = [], False
 
     def text(*ids):
         return json.dumps(dict.fromkeys(ids, 1))
@@ -159,6 +159,7 @@ with tempfile.TemporaryDirectory() as d:
         merge_held_rows.moved_from = lambda path: was
         merge_held_rows.versions = lambda path, head: [head, *versions]
         merge_held_rows.parse = lambda t: (parsed.append(t), json.loads(t))[1]
+        merge_held_rows.merged_there = lambda: there
         return merge_held_rows.common_version("x", text("a", "b", "c"), {"a": 1, "b": 1, "new": 1})
     try:
         old = [text("a", *map(str, range(n))) for n in range(9)]
@@ -166,9 +167,40 @@ with tempfile.TemporaryDirectory() as d:
         check("and no other is parsed", len(parsed) == 1)
         near = text("a", "b", "new")
         check("one that holds more of the copy is still found", grew_from(text("a", "b"), *old, near) == near)
+        there = True
+        check("none is read when the last sync's merge ended", grew_from(text("a", "b"), *old, near) == text("a", "b") and len(parsed) == 1)
+        there = False
         check("with no such version the oldest of the nearest is", grew_from(None, text("a", "b"), text("a")) == text("a", "b"))
     finally:
-        merge_held_rows.moved_from, merge_held_rows.versions, merge_held_rows.parse = real
+        merge_held_rows.moved_from, merge_held_rows.versions, merge_held_rows.parse, merge_held_rows.merged_there = real
+
+# What the last merge ended on is noted, and trusted while the tree has only had commits of its own since.
+with tempfile.TemporaryDirectory() as d:
+    cwd = os.getcwd()
+    os.chdir(d)
+
+    def run(*a):
+        return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *a], check=True, capture_output=True, text=True).stdout.strip()
+
+    def commit():
+        run("commit", "-q", "--allow-empty", "-m", "x")
+        run("update-ref", "ORIG_HEAD", "HEAD")
+        merge_held_rows.merged_there.cache_clear()
+        return run("rev-parse", "HEAD")
+    try:
+        run("init", "-q")
+        run("update-ref", merge_held_rows.MASTER, commit())
+        check("with no merge on record the versions are looked at", not merge_held_rows.merged_there())
+        merge_held_rows.main([])
+        check("after one the tree's last commit is trusted", merge_held_rows.merged_there())
+        commit()
+        check("the tree's own commits since do not change that", merge_held_rows.merged_there())
+        run("update-ref", merge_held_rows.MASTER, commit())
+        check("a move onto origin with no merge after it does", not merge_held_rows.merged_there())
+        merge_held_rows.main([])
+        check("until the next merge", merge_held_rows.merged_there())
+    finally:
+        os.chdir(cwd)
 
 # A shard deleted or cut down in the tree by code that knew another layout comes back at the sync.
 with tempfile.TemporaryDirectory() as d:
