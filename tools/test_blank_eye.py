@@ -77,6 +77,12 @@ class SeenAt(unittest.TestCase):
         self.assertTrue(blank_eye.no_such_light("What 2, across sit on", entries))
         self.assertTrue(blank_eye.no_such_light("What 2 across sit on", entries))
 
+    def test_a_stump_left_at_the_end_of_a_reading_is_not_dropped(self):
+        rows = lambda end: [(100, 40, 320, 60, "26 The woman who would" + end), (120, 64, 250, 84, "mad-house (6)")]
+        seen = lambda r: blank_eye.seen_at(r, (100, 0, 280, 500), 26, "The woman who would mad-house", 24)
+        self.assertTrue(seen(rows("")))
+        self.assertIsNone(seen(rows(" u")))
+
 
 if __name__ == "__main__":
     unittest.main()

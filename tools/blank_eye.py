@@ -272,6 +272,8 @@ def seen_at(lines, col, number, body, pitch, rows=None):
         end_x = x_of(ln, at[end - 1] + 1)
         if goes_on(ln, end_x) or reads_on(ln, s[:end], end_x) or short_word(ln, end_x):
             return False
+        if glued and SCRAP.fullmatch(after):
+            return False  # no neighbour's row ends the reading there: the print goes on, cut
         if done:
             tail = TAIL.match(after)
             if not tail and not (glued and x_of(ln, at[end - 1] + 1) > cx1 - 0.2 * width):
@@ -306,6 +308,10 @@ def seen_at(lines, col, number, body, pitch, rows=None):
             if start is not None and take(ln, s, at, start, 0, 0):
                 return (cx0, ln[1])
     return None
+
+
+#: A short word or its stump left alone at the end of a reading ("who would u"), a column rule's "l" or "I" aside.
+SCRAP = re.compile(r"[^\w(\[{]*\s[^\w(\[{]*[a-hj-km-z]{1,3}[^\w(\[{]*")
 
 
 #: A word broken over a line end: the model keeps the print's hyphen, with or without the lines' space after it.
