@@ -42,7 +42,6 @@ Files under downloads.NATION_SCANS:
 """
 import collections
 import datetime
-import fcntl
 import gzip
 import io
 import itertools
@@ -200,6 +199,7 @@ def fetch_unit(unit, root=None):
     lockdir = Path(os.path.expanduser("~/.cache"))
     lockdir.mkdir(parents=True, exist_ok=True)
     lock = open(lockdir / "nation_scans.lock", "a")
+    import fcntl  # POSIX only: the desktop imports this module too
     try:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except BlockingIOError:

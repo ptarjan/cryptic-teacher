@@ -45,7 +45,6 @@ import argparse
 import collections
 import concurrent.futures
 import datetime
-import fcntl
 import html
 import json
 import re
@@ -246,6 +245,7 @@ def listing(folder):
     key = str(folder)
     if key not in _LISTED:
         LIST_LOCK.parent.mkdir(parents=True, exist_ok=True)
+        import fcntl  # POSIX only: the desktop imports this module too
         with open(LIST_LOCK, "w") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX)
             _LISTED[key] = sorted(Path(folder).glob("*.json"))
