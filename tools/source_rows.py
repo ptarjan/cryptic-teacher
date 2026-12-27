@@ -564,10 +564,30 @@ PRINTED_COUNT_WRONG = load_source_table("printed_count_wrong")
 # row; it lets the check of the numbering against the page (andlit_azed.assemble) pass that one cell.
 DIAGRAM_NUMBER_WRONG = load_source_table("diagram_number_wrong")
 
+# The bars a diagram prints wrong: {(puzzle id, "r<row>c<column>", from 1): (the cell's bars as printed, as they belong,
+# why)}, each a grid letter: "r" a bar on its right, "b" below, "+" both, "." neither. A bar shapes the lights, so a row
+# needs the paper's own proof (its printed solution grid, or its numbering).
+DIAGRAM_BAR_WRONG = load_source_table("diagram_bar_wrong")
+
 # The clue lists a copy numbers wrong or leaves a clue out of, more than andlit_azed.clue_sequence reads by order alone:
 # {(puzzle id, entry id): (the clue's first line as printed, that line as the light's own number makes it, why)}. A
 # clue left out has None for its printed line, and for the other too when nothing proves its words: it files missing.
 CLUE_NUMBER_WRONG = load_source_table("clue_number_wrong")
+
+
+def mended_bars(pid, grid):
+    """`grid` (rows of bar letters read off the diagram of `pid`) with its DIAGRAM_BAR_WRONG cells put right; None when
+    a row of its is not what the page prints there: a row that is wrong of its page holds the puzzle."""
+    out = [list(row) for row in grid]
+    for (row_pid, where), (was, belongs, _why) in DIAGRAM_BAR_WRONG.items():
+        if row_pid != pid:
+            continue
+        y, x = (int(v) - 1 for v in re.fullmatch(r"r(\d+)c(\d+)", where).groups())
+        if was == belongs or belongs not in tuple(".rb+") or not (0 <= y < len(out) and 0 <= x < len(out[y])) \
+                or out[y][x] != was:
+            return None
+        out[y][x] = belongs
+    return ["".join(row) for row in out]
 
 
 def mended_numbers(pid, printed, starts):

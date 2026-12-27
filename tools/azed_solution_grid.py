@@ -19,6 +19,7 @@ import pdf_matrix
 from pathlib import Path
 import logging
 import re
+import statistics
 import sys
 
 import andlit_azed as aa
@@ -64,17 +65,17 @@ def cell_pitch(xs):
 
 
 def grid_rows(ys, rows):
-    """The rows (y clusters, top first) of the grid itself: the run of evenly spaced rows `rows` long. Other
+    """The rows (y clusters, top first) of the grid itself: the run of rows `rows` long, each the commonest gap below the last. Other
     letters on the page (the prize rules' capitals, a heading) stand apart or at another spacing; with no run of
     that length every row is returned and the caller refuses the count."""
     mids = [sum(g) / len(g) for g in ys]
     gaps = [a - b for a, b in zip(mids, mids[1:])]
     if not gaps:
         return ys
-    unit = min(gaps)
+    unit = statistics.median(gaps)      # not the least: two headings a point apart make a gap of their own
     runs, cur = [], [0]
     for i, gap in enumerate(gaps):
-        if gap <= unit * 1.6:
+        if unit / 1.3 <= gap <= unit * 1.3:
             cur.append(i + 1)
         else:
             runs.append(cur)
@@ -95,20 +96,38 @@ def clusters(values, gap):
     return out
 
 
+def heading_at(items, number):
+    """(x, y) where the page heads puzzle `number`'s solution box, else None. The heading's strings are read together
+    along their line: later copies set "Azed No. 2,628" and "solution & notes" apart. One string can hold the
+    page's own title before it."""
+    for x, y, t in items:
+        line = " ".join(u.strip() for v, w, u in sorted(items) if abs(w - y) <= 1.5 and v >= x)
+        found = [*HEADING.finditer(t), HEADING.match(line)]
+        if any(m and int(m.group(1) + m.group(2)) == number for m in found):
+            return x, y
+    return None
+
+
 def solution_letters(data, number, cols, rows):
     """([row strings top to bottom], why): the letters of puzzle `number`'s solution grid on this page."""
     items = page_items(data)
-    head = [(x, y) for x, y, t in items
-            if any(int(m.group(1) + m.group(2)) == number for m in HEADING.finditer(t))]
+    head = heading_at(items, number)
     if not head:
         return None, "the page does not print this solution"
-    hx, hy = head[0]
+    _hx, hy = head
     near = [(x, y, t) for x, y, t in items if y < hy and hy - y < 260 and re.fullmatch(r"[A-Z ]+\n?", t)]
-    ys = grid_rows(sorted(clusters([y for _x, y, _t in near], 3.5), key=lambda g: -g[0]), rows)
+    lines = clusters([y for _x, y, _t in near], 3.5)
+    # A row of the grid holds a letter a column; a lone capital of the notes set between two of its rows is no row.
+    lines = [g for g in lines if sum(len(re.findall("[A-Z]", t)) for _x, y, t in near if g[0] <= y <= g[-1]) >= cols / 2]
+    ys = grid_rows(sorted(lines, key=lambda g: -g[0]), rows)
     if len(ys) != rows:
         return None, f"{len(ys)} letter rows, the grid has {rows}"
     near = [(x, y, t) for x, y, t in near if any(abs(y - sum(g) / len(g)) <= 3.5 for g in ys)]
-    pitch = cell_pitch([x for x, _y, t in near if len(t.strip()) == 1])
+    alone = [x for x, _y, t in near if len(t.strip()) == 1]
+    pitch = cell_pitch(alone)
+    # Letters alone in both edge columns give the pitch to the fraction, which a string of nine cells needs (2674's row 6).
+    if cols > 1 and alone and abs((across := (max(alone) - min(alone)) / (cols - 1)) - pitch) < 1.5:
+        pitch = across
     cells = []
     for x, y, t in near:
         t = t.rstrip("\n")
