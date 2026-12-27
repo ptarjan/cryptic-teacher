@@ -502,9 +502,10 @@ def note(doc, day, name, path=FETCHED, at=None, prod="TTDA"):
 SKIP = int(os.environ.get("GALE_FETCH_SKIP", "0"))
 
 
-#: Product: the share of repeat lookups (dates whose contents an older matcher found no crossword in) that find one.
-#: The Telegraph's: every one of 15 sample dates of 1958-86 (2026-12-26). A product not here: none known.
-RELOOK_FINDS = {"TGRH": 1}
+#: Product: the share of repeat lookups (dates whose contents an older lookup found no crossword in) that find one,
+#: on sample dates spread over the years (2026-12-26): the Telegraph 41 of 41 (its Sundays 4 of 6), the FT 6 of 6, the
+#: Sunday Times 6 of 6, the Independent 1 of 6, the Listener 1 of 5. A product not here: none known.
+RELOOK_FINDS = {"TGRH": 1, "FTHA": 1, "STHA": 1, "INDA": 0.2, "LSNR": 0.2}
 
 
 def plan(got, skip=SKIP, only=None):
