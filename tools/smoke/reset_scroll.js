@@ -536,7 +536,7 @@ const { ROOT, allPuzzles, assert, currentEntry, docListeners, document, entryId,
   // control that is not in this list is a control with no rule.
   const kbd = registry["kbd"];
   const down = (id) => (registry[id].listeners.mousedown || []).forEach((f) => f());
-  for (const id of ["grid", "clues-across", "clues-down", "hint-next", "hint-escape"]) {
+  for (const id of ["grid", "clues-across", "clues-down", "hint-escape"]) {
     document.activeElement = null;
     down(id);
     assert(document.activeElement === null,

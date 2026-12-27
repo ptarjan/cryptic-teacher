@@ -155,7 +155,6 @@ import { panelView, settleAsk } from "./panelview.js";
     setButtons($("hint-track"), view.track);
 
     const bodyWrote = setHTML($("hint-body"), bodyHTML);
-    setButtons($("hint-next"), []);
 
     // The vote has its own slot at the foot of the panel: at the end of #hint-body it would move with however many
     // steps were open.
@@ -283,7 +282,6 @@ import { panelView, settleAsk } from "./panelview.js";
     ["hint-pattern", "hint-meter", "hint-body", "hint-vote"].forEach((id) => setHTML($(id), ""));
     setHTML($("hint-clue"), `<span class="entry-tag">Unclued</span>`);
     setButtons($("hint-track"), []);
-    setButtons($("hint-next"), []);
     const open = canCheck() && !paperHides() && light.some((c) => c.letter !== c.sol);
     if (setHTML($("hint-escape"), open ? letterBtnHTML(null) : "") && open) {
       $("hx-letter").onclick = letterTap;
@@ -299,7 +297,6 @@ import { panelView, settleAsk } from "./panelview.js";
     setHTML($("hint-clue"), clueHeadHTML(e, holder) + pickableClueHTML(holder, null, [], null));
     ["hint-meter", "hint-body", "hint-escape", "hint-vote"].forEach((id) => setHTML($(id), ""));
     setButtons($("hint-track"), []);
-    setButtons($("hint-next"), []);
   }
 
   export function renderHintPanel() {
