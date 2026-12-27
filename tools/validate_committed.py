@@ -350,6 +350,9 @@ def check_hand_filed_unchanged(puzzle, path, errors):
             f"{puzzle.get('themeClue')!r}. It names the clue that states the theme "
             f"and is filed by hand, not by the annotator: put it back. If a clue "
             f"states the theme and none is filed, withdraw and say which")
+    if was.get("preambleReport") != puzzle.get("preambleReport"):
+        errors.append("preambleReport changed. It is filed by hand (tools/data/preambles.json), not by the "
+                      "annotator: put it back")
     if was.get("preambleGrants") != puzzle.get("preambleGrants"):
         errors.append(
             "preambleGrants changed. It is the reading of the preamble, made and committed before the "

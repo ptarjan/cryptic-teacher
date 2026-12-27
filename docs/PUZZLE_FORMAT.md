@@ -600,6 +600,15 @@ tree.
   number will take, and `clues_only.promote` copies it onto the grid puzzle.
   Filing it changes the puzzle's failed-inputs hash, so a withdrawn annotate
   run is due again.
+- `preambleReport` (puzzle level) is the special instructions of a puzzle whose
+  printed wording we do not hold, in our own words: `{"from": "blog", "text", "url"}`
+  (as a solver's blog describes them; the page credits and links the post) or
+  `{"from": "answers", "text"}` (worked out from the clues, answers and grid). The
+  page and the hint run are both told it is not the printed wording. It is filed by
+  hand (a row of `tools/data/preambles.json`), stands where `preamble` does (it ends
+  `awaitsPreamble`, is read for `preambleGrants`, whose `words` quote its `text`),
+  and a `preamble` filed later replaces it. A quotation of the printed instructions
+  is a `preamble`, not a report.
 - Hidden-letter devices (`tools/hidden_messages.py`). An annotation's
   `hiddenLetter` is the letter its clue gives to a device the preamble
   describes: `{"kind": "extra" | "omitted" | "misprint" | "clue" | "added", "letter"}`

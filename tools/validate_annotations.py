@@ -459,8 +459,8 @@ def tree_view(puzzle):
 
 def theme_source(puzzle):
     """What supplies a themed puzzle's letters that no clue word gives: its
-    preamble, else the clue its `themeClue` names ("30-across"), else None."""
-    if puzzle.get("preamble"):
+    preamble (or the report of it), else the clue its `themeClue` names ("30-across"), else None."""
+    if preamble_grants.stated(puzzle):
         return "the preamble"
     if puzzle.get("themeClue"):
         return puzzle["themeClue"]

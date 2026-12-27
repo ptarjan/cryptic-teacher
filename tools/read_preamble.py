@@ -75,7 +75,8 @@ def ask(puzzle, read, hint=""):
     """The grants `read` (prompt -> reply object) finds in `puzzle`'s preamble, checked."""
     clues = "\n".join(f"{entry_id(e)}: {printed(e['clue'])}{' = ' + e['solution'] if e.get('solution') else ''}"
                       for e in puzzle["entries"])
-    prompt = f"{ASK}\nPreamble:\n{puzzle['preamble']}\n\nClues:\n{clues}\n{hint}"
+    note = "" if puzzle.get("preamble") else f" ({preamble_grants.REPORT_NOTE[puzzle['preambleReport']['from']]})"
+    prompt = f"{ASK}\nPreamble{note}:\n{preamble_grants.stated(puzzle)}\n\nClues:\n{clues}\n{hint}"
     wrong = []
     for _ in range(2):
         grants = read(prompt + ("\nYour last reply was refused:\n" + "\n".join(wrong) if wrong else "")).get("grants")
@@ -107,9 +108,9 @@ def reread(puzzle, asked, why, read, mark):
     """`puzzle` with what a second reading of its preamble adds of the kinds a withdrawn run named (`asked`:
     {"grants": [...], "clues": [...]}), or None when it adds nothing or this preamble was read again before
     (`mark`, written once a reading is had, so a failed model call does not use it up)."""
-    if not puzzle.get("preamble"):
+    if not preamble_grants.stated(puzzle):
         return None
-    said = hashlib.sha256(puzzle["preamble"].encode()).hexdigest()[:16]
+    said = hashlib.sha256((puzzle.get("preamble") or preamble_grants.stated(puzzle)).encode()).hexdigest()[:16]
     if mark.exists() and mark.read_text().strip() == said:
         print(f"read_preamble: {puzzle['id']}: this preamble was already read again once", file=sys.stderr)
         return None

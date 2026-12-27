@@ -1460,7 +1460,7 @@ def awaits_preamble(puzzle):
     it: its clues cannot be explained without the preamble. The index row
     carries it as `awaitsPreamble`, which both annotation pickers
     (tools/daily_update.sh, tools/prereset_plan.backlog) read."""
-    return not puzzle.get("preamble") and (
+    return not preamble_grants.stated(puzzle) and (
         puzzle.get("awaitsPreamble") is True or special_without_preamble(puzzle)
         or starred_without_preamble(puzzle) or any(
         SEE_PREAMBLE.search((e.get("clue") or {}).get("text") or "")
@@ -1472,7 +1472,14 @@ def check_preamble(puzzle, flags):
     errata.apply and boilerplate.apply take them out on every write, so one
     still there was written past that. `awaitsPreamble` never sits beside
     one: write_puzzle_file drops it when a preamble is filed."""
-    if puzzle.get("preamble") and "awaitsPreamble" in puzzle:
+    report = puzzle.get("preambleReport")
+    if report and puzzle.get("preamble"):
+        flags.append(("SHAPE", puzzle.get("id"), "preambleReport beside a preamble: the printed wording "
+                      "replaces its description"))
+    if report and (report.get("from") == "blog") != bool(report.get("url")):
+        flags.append(("SHAPE", puzzle.get("id"), "preambleReport: `url` is the credited post of a `blog` report, "
+                      "and no other has one"))
+    if preamble_grants.stated(puzzle) and "awaitsPreamble" in puzzle:
         flags.append(("SHAPE", puzzle.get("id"), "awaitsPreamble beside a preamble: the "
                       "preamble it awaited is here (write_puzzle_file drops the flag)"))
     elif puzzle.get("awaitsPreamble") is True and style_profile.of(puzzle).allows_flag("wordplayOnly"):
