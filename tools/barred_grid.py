@@ -19,7 +19,14 @@ between them exactly when no one light runs through both. A solution is the
 `bars` list of the puzzle format: one string per row, a character per cell,
 "r" for a bar on its right, "b" for a bar below it, "+" for both, "." for none.
 The grid's outer edge is never written.
+
+from_counts() is the same search without the answers: the clue numbers and
+the printed letter counts, with whatever else the page gives (cell numbers,
+black squares, the picture's own bars). Numbers and counts alone leave tens
+to thousands of grids for most puzzles; the picture settles most of them.
 """
+import json
+import math
 from collections import defaultdict
 from validate_base import letters  # an answer's A-Z, accents folded
 
@@ -56,6 +63,310 @@ def candidates_by_number(entries):
     return out
 
 
+class _Walk:
+    """The search: every grid that prints this clue list, square by square.
+
+    `slots` is [(number, [(across, down), ...])] in printed order: the lights
+    the number may start, each None or {length: [word, ...] or None}. Known
+    words are written into the grid as they are placed, so two that disagree
+    on a shared square die there; a light with only a length writes nothing.
+
+    The state is the sides between squares: open, barred or not yet decided.
+    A square decides its right and lower side, its other two being decided
+    before it, so the walk always knows which lights run through the square it
+    is on. It must start the next number's lights or lie in one already begun;
+    a direction in which it does neither is an unchecked square there, shut on
+    both sides. Placing a light opens the sides within it and shuts its ends.
+
+    `turn` asks for a grid that a half turn leaves alone. Writing a side then
+    writes its twin, so the square opposite the one just decided is decided
+    too, and the numbers are also counted down from the last square: the
+    search is squeezed from both ends of the list and is over at the middle.
+
+    `cost` is {side: (open, barred)}, what each reading of a side costs, and
+    `limit` the most a grid may cost: a branch past it is dropped, so the
+    grids found are all those within the limit. A page may leave a run of two
+    squares unnumbered and unclued: the list has no light there and the grid is
+    written with the run shut (listener_grid.closed), so a bar between two
+    squares both alone in its direction costs nothing where the picture shows
+    none, once per pair. `linked` is [([(slot, 0 across or 1 down), ...], total)]:
+    lights whose lengths must add up. `stopped` says that `cap` or
+    `max_nodes` ended the search before it had seen everything."""
+
+    OPEN, BARRED = 0, 1
+
+    def __init__(self, slots, cols, rows, turn=False, black=(), at=None,
+                 cost=None, limit=None, linked=(), cap=2, max_nodes=None):
+        self.slots, self.cols, self.rows, self.turn = slots, cols, rows, turn
+        self.n = n = cols * rows
+        self.black = [c in black for c in range(n)]
+        self.at = at or {}
+        self.where = {num: c for c, num in self.at.items()}
+        self.cost, self.limit, self.linked = cost, limit, linked
+        self.cap, self.max_nodes = cap, max_nodes
+        self.nodes, self.capped, self.over, self.spent = 0, False, False, 0
+        self.found = []
+        self.trail = []
+        self.letters = [None] * n
+        self.chosen = []
+        # Whether a decided square is alone in each direction.
+        self.lone = [[False] * n, [False] * n]
+        # Side c is the one right of square c, side n + c the one below it;
+        # the grid's outer edge is side 2n, and it and a black square's sides
+        # are shut from the start.
+        edge = 2 * n
+        self.side = [None] * edge + [self.BARRED]
+        self.paid = [False] * (edge + 1)
+        self.right = [c if (c + 1) % cols else edge for c in range(n)]
+        self.left = [c - 1 if c % cols else edge for c in range(n)]
+        self.below = [n + c if c + cols < n else edge for c in range(n)]
+        self.above = [n + c - cols if c >= cols else edge for c in range(n)]
+        self.twin = [None] * (edge + 1)
+        for c in range(n):
+            self.twin[self.right[c]] = self.left[n - 1 - c]
+            self.twin[self.below[c]] = self.above[n - 1 - c]
+        for c in range(n):
+            if self.black[c]:
+                for s in (self.right[c], self.left[c], self.below[c], self.above[c]):
+                    self.side[s] = self.BARRED
+        # Unchecked squares left to find in each direction: a square is in a
+        # light or alone, so the lengths say how many are alone. Exact when
+        # every length is known (`exact`), else the most there can be.
+        white = n - sum(self.black)
+        least, self.exact = [0, 0], [True, True]
+        for _, options in slots:
+            for d in (0, 1):
+                some = [min(o[d]) if o[d] else 0 for o in options]
+                least[d] += min(some)
+                if len(options) > 1 or any(o[d] and len(o[d]) > 1 for o in options):
+                    self.exact[d] = False
+        self.alone = [white - least[0], white - least[1]]
+
+    def run(self):
+        """Search; self.found is [([start square per slot], {(number,
+        direction): (length, word)}, sides, cost)]."""
+        if min(self.alone) >= 0:
+            self._go(0, 0, len(self.slots), [])
+        return self
+
+    @property
+    def stopped(self):
+        return self.capped or self.over
+
+    def _set(self, s, value, owed=False):
+        """Decide side s. `owed` leaves its cost to _owing: a square alone
+        shuts it before the next square says whether the two are a pair."""
+        now = self.side[s]
+        if now is not None:
+            return now == value
+        for t in {s, self.twin[s]} if self.turn else (s,):
+            self.side[t] = value
+            self.trail.append(t)
+            if self.cost and not owed:
+                self.spent += self.cost.get(t, (0, 0))[value]
+                self.paid[t] = True
+        return self.limit is None or self.spent <= self.limit
+
+    def _undo(self, mark):
+        while len(self.trail) > mark:
+            t = self.trail.pop()
+            if t < 0:
+                self.letters[~t] = None
+            else:
+                if self.cost and self.paid[t]:
+                    self.spent -= self.cost.get(t, (0, 0))[self.side[t]]
+                    self.paid[t] = False
+                self.side[t] = None
+
+    def _owing(self, c, lone):
+        """What square c adds to the cost once it is known not to be alone:
+        the bar a square alone before it left owed. Within the limit?"""
+        owed = 0
+        for d, before, step in ((0, self.left, 1), (1, self.above, self.cols)):
+            s = before[c]
+            if lone[d] or s == 2 * self.n or self.black[c - step] or not self.lone[d][c - step]:
+                continue
+            for t in {s, self.twin[s]} if self.turn else (s,):
+                if not self.paid[t]:
+                    owed += self.cost.get(t, (0, 0))[self.BARRED]
+        return owed
+
+    def _total(self):
+        """The whole grid's cost, its shut pairs excused."""
+        total = 0
+        for before, after, step in ((self.left, self.right, 1), (self.above, self.below, self.cols)):
+            excused = set()
+            for c in range(self.n):
+                s = after[c]
+                if s == 2 * self.n or self.side[s] is None:
+                    continue
+                price = self.cost.get(s, (0, 0))[self.side[s]]
+                if (price and self.side[s] == self.BARRED and before[c] not in excused
+                        and self.side[before[c]] == self.BARRED
+                        and not self.black[c + step] and self.side[after[c + step]] == self.BARRED):
+                    excused.add(s)
+                    price = 0
+                total += price
+        return total
+
+    def _place(self, c, d, length, word):
+        """Run a light of this length from c: its sides opened, its end shut."""
+        step, after = ((1, self.right), (self.cols, self.below))[d]
+        room = self.cols - c % self.cols if d == 0 else self.rows - c // self.cols
+        if length > room:
+            return False
+        for i in range(length):
+            q = c + i * step
+            if not self._set(after[q], self.OPEN if i + 1 < length else self.BARRED):
+                return False
+            if word:
+                if self.letters[q] is None:
+                    self.letters[q] = word[i]
+                    self.trail.append(~q)
+                elif self.letters[q] != word[i]:
+                    return False
+        return True
+
+    def _starts(self, c, k, j):
+        """[(across, down) or None] square c may start, None being nothing."""
+        printed = self.at.get(c)
+        if k < j:
+            num, options = self.slots[k]
+            if (printed is None or printed == num) and self.where.get(num, c) == c:
+                yield from options
+        if printed is None:
+            yield None
+
+    def _ways(self, light, after, inside):
+        """[(length, word, side)] square c may go on in one direction: a light
+        to place from it, or the side after it to open or shut. A light of any
+        length is grown square by square, each choice made where the next
+        square can refuse it, not the whole length guessed at its start."""
+        if light and len(light) > 1 and None in light.values():
+            return [(0, None, self.OPEN)]
+        if inside and self.side[after] is None:
+            return [(0, None, self.OPEN), (0, None, self.BARRED)]
+        return [(size, word, None) for size, word in _spellings(light)]
+
+    def _tail(self, t, k, j):
+        """Match the square t, all of whose sides are known, to the last
+        number still unmatched: the new j, or None when it cannot be."""
+        lengths = []
+        for before, after, step in ((self.left, self.right, 1), (self.above, self.below, self.cols)):
+            size, q = 0, t
+            if self.side[before[t]] == self.BARRED and self.side[after[t]] == self.OPEN:
+                size = 1
+                while self.side[after[q]] == self.OPEN:
+                    q += step
+                    size += 1
+            lengths.append(size)
+        if not any(lengths):
+            return None if t in self.at else j
+        if j <= k:
+            return None
+        num, options = self.slots[j - 1]
+        if self.at.get(t, num) != num or self.where.get(num, t) != t:
+            return None
+        fits = any(all(size in o[d] if o[d] else not size for d, size in enumerate(lengths))
+                   for o in options)
+        return j - 1 if fits else None
+
+    def _go(self, c, k, j, place):
+        """Decide square c on; slots k..j-1 are still unmatched."""
+        n = self.n
+        while c < n and self.black[c]:
+            c += 1
+        if c >= n or (self.turn and 2 * c >= n):
+            if k == j and not any(a and e for a, e in zip(self.alone, self.exact)):
+                self._keep(place)
+            return
+        left = n - 2 * c if self.turn else n - c
+        if j - k > left or sum(a for a, e in zip(self.alone, self.exact) if e) > left:
+            return
+        in_a = self.side[self.left[c]] == self.OPEN
+        in_d = self.side[self.above[c]] == self.OPEN
+        for start in self._starts(c, k, j):
+            across, down = start or (None, None)
+            if (across and in_a) or (down and in_d):
+                continue
+            lone_a, lone_d = not (across or in_a), not (down or in_d)
+            if lone_a and lone_d:
+                continue
+            for a_len, a_word, a_side in self._ways(across, self.right[c], in_a):
+                for d_len, d_word, d_side in self._ways(down, self.below[c], in_d):
+                    if self.over or self.capped:
+                        return
+                    self.nodes += 1
+                    if self.max_nodes and self.nodes > self.max_nodes:
+                        self.over = True
+                        return
+                    mark = len(self.trail)
+                    weight = 2 if self.turn and 2 * c != n - 1 else 1
+                    self.alone[0] -= weight * lone_a
+                    self.alone[1] -= weight * lone_d
+                    self.lone[0][c], self.lone[1][c] = lone_a, lone_d
+                    owed = self._owing(c, (lone_a, lone_d)) if self.cost else 0
+                    self.spent += owed
+                    if (min(self.alone) >= 0
+                            and (self.limit is None or self.spent <= self.limit)
+                            and (not lone_a or self._set(self.right[c], self.BARRED, True))
+                            and (not lone_d or self._set(self.below[c], self.BARRED, True))
+                            and (a_side is None or self._set(self.right[c], a_side))
+                            and (d_side is None or self._set(self.below[c], d_side))
+                            and (not a_len or self._place(c, 0, a_len, a_word))
+                            and (not d_len or self._place(c, 1, d_len, d_word))):
+                        k2 = k + (start is not None)
+                        j2 = self._tail(n - 1 - c, k2, j) if self.turn and 2 * c < n - 1 else j
+                        if j2 is not None:
+                            if start is not None:
+                                place.append(c)
+                                self.chosen.append(((a_len, a_word), (d_len, d_word)))
+                            self._go(c + 1, k2, j2, place)
+                            if start is not None:
+                                place.pop()
+                                self.chosen.pop()
+                    self.alone[0] += weight * lone_a
+                    self.alone[1] += weight * lone_d
+                    self._undo(mark)
+                    self.spent -= owed
+
+    def _adds_up(self):
+        """Do the lights of every linked clue come to its printed count?"""
+        starts = []
+        for c in range(self.n):
+            sizes = [0, 0]
+            for d, before, after, step in ((0, self.left, self.right, 1),
+                                           (1, self.above, self.below, self.cols)):
+                q = c
+                if self.side[before[c]] != self.OPEN:
+                    while self.side[after[q]] == self.OPEN:
+                        q += step
+                        sizes[d] += 1
+            if any(sizes):
+                starts.append([size + 1 for size in sizes])
+        return all(sum(starts[i][d] for i, d in parts) == total for parts, total in self.linked)
+
+    def _keep(self, place):
+        if self.linked and not self._adds_up():
+            return
+        cost = self._total() if self.cost else 0
+        if self.limit is not None and cost > self.limit:
+            return
+        if len(self.found) >= self.cap:
+            self.capped = True
+            return
+        words = {(self.slots[i][0], d): w for i, pair in enumerate(self.chosen)
+                 for d, w in zip(("across", "down"), pair) if w[0]}
+        self.found.append((list(place), words, self.side[:2 * self.n], cost))
+
+
+def _spellings(light):
+    """[(length, word or None)] of one light; [(0, None)] of none."""
+    if not light:
+        return [(0, None)]
+    return [(size, w) for size, words in light.items() for w in words or (None,)]
+
+
 def solve(entries, size=SIZE, cap=2):
     """Every layout (up to `cap`) as {number: cell index}; None when unusable."""
     found = solve_words(entries, size, cap)
@@ -68,94 +379,225 @@ def solve_words(entries, size=SIZE, cap=2):
     by_number = candidates_by_number(entries)
     if not by_number:
         return None
-    numbers = sorted(by_number)
+    slots = [(num, [tuple({len(slot[d][0]): slot[d]} if d in slot else None
+                          for d in ("across", "down"))])
+             for num, slot in sorted(by_number.items())]
+    numbers = [num for num, _ in slots]
+    return [(dict(zip(numbers, place)), {k: w for k, (_, w) in words.items()})
+            for place, words, _, _ in _Walk(slots, *shape(size), cap=cap).run().found]
+
+
+#: A rival grid this close to the best (in sides of the picture's reading that
+#: speak for one and against the other, as `seen` weighs them) leaves the pick
+#: open. Over 34 held Listeners' own pictures (8100 sides) all but six of the
+#: misread sides spoke at under 0.7. Two grids printing one clue list differ
+#: in two sides at least where every count is known, four when both are half-
+#: turn symmetric (60 held grids).
+CLEAR = 1.0
+#: A picture whose sides disagree with a grid by more than this share of all
+#: they say is no evidence for it.
+DISAGREES = 0.03
+#: How far one call goes: squares tried over all its searches (about ten
+#: seconds), the share of them the count may use when a picture is still to be
+#: heard, and grids counted.
+MAX_NODES = 400_000
+COUNTING = 0.25
+MAX_COUNT = 1_000
+
+
+def picture(grid, bar_ratio=1.5):
+    """`seen` for from_counts() off a picture's own reading: `grid` is
+    listener_grid.find_grids' dict, whose `sides` are ink widths and `thin`
+    the plain rule's. A side as thick as a bar or as thin as a rule says 1, one
+    on the line between them nothing (listener_grid.BAR_RATIO)."""
+    thin = max(grid["thin"], 1.0)
+    out = {}
+    for key, width in grid["sides"].items():
+        lean = math.log(max(width / thin, 0.01) / bar_ratio) / math.log(bar_ratio)
+        out[tuple(json.loads(key)) if isinstance(key, str) else key] = max(-1.0, min(1.0, lean))
+    return out
+
+
+def from_counts(lights, size, printed=None, black=(), seen=None, linked=(), max_nodes=MAX_NODES):
+    """The barred grid that prints this clue list, from its numbers and letter
+    counts alone: no answers.
+
+    lights   [(number, direction, count)]. `count` None is a light whose
+             length the page does not give: an unclued one, one whose printed
+             count is not its length, one part of a linked clue. `direction`
+             None is a number with no clue read at all: it starts an across
+             light, a down one or both.
+    size     a side, or (cols, rows).
+    printed  {(row, col): number}: cell numbers known for certain.
+    black    [(row, col)]: the black squares; every other square is open.
+    seen     the picture's own bars, as evidence only: the puzzle format's
+             rows ("r", "b", "+", "."), or {(row, col, "r" or "b"): weight},
+             above 0 for a bar and below for none (picture() makes one).
+    linked   [([(number, direction), ...], count)]: lights sharing one printed
+             count, each of them None in `lights`.
+
+    Returns {"status", "rows", "remaining", "more", "turn", "how", "why"}:
+      status     "settled": `rows` is the grid, in the puzzle format with "#"
+                 for a black square. "several": more than one grid prints this
+                 list and nothing given picks one clearly. "none": no grid
+                 prints it. "stopped": the search was cut off first. "unusable":
+                 the list is no clue list, `why` saying where.
+      remaining  how many grids print the list; `more` says that is only how
+                 many were seen before the count was cut off.
+      turn       whether `rows` (or `remaining`) is of the grids a half turn
+                 leaves alone. Those are tried first; the rest only when the
+                 list has none, or `seen` speaks for one.
+      how        "numbers" when one symmetric grid is all there is, "picture"
+                 when `seen` picked it from several.
+
+    Every grid counted meets every number and count: `seen` chooses among
+    them, or refuses to, and never excuses one."""
     cols, rows = shape(size)
+    out = {"status": "unusable", "rows": None, "remaining": 0, "more": False, "turn": False,
+           "how": None, "why": None}
+    slots, out["why"] = _slots(lights, cols, rows)
+    if out["why"]:
+        return out
     n = cols * rows
-    grid = [None] * n
-    across = [False] * n
-    down = [False] * n
-    found = []
-    place = {}
-    words = {}
+    at = {r * cols + c: num for (r, c), num in (printed or {}).items()}
+    known = [num for num, _ in slots]
+    if set(at.values()) - set(known):
+        out["why"] = f"the grid prints {min(set(at.values()) - set(known))}, which no clue has"
+        return out
+    index = {num: i for i, num in enumerate(known)}
+    given = {(num, d) for num, d, _ in lights}
+    lost = [key for parts, _ in linked for key in parts if key not in given]
+    if lost:
+        out["why"] = f"{lost[0][0]} {lost[0][1]} is linked and not in the list"
+        return out
+    ties = [([(index[num], ("across", "down").index(d)) for num, d in parts], total) for parts, total in linked]
+    dark = {r * cols + c for r, c in black}
+    cost = _cost(seen, cols, rows) if seen else None
+    most = DISAGREES * sum(max(pair) for pair in cost.values()) if cost else 0
 
-    def covered(c):
-        return across[c] or down[c]
+    left = [max_nodes]
 
-    def put(p, word, step):
-        """Write word from p in steps of `step`; the cells it newly filled, or None."""
-        wrote = []
-        for i, ch in enumerate(word):
-            c = p + i * step
-            if grid[c] is None:
-                grid[c] = ch
-                wrote.append(c)
-            elif grid[c] != ch:
-                for w in wrote:
-                    grid[w] = None
-                return None
-        return wrote
+    def walk(turn, share=1.0, cap=MAX_COUNT, **kw):
+        got = _Walk(slots, cols, rows, turn=turn, black=dark, at=at, cap=cap, linked=ties,
+                    max_nodes=max(1, int(left[0] * share)), **kw).run()
+        left[0] -= got.nodes
+        return got
 
-    def go(k, prev):
-        if len(found) >= cap:
-            return
-        if k == len(numbers):
-            if all(covered(c) for c in range(prev + 1, n)):
-                found.append((dict(place), dict(words)))
-            return
-        num = numbers[k]
-        cands_a = by_number[num].get("across") or [None]
-        cands_d = by_number[num].get("down") or [None]
-        a, d = cands_a[0], cands_d[0]
-        for p in range(prev + 1, n):
-            if p > prev + 1 and not covered(p - 1):
-                return
-            r, col = divmod(p, cols)
-            if a and (col + len(a) > cols or any(across[p + i] for i in range(len(a)))):
-                continue
-            if d and (r + len(d) > rows or any(down[p + i * cols] for i in range(len(d)))):
-                continue
-            for a_word in cands_a:
-                for d_word in cands_d:
-                    place_words(k, p, num, a_word, d_word)
-                    if len(found) >= cap:
-                        return
+    def near(turn):
+        """(the grid the picture speaks for or None, whether it is clear, how
+        many are as good but for CLEAR)."""
+        limit = min(CLEAR, most)
+        while True:
+            got = walk(turn, cost=cost, limit=limit + 1e-9)
+            if got.found or got.stopped:
+                break
+            if limit >= most:
+                return None, True, 0
+            limit = min(limit * 2, most)
+        if not got.found:
+            return None, False, 0
+        best = min(f[3] for f in got.found)
+        got = walk(turn, cost=cost, limit=best + CLEAR - 1e-6)
+        return (min(got.found, key=lambda f: f[3], default=None), len(got.found) == 1 and not got.stopped,
+                len(got.found))
 
-    def place_words(k, p, num, a, d):
-        """Write light k's words at p and search on from there."""
-        wa = put(p, a, 1) if a else []
-        if wa is None:
-            return
-        wd = put(p, d, cols) if d else []
-        if wd is None:
-            for w in wa:
-                grid[w] = None
-            return
-        if a:
-            for i in range(len(a)):
-                across[p + i] = True
-        if d:
-            for i in range(len(d)):
-                down[p + i * cols] = True
-        place[num] = p
-        if a:
-            words[(num, "across")] = a
-        if d:
-            words[(num, "down")] = d
-        go(k + 1, p)
-        del place[num]
-        words.pop((num, "across"), None)
-        words.pop((num, "down"), None)
-        if a:
-            for i in range(len(a)):
-                across[p + i] = False
-        if d:
-            for i in range(len(d)):
-                down[p + i * cols] = False
-        for w in wa + wd:
-            grid[w] = None
+    turns = {True} if all(n - 1 - c in dark for c in dark) else set()
+    share = COUNTING if cost else 1.0
+    count = walk(True, share, cost=cost) if turns else None
+    if count and (count.found or count.stopped):
+        out.update(turn=True, remaining=len(count.found), more=count.stopped)
+        pick, clear = (count.found[0], True) if len(count.found) == 1 and not count.stopped else (None, False)
+        out["how"] = "numbers" if pick else None
+        if cost and not pick:
+            pick, clear, close = near(True)
+            out["remaining"] = max(out["remaining"], close)
+            out["how"] = "picture" if pick else None
+        if pick and clear:
+            # A grid with no symmetry that the picture speaks for more: the
+            # half turn was a guess, and the wrong one.
+            spent = pick[3]
+            rival = walk(False, cost=cost, limit=spent - CLEAR, cap=1) if spent >= CLEAR else None
+            if not rival or not (rival.found or rival.stopped):
+                return {**out, "status": "settled", "rows": _rows(pick[2], dark, cols, rows),
+                        "remaining": max(1, out["remaining"])}
+            out["why"] = "the picture speaks for a grid that is not symmetric"
+        if pick or not cost or not clear:
+            out["how"] = None
+            out["status"] = "several" if out["remaining"] else "stopped"
+            return out
+    # No symmetric grid prints the list, or the picture is far from them all.
+    count = walk(False, share, cost=cost)
+    out.update(turn=False, remaining=len(count.found), more=count.stopped, how=None,
+               status="several" if count.found else "stopped" if count.stopped else "none")
+    if len(count.found) == 1 and not count.stopped:
+        return {**out, "status": "settled", "how": "numbers", "rows": _rows(count.found[0][2], dark, cols, rows)}
+    if cost and (count.found or count.stopped):
+        pick, clear, close = near(False)
+        out["remaining"] = max(out["remaining"], close)
+        if pick and clear:
+            out.update(status="settled", how="picture", rows=_rows(pick[2], dark, cols, rows),
+                       remaining=max(1, out["remaining"]))
+        elif close:
+            out["status"] = "several"
+    return out
 
-    go(0, -1)
-    return found
+
+def _slots(lights, cols, rows):
+    """(from_counts' lights as _Walk's slots, None), or (None, why not)."""
+    by_number = defaultdict(dict)
+    for number, direction, count in lights:
+        room = {"across": cols, "down": rows, None: 0}[direction]
+        if direction in by_number[number]:
+            return None, f"{number} {direction or ''} is given twice".replace("  ", " ")
+        if count is not None and direction and not 2 <= count <= room:
+            return None, f"{number} {direction} has {count} letters and the grid room for {room}"
+        by_number[number][direction] = {count: None} if count else dict.fromkeys(range(2, room + 1))
+    if not by_number:
+        return None, "no lights"
+    missing = sorted(set(range(1, max(by_number) + 1)) - set(by_number))
+    if missing or min(by_number) < 1:
+        return None, "no clue is numbered " + ", ".join(map(str, missing or [1]))
+    slots = []
+    for number, slot in sorted(by_number.items()):
+        across, down = slot.get("across"), slot.get("down")
+        options = [(across, down)] if across or down else []
+        if None in slot:
+            # The clue unread: whatever is not known to start here may.
+            any_a = across or dict.fromkeys(range(2, cols + 1))
+            any_d = down or dict.fromkeys(range(2, rows + 1))
+            options += [o for o in ((any_a, None), (None, any_d), (any_a, any_d))
+                        if (o[0] or not across) and (o[1] or not down) and o != (across, down)]
+        slots.append((number, options))
+    return slots, None
+
+
+def _cost(seen, cols, rows):
+    """{side: (cost of open, cost of barred)} of from_counts' `seen`."""
+    if not isinstance(seen, dict):
+        seen = {(r, c, s): 1 if row[c] in (s, "+") else -1
+                for r, row in enumerate(seen) for c in range(len(row)) for s in "rb"
+                if row[c] != "#"}
+    out = {}
+    for (r, c, s), lean in seen.items():
+        if c + 1 < cols if s == "r" else r + 1 < rows:
+            out[r * cols + c + (cols * rows if s == "b" else 0)] = (max(lean, 0), max(-lean, 0))
+    return out
+
+
+def _rows(sides, dark, cols, rows):
+    """A found grid's sides as the puzzle format's rows. A black square's own
+    sides are its edge, never written."""
+    n = cols * rows
+    out = []
+    for r in range(rows):
+        line = ""
+        for c in range(cols):
+            i = r * cols + c
+            right = c + 1 < cols and sides[i] and i + 1 not in dark
+            below = r + 1 < rows and sides[n + i] and i + cols not in dark
+            line += "#" if i in dark else "+" if right and below else "r" if right else "b" if below else "."
+        out.append(line)
+    return tuple(out)
 
 
 def solve_unclued(entries, pool, size=SIZE, cap=2):

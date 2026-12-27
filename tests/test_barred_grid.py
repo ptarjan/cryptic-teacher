@@ -60,6 +60,56 @@ word = next(e["answer"] for e in wide if (e["number"], e["direction"]) == alone)
 ufound = bg.solve_unclued(clued, [word], size=(6, 4), cap=3)
 y, x = cells[alone][0]
 
+# from_counts: the grid from numbers and letter counts, no answers. Listener
+# No 778 (13x11, no symmetry): 11 and 15 across share the printed count (17),
+# 23 and 27 down the count (4). Its page leaves seven runs of two unnumbered:
+# the grid is written with them shut, and the picture shows them open.
+G778 = ("......bbbr...", ".......brr...", ".......+.....", "+...b..b.+...", ".bb.b.b.r..+.",
+        "..b...brrr.b.", ".b...bbrr..r.", "r.br...rrb...", "...rr......r.", "rr.bb..+b..+.",
+        "r........r...")
+OPEN = {(0, 7, "b"), (2, 7, "b"), (5, 6, "b"), (5, 8, "r"), (9, 0, "r")}
+TIED = [([(11, "across"), (15, "across")], 17), ([(23, "down"), (27, "down")], 4)]
+
+
+def sides(rows, shown_open=(), flipped=()):
+    """A picture of `rows`: 1 where it shows a bar, -1 where it shows none."""
+    out = {}
+    for y, row in enumerate(rows):
+        for x, ch in enumerate(row):
+            for s in "rb":
+                bar = ch in (s, "+") and (y, x, s) not in shown_open
+                out[(y, x, s)] = 1 if bar != ((y, x, s) in flipped) else -1
+    return out
+
+
+full = rg.lights_from_grid(G778)
+tied = {key for parts, _ in TIED for key in parts}
+listed = [(n, d, None if (n, d) in tied else c) for n, d, c in full]
+cell_numbers = {cells[0]: n for (n, _), cells in rg.light_cells(G778).items()}
+SIZE = (13, 11)
+by_cells = bg.from_counts(listed, SIZE, printed=cell_numbers, linked=TIED)
+by_picture = bg.from_counts(listed, SIZE, seen=sides(G778, OPEN), linked=TIED)
+untied = bg.from_counts(listed, SIZE, printed=cell_numbers)
+alone = bg.from_counts(listed, SIZE, linked=TIED, max_nodes=20_000)
+cut = bg.from_counts(listed, SIZE, seen=sides(G778, OPEN), linked=TIED, max_nodes=50)
+wrong_count = bg.from_counts([(n, d, 5 if (n, d) == (7, "down") else c) for n, d, c in listed],
+                             SIZE, printed=cell_numbers, linked=TIED)
+as_printed = bg.from_counts([(n, d, 17 if (n, d) == (11, "across") else c) for n, d, c in listed], SIZE)
+lost = bg.from_counts([light for light in listed if light[0] != 27], SIZE)
+unread = bg.from_counts([(27, None, None) if n == 27 else (n, d, c) for n, d, c in full], SIZE,
+                        printed=cell_numbers)
+# Listener No 2979 (12x12), the same turned upside down. Its page prints 1
+# down as (9); the light is 8 long.
+G2979 = ("....b.+..b..", "....b....+r.", "rrrrb....b..", "...bbrrr.b.b", "rrrrb.b..bb.", "..b.++bb.b..",
+         ".bb..+rb....", "b.b....++rr.", "..brrr.b....", "..b....+rrr.", "rrb..b.b....", "....r.......")
+turned = rg.lights_from_grid(G2979)
+counts_only = bg.from_counts(turned, 12, max_nodes=50_000)
+pictured = bg.from_counts(turned, 12, seen=G2979)
+misprint = bg.from_counts([(n, d, 9 if (n, d) == (1, "down") else c) for n, d, c in turned], 12, seen=G2979)
+split = bg.from_counts(turned, 12, seen={k: 0 for k in sides(G2979)})
+# A page's ink: as thick as a bar 1, as thin as a rule -1, at the line 0.
+ink = bg.picture({"thin": 4.0, "sides": {(0, 0, "r"): 12.0, "[0, 1, \"b\"]": 4.0, (1, 0, "r"): 6.0}})
+
 check("the answers pin down one grid", len(found), 1)
 check("its bars are the ones it was numbered from", "|".join(bars), "|".join(BARS))
 check("every cell holds its letter", "|".join(rows), "|".join(LETTERS))
@@ -77,4 +127,34 @@ check("a light's candidates: the crossings keep the one that fits",
 check("candidates of different lengths are refused", bg.solve_words(mixed, size=5), None)
 check("an unnumbered unclued light goes back where it was",
       (len(ufound), ufound[0][2] == [(word, y * 6 + x, alone[1])]), (1, True))
+
+
+
+def told(got):
+    """What from_counts said, without its count of the grids."""
+    return got["status"], got["how"], got["turn"], got["rows"]
+
+
+check("numbers, counts, linked totals and cell numbers settle an unsymmetric grid",
+      told(by_cells), ("settled", "numbers", False, G778))
+check("so does its picture, which shows the shut runs of two open",
+      told(by_picture), ("settled", "picture", False, G778))
+check("a linked clue's lights left free leave more than one grid",
+      (untied["status"], untied["rows"], untied["remaining"] > 1), ("several", None, True))
+check("numbers and counts alone do not settle it", (alone["status"] == "settled", alone["rows"]), (False, None))
+check("a search cut off settles nothing and says so",
+      (cut["status"], cut["rows"], cut["more"]), ("stopped", None, True))
+check("a count the cell numbers contradict fits no grid", told(wrong_count), ("none", None, False, None))
+check("a count longer than the grid is refused",
+      (as_printed["status"], as_printed["why"]), ("unusable", "11 across has 17 letters and the grid room for 13"))
+check("a number no clue has is refused", (lost["status"], lost["why"]), ("unusable", "no clue is numbered 27"))
+check("a number whose clue is unread may start either way", told(unread), ("settled", "numbers", False, G778))
+check("a symmetric grid's counts alone leave several",
+      (counts_only["status"], counts_only["turn"], counts_only["rows"]), ("several", True, None))
+check("its picture picks one", told(pictured), ("settled", "picture", True, G2979))
+check("a misprinted count is never excused by the picture", (misprint["status"] == "settled", misprint["rows"]),
+      (False, None))
+check("a picture that says nothing picks nothing", (split["status"], split["rows"]), ("several", None))
+check("a picture's ink as evidence", {k: round(v, 2) for k, v in ink.items()},
+      {(0, 0, "r"): 1.0, (0, 1, "b"): -1.0, (1, 0, "r"): 0.0})
 sys.exit(len(fails))
