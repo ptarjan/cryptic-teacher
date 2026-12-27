@@ -220,8 +220,9 @@ def numbered(number, pdf, post, letters, fpp):
     lights, why = on_lights([a for _, a in flat], sorted(set(cells) - listed), grid, letters)
     if why:
         return None, why
-    clues = pdf["clues"] + [{"lights": [lights[i]], "clue": c, "enumeration": re.sub(
-        r"['’]s", "", fpp.ENUM.search(c).group(1)).strip()} for i, (c, _) in enumerate(flat)]
+    # A clue's count is what parse_clues makes of it under any number.
+    clues = pdf["clues"] + [{"lights": [lights[i]], "clue": c, "enumeration":
+                             fpp.parse_clues(f"ACROSS\n1 {c}")["clues"][0]["enumeration"]} for i, (c, _) in enumerate(flat)]
     clues.sort(key=lambda c: (c["lights"][0][1] != "across", c["lights"][0][0]))
     answers = {lights[i]: a for i, (_, a) in enumerate(flat)}
     for c in pdf["clues"]:
