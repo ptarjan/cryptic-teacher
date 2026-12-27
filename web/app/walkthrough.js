@@ -1,12 +1,10 @@
 import { esc, escClue, LIST_SEP } from "./text.js";
 
   // ---------- the walkthrough's steps, read off the wordplay tree ----------
-  // The prose walkthrough says why; the tree says what happens, so every step
-  // is listed from it: each part's words and what they give, each operation's
-  // indicator and what it does to which pieces, ending in the answer. Letters
-  // a node does not store (the shuffle of an anagram, the outer of a container)
-  // are worked out here from its siblings and the answer, never stored; where
-  // that has two readings the step shows no result.
+  // Every step is listed from the tree: each part's words and what they give, each operation's indicator and what
+  // it does to which pieces, ending in the answer. Letters a node does not store (the shuffle of an anagram, the
+  // outer of a container) are worked out here from its siblings and the answer; where that has two readings the
+  // step shows no result.
   const WP_FUNCTION_WORDS = new Set(["a", "an", "the", "of", "to", "for", "and", "with", "by", "in", "on", "as",
     "at", "is", "are", "was", "be", "has", "from", "that", "it", "its", "this"]);
   const WP_ADJACENT = ["anagram", "reversal", "hidden"];
@@ -15,23 +13,19 @@ import { esc, escClue, LIST_SEP } from "./text.js";
     nth: "regularly spaced letters of" };
   export const wpLetters = (s) => String(s || "").normalize("NFD").replace(/[^A-Za-z]/g, "").toUpperCase();
   const wpSorted = (s) => s.split("").sort().join("");
-  // What a pick takes, said with its count when it is a first or last pick: a
-  // lone letter is "the first letter of", one from each word (or each of some
-  // of them, in order) "the first letters of", half the letters "the first half of" (TH from THIS, BES from
-  // BESIDE; an odd length rounds either way), another stretch "the first 3
-  // letters of". The count is read off the letters it gives and what it picks
-  // from (`known(part)`, the letters a part gives; a plain leaf's own words),
-  // as annotation.py pick_count does. Letters that are no opening (closing)
-  // stretch of what they come from get no count, only "some letters of": a
-  // count there would be false. With the letters unknown, or for any other
-  // pick, its fixed words.
+  // What a pick takes, with its count when it is a first or last pick: a lone letter "the first letter of", one from
+  // each word (or from some of them, in order) "the first letters of", half the letters "the first half of" (an odd
+  // length rounds either way), another stretch "the first 3 letters of". The same rule as pick_count in
+  // tools/annotation.py. The count is read off the letters it gives and what it picks from (`known(part)`, the
+  // letters a part gives; a plain leaf's own words). Letters that are no opening (closing) stretch get only "some
+  // letters of". With no letters given, or for any other pick, its fixed words.
   export function wpPickWords(op, parts, gives, known) {
     const g = wpLetters(gives);
     if ((op !== "first" && op !== "last") || !g) return WP_PICK[op] || null;
     if (g.length === 1) return `the ${op} letter of`;
     const kn = known || wpKnown;
-    // A plain leaf, or one naming its own pick, picks from its clue words, each of which
-    // can give its own letter; any other part picks from the letters it gives.
+    // A plain leaf, or one naming its own pick, picks from its clue words, each of which can give its own letter;
+    // any other part picks from the letters it gives.
     const words = (p) => p && !p.op && "words" in p && (typeof p.gives !== "string" || p.select
       || wpLetters(p.gives) === wpLetters(p.words));
     const srcs = [].concat(...(parts || []).map((p) => (words(p)
@@ -70,9 +64,8 @@ import { esc, escClue, LIST_SEP } from "./text.js";
     return null;
   }
 
-  // The letters of the inner step that make `target` with `outer` around it,
-  // or null unless exactly one reading fits. `fodder` (letters the inner step
-  // is built from, when known) must be a rearrangement of the result.
+  // The letters of the inner step that make `target` with `outer` around it, or null unless exactly one reading
+  // fits. `fodder` (the letters the inner step is built from, when known) must be a rearrangement of them.
   function wpInside(target, outer, fodder) {
     const found = new Set();
     for (let k = 1; k < outer.length; k++) {
@@ -129,7 +122,7 @@ import { esc, escClue, LIST_SEP } from "./text.js";
     return out;
   }
 
-  // Code-point slice of the clue, as the stored `at` offsets count.
+  // The code-point range of the clue a node covers, as the stored `at` offsets count: [from, to).
   function wpSpan(n) {
     const spans = [];
     const visit = (m) => {
@@ -141,9 +134,8 @@ import { esc, escClue, LIST_SEP } from "./text.js";
     return spans.length ? [Math.min(...spans.map((s) => s[0])), Math.max(...spans.map((s) => s[1]))] : null;
   }
 
-  // Each anagram, reversal or hidden indicator with a content word between it
-  // and its fodder: [{ind, gap}]. Link words the annotation declares, and the
-  // small words that join, do not count.
+  // Each anagram, reversal or hidden indicator with a content word between it and its fodder: [{ind, gap}].
+  // Declared link words, and the small words that join, do not count.
   function wpApart(root, clue, linkWords) {
     const cps = [...clue];
     const ok = new Set(WP_FUNCTION_WORDS);
@@ -169,7 +161,7 @@ import { esc, escClue, LIST_SEP } from "./text.js";
     return out;
   }
 
-  // {lines: [<li> html], liberties: [text]}; both empty when the tree has no steps to show.
+  // {lines: [<li> html], assembly: [<li> html], liberties: [text]}; all empty when the tree has no steps to show.
   export function wordplaySteps(tree, answer, clue, linkWords) {
     const none = { lines: [], assembly: [], liberties: [] };
     if (!tree || !tree.op || ["cryptic", "rebus", "reverse", "phrase"].includes(tree.op)) return none;
@@ -180,8 +172,8 @@ import { esc, escClue, LIST_SEP } from "./text.js";
       return k != null ? g(k) : p.words ? `“${escClue(p.words)}”` : "the step above";
     };
     const joined = (parts, sep) => (parts || []).map(piece).filter(Boolean).join(sep);
-    // `assembly` is `lines` without the one-word-to-letters leaves, which the
-    // building-blocks rung already lists; shown instead once that rung is open.
+    // `assembly` is `lines` without the one-word-to-letters leaves, which the building-blocks rung lists; shown
+    // instead once that rung is open.
     const lines = [], assembly = [];
     const visit = (n, top) => {
       (n.parts || []).forEach((p) => visit(p, false));
@@ -201,8 +193,7 @@ import { esc, escClue, LIST_SEP } from "./text.js";
         case "reversal": what = `reverse ${P[0]}`; break;
         case "container": what = `put ${P[1]} inside ${P[0]}`; break;
         case "deletion": what = `take ${P[1]} out of ${P[0]}`; break;
-        // The fodder's own words, not what it gives: its gives is the hidden
-        // stretch itself, so piece() would read "hidden in GEORDIE → GEORDIE".
+        // The fodder's own words: its gives is the hidden stretch itself ("hidden in GEORDIE → GEORDIE").
         case "hidden": what = `find the answer hidden in ${(n.parts || [])[0] && n.parts[0].words ? `“${escClue(n.parts[0].words)}”` : P[0]}`; break;
         case "homophone": what = `${P[0]} sounds like ${g(n.spelt || "")}`; break;
         case "substitution": what = `in ${P[0]}, swap ${P[1]} for ${P[2]}`; break;
@@ -216,14 +207,9 @@ import { esc, escClue, LIST_SEP } from "./text.js";
       }
       const inds = n.indicators || [];
       const marks = inds.map((i) => `<mark class="ind">${escClue(i.text)}</mark>`).join(LIST_SEP);
-      // An indicator's note says why its words ask for this operation on these
-      // pieces. A line that prints the indicator, the operation in words, every
-      // piece and the letters it makes has already said all of that, and the
-      // note would read it out a second time; so the note is shown only where
-      // the line is short of it: the step's letters cannot be told, or its
-      // operation has no wording here. Decided by the step's structure, never
-      // by what the note says. A leaf's note (why "sailor" is AB) is not this
-      // rule's: its line shows the swap and not the reason, so it always shows.
+      // An indicator's note is shown only where the line is short of what it says: the step's letters cannot be
+      // told, or its operation has no wording here. Decided by the step's structure, never by the note's text.
+      // A leaf's note (why "sailor" is AB) always shows: its line gives the swap and not the reason.
       const complete = spelled && !!res;
       const why = complete ? "" : inds.filter((i) => i.note).map((i) => i.note).join("; ");
       const li = `<li>${marks ? marks + " — " : ""}${what}${res ? ` → ${res}` : ""}` +
@@ -237,8 +223,8 @@ import { esc, escClue, LIST_SEP } from "./text.js";
     return { lines, assembly, liberties };
   }
 
-  // An alteration step's op as the solver reads it: its own name (alterationOp in
-  // tools/data/puzzle.schema.json), but for one whose name alone says nothing.
+  // An alteration step's op as the solver reads it: its own name (alterationOp in tools/data/puzzle.schema.json),
+  // but for one whose name alone says nothing.
   export const alterationWords = (op) => (op === "numeral" ? "Roman numerals written as figures" : op);
 
   // "Entered as SAPIR: RIPAS → reversal → SAPIR": the one place the walkthrough shows the entered form.

@@ -3,27 +3,15 @@ import { esc } from "./text.js";
 import { annOf, cpToIdx } from "./entry.js";
 import { blockPieces } from "./pieces.js";
 
-  // Every rung marks up its OWN words, independently of the others.
+  // Highlight exactly what has been revealed: the rungs may be taken in any order, so each marks its own words
+  // whether or not the definition rung is up.
   //
-  // Markup is not gated on the definition rung. Tier 0 lets you take the rungs
-  // in any order — asking for the indicators first is a legitimate route
-  // because working out where the definition sits is most of the skill — so a
-  // clue with only the indicator rung up must still show them.
-  // Rule: highlight exactly what has been revealed, and
-  // never anything that hasn't.
-  // The setter's italics and the solver's highlights are two independent lists
-  // of ranges over the same plain string (tools/fetch_puzzle.flatten_clue keeps
-  // the clue plain so that annotation fragments can still be found in it by
-  // indexOf). They overlap freely — an italicised title can BE the definition —
-  // so instead of nesting one inside the other the clue is cut at every
-  // boundary either list has and each piece wrapped in whatever covers it.
-  // Adjacent pieces of one italic render as one italic; nothing shows the seam.
-  // `edges` asks for data-edge="start"/"end" on the pieces that sit at the two
-  // ends of a mark. A caller that marks up a whole string gets one <mark> per
-  // range and has no use for it; a caller that marks the same range up in
-  // pieces — pickableClueHTML, a piece per word and a piece per space — needs
-  // to know which pieces are the ends, because the pieces paint as one band and
-  // only a band's ends are rounded.
+  // The setter's italics and the solver's highlights are independent lists of ranges over the same plain string
+  // (tools/puzzle_io.flatten_clue keeps the clue plain so that fragments can be found in it). They overlap
+  // freely, so the clue is cut at every boundary either list has and each piece wrapped in whatever covers it.
+  //
+  // `edges` puts data-edge="start"/"end" on the pieces at the two ends of a mark, for a caller that marks one range
+  // up in several pieces (pickableClueHTML): they paint as one band, and only its ends are rounded.
   export function markUp(text, marks, italics, edges) {
     // Curled whole, before it is cut, so each quote is read in context.
     text = CTQuotes.curl(text);
@@ -39,8 +27,7 @@ import { blockPieces } from "./pieces.js";
       const m = marks.filter((k) => covers(k.i, k.len))[0];
       let piece = esc(text.slice(a, pts[s + 1]));
       if (italics.filter((r) => covers(r.at, r.length)).length) piece = "<i>" + piece + "</i>";
-      // A mark cut short by the slice it was asked about is not ending here: the
-      // rest of it is in the next slice, so it opens or closes nothing.
+      // A mark cut short by its slice does not end here: the rest is in the next slice.
       const edge = m && edges
         ? `${a === m.i ? " start" : ""}${pts[s + 1] === m.i + m.len ? " end" : ""}`.trim()
         : "";
@@ -50,58 +37,38 @@ import { blockPieces } from "./pieces.js";
     }
     return out;
   }
-  // Italics are the setter's, so they show whether or not any hint is up.
-  // clue.italics are code-point ranges; markUp cuts by string index.
+  // The setter's italics, which show whether or not any hint is up. clue.italics are code-point ranges; markUp
+  // cuts by string index.
   export const italicsOf = (e) => (e.clue.italics || []).map((r) => {
     const at = cpToIdx(clueText(e), r.at);
     return { at, length: cpToIdx(clueText(e), r.at + r.length) - at };
   });
   // The clue's words, without its enumeration; "" where the paper printed none.
   export function clueText(e) { return e.clue.text || ""; }
-  // The enumeration printed after the words, as the paper prints it: " (5,4)".
-  // A clue whose words the source lost and we rebuilt from the wordplay
-  // (schema clue.reconstructed) says so after its enumeration, every time it
-  // is drawn: the words are ours, not the paper's.
+  // The enumeration as the paper prints it, " (5,4)", then the note on a clue whose lost words we rebuilt from the
+  // wordplay (schema clue.reconstructed): it shows every time the clue is drawn, since the words are not the paper's.
   const reconstructedHTML = (e) => (e.clue.reconstructed
     ? ` <span class="clue-reconstructed" title="The source lost words of this clue and no other print was found: these words are rebuilt from the answer's wordplay, not printed">reconstructed</span>` : "");
   export const enumHTML = (e) => (e.clue.enumeration
     ? `<span class="clue-enum">${clueText(e) ? " " : ""}(${esc(e.clue.enumeration)})</span>` : "") + reconstructedHTML(e);
   export const plainClueHTML = (e) => markUp(clueText(e), [], italicsOf(e)) + enumHTML(e);
 
-  // Where a fragment goes is a placement, not a search. indexOf() takes the
-  // first substring that matches, and that goes wrong two ways:
+  // Where a fragment sits in the clue. The first substring match is wrong two ways: it can fall mid-word (the
+  // indicator 'in' inside "Concluding"), or on words another fragment already holds. So each fragment takes the
+  // best occurrence still going, on word boundaries and not spoken for, and none that occurs is dropped.
   //
-  //   mid-word  the indicator 'in' matches inside "Conclud(in)g", "island",
-  //             "confusion", marking a syllable of an innocent word instead of
-  //             the instruction;
-  //   dropped   because the wrong position usually lands under the definition,
-  //             the overlap rule below would throw the indicator away
-  //             entirely — and always the indicator, because indicators are
-  //             pushed last and the loser is whoever comes second. Buying the
-  //             definition would make an earlier hint vanish.
-  //
-  // So each fragment takes the best occurrence still going: on word
-  // boundaries, and not already spoken for. Nothing is ever dropped — a rung
-  // that has been bought stays on the screen, which is the whole contract.
-  //
-  // One spelling of "where does this fragment sit", because the highlighter and
-  // the grader for a solver's guess have to agree about it exactly: marking one
-  // "in" and grading a different one would tell someone they were wrong about a
-  // word the clue had just underlined for them.
+  // The highlighter and the grader of a solver's guess both use this: they must agree on which "in" is meant.
   const isLetter = (c) => !!c && /[A-Za-z]/.test(c);
   export function bestOccurrence(clue, text, taken) {
     const len = text.length;
-    // Only an edge that is itself a letter can be mid-word. Fragments routinely
-    // start or end on punctuation that is welded to the neighbouring word —
-    // "’s gone out of" in "Pound’s gone…", "half-" in "half-dark" — and those
-    // are the setter's own joins, not accidents of spelling.
+    // Only an edge that is itself a letter can be mid-word: fragments may start or end on punctuation welded to the
+    // neighbouring word ("’s gone out of" in "Pound’s gone…").
     const onBoundary = (i) =>
       !(isLetter(clue[i]) && isLetter(clue[i - 1])) &&
       !(isLetter(clue[i + len - 1]) && isLetter(clue[i + len]));
     const free = (i) => !taken.some((m) => i < m.i + m.len && m.i < i + len);
-    // A whole word somewhere else beats a syllable of the right word: the
-    // fragment is a word of the clue, so a match that is not one is a
-    // coincidence of spelling. Ties go to the earliest.
+    // A whole word that is taken beats a free match inside a word, which is a coincidence of spelling. Ties go to
+    // the earliest.
     const rank = (i) => {
       const b = onBoundary(i), f = free(i);
       return b && f ? 0 : b ? 2 : f ? 3 : 4;
@@ -112,33 +79,20 @@ import { blockPieces } from "./pieces.js";
     return best;
   }
 
-  // Every fragment the annotation names, with the position it claims, in
-  // annotation order. Every fragment claims its position whether or not it has
-  // been bought, and the highlighter and the grader both read from here. A
-  // position that depended on what had been paid for would move the link word
-  // to a different "in" as soon as the indicators were bought.
+  // Every fragment the annotation names, with the position it claims, in annotation order. The highlighter and the
+  // grader both read from here. Every fragment claims its position whether or not it has been bought, or buying the
+  // indicators would move a link word to a different "in".
   //
-  // A definition carries its offset (`at`), so it claims exactly that span
-  // first. So does every indicator and link word the page build located
-  // (markAt): a word the clue uses twice has one true place, and the stored
-  // one is it ("Either end of a carton of cereal?" has one "of" inside the
-  // wordplay and one linking; "Wears underwear twisted in the middle in
-  // drinking spots" one "in" inside the indicator and one linking).
-  // Only a fragment with no offset searches, longest first, link words last,
-  // so a search never takes a word from a hint the solver has bought. A
-  // stored offset that does not hold the fragment's words is searched too.
+  // A fragment with a stored offset (a definition's `at`, markAt for indicators and link words) claims exactly that
+  // span first. The rest search, longest first, link words last. An indicator's or link word's offset that does not
+  // hold its words is searched too.
   //
-  // A preamble that swaps wordplay between clues quotes the wordplay (its
-  // indicators, link words and pieces) from ANOTHER entry's clue, so only the
-  // definitions are this clue's to place: a short word the two clues share
-  // would otherwise be lit, and asked about, in the wrong one.
+  // A preamble that swaps wordplay between clues quotes the wordplay from another entry's clue, so only the
+  // definitions are this clue's to place: a short word both clues have would be lit in the wrong one.
   export const wordplayQuoted = (e) => { const a = annOf(e); return !!a && a.wordplayClue != null; };
-  // The mirror: the definition is quoted from another entry's clue (`definitionSource`), so none of its words
-  // belongs to this clue's text and none is lit here.
+  // The mirror: the definition is quoted from another entry's clue (`definitionSource`), so none of it is lit here.
   const definitionQuoted = (e) => { const a = annOf(e); return !!a && a.definitionClue != null; };
-  // The located tree's own leaves, each with the code-point offset the
-  // annotation stored, in clue order. A word the clue uses twice has one true
-  // position here, where a search can only guess.
+  // The located tree's own indicators and leaves, each with its stored code-point offset, in clue order.
   function treeSpans(ann) {
     const inds = [], leaves = [];
     const visit = (n) => {
@@ -151,10 +105,9 @@ import { blockPieces } from "./pieces.js";
     const byAt = (a, b) => a.at - b.at;
     return { inds: inds.sort(byAt), leaves: leaves.sort(byAt) };
   }
-  // The tree's offset for each of ann.indicators, for an annotation that has a
-  // located tree but no markAt (a page built before markAt existed): the nth
-  // item of a text takes the nth tree indicator of that text, only when both
-  // lists hold the same number of it and the clue really has the text there.
+  // The tree's offset for each of ann.indicators, for an annotation that has a located tree but no markAt: the nth
+  // item of a text takes the nth tree indicator of that text, only when both lists hold the same number of it and
+  // the clue really has the text there.
   function treeIndicatorAts(e, ann) {
     const out = [], list = ann.indicators || [];
     if (!ann.wordplay) return out;
@@ -175,16 +128,14 @@ import { blockPieces } from "./pieces.js";
     const add = (text, kind, at, unit) => { if (text) frags.push({ text, kind, n: frags.length, at, unit }); };
     if (!definitionQuoted(e)) (ann.definitions || []).forEach((d, k) => add(d.text, k ? "def2" : "def", d.at));
     if (!wordplayQuoted(e)) {
-      // annotation.view() says where each indicator and link word sits (markAt,
-      // by index into `indicators` and `linkWords`); an annotation without it
-      // (a blog's marks) is searched.
+      // markAt (annotation.view) is keyed by index into `indicators` and `linkWords`; an annotation without it, such
+      // as a blog's marks, is searched.
       const at = ann.markAt || {};
       const indAt = ann.markAt ? at.indicators || [] : treeIndicatorAts(e, ann);
       (ann.indicators || []).forEach((t, k) => add(t.text, "ind", indAt[k], k));
       (ann.linkWords || []).forEach((t, k) => add(t, "link", (at.linkWords || [])[k]));
     }
-    // A definition's position is stored, so it claims that span before anything
-    // searches; the rest are placed around it.
+    // Stored positions are claimed before anything searches.
     const taken = [];
     for (const f of frags) {
       if (f.at === undefined) continue;
@@ -202,11 +153,9 @@ import { blockPieces } from "./pieces.js";
     return frags.filter((f) => f.i >= 0);
   }
 
-  // Where each building-block piece's clue words sit, by piece index. Placed
-  // around the definition, indicator and link spans (a word the clue uses twice
-  // goes to the one nothing else claims) and kept out of placedFragments, whose
-  // cut points are drawn for EVERY fragment: a piece not yet shown must not
-  // leave a seam in the clue.
+  // Where each building-block piece's clue words sit, by piece index. Placed around the definition, indicator and
+  // link spans, and kept out of placedFragments, whose cut points are drawn for every fragment: a piece not yet
+  // shown must not leave a seam in the clue.
   export function placedPieces(e) {
     const text = clueText(e), out = [];
     if (wordplayQuoted(e)) return out;
@@ -215,8 +164,7 @@ import { blockPieces } from "./pieces.js";
     const leaves = ann && ann.wordplay ? treeSpans(ann).leaves : [];
     blockPieces(e).forEach((b, k) => {
       if (!b || !b.clueFragment) return;
-      // A leaf of the tree that says these very words has the true position;
-      // the first one nothing else holds. Without one, search.
+      // A leaf of the tree that says these very words has the true position; the first free one. Else search.
       const free = (i) => !taken.some((m) => i < m.i + m.len && m.i < i + b.clueFragment.length);
       const own = leaves.map((l) => l.text === b.clueFragment ? cpToIdx(text, l.at) : -1)
         .filter((i) => i >= 0 && text.slice(i, i + b.clueFragment.length) === b.clueFragment && free(i))[0];
