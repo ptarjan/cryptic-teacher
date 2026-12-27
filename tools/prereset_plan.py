@@ -866,13 +866,14 @@ def rows_on_record(rows, index_path=None, state_path=None):
     return [kept.pop(r["id"], r) for r in rows if r["id"] not in saved.gone] + list(kept.values())
 
 
-def fresh_rows(rows, index_path=None, files=None, row_of=None, state_path=None, unread=None):
+def fresh_rows(rows, index_path=None, files=None, row_of=None, state_path=None, unread=None, look=True):
     """The index's rows, each puzzle file written since the index was rebuilt
     read again (index_build.index_row), and a file the index lacks added.
 
     A pass that meets its deadline (tools/budget.py) keeps the rows it read, and the next reads only the others. It
     stops there, or, given a set as `unread`, puts in it the ids it did not reach and answers with the rows on record
-    for those: the caller must not take such a row for the puzzle as it now is.
+    for those: the caller must not take such a row for the puzzle as it now is. With look=False it reads none of them and
+    names them all (replan: read_changed has read what it could).
 
     The burn rebuilds the index once, as it starts, and a run lasts days. Its
     re-plan reads the backlog again so that what was filed or repaired since
@@ -928,6 +929,7 @@ def fresh_rows(rows, index_path=None, files=None, row_of=None, state_path=None, 
     if not stale and not saved_rows and not gone:
         return rows
     by_id = {i: r for i, r in saved_rows.items() if i not in gone}
+    listed_before = state is not None and saved is not None
 
     def keep(fresh, left):
         by_id.update({r["id"]: r for r in fresh if not series.unlisted(r["series"])})
@@ -938,8 +940,13 @@ def fresh_rows(rows, index_path=None, files=None, row_of=None, state_path=None, 
                                                           "unread": [str(f) for f in left]}), sync=False)
             except OSError:
                 pass
-    fresh, left = rows_in_time(stale, read_rows if row_of is None else lambda part: [row_of(f) for f in part], keep)
-    keep(fresh, left)
+    if look:
+        fresh, left = rows_in_time(stale, read_rows if row_of is None else lambda part: [row_of(f) for f in part], keep)
+        keep(fresh, left)
+    else:
+        left = stale
+        if not listed_before:   # the walk that found them is kept
+            keep([], left)
     if left:
         if unread is None:
             import budget
@@ -947,6 +954,44 @@ def fresh_rows(rows, index_path=None, files=None, row_of=None, state_path=None, 
         unread.update(Path(f).stem for f in left)
     out = [by_id.pop(r["id"], r) for r in rows if r["id"] not in gone]
     return out + list(by_id.values())
+
+
+def read_changed(joined, index_path=None, state_path=None, row_of=None, read=None):
+    """Read the puzzle files changed since the last pass, for as long as CT_DEADLINE gives, and keep their rows for the
+    next re-plan. The burn starts it after each re-plan as a process of its own, which a reload does not stop: inside
+    the plan the reading came first and took all the time there was between two reloads, so for hours no plan got as far
+    as the backlog and no new puzzle joined the queue (12-27). `joined`: a file made when a row read may put a puzzle in
+    the queue, or files are left to read, which makes the next re-plan due sooner. row_of and read (rejudged's) are for the tests."""
+    index_path = Path(INDEX if index_path is None else index_path)
+    state = Path(state_path) if state_path else plan_state_path(index_path)
+    import index_store
+    listed, unread = index_store.listed_rows(index_path), set()
+
+    def may_queue(row):
+        return row is not None and not row["annotated"] and not row_hold(row)
+    before = {r["id"]: r for r in rows_on_record(listed, index_path, state)}
+    rows = fresh_rows(listed, index_path, row_of=row_of, state_path=state, unread=unread)
+    if not unread:   # and what a hold in the code kept out, by the code as it is now
+        now = {r["id"]: r for r in rejudged(rows, read)}
+        moved = {r["id"]: now[r["id"]] for r in rows if now[r["id"]] != r}
+        if moved:
+            keep_rows(state, moved)
+            rows = list(now.values())
+    new = [r["id"] for r in rows if may_queue(r) and r["id"] not in unread and not may_queue(before.get(r["id"]))]
+    if new or unread:   # some left: the next plan starts the next look
+        Path(joined).touch()
+    print(f"changed puzzles: {len(unread)} still to read, {len(new)} may join the queue; peak {_peak_mb()} MB", file=sys.stderr)
+    return 0
+
+
+def keep_rows(state, rows):
+    """Put `rows` ({id: row}) in the plan state at `state`; nothing where none is held."""
+    try:
+        saved = json.loads(state.read_text(encoding="utf-8"))
+        saved["rows"].update(rows)
+        json_merge.write_atomic(state, json.dumps(saved), sync=False)
+    except (OSError, ValueError, KeyError):
+        pass
 
 
 #: How long a row fresh_rows_of read is used again while its file is the same. It ends so that what else a row holds
@@ -1904,12 +1949,13 @@ def replan(prefix, pinned):
         in      the queue, read; written again at the end as what `out` is an order of
         held    what is queued or runs already; none at a start, when the queue is the backlog as just read
         early   an order of the queue as it was given, written first, off the rows on record: with it a planner may be
-                stopped at any moment and the queue is still re-ordered
+                stopped at any moment and the queue is still re-ordered. Written again once the backlog is read, with
+                `in` and `new`, so from there a stopped planner has the new ids join too
         new, wait, out  what joins, what leaves, and the order, written last and together
 
     A step that fails or runs out of time costs its own part: no new id joins, or none leaves, or the order is the early
-    one. A puzzle written since the last pass that this one had no time to read joins at the next. Exits 75 when it is
-    out of time with no order but the early one."""
+    one. No puzzle file is read for its row: one changed since read_changed last ran joins at a later plan. Exits 75
+    when it is out of time with no order but the early one."""
     import contextlib
 
     import failed_inputs
@@ -1951,12 +1997,11 @@ def replan(prefix, pinned):
         prune_redo_list()   # before the list is held again below
         with shape_queue.steady(), puzzle_paths.listed_once():
             unread = set()
-            with stage("changed puzzles"):
-                fresh = attempt("changed puzzles", lambda: fresh_rows(listed, unread=unread), None, 0.4)
+            with stage("changed puzzles listed"):
+                fresh = attempt("changed puzzles", lambda: fresh_rows(listed, unread=unread, look=False), None, 0.4)
                 rows = on_record if fresh is None else fresh
-                rows = attempt("puzzles the index holds back", lambda: rejudged(rows), rows, 0.3)
                 if unread:
-                    print(f"re-plan: {len(unread)} changed puzzles not read in time join at the next", file=sys.stderr)
+                    print(f"re-plan: {len(unread)} changed puzzles are not read yet and join at a later one", file=sys.stderr)
             with stage("failures on record"):
                 blocked = attempt("failures on record", lambda: failed_inputs.skipped_all(failed_inputs.load()), None, 0.4)
             new, held = [], []
@@ -1967,6 +2012,11 @@ def replan(prefix, pinned):
                         " ".join(blocked["annotate"]), " ".join(blocked["solve"]), rows, known), ([], []), 0.6)
                     new = [i for i in dict.fromkeys(ids) if i not in known and i not in unread]
             given = list(dict.fromkeys([*given, *new]))
+            if new:
+                # `early` last: a planner stopped between the three leaves an order that is not of `in`, which is refused.
+                first = order_early(given, pinned, rows + held, tagged, failed_inputs.last_skipped())
+                for name, ids in (("new", new), ("in", given), ("early", first)):
+                    json_merge.write_atomic(file(name), "".join(f"{i}\n" for i in ids), sync=False)
             with stage("waiting on a reread"):
                 wait = attempt("waiting on a reread", lambda: leaving(given, pinned, rows + held), [], 0.5)
             gone = set(wait)
@@ -2324,6 +2374,11 @@ def main():
         puzzle_paths.hold_snapshot()
         prefix, *pins = sys.argv[sys.argv.index("--replan") + 1:]
         return in_time(lambda: replan(prefix, " ".join(pins).split()))
+    if "--read-changed" in sys.argv:   # --read-changed JOINED
+        import puzzle_paths
+        puzzle_paths.hold_snapshot()
+        with puzzle_paths.listed_once():
+            return in_time(lambda: read_changed(sys.argv[sys.argv.index("--read-changed") + 1]))
     if "--cover-first" in sys.argv or "--backlog" in sys.argv or "--waiting" in sys.argv:
         # one plan lists the corpus once: each row map asks the same listing
         import puzzle_paths

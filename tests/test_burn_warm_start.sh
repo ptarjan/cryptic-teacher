@@ -42,16 +42,23 @@ queue_warm; check "nor one that is not there" 1 $?
 said=""
 set_width() { said="$said width"; wide=2; }
 pool_replan() { said="$said plan:$POOL_PLANNED"; }
+pool_read_changed() { said="$said read"; }
 weekly_read() { :; }
 pool_mark() { :; }
 pool_live() { echo 0; }
 cloud_share() { :; }
 turn() {
-  POOL_MARK_US=0 said="" wide="" queue=(s-1 s-2) at=0 POOL_REORDER=1 POOL_REPLANNED_US=0 POOL_SYNC_SECS=600 POOL_REPLAN_DUE=0
+  POOL_MARK_US=0 said="" wide="" queue=(s-1 s-2) at=0 POOL_REORDER=1 POOL_REPLANNED_US=${2:-0} POOL_SYNC_SECS=600 POOL_REPLAN_DUE=0
   POOL_REPLAN_MIN_SECS=1 POOL_PLANNED=0 POOL_FOOT_SHORT=0 POOL_WARM=$1
   pool_interval_start >/dev/null
 }
-turn 1; check "a kept queue starts runs beside its re-plan" " width plan:1 width" "$said"
-turn 0; check "a queue just read is ordered first, as ever" " plan:0 width" "$said"
+turn 1; check "a kept queue starts runs beside its re-plan" " width plan:1 read width" "$said"
+turn 0; check "a queue just read is ordered first, as ever" " plan:0 read width" "$said"
+# Within the hour a plan is due only once the reader of changed puzzles has one for it, and then once.
+lately=$(( ${EPOCHREALTIME/[.,]/} - 5000000 ))
+turn 0 "$lately"; check "none is due within the hour" " width" "$said"
+: >runs/.rows_joined
+turn 0 "$lately"; check "but where a changed puzzle may join" " plan:0 read width" "$said"
+turn 0 "$lately"; check "and once for it" " width" "$said"
 
 exit $((fails > 0))

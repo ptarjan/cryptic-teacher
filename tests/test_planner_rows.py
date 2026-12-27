@@ -212,6 +212,63 @@ def out_of_time_self_test():
             back()
 
 
+def read_changed_self_test():
+    """A re-plan reads no changed file and names each; read_changed() reads them, and says when one may join the queue."""
+    import contextlib
+    import io
+    import subprocess
+    import tempfile
+    import index_store
+    listed, back = index_store.listed_rows, deadline(time.time() + 100)
+    with tempfile.TemporaryDirectory() as d:
+        d = Path(d)
+        folder = d / "puzzles" / "quiptic" / "2001"
+        folder.mkdir(parents=True)
+        for n in range(1, 4):
+            (folder / f"quiptic-{n}.json").write_text("{}")
+        index, state, joined, read = d / "puzzles" / "index.json", d / "state.json", d / "joined", []
+        index.write_text("{}")
+        os.utime(index, (1000, 1000))
+        git = ["git", "-C", str(d), "-c", "user.name=t", "-c", "user.email=t@t"]
+        for args in (["init", "-q"], ["add", "-A"], ["commit", "-qm", "one"]):
+            subprocess.run([*git, *args], check=True, capture_output=True)
+        rows, hinted = [_row(f"quiptic-{n}", "2001-01-01") for n in (1, 2)], True   # 3 was filed since the index
+
+        def row_of(f):
+            read.append(Path(f).stem)
+            return _row(Path(f).stem, "2001-01-01", annotated=hinted)
+
+        def reads():
+            read.clear()
+            joined.unlink(missing_ok=True)
+            with contextlib.redirect_stderr(io.StringIO()):
+                pp.read_changed(joined, index, state, row_of, lambda ids: {})
+            return sorted(read), joined.exists()
+        try:
+            index_store.listed_rows = lambda path: rows
+            unread = set()
+            got = pp.fresh_rows(rows, index, None, row_of, state, unread=unread, look=False)
+            if wrong(read or unread != {"quiptic-1", "quiptic-2", "quiptic-3"} or len(got) != 2):
+                print(f"FAIL fresh_rows, look=False: read {read}, unread {sorted(unread)}, {len(got)} rows", file=sys.stderr)
+            if wrong((first := reads()) != (["quiptic-1", "quiptic-2", "quiptic-3"], False)):
+                print(f"FAIL read_changed: {first} (want all 3 read, none to join: all are hinted)", file=sys.stderr)
+            (folder / "quiptic-4.json").write_text("{}")
+            for args in (["add", "-A"], ["commit", "-qm", "two"]):
+                subprocess.run([*git, *args], check=True, capture_output=True)
+            hinted, unread = False, set()
+            pp.fresh_rows(rows, index, None, row_of, state, unread=unread, look=False)
+            if wrong(unread != {"quiptic-4"}):
+                print(f"FAIL fresh_rows, look=False, after a read: unread {sorted(unread)} (want the new one)", file=sys.stderr)
+            if wrong((second := reads()) != (["quiptic-4"], True)):
+                print(f"FAIL read_changed of a new puzzle: {second} (want it alone read, and a plan made due)", file=sys.stderr)
+            ids = {r["id"] for r in pp.rows_on_record(rows, index, state)}
+            if wrong("quiptic-4" not in ids or reads() != ([], False)):
+                print(f"FAIL read_changed kept {sorted(ids)}, or read one twice", file=sys.stderr)
+        finally:
+            index_store.listed_rows = listed
+            back()
+
+
 def in_time_self_test():
     """A plan that met its deadline is no success with nothing in it: `1,831 ids in went missing` (12-27)."""
     import budget
@@ -248,10 +305,10 @@ def replan_self_test():
     def killed(*a, **k):
         raise Killed
 
-    def late(rows, unread):
+    def late(rows, unread, look):
         unread.add("quiptic-9")
         return rows
-    plain = {"rows_on_record": lambda r: r, "fresh_rows": lambda r, unread: r, "rejudged": lambda r: r,
+    plain = {"rows_on_record": lambda r: r, "fresh_rows": lambda r, unread, look: r,
              "plan_backlog": lambda a, s, r, known: (["quiptic-1", "quiptic-8", "quiptic-9"], []),
              "leaving": lambda ids, pins, r: ["quiptic-2"], "prune_redo_list": lambda: None, "reread_pending": set,
              "requested": lambda r: ["quiptic-3"], "small_series": list, "finish_off_series": list}
@@ -283,15 +340,16 @@ def replan_self_test():
         for label, stubs, want_rc, want in (
                 ("with nothing amiss", {}, 0, whole),
                 ("at a start, the backlog just read", {"held": False}, 0, sorted({*given} - {"quiptic-2"})),
-                ("a changed puzzle not read in time", {"fresh_rows": late}, 0, sorted({*whole} - {"quiptic-9"})),
+                ("a changed puzzle not read yet", {"fresh_rows": late}, 0, sorted({*whole} - {"quiptic-9"})),
                 ("a backlog out of time", {"plan_backlog": stops}, 0, sorted({*given} - {"quiptic-2"})),
                 ("a backlog that breaks", {"plan_backlog": breaks}, 0, sorted({*given} - {"quiptic-2"})),
                 ("a failure ledger that breaks", {"skipped_all": breaks}, 0, sorted({*given} - {"quiptic-2"})),
                 ("changed puzzles that break", {"fresh_rows": breaks}, 0, sorted({*given} - {"quiptic-2"})),
                 ("the leavers out of time", {"leaving": stops}, 0, sorted({*whole, "quiptic-2"})),
-                ("stopped while it reads the changed puzzles", {"fresh_rows": killed}, "killed", all_in),
+                ("stopped while it lists the changed puzzles", {"fresh_rows": killed}, "killed", all_in),
                 ("stopped in the backlog", {"plan_backlog": killed}, "killed", all_in),
-                ("stopped as it orders", {"reread_pending": killed}, "killed", all_in)):
+                ("stopped as it looks for the leavers, the backlog read", {"leaving": killed}, "killed", sorted({*whole, "quiptic-2"})),
+                ("stopped as it orders", {"reread_pending": killed}, "killed", sorted({*whole, "quiptic-2"}))):
             rc, why, queue = run(**stubs)
             if wrong(rc != want_rc or why or sorted(queue) != want or queue[:2] != ["quiptic-5", "quiptic-3"]):
                 print(f"FAIL replan, {label}: status {rc}, not taken for '{why}', queue {queue} (want {want}, the cut-off "

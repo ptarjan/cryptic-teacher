@@ -125,6 +125,8 @@ pool_topup() {
   if [ -n "${PLAN_HANG:-}" ] && [ "$ROUND_LAUNCHED" -gt "$PLAN_FROM" ]; then POOL_PLAN_SECS=0; fi
   if [ -n "${PLAN_EARLY:-}" ] && [ -e "$tree/plan-early" ]; then POOL_PLAN_SECS=0; fi
 }
+eval "real_$(declare -f pool_read_changed)"
+pool_read_changed() { :; }   # it outlives its caller, this test's folder too: called by itself below
 eval "real_$(declare -f pool_replan)"
 pool_replan() {
   local POOL_PLAN_SECS=$POOL_PLAN_SECS PLAN_FROM=$ROUND_LAUNCHED   # local: a deadline given above is this plan's alone
@@ -273,6 +275,7 @@ python3() {
             drop) tac "$f.in" | sed 1d ;;               # an id lost: the order is not taken
             *) tac "$f.in" ;;
           esac >"$f.out" ;;
+        --read-changed) echo "read-changed" >>"$EVENTS"; until [ -e "$tree/read-on" ] || ! in_time; do sleep 0.05; done; : >"$3" ;;
         # the hold: HELD_IDS are the ids the burn starts no cold solve of (ids on stdin, those held printed)
         --waiting) local hid; while read -r hid; do case " ${HELD_IDS:-} " in *" $hid "*) echo "$hid" ;; esac; done ;;
         --cold-held) case " ${HELD_IDS:-} " in *" $3 "*) true ;; *) false ;; esac ;;
@@ -604,6 +607,23 @@ check "with no order left yet it is given POOL_PLAN_GRACE seconds, and all it ne
   "$(POOL_HOLD=0 POOL_PLAN_GRACE=30 POOL_REPLAN_CUT=0; RELOAD_ASKED=1; echo "$(grace 29) $(grace 30) $(RELOAD_ASKED=0; grace 500)")"
 check "the plan after one that was cut has its time: only a whole one brings new ids in" "299 kept 300 cut" \
   "$(POOL_HOLD=0 POOL_PLAN_GRACE=30 POOL_PLAN_KEPT=300 POOL_REPLAN_CUT=1 RELOAD_ASKED=1; echo "$(grace 299) $(grace 300)")"
+# The changed puzzles are read beside the pool by a process that is no child of it, one at a time: no reload waits for it
+# or stops it.
+changed_read() {
+  rm -f "$RUNS/.rows_joined" "$tree/read-on"
+  : >"$EVENTS"
+  real_pool_read_changed
+  until grep -q '^read-changed' "$EVENTS" || ! in_time; do sleep 0.05; done
+  real_pool_read_changed   # the first still reads
+  sleep 0.3
+  echo "readers=$(grep -c '^read-changed' "$EVENTS") children=$(jobs -p | grep -c .) joined=$([ -e "$RUNS/.rows_joined" ] && echo early)"
+  : >"$tree/read-on"
+  until [ -e "$RUNS/.rows_joined" ] || ! in_time; do sleep 0.05; done
+  [ -e "$RUNS/.rows_joined" ] && echo "joined at its end"
+}
+check "changed puzzles are read by one process at a time, no child of the pool" \
+  "readers=1 children=0 joined= joined at its end" "$(changed_read 2>/dev/null | tr '\n' ' ' | sed 's/ $//')"
+rm -f "$RUNS/.rows_joined" "$RUNS/.rows.lock"
 # An order that is whole when the reload is asked is taken as it is.
 reload_replan() {
   queue=(a1 a2 a3) at=0 POOL_PLAN_KEY=""

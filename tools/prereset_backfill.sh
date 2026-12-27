@@ -1648,6 +1648,15 @@ pool_replan() {
   rm -f "$f" "$f.in" "$f.wait" "$f.new" "$f.out" "$f.done" "$f.rc" "$f.secs" "$f.held" "$f.early" "$f.began" "$f".*.tmp "$f".{queue,going,merged}
   POOL_PLAN_BUSY=""
 }
+# The puzzles changed since the last look are read for the next plan by a process of its own, no child of this shell: a
+# reload neither waits for it nor stops it (prereset_plan.read_changed). One at a time, in the host's turn.
+pool_read_changed() {
+  [ "$DRY_RUN" != 1 ] || return 0
+  ( ( exec 8>"$RUNS/.rows.lock" && flock -n 8 || exit 0
+      whole_set_turn "the burn's changed puzzles"
+      export CT_ROW_TIMES=1 CT_DEADLINE=$(( $(date +%s) + POOL_PLAN_SECS * 7 / 10 ))
+      timeout -k 5 "$POOL_PLAN_SECS" python3 tools/prereset_plan.py --read-changed "$RUNS/.rows_joined" ) 9>&- & )
+}
 # Whether the re-plan, $1 seconds under way, makes room for a reload that is asked: once it has left an order to take,
 # or after POOL_PLAN_GRACE seconds without one. An order already whole is not cut. Only a whole plan brings new ids in,
 # and on a busy day a reload comes every few minutes: the plan after one that was cut has POOL_PLAN_KEPT seconds first.
@@ -1814,12 +1823,14 @@ pool_interval_start() {
   fi
   if [ "$POOL_REORDER" = 1 ] && [ "$at" -lt "${#queue[@]}" ] &&
      { [ $(( ${EPOCHREALTIME/[.,]/} - POOL_REPLANNED_US )) -ge $(( POOL_SYNC_SECS * 1000000 )) ] ||
-       { [ "$POOL_REPLAN_DUE" = 1 ] &&
+       { { [ "$POOL_REPLAN_DUE" = 1 ] || [ -e "$RUNS/.rows_joined" ]; } &&
          [ $(( ${EPOCHREALTIME/[.,]/} - POOL_REPLANNED_US )) -ge $(( POOL_REPLAN_MIN_SECS * 1000000 )) ]; }; } &&
      { [ "$DRY_RUN" = 0 ] || [ "$POOL_PLANNED" = 0 ]; }; then
     POOL_REPLANNED_US=${EPOCHREALTIME/[.,]/}
     POOL_REPLAN_DUE=0
+    rm -f "$RUNS/.rows_joined"
     pool_replan
+    pool_read_changed
     POOL_PLANNED=1
   fi
   # Read after the re-plan, which can take longer than a window has
