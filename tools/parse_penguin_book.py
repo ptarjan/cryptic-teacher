@@ -572,7 +572,10 @@ def section_byline(leaf: str, codes: dict[str, str]) -> str | None:
     lines = [ln.strip() for ln in leaf.split("\n") if ln.strip()]
     if not lines or sum(len(ln) >= 20 for ln in lines[1:]) < SECTION_PROSE_LINES:
         return None
-    head = lines[0]
+    # The byline stands first but for the page's specks ("139: ae" over "Locum: Geoff Adams").
+    at = next((n for n, ln in enumerate(lines) if not is_garbage_line(ln)), 0)
+    # "The Wee Stinker by" over "Myops": one byline on two lines.
+    head = " ".join(lines[at:at + 2]) if lines[at].endswith(" by") else lines[at]
     if m := SECTION_PROFILE_RE.match(head):
         code, name = m.group(1), re.sub(r"[^\w.' -]", "", m.group(2))
         codes[code] = name if code.isupper() else code
@@ -1346,6 +1349,43 @@ def down_page_lines(leaf: str) -> list[str] | None:
     return None
 
 
+#: Words of prose above a page's first counted clue that make it a setter's preamble: more than any wrapped clue.
+PREAMBLE_WORDS = 30
+#: A puzzle's title line naming its setter in capitals ("MIXED GRILL BY HEN", "Force 10 By LLIG"), and how many
+#: lines from the top of its page it stands.
+TITLE_BY_SETTER_RE = re.compile(r"\bB[Yy] (?:[A-Z]{2,}|\d{2,})(?: [A-Z]{2,})*$")
+TITLE_LINES = 3
+
+
+def opens_with_preamble(leaf: str) -> bool:
+    """Whether instructions stand above the page's first counted clue: a special puzzle that prints no Across
+    heading (Chambers' Alphabetical Jigsaws), never the rest of a Down list, which opens on a clue."""
+    words = 0
+    for line in (ln.strip() for ln in leaf.split("\n")):
+        if ENUMERATION_RE.search(line):
+            break
+        if not is_garbage_line(line):
+            words += len(re.findall(r"[A-Za-z]{2,}", line))
+    return words >= PREAMBLE_WORDS
+
+
+def titled_by_setter(leaf: str) -> bool:
+    lines = [ln.strip() for ln in leaf.split("\n") if ln.strip()]
+    return any(TITLE_BY_SETTER_RE.search(ln) for ln in lines[:TITLE_LINES])
+
+
+def titled_puzzle_pages(leaves: list[str], clue_idxs: list[int], start: int, end: int) -> list[int]:
+    """In a book that titles its puzzles "... BY SETTER" (most of its clue pages do; The Listener Crossword),
+    the title pages that are not clue pages either: a special printing no counts is still a puzzle of the book,
+    and leaving it out moves every later position. A title whose clues are on the next page is that page's."""
+    if 2 * sum(titled_by_setter(leaves[i]) for i in clue_idxs) < len(clue_idxs):
+        return []
+    pages = set(clue_idxs)
+    return [i for i in range(start, end)
+            if i not in pages and titled_by_setter(leaves[i])
+            and (i + 1 not in pages or titled_by_setter(leaves[i + 1]))]
+
+
 def is_continuation_leaf(leaf: str) -> bool:
     """A clue page with no Across heading and no jigsaw "Method:" line is the
     rest of the previous puzzle's Down list, not a puzzle of its own: either it
@@ -1358,6 +1398,7 @@ def is_continuation_leaf(leaf: str) -> bool:
             or any(clue_text.tolerant_heading(ln) == "ACROSS" for ln in lines)
             or any(ln.strip().lower().startswith("method:") for ln in lines)
             or jigsaw_heading(tidy_leaf(leaf).split("\n")) is not None
+            or opens_with_preamble(leaf)
             or numbering_restarts(tidy_leaf(leaf).split("\n")) is not None):
         return False
     return (down_page_lines(leaf) is not None
@@ -1372,6 +1413,7 @@ def parse_book(text_path: Path) -> list[dict]:
     # puzzle would also shift every later puzzle's position in the book.
     clue_idxs = [i for n, i in enumerate(clue_idxs)
                  if n == 0 or not is_continuation_leaf(leaves[i])]
+    clue_idxs = sorted(clue_idxs + titled_puzzle_pages(leaves, clue_idxs, start, end))
     groups = group_into_puzzles(clue_idxs, end)
     clue_set, codes, sections = set(clue_idxs), {}, []
     for i in range(end):
