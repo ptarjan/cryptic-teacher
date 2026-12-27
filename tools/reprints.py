@@ -14,6 +14,7 @@ into its original; it only shrinks.
 """
 import json
 import os
+import re
 from pathlib import Path
 
 import series as series_meta
@@ -374,3 +375,50 @@ def corrected(partner, source, changes):
                                           {**detail, "looked": looked, "reopened": reopened})
     out["annotatedBy"] = sorted({*partner.get("annotatedBy", ()), *source.get("annotatedBy", ())})
     return out
+
+
+# ------------------------------------------- whether a newspaper reprint prints a held puzzle
+
+#: A clue is in an article when this share of its five-letter runs are; a shorter clue is not asked.
+GRAM = 5
+GRAMS_SHARE = 0.6
+MIN_CLUE = 12
+#: An article prints a puzzle when it holds this share of its clues, and this many.
+PROOF_SHARE = 0.5
+PROOF_CLUES = 10
+
+
+def grams(text):
+    s = re.sub(r"[^a-z]", "", (text or "").lower())
+    return [s[i:i + GRAM] for i in range(len(s) - GRAM + 1)] if len(s) >= MIN_CLUE else []
+
+
+def clue_texts(puzzle):
+    return [(e.get("clue") or {}).get("text") or "" for e in puzzle.get("entries") or ()]
+
+
+def clue_share(text, puzzle):
+    """(clues of `puzzle` found in article `text`, clues asked)."""
+    have = set(grams(text))
+    asked = [g for t in clue_texts(puzzle) if (g := grams(t))]
+    return sum(sum(x in have for x in g) >= GRAMS_SHARE * len(g) for g in asked), len(asked)
+
+
+def proven(text, puzzle, date):
+    """Whether article `text`, printed on `date`, prints the held `puzzle`."""
+    found, asked = clue_share(text, puzzle)
+    return found >= max(PROOF_CLUES, PROOF_SHARE * asked) and (puzzle.get("date") or "") <= date
+
+
+def same_grid_print(original, copy):
+    """Whether the held Canberra file `copy`, whose original is taken to be `original`, can fold into it: it
+    names no other original, and lays out the same puzzle (mismatch). A copy on another grid is left
+    as filed."""
+    return not original_of(copy) and not mismatch(original, copy, answer_slack(original, copy))
+
+
+def folds_into(original, copy):
+    """Whether the held Canberra file `copy` prints the Guardian puzzle `original` being filed: its clues are
+    the article's text the nightly proof reads (proven), and it can fold (same_grid_print). Asked by the write
+    path (puzzle_write.check_not_copy) of the files the clue index names alone."""
+    return proven(" ".join(clue_texts(copy)), original, copy.get("date") or "") and same_grid_print(original, copy)

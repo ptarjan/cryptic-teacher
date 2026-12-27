@@ -353,9 +353,8 @@ def write_puzzle_file(path, puzzle, generator=None, dry_run=False, awaits=True):
         for other, other_path in yielded:
             if is_book(other):
                 retire_yielded_book(other, other_path, puzzle["id"])
-            else:   # a Canberra reprint held before its original (check_not_copy): folded as the nightly does
-                import link_canberra_reprints
-                link_canberra_reprints.fold_one(other, puzzle["id"])
+            else:   # a Canberra reprint held before its original (check_not_copy)
+                fold_held_reprint(other, other_path, dest)
     # The browser cannot fetch() off file:// (README: the site runs from disk),
     # so it is fed a generated script instead. Written here as well as by
     # --reindex because a fetcher that has just rewritten a puzzle must not
@@ -796,14 +795,36 @@ def retire_yielded_book(book, path, new_id):
 
 def held_reprint_folds(puzzle, other):
     """The held file of `other` when it is a Canberra Times reprint of the Guardian puzzle `puzzle` being
-    filed, else None (credit_canberra_reprints.folds_into, the nightly fold's own test)."""
+    filed, else None (reprints.folds_into, the nightly fold's own test)."""
     if series_meta.parse_id(puzzle["id"])[0] != "cryptic" or series_meta.parse_id(other)[0] != "canberra":
         return None
     path = puzzle_paths.find(other)
     if path is None:
         return None
-    import credit_canberra_reprints
-    return path if credit_canberra_reprints.folds_into(puzzle, read_puzzle_file(path)) else None
+    return path if reprints.folds_into(puzzle, read_puzzle_file(path)) else None
+
+
+def fold_held_reprint(rid, path, dest):
+    """Fold the held reprint `rid` (at `path`) into its original just written at `dest`, as
+    tools/fold_reprints.py does: the original takes what the reprint holds and it lacks (reprints.merged:
+    answers, counts, annotated clues and their credits), the reprint's file goes, and its table rows move to
+    the original (reprint_rows.rekey). A fold that would lose something leaves both files, saying why, for
+    the nightly pass."""
+    import reprint_rows
+    import shape_queue
+    reprint = read_puzzle_file(path)
+    original = reprints.merged(read_puzzle_file(dest), reprint)
+    why = reprints.lost(reprint, original)
+    if why := (f"it would lose {', '.join(why)}" if why else reprint_rows.clash(rid, original["id"], original)):
+        print(f"{rid}: not folded into {original['id']}: {why}", file=sys.stderr)
+        return
+    # The reprint goes first: its clues are the original's.
+    path.unlink()
+    puzzle_paths.shim_path(path).unlink(missing_ok=True)
+    clue_index().discard(rid)
+    write_puzzle_file(dest, original)
+    reprint_rows.rekey({rid: original["id"]})
+    shape_queue.drop_puzzle(rid)
 
 
 def check_not_copy(puzzle, record=True):

@@ -112,31 +112,6 @@ def rounds(found):
     return out
 
 
-def fold_one(cid, oid):
-    """Stamp reprintOf `oid` on Canberra file `cid` (listed pending, which the write path demands) and fold it,
-    to the end whatever unit deadline runs. 1 when folded, 0 when fold_reprints held it (and said why)."""
-    import puzzle_write
-    import puzzle_io
-    import fold_reprints
-    import puzzle_paths
-    import reprints
-    deadline = os.environ.pop("CT_DEADLINE", None)
-    try:
-        data = json.loads(reprints.PENDING_PATH.read_text(encoding="utf-8"))
-        data["ids"] = sorted({*data["ids"], cid})
-        reprints.PENDING_PATH.write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8")
-        path = puzzle_paths.find(cid)
-        c = puzzle_io.read_puzzle_file(path)
-        c["source"] = {**c["source"], "reprintOf": oid}
-        puzzle_write.write_puzzle_file(path, c)
-        before = len(reprints.pending())
-        fold_reprints.main([cid])
-        return before - len(reprints.pending())
-    finally:
-        if deadline is not None:
-            os.environ["CT_DEADLINE"] = deadline
-
-
 def folded_paths(ids, root=ROOT):
     """The tracked Canberra files, gone from the tree, that the puzzles `ids` record as their prints: what a
     commit of those puzzles carries with them (tools/puzzle_worker.sh)."""
@@ -147,11 +122,10 @@ def folded_paths(ids, root=ROOT):
         if path is None:
             continue
         for r in (json.loads(Path(path).read_text(encoding="utf-8")).get("source") or {}).get("reprintedIn") or ():
-            if r["series"] != "canberra":
-                continue
-            rel = subprocess.run(["git", "ls-files", "--deleted", "--", f"puzzles/canberra/*/canberra-{r['number']}.json"],
-                                 cwd=root, capture_output=True, text=True, check=True).stdout.split()
-            out += rel
+            if r["series"] == "canberra":
+                out += subprocess.run(["git", "ls-files", "--deleted", "--",
+                                       f"puzzles/canberra/*/canberra-{r['number']}.json"],
+                                      cwd=root, capture_output=True, text=True, check=True).stdout.split()
     return out
 
 
@@ -165,6 +139,11 @@ def link(found):
     calls stops it half written."""
     import budget
     from unit_more import backlog_left
+    import puzzle_write
+    import puzzle_io
+    import fold_reprints
+    import puzzle_paths
+    import reprints
     folded, slowest = 0, 0
     order = [cid for ids in rounds(found) for cid in ids]
     for done, cid in enumerate(order):
@@ -173,8 +152,21 @@ def link(found):
                   f"a fold has taken up to {slowest:.0f}s", flush=True)
             backlog_left()
             break
-        started = time.monotonic()
-        folded += fold_one(cid, found[cid])
+        started, deadline = time.monotonic(), os.environ.pop("CT_DEADLINE", None)
+        try:
+            data = json.loads(reprints.PENDING_PATH.read_text(encoding="utf-8"))
+            data["ids"] = sorted({*data["ids"], cid})
+            reprints.PENDING_PATH.write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8")
+            path = puzzle_paths.find(cid)
+            c = puzzle_io.read_puzzle_file(path)
+            c["source"] = {**c["source"], "reprintOf": found[cid]}
+            puzzle_write.write_puzzle_file(path, c)
+            before = len(reprints.pending())
+            fold_reprints.main([cid])
+            folded += before - len(reprints.pending())
+        finally:
+            if deadline is not None:
+                os.environ["CT_DEADLINE"] = deadline
         slowest = max(slowest, time.monotonic() - started)
     return folded
 

@@ -47,6 +47,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 import canberra_london_numbers as london
 import row_cache
+from reprints import clue_share, clue_texts, proven, same_grid_print
 
 #: The Canberra Times on Trove; an article dated before it is misdated.
 FIRST_ARTICLE, LAST_ARTICLE = "1926-01-01", "1995-12-31"
@@ -58,56 +59,9 @@ MATCH_LEAD = london.MATCH_LEAD
 SAMPLE = 4
 #: Fewer sampled triples than this in a puzzle prove nothing.
 MIN_TRIPLES = 8
-#: A clue is in an article when this share of its five-letter runs are; a shorter clue is not asked.
-GRAM = 5
-GRAMS_SHARE = 0.6
-MIN_CLUE = 12
-#: An article prints a puzzle when it holds this share of its clues, and this many.
-PROOF_SHARE = 0.5
-PROOF_CLUES = 10
-
-
-def grams(text):
-    s = re.sub(r"[^a-z]", "", (text or "").lower())
-    return [s[i:i + GRAM] for i in range(len(s) - GRAM + 1)] if len(s) >= MIN_CLUE else []
-
-
 def sampled(text):
     """The hashes of one in SAMPLE of `text`'s word triples, the same ones wherever they are printed."""
     return {h for t in london.triples(text) if (h := zlib.crc32(t.encode())) % SAMPLE == 0}
-
-
-def clue_texts(puzzle):
-    return [(e.get("clue") or {}).get("text") or "" for e in puzzle.get("entries") or ()]
-
-
-def clue_share(text, puzzle):
-    """(clues of `puzzle` found in article `text`, clues asked)."""
-    have = set(grams(text))
-    asked = [g for t in clue_texts(puzzle) if (g := grams(t))]
-    return sum(sum(x in have for x in g) >= GRAMS_SHARE * len(g) for g in asked), len(asked)
-
-
-def proven(text, puzzle, date):
-    """Whether article `text`, printed on `date`, prints the held `puzzle`."""
-    found, asked = clue_share(text, puzzle)
-    return found >= max(PROOF_CLUES, PROOF_SHARE * asked) and (puzzle.get("date") or "") <= date
-
-
-def same_grid_print(original, copy):
-    """Whether the held Canberra file `copy`, whose original is taken to be `original`, can fold into it: it
-    names no other original, and lays out the same puzzle (reprints.mismatch). A copy on another grid is left
-    as filed."""
-    import reprints
-    return not reprints.original_of(copy) and not reprints.mismatch(original, copy,
-                                                                    reprints.answer_slack(original, copy))
-
-
-def folds_into(original, copy):
-    """Whether the held Canberra file `copy` prints the Guardian puzzle `original` being filed: its clues are
-    the article's text the nightly proof reads (proven), and it can fold (same_grid_print). Asked by the write
-    path (puzzle_write.check_not_copy) of the files the clue index names alone."""
-    return proven(" ".join(clue_texts(copy)), original, copy.get("date") or "") and same_grid_print(original, copy)
 
 
 def series_dir(path):
