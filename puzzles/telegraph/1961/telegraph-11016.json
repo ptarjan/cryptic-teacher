@@ -15,8 +15,63 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-27",
+  "check": "30 entries, 61 crossings, 0 conflicts, agrees with the 15 answers the paper printed",
+  "printed": {
+   "1-across": "VANITYCASE",
+   "2-down": "NUNS",
+   "4-down": "CABINETMINISTER",
+   "5-down": "SALVER",
+   "7-down": "INELIGIBLE",
+   "8-down": "COUNTRYMEN",
+   "9-across": "TENNISBALL",
+   "13-down": "SMITTEN",
+   "15-across": "INCOME",
+   "16-across": "RELICT",
+   "18-across": "ICEMEN",
+   "19-down": "NONAGE",
+   "21-across": "NOMINAL",
+   "24-down": "OPUS",
+   "25-across": "MASTERSHIP"
+  },
+  "looked": {
+   "3-down": {
+    "answer": "TRIFLE",
+    "sure": 97,
+    "flag": false
+   },
+   "11-down": {
+    "answer": "DISJOINTED",
+    "sure": 98,
+    "flag": false
+   },
+   "12-down": {
+    "answer": "ACCIDENTAL",
+    "sure": 98,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "JOINTHEMAJORITY",
+    "sure": 95,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "FAIRER",
+    "sure": 97,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "TOTE",
+    "sure": 95,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -36,7 +91,31 @@
      }
     ]
    },
-   "solution": "VANITYCASE"
+   "solution": "VANITYCASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Perhaps an action brought merely to satisfy pride",
+      "at": 0,
+      "meaning": "an action is a lawsuit, here one fought only out of self-regard"
+     },
+     {
+      "text": "can help the ladies make up",
+      "at": 50,
+      "meaning": "a small bag for cosmetics helps someone put on make-up"
+     }
+    ],
+    "explanation": {
+     "surface": "A lawsuit started out of wounded pride somehow helps the ladies to be reconciled.",
+     "walkthrough": "'Make up' suggests settling a quarrel, but it is lipstick and powder. The first half invents a kind of lawsuit; the second is the everyday object.",
+     "definitionFit": "A lawsuit is a case, and one brought for pride's sake is a vain one; the everyday object is a small bag for cosmetics."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "make"
+    }
+   }
   },
   {
    "number": 1,
@@ -49,6 +128,51 @@
    "clue": {
     "text": "Five sat askew, holding lots of liquor",
     "enumeration": "4"
+   },
+   "solution": "VATS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "holding lots of liquor",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Five",
+       "at": 0,
+       "gives": "V",
+       "note": "V is the Roman numeral for 5"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "askew",
+         "at": 9,
+         "note": "askew means crooked or out of line, so the letters are knocked out of their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sat",
+         "at": 5
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Five drunks, full of alcohol, were slumped at an angle.",
+     "walkthrough": "'Holding lots of liquor' sounds like the drinkers' condition, but it describes large containers.",
+     "definitionFit": "They are the great tubs in which wine or beer is fermented and stored."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "holding"
+    }
    }
   },
   {
@@ -63,7 +187,31 @@
     "text": "Whose son was Joshua? They will be able to tell you",
     "enumeration": "4"
    },
-   "solution": "NENE"
+   "solution": "NUNS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Whose son was Joshua?",
+      "at": 0,
+      "meaning": "the Bible names Joshua's father in the first verse of the Book of Joshua; the reply is that name in the possessive, ignoring the apostrophe"
+     },
+     {
+      "text": "They will be able to tell you",
+      "at": 22,
+      "meaning": "women in a religious order know their Bible"
+     }
+    ],
+    "explanation": {
+     "surface": "A Bible quiz question comes with advice on whom to ask.",
+     "walkthrough": "The question can be answered directly with a possessive, and the same letters name the people in a convent who would know.",
+     "definitionFit": "Joshua's father was called Nun, so the possessive answers the question; sisters in a convent would know their scripture."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "They"
+    }
+   }
   },
   {
    "number": 3,
@@ -76,6 +224,29 @@
    "clue": {
     "text": "Toy dish",
     "enumeration": "6"
+   },
+   "solution": "TRIFLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Toy",
+      "at": 0,
+      "meaning": "to toy with someone is to treat them without seriousness"
+     },
+     {
+      "text": "dish",
+      "at": 4,
+      "meaning": "a cold British pudding of sponge, fruit, custard and cream"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as a plaything for a doll's tea party; cut it in two and each word defines the same answer.",
+     "definitionFit": "To toy with a person's feelings is to treat them lightly, and the dish is a layered pudding of sponge, custard and cream."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Toy"
+    }
    }
   },
   {
@@ -96,7 +267,42 @@
      }
     ]
    },
-   "solution": "CABINETMINISTER"
+   "solution": "CABINETMINISTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "then he may find himself just a late office-holder!",
+      "at": 32,
+      "note": "late here means former, as well as not on time"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "(anag.)",
+       "at": 23,
+       "note": "this is the printed abbreviation for anagram, a plain instruction to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Can't be in time sir",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A worker who cannot be punctual may lose his job.",
+     "walkthrough": "'Late' plays on two senses, unpunctual and former: a politician who cannot arrive on time may soon be out of government.",
+     "definitionFit": "A senior member of the government holds office, and once dismissed is a late, or former, holder of it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "late"
+    }
+   }
   },
   {
    "number": 5,
@@ -110,7 +316,35 @@
     "text": "A soothing platter?",
     "enumeration": "6"
    },
-   "solution": "SALVER"
+   "solution": "SALVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A soothing platter?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A soothing platter?",
+       "at": 0,
+       "note": "to soothe is to apply balm; add the usual ending for a doer and the word is also a silver tray"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A serving dish has a calming effect.",
+     "walkthrough": "The question mark flags the pun: the name of the tray looks like 'one who applies ointment'.",
+     "definitionFit": "It is a silver tray, and its name could also describe someone who applies healing ointment."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "soothing"
+    }
+   }
   },
   {
    "number": 6,
@@ -123,6 +357,41 @@
    "clue": {
     "text": "Metal obtained from Koblenz in crates",
     "enumeration": "4"
+   },
+   "solution": "ZINC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Metal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "obtained from",
+       "at": 6,
+       "note": "obtained from says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Koblenz in crates",
+       "at": 20,
+       "gives": "ZINC",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A German city ships out boxes of metal.",
+     "definitionFit": "It is a bluish-white element used to galvanise iron."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "crates"
+    }
    }
   },
   {
@@ -137,7 +406,34 @@
     "text": "Conditionally excluded",
     "enumeration": "10"
    },
-   "solution": "INELIGIBLE"
+   "solution": "INELIGIBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Conditionally excluded",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Conditionally excluded",
+       "at": 0,
+       "note": "take conditionally as 'because of the conditions': the rules of entry shut this person out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is shut out, but only provisionally.",
+     "walkthrough": "'Conditionally' suggests 'provisionally'; here it means 'by the conditions', such as an age limit in a competition.",
+     "definitionFit": "Someone who fails to meet the conditions of entry is not qualified and so is shut out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Conditionally"
+    }
+   }
   },
   {
    "number": 8,
@@ -151,7 +447,35 @@
     "text": "They followed the Romans in A famous address",
     "enumeration": "10"
    },
-   "solution": "COUNTRYMEN"
+   "solution": "COUNTRYMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They followed the Romans in A famous address",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They followed the Romans in A famous address",
+       "at": 0,
+       "note": "the address is Mark Antony's funeral speech in Shakespeare's Julius Caesar, and followed means came next in its opening words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people settled after the Romans at a well-known location.",
+     "walkthrough": "'Address' is a speech, not a place: 'Friends, Romans, ...' begins Antony's oration in Julius Caesar, and the clue asks for the next word.",
+     "definitionFit": "It is the third group Mark Antony calls on to lend him their ears, straight after 'Romans'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "address"
+    }
+   }
   },
   {
    "number": 9,
@@ -171,7 +495,35 @@
      }
     ]
    },
-   "solution": "TENNISBALL"
+   "solution": "TENNISBALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's full of bounce and plays a part in the network",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's full of bounce and plays a part in the network",
+       "at": 0,
+       "note": "the network is the mesh stretched across a court, and the bounce is literal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lively character has a role in a broadcasting organisation.",
+     "walkthrough": "'Full of bounce' and 'plays a part in the network' sound like an energetic broadcaster; the bounce is physical and the net divides a court.",
+     "definitionFit": "It is the springy object hit to and fro over the net at Wimbledon."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "network"
+    }
+   }
   },
   {
    "number": 10,
@@ -184,6 +536,40 @@
    "clue": {
     "text": "Country with a pure constitution",
     "enumeration": "4"
+   },
+   "solution": "PERU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Country",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "constitution",
+       "at": 20,
+       "note": "constitution means how a thing is made up, so the letters are put together afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pure",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nation is governed by an unblemished set of founding laws.",
+     "walkthrough": "'Constitution' looks like a nation's basic law, but here it means make-up or composition.",
+     "definitionFit": "It is a South American republic whose capital is Lima."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "constitution"
+    }
    }
   },
   {
@@ -197,6 +583,31 @@
    "clue": {
     "text": "As incoherent as the victim of an over-zealous leg-puller?",
     "enumeration": "10"
+   },
+   "solution": "DISJOINTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "incoherent",
+      "at": 3,
+      "meaning": "used of speech or writing that does not hang together"
+     },
+     {
+      "text": "as the victim of an over-zealous leg-puller?",
+      "at": 14,
+      "meaning": "a leg pulled too hard would come out of its socket"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is rambling like the target of a practical joker who went too far.",
+     "walkthrough": "Leg-pulling is teasing, but the clue takes it literally: tug a leg too keenly and it leaves its socket.",
+     "definitionFit": "Rambling speech has no connection between its parts, and a limb wrenched from its socket has lost its connection too."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "leg-puller"
+    }
    }
   },
   {
@@ -210,6 +621,31 @@
    "clue": {
     "text": "Just by chance it could be a flat not usually included with the key",
     "enumeration": "10"
+   },
+   "solution": "ACCIDENTAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just by chance",
+      "at": 0,
+      "meaning": "happening without being planned"
+     },
+     {
+      "text": "it could be a flat not usually included with the key",
+      "at": 15,
+      "meaning": "in music, a sharp, flat or natural that is not in the key signature"
+     }
+    ],
+    "explanation": {
+     "surface": "A tenant might happen upon an apartment that comes without its key.",
+     "walkthrough": "'Flat' and 'key' suggest renting an apartment, but both are musical: a flat sign outside the key signature.",
+     "definitionFit": "One sense is unplanned or fortuitous; the other is a musical sign marking a note foreign to the key signature."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flat"
+    }
    }
   },
   {
@@ -223,6 +659,48 @@
    "clue": {
     "text": "Fine direction to one making an advance",
     "enumeration": "7"
+   },
+   "solution": "SLENDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 15,
+       "note": "to sets one piece up against the next, so they stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "direction",
+       "at": 5,
+       "gives": "S",
+       "note": "S is the abbreviation for south, a compass direction"
+      },
+      {
+       "words": "one making an advance",
+       "at": 18,
+       "gives": "LENDER",
+       "note": "an advance is a loan, so this is a person or bank that provides one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone moving forward is given excellent guidance.",
+     "walkthrough": "'Making an advance' suggests moving forward or flirting, but the advance is money on loan.",
+     "definitionFit": "Both can mean thin or slim, as of a thread or a waist."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "advance"
+    }
    }
   },
   {
@@ -237,7 +715,48 @@
     "text": "Struck south with handy coverage",
     "enumeration": "7"
    },
-   "solution": "SMITTEN"
+   "solution": "SMITTEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Struck",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 13,
+       "note": "with puts one piece alongside the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "south",
+       "at": 7,
+       "gives": "S"
+      },
+      {
+       "words": "handy coverage",
+       "at": 18,
+       "gives": "MITTEN",
+       "note": "handy is taken as 'of the hand', so this is something worn over it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Workers in the south walked out, with convenient press reports.",
+     "walkthrough": "'Handy coverage' sounds like useful reporting, but it covers a hand.",
+     "definitionFit": "It is the past participle of 'smite', to hit hard."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "handy"
+    }
+   }
   },
   {
    "number": 14,
@@ -250,6 +769,59 @@
    "clue": {
     "text": "Half remain on the cricket field. Have the rest been subjected to this?",
     "enumeration": "7"
+   },
+   "solution": "REMOVAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Have the rest been subjected to this?",
+      "at": 34,
+      "note": "the question points to the thing named by 'this', which would account for people no longer being there"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 12,
+       "note": "on joins one piece to the next, so they stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Half",
+         "at": 0,
+         "note": "half says that only three of the six letters are kept, here the opening three"
+        }
+       ],
+       "parts": [
+        {
+         "words": "remain",
+         "at": 5
+        }
+       ]
+      },
+      {
+       "words": "the cricket field",
+       "at": 15,
+       "gives": "OVAL",
+       "note": "The Oval is a London cricket ground, home of Surrey"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Only half of the players are still out on the pitch, and someone wonders about the others.",
+     "walkthrough": "The definition leans on the first sentence: if half remain, the others may have been taken away.",
+     "definitionFit": "Being taken away is what may have happened to those who no longer remain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Half"
+    }
    }
   },
   {
@@ -264,7 +836,56 @@
     "text": "Coin tossed to me would presumably add to mine",
     "enumeration": "6"
    },
-   "solution": "INCOME"
+   "solution": "INCOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "would presumably add to mine",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 12,
+       "note": "to joins one piece on to the next, so they stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "tossed",
+         "at": 5,
+         "note": "tossed means thrown about, so the letters land in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Coin",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "me",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hopes that money thrown their way will boost their own funds.",
+     "walkthrough": "'Mine' is the speaker's own earnings, so the definition leans on the rest of the clue: money thrown to me would increase what I receive.",
+     "definitionFit": "Money coming in is what would swell the speaker's own earnings."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tossed"
+    }
+   }
   },
   {
    "number": 16,
@@ -278,7 +899,48 @@
     "text": "The survivor who, without end, is greatly revered",
     "enumeration": "6"
    },
-   "solution": "RELICT"
+   "solution": "RELICT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The survivor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "without end",
+       "at": 18,
+       "note": "without end says the first piece is what remains when the final letter is missing, so that letter has to be restored"
+      }
+     ],
+     "parts": [
+      {
+       "words": "is greatly revered",
+       "at": 31,
+       "gives": "RELIC",
+       "note": "a saint's bone or garment, kept and venerated in a church"
+      },
+      {
+       "words": "is greatly revered",
+       "at": 31,
+       "gives": "T",
+       "note": "this is the end that the clue says is lacking"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who lives on for ever is held in deep respect.",
+     "walkthrough": "The clue works backwards: it says what the survivor becomes on losing the last letter. 'Without end' looks like 'eternally'.",
+     "definitionFit": "It is an old word for a widow, the one who outlives a spouse, and for any surviving remnant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "end"
+    }
+   }
   },
   {
    "number": 17,
@@ -301,6 +963,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "JOINTHEMAJORITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jump on the band — wagon?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Jump on the band — wagon?",
+       "at": 0,
+       "note": "to climb on the bandwagon is to take up whatever most other people already support"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is urged to leap on to the vehicle carrying the musicians.",
+     "walkthrough": "The dash splits 'bandwagon' to suggest a real cart full of players, but the familiar idiom is what counts.",
+     "definitionFit": "Climbing on a bandwagon means siding with whatever most people favour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wagon"
+    }
    }
   },
   {
@@ -315,7 +1005,35 @@
     "text": "Maybe the Yetis' harder cousins, so often cold-shouldered",
     "enumeration": "6"
    },
-   "solution": "ICEMEN"
+   "solution": "ICEMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Maybe the Yetis' harder cousins, so often cold-shouldered",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Maybe the Yetis' harder cousins, so often cold-shouldered",
+       "at": 0,
+       "note": "yetis are Abominable Snowmen; something frozen is harder than snow, and delivery workers carried frozen blocks on their shoulders"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some tough relations of the Abominable Snowmen are regularly snubbed.",
+     "walkthrough": "'Cold-shouldered' looks like 'snubbed', but these workers literally had cold shoulders from their loads. The 'harder cousins' play sets them beside snowmen.",
+     "definitionFit": "They delivered frozen blocks to homes before refrigerators, often hoisted on the shoulder."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cold-shouldered"
+    }
+   }
   },
   {
    "number": 19,
@@ -329,7 +1047,41 @@
     "text": "Childhood (of the second variety?) in a nonagenarian",
     "enumeration": "6"
    },
-   "solution": "NONAGE"
+   "solution": "NONAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Childhood (of the second variety?)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 35,
+       "note": "in says the answer sits within the letters of the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a nonagenarian",
+       "at": 38
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person in their nineties has grown childish again.",
+     "walkthrough": "The bracket jokes about 'second childhood', the dotage of someone in their nineties. The word defined is an old legal term for being under age.",
+     "definitionFit": "It is the legal state of being under age, a minor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "variety"
+    }
+   }
   },
   {
    "number": 20,
@@ -342,6 +1094,41 @@
    "clue": {
     "text": "Don't pass the French fabric",
     "enumeration": "6"
+   },
+   "solution": "FAILLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fabric",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Don't pass",
+       "at": 0,
+       "gives": "FAIL",
+       "note": "not to pass an exam is to flunk it"
+      },
+      {
+       "words": "the French",
+       "at": 11,
+       "gives": "LE",
+       "note": "le is a French word for 'the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told not to hand over cloth from France.",
+     "walkthrough": "'French fabric' looks like one phrase; split it, and 'the French' is a word of the language.",
+     "definitionFit": "It is a soft, ribbed woven cloth of silk or rayon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pass"
+    }
    }
   },
   {
@@ -355,6 +1142,30 @@
    "clue": {
     "text": "More inclined to be just a shade lighter",
     "enumeration": "6"
+   },
+   "solution": "FAIRER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "More inclined to be just",
+      "at": 0,
+      "meaning": "showing greater justice or impartiality"
+     },
+     {
+      "text": "a shade lighter",
+      "at": 25,
+      "meaning": "paler, as of hair or skin"
+     }
+    ],
+    "explanation": {
+     "surface": "Something tends to be only very slightly paler.",
+     "walkthrough": "'Just a shade' runs together as 'only slightly', but the clue divides after 'just', which means 'equitable'.",
+     "definitionFit": "A more even-handed judge shows greater justice, and paler hair is blonder: one comparative covers both."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "just"
+    }
    }
   },
   {
@@ -369,7 +1180,12 @@
     "text": "A (no number) L--just in name",
     "enumeration": "7"
    },
-   "solution": "NOMINAL"
+   "solution": "NOMINAL",
+   "annotationWithheld": {
+    "why": "Clue as held: 'A (no number) L--just in name'. The definition is 'just in name', but A + NO + L leaves M, I, N, which 'number' does not give, and no word signals an anagram or an insertion; the bracketed part looks garbled and there is no scan.",
+    "clue": "A (no number) L--just in name",
+    "answer": "NOMINAL"
+   }
   },
   {
    "number": 22,
@@ -382,6 +1198,35 @@
    "clue": {
     "text": "A contrivance for better prices of course",
     "enumeration": "4"
+   },
+   "solution": "TOTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A contrivance for better prices of course",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A contrivance for better prices of course",
+       "at": 0,
+       "note": "a better is a person who bets, the prices are odds, and the course is for horse racing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scheme naturally secures more favourable prices.",
+     "walkthrough": "'Better' is a gambler and 'of course' is 'belonging to the racecourse', where British punters bet into a pool worked out by machine.",
+     "definitionFit": "It is the totalisator, the machine that works out the odds for people betting at a racecourse."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "better"
+    }
    }
   },
   {
@@ -395,6 +1240,40 @@
    "clue": {
     "text": "So awkwardly shut",
     "enumeration": "4"
+   },
+   "solution": "THUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "So",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "awkwardly",
+       "at": 3,
+       "note": "awkwardly means in a clumsy way, so the letters fall into a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "shut",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A door has been closed very clumsily.",
+     "walkthrough": "'So' looks like 'very', stressing 'awkwardly', but it stands alone and means 'therefore' or 'in this way'.",
+     "definitionFit": "Both can mean 'therefore' or 'in this way'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "So"
+    }
    }
   },
   {
@@ -409,7 +1288,52 @@
     "text": "Returning a postal order you and me means work",
     "enumeration": "4"
    },
-   "solution": "OPUS"
+   "solution": "OPUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "work",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Returning",
+         "at": 0,
+         "note": "returning means going back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a postal order",
+         "at": 10,
+         "gives": "PO",
+         "note": "PO is the abbreviation for postal order, a British way of sending money by post"
+        }
+       ]
+      },
+      {
+       "words": "you and me",
+       "at": 25,
+       "gives": "US",
+       "note": "the two of us, as a pronoun"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sending back a payment is a chore for the two of us.",
+     "definitionFit": "It is the Latin for a piece of work, used in English for a numbered musical composition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "work"
+    }
+   }
   },
   {
    "number": 25,
@@ -423,7 +1347,48 @@
     "text": "The captain and his vessel held by a staff member",
     "enumeration": "10"
    },
-   "solution": "MASTERSHIP"
+   "solution": "MASTERSHIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "held by a staff member",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "and",
+       "at": 12,
+       "note": "and joins one piece to the next, so they stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The captain",
+       "at": 0,
+       "gives": "MASTER",
+       "note": "the captain of a merchant vessel has this title"
+      },
+      {
+       "words": "his vessel",
+       "at": 16,
+       "gives": "SHIP",
+       "note": "a vessel is a large seagoing craft"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A skipper and his boat are detained by an employee.",
+     "walkthrough": "'Held' suggests capture, but it is held as one holds a post, and the staff is that of a school.",
+     "definitionFit": "It is a teaching post, the job a schoolteacher on the staff holds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "held"
+    }
+   }
   },
   {
    "number": 26,
@@ -436,6 +1401,40 @@
    "clue": {
     "text": "Herb for many when ailing",
     "enumeration": "4"
+   },
+   "solution": "DILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Herb",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "many",
+       "at": 9,
+       "gives": "D",
+       "note": "D is the Roman numeral for 500, a large number"
+      },
+      {
+       "words": "when ailing",
+       "at": 14,
+       "gives": "ILL",
+       "note": "a person who is ailing is sick"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plant remedy helps lots of people when they are sick.",
+     "definitionFit": "It is a feathery plant used to flavour pickles and fish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "many"
+    }
    }
   },
   {
@@ -449,6 +1448,56 @@
    "clue": {
     "text": "The mistake is in sober men becoming revolutionaries",
     "enumeration": "10"
+   },
+   "solution": "TERRORISTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "revolutionaries",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sober men",
+       "at": 18,
+       "gives": "TTS",
+       "note": "TT is short for teetotal, so TTs are people who never drink alcohol"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "The mistake",
+         "at": 0,
+         "gives": "ERROR",
+         "note": "a mistake is a slip or a blunder"
+        },
+        {
+         "words": "is",
+         "at": 12
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is wrong for men who do not drink to turn into rebels.",
+     "definitionFit": "Violent rebels who try to overthrow a state are often given this label."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sober"
+    }
    }
   }
  ]
