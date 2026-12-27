@@ -15,8 +15,76 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-27",
+  "check": "32 entries, 64 crossings, 0 conflicts",
+  "looked": {
+   "3-down": {
+    "answer": "TINGE",
+    "sure": 85,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "REARGUARD",
+    "sure": 97,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "OWLET",
+    "sure": 98,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "AVALANCHE",
+    "sure": 95,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "ATLANTA",
+    "sure": 98,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "FLYWEIGHT",
+    "sure": 98,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "AIRED",
+    "sure": 95,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "BIGHEADED",
+    "sure": 95,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "BELTING",
+    "sure": 95,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "GRANDPA",
+    "sure": 88,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "EIGER",
+    "sure": 98,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "GRAINED",
+    "sure": 94,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -36,10 +104,35 @@
      }
     ]
    },
+   "solution": "QUARTER",
    "group": [
     "1-across",
     "5-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nine inch",
+      "at": 0,
+      "meaning": "a length equal to one span, or thirty-six inches divided by four"
+     },
+     {
+      "text": "digs at a CID HQ?",
+      "at": 10,
+      "meaning": "lodgings are where someone is billeted, and the Metropolitan Police's detectives have their headquarters in London at Scotland Yard, often called by its last word alone"
+     }
+    ],
+    "explanation": {
+     "surface": "Tiny lodgings are on offer at the detectives' headquarters.",
+     "walkthrough": "'Nine inch' seems to describe the size of the digs, but it is a separate measurement. The CID is the detective branch of the British police.",
+     "definitionFit": "Thirty-six inches divided by four is nine, and lodgings at the detectives' headquarters would be a billet belonging to Scotland Yard."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "digs"
+    }
+   }
   },
   {
    "number": 1,
@@ -52,6 +145,58 @@
    "clue": {
     "text": "Drank lustily and noisily with energy in the Square",
     "enumeration": "7"
+   },
+   "solution": "QUAFFED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drank lustily",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 38,
+       "note": "in means inside, so some of the letters sit within another piece"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Square",
+       "at": 41,
+       "gives": "QUAD",
+       "note": "a quad, short for quadrangle, is a square courtyard, as in an Oxford college"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "noisily",
+         "at": 18,
+         "gives": "FF",
+         "note": "FF is the musical abbreviation for fortissimo, very loud"
+        },
+        {
+         "words": "energy",
+         "at": 31,
+         "gives": "E",
+         "note": "E is the symbol for energy in physics"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rowdy revellers swig with gusto in a public place.",
+     "definitionFit": "To drink deeply and with relish, as with ale from a tankard, is what this verb describes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Square"
+    }
    }
   },
   {
@@ -65,6 +210,49 @@
    "clue": {
     "text": "Calmed after everybody supported the motion",
     "enumeration": "7"
+   },
+   "solution": "ALLAYED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Calmed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 7,
+       "note": "after puts one piece behind the other in the order of the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "everybody",
+       "at": 13,
+       "gives": "ALL",
+       "note": "all means every person"
+      },
+      {
+       "words": "supported the motion",
+       "at": 23,
+       "gives": "AYED",
+       "note": "aye is the word for a vote in favour, here made into a past-tense verb: voted yes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The meeting settled down once the vote was unanimous.",
+     "walkthrough": "The clue invents a verb: those who said 'aye' to a motion have 'ayed' it.",
+     "definitionFit": "Fears that have been soothed or put to rest have been calmed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "motion"
+    }
    }
   },
   {
@@ -78,6 +266,35 @@
    "clue": {
     "text": "Make the thing just a little shady?",
     "enumeration": "5"
+   },
+   "solution": "TINGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make the thing just a little shady?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Make the thing just a little shady?",
+       "at": 0,
+       "note": "shady here is about shades of colour, not dishonesty: to give something a slight trace of a hue"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wants the deal to be slightly dishonest.",
+     "walkthrough": "'Shady' suggests something crooked, but the shade is one of colour.",
+     "definitionFit": "To colour something slightly is to give it a faint shade."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shady"
+    }
    }
   },
   {
@@ -91,6 +308,31 @@
    "clue": {
     "text": "Last defence in action to stop mudslinging behind cyclist's back",
     "enumeration": "9"
+   },
+   "solution": "REARGUARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Last defence in action",
+      "at": 0,
+      "meaning": "action is battle: the troops who protect the back of an army, especially in retreat"
+     },
+     {
+      "text": "to stop mudslinging behind cyclist's back",
+      "at": 23,
+      "meaning": "the fitting over a bicycle's back wheel that catches the dirt thrown up"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone makes a final attempt to stop a rider being slandered in secret.",
+     "walkthrough": "'Mudslinging' suggests insults, but it is real mud thrown up by a bicycle's back wheel.",
+     "definitionFit": "Troops at the back of a retreating army are its last protection, and a mudguard over the back wheel keeps a cyclist clean."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "mudslinging"
+    }
    }
   },
   {
@@ -113,7 +355,8 @@
       "mark": ","
      }
     ]
-   }
+   },
+   "solution": "OFAYARD"
   },
   {
    "number": 5,
@@ -126,6 +369,35 @@
    "clue": {
     "text": "A night flier who hasn't yet learnt to give a hoot for danger",
     "enumeration": "5"
+   },
+   "solution": "OWLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A night flier who hasn't yet learnt to give a hoot for danger",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A night flier who hasn't yet learnt to give a hoot for danger",
+       "at": 0,
+       "note": "the flier is a bird, not a pilot, and it is too young to have mastered its call"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reckless young pilot flies in the dark without caring about the risks.",
+     "walkthrough": "'Not give a hoot' normally means not to care; here the hoot is the cry of a bird too young to make it.",
+     "definitionFit": "It is a young nocturnal bird of prey, not yet old enough to hoot."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hoot"
+    }
    }
   },
   {
@@ -139,6 +411,35 @@
    "clue": {
     "text": "That insidious drop the highest-minded can't always avoid",
     "enumeration": "9"
+   },
+   "solution": "AVALANCHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "That insidious drop the highest-minded can't always avoid",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "That insidious drop the highest-minded can't always avoid",
+       "at": 0,
+       "note": "the highest-minded are people whose minds are set on heights, namely mountaineers, and the drop is a fall of snow, not of drink"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Even people of noble principles are sometimes tempted by alcohol.",
+     "walkthrough": "'Insidious drop' suggests a tempting drink, but the 'highest-minded' are climbers and the drop is of snow.",
+     "definitionFit": "A mass of snow can fall without warning on climbers high on a mountain."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "drop"
+    }
    }
   },
   {
@@ -150,8 +451,44 @@
    },
    "length": 7,
    "clue": {
-    "text": "A desire to get it I down",
+    "text": "A desire to get it down",
     "enumeration": "7"
+   },
+   "solution": "ATHIRST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A desire to get it down",
+      "at": 0,
+      "note": "the clue is worded as a noun but the solution is an adjective; the whole describes the state of someone longing for a drink"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "desire to get it down",
+       "at": 2,
+       "gives": "THIRST",
+       "note": "getting it down means swallowing a drink, and a thirst is the longing to do so"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Somebody is keen to write something on paper.",
+     "walkthrough": "'Get it down' suggests making a note, but here it means swallowing a drink. The clue describes the longing, while the answer is the literary adjective for having it.",
+     "definitionFit": "Someone longing for a drink, or eager for anything, is in this state."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "down"
+    }
    }
   },
   {
@@ -165,6 +502,59 @@
    "clue": {
     "text": "Somersaulting director caught in the act and laughed at",
     "enumeration": "7"
+   },
+   "solution": "DERIDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "laughed at",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "caught in",
+       "at": 23,
+       "note": "something caught in a trap is inside it, so one piece is held within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the act",
+       "at": 33,
+       "gives": "DEED",
+       "note": "a deed is something done"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Somersaulting",
+         "at": 0,
+         "note": "to somersault is to turn head over heels, so in a down clue the letters are turned upside down"
+        }
+       ],
+       "parts": [
+        {
+         "words": "director",
+         "at": 14,
+         "gives": "DIR"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tumbling film-maker is spotted and becomes a figure of fun.",
+     "definitionFit": "Someone mocked or treated with scorn has been laughed at."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "act"
+    }
    }
   },
   {
@@ -178,6 +568,34 @@
    "clue": {
     "text": "A Georgian settlement of capital importance",
     "enumeration": "7"
+   },
+   "solution": "ATLANTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A Georgian settlement of capital importance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A Georgian settlement of capital importance",
+       "at": 0,
+       "note": "Georgian here refers to the American state, not to the time of the Hanoverian kings or the country in the Caucasus, and capital means the seat of government"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An eighteenth-century village has great historical value.",
+     "walkthrough": "'Georgian' suggests elegant British architecture from the reigns of the Georges; it is the American state.",
+     "definitionFit": "This city is the state capital of Georgia in the USA."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Georgian"
+    }
    }
   },
   {
@@ -191,6 +609,42 @@
    "clue": {
     "text": "The real treatment for a snobby worker",
     "enumeration": "7"
+   },
+   "solution": "LEATHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for a snobby worker",
+      "at": 19,
+      "note": "snob is an old word for a shoemaker, so this is material meant for someone in that trade"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "treatment",
+       "at": 9,
+       "note": "treatment is a process that changes a thing, so the letters are worked into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The real",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stuck-up employee is given the proper therapy.",
+     "walkthrough": "'Snob' is an old word for a cobbler, so the 'snobby worker' is mending shoes, not looking down on people.",
+     "definitionFit": "Tanned hide is the material a cobbler, once called a snob, works with."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "snobby"
+    }
    }
   },
   {
@@ -204,6 +658,35 @@
    "clue": {
     "text": "Mustn't be more than 112 lb when boxed",
     "enumeration": "9"
+   },
+   "solution": "FLYWEIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mustn't be more than 112 lb when boxed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mustn't be more than 112 lb when boxed",
+       "at": 0,
+       "note": "boxed here means fought in the ring, where each class of fighter has an upper limit, this one being eight stone"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A parcel has to stay under a weight limit once it is packed.",
+     "walkthrough": "'Boxed' suggests a packed parcel, but this is a fighter in the ring; 112 lb is eight stone.",
+     "definitionFit": "In professional boxing a fighter in this class may weigh no more than eight stone."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "boxed"
+    }
    }
   },
   {
@@ -217,6 +700,35 @@
    "clue": {
     "text": "Views thus broadcast are surely not those of \"The Wets\"",
     "enumeration": "5"
+   },
+   "solution": "AIRED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Views thus broadcast are surely not those of \"The Wets\"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Views thus broadcast are surely not those of \"The Wets\"",
+       "at": 0,
+       "note": "opinions can be made public, and washing can be hung up until no damp is left; one word covers both, so its owners could hardly be wet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Opinions put out on the radio cannot be those of moderate Conservatives.",
+     "walkthrough": "'The Wets' were the moderate Conservatives who opposed Margaret Thatcher's policies in the 1980s. The clue plays on their nickname: laundry treated this way is dry.",
+     "definitionFit": "Opinions made public have been given this treatment, and so has laundry that is no longer damp."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Wets"
+    }
    }
   },
   {
@@ -230,6 +742,47 @@
    "clue": {
     "text": "Venetian magistrate imprisoning many for a trick",
     "enumeration": "5"
+   },
+   "solution": "DODGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a trick",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "imprisoning",
+       "at": 20,
+       "note": "to imprison is to shut in, so one piece is held between the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Venetian magistrate",
+       "at": 0,
+       "gives": "DOGE",
+       "note": "the doge was the chief magistrate of the old republic of Venice"
+      },
+      {
+       "words": "many",
+       "at": 32,
+       "gives": "D",
+       "note": "D is the Roman numeral for 500, a large number"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Italian judge locks up a crowd of people over a prank.",
+     "definitionFit": "A cunning trick used to evade something, such as a tax scheme, goes by this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "many"
+    }
    }
   },
   {
@@ -249,6 +802,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "EYESTRAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "heavy bags show how he must feel it",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Surveys",
+       "at": 0,
+       "gives": "EYES",
+       "note": "eyes, as a verb, means looks over"
+      },
+      {
+       "words": "rail transport",
+       "at": 8,
+       "gives": "TRAIN",
+       "note": "a train is a vehicle that runs on rails"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A study of the railways finds a passenger weighed down with luggage.",
+     "walkthrough": "'Heavy bags' looks like the passenger's luggage, but they are the puffy patches on a tired face.",
+     "definitionFit": "Puffy bags on the face are a sign of someone who has been reading or staring too long."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bags"
+    }
    }
   },
   {
@@ -262,6 +851,40 @@
    "clue": {
     "text": "Put out a bad edict, then gave up the job",
     "enumeration": "9"
+   },
+   "solution": "ABDICATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gave up the job",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Put out",
+       "at": 0,
+       "note": "put out can mean dislocated, as with a shoulder, so the letters are moved from their proper places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a bad edict",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ruler issues a poor decree and then resigns.",
+     "walkthrough": "'Put out' reads as 'issued', but it is the anagram signal. The job is a monarch's.",
+     "definitionFit": "A king or queen who formally resigned the throne left the post for good."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Put"
+    }
    }
   },
   {
@@ -275,6 +898,39 @@
    "clue": {
     "text": "The supreme Holmesian art Id counted out",
     "enumeration": "9"
+   },
+   "solution": "DEDUCTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The supreme Holmesian art",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 37,
+       "note": "out can mean wrong or not in its place, so the letters need putting in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Id counted",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sherlock Holmes's greatest talent did not include the unconscious mind.",
+     "definitionFit": "Sherlock Holmes prided himself above all on reasoning from small clues to a conclusion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "counted"
+    }
    }
   },
   {
@@ -286,8 +942,33 @@
    },
    "length": 9,
    "clue": {
-    "text": "A type ot front-page story is often too clever by half",
+    "text": "A type of front-page story is often too clever by half",
     "enumeration": "9"
+   },
+   "solution": "BIGHEADED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A type of front-page story",
+      "at": 0,
+      "meaning": "important news is printed under a headline in large letters"
+     },
+     {
+      "text": "often too clever by half",
+      "at": 30,
+      "meaning": "said of someone conceited, who has too high an opinion of their own brains"
+     }
+    ],
+    "explanation": {
+     "surface": "Lead articles in newspapers tend to be smarter than they should be.",
+     "walkthrough": "The first half takes the word literally: a lead story has a large headline over it.",
+     "definitionFit": "A lead story carries a large headline, and a conceited person is apt to show off how clever they are."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "story"
+    }
    }
   },
   {
@@ -301,6 +982,30 @@
    "clue": {
     "text": "Eating up the miles in strapping style",
     "enumeration": "7"
+   },
+   "solution": "BELTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eating up the miles",
+      "at": 0,
+      "meaning": "an informal way to say travelling very fast, as along a motorway"
+     },
+     {
+      "text": "strapping style",
+      "at": 23,
+      "meaning": "strapping here is thrashing somebody with a leather strap"
+     }
+    ],
+    "explanation": {
+     "surface": "A sturdy athlete covers a long distance with ease.",
+     "walkthrough": "'Strapping' suggests a big, strong runner, but it is a beating with a strap.",
+     "definitionFit": "Both are informal or everyday senses: racing along a road, and thrashing with a strap."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "strapping"
+    }
    }
   },
   {
@@ -314,6 +1019,33 @@
    "clue": {
     "text": "That man's father is my father's, too",
     "enumeration": "7"
+   },
+   "solution": "GRANDPA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "That man's father is my father's, too",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "That man's father is my father's, too",
+       "at": 0,
+       "note": "the last word but one is a possessive: my father's father is also the father of that man, who is my uncle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone works out a family connection with a man they have spotted.",
+     "walkthrough": "It echoes the old riddle 'that man's father is my father's son'. Here the possessive goes back one more generation.",
+     "definitionFit": "My father's father is one of the two older men in a family tree two generations back."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -325,8 +1057,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "High rise feature in-swither land with a terribly cold north wall",
+    "text": "High rise feature in Switzerland with a terribly cold north wall",
     "enumeration": "5"
+   },
+   "solution": "EIGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "High rise feature in Switzerland with a terribly cold north wall",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "High rise feature in Switzerland with a terribly cold north wall",
+       "at": 0,
+       "note": "the high rise is a mountain, not a tower block, and the wall is its notorious north face"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Swiss tower block has one side that is badly insulated.",
+     "walkthrough": "'High rise' suggests a block of flats, but this one is an Alp, whose icy north face is famous among climbers.",
+     "definitionFit": "This peak in the Bernese Alps is known for its sheer, icy north face."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wall"
+    }
    }
   },
   {
@@ -340,6 +1101,40 @@
    "clue": {
     "text": "Tearing, twisting that's rock!",
     "enumeration": "7"
+   },
+   "solution": "GRANITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rock",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "twisting",
+       "at": 9,
+       "note": "to twist is to bend out of shape, so the letters are bent into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tearing",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wild dancing that rips the clothes is what this loud music is about.",
+     "walkthrough": "'Twisting' and 'rock' together suggest dances and music, but the rock is a stone.",
+     "definitionFit": "This hard stone, used for kerbs and worktops, is an igneous rock."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rock"
+    }
    }
   },
   {
@@ -353,6 +1148,46 @@
    "clue": {
     "text": "Deputy-lieutenant rides out and peppers his target with shot",
     "enumeration": "7"
+   },
+   "solution": "RIDDLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "peppers his target with shot",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 24,
+       "note": "out is used for outside, so one piece has its letters on either side of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rides",
+       "at": 18
+      },
+      {
+       "words": "Deputy-lieutenant",
+       "at": 0,
+       "gives": "DL",
+       "note": "DL is the abbreviation for Deputy Lieutenant, an official who assists the Crown's representative in a British county"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A county official goes out on horseback and fires at something.",
+     "walkthrough": "A Deputy Lieutenant is a British county official, assistant to the monarch's local representative.",
+     "definitionFit": "To fill something with bullet holes, as a gunman does to a car, is to pepper it with shot."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "peppers"
+    }
    }
   },
   {
@@ -366,6 +1201,47 @@
    "clue": {
     "text": "Jumped for physical exercise on the grassland",
     "enumeration": "5"
+   },
+   "solution": "LEAPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jumped",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 29,
+       "note": "on can mean attached to the end of, so one piece is added after the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the grassland",
+       "at": 32,
+       "gives": "LEA",
+       "note": "a lea is a meadow, a word found mostly in poetry"
+      },
+      {
+       "words": "physical exercise",
+       "at": 11,
+       "gives": "PT",
+       "note": "PT is short for physical training, the old school name for gym lessons"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone keeps fit by bounding about in a meadow.",
+     "definitionFit": "Someone who sprang into the air made a jump."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "exercise"
+    }
    }
   },
   {
@@ -385,6 +1261,49 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "BACKBOARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that makes one sit up",
+      "at": 52
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "ejected from",
+       "at": 8,
+       "note": "to be ejected is to be thrown out, so something is taken away from a longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "teacher's demonstration area",
+       "at": 21,
+       "gives": "BLACKBOARD",
+       "note": "a blackboard is the surface on which a teacher writes and draws for the class"
+      },
+      {
+       "words": "Learner",
+       "at": 0,
+       "gives": "L",
+       "note": "L is the letter on the plates that British learner drivers must show on a car"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pupil is thrown out of the classroom, which startles everyone.",
+     "walkthrough": "'Makes one sit up' suggests a shock, but it is meant physically: the thing supports the spine and stops slouching.",
+     "definitionFit": "A board strapped to or placed behind the spine keeps a person's posture straight."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sit"
+    }
    }
   },
   {
@@ -398,6 +1317,40 @@
    "clue": {
     "text": "Barley grower breaking bread",
     "enumeration": "5"
+   },
+   "solution": "BEARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Barley grower",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "breaking",
+       "at": 14,
+       "note": "breaking means coming apart, so the letters separate and are put together differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bread",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A farmer who raises cereal shares a loaf.",
+     "walkthrough": "The 'grower' is not a farmer: the bristles on an ear of barley have the same name as the hair on a chin.",
+     "definitionFit": "The bristly tuft that grows on an ear of barley has this name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "grower"
+    }
    }
   },
   {
@@ -411,6 +1364,41 @@
    "clue": {
     "text": "Black Circle issued a carry forward order",
     "enumeration": "5"
+   },
+   "solution": "BRING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "carry forward order",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Black",
+       "at": 0,
+       "gives": "B",
+       "note": "B is the abbreviation for black, as on pencils"
+      },
+      {
+       "words": "Circle",
+       "at": 6,
+       "gives": "RING",
+       "note": "a ring is a circular shape"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A secret society tells its members to go on with the plan.",
+     "walkthrough": "'Carry forward' suggests bookkeeping, but the order is a command to carry something here.",
+     "definitionFit": "As a command, it tells someone to carry a thing towards the speaker."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
    }
   },
   {
@@ -424,6 +1412,58 @@
    "clue": {
     "text": "Sub-continent annexing an unruly area subject to Washington",
     "enumeration": "7"
+   },
+   "solution": "INDIANA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "area subject to Washington",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "annexing",
+       "at": 14,
+       "note": "to annex is to add territory to one's own, so another piece is joined on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sub-continent",
+       "at": 0,
+       "gives": "INDIA",
+       "note": "India is the main country of the South Asian subcontinent and is often used for the whole of it"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "unruly",
+         "at": 26,
+         "note": "unruly means disorderly, so the letters do not keep to their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "an",
+         "at": 23
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A huge Asian land seizes a rebellious region under American rule.",
+     "walkthrough": "'Unruly' seems to describe the area, but it acts on the small word before it. 'Washington' stands for the American federal government.",
+     "definitionFit": "This Midwestern state comes under the federal government in Washington, DC."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "unruly"
+    }
    }
   },
   {
@@ -437,6 +1477,60 @@
    "clue": {
     "text": "Opening letter, I find a pound in it first",
     "enumeration": "7"
+   },
+   "solution": "INITIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Opening letter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "first",
+       "at": 37,
+       "note": "first means at the front, so these words come before the rest"
+      },
+      {
+       "text": "find",
+       "at": 18,
+       "note": "to find is to come upon, so one piece meets the next one along"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in it",
+       "at": 31
+      },
+      {
+       "words": "I",
+       "at": 16
+      },
+      {
+       "words": "a",
+       "at": 23
+      },
+      {
+       "words": "pound",
+       "at": 25,
+       "gives": "L",
+       "note": "L is the abbreviation for a pound sterling, from the Latin libra"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone opens their post and is pleased to discover some money inside.",
+     "walkthrough": "'Opening letter' looks like slitting an envelope, but the letter is one of the alphabet.",
+     "definitionFit": "The letter that opens a word or a name is the one at its start."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Opening"
+    }
    }
   },
   {
@@ -450,6 +1544,35 @@
    "clue": {
     "text": "Having the wooden look that identifies the tree?",
     "enumeration": "7"
+   },
+   "solution": "GRAINED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Having the wooden look that identifies the tree?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Having the wooden look that identifies the tree?",
+       "at": 0,
+       "note": "wooden is meant literally: the pattern of lines in cut timber shows which kind of tree it came from"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone with a blank expression gives away which tree it is.",
+     "walkthrough": "A 'wooden look' suggests a face with no expression, but it is the pattern of lines in timber.",
+     "definitionFit": "Timber has a pattern of fibres by which an expert can tell oak from ash."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "wooden"
+    }
    }
   },
   {
@@ -463,6 +1586,58 @@
    "clue": {
     "text": "One African lady taking chopped greens on Sunday",
     "enumeration": "7"
+   },
+   "solution": "NEGRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One African lady",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 39,
+       "note": "on can mean next to, so one piece is set beside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "chopped",
+         "at": 24,
+         "note": "chopped means cut up, so the letters are separated and put back in another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "greens",
+         "at": 32
+        }
+       ]
+      },
+      {
+       "words": "Sunday",
+       "at": 42,
+       "gives": "S",
+       "note": "S is the abbreviation for Sunday, as on a calendar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman from Africa eats cut-up vegetables at the weekend.",
+     "walkthrough": "The answer is a dated word, now considered offensive; it was still in some dictionaries without a warning when this 1984 puzzle appeared.",
+     "definitionFit": "This is an old term, now offensive, for a black woman, here one from Africa."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "greens"
+    }
    }
   }
  ]
