@@ -52,6 +52,7 @@ import sys
 from pathlib import Path
 
 import archive_coverage
+import canberra_london_numbers
 import coverage_plans
 import downloads
 import file_trove_puzzles
@@ -150,6 +151,9 @@ def _causes():
         "another source has to print those", False, False)
     out[("none", "no-source")] = Cause(
         "tools/first_issue.py", "no source we know prints it: find one (tools/first_issue.py SOURCES)", False, False)
+    out[("none", "reprint-page-missing")] = Cause(
+        "tools/credit_canberra_reprints.py", "the Canberra Times reprinted it, on a day whose crossword page Trove does not "
+        "have (canberra_london_numbers.NO_PAGE), and no other source we know prints it", False, False)
     out[("none", "no-issue-holiday")] = Cause(
         "tools/gale_docs.py", "no issue printed or held: a public holiday, and Gale's list of the paper's issues has "
         "none that day", False, False)
@@ -865,12 +869,13 @@ def printed(series, paper, today):
     """A daily counted by print date: archive_coverage's classes, then the
     blogs, the FT PDFs and Gale where they can deliver what the scans cannot."""
     led = Ledger(series, "print dates")
+    pageless = canberra_london_numbers.reprint_dates(series, page=False)
     for date, cls, _ed in archive_coverage.unfiled(paper, today):
         led.exists.add(date)
         if cls is None:
             led.filed.add(date)
         elif cls == "no-scan":
-            led.claim(date, *scanless(series, date))
+            led.claim(date, *(("none", "reprint-page-missing") if date in pageless else scanless(series, date)))
         else:
             led.claim(date, "trove" if cls == "canberra-reprint" else "archive.org", cls)
     by_number = archive_coverage.corpus(series)[1]
@@ -1275,6 +1280,13 @@ def books():
         stop = report.get("status")
         if not due:
             no_id += [f"{i}:{n}" for n, r in rows.items() if r.get("status") == "id-taken"]
+        # A leaf whose own number another of the book's puzzles holds is reported past the printed count
+        # (acquire_book.number_puzzles), or held there: it is a leaf of the positions with no row, the ones still
+        # missing first.
+        past = iter([*sorted((book_status(r) for n, r in rows.items()
+                              if isinstance(n, int) and n > count and n not in got),
+                             key=lambda cause: cause in BOOK_ELSEWHERE),
+                     *("split-moved" for n in got if n > count)])
         for p in range(1, count + 1):
             if p in got or i * series_meta.POSITIONS_PER_BOOK + p in twice:
                 continue
@@ -1293,7 +1305,7 @@ def books():
             elif report_deferred:
                 cause = "media-down"
             else:
-                cause = "read-no-report"
+                cause = next(past, "read-no-report")
             if cause in BOOK_ELSEWHERE:
                 continue
             led.exists.add(f"{i}:{p}")

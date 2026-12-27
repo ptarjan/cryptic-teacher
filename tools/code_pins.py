@@ -54,4 +54,16 @@ STANDS = {
     # pages are due) and fetch_trove.MODULES move neither key.
     "8b12149eb57e604c": "9dad4add12b3b5f8",  # the readKey: laptop_ocr.read_key, warm_first
     "1e08daba3760e22f": "a88ee481f0faede1",  # the same, file_gale_listener's join_key
+    # source_rows.PRINTED_COUNT_WRONG gains 13 rows, each on one Azed filed from the Guardian's printable copy. Every
+    # reader of the table looks it up by puzzle id (printed_count_wrong, mend_printed_counts, check_printed_counts),
+    # so no scanned page's reading or join changes.
+    "f7cbd468bef24af2": "9dad4add12b3b5f8",  # the readKey: laptop_ocr.read_key, warm_first
+    "caa3b3b6faae584b": "663aa4b944acba21",  # file_gale_listener's join_key
+    # provenance.ACQUISITION_BY_SOURCE gains ("cryptic", "trove.nla.gov.au"), a Guardian puzzle filed from the Canberra
+    # Times' reprint. Every reader looks a row up by exactly its series and its source url's host (acquired_by,
+    # grid_origin, check; file_archive_org_puzzles asks only for "link.gale.com" rows), none goes through the rows, and
+    # a puzzle read off a scanned page carries that page's url: only file_trove_puzzles writes a Trove one. It is the
+    # one definition either key covers that differs from before the edit.
+    "54a9511926775069": "9dad4add12b3b5f8",  # the readKey: laptop_ocr.read_key, warm_first
+    "0d8ccfc1b998f2d5": "e2ad59202a88d6be",  # file_gale_listener's join_key, the one master computed then
 }

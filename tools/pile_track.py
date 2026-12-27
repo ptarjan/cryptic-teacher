@@ -511,7 +511,8 @@ def alarms(state, now):
             continue
         if at == "idle":
             line = (f"last worked on {local(max(pile.get('work', 0), pile.get('done', 0)))}" if pile.get("work") else
-                    f"no work seen; it shrank before the count of {local(pile.get('fell'))}")
+                    f"no work seen; it shrank before the count of {local(pile['fell'])}" if pile.get("fell") else
+                    "no work seen on it yet")
             if pile.get("until"):
                 line += f"; it was to start by {local(pile['until'])}"
         elif at == "dark" and now - last_done(pile) >= DARK_IDLE and (

@@ -46,6 +46,11 @@ ROOT = Path(__file__).resolve().parent.parent
 
 CACHE = downloads.TROVE
 OUT = CACHE / "london_numbers.json"
+#: {Canberra date: {"number", "guardianDates"}} of the Guardian puzzles we do not hold that the Canberra Times
+#: printed: tools/credit_canberra_reprints.py numbers them by their dates and writes this every night.
+GUARDIANS = CACHE / "guardian_numbers.json"
+#: Canberra dates in GUARDIANS whose crossword page Trove does not have: all of that day's articles were read.
+NO_PAGE = frozenset({"1982-07-21"})
 TIMES = ROOT / "puzzles" / "times"
 
 #: The last Canberra date that reprinted London: from February 1982 none of
@@ -285,6 +290,16 @@ def load(path=OUT):
         return json.loads(Path(path).read_text())
     except (OSError, ValueError):
         return {}
+
+
+def reprint_dates(series, page=True):
+    """The print dates of the `series` puzzles we do not hold that a Canberra Times page on Trove reprints; with
+    `page` False, of those it reprinted on a day whose page Trove lacks."""
+    if series == "times":
+        return {r["londonDate"] for r in load().values() if r.get("londonDate")} if page else set()
+    if series == "cryptic":
+        return {day for d, r in load(GUARDIANS).items() if (d not in NO_PAGE) == page for day in r["guardianDates"]}
+    return set()
 
 
 def main(argv=None):

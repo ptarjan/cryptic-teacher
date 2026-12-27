@@ -97,7 +97,7 @@ CLASSES = [
     ("number-date-mismatch", "the item's date and the puzzle number disagree", "none: archive.org's date is wrong", False, "tools/file_archive_org_puzzles.py"),
     ("no-listing", "the year's archive.org item listing is not cached",
      "fetch_archive_org_editions.py --group <paper> --list (one metadata call an item)", True, "tools/fetch_archive_org_editions.py"),
-    ("canberra-reprint", "archive.org holds no scan; a cached Canberra Times article reprints it (tools/canberra_london_numbers.py)",
+    ("canberra-reprint", "archive.org holds no scan; a Canberra Times article on Trove reprints it (canberra_london_numbers.reprint_dates)",
      "fetch_trove.py zones $(canberra_london_numbers.py --ids scanless), then file_trove_puzzles.py", True, "tools/fetch_trove.py"),
     ("no-scan", "archive.org holds no scan of this edition", "another source (Trove, a book, a blog)", False, "tools/first_issue.py"),
 ]
@@ -240,8 +240,7 @@ def unfiled(paper, today, scanned=True, scans_as=None):
     listing, listed = scans(paper)
     rows, failed = (ledger(), failed_fetches()) if scanned else ({}, set())
     fetched = fetched_editions() if scanned else frozenset()
-    reprinted = {r["londonDate"] for r in canberra_london_numbers.load().values()
-                 if r.get("londonDate")} if series == "times" else set()
+    reprinted = canberra_london_numbers.reprint_dates(series)
     for date in printed_dates(series, today):
         y = int(date[:4])
         ed = listing.get(date)

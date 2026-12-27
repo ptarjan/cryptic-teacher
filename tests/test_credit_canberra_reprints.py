@@ -3,9 +3,11 @@
 # clues are in it one by one; refuse a puzzle sharing a few clues, two equal rivals and an original
 # dated after the article; prefer a paper's file to a book's copy; credit a date once and a re-run
 # on each of its dates; and change nothing but source.reprintedIn? Does the queue then drop that
-# date's reads (edition_queue.uncredited)? Does it fold a filed copy into the original it prints on the same grid?
+# date's reads (edition_queue.uncredited)? Does it number an unheld Guardian only between two proven
+# days that leave no doubt, date it, and fold a filed copy into the original it prints on the same grid?
 #
 #     python3 tests/test_credit_canberra_reprints.py
+import hashlib
 import json
 import os
 import shutil
@@ -19,12 +21,11 @@ import credit_canberra_reprints as C
 import edition_queue
 from _check import got_want_expected as check, fails
 
-SPELL = "abcdefghij"
-
 
 def clues(tag, n=24):
-    return [f"{tag}{SPELL[k // 10]}{SPELL[k % 10]} wandering {tag}{SPELL[k % 10]} soldier {SPELL[k // 10]}{tag} returns home {SPELL[k % 10]}{tag}{SPELL[k // 10]} with honour"
-            for k in range(n)]
+    """`n` made-up clues of `tag`'s own, the same every run, with only the word "soldier" in common."""
+    word = lambda k, w: "".join(chr(97 + b % 26) for b in hashlib.md5(f"{tag} {k} {w}".encode()).digest()[:7])
+    return [" ".join([word(k, 0), word(k, 1), word(k, 2), "soldier", *(word(k, w) for w in range(3, 7))]) for k in range(n)]
 
 
 tmp = Path(tempfile.mkdtemp())
@@ -69,6 +70,15 @@ try:
           [{"series": "canberra", "number": 750210, "date": "1975-02-10"}])
     check("and nothing else changes", after, before)
 
+    known = {"1982-06-24": 12962, "1982-06-26": 12964, "1982-06-28": 12965, "1982-07-03": 12971, "1989-05-08": 17157,
+             "1989-05-15": 17163, "1989-04-22": 17144, "1989-04-25": 17146}
+    for name, day, want in [("between two days in step", "1982-06-25", 12963), ("the numbers skip one", "1982-06-30", None),
+                            ("a Sunday, with room for one", "1989-04-23", None),
+                            ("past the last proven day", "1990-01-02", None), ("too long a gap", "1985-03-02", None),
+                            ("1989: neighbours not both proven", "1989-05-09", None),
+                            ("1989: both proven", "1989-04-24", 17145)]:
+        check(f"Guardian number: {name}", C.guardian_number(day, known), want)
+
     units = [{"rel": "1", "date": "1975-02-10"}, {"rel": "2", "date": "1982-06-04"},
              {"rel": "7", "date": "1975-02-10", "force": True}, {"rel": "article/9", "article": "9"}, {"rel": "8", "date": ""}]
     check("the queue drops a credited date's reads, not an asked one",
@@ -89,8 +99,18 @@ try:
     for cid, p in filed.items():
         (tmp / f"{cid}.json").write_text(json.dumps(p))
         filed[cid] = tmp / f"{cid}.json"
-    check("a filed copy goes to its original; another grid's, or one of no held puzzle, stays",
-          C.filed_copies(C.credits(copies, files, set()), filed), {"canberra-820624": "cryptic-12962"})
+    prints = C.credits(copies, files, set())
+    known, own = C.guardian_days(prints, files)
+    check("the days that print a held Guardian, recorded or found now", (known, own),
+          ({"1982-06-24": 12962, "1982-06-26": 12964}, {12962: "1971-06-17", 12964: "1971-06-19"}))
+    unheld = C.unheld_guardians(known, own)
+    check("the unheld one between them, dated between its neighbours", unheld,
+          {"1982-06-25": {"number": 12963, "guardianDates": ["1971-06-18"]}})
+    check("with days to spare between its neighbours it may be any of them",
+          C.unheld_guardians(known, {12962: "1971-06-17", 12964: "1971-06-22"})["1982-06-25"]["guardianDates"],
+          ["1971-06-18", "1971-06-19", "1971-06-21"])
+    check("a filed copy goes to its original, or to the unheld number its date gives; another grid's stays",
+          C.filed_copies(prints, filed, unheld), {"canberra-820624": "cryptic-12962", "canberra-820625": "cryptic-12963"})
 finally:
     shutil.rmtree(tmp)
 sys.exit(1 if fails else 0)

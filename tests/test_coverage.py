@@ -167,6 +167,27 @@ cov.ROOT, acquire_book.DEFAULT_OUT, book_queue.READS, book_queue.TEXT_DIR = broo
 got = {(b["cause"], b["puzzles"]) for b in cov.books().result()["buckets"]}
 assert got == {("clues-only-refused", 1), ("budget-exhausted", 1), ("read-no-report", 1), ("not-split", 1),
                ("reread-due", 5), ("loan-only", 5), ("not-lendable", 6)}, got
+# A leaf numbered past the printed count is one of the positions with no row, a missing puzzle before a copy.
+report = out / "fresh" / "report.json"
+kept_report = report.read_text()
+listed = json.loads((broot / "tools" / "data" / "books.json").read_text())
+listed["books"][0]["printed_count"] = 6
+(broot / "tools" / "data" / "books.json").write_text(json.dumps(listed))
+reads.write_text(reads.read_text().replace('"found": 5', '"found": 6'))
+report.write_text(json.dumps({"puzzles": [*json.loads(kept_report)["puzzles"],
+                                          {"book_number": 7, "status": "reprint"}, {"book_number": 8, "status": "cut-short"}]}))
+got = {b["cause"]: b["puzzles"] for b in cov.books().result()["buckets"]}
+assert got.get("cut-short") == 1 and "read-no-report" not in got and "not-split" not in got, got
+# So is a clue list held past it: with the copy's row gone, the held one is the last position's.
+(broot / "clues_only" / "book" / "book-1009.json").write_text("{}")
+report.write_text(json.dumps({"puzzles": [*json.loads(kept_report)["puzzles"], {"book_number": 8, "status": "cut-short"}]}))
+got = {b["cause"]: b["puzzles"] for b in cov.books().result()["buckets"]}
+assert got.get("cut-short") == 1 and "read-no-report" not in got, got
+(broot / "clues_only" / "book" / "book-1009.json").unlink()
+report.write_text(kept_report)
+del listed["books"][0]["printed_count"]
+(broot / "tools" / "data" / "books.json").write_text(json.dumps(listed))
+reads.write_text(reads.read_text().replace('"found": 6', '"found": 5'))
 # A clue list held for a newspaper's puzzle (clues_only.fold_copies) is that puzzle's: held, and not one without a grid.
 (broot / "puzzles" / "times" / "2000").mkdir(parents=True)
 (broot / "puzzles" / "times" / "2000" / "times-9.json").write_text("{}")
@@ -359,6 +380,14 @@ assert cov.scanless("cryptic", "1971-01-01") == ("none", "no-source")
 assert cov.scanless("times", "2014-12-31") == ("gale", "by-hand-only")
 assert cov.scanless("times", "2015-06-01") == ("none", "no-source")
 assert cov.CAUSES[("gale", "by-hand-only")].actionable
+# A Guardian not held that the Canberra Times reprinted is in the target, unless Trove lacks that day's page.
+kept_ = ac.unfiled, ac.corpus, cov.canberra_london_numbers.reprint_dates
+ac.unfiled = lambda paper, today: [("1971-07-13", "canberra-reprint", None), ("1971-07-14", "no-scan", None)]
+ac.corpus = lambda series: ({}, {})
+cov.canberra_london_numbers.reprint_dates = lambda series, page=True: set() if page else {"1971-07-14"}
+got = cov.printed("cryptic", None, datetime.date(1971, 7, 14)).claims
+assert got == {"1971-07-13": ("trove", "canberra-reprint"), "1971-07-14": ("none", "reprint-page-missing")}, got
+ac.unfiled, ac.corpus, cov.canberra_london_numbers.reprint_dates = kept_
 # Inside the span the lookups say more: a downloaded page is held, an issue whose contents name no
 # crossword is not listed, a found document not downloaded is still to download.
 _docs = cov._gale_docs

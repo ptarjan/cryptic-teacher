@@ -108,6 +108,31 @@ check("a light with no clue is a blank clue where both readers print its number 
       (None, ["4-down"], ""), (f.lights_fit(OPEN, got), sorted(lost), got["4-down"]["text"]))
 got, lost = f.unread(OPEN, {"printed": [(*lts[(4, "down")][0], 5)]}, short)
 check("not where they print another number there (mirror)", ({}, "no clue for 4-down"), (lost, f.lights_fit(OPEN, got)))
+# A few counts off on an exact grid the other counts prove: misread clues, not a misread grid.
+length = {f"{n}-{d}": len(cells) for (n, d), cells in lts.items()}
+counted = {lid: {"text": "words", "enumeration": str(n)} for lid, n in length.items()}
+odd = {**counted, "4-down": {"text": "Hear case Gambling house", "enumeration": "9"}}
+got, lost = f.unread(OPEN, {"exact": True}, odd)
+check("a clue with another's count is blank, to be read again (No 3633's 3 down)",
+      (None, {"4-down": f.COUNT_NOTE}, {"text": ""}), (f.lights_fit(OPEN, got), lost, got["4-down"]))
+got, lost = f.unread(OPEN, {"exact": False}, odd)
+check("not on a grid whose fit is not exact (mirror)", ({}, "count disagrees for 4-down"), (lost, f.lights_fit(OPEN, got)))
+got, lost = f.unread(OPEN, {"exact": True}, odd, False)
+check("nor on a Times page, whose quick crossword's clue may be read for it (mirror)", {}, lost)
+few = {**counted, **{lid: {"text": "words", "enumeration": "9"} for lid in list(counted)[:3]}}
+got, lost = f.unread(OPEN, {"exact": True}, few)
+check("nor where many are off: a grid no count proves (mirror, No 1442)", {}, lost)
+got, lost = f.unread(OPEN, {"exact": True}, {**counted, "4-down": {"text": "Power from tinder (4)", "enumeration": "6"}})
+check("a clue whose own words end in the light's count takes it (No 4233's 28 across)",
+      (None, "Power from tinder", "4"), (f.lights_fit(OPEN, got), got["4-down"]["text"], got["4-down"]["enumeration"]))
+got, lost = f.unread(OPEN, {"exact": True}, {**counted, "4-down": {"text": "One clue (6) and another (4)", "enumeration": "6"}})
+check("not two clues run together, a count inside (mirror)", {"4-down": f.COUNT_NOTE}, lost)
+probe = {"entries": [{"number": 4, "direction": "down", "length": 4, "clue": {"text": "Hear case"}}]}
+check("a clue read again with no count is not borne out", ["4-down"], f.unproven(probe, {"4-down": f.COUNT_NOTE}))
+probe["entries"][0]["clue"]["enumeration"] = "4"
+check("one read again with its light's count is", [], f.unproven(probe, {"4-down": f.COUNT_NOTE}))
+check("a light with no clue read is unproven until it has words", ["4-down"],
+      f.unproven({"entries": [{**probe["entries"][0], "clue": {"text": "", "missing": True}}]}, {"4-down": f.BLOCK_NOTE}))
 cite = {k: v for k, v in named.items() if k != "4-down"} | {"2-down": {"text": "Wonderful 4."}}
 got, notes = f.mended(OPEN, cite)
 check("a light other clues cite is printed with no clue", (None, {"4-down": "printed with no clue: other clues cite it"}),
@@ -115,6 +140,12 @@ check("a light other clues cite is printed with no clue", (None, {"4-down": "pri
 built = f.build({"number": 103, "name": "n", "date": "1932-03-02", "clues": got, "source": {"url": "u"}}, OPEN)
 check("and is filed as a clue the page leaves out", {"missing": True},
       next(e["clue"] for e in built["entries"] if (e["number"], e["direction"]) == (4, "down")))
+got, notes = f.mended(OPEN, cite)
+check("a whole list's cited light stays printed with no clue", ({}, True),
+      (f.unread(OPEN, {"exact": True}, got)[1], bool(got["4-down"].get("noCluePrinted"))))
+got, lost = f.unread(OPEN, {"exact": True}, {k: v for k, v in got.items() if k != "1-across"})
+check("but on a list that lost lines it is unread, not clueless (No 2129 lost half its clues)",
+      ({"text": ""}, ["1-across", "4-down"]), (got["4-down"], sorted(lost)))
 got, notes = f.mended(OPEN, {k: v for k, v in named.items() if k != "4-down"} | {"2-down": {"text": "See 4 across."}})
 check("one cited in the other direction stays unclued (mirror)", ({}, "no clue for 4-down"), (notes, f.lights_fit(OPEN, got)))
 # A linked clue's tail cites its head: No 261's 19 across "See 30" of "(30) &
@@ -142,6 +173,21 @@ own = {**named, head: {"text": "clue", "group": [head, only_down.replace("down",
        only_down.replace("down", "across"): {"text": f"See {hn}"}}
 got, notes = f.mended(OPEN, {**own, only_down: {"text": "its own words"}})
 check("not where that light has words of its own (mirror)", ([head, tail], {}), (got[head]["group"], notes))
+got, notes = f.mended(OPEN, {**across_link, only_down: {"text": "See (91)"}})
+check("and where its pointer's figure is misread to a number no clue has", (None, [head, only_down], f"See {hn} Across"),
+      (f.lights_fit(OPEN, got), got[head]["group"], got[only_down]["text"]))
+for pointer in ("See (2s)Across.", "rev. See 17.", "See 2oD."):   # Nos 209, 239, 291
+    got, notes = f.mended(OPEN, {**across_link, only_down: {"text": pointer}})
+    check(f"nor does it matter how the pointer reads: {pointer}", None, f.lights_fit(OPEN, got))
+got, notes = f.mended(OPEN, {**across_link, only_down: {"text": "See Naples and die"}})
+check("but a clue that begins with See is a clue (mirror)", [head, tail], got[head]["group"])
+got, notes = f.mended(OPEN, {**across_link, only_down: {"text": "See 91"}, "3-down": {"text": "down clue", "group": ["3-down", only_down]}})
+check("not where that pointer is another clue's tail (mirror)", [head, tail], got[head]["group"])
+got, notes = f.mended(OPEN, {**named, only_down: {"text": "See 26."}, tail: {"text": "See 26"}})
+check("one pointer set on both lights of a number is the one the grid has (No 451's 8)",
+      (None, {tail: f"read twice: {only_down}'s pointer"}), (f.lights_fit(OPEN, got), notes))
+got, notes = f.mended(OPEN, {**named, only_down: {"text": "See 26."}, tail: {"text": "See 27"}})
+check("not two pointers to different clues (mirror)", True, tail in got)
 # No 471 (1939): "(29-8)" among the across clues and "(3-8)" among the down,
 # UNI and ORA each running on into 8 down's TED: 8 down is both clues' tail.
 shared = {k: v for k, v in named.items() if k != only_down} | {
@@ -660,6 +706,7 @@ check("the pages joined for No 5 are No 5's to REPORT_WITHIN on, of those saved"
 # A Saturday Times page prints a quick crossword beside the Listener, and the reader took its list for the Listener's
 # (Nos 3249, 3806): list and grid agree, so both must be the Listener's own.
 quick = ["....", ".#.#", "....", ".#.#"]
+barred = ["...."] * 4   # its own name: OPEN above is by now another case's 3x3 grid
 theirs = {f"{n}-{d}": {"text": "Pin for meats", "enumeration": str(len(c))} for (n, d), c in f.rg.light_cells(quick).items()}
 on_page = lambda rows: {"grid": {"rows": rows, "sides": {}, "thin": 1.0}, "fit": {"rows": rows, "exact": True}}
 times = {"number": 3249, "name": "Listener crossword No 3,249: Test", "date": "1994-04-16", "source": {"url": "u"}}
@@ -668,15 +715,15 @@ check("a Times page's blocked grid is not the Listener's, though the list fits i
       (None, "grid: no barred grid read on its Times page, only the other puzzle's"), (p, v["lacks"]))
 p, v, _ = f.join({**times, "date": "1949-12-29", "clues": theirs}, [on_page(quick)], [], read_letters)
 check("the magazine's page has the one puzzle, blocked or not (mirror)", None, v.get("lacks"))
-ours = {f"{n}-{d}": {"text": "Words", "enumeration": str(len(c))} for (n, d), c in lts.items()}
-p, v, _ = f.join({**times, "clues": ours}, [on_page(quick), on_page(OPEN)], [], read_letters)
+ours = {f"{n}-{d}": {"text": "Words", "enumeration": str(len(c))} for (n, d), c in f.rg.light_cells(barred).items()}
+p, v, _ = f.join({**times, "clues": ours}, [on_page(quick), on_page(barred)], [], read_letters)
 check("the Listener's own list on its own grid joins, the other grid beside it", (True, None), (p is not None, v.get("lacks")))
 check("a list little of which is on the grid is another's", True,
-      "is not the Listener's" in (f.another_list(theirs | {f"{n}-down": {"text": "x"} for n in range(20, 24)}, OPEN, []) or ""))
+      "is not the Listener's" in (f.another_list(theirs | {f"{n}-down": {"text": "x"} for n in range(20, 24)}, barred, []) or ""))
 own_share, f.OWN_LIST = f.OWN_LIST, 0.8
 stray = ours | {"3-across": {"text": "x"}}   # on the quick crossword's grid, not on this one
 check("one clue on a light only the page's other grid has refuses the list", (True, None),
-      ("3-across on the blocked grid alone" in (f.another_list(stray, OPEN, [quick]) or ""), f.another_list(stray, OPEN, [])))
+      ("3-across on the blocked grid alone" in (f.another_list(stray, barred, [quick]) or ""), f.another_list(stray, barred, [])))
 f.OWN_LIST = own_share
 # The queue's rejoin unit: planned while a refused number is stale under join_key(), cached between filed.json
 # changes, and gone once nothing is stale.
