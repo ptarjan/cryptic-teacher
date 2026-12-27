@@ -4754,6 +4754,24 @@ def strays(text):
 EARLIER_REPEAT = "an earlier word repeated inside the clue"
 
 
+def lone_printed(text):
+    """The lone small letters of a clue a print can itself set, which the stray-letter check passes where two readers typed
+    them (asPrinted): an "x" for the times sign, every one directly before a figure ("x 8?"), and an "o" for "of", every
+    one between two words ("a ring o waggons")."""
+    raw = (text or "").split()
+
+    def after_word(i):
+        return 0 < i < len(raw) - 1 and raw[i - 1].isalpha() and raw[i + 1][:1].isalpha()
+
+    def before_figure(i):
+        return raw[i + 1:i + 2] != [] and raw[i + 1][:1].isdigit()
+    out = set()
+    for letter, fits in (("x", before_figure), ("o", after_word)):
+        if (at := [i for i, t in enumerate(raw) if t == letter]) and all(map(fits, at)):
+            out.add(letter)
+    return out
+
+
 def stray(text):
     """[(token, why)] for each token strays() flags that refuses the clue (not EARLIER_REPEAT)."""
     raw = (text or "").split()
@@ -5136,7 +5154,8 @@ def suspect(text, vouched=(), printed=()):
                and (t.strip(EDGE).islower() or said.count(t.strip(EDGE).lower()) == 2)}
     return out + [(t, why) for t, why in stray(text)
                   if not (why == "a word doubled" and t in doubled
-                          or why == "a stray letter" and t in blanked)]
+                          or why == "a stray letter" and t in blanked
+                          or why == "a stray letter" and t in printed and t in lone_printed(text))]
 
 
 #: A quotation opening: a quote mark at the clue's start or after a space

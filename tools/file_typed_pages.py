@@ -134,6 +134,18 @@ def unlabelled(light, text):
     return text[LABEL.match(text).end():], [int(k.split("-")[0]) for k in named]
 
 
+#: The label of one answer run through two lights of a direction, "(33-32 rev.) The Fascist musical direction": its own
+#: light first, then the light it runs on into.
+CHAIN = re.compile(r"^\(\s*(\d{1,2})\s*[-\u2013\u2014]\s*(\d{1,2})(?:\s+rev\.?)?\s*\)\s*(?=\W*[^\W\d_])")
+
+
+def chained(light, text):
+    """The light the CHAIN label of `light`'s clue `text` runs on into, or None."""
+    number, direction = light.split("-")
+    m = CHAIN.match(text or "")
+    return f"{int(m.group(2))}-{direction}" if m and int(m.group(1)) == int(number) != int(m.group(2)) else None
+
+
 def split_word(split, whole):
     """Whether `split` is `whole` but for one word of it set as two ("be longed", "belonged")."""
     from puzzle_io import clue_words
@@ -147,6 +159,7 @@ def settled(readings, own=None, prints=None, one_reader=False):
     (text, count)}}). `own`: our reading's {light: (text, count or None)}; `prints(text)`: whether our reader's lines of
     the page spell that text, for a page with no clue list of ours. A light the readers do not all give, in the same
     words and count, takes the reading ours agrees with; where that is not one reading, it is a line that differs."""
+    import ocr_clues
     import quotes
     own, names = own or {}, sorted(readings)
     clues, by, alike, lines = {}, {}, set(), []
@@ -184,7 +197,8 @@ def settled(readings, own=None, prints=None, one_reader=False):
         clues[light] = quotes.straight(text), count
         by[light] = list(picked)
         same = [v for v in texts if held_copies.exact(v[0]) == held_copies.exact(clues[light][0])]
-        if len(same) + (mine == held_copies.exact(clues[light][0])) >= 2:
+        # a letter standing alone is the print's only on two readers' word, ours no second
+        if len(same) + (mine == held_copies.exact(clues[light][0])) >= 2 and (len(same) >= 2 or not ocr_clues.lone_printed(text)):
             alike.add(light)
     return clues, by, alike, lines
 
@@ -206,6 +220,17 @@ def printed_in(lines, text):
         if want in run:
             return True
     return False
+
+
+def unprinted_of(pid, copy_, clues, table=None):
+    """The lights of `copy_` the page of `pid` prints no clue for: named in tools/data/unprinted_clues.json ({id: {light:
+    what the page was seen to print there}}), typed by no reader, and {"missing": true} in our own reading."""
+    if table is None:
+        path = Path(__file__).parent / "data" / "unprinted_clues.json"
+        table = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    named = table.get(pid) or {}
+    return {k for e in copy_["entries"] if (k := held_copies.light_of(e)) in named and k not in clues
+            and (e.get("clue") or {}).get("missing")}
 
 
 # ------------------------------------------------------------ which puzzle a page is
@@ -893,6 +918,13 @@ def listener_reading(reading, clues, alike, cells=None):
                     laid[tail] = {**own[tail], "ours": True}  # ours, not a typed clue
     if cells:
         label_tails(laid, own, clues, cells)
+    # A chain's second light has no line of its own: the label prints the link, and it is filed as any linked tail is
+    for light, (text, _) in clues.items():
+        if (tail := chained(light, text)) and tail not in clues:
+            laid[light]["group"] = [light, tail]
+            if "rev" not in (label := CHAIN.match(text).group()):
+                laid[light]["text"] = text[len(label):]  # the group says it all: a LABEL goes the same way
+            laid[tail] = {"text": f"See {light.split('-')[0]}", "ours": True}
     return {**{k: v for k, v in reading.items() if k not in ("alternatives", "preamble")}, "clues": laid}
 
 
@@ -1364,8 +1396,16 @@ def main(argv=None):
         windows = window_lines(fa, page[0], copy_["number"])
         if not (got := settle(pid, own, lambda text: any(printed_in(w, text) for w in windows))):
             return
-        clues, by, alike, _ = got
-        puzzle, why = held_copies.typed_copy(fa, copy_, clues, alike, like)
+        clues, by, alike, readers = got
+        unprinted = unprinted_of(pid, copy_, clues) if readers > 1 else set()
+        puzzle, why = held_copies.typed_copy(fa, copy_, clues, alike, like, unprinted)
+        if unprinted and not why:
+            # decide() files only a puzzle whole of clues: one the paper left a clue out of goes through the write gates
+            import quick_set_held
+            why = quick_set_held.held(puzzle) or unwhole(fa, puzzle, unprinted)
+            if not why:
+                gale_page(pid, fa.TOOL, puzzle, own, by)
+                return
         if why:
             row["result"] = why
             return

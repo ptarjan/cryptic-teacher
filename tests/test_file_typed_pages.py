@@ -527,6 +527,40 @@ def test_the_rows_seen_and_what_a_reader_looked_for():
         assert typed.blanks_of(blank) == {"1-across", "3-down"}
 
 
+def test_a_lone_x_before_a_figure_passes_only_as_two_readers_typed_it():
+    import ocr_clues
+    assert held.odd_alike("x 8?") == ["x"] and ocr_clues.suspect("x 8?", printed=["x"]) == []
+    assert ocr_clues.suspect("x 8?") and held.odd_alike("Round x the heart") == []
+    _, _, alike, lines = typed.settled({"opus": {"1-down": ("x 8?", "7")}}, {"1-down": ("x 8?", "7")})
+    assert not lines and not alike
+
+
+def test_a_lone_o_between_words_passes_only_as_two_readers_typed_it():
+    import ocr_clues
+    clue = "A camp defended by a ring o waggons."
+    assert held.odd_alike(clue) == ["o"] and ocr_clues.suspect(clue, printed=["o"]) == []
+    assert ocr_clues.suspect(clue) and held.odd_alike("Waggons in a ring o") == []
+
+
+def test_a_light_the_page_prints_no_clue_for_is_one_named_that_no_reader_typed():
+    copy_ = {"entries": [{"number": 13, "direction": "across", "clue": {"text": "Out of order"}},
+                         {"number": 16, "direction": "across", "clue": {"missing": True}}]}
+    table = {"sundaytimes-1": {"16-across": "the list prints 13 then 19", "13-across": "not so"}}
+    assert typed.unprinted_of("sundaytimes-1", copy_, {}, table) == {"16-across"}
+    assert not typed.unprinted_of("sundaytimes-1", copy_, {"16-across": ("A clue", "8")}, table)
+    assert not typed.unprinted_of("sundaytimes-2", copy_, {}, table)
+
+
+def test_a_chain_label_lays_the_light_it_runs_on_into():
+    reading = {"clues": {"32-across": {"text": "junk of ours"}}}
+    laid = typed.listener_reading(reading, {"33-across": ("(33-32 rev.) The Fascist musical direction.", None)}, set())
+    assert laid["clues"]["33-across"]["group"] == ["33-across", "32-across"]
+    assert laid["clues"]["32-across"] == {"text": "See 33", "ours": True}
+    assert typed.chained("33-across", "(32-33) Words") is None
+    laid = typed.listener_reading({"clues": {}}, {"40-across": ("(40-42) Ave atque vale.", None)}, set())
+    assert laid["clues"]["40-across"]["text"] == "Ave atque vale."
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

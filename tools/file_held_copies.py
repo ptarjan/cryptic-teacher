@@ -234,15 +234,17 @@ def linked_tails(copy_, clues, lengths):
 
 def odd_alike(text):
     """The odd tokens of a clue two readers of the picture set alike ("135\u00b0", a pun's repeat): the print's own, its
-    asPrinted, not a machine's misread. A stray letter is never one."""
+    asPrinted, not a machine's misread. A stray letter is never one, but those a print sets alone (lone_printed)."""
     import ocr_clues
-    return list(dict.fromkeys(raw for raw, why in ocr_clues.suspect(text) if why != "a stray letter"))
+    return list(dict.fromkeys(raw for raw, why in ocr_clues.suspect(text)
+                              if why != "a stray letter" or raw in ocr_clues.lone_printed(text)))
 
 
-def typed_copy(fa, copy_, clues, alike=(), like=None):
+def typed_copy(fa, copy_, clues, alike=(), like=None, unprinted=()):
     """(the copy with the typed clues in place of the machine's, None), or (None, the gate they fail). `alike`: the lights
     two readers typed letter for letter alike, whose odd tokens are the print's (odd_alike). `like`: the puzzle whose clues
-    show whether the paper prints counts, for a copy with none read (default: the copy)."""
+    show whether the paper prints counts, for a copy with none read (default: the copy). `unprinted`: lights the page prints
+    no clue for, filed {"missing": true}."""
     import puzzle_io
     import quick_set_held
     lengths = {light_of(e): e.get("length") for e in copy_["entries"]}
@@ -251,6 +253,7 @@ def typed_copy(fa, copy_, clues, alike=(), like=None):
     countless = not any(count for _, count in clues.values()) and count_of("", like, 0) is not None
     bare = {k: count_of(text, like, lengths[k]) for k, (text, _) in clues.items() if k in lengths} if countless else {}
     clues = {k: (text, count or bare.get(k, {}).get("enumeration")) for k, (text, count) in clues.items()}
+    lengths = {k: v for k, v in lengths.items() if k not in unprinted}
     tails = linked_tails(copy_, clues, lengths)
     said = {k: clues[k][0] for group in tails.values() for k in group[1:] if k in clues}
     for leader, group in tails.items():
@@ -261,6 +264,9 @@ def typed_copy(fa, copy_, clues, alike=(), like=None):
     puzzle = copy.deepcopy(copy_)
     kept = {k for group in tails.values() for k in group[1:]}
     for e in puzzle["entries"]:
+        if light_of(e) in unprinted:
+            e["clue"] = {"missing": True}
+            continue
         if light_of(e) in tails:
             e["group"] = tails[light_of(e)]
         if light_of(e) in kept:
