@@ -249,7 +249,7 @@ def header(ocr):
 
 #: A head line, its edge junk cut (furniture()), that is the crossword's title and number, as the OCR spells them
 #: ("English crvotic 1020", "Enalish cryptic 1180", "Cryptic 58OC").
-TITLE = (r"(?:(?:the|prize|puzzles) )?(?:two-in-one |(?:(?:times|sunday|[at]?[en][a-z]{3,8}|a[a-z'.]{3,10}) )*)"
+TITLE = (r"(?:(?:the|prize|puzzles) )?(?:two-in-one |(?:(?:times|sunday|t?[en][a-z]{3,8}|a[a-z'.]{3,10}) )*)"
          r"(?:cr[a-z*^]{3,5}c(?: [i1])?(?: (?:crossword|clues))?|[a-z]{5,7}lr|crossword)"
          r"(?: puzzle)?(?:\W*(?:no\.?)?\s*\d[\dOIS,.]*\s*\(?[cb]?\)?(?: [1i])?)?")
 #: ... or its setter's byline, a compiler's telephone number with it.
@@ -1027,7 +1027,7 @@ def clues(text, see=True, tails=False):
     text = re.sub(r"(?<!\S)0\.(?=\s[A-Z][a-z])", "O.", text)
     text = speck_dropped(DOUBLED_NUM.sub(r"\1 \2", INSIDE_NOTE.sub(r"\1 ", text)))
     # Nor is a speck after the list's last count ("(6-3). I" before the next list's heading).
-    text = re.sub(r"(\(\d[^()]{0,8}\)\.?)(?:\s+(?:[B-Z|!]|[^\w\s()\"'?]))+\s*$", r"\1", text)
+    text = re.sub(r"(\(\d[^()]{0,8}\)\.?)(?:\s+(?:[B-Z]|[^\w\s()\"'?]))+\s*$", r"\1", text)
     # A count before a capitalised word, at most a speck between ("(5). He",
     # "(6). '• He", "(4). 'lO \"Fear"), ends a clue: the next one's number
     # is what the speck reads as, else lost ("#"), for the grid to place.

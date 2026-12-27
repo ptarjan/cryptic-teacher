@@ -138,6 +138,7 @@ assert moved({"4-across": ("5 Cc (3)", "4 Cd (3)", "")}, scanned) is None    # a
 A.CLUE_NUMBER_WRONG = {}
 assert all(A.PRIZEWINNER.match(t) for t in ("D J. Bexson, Bridford, Devon", "Mr T. Hallam, Nottingham"))
 assert not any(A.PRIZEWINNER.match(t) for t in ("Blocks draughts", "Teacher, holding hour's gathering", "Rufus the commissar?"))
+assert not A.PRIZEWINNER.match("Aa, " + "A" * 50000 + "!")  # hangs if a line splits two ways
 
 # Instructions under the grid: the clue list's own ACROSS heads them, not the solution notes' (1914), and an
 # opening line set smaller than the rest is theirs (2272).

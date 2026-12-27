@@ -64,7 +64,7 @@ def readers_of(folder):
 
 #: A Listener clue that is nothing but figures in brackets ("8 (1,2,4,3)", "1 (6,3,1,5) (5,6,4,2)": No 3037's dice
 #: throws). typed_clues takes the last bracket for the count and leaves no words.
-FIGURES_ONLY = re.compile(r"^([AD])\s*(\d{1,2})[.\s]\s*((?:\(\s*\d[\d\s,.\-]*[,\-][\d\s,.\-]*\)\s*)+)$")
+FIGURES_ONLY = re.compile(r"^([AD])\s*(\d{1,2})[.\s]\s*((?:\(\s*\d[\d\s.]*[,\-][\d\s,.\-]*\)\s*)+)$")
 
 
 def figure_clues(path):

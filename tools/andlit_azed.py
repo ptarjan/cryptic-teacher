@@ -1328,7 +1328,8 @@ def light_lengths(rows):
 
 #: A line of the prizewinners' list ("2 D.J. Bexson, Bridford, Devon"), numbered like a clue: names and places alone,
 #: a comma between, and no count.
-PRIZEWINNER = re.compile(r"(?:Mrs?|Ms|Miss|Dr|Rev)?\.?\s*(?:[A-Z][\w'’-]*\.?\s*)+(?:,\s*(?:[A-Z][\w'’-]*\.?\s*)+)+$")
+_NAME = r"[A-Z][\w'’-]*(?:(?:\.\s*|\s+)[A-Z][\w'’-]*)*\.?\s*"  # words a dot or a space apart: one way to split them
+PRIZEWINNER = re.compile(rf"(?:Mrs?|Ms|Miss|Dr|Rev)?\.?\s*{_NAME}(?:,\s*{_NAME})+$")
 
 
 def scan_copy(got, reread=None):

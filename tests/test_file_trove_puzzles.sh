@@ -218,6 +218,15 @@ def laid(a1):
 print(laid('S')[0]['1-across'][1], laid('I0')[0], laid('6')[1])")
 check "slips decided by the light" "5 None 1-across: the enumeration reads as ['6'], the grid holds 5 letters" "$got"
 
+# A list's trailing specks go, and a run of them before a word takes no time (hangs if a speck splits two ways).
+got=$(cd "$REPO/tools" && python3 -c "
+import file_trove_puzzles as F
+print(F.clues('1 One (5). ! | I')[0]['text'])
+F.clues('1 One (5).' + ' !' * 60 + ' x')
+print('done')")
+check "trailing specks" "One
+done" "$got"
+
 # A one-number count read as another digit ("(9)" over a five) is the
 # light's; a count of several words slips only between 1 and 7; past
 # MOST_DIGIT_SLIPS slipped counts the grid is the one misread.

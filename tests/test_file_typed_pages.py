@@ -277,6 +277,7 @@ def test_a_clue_that_is_only_figures_is_its_words():
         path = Path(tmp, "listener-7.txt")
         path.write_text("A 1 (6,3,1,5) (5,6,4,2)\nA 8 (1,2,4,3)\nD 9 Some right? (4)\nD 10 (5)\n")
         assert typed.figure_clues(path) == {"1-across": ("(6,3,1,5) (5,6,4,2)", None), "8-across": ("(1,2,4,3)", None)}
+    assert not typed.FIGURES_ONLY.match("A1 (1" + ",1" * 25000 + "x")  # hangs if a line splits two ways
 
 
 def test_a_label_or_a_split_word_is_no_difference():
