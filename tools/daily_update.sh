@@ -437,7 +437,7 @@ unit_checks() {
   if step transcript_prune; then
     python3 tools/transcript_prune.py 2>&1 || true
   fi
-  # The scan crops past grid_ocr_cache.CROP_CAPS (annotation runs cut 1-2 GB a day).
+  # The solution crops past grid_ocr_cache.CROP_CAPS (the clue pictures are capped as they are cut, scan_crop.cap_clue_crops).
   # The filer's queue caps them hourly, but only on a machine whose queue runs.
   # A `.copying` file in the crop folder means it is part-filled by a copy from another
   # machine: nothing is evicted until the copy ends and the file is removed.

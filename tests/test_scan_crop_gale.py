@@ -27,6 +27,7 @@ os.chdir(REPO)
 tmp = Path(tempfile.mkdtemp())
 atexit.register(shutil.rmtree, tmp, True)
 os.environ["CT_DOWNLOADS"] = str(tmp / "cryptic-setter-data")
+os.environ["CT_MEDIA_COPIES"] = str(tmp / "copies")
 
 import downloads
 import scan_crop
@@ -35,6 +36,7 @@ from _check import plain as check, fails
 gale, crops = tmp / "Gale crosswords", tmp / "crops"
 check_root = downloads.GALE_CROSSWORDS == gale
 downloads.GALE_CROSSWORDS = gale
+scan_crop.CLUE_CROPS = local = tmp / "local"
 
 
 check("the scratch folder is the Gale root", check_root)
@@ -186,12 +188,12 @@ if fitz is not None:
         check("a missing PDF has no crop", False)
     except scan_crop.NoCrop:
         check("a missing PDF has no crop", True)
-    check("nothing was cached for it", not (crops / "clues" / "times-2.png").exists())
+    check("nothing was cached for it", not (local / "clues" / "times-2.png").exists())
     check("a cut only asked about is not made", scan_crop.gale_crop("times-1", puzzle("times-1"), crops, cut=False)
-          == crops / "clues" / "times-1.png" and not list(crops.rglob("times-1*")))
+          == local / "clues" / "times-1.png" and not list(tmp.rglob("times-1.*g")))
 
     out = scan_crop.gale_crop("times-1", puzzle("times-1"), crops)
-    check("the crop is cached under the clue crops", out == crops / "clues" / "times-1.png" and out.exists())
+    check("the crop is cached under the clue crops", out == local / "clues" / "times-1.png" and out.exists())
     check("the crop is marked as cut from the PDF", scan_crop.from_pdf("times-1", crops))
     first = out.stat().st_mtime_ns
     check("a second call serves the cache", scan_crop.gale_crop("times-1", puzzle("times-1"), crops) == out
@@ -224,10 +226,12 @@ if fitz is not None:
     tls = scan_crop.gale_crop("tls-940", puzzle("tls-940", "CS55555555"), crops)
     check("a TLS page is cut from its own folder", tls.exists())
 
-    zoomed = crops / "clues" / "times-3.zoom.png"
+    zoomed = local / "clues" / "times-3.zoom.png"
     scan_crop._cut(scan_crop._page(blank), (0, 0, 300, 400), zoomed)
     with Image.open(zoomed) as img:
         check("a zoom cuts the region asked for", abs(img.width / img.height - 300 / 400) < 0.02)
+
+    check("nothing was written under the old folder", not (crops / "clues").exists())
 
     bad = gale / "Times" / "Fetched" / "GALE_CS44444444.pdf"
     bad.write_bytes(b"not a pdf")

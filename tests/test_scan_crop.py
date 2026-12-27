@@ -45,6 +45,7 @@ reading.parent.mkdir(parents=True)
 # The window's reading holds the clue words the puzzle was filed with (none would cut the page's full width).
 clue_words = sorted(scan_crop._wanted(scan_crop.read_puzzle_file(scan_crop.resolve_puzzle("times-18826"))))
 reading.write_text(json.dumps({"box": [10, 300, 210, 580], "words": [[10, 300, 210, 580, " ".join(clue_words)]]}))
+scan_crop.CLUE_CROPS = local = tmp / "local"  # where a view writes; <crops>/clues is the folder of before, read only
 
 
 def written():  # every file but the ledger's id index, which is no crop
@@ -218,5 +219,54 @@ try:
 finally:
     os.listdir = real_listdir
 
-print(f"scan_crop: {'all checks passed' if not fails else f'{len(fails)} FAILED'}")
+# The pictures are written on the local disk alone.
+old_folder = crops / "clues"
+check("a view writes nothing under the old folder", not old_folder.exists() and (local / "clues" / "times-18826.png").exists())
+os.utime(reading, ns=(time.time_ns() - 10**10,) * 2)
+scan_crop.crop("times-18826", cache, crops, local=tmp / "before")
+shutil.copytree(tmp / "before" / "clues", old_folder)  # pictures kept where they were before
+
+
+def old_state():
+    return {p.name: (p.stat().st_mtime_ns, p.read_bytes()) for p in old_folder.iterdir()}
+
+
+held = old_state()
+fresh = tmp / "fresh"
+check("a current picture in the old folder is served as it is, nothing written",
+      scan_crop.crop("times-18826", cache, crops, local=fresh) == old_folder / "times-18826.png"
+      and not fresh.exists() and old_state() == held)
+os.utime(reading, ns=(time.time_ns() + 10**10,) * 2)
+check("a stale one is cut again on the local disk, the old folder untouched",
+      scan_crop.crop("times-18826", cache, crops, local=fresh) == fresh / "clues" / "times-18826.png"
+      and old_state() == held)
+
+# The cap: the longest unread go first, never one read within the hour or one whose page is gone.
+scan_crop.downloads.share_unreachable = lambda: False
+capped = tmp / "capped" / "clues"
+capped.mkdir(parents=True)
+
+
+def picture(pid, age, leaf=15):
+    (capped / f"{pid}.box").write_text("[0, 0, 1, 1]")
+    (capped / f"{pid}.json").write_text(json.dumps({"edition": str(d.relative_to(cache)), "number": 1, "leaf": leaf}))
+    (capped / f"{pid}.png").write_bytes(b"x" * 1000)
+    os.utime(capped / f"{pid}.png", (time.time() - age,) * 2)
+
+
+picture("times-1", 5 * 3600, leaf=99)
+picture("times-2", 4 * 3600)
+picture("times-3", 3 * 3600)
+picture("times-4", 60)
+scan_crop.CLUE_CAP = 3000
+scan_crop.cap_clue_crops(cache, tmp / "capped")
+check("the cap holds, the longest unread that can be redrawn going first",
+      sorted(p.stem for p in capped.glob("*.png")) == ["times-1", "times-3", "times-4"]
+      and sum(p.stat().st_size for p in capped.glob("*.png")) <= scan_crop.CLUE_CAP)
+scan_crop.CLUE_CAP = 0
+scan_crop.cap_clue_crops(cache, tmp / "capped")
+check("one read within the hour or with no page to cut it from stays",
+      sorted(p.stem for p in capped.glob("*.png")) == ["times-1", "times-4"])
+
+print(f"scan_crop:{'all checks passed' if not fails else f'{len(fails)} FAILED'}")
 sys.exit(1 if fails else 0)

@@ -364,18 +364,15 @@ def kept_probs(paths):
 # 0.7 MB each, 39,500 of them: 27 of the cache's 41 GB on 12-21, when the disk filled) is cut afresh from its page scan on every
 # read (read_solution), so a crop absent is cut again by the next read of its grid, to the same bytes. The readings of it are not
 # lost with it: this module's per-crop file is named by the sha256 of the crop's bytes (crop_scope), and so are the framed probabilities
-# (framed_paths); both are kept whole, and the re-cut crop (the same pixels, so the same name) finds them again. The clue crops
-# (CROP_ROOT/clues/<id>.png, <id>.t2.png ..., <id>.zoom.png: scan_crop's cuts of a Gale page PDF or of an archive.org leaf for the
-# annotator, 26 GB on the laptop on 12-22) are cut again by scan_crop.crop when the png is missing, whatever its .json/.box/.miss
-# memos say. What is kept: every JSON/npz reading (rapid, titles, solution_reads, grid_ocr, framed, cell_probs, near_strips,
-# lost_text, reconstruct, retry), the fetched copies (unfiled) and clues' json/box/miss: only CROP_CAPS' images go.
+# (framed_paths); both are kept whole, and the re-cut crop (the same pixels, so the same name) finds them again. What is kept:
+# every JSON/npz reading (rapid, titles, solution_reads, grid_ocr, framed, cell_probs, near_strips, lost_text, reconstruct,
+# retry) and the fetched copies (unfiled): only CROP_CAPS' images go. The annotator's clue pictures are not under CROP_ROOT:
+# scan_crop writes them on the machine's own disk and caps them there with evict_crops (scan_crop.cap_clue_crops).
 CROP_ROOT = CROP_CACHE.parent
 #: {folder under CROP_ROOT: the most its crop images keep, in bytes}: images re-cut from a page scan held elsewhere
-#: (file_archive_org_puzzles.page for solutions; scan_crop's PDF or leaf for clues). Oldest read or cut first out.
-#: solutions 8 GB (a grid is read from its crop once per reader change and not again between). clues 8 GB: an annotation run
-#: reads its crop within minutes of the cut (annotate_check copies the first png, asks the model to Read the tiles from here), so
-#: a day of the annotator's own cuts (~1-2 GB) fits several times over; a reread of an older id re-cuts it from the PDF.
-CROP_CAPS = {"solutions": 8 * 10 ** 9, "clues": 8 * 10 ** 9}
+#: (file_archive_org_puzzles.page). Oldest read or cut first out.
+#: solutions 8 GB (a grid is read from its crop once per reader change and not again between).
+CROP_CAPS = {"solutions": 8 * 10 ** 9}
 #: A crop read or cut within this many seconds is never evicted, whatever the cap: a run that was handed its path is still reading.
 CROP_MIN_AGE = 3600
 #: The seconds between two passes of crop_cap_tick (stamped by CROP_STAMP's mtime, so every process of the queue shares it).
@@ -391,8 +388,8 @@ def evict_crops(caps=None, keep=None, root=None, delete=True, now=None, min_age=
     images of each folder of `caps` (CROP_CAPS: folder -> bytes; under root, CROP_ROOT) kept to its cap, the least recently read or
     cut (the later of a file's access and modification time, a crop and its companions as one) first, none read or cut in the last
     `min_age` seconds. `keep[folder](<id>.png path)` true leaves a crop alone though it is old; it still counts toward the total
-    (file_archive_org_puzzles.crop_kept: solutions' held late reads, clues' page not held anywhere else). A file that cannot be
-    removed is left (and not counted as freed)."""
+    (file_archive_org_puzzles.crop_kept: solutions' held late reads; scan_crop.cap_clue_crops: a page not held anywhere else).
+    A file that cannot be removed is left (and not counted as freed)."""
     root, now = Path(root or CROP_ROOT), time.time() if now is None else now
     out = {}
     for folder, cap in (CROP_CAPS if caps is None else caps).items():

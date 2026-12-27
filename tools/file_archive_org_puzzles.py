@@ -13412,12 +13412,9 @@ def crop_needed():
 
 
 def crop_kept():
-    """{folder: keep} for grid_ocr_cache.evict_crops: solutions' crop_needed, and clues' not-scan_crop.source_held (a clue crop
-    goes only where its page can cut it again; scan_crop is imported at the first crop asked about)."""
-    def clue_kept(path):
-        import scan_crop
-        return not scan_crop.source_held(os.path.basename(path)[:-len(".png")])
-    return {"solutions": crop_needed(), "clues": clue_kept}
+    """{folder: keep} for grid_ocr_cache.evict_crops: solutions' crop_needed. (The clue pictures are not under this cache:
+    scan_crop caps its own.)"""
+    return {"solutions": crop_needed()}
 
 
 def crop_cap(delete=True, cap=None):
