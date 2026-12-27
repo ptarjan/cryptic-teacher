@@ -167,6 +167,21 @@ cov.ROOT, acquire_book.DEFAULT_OUT, book_queue.READS, book_queue.TEXT_DIR = broo
 got = {(b["cause"], b["puzzles"]) for b in cov.books().result()["buckets"]}
 assert got == {("clues-only-refused", 1), ("budget-exhausted", 1), ("read-no-report", 1), ("not-split", 1),
                ("reread-due", 5), ("loan-only", 5), ("not-lendable", 6)}, got
+# A leaf numbered past the printed count is one of the positions with no row, a missing puzzle before a copy.
+report = out / "fresh" / "report.json"
+kept_report = report.read_text()
+listed = json.loads((broot / "tools" / "data" / "books.json").read_text())
+listed["books"][0]["printed_count"] = 6
+(broot / "tools" / "data" / "books.json").write_text(json.dumps(listed))
+reads.write_text(reads.read_text().replace('"found": 5', '"found": 6'))
+report.write_text(json.dumps({"puzzles": [*json.loads(kept_report)["puzzles"],
+                                          {"book_number": 7, "status": "reprint"}, {"book_number": 8, "status": "cut-short"}]}))
+got = {b["cause"]: b["puzzles"] for b in cov.books().result()["buckets"]}
+assert got.get("cut-short") == 1 and "read-no-report" not in got and "not-split" not in got, got
+report.write_text(kept_report)
+del listed["books"][0]["printed_count"]
+(broot / "tools" / "data" / "books.json").write_text(json.dumps(listed))
+reads.write_text(reads.read_text().replace('"found": 6', '"found": 5'))
 # A clue list held for a newspaper's puzzle (clues_only.fold_copies) is that puzzle's: held, and not one without a grid.
 (broot / "puzzles" / "times" / "2000").mkdir(parents=True)
 (broot / "puzzles" / "times" / "2000" / "times-9.json").write_text("{}")

@@ -1275,6 +1275,10 @@ def books():
         stop = report.get("status")
         if not due:
             no_id += [f"{i}:{n}" for n, r in rows.items() if r.get("status") == "id-taken"]
+        # A leaf whose own number another of the book's puzzles holds is reported past the printed count
+        # (acquire_book.number_puzzles): it is a leaf of the positions with no row, the ones still missing first.
+        past = iter(sorted((book_status(r) for n, r in rows.items() if isinstance(n, int) and n > count and n not in got),
+                           key=lambda cause: cause in BOOK_ELSEWHERE))
         for p in range(1, count + 1):
             if p in got or i * series_meta.POSITIONS_PER_BOOK + p in twice:
                 continue
@@ -1293,7 +1297,7 @@ def books():
             elif report_deferred:
                 cause = "media-down"
             else:
-                cause = "read-no-report"
+                cause = next(past, "read-no-report")
             if cause in BOOK_ELSEWHERE:
                 continue
             led.exists.add(f"{i}:{p}")
