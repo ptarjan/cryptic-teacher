@@ -154,6 +154,35 @@ def test_a_preamble_accounts_for_the_lights_it_names_or_counts():
         assert not typed.accounts_for(preamble, blank, grid | blank), preamble
 
 
+def test_a_preamble_s_list_is_read_as_printed():
+    grid = lights_of("1a", "1d", "5a", "5d", "6a", "9d", "10d", "14a", "19d", "21a", "25d", "29a", "46a")
+    for preamble, blank in (
+            ("The chain: 5D—6—1A—21—25D—5D. Each link is a synonymous clue to its successor.",
+             lights_of("5d", "6a", "1a", "21a", "25d")),
+            ("No clues are given to lights 1A (two words); 29A, 46A; 9D.", lights_of("1a", "29a", "46a", "9d")),
+            ("The unclued lights are 6A, 14R, 9U and 29A.", lights_of("6a", "14a", "9d", "29a")),
+            ("The unclued lights, listed below, have something in common: Across: 1, 5R, 14. Down: 9, 10, 19 + 46A, 25.",
+             lights_of("1a", "5a", "14a", "9d", "10d", "19d", "46a", "25d"))):
+        assert typed.accounts_for(preamble, blank, grid | blank), preamble
+        assert not typed.accounts_for(preamble, blank - {min(blank)}, grid | blank), preamble
+
+
+def test_one_see_clue_alone_links_the_light_to_a_count_it_does_not_fill():
+    clues = {"33-down": ("(R). Where carboys would be of use", "6"), "2-down": ("See 33", None),
+             "1-across": ("A long one", "22"), "3-down": ("See 1A", None), "8-down": ("See 30.", None),
+             "30-down": ("How the road hog shows", "10"), "4-down": ("See 9U", None), "9-down": ("Nine", "7"),
+             "5-down": ("See 7", None), "6-down": ("(R). See 7", "3"), "7-down": ("Seven", "8")}
+    heads = {"33-down", "1-across", "30-down", "9-down", "7-down"}
+    assert typed.pointed(clues, heads) == {"33-down": ["33-down", "2-down"], "1-across": ["1-across", "3-down"],
+                                           "30-down": ["30-down", "8-down"], "9-down": ["9-down", "4-down"]}
+    assert typed.pointed(clues, set()) == {}
+
+
+def test_a_typed_label_lays_the_group_where_ours_names_none():
+    laid = typed.listener_reading({"clues": {}}, {"16-across": ("(16, 18) Not to be confused", "10")}, set())["clues"]
+    assert laid["16-across"] == {"text": "Not to be confused", "enumeration": "10", "group": ["16-across", "18-across"]}
+
+
 def test_the_saved_windows_of_a_page_picture_are_its_own_lists_of_lines():
     import tempfile
     from types import SimpleNamespace

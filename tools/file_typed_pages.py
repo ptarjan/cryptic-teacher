@@ -862,6 +862,9 @@ def listener_reading(reading, clues, alike):
         if numbers and numbers == [int(t.split("-")[0]) for t in mine.get("group") or ()] and same_words(mine.get("text"), rest):
             text = rest
         laid[light] = {"text": text, "enumeration": count}
+        if numbers and count and not mine.get("group"):  # a label both readers typed, where ours names no group
+            way = light.split("-")[1]
+            laid[light].update(text=rest, group=[light, *(f"{n}-{way}" for n in numbers if n != numbers[0])])
         if light in alike and (odd := held_copies.odd_alike(text)):
             laid[light]["asPrinted"] = odd
         if mine.get("group") and same_words(mine.get("text"), text):
@@ -870,6 +873,27 @@ def listener_reading(reading, clues, alike):
                 if tail not in clues and re.match(r"see\b", (own.get(tail) or {}).get("text") or "", re.IGNORECASE):
                     laid[tail] = {**own[tail], "ours": True}  # ours, not a typed clue
     return {**{k: v for k, v in reading.items() if k not in ("alternatives", "preamble")}, "clues": laid}
+
+
+#: A clue that is nothing but a pointer to another: "See 33", "(R). See 9U.", "See 6".
+POINTER = re.compile(r"\W*(?:\(?\s*R\s*\)?\W*)?see\s+(\d{1,2})\s*(across|down|ac|dn|a|d|u|b)?\W*", re.IGNORECASE)
+
+
+def pointed(clues, heads):
+    """{head: [head, tail]} for each light of `heads` that one typed pointer alone cites (`clues` {light: (text, count)}):
+    a print that sets "See 33" at a light and one count, for both lights, on 33's clue. A head two pointers cite is left:
+    nothing says their order. For the join to try a count its own light does not fill: it holds the count to both lights'
+    cells, so a pointer that is no link files nothing."""
+    tails = collections.defaultdict(list)
+    for tail, (text, _) in clues.items():
+        if not (m := POINTER.fullmatch(text or "")):
+            continue
+        way = {"a": "across", "b": "across", "d": "down", "u": "down"}.get((m.group(2) or "")[:1].lower())
+        cited = [k for k in (f"{m.group(1)}-across", f"{m.group(1)}-down") if k != tail and k in clues and clues[k][1]
+                 and not POINTER.fullmatch(clues[k][0] or "") and (not way or k.endswith(way))]
+        if len(cited) == 1:
+            tails[cited[0]].append(tail)
+    return {head: [head, found[0]] for head, found in tails.items() if len(found) == 1 and head in heads}
 
 
 # ------------------------------------------------------------ the lights a Listener prints no clue for
@@ -934,18 +958,42 @@ def named_lights(run, lights):
     return out
 
 
+#: A list of lights under its direction's heading ("Across: 1, 5, 12. Down: 9, 10").
+_LISTED = rf"{_ITEM}(?:\s*(?:,\s*and\b|,|&|\band\b|[—–-])\s*{_ITEM})*"
+HEADED_LISTS = re.compile(rf"\bacross\s*[:—–-]?\s*({_LISTED})\s*[.,;]?\s*(?:and\s+)?\bdown\s*[:—–-]?\s*({_LISTED})",
+                          re.IGNORECASE)
+
+
+def plain_lights(text):
+    """A preamble with its lists of lights written as LIGHT_RUN reads them: a remark on one gone ("1A (two words)"), a light
+    lettered as entered backwards or upwards read as the light ("43R", "22B", "21U"), "1 Ac" closed up, ";" and "+"
+    between two lights for commas, and lists under Across and Down headings lettered each."""
+    text = re.sub(r"\(\s*(?:[^()\d]*|\d+\s+words?)\s*\)", " ", text)
+    text = re.sub(r"(?<=\d)R(?![A-Za-z0-9])", "", text)
+    text = re.sub(r"(?<=\d)([BU])(?![A-Za-z0-9])", lambda m: {"B": "A", "U": "D"}[m.group(1)], text)
+    text = re.sub(r"(?<=\d)\s+(?=(?:Ac|Dn)\b)", "", text)
+    text = re.sub(r"(?<=[\dADad])\s*[;+]\s*(?=\d)", ", ", text)
+
+    def lettered(run, way):
+        return re.sub(r"(\d+)(?![\dA-Za-z])", rf"\g<1>{way}", run)
+    return HEADED_LISTS.sub(lambda m: f"{lettered(m.group(1), 'A')}, {lettered(m.group(2), 'D')}", text)
+
+
 def accounts_for(preamble, blank, lights):
     """Whether `preamble` itself says the lights `blank` (of the grid's `lights`) have no clue: it names them, those and
     no others, in a sentence that calls them unclued or a chain, or is nothing but their names; or it counts as many
     unclued lights as are blank."""
     import quotes
     text = quotes.straight(" ".join(str(preamble or "").split()))
-    for m in LIGHT_RUN.finditer(text):
+    listed = plain_lights(text)
+    for m in LIGHT_RUN.finditer(listed):
         named = named_lights(m.group(), lights)
+        if named and len(named) > 2 and named[0] == named[-1]:  # an endless chain ends on its first link
+            named = named[:-1]
         if not named or len(named) != len(set(named)) or set(named) != set(blank):
             continue
-        rest = re.sub(r"\([^()]*\)", " ", text[:m.start()] + " " + text[m.end():])
-        if NO_CLUE.search(sentence_of(text, m.start(), m.end())) or not re.search(r"[A-Za-z]", rest):
+        rest = re.sub(r"\([^()]*\)", " ", listed[:m.start()] + " " + listed[m.end():])
+        if NO_CLUE.search(sentence_of(listed, m.start(), m.end())) or not re.search(r"[A-Za-z]", rest):
             return True
 
     def number(word):
@@ -1287,6 +1335,17 @@ def main(argv=None):
             counted, unsettled = counted_grid(fgl, ours, meant_counts(pid, laid["clues"])[0])
             row["counts"] = "settled" if counted else unsettled
         puzzle, verdict, why = judged_by_counts(fgl, ours, counted, judge)
+        short = {k for k, note in (verdict.get("mended") or {}).items() if note == fgl.COUNT_NOTE}
+        if why and (links := pointed(clues, short)):  # again, with each count its light does not fill over its "See" too
+            unlinked = laid
+            laid = {**laid, "clues": {**laid["clues"], **{k: {**laid["clues"][k], "group": g} for k, g in links.items()}}}
+            linked, _ = counted_grid(fgl, ours, laid["clues"])
+            again = judged_by_counts(fgl, ours, linked, judge)
+            if again[2]:
+                laid = unlinked
+            else:
+                puzzle, verdict, why = again
+                row["linked"] = links
         row.update({k: verdict[k] for k in ("flipped", "mended", "cites", "lenient", "counted") if verdict.get(k)})
         if why:
             row["result"] = why
