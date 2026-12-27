@@ -206,8 +206,10 @@ def is_backlog(held):
 #: keep %A's. `annotationWithheld` ({why, clue}) is the run's reason for a clue
 #: it left without an annotation (puzzle_io.withheld_stands: it stands only
 #: while the entry holds no annotation), so annotated_for_clue drops it from any
-#: entry the merge leaves annotated.
-ONE_VALUE = ("annotation", "annotationWithheld")
+#: entry the merge leaves annotated. `preambleGrants` is one reading of the
+#: whole preamble (read_preamble.py): a second reading of the same words is
+#: another whole answer, not more rows, and the one on origin stands.
+ONE_VALUE = ("annotation", "annotationWithheld", "preambleGrants")
 
 
 class Conflict(Exception):

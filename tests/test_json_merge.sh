@@ -519,4 +519,19 @@ check "a replay keeps the answer the burn corrected with a row, and only then" "
 no row: ['BEEVER', 'TWO'] [1]
 row for another word: ['BEEVER', 'TWO'] [1]"
 
+# A puzzle's preamble read twice, by the burn and by a session, keeps origin's whole reading: neither a conflict,
+# which held the burn's tree on old code, nor a splice of the two.
+gcheck() { python3 -c '
+import sys
+sys.path.insert(0, sys.argv[1] + "/tools")
+import json_merge as J
+def p(clues=None):
+    d = {"id": "x-10", "entries": [{"number": 1, "direction": "across", "clue": {"text": "C"}}]}
+    if clues: d["preambleGrants"] = [{"grants": ["noDefinition"], "clues": clues, "words": "All plants"}]
+    return d
+o, a, b = p(), p(["across"]), p(["1-across"])
+print(J.merge_puzzle(o, a, b)["preambleGrants"][0]["clues"], J.merge_puzzle(a, a, b)["preambleGrants"][0]["clues"])
+' "$ROOT"; }
+check "two readings of one preamble keep origin's, and a later reading replaces it" "$(gcheck)" "['across'] ['1-across']"
+
 [ "$fails" = 0 ] && echo "json_merge: all checks passed" || { echo "json_merge: $fails FAILED"; exit 1; }
