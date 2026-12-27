@@ -495,7 +495,7 @@ ENGLISH = re.compile(r"\be?n[a-z]{3,5}sh\b", re.IGNORECASE)
 #: What a heading says of the puzzle under it, the first that matches: the words as the OCR spells them ("GRYPTIC",
 #: "Crvptic", "CrvDtlc"), and the paper's own numbers, "059C" the cryptic and "531Q" the Quick.
 TITLE_MARKS = (
-    ("australian", re.compile(r"\baus[a-z]{3,9}n\W+(?:\w+\W+)?(?:cr|[cg]ryp|cyp)", re.IGNORECASE)),
+    ("australian", re.compile(r"\baus[a-z]{3,9}n\W+(?:\w+\W+)?(?:cr[vy]|crossword|cr[a-z]?pt|[cg]ryp|cyp)", re.IGNORECASE)),
     ("quick", re.compile(r"\b(?:qu|ou)[a-z]{0,2}c[a-z]{0,3}\W{0,4}(?:cr|puzzle|clues|\d)|^\W*(?:quick|straightforward)\b"
                          r"(?:\W+clues)?\W*$|\bholiday crossword|\b(?-i:\d{3,4} ?Q)\W*$", re.IGNORECASE)),
     ("cryptic", re.compile(r"cryptic|\b(?:cr[vy][a-z*^?\[\]]{1,4}[ck]|cr[a-z]?pt[a-z]?c|[cg]?ryptic|cyptic)\b|\btimes crossword"

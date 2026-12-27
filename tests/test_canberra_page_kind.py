@@ -69,6 +69,8 @@ whole("no heading read, the footer under the lists says cryptic",
 whole("a note ending in a count between the heading and the lists",
       page("CRYPTIC 100C\nNOTE: the phrase above runs from the left (9)\nACROSS\n", ACROSS, "DOWN\n", DOWN))
 
+whole("a band called Australian Crawl above the heading",
+      page("SONS OF BEACHES, Australian Crawl.\nCRYPTIC CROSSWORD\nACROSS\n", ACROSS, "DOWN\n", DOWN))
 check("an alphabetical jigsaw is a cryptic, though it has no lists",
       ftp.kind(page("English cryptic 855\nBy ARAUCARIA\nA is for anything (5).\nB, for to cleanse (4,5).\n"
                     "C, circle tools (8-9).\nD, brings a jockey (5).\nSolution tomorrow\n"), "") == "cryptic")
