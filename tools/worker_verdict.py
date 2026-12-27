@@ -97,7 +97,8 @@ class Facts(dict):
     @property
     def error(self):
         """The first error of the last look."""
-        return next(iter(errors(self["log2"] or self["log"])), "").strip()[:200]
+        last = self["log3"] if self.unnamed else self["log2"] or self["log"]
+        return next(iter(errors(last)), "").strip()[:200]
 
 
 def never(f):
