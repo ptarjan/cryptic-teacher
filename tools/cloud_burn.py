@@ -96,7 +96,7 @@ HOURS = 3.0
 #: A batch leased but never sent (the burn was stopped between the two) is given back after this.
 UNSENT_S = 900
 #: Puzzles read for one pick, and the seconds it may take. An id whose answer is remembered is no look, so
-#: a pick goes on past what earlier ones ruled out, however long that stretch is. One with too few for a batch
+#: a pick goes on past what earlier ones ruled out, however long that stretch is. One with less than half a batch
 #: by then has LONGEST_S, inside the time its leases hold (UNSENT_S).
 LOOK, LOOK_S, LONGEST_S = 900, 240, 600
 #: Ids of the queue ahead a pick asks the cold hold about at a time.
@@ -492,8 +492,9 @@ def pick(batch, size, queue, now=None):
             return True
         if whose.known(pid) not in (None, "", TOO_FEW) or leased(pid, now):
             return False
-        # Out of time with too few for a batch, all it read would go for nothing: it reads on, to LONGEST_S.
-        spent, enough = time.monotonic() - begun, sum(len(j["ids"]) for j in jobs) >= min(LEAST, size)
+        # Out of time with less than half a batch it reads on, to LONGEST_S: with too few all it read would go for
+        # nothing, and a small batch fills a place of the setting as a whole one does (2026-12-27: five in place of 40).
+        spent, enough = time.monotonic() - begun, sum(len(j["ids"]) for j in jobs) >= max(size / 2, min(LEAST, size))
         if looked >= LOOK or spent > (LOOK_S if enough else LONGEST_S):
             cut = True
             return False

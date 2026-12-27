@@ -325,7 +325,7 @@ class Choice(Case):
             return clock[0]
         with mock.patch.object(cb.time, "monotonic", slow):
             got = self.pick("batch-a", 20, queue)
-        self.assertGreaterEqual(len(got), cb.LEAST)
+        self.assertGreaterEqual(len(got), 7)   # what LONGEST_S has time for, past LOOK_S and the LEAST
         self.assertLess(len(got), 20)
 
     def test_what_the_launch_refuses_does_not_stand_in_the_way(self):
