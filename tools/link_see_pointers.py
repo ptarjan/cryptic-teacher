@@ -71,8 +71,10 @@ def _text_count(text):
 
 
 def _own_count(entry):
+    """The count the print gives `entry`'s clue. One the filer took off the grid (countFrom "grid": no reader's count
+    fitted the light, as a count over two lights never does) is no count of the print's, and says nothing here."""
     clue = entry["clue"]
-    return clue.get("enumeration") or enumeration.split(clue.get("text") or "")[1] \
+    return (clue.get("enumeration") if clue.get("countFrom") != "grid" else None) or enumeration.split(clue.get("text") or "")[1] \
         or _text_count(clue.get("text"))[1]
 
 
@@ -101,6 +103,19 @@ def prints_counts(entries):
     own = [e for e in entries if not groups.is_pointer((e["clue"].get("text") or "").strip())
            and (e["clue"].get("text") or "").strip() and not e.get("group")]
     return bool(own) and sum(1 for e in own if _own_count(e)) >= COUNTED_SHARE * len(own)
+
+
+def unlinked(puzzle):
+    """[pointer id] of the pure "See N" lights in no group whose number leads a clue with no count of the print's own:
+    the shape a lost link has. Those `proposals` proves are among them; the rest wait on the printed page."""
+    entries = puzzle.get("entries") or []
+    pointers = _pointers(entries)
+    if not pointers or not prints_counts(entries):
+        return []
+    return [i for i, (p, n, way) in pointers.items()
+            if any(c["number"] == n and c is not p and (not way or c["direction"] == way) and not c.get("group")
+                   and not groups.is_pointer(c["clue"].get("text")) and not _own_count(c)
+                   and not _mentions(c["clue"].get("text"), p["number"]) for c in entries)]
 
 
 def _solved_pair(lead, ptr, breaks):
@@ -402,6 +417,9 @@ def apply(puzzle, plans):
         ids = plan["group"]
         lead = by_id[ids[0]]
         enum = plan["enumeration"]
+        if lead["clue"].pop("countFrom", None):
+            for key in ("enumeration", "separators"):   # the grid's count of the one light, not the answer's
+                lead["clue"].pop(key, None)
         if enum:        # an "uncounted" link has no count to write: the answer's words are not known
             words, counted = _text_count(lead["clue"].get("text"))
             if counted and sum(enumeration.counts(counted)) == sum(enumeration.counts(enum)):

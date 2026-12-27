@@ -8,7 +8,8 @@ reason says the text is cut short, garbled, mixed with other clues' words, missi
 printed page may still hold the clue whole (tools/scan_crop.py cuts the Gale page PDF named by the
 puzzle's docId). This reads every puzzle file once and writes, per such clue, its id ("<puzzle>#<clue id>"),
 clue, series, docId (from source.url) and why; the counts by series; the number of withheld clues the
-wording test does not match, with 20 of their reasons (to see what the test misses). Read-only, and it
+wording test does not match, with 20 of their reasons (to see what the test misses). `links` lists the puzzles
+where a "See N" light has lost the clue that leads it (link_see_pointers.unlinked) and what that tool would link. Read-only, and it
 reads the whole corpus, so it runs in .github/workflows/withheld-scan-list.yml, never on the home server.
 The local half (does the page PDF exist for each docId) is the caller's: it stats the exact path
 scan_crop.gale_pdf names.
@@ -45,7 +46,13 @@ def withheld(puzzle):
 
 def main(argv):
     import downloads
+    import link_see_pointers
     import puzzle_paths
+    import source_rows
+    import wordplay
+    breaks, mixed = source_rows.answer_breaks()
+    lexicon = wordplay._lexicon_words()
+    links = []
     out = argv[argv.index("--out") + 1] if "--out" in argv else None
     rows, by_series, other_reasons, other_n = [], Counter(), [], 0
     for path in puzzle_paths.puzzle_files():
@@ -55,6 +62,11 @@ def main(argv):
             continue
         pid = puzzle.get("id") or path.stem
         series = pid.rsplit("-", 1)[0]
+        lost = link_see_pointers.unlinked(puzzle)
+        plans = link_see_pointers.proposals(puzzle, breaks, mixed, lexicon)
+        if lost or plans:
+            links.append({"id": pid, "unlinked": lost, "url": (puzzle.get("source") or {}).get("url"),
+                          "would": [[p["group"], p["enumeration"], p["kind"]] for p in plans]})
         m = downloads.GALE_DOC_ID.search((puzzle.get("source") or {}).get("url") or "")
         for cid, e in withheld(puzzle):
             why = str(e["annotationWithheld"].get("why") or "")
@@ -67,11 +79,14 @@ def main(argv):
                 if len(other_reasons) < 20:
                     other_reasons.append({"id": f"{pid}#{cid}", "why": why})
     report = {"listed": len(rows), "bySeries": dict(by_series.most_common()), "notMatched": other_n,
-              "notMatchedReasons": other_reasons, "rows": rows}
+              "notMatchedReasons": other_reasons, "links": links, "rows": rows}
     text = json.dumps(report, indent=1, ensure_ascii=False) + "\n"
     if out:
         Path(out).write_text(text, encoding="utf-8")
     print(f"listed {len(rows)} withheld clues with a text-fault reason; {other_n} withheld clues not matched")
+    print(f"{len(links)} puzzles with a lost link, {sum(1 for r in links if r['would'])} the linker would link")
+    for r in links:
+        print(f"  {r['id']}: {' '.join(r['unlinked'])} {r['would'] or ''}")
     for s, n in by_series.most_common():
         print(f"  {s}: {n}")
     print("unmatched reasons (20):")

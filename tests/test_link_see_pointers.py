@@ -123,6 +123,28 @@ check("two undirected candidates that both lost their count: the pointer is not 
 got = plans(counted_puzzle(light(9, "down", 14, "A heated exchange"), light(9, "across", 6, "Another clue (6)"), light(6, "down", 14, "See 9")))
 check("of two candidates only the one with no count of its own takes the pointer", [p["group"] for p in got] == [["9-down", "6-down"]])
 
+# A count the filer took off the grid (cryptic-20732: "14,23 ... (3,3,4,2,6)" held as (10), the leader's own cells) is
+# no count of the print's: the clue has lost its count, and the pointer at it continues it.
+def grid_counted(**more):
+    lead = light(14, "across", 10, "We and they bombed houses unfortunately", "SHEWHOMUST", "10", annotationWithheld={"why": "x"})
+    lead["clue"]["countFrom"] = "grid"
+    lead["clue"].update(more)
+    return counted_puzzle(lead, light(23, "across", 8, "see 14", "BEOBEYED"))
+
+
+puzzle = {"id": "x-1", "entries": grid_counted()}
+got = L.proposals(puzzle, breaks={}, mixed=MIXED, lexicon=frozenset())
+check("a leader whose count is the grid's links as one that lost its count",
+      [(p["group"], p["enumeration"], p["kind"]) for p in got] == [(["14-across", "23-across"], None, "uncounted")])
+check("and it is listed as a lost link", L.unlinked(puzzle) == ["23-across"])
+L.apply(puzzle, got)
+lead = next(e for e in puzzle["entries"] if e["number"] == 14)
+check("the grid's count of one light does not stay on the whole answer",
+      lead["group"] == ["14-across", "23-across"] and set(lead["clue"]) == {"text"})
+check("a linked pointer is listed no more", L.unlinked(puzzle) == [])
+check("a clue with a printed count of its own light is no lost link",
+      L.unlinked({"entries": counted_puzzle(light(9, "down", 14, "A heated exchange (14)"), light(6, "down", 14, "See 9"))}) == [])
+
 # The filer's count-only route (no answers yet).
 laid = {"13-across": ("Novel", "9,7", None), "16-down": ("See 13", None, None), "1-across": ("Plain (5)", "5", None)}
 check("a filer's laid clues: a long count over a pointer is a group",
