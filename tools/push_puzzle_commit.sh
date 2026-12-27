@@ -30,7 +30,7 @@
 # alerted. Conflicts with the batch itself are found at once, as with origin.
 #
 # Before each push (tools/push_checks.py --hold), a `seeClue` stamp the batch left
-# stale is cleared, a changed puzzle that would turn CI's validator red goes back
+# stale is cleared, a changed puzzle that would turn CI's validator or schema check red goes back
 # to origin/master's copy, and a source correction row it adds or edits that its
 # puzzle file does not show is taken out: each by a commit on top, so the commits
 # pushed stay patch-identical to the callers' own, and the rest goes out. The

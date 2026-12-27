@@ -12,6 +12,7 @@ the week to 2026-12-24, tools/ci_reds.py):
     against the puzzle file and sit in their own shard (tests/_source_rows.py);
   * a changed puzzle says truly where it and its answers came from, `solutions.origin` included
     (tools/provenance.py's check);
+  * a changed puzzle has the shape and key order of tools/data/puzzle.schema.json (tools/puzzle_schema.py's validate);
   * a changed annotated puzzle has no error of `validate_annotations.py --deploy`, and no wordplay `at` that a clue
     text change left behind (change clue text with definitions.set_clue_text); in a push of more than
     VALIDATE_ALL_UP_TO annotated puzzles, only those whose clue text or linked answers changed are asked;
@@ -33,7 +34,7 @@ commit. Run in the repo being pushed, it judges TIP against BASE and puts commit
 themselves are left as they are, so their trees still know them as published):
 
   * a `seeClue` stamp a later edit left stale is cleared;
-  * a changed puzzle that still has a validator error BASE did not is put back as BASE has it;
+  * a changed puzzle that still has a validator or schema error BASE did not is put back as BASE has it;
   * a correction row the push adds or edits that does not hold is taken back to what BASE has. A row nobody
     edited, whose puzzle the push changed from under it, is only named: the puzzle is finished work and the row
     a correction, so neither is taken out.
@@ -320,21 +321,33 @@ def ledger_problems(base, first, changed):
     return sorted(misfiled | {f"{table} {p}" for (table, _), f in faults.items() for p in f.problems})
 
 
+def puzzle_problems(base, changed, check, head=None):
+    """What `check(puzzle)` finds wrong in the changed puzzles at `head` (HEAD) that it did not at `base`, a line each."""
+    def findings(source):
+        puzzle = json.loads(source) if source else None
+        return check(puzzle) if isinstance(puzzle, dict) and "entries" in puzzle else []
+
+    puzzles = [p for p in changed if p.startswith("puzzles/") and p.endswith(".json")]
+    now = {path: found for path, source in blobs(head or HEAD, puzzles).items() if (found := findings(source))}
+    # By id, so a puzzle moved to another year's folder is held against its old file.
+    paths = puzzle_paths(base, {Path(p).stem for p in now})
+    old = blobs(base, paths.values())
+    return [f"{path}: {finding}" for path, found in sorted(now.items())
+            for finding in new_only(found, findings(old.get(paths.get(Path(path).stem))))]
+
+
 def provenance_problems(base, changed):
     """What the changed puzzles' provenance says wrong at HEAD that it did not at `base`, one line each."""
     import provenance
 
-    now = blobs(HEAD, [p for p in changed if p.startswith("puzzles/") and p.endswith(".json")])
-    # By id, so a puzzle moved to another year's folder is held against its old file.
-    paths = puzzle_paths(base, {Path(p).stem for p in now})
-    old = blobs(base, paths.values())
+    return puzzle_problems(base, changed, provenance.check)
 
-    def findings(source):
-        puzzle = json.loads(source) if source else None
-        return provenance.check(puzzle) if isinstance(puzzle, dict) and "entries" in puzzle else []
 
-    return [f"{path}: {finding}" for path, source in sorted(now.items())
-            for finding in new_only(findings(source), findings(old.get(paths.get(Path(path).stem))))]
+def schema_problems(base, changed, head=None):
+    """Where the changed puzzles depart at `head` from the schema, key order included, and did not at `base`."""
+    import puzzle_schema
+
+    return puzzle_problems(base, changed, puzzle_schema.validate, head)
 
 
 def clue_texts(node):
@@ -444,7 +457,7 @@ def hold_puzzles(base, tip, changed):
     push = tip
     if stamps := restamped(tip, changed):
         push = commit_files(push, stamps, "Clear stale seeClue stamps")
-    lines = annotation_problems(base, changed, push)
+    lines = schema_problems(base, changed, push) + annotation_problems(base, changed, push)
     if lines:
         stems = {Path(line.split(": ", 1)[0]).stem for line in lines}
         # A new puzzle's clues-only file, which its commit deletes, comes back with it held: else it is in neither.
@@ -502,6 +515,7 @@ def main(argv):
     if any(p.startswith(("puzzles/", *(f"tools/data/{t}/" for t in TABLES))) for p in changed):
         bad += ledger_problems(base, f"{commits[-1]}^", changed)
         bad += provenance_problems(base, changed)
+        bad += schema_problems(base, changed)
         bad += annotation_problems(base, changed)
     bad += script_problems(base, changed)
     for problem in bad:

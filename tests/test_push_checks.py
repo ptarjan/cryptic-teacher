@@ -165,9 +165,9 @@ def test_a_big_push_asks_only_the_puzzles_whose_clue_text_changed(tmp_path, monk
 
 def linked(group):
     """A pair lit "with 14" and "See 13"; 14-down's stamp holds only while no group links them."""
-    head = {"number": 13, "direction": "down", "length": 4, "solution": "MAKE",
-            "clue": {"text": "Shift up a bit with 14 and build", "enumeration": "4"}}
-    tail = {"number": 14, "direction": "down", "length": 4, "solution": "ROOM", "clue": {"text": "See 13"},
+    head = {"number": 13, "direction": "down", "length": 4,
+            "clue": {"text": "Shift up a bit with 14 and build", "enumeration": "4"}, "solution": "MAKE"}
+    tail = {"number": 14, "direction": "down", "length": 4, "clue": {"text": "See 13"}, "solution": "ROOM",
             "annotation": {"seeClue": "13-down"}}
     if group:
         head["group"] = ["13-down", "14-down"]
@@ -200,6 +200,36 @@ def test_a_puzzle_the_validator_refuses_does_not_go_out(tmp_path, monkeypatch):
     puzzle, lines = held(tmp_path, monkeypatch, annotated(), annotated("Pet now act out"))
     assert lines and all(line.startswith("puzzles/t/2000/t-1.json: ") for line in lines), lines
     assert puzzle == json.loads(annotated())
+
+
+def with_group_first():
+    """linked(True) as telegraph-9101 was pushed: an entry's `group` written ahead of its `solution`."""
+    puzzle = json.loads(linked(True))
+    head = puzzle["entries"][0]
+    head["solution"] = head.pop("solution")
+    return json.dumps(puzzle)
+
+
+def test_keys_out_of_the_schemas_order_are_refused(tmp_path, monkeypatch):
+    path = "puzzles/t/2000/t-1.json"
+
+    def refused(repo, was, now):
+        subprocess.run(["git", "init", "-q", str(repo)], check=True)
+        push(repo, {path: was})
+        push(repo, {path: now})
+        monkeypatch.setattr(push_checks, "REPO", repo)
+        return push_checks.schema_problems("HEAD^", [path])
+
+    found = refused(tmp_path / "wrong", linked(True), with_group_first())
+    assert len(found) == 1 and found[0].startswith(f"{path}: $.entries[0]: keys in the order "), found
+    assert refused(tmp_path / "right", linked(False), linked(True)) == []
+    assert refused(tmp_path / "before", with_group_first(), with_group_first() + "\n") == []
+
+
+def test_keys_out_of_the_schemas_order_do_not_go_out(tmp_path, monkeypatch):
+    puzzle, lines = held(tmp_path, monkeypatch, linked(True), with_group_first())
+    assert any("keys in the order" in line for line in lines), lines
+    assert list(puzzle["entries"][0])[-1] == "group"
 
 
 def test_a_new_puzzle_held_back_keeps_its_clues_only_file(tmp_path, monkeypatch):
