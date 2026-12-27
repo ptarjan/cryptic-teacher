@@ -181,18 +181,20 @@ import { at } from "./open.js";
     const prev = store.get(OFFLINE_BATCH_KEY, []) || [];
     // Save now adds to what the last batch held rather than replacing it.
     if (more) prev.forEach((f) => want.add(f));
-    // The automatic save looks at everything held, puzzles merely opened included, except the open one. Save now
-    // drops nothing, because the last batch is in `want`.
+    // The automatic save looks at everything held, puzzles merely opened included. Save now drops nothing, because
+    // the last batch is in `want`.
+    const stale = more || !offlineFiles ? [] : [...offlineFiles];
+    // The open puzzle is never dropped, letters or none.
     const cur = S.P && BY_ID[S.P.reprintOf || S.P.id];
-    const stale = more || !offlineFiles ? [] : [...offlineFiles].filter((f) => !(cur && cur.file === f));
+    const open = cur && cur.file ? [cur.file] : [];
     // A partial list does not know every started puzzle, so it drops nothing.
-    let dropFiles = syncFails || !listFull() ? [] : [...new Set([...prev, ...stale])].filter((f) => !want.has(f) && !started.has(f) && !solved.has(f));
+    let dropFiles = syncFails || !listFull() ? [] : [...new Set([...prev, ...stale])].filter((f) => !want.has(f) && !started.has(f) && !solved.has(f) && !open.includes(f));
     if (offlineFiles) for (let i = dropFiles.length - 1; i >= 0; i--) if (!offlineFiles.has(dropFiles[i])) dropFiles.splice(i, 1);
     // Both stored forms of a file: the .gz and the plain script.
     const drop = [];
     dropFiles.forEach((f) => { drop.push(at("puzzles/" + f + ".gz"), at("puzzles/" + f)); });
-    // The worker's cap must not retire a puzzle with letters on it.
-    const keep = [...started, ...solved].map((f) => at("puzzles/" + f + ".gz"));
+    // The worker's cap must not retire these either.
+    const keep = [...new Set([...started, ...solved, ...open])].map((f) => at("puzzles/" + f + ".gz"));
     // Finished puzzles not held, which the stats could not count offline.
     const owed = !offlineFiles ? [] : [...solved].filter((f) => !offlineFiles.has(f))
       .map((f) => ownOf[f]);
