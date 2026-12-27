@@ -1,11 +1,10 @@
 import { S } from "./state.js";
 import { $ } from "./dom.js";
-import { beacon, CODE_ALPHABET, INTERNAL_KEY, SYNC_ENDPOINT, SYNC_RESERVED } from "./count.js";
+import { CODE_ALPHABET, INTERNAL_KEY, SYNC_ENDPOINT, SYNC_RESERVED } from "./count.js";
 import { store } from "./store.js";
 import { canonicalId } from "./ids.js";
 import { flushState, restoreState } from "./progress.js";
-import { showPanel } from "./picker.js";
-import { at, keepView, refreshAll, setAddress } from "./open.js";
+import { at, keepView, refreshAll } from "./open.js";
 
   /* ---------- sync engine ----------
      No account, no password: the eight-character code IS the identity. There is
@@ -24,7 +23,7 @@ import { at, keepView, refreshAll, setAddress } from "./open.js";
      "sync now?" prompt nobody would press. */
   export const syncOn = () => !!(SYNC_ENDPOINT && store.get("ct:sync", null));
 
-  function newSyncCode() {
+  export function newSyncCode() {
     const n = 8;
     const out = [];
     const buf = new Uint8Array(n);
@@ -181,7 +180,7 @@ import { at, keepView, refreshAll, setAddress } from "./open.js";
     syncRetryTimer = null;
     syncNote("Synced");
   }
-  function syncPush() {
+  export function syncPush() {
     if (!syncOn()) return Promise.resolve();
     if (syncBusy) { syncAgain = true; return Promise.resolve(); }
     syncBusy = true;
@@ -228,7 +227,7 @@ import { at, keepView, refreshAll, setAddress } from "./open.js";
   // One line of state, under the code, and never a modal or a toast: syncing is
   // background work, and interrupting someone mid-clue to tell them it went
   // fine is worse than saying nothing.
-  function syncNote(msg) {
+  export function syncNote(msg) {
     const el = $("sync-status");
     if (el) el.textContent = msg;
   }
@@ -239,7 +238,7 @@ import { at, keepView, refreshAll, setAddress } from "./open.js";
   // inside the click gives us both. Where the browser withholds it the code is
   // still one tap from selected (user-select: all), and the status line says so
   // rather than leaving a button that looks broken.
-  function copySyncCode() {
+  export function copySyncCode() {
     const code = store.get("ct:sync", null);
     if (!code) return;
     const clip = typeof navigator !== "undefined" && navigator.clipboard;
@@ -337,7 +336,7 @@ import { at, keepView, refreshAll, setAddress } from "./open.js";
     if (note) syncNote(note);
   }
 
-  function startScan() {
+  export function startScan() {
     const media = navigator.mediaDevices;
     if (!media || !media.getUserMedia) {
       syncNote("This browser can’t use the camera here — type the code instead.");
@@ -400,7 +399,7 @@ import { at, keepView, refreshAll, setAddress } from "./open.js";
     return raw.split("").every((ch) => CODE_ALPHABET.indexOf(ch) >= 0) ? raw : null;
   }
 
-  function joinCode(text) {
+  export function joinCode(text) {
     const raw = String(text || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
     if (raw.length !== 8) { syncNote("A sync code is 8 characters long."); return; }
     // CODE_ALPHABET has no 0, O, 1, I, L or U, so a code containing one was
@@ -448,7 +447,7 @@ import { at, keepView, refreshAll, setAddress } from "./open.js";
     return "cryptic-teacher-progress-" + d.getFullYear() + "-" + two(d.getMonth() + 1) + "-" + two(d.getDate()) + ".json";
   }
 
-  function downloadProgress() {
+  export function downloadProgress() {
     const env = localEnvelope();
     const count = Object.keys(env.puzzles).length;
     if (!count) { syncNote("There is no progress in this browser to save yet."); return; }
@@ -520,7 +519,7 @@ import { at, keepView, refreshAll, setAddress } from "./open.js";
     syncNote(msg);
   }
 
-  function readProgressFile(file) {
+  export function readProgressFile(file) {
     if (!file) return;
     if (file.size > PROGRESS_MAX_BYTES) { syncNote(PROGRESS_BAD); return; }
     const rd = new FileReader();
@@ -530,7 +529,7 @@ import { at, keepView, refreshAll, setAddress } from "./open.js";
   }
   // ---- end progress file ----
 
-  function renderSyncPanel() {
+  export function renderSyncPanel() {
     const code = store.get("ct:sync", null);
     $("sync-code").textContent = code || "—";
     drawSyncQr(code);
@@ -548,66 +547,4 @@ import { at, keepView, refreshAll, setAddress } from "./open.js";
       ? "Want this device on another device’s code instead? Enter it here. It replaces this code, and the progress on both is combined."
       : "Already have a code, from another device or saved earlier? Enter it here to get your progress back.";
     syncNote(code ? "" : "Not syncing — progress is saved on this device only.");
-  }
-
-  // The header's button and panel, wired once at boot (boot.js).
-  export function bindSync() {
-    // The button is only offered if there is somewhere to sync to. A control
-    // that explains it cannot work is worse than no control.
-    if (!SYNC_ENDPOINT) $("btn-sync").classList.add("hidden");
-    $("btn-sync").onclick = () => {
-      if (showPanel("sync-panel")) { renderSyncPanel(); if (syncOn()) syncPull(); beacon("sync"); }
-    };
-    $("btn-sync-close").onclick = () => showPanel("sync-panel", false);
-    openScannedCode();
-  }
-
-  function openScannedCode() {
-    /* Arriving from a scan. The code is filled in and the panel opened, but
-       joining is still a press: a link is a thing anyone can send you, and a
-       silent join would pour a stranger's crosswords into these ones. The
-       parameter is dropped from the address bar either way, so a bookmark or a
-       shared link is of the site and not of somebody's grids. */
-    const params = new URLSearchParams(location.search);
-    const scanned = (params.get("sync") || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
-    if (scanned.length === 8) {
-      params.delete("sync");
-      const rest = params.toString();
-      setAddress(location.pathname + (rest ? "?" + rest : ""));
-      showPanel("sync-panel", true);
-      const already = store.get("ct:sync", null) === scanned;
-      if (!already) $("sync-join-code").value = scanned;
-      renderSyncPanel();
-      syncNote(already ? "Already syncing with this code."
-                       : "Code scanned — press “Use this code” to sync with it.");
-    }
-  }
-
-  // The panel's own buttons.
-  export function bindSyncPanel() {
-    $("sync-start").onclick = () => {
-      store.set("ct:sync", newSyncCode());
-      renderSyncPanel();
-      syncNote("Uploading…");
-      syncPush();
-    };
-    $("sync-copy").onclick = copySyncCode;
-    $("sync-download").onclick = downloadProgress;
-    $("sync-restore").onclick = () => $("sync-file").click();
-    $("sync-file").onchange = (ev) => {
-      readProgressFile(ev.target.files && ev.target.files[0]);
-      ev.target.value = ""; // so choosing the same file again still fires
-    };
-    $("sync-join").onclick = () => joinCode($("sync-join-code").value);
-    // A browser with no camera to offer is not shown a button that asks for one.
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia)
-      $("sync-scan").classList.add("hidden");
-    $("sync-scan").onclick = startScan;
-    $("sync-scan-stop").onclick = () => stopScan("");
-    $("sync-stop").onclick = () => {
-      // Local progress is deliberately left alone. Stopping sync means "don't
-      // send my crosswords anywhere any more", not "throw away my crosswords".
-      store.del("ct:sync");
-      renderSyncPanel();
-    };
   }

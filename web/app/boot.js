@@ -9,7 +9,7 @@ import {
 } from "./index.js";
 import { pauseTiming } from "./progress.js";
 import { bindWelcome } from "./newcomer.js";
-import { bindSync, bindSyncPanel, pageLeaving, syncOn, syncPull } from "./sync.js";
+import { pageLeaving, syncOn, syncPull } from "./sync.js";
 import { bindNotify, refreshNotify } from "./notify.js";
 import { keyboardUp } from "./select.js";
 import { toggleStats } from "./stats.js";
@@ -17,6 +17,7 @@ import { bindPicker, bindPickerSearch, renderPicker, showPanel } from "./picker.
 import { adoptRow, at, openPuzzle, pointUrlAtPuzzle, shareUrl, showApp } from "./open.js";
 import { offlineInit } from "./offline.js";
 import { autoUpdateInit } from "./update.js";
+import { bindSync, bindSyncPanel } from "./syncpanel.js";
 import { bindMenu } from "./menu.js";
 import { bindReset } from "./reset.js";
 import { bindKeys } from "./keys.js";
