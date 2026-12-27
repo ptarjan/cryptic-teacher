@@ -238,7 +238,7 @@ def test_a_typed_barred_grid_is_one_our_reader_found_or_two_readers_that_fits():
 
 def test_the_counts_settle_the_grid_and_hold_a_picture_that_passes_with_another():
     import reconstruct_grid as rg
-    rows = rows_of_filed("listener")
+    rows = BARRED
     lights = rg.light_cells(rows)
     clues = {f"{n}-{d}": {"enumeration": str(len(cells))} for (n, d), cells in lights.items()}
     # a linked clue's one count is its lights' total
