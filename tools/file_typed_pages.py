@@ -27,7 +27,7 @@ where our own reading of the page is one of the two; else the page is held and t
     grids; no typed clue may be lost or changed, no light left unread but one the page prints no clue for: two readers
     typed none, our reading has no words on it, and another clue cites it, the theme line names it, or the preamble
     accounts for it (names these lights, or counts as many), or says only that lights are unclued and all five of
-    unclued_seen's checks hold, one of them a row a light in data/listener_unclued_eye.tsv of what a person saw on the
+    unclued_listed's and unclued_joined's checks hold, one of them a row a light in data/listener_unclued_eye.tsv of what a person saw on the
     whole page. A reader's <id>.blank says which lights it looked at (blanks_of). The preamble is filed as that reader files
     one: where two readings agree word for word (gale_preamble.vote).
     Where barred_grid.from_counts settles the grid off the clue numbers and counts with the page's picture for its
@@ -1055,36 +1055,57 @@ def blanks_of(path):
     return True if words == ["whole"] else {light_id(w) for w in words}
 
 
-def unclued_seen(page, puzzle, verdict, left):
-    """Why the lights `left` without a clue may not be filed as unclued, or None where all five hold. `page`:
-    {"preamble": the one to file, "preambles": each reader's, "readers": {reader: (lights it typed, blanks_of)},
-    "seen": {light: (before, after)}}. 1: the preamble says "unclued", each reader typed it so, and any count it states
-    is theirs. 2: each of two readers looked for exactly these and saw no clue. 3: every other light has its clue and
-    its count fills it. 4: the grid fitted the page's picture with nothing mended. 5: each light has its row, naming the
-    clue numbers its printed list runs from and to."""
+def unclued_listed(page):
+    """(the lights to lay with no clue before the join, None), or (None, why not): the lights `page` has a row for, where
+    what needs no grid holds. `page`: {"preamble": the one to file, "preambles": each reader's, "readers": {reader:
+    (lights it typed, blanks_of)}, "seen": {light: (before, after)}, "own": lights our reading has words on}. 1: the
+    preamble says "unclued", each reader typed it so, and any count it states is the rows'. 2: each of two readers looked
+    for each and saw no clue, and for no light another typed one for. 5: each row names the clue numbers its direction's
+    typed list runs from and to, and none of our words are on its light."""
     def number(word):
         return int(word) if word.isdigit() else NUMBER_WORDS[word.lower()]
-    said, filed = page["preambles"], page["preamble"]
+    said, filed, left = page["preambles"], page["preamble"], set(page["seen"])
     if not filed or len(said) < 2 or not all(SAYS_UNCLUED.search(p) for p in (filed, *said)):
-        return "the preamble to file, and two readers' of it, must say unclued"
+        return None, "the preamble to file, and two readers' of it, must say unclued"
     if any(held_copies.words(p) != held_copies.words(filed) for p in said):
-        return "the readers' preambles differ"
+        return None, "the readers' preambles differ"
+    if not left:
+        return None, "no row of what was seen on the whole page"
     for m in UNCLUED_COUNT.finditer(filed):
         if not WAY_COUNT.match(filed, m.start()) and number(next(g for g in m.groups() if g)) != len(left):
-            return f"the preamble counts {m.group()!r}: {len(left)} lights are blank"
+            return None, f"the preamble counts {m.group()!r}: {len(left)} lights have a row"
     for m in WAY_COUNT.finditer(filed):
         if number(m.group(1)) != sum(k.endswith(m.group(2).lower()) for k in left):
-            return f"the preamble counts {m.group()!r}, not as many as are blank"
-    lights = {held_copies.light_of(e) for e in puzzle["entries"]}
-    typed = set().union(*(t for t, _ in page["readers"].values())) if page["readers"] else set()
+            return None, f"the preamble counts {m.group()!r}, not as many as have a row"
     if len(page["readers"]) < 2:
-        return "one reader"
+        return None, "one reader"
+    typed = set().union(*(lines for lines, _ in page["readers"].values()))
     for name, (lines, looked) in sorted(page["readers"].items()):
-        none = lights - lines if looked is True else (looked or set()) - lines
-        if unconfirmed := sorted(set(left) - none):
-            return f"{name} did not look and see no clue for {unconfirmed}"
-        if differ := sorted((none - set(left)) & typed):
-            return f"{name} saw no clue for lights another reader typed one for: {differ}"
+        if unconfirmed := sorted(k for k in left if k in lines or not (looked is True or k in (looked or ()))):
+            return None, f"{name} did not look and see no clue for {unconfirmed}"
+        if differ := sorted((typed if looked is True else typed & (looked or set())) - lines):
+            return None, f"{name} saw no clue for lights another reader typed one for: {differ}"
+    if ours := sorted(left & set(page["own"])):
+        return None, f"our reading has words for {ours}"
+    bad = []
+    for lid in left:
+        n, way = lid.split("-")
+        listed = sorted(int(k.split("-")[0]) for k in typed if k.endswith(way))
+        want = (max((x for x in listed if x < int(n)), default=None), min((x for x in listed if x > int(n)), default=None))
+        if int(n) in listed or page["seen"][lid] != want:
+            bad.append(lid)
+    if bad:
+        return None, f"a row disagrees with the typed list: {sorted(bad)}"
+    return left, None
+
+
+def unclued_joined(puzzle, verdict, left):
+    """Why the join of a list with the lights `left` laid with no clue may not be filed, or None. 3: the grid's lights
+    without a clue are those and no others, and every other count fills its light. 4: the grid fitted the page's picture
+    with nothing mended."""
+    blank = {held_copies.light_of(e) for e in puzzle["entries"] if not (e["clue"].get("text") or "").strip()}
+    if blank != set(left):
+        return f"the grid leaves {sorted(blank - set(left))} blank without a row, and has no blank for {sorted(set(left) - blank)}"
     if unsure := [k for k in UNSURE if verdict.get(k)]:
         return f"the grid or list did not fit as read: {unsure}"
     if mended := sorted(set(verdict.get("mended") or ()) - set(left)):
@@ -1099,30 +1120,20 @@ def unclued_seen(page, puzzle, verdict, left):
         cells = [length.get(k) for k in (e.get("group") or [lid])]
         if None in cells or sum(map(int, re.findall(r"\d+", clue.get("enumeration") or ""))) != sum(cells):
             wrong.append(lid)
-    if wrong:
-        return f"no count that fills the light: {sorted(wrong)}"
-    bad = []
-    for lid in left:
-        n, way = lid.split("-")
-        listed = sorted(int(k.split("-")[0]) for k in typed if k.endswith(way))
-        want = (max((x for x in listed if x < int(n)), default=None), min((x for x in listed if x > int(n)), default=None))
-        if int(n) in listed or page["seen"].get(lid) != want:
-            bad.append(lid)
-    if bad:
-        return f"no row of the whole page seen, or one that disagrees with the typed list, for {sorted(bad)}"
-    return None
+    return f"no count that fills the light: {sorted(wrong)}" if wrong else None
 
 
-def listener_puzzle(fgl, reading, grids, readers, own=(), preambles=(), page=None):
+def listener_puzzle(fgl, reading, grids, readers, own=(), preambles=(), left=None, refused=None):
     """(puzzle, verdict, None) of the typed `reading` joined with the page's grids, or (None, verdict, why). A light is
     one printed with no clue only on the word of two readers, where our own reading laid none (`own`: the lights it has
     words for), and where join() takes it so (another clue cites it, the theme line names it) or the preamble itself
     accounts for it, in each of the `preambles` two readers or more typed (accounts_for): No 1022's 11 across, left out
-    by both, would have filed so."""
+    by both, would have filed so. `left`: the lights unclued_listed laid with no clue in `reading`, which the join must
+    then bear out (unclued_joined); `refused`: why it laid none."""
     typed = {k: c["text"] for k, c in reading["clues"].items() if (c.get("text") or "").strip() and not c.get("ours")}
     puzzle, verdict, _ = fgl.join({**reading, "typed": readers >= 2}, grids, [], None, read_probs=lambda *a: {}, read_strips=lambda *a: {})
     if puzzle is None or verdict.get("lacks"):
-        return None, verdict, f"gate: {verdict.get('lacks')}"
+        return None, verdict, f"gate: {verdict.get('lacks')}" + (f"; unclued rule: {refused}" if refused else "")
     lights = {held_copies.light_of(e) for e in puzzle["entries"]}
     bare = {held_copies.light_of(e) for e in puzzle["entries"] if not (e["clue"].get("text") or "").strip()}
     bare -= set(typed) | set(own)
@@ -1133,19 +1144,11 @@ def listener_puzzle(fgl, reading, grids, readers, own=(), preambles=(), page=Non
     unclued = {held_copies.light_of(e) for e in puzzle["entries"] if e["clue"] == {"missing": True}}
     blank = sorted((held_copies.light_of(e) for e in puzzle["entries"] if not (e["clue"].get("text") or "").strip()), key=fgl.order)
     if blank := [k for k in blank if k not in unclued or readers < 2 or k in own]:
-        refused = f"gate: no clue typed for {blank}"
-        if not (page and readers >= 2 and any(SAYS_UNCLUED.search(p) for p in preambles)):
-            return None, verdict, refused
-        left = sorted((held_copies.light_of(e) for e in puzzle["entries"] if not (e["clue"].get("text") or "").strip()),
-                      key=fgl.order)
-        ours = sorted(set(left) & set(own))
-        if why := f"our reading has words for {ours}" if ours else unclued_seen(page, puzzle, verdict, left):
-            return None, verdict, f"{refused}; unclued rule: {why}"
-        for e in puzzle["entries"]:
-            if held_copies.light_of(e) in left:
-                e["clue"] = {"missing": True}
-        unclued = set(left)
-        verdict["uncluedSeen"] = left
+        return None, verdict, f"gate: no clue typed for {blank}" + (f"; unclued rule: {refused}" if refused else "")
+    if left:
+        if why := unclued_joined(puzzle, verdict, left):
+            return None, verdict, f"gate: unclued rule: {why}"
+        verdict["uncluedSeen"] = sorted(left, key=fgl.order)
     # a clue moved to the light the page misnumbers keeps its words; one dropped, or cut, is a clue lost
     now = collections.Counter(held_copies.words(e["clue"].get("text")) for e in puzzle["entries"])
     was = collections.Counter(held_copies.words(t) for k, t in typed.items() if k not in (verdict.get("cites") or {}))
@@ -1422,10 +1425,18 @@ def main(argv=None):
         given = "rows" in told or "add" in told
         preamble, remark = preamble_of(reading.get("preamble"), said)
         dates = dict(dated_of("listener"))
-        seen = {"preamble": preamble, "preambles": list(said.values()), "seen": seen_rows().get(pid, {}),
+        seen = {"own": {k for k, (text, _) in own.items() if text.strip()}, "preamble": preamble, "preambles": list(said.values()),
+                "seen": seen_rows().get(pid, {}),
                 "readers": {n: ({*(held_copies.typed_clues([d / f"{stem_of[pid]}.txt"])[0] or ()),
                                  *figure_clues(d / f"{stem_of[pid]}.txt")}, blanks_of(d / f"{stem_of[pid]}.blank"))
                             for n, d in pages[pid].items()}}
+        left = refused = None
+        if any(SAYS_UNCLUED.search(p) for p in said.values()):  # lights left unclued are laid so before the join
+            left, refused = unclued_listed(seen)
+            if left and (clued := sorted(k for k in left if k in laid["clues"])):
+                left, refused = None, f"a link lays a clue on {clued}"
+            if left:
+                laid = {**laid, "clues": {**laid["clues"], **{k: {"text": "", "noCluePrinted": True} for k in left}}}
 
         def judge(page):
             rows_told = None
@@ -1440,7 +1451,7 @@ def main(argv=None):
             meant, misprinted = meant_counts(pid, laid["clues"], waived)
             puzzle, verdict, why = listener_puzzle(fgl, {**laid, "clues": meant}, found_grids, readers,
                                                    {k for k, (text, _) in own.items() if text.strip()}, list(said.values()),
-                                                   seen)
+                                                   left, refused)
             if not why and rows_told:
                 if verdict.get("flipped") or {(e["number"], e["direction"], e["length"]) for e in puzzle["entries"]} \
                         != {(n, d, len(c)) for (n, d), c in lit.items()}:

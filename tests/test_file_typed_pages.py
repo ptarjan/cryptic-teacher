@@ -470,30 +470,11 @@ def test_a_link_label_may_letter_its_numbers():
 
 
 def test_lights_a_preamble_only_calls_unclued_need_both_readers_and_a_row_of_the_page():
-    def change(clues):
-        out = {k: {**c, "enumeration": c.get("enumeration")} for k, c in clues.items()}
-        return {**out, "3-down": {"text": "", "missing": True}}
-
-    class Sized(Fgl):
-        def join(self, *a, **kw):
-            puzzle, verdict, x = super().join(*a, **kw)
-            for e in puzzle["entries"]:
-                e["length"] = int(e["clue"].get("enumeration") or 6)
-            return puzzle, verdict, x
-
     said = "The unclued lights are all of a kind."
     lines = set(LIST)
-    good = {"preamble": said, "preambles": [said, said], "seen": {"3-down": (2, None)},
+    good = {"preamble": said, "preambles": [said, said], "seen": {"3-down": (2, None)}, "own": set(),
             "readers": {"a": (lines, True), "b": (lines, {"3-down"})}}
-
-    def run(fgl=None, own=(), **over):
-        reading = typed.listener_reading({"number": 7, "clues": {}}, LIST, set())
-        page = {**good, **over}
-        return typed.listener_puzzle(fgl or Sized(change), reading, [], 2, own, page["preambles"], page)
-
-    puzzle, verdict, why = run()
-    assert why is None and verdict["uncluedSeen"] == ["3-down"]
-    assert [e["clue"] for e in puzzle["entries"] if e["number"] == 3] == [{"missing": True}]
+    assert typed.unclued_listed(good) == ({"3-down"}, None)
     other = "Some lights are all of a kind."
     for kw in ({"preamble": None}, {"preambles": [said, other]}, {"preambles": [other, other], "preamble": other},
                {"preamble": "The two unclued lights.", "preambles": ["The two unclued lights."] * 2},
@@ -503,11 +484,34 @@ def test_lights_a_preamble_only_calls_unclued_need_both_readers_and_a_row_of_the
                {"readers": {"a": (lines, True), "b": (lines - {"2-down"}, {"2-down", "3-down"})}},
                {"readers": {"a": (lines, True), "b": (lines | {"3-down"}, {"3-down"})}},
                {"readers": {"a": (lines, True)}}, {"own": {"3-down"}}):
-        assert "no clue typed for ['3-down']" in (run(**kw)[2] or ""), kw
-    assert "did not fit as read" in run(Sized(change, flipped=[[0, 0, "r"]]))[2]
-    short = Sized(change)
-    short.join = lambda *a, **kw: (lambda p, v, x: ([p["entries"][0].update(length=9)], (p, v, x))[1])(*Sized(change).join(*a, **kw))
-    assert "no count that fills" in run(short)[2]
+        left, why = typed.unclued_listed({**good, **kw})
+        assert left is None and why, kw
+
+
+def test_unclued_lights_are_laid_before_the_join_and_a_lenient_join_is_still_held():
+    class Sized(Fgl):
+        def join(self, reading, *a, **kw):
+            assert reading["clues"]["3-down"] == {"text": "", "noCluePrinted": True}
+            puzzle, verdict, x = super().join(reading, *a, **kw)
+            for e in puzzle["entries"]:
+                e["length"] = int(e["clue"].get("enumeration") or 6)
+                if e["clue"].get("noCluePrinted"):
+                    e["clue"] = {"missing": True}
+            return puzzle, verdict, x
+
+    def run(fgl, left=("3-down",), laid=True):
+        reading = typed.listener_reading({"number": 7, "clues": {}}, LIST, set())
+        if laid:
+            reading["clues"]["3-down"] = {"text": "", "noCluePrinted": True}
+        return typed.listener_puzzle(fgl, reading, [], 2, (), (), set(left))
+
+    puzzle, verdict, why = run(Sized())
+    assert why is None and verdict["uncluedSeen"] == ["3-down"]
+    assert [e["clue"] for e in puzzle["entries"] if e["number"] == 3] == [{"missing": True}]
+    assert "did not fit as read" in run(Sized(lenient=True))[2]
+    assert "without a row" in run(Sized(lambda c: {**c, "4-down": {"missing": True}}))[2]
+    short = lambda c: {**c, "2-down": {**c["2-down"], "enumeration": None}}
+    assert "no count that fills" in run(Sized(short))[2]
 
 
 def test_the_rows_seen_and_what_a_reader_looked_for():
