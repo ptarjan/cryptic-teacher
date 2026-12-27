@@ -116,6 +116,22 @@ def test_one_clue_of_a_paper_that_prints_no_counts():
     assert "no printed count" in typed("A 1 ?", {})
 
 
+def test_a_whole_typed_list_of_a_paper_that_prints_no_counts():
+    """telegraph-2037: every light was refused for its count, which the 1930s Telegraph never printed."""
+    import file_archive_org_puzzles as fa
+
+    def typed(second, other):
+        copy_ = {"entries": [{"number": 1, "direction": "across", "length": 9, "clue": {"text": "Od", **other}},
+                             {"number": 2, "direction": "down", "length": 4, "clue": {"text": "Kept", **other}}]}
+        puzzle, why = held.typed_copy(fa, copy_, {"1-across": ("Odd one", None), "2-down": second})
+        return why or [{k: v for k, v in e["clue"].items() if k != "text"} for e in puzzle["entries"]]
+    grid = {"enumeration": "4", "countFrom": "grid"}
+    assert typed(("Kept", None), grid) == [{"enumeration": "9", "countFrom": "grid"}, {"enumeration": "4", "countFrom": "grid"}]
+    assert "does not fit" in typed(("Kept", "4"), grid)
+    assert "does not fit" in typed(("Kept", None), {"enumeration": "4"})
+    assert "does not fit" in typed(("Kept (two words\u20142, 2)", None), {"enumeration": "4"})
+
+
 def test_a_copy_holding_the_quicks_list_is_not_written():
     """sundaytel-841: one clue typed into a copy whose others were the Quick's filed all of them."""
     import file_archive_org_puzzles as fa

@@ -170,8 +170,9 @@ def light_of(entry):
     return f"{entry['number']}-{entry['direction']}"
 
 
-def misfit(lengths, clues):
-    """The gate typed clues ({light: (text, count)}) fail on a grid's lights ({light: length}), or None."""
+def misfit(lengths, clues, countless=False):
+    """The gate typed clues ({light: (text, count)}) fail on a grid's lights ({light: length}), or None. `countless`: the
+    paper prints no counts, so a clue without one is whole (count_of)."""
     missing, extra = sorted(set(lengths) - set(clues)), sorted(set(clues) - set(lengths))
     if missing or extra:
         return f"gate: numbers differ from the grid's: missing {missing}, extra {extra}"
@@ -179,7 +180,7 @@ def misfit(lengths, clues):
     if unread:
         return f"held: unread letters in {unread}"
     wrong = sorted(k for k, (_, count) in clues.items()
-                   if not count or sum(map(int, re.findall(r"\d+", count))) != lengths[k])
+                   if not (countless if not count else sum(map(int, re.findall(r"\d+", count))) == lengths[k]))
     if wrong:
         return f"gate: the count does not fit the light in {wrong}"
     return None
@@ -197,12 +198,17 @@ def typed_copy(fa, copy_, clues, alike=()):
     two readers typed letter for letter alike, whose odd tokens are the print's (odd_alike)."""
     import puzzle_io
     import quick_set_held
-    if why := misfit({light_of(e): e.get("length") for e in copy_["entries"]}, clues):
+    lengths = {light_of(e): e.get("length") for e in copy_["entries"]}
+    # a list typed without one count is a paper's that prints none, where most of the copy's own clues lack one too
+    countless = not any(count for _, count in clues.values()) and count_of("", copy_, 0) is not None
+    bare = {k: count_of(text, copy_, lengths[k]) for k, (text, _) in clues.items() if k in lengths} if countless else {}
+    clues = {k: (text, count or bare.get(k, {}).get("enumeration")) for k, (text, count) in clues.items()}
+    if why := misfit(lengths, clues, countless):
         return None, why
     puzzle = copy.deepcopy(copy_)
     for e in puzzle["entries"]:
         text, count = clues[light_of(e)]
-        e["clue"] = {"text": text, "enumeration": count}
+        e["clue"] = {"text": text, **(bare[light_of(e)] if light_of(e) in bare else {"enumeration": count})}
         if light_of(e) in alike and (odd := odd_alike(text)):
             e["clue"]["asPrinted"] = odd
     puzzle_io.enumeration_separators(puzzle["entries"])  # the word breaks its count prints, as a reader's build lays them
