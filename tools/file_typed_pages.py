@@ -1,0 +1,562 @@
+#!/usr/bin/env python3
+"""File the pages whose clues readers typed off the picture whole: Telegraph, Sunday Times, Mephisto and Listener.
+
+--readings DIR holds one folder a reader (its name goes in the evidence: name it for the model), each with
+    <id>.txt       the clues, "A 1 the clue (5)" a line, {?} for what cannot be read, CUT where the picture is cut
+    <id>.grid      Telegraph and Sunday Times: the grid's rows, '.' a light's cell, '#' a block
+    <id>.note.txt  Listener: "title: ...", "setter: ...", "preamble: ..." (the preamble may run on to the file's end)
+
+The readers' clues are settled first (settled): a clue two readers type in other words, or with another count, stands only
+where our own reading of the page is one of the two; else the page is held and the lines printed (and kept in
+<out>.differ/<id>.txt). Then each paper's own checks, none of them eased:
+  - Telegraph, Sunday Times: the held copy's grid, or where the page has no held copy a copy made here (new_copy): the
+    number and day are the ledger's, the grid our reader's picture read, which a typed grid must equal, or where it read
+    none the grid two readers typed alike, a crossword's by our reader's own test (typed_grid). The clues go through
+    file_held_copies --typed's gates (typed_copy, judge: decide() and every write gate).
+  - Mephisto: the bars gale_mephisto_read reads off the page, set by the typed counts where it would set them by its own
+    lists' (mirror_fit); every light typed, every count its light's.
+  - Listener: file_gale_listener.join() of our stored reading with the typed clues in place of its own, on the page's
+    grids; no typed clue may be lost or changed, no light left unread. The preamble is filed as that reader files
+    one: where two readings agree word for word (gale_preamble.vote).
+Number, day, title and setter are ours, never the typed files'. No answer is filed. A clue filed in other words than our
+reading's gets a "Scan reads: " source_clue_wrong row naming its readers, so no reread undoes it.
+
+List only unless --file; --show DIR keeps what would be filed. Run in a full checkout (the write gates read puzzles/),
+with CT_DOWNLOADS=<the local copy of the scans>. A page's lone reader is held unless our reading bears out every clue
+(--one-reader takes it, as file_held_copies --typed does).
+
+    python3 tools/file_typed_pages.py --readings typed --series listener --out listener.jsonl [--file]
+"""
+import argparse
+import collections
+import contextlib
+import copy
+import datetime
+import functools
+import json
+import os
+import re
+from pathlib import Path
+
+import file_held_copies as held_copies
+
+#: What a reader leaves for what it cannot make out.
+UNREAD = re.compile(r"[{}]")
+
+
+# ------------------------------------------------------------ what the readers typed
+
+def readers_of(folder):
+    """{page id: {reader: its folder}} of a --readings folder."""
+    out = collections.defaultdict(dict)
+    for d in sorted(p for p in folder.iterdir() if p.is_dir()):
+        for p in sorted(d.glob("*.txt")):
+            if not p.name.endswith(".note.txt"):
+                out[p.stem][d.name] = d
+    return dict(out)
+
+
+def same_words(a, b):
+    """Whether two readings of a clue hold the same words: accents, case, punctuation and a hyphen's joining apart."""
+    from puzzle_io import clue_words
+
+    def split(text, sep):
+        return [w for w in map(clue_words, re.split(sep, str(text or ""))) if w]
+    return any(split(a, sep) == split(b, sep) for sep in (r"[\W_]+", r"(?:[^\w\-\u2010-\u2015]|_)+"))
+
+
+def settled(readings, own=None, prints=None, one_reader=False):
+    """({light: (text, count)}, {light: [readers]}, lights typed alike, lines that differ) of `readings` ({reader: {light:
+    (text, count)}}). `own`: our reading's {light: (text, count or None)}; `prints(text)`: whether our reader's lines of
+    the page spell that text, for a page with no clue list of ours. A light the readers do not all give, in the same
+    words and count, takes the reading ours agrees with; where that is not one reading, it is a line that differs."""
+    import quotes
+    own, names = own or {}, sorted(readings)
+    clues, by, alike, lines = {}, {}, set(), []
+
+    def ours(light, said):
+        text, count = own.get(light) or ("", None)
+        return bool(text.strip()) and same_words(text, said[0]) and (not count or not said[1] or count == said[1])
+    for light in dict.fromkeys(k for n in names for k in readings[n]):
+        said = {n: readings[n].get(light) for n in names}
+        read = {n: v for n, v in said.items() if v and v[0].strip() and not UNREAD.search(f"{v[0]}{v[1]}")}
+        first = next(iter(read.values()), None)
+        agree = len(read) == len(names) and all(same_words(v[0], first[0]) and v[1] == first[1] for v in read.values())
+        if agree and len(names) == 1 and not one_reader:
+            agree = ours(light, first)
+        picked = dict(read) if agree else {n: v for n, v in read.items() if ours(light, v)}
+        if not picked and prints and len({v[1] for v in read.values()}) == 1:
+            picked = {n: v for n, v in read.items() if prints(v[0])}
+        texts = list(picked.values())
+        if not picked or any(v[1] != texts[0][1] or not same_words(v[0], texts[0][0]) for v in texts):
+            number, direction = light.split("-")
+            lines.append("\n  ".join([f"{direction[0].upper()} {number}", *(
+                f"{n}: " + (f"{v[0]} ({v[1]})" if v else "(no such clue)") for n, v in said.items()),
+                f"ours: {(own.get(light) or ('', None))[0] or '(nothing)'}"]))
+            continue
+        # readings alike but for their stops: the one ours prints too, else the first reader's
+        mine = held_copies.exact((own.get(light) or ("",))[0])
+        text, count = next((v for v in texts if held_copies.exact(v[0]) == mine), texts[0])
+        clues[light] = quotes.straight(text), count
+        by[light] = list(picked)
+        same = [v for v in texts if held_copies.exact(v[0]) == held_copies.exact(clues[light][0])]
+        if len(same) + (mine == held_copies.exact(clues[light][0])) >= 2:
+            alike.add(light)
+    return clues, by, alike, lines
+
+
+def printed_in(lines, text):
+    """Whether the `lines` ([(x0, y0, x1, y1, words)]) one of our readers read of a page spell `text` whole, letter for
+    letter, down a column: each line followed by the nearest under it."""
+    want = held_copies.words(text)
+    lines = [(*map(float, w[:4]), held_copies.words(w[4])) for w in lines if len(w) >= 5]
+
+    def under(a):
+        near = [b for b in lines if 0 < b[1] - a[1] <= 2.5 * (a[3] - a[1])
+                and min(a[2], b[2]) - max(a[0], b[0]) > 0.5 * min(a[2] - a[0], b[2] - b[0])]
+        return min(near, key=lambda b: b[1], default=None)
+    for line in lines if want else ():
+        run, at = line[4], line
+        while want not in run and len(run) < len(want) + len(line[4]) and (at := under(at)):
+            run += at[4]
+        if want in run:
+            return True
+    return False
+
+
+# ------------------------------------------------------------ Telegraph and Sunday Times
+
+def grid_rows(path):
+    """The rows of a typed .grid file, or None where it is none ('.' and '#' in rows of one length)."""
+    rows = [line.strip() for line in path.read_text(encoding="utf-8").splitlines() if line.strip()] if path.exists() else []
+    return rows if rows and len({len(r) for r in rows}) == 1 and not set("".join(rows)) - set(".#") else None
+
+
+def typed_grid(ours, typed):
+    """(rows, None) of the page's grid, or (None, why): `ours` (our reader's of the picture, or None) where every typed
+    grid, or one of two, equals it; without ours, the one two readers typed alike and that passes what our reader asks of
+    a picture's (trove_grid: its size, no lone cell, one patch, a cell and its half-turn partner alike)."""
+    import trove_grid
+    if ours:
+        off = {n: next((f"r{r + 1}c{c + 1}" for r, (a, b) in enumerate(zip(ours, g)) for c, (x, y) in enumerate(zip(a, b))
+                        if x != y), f"{len(g)}x{len(g[0])}") for n, g in typed.items() if g != ours}
+        return (None, f"held: the typed grid is not our reader's: {off}") if typed and len(off) == len(typed) else (ours, None)
+    grids = list(typed.values())
+    if len(grids) < 2:
+        return None, "held: no grid of ours, and not two typed"
+    if any(g != grids[0] for g in grids):
+        return None, "held: the typed grids differ"
+    rows = grids[0]
+    if len(rows) != len(rows[0]) or len(rows) not in trove_grid.SIZES:
+        return None, f"gate: the typed grid is {len(rows)}x{len(rows[0])}"
+    if why := trove_grid.unchecked(rows):
+        return None, f"gate: the typed grid: {why}"
+    if rows != [r[::-1] for r in rows[::-1]]:
+        return None, "held: the typed grid is not half-turn symmetric"
+    return rows, None
+
+
+def clues_refused(verdict):
+    """Whether the ledger's `verdict` left a page unfiled for its clues or grid alone, its title and number standing."""
+    if verdict.get("refused"):
+        return verdict.get("cause") in ("no-reading-parses", "quick-set") or verdict["refused"] == "no reading parses"
+    return True
+
+
+def ledger_pages(fa, pids):
+    """{puzzle id: {edition: (edition, verdict, readAt, title hit, scan)}} of the pages whose last full read in the archive
+    ledgers names one of `pids`, refused or not."""
+    import series as series_meta
+    want = collections.defaultdict(set)
+    for pid in pids:
+        series, number = series_meta.parse_id(pid)
+        want[number].add(series)
+    last = {}
+    for name in sorted({"filed.jsonl", *fa.LEDGER_NAMES.values()}):
+        with contextlib.suppress(OSError), open(fa.CACHE / name, encoding="utf-8") as lines:
+            for line in lines:
+                try:
+                    row = json.loads(line)
+                    vs = [v for v in row.get("verdicts") or () if v.get("number") is not None and not v.get("answersOnly")]
+                    if vs:
+                        last[row["edition"]] = (row, vs) if any(v["number"] in want for v in vs) else None
+                except (ValueError, KeyError, TypeError, AttributeError):
+                    continue
+    out = collections.defaultdict(dict)
+    for edition, (row, vs) in ((e, r) for e, r in last.items() if r):
+        series, scan = fa.filing_series(fa.paper_of(fa.CACHE / edition)), row.get("scan") or {}
+        for v in vs:
+            if series in want.get(v["number"], ()):
+                hit = next((p for p in scan.get("puzzles") or () if p.get("number") == v["number"]), None)
+                out[series_meta.puzzle_id(series, v["number"])][edition] = (edition, v, str(row.get("readAt") or ""), hit, scan)
+    return out
+
+
+def new_copy(fa, pages, typed):
+    """(copy, found, None) of a page with no held copy, or (None, None, why): the puzzle its reader would build, every
+    clue unread. `pages`: its ledger_pages; `typed`: {reader: grid rows}."""
+    if len(pages) != 1:
+        return None, None, f"gate: {'two days' if pages else 'no ledger row'} for the number" + f" {sorted(pages)}" * bool(pages)
+    (edition, was, read_at, hit, scan), = pages.values()
+    if not clues_refused(was):
+        return None, None, f"gate: the ledger refuses the page itself: {was['refused']}"[:200]
+    d, number, leaf = fa.CACHE / edition, was["number"], was.get("leaf", (hit or {}).get("leaf"))
+    day = fa.edition_date(d)
+    if hit is None or leaf is None or day is None:
+        return None, None, "gate: the ledger has no title, leaf or day for the page"
+    crop = fa.CROPS / "grids" / f"{d.name}_{number}.png"
+    ours = fa.scaled_grid(crop)[0] if crop.exists() and not was.get("imageUnread") else None
+    rows, why = typed_grid(ours, typed)
+    if why:
+        return None, None, why
+    paper = fa.paper_of(d)
+    puzzle = fa.build(number, day, rows, "image", {}, fa.edition_of(d, scan) if scan.get("item") else edition, leaf,
+                      series=fa.filing_series(paper), name=paper.name.format(number), url=fa.page_url(d, scan, leaf))
+    return puzzle, (edition, {"number": number, "leaf": leaf, "grid": "image"}, read_at, hit), None
+
+
+def window_lines(fa, edition, number):
+    """One list of lines a cached window of our readers over the page."""
+    out = []
+    for path in sorted((fa.CROPS / "rapid").glob(f"{Path(edition).name}_{number}.*.json")):
+        with contextlib.suppress(OSError, ValueError, AttributeError):
+            cached = json.loads(path.read_text())
+            out += [w.get("words") or () for w in (cached, *(cached.get("more") or ()))]
+    return out
+
+
+# ------------------------------------------------------------ Mephisto and Listener
+
+def reworded(puzzle, typed):
+    """The lights whose clue in `puzzle` is in other words than `typed` ({light: text}) has it."""
+    now = {held_copies.light_of(e): (e.get("clue") or {}).get("text") for e in puzzle["entries"]}
+    return sorted(k for k, text in typed.items() if held_copies.words(now.get(k)) != held_copies.words(text))
+
+
+def write_checked(tool, series, puzzle, file, dated):
+    """("files", or "filed" with `file`; the puzzle as written) when every write gate takes `puzzle` with its words as they
+    are, else (which refuses it, None). `dated` ({day: number}): the series' filed days."""
+    import scan_queue
+    from fetch_puzzle import puzzle_path
+    from puzzle_write import write_puzzle_file
+    path, day = puzzle_path(series, puzzle["number"]), str(puzzle["date"])[:10]
+    if path.exists():
+        return "already filed", None
+    if dated.get(day, puzzle["number"]) != puzzle["number"]:
+        return f"date already filed as {series}-{dated[day]}", None
+    verdict, seen = {}, []
+
+    def dry(path, puzzle, **kw):
+        seen[:] = [puzzle]
+        return write_puzzle_file(path, puzzle, dry_run=True, **kw)
+    if not scan_queue.file_puzzle(dry, tool, path, copy.deepcopy(puzzle), verdict):
+        return "gate: " + str(verdict.get("refusedWrite") or verdict.get("writeFailed"))[:300], None
+    if lost := reworded(seen[0], {held_copies.light_of(e): (e.get("clue") or {}).get("text") for e in puzzle["entries"]}):
+        return f"held: the write would change the typed words of {lost}", None
+    if file:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        if not scan_queue.file_puzzle(write_puzzle_file, tool, path, copy.deepcopy(puzzle), verdict):
+            return "gate: " + str(verdict.get("refusedWrite") or verdict.get("writeFailed"))[:300], None
+    dated[day] = puzzle["number"]
+    return ("filed" if file else "files"), seen[0]
+
+
+def unwhole(fa, puzzle, unclued=()):
+    """Why `puzzle` is not whole by the test every filer files on (fa.complete), or None."""
+    if fa.complete(puzzle, set(unclued)):
+        return None
+    bad = fa.faults(puzzle)
+    for e in puzzle["entries"]:
+        lid, clue = held_copies.light_of(e), e.get("clue") or {}
+        if not (clue.get("text") or "").strip():
+            if lid not in unclued:
+                bad.setdefault(lid, "no clue")
+        elif odd := fa.suspect(clue["text"], printed=clue.get("asPrinted") or ()):
+            bad.setdefault(lid, f"a word no list knows: {odd}")
+    return f"held: {bad}"[:400]
+
+
+def mephisto_pages(gm):
+    """{number: [ledger row]} of the saved Mephisto pages."""
+    out = collections.defaultdict(list)
+    for row in gm.load_ledger().values():
+        if row.get("number") and row.get("date") and (gm.SAVED / row["file"]).exists():
+            out[row["number"]].append(row)
+    return out
+
+
+def mephisto_puzzle(gm, row, clues, alike, read_barred=None):
+    """(puzzle, None) of the page `row` names with the clues on its barred grid, or (None, why)."""
+    import numpy as np
+    import reconstruct_grid as rg
+    if read_barred is None:
+        gray = np.asarray(gm.gi.images(gm.SAVED / row["file"])[0][0].convert("L"), dtype=np.uint8)
+        read_barred = functools.partial(gm.read_barred, gray)
+    laid = {k: (text, count, None) for k, (text, count) in clues.items()}
+    whys = []
+    # the bars as they read, then as _page_read sets them where they and the lists do not fit: by the lists' counts
+    for wanted in (None, gm.wanted_of(laid)):
+        rows, _, why = read_barred(wanted=wanted)
+        if rows:
+            why = held_copies.misfit({f"{n}-{d}": len(cells) for (n, d), cells in rg.light_cells(rows).items()}, clues)
+            if not why:
+                printed = {k: odd for k in alike if (odd := held_copies.odd_alike(clues[k][0]))}
+                puzzle = gm.built(row["file"], row["number"], datetime.date.fromisoformat(row["date"]), rows, laid, printed)
+                lost = reworded(puzzle, {k: text for k, (text, _) in clues.items()})
+                return (None, f"held: the build would change the typed words of {lost}") if lost else (puzzle, None)
+        whys.append(why if rows else f"grid unread: {why}")
+    return None, whys[0] if whys[0].startswith(("gate", "held")) else f"gate: {whys[0]}"
+
+
+NOTE = re.compile(r"^\W*(title|setter|preamble)\W*:[*\s]*(.*)$", re.IGNORECASE)
+NO_NOTE = re.compile(r"^\W*(?:none|n/?a|no preamble|unknown)?\W*$", re.IGNORECASE)
+
+
+def note_of(path):
+    """{"title", "setter", "preamble"} of a typed note, each only where it says something; a line under a heading is its."""
+    out, at = {}, None
+    for line in path.read_text(encoding="utf-8").splitlines() if path.exists() else ():
+        if m := NOTE.match(line):
+            at, line = m.group(1).lower(), m.group(2)
+        if at:
+            out[at] = " ".join(f"{out.get(at, '')} {line}".split())
+    return {k: v for k, v in out.items() if not NO_NOTE.match(v)}
+
+
+def preamble_of(own, notes):
+    """(the preamble to file or None, a remark or None): the one of `notes` ({reader: text}) and our reading's `own` two
+    readings agree on word for word (gale_preamble.vote), as our own reader files one; else our own."""
+    import gale_preamble
+    import quotes
+    said = {n: quotes.straight(t) for n, t in notes.items()}
+    if not said:
+        return own, None
+    texts = [*said.values(), *([own] if own else [])]
+    got = gale_preamble.vote(texts, [*said, *(["ours"] if own else [])])
+    if got and (gale_preamble.NOT_PREAMBLE.search(got) or len(got.split()) < gale_preamble.MIN_WORDS):
+        got = None
+    if got:
+        return got, None
+    return own, "the preamble is not filed: its readings differ, one alone, or it holds the prize notice" if not own else None
+
+
+def listener_reading(reading, clues, alike):
+    """Our stored `reading` with the typed clues for its own. A linked clue ("9,12") is typed under its first number: where our
+    reading of the same words names the group, it keeps it, and a "See 9" of ours stands on a tail the readers typed none for."""
+    laid, own = {}, reading["clues"]
+    for light, (text, count) in clues.items():
+        laid[light] = {"text": text, "enumeration": count}
+        if light in alike and (odd := held_copies.odd_alike(text)):
+            laid[light]["asPrinted"] = odd
+        mine = own.get(light) or {}
+        if mine.get("group") and same_words(mine.get("text"), text):
+            laid[light]["group"] = mine["group"]
+            for tail in mine["group"][1:]:
+                if tail not in clues and re.match(r"see\b", (own.get(tail) or {}).get("text") or "", re.IGNORECASE):
+                    laid[tail] = own[tail]
+    return {**{k: v for k, v in reading.items() if k not in ("alternatives", "preamble")}, "clues": laid}
+
+
+def listener_puzzle(fgl, reading, grids, readers):
+    """(puzzle, verdict, None) of the typed `reading` joined with the page's grids, or (None, verdict, why)."""
+    typed = {k: c["text"] for k, c in reading["clues"].items() if (c.get("text") or "").strip()}
+    puzzle, verdict, _ = fgl.join(reading, grids, [], None, read_probs=lambda *a: {}, read_strips=lambda *a: {})
+    if puzzle is None or verdict.get("lacks"):
+        return None, verdict, f"gate: {verdict.get('lacks')}"
+    unclued = {held_copies.light_of(e) for e in puzzle["entries"] if e["clue"] == {"missing": True}}
+    blank = sorted((held_copies.light_of(e) for e in puzzle["entries"] if not (e["clue"].get("text") or "").strip()), key=fgl.order)
+    if blank := [k for k in blank if k not in unclued or readers < 2]:
+        return None, verdict, f"gate: no clue typed for {blank}"
+    # a clue moved to the light the page misnumbers keeps its words; one dropped, or cut, is a clue lost
+    now = collections.Counter(held_copies.words(e["clue"].get("text")) for e in puzzle["entries"])
+    was = collections.Counter(held_copies.words(t) for k, t in typed.items() if k not in (verdict.get("cites") or {}))
+    if lost := was - now:
+        return None, verdict, f"held: typed clues on no light: {sorted(k for k, t in typed.items() if held_copies.words(t) in lost)}"
+    return puzzle, verdict, unwhole(fgl.fa, puzzle, unclued)
+
+
+# ------------------------------------------------------------ the run
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--readings", type=Path, required=True, help="a folder of one folder a reader")
+    ap.add_argument("--out", type=Path, required=True, help="the verdicts, one JSON row a page")
+    ap.add_argument("--series", action="append", choices=("telegraph", "sundaytimes", "mephisto", "listener"), help="only these")
+    ap.add_argument("--file", action="store_true", help="write the puzzles (default: list only, nothing written)")
+    ap.add_argument("--show", type=Path, help="keep each puzzle that files in this folder")
+    ap.add_argument("--one-reader", action="store_true", help="take a page one reader alone typed")
+    args = ap.parse_args(argv)
+    if not os.environ.get("CT_DOWNLOADS"):
+        ap.error("set CT_DOWNLOADS to this machine's copy of the scans")
+    import file_archive_org_puzzles as fa
+    import edition_commit
+    import series as series_meta
+    import sharded_table
+    pages = {pid: r for pid, r in readers_of(args.readings).items()
+             if series_meta.parse_id(pid)[0] in (args.series or ("telegraph", "sundaytimes", "mephisto", "listener"))}
+    for series in {series_meta.parse_id(pid)[0] for pid in pages}:
+        if not (fa.ROOT / "puzzles" / series).is_dir():
+            ap.error(f"no puzzles/{series} in this checkout: the write gates would have nothing to judge against")
+    differ = args.out.with_name(args.out.name + ".differ")
+    differ.mkdir(parents=True, exist_ok=True)
+    if args.show:
+        args.show.mkdir(parents=True, exist_ok=True)
+    scans = [pid for pid in pages if series_meta.parse_id(pid)[0] in ("telegraph", "sundaytimes")]
+    found, filed = held_copies.verdicts(fa) if scans else {}, held_copies.filed_ids(fa.ROOT)
+    ledger_of = ledger_pages(fa, scans) if scans else {}
+    held, dated, rows, shown = {}, {}, {}, {}
+    cache = {}
+
+    def commit_of(series, dry_run):
+        write = edition_commit.writer(None, series, None, dry_run=dry_run)
+
+        def commit(where, puzzle, verdict):
+            shown[puzzle["id"]] = puzzle
+            return write(where, puzzle, verdict)
+        return commit
+
+    def settle(pid, own=None, prints=None):
+        """settled() of the page's readers, its row noted and its differing lines printed; None when the page is held."""
+        row, readings = rows[pid], {}
+        for name, folder in pages[pid].items():
+            clues, why = held_copies.typed_clues([folder / f"{pid}.txt"])
+            if why:
+                row.setdefault("readers", {})[name] = why
+            else:
+                readings[name] = clues
+        if not readings:
+            row["result"] = f"held: no whole reading: {row.get('readers')}"
+            return None
+        clues, by, alike, lines = settled(readings, own, prints, args.one_reader)
+        if lines:
+            row["result"], row["differ"] = f"held: the readers differ on {len(lines)} clues", len(lines)
+            (differ / f"{pid}.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+            print(f"== {pid}: {len(lines)} clues differ", *lines, sep="\n")
+            return None
+        return clues, by, alike, len(readings)
+
+    def scan_page(pid):
+        row, copy_at = rows[pid], fa.CROPS / "unfiled" / f"{pid}.json"
+        grids = {n: g for n, d in pages[pid].items() if (g := grid_rows(d / f"{pid}.grid"))}
+        if pid in found and copy_at.exists():
+            copy_, page = json.loads(copy_at.read_text()), found[pid]
+            if copy_.get("number") != page[1]["number"] or (copy_.get("source") or {}).get("acquiredBy") != fa.TOOL:
+                row["result"] = "gate: the held copy is not the ledger verdict's puzzle"
+                return
+            _, why = typed_grid(fa.trove_solution_ocr.puzzle_grid(copy_), grids)
+        else:
+            copy_, page, why = new_copy(fa, ledger_of.get(pid) or {}, grids)
+            row["made"] = True
+        if why:
+            row["result"] = why
+            return
+        own = {held_copies.light_of(e): ((e.get("clue") or {}).get("text") or "", (e.get("clue") or {}).get("enumeration"))
+               for e in copy_["entries"]}
+        windows = window_lines(fa, page[0], copy_["number"])
+        if not (got := settle(pid, own, lambda text: any(printed_in(w, text) for w in windows))):
+            return
+        clues, by, alike, _ = got
+        puzzle, why = held_copies.typed_copy(fa, copy_, clues, alike)
+        if why:
+            row["result"] = why
+            return
+        row["rows"] = len(held_copies.file_judged(fa, commit_of, fa.CACHE / "filed.jsonl", pid, copy_, puzzle, page, held, dated,
+                                                  rows, args.file, row, True, by))
+
+    def gale_page(pid, tool, puzzle, own, by):
+        series, _ = series_meta.parse_id(pid)
+        if series not in dated:
+            dated[series] = {str(day)[:10]: n for n, day in fa.held_dates(series).items()}
+        row = rows[pid]
+        row["date"] = puzzle["date"]
+        row["result"], wrote = write_checked(tool, series, puzzle, args.file, dated[series])
+        shown[pid] = wrote or puzzle
+        if row["result"] == "filed":
+            machine = {"entries": [{**e, "clue": {"text": (own.get(held_copies.light_of(e)) or ("",))[0]}} for e in puzzle["entries"]]}
+            new = held_copies.scan_rows(pid, machine, wrote, by)
+            sharded_table.update("source_clue_wrong", new)
+            row["rows"] = len(new)
+
+    def mephisto_page(pid):
+        import gale_listener as gl
+        import gale_mephisto_read as gm
+        if "mephisto" not in cache:
+            cache["mephisto"] = mephisto_pages(gm)
+        found_ = cache["mephisto"].get(series_meta.parse_id(pid)[1]) or []
+        if len(found_) != 1:
+            rows[pid]["result"] = f"gate: {len(found_)} saved pages for the number"
+            return
+        lines = []
+
+        def prints(text):
+            if not lines:
+                img = gm.gi.images(gm.SAVED / found_[0]["file"])[0][0]
+                lines.append(gl.page_words(img, gl.image_key(img)))
+            return printed_in(lines[0], text)
+        if not (got := settle(pid, None, prints)):
+            return
+        clues, by, alike, _ = got
+        puzzle, why = mephisto_puzzle(gm, found_[0], clues, alike)
+        if why := why or unwhole(fa, puzzle):
+            rows[pid]["result"] = why
+            return
+        gale_page(pid, gm.TOOL, puzzle, {}, by)
+
+    def listener_page(pid):
+        import file_gale_listener as fgl
+        import gale_listener as gl
+        number, row = series_meta.parse_id(pid)[1], rows[pid]
+        path = gl.STORE / f"{pid}.json"
+        if not path.exists():
+            row["result"] = "gate: no stored reading names the page's number and day"
+            return
+        reading = json.loads(path.read_text())
+        if "listener" not in cache:
+            cache["listener"] = gl.load_ledger(gl.STORE), {p.name: p for p in gl.page_files(gl.SAVED)}
+        own = {k: (c.get("text") or "", c.get("enumeration")) for k, c in reading["clues"].items()}
+        if not (got := settle(pid, own)):
+            return
+        clues, by, alike, readers = got
+        ledger, where = cache["listener"]
+        mine = [(sha, where[e["file"]]) for sha, e in ledger.items() if e.get("number") == number and e["file"] in where]
+        grids = [fgl.uncut(fgl.page_grids(p, sha), p) for sha, p in mine]  # as cached, else found now (~35 s a page)
+        puzzle, verdict, why = listener_puzzle(fgl, listener_reading(reading, clues, alike),
+                                               [g for gs in grids for g in gs if g["fit"]], readers)
+        row.update({k: verdict[k] for k in ("flipped", "mended", "cites", "lenient") if verdict.get(k)})
+        if why:
+            row["result"] = why
+            return
+        notes = {n: note_of(d / f"{pid}.note.txt") for n, d in pages[pid].items()}
+        preamble, remark = preamble_of(reading.get("preamble"), {n: v["preamble"] for n, v in notes.items() if v.get("preamble")})
+        if preamble:
+            puzzle["preamble"] = preamble
+        if remark:
+            row["preamble"] = remark
+            (differ / f"{pid}.preamble.txt").write_text("\n\n".join(f"{n}: {v.get('preamble')}" for n, v in notes.items()) + "\n",
+                                                        encoding="utf-8")
+        import scan_queue
+        with scan_queue.lock(gl.STORE / "filing", wait_for_it=True) if args.file else contextlib.nullcontext():
+            gale_page(pid, fgl.TOOL, puzzle, own, by)
+
+    routes = {"mephisto": mephisto_page, "listener": listener_page}
+    for pid in sorted(pages):
+        series = series_meta.parse_id(pid)[0]
+        rows[pid] = {"id": pid, "series": series}
+        if pid in filed:
+            rows[pid]["result"] = "already filed"
+            continue
+        try:
+            routes.get(series, scan_page)(pid)
+        except Exception as e:  # one bad page is a row, not the end of the run
+            rows[pid]["result"] = f"error: {type(e).__name__}: {e}"[:300]
+        if args.show and rows[pid].get("result") in ("files", "filed") and pid in shown:
+            (args.show / f"{pid}.json").write_text(json.dumps(shown[pid], indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    args.out.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows.values()), encoding="utf-8")
+    for r in rows.values():
+        print(r["id"], r["result"])
+    tally = collections.Counter(r["result"].split(":")[0].split(" as ")[0] for r in rows.values())
+    print(f"{len(rows)} typed pages: {dict(tally)}; differing clues in {differ}")
+
+
+if __name__ == "__main__":
+    main()

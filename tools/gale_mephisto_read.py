@@ -4242,6 +4242,14 @@ def page_read(path, store=STORE, asker=None, _grid=None):
     return best
 
 
+def built(name, n, day, rows, laid, printed=None):
+    """The puzzle of No `n` on the saved page `name`: the clues `laid` ({light: (text, count, group)}) on the grid `rows`."""
+    doc = DOC_ID.search(name.upper())
+    url = f"https://link.gale.com/apps/doc/{doc.group(0)}/STHA?sid=bookmark-STHA" if doc else None
+    return fa.build(n, day, rows, "image", laid, None, 0, series=SERIES, name=f"Sunday Times Mephisto No {n}", url=url,
+                    printed=printed or None)
+
+
 def _page_read(path, store=STORE, asker=None, _grid=None):
     """(verdict, puzzle or None) of one saved page. `asker` stands in for the VLM (gale_jumbo_read.vlm_mended)."""
     import numpy as np
@@ -4370,12 +4378,9 @@ def _page_read(path, store=STORE, asker=None, _grid=None):
             verdict.update({k: v for k, v in read.items() if k in ("agreed", "clues", "refused")})
             verdict["regroup"] = True
     kept_words = {}
-    doc = DOC_ID.search(path.name.upper())
-    url = f"https://link.gale.com/apps/doc/{doc.group(0)}/STHA?sid=bookmark-STHA" if doc else None
 
     def build(laid):
-        return fa.build(n, day, g, "image", laid, None, 0, series=SERIES, name=f"Sunday Times Mephisto No {n}",
-                        url=url, printed={**(read.get("asPrinted") or {}), **kept_words} or None)
+        return built(path.name, n, day, g, laid, {**(read.get("asPrinted") or {}), **kept_words})
 
     def gate(laid, blank):
         return gale_read.gate_checked(gj.labels_cut(laid), blank, lengths, build, TOOL, lambda: gl.page_lays(blocks, lengths))

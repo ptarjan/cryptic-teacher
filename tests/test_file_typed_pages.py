@@ -1,0 +1,179 @@
+"""file_typed_pages: two readers' clues settled into one list, and what holds a typed Telegraph, Mephisto or Listener page."""
+import _path  # puts tools/ on sys.path
+
+import copy
+import json
+import tempfile
+from pathlib import Path
+from types import SimpleNamespace
+
+import file_held_copies as held
+import file_typed_pages as typed
+
+LIST = {"1-across": ("Well-known café, it's shut", "5"), "2-down": ("A nice day", "4")}
+
+
+def settled(*readings, **kw):
+    return typed.settled({f"m{i}": r for i, r in enumerate(readings)}, **kw)
+
+
+def test_two_like_readings_stand_and_a_stop_is_no_difference():
+    other = {**LIST, "1-across": ("Well known cafe, it’s shut!", "5")}
+    clues, by, alike, lines = settled(LIST, other)
+    assert not lines and clues == LIST and by["1-across"] == ["m0", "m1"] and alike == {"2-down"}
+
+
+def test_a_word_or_count_that_differs_is_held_unless_ours_is_one_of_them():
+    for other in (("An ice day", "4"), ("A nice day", "5"), ("A n{?}ce day", "4"), None):
+        second = {k: v for k, v in {**LIST, "2-down": other}.items() if v}
+        clues, _, _, lines = settled(LIST, second)
+        assert "2-down" not in clues and len(lines) == 1 and "A nice day" in lines[0], other
+        clues, by, _, lines = settled(LIST, second, own={"2-down": ("A nice day", "4")})
+        assert not lines and clues["2-down"] == LIST["2-down"] and by["2-down"] == ["m0"], other
+    assert settled(LIST, {**LIST, "2-down": ("An ice day", "4")}, own={"2-down": ("A nine day", "4")})[3]
+
+
+def test_our_page_lines_settle_two_readings_letter_for_letter():
+    page = [(10, 10, 200, 30, "2 Holding a mirror"), (10, 35, 200, 55, "up to nature (4)"), (300, 35, 500, 55, "9 Make up")]
+    assert typed.printed_in(page, "Holding a mirror up to nature") and not typed.printed_in(page, "Holding a mirror up to mature")
+    a, b = {"2-down": ("Holding a mirror up to nature", "4")}, {"2-down": ("Holding a mirror up to mature", "4")}
+    assert settled(a, b, prints=lambda t: typed.printed_in(page, t))[0] == a
+    assert settled(b, {"2-down": ("Holding a minor up to nature", "4")}, prints=lambda t: typed.printed_in(page, t))[3]
+
+
+def test_one_reader_is_held_unless_ours_bears_him_out_or_asked():
+    assert len(settled(LIST)[3]) == 2
+    assert not settled(LIST, own=LIST)[3] and not settled(LIST, one_reader=True)[3]
+
+
+ROWS = ["." * 9 if r % 2 == 0 else ".#" * 4 + "." for r in range(9)]
+
+
+def test_a_typed_grid_is_ours_or_two_readers():
+    off = ["#" + ROWS[0][1:], *ROWS[1:]]
+    assert typed.typed_grid(ROWS, {"a": ROWS, "b": off}) == (ROWS, None) and typed.typed_grid(ROWS, {}) == (ROWS, None)
+    assert "r1c1" in typed.typed_grid(ROWS, {"a": off, "b": off})[1]
+    assert typed.typed_grid(None, {"a": ROWS, "b": ROWS}) == (ROWS, None)
+    for grids in ({}, {"a": ROWS}, {"a": ROWS, "b": off}, {"a": off, "b": off}, {"a": ROWS[:8], "b": ROWS[:8]}):
+        assert typed.typed_grid(None, grids)[0] is None, grids
+
+
+def test_a_page_the_ledger_refuses_for_its_title_is_not_made():
+    assert typed.clues_refused({"refused": "no reading parses"}) and typed.clues_refused({"pending": "no grid: none fits"})
+    assert typed.clues_refused({"refused": "the clue list is the Quickie's", "cause": "quick-set"})
+    assert not typed.clues_refused({"refused": "its number is out of order with its day"})
+    assert typed.new_copy(None, {}, {})[2].startswith("gate: no ledger row")
+    assert "two days" in typed.new_copy(None, {"A/1": (), "A/2": ()}, {})[2]
+
+
+
+
+
+
+def mephisto(clues, reads):
+    built = []
+
+    def build(name, n, day, rows, laid, printed):
+        built.append((n, day.isoformat(), rows, printed))
+        return {"entries": [{"number": int(k.split("-")[0]), "direction": k.split("-")[1], "clue": {"text": t}}
+                            for k, (t, _, _) in laid.items()]}
+    gm = SimpleNamespace(built=build, wanted_of=lambda laid: "typed counts")
+    row = {"file": "GALE_X.pdf", "number": 7, "date": "1960-02-07"}
+    return typed.mephisto_puzzle(gm, row, clues, set(clues), lambda wanted: reads[wanted]), built
+
+
+def lights(rows):
+    import reconstruct_grid as rg
+    return {f"{n}-{d}": len(c) for (n, d), c in rg.light_cells(rows).items()}
+
+
+def test_a_mephisto_needs_every_light_and_count_and_may_take_its_bars_from_the_counts():
+    barred = ["....", ".r..", "....", "...."]
+    clues = {k: (f"Clue for {k}", str(n)) for k, n in lights(barred).items()}
+    (puzzle, why), built = mephisto(clues, {None: (barred, {}, None)})
+    assert not why and puzzle and built[0][:3] == (7, "1960-02-07", barred)
+    # bars misread, or no grid read: the typed counts set them, as the lists' own would
+    for first in ((["...."] * 4, {}, None), (None, None, "no 12x12 lattice")):
+        (puzzle, why), _ = mephisto(clues, {None: first, "typed counts": (barred, {}, None)})
+        assert puzzle and not why
+    light = next(iter(clues))
+    for bad in ({**clues, light: (clues[light][0], "3,9")}, {k: v for k, v in clues.items() if k != light}):
+        (puzzle, why), built = mephisto(bad, {None: (barred, {}, None), "typed counts": (None, None, "")})
+        assert puzzle is None and why.startswith("gate") and light in why and not built
+
+
+class Fgl:
+    """join() of a page whose grid has lights 1-across and 2-down, the clues laid as typed but for `change`."""
+    def __init__(self, change=lambda clues: clues, **verdict):
+        self.change, self.verdict = change, verdict
+        self.fa = SimpleNamespace(complete=lambda p, unclued: True)
+
+    order = staticmethod(str)
+
+    def join(self, reading, grids, reports, read_letters, **kw):
+        assert reports == []  # no answer is read
+        clues = self.change(copy.deepcopy(reading["clues"]))
+        return {"entries": [{"number": int(k[0]), "direction": k[2:], "clue": c} for k, c in clues.items()]}, self.verdict, None
+
+
+def listener(fgl, readers=2):
+    reading = typed.listener_reading({"number": 7, "preamble": "x", "alternatives": [1], "clues": {}}, LIST, set())
+    assert "alternatives" not in reading and "preamble" not in reading
+    return typed.listener_puzzle(fgl, reading, [], readers)
+
+
+def test_a_listener_loses_no_typed_clue_and_leaves_no_light_unread():
+    assert listener(Fgl())[2] is None
+    assert "no clue for 3-down" in listener(Fgl(lacks="grid: no clue for 3-down"))[2]
+    assert "3-down" in listener(Fgl(lambda c: {**c, "3-down": {"text": "", "missing": True}}))[2]
+    unclued = Fgl(lambda c: {**c, "3-down": {"missing": True}})  # printed with no clue: two readers' word, not one's
+    assert listener(unclued)[2] is None and "3-down" in listener(unclued, 1)[2]
+    assert "2-down" in listener(Fgl(lambda c: {k: v for k, v in c.items() if k != "2-down"}))[2]
+
+
+def test_a_linked_clue_keeps_the_group_our_reading_names():
+    own = {"9-across": {"text": "Two lights", "group": ["9-across", "12-across"]}, "12-across": {"text": "See 9"}}
+    got = typed.listener_reading({"clues": own}, {"9-across": ("Two lights.", None)}, set())["clues"]
+    assert got["9-across"]["group"] == ["9-across", "12-across"] and got["12-across"] == {"text": "See 9"}
+    assert "group" not in typed.listener_reading({"clues": own}, {"9-across": ("Too late", None)}, set())["clues"]["9-across"]
+
+
+def test_notes_and_the_preamble_two_readings_agree_on():
+    with tempfile.TemporaryDirectory() as tmp:
+        note = Path(tmp, "listener-7.note.txt")
+        note.write_text("Title: Holiday Task\nSetter: Altair\nPreamble: Each across light is\nthe name of a river.\n")
+        assert typed.note_of(note) == {"title": "Holiday Task", "setter": "Altair",
+                                       "preamble": "Each across light is the name of a river."}
+        note.write_text("title: X\npreamble: none\n")
+        assert typed.note_of(note) == {"title": "X"} and typed.note_of(Path(tmp, "no")) == {}
+    text = "Each across light is the name of a river."
+    assert typed.preamble_of(None, {"a": text, "b": text}) == (text, None)
+    assert typed.preamble_of(text, {"a": text}) == (text, None)
+    for notes in ({"a": text}, {"a": text, "b": "Every down light is the name of some lake or sea."}):
+        got, remark = typed.preamble_of(None, notes)
+        assert got is None and remark
+    prize = "Closing date first post Thursday. " + text
+    assert typed.preamble_of(None, {"a": prize, "b": prize})[0] is None
+
+
+def test_the_row_names_its_readers():
+    filed = {"entries": [{"number": 1, "direction": "across", "clue": {"text": "Typed words", "enumeration": "5"}}]}
+    copy_ = {"entries": [{"number": 1, "direction": "across", "clue": {"text": "Machine"}}]}
+    row = held.scan_rows("telegraph-1", copy_, filed, {"1-across": ["opus", "sonnet"]})["telegraph-1/1-across"]
+    assert row == ["Machine", "Typed words", "Scan reads: Typed words (5); typed off the page by opus and sonnet"]
+
+
+def test_readers_are_the_folders():
+    with tempfile.TemporaryDirectory() as tmp:
+        for model in ("opus", "sonnet"):
+            Path(tmp, model).mkdir()
+            Path(tmp, model, "listener-7.txt").write_text("A 1 x (1)")
+        Path(tmp, "opus", "listener-7.note.txt").write_text("title: x")
+        assert {k: sorted(v) for k, v in typed.readers_of(Path(tmp)).items()} == {"listener-7": ["opus", "sonnet"]}
+
+
+if __name__ == "__main__":
+    for name, fn in list(globals().items()):
+        if name.startswith("test_"):
+            fn()
+    print(json.dumps("ok"))

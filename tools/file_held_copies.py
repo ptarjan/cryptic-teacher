@@ -31,6 +31,8 @@ style apart), name the missing light and carry a count that fits it. The other c
 read's own steps, the right-edge refusal included; decide() must leave the typed words standing.
 
     python3 tools/file_held_copies.py --one-clue pairs.json --out one.jsonl [--file]
+
+Two readers' whole pages, and pages with no held copy (Mephisto and Listener too): tools/file_typed_pages.py.
 """
 import argparse
 import collections
@@ -168,24 +170,40 @@ def light_of(entry):
     return f"{entry['number']}-{entry['direction']}"
 
 
-def typed_copy(fa, copy_, clues):
-    """(the copy with the typed clues in place of the machine's, None), or (None, the gate they fail)."""
-    import quick_set_held
-    entries = {light_of(e): e for e in copy_["entries"]}
-    missing, extra = sorted(set(entries) - set(clues)), sorted(set(clues) - set(entries))
+def misfit(lengths, clues):
+    """The gate typed clues ({light: (text, count)}) fail on a grid's lights ({light: length}), or None."""
+    missing, extra = sorted(set(lengths) - set(clues)), sorted(set(clues) - set(lengths))
     if missing or extra:
-        return None, f"gate: numbers differ from the grid's: missing {missing}, extra {extra}"
+        return f"gate: numbers differ from the grid's: missing {missing}, extra {extra}"
     unread = sorted(k for k, (text, count) in clues.items() if "{" in text + str(count) or "}" in text or not text)
     if unread:
-        return None, f"held: unread letters in {unread}"
+        return f"held: unread letters in {unread}"
     wrong = sorted(k for k, (_, count) in clues.items()
-                   if not count or sum(map(int, re.findall(r"\d+", count))) != entries[k].get("length"))
+                   if not count or sum(map(int, re.findall(r"\d+", count))) != lengths[k])
     if wrong:
-        return None, f"gate: the count does not fit the light in {wrong}"
+        return f"gate: the count does not fit the light in {wrong}"
+    return None
+
+
+def odd_alike(text):
+    """The odd tokens of a clue two readers of the picture set alike ("135\u00b0", a pun's repeat): the print's own, its
+    asPrinted, not a machine's misread. A stray letter is never one."""
+    import ocr_clues
+    return list(dict.fromkeys(raw for raw, why in ocr_clues.suspect(text) if why != "a stray letter"))
+
+
+def typed_copy(fa, copy_, clues, alike=()):
+    """(the copy with the typed clues in place of the machine's, None), or (None, the gate they fail). `alike`: the lights
+    two readers typed letter for letter alike, whose odd tokens are the print's (odd_alike)."""
+    import quick_set_held
+    if why := misfit({light_of(e): e.get("length") for e in copy_["entries"]}, clues):
+        return None, why
     puzzle = copy.deepcopy(copy_)
     for e in puzzle["entries"]:
         text, count = clues[light_of(e)]
         e["clue"] = {"text": text, "enumeration": count}
+        if light_of(e) in alike and (odd := odd_alike(text)):
+            e["clue"]["asPrinted"] = odd
     if fa.concise_gale(fa.GALE_TELEGRAPH, quick_set_held.parsed_of(puzzle)):
         return None, "gate: the clue list is a Quick's"
     return puzzle, None
@@ -221,7 +239,6 @@ def one_clue(copy_, lines):
     """(the copy with its one missing clue typed, {its light}, None) from two readers' lines, or (None, None, why not)."""
     import dashes
     import enumeration
-    import ocr_clues
     import quotes
     missing = [e for e in copy_["entries"] if (e.get("clue") or {}).get("missing")]
     if len(missing) != 1:
@@ -245,8 +262,7 @@ def one_clue(copy_, lines):
         return None, None, "gate: the count does not fit the light"
     puzzle = copy.deepcopy(copy_)
     clue = {"text": quotes.straight(text), **counted}
-    # two readers of the picture set an odd token alike ("135\u00b0", a pun's repeat): the print's own, not a machine's misread
-    if odd := list(dict.fromkeys(raw for raw, why in ocr_clues.suspect(clue["text"]) if why != "a stray letter")):
+    if odd := odd_alike(clue["text"]):
         clue["asPrinted"] = odd
     next(e for e in puzzle["entries"] if light_of(e) == light)["clue"] = clue
     return puzzle, {light}, None
@@ -383,17 +399,37 @@ def dated_judge(fa, commit_of, ledger, pid, puzzle, found, held, dated, rows, fi
     return row
 
 
-def scan_rows(pid, copy_, filed):
+def scan_rows(pid, copy_, filed, by=None):
     """{"<id>/<light>": [the machine's text, the filed text, evidence]}: the source_clue_wrong rows of the clues `filed` (the
-    written puzzle) holds in other words than the machine's copy, which keep a reread from undoing them."""
+    written puzzle) holds in other words than the machine's copy, which keep a reread from undoing them. `by` ({light:
+    readers' names}) is named in the evidence."""
     machine = {light_of(e): (e.get("clue") or {}).get("text") or "" for e in copy_["entries"]}
     out = {}
     for e in filed["entries"]:
         clue, light = e.get("clue") or {}, light_of(e)
         if words(clue.get("text")) != words(machine.get(light)):
             count = f" ({clue['enumeration']})" if clue.get("enumeration") else ""
-            out[f"{pid}/{light}"] = [machine.get(light, ""), clue["text"], f"Scan reads: {clue['text']}{count}"]
+            out[f"{pid}/{light}"] = [machine.get(light, ""), clue["text"], f"Scan reads: {clue['text']}{count}"
+                                   + (f"; typed off the page by {' and '.join(by[light])}" if (by or {}).get(light) else "")]
     return out
+
+
+def file_judged(fa, commit_of, ledger, pid, copy_, puzzle, found, held, dated, rows, file, row, typed=True, by=None):
+    """Judge `puzzle` (the machine's copy `copy_` with typed clues in) into `row`, and with `file` write it and the
+    source_clue_wrong rows of its typed words (scan_rows), which are returned."""
+    import series as series_meta
+    import sharded_table
+    from fetch_puzzle import puzzle_path
+    row["edition"] = found[0]
+    if dated_judge(fa, commit_of, ledger, pid, puzzle, found, held, dated, rows, file, row, typed) is None:
+        row["result"] = "the page is being read: run again"
+    if row["result"] != "filed":
+        return {}
+    new = scan_rows(pid, copy_, json.loads(puzzle_path(series_meta.parse_id(pid)[0], copy_["number"]).read_text()), by)
+    if typed is not True:  # the other clues' changes are cached lines' mends, not words typed off the scan
+        new = {k: v for k, v in new.items() if k.split("/")[1] in typed}
+    sharded_table.update("source_clue_wrong", new)
+    return new
 
 
 def differing(copy_, clues):
@@ -410,8 +446,6 @@ def differing(copy_, clues):
 def file_typed(args, fa, commit_of):
     """Judge (and with --file write) the pages whose clues --typed folders hold."""
     import series as series_meta
-    import sharded_table
-    from fetch_puzzle import puzzle_path
     second = {p.stem: p for folder in args.second or () for p in sorted(folder.glob("*.txt"))}
     pairs = json.loads(args.one_clue.read_text(encoding="utf-8")) if args.one_clue else {}
     pages = {p.stem: p for folder in args.typed or () for p in sorted(folder.glob("*.txt"))} or dict.fromkeys(pairs)
@@ -454,17 +488,8 @@ def file_typed(args, fa, commit_of):
             if why:
                 row["result"] = why
                 continue
-            row["edition"] = found[pid][0]
-            if dated_judge(fa, commit_of, ledger, pid, puzzle, found[pid], held, dated, rows, args.file, row, typed) is None:
-                row["result"] = "the page is being read: run again"
-                continue
-            if row["result"] == "filed":
-                written = json.loads(puzzle_path(series, copy_["number"]).read_text())
-                new = scan_rows(pid, copy_, written)
-                if typed is not True:  # the other clues' changes are cached lines' mends, not words typed off the scan
-                    new = {k: v for k, v in new.items() if k.split("/")[1] in typed}
-                sharded_table.update("source_clue_wrong", new)
-                table.update(new)
+            table.update(file_judged(fa, commit_of, ledger, pid, copy_, puzzle, found[pid], held, dated, rows, args.file,
+                                     row, typed))
         except Exception as e:  # one bad page is a row, not the end of the run
             row["result"] = f"error: {type(e).__name__}: {e}"[:300]
     args.out.write_text("".join(json.dumps(r) + "\n" for r in rows.values()), encoding="utf-8")
