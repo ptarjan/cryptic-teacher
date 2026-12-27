@@ -58,10 +58,12 @@ from pathlib import Path
 import downloads
 import media_manifest
 import nation_anchors
+import page_push
 import scan_fetch
 
 #: What fetch_unit reaches besides this module (tests check it).
-MODULES = ("downloads", "local_config", "media_manifest", "nation_anchors", "scan_fetch")
+MODULES = ("desktop_busy", "desktop_hosts", "downloads", "local_config", "media_manifest", "nation_anchors", "page_push", "scan_fetch",
+           "tgrh_push")
 LISTING = "ids.json"
 VOLUMES = "volumes.json"
 LISTING_ROWS = 500
@@ -219,7 +221,9 @@ def fetch_unit(unit, root=None):
             log(f"{len(found)} bound volumes listed")
             return "fetched"
         if unit.get("volume"):
-            return lay_out_volume(root, unit["volume"], unit["year"])
+            got = lay_out_volume(root, unit["volume"], unit["year"])
+            page_push.push(log=log)
+            return got
         if unit.get("listing"):
             ids = scan_fetch.nation_ids()
             if not ids:
@@ -229,7 +233,9 @@ def fetch_unit(unit, root=None):
             scan_fetch.write(str(root / LISTING), json.dumps({"at": time.time(), "ids": sorted(set(ids) | set(old))}).encode())
             log(f"{len(ids)} issues listed")
             return "fetched"
-        return lay_out_day(root, unit["day"], unit["items"])
+        got = lay_out_day(root, unit["day"], unit["items"])
+        page_push.push(log=log)  # here, not in a thread: this process ends with its unit
+        return got
     except (urllib.error.URLError, OSError, ValueError, KeyError, TypeError, AttributeError, TimeoutError) as e:
         log(f"{unit['rel']}: {type(e).__name__}: {e}; left for the next run")
         return "outage" if down(e) else "failed"
@@ -340,25 +346,28 @@ def edition_dir(day):
 
 def lay_out(day, item, leaves, count, pad=NATION_PAD):
     """Write the edition dir of `day`: the leaves ({leaf: JPEG bytes}) of `item`, padded, in a hidden dir beside the
-    editions that is renamed in whole, its pages.json written last and the edition recorded (media_manifest). Returns it."""
+    editions that is renamed in whole, its pages.json written last and the edition recorded (media_manifest), and kept for
+    the gaming PC, whose reader reads only its own disk (page_push.stage; fetch_unit sends it). Returns it."""
     parent = Path(downloads.ARCHIVE_ORG) / EDITION_ITEM.format(day[:4])
     d = parent / day
     work = parent / f".nation-{day}"  # made here so its files get this folder's access entries, which a rename never adds
     shutil.rmtree(work, ignore_errors=True)
     tmp = work / day
     tmp.mkdir(parents=True)
-    pages = []
+    pages, files = [], {}
     for leaf, data in sorted(leaves.items()):
         jpeg, width, height = padded(data, pad)
-        (tmp / f"leaf_{leaf:04d}.jpg").write_bytes(jpeg)
+        files[f"leaf_{leaf:04d}.jpg"] = jpeg
         pages.append({"leaf": leaf, "width": width, "height": height, "file": item})
     url = f"https://archive.org/details/{item}/page/n{pages[0]['leaf']}/mode/1up"
-    (tmp / "pages.json").write_text(json.dumps({"item": parent.name, "edition": day, "date": day, "leaves": count,
-                                                "crossword_pages": pages, "source": item, "pad": pad, "url": url}, indent=1))
-    parent.mkdir(parents=True, exist_ok=True)
+    files["pages.json"] = json.dumps({"item": parent.name, "edition": day, "date": day, "leaves": count,
+                                      "crossword_pages": pages, "source": item, "pad": pad, "url": url}, indent=1).encode()
+    for name, body in files.items():
+        (tmp / name).write_bytes(body)
     move_dir(tmp, d)
     shutil.rmtree(work, ignore_errors=True)
     media_manifest.record_edition(d)
+    page_push.stage(parent.name, day, files, log=log)
     return d
 
 

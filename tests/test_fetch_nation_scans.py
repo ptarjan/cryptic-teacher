@@ -130,6 +130,24 @@ def test_padded_leaf_is_wider_and_as_tall():
     assert img.getpixel((img.width - 2, 30)) > 250 and img.getpixel((10, 30)) < 10
 
 
+def test_a_laid_out_issue_is_kept_for_the_gaming_pc_as_it_is_on_the_share():
+    from PIL import Image
+    buf = io.BytesIO()
+    Image.new("L", (40, 60), 200).save(buf, "JPEG")
+    held = {}
+    saved = fns.downloads.ARCHIVE_ORG, fns.media_manifest.record_edition, fns.page_push.stage
+    with tempfile.TemporaryDirectory() as t:
+        try:
+            fns.downloads.ARCHIVE_ORG = Path(t)
+            fns.media_manifest.record_edition = lambda d: None
+            fns.page_push.stage = lambda item, name, files, log=None: held.update({(item, name): files})
+            d = fns.lay_out("1947-02-01", "sim_nation_x", {29: buf.getvalue()}, 32)
+        finally:
+            fns.downloads.ARCHIVE_ORG, fns.media_manifest.record_edition, fns.page_push.stage = saved
+        assert held == {("NationScans1947", "1947-02-01"): {f.name: f.read_bytes() for f in d.iterdir()}}
+        assert set(held["NationScans1947", "1947-02-01"]) == {"leaf_0029.jpg", "pages.json"}
+
+
 def head(day, n=1):
     """A running head's text for ISO `day`, repeated n times."""
     d = datetime.date.fromisoformat(day)
