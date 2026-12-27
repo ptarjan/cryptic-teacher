@@ -40,12 +40,14 @@ L=[("unbroken",B,"",""),
 ("2 fixed tile",W,'Object.values(ring.pins).includes(idx)','false'),
 ("2 line or ring",W,'Object.keys(ring.pins).length ? lineHTML','false ? lineHTML')]
 k,n=map(int,sys.argv[1].split("/"))
-tests=[str(p) for p in sorted(pathlib.Path("tests").glob("test_*.js")) if any(w in p.read_text() for w in ("fake_dom","_app.js","_page.js"))]
+miss={"unbroken","1 scan","1 clear word","1 touchstart","1 not loaded","1 clue row","1 reset clock","1 enter in search","2 container order","2 flat","2 line rows","2 needs","2 re-deal"}
+L=[x for x in L if x[0] in miss]; assert len(L)==13
+tests=["tests/test_"+x+".js" for x in ("boot_wiring","formula_fill","anagram_line")]
 env={**os.environ,"CT_OWED":"0","CT_SMOKE_PART":"app"}
 def run(t):
     try: r=subprocess.run(["node",t],env=env,capture_output=True,text=True,timeout=240)
     except subprocess.TimeoutExpired: return t,"timeout",[]
-    return t,r.returncode,[l for l in (r.stdout+r.stderr).split("\n") if "FAIL" in l or "Error" in l][:2]
+    return t,r.returncode,[l for l in (r.stdout+r.stderr).split("\n") if "FAIL" in l or "Error" in l][:9]
 base=set()
 for i,(name,f,a,b) in enumerate(L):
     if i and i%n!=k: continue
@@ -53,8 +55,8 @@ for i,(name,f,a,b) in enumerate(L):
     if i:
         assert s.count(a)==1,(name,s.count(a)); p.write_text(s.replace(a,b))
     w=subprocess.run(["node","tools/web_build.js"],capture_output=True,text=True)
-    with cf.ThreadPoolExecutor(4) as x: res=[r for r in x.map(run,["tools/smoke_test.js"]+tests) if r[1]]
+    with cf.ThreadPoolExecutor(4) as x: res=[r for r in x.map(run,tests) if r[1]]
     p.write_text(s)
-    if not i: base={r[0] for r in res}; print("BASE",len(tests)+1,"tests; red unbroken:",res,flush=True); continue
+    if not i: base={r[0] for r in res}; print("BASE",len(tests),"tests; red unbroken:",res,flush=True); continue
     new=[r for r in res if r[0] not in base]
     print("BREAK",name,"|","web_build refuses it |" if w.returncode else "","RED" if new else "MISSED",[(t.split("/")[-1],l[:1]) for t,_,l in new][:4],len(new),flush=True)

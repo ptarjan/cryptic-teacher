@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        k: [0, 1, 2, 3, 4, 5, 6, 7]
+        k: [0, 1]
     steps:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/setup-full
@@ -20,5 +20,5 @@ jobs:
           node-version: "24"
           pip: numpy pillow pypdf opencv-python-headless setproctitle pyyaml
       - uses: ./.github/actions/corpus-index
-      - run: python3 tools/tmp_breaks.py ${{ matrix.k }}/8
+      - run: python3 tools/tmp_breaks.py ${{ matrix.k }}/2
         shell: bash .github/offline.sh {0}
