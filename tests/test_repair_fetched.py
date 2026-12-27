@@ -154,13 +154,15 @@ def entry(eid, num, direction, x, y, length, clue, solution, group=None):
 
 def write(series, number, date, entries):
     pid = f"{series}-{number}"
+    if series == "cryptic":  # prints no Sundays: the day count skips them
+        date += (date - base).days // 6 * DAY
     puzzle = {"id": pid, "number": number, "series": series,
               "name": f"Fixture {number}", "setter": "Nobody", "date": date.isoformat(),
               "dimensions": {"cols": 15, "rows": 15},
               "source": {"url": f"https://www.theguardian.com/crosswords/{series}/{number}"}, "entries": entries}
     fetcher.write_puzzle_file(puzzle_paths.PUZZLE_DIR / f"{pid}.json", puzzle)
 
-base = date(2020, 9, 13)
+base = date(2020, 9, 14)  # a Monday
 
 # 100 — nothing wrong with it. The control: every run below must leave it alone.
 write("cryptic", 100, base, [

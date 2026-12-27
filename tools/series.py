@@ -702,9 +702,9 @@ def prints_on(series, number, day):
 
 def is_special(series, number):
     """Whether `number` is one of `series`' one-off specials (`specialsFrom`),
-    outside its running sequence."""
+    outside its running sequence. A puzzle whose number is not known is not a special."""
     low = meta(series).get("specialsFrom")
-    return series in SERIES and low is not None and number >= low
+    return series in SERIES and low is not None and number is not None and number >= low
 
 
 def first_number(series):
