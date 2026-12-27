@@ -15,8 +15,111 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-27",
+  "check": "36 entries, 64 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "CHARGE",
+    "sure": 88,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "SKIER",
+    "sure": 97,
+    "flag": false
+   },
+   "5-across": {
+    "answer": "PLIANT",
+    "sure": 92,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "ALACRITY",
+    "sure": 95,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "NIL",
+    "sure": 94,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "CAROL",
+    "sure": 95,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "AFLOAT",
+    "sure": 98,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "UNTIE",
+    "sure": 90,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "SNACKBAR",
+    "sure": 97,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "NOBLE",
+    "sure": 98,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "DORMER",
+    "sure": 95,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "LIE",
+    "sure": 98,
+    "flag": false
+   },
+   "26-down": {
+    "answer": "PALACE",
+    "sure": 96,
+    "flag": false
+   },
+   "27-down": {
+    "answer": "DESERT",
+    "sure": 95,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "CHILD",
+    "sure": 96,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "APPENDAGE",
+    "sure": 97,
+    "flag": false
+   },
+   "30-down": {
+    "answer": "PANDA",
+    "sure": 98,
+    "flag": false
+   },
+   "33-across": {
+    "answer": "INITIATE",
+    "sure": 95,
+    "flag": false
+   },
+   "34-across": {
+    "answer": "RUDDER",
+    "sure": 82,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +132,62 @@
    "clue": {
     "text": "Come about as about to become sluggish",
     "enumeration": "8"
+   },
+   "solution": "COMATOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sluggish",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 5,
+       "pick": 1,
+       "note": "about can mean surrounding, so one piece stands on both sides of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Come",
+       "at": 0
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 14,
+         "pick": 2,
+         "note": "about can mean here and there, so the letters on either side of it are scattered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "as",
+         "at": 11
+        },
+        {
+         "words": "to",
+         "at": 20
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is on the point of turning lazy.",
+     "walkthrough": "The clue prints 'about' twice and each does a different job: one surrounds, the other scatters the two small words beside it.",
+     "definitionFit": "Someone in a stupor or deep torpor is extremely slow and drowsy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -42,6 +201,35 @@
    "clue": {
     "text": "If this is too large then someone is rushing you",
     "enumeration": "6"
+   },
+   "solution": "CHARGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If this is too large then someone is rushing you",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "If this is too large then someone is rushing you",
+       "at": 0,
+       "note": "rushing is old slang for making someone pay too much, as well as running at them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something very big is bearing down on you in a hurry.",
+     "walkthrough": "To 'rush' a customer is dated British slang for fleecing them, so the thing that is too large is a price.",
+     "definitionFit": "It is the sum asked for goods or a service, and an excessive one means you are being fleeced."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rushing"
+    }
    }
   },
   {
@@ -55,6 +243,41 @@
    "clue": {
     "text": "Some may turn it, but many go fishing",
     "enumeration": "6"
+   },
+   "solution": "MANGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some may turn it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "many",
+       "at": 22,
+       "gives": "M",
+       "note": "M is the Roman numeral for a thousand, used for a large number"
+      },
+      {
+       "words": "go fishing",
+       "at": 27,
+       "gives": "ANGLE",
+       "note": "to angle is to fish with rod and line"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A few people will have a go at turning, while most are off to the river.",
+     "walkthrough": "This is the hand-cranked machine with rollers, once found in most British homes, for squeezing water out of washing.",
+     "definitionFit": "The old laundry wringer was worked by turning a handle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
    }
   },
   {
@@ -68,6 +291,40 @@
    "clue": {
     "text": "A change of state to savour",
     "enumeration": "5"
+   },
+   "solution": "TASTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "savour",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "A change of",
+       "at": 0,
+       "note": "a change of something means it is altered, so the letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "state",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is pleasant to enjoy a new condition of life.",
+     "walkthrough": "'Change of state' sounds like ice turning to water, but 'state' is only a set of letters.",
+     "definitionFit": "To savour food is to sample its flavour, especially with enjoyment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "state"
+    }
    }
   },
   {
@@ -81,6 +338,31 @@
    "clue": {
     "text": "A high hit that falls covered in snow?",
     "enumeration": "5"
+   },
+   "solution": "SKIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A high hit",
+      "at": 0,
+      "meaning": "in cricket, a ball struck steeply up into the air"
+     },
+     {
+      "text": "that falls covered in snow?",
+      "at": 11,
+      "meaning": "a person on a winter slope who tumbles ends up white all over"
+     }
+    ],
+    "explanation": {
+     "surface": "A ball struck high into the air comes down through a snowstorm.",
+     "walkthrough": "It reads as one event, a ball dropping through snow. Cut after 'hit': cricket on one side, winter sport on the other.",
+     "definitionFit": "Cricketers use the word for a ball lofted towards the clouds, and a winter sportsman who tumbles gets covered in snow."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hit"
+    }
    }
   },
   {
@@ -94,6 +376,35 @@
    "clue": {
     "text": "Liable to follow anyone else's bent?",
     "enumeration": "6"
+   },
+   "solution": "PLIANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Liable to follow anyone else's bent?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Liable to follow anyone else's bent?",
+       "at": 0,
+       "note": "a bent is an inclination, but it is also something curved; think of a person easily curved to another's will"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is apt to take up other people's hobbies and leanings.",
+     "walkthrough": "'Bent' does double service: a person's leaning, and the shape of something flexible.",
+     "definitionFit": "A person who yields easily to influence is bent by others, as a supple twig is."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bent"
+    }
    }
   },
   {
@@ -113,6 +424,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LOSTCAUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ale scouts in hopeless form",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in hopeless form",
+       "at": 11,
+       "note": "if the form is hopeless, the present arrangement of the letters is a mess to be sorted out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ale scouts",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "People sent out to look for beer are having no luck at all.",
+     "walkthrough": "The whole clue doubles as the definition: a search for beer that has no hope. Beer was scarce in Britain just after the war.",
+     "definitionFit": "A search for beer with no hope of success is an undertaking bound to fail."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "form"
+    }
    }
   },
   {
@@ -126,6 +473,34 @@
    "clue": {
     "text": "The zealous fellow does things with it",
     "enumeration": "8"
+   },
+   "solution": "ALACRITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The zealous fellow does things with it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The zealous fellow does things with it",
+       "at": 0,
+       "note": "it is not a tool but a manner: ask how a keen person sets about a task"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A keen man has some gadget that he uses for everything.",
+     "walkthrough": "'With it' suggests an implement; what is wanted is the quality shown in the doing.",
+     "definitionFit": "A keen person acts with cheerful readiness and speed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "it"
+    }
    }
   },
   {
@@ -139,6 +514,46 @@
    "clue": {
     "text": "Summed up to lofty little 11 down",
     "enumeration": "8"
+   },
+   "solution": "TOTALLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Summed up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to",
+       "at": 10,
+       "gives": "TO"
+      },
+      {
+       "words": "lofty",
+       "at": 13,
+       "gives": "TALL",
+       "note": "tall and lofty both mean high"
+      },
+      {
+       "words": "little 11 down",
+       "at": 19,
+       "gives": "ED",
+       "note": "the answer to 11 down is a newspaper job, and little asks for its short form, ED"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gave a brief account to a haughty junior.",
+     "walkthrough": "'Summed up' looks like a brief account, but it is plain arithmetic. 'Little' asks for an abbreviation.",
+     "definitionFit": "Adding figures together to reach a final amount is summing them up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Summed"
+    }
    }
   },
   {
@@ -152,6 +567,41 @@
    "clue": {
     "text": "\"Stoic nag\" (anag.) (not worrying about a heaven for horses)",
     "enumeration": "8"
+   },
+   "solution": "AGNOSTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not worrying about a heaven for horses",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 13,
+       "note": "the standard crossword shorthand for anagram, printed openly to say the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Stoic nag",
+       "at": 1
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A long-suffering old horse has no concern for the afterlife.",
+     "walkthrough": "The setter labels the anagram openly, and the bracketed definition carries on the picture of the horse.",
+     "definitionFit": "Someone who holds that nothing can be known of God or an afterlife would not fret over paradise, equine or otherwise."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "nag"
+    }
    }
   },
   {
@@ -165,6 +615,52 @@
    "clue": {
     "text": "Inclined like part of a lantern",
     "enumeration": "6"
+   },
+   "solution": "ASLANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inclined",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "like",
+       "at": 9,
+       "gives": "AS",
+       "note": "as and like both introduce a comparison"
+      },
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "part of a",
+         "at": 14,
+         "note": "only a portion of what comes next is wanted, a run of neighbouring letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lantern",
+         "at": 24,
+         "gives": "LANT"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something leans at an angle, as one panel of a lamp does.",
+     "walkthrough": "'Like part of a lantern' reads as one comparison; 'like' has to be taken separately.",
+     "definitionFit": "Something sloping or tilted to one side is inclined."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "like"
+    }
    }
   },
   {
@@ -178,6 +674,57 @@
    "clue": {
     "text": "When popular passions surge he must take note of the rising tide, or finish",
     "enumeration": "6"
+   },
+   "solution": "EDITOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When popular passions surge he must take note of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "finish",
+       "at": 69,
+       "note": "to finish is to come last, so this piece goes at the end"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rising",
+         "at": 53,
+         "note": "in a down entry, rising means going up, so what it points at is read from the bottom"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tide",
+         "at": 60
+        }
+       ]
+      },
+      {
+       "words": "or",
+       "at": 66
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man must heed the swell of public feeling or be done for.",
+     "walkthrough": "The sea picture runs right through the clue, and the closing threat, 'or finish', is also a direction on where to put a piece.",
+     "definitionFit": "The person in charge of a newspaper has to heed strong public feeling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "tide"
+    }
    }
   },
   {
@@ -197,6 +744,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "GOLDENROD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the garden",
+      "at": 15,
+      "note": "this only says where the thing is found, leaving the solver to supply 'a plant'"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Valuable",
+       "at": 0,
+       "gives": "GOLDEN",
+       "note": "golden can mean precious, as in a golden opportunity"
+      },
+      {
+       "words": "stake",
+       "at": 9,
+       "gives": "ROD",
+       "note": "a rod is a straight stick or pole, as a stake is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A costly post is holding something up among the flower beds.",
+     "walkthrough": "The definition is a loose one of its time: it tells you where to look, not what the thing is.",
+     "definitionFit": "It is a tall plant with yellow flower heads, commonly grown in borders."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stake"
+    }
    }
   },
   {
@@ -210,6 +793,35 @@
    "clue": {
     "text": "It marks an uneventful return, often",
     "enumeration": "3"
+   },
+   "solution": "NIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It marks an uneventful return, often",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It marks an uneventful return, often",
+       "at": 0,
+       "note": "a return can be an official form sent back with figures on it; ask what is entered when there is nothing to report"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's homecoming passes off quietly, as it usually does.",
+     "walkthrough": "'Return' suggests a journey home; it is a form sent in to an office, on which there may be nothing to declare.",
+     "definitionFit": "An official form with nothing to report is filled in with this word for zero."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "return"
+    }
    }
   },
   {
@@ -223,6 +835,35 @@
    "clue": {
     "text": "Waits for it!",
     "enumeration": "5"
+   },
+   "solution": "CAROL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Waits for it!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Waits for it!",
+       "at": 0,
+       "note": "waits is a noun here: the old name for bands of street singers who went round at Christmas"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient person bides their time until something comes.",
+     "walkthrough": "'Waits' looks like a verb. The waits were Christmas street musicians, and the clue asks what they are there for.",
+     "definitionFit": "Christmas street singers, once called waits, went from door to door to perform one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Waits"
+    }
    }
   },
   {
@@ -236,6 +877,42 @@
    "clue": {
     "text": "Help to fashion this girl",
     "enumeration": "3"
+   },
+   "solution": "IDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this girl",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to fashion",
+       "at": 5,
+       "note": "to fashion is to mould or shape, so the letters are worked into a new form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Help",
+       "at": 0,
+       "gives": "AID",
+       "note": "aid is help or assistance"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked to lend a hand in shaping a young woman's character.",
+     "walkthrough": "The letters to be reworked are not printed: a short synonym has to be found first.",
+     "definitionFit": "It is a woman's given name, as in the Gilbert and Sullivan princess."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fashion"
+    }
    }
   },
   {
@@ -249,6 +926,35 @@
    "clue": {
     "text": "After a good grounding one is no longer this",
     "enumeration": "6"
+   },
+   "solution": "AFLOAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "After a good grounding one is no longer this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "After a good grounding one is no longer this",
+       "at": 0,
+       "note": "a grounding can be basic teaching, but it is also what happens to a ship that runs onto the bottom"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sound early teaching leaves a pupil changed for the better.",
+     "walkthrough": "'Grounding' suggests a solid education; here a vessel has run aground.",
+     "definitionFit": "A ship stuck fast on the sea bed has stopped floating."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "grounding"
+    }
    }
   },
   {
@@ -262,6 +968,36 @@
    "clue": {
     "text": "Bird in the picnic hamper?",
     "enumeration": "9"
+   },
+   "solution": "FIELDFARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "FIELD FARE",
+     "parts": [
+      {
+       "words": "in the picnic hamper?",
+       "at": 5,
+       "note": "what is packed in the basket is food to be eaten outdoors in a meadow"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird has got in among the sandwiches.",
+     "walkthrough": "The question mark signals the pun: the bird's name splits into two words that describe a picnic.",
+     "definitionFit": "It is a large, grey-headed thrush that winters in Britain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "hamper"
+    }
    }
   },
   {
@@ -275,6 +1011,42 @@
    "clue": {
     "text": "A real do gone wrong",
     "enumeration": "6"
+   },
+   "solution": "ORDEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A real do gone wrong",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "gone wrong",
+       "at": 10,
+       "note": "something that has gone wrong is out of order, so the letters need putting right"
+      }
+     ],
+     "parts": [
+      {
+       "words": "real do",
+       "at": 2
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A splendid party has turned into a disaster.",
+     "walkthrough": "The whole clue serves as the definition too. A 'do' is British slang for a party.",
+     "definitionFit": "A party that turned out badly would be a painful experience to sit through."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "do"
+    }
    }
   },
   {
@@ -288,6 +1060,35 @@
    "clue": {
     "text": "Loose instruction",
     "enumeration": "5"
+   },
+   "solution": "UNTIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Loose instruction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Loose instruction",
+       "at": 0,
+       "note": "loose is not vague here: it is a verb meaning set free, and the whole is an order to do that to a knot"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has given a vague and careless order.",
+     "walkthrough": "'Loose' looks like an adjective meaning vague; the instruction is one for making something loose.",
+     "definitionFit": "It is the command you would give to have a knot or a lace undone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Loose"
+    }
    }
   },
   {
@@ -307,6 +1108,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SNACKBAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where one finds counter operations without any cover rather feeding",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where one finds counter operations without any cover rather feeding",
+       "at": 0,
+       "note": "the counter is one that food is served over, and a cover is a place laid at a table, which nobody gets here"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Troops launch a counter-attack with no protection from enemy fire.",
+     "walkthrough": "'Counter operations' and 'cover' sound military; both belong to catering, where a cover is a place setting.",
+     "definitionFit": "It is a place for a light meal eaten at the counter, with no table laid."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cover"
+    }
    }
   },
   {
@@ -320,6 +1150,41 @@
    "clue": {
     "text": "Corrugated sailor cut short",
     "enumeration": "8"
+   },
+   "solution": "ABRIDGED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cut short",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "sailor",
+       "at": 11,
+       "gives": "AB",
+       "note": "AB is the abbreviation for able-bodied seaman"
+      },
+      {
+       "words": "Corrugated",
+       "at": 0,
+       "gives": "RIDGED",
+       "note": "corrugated iron has a surface of ridges and furrows"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wrinkled seaman was interrupted in mid-sentence.",
+     "walkthrough": "'Cut short' looks like what happened to the sailor; it is the definition, and applies to a book.",
+     "definitionFit": "A book that has been condensed has had its text trimmed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "short"
+    }
    }
   },
   {
@@ -333,6 +1198,35 @@
    "clue": {
     "text": "This was no base coin",
     "enumeration": "5"
+   },
+   "solution": "NOBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This was no base coin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This was no base coin",
+       "at": 0,
+       "note": "base coin is counterfeit or low-grade money, and base also means morally low; the opposite of that is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The piece of money in question was perfectly genuine.",
+     "walkthrough": "An old English gold coin shares its name with the word for high-minded, the opposite of 'base'.",
+     "definitionFit": "The old English gold coin worth six shillings and eightpence was good metal, and its name means the reverse of ignominious."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "base"
+    }
    }
   },
   {
@@ -346,6 +1240,34 @@
    "clue": {
     "text": "The house is 10 across by this window",
     "enumeration": "6"
+   },
+   "solution": "DORMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The house is 10 across by this window",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The house is 10 across by this window",
+       "at": 0,
+       "note": "10 across means sloping, and the part of a house that slopes is its roof, so think of a window set there"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A building leans over beside one of its windows.",
+     "walkthrough": "The answer to 10 across has to be read into the clue; it describes the roof, not a house falling over.",
+     "definitionFit": "This kind of window stands upright from a sloping roof, where the house is on the slant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "house"
+    }
    }
   },
   {
@@ -359,6 +1281,40 @@
    "clue": {
     "text": "An honour in any member",
     "enumeration": "3"
+   },
+   "solution": "MBE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An honour",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "in says that what is wanted lies within the text that follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "any member",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Every person who belongs is a source of pride.",
+     "walkthrough": "The honour is a British one, awarded by the monarch and written with three initials after the name.",
+     "definitionFit": "It is the abbreviation for Member of the Order of the British Empire, a British award."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "member"
+    }
    }
   },
   {
@@ -372,6 +1328,35 @@
    "clue": {
     "text": "On a frosty day the golfer says it's only a white one!",
     "enumeration": "3"
+   },
+   "solution": "LIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "On a frosty day the golfer says it's only a white one!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "On a frosty day the golfer says it's only a white one!",
+       "at": 0,
+       "note": "a white one is a harmless fib, and on a frosty course it is also how the golfer's ball rests on the ground"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A golfer out in the cold makes light of a small untruth.",
+     "walkthrough": "In golf the word is used for the position in which the ball has come to rest; frost would whiten it.",
+     "definitionFit": "A harmless fib is called white, and so would be the spot where a golf ball settles on frosted grass."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "white"
+    }
    }
   },
   {
@@ -385,6 +1370,35 @@
    "clue": {
     "text": "Most children have seen this building his shoes",
     "enumeration": "6"
+   },
+   "solution": "PALACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Most children have seen this building his shoes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Most children have seen this building his shoes",
+       "at": 0,
+       "note": "cut the wanted word after its second letter: the first part is a father, the second is what he does to his shoes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Youngsters have watched something put together a pair of shoes.",
+     "walkthrough": "The clue is read twice: 'this building' says what the word is, and 'this ... his shoes' uses the same word split in two.",
+     "definitionFit": "It is a royal residence, and split in two it is a father fastening his footwear, a sight most children know."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "building"
+    }
    }
   },
   {
@@ -398,6 +1412,35 @@
    "clue": {
     "text": "One can get trees from it only after beheading it",
     "enumeration": "6"
+   },
+   "solution": "DESERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One can get trees from it only after beheading it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One can get trees from it only after beheading it",
+       "at": 0,
+       "note": "take the first letter off the wanted word and the other five can be rearranged to spell 'trees'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something yields timber only once its top has been chopped off.",
+     "walkthrough": "'It' is the wanted word itself, and beheading removes its first letter. The place it names has hardly any trees of its own.",
+     "definitionFit": "It is an arid waste where trees do not grow, though its last five letters can be shuffled into them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "beheading"
+    }
    }
   },
   {
@@ -411,6 +1454,31 @@
    "clue": {
     "text": "A minor cause of family life",
     "enumeration": "5"
+   },
+   "solution": "CHILD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A minor",
+      "at": 0,
+      "meaning": "a minor is a person under full legal age"
+     },
+     {
+      "text": "cause of family life",
+      "at": 8,
+      "meaning": "the arrival of a baby is what turns a couple into a family"
+     }
+    ],
+    "explanation": {
+     "surface": "Something of small importance lies behind life at home.",
+     "walkthrough": "'Minor' looks like an adjective, unimportant, attached to 'cause'; it is a noun.",
+     "definitionFit": "Someone under age is a minor, and having a son or daughter is what starts a family."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "minor"
+    }
    }
   },
   {
@@ -424,6 +1492,35 @@
    "clue": {
     "text": "Instruction at the tail-end of some application form?",
     "enumeration": "9"
+   },
+   "solution": "APPENDAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Instruction at the tail-end of some application form?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Instruction at the tail-end of some application form?",
+       "at": 0,
+       "note": "divide the word in two and it orders you to add, at the bottom, how old you are; whole, it is something attached at the end, like a tail"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A form asks the applicant for one last thing at the foot of the page.",
+     "walkthrough": "The clue is read twice: as the order a form might give, and as a hint at something like a tail.",
+     "definitionFit": "A tail is an attached part, and split in two the word tells an applicant to add how many years old they are."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tail-end"
+    }
    }
   },
   {
@@ -437,6 +1534,32 @@
    "clue": {
     "text": "Racoon-like animal",
     "enumeration": "5"
+   },
+   "solution": "PANDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Racoon-like animal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Racoon-like animal",
+       "at": 0,
+       "note": "a plain description with no trick: think of an Asian animal with dark patches round its eyes, as a racoon has"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This one is a straight definition, with no wordplay. The red species in particular was long classed with the racoons.",
+     "definitionFit": "The red species of the Himalayas has a ringed tail and masked face, and was once put in the racoon family."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -450,6 +1573,53 @@
    "clue": {
     "text": "Turn pertinent part to mineral",
     "enumeration": "5"
+   },
+   "solution": "NITRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mineral",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Turn",
+       "at": 0,
+       "note": "to turn something is to make it face the other way, so the letters run backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "part",
+         "at": 15,
+         "note": "only a portion of the neighbouring word is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pertinent",
+         "at": 5,
+         "gives": "ERTIN"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to give their attention to a relevant piece of rock.",
+     "walkthrough": "Two instructions work together here, one to take a portion and one to turn it round.",
+     "definitionFit": "It is saltpetre, or potassium nitrate, which occurs naturally as a crust on rocks and soil."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Turn"
+    }
    }
   },
   {
@@ -463,6 +1633,41 @@
    "clue": {
     "text": "He might ask for a fish",
     "enumeration": "6"
+   },
+   "solution": "BEGGAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He might ask for a fish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "ask for",
+       "at": 9,
+       "gives": "BEG",
+       "note": "to beg is to plead for something"
+      },
+      {
+       "words": "a fish",
+       "at": 17,
+       "gives": "GAR",
+       "note": "a gar is a long, thin fish with a beak-like snout"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A man at the fish counter may want something for his supper.",
+     "walkthrough": "The whole clue describes the person, while its last words also supply the letters.",
+     "definitionFit": "A person who lives by asking others for food or money could well plead for a fish."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -476,6 +1681,34 @@
    "clue": {
     "text": "To do so is the starter's job",
     "enumeration": "8"
+   },
+   "solution": "INITIATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To do so is the starter's job",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "To do so is the starter's job",
+       "at": 0,
+       "note": "a starter is someone who sets a race going, so ask what it means to set something going"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The official with the pistol has a duty at the race.",
+     "walkthrough": "No trick with letters: the clue describes the action through the person whose work it is.",
+     "definitionFit": "Getting something under way, as a race official does, is to begin or launch it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "starter's"
+    }
    }
   },
   {
@@ -489,6 +1722,35 @@
    "clue": {
     "text": "When 16 across it's your keeper of course",
     "enumeration": "6"
+   },
+   "solution": "RUDDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When 16 across it's your keeper of course",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "When 16 across it's your keeper of course",
+       "at": 0,
+       "note": "of course is not 'naturally' here: it is a keeper of the course, the line a vessel steers when on the water"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is naturally looking after you.",
+     "walkthrough": "'Of course' looks like a throwaway phrase; read it as 'of the course' that a boat is holding.",
+     "definitionFit": "On the water, this hinged blade at the stern steers the boat and so holds its direction."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
    }
   },
   {
@@ -502,6 +1764,13 @@
    "clue": {
     "text": "Quarters almost filled by men without morals",
     "enumeration": "8"
+   },
+   "solution": "BASEMENT",
+   "annotationWithheld": {
+    "why": "Quarters almost filled by men without morals: BASE + MEN gives 'men without morals', but no clue word supplies the final T of BASEMENT; 'almost filled' only hints that a letter is left over, and no scan is available to check the wording",
+    "clue": "Quarters almost filled by men without morals",
+    "answer": "BASEMENT",
+    "recheck": "the page image is kept at home and that run could not open it"
    }
   }
  ]
