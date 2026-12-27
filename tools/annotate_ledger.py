@@ -155,8 +155,9 @@ RATE_ROWS = 6         # recent rows averaged for the cause's $/h (never fewer th
 CODE_PATHS = ["tools/annotate*", "tools/validate_annotations.py", "tools/validate_*.py", ":(exclude)tools/validate_scope.py", "tools/puzzle_worker.sh",
               "tools/clue_bag.py", "tools/annotate_prompt.md", "tools/annotate_bag_prompt.md",
               # the modules an annotate run's checks and apply step import: a fix there is
-              # an annotate fix (wordplay.py holds the "does not give the answer" refusal)
-              "tools/wordplay.py", "tools/apply_annotations.py", "tools/annotation.py",
+              # an annotate fix (wordplay_check.py holds the "does not give the answer" refusal)
+              "tools/wordplay.py", "tools/wordplay_parse.py", "tools/wordplay_values.py", "tools/wordplay_check.py",
+              "tools/apply_annotations.py", "tools/annotation.py",
               "tools/clue_types.py", "tools/corroborate.py", "tools/definitions.py",
               "tools/groups.py", "tools/find_answer_leaks.py", "tools/find_renarration.py",
               "tools/hidden_mechanical.py", "tools/tree_normalize.py", "tools/code_checks.py"]

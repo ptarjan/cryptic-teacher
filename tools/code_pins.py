@@ -87,4 +87,10 @@ STANDS = {
     # or clues-only records refused, or let through, alike (text, flags and lights). So no read or join changes.
     "dba47795896edfe7": "5b0b56b6bee1920d",  # the readKey: laptop_ocr.read_key, warm_first
     "8fba61314770d317": "6833f0c474f8f20e",  # file_gale_listener's join_key
+    # wordplay's parser, letter values and answer check moved to wordplay_parse, wordplay_values and wordplay_check: the
+    # same definitions under other modules' names, 99 of those either key covers. With the module names left out
+    # (code_reach.named_code) both keys' code is equal before and after. The old module against the new on 2,000 hinted
+    # puzzles of all 27 papers: identical trees, letters and refusals. So no read or join changes.
+    "baf6a4f910513b9c": "5b0b56b6bee1920d",  # the readKey: laptop_ocr.read_key, warm_first
+    "4fa46d3f6036ba96": "6833f0c474f8f20e",  # file_gale_listener's join_key
 }

@@ -89,6 +89,7 @@ code_reach.text_key, puzzle_io.read_puzzle_view = real_key, real_view
 
 # The real maps: the view's code is out of their keys. wordplay.py is reached only through view_puzzle, so
 # none of it may be in a row's key, nor any annotation definition view_puzzle alone reaches.
+WORDPLAY = ("wordplay", "wordplay_parse", "wordplay_values", "wordplay_check")
 for module, fn in sorted(row_cache.VIEWED - {("row_cache", "parse")}):
     roots = {fn}
     opaque = row_cache.opaque_for(module, roots)
@@ -97,7 +98,7 @@ for module, fn in sorted(row_cache.VIEWED - {("row_cache", "parse")}):
     # The integrity checks walk an annotation's tree themselves, with the one helper that reads an op's parts.
     direct = ["parts_of"] if module == "puzzle_integrity" else []
     check(f"{module}.{fn}: no wordplay definition but those it calls itself in the key",
-          sorted(n for m, n in reach if m == "wordplay"), direct)
+          sorted(n for m, n in reach if m in WORDPLAY), direct)
     check(f"{module}.{fn}: annotation.view is not in the key", ("annotation", "view") in reach, False)
 
 # The digest of a real puzzle is the same in processes of different hash seeds (sets, dicts of sets).

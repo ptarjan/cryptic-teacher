@@ -81,7 +81,7 @@ BLOG_SIDECAR = re.compile(r"puzzles/[^/]+/[0-9]{4}/[^/]+\.blog")
 NOT_GLOBAL = ("docs/", "tools/data/blog_facts/")
 #: Data the stored entry itself is checked against (see the docstring).
 PER_ENTRY = {"tools/data/lexicons/indicators.json"}
-#: A table keyed "puzzle id/entry id": wordplay.slipped_run reads it, but a
+#: A table keyed "puzzle id/entry id": wordplay_values.slipped_run reads it, but a
 #: page's key holds its own puzzle's rows (page_reuse.setter_rows), so a
 #: row filed for another puzzle (a burn commit, ~10 a day) re-renders nothing.
 PER_PUZZLE = {"tools/data/setter_error.json"}
