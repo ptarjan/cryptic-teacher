@@ -1,6 +1,7 @@
 """grid_verdict.screen_spec: a barred book's list is not held to the blocked 15x15 totals, a blocked one still is, and a
 barred book is never held clues-only as a 15x15. acquire_book.settle_barred: such a book's list is filed with the grid
 its printed answers settle, and with none when they settle none (plain script, no pytest)."""
+import json
 import random
 import sys
 import tempfile
@@ -12,6 +13,7 @@ import acquire_book
 import clues_only
 import grid_verdict
 import puzzle_io
+import puzzle_paths
 import reconstruct_grid
 from _check import quiet_want_got_args as check, fails
 
@@ -56,9 +58,24 @@ def filed(text, write=True):
     rows = {8: {"book_number": 8, "status": "clues-only-refused"}}
     with tempfile.TemporaryDirectory() as tmp:
         n = acquire_book.settle_barred(Namespace(identifier=BOOK, file=write), [job], rows, text, Path(tmp))
-        got = list(Path(tmp).iterdir())
+        got = list(Path(tmp).glob("book-*.json"))
         return n, rows[8], puzzle_io.read_puzzle_file(got[0]) if got else None
 
+
+# The sizes are the series' filed barred grids'; here two of a corpus of this test's own, and a blocked one.
+corpus = puzzle_paths.PUZZLE_DIR
+with tempfile.TemporaryDirectory() as tmp:
+    puzzle_paths.PUZZLE_DIR = Path(tmp)
+    (Path(tmp) / "listener" / "1990").mkdir(parents=True)
+    for number, cols, rows, barred in ((1, 13, 11, True), (2, 12, 12, True), (3, 15, 15, False), (4, 12, 12, True)):
+        held = {"id": f"listener-{number}", "dimensions": {"cols": cols, "rows": rows}, "entries": [],
+                **({"bars": ["." * cols] * rows} if barred else {})}
+        (Path(tmp) / "listener" / "1990" / f"listener-{number}.json").write_text(json.dumps(held))
+    sizes = acquire_book.barred_sizes(BOOK)
+    check("the sizes tried are those of the series' barred grids", [(12, 12), (13, 11)], sizes)
+    check("a book of no known series has none", [], acquire_book.barred_sizes("heraldcrosswordb0000calu"))
+puzzle_paths.PUZZLE_DIR = corpus
+acquire_book.barred_sizes = lambda _identifier: sizes
 
 n, row, puzzle = filed(key())
 check("a list its key settles is filed", (1, "barred-settled", "filed unsolved", None),
@@ -76,5 +93,8 @@ check("a key short of a fifth of the answers files nothing", (0, "clues-only-ref
       (n, row["status"], puzzle, row["barred_grid"].startswith(("several", "stopped"))))
 n, row, puzzle = filed("no answers here")
 check("a book with no key files nothing", (0, "clues-only-refused", None), (n, row["status"], puzzle))
+acquire_book.barred_sizes = lambda _identifier: []
+n, row, puzzle = filed(key())
+check("nor does one whose sizes nobody knows", (0, "clues-only-refused", None), (n, row["status"], puzzle))
 
 sys.exit(1 if fails else 0)
