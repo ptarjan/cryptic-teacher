@@ -450,7 +450,8 @@ def heads(lines):
     unless each side numbers HEADLESS_RUN clues in order."""
     def mark(word):
         return next((i for i, line in enumerate(lines)
-                     if (m := HEADING_RE.match(line)) and clue_text.direction(m.group(2)) == word), None)
+                     if (m := HEADING_RE.match(line)) and clue_text.direction(m.group(2)) == word
+                     and not wrapped_direction(lines, i, m)), None)
     across, down = mark("across"), mark("down")
     if across is not None and down is not None:
         return lines
@@ -712,7 +713,27 @@ def chosen(ocr, title=""):
 #: 19") where OCR set it on the last clue's own line, after its count, so the line-start rule above never sees it: read on, it
 #: is one more down clue with no number, which names no light of any grid. The specks between the count and it go too.
 LIST_FOOTER = re.compile(r"(?<=\))[^A-Za-z0-9()]{0,8}(?:I\W+)?\bsol[a-z]{2,5}n\b\W{0,4}"
-                         r"(?:(?:and|&)\s+another\b|tomorrow\b|page\s+\d)[\s\S]*$", re.IGNORECASE)
+                         r"(?:(?:and|&)\s+another\b|tomorrow\b|page\s+\d)", re.IGNORECASE)
+#: A numbered clue's opening, and what heads another puzzle's print under a footer.
+CLUE_OPENS = re.compile(r"(?<![\w(,\-])(\d{1,2})[.,]?\s+(?=[\"'\u2018\u201c]?[A-Z](?:[a-z']|\s))")
+NEXT_PUZZLE = re.compile(r"\b(?:quick|across|down|crossword|yesterday)", re.IGNORECASE)
+
+
+def footer_cut(down):
+    """The down list without LIST_FOOTER and what follows it. Columns read out of order put some of its clues under the
+    footer: where a clue with a count, under a number no clue above opened on, comes before any other puzzle's heading, the
+    list goes on there."""
+    m = LIST_FOOTER.search(down)
+    if not m:
+        return down
+    above = {int(n[1]) for n in CLUE_OPENS.finditer(down, 0, m.start())}
+    head, after = down[:m.start() + down.startswith(".", m.start())], down[m.end():]
+    for n in CLUE_OPENS.finditer(after):
+        if NEXT_PUZZLE.search(after, 0, n.start()):
+            break
+        if int(n[1]) not in above and re.match(r"[^()]{4,120}\(\d", after[n.end():]):
+            return f"{head} {footer_cut(after[n.start():])}"
+    return head
 
 
 #: The heading of the page's other solution, set at a column's foot and so read between two across clues: left in, it runs
@@ -739,8 +760,9 @@ INSIDE_NOTE = re.compile(r"(\(\d[^()]{0,8}\)\.?)\s*(?:(?:yesterday\W{0,3}s\s+sol
 
 def speck_dropped(text):
     """A list's text without each SPECK_NUM speck. One shaped like a 1 before a single figure may be that
-    figure's tens ("J 2." is 12, or 2): the number is then junk ("#"), for the grid and its neighbours to place."""
-    return SPECK_NUM.sub(lambda m: f"{m[1]} " + ("#" if len(m[3]) == 1 and m[2] in "IiJjlT|!" else m[3]), text)
+    figure's tens ("J 2." is 12, or 2): the number is then junk ("#"), for the grid and its neighbours to place.
+    "|" and "!" there are the column rule itself (before "3." they stood for no tens)."""
+    return SPECK_NUM.sub(lambda m: f"{m[1]} " + ("#" if len(m[3]) == 1 and m[2] in "IiJjl" else m[3]), text)
 
 
 def wrapped_direction(lines, i, m):
@@ -793,7 +815,7 @@ def sections(ocr):
     down = re.sub(r"(?<=[).])\s*\(\s*solution\b[^()]{0,25}\)[\s\S]*$", "",
                   rejoin([rest(d_rest)] + lines[d + 1:end]), flags=re.IGNORECASE)
     down = re.sub(r"(?<=[).])\s*\(?\.?\s*solution\b[^()]{0,25}\)?[.*]?\s*$", "", down, flags=re.IGNORECASE)
-    down = LIST_FOOTER.sub("", down)
+    down = footer_cut(down)
     across = [line for line in lines[a + 1:d] if not INSIDE_HEAD.fullmatch(line)]
     return {"across": rejoin([rest(a_rest)] + across), "down": down}
 
@@ -2334,7 +2356,7 @@ REREAD_CAUSES = {"clues-dont-parse": "2026-10-06T13:33:44+00:00",
                  **{cause: "2026-10-12T05:58:49+00:00"
                     for cause in ("no-grid", "rebuilt-grid-disagrees", "lights-without-clue")},
                  # The held-grid rung (held_rung) and the list's footer and inner heading (sections).
-                 **{cause: "2026-12-26T23:59:00+00:00" for cause in ("no-grid", "clues-dont-parse")}}
+                 **{cause: "2026-12-27T13:00:00+00:00" for cause in ("no-grid", "clues-dont-parse")}}
 
 
 #: A filed puzzle still short of answers is read again for the solution the paper prints as a grid in the NEXT day's

@@ -505,6 +505,52 @@ check "a footer glued to the last clue is cut" "2 C d (3).
 2 C (3). 4 A solution and another one (5).
 1 A b (3). 5 D e (3)." "$got"
 
+# Columns read out of order put the last down clues under the footer: a clue
+# numbered past the last one over it, before any other puzzle's heading, is
+# still the list's (Canberra 1986-06-20); a Quick's numbers under its heading are not.
+got=$(cd "$REPO/tools" && python3 -c "
+import file_trove_puzzles as F
+for tail in ('tomorrow\\nflinr IIUJ.\\n12 Many gel in fuel (10).', 'tomorrow Quick 651Q\\nACROSS\\n25 Advancement (9)'):
+    print(F.sections('ACROSS\\n1 A b (3).\\nDOWN\\n9 C d (4). Solution and another puzzle ' + tail)['down'])")
+check "a footer above the list's last clues leaves them" "9 C d (4). 12 Many gel in fuel (10).
+9 C d (4)." "$got"
+
+# A clue number stuck in the clue before it (Canberra Times lists): a column
+# rule or speck before it, the number read twice, a solution note set inline, a
+# count in angles, "O." as a figure. "I 9" is 9 or 19 and left for the grid;
+# "! 3" and "| 4" are the column rule, so the number stands.
+got=$(cd "$REPO/tools" && python3 -c "
+import file_trove_puzzles as F
+for text in ('2 Turn back (7) ! 3. Got capital punishment (7).',
+             '6 A thing (6) ! 4 New vehicle (5-3).',
+             '23 Joint (5). I 24 Figure 101 (4).',
+             '1 Way (7) T 9 Abstains (6).',
+             '8 A portion (8). I 9 Way to a hill (6).',
+             '5 Gods (7). 10 10 See 25.',
+             '26 War (7). Yesterday\'s solution 28 Canopies (7).',
+             '11 A tool <6> 12 French girl (6).',
+             '4 Mark 0. Henry briefly (4,3).'):
+    print(' / '.join('%s %s' % (min(c['tokens'][0], default='#'), c['text']) for c in F.clues(text)[0]))")
+check "a number stuck in the clue before is read as the next clue's" "2 Turn back / 3 Got capital punishment
+6 A thing / 4 New vehicle
+23 Joint / 24 Figure 101
+1 Way / 9 Abstains
+8 A portion / # Way to a hill
+5 Gods / 10 See 25
+26 War / 28 Canopies
+11 A tool / 12 French girl
+4 Mark O. Henry briefly" "$got"
+
+# A cross-reference's "down" wrapped onto its own line is no DOWN heading
+# (Canberra 1985), and the other solution's heading read between two across
+# clues is not their text.
+got=$(cd "$REPO/tools" && python3 -c "
+import file_trove_puzzles as F
+s = F.sections('ACROSS\\n11 Pub for a 21\\ndown square (3, 4).\\nYesterday\'s solution\\n12 Road (7).\\nDOWN\\n1 Bribe (10).')
+print(s['across']); print(s['down'])")
+check "a wrapped down and an inner solution heading" "11 Pub for a 21 down square (3, 4). 12 Road (7).
+1 Bribe (10)." "$got"
+
 # A wrapped clue line opening "solution" or "yesterday" in lower case, under a
 # clue with no count yet, is that clue's (Gale Times 2009-05-09: "solution in
 # Cluedo mystery" cut 3-22 down); after a count it still ends the list.
