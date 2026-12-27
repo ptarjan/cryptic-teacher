@@ -9,6 +9,7 @@
 # one numbering function), its answers handed to the solver, and the bars that
 # come back must be the bars that went in. A wrong answer must find no grid
 # rather than some other one.
+import random
 import sys
 
 import _path  # puts tools/ on sys.path
@@ -163,4 +164,42 @@ check("an unsymmetric grid the picture speaks against is doubtful, not settled",
 check("a picture that says nothing picks nothing", (split["status"], split["rows"]), ("several", None))
 check("a picture's ink as evidence", {k: round(v, 2) for k, v in ink.items()},
       {(0, 0, "r"): 1.0, (0, 1, "b"): -1.0, (1, 0, "r"): 0.0})
+
+# settle_sizes: the size unknown. No 778 lettered at random, so that no word helps but by its crossings.
+SIZES = [(10, 10), (13, 11), (12, 12), (13, 13)]
+draw = random.Random(1)
+SQUARES = ["".join(draw.choice("ABCDEFGHIJKLMNOPQRSTUVWXYZ") for _ in row) for row in G778]
+answered = [(n, d, len(cells), "".join(SQUARES[y][x] for y, x in cells))
+            for (n, d), cells in rg.light_cells(G778).items()]
+
+
+def settled(lights, **bound):
+    got = bg.settle_sizes(lights, SIZES, **bound)
+    return got["status"], got["size"], got["bars"] and tuple(got["bars"])
+
+
+def hiding(*keys, counts=()):
+    """`answered` without the answers of `keys`, each count of `counts` ({light: count}) in place of its own."""
+    counts = dict(counts)
+    return [(n, d, counts.get((n, d), c), None if (n, d) in keys else w) for n, d, c, w in answered]
+
+
+NOT = (None, None)
+check("answers and counts settle the grid and its size", settled(answered), ("settled", (13, 11), G778))
+check("so they do with a count the page does not give", settled(hiding(counts={(4, "down"): None})),
+      ("settled", (13, 11), G778))
+check("answers missing leave more than one grid", settled(hiding((4, "down"), (38, "down"), (13, "down"))),
+      ("several", *NOT))
+# 38 down's 3 read as a 2: one grid holds that very list, and it is not the puzzle's.
+check("a wrong count one other grid meets settles nothing",
+      settled(hiding((38, "down"), (4, "down"), counts={(38, "down"): 2})), ("several", *NOT))
+check("a count its answer contradicts settles nothing: either may be the misread one",
+      settled(hiding(counts={(38, "down"): 2})), ("several", *NOT))
+check("a clue lost whole, its number kept by the down clue, settles nothing",
+      settled([light for light in answered if light[:2] != (8, "across")]), ("several", *NOT))
+check("a search cut off settles nothing", settled(answered, max_nodes=50), ("stopped", *NOT))
+spent = bg.settle_sizes(answered, SIZES[:2])["nodes"]
+check("nor one that found the grid and stopped at a later size", settled(answered, max_nodes=spent + 1), ("stopped", *NOT))
+check("a size the grid is not of fits none", bg.settle_sizes(answered, [(12, 12)])["status"], "none")
+check("a light with no number is no list", bg.settle_sizes([(None, "down", 4, None), *answered], SIZES)["status"], "unusable")
 sys.exit(len(fails))

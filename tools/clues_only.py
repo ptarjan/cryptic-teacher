@@ -19,7 +19,8 @@ to write.
 THE BACKFILL FINISHES IT, for a record BUILDERS can promote: its filer and its
 grid kind (its book's `grid` in tools/data/books.json). The rest cannot be
 written, and those already held are never queued (solvable): the Listener
-book's barred grids wait on a barred builder. tools/daily_update.sh and
+book's barred grids wait on a barred builder (acquire_book.settle_barred files
+one straight to puzzles/ where the book's key settles its grid). tools/daily_update.sh and
 tools/prereset_plan.py queue the promotable ones with the unsolved puzzles. The solver answers each clue in order; tools/apply_solution.py then
 derives the one grid those answers cross in (tools/reconstruct_grid.py with
 `words`, no clue numbers), numbers it, files the puzzle in puzzles/ through the
@@ -468,8 +469,14 @@ def entries_from_grid(grid, across, down):
     Both lists are in printed (row-major) order, which is the order
     tools/light_spec.py emits and the order this walk produces, so they zip.
     """
+    return entries_from_slots(slots_of(grid, lambda c: c == "."), across, down)
+
+
+def entries_from_slots(found, across, down):
+    """entries_from_grid for the lights `found` ([(number, x, y, length, direction)], slots_of's shape) of a grid
+    of any kind."""
     slots = {"across": [], "down": []}
-    for number, x, y, run, direction in slots_of(grid, lambda c: c == "."):
+    for number, x, y, run, direction in found:
         slots[direction].append((number, x, y, run))
 
     entries, problems = [], []

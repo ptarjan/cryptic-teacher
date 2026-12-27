@@ -20,6 +20,10 @@ between them exactly when no one light runs through both. A solution is the
 "r" for a bar on its right, "b" for a bar below it, "+" for both, "." for none.
 The grid's outer edge is never written.
 
+settle_sizes() is the search for a page that gives the clue list and answers
+but neither the picture nor the size: every size is tried, a count may be
+misread, and only a list that one grid fits is settled.
+
 from_counts() is the same search without the answers: the clue numbers and
 the printed letter counts, with whatever else the page gives (cell numbers,
 black squares, the picture's own bars). Numbers and counts alone leave tens
@@ -28,6 +32,7 @@ to thousands of grids for most puzzles; the picture settles most of them.
 import json
 import math
 from collections import defaultdict
+from itertools import product
 from validate_base import letters  # an answer's A-Z, accents folded
 
 SIZE = 12
@@ -559,6 +564,110 @@ def from_counts(lights, size, printed=None, black=(), seen=None, linked=(), max_
         elif close:
             out["status"] = "several"
     return out
+
+
+#: How far one settle_sizes() call goes: squares tried over every size and every reading of the counts.
+SETTLE_NODES = 100_000
+#: Lights whose answer and count disagree, past which the list is too damaged to settle: each doubles the searches.
+MAX_AT_ODDS = 3
+#: The shortest light a lost clue is looked for as (_room_for_a_light).
+LOST_LIGHT = 3
+
+
+def settle_sizes(lights, sizes, max_nodes=SETTLE_NODES):
+    """The one barred grid that holds this clue list, its size not known.
+
+    lights   [(number, direction, count, answer)], `count` or `answer` None
+             where the page does not give it.
+    sizes    the sizes to try, each a side or (cols, rows).
+
+    A count may be misread, and a list with a wrong count can fit a grid that
+    is not the puzzle's. So a grid fits when every answer crosses in it and
+    every count but at most one agrees with it, and it is settled only when
+    no other grid at any size fits as well: were one count wrong, the true
+    grid is among those counted, and a second one leaves the list unsettled.
+    Where an answer and its count differ, both are tried: the answer as
+    printed, and a light of the count's length whose letters are unknown.
+    A clue the page lost whole, its number kept by the other direction, leaves
+    a grid with that light shut, so a grid with room for one more light that
+    would change no number is not settled either.
+
+    Returns {"status", "size", "bars", "place", "nodes", "why"}:
+      status  "settled": `bars` (the puzzle format's rows), `size` (cols,
+              rows) and `place` {number: cell index} are the grid.
+              "several": more than one fits, or one with room for a light
+              whose clue is lost. "none": none does. "stopped":
+              `max_nodes` ran out before every size was searched, whatever
+              had been found by then. "unusable": no clue list."""
+    out = {"status": "unusable", "size": None, "bars": None, "place": None, "nodes": 0, "why": None}
+    given = [(num, d, count, letters(answer or "") or None) for num, d, count, answer in lights]
+    if not all(num and d in ("across", "down") for num, d, _, _ in given):
+        return {**out, "why": "a light has no number or no direction"}
+    odds = [i for i, (_, _, count, word) in enumerate(given) if word and count and len(word) != count]
+    if len(odds) > MAX_AT_ODDS:
+        return {**out, "why": f"{len(odds)} answers are not of their clues' lengths"}
+    readings = []   # the list as read, each count no answer bears out let go in turn
+    for by_count in product((False, True), repeat=len(odds)):
+        wordless = {i for i, counted in zip(odds, by_count) if counted}
+        base = [(num, d, count, None) if i in wordless or not word else (num, d, len(word), word)
+                for i, (num, d, count, word) in enumerate(given)]
+        loose = [i for i, (_, _, count, word) in enumerate(base) if count and not word]
+        readings += [[(*light[:2], None, None) if i == free else light for i, light in enumerate(base)]
+                     for free in loose or [None]]
+    found, usable = {}, False
+    for cols, rows in dict.fromkeys(shape(size) for size in sizes):
+        for reading in readings:
+            slots, why = _slots([light[:3] for light in reading], cols, rows)
+            if why:
+                out["why"] = why   # a light longer than this size has room for, or no clue list at any
+                continue
+            usable = True
+            words = {(num, d): word for num, d, _, word in reading if word}
+            slots = [(num, [tuple({len(words[num, d]): [words[num, d]]} if (num, d) in words else light
+                                  for d, light in zip(("across", "down"), option)) for option in options])
+                     for num, options in slots]
+            got = _Walk(slots, cols, rows, cap=2, max_nodes=max_nodes - out["nodes"]).run()
+            out["nodes"] += got.nodes
+            for place, _, sides, _ in got.found:
+                found[cols, rows, tuple(sides)] = place
+            if len(found) > 1:
+                return {**out, "status": "several", "why": "more than one grid fits"}
+            if got.stopped or out["nodes"] >= max_nodes:
+                return {**out, "status": "stopped", "why": f"the search stopped at {max_nodes} squares"}
+    if not found:
+        return {**out, "status": "none", "why": "no grid of these sizes fits"} if usable else out
+    ((cols, rows, sides), place), = found.items()
+    room = _room_for_a_light(sides, place, cols, rows)
+    if room:
+        return {**out, "status": "several", "why": f"one grid fits, with room for {room} whose clue would be lost"}
+    return {**out, "status": "settled", "size": (cols, rows), "bars": list(_rows(sides, (), cols, rows)),
+            "place": dict(zip(sorted({num for num, *_ in given}), place)), "why": None}
+
+
+def _room_for_a_light(sides, place, cols, rows):
+    """"a down light at square N" where the found grid has room for a light whose clue is lost: LOST_LIGHT squares
+    in a row alone in one direction, the first numbered already or after the last that is, so no number changes.
+    None where there is none. Barred grids hold many such rows, but a lost clue leaves its light's half-turn twin
+    behind: in a grid a half turn leaves alone only a light that is its own twin can be missing."""
+    n, last = cols * rows, max(place)
+    shut = {"across": [c % cols == cols - 1 or bool(sides[c]) for c in range(n)],
+            "down": [c >= n - cols or bool(sides[n + c]) for c in range(n)]}
+    turned = all(sides[c] == sides[n - 2 - c] for c in range(n - 1) if (c + 1) % cols) and \
+        all(sides[n + c] == sides[2 * n - 1 - cols - c] for c in range(n - cols))
+    for d, step in (("across", 1), ("down", cols)):
+        for c in range(n):
+            if c not in place and c < last:
+                continue
+            room = cols - c % cols if d == "across" else rows - c // cols
+            size = 0
+            while size < room and shut[d][c + size * step] and (
+                    c + size * step < step or (d == "across" and (c + size) % cols == 0)
+                    or shut[d][c + (size - 1) * step]):
+                size += 1
+            fits = [k for k in range(LOST_LIGHT, size + 1) if not turned or 2 * c + (k - 1) * step == n - 1]
+            if fits:
+                return f"{'an' if d == 'across' else 'a'} {d} light at square {c}"
+    return None
 
 
 def _slots(lights, cols, rows):

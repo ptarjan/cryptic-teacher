@@ -33,6 +33,9 @@ one costs now.
      tools/grid_verdict.py throws out the specs that cannot be a 15x15
      before any search happens, tools/reconstruct_grid.py derives the grid,
      and grid_verdict judges the fills that come back.
+     A barred book's grids (the Listener's) are not searched for: one is worked
+     out only where the book's printed answers leave a single grid of any size
+     its series prints (settle_barred, tools/barred_grid.py settle_sizes).
   4. FILE. tools/file_penguin_puzzle.py --unsolved, called in process, writes
      the puzzle. One whose search did not settle on one grid (none, several,
      out of budget: often a scan that lost the clue numbers) is filed as its
@@ -85,11 +88,11 @@ import pile_notes
 from light_spec import build_spec, coverage
 from parse_penguin_book import (
     NoPuzzleRegion, build_quality_report, parse_book)
-from reconstruct_grid import conventions_broken
+from reconstruct_grid import conventions_broken, light_cells
 from twin_search import reconstruct
 import clues_only
 from series import BOOK_SERIES, book_number, puzzle_id
-from clues_only import entries_from_grid
+from clues_only import entries_from_grid, entries_from_slots
 import downloads
 
 TOOLS = Path(__file__).resolve().parent
@@ -296,7 +299,7 @@ def _searched(jobs, local_jobs):
 
 # ------------------------------------------------------------------ stage 4
 
-def file_unsolved(puzzle_meta, grid, across, down, identifier, out_dir):
+def file_unsolved(puzzle_meta, grid, across, down, identifier, out_dir, barred=False):
     """(path, problems). Reuses tools/file_penguin_puzzle.py's own guard, in
     process, so everything it knows about these books -- the id, the
     book's year, the absent solution detail, how a linked group is stored -- is
@@ -305,13 +308,18 @@ def file_unsolved(puzzle_meta, grid, across, down, identifier, out_dir):
     `identifier` is the archive.org item THIS RUN read, and it is the ONLY
     thing that names the book: tools/data/books.json turns it into the index
     the number is built from, the title and source.url alike, so the text
-    read and the book a puzzle cites cannot disagree.
+    read and the book a puzzle cites cannot disagree. `grid` is rows of black
+    and white squares, or with `barred` the rows of a puzzle's `bars`.
     """
     import puzzle_integrity
     from puzzle_write import write_puzzle_file
     from file_penguin_puzzle import build as build_penguin
 
-    entries, problems = entries_from_grid(grid, across, down)
+    if barred:
+        lights = [(n, cells[0][1], cells[0][0], len(cells), d) for (n, d), cells in light_cells(grid).items()]
+        entries, problems = entries_from_slots(lights, across, down)
+    else:
+        entries, problems = entries_from_grid(grid, across, down)
     if problems:
         return None, problems
     record = {"book_number": puzzle_meta["book_number"],
@@ -320,6 +328,8 @@ def file_unsolved(puzzle_meta, grid, across, down, identifier, out_dir):
                           "entries": entries}}
     try:
         built = build_penguin(record, identifier, "unsolved", unsolved=True)
+        if barred:
+            built["bars"] = list(grid)
         if puzzle_meta.get("preamble"):
             built["preamble"] = puzzle_meta["preamble"]
     except SystemExit as err:
@@ -784,8 +794,9 @@ def held_at(pid, clues_dir, size):
     return bool(path) and clues_only.read_path(path)["dimensions"]["cols"] == size
 
 
-def screen_puzzles(args, puzzles, quality, rows, clues_dir):
-    """Stage 3a: screen each leaf before any search is paid for; return (search jobs, clues-only filed)."""
+def screen_puzzles(args, puzzles, quality, rows, clues_dir, whole_barred=None):
+    """Stage 3a: screen each leaf before any search is paid for; return (search jobs, clues-only filed).
+    A barred leaf whose list passes joins `whole_barred`, settle_barred's jobs, when given."""
     clues_filed = 0
     jobs = []
     # The leaves of this read headed for filing, by their clues: a scan that
@@ -857,9 +868,12 @@ def screen_puzzles(args, puzzles, quality, rows, clues_dir):
         if reasons:
             rows[bn]["status"] = "rejected-before-search"
         elif barred:
-            # The search places black squares, so none runs: the list is whole, and waits on a barred builder.
+            # The search places black squares, so none runs: the list is whole, and settle_barred takes it.
             this_read.add_keys(pid, leaf_keys(across, down))
             rows[bn]["status"] = "clues-only-refused"
+            if whole_barred is not None:
+                whole_barred.append({"book_number": bn, "setter": p.get("setter"), "preamble": p.get("preamble"),
+                                     "across": across, "down": down})
             if args.file:
                 _, problems = file_clues_only({"book_number": bn, "setter": p.get("setter")},
                                               across, down, args.identifier, clues_dir)
@@ -885,6 +899,73 @@ def screen_puzzles(args, puzzles, quality, rows, clues_dir):
     print(f"screen: {len(jobs)} to search, {len(puzzles) - len(jobs)} rejected "
           f"or held clues-only")
     return jobs, clues_filed
+
+
+#: The series whose filed grids say what sizes a barred book's may be, by the book's `shelf` (tools/data/books.json):
+#: the book prints no size. A barred book not here has no grid worked out.
+BARRED_SIZES_OF = {"Listener book": "listener"}
+
+
+def barred_sizes(identifier):
+    """[(cols, rows)] of the barred grids filed in the series whose puzzles book `identifier` collects."""
+    import puzzle_paths
+    from puzzle_io import read_puzzle_file
+    from series import BOOK_BY_IDENTIFIER
+    series = BARRED_SIZES_OF.get((BOOK_BY_IDENTIFIER.get(identifier) or {}).get("shelf"))
+    if not series:
+        return []
+    filed = (read_puzzle_file(path) for path in sorted((puzzle_paths.PUZZLE_DIR / series).rglob(f"{series}-*.json")))
+    return sorted({(p["dimensions"]["cols"], p["dimensions"]["rows"]) for p in filed if p.get("bars")})
+
+
+def barred_answers(jobs, text):
+    """{book number: {(number, direction): ANSWER}}: the key `text` prints for each of `jobs`, matched by its lights
+    as a filed puzzle's is (book_keys.matches: one key fits the list, and that key no other list)."""
+    import book_keys
+    lists = [{"id": job["book_number"], "entries": [
+        {"number": lg[0], "direction": d, "length": lg[1],
+         "clue": {"enumeration": ((lg[3] if len(lg) > 3 else None) or {}).get("enumeration")}}
+        for d in ("across", "down") for lg in job[d]]} for job in jobs
+        if all(lg[0] for d in ("across", "down") for lg in job[d])]
+    got, _ = book_keys.matches(book_keys.keys_of(text), lists)
+    return {p["id"]: book_keys.key_lights(book_keys.aligned(got[p["id"]], p)) for p in lists if p["id"] in got}
+
+
+def settle_barred(args, jobs, rows, text, puzzle_dir):
+    """Stage 3c: file each whole barred list whose grid the book's printed answers settle; return how many.
+
+    The scan gives no grid picture and the book no size, so the grid is the only one of any size its series prints
+    that holds the clue numbers, the counts and the key's answers (barred_grid.settle_sizes). It is filed
+    unsolved, its gridOrigin "reconstructed" as every book grid's, and stage 6 gives it the key. A list with no key,
+    or one that is not settled, stays as the screen left it, and its row says why."""
+    if not jobs:
+        return 0
+    import barred_grid
+    answers, sizes, filed = barred_answers(jobs, text), barred_sizes(args.identifier), 0
+    for job in jobs:
+        bn, row = job["book_number"], rows[job["book_number"]]
+        if bn not in answers or not sizes:
+            row["barred_grid"] = ("no answer key of the book is this list's" if sizes
+                                  else "no sizes are known for the book")
+            continue
+        got = barred_grid.settle_sizes([(lg[0], d, lg[1], answers[bn].get((lg[0], d)))
+                                        for d in ("across", "down") for lg in job[d]], sizes)
+        row["nodes"] = got["nodes"]
+        if got["status"] != "settled":
+            row["barred_grid"] = f"{got['status']}: {got['why']}"
+            continue
+        row.update(status="barred-settled", grids=[got["bars"]], barred_grid="worked out from the book's answers")
+        if not args.file:
+            continue
+        path, problems = file_unsolved(job, got["bars"], job["across"], job["down"], args.identifier, puzzle_dir,
+                                       barred=True)
+        row.pop("filing_problems", None)
+        row.update(filed=str(path) if path else None, filing="filed unsolved" if path else "refused",
+                   **({"filing_problems": problems} if problems else {}))
+        filed += bool(path)
+    print(f"barred: {len(jobs)} whole lists, {len(answers)} with a key, "
+          f"{sum(rows[j['book_number']]['status'] == 'barred-settled' for j in jobs)} grids worked out, {filed} filed")
+    return filed
 
 
 def file_row(args, jobs, counts, clues_dir, puzzle_dir, bn, row):
@@ -1058,8 +1139,10 @@ def main(argv=None):
     puzzles, rows, held = select_unfiled(args, puzzles, puzzle_dir)
 
     clues_dir = clues_only_dir(puzzle_dir, work)
-    jobs, clues_filed = screen_puzzles(args, puzzles, quality, rows, clues_dir)
-    counts = {"filed": 0, "clues": clues_filed}
+    whole_barred = []
+    jobs, clues_filed = screen_puzzles(args, puzzles, quality, rows, clues_dir, whole_barred)
+    text = Path(text_path).read_text(encoding="utf-8", errors="replace") if whole_barred else ""
+    counts = {"filed": settle_barred(args, whole_barred, rows, text, puzzle_dir), "clues": clues_filed}
     save = search_and_file(args, report_path, rows, jobs, counts, how, split_count, clues_dir, puzzle_dir)
     report_run(args, report_path, rows, puzzles, counts, held, split_count, save)
     file_keys(args, puzzle_dir, text_path, clues_dir)
