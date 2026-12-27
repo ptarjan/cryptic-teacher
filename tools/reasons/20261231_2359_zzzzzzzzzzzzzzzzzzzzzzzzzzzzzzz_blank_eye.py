@@ -10,7 +10,7 @@ from pathlib import Path
 from fix_reasons import Reason
 
 TEXT = "Page held unfiled over blank clues its cached lines print, read by the VLM and matched to them since"
-REREAD = "2026-12-27T07:30:00+00:00"
+REREAD = "2026-12-27T07:00:00+00:00"
 PAGES = frozenset(json.loads((Path(__file__).resolve().parent.parent / "data" / "blank_eye_pages.json").read_text()))
 
 

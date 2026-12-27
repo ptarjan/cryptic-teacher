@@ -8,7 +8,7 @@ import datetime
 from fix_reasons import Reason
 
 TEXT = "a Sunday Times page unfiled though its number is free: its ACROSS label one over the title read, or refused as taken"
-REREAD = "2026-12-27T07:30:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-27T07:00:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 #: {(edition, the row's read stamp): whether the label rule would retitle it}: the queue asks every pass.
 _WOULD = {}
