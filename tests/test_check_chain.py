@@ -46,7 +46,7 @@ class Chain(unittest.TestCase):
         self.addCleanup(shutil.rmtree, self.root)
         tools = self.root / "tools"
         tools.mkdir()
-        for real in ("check_chain.py", "check_slot.py", "regex_cache.py"):
+        for real in ("check_chain.py", "check_slot.py", "json_merge.py", "regex_cache.py"):   # and what they import, at exit too
             shutil.copy(REPO / "tools" / real, tools / real)
         for name in TOOLS:
             (tools / f"{name}.py").write_text(STUB)
