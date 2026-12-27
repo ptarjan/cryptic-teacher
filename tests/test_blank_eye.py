@@ -1,6 +1,7 @@
 """BLANK_EYE (blank_eye.seen_at): a model's clue is laid only where the readers' cached lines print it, line under line."""
 import unittest
 
+import _path  # puts tools/ on sys.path
 import blank_eye
 
 COL = (86, 0, 394, 400)

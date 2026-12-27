@@ -205,7 +205,7 @@ def gap_reads(m, *readings):
                 while left:
                     if m.read_unit("GALE_X1.pdf", saved, store) == "current":
                         break
-                    clues = {f"{e['number']}-{e['direction']}": e["clue"].get("text", "") for e in json.loads(target.read_text())["entries"]}
+                    clues = target.exists() and {f"{e['number']}-{e['direction']}": e["clue"].get("text", "") for e in json.loads(target.read_text())["entries"]}
                     out.append((clues, m.read_unit("GALE_X1.pdf", saved, store) == "current" if not left else None))
         finally:
             fetch_puzzle.puzzle_path, g.scan_queue.file_puzzle, g.unreadable_blanked = real[:3]
@@ -215,9 +215,11 @@ def gap_reads(m, *readings):
 
 whole = {k: v[0] for k, v in GATE_LAID.items()}
 gap = {**whole, "4-across": ""}
-for m in (jumbo, mephisto, tls):
+for m in (jumbo, tls):
     check(f"{m.SERIES}: a light the gate refused is filed blank and filled by the next read", [(gap, None), (whole, True)], gap_reads(m, gap, whole))
     check(f"{m.SERIES}: ...which is the only one more", [(gap, None), (gap, True)], gap_reads(m, gap, gap))
+check("mephisto: a page with a light the gate refused files nothing, and waits for the next CUT_FIX", [(False, None)],
+      gap_reads(mephisto, gap, whole))
 other = gate_build({**GATE_LAID, "1-down": ("Quite another clue altogether, my friend", "5", None)})
 check("a reading of another page fills nothing", {}, g.gaps_filled(gate_build({**GATE_LAID, "4-across": ("", None, None)}), other))
 

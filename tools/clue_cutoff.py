@@ -286,48 +286,6 @@ def raw_suspects(puzzle):
     return {eid: why for eid, why in out.items() if eid not in paged}
 
 
-#: The words that end no clue: a column cut at its edge stops on them ("come to the", "it's just an").
-NEVER_ENDS = frozenset(["a", "an", "the", "and", "or", "my", "your", "their", "our"])
-#: cut_columns: how many clues of one list, their printed counts lost, must end broken off for the list to be cut. Over
-#: the 820 filed Mephistos (12-26) no whole list held two; the cut ones (Nos 323 and 341) held two and four.
-CUT_BROKEN = 2
-
-
-def broken_off(text):
-    """Whether a clue's last word is one it cannot end on: a word of NEVER_ENDS, a lone letter, a word cut at a hyphen, or
-    small letters that are no word. Punctuation after the word ends the clue."""
-    words = re.findall(r"[^\W\d_]+(?:['’][^\W\d_]+)*", text or "")
-    if not words or not text.rstrip().endswith((words[-1], words[-1] + "-")):
-        return False
-    word = words[-1]
-    if text.rstrip().endswith("-") or word.lower() in NEVER_ENDS or len(word) == 1 and word.lower() not in ("a", "i"):
-        return True
-    if not word.islower() or "'" in word or "’" in word:
-        return False
-    import ocr_clues  # known(): the lexicon and the words clues use ("screenwriter", which the lexicon alone lacks)
-    return not ocr_clues.known(word) and not ocr_clues.closed_compound(word)
-
-
-def cut_columns(puzzle):
-    """{entry id: why} of the lights of a scanned list (across or down) cut at one edge: at least half its clues lost
-    the count printed at their end ("countFrom": "grid", or no text at all) and CUT_BROKEN or more of those end broken off.
-    Every clue of the list with no printed count is named: a cut that fell between two words shows in none of them. A list
-    whose counts alone were not read ends its clues on whole words, and is not named."""
-    from groups import entry_id
-    out = {}
-    for way in ("across", "down"):
-        entries = [e for e in puzzle.get("entries", ()) if e.get("direction") == way]
-        lost = [e for e in entries if (e.get("clue") or {}).get("countFrom") == "grid"
-                or not ((e.get("clue") or {}).get("text") or "").strip()]
-        broken = [e for e in lost if broken_off((e.get("clue") or {}).get("text"))]
-        if 2 * len(lost) < len(entries) or len(broken) < CUT_BROKEN:
-            continue
-        ends = ", ".join(repr(e["clue"]["text"][-14:]) for e in broken[:3])
-        out.update({entry_id(e): f"its {way} list is cut at one edge: {len(lost)} of {len(entries)} clues lost their "
-                                  f"counts, and clues end {ends}" for e in lost})
-    return out
-
-
 def suspects(puzzle):
     """{entry id: why} for the lights of `puzzle` whose clue looks cut short."""
     skip = exempt()

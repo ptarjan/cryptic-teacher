@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Does tools/gale_mephisto_read.py refuse to file a Mephisto with a blank clue or a list cut at one edge
-# (clue_cutoff.cut_columns), while a list whose printed counts alone were not read still files?
+# (cut_columns), while a list whose printed counts alone were not read still files?
 #
 #     python3 tests/test_mephisto_cut.py
 #
@@ -16,7 +16,6 @@ atexit.register(shutil.rmtree, tmp, True)
 os.environ["HOME"] = tmp
 
 from pathlib import Path
-import clue_cutoff
 import fetch_puzzle
 import gale_mephisto_read as gm
 import gale_read
@@ -36,16 +35,16 @@ def puzzle(across, down):
 whole = [("Spell the end of this colour", True), ("Gong which is struck", True), ("This appears every Christmas", True)]
 cut = [("Combination of cards which are hon", False), ("Trick played by a silly blighter in v", False),
        ("When young sea-trout come to the", False), ("Tie ruined in a way which is simple", False)]
-got = clue_cutoff.cut_columns(puzzle(whole, cut))
+got = gm.cut_columns(puzzle(whole, cut))
 check("every countless clue of a cut list is named, one ending whole too", ["1-down", "2-down", "3-down", "4-down"], sorted(got))
 # counts not read, texts whole: words a clue can end on ("this", "over", "with")
 countless = [("Police by reason of this", False), ("A tinware firm comes up with", False), ("Carry the maiden over", False),
              ("Such a high voice makes one a butt!", False)]
-check("counts alone unread is no cut", {}, clue_cutoff.cut_columns(puzzle(whole, countless)))
-check("one broken ending is no cut", {}, clue_cutoff.cut_columns(puzzle(whole, [cut[2], *countless[:3]])))
-check("a list that kept most counts is not cut", {}, clue_cutoff.cut_columns(puzzle(whole, [*cut[1:3], *whole])))
-check("punctuation ends a clue", False, clue_cutoff.broken_off("What a letter, a!"))
-check("a fragment that is no word", True, clue_cutoff.broken_off("A taxiarch, Greek type, showing inabilit"))
+check("counts alone unread is no cut", {}, gm.cut_columns(puzzle(whole, countless)))
+check("one broken ending is no cut", {}, gm.cut_columns(puzzle(whole, [cut[2], *countless[:3]])))
+check("a list that kept most counts is not cut", {}, gm.cut_columns(puzzle(whole, [*cut[1:3], *whole])))
+check("punctuation ends a clue", False, gm.broken_off("What a letter, a!"))
+check("a fragment that is no word", True, gm.broken_off("A taxiarch, Greek type, showing inabilit"))
 
 blank = puzzle([whole[0], (None, False)], whole)
 check("a blank clue is a filing fault", ["2-across"], sorted(gm.filing_faults(blank)))
