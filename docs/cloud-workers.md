@@ -23,6 +23,15 @@ due on each of several puzzles, in one run).
   judges it, and queues the puzzle again when that is right.
 - If `start` fails, say what it printed in your last message and stop.
 
+**A preamble nobody has read** is read by the batch as a step before the puzzle's first hint: `tools/read_preamble.py`,
+home's own command, so its prompt, its one more try after a refused reply and its checks are the same. The reading is
+committed in the session's clone, which no one else sees, so the hint run after it cannot change it, and it goes with the
+result as `grants/<id>.json`. A job whose preamble could not be read is not run, and its puzzles are home's. Home files the
+reading through the same checks (`cloud_burn.file_readings`) in a commit of its own, then applies the hints, which are judged
+by it. If the puzzle has a reading by then, that one stands. A refused reading lands none of the hints. A
+GitHub runner makes one commit of all it lands, so it leaves such a result to home. A second reading, which a run
+that withdrew asks for, is made at home.
+
 **What a batch pushes.** One commit a job, on a branch that shares no history with `master`: `results/<id>/`,
 a bag's under its first id, with the run's exit status, log, fill, annotations, the replies to its second look's calls (`asked`, which home
 judges) and its rows of the shared tables. The last
@@ -60,8 +69,8 @@ handled as any other: what its runs pushed is landed, and the rest goes back to 
 
 The number of batches is 0 by default and read by the burn at every turn, so a change needs no restart. The width log
 carries the same status words. A batch takes the first puzzles in the burn's order that need only this
-repository: no page image to read, no cached blog post to compare with and no unread preamble
-(`cloud_burn.home_only`). A puzzle held as its clues alone (`tools/clues_only.py`) is a solve like any other: the
+repository: no page image to read, no cached blog post to compare with and no preamble to read a
+second time (`cloud_burn.home_only`). A puzzle held as its clues alone (`tools/clues_only.py`) is a solve like any other: the
 session has its record from the repository, searches the grid itself and hands back the same fill and hints, and home or
 the runner derives the grid from that fill again as it files it. Only those whose grid is made from a page kept
 at home stay (`clues_only.from_the_record`). When such a puzzle's preamble must be read before its hints, the session's fill is
@@ -72,7 +81,7 @@ only answers sent back to be solved again may be in a bag too: its hint gives th
 it only if a solve's own checks pass (`apply_solution.file_reopened`). On its own it is a solve. A puzzle whose
 commit still waits for the burn's push is passed over until master has it, as the session reads master's file
 (`cloud_burn.unpushed`). What must stay home is
-remembered for a day (an unread preamble for an hour) and does not count against the next pick, so a long stretch of it does not hold up what
+remembered for a day (a preamble to read again for an hour) and does not count against the next pick, so a long stretch of it does not hold up what
 stands behind. `python3 tools/cloud_burn.py count` tells of a queue on stdin how many can go and why the rest cannot.
 
 **What home starts meanwhile.** While the cloud takes work, the burn starts at home only what is home's: the

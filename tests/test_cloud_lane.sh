@@ -38,6 +38,16 @@ cloud_burn.solves = lambda pid: True
 cloud_burn.cold_held = lambda ids: set()
 cloud_burn.apply_hints = lambda folder, pids: print("hints", folder.rpartition("/")[2], *pids, file=open("$d/calls", "a"))
 cloud_burn.refused_at_home = lambda ids: set()
+if sys.argv[1:2] == ["readings"]:   # the real one is in tests/test_cloud_hints.py
+    def file_readings(folder, pids):
+        got = [(p, open(f"{folder}/grants/{p}.json").read()) for p in pids if __import__("os").path.exists(f"{folder}/grants/{p}.json")]
+        good = [p for p, text in got if text != "BAD"]
+        for p in good:
+            open(f"$d/repo/puzzles/$P/2000/{p}.json", "w").write('{"preambleGrants": []}\\n')
+        return good, len(good) == len(got)
+    cloud_burn.file_readings = file_readings
+if sys.argv[1:2] == ["read-since"]:
+    cloud_burn.REPO = __import__("pathlib").Path("$d/repo")
 if sys.argv[1:2] == ["there"]:
     cloud_burn.REPO = __import__("pathlib").Path("$d/repo")
     if __import__("os").path.exists("$d/mends"):   # what cloud_burn.mend makes of it (tests/test_cloud_hints.py has the real one)
@@ -203,6 +213,34 @@ result "$P-17" 0
 echo '{"new": 1}' >"clues_only/$P/$P-17.json"; save "its clues read again"
 cloud_tick 0 >/dev/null
 check "one whose clues were read again meanwhile is dropped and queued" " $P-17 $P-4" "${POOL_RUNS[*]} ${queue[*]:$at}"
+
+# --- a preamble read there ---------------------------------------------------------
+eval "real_$(declare -f worker_commit)"
+worker_commit() { git commit -qm "$1"; index_unlock; echo "commit $1" >>"$d/calls"; }
+reads() { mkdir -p "$CLOUD_DIR/in/$1/grants" && printf '%s' "$2" >"$CLOUD_DIR/in/$1/grants/$1.json"; }
+for n in 18 19 20; do echo '{}' >"puzzles/$P/2000/$P-$n.json"; done
+git add -A && git commit -qm "three unread"
+queue=(done "$P-4") at=1
+result "$P-18" 0; reads "$P-18" "[]"; : >"$d/calls"
+cloud_tick 0 >/dev/null; wait "${!POOL_RUNS[@]}"
+check "its reading is committed before its fill is applied" "commit Read the preamble of $P-18 graft $P-18 applied $P-18" \
+  "$(cut -d' ' -f1-6 "$d/calls" | sed 's/ by .*//' | xargs)"
+# The burn was stopped here: the next one lands the rest, though the file is no longer as the run read it.
+sed -i '1s/^[0-9]*/1/' "$CLOUD_DIR/in/$P-18/landing"; POOL_RUNS=(); : >"$d/calls"
+cloud_tick 0 >/dev/null; wait "${!POOL_RUNS[@]}"
+check "a landing stopped after the reading goes on" 1 "$(grep -c "^applied $P-18 " "$d/calls")"
+POOL_RUNS=(); cloud_tick 0 >/dev/null
+check "the reading alone does not count as landed" "0 1" "$(log_of landed "$P-18") $(log_of not-landed "$P-18")"
+result "$P-19" 0; reads "$P-19" BAD; : >"$d/calls"
+cloud_tick 0 >/dev/null; wait "${!POOL_RUNS[@]}"; rc=$?
+check "a refused reading lands nothing of its result" "1 1 " "$rc $(cat "/tmp/ct-prereset-$P-19.rc") $(cat "$d/calls")"
+POOL_RUNS=(); cloud_tick 0 >/dev/null
+result "$P-20" 0; reads "$P-20" "[]"
+echo '{"preambleGrants": [1]}' >"puzzles/$P/2000/$P-20.json"; save "read at home meanwhile"
+cloud_tick 0 >/dev/null; wait "${!POOL_RUNS[@]}"
+check "a puzzle whose preamble was read meanwhile is landed all the same" "$P-20" "${POOL_RUNS[*]}"
+POOL_RUNS=(); cloud_tick 0 >/dev/null
+eval "$(declare -f real_worker_commit | sed '1s/real_//')"
 
 # --- answered on master already -------------------------------------------------
 echo '{"entries": [{"solution": "A"}]}' >"puzzles/$P/2000/$P-10.json"; git add -A && git commit -qm "answered"

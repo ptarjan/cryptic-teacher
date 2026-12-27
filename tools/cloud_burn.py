@@ -50,11 +50,14 @@ left on its branch. One taken is landed only when the puzzle's file is still as 
     cloud_burn.py free BATCH ID...        # give ids back
     cloud_burn.py settle OUTCOME ID...    # their results were landed or judged: their leases end
     cloud_burn.py hints DIR ID...         # put the hints of the result in DIR on the committed puzzles (apply_hints)
+    cloud_burn.py readings DIR ID...      # file the preamble readings of the result in DIR (file_readings); print the ids
+    cloud_burn.py read-since BASE ID      # exit 0 when a preamble reading is all that changed on ID since BASE
     cloud_burn.py there KIND BASE ID...   # of a result's puzzles, settle and print those master has already (there)
     ids | cloud_burn.py home              # of a queue, what home may start: "all WHY", or "own UNREAD" and the ids
     ids | cloud_burn.py count             # of a queue, how many the cloud can do, and how many stay home for what
     cloud_burn.py leased ID               # exit 0 while ID is lent out, 3 when it is free (an ended lease is removed)
     cloud_burn.py status                  # the width log's words; nothing when no batch was out lately
+    cloud_burn.py keep-readings DIR BASE ID...   # in the cloud: the readings committed since BASE, a file each in DIR
     cloud_burn.py pack DIR ID...          # in the cloud: trim what a run leaves to what home takes
 
 A result is data and is read as a stranger's (read_result): only the files such a run leaves, of plain type
@@ -291,7 +294,7 @@ def _give_back(batch, pids, why):
 # --- which puzzles --------------------------------------------------------------
 
 #: The one reason of home_only that ends by itself, minutes after another run or a hand has read it.
-UNREAD_PREAMBLE = "its preamble is read, and that committed, before a run"
+UNREAD_PREAMBLE = "its preamble is to be read a second time, which a run that withdrew here asked for"
 
 
 def home_only(pid):
@@ -315,7 +318,7 @@ def home_only(pid):
             return "held as clues alone, and its grid is made from a page kept at home"
     else:
         puzzle = read_puzzle_file(path)
-        if read_preamble.due(pid, puzzle):
+        if read_preamble.ask_path(pid).exists():   # one never read is read by the batch, before its hints
             return UNREAD_PREAMBLE
     if kept_fill.kept(pid):
         return "an earlier run's fill is kept at home"
@@ -388,7 +391,7 @@ def bagger(runs, queue):
 
 
 #: Raised when home_only's answer changes for a puzzle: what was remembered under another rule is asked again.
-RULE = 5
+RULE = 6
 
 
 class Whose:
@@ -839,9 +842,10 @@ def own_shards(*pids):
 
 def plain_files(job):
     """The files a run of `job` leaves besides the one-line ones and the tables. One on held answers has no fill."""
+    read = {f"grants/{pid}.json" for pid in job["ids"]}
     if job["solve"]:
-        return set(PLAIN)
-    return {"log", "asked"} | {f"{d}/{pid}.{ext}" for pid in job["ids"]
+        return set(PLAIN) | read
+    return {"log", "asked"} | read | {f"{d}/{pid}.{ext}" for pid in job["ids"]
                       for d, ext in (("ann", "json"), ("withdrawn", "txt"), ("withdrawn", "grant"))}
 
 
@@ -1200,6 +1204,73 @@ def discards_log():
     return Path(common).parent / ".ct-runs" / "discards" / "discards.log"
 
 
+# --- the preambles read before the hints --------------------------------------------
+
+def _at(commit, rel):
+    return json.loads(git("show", f"{commit}:{rel}"))
+
+
+def keep_readings(folder, base, pids):
+    """In the cloud: write the `preambleGrants` that a reading committed there since `base` gave each of `pids` to
+    `folder`/<id>.json. Taken before the hint run starts, and from the commit, so nothing that run does is in it."""
+    for pid in pids:
+        try:
+            rel = _rel(pid, "HEAD")
+            was, now = _at(base, rel), _at("HEAD", rel)
+        except UNREAD:   # held as its clues alone: there is nothing to read yet
+            continue
+        if "preambleGrants" in now and "preambleGrants" not in was:
+            _replace(Path(folder) / f"{pid}.json", json.dumps(now["preambleGrants"], ensure_ascii=False) + "\n")
+
+
+def file_readings(folder, pids):
+    """Put the preamble readings of the result `folder` on the files of `pids`, each through the checks a reading made
+    here gets (read_preamble.refused), for cloud_lane.sh to commit before the hints are applied: the hints are then
+    judged by it, and a hint that changes it is refused, as at home. A puzzle that has a reading by now keeps it.
+    Returns (the ids written, whether every reading brought was filed or not needed)."""
+    import cloud_why
+    import preamble_grants
+    import puzzle_paths
+    import puzzle_schema
+    import read_preamble
+    from puzzle_io import read_puzzle_file
+    from puzzle_write import write_puzzle_file
+    written, ok = [], True
+    for pid in pids:
+        brought = Path(folder) / "grants" / f"{pid}.json"
+        if not brought.exists():
+            continue
+        try:
+            path = puzzle_paths.find(pid)
+            puzzle = read_puzzle_file(path)
+            if not preamble_grants.unread(puzzle):
+                continue
+            new = puzzle_schema.order({**puzzle, "preambleGrants": json.loads(brought.read_text())})
+            wrong = "; ".join(read_preamble.refused(new))
+            if not wrong:
+                write_puzzle_file(path, new)
+                written.append(pid)
+        except UNREAD as e:
+            wrong = f"{type(e).__name__}: {e}"
+        if wrong:
+            ok = False
+            why = f"the cloud's reading of its preamble is refused: {' '.join(wrong.split())}"
+            cloud_why.refused(folder, pid, why[:cloud_why.MOST])
+            print(f"read_preamble: {pid}: {why}", file=sys.stderr)
+    return written, ok
+
+
+def read_since(base, pid):
+    """Whether all that changed on `pid`'s file from `base` to HEAD is that its preamble has been read: then what a run
+    wrote on it since `base` is still about this puzzle, and is judged by the reading that stands."""
+    try:
+        rel = _rel(pid, "HEAD")
+        was, now = _at(base, rel), _at("HEAD", rel)
+    except UNREAD:
+        return False
+    return "preambleGrants" not in was and now.pop("preambleGrants", None) is not None and was == now
+
+
 # --- hints on held answers, put on the committed puzzle ---------------------------
 
 def filed_there(pid, folder):
@@ -1369,6 +1440,14 @@ def main(argv):
         settle(args[0], args[1:])
     elif cmd == "hints" and len(args) >= 2:
         apply_hints(args[0], args[1:])
+    elif cmd == "readings" and len(args) >= 2:
+        written, ok = file_readings(args[0], args[1:])
+        print("\n".join(written))
+        return 0 if ok else 1
+    elif cmd == "keep-readings" and len(args) >= 3:
+        keep_readings(args[0], args[1], args[2:])
+    elif cmd == "read-since" and len(args) == 2:
+        return 0 if read_since(*args) else 1
     elif cmd == "there" and len(args) >= 3:
         for pid, outcome in there(args[0], args[1], args[2:]).items():
             folder = root() / "in" / lead_of(pid)
