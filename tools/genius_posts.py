@@ -9,10 +9,15 @@ posts quote every clue with its count. Each blogger lays a post out differently,
 into tools/data/genius_posts.json:
 
   {number: {"setter", "date", "post": the post's id, "preamble"?, "grid": rows,
-            "held"?: why it does not file, "countsFrom"?: "article", "clues": [{"lights", "clue", "count", "entries", "from"?}]}}
+            "held"?: why it does not file, "countsFrom"?: "article", "ops"?: [...],
+            "clues": [{"lights", "clue", "count", "entries", "from"?, "overwritten"?}]}}
 
 `entries` is what the grid takes, a word per light; `from` the answer of a light whose entry is
-another word. `clue` is null where the setter left the light unclued, `count` null where the post
+another word, made of it by one of `ops` (a substitution unless the read says otherwise; a whole
+other word where the instructions say so). `count` is as printed, so it counts `from` where there is
+one. `overwritten` names the lights whose numbers the clue refers to and the blogger wrote as
+"[ANSWER]": `clue` holds the number, and the post must print the clue with that light's answer
+there. `clue` is null where the setter left the light unclued, `count` null where the post
 left the count out. `grid` is the one the numbers, lengths and entries make (reconstruct_grid).
 
 Nothing here is taken on the reader's word: a puzzle files only when the cached post prints every
@@ -22,7 +27,8 @@ count per light: there the post need print the clues' words alone, and the count
 A blogger's own marks (MARKS) are taken out of both sides first.
 
 A post that quotes the special instructions gives the puzzle its `preamble`; one that only
-paraphrases them leaves it `awaitsPreamble`.
+paraphrases them takes its row of tools/data/preambles.json (a `preambleReport` and its grants,
+tools/file_preambles.py), or else is left `awaitsPreamble`.
 """
 import argparse
 import datetime
@@ -33,8 +39,11 @@ import sys
 from pathlib import Path
 
 import file_blog_puzzles
+import file_preambles
+import clue_text
 import filing
 import genius_puzzles as gp
+import puzzle_integrity
 import reconstruct_grid as rg
 from fetch_puzzle import puzzle_path
 from source_rows import source_clue
@@ -65,7 +74,7 @@ def post_prints(number, read, rendered):
     # A tag inside a word parts nothing ("desc<b>ribe</b>"), so words are compared unspaced, whatever the quotes.
     solid = lambda t: re.sub(r"\s+", "", re.sub("[‘’“”\"]", "'", plain(t, number)))
     page = solid(rendered)
-    said = [(c["clue"], None if read.get("countsFrom") else c["count"]) for c in read["clues"] if c["clue"]]
+    said = [(as_posted(read, c), None if read.get("countsFrom") else c["count"]) for c in read["clues"] if c["clue"]]
     said += [(read["preamble"], None)] if read.get("preamble") else []
     # The count's closing bracket is left off: No 123 prints "The foreign beast of burden (3,1".
     return [t for t, count in said if solid(t) + (f"({count}" if count else "") not in page]
@@ -74,6 +83,22 @@ def post_prints(number, read, rendered):
 def light(name):
     number, direction = name.split("-")
     return int(number), direction
+
+
+def answers(read):
+    """{light: the word its clue gives}: `from` where the grid takes another."""
+    return {l: (c.get("from") or {}).get(l, w) for c in read["clues"] for l, w in zip(c["lights"], c["entries"])}
+
+
+def as_posted(read, clue):
+    """A read clue's words as the post prints them: each `overwritten` light's number
+    as that light's answer in brackets."""
+    text, words = clue["clue"], answers(read)
+    for name in clue.get("overwritten") or []:
+        text, n = re.subn(rf"\b{light(name)[0]}\b", f"[{words[name]}]", text)
+        if n != 1:
+            raise ValueError(f"{name}: the clue names it {n} times")
+    return text
 
 
 def only_grid(read):
@@ -105,10 +130,18 @@ def build(number, read, post):
             return None, why
     elif only_grid(read) != read["grid"]:
         return None, "the numbers and entries do not make this grid alone"
-    entries = []
+    entries, recounted = [], []
     for c in read["clues"]:
         lead, way = light(c["lights"][0])
         count = c["count"] or str(sum(map(len, c["entries"])))
+        # A count of the answers, not of the words entered in their place: the
+        # puzzle is built on the entries' lengths and takes the printed count back.
+        lengths = [len(w) for w in c["entries"]]
+        if c.get("from") and [len((c["from"]).get(l, w)) for l, w in zip(c["lights"], c["entries"])] != lengths:
+            if clue_text.count_total(count) != sum(len(c["from"].get(l, w)) for l, w in zip(c["lights"], c["entries"])):
+                return None, f"{c['lights'][0]}: the count is not its answer's length"
+            recounted.append((c["lights"], count))
+            count = ",".join(map(str, lengths))
         for i, (name, word) in enumerate(zip(c["lights"], c["entries"])):
             n, d = light(name)
             see = f"See {lead}" if d == way else f"See {lead} {way}"
@@ -129,20 +162,32 @@ def build(number, read, post):
             by[c["lights"][0]]["clue"] = {"missing": True}
         elif not c["count"]:
             by[c["lights"][0]]["clue"]["countFrom"] = "grid"
-        for name, answer in (c.get("from") or {}).items():
-            steps = gp.steps_for(answer, by[name]["solution"], {"substitution"})
-            if not steps:
-                return None, f"{name}: no letter change turns {answer} into {by[name]['solution']}"
-            by[name]["alteration"] = {"from": answer, "steps": steps}
     if read.get("preamble"):
         puzzle["preamble"] = read["preamble"]
     else:
         puzzle["awaitsPreamble"] = True
+    row = json.loads(file_preambles.DATA.read_text(encoding="utf-8")).get(puzzle["id"])
+    if row:
+        puzzle, _changed = file_preambles.apply(puzzle, row)
+        by = {f"{e['number']}-{e['direction']}": e for e in puzzle["entries"]}
+    ops, whole = set(read.get("ops") or ["substitution"]), puzzle_integrity.replaces_word(puzzle)
+    for c in read["clues"]:
+        for name, answer in (c.get("from") or {}).items():
+            steps = gp.steps_for(answer, by[name]["solution"], ops, whole=whole)
+            if not steps:
+                return None, f"{name}: no allowed change turns {answer} into {by[name]['solution']}"
+            by[name]["alteration"] = {"from": answer, "steps": steps}
+    for names, count in recounted:
+        by[names[0]]["clue"]["enumeration"] = count
+        for name in names:
+            by[name]["clue"].pop("separators", None)
     puzzle["source"] = {"publisher": "Guardian", "url": post["link"], "retrievedFrom": "blog", "acquiredBy": GENERATOR,
                         "acquiredOn": datetime.date.today().isoformat(),
                         "gridOrigin": "published" if read.get("countsFrom") else "reconstructed"}
     puzzle["solutions"]["check"] = (
         "clues and answers read from the fifteensquared post, which prints each clue letter for letter; "
+        + ("the blogger's bracketed answers put back as the clue numbers they stand over; "
+           if any(c.get("overwritten") for c in read["clues"]) else "")
         + ("the grid and counts are the Guardian page's, every crossing agreeing" if read.get("countsFrom") else
            "the counts are the post's and the grid is the only one their numbers and entries make, "
            "every crossing agreeing"))

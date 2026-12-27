@@ -1281,8 +1281,6 @@ LOST_CAUSES = {
                     "capture): its fifteensquared post prints answers, not clues, so only a print copy files it",
     "wrong-page": "the Guardian's article for it prints the clues of No 118 (and the last five of its own), and "
                   "its fifteensquared post prints answers, not clues: only a print copy files it",
-    "post-held": "only its fifteensquared post prints its clues, and tools/genius_posts.py holds them: No 119's "
-                 "writes answers over two clue references; No 122's counts and preamble (its `held` reason)",
 }
 #: Checked 2026-10-12 on theguardian.com, fifteensquared and web.archive.org
 #: (whose captures of these 403'd or 503'd: re-check it when it answers).
@@ -1293,7 +1291,7 @@ LOST = {6: "not-on-guardian", 20: "not-on-guardian", 33: "not-on-guardian",
         # Checked 2026-10-13: series date pages, /article/ and genius-no-N slugs, Wayback.
         68: "not-migrated", 86: "not-migrated", 113: "not-migrated",
         # Checked 2026-12-26 against both posts.
-        114: "wrong-page", 119: "post-held", 122: "post-held"}
+        114: "wrong-page"}
 
 
 def printed_order(puzzle, clues):

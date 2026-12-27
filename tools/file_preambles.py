@@ -45,7 +45,8 @@ def apply(puzzle, row):
     """`puzzle` with `row`'s preamble, themeClue and preambleGrants on it, and whether it changed."""
     out = dict(puzzle)
     for key in ("preamble", "preambleReport", "themeClue", "preambleGrants"):
-        if row.get(key):
+        # [] is a preambleGrants too: read, and grants nothing.
+        if row.get(key) or (key == "preambleGrants" and key in row):
             out[key] = row[key]
     if row.get("cluesUnplaced"):
         out["cluesUnplaced"] = True

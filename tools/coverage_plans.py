@@ -111,7 +111,6 @@ BUCKETS = {
     ("trove", "canberra-reprint"): "canberra",
     ("none", "no-issue"): "no-issue", ("none", "no-issue-holiday"): "no-issue",
     ("none", "not-in-gale"): "not-in-gale", ("none", "reprint-page-missing"): "no-reprint-page",
-    ("guardian", "post-held"): "copy",
     # A book whose text is not held and only a loan would show: lent books are not copied.
     **{("book", c): "no-free-book" for c in ("no-saved-text", "no-credentials", "borrow-refused", "lending-limit",
                                              "text-not-public", "loan-only", "not-lendable")},

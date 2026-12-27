@@ -18,7 +18,7 @@ out = {b for b in coverage.CAUSES if cp.outside(*b)}
 assert {("none", "no-source"), ("book", "not-lendable"), ("book", "loan-only"), ("book", "no-credentials"),
         ("timesforthetimes", "answers-only")} <= out
 assert not {s for s, _ in out} & {"gale", "archive.org", "trove", "discovered"}, out
-assert not out & {("guardian", "post-held"), ("andlit", "form"), ("andlit", "ocr-blank"),
+assert not out & {("andlit", "form"), ("andlit", "ocr-blank"),
                 ("book", "not-split"), ("book", "reread-due"), ("timesforthetimes", "no-grid")}
 # A measured book is as long as it was measured, whatever a read numbered; an unmeasured one as long as proven.
 assert coverage.book_length(240, 300, 215, {292: {}, None: {}}, {214}) == 240
