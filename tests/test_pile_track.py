@@ -210,6 +210,9 @@ assert "ftcryptic hints: 513" in text and "given for 3," in text and "nation" no
 assert not heard(state, T + 20 * MIN), "asked once in RECHECK"
 pt.record(state, {}, {"at": T + 30 * MIN, "paper": "ftcryptic", "pile": "hints", "action": "checked", "found": "all are queued"})
 assert pt.statuses(state, T + 70 * MIN)["ftcryptic/hints"] == "wait"
+# A reason says itself how many it is of, where its writer counted them.
+pt.record(state, {}, {"at": T, "paper": "nation", "pile": "hints", "action": "wait", "until": T + 9000 * MIN, "why": "x", "of": 3})
+assert pt.statuses(state, T + 70 * MIN)["nation/hints"] == "idle"
 # One given before the first count has no size to judge by.
 state = fresh(azed__hints=0)
 pt.record(state, {}, {"at": T, "paper": "azed", "pile": "hints", "action": "wait", "until": T + 9000 * MIN, "why": "x"})
@@ -222,7 +225,7 @@ row = {"tls": [30, 20, 10, 9, 8, None, None, None]}
 progress.load_counts = lambda: {"at": "x", "piles": {}, "series": {}}
 progress.load = lambda: {"2026-12-27": row}
 progress.clue_lists = lambda: {"tls": 0}
-state = {"piles": {}}
+state, at, pt.row_at = {"piles": {}}, pt.row_at, lambda: T - 60
 pt.counted(state, T)
 assert state["piles"]["tls/hints"]["n"] == 1
 state["piles"]["tls/hints"]["n"] = 7
@@ -231,6 +234,17 @@ assert state["piles"]["tls/hints"]["n"] == 7, "the same count is taken once"
 row["tls"][4] = 9
 pt.counted(state, T)
 assert state["piles"]["tls/hints"]["n"] == 0
+# What moved since that row was counted stands on top of it; what moved before is in it.
+state = {"piles": {}}
+row["tls"][4] = 8   # one of nine waits for hints
+pt.counted(state, T)
+for minute in (1, 30, 40, 50):
+    pt.record(state, {}, {"at": T + minute * MIN, "paper": "tls", "pile": "answers", "action": "filed", "to": "hints"})
+assert state["piles"]["tls/hints"]["n"] == 5
+row["tls"][3], row["tls"][4], pt.row_at = 10, 9, lambda: T + 2 * MIN   # counted again: the first is in it
+pt.counted(state, T + 60 * MIN)
+assert (state["piles"]["tls/hints"]["n"], len(state["moves"])) == (4, 6), state
+pt.row_at = at
 for name, was in held.items():
     setattr(progress, name, was)
 

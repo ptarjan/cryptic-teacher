@@ -5,7 +5,7 @@ hour in which nothing was, or after three in which nobody checked why it waits.
     python3 tools/pile_track.py tick [--alarm] [--publish]   # the cryptic-pile-track plugin, every five minutes
     python3 tools/pile_track.py show                         # every pile as the state has it, and what would alarm
     python3 tools/pile_track.py note azed copy [--action read|refused|ruled_out] [--key 1763]
-    python3 tools/pile_track.py wait azed copy --until 2026-12-27T09:00 --why "reader fix is being tested"
+    python3 tools/pile_track.py wait azed copy --until 2026-12-27T09:00 --why "reader fix is being tested" [--of 57]
     python3 tools/pile_track.py checked azed copy [PAPER PILE ...] --found "what was looked at"
 
 A tick reads only what was added since the last one: new lines of the logs below, from the byte it stopped at, and the
@@ -324,8 +324,25 @@ def commit_events(old, new):
 
 # -------------------------------------------------------------- the state
 
+def row_at():
+    """When the newest day's row of tools/data/progress.json was counted: the commit that brought it here. 0: git cannot say."""
+    try:
+        return int(git("log", "-1", "--format=%ct", "--", "tools/data/progress.json") or 0)
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return 0
+
+
+def resize(state, name, by, at):
+    """Move a pile's size by an event of time `at`, kept for the next count to stand on (counted)."""
+    pile = state["piles"].setdefault(name, {"n": 0})
+    pile["n"] = max(pile["n"] + by, 0)
+    state.setdefault("moves", []).append([at, name, by])
+
+
 def counted(state, now):
-    """Set each pile's size from the newest nightly count, once a count; the times stay."""
+    """Set each pile's size from the newest nightly count, once a count; the times stay. A row counted at noon and read
+    at four knows nothing of what moved between, so those moves are put on top of it (12-27: without them Nation's 40
+    hinted that afternoon waited for hints again, and 400 Canberra puzzles filed since were none)."""
     counts, days = progress.load_counts(), progress.load()
     day = max(days)
     row, piles = progress.with_counts(days[day], counts), counts.get("piles", {})
@@ -340,12 +357,17 @@ def counted(state, now):
              for key, n in progress.split(c, piles.get(s, {}), lists[s]).piles.items()}
     fell = {**{f"{s}/{key}": d for s, keys in counts.get("moved", {}).items() for key, d in keys.items()},
             **{f"{s}/{key}": d for (s, key), (_, d) in progress.site_piles(days).items()}}
+    since = max(epoch(load(PILES, {}).get("at")) or 0, row_at())
+    state["moves"] = [m for m in state.get("moves", ()) if m[0] > since]
+    moved = collections.Counter()
+    for _, name, by in state["moves"]:
+        moved[name] += by
     for name in sizes.keys() | state["piles"].keys():
         pile = state["piles"].setdefault(name, {})
-        pile["n"] = sizes.get(name, 0)
+        pile["n"] = max(sizes.get(name, 0) + moved[name], 0)
         if name in fell:  # the pile shrank before that morning's count: a bound for a pile no event has reached
             pile["fell"] = epoch(fell[name]) + COUNT_HOUR * HOUR
-    state["counted"], state["counted_at"] = stamp, epoch(load(PILES, {}).get("at")) or now
+    state["counted"], state["counted_at"] = stamp, since or now
 
 
 def index(state):
@@ -407,7 +429,7 @@ def record(state, where, ev):
         return
     if action == "wait":
         row = piles.setdefault(f"{s}/{ev['pile']}", {"n": 0})
-        row.update(until=epoch(ev.get("until")), why=ev.get("why"), noted=at, checked=at, estimated=False, sized=row["n"])
+        row.update(until=epoch(ev.get("until")), why=ev.get("why"), noted=at, checked=at, estimated=False, sized=ev.get("of") or row["n"])
         row.pop("found", None)
         return
     if action == "checked":  # a look at why it waits: no work on the pile, and no later end
@@ -435,9 +457,9 @@ def record(state, where, ev):
     hour = str(int(at // HOUR))
     row.setdefault("hours", {})[hour] = row.setdefault("hours", {}).get(hour, 0) + 1
     if at >= state.get("counted_at", 0):
-        row["n"] = max(row["n"] - 1, 0)
+        resize(state, f"{s}/{pile}", -1, at)
         if to:
-            piles.setdefault(f"{s}/{to}", {"n": 0})["n"] += 1
+            resize(state, f"{s}/{to}", 1, at)
     for k in (ev.get("key"), ev.get("number")):
         if str(k) in known:
             known[str(k)] = state["moved"][f"{s}/{k}"] = to
@@ -741,6 +763,7 @@ def main(argv=None):
         if cmd == "wait":
             p.add_argument("--until", required=True, help="ISO time")
             p.add_argument("--why", required=True)
+            p.add_argument("--of", type=int, help="how many puzzles the reason is of (default: the pile's size)")
         else:
             p.add_argument("--action", default="read", choices=("read", "refused", "ruled_out"))
             p.add_argument("--key", help="print date or number")
@@ -765,7 +788,7 @@ def main(argv=None):
             if args.cmd == "wait" and not epoch(args.until):
                 ap.error("--until is not an ISO time")
             action = args.action if args.cmd == "note" else "wait"
-            more = {"key": args.key} if args.cmd == "note" else {"until": args.until, "why": args.why}
+            more = {"key": args.key} if args.cmd == "note" else {"until": args.until, "why": args.why, "of": args.of}
         if not all(pile_notes.add(s, k, action, **more) for s, k in named):
             print(f"nothing recorded: no pile tracker store here ({pile_notes.STORE}); run it on the home server "
                   "or ask #cryptic-crosswords to", file=sys.stderr)
