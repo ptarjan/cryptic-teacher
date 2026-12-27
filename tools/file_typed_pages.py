@@ -56,6 +56,7 @@ import json
 import os
 import re
 import tempfile
+import traceback
 from pathlib import Path
 
 import enumeration
@@ -1491,6 +1492,7 @@ def main(argv=None):
             (filed_page if pid in filed else routes.get(series, scan_page))(pid)
         except Exception as e:  # one bad page is a row, not the end of the run
             rows[pid]["result"] = f"error: {type(e).__name__}: {e}"[:300]
+            traceback.print_exc()
         if args.show and rows[pid].get("result") in ("files", "filed") and pid in shown:
             (args.show / f"{pid}.json").write_text(json.dumps(shown[pid], indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     args.out.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows.values()), encoding="utf-8")

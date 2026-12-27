@@ -268,7 +268,7 @@ def typed_copy(fa, copy_, clues, alike=(), like=None):
                 e["clue"] = {"text": said[light_of(e)]}
             continue
         text, count = clues[light_of(e)]
-        e["clue"] = {"text": text, **(bare[light_of(e)] if light_of(e) in bare else {"enumeration": count})}
+        e["clue"] = {"text": text, **(bare[light_of(e)] if light_of(e) in bare else {"enumeration": count} if count else {})}
         if light_of(e) in alike and (odd := odd_alike(text)):
             e["clue"]["asPrinted"] = odd
     puzzle_io.enumeration_separators(puzzle["entries"])  # the word breaks its count prints, as a reader's build lays them
