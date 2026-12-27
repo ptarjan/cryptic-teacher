@@ -67,6 +67,8 @@ import json
 from pathlib import Path
 
 import coverage_plans
+import renamed_ids
+import series as series_meta
 
 ROOT = Path(__file__).resolve().parent.parent
 HISTORY = ROOT / "tools" / "data" / "progress.json"
@@ -125,7 +127,8 @@ def index_counts(puzzles):
 def own(row):
     """[known, acquired] of one series' saved ledger row, less the puzzles it
     lists as filed under another series (the ledger's `reprinted`: a Canberra
-    Times puzzle that is the Times' own, a book's that is a Guardian's). The
+    Times puzzle that is the Times' own, a book's that is a Guardian's, a
+    Telegraph puzzle held as a book's). The
     series that holds the file counts it, so counting it here too would show
     it as a puzzle still to find."""
     gone = row.get("reprinted", 0)
@@ -218,14 +221,23 @@ Split.outside = property(lambda self: sum(self.absent.values()))
 Split.target = property(lambda self: self.hinted + sum(self.piles.values()))
 
 
-def split(c, buckets):
-    """The Split of one series' row `c` and its ledger `buckets` ({"<source>/<cause>": puzzles}).
+def clue_lists(root=ROOT):
+    """{series: puzzles held as clues with no grid}: the files in clues_only/, less a book's copy of a puzzle
+    held elsewhere (renamed_ids.json). Counted off the files, never as the ledger's acquired less the row's filed:
+    those are two counts of two hours, and every puzzle filed between them read as one with no grid."""
+    renamed = renamed_ids.read(root / "tools" / "data" / "renamed_ids.json")
+    return collections.Counter(series_meta.parse_id(p.stem)[0] for p in (root / "clues_only").glob("*/*.json")
+                               if p.stem not in renamed)
+
+
+def split(c, buckets, gridless=0):
+    """The Split of one series' row `c`, its ledger `buckets` ({"<source>/<cause>": puzzles}) and its clue_lists().
 
     The target is what is known less `outside`, so target + outside is every puzzle known. The files are
     live and the buckets last night's: a puzzle filed since is still in a bucket, so the surplus comes off
     the piles being worked, the unread pages first, then the largest. What is left over is an issue printed
     since the count, and the target grows by it. A puzzle no bucket explains is "unsorted", in the target."""
-    known, acquired, filed, solved, hinted = c[:5]
+    known, _, filed, solved, hinted = c[:5]
     solved = min(solved, filed)
     hinted = min(hinted, solved)
     piles, absent = collections.Counter(), collections.Counter()
@@ -234,7 +246,7 @@ def split(c, buckets):
         into = absent if coverage_plans.outside(*bucket) else piles
         into[coverage_plans.plan_key(*bucket) or "unsorted"] += n
     outside = sum(absent.values())
-    piles["grid"] += max((acquired or 0) - filed, 0)
+    piles["grid"] += gridless
     over = sum(piles.values()) - max((known or 0) - outside - filed, 0)
     piles["unsorted"] += max(-over, 0)
     for key in sorted(piles, key=lambda k: (k != "read", -piles[k])):
@@ -247,18 +259,17 @@ def split(c, buckets):
 
 def site_piles(days):
     """{(series, key): (puzzles, the day it last moved)} of the newest day's piles that no ledger bucket holds:
-    on the site and waiting for hints or answers, or held as clues with no grid. New puzzles refill the first
-    two, so they move on a day hints or answers were added, not on one the pile shrank."""
+    on the site and waiting for hints or answers. New puzzles refill both, so they move on a day hints or
+    answers were added, not on one the pile shrank."""
     marks, now = [], {}
     for day in sorted(days):
         now, mark = {}, {}
         for s, c in days[day].items():
-            _, acquired, filed, solved, hinted = c[:5]
+            filed, solved, hinted = c[2:5]
             solved = min(solved, filed)
             hinted = min(hinted, solved)
-            grid = max((acquired or 0) - filed, 0)
-            now.update({(s, "hints"): solved - hinted, (s, "answers"): filed - solved, (s, "grid"): grid})
-            mark.update({(s, "hints"): -hinted, (s, "answers"): -solved, (s, "grid"): grid})
+            now.update({(s, "hints"): solved - hinted, (s, "answers"): filed - solved})
+            mark.update({(s, "hints"): -hinted, (s, "answers"): -solved})
         marks.append((day, mark))
     fell = coverage_plans.last_fell(marks)
     return {k: (n, fell[k]) for k, n in now.items() if n}

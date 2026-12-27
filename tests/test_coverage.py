@@ -310,6 +310,8 @@ led.filed = {"2000-01-03", "2000-01-08"}
 led.exists = led.filed | {f"2000-01-0{d}" for d in (4, 5, 6, 7)}
 cov.claim_twins(led, "times", {10: "2000-01-03", 15: "2000-01-08"}, D(2000, 1, 8))
 assert led.filed == {"2000-01-03", "2000-01-05", "2000-01-08"}, led.filed
+assert led.reprinted == {"2000-01-05"}, "filed under the book: progress.own() counts it there alone"
+assert cov.own_numbers("toughie") == {2000, 2001, 100012}
 import book_twins
 book_twins.add("book-1001", "toughie-2009", root=sroot)
 assert book_twins.read(sroot)["book-1001"] == "toughie-2003", "a written row stands"

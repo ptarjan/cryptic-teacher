@@ -209,7 +209,8 @@ def progress_page(idx, today=None, now=None, counts=None):
     counts = progress.load_counts() if counts is None else counts
     days = progress.with_today(progress.load(), progress.index_counts(idx["puzzles"]), today)
     days[today] = progress.with_counts(days[today], counts)
-    splits = {s: progress.split(c, counts.get("piles", {}).get(s, {})) for s, c in days[today].items()}
+    lists = progress.clue_lists()
+    splits = {s: progress.split(c, counts.get("piles", {}).get(s, {}), lists[s]) for s, c in days[today].items()}
     stages = [sum(col) for col in zip(*map(split_stages, splits.values()))]
     wait = waits(days, today, stages)
     if stages[3] and counts.get("readPace", 0) >= 1:  # the unread pages' own nightly fall, where it is recorded

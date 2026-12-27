@@ -3,6 +3,8 @@
 the target and what is left out of it are every missing puzzle, per paper and in total.
 """
 import re
+import tempfile
+from pathlib import Path
 
 import _path  # puts tools/ on sys.path
 import coverage
@@ -47,7 +49,7 @@ assert "newthing odd" in coverage.note(led, None)
 # known 100, acquired 42, 40 files (2 held as clues only), 35 solved, 30 hinted; 58 missing.
 row = [100, 42, 40, 35, 30, None, None, None]
 buckets = {"none/no-source": 20, "gale/blank-clues": 25, "gale/downloaded": 10, "timesforthetimes/answers-only": 3}
-got = P.split(row, buckets)
+got = P.split(row, buckets, 2)
 assert got.outside == 23 and got.absent == {"no-source": 20, "no-clues": 3} and got.hinted == 30
 assert got.piles == {"hints": 5, "answers": 5, "grid": 2, "reread": 25, "read": 10}, got.piles
 assert got.target == got.hinted + sum(got.piles.values()) == 77 and got.target + got.outside == 100
@@ -62,7 +64,7 @@ assert later.target == 77 and later.piles["reread"] == 25 and later.outside == 2
 new = P.split([10, 9, 10, 10, 10, None, None, None], {"times-feed/not-in-feed": 1})
 assert new.target == 10 and new.outside == 1 and not new.piles, new   # a new issue the count has not seen
 # With no buckets recorded, the unexplained ones stay in the target.
-assert P.split(row, {}).piles["unsorted"] == 58 and P.split(row, {}).outside == 0
+assert P.split(row, {}, 2).piles["unsorted"] == 58 and P.split(row, {}).outside == 0
 assert P.split([None, None, 3, 2, 1, None, None, None], {}).target == 3
 # The unread pages are dated by their own nightly fall, new downloads taken off.
 assert P.read_pace([("2026-12-01", 100), ("2026-12-02", 80), ("2026-12-03", 60), ("2026-12-04", 70)]) == 20
@@ -100,10 +102,20 @@ led.estimate = lambda n: 726473  # 1990-01-06
 rows = []
 coverage.piles_by_key({"tls": led}, rows)
 assert [r for r in rows if r[1] == 1] == [["tls", 1, "reread", "gale/blank-clues", ["1990-01-05"], "1990-01-06"]], rows
-# Hints written move their pile even on a day new puzzles refilled it; clues with no grid move when one is filed.
+# Hints written move their pile even on a day new puzzles refilled it.
 site = P.site_piles({"2026-12-20": {"times": [20, 12, 10, 8, 5, None, None, None]},
                      "2026-12-21": {"times": [20, 12, 12, 11, 7, None, None, None]},
                      "2026-12-22": {"times": [20, 14, 12, 11, 7, None, None, None]}})
-assert site == {("times", "hints"): (4, "2026-12-21"), ("times", "answers"): (1, "2026-12-21"),
-                ("times", "grid"): (2, "2026-12-21")}, site
+assert site == {("times", "hints"): (4, "2026-12-21"), ("times", "answers"): (1, "2026-12-21")}, site
+# A puzzle filed between the night's row and its ledger is not one with no grid: only a held clue list is.
+stale = P.split([100, 60, 40, 35, 30, None, None, None], {"gale/blank-clues": 40})
+assert stale.piles == {"hints": 5, "answers": 5, "reread": 40, "unsorted": 20}, stale.piles
+with tempfile.TemporaryDirectory() as d:
+    held = Path(d)
+    (held / "clues_only" / "book").mkdir(parents=True)
+    (held / "tools" / "data").mkdir(parents=True)
+    for n in (1001, 1002):
+        (held / "clues_only" / "book" / f"book-{n}.json").write_text("{}")
+    (held / "tools" / "data" / "renamed_ids.json").write_text('{"README": "", "book-1002": "times-12"}')
+    assert P.clue_lists(held) == {"book": 1}, "a list renamed to a held puzzle is its copy, not one to place"
 print("ok")

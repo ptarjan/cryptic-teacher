@@ -281,7 +281,7 @@ class Ledger:
     def __init__(self, name, unit):
         self.name, self.unit = name, unit
         self.exists, self.filed = set(), set()
-        # The filed keys that are another series' puzzle filed there (reprinted_ids): they are
+        # The filed keys that are filed under another series (reprinted_ids, twin_ids): they are
         # in this ledger's exist and filed, and counted again by the series that holds them.
         self.reprinted = set()
         self.claims = {}
@@ -358,13 +358,8 @@ def jsonl(path):
         return []
 
 
-def held_numbers(series):
-    """The numbers of `series` filed in puzzles/ or held clues-only, read off
-    the file names, those held as a book's puzzle (twin_ids), and, for a series
-    that carries reprints, those filed as the original they reprint
-    (reprinted_ids): one puzzle, filed in both, so a rename out of the series
-    is no loss. Specials (series.is_special) are
-    outside the sequence and left out."""
+def own_numbers(series):
+    """The numbers of `series` with a file of their own, in puzzles/ or clues_only/."""
     out = set()
     for p in [*(ROOT / "puzzles" / series).glob(f"*/{series}-*.json"),
               *(ROOT / "clues_only" / series).glob(f"{series}-*.json")]:
@@ -372,6 +367,17 @@ def held_numbers(series):
             out.add(int(p.stem.rsplit("-", 1)[1]))
         except ValueError:
             pass
+    return out
+
+
+def held_numbers(series):
+    """The numbers of `series` filed in puzzles/ or held clues-only, read off
+    the file names, those held as a book's puzzle (twin_ids), and, for a series
+    that carries reprints, those filed as the original they reprint
+    (reprinted_ids): one puzzle, filed in both, so a rename out of the series
+    is no loss. Specials (series.is_special) are
+    outside the sequence and left out."""
+    out = own_numbers(series)
     if series_meta.carries_reprints(series):
         out |= {series_meta.parse_id(i)[1] for i in reprinted_ids(series)}
     out |= {series_meta.parse_id(i)[1] for i in twin_ids(series)}
@@ -422,6 +428,7 @@ def claim_twins(led, series, by_number, today):
             want = bisect.bisect_left(days, day) + n - number
             key = min(free, key=lambda d: (abs(bisect.bisect_left(days, d) - want), d))
         led.filed.add(key)
+        led.reprinted.add(key)
 
 
 def reprinted_ids(series):
@@ -1088,8 +1095,10 @@ def collect(today=None):
         led.dates = dated[s]
         led.exists = {n for a, b in number_runs(s, held, today) for n in range(a, b + 1)}
         led.filed = held & led.exists
+        # Filed under another series: a reprint kept as its original, or a puzzle whose only file is a book's.
+        led.reprinted = {series_meta.parse_id(i)[1] for i in twin_ids(s)} - own_numbers(s)
         if series_meta.carries_reprints(s):
-            led.reprinted = {series_meta.parse_id(i)[1] for i in reprinted_ids(s)}
+            led.reprinted |= {series_meta.parse_id(i)[1] for i in reprinted_ids(s)}
         for n, blog, cause in listed:
             if n in led.exists:
                 led.claim(n, blog, cause)
@@ -1292,6 +1301,7 @@ def trove():
     for art in unread:
         led.exists.add(trove_key(art, dates))
         led.claim(trove_key(art, dates), "trove", "not-read")
+    led.reprinted |= twins & led.exists - led.filed
     led.filed |= twins & led.exists
     if unread:
         led.notes.append(f"{len(unread)} fetched articles are unread; some may prove not to be cryptics")
