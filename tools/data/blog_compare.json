@@ -1,14 +1,14 @@
 {
  "_why": "Our annotations against the blogs' marked facts (tools/blog_compare.py). Rates are disagreements per clue where both sides mark that fact; `due` is each puzzle's clues still disagreeing, unfiled in blog_disagree, which tools/prereset_backfill.sh re-checks. A disagreement is a prompt to check, not an overwrite.",
  "coverage": {
-  "blog_hinted_clues": 715,
-  "blog_hinted_partial_puzzles": 308,
-  "blog_hinted_puzzles": 11,
-  "blog_marked_clues": 696,
-  "clues": 3539676,
-  "puzzles": 116595,
-  "unhinted_clues": 67346,
-  "unhinted_puzzles": 223
+  "blog_hinted_clues": 621,
+  "blog_hinted_partial_puzzles": 309,
+  "blog_hinted_puzzles": 7,
+  "blog_marked_clues": 604,
+  "clues": 3584386,
+  "puzzles": 117889,
+  "unhinted_clues": 107354,
+  "unhinted_puzzles": 1361
  },
  "summary": {
   "azed": {
@@ -69,7 +69,7 @@
    "definition_compared": 114949,
    "definition_disagree": 1,
    "definition_kept": 180,
-   "type_compared": 82771,
+   "type_compared": 82773,
    "type_disagree": 4,
    "type_kept": 721,
    "definition_rate": 0.0,
@@ -77,26 +77,26 @@
    "type_rate": 0.0
   },
   "genius": {
-   "blocks_compared": 2852,
+   "blocks_compared": 2881,
    "blocks_kept": 16,
-   "clues": 4302,
-   "definition_compared": 3366,
+   "clues": 4349,
+   "definition_compared": 3388,
    "definition_disagree": 1,
    "definition_kept": 7,
-   "type_compared": 1967,
-   "type_disagree": 7,
+   "type_compared": 1994,
+   "type_disagree": 11,
    "type_kept": 30,
    "definition_rate": 0.03,
    "blocks_rate": 0.0,
-   "type_rate": 0.36
+   "type_rate": 0.55
   },
   "independent": {
-   "blocks_compared": 76604,
+   "blocks_compared": 76605,
    "blocks_kept": 94,
-   "clues": 122807,
-   "definition_compared": 98009,
+   "clues": 122809,
+   "definition_compared": 98010,
    "definition_kept": 195,
-   "type_compared": 67849,
+   "type_compared": 67854,
    "type_kept": 480,
    "definition_rate": 0.0,
    "blocks_rate": 0.0,
@@ -176,13 +176,13 @@
    "type_rate": 0.0
   },
   "telegraph": {
-   "blocks_compared": 53010,
+   "blocks_compared": 53042,
    "blocks_kept": 32,
-   "clues": 138460,
-   "definition_compared": 104823,
+   "clues": 138545,
+   "definition_compared": 104856,
    "definition_disagree": 1,
    "definition_kept": 89,
-   "type_compared": 39582,
+   "type_compared": 39607,
    "type_disagree": 3,
    "type_kept": 362,
    "definition_rate": 0.0,
@@ -190,12 +190,12 @@
    "type_rate": 0.01
   },
   "times": {
-   "blocks_compared": 57983,
+   "blocks_compared": 57989,
    "blocks_kept": 48,
-   "clues": 94964,
-   "definition_compared": 92901,
+   "clues": 94993,
+   "definition_compared": 92930,
    "definition_kept": 113,
-   "type_compared": 55237,
+   "type_compared": 55242,
    "type_kept": 259,
    "definition_rate": 0.0,
    "blocks_rate": 0.0,
@@ -204,10 +204,10 @@
   "timesclub": {
    "blocks_compared": 2933,
    "blocks_kept": 2,
-   "clues": 4102,
+   "clues": 4103,
    "definition_compared": 3962,
    "definition_kept": 2,
-   "type_compared": 1579,
+   "type_compared": 1580,
    "type_kept": 11,
    "definition_rate": 0.0,
    "blocks_rate": 0.0,
@@ -252,30 +252,30 @@
    "type_rate": 0.27
   },
   "toughie": {
-   "blocks_compared": 29090,
+   "blocks_compared": 29096,
    "blocks_disagree": 1,
    "blocks_kept": 45,
-   "clues": 95256,
-   "definition_compared": 80279,
+   "clues": 95309,
+   "definition_compared": 80305,
    "definition_kept": 120,
-   "type_compared": 17005,
+   "type_compared": 17015,
    "type_disagree": 5,
-   "type_kept": 306,
+   "type_kept": 307,
    "definition_rate": 0.0,
    "blocks_rate": 0.0,
    "type_rate": 0.03
   },
   "ALL": {
-   "blocks_compared": 547584,
+   "blocks_compared": 547658,
    "blocks_disagree": 3,
    "blocks_kept": 591,
-   "clues": 974261,
-   "definition_compared": 858868,
+   "clues": 974478,
+   "definition_compared": 858979,
    "definition_disagree": 10,
    "definition_kept": 1171,
-   "type_compared": 499316,
-   "type_disagree": 31,
-   "type_kept": 3570,
+   "type_compared": 499391,
+   "type_disagree": 35,
+   "type_kept": 3571,
    "definition_rate": 0.0,
    "blocks_rate": 0.0,
    "type_rate": 0.01
@@ -303,6 +303,20 @@
     "clue": "Make nuts hurt, enclosed in these?",
     "answer": "UNDERCLOTHES",
     "warning": "typed cryptic definition, but Fifteensquared parses it as 'anagram' (https://fifteensquared.net/2017/12/22/financial-times-15739-julius/). If the anagram is there, annotate it. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"type\", \"<one sentence: why ours is right>\"] to the entry"
+   },
+   {
+    "puzzle": "genius-119",
+    "entry": "10-across",
+    "clue": "Opening of sonata, Debussy's second, Frenchman composed",
+    "answer": "NESERE",
+    "warning": "typed 'letter selection + charade', but Fifteensquared parses it as 'anagram' (https://fifteensquared.net/2013/06/03/guardian-genius-119-picaroon/). One of the two reads the clue another way. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"type\", \"<one sentence: why ours is right>\"] to the entry"
+   },
+   {
+    "puzzle": "genius-119",
+    "entry": "20-across",
+    "clue": "Barcelona's the well-balanced team",
+    "answer": "VENELE",
+    "warning": "typed 'charade', but Fifteensquared parses it as 'anagram' (https://fifteensquared.net/2013/06/03/guardian-genius-119-picaroon/). One of the two reads the clue another way. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"type\", \"<one sentence: why ours is right>\"] to the entry"
    },
    {
     "puzzle": "genius-132",
@@ -352,20 +366,6 @@
     "clue": "Must possess said pair",
     "answer": "HAVETO",
     "warning": "typed 'homophone + charade', but Big Dave's Crossword Blog parses it as 'double definition' (https://bigdave44.com/2009/02/19/dt-cryptic-no-25852-review/). One of the two reads the clue another way. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"type\", \"<one sentence: why ours is right>\"] to the entry"
-   },
-   {
-    "puzzle": "telegraph-26078",
-    "entry": "6-across",
-    "clue": "Accommodation provided for the majority of electricians",
-    "answer": "GAFF",
-    "warning": "typed 'deletion', but Big Dave's Crossword Blog parses it as 'double definition' (https://bigdave44.com/2009/11/05/dt-26078/). One of the two reads the clue another way. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"type\", \"<one sentence: why ours is right>\"] to the entry"
-   },
-   {
-    "puzzle": "timesquick-549",
-    "entry": "13-across",
-    "clue": "How to get NI to surrender?",
-    "answer": "TURNIN",
-    "warning": "typed 'charade', but Times for the Times parses it as 'double definition' (https://timesforthetimes.co.uk/quick-cryptic-549-by-izetti). One of the two reads the clue another way. Fix ours if the blog is right; if ours stands, add \"blogDisagree\": [\"type\", \"<one sentence: why ours is right>\"] to the entry"
    }
   ],
   "blocks": [
@@ -522,6 +522,24 @@
   "genius-112": [
    [
     "4-down",
+    "type"
+   ]
+  ],
+  "genius-119": [
+   [
+    "10-across",
+    "type"
+   ],
+   [
+    "13-across",
+    "type"
+   ],
+   [
+    "20-across",
+    "type"
+   ],
+   [
+    "26-across",
     "type"
    ]
   ],
