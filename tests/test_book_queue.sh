@@ -22,8 +22,11 @@ trap 'rm -rf "$tree"' EXIT
 # Cached book text lives under tools/downloads.py's root; keep the real one out of it.
 export CT_DOWNLOADS="$tree/downloads"
 mkdir -p "$tree/tools/data" "$tree/puzzles/book/2000"
-cp "$REPO/tools/book_queue.py" "$REPO/tools/downloads.py" "$REPO/tools/dir_cache.py" "$REPO/tools/json_merge.py" \
-  "$REPO/tools/media_manifest.py" "$REPO/tools/local_config.py" "$tree/tools/"
+# Every module book_queue may load (code_reach.modules), so a new import needs no line here.
+for m in $(cd "$REPO/tools" && python3 -c 'import code_reach; print(*sorted(code_reach.modules("book_queue")))'); do
+  cp "$REPO/tools/$m.py" "$tree/tools/"
+done
+cp "$REPO/tools/data/book_mends.json" "$tree/tools/data/"
 # The book texts' manifest (media_manifest.BOOK_TEXTS), as its one-off build leaves it.
 mkdir -p "$CT_DOWNLOADS/.manifest" "$CT_DOWNLOADS/ia-books"
 : > "$CT_DOWNLOADS/.manifest/ia-books.jsonl"
