@@ -612,6 +612,32 @@ print(len(read), len(set(read)))")
 check "the time budget stops new reads and leaves the rest pending" "1 2 True
 3 3" "$got"
 
+# The ledger is only added to: another machine appends to it too, and a rewrite of
+# the rows loaded at the start lost what it added since.
+got=$(cd "$REPO/tools" && python3 -c "
+import file_trove_puzzles as F, io, json, pathlib, shutil, tempfile
+d = pathlib.Path(tempfile.mkdtemp())
+shutil.copytree('$FIX', d / 'cache')
+ledger = d / 'filed.jsonl'
+# (no spaces, a superseded row, and a row stamp_cause gives a cause: a rewrite would change each)
+ledger.write_text(''.join(json.dumps(r, separators=(',', ':')) + chr(10) for r in (
+    {'article': 'x', 'n': 1}, {'article': 'x', 'n': 2}, {'article': 'y', 'refused': 'r'})))
+before = ledger.read_bytes()
+read = []
+def consider(a, taken):
+    read.append(a.name)
+    with open(ledger, 'a') as out:
+        out.write(json.dumps({'article': 'theirs%d' % len(read)}) + chr(10))
+    return {'skip': 'test'}, None, None
+F.consider = consider
+F.run(d / 'cache', ledger=ledger, out=io.StringIO(), puzzles=d / 'out')
+after = ledger.read_bytes()
+rows = F.scan_queue.ledger_rows(ledger, 'article')
+print(after.startswith(before), len(read), all('theirs%d' % n in rows for n in range(1, len(read) + 1)),
+      all(rows[a]['skip'] == 'test' for a in read), rows['y'].get('inputs') == '',
+      sum(l.startswith(b'{\"article\": \"y\"') for l in after.splitlines()))")
+check "a run adds to the ledger: earlier lines unchanged, a row added meanwhile stands" "True 3 True True True 1" "$got"
+
 # What OCR read before a list's first number is not a clue; a list led by
 # words lost its first number, which the grid places.
 got=$(cd "$REPO/tools" && python3 -c "

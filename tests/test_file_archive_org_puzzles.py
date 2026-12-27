@@ -392,10 +392,14 @@ rk.write_text("".join(json.dumps(r) + "\n" for r in (
     {"edition": "NewsUK1990UKEnglish/1990-01-01_1", "scanKey": old_key, "filesHash": "h", "scan": {}},
     {"edition": "GaleTelegraph1975UKEnglish/1975-03-04", "scanKey": old_key, "filesHash": "h", "scan": {}})))
 stood = [f.scan_current(r, "h") for r in f.scan_queue.jsonl_rows(rk)]
+rk_before = rk.read_bytes()
 check("a scan under the old corpus-wide key stands for a paper it names, and is re-keyed to that paper's; "
       "a paper it never named (a new one) is due",
       ([True, False], 1, [f.scan_key(), old_key], 0),
-      (stood, f.rekey_scans(rk), [r["scanKey"] for r in f.scan_queue.jsonl_rows(rk)], f.rekey_scans(rk)))
+      (stood, f.rekey_scans(rk), [r["scanKey"] for r in f.scan_queue.ledger_rows(rk, "edition").values()],
+       f.rekey_scans(rk)))
+check("...by a row added, no line rewritten", (True, 3),
+      (rk.read_bytes().startswith(rk_before), len(f.scan_queue.jsonl_rows(rk))))
 f.CORPUS_KEYS[old_key] = {**f.CORPUS_KEYS[old_key], "times": "moved"}
 check("(mirror) once that paper's key moves, a scan under the corpus-wide key is stale",
       False, f.scan_current({"edition": "NewsUK1990UKEnglish/x", "scanKey": old_key, "filesHash": "h", "scan": {}}, "h"))
@@ -8751,6 +8755,26 @@ scanned.clear(); read.clear()
 f.run(cache=gcache, paper=f.GALE, source=Path(os.environ["TMP"]) / "src", out=open(os.devnull, "w"))
 check("without it, every due Gale edition is read, the never-read latest laid out first",
       ["1987-06-01", "1987-03-04"], read)
+# A run holding the ledger adds its rows to it and rewrites none of it: another machine appends too, without
+# this one's lock, and a rewrite of the rows loaded at the start lost what it added since.
+l6 = Path(os.environ["TMP"]) / "l6.jsonl"
+# (no spaces, and an edition's superseded row: a rewrite from the fold would keep neither)
+l6.write_text("".join(json.dumps({"edition": "Other/1", "n": k}, separators=(",", ":")) + "\n" for k in (1, 2)))
+before = l6.read_bytes()
+theirs = json.dumps({"edition": "Other/2", "from": "the other machine"}) + "\n"
+def read_beside_another_writer(d, found, hit, solutions):
+    with open(l6, "a") as out:
+        out.write(theirs)
+    return {"number": hit["number"]}, None
+f.edition_dirs, f.read_puzzle = (lambda cache, paper=None: eds), read_beside_another_writer
+f.run(cache=ed_dir.parent.parent, ledger=l6, source=Path(os.environ["TMP"]) / "src", out=open(os.devnull, "w"),
+      editions=["NewsUK1990UKEnglish/1990-01-01_1"])
+after = l6.read_bytes()
+check("a run leaves the ledger's earlier lines byte-identical and a row added meanwhile stands",
+      (True, True, [1], {"edition": "Other/2", "from": "the other machine"}),
+      (after.startswith(before), theirs.encode() in after,
+       [v["number"] for v in f.load_known(l6)["NewsUK1990UKEnglish/1990-01-01_1"]["verdicts"]],
+       f.load_known(l6).get("Other/2")))
 (f.edition_dirs, f.scan, f.read_puzzle, f.input_hash, f.held_numbers,
  fetch_puzzle.puzzle_path, fetch_puzzle.write_puzzle_file) = saved
 puzzle_write.write_puzzle_file = fetch_puzzle.write_puzzle_file

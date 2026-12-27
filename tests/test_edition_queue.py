@@ -2052,8 +2052,14 @@ rk = T / "rekey.jsonl"
 q.append(rk, [{"edition": "a", "scanKey": f.sized_scan_key()}, {"edition": "b", "scanKey": "older"}])
 check("a row under the sized key is current until re-keyed; one under older code is not",
       (True, False), tuple(f.scan_current({"filesHash": "h", "scanKey": k, "scan": {}}, "h") for k in (f.sized_scan_key(), "older")))
+rk_before = rk.read_bytes()
 check("rows under the sized key take the narrowed one; others stay stale; once", (1, [f.scan_key(), "older"], 0),
-      (f.rekey_scans(rk), [r["scanKey"] for r in q.jsonl_rows(rk)], f.rekey_scans(rk)))
+      (f.rekey_scans(rk), [r["scanKey"] for r in q.ledger_rows(rk, "edition").values()], f.rekey_scans(rk)))
+check("...by a row added, no line rewritten", True, rk.read_bytes().startswith(rk_before))
+# Only an edition's last row is re-keyed: an older one added again would stand in its place.
+q.append(rk, [{"edition": "c", "scanKey": f.sized_scan_key()}, {"edition": "c", "scanKey": "older"}])
+check("a superseded row is not added again", (0, "older"),
+      (f.rekey_scans(rk), q.ledger_rows(rk, "edition")["c"]["scanKey"]))
 
 # ---- a unit's own process: its outcome is its exit status, an error logged
 for outcome, want in (("busy", 3), ("read", 0)):

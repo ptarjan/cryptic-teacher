@@ -181,10 +181,19 @@ def _stat_mark(ledger):
         return None
 
 
+#: (lock path, pid, thread) of each ledger lock lock() holds now: a write by that holder (append_locked) is
+#: already under it, and a flock of its own would wait on itself for ever.
+_HOLDING = set()
+
+
+def _holder(path):
+    return str(path), os.getpid(), threading.get_ident()
+
+
 @contextlib.contextmanager
-def lock(ledger, wait_for_it=False):
+def lock(ledger, wait_for_it=False, say=True):
     """Yields whether this run holds `ledger`'s lock (lock_path); with
-    `wait_for_it`, waits for it instead of yielding False."""
+    `wait_for_it`, waits for it instead of yielding False, saying so unless not `say`."""
     import fcntl  # here, not at the top: the desktop (Windows) imports this module, never locks
     path = lock_path(ledger)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -196,10 +205,25 @@ def lock(ledger, wait_for_it=False):
                 yield False
                 return
             # Said before blocking, so a log that stops here says why.
-            print(f"{time.strftime('%H:%M:%S')} waiting for another run's hold on {path}",
-                  file=sys.stderr, flush=True)
+            if say:
+                print(f"{time.strftime('%H:%M:%S')} waiting for another run's hold on {path}",
+                      file=sys.stderr, flush=True)
             fcntl.flock(f, fcntl.LOCK_EX)
-        yield True
+        _HOLDING.add(_holder(path))
+        try:
+            yield True
+        finally:
+            _HOLDING.discard(_holder(path))
+
+
+@contextlib.contextmanager
+def _writing(ledger):
+    """`ledger`'s lock for one write, waited for; nothing to take when this thread holds it (lock())."""
+    if _holder(lock_path(ledger)) in _HOLDING:
+        yield
+        return
+    with lock(ledger, wait_for_it=True, say=False):  # units queue for one another's writes all day
+        yield
 
 
 def parse_line(line, where=None):
@@ -276,9 +300,10 @@ _ROW_DECODER = _RowDecoder
 
 
 def append(ledger, rows):
-    """Add `rows` to `ledger`, one line each, in one write, under its lock
-    held only for that write (a run holding it throughout keeps this
-    waiting: append runs only when lock() is not held for a whole run)."""
+    """Add `rows` to `ledger`, one line each, in one write, under its lock:
+    taken for that write, or the one the caller holds (lock()), as a run
+    holding it throughout does. A ledger is added to, never rewritten:
+    another machine writes it too."""
     if not rows:
         return
     vlm_guard(f"{ledger.name} row")
@@ -293,10 +318,8 @@ def append_locked(ledger, make):
     b"" writes nothing) are added at its end. `make` runs inside the lock, so
     what it read of the ledger still holds when its bytes land
     (tools/merge_pc_rows.py); append() is the writer of rows already made."""
-    import fcntl
     ledger.parent.mkdir(parents=True, exist_ok=True)
-    with open(lock_path(ledger), "w") as f:
-        fcntl.flock(f, fcntl.LOCK_EX)
+    with _writing(ledger):
         data = make()
         if not data:
             return
@@ -833,14 +856,15 @@ def jsonl_rows(path, original=False):
     return list(_parsed(path, original))
 
 
-def each_row(path):
+def each_row(path, original=False):
     """A jsonl file's rows, in order, parsed a line at a time and held by
     nothing here: for a one-off pass that keeps a little of each row. jsonl_rows
     reads the whole file and _parsed keeps every row of it for the process
     (a filer ledger is ~100 MB of text, ~1 GB of rows). None when it is
-    missing; a final line still being appended (no newline yet) is not a row."""
+    missing; a final line still being appended (no newline yet) is not a row.
+    `original`: as ledger_rows."""
     try:
-        f = open(dir_cache.local_copy(path), "rb")
+        f = open(path if original else dir_cache.local_copy(path), "rb")
     except FileNotFoundError:
         return
     name = Path(path).name
@@ -859,12 +883,6 @@ def sources():
     dict (shared: do not mutate) while no ledger moved (_parsed hands back
     the same tuple of rows), as a plan asks it of four requests' sources."""
     return _sources_state()
-
-
-def forget_parsed(path):
-    """Drop _parsed's rows of `path`: a one-off pass over a whole ledger (rekey_scans) would else keep
-    every row of it (~1 GB across the three ledgers) in the long-lived queue process."""
-    _PARSED.pop(path, None)
 
 
 #: {path: (stat key, bytes consumed, digest of their ends, lines consumed, {puzzle id: last row naming

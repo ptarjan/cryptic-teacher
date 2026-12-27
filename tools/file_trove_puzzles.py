@@ -2299,7 +2299,6 @@ def rekey_unchanged(ledger, cache=CACHE, puzzles=None):
     row whose clue columns are cached now is left alone, so it is due
     ("inputs changed") and read with them. Unless a run holds
     the ledger; how many."""
-    import fcntl
     if not ledger.exists():
         return 0
     known = scan_queue.ledger_rows(ledger, "article")
@@ -2325,15 +2324,12 @@ def rekey_unchanged(ledger, cache=CACHE, puzzles=None):
             new[a] = h
     if not new:
         return 0
-    with open(ledger.with_suffix(".lock"), "w") as f:
-        try:
-            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError:
+    with scan_queue.lock(ledger) as mine:
+        if not mine:
             return 0
-        now = scan_queue.ledger_rows(ledger, "article")
+        now = scan_queue.ledger_rows(ledger, "article", original=True)
         rows = [{**now[a], "inputs": h} for a, h in sorted(new.items()) if now.get(a) == known[a]]
-        with open(ledger, "a", encoding="utf-8") as out:
-            out.write("".join(json.dumps(r) + "\n" for r in rows))
+        scan_queue.append_locked(ledger, lambda: "".join(json.dumps(r) + "\n" for r in rows).encode())
         return len(rows)
 
 
@@ -2654,14 +2650,14 @@ def run(cache=CACHE, write=True, ledger=None, out=sys.stdout, puzzles=None, seco
 
 def _run(cache, write, ledger, out, puzzles, deadline, workers, reread, articles=None):
     os.environ.setdefault("OCR_THREADS", str(max(1, (os.cpu_count() or 1) // max(1, workers))))
-    known = {}
-    if ledger.exists():
-        for line in ledger.read_text().splitlines():
-            row = json.loads(line)
-            known[row["article"]] = row
-    for row in known.values():
+    known = scan_queue.ledger_rows(ledger, "article", original=True)
+    # Rows stamp_cause changed: added with the first read's row (the ledger is only ever added to).
+    stamped = {}
+    for a, row in known.items():
+        was = dict(row)
         stamp_cause(row, zones_of(cache))
-    before = _dump(known)
+        if row != was:
+            stamped[a] = row
     files = held_files(puzzles)
     taken = {row["id"]: a for a, row in known.items() if row.get("id")} | {p.stem: a for a, p in files.items()}
     # The VLM's readings are an input: an article read without it is read
@@ -2689,7 +2685,9 @@ def _run(cache, write, ledger, out, puzzles, deadline, workers, reread, articles
         if write or not puzzle:
             known[aid] = row
         if write:
-            save(ledger, known)
+            stamped.pop(aid, None)
+            scan_queue.append(ledger, [*stamped.values(), row])
+            stamped.clear()
         del due[d]
     tally = {}
     for d in dirs:
@@ -2712,8 +2710,6 @@ def _run(cache, write, ledger, out, puzzles, deadline, workers, reread, articles
             tally["head words not placed"] = tally.get("head words not placed", 0) + 1
         if row.get("imageDisagrees"):
             tally["image read but disagrees"] = tally.get("image read but disagrees", 0) + 1
-    if write and _dump(known) != before:  # nothing changed: the ledger is not rewritten
-        save(ledger, known)
     print(f"{len(dirs)} articles in {cache}", file=out)
     for k in sorted(tally):
         print(f"  {tally[k]:5d}  {k}", file=out)
@@ -2940,17 +2936,6 @@ def held_read(voted, puzzle, path, verdict, write):
             return None
     keep_preamble(puzzle, voted, path)
     return puzzle if write and scan_queue.file_puzzle(write_puzzle_file, TOOL, path, puzzle, verdict) else None
-
-
-def _dump(known):
-    return "".join(json.dumps(r) + "\n" for r in known.values())
-
-
-def save(ledger, known):
-    ledger.parent.mkdir(parents=True, exist_ok=True)
-    tmp = ledger.with_suffix(".tmp")
-    tmp.write_text(_dump(known))
-    tmp.replace(ledger)
 
 
 _TAKEN = {}

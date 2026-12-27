@@ -22839,8 +22839,8 @@ _CORPUS_FOR = {}
 
 def rekey_scans(ledger):
     """Re-key the rows of `ledger` scanned under another of their paper's
-    current_keys() to its scan_key(), unless a run holds it; how many."""
-    import fcntl
+    current_keys() to its scan_key(), unless a run holds it; how many. The
+    re-keyed row of each edition is added to the ledger; no line is rewritten."""
     if not ledger.exists():
         return 0
     def due(r):
@@ -22859,29 +22859,29 @@ def rekey_scans(ledger):
         return hashlib.blake2b(json.dumps(r).encode(), digest_size=16).digest()
     # What moves is decided a row at a time (scan_queue.each_row holds none) and with no lock: most starts
     # re-key nothing, and jsonl_rows of the two filer ledgers put ~750 MB of rows on the queue parent's heap
-    # (12-03), so only a ledger with a row to move is read whole. Under the lock every unit of the paper waits,
-    # a slot each: the look alone held it 3 minutes a start (12-05), and deciding again under it, after a fix
-    # pinned every paper's key, held filed.jsonl's 185 MB over 6 minutes (12-19 20:22 UTC-6: 8 finished reads
-    # waiting to file, 6 more given up "held"). So the lock covers only the rewrite. A row appended
-    # meanwhile has no name here and stays as it is: scanned later, it is by the new key.
-    moves = {named(r): new for r in scan_queue.each_row(ledger) if (new := due(r)) is not None}
+    # (12-03). Only an edition's last row counts: an older one added again would stand in its place. Under the
+    # lock every unit of the paper waits, a slot each: the look alone held it 3 minutes a start (12-05), and
+    # deciding again under it, after a fix pinned every paper's key, held filed.jsonl's 185 MB over 6 minutes
+    # (12-19 20:22 UTC-6: 8 finished reads waiting to file, 6 more given up "held"). So the lock covers only
+    # the last rows of the editions to move and their append; one whose row changed meanwhile is left.
+    moves = {}
+    for r in scan_queue.each_row(ledger):
+        if "edition" in r:
+            new = due(r)
+            if new is None:
+                moves.pop(r["edition"], None)
+            else:
+                moves[r["edition"]] = named(r), new
     if not moves:
         return 0
-    with open(scan_queue.lock_path(ledger), "w") as f:
-        try:
-            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError:
+    with scan_queue.lock(ledger) as mine:
+        if not mine:
             return 0
-        rows = scan_queue.jsonl_rows(ledger, original=True)  # about to be rewritten: never from a copy
-        scan_queue.forget_parsed(ledger)  # a one-off pass: the cache would hold every row for good
-        moved = {k: moves[name] for k, r in enumerate(rows) if (name := named(r)) in moves}
-        if moved:
-            tmp = ledger.with_suffix(".tmp")
-            tmp.write_text("".join(json.dumps({**r, "scanKey": moved[k]} if k in moved else r) + "\n"
-                                   for k, r in enumerate(rows)), encoding="utf-8")
-            tmp.replace(ledger)
-            scan_queue.stamp(ledger)
-        return len(moved)
+        # The ledger itself, not its local copy: a row appended past the copy must not be covered.
+        last = {r["edition"]: r for r in scan_queue.each_row(ledger, original=True) if r.get("edition") in moves}
+        rows = [{**r, "scanKey": moves[e][1]} for e, r in last.items() if named(r) == moves[e][0]]
+        scan_queue.append_locked(ledger, lambda: "".join(json.dumps(r) + "\n" for r in rows).encode())
+        return len(rows)
 
 
 #: Where scan_key() starts.
@@ -37370,17 +37370,14 @@ def _run(cache, write, ledger, out, puzzles, limit, source, paper, deadline, wor
     # The unit's own editions take their whole row from the ledger (ledger_row, below); every other edition's row is only
     # looked at for its scan (scan_of), so the fold a unit holds is the narrow one (_scans_known): ~10% of the full rows' memory.
     known = _standing(ledger) if prepared else dict(_scans_known(ledger)) if own else load_known(ledger)
-    # A unit (read_unit) adds the rows it changed to the ledger; a run
-    # holding the ledger's lock throughout rewrites it whole.
+    # Every run, unit or not, adds the rows it changed to the ledger and rewrites none of it: another
+    # machine appends to it too, and a rewrite lost what it added since this run's load.
     changed = set()
 
     def flush():
         if not write:
             return
-        if unit is not None:
-            scan_queue.append(ledger, [known[k] for k in sorted(changed)])
-        else:
-            save(ledger, known)
+        scan_queue.append(ledger, [known[k] for k in sorted(changed)])
         changed.clear()
         crop_cap_tick()
     # The VLM's readings are an input: an edition read without it is read
@@ -39763,14 +39760,6 @@ def _fill_writeup_blanks(old, new, cells):
         else:
             del solutions["partial"]
     return changed
-
-
-def save(ledger, known):
-    ledger.parent.mkdir(parents=True, exist_ok=True)
-    tmp = ledger.with_suffix(".tmp")
-    tmp.write_text("".join(json.dumps(r) + "\n" for r in known.values()))
-    tmp.replace(ledger)
-    scan_queue.stamp(ledger)
 
 
 # ------------------------------------------------------------ the Canberra reprints

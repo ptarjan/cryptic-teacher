@@ -254,6 +254,20 @@ with q.lock(ledger) as first:
 with q.lock(ledger) as again:
     check("the ledger is free once the first run ends", True, again)
 
+# The run holding the ledger adds its rows under its own hold (a second flock would wait on itself for ever);
+# another thread, or process, still waits the hold out.
+import threading
+held_led = Path(tmp) / "held.jsonl"
+other = threading.Thread(target=q.append, args=(held_led, [{"edition": "theirs"}]), daemon=True)
+with q.lock(held_led):
+    q.append(held_led, [{"edition": "mine"}])
+    other.start()
+    other.join(0.5)
+    waited = other.is_alive()
+other.join(30)
+check("the holder appends under its own hold; another writer waits for its end",
+      (True, ["mine", "theirs"]), (waited, [r["edition"] for r in q.jsonl_rows(held_led)]))
+
 # The archive.org filer: a row keyed by code and files together reads as
 # done for its files (a change of code alone makes nothing due); --reread
 # BEFORE reads the rows last read before it, the never-read first, then the
@@ -293,11 +307,11 @@ check("archive.org: --reread BEFORE reads the oldest-read first (none: first), o
 f.vlm.reachable, f.vlm.version = (lambda: True), (lambda: "v1")
 aread()
 check("archive.org: an edition read without the VLM is read again once it answers", ["v1"] * 4,
-      [json.loads(l).get("vlm") for l in aledger.read_text().splitlines()])
+      [r.get("vlm") for r in q.ledger_rows(aledger, "edition").values()])
 f.vlm.version = lambda: "v2"
 aread()
 check("archive.org: a new VLM model reads every edition again (the whole-corpus rank: run() reads all that is due)",
-      ["v2"] * 4, [json.loads(l).get("vlm") for l in aledger.read_text().splitlines()])
+      ["v2"] * 4, [r.get("vlm") for r in q.ledger_rows(aledger, "edition").values()])
 
 # The VLM goes down mid-run: the editions read after it failed carry no
 # "vlm", a pass while it is still down leaves them, and the first pass once
