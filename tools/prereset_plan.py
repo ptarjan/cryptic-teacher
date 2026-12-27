@@ -1120,20 +1120,12 @@ def unsolved(pid):
 def solve_owed(puzzle):
     """unsolved() of a puzzle in hand: False too for one with blank lights that is hinted
     round them, so a bag may take it (clue_bag.due_clues)."""
-    if blank_lights_asked_again(puzzle):
-        # A model's partial solve whose retry the solve ledger holds out (tools/failed_inputs.py)
-        # is hinted round its blank lights, not solved again: one retry for the same inputs.
-        if provenance.model_partial(puzzle):
-            import failed_inputs
-            return not failed_inputs.failed(failed_inputs.load(), "solve", [puzzle["id"]])
-        return True
-    return False
-
-
-def retry_owed(puzzle):
-    """Whether a second solve is owed for the lights a model's solve left blank (solve_owed, the ledger asked): a run
-    on the puzzle has that to do though every clue is hinted (annotate_check.nothing_due)."""
-    return bool(provenance.model_partial(puzzle)) and solve_owed(puzzle)
+    # A model's partial solve whose retry the solve ledger holds out (tools/failed_inputs.py)
+    # is hinted round its blank lights, not solved again: one retry for the same inputs.
+    if provenance.model_partial(puzzle):
+        import failed_inputs
+        return failed_inputs.retry_owed(puzzle)
+    return blank_lights_asked_again(puzzle)
 
 
 def newest_first(queue, rows):

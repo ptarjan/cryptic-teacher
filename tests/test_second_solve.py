@@ -16,8 +16,8 @@ import _path  # puts tools/ on sys.path
 tmp = Path(tempfile.mkdtemp())
 os.environ.update(FAILED_INPUTS_FILE=str(tmp / "ledger.json"), FAILED_INPUTS_PUZZLES=str(tmp / "puzzles"),
                   FAILED_INPUTS_CACHE=str(tmp / "cache.json"))
-import _planner  # noqa: F401  (no live re-annotation list)
 from _check import indented as check, fails
+from _planner import _row
 import annotate_check
 import apply_solution
 import failed_inputs as fi
@@ -77,7 +77,7 @@ def record(kind="solve", withdrawn=False):
 write(puzzle())
 check("a hinted puzzle with a blank light is queued", queue() == [PID])
 check("its run solves it first, and the launch finds it something to do",
-      pp.retry_owed(puzzle()) and not annotate_check.nothing_due(puzzle()))
+      fi.retry_owed(puzzle()) and not annotate_check.nothing_due(puzzle()))
 record()
 check("a second try that came out partial is not bought again on the same inputs", queue() == [])
 check("nor started from a stale queue", annotate_check.nothing_due(puzzle()))
@@ -118,8 +118,7 @@ write(puzzle())
 # Order: behind every puzzle with no hints.
 rows = [row(puzzle(), date="1949-12-01"),
         {**row(puzzle(), date="1949-12-02"), "id": "times-2", "annotated": False, "unannotated": 1},
-        {"id": "times-3", "series": "times", "date": "1940-01-01", "annotated": False, "hasSolutions": False},
-        {"id": "times-4", "series": "times", "date": "1940-01-02", "annotated": False, "hasSolutions": True}]
+        _row("times-3", "1940-01-01", solved=False), _row("times-4", "1940-01-02")]
 want = ["times-4", "times-3", "times-2", PID]
 check("second solves are queued after every puzzle with no hints", queue(rows) == want)
 order, pins, _ = pp.head_of_queue([r["id"] for r in rows], [], rows, mostly=(PID,))

@@ -199,7 +199,7 @@ index["puzzles"] += [
     # A model's solve left a light blank and the clue has no hint.
     {"id": "ct-again", "date": "2026-09-10", "annotated": False, "unannotated": 1, **partial},
     # Hinted whole, and no file says a solve may be asked for its light.
-    {"id": "ct-hinted", "date": "2026-09-11", "annotated": True, **partial},
+    {"id": "ct-999999", "date": "2026-09-11", "annotated": True, **partial},
     # Held on the annotate ledger: the hints of its solve were refused.
     {"id": "ct-parked", "date": "2026-09-12", "annotated": False, "unannotated": 1, **partial}]
 json.dump(index, open(sys.argv[1], "w"))

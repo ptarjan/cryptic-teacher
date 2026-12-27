@@ -507,6 +507,16 @@ def failed(data, kind, only=None):
         return sorted(i for i, rec in recs.items() if not due(kind, i, rec))
 
 
+def retry_owed(puzzle):
+    """Whether a second solve is owed for the lights a model's solve left blank: one may be asked for them, and the
+    solve ledger holds no failure on these inputs. A run on the puzzle has that to do though every clue is hinted
+    (annotate_check.nothing_due)."""
+    import provenance
+    import puzzle_io
+    return (bool(provenance.model_partial(puzzle)) and puzzle_io.blank_lights_asked_again(puzzle)
+            and not failed(load(), "solve", [puzzle["id"]]))
+
+
 def spent_retry(held, data, pid):
     """Whether `held` (committed()) is a model's partial solve whose one retry the solve ledger has
     not yet recorded: a run withdrawing now is the retry failing, and the puzzle stays queued for
