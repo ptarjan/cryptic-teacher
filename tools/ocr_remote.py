@@ -174,7 +174,8 @@ def kept(name, key_of, compute):
     value = compute()
     if key_of() == key:
         KEPT.mkdir(parents=True, exist_ok=True)
-        tmp = path.with_suffix(f".{os.getpid()}.part")
+        # Two threads of one process ask at once (acquire_book --jobs 2): each its own file.
+        tmp = path.with_suffix(f".{os.getpid()}.{threading.get_ident()}.part")
         tmp.write_text(json.dumps(value))
         tmp.replace(path)
     return value
