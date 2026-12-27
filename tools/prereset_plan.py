@@ -871,10 +871,41 @@ def fresh_rows(rows, index_path=None, files=None, row_of=None, state_path=None):
     return out + list(by_id.values())
 
 
+#: How long a row fresh_rows_of read is used again while its file is the same. It ends so that what else a row holds
+#: (the repair queue, blog facts) is no older; a row of the whole pass's state is used for as long as that stands.
+READ_AGAIN_SECS = 3600
+#: A file written this shortly before its row was read is read again: a second write could leave its stat alike.
+RACY_SECS = 2
+
+
+def read_rows_kept(files, kept_path, built, row_of=None):
+    """The rows of `files`, each read once an hour while its file stands: kept in `kept_path` for the next process.
+    A pick of the cloud's puzzles asks for the same thousand every few minutes, and reading them afresh took minutes
+    of small reads on a busy disk. A lost or unreadable file costs reads, nothing more."""
+    now = time.time()
+    try:
+        held = json.loads(kept_path.read_text(encoding="utf-8"))
+        kept = {f: r for f, r in held["rows"].items() if 0 <= now - r[0] < READ_AGAIN_SECS} if held["built"] == built else {}
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        kept = {}
+    sigs = {}
+    for f in files:
+        st = os.stat(f)
+        sigs[str(f)] = [st.st_mtime_ns, st.st_size, st.st_ino]
+    due = [f for f in files if kept.get(str(f), [0, None])[1] != sigs[str(f)]]
+    read = dict(zip(map(str, due), map(row_of, due) if row_of else read_rows(due), strict=True))
+    new = {f: [now, sigs[f], r] for f, r in read.items() if now - sigs[f][0] / 1e9 > RACY_SECS}
+    if new:
+        import shim_record
+        shim_record.save()   # the shims hashed for these rows, which the next reader would hash again
+        json_merge.write_atomic(kept_path, json.dumps({"built": built, "rows": {**kept, **new}}), sync=False)
+    return [read[str(f)] if str(f) in read else kept[str(f)][2] for f in files]
+
+
 def fresh_rows_of(ids, index_path=None, row_of=None, state_path=None):
     """{id: row} for `ids`: what fresh_rows(index_rows()) has for them, for the cost of those ids. It reads the state
-    the last whole pass left and writes none: what git says changed since is read again here if it is one of `ids`.
-    With no state that stands, each id's own file is stat'd where the whole pass walks the corpus."""
+    the last whole pass left and writes none: what git says changed since is read again here if it is one of `ids`
+    (read_rows_kept). With no state that stands, each id's own file is stat'd where the whole pass walks the corpus."""
     import puzzle_paths
     index_path = Path(INDEX if index_path is None else index_path)
     try:
@@ -883,7 +914,8 @@ def fresh_rows_of(ids, index_path=None, row_of=None, state_path=None):
         return {}
     ids = dict.fromkeys(ids)
     rows, tree = index_rows_of(ids, index_path), index_path.parent
-    saved = plan_state(Path(state_path) if state_path else plan_state_path(index_path), built, tree)
+    state = Path(state_path) if state_path else plan_state_path(index_path)
+    saved = plan_state(state, built, tree)
     if saved is not None:
         rows.update((i, saved.rows[i]) for i in ids if i in saved.rows)
         stale = [f for f in saved.stale if f.stem in ids]
@@ -896,7 +928,8 @@ def fresh_rows_of(ids, index_path=None, row_of=None, state_path=None):
                 rows.pop(i, None)
             elif listing[i] and (i not in rows or listing[i].stat().st_mtime > built):
                 stale.append(listing[i])
-    rows.update((r["id"], r) for r in (map(row_of, stale) if row_of else read_rows(stale)) if not series.unlisted(r["series"]))
+    rows.update((r["id"], r) for r in read_rows_kept(stale, state.with_suffix(".read.json"), built, row_of)
+                if not series.unlisted(r["series"]))
     return rows
 
 

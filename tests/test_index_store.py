@@ -12,6 +12,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -138,6 +139,33 @@ class IndexStore(unittest.TestCase):
             git("add", "puzzles/quiptic")
             git("commit", "-q", "-m", "three")
             self.assertEqual(both()["quiptic-6"]["text"], '{"b": 1}')
+
+    def test_a_row_read_for_one_pick_is_kept_for_the_next_while_its_file_stands(self):
+        file, kept, asked = self.dir / "a-1.json", self.dir / "kept.json", []
+
+        def rows(built=1):
+            return prereset_plan.read_rows_kept([file], kept, built, lambda f: asked.append(f) or {"id": "a-1", "is": f.read_text()})
+
+        def put(text, age):
+            file.write_text(text)
+            os.utime(file, (time.time() - age,) * 2)
+        put("one", 100)
+        self.assertEqual((rows(), rows()), ([{"id": "a-1", "is": "one"}],) * 2)
+        self.assertEqual(len(asked), 1)
+        put("two", 90)
+        self.assertEqual(rows()[0]["is"], "two")
+        rows(built=2)   # another index
+        self.assertEqual(len(asked), 3)
+        with mock.patch.object(prereset_plan, "READ_AGAIN_SECS", 0):
+            rows(built=2)
+        self.assertEqual(len(asked), 4)
+        kept.write_text("torn")
+        rows()
+        self.assertEqual(len(asked), 5)
+        put("three", 0)   # just written: another write in the same instant would look the same
+        rows()
+        rows()
+        self.assertEqual(len(asked), 7)
 
     def test_a_record_in_its_cooldown_is_held_without_reading_the_code(self):
         rec = {"puzzle": "h", "code": "old", "reason": "x"}
