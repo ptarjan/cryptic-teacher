@@ -871,6 +871,11 @@ def nearest(years, y):
     return years[min(years, key=lambda k: (abs(k - y), k))] if years else None
 
 
+def filed_as_of(commit):
+    """From here this process takes the puzzles filed from `commit`, not from its tree's files."""
+    archive_coverage.COMMIT = commit
+
+
 def wanted(today=None):
     """[(date, class)] of every Times edition in YEARS no puzzle file holds:
     class archive_coverage's for one archive.org holds no scan of (or whose
@@ -1289,7 +1294,7 @@ def main(argv=None):
         a.out.write_text(checklist())
         print(f"wrote {a.out}")
         return 0
-    archive_coverage.COMMIT = "HEAD"  # this tree holds no puzzle files (tools/gale_inbox.sh)
+    filed_as_of("HEAD")  # this tree holds no puzzle files (tools/gale_inbox.sh)
     sync(force=a.render)
     return 0
 
