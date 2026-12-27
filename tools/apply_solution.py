@@ -1320,7 +1320,7 @@ def promote_jigsaw(record, fill):
     import puzzle_integrity
     by_id = {}
     parts = puzzle.pop("_parts")
-    split = collections.Counter(n for n, _ in parts.values())
+    split = Counter(n for n, _ in parts.values())
     see = {entry_id(e) for e in puzzle["entries"] if (e["clue"].get("text") or "").startswith("See ")}
     for eid, (n, letters) in parts.items():
         value = given[n]
