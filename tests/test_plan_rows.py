@@ -8,6 +8,7 @@
 # read were voided daily: by any hint rule, by the solvers' picks and by the clue counts in indicators.json.
 # A scratch corpus of real puzzles is mapped here, counting the files read. The store is scratch.
 import atexit
+import contextlib
 import io
 import json
 import os
@@ -198,13 +199,18 @@ def killed():
     raise Killed(early.read_text(encoding="utf-8").split())
 
 
-held = {name: getattr(prereset_plan, name) for name in (*stubs, "showcase_wanted")}
+held = {name: getattr(prereset_plan, name) for name in (*stubs, "showcase_wanted", "FEW")}
 stdin, index_reader = sys.stdin, puzzle_write.clue_index
 os.environ["CT_PLAN_EARLY"] = str(early)
 puzzle_write.clue_index = dict
 try:
     for name, stub in {**stubs, "showcase_wanted": killed}.items():
         setattr(prereset_plan, name, stub)
+    sys.stdin, said = io.StringIO("\n".join(given)), io.StringIO()
+    with contextlib.redirect_stdout(said):   # a short queue: neither pass over the corpus is made
+        prereset_plan.cover_first(["cryptic-1"])
+    check("a short queue is ordered off the index alone", sorted(said.getvalue().split()), sorted(given))
+    prereset_plan.FEW = 0
     sys.stdin = io.StringIO("\n".join(given))
     prereset_plan.cover_first(["cryptic-1"])
     left = None

@@ -91,6 +91,14 @@ cloud_share() {
   echo " ($n for home)"
 }
 
+# Whether the cloud may be sent work and nothing queued is for it: every puzzle that is left is home's. For the cloud
+# the queue is empty then, however many wait here for this machine's own few runs.
+cloud_starved() {
+  local id
+  [ "$CLOUD_GATE" = 1 ] && cloud_open || return 1
+  for id in "${queue[@]:$at}"; do [ -n "${CLOUD_HOME[$id]:-}${CLOUD_BACK[$id]:-}" ] || return 1; done
+}
+
 # Ask beside the pool whose the queue's puzzles are.
 cloud_ask() {
   local f

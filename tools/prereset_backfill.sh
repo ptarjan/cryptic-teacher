@@ -2256,8 +2256,11 @@ run_pool() {
     fi
     # The Annotate queue is empty with runs still in flight, and puzzles or answers have landed: the
     # free slots take them now, not once the last run ends and the tail phases have been through.
-    if [ "$stop" = 0 ] && [ "${POOL_PHASE:-}" = annotate ] && [ "$at" -ge "${#queue[@]}" ] &&
-       [ ${#POOL_RUNS[@]} -gt 0 ] && { [ "$POOL_NEW_WORK" = 1 ] || pool_new_work_due; }; then
+    # So when all that is queued is home's: the cloud takes the new ones at once (12-26: 95 that only
+    # home could run kept the queue from being empty, and the cloud had nothing for 39 minutes).
+    if [ "$stop" = 0 ] && [ "${POOL_PHASE:-}" = annotate ] &&
+       { { [ "$at" -ge "${#queue[@]}" ] && [ ${#POOL_RUNS[@]} -gt 0 ]; } || cloud_starved; } &&
+       { [ "$POOL_NEW_WORK" = 1 ] || pool_new_work_due; }; then
       if [ ${#POOL_LANDING[@]} -gt 0 ]; then
         POOL_NEW_WORK=1 POOL_LAND_HOLD=1
       else

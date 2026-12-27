@@ -1595,6 +1595,11 @@ def head_of_queue(queue, pinned, rows, wanted=(), tagged=(), small=(), asked=(),
 #: showcase (12-23). The kill is minutes after the deadline, and an order is in hand by then (_early).
 LEAST_EFFORT = 40
 
+#: A queue of at most this many is about what the cloud takes at one filling (docs/cloud-workers.md: 7 batches of 40),
+#: so which of them /showcase/ would pick or the indicator cover wants first changes nothing. Both read the whole
+#: corpus for it, 5 of the 7 minutes a re-plan of 136 puzzles took with the cloud waiting for it (12-26).
+FEW = 300
+
 
 def best_effort(what, fn, empty, share):
     """fn(), or `empty` when its row cache is too cold to fill within `share`
@@ -1629,7 +1634,8 @@ def cover_first(pinned):
     cover are best_effort(): each gets a share of the time to CT_DEADLINE.
     Both read rows of the whole corpus, so the order is written to
     $CT_PLAN_EARLY (_early) before the first and again before the second: a
-    planner stopped at the limit then leaves an order to take.
+    planner stopped at the limit then leaves an order to take. A queue of
+    FEW or less is ordered without either.
     The summary goes to stderr, which is the burn's log."""
     import indicator_cover
     from solutions_wanted import mostly_ids
@@ -1650,7 +1656,8 @@ def cover_first(pinned):
         return head_of_queue(given, pinned, rows, wanted, tagged, small, asked, finish, tried, pending, mostly)
     first = lead(())
     _early(all_given(given, indicator_cover.order(first[0], {}, {}, first[1])[0]))
-    wanted = best_effort("showcase", showcase_wanted, set(), 0.4)
+    few = len(given) <= FEW
+    wanted = set() if few else best_effort("showcase", showcase_wanted, set(), 0.4)
     queue, pinned, n = lead(wanted) if wanted else first
     print(f"requested: {n[5]} queued puzzles on tools/data/burn_requests.json go first"
           + (f" ({', '.join(pinned[cut:cut + n[5]])})" if n[5] else ""), file=sys.stderr)
@@ -1683,12 +1690,13 @@ def cover_first(pinned):
           f"the other {len(queue)}", file=sys.stderr)
     uncovered = indicator_cover.order(queue, {}, {}, pinned)[0]
     _early(all_given(given, uncovered + cold_tail))
-    ordered, picks, weight = best_effort(
+    ordered, picks, weight = (uncovered, [], {}) if few else best_effort(
         "indicator cover", lambda: indicator_cover.plan(queue, pinned), (uncovered, [], {}), 1.0)
     reached = set().union(*(m for _, m in picks))
     head = ", ".join(f"{pid} ({len(m)})" for pid, m in picks[:4])
     print(f"indicator cover: {len(picks)} puzzles reach {len(reached)} of {len(weight)} "
-          f"unlinked indicators" + (f"; next {head}" if picks else ""), file=sys.stderr)
+          f"unlinked indicators" + (f"; next {head}" if picks else "")
+          + (f" (not asked, nor /showcase/: {len(given)} is a short queue)" if few else ""), file=sys.stderr)
     whole = all_given(given, ordered + cold_tail)
     if whole is None:
         return 4

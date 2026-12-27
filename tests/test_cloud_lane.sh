@@ -319,6 +319,9 @@ check "a bag here takes only home's" "$P-35" "$(printf '%s\n' "$P-31" "$P-35" | 
 at=3
 check "the rest waits, and stays queued" "1 $P-31 $P-32 $P-34" "$(next)"
 check "the pool's line says so" " (0 for home)" "$(cloud_share)"
+( WIDE_PACE=3; cloud_starved ); check "with some queued for the cloud it is not starved" 1 "$?"
+( queue=(done "$P-33" "$P-35") at=1 WIDE_PACE=3; cloud_starved ); check "with home's alone it is" 0 "$?"
+( queue=(done "$P-33" "$P-35") at=1; cloud_starved ); check "not while the quota lets it take none" 1 "$?"
 echo "0123 solve" >"$RUNS/$P-34.sid"
 check "a conversation begun here goes on here" "0 $P-34 $P-31 $P-32" "$(next)"
 rm -f "$RUNS/$P-34.sid"
