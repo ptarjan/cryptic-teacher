@@ -339,7 +339,7 @@ def home_only(pid):
         return "an earlier run's fill is kept at home"
     if corroborate.may_have_post(pid):
         return "its answers are compared with a blog post cached at home, or the posts' index does not read"
-    if not annotate_check.no_page_image(puzzle) and not untouched(puzzle):
+    if not untouched(puzzle) and not annotate_check.no_page_image(puzzle):   # the image is looked for on the share: last
         return "it has a page image to read"
     return None
 

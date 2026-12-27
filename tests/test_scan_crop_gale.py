@@ -146,6 +146,17 @@ check("tiles are in reading order", boxes == sorted(boxes, key=lambda b: (b[1], 
 check("a tile pixel size is points times scale", scan_crop.tile_boxes((0, 0, 4000, 4000), 2.0, 1000, 1000, 0)[0][2:] == (500, 500))
 big = scan_crop.tile_boxes((0, 0, 595, 941), 3.0)
 check("a page at reading size is a few tiles, row by row", 2 <= len(big) <= 12)
+with tempfile.TemporaryDirectory() as leaf_dir:
+    from types import SimpleNamespace as NS
+    from PIL import Image
+    leaf = os.path.join(leaf_dir, "leaf_0567.jpg")
+    Image.new("L", (400, 250), 200).save(leaf)
+    picture = NS(rect=NS(width=300), get_images=lambda: [], parent=NS(is_pdf=False, name=leaf))
+    check("a leaf held as a picture is drawn at its own pixels, not at a guess", abs(scan_crop.native_scale(picture) - 400 / 300) < 1e-9)
+    picture.parent.is_pdf = True
+    check("a PDF page with no scan in it keeps the default", scan_crop.native_scale(picture) == 2.5)
+    picture.get_images = lambda: [(1, 0, 900), (2, 0, 600)]
+    check("a PDF page is drawn by its widest scan", scan_crop.native_scale(picture) == 3)
 
 # ---- 2. the real PDF
 try:

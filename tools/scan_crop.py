@@ -624,13 +624,23 @@ def tile_boxes(region, scale, tile_w=None, tile_h=None, overlap=None):
             for y in tile_starts(y0, y1, h, h - overlap / scale) for x in tile_starts(x0, x1, w, w - overlap / scale)]
 
 
+def native_scale(page):
+    """Pixels per point of the scan `page` shows. A leaf held as a picture (held_leaf) is a page with no image listed
+    in it: the file's own width says. Taken for unknown it was drawn at twice its pixels, 28 tiles where 12 hold it all
+    (12-27: 15 s of processor time a page, and a bag's view held the burn's tree for 15 minutes)."""
+    widths = [i[2] for i in page.get_images()]
+    if not widths and not page.parent.is_pdf:
+        from PIL import Image
+        with Image.open(page.parent.name) as scan:   # the header alone is read
+            widths = [scan.width]
+    return max(widths, default=2.5 * page.rect.width) / page.rect.width
+
+
 def _cut(page, region, out):
     """Draw `region` ((x0, y0, x1, y1) page points) of `page` into the PNG `out`: at the embedded scan's own
     resolution (the pixels the print has), shrunk only to ZOOM_MAX on the long side."""
     import fitz
-    images = page.get_images()
-    native = max((i[2] / page.rect.width for i in images), default=2.0)  # pixels per point of the page's scan
-    scale = min(native, ZOOM_MAX / max(region[2] - region[0], region[3] - region[1]))
+    scale = min(native_scale(page), ZOOM_MAX / max(region[2] - region[0], region[3] - region[1]))
     pix = page.get_pixmap(matrix=fitz.Matrix(scale, scale), clip=fitz.Rect(*region), colorspace=fitz.csGRAY)
     out.parent.mkdir(parents=True, exist_ok=True)
     tmp = out.with_name(out.name + ".part")
@@ -651,8 +661,7 @@ def _tiles(page, region, out):
     overlapping tiles (tile_boxes), row by row: the first is `out` itself, the rest `out`'s stem + ".t2.png" and so on.
     Returns the paths, first to last."""
     import fitz
-    images = page.get_images()
-    scale = min(READ_SHARE * max((i[2] / page.rect.width for i in images), default=2.5), MAX_SCALE)
+    scale = min(READ_SHARE * native_scale(page), MAX_SCALE)
     out.parent.mkdir(parents=True, exist_ok=True)
     for old in out.parent.glob(f"{out.stem}.t[0-9]*.png"):
         old.unlink()

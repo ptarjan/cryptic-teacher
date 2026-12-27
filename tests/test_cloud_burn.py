@@ -347,6 +347,7 @@ class Choice(Case):
              mock.patch.object(corroborate, "needs_posts", lambda pid: said["posts"]), \
              mock.patch.object(post_index, "entries", lambda posts: {}), \
              mock.patch.object(annotate_check, "no_page_image", lambda p: said["no_image"]), \
+             mock.patch.object(cb, "untouched", (lambda p: False) if said["no_image"] else cb.untouched), \
              mock.patch.dict(os.environ, {"CT_MAIN_CHECKOUT": str(self.dir)}):
             return cb.home_only("times-1")
 
