@@ -9,21 +9,18 @@ import { isAppMode, pickerStatus, renderPicker } from "./picker.js";
 import { at } from "./open.js";
 
   // ---------- offline ----------
-  // sw.js keeps the app and every puzzle opened (see its header). This is the
-  // page's half: tell the worker what the page loaded, let the solver save a
-  // batch before a flight, and show which puzzles a dead connection can open.
+  // The page's half of sw.js (see its header): tell the worker what the page loaded, save batches of puzzles, and
+  // show which puzzles can be opened with no connection.
   const PUZZLE_CACHE = "ct-puzzles-1";   // the name sw.js files puzzles under
   const OFFLINE_BATCH = 100;   // about 1 MB gzipped (median puzzle ~10 KB)
   const OFFLINE_CAP = 250;     // sw.js MAX_PUZZLES: the most the device keeps
   const offlineOK = () => !!(navigator.serviceWorker && window.caches && typeof fetch === "function");
-  // Offline is the browser saying so, or the server not answering: wifi that
-  // is up but dead (a plane) leaves navigator.onLine true.
+  // navigator.onLine stays true on wifi that is up but dead, so the server not answering counts as offline too.
   let netDown = false;
   export const isOffline = () => netDown || (typeof navigator !== "undefined" && navigator.onLine === false);
   export let offlineFiles = null;   // puzzle files held on this device, once read
 
-  // sw.js is the one file the worker never answers, so fetching it asks the
-  // server itself. Any change of state redraws what depends on it.
+  // The worker never answers for sw.js, so fetching it asks the server itself.
   const PROBE_MS = 5000;
   export function probeNet() {
     if (!offlineOK()) return;
@@ -41,8 +38,7 @@ import { at } from "./open.js";
       });
   }
 
-  // While offline with the cache read: a test of whether a puzzle row can be
-  // opened here. Null otherwise (the list is the normal one).
+  // While offline with the cache read: a test of whether a puzzle row can be opened here. Null otherwise.
   export function offlineList() {
     if (!isOffline() || !offlineFiles) return null;
     return (p) => offlineHas(p) === true;
@@ -50,8 +46,7 @@ import { at } from "./open.js";
 
   const puzzleUrl = (p) => at("puzzles/" + p.file + ".gz" + (p.v ? "?v=" + p.v : ""));
 
-  // true / false while offline and the cache has been read; null otherwise,
-  // when nothing is to be said about it.
+  // true / false while offline and the cache has been read; null otherwise.
   export function offlineHas(p) {
     if (!isOffline() || !offlineFiles) return null;
     const own = BY_ID[p.reprintOf || p.id];
@@ -70,11 +65,9 @@ import { at } from "./open.js";
     }).catch(() => {});
   }
 
-  // The next puzzles this solver would be handed: unfinished ones they have
-  // started, then the newest annotated ones from the papers they play (every
-  // paper while they have played none), skipping finished grids.
-  // With `more` (the Save now button), only puzzles not held yet, so every
-  // tap adds puzzles until the device holds OFFLINE_CAP.
+  // The next puzzles for this solver: unfinished ones they have started, then the newest annotated ones from the
+  // papers they play (every paper if they have played none). With `more` (the Save now button), only puzzles not
+  // held yet, so every tap adds some until the device holds OFFLINE_CAP.
   function offlineBatch(more) {
     const prog = savedProgress();
     const out = [], seen = {};
@@ -94,9 +87,8 @@ import { at } from "./open.js";
     return out;
   }
 
-  // Files of the puzzles this solver has completed. A finished puzzle is not
-  // one to play, so it is not counted as "ready offline", but its file stays on
-  // the device: the stats read every puzzle with a save (whenStartedLoaded).
+  // Files of the puzzles this solver has completed. They are not counted as "ready offline", but they stay on the
+  // device: the stats read every puzzle with a save (whenStartedLoaded in stats.js).
   function solvedFiles() {
     const out = new Set(), prog = savedProgress();
     Object.keys(prog).forEach((id) => {
@@ -105,7 +97,7 @@ import { at } from "./open.js";
     });
     return out;
   }
-  // How many saved puzzles are still worth having: held, and not completed.
+  // How many held puzzles are not completed.
   function offlineCount() {
     if (!offlineFiles) return 0;
     const solved = solvedFiles();
@@ -114,8 +106,7 @@ import { at } from "./open.js";
     return n;
   }
 
-  // `flash` marks the answer to a tap: the line pulses even when its words are
-  // the same as before, so a second tap that changes nothing still shows it ran.
+  // `flash` marks the answer to a tap: the line pulses even when its words do not change, so the tap is seen to work.
   function offlineNote(msg, flash) {
     const el = $("offline-status");
     if (!el) return;
@@ -128,9 +119,8 @@ import { at } from "./open.js";
 
   const readyText = (n) => (n ? `${n} puzzle${n > 1 ? "s" : ""} ready offline` : "No puzzles saved offline yet");
   let offlineBusy = false;
-  // The Save now button is its own progress display: while any save runs, the
-  // automatic one included, it reads "saving…" and takes no taps. A disabled
-  // button that still said "save now" looked live and swallowed taps silently.
+  // While any save runs, the automatic one included, the button says so: disabled but still reading "save now" it
+  // would look live and swallow taps.
   function offlineBtn(busy) {
     const b = $("btn-offline");
     if (!b) return;
@@ -144,8 +134,8 @@ import { at } from "./open.js";
     if (!offlineBusy) offlineNote(readyText(offlineCount()));
   }
 
-  // Saving needs no tap: the page does it once idle after loading online, at
-  // most every OFFLINE_EVERY_MS, and again when a puzzle is solved (`force`).
+  // The page saves by itself once idle after loading online, at most every OFFLINE_EVERY_MS, and again when a puzzle
+  // is solved (`force`).
   const OFFLINE_EVERY_MS = 6 * 3600 * 1000;
   const OFFLINE_KEY = "ct:offline-at";
   const OFFLINE_BATCH_KEY = "ct:offline-batch";   // files the last batch held
@@ -160,14 +150,11 @@ import { at } from "./open.js";
 
   function saveOffline(quiet, listed) {
     if (isOffline()) { offlineNote("You’re offline. Connect to wifi and try again.", !quiet); return; }
-    // Offline search and the Library need every row, so the list is completed
-    // first (once: a list that cannot be completed saves what it has).
-    // Only the installed app does that on its own (it needs everything offline);
-    // the automatic save in a browser tab saves what the page already has and
-    // fetches no shard it was not asked for. Save now always completes the list.
+    // Offline search and the Library need every row, so the list is completed first (tried once: if it cannot be
+    // completed, what is there is saved). The automatic save does that only in the installed app; in a browser tab it
+    // fetches no shard it was not asked for.
     if (!listed && !listFull() && (!quiet || isAppMode())) {
-      // Fetching the list takes a while on a slow line: the tap is answered now,
-      // and the button is held so it cannot start a second fetch.
+      // The list can take a while: answer the tap now, and hold the button so it cannot start a second fetch.
       if (offlineBusy) return;
       offlineBusy = true;
       offlineBtn(true);
@@ -178,13 +165,10 @@ import { at } from "./open.js";
     const more = !quiet;
     const rows = offlineBatch(more);
     if (offlineBusy) return;
-    // Recycling. Dropped: one the last batch held that this pick no longer
-    // includes. Kept: every puzzle with letters on it, finished or not (the
-    // stats need its answers offline), and anything merely opened (the
-    // worker's cap retires those, oldest first). A finished puzzle's file the
-    // device lost (an older version dropped them) is fetched again. Letters live in localStorage and the sync
-    // Worker, never in this cache, so a drop cannot lose progress; and while a
-    // sync push is failing, nothing is dropped at all.
+    // What to drop: files held or in the last batch that this pick does not include. Never dropped: a puzzle with
+    // letters on it, finished or not (the stats need its answers offline). A finished puzzle's file the
+    // device has lost is fetched again. Letters live in localStorage and the sync Worker, never in this cache, but
+    // while a sync push is failing nothing is dropped at all.
     const prog = savedProgress();
     const want = new Set(rows.map((p) => p.file));
     const started = new Set(), solved = new Set(), ownOf = {};
@@ -197,9 +181,8 @@ import { at } from "./open.js";
     const prev = store.get(OFFLINE_BATCH_KEY, []) || [];
     // Save now adds to what the last batch held rather than replacing it.
     if (more) prev.forEach((f) => want.add(f));
-    // Candidates: the last batch and (on the quiet,
-    // automatic save) anything else held that is not in this pick, such as
-    // puzzles merely opened once. The open puzzle stays.
+    // The automatic save looks at everything held, puzzles merely opened included, except the open one. Save now
+    // drops nothing, because the last batch is in `want`.
     const cur = S.P && BY_ID[S.P.reprintOf || S.P.id];
     const stale = more || !offlineFiles ? [] : [...offlineFiles].filter((f) => !(cur && cur.file === f));
     // A partial list does not know every started puzzle, so it drops nothing.
@@ -210,12 +193,11 @@ import { at } from "./open.js";
     dropFiles.forEach((f) => { drop.push(at("puzzles/" + f + ".gz"), at("puzzles/" + f)); });
     // The worker's cap must not retire a puzzle with letters on it.
     const keep = [...started, ...solved].map((f) => at("puzzles/" + f + ".gz"));
-    // Finished puzzles not held: the stats cannot count them offline.
+    // Finished puzzles not held, which the stats could not count offline.
     const owed = !offlineFiles ? [] : [...solved].filter((f) => !offlineFiles.has(f))
       .map((f) => ownOf[f]);
     const files = rows.concat(owed);
-    // With the whole list here, the worker is to hold it too: offline, the
-    // older saved puzzles are named nowhere else.
+    // With the whole list here, the worker is to hold it too: offline, nothing else names the older saved puzzles.
     const list = listFull();
     if (!files.length && !drop.length) {
       if (list && navigator.serviceWorker) navigator.serviceWorker.ready.then((reg) => reg.active.postMessage({ type: "save", keep, list })).catch(() => {});
@@ -229,8 +211,7 @@ import { at } from "./open.js";
     offlineBusy = true;
     offlineBtn(true);
     offlineNote(files.length ? `Saving 0 of ${files.length}…` : "Tidying saved puzzles…");
-    // The count is read back from the cache before the line is written, so it
-    // says what the device now holds.
+    // The cache is read again before the line is written, so the count is what the device now holds.
     const end = (msg) => {
       offlineBusy = false;
       offlineBtn(false);
@@ -260,18 +241,16 @@ import { at } from "./open.js";
     if (!offlineOK()) return;
     const btn = $("btn-offline");
     if (btn) btn.onclick = (ev) => { ev.preventDefault(); saveOffline(false); };
-    // Registered here as well as when notifications are ticked: the app must
-    // be offline-capable for someone who never touches notifications.
-    // at(), not a bare "sw.js": opening a puzzle rewrites the bar to
-    // /puzzles/<id>/, and a reload there would ask for /puzzles/<id>/sw.js (404).
+    // Registered here as well as in notify.js, so the app works offline without notifications. at(), not a bare
+    // "sw.js": opening a puzzle changes the address to /puzzles/<id>/, and a reload there would ask for
+    // /puzzles/<id>/sw.js (404).
     navigator.serviceWorker.register(at("sw.js")).then(() => navigator.serviceWorker.ready).then((reg) => {
-      // The worker cannot see requests made before it controlled the page, so
-      // say what this page loaded.
+      // The worker cannot see requests made before it controlled the page, so say what this page loaded.
       const urls = [];
       document.querySelectorAll("script[src],link[rel~=stylesheet],link[rel~=icon],link[rel~=apple-touch-icon],link[rel=manifest]")
         .forEach((el) => urls.push(el.src || el.href));
-      // The puzzle list's head is fetched, not a tag above, and before the worker had the page: left
-      // out, a first visit held no list, and offline the app would not start.
+      // The puzzle list's head is fetched, not a tag above. Without it a first visit would hold no list, and the
+      // app would not start offline.
       urls.push(at("inflate.js"), at("icon-192.png"), at("puzzles/idx/head-live.json"));
       if (reg.active) reg.active.postMessage({ type: "precache", urls });
     }).catch(() => {});
@@ -282,7 +261,7 @@ import { at } from "./open.js";
       renderOfflineBox();
       if (!$("picker-panel").classList.contains("hidden")) renderPicker();
     };
-    // Once the page is idle, so it never competes with the first paint.
+    // Once idle, so it never competes with the first paint.
     const idle = () => offlineAuto(false);
     const later = () => (window.requestIdleCallback ? requestIdleCallback(idle, { timeout: 10000 }) : setTimeout(idle, 3000));
     if (document.readyState === "complete") later();

@@ -7,22 +7,12 @@ import { renderHintPanel } from "./panel.js";
 import { celebrate } from "./celebrate.js";
 
   /* ---------- what solvers thought of it ----------
-
-     One tap, and only once the clue is out: before the answer is on the grid
-     "was that a good clue" is a question about how stuck you are, not about the
-     clue. The puzzle gets the same question when the last square goes in.
-
-     The Worker stores a key per vote plus one running tally per puzzle (see /v
-     in sync/worker.js), and nothing about who voted. The cost of that is the
-     honest one: a ballot box that cannot identify a voter cannot spot a second
-     ballot either, so one-vote-per-clue is this device remembering, and
-     clearing the browser buys another vote. That is a fair price for keeping the votes anonymous.
-
-     The whole puzzle's tally arrives in ONE request, not one per clue, and only
-     when the first vote row is drawn: a grid opened and left, or loaded by a
-     crawler, never shows a row, and fetching on open cost a KV read per page
-     view (100k a day once a headless crawler walked the clue pages). Everything here is best-effort: no tally is a row with no numbers
-     in it, never an error in front of somebody solving.  */
+     Asked only once the clue is out: before that the answer is about how stuck you are, not about the clue. The
+     puzzle gets the same question when the last square goes in.
+     The Worker (sync/votes.js) stores nothing about who voted, so it cannot spot a second ballot: one vote per clue
+     is this device remembering, and clearing the browser buys another.
+     The whole puzzle's tally arrives in one request, and only when the first vote row is drawn: each is a KV read,
+     and crawlers open many pages. All of it is best-effort: with no tally the row has no numbers, never an error. */
   const VOTES_KEY = "ct:votes";
   let myVotes = store.get(VOTES_KEY, {}) || {};
   let voteTally = {};
@@ -37,17 +27,14 @@ import { celebrate } from "./celebrate.js";
     if (votesAsked === id) return;
     votesAsked = id;
     if (!SYNC_ENDPOINT || typeof fetch !== "function" || !window.CTReader) return;
-    // A KV read per page view is the cost a page nobody reads should not run up.
     window.CTReader.when(() => fetch(`${SYNC_ENDPOINT}/v?p=${encodeURIComponent(id)}`)
       .then((r) => (r.ok ? r.json() : null))
       .then((t) => {
-        // The grid may have moved on while this was in the air; a tally is
-        // about one puzzle and must never be shown against another.
+        // The grid may have moved on meanwhile, and a tally is about one puzzle.
         if (!t || !S.P || S.P.id !== id) return;
         voteTally = t;
         renderHintPanel();
-        // The finish panel draws once and then holds still, so the arrival of
-        // the numbers is the one thing allowed to make it draw again.
+        // The finish panel draws once and then holds still, so it has to be told to draw the numbers.
         S.tallyDrawn = false;
         celebrate(S.wasComplete === true, false);
       })
@@ -58,13 +45,12 @@ import { celebrate } from "./celebrate.js";
     if (myVotes[target]) return;
     myVotes[target] = verdict;
     store.set(VOTES_KEY, myVotes);
-    // Counted here as well as at the Worker, so the row answers the tap rather
-    // than waiting for a round trip it is not going to look at.
+    // Counted here as well as at the Worker, so the row answers the tap without a round trip.
     const t = (voteTally[target] = voteTally[target] || { up: 0, down: 0 });
     t[verdict]++;
     S.tallyDrawn = false;
     const body = `${target}|${verdict}`;
-    // A tally is a count like any other, so it waits on the same gate (reader.js).
+    // Waits on the same gate as every count (reader.js).
     if (!SYNC_ENDPOINT || !window.CTReader) return;
     window.CTReader.when(() => {
       try {
@@ -76,10 +62,8 @@ import { celebrate } from "./celebrate.js";
     });
   }
 
-  // The row reads as a sentence once it has been answered: what you said, and
-  // what everyone else said, in that order. Before that it is the question and
-  // two buttons. Numbers only when there are any — "0 of 0 liked it" is a way
-  // of saying nobody has been here, which is not a thing to tell a solver.
+  // Before a vote: the question and two buttons. After: what you said. The crowd's numbers show only when somebody
+  // else has voted.
   export function voteRowHTML(target, ask, yes, no) {
     if (S.P) fetchVotes(S.P.id);
     const mine = myVotes[target];
@@ -98,8 +82,7 @@ import { celebrate } from "./celebrate.js";
       `${crowd}</div>`;
   }
 
-  // Wires whatever vote buttons a freshly drawn container holds, and redraws it
-  // through the same path that drew it: a vote changes the row it was cast in.
+  // Wires the vote buttons in a freshly drawn container. `redraw` draws it again after a vote.
   export function wireVotes(el, redraw) {
     if (!el || !el.querySelectorAll) return;
     el.querySelectorAll("button.vote-btn").forEach((b) => {

@@ -1,27 +1,12 @@
 /* The site as an iOS home-screen app: a tab bar, and a way back.
-
-   Added to the home screen, the site runs with no browser around it
-   (site.webmanifest's "display": "standalone"): no back button, no address
-   bar, and swipe-back that iOS honours only sometimes. Following "More in the
-   lesson" from a hint then left a solver on /learn/ with no way back to the
-   crossword they were in the middle of. So, in that mode only:
-
-   - a bottom tab bar on every page: Solve (the one in progress, as left:
-     the grid is saved in localStorage and the app reopens ct:last), Library
-     (the app's picker), Stats (the app's stats panel) and Learn (/learn/);
-   - a "‹ Back" (or "‹ Puzzle") at the top of any page reached from another
-     page of this site, which is history.back(): the page you came from, as
-     you left it. Not on /learn/, the Learn tab's own page: there the Solve
-     tab already goes back to the puzzle, as left.
-
-   In a browser tab neither appears: the browser has its own back and its own
-   bottom toolbar, and a second bar under Safari's would eat a phone's screen
-   for controls the header already has.
-
-   Loaded in <head>, not deferred, as the end of site.js, by index.html
-   (data-app) and every page tools/build_seo_pages.py templates, so html.standalone and the room the bar
-   needs are set before the first paint and nothing moves when it arrives.
-   tests/test_app_nav.js runs it. */
+   Added to the home screen, the site runs with no browser around it (site.webmanifest's "display": "standalone"):
+   no back button and an unreliable swipe-back. So, in that mode only:
+   - a bottom tab bar on every page: Solve (the puzzle in progress, as left), Library and Stats (the app's panels)
+     and Learn (/learn/);
+   - a "‹ Back" (or "‹ Puzzle") at the top of any page reached from another page of this site, which is
+     history.back(). Not on /learn/, the Learn tab's own page, where the Solve tab already goes back.
+   Loaded in <head>, not deferred, as the end of site.js, so html.standalone and the room the bar needs are set before
+   the first paint and nothing moves when it arrives. index.html's tag has data-app. Tested by tests/test_app_nav.js. */
 (function () {
   "use strict";
   var doc = document, root = doc.documentElement, win = window;
@@ -35,9 +20,7 @@
 
   var script = doc.currentScript;
   var isApp = !!(script && script.hasAttribute("data-app"));
-  // The site root on this host: the script sits at the root (absolute, or
-  // ../../ from a puzzle page), and the page's own origin keeps a local
-  // preview local.
+  // The site root on this host, which is where the script sits.
   var rootPath = "/";
   try { rootPath = new URL("./", script.src).pathname; } catch (e) { /* stays "/" */ }
   var home = location.origin + rootPath;
@@ -54,10 +37,9 @@
     try { var r = new URL(doc.referrer); return r.origin === location.origin ? r : null; }
     catch (e) { return null; }
   }
-  // Whether the page before this one was the app. Its address is the root
-  // (?p=) or, once a puzzle is chosen, /puzzles/<id>/ with the flag app.js
-  // sets for app_return in tools/build_seo_pages.py, which also sends a back
-  // to that address into the app rather than to the write-up.
+  // Whether the page before this one was the app. Its address is the root (?p=) or, once a puzzle is chosen,
+  // /puzzles/<id>/ with the sessionStorage flag the app sets for app_return in tools/page_puzzle.py, which also sends
+  // a back to that address into the app.
   function fromApp() {
     var r = referrer();
     if (!r) return false;
@@ -101,7 +83,7 @@
       else links[i].removeAttribute("aria-current");
     }
   }
-  // On the app, the tab lit is whichever panel is open, else Puzzle.
+  // On the app, the tab lit is whichever panel is open, else Solve.
   function appSection() {
     for (var i = 0; i < TABS.length; i++) if (TABS[i].panel && open(TABS[i].panel)) return TABS[i].key;
     return "puzzle";
@@ -121,19 +103,15 @@
       }
       return;
     }
-    // Straight back into the app, as it was left, when that is where this
-    // page was opened from; otherwise the link reopens the saved puzzle.
+    // Back into the app as it was left, when this page was opened from it; otherwise the link reopens the puzzle.
     if (tab.key === "puzzle" && fromApp() && canGoBack()) {
       e.preventDefault();
       win.history.back();
     }
   }
 
-  // The tabs that are other documents (Learn, and the app from a static page)
-  // are fetched before they are tapped, so a switch is a render, not a round
-  // trip. Speculation Rules where the browser has them (a prerender is a
-  // finished page), link prefetch elsewhere. The app's own panels are already
-  // in the page and need nothing.
+  // Fetch the tabs that are other documents before they are tapped: Speculation Rules where the browser has them (a
+  // prerender is a finished page), link prefetch elsewhere.
   function warm() {
     var urls = [];
     if (section() !== "learn") urls.push(home + "learn/");
@@ -164,10 +142,8 @@
       a.setAttribute("data-tab", tab.key);
       a.href = tab.href();
       a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICON[tab.key] + "</svg><span>" + tab.label + "</span>";
-      // Like a UITabBar the switch happens on the finger going down, not on the
-      // click after the lift. Only the tabs that are panels of this page do:
-      // a tab that is another document still navigates on click. The click that
-      // follows is swallowed, and the lit tab moves before the panel's work.
+      // Like a UITabBar, a tab that is a panel of this page switches on pointerdown, and the click that follows is
+      // swallowed. A tab that is another document navigates on click. The lit tab moves before the panel's work.
       var fired = false;
       a.addEventListener("pointerdown", function (e) {
         if (!isApp || (e.button || 0) !== 0 || !(tab.panel || tab.key === "puzzle")) return;
@@ -192,8 +168,7 @@
     return bar;
   }
 
-  // A tab's own page (Learn's /learn/) has the tab bar for its way out: Solve
-  // goes back to the puzzle as it was left, so a back link there only repeats it.
+  // A tab's own page (/learn/) needs no back link: the tab bar is its way out.
   function tabRoot() { return location.pathname === rootPath + "learn/"; }
 
   function backLink() {
@@ -208,9 +183,8 @@
     return a;
   }
 
-  // A soft keyboard covers the bottom of the layout viewport, and a fixed bar
-  // rides up into the visible part as iOS pans it, so the bar steps aside
-  // while one is up (the gap app.js's keyboardUp() measures).
+  // A soft keyboard covers the bottom of the layout viewport, and iOS pans a fixed bar up into the visible part, so
+  // the bar is hidden while one is up (same rule as keyboardUp() in web/app/select.js).
   function keyboard() {
     var vv = win.visualViewport;
     root.classList.toggle("kbd-up", !!(vv && vv.height && win.innerHeight - vv.height >= 100));

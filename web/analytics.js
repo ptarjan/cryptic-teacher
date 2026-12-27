@@ -1,37 +1,18 @@
-/* Google Analytics, in one file because every page loads it.
-
-   index.html and the pages tools/build_seo_pages.py writes all point at
-   this, so there is exactly one measurement id on the site. A second copy of a
-   gtag snippet drifts silently: the page with the stale id keeps reporting, to
-   a property nobody reads.
-
-   On its own this would measure arrivals and nothing after them, because the
-   solve happens in localStorage and never leaves the browser. So app.js reports
-   the same milestones it sends to sync/worker.js through gtag as well — one
-   story in one place, with the hyphens in sync/events.js turned into the
-   underscores GA4 accepts. The counters in KV stay: they are the copy that
-   survives a blocker, and the copy with nothing in it but a name.
-
-   Which clue, which puzzle and which answer are not sent to either.
-
-   Nothing is sent, not even the page_view and session GA would record on its
-   own at load, until reader.js says a person is reading (CTReader.when): GA
-   is configured and its script fetched only then. A page with no reader never
-   loads gtag.js at all. If reader.js is missing, GA stays off.
-
-   Fails silently from file:// and behind a blocker, like every other thing on
-   this page that is not the crossword.
-
-   Never configured in the site owner's own browsers: app.js sets
-   localStorage "ct-internal" when the sync server says the code is his (see
-   sync/worker.js), so his visits never reach GA and no GA filter is needed. */
+/* Google Analytics, built into site.js, which every page loads, so the site has one measurement id: a second copy of
+   the snippet could keep a stale one unnoticed.
+   The app also sends GA the milestones it sends to the sync Worker (sync/events.js), with hyphens turned into the
+   underscores GA4 accepts. The Worker's counters are the copy that survives a blocker. Which clue, puzzle or answer
+   is sent to neither.
+   Nothing is sent, not even GA's own page_view, until reader.js says a person is reading (CTReader.when): only then
+   is GA configured and gtag.js fetched. Without reader.js, GA stays off.
+   Off in the site owner's own browsers: the app sets localStorage "ct-internal" when the sync server says the code
+   is his (sync/saves.js). */
 (function () {
   "use strict";
   if (!window.CTReader) return;
   var ID = "G-JX21DWG8J5";
-  // Callers only reach gtag from inside CTReader.when, and this file registers
-  // with CTReader before any script that counts, so the config below always
-  // goes first.
+  // Callers reach gtag only from inside CTReader.when, and this file registers with CTReader before any script that
+  // counts, so the config below always goes first.
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () { window.dataLayer.push(arguments); };
   window.CTReader.when(function () {

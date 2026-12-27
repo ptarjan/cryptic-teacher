@@ -7,20 +7,11 @@ import { flushState, restoreState } from "./progress.js";
 import { at, keepView, refreshAll } from "./open.js";
 
   /* ---------- sync engine ----------
-     No account, no password: the eight-character code IS the identity. There is
-     nothing here worth protecting with a login — it is which squares of a
-     newspaper crossword you have filled in — and a password would only add a
-     thing to forget, a reset flow to maintain, and an email address
-     to store. Lose the code and nothing is lost either: the save still sits in
-     localStorage on every machine you have used, so you mint a fresh code from
-     one of them.
-
-     Direction of travel is always "add": the client merges the server's copy
-     into its own and the server merges the client's into its own, using the
-     same rules, so an iPad that has been shut in a drawer for a week cannot
-     push a stale grid over the laptop's afternoon. That is the property that
-     makes this safe to run automatically in the background instead of behind a
-     "sync now?" prompt nobody would press. */
+     No account and no password: the eight-character code IS the identity. A lost code loses nothing, because the
+     save is still in localStorage on every machine used, and any of them can mint a new code.
+     Sync only ever adds: the client merges the server's copy into its own and the server merges the client's, by the
+     same rules (sync/merge.js). So a device with an old grid cannot overwrite newer work, and sync can run in the
+     background without asking. */
   export const syncOn = () => !!(SYNC_ENDPOINT && store.get("ct:sync", null));
 
   export function newSyncCode() {
@@ -29,8 +20,7 @@ import { at, keepView, refreshAll } from "./open.js";
     const buf = new Uint8Array(n);
     if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(buf);
     else for (let i = 0; i < n; i++) buf[i] = Math.floor(Math.random() * 256);
-    // Rejection-free bias is irrelevant at 30 symbols and this stake; 8 symbols
-    // is ~39 bits, and there is no endpoint that lets anyone enumerate them.
+    // The modulo bias does not matter here: 8 symbols of 30 is ~39 bits, and no endpoint lists codes.
     for (let i = 0; i < n; i++) out.push(CODE_ALPHABET[buf[i] % CODE_ALPHABET.length]);
     return out.join("");
   }
@@ -52,30 +42,21 @@ import { at, keepView, refreshAll } from "./open.js";
     return env;
   }
 
-  // Returns true if anything about the puzzle currently on screen changed, so
-  // the caller knows whether it has to redraw under the solver's hands.
+  // Returns true if the puzzle on screen changed, so the caller knows to redraw.
   //
-  // WHAT COMES BACK IS MERGED IN, NEVER WRITTEN OVER THE TOP. A reply is a
-  // statement about the moment its request left — it cannot know about the
-  // letter typed, or the rung opened, while it was in flight, and a request is
-  // in flight for as long as a round trip takes. Writing it in as the truth
-  // therefore deletes whatever the solver did during that second, in front of
-  // them: full walkthrough could appear and then disappear. Merging is not
-  // a precaution here, it is the only correct
-  // reading of the reply, and merge.js is commutative and idempotent precisely
-  // so that this side can do it without knowing what order anything happened in.
+  // What comes back is MERGED IN, never written over the top: a reply knows nothing of a letter typed while its
+  // request was in flight, so writing it in would delete that letter in front of the solver. The merge is
+  // commutative and idempotent, so the order things happened in does not matter.
   function applyEnvelope(env, changedIds) {
     if (!env || !env.puzzles) return false;
-    // Same rule one step earlier: an unwritten save is not in the store, so the
-    // merge would not see it either.
+    // An unwritten save is not in the store, so the merge would not see it.
     flushState();
     const openId = S.P ? String(S.P.id) : null;
     let openChanged = false;
     Object.keys(env.puzzles).forEach((raw) => {
-      // A phone that has not reloaded is still uploading ct:30089. Map it on the
-      // way in rather than writing back a key we would only migrate again.
+      // A page that has not reloaded may still upload an old id: map it rather than write back a key to migrate.
       const id = canonicalId(raw);
-      // Older pages uploaded settings such as offline-batch as if they were saves.
+      // Some old uploads hold settings such as offline-batch as if they were saves.
       if (SYNC_RESERVED[id]) return;
       const mine = store.get("ct:" + id, null);
       const merged = CTMerge.mergePuzzle(mine, env.puzzles[raw]);
@@ -99,10 +80,10 @@ import { at, keepView, refreshAll } from "./open.js";
       headers: body ? { "content-type": "application/json" } : undefined,
       body: body ? JSON.stringify(body) : undefined,
     }).then((r) => {
-      // The Worker marks the site owner's own code, and this browser then
-      // stays out of the counts until a sync says otherwise (sync/worker.js).
+      // The Worker marks the site owner's own code; this browser then stays out of the counts until a sync says
+      // otherwise (sync/saves.js).
       if (r.status < 500) {
-        // No storage: counted, which is the safe way to be wrong.
+        // With no storage the browser is counted.
         if (r.headers.get("x-ct-internal") === "1") store.set(INTERNAL_KEY, 1);
         else store.del(INTERNAL_KEY);
       }
@@ -112,22 +93,13 @@ import { at, keepView, refreshAll } from "./open.js";
     });
   }
 
-  // ---- sync scheduler (tests/test_sync_retry.js runs this block as is) ----
-  /* Every save is in localStorage before any of this runs, and a push only
-     ever reads from there, so a push that fails loses nothing: the letters
-     are still on this device and go up with the next push. What a failure
-     must not do is leave them there until the solver happens to type again —
-     a finished puzzle never types again. So a failure schedules a retry of
-     its own, backing off from 30 seconds to 15 minutes, and coming back
-     online retries at once. The retry is a pull, which pushes only when the
-     server turns out to lack something, so a retry after a push that did
-     land in the end costs a read rather than a write.
-
-     Pushes are at most one a minute. Each one that changes anything is a KV
-     write, the free tier allows 1,000 a day across every solver, and with
-     only "two seconds of quiet" a cryptic solved at thinking pace was a
-     write per answer. A minute is still well inside "I picked up the iPad",
-     and a tab being hidden pushes whatever is waiting straight away. */
+  // ---- sync scheduler (tests/test_sync_retry.js) ----
+  /* A push only reads what localStorage already holds, so one that fails loses nothing. But it must not wait for the
+     solver to type again, because a finished puzzle never does: a failure schedules its own retry, backing off from
+     30 seconds to 15 minutes, and coming back online retries at once. The retry is a pull, which pushes only if the
+     server lacks something, so when the failed push did land it costs a read and not a write.
+     Pushes from typing are at most one a minute: each that changes anything is a KV write, and the free tier allows
+     1,000 a day across every solver. Hiding the tab pushes whatever is waiting straight away. */
   const SYNC_QUIET_MS = 2000, SYNC_MIN_GAP_MS = 60 * 1000;
   const SYNC_RETRY_MS = 30 * 1000, SYNC_RETRY_MAX_MS = 15 * 60 * 1000;
   let syncTimer = null, syncBusy = false, syncAgain = false, syncInFlight = null;
@@ -138,9 +110,8 @@ import { at, keepView, refreshAll } from "./open.js";
     const wait = Math.max(SYNC_QUIET_MS, syncLastPush + SYNC_MIN_GAP_MS - Date.now());
     syncTimer = setTimeout(() => { syncTimer = null; syncPush(); }, wait);
   }
-  // A push waiting on its timer goes now: the tab is being put down.
-  // Returns a promise for the push in flight (or none), so a caller about to
-  // lose the page can wait for it rather than poll the busy flag.
+  // A push waiting on its timer goes now. Returns a promise for the push in flight (or none), so a caller about to
+  // lose the page can wait for it.
   function syncFlush() {
     if (syncTimer !== null) {
       clearTimeout(syncTimer);
@@ -149,10 +120,9 @@ import { at, keepView, refreshAll } from "./open.js";
     }
     return syncInFlight || Promise.resolve();
   }
-  // The page is going away (tab hidden, closed, or reloading): every write
-  // still waiting on a debounce timer goes now, local store first and then the
-  // server, and the view on screen is kept for the page that comes back
-  // (keepView). Resolves when the push settles, or after `ms` — whichever is first.
+  // The page is going away (hidden, closed or reloading): waiting writes go now, to the local store first and then
+  // the server, and the view is kept for the page that comes back (keepView). Resolves when the push settles or
+  // after `ms`, whichever is first.
   export function pageLeaving(ms) {
     let done;
     try { flushState(); done = syncFlush(); keepView(); } catch (e) { done = done || Promise.resolve(); }
@@ -160,9 +130,8 @@ import { at, keepView, refreshAll } from "./open.js";
   }
   function syncFailed(retry) {
     syncFails++;
-    // Known offline (a flight): nothing to retry against, and no alarm. The
-    // letters are in localStorage, and the "online" listener below pulls and
-    // pushes the moment the connection is back (syncFails is what arms it).
+    // Known offline: no timer and no alarm. The "online" listener below syncs when the connection is back
+    // (syncFails is what arms it).
     if (typeof navigator !== "undefined" && navigator.onLine === false) {
       clearTimeout(syncRetryTimer);
       syncRetryTimer = null;
@@ -187,8 +156,7 @@ import { at, keepView, refreshAll } from "./open.js";
     syncLastPush = Date.now();
     return (syncInFlight = syncFetch("PUT", localEnvelope())
       .then((merged) => {
-        // The response is the merged truth, including anything another machine
-        // pushed while this one was typing — so a push is also a pull.
+        // The response is the merge of both sides, so a push is also a pull.
         if (applyEnvelope(merged)) { restoreState(); refreshAll(); }
         syncOk();
       })
@@ -199,45 +167,35 @@ import { at, keepView, refreshAll } from "./open.js";
         if (syncAgain) { syncAgain = false; syncPushSoon(); }
       }));
   }
-  /* `missing` is what to do when the code has nothing stored under it, and only
-     the join below passes one: there, a 404 means the code was typed wrong, and
-     seeding it would upload these grids to a code nobody holds and say "Synced".
-     Every other caller already owns its code, where a 404 is simply the first
-     machine on it and pushing is right. */
+  /* `missing` is what to do when the code has nothing stored under it. Only the join below passes one: there a 404
+     means the code was typed wrong, and pushing would upload these grids to a code nobody holds. Any other caller
+     owns its code, and a 404 means it is the first machine on it. */
   export function syncPull(missing) {
     if (!syncOn()) return Promise.resolve();
     return syncFetch("GET", null)
       .then((remote) => {
-        if (!remote) return missing ? missing() : syncPush(); // first machine on this code
+        if (!remote) return missing ? missing() : syncPush();
         const merged = CTMerge.mergeSaves(localEnvelope(), remote);
         if (applyEnvelope(merged)) { restoreState(); refreshAll(); }
-        // Push back whatever the server did not have. Cheap, and it means the
-        // machine you just opened is not the only one holding your morning.
+        // Push back whatever the server did not have.
         if (JSON.stringify(merged) !== JSON.stringify(remote)) return syncPush();
         syncOk();
       })
-      // The join's own `missing` goes with the retry: without it a 404 on the
-      // retry would seed a mistyped code with this device's grids.
+      // `missing` goes with the retry: without it a 404 there would seed a mistyped code with this device's grids.
       .catch(() => syncFailed(() => syncPull(missing)));
   }
   if (typeof window !== "undefined" && window.addEventListener)
     window.addEventListener("online", () => { if (syncFails && syncOn()) syncPull(); });
   // ---- end sync scheduler ----
 
-  // One line of state, under the code, and never a modal or a toast: syncing is
-  // background work, and interrupting someone mid-clue to tell them it went
-  // fine is worse than saying nothing.
+  // One line of state under the code, never a modal or a toast: syncing must not interrupt a solver.
   export function syncNote(msg) {
     const el = $("sync-status");
     if (el) el.textContent = msg;
   }
 
-  // Showing the code is not the job; moving it to the other device is. Eight
-  // characters is exactly the length that gets mistyped, so the clipboard is
-  // the happy path — it needs a secure context and a user gesture, and running
-  // inside the click gives us both. Where the browser withholds it the code is
-  // still one tap from selected (user-select: all), and the status line says so
-  // rather than leaving a button that looks broken.
+  // The clipboard needs a secure context and a user gesture, so this must run inside the click. Where the browser
+  // withholds it, the status line says to press and hold the code, which selects whole (user-select: all).
   export function copySyncCode() {
     const code = store.get("ct:sync", null);
     if (!code) return;
@@ -249,15 +207,9 @@ import { at, keepView, refreshAll } from "./open.js";
     );
   }
 
-  /* The QR is the same handover as the code, with the typing taken out: it
-     encodes a link back to this page carrying the code, so the other device's
-     camera - which is on its lock screen already - lands on the join panel with
-     the code filled in. Drawn here rather than fetched from an image service
-     for the same reason there is no login: the code IS the account, and that
-     service would be handed every grid on it.
-
-     Black on white whatever the theme. A scanner locks onto the quiet zone, and
-     a code inverted into a dark panel is one a camera will sit and stare at. */
+  /* The QR is a link back to this page carrying the code, so another device's camera lands on the join panel with it
+     filled in. It is drawn here and not by an image service, because the code IS the account. Black on white
+     whatever the theme: a scanner needs the quiet zone, and may not read an inverted code. */
   const SYNC_QUIET = 4;    // modules of margin, as the standard requires
   const SYNC_QR_CSS_PX = 176;
 
@@ -269,14 +221,12 @@ import { at, keepView, refreshAll } from "./open.js";
     let rows = null;
     try { rows = code && window.CTQR ? window.CTQR.encode(syncJoinURL(code)) : null; }
     catch (e) { rows = null; }
-    // Nothing to encode, or qr.js never loaded: the code itself is still on
-    // screen, so the panel loses a shortcut rather than the feature.
+    // With nothing to encode, or no qr.js, the code itself is still on screen.
     canvas.hidden = !rows;
     if (!rows) return;
     const span = rows.length + 2 * SYNC_QUIET;
     const dpr = window.devicePixelRatio || 1;
-    // Whole device pixels per module, or the modules land on half pixels and
-    // the edges blur into each other.
+    // Whole device pixels per module, or the edges blur.
     const px = Math.max(2, Math.round((SYNC_QR_CSS_PX / span) * dpr));
     canvas.width = canvas.height = span * px;
     canvas.style.width = canvas.style.height = (span * px) / dpr + "px";
@@ -292,15 +242,10 @@ import { at, keepView, refreshAll } from "./open.js";
   }
 
   /* ---------- taking a code by camera ----------
-     The square is a link, so the phone's own camera app can read it — and on iOS
-     it opens that link in Safari, which is a different storage jar from the copy
-     of this site sitting on the home screen. The code lands in an app the solver
-     was not using and the one they were still shows nothing. So the scan has to
-     happen in here.
-
-     BarcodeDetector does it in Chrome and costs nothing. Safari has none, so
-     vendor/jsQR-1.4.0.js is fetched on the first press of the button and never
-     otherwise — see vendor/README.md for why that is a quarter of a megabyte. */
+     The scan has to happen in this page: on iOS the camera app opens the link in Safari, whose storage is separate
+     from the copy of this site on the Home Screen, so the code would land in the wrong one.
+     Safari has no BarcodeDetector, so vendor/jsQR-1.4.0.js is fetched on the first press of the button and never
+     otherwise (vendor/README.md). */
   let scanStop = null;
 
   // Resolves to decode(canvas) -> Promise of the text in the square, or null.
@@ -312,8 +257,7 @@ import { at, keepView, refreshAll } from "./open.js";
     }
     const reader = () => (canvas) => {
       const px = canvas.getContext("2d").getImageData(0, 0, canvas.width, canvas.height);
-      // dontInvert: the thing being read is a screen, always dark on light, and
-      // trying the negative as well doubles the work of every frame.
+      // dontInvert: a screen shows the code dark on light, and trying the negative doubles the work of every frame.
       const hit = window.jsQR(px.data, px.width, px.height, { inversionAttempts: "dontInvert" });
       return Promise.resolve((hit && hit.data) || null);
     };
@@ -327,8 +271,7 @@ import { at, keepView, refreshAll } from "./open.js";
     });
   }
 
-  /* A camera is a light on someone's phone: it goes off the moment this stops
-     being the thing they are doing — a hit, the button, the panel closing. */
+  /* The camera goes off as soon as the scan ends: a hit, the button, or the panel closing. */
   export function stopScan(note) {
     if (scanStop) scanStop();
     scanStop = null;
@@ -350,8 +293,7 @@ import { at, keepView, refreshAll } from "./open.js";
     Promise.all([loadDecoder(), media.getUserMedia({ video: { facingMode: "environment" } })])
       .then((both) => {
         const decode = both[0], stream = both[1];
-        // Permission can be granted after the panel was closed again, and a
-        // stream that arrives then has to be put straight back.
+        // Permission can be granted after the scan was stopped, and the stream that then arrives must be stopped too.
         if (!live) { stream.getTracks().forEach((tr) => tr.stop()); return; }
         scanStop = () => {
           live = false;
@@ -361,8 +303,7 @@ import { at, keepView, refreshAll } from "./open.js";
         video.srcObject = stream;
         if (video.play) video.play();
         syncNote("Point the camera at the QR code on your other device.");
-        // A frame every eighth of a second, not every frame: decoding is the
-        // expensive part and a code held up to a camera is held there.
+        // Eight frames a second: decoding is the expensive part.
         const tick = () => {
           if (!live) return;
           const again = () => setTimeout(tick, 125);
@@ -385,11 +326,8 @@ import { at, keepView, refreshAll } from "./open.js";
         : "The camera wouldn’t start — type the code instead."));
   }
 
-  /* What the square holds is a join URL, but a code photographed off a screen or
-     printed on its own is worth taking too. Anything that does not come out as
-     eight code characters is somebody's wifi QR and is ignored rather than
-     joined: a scanner that pastes rubbish into the box is worse than one that
-     goes on looking. */
+  /* Takes a join URL or a bare code. Anything that is not eight code characters is some other QR and is ignored, so
+     the scanner goes on looking. */
   function codeFromScan(text) {
     if (!text) return null;
     const up = String(text).toUpperCase();
@@ -402,8 +340,7 @@ import { at, keepView, refreshAll } from "./open.js";
   export function joinCode(text) {
     const raw = String(text || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
     if (raw.length !== 8) { syncNote("A sync code is 8 characters long."); return; }
-    // CODE_ALPHABET has no 0, O, 1, I, L or U, so a code containing one was
-    // misread rather than mistyped, and the character names itself.
+    // CODE_ALPHABET has no 0, O, 1, I, L or U, so a code containing one was misread; name the character.
     const stray = raw.split("").filter((ch) => CODE_ALPHABET.indexOf(ch) < 0);
     if (stray.length) {
       syncNote("Sync codes never contain " + stray.join(", ") + " — check the code on the other device again.");
@@ -413,11 +350,9 @@ import { at, keepView, refreshAll } from "./open.js";
     store.set("ct:sync", raw);
     renderSyncPanel();
     syncNote("Fetching…");
-    // Pull, not push: the machine you are joining *from* is the one that knows
-    // things, and the merge means joining can only ever add to what is here.
+    // Pull, not push: the other machine has the progress, and the merge can only add to what is here.
     syncPull(() => {
-      // Nothing under that code. Put back whatever this device was doing before,
-      // so a typo costs a sentence rather than the code it was on.
+      // Nothing under that code: put back whatever this device was on before.
       if (had) store.set("ct:sync", had); else store.del("ct:sync");
       renderSyncPanel();
       syncNote("No progress is saved under " + raw + ". Nothing on this device has changed — "
@@ -426,16 +361,11 @@ import { at, keepView, refreshAll } from "./open.js";
   }
 
   // ---- progress file ----
-  /* Download my progress / Restore from a file: the same handover as the code,
-     for someone who has lost the code or whose browser has cleared its data. It
-     is the sync envelope (localEnvelope) wrapped with the code and a date, and
-     restoring runs it through applyEnvelope, which is the merge a sync pull
-     uses, so a file is only ever ADDED to what is here and an old backup cannot
-     wipe newer work. Nothing leaves the page: no fetch, no upload.
-
-     The file is untrusted. It is checked completely before anything is stored,
-     and one bad entry rejects the whole file and changes nothing. Its text only
-     ever reaches the page through textContent (syncNote). */
+  /* Download my progress / Restore from a file, for someone who has lost the code or whose browser cleared its data.
+     The file is the sync envelope (localEnvelope) wrapped with the code and a date. Restoring runs it through
+     applyEnvelope, the merge a sync pull uses, so an old backup cannot wipe newer work.
+     The file is untrusted. It is checked completely before anything is stored, and one bad entry rejects the whole
+     file. Its text only ever reaches the page through textContent (syncNote). */
   const PROGRESS_APP = "cryptic-teacher-progress";
   const PROGRESS_MAX_BYTES = 25 * 1024 * 1024;
   const PROGRESS_ID = /^[A-Za-z0-9][A-Za-z0-9_.:-]{0,79}$/;
@@ -464,8 +394,7 @@ import { at, keepView, refreshAll } from "./open.js";
     syncNote("Saved " + count + " puzzle" + (count === 1 ? "" : "s") + " to " + a.download + ". Keep it somewhere safe.");
   }
 
-  // Text in, { env, code } out, or null for anything that is not a whole,
-  // well-formed progress file.
+  // Text in, { env, code } out, or null for anything that is not a whole, well-formed progress file.
   function parseProgressFile(text) {
     let f;
     try { f = JSON.parse(text); } catch (e) { return null; }
@@ -506,8 +435,7 @@ import { at, keepView, refreshAll } from "./open.js";
     let msg = changed.length
       ? "Restored " + plural(changed.length) + " from the file."
       : "Nothing new in that file: this browser already has all " + plural(total) + " in it.";
-    // A browser with no code of its own takes the file's, so the progress is
-    // backed up online again; one that has a code keeps it.
+    // A browser with no code of its own takes the file's; one that has a code keeps it.
     if (got.code && !store.get("ct:sync", null)) {
       store.set("ct:sync", got.code);
       renderSyncPanel();
@@ -535,14 +463,10 @@ import { at, keepView, refreshAll } from "./open.js";
     drawSyncQr(code);
     $("sync-on").classList.toggle("hidden", !code);
     $("sync-off").classList.toggle("hidden", !!code);
-    /* A device with no code shows exactly one button, and someone arriving with
-       a code in their hand presses it — "Turn on sync" reads as the way to turn
-       on sync, and mints a second code instead. So the code box leads while sync
-       is off, and goes back under the QR once this device has a code of its own,
-       where it is the afterthought again. */
+    /* The code box leads while sync is off: someone arriving with a code would otherwise press "Turn on sync" and
+       mint a second one. Once this device has a code, the box goes back under the QR. */
     $("sync-panel").insertBefore($("sync-join-row"), code ? $("sync-file-row") : $("sync-off"));
-    // Taking a code is offered in both states, so the wording has to say what
-    // pressing it does to a device that already has one.
+    // Offered in both states, so the wording says what it does to a device that already has a code.
     $("sync-join-label").textContent = code
       ? "Want this device on another device’s code instead? Enter it here. It replaces this code, and the progress on both is combined."
       : "Already have a code, from another device or saved earlier? Enter it here to get your progress back.";

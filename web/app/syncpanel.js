@@ -10,8 +10,7 @@ import { showPanel } from "./picker.js";
 import { setAddress } from "./open.js";
 
   export function bindSync() {
-    // The button is only offered if there is somewhere to sync to. A control
-    // that explains it cannot work is worse than no control.
+    // With nowhere to sync to, no button.
     if (!SYNC_ENDPOINT) $("btn-sync").classList.add("hidden");
     $("btn-sync").onclick = () => {
       if (showPanel("sync-panel")) { renderSyncPanel(); if (syncOn()) syncPull(); beacon("sync"); }
@@ -21,11 +20,9 @@ import { setAddress } from "./open.js";
   }
 
   function openScannedCode() {
-    /* Arriving from a scan. The code is filled in and the panel opened, but
-       joining is still a press: a link is a thing anyone can send you, and a
-       silent join would pour a stranger's crosswords into these ones. The
-       parameter is dropped from the address bar either way, so a bookmark or a
-       shared link is of the site and not of somebody's grids. */
+    /* Arriving from a scan. The code is filled in, but joining still takes a press: anyone can send a link, and a
+       silent join would merge a stranger's crosswords into these. The parameter leaves the address bar either way,
+       so a bookmark or shared link does not carry the code. */
     const params = new URLSearchParams(location.search);
     const scanned = (params.get("sync") || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
     if (scanned.length === 8) {
@@ -41,7 +38,6 @@ import { setAddress } from "./open.js";
     }
   }
 
-  // The panel's own buttons.
   export function bindSyncPanel() {
     $("sync-start").onclick = () => {
       store.set("ct:sync", newSyncCode());
@@ -57,14 +53,12 @@ import { setAddress } from "./open.js";
       ev.target.value = ""; // so choosing the same file again still fires
     };
     $("sync-join").onclick = () => joinCode($("sync-join-code").value);
-    // A browser with no camera to offer is not shown a button that asks for one.
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia)
       $("sync-scan").classList.add("hidden");
     $("sync-scan").onclick = startScan;
     $("sync-scan-stop").onclick = () => stopScan("");
     $("sync-stop").onclick = () => {
-      // Local progress is deliberately left alone. Stopping sync means "don't
-      // send my crosswords anywhere any more", not "throw away my crosswords".
+      // Stopping sync leaves local progress alone.
       store.del("ct:sync");
       renderSyncPanel();
     };

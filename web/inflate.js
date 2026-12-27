@@ -1,9 +1,6 @@
-/* gunzip for the browsers app.js supports that have no DecompressionStream
-   (Safari before 16.4, Firefox before 113). The site ships each puzzle as
-   puzzles/<id>.js.gz (tools/stage_site.py), and app.js loads this file only
-   when it has to inflate one by hand. A plain DEFLATE decoder after zlib's
-   puff.c: stored, fixed and dynamic blocks; one gzip member.
-   tests/test_inflate.js holds it to zlib. */
+/* gunzip for browsers with no DecompressionStream (Safari before 16.4, Firefox before 113), which the app loads only
+   when it needs it. The site ships each puzzle as puzzles/<id>.js.gz (tools/stage_site.py). A plain DEFLATE decoder
+   after zlib's puff.c: stored, fixed and dynamic blocks; one gzip member. tests/test_inflate.js holds it to zlib. */
 (function (root) {
   "use strict";
   const LBASE = [3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258];

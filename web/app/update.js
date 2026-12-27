@@ -3,29 +3,18 @@ import { store } from "./store.js";
 import { pageLeaving } from "./sync.js";
 import { at, homeUrl } from "./open.js";
 
-  /* Self-update. A Home Screen app is resumed from memory, so it may never
-     navigate, and the home HTML is served with max-age=600: left alone, a deploy
-     can take a long time to reach it. So on launch, and whenever the app comes
-     back to the front (at most every 5 minutes), it asks the worker to look for
-     a new sw.js and fetches the home HTML with cache "no-store" (sw.js lets that
-     request through to the network). The page's stamped assets (?v=<hash>) are
-     compared with the ones fetched; a new one means a deploy.
-     Progress is in localStorage and sync, and the view (puzzle, clue, scroll)
-     comes back from keepView, so a reload loses nothing, but a
-     solver mid-word should not see the grid vanish: if there was any input in
-     the last 20s the reload waits for the app to be hidden and shown again, and
-     a small "Updated — tap to reload" pill is shown meanwhile. The reload first
-     pushes any pending sync and waits a moment for it.
-     This check is the one place that decides a newer version exists, and one
-     update gives one reload or one pill. The worker answers launches from its
-     held copies, so the check hands it the exact home page and head-live.json
-     it compared ("adopt" in sw.js) and the reload waits for that: the reloaded
-     page boots on what the check saw and finds nothing newer. A page that does
-     find something newer within UPDATE_LOOP_MS of its own update reload shows
-     the pill instead of reloading again. */
+  /* Self-update. A Home Screen app is resumed from memory and may never navigate, so a deploy can take a long time
+     to reach it. On launch, and when the app comes back to the front (at most every UPDATE_GAP_MS), it asks for a
+     new sw.js and fetches the home HTML and head-live.json with cache "no-store", which sw.js lets through to the
+     network. A stamped asset (?v=<hash>) this page does not have, or a changed list, means a newer version.
+     A reload loses nothing (progress is saved, keepView restores the view), but a solver mid-word should not see the
+     grid vanish: after input in the last UPDATE_BUSY_MS a pill is shown, and the reload waits for a tap on it or
+     for the app to be hidden and shown again. The reload first pushes any pending sync.
+     The worker answers launches from its held copies, so the check hands it the copies it compared ("adopt" in
+     sw.js) and the reload waits for that; otherwise the reloaded page would find the same update again. A page that
+     finds something newer within UPDATE_LOOP_MS of its own update reload shows the pill, so it cannot loop. */
   const UPDATE_GAP_MS = 5 * 60 * 1000, UPDATE_BUSY_MS = 20 * 1000, UPDATE_LOOP_MS = 2 * 60 * 1000;
-  // A worker from before "adopt" never answers it; the reload goes ahead
-  // after this long rather than waiting for ever.
+  // A worker that does not know "adopt" never answers it: the reload goes ahead after this long.
   const UPDATE_ADOPT_MS = 3000;
   const UPDATE_RELOAD_KEY = "ct:updReload";
   export function autoUpdateInit() {
@@ -47,9 +36,8 @@ import { at, homeUrl } from "./open.js";
       .map((el) => el.getAttribute("src") || el.getAttribute("href")));
     const theirs = (html) => stamps((html.match(/(?:src|href)="[^"]*\?v=[0-9a-f]+"/g) || [])
       .map((m) => m.slice(m.indexOf('"') + 1, -1)));
-    // The server's copies the check found newer, handed to the worker at once
-    // (so a relaunch instead of a reload also boots on them); a reload waits
-    // for the worker to say they are written.
+    // Sent as soon as the check finds newer copies, so a relaunch instead of a reload boots on them too. Resolves
+    // when the worker says they are written.
     function adopt(entries) {
       const sw = navigator.serviceWorker && navigator.serviceWorker.controller;
       if (!sw || !entries.length || typeof MessageChannel !== "function") return Promise.resolve();
@@ -87,8 +75,7 @@ import { at, homeUrl } from "./open.js";
       lastCheck = Date.now();
       checking = true;
       if (navigator.serviceWorker) navigator.serviceWorker.getRegistration().then((r) => r && r.update()).catch(() => {});
-      // The page and its puzzle list are both answered from the worker's held
-      // copy, so both are compared with the server's.
+      // The worker answers the page and its puzzle list from held copies, so both are compared with the server's.
       const liveUrl = at("puzzles/idx/head-live.json"), homeAt = at("./");
       const live = fetch(liveUrl, { cache: "no-store" })
         .then((r) => (r.ok && !r.redirected ? r.text() : ""), () => "");
@@ -113,7 +100,7 @@ import { at, homeUrl } from "./open.js";
     }
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) return;
-      // Shown again with an update already found: now is the safe moment.
+      // Shown again with an update already found: a safe moment to reload.
       if (found) apply(true); else check();
     });
     if (document.readyState === "complete") check();
