@@ -37,3 +37,13 @@ def test_unjudged_pages():
     assert ftyped.unjudged("A/1", {"number": 1}, "", None)
     assert not ftyped.unjudged("A/1", {"refused": "out of date order", "cause": "number-date-mismatch"}, "", None)
     assert not ftyped.unjudged("A/1", {"number": 1}, "", {"number": 1})
+
+
+def test_block_grids_take_the_closer_dilations(tmp_path):
+    from types import SimpleNamespace
+    from PIL import Image
+    apart = (0, 0, 20, 20)
+    fa = SimpleNamespace(page=lambda d, leaf: Image.new("L", (40, 40)), LATTICE_APART=(1, 3),
+                         lattice_blocks=lambda img, joins=None: [apart] if joins == (1, 3) else [],
+                         closed_lattice_blocks=lambda img: [], scaled_grid=lambda path: (["..", ".."], None))
+    assert list(ftyped.block_grids(fa, tmp_path, 0)) == [["..", ".."]]

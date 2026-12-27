@@ -287,10 +287,13 @@ def dated_pages(fa, rows, series, day, number, told=None):
 
 
 def block_grids(fa, d, leaf):
-    """The grids our reader reads off the lattice blocks of the page, wherever on it they stand: no title needed."""
+    """The grids our reader reads off the lattice blocks of the page, wherever on it they stand: no title needed. The blocks
+    are those its own finders box, the closer dilations included (LATTICE_APART): a grid printed hard against another, as a
+    Quick's under the cryptic's, is one patch with it at the wider ones."""
     img = fa.page(d, leaf)
+    found = (*fa.lattice_blocks(img), *fa.lattice_blocks(img, fa.LATTICE_APART), *fa.closed_lattice_blocks(img))
     with tempfile.TemporaryDirectory() as tmp:
-        for i, box in enumerate(dict.fromkeys(tuple(b) for b in (*fa.lattice_blocks(img), *fa.closed_lattice_blocks(img)))):
+        for i, box in enumerate(dict.fromkeys(tuple(b) for b in found)):
             img.crop(box).save(path := Path(tmp) / f"{i}.png")
             if rows := fa.scaled_grid(path)[0]:
                 yield rows
