@@ -359,15 +359,17 @@ def listener_reading(reading, clues, alike):
     return {**{k: v for k, v in reading.items() if k not in ("alternatives", "preamble")}, "clues": laid}
 
 
-def listener_puzzle(fgl, reading, grids, readers):
-    """(puzzle, verdict, None) of the typed `reading` joined with the page's grids, or (None, verdict, why)."""
+def listener_puzzle(fgl, reading, grids, readers, own=()):
+    """(puzzle, verdict, None) of the typed `reading` joined with the page's grids, or (None, verdict, why). A light join()
+    takes as printed with no clue is one only on the word of two readers and where our own reading laid none (`own`: the
+    lights it has words for): No 1022's 11 across, left out by both, would have filed so."""
     typed = {k: c["text"] for k, c in reading["clues"].items() if (c.get("text") or "").strip()}
     puzzle, verdict, _ = fgl.join(reading, grids, [], None, read_probs=lambda *a: {}, read_strips=lambda *a: {})
     if puzzle is None or verdict.get("lacks"):
         return None, verdict, f"gate: {verdict.get('lacks')}"
     unclued = {held_copies.light_of(e) for e in puzzle["entries"] if e["clue"] == {"missing": True}}
     blank = sorted((held_copies.light_of(e) for e in puzzle["entries"] if not (e["clue"].get("text") or "").strip()), key=fgl.order)
-    if blank := [k for k in blank if k not in unclued or readers < 2]:
+    if blank := [k for k in blank if k not in unclued or readers < 2 or k in own]:
         return None, verdict, f"gate: no clue typed for {blank}"
     # a clue moved to the light the page misnumbers keeps its words; one dropped, or cut, is a clue lost
     now = collections.Counter(held_copies.words(e["clue"].get("text")) for e in puzzle["entries"])
@@ -523,7 +525,8 @@ def main(argv=None):
         mine = [(sha, where[e["file"]]) for sha, e in ledger.items() if e.get("number") == number and e["file"] in where]
         grids = [fgl.uncut(fgl.page_grids(p, sha), p) for sha, p in mine]  # as cached, else found now (~35 s a page)
         puzzle, verdict, why = listener_puzzle(fgl, listener_reading(reading, clues, alike),
-                                               [g for gs in grids for g in gs if g["fit"]], readers)
+                                               [g for gs in grids for g in gs if g["fit"]], readers,
+                                               {k for k, (text, _) in own.items() if text.strip()})
         row.update({k: verdict[k] for k in ("flipped", "mended", "cites", "lenient") if verdict.get(k)})
         if why:
             row["result"] = why

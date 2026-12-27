@@ -116,10 +116,10 @@ class Fgl:
         return {"entries": [{"number": int(k[0]), "direction": k[2:], "clue": c} for k, c in clues.items()]}, self.verdict, None
 
 
-def listener(fgl, readers=2):
+def listener(fgl, readers=2, own=()):
     reading = typed.listener_reading({"number": 7, "preamble": "x", "alternatives": [1], "clues": {}}, LIST, set())
     assert "alternatives" not in reading and "preamble" not in reading
-    return typed.listener_puzzle(fgl, reading, [], readers)
+    return typed.listener_puzzle(fgl, reading, [], readers, own)
 
 
 def test_a_listener_loses_no_typed_clue_and_leaves_no_light_unread():
@@ -128,6 +128,7 @@ def test_a_listener_loses_no_typed_clue_and_leaves_no_light_unread():
     assert "3-down" in listener(Fgl(lambda c: {**c, "3-down": {"text": "", "missing": True}}))[2]
     unclued = Fgl(lambda c: {**c, "3-down": {"missing": True}})  # printed with no clue: two readers' word, not one's
     assert listener(unclued)[2] is None and "3-down" in listener(unclued, 1)[2]
+    assert "3-down" in listener(unclued, own={"3-down"})[2]  # both readers left out a clue our reading has
     assert "2-down" in listener(Fgl(lambda c: {k: v for k, v in c.items() if k != "2-down"}))[2]
 
 
