@@ -2529,10 +2529,50 @@ def solution_rung(parsed, d, day):
     return ([*got["grid"]], "") if got else (None, why)
 
 
-def consider(d, taken):
+def typed_lists(typed):
+    """(parsed, None) of the clues readers typed off the article's pictures ({light id: (text, count or None)}), each put
+    through clues() as a list of its own, else (None, why)."""
+    parsed = {"across": [], "down": []}
+    for lid, (text, enum) in sorted(typed.items(), key=lambda kv: int(kv[0].split("-")[0])):
+        number, direction = lid.split("-")
+        got, why = clues(f"{number} {text}" + (f" ({enum})" if enum else ""))
+        if why or len(got) != 1 or not got[0]["tokens"] or int(number) not in got[0]["tokens"][0]:
+            return None, f"{lid} does not parse as one clue: {why or text!r}"
+        parsed[direction] += got
+    if not all(parsed.values()):
+        return None, "no ACROSS or no DOWN clue typed"
+    return parsed, None
+
+
+def typed_vote(laid, grid, alike):
+    """vote()'s (laid, why) for typed clues, which are not voted again: every light has a clue, and each passes what a
+    voted one must (ocr_clues.fault, ocr_clues.suspect). `alike` ({light id}): the clues two readings spell alike, whose
+    words stand though the lexicon lacks them."""
+    lengths = {f"{n}-{dr}": len(c) for (n, dr), c in rg.light_cells(grid).items()}
+    lost = sorted(set(lengths) - set(laid), key=lambda k: (k.split("-")[1], int(k.split("-")[0])))
+    if lost:
+        return None, ("lights-without-clue", f"no clue for {', '.join(lost)}")
+    bad = {}
+    for lid, (text, enum, group) in laid.items():
+        vouched = {w.strip(ocr_clues.EDGE).lower() for w in text.split()} if lid in alike else ()
+        if why := ocr_clues.fault(text, enum, sum(lengths[i] for i in group or [lid])):
+            bad[lid] = why
+        elif odd := ocr_clues.suspect(text, vouched):
+            bad[lid] = ", ".join(f"{w!r} ({said})" for w, said in odd)
+    if bad:
+        return laid, ("suspect-words", "suspect words: " + "; ".join(f"{k} {v}" for k, v in sorted(bad.items())))
+    return laid, None
+
+
+def consider(d, taken, typed=None, drawn=None):
     """(verdict, puzzle or None, voted or None) for one article directory:
     the puzzle when it files, and the puzzle as voted, every light the vote
-    left unread blank, which mends this article's held file (_run)."""
+    left unread blank, which mends this article's held file (_run).
+
+    `typed` (the clues, the lights typed alike) reads the clues readers typed
+    off the pictures in place of the OCR's lists and the vote
+    (tools/file_typed_pages.py); `drawn` is a grid they typed off the diagram,
+    tried where the picture's own reading does not fit."""
     meta = json.loads((d / "meta.json").read_text())
     ocr = (d / "ocr.txt").read_text(encoding="utf-8", errors="replace")
     what = kind(ocr, meta.get("title", ""))
@@ -2542,22 +2582,27 @@ def consider(d, taken):
     day, _ = header(ocr)
     if day is None:
         return refuse({}, "no-print-date", "no print date in the OCR's first line"), None, None
-    secs = sections(ocr)
-    if secs is None:
-        return refuse({}, "no-clue-lists", "no ACROSS and DOWN lists in the OCR"), None, None
-    parsed = {}
-    for direction, text in secs.items():
-        parsed[direction], why = clues(text)
+    repairs, moved = [], None
+    if typed is not None:
+        parsed, why = typed_lists(typed[0])
         if why:
-            return refuse({}, "clues-dont-parse", f"{direction} clues do not parse: {why}"), None, None
-    repairs = []
-    if not clue_repair.complete(parsed):
-        texts = page_readings(d)
-        if texts:
-            texts.update(vlm_reading(d))
-        parsed, repairs = clue_repair.repaired(parsed, texts.values())
-    parsed, moved = renumber(parsed)
-    parsed = without_footer(parsed)
+            return refuse({}, "clues-dont-parse", why), None, None
+    else:
+        secs = sections(ocr)
+        if secs is None:
+            return refuse({}, "no-clue-lists", "no ACROSS and DOWN lists in the OCR"), None, None
+        parsed = {}
+        for direction, text in secs.items():
+            parsed[direction], why = clues(text)
+            if why:
+                return refuse({}, "clues-dont-parse", f"{direction} clues do not parse: {why}"), None, None
+        if not clue_repair.complete(parsed):
+            texts = page_readings(d)
+            if texts:
+                texts.update(vlm_reading(d))
+            parsed, repairs = clue_repair.repaired(parsed, texts.values())
+        parsed, moved = renumber(parsed)
+        parsed = without_footer(parsed)
     numbered = parsed  # keeps the clues split_shared took out (shared_clues)
     verdict = {"clues": sum(len(v) for v in parsed.values())}
     if unplaced := head_note(ocr)[1]:
@@ -2580,6 +2625,11 @@ def consider(d, taken):
             verdict["imageUnread"] = why
     else:
         verdict["imageUnread"] = "no grid image"
+    if grid is None and drawn:
+        laid, why = match(parsed, drawn)
+        if laid is not None:
+            grid, how = drawn, "image"
+            verdict["gridTyped"] = True
     if grid is None:
         g, why = rebuild(parsed, image)
         loose, off = counts_off(parsed, image)
@@ -2610,7 +2660,7 @@ def consider(d, taken):
     verdict["grid"] = how
     verdict["laid"] = len(laid)
     verdict["lights"] = len(rg.light_cells(grid))
-    laid, why = vote(d, laid, grid)
+    laid, why = vote(d, laid, grid) if typed is None else typed_vote(laid, grid, typed[1])
     if why:
         wait(verdict, *why)
         return verdict, None, laid and build(meta["id"], meta, ocr, grid, how, laid, day)

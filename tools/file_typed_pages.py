@@ -36,6 +36,10 @@ where our own reading of the page is one of the two; else the page is held and t
 Number, day, title and setter are ours, never the typed files'. No answer is filed. A clue filed in other words than our
 reading's gets a "Scan reads: " source_clue_wrong row naming its readers, so no reread undoes it.
 
+  - Canberra: a <id> is canberra-YYMMDD and --editions (columns "id", "page") names its Trove article;
+    file_trove_puzzles.consider() reads it with the typed clues in place of the OCR's lists, on the picture's grid, a
+    typed .grid ('.' and '#'), or a rebuilt or held one, and its own checks. Set CT_DOWNLOADS to the Trove cache.
+
 A page already filed is left alone, unless --replace: then the typed clues go into the filed puzzle where the typed grid
 is its grid, through the same settling, gates and write checks, a clue at a time (replaced): solutions stay, and a clue
 typed as filed keeps its entry.
@@ -1154,7 +1158,7 @@ def listener_puzzle(fgl, reading, grids, readers, own=(), preambles=(), page=Non
 
 #: The series typed pages are taken for. Mephisto and Listener have routes of their own; the rest share scan_page.
 SERIES = ("ftcryptic", "times", "telegraph", "sundaytimes", "timesjumbo", "independent", "indysunday", "beelzebub", "nation",
-          "tls", "cryptic", "sundaytel", "mephisto", "listener")
+          "tls", "cryptic", "sundaytel", "mephisto", "listener", "canberra")
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
@@ -1200,7 +1204,7 @@ def main(argv=None):
     differ.mkdir(parents=True, exist_ok=True)
     if args.show:
         args.show.mkdir(parents=True, exist_ok=True)
-    scans = [pid for pid in pages if series_meta.parse_id(pid)[0] not in ("mephisto", "listener")]
+    scans = [pid for pid in pages if series_meta.parse_id(pid)[0] not in ("mephisto", "listener", "canberra")]
     found, filed = held_copies.verdicts(fa) if scans else {}, held_copies.filed_ids(fa.ROOT)
     ledger_of = ledger_pages(fa, scans) if scans else {}
     held, dated, shown = {}, {}, {}
@@ -1481,7 +1485,54 @@ def main(argv=None):
         with scan_queue.lock(gl.STORE / "filing", wait_for_it=True) if args.file else contextlib.nullcontext():
             gale_page(pid, fgl.TOOL, puzzle, own, by)
 
-    routes = {"mephisto": mephisto_page, "listener": listener_page}
+    def canberra_page(pid):
+        """A Trove article (--editions "id", "page" = the article) filed by file_trove_puzzles.consider with the typed
+        clues in place of its OCR's lists."""
+        import file_trove_puzzles as ftp
+        import reprints
+        row, aid = rows[pid], told_edition.get(pid)
+        d = ftp.CACHE / str(aid)
+        if not aid or not (d / "ocr.txt").exists():
+            row["result"] = "gate: --editions names no article of this id in the cache"
+            return
+        row["edition"] = aid
+        own = {}
+        for direction, text in (ftp.sections((d / "ocr.txt").read_text(encoding="utf-8", errors="replace")) or {}).items():
+            for clue in ftp.clues(text)[0] or ():
+                if clue["tokens"] and len(clue["tokens"][0]) == 1:
+                    own[f"{min(clue['tokens'][0])}-{direction}"] = clue["text"], min(clue["enums"], default=None)
+        # Only readings already cached: nothing here loads a text reader.
+        seen = [held_copies.words(p.read_text(encoding="utf-8"))
+                for p in ftp.readings_cached(aid, ftp.zones_of(ftp.CACHE)).values() if p.exists()]
+        if not (got := settle(pid, own, lambda text: any(held_copies.words(text) in s for s in seen if held_copies.words(text)))):
+            return
+        clues, by, alike, _ = got
+        grids = {n: g for n, folder in pages[pid].items() if (g := grid_rows(folder / f"{stem_of[pid]}.grid"))}
+        drawn = typed_grid(None, grids)[0] if grids else None
+        verdict, puzzle, _ = ftp.consider(d, {}, typed=(clues, alike), drawn=drawn)
+        if puzzle is None:
+            row["result"] = "gate: " + str(verdict.get("pending") or verdict.get("refused") or verdict.get("skip"))[:300]
+            return
+        if puzzle["id"] != pid:
+            row["result"] = f"gate: number and date disagree: the article is {puzzle['id']}"
+            return
+        if lost := reworded(puzzle, {light: text for light, (text, _) in clues.items()}):
+            row["result"] = f"held: the build would change the typed words of {lost}"
+            return
+        row["date"] = puzzle["date"]
+        # A London reprint is written only while listed pending, as file_trove_puzzles.settle does.
+        listed = reprints.allow_pending(pid) if reprints.original_of(puzzle) else False
+        row["result"], wrote = write_checked(ftp.TOOL, "canberra", puzzle, args.file, {})
+        if listed and row["result"] != "filed":
+            reprints.release_pending(pid)
+        shown[pid] = wrote or puzzle
+        if row["result"] == "filed":
+            machine = {"entries": [{**e, "clue": {"text": (own.get(held_copies.light_of(e)) or ("",))[0]}} for e in puzzle["entries"]]}
+            new = held_copies.scan_rows(pid, machine, wrote, by)
+            sharded_table.update("source_clue_wrong", new)
+            row["rows"] = len(new)
+
+    routes = {"mephisto": mephisto_page, "listener": listener_page, "canberra": canberra_page}
     for pid in sorted(pages):
         series = series_meta.parse_id(pid)[0]
         rows[pid] = {"id": pid, "series": series, **({"given": stem_of[pid]} if stem_of[pid] != pid else {})}
