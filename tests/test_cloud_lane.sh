@@ -131,7 +131,7 @@ cloud_leased "$P-1"; check "nothing is lent out" 1 $?
 check "a bag sees the whole queue" "a b" "$(printf 'a\nb\n' | cloud_unleased | xargs)"
 mkdir -p "$CLOUD_DIR"
 cloud_tick 0
-check "with no setting nothing is picked" "" "$CLOUD_PICKING$(ls "$CLOUD_DIR")"
+check "with no setting nothing is picked" "" "$CLOUD_FILLING$(ls "$CLOUD_DIR")"
 
 # --- a batch goes out ----------------------------------------------------------
 echo "1 2" >"$CLOUD_DIR/batches"
@@ -152,7 +152,7 @@ check "after a batch was sent the next pick need not wait" 0 "$CLOUD_PICK_US"
 check "a bag does not take it" "$P-4" "$(printf '%s\n' "$P-2" "$P-4" | cloud_unleased)"
 check "a re-plan is told of it" "$P-2" "$(cloud_ids)"
 cloud_tick 0
-check "no second batch over the setting" "" "$CLOUD_PICKING"
+check "no second batch over the setting" "" "$CLOUD_FILLING"
 check "the width log's line" 1 "$(cloud_tick 0 | grep -c '^--- cloud: 1 of 1 batches out, 1 puzzles there')"
 POOL_RUNS=() CLOUD_SKIPPED=()
 
@@ -169,13 +169,13 @@ check "they leave the queue at the pool's next turn" "$P-43" "${queue[*]:$at}"
 check "one the pool had started by then is given back" "$P-41" "$(ls "$CLOUD_DIR/lease" | xargs)"
 POOL_RUNS=() CLOUD_SKIPPED=()
 rm -f "$CLOUD_DIR"/batch/* "$CLOUD_DIR"/lease/* "$CLOUD_DIR"/pick-*
-CLOUD_PICKING=batch-s CLOUD_PICK_PID=$$; : >"$CLOUD_DIR/pick-batch-s.go"
+CLOUD_FILLING=batch-s CLOUD_FILL_PID=$$; : >"$CLOUD_DIR/pick-batch-s.go"
 cloud_tick 1 >/dev/null
 check "a stopping pool lets no further batch go" no "$([ -e "$CLOUD_DIR/pick-batch-s.go" ] && echo yes || echo no)"
 echo "$P-43" >"$CLOUD_DIR/pick-batch-s.in"
 cloud_fill batch-s "$CLOUD_DIR/pick-batch-s" opus
 check "and none goes" "" "$(ls "$CLOUD_DIR/lease")"
-CLOUD_PICKING="" CLOUD_PICK_PID="" wide=1 WIDE_PACE=""
+CLOUD_FILLING="" CLOUD_FILL_PID="" wide=1 WIDE_PACE=""
 rm -f "$CLOUD_DIR"/pick-* puzzles/"$P"/2000/"$P"-4[123].json
 echo 0 >"$CLOUD_DIR/batches"
 
@@ -357,14 +357,14 @@ cloud_tick 0 >/dev/null
 check "given back means next, once, and not when still queued" "$P-3 $P-4 $P-1" "${queue[*]:$at}"
 
 # --- a pick that was killed ----------------------------------------------------------
-sleep 0 & CLOUD_PICK_PID=$! CLOUD_PICKING=batch-k; wait "$CLOUD_PICK_PID"
-cloud_picked; check "is not waited for" "" "$CLOUD_PICKING"
+sleep 0 & CLOUD_FILL_PID=$! CLOUD_FILLING=batch-k; wait "$CLOUD_FILL_PID"
+cloud_picked; check "is not waited for" "" "$CLOUD_FILLING"
 # Killed only once it is a program of its own: before that it is a copy of this shell, and runs its EXIT trap.
 mkfifo "$d/up"
-bash -c 'echo up >"$1"; exec sleep 60' _ "$d/up" & CLOUD_PICK_PID=$! CLOUD_PICKING=batch-k
+bash -c 'echo up >"$1"; exec sleep 60' _ "$d/up" & CLOUD_FILL_PID=$! CLOUD_FILLING=batch-k
 read -r _ <"$d/up"
-cloud_picked; check "one at work is" batch-k "$CLOUD_PICKING"
-kill "$CLOUD_PICK_PID"; wait "$CLOUD_PICK_PID" 2>/dev/null; CLOUD_PICKING=""
+cloud_picked; check "one at work is" batch-k "$CLOUD_FILLING"
+kill "$CLOUD_FILL_PID"; wait "$CLOUD_FILL_PID" 2>/dev/null; CLOUD_FILLING=""
 
 # --- whose a puzzle is ----------------------------------------------------------------
 cloud_ask() { real_cloud_ask; }

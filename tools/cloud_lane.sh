@@ -31,7 +31,7 @@ CLOUD_LOOK_MAX="${CLOUD_LOOK_MAX:-32}"       # and at their second look, a call 
 CLOUD_ASK_SECS="${CLOUD_ASK_SECS:-300}"      # how often it is asked again whose the queue's puzzles are
 CLOUD_POLL_US=0 CLOUD_PICK_US=0 CLOUD_SAY_US=0 CLOUD_ASK_US=0
 CLOUD_POLL_PID=""
-CLOUD_PICKING="" CLOUD_PICK_PID=""   # what picks and sends beside the pool, a re-exec of its shell included
+CLOUD_FILLING="" CLOUD_FILL_PID=""   # what picks and sends beside the pool, a re-exec of its shell included
 declare -A CLOUD_SKIPPED=()   # ids the launch passed over because they were lent out, since the last pick
 CLOUD_GATE=""                 # 1: only home's puzzles start here; 0: any does; "": not known yet
 CLOUD_ASKING="" CLOUD_ASK_PID=""   # the files' prefix of the answer being worked out, and who does
@@ -427,11 +427,13 @@ cloud_pick() {
   : >"$f.go"
   ( cloud_fill "$name" "$f" "$(burn_model)"
     : >"$f.done" ) 9>&- &
-  CLOUD_PICK_PID=$! CLOUD_PICKING=$name
+  CLOUD_FILL_PID=$! CLOUD_FILLING=$name
 }
 
 cloud_fill() {   # name file-prefix model: each batch's ids are in FILE.sent-BATCH once it is out
   local batch="$1" f="$2" n=0 back ids=()
+  # The pool reads the disk only when nobody else does, which on a busy host is minutes for a second's work. This little is not left so.
+  ! command -v ionice >/dev/null 2>&1 || ionice -c2 -n7 -p "$BASHPID" 2>/dev/null
   while [ -e "$f.go" ] && kill -0 $$ 2>/dev/null && cloud_want && [ "$(cloud_out)" -lt "$CLOUD_WANT" ]; do
     [ "$n" = 0 ] || batch="$1-$n"
     n=$((n + 1))
@@ -451,10 +453,10 @@ cloud_fill() {   # name file-prefix model: each batch's ids are in FILE.sent-BAT
 # What cloud_pick has sent leaves the queue, at every turn; one the pool started before its lease was there to see is
 # given back. Once it has ended, one the launch passed over for a lease that was then dropped is queued.
 cloud_picked() {
-  local name="$CLOUD_PICKING" id sent rest=() ended=0
+  local name="$CLOUD_FILLING" id sent rest=() ended=0
   local -A mine=()
   [ -n "$name" ] || return 0
-  if [ -e "$CLOUD_DIR/pick-$name.done" ] || ! kill -0 "$CLOUD_PICK_PID" 2>/dev/null; then ended=1; fi   # killed: a batch not sent runs out
+  if [ -e "$CLOUD_DIR/pick-$name.done" ] || ! kill -0 "$CLOUD_FILL_PID" 2>/dev/null; then ended=1; fi   # killed: a batch not sent runs out
   for sent in "$CLOUD_DIR/pick-$name".sent-*; do
     [ -e "$sent" ] || continue
     while read -r id; do
@@ -470,7 +472,7 @@ cloud_picked() {
     for id in "${!mine[@]}"; do unset "CLOUD_SKIPPED[$id]"; done
   fi
   [ "$ended" = 1 ] || return 0
-  CLOUD_PICKING=""
+  CLOUD_FILLING=""
   rm -f "$CLOUD_DIR/pick-$name".*
   rest=()
   for id in "${!CLOUD_SKIPPED[@]}"; do [ -e "$CLOUD_DIR/lease/$id" ] || rest+=("$id"); done
@@ -484,7 +486,7 @@ cloud_tick() {   # stop
   local now=${EPOCHREALTIME/[.,]/} busy=0 held=0 looks=0 landing=0 dir line run
   local -a home
   [ -d "$CLOUD_DIR" ] && [ "$DRY_RUN" != 1 ] && [ "$WAVE_WHAT" = Annotate ] || return 0
-  if [ -n "$CLOUD_PICKING" ] && { [ "${1:-0}" != 0 ] || ! cloud_open; }; then rm -f "$CLOUD_DIR/pick-$CLOUD_PICKING.go"; fi
+  if [ -n "$CLOUD_FILLING" ] && { [ "${1:-0}" != 0 ] || ! cloud_open; }; then rm -f "$CLOUD_DIR/pick-$CLOUD_FILLING.go"; fi
   for dir in "$CLOUD_DIR"/in/*/; do
     dir="${dir%/}"
     cloud_landed "${dir##*/}" && continue
@@ -531,7 +533,7 @@ cloud_tick() {   # stop
     [ -z "$line" ] || echo "--- cloud: $line ---"
   fi
   # A new batch: under the setting, with none being picked, and only while the quota allows runs.
-  cloud_open && [ -z "$CLOUD_PICKING" ] &&
+  cloud_open && [ -z "$CLOUD_FILLING" ] &&
     [ $((now - CLOUD_PICK_US)) -ge $((CLOUD_PICK_SECS * 1000000)) ] || return 0
   [ "$(cloud_out)" -lt "$CLOUD_WANT" ] || return 0
   CLOUD_PICK_US=$now

@@ -1081,7 +1081,7 @@ RELOAD_ASKED=0 WATCH_PID="" WIDE_PACE=""
 declare -A SHAPE_RULE_OF=()
 ROUND_LAUNCHED=0 NAP_SAID=0 SHAPE_SWEPT=0 BURN_ROUND=1 annotate_stopped=0   # top-level state REEXEC_VARS carries
 ledger_tick() { :; }
-[ -n "${CT_PRERESET_STATE:-}" ] || { CLOUD_PICKING=batch-p CLOUD_PICK_PID=$$; CLOUD_HOME=([x9]=1); }   # the old code has a pick at work, and knows what is home's
+[ -n "${CT_PRERESET_STATE:-}" ] || { CLOUD_FILLING=batch-p CLOUD_FILL_PID=$$; CLOUD_HOME=([x9]=1); }   # the old code has a pick at work, and knows what is home's
 RUN_LOG="$tree/runlog" PRERESET_SELF="$0" SHELL_FILES=("$0") RUNS="$tree/runs" DRY_RUN=0
 queue=($IDS) at=0 requeued=" " resumed=" " WAVE_FAILED_IDS=() wide=""
 resets_in=1 RESET_AT=0 STOP_AT=0 POOL_PHASE=annotate fields=() field_i=0
@@ -1090,7 +1090,7 @@ if [ -n "${CT_PRERESET_STATE:-}" ]; then
   st=$CT_PRERESET_STATE; unset CT_PRERESET_STATE
   reexec_load "$st"
   echo "adopted $$ ${POOL_RUNS[*]}" >>"$EVENTS"
-  echo "picking $CLOUD_PICKING ${!CLOUD_HOME[*]}" >>"$EVENTS"; CLOUD_PICKING=""
+  echo "picking $CLOUD_FILLING ${!CLOUD_HOME[*]}" >>"$EVENTS"; CLOUD_FILLING=""
   echo "kept ${LAUNCH_CHECK[known]:-} ${AHEAD_F##*/}" >>"$EVENTS"; pool_ahead_drop
 fi
 SHELL_SUM=$(shell_sum)
