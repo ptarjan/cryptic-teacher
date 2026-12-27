@@ -15,8 +15,91 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-27",
+  "check": "32 entries, 56 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "THRUSH",
+    "sure": 97,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "MEDIUM",
+    "sure": 97,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "RALPH",
+    "sure": 96,
+    "flag": false
+   },
+   "5-across": {
+    "answer": "ISABEL",
+    "sure": 88,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "REDOLENT",
+    "sure": 98,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "BRILL",
+    "sure": 97,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "CONSTANCE",
+    "sure": 97,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "ANIMATED",
+    "sure": 98,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "SAME",
+    "sure": 98,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "SKYE",
+    "sure": 98,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "AWHILE",
+    "sure": 98,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "ARGENT",
+    "sure": 98,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "REMIT",
+    "sure": 95,
+    "flag": false
+   },
+   "26-down": {
+    "answer": "LATHI",
+    "sure": 98,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "DODGES",
+    "sure": 90,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,6 +113,12 @@
     "text": "Recklessness that has however some obvious good quality in it",
     "enumeration": "8",
     "countFrom": "grid"
+   },
+   "solution": "TEMERITY",
+   "annotationWithheld": {
+    "why": "Recklessness that has however some obvious good quality in it: the good quality is MERIT inside TEMERITY, but no clue word gives the outer letters TE and Y",
+    "clue": "Recklessness that has however some obvious good quality in it",
+    "answer": "TEMERITY"
    }
   },
   {
@@ -44,6 +133,30 @@
     "text": "This bird has been known to lame a horse",
     "enumeration": "6",
     "countFrom": "grid"
+   },
+   "solution": "THRUSH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This bird",
+      "at": 0,
+      "meaning": "a songbird with a speckled breast"
+     },
+     {
+      "text": "has been known to lame a horse",
+      "at": 10,
+      "meaning": "an infection of the soft underside of a horse's hoof, which can leave it limping"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The bird has attacked no horses: the second half describes a hoof disease that shares its name.",
+     "definitionFit": "One word names both a speckled songbird and a hoof infection that can make a horse go lame."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bird"
+    }
    }
   },
   {
@@ -58,6 +171,29 @@
     "text": "An average sort of agency",
     "enumeration": "6",
     "countFrom": "grid"
+   },
+   "solution": "MEDIUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An average sort of",
+      "at": 0,
+      "meaning": "neither large nor small, but in between"
+     },
+     {
+      "text": "agency",
+      "at": 19,
+      "meaning": "a means by which something is done or conveyed"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as one mediocre firm; split it before 'agency', which here is a means of doing something, not a business.",
+     "definitionFit": "In the middle of a range, and the means through which something acts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "agency"
+    }
    }
   },
   {
@@ -72,6 +208,32 @@
     "text": "Masculine name",
     "enumeration": "5",
     "countFrom": "grid"
+   },
+   "solution": "RALPH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Masculine name",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Masculine name",
+       "at": 0,
+       "note": "a plain definition: a first name given to boys"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay: this is a straight definition, so only the crossing letters settle which name it is.",
+     "definitionFit": "It is a boy's first name, borne by the composer Vaughan Williams."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -86,6 +248,41 @@
     "text": "A shipping figure that no agent can give us",
     "enumeration": "7",
     "countFrom": "grid"
+   },
+   "solution": "TONNAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A shipping figure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "can give us",
+       "at": 32,
+       "note": "if some letters can give us a word, they can be put in a new order to produce it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "no agent",
+       "at": 23,
+       "note": "these two words supply the letters exactly as printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Not one broker is able to supply a statistic about the merchant fleet.",
+     "walkthrough": "'No agent' looks like a complaint about unhelpful clerks, but it is only a supply of letters.",
+     "definitionFit": "The carrying capacity of a ship, or of a whole fleet, is expressed by this number."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "agent"
+    }
    }
   },
   {
@@ -100,6 +297,34 @@
     "text": "Should parents give this name to an ugly daughter?",
     "enumeration": "6",
     "countFrom": "grid"
+   },
+   "solution": "ISABEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Should parents give this name to an ugly daughter?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Should parents give this name to an ugly daughter?",
+       "at": 0,
+       "note": "said aloud, the girl's name makes a claim about her beauty, so an ugly child would be badly served by it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The question is about sound, not tact: say the girl's name slowly and it pays her a compliment that an ugly daughter could not live up to.",
+     "definitionFit": "Spoken aloud, this girl's name sounds like a statement that its owner is a beauty, which would be untrue of a plain child."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "name"
+    }
    }
   },
   {
@@ -114,6 +339,12 @@
     "text": "There's a game of cards going on in this part of the garden",
     "enumeration": "9",
     "countFrom": "grid"
+   },
+   "solution": "SHRUBBERY",
+   "annotationWithheld": {
+    "why": "There's a game of cards going on in this part of the garden: the game is RUBBER inside SHRUBBERY, but no clue word gives the outer letters SH and Y",
+    "clue": "There's a game of cards going on in this part of the garden",
+    "answer": "SHRUBBERY"
    }
   },
   {
@@ -128,6 +359,12 @@
     "text": "\"Ill beast\" (anag.)",
     "enumeration": "8",
     "countFrom": "grid"
+   },
+   "solution": "BASTILLE",
+   "annotationWithheld": {
+    "why": "\"Ill beast\" (anag.): the clue is only an anagram of ILL BEAST with its label, and no word defines BASTILLE",
+    "clue": "\"Ill beast\" (anag.)",
+    "answer": "BASTILLE"
    }
   },
   {
@@ -142,6 +379,36 @@
     "text": "Indifferent suggestion of cloth without its edge",
     "enumeration": "8",
     "countFrom": "grid"
+   },
+   "solution": "LISTLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Indifferent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "LIST LESS",
+     "parts": [
+      {
+       "words": "suggestion of cloth without its edge",
+       "at": 12,
+       "note": "the edge or selvage of a piece of cloth has an old four-letter name, and '-less' on the end means without"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dull hint is dropped about some fabric that has lost its border.",
+     "walkthrough": "The old word for the border of a cloth survives mainly in dressmaking; here the cloth lacks it.",
+     "definitionFit": "Someone with no energy or interest in anything is indifferent to what goes on."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Indifferent"
+    }
    }
   },
   {
@@ -156,6 +423,33 @@
     "text": "Smelling",
     "enumeration": "8",
     "countFrom": "grid"
+   },
+   "solution": "REDOLENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Smelling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Smelling",
+       "at": 0,
+       "note": "a plain definition: giving off a scent, not using the nose"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay: this is a straight definition, with only the choice between giving off a scent and sniffing one.",
+     "definitionFit": "Something that gives off a strong scent, as a rose garden does, is smelling in this sense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Smelling"
+    }
    }
   },
   {
@@ -170,6 +464,12 @@
     "text": "You will find part of this awkward time is repeated",
     "enumeration": "6",
     "countFrom": "grid"
+   },
+   "solution": "CRISIS",
+   "annotationWithheld": {
+    "why": "You will find part of this awkward time is repeated: IS is repeated at the end of CRISIS, but no clue word gives the opening letters CR",
+    "clue": "You will find part of this awkward time is repeated",
+    "answer": "CRISIS"
    }
   },
   {
@@ -184,6 +484,12 @@
     "text": "Part of a skeleton",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "ETON",
+   "annotationWithheld": {
+    "why": "Part of a skeleton: the clue is only a hidden word, skelETON, and no word defines ETON",
+    "clue": "Part of a skeleton",
+    "answer": "ETON"
    }
   },
   {
@@ -198,6 +504,41 @@
     "text": "The only direction from which one can make the ass out",
     "enumeration": "9",
     "countFrom": "grid"
+   },
+   "solution": "SOUTHEAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The only direction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "from which one can make",
+       "at": 19,
+       "note": "if one thing can be made from another, the same letters are being put together in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the ass out",
+       "at": 43,
+       "note": "these three words supply the letters exactly as they are printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is hunting for the one viewpoint from which a donkey can be glimpsed.",
+     "walkthrough": "'Make out' reads as managing to see, but 'out' belongs with the letters to be rearranged, not with the instruction.",
+     "definitionFit": "It is a point of the compass, midway between two of the four main ones."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
    }
   },
   {
@@ -212,6 +553,32 @@
     "text": "Fish",
     "enumeration": "5",
     "countFrom": "grid"
+   },
+   "solution": "BRILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fish",
+       "at": 0,
+       "note": "a plain definition: a creature of the sea, not the act of angling"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay: this is a straight definition, and the crossing letters have to pick out which fish.",
+     "definitionFit": "It is a European flatfish, related to the turbot and sold for the table."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -226,6 +593,46 @@
     "text": "The amount of land is the age after this",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "ACRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The amount of land is the age after this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "is the age after this",
+       "at": 19,
+       "note": "the longer word is what you get once 'age' is written after the answer, so take those letters off the end again"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The amount of land",
+       "at": 0,
+       "gives": "ACREAGE",
+       "note": "the extent of a piece of ground is its acreage"
+      },
+      {
+       "gives": "AGE"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A riddle seems to link the size of an estate with some later period of history.",
+     "walkthrough": "'Age' looks like a period of time, but it is simply three letters to be added to the answer.",
+     "definitionFit": "It is a measure of ground, 4,840 square yards, and adding 'age' to it gives a word for the extent of an estate."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "age"
+    }
    }
   },
   {
@@ -240,6 +647,34 @@
     "text": "Many visitors to Switzerland go to see this English girl there",
     "enumeration": "9",
     "countFrom": "grid"
+   },
+   "solution": "CONSTANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Many visitors to Switzerland go to see this English girl there",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Many visitors to Switzerland go to see this English girl there",
+       "at": 0,
+       "note": "tourists go to see a lake on the Swiss border, whose English name is also a girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The girl is a stretch of water: the lake has a different name in German, which is why the clue says 'English'.",
+     "definitionFit": "The lake between Switzerland, Germany and Austria shares its English name with a girl."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "girl"
+    }
    }
   },
   {
@@ -254,6 +689,12 @@
     "text": "This S. Coast landmark may be a help to those in its beginning",
     "enumeration": "7",
     "countFrom": "grid"
+   },
+   "solution": "NEEDLES",
+   "annotationWithheld": {
+    "why": "This S. Coast landmark may be a help to those in its beginning: NEED begins NEEDLES, but no clue word gives the closing letters LES",
+    "clue": "This S. Coast landmark may be a help to those in its beginning",
+    "answer": "NEEDLES"
    }
   },
   {
@@ -268,6 +709,12 @@
     "text": "Artfully frightened",
     "enumeration": "8",
     "countFrom": "grid"
+   },
+   "solution": "STARTLED",
+   "annotationWithheld": {
+    "why": "Artfully frightened: ART stands inside STARTLED, but no clue word gives the remaining letters ST and LED",
+    "clue": "Artfully frightened",
+    "answer": "STARTLED"
    }
   },
   {
@@ -282,6 +729,32 @@
     "text": "Lively",
     "enumeration": "8",
     "countFrom": "grid"
+   },
+   "solution": "ANIMATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lively",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lively",
+       "at": 0,
+       "note": "a plain definition: full of life and movement"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay: this is a straight definition, as in a lively discussion.",
+     "definitionFit": "A conversation full of energy and spirit is a lively one."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -296,6 +769,43 @@
     "text": "The number of insects that inhabit houses",
     "enumeration": "7",
     "countFrom": "grid"
+   },
+   "solution": "TENANTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that inhabit houses",
+      "at": 22,
+      "note": "the phrase describes people by what they do, and stands for the people themselves"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The number",
+       "at": 0,
+       "gives": "TEN",
+       "note": "the number wanted is ten"
+      },
+      {
+       "words": "insects",
+       "at": 14,
+       "gives": "ANTS",
+       "note": "ants are insects that live in colonies"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is taking a census of the creepy-crawlies that infest our homes.",
+     "walkthrough": "The residents are people, not pests: the insects are only part of the word.",
+     "definitionFit": "People who rent and occupy houses are the ones who inhabit them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "insects"
+    }
    }
   },
   {
@@ -310,6 +820,32 @@
     "text": "Identical",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "SAME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Identical",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Identical",
+       "at": 0,
+       "note": "a plain definition: not different in any way"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay: this is a straight definition.",
+     "definitionFit": "Two things that do not differ at all are identical."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -324,6 +860,32 @@
     "text": "Scottish island",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "SKYE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scottish island",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Scottish island",
+       "at": 0,
+       "note": "a plain definition: one of the islands off the coast of Scotland"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay: this is a straight definition, and another clue in the puzzle borrows the answer.",
+     "definitionFit": "It is the largest of the Inner Hebrides, off the west coast of Scotland."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -338,6 +900,60 @@
     "text": "Nothing is reversed in 21 across to make the horizon",
     "enumeration": "7",
     "countFrom": "grid"
+   },
+   "solution": "SKYLINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the horizon",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "one piece is placed in another, so it sits between that piece's letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "21 across",
+       "at": 23,
+       "gives": "SKYE",
+       "note": "the reference is to the solution of that clue, the Scottish island"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "is reversed",
+         "at": 8,
+         "note": "to reverse something is to turn it round, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Nothing",
+         "at": 0,
+         "gives": "NIL",
+         "note": "nil means nothing, as in a football score"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Everything in another part of the diagram stays as it is, and so the skyward view appears.",
+     "walkthrough": "'Nothing is reversed' sounds like an assurance that no turning is needed; in fact 'nothing' is the very word to turn.",
+     "definitionFit": "Both name the line where earth and heavens appear to meet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Nothing"
+    }
    }
   },
   {
@@ -352,6 +968,32 @@
     "text": "For a time",
     "enumeration": "6",
     "countFrom": "grid"
+   },
+   "solution": "AWHILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "For a time",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "For a time",
+       "at": 0,
+       "note": "a plain definition: during a short period"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay: this is a straight definition.",
+     "definitionFit": "To rest for a short period is to rest for a time."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -366,6 +1008,32 @@
     "text": "Heraldic metal",
     "enumeration": "6",
     "countFrom": "grid"
+   },
+   "solution": "ARGENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Heraldic metal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Heraldic metal",
+       "at": 0,
+       "note": "a plain definition: one of the two metals used in describing coats of arms"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Heraldry has just two metals, gold and silver, each called by an old French name.",
+     "definitionFit": "In descriptions of coats of arms this is the word for silver, which with gold makes up the two metals."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -380,6 +1048,33 @@
     "text": "Despatch",
     "enumeration": "5",
     "countFrom": "grid"
+   },
+   "solution": "REMIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Despatch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Despatch",
+       "at": 0,
+       "note": "a plain definition: a verb meaning to send, above all to send money"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay: this is a straight definition. 'Despatch' could be a noun, a message, but here it is a verb.",
+     "definitionFit": "To send off a payment to someone is to despatch it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Despatch"
+    }
    }
   },
   {
@@ -394,6 +1089,41 @@
     "text": "Famous ship that suggests doubt about the blossom",
     "enumeration": "9",
     "countFrom": "grid"
+   },
+   "solution": "MAYFLOWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Famous ship",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "suggests doubt about",
+       "at": 17,
+       "gives": "MAY",
+       "note": "'may' expresses uncertainty: something that may happen is not sure to"
+      },
+      {
+       "words": "the blossom",
+       "at": 38,
+       "gives": "FLOWER",
+       "note": "a blossom is a flower"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A celebrated vessel somehow makes people wonder about the flowers.",
+     "walkthrough": "The doubt lies in a small verb, the one in 'it may rain'.",
+     "definitionFit": "This was the vessel that carried the Pilgrim Fathers from England to America in 1620."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "doubt"
+    }
    }
   },
   {
@@ -408,6 +1138,32 @@
     "text": "Indian weapon",
     "enumeration": "5",
     "countFrom": "grid"
+   },
+   "solution": "LATHI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Indian weapon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Indian weapon",
+       "at": 0,
+       "note": "a plain definition: a long, heavy stick carried by police in India"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay: this is a straight definition, and the word came into English from Hindi.",
+     "definitionFit": "It is a long bamboo stick bound with iron, used by Indian police to control crowds."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -422,6 +1178,41 @@
     "text": "A concealed form of talent",
     "enumeration": "6",
     "countFrom": "grid"
+   },
+   "solution": "LATENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "concealed",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "form of",
+       "at": 12,
+       "note": "a form of something is another version of it, so its letters take a different arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "talent",
+       "at": 20,
+       "note": "this word supplies the letters exactly as printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has a gift that they are keeping quiet about.",
+     "walkthrough": "'Concealed' may suggest a hidden word, but here it is the definition.",
+     "definitionFit": "Something present but not yet showing, such as an undeveloped ability, is concealed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "form"
+    }
    }
   },
   {
@@ -436,6 +1227,12 @@
     "text": "A whole race takes part in this invective",
     "enumeration": "8",
     "countFrom": "grid"
+   },
+   "solution": "DIATRIBE",
+   "annotationWithheld": {
+    "why": "A whole race takes part in this invective: the race is TRIBE at the end of DIATRIBE, but no clue word gives the opening letters DIA",
+    "clue": "A whole race takes part in this invective",
+    "answer": "DIATRIBE"
    }
   },
   {
@@ -450,6 +1247,30 @@
     "text": "Cars or what the driver or pedestrian does at times",
     "enumeration": "6",
     "countFrom": "grid"
+   },
+   "solution": "DODGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cars",
+      "at": 0,
+      "meaning": "vehicles of an American make, founded by two brothers in Detroit"
+     },
+     {
+      "text": "what the driver or pedestrian does at times",
+      "at": 8,
+      "meaning": "moves quickly aside to avoid being hit or hitting someone"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The cars are a particular American make, named after the brothers who founded the firm.",
+     "definitionFit": "Vehicles of an American make, and the verb for swerving or jumping out of the way in traffic."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Cars"
+    }
    }
   },
   {
@@ -464,6 +1285,12 @@
     "text": "A deposit that has one foreign coin in it",
     "enumeration": "8",
     "countFrom": "grid"
+   },
+   "solution": "SEDIMENT",
+   "annotationWithheld": {
+    "why": "A deposit that has one foreign coin in it: the coin is DIME inside SEDIMENT, but no clue word gives the outer letters SE and NT",
+    "clue": "A deposit that has one foreign coin in it",
+    "answer": "SEDIMENT"
    }
   }
  ]
