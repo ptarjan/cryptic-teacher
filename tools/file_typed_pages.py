@@ -350,6 +350,16 @@ def window_lines(fa, edition, number):
     return out
 
 
+def saved_lines(gl, key):
+    """One list of lines a saved window of our readers over the Gale page picture `key`."""
+    out = []
+    for path in sorted(gl.OCR_CACHE.glob(f"{key}.*.json")):
+        with contextlib.suppress(OSError, ValueError):
+            if isinstance(words := json.loads(path.read_text()), list):
+                out.append([w for w in words if isinstance(w, list)])
+    return out
+
+
 # ------------------------------------------------------------ Mephisto and Listener
 
 def reworded(puzzle, typed):
@@ -752,11 +762,17 @@ def main(argv=None):
         if "listener" not in cache:
             cache["listener"] = gl.load_ledger(gl.STORE), {p.name: p for p in gl.page_files(gl.SAVED)}
         own = {k: (c.get("text") or "", c.get("enumeration")) for k, c in reading["clues"].items()}
-        if not (got := settle(pid, own)):
-            return
-        clues, by, alike, readers = got
         ledger, where = cache["listener"]
         mine = [(sha, where[e["file"]]) for sha, e in ledger.items() if e.get("number") == number and e["file"] in where]
+        windows = []
+
+        def prints(text):
+            if not windows:
+                windows.extend(w for _, p in mine for w in saved_lines(gl, gl.image_key(gl.gi.images(p)[0][0])))
+            return any(printed_in(w, text) for w in windows)
+        if not (got := settle(pid, own, prints)):
+            return
+        clues, by, alike, readers = got
         grids = [fgl.uncut(fgl.page_grids(p, sha), p) for sha, p in mine]  # as cached, else found now (~35 s a page)
         notes = {n: note_of(d / f"{pid}.note.txt") for n, d in pages[pid].items()}
         said = {n: v["preamble"] for n, v in notes.items() if v.get("preamble")}

@@ -153,6 +153,19 @@ def test_a_preamble_accounts_for_the_lights_it_names_or_counts():
         assert not typed.accounts_for(preamble, blank, grid | blank), preamble
 
 
+def test_the_saved_windows_of_a_page_picture_are_its_own_lists_of_lines():
+    import tempfile
+    from types import SimpleNamespace
+    with tempfile.TemporaryDirectory() as d:
+        line = [0, 0, 90, 10, "Holding a mirror up to nature"]
+        for name, saved in (("k1.page.a.json", [line]), ("k1.0-0-9-9.b.json", {"grids": []}), ("k2.page.a.json", [line, line])):
+            (Path(d) / name).write_text(json.dumps(saved))
+        (Path(d) / "k1.cut.json").write_text('[[0, 0,')
+        lines = typed.saved_lines(SimpleNamespace(OCR_CACHE=Path(d)), "k1")
+    assert lines == [[line]]
+    assert typed.printed_in(lines[0], "a mirror up to nature") and not typed.printed_in(lines[0], "a minor up to nature")
+
+
 def test_a_light_the_preamble_accounts_for_is_one_the_page_prints_no_clue_for():
     bare = lambda c: {**c, "3-down": {"text": "", "missing": True}}  # join() mends it "no clue read"
     said = ["The one unclued light is the theme."] * 2
