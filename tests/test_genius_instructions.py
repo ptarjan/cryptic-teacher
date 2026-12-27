@@ -35,6 +35,7 @@ sys.stdout = io.StringIO()
 import copy, glob, json
 import genius_puzzles as G
 import puzzle_integrity as PI
+import preamble_grants
 
 def clue(t):
     return {"number": 1, "direction": "across", "clue": {"text": t, "enumeration": "6"}}
@@ -58,7 +59,7 @@ for f in glob.glob("puzzles/genius/*/*.json"):
     p = json.load(open(f))
     if any(PI.SEE_PREAMBLE.search((e.get("clue") or {}).get("text") or "")
                                     for e in p["entries"]):
-        if not PI.awaits_preamble(p) and not p.get("preamble"):
+        if not PI.awaits_preamble(p) and not preamble_grants.stated(p):
             bad.append(p["id"])
 print("filed-held", sorted(bad))
 
