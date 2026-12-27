@@ -444,6 +444,9 @@ check("in 1981 the ordinary crossword's own page, under another of its documents
 gd.preview_barred = saved_barred
 check("a scan's run-on Mephisto title, not an article on Mephistopheles", [0, 0, None],
       [gd.mephisto_article([t]) for t in ("Mephistor Crossword", "Mephistocrossword", "Mephistopheles")])
+check("a Mephisto missed before the finder looked beside its columns is asked again, a found one is not", [True, False, False],
+      [gd.stale("STHA", {"kind": "mephisto", "matcher": m, **e}) for m, e in
+       ((1, {"why": "x", "previewed": [8]}), (2, {"why": "x", "previewed": [8]}), (1, {"doc": "X", "title": "Mephisto"}))])
 inda = D(1997, 5, 14)
 pv = Previews({inda: issue([("News", p, 1) for p in range(1, 31)], 30)})
 around = {"INDA/1997-05-07": {"doc": "X", "page": 28}, "INDA/1997-05-21": {"doc": "Y", "page": 26}}

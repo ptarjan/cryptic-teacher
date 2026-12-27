@@ -556,7 +556,8 @@ def jumbo_article(titles, number=None):
 #: MEPHISTO_SOLUTION_KIND), saved apart from the puzzles (gale_fetch).
 MEPHISTO_KIND = "mephisto"
 MEPHISTO_SOLUTION_KIND = "mephisto-solution"
-MATCHER[MEPHISTO_KIND] = 1
+#: 2: pages found beside the columns printed with it, by a barred grid (mephisto_pages).
+MATCHER[MEPHISTO_KIND] = 2
 MATCHER[MEPHISTO_SOLUTION_KIND] = 1
 MEPHISTO_ARTICLE = re.compile(r"\bmephisto(?!ph)", re.IGNORECASE)  # "Mephistor Crossword", "Mephistocrossword" too
 MEPHISTO_NOT = re.compile(r"solutions?\b|winners|report on|competition|\bwin\b|results?\b|answers|\bclues?\b|champion|how to"
