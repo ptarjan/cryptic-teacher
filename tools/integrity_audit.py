@@ -336,18 +336,22 @@ def _open_cache():
 
 
 def _store(conn, new):
-    """new: [(blob, (pid, digest, keys, held))] — rows the cache lacks."""
+    """new: [(blob, (pid, digest, keys, held))] — rows the cache lacks.
+
+    The clue keys go in sorted, so each page of the index is written once a batch: in the order the puzzles
+    come, every key lands on another page, and a full rebuild wrote 100 times the file's size."""
+    clues = []
     with conn:
         for blob, (pid, digest, keys, held) in new:
             cur = conn.execute("INSERT OR IGNORE INTO rows(blob, pid, digest, nkeys, held) VALUES(?,?,?,?,?)",
                                (blob, pid, digest, len(keys), pickle.dumps(held)))
             if cur.rowcount:
-                conn.executemany("INSERT OR IGNORE INTO clues VALUES(?,?)",
-                                 ((k, cur.lastrowid) for k in keys))
+                clues.extend((k, cur.lastrowid) for k in keys)
+        conn.executemany("INSERT OR IGNORE INTO clues VALUES(?,?)", sorted(clues))
 
 
-#: Cache misses read, and stored, at a time.
-BATCH = 500
+#: Cache misses read, and stored, at a time. Each batch rewrites most of the index, so a small one costs disk.
+BATCH = 4000
 
 
 def _cached(conn, files):
