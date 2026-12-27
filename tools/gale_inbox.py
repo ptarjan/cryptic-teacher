@@ -1289,6 +1289,7 @@ def main(argv=None):
         a.out.write_text(checklist())
         print(f"wrote {a.out}")
         return 0
+    archive_coverage.COMMIT = "HEAD"  # this tree holds no puzzle files (tools/gale_inbox.sh)
     sync(force=a.render)
     return 0
 

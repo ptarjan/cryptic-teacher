@@ -12,8 +12,9 @@ This answers both from file times and running.json alone, erring towards
 running: any edition row written within FRESH counts as maybe unread. It
 imports nothing of the repo's, so it costs one python start.
 
-A full tick also runs at least every MAX_SKIP seconds whatever this finds,
-so a pushed fix (to this file too) reaches the tick's worktree.
+No tick runs only to bring its worktree up to date: the hourly render does
+that, and one forced every 15 minutes spent 3 minutes or more in the
+worktree's setup on a busy server to find nothing (2026-12-27).
 """
 import json
 import os
@@ -26,11 +27,8 @@ CHECKLIST = HOME / ".cache/gale_inbox/Checklist.html"      # gale_inbox.CHECKLIS
 EDITIONS = Path(os.environ.get("CT_MANIFEST") or HOME / ".cryptic-teacher/media-manifest") / "gale-editions.jsonl"
 RUNNING = HOME / ".cache/corpus_queue/running.json"         # corpus_queue.RUNNING
 STATE = HOME / ".cache/corpus_queue/state.json"             # corpus_queue.STATE
-#: When the last full tick started (tools/gale_inbox.sh touches it).
-FULL = HOME / ".cache/gale_inbox/full_tick.stamp"
 RENDER_EVERY = 3600                                         # gale_inbox.RENDER_EVERY
 FRESH = 3600                                                # file_archive_org_puzzles.FRESH
-MAX_SKIP = 15 * 60
 
 
 def mtime(p):
@@ -60,9 +58,6 @@ def held():
 def why_run(now=None):
     """Why the tick must run, or None when it would do nothing."""
     now = time.time() if now is None else now
-    full = mtime(FULL)
-    if full is None or now - full >= MAX_SKIP:
-        return "no full tick in MAX_SKIP"
     if not EDITIONS.exists():
         return None  # sync skips until the manifest is built
     rendered = mtime(CHECKLIST)

@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 # Does tools/gale_idle.py let a cryptic-gale-inbox tick skip its worktree
 # setup only when the tick would do nothing: the progress page rendered
-# within the hour, and no fresh edition waiting with no full pass running;
-# and does it force a full tick MAX_SKIP after the last?
+# within the hour, and no fresh edition waiting with no full pass running?
 #
 #     python3 tests/test_gale_idle.py
 #
@@ -26,14 +25,13 @@ from _check import want_got_expected as check, fails
 
 tmp = Path(sys.argv[1])
 
-for name in ("CHECKLIST", "EDITIONS", "RUNNING", "STATE", "FULL"):
+for name in ("CHECKLIST", "EDITIONS", "RUNNING", "STATE"):
     setattr(g, name, tmp / name)
 now = 1_000_000_000.0
 def at(p, ago):
     p.write_text("{}")
     os.utime(p, (now - ago, now - ago))
 
-at(g.FULL, 60)
 check("no manifest: sync skips anyway", None, g.why_run(now))
 at(g.EDITIONS, 2 * g.FRESH)
 check("no page yet: render", "progress page due", g.why_run(now))
@@ -51,8 +49,4 @@ g.RUNNING.write_text(json.dumps({"pid": os.getpid(), "start": "1"}))
 check("running.json of a dead pass: run", "a fresh edition may wait with no pass running", g.why_run(now))
 g.STATE.write_text(json.dumps({"held": True}))
 check("fresh edition, pass held: skip (kick would not start it)", None, g.why_run(now))
-at(g.FULL, g.MAX_SKIP)
-check("no full tick in MAX_SKIP: run", "no full tick in MAX_SKIP", g.why_run(now))
-g.FULL.unlink()
-check("never a full tick: run", "no full tick in MAX_SKIP", g.why_run(now))
 sys.exit(1 if fails else 0)

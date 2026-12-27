@@ -30,6 +30,7 @@ import datetime
 import functools
 import json
 import os
+import re
 from pathlib import Path
 
 import canberra_london_numbers
@@ -128,15 +129,32 @@ def _date_and_number(path):
     return p.get("date"), p.get("number")
 
 
+#: The commit corpus() asks instead of the files (committed_corpus), for a process whose tree holds nothing else.
+COMMIT = None
+
+
 @functools.cache
 def corpus(series):
     """{date: puzzle number} and {number: date} of the series' filed puzzles.
     Each file's (date, number) is kept by its git blob (mtime_cache), so a run
     in any checkout re-reads only the files that changed since the last in any.
     Specials (series.is_special) are outside the sequence and left out."""
+    if COMMIT:
+        return committed_corpus(series, COMMIT)
+    return _by_date_and_number(series, mtime_cache.scan(f"corpus-{series}", puzzle_paths.puzzle_files(series),
+                                                        _date_and_number))
+
+
+def committed_corpus(series, commit="HEAD"):
+    """corpus() as `commit` has it, off git's own trees: no puzzle file is listed, stat'd or needed. For a job
+    in a tree of its own (gale_inbox's tick, gale_fetch's plan: listing and stat'ing the files took minutes)."""
+    return _by_date_and_number(series, mtime_cache.scan_commit(
+        f"corpus-{series}", f"puzzles/{series}", re.compile(rf"[^/]+/{re.escape(series)}-[0-9][^/]*\.json"), _date_and_number, commit))
+
+
+def _by_date_and_number(series, found):
     by_date, by_number = {}, {}
-    for date, number in mtime_cache.scan(f"corpus-{series}", puzzle_paths.puzzle_files(series),
-                                         _date_and_number).values():
+    for date, number in found.values():
         if date and not series_meta.is_special(series, number):
             by_date.setdefault(date, number)
             by_number[number] = date

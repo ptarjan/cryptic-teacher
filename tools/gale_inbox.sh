@@ -6,19 +6,17 @@
 # generated file, so nothing is rebuilt. Arguments pass through.
 # shellcheck disable=SC2034  # read by the sourced nightly_worktree.sh
 CT_GENERATED=none
-# The tick reads tools/ and the filed Times puzzles' dates, no other puzzle: a whole tree was reset, and its 97k
-# puzzles shared with the main checkout again (95 s), out of the tick's own time.
+# The tick reads tools/ and, off the commit (archive_coverage.committed_corpus), the filed Times puzzles' dates; no
+# puzzle file. A whole tree's reset and its 97k puzzles shared with the main checkout again came out of its time limit.
 # shellcheck disable=SC2034  # read by the sourced nightly_worktree.sh
-CT_SPARSE="tools puzzles/times"
+CT_SPARSE="tools"
 # Most minutes have nothing to do (tools/gale_idle.py): stop before the
-# worktree setup, ~20 processes and a reset of the whole tree. A full tick
-# still runs every 15 minutes, which is what brings a pushed fix here.
+# worktree setup, ~20 processes and a reset of the tree.
 if [ "${CT_IN_WORKTREE:-0}" != 1 ] && [ "$*" = sync ]; then
   python3 "$(dirname "$0")/gale_idle.py" && exit 0
   # A machine with a small footprint (tools/footprint.py): not beside the coverage
   # job, nor short of memory. The next minute asks again.
   python3 "$(dirname "$0")/footprint.py" turn 0 $$ || exit 0
-  mkdir -p ~/.cache/gale_inbox && touch ~/.cache/gale_inbox/full_tick.stamp
 fi
 . "$(dirname "$0")/nightly_worktree.sh"
 cd "$(dirname "$0")/.." || exit 1

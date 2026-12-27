@@ -69,3 +69,45 @@ def scan(name, paths, fn):
     if changed:
         _save(cache_file, rows)
     return out
+
+
+def scan_commit(name, folder, pattern, fn, commit="HEAD"):
+    """{path: fn(path)} as scan(name, ...) gives it, for the files under repo folder `folder` whose path there matches
+    `pattern` (a compiled regex), as `commit` holds them: their names and blobs come from its trees, so no file is
+    listed or stat'd, and none need be checked out. Only a file whose result is not kept is read, from its blob; `fn`
+    is given an object with read_text()."""
+    import subprocess
+    root = Path(__file__).resolve().parent.parent
+
+    def git(*args):
+        return subprocess.run(["git", "--no-optional-locks", *args], cwd=root, capture_output=True, check=True).stdout
+
+    class Blob:
+        def __init__(self, sha):
+            self.sha = sha
+
+        def read_text(self):
+            return git("cat-file", "blob", self.sha).decode()
+
+    cache_file = _dir() / f"{name}.json"
+    try:
+        rows = json.loads(cache_file.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        rows = {}
+    out, new, saved = {}, False, time.monotonic()
+    for rec in git("ls-tree", "-r", "-z", commit, "--", f"{folder}/").decode().split("\0"):
+        meta, _, path = rec.partition("\t")
+        if not pattern.fullmatch(path[len(folder) + 1:]):
+            continue
+        blob = meta.split()[2]
+        hit = rows.get(path)
+        if not hit or hit[0] != blob:
+            hit = rows[path] = [blob, fn(Blob(blob))]
+            new = True
+            if time.monotonic() - saved > SAVE_EVERY:
+                _save(cache_file, rows)
+                saved = time.monotonic()
+        out[path] = hit[1]
+    if new:
+        _save(cache_file, rows)
+    return out

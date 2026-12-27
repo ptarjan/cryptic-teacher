@@ -44,6 +44,28 @@ mtime_cache.scan("t", [other], fn)
 other.unlink()
 mtime_cache.scan("t", [one], fn)
 check("a file outside the repo that is gone is forgotten", set(names), set(kept()))
+# As a commit holds them: by git's trees, a blob read only when its result is not kept; no file looked at.
+import re, subprocess
+blobs = {"puzzles/zz/2001/zz-1.json": "b1", "puzzles/zz/2001/zz-3.json": "b3", "puzzles/zz/zz-9.json": "b9"}
+asked = []
+
+
+def git(cmd, **kw):
+    asked.append(cmd[2:])
+    out = b"".join(f"100644 blob {b}\t{p}\0".encode() for p, b in blobs.items()) if "ls-tree" in cmd else cmd[-1].encode()
+    return subprocess.CompletedProcess(cmd, 0, out)
+
+
+real_run, subprocess.run = subprocess.run, git
+form = re.compile(r"[^/]+/zz-[0-9][^/]*\.json")
+want = {"puzzles/zz/2001/zz-1.json": "b1", "puzzles/zz/2001/zz-3.json": "b3"}
+check("scan_commit reads the blobs", want, mtime_cache.scan_commit("c", "puzzles/zz", form, lambda f: f.read_text(), "X"))
+check("asking the commit named", ["ls-tree", "-r", "-z", "X", "--", "puzzles/zz/"], asked[0])
+asked.clear()
+blobs["puzzles/zz/2001/zz-3.json"] = "b4"
+check("then only a changed one", ({**want, "puzzles/zz/2001/zz-3.json": "b4"}, 2),
+      (mtime_cache.scan_commit("c", "puzzles/zz", form, lambda f: f.read_text(), "X"), len(asked)))
+subprocess.run = real_run
 mtime_cache.SAVE_EVERY = -1
 
 
