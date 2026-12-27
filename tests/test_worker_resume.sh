@@ -127,6 +127,15 @@ check "the half-written file is put back as committed" '{"clues": "original"}' "
 check "the note says the edits are gone and the annotation file is intact" "1 1" \
   "$(note | grep -c 'edits you had made to it are gone') $(note | grep -c 'tools/_ann_s-c.json is as you left it')"
 
+echo "a run that changed no source table: set aside whole, and nothing said to have failed"
+start_run "$tree" s-a >/dev/null
+echo '{"clues": "no rows"}' >"$tree/puzzles/s/2026/s-a.json"
+check "no table has changed, so none is named" "0" "$(cd "$tree" && python3 tools/own_rows.py files | wc -l | tr -d ' ')"
+check "it is set aside without an error" "" "$(worker_set_aside_tree "$tree" 2>&1)"
+check "its edits are in the aside" '{"clues": "no rows"}' "$(cat "$runs/s-a.aside/files/puzzles/s/2026/s-a.json")"
+git -C "$tree" reset -q --hard master
+worker_forget "$runs/s-a.sid"
+
 echo "a run from another tree is resumed here, that tree left alone"
 start_run "$t/tree2" s-d >/dev/null
 echo '{"clues": "from tree2"}' >"$t/tree2/puzzles/s/2026/s-d.json"

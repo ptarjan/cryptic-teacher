@@ -455,7 +455,9 @@ def main(argv):
         print("\n".join((REL, *DATA_PATHS, *LIST_RELS)))
         return
     if argv == ["files"]:
-        print("\n".join(files_changed()))
+        # One line each, so none at all when nothing changed: an empty line is a path to its readers.
+        for rel in files_changed():
+            print(rel)
         return
     if len(argv) == 3 and argv[0] == "graft":
         graft(argv[1], argv[2])
