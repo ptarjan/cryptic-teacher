@@ -13,7 +13,7 @@ only once its neighbour is gone. A clue left without a hint is due again
 (annotate_check.to_write), so the planner sends it later as a scoped tail.
 
 Writes the file only when what is left holds a hint and every remaining error
-is a clue left blank (the deploy's rules queue those, worker_only_blanks); on
+is a clue left blank (the deploy's rules queue those, worker_verdict.only_blanks); on
 any other failure (an error that names no clue, a puzzle-level one) the file
 is untouched and the exit is 1. Prints the ids dropped; exit 0.
 """

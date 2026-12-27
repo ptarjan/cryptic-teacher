@@ -136,7 +136,7 @@ check "a failure naming no clue: not committed" "0" "$(count "$RECORDS" 'commit 
 check "a failure naming no clue: parked and alerted as before" "1 1" "$(count "$RECORDS" 'record annotate times-19116') $(count "$ALERTS" 'was discarded')"
 DROP=0; ANNOTATED=""
 
-shadow_agrees "$scratch/verdicts" "fix reopen fix park fix park ship no-change await-preamble await-preamble\
+decided "$scratch/verdicts" "fix reopen fix park fix park ship no-change await-preamble await-preamble\
  fix retry fix park fix park fix ship-partial fix ship-partial fix ship-partial fix park"
 
 if [ "$fails" = 0 ]; then echo "all passed"; else echo "$fails failed"; exit 1; fi

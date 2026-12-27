@@ -66,8 +66,8 @@ STAND_IN_GRANTS = [{"grants": [preamble_grants.NO_DEFINITION], "words": "some cl
 #: The start of validate_committed.check_hand_filed_unchanged's refusal of a changed preambleGrants.
 GRANTS_CHANGED = "preambleGrants changed"
 
-# A clue left blank ("29A: no annotation. ..."), the shape puzzle_worker.sh's
-# worker_only_blanks matches.
+# A clue left blank ("29A: no annotation. ..."), the shape
+# worker_verdict.only_blanks matches.
 BLANK = re.compile(r"[0-9]+[AD](,[0-9]+[AD])*: no annotation\.")
 
 

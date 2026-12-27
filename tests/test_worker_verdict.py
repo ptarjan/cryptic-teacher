@@ -23,6 +23,18 @@ FIXED = {**FIRST, "fixed": "1", "fix_rc": "0"}
 SECOND = {**FIXED, "second": "failed", "log2": BAD}
 CUT = {**SECOND, "fix_rc": "1", "keep_cutoff": "1", "session": "1"}
 OK = {"what": "Annotate", "first": "ok"}
+#: What a run whose fix run failed too has not looked at yet.
+UNSEEN = "reopen reopened wants deploys drops undrop judge look look_reopened unchanged rows"
+
+
+def seen(facts, *names):
+    """`facts` with only `names` looked at."""
+    return {**facts, "unseen": " ".join(n for n in UNSEEN.split() if n not in names)}
+
+
+PRE = ("reopen", "reopened", "wants")
+SHIPS = {**SECOND, "log2": BLANK, "deploys": "1"}
+DROPPED = {**SECOND, "drops": "5-down", "log3": BLANK, "deploys": "1"}
 
 #: the case, its facts, the verdict, words its message has.
 CASES = [
@@ -72,16 +84,65 @@ CASES = [
      {**SECOND, "drops": "5-down", "log3": BLANK, "deploys": "1", "unchanged": "1"}, "no-change", ""),
     ("a sound run", OK, "ship", "Annotate validated"),
     ("no facts", {}, "unknown", "no row"),
+
+    # What the shell is sent to find out, in the order it comes to it. A first look needs nothing more.
+    ("a fix run needs no other fact", seen(FIRST), "fix", "5D"),
+    ("nor does a cut-off one", seen(CUT), "resume", "exit 1"),
+    ("may its answers be wrong", seen(SECOND), "ask:reopen", ""),
+    ("they may: put them back", seen({**SECOND, "reopen": "5-down"}, "reopen"), "ask:reopened", ""),
+    ("they went back", seen({**SECOND, "reopen": "5-down", "reopened": "1"}, "reopen", "reopened"), "reopen", "5-down"),
+    ("they did not", seen({**SECOND, "reopen": "5-down"}, "reopen", "reopened"), "ask:wants", ""),
+    ("nothing is dropped from a file already put back", seen({**SECOND, "log2": BLANK, "reopen": "5-down"}, *PRE), "ask:judge", ""),
+    ("no answer to put back", seen(SECOND, "reopen"), "ask:wants", ""),
+    ("only blanks: would the deploy take it", seen({**SECOND, "log2": BLANK}, *PRE), "ask:deploys", ""),
+    ("it would", seen(SHIPS, *PRE, "deploys"), "ask:look", "the blanks left pending"),
+    ("it would not", seen({**SECOND, "log2": BLANK}, *PRE, "deploys"), "ask:drops", ""),
+    ("not only blanks", seen(SECOND, *PRE), "ask:drops", ""),
+    ("nothing could be dropped", seen(SECOND, *PRE, "drops"), "ask:judge", ""),
+    ("dropped, and blanks are left", seen({**DROPPED, "deploys": ""}, *PRE, "drops"), "ask:deploys", ""),
+    ("dropped, and more is left", seen({**DROPPED, "log3": BOTH, "deploys": ""}, *PRE, "drops"), "ask:undrop", ""),
+    ("dropped, and the deploy refuses it", seen({**DROPPED, "deploys": ""}, *PRE, "drops", "deploys"), "ask:undrop", ""),
+    ("which is then judged as it was", seen({**DROPPED, "deploys": ""}, *PRE, "drops", "deploys", "undrop"), "ask:judge", ""),
+    ("dropped, and the rest ships: is it parked", seen(DROPPED, *PRE, "drops", "deploys"), "ask:judge", ""),
+    ("the second look at what is left", seen({**DROPPED, "judge": "retry"}, *PRE, "drops", "deploys", "judge"),
+     "ask:look", "(5-down) dropped"),
+    ("a light it doubts", {**OK, "look": "12-across", "unseen": "look_reopened unchanged rows"}, "ask:look_reopened", ""),
+    ("which is solved again", {**OK, "look": "12-across", "look_reopened": "1", "unseen": "unchanged rows"}, "reopen", ""),
+    ("which stays", {**OK, "look": "12-across", "unseen": "unchanged rows"}, "ask:unchanged", ""),
+    ("a changed file has no need of its rows", {**OK, "unseen": "rows"}, "ship", ""),
+    ("an unchanged one does", {**OK, "unchanged": "1", "unseen": "rows"}, "ask:rows", ""),
+    ("but for a blog's re-check", {**OK, "unchanged": "1", "blog_kept": "2", "unseen": "rows"}, "ship-rows", ""),
 ]
 for label, facts, verdict, words in CASES:
     got, said = V.decide(facts)
     check(f"{label}: {verdict} (got {got}: {said})", got == verdict and words in said and "\n" not in said)
 
-rows = {next((i for i, (_, holds, _) in enumerate(V.TABLE) if holds(V.Facts(facts))), None) for _, facts, _, _ in CASES}
+rows = {next((i for i, row in enumerate(V.TABLE) if row.holds(V.Facts(facts))), None) for _, facts, _, _ in CASES}
 check("every row of the table answers for some case above", rows == {None, *range(len(V.TABLE))})
+
+WARNED = "nation-3405 (K and P): 28/30 annotated — FAIL\n  warn: 29A: no annotation — solved twice\n  ERROR: 22D: no annotation. Every clue"
+check("a warning of a blank clue is no error, whatever the puzzle's name holds",
+      V.only_blanks(WARNED) and not V.only_blanks("nation-3405: 28/30 annotated"))
+
+# Which verdicts are said out loud.
+for label, facts, want in [
+    ("a validator that died", {**FIRST, "log": "Traceback"}, True),
+    ("but not of the media disk, which has its own alarm", {**FIRST, "log": "", "deferred": "1"}, False),
+    ("nor a bag's turn limit", {**FIRST, "turn_limit": "1"}, False),
+    ("a puzzle parked for a new class of error", {**SECOND, "judge": "alert"}, True),
+    ("but not for one seen before", {**SECOND, "judge": "ledger"}, False),
+    ("nor one no rerun can mend", {**SECOND, "judge": "silent"}, False),
+    ("nor a first discard", {**SECOND, "judge": "retry"}, False),
+    ("clues dropped for the second time", seen({**DROPPED, "judge": "alert"}, *PRE, "drops", "deploys", "judge"), True),
+    ("but not for the first", seen({**DROPPED, "judge": "retry"}, *PRE, "drops", "deploys", "judge"), False),
+    ("a sound run", OK, False),
+    ("no facts", {}, False),
+]:
+    check(f"loud: {label}: {want}", V.loud(facts) is want)
 
 told = subprocess.run([sys.executable, str(TOOL)], input=b"first\0failed\0log\0" + BAD.encode() + b"\0",
                       capture_output=True, check=False)
-check("as the shell calls it: the verdict on one line, its message on the next",
-      told.returncode == 0 and told.stdout.decode().splitlines()[0] == "fix" and len(told.stdout.splitlines()) == 2)
+check("as the shell calls it: the verdict on one line, its message on the next, the third empty when it is no alert",
+      told.returncode == 0 and told.stdout.decode().splitlines()[0] == "fix" and len(told.stdout.splitlines()) == 3
+      and not told.stdout.splitlines()[2])
 sys.exit(1 if fails else 0)

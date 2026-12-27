@@ -306,8 +306,8 @@ check "a fill kept for audit alone (a refused one) is not reused" \
   "$(grep -c 'Do not solve it again' "$d/argv") $([ -s "$d/seen" ] && echo seeded || echo blank)" "0 blank"
 unset CT_MAIN_CHECKOUT
 
-echo "the shadow verdict on every run above"
-shadow_agrees "$d/verdicts" "withdraw withdraw fix withdraw withdraw"
+echo "the verdict on every run above"
+decided "$d/verdicts" "withdraw withdraw fix withdraw withdraw"
 
 [ "$fails" = 0 ] && echo "withdrawn run: all checks passed" || echo "withdrawn run: $fails FAILED"
 exit $((fails > 0))
