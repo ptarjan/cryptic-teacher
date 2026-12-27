@@ -397,6 +397,12 @@ CLEAR = 1.0
 #: A picture whose sides disagree with a grid by more than this share of all
 #: they say is no evidence for it.
 DISAGREES = 0.03
+#: How far the picture may speak against a grid no half turn leaves alone. One
+#: misprinted or misread count is met by moving one bar of a symmetric grid, so
+#: there the counts never outweigh the picture. (25 held Listeners' own
+#: pictures, one to three counts spoiled: 232 wrong grids met every number and
+#: count, none symmetric, each going against its picture by 0.07 or more.)
+DOUBT = 0.05
 #: How far one call goes: squares tried over all its searches (about ten
 #: seconds), the share of them the count may use when a picture is still to be
 #: heard, and grids counted.
@@ -440,7 +446,9 @@ def from_counts(lights, size, printed=None, black=(), seen=None, linked=(), max_
       status     "settled": `rows` is the grid, in the puzzle format with "#"
                  for a black square. "several": more than one grid prints this
                  list and nothing given picks one clearly. "none": no grid
-                 prints it. "stopped": the search was cut off first. "unusable":
+                 prints it. "doubtful": the one it leaves has no half
+                 turn and the picture shows another bar (DOUBT), so a count may
+                 be wrong. "stopped": the search was cut off first. "unusable":
                  the list is no clue list, `why` saying where.
       remaining  how many grids print the list; `more` says that is only how
                  many were seen before the count was cut off.
@@ -485,6 +493,12 @@ def from_counts(lights, size, printed=None, black=(), seen=None, linked=(), max_
                     max_nodes=max(1, int(left[0] * share)), **kw).run()
         left[0] -= got.nodes
         return got
+
+    def unsymmetric(grid, how, spent):
+        if cost and spent > DOUBT:
+            return {**out, "status": "doubtful", "how": None, "nearest": grid,
+                    "why": f"no half turn, and the picture speaks against it by {spent:.2f} sides"}
+        return {**out, "status": "settled", "how": how, "rows": grid}
 
     def near(turn):
         """(the grid the picture speaks for or None, whether it is clear, how
@@ -534,14 +548,14 @@ def from_counts(lights, size, printed=None, black=(), seen=None, linked=(), max_
     out.update(turn=False, remaining=len(count.found), more=count.stopped, how=None,
                status="several" if count.found else "stopped" if count.stopped else "none")
     if len(count.found) == 1 and not count.stopped:
-        return {**out, "status": "settled", "how": "numbers", "rows": _rows(count.found[0][2], dark, cols, rows)}
+        return unsymmetric(_rows(count.found[0][2], dark, cols, rows), "numbers", count.found[0][3])
     if cost and (count.found or count.stopped):
         pick, clear, close = near(False)
         out["remaining"] = max(out["remaining"], close)
         out["nearest"] = _rows(pick[2], dark, cols, rows) if pick else None
         if pick and clear:
-            out.update(status="settled", how="picture", rows=_rows(pick[2], dark, cols, rows),
-                       remaining=max(1, out["remaining"]))
+            out["remaining"] = max(1, out["remaining"])
+            return unsymmetric(out["nearest"], "picture", pick[3])
         elif close:
             out["status"] = "several"
     return out

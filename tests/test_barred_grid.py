@@ -107,6 +107,10 @@ counts_only = bg.from_counts(turned, 12, max_nodes=50_000)
 pictured = bg.from_counts(turned, 12, seen=G2979)
 misprint = bg.from_counts([(n, d, 9 if (n, d) == (1, "down") else c) for n, d, c in turned], 12, seen=G2979)
 split = bg.from_counts(turned, 12, seen={k: 0 for k in sides(G2979)})
+# An unsymmetric grid that meets every number and count, one bar of it not in
+# the picture: as a symmetric grid with one count misread would come out.
+one_off = bg.from_counts(listed, SIZE, printed=cell_numbers, linked=TIED,
+                         seen=sides(G778, OPEN, flipped={(0, 9, "r")}))
 # A page's ink: as thick as a bar 1, as thin as a rule -1, at the line 0.
 ink = bg.picture({"thin": 4.0, "sides": {(0, 0, "r"): 12.0, "[0, 1, \"b\"]": 4.0, (1, 0, "r"): 6.0}})
 
@@ -154,6 +158,8 @@ check("a symmetric grid's counts alone leave several",
 check("its picture picks one", told(pictured), ("settled", "picture", True, G2979))
 check("a misprinted count is never excused by the picture", (misprint["status"] == "settled", misprint["rows"]),
       (False, None))
+check("an unsymmetric grid the picture speaks against is doubtful, not settled",
+      (one_off["status"], one_off["rows"], one_off["nearest"]), ("doubtful", None, G778))
 check("a picture that says nothing picks nothing", (split["status"], split["rows"]), ("several", None))
 check("a picture's ink as evidence", {k: round(v, 2) for k, v in ink.items()},
       {(0, 0, "r"): 1.0, (0, 1, "b"): -1.0, (1, 0, "r"): 0.0})
