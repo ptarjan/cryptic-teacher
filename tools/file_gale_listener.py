@@ -1209,6 +1209,36 @@ def reads_whole(puzzle):
                                 if e["clue"] == {"missing": True}})
 
 
+#: A grid with this share of its cells blocks, or in no light, is a blocked one. Of 265 grids read for 99 Listeners on
+#: Times pages, 102 have under 0.2 (bars) and 163 have 0.25 or over (the page's quick crossword); none is between.
+BLOCKED = 0.2
+#: The share of the clues read, before any mend, that stand on the lights of the grid they are joined with.
+OWN_LIST = 0.9
+
+
+def on_times_page(reading):
+    """Whether the reading is off a Saturday Times page (after the magazine's last issue), which prints a quick
+    crossword beside the Listener. The magazine's page holds the one puzzle, and its 1930s to 1950s ones may be blocked."""
+    return (reading.get("date") or "") > gl.LAST_ISSUE.isoformat()
+
+
+def blocked(rows):
+    return (sum(row.count("#") for row in rows) + len(unlit(rows))) >= BLOCKED * len(rows) * len(rows[0])
+
+
+def another_list(clues, rows, others):
+    """Why the clue list read (`clues`, unmended) is not that of the barred grid `rows` but of the page's other puzzle,
+    whose blocked grids' rows are `others`, or None: too few of its clues on the grid's lights, or a clue on a light
+    of the other puzzle's that this grid has not. Nos 3249 and 3806 (all 30 and 23 clues the quick crossword's)."""
+    read, own = {lid for lid, c in clues.items() if (c.get("text") or "").strip()}, light_ids(rows)
+    if len(read & own) < OWN_LIST * len(read):
+        return f"clues: the list read is not the Listener's: {len(read & own)} of its {len(read)} are on the barred grid"
+    if theirs := (read - own) & set().union(*map(light_ids, others)):
+        return ("clues: the list read holds the page's other puzzle's: "
+                f"{', '.join(sorted(theirs, key=order))} on the blocked grid alone")
+    return None
+
+
 def join_one(reading, grids, reports, read_letters, read_probs=None, read_strips=None, ask=None,
              stages=(False, True), lenients=(False, True)):
     """(puzzle or None, verdict, the report's copy or None) for one reading: `grids` the unfilled
@@ -1219,12 +1249,22 @@ def join_one(reading, grids, reports, read_letters, read_probs=None, read_strips
     with them the puzzle has the report's published_answers() in, and with
     read_strips and ask the VLM's (report_join)."""
     verdict = {"number": reading["number"]}
-    clues = reading["clues"]
+    clues = listed = reading["clues"]
     theme = reading.get("verdict", {}).get("theme")
     if not grids:
         verdict["lacks"] = "grid: no unfilled grid read on its pages" + gl.see_pages(
             reading.get("verdict", {}).get("seePages"))
         return None, verdict, None
+    others = []
+    if on_times_page(reading):
+        # The Listener's grid there is barred; a blocked one is the quick crossword's, whose list the reader may have
+        # taken for the Listener's (No 3671): the two agree, and would file under the Listener's number.
+        others = [g["fit"].get("rows") or g["grid"]["rows"] for g in grids]
+        others = [rows for rows in others if rows and blocked(rows)]
+        grids = [g for g in grids if not blocked(g["fit"].get("rows") or g["grid"]["rows"] or ["#"])]
+        if not grids:
+            verdict["lacks"] = "grid: no barred grid read on its Times page, only the other puzzle's"
+            return None, verdict, None
     exact = [g for g in grids if g["fit"]["exact"]]
     # A grid whose fitted numbering the printed numbers do not all agree with
     # is tried after the exact ones, the clue list the judge:
@@ -1275,6 +1315,9 @@ def join_one(reading, grids, reports, read_letters, read_probs=None, read_strips
         break
     else:
         verdict["lacks"] = "grid: " + ("no exact fit to the printed numbers" if not exact else "; ".join(whys[:len(exact)]))
+        return None, verdict, None
+    if on_times_page(reading) and (why := another_list(listed, rows, others)):
+        verdict["lacks"] = why
         return None, verdict, None
     if lenient:
         verdict["lenient"] = True
