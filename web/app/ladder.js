@@ -1,7 +1,7 @@
 // The steps a clue's ladder has, each with what it says.
 import { S } from "./state.js";
 import { STEP_LABELS, TIPS } from "./ids.js";
-import { esc, escClue, LIST_SEP, reportHTML } from "./text.js";
+import { esc, escClue, LIST_SEP, preambleReportHTML } from "./text.js";
 import {
   ANAGRAM_PART, blockLetters, blockShows, buildingBlocks, CHARADE_MOVED, maskAnswer, movedCharade, partAnagram,
   senseBlocks, splitNames, straightLadder
@@ -203,7 +203,7 @@ import {
         S.P.entries.find((x) => `${x.number}-${x.direction}` === S.P.themeClue);
       if (S.P.preambleReport) {
         return `<p>No words in this clue define the answer: the puzzle's special instructions do.
-          ${reportHTML(S.P.preambleReport)}</p>`;
+          ${preambleReportHTML(S.P.preambleReport)}</p>`;
       }
       return theme
           ? `<p>No words in this clue define the answer: the puzzle's theme does, stated in the clue of ${
