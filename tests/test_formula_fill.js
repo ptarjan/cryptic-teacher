@@ -70,6 +70,25 @@ const CLUES = {
     blank: "definition (7) = ( as written 6 with letter for letter ) + last letter of selection 1",
     some: [[], "definition (7) = ( ANTHEA with B for H → ANTBEA ) + last letter of selection 1"],
   },
+  // Made up: the inner piece is said first.
+  "SPRAIN": {
+    ann: { answer: "SPRAIN", type: ["container"], definitions: [{ text: "injury" }],
+      blocks: [{ clueFragment: "country", gives: "SPAIN", note: "Spain is a country" },
+        { clueFragment: "right", gives: "R", note: "R is a standard abbreviation for right" }],
+      wordplay: { op: "container", parts: [{ words: "country", gives: "SPAIN" }, { words: "right", gives: "R" }] } },
+    full: "definition (6) = R inside SPAIN",
+    blank: "definition (6) = abbreviation 1 inside synonym 5",
+    some: [[1], "definition (6) = R inside synonym 5"],
+  },
+  // Made up: the letters swapped are not told before the word they are swapped in.
+  "BAND": {
+    ann: { answer: "BAND", type: ["substitution"], definitions: [{ text: "group" }],
+      blocks: [{ clueFragment: "worker", gives: "HAND", note: "a hand is a worker" }],
+      wordplay: { op: "substitution", parts: [{ words: "worker", gives: "HAND" }, { gives: "H" }, { gives: "B" }] } },
+    full: "definition (4) = HAND with B for H",
+    blank: "definition (4) = synonym 4 with letter for letter",
+    some: [[], "definition (4) = synonym 4 with letter for letter"],
+  },
 };
 
 const balanced = (s) => {
@@ -105,6 +124,15 @@ main(async () => {
     // The count arithmetic test_formula_math.js holds the corpus to still reads it.
     check(!mathFault(c.ann), `${name}: the blank picture adds up to the answer's length`);
     check(blank(f.parts).every((p) => typeof p === "number" || typeof p === "string"), `${name}: blank() leaves chips and words only`);
+  }
+
+  // Pieces that do not add up to the answer, with no tree to say why, are not joined by "+".
+  {
+    const ann = { answer: "PACE", type: ["deletion"], definitions: [{ text: "speed" }],
+      blocks: [{ clueFragment: "room", gives: "SPACE", note: "space is room" },
+        { clueFragment: "second", gives: "S", note: "S is a standard abbreviation for second" }] };
+    const full = await render(ann, [0, 1]);
+    check(full === "definition (4) = made from SPACE and S", `pieces that do not add up: ${full}`);
   }
 
   // A step filed unchecked keeps its op word and its parts, no claims about roles:
