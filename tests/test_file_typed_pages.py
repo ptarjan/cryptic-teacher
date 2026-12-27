@@ -221,10 +221,30 @@ def test_a_clue_that_is_only_figures_is_its_words():
         assert typed.figure_clues(path) == {"1-across": ("(6,3,1,5) (5,6,4,2)", None), "8-across": ("(1,2,4,3)", None)}
 
 
+def test_a_label_or_a_split_word_is_no_difference():
+    said = "Words printed in the score."
+    clues, _, _, lines = settled({"1-across": (said, None)}, {"1-across": ("(1 & 8) " + said, None)})
+    assert not lines and clues["1-across"] == (said, None)
+    whole = "Pot of this belonged to him."
+    for a, b in ((whole, whole.replace("belonged", "be longed")), (whole.replace("belonged", "be longed"), whole)):
+        clues, _, _, lines = settled({"23-down": (a, None)}, {"23-down": (b, None)})
+        assert not lines and clues["23-down"] == (whole, None)
+    assert settled({"23-down": (whole, None)}, {"23-down": (whole.replace("belonged", "be lodged"), None)})[3]
+
+
+def test_a_labelled_linked_clue_lays_our_tail_and_ours_is_no_typed_clue():
+    own = {"20-across": {"text": "Or if, at times", "group": ["20-across", "27-across"]}, "27-across": {"text": "See 20"}}
+    laid = typed.listener_reading({"clues": own}, {"20-across": ("(20, 27) Or if, at times", None)}, set())["clues"]
+    assert laid["20-across"]["text"] == "Or if, at times" and laid["20-across"]["group"] == ["20-across", "27-across"]
+    assert laid["27-across"] == {"text": "See 20", "ours": True}
+    other = typed.listener_reading({"clues": own}, {"20-across": ("(20, 29) Or if, at times", None)}, set())["clues"]
+    assert other["20-across"]["text"].startswith("(20, 29)") and "27-across" not in other
+
+
 def test_a_linked_clue_keeps_the_group_our_reading_names():
     own = {"9-across": {"text": "Two lights", "group": ["9-across", "12-across"]}, "12-across": {"text": "See 9"}}
     got = typed.listener_reading({"clues": own}, {"9-across": ("Two lights.", None)}, set())["clues"]
-    assert got["9-across"]["group"] == ["9-across", "12-across"] and got["12-across"] == {"text": "See 9"}
+    assert got["9-across"]["group"] == ["9-across", "12-across"] and got["12-across"] == {"text": "See 9", "ours": True}
     assert "group" not in typed.listener_reading({"clues": own}, {"9-across": ("Too late", None)}, set())["clues"]["9-across"]
 
 

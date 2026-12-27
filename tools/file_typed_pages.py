@@ -82,6 +82,26 @@ def same_words(a, b):
     return any(split(a, sep) == split(b, sep) for sep in (r"[\W_]+", r"(?:[^\w\-\u2010-\u2015]|_)+"))
 
 
+#: The label a print sets before the clue of linked lights, its own number first: "(20, 27) 'Or if...", "(1 & 8) Words".
+LABEL = re.compile(r"^\(\s*(\d{1,2})((?:\s*(?:,|&|and\b)\s*\d{1,2})+)\s*\)\s*(?=\W*[^\W\d_])")
+
+
+def unlabelled(light, text):
+    """(`text` without its LABEL, [the numbers the label names]) of the clue of `light`, or (text, [])."""
+    m = LABEL.match(text or "")
+    if not m or int(m.group(1)) != int(light.split("-")[0]):
+        return text, []
+    return text[m.end():], [int(n) for n in re.findall(r"\d+", m.group(1) + m.group(2))]
+
+
+def split_word(split, whole):
+    """Whether `split` is `whole` but for one word of it set as two ("be longed", "belonged")."""
+    from puzzle_io import clue_words
+    a, b = ([w for w in map(clue_words, str(t or "").split()) if w] for t in (split, whole))
+    return len(a) == len(b) + 1 and any(a[:i] == b[:i] and a[i].isalpha() and a[i + 1].isalpha() and a[i] + a[i + 1] == b[i]
+                                        and a[i + 2:] == b[i + 1:] for i in range(len(b)))
+
+
 def settled(readings, own=None, prints=None, one_reader=False):
     """({light: (text, count)}, {light: [readers]}, lights typed alike, lines that differ) of `readings` ({reader: {light:
     (text, count)}}). `own`: our reading's {light: (text, count or None)}; `prints(text)`: whether our reader's lines of
@@ -97,6 +117,9 @@ def settled(readings, own=None, prints=None, one_reader=False):
     for light in dict.fromkeys(k for n in names for k in readings[n]):
         said = {n: readings[n].get(light) for n in names}
         read = {n: v for n, v in said.items() if v and v[0].strip() and not UNREAD.search(f"{v[0]}{v[1]}")}
+        # A label one reader set before the words and another left off is no difference in them
+        if any(not unlabelled(light, v[0])[1] for v in read.values()):
+            read = {n: (unlabelled(light, v[0])[0], v[1]) for n, v in read.items()}
         first = next(iter(read.values()), None)
         agree = len(read) == len(names) and all(same_words(v[0], first[0]) and v[1] == first[1] for v in read.values())
         if agree and len(names) == 1 and not one_reader:
@@ -104,6 +127,10 @@ def settled(readings, own=None, prints=None, one_reader=False):
         picked = dict(read) if agree else {n: v for n, v in read.items() if ours(light, v)}
         if not picked and prints and len({v[1] for v in read.values()}) == 1:
             picked = {n: v for n, v in read.items() if prints(v[0])}
+        # Every reader typed it, ours says nothing, and they differ only by a word one set as two: the whole word
+        if not picked and len(read) == len(names) > 1 and len({v[1] for v in read.values()}) == 1:
+            picked = {n: v for n, v in read.items()
+                      if all(same_words(o[0], v[0]) or split_word(o[0], v[0]) for o in read.values())}
         texts = list(picked.values())
         if not picked or any(v[1] != texts[0][1] or not same_words(v[0], texts[0][0]) for v in texts):
             number, direction = light.split("-")
@@ -455,15 +482,18 @@ def listener_reading(reading, clues, alike):
     reading of the same words names the group, it keeps it, and a "See 9" of ours stands on a tail the readers typed none for."""
     laid, own = {}, reading["clues"]
     for light, (text, count) in clues.items():
+        mine = own.get(light) or {}
+        rest, numbers = unlabelled(light, text)
+        if numbers and numbers == [int(t.split("-")[0]) for t in mine.get("group") or ()] and same_words(mine.get("text"), rest):
+            text = rest
         laid[light] = {"text": text, "enumeration": count}
         if light in alike and (odd := held_copies.odd_alike(text)):
             laid[light]["asPrinted"] = odd
-        mine = own.get(light) or {}
         if mine.get("group") and same_words(mine.get("text"), text):
             laid[light]["group"] = mine["group"]
             for tail in mine["group"][1:]:
                 if tail not in clues and re.match(r"see\b", (own.get(tail) or {}).get("text") or "", re.IGNORECASE):
-                    laid[tail] = own[tail]
+                    laid[tail] = {**own[tail], "ours": True}  # ours, not a typed clue
     return {**{k: v for k, v in reading.items() if k not in ("alternatives", "preamble")}, "clues": laid, "typed": True}
 
 
@@ -559,7 +589,7 @@ def listener_puzzle(fgl, reading, grids, readers, own=(), preambles=()):
     words for), and where join() takes it so (another clue cites it, the theme line names it) or the preamble itself
     accounts for it, in each of the `preambles` two readers or more typed (accounts_for): No 1022's 11 across, left out
     by both, would have filed so."""
-    typed = {k: c["text"] for k, c in reading["clues"].items() if (c.get("text") or "").strip()}
+    typed = {k: c["text"] for k, c in reading["clues"].items() if (c.get("text") or "").strip() and not c.get("ours")}
     puzzle, verdict, _ = fgl.join(reading, grids, [], None, read_probs=lambda *a: {}, read_strips=lambda *a: {})
     if puzzle is None or verdict.get("lacks"):
         return None, verdict, f"gate: {verdict.get('lacks')}"
