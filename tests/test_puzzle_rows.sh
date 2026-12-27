@@ -62,13 +62,14 @@ git checkout -q -- tools/data
 printf '{\n "x-2": {\n  "preamble": "p"\n }\n}\n' >tools/data/preambles.json
 mkdir -p tools/data/shape_reannotate
 printf '[\n{"id": "x-2#3d", "reason": "r"}\n]\n' >tools/data/shape_reannotate/x-00.json
-cp "$here"/{shape_queue.py,style_profile.py,groups.py} tools/ || exit 1
-python3 tools/puzzle_rows.py retire x-2 x-4 >/dev/null
+# shape_queue finds its data beside itself, so it is copied; what it imports comes from the real tools.
+cp "$here/shape_queue.py" tools/ || exit 1
+PYTHONPATH="$here" python3 tools/puzzle_rows.py retire x-2 x-4 >/dev/null
 check "a rename carries its preamble" '["x-4"]' "$(python3 -c 'import json; print(json.dumps(list(json.load(open("tools/data/preambles.json")))))')"
 check "and its queued clue" '{"id": "x-4#3d", "reason": "r"}' "$(grep x- tools/data/shape_reannotate/x-00.json)"
-python3 tools/puzzle_rows.py retire x-4 >/dev/null
+PYTHONPATH="$here" python3 tools/puzzle_rows.py retire x-4 >/dev/null
 check "a drop leaves a preamble" 1 "$(grep -c '"x-4"' tools/data/preambles.json)"
-rm -r tools/data/preambles.json tools/data/shape_reannotate tools/shape_queue.py tools/style_profile.py
+rm -r tools/data/preambles.json tools/data/shape_reannotate tools/shape_queue.py
 git checkout -q -- tools/data
 check "SOURCE_LIGHT_WRONG is named for hand editing" 1 \
   "$(python3 tools/puzzle_rows.py retire x-9 2>&1 >/dev/null | grep -c 'SOURCE_LIGHT_WRONG')"
