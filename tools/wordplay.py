@@ -165,6 +165,7 @@ word as an op; the wordplay is never one leaf; every charade piece has clue word
 anagram's container is the outer step, ins(outer, ana(x)), not ana(ins(...)).
 """
 import argparse
+import clue_text
 import copy
 import itertools
 import json
@@ -598,6 +599,8 @@ def unaccounted_words(tree, clue, taken=()):
 def uncovered_words(tree, clue, taken=()):
     """[(word, offset)] for unaccounted_words, in clue order."""
     covered = list(taken)
+    if label := clue_text.LETTER_LABEL.match(clue):
+        covered.append(label.span())
     for span, key in _spans(tree):
         if "at" in span:
             covered.append((span["at"], span["at"] + len(span[key])))

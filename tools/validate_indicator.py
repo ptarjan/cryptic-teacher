@@ -3,6 +3,7 @@
 Moved out of validate_annotations.py unchanged; that module re-exports every name here.
 """
 
+import clue_text
 import collections
 import re
 import definitions
@@ -239,6 +240,8 @@ def clue_words_no_block_covers(ann, clue, whole_words=False, ignore=None):
                 rest = rest[:m.start()] + " " * len(s) + rest[m.end():]
                 continue
         rest = rest.replace(s, " " * len(s), 1)
+    if label := clue_text.LETTER_LABEL.match(rest):
+        skip.append(label.span())
     for a, b in skip:
         rest = rest[:a] + " " * (b - a) + rest[b:]
     return re.findall(r"[\w'’]+", rest)

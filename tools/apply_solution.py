@@ -69,6 +69,7 @@ from index_build import reindex
 from puzzle_io import WITHHELD, withheld_note, read_puzzle_file, withheld_recorded
 from grid_fill import MIN_CHECKED_RATIO  # the authoring rulebook's floor
 from series import official_key, of as series_of
+import clue_text
 import clues_only
 import corroborate
 import puzzle_paths
@@ -572,7 +573,8 @@ MAX_LINK = 3
 #: A clue that only points at another entry's ("See 5"), and the "(& 6dn.)"
 #: some papers print before the head of a linked clue.
 SEE_CLUE = re.compile(r"(?i)\s*see\b")
-LINKED_PREFIX = re.compile(r"(?i)^\s*\(?&\s*\d+\s*(?:ac|dn|across|down)?\.?\)?\s*")
+#: What a clue prints before its own words: a linked clue's "& 12", or a lettered jigsaw's label "(A) ".
+LINKED_PREFIX = re.compile(r"(?i)^\s*(?:\(?&\s*\d+\s*(?:ac|dn|across|down)?\.?\)?\s*|(?-i:" + clue_text.LETTER_LABEL.pattern[1:] + "))")
 
 
 def _fold(s):
@@ -1317,11 +1319,16 @@ def promote_jigsaw(record, fill):
     import genius_puzzles
     import puzzle_integrity
     by_id = {}
-    for eid, (n, letters) in puzzle.pop("_parts").items():
+    parts = puzzle.pop("_parts")
+    split = collections.Counter(n for n, _ in parts.values())
+    see = {entry_id(e) for e in puzzle["entries"] if (e["clue"].get("text") or "").startswith("See ")}
+    for eid, (n, letters) in parts.items():
         value = given[n]
         whole = answers["unplaced"][n]
         if letters == whole:
             by_id[eid] = value
+        elif split[n] > 1 and eid in see:
+            by_id[eid] = {"answer": letters}
         elif whole.startswith(letters):
             by_id[eid] = ({**value, "answer": letters} if isinstance(value, dict)
                           else letters)

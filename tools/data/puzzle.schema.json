@@ -1926,6 +1926,15 @@
      "description": "A jigsaw: the book printed one list of clues with no numbers and no across or down, so `clues` holds `unplaced`. The solve answers them in order and clues_only.fit_jigsaw (tools/jigsaw_fit.py) fits the answers into the grid.",
      "const": true
     },
+    "grid": {
+     "description": "A jigsaw whose paper printed its blank diagram: its rows, \".\" a light's cell and \"#\" a block. The answers are placed on it (clues_only.fit_jigsaw); without it the grid is searched for.",
+     "type": "array",
+     "minItems": 2,
+     "items": {
+      "type": "string",
+      "pattern": "^[.#]+$"
+     }
+    },
     "dimensions": {
      "description": "The printed grid's size: what the grid is searched within.",
      "$ref": "#/properties/dimensions"

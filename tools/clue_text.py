@@ -29,6 +29,10 @@ import unicodedata
 import threading
 from difflib import SequenceMatcher
 
+#: The label a lettered jigsaw prints before each clue, "(A) " (by its answer's first letter): kept in the clue's
+#: text and no part of its definition or wordplay.
+LETTER_LABEL = re.compile(r"^\([A-Z]\)\s+")
+
 #: Whether the linked-clue mends are in force (torn_counts_joined's join, clue_repair.split_lost's keep of a
 #: number a linked head names), and how often either would have changed a text while they were off. On by
 #: default; file_archive_org_puzzles._read_page reads a window with them off first, so what that read lays

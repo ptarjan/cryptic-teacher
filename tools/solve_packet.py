@@ -16,6 +16,7 @@ Usage: python3 tools/solve_packet.py 30080
 """
 import argparse
 
+import clue_text
 import clues_only
 import known_grids
 import puzzle_paths
@@ -204,6 +205,9 @@ def jigsaw_packet(record):
               "lights: give it whole. An answer the instruction enters off the grid "
               "takes no light: give it too, exactly its count long."),
              "\nCLUES"]
+    if any(clue_text.LETTER_LABEL.match(c["clue"].get("text") or "") for c in record["clues"]["unplaced"]):
+        lines.insert(-1, ("A bracketed letter opening a clue, \"(A) \", is the paper's label for it (the preamble says "
+                          "what it stands for), no part of its definition or wordplay."))
     for i, light in enumerate(record["clues"]["unplaced"], 1):
         clue = light["clue"]
         count = f" ({clue['enumeration']})" if clue.get("enumeration") else ""

@@ -341,13 +341,16 @@ def from_book(meta, across, down, generator, preamble=None, size=15):
     return record, problems
 
 
-def from_jigsaw(meta, clues, preamble, generator):
+def from_jigsaw(meta, clues, preamble, generator, grid=None):
     """(record, problems) for a book jigsaw: one list of clues printed with no
     numbers and no across or down, under the instruction `preamble` ("Method:
     solve the clues and enter the answers jigsaw-wise, wherever they will go").
     `clues` are [(text, enumeration)] in printed order. The record holds them
     as `unplaced` with `cluesUnplaced`; the solve answers them in that order
-    and _jigsaw_build fits the answers into the grid."""
+    and the filer's JIGSAW_BUILDERS entry fits the answers into the grid.
+    `grid` is the blank diagram the paper printed, rows of "." (a light's
+    cell) and "#" (a block), kept on the record; without it the record is of
+    a 15x15 whose grid the answers must give."""
     import enumeration
     from puzzle_io import has_words
     out, problems = [], []
@@ -366,10 +369,13 @@ def from_jigsaw(meta, clues, preamble, generator):
     record = {key: meta[key] for key in ("id", "number", "series", "name", "setter",
                                          "date", "year") if meta.get(key)}
     record.update({**({"preamble": preamble} if preamble else {}), "cluesUnplaced": True,
-                   "dimensions": {"cols": 15, "rows": 15},
+                   "dimensions": {"cols": len(grid[0]), "rows": len(grid)} if grid else {"cols": 15, "rows": 15},
+                   **({"grid": list(grid)} if grid else {}),
                    "source": {"url": meta["source"]["url"], "acquiredBy": generator,
                               "acquiredOn": datetime.date.today().isoformat()},
                    "clues": {"unplaced": out}})
+    if grid and len({len(row) for row in grid}) != 1:
+        problems.append("the printed grid's rows are not all one length")
     return record, problems
 
 
@@ -618,7 +624,9 @@ def slots_of(grid, is_white=lambda c: c != "#"):
 def fit_jigsaw(record, answers):
     """(entries, part by entry id, problems) for a jigsaw: the grid its answers
     (`answers["unplaced"]`, letters, in the printed order) interlock in
-    (tools/jigsaw_fit.py), numbered, each light given its clue. A linked
+    (tools/jigsaw_fit.py), numbered, each light given its clue. A record with
+    the printed `grid` places them on that grid (fit_grid), every answer on a
+    light; one without takes the one grid they interlock in (fit). A linked
     answer's leader carries the clue and the whole count; its continuation
     reads "See N", the shape every book's linked lights take. The part map is
     {entry id: (clue index, letters in that light)}, how apply_solution hands
@@ -633,10 +641,19 @@ def fit_jigsaw(record, answers):
             return None, None, [f"clue {n}'s answer {word} is {len(word)} letters; "
                                 f"its enumeration says {light['length']}"]
     dims = record["dimensions"]
-    rows, placed, why = jigsaw_fit.fit(given, dims["cols"], dims["rows"],
-                                       max_nodes=JIGSAW_BUDGET)
-    if rows is None:
-        return None, None, [f"the answers fit no single grid: {why}"]
+    rows = record.get("grid")
+    if rows:
+        placed, why = jigsaw_fit.fit_grid(given, rows, max_nodes=JIGSAW_BUDGET)
+        if why:
+            return None, None, [f"the answers do not fit the printed grid one way: {why}"]
+        off = [w for n, w in enumerate(given) if n not in {p[0] for p in placed}]
+        if off:
+            return None, None, [f"answers that take no light of the printed grid: {', '.join(off)}"]
+    else:
+        rows, placed, why = jigsaw_fit.fit(given, dims["cols"], dims["rows"],
+                                           max_nodes=JIGSAW_BUDGET)
+        if rows is None:
+            return None, None, [f"the answers fit no single grid: {why}"]
     at = {(x, y, d): (n, part, w) for n, part, w, x, y, d in placed}
     slots = slots_of(rows)
     leader = {at[(x, y, d)][0]: num for num, x, y, _, d in slots if at[(x, y, d)][1] == 0}
@@ -744,13 +761,43 @@ def _genius_jigsaw_build(record, answers):
     return genius_puzzles.promote_jigsaw(record, answers)
 
 
+def _printed_jigsaw_build(record, answers):
+    """(puzzle, problems): a newspaper's jigsaw, read off the page scan with its
+    blank diagram (`grid`), filed unsolved on that diagram: fit_jigsaw places
+    the answers, and the file keeps `cluesUnplaced`, its preamble and the
+    part map, as _jigsaw_build's does. A linked answer's two lights are one
+    group on its leader."""
+    from file_penguin_puzzle import separators
+    from groups import entry_id
+    entries, parts, problems = fit_jigsaw(record, answers)
+    if problems:
+        return None, problems
+    by_id = {entry_id(e): e for e in entries}
+    heads = {}
+    for eid, (n, _) in parts.items():
+        heads.setdefault(n, []).append(eid)
+    grouped, seps = {}, {}
+    for ids in heads.values():
+        ids.sort(key=lambda i: by_id[i]["clue"] is None or by_id[i]["clue"].startswith("See "))
+        if len(ids) > 1:
+            grouped.update({i: ids for i in ids})
+        if by_id[ids[0]]["enumeration"]:
+            seps.update(separators(ids, by_id, by_id[ids[0]]["enumeration"]))
+    puzzle = {key: record[key] for key in ("id", "number", "setter", "date", "year", "preamble") if record.get(key)}
+    puzzle.update({"cluesUnplaced": True, "dimensions": record["dimensions"],
+                   "source": {"url": record["source"]["url"], "gridOrigin": "published"},
+                   "entries": worded_entries(entries, seps, grouped), "_parts": parts})
+    return puzzle, []
+
+
 JIGSAW_BUILDERS = {("tools/acquire_book.py", "blocked"): _jigsaw_build,
-                   ("tools/genius_puzzles.py", None): _genius_jigsaw_build}
+                   ("tools/genius_puzzles.py", None): _genius_jigsaw_build,
+                   ("tools/file_archive_org_puzzles.py", None): _printed_jigsaw_build}
 
 
 #: The builders that read the record and this repository and nothing else. The others open what a fetcher keeps at
 #: home: the Nation's saved page, a Genius jigsaw's PDF. A new builder is home's until it is named here.
-FROM_THE_RECORD = (_book_build, _jigsaw_build, _blog_build, _genius_numbered_build)
+FROM_THE_RECORD = (_book_build, _jigsaw_build, _printed_jigsaw_build, _blog_build, _genius_numbered_build)
 
 
 def from_the_record(record):
@@ -764,7 +811,9 @@ def builder(record):
     from JIGSAW_BUILDERS."""
     key = ((record.get("source") or {}).get("acquiredBy"), grid_kind(record))
     if record.get("cluesUnplaced"):
-        return JIGSAW_BUILDERS.get(key)
+        build = JIGSAW_BUILDERS.get(key)
+        # A printed jigsaw with no diagram on the record has nowhere to put its answers.
+        return None if build is _printed_jigsaw_build and not record.get("grid") else build
     return BUILDERS.get(key)
 
 
