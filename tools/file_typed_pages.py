@@ -27,6 +27,10 @@ where our own reading of the page is one of the two; else the page is held and t
 Number, day, title and setter are ours, never the typed files'. No answer is filed. A clue filed in other words than our
 reading's gets a "Scan reads: " source_clue_wrong row naming its readers, so no reread undoes it.
 
+A page already filed is left alone, unless --replace: then the typed clues go into the filed puzzle where the typed grid
+is its grid, through the same settling, gates and write checks, a clue at a time (replaced): solutions stay, and a clue
+typed as filed keeps its entry. This is the only way in for a filed Times or Times Jumbo.
+
 List only unless --file; --show DIR keeps what would be filed. Run in a full checkout (the write gates read puzzles/),
 with CT_DOWNLOADS=<the local copy of the scans>. A page's lone reader is held unless our reading bears out every clue
 (--one-reader takes it, as file_held_copies --typed does).
@@ -441,16 +445,37 @@ def reworded(puzzle, typed):
     return sorted(k for k, text in typed.items() if held_copies.words(now.get(k)) != held_copies.words(text))
 
 
-def write_checked(tool, series, puzzle, file, dated):
+def replaced(copy_, puzzle, compound):
+    """(the filed `copy_` with the clues `puzzle` (copy_ with the typed ones) words or counts otherwise, [their lights]).
+    A clue that differs by a hyphen alone stays as filed where the corpus's clues print that compound hyphenated too
+    ("sea-food"): `compound(a, b)`: (hyphenated, closed) counts."""
+    def bare(text):
+        return held_copies.exact(text).replace("-", "")
+    out, changed = copy.deepcopy(copy_), []
+    for e, new in zip(out["entries"], puzzle["entries"]):
+        was, now = e.get("clue") or {}, new["clue"]
+        text, count = was.get("text") or "", now.get("enumeration")
+        same = held_copies.exact(text) == held_copies.exact(now["text"]) or (bare(text) == bare(now["text"]) and any(
+            compound(a, b)[0] for a, b in re.findall(r"([A-Za-z]+)-([a-z]+)", text)))
+        if not same or (count and count != was.get("enumeration")):
+            e.clear()
+            e.update({k: v for k, v in new.items() if k != "annotationWithheld"})  # it quotes the old words
+            if same:
+                e["clue"] = {**now, "text": text}
+            changed.append(held_copies.light_of(e))
+    return out, changed
+
+
+def write_checked(tool, series, puzzle, file, dated, replace=False):
     """("files", or "filed" with `file`; the puzzle as written) when every write gate takes `puzzle` with its words as they
     are, else (which refuses it, None). `dated` ({day: number}): the series' filed days."""
     import scan_queue
     from fetch_puzzle import puzzle_path
     from puzzle_write import write_puzzle_file
     path, day = puzzle_path(series, puzzle["number"]), str(puzzle["date"])[:10]
-    if path.exists():
+    if path.exists() and not replace:
         return "already filed", None
-    if dated.get(day, puzzle["number"]) != puzzle["number"]:
+    if not replace and dated.get(day, puzzle["number"]) != puzzle["number"]:
         return f"date already filed as {series}-{dated[day]}", None
     verdict, seen = {}, []
 
@@ -697,11 +722,16 @@ def listener_puzzle(fgl, reading, grids, readers, own=(), preambles=()):
 
 # ------------------------------------------------------------ the run
 
+#: The series typed pages are taken for; of REPLACE_ONLY's only a page already filed (--replace).
+SERIES = ("telegraph", "sundaytimes", "times", "timesjumbo", "mephisto", "listener")
+REPLACE_ONLY = ("times", "timesjumbo")
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--readings", type=Path, required=True, help="a folder of one folder a reader")
     ap.add_argument("--out", type=Path, required=True, help="the verdicts, one JSON row a page")
-    ap.add_argument("--series", action="append", choices=("telegraph", "sundaytimes", "mephisto", "listener"), help="only these")
+    ap.add_argument("--series", action="append", choices=SERIES, help="only these")
+    ap.add_argument("--replace", action="store_true", help="put the typed clues into pages already filed")
     ap.add_argument("--file", action="store_true", help="write the puzzles (default: list only, nothing written)")
     ap.add_argument("--show", type=Path, help="keep each puzzle that files in this folder")
     ap.add_argument("--one-reader", action="store_true", help="take a page one reader alone typed")
@@ -713,7 +743,7 @@ def main(argv=None):
     import series as series_meta
     import sharded_table
     pages = {pid: r for pid, r in readers_of(args.readings).items()
-             if series_meta.parse_id(pid)[0] in (args.series or ("telegraph", "sundaytimes", "mephisto", "listener"))}
+             if series_meta.parse_id(pid)[0] in (args.series or SERIES)}
     for series in {series_meta.parse_id(pid)[0] for pid in pages}:
         if not (fa.ROOT / "puzzles" / series).is_dir():
             ap.error(f"no puzzles/{series} in this checkout: the write gates would have nothing to judge against")
@@ -737,9 +767,13 @@ def main(argv=None):
 
     def settle(pid, own=None, prints=None):
         """settled() of the page's readers, its row noted and its differing lines printed; None when the page is held."""
+        import clue_text
+        import ocr_clues
         row, readings = rows[pid], {}
         for name, folder in pages[pid].items():
             clues, why = held_copies.typed_clues([folder / f"{pid}.txt"])
+            clues = clues and {k: (clue_text.line_end_hyphens(t, ocr_clues.is_word, ocr_clues.compound), n)
+                               for k, (t, n) in clues.items()}
             if why:
                 row.setdefault("readers", {})[name] = why
             else:
@@ -782,6 +816,40 @@ def main(argv=None):
             return
         row["rows"] = len(held_copies.file_judged(fa, commit_of, fa.CACHE / "filed.jsonl", pid, copy_, puzzle, page, held, dated,
                                                   rows, args.file, row, True, by))
+
+    def filed_page(pid):
+        import ocr_clues
+        from fetch_puzzle import puzzle_path
+        series, number = series_meta.parse_id(pid)
+        row, path = rows[pid], puzzle_path(series, number)
+        grids = {n: g for n, d in pages[pid].items() if (g := grid_rows(d / f"{pid}.grid"))}
+        if not path.exists() or not grids:
+            row["result"] = "held: " + ("no typed grid to try the filed one by" if path.exists() else "no puzzle file here")
+            return
+        copy_ = json.loads(path.read_text())
+        _, why = typed_grid(fa.trove_solution_ocr.puzzle_grid(copy_), grids)
+        if why:
+            row["result"] = why
+            return
+        own = {held_copies.light_of(e): ((e.get("clue") or {}).get("text") or "", (e.get("clue") or {}).get("enumeration"))
+               for e in copy_["entries"]}
+        if not (got := settle(pid, own)):
+            return
+        clues, by, alike, _ = got
+        puzzle, why = held_copies.typed_copy(fa, copy_, clues, alike)
+        if not why:
+            puzzle, changed = replaced(copy_, puzzle, ocr_clues.compound)
+            why = unwhole(fa, puzzle) if changed else "already filed: every clue as typed"
+        if why:
+            row["result"] = why
+            return
+        row["date"], row["changed"] = puzzle["date"], changed
+        row["result"], wrote = write_checked((copy_.get("source") or {}).get("acquiredBy") or fa.TOOL, series, puzzle, args.file, {}, replace=True)
+        shown[pid] = wrote or puzzle
+        if row["result"] == "filed":
+            new = held_copies.scan_rows(pid, copy_, wrote, by)
+            sharded_table.update("source_clue_wrong", new)
+            row["rows"] = len(new)
 
     def dated_of(series):
         if series not in dated:
@@ -889,11 +957,14 @@ def main(argv=None):
     for pid in sorted(pages):
         series = series_meta.parse_id(pid)[0]
         rows[pid] = {"id": pid, "series": series}
-        if pid in filed:
+        if pid in filed and not args.replace:
             rows[pid]["result"] = "already filed"
             continue
+        if pid not in filed and series in REPLACE_ONLY:
+            rows[pid]["result"] = f"gate: no filer for a new {series} page"
+            continue
         try:
-            routes.get(series, scan_page)(pid)
+            (filed_page if pid in filed else routes.get(series, scan_page))(pid)
         except Exception as e:  # one bad page is a row, not the end of the run
             rows[pid]["result"] = f"error: {type(e).__name__}: {e}"[:300]
         if args.show and rows[pid].get("result") in ("files", "filed") and pid in shown:

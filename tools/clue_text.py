@@ -1575,6 +1575,24 @@ SPACE_BEFORE_MARK = re.compile(r"(?<=[\w'\"\u2019\u201d)]) +[?!]")
 #: number, a page number.
 FURNITURE = re.compile(r"(?i)(?<![\w'])(?<!at )(?<!some )(?<!many )(?<!hard )(?<!good )(?<!bad )(?<!old )"
                        r"(?<!other )(?<!modern )times,(?=\s)|\bcrossword\b|\bno\.\s?\d{4,5}\b|\bpage\s?\d{1,3}\b")
+#: A compound the corpus's clues print closed this many times for each time hyphenated has no hyphenated form of its
+#: own: the few are slips ("other-wise" 1, "otherwise" 487).
+STRAY_HYPHEN = 100
+
+
+def line_end_hyphens(text, is_word, compound):
+    """`text`, typed off a page with its lines run together, with each word's line-end hyphen left in joined
+    ("vege-table"): where `is_word` has the whole word and the corpus's clues print it hyphenated never, or in a stray
+    case (STRAY_HYPHEN). `compound(a, b)`: (hyphenated, closed) counts. Any other hyphen stands as typed."""
+    def join(m):
+        a, b = m.groups()
+        if not is_word(a + b):
+            return m.group()
+        hyphenated, closed = compound(a, b)
+        return a + b if hyphenated * STRAY_HYPHEN <= closed else m.group()
+    return re.sub(r"(?<![\w-])([A-Za-z]{2,})-([a-z]{2,})(?![\w-])", join, text)
+
+
 #: A word's line-end hyphen left in, with the page or column number the line
 #: break let in ("look- 2119. ing", "sea- Wart seaside"). A "pre- and post-"
 #: hyphen is print.

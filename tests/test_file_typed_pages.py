@@ -7,6 +7,7 @@ import tempfile
 from pathlib import Path
 from types import SimpleNamespace
 
+import clue_text
 import file_held_copies as held
 import file_typed_pages as typed
 
@@ -340,6 +341,29 @@ def test_a_typed_count_lays_its_word_breaks():
     puzzle, why = held.typed_copy(fa, copy_, {"1-across": ("Two words", "4,5")})
     assert not why and puzzle["entries"][0]["clue"] == {"text": "Two words", "enumeration": "4,5",
                                                         "separators": [{"at": 4, "mark": ","}]}
+
+
+def test_a_line_end_hyphen_is_joined_only_where_the_compound_has_no_hyphen_of_its_own():
+    words, counts = {"cupboard", "sometimes", "snowdrop"}, {("some", "times"): (1, 300), ("snow", "drop"): (3, 4)}
+
+    def joined(text):
+        return clue_text.line_end_hyphens(text, words.__contains__, lambda a, b: counts.get((a, b), (0, 0)))
+    assert joined("A cup-board, some-times") == "A cupboard, sometimes"
+    for text in ("A snow-drop", "A blue-bottle", "Cup-board-like", "See 3-down", "A cup - board"):
+        assert joined(text) == text, text
+
+
+def test_a_filed_page_takes_only_the_clues_typed_otherwise():
+    def entry(n, text, **more):
+        return {"number": n, "direction": "across", "clue": {"text": text, "enumeration": "4"}, "solution": "ABCD", **more}
+    filed = {"entries": [entry(1, "A tea-pot, say"), entry(2, "Cut shor", annotationWithheld={}), entry(3, "A sun-dial")]}
+    new = copy.deepcopy(filed)
+    for e, text in zip(new["entries"], ("A teapot, say", "Cut short", "A sundial")):
+        e["clue"] = {"text": text, "enumeration": "4"}
+    out, changed = typed.replaced(filed, new, lambda a, b: (2, 0) if a == "tea" else (0, 0))
+    assert changed == ["2-across", "3-across"]
+    assert [e["clue"]["text"] for e in out["entries"]] == ["A tea-pot, say", "Cut short", "A sundial"]
+    assert out["entries"][1] == entry(2, "Cut short")
 
 
 def test_readers_are_the_folders():
