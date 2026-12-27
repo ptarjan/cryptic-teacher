@@ -254,14 +254,14 @@ def _causes():
         "tools/acquire_books.sh", "unread, or its text lost: only a loan reads it, and a lent book is not copied "
         "for the site; a free copy files it", False, False)
     out[("book", "not-split")] = Cause(
-        "tools/parse_penguin_book.py", "past the last puzzle the reader split: the estimate runs high, "
-        "or the splitter missed leaves", True, False)
+        "tools/parse_penguin_book.py", "no leaf of the read has this number: the splitter missed leaves, "
+        "or the printed count runs high", True, False)
     out[("book", "media-down")] = Cause(
         "tools/acquire_book.py", "report.json lives on the media disk and it is not mounted: deferred, "
         "not a missing row; reads again once Media is back", True, False)
     out[("book", "read-no-report")] = Cause(
         "tools/acquire_book.py", "book_reads.json records a read under the reader in force and no report.json "
-        "row says why this position is unfiled", True, True)
+        "can be read to say why this position is unfiled", True, True)
     # A read book's per-puzzle status (tools/grid_verdict.py verdict(), and
     # the ones acquire_book.py sets itself), for each position not filed.
     for status, owner, fix in BOOK_PUZZLE_STATUSES:
@@ -1371,12 +1371,12 @@ def books():
                 cause = "reread-due" if book_queue.text_of(ident) else "loan-only"
             elif p in rows:
                 cause = book_status(rows[p])
-            elif split and p > split:
-                cause = "not-split"
             elif report_deferred:
                 cause = "media-down"
             else:
-                cause = next(past, "read-no-report")
+                # A report with no row for a number: its split gave no leaf that number (it found too few, or a
+                # held puzzle kept a number and the leaf is reported past it).
+                cause = next(past, "not-split" if "puzzles" in report else "read-no-report")
             if cause in BOOK_ELSEWHERE:
                 continue
             led.exists.add(f"{i}:{p}")

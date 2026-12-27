@@ -165,7 +165,7 @@ media_manifest.DIR = tmp / "manifest"
 media_manifest.write(media_manifest.BOOK_TEXTS, [{"identifier": "old-text", "chars": 4, "at": 0}])
 cov.ROOT, acquire_book.DEFAULT_OUT, book_queue.READS, book_queue.TEXT_DIR = broot, out, reads, texts
 got = {(b["cause"], b["puzzles"]) for b in cov.books().result()["buckets"]}
-assert got == {("clues-only-refused", 1), ("budget-exhausted", 1), ("read-no-report", 1), ("not-split", 1),
+assert got == {("clues-only-refused", 1), ("budget-exhausted", 1), ("not-split", 2),
                ("reread-due", 5), ("loan-only", 5), ("not-lendable", 6)}, got
 # A leaf numbered past the printed count is one of the positions with no row, a missing puzzle before a copy.
 report = out / "fresh" / "report.json"
