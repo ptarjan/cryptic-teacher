@@ -47,11 +47,11 @@ for t in MAY_9[:2] + ["Crossword 152", "How to Solve the Independent Crossword",
     assert not gale_docs.inda_puzzle(t), t
 
 # A cache entry an older matcher picked a feature for is looked up again; a
-# puzzle title, or a pick by this matcher, stays.
+# puzzle title, or a feature a lookup found nothing better than, stays.
 old = gale_docs.MATCHER["INDA"] - 1
 assert gale_docs.stale("INDA", {"doc": "FQ4200621580", "title": MAY_9[0], "matcher": old})
 assert not gale_docs.stale("INDA", {"doc": "FQ4200621657", "title": "The Independent Crossword", "matcher": old})
-assert not gale_docs.stale("INDA", {"doc": "FQ4200621580", "title": MAY_9[0], "matcher": gale_docs.MATCHER["INDA"]})
+assert not gale_docs.stale("INDA", {"doc": "FQ4200621580", "title": MAY_9[0], "alone": True, "matcher": gale_docs.MATCHER["INDA"]})
 
 # The laid-out edition citing the feature is due again (gale_fetch.plan looks
 # it up and fetches over it); one citing the puzzle, or a Sunday's, is not.

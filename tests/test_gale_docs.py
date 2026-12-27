@@ -207,7 +207,7 @@ check("a Telegraph competition article an older matcher picked is stale, its num
       [gd.stale("TGRH", {"doc": "x", "title": "How to Crack the Cryptic Crossword and Win \u00a35,000", "matcher": 2}),
        gd.stale("TGRH", {"doc": "x", "title": "Crossword / 21,053", "matcher": 2}),
        gd.stale("TGRH", {"doc": "x", "title": "How to Crack the Cryptic Crossword and Win \u00a35,000",
-                         "matcher": gd.MATCHER["TGRH"]})])
+                         "alone": True, "matcher": gd.MATCHER["TGRH"]})])
 # The Sunday papers inside TGRH and INDA: their titles count as numbered, and
 # the citation names the Sunday paper on a Sunday.
 check("the Sunday Telegraph's numbered title is a numbered crossword", [True, True, False],
@@ -430,6 +430,38 @@ gd.preview_grid = lambda jpeg: False
 e = gd.lookup("INDA", inda, pv, docs=around)
 check("none with a grid: a miss that keeps the pages looked at", (gd.NO_CROSSWORD, [28, 26, 27, 29, 25, 30, 24, 23]),
       (e["why"], e["previewed"]))
+# A title that is another puzzle's or about crosswords is looked past: its page only when nothing else is found.
+check("the day's own crossword title", [True] * 9, [gd.own_title(p, t) for p, t in [
+    ("TGRH", "Today's Crossword Puzzle. No. 999"), ("TGRH", "Crossword / 21.053"), ("TGRH", "No. 12,212 across"),
+    ("TTDA", "The Timies Crossword Puzzle No. 2,669"), ("FTHA", "F. T. Crosswords Puzzle No. 3,123"),
+    ("FTHA", "Christmas Crossword Set by Cinephile"), ("STHA", "Cross-Word Puzzle No. 396"), ("STHA", "Sundaytimes Crossword No. 1882"),
+    ("LSNR", "Crossword No. 150. Latin")]])
+check("not the day's own", [False] * 9, [gd.own_title(p, t) for p, t in [
+    ("TGRH", "Children's Crossword Puzzle No. 43"), ("TGRH", "Crossword Speed"), ("TGRH", "Daily Telegraph Crossword Book"),
+    ("STHA", '"Sunday Times" Latin Cross-Word Puzzle'), ("STHA", "The Sunday Times Junior Crossword"),
+    ("TTDA", "The Times Week-End Crossword Puzzle No. 27"), ("TTDA", "Full turn-out for regional crossword final"),
+    ("FTHA", "Clyde Yard 'Crossword' Strike Talks"), ("FTHA", "Yields Rise across World")]])
+latin = {"doc": "x", "title": "A Latin Cross-Word Puzzle", "page": 9, "matcher": gd.MATCHER["STHA"]}
+check("such a pick is stale whatever its matcher, until a lookup finds nothing better", (True, False, False),
+      (gd.stale("STHA", latin), gd.stale("STHA", {**latin, "alone": True}), gd.stale("STHA", {**latin, "how": "page preview"})))
+sunday = D(1939, 3, 19)
+lv = Previews({sunday: issue([("A Latin Cross-Word Puzzle", 9, 1)] + [("News", p, 1) for p in range(1, 21)], 20)})
+near = {"STHA/1939-03-12": {"doc": "X", "title": "A Latin Cross-Word Puzzle", "page": 3},
+        "STHA/1939-03-26": {"doc": "Y", "title": "Crossword", "page": 9}}
+gd.preview_grid = lambda jpeg: jpeg in ("rec9%2F", "rec11%2F")
+e = gd.lookup("STHA", sunday, lv, docs=near)
+check("a Latin puzzle's page has a grid too: another page's is taken", (11, "page preview"), (e["page"], e["how"]))
+check("a week whose pick was not the puzzle names no page", [9], gd.near_pages("STHA", sunday, near))
+saturday = D(1930, 1, 4)
+sv = Previews({saturday: issue([("Children's Crossword Puzzle No. 43", 7, 1)] + [("News", p, 1) for p in range(1, 21)], 20)})
+gd.preview_grid = lambda jpeg: jpeg in ("rec7%2F", "rec16%2F")
+e = gd.lookup("TGRH", saturday, sv, docs={"TGRH/1930-01-03": {"doc": "X", "title": "Today's Crossword Puzzle No. 1,331", "page": 17},
+                                          "TGRH/1930-01-11": {"doc": "Y", "title": "Children's Crossword Puzzle No. 44", "page": 7}})
+check("the Telegraph's children's puzzle: the main one looked for round that week's page", (16, "page preview", ["rec17%2F", "rec16%2F"]),
+      (e["page"], e["how"], sv.looked))
+gd.preview_grid = lambda jpeg: False
+e = gd.lookup("STHA", sunday, lv, docs=near)
+check("nothing better: the contents' title after all, marked", ("A Latin Cross-Word Puzzle", 9, True), (e["title"], e["page"], e["alone"]))
 gd.preview_grid = saved_grid
 check("a Sunday Times cryptic is not looked for on its Mephisto's page", [30, 29],
       gd.preview_pages("STHA", D(1970, 6, 7), 30, {"STHA/1970-05-31": {"doc": "X", "page": 30}, "STHA/mephisto/1970-06-07": {"doc": "M", "page": 28}})[:2])

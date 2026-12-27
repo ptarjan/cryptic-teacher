@@ -400,11 +400,51 @@ def numbered(title):
     """Whether a Telegraph `title` carries its puzzle's number ("Crossword /
     21,053", "No. 12,212 across") or is the "Prize Crossword": not a
     competition article ("... Win £5,000", "Crossword Competition / 14"), or
-    its plain "Crossword", "Today's Crossword Puzzle" (TELEGRAPH_PLAIN)."""
+    its plain "Crossword", "Today's Crossword Puzzle" (TELEGRAPH_PLAIN); nor another puzzle's ("Children's Crossword
+    Puzzle No. 43")."""
+    if ANOTHER_PUZZLE.search(title):
+        return False
     return bool(TELEGRAPH_PLAIN.search(title) or ACROSS.search(title) or TELEGRAPH_SOLUTION.search(title)
                 or re.search(r"(?<![£\d,.])\d{1,2},?\d{3}(?![\d,])", title)
                 or re.search(rf"prize\s+{TELEGRAPH_CW}", title, re.IGNORECASE) or PRIZE_COMPETITION.search(title)
-                or re.search(r"[cg]ross-? ?w[oa]rd\W*no\.?\W*\d", title, re.IGNORECASE) or SUNDAY_PUZZLE.search(title))  # the Sunday's "Crossword No. 214"
+                or re.search(r"[cg]ross-? ?w[oa]rd(?:\W+puzzle)?\W*no\.?\W*\d", title, re.IGNORECASE) or SUNDAY_PUZZLE.search(title))  # the Sunday's "Crossword No. 214"
+
+
+#: Another puzzle than the day's cryptic (a children's, a Latin one, a cross-number, the Times' week-end puzzle of
+#: 1939), or a crossword book.
+ANOTHER_PUZZLE = re.compile(r"\bchild|\bjunior\b|\b(?:latin|greek|german|italian|spanish|roman|musical|numerical)\b"
+                            r"|\bcross-? ?number|\bweek-?end crossword puzzle|\bbooks?\b", re.IGNORECASE)
+#: A news story, feature or advert about crosswords, in the Times and the FT, whose puzzles' titles OCR misspells in
+#: too many ways to list ("F. T. Crossword Puzzie No. 3,123" is the puzzle).
+ABOUT_CROSSWORDS = re.compile(r"\bcross-? ?words\b(?!\W+(?:puzzle\W+)?no\b)|\bpuzzles\W*$|\bacross wor|champion|competition|copmpetition"
+                              r"|\bstrike\b|\bdispute\b|\btax law\b|\btell him\b|\baddicts?\b|\bconventions\b|\bfame\b|\bfinal\b"
+                              r"|\d(?:st|nd|rd|th) crossword", re.IGNORECASE)
+#: "Crossword / 21. 053": the Telegraph's number with OCR's separators.
+SPACED_NUMBER = re.compile(r"[cg]ross-? ?w[oa]rd\W*\d{1,2}\W{1,2}\d{3}\W*$", re.IGNORECASE)
+#: The papers whose own titles own_title tells from the rest.
+TITLED_PRODUCTS = ("TTDA", "TGRH", "FTHA", "INDA", "STHA")
+
+
+def own_title(prod, title):
+    """Whether `title` may be the day's main crossword's own, not another puzzle's (ANOTHER_PUZZLE) nor an article
+    about crosswords. A paper not in TITLED_PRODUCTS: always."""
+    title = title or ""
+    if prod not in TITLED_PRODUCTS:
+        return True
+    if ANOTHER_PUZZLE.search(title):
+        return False
+    if prod == "TGRH":
+        return numbered(title) or sunday_numbered(prod, title) or bool(SPACED_NUMBER.search(title))
+    if prod == "INDA":
+        return inda_puzzle(title)
+    if prod == "STHA":
+        return any(k.search(title) for k in STHA_RANKS) or bool(STHA_OWN.search(title))
+    return not ABOUT_CROSSWORDS.search(title)
+
+
+def own_entry(prod, e):
+    """Whether cache entry `e` names the day's crossword: its title (own_title), or a page found another way ("how")."""
+    return bool(e.get("how")) or "title" not in e or own_title(prod, e["title"])
 
 
 #: "Crossword" as Gale's OCR misreads it in the Times' own title: "Crossworld",
@@ -443,6 +483,10 @@ STHA_RANKS = (STHA_PUZZLE,
               re.compile(r"^\W*(?:the\W+)?sunday\W+times\W+[cg]ross-? ?w[oa]rd\W*$", re.IGNORECASE),
               STHA_WORD,
               re.compile(r"^\W*[cg]ross-? ?w[oa]rd\W*$", re.IGNORECASE))
+#: The Sunday Times' cryptic under a title STHA_RANKS does not know: "Cross-Word Puzzle No. 396" (1932), "Special
+#: Christmas Cross-Word Puzzle", "Prize Crossword", "The Sunday Times Cross World".
+STHA_OWN = re.compile(r"^\W*(?:(?:the|special|christmas|prize|sunday ?times)\W+)*[cg]ross-? ?wor(?:l?d|k)(?:\W+puzzle)?"
+                      r"\W*(?:no\b\W*)?(?:\d[\d,. ]*)?$", re.IGNORECASE)
 #: A title that may name the Times' crossword (TTDA's KIND).
 TIMES_KIND = re.compile(f"{CROSSWORD_OCR}|[cg]ross-? ?number", re.IGNORECASE)
 
@@ -646,8 +690,11 @@ def stale(prod, e):
     rejected, or it was cached by an older matcher, and a miss or (the
     Times) a title this one rejects or ranks below the cryptic's, or (the
     Telegraph) a title with no puzzle number, or (the Independent) a title
-    not its puzzle's own (inda_puzzle)."""
+    not its puzzle's own (inda_puzzle). Whatever the matcher, a title that is another puzzle's or an article's about
+    crosswords (own_title), once: a lookup that finds nothing better marks it "alone" (lookup)."""
     if str(e.get("doc", "")).upper() in REJECTED_DOCS:
+        return True
+    if "doc" in e and e.get("kind") not in KINDS and not e.get("alone") and not own_entry(prod, e):
         return True
     if e.get("kind") in KINDS:
         return e.get("matcher", 0) < MATCHER[e["kind"]] and "doc" not in e
@@ -812,7 +859,18 @@ def near_pages(prod, day, docs, weeks=NEAR_WEEKS):
     for w in range(1, weeks + 1):
         for sign in (-1, 1):
             e = docs.get(f"{prod}/{day + datetime.timedelta(weeks=sign * w)}")
-            if e and "doc" in e and e.get("page") not in out:
+            if e and "doc" in e and own_entry(prod, e) and e.get("page") not in out:
+                out.append(e["page"])
+    return out
+
+
+def week_pages(prod, day, docs):
+    """The pages the found issues of the days round `day` had their crossword on, Sundays not, nearest first."""
+    out = []
+    for k in range(1, 7):
+        for d in (day - datetime.timedelta(days=k), day + datetime.timedelta(days=k)):
+            e = docs.get(f"{prod}/{d}") if d.weekday() != 6 else None
+            if e and "doc" in e and own_entry(prod, e) and e.get("page") not in out:
                 out.append(e["page"])
     return out
 
@@ -927,7 +985,8 @@ def page_guess(prod, day, dvis, docs=None):
 
 
 #: The papers whose unlisted crossword is looked for on previews of its likely pages, and how many an issue. The
-#: Telegraph's weekdays go by page_guess, whose pages are downloaded and checked.
+#: Telegraph's weekdays go by page_guess, whose pages are downloaded and checked, unless the contents name another
+#: puzzle (lookup's "alone").
 PREVIEW_PRODUCTS = ("FTHA", "INDA", "STHA", "TGRH", "LSNR", "TTDA")
 #: The kinds of row previewed too: a barred grid passes the same check (6 of 6 Listener pages of 1937-80, 2026-12-26).
 #: Not the Sunday Times' Mephisto: none on the previews of 6 of its 301 unlisted dates (1957-2000).
@@ -949,23 +1008,28 @@ def preview_pages(prod, day, last, docs, kind=None):
     (near_pages), then those round them, nearest first. Not the page known for the paper's other puzzle that day (a
     OTHER_PUZZLES row's main cryptic, and the other way about)."""
     row = f"{prod}/{kind}" if kind else prod
-    near = near_pages(row, day, docs) or near_pages(row, day, docs, 52)
+    if prod == "TGRH" and day.weekday() != 6:
+        # Its page moved from day to day: these name it, first 12, on all but 1% of 4,120 known dates of 1930-49.
+        near = list(dict.fromkeys(near_pages(row, day, docs)[:3] + week_pages(prod, day, docs)))
+    else:
+        near = near_pages(row, day, docs) or near_pages(row, day, docs, 52)
     others = [f"{prod}/{day}"] if kind else [f"{p}/{k}/{day}" for p, k in OTHER_PUZZLES if p == prod]
     taken = {(docs.get(k) or {}).get("page") for k in others}
     pages = near + [p + sign * k for k in range(1, NEIGHBOURS + 1) for p in near for sign in (-1, 1)]
     return [p for p in dict.fromkeys(pages) if 0 < p <= last and p not in taken][:PREVIEWS]
 
 
-def preview_entry(prod, day, dvis, gale, docs=None, kind=None, grid=None):
+def preview_entry(prod, day, dvis, gale, docs=None, kind=None, grid=None, skip=None):
     """(the entry of the first likely page whose preview shows a grid or None, the pages looked at) of the issues
-    `dvis`, whose contents and text name no crossword. `grid`: whether JPEG bytes show one."""
+    `dvis`, whose contents and text name no crossword. `grid`: whether JPEG bytes show one. Page `skip` is not
+    looked at: another puzzle's grid is on it (lookup's "alone")."""
     docs, grid, seen = load() if docs is None else docs, grid or preview_grid, []
     for dvi in dvis:
         by_page = {int(p["pageNumber"]): p["mediaRecordId"] for p in dvi.get("pageDocuments") or ()}
         arts = [a for a in articles(dvi["originalDocument"].get("articleTableOfContents"))
                 if str(a["docId"]).upper() not in REJECTED_DOCS]
         for page in preview_pages(prod, day, max(by_page, default=0), docs, kind) if arts else ():
-            if page not in by_page:
+            if page not in by_page or page == skip:
                 continue
             seen.append(page)
             if grid(gale.preview(prod, by_page[page])):
@@ -1023,11 +1087,12 @@ NO_CROSSWORD = "no crossword in the issue's contents"
 def lookup(prod, day, gale, number=None, kind=None, docs=None):
     """The entry for `day`, or {"why": ...} when Gale has no such crossword.
     `kind` LISTENER_KIND: the Saturday Times' Listener article, JUMBO_KIND:
-    its Jumbo cryptic, the entry marked with that kind."""
+    its Jumbo cryptic, the entry marked with that kind. A contents title that is not the puzzle's own (own_title) is
+    taken only when no other title, text or page is found, marked "alone"."""
     issues = gale.issues(prod, day)
     if not issues:
         return {"why": "Gale has no issue that day"}
-    titles, dvis = [], []
+    titles, dvis, alone = [], [], None
     for i in issues:
         dvi = gale.issue(prod, i)
         dvis.append(dvi)
@@ -1036,20 +1101,28 @@ def lookup(prod, day, gale, number=None, kind=None, docs=None):
             e = e and {**e, "kind": kind}
         else:
             e = entry(prod, dvi, number, sunday=day.weekday() == 6, day=day)
+            if e and number is None and not own_entry(prod, e):
+                own = next((o for o in e.get("others") or () if own_entry(prod, o)), None)
+                alone = alone or {**e, "alone": True}
+                e = own
         if e:
             return e
         titles += [a["docTitle"] for a in articles(dvi["originalDocument"].get("articleTableOfContents"))]
-    seen = {}
+    seen, look = {}, previewed(prod, day, kind) or bool(alone) and prod in PREVIEW_PRODUCTS
     if kind not in KINDS:
         e = text_entry(prod, day, dvis, gale, docs) or (
-            None if previewed(prod, day) else page_guess(prod, day, dvis, docs))
+            None if look else page_guess(prod, day, dvis, docs))
         if e:
             return e
-    if previewed(prod, day, kind):
-        e, pages = preview_entry(prod, day, dvis, gale, docs, kind)
+    if look:
+        e, pages = preview_entry(prod, day, dvis, gale, docs, kind, skip=alone and alone["page"])
         if e:
             return e
+        if alone:
+            return {**alone, "previewed": pages}
         seen = {"previewed": pages}
+    if alone:
+        return alone
     if kind == JUMBO_SOLUTION_KIND and day < SOLUTION_WINDOW_END:
         e = jumbo_solution_window(prod, day, gale)
         if e:
