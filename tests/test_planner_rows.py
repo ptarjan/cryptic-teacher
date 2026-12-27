@@ -135,5 +135,184 @@ def best_effort_self_test():
             os.environ["CT_DEADLINE"] = saved
 
 
+def deadline(at):
+    """CT_DEADLINE set to `at` (None: none), and what puts it back."""
+    was = os.environ.pop("CT_DEADLINE", None)
+    if at is not None:
+        os.environ["CT_DEADLINE"] = str(at)
+
+    def back():
+        os.environ.pop("CT_DEADLINE", None)
+        if was is not None:
+            os.environ["CT_DEADLINE"] = was
+    return back
+
+
+def out_of_time_self_test():
+    """fresh_rows() past its deadline keeps what it read, and says what it did not: the next pass reads those alone. A
+    re-plan killed part way used to begin the same 470 files again, each time (12-27)."""
+    import subprocess
+    import tempfile
+    import budget
+    real, back = pp.READ_PART, deadline(0)
+    with tempfile.TemporaryDirectory() as d:
+        d = Path(d)
+        (d / "puzzles" / "quiptic" / "2001").mkdir(parents=True)
+        for n in range(1, 6):
+            (d / "puzzles" / "quiptic" / "2001" / f"quiptic-{n}.json").write_text("{}")
+        index, state, read = d / "puzzles" / "index.json", d / "state.json", []
+        index.write_text("{}")
+        os.utime(index, (1000, 1000))
+        for args in (["init", "-q"], ["add", "-A"], ["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "one"]):
+            subprocess.run(["git", "-C", str(d), *args], check=True, capture_output=True)
+        rows = [_row(f"quiptic-{n}", "2001-01-01") for n in range(1, 6)]
+
+        def row_of(f):
+            read.append(Path(f).stem)
+            return _row(Path(f).stem, "2001-01-01", annotated=True)
+
+        def one_pass(**kw):
+            read.clear()
+            try:
+                got = pp.fresh_rows(rows, index, None, row_of, state, **kw)
+            except budget.Stopped:
+                return "stopped", len(read)
+            return sum(r["annotated"] for r in got), len(got), len(read)
+        pp.READ_PART = 2
+        try:
+            unread = set()
+            first, on_record = one_pass(unread=unread), pp.rows_on_record(rows, index, state)
+            if wrong(first != (2, 5, 2) or unread != {"quiptic-3", "quiptic-4", "quiptic-5"}):
+                print(f"FAIL fresh_rows out of time: {first}, unread {sorted(unread)} (want 2 of 5 read, the other 3 named)",
+                      file=sys.stderr)
+            if wrong(sum(r["annotated"] for r in on_record) != 2 or len(on_record) != 5):
+                print(f"FAIL rows_on_record: {on_record} (want the 2 rows read, and the index's 3)", file=sys.stderr)
+            if wrong(one_pass() != ("stopped", 2)):
+                print("FAIL fresh_rows out of time, its caller not told of unread rows: it must stop", file=sys.stderr)
+            if wrong((last := one_pass(unread=set())) != (5, 5, 1)):
+                print(f"FAIL fresh_rows' third pass: {last} (want the 1 file left read, all 5 rows new)", file=sys.stderr)
+        finally:
+            pp.READ_PART = real
+            back()
+
+
+def in_time_self_test():
+    """A plan that met its deadline is no success with nothing in it: `1,831 ids in went missing` (12-27)."""
+    import budget
+
+    def stopped():
+        raise budget.Stopped(budget.STOP_RC)
+    got = [pp.in_time(stopped), pp.in_time(lambda: 0), pp.in_time(lambda: 4)]
+    if wrong(got != [75, 0, 4]):
+        print(f"FAIL in_time = {got} (want 75 for one out of time, else the command's own)", file=sys.stderr)
+
+
+def replan_self_test():
+    """replan(): whatever runs out of time or fails, the queue gets an order with each of its ids, and one stopped at any
+    step has left one."""
+    import contextlib
+    import io
+    import tempfile
+    import budget
+    import burn_pool
+    import failed_inputs
+    import index_store
+    given = [f"quiptic-{n}" for n in range(1, 7)]
+    rows = [_row(i, f"2001-01-0{n}") for n, i in enumerate([*given, "quiptic-8", "quiptic-9"], 1)]
+
+    class Killed(BaseException):
+        pass
+
+    def stops(*a, **k):
+        raise budget.Stopped(budget.STOP_RC)
+
+    def breaks(*a, **k):
+        raise ValueError("a ledger that does not read")
+
+    def killed(*a, **k):
+        raise Killed
+
+    def late(rows, unread):
+        unread.add("quiptic-9")
+        return rows
+    plain = {"rows_on_record": lambda r: r, "fresh_rows": lambda r, unread: r, "rejudged": lambda r: r,
+             "plan_backlog": lambda a, s, r, known: (["quiptic-1", "quiptic-8", "quiptic-9"], []),
+             "leaving": lambda ids, pins, r: ["quiptic-2"], "prune_redo_list": lambda: None, "reread_pending": set,
+             "requested": lambda r: ["quiptic-3"], "small_series": list, "finish_off_series": list}
+    ledgers = {"skipped_all": lambda data: {"annotate": [], "solve": []}, "load": dict, "last_skipped": set}
+    was = [(m, n, getattr(m, n)) for m, names in ((pp, plain), (failed_inputs, ledgers), (index_store, ["listed_rows"]))
+           for n in names]
+
+    def run(held=True, **stubs):
+        """(its status, the reason burn_pool would not take its order, the queue after it)"""
+        for m, names in ((pp, plain), (failed_inputs, ledgers), (index_store, {"listed_rows": lambda path: rows})):
+            for n, stub in names.items():
+                setattr(m, n, stubs.get(n, stub))
+        with tempfile.TemporaryDirectory() as d:
+            f = {n: Path(d) / f"p.{n}" for n in ("in", "held", "early", "out", "new", "wait")}
+            f["in"].write_text("\n".join(given))
+            if held:
+                f["held"].write_text("\n".join(given))
+            try:
+                with contextlib.redirect_stderr(io.StringIO()):
+                    rc = pp.in_time(lambda: pp.replan(f"{d}/p", ["quiptic-5"]))
+            except Killed:
+                rc = "killed"
+            ids = {n: burn_pool.ids(p) for n, p in f.items()}
+        out = ids["out"] if rc == 0 else ids["early"]   # as pool_replan takes them
+        return rc, burn_pool.mismatch(ids["in"], out, "0"), burn_pool.merge_plan(given, out, ids["wait"], ids["new"])
+    all_in, whole = sorted(given), sorted({*given, "quiptic-8", "quiptic-9"} - {"quiptic-2"})
+    back = deadline(time.time() + 100)
+    try:
+        for label, stubs, want_rc, want in (
+                ("with nothing amiss", {}, 0, whole),
+                ("at a start, the backlog just read", {"held": False}, 0, sorted({*given} - {"quiptic-2"})),
+                ("a changed puzzle not read in time", {"fresh_rows": late}, 0, sorted({*whole} - {"quiptic-9"})),
+                ("a backlog out of time", {"plan_backlog": stops}, 0, sorted({*given} - {"quiptic-2"})),
+                ("a backlog that breaks", {"plan_backlog": breaks}, 0, sorted({*given} - {"quiptic-2"})),
+                ("a failure ledger that breaks", {"skipped_all": breaks}, 0, sorted({*given} - {"quiptic-2"})),
+                ("changed puzzles that break", {"fresh_rows": breaks}, 0, sorted({*given} - {"quiptic-2"})),
+                ("the leavers out of time", {"leaving": stops}, 0, sorted({*whole, "quiptic-2"})),
+                ("stopped while it reads the changed puzzles", {"fresh_rows": killed}, "killed", all_in),
+                ("stopped in the backlog", {"plan_backlog": killed}, "killed", all_in),
+                ("stopped as it orders", {"reread_pending": killed}, "killed", all_in)):
+            rc, why, queue = run(**stubs)
+            if wrong(rc != want_rc or why or sorted(queue) != want or queue[:2] != ["quiptic-5", "quiptic-3"]):
+                print(f"FAIL replan, {label}: status {rc}, not taken for '{why}', queue {queue} (want {want}, the cut-off "
+                      "quiptic-5 and the hand request quiptic-3 first)", file=sys.stderr)
+    finally:
+        back()
+        for m, n, real in was:
+            setattr(m, n, real)
+
+
+def corpus_passes_self_test():
+    """order_queue() reads the corpus for /showcase/ and the cover only where they change what is next."""
+    import contextlib
+    import io
+    asked, few = [], pp.FEW
+    was = {n: getattr(pp, n) for n in ("showcase_wanted", "requested", "small_series", "finish_off_series")}
+    rows = [_row(f"quiptic-{n}", f"2001-01-{n:02}") for n in range(1, 13)]
+    given = [r["id"] for r in rows]
+    import indicator_cover
+    plan = indicator_cover.plan
+    try:
+        pp.showcase_wanted = lambda: asked.append("showcase") or set()
+        indicator_cover.plan = lambda queue, pinned: asked.append("cover") or (indicator_cover.order(queue, {}, {}, pinned)[0], [], {})
+        pp.small_series = pp.finish_off_series = list
+        pp.FEW = 4
+        for first, want in ((1, ["showcase", "cover"]), (4, []), (9, [])):
+            asked.clear()
+            pp.requested = lambda rows, n=first: given[:n]
+            with contextlib.redirect_stderr(io.StringIO()):
+                got = pp.order_queue(given, [], rows)
+            if wrong(asked != want or sorted(got) != sorted(given)):
+                print(f"FAIL order_queue with {first} of 12 ahead of the showcase: asked {asked} (want {want}), {got}", file=sys.stderr)
+    finally:
+        pp.FEW, indicator_cover.plan = few, plan
+        for n, real in was.items():
+            setattr(pp, n, real)
+
+
 if __name__ == "__main__":
     sys.exit(report("planner rows", globals()))

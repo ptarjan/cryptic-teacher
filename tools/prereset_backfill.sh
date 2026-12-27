@@ -882,6 +882,7 @@ POOL_LAND_HOLD=0         # 1 while the tree waits to move: no landing starts
 POOL_LANDER=""           # in a landing: the id its run goes by
 POOL_NEW_WORK=0          # 1 when new work landed and the tree waits to move for it
 POOL_REPLANNED_US=0      # when the queue was last re-read and re-ordered
+POOL_REPLAN_CUT=0        # 1 when the last re-plan was cut short for a reload and is due again
 POOL_REPLAN_DUE=0        # 1 after a reload that moved what decides the order (pool_plan_due): due again sooner
 POOL_PLAN_KEY=""         # pool_plan_key of the last order taken
 POOL_REPLAN_MIN_SECS="${POOL_REPLAN_MIN_SECS:-600}"  # but not within this long of the last start
@@ -1517,13 +1518,12 @@ pool_plan_due() { [ "$(pool_plan_key)" = "$POOL_PLAN_KEY" ] || POOL_REPLAN_DUE=1
 POOL_PLAN_SECS="${POOL_PLAN_SECS:-600}"
 POOL_PLAN_POLL="${POOL_PLAN_POLL:-1}"
 pool_replan() {
-  local f pid id t0 waited p why planner_s key
-  local -A held=()
+  local f pid t0 waited p why planner_s key cut=0
   local merged=()
   f=$(mktemp "${TMPDIR:-/tmp}/ct-prereset-plan.XXXXXX") || return
   POOL_LAND_HOLD=0  # the tree moves once this is over: what finishes meanwhile is landed
-  # A USR1 waits (reload_due) for the plan to end: an exec now would orphan the planner, and a plan
-  # killed for a reload is minutes of CPU thrown away and begun again.
+  # An exec under a planner would orphan it, so a USR1 is seen to once the plan is over (reload_due), and the plan
+  # is over as soon as one is asked: the order it has by then is taken (below). What it read is kept for the next.
   POOL_PLAN_BUSY=1
   key=$(pool_plan_key)  # of the tree the planner reads: it does not move until the plan is over
   printf '%s\n' "${queue[@]:$at}" >"$f.in"
@@ -1537,60 +1537,26 @@ pool_replan() {
     # stored rows rather than starting again.
     export CT_DEADLINE=$(( t0 / 1000000 + POOL_PLAN_SECS * 7 / 10 ))
     export CT_ROW_TIMES=1  # each row cache says how many rows it held and made (tools/row_cache.py)
+    unset UNIT_MORE
     # The kill below is only looked at between this shell's loop turns, and a
     # turn can take minutes (a launch that waits out memory pressure). So the
-    # planner's own python calls carry a hard timeout of what is left of the
-    # budget, whatever this shell is doing; a timed-out planner exits 124 and its
-    # output is discarded.
-    plan_left() { local n=$(( POOL_PLAN_SECS - (${EPOCHREALTIME/[.,]/} - t0) / 1000000 )); echo $(( n > 1 ? n : 1 )); }
-    unset UNIT_MORE
-    # Seconds of each stage, said at the end: a re-plan over its limit then names the one that took it.
-    local stages="" stage_us=$t0
-    plan_stage() {
-      local now=${EPOCHREALTIME/[.,]/}
-      stages+="${stages:+, }$1 $(( (now - stage_us) / 1000000 ))s"; stage_us=$now
-    }
+    # planner carries a hard timeout of its own, whatever this shell is doing.
+    # It says how long each of its stages took, and leaves an order to take early on (prereset_plan.replan).
     # A run lasts days: the backlog is read again, so a puzzle filed or made
     # eligible since the run started joins the queue. An id still queued or in
     # flight is not added again. One this run already finished is, when the
-    # backlog holds it again: --backlog reads every file written since the
+    # backlog holds it again: the planner reads every file written since the
     # index (prereset_plan.fresh_rows), so a puzzle annotated here reads as
     # annotated and a failed one stays out through the ledger, until its
-    # puzzle is repaired.
+    # puzzle is repaired. Queued ids still waiting on a solution reread leave the queue
+    # (they come back through the backlog once their edition is read); the lockout's
+    # requeued/resumed runs and the hand requests stay.
     if [ "$POOL_PLANNED" = 1 ]; then
-      for id in "${queue[@]:$at}" "${POOL_RUNS[@]}" $(cat "$RUNS"/*.bag 2>/dev/null) $(cloud_ids) ${POOL_WAITING[@]+"${POOL_WAITING[@]}"}; do held[$id]=1; done
-      mapfile -t blocked < <(python3 tools/failed_inputs.py skipped annotate solve)
-      plan_stage "failures on record"
-      # Half of what is left at most: a slow backlog costs this re-plan its new ids, never the order.
-      printf '%s\n' "${!held[@]}" >"$f.held"
-      CT_PLAN_QUEUED="$f.held" CT_PLAN_HELD="$f.why" timeout -k 5 $(( $(plan_left) / 2 + 1 )) python3 tools/prereset_plan.py --backlog \
-        "${blocked[0]:-}" "${blocked[1]:-}" >"$f.back" 2>/dev/null
-      why=$?
-      [ "$why" = 0 ] || echo "re-plan: the backlog read exited $why, so no new id joins this time" >&2
-      # Every unhinted puzzle it left out, by the reason (prereset_plan.left_out).
-      [ ! -s "$f.why" ] || cat "$f.why" >&2
-      for id in $(cat "$f.back"); do
-        [ -n "${held[$id]:-}" ] || { held[$id]=1; echo "$id"; }
-      done >"$f.new"
-      cat "$f.new" >>"$f.in"
-      plan_stage backlog
+      # shellcheck disable=SC2046 # lists of ids
+      printf '%s\n' "${queue[@]:$at}" "${POOL_RUNS[@]}" $(cat "$RUNS"/*.bag 2>/dev/null) $(cloud_ids) ${POOL_WAITING[@]+"${POOL_WAITING[@]}"} >"$f.held"
     fi
-    # Queued ids still waiting on a solution reread leave the queue here (they come back through --backlog once
-    # their edition is read); the lockout's requeued/resumed runs and the hand requests stay. If the check fails,
-    # nothing is dropped and the queue keeps what it had.
-    if timeout -k 5 "$(plan_left)" python3 tools/prereset_plan.py --waiting "$requeued$resumed" <"$f.in" >"$f.wait" 2>/dev/null; then
-      grep -vxFf "$f.wait" "$f.in" >"$f.in2" || true
-      [ -s "$f.wait" ] && mv "$f.in2" "$f.in"
-    else
-      : >"$f.wait"
-    fi
-    rm -f "$f.in2"
-    plan_stage "waiting on a reread"
-    CT_PLAN_EARLY="$f.early" timeout -k 5 "$(plan_left)" \
-      python3 tools/prereset_plan.py --cover-first "$requeued$resumed" <"$f.in" >"$f.out"
+    timeout -k 5 "$POOL_PLAN_SECS" python3 tools/prereset_plan.py --replan "$f" "$requeued$resumed"
     echo "$?" >"$f.rc"
-    plan_stage order
-    echo "re-plan stages: $stages" >&2
     # The planner's own time, apart from what this shell did while it ran.
     echo $(( (${EPOCHREALTIME/[.,]/} - t0) / 1000000 )) >"$f.secs"
     touch "$f.done"
@@ -1602,7 +1568,13 @@ pool_replan() {
     waited=$(( (${EPOCHREALTIME/[.,]/} - t0) / 1000000 ))
     if [ "$waited" -ge "$POOL_PLAN_SECS" ]; then
       pool_kill_tree "$pid"
-      echo "--- re-plan still running after ${waited}s: stopped, the queue keeps its order ---"
+      echo "--- re-plan still running after ${waited}s: stopped ---"
+      break
+    fi
+    if pool_plan_cut "$waited"; then
+      pool_kill_tree "$pid"
+      cut=1
+      echo "--- a reload is asked: the re-plan is stopped after ${waited}s, and made again on the new code ---"
       break
     fi
     cloud_tick 0
@@ -1610,17 +1582,24 @@ pool_replan() {
     # Not past the budget: the turn must come back round to the check above. Nor past an order that
     # is ready: the pool launches off the old one until it is taken.
     while [ ! -e "$f.done" ] && [ $(( (${EPOCHREALTIME/[.,]/} - t0) / 1000000 )) -lt "$POOL_PLAN_SECS" ] &&
-          p=$(pool_finished) && [ -n "$p" ]; do pool_reap; done
+          ! pool_plan_cut $(( (${EPOCHREALTIME/[.,]/} - t0) / 1000000 )) && p=$(pool_finished) && [ -n "$p" ]; do pool_reap; done
     sleep "$POOL_PLAN_POLL"
   done
   wait "$pid" 2>/dev/null
-  # A planner stopped at its limit, here or by its own timeout, may have worked the order out
-  # already, all but the indicator cover (prereset_plan._early): that order is taken.
+  # A planner that did not end, stopped here or by its own timeout, has most often left an order of the queue as it was
+  # given (prereset_plan.replan writes it first): that order is taken.
   if [ -s "$f.early" ] && [ "$(cat "$f.rc" 2>/dev/null)" != 0 ]; then
     mv "$f.early" "$f.out"
     echo 0 >"$f.rc"
     touch "$f.done"
-    echo "--- the planner was stopped: its order from before the indicator cover is taken ---"
+    echo "--- the planner did not end: the order it made first is taken ---"
+  fi
+  # A plan cut for a reload is due again at the next checkpoint, and that one has the time between two reloads. Cut
+  # twice running, the next waits its turn.
+  if [ "$cut" = 1 ] && [ "$POOL_REPLAN_CUT" = 0 ]; then
+    POOL_REPLANNED_US=0 POOL_REPLAN_CUT=1
+  else
+    POOL_REPLAN_CUT=0
   fi
   if [ -e "$f.done" ]; then
     # The order is of the queue as it was when the planner began (tools/burn_pool.py): runs started since came off its
@@ -1645,8 +1624,15 @@ pool_replan() {
     fi
     CLOUD_ASK_US=0   # whose the new ones are, a hand request among them, is asked at once
   fi
-  rm -f "$f" "$f.in" "$f.wait" "$f.new" "$f.out" "$f.done" "$f.rc" "$f.secs" "$f.back" "$f.held" "$f.why" "$f.early" "$f.early.tmp" "$f".{queue,going,merged}
+  rm -f "$f" "$f.in" "$f.wait" "$f.new" "$f.out" "$f.done" "$f.rc" "$f.secs" "$f.held" "$f.early" "$f".*.tmp "$f".{queue,going,merged}
   POOL_PLAN_BUSY=""
+}
+# Whether the re-plan, $1 seconds under way, makes room for a reload that is asked: once it has left an order to take,
+# or after POOL_PLAN_GRACE seconds without one. An order already whole is not cut.
+POOL_PLAN_GRACE="${POOL_PLAN_GRACE:-30}"
+pool_plan_cut() {   # f: pool_replan's own
+  [ "$RELOAD_ASKED" = 1 ] && [ "$POOL_HOLD" = 0 ] && [ ! -e "$f.done" ] &&
+    { [ -s "$f.early" ] || [ "$1" -ge "$POOL_PLAN_GRACE" ]; }
 }
 # The held ids leave the queue in one go when the hold or its release list changes: held ids left
 # in the queue (thousands, under the cold hold) are skipped by the launch one at a time until the
@@ -2303,7 +2289,7 @@ SHELL_SUM=$(shell_sum)
 # The state the main sequence and run_pool carry across the exec.
 REEXEC_VARS=(queue at requeued resumed WAVE_FAILED_IDS WAVE_WHAT POOL_TMPL
   POOL_REORDER POOL_PLANNED POOL_RUNS POOL_SOLVING POOL_CLOUD POOL_ENDED POOL_RUN_US POOL_MARK_US POOL_STARTED_US
-  POOL_SYNCED_US SYNC_OK_US POOL_LAUNCHED_US POOL_DONE POOL_REPLANNED_US POOL_PLAN_KEY POOL_BEFORE POOL_FOOT_SHORT POOL_FOOT_HAND wide WIDE_PACE
+  POOL_SYNCED_US SYNC_OK_US POOL_LAUNCHED_US POOL_DONE POOL_REPLANNED_US POOL_REPLAN_CUT POOL_PLAN_KEY POOL_BEFORE POOL_FOOT_SHORT POOL_FOOT_HAND wide WIDE_PACE
   resets_in RESET_AT STOP_AT POOL_PHASE fields field_i burn_stopped
   SHAPE_RULE_OF SHAPE_SWEPT ROUND_LAUNCHED BURN_ROUND annotate_stopped POOL_WAITING
   CLOUD_PICKING CLOUD_PICK_PID CLOUD_SKIPPED CLOUD_GATE CLOUD_HOME CLOUD_BACK CLOUD_SAID

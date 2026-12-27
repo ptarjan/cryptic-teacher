@@ -944,7 +944,11 @@ times as long. So:
   minutes at most, and read only what is still missing. An index row's making writes
   the puzzle's shim: a share carries the shims that changed, and a shim
   that did not is not written again (`index_build.index_row`).
-  The burn's re-plan has minutes and shares them, so its rows
+  The burn's re-plan is one process (`prereset_plan.replan`) that writes
+  an order of the queue first, off the rows on record, and works the rest
+  out after: stopped at any moment, by its limit or by a reload, it has
+  left an order with every id, and the rows it read are kept for the next.
+  It has minutes and shares them, so its rows
   (`tools/plan_rows.py`: the showcase's facts and the indicator cover's
   phrases, one read a file) are off the raw file and keyed on no view and
   no data file: a lexicon is looked up after the rows are read.

@@ -167,6 +167,18 @@ def clues_only_self_test():
                 got = [pp.held_copies(records, index, kept), pp.held_copies(records, index, kept)]
                 blobs["times-1"] = "sha2"
                 got.append(pp.held_copies(records, index, kept))
+                # With each record's stat known, one that is a copy still is not opened (copies_on_record).
+                looked = list(asked)
+                stats = {"book-1": [1, 1], "book-2": [2, 2]}
+                pp.held_copies(records, index, kept, stats=stats)
+                known = [pp.copies_on_record(stats, index, kept), pp.copies_on_record({"book-1": [9, 1]}, index, kept)]
+                pp.held_copies(records[1:], index, kept, stats=stats)   # the other's entry stays
+                known.append(pp.copies_on_record(stats, index, kept))
+                blobs["times-1"] = "sha3"
+                known.append(pp.copies_on_record(stats, index, kept))
+                asked[:] = looked
+                if wrong(known != [{"book-1"}, set(), {"book-1"}, set()]):
+                    print(f"FAIL copies_on_record = {known} (want book-1 while neither side has changed)", file=sys.stderr)
             finally:
                 clues_only.copy_of = real_copy
             if wrong(got != [{"book-1"}] * 3 or asked != ["book-1", "book-2", "book-2", "book-1", "book-2"]):

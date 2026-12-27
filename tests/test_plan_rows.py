@@ -184,7 +184,7 @@ code_reach.text_key = key
 
 # --- a planner killed while it reads the corpus has left an order ---
 index_rows = [{"id": f"cryptic-{n}", "series": "cryptic", "date": f"2020-01-{n:02}", "hasSolutions": True}
-              for n in range(1, 6)]
+              for n in range(1, 9)]
 early, given = tmp / "early", [r["id"] for r in index_rows]
 stubs = {"index_rows": lambda *a: index_rows, "fresh_rows": lambda rows: rows, "clues_only_rows": lambda *a, **k: [],
          "small_series": list, "finish_off_series": list, "tagged_puzzles": dict, "tried_before": set,
@@ -210,7 +210,7 @@ try:
     with contextlib.redirect_stdout(said):   # a short queue: neither pass over the corpus is made
         prereset_plan.cover_first(["cryptic-1"])
     check("a short queue is ordered off the index alone", sorted(said.getvalue().split()), sorted(given))
-    prereset_plan.FEW = 0
+    prereset_plan.FEW = 3   # two go first, and six are left to order
     sys.stdin = io.StringIO("\n".join(given))
     prereset_plan.cover_first(["cryptic-1"])
     left = None

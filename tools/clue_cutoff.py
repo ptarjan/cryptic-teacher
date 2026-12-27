@@ -376,8 +376,11 @@ def gate(pids, read=None, log=None):
             paths = {pid: puzzle_paths.find_listed(pid) for pid in pids if pid not in held}
             have = sorted({p for p in paths.values() if p is not None})
             rows = {}
-            for i in range(0, len(have), 2000):  # chunked: bounds cached_map's memory
-                part = have[i:i + 2000]
+            # Chunked: bounds cached_map's memory. A re-plan's couple of thousand go by parts so small that each asks for
+            # its own rows, not for all its map has stored and every name in git's index (300 MB, 12-27).
+            size = row_cache.FEW if len(have) <= 2000 else 2000
+            for i in range(0, len(have), size):
+                part = have[i:i + size]
                 rows.update(zip(part, row_cache.cached_map("clue_cutoff", puzzle_row, part, deps=_blog_stamp)))
         for pid in pids:
             if pid in held:

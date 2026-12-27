@@ -67,7 +67,7 @@ ROUND_LAUNCHED=0           # pool_launch counts into it; the script sets it at t
 NAP_SAID=0 SHAPE_SWEPT=0 BURN_ROUND=1 annotate_stopped=0   # the script sets these at top level; run_pool and REEXEC_VARS read them
 ledger_tick() { :; }        # the sync's cost-ledger tick; run_pool calls it
 for fn in queue_save pool_what bag_rule pool_live pool_mark pool_launch pool_reap pool_drain pool_interval_start pool_checkpoint run_pool \
-          pool_replan pool_plan_key pool_plan_due pool_kill_tree pool_topup pool_topup_room weekly_read pool_finished pool_lane_free pool_adopted_done \
+          pool_replan pool_plan_cut pool_plan_key pool_plan_due pool_kill_tree pool_topup pool_topup_room weekly_read pool_finished pool_lane_free pool_adopted_done \
           pool_forget pool_held_tick pool_checks_of pool_path pool_refused pool_refuse \
           pool_session pool_over pool_rc pool_turn_limited pool_land pool_land_job pool_landed pool_sync_due commit_puzzle \
           needs_solve solve_applied pool_apply_fill pool_fill_kept resumed_first reload_due pool_ask_looks pool_nap \
@@ -229,7 +229,13 @@ python3() {
     tools/weekly_usage.py) echo "${METER_PCT:-10}" ;;
     tools/prereset_plan.py)
       case "$2" in
-        --cover-first) echo "replan deadline=${CT_DEADLINE:-} now=$(date +%s)" >>"$EVENTS"
+        --replan) local f=$3 id
+          if [ -e "$f.held" ] && [ -n "${BACKLOG_FN:-}" ]; then
+            for id in $("$BACKLOG_FN"); do grep -qxF "$id" "$f.held" || echo "$id"; done >"$f.new"
+          fi
+          python3 tools/prereset_plan.py --waiting <"$f.in" >"$f.wait"
+          cat "$f.in" "$f.new" | grep -vxFf "$f.wait" >"$f.in2"; mv "$f.in2" "$f.in"
+          echo "replan deadline=${CT_DEADLINE:-} now=$(date +%s)" >>"$EVENTS"
           # PLAN_UNTIL_START: a slow re-plan, slow by an event: once runs are under
           # way it works until the pool has started one more, or has none left to
           # start (the first re-plan comes before any width is read and answers at
@@ -247,10 +253,10 @@ python3() {
           # sleep is for a length no run waits out, so the verdict never rests on
           # how long it lasts: only the pool's own stop ends it.
           [ -z "${PLAN_HANG:-}" ] || ! grep -q '^start ' "$EVENTS" || sleep "$PLAN_HANG"
-          # PLAN_EARLY: once a run is under way the planner has its order (here reversed) but for the
-          # cover, hands it over as prereset_plan._early does, and hangs.
+          # PLAN_EARLY: once a run is under way the planner has its first order (here reversed), hands it
+          # over as prereset_plan.replan does, and hangs.
           if [ -n "${PLAN_EARLY:-}" ] && grep -q '^start ' "$EVENTS"; then
-            tac >"$CT_PLAN_EARLY"; : >"$tree/plan-early"; sleep "$PLAN_EARLY"
+            tac "$f.in" >"$f.early"; : >"$tree/plan-early"; sleep "$PLAN_EARLY"
           fi
           # PLAN_UNTIL_REFILL: a re-plan with runs under way works until the pool
           # has started a run after FAIL_ID failed, so that failure is reaped,
@@ -261,12 +267,11 @@ python3() {
                                         END { exit !s }' "$EVENTS"; do sleep 0.05; done
           fi
           case "${PLAN_REVERSE:-}" in
-            '') cat ;;
-            dedup) tac | awk '!seen[$0]++' ;;   # each id once, as the planner lists them
-            drop) tac | sed 1d ;;               # an id lost: the order is not taken
-            *) tac ;;
-          esac ;;
-        --backlog) [ -z "${BACKLOG_FN:-}" ] || "$BACKLOG_FN" ;;
+            '') cat "$f.in" ;;
+            dedup) tac "$f.in" | awk '!seen[$0]++' ;;   # each id once, as the planner lists them
+            drop) tac "$f.in" | sed 1d ;;               # an id lost: the order is not taken
+            *) tac "$f.in" ;;
+          esac >"$f.out" ;;
         # the hold: HELD_IDS are the ids the burn starts no cold solve of (ids on stdin, those held printed)
         --waiting) local hid; while read -r hid; do case " ${HELD_IDS:-} " in *" $hid "*) echo "$hid" ;; esac; done ;;
         --cold-held) case " ${HELD_IDS:-} " in *" $3 "*) true ;; *) false ;; esac ;;
@@ -559,8 +564,29 @@ ready=$(ready_replan 2>/dev/null)
 check "an order that is ready is taken before another finished run is seen to" "1 queue=a3 a2 a1" \
   "$(( $(printf '%s\n' "$ready" | grep -c '^reaped') <= 1 )) $(printf '%s\n' "$ready" | grep '^queue=')"
 check "the cloud's results are seen to while a re-plan runs" 1 "$(( $(printf '%s\n' "$ready" | grep -c '^cloud turn') > 0 ))"
-# A reload asked (USR1/HUP) while the planner runs waits for it: the order is taken, not thrown away
-# and worked out again, and the reload comes due once the busy mark is cleared.
+# A reload asked (USR1/HUP) does not wait for a planner that has left an order: that one is taken, the planner and all
+# under it is stopped, and the plan is due again at once. Cut twice running, the next waits its turn.
+cut_replan() {
+  queue=(a1 a2 a3) at=0
+  echo "start x 0" >"$EVENTS"
+  rm -f "$tree/plan-early"
+  RELOAD_ASKED=0 POOL_HOLD=0 POOL_REPLANNED_US=7 POOL_REPLAN_CUT=$1
+  pool_topup() { :; }   # not the one that ends a hung planner's time
+  cloud_tick() { [ ! -e "$tree/plan-early" ] || RELOAD_ASKED=1; }   # asked once the planner is under way
+  POOL_PLANNED=0 PLAN_EARLY="4000.$$" POOL_PLAN_SECS=600 POOL_PLAN_POLL=0.1 pool_replan
+  local due=no; reload_due && due=yes
+  echo "queue=${queue[*]} reload=$due since=$POOL_REPLANNED_US cut=$POOL_REPLAN_CUT"
+}
+check "a reload asked mid re-plan stops it: the order it left is taken, the reload is due, and so is the plan" \
+  "queue=a3 a2 a1 reload=yes since=0 cut=1" "$(cut_replan 0 2>/dev/null | grep '^queue=')"
+check "a second plan cut running is not made again at once" \
+  "queue=a3 a2 a1 reload=yes since=7 cut=0" "$(cut_replan 1 2>/dev/null | grep '^queue=')"
+check "and the planner it stopped is gone" 0 "$(gone "4000.$$")"
+grace() { local f="$tree/no-such-plan"; pool_plan_cut "$1" && echo "$1 cut" || echo "$1 kept"; }
+check "with no order left yet it is given POOL_PLAN_GRACE seconds, and all it needs when no reload is asked" \
+  "29 kept 30 cut 500 kept" \
+  "$(POOL_HOLD=0 POOL_PLAN_GRACE=30; RELOAD_ASKED=1; echo "$(grace 29) $(grace 30) $(RELOAD_ASKED=0; grace 500)")"
+# An order that is whole when the reload is asked is taken as it is.
 reload_replan() {
   queue=(a1 a2 a3) at=0 POOL_PLAN_KEY=""
   RELOAD_ASKED=1 POOL_HOLD=0   # asked and still standing after the plan: not on the call, where it would end with it
@@ -569,7 +595,7 @@ reload_replan() {
   echo "queue=${queue[*]} busy=${POOL_PLAN_BUSY:-} due=$due kept=$([ "$POOL_PLAN_KEY" = "$(pool_plan_key)" ] && echo yes)"
 }
 resumed_plan=$(reload_replan 2>/dev/null)
-check "a reload asked mid re-plan waits for it: the order is taken, then the reload is due" \
+check "a reload asked as the order is made: the order is taken, then the reload is due" \
   "queue=a3 a2 a1 busy= due=yes kept=yes" "$(printf '%s\n' "$resumed_plan" | grep '^queue=')"
 # After the reload the re-plan is due only when what decides the order moved.
 plan_keys() (

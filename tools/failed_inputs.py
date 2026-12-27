@@ -632,6 +632,16 @@ def skipped_all(data, now=None, cache=None, holds=True):
     return {kind: sorted(set(ids) | full) for kind, ids in _failed_all(data, now, cache).items()}
 
 
+def last_skipped(cache=None):
+    """The ids of every kind that the last skipped_all found, however old: a glance for an order made before there is
+    time to judge the ledger again. Empty when none is kept."""
+    try:
+        saved = json.loads((skipped_cache_path() if cache is None else Path(cache)).read_text())["skipped"]
+        return {i for ids in saved.values() for i in ids}
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return set()
+
+
 def _failed_all(data, now, cache):
     import time
     now = time.time() if now is None else now
