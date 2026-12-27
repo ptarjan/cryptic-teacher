@@ -421,7 +421,7 @@ WITHHELD = "annotationWithheld"
 RECHECK = "recheck"
 #: The `recheck` reason a write gives when it files or changes the puzzle's preamble.
 RECHECK_PREAMBLE = "the puzzle's preamble was filed or changed"
-#: The one for a clue a cloud run withheld on a puzzle whose page image it could not open (cloud_burn.store).
+#: The one for a clue a cloud run withheld for its text on a puzzle whose page image it could not open (cloud_burn.store).
 RECHECK_SCAN = "the page image is kept at home and that run could not open it"
 
 

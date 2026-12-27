@@ -69,7 +69,7 @@ handled as any other: what its runs pushed is landed, and the rest goes back to 
 
 A puzzle with a page image goes only while nothing asks for a look at it: no clue is hinted, withheld, blank or
 damaged (`cloud_burn.untouched`). No picture leaves home. The run is told that the page is kept elsewhere, and a clue it
-withholds comes home marked `recheck`, so home's next run on the puzzle asks for that clue again with the page open.
+withholds because its text looks damaged (`withheld_scan_list.blames_text`) comes home marked `recheck`, so home's next run on the puzzle asks for that clue again with the page open.
 
 The number of batches is 0 by default and read by the burn at every turn, so a change needs no restart. The width log
 carries the same status words. A batch takes the first puzzles in the burn's order that need only this

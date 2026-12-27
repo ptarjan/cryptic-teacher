@@ -401,7 +401,8 @@ class Choice(Case):
              mock.patch.object(cb, "has_page_image", lambda pid: pid != "times-3"):
             self.assertTrue(cb.send("batch-a", ["times-1", "times-2", "times-3"], run))
         self.assertIn("RUN opus medium scan:times-1,times-2 times-1 hint:times-2,times-3\n", said[0])
-        ann = json.dumps({"1-across": {"withheld": "garbled"}, "2-down": {"def": "x"}, "3-down": None}).encode()
+        plain = {"withheld": "no word of the clue defines the answer"}
+        ann = json.dumps({"1-across": {"withheld": "garbled"}, "2-down": {"def": "x"}, "3-down": None, "4-down": plain}).encode()
         solo, bag = cb.batches()["batch-a"]["jobs"]
         cb.store(solo, {"rc": b"0", "ann.json": ann})
         cb.store(bag, {"rc": b"0", "ann/times-2.json": ann, "ann/times-3.json": ann})
@@ -413,7 +414,8 @@ class Choice(Case):
             entry = {"number": 1, "direction": "across", "clue": {"text": "Grbled"}}
             note = puzzle_io.withheld_note(entry=entry, **apply_annotations.take_withheld(file, got)["1-across"])
             self.assertEqual(note, {"why": "garbled", "clue": "Grbled", "recheck": puzzle_io.RECHECK_SCAN})
-            self.assertEqual(got, {"1-across": None, "2-down": {"def": "x"}, "3-down": None})
+            self.assertEqual(got, {"1-across": None, "2-down": {"def": "x"}, "3-down": None, "4-down": None})
+            self.assertNotIn("recheck", json.loads(file.read_text())["4-down"])   # a page cannot mend it: withheld, as at home
             entry["annotationWithheld"] = note
             self.assertTrue(puzzle_io.withheld_recorded(entry))
             self.assertFalse(puzzle_io.withheld_stands(entry))

@@ -300,7 +300,7 @@ UNREAD_PREAMBLE = "its preamble is to be read a second time, which a run that wi
 def untouched(puzzle):
     """Whether `puzzle`, which has a page image, has nothing yet that asks for a look at it: no clue is hinted, withheld,
     blank or set aside as misread, and none looks cut short or garbled. A few clues left of a puzzle are mostly
-    the ones its page must settle. A clue the run withholds all the same is due again at home (store)."""
+    the ones its page must settle. A clue the run withholds for its text all the same is due again at home (due_again)."""
     import clue_cutoff
     import groups
     import provenance
@@ -906,20 +906,30 @@ def read_result(job, files):
     return out
 
 
-def due_again(data):
-    """The annotations `data` (an ann file) with each clue they withhold marked due once more: the run could not open
-    the page image home has, and home's next run is told to (annotate_check.recheck_view)."""
+def due_again(data, clues):
+    """The annotations `data` (an ann file) with each clue they withhold for its text (withheld_scan_list.blames_text;
+    `clues` is {clue id: text}) marked due once more: the run could not open the page image home has, and home's next
+    run is told to (annotate_check.recheck_view). One withheld for its wordplay or definition stays so, as at home."""
     import puzzle_io
+    import withheld_scan_list
     try:
         ann = json.loads(data)
     except ValueError:
         return data   # what it is worth is the landing's to say
     if not isinstance(ann, dict):
         return data
-    for value in ann.values():
-        if isinstance(value, dict) and "withheld" in value:
+    for cid, value in ann.items():
+        if isinstance(value, dict) and withheld_scan_list.blames_text(str(value.get("withheld") or ""), clues.get(cid) or ""):
             value[puzzle_io.RECHECK] = puzzle_io.RECHECK_SCAN
     return json.dumps(ann, ensure_ascii=False).encode()
+
+
+def clue_texts(pid):
+    """{clue id: its text} of `pid` as filed here, {} when it is not."""
+    import puzzle_io
+    import puzzle_paths
+    path = puzzle_paths.find(pid)
+    return {cid: (e.get("clue") or {}).get("text") for cid, e in puzzle_io.clues_by_id(puzzle_io.read_puzzle_file(path))} if path else {}
 
 
 def store(job, files):
@@ -936,7 +946,7 @@ def store(job, files):
     for p in job.get("scan", ()):
         rel = "ann.json" if job["solve"] else f"ann/{p}.json"
         if rel in files:
-            files[rel] = due_again(files[rel])
+            files[rel] = due_again(files[rel], clue_texts(p))
     for rel, data in files.items():
         (part / rel).parent.mkdir(parents=True, exist_ok=True)
         (part / rel).write_bytes(data)
