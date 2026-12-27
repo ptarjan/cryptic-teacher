@@ -5,7 +5,7 @@ new title no verdict has read."""
 from fix_reasons import Reason
 
 TEXT = "a Sunday Times page titled off last week's solution heading, its ACROSS label giving the weekly run's number"
-REREAD = "2026-12-27T06:00:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-27T02:00:00+00:00"  # the push minute (UTC)
 
 #: {(edition, the row's read stamp): whether the label rule would title it}: the queue asks every pass.
 _WOULD = {}
