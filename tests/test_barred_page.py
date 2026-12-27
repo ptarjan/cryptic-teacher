@@ -41,4 +41,16 @@ check("a barred grid", True, barred_page.has_barred(page(12, 290)))
 check("a barred grid whose cell rules are dotted", True, barred_page.has_barred(page(12, 290, dotted=True)))
 check("a blocked grid", False, barred_page.has_barred(page(15, 290, blocked=True)))
 check("no grid", False, barred_page.has_barred(page(12, 290, grid=False)))
+# The Sunday Times of 1959-10-04, page 28, and 1972-10-01, page 50: the ordinary blocked crossword, which the lattice test
+# refused and the comb then passed. Their scans are the paper's, so the case is drawn: a lattice the comb takes, too solid to
+# be barred.
+speckled = page(12, 290)
+for r in (1, 4, 7, 10):
+    for c in (1, 4, 7, 10):
+        x, y = 60 + round(c * 290 / 12), 90 + round(r * 290 / 12)
+        ImageDraw.Draw(speckled).rectangle((x, y, x + 24, y + 24), fill=0)
+score, solid = barred_page.comb(speckled)
+check("the comb alone takes a lattice with a few solid squares", True,
+      score >= barred_page.COMB_LEAST and solid < barred_page.BLOCKS_MOST)
+check("a lattice read as blocked stays refused", False, barred_page.has_barred(speckled))
 sys.exit(1 if fails else 0)

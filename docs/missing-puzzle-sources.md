@@ -187,6 +187,10 @@ FTHA runs to 2010) are inside Gale's range and in the desktop's queue. No free
 web source beats them. Telegraph (TGRH) and Sunday Times (STHA) stop at
 2000 and 2006, so source 1 is the only route for those holes.
 
+The Sunday Times issues Gale holds can lack the colour Magazine: 1972-10-01 (Mephisto 704) is 72 pages with no
+Mephisto, and page 50 says "Mephisto and the Chess Competition are in the Magazine". A miss on such a date is
+stored and not looked up again until the matcher changes.
+
 ## Checked and empty (2026-11-17)
 
 - Wayback `feeds.thetimes.co.uk/puzzles/crossword/2015-16`: a handful of 302s,

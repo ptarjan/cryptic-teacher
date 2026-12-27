@@ -95,16 +95,24 @@ def comb(img):
 
 
 def has_barred(img):
-    """Whether the page image `img` shows a barred grid."""
+    """Whether the page image `img` shows a barred grid. A lattice that is not barred (the ordinary crossword's) is
+    painted out before the comb, which can otherwise score on it and the type round it (1959-10-04, 1972-10-01)."""
     import gale_inbox
     import trove_grid
     img = img.convert("L")
+    others = []
     for b in gale_inbox.page_grids(img):
         crop = img.crop((max(0, b[0] - 6), max(0, b[1] - 6), b[2] + 6, b[3] + 6))
         gray = np.asarray(crop)
-        if trove_grid.lattice(crop) and blocks(gray < trove_grid.otsu(gray), crop.width) < BOX_BLOCKS_MOST:
-            return True
+        if trove_grid.lattice(crop):
+            if blocks(gray < trove_grid.otsu(gray), crop.width) < BOX_BLOCKS_MOST:
+                return True
+            others.append([round(v) for v in b])
     if img.height > TALLEST * img.width:
         return False
+    if others:
+        img = img.copy()
+        for b in others:
+            img.paste(255, b)
     score, solid = comb(img)
     return score >= COMB_LEAST and solid < BLOCKS_MOST
