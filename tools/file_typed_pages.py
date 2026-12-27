@@ -196,7 +196,7 @@ def new_copy(fa, pages, typed):
     """(copy, found, None) of a page with no held copy, or (None, None, why): the puzzle its reader would build, every
     clue unread. `pages`: its ledger_pages; `typed`: {reader: grid rows}."""
     if len(pages) != 1:
-        return None, None, f"gate: {'two days' if pages else 'no ledger row'} for the number" + f" {sorted(pages)}" * bool(pages)
+        return None, None, f"gate: {'two pages' if pages else 'no ledger row'} for the number" + f" {sorted(pages)}" * bool(pages)
     (edition, was, read_at, hit), = pages.values()
     if not clues_refused(was):
         return None, None, f"gate: the ledger refuses the page itself: {was['refused']}"[:200]
@@ -337,8 +337,8 @@ def preamble_of(own, notes):
     got = gale_preamble.vote(texts, [*said, *(["ours"] if own else [])])
     if got and (gale_preamble.NOT_PREAMBLE.search(got) or len(got.split()) < gale_preamble.MIN_WORDS):
         got = None
-    if got:
-        return got, None
+    if got:  # in the quote marks of the reading that has it whole
+        return next((t for t in (own, *notes.values()) if t and quotes.straight(t) == quotes.straight(got)), got), None
     return own, "the preamble is not filed: its readings differ, one alone, or it holds the prize notice" if not own else None
 
 

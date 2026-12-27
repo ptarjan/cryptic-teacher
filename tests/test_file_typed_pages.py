@@ -63,7 +63,7 @@ def test_a_page_the_ledger_refuses_for_its_title_is_not_made():
     assert typed.clues_refused({"refused": "the clue list is the Quickie's", "cause": "quick-set"})
     assert not typed.clues_refused({"refused": "its number is out of order with its day"})
     assert typed.new_copy(None, {}, {})[2].startswith("gate: no ledger row")
-    assert "two days" in typed.new_copy(None, {"A/1": (), "A/2": ()}, {})[2]
+    assert "two pages" in typed.new_copy(None, {"A/1": (), "A/2": ()}, {})[2]
 
 
 
@@ -150,6 +150,8 @@ def test_notes_and_the_preamble_two_readings_agree_on():
     text = "Each across light is the name of a river."
     assert typed.preamble_of(None, {"a": text, "b": text}) == (text, None)
     assert typed.preamble_of(text, {"a": text}) == (text, None)
+    curly = "Every word is in Chambers\u2019s Dictionary."
+    assert typed.preamble_of(None, {"a": curly, "b": curly.replace("\u2019", "'")}) == (curly, None)
     for notes in ({"a": text}, {"a": text, "b": "Every down light is the name of some lake or sea."}):
         got, remark = typed.preamble_of(None, notes)
         assert got is None and remark
