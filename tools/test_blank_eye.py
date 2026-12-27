@@ -71,6 +71,12 @@ class SeenAt(unittest.TestCase):
         self.assertTrue(seen([rows[0], rows[2]]))
         self.assertIsNone(seen(rows))
 
+    def test_a_clue_naming_a_light_the_puzzle_lacks_has_a_misread_figure(self):
+        entries = {"2-down": {}, "21-across": {}}
+        self.assertFalse(blank_eye.no_such_light("What 21 across sit on", entries))
+        self.assertTrue(blank_eye.no_such_light("What 2, across sit on", entries))
+        self.assertTrue(blank_eye.no_such_light("What 2 across sit on", entries))
+
 
 if __name__ == "__main__":
     unittest.main()

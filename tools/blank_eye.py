@@ -343,6 +343,16 @@ WORDS_COUNT = re.compile(r"\(\s*(?:two|three|four|five|[2-5])\s+words[^\w)]*(?=\
 SECOND = re.compile(r"(?<=.{4})(?<![\d(\[,])(?<![,.\-\u2014] )\d{1,2}\s*[\"\u201c']?[A-Z][a-z]")
 
 
+#: A clue naming another light: its number, whatever is printed after it, and the way it runs.
+CROSS = re.compile(r"(?<![\d\u00a3$,.])(\d+)([^\w\s()\-]*)\s*(across|down)\b")
+
+
+def no_such_light(text, entries):
+    """Whether `text` names a light the puzzle lacks, or has a mark after the number: a figure misread
+    ("21 across" with a broken 1 read "2, across"), which no vote on letters sees."""
+    return any(m.group(2) or f"{m.group(1)}-{m.group(3)}" not in entries for m in CROSS.finditer(text))
+
+
 #: A "!" or "?" in mid-sentence, after the word it is set against.
 MID_MARK = re.compile(r"([A-Za-z]+)([!?])(?= [a-z])")
 
@@ -395,7 +405,7 @@ def judge(readers, entries, lid, planned, cols, pitch, replies, parse, more=None
             enum = ",".join("-".join(re.findall(r"\d+", part)) for part in re.split(r"[,.:;]", count)) if count else str(cells)
             a = _squeeze(text)
             if not re.match(r"[^A-Za-z0-9]*[A-Z0-9]", text) or re.search(r"[&*]", text) or len(ocr_clues.tokens(text)) < 1 \
-                    or ocr_clues.merged(text) or ocr_clues.fault(text, enum, cells) or ocr_clues.suspect(text) \
+                    or ocr_clues.merged(text) or ocr_clues.fault(text, enum, cells) or ocr_clues.suspect(text) or no_such_light(text, entries) \
                     or ocr_clues.unfit(text, enum, cells) or _relay_doubt(text, "") or SPACED.search(text) or broken(text):
                 why = "unfit: " + text
                 continue
