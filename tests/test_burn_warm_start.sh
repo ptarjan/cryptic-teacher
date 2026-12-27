@@ -18,7 +18,8 @@ for fn in queue_save queue_warm pool_interval_start; do
   eval "$(sed -n "/^$fn() {/,/^}/p" "$REPO/tools/prereset_backfill.sh")"
 done
 RUNS="$t/runs" DRY_RUN=0 WAVE_WHAT=Annotate
-declare -A POOL_RUNS=([11]=s-1)
+declare -A POOL_RUNS=([11]=s-1) LAUNCH_CHECK=() LAUNCH_PATH=()   # the script declares these at top level
+AHEAD_PID="" AHEAD_F="" AHEAD_TOLD=""
 
 queue=(s-0 s-1 s-2 s-3 s-4 s-5) at=2
 queue_save

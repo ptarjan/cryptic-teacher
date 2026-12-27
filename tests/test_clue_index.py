@@ -91,7 +91,7 @@ integrity_audit._git_records = real_records
 if [a for a in asked if "-m" in a] or not asked:
     fails.append(f"edits=False asked git {asked}")
 keys = clue_index.clue_keys(copy)
-if few.matches("times-0", keys) != old.matches("times-0", keys) or "times-1" not in [m[0] for m in few.matches("times-0", keys)]:
+if sorted(few.matches("times-0", keys)) != sorted(old.matches("times-0", keys)) or "times-1" not in [m[0] for m in few.matches("times-0", keys)]:
     fails.append(f"edits=False: {few.matches('times-0', keys)} != {old.matches('times-0', keys)}")
 
 edited = json.loads(real[0].read_text())

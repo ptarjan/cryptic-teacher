@@ -114,6 +114,8 @@ pool_launch() {
   until [ -e "$tree/started.$1" ] || ! kill -0 "$!" 2>/dev/null; do sleep 0.02; done
   echo "launched $POOL_LAUNCHED_US" >>"$EVENTS"
 }
+# A case that calls pool_launch itself has the launch's answers read first: until they are in, a launch is "not now" (2).
+checks_in() { until pool_checks_of "$1" || ! in_time; do sleep 0.05; done; }
 eval "real_$(declare -f pool_topup)"
 pool_topup() {
   real_pool_topup
@@ -339,6 +341,7 @@ check "run_pool returns 0 with nothing stopping it" 0 $rc
 # A puzzle the nightly has running (its unit's lock is held) is not bought a
 # second time by the burn: no run, nothing in flight, and the line says why.
 DAILY_HELD="pooltest-$$-held"
+checks_in "$DAILY_HELD"
 held_out=$(pool_launch "$DAILY_HELD" 2>&1); held_rc=$?
 check "pool_launch skips a puzzle the nightly is annotating" 1 $held_rc
 check "that skip starts no run" 0 ${#POOL_RUNS[@]}
@@ -437,7 +440,7 @@ keep_fill() {
   echo '{}' >"$tree/tools/_ann_$KEPT.json"
   : >"$EVENTS"
 }
-launch_kept() { WAVE_WHAT=Annotate; pushd "$tree" >/dev/null; pool_launch "$KEPT" >/dev/null 2>&1; popd >/dev/null; }
+launch_kept() { WAVE_WHAT=Annotate; pushd "$tree" >/dev/null; checks_in "$KEPT"; pool_launch "$KEPT" >/dev/null 2>&1; popd >/dev/null; }
 keep_fill
 launch_kept
 check "a kept fill is applied, its hints put back and the puzzle committed, with no run" \
@@ -856,6 +859,7 @@ held_launch() (
   GATE=0
   queue=("$id") at=0 POOL_RUNS=() POOL_TMPL="Annotate @" POOL_PSI_FILE="$tree/psi" POOL_PSI_SINCE_US=0
   echo "some avg10=4.20 avg60=1.00 avg300=1.00 total=5" >"$POOL_PSI_FILE"
+  checks_in "$id"
   pool_launch "$id" >/dev/null 2>&1; echo "held $? ${#POOL_RUNS[@]} $((POOL_PSI_SINCE_US > 0)) $((SECONDS - t0 < 150))"   # half the hold's bound
   POOL_PSI_SINCE_US=$(( ${EPOCHREALTIME/[.,]/} - 301 * 1000000 ))
   pool_launch "$id" >/dev/null 2>&1; echo "bound $? ${#POOL_RUNS[@]} $POOL_PSI_SINCE_US"
