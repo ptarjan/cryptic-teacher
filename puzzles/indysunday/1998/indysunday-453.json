@@ -15,8 +15,41 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-27",
+  "check": "28 entries, 56 crossings, 0 conflicts",
+  "looked": {
+   "3-down": {
+    "answer": "TRICK",
+    "sure": 96,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "RHESUSFACTOR",
+    "sure": 97,
+    "flag": false
+   },
+   "11-down": {
+    "answer": "STATISTICIAN",
+    "sure": 97,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "BLOCKBUSTER",
+    "sure": 98,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "AEOLIANHARP",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +62,68 @@
    "clue": {
     "text": "Unappealing wench outwardly grim and inwardly almost dead",
     "enumeration": "8"
+   },
+   "solution": "SLATTERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unappealing wench",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outwardly",
+       "at": 18,
+       "note": "outwardly means on the outside, so one piece supplies the outer part"
+      },
+      {
+       "text": "inwardly",
+       "at": 37,
+       "note": "inwardly means on the inside, so another piece sits within the outer part"
+      }
+     ],
+     "parts": [
+      {
+       "words": "grim",
+       "at": 28,
+       "gives": "STERN",
+       "note": "someone grim-faced and severe is stern"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "almost",
+         "at": 46,
+         "note": "almost means not quite all, so the last letter of a word is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dead",
+         "at": 53,
+         "gives": "LATE",
+         "note": "the late Mr Smith is the dead Mr Smith"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plain girl has a forbidding face and hardly any life within.",
+     "walkthrough": "'Outwardly' and 'inwardly' look like a character sketch, but they are building instructions.",
+     "definitionFit": "It is an old insulting word for a dirty, untidy woman."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "outwardly"
+    }
    }
   },
   {
@@ -42,6 +137,40 @@
    "clue": {
     "text": "Verbal formula that comes out in the Lib bosh",
     "enumeration": "10"
+   },
+   "solution": "SHIBBOLETH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Verbal formula",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "that comes out in",
+       "at": 15,
+       "note": "what comes out in a certain way ends up in that form, here the same letters in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Lib bosh",
+       "at": 33
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Liberal politicians keep trotting out a stock phrase in their nonsense.",
+     "walkthrough": "'Lib' suggests a British Liberal politician, but it is only letters to be used.",
+     "definitionFit": "It is a catchword or slogan of a group, from the biblical password that told friend from foe."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Lib"
+    }
    }
   },
   {
@@ -55,6 +184,51 @@
    "clue": {
     "text": "Writing in dilapidated hut or a luxury liner?",
     "enumeration": "10"
+   },
+   "solution": "AUTHORSHIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Writing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "dilapidated",
+         "at": 11,
+         "note": "dilapidated means fallen to pieces, so the letters are no longer in their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hut or a",
+         "at": 23
+        }
+       ]
+      },
+      {
+       "words": "luxury liner",
+       "at": 32,
+       "gives": "SHIP",
+       "note": "a liner is a large passenger vessel that crosses the sea"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person composes books either in a ramshackle shed or on an expensive cruise.",
+     "walkthrough": "'A luxury liner' reads as one phrase, but the 'a' belongs with the words before it.",
+     "definitionFit": "This is the occupation of someone who composes books."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dilapidated"
+    }
    }
   },
   {
@@ -68,6 +242,30 @@
    "clue": {
     "text": "Batch of cards used in a demonstration of magic",
     "enumeration": "5"
+   },
+   "solution": "TRICK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Batch of cards",
+      "at": 0,
+      "meaning": "in whist or bridge, the cards played in one round, one from each player"
+     },
+     {
+      "text": "used in a demonstration of magic",
+      "at": 15,
+      "meaning": "a conjuror performs one of these to baffle an audience"
+     }
+    ],
+    "explanation": {
+     "surface": "A conjuror uses a pack to entertain an audience.",
+     "walkthrough": "The clue reads as one conjuring act, but the cards belong to a game such as bridge.",
+     "definitionFit": "One round of play in bridge or whist has this name, and so does a conjuror's feat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Batch"
+    }
    }
   },
   {
@@ -87,6 +285,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "RHESUSFACTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Monkey business that's in the blood",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Monkey business that's in the blood",
+       "at": 0,
+       "note": "take 'monkey' literally, as an actual species used in laboratory research, and 'blood' as what doctors test and sort into groups"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mischief runs in the family.",
+     "walkthrough": "'Monkey business' normally means mischief, and 'in the blood' means inherited; here both are literal.",
+     "definitionFit": "This antigen, which makes a person's blood group positive or negative, was named after the macaque used in its discovery."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Monkey"
+    }
    }
   },
   {
@@ -107,10 +334,45 @@
      }
     ]
    },
+   "solution": "MOTHER",
    "group": [
     "5-across",
     "24-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "primitive language",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "come out",
+       "at": 15,
+       "note": "to come out a certain way is to end up so, and these letters end up in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tougher men to",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hard men are being urged to utter some crude words.",
+     "walkthrough": "'Primitive language' suggests grunts or swearing; here 'primitive' has its older sense of original, from which others derive.",
+     "definitionFit": "It is the first language a person learns, or the original one from which other languages descend."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "primitive"
+    }
+   }
   },
   {
    "number": 6,
@@ -123,6 +385,54 @@
    "clue": {
     "text": "Advantageous work accompanied by drink with a French female",
     "enumeration": "9"
+   },
+   "solution": "OPPORTUNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Advantageous",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "accompanied by",
+       "at": 18,
+       "note": "accompanied by puts one piece alongside the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "work",
+       "at": 13,
+       "gives": "OP",
+       "note": "op is short for opus, a musical work"
+      },
+      {
+       "words": "drink",
+       "at": 33,
+       "gives": "PORT",
+       "note": "port is a fortified wine"
+      },
+      {
+       "words": "a French female",
+       "at": 44,
+       "gives": "UNE",
+       "note": "the French word for 'a' in its feminine form is une"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A profitable job comes with a glass of something and a Parisian woman's company.",
+     "walkthrough": "'A French female' looks like a woman from France, but it is the word 'a' as French uses it with feminine nouns.",
+     "definitionFit": "Something that happens at a convenient, favourable moment works in your favour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "female"
+    }
    }
   },
   {
@@ -136,6 +446,42 @@
    "clue": {
     "text": "What sounds like mammal's growth",
     "enumeration": "4"
+   },
+   "solution": "HAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "growth",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "HAIR",
+     "indicators": [
+      {
+       "text": "What sounds like",
+       "at": 0,
+       "note": "what sounds like a word is a different spelling with the same pronunciation"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mammal's",
+       "at": 17,
+       "gives": "HARE",
+       "note": "a hare is a long-eared mammal like a large rabbit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is listening to an animal getting bigger.",
+     "definitionFit": "It sprouts from the skin and keeps getting longer until it is cut."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "growth"
+    }
    }
   },
   {
@@ -149,6 +495,48 @@
    "clue": {
     "text": "List set of books held by academy",
     "enumeration": "4"
+   },
+   "solution": "ROTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "List",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "held by",
+       "at": 18,
+       "note": "held by means gripped on both sides, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "academy",
+       "at": 26,
+       "gives": "RA",
+       "note": "RA is the abbreviation for the Royal Academy, the London art institution"
+      },
+      {
+       "words": "set of books",
+       "at": 5,
+       "gives": "OT",
+       "note": "OT is the abbreviation for the Old Testament, a collection of books in the Bible"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone must catalogue the volumes in a college library.",
+     "walkthrough": "'List' looks like an order to catalogue the books, but it is a noun.",
+     "definitionFit": "In Britain this is a roster showing whose turn it is to do each duty."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "List"
+    }
    }
   },
   {
@@ -162,6 +550,55 @@
    "clue": {
     "text": "Enmeshed in front of telly having got supplied with booze",
     "enumeration": "8"
+   },
+   "solution": "INTWINED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Enmeshed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in",
+       "at": 9
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "front of",
+         "at": 12,
+         "note": "the front of a word is the letter it starts with"
+        }
+       ],
+       "parts": [
+        {
+         "words": "telly",
+         "at": 21
+        }
+       ]
+      },
+      {
+       "words": "having got supplied with booze",
+       "at": 27,
+       "gives": "WINED",
+       "note": "to wine someone is to ply them with drink, as in wining and dining"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is stuck fast before the television after being plied with drink.",
+     "walkthrough": "'In front of' reads as one phrase; split it, so that 'in' stands alone and only 'front of' acts on 'telly'.",
+     "definitionFit": "Things twisted together are tangled up in each other; the spelling with E is more usual at the start."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "front"
+    }
    }
   },
   {
@@ -175,6 +612,53 @@
    "clue": {
     "text": "Name for what holds fracture together",
     "enumeration": "6"
+   },
+   "solution": "SPLINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Name for what holds fracture together",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "what holds",
+       "at": 9,
+       "note": "the thing that holds a break is set in the middle of it, so one piece goes inside another"
+      },
+      {
+       "text": "together",
+       "at": 29,
+       "note": "together shows the two parts of the broken piece are joined by what lies between them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fracture",
+       "at": 20,
+       "gives": "SPLIT",
+       "note": "to fracture is to break or crack apart"
+      },
+      {
+       "words": "Name",
+       "at": 0,
+       "gives": "N"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone wants the word for a thing that keeps a broken bone in place.",
+     "walkthrough": "The whole clue is both a plain description and the wordplay: the abbreviation sits in the gap of the break, just as the object itself mends one.",
+     "definitionFit": "A rigid support strapped to a broken limb keeps the bone from moving."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Name"
+    }
    }
   },
   {
@@ -188,6 +672,35 @@
    "clue": {
     "text": "The more-than-damned liar who's figured things out?",
     "enumeration": "12"
+   },
+   "solution": "STATISTICIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The more-than-damned liar who's figured things out?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The more-than-damned liar who's figured things out?",
+       "at": 0,
+       "note": "recall the saying that ranks three kinds of untruth, 'lies' and 'damned lies' being the first two, and take 'figured' as working with numbers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thoroughly wicked deceiver has worked out what is going on.",
+     "walkthrough": "The saying, popularised by Mark Twain, is 'lies, damned lies, and statistics', so the third kind is worse than damned.",
+     "definitionFit": "A person who works with numerical data would, by the old saying, deal in the worst kind of lies."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "figured"
+    }
    }
   },
   {
@@ -201,6 +714,31 @@
    "clue": {
     "text": "Big film featuring a demolisher of 60's flats?",
     "enumeration": "11"
+   },
+   "solution": "BLOCKBUSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Big film",
+      "at": 0,
+      "meaning": "a hugely popular cinema hit"
+     },
+     {
+      "text": "a demolisher of 60's flats?",
+      "at": 19,
+      "meaning": "Britain put up many concrete towers of flats in the 1960s, and someone who knocks one down could be given this name"
+     }
+    ],
+    "explanation": {
+     "surface": "A major movie has a character who knocks down ugly tower buildings.",
+     "walkthrough": "The question mark marks the second half as fanciful: each half of the word is taken literally, a tower of flats and the person who smashes it.",
+     "definitionFit": "A huge cinema hit has this name, and so might a person who wrecks concrete tower buildings."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "featuring"
+    }
    }
   },
   {
@@ -214,6 +752,66 @@
    "clue": {
     "text": "After 6 one in depot makes an official call",
     "enumeration": "10"
+   },
+   "solution": "VISITATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an official call",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "After",
+       "at": 0,
+       "note": "after means that what comes next in the clue follows this piece"
+      }
+     ],
+     "parts": [
+      {
+       "words": "6",
+       "at": 6,
+       "gives": "VI",
+       "note": "VI is six in Roman numerals"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 12,
+         "note": "in puts one part of the answer inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "depot",
+         "at": 15,
+         "gives": "STATION",
+         "note": "a depot is a railway or bus terminus, especially in America"
+        },
+        {
+         "words": "one",
+         "at": 8,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Early in the evening a worker at the bus garage rings someone on business.",
+     "walkthrough": "'After 6' looks like a time of day and 'call' like a phone call; the call here is made in person.",
+     "definitionFit": "A bishop's formal inspection of a parish or church is one example of such a visit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "6"
+    }
    }
   },
   {
@@ -227,6 +825,39 @@
    "clue": {
     "text": "Weeds, rapid in development, covering a large area",
     "enumeration": "10"
+   },
+   "solution": "WIDESPREAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "covering a large area",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in development",
+       "at": 13,
+       "note": "something in development is still changing its form, so the letters change places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Weeds, rapid",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fast-growing unwanted plants are taking over the garden.",
+     "definitionFit": "Something found over a great extent of land is common and far-reaching."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "development"
+    }
    }
   },
   {
@@ -240,6 +871,40 @@
    "clue": {
     "text": "Material stored in arsenal is lethal",
     "enumeration": "5"
+   },
+   "solution": "LISLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Material",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "stored in",
+       "at": 9,
+       "note": "something stored in a place is kept inside it, so look within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "arsenal is lethal",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The weapons stockpiled in an armoury can kill.",
+     "walkthrough": "'Material' sounds like munitions here, but it is cloth.",
+     "definitionFit": "This is a fine, smooth cotton fabric used for stockings and gloves."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Material"
+    }
    }
   },
   {
@@ -253,6 +918,59 @@
    "clue": {
     "text": "Doctor in time certain to find some sort of opening",
     "enumeration": "9"
+   },
+   "solution": "EMBRASURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "some sort of opening",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 7,
+         "note": "in puts one part of the answer inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "time",
+         "at": 10,
+         "gives": "ERA",
+         "note": "an era is a long period of time"
+        },
+        {
+         "words": "Doctor",
+         "at": 0,
+         "gives": "MB",
+         "note": "MB is the abbreviation for Bachelor of Medicine, a doctor's degree"
+        }
+       ]
+      },
+      {
+       "words": "certain",
+       "at": 15,
+       "gives": "SURE",
+       "note": "to be certain is to be sure"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A medic will eventually get a job vacancy.",
+     "walkthrough": "'Opening' suggests a job vacancy, but this one is in a wall.",
+     "definitionFit": "It is a gap in a castle parapet for firing through, or a door or window recess that widens inwards."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "opening"
+    }
    }
   },
   {
@@ -266,6 +984,40 @@
    "clue": {
     "text": "Form of pasta — you may see it fine cut",
     "enumeration": "9"
+   },
+   "solution": "FETTUCINI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Form of pasta",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "you may see",
+       "at": 16,
+       "note": "what you may see is only a possibility, so the letters offered can be seen in another arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "it fine cut",
+       "at": 28
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A type of Italian food is sometimes served in thin slices.",
+     "walkthrough": "'Cut' looks as if it might be the signal, but its letters are needed; the phrase before it does that work. The pasta itself is indeed cut into ribbons.",
+     "definitionFit": "These are flat ribbons of egg dough, more often spelt with a double C and a final E."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cut"
+    }
    }
   },
   {
@@ -279,6 +1031,41 @@
    "clue": {
     "text": "Hold-ups with last few batsmen in team (seconds)",
     "enumeration": "9"
+   },
+   "solution": "TAILBACKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hold-ups",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "last few batsmen in team",
+       "at": 14,
+       "gives": "TAIL",
+       "note": "in cricket the weak batsmen at the end of the order are called the tail"
+      },
+      {
+       "words": "seconds",
+       "at": 40,
+       "gives": "BACKS",
+       "note": "to second a proposal is to support it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Delays occur in a cricket side's innings as the final players bat, lasting mere moments.",
+     "walkthrough": "'Seconds' looks like units of time, but it is a verb, as when someone seconds a motion.",
+     "definitionFit": "In Britain these are long queues of traffic stretching behind an obstruction."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "seconds"
+    }
    }
   },
   {
@@ -292,6 +1079,58 @@
    "clue": {
     "text": "One left in river someone far from home territory",
     "enumeration": "5"
+   },
+   "solution": "EXILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "someone far from home territory",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 9,
+       "note": "in puts one part of the answer inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "river",
+       "at": 12,
+       "gives": "EXE",
+       "note": "the Exe is a river in Devon, in south-west England"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "One",
+         "at": 0,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "words": "left",
+         "at": 4,
+         "gives": "L"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person abandoned in the water is a long way from home.",
+     "walkthrough": "'Left' looks like 'abandoned', but it is the direction.",
+     "definitionFit": "A person banished from their own country lives abroad."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
    }
   },
   {
@@ -311,6 +1150,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "AEOLIANHARP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Instrument needing a wind — presumably it has a key?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Instrument needing a wind — presumably it has a key?",
+       "at": 0,
+       "note": "read 'wind' as moving air instead of the turning of a clockwork key, and think of something musical that a breeze plays"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some clockwork device has run down, so there must be something to turn it with.",
+     "walkthrough": "'Wind' and 'key' together suggest clockwork; 'wind' is a breeze, and 'key' is musical.",
+     "definitionFit": "This stringed device sounds when a breeze blows across it, and is named after the Greek god of the winds."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wind"
+    }
    }
   },
   {
@@ -322,8 +1190,43 @@
    },
    "length": 5,
    "clue": {
-    "text": "Dinner vessel'? That could include bottle",
+    "text": "'Dinner vessel'? That could include bottle",
     "enumeration": "5"
+   },
+   "solution": "NERVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bottle",
+      "at": 36,
+      "note": "British slang for courage"
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "That could include",
+       "at": 17,
+       "note": "to include something is to have it within, so look inside the words just given"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dinner vessel",
+       "at": 1
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something on the table for a meal might be a container of wine.",
+     "walkthrough": "'Bottle' looks like the container, but in British slang it is courage, as in 'to lose your bottle'.",
+     "definitionFit": "Both are informal words for courage or daring."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bottle"
+    }
    }
   },
   {
@@ -337,6 +1240,42 @@
    "clue": {
     "text": "Walk the dogs maybe having got up",
     "enumeration": "4"
+   },
+   "solution": "STEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Walk",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "having got up",
+       "at": 20,
+       "note": "in a down answer, something that has got up runs from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the dogs maybe",
+       "at": 5,
+       "gives": "PETS",
+       "note": "dogs are one example of pets, as 'maybe' signals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Once out of bed, perhaps take the animals for some exercise.",
+     "walkthrough": "'Walk the dogs' reads as one chore; cut it after the first word.",
+     "definitionFit": "Both mean to move by putting one foot in front of the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Walk"
+    }
    }
   },
   {
@@ -350,6 +1289,58 @@
    "clue": {
     "text": "It's last bit of book before novel is understood",
     "enumeration": "4"
+   },
+   "solution": "KNEW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "understood",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 22,
+       "note": "before places one piece ahead of the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "last bit of",
+         "at": 5,
+         "note": "the last bit of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "book",
+         "at": 17
+        }
+       ]
+      },
+      {
+       "words": "novel",
+       "at": 29,
+       "gives": "NEW",
+       "note": "as an adjective, novel means fresh or original"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The end of one volume must be read for the next work of fiction to make sense.",
+     "walkthrough": "'Novel' looks like a work of fiction beside 'book', but it is an adjective.",
+     "definitionFit": "Someone who grasped a fact was aware of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "novel"
+    }
    }
   },
   {
@@ -362,7 +1353,8 @@
    "length": 6,
    "clue": {
     "text": "See 5"
-   }
+   },
+   "solution": "TONGUE"
   },
   {
    "number": 25,
@@ -375,6 +1367,56 @@
    "clue": {
     "text": "Fighter plane came down endlessly giving one a bad head",
     "enumeration": "8"
+   },
+   "solution": "MIGRAINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a bad head",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fighter plane",
+       "at": 0,
+       "gives": "MIG",
+       "note": "a MiG is a Soviet-designed fighter jet"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endlessly",
+         "at": 24,
+         "note": "endlessly means without an end, so the final letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "came down",
+         "at": 14,
+         "gives": "RAINED",
+         "note": "when it rained, water came down from the sky"
+        },
+        {
+         "gives": "D"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A military jet kept descending, and the noise was painful for those below.",
+     "walkthrough": "'Came down' looks like the plane landing or crashing, but it is about the weather.",
+     "definitionFit": "This is a severe, throbbing headache, often with nausea."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "down"
+    }
    }
   },
   {
@@ -388,6 +1430,58 @@
    "clue": {
     "text": "Saintly fellow with bit of weakness inside — alloy, not pure metal",
     "enumeration": "6"
+   },
+   "solution": "PEWTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "alloy, not pure metal",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 36,
+       "note": "inside puts one part of the answer within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Saintly fellow",
+       "at": 0,
+       "gives": "PETER",
+       "note": "Peter is the apostle and saint"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "bit of",
+         "at": 20,
+         "note": "a bit of a word is a small part of it, here just its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "weakness",
+         "at": 27
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A holy man has a slight flaw in his character, so he is not all he seems.",
+     "walkthrough": "The surface treats metal as a figure for moral character; the definition means it literally.",
+     "definitionFit": "This grey mixture of tin with other metals, once including lead, is used for tankards."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "alloy"
+    }
    }
   },
   {
@@ -401,6 +1495,41 @@
    "clue": {
     "text": "Bury man is imprisoned",
     "enumeration": "8"
+   },
+   "solution": "INTERNED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "imprisoned",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bury",
+       "at": 0,
+       "gives": "INTER",
+       "note": "to inter a body is to put it in a grave"
+      },
+      {
+       "words": "man",
+       "at": 5,
+       "gives": "NED",
+       "note": "Ned is a man's name, short for Edward"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A male resident of a Lancashire town is behind bars.",
+     "walkthrough": "Bury is a town near Manchester, so 'Bury man' looks like someone from there; it is really the verb.",
+     "definitionFit": "People held in camps without trial, especially in wartime, are confined like this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bury"
+    }
    }
   }
  ]
