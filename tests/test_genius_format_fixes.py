@@ -72,6 +72,8 @@ def reported(text):
 same("a reported preamble says it too (Genius 121)",
      reported("Nineteen clues have no definition: the wordplay leads to one member of a well-known pairing, "
               "and the grid entry is the other member of that pairing."), [])
+same("and one whose cities are entered by their English names (Canberra 891117)",
+     reported("The wordplay of each builds the city's Italian name, and the city is entered by its English name."), [])
 same("a reported preamble without the statement does not",
      reported("Nineteen clues have no definition: the wordplay leads to one member of a well-known pairing."),
      ["ALTERED"])

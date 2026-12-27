@@ -1250,10 +1250,12 @@ ALTERATION_OPS = {
 #: A preamble that has the entry be another word than the clue's: Genius 105 "the required grid entry, however,
 #: is the other partner in the pairing", Genius 212 "must be switched to another word connected to them all",
 #: Canberra 900718 "clues are for their respective 21s" (BUNTER clued, WIMSEY, whose foil he is, entered),
-#: Genius 121's report "the grid entry is the other member of that pairing".
+#: Genius 121's report "the grid entry is the other member of that pairing",
+#: Canberra 891117's report "is entered by its English name" (FIRENZE clued, FLORENCE entered).
 REPLACED_WORD = re.compile(r"(?is)\bis\s+the\s+other\s+partner\b|\bswitched\s+to\s+another\s+word\b"
                            r"|\bclues\s+are\s+for\s+their\s+respective\s+\d+s\b"
-                           r"|\bgrid\s+entry\s+is\s+the\s+other\s+member\s+of\s+that\s+pairing\b")
+                           r"|\bgrid\s+entry\s+is\s+the\s+other\s+member\s+of\s+that\s+pairing\b"
+                           r"|\bentered\s+by\s+(?:its|their)\s+English\s+names?\b")
 
 
 def replaces_word(puzzle):
