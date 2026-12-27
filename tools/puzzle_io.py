@@ -420,15 +420,20 @@ WITHHELD = "annotationWithheld"
 RECHECK = "recheck"
 #: The `recheck` reason a write gives when it files or changes the puzzle's preamble.
 RECHECK_PREAMBLE = "the puzzle's preamble was filed or changed"
+#: The one for a clue a cloud run withheld on a puzzle whose page image it could not open (cloud_burn.store).
+RECHECK_SCAN = "the page image is kept at home and that run could not open it"
 
 
-def withheld_note(why, entry):
+def withheld_note(why, entry, recheck=None):
     """The annotationWithheld record for `entry`: the reason, the clue text and, when the
     entry has one, the answer it was withheld against (a note argued against an answer
-    since corrected must not keep the clue from its hint: withheld_stands)."""
+    since corrected must not keep the clue from its hint: withheld_stands). `recheck` says why
+    the clue is due once more all the same (RECHECK)."""
     note = {"why": why, "clue": entry["clue"].get("text", "")}
     if entry.get("solution"):
         note["answer"] = entry["solution"]
+    if recheck:
+        note[RECHECK] = recheck
     return note
 
 

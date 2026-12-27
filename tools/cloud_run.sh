@@ -221,10 +221,11 @@ drive() {
   WORKER_JOB="the cloud batch" WORKER_WRAP="timeout 60m"
   RUNS="$(worker_runs cloud)" || exit 1
   git rev-parse HEAD >"$WORK/base"
-  # Home sends no puzzle that has a page image, and grids are searched on this VM.
+  # No page image can be opened here: home names the puzzles it has one of. Grids are searched on this VM.
   export CT_NO_PAGE_IMAGE=1 OCR_REMOTE=
   CT_NO_BLOG_POST="$(cat "$WORK/nopost" 2>/dev/null)"
-  export CT_NO_BLOG_POST
+  CT_SCAN_AT_HOME="$(cat "$WORK/scan" 2>/dev/null)"
+  export CT_NO_BLOG_POST CT_SCAN_AT_HOME
   eval "$(grep '^ANNOTATE_PROMPT=' tools/prereset_backfill.sh)"
   python3 tools/build_annotate_prompt.py
   local id
@@ -248,6 +249,7 @@ case "$cmd" in
     echo "$1 $2 $3" >"$WORK/args"
     shift 3
     case "${1:-}" in no-post:*) echo "${1#no-post:}" >"$WORK/nopost"; shift ;; esac
+    case "${1:-}" in scan:*) echo "${1#scan:}" >"$WORK/scan"; shift ;; esac
     printf '%s\n' "$@" >"$WORK/ids"
     setsid nohup tools/cloud_run.sh drive "$batch" >"$WORK/log" 2>&1 </dev/null &
     echo $! >"$WORK/pid"

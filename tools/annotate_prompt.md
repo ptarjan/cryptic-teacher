@@ -47,7 +47,7 @@ a clue not done yet, `{"withheld": "<why>"}` for one you cannot annotate honestl
   Words a column or page ran into the clue (a stray 'forces', 'Burnside', a dateline 'June 27,1966', 'Solution 11,292',
   grid letters 'R D N B') are not a misread: dropping them changes over 3 letters and is refused, so do not give
   `printedClue` for it; unless `tools/scan_crop.py <id>` gives a crop to read them off, withhold that clue at once, naming the stray words.
-- A `scan` is the printed page (one starting `none:` means no page image exists: do not ask `tools/scan_crop.py`; a page cut round the grid may miss part of the clues: the zoom its `scan` names shows the rest; several crops or zooms go in one `tools/scan_crop.py` command, `ID x0 y0 x1 y1 ID2 x0 y0 x1 y1`, never a shell function or loop, which is refused). For a clue that looks cut short, garbled, blank or wrong
+- A `scan` is the printed page (one starting `none:` means none can be opened here: do not ask `tools/scan_crop.py`; a page cut round the grid may miss part of the clues: the zoom its `scan` names shows the rest; several crops or zooms go in one `tools/scan_crop.py` command, `ID x0 y0 x1 y1 ID2 x0 y0 x1 y1`, never a shell function or loop, which is refused). For a clue that looks cut short, garbled, blank or wrong
   for its answer, give `printedClue` as the page prints it, evidence
   `"Scan reads: <what the page shows>"`; any number of letters may differ.
   No scan shows it but a web page already in your search results lists the whole clue for this answer:

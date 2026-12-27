@@ -6,9 +6,11 @@
 #
 #     python3 tests/test_drop_unread_reword.py
 import json
+import os
 import shutil
 import tempfile
 from pathlib import Path
+from unittest import mock
 import _path  # puts tools/ on sys.path
 import annotate_check as AC
 import fetch_puzzle as F
@@ -48,6 +50,12 @@ try:
         AC.scan_state = lambda p: (None, False)       # a crop may exist: nothing is decided here
         write()
         check("with a crop to look at, nothing is taken out", step("drop_unread_rewords", path, pending, data) == [])
+        with mock.patch.dict(os.environ, {AC.SCAN_AT_HOME_ENV: puzzle["id"], "CT_NO_PAGE_IMAGE": "1"}):
+            check("home has the page: no certain none", real(puzzle) == (None, False))
+            step("drop_unread_rewords", path, pending, data)
+            away = json.loads(pending.read_text())[a]
+            check("such a clue is withheld to be read off the page at home, never as having no image",
+                  away["recheck"] == puzzle_io.RECHECK_SCAN and "no page image" not in away["withheld"])
         AC.scan_state = lambda p: (None, True)        # certain: no page image
         write()
         check("the reword is withheld, a withheld clue loses its row",

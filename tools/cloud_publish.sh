@@ -39,7 +39,7 @@ setup() {
   . tools/cloud_lane.sh
   WORKER_JOB="the cloud landing" WORKER_WRAP="" WORKER_MODEL=opus WORKER_EFFORT=medium
   RUNS="$(worker_runs cloud-publish)" || exit 1
-  # Home sends no puzzle that has a page image, and nothing here may ask for one (tools/cloud_run.sh).
+  # No page image can be opened here, and nothing may ask for one: home names the puzzles it has one of (land).
   export CT_NO_PAGE_IMAGE=1 OCR_REMOTE=
   python3 tools/build_annotate_prompt.py
   # Every turn has a folder of its own, so nothing of an earlier one is ever read as this one's.
@@ -76,7 +76,9 @@ land() {   # the id the result came under
   mapfile -t KEEP <"$in/ids"
   # What home found no blog post of when it lent it: this runner has no index of the posts (corroborate.NO_POST_ENV).
   CT_NO_BLOG_POST="$(paste -sd, "$in/nopost")"
-  export CT_NO_BLOG_POST
+  # What home has a page image of (annotate_check.SCAN_AT_HOME_ENV).
+  CT_SCAN_AT_HOME="$(paste -sd, "$in/scan")"
+  export CT_NO_BLOG_POST CT_SCAN_AT_HOME
   alert() { leave "at home this is said out loud: $*"; }
   worker_annotate() { leave "it does not pass as it is, and the model is asked to mend it"; }
   worker_reopen() { leave "answers are to be solved again"; }

@@ -426,6 +426,16 @@ def scan_path(puzzle):
     return scan_state(puzzle)[0]
 
 
+#: The ids, comma-separated, of puzzles home lent out though it has a page image of them (cloud_burn.home_only):
+#: set only in a cloud session (cloud_run.sh) and the landing runner (cloud_publish.sh).
+SCAN_AT_HOME_ENV = "CT_SCAN_AT_HOME"
+
+
+def scan_at_home(puzzle):
+    """Whether this process runs where the page image home has of `puzzle` cannot be opened."""
+    return puzzle["id"] in os.environ.get(SCAN_AT_HOME_ENV, "").split(",")
+
+
 def no_page_image(puzzle):
     """Whether scan_state would answer (None, True), a certain no, asked without cutting a crop."""
     import edition_commit
@@ -442,9 +452,10 @@ def scan_state(puzzle):
     the share is down or dropped mid-read (nothing concluded), nor when the
     puzzle is outside provenance.OCR_CHANNELS but scan_crop would still cut a
     crop for it: only a puzzle scan_crop answers "no crop" for is certain.
-    CT_NO_PAGE_IMAGE=1 says that home, which has the pages, has answered so (tools/cloud_run.sh)."""
+    CT_NO_PAGE_IMAGE=1 says that home, which has the pages, has answered so (tools/cloud_run.sh), but for the
+    puzzles of SCAN_AT_HOME_ENV: theirs exist, and cannot be opened where the run is."""
     if os.environ.get("CT_NO_PAGE_IMAGE") == "1":
-        return None, True
+        return None, not scan_at_home(puzzle)
     import edition_commit
     import scan_crop
     off_scan = edition_commit.off_a_scan(puzzle) or scan_crop.has_gale_doc(puzzle)  # else scan_crop.crop raises NoCrop before reading anything
@@ -686,6 +697,9 @@ def write_view(path):
                 + " (several `ID x0 y0 x1 y1` groups go in that one command; a shell function or loop is refused)")
     elif none:  # not a path: the model would Read it, or ask tools/scan_crop.py and spend a turn on "no crop"
         view["scan"] = "none: no page image can be read for this puzzle, and tools/scan_crop.py finds no crop"
+    elif scan_at_home(puzzle):
+        view["scan"] = ("none: the page image is kept elsewhere and cannot be opened here. Withhold a clue that needs it, "
+                        "saying so; that clue is read again off the page")
     view_path(path).write_text(json.dumps(view, indent=1, ensure_ascii=False) + "\n",
                                encoding="utf-8")
     return view_path(path)
@@ -1153,7 +1167,7 @@ def drop_unread_rewords(draft):
     the clue's text is not touched; what is left of the entry depends on the hint:
       withheld: no committed hint. The entry becomes {"withheld": why} (apply_annotations.
         take_withheld), why built from what the code holds: the clue as held, that no page image
-        exists, the run's own reading and evidence quoted as what the wordplay would need. A bare
+        exists or that it is at home (scan_at_home: then marked `recheck`), the run's own reading and evidence quoted as what the wordplay would need. A bare
         null is "not done yet": the burn (prereset_plan) lists a blank clue again and again unless
         withheld_stands, and all_written calls the file unfinished.
       left null: a committed hint. A bare null keeps it (apply_annotations.keep_on_null: same answer
@@ -1173,8 +1187,11 @@ def drop_unread_rewords(draft):
         if (not V.is_blank_clue(shown) and not v[1].startswith((V.SCAN_READ, V.WEB_PAGE))
                 and V.ocr_misread_edits(shown, v[0]) > V.OCR_MISREAD_EDITS):
             out[eid] = (shown, v)
-    if not out or not scan_state(draft.puzzle)[1]:
+    away = bool(out) and scan_at_home(draft.puzzle)
+    if not out or not (away or scan_state(draft.puzzle)[1]):
         return []
+    no_page = ("the page image is not at hand here to read it off, so it could not be checked" if away else
+               "no page image exists to read it off, so it cannot be checked")
     done = []
     for eid, (shown, v) in out.items():
         if "withheld" in draft.ann[eid]:
@@ -1185,9 +1202,10 @@ def drop_unread_rewords(draft):
             how = "left null (the committed hint stays) in"
         else:
             draft.ann[eid] = {"withheld": (
-                f"Clue as held: {shown!r}. The OCR text may be misread or garbled and no page image "
-                f"exists to read it off, so it cannot be checked; the run's reading would need "
-                f"{v[0]!r} ({v[1]}), which is more than a misread and has no scan behind it.")}
+                f"Clue as held: {shown!r}. The OCR text may be misread or garbled and {no_page}; "
+                f"the run's reading would need {v[0]!r} ({v[1]}), which is more than a misread and has no scan behind it.")}
+            if away:
+                draft.ann[eid][puzzle_io.RECHECK] = puzzle_io.RECHECK_SCAN
             how = "withheld in"
         done.append(f"{eid} {how} {draft.pending.name}")
     return done
@@ -2157,7 +2175,8 @@ def preview(path, pending):
         # preview must not report a blank apply would never write.
         committed = apply_annotations.committed_for_run(path)
         relisted = shape_queue.listed_for_run(puzzle)
-        withheld = {k: " ".join(str(v[apply_annotations.WITHHELD_KEY]).split()) for k, v in ann.items()
+        withheld = {k: {"why": " ".join(str(v[apply_annotations.WITHHELD_KEY]).split()), "recheck": v.get(puzzle_io.RECHECK)}
+                    for k, v in ann.items()
                     if isinstance(v, dict) and apply_annotations.WITHHELD_KEY in v}
         for e in puzzle["entries"]:
             if entry_id(e) in continuations or (only is not None and entry_id(e) not in ann):
@@ -2167,7 +2186,7 @@ def preview(path, pending):
                     continue
                 e.pop("annotation", None)
                 if entry_id(e) in withheld:
-                    e[apply_annotations.WITHHELD] = puzzle_io.withheld_note(withheld[entry_id(e)], e)
+                    e[apply_annotations.WITHHELD] = puzzle_io.withheld_note(entry=e, **withheld[entry_id(e)])
             else:
                 # A clue whose wordplay does not check is named by the refusal;
                 # the rest are still worth validating.

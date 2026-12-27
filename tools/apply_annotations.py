@@ -83,7 +83,7 @@ from validate_committed import committed_clue_row
 from fetch_puzzle import resolve_puzzle
 from puzzle_write import write_puzzle_file
 from source_rows import corrected_clue, reconstructed_clue, source_clue
-from puzzle_io import WITHHELD, withheld_note, read_puzzle_file, withheld_recorded
+from puzzle_io import RECHECK, WITHHELD, withheld_note, read_puzzle_file, withheld_recorded
 
 yield_cpu.yield_autogroup()  # idempotent; the import already did it
 TOOLS = Path(__file__).resolve().parent
@@ -721,7 +721,7 @@ def apply_also(puzzle, annotations, errors=None, withheld=None):
     ("22-across/2", groups.clue_id), in place: normalized as its light
     standing as that answer's leader (groups.as_leader); likewise each offGrid
     clue's. Others untouched. A clue whose wordplay does not check is left
-    as it was and named in `errors`. `withheld` ({clue id: why}, take_withheld) is the clues the
+    as it was and named in `errors`. `withheld` (take_withheld's)  is the clues the
     run will not annotate: an alsoLeads item keeps the reason as its own `annotationWithheld`, as a
     light does, so it is not asked for again (ftcryptic-9794 20-across/2: the run withheld it three
     times, 12-10..13, and each time apply dropped the reason, the clue stayed due and was bought again)."""
@@ -733,7 +733,7 @@ def apply_also(puzzle, annotations, errors=None, withheld=None):
         if annotations[cid] is None:
             item.pop("annotation", None)
             if cid in withheld:
-                item[WITHHELD] = withheld_note(withheld[cid], item)
+                item[WITHHELD] = withheld_note(entry=item, **withheld[cid])
         else:
             view = groups.as_leader(puzzle, i, k)["entries"]
             new = landed(annotations[cid], view[i], view, cid, errors)
@@ -759,8 +759,9 @@ WITHHELD_KEY = "withheld"
 
 
 def take_withheld(path, annotations):
-    """{entry id: why} for each value of `annotations` that withholds its clue,
-    each of those set to null in place.
+    """{entry id: {"why": its reason, "recheck": why it is due once more, or None}} for each value of
+    `annotations` that withholds its clue, each of those set to null in place. A `recheck` beside
+    `withheld` is no run's word: code adds it (cloud_burn.store, annotate_check.drop_unread_rewords).
 
     A withheld clue is a null with its reason: the clue as held is cut short
     or garbled and no source gives the rest, or its only parse has one word
@@ -778,7 +779,7 @@ def take_withheld(path, annotations):
         if not (isinstance(why, str) and why.strip()):
             bad.append(cid)
             continue
-        out[cid] = " ".join(why.split())
+        out[cid] = {"why": " ".join(why.split()), "recheck": value.get(RECHECK)}
         annotations[cid] = None
     if bad:
         raise SystemExit(
@@ -985,7 +986,7 @@ def apply(path, annotations, by=None, only=None, partial=False):
         if ann is None:
             entry.pop("annotation", None)
             if entry_id(entry) in withheld:
-                entry[WITHHELD] = withheld_note(withheld[entry_id(entry)], entry)
+                entry[WITHHELD] = withheld_note(entry=entry, **withheld[entry_id(entry)])
             elif not withheld_recorded(entry):
                 # A bare null is "not done yet": it keeps a record that still matches (same clue text, a `recheck` mark too),
                 # as it keeps a committed hint. times-8473: a bag run for one clue filled the other

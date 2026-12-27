@@ -67,9 +67,13 @@ A batch's own session only starts the runs, waits and reports; `session` names i
 until it is set to off, which is the default. The runs that solve keep theirs. A batch whose session stops early is
 handled as any other: what its runs pushed is landed, and the rest goes back to the queue when its time is up.
 
+A puzzle with a page image goes only while nothing asks for a look at it: no clue is hinted, withheld, blank or
+damaged (`cloud_burn.untouched`). No picture leaves home. The run is told that the page is kept elsewhere, and a clue it
+withholds comes home marked `recheck`, so home's next run on the puzzle asks for that clue again with the page open.
+
 The number of batches is 0 by default and read by the burn at every turn, so a change needs no restart. The width log
 carries the same status words. A batch takes the first puzzles in the burn's order that need only this
-repository: no page image to read, no cached blog post to compare with and no preamble to read a
+repository: no page image that must be read, no cached blog post to compare with and no preamble to read a
 second time (`cloud_burn.home_only`). A puzzle held as its clues alone (`tools/clues_only.py`) is a solve like any other: the
 session has its record from the repository, searches the grid itself and hands back the same fill and hints, and home or
 the runner derives the grid from that fill again as it files it. Only those whose grid is made from a page kept

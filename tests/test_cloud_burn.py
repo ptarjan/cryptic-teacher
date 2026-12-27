@@ -2,7 +2,7 @@
 # The cloud batches' leases, choice of puzzles and intake (tools/cloud_burn.py):
 #   - a puzzle is lent to one batch at a time, however many ask at once;
 #   - a lease that ends gives its puzzle back to the queue, and a result that comes after is left;
-#   - only a puzzle that needs no page image, blog post, private file or home network is lent;
+#   - only a puzzle that needs no look at its page image, no blog post, private file or home network is lent;
 #   - a bag is leased, sent, taken home and given back whole, and never cut to the batch's size;
 #   - a long stretch the cloud cannot do does not stop the picks behind it, whoever refused it;
 #   - a result with anything but a run's own files in it is refused and its puzzle given back;
@@ -26,9 +26,11 @@ from unittest import mock
 TOOLS = Path(__file__).resolve().parent.parent / "tools"
 sys.path.insert(0, str(TOOLS))
 import annotate_check
+import apply_annotations
 import cloud_burn as cb
 import cloud_why
 import clue_bag
+import clue_cutoff
 import clues_only
 import corroborate
 import failed_inputs
@@ -36,6 +38,7 @@ import kept_fill
 import launch_checks
 import post_index
 import prereset_plan
+import provenance
 import puzzle_io
 import puzzle_paths
 import read_preamble
@@ -350,7 +353,6 @@ class Choice(Case):
     def test_what_is_lent(self):
         plain = {"entries": [{"clue": {"text": "x"}}]}
         self.assertIsNone(self.why(plain))
-        self.assertIn("page image", self.why(plain, no_image=False))
         self.assertIn("blog", self.why(plain, posts=True))
         self.assertIsNone(self.why({"entries": [{"annotation": {}}, {"annotation": {"x": 1}, "solution": "A"}]}))
         # A preamble nobody has read is read by the batch; a second reading, asked for here, is home's.
@@ -370,6 +372,52 @@ class Choice(Case):
             self.assertIn("kept at home", self.why(plain))
         with mock.patch.object(kept_fill, "current", lambda pid: "corrected since"):
             self.assertIsNone(self.why(plain))
+
+    def test_one_with_a_page_image_is_lent_only_while_nothing_asks_for_a_look_at_it(self):
+        def why(first=None, **more):
+            clues = ("Animal in the garden running wild (6)", "Quiet study is put away (4)", "Small bird left after tea (5)")
+            entries = [{"number": n, "direction": "across", "clue": {"text": text[:-4], "enumeration": text[-2]}}
+                       for n, text in enumerate(clues, 1)]
+            entries[0].update(first or {})
+            return self.why({"id": "times-1", "series": "times", "entries": entries, **more}, no_image=False)
+        self.assertIsNone(why())
+        for first in ({"annotation": {"x": 1}}, {"annotationWithheld": {"why": "garbled"}}, {"clue": {"text": ""}},
+                      {"alsoLeads": [{"clue": {"text": "x"}, "annotationWithheld": {"why": "garbled"}}]}):
+            self.assertIn("page image", why(first) or "", first)
+        with mock.patch.object(provenance, "set_aside", lambda puzzle: ["1-across"]):
+            self.assertIn("page image", why() or "")
+        with mock.patch.object(clue_cutoff, "suspects", lambda puzzle: {"1-across": "cut short"}):
+            self.assertIn("page image", why() or "")
+
+    def test_a_clue_withheld_away_from_its_page_is_due_again_at_home(self):
+        self.lend("batch-a", jobs=[solve("times-1"), hints("times-2", "times-3")])
+        said = []
+
+        def run(cmd, **_):
+            said.append(Path(cmd[-1]).read_text())
+            return SimpleNamespace(returncode=0, stdout="", stderr="")
+        with mock.patch.dict(os.environ, {"CT_CLOUD_WORKER": "cloud_worker"}), \
+             mock.patch.object(cb, "has_page_image", lambda pid: pid != "times-3"):
+            self.assertTrue(cb.send("batch-a", ["times-1", "times-2", "times-3"], run))
+        self.assertIn("RUN opus medium scan:times-1,times-2 times-1 hint:times-2,times-3\n", said[0])
+        ann = json.dumps({"1-across": {"withheld": "garbled"}, "2-down": {"def": "x"}, "3-down": None}).encode()
+        solo, bag = cb.batches()["batch-a"]["jobs"]
+        cb.store(solo, {"rc": b"0", "ann.json": ann})
+        cb.store(bag, {"rc": b"0", "ann/times-2.json": ann, "ann/times-3.json": ann})
+        there = cb.root() / "in"
+        self.assertEqual((there / "times-2" / "scan").read_text(), "times-2\n")
+        self.assertEqual((there / "times-2" / "ann" / "times-3.json").read_bytes(), ann)
+        for file in (there / "times-1" / "ann.json", there / "times-2" / "ann" / "times-2.json"):
+            got = json.loads(file.read_text())
+            entry = {"number": 1, "direction": "across", "clue": {"text": "Grbled"}}
+            note = puzzle_io.withheld_note(entry=entry, **apply_annotations.take_withheld(file, got)["1-across"])
+            self.assertEqual(note, {"why": "garbled", "clue": "Grbled", "recheck": puzzle_io.RECHECK_SCAN})
+            self.assertEqual(got, {"1-across": None, "2-down": {"def": "x"}, "3-down": None})
+            entry["annotationWithheld"] = note
+            self.assertTrue(puzzle_io.withheld_recorded(entry))
+            self.assertFalse(puzzle_io.withheld_stands(entry))
+            with mock.patch.object(annotate_check, "refused_due", lambda puzzle: {}):
+                self.assertIn("Open the scan first", annotate_check.recheck_view({"id": "times-1", "entries": [entry]}, None)["1-across"])
 
     def test_one_held_as_its_clues_alone_is_lent_when_its_record_is_all_a_solve_reads(self):
         def why(record, **more):

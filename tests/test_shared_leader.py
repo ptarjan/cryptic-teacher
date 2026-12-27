@@ -115,7 +115,7 @@ apply_annotations.apply_also(wrong, {"1-across/2": dict(ann, wp="[Second]ABCDE")
 check("wordplay giving the first group's answer is refused", (len(errors), "annotation" in wrong["entries"][0]["alsoLeads"][0]),
       (1, False))
 held_back = copy.deepcopy(puzzle)
-apply_annotations.apply_also(held_back, {"1-across/2": None}, [], {"1-across/2": "no word defines it"})
+apply_annotations.apply_also(held_back, {"1-across/2": None}, [], {"1-across/2": {"why": "no word defines it"}})
 item = held_back["entries"][0]["alsoLeads"][0]
 check("a withheld second clue keeps its reason", item.get("annotationWithheld"),
       {"why": "no word defines it", "clue": "Second lead"})

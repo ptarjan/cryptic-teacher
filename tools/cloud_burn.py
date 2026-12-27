@@ -297,6 +297,21 @@ def _give_back(batch, pids, why):
 UNREAD_PREAMBLE = "its preamble is to be read a second time, which a run that withdrew here asked for"
 
 
+def untouched(puzzle):
+    """Whether `puzzle`, which has a page image, has nothing yet that asks for a look at it: no clue is hinted, withheld,
+    blank or set aside as misread, and none looks cut short or garbled. A few clues left of a puzzle are mostly
+    the ones its page must settle. A clue the run withholds all the same is due again at home (store)."""
+    import clue_cutoff
+    import groups
+    import provenance
+    import puzzle_io
+    entries = puzzle.get("entries") or []
+    items = [*entries, *(item for *_, item in groups.also_clues(entries))]
+    return (bool(entries) and not any(e.get("annotation") or e.get(puzzle_io.WITHHELD) for e in items)
+            and len(puzzle_io.clued(entries)) == len(entries)
+            and not provenance.set_aside(puzzle) and not clue_cutoff.suspects(puzzle))
+
+
 def home_only(pid):
     """Why `pid` must be hinted at home, or None when a cloud run has all that a home run would: the repo."""
     import annotate_check
@@ -324,9 +339,18 @@ def home_only(pid):
         return "an earlier run's fill is kept at home"
     if corroborate.may_have_post(pid):
         return "its answers are compared with a blog post cached at home, or the posts' index does not read"
-    if not annotate_check.no_page_image(puzzle):
+    if not annotate_check.no_page_image(puzzle) and not untouched(puzzle):
         return "it has a page image to read"
     return None
+
+
+def has_page_image(pid):
+    """Whether home has a page image of `pid`, which a run it is lent to is told it cannot open."""
+    import annotate_check
+    import puzzle_paths
+    from puzzle_io import read_puzzle_file
+    path = puzzle_paths.find(pid)   # one held as its clues alone is lent only without (untouched)
+    return path is not None and not annotate_check.no_page_image(read_puzzle_file(path))
 
 
 def solves(pid):
@@ -391,7 +415,7 @@ def bagger(runs, queue):
 
 
 #: Raised when home_only's answer changes for a puzzle: what was remembered under another rule is asked again.
-RULE = 6
+RULE = 7
 
 
 class Whose:
@@ -617,6 +641,7 @@ def home(queue, now=None):
 
 #: The word of the task that names the blog-series puzzles home found no post of (cloud_run.sh start).
 NO_POST_ARG = "no-post:"
+SCAN_ARG = "scan:"
 
 BRIEF = """Hint batch {batch}: {n} crossword puzzles.
 
@@ -642,11 +667,11 @@ def jobs_of(rec, ids=None):
 
 def brief(batch, jobs, model, effort):
     """The session's task. A cold solve is named by its id, hints on held answers as hint:ID[,ID...], a bag's together;
-    before them NO_POST_ARG and the ids of the jobs' "nopost"."""
+    before them NO_POST_ARG and the ids of the jobs' "nopost", then SCAN_ARG and those of their "scan"."""
     words = [j["ids"][0] if j["solve"] else "hint:" + ",".join(j["ids"]) for j in jobs]
-    nopost = [p for j in jobs for p in j.get("nopost", ())]
-    if nopost:
-        words.insert(0, NO_POST_ARG + ",".join(nopost))
+    for arg, key in ((SCAN_ARG, "scan"), (NO_POST_ARG, "nopost")):
+        if named := [p for j in jobs for p in j.get(key, ())]:
+            words.insert(0, arg + ",".join(named))
     return BRIEF.format(batch=batch, n=sum(len(j["ids"]) for j in jobs), branch=BRANCH + batch, model=model, effort=effort,
                         ids=" ".join(words))
 
@@ -658,13 +683,14 @@ def send(batch, ids, run=subprocess.run):
     now = time.time()
     until = now + HOURS * 3600
     # Asked here, where the posts' index is, and carried with each job to the session and the landing runner.
-    bare = {p for p in ids if corroborate.needs_posts(p) and not corroborate.may_have_post(p)}
+    told = {"nopost": {p for p in ids if corroborate.needs_posts(p) and not corroborate.may_have_post(p)},
+            "scan": {p for p in ids if has_page_image(p)}}
     land = {"land": "cloud"} if cloud_landings.at_cloud() else {}
     with locked():
         ids = [p for p in ids if holds(p, batch)]
         jobs = jobs_of(batches().get(batch) or {"ids": ids}, set(ids))
         ids = [p for j in jobs for p in j["ids"]]
-        jobs = [{**j, "nopost": named} if (named := [p for p in j["ids"] if p in bare]) else j for j in jobs]
+        jobs = [{**j, **{key: named for key, those in told.items() if (named := [p for p in j["ids"] if p in those])}} for j in jobs]
         for j in jobs:
             for p in j["ids"]:
                 _write_lease(p, batch, until, j["ids"][0])
@@ -880,16 +906,37 @@ def read_result(job, files):
     return out
 
 
+def due_again(data):
+    """The annotations `data` (an ann file) with each clue they withhold marked due once more: the run could not open
+    the page image home has, and home's next run is told to (annotate_check.recheck_view)."""
+    import puzzle_io
+    try:
+        ann = json.loads(data)
+    except ValueError:
+        return data   # what it is worth is the landing's to say
+    if not isinstance(ann, dict):
+        return data
+    for value in ann.values():
+        if isinstance(value, dict) and "withheld" in value:
+            value[puzzle_io.RECHECK] = puzzle_io.RECHECK_SCAN
+    return json.dumps(ann, ensure_ascii=False).encode()
+
+
 def store(job, files):
     """A checked result where the burn lands it from, in/<the job's first id>: whole, or not there at all.
-    `ids` there is the puzzles still to land, `kind` what the run was: solve, hint or bag, `nopost` the job's
-    (brief), which the landing runner reads."""
+    `ids` there is the puzzles still to land, `kind` what the run was: solve, hint or bag, `nopost` and
+    `scan` the job's (brief), which the landing runner reads."""
     pid = job["ids"][0]
     dest, part = root() / "in" / pid, root() / "in" / f".{pid}.part"
     shutil.rmtree(part, ignore_errors=True)
     files = {**files, "ids": "".join(p + "\n" for p in job["ids"]).encode(),
              "nopost": "".join(p + "\n" for p in job.get("nopost", ())).encode(),
+             "scan": "".join(p + "\n" for p in job.get("scan", ())).encode(),
              "kind": b"solve\n" if job["solve"] else b"bag\n" if len(job["ids"]) > 1 else b"hint\n"}
+    for p in job.get("scan", ()):
+        rel = "ann.json" if job["solve"] else f"ann/{p}.json"
+        if rel in files:
+            files[rel] = due_again(files[rel])
     for rel, data in files.items():
         (part / rel).parent.mkdir(parents=True, exist_ok=True)
         (part / rel).write_bytes(data)
