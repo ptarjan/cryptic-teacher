@@ -50,6 +50,7 @@ import time
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
+import json_merge
 import parallel  # the pages across the cores
 
 REPO = Path(__file__).resolve().parent.parent
@@ -167,11 +168,8 @@ def gzip_shim(rel):
         data = f.read()
     digest = hashlib.md5(data).hexdigest()
     if manifest.get(rel) != digest or not os.path.isfile(gz):
-        tmp = gz + ".tmp"
         # mtime=0: the same shim always makes the same bytes.
-        with open(tmp, "wb") as f:
-            f.write(gzip.compress(data, 9, mtime=0))
-        os.replace(tmp, gz)
+        json_merge.write_atomic(gz, gzip.compress(data, 9, mtime=0), sync=False)
     return rel, digest
 
 

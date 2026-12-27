@@ -65,6 +65,8 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
+import json_merge
+
 USAGE_URL = "https://api.anthropic.com/api/oauth/usage"
 # The old shape's field name, per group, for when `limits` isn't in the payload.
 LEGACY_FIELD = {"weekly": "seven_day"}
@@ -133,10 +135,7 @@ def _cache_write(key, value):
     data = _cache_read()
     data[key] = {"value": value, "at": _now().isoformat()}
     try:
-        tmp = CACHE_PATH + ".tmp"
-        with open(tmp, "w") as fh:
-            json.dump(data, fh, indent=2, sort_keys=True)
-        os.replace(tmp, CACHE_PATH)
+        json_merge.write_atomic(CACHE_PATH, json.dumps(data, indent=2, sort_keys=True), sync=False)
     except OSError as exc:
         print(f"note: cannot write {CACHE_PATH}: {exc}", file=sys.stderr)
 

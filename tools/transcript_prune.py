@@ -53,6 +53,7 @@ import time
 from pathlib import Path
 
 import footprint
+import json_merge
 import tree_sweep
 from turn_cost import CLAUDE_DIR
 
@@ -273,9 +274,7 @@ def finished(now=None):
         keep = recorded_ids(tree_sweep.main_checkout()) | running_ids()
         stripped, saved = cut_finished(job_projects(CLAUDE_DIR / "projects", tree_sweep.worktree_root()),
                                        keep, now, state)
-        tmp = memo.with_suffix(".tmp")
-        tmp.write_text(json.dumps(state))
-        tmp.replace(memo)
+        json_merge.write_atomic(memo, json.dumps(state), sync=False)
     if stripped:
         print(f"transcript prune: cut images from {stripped} finished session file(s), {saved / 1e9:.2f} GB")
     return 0

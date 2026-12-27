@@ -15,10 +15,12 @@ one "<item>/<edition dir>" a line when that edition's folder (and its saved read
     is never marked). Any other unit that
     reaches a file not here, or lists a folder there, waits; a folder listing is answered only once <ready>.got says
     "listed" of "!gale-crosswords/<folder>" (TLS/Fetched: every name is here, the uncopied ones as unreadable files).
-  - Fetches and the Trove and Nation units wait while the copy is in use; so do Listener pages, never marked ready.
+  - Fetches and the Trove units wait while the copy is in use; so do Listener pages, never marked ready.
   - No new plan is made: the saved one stands, less the reads done since it was made.
 
-Unset: every function here is a no-op."""
+laptop_ocr's collect files each answer as such a unit (run): one that waits is left pending.
+
+Unset: every function here is a no-op, run() being its work() alone."""
 import builtins
 import datetime
 import importlib
@@ -174,7 +176,7 @@ def waits(unit):
 
 
 def _waits(unit):
-    if unit.get("kind") == "fetch" or unit.get("paper") in ("trove", "nationmag"):
+    if unit.get("kind") == "fetch" or unit.get("paper") == "trove":
         return True
     ready = _STATE["ready"]
     if any(rel not in ready and not _page_here(rel) for rel in (unit["rel"], *(unit.get("needs") or ()))):
@@ -231,6 +233,31 @@ def check():
     """Raise again a NotCopied something swallowed (a bare except, a thread): called before a unit writes."""
     if _HIT[0] is not None:
         raise _HIT[0]
+
+
+def unmet(unit):
+    """The needs `unit` asked for (want) that the copier has not answered yet, sorted."""
+    if not path():
+        return []
+    refresh()
+    _new_wants()
+    return sorted(n for n, op in _STATE["wants"].get(_key(unit), ()) if not _satisfied(n, op))
+
+
+def run(unit, work):
+    """`work()`, `unit`'s, under guard(): (its result, None), or (None, the need) when it met something not copied yet, the
+    need asked for (want). Either way the guard is off again and nothing is held over to the next unit of this process."""
+    restore = guard()
+    try:
+        out = work()
+        check()
+        return out, None
+    except NotCopied as e:
+        want(unit, *e.args)
+        return None, e.args[0]
+    finally:
+        _HIT[0] = None
+        restore()
 
 
 def _saved_names():

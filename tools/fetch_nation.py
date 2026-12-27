@@ -34,6 +34,7 @@ from pathlib import Path
 import boilerplate  # the paper's publishing notes in the preamble; tools/boilerplate.py
 import downloads
 import http_fetch
+import json_merge
 import enumeration  # a clue's printed counts; tools/enumeration.py
 import light_spec
 import reconstruct_grid as rg
@@ -491,12 +492,9 @@ def _original_seen():
 
 
 def _save_original_seen(seen):
-    import os
     try:
         ORIGINAL_CACHE.parent.mkdir(parents=True, exist_ok=True)
-        tmp = ORIGINAL_CACHE.with_name(f"{ORIGINAL_CACHE.name}.{os.getpid()}.tmp")
-        tmp.write_text(json.dumps({"_code": ORIGINAL_CODE, "pages": seen}))
-        os.replace(tmp, ORIGINAL_CACHE)
+        json_merge.write_atomic(ORIGINAL_CACHE, json.dumps({"_code": ORIGINAL_CODE, "pages": seen}), sync=False)
     except OSError:
         pass
 

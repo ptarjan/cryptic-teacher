@@ -60,6 +60,7 @@ import fetch_fifteensquared as fsq
 import file_blog_puzzles
 import filing
 import ft_pdf_failed
+import json_merge
 import ft_pdf_jigsaw
 import ft_puzzles
 import http_fetch
@@ -247,9 +248,7 @@ def media_pdfs(hosts=PDF_HOSTS, spans=None, cache_name="orphans_cdx.json"):
 
     def save():
         CACHE.mkdir(parents=True, exist_ok=True)
-        tmp = cache_file.with_suffix(".tmp")
-        tmp.write_text(json.dumps(cache))
-        tmp.replace(cache_file)
+        json_merge.write_atomic(cache_file, json.dumps(cache), sync=False)
 
     # A task is (host, lo, hi, page); page None means "ask how many pages
     # first" (showNumPages), which the server answers in seconds even when the
@@ -479,10 +478,10 @@ def local_bytes(src, name, at):
     time.sleep(READ_PAUSE)
     data = downloads.paced_bytes(src)
     copy.parent.mkdir(parents=True, exist_ok=True)
-    tmp = copy.with_name(f".{name}.{os.getpid()}.tmp")
-    tmp.write_bytes(data)
-    os.utime(tmp, (at, at))
-    os.replace(tmp, copy)
+    with json_merge.atomic(copy, "wb", sync=False) as f:
+        f.write(data)
+        f.flush()   # nothing is written after the time is set
+        os.utime(f.fileno(), (at, at))
     return data
 
 

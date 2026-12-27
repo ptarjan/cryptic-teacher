@@ -38,6 +38,8 @@ import zlib
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import json_merge
+
 #: The jobs that make a part of the digests each: those that read them, but tests 0 (Chrome's, on a slower core).
 #: tests/test_row_share.py holds this to the workflow.
 JOBS = ("generated", "pages", *(f"smoke-{n}" for n in range(3)), *(f"tests-{n}" for n in range(1, 3)))
@@ -221,9 +223,7 @@ def fill(conn, ns, prefix, lack, make):
 
 def say(m, word):
     folder(m).mkdir(parents=True, exist_ok=True)
-    tmp = folder(m) / ".said"
-    tmp.write_text(word)
-    os.replace(tmp, folder(m) / "said")
+    json_merge.write_atomic(folder(m) / "said", word, sync=False)
 
 
 def told(m):

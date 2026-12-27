@@ -703,8 +703,9 @@ def gale_spans():
 
 
 #: The dailies whose dates with no issue in Gale's own issue list leave the target (no_issue): the Telegraph's were
-#: checked 2026-12-26 (214: 148 public holidays, 21 of the 1955 strike, 45 others, mostly the stoppages of 1970-74).
-NO_ISSUE_SERIES = ("telegraph",)
+#: checked 2026-12-26 (214: 148 public holidays, 21 of the 1955 strike, 45 others, mostly the stoppages of 1970-74); the
+#: Times' unlisted dates of 1930-72 are Good Fridays, Boxing Days and strikes too, but for 3 with an issue.
+NO_ISSUE_SERIES = ("telegraph", "times")
 NO_ISSUE = "Gale has no issue that day"
 
 

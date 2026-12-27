@@ -46,6 +46,7 @@ import time
 from pathlib import Path
 
 import gitio
+import json_merge
 
 #: Memory (bytes) that must stay available after a start, and one unit's share
 #: (CT_MEM_FLOOR overrides: tests run ticks on a host whose own memory must
@@ -313,13 +314,11 @@ def load_peaks(path=None, peaks=None):
 
 
 def save_peaks(path=None, peaks=None):
-    """Write `peaks` (PEAKS) as JSON, tmp + replace; False when it could not."""
+    """Write `peaks` (PEAKS) as JSON, whole; False when it could not."""
     path = Path(path or peaks_path())
-    tmp = path.with_name(path.name + f".{os.getpid()}.tmp")
     try:
         path.parent.mkdir(parents=True, exist_ok=True)
-        tmp.write_text(json.dumps({k: list(v) for k, v in (PEAKS if peaks is None else peaks).items()}))
-        os.replace(tmp, path)
+        json_merge.write_atomic(path, json.dumps({k: list(v) for k, v in (PEAKS if peaks is None else peaks).items()}), sync=False)
         return True
     except OSError:
         return False
@@ -447,15 +446,14 @@ def save_pool(path=None, drops=None, steady=None, unit_drops=None, planner=None,
     """Write `drops`, `steady`, `unit_drops` and `planner` (the module's own by default) as JSON, tmp + replace;
     False when it could not."""
     path = Path(path or pool_path())
-    tmp = path.with_name(path.name + f".{os.getpid()}.tmp")
     try:
         path.parent.mkdir(parents=True, exist_ok=True)
-        tmp.write_text(json.dumps({"low_drops": list(DROPS if drops is None else drops),
-                                   "unit_drops": list(UNIT_DROPS if unit_drops is None else unit_drops),
-                                   "planner": list(PLANNER if planner is None else planner),
-                                   "joint_drops": list(JOINT_DROPS if joint is None else joint),
-                                   "steady": {k: list(v) for k, v in (STEADY if steady is None else steady).items()}}))
-        os.replace(tmp, path)
+        held = {"low_drops": list(DROPS if drops is None else drops),
+                "unit_drops": list(UNIT_DROPS if unit_drops is None else unit_drops),
+                "planner": list(PLANNER if planner is None else planner),
+                "joint_drops": list(JOINT_DROPS if joint is None else joint),
+                "steady": {k: list(v) for k, v in (STEADY if steady is None else steady).items()}}
+        json_merge.write_atomic(path, json.dumps(held), sync=False)
         return True
     except OSError:
         return False

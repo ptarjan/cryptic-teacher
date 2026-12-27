@@ -60,21 +60,33 @@ from pathlib import Path
 MISSING = object()
 
 
-def write_atomic(path, text):
-    """Write `text` (or bytes) to `path` whole or not at all: a temp file in the
+@contextlib.contextmanager
+def atomic(path, mode="w", sync=True):
+    """`path` open for writing (json.dump, pickle.dump, an image's save) whole or not at all: a temp file in the
     same directory, flushed to disk, then os.replace'd over it, so a reader (the
     burn loading a source table, its `git add`) never sees a half-written file,
     and a kill mid-write leaves the old file or the new one (10-23: a bridge
-    restart left empty .json/.js files). Returns the new file's inode."""
+    restart left empty .json/.js files). An error in the block leaves the old file and no temp file.
+    sync=False skips the flush to disk: for a cache, or a state the next run makes again, which a power cut may lose."""
     path = Path(path)
     part = path.with_name(f".{path.name}.{os.getpid()}.part")
-    with open(part, "wb") as f:
+    try:
+        with open(part, mode, encoding=None if "b" in mode else "utf-8") as f:
+            yield f
+            f.flush()
+            if sync:
+                os.fsync(f.fileno())
+        os.replace(part, path)
+    except BaseException:
+        part.unlink(missing_ok=True)
+        raise
+
+
+def write_atomic(path, text, sync=True):
+    """Write `text` (or bytes) to `path` whole or not at all (atomic). Returns the new file's inode."""
+    with atomic(path, "wb", sync) as f:
         f.write(text if isinstance(text, bytes) else text.encode("utf-8"))
-        f.flush()
-        os.fsync(f.fileno())
-        ino = os.fstat(f.fileno()).st_ino
-    os.replace(part, path)
-    return ino
+        return os.fstat(f.fileno()).st_ino
 
 
 @contextlib.contextmanager

@@ -12,8 +12,7 @@ seeing it. The rule (no paper or year named):
   order   the other never-read reads of a paper go by their group's measured NEW PUZZLES PER JOB-HOUR of the first
           reads it was given, scans and deferred runs of its pages included (value: (new + p*h) / (hours + h), p the
           rate of all groups together and h one average page's hours: what an unmeasured group gets), best first
-          across ALL papers, date order kept inside a group; a page with held puzzles behind them, the pages of
-          LAST_PAPERS behind all. Filed and failed reads count alike here (standing_counts): 12-15, the failures of a group filing
+          across ALL papers, date order kept inside a group; a page with held puzzles behind them. Filed and failed reads count alike here (standing_counts): 12-15, the failures of a group filing
           0 of 16 aged out, it stood as unmeasured at 0.5, above every group that files a third of its pages, and all
           95 of its pages (puzzles held already) were read at once, for nothing, not its 4 scouts.
   age     a filed first read counts for OK_HOURS, a failed one only for FAIL_HOURS: a failing group gets fresh scouts
@@ -232,13 +231,13 @@ def spread(pages, k):
     return [pages[int((i + 0.5) * len(pages) / k)] for i in range(k)]
 
 
-def arrange(reads, counts, exempt=(), last=(), order=None):
+def arrange(reads, counts, exempt=(), order=None):
     """(reads in the new order, scouts, held) for the plan's `reads` (units in dispatch order).
     Only the slots of never-read reads of papers not in `exempt` change hands; every other unit keeps its place.
     `scouts` are the units leading (copies marked "scout": the queue runs at most one scout unit at a time), then
     every other never-read read of every paper, best group first by `value` (12-10: equal turns by paper gave a group
     yielding 51% new puzzles the same share of slots as papers yielding none); a page whose puzzles are held already goes
-    behind the others, and the units of `last` (LAST_PAPERS) behind those. `held` [(group, filed, outcomes, pages)]
+    behind the others. `held` [(group, filed, outcomes, pages)]
     are the groups behind a better group of their paper. `counts` says which groups are due scouts; `order`
     (standing_counts; `counts` when None) is what the groups are ordered by."""
     order = counts if order is None else order
@@ -260,7 +259,7 @@ def arrange(reads, counts, exempt=(), last=(), order=None):
     scouts = [{**u, "scout": True} for u in picked]
     # the remaining units of every paper, best group first (stable: the old order inside a group and among equals)
     rest = [reads[i] for i in slots if id(reads[i]) not in lead]
-    rest.sort(key=lambda u: (u.get("paper") in last, bool(u.get("heldPuzzles")), -shares[group_of(u["rel"])]))
+    rest.sort(key=lambda u: (bool(u.get("heldPuzzles")), -shares[group_of(u["rel"])]))
     out = list(reads)
     for i, u in zip(slots, scouts + rest):
         out[i] = u

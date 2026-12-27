@@ -160,7 +160,12 @@ alert() {
   # as a problem is what costs the ⚠️ its meaning. A caller says so for one
   # message — ALERT_ICON="✅" alert "..." — and it falls back to a warning on
   # every call that does not, so nothing goes quiet by forgetting.
-  if "$wake_sh" -c "$ALERT_CHANNEL" "${ALERT_ICON:-⚠️} cryptic-teacher: $*"; then
+  # A room's own process is refused a room that is not here (wake.sh reroutes
+  # only a scheduled job's), so an alert it raised reached nobody (12-26:
+  # cryptic-crosswords, gone): it then goes to the room that does this work.
+  local said="${ALERT_ICON:-⚠️} cryptic-teacher: $*"
+  if "$wake_sh" -c "$ALERT_CHANNEL" "$said" ||
+     "$wake_sh" -c "${ALERT_FALLBACK_CHANNEL:-cryptic-desktop}" "(for $ALERT_CHANNEL) $said"; then
     touch "$stamp" 2>/dev/null || true
   else
     echo "the alert could not be sent: wake.sh failed"

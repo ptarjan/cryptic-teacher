@@ -110,6 +110,12 @@ rows = {"t-1/1-across": ["A fyne clue here", "A fine clue here", why],
 run((
     ("moved row the file shows is kept", sorted(F.shown_rows({"t-1/1-across": rows["t-1/1-across"]}, {"t-1/1-across"})), ["t-1/1-across"]),
     ("moved row for another clue text is dropped", F.shown_rows({"t-1/2-across": rows["t-1/2-across"]}, {"t-1/2-across"}), {}),
+    ("a moved answer the original stores is kept, another is dropped, an unmoved one left",
+     sorted(F.true_answers({"t-1/1-across": ["RATEL", "RATED", why], "t-1/2-across": ["CAT", "COT", why], "t-2/2-across": ["CAT", "COT", why]},
+                           {"t-1/1-across", "t-1/2-across"},
+                           {"entries": [{"number": 1, "direction": "across", "solution": "RATED"},
+                                        {"number": 2, "direction": "across", "solution": "CUT"}]})),
+     ["t-1/1-across", "t-2/2-across"]),
     ("unmoved row is left", sorted(F.shown_rows({"t-1/2-across": rows["t-1/2-across"]}, set())), ["t-1/2-across"]),
 ))
 

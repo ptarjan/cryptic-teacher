@@ -77,9 +77,6 @@ for u in out2:
 check("papers have no turns: the best group of any paper goes first, its whole run",
       firsts == ["GaleIndependent 1980s", "GaleTelegraph 1960s", "GaleTelegraph 1950s"]
       and all(u["paper"] == "galeindependent" for u in out2[:50]), firsts)
-out3 = [u for u in F.arrange(reads, done2, (), ("galeindependent",))[0] if F.is_first_read(u)]
-check("the pages of a last paper stay behind every other paper's, whatever its share",
-      all(u["paper"] == "galeindependent" for u in out3[-50:]) and out3[0]["paper"] == "telegraph")
 _held = [{**u, "heldPuzzles": True} if i == 0 else u for i, u in enumerate(reads)]
 out4 = [u for u in F.arrange(_held, done2)[0] if F.is_first_read(u)]
 check("a page with held puzzles goes behind the other papers' pages of a lower share too",
@@ -132,18 +129,15 @@ check("group_of keeps an unnumbered page that names a crossword apart", F.group_
 F._SHAPES.clear()
 F._PUZZLELESS.clear()
 
-# The Nation's editions (NationScans<year>/<day>) are a group of their own per decade and run behind every other
-# paper's never-read pages (edition_queue.behind_last puts them last first): their scouts still lead, the rest stay last.
+# The Nation's editions (NationScans<year>/<day>) are a group of their own per decade, ordered by yield like any paper's.
 nation = [page("nationmag", "NationScans1946", f"1946-{1 + i // 28:02d}-{1 + i % 28:02d}") for i in range(30)]
 check("group_of names a Nation edition's decade", F.group_of(nation[0]["rel"]) == "NationScans194 1940s", F.group_of(nation[0]["rel"]))
-behind = [u for u in reads if u["paper"] != "nationmag"] + nation
-n_out, n_scouts, _ = F.arrange(behind, {}, (), ("nationmag",))
-nation_scouts = [u for u in n_scouts if u["paper"] == "nationmag"]
-nation_rest = [u for u in nation if u["rel"] not in {v["rel"] for v in nation_scouts}]
-check("the Nation's group is scouted like any other: 4 pages", len(nation_scouts) == 4, len(nation_scouts))
-check("the Nation's scouts stand among the other scouts, ahead of every unscouted never-read page",
-      all(n_out.index(u) < n_out.index(next(v for v in n_out if v not in n_scouts and F.is_first_read(v))) for u in nation_scouts))
-check("the Nation's other pages stay behind every other paper's", n_out[-len(nation_rest):] == nation_rest, len(nation_rest))
+mixed = [u for u in reads if u["paper"] != "nationmag"] + nation
+tally = {F.group_of(u["rel"]): (0, F.TARGET) for u in mixed if F.is_first_read(u)}
+tally["NationScans194 1940s"] = (F.TARGET, F.TARGET)
+n_out, _, _ = F.arrange(mixed, tally)
+check("a Nation group that files more than the rest is read first",
+      [u for u in n_out if F.is_first_read(u)][:len(nation)] == nation, len(nation))
 
 # 12-10: a first read counts by new puzzles; old-shape rows count for nothing; held-puzzle pages go last and are not scouts.
 import json

@@ -247,12 +247,8 @@ import { renderHintPanel } from "./panel.js";
     playRingFlip(prevRects);
   }
 
-  function ringDraw(ann, key) {
-    // Letters and order are read off `ring` from here on, not off the fresh
-    // fodder split above: typing into the ring (addRingLetter/removeLastRingLetter)
-    // edits `ring.letters` directly, and a re-render must draw what is there now,
-    // not re-deal the clue's original fodder out from under an edit in progress.
-    //
+  // The order the tiles are drawn in, settled round the letters the grid already holds.
+  function settleRing(key) {
     // The pins are recomputed on EVERY render rather than kept on `ring`,
     // because the thing they are read off — the letters in the grid — changes
     // under the ring while it is open. Typing a crossing letter has to move its
@@ -274,99 +270,112 @@ import { renderHintPanel } from "./panel.js";
       });
       ring.order = dealRing(ring.letters, ring.forbidden, ring.order, free);
     }
-    const pinnedTile = {};
-    Object.keys(ring.pins).forEach((p) => { pinnedTile[ring.pins[p]] = true; });
+  }
+
+  // One ring per word of the answer, in order, as long as the words account
+  // for exactly the letters in hand: typing into the ring makes a set that is
+  // no longer the answer's, and a cut that does not add up would put a word
+  // boundary at a letter that is not one.
+  function wordCuts(ann) {
     const n = ring.letters.length;
-    // The ring grows with the fodder so the tiles never overlap; the disc is
-    // sized off the same radius so the box is never taller than its contents.
-    // What has to clear is the straight line between two neighbouring tiles,
-    // not the arc through them: spacing the centres by arc length (n * pitch /
-    // 2PI) leaves a chord of 2R*sin(PI/n), which is shorter than the tile at
-    // every length and gets worse the more letters there are. Solving the chord
-    // for the pitch instead is the right sum. Capped so a
-    // very long fodder cannot push the disc wider than a phone.
-    const PITCH = 42;
-    // One ring per word of the answer, in order, as long as the words account
-    // for exactly the letters in hand: typing into the ring makes a set that is
-    // no longer the answer's, and a cut that does not add up would put a word
-    // boundary at a letter that is not one.
     const lens = ringWords(ann).map((w) => w.length);
     const cuts = (lens.length > 1 && lens.reduce((a, b) => a + b, 0) === n) ? lens : [n];
-    let from = 0;
-    // ONE ring, with a gap in it where each word of the answer ends. Two rings
-    // side by side would be two objects to compare — which is the four and which
-    // the five would have to be counted rather than seen. A break in a single
-    // circle is the same fact told once: the
-    // letters are still one jumble, which is what an anagram is, and the shape
-    // of the answer is drawn through them rather than beside them.
-    //
-    // A break costs one tile's worth of arc, so the circle is sized for the
-    // letters plus the gaps and the pitch between neighbours holds either side
-    // of one. There is a break after EVERY word, the last one included: a
-    // circle has no end, so a gap only between words leaves the last word
-    // running straight into the first and the reader counting to find where
-    // one stops. One word gets no breaks at all — an unbroken ring is the
-    // whole point of it.
-    // A tile is the same button whichever shape it sits in; only where it goes
-    // differs, so the ring and the line share it.
-    const chosen = (idx) => String(ring.sel) === String(idx) && !ring.struck[idx];
-    const tile = (idx, w, x, y, extra) => `<button type="button" class="ana-tile${
-        ring.struck[idx] ? " struck" : ""}${chosen(idx) ? " sel" : ""}${pinnedTile[idx] ? " fixed" : ""}"
+    return cuts;
+  }
+
+  // A tile is the same button whichever shape it sits in; only where it goes
+  // differs, so the ring and the line share it.
+  function tileHTML(idx, w, x, y, extra) {
+    const fixed = Object.values(ring.pins).includes(idx);
+    const chosen = String(ring.sel) === String(idx) && !ring.struck[idx];
+    return `<button type="button" class="ana-tile${
+        ring.struck[idx] ? " struck" : ""}${chosen ? " sel" : ""}${fixed ? " fixed" : ""}"
           data-ana="${idx}" data-word="${w}" aria-pressed="${ring.struck[idx] ? "true" : "false"}"
-          title="${pinnedTile[idx] ? "Already in the crossword grid — fixed in its place"
+          title="${fixed ? "Already in the crossword grid — fixed in its place"
             : ring.struck[idx] ? "Crossed off — tap to put it back"
-            : chosen(idx) ? "Selected — tap again or press Backspace to cross it off"
+            : chosen ? "Selected — tap again or press Backspace to cross it off"
             : "Tap to select, then tap again to cross off"}"
           style="left:calc(50% + ${x}px);
                  top:calc(50% + ${y}px)${extra || ""}">${ring.letters[idx]}</button>`;
-    const focus = ringKbdFocused() ? " ana-focus" : "";
-    // Once a letter is pinned the circle is the wrong shape. A ring says the
-    // letters have no order, and a pinned letter is exactly a piece of order:
-    // it is letter 4 of the answer, not "somewhere round there". Counting
-    // clockwise from the top to find slot 4 is work the solver should not be
-    // doing, so with any pin the tiles stand in a LINE in answer order, the
-    // way the light itself runs, each pinned letter in its own slot and the
-    // free ones filling the slots between. Words are split by a gap, and a word
-    // that would push the line wider than the ring ever gets starts a new row.
-    // No pins, no order: the ring stays.
-    if (Object.keys(ring.pins).length) {
-      const MAXW = 314;  // the widest the ring itself is ever drawn
-      const rows = [];   // each row: [[word index, start, len], ...]
-      let start = 0, row = [], used = 0;
-      cuts.forEach((len, w) => {
-        const need = used ? used + 1 + len : len;   // +1: the gap before this word
-        if (row.length && need * PITCH > MAXW) { rows.push(row); row = []; used = 0; }
-        row.push([w, start, len]);
-        used = used ? used + 1 + len : len;
-        start += len;
-      });
-      rows.push(row);
-      const width = (r) => r.reduce((a, [, , len]) => a + len, 0) + r.length - 1;
-      const widest = Math.max(...rows.map(width));
-      // A single word longer than the panel is wide closes the tiles up rather
-      // than wrapping mid-word, which would put a break where the answer has none.
-      const pitch = Math.min(PITCH, Math.floor(MAXW / widest));
-      const narrow = pitch < PITCH ? `;min-width:0;width:${pitch - 3}px;padding-left:0;padding-right:0` : "";
-      const ROW = 46;
-      const tiles = rows.map((r, ri) => {
-        const y = Math.round((ri - (rows.length - 1) / 2) * ROW);
-        let slot = 0;
-        const left = -((width(r) - 1) / 2) * pitch;
-        return r.map(([w, s0, len]) => {
-          const out = ring.order.slice(s0, s0 + len).map((idx, k) =>
-            tile(idx, w, Math.round(left + (slot + k) * pitch), y, narrow)).join("");
-          slot += len + 1;
-          return out;
-        }).join("");
+  }
+
+  // The ring grows with the fodder so the tiles never overlap; the disc is
+  // sized off the same radius so the box is never taller than its contents.
+  // What has to clear is the straight line between two neighbouring tiles,
+  // not the arc through them: spacing the centres by arc length (n * pitch /
+  // 2PI) leaves a chord of 2R*sin(PI/n), which is shorter than the tile at
+  // every length and gets worse the more letters there are. Solving the chord
+  // for the pitch instead is the right sum. Capped so a
+  // very long fodder cannot push the disc wider than a phone.
+  const PITCH = 42;
+
+  const MAXW = 314;  // the widest the ring itself is ever drawn
+
+  // The words of a line, as rows: [[word index, start, len], ...] each.
+  function lineRows(cuts) {
+    const rows = [];
+    let start = 0, row = [], used = 0;
+    cuts.forEach((len, w) => {
+      const need = used ? used + 1 + len : len;   // +1: the gap before this word
+      if (row.length && need * PITCH > MAXW) { rows.push(row); row = []; used = 0; }
+      row.push([w, start, len]);
+      used = used ? used + 1 + len : len;
+      start += len;
+    });
+    rows.push(row);
+    return rows;
+  }
+
+  // Once a letter is pinned the circle is the wrong shape. A ring says the
+  // letters have no order, and a pinned letter is exactly a piece of order:
+  // it is letter 4 of the answer, not "somewhere round there". Counting
+  // clockwise from the top to find slot 4 is work the solver should not be
+  // doing, so with any pin the tiles stand in a LINE in answer order, the
+  // way the light itself runs, each pinned letter in its own slot and the
+  // free ones filling the slots between. Words are split by a gap, and a word
+  // that would push the line wider than the ring ever gets starts a new row.
+  // No pins, no order: the ring stays.
+  function lineHTML(cuts, focus) {
+    const rows = lineRows(cuts);
+    const width = (r) => r.reduce((a, [, , len]) => a + len, 0) + r.length - 1;
+    const widest = Math.max(...rows.map(width));
+    // A single word longer than the panel is wide closes the tiles up rather
+    // than wrapping mid-word, which would put a break where the answer has none.
+    const pitch = Math.min(PITCH, Math.floor(MAXW / widest));
+    const narrow = pitch < PITCH ? `;min-width:0;width:${pitch - 3}px;padding-left:0;padding-right:0` : "";
+    const ROW = 46;
+    const tiles = rows.map((r, ri) => {
+      const y = Math.round((ri - (rows.length - 1) / 2) * ROW);
+      let slot = 0;
+      const left = -((width(r) - 1) / 2) * pitch;
+      return r.map(([w, s0, len]) => {
+        const out = ring.order.slice(s0, s0 + len).map((idx, k) =>
+          tileHTML(idx, w, Math.round(left + (slot + k) * pitch), y, narrow)).join("");
+        slot += len + 1;
+        return out;
       }).join("");
-      const lineDisc = `<div class="ana-disc ana-line${focus}" style="width:${
-        widest * pitch + 44}px;height:${rows.length * ROW + 26}px">${tiles}</div>`;
-      return `<div class="anagram-ring">
-      <div class="ana-discs">${lineDisc}</div>
-      <button type="button" id="ana-shuffle" class="ghost small">Shuffle</button>
-    </div>`;
-    }
-    const slots = n + (cuts.length > 1 ? cuts.length : 0);
+    }).join("");
+    return `<div class="ana-disc ana-line${focus}" style="width:${
+      widest * pitch + 44}px;height:${rows.length * ROW + 26}px">${tiles}</div>`;
+  }
+
+  // ONE ring, with a gap in it where each word of the answer ends. Two rings
+  // side by side would be two objects to compare — which is the four and which
+  // the five would have to be counted rather than seen. A break in a single
+  // circle is the same fact told once: the
+  // letters are still one jumble, which is what an anagram is, and the shape
+  // of the answer is drawn through them rather than beside them.
+  //
+  // A break costs one tile's worth of arc, so the circle is sized for the
+  // letters plus the gaps and the pitch between neighbours holds either side
+  // of one. There is a break after EVERY word, the last one included: a
+  // circle has no end, so a gap only between words leaves the last word
+  // running straight into the first and the reader counting to find where
+  // one stops. One word gets no breaks at all — an unbroken ring is the
+  // whole point of it.
+  function circleHTML(cuts, focus) {
+    let from = 0;
+    const slots = ring.letters.length + (cuts.length > 1 ? cuts.length : 0);
     const radius = Math.max(56, Math.min(140,
       Math.ceil(PITCH / (2 * Math.sin(Math.PI / Math.max(3, slots))))));
     const d = radius * 2 + 34;
@@ -376,18 +385,29 @@ import { renderHintPanel } from "./panel.js";
       from += len;
       return slice.map((idx, pos) => {
         const a = ((before + pos) / slots) * 2 * Math.PI - Math.PI / 2;
-        return tile(idx, w, Math.round(Math.cos(a) * radius), Math.round(Math.sin(a) * radius));
+        return tileHTML(idx, w, Math.round(Math.cos(a) * radius), Math.round(Math.sin(a) * radius));
       }).join("");
     }).join("");
-    const discs = `<div class="ana-disc${focus}" style="width:${
+    return `<div class="ana-disc${focus}" style="width:${
       d}px;height:${d}px">${tiles}</div>`;
+  }
+
+  function ringDraw(ann, key) {
+    // Letters and order are read off `ring` from here on, not off the fresh
+    // fodder split above: typing into the ring (addRingLetter/removeLastRingLetter)
+    // edits `ring.letters` directly, and a re-render must draw what is there now,
+    // not re-deal the clue's original fodder out from under an edit in progress.
+    settleRing(key);
+    const cuts = wordCuts(ann);
     // ana-focus is a plain function of activeElement at render time, not of a
     // focus/blur listener toggling a class: the disc is thrown away and rebuilt
     // on every keystroke (a new tile has to be drawn), so anything the DOM
     // itself would have set on the old disc is gone with it. Deriving the class
     // fresh on every render is what makes the ring survive its own redraws.
+    const focus = ringKbdFocused() ? " ana-focus" : "";
+    const disc = Object.keys(ring.pins).length ? lineHTML(cuts, focus) : circleHTML(cuts, focus);
     return `<div class="anagram-ring">
-      <div class="ana-discs">${discs}</div>
+      <div class="ana-discs">${disc}</div>
       <button type="button" id="ana-shuffle" class="ghost small">Shuffle</button>
     </div>`;
   }

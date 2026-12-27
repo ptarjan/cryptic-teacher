@@ -189,6 +189,23 @@ def spaced(text):
     return re.sub("\\s*\u2014\\s*", HOUSE, text)
 
 
+#: A scan's hyphen spaced before and closed after that is certainly a dash whose second space the reader lost: before a
+#: pronoun or a clause's contraction ("monstrous -it's"), which ends no compound, or after a mark ("doubt, -for").
+#: A line's broken word keeps its hyphen on its first half ("weight- watchers"), and a space after alone stays. Elsewhere
+#: a hyphen so spaced may be a compound's ("self -discipline", "baby -farmer"), a blanked word's ending ("-ed") or a
+#: speck, which the text alone does not tell from a dash.
+_LOST_SPACE = re.compile(
+    r"(?<=[\w)\"'!?.,;:]) -(?=(?:(?:it|he|she|they|we)(?:'(?:s|m|re|ll|ve|d))?|(?:that|there|here|what|who|let)'s|"
+    r"I'(?:m|ll|ve|d)|I)(?![\w'\u2019-]))"
+    r"|(?<=[,;:!?]) -(?=[A-Za-z]{2})(?!(?:ed|er|ers|est|ing|ly)\b)", re.IGNORECASE)
+
+
+def lost_space(text):
+    """`text` (a clue read off a scan) with each dash that lost its second space (_LOST_SPACE) set as the house does.
+    For scan text only: fetch_puzzle's normal() leaves a lone hyphen spaced on one side as served."""
+    return _LOST_SPACE.sub(HOUSE, text)
+
+
 def stale(entry):
     """[(holder, key)] of each annotation string in `entry` that quotes its
     clue with a dash or ellipsis spelt other than the clue spells it."""

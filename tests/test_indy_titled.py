@@ -32,6 +32,20 @@ check("a Times row is not due", not fa.indy_titled_due(dict(row, edition="GaleTi
 check("INDY_TITLED ranked", fa.INDY_TITLED in fa.RANKS)
 found = {"date": "2012-03-13", "puzzles": [{"number": 7928, "leaf": 0, "box": [0, 0, 1, 1]}], "solutions": []}
 check("a titled scan is left alone", fa.indy_titled(fa.Path("/nonexistent"), found) is found)
+# A title far from the date's ("1" beside a solution heading read as "0") is no title: the row is scanned and read once.
+refused = {"number": 1, "cause": "number-date-mismatch", "refused": "No 1 is not near the 1961 the date 1993-01-20 implies"}
+far = {"edition": "GaleIndependent1993UKEnglish/1993-01-20", "inputs": "x", "readAt": "2026-12-01T00:00:00+00:00",
+       "scan": {"date": "1993-01-20", "item": "GaleIndependent1993UKEnglish", "solutions": [],
+                "puzzles": [{"number": 1, "leaf": 0, "box": [0, 0, 1, 1]}]}, "verdicts": [refused]}
+check("a far-titled refused row is due, its scan stale", fa.indy_titled_due(far) and not fa.scan_current(dict(far, filesHash="h", scanKey="x"), "h"))
+near = dict(far, scan=dict(far["scan"], **{fa.INDY_FAR_LOOKED: True, "puzzles": [{"number": 1951, "leaf": 0, "box": [0, 0, 1, 1]}]}))
+check("its rescan's near title is due to be read, past the blanket reason",
+      fa.blanket_or_fix(near, "titles changed") == fa.INDY_TITLED)
+check("once read it is not due", not fa.indy_titled_due(dict(near, verdicts=[{"number": 1951, "refused": "no reading parses"}])))
+check("a rescan that found no near title is not due again",
+      not fa.indy_titled_due(dict(far, scan=dict(far["scan"], **{fa.INDY_FAR_LOOKED: True}))))
+check("another refusal of a far number is left alone",
+      not fa.indy_titled_due(dict(far, verdicts=[dict(refused, refused="No 1 is already filed for another date")])))
 day = fa.datetime.date(2004, 4, 12)
 check("a 2004 'No. 5455 Monday 12 April' line is read", fa.indy_day_number("No. 5455 Monday 12 April", day, 5459) == 5455)
 check("the glued line is read", fa.indy_day_number("5455Monday12April", day, 5459) == 5455)

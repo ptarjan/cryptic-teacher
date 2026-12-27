@@ -35,6 +35,7 @@ import json
 import os
 import time
 
+import json_merge
 import puzzle_paths
 
 RECORD = "shims.md5.json"
@@ -112,11 +113,8 @@ def save():
     for folder, held in _LOADED.items():
         if not held[1]:
             continue
-        part = folder / f".{RECORD}.{os.getpid()}.part"
         try:
-            part.write_text(json.dumps(held[0], separators=(",", ":")), encoding="utf-8")
-            os.replace(part, folder / RECORD)
+            json_merge.write_atomic(folder / RECORD, json.dumps(held[0], separators=(",", ":")), sync=False)
         except OSError:
-            part.unlink(missing_ok=True)
             continue
         held[1] = False

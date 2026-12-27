@@ -78,6 +78,7 @@ import traceback
 from zoneinfo import ZoneInfo
 
 import gitio
+import json_merge
 import wake_room
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -381,9 +382,7 @@ def mark(key, state, note="", weight=None, today=None):
     mine.setdefault("items", {})[key] = {"state": state, "date": (today or datetime.date.today()).isoformat(),
                                          "weight": weight, "note": note}
     ITEMS.parent.mkdir(parents=True, exist_ok=True)
-    tmp = ITEMS.with_suffix(".tmp")
-    tmp.write_text(json.dumps(mine, indent=1) + "\n")
-    os.replace(tmp, ITEMS)
+    json_merge.write_atomic(ITEMS, json.dumps(mine, indent=1) + "\n", sync=False)
 
 
 def pick_raise(waste_items, items, today):
@@ -464,9 +463,7 @@ def read_rows(path=None):
 def write_rows(rows, path=None):
     path = path or LEDGER
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(".tmp")
-    tmp.write_text("".join(json.dumps(r) + "\n" for r in sorted(rows, key=lambda r: r["date"])))
-    os.replace(tmp, path)
+    json_merge.write_atomic(path, "".join(json.dumps(r) + "\n" for r in sorted(rows, key=lambda r: r["date"])), sync=False)
 
 
 def cost_pairs(row, prev):

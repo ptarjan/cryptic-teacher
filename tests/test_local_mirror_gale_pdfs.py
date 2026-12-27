@@ -30,8 +30,11 @@ def missed(f, *a):
 
 
 units = [unit(r) for r in ("mephisto:GALE_FP1.pdf", "mephisto:GALE_FP2.pdf", "tls:GALE_EX1.pdf", "GM2500195201.pdf", "rejoin:9")]
-units += [unit("tls:GALE_EX1.pdf", "trove"), unit("tls:GALE_EX1.pdf", "nationmag"), unit("tls:GALE_EX1.pdf", kind="fetch")]
+units += [unit("tls:GALE_EX1.pdf", "trove"), unit("tls:GALE_EX1.pdf", kind="fetch")]
 assert lm.ready_only(units) == [units[0], units[2]]
+# A Nation edition runs once copied, like any paper's.
+nation = unit("mephisto:GALE_FP1.pdf", "nationmag")
+assert lm.ready_only([nation]) == [nation]
 
 # a page copied after the copier's own pass is never marked: its being here is enough
 jumbo = base / "Gale crosswords" / "TimesJumbo" / "Fetched"

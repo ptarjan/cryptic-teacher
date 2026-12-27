@@ -84,6 +84,10 @@ def quick():
     return G.Pacer(ramp=0, wind=0, stop=0)  # no climb: these checks are not about the load
 
 
+MIN_CARD_S = G.MIN_CARD_S
+G.MIN_CARD_S = 0.05  # the checks below send small inputs: the floor has its own
+
+
 def batch(w=320, n=2):
     return np.random.default_rng(w + n).random((n, 3, 48, w), dtype=np.float32)
 
@@ -100,6 +104,11 @@ big = batch(1800, 6)
 check("a wide batch too", card_run(REC, big)[0].tobytes(), client.run(rec, None, {"x": big})[0].tobytes())
 check("the client says the card is serving", True, client.serving())
 check("one short word stays on the CPU", None, client.run(rec, None, {"x": batch(96, 1)}))
+G.MIN_CARD_S, small = MIN_CARD_S, G._STATS["small"]
+check("an input the unit reads itself in under MIN_CARD_S is not sent", None, client.run(rec, None, {"x": x}))
+check("and is counted", 1, G._STATS["small"] - small)
+check("a longer one is sent", True, client.run(rec, None, {"x": batch(900, 6)}) is not None)
+G.MIN_CARD_S = 0.05
 check("past the recogniser's widest stays on the CPU", None, client.run(rec, None, {"x": batch(2100, 6)}))
 check("past the detector's largest stays on the CPU", None,
       client.run(Session(DET), None, {"x": np.zeros((1, 3, 2100, 2100), np.float32)}))
@@ -112,6 +121,19 @@ server.inside = G.CARD_QUEUE
 check("a full queue leaves the run to the CPU at once", (None, "busy"), (client.run(rec, None, {"x": x}), client.why))
 server.inside = 0
 check("and asks again the next time", True, client.run(rec, None, {"x": x}) is not None)
+
+# A unit is told busy when its turn would come after its own run would end.
+own = G.CPU_S_PER_MPX[REC] * 2 * 48 * 320 / 1e6  # what the unit says its processor would take
+server.inside, server.run_avg = 2, own
+before = server.stats()["late"]
+check("a turn later than the unit's own run is busy", (None, "busy"), (client.run(rec, None, {"x": x}), client.why))
+check("and counted as a long wait", 1, server.stats()["late"] - before)
+server.run_avg = own / 10
+check("a sooner one is taken", True, client.run(rec, None, {"x": x}) is not None)
+server.inside, server.run_avg = 0, own * 9
+check("an idle card takes it whatever the average", True, client.run(rec, None, {"x": x}) is not None)
+check("and the average follows the run just made", True, own * 7 < server.run_avg < own * 8)
+server.inside, server.run_avg = 0, 0.0
 (tmp / "d" / "voice-talk").touch()
 client.talk = (-1.0, False)
 check("in a talk the unit does not ask", (None, "off"), (client.run(rec, None, {"x": x}), client.why))

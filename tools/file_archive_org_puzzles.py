@@ -179,6 +179,7 @@ from pathlib import Path
 import clue_repair, fix_reasons
 import byline as byline_mod
 import clue_text, gale_citation
+import dashes
 import quotes
 import nation_anchors
 import crop_window
@@ -5070,7 +5071,7 @@ def build(number, day, grid, how, laid, edition, leaf, series=SERIES, name=None,
     for e in entries:
         lid = entry_id(e)
         text, enum, grp = laid.get(lid, ("", None, None))
-        text = source_clue(pid, lid, text)
+        text = dashes.lost_space(source_clue(pid, lid, text))
         # COUNT_CLOSED: the print ends a clue at its count, so what stands after the count that fills the light is
         # other print (mend_run_on_clues.closed_range, the rule that mends the files already filed)
         text = count_closed_text(text, enum, sum(by_id[i]["length"] for i in grp or [lid] if i in by_id),
@@ -6056,6 +6057,8 @@ def tele_quick_set_due(row):
 #: The key of a Gale Sunday Times scan (scan_anywhere's) sunday_titled looked the cached whole-page reads of over, titled
 #: by them or not: the scan is current for it (sunday_stale) once it holds this.
 SUNDAY_LOOKED = "sundayLooked"
+#: The key of a Gale Sunday Times scan sunday_titled asked sunday_solution_titled of, the filed weekly run fixing its number.
+SUNDAY_LABEL_LOOKED = "sundayLabel"
 #: SUNDAY_THREE: a three-figure number stands as a title only where the weeks' run implies it or Gale's citation names it too.
 SUNDAY_THREE = 1000
 
@@ -6183,6 +6186,37 @@ def sunday_read_title(d, found, held=None):
     return None
 
 
+def sunday_solution_titled(d, found, held=None):
+    """(number, leaf, box) of the page's own puzzle where Gale Sunday Times scan `found` of edition directory `d` is titled
+    only with the number one under the one the unbroken filed run leaves its date (sunday_implied): last week's, as the
+    "CROSSWORD No. N" over its solution prints it; and a cached page read of that leaf prints the clue column's label
+    "ACROSS No." with the run's number (sunday_across_labels). The run and the label, two independent facts, against the
+    title. Else None. `held` is {number: date} of the filed Sunday Times puzzles (held_dates) when not given."""
+    titles = [p for p in found.get("puzzles") or () if not p.get("fromSolutions")]
+    if not titles or paper_of(d) is not GALE_SUNDAY_TIMES:
+        return None
+    try:
+        day = datetime.date.fromisoformat(d.name[:10])
+    except ValueError:
+        return None
+    held = held_dates(GALE_SUNDAY_TIMES.series) if held is None else held
+    fixed = sunday_implied(day, held)
+    if fixed is None or Held.of(held).get(fixed, day) != day or any(p["number"] != fixed - 1 for p in titles):
+        return None
+    for leaf in sorted({p["leaf"] for p in titles}):
+        # either reader's whole page or, of a page read grid first, its windows' words (".gf"): one printed label will do
+        for which, tail in itertools.product(PAGE_READERS, ("", ".gf")):
+            try:
+                words = json.loads((CROPS / "titles" / f"{d.parent.name}_{d.name}_{leaf}_page.{reader_key(which)}{tail}.json").read_text())["words"]
+                words = [(*w[:4], mend_misreads(w[4])) for w in words if len(w) == 5]
+            except (OSError, ValueError, KeyError, TypeError):
+                continue
+            for n, box in sunday_across_labels(words, fixed, 0):
+                if n == fixed:
+                    return fixed, leaf, box
+    return None
+
+
 _SUNDAY_THREE_WOULD = {}
 
 
@@ -6234,10 +6268,19 @@ def sunday_titled(d, found):
     missed because the reader tore it (its words overlapping, "Mo." for "No.", "CROSSWDRD", the number a line of its own
     over or under the word: sunday_headings_loose), or the clue column's "ACROSS No. N" label where the heading is lost
     (sunday_across_labels), the one number every page reader (PAGE_READERS) gives within the paper's slack of the date's;
-    its box that block's. Two numbers, or a reader that gives none, titles nothing. Stamped SUNDAY_LOOKED. Outside
-    scan(), whose key a change here would move: it titles only pages scan() titled none on."""
-    if found.get("failed") or sunday_near_titled(found) or paper_of(d) is not GALE_SUNDAY_TIMES:
+    its box that block's. Two numbers, or a reader that gives none, titles nothing. Stamped SUNDAY_LOOKED. A page whose
+    near title is last week's solution heading is titled by sunday_solution_titled instead (stamped SUNDAY_LABEL_LOOKED).
+    Outside scan(), whose key a change here would move."""
+    if found.get("failed") or paper_of(d) is not GALE_SUNDAY_TIMES:
         return found
+    if sunday_near_titled(found):
+        got = sunday_solution_titled(d, found)
+        if got is None:
+            return found
+        n, leaf, box = got
+        return {**found, SUNDAY_LABEL_LOOKED: True,
+                "puzzles": [{"number": n, "leaf": leaf, "box": box, "titleReadBy": ["weeklyRun"]}],
+                "solutions": [s for s in found.get("solutions") or () if s["number"] != n]}
     stamped = {**found, SUNDAY_LOOKED: True}
     got = sunday_read_title(d, found)
     if got is None:
@@ -6250,15 +6293,26 @@ def sunday_titled(d, found):
 #: The key of a Gale Sunday Telegraph scan (scan_anywhere's) suntel_titled looked the cached whole-page reads of over, titled
 #: by them or not (SUNTEL_TITLE): the scan is current for it once it holds this.
 SUNTEL_TITLE_LOOKED = "sunTelTitle"
+#: The key of a Gale Sunday Telegraph scan suntel_titled looked over with its loose title forms (SUNTEL_LOOSE_TITLE).
+SUNTEL_LOOSE_LOOKED = "sunTelLoose"
+#: A title the strict parser misses because the reader tore the masthead set before it on its line ("Ghe Sunday Geirgraph
+#: Crossword No. 2", "Christmas Crossword (No. 151)"): "Crossword No N" anywhere on a line that is no solution's.
+SUNTEL_LOOSE_TITLE = re.compile(r"cr[o0]ss\s?w[o0]rd\W{0,3}(?:puzzle\W{0,3})?n[o0]\W{0,3}" + SMALL_NUMBER, re.IGNORECASE)
+#: "COMPETITION No.158 Solution No.157": the entry's number with last week's solution named beside it is this page's.
+SUNTEL_ENTRY_PAIR = re.compile(r"c[o0]mpet[il1]t[il1][o0]n\W{0,3}(?:n[o0]\W{0,3})?\s*" + SMALL_NUMBER
+                               + r"\W{0,6}s[o0][l1]ut[il1][o0]n\W{0,3}(?:n[o0]\W{0,3})?\s*" + SMALL_NUMBER, re.IGNORECASE)
 
 
 def suntel_run_fits(n, day, held):
     """Whether number `n` fits the filed Sunday Telegraph run for a page of `day`: `held` ({number: date} of filed puzzles)
     has a neighbour either side (neither of `day` itself), `n` lies above the one before by 1 to the weeks since it (the
     weekly run skips a number now and then, never runs faster than a week) and below the one after by 1 to the weeks
-    until it; where the run between them is unbroken (as many numbers as weeks) `n` is the one number it leaves. A page
-    with no neighbour either side fits nothing."""
+    until it; where the run between them is unbroken (as many numbers as weeks) `n` is the one number it leaves. Before the
+    series' first filed puzzle only the number one a week down from it fits. A page with nothing filed after it fits
+    nothing."""
     before, after = neighbours(day, held)
+    if after and not before:
+        return (after[0] - day).days % 7 == 0 and 0 < n == after[1] - (after[0] - day).days // 7
     if not (before and after):
         return False
     wb, wa = (day - before[0]).days // 7, (after[0] - day).days // 7
@@ -6279,6 +6333,14 @@ def suntel_title_votes(reads, want, slack, day, held):
         lines = printed_lines(words)
         cands = [(p[0], tuple(p[1]), None) for p in sunday_tel_headings(lines)[0] if abs(p[0] - want) <= slack]
         for line in lines:
+            text = " ".join(str(w[4]) for w in line)
+            entry = SUNTEL_ENTRY_PAIR.search(text)
+            if entry and number_digits(entry.group(1)) == number_digits(entry.group(2)) + 1:
+                loose = [number_digits(entry.group(1))]
+            else:
+                loose = [] if re.search(r"s[o0][l1]ut|winner|answer", text, re.IGNORECASE) \
+                    else [number_digits(m.group(1)) for m in SUNTEL_LOOSE_TITLE.finditer(text)]
+            cands += [(n, tuple(box_of(line)), None) for n in loose if abs(n - want) <= slack]
             for ws in (line[k:] for k in range(len(line))):
                 m = SUNDAY_TEL_BARE.match(" ".join(str(w[4]) for w in ws))
                 if m:
@@ -6301,6 +6363,23 @@ def suntel_title_of(rel):
     return (got.get("puzzles") or [{}])[0].get("number")
 
 
+def suntel_cached_title(rel):
+    """The one number suntel_title_votes gives the Gale Sunday Telegraph edition `rel` off its cached whole-page reads of a
+    leaf, or None: read without the edition's own files (the queue asks of pages whose images are elsewhere)."""
+    d = CACHE / rel
+    try:
+        day = datetime.date.fromisoformat(d.name[:10])
+        want = GALE_SUNDAY_TELEGRAPH.expected(day)
+    except (OSError, ValueError):
+        return None
+    held = held_dates(GALE_SUNDAY_TELEGRAPH.series)
+    for leaf in range(3):
+        votes = suntel_title_votes(sunday_page_reads(d, leaf) or [], want, GALE_SUNDAY_TELEGRAPH.slack, day, held)[0]
+        if len(votes) == 1:
+            return next(iter(votes))
+    return None
+
+
 def suntel_titled(d, found):
     """Scan `found` of edition directory `d` with its puzzle titled from the whole-page reads its scan left in the crop cache
     (never made here) where it is a Gale Sunday Telegraph page scan() found no title on (SUNTEL_TITLE): the title line the
@@ -6311,7 +6390,7 @@ def suntel_titled(d, found):
     if found.get("failed") or any(not p.get("fromSolutions") for p in found.get("puzzles") or ()) \
             or paper_of(d) is not GALE_SUNDAY_TELEGRAPH:
         return found
-    stamped = {**found, SUNTEL_TITLE_LOOKED: True}
+    stamped = {**found, SUNTEL_TITLE_LOOKED: True, SUNTEL_LOOSE_LOOKED: True}
     try:
         leaves = sorted({p["leaf"] for p in json.loads((d / "pages.json").read_text()).get("crossword_pages", ())})
         day = datetime.date.fromisoformat(d.name[:10])
@@ -7796,6 +7875,36 @@ INDY_TITLE_READ = "indyTitled"
 #: The key of a Gale Independent scan (scan_anywhere's) indy_titled looked its strip reads over, titled by them or not:
 #: the scan is current for INDY_TITLED (indy_titled_due) once it holds this.
 INDY_LOOKED = "indyLooked"
+#: The key of a Gale Independent scan indy_titled read since it takes a title far from its date's number as none
+#: (indy_near_titled): the rescan of such a row (indy_far_due) is done, titled by it or not.
+INDY_FAR_LOOKED = "indyFar"
+
+
+def indy_near_titled(found):
+    """Whether Gale Independent scan `found` holds a title scan() read (not a solution heading's) within the paper's slack of
+    its date's number. A title further off is none (sunday_near_titled's rule): "1" stands on one reader's read because a
+    solution heading read as "0" sits one below it, and the banner's own "No.1951" on the line under it was never looked at."""
+    pz = [p for p in found.get("puzzles") or () if not p.get("fromSolutions")]
+    try:
+        want = GALE_INDEPENDENT.expected(datetime.date.fromisoformat(str(found.get("date"))))
+    except ValueError:
+        return bool(pz)
+    return any(abs(p["number"] - want) <= GALE_INDEPENDENT.slack for p in pz)
+
+
+def indy_far_due(row):
+    """Whether Gale Independent (daily) ledger `row`, every verdict a title refused "is not near the", is to be scanned
+    and read for the title indy_titled gives it since: not looked over yet (no INDY_FAR_LOOKED, no near title), or looked
+    over, a near title found that no verdict has read."""
+    rel = (row or {}).get("edition") or ""
+    scan = (row or {}).get("scan") or {}
+    verdicts = row.get("verdicts") or () if row else ()
+    if not verdicts or paper_of(Path(rel)).key != GALE_INDEPENDENT.key or scan.get("failed") \
+            or not all(v.get("cause") == "number-date-mismatch" and " is not near the " in str(v.get("refused")) for v in verdicts):
+        return False
+    if not scan.get(INDY_FAR_LOOKED):
+        return not indy_near_titled(scan)
+    return indy_near_titled(scan) and not {p["number"] for p in scan["puzzles"]} & {v.get("number") for v in verdicts}
 
 
 INDY_RUN_HEADING = re.compile(r"CRYPTICCROSSWORD#?(\d{4,7})BY", re.IGNORECASE)
@@ -7809,8 +7918,7 @@ def indy_titled(d, found):
     solution-band and title-band strips (ocr_titles' and the solution bands') hold it for all three: the number
     that two or more of the readers read as a title, within the paper's slack of the date's. Outside scan(),
     whose key a change here would move: it titles only pages scan() titled none on."""
-    if found.get("failed") or any(not p.get("fromSolutions") for p in found.get("puzzles") or ()) \
-            or paper_of(d) is not GALE_INDEPENDENT:
+    if found.get("failed") or paper_of(d) is not GALE_INDEPENDENT or indy_near_titled(found):
         return found
     try:
         leaves = sorted({p["leaf"] for p in json.loads((d / "pages.json").read_text()).get("crossword_pages", ())})
@@ -7884,8 +7992,9 @@ def indy_titled(d, found):
             n = min(votes, key=lambda n: (-len(votes[n]), abs(n - want)))
             return {**found, "puzzles": [{"number": n, "leaf": leaf, "box": boxes[n], "titleReadBy": sorted(votes[n])}],
                     INDY_TITLE_READ: True, INDY_TWO_LINE_LOOKED: True, INDY_HEAD_POOLED_LOOKED: True,
-                    INDY_STACKED_LOOKED: True}
-    return {**found, INDY_LOOKED: True, INDY_TWO_LINE_LOOKED: True, INDY_HEAD_POOLED_LOOKED: True, INDY_STACKED_LOOKED: True}
+                    INDY_STACKED_LOOKED: True, INDY_FAR_LOOKED: True}
+    return {**found, INDY_LOOKED: True, INDY_TWO_LINE_LOOKED: True, INDY_HEAD_POOLED_LOOKED: True, INDY_STACKED_LOOKED: True,
+            INDY_FAR_LOOKED: True}
 
 
 #: The key of a Gale Independent scan indy_titled read after INDY_TWO_LINE's rule (titled or not): its rescan is done.
@@ -27635,7 +27744,9 @@ REREAD_INDY_DOT = "2026-11-27T12:35:00+00:00"
 
 def indy_titled_due(row):
     """Whether Gale Independent (daily) ledger `row`, read before REREAD_INDY_TITLED, holds a scan that read its page
-    whole (WHOLE_UNTITLED) and found no title, with no verdict."""
+    whole (WHOLE_UNTITLED) and found no title, with no verdict; or one whose title was far from its date's (indy_far_due)."""
+    if indy_far_due(row):
+        return True
     rel = (row or {}).get("edition") or ""
     scan = (row or {}).get("scan") or {}
     if paper_of(Path(rel)).key != GALE_INDEPENDENT.key or not scan.get(WHOLE_UNTITLED) or scan.get("failed") \
@@ -35567,6 +35678,9 @@ def blanket_or_fix(row, blanket):
             return FT_RIGHT
         if suntel_bare_due(row):
             return SUNTEL_BARE
+        # A far title rescanned as the near one: "titles changed", a blanket reason, its puzzle held by no file.
+        if indy_far_due(row):
+            return INDY_TITLED
         # 11-09: 358 Gale Sunday Telegraph rows due SUNDAY_SIDES (and the Telegraph Saturdays SIDES_READ) were planned
         # "inputs changed", which only_evidence drops: a page refused no reading parses has no puzzle held either.
         if weekday_right_due(row):

@@ -25,6 +25,7 @@ import annotation
 import coverage
 import puzzle_io
 import gitlog_cache
+import json_merge
 import parallel
 import progress
 import puzzle_paths
@@ -180,13 +181,11 @@ def cached_rows(paths, cache=None, clock=time.monotonic, budget=REFRESH_SECONDS,
     left = {keys[str(p)] for p in stale} - done
     try:
         cache.parent.mkdir(parents=True, exist_ok=True)
-        tmp = cache.with_name(f"{cache.name}.{os.getpid()}.tmp")
-        tmp.write_text(json.dumps({"rows": {
+        json_merge.write_atomic(cache, json.dumps({"rows": {
             k: stamps[k] + [list(out[k]),
                             held[k][3] if k in left and len(held[k]) > 3 else
                             (old if k in left else code), when[k]]
-            for k in stamps}}))
-        os.replace(tmp, cache)
+            for k in stamps}}), sync=False)
     except OSError:
         pass
     return [out[k] for k in stamps]

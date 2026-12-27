@@ -28,12 +28,12 @@ import json
 import multiprocessing
 import os
 import sys
-import tempfile
 import time
 import types
 import zlib
 
 import code_reach
+import json_merge
 
 #: Records kept per module, the newest: worktrees on different commits share the store.
 KEEP = 4
@@ -139,22 +139,15 @@ def _write(path, rec):
     body = zlib.compress(json.dumps(rec).encode(), 1)
     try:
         path.parent.mkdir(parents=True, exist_ok=True)
-        fd, tmp = tempfile.mkstemp(dir=path.parent, suffix=".tmp")
-        try:
-            with os.fdopen(fd, "wb") as f:
-                f.write(hashlib.sha256(body).digest() + body)
-            os.replace(tmp, path)
-        except OSError:
-            os.unlink(tmp)
-            raise
+        json_merge.write_atomic(path, hashlib.sha256(body).digest() + body, sync=False)
         dated = []
-        for old in [*path.parent.glob(f"{path.name.split('.')[0]}.*.z"), *path.parent.glob("*.tmp")]:
+        for old in [*path.parent.glob(f"{path.name.split('.')[0]}.*.z"), *path.parent.glob("*.part")]:
             try:
                 dated.append((old.stat().st_mtime, old))
             except OSError:
                 pass  # another process's, renamed or removed under this loop
         records = sorted((d for d in dated if d[1].suffix == ".z"), reverse=True)
-        stale = [d for d in dated if d[1].suffix == ".tmp" and d[0] < time.time() - 3600]
+        stale = [d for d in dated if d[1].suffix == ".part" and d[0] < time.time() - 3600]
         for _, old in records[KEEP:] + stale:
             old.unlink(missing_ok=True)
     except OSError:
@@ -278,10 +271,7 @@ def kept_many(questions, answer):
     if made and code_reach._tree(fresh=True) == tree:
         try:
             code_reach.STORE.mkdir(parents=True, exist_ok=True)
-            fd, tmp = tempfile.mkstemp(dir=code_reach.STORE, suffix=".tmp")
-            with os.fdopen(fd, "w") as f:
-                json.dump({**read(), **made}, f)
-            os.replace(tmp, path)
+            json_merge.write_atomic(path, json.dumps({**read(), **made}), sync=False)
         except OSError as e:
             print(f"code_facts: {path} not written: {e}", file=sys.stderr)
     return [made[q] if q in made else kept[q] for q in keys]

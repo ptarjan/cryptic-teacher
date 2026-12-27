@@ -12,7 +12,7 @@ under about a third of it. Every other step (the title, the grid, the clue colum
 it, the answers) is the main route's.
 
 Fetch units sit behind every scan and read in the queue's order and run one at a time (FETCHERS["nation"]); the queue
-reads the editions they lay out behind all its other work (edition_queue.LAST_PAPERS).
+reads the editions they lay out in yield order, like any paper's (tools/first_reads.py).
 
 A plan() lists, off two small files and no network:
   - {"listing": True}   the collection's issue list, searched again every LISTING_SECONDS (scan_fetch.nation_ids, paged);

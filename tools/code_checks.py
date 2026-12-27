@@ -162,6 +162,36 @@ def check_exact_clones():
     return problems
 
 
+REPLACE_LIST = TOOLS / "data" / "os_replace.json"
+
+
+def own_replaces(source):
+    """How many times `source` renames a file over another by hand: os.replace(tmp, path), tmp.replace(path)."""
+    return sum(1 for c in ast.walk(ast.parse(source)) if isinstance(c, ast.Call) and isinstance(c.func, ast.Attribute)
+               and c.func.attr == "replace" and (ast.unparse(c.func.value) == "os" or (len(c.args) == 1 and not c.keywords)))
+
+
+def check_own_replace(files, held=None):
+    """No new os.replace in tools/*.py: write with json_merge.write_atomic or json_merge.atomic (sync=False for a cache),
+    which name the temp file, flush it and clear it away. tools/data/os_replace.json has how many each module held when
+    this check began: a file rotated, moved or written by another program, and writers not moved yet. Lower a number
+    with each one that goes; never raise it."""
+    if held is None:
+        import json
+        held = json.loads(REPLACE_LIST.read_text(encoding="utf-8"))
+    problems = []
+    for rel, text in files.items():
+        if re.fullmatch(r"tools/[^/]+\.py", rel) and "replace(" in text:
+            try:
+                n = own_replaces(text)
+            except SyntaxError:
+                continue
+            if n > held.get(rel[6:-3], 0):
+                problems.append(f"{rel}: {n} os.replace, {held.get(rel[6:-3], 0)} allowed: write with json_merge.write_atomic "
+                                "or json_merge.atomic (sync=False for a cache)")
+    return problems
+
+
 def main():
     fails = []
     py = sorted(p.relative_to(ROOT).as_posix() for d in ("tools", "tests", "sync") if (ROOT / d).is_dir()
@@ -187,6 +217,7 @@ def main():
     lap("ruff")
     for what, check in (("`| grep -q` under pipefail", lambda: check_pipefail_grep({p: files[p] for p in sh})),
                         ("the scratch-copy check", lambda: check_copies(files)),
+                        ("a hand-made os.replace", lambda: check_own_replace(files)),
                         ("exact copies of a function", check_exact_clones)):
         problems = check()
         lap(what)
