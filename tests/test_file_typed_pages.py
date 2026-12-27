@@ -175,6 +175,45 @@ def test_a_listener_loses_no_typed_clue_and_leaves_no_light_unread():
     assert "2-down" in listener(Fgl(lambda c: {k: v for k, v in c.items() if k != "2-down"}))[2]
 
 
+def rows_of_filed(series):
+    """A filed barred puzzle's "bars" rows, the form a .grid is typed in."""
+    for path in sorted((Path(typed.__file__).resolve().parent.parent / "puzzles" / series).rglob("*.json")):
+        puzzle = json.loads(path.read_text())
+        if puzzle.get("bars") and not puzzle.get("unnumberedRuns"):
+            return puzzle["bars"]
+
+
+def test_a_typed_barred_grid_is_one_our_reader_found_or_two_readers_that_fits():
+    rows = rows_of_filed("mephisto")
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp, "a.grid")
+        path.write_text("\n".join(rows) + "\n")
+        assert typed.barred_rows(path) == rows
+        for bad in ("..r\n...\n...", "...\n...\nb..", "..\n...", "..x\n...\n..."):
+            path.write_text(bad)
+            assert typed.barred_rows(path) is None, bad
+    lengths = typed.lengths_of(rows)
+    clues = {k: (f"Clue {k}", str(n)) for k, n in lengths.items()}
+    fgl = SimpleNamespace(order=str, unlit=lambda rows: set(), stray_bar=lambda rows: None)
+    starts = [[y, x, n] for (n, _), cells in __import__("reconstruct_grid").light_cells(rows).items() for y, x in cells[:1]]
+    other = ["." * len(rows[0])] * len(rows)
+    ours = [{"grid": {"rows": other}, "fit": {"rows": other, "printed": starts}}]
+    two = {"a": rows, "b": rows}
+    assert typed.typed_listener_grids(fgl, ours, {}, clues) == (ours, None)
+    found = [{"grid": {"rows": other}, "fit": {"rows": rows, "printed": starts}}]
+    assert typed.typed_listener_grids(fgl, ours + found, {"a": rows}, clues) == (found, None)
+    got, why = typed.typed_listener_grids(fgl, ours, two, clues)
+    assert why is None and got[0]["fit"]["rows"] == rows
+    light = next(iter(clues))
+    for grids, said, say in ((ours, {"a": rows}, clues), (ours, {"a": rows, "b": ["r" + other[0][1:], *other[1:]]}, clues), ([], two, clues),
+                             (ours, two, {**clues, light: ("x", "30")}), (ours, two, {**clues, "99-down": ("x", "3")}),
+                             ([{"grid": {"rows": other}, "fit": {"printed": [[0, 0, 7]]}}], two, clues)):
+        assert typed.typed_listener_grids(fgl, grids, said, say)[0] is None, say
+    assert typed.typed_bars(two, clues) == (rows, None)
+    for said, say in (({"a": rows}, clues), (two, {k: v for k, v in clues.items() if k != light})):
+        assert typed.typed_bars(said, say)[0] is None
+
+
 def test_a_clue_that_is_only_figures_is_its_words():
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp, "listener-7.txt")

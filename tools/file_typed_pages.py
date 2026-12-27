@@ -3,7 +3,8 @@
 
 --readings DIR holds one folder a reader (its name goes in the evidence: name it for the model), each with
     <id>.txt       the clues, "A 1 the clue (5)" a line, {?} for what cannot be read, CUT where the picture is cut
-    <id>.grid      Telegraph and Sunday Times: the grid's rows, '.' a light's cell, '#' a block
+    <id>.grid      the grid's rows: Telegraph and Sunday Times, '.' a light's cell, '#' a block; Mephisto and Listener, one
+                   character a cell, 'r' a bar on its right, 'b' below, '+' both, '.' neither, '#' a block
     <id>.note.txt  Listener: "title: ...", "setter: ...", "preamble: ..." (the preamble may run on to the file's end)
 
 The readers' clues are settled first (settled): a clue two readers type in other words, or with another count, stands only
@@ -172,6 +173,85 @@ def typed_grid(ours, typed):
     return rows, None
 
 
+def barred_rows(path):
+    """The rows of a typed .grid file of a barred grid, or None where it is none: one character a cell, "r" a bar on
+    its right, "b" below it, "+" both, "." neither, "#" a block; the outer border is no bar."""
+    rows = [line.strip() for line in path.read_text(encoding="utf-8").splitlines() if line.strip()] if path.exists() else []
+    if not rows or len({len(r) for r in rows}) != 1 or set("".join(rows)) - set("rb+.#"):
+        return None
+    return None if any(r[-1] in "r+" for r in rows) or set(rows[-1]) & set("b+") else rows
+
+
+def lengths_of(rows):
+    """{light id: cells} of a grid's rows."""
+    import reconstruct_grid as rg
+    return {f"{n}-{d}": len(cells) for (n, d), cells in rg.light_cells(rows).items()}
+
+
+def typed_fit(fgl, rows, clues):
+    """Why a typed barred grid does not fit the typed `clues` ({light: (text, count)}), or None: each on a light, each
+    count filling it, no open cell in no light, no stray bar."""
+    lengths = lengths_of(rows)
+    if extra := sorted(set(clues) - set(lengths), key=fgl.order):
+        return f"typed clues on no light of the typed grid: {extra}"
+    if wrong := sorted((k for k, (_, count) in clues.items() if count and sum(map(int, re.findall(r"\d+", count))) != lengths[k]),
+                       key=fgl.order):
+        return f"the count does not fit the typed grid's light in {wrong}"
+    if fgl.unlit(rows):
+        return "an open cell of the typed grid is in no light"
+    return fgl.stray_bar(rows)
+
+
+def bar_grid(rows):
+    """find_grids' measure of a grid as two readers typed it: ink on their bars and none elsewhere."""
+    R, C = len(rows), len(rows[0])
+    sides = {(r, c, s): 4.0 if rows[r][c] in (s, "+") else 1.0 for r in range(R) for c in range(C)
+             for s, y, x in (("r", r, c + 1), ("b", r + 1, c))
+             if y < R and x < C and "#" not in (rows[r][c], rows[y][x])}
+    return {"rows": rows, "sides": sides, "thin": 1.0}
+
+
+def typed_listener_grids(fgl, ours, typed, clues):
+    """(grids to join, None) for a Listener, or (None, why). `ours`: find_grids' of its pages; `typed`: {reader: rows}.
+    With none typed, ours. A typed grid stands where it is one our reader found; else where two readers typed it alike,
+    it fits their clues (typed_fit), and every number our reader read off a grid of its size starts that light."""
+    import reconstruct_grid as rg
+    if not typed:
+        return ours, None
+    if same := [g for g in ours if g["fit"].get("rows") in typed.values()]:
+        return same, None
+    rows = next(iter(typed.values()))
+    if len(typed) < 2 or any(g != rows for g in typed.values()):
+        return None, "held: the typed grid is not our reader's, and not two typed alike"
+    if why := typed_fit(fgl, rows, clues):
+        return None, f"gate: the typed grid: {why}"
+    at = {cells[0]: n for (n, _), cells in rg.light_cells(rows).items()}
+    read = [g["fit"]["printed"] for g in ours if g["fit"].get("printed")
+            and (len(g["grid"]["rows"]), len(g["grid"]["rows"][0])) == (len(rows), len(rows[0]))]
+    if not read:
+        return None, "held: the typed grid is not our reader's, which read no number to try it by"
+    printed = max(read, key=len)
+    if off := [[y, x, n] for y, x, n in printed if at.get((y, x)) != n]:
+        return None, f"gate: the typed grid does not number the cells our reader read: {off[:6]}"
+    return [{"grid": bar_grid(rows), "fit": {"exact": True, "rows": rows, "printed": printed, "disagree": []}}], None
+
+
+def typed_bars(typed, clues):
+    """(rows, None) of a Mephisto whose barred grid two readers typed alike and our reader did not read so, or (None,
+    why): every light clued and every count its light's (held_copies.misfit), its lights half-turn symmetric."""
+    import reconstruct_grid as rg
+    rows = next(iter(typed.values()))
+    if len(typed) < 2 or any(g != rows for g in typed.values()):
+        return None, "held: the typed grid is not our reader's, and not two typed alike"
+    if why := held_copies.misfit(lengths_of(rows), clues):
+        return None, f"gate: the typed grid: {why}"
+    R, C = len(rows), len(rows[0])
+    lights = {(d, frozenset(cells)) for (_, d), cells in rg.light_cells(rows).items()}
+    if lights != {(d, frozenset((R - 1 - r, C - 1 - c) for r, c in cells)) for d, cells in lights}:
+        return None, "held: the typed grid is not half-turn symmetric"
+    return rows, None
+
+
 def clues_refused(verdict):
     """Whether the ledger's `verdict` left a page unfiled for its clues or grid alone, its title and number standing."""
     if verdict.get("refused"):
@@ -303,8 +383,18 @@ def mephisto_pages(gm):
     return out
 
 
-def mephisto_puzzle(gm, row, clues, alike, read_barred=None):
-    """(puzzle, None) of the page `row` names with the clues on its barred grid, or (None, why)."""
+def mephisto_built(gm, row, rows, clues, alike):
+    """(puzzle, None) of the clues on the page's barred grid `rows`, or (None, why)."""
+    laid = {k: (text, count, None) for k, (text, count) in clues.items()}
+    printed = {k: odd for k in alike if (odd := held_copies.odd_alike(clues[k][0]))}
+    puzzle = gm.built(row["file"], row["number"], datetime.date.fromisoformat(row["date"]), rows, laid, printed)
+    lost = reworded(puzzle, {k: text for k, (text, _) in clues.items()})
+    return (None, f"held: the build would change the typed words of {lost}") if lost else (puzzle, None)
+
+
+def mephisto_puzzle(gm, row, clues, alike, read_barred=None, typed=None):
+    """(puzzle, None) of the page `row` names with the clues on its barred grid, or (None, why). `typed`: {reader: rows}
+    of the .grid files: our reader's grid must be one of them, else one two readers typed alike stands (typed_bars)."""
     import numpy as np
     import reconstruct_grid as rg
     if read_barred is None:
@@ -315,14 +405,16 @@ def mephisto_puzzle(gm, row, clues, alike, read_barred=None):
     # the bars as they read, then as _page_read sets them where they and the lists do not fit: by the lists' counts
     for wanted in (None, gm.wanted_of(laid)):
         rows, _, why = read_barred(wanted=wanted)
+        if rows and typed and rows not in typed.values():
+            rows, why = None, "our reader's grid is none of the typed"
         if rows:
             why = held_copies.misfit({f"{n}-{d}": len(cells) for (n, d), cells in rg.light_cells(rows).items()}, clues)
             if not why:
-                printed = {k: odd for k in alike if (odd := held_copies.odd_alike(clues[k][0]))}
-                puzzle = gm.built(row["file"], row["number"], datetime.date.fromisoformat(row["date"]), rows, laid, printed)
-                lost = reworded(puzzle, {k: text for k, (text, _) in clues.items()})
-                return (None, f"held: the build would change the typed words of {lost}") if lost else (puzzle, None)
+                return mephisto_built(gm, row, rows, clues, alike)
         whys.append(why if rows else f"grid unread: {why}")
+    if typed:
+        rows, why = typed_bars(typed, clues)
+        return mephisto_built(gm, row, rows, clues, alike) if rows else (None, why)
     return None, whys[0] if whys[0].startswith(("gate", "held")) else f"gate: {whys[0]}"
 
 
@@ -611,7 +703,8 @@ def main(argv=None):
         if not (got := settle(pid, None, prints)):
             return
         clues, by, alike, _ = got
-        puzzle, why = mephisto_puzzle(gm, found_[0], clues, alike)
+        typed = {n: g for n, d in pages[pid].items() if (g := barred_rows(d / f"{pid}.grid"))}
+        puzzle, why = mephisto_puzzle(gm, found_[0], clues, alike, typed=typed)
         if why := why or unwhole(fa, puzzle):
             rows[pid]["result"] = why
             return
@@ -637,8 +730,13 @@ def main(argv=None):
         grids = [fgl.uncut(fgl.page_grids(p, sha), p) for sha, p in mine]  # as cached, else found now (~35 s a page)
         notes = {n: note_of(d / f"{pid}.note.txt") for n, d in pages[pid].items()}
         said = {n: v["preamble"] for n, v in notes.items() if v.get("preamble")}
-        puzzle, verdict, why = listener_puzzle(fgl, listener_reading(reading, clues, alike),
-                                               [g for gs in grids for g in gs if g["fit"]], readers,
+        typed = {n: g for n, d in pages[pid].items() if (g := barred_rows(d / f"{pid}.grid"))}
+        laid = listener_reading(reading, clues, alike)
+        found_grids, why = typed_listener_grids(fgl, [g for gs in grids for g in gs if g["fit"]], typed, clues)
+        if why:
+            row["result"] = why
+            return
+        puzzle, verdict, why = listener_puzzle(fgl, laid, found_grids, readers,
                                                {k for k, (text, _) in own.items() if text.strip()}, list(said.values()))
         row.update({k: verdict[k] for k in ("flipped", "mended", "cites", "lenient") if verdict.get(k)})
         if why:
