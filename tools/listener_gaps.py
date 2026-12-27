@@ -216,17 +216,22 @@ INLINE_CLUE = re.compile(r"(?<=\))\.?\s+(?=\d{1,2}\.\s+[A-Z\"'‘“])")
 
 
 #: A clue number the model set in brackets, "(23) 'A gentleman ...'", for the page's "23." (a list whose
-#: numbers it reads as counts): a bracketed figure before a capital or a quote opens a clue.
-PAREN_NUMBER = re.compile(r"(?:^|(?<=\s))\((\d{1,2})\)\s+(?=[A-Z\"'‘“])")
+#: numbers it reads as counts): a bracketed figure before a capital or a quote opens a clue. The 1930s lists print
+#: them so, some with a note of how the answer is entered: "(39 rev.) 'In the seventies ...'" (No 282).
+PAREN_NUMBER = re.compile(rf"(?:^|(?<=\s))\((\d{{1,2}})(?:[.,]?\s?({al.NOTE}))?\)\s+(?=[A-Z\"'‘“])")
+#: A line that opens on a number not in brackets, "12. Tending ...".
+PLAIN_NUMBER = re.compile(r"\W{0,2}(?<!\()\d{1,2}[.,]\s")
 
 
 def parenthesised(lines):
     """`lines` with each bracketed clue number turned into "N. ", on a line of its own, when the
-    transcription numbers its clues that way (clues_in's reading of lines that open "N.")."""
+    transcription numbers its clues that way (clues_in's reading of lines that open "N."): three or more, and more
+    than the lines a plain number opens. A note in the bracket heads the clue's words, as the OCR's reading has it."""
     text = " ".join(lines)
-    if len(PAREN_NUMBER.findall(text)) < 3:
+    if len(PAREN_NUMBER.findall(text)) < max(3, 1 + sum(bool(PLAIN_NUMBER.match(ln)) for ln in lines)):
         return lines
-    return [part.strip() for part in PAREN_NUMBER.sub(lambda m: f"\n{m.group(1)}. ", text).split("\n") if part.strip()]
+    opened = PAREN_NUMBER.sub(lambda m: f"\n{m[1]}. {al.note_read(m[2]) + ' ' if m[2] else ''}", text)
+    return [part.strip() for part in opened.split("\n") if part.strip()]
 
 
 #: The share of a list's lines a number-less transcription must match, line for line, with the OCR reading
@@ -272,8 +277,9 @@ def clues_in(lines):
     # followed by a number and a capital opens a new clue there (only after a count: the
     # figures a clue's own words hold do not split it).
     lines = [part for ln in lines for part in INLINE_CLUE.split(ln)]
-    if sum(bool(al.LINE_CLUE.match(ln)) for ln in lines) < 3:
-        lines = parenthesised(lines)
+    # A run-on list set in brackets opens some of its lines on a number and holds the rest inside them (No 419's down
+    # list: 4 of 17 at a line's start), so how many lines open on one says nothing of it.
+    lines = parenthesised(lines)
     for ln in lines:
         # A count set on a line of its own with a word in it, "(8, hyphen)" (No 2226's 17 across), is the clue's end,
         # not a clue numbered 8: so read, it ended the column and lost every clue under it.
@@ -304,8 +310,8 @@ def suspect_text(e):
 
 def in_page(text, words):
     """Whether AGREE of the words of `text` (3+ letters) are words some OCR reading of the page has."""
-    seen = {letters(w[4]) for ws in words.values() for w in ws}
-    seen |= {x for w in list(seen) for x in re.split(r"\W+", w) if x}
+    # A reader that closes a gap up reads two words as one ("Dawdle...like", No 1608): each side of a mark is a word too.
+    seen = {letters(x) for ws in words.values() for w in ws for x in (w[4], *re.split(r"\W+", w[4]))}
     mine = [letters(w) for w in text.split() if len(letters(w)) >= 3]
     return bool(mine) and sum(w in seen for w in mine) >= AGREE * len(mine)
 
@@ -321,6 +327,27 @@ def own_line(text, words, n, way):
         return False
     theirs = re.sub(r"[^a-z0-9]", "", re.sub(r"^\W{0,2}\d{1,2}\W{0,2}\s+", "", " ".join(ln[4] for ln in lines)).lower())
     return difflib.SequenceMatcher(None, mine, theirs).ratio() >= AGREE
+
+
+#: What suspect() says of a token the print may set so on purpose: "18fer" for 18 Across and "fer" (No 2532), a word
+#: used twice (No 854). A letter lost, a stray letter or a bracket never closed is not among them.
+OWN_WHYS = ("a digit inside a word", "an earlier word repeated inside the clue")
+
+
+def print_own(text, words, n, way):
+    """The tokens of the transcription `text` of clue `n` of list `way` that suspect() flags and the print itself sets
+    so (the clue's asPrinted): all its flags are OWN_WHYS and one of the page's OCR readings has each token, letter
+    for letter, in that clue's own lines. The model and that reader are the two readers printed_alike() asks for.
+    [] when any flag is not borne out so."""
+    flags = ocr_clues.suspect(text)
+    if not flags or any(why not in OWN_WHYS for _, why in flags):
+        return []
+    for which in words:
+        _, lines, _ = lines_of({"page": words[which]}, f"{n}-{way}")
+        have = " ".join(ln[4] for ln in lines).split()
+        if all(have.count(t) >= text.split().count(t) for t, _ in flags):
+            return list(dict.fromkeys(t for t, _ in flags))
+    return []
 
 
 class Filled(dict):
@@ -403,13 +430,15 @@ def fill_columns(puzzle, pages, read_all=None):
                         continue
                     # Text there but misread: only a column read that names its number once, in a text
                     # that checks out, takes its place.
-                    if suspect_text(e) and (sum(n in g for g in gots) != 1 or ocr_clues.suspect(c[0])):
+                    once = sum(n in g for g in gots) == 1
+                    kept = print_own(c[0], words, n, way) if once else []
+                    if suspect_text(e) and (not once or ocr_clues.suspect(c[0], printed=kept)):
                         continue
                     others = [letters(o["clue"]["text"]) for o in puzzle["entries"]
                               if o is not e and (o["clue"].get("text") or "").strip()]
                     if not own and any(difflib.SequenceMatcher(None, letters(c[0]), o).ratio() >= CLASH for o in others):
                         continue
-                    e["clue"] = {"text": c[0], "enumeration": c[2]}
+                    e["clue"] = {"text": c[0], "enumeration": c[2], **({"asPrinted": kept} if kept else {})}
                     out[f"{n}-{way}"] = "column"
     return out
 
