@@ -1247,10 +1247,24 @@ def barred(grid):
     return any(c in "rb+" for row in grid for c in row)
 
 
+def shut(rows, runs):
+    """`rows` (light_cells' form) with each of `runs`, (direction, cells), barred into single cells, so light_cells
+    numbers none of them."""
+    out = [list(row) for row in rows]
+    both = {("r", "b"): "+", ("b", "r"): "+", (".", "r"): "r", (".", "b"): "b"}
+    for d, cells in runs:
+        mark = "r" if d == "across" else "b"
+        for y, x in cells[:-1]:
+            out[y][x] = both.get((out[y][x], mark), out[y][x])
+    return ["".join(row) for row in out]
+
+
 def grid_of(puzzle):
     """The published grid, as light_cells() reads it: a barred puzzle's
     `bars` rows with its black squares, else its black squares as
-    reconstruct() would render them: the squares no entry covers."""
+    reconstruct() would render them: the squares no entry covers. A run of
+    two the page prints and does not number (`unnumberedRuns`) is barred shut
+    in it, as it is no light: `bars` is the page's."""
     cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
     white = [[False] * cols for _ in range(rows)]
     for e in puzzle["entries"]:
@@ -1267,9 +1281,19 @@ def grid_of(puzzle):
             for c in light.get("cells") or []:
                 if 0 <= c["x"] < cols and 0 <= c["y"] < rows:
                     white[c["y"]][c["x"]] = True
-        return tuple("".join(ch if white[y][x] else "#" for x, ch in enumerate(row))
+        grid = tuple("".join(ch if white[y][x] else "#" for x, ch in enumerate(row))
                      for y, row in enumerate(puzzle["bars"]))
-    return tuple("".join("." if c else "#" for c in row) for row in white)
+    else:
+        grid = tuple("".join("." if c else "#" for c in row) for row in white)
+    if not puzzle.get("unnumberedRuns"):
+        return grid
+    return tuple(shut(grid, [(run["direction"], run_cells(run)) for run in puzzle["unnumberedRuns"]]))
+
+
+def run_cells(run):
+    """The two (y, x) cells of an `unnumberedRuns` item."""
+    y, x = run["y"], run["x"]
+    return [(y, x), (y, x + 1) if run["direction"] == "across" else (y + 1, x)]
 
 
 def specs_in(data):

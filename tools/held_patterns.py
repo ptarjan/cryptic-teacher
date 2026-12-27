@@ -79,7 +79,7 @@ def wanted(series):
 def _pattern(puzzle):
     import reconstruct_grid as rg
     dims = puzzle.get("dimensions") or {}
-    if puzzle.get("bars") or not puzzle.get("entries") or dims.get("cols") != dims.get("rows"):
+    if puzzle.get("bars") or puzzle.get("unnumberedRuns") or not puzzle.get("entries") or dims.get("cols") != dims.get("rows"):
         return None
     try:
         grid = tuple(rg.grid_of(puzzle))

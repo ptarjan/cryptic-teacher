@@ -687,9 +687,9 @@ def misfit_lines(rows, clues):
     return out
 
 
-#: The bar widths (times the page's rule width) flips() puts in or takes out
-#: when no unsure side's flip fits, and the most it flips: a faint bar under
-#: 1.0 reads as nothing, a bar's end beside a heavier one over UNSURE's 2.4.
+#: The bar widths (times the page's rule width) wide_flips() takes out or puts back
+#: when no unsure side's flip fits, and the most it flips; it puts in none without ink
+#: of its own (lg.inked), nor takes out one printed for certain (lg.sure_bars).
 WIDE, WIDE_FLIPS, WIDE_NEAR = (0.5, 3.2), 3, 14
 
 
@@ -724,17 +724,20 @@ def wide_flips(grid, fit, lay):
 def _flips(grid, fit, lay, reach, wide):
     thin = max(grid["thin"], 1.0)
     edge = math.log(lg.BAR_RATIO)
-    unsure = sorted((side for side, width in grid["sides"].items()
-                     if width > 0 and reach[0] <= width / thin <= reach[1]),
-                    key=lambda side: abs(math.log(grid["sides"][side] / thin) - edge))
     rows = fit["rows"]
+    # A bar is put in only on ink of its own (lg.inked): No 432's 1 down was cut in two for a misread "10. See 4".
+    # One the page prints for certain is never taken out.
+    ink, sure, put = lg.inked(grid), lg.sure_bars(grid), bars_of(rows)
+    unsure = sorted((side for side, width in grid["sides"].items()
+                     if side in ink and width / thin <= reach[1] and not (side in sure and side in put)),
+                    key=lambda side: abs(math.log(grid["sides"][side] / thin) - edge))
     got = lay(rows)
     lines = misfit_lines(rows, got[0]) if got and (wide or fit.get("numbering") == "printed") else set()
     # A fit leaving 2-cell runs unnumbered has them barred shut (lg.closed):
     # its sides are flipped on the grid with them open, which is closed again
     # (reclosed) as the page may number them.
     shut = fit.get("shortest") == 3
-    base = opened(rows) if shut else rows
+    base = opened(rows, ink) if shut else rows
     bars = bars_of(base)
     # The wide stage flips bars both ways, and only in lines holding a misfit.
     near = [side for side in unsure if (wide or not bars.get(side))
@@ -783,11 +786,11 @@ def unmoved(fit, rows, alt):
 MOST_KEPT = 2
 
 
-def opened(rows):
+def opened(rows, printed=()):
     """`rows` without the bars lg.closed() shuts a 2-cell run with: a bar
     between two cells that would be a run of two alone, walled (edge,
     block or a bar not itself such) on its far sides. No 608's row 3 tail
-    of two, shut beside a misread bar, is open again."""
+    of two, shut beside a misread bar, is open again. A bar of `printed` (lg.inked) is the page's and stays."""
     h, w = len(rows), len(rows[0])
     bars = bars_of(rows)
 
@@ -806,7 +809,7 @@ def opened(rows):
         if s == "r":
             return x + 1 < w and rows[y][x + 1] != "#" and wall(y, x - 1, "r") and wall(y, x + 1, "r")
         return y + 1 < h and rows[y + 1][x] != "#" and wall(y - 1, x, "b") and wall(y + 1, x, "b")
-    cand = {side for side in bars if shuts(*side)}
+    cand = {side for side in bars if side not in printed and shuts(*side)}
 
     def outer(y, x, s):
         # The far walls of the pair a candidate side splits.
@@ -824,6 +827,29 @@ def reclosed(rows):
     twos = sorted({cells[0] for cells in rg.light_cells(rows).values() if len(cells) == 2})
     return [lg.closed(rows, 3, set(keep)) for k in range(min(MOST_KEPT, len(twos)) + 1)
             for keep in itertools.combinations(twos, k)]
+
+
+def page_bars(grid, rows):
+    """(page, runs, why): `rows`, whose lights are the puzzle's, with the bars the page prints and no other: "page" is
+    them without the bars of no ink (lg.inked) that shut a run of two the page leaves unnumbered (lg.closed), "runs"
+    those runs [(direction, cells)], each measured to have no bar. (None, None, why) where a bar without ink cuts any other run, a side printed as a
+    bar for certain (lg.sure_bars) is left out, or an open cell is in no light, which no file can hold."""
+    bars, ink = bars_of(rows), lg.inked(grid)
+    page = lg.with_bars(rows, {side: True for side in bars if side in ink})
+    mine = {(d, tuple(cells)) for (_, d), cells in rg.light_cells(rows).items()}
+    runs = [(d, cells) for (_, d), cells in rg.light_cells(page).items() if (d, tuple(cells)) not in mine]
+    if long := [cells for _, cells in runs if len(cells) > 2]:
+        return None, None, f"grid: a bar the page does not print cuts the run of {len(long[0])} from {list(long[0][0])}"
+    for y, x, s in sorted(lg.sure_bars(grid)):
+        if not bars.get((y, x, s)) and "#" not in (rows[y][x], rows[y][x + 1] if s == "r" else rows[y + 1][x]):
+            return None, None, f"grid: the bar printed at {[y, x, s]} is left out"
+    if any(side not in grid["sides"] for side in bars if side not in ink):
+        return None, None, "grid: a run of two left unnumbered was not measured for a bar"
+    if runs and not bars_of(page):
+        return None, None, f"grid: {len(runs)} runs of two are unnumbered in a grid with no bars, which no file can hold"
+    if bare := unlit(rows):
+        return None, None, f"grid: the open cell {list(min(bare))} is in no light"
+    return page, runs, None
 
 
 def fit_to_clues(grid, fit, lay, wide=False):
@@ -1067,8 +1093,9 @@ def vlm_answers(lts, read, filed, strip_of, ask):
 
 # ------------------------------------------------------------ the puzzle
 
-def build(reading, rows):
-    """The puzzle for a reading's clues and the grid's rows, unsolved."""
+def build(reading, rows, page=None, runs=()):
+    """The puzzle for a reading's clues and the grid's rows, unsolved; `page` and `runs` page_bars()'s, filed as its
+    bars and its unnumbered runs."""
     entries = []
     for (n, d), cells in sorted(rg.light_cells(rows).items(), key=lambda kv: order(f"{kv[0][0]}-{kv[0][1]}")):
         lid = f"{n}-{d}"
@@ -1103,9 +1130,11 @@ def build(reading, rows):
         puzzle["preamble"] = reading["preamble"]
     puzzle["dimensions"] = {"cols": len(rows[0]), "rows": len(rows)}
     # A block is no light's cell (the entries say so); "bars" holds bars only.
-    bars = [r.replace("#", ".") for r in rows]
+    bars = [r.replace("#", ".") for r in page or rows]
     if any(set(r) - {"."} for r in bars):
         puzzle["bars"] = bars
+    if runs:
+        puzzle["unnumberedRuns"] = [{"x": cells[0][1], "y": cells[0][0], "direction": d} for d, cells in runs]
     # provenance.stamp() derives the rest of source and solutions on write.
     puzzle["source"] = {"url": reading["source"]["url"], "gridOrigin": "published"}
     puzzle["entries"] = entries
@@ -1114,14 +1143,8 @@ def build(reading, rows):
 
 def held_rows(puzzle):
     """build()'s rows back off a filed puzzle: its "bars" (or open rows), a
-    cell in no entry a block."""
-    R, C = puzzle["dimensions"]["rows"], puzzle["dimensions"]["cols"]
-    bars = puzzle.get("bars") or ["." * C] * R
-    used = set()
-    for e in puzzle["entries"]:
-        x, y = e["position"]["x"], e["position"]["y"]
-        used.update((y, x + i) if e["direction"] == "across" else (y + i, x) for i in range(e["length"]))
-    return ["".join(bars[r][c] if (r, c) in used else "#" for c in range(C)) for r in range(R)]
+    cell in no entry a block, its unnumbered runs of two shut."""
+    return list(rg.grid_of(puzzle))
 
 
 def with_report(old, puzzle):
@@ -1446,7 +1469,11 @@ def join_one(reading, grids, reports, read_letters, read_probs=None, read_strips
     if why := stray_bar(rows):
         verdict["lacks"] = why
         return None, verdict, None
-    puzzle = build(reading, rows)
+    page, runs, why = page_bars(g["grid"], rows)
+    if why:
+        verdict["lacks"] = why
+        return None, verdict, None
+    puzzle = build(reading, rows, page, runs)
     found, words, filed = report_join(rows, reports, read_letters, read_probs, reading["number"], read_strips, ask)
     verdict.update(found)
     if words is None:

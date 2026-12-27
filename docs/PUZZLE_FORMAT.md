@@ -44,7 +44,10 @@ Shape (see "The wordplay tree" below):
 
 A barred grid (the Mephisto, the Listener) also has `bars`, a string per row with a character per cell:
 `r` for a bar on the cell's right, `b` for one below it, `+` for both, `.` for neither. A blocked grid
-has no `bars`, and its black squares are the cells that no entry covers.
+has no `bars`, and its black squares are the cells that no entry covers. `bars` holds the bars the page prints
+and no others: a run of two cells the page leaves unnumbered (the 1930s Listeners) is listed in `unnumberedRuns`
+(`{x, y, direction}` of its first cell), which the numbering check takes for no light (`reconstruct_grid.grid_of`). `puzzle_integrity.unnumbered_fault`
+refuses a listed run that is not whole there, is an entry's, or is on a grid with no bars.
 
 An `alteration` step `replacement` puts a whole other word in the clue's word's place (Genius 105's other partner of a pairing, 212's switched word); `check_alterations` accepts it only where the preamble, printed or reported (`preambleReport`), says so (`puzzle_integrity.replaces_word`). A linked answer with an altered light is counted light by light: the altered one by its `alteration.from`, the rest by their cells. An `alteration` step `numeral` writes each Roman numeral in the word as its value, in figures, and O as 0 (Listener 1313: SMILING as S10001501NG): a run of IVXLCDM may be cut into any consecutive well-formed numerals. It stands only on an entry the puzzle's `preambleGrants` gives `numeralsAsFigures` (`puzzle_integrity.states_numerals`); the preamble's wording alone grants nothing. `apply_solution` files `digits: true` itself when the preamble says figures are entered (`source_rows.digits_stated`) and the fill holds a digit.
 

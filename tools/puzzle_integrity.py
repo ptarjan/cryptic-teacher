@@ -245,7 +245,7 @@ from integrity_dates import (
     check_dates as check_dates, filed_neighbours as filed_neighbours, order_flags as order_flags,
     refuse_misdated_write as refuse_misdated_write, steady_numbers as steady_numbers)
 from groups import entry_id
-from reconstruct_grid import grid_of, lights_from_grid, lights_of
+from reconstruct_grid import grid_of, light_cells, lights_from_grid, lights_of, run_cells
 
 
 # The flags, in the order they are reported. One tuple, read by both the
@@ -957,6 +957,33 @@ def check_grid(puzzle, flags):
         flags.append(("GRID", pid, problem))
 
 
+def unnumbered_fault(puzzle):
+    """Why `unnumberedRuns` is not the page's, or None: it belongs to a barred grid, and each run it lists is one
+    the printed bars and blocks leave whole and just two cells long, listed once, with no entry of its own."""
+    runs = puzzle.get("unnumberedRuns")
+    if not runs:
+        return None
+    if not puzzle.get("bars"):
+        return "unnumberedRuns on a grid with no bars"
+    prints = {(d, tuple(cells)) for (_, d), cells in light_cells(
+        grid_of({k: v for k, v in puzzle.items() if k != "unnumberedRuns"})).items()}
+    covered = {(e["direction"], e["position"]["y"] + (i if e["direction"] == "down" else 0),
+                e["position"]["x"] + (i if e["direction"] == "across" else 0))
+               for e in puzzle["entries"] for i in range(e["length"])}
+    seen = set()
+    for run in runs:
+        way, cells = run["direction"], tuple(run_cells(run))
+        at = f"unnumberedRuns: {way} from ({run['x']}, {run['y']})"
+        if any((way, y, x) in covered for y, x in cells):
+            return f"{at} is an entry's"
+        if (way, cells) not in prints:
+            return f"{at} is no whole run of two in the grid"
+        if (way, cells) in seen:
+            return f"{at} is listed twice"
+        seen.add((way, cells))
+    return None
+
+
 def check_numbering(puzzle, flags):
     """Clue numbers as a pure function of the grid, against the numbers stored.
 
@@ -984,6 +1011,9 @@ def check_numbering(puzzle, flags):
         derived = sorted((at[(e["position"]["y"], e["position"]["x"])], e["direction"], e["length"])
                          for e in puzzle["entries"])
     else:
+        if why := unnumbered_fault(puzzle):
+            flags.append(("NUMBER", pid, why))
+            return
         derived = sorted(lights_from_grid(grid_of(puzzle)))
     if derived == stored:
         return

@@ -687,6 +687,39 @@ check("a flip leaving a cell in no light is no mend", ({(0, 0)}, False),
 # lock for 1000 s on 10-24) is skipped, its own unit's filing joining it.
 gcache = tmp / "grids-lock"
 gcache.mkdir()
+# The file's bars are the page's: a run of two shut because the page leaves it unnumbered is filed open and named in
+# unnumberedRuns, the lights the same read back; a bar without ink that cuts a longer run is refused, and so is a bar
+# printed for certain that the lights leave out.
+rules = {(r, c, s): 1.0 for r in range(4) for c in range(5) for s in "rb" if (c < 4 if s == "r" else r < 3)}
+rules[(1, 1, "r")] = 3.0
+shut_rows = [".....", "rr...", ".....", "....."]
+page, runs, why = f.page_bars({"sides": rules, "thin": 1.0}, shut_rows)
+check("a shut run of two is filed as the page prints it",
+      ([".....", ".r...", ".....", "....."], [("across", [(1, 0), (1, 1)])], None), (page, runs, why))
+filed = f.build({"number": 17, "name": "n", "date": "1930-07-23", "clues": {}, "source": {"url": "u"}}, shut_rows, page, runs)
+check("its lights read back off the file", (shut_rows, page), (f.held_rows(filed), filed["bars"]))
+import puzzle_integrity
+def gate(**change):
+    flags = []
+    puzzle_integrity.check_numbering({**filed, **change}, flags)
+    return " ".join(why for _, _, why in flags)
+one = lambda x, y, d="across": {"x": x, "y": y, "direction": d}
+check("the gate numbers a grid by its unnumbered runs", "", gate())
+check("... an unlisted run is refused", True, "numbering does not match" in gate(unnumberedRuns=[]))
+check("... a run a bar splits", True, "no whole run" in gate(bars=[".....", "rr...", ".....", "....."]))
+check("... a run a block splits", True, "no whole run" in gate(entries=[
+    e for e in filed["entries"] if not (e["direction"] == "down" and e["position"]["x"] == 1)]))
+check("... part of a longer run", True, "no whole run" in gate(bars=[".....", "..r..", ".....", "....."], entries=[
+    e for e in filed["entries"] if not (e["direction"] == "across" and e["position"]["y"] == 1)]))
+check("... a run an entry covers", True, "is an entry's" in gate(unnumberedRuns=[one(0, 0)]))
+check("... a run listed twice", True, "listed twice" in gate(unnumberedRuns=[one(0, 1), one(0, 1)]))
+check("... a run on a grid with no bars", True, "no bars" in gate(bars=None))
+check("a bar the page does not print is refused", True,
+      "does not print" in (f.page_bars({"sides": rules, "thin": 1.0}, ["..r..", ".r...", ".....", "....."])[2] or ""))
+check("a run whose side was not measured is refused", True, "not measured" in (f.page_bars(
+    {"sides": {k: w for k, w in rules.items() if k != (1, 0, "r")}, "thin": 1.0}, shut_rows)[2] or ""))
+check("a printed bar left out is refused", True,
+      "left out" in (f.page_bars({"sides": rules, "thin": 1.0}, ["....."] * 4)[2] or ""))
 cached_one = [{"grid": {"rows": OPEN, "sides": {"[0, 0, \"r\"]": 1.0}}, "fit": None}]
 (gcache / "had.json").write_text(json.dumps({"code": f.code_key(f.lg, *f.GRID_CODE), "grids": cached_one}))
 found, said = [], io.StringIO()

@@ -225,6 +225,27 @@ if grids:
     check("read plain, its figures are cells (letters given would be)", ["....."] * 5, grids[0]["rows"])
     check("figured, its figures are blocks, its numbered cells cells", (list(FIGS), 0.0),
           ((grids[0].get("figured") or {}).get("rows"), (grids[0].get("figured") or {}).get("filled")))
+# No 419 strikes its blocks through and prints a letter Q in an open cell: only the struck cells are blocks.
+for r, row in enumerate(FIGS):
+    for c, ch in enumerate(row):
+        x, y = X0 + c * P, 200 + r * P
+        if ch == "#":
+            d.rectangle((x + 4, y + 4, x + P - 4, y + P - 4), fill=235)
+            d.line((x, y, x + P, y + P) if (r + c) % 4 else (x + P, y, x, y + P), fill=20, width=8)
+d.ellipse((X0 + P + 25, 200 + 3 * P + 25, X0 + 2 * P - 25, 200 + 4 * P - 25), outline=20, width=4)
+d.line((X0 + 2 * P - 40, 200 + 4 * P - 40, X0 + 2 * P - 24, 200 + 4 * P - 22), fill=20, width=5)
+grids = [g for g in lg.find_grids(np.asarray(img, dtype=np.uint8)) if g["rows"]]
+check("struck cells are blocks, a letter's cell is open", list(FIGS), (grids[0].get("figured") or {}).get("rows"))
+# A rule on grey paper is as heavy as a bar and spans no more lines than a rule (No 562); a bar pale inside is one bar.
+grey, hollow = np.full((40, 41), 0.25), np.zeros((40, 41))
+grey[:, 19:22], hollow[:, 16:18], hollow[:, 18:21], hollow[:, 21:23] = 0.9, 1.0, 0.4, 1.0
+check("span: a rule on grey paper, a hollow bar", (3, 7),
+      (lg.span(grey, 20, 0, 40, 9, 1), lg.span(hollow, 20, 0, 40, 9, 1)))
+# A side is a bar on ink of its own alone: out of the page's rules that way, not merely their widest.
+rules = {(r, c, s): 3.0 + 0.1 * ((r + c) % 3) for r in range(6) for c in range(6) for s in "rb"}
+rules.update({(0, 0, "r"): 9.0, (1, 1, "r"): 4.4, (2, 2, "b"): 3.5})
+check("inked: a bar and a faint one, not a rule a little wide", {(0, 0, "r"), (1, 1, "r")},
+      lg.inked({"sides": rules, "thin": 3.1}))
 # Two strokes RULE_GAP + 1 apart stay two runs (mirror): text's stacked
 # letters are no rule.
 def joined(gap):

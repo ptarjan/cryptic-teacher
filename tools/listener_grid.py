@@ -85,6 +85,20 @@ BAR_RATIO = 1.5
 #: covers this share of its lower middle, where no number prints (No 471's
 #: figures 0.14-0.28, its numbered cells and No 447's none).
 FIGURE_INK = 0.08
+#: A cell is struck through (No 419's and No 237's blocks) when ink covers this share of both ends of one of its
+#: diagonals (No 419's strokes 0.57-0.88, the letter Q in two of its open cells 0, No 471's football 0.41).
+STRUCK = 0.5
+#: A side may be made a bar only on ink of its own: as wide as a bar (BAR_RATIO), or standing out of the page's plain
+#: rules that way (across or down, which a press prints unlike) by INK_SPREADS of their spread and INK_LEAST times
+#: their median. No 4's five faint bars and No 2334's stand 5.9-7.6 spreads out; the sides once barred to suit a
+#: misread clue or number, with no bar on the page (Nos 432, 282, 1126, 2469), 0-2.
+INK_SPREADS, INK_LEAST = 4.5, 1.25
+#: A side read as a bar at this share of the page's own bars that way (their median, of SURE_FROM or more) is one: no
+#: number or clue takes it out. The sides rightly taken out of filed Listeners measure 0.57-0.75 of it.
+SURE_BAR, SURE_FROM = 0.8, 6
+#: A side no darker than this at its darkest (darkness()'s scale) is paper: a break in a rule (No 2494's, its paper
+#: spread as wide as a bar), not a rule or a bar.
+NO_INK = 0.15
 #: A grid with ink in at most this share of its light cells' middles is a
 #: puzzle's (file_gale_listener fits its numbers), read with its drawn
 #: cells for blocks too ("figured"); a report's letters fill nearly all.
@@ -108,6 +122,14 @@ RAYS = 32
 RINGED = 0.9
 SOLID_INK = 0.5
 SOLID_RATIO = 1.75
+#: A bar's ink is wider than a rule's: a side read as a bar whose dark lines (DARK of its darkest, breaks of up to
+#: HOLLOW lines within, a bar's paler middle) span no more than PLAIN_SPAN times the page's median that way is a rule
+#: on grey paper, which thickness() sums in (No 562's six, No 528's break). On 46 pages' 1,300 bars only false ones,
+#: by eye or by their numbers, span that little; the printed ones span 1.4 and up.
+DARK, HOLLOW, PLAIN_SPAN = 0.45, 3, 1.34
+#: So is one under this share of the page's own bars that way (their median, of SURE_FROM or more): the false bars the
+#: span leaves stand at 0.52-0.56 of it (Nos 562, 634, 123, by eye), the lightest printed one at 0.6 (No 237).
+WEAK_BAR = 0.58
 #: Cells per side a grid may have.
 MIN_CELLS, MAX_CELLS = 4, 27
 
@@ -214,7 +236,9 @@ def thickness(dark, at, lo, hi, reach, axis, whole=False):
     a, b = a - far, min(b - far, len(wide))
     if a >= b:
         return 0.0
-    peak = max(wide[a:b].max(), 0.05)
+    peak = wide[a:b].max()
+    if peak < NO_INK:
+        return 0.0
     # Only ink unbroken from the darkest column to the edge is the rule's: paper between is a letter's or a figure's.
     dark_at = a + int(np.argmax(wide[a:b]))
     if whole and (wide[a:dark_at + 1] > CUT_OFF * peak).all():
@@ -224,7 +248,7 @@ def thickness(dark, at, lo, hi, reach, axis, whole=False):
         while b < len(wide) and wide[b - 1] > CUT_OFF * peak:
             b += 1
     profile = wide[a:b]
-    return float(profile.sum() / max(profile.max(), 0.05))
+    return float(profile.sum() / profile.max())
 
 
 def drawn(ink, ys, xs):
@@ -241,6 +265,18 @@ def drawn(ink, ys, xs):
     return out
 
 
+def struck(ink, ys, xs, cells):
+    """Those of `cells` a stroke crosses corner to corner (STRUCK)."""
+    def share(r, c, down, along):
+        h, w = ys[r + 1] - ys[r], xs[c + 1] - xs[c]
+        y, x = ys[r] + down * h, xs[c] + along * w
+        part = ink[int(y - 0.08 * h):int(y + 0.08 * h), int(x - 0.08 * w):int(x + 0.08 * w)]
+        return part.mean() if part.size else 0.0
+    return {(r, c) for r, c in cells
+            if max(min(share(r, c, 0.2, 0.2), share(r, c, 0.8, 0.8)),
+                   min(share(r, c, 0.2, 0.8), share(r, c, 0.8, 0.2))) >= STRUCK}
+
+
 def circled(ink, ys, xs):
     """{(r, c)} of the cells with a circle drawn in them (RING)."""
     out = set()
@@ -254,6 +290,28 @@ def circled(ink, ys, xs):
             if ink[y, x].any(0).mean() >= RINGED:
                 out.add((r, c))
     return out
+
+
+def span(dark, at, lo, hi, reach, axis):
+    """How many lines the ink of the rule thickness() measures spans (DARK, HOLLOW), followed out of the window."""
+    a, b = max(0, int(at - reach)), int(at + reach) + 1
+    far = max(0, a - int(reach))
+    lo, hi = int(lo), max(int(lo) + 1, int(hi))
+    band = dark[lo:hi, far:b + int(reach)] if axis == 1 else dark[far:b + int(reach), lo:hi].T
+    wide = band.mean(0) if band.size else band[:0]
+    a, b = a - far, min(b - far, len(wide))
+    if a >= b:
+        return 0
+    middle = a + int(np.argmax(wide[a:b]))
+    on = wide >= DARK * wide[middle]
+
+    def end(step):
+        last = at = middle
+        while 0 <= at + step < len(wide) and abs(at + step - last) <= HOLLOW + 1:
+            at += step
+            last = at if on[at] else last
+        return last
+    return end(1) - end(-1) + 1
 
 
 def stroke(dark, at, lo, hi, reach, axis):
@@ -307,6 +365,16 @@ def read_box(ink, dark, ys, xs, inside=None, figures=()):
                 sides[(r, c, "b")] = thickness(*windows[(r, c, "b")], whole=bare)
     thin = float(np.median(list(sides.values()))) if sides else 0.0
     bar = {k for k, v in sides.items() if v >= BAR_RATIO * max(thin, 1.0)}
+    if bare and bar:
+        spans = {k: span(*w) for k, w in windows.items()}
+        plain = {way: float(np.median([n for k, n in spans.items() if k[2] == way])) for way in {k[2] for k in spans}}
+        rule = {k for k in bar if spans[k] <= PLAIN_SPAN * plain[k[2]]}
+        for way in plain:
+            widths = [sides[k] for k in bar - rule if k[2] == way]
+            if len(widths) >= SURE_FROM:
+                rule |= {k for k in bar if k[2] == way and sides[k] < WEAK_BAR * float(np.median(widths))}
+        bar -= rule
+        sides.update(dict.fromkeys(rule, thin))
     if bare and (rings := circled(ink, ys, xs)):
         rule = max(float(np.median([stroke(*w) for w in windows.values()])), 1.0)
         for k in sorted(bar):
@@ -429,6 +497,10 @@ def find_grids(gray):
             # given. Both readings are kept: "figured" the one with them
             # blocks, which the printed numbers and clue lists decide.
             figures = {(r, c) for r, c in drawn(sub, ys, xs) if rows[r][c] != "#"}
+            # A page striking its blocks through draws them all so: any other drawing there is a letter in an open
+            # cell (No 419's two Qs).
+            strokes = struck(sub, ys, xs, figures)
+            figures = strokes if 2 * len(strokes) > len(figures) else figures
             if figures:
                 f_rows, f_sides, f_thin = read_box(sub, dark, ys, xs, inside, figures)
                 found["figured"] = {"rows": f_rows, "sides": f_sides, "thin": f_thin,
@@ -465,7 +537,8 @@ def numbers(rows):
 #: The readers that read the cells' printed numbers (ocr_clues.READERS names).
 NUMBER_READERS = ("ch", "en5")
 #: A side whose width is this many thin rules either way is one the printed
-#: numbers may settle: below LO it is a rule, above HI a bar, whatever they say.
+#: numbers may settle: below LO it is a rule, above HI a bar, whatever they say
+#: (and a rule in between is a bar only on ink of its own: inked).
 UNSURE = (1.0, 2.4)
 #: A disagreement both readers make costs this many of one reader's alone.
 AGREED_WEIGHT = 3
@@ -558,20 +631,40 @@ def starts(rows, shortest=2, reads=None):
     return out
 
 
+def inked(grid):
+    """{(r, c, side)}: the sides of `grid` with ink enough to be bars (INK_SPREADS), read as bars or not."""
+    sides, cut = grid["sides"], BAR_RATIO * max(grid["thin"], 1.0)
+    out = {k for k, width in sides.items() if width >= cut}
+    for way in "rb":
+        plain = [width for k, width in sides.items() if k[2] == way and 0 < width < cut]
+        if len(plain) < MIN_CELLS:
+            continue
+        # The spread below the median: faint bars lie above it and must not widen it.
+        low, middle = np.percentile(plain, (16, 50))
+        floor = max(middle + INK_SPREADS * (middle - low), INK_LEAST * middle)
+        out |= {k for k, width in sides.items() if k[2] == way and width >= floor}
+    return out
+
+
+def sure_bars(grid):
+    """{(r, c, side)}: the sides of `grid` printed as bars whatever a number or a clue says (UNSURE, SURE_BAR)."""
+    sides, thin = grid["sides"], max(grid["thin"], 1.0)
+    out = {k for k, width in sides.items() if width > UNSURE[1] * thin}
+    for way in "rb":
+        bars = [width for k, width in sides.items() if k[2] == way and width >= BAR_RATIO * thin]
+        if len(bars) >= SURE_FROM:
+            least = max(SURE_BAR * float(np.median(bars)), BAR_RATIO * thin)
+            out |= {k for k, width in sides.items() if k[2] == way and width >= least}
+    return out
+
+
 def closed(rows, shortest, keep=()):
     """`rows` with every run shorter than `shortest` barred shut into single
     cells, so light_cells numbers it as a grid that leaves those runs
     unnumbered (listener_puzzles.close_unclued's way: No 15's and No 29's
     two-letter runs are no lights), but a run starting at a cell of `keep`."""
-    out = [list(row) for row in rows]
-    both = {("r", "b"): "+", ("b", "r"): "+", (".", "r"): "r", (".", "b"): "b"}
-    for (_, d), cells in rg.light_cells(rows).items():
-        if len(cells) >= shortest or cells[0] in keep:
-            continue
-        mark = "r" if d == "across" else "b"
-        for y, x in cells[:-1]:
-            out[y][x] = both.get((out[y][x], mark), out[y][x])
-    return ["".join(row) for row in out]
+    return rg.shut(rows, [(d, cells) for (_, d), cells in rg.light_cells(rows).items()
+                          if len(cells) < shortest and cells[0] not in keep])
 
 
 def with_bars(rows, bars):
@@ -618,7 +711,7 @@ def in_order(got, most, width=None):
 
 def fit(grid, printed):
     """{"rows", "shortest", "exact", "agreed", "disagree", "moved", "printed"}: the grid with each
-    unsure side (UNSURE) set so its numbering agrees with the printed numbers
+    unsure side (UNSURE; to a bar only where inked()) set so its numbering agrees with the printed numbers
     (`printed` as printed_numbers gives them), flipping the side the width
     says least, one at a time while that lowers the disagreements. Light
     starts follow from bars and blocks alone, so a misread bar shows as
@@ -639,7 +732,8 @@ def fit(grid, printed):
             reads.setdefault(cell, set()).add(n)
     agreed = {c: next(iter(v)) for c, v in reads.items()
               if len(v) == 1 and all(c in got for got in printed.values())}
-    unsure = [k for k, x in q.items() if UNSURE[0] <= x <= UNSURE[1]]
+    ink, sure = inked(grid), sure_bars(grid)
+    unsure = [k for k in q if k in ink and k not in sure]
     edge = math.log(BAR_RATIO)
 
     def score(bars, mode):

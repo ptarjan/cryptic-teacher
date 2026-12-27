@@ -247,6 +247,21 @@
     }
    }
   },
+  "unnumberedRuns": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": ["x", "y", "direction"],
+    "additionalProperties": false,
+    "properties": {
+     "x": {"type": "integer", "minimum": 0},
+     "y": {"type": "integer", "minimum": 0},
+     "direction": {"enum": ["across", "down"]}
+    }
+   },
+   "description": "The runs of two cells the page prints open and neither numbers nor clues (a 1930s Listener's), each by its first cell: no light, so no entry. `bars` holds the printed bars alone."
+  },
   "bars": {
    "type": "array",
    "minItems": 1,
