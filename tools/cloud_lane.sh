@@ -306,7 +306,8 @@ cloud_land() {   # the id the result came under
     [ ${#keep[@]} -gt 0 ] || return 0
     ids=("${keep[@]}") keep=()
   fi
-  for id in "${ids[@]}"; do specs+=("$(puzzle_spec "$id")"); done
+  # One held as its clues alone has its record to go by, until it is filed.
+  for id in "${ids[@]}"; do specs+=("$(puzzle_spec "$id")" "$(clues_spec "$id")"); done
   if [ -e "$in/mended" ]; then
     echo "  [${ids[*]}] answered by another source while the cloud had it: $(<"$in/mended") of its hints explain those answers and are landed"
     keep=("${ids[@]}")

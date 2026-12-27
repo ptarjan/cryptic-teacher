@@ -60,8 +60,12 @@ handled as any other: what its runs pushed is landed, and the rest goes back to 
 
 The number of batches is 0 by default and read by the burn at every turn, so a change needs no restart. The width log
 carries the same status words. A batch takes the first puzzles in the burn's order that need only this
-repository: no page image to read, no cached blog post to compare with, no unread preamble and no grid search
-(`cloud_burn.home_only`). Puzzles with a few clues due go in bags, chosen as the burn chooses its own
+repository: no page image to read, no cached blog post to compare with and no unread preamble
+(`cloud_burn.home_only`). A puzzle held as its clues alone (`tools/clues_only.py`) is a solve like any other: the
+session has its record from the repository, searches the grid itself and hands back the same fill and hints, and home or
+the runner derives the grid from that fill again as it files it. Only those whose grid is made from a page kept
+at home stay (`clues_only.from_the_record`). When such a puzzle's preamble must be read before its hints, the session's fill is
+filed at home and the preamble read there. Puzzles with a few clues due go in bags, chosen as the burn chooses its own
 (`tools/clue_bag.py`); a bag is never cut, so a batch may pass its size by the rest of one, and a bag of only a
 few clues stays in the burn's queue while whole puzzles are queued (its docstring, "THE HOLD"). A puzzle that lacks
 only answers sent back to be solved again may be in a bag too: its hint gives the answer, and home or the runner files

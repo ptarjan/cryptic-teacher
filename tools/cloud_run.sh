@@ -169,6 +169,14 @@ drive() {
   alert() { echo "$*"; }
   . tools/puzzle_worker.sh
   worker_commit() { echo "a batch commits nothing here"; return 1; }
+  # A puzzle held as its clues alone whose preamble waited for its solve: home files the fill and reads the preamble
+  # then (worker_apply's 5), so no model is paid for that here.
+  worker_file_unread() {
+    [ -s "$2" ] && [[ "$3" == *[Pp]reamble* ]] || return 1
+    discard_puzzle "$1"
+    python3 tools/clues_only.py unread "$1" >/dev/null
+  }
+  worker_read_filed() { return 0; }
   read -r _ WORKER_MODEL WORKER_EFFORT <"$WORK/args"
   WORKER_JOB="the cloud batch" WORKER_WRAP="timeout 60m"
   RUNS="$(worker_runs cloud)" || exit 1

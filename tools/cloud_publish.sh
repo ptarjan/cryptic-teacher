@@ -103,7 +103,7 @@ land() {   # the id the result came under
     done
   }
   worker_in_turn() { "$@"; }
-  for id in "${KEEP[@]}"; do specs+=("$(puzzle_spec "$id")"); done
+  for id in "${KEEP[@]}"; do specs+=("$(puzzle_spec "$id")" "$(clues_spec "$id")"); done
   changed=$(git diff --name-only "$(<"$in/base")" HEAD -- "${specs[@]}") || leave "the commit its run read is not to be had"
   [ -z "$changed" ] || leave "changed while the cloud had it"
   cloud_unpack "$in" "$kind" "${KEEP[@]}"

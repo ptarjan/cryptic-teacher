@@ -188,6 +188,22 @@ cloud_tick 0 >/dev/null
 check "a result on another puzzle than ours is dropped, the puzzle queued" " $P-8 $P-4" "${POOL_RUNS[*]} ${queue[*]:$at}"
 [ -e "$CLOUD_DIR/lease/$P-8" ]; check "and free" 1 $?
 
+# --- held as its clues alone -----------------------------------------------------
+mkdir -p "clues_only/$P" && echo '{}' >"clues_only/$P/$P-16.json" && echo '{}' >"clues_only/$P/$P-17.json"
+git add -A && git commit -qm "two held as their clues"
+echo 0 >"$d/apply-rc"
+queue=(done "$P-4") at=1
+: >"$d/calls"
+result "$P-16" 0; cloud_tick 0 >/dev/null; wait "${!POOL_RUNS[@]}"
+check "one held as its clues alone has its fill applied as a solve" 1 "$(grep -c "^applied $P-16 " "$d/calls")"
+git rm -q "clues_only/$P/$P-16.json"; echo '{"hints": 1}' >"puzzles/$P/2000/$P-16.json"; git add -A; save "Annotate $P-16"
+POOL_RUNS=(); cloud_tick 0 >/dev/null
+check "and is landed once it is filed with its grid" "1 0" "$(log_of landed "$P-16") $(log_of not-landed "$P-16")"
+result "$P-17" 0
+echo '{"new": 1}' >"clues_only/$P/$P-17.json"; save "its clues read again"
+cloud_tick 0 >/dev/null
+check "one whose clues were read again meanwhile is dropped and queued" " $P-17 $P-4" "${POOL_RUNS[*]} ${queue[*]:$at}"
+
 # --- answered on master already -------------------------------------------------
 echo '{"entries": [{"solution": "A"}]}' >"puzzles/$P/2000/$P-10.json"; git add -A && git commit -qm "answered"
 result "$P-10" 0
