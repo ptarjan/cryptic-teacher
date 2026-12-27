@@ -190,7 +190,8 @@ check(all(s in text for s in ("$0.040", "rule:a", "abc123", "ONE Sonnet worker")
 
 # 10-24: the alert named 93e60a8b958 as the last annotate-code commit while two fixes to
 # the refusal in tools/wordplay.py had landed: the evaluator and the check modules count.
-check([p for p in ("tools/wordplay.py", "tools/apply_annotations.py", "tools/annotate_check.py",
+check([p for p in ("tools/wordplay.py", "tools/wordplay_parse.py", "tools/wordplay_values.py",
+                   "tools/wordplay_check.py", "tools/apply_annotations.py", "tools/annotate_check.py",
                    "tools/find_answer_leaks.py") if p not in L.CODE_PATHS and not p.startswith("tools/annotate")],
       [], "the evaluator and the modules the checks import are annotate code")
 

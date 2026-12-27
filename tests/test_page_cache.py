@@ -92,7 +92,7 @@ def body_edit(module, name):
     assert rest2 != rest, f"test_page_cache: {module}.{name} has no top-level return"
     return {module: head + sep + rest2}
 
-same("a solver function body (wordplay)", fp(body_edit("wordplay", "slipped_run")))
+same("a solver function body (wordplay)", fp(body_edit("wordplay_values", "slipped_run")))
 same("annotation.view_puzzle's body", fp(body_edit("annotation", "view_puzzle")))
 same("shims.with_blog_facts' body", fp(body_edit("shims", "with_blog_facts")))
 same("indicator_keys.clue_pairs' body", fp(body_edit("indicator_keys", "clue_pairs")))

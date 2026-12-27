@@ -12,6 +12,7 @@ from pathlib import Path
 import validate_anagram as va
 import validate_annotations as v
 import wordplay
+import wordplay_values
 from _check import want_got_args as check, fails
 
 # run_slip: a run of the text with one wrong letter or two swapped; nothing else.
@@ -24,7 +25,7 @@ check("longer than the text is no slip", False, wordplay.run_slip("AB", "ABC"))
 # The hidden leaf is forgiven only for a pair the table names.
 tmp = Path(tempfile.mkdtemp()) / "setter_error.json"
 tmp.write_text(json.dumps({"p-1/8-down": ["bolero rottenly", "OREROT", "the page prints it"]}))
-wordplay.SLIP_FILE = tmp
+wordplay_values.SLIP_FILE = tmp
 leaf = lambda words, gives: {"op": "hidden", "parts": [{"words": words, "gives": gives}]}
 check("a named slip evaluates", {"OREROT"}, wordplay.values(leaf("bolero rottenly", "OREROT")))
 check("another pair on the same words does not", set(), wordplay.values(leaf("bolero rottenly", "OREROX")))

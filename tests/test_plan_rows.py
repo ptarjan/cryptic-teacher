@@ -43,7 +43,8 @@ reached = code_reach.reach("plan_rows", {"plan_row"}, opaque=row_cache.opaque_fo
 check("no data file keys the rows (each is rewritten by some daily job)",
       row_cache.keyed_inputs("plan_rows", {"plan_row"}), ([], []))
 check("the hint evaluator, the solvers' picks and the style bands do not either",
-      {module for module, _ in reached} & {"wordplay", "solver_pick", "nice_clue", "style_profile"}, set())
+      {module for module, _ in reached} & {"wordplay", "wordplay_parse", "wordplay_values", "wordplay_check",
+                                       "solver_pick", "nice_clue", "style_profile"}, set())
 check("the view is not read", ("annotation", "view_puzzle") in reached, False)
 
 # --- a corpus of real puzzles ---
