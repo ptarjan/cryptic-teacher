@@ -53,6 +53,8 @@ import sys
 import time
 from pathlib import Path
 
+import json_merge
+
 def state_path():
     """The release state's file, beside archive_coverage's derived state."""
     import archive_coverage
@@ -400,9 +402,7 @@ def refresh(rows, today=None, state=None, classified=None, fx=None, trove=None, 
                 mostly[c["id"]] = list(counts)
     path = Path(state or state_path())
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(".tmp")
-    tmp.write_text(json.dumps({"at": time.time(), "sig": rules_sig(today), "mostly": mostly}))
-    os.replace(tmp, path)
+    json_merge.write_atomic(path, json.dumps({"at": time.time(), "sig": rules_sig(today), "mostly": mostly}), sync=False)
     return classified
 
 

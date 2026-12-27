@@ -58,6 +58,7 @@ from pathlib import Path
 
 import downloads
 import gitio
+import json_merge
 import media_manifest
 
 REPO = "ptarjan/cryptic-teacher"
@@ -143,9 +144,7 @@ def load_state():
 
 def save_state(st):
     STATE.parent.mkdir(parents=True, exist_ok=True)
-    tmp = STATE.with_name(f".{STATE.name}.{os.getpid()}")
-    tmp.write_text(json.dumps(st, sort_keys=True))
-    os.replace(tmp, STATE)
+    json_merge.write_atomic(STATE, json.dumps(st, sort_keys=True), sync=False)
 
 
 def gh(*args, out=None, delays=(5, 20), timeout=API_TIMEOUT):
@@ -304,9 +303,7 @@ def land(zf, dest, dry=False, name=None, versions=None, artifact=None):
                 same += 1
             else:
                 if not dry:
-                    tmp = target.with_name(f".{target.name}.sync{os.getpid()}")
-                    tmp.write_bytes(new)
-                    os.replace(tmp, target)
+                    json_merge.write_atomic(target, new, sync=False)
                     record_landed(name, dest, info.filename, new)
                 added += 1
             continue

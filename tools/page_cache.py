@@ -64,6 +64,7 @@ import sys
 from pathlib import Path
 
 import gitio
+import json_merge
 import puzzle_paths
 
 ROOT = puzzle_paths.ROOT
@@ -258,10 +259,8 @@ def may_skip_save(rendered, fp, env=os.environ):
 
 
 def save(entries):
-    tmp = STORE.with_suffix(f".{os.getpid()}.tmp")
-    with open(tmp, "wb") as f:
+    with json_merge.atomic(STORE, "wb", sync=False) as f:
         pickle.dump(entries, f, protocol=pickle.HIGHEST_PROTOCOL)
-    os.replace(tmp, STORE)
 
 
 def text_hash(text):

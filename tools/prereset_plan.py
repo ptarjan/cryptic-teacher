@@ -105,6 +105,7 @@ import batch_hold
 import check_slot
 import footprint
 import gitio
+import json_merge
 import mem_gate
 import mem_pressure
 import provenance
@@ -948,9 +949,7 @@ def transcript_marks(projects, burn_cwd, start, end):
     if dirty:
         try:
             cache_file.parent.mkdir(parents=True, exist_ok=True)
-            tmp = cache_file.with_suffix(f".{os.getpid()}.tmp")
-            tmp.write_text(json.dumps(cache), encoding="utf-8")
-            tmp.replace(cache_file)
+            json_merge.write_atomic(cache_file, json.dumps(cache), sync=False)
         except OSError:
             pass
     return list(spend.values()), sum(hi - lo for lo, hi in spans.values()) / 3600
@@ -1499,10 +1498,8 @@ def refresh_bridge_mean(home):
     lines = (_read(Path(home) / ".prereset.debug.log") or "").splitlines()
     slot = slot_weight(lines, burn, now) or fitted(_read(path))[1]
     path = Path(home) / BRIDGE_MEAN_FILE
-    tmp = path.with_name(path.name + ".tmp")
-    tmp.write_text(json.dumps({"at": now, "rate": rate, "rest": rest, "per_weight": per_weight,
-                               "slot_weight": slot, "prices": FIT_STAMP}) + "\n")
-    tmp.replace(path)
+    json_merge.write_atomic(path, json.dumps({"at": now, "rate": rate, "rest": rest, "per_weight": per_weight,
+                                             "slot_weight": slot, "prices": FIT_STAMP}) + "\n", sync=False)
     with contextlib.suppress(OSError):
         os.unlink(str(path) + ".lock")  # a file stands: the next start waits for its TTL, not a back-off
     print(f"bridge mean {rate:.3f} pts/h over {BRIDGE_MEAN_WINDOW_S / 86400:g} days, "
@@ -1659,11 +1656,8 @@ def publish(path, need, mem, cpu, w, why=None):
     """The plan for the OCR queues' burn-first gate (mem_gate.burn_starved),
     replaced whole so a reader never sees half of it. `why` is the cap that set
     the width (why_width), which the burn's shell shows when it pauses."""
-    tmp = path.with_name(path.name + ".tmp")
     try:
-        tmp.write_text(json.dumps({"need": need, "mem": mem, "cpu": cpu, "width": w,
-                                   "why": why}) + "\n")
-        tmp.replace(path)
+        json_merge.write_atomic(path, json.dumps({"need": need, "mem": mem, "cpu": cpu, "width": w, "why": why}) + "\n", sync=False)
     except OSError as exc:
         print(f"width: {path} not written: {exc}", file=sys.stderr)
 
@@ -2320,9 +2314,7 @@ def held_rows_cached(root, cache_path=None):
     if kept != saved:
         try:
             cache_path.parent.mkdir(parents=True, exist_ok=True)
-            tmp = cache_path.with_suffix(".tmp")
-            tmp.write_text(json.dumps({"code": code, "files": kept}), encoding="utf-8")
-            tmp.replace(cache_path)
+            json_merge.write_atomic(cache_path, json.dumps({"code": code, "files": kept}), sync=False)
         except OSError:
             pass
     return rows
@@ -2384,9 +2376,7 @@ def held_copies(records, index, path=None):
     if kept != saved:
         try:
             path.parent.mkdir(parents=True, exist_ok=True)
-            tmp = path.with_suffix(f".{os.getpid()}.tmp")
-            tmp.write_text(json.dumps({"code": code, "copies": kept}), encoding="utf-8")
-            tmp.replace(path)
+            json_merge.write_atomic(path, json.dumps({"code": code, "copies": kept}), sync=False)
         except OSError:
             pass   # the next plan looks them up again
     return out
@@ -2597,10 +2587,8 @@ def fresh_rows(rows, index_path=None, files=None, row_of=None, state_path=None):
     by_id.update({r["id"]: r for r in fresh if not series.unlisted(r["series"])})
     if state is not None and (stale or not saved_rows or new_gone) and head:
         try:
-            tmp = state.with_name(state.name + f".{os.getpid()}")
-            tmp.write_text(json.dumps({"built": built, "head": head, "walked_at": walked_at,
-                                       "rows": by_id, "dropped": sorted(gone)}), encoding="utf-8")
-            os.replace(tmp, state)
+            json_merge.write_atomic(state, json.dumps({"built": built, "head": head, "walked_at": walked_at,
+                                                      "rows": by_id, "dropped": sorted(gone)}), sync=False)
         except OSError:
             pass
     out = [by_id.pop(r["id"], r) for r in rows if r["id"] not in gone]
@@ -3472,9 +3460,7 @@ def _early(ordered):
     """Write `ordered` whole to $CT_PLAN_EARLY, when set: what pool_replan takes if this process is stopped."""
     path = os.environ.get("CT_PLAN_EARLY")
     if path and ordered:
-        tmp = Path(path + ".tmp")
-        tmp.write_text("\n".join(ordered) + "\n", encoding="utf-8")
-        tmp.replace(path)
+        json_merge.write_atomic(path, "\n".join(ordered) + "\n", sync=False)
 
 
 def waiting_ids(given, pinned=(), asked=None, sources=None, cold=(), free=(), full=(), read=held_puzzle):

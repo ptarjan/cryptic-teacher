@@ -72,6 +72,7 @@ from pathlib import Path
 
 import claude_call
 import gitio
+import json_merge
 import provenance
 from validate_base import letters  # an answer's A-Z, accents folded
 from groups import cells, entry_id, leader_of
@@ -350,8 +351,7 @@ def ask_ahead(pids, path, ask=call_claude):
     texts = [t for t in dict.fromkeys(texts) if t not in made]
     if texts:
         calls = [*made.values(), *together(texts, ask)]
-        Path(f"{path}.tmp").write_text(json.dumps(calls), encoding="utf-8")
-        os.replace(f"{path}.tmp", path)
+        json_merge.write_atomic(path, json.dumps(calls), sync=False)
 
 
 def asked(path, ask=call_claude):

@@ -65,7 +65,6 @@ No account and no API key. Three anonymous mechanisms, all plain HTTP:
   tile<L>-<col>-<row>, 256px, where page pixel p sits at p*scale + offset.
 """
 import argparse
-import contextlib
 import datetime
 import glob
 import hashlib
@@ -86,23 +85,20 @@ from pathlib import Path
 
 import downloads
 import http_fetch
+import json_merge
 
 #: The tools modules a queue unit's fetch_unit may load, loaded as the unit
 #: starts (under the queue's code lock, edition_queue.snapshot).
 #: test_edition_queue.py checks this is what code_reach finds it reaching.
-MODULES = ("downloads", "footprint", "http_fetch", "local_config", "media_manifest", "scan_queue", "trove_grid",
+MODULES = ("downloads", "footprint", "http_fetch", "json_merge", "local_config", "media_manifest", "scan_queue", "trove_grid",
            "trove_pairs", "trove_solution_ocr")
 
 
-@contextlib.contextmanager
 def atomic(path, mode="w"):
     """Open `path` for writing whole or not at all: a kill mid-write leaves
     the old file (or none), never a cut-off one that exists and so is skipped
     as fetched forever (meta.json, a zone's PNG) or read as an index."""
-    part = f"{path}.part"
-    with open(part, mode) as f:
-        yield f
-    os.replace(part, path)
+    return json_merge.atomic(path, mode, sync=False)
 
 BASE = "https://trove.nla.gov.au"
 # The UA, timeout and default gap are Trove's row in tools/http_fetch.py HOSTS;

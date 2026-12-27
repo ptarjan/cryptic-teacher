@@ -76,4 +76,9 @@ STANDS = {
     "abde7706ea4c2313": "146beccd7aa2d288",  # file_gale_listener's join_key, over the commits that landed with it
     "a95f2b47a9f6a167": "132d4b468e791f00",  # the readKey: laptop_ocr.read_key, warm_first
     "ce694d047ba74fc1": "ac7fc36fe1f865ad",  # file_gale_listener's join_key
+    # json_merge.write_atomic takes sync and writes through the new atomic(): by default the same bytes, flushed, under the
+    # same name, and the same inode returned (tests/test_write_atomic.py). It is the one definition either key covers that
+    # differs, atomic() the one it gains; their callers pass no sync.
+    "b3973b2d714da3fe": "60b26613ef12cfe2",  # the readKey: laptop_ocr.read_key, warm_first
+    "d39af05378a99a23": "146beccd7aa2d288",  # file_gale_listener's join_key
 }

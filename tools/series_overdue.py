@@ -33,6 +33,7 @@ import urllib.request
 from collections import Counter
 from datetime import date, datetime, timedelta
 
+import json_merge
 import wake_room
 
 ROOM = "cryptic-crosswords"
@@ -192,9 +193,7 @@ def main(argv=None):
         print(f"series overdue: wake.sh exited {rc}", file=sys.stderr)
     state["announced"] = sorted(k for k in found if not rc or k not in new)
     os.makedirs(os.path.dirname(args.state), exist_ok=True)
-    with open(args.state + ".tmp", "w") as f:
-        json.dump(state, f)
-    os.replace(args.state + ".tmp", args.state)
+    json_merge.write_atomic(args.state, json.dumps(state), sync=False)
     return 0
 
 

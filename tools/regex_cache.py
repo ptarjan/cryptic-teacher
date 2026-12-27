@@ -105,12 +105,11 @@ def save():
     if not fresh:
         return
     keep = _held if len(_held) + len(fresh) <= MOST else {k: v for k, v in _held.items() if k in _used}
-    out, tmp = path(), f"{path()}.{os.getpid()}.tmp"
+    import json_merge   # here: only a process with something new to keep pays for it
+    out = path()
     try:
         os.makedirs(os.path.dirname(out), exist_ok=True)
-        with open(tmp, "wb") as f:
-            marshal.dump({**keep, **fresh}, f)
-        os.replace(tmp, out)
+        json_merge.write_atomic(out, marshal.dumps({**keep, **fresh}), sync=False)
     except OSError:
         pass
 

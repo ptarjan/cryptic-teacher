@@ -46,6 +46,7 @@ import sys
 import time
 from pathlib import Path
 
+import json_merge
 import prereset_plan
 from backlog_burndown import events
 
@@ -154,9 +155,7 @@ def load_ledger():
 
 
 def save_ledger(ledger):
-    part = LEDGER.with_name(LEDGER.name + ".part")
-    part.write_text(json.dumps(ledger, sort_keys=True) + "\n", encoding="utf-8")
-    part.replace(LEDGER)
+    json_merge.write_atomic(LEDGER, json.dumps(ledger, sort_keys=True) + "\n", sync=False)
 
 
 def awake(ledger, now):

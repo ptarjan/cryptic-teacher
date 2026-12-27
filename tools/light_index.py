@@ -38,6 +38,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import blog_store
 import index_build
 import handed_index
+import json_merge
 import parallel
 import puzzle_integrity
 import puzzle_paths
@@ -82,8 +83,7 @@ def bring(names, most=None):
         raise TooMany(f"light index: {len(want)} files to fetch, and {most} is the most")
     _ASKED[0] += 1
     ask = Path(os.environ[ASK]) / f"{os.getpid()}-{_ASKED[0]}"
-    ask.with_suffix(".part").write_text("".join(f"{_BLOBS[n]} {n}\n" for n in want))
-    os.replace(ask.with_suffix(".part"), ask.with_suffix(".want"))
+    json_merge.write_atomic(ask.with_suffix(".want"), "".join(f"{_BLOBS[n]} {n}\n" for n in want), sync=False)
     done, end = ask.with_suffix(".done"), time.monotonic() + WAIT_S
     while not done.exists():
         if time.monotonic() > end:
@@ -169,9 +169,7 @@ def _sidecar_hashes():
             held[sides[n]] = hashlib.sha1((ROOT / n).read_bytes()).hexdigest()[:16]
         kept = {b: held[b] for b in sides.values()}
         HASHES.parent.mkdir(parents=True, exist_ok=True)
-        part = HASHES.with_suffix(".part")
-        part.write_text(json.dumps(kept, separators=(",", ":")))
-        os.replace(part, HASHES)
+        json_merge.write_atomic(HASHES, json.dumps(kept, separators=(",", ":")), sync=False)
     return {n.rsplit("/", 1)[1].removesuffix(blog_store.SUFFIX): held[b] for n, b in sides.items()}
 
 

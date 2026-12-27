@@ -36,6 +36,7 @@ from pathlib import Path
 
 from PIL import Image
 
+import json_merge
 import parallel  # the cards across the cores
 
 COLOURS = 64
@@ -78,9 +79,8 @@ def palettise(path):
     with Image.open(path) as im:
         q = im.convert("RGB").quantize(COLOURS, method=Image.Quantize.MEDIANCUT,
                                        dither=Image.Dither.NONE)
-    tmp = path.with_name(path.name + ".tmp")
-    q.save(tmp, "PNG", optimize=True)
-    os.replace(tmp, path)
+    with json_merge.atomic(path, "wb", sync=False) as f:
+        q.save(f, "PNG", optimize=True)
     return True
 
 

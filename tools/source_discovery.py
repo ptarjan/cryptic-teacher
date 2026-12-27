@@ -53,6 +53,7 @@ import urllib.parse
 import urllib.robotparser
 from pathlib import Path
 
+import json_merge
 import source_probes as sp
 
 ROOM = "cryptic-crosswords"
@@ -358,9 +359,7 @@ def record_found(state, series, probe, verdict, target, now):
         rows.append(row)
     row["keys"] = sorted(set(row["keys"]) | set(verdict.keys), key=str)
     row["evidence"] = (row["evidence"] + [e for e in verdict.evidence if e not in row["evidence"]])[:50]
-    tmp = path.with_suffix(".tmp")
-    tmp.write_text(json.dumps({"rows": rows}, indent=1))
-    os.replace(tmp, path)
+    json_merge.write_atomic(path, json.dumps({"rows": rows}, indent=1), sync=False)
 
 
 def run(state, transport, ledger_targets, *, seconds=3000, series=None, probe_name=None, dry=False,
