@@ -1023,7 +1023,10 @@ def page_guess(prod, day, dvis, docs=None):
 PREVIEW_PRODUCTS = ("FTHA", "INDA", "STHA", "TGRH", "LSNR", "TTDA")
 #: The kinds of row previewed too: a barred grid passes the same check (6 of 6 Listener pages of 1937-80, 2026-12-26).
 #: The Sunday Times' Mephisto is looked for beside the columns it is printed with (mephisto_pages), its grid a barred one.
-PREVIEW_KINDS = (("TTDA", LISTENER_KIND), ("STHA", MEPHISTO_KIND))
+#: The Times Jumbo and the Independent on Sunday's Prize are told from the other grids of their pages by their size
+#: (gale_grids): of known pages, 12 of 12 Jumbos of 1998-2014 and 10 of 10 Prizes of 1990-2013, and no other of the
+#: some 320 pages previewed beside them (2026-12-27).
+PREVIEW_KINDS = (("TTDA", LISTENER_KIND), ("STHA", MEPHISTO_KIND), ("TTDA", JUMBO_KIND), ("INDA", INDA_PRIZE_KIND))
 #: The rows of another puzzle the same issue prints, whose known page is not previewed for this one.
 OTHER_PUZZLES = (("STHA", MEPHISTO_KIND), ("TTDA", LISTENER_KIND))
 PREVIEWS = 12
@@ -1046,7 +1049,10 @@ def preview_pages(prod, day, last, docs, kind=None):
         near = list(dict.fromkeys(near_pages(row, day, docs)[:3] + week_pages(prod, day, docs)))
     else:
         near = near_pages(row, day, docs) or near_pages(row, day, docs, 52)
-    others = [f"{prod}/{day}"] if kind else [f"{p}/{k}/{day}" for p, k in OTHER_PUZZLES if p == prod]
+    if kind == INDA_PRIZE_KIND:
+        others = []  # its grid is told by its size, and on a spread the Beelzebub's indexed page is the Prize's too
+    else:
+        others = [f"{prod}/{day}"] if kind else [f"{p}/{k}/{day}" for p, k in OTHER_PUZZLES if p == prod]
     taken = {(docs.get(k) or {}).get("page") for k in others}
     pages = near + [p + sign * k for k in range(1, NEIGHBOURS + 1) for p in near for sign in (-1, 1)]
     return [p for p in dict.fromkeys(pages) if 0 < p <= last and p not in taken][:PREVIEWS]
@@ -1079,27 +1085,63 @@ def mephisto_pages(arts, last, day=None, docs=None):
     return [p for p in dict.fromkeys(pages) if 0 < p <= last][:PREVIEWS]
 
 
+#: The columns of the Times' puzzle pages, listed when the Jumbo itself is not: from 2004 it shares the page titled
+#: "Games", to 2003 it is on the page of these or one or two on.
+JUMBO_GAMES = re.compile(r"^\W*games\W*$", re.IGNORECASE)
+JUMBO_COLUMNS = re.compile(r"^\W*(?:chess|bridge|word ?watch|two brains|(?:the )?listener cross|times ?(?:two|2) cross|"
+                           r"computer games)", re.IGNORECASE)
+#: A page with another Jumbo of the same size.
+OTHER_JUMBO = re.compile(r"(?:concise|knowledge|sports|quick)\b.*\bjumbo\b|\bjumbo\b.*\b(?:concise|knowledge|sports|quick)\b",
+                         re.IGNORECASE)
+JUMBO_PREVIEWS = 24
+
+
+def jumbo_pages(arts, last, day, docs):
+    """The pages of an issue of `last` pages, its contents `arts`, to preview for an unlisted Jumbo: the "Games"
+    page, the pages of JUMBO_COLUMNS and the next, the neighbouring Saturdays' (a holiday's week's too), then those
+    round all of these."""
+    def on(pattern):
+        return [int(a["startingPage"]) for a in arts if pattern.search(a["docTitle"] or "")]
+
+    games, columns, other = on(JUMBO_GAMES), list(dict.fromkeys(on(JUMBO_COLUMNS))), set(on(OTHER_JUMBO))
+    saturday = day + datetime.timedelta(days=5 - day.weekday())
+    row = f"TTDA/{JUMBO_KIND}"
+    near = near_pages(row, saturday, docs) or near_pages(row, saturday, docs, 52)
+    pages = games + columns + [p + 1 for p in columns] + near[:4]
+    pages += [p + k for k in (-1, 2, -2) for p in columns] + [p + k for k in (-1, 1, -2, 2) for p in games]
+    pages += near[4:] + [p + k for k in (-1, 1, -2, 2, -3, 3, -4, 4) for p in games + columns + near]
+    return [p for p in dict.fromkeys(pages) if 0 < p <= last and p not in other][:JUMBO_PREVIEWS]
+
+
 def preview_entry(prod, day, dvis, gale, docs=None, kind=None, grid=None, skip=()):
     """(the entry of the first likely page whose preview shows a grid or None, the pages looked at) of the issues
     `dvis`, whose contents and text name no crossword. `grid`: whether JPEG bytes show one. The pages `skip`
     are not looked at: another puzzle's grid is on them (lookup's "alone"), or a download found none."""
     docs, seen = load() if docs is None else docs, []
-    grid = grid or (preview_barred if kind == MEPHISTO_KIND else preview_grid)
+    grid = grid or {MEPHISTO_KIND: preview_barred, JUMBO_KIND: preview_jumbo, INDA_PRIZE_KIND: preview_prize}.get(
+        kind, preview_grid)
     for dvi in dvis:
         by_page = {int(p["pageNumber"]): p["mediaRecordId"] for p in dvi.get("pageDocuments") or ()}
         arts = [a for a in articles(dvi["originalDocument"].get("articleTableOfContents"))
                 if str(a["docId"]).upper() not in REJECTED_DOCS]
         last = max(by_page, default=0)
         for page in (mephisto_pages(arts, last, day, docs) if kind == MEPHISTO_KIND else
+                     jumbo_pages(arts, last, day, docs) if kind == JUMBO_KIND else
                      preview_pages(prod, day, last, docs, kind) if arts else ()):
             if page not in by_page or page in skip:
                 continue
             seen.append(page)
             if grid(gale.preview(prod, by_page[page])):
                 # Not the document the ordinary crossword's row has: a page is downloaded once a document.
-                main = str((docs.get(f"{prod}/{day}") or {}).get("doc")).upper() if kind else None
-                a = min(arts, key=lambda a: (abs(int(a["startingPage"]) - page), str(a["docId"]).upper() == main))
-                return {"doc": a["docId"], "title": "Mephisto" if kind == MEPHISTO_KIND else "Crossword",
+                if kind in (JUMBO_KIND, INDA_PRIZE_KIND):
+                    # These rows share a page with many articles, any of which another row may have downloaded.
+                    used = {str(e.get("doc")).upper() for e in docs.values()}
+                    a = min(arts, key=lambda a: (str(a["docId"]).upper() in used, abs(int(a["startingPage"]) - page)))
+                else:
+                    main = str((docs.get(f"{prod}/{day}") or {}).get("doc")).upper() if kind else None
+                    a = min(arts, key=lambda a: (abs(int(a["startingPage"]) - page), str(a["docId"]).upper() == main))
+                return {"doc": a["docId"], "title": {MEPHISTO_KIND: "Mephisto", JUMBO_KIND: "Jumbo Crossword"}.get(
+                            kind, "Crossword"),
                         "page": page, "records": [by_page[page]], "how": "page preview", **({"kind": kind} if kind else {})}, seen
     return None, seen
 
@@ -1111,6 +1153,18 @@ def preview_grid(jpeg):
     import gale_inbox
     from PIL import Image
     return gale_inbox.has_lattice(Image.open(io.BytesIO(jpeg)).convert("L"))
+
+
+def preview_jumbo(jpeg):
+    """Whether the page preview `jpeg` shows an unsolved Jumbo grid."""
+    import gale_grids
+    return gale_grids.jumbo(jpeg)
+
+
+def preview_prize(jpeg):
+    """Whether the page preview `jpeg` shows the Prize Crossword's unsolved grid."""
+    import gale_grids
+    return gale_grids.prize(jpeg)
 
 
 def preview_barred(jpeg):

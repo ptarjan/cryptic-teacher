@@ -500,9 +500,16 @@ check("nothing better: the contents' title after all, marked", ("A Latin Cross-W
 gd.preview_grid = saved_grid
 check("a Sunday Times cryptic is not looked for on its Mephisto's page", [30, 29],
       gd.preview_pages("STHA", D(1970, 6, 7), 30, {"STHA/1970-05-31": {"doc": "X", "page": 30}, "STHA/mephisto/1970-06-07": {"doc": "M", "page": 28}})[:2])
-check("the Listener's rows and the Times' own cryptic are previewed, a Jumbo is not", (True, True, True, False),
+check("the Listener's, Jumbo's and Prize's rows and the Times' own cryptic are previewed, another paper's Jumbo not",
+      (True, True, True, True, True, False),
       (gd.previewed("LSNR", D(1950, 1, 5)), gd.previewed("TTDA", D(1999, 6, 5), "listener"), gd.previewed("TTDA", D(1999, 6, 5)),
+       gd.previewed("TTDA", D(1999, 6, 5), "jumbo"), gd.previewed("INDA", D(1999, 6, 6), "inda-prize"),
        gd.previewed("STHA", D(1999, 6, 6), "jumbo")))
+weekend = issue([("Games", 200, 1), ("Chess", 83, 1), ("Bridge", 83, 1), ("Concise Jumbo", 201, 1), ("News", 1, 1)], 260)
+pages = gd.jumbo_pages(list(gd.articles(weekend["originalDocument"]["articleTableOfContents"])), 260, D(2006, 4, 1),
+                       {"TTDA/jumbo/2006-03-25": {"doc": "X", "title": "Jumbo Crossword 600", "page": 150}})
+check("an unlisted Jumbo: the Games page, the puzzle columns, the next page, the neighbouring Saturday's",
+      ([200, 83, 84, 150], False), (pages[:4], 201 in pages))
 check("no page is guessed for the Times", None, gd.page_guess("TTDA", D(1964, 2, 26), [back], {}))
 check("nor for a Sunday", None, gd.page_guess("TGRH", D(1964, 2, 23), [back], {}))
 
@@ -614,6 +621,28 @@ check("an unnamed TLS page is found by its heading", ("TLS Crossword 618", 35), 
 check("a misspelt TLS title is the crossword", 0, gd.crossword("TLSH", ["T.L.S. Croosword 222"]))
 check("a TLS find of matcher 2 stands, its miss is looked up again", (False, True),
       (gd.stale("TLSH", {"doc": "X", "matcher": 2}), gd.stale("TLSH", {"why": gd.NO_CROSSWORD, "matcher": 2})))
+
+# A Jumbo's and a Prize's grid are told from a page's other grids by their size, and from a solution by their blanks.
+import gale_grids
+from PIL import Image, ImageDraw
+
+
+def page(side, filled=False, cell=30):
+    img = Image.new("L", (1500, 2100), 255)
+    draw = ImageDraw.Draw(img)
+    for y in range(side):
+        for x in range(side):
+            box = (100 + x * cell, 900 + y * cell, 100 + (x + 1) * cell, 900 + (y + 1) * cell)
+            draw.rectangle(box, fill=0 if x % 2 and y % 2 else 255, outline=0, width=2)
+            if filled and not (x % 2 and y % 2):
+                draw.rectangle((box[0] + 10, box[1] + 8, box[2] - 10, box[3] - 8), fill=0)
+    return img
+
+
+check("a blank grid of the Jumbo's size", [True, False, False],
+      [gale_grids.blank_grid(i, gale_grids.JUMBO_SIDES, gale_grids.JUMBO_LEAST) for i in (page(23), page(23, True), page(13, cell=40))])
+check("a blank grid of the Prize's size", [True, False],
+      [gale_grids.blank_grid(i, gale_grids.PRIZE_SIDES, gale_grids.PRIZE_LEAST) for i in (page(15), page(13))])
 
 print(f"{len(fails)} failure(s)")
 sys.exit(1 if fails else 0)
