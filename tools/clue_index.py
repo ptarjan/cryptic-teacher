@@ -481,6 +481,7 @@ class StoredClueIndex:
                     pass
                 del have, fresh
                 _fold(conn, None)
+                conn.execute("VACUUM")   # as in _make
             have, fresh = _held(conn)
             lacking = _lacking(files, names, have, fresh)
         for part in _read(path, files, lacking, have):
@@ -649,6 +650,7 @@ def _make(path):
                 "CREATE TABLE clues(h INTEGER, id INTEGER, PRIMARY KEY(h, id)) WITHOUT ROWID;"
                 "CREATE TABLE fresh(blob BLOB PRIMARY KEY, pid TEXT, nkeys INTEGER, keys TEXT);")
             _adopt(conn, _store_path(path.parent, ""))
+            conn.execute("VACUUM")   # `rows` in one run of the file: every open reads it all
 
 
 def _adopt(conn, old):
