@@ -319,6 +319,8 @@ cov.ROOT = saved_root
 dated = lambda s, n: {2000: D(2020, 1, 7), 2001: D(2020, 1, 8), 100012: D(2020, 12, 25)}.get(n)
 for fn in (cov.due_number, cov.number_runs):
     assert fn("toughie", {2000, 2001, 100012}, D(2021, 1, 1), dated) == fn("toughie", {2000, 2001}, D(2021, 1, 1), dated), fn.__name__
+# A paper that stopped mid-year is downloadable to its last issue, not to the year's end.
+assert cov.gale_spans()["beelzebub"][1] == cov.gale_spans()["indysunday"][1] == "2016-03-20"
 # The Nation is one series, Nos 1-3529 (1943-2020), ended: not a running series carried on to today.
 runs = cov.number_runs("nation", {268, 336}, D(2026, 12, 8), weekly)
 assert runs == [(1, 3529)], runs

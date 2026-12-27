@@ -754,8 +754,9 @@ def gale_spans():
            "timesjumbo": (gale_jumbo.FIRST.isoformat(), gale_jumbo.LAST.isoformat())}
     for other in (*gale_inbox.OTHERS.values(), *gale_inbox.SUNDAYS.values()):
         out[other.series] = span(other.years[0], other.years[-1])
-    # The Independent on Sunday's numbered series is the INDA Sundays.
-    out["indysunday"] = span(gale_inbox.SUNDAYS["INDA"].years[0], gale_inbox.SUNDAYS["INDA"].years[-1])
+    # The Independent on Sunday's numbered series is the INDA Sundays; its last issue came before its last year's end.
+    beelzebub = gale_inbox.SUNDAYS["INDA"].series
+    out[beelzebub] = out["indysunday"] = (out[beelzebub][0], gale_inbox.LAST_PRINTED["INDA"].isoformat())
     return out
 
 
