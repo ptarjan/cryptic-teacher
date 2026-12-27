@@ -294,7 +294,7 @@ def garbled_band(cols, lid):
 #: digit, a lone letter: a letter-spaced word is respaced, never taken as printed).
 GARBLED_VOUCH = ("not a word", "a word misread as a name", "a letter lost from a name", "an apostrophe for a letter",
                  "a capital inside a word", "an earlier word repeated inside the clue")
-REPEATED = "an earlier word repeated inside the clue"
+REPEATED = ocr_clues.EARLIER_REPEAT
 GARBLED_FLAG = re.compile(r"^(['\"])(.+)\1: (.+)$")
 #: CLOSEUP_CONTEXT: "a digit inside a word" ("IQ=150", "non-22dns", ".25 + n = 64") stands when the reread and an OCR reader print it
 #: alike between the same two words: two readings agree on it, as agreed_tokens' VLM + one reader do for a stray letter or a name.
@@ -444,28 +444,25 @@ def garbled_readers(cols, lid):
 def garbled_vouched(body, readers, enum, cells, printed, model=True):
     """(why, vouched): unfit_held()'s refusal of `body` (None when it passes) once each flagged word GARBLED_VOUCH names, which an
     OCR reader of `readers` (their texts of the clue) spells letter for letter as often as `body` does, is taken as printed;
-    `vouched` the words so taken. suspect() reads no `printed` for a repeated word, so the other checks are made again without it."""
+    `vouched` the words so taken. A word said again inside the clue is no fault to suspect(), but a model can double one: where
+    strays() flags it, an OCR reader must print it as often."""
     def ours(t):
         return [r.strip(ocr_clues.EDGE).lower() for r in str(t).split()]
-
-    def rest(held):
-        why = ocr_clues.fault(body, enum, cells, held) or count_spliced(body, enum)
-        odd = [(raw, w) for raw, w in ocr_clues.suspect(body, printed=held)
-               if not (w == REPEATED and raw in vouched) and not (w == "a stray letter" and raw in held)]
-        return why or (f"{odd[0][0]!r}: {odd[0][1]}" if odd else None)
 
     mine, vouched = ours(body), []
     while True:
         held = [*printed, *vouched]
         why = unfit_held(body, enum, cells, held)
-        flag = GARBLED_FLAG.match(why or "")
-        if flag and flag.group(3) == REPEATED and flag.group(2) in vouched:
-            why = rest(held)
-            flag = GARBLED_FLAG.match(why or "")
+        if not why:
+            raw = body.split()
+            again = [raw[k] for k, w in ocr_clues.strays(body) if w == REPEATED]
+            once = next((t for t in again if not any(ours(r).count(k) >= mine.count(k) for k in ours(t) for r in readers)), None)
+            return (f"{once!r}: {REPEATED}" if once else None), vouched
+        flag = GARBLED_FLAG.match(why)
         if not flag or flag.group(3) not in (*GARBLED_VOUCH, *GARBLED_CONTEXT) or len(vouched) > 4 or flag.group(2) in vouched:
             return why, vouched
         key = flag.group(2).strip(ocr_clues.EDGE).lower()
-        if not model and flag.group(3) != REPEATED and ocr_clues.ocr_alone(key):
+        if not model and ocr_clues.ocr_alone(key):
             return why, vouched  # LOOK_ALIKE: a CPU reread and an OCR reader are OCR both; the VLM's reread (`model`) is not
         if flag.group(3) in GARBLED_CONTEXT:
             if not any(context_alike(mine, key, ours(t)) for t in readers) or not reader_equals(body, readers):
