@@ -2370,7 +2370,7 @@ REREAD_CAUSES = {"clues-dont-parse": "2026-10-06T13:33:44+00:00",
                  **{cause: "2026-10-12T05:58:49+00:00"
                     for cause in ("no-grid", "rebuilt-grid-disagrees", "lights-without-clue")},
                  # The held-grid rung (held_rung) and the list's footer and inner heading (sections).
-                 **{cause: "2026-12-27T13:00:00+00:00" for cause in ("no-grid", "clues-dont-parse")}}
+                 **{cause: "2026-12-27T12:15:00+00:00" for cause in ("no-grid", "clues-dont-parse")}}
 
 
 #: A filed puzzle still short of answers is read again for the solution the paper prints as a grid in the NEXT day's
