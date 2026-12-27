@@ -67,7 +67,7 @@ ROUND_LAUNCHED=0           # pool_launch counts into it; the script sets it at t
 NAP_SAID=0 SHAPE_SWEPT=0 BURN_ROUND=1 annotate_stopped=0   # the script sets these at top level; run_pool and REEXEC_VARS read them
 ledger_tick() { :; }        # the sync's cost-ledger tick; run_pool calls it
 for fn in queue_save pool_what bag_rule pool_live pool_mark pool_launch pool_reap pool_drain pool_interval_start pool_checkpoint run_pool \
-          pool_replan pool_plan_age pool_plan_cut pool_plan_key pool_plan_due pool_kill_tree pool_topup pool_topup_room weekly_read pool_finished pool_lane_free pool_adopted_done \
+          pool_replan pool_read_changed pool_plan_age pool_plan_cut pool_plan_key pool_plan_due pool_kill_tree pool_topup pool_topup_room weekly_read pool_finished pool_lane_free pool_adopted_done \
           pool_forget pool_held_tick pool_checks_of pool_path pool_refused pool_refuse \
           pool_session pool_over pool_rc pool_turn_limited pool_land pool_land_job pool_landed pool_sync_due commit_puzzle \
           needs_solve solve_applied pool_apply_fill pool_fill_kept resumed_first reload_due pool_ask_looks pool_nap \
