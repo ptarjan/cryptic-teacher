@@ -1990,7 +1990,7 @@ def read_lattice(gray, ink, ys, xs, wanted=None):
     sub = ink[y0:int(ys[-1]) + pad, x0:int(xs[-1]) + pad]
     dark = lg.darkness(gray[y0:int(ys[-1]) + pad, x0:int(xs[-1]) + pad])
     sys_, sxs = [y - y0 for y in ys], [x - x0 for x in xs]
-    rows, sides, thin = lg.read_box(sub, dark, sys_, sxs)
+    rows, sides, thin = lg.read_box(sub, dark, sys_, sxs, ruled=False)
     # The thin rules here are broken (their width reads ~nothing, so any ink beside one passes for a bar): a side
     # is a bar when it is BAR_WIDTH of a pitch wide (the bars are ~20 px at ~97), and the thin width stands at
     # the bar line's own ratio.

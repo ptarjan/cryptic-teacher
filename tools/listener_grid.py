@@ -222,12 +222,12 @@ def lattice_lines(runs, span, smear=SMEAR):
     return out if MIN_CELLS <= n <= MAX_CELLS else None
 
 
-def thickness(dark, at, lo, hi, reach, axis, whole=False):
+def thickness(dark, at, lo, hi, reach, axis, whole=False, least=NO_INK):
     """The rule's width at `at`, measured across it (along `axis`: 1 for a
     vertical rule) over positions lo..hi along it: the area of its mean
     darkness profile over the profile's peak, so a faintly printed rule is
     as wide as a dark one and a bar is wider than both. `whole` follows a
-    rule out of the window (CUT_OFF)."""
+    rule out of the window (CUT_OFF); a window darkest under `least` is bare."""
     a, b = max(0, int(at - reach)), int(at + reach) + 1
     lo, hi = int(lo), max(int(lo) + 1, int(hi))
     far = max(0, a - int(reach))
@@ -237,7 +237,7 @@ def thickness(dark, at, lo, hi, reach, axis, whole=False):
     if a >= b:
         return 0.0
     peak = wide[a:b].max()
-    if peak < NO_INK:
+    if peak <= 0 or peak < least:
         return 0.0
     # Only ink unbroken from the darkest column to the edge is the rule's: paper between is a letter's or a figure's.
     dark_at = a + int(np.argmax(wide[a:b]))
@@ -248,7 +248,7 @@ def thickness(dark, at, lo, hi, reach, axis, whole=False):
         while b < len(wide) and wide[b - 1] > CUT_OFF * peak:
             b += 1
     profile = wide[a:b]
-    return float(profile.sum() / profile.max())
+    return float(profile.sum() / max(profile.max(), 0.05))
 
 
 def drawn(ink, ys, xs):
@@ -328,12 +328,15 @@ def stroke(dark, at, lo, hi, reach, axis):
     return float(np.percentile(widths, 25)) if widths else 0.0
 
 
-def read_box(ink, dark, ys, xs, inside=None, figures=()):
+def read_box(ink, dark, ys, xs, inside=None, figures=(), ruled=True):
     """(rows, sides, thin) for the lattice whose rules lie at ys and xs:
     the puzzle-format rows, each cell side's ink mass, and the thin rule's.
     A cell whose middle lies mostly off `inside` (shape()'s mask, the box's
     size) is no cell of the grid, and a block in the rows, as is a cell of
-    `figures` (drawn())."""
+    `figures` (drawn()). With `ruled` false the widths are those inside each
+    side's window and no wide one is taken for a rule: for a caller that lays
+    trial lattices on broken thin rules and judges the widths itself (a rule
+    followed out of its window makes a lattice beside the grid's own read)."""
     nr, nc = len(ys) - 1, len(xs) - 1
     blocks = np.zeros((nr, nc), bool)
     for r in range(nr):
@@ -349,6 +352,7 @@ def read_box(ink, dark, ys, xs, inside=None, figures=()):
     pitch = ((ys[-1] - ys[0]) / nr + (xs[-1] - xs[0]) / nc) / 2
     reach = 0.15 * pitch
     bare = filled_share(ink, ys, xs, ["".join("#" if block else "." for block in row) for row in blocks]) <= FIGURED
+    rule_of = {"whole": bare} if ruled else {"least": 0.0}
     sides, windows = {}, {}
     for r in range(nr):
         for c in range(nc):
@@ -358,14 +362,14 @@ def read_box(ink, dark, ys, xs, inside=None, figures=()):
             # Right side, on the rows below where the next cell's number prints.
             if c + 1 < nc and not blocks[r, c + 1]:
                 windows[(r, c, "r")] = (dark, xs[c + 1], ys[r] + 0.45 * h, ys[r + 1] - 0.15 * h, reach, 1)
-                sides[(r, c, "r")] = thickness(*windows[(r, c, "r")], whole=bare)
+                sides[(r, c, "r")] = thickness(*windows[(r, c, "r")], **rule_of)
             # Bottom side, on the columns right of where the cell below numbers.
             if r + 1 < nr and not blocks[r + 1, c]:
                 windows[(r, c, "b")] = (dark, ys[r + 1], xs[c] + 0.5 * w, xs[c + 1] - 0.15 * w, reach, 0)
-                sides[(r, c, "b")] = thickness(*windows[(r, c, "b")], whole=bare)
+                sides[(r, c, "b")] = thickness(*windows[(r, c, "b")], **rule_of)
     thin = float(np.median(list(sides.values()))) if sides else 0.0
     bar = {k for k, v in sides.items() if v >= BAR_RATIO * max(thin, 1.0)}
-    if bare and bar:
+    if bare and ruled and bar:
         spans = {k: span(*w) for k, w in windows.items()}
         plain = {way: float(np.median([n for k, n in spans.items() if k[2] == way])) for way in {k[2] for k in spans}}
         rule = {k for k in bar if spans[k] <= PLAIN_SPAN * plain[k[2]]}
@@ -375,7 +379,7 @@ def read_box(ink, dark, ys, xs, inside=None, figures=()):
                 rule |= {k for k in bar if k[2] == way and sides[k] < WEAK_BAR * float(np.median(widths))}
         bar -= rule
         sides.update(dict.fromkeys(rule, thin))
-    if bare and (rings := circled(ink, ys, xs)):
+    if bare and ruled and (rings := circled(ink, ys, xs)):
         rule = max(float(np.median([stroke(*w) for w in windows.values()])), 1.0)
         for k in sorted(bar):
             r, c, side = k

@@ -393,4 +393,14 @@ check("a number in its place in a cell starting no light is a stray no light tak
 check("a stray out of reading order contradicts the lights (mirror)", None,
       lg.as_printed(OPEN, {(0, 0): 1, (1, 1): 2}))
 check("one number printed twice is no numbering (mirror)", None, lg.as_printed(OPEN, {(0, 0): 1, (0, 1): 1}))
+# A lattice line laid 15 px above the 11 px bar's middle (gale_mephisto_read tries many): the side's window ends inside it.
+dark = np.zeros((420, 420))
+for at in (10, 110, 210, 310):
+    dark[at - 1:at + 2, 10:311] = dark[10:311, at - 1:at + 2] = 1
+dark[205:216, 110:210] = 1
+ys, xs = [10, 110, 195, 310], [10, 110, 210, 310]
+wide = lg.read_box(dark > 0.5, dark, ys, xs)[1][(1, 1, "b")]
+near = lg.read_box(dark > 0.5, dark, ys, xs, ruled=False)[1][(1, 1, "b")]
+check("a rule is followed out of its window", 11.0, wide)
+check("but not for a caller judging trial lattices (mirror)", 6.0, near)
 sys.exit(1 if fails else 0)
