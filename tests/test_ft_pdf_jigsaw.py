@@ -58,12 +58,12 @@ check("a carte blanche's clues go on the lights in number order",
 check("a clue short: refused", jigsaw(carte_post, text=carte.rsplit("\n", 1)[0]),
       (None, "2 down clues for 3 lights"))
 
-# A double alphabetical's letters come off as numbers do.
+# A double alphabetical's letters are labels on both clues of a pair.
 pairs = [f"{chr(65 + i // 2)} {'A' if i == 1 else 'The'} clue ({i % 7 + 3})" for i in range(52)]
-check("letters off both clues of a pair", J.unlettered(pairs)[:3], ["The clue (3)", "A clue (4)", "The clue (5)"])
-check("the second of a pair, unlettered, keeps its A",
-      J.unlettered([p if i % 2 == 0 else p[2:] for i, p in enumerate(pairs)])[:2], ["The clue (3)", "A clue (4)"])
-check("an ordinary list is left alone", J.unlettered(["A clue (3)"]), ["A clue (3)"])
+check("letters of both clues of a pair", J.lettered(pairs)[:3], ["(A) The clue (3)", "(A) A clue (4)", "(B) The clue (5)"])
+check("the second of a pair, unlettered, keeps its A and takes the pair's letter",
+      J.lettered([p if i % 2 == 0 else p[2:] for i, p in enumerate(pairs)])[:2], ["(A) The clue (3)", "(A) A clue (4)"])
+check("an ordinary list is left alone", J.lettered(["A clue (3)"]), ["A clue (3)"])
 
 
 # Heads misprinted: a comma lost (No 14,012), a number wrong (No 14,047), no space between clues (No 14,309).

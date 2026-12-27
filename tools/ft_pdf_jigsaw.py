@@ -109,13 +109,15 @@ def answered(clue, i, post, slips, fpp):
     return None
 
 
-def unlettered(clues):
-    """`clues` with a double alphabetical's letters off, as numbers are ("A Golden Gun" at A): the k-th
-    pair is headed by the k-th letter, on both its clues or on the first alone."""
+def lettered(clues):
+    """`clues` with a double alphabetical's letters as labels, "(A) A Golden Gun": the k-th pair is headed
+    by the k-th letter, printed on both its clues or on the first alone. The grid places the two apart,
+    so both carry it."""
     if len(clues) != 52 or not all(re.match(rf"{chr(65 + i // 2)}\s", c) for i, c in enumerate(clues) if i % 2 == 0):
         return clues
     both = sum(bool(re.match(rf"{chr(65 + i // 2)}\s", c)) for i, c in enumerate(clues) if i % 2) > 20
-    return [re.sub(rf"^{chr(65 + i // 2)}\s+", "", c) if both or i % 2 == 0 else c for i, c in enumerate(clues)]
+    bare_ = [re.sub(rf"^{chr(65 + i // 2)}\s+", "", c) if both or i % 2 == 0 else c for i, c in enumerate(clues)]
+    return [f"({chr(65 + i // 2)}) {c}" for i, c in enumerate(bare_)]
 
 
 def flat_answers(number, pdf, post, fpp, stop=None):
@@ -137,7 +139,7 @@ def flat_answers(number, pdf, post, fpp, stop=None):
         if not answer:
             return None, None, f"the write-up gives no answer of its count to {clue[:60]!r}"
         out.append((clue, answer))
-    return list(zip(unlettered([c for c, _ in out]), [a for _, a in out])), printed, None
+    return list(zip(lettered([c for c, _ in out]), [a for _, a in out])), printed, None
 
 
 def in_order(pdf, post, grid, fpp):
