@@ -388,7 +388,7 @@ import {
       return s + "</li>";
     });
     // The rung is paced: `pieces` is handed over one at a time, and only the
-    // panel knows how many are out yet (renderHintPanel's paceStep). `html`
+    // panel knows how many are out yet (panelview.js paceOf). `html`
     // stays the whole rung so that anything reading a step's content — the
     // static pages, the Python port — sees the rung entire.
     //
@@ -524,7 +524,7 @@ import {
       html: srcNote + wtBody(wpHTML, hasBlocks ? "" : mechanics),
       source: srcNote,
       // The same rung when the building blocks are open above it: the pieces
-      // are not listed a second time, only how they join (renderHintPanel).
+      // are not listed a second time, only how they join (panelview.js paceOf).
       afterBlocks: hasBlocks ? wtBody(olHTML(wp.assembly) + libHTML + alsoHTML, "") : null
     });
   }
