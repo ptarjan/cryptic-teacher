@@ -304,8 +304,8 @@ def broken_off(text):
         return True
     if not word.islower() or "'" in word or "’" in word:
         return False
-    lex = lexicon()
-    return word not in lex and word + "s" not in lex and word.rstrip("s") not in lex
+    import ocr_clues  # known(): the lexicon and the words clues use ("screenwriter", which the lexicon alone lacks)
+    return not ocr_clues.known(word) and not ocr_clues.closed_compound(word)
 
 
 def cut_columns(puzzle):
