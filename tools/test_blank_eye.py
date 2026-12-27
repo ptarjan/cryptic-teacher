@@ -57,6 +57,13 @@ class SeenAt(unittest.TestCase):
         self.assertTrue(blank_eye.broken("Mis ogamists would not"))
         self.assertFalse(blank_eye.broken("There's no exhilarating air"))
 
+    def test_as_printed(self):
+        rows = [(0, 0, 9, 9, "1 Surtaxes that add to the"), (0, 0, 9, 9, "work-load? (5, 6)"), (0, 0, 9, 9, "a hand-")]
+        self.assertEqual(blank_eye.as_printed("Surtaxes that add to the workload?", rows), "Surtaxes that add to the work-load?")
+        self.assertEqual(blank_eye.as_printed("workload", [*rows, (0, 0, 9, 9, "my workload")]), "workload")
+        self.assertEqual(blank_eye.as_printed('call it a " wandering voice "', rows), 'call it a "wandering voice"')
+        self.assertEqual(blank_eye.as_printed('"Lo" and "behold"', rows), '"Lo" and "behold"')
+
     def test_another_number(self):
         self.assertFalse(self.seen("Old fur", "7 Old fur (7)"))
 

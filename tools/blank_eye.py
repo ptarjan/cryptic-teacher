@@ -380,6 +380,27 @@ def unmarked(text, rows):
     return MID_MARK.sub(lambda m: m.group() if any(m.group() in u[4] for u in rows) else m.group(1), text)
 
 
+#: A quotation the model spaced from its own marks: `a " wandering voice "`.
+PADDED = re.compile(r'"\s*([^"]*[^"\s])\s*"')
+
+
+def as_printed(text, rows):
+    """`text` with its quotations closed up to their marks, and a hyphen the model dropped put back where every line
+    holding the word prints it hyphenated inside the line (at a line's end the hyphen may be only the break)."""
+    if text.count('"') % 2 == 0:
+        text = PADDED.sub(r'"\1"', text)
+    lines = [ln[4] for ln in rows]
+
+    def word(m):
+        w = m[0]
+        if any(re.search(rf"(?<![\w-]){w}(?![\w-])", t, re.I) for t in lines):
+            return w
+        split = {h[0] for t in lines for h in re.finditer(r"(?<![\w-])[A-Za-z]+-[A-Za-z]+(?![\w-])", t)
+                 if h[0].replace("-", "").lower() == w.lower()}
+        return split.pop() if len(split) == 1 else w
+    return re.sub(r"(?<![\w-])[A-Za-z]{5,}(?![\w-])", word, text)
+
+
 def broken(text):
     """Whether a lowercase word of `text` is no known word ("Mis ogamists"): the match is on letters alone, so only the
     word list says where the model put a space wrong."""
@@ -410,7 +431,7 @@ def judge(readers, entries, lid, planned, cols, pitch, replies, parse, more=None
                 continue
             text = LINE_BREAK.sub(lambda m: unbroken(m, rows), words)
             text = ocr_clues.trimmed(ocr_clues.clean(SPACED.sub(closed_up, text)), lid)
-            text = unmarked(text, rows)
+            text = as_printed(unmarked(text, rows), rows)
             here = seen_at(lines, cols[i], number, words, pitch, rows)
             if not here:
                 why = "readers' lines do not print it: " + text
