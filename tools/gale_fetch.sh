@@ -34,6 +34,9 @@ export OCR_REMOTE="${OCR_REMOTE-$(python3 tools/desktop_hosts.py remote)}"
 # gale_fetch.py or a module it imports itself once it has run CT_RELOAD_MIN_RUN, ends it between two downloads with rc 75. The tree moves
 # to origin/master and the script starts over on it (the same pid, the lease on
 # fd 9 kept); the run resumes off its log.
+# Every six hours at most: a reload on the busy host cost 24 minutes without a page (16:38 to 17:02, 2026-12-27), most of
+# it copying the new code to the desktop.
+export CT_RELOAD_MIN_RUN="${CT_RELOAD_MIN_RUN-21600}"
 python3 tools/gale_fetch.py "$@"
 rc=$?
 [ "$rc" -eq 75 ] || exit "$rc"
