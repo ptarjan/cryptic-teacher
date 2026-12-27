@@ -380,6 +380,14 @@ assert cov.scanless("cryptic", "1971-01-01") == ("none", "no-source")
 assert cov.scanless("times", "2014-12-31") == ("gale", "by-hand-only")
 assert cov.scanless("times", "2015-06-01") == ("none", "no-source")
 assert cov.CAUSES[("gale", "by-hand-only")].actionable
+# A Guardian not held that the Canberra Times reprinted is in the target, unless Trove lacks that day's page.
+kept_ = ac.unfiled, ac.corpus, cov.canberra_london_numbers.reprint_dates
+ac.unfiled = lambda paper, today: [("1971-07-13", "canberra-reprint", None), ("1971-07-14", "no-scan", None)]
+ac.corpus = lambda series: ({}, {})
+cov.canberra_london_numbers.reprint_dates = lambda series, page=True: set() if page else {"1971-07-14"}
+got = cov.printed("cryptic", None, datetime.date(1971, 7, 14)).claims
+assert got == {"1971-07-13": ("trove", "canberra-reprint"), "1971-07-14": ("none", "reprint-page-missing")}, got
+ac.unfiled, ac.corpus, cov.canberra_london_numbers.reprint_dates = kept_
 # Inside the span the lookups say more: a downloaded page is held, an issue whose contents name no
 # crossword is not listed, a found document not downloaded is still to download.
 _docs = cov._gale_docs
