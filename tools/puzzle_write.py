@@ -4,6 +4,7 @@ merging annotations into a refetch, and the reprint and book yields."""
 
 import json
 import subprocess
+import sys
 from pathlib import Path
 
 import boilerplate  # the paper's publishing notes in the preamble; see tools/boilerplate.py

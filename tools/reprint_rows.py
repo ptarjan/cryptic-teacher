@@ -3,6 +3,7 @@
 puzzle_write when a Guardian original is filed over its held Canberra reprint)."""
 import functools
 import json
+import sys
 from pathlib import Path
 
 TOOLS = Path(__file__).resolve().parent
