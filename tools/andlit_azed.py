@@ -285,9 +285,9 @@ def segments(ops):
     out = []
 
     def add_stroke(a, b, w):
-        if abs(a[0] - b[0]) < 0.3 and abs(a[1] - b[1]) > 3:
+        if abs(a[0] - b[0]) < 0.6 and abs(a[1] - b[1]) > 3:
             out.append(("v", a[0], min(a[1], b[1]), max(a[1], b[1]), w))
-        elif abs(a[1] - b[1]) < 0.3 and abs(a[0] - b[0]) > 3:
+        elif abs(a[1] - b[1]) < 0.6 and abs(a[0] - b[0]) > 3:
             out.append(("h", a[1], min(a[0], b[0]), max(a[0], b[0]), w))
 
     def add_rect(x0, y0, x1, y1):
