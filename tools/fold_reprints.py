@@ -124,6 +124,16 @@ def rekey(pairs):
         rows = json.loads(sub(json.dumps(before)), object_pairs_hook=unique_keys)
         moved = {sub(json.dumps(k))[1:-1] for k in before if k.split("/", 1)[0] in pairs}
         sharded_table.update(name, sharded_table.changes(before, shown_rows(rows, moved)))
+    import puzzle_rows
+    import puzzle_paths
+    # Every other per-puzzle table: a row left on the folded id names no file.
+    for old, new in pairs.items():
+        answers = {k for k in puzzle_rows.load_table("source_answer_wrong") if puzzle_rows.key_id(k) == old}
+        puzzle_rows.retire(old, new)
+        if answers:
+            held = json.loads(puzzle_paths.find(new).read_text(encoding="utf-8"))
+            rows = puzzle_rows.load_table("source_answer_wrong")
+            puzzle_rows.update_table("source_answer_wrong", rows, true_answers(rows, {new + k[len(old):] for k in answers}, held))
     ninas = root / "tools" / "data" / "ninas.json"
     ninas.write_text(dump_lines(json.loads(sub(ninas.read_text(encoding="utf-8")))),
                      encoding="utf-8")
@@ -132,7 +142,6 @@ def rekey(pairs):
         {k: v if k == "_why" else dict(sorted(v.items(), key=va._sort_key))
          for k, v in backlog.items()}, indent=1) + "\n")
     import blog_store
-    import puzzle_paths
     held = blog_store.files()
     moved = {}
     for old, new in pairs.items():
@@ -164,6 +173,13 @@ def shown_rows(rows, moved):
                 continue
         out[key] = row
     return out
+
+
+def true_answers(rows, moved, held):
+    """The source_answer_wrong `rows` less the `moved` keys whose corrected answer is not the one the original
+    `held` stores: the row corrected the folded copy's own key."""
+    stored = {f"{e['number']}-{e['direction']}": e.get("solution") for e in held["entries"]}
+    return {k: row for k, row in rows.items() if k not in moved or stored.get(k.split("/", 1)[1]) == row[1]}
 
 
 def unique_keys(pairs):
