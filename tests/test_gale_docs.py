@@ -433,7 +433,7 @@ check("none with a grid: a miss that keeps the pages looked at", (gd.NO_CROSSWOR
 gd.preview_grid = saved_grid
 check("a Sunday Times cryptic is not looked for on its Mephisto's page", [30, 29],
       gd.preview_pages("STHA", D(1970, 6, 7), 30, {"STHA/1970-05-31": {"doc": "X", "page": 30}, "STHA/mephisto/1970-06-07": {"doc": "M", "page": 28}})[:2])
-check("the Listener's rows are previewed, the Times' own cryptic is not", (True, True, False, False),
+check("the Listener's rows and the Times' own cryptic are previewed, a Jumbo is not", (True, True, True, False),
       (gd.previewed("LSNR", D(1950, 1, 5)), gd.previewed("TTDA", D(1999, 6, 5), "listener"), gd.previewed("TTDA", D(1999, 6, 5)),
        gd.previewed("STHA", D(1999, 6, 6), "jumbo")))
 check("no page is guessed for the Times", None, gd.page_guess("TTDA", D(1964, 2, 26), [back], {}))

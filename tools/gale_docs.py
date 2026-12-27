@@ -928,7 +928,7 @@ def page_guess(prod, day, dvis, docs=None):
 
 #: The papers whose unlisted crossword is looked for on previews of its likely pages, and how many an issue. The
 #: Telegraph's weekdays go by page_guess, whose pages are downloaded and checked.
-PREVIEW_PRODUCTS = ("FTHA", "INDA", "STHA", "TGRH", "LSNR")
+PREVIEW_PRODUCTS = ("FTHA", "INDA", "STHA", "TGRH", "LSNR", "TTDA")
 #: The kinds of row previewed too: a barred grid passes the same check (6 of 6 Listener pages of 1937-80, 2026-12-26).
 #: Not the Sunday Times' Mephisto: none on the previews of 6 of its 301 unlisted dates (1957-2000).
 PREVIEW_KINDS = (("TTDA", LISTENER_KIND),)
