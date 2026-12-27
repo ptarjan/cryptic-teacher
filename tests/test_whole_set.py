@@ -30,12 +30,12 @@ def describe(held): return "; ".join(h.get("cmd", "?") for h in held)
 def memory_short(): return "short" if (D / "short").exists() else ""
 '''
 PASS = '''
-import sys, time
+import os, sys, time
 from pathlib import Path
 sys.path.insert(0, sys.argv[1])
 import whole_set
 name, d = sys.argv[2], Path(sys.argv[3])
-with whole_set.turn(name):
+with whole_set.turn(name, most_held=float(os.environ["HELD"]) if "HELD" in os.environ else None):
     with open(d / "events", "a") as f: f.write(f"{name} in\\n")
     (d / f"{name}.in").touch()
     while not (d / f"{name}.go").exists(): time.sleep(0.02)
@@ -93,6 +93,16 @@ with tempfile.TemporaryDirectory() as t:
     until("the turn of a killed holder is free", (t / "d.in").exists)
     (t / "d.go").touch()
     check("and the next ends well", d.wait(60), 0)
+
+    # One that may hold it only so long goes on without it, and the next begins meanwhile.
+    e = start("e", HELD="0.2")
+    until("a pass with a limit begins", (t / "e.in").exists)
+    f = start("f")
+    until("the next begins while it still runs", (t / "f.in").exists)
+    check("the first is not over", e.poll(), None)
+    (t / "e.go").touch()
+    (t / "f.go").touch()
+    check("both of these end well", (e.wait(60), f.wait(60)), (0, 0))
 
     # A shell's turn lasts as long as the subshell and what it runs, and ends with them.
     lane = subprocess.run(["bash", "-c", f'''cd "{TOOLS.parent}"

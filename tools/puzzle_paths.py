@@ -203,11 +203,22 @@ def puzzle_path(series, number):
     return find(pid) or PUZZLE_DIR / series_folder(pid) / UNDATED / f"{pid}.json"
 
 
+def _files_by_series():
+    out = {}
+    for f in puzzle_files():
+        if m := re.match(r"(.+?)-[0-9]", f.name):
+            out.setdefault(m[1], []).append(f)
+    return out
+
+
 def puzzle_files(*series):
     """Every published puzzle file: <series>-<number>.json one level under a
     year folder. Not generated output. Name series to get only theirs, picked
     by file name: a nightly refresh that opened all 54k files to keep a few
     dozen ran past its hour on a loaded host."""
+    if series and _SNAPSHOT is not None:  # one listing for every series asked for, not a walk of the tree each
+        held = snapshot("puzzle_files by series", _files_by_series)
+        return sorted(f for s in series for f in held.get(s, ())) if len(series) > 1 else list(held.get(series[0], ()))
     if series:
         return sorted(f for s in series for f in PUZZLE_DIR.glob(f"*/*/{s}-[0-9]*.json"))
     return list(snapshot("puzzle_files", _all_puzzle_files))

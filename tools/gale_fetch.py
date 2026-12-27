@@ -143,6 +143,11 @@ REPLAN = 45
 #: Rows a plan hands over (more than REPLAN: the next plan is worked out while they are fetched, and had taken 20
 #: minutes on 2026-12-27), and the rows taken from it at a time, so that a newer plan is soon followed.
 PLAN_ROWS, BATCH = 400, 5
+#: Rows handed out after which the next plan is made (a change of REQUESTS makes one at once): at REPLAN, half an hour of
+#: downloads, one plan or another was always being made.
+NEXT_PLAN = 150
+#: The longest a plan keeps the other whole-set passes waiting (whole_set.turn).
+PLAN_HOLDS = 180
 #: Pages downloaded and not yet kept at which the next download waits for the oldest.
 AHEAD = 3
 #: The same until the first page is kept: a run on new code first copies it to the desktop, sixteen minutes on a busy
@@ -156,7 +161,7 @@ NEXT_KEEP = 6 * 3600
 #: Seconds a run that ends waits for the pages on their way to the desktop (those left stay staged for the next run).
 PUSH_WAIT = 120
 #: Seconds a planning process may take: 44 s on a quiet server, ten minutes on a stalled one.
-PLAN_TIMEOUT = 1800
+PLAN_TIMEOUT = 3600
 #: A Gale page PDF is a whole newspaper page: far more than this.
 MIN_PDF = 20_000
 FETCHED = Path(os.path.expanduser("~/.cache/gale_inbox/fetched.json"))
@@ -740,7 +745,7 @@ def stop_planning():
 
 class Planner:
     """run()'s `planner`: each call gives (the documents already got, the next BATCH rows). `plan() -> (got, rows)`
-    (planned) runs in a thread, beside the downloads: again after REPLAN rows, or once REQUESTS changed, and the
+    (planned) runs in a thread, beside the downloads: again after NEXT_PLAN rows, or once REQUESTS changed, and the
     downloads wait for it only with no row left. A row handed out since shortly before a plan began is not handed out
     again from it. `left`: what an earlier run had left (restore), fetched while the first plan is made. `nap(s)`
     waits, and raises Reload when one is asked. `key`: what the run was asked for; the rows not handed out are then kept
@@ -753,7 +758,7 @@ class Planner:
         self.pool = concurrent.futures.ThreadPoolExecutor(1, thread_name_prefix="plan")
         self.next, self.asked = None, None
         self.late = 0  # plans in a row that ran out of time
-        self.handed = REPLAN if self.rows else 0  # rows since the last plan; one an earlier run left is due at once
+        self.handed = NEXT_PLAN if self.rows else 0  # rows since the last plan; one an earlier run left is due at once
         self.last, self.since = set(), set()
 
     def moved(self):
@@ -775,7 +780,7 @@ class Planner:
                 self.log(f"a plan took over {PLAN_TIMEOUT} s and was dropped ({self.late}/{MAX_ERRORS})")
                 if self.late >= MAX_ERRORS and not self.rows:  # with rows left the downloads go on
                     raise done.exception()
-                self.handed = REPLAN  # another at the next batch
+                self.handed = NEXT_PLAN  # another at the next batch
                 return
             self.got, rows = done.result()
             self.late = 0
@@ -784,7 +789,7 @@ class Planner:
 
     def __call__(self):
         self.adopt()
-        if not self.next and (not self.rows or self.handed >= REPLAN or self.moved() != self.asked):
+        if not self.next and (not self.rows or self.handed >= NEXT_PLAN or self.moved() != self.asked):
             self.begin()
         while not self.rows:
             if not self.next:
@@ -868,7 +873,7 @@ def solution_rows(got, docs=None, prods=None, years=None):
     import gale_solutions
     docs = gale_docs.load() if docs is None else docs
     out = []
-    for prod, day in gale_solutions.wanted():
+    for prod, day in gale_solutions.wanted(docs=docs):
         if (not prods or prod in prods) and (not years or years[0] <= day.year <= years[1]):
             out += want(prod, day, docs, got, guess=True)
     return out
@@ -1743,7 +1748,7 @@ def main(argv=None):
         import puzzle_paths
         parent = os.getppid()
         # This process takes the turn, never the run that waits for it; a wait whose run has gone ends.
-        with whole_set.turn("the Gale downloader's plan", wanted=lambda: os.getppid() == parent):
+        with whole_set.turn("the Gale downloader's plan", wanted=lambda: os.getppid() == parent, most_held=PLAN_HOLDS):
             Path(a.plan_to).with_suffix(".began").touch()
             gale_inbox.filed_as_of("origin/master")  # what is filed now, not when this tree was last moved, and no stat
             with puzzle_paths.holding():  # the list of filed puzzles is read once, not nine times (18 of 32 minutes, 2026-12-27)

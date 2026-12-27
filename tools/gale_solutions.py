@@ -75,7 +75,7 @@ def _scan_files(series):
     fresh, out, model = {}, [], []
     for path in puzzle_paths.puzzle_files(series):
         try:
-            st = path.stat()
+            st = os.stat(path)
         except OSError:
             continue
         rel, stamp = f"{path.parent.name}/{path.name}", [st.st_mtime_ns, st.st_size]
@@ -143,11 +143,11 @@ def _days(tier, laid, today, item_of, years, seen, no_issue):
     return out
 
 
-def wanted(today=None):
-    """solution_days against the editions gale_inbox has laid out."""
+def wanted(today=None, docs=None):
+    """solution_days against the editions gale_inbox has laid out. `docs`: gale_docs.load(), read already."""
     import gale_docs
     import gale_inbox
-    docs = gale_docs.load()
+    docs = gale_docs.load() if docs is None else docs
 
     def no_issue(prod, day):
         return "no issue that day" in ((docs.get(f"{prod}/{day.isoformat()}") or {}).get("why") or "")

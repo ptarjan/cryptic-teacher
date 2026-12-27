@@ -463,7 +463,7 @@ def since(name, at, block=1 << 18):
 
 def latest(name, key):
     """{row[key]: its last row} of manifest `name`."""
-    return {r[key]: r for r in rows(name)}
+    return {r[key]: r for r in each_row(name)}
 
 
 def last(name, key, value):

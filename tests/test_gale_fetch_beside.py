@@ -226,15 +226,15 @@ def plan():
     plans.append(1)
     if len(plans) > 1:
         release.wait(20)
-        return {"NEW"}, [("INDA", D(1995, 1, 1), None), *P[:60]]
-    return {"OLD"}, P[:60]
+        return {"NEW"}, [("INDA", D(1995, 1, 1), None), *P[:170]]
+    return {"OLD"}, P[:170]
 
 
 asks = tmp / "asks.txt"
 asks.write_text("a")
 pl = gf.Planner(plan, nap=lambda s: time.sleep(0.01), asks=asks, key=("k",), path=tmp / "next.pickle")
 seen = []
-while len(seen) < gf.REPLAN + gf.BATCH:
+while len(seen) < gf.NEXT_PLAN + gf.BATCH:
     got, batch = pl()
     assert got == {"OLD"} and len(batch) == gf.BATCH
     seen += batch

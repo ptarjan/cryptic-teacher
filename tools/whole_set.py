@@ -29,6 +29,7 @@ import gc
 import importlib.util
 import os
 import sys
+import threading
 import time
 from pathlib import Path
 
@@ -100,18 +101,28 @@ def wait(fd, name, slots, wanted=lambda: True, sleep=time.sleep, most=None):
 
 
 @contextlib.contextmanager
-def turn(name, wanted=lambda: True):
-    """The slot for the block. Freed at its end for any child still alive too (LOCK_UN, not only a close)."""
-    slots, fd = tool(), None
+def turn(name, wanted=lambda: True, most_held=None):
+    """The slot for the block. Freed at its end for any child still alive too (LOCK_UN, not only a close).
+    `most_held`: freed after so many seconds though the block goes on, for a pass at the lowest priority: 17 s of work
+    held it for 10 to 30 minutes on a busy host (2026-12-27), and passes of more weight stood behind it."""
+    slots, fd, early = tool(), None, None
     try:
         if slots is not None:
             fd = os.open(slot_file(slots), os.O_RDWR | os.O_CREAT | os.O_CLOEXEC, 0o666)
             wait(fd, name, slots, wanted)
+            if most_held is not None:
+                import fcntl
+                early = threading.Timer(most_held, fcntl.flock, (fd, fcntl.LOCK_UN))
+                early.daemon = True
+                early.start()
     except Exception as err:  # as tool(): a broken gate stops no pass
         say(f"{name} goes on without it: {err!r}")
     try:
         yield
     finally:
+        if early is not None:
+            early.cancel()
+            early.join()  # never on a descriptor closed below
         if fd is not None:
             import fcntl
             fcntl.flock(fd, fcntl.LOCK_UN)

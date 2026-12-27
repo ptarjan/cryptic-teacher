@@ -493,7 +493,7 @@ import gale_mephisto
 gale_mephisto.wanted = lambda: []  # the Mephisto rows are not under test here
 import gale_solutions
 _solutions_wanted = gale_solutions.wanted
-gale_solutions.wanted = lambda: []  # tested at the end of this block
+gale_solutions.wanted = lambda docs=None: []  # tested at the end of this block
 _solution_days = gale_jumbo.solution_days
 _sd = _solution_days()
 assert _sd[:2] == [D(1998, 1, 31), D(1998, 2, 7)] and D(1999, 6, 5) in _sd[:18] and D(1999, 11, 27) in _sd[:18], _sd[:18]
@@ -703,7 +703,7 @@ assert kept == [("GALE_IF0000000194.pdf", f"{gf.GALE_ROOT}/Listener/Times/Fetche
 gf.put, gale_inbox.lay_out_fetched = real_put, gale_inbox_lay
 # The solution editions of unanswered puzzles come ahead of the Times' backlog and every generic row,
 # whether or not that date's own puzzle is filed; a date in `got` or known absent is left out.
-gale_solutions.wanted = lambda: [("TGRH", D(1970, 6, 20)), ("FTHA", D(2003, 5, 26)), ("TGRH", D(1970, 6, 27))]
+gale_solutions.wanted = lambda docs=None: [("TGRH", D(1970, 6, 20)), ("FTHA", D(2003, 5, 26)), ("TGRH", D(1970, 6, 27))]
 docs["TGRH/1970-06-27"] = {"why": gale_docs.NO_CROSSWORD, "guessed": True, "matcher": gale_docs.MATCHER["TGRH"]}
 docs["FTHA/2003-05-26"] = {"doc": "HS2", "matcher": gale_docs.MATCHER["FTHA"]}
 _sol = gf.plan(set(), 0)
@@ -721,7 +721,7 @@ assert gf.want("STHA", D(1964, 7, 5), {"STHA/1964-07-05": {**_miss, "previewed":
 # --solutions narrows them to one product or period.
 assert [r[:2] for r in gf.solution_rows(set(), docs, {"TGRH"})] == [("TGRH", D(1970, 6, 20))]
 assert [r[:2] for r in gf.solution_rows(set(), docs, None, (2003, 2003))] == [("FTHA", D(2003, 5, 26))]
-gale_solutions.wanted = lambda: []
+gale_solutions.wanted = lambda docs=None: []
 for k, v in saved.items():
     setattr(gale_inbox, k, v)
 gale_listener.wanted = saved_wanted
