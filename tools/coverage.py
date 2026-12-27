@@ -1276,9 +1276,12 @@ def books():
         if not due:
             no_id += [f"{i}:{n}" for n, r in rows.items() if r.get("status") == "id-taken"]
         # A leaf whose own number another of the book's puzzles holds is reported past the printed count
-        # (acquire_book.number_puzzles): it is a leaf of the positions with no row, the ones still missing first.
-        past = iter(sorted((book_status(r) for n, r in rows.items() if isinstance(n, int) and n > count and n not in got),
-                           key=lambda cause: cause in BOOK_ELSEWHERE))
+        # (acquire_book.number_puzzles), or held there: it is a leaf of the positions with no row, the ones still
+        # missing first.
+        past = iter([*sorted((book_status(r) for n, r in rows.items()
+                              if isinstance(n, int) and n > count and n not in got),
+                             key=lambda cause: cause in BOOK_ELSEWHERE),
+                     *("split-moved" for n in got if n > count)])
         for p in range(1, count + 1):
             if p in got or i * series_meta.POSITIONS_PER_BOOK + p in twice:
                 continue

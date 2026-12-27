@@ -178,6 +178,12 @@ report.write_text(json.dumps({"puzzles": [*json.loads(kept_report)["puzzles"],
                                           {"book_number": 7, "status": "reprint"}, {"book_number": 8, "status": "cut-short"}]}))
 got = {b["cause"]: b["puzzles"] for b in cov.books().result()["buckets"]}
 assert got.get("cut-short") == 1 and "read-no-report" not in got and "not-split" not in got, got
+# So is a clue list held past it: with the copy's row gone, the held one is the last position's.
+(broot / "clues_only" / "book" / "book-1009.json").write_text("{}")
+report.write_text(json.dumps({"puzzles": [*json.loads(kept_report)["puzzles"], {"book_number": 8, "status": "cut-short"}]}))
+got = {b["cause"]: b["puzzles"] for b in cov.books().result()["buckets"]}
+assert got.get("cut-short") == 1 and "read-no-report" not in got, got
+(broot / "clues_only" / "book" / "book-1009.json").unlink()
 report.write_text(kept_report)
 del listed["books"][0]["printed_count"]
 (broot / "tools" / "data" / "books.json").write_text(json.dumps(listed))
