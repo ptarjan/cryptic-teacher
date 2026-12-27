@@ -204,7 +204,7 @@ import { refreshAll } from "./open.js";
     if (tap) tap.classList.toggle("hidden", !(line && line.modal && !introOpen && !typedYet));
     const live = !!line && !line.modal
                  && !$("hint-panel").classList.contains("hidden")
-                 && ($("hint-track").childElementCount + $("hint-next").childElementCount) > 0;
+                 && $("hint-track").childElementCount > 0;
     const typeIt = !nuxAsk() && nuxTypeIt(currentEntry());
     const telling = nuxAsk()
       ? "Answer this question yourself and the hint costs you nothing \u2014 tap what is lit up."
@@ -239,14 +239,8 @@ import { refreshAll } from "./open.js";
      stops moving. The scrim lets taps through, so a solver can ignore it. */
   function nuxRung() {
     if (!nuxPointsAtRung()) return null;
-    for (const id of ["hint-track", "hint-next"]) {
-      const row = $(id);
-      if (!row) continue;
-      for (let i = 0; i < row.children.length; i += 1) {
-        if (/\brung-point\b/.test(row.children[i].className || "")) return row.children[i];
-      }
-    }
-    return null;
+    const row = $("hint-track");
+    return (row && [...row.children].find((c) => /\brung-point\b/.test(c.className || ""))) || null;
   }
 
   // What the walk is pointing at, for one hole to cover. Nothing that charges is ever inside the light.

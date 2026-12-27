@@ -205,7 +205,7 @@ def clue_html(e, blog_note=True, pid=None, puz=None, anchor=None):
 
 
 def app_return(pid):
-    """Send a reload back into the app when this tab was solving the puzzle there.
+    """Send a tab the app sent here, or a reload of a tab that was solving here, into the app.
 
     The app keeps /puzzles/<id>/ in the address bar, because that is what gets
     copied and what previews with this page's card, so a reload lands here. The
@@ -214,12 +214,17 @@ def app_return(pid):
     returns: following a link (an "answers" link from a listing) is a request
     for the write-up, flag or not. `../../` is the site root from every
     /puzzles/<id>/ page, on any host.
+
+    "ct:go:<id>" is set by the app as it navigates here from a ?p= link that
+    names the puzzle by number or old id (boot.js). The browser calls that
+    "navigate", like a followed link, so the flag says it, and is good for one load.
     """
     key = json.dumps(f"ct:app:{pid}")
+    go = json.dumps(f"ct:go:{pid}")
     app = json.dumps(f"../../?p={pid}")
-    return ("<script>try{var n=performance.getEntriesByType(\"navigation\")[0];"
-            "if(n&&(n.type==\"reload\"||n.type==\"back_forward\"))"
-            "if(sessionStorage.getItem(" + key + ")){"
+    return ("<script>try{var n=performance.getEntriesByType(\"navigation\")[0],g=sessionStorage.getItem(" + go + ");"
+            "if(g)sessionStorage.removeItem(" + go + ");"
+            "if(g||n&&(n.type==\"reload\"||n.type==\"back_forward\")&&sessionStorage.getItem(" + key + ")){"
             "var c=new URLSearchParams(location.search).get(\"c\");"
             "location.replace(" + app + "+(c?\"&c=\"+encodeURIComponent(c):\"\"))}"
             "}catch(e){}</script>\n")

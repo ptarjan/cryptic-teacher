@@ -688,10 +688,10 @@ function bootApp(opts) {
   // stop() cancels every timer this app still has pending. A caller that boots
   // many apps in one synchronous run (smoke_test's puzzle format block) never lets
   // a timer fire, so each one kept its app alive, window and index included.
-  // "hint-rungs" is the old numbered row put back together from the track and
-  // #hint-next, so the checks that drive the ladder ("take the first rung")
+  // "hint-rungs" is the old numbered row put back together from the track,
+  // so the checks that drive the ladder ("take the first rung")
   // read one list however the screen draws it. Open steps are left out, as a
-  // taken rung left the row; the order is the old one: Next building block, the
+  // taken rung left the row; the order is the old one: the
   // available steps, the locked ones, then Reveal answer. The track's chips are
   // short nouns ("Indicator"); each is wrapped so its textContent reads "N ·
   // <the step's question>" as before, N being its kind's place in the track. The
@@ -726,7 +726,6 @@ function bootApp(opts) {
     return view;
   };
   Object.defineProperty(registry, "hint-rungs", { enumerable: false, get() {
-    const next = registry["hint-next"].children;
     const track = registry["hint-track"].children;
     // N is the step's kind's place, as the app numbers its notes (stepNumber):
     // the Letters tab is no step, and neighbouring chips with one question
@@ -741,8 +740,7 @@ function bootApp(opts) {
     });
     const at = (re) => track.map((c, k) => [c, nums[k]]).filter(([c]) => re.test(c.className || ""))
       .map(([c, k]) => asRung(c, k));
-    const children = [
-      ...next.map((b) => asRung(b, null)), ...at(/\bavail\b/), ...at(/\blocked\b/)];
+    const children = [...at(/\bavail\b/), ...at(/\blocked\b/)];
     // Reveal answer lives in the help bar now; markup-only ids linger in the registry.
     // The stub builds no elements from markup, so the button has no text of its own:
     // read it off the markup, as the old setButtons chip carried it.
@@ -752,7 +750,7 @@ function bootApp(opts) {
         textContent: { value: fill[1].replace(/&middot;/g, "\u00b7") } }));
     }
     return { children, childElementCount: children.length,
-             get innerHTML() { return registry["hint-track"].innerHTML + registry["hint-next"].innerHTML; } };
+             get innerHTML() { return registry["hint-track"].innerHTML; } };
   } });
   const stop = () => {
     for (const t of pending.values()) realClearTimeout(t.handle);

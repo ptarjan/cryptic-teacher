@@ -68,7 +68,7 @@ Terms used below:
   name carries a tick whether it was worked out or paid for), available (outlined; tapping only CHOOSES the step: it
   opens its question, opens at once when that is free, or becomes the current
   step, heavier outline) or locked (dim, "– Name"). `#hint-meter` now holds
-  only the blog badge. `#hint-next` is empty (no Next building block button): the Pieces formula's blank chips are the question. Tests read
+  only the blog badge. There is no Next building block button: the Pieces formula's blank chips are the question. Tests read
   the old row shape through `registry["hint-rungs"]` in `tools/fake_dom.js`
   (a chip tap that only chose a step is followed by the help button, and Reveal
   answer is appended from the help bar).
@@ -799,6 +799,9 @@ existing annotation:
     (`app_return` in `tools/page_puzzle.py`) redirects a flagged load to
     `?p=<id>&c=<ref>`. Crawlers and fresh visitors have no flag and get the
     static page.
+  - A `?p=` link by number or old id navigates to `/puzzles/<id>/`, so a crawler
+    lands on the write-up. A second flag, good for one load, sends the reader
+    on into the app.
   - **Only when the reader chose.** Booting on the remembered puzzle is not a
     choice, and a site root that rewrote itself would declare a puzzle as the
     homepage's canonical. That is why `openPuzzle(id, chosen)` takes the flag

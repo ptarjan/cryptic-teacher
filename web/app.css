@@ -623,11 +623,7 @@ span.formula-chip:not(.got) { color: var(--muted); background: none; border: 1px
 }
 @keyframes nux-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .nux { animation: none; } }
-#hint-next { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; }
-/* A button keeps the width of its words: the strip wraps, not the label. */
-#hint-next button { flex: 0 0 auto; }
-#hint-next button.free { border-color: var(--ok); color: var(--ok); }
-#hint-escape { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--line); font-size: .8rem;
+#hint-escape { margin-top: 20px; padding-top: 8px; border-top: 1px dashed var(--line); font-size: .8rem;
   display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 #hint-escape:empty { display: none; }
 #hint-escape button { color: var(--muted); }
@@ -653,14 +649,6 @@ span.formula-chip:not(.got) { color: var(--muted); background: none; border: 1px
   border: 1px solid var(--line); border-radius: 6px;
   background: var(--bg); color: var(--fg);
   resize: vertical; max-height: 160px; overflow: auto;
-}
-#hint-next button { border-color: var(--accent); color: var(--accent); background: transparent; }
-#hint-next button:hover { background: var(--accent-soft); }
-#hint-next button.ghost { border-color: var(--line); color: var(--muted); }
-#hint-next button.ghost:hover { border-color: var(--accent); color: var(--accent); }
-#hint-next button.locked, #hint-next button.locked:hover {
-  border-color: var(--line); color: var(--muted);
-  opacity: .45; cursor: not-allowed; background: transparent;
 }
 
 /* One line-height for the clue in every state, shared with .hint-clue: grading swaps the markup under the
@@ -834,8 +822,7 @@ body:not(.static-page) .seo-nav, body:not(.static-page) footer { max-width: 728p
   .toolbar { gap: 8px; }
   .tool { font-size: .88rem; padding: 8px 14px; }
   .puzzle-head .menu-wrap { --btn-font: .88rem; --btn-pad: 8px; }
-  #hint-next { gap: 10px; }
-  #hint-next button, #hint-escape button, .tell-row button { font-size: .95rem; padding: 9px 14px; }
+  #hint-escape button, .tell-row button { font-size: .95rem; padding: 9px 14px; }
   /* This strip picks the square you type into, so its boxes come close to the 44px iOS minimum. A 15-letter
      entry still fits the stacked column. */
   .pat-box {
@@ -1011,8 +998,8 @@ html.ct-boot #boot-grid { display: block; }
 .hm-gap { min-width: .6em; display: inline-block; }
 /* A button that costs a hint takes two taps (ledger.js). The first arms it, and its label says what the second
    will do. */
-#hint-next button.arm-cost, #hint-escape button.arm-cost, .tell-row button.arm-cost,
-#hint-next button.arm-cost:hover, #hint-escape button.arm-cost:hover, .tell-row button.arm-cost:hover {
+#hint-escape button.arm-cost, .tell-row button.arm-cost,
+#hint-escape button.arm-cost:hover, .tell-row button.arm-cost:hover {
   border-color: var(--wrong); color: var(--wrong); background: transparent;
 }
 
@@ -1068,7 +1055,7 @@ html.ct-nopush #btn-notify { display: none; }
 
 /* Wrapped text leaves no orphan word, and no chip or button is wider than the panel. */
 #hint-body p, #hint-body li, .guess-result, #check-result, #hint-meter { text-wrap: pretty; overflow-wrap: anywhere; }
-#hint-next button, #hint-escape button, .tell-row button { text-wrap: balance; max-width: 100%; }
+#hint-escape button, .tell-row button { text-wrap: balance; max-width: 100%; }
 .hint-track button.step { max-width: 100%; white-space: nowrap; }
 
 /* A redacted word of a clue (a run of "$", one a letter): the puzzle's own black block. */
