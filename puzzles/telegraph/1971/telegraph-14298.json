@@ -15,8 +15,84 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-26",
+  "check": "28 entries, 48 crossings, 0 conflicts",
+  "reopened": {
+   "27-across": "ERR"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "COURSE",
+    "sure": 96,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "MACHINEOPERATOR",
+    "sure": 98,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "INTHENEARFUTURE",
+    "sure": 98,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "DISARM",
+    "sure": 97,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "HEALINGOINTMENT",
+    "sure": 96,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "OPINION",
+    "sure": 97,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "PIE",
+    "sure": 93,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "BATHING",
+    "sure": 88,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "HARDUPON",
+    "sure": 95,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "GENTLEMANFARMER",
+    "sure": 97,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "EATING",
+    "sure": 98,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "TRUSTY",
+    "sure": 98,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "ERR",
+    "sure": 70,
+    "flag": true
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +105,30 @@
    "clue": {
     "text": "Part of a meal laid on specially for students",
     "enumeration": "6"
+   },
+   "solution": "COURSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part of a meal",
+      "at": 0,
+      "meaning": "soup, fish or pudding is one stage of a dinner"
+     },
+     {
+      "text": "laid on specially for students",
+      "at": 15,
+      "meaning": "a programme of lessons or lectures arranged for people who are studying"
+     }
+    ],
+    "explanation": {
+     "surface": "A canteen serves one special dish just for the undergraduates.",
+     "walkthrough": "'Laid on' sounds like food on a table, but colleges lay on teaching too.",
+     "definitionFit": "The starter is one stage of a dinner, and a college provides a programme of teaching."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "laid"
+    }
    }
   },
   {
@@ -42,6 +142,57 @@
    "clue": {
     "text": "A minor runner coming in to study a set of chimes",
     "enumeration": "8"
+   },
+   "solution": "CARILLON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a set of chimes",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "coming in to",
+       "at": 15,
+       "note": "whatever comes in to something ends up inside it, so one part is enclosed by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "study",
+       "at": 28,
+       "gives": "CON",
+       "note": "con is an old verb meaning to learn or pore over"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0
+        },
+        {
+         "words": "minor runner",
+         "at": 2,
+         "gives": "RILL",
+         "note": "a rill is a small stream, and a stream runs"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lesser athlete enters a private room and finds some musical bells.",
+     "walkthrough": "In crosswords a 'runner' is often a river or stream, and 'study' here is a verb, not a room.",
+     "definitionFit": "It is a group of tuned bells, usually hung in a tower and played from a keyboard."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "runner"
+    }
    }
   },
   {
@@ -53,7 +204,7 @@
    },
    "length": 15,
    "clue": {
-    "text": "Factory hand trying his luck an amusement arcade?",
+    "text": "Factory hand trying his luck at an amusement arcade?",
     "enumeration": "7,8",
     "separators": [
      {
@@ -61,6 +212,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "MACHINEOPERATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Factory hand",
+      "at": 0,
+      "meaning": "a worker on the shop floor who runs the equipment"
+     },
+     {
+      "text": "trying his luck at an amusement arcade?",
+      "at": 13,
+      "meaning": "a gambler there works the slots, known in Britain as fruit machines"
+     }
+    ],
+    "explanation": {
+     "surface": "A factory worker spends his time off gambling at the seaside.",
+     "walkthrough": "The question mark admits that the second half is a playful description: a gambler at the slots is working a machine as well.",
+     "definitionFit": "A worker who runs industrial equipment, or a gambler pulling the lever of a slot."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hand"
+    }
    }
   },
   {
@@ -80,6 +256,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SETUPON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Attack",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to rout",
+       "at": 16,
+       "note": "a rout is a disorderly flight, so the letters are thrown into disorder"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one puts",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An assault drives the enemy into headlong retreat.",
+     "walkthrough": "'Puts to rout' reads as one military phrase; split it after 'puts'.",
+     "definitionFit": "To assault someone, as muggers or a pack of dogs might."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rout"
+    }
    }
   },
   {
@@ -107,6 +317,33 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "INTHENEARFUTURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "within a matter of days, at the most",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "within a matter of days, at the most",
+       "at": 2,
+       "note": "a stretch of time counted in days is a short one, so whatever is meant will happen soon"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is promised to happen in a few days.",
+     "walkthrough": "This is barely cryptic: it is a straight description of a stock phrase for 'soon'.",
+     "definitionFit": "Something due in a few days at most is going to happen soon."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -120,6 +357,34 @@
    "clue": {
     "text": "Beat one's swords into ploughshares?",
     "enumeration": "6"
+   },
+   "solution": "DISARM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beat one's swords into ploughshares?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Beat one's swords into ploughshares?",
+       "at": 0,
+       "note": "the biblical image of turning weapons into farm tools stands for giving up the means of war"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A blacksmith hammers old weapons into farm tools.",
+     "walkthrough": "The phrase comes from Isaiah 2:4, where nations turn their weapons into tools of peace.",
+     "definitionFit": "Someone who turns weapons into farming tools no longer has anything to fight with."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Beat"
+    }
    }
   },
   {
@@ -133,6 +398,48 @@
    "clue": {
     "text": "Only Royal inscription seen in the Middle East",
     "enumeration": "4"
+   },
+   "solution": "MERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Only",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "seen in",
+       "at": 23,
+       "note": "something seen in a place lies inside it, so one part is enclosed by the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Middle East",
+       "at": 31,
+       "gives": "ME",
+       "note": "ME is the abbreviation for Middle East"
+      },
+      {
+       "words": "Royal inscription",
+       "at": 5,
+       "gives": "ER",
+       "note": "ER, for Elizabeth Regina, was the Queen's cipher on British pillar boxes and uniforms"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A single regal carving has been found by archaeologists in the Middle East.",
+     "walkthrough": "'Only' looks as if it describes the inscription, but it stands alone as the definition. The Queen in 1971 was Elizabeth II.",
+     "definitionFit": "Both say 'no more than', as in 'a child of five'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Only"
+    }
    }
   },
   {
@@ -146,6 +453,36 @@
    "clue": {
     "text": "She offers a choice of current to the consumer",
     "enumeration": "4"
+   },
+   "solution": "DORA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "D OR A",
+     "parts": [
+      {
+       "words": "offers a choice of current to the consumer",
+       "at": 4,
+       "note": "electric current is direct or alternating, and here each kind is cut to its initial"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A saleswoman lets customers pick their electricity supply.",
+     "walkthrough": "Direct and alternating current are usually DC and AC; here each is reduced to its first letter.",
+     "definitionFit": "It is a woman's name, a short form of Dorothy or Theodora."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "She"
+    }
    }
   },
   {
@@ -159,6 +496,54 @@
    "clue": {
     "text": "A heartless 16 down to imitate",
     "enumeration": "3"
+   },
+   "solution": "APE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "imitate",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "heartless",
+         "at": 2,
+         "note": "lacking a heart, so the middle is taken out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "16 down",
+         "at": 12,
+         "gives": "PIE",
+         "note": "the solution at 16 down is the word to use here"
+        },
+        {
+         "gives": "I"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to copy a cruel example.",
+     "walkthrough": "'16 down' is a cross-reference: solve that clue first and use its solution.",
+     "definitionFit": "To copy or mimic someone, as the animal is said to do."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heartless"
+    }
    }
   },
   {
@@ -172,6 +557,46 @@
    "clue": {
     "text": "Is restrained by those who vote against inharmonious distractions",
     "enumeration": "6"
+   },
+   "solution": "NOISES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "inharmonious distractions",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "restrained by",
+       "at": 3,
+       "note": "something restrained is held in, so one part is kept inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "those who vote against",
+       "at": 17,
+       "gives": "NOES",
+       "note": "the noes are the members voting 'no' in Parliament"
+      },
+      {
+       "words": "Is",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Opponents of a motion hold somebody back from discordant interruptions.",
+     "walkthrough": "In the House of Commons the two sides of a vote are the ayes and the noes.",
+     "definitionFit": "Unmusical sounds that break your concentration."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Is"
+    }
    }
   },
   {
@@ -185,6 +610,46 @@
    "clue": {
     "text": "The spirit an artist comes in with",
     "enumeration": "6"
+   },
+   "solution": "WRAITH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The spirit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "comes in",
+       "at": 21,
+       "note": "coming in means entering, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "with",
+       "at": 30
+      },
+      {
+       "words": "an artist",
+       "at": 11,
+       "gives": "RA",
+       "note": "an RA is a Royal Academician, a member of London's Royal Academy of Arts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter arrives carrying a bottle of something strong.",
+     "walkthrough": "'With' looks like a joining word, but its own letters are used.",
+     "definitionFit": "A ghost, sometimes the apparition of a person about to die."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "with"
+    }
    }
   },
   {
@@ -198,6 +663,45 @@
    "clue": {
     "text": "A nude at variance with the cold, apparently!",
     "enumeration": "8"
+   },
+   "solution": "UNHEATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cold, apparently",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "at variance",
+       "at": 7,
+       "note": "being at variance is being in disagreement, so the letters fall out of their usual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A nude",
+       "at": 0
+      },
+      {
+       "words": "the",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone with no clothes on objects to the chilly weather.",
+     "walkthrough": "'The cold' looks like one phrase, but 'the' belongs to the wordplay and 'cold' starts the definition.",
+     "definitionFit": "A room with no fire or radiator on would seem chilly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "variance"
+    }
    }
   },
   {
@@ -217,6 +721,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "HEALINGOINTMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Application that should cure a superficial complaint",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Application that should cure a superficial complaint",
+       "at": 0,
+       "note": "an application can be something rubbed on, and a superficial complaint can be trouble on the skin"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Filling in a form ought to settle a trivial grievance.",
+     "walkthrough": "'Application' suggests a form and 'complaint' a grumble; both are meant medically, and 'superficial' literally means on the surface.",
+     "definitionFit": "A soothing cream is applied to the skin to cure a rash or a sore."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Application"
+    }
    }
   },
   {
@@ -230,6 +763,42 @@
    "clue": {
     "text": "Upset or not, she frequently prays",
     "enumeration": "3"
+   },
+   "solution": "NUN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "she frequently prays",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "palindrome",
+     "indicators": [
+      {
+       "text": "Upset or not",
+       "at": 0,
+       "note": "turned upside down or left alone, it reads the same, which matters in a down entry"
+      }
+     ],
+     "parts": [
+      {
+       "words": "she frequently prays",
+       "at": 14,
+       "gives": "NUN",
+       "note": "these definition words give the whole answer, and the answer is itself the palindrome: it reads the same from either end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A devout woman says her prayers whatever her mood.",
+     "walkthrough": "'Upset' sounds emotional, but in a down clue it can mean turned upside down.",
+     "definitionFit": "A sister in a convent spends much of her day at prayer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Upset"
+    }
    }
   },
   {
@@ -243,6 +812,30 @@
    "clue": {
     "text": "Professional advice to which everyone is entitled",
     "enumeration": "7"
+   },
+   "solution": "OPINION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Professional advice",
+      "at": 0,
+      "meaning": "the formal judgement of an expert such as a barrister or doctor"
+     },
+     {
+      "text": "to which everyone is entitled",
+      "at": 20,
+      "meaning": "a personal view, which the saying allows to each of us"
+     }
+    ],
+    "explanation": {
+     "surface": "Everyone has the right to consult an expert.",
+     "walkthrough": "The second half leans on the saying that everyone is entitled to their own view.",
+     "definitionFit": "A barrister gives a formal written judgement, and by the saying everybody has a right to their own view."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "entitled"
+    }
    }
   },
   {
@@ -256,6 +849,30 @@
    "clue": {
     "text": "A bird cooked and eaten",
     "enumeration": "3"
+   },
+   "solution": "PIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bird",
+      "at": 0,
+      "meaning": "an old name for the magpie"
+     },
+     {
+      "text": "cooked and eaten",
+      "at": 7,
+      "meaning": "a dish with a pastry crust, baked and served"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone roasts a chicken and has it for dinner.",
+     "walkthrough": "It reads as one roast fowl, but the bird is a magpie and the food is a separate dish.",
+     "definitionFit": "It is an old word for a magpie, and also a baked pastry dish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cooked"
+    }
    }
   },
   {
@@ -267,8 +884,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "It appeals to those who don't mind getting wet on holiday A",
+    "text": "It appeals to those who don't mind getting wet on holiday",
     "enumeration": "7"
+   },
+   "solution": "BATHING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It appeals to those who don't mind getting wet on holiday",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It appeals to those who don't mind getting wet on holiday",
+       "at": 0,
+       "note": "getting wet on holiday suggests rain, but it can also be done on purpose at the seaside"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some holidaymakers are happy even when it pours with rain.",
+     "walkthrough": "The surface suggests a rainy British summer; the wetting here is deliberate.",
+     "definitionFit": "Swimming in the sea is a holiday pleasure for people happy to get wet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "wet"
+    }
    }
   },
   {
@@ -288,6 +934,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "HARDUPON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Severely critical of someone",
+      "at": 0,
+      "meaning": "treating a person harshly or judging them without mercy"
+     },
+     {
+      "text": "very soon after",
+      "at": 29,
+      "meaning": "following close behind in time, as in 'on the heels of'"
+     }
+    ],
+    "explanation": {
+     "surface": "A person is quick to find fault once someone has left.",
+     "walkthrough": "The clue reads as one remark about a fault-finder; cut it after 'someone' and there are two separate meanings.",
+     "definitionFit": "It can mean harsh towards a person, or following closely behind an event."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "after"
+    }
    }
   },
   {
@@ -301,6 +971,48 @@
    "clue": {
     "text": "Loads of energy when worries are about",
     "enumeration": "7"
+   },
+   "solution": "CARGOES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Loads",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 33,
+       "note": "about can mean surrounding, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "worries",
+       "at": 21,
+       "gives": "CARES",
+       "note": "cares are anxieties or troubles"
+      },
+      {
+       "words": "energy",
+       "at": 9,
+       "gives": "GO",
+       "note": "go is an informal noun for vigour, as in 'full of go'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone turns out to be full of vigour in troubled times.",
+     "walkthrough": "'Loads of energy' looks like 'plenty of energy', but 'Loads' alone is the definition.",
+     "definitionFit": "They are the goods carried by ships, lorries or aircraft."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Loads"
+    }
    }
   },
   {
@@ -312,7 +1024,7 @@
    },
    "length": 15,
    "clue": {
-    "text": "cultivates of culture?",
+    "text": "A cultivator of culture?",
     "enumeration": "9,6",
     "separators": [
      {
@@ -320,6 +1032,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "GENTLEMANFARMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A cultivator of culture?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A cultivator of culture?",
+       "at": 0,
+       "note": "a cultivator works the land, and 'of culture' can describe a person of breeding and refinement"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patron encourages the arts to flourish.",
+     "walkthrough": "'Of culture' describes the person, not what is grown: a refined person who works the land.",
+     "definitionFit": "He is a man of breeding who owns land and tills it for pleasure rather than a living."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cultivator"
+    }
    }
   },
   {
@@ -333,6 +1074,48 @@
    "clue": {
     "text": "Gift vouchers that are all right in decimal quantities",
     "enumeration": "6"
+   },
+   "solution": "TOKENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gift vouchers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 33,
+       "note": "in puts one part inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "decimal quantities",
+       "at": 36,
+       "gives": "TENS",
+       "note": "the decimal system counts in groups of ten"
+      },
+      {
+       "words": "all right",
+       "at": 23,
+       "gives": "OK",
+       "note": "OK means all right or acceptable"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Shop vouchers are acceptable when they come in decimal amounts.",
+     "walkthrough": "Britain changed to decimal money in February 1971, the year of this puzzle, so 'decimal' was topical.",
+     "definitionFit": "Book or record shops sell these cards, to be exchanged for goods."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
    }
   },
   {
@@ -346,6 +1129,33 @@
    "clue": {
     "text": "And ever against - - cares, Lap me in soft Lydian airs (Milton: L'Allegro)",
     "enumeration": "6"
+   },
+   "solution": "EATING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "And ever against - - cares, Lap me in soft Lydian airs (Milton: L'Allegro)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "And ever against - - cares, Lap me in soft Lydian airs (Milton: L'Allegro)",
+       "at": 0,
+       "note": "this is a quotation with a gap: supply the word Milton uses for worries that gnaw at a person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The poet asks for gentle music to protect him from his worries.",
+     "walkthrough": "This is a quotation to complete, with no wordplay. Older Telegraph puzzles often included one.",
+     "definitionFit": "Milton's line runs 'And ever against eating cares', meaning worries that gnaw away at you."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -357,8 +1167,42 @@
    },
    "length": 8,
    "clue": {
-    "text": "Sank gin cocktail in remote part of China!",
+    "text": "Saki 'n' gin cocktail in remote part of China!",
     "enumeration": "8"
+   },
+   "solution": "SINKIANG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "remote part of China",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "cocktail",
+       "at": 13,
+       "note": "a cocktail is a mixed drink, so the letters are mixed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Saki 'n' gin",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone enjoys a mixed drink of rice wine and gin in the far reaches of China.",
+     "walkthrough": "Saki is a spelling of sake, the Japanese rice wine. The place is now usually written Xinjiang.",
+     "definitionFit": "It is the older English spelling of Xinjiang, the region in China's far north-west."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cocktail"
+    }
    }
   },
   {
@@ -372,6 +1216,46 @@
    "clue": {
     "text": "I called everybody out, but kept very cool",
     "enumeration": "4"
+   },
+   "solution": "ICED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "kept very cool",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 19,
+       "note": "something that is out has been removed, so letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I called",
+       "at": 0
+      },
+      {
+       "words": "everybody",
+       "at": 9,
+       "gives": "ALL",
+       "note": "all means every person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone summoned the whole crowd outside but stayed calm.",
+     "walkthrough": "'Called everybody out' sounds like a strike or a challenge, and 'cool' like calm; the coolness is literal.",
+     "definitionFit": "Drinks or cakes chilled with frozen water are held at a low temperature."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cool"
+    }
    }
   },
   {
@@ -385,6 +1269,31 @@
    "clue": {
     "text": "Reliable serving man more privileged than his fellows",
     "enumeration": "6"
+   },
+   "solution": "TRUSTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reliable",
+      "at": 0,
+      "meaning": "dependable, able to be counted on"
+     },
+     {
+      "text": "serving man more privileged than his fellows",
+      "at": 9,
+      "meaning": "a well-behaved prisoner, serving a sentence, who is given special duties and freedoms"
+     }
+    ],
+    "explanation": {
+     "surface": "A dependable servant enjoys better treatment than the rest of the staff.",
+     "walkthrough": "The 'serving man' is no butler: he is serving time in prison.",
+     "definitionFit": "It describes a dependable person, and names a prisoner given privileges for good behaviour."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "serving"
+    }
    }
   },
   {
@@ -404,6 +1313,47 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "LEANTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "structure that needs to be supported",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 13,
+       "note": "about can mean surrounding, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Notedly slow",
+       "at": 0,
+       "gives": "LENTO",
+       "note": "lento is the direction on a musical score for a slow pace, and 'Notedly' points to musical notes"
+      },
+      {
+       "words": "a",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A builder famous for dawdling is putting up something that needs propping.",
+     "walkthrough": "'Notedly' looks like 'famously', but it points to notes of music.",
+     "definitionFit": "It is a shed whose roof rests against the wall of a bigger building."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Notedly"
+    }
    }
   },
   {
@@ -430,6 +1380,51 @@
    "clue": {
     "text": "Has now veered South",
     "enumeration": "4"
+   },
+   "solution": "OWNS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Has",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "veered",
+         "at": 8,
+         "note": "to veer is to change direction, so the letters shift from their original order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "now",
+         "at": 4
+        }
+       ]
+      },
+      {
+       "words": "South",
+       "at": 15,
+       "gives": "S",
+       "note": "S is the compass abbreviation for south"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ship or the wind has just changed direction.",
+     "walkthrough": "'Has' looks like a helper for 'veered', but it is the main verb and the definition.",
+     "definitionFit": "Both say that something is in a person's possession."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Has"
+    }
    }
   }
  ]
