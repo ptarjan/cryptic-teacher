@@ -1249,10 +1249,9 @@ def main(argv=None):
         typed = {n: g for n, d in pages[pid].items() if (g := barred_rows(d / f"{stem_of[pid]}.grid"))}
         laid = listener_reading(reading, clues, alike)
         told = told_of.get(pid) or {}
-        for group in told.get("groups") or ():
-            for light in group:
-                if light in laid["clues"]:
-                    laid["clues"][light]["group"] = list(group)
+        for group in told.get("groups") or ():  # the lead light alone carries it; a tail keeps its "See N"
+            if group[0] in laid["clues"]:
+                laid["clues"][group[0]]["group"] = list(group)
         given = "rows" in told or "add" in told
         preamble, remark = preamble_of(reading.get("preamble"), said)
         dates = dict(dated_of("listener"))
