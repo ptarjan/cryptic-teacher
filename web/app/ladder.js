@@ -108,33 +108,9 @@ import {
     return steps;
   }
 
-  // Build the rungs this particular clue deserves. Each rung: {key, label, html}.
-  export function ladderSteps(ann, clue) {
-    if (!ann) return [];
-    // Every rung is NAMED for the question it asks, never for the answer it is
-    // about to give, because the unbought rungs' names are on screen the whole
-    // time — that is how you choose which to buy. A name that carries its type
-    // ("How can the whole clue be the definition?" on an &lit, "Where does the
-    // clue split?", "What each half means") announces, on the button for a hint
-    // nobody has paid for, what kind of clue it is, which on a semi-&lit hidden
-    // word is the entire solve; an indicator label that varies between
-    // singular and plural hands over the count.
-    //
-    // So a label is a function of the rung's key and nothing else, and the
-    // smoke test holds the corpus to exactly that: one label per key, across
-    // every annotated clue there is. Type-specific wording belongs in the body,
-    // which is what you are paying for.
-    //
-    // The labels are the index's words.steps (tools/data/site_words.json), written in ladder
-    // order, and that order is the only copy of it: the sort below and the README's numbering
-    // both take it from there.
-    const LABELS = STEP_LABELS;
-    // A label this index lacks (one older than the app) is the rung's key.
-    const named = (rungs) => {
-      rungs.forEach((s) => { s.label = s.label || rungBase(s.key); });
-      return rungs;
-    };
-    if (ann.seeClue) return named(seeClueSteps(ann, LABELS));
+  // What the steps of one clue's ladder share: the clue's facts, and `steps`, the rungs built so far.
+  // A later step reads and marks the earlier ones there, so the steps are built in ladderSteps' order.
+  function ladderContext(ann, clue) {
     const t = ann.type || [];
     const isDD = t.includes("double_definition");
     const isCD = t.includes("cryptic_definition");
@@ -153,13 +129,43 @@ import {
     const srcNote = wholeAt ? wholeNote("wp-source") : ann.wordplaySource
       ? `<p class="wp-source">The wordplay for this answer is printed in the clue of ${esc(ann.wordplaySource.replace("-across", "A").replace("-down", "D"))}: “${escClue(ann.wordplayClue || "")}” (the preamble swaps wordplay between clues).</p>`
       : "";
-    const steps = [];
     // The mirror: the definition is printed in another entry's clue (the preamble puts it there), this clue's own
     // words being the wordplay.
     const defNote = wholeAt ? wholeNote("def-source") : ann.definitionSource
       ? `<p class="def-source">The definition for this answer is printed in the clue of ${esc(ann.definitionSource.replace("-across", "A").replace("-down", "D"))}: “${escClue(ann.definitionClue || "")}” (the preamble puts a definition in another clue).</p>`
       : "";
+    return { ann, clue, t, isDD, isCD, isLit, isPic, inds, defs, blocks, wclue, wholeAt, srcNote, defNote,
+             mechanics: mechanismHTML(ann, t), steps: [] };
+  }
 
+  // The exact mechanism, held back until every spotting rung is behind the
+  // solver — the indicators, the definition and the family, in whatever order
+  // the ladder is currently in.
+  //
+  // Double and cryptic definitions are not exempt from this line. Their
+  // family is "Definitions only", whose blurb offers BOTH arms — "either two
+  // plain definitions sit side by side, or one sly one describes the answer
+  // the long way round" — and never says which arm this clue is, so the family
+  // label has not named the type. The name is the missing word.
+  //
+  // One line of names and nothing else. What each type IS is the same
+  // paragraph on every clue of that type, so printed here it would be the
+  // tallest thing on the step and the one a returning solver has read most
+  // often; each name links to its section of the lesson instead, one tap away
+  // for whoever wants it (DEVICE_RULES' `learn`, which the smoke test proves
+  // exists). A type with no lesson section is named without a link.
+  // A blog's blocks can come without a type it named or spelled out, and a
+  // mechanism line with no mechanism in it says nothing.
+  function mechanismHTML(ann, t) {
+    const typeName = (k) => {
+      const name = `<strong>${esc(maskAnswer(TYPES[k] ? TYPES[k].label : k, ann.answer))}</strong>`;
+      return DEVICE_RULES[k] ? `<a class="learn-link" href="${learnHref(DEVICE_RULES[k].learn)}">${name}</a>` : name;
+    };
+    return !t.length ? "" : `<p class="mechanism">Mechanism: ${t.map(typeName).join(" + ")}.</p>`;
+  }
+
+  // What kind of clue it is.
+  function typeStep({ ann, clue, t, steps }) {
     // Only the dominant family: a headline names one mechanism. The others a
     // compound type is made of still grade right on this rung's quiz
     // (familyAsk), so a solver who names any of them is not marked wrong.
@@ -171,83 +177,47 @@ import {
     // is as long as the answer, the rung says the count comes up short instead.
     if (t.length) steps.push({
       key: "type",
-      label: LABELS.type,
+      label: STEP_LABELS.type,
       html: [familyOf(t)].map((f) => `<p><strong>${esc(maskAnswer(f.label, ann.answer))}</strong>. ` +
         `${esc(maskAnswer(f.name === "anagram" && partAnagram(ann) ? ANAGRAM_PART
           : f.name === "charade" && movedCharade(ann) ? CHARADE_MOVED : f.blurb, ann.answer))}</p>`).join(""),
       rule: familyRuleHTML(familyOf(t), clue, ann)
     });
+  }
 
-    // The exact mechanism, held back until every spotting rung is behind the
-    // solver — the indicators, the definition and the family, in whatever order
-    // the ladder is currently in.
-    //
-    // Double and cryptic definitions are not exempt from this line. Their
-    // family is "Definitions only", whose blurb offers BOTH arms — "either two
-    // plain definitions sit side by side, or one sly one describes the answer
-    // the long way round" — and never says which arm this clue is, so the family
-    // label has not named the type. The name is the missing word.
-    //
-    // One line of names and nothing else. What each type IS is the same
-    // paragraph on every clue of that type, so printed here it would be the
-    // tallest thing on the step and the one a returning solver has read most
-    // often; each name links to its section of the lesson instead, one tap away
-    // for whoever wants it (DEVICE_RULES' `learn`, which the smoke test proves
-    // exists). A type with no lesson section is named without a link.
-    // A blog's blocks can come without a type it named or spelled out, and a
-    // mechanism line with no mechanism in it says nothing.
-    const typeName = (k) => {
-      const name = `<strong>${esc(maskAnswer(TYPES[k] ? TYPES[k].label : k, ann.answer))}</strong>`;
-      return DEVICE_RULES[k] ? `<a class="learn-link" href="${learnHref(DEVICE_RULES[k].learn)}">${name}</a>` : name;
-    };
-    const mechanics = !t.length ? "" : `<p class="mechanism">Mechanism: ${t.map(typeName).join(" + ")}.</p>`;
-
+  // What the definition rung says, or null for a clue that has no such rung.
+  function definitionHTML({ ann, clue, isDD, isCD, isLit, isPic, defs, wholeAt, defNote }) {
     // Where the definition lives. For a double definition the news is not "there
     // are two" — the family rung says that, and says it later — it is WHERE the
     // clue splits, and which sense each half is read in.
     if (ann.definitionSource && defs.length) {
       // The words are another clue's: tell where, and which words, rather than light this clue.
-      steps.push({
-        key: "definition",
-        label: LABELS.definition,
-        html: defNote + (wholeAt
+      return defNote + (wholeAt
           ? `<p>${defs.length > 1 ? "The definitions are" : "The definition is"} ${defs.map((d) => `<mark class="def">${escClue(d.text)}</mark>`).join(" and ")}, in that clue. The words printed at this number clue another answer.</p>`
           : `<p>The definition is <mark class="def">${escClue(defs[0].text)}</mark>, in that clue; the words of
-          this clue are the wordplay.</p>`)
-      });
+          this clue are the wordplay.</p>`);
     } else if (ann.definedByPreamble) {
       // Nothing in the clue to point at, so the rung tells rather than asks. A puzzle that
       // prints no preamble names the clue that states its theme (`themeClue`).
       const theme = !S.P.preamble && S.P.entries.find((x) => `${x.number}-${x.direction}` === S.P.themeClue);
-      steps.push({
-        key: "definition",
-        label: LABELS.definition,
-        html: theme
+      return theme
           ? `<p>No words in this clue define the answer: the puzzle's theme does, stated in the clue of ${
             esc(S.P.themeClue.replace("-across", "A").replace("-down", "D"))}: <q>${escClue(theme.clue.text)}</q></p>`
           : `<p>No words in this clue define the answer: the puzzle's preamble
-          does: <q>${esc(S.P.preamble || "")}</q></p>`
-      });
+          does: <q>${esc(S.P.preamble || "")}</q></p>`;
     } else if (ann.wordplayOnly && !defs.length) {
       // An old-style clue that is wordplay from end to end: nothing to underline,
       // so the rung tells rather than asks, and the ladder moves on to the parts.
-      steps.push({
-        key: "definition",
-        label: LABELS.definition,
-        html: `<p>No words in this clue define the answer: every word of it is wordplay,
-          and the wordplay alone gives the answer.</p>`
-      });
+      return `<p>No words in this clue define the answer: every word of it is wordplay,
+          and the wordplay alone gives the answer.</p>`;
     } else if (!defs.length && isPic) {
       // A rebus defines nothing. The rung says so without naming the
       // family, which is the type rung's to sell.
-      steps.push({
-        key: "definition",
-        label: LABELS.definition,
-        html: `<p>No words in this clue define the answer: every character in it is wordplay,
-          and none of it is an instruction to follow.</p>`
-      });
+      return `<p>No words in this clue define the answer: every character in it is wordplay,
+          and none of it is an instruction to follow.</p>`;
     } else if (!defs.length) {
       // A blog fact with a type and no clean underline: no definition rung.
+      return null;
     } else if (isDD && defs.length >= 2) {
       // Three senses or more: the split names the first two, and the rest are
       // building blocks the split did not mention (senseBlock), except on a
@@ -257,37 +227,27 @@ import {
       const named = defs.slice(0, splitNames(ann)).map((d, i) =>
         `<mark class="${i ? "def2" : "def"}">${escClue(d.text)}</mark>`);
       const count = ["two", "three", "four", "five"][named.length - 2] || String(named.length);
-      steps.push({
-        key: "definition",
-        label: LABELS.definition,
-        html: `<p>It splits between ${named.slice(0, -1).join(", ")} and ${named[named.length - 1]}
+      return `<p>It splits between ${named.slice(0, -1).join(", ")} and ${named[named.length - 1]}
           — ${count} unrelated meanings of the same answer.</p>` +
-          (senses ? `<ul>${senses}</ul>` : "")
-      });
+          (senses ? `<ul>${senses}</ul>` : "");
     } else if (isLit && !ann.fromBlog) {
-      steps.push({
-        key: "definition",
-        label: LABELS.definition,
-        html: `<p>Read <mark class="def">${escClue(defs[0].text)}</mark> straight through as a
-          description of the answer, then read the very same words again as wordplay.</p>`
-      });
+      return `<p>Read <mark class="def">${escClue(defs[0].text)}</mark> straight through as a
+          description of the answer, then read the very same words again as wordplay.</p>`;
     } else if (isCD && !ann.fromBlog) {
-      steps.push({
-        key: "definition",
-        label: LABELS.definition,
-        html: `<p>There's no separate wordplay here: <mark class="def">${escClue(defs[0].text)}</mark>
-          is a whole-clue description of the answer.</p>`
-      });
+      return `<p>There's no separate wordplay here: <mark class="def">${escClue(defs[0].text)}</mark>
+          is a whole-clue description of the answer.</p>`;
     } else {
       // Say WHERE the definition sits and WHERE the wordplay therefore starts:
       // the split point is the actual solving move, and it is computable from the
       // clue text we already have.
-      steps.push({
-        key: "definition",
-        label: LABELS.definition,
-        html: `<p>The definition is <mark class="def">${escClue(defs[0].text)}</mark>${defPlace(clue, defs[0], ann.linkWords)}</p>`
-      });
+      return `<p>The definition is <mark class="def">${escClue(defs[0].text)}</mark>${defPlace(clue, defs[0], ann.linkWords)}</p>`;
     }
+  }
+
+  // Where the definition is, and which words only join.
+  function definitionStep(ctx) {
+    const { ann, steps } = ctx, html = definitionHTML(ctx);
+    if (html !== null) steps.push({ key: "definition", label: STEP_LABELS.definition, html });
 
     // `linkWords` names the connective words that carry no wordplay at all,
     // which is the commonest reason a beginner keeps hunting for a mechanism
@@ -306,156 +266,162 @@ import {
       defStep.html += `<p class="muted">${lw} ${ann.linkWords.length > 1 ? "are link words" : "is a link word"}:
         no letters.</p>`;
     }
+  }
 
-    // Indicators only exist for some clue types — no rung that says "none".
-    // Each indicator is a unit of its own (indicatorKey): one step, one hint,
-    // opened free by a right Lock in on its own words.
-    if (inds.length) {
-      // A blog marks its indicators and credits them to a mechanism only when
-      // it names a single type, so pairing its words with operations would guess.
-      const ops = ann.fromBlog ? [] : indicatorOps(t, ann.blocks || []);
-      // The rung says what each indicator DOES, from its `for` (the operation it
-      // asks for) and nothing the model wrote. An indicator's own `note` explains
-      // why these words signal it by naming the word it acts on or what that word
-      // means, and one hint buys one unit: that is the pieces' to give. Only
-      // the Solution's step-by-step may show it (wordplaySteps decides when). The
-      // type-derived sentences below are the same on every clue of a type, so they
-      // are said only when an indicator has no operation of its own.
-      const said = (i) => {
-        const op = INDICATOR_OPS.find(([o]) => o === i.for);
-        return op ? `tells you to ${op[1]}`
-          : i.for === "charade" ? "tells you how the pieces join, and in which order" : "";
-      };
-      const unitsOf = inds.length > 1 ? inds.map((i) => [i]) : [inds];
-      unitsOf.forEach((list, unit) => {
-        const marks = list.map((i) => `<mark class="ind">${escClue(i.text)}</mark>`).join(LIST_SEP);
-        const written = list.filter(said);
-        const noteList = `<ul class="ind-notes">${written.map((i) =>
-          `<li><mark class="ind">${escClue(i.text)}</mark> — ${esc(said(i))}</li>`).join("")}</ul>`;
-        let html;
-        if (written.length === list.length) {
-          html = noteList;
-        } else if (ops.length === 1) {
-          html = `<p>${marks} — ${list.length > 1 ? "they tell" : "it tells"} you to
+  // Indicators only exist for some clue types — no rung that says "none".
+  // Each indicator is a unit of its own (indicatorKey): one step, one hint,
+  // opened free by a right Lock in on its own words.
+  function indicatorSteps({ ann, clue, t, inds, srcNote, steps }) {
+    if (!inds.length) return;
+    // A blog marks its indicators and credits them to a mechanism only when
+    // it names a single type, so pairing its words with operations would guess.
+    const ops = ann.fromBlog ? [] : indicatorOps(t, ann.blocks || []);
+    // The rung says what each indicator DOES, from its `for` (the operation it
+    // asks for) and nothing the model wrote. An indicator's own `note` explains
+    // why these words signal it by naming the word it acts on or what that word
+    // means, and one hint buys one unit: that is the pieces' to give. Only
+    // the Solution's step-by-step may show it (wordplaySteps decides when). The
+    // type-derived sentences below are the same on every clue of a type, so they
+    // are said only when an indicator has no operation of its own.
+    const said = (i) => {
+      const op = INDICATOR_OPS.find(([o]) => o === i.for);
+      return op ? `tells you to ${op[1]}`
+        : i.for === "charade" ? "tells you how the pieces join, and in which order" : "";
+    };
+    const unitsOf = inds.length > 1 ? inds.map((i) => [i]) : [inds];
+    unitsOf.forEach((list, unit) => {
+      const marks = list.map((i) => `<mark class="ind">${escClue(i.text)}</mark>`).join(LIST_SEP);
+      const written = list.filter(said);
+      const noteList = `<ul class="ind-notes">${written.map((i) =>
+        `<li><mark class="ind">${escClue(i.text)}</mark> — ${esc(said(i))}</li>`).join("")}</ul>`;
+      let html;
+      if (written.length === list.length) {
+        html = noteList;
+      } else if (ops.length === 1) {
+        html = `<p>${marks} — ${list.length > 1 ? "they tell" : "it tells"} you to
             ${ops[0][1]}.</p>`;
-        } else if (ops.length > 1 && unitsOf.length === 1) {
-          // A compound type has more than one operation and usually more than one
-          // indicator. The list is counted off the ops rather than written into
-          // the sentence, so the number always matches what is printed.
-          const HOWMANY = ["no", "one", "two", "three", "four", "five", "six"];
-          html = `<p>${marks} — this clue does ${HOWMANY[ops.length] || ops.length} things, and
+      } else if (ops.length > 1 && unitsOf.length === 1) {
+        // A compound type has more than one operation and usually more than one
+        // indicator. The list is counted off the ops rather than written into
+        // the sentence, so the number always matches what is printed.
+        const HOWMANY = ["no", "one", "two", "three", "four", "five", "six"];
+        html = `<p>${marks} — this clue does ${HOWMANY[ops.length] || ops.length} things, and
             the indicators are what tell them apart:</p><ul>${ops.map(([, op]) => `<li>${op}</li>`).join("")}</ul>
             <p class="muted">Your job here is to work out which word asks for which.</p>`;
-        } else {
-          // One indicator of several: the list of every operation would be the
-          // other indicators' hint, so it says only what this one is for.
-          html = `<p>${marks} — ${list.length > 1 ? "these tell" : "this tells"} you
+      } else {
+        // One indicator of several: the list of every operation would be the
+        // other indicators' hint, so it says only what this one is for.
+        html = `<p>${marks} — ${list.length > 1 ? "these tell" : "this tells"} you
             what to do with the rest of the wordplay.</p>`;
-        }
-        // Where only some indicators can be explained, the generic wording carries
-        // the rest and the explained ones are listed under it.
-        if (written.length && written.length !== list.length) html += noteList;
-        steps.push({
-          key: indicatorKey(unit),
-          label: LABELS.indicators,
-          // The words are the source clue's, so say where to find them.
-          html: srcNote + html,
-          // The rule that outlives this clue, behind a chip (withRuleChip).
-          rule: indicatorRulesHTML({ ...ann, indicators: list }, clue, ops)
-        });
+      }
+      // Where only some indicators can be explained, the generic wording carries
+      // the rest and the explained ones are listed under it.
+      if (written.length && written.length !== list.length) html += noteList;
+      steps.push({
+        key: indicatorKey(unit),
+        label: STEP_LABELS.indicators,
+        // The words are the source clue's, so say where to find them.
+        html: srcNote + html,
+        // The rule that outlives this clue, behind a chip (withRuleChip).
+        rule: indicatorRulesHTML({ ...ann, indicators: list }, clue, ops)
       });
-    }
+    });
+  }
 
+  // The parts the answer is built from, handed over one at a time.
+  function piecesStep({ ann, isDD, isCD, blocks, srcNote, mechanics, steps }) {
     // On a cryptic definition the rung is named for the only honest job it has:
     // splitting a clue that does not split into letters into the two ideas the
     // setter fused together. What each block may show is blockLetters'.
     const shows = (b) => blockShows(ann, b);
-    if (blocks.length && blocks.some(shows)) {
-      // Which pieces were conventions rather than deductions.
-      //
-      // Charade is our commonest clue type, and the hard part is never spotting
-      // that it IS one — it is knowing that "sailor" is AB because the
-      // convention says so. No amount of staring derives that, so a rung that
-      // hands over the letters without saying which were knowledge leaves the
-      // solver unable to tell "think harder" from "look this up once, own it
-      // forever".
-      //
-      // The letters themselves carry that, and nothing else does: a linked AB
-      // is one the glossary can explain, an unlinked one was worked out here.
-      // A sentence underneath repeating the same pairs would be a second reading
-      // of something already on the screen, so the abbreviation itself is linked.
-      const glossaryHref = (b) => {
-        const letters = (b.gives || "").toUpperCase();
-        const meanings = typeof ABBREVIATIONS === "undefined" ? null : ABBREVIATIONS[letters];
-        if (!meanings || !b.clueFragment) return null;
-        // Whole words only: "one" must not fire inside "money", nor "me" inside
-        // "some". The meanings are data, so they get escaped before they are a
-        // pattern.
-        const frag = b.clueFragment.toLowerCase();
-        const word = meanings.find((m) =>
-          new RegExp(`\\b${m.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`).test(frag));
-        // Kept in step with the id tools/build_abbreviations.py writes onto
-        // that word's cell on /abbreviations/; tools/smoke_test.js fails if the
-        // two ever disagree.
-        return word
-          ? at("abbreviations/#abbr-"
-            + word.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""))
-          : null;
-      };
-      const pieces = blocks.map((b) => {
-        let s = "<li>";
-        if (b.clueFragment) s += `“${escClue(b.clueFragment)}”`;
-        // A block on a redacted word: its `gives` is the word the black block hides.
-        if (/^\$+$/.test(b.clueFragment || "") && b.gives) s += ` <span class="muted">the redacted word</span> <strong>${esc(b.redacted || b.gives)}</strong>`;
-        // A homophone's whole mechanism is the word you say aloud: “Cockney mob”
-        // → OARED needs HORDE and the dropped aitch shown. So the sounded form
-        // gets its own arrow, ahead of the letters it turns into, and the
-        // validator refuses a sound clue that has none.
-        if (b.soundsLike) s += ` → <span class="gives">${esc(b.soundsLike)}</span> <span class="muted">said aloud</span>`;
-        const letters = blockLetters(ann, b);
-        if (letters) {
-          const href = glossaryHref(b);
-          const gives = `<span class="gives">${esc(letters)}</span>`;
-          s += " → " + (href
-            ? `<a class="gloss" href="${href}" title="A standard crossword abbreviation — tap to see the list">${gives}</a>`
-            : gives);
-        }
-        if (b.note) s += ` <span class="muted">— ${esc(b.note)}</span>`;
-        return s + "</li>";
-      });
-      // The rung is paced: `pieces` is handed over one at a time, and only the
-      // panel knows how many are out yet (renderHintPanel's paceStep). `html`
-      // stays the whole rung so that anything reading a step's content — the
-      // static pages, the Python port — sees the rung entire.
-      //
-      // The ring waits for the last piece. It is a workbench for the assembly,
-      // and offering it while pieces are still in the box invites the solver to
-      // shuffle letters they have not been given yet.
-      steps.push({
-        key: "blocks",
-        label: LABELS.blocks,
-        lead: srcNote + mechanics,
-        // Said even where the lead is not: the pieces quote words from there.
-        source: srcNote,
-        // The type rung of a double/cryptic definition names only the family
-        // ("Double or cryptic definition"), so this line is the one naming which.
-        leadAlways: isDD || isCD,
-        pieces,
-        html: srcNote + mechanics + `<ul>${pieces.join("")}</ul>`
-      });
-      // The type rung carries the formula whenever the blocks rung it hands
-      // pieces to exists. It is data, not html: which chips are taken is the
-      // panel's to know (formulaHTML). The label and the family line are as
-      // they were, so nothing about the rung's name depends on the clue.
-      // The blocks rung carries the same data and is where the chips are taps.
-      const typeStep = steps.find((s) => s.key === "type");
-      if (blocks.length <= PICKABLE) {
-        const formula = formulaOf(ann, blocks);
-        if (typeStep) typeStep.formula = formula;
-        steps.find((s) => s.key === "blocks").formula = formula;
+    if (!blocks.some(shows)) return;
+    // Which pieces were conventions rather than deductions.
+    //
+    // Charade is our commonest clue type, and the hard part is never spotting
+    // that it IS one — it is knowing that "sailor" is AB because the
+    // convention says so. No amount of staring derives that, so a rung that
+    // hands over the letters without saying which were knowledge leaves the
+    // solver unable to tell "think harder" from "look this up once, own it
+    // forever".
+    //
+    // The letters themselves carry that, and nothing else does: a linked AB
+    // is one the glossary can explain, an unlinked one was worked out here.
+    // A sentence underneath repeating the same pairs would be a second reading
+    // of something already on the screen, so the abbreviation itself is linked.
+    const glossaryHref = (b) => {
+      const letters = (b.gives || "").toUpperCase();
+      const meanings = typeof ABBREVIATIONS === "undefined" ? null : ABBREVIATIONS[letters];
+      if (!meanings || !b.clueFragment) return null;
+      // Whole words only: "one" must not fire inside "money", nor "me" inside
+      // "some". The meanings are data, so they get escaped before they are a
+      // pattern.
+      const frag = b.clueFragment.toLowerCase();
+      const word = meanings.find((m) =>
+        new RegExp(`\\b${m.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`).test(frag));
+      // Kept in step with the id tools/build_abbreviations.py writes onto
+      // that word's cell on /abbreviations/; tools/smoke_test.js fails if the
+      // two ever disagree.
+      return word
+        ? at("abbreviations/#abbr-"
+          + word.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""))
+        : null;
+    };
+    const pieces = blocks.map((b) => {
+      let s = "<li>";
+      if (b.clueFragment) s += `“${escClue(b.clueFragment)}”`;
+      // A block on a redacted word: its `gives` is the word the black block hides.
+      if (/^\$+$/.test(b.clueFragment || "") && b.gives) s += ` <span class="muted">the redacted word</span> <strong>${esc(b.redacted || b.gives)}</strong>`;
+      // A homophone's whole mechanism is the word you say aloud: “Cockney mob”
+      // → OARED needs HORDE and the dropped aitch shown. So the sounded form
+      // gets its own arrow, ahead of the letters it turns into, and the
+      // validator refuses a sound clue that has none.
+      if (b.soundsLike) s += ` → <span class="gives">${esc(b.soundsLike)}</span> <span class="muted">said aloud</span>`;
+      const letters = blockLetters(ann, b);
+      if (letters) {
+        const href = glossaryHref(b);
+        const gives = `<span class="gives">${esc(letters)}</span>`;
+        s += " → " + (href
+          ? `<a class="gloss" href="${href}" title="A standard crossword abbreviation — tap to see the list">${gives}</a>`
+          : gives);
       }
+      if (b.note) s += ` <span class="muted">— ${esc(b.note)}</span>`;
+      return s + "</li>";
+    });
+    // The rung is paced: `pieces` is handed over one at a time, and only the
+    // panel knows how many are out yet (renderHintPanel's paceStep). `html`
+    // stays the whole rung so that anything reading a step's content — the
+    // static pages, the Python port — sees the rung entire.
+    //
+    // The ring waits for the last piece. It is a workbench for the assembly,
+    // and offering it while pieces are still in the box invites the solver to
+    // shuffle letters they have not been given yet.
+    steps.push({
+      key: "blocks",
+      label: STEP_LABELS.blocks,
+      lead: srcNote + mechanics,
+      // Said even where the lead is not: the pieces quote words from there.
+      source: srcNote,
+      // The type rung of a double/cryptic definition names only the family
+      // ("Double or cryptic definition"), so this line is the one naming which.
+      leadAlways: isDD || isCD,
+      pieces,
+      html: srcNote + mechanics + `<ul>${pieces.join("")}</ul>`
+    });
+    // The type rung carries the formula whenever the blocks rung it hands
+    // pieces to exists. It is data, not html: which chips are taken is the
+    // panel's to know (formulaHTML). The label and the family line are as
+    // they were, so nothing about the rung's name depends on the clue.
+    // The blocks rung carries the same data and is where the chips are taps.
+    const typed = steps.find((s) => s.key === "type");
+    if (blocks.length <= PICKABLE) {
+      const formula = formulaOf(ann, blocks);
+      if (typed) typed.formula = formula;
+      steps.find((s) => s.key === "blocks").formula = formula;
     }
+  }
 
+  // The Solution: the derivation step by step, and why the answer fits the definition.
+  function solutionStep({ ann, isLit, wclue, srcNote, mechanics, steps }) {
     // The half of the clue that isn't mechanical.
     //
     // The blocks spell the answer OUT of the wordplay and the definition rung
@@ -512,10 +478,6 @@ import {
     // cryptic definitions, idioms) have none and show "The trick" alone.
     const joke = prose.surface
       ? `<p><b class="wt-part">What it seems to say</b>${esc(prose.surface)}</p>` : "";
-    // A puzzle that is not a cryptic: the definition and the walkthrough
-    // (straightLadder). Dropping the rung that sells a clue's indicator would
-    // leave a paid-for hint off the screen, so a clue with one keeps its ladder.
-    if (straightLadder(ann)) steps.splice(0, steps.length, ...steps.filter((s) => s.key === "definition"));
     // A blog-derived ladder stops at what the blogger marked; the rest of the
     // explanation is theirs, and the panel links to it (blogCreditHTML).
     const wp = ann.fromBlog || straightLadder(ann) ? { lines: [], assembly: [], liberties: [] }
@@ -557,7 +519,7 @@ import {
       (fit ? "" : `<p>Answer: <span class="gives">${esc(word)}</span></p>`) + enteredHTML(ann) + marks;
     if (!ann.fromBlog) steps.push({
       key: "walkthrough",
-      label: LABELS.walkthrough,
+      label: STEP_LABELS.walkthrough,
       // Where this clue is printed comes first: it is what the words below are quoted from.
       html: srcNote + wtBody(wpHTML, hasBlocks ? "" : mechanics),
       source: srcNote,
@@ -565,6 +527,58 @@ import {
       // are not listed a second time, only how they join (renderHintPanel).
       afterBlocks: hasBlocks ? wtBody(olHTML(wp.assembly) + libHTML + alsoHTML, "") : null
     });
+  }
+
+  // A clue the checker has flagged (ann.redo, from tools/data/shape_reannotate.json
+  // at build) has a known-bad step-by-step: the building blocks go and the
+  // walkthrough says so instead. The definition, indicators, type, letter
+  // reveal and wheel are untouched.
+  function withoutRefuted(steps) {
+    const wt = steps.find((s) => s.key === "walkthrough");
+    const kept = steps.filter((s) => s.key !== "blocks" && s.key !== "walkthrough");
+    // The formula hands its pieces to the blocks rung, which is gone.
+    kept.forEach((s) => { delete s.formula; });
+    if (wt) kept.push({ key: "walkthrough", label: wt.label,
+      html: `<p class="redo-note"><b class="wt-part">Being rewritten</b>This hint is being rewritten. The step-by-step for this clue was flagged by our checker, so we are not showing it until it is fixed.</p>` });
+    return kept;
+  }
+
+  // Build the rungs this particular clue deserves. Each rung: {key, label, html}.
+  export function ladderSteps(ann, clue) {
+    if (!ann) return [];
+    // Every rung is NAMED for the question it asks, never for the answer it is
+    // about to give, because the unbought rungs' names are on screen the whole
+    // time — that is how you choose which to buy. A name that carries its type
+    // ("How can the whole clue be the definition?" on an &lit, "Where does the
+    // clue split?", "What each half means") announces, on the button for a hint
+    // nobody has paid for, what kind of clue it is, which on a semi-&lit hidden
+    // word is the entire solve; an indicator label that varies between
+    // singular and plural hands over the count.
+    //
+    // So a label is a function of the rung's key and nothing else, and the
+    // smoke test holds the corpus to exactly that: one label per key, across
+    // every annotated clue there is. Type-specific wording belongs in the body,
+    // which is what you are paying for.
+    //
+    // The labels are the index's words.steps (tools/data/site_words.json), written in ladder
+    // order, and that order is the only copy of it: the sort below and the README's numbering
+    // both take it from there.
+    // A label this index lacks (one older than the app) is the rung's key.
+    const named = (rungs) => {
+      rungs.forEach((s) => { s.label = s.label || rungBase(s.key); });
+      return rungs;
+    };
+    if (ann.seeClue) return named(seeClueSteps(ann, STEP_LABELS));
+    const ctx = ladderContext(ann, clue);
+    typeStep(ctx);
+    definitionStep(ctx);
+    indicatorSteps(ctx);
+    piecesStep(ctx);
+    // A puzzle that is not a cryptic: the definition and the walkthrough
+    // (straightLadder). Dropping the rung that sells a clue's indicator would
+    // leave a paid-for hint off the screen, so a clue with one keeps its ladder.
+    if (straightLadder(ann)) ctx.steps = ctx.steps.filter((s) => s.key === "definition");
+    solutionStep(ctx);
     // Ordered by how much each rung gives away, cheapest first — not by the
     // order the rungs are built in, and not by the order people solve in.
     // The indicator is the cheap one: it names the mechanism and leaves the
@@ -578,21 +592,10 @@ import {
     //
     // A sort, not a reordered set of pushes: the walkthrough's html asks whether
     // a blocks rung exists, so every rung has to be built before any is placed.
-    // The order itself is LABELS' own, not a second list beside it — a literal
+    // The order itself is STEP_LABELS' own, not a second list beside it — a literal
     // array here would be a copy that can drift from the live ladder.
-    const RUNG_ORDER = Object.keys(LABELS);
-    // A clue the checker has flagged (ann.redo, from tools/data/shape_reannotate.json
-    // at build) has a known-bad step-by-step: the building blocks go and the
-    // walkthrough says so instead. The definition, indicators, type, letter
-    // reveal and wheel are untouched.
-    if (ann.redo) {
-      const wt = steps.find((s) => s.key === "walkthrough");
-      steps.splice(0, steps.length, ...steps.filter((s) => s.key !== "blocks" && s.key !== "walkthrough"));
-      // The formula hands its pieces to the blocks rung, which is gone.
-      steps.forEach((s) => { delete s.formula; });
-      if (wt) steps.push({ key: "walkthrough", label: wt.label,
-        html: `<p class="redo-note"><b class="wt-part">Being rewritten</b>This hint is being rewritten. The step-by-step for this clue was flagged by our checker, so we are not showing it until it is fixed.</p>` });
-    }
+    const RUNG_ORDER = Object.keys(STEP_LABELS);
+    const steps = ann.redo ? withoutRefuted(ctx.steps) : ctx.steps;
     steps.sort((a, b) => RUNG_ORDER.indexOf(rungBase(a.key)) - RUNG_ORDER.indexOf(rungBase(b.key)));
     return named(steps);
   }
