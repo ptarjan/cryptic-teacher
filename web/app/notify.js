@@ -1,8 +1,8 @@
 import { $ } from "./dom.js";
-import { SYNC_ENDPOINT } from "./count.js";
+import { beacon, SYNC_ENDPOINT } from "./count.js";
 import { store } from "./store.js";
 import { seriesChip, seriesKeys } from "./badges.js";
-import { paperGroups } from "./picker.js";
+import { paperGroups, showPanel } from "./picker.js";
 import { at } from "./open.js";
 
   /* ---------- being told when the next one is up ----------
@@ -25,7 +25,7 @@ import { at } from "./open.js";
      night. A device that never opens the panel still gets the
      default: refreshNotify() re-asserts on every load, so the hold arrives with
      the next page view rather than waiting for someone to go looking for it. */
-  export const NOTIFY_AFTER_KEY = "ct:notify-after";
+  const NOTIFY_AFTER_KEY = "ct:notify-after";
   const NOTIFY_AFTER_DEFAULT = "07:00";
   const notifyAfter = () => {
     const saved = store.get(NOTIFY_AFTER_KEY, null);
@@ -61,7 +61,7 @@ import { at } from "./open.js";
   // The same rule the Sync button follows: a control that explains it cannot
   // work is worse than no control. No endpoint to register with, or a browser
   // without any one of these three, and the button is not offered at all.
-  export const notifyAvailable = () => !!(SYNC_ENDPOINT && navigator.serviceWorker &&
+  const notifyAvailable = () => !!(SYNC_ENDPOINT && navigator.serviceWorker &&
     window.PushManager && typeof Notification !== "undefined");
 
   /* Web push on an iPhone or iPad works only for a site added to the Home
@@ -84,14 +84,14 @@ import { at } from "./open.js";
     return Array.isArray(saved) ? saved.filter((s) => seriesKeys().includes(s)) : [];
   };
 
-  export function notifyNote(msg) {
+  function notifyNote(msg) {
     const el = $("notify-status");
     if (el) el.textContent = msg;
   }
 
   // The list of papers is seriesKeys() and nothing else: a second list is the
   // one that would not be complete as papers are added.
-  export function renderNotifyPanel() {
+  function renderNotifyPanel() {
     const list = $("notify-list");
     if (!list) return;
     const when = $("notify-when");
@@ -169,8 +169,8 @@ import { at } from "./open.js";
   // store it silently undoes the tick before it.
   let notifyBusy = false;
   let notifyWant = null;
-  export const notifyWanted = () => notifyWant || notifySeries();
-  export function saveNotify(next) {
+  const notifyWanted = () => notifyWant || notifySeries();
+  function saveNotify(next) {
     notifyWant = next;
     if (notifyBusy) return;
     notifyBusy = true;
@@ -230,4 +230,35 @@ import { at } from "./open.js";
     const series = notifySeries();
     if (!series.length || Notification.permission !== "granted") return;
     pushSubscription().then((sub) => putNotify(sub, series)).catch(() => {});
+  }
+
+  export function bindNotify() {
+    if (!notifyAvailable()) $("btn-notify").classList.add("hidden");
+    $("btn-notify").onclick = () => {
+      if (showPanel("notify-panel")) { renderNotifyPanel(); notifyNote(""); beacon("notify"); }
+    };
+    $("btn-notify-close").onclick = () => showPanel("notify-panel", false);
+    // Bound to the list and not to the boxes, because renderNotifyPanel() throws
+    // the boxes away and builds new ones after every save.
+    $("notify-list").addEventListener("change", (ev) => {
+      const box = ev.target;
+      const series = box && box.dataset ? box.dataset.series : null;
+      if (!series) return;
+      const on = new Set(notifyWanted());
+      if (box.checked) on.add(series); else on.delete(series);
+      // Ordered off seriesKeys(), so what goes on the wire does not depend on
+      // which box was tapped first.
+      saveNotify(seriesKeys().filter((s) => on.has(s)));
+    });
+    /* The time is stored first and asserted second, so a browser with no papers
+       ticked still remembers it — saveNotify([]) is the unsubscribe, and running
+       it here would turn "not before eight" into "never". */
+    $("notify-after").addEventListener("change", (ev) => {
+      const value = (ev.target && ev.target.value) || "";
+      if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(value)) { renderNotifyPanel(); return; }
+      store.set(NOTIFY_AFTER_KEY, value);
+      const series = notifyWanted();
+      if (!series.length) { notifyNote("Time saved — now tick a series to get notifications."); return; }
+      saveNotify(series);
+    });
   }

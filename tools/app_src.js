@@ -21,7 +21,8 @@ const FILES = ["web/app/state.js", "web/app/dom.js", "web/app/text.js", "web/app
                "web/app/redraw.js", "web/app/help.js", "web/app/report.js", "web/app/panelview.js",
                "web/app/panel.js", "web/app/score.js", "web/app/stats.js", "web/app/fireworks.js", "web/app/badges.js",
                "web/app/picker.js", "web/app/open.js", "web/app/celebrate.js", "web/app/offline.js",
-               "web/app/update.js", "web/app/boot.js"];
+               "web/app/update.js", "web/app/syncpanel.js", "web/app/menu.js", "web/app/reset.js",
+               "web/app/keys.js", "web/app/boot.js"];
 const HEAD = '/* Cryptic Teacher: vanilla JS. */\n' +
              '(function () {\n  "use strict";\n';
 const TAIL = "})();\n";

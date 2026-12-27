@@ -1,18 +1,19 @@
 import { S } from "./state.js";
 import { $, isTouchPrimary } from "./dom.js";
 import { esc, puzzleDate } from "./text.js";
+import { beacon } from "./count.js";
 import { store } from "./store.js";
 import { entryId, fitsGrid, offGridEntries, squareOf } from "./entry.js";
 import { BY_ID, DATE_NUMBERED, displayNumber, INDEX, isDateNumbered } from "./ids.js";
-import { listFull, loadAllNow, loadAllSoon, loadPuzzle, loadStartedPuzzles } from "./index.js";
+import { listFull, loadAllNow, loadAllSoon, loadForQuery, loadPuzzle, loadStartedPuzzles } from "./index.js";
 import { savedProgress } from "./progress.js";
 import { onPaper } from "./paper.js";
 import { stopScan } from "./sync.js";
+import { focusKbd } from "./typing.js";
 import { setHTML } from "./redraw.js";
 import { toggleStats } from "./stats.js";
 import {
-  difficultyBadge, hasTag, hintsBadge, JOY, joyBadge, seriesBadge, seriesName, setterFansBadge,
-  sourceBadge, tagBadges
+  difficultyBadge, hasTag, hintsBadge, JOY, joyBadge, seriesBadge, seriesName, setterFansBadge, sourceBadge, tagBadges
 } from "./badges.js";
 import { at, openPuzzle } from "./open.js";
 import { isOffline, offlineFiles, offlineHas, offlineList, offlineRefresh, probeNet } from "./offline.js";
@@ -288,7 +289,7 @@ import { isOffline, offlineFiles, offlineHas, offlineList, offlineRefresh, probe
       + used.map((t) => `<option value="${esc(t)}">${esc(name(info[t].label))}</option>`).join("");
   }
   // The rows the menus allow, or null when all say "all".
-  export const PICKER_MENUS = ["picker-paper", "picker-band", "picker-joy", "picker-tag"];
+  const PICKER_MENUS = ["picker-paper", "picker-band", "picker-joy", "picker-tag"];
   function pickerFilter() {
     const paper = ($("picker-paper") || {}).value || "";
     const band = ($("picker-band") || {}).value || "";
@@ -594,7 +595,7 @@ import { isOffline, offlineFiles, offlineHas, offlineList, offlineRefresh, probe
     if (want === (location.hash || "")) return;
     try { h.pushState(null, "", location.pathname + location.search + want); } catch (e) { /* no history */ }
   }
-  export function applyRoute() {
+  function applyRoute() {
     if (!isAppMode()) return;
     applyingRoute = true;
     try {
@@ -605,7 +606,7 @@ import { isOffline, offlineFiles, offlineHas, offlineList, offlineRefresh, probe
     } finally { applyingRoute = false; }
   }
 
-  export function togglePicker(show) {
+  function togglePicker(show) {
     const open = togglePickerPanel(show);
     syncRoute();
     return open;
@@ -649,4 +650,47 @@ import { isOffline, offlineFiles, offlineHas, offlineList, offlineRefresh, probe
       loadAllSoon();
     }
     return want;
+  }
+
+  // The picker's button, and the address that opens a panel.
+  export function bindPicker() {
+    $("btn-picker").onclick = () => { if (togglePicker()) beacon("picker"); };
+    $("btn-picker-close").onclick = () => togglePicker(false);
+    // #picker opens it, as #stats does the stats: the home-screen app's
+    // Puzzles tab (appnav.js) links here from pages that are not the app.
+    if (location.hash === "#picker") togglePicker(true);
+    window.addEventListener("popstate", applyRoute);
+    window.addEventListener("hashchange", applyRoute);
+  }
+
+  // The search box and the menus over the list.
+  export function bindPickerSearch() {
+    // Typing is the whole navigation model once the list outgrows a screen, so
+    // the box is focused on open and Enter takes the top row — number in, puzzle
+    // open, no mouse. Escape gets you back out; the global key handler ignores
+    // inputs, so it has to be handled here.
+    // Rows the list does not hold yet are asked for as the query needs them (loadForQuery).
+    $("picker-search").addEventListener("input", () => {
+      renderPicker();
+      loadForQuery(($("picker-search").value || "").trim().toLowerCase());
+    });
+    $("picker-search").addEventListener("focus", loadAllSoon);
+    PICKER_MENUS.forEach((id) => {
+      $(id).addEventListener("focus", loadAllNow);
+      $(id).addEventListener("mousedown", loadAllNow);
+    });
+    const keepMenus = () => {
+      store.set("ct:picker", { paper: $("picker-paper").value || "", band: $("picker-band").value || "",
+                               joy: $("picker-joy").value || "", tag: $("picker-tag").value || "" });
+      renderPicker();
+      loadForQuery(($("picker-search").value || "").trim().toLowerCase());
+    };
+    PICKER_MENUS.forEach((id) => $(id).addEventListener("change", keepMenus));
+    $("picker-search").addEventListener("keydown", (ev) => {
+      if (ev.key === "Escape") { togglePicker(false); focusKbd(); return; }
+      if (ev.key !== "Enter") return;
+      const first = $("picker-list").children[0];
+      const btn = first && first.children[0];
+      if (btn && btn.onclick) btn.onclick();
+    });
   }
