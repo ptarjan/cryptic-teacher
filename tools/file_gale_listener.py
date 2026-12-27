@@ -279,6 +279,10 @@ def unread(rows, fit, clues, recount=True):
             # and the light's length agree. A light the fill leaves blank refuses the number (run: BLOCK_NOTE).
             clues[lid] = {"text": ""}
             notes[lid] = BLOCK_NOTE
+    # The list lost lines, so a light mended() calls clueless only because another clue cites it may have lost its own.
+    for lid in [lid for lid, c in clues.items() if notes and c.get("cited")]:
+        clues[lid] = {"text": ""}
+        notes[lid] = "no clue read: cited by another, on a list with lines lost"
     long = misfits(rows, clues)[2] if recount and fit.get("exact") else []
     lengths = {f"{n}-{d}": len(cells) for (n, d), cells in rg.light_cells(rows).items()}
     agree = sum(1 for lid, c in clues.items() if lid in lengths and lid not in long and c.get("enumeration")
@@ -400,7 +404,7 @@ def mended(rows, clues, theme=None, lenient=False):
         n, d = number_of(lid)
         other = "down" if d == "across" else "across"
         if re.search(rf"(?<![\d,.]){n}(?!\d|\s*{other})", cited):
-            clues[lid] = {"text": "", "noCluePrinted": True}
+            clues[lid] = {"text": "", "noCluePrinted": True, "cited": True}
             notes[lid] = "printed with no clue: other clues cite it"
         elif themed(lid, theme):
             clues[lid] = {"text": "", "noCluePrinted": True}
@@ -431,7 +435,11 @@ def linked_across(have, clues):
     {light id: cells}; notes {light id: what was done}.
     The other light may be one more clue's tail already, its answer the
     end of both: No 471 (1939) prints "(29-8)" among the across clues and
-    "(3-8)" among the down, UNI and ORA each run on into 8 down's TED."""
+    "(3-8)" among the down, UNI and ORA each run on into 8 down's TED.
+    A tail with no light of its own direction can only be the other one of
+    its number: "See" any number there is the head's figure misread (No 244's
+    "(38) & (44)", 44 down read "See (41)"; No 291's "See 2oD."). And a "See 26" set on both
+    lights of a number is the one light's the grid has (No 451's 8)."""
     clues, notes = dict(clues), {}
     tails = {t: h for h, c in clues.items() for t in (c.get("group") or ())[1:]}
 
@@ -445,6 +453,12 @@ def linked_across(have, clues):
         other = tails.get(lid)
         return bool(other and other != head and number_of(other)[1] == number_of(lid)[1] and cites(lid, other))
 
+    def points(lid):
+        # The number a clue that is a pointer and no more cites ("" when not read), else None.
+        m = re.fullmatch(r"\W*(?:rev\W*)?see\W*(\d\w??|\d*)\W*(?:a|ac|across|d|dn|down)?\W*",
+                         ((clues.get(lid) or {}).get("text") or "").strip(), re.IGNORECASE)
+        return m and m.group(1)
+
     for head, c in list(clues.items()):
         group = list(c.get("group") or ())
         for k, tail in enumerate(group[1:], 1):
@@ -452,16 +466,23 @@ def linked_across(have, clues):
                 continue
             n, d = number_of(tail)
             flip = f"{n}-{'down' if d == 'across' else 'across'}"
-            if flip not in have or not (cites(flip, head) or shared(flip, head)):
+            misread = tail not in have and cites(tail, head) and flip not in tails and points(flip) is not None
+            if flip not in have or not (cites(flip, head) or shared(flip, head) or misread):
                 continue
             group[k] = flip
             if cites(tail, head) and tail not in have:
                 clues.pop(tail, None)
-            if not (clues.get(flip) or {}).get("text"):
+            if misread or not (clues.get(flip) or {}).get("text"):
                 clues[flip] = {"text": f"See {number_of(head)[0]} {number_of(head)[1].capitalize()}"}
             notes[flip] = f"linked to {head} from the other list"
         if group != list(c.get("group") or ()):
             clues[head] = {**c, "group": group}
+    for lid in sorted(set(clues) - set(have), key=order):
+        n, d = number_of(lid)
+        twin = f"{n}-{'down' if d == 'across' else 'across'}"
+        if twin in have and lid not in tails and points(lid) and points(lid) == points(twin):
+            del clues[lid]
+            notes[lid] = f"read twice: {twin}'s pointer"
     return clues, notes
 
 

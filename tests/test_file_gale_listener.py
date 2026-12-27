@@ -140,6 +140,12 @@ check("a light other clues cite is printed with no clue", (None, {"4-down": "pri
 built = f.build({"number": 103, "name": "n", "date": "1932-03-02", "clues": got, "source": {"url": "u"}}, OPEN)
 check("and is filed as a clue the page leaves out", {"missing": True},
       next(e["clue"] for e in built["entries"] if (e["number"], e["direction"]) == (4, "down")))
+got, notes = f.mended(OPEN, cite)
+check("a whole list's cited light stays printed with no clue", ({}, True),
+      (f.unread(OPEN, {"exact": True}, got)[1], bool(got["4-down"].get("noCluePrinted"))))
+got, lost = f.unread(OPEN, {"exact": True}, {k: v for k, v in got.items() if k != "1-across"})
+check("but on a list that lost lines it is unread, not clueless (No 2129 lost half its clues)",
+      ({"text": ""}, ["1-across", "4-down"]), (got["4-down"], sorted(lost)))
 got, notes = f.mended(OPEN, {k: v for k, v in named.items() if k != "4-down"} | {"2-down": {"text": "See 4 across."}})
 check("one cited in the other direction stays unclued (mirror)", ({}, "no clue for 4-down"), (notes, f.lights_fit(OPEN, got)))
 # A linked clue's tail cites its head: No 261's 19 across "See 30" of "(30) &
@@ -167,6 +173,21 @@ own = {**named, head: {"text": "clue", "group": [head, only_down.replace("down",
        only_down.replace("down", "across"): {"text": f"See {hn}"}}
 got, notes = f.mended(OPEN, {**own, only_down: {"text": "its own words"}})
 check("not where that light has words of its own (mirror)", ([head, tail], {}), (got[head]["group"], notes))
+got, notes = f.mended(OPEN, {**across_link, only_down: {"text": "See (91)"}})
+check("and where its pointer's figure is misread (No 244's 44 Down, 'See (41)')", (None, [head, only_down], f"See {hn} Across"),
+      (f.lights_fit(OPEN, got), got[head]["group"], got[only_down]["text"]))
+for pointer in ("See (2s)Across.", "rev. See 17.", "See 2oD."):   # Nos 209, 239, 291
+    got, notes = f.mended(OPEN, {**across_link, only_down: {"text": pointer}})
+    check(f"nor does it matter how the pointer reads: {pointer}", None, f.lights_fit(OPEN, got))
+got, notes = f.mended(OPEN, {**across_link, only_down: {"text": "See Naples and die"}})
+check("but a clue that begins with See is a clue (mirror)", [head, tail], got[head]["group"])
+got, notes = f.mended(OPEN, {**across_link, only_down: {"text": "See 91"}, "3-down": {"text": "down clue", "group": ["3-down", only_down]}})
+check("not where that pointer is another clue's tail (mirror)", [head, tail], got[head]["group"])
+got, notes = f.mended(OPEN, {**named, only_down: {"text": "See 26."}, tail: {"text": "See 26"}})
+check("one pointer set on both lights of a number is the one the grid has (No 451's 8)",
+      (None, {tail: f"read twice: {only_down}'s pointer"}), (f.lights_fit(OPEN, got), notes))
+got, notes = f.mended(OPEN, {**named, only_down: {"text": "See 26."}, tail: {"text": "See 27"}})
+check("not two pointers to different clues (mirror)", True, tail in got)
 # No 471 (1939): "(29-8)" among the across clues and "(3-8)" among the down,
 # UNI and ORA each running on into 8 down's TED: 8 down is both clues' tail.
 shared = {k: v for k, v in named.items() if k != only_down} | {
