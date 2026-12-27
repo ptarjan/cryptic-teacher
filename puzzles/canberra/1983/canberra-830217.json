@@ -15,8 +15,41 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-27",
+  "check": "27 entries, 52 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "FRISKS",
+    "sure": 88,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "SALARY",
+    "sure": 96,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "CONTEMPT",
+    "sure": 96,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "LONGSHOT",
+    "sure": 97,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "LINE",
+    "sure": 90,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +62,31 @@
    "clue": {
     "text": "Searches people out of bounds?",
     "enumeration": "6"
+   },
+   "solution": "FRISKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Searches people",
+      "at": 0,
+      "meaning": "pats down their clothing for weapons or contraband"
+     },
+     {
+      "text": "bounds",
+      "at": 23,
+      "meaning": "an old verb for leaping about playfully, as a lamb does"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is hunting for people who have strayed where they are not allowed.",
+     "walkthrough": "'Out of bounds' looks like one phrase meaning forbidden territory; split it, and 'bounds' is a verb. 'Out of' only says that one meaning can be had from the other.",
+     "definitionFit": "Police officers do this when they pat suspects down, and lambs do it when they gambol and skip."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bounds"
+    }
    }
   },
   {
@@ -42,6 +100,41 @@
    "clue": {
     "text": "Seldom found in military bodies",
     "enumeration": "4"
+   },
+   "solution": "RARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Seldom found",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "military bodies",
+       "at": 16,
+       "gives": "RA",
+       "note": "RA is the Royal Artillery, the gunners of the British Army"
+      },
+      {
+       "words": "military bodies",
+       "at": 16,
+       "gives": "RE",
+       "note": "RE is the Royal Engineers, the sappers of the British Army"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some quality is hardly ever seen among soldiers.",
+     "walkthrough": "The plural 'bodies' asks for two British Army corps, each by its initials.",
+     "definitionFit": "Something seldom found is scarce, such as a precious stamp."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bodies"
+    }
    }
   },
   {
@@ -55,6 +148,76 @@
    "clue": {
     "text": "Officer mounted vehicle on A50 with rent collector",
     "enumeration": "9"
+   },
+   "solution": "SUBALTERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Officer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 24,
+       "note": "in a down clue, one part standing on another comes above it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "mounted",
+         "at": 8,
+         "note": "mounted means having gone up, so in a down clue the letters are read upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "vehicle",
+         "at": 16,
+         "gives": "BUS",
+         "note": "a public road vehicle that carries many passengers"
+        }
+       ]
+      },
+      {
+       "words": "A50",
+       "at": 27,
+       "gives": "AL",
+       "note": "keep the A and write 50 as the Roman numeral L"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "collector",
+         "at": 41,
+         "note": "a collector gathers things together, so these letters are gathered in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rent",
+         "at": 36
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An officer travelled along a main road with a landlord's agent.",
+     "walkthrough": "The A50 looks like a main road in England, but the number is a Roman numeral. 'Collector' is an unusual anagram signal.",
+     "definitionFit": "This is a junior army officer, below the rank of captain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "A50"
+    }
    }
   },
   {
@@ -68,6 +231,34 @@
    "clue": {
     "text": "Return from work?",
     "enumeration": "6"
+   },
+   "solution": "SALARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Return from work",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Return from work",
+       "at": 0,
+       "note": "not the trip home at the end of the day: a return can also be what you get back for your efforts"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Return' looks like the journey home, but it is the financial sense, as in the return on an investment.",
+     "definitionFit": "It is the regular pay an employee gets back for doing a job."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Return"
+    }
    }
   },
   {
@@ -87,6 +278,58 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "SACKRACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this event",
+      "at": 3
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 41,
+       "note": "round means surrounding, so one part encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "must be distributed",
+         "at": 21,
+         "note": "things distributed are spread about in different places, so these letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cakes",
+         "at": 15
+        }
+       ]
+      },
+      {
+       "words": "the corps",
+       "at": 47,
+       "gives": "RAC",
+       "note": "RAC is the Royal Armoured Corps, a part of the British Army"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "At a regimental party, everyone in the unit has to be handed some cake.",
+     "walkthrough": "The corps is a British Army one, the tank regiments.",
+     "definitionFit": "It is a contest at a school sports day, where children hop along with their legs in a bag."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "corps"
+    }
    }
   },
   {
@@ -106,6 +349,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "STAGEDIRECTIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "supplied by playwright",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "distributing",
+       "at": 18,
+       "note": "distributing means spreading around, so the letters are dealt out in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cigarettes Don is",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Don is handing round smokes that a dramatist has provided.",
+     "walkthrough": "'Is' looks like part of 'is distributing', but it belongs with the letters to be rearranged.",
+     "definitionFit": "The author of a drama writes these notes telling actors where to move and how to speak."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "distributing"
+    }
    }
   },
   {
@@ -117,8 +394,32 @@
    },
    "length": 8,
    "clue": {
-    "text": "Disdain Tine results, perhaps",
+    "text": "Disdain Fine results, perhaps",
     "enumeration": "8"
+   },
+   "solution": "CONTEMPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Disdain",
+      "at": 0,
+      "meaning": "scorn, the feeling that someone is beneath you"
+     },
+     {
+      "text": "Fine results, perhaps",
+      "at": 8,
+      "meaning": "a money penalty may follow from this offence, which is committed by defying a judge"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Fine results' looks like good marks in an examination, but 'fine' is a noun and 'results' is a verb: a penalty follows.",
+     "definitionFit": "Scorn for a person is one sense; the other is the offence of disobeying a court, which may be punished with a fine."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Fine"
+    }
    }
   },
   {
@@ -132,6 +433,42 @@
    "clue": {
     "text": "Part of the machine standing by itself",
     "enumeration": "5"
+   },
+   "solution": "ROTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part of the machine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "palindrome",
+     "indicators": [
+      {
+       "text": "standing by itself",
+       "at": 20,
+       "note": "in a down clue the letters may stand up, and read upwards they give the very same word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Part of the machine",
+       "at": 0,
+       "gives": "ROTOR",
+       "note": "these definition words give the whole answer, and the answer is itself the palindrome: it reads the same from either end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One component has been set apart from the rest of the equipment.",
+     "walkthrough": "'Standing by itself' looks like 'alone'; it is about how the word looks when it is read from the bottom up.",
+     "definitionFit": "This is the turning part of an electric motor or the spinning blades of a helicopter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "standing"
+    }
    }
   },
   {
@@ -145,6 +482,55 @@
    "clue": {
     "text": "It's about the affair in Gateshead",
     "enumeration": "10"
+   },
+   "solution": "CONCERNING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "about",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the affair",
+       "at": 11,
+       "gives": "CONCERN",
+       "note": "an affair is a matter or business that involves someone"
+      },
+      {
+       "words": "in",
+       "at": 22
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 30,
+         "note": "the head of a word is the letter at its front"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Gates",
+         "at": 25
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone explains that the talk is of a scandal in a northern town.",
+     "walkthrough": "Gateshead is a town in north-east England; cut it into 'Gates' and 'head' and it gives an instruction.",
+     "definitionFit": "Both words mean 'on the subject of', as in a letter about a debt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Gateshead"
+    }
    }
   },
   {
@@ -158,6 +544,49 @@
    "clue": {
     "text": "Associate with one girl or another",
     "enumeration": "8"
+   },
+   "solution": "ARABELLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "another",
+      "at": 27,
+      "note": "another here means another girl, so a second female name is wanted"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 10,
+       "note": "with means alongside, so the parts are joined side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Associate",
+       "at": 0,
+       "gives": "ARA",
+       "note": "ARA stands for Associate of the Royal Academy, a former rank for British artists"
+      },
+      {
+       "words": "one girl",
+       "at": 15,
+       "gives": "BELLA",
+       "note": "a girl's name, familiar from the Twilight stories"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to keep company with either of two girls.",
+     "walkthrough": "'Associate' looks like a verb, but it is a title held by British artists. 'Another' leaves its noun unsaid: another girl.",
+     "definitionFit": "This is a second female forename, longer than the first and ending with it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Associate"
+    }
    }
   },
   {
@@ -171,6 +600,45 @@
    "clue": {
     "text": "Recording zero, loses heart",
     "enumeration": "6"
+   },
+   "solution": "NOTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Recording",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "loses heart",
+       "at": 16,
+       "note": "the heart is the centre, so the middle letter is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "zero",
+       "at": 10,
+       "gives": "NOTHING",
+       "note": "zero is nought, no amount at all"
+      },
+      {
+       "gives": "H"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The tape has picked up no sound at all, and someone despairs.",
+     "walkthrough": "'Recording' looks like a noun, a disc or tape, but it is a verb form here.",
+     "definitionFit": "Someone recording a fact is writing it down or making a mental record of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Recording"
+    }
    }
   },
   {
@@ -190,6 +658,58 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "LARGEHEARTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Generous",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 17,
+       "note": "takes means picks up, so what follows is added on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "student",
+       "at": 9,
+       "gives": "L",
+       "note": "L is the letter for a learner, shown on learner drivers' plates in Britain"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "for trip",
+         "at": 36,
+         "note": "a trip is a stumble or an outing, so the letters are sent off out of their places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Gareth Reade",
+         "at": 23
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A kind undergraduate brings a friend along on an outing.",
+     "walkthrough": "Gareth Reade is not a real person to be identified: the name is there only for its letters.",
+     "definitionFit": "Someone like this is kind and gives freely."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "trip"
+    }
    }
   },
   {
@@ -203,6 +723,70 @@
    "clue": {
     "text": "Ted is upset about some people in the branch",
     "enumeration": "10"
+   },
+   "solution": "DEPARTMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "branch",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 13,
+       "note": "about can mean surrounding, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 7,
+         "note": "upset means overturned, so in a down clue the letters are read upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Ted",
+         "at": 0,
+         "gives": "TED"
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "some",
+         "at": 19,
+         "gives": "PART",
+         "note": "some of a thing is a portion of it, not the whole"
+        },
+        {
+         "words": "people",
+         "at": 24,
+         "gives": "MEN",
+         "note": "an old general word for human beings, now usually male ones"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ted is unhappy with a few colleagues at the local office.",
+     "walkthrough": "'Upset about' looks like one phrase meaning unhappy with; split it, and each word gives its own instruction.",
+     "definitionFit": "It is a section of a large organisation, such as a government office or a big shop."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
    }
   },
   {
@@ -216,6 +800,41 @@
    "clue": {
     "text": "Used to be in power — evil type",
     "enumeration": "4"
+   },
+   "solution": "WERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Used to be",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "in tells you to look inside the words that follow for a run of letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "power — evil type",
+       "at": 14
+      }
+     ]
+    },
+    "spelling": "WE'RE",
+    "explanation": {
+     "surface": "A wicked sort of person once governed.",
+     "walkthrough": "'Used to be in power' looks like one phrase about a former ruler; cut it after 'be' and the grammar changes. The dash is only there to disguise the join.",
+     "definitionFit": "It is the past tense of the verb 'to be', in the form that goes with 'they'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "power"
+    }
    }
   },
   {
@@ -229,6 +848,36 @@
    "clue": {
     "text": "Majestic declaration of artist's model?",
     "enumeration": "8"
+   },
+   "solution": "IMPOSING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Majestic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IM POSING",
+     "parts": [
+      {
+       "words": "declaration of artist's model",
+       "at": 9,
+       "note": "what someone sitting for a painter might say to explain what they are doing, with the apostrophe dropped"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter's sitter makes a grand announcement.",
+     "walkthrough": "The model speaks in the first person: a short sentence saying what the job involves, run together as one word.",
+     "definitionFit": "Something majestic, such as a great palace, impresses by its size and grandeur."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "declaration"
+    }
    }
   },
   {
@@ -242,6 +891,41 @@
    "clue": {
     "text": "Girl left by the gateway",
     "enumeration": "9"
+   },
+   "solution": "SALLYPORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gateway",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Girl",
+       "at": 0,
+       "gives": "SALLY",
+       "note": "a girl's name, as in the friend When Harry Met"
+      },
+      {
+       "words": "left",
+       "at": 5,
+       "gives": "PORT",
+       "note": "the left side of a ship when you face forward"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman went out through the entrance.",
+     "walkthrough": "'Left' looks like the past tense of 'leave', but it is the sailor's word for a side.",
+     "definitionFit": "This is an opening in a castle wall through which defenders could rush out to attack."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
    }
   },
   {
@@ -261,6 +945,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LONGSHOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A Nicklaus drive",
+      "at": 0,
+      "meaning": "Jack Nicklaus was an American golfer famous for how far he hit the ball from the tee"
+     },
+     {
+      "text": "some remote chance",
+      "at": 21,
+      "meaning": "a possibility that is most unlikely to come off"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone wonders whether the great golfer might possibly take them for a drive.",
+     "walkthrough": "The drive is a golf stroke, not a car journey: Jack Nicklaus was known for his power from the tee.",
+     "definitionFit": "The golfer's powerful tee stroke travels a great distance, and an outsider with poor odds is a remote chance."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "drive"
+    }
    }
   },
   {
@@ -274,6 +983,40 @@
    "clue": {
     "text": "A new crop gathered in India",
     "enumeration": "8"
+   },
+   "solution": "CAWNPORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in India",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "gathered",
+       "at": 11,
+       "note": "gathered means collected together, so the letters are brought together in a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A new crop",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Farmers on the subcontinent bring in a fresh harvest.",
+     "walkthrough": "'New' often signals an anagram, but here it is part of the letters and 'gathered' does the signalling. The name is the old British spelling of Kanpur.",
+     "definitionFit": "It is the colonial name of Kanpur, a city on the Ganges in Uttar Pradesh."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gathered"
+    }
    }
   },
   {
@@ -287,6 +1030,30 @@
    "clue": {
     "text": "Row stroke?",
     "enumeration": "4"
+   },
+   "solution": "LINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Row",
+      "at": 0,
+      "meaning": "a number of people or things arranged one beside another"
+     },
+     {
+      "text": "stroke",
+      "at": 4,
+      "meaning": "a single mark made by a pen or pencil"
+     }
+    ],
+    "explanation": {
+     "surface": "It sounds like a question about how to pull an oar.",
+     "walkthrough": "Together the words suggest a boat, where the stroke is the rower who sets the pace. Neither word has anything to do with rowing here.",
+     "definitionFit": "A queue of people is a row, and one mark drawn with a pen is a stroke."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stroke"
+    }
    }
   },
   {
@@ -300,6 +1067,42 @@
    "clue": {
     "text": "Loud musical instruments of different sorts",
     "enumeration": "6"
+   },
+   "solution": "FLUTES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "different sorts",
+      "at": 28,
+      "note": "different sorts here means different sorts of musical instrument from the ones just built"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Loud",
+       "at": 0,
+       "gives": "F",
+       "note": "F is the musical abbreviation for forte, meaning loud"
+      },
+      {
+       "words": "musical instruments",
+       "at": 5,
+       "gives": "LUTES",
+       "note": "these are pear-shaped stringed instruments, plucked by minstrels"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A noisy collection of assorted instruments is being played.",
+     "walkthrough": "'Different sorts' leaves its noun unsaid: having built some stringed instruments, you arrive at another kind, from the woodwind section.",
+     "definitionFit": "These are woodwind instruments, so they are a different kind from the plucked stringed ones in the wordplay."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Loud"
+    }
    }
   },
   {
@@ -319,6 +1122,48 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "STRAIGHTPLAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "entertainment",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 5,
+       "note": "with means alongside, so the parts are joined side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Flat",
+       "at": 0,
+       "gives": "STRAIGHT",
+       "note": "flat means level or even, as a shelf should be when it is put up"
+      },
+      {
+       "words": "scope",
+       "at": 10,
+       "gives": "PLAY",
+       "note": "scope is freedom to move or act, as when you give a rope or an idea more of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An apartment has plenty of room for throwing parties.",
+     "walkthrough": "'Flat' looks like a British apartment, but it is an adjective here.",
+     "definitionFit": "It is a theatre production with spoken drama and no songs, unlike a musical."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Flat"
+    }
    }
   },
   {
@@ -332,6 +1177,35 @@
    "clue": {
     "text": "Aside from Macbeth, for example",
     "enumeration": "5"
+   },
+   "solution": "APART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Aside",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "A PART",
+     "parts": [
+      {
+       "words": "Macbeth, for example",
+       "at": 11,
+       "note": "Macbeth is an example of a role that an actor may be given"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Leaving out one Shakespeare play, someone is making a list.",
+     "walkthrough": "'Aside from' looks like 'except for', and Macbeth like the play; here he is the character.",
+     "definitionFit": "Both words mean 'to one side', as when you set something aside from the rest."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Macbeth"
+    }
    }
   },
   {
@@ -345,6 +1219,42 @@
    "clue": {
     "text": "Mount raises the stake",
     "enumeration": "4"
+   },
+   "solution": "ETNA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mount",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "raises",
+       "at": 6,
+       "note": "raises means lifts up, so in a down clue the letters are read upwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the stake",
+       "at": 13,
+       "gives": "ANTE",
+       "note": "the money a poker player puts in before the cards are dealt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gambler's horse has made the bet bigger.",
+     "walkthrough": "'Raises the stake' could make either word the answer, but the crossing letters settle that the volcano is wanted.",
+     "definitionFit": "It is the volcano on the island of Sicily."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mount"
+    }
    }
   },
   {
@@ -358,6 +1268,46 @@
    "clue": {
     "text": "Hears piano pieces of some spirit",
     "enumeration": "6"
+   },
+   "solution": "SERAPH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "some spirit",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "pieces",
+       "at": 12,
+       "note": "something in pieces has been broken up, so these letters are broken up and put together afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hears",
+       "at": 0
+      },
+      {
+       "words": "piano",
+       "at": 6,
+       "gives": "P",
+       "note": "P is the musical abbreviation for piano, meaning soft"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A listener enjoys keyboard music played with some liveliness.",
+     "walkthrough": "'Piano pieces' looks like music for the keyboard, but the two words do separate jobs.",
+     "definitionFit": "It is an angel of the highest order, and so a heavenly spirit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pieces"
+    }
    }
   },
   {
@@ -371,6 +1321,41 @@
    "clue": {
     "text": "Perhaps mails leaving stations?",
     "enumeration": "8"
+   },
+   "solution": "OUTPOSTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stations",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "leaving",
+       "at": 14,
+       "gives": "OUT",
+       "note": "someone leaving is on the way to the exit, no longer in"
+      },
+      {
+       "words": "Perhaps mails",
+       "at": 0,
+       "gives": "POSTS",
+       "note": "to mail a letter is to send it, and this is the usual British verb"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mail trains may be pulling away from the platforms.",
+     "walkthrough": "'Mails' and 'stations' suggest the railway, but these stations are military ones.",
+     "definitionFit": "Remote military stations or settlements, far from the main force, are called this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stations"
+    }
    }
   },
   {
@@ -384,6 +1369,58 @@
    "clue": {
     "text": "Laws of figures broken by the beginner",
     "enumeration": "8"
+   },
+   "solution": "STATUTES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Laws",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "broken by",
+       "at": 16,
+       "note": "something broken is split open, so one part interrupts another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "figures",
+       "at": 8,
+       "gives": "STATUES",
+       "note": "figures here are sculpted human forms in stone or bronze"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "beginner",
+         "at": 30,
+         "note": "a beginner is one who starts, so take the starting letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the",
+         "at": 26
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A novice at arithmetic has violated the rules of numbers.",
+     "walkthrough": "'Figures' looks like numbers, but they are works of sculpture. 'The beginner' looks like a novice.",
+     "definitionFit": "These are laws written down and passed by a parliament."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "figures"
+    }
    }
   },
   {
@@ -397,6 +1434,53 @@
    "clue": {
     "text": "Governor is given some since retiring",
     "enumeration": "6"
+   },
+   "solution": "SATRAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Governor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "retiring",
+       "at": 29,
+       "note": "retiring means withdrawing or going back, so what it applies to is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "some",
+         "at": 18,
+         "gives": "PART",
+         "note": "some of a thing is a portion of it, not the whole"
+        },
+        {
+         "words": "since",
+         "at": 23,
+         "gives": "AS",
+         "note": "since can mean because, a sense shared with this shorter word"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A state official has received gifts after leaving office.",
+     "walkthrough": "The word is historical, so think of ancient Persia rather than an American state.",
+     "definitionFit": "This was the ruler of a province in the ancient Persian empire."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "retiring"
+    }
    }
   }
  ]
