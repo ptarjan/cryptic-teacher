@@ -18,7 +18,6 @@ with tempfile.TemporaryDirectory() as home:
         conn.execute("INSERT INTO meta VALUES('s', 0)")
     conn.close()
 
-
     def kept():
         held_patterns.refresh("s")
         grids, _, age = held_patterns.read("s")
