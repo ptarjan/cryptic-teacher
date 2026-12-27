@@ -1,0 +1,95 @@
+# Temporary: every page built by the commit before and by this one, byte for byte. Removed before landing.
+name: Compare page bytes
+on:
+  push:
+    branches: [claude/cloud-worker-m7l09d]
+permissions:
+  contents: read
+env:
+  BASE: "9d2cd642bae6d35901e721ebafebbac632e612c3"
+jobs:
+  bytes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v5
+      - run: git fetch -q --depth 1 origin "$BASE"
+      - uses: ./.github/actions/setup
+        with:
+          node-version: "24"
+          pip: numpy pillow pypdf opencv-python-headless setproctitle pyyaml
+      - uses: ./.github/actions/corpus-index
+      - uses: actions/cache/restore@v5
+        with:
+          path: og
+          key: og-all-${{ github.sha }}
+          restore-keys: og-all-
+      - name: Build with each commit and compare
+        run: |
+          set -euo pipefail
+          t=$RUNNER_TEMP
+          python3 tools/build_abbreviations.py
+          echo "cards on disk: $(find og -name '*.png' 2>/dev/null | wc -l)"
+          list() { git ls-files -o -z | { grep -zvE '__pycache__|^\.page-c|\.pickle|\.sqlite' || true; } | sort -z; }
+          list > "$t/had"
+          cat > "$t/fixed.py" <<'P'
+          import sys; sys.path.insert(0, "tools")
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+          import build_seo_pages as B
+          at = datetime(2026, 12, 27, 12, 0, tzinfo=ZoneInfo("Europe/London"))
+          open(sys.argv[1], "w").write(B.progress_page(B.index_json(), now=at))
+          P
+          one() {  # one <name>: a cold build of the tree as it stands, its hashes and its plain pages
+            rm -f .page-cache.pickle
+            /usr/bin/time -v python3 tools/build_seo_pages.py > "$t/$1.log" 2>&1 || { tail -50 "$t/$1.log"; exit 1; }
+            grep -E 'page\(s\)|rendered|Maximum|Elapsed' "$t/$1.log"
+            python3 "$t/fixed.py" "$t/$1.progress"
+            { list | xargs -0 sha256sum; sha256sum index.html; } > "$t/$1.sha"
+            list | comm -z -13 "$t/had" - > "$t/$1.made"
+            mkdir -p "$t/$1"
+            { grep -zvE '^puzzles/[^/]+/index.html$' "$t/$1.made" || true; } | xargs -0 cp --parents -t "$t/$1"
+            cp index.html "$t/$1/"
+          }
+          export LC_ALL=C.UTF-8
+          git rm -q --cached tools/page_build.py tools/page_charts.py tools/page_learn.py
+          rm tools/page_build.py tools/page_charts.py tools/page_learn.py
+          git checkout -q "$BASE" -- tools
+          echo "tools/ against the commit before: [$(git diff --stat "$BASE" -- tools | tail -1)]"
+          one before
+          xargs -0 rm < "$t/before.made"
+          git checkout -q "$GITHUB_SHA" -- tools
+          echo "tools/ against this commit: [$(git diff --stat "$GITHUB_SHA" -- tools | tail -1)]"
+          one after
+          python3 - "$t" <<'P'
+          import collections, json, sys
+          t = sys.argv[1]
+          def read(n):
+              return {l[66:].rstrip("\n"): l[:64] for l in open(f"{t}/{n}.sha")}
+          a, b = read("before"), read("after")
+          made = {n: {p for p in open(f"{t}/{n}.made").read().split("\0") if p} for n in ("before", "after")}
+          print("files made: before", len(made["before"]), "after", len(made["after"]))
+          rows = {p["id"]: p["series"] for p in json.load(open("puzzles/index.json"))["puzzles"]}
+          ids = [p.split("/")[1] for p in made["after"]
+                 if p.count("/") == 2 and p.startswith("puzzles/") and p.endswith("/index.html") and p.split("/")[1] in rows]
+          by = collections.Counter(rows[i] for i in ids)
+          print("puzzle pages compared:", len(ids), "of", len(rows), "over", len(by), "series; fewest", by.most_common()[-3:])
+          print("series with no page:", sorted(set(rows.values()) - set(by)))
+          print("other files made:", len(made["after"]) - len(ids))
+          diff = sorted(p for p in a.keys() | b.keys() if a.get(p) != b.get(p))
+          print("files that differ:", len(diff), diff[:20])
+          open(f"{t}/diff", "w").write("".join(p + "\n" for p in diff))
+          P
+          cmp "$t/before.progress" "$t/after.progress"
+          echo "/progress/ at one fixed time: equal, $(wc -c < "$t/after.progress") bytes"
+          diff -r "$t/before" "$t/after" > "$t/plain.diff" || true
+          cut -c1-600 "$t/plain.diff" | grep -oE '^(diff|Only).*|As of [0-9:]+ on [^.]*' || true
+          echo "--- a second build, every page from the store"
+          python3 tools/build_seo_pages.py --reuse-first > "$t/again.log" 2>&1 || { tail -50 "$t/again.log"; exit 1; }
+          grep -E 'page\(s\)|reused' "$t/again.log"
+          { list | xargs -0 sha256sum; sha256sum index.html; } > "$t/again.sha"
+          diff "$t/after.sha" "$t/again.sha" || true
+          if grep -vx 'progress/index.html' "$t/diff"; then echo "pages differ"; exit 1; fi
