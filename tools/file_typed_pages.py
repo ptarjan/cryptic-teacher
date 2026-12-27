@@ -679,8 +679,9 @@ def misprint_proven(told, clues):
     clue's, and fills the light, which it could not if a bar cut the light short or let it run on; "crossings", {light:
     answer}, are lights whose own answers fill them and share its letters, two of them or one in a half-turn grid (a
     guess that fills a light is easily had: BUXUS for No 984's "Box tree (4)", on a page that leaves out a bar); every
-    other count fills its light, or its linked lights together; and the grid is half-turn symmetric, or no light is
-    without a count."""
+    other count fills its light, or its linked lights together; no light of two squares is without a clue, as two single
+    squares are once the bar between them is missed; and the grid is half-turn symmetric, or no light is without a
+    count."""
     import reconstruct_grid as rg
     proof, rows = told["misprint"], told.get("rows") or []
     if missing := sorted((MISPRINT_PROOF | {"rows"}) - set(proof) - ({"rows"} if rows else set())):
@@ -700,6 +701,9 @@ def misprint_proven(told, clues):
         return None, f"the clue typed for {light} does not print {printed!r}"
     if extra := sorted(set(clues) - set(lit)):
         return None, f"clues on no light: {extra}"
+    clued = set(clues) | {g for clue in clues.values() for g in clue.get("group") or ()}
+    if short := sorted(k for k, cells in lit.items() if len(cells) == 2 and k not in clued):
+        return None, f"runs of two with no clue, where a bar may be missing: {short}"
     wrong, uncounted = [], set(lit)
     for k, clue in clues.items():
         group = list(dict.fromkeys([k, *(clue.get("group") or ())]))

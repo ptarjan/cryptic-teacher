@@ -703,6 +703,10 @@ def test_a_half_turned_grid_may_leave_a_light_uncounted():
     assert typed.half_turned(["#...", "....", "...#"]) and not typed.half_turned(["#...", "....", "...."])
     clues, told = misprinted(["....", "....", "...."])
     assert typed.misprint_proven(told, {**clues, "2-down": {"text": "x"}}) == ({"1-across": 4}, None)
+    clues, told = misprinted(["....", "bbbb", "...."])
+    assert typed.misprint_proven(told, clues)[0] is None  # no crossing fills a light of two with its letter here
+    del clues["2-down"]
+    assert "with no clue" in typed.misprint_proven(told, clues)[1]
 
 
 def test_a_told_grids_open_runs_number_no_light():
