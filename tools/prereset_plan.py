@@ -2347,8 +2347,49 @@ def clues_only_rows(filed=(), cache_path=None, index=None):
     if index is None:
         return rows
     import clues_only
-    held = ((r, clues_only.read(r["id"], held_dir())) for r in rows)
-    return [r for r, record in held if record and not clues_only.copy_of(record, index)]
+    held = [(r, record) for r in rows if (record := clues_only.read(r["id"], held_dir()))]
+    copies = held_copies([record for _, record in held], index)
+    return [r for r, _ in held if r["id"] not in copies]
+
+
+def held_copies(records, index, path=None):
+    """The ids of the clues-only `records` whose clues are a held puzzle's (clues_only.copy_of). A copy found is kept
+    in ~/.cache with the content of both sides, and stands without a lookup while neither has changed: about 1,000 of
+    the 1,100 records are copies, each one's clues ~30 random reads of the clue store, and a plan asks three times
+    over. A record that is no copy is looked up every time, as a puzzle filed since may be its original."""
+    import clue_index
+    import clues_only
+    content = getattr(index, "content", None)
+    if content is None:   # an index in memory: no reads to save
+        return {r["id"] for r in records if clues_only.copy_of(r, index)}
+    key = hashlib.sha256(str(held_dir()).encode()).hexdigest()[:12]
+    path = Path(path or Path.home() / ".cache" / f"ct-held-copies-{key}.json")
+    code = hashlib.sha1(b"".join(Path(m.__file__).read_bytes() for m in (clue_index, clues_only))).hexdigest()
+    try:
+        saved = json.loads(path.read_text(encoding="utf-8"))
+        saved = saved["copies"] if saved["code"] == code else {}
+    except (OSError, ValueError, KeyError, TypeError):
+        saved = {}
+    out, kept = set(), {}
+    for record in records:
+        pid = record["id"]
+        sha = hashlib.sha1(json.dumps(record, sort_keys=True).encode()).hexdigest()
+        was = saved.get(pid)
+        if not (was and was[0] == sha and was[2] and content(was[1]) == was[2]):
+            hit = clues_only.copy_of(record, index)
+            was = hit and [sha, hit[0], content(hit[0])]
+        if was:
+            out.add(pid)
+            kept[pid] = was
+    if kept != saved:
+        try:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            tmp = path.with_suffix(f".{os.getpid()}.tmp")
+            tmp.write_text(json.dumps({"code": code, "copies": kept}), encoding="utf-8")
+            tmp.replace(path)
+        except OSError:
+            pass   # the next plan looks them up again
+    return out
 
 
 def clues_only_rows_of(ids):
