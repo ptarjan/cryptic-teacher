@@ -67,7 +67,8 @@ PLANS = {
                       "The likely pages are tried next."),
     "grid": _plan("reread", "grid", "fix", SITE),
     "blog": _plan("reread", "grid", "fix", SITE, "A solvers\u2019 blog has the clues, but no grid that fits them yet."),
-    "reprint": _plan("reread", "badread", "fix", SCANS, "Another paper reprinted it. That page had gaps and is read again."),
+    # Every Trove bucket: the Canberra Times series' own unread pages.
+    "reprint": _plan("reread", "badread", "fix", SCANS, "The Canberra Times\u2019 own page had gaps and is read again."),
     "canberra": _plan("reread", "badread", "fix", SCANS, "Being reread from the Canberra Times, which reprinted it."),
     "own-page": _plan("reread", "badread", "fix", SITE, "On the paper\u2019s own page, clues and grid do not agree yet."),
     "found": _plan("reread", "download", "running", SITE, "A free copy was found. It is being added."),
