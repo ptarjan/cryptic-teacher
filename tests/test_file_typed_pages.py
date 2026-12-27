@@ -175,6 +175,13 @@ def test_a_listener_loses_no_typed_clue_and_leaves_no_light_unread():
     assert "2-down" in listener(Fgl(lambda c: {k: v for k, v in c.items() if k != "2-down"}))[2]
 
 
+def test_a_clue_that_is_only_figures_is_its_words():
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp, "listener-7.txt")
+        path.write_text("A 1 (6,3,1,5) (5,6,4,2)\nA 8 (1,2,4,3)\nD 9 Some right? (4)\nD 10 (5)\n")
+        assert typed.figure_clues(path) == {"1-across": ("(6,3,1,5) (5,6,4,2)", None), "8-across": ("(1,2,4,3)", None)}
+
+
 def test_a_linked_clue_keeps_the_group_our_reading_names():
     own = {"9-across": {"text": "Two lights", "group": ["9-across", "12-across"]}, "12-across": {"text": "See 9"}}
     got = typed.listener_reading({"clues": own}, {"9-across": ("Two lights.", None)}, set())["clues"]

@@ -58,6 +58,20 @@ def readers_of(folder):
     return dict(out)
 
 
+#: A Listener clue that is nothing but figures in brackets ("8 (1,2,4,3)", "1 (6,3,1,5) (5,6,4,2)": No 3037's dice
+#: throws). typed_clues takes the last bracket for the count and leaves no words.
+FIGURES_ONLY = re.compile(r"^([AD])\s*(\d{1,2})[.\s]\s*((?:\(\s*\d[\d\s,.\-]*[,\-][\d\s,.\-]*\)\s*)+)$")
+
+
+def figure_clues(path):
+    """{light: (text, None)} of the lines of a reader's file whose whole clue is bracketed figures."""
+    out = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if m := FIGURES_ONLY.match(line.strip()):
+            out[f"{int(m.group(2))}-{'across' if m.group(1) == 'A' else 'down'}"] = " ".join(m.group(3).split()), None
+    return out
+
+
 def same_words(a, b):
     """Whether two readings of a clue hold the same words: accents, case, punctuation and a hyphen's joining apart."""
     from puzzle_io import clue_words
@@ -358,7 +372,7 @@ def listener_reading(reading, clues, alike):
             for tail in mine["group"][1:]:
                 if tail not in clues and re.match(r"see\b", (own.get(tail) or {}).get("text") or "", re.IGNORECASE):
                     laid[tail] = own[tail]
-    return {**{k: v for k, v in reading.items() if k not in ("alternatives", "preamble")}, "clues": laid}
+    return {**{k: v for k, v in reading.items() if k not in ("alternatives", "preamble")}, "clues": laid, "typed": True}
 
 
 # ------------------------------------------------------------ the lights a Listener prints no clue for
@@ -524,7 +538,7 @@ def main(argv=None):
             if why:
                 row.setdefault("readers", {})[name] = why
             else:
-                readings[name] = clues
+                readings[name] = {**clues, **(figure_clues(folder / f"{pid}.txt") if row["series"] == "listener" else {})}
         if not readings:
             row["result"] = f"held: no whole reading: {row.get('readers')}"
             return None
