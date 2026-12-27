@@ -94,6 +94,12 @@ check("not once read with its current files", [],
       g.fresh_unread({rel: {"inputs": "x", "filesHash": fa.input_hash(d)}}, now))
 check("again once its files change", [rel], g.fresh_unread({rel: {"inputs": "x", "filesHash": "old"}}, now))
 check("one laid out before FRESH is the full pass's", [], g.fresh_unread({}, now + g.FRESH + 1))
+# It reads the manifest's end alone, back to the first row older than asked, whatever block a row is cut by.
+_rows = g.media_manifest.rows(g.EDITIONS)
+for _block in (7, 100, 1 << 18):
+    check(f"media_manifest.since, in blocks of {_block}", ([r for r in _rows if r["at"] >= now], []),
+          (g.media_manifest.since(g.EDITIONS, now, _block), g.media_manifest.since(g.EDITIONS, now + 1e6, _block)))
+check("since: every row when all are new enough", _rows, g.media_manifest.since(g.EDITIONS, 0, 50))
 def _no_ledger():
     raise AssertionError("fresh_unread read the ledger with no fresh edition")
 _real_ledger, g.archive_coverage.ledger = g.archive_coverage.ledger, _no_ledger

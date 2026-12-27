@@ -6,6 +6,10 @@
 # generated file, so nothing is rebuilt. Arguments pass through.
 # shellcheck disable=SC2034  # read by the sourced nightly_worktree.sh
 CT_GENERATED=none
+# The tick reads tools/ and the filed Times puzzles' dates, no other puzzle: a whole tree was reset, and its 97k
+# puzzles shared with the main checkout again (95 s), out of the tick's own time.
+# shellcheck disable=SC2034  # read by the sourced nightly_worktree.sh
+CT_SPARSE="tools puzzles/times"
 # Most minutes have nothing to do (tools/gale_idle.py): stop before the
 # worktree setup, ~20 processes and a reset of the whole tree. A full tick
 # still runs every 15 minutes, which is what brings a pushed fix here.

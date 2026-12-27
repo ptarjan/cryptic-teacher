@@ -1418,6 +1418,7 @@ def export_mephisto(changed=None, cache=CACHE, out=None):
     text = json.dumps({"entries": [rows[k] for k in sorted(rows)]}, indent=1, sort_keys=True) + "\n"
     try:
         if out.read_text() == text:
+            os.utime(out)  # current as of now: left old, publish_mephisto rebuilt it from the 48 MB index every tick
             return False
     except OSError:
         pass

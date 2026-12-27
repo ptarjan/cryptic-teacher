@@ -1025,8 +1025,8 @@ def fresh_unread(rows=None, now=None, laid=None):
     last FRESH seconds whose files the ledger holds no reading of. Read off
     the EDITIONS manifest; the ledger is read only when one is that fresh."""
     now = time.time() if now is None else now
-    if laid is None:
-        laid = editions()
+    if laid is None:  # the end of the manifest, not its 21 MB
+        laid = {r["edition"]: r for r in media_manifest.since(EDITIONS, now - FRESH)}
     fresh = {e: r for e, r in laid.items()
              if now - r["at"] <= FRESH and re.fullmatch(ITEM.format(r"\d+"), e.split("/")[0])}
     if not fresh:
@@ -1175,7 +1175,7 @@ def checklist(rows=None, laid=None, docs=None, ledger=None, log=SET_ASIDE,
 
     staged = [day for day, _ in rows if day in matches]
     left = len(rows) - len(staged) - len(gone - set(staged))
-    got = sorted(load(fetched, {}).items(), key=lambda kv: kv[1].get("at", ""), reverse=True)
+    got = sorted(gale_docs.read_log(fetched)[0].items(), key=lambda kv: kv[1].get("at", ""), reverse=True)
     today = sum(v.get("at", "").startswith(now.date().isoformat()) for _, v in got)
     kept = load(limits, {})
     refusals, recoveries = kept.get("refusals", []), kept.get("recoveries", [])

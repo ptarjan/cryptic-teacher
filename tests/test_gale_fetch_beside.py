@@ -263,4 +263,10 @@ gf.REQUESTS = tmp / "requests.txt"
 gf.REQUESTS.write_text("!TGRH/page-14/1931-05-08 TGRH/page-x/1931-05-08")
 assert gf.requested_rows() == gf.urgent_rows() == [("TGRH", day, "page-14")]
 assert gf.want("TGRH", day, {}, set(), kind="page-14") == [("TGRH", day, None, None, False, "page-14")]
+# 8. The Mephisto export, unchanged, is marked current, so the next tick does not read the whole index again.
+index, export = tmp / "docs.json", tmp / "mephisto.json"
+index.write_text(json.dumps({"STHA/mephisto/1961-01-01": {"kind": "mephisto", "doc": "M1"}}))
+assert gale_docs.export_mephisto(cache=index, out=export)
+os.utime(export, (1, 1))
+assert not gale_docs.export_mephisto(cache=index, out=export) and export.stat().st_mtime > 1
 print("ok")

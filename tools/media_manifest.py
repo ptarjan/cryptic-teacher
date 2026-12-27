@@ -428,6 +428,38 @@ def _lines(f):
                 yield json.loads(ln)
 
 
+def since(name, at, block=1 << 18):
+    """The rows appended to manifest `name` at `at` or later, oldest first, read from its end back to the first older
+    row: for a job that asks every few minutes. [] when it was never built."""
+    try:
+        f = path(name).open("rb")
+    except FileNotFoundError:
+        return []
+    with f:
+        start, held = f.seek(0, os.SEEK_END), b""
+        while start:
+            step = min(block, start)
+            start -= step
+            f.seek(start)
+            held = f.read(step) + held
+            lines = held.split(b"\n")
+            out = []
+            for line in reversed(lines[1:] if start else lines):  # the first may be cut
+                line = line.strip(b"\0 \r")
+                if not line:
+                    continue
+                try:
+                    row = json.loads(line)
+                except ValueError:
+                    continue
+                if row.get("at", 0) < at:
+                    return out[::-1]
+                out.append(row)
+            if not start:
+                return out[::-1]
+    return []
+
+
 def latest(name, key):
     """{row[key]: its last row} of manifest `name`."""
     return {r[key]: r for r in rows(name)}
