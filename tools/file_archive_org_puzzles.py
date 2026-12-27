@@ -10408,6 +10408,13 @@ def _filed_number(d, found, hit):
         moved = weekly_prior_week_number(n, day, held)
         run_fixed = moved is not None
         n = moved or n
+    # PAGE_HOLDS_NEXT: a Sunday Times title one under the only number this very page is filed under is the solution heading
+    # over last week's grid, and the page keeps its number (same_scan lets no other file). 57c0c6b097f took that heading for
+    # 12 titles of 1977-78; their files are put back, the rows' stored titles still read one low and a reread refused each.
+    if paper is GALE_SUNDAY_TIMES and not vouched \
+            and [p["leaf"] for p in found.get("puzzles") or () if "fromSolutions" not in p].count(hit["leaf"]) < 2 \
+            and list(held_scans(filing_series(paper)).get((page_url(d, found, hit["leaf"]), day.isoformat()), ())) == [n + 1]:
+        n, run_fixed = n + 1, True
     # TITLE_DAY: a vouched title no filed puzzle holds files under the one issue day its filed neighbours either side leave it,
     # not the edition's date (the swapped 1935 directories), when no filed puzzle holds that day.
     if vouched and n == hit["number"] and n not in held:
