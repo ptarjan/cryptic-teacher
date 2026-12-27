@@ -12,12 +12,12 @@ from pathlib import Path
 import _path  # puts tools/ on sys.path
 import annotate_check as AC
 import puzzle_paths
-import fetch_puzzle as fp
+import puzzle_io
 from _check import indented as check, fails
 from _draft import step
 
 path = puzzle_paths.find("quiptic-619")
-puzzle = fp.read_puzzle_file(path)
+puzzle = puzzle_io.read_puzzle_file(path)
 e0, e1 = puzzle["entries"][0], puzzle["entries"][1]
 id0, id1 = AC.entry_id(e0), AC.entry_id(e1)
 shown = e0["clue"]["text"]

@@ -17,7 +17,7 @@ A clue in solutions.reopened left blank is not a loss either: its model
 answer was sent back and solved a second time, and neither run found a parse
 (tools/reopen_answers.py, once per entry). The validator ships it answers-only
 on purpose, so it is printed and does not fail the check. So is a withheld
-clue (fetch_puzzle.withheld_clues): the run said which clue it could not
+clue (puzzle_io.withheld_clues): the run said which clue it could not
 annotate honestly and why, and shipped the rest round it.
 
 Only ONE of the three ways to come up short is a failure. A clue the model could
@@ -36,8 +36,9 @@ forgets to pass its own ids still gets checked on what it wrote.
 import subprocess
 import sys
 
-import fetch_puzzle
-from fetch_puzzle import ROOT, has_words, read_puzzle_view, resolve_puzzle, withheld_clues
+import puzzle_io
+from fetch_puzzle import ROOT, resolve_puzzle
+from puzzle_io import has_words, read_puzzle_view, withheld_clues
 
 
 def changed_puzzles():
@@ -57,8 +58,8 @@ def main(argv):
         if not path.exists():
             continue
         puzzle = read_puzzle_view(path)
-        missing = fetch_puzzle.unannotated(puzzle, every=True)
-        total = len(fetch_puzzle.clues_by_id(puzzle))
+        missing = puzzle_io.unannotated(puzzle, every=True)
+        total = len(puzzle_io.clues_by_id(puzzle))
         # A file with nothing in it was never attempted — that is the backlog,
         # not a loss. A file with SOME annotations is a run that tried and came
         # up short, and that is the case worth waking someone for.

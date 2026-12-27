@@ -30,6 +30,8 @@ def count(pattern, path, flags=0):
 
 PROG = r'''import copy
 import annotate_check as AC
+import puzzle_io
+import source_rows
 import validate_annotations as V
 from _draft import step
 
@@ -145,7 +147,7 @@ import fetch_puzzle
 import puzzle_paths
 from groups import entry_id
 committed = puzzle_paths.find("sundaytimes-5067")
-held = fetch_puzzle.read_puzzle_file(committed)
+held = puzzle_io.read_puzzle_file(committed)
 lead = next(e for e in held["entries"] if e.get("annotation"))
 reworded, retyped = copy.deepcopy(held), copy.deepcopy(held)
 next(e for e in reworded["entries"] if entry_id(e) == entry_id(lead))["clue"]["text"] = "Invented " + lead["clue"]["text"]
@@ -159,7 +161,7 @@ say("retyped_clue_passes", not errs)
 # A correction filed in SOURCE_CLUE_WRONG lands with its annotation in one run;
 # any other rewording of that light still fails.
 key = (held["id"], entry_id(lead))
-fetch_puzzle.SOURCE_CLUE_WRONG[key] = (lead["clue"]["text"], "Invented " + lead["clue"]["text"], "test")
+source_rows.SOURCE_CLUE_WRONG[key] = (lead["clue"]["text"], "Invented " + lead["clue"]["text"], "test")
 errs = []
 V.check_clue_unchanged(reworded, committed, errs)
 say("filed_correction_passes_annotated", not errs)
@@ -177,14 +179,14 @@ V.check_clue_unchanged(ocr_held, committed, errs)
 say("ocr_rewording_filed_fails", len(errs) == 1 and "OCR" in errs[0])
 text = lead["clue"]["text"]
 misread = text[:-1] + ("x" if text[-1] != "x" else "y")
-fetch_puzzle.SOURCE_CLUE_WRONG[key] = (text, misread, "OCR misread: test")
+source_rows.SOURCE_CLUE_WRONG[key] = (text, misread, "OCR misread: test")
 ocr_fixed = copy.deepcopy(held)
 ocr_fixed["source"]["retrievedFrom"] = "newspaper"
 next(e for e in ocr_fixed["entries"] if entry_id(e) == entry_id(lead))["clue"]["text"] = misread
 errs = []
 V.check_clue_unchanged(ocr_fixed, committed, errs)
 say("ocr_misread_filed_passes", not errs)
-del fetch_puzzle.SOURCE_CLUE_WRONG[key]
+del source_rows.SOURCE_CLUE_WRONG[key]
 
 # features: absent warns (and counts against the ratchet), present is quiet.
 w = []

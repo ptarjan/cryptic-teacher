@@ -7,6 +7,7 @@ from pathlib import Path
 
 import _path  # puts tools/ on sys.path
 import coverage_plans
+import pile_notes
 import pile_track as pt
 
 assert _path
@@ -47,6 +48,14 @@ with tempfile.TemporaryDirectory() as d:
     pt.EDITIONS = Path(d) / "editions"
     pt.EDITIONS.write_text("".join(json.dumps({"edition": e, "at": T}) + "\n" for e in ("NationScans1950/1950-02-04", "Other1/x")))
     assert pt.edition_events({}) == [{"at": T, "paper": "nation", "key": "1950-02-04", "action": "download"}]
+    # A tool's own note lands on the pile it names, and is dropped where no tracker keeps a folder.
+    pile_notes.STORE, pile_notes.NOTES = Path(d) / "store", Path(d) / "store" / "notes"
+    assert not pile_notes.add("azed", "copy")
+    pile_notes.STORE.mkdir()
+    assert pile_notes.add("azed", "copy", key=None)
+    pt.NOTES = pile_notes.NOTES
+    (ev,) = pt.noted_events({})
+    assert (ev["paper"], ev["pile"], ev["action"], ev["noted"]) == ("azed", "copy", "read", True), ev
     # The desktop's days: every file is read on from where it was, and its queue says what waits.
     pt.FEED = Path(d) / "feed"
     assert pt.feed_events({}) == []

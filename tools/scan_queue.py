@@ -457,13 +457,14 @@ def keep_held_text(puzzle, held):
     - a light whose tools/data/source_clue_wrong row prints the text the file holds: the
       row names the print, and a reading of the same print that differs from it is one
       more misreading, whatever the served text the row recorded opened with
-      (fetch_puzzle.source_clue re-applies a row only to a text that opens as that did);
+      (source_rows.source_clue re-applies a row only to a text that opens as that did);
     - a light whose reading is the held text with heading words around it
       (heading_leftover), or less the cross-reference number it opens on
       (lost_reference).
     Only a light at the same place and length: a refile that moved the grid brings
     other clues under the same numbers."""
-    import fetch_puzzle
+    import source_rows
+    import puzzle_io
     from groups import entry_id
     was = {entry_id(e): e for e in (held or {}).get("entries") or ()
            if isinstance(e, dict) and "number" in e and "direction" in e}
@@ -479,8 +480,8 @@ def keep_held_text(puzzle, held):
         ht, nt = hc.get("text"), nc.get("text")
         if not isinstance(ht, str) or not isinstance(nt, str) or not ht.strip() or ht == nt:
             continue
-        printed = fetch_puzzle.corrected_clue(puzzle.get("id"), lid)
-        if not (printed and fetch_puzzle.clue_words(printed) == fetch_puzzle.clue_words(ht)) \
+        printed = source_rows.corrected_clue(puzzle.get("id"), lid)
+        if not (printed and puzzle_io.clue_words(printed) == puzzle_io.clue_words(ht)) \
                 and not heading_leftover(ht, nt) and not lost_reference(ht, nt):
             continue
         clue = {**nc, "text": ht}
@@ -549,17 +550,18 @@ def gate_flaws(puzzle, generator):
     import copy
     import tempfile
 
-    import fetch_puzzle
+    import puzzle_write
+    import source_rows
     import puzzle_integrity
     import repair_fetched
     flaws = bled_lights(puzzle)
-    puzzle = fetch_puzzle.blank_lights(copy.deepcopy(puzzle), set(flaws))
+    puzzle = source_rows.blank_lights(copy.deepcopy(puzzle), set(flaws))
     puzzle, _ = repair_fetched.mechanical(puzzle, generator)
     printed_dropped(puzzle)
     with tempfile.TemporaryDirectory() as d:
         while True:
             try:
-                fetch_puzzle.write_puzzle_file(Path(d) / f"{puzzle['id']}.json", copy.deepcopy(puzzle), generator=generator,
+                puzzle_write.write_puzzle_file(Path(d) / f"{puzzle['id']}.json", copy.deepcopy(puzzle), generator=generator,
                                                dry_run=True)
                 return flaws, None
             except puzzle_integrity.RefusedWrite as e:
@@ -567,7 +569,7 @@ def gate_flaws(puzzle, generator):
                 if not more:
                     return flaws, str(e)
                 flaws.update(more)
-                puzzle = fetch_puzzle.blank_lights(puzzle, set(more))
+                puzzle = source_rows.blank_lights(puzzle, set(more))
 
 
 def file_puzzle(write_puzzle_file, generator, path, puzzle, verdict, blank_flawed=False):
@@ -599,8 +601,8 @@ def file_puzzle(write_puzzle_file, generator, path, puzzle, verdict, blank_flawe
         if not blank_flawed or bled.keys() & held_words(path):
             verdict["refusedWrite"] = f"refusing to write {puzzle.get('id')}: " + "; ".join(f"{k} {v}" for k, v in bled.items())
             return False
-        import fetch_puzzle
-        puzzle = fetch_puzzle.blank_lights(puzzle, set(bled))
+        import source_rows
+        puzzle = source_rows.blank_lights(puzzle, set(bled))
         blanked.update(bled_why)
     # What the sweep (tools/repair_fetched.py) would mend in this reading is
     # mended as it is filed, so a re-read never costs a second pass.
@@ -624,8 +626,8 @@ def file_puzzle(write_puzzle_file, generator, path, puzzle, verdict, blank_flawe
                         if lid not in blanked and lid not in held_words(path)}
                 if not blank_flawed or not more:
                     raise
-                import fetch_puzzle
-                puzzle = fetch_puzzle.blank_lights(puzzle, set(more))
+                import source_rows
+                puzzle = source_rows.blank_lights(puzzle, set(more))
                 blanked.update(more)
     except puzzle_integrity.RefusedWrite as e:
         verdict["refusedWrite"] = str(e)

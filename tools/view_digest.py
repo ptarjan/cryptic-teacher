@@ -1,6 +1,6 @@
 """A digest of each puzzle's view, so a row that reads the view is keyed on what the view says.
 
-    digests(paths)   # {path: 20 hex digits}: sha1 of fetch_puzzle.read_puzzle_view(path), canonical JSON
+    digests(paths)   # {path: 20 hex digits}: sha1 of puzzle_io.read_puzzle_view(path), canonical JSON
 
 The index, difficulty and card rows (row_cache.VIEWED) read each puzzle through
 annotation.view_puzzle, which reaches the whole hint evaluator (wordplay.py, ~100
@@ -21,7 +21,7 @@ JSON is dumped with sorted keys: a dict's insertion order and the hash seed do n
 import hashlib
 import json
 
-import fetch_puzzle
+import puzzle_io
 import puzzle_paths
 import row_cache
 import style_profile
@@ -34,7 +34,7 @@ def digest_of(view):
 
 
 def digest_row(path):
-    return digest_of(fetch_puzzle.read_puzzle_view(path))
+    return digest_of(puzzle_io.read_puzzle_view(path))
 
 
 def digest_deps(path, row):

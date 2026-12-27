@@ -3,7 +3,7 @@
 Sources serve the same apostrophe as ' or ’, and OCR reads one as `, so a
 corpus that kept what each source served would hold one clue three ways and
 compare them as three clues. Every puzzle file therefore stores ' and " only:
-fetch_puzzle.write_puzzle_file straightens every write through straighten(),
+puzzle_write.write_puzzle_file straightens every write through straighten(),
 puzzle_integrity's CURLY check refuses anything else, and app.js turns them
 back into ‘ ’ “ ” when it shows a clue (quotes.js). The static pages and the
 social cards curl with curl() here, which has quotes.js's rules; test_quotes.js
@@ -236,7 +236,7 @@ def curly(puzzle):
 def main(argv):
     import json_merge
     import puzzle_paths
-    from fetch_puzzle import read_puzzle_file
+    from puzzle_io import read_puzzle_file
     paths = [Path(a) for a in argv] or puzzle_paths.puzzle_files()
     files = chars = 0
     for path in paths:

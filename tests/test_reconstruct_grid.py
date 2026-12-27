@@ -81,7 +81,8 @@ def series_size_groups(paths):
 
 def group0():
     import reconstruct_grid as R
-    from fetch_puzzle import read_puzzle_file, resolve_puzzle
+    from fetch_puzzle import resolve_puzzle
+    from puzzle_io import read_puzzle_file
 
     # Forwards first. If scanning a grid row-major did not reproduce the numbers
     # the publisher printed, nothing downstream of it could mean anything.
@@ -162,7 +163,8 @@ def group0():
 def group1():
     import os
     import reconstruct_grid as R
-    from fetch_puzzle import read_puzzle_file, puzzle_files
+    from fetch_puzzle import puzzle_files
+    from puzzle_io import read_puzzle_file
 
     total = sym = min1_row = min2_row = min1_col = min2_col = gap_row = gap_col = 0
     thin = short = 0
@@ -279,7 +281,8 @@ if len(sys.argv) > 1 and sys.argv[1] == "2":  # module level: its worker pool pi
 
     import _solved  # CI keeps each search's answer by the solver's code and its arguments
     import reconstruct_grid as R
-    from fetch_puzzle import read_puzzle_file, puzzle_files
+    from fetch_puzzle import puzzle_files
+    from puzzle_io import read_puzzle_file
 
 
     def stratify(paths, want):

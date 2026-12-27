@@ -1,5 +1,5 @@
 """The words the app and the pages both say, from the data files the puzzle index carries to the app
-(fetch_puzzle.write_index): site_words.json (`words`) and series_blurbs.json (`series`)."""
+(index_build.write_index): site_words.json (`words`) and series_blurbs.json (`series`)."""
 import functools
 import json
 from pathlib import Path

@@ -1,5 +1,5 @@
 """The progressive index (DESIGN-progressive-index.md, phase 1): the files
-puzzles/idx/ holds beside index.json, written by fetch_puzzle.write_index.
+puzzles/idx/ holds beside index.json, written by index_build.write_index.
 
     head-static.<hash>.js      tables that rarely change; window.CRYPTIC_INDEX_STATIC
     head-live.json             latest, the newest rows, counts, percentile cut

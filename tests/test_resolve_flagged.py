@@ -14,11 +14,12 @@ import json
 from pathlib import Path
 
 import _path  # puts tools/ on sys.path
-import fetch_puzzle, provenance, reopen_answers as R, resolve_flagged as F, second_look as S, solve_packet
+import provenance, reopen_answers as R, resolve_flagged as F, second_look as S, solve_packet
+import puzzle_io
 from groups import entry_id
 from _check import indented as check, fails
 
-base = fetch_puzzle.read_puzzle_file(Path("tools/fixtures/times-17379-model-solved.json"))
+base = puzzle_io.read_puzzle_file(Path("tools/fixtures/times-17379-model-solved.json"))
 OLD_HINT = {"definitions": [{"text": "x", "at": 0, "meaning": "old"}]}
 NEW_HINT = {"definitions": [{"text": "x", "at": 0, "meaning": "new"}]}
 head = copy.deepcopy(base)
@@ -29,7 +30,7 @@ old16 = by["16-across"]["solution"]
 head["solutions"] = {**head["solutions"], "looked": {
     "12-across": {"answer": "LEAP", "sure": 60, "flag": True},
     "16-across": {"answer": "JUMPS", "sure": 90, "flag": True}}}
-check("the fixture is a published puzzle: every light answered", fetch_puzzle.puzzle_is_solved(head))
+check("the fixture is a published puzzle: every light answered", puzzle_io.puzzle_is_solved(head))
 check("both flagged lights are pending", F.pending_lights(head) == ["12-across", "16-across"])
 altered = copy.deepcopy(head)
 {entry_id(e): e for e in altered["entries"]}["12-across"]["alteration"] = {"from": "LEAP"}
@@ -67,7 +68,7 @@ check("begin blanks the lights in the working file",
       "solution" not in entry(working, "12-across") and "solution" not in entry(working, "16-across")
       and working["solutions"]["reopened"]["12-across"] == entry(head, "12-across")["solution"]
       and working["solutions"]["reopened"]["16-across"] == old16)
-check("HEAD's file is untouched, so the puzzle stays published", fetch_puzzle.puzzle_is_solved(head))
+check("HEAD's file is untouched, so the puzzle stays published", puzzle_io.puzzle_is_solved(head))
 packet = solve_packet.packet({"name": "T", **working})
 check("the re-solve's packet shows them open with neutral words, no second answer",
       packet.count("unsure or differed") == 2 and "LEAP" not in packet and "JUMPS" not in packet
@@ -81,7 +82,7 @@ check("the new answer replaces the old, with its new hint",
       and moved["16-across"] == (old16, new16))
 check("the light that came back the same is kept with its old hint",
       entry(out, "12-across")["annotation"] == OLD_HINT and moved["12-across"][0] == moved["12-across"][1])
-check("still solved and published", fetch_puzzle.puzzle_is_solved(out))
+check("still solved and published", puzzle_io.puzzle_is_solved(out))
 check("both are settled: now is the answer it ends with, reopened the answer it had",
       out["solutions"]["looked"]["16-across"]["now"] == new16 and out["solutions"]["reopened"]["16-across"] == old16
       and out["solutions"]["looked"]["12-across"]["now"] == entry(head, "12-across")["solution"]
@@ -110,7 +111,7 @@ out, moved = F.settled(head, {"12-across": entry(head, "12-across")["solution"],
                        {"12-across": entry(head, "12-across")["solution"], "16-across": old16}), None
 check("keep: answers and hints are HEAD's, both settled",
       all(entry(out, e)["annotation"] == OLD_HINT for e in ("12-across", "16-across")) and F.pending_lights(out) == []
-      and fetch_puzzle.puzzle_is_solved(out))
+      and puzzle_io.puzzle_is_solved(out))
 
 # 6. The log feeds it; a puzzle tried MAX_BEGINS times is not tried again.
 S.committed_puzzle = lambda pid: head

@@ -148,7 +148,7 @@ The flags, in the order they matter:
             checked against the puzzle it holds.
 
 Every check that one file answers on its own is in check_puzzle, and
-fetch_puzzle.write_puzzle_file runs it on every write: a fetcher cannot write
+puzzle_write.write_puzzle_file runs it on every write: a fetcher cannot write
 what this sweep reports. The write also refuses to blank a clue the file on
 disk has words for.
 
@@ -240,32 +240,11 @@ from clue_index import (
     clue_keys,
     known_copy,
 )
-from fetch_puzzle import (
-    PER_LIGHT_ENUMERATION,
-    PRINTED_COUNT_WRONG,
-    count_lights,
-    clue_rivals,
-    clued,
-    corrected_clue,
-    duplicated_clues,
-    group_orders,
-    has_words,
-    printed_count_wrong,
-    is_bare_letters,
-    is_continuation,
-    is_grid_answer,
-    digits_waived,
-    symbols_waived,
-    counts_waived,
-    grid_alphabet,
-    SYMBOL_NAMES,
-    held_book_yields,
-    prints_own_count,
-    read_puzzle_file,  # the tests read raw fixtures through this module
-    SOURCE_ANSWER_WRONG,
-    read_puzzle_view,
-    source_clue,
-)
+from group_repair import PER_LIGHT_ENUMERATION, group_orders, prints_own_count
+from puzzle_write import held_book_yields
+from source_rows import PRINTED_COUNT_WRONG, count_lights, clue_rivals, corrected_clue, duplicated_clues, printed_count_wrong, is_bare_letters, is_grid_answer, digits_waived, symbols_waived, counts_waived, grid_alphabet, SYMBOL_NAMES, source_clue
+from source_rows import SOURCE_ANSWER_WRONG
+from puzzle_io import clued, has_words, is_continuation, read_puzzle_file, read_puzzle_view
 from groups import entry_id
 from reconstruct_grid import grid_of, lights_from_grid, lights_of
 
@@ -474,7 +453,7 @@ UNLINKED_IN_SOURCE = dict([
 # that has gone wrong there still shows up — with one exception that is about
 # the CLUE and not the paper: a leg printed "See 3 (6)", which the Guardian did
 # routinely before about 2015, is counting its own cells, and check_length reads
-# it that way in every series. fetch_puzzle.is_continuation decides which clues
+# it that way in every series. puzzle_io.is_continuation decides which clues
 # those are.
 
 
@@ -625,9 +604,9 @@ def check_shape(puzzle, today, flags):
               and not e["clue"].get("pairedCount")
               and enumeration.left_count(clue, {e.get("length"), group_total}) is not None):
             flags.append(("SHAPE", pid, f"{eid}: clue text {clue!r} ends in a count the scan's reader "
-                          f"left on its words; cut it (fetch_puzzle.mend_left_counts)"))
+                          f"left on its words; cut it (source_rows.mend_left_counts)"))
         # The same count kept after the words, inside them, or said twice beside a count of words: the print's count has its
-        # own key and the grid's bare total is no second one (count_leak; the writer cuts it, fetch_puzzle.mend_left_counts).
+        # own key and the grid's bare total is no second one (count_leak; the writer cuts it, source_rows.mend_left_counts).
         elif ((puzzle.get("source") or {}).get("retrievedFrom") in provenance.OCR_CHANNELS
               and not e["clue"].get("pairedCount")
               and (count_leak.worded_twice(e["clue"])
@@ -636,7 +615,7 @@ def check_shape(puzzle, today, flags):
                                         {x.get("number") for x in puzzle["entries"]}) != clue)):
             flags.append(("SHAPE", pid, f"{eid}: clue text {clue!r} keeps the letter count its own key holds "
                           f"(after its words, inside them, or twice beside a count of words); "
-                          f"cut it (count_leak, fetch_puzzle.mend_left_counts)"))
+                          f"cut it (count_leak, source_rows.mend_left_counts)"))
         # A count the source printed that this entry cannot have: the text is
         # another entry's or the count was misread. It is the evidence of
         # which, so it is never cut; the clue is re-read from its source.
@@ -743,7 +722,7 @@ def check_length(puzzle, checkable, flags):
         # A continuation leg ("See 23") carries no count of its own; its length
         # is stated once, on the leg that holds the clue.
         # A count the paper printed wrong is measured as intended: the row in
-        # fetch_puzzle.PRINTED_COUNT_WRONG is the finding, held by
+        # source_rows.PRINTED_COUNT_WRONG is the finding, held by
         # check_printed_counts.
         printed = e["clue"].get("enumeration")
         counts = enumeration.counts(printed_count_wrong(pid, eid, printed) or printed)
@@ -765,7 +744,7 @@ def check_length(puzzle, checkable, flags):
         # that exactly, six cells of IGNATIUS LOYOLA whose "(8,6)" is printed
         # where it belongs, on 2-down. The Guardian did this routinely before
         # about 2015, so the reading is not a licence handed to a publisher but
-        # one the clue itself asks for — see fetch_puzzle.prints_own_count,
+        # one the clue itself asks for — see group_repair.prints_own_count,
         # which also covers the leg left wordless over its own cell count when
         # the pointer went missing, cryptic-21762's 26-across " (8)".
         per_light = (series_meta.of(puzzle) in PER_LIGHT_ENUMERATION
@@ -879,7 +858,7 @@ def check_apostrophes(puzzle, flags):
     [{"at": 6, "mark": ","}, {"at": 7, "mark": "'"}]: a "," at 7 is a word
     break the paper does not print, and the answer check then demands one.
     On a linked clue the positions run through the group in order, as
-    fetch_puzzle.separators() places them; a count that is neither the light's
+    puzzle_io.separators() places them; a count that is neither the light's
     nor the group's is check_length's finding, not this one's."""
     entries = puzzle.get("entries") or []
     by_id = {entry_id(e): e for e in entries}
@@ -918,13 +897,13 @@ def check_apostrophes(puzzle, flags):
 
 
 def check_printed_counts(puzzle, flags):
-    """Each fetch_puzzle.PRINTED_COUNT_WRONG row of this puzzle against the
+    """Each source_rows.PRINTED_COUNT_WRONG row of this puzzle against the
     file: the light is there, its enumeration is still the one the row says
     the paper printed, and its answer's separators are the intended count's,
     cut over the lights that count adds up to (mend_printed_counts writes
     them). A row that no longer describes the file is a finding too, so a
     correction cannot outlive its misprint."""
-    from fetch_puzzle import separators
+    from puzzle_io import separators
     pid = puzzle.get("id")
     entries = puzzle.get("entries") or []
     by_id = {entry_id(e): e for e in entries}
@@ -948,12 +927,12 @@ def check_printed_counts(puzzle, flags):
         if want != have:
             flags.append(("LENGTH", pid, f"{eid}: printed ({printed}) for "
                           f"({intended}), but its lights' separators are {have}, "
-                          f"not {want}; fetch_puzzle.mend_printed_counts writes them"))
+                          f"not {want}; source_rows.mend_printed_counts writes them"))
 
 
 def check_group_order(puzzle, flags):
     """A linked answer whose group lists its lights out of word order: see
-    fetch_puzzle.group_orders, which write_puzzle_file applies on every write."""
+    group_repair.group_orders, which write_puzzle_file applies on every write."""
     by_id = {entry_id(e): e for e in puzzle.get("entries") or []}
     for lead, order in group_orders(puzzle).items():
         flags.append(("ORDER", puzzle.get("id"), (
@@ -1199,7 +1178,7 @@ def _subsequence(short, long):
 
 def _symbolised(before, after):
     """Is `after` the word `before` with each symbol standing where a word it names stood (RE#ED from
-    REHASHED, fetch_puzzle.SYMBOL_NAMES)?"""
+    REHASHED, source_rows.SYMBOL_NAMES)?"""
     if not any(c in SYMBOL_NAMES for c in after):
         return False
     return bool(re.fullmatch("".join("(?:" + "|".join(SYMBOL_NAMES[c]) + ")" if c in SYMBOL_NAMES
@@ -1587,7 +1566,7 @@ def check_quick_for_cryptic(puzzle, flags):
 
 def check_puzzle(puzzle, today, flags):
     """Every check that one puzzle file answers on its own. audit() runs it on
-    the corpus and fetch_puzzle.write_puzzle_file on every write, so a fetcher
+    the corpus and puzzle_write.write_puzzle_file on every write, so a fetcher
     cannot put on disk what this sweep would report."""
     dims = puzzle.get("dimensions") or {}
     if not (isinstance(dims.get("cols"), int) and isinstance(dims.get("rows"), int)):
@@ -1705,8 +1684,8 @@ def check_garbled_ligatures(puzzle, flags):
     a real thorn or German ß by the word reading as a lexicon word only with
     fi or fl put back (clue_text.garbled_ligatures)."""
     import clue_text
-    import fetch_puzzle
-    words = fetch_puzzle.lexicon_words()
+    import group_repair
+    words = group_repair.lexicon_words()
     strings = [("preamble", puzzle.get("preamble"))]
     for e in puzzle.get("entries") or []:
         strings.append((entry_id(e), (e.get("clue") or {}).get("text")))
@@ -1891,7 +1870,7 @@ def check_new_spliced(old, new, flags):
     """SHAPE: a clue a write brings (any channel) that ends in another
     light's number and that light's clue words (clue_repair.spliced), a
     source's cut run into the next clue (cryptic-20889 1-across). The write
-    path cuts it first (fetch_puzzle.mend_spliced_clues); this refuses a
+    path cuts it first (puzzle_write.mend_spliced_clues); this refuses a
     write that reaches disk another way. Only a clue the held file did not
     already have as it is, so no old file turns a check red."""
     import clue_repair
@@ -1903,14 +1882,14 @@ def check_new_spliced(old, new, flags):
         if text and was.get(entry_id(e)) != text \
                 and (cut := clue_repair.spliced(text, clue_rivals(entries, e))) != text:
             flags.append(("SHAPE", new.get("id"), (f"{entry_id(e)}: clue {text!r} ends in another light's "
-                          f"number and clue words; cut to {cut!r} (fetch_puzzle.mend_spliced_clues)")))
+                          f"number and clue words; cut to {cut!r} (puzzle_write.mend_spliced_clues)")))
 
 
 def check_new_small_print(old, new, flags):
     """SHAPE: a clue a write brings that holds the page's competition small print
     (tools/small_print.py: the Chambers reference note, the entry form, the page
     footer), a scan reader's column read whole into a clue (mephisto-1955 2-down).
-    The write path cuts it first (fetch_puzzle.write_puzzle_file); this refuses a
+    The write path cuts it first (puzzle_write.write_puzzle_file); this refuses a
     write that reaches disk another way. Only a clue the held file did not already
     have as it is, so no old file turns a check red."""
     import small_print
@@ -2008,9 +1987,9 @@ PRINTED_TWICE = {"book-10093": {"1-across", "25-across"}}
 
 def check_duplicated_clues(puzzle, flags):
     """An OCR-read puzzle (provenance.OCR_CHANNELS) holds no clue on two
-    lights of one list (fetch_puzzle.duplicated_clues, `one_list`), where it
+    lights of one list (source_rows.duplicated_clues, `one_list`), where it
     is a misread that lost the others' clues, unless
-    fetch_puzzle.SOURCE_CLUE_WRONG prints one of them or PRINTED_TWICE says
+    source_rows.SOURCE_CLUE_WRONG prints one of them or PRINTED_TWICE says
     the page prints both; one clue under ACROSS
     and DOWN is printed in each list. Elsewhere each light's clue is served
     as text, and a clue on two lights is the setter's."""
@@ -2196,7 +2175,7 @@ def check_rewrite(old, new, flags):
     and the puzzle itself (most of its answers gone is another puzzle).
     A re-fetch of a page that serves the grid without the text (the Guardian's
     2005-08 prizes) would otherwise undo a recovery; see
-    fetch_puzzle.carry_recovered_clues."""
+    puzzle_write.carry_recovered_clues."""
     # A clue on two lights of an OCR reading was lost on all but one, and one
     # holding another clue's or the page's text (ocr_clues.bled) is not its
     # own, and one with a doubled word or a stray letter (ocr_clues.stray)
@@ -2215,7 +2194,7 @@ def check_rewrite(old, new, flags):
                 and not e["clue"].get("redacted")):
             flags.append(("SHAPE", new["id"], f"{entry_id(e)}: would replace the clue "
                           f"{was[entry_id(e)]!r} with a blank one; carry it across "
-                          f"(fetch_puzzle.merge_annotations)"))
+                          f"(puzzle_write.merge_annotations)"))
     # A reread whose clue is the held clue with page prose glued in front (times-2110's 18-across,
     # 11-17: "The two thousand with -the solution, ... parentheses denote the 17 fang to vacate 118
     # Moving house" for the held "Moving house"): 6+ words ahead of the held text, and a bare
@@ -2312,7 +2291,7 @@ def annotated_for(ann, word):
 def check_key_grades_model(old, new, flags):
     """A key that replaces a model's solve grades it: each light it overturns is
     in tools/data/blind_misses.json and has lost the hint written for the old
-    word (fetch_puzzle.grade_model_fill does both). listener-3's archive key
+    word (puzzle_write.grade_model_fill does both). listener-3's archive key
     (listener_puzzles.graded_by_key) overturned three answers and recorded
     none, so the nightly miss diagnosis never saw them. Any road that files a
     key over a cold solve now has to grade it, or the write is refused."""
@@ -2328,7 +2307,7 @@ def check_key_grades_model(old, new, flags):
         stale = annotated_for(e.get("annotation"), mine)
         if eid not in recorded or stale:
             flags.append(("UNGRADED", new["id"], f"{eid}: the key says {e['solution']} where the "
-                          f"model's solve said {mine}; grade it through fetch_puzzle.grade_model_fill "
+                          f"model's solve said {mine}; grade it through puzzle_write.grade_model_fill "
                           f"(records the miss, drops the old hint) before writing"))
 
 
@@ -2687,13 +2666,13 @@ ROW_CACHE_MIN = 500
 
 
 def _own_rows(data=None):
-    """{puzzle id: a digest of its rows} in the tools/data tables that fetch_puzzle.load_source_table reads by a
+    """{puzzle id: a digest of its rows} in the tools/data tables that source_rows.load_source_table reads by a
     computed name, which row_cache.data_files() cannot follow; _one_file reaches SOURCE_ANSWER_WRONG and
     SOURCE_CLUE_WRONG, and asks each only of the puzzle's own id (corrected_clue, provenance.key_corrected). So a row of
     these keys its own puzzle's cached row alone: hashed whole into the code key, as they were, one correction filed
     (most of the annotator's commits hold one) voided all ~111k rows, 8 minutes of every CI run."""
     data = data or Path(__file__).resolve().parent / "data"
-    src = (Path(__file__).resolve().parent / "fetch_puzzle.py").read_text(encoding="utf-8")
+    src = (Path(__file__).resolve().parent / "source_rows.py").read_text(encoding="utf-8")
     own = {}
     for name in sorted(set(re.findall(r'load_source_table\("(\w+)"\)', src))):
         for key, row in sorted(sharded_table.load(name, data).items()):
@@ -2962,7 +2941,7 @@ def unread_reprint(a, b):
 def one_puzzle(a, b):
     """Whether held ids `a` and `b` are one puzzle printed twice, not a copy filed under a wrong id:
     reprints_agree, or a book file with no answer and no annotation beside the newspaper's own copy of
-    every answer on one grid, which gives way (fetch_puzzle.unsolved_book_yields) and is retired by
+    every answer on one grid, which gives way (puzzle_write.unsolved_book_yields) and is retired by
     fetch_puzzle.py --retire-yielded-books."""
     return reprints_agree(a, b) or held_book_yields(a, b) is not None
 

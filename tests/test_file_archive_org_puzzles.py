@@ -121,25 +121,26 @@ check("a poor window is read again, picks and all", False, f.unpickable(_t, {"2-
 
 # A short clue the Times printed on an across and a down of other numbers and lengths is no shared clue
 # (times-3720, 9924: mend_held blanked it, each reread filled it); one number's across and down is.
-import fetch_puzzle as _fpp
+import fetch_puzzle
+import source_rows
 _pair = [_entry(12, "across", '" Woman in White"', length=5), _entry(16, "down", '" Woman in White"', length=9)]
 _same = [_entry(26, "across", "An extraordinary production", length=5), _entry(26, "down", "An extraordinary production", length=5)]
 check("duplicated_clues: a printed Times pair stands", ([["12-across", "16-down"]], []),
-      (_fpp.duplicated_clues(_pair), _fpp.duplicated_clues(_pair, times=True)))
+      (source_rows.duplicated_clues(_pair), source_rows.duplicated_clues(_pair, times=True)))
 check("duplicated_clues: one number's across and down is still shared", [["26-across", "26-down"]],
-      _fpp.duplicated_clues(_same, times=True))
+      source_rows.duplicated_clues(_same, times=True))
 
 # The readers' own list for a new puzzle that repeats a held puzzle's clues is refused as a copy
 # at the write, so the VLM is not asked about it (held_copy).
-import fetch_puzzle as _fp
+import puzzle_write
 from clue_index import ClueIndex as _CI
 from pathlib import Path as _P
 _idx = _CI()
 _clues = [f"Clue number {i} for the held book puzzle (5)" for i in range(10)]
 _ent = lambda cs: [{"clue": {"text": c}} for c in cs]
 _idx.add("book-1", {"entries": _ent(_clues)})
-_old = (_fp.clue_index, f.held_dates)
-_fp.clue_index = lambda: _idx
+_old = (puzzle_write.clue_index, f.held_dates)
+puzzle_write.clue_index = fetch_puzzle.clue_index = lambda: _idx
 f.held_dates = lambda series: set()
 # The raw_first reason (tests/test_raw_first.py) is due for any short reading with no kept file: off here, where older reasons are tested.
 f.raw_scope = lambda name, number: False
@@ -166,7 +167,7 @@ finally:
     # Hermetic for the rest of the file: later read_puzzle cases reach held_copy -> clue_index(), which would
     # otherwise index the real puzzles/ corpus (54k files, a 193 MB sqlite under ~/.cache, ~50 s, 1.1 GB).
     _empty_idx = _CI()
-    _fp.clue_index = lambda: _empty_idx
+    puzzle_write.clue_index = fetch_puzzle.clue_index = lambda: _empty_idx
 
 # A grid whose grey blocks are stippled thresholds to specks: grids_on still
 # finds it, so ocr_titles reads its title (1980-04-16, No 15,200: 13% ink).
@@ -454,7 +455,7 @@ check("scan_current's caches: a paper's name as the globals walk finds it, again
                                                                       *f._TESS_WIDE_FIX[gt.key][:2],
                                                                       *f._QUICK_ROW_FIX[gt.key][:2],
                                                                       *f._GREY_PLANE_FIX[gt.key][:2],
-                                                                      *f._TESS_BAND_FIX[gt.key][:2]},
+                                                                      *f._TESS_BAND_FIX[gt.key][:2], *f._SPLIT_FIX[gt.key][:2]},
        [True, True, True, False]),
       (all(f._paper_name(p) == walk(p) for p in f.FILERS.values()), first, moved_to,
        f.current_keys(gt) is f.current_keys(gt), set(f.current_keys(gt)),
@@ -6442,13 +6443,13 @@ check("a clue-solved light is recorded as ours: model CLUE_SOLVER, the paper's 3
       ({"1-down": "BAD"}, f.CLUE_SOLVER, {"1-across": "BAT", "2-down": "TOE", "4-across": "DOE"}, "3", ["1-down"], "model"),
       (got, cs_sol["model"], cs_sol["printed"], f.provenance.PRINTED_COUNT.search(cs_sol["check"])[1],
        cs_verdict["clueSolved"], f.provenance.solution_origin_from_file(held)))
-import fetch_puzzle as _fp_clue
-held["id"], cs_missed, cs_record = "times-1", [], _fp_clue.record_misses
-_fp_clue.record_misses = lambda pid, wrong, marked=None: cs_missed.extend(wrong)
+import puzzle_write
+held["id"], cs_missed, cs_record = "times-1", [], puzzle_write.record_misses
+puzzle_write.record_misses = lambda pid, wrong, marked=None: cs_missed.extend(wrong)
 try:
     got = f.merge_answers(held, answered(["BAT", "BID", "TOE", "DOE"]))
 finally:
-    _fp_clue.record_misses = cs_record
+    puzzle_write.record_misses = cs_record
 check("a later grid reading of our light is the print's: our word is graded a miss and, every light now printed, the model's detail goes",
       ({"1-down": "BID"}, [("1-down", "BAD", "BID")], False),
       (got, cs_missed, "model" in f.provenance.solution_detail(held)))
@@ -6482,10 +6483,10 @@ check("a blog-keyed file takes no clue-solved light: it stays blank and listed p
 
 # A model's solve is no finished answer set: a reading of the paper's grid is merged into it (merge_answers), the misses
 # graded through fetch_puzzle.grade_model_fill, and once every light is the print's the detail goes (published).
-import fetch_puzzle as _fp_model
+import puzzle_write
 _graded = []
-_real_grade = _fp_model.grade_model_fill
-_fp_model.grade_model_fill = lambda puzzle, guessed, held=None: _graded.append(dict(guessed)) or []
+_real_grade = fetch_puzzle.grade_model_fill
+fetch_puzzle.grade_model_fill = lambda puzzle, guessed, held=None: _graded.append(dict(guessed)) or []
 def model_held(printed=None):
     h = answered(["BAT", "BAD", "TOE", "DOE"])
     h["id"] = "times-1"
@@ -6525,7 +6526,7 @@ held = model_held({"1-across": "BAT"})
 check("a reading's answers for lights already printed are left out of a held-whole model merge",
       [None, "BAD", "TOE", "DOE"],
       [e["solution"] for e in f.unprinted(held, answered(["BAT", "BAD", "TOE", "DOE"]))["entries"][:1] + [{"solution": "BAD"}, {"solution": "TOE"}, {"solution": "DOE"}]])
-_fp_model.grade_model_fill = _real_grade
+fetch_puzzle.grade_model_fill = _real_grade
 
 # answers_only(): a title whose clues are filed whole and whose solution grid is
 # linked now is read from the solution grid alone (no clue OCR): the held file's
@@ -8616,6 +8617,8 @@ check("complete() is every clue having text, none with a made-up word", [True, F
        f.complete({"entries": [{"clue": {"text": "A"}}, {"clue": {"text": "Start trom Hint"}}]})])
 
 import fetch_puzzle
+import puzzle_write
+import source_rows
 ed_dir = Path(os.environ["TMP"]) / "runcache" / "NewsUK1990UKEnglish" / "1990-01-01_1"
 ed_dir.mkdir(parents=True)
 wrote = []
@@ -8634,7 +8637,7 @@ f.read_puzzle = fake_read
 f.input_hash = lambda d: "h"
 f.held_numbers = lambda series="times": set()
 fetch_puzzle.puzzle_path = lambda series, n: Path(os.environ["TMP"]) / "corpus" / f"times-{n}.json"
-fetch_puzzle.write_puzzle_file = lambda path, puzzle, generator: wrote.append(path.parent.name + "/" + path.name)
+puzzle_write.write_puzzle_file = fetch_puzzle.write_puzzle_file = lambda path, puzzle, generator: wrote.append(path.parent.name + "/" + path.name)
 rows = f.run(cache=ed_dir.parent.parent, puzzles=Path(os.environ["TMP"]) / "unfiled",
              source=Path(os.environ["TMP"]) / "src", out=open(os.devnull, "w"))
 check("run files the complete puzzle in the corpus and the one with a blank clue in --out",
@@ -8651,7 +8654,7 @@ def failing_write(path, puzzle, generator):
         raise ValueError("times-18179 22-down: definition 'x' is not in the clue ''")
     wrote.append(path.parent.name + "/" + path.name)
 wrote.clear()
-fetch_puzzle.write_puzzle_file = failing_write
+puzzle_write.write_puzzle_file = fetch_puzzle.write_puzzle_file = failing_write
 summary, logged = io.StringIO(), io.StringIO()
 with contextlib.redirect_stderr(logged):  # the run logs the expected traceback: kept out of the passing output
     rows = f.run(cache=ed_dir.parent.parent, puzzles=Path(os.environ["TMP"]) / "unfiled",
@@ -8725,6 +8728,7 @@ check("without it, every due Gale edition is read, the never-read latest laid ou
       ["1987-06-01", "1987-03-04"], read)
 (f.edition_dirs, f.scan, f.read_puzzle, f.input_hash, f.held_numbers,
  fetch_puzzle.puzzle_path, fetch_puzzle.write_puzzle_file) = saved
+puzzle_write.write_puzzle_file = fetch_puzzle.write_puzzle_file
 check("unsettled: an unscanned edition holds back itself and the SOLUTION_DAYS before it, not after",
       ["1990-01-01_1", "1990-01-02_2"], sorted(d.name for d in f.unsettled(eds, [eds[1]])))
 check("unsettled: an edition the scan of a dir dated SOLUTION_DAYS later still holds back; one day more does not",
@@ -9629,26 +9633,28 @@ check("an annotated held clue keeps its words and annotation", None,
 del held["entries"][1]["annotation"]
 path.write_text(json.dumps(held))
 import fetch_puzzle
-fetch_puzzle.SOURCE_CLUE_WRONG[("times-13998", "15-across")] = ("Occasional", "Occasional raid cops turn out", "x")
+import puzzle_write
+import source_rows
+source_rows.SOURCE_CLUE_WRONG[("times-13998", "15-across")] = ("Occasional", "Occasional raid cops turn out", "x")
 check("a held clue a source_clue_wrong row names keeps its words", None,
       f.mend_held(held_13998(["A man's man", "Occasional raid cops turn out for", "Sporadic"]), path))
-del fetch_puzzle.SOURCE_CLUE_WRONG[("times-13998", "15-across")]
+del source_rows.SOURCE_CLUE_WRONG[("times-13998", "15-across")]
 # A clue printed twice on purpose (ftcryptic-9888's "Fruit Bats", across and down) is no misread: a light a row names is
 # never blanked nor loses its annotation, whichever mend or reread reaches it.
 twice = held_13998(["A man's man", occasional, occasional])
 twice["entries"][1]["annotation"] = {"definitions": [{"text": "Occasional", "at": 0}]}
 twice["entries"][2]["annotation"] = {"definitions": [{"text": "Occasional", "at": 0}]}
 path.write_text(json.dumps(twice))
-fetch_puzzle.SOURCE_CLUE_WRONG[("times-13998", "15-across")] = ("", occasional, "x")
-fetch_puzzle.SOURCE_CLUE_WRONG[("times-13998", "18-across")] = ("", occasional, "x")
+source_rows.SOURCE_CLUE_WRONG[("times-13998", "15-across")] = ("", occasional, "x")
+source_rows.SOURCE_CLUE_WRONG[("times-13998", "18-across")] = ("", occasional, "x")
 check("lights a source_clue_wrong row names keep their repeated clue and annotation", None, f.mend_held(None, path))
 check("no reread of them blanks them either", None,
       f.mend_held(held_13998(["A man's man", "An Athenian acted in any element", occasional]), path))
-del fetch_puzzle.SOURCE_CLUE_WRONG[("times-13998", "18-across")]
+del source_rows.SOURCE_CLUE_WRONG[("times-13998", "18-across")]
 mended, now = f.mend_held(None, path)
 check("a repeated clue on one light a row does not name still goes blank", ({"18-across": ""}, True, True),
       (now, mended["entries"][1]["annotation"] is not None, mended["entries"][2]["clue"].get("missing")))
-del fetch_puzzle.SOURCE_CLUE_WRONG[("times-13998", "15-across")]
+del source_rows.SOURCE_CLUE_WRONG[("times-13998", "15-across")]
 path.write_text(json.dumps(held_13998(["A man's man", "Occasional raid cops turn out", ""])))
 check("a reading that improves() the file is no correction: it replaces the file", None,
       f.mend_held(held_13998(["A man's man", "Occasional raid cops turn out for", "Sporadic"]), path))

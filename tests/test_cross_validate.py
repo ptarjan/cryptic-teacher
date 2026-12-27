@@ -69,6 +69,7 @@ same("a source clue with no words is no witness",
      [])
 
 import fetch_puzzle as fp
+import source_rows
 data = {"id": "crosswords/quiptic/1090", "number": 1090, "name": "Quiptic No 1,090",
         "creator": {"name": "Pan"}, "date": 1600000000000, "dimensions": {"cols": 3, "rows": 3},
         "entries": [{"id": "1-across", "number": 1, "direction": "across",
@@ -155,15 +156,16 @@ same("a space in the feed's format is the comma it stands for (independent-12317
      cv.independent_shape(INDY.replace(b'format="3.3"', b'format="3 3"'), "260105")
      ["entries"][2]["clue"]["enumeration"], "3,3")
 import fetch_puzzle as fp
+import source_rows
 indy_pid = fi.parse(INDY, "260105")["id"]
-fp.SOURCE_CLUE_WRONG[(indy_pid, "1-down")] = ("Tax", "Cab", "test")
+source_rows.SOURCE_CLUE_WRONG[(indy_pid, "1-down")] = ("Tax", "Cab", "test")
 same("a clue the feed garbles is read as printed, by the converter and the reader alike",
      [[e["clue"]["text"] for e in got["entries"] if (e["number"], e["direction"]) == (1, "down")]
       for got in (fi.parse(INDY, "260105"), cv.independent_shape(INDY, "260105"))],
      [["Cab"], ["Cab"]])
 same("and a feed that prints something else is taken as it is",
      fi.source_clue(indy_pid, "1-down", "Hackney carriage"), "Hackney carriage")
-del fp.SOURCE_CLUE_WRONG[(indy_pid, "1-down")]
+del source_rows.SOURCE_CLUE_WRONG[(indy_pid, "1-down")]
 # (That the filed independent-12407 holds this printed clue is the state of the data:
 # tests/test_source_answer_wrong.py checks every SOURCE_CLUE_WRONG key against the file on disk.)
 same("independent-12407 4-down keeps its printed clue across a re-fetch (the feed garbles it)",
@@ -248,7 +250,8 @@ same("a refile puts the printed marks back over ours, the annotation's quotation
      ("Tom’s far-reaching pet", "Tom’s far-reaching pet", []))
 # A refile from the PDF whose post's answers fail against its clues files the
 # PDF unsolved and keeps the held answers, the grid being the same.
-import fetch_puzzle, fetch_telegraph, ft_pdf_puzzles as fpp
+import fetch_telegraph, ft_pdf_puzzles as fpp
+import puzzle_write
 from pathlib import Path
 held = {**copy.deepcopy(ours), "date": "2010-06-15", "source": {"acquiredBy": "tools/ft_puzzles.py"},
         "solutions": {"origin": "writeup"}}
@@ -263,8 +266,8 @@ fpp.assemble, fpp.read_pdf = assemble, lambda path: pdf
 fpp.load_post = lambda row: row
 cv.read_puzzle_file = lambda path: copy.deepcopy(held)
 written = {}
-fetch_puzzle.write_puzzle_file = lambda path, puzzle, **kw: written.update(puzzle=puzzle, **kw)
-fetch_puzzle.merge_annotations = lambda new, old: None
+puzzle_write.write_puzzle_file = lambda path, puzzle, **kw: written.update(puzzle=puzzle, **kw)
+puzzle_write.merge_annotations = lambda new, old: None
 fetch_telegraph.refile = lambda new, old: (new, [])
 adapter = cv.FT()
 adapter.posts, adapter.index = {13412: {"id": 1}}, {}
@@ -468,14 +471,14 @@ finally:
 # can move a file to another year folder, drops the listing.
 r = in_tools("""
 from pathlib import Path
-import cross_validate as cv, fetch_puzzle
+import cross_validate as cv, puzzle_write
 globs = []
 cv.puzzle_files = lambda: globs.append(1) or [Path('p/cryptic/2026/cryptic-1.json'), Path('p/everyman/2026/everyman-2.json')]
 cv._LISTING = None
 assert cv.held_paths(('cryptic',)) == {'cryptic-1': Path('p/cryptic/2026/cryptic-1.json')}
 assert cv.held_paths(('everyman',)) == {'everyman-2': Path('p/everyman/2026/everyman-2.json')}
 assert len(globs) == 1, globs
-fetch_puzzle.write_puzzle_file = lambda path, puzzle, **kw: path
+puzzle_write.write_puzzle_file = lambda path, puzzle, **kw: path
 cv._write(Path('x.json'), {})
 cv.held_paths(('cryptic',))
 assert len(globs) == 2, globs

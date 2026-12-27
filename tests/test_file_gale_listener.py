@@ -29,7 +29,7 @@ sys.argv[1:] = [tmp]
 
 import io, json, sys
 from pathlib import Path
-import fetch_puzzle
+import source_rows
 import file_gale_listener as f
 from _check import want_got_expected as check, fails
 
@@ -450,7 +450,7 @@ check("Greek clues alike in their Latin letters are not blanked; a true duplicat
       ({"2-down": "the same clue as 4-down", "4-down": "the same clue as 2-down"}, greek["1-down"], ["αἰετὸς", "ὀξὺ—,"]),
       (v.get("blanked"), clue("1-down").get("text"), clue("1-across").get("asPrinted")))
 check("alike in their Greek letters too is the same clue", [["1-across", "1-down"]],
-      fetch_puzzle.duplicated_clues([{"number": 1, "direction": d, "clue": {"text": greek["1-across"]}}
+      source_rows.duplicated_clues([{"number": 1, "direction": d, "clue": {"text": greek["1-across"]}}
                                      for d in ("across", "down")]))
 
 # A Times page's reading whose lights are not the grid's (No 3120's coupon read as 63 Down, its across
@@ -494,7 +494,7 @@ check("with nothing to read it together with, that cut is filed as it is (mirror
 # print's, no clue read onto lights it is not on.
 check("one \"See preamble\" pointer on two lights is no duplicated clue; the same clue's words are (mirror)",
       ([], [["1-down", "2-down"]]),
-      tuple(fetch_puzzle.duplicated_clues([{"number": n, "direction": "down", "clue": {"text": t}} for n in (1, 2)],
+      tuple(source_rows.duplicated_clues([{"number": n, "direction": "down", "clue": {"text": t}} for n in (1, 2)],
                                           one_list=True) for t in ("See preamble (12)", "Playing piece")))
 
 # join() files the skipped light unclued, but flips a faint stray bar first.

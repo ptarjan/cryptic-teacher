@@ -10,9 +10,9 @@ const { ROOT, assert, path } = T;
 // on the first's second indicator names a step the second does not have.
 {
   const fixtures = JSON.parse(require("child_process").execFileSync("python3", ["-c",
-    "import json, fetch_puzzle as fp\n"
+    "import json, fetch_puzzle as fp, puzzle_io, shims\n"
     + "from pathlib import Path\n"
-    + "print(json.dumps([fp.browser_puzzle(fp.read_puzzle_file(Path('fixtures/format-puzzles/cryptic') / (i + '.json')))"
+    + "print(json.dumps([shims.browser_puzzle(puzzle_io.read_puzzle_file(Path('fixtures/format-puzzles/cryptic') / (i + '.json')))"
     + " for i in ('cryptic-30133', 'cryptic-30135')]))"],
     { cwd: path.join(ROOT, "tools"), encoding: "utf8", maxBuffer: 1 << 28 }));
   const pair = fixtures.map((p, i) => Object.assign({}, p, { id: "smoke-switch-" + (990001 + i), number: 990001 + i,

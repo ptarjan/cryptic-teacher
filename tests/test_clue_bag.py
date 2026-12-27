@@ -13,6 +13,7 @@ from pathlib import Path
 
 import clue_bag
 import fetch_puzzle as F
+import puzzle_io
 import groups
 import shape_queue
 from _check import indented as check, fails
@@ -72,7 +73,7 @@ check("a puzzle awaiting its preamble", clue_bag.tail_due("x", dict(row, awaitsP
 
 print("a puzzle file decides on its preamble and the clues due")
 for src in F.puzzle_files():
-    puzzle = F.read_puzzle_file(src)
+    puzzle = puzzle_io.read_puzzle_file(src)
     cont = groups.leader_of(puzzle["entries"])
     clues = [e for e in puzzle["entries"] if groups.entry_id(e) not in cont]
     if (len(clues) >= 12 and all(e.get("annotation") for e in clues) and not puzzle.get("preamble")
@@ -119,7 +120,7 @@ import reopen_answers
 marked = copy.deepcopy(p)
 check("--alone marks the light the bag did not answer", reopen_answers.leave_alone(marked) == [groups.entry_id(blank)])
 check("and no bag takes the puzzle again, though the light is still due", clue_bag.due_clues(marked) is None
-      and groups.entry_id(blank) in {cid for cid, _ in F.unannotated(marked)})
+      and groups.entry_id(blank) in {cid for cid, _ in puzzle_io.unannotated(marked)})
 check("a second pass marks nothing more", reopen_answers.leave_alone(marked) == [])
 p["entries"][1]["solution"] = ""
 check("nor one with another light blank that was not sent back", clue_bag.due_clues(p) is None)
@@ -196,7 +197,7 @@ check("shape_due is empty for a puzzle awaiting its preamble",
 only_blank = dict(sp, entries=ents[:2])
 check("a puzzle whose listed clues all lack text has nothing due", annotate_check.shape_due(only_blank) == [])
 F.resolve_puzzle = lambda pid: pid
-F.read_puzzle_file = lambda path: {"zz-1": sp, "zz-2": dict(sp, awaitsPreamble=True), "zz-3": only_blank}[path]
+puzzle_io.read_puzzle_file = lambda path: {"zz-1": sp, "zz-2": dict(sp, awaitsPreamble=True), "zz-3": only_blank}[path]
 check("shape_clues counts the clues a shape run would redo", clue_bag.shape_clues("zz-1") == 1)
 check("shape_clues is 0 for the awaiting puzzle and the wordless one",
       clue_bag.shape_clues("zz-2") == 0 and clue_bag.shape_clues("zz-3") == 0)
@@ -225,7 +226,7 @@ check("a leader that is no tail is not held", not clue_bag.held_back(["w1"], {},
 import contextlib
 import io
 F.resolve_puzzle = lambda pid: pid
-F.read_puzzle_file = lambda path: path
+puzzle_io.read_puzzle_file = lambda path: path
 clue_bag.due_clues = {"h1": 4, "h2": 4}.get
 clue_bag.ledger_skipped = set
 clue_bag.lacks_answer = lambda pid: False

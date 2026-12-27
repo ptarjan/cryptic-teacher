@@ -81,6 +81,7 @@ import book_text
 import grid_verdict
 import http_fetch
 import ocr_clues
+import pile_notes
 from light_spec import build_spec, coverage
 from parse_penguin_book import (
     NoPuzzleRegion, build_quality_report, parse_book)
@@ -306,7 +307,7 @@ def file_unsolved(puzzle_meta, grid, across, down, identifier, out_dir):
     read and the book a puzzle cites cannot disagree.
     """
     import puzzle_integrity
-    from fetch_puzzle import write_puzzle_file
+    from puzzle_write import write_puzzle_file
     from file_penguin_puzzle import build as build_penguin
 
     entries, problems = entries_from_grid(grid, across, down)
@@ -454,7 +455,7 @@ def reprint_of(pid, across, down, index=None):
     anthology's page is the daily Times puzzle printed again, so it becomes
     one more reading of that puzzle (book_queue.save_reprint)."""
     if index is None:
-        from fetch_puzzle import clue_index
+        from puzzle_write import clue_index
         index = clue_index()
     keys = leaf_keys(across, down)
     hits = index.matches(pid, keys) or index.garbled_matches(pid, keys)
@@ -895,6 +896,7 @@ def search_and_file(args, report_path, rows, jobs, counts, how, split_count, clu
             # timeout keeps every puzzle it had already derived.
             counts["filed"] += file_row(args, jobs, counts, clues_dir, puzzle_dir, r["book_number"], row)
             save()
+            pile_notes.add("book", "grid")
     return save
 
 

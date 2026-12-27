@@ -60,7 +60,7 @@ def read_one(job):
         import apply_solution
         import gale_tls_read as gtr
         import trove_solution_ocr as tso
-        from fetch_puzzle import read_puzzle_file
+        from puzzle_io import read_puzzle_file
         from PIL import Image
         page = number + SOLUTION_LAG
         crop = crop_of(page)
@@ -96,7 +96,7 @@ def main(argv=None):
     ap.add_argument("--numbers", type=int, nargs="*", help="puzzle numbers (not page numbers)")
     args = ap.parse_args(argv)
     import tls_pdf_keys
-    from fetch_puzzle import read_puzzle_file
+    from puzzle_io import read_puzzle_file
     from trove_solution_ocr import fill as put
     jobs = []
     for number, path in tls_pdf_keys.held_unsolved().items():

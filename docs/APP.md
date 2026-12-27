@@ -397,7 +397,7 @@ device is never handed back by another.
   clue names the fields read off the letters. The shape is
   `$defs/blogFacts` in `tools/data/puzzle.schema.json`, checked in CI by
   `tools/puzzle_schema.py`.
-  `fetch_puzzle.write_shim` merges them into the puzzle's shim for entries with
+  `shims.write_shim` merges them into the puzzle's shim for entries with
   no annotation, and drops any fact whose words are no longer in the clue. It
   adds what follows from them (`with_blog_marks`): `markAt`, where each
   indicator is lit, and a hidden word's carrier note on its block. The shim's
@@ -405,7 +405,7 @@ device is never handed back by another.
   our own solve. The app still works out all three; `tests/test_browser_marks.py`
   holds the two alike. The
   index carries only the blog's name, as `blog`, on a puzzle not all ours that
-  has at least one such fact (`fetch_puzzle.has_blog_hints`), so the picker and
+  has at least one such fact (`shims.has_blog_hints`), so the picker and
   the archive can badge it without loading the puzzle.
 - **Our annotation always wins.** `annOf` falls back to `blogAnn`, which shapes
   the facts as a partial annotation, so highlighting, questions and scoring
@@ -934,7 +934,7 @@ times as long. So:
   tests.yml each job makes a part and takes the others' through a cache
   named by the run (`tools/row_share.py`). An index row's making writes
   the puzzle's shim: a share carries the shims that changed, and a shim
-  that did not is not written again (`fetch_puzzle.index_row`).
+  that did not is not written again (`index_build.index_row`).
   The burn's re-plan has minutes and shares them, so its rows
   (`tools/plan_rows.py`: the showcase's facts and the indicator cover's
   phrases, one read a file) are off the raw file and keyed on no view and

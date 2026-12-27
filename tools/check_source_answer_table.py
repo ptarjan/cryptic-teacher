@@ -17,7 +17,7 @@ import json
 import subprocess
 import sys
 
-import fetch_puzzle as fetcher
+import source_rows
 from groups import entry_id
 
 #: The table's files in a tree: the shard folder, and the one file it was before it was sharded
@@ -41,7 +41,7 @@ def row_problems(pid, eid, row, puzzle):
         out.append(f"{pid} {eid}: corrects {served!r} to itself")
     if len(served) != len(corrected) or len(corrected) != entry["length"]:
         out.append(f"{pid} {eid}: {served}/{corrected} against a light of {entry['length']}")
-    if not (fetcher.is_bare_letters(served) and fetcher.is_bare_letters(corrected)):
+    if not (source_rows.is_bare_letters(served) and source_rows.is_bare_letters(corrected)):
         out.append(f"{pid} {eid}: {served}/{corrected} is not bare letters")
     if len(why) < 40:
         out.append(f"{pid} {eid}: the note is not evidence")
@@ -76,7 +76,7 @@ def selected_keys(before, changed):
     ids = {p.rsplit("/", 1)[-1][:-len(".json")] for p in changed if p.endswith(".json")}
     was = rows_at(before)
     edited = {tuple(k.split("/", 1)) for k, row in rows_at("HEAD").items() if was.get(k) != row}
-    return sorted(k for k in fetcher.SOURCE_ANSWER_WRONG if k[0] in ids or k in edited)
+    return sorted(k for k in source_rows.SOURCE_ANSWER_WRONG if k[0] in ids or k in edited)
 
 
 def main(argv):
@@ -89,7 +89,7 @@ def main(argv):
     for pid, eid in keys:
         if pid not in held:
             held[pid] = _puzzle_at_head(pid)
-        bad += row_problems(pid, eid, fetcher.SOURCE_ANSWER_WRONG[(pid, eid)], held[pid])
+        bad += row_problems(pid, eid, source_rows.SOURCE_ANSWER_WRONG[(pid, eid)], held[pid])
     print(f"{len(keys)} source_answer_wrong row(s) checked")
     for b in bad:
         print(f"SOURCE_ANSWER_WRONG {b}")

@@ -229,21 +229,185 @@ from ocr_clues import (
     similar,
     suspect,
 )
+from fa_papers import (  # moved there; every name stays this module's too
+    ACROSS_LINE, ALSO, ANCHORS, BARE_NUMBER, CHAMPIONSHIP_LAGS, CHAMPIONSHIP_ORDINAL, CHAMPIONSHIP_SOLUTION,
+    CLUE_COUNT_WORD, COMPETITION_SOLUTION, CROSSWORD_END, DIGIT_READS, FILED_AS, FILERS, FT, FT_ANCHORS, FT_GRID_SPAN,
+    FT_LEAD_JUNK, FT_NOISY_TITLES, FT_NUMBER, FT_NUMBER_AFTER, FT_SETTER, FT_SET_LINE, FT_SOLUTION, FT_SOLUTION_SPAN,
+    FT_TITLE, FT_TITLE_ONLY, FT_TITLE_WORD, FT_WEEKEND, FT_WINNERS, FT_WINNERS_GAP, FT_WINNERS_NUMBER,
+    FT_WINNERS_RISE, GALE, GALE_FT, GALE_INDEPENDENT, GALE_INDY_SUNDAY, GALE_ITEM, GALE_SUNDAY_TELEGRAPH,
+    GALE_SUNDAY_TIMES, GALE_TELEGRAPH, GALE_TLS, GLUED_MARKS, GUARDIAN, GUARDIAN_ANCHORS, GUARDIAN_LEAD,
+    GUARDIAN_LOOSE, GUARDIAN_LOOSE_NUMBER, GUARDIAN_SOLUTION, GUARDIAN_THIRD, GUARDIAN_TITLE, G_NUMBER, HOLIDAY_LAGS,
+    INDEPENDENT_ANCHORS, INDEPENDENT_BARE_TITLE, INDEPENDENT_BY_TITLE, INDEPENDENT_COUNTED, INDEPENDENT_DATED_NUMBER,
+    INDEPENDENT_DAY_SOLUTION, INDEPENDENT_GLUED_TITLE, INDEPENDENT_NUMBER_FIRST, INDEPENDENT_SOLUTION,
+    INDEPENDENT_TITLE, INDY_SUNDAY_ANCHORS, INDY_SUNDAY_TITLE, IOS_BEELZEBUB_LINE, IOS_BEELZEBUB_TITLE, IOS_ENTRIES,
+    IOS_ENTRIES_SEND, IOS_LAST_ISSUE, IOS_WINNERS, IOS_WINNERS_LAG, ITEM, JOIN_REACH, LOOSE_NUMBER, LOOSE_SOLUTION,
+    NATION, NATION_ANCHORS, NATION_SLACK, NATION_SOLUTION, NATION_TITLE, NUMBER, NUMBER_SLACK, NUMBER_UNDER, PAPERS,
+    PRIZE_LAG, PRIZE_SOLUTION, PRIZE_UNDER, Paper, QUICK_ACROSS_DROP, QUICK_CAPTION, REPAIR_COST, RESUMED, SERIES,
+    SHORT_NUMBER_LINE, SMALL_NUMBER, SOLUTION, SOLUTION_1930, SOLUTION_LAGS, SOLUTION_OVER, SOLUTION_TO_COMMA, SPECK,
+    SPECKED_NUMBER, SUNDAY_HEADING_START, SUNDAY_NUMBER_FLOOR, SUNDAY_NUMBER_LINE, SUNDAY_SEMICOLON,
+    SUNDAY_TEL_ANCHORS, SUNDAY_TEL_BARE, SUNDAY_TEL_BY, SUNDAY_TEL_SPECIAL, SUNDAY_TEL_TITLE, SUNDAY_TEL_WINNERS,
+    SUNDAY_TIMES_ANCHORS, SUNDAY_TIMES_SLACK, SUNDAY_TIMES_SOLUTION, SUNDAY_TIMES_TITLE, SUNDAY_TITLE_BARE,
+    SUNDAY_TITLE_WORDS, TELEGRAPH, TELEGRAPH_ANCHORS, TELEGRAPH_BANNER, TELEGRAPH_CAPTION_OVER,
+    TELEGRAPH_CAPTION_UNDER, TELEGRAPH_PRIZE, TELEGRAPH_PRIZE_CAPTION, TELEGRAPH_PRIZE_DROP, TELEGRAPH_PRIZE_LAGS,
+    TELEGRAPH_PRIZE_REST, TELEGRAPH_SATURDAY_ANCHORS, TELEGRAPH_SOLUTION, TELEGRAPH_SOLUTION_SPAN, TELEGRAPH_WINNERS,
+    TELEGRAPH_WINNERS_LEAD, TELEGRAPH_WINNERS_REACH, TELEGRAPH_WINNERS_SLACK, TIMES, TIMES_1930, TIMES_1930_CLOSED,
+    TIMES_1930_FIRST, TIMES_1930_SLACK, TITLE, TITLE_1930, TITLE_1930_BARE, TITLE_NUMBER_LINE, TLS_ANCHORS, TLS_SLACK,
+    TLS_SOLUTION, TLS_TITLE, YESTERDAY_SOLUTION, ZERO_HALVES, _FT_NO, _HEAD_1930, _PRIZE_ROUTE, _guardian_read,
+    anchored, box_of, centred, championship_number, clue_block_heading, expected_number, filing_series,
+    ft_expected_number, ft_headings, ft_unglued, ft_winners_box, gale_ft_headings, gale_telegraph_headings,
+    guardian_expected_number, guardian_headings, headings, independent_bare_titles, independent_day_solutions,
+    independent_expected_number, independent_fits, independent_headings, indy_sunday_expected_number,
+    indy_sunday_headings, ios_winners, joined_numbers, joined_titles, like, lines_under, lost_number_title,
+    nation_expected_number, nation_headings, number_of, numbered_across, on_quick_row_or_under, paper_of_series,
+    printed_lines, prize_words, read_cost, row_lines, solution_at, solution_headings, solution_number, solutions_over,
+    sunday_number_mended, sunday_tel_expected_number, sunday_tel_headings, sunday_times_expected_number,
+    sunday_times_headings, telegraph_expected_number, telegraph_headings, telegraph_prize_caption_title,
+    telegraph_prize_headings, telegraph_winners_title, times1930_expected_number, times1930_headings, times_headings,
+    titled_headings, tls_expected_number, tls_headings, under_quick, unspecked, weekly_anchored)
+from fa_page import (  # moved there; every name stays this module's too
+    ACROSS_GUTTER, ALONE_OPENING, ALT_WINDOW_PAPERS, AND_COUNT, BAND_GLUED, BAND_PUZZLE_NUMBER, BARRED_GLUED,
+    BARRED_WHOLE, BARRED_WORD, BAR_NEXT, CLUE_COUNT_END, CLUE_HEADING, CLUE_HEAD_WORD, CLUE_NUMBER_ALONE, CLUE_OPENS,
+    COLUMN_DROP, CONCISE_GUARDED, CONTINUED, COUNT_FIRST_MIN, DIRECTION_GUARDED, EDGE_MARKS, EDGE_RULE, FT_DROP,
+    FT_EDGE_BLANK, FT_EDGE_FAR, FT_EDGE_INK, FT_EDGE_REACH, FT_RISE_MAX, FT_RISE_PAD, FT_THIRD_RISING, GLUED_I,
+    GLUED_NEXT, GLUED_SPACED, GRID_ASPECT, GROWN, GROWN_BOX, GROW_WIDE, GUTTER_DENSE, GUTTER_INK, GUTTER_LEFT,
+    GUTTER_MIN, GUTTER_RULE, GUTTER_RULE_INK, GUTTER_RULE_THICK, GUTTER_SOLID, GUTTER_SPAN, HEADING_ROOM, HUNG_CLEAR,
+    HUNG_DEPTH, HUNG_DIGIT_GAP, HUNG_DIGIT_HIGH, HUNG_DIGIT_WIDE, HUNG_EDGE, HUNG_GAP, HUNG_GAP_INK, HUNG_PEEK,
+    HUNG_QUARTERS, HUNG_ROWS, HUNG_STROKE, HUNG_TEXT, INDY_BAND_HEIGHTS, INDY_BAND_INNER, INDY_BAND_RIGHT,
+    INDY_COLUMN_MIN, INDY_COLUMN_SNAP, INDY_COLUMN_THIN, INDY_LATE_GUTTER, INDY_LEAD_FOREIGN_MIN, INDY_PAGE_SHARE,
+    INDY_PAIR_APART, INDY_PAIR_MIN, INDY_PAIR_PEAK, INDY_PAIR_THIN, INDY_RIGHT_FIRST_YEARS, INDY_RIGHT_RISE,
+    INDY_SIDE_FIRST_YEARS, INDY_STRAY_STARTS, INDY_THIRD_GAP, INDY_THIRD_LATE, INDY_THIRD_LATE_GAP,
+    INDY_THIRD_LATE_REACH, INDY_THIRD_MIN, INDY_THIRD_NEAR, INDY_THIRD_REACH, INDY_THREE_FULL, INDY_UNDER_END,
+    INDY_UNDER_GAP, INDY_UNDER_PITCH, INDY_WIDE_LEAD_FIRST_YEARS, INDY_WIDE_LEAD_RATIO, IOS_LEAD_GAP, IOS_OUTDENT,
+    IOS_THIRD, IOS_THREE, LATTICE_DARK, LATTICE_RUNS, LEAD_CUT_BOXES, LEAD_CUT_REACH, LEFT_DROP, LEFT_RISE,
+    LEVEL_NUMBER, LINE_JITTER, LINKED_HEAD, LINKED_RUNS, LIVE_OVER_SOLUTION, LOOSE_UNCOUNTED, LOST_REFER,
+    LOST_TEXT_CHARS, LOST_TEXT_REFUSAL, LOST_TEXT_WORDS, LOST_TOKEN, LOST_WHY_CHARS, LOST_WHY_LIGHTS, LOST_WHY_REASON,
+    LOST_WHY_WORDS, MARKED_CLOSE, MARKED_NEXT, MARKED_OPEN, MARKED_OPEN_STRAY, MARKED_RISING, MIN_PITCH, MIN_RULES,
+    NEXT_CLUE, NOTICE_NEXT, NUMBERED_EDGE, NUMBERED_LINE, NUMBER_GAP, NUMBER_GLUED, OFFSET_UNDER_GAP,
+    OFFSET_UNDER_SHARE, ONE_MISFIT, OPEN_ALIGN, OPEN_MISS, OPEN_REACH, OPEN_ROW, OPEN_ROWS, OPEN_SPAN,
+    ORDER_PLACED_MIN, ORPHAN_COUNT_HEAD, OTHER_WAY, OVER_BAND, OVER_COLUMN_INK, OVER_DEEP, OVER_DEPTH, OVER_INK,
+    OVER_REACH, OVER_WINDOW, PRINTED_HEADING, PUZZLE_NO, QUARTER_AT, QUARTER_MISREAD_LEAST, QUARTER_SHALLOW,
+    QUARTER_SLACK, QUARTER_SPANS, QUARTER_WHITE, QUICKIE_ACROSS, QUICKIE_HEADING, QUICKIE_WORD, QUICK_CLUES,
+    QUICK_DIRECTION_CLUES, QUICK_WORDS, REREAD_TELE_LEFT, RIGHT_DROP, RIGHT_FOREIGN, RIGHT_GUTTER, RIGHT_INK,
+    RIGHT_REACH, RIGHT_RISE, RIGHT_SPAN, ROW_DEPTH, RULE_BAR, RULE_GLYPHS, RULE_SHARE, RUN_ON, RUN_ON_HEAD,
+    SCAN_WIDTH, SHORT_RANK, SIDES_BAND, SIDES_LEFT, SMALL_GRID_SHARE, SOLO_MOST, SOLO_YEARS, SOLUTION_BLOCK,
+    SOLUTION_HEAD, SPECK_HEAD, SPLIT_SLACK, SPLIT_SPILL, STOP, STRADDLE_NUMBER, STRADDLE_OPENS, STRAY_NUMBERED,
+    STRIP_EDGE, STRIP_GUTTER, STRIP_INK, STRIP_MIN, STRIP_RULE, STRIP_TITLE, STRIP_YEARS, SUB_DEPTH, SUB_INK,
+    SUNDAY_CLUE_NUMBER, SUNDAY_GUTTER, SUNDAY_NOTICE_HEADING, SUNDAY_PRIZE_NOTICE, SUNDAY_QUICKIE_LEFT,
+    SUNDAY_SIDES_LEFT, SUNDAY_WIDE_LEFT, SUNTEL_DROP, TELE_CUT_GAP, TELE_CUT_INK, TELE_CUT_PAD, TELE_CUT_REACH,
+    TELE_CUT_RULE, TIDIED_NUMBERED_MIN, TIDIED_OUTSIDE, TIDIED_SPECKS, TITLE_COL_INK, TITLE_GAP, TITLE_GRID_SHARE,
+    TITLE_INDENT, TYPICAL_LINE, UNDER_THREE, VLM_NOTE, WEEKDAY_NEAR, WIDEN_HEADS, _BARE_NUMBER, _COUNT_END,
+    _COUNT_FIRST, _COUNT_FIRST_HEAD, _INDY_COUNT_END, _INDY_LETTERS, _INDY_NUMBER_START, _OPENING_NUMBER,
+    _SOLUTION_PUZZLE, _SOLUTION_WORD, _WORD_OPENS, _marked_starts, _overlap, _tidied_lines, _whole, across_notices,
+    alt_window_paper, and_counts, at_line, band_unglued, barred_starts, block_try, block_wide, bridge_rules,
+    bridged_split, cells_under, centred_lines, clipped_top_strips, clues_left, concise_gale, count_first, counted,
+    crossing_words, cut_at_gutters, down_at, edge_candidates, edge_cut, far_edges, first_clue_set, four_plan,
+    ft_clear_edge, ft_foot, ft_rise, ft_stray_top, ft_third_numbered, gap_rows, gapped_align, glued_a, glued_starts,
+    grid_shaped, grow_note, grow_saturated, grown_edges, grown_window, head_over, heading_room, hung_edge,
+    hung_margin, hung_rows, indented_column, indy_band_cut, indy_band_edge, indy_indent_lead, indy_near,
+    indy_pair_heads, indy_print_groups, indy_rise, indy_side_right, indy_span_end, indy_starts, indy_texty,
+    indy_third_default, indy_third_top, indy_three_words, indy_title_kept, indy_under_columns, indy_under_heads,
+    indy_under_numbers, indy_under_pair, indy_under_pitch, indy_wide_lead, ink_box, ink_cuts, ink_quarters,
+    ios_fit_left, ios_lead_left, ios_third_right, joined_boxes, joined_cut, joined_through, keeps_lines, lattice_runs,
+    lay_loose, lead_column, lead_cut_edge, lead_foreign_cut, left_bottom, left_column, left_edge_print, left_heads,
+    lift_unit, lift_walk, lifted_words, line_continued, linked_runs, linked_tail_numbers, live_lattice, loose_repeat,
+    loose_shaped, lost_cut, lost_line, lost_numbers_inside, lost_seen, lost_text_record, lost_why, marked_starts,
+    measured_columns, median_height, misfit_duplicate, moved_edges, notice_dropped, number_cut, number_edges,
+    number_value, numbers_joined, offset_under, opening_numbers, order_placed, otsu_cut, overhang, overhang_deep,
+    parse_text, past_last_edge, pitch_even, printed_heading, quarter_bands_rise, quarter_descents, quarter_gutters,
+    quarter_lead, quarter_rising, quick_set, read_cache, reader_rows, right_foreign, route_note, row_next,
+    rule_residue, rule_runs, ruled_apart, run_on_foot, run_on_only, sides_columns, sized_for, small_grid, solo_cut,
+    solo_numbers, spaced, split_across, squared, stops, stray_runs, strip_over, sunday_lead_best, sunday_left,
+    sunday_notice_end, sunday_notice_line, sunday_single_laid, suntel_foot, tail_spliced, tele_left_due,
+    tele_left_edge, tidied_lines, tidy, title_left, title_quarters, trimmed_lead, under_solution, under_three,
+    under_unglued, unread_numbers, vlm_four, vlm_note_cut, wide_over, wide_shaped, widen_right, window_feet,
+    window_grown, window_measure, window_touch, without_edge_marks, word_boxes, word_split, year_in)
+from fa_titles import (  # moved there; every name stays this module's too
+    CITED_FIGURES_LIKE, CITED_NOT_SOLUTION, CITED_NOT_TITLE, CITED_PRIZE_WORD, CITED_TITLE_BARE, CITED_TITLE_NUMBER,
+    CITED_TITLE_WORDS, CLUE_BLOCK_ENUMS, CLUE_BLOCK_WORDS, COLUMN_GAP, CROSSWORD_UNDER, CROSSWORD_WORD, CRYPTIC_GRID,
+    DAY_HEADING, DAY_SOLUTION, DEFERRED, FIGURE_LIKE, FOOTER_LINE, FOOTER_NUMBER, FOOTER_REACH, FOOTER_SMALL,
+    FOOTER_SPELT, FT_FIGURES, FT_RUN_ON_LAGS, FT_SOL_DAYS, FT_SOL_FIGURES, FT_SOL_HOLIDAY, FT_SOL_ISSUES, FT_SOL_RUN,
+    FT_SOL_WEEKS, FT_SOL_WORD, GRID_FILL, GRID_RULES, GUARDIAN_ACROSS_LINE, GUARDIAN_ACROSS_REACH,
+    GUARDIAN_LOST_TITLE, GUARDIAN_NOT_TITLE, GUARDIAN_SET_LINE, GUARDIAN_SPELT, HEADING_ALTS, HEADING_FRAGMENT,
+    HEADING_HINT, HEADING_RUN, HEADING_START, HINT_PAD, INDY_BY, INDY_TWO_LINE_NUMBER, INDY_TWO_LINE_REACH,
+    INDY_TWO_LINE_STRICT, INDY_TWO_LINE_TITLE, INSET_EVEN, INSET_RULES, INSET_RULE_SHARE, IOS_HEAD_BEELZEBUB,
+    IOS_HEAD_NUMBER, IOS_HEAD_PRIZE, LATTICE_APART, LATTICE_JOIN, LATTICE_RULE, LATTICE_SHARE, MID_OPENING,
+    NATION_HYPHEN_TITLE, NATION_LIST_HEAD, NOTE_LINE, OCR_MISREADS, OTHER_SERIES_TITLE, QUICK_STACK_DROP,
+    QUICK_STACK_SHIFT, QUICK_WORD, ROW_JOIN_GAP, ROW_JOIN_RISE, SMALL_LONE, SMALL_SLACK, SMALL_TOP, SOLUTION_GLUED,
+    SOLUTION_SMALL, SOLUTION_TO_PUZZLE, SOLUTION_WORD, SOL_RUN_NO, SOL_RUN_WORD, SPELT_SKIP, SPELT_WORDS,
+    SUNDAY_FIGURES, SUNDAY_HEAD_LIKE, SUNDAY_HEAD_NUMBER, SUNDAY_LABEL_FIGURES, SUNDAY_WEEKLY_DAYS,
+    SUNDAY_WEEKLY_FIRST, SUNDAY_WINNERS_BACK, SUNDAY_WINNERS_DAYS, TELEGRAPH_ACROSS_LINE, TELEGRAPH_DOWN_LINE,
+    TELEGRAPH_HEAD_LEN, TELEGRAPH_PAIR_Y, TELEGRAPH_PRIZE_DAYS, TELE_DOWN_WORD, TELE_HEAD_NUMBER, TELE_LOOSE_SOLUTION,
+    TELE_NUMBER_ACROSS, TELE_PRIZE_LINE_DATE, TELE_PRIZE_LINE_LEFT, TELE_PRIZE_LINE_RIGHT, TELE_RUN, TELE_RUN_FIGURES,
+    TELE_RUN_NO, TELE_RUN_ON_LAGS, TITLE_LEAD, TITLE_REACH, TITLE_SMALL, TITLE_STRIP, _CLUE_ENUM, _DOWN_LINE,
+    _FT_MISREAD_NO, _INDY_DAY_NUMBER, _INDY_MONTHS, _MONTH_PREFIXES, _pairs, apart_blocks, block_cut, box_gap,
+    box_lattice, box_within, boxes_overlap, cited_figures_agree, cited_heading_number, cited_headings, cited_placed,
+    cited_prize_dated, cited_prize_heading, cited_solution_word, clue_block, column_heading_like, column_headings,
+    cut_band_lines, day_headings, early_band_words, edit_distance_within, entry_cells, even_rules, far_title_band,
+    footer_titles, ft_djvu_solutions, ft_run_on_solutions, ft_tolerant_lines, gale_clue_block, grid_lined, grid_ruled,
+    guardian_agrees, guardian_loose_titles, heading_figures, hint_strips, host_heading_lines, indy_banner_text,
+    indy_dated_number, indy_day_number, indy_day_solutions, indy_stacked_banners, indy_two_line, inset_grid,
+    ios_headings_loose, ios_loose_rows, issues_between, lattice_blocks, lattice_paper, list_left, marked_solution,
+    mend_misreads, named_day_headings, nation_hyphen_numbers, nation_list_text, nation_list_windows, number_word,
+    other_headed, other_series_titles, paired_titles, prize_headings, quick_captions, quick_rows, row_joined_lines,
+    run_on_solutions, small_titles, solution_heading_words, solution_like, solution_over_number, solution_to_puzzle,
+    solution_word, spelt_agrees, spelt_ordinal, split_words, sunday_across_labels, sunday_heading_blocks,
+    sunday_headings_loose, sunday_loose_rows, sunday_near_titled, sunday_no_labels, sunday_winners_mended,
+    tele_loose_heading, tele_numbered_found, tele_numbered_heads, tele_pair_heads, tele_prize_line_date,
+    tele_prize_line_numbers, tele_prize_whole_headings, tele_run_on_solutions, telegraph_loose_heading, title_bands,
+    title_over_box, title_over_paper, title_strips, titled_solutions, weekly_pairs, window_first_opening)
+from fa_lights import (  # moved there; every name stays this module's too
+    AGREED_TOP, CLUE_SOLVER, FILED_MIN, FIT_TAG, FLOOR_CELLS, FLOOR_MARGIN, LONG_MARGIN, LONG_MIN, MEND_GAPS,
+    PAIRED_TOP, PIECE_SHORT, RIVAL_P, SHIFT_ADDED_P, SOLUTION_PROMPT, SWAP_MAX, TOOL, TWICE_NAMES, VLM_ALONE_OPEN,
+    VLM_ALONE_P, VLM_FLOOR, VLM_RIVAL_OWN, VLM_UNLISTED_TOP, _attested_stood, _left_blank, _light_key, _pieces_listed,
+    _set_printed, _vlm_word, agreed_held, agreed_lights, agreed_word, attested_lights, attested_stands,
+    candidate_pick, classed_clash, clue_solvable, clue_solved_for, clue_solved_lights, clue_texts, crossed_word,
+    filed_word, fit_lights, floor_word, held_agreed, held_blank_unchecked, joint_rival, linked_fragment,
+    linked_groups, linked_name, linked_reads, linked_shifted, lone_answers, lone_cells, long_word, mark_clue_solved,
+    mend_word, misread_rival, model_solved, near_word, our_lights, paired_word, prepped_strip, read_agreed,
+    reply_word, rival_away, rival_own, set_fit_lights, settle_printed, shifted_word, spelt_word, strip_prompt,
+    swap_word, sync_printed, twice_word, unconflicted, unlisted_word, unprinted, unsupported_cells, unsure_lone,
+    vlm_stands, word_away)
+from fa_clues import (  # moved there; every name stays this module's too
+    AGREE_SIMILAR, BROKEN_NOTE, CLUE_NOTE, CLUE_NUMBER_WORD, COLUMN_GLUE_GAIN, COUNT_LABEL, COUNT_LINE,
+    COUNT_WORDS_OPEN, COUNT_WORD_MISREAD, CROP_END, CROSS_LEVEL, CUT_SHORT, DANGLING_END, DOTTED_INITIALS, EDGE_EXTRA,
+    FT_CUT_GAPS, FT_FRAGMENT_LEFT, FUNCTION_WORDS, GARBLED_CONTEXT, GARBLED_END, GARBLED_FLAG, GARBLED_KIND_WHY,
+    GARBLED_VOUCH, GARBLED_WHY, GLUED_ALIKE, GLUED_RUN, GLUED_SHORT, GLUED_TOKEN, HELD_GONE, LABELLED_COUNT,
+    LEAD_NUMBER, LEFT_OVER, LIGATURE_READS, LOST_BREAK_TAIL, LOST_EDGE_LINES, LOST_LINE_ALIKE, LOST_LINE_LEAST,
+    LOST_LINE_MOST, LOST_LINE_MOST_LINES, LOST_SIDE_GUTTER, LOST_SIDE_INK, LOST_SIDE_PIECES, LOST_SIDE_WIDE, MIN_TILE,
+    ORDINAL, POINTER_CLUE, READ_TWICE_WORDS, RELAY_WORDS, REPEATED, RESPACE_SHORT, RESPACE_TOKENS, REWRITE_LIKENESS,
+    RING_ALT, RUN_ON_LISTED, SPELT_COUNT, TAIL_CLUE_LETTERS, TAIL_RESTORED_WORDS, TAIL_STEM_LETTERS,
+    TAIL_WORD_LETTERS, TITLE_QUARTERS_KINDS, VOTE_OTHER_ALIKE, _COUNT_LETTER, _COUNT_TAIL, _CUT_OPEN, _EDGE_HEAD,
+    _LATER_WIDTH, _NOTICE_TAIL, _SPELT, _UNGLUE, _alnum, _blank_covered, _blank_word, _broken, _clue_letters,
+    _clue_number, _column_edge, _cut_agreed, _cut_alignment, _cut_alike, _cut_inside, _cut_lines, _cut_seen,
+    _cut_shown, _doubled, _edge_words, _end_settled, _flagged, _held_conflicts, _held_gone, _held_points,
+    _held_spelling, _held_swaps, _held_word, _holds_words, _hyphen_end, _in_clue, _joined, _joined_rows, _known,
+    _known_as, _later_lines, _later_settled, _letter_breaks, _ligature_word, _ligatured_line, _line_body, _line_words,
+    _missing_at, _missing_word, _one_line, _pitch, _pitch_once, _printed_take, _reads_after, _relay_doubt,
+    _relay_enum, _repeats, _settled_line, _squeeze, _swapped, _tidy, _two_off, _whole_end, _words_listed,
+    alike_foldable, alike_word, alt_rank, band_readers, borrowed_run, breaks_lost, carry_preamble,
+    collapse_held_spaces, cols_cut, content_words, context_alike, count_closed_text, count_slipped, count_spliced,
+    count_tail_lights, covered_by_pieces, crossed_replaced, cut_fragments, cut_laid, cut_laid_settled, cut_listed,
+    cut_mended_text, drops_orphans, edge_lines, edge_reach, end_completed, fill_blanks, flawed_lights, foreign_count,
+    fragment_ends, fragment_gained, ft_cut_restored, ft_fragment_of, ft_fragments_mended, fuller_clue, fuller_merge,
+    fuller_reading, function_word, furniture_gained, gains_neighbour, garbled_accept, garbled_band, garbled_blank,
+    garbled_box, garbled_ends_alike, garbled_kind, garbled_own, garbled_readers, garbled_vouchable, garbled_vouched,
+    glue_dropped, glue_tokens, grid_count_over, heads_restored, held_count, holds_other_clue, holds_words,
+    inside_replaced, late_lent, lend_laid, level_lines, line_ends_restored, line_words, lines_below, link_group,
+    lone_stops_dropped, lost_heads, lost_line_pieces, lost_line_split, lost_line_text, lost_line_top, mends,
+    mid_other, named_lights, neighbour_tail, neighbour_words_dropped, notice_tail_line, number_restored, numbers_held,
+    ocr_letters, one_gained, own_lines, own_words, placed_alike, pooled_laid, read_twice, reader_equals, regressed,
+    regressions, reread_clean, respace_flagged, rest_after, rewritten, run_on_lights, run_on_listed, run_on_replaced,
+    short_laid, spaces_collapsed, spans_level, split_glued, split_glued_line, stray_only, stub_of, suspect_relay_ok,
+    tail_restored, tiled, token_run, trimmed_lights, two_placed, unfit_held, ungluing, unlabelled,
+    verdict_refused_blank, vlm_carried, vote_other, words_alike, words_dropped, words_of, words_printed, words_run,
+    words_spaced)
 
 TOOLS = Path(__file__).resolve().parent
 ROOT = TOOLS.parent
 
-SERIES = "times"
 CACHE = downloads.ARCHIVE_ORG
 CROPS = Path(os.path.expanduser("~/.cache/archive_org_crops"))
 SOURCE = downloads.ARCHIVE_ORG_SOURCE
-TOOL = edition_commit.TOOL
-#: archive.org's Times items.
-ITEM = re.compile(r"NewsUK(19\d\d)UKEnglish$")
-#: The Gale page images tools/gale_inbox.py lays out as Times editions of the
-#: same shape (GaleTimes<year>UKEnglish/<date>), read as a paper of their own
-#: (GALE).
-GALE_ITEM = re.compile(r"GaleTimes((?:19|20)\d\d)UKEnglish$")
 #: {edition} is "<item>/<file base name>", quoted: an item holds a whole year
 #: of editions, and archive.org opens one's scan only at the path naming its
 #: file ("May 28 1974, The Times, #59100, UK (en)"); the item alone opens
@@ -298,350 +462,6 @@ def page_url(d, found, leaf):
     return url or PAGE_URL.format(edition=edition_of(d, found), leaf=leaf)
 
 
-#: The Times's numbers ran 4 digits ("8,565") until No 10,000 in May 1962.
-NUMBER = r"(\d{1,2}[,.\s]?\d{3})"
-#: The daily cryptic's title: not the Concise, the Jumbo, Times Two, the
-#: Listener or a solution heading (none of those words before "Crossword").
-#: The OCR garbles the words before "Crossword" ("Tfee Th:es", "THETIMES",
-#: "I he l imes"), puts a mark before or after it ("Crossword . No."), runs
-#: "No" on ("PuzzleNo") and "Times" into it ("TimesCrossword"), garbles
-#: "Puzzle" before a "No" ("Pnzzle No", "Pu/zle No"), splits "Crossword" ("Or ossword"), drops "No",
-#: triples its s (1983-01-12's "The Times Crosssword Puzzle No 16,025", so printed: Gale's text reads it so too),
-#: splits the number ("1 8,862", "17,1 11"),
-#: reads its comma as any mark ("21*065") and its 1 as i ("i.5,543"); the
-#: number is four digits before No 10,000 (1962: "No. 8,565");
-#: read_puzzle checks the number against the date.
-TITLE = re.compile(r"^\W*(?:(?!(?:sunday|conc\w*|jumbo|two|quick|\w*stener|solutions?|to|of)\b)\S{1,8}\s+){0,4}?"
-                   r"(?:(?:the)?\s?t[il1]mes)?\W{0,3}[co0]r\s?os{2,3}word\W{0,3}"
-                   r"(?:puzzle\W{0,3}|[^\s\d]{4,7}?\s*(?=n[o0]\b))?(?:n[o0]\W{0,3})?\s*"
-                   r"([\dTIil][.,]?\s?\d[^\w\s]{0,2}\s?\d\s?\d(?:\s?\d)?)(?!\d)", re.IGNORECASE)
-#: The previous puzzle's solution, printed under the clues ("to" read "tn").
-SOLUTION = re.compile(r"^\W*solution\s+(?:t[o0n]|o[fl])\s+puzzle\s+n[o0]\.?\s*" + NUMBER, re.I)
-#: How many puzzles before a page's title the solutions under it are: the day
-#: before's, and on a Saturday also the prize from the Saturday before.
-SOLUTION_LAGS = (1, 6)
-#: How many puzzles before a Saturday's title the Saturday before's prize is
-#: in a week a holiday took one or two issues from (Christmas: 16,618 under
-#: 16,622).
-HOLIDAY_LAGS = (4, 5)
-#: A solution heading as the OCR garbles it ("Solution of Push No. 15,645",
-#: "Solution to Tuzzle No I5.13S", 1986's "Solution to No 16,983"): a word, a
-#: connective, a word ("Puzzle"; none when the first is "Solution"), maybe "No",
-#: the connective run into the word where the OCR lost the space between
-#: ("Solution ofPtazfe No 15,761", "Solution oTPnzzle No 16.147": a lowercase
-#: letter, then a capital),
-#: then the number, maybe read in pieces ("15 ,751", "19,7 1 1", "1 9.037",
-#: ". 15, 244", the 1960s' "No. 1 10,530": a speck before the whole number, its piece six marks), and
-#: the dot leader the 1940s-60s heading runs on into read glued to it ("SOLUTION OF PUZZLE No. 10,052....",
-#: 1962-07-28: ten marks, past the seven a number takes; "PUZZLE.No.-10,308..-");
-#: solution_number() decides.
-LOOSE_NUMBER = r"(?:[nm][^\s\d]{0,2}\s*)?(\S{1,7}(?:\s\S{1,6}){0,2})[-.,:;]{0,8}$"
-#: A heading's number read whole and clean after a speck of one or two marks ("1 10,530", ".1 10,846"):
-#: solution_at takes it where it is one expected, the speck's digit read on making it none.
-SPECKED_NUMBER = re.compile(r"^\S{1,2}\s+(\d{1,2}[,.]\d{3})\W{0,8}$")
-#: How many puzzles before a Monday's title the Saturday prize it prints the solution of is
-#: (2006-10-23's 23,427: "Solution to Prize Crossword 23,420"): the Gale Times of 2000-2012
-#: printed a Saturday's prize solution on the Monday week after, nine days on, headed "Solution
-#: to Prize Crossword N" (2006) or "Prize solution N" (2009).
-PRIZE_LAG = 7
-#: That heading: maybe "Solution to", then "Prize" and "Crossword" or "Solution", then the
-#: number (LOOSE_NUMBER); prize_words() judges the words.
-PRIZE_SOLUTION = re.compile(r"^\W*(?:(\S{4,11})\s+(\S{1,3})\s+)?(\S{4,7})\s+(\S{5,10})\W*\s+" + r"(?:[nm][^\s\d]{0,2}\s*)?"
-                            r"(\S{1,7}(?:\s\S{1,5}){0,2})$", re.IGNORECASE)
-#: The 2006-07 Gale Times Monday's heading of the Saturday prize's solution: "Competition Solution 23,450"
-#: (2006-11-27; no "Prize" word, so no PRIZE_SOLUTION): its words like "competition" and "solution".
-COMPETITION_SOLUTION = re.compile(r"^\W*(\S{9,13})\s+(\S{6,10})\W*\s+(\S{1,7}(?:\s\S{1,5}){0,2})$", re.IGNORECASE)
-#: How many titles before its host's a championship puzzle (WEEK_ON_SOLUTIONS) is: six a week on, seven
-#: eight days on (2011-14), nine eleven days on (1988-91's qualifiers).
-CHAMPIONSHIP_LAGS = (6, 7, 9)
-#: A championship puzzle's solution heading: "Solution to Eliminator Puzzle No 17,907", "Solution to the
-#: Qualifying Puzzle No 21,156", "Solution to Championship Qualifying Puzzle No 17,565", "Solution to Second
-#: Qualifying puzzle 25,786", "Solution to qualifier No 25,762", 1988-01-25's "Solution to The Times Collins" over
-#: "Dictionaries Crossword Champ-" over "ionship Qualifying Puzzle No 17,565" (when read joined: its lines set too tight for
-#: host_heading_lines and column_headings to join, 1988-01-25 and 1991-01-28 read none yet),
-#: 2012's "1st Qualifier 25,116" (no "Solution"): maybe "Solution to", up to eight words (the sponsor's name, an
-#: ordinal), the word (championship_number judges them), maybe "Puzzle", maybe "No", the number.
-CHAMPIONSHIP_SOLUTION = re.compile(r"^\W*(?:(\S{4,11})\s+(\S{1,3})\s+)?((?:\S+\s+){0,8}?)"
-                                   r"(\S{8,11})\s+(?:p\S{3,5}\s+)?(?:\S?n[o0]\W{0,2}\s*)?(\d\S{1,6}(?:\s\S{1,4})?)$",
-                                   re.IGNORECASE)
-#: The ordinal a CHAMPIONSHIP_SOLUTION with no "Solution" word must open on.
-CHAMPIONSHIP_ORDINAL = re.compile(r"^(?:1st|2nd|3rd|4th|first|second|third|fourth|final)$", re.IGNORECASE)
-
-
-def championship_number(text, expected):
-    """The number of `expected` (solution_number) heading `text` reads as a CHAMPIONSHIP_SOLUTION, or None:
-    its word like "eliminator", "qualifier" or "qualifying", opened by a word like "solution" or by an ordinal
-    alone (CHAMPIONSHIP_ORDINAL), no word between naming a day ("The solution to yesterday's eliminator puzzle
-    17,595 will appear", the next day's deferral, is none) or holding a digit (bar an ordinal), a number of four
-    digits or more. A word run into the next ("toQualifyingPuzzle23,357") is parted and a speck dropped
-    (unspecked) first."""
-    text = re.sub(r"(?<=[a-z])(?=[A-Z])|(?<=[A-Za-z])(?=\d)", " ", unspecked(text))
-    m = CHAMPIONSHIP_SOLUTION.match(text)
-    if not m or re.search(r"\d", m[4]) or not any(like(re.sub(r"[^a-z]", "", m[4].lower()), w)
-                                                  for w in ("eliminator", "qualifier", "qualifying")):
-        return None
-    lead, between = m[1], m[3].split()
-    if lead and (not like(lead, "solution") or re.search(r"\d", lead)) \
-            or not lead and not (len(between) == 1 and CHAMPIONSHIP_ORDINAL.match(between[0])):
-        return None
-    if any(re.search(r"day", w, re.IGNORECASE) or re.search(r"\d", w) and not CHAMPIONSHIP_ORDINAL.match(w)
-           for w in between) or len(re.findall(r"\d", m[5])) < 4:
-        return None
-    return solution_number(m[5], expected)
-
-
-def prize_words(m):
-    """Whether PRIZE_SOLUTION match `m`'s words read as "Solution to Prize Crossword" or "Prize
-    solution"."""
-    lead, _, prize, word = m.groups()[:4]
-    if not like(prize, "prize"):
-        return False
-    if lead:
-        return like(lead, "solution") and (like(word, "crossword") or like(word, "puzzle"))
-    return like(word, "solution")
-
-
-YESTERDAY_SOLUTION = re.compile(r"^\W*yesterday\W?s\s+s[o0]l\w{3,5}\s+" + LOOSE_NUMBER, re.IGNORECASE)
-LOOSE_SOLUTION = re.compile(r"^\W*(\S{4,11})\s+(\S{1,3})(?:\s+|(?-i:(?<=[a-z])(?=[A-Z])))(?:(\S{3,9})\s+)?" + LOOSE_NUMBER,
-                            re.IGNORECASE)
-#: The 1980s-90s heading: "The Solution" over "No 16,219".
-SOLUTION_OVER = re.compile(r"^\W*(?:the\s+)?(\S{6,10})\W*$", re.IGNORECASE)
-NUMBER_UNDER = re.compile(r"^\W*" + LOOSE_NUMBER, re.IGNORECASE)
-#: What each digit reads as: letters and marks first; a digit misread as
-#: another (8 as 3) costs half a wrong one.
-DIGIT_READS = {"0": ("ODQUoucC()", "689"), "1": ("IilLTtJj|!/]", "7"), "2": ("Zz", "7"), "3": ("B", "85"),
-               "4": ("Aa", "1"), "5": ("Ss$", "63"), "6": ("Gb", "580"), "7": ("?", "12"),
-               "8": ("BS&", "3605"), "9": ("gq", "0")}
-#: What each side of a 0 the OCR reads as two marks ("211443" for 20,443,
-#: "2IL287" for 20,287) reads as: a 0 read so costs a digit-for-digit misread.
-ZERO_HALVES = "1IilL|!()[]"
-#: The most a misread number may cost (solution_number: a wrong digit 2, a
-#: digit-for-digit misread 1, one dropped or extra 2).
-REPAIR_COST = 2
-
-
-def read_cost(read, want):
-    """What it costs to read the digits `want` as `read` (separators gone)."""
-    def at(r, w):
-        letters, digits_ = DIGIT_READS[w]
-        return 0 if r == w or r in letters else 1 if r in digits_ else 2
-    if len(read) == len(want):
-        return sum(at(r, w) for r, w in zip(read, want))
-    if len(read) == len(want) - 1:
-        return 2 + min(read_cost(read, want[:k] + want[k + 1:]) for k in range(len(want)))
-    if len(read) == len(want) + 1:
-        split = [1 + read_cost(read[:k] + w + read[k + 2:], want) for k, w in enumerate(want)
-                 if w == "0" and read[k] in ZERO_HALVES and read[k + 1] in ZERO_HALVES]
-        return min([2 + min(read_cost(read[:k] + read[k + 1:], want) for k in range(len(read)))] + split)
-    return REPAIR_COST + 1
-
-
-def solution_number(text, expected):
-    """The number of `expected` a heading's misread number `text` is, or
-    None: the one it costs least to read as (read_cost, at most
-    REPAIR_COST), and no other as cheap. A clean read near one expected
-    but not it ("15,683" under the title 15,683) is the title or the
-    heading misread, and which is unknowable: None."""
-    read = clue_text.number_figures(text)
-    if read.isdigit() and int(read) in expected:
-        return int(read)
-    if read.isdigit() and any(abs(int(read) - e) < 10 for e in expected):
-        return None
-    costs = sorted((read_cost(read, str(e)), e) for e in expected if e > 0)
-    if costs and costs[0][0] <= REPAIR_COST and (len(costs) == 1 or costs[1][0] > costs[0][0]):
-        return costs[0][1]
-    return None
-
-
-def like(word, model):
-    return SequenceMatcher(None, word.lower(), model).ratio() >= 0.6
-
-
-def solution_headings(lines, titles):
-    """[(number, box)] of the solution headings on a leaf whose titles are
-    `titles`: each line, or its tail past a clue column the OCR ran it on
-    from, reading as LOOSE_SOLUTION with "solution" or "puzzle" like
-    itself, whose number is one SOLUTION_LAGS before a title
-    (solution_number), or read clean as one HOLIDAY_LAGS before (a week
-    short of an issue: linked_solutions keeps it only where the filed
-    dates say a prize was), or one CHAMPIONSHIP_LAGS before (a championship
-    puzzle's, its heading's word read, or the plain "Solution to 25,451" of
-    2013-04-25 read clean: linked_solutions keeps it only where hosted
-    names it, WEEK_ON_SOLUTIONS or a prize Monday's). With no title read, SOLUTION's exact headings."""
-    if not titles:
-        return headings(lines, SOLUTION)
-    expected = {t - lag for t in titles for lag in SOLUTION_LAGS}
-    champion = {t - lag for t in titles for lag in CHAMPIONSHIP_LAGS}
-    clean = ({t - lag for t in titles for lag in HOLIDAY_LAGS} | champion) - expected
-    prize = {t - PRIZE_LAG for t in titles}
-    found = []
-    for ws in lines:
-        k = 0
-        while k < len(ws):
-            end = solution_at(ws, k, expected, clean, prize, champion)
-            if end is None:
-                k += 1
-                continue
-            n, j = end
-            part = ws[k:j + 1]
-            found.append((n, (min(v[0] for v in part), min(v[1] for v in part),
-                              max(v[2] for v in part), max(v[3] for v in part))))
-            k = j + 1
-    return found + solutions_over(lines, expected)
-
-
-def solution_at(ws, k, expected, clean=(), prize=(), champion=()):
-    """(number, last word's index) of the shortest LOOSE_SOLUTION heading
-    opening at word `k` of a line whose number is one of `expected`
-    (solution_number), or read digit for digit as one of `clean`, or a
-    PRIZE_SOLUTION heading numbered one of `prize`, or a championship puzzle's
-    (championship_number) numbered one of `expected` or `champion`, or None. A line may hold two ("Solution to Puzzle
-    No 19,243 Solution to Punk No 19.248"): solution_headings reads on past
-    the first."""
-    text = ""
-    for j in range(k, len(ws)):
-        text = (text + " " + ws[j][4]).strip()
-        if re.search(r"(?i)l[il1]m[il1]n|ual[il1]f", text):  # (a cheap test first: most lines name none)
-            n = championship_number(text, set(expected) | set(champion))
-            if n is not None:
-                return n, j
-        if prize:
-            p = PRIZE_SOLUTION.match(text)
-            if p and prize_words(p) and not re.search(r"\d", "".join(g or "" for g in p.groups()[:4])):
-                n = solution_number(p[5], prize)
-                if n is not None:
-                    return n, j
-            c = COMPETITION_SOLUTION.match(text)
-            if c and like(c[1], "competition") and like(c[2], "solution") and not re.search(r"\d", c[1] + c[2]) \
-                    and re.fullmatch(r"\d{1,2}[,.]\d{3}\W?", c[3]) and number_of(c[3].rstrip(".,:;")) in prize:
-                return number_of(c[3].rstrip(".,:;")), j  # read clean, no repair: one reader's "23, 530"
-                # beside the others' "23,539" (2007-03-12) is no number of its own
-        y = YESTERDAY_SOLUTION.match(text)
-        if y:  # the 2009-10 Gale Times: "Yesterday's solution 24,378" over its grid
-            n = solution_number(y[1], expected)
-            if n is not None:
-                return n, j
-            continue
-        m = LOOSE_SOLUTION.match(text) or LOOSE_SOLUTION.match(unspecked(text))
-        if not m or not (like(m[1], "solution") or m[3] and like(m[3], "puzzle")) \
-                or re.search(r"\d", m[1] + (m[3] or "")) or len(re.findall(r"\d", m[4])) < 2:
-            continue  # (a number of fewer than two digits is a word: "SoL.uTioN OF Puzzt" read
-            # its "Puzzt" as 10221, u 0, z 2, t 1, and linked 1964-02-12's grid of 10,530 to it)
-        n = solution_number(m[4], expected)
-        s = n is None and SPECKED_NUMBER.match(m[4])
-        if s and number_of(s[1]) in expected:
-            n = number_of(s[1])
-        read = re.sub(r"[\s,.]", "", m[4])
-        if n is None and read.isdigit() and int(read) in clean:
-            n = int(read)
-        if n is not None:
-            return n, j
-    return None
-
-
-#: Marks the OCR glues between a heading's words ("Solution to.Puzzle",
-#: "Solution-to", "Puzzle:No"), or between its last word and the number ("Solution to Crossword.21,677",
-#: "Crossword. 21,677": 2001-03-17).
-GLUED_MARKS = re.compile(r"(?<=[A-Za-z])[.:\-'’`]+(?=[A-Za-z]|\s?\d)")
-#: A speck read as a word of its own between a heading's words: marks
-#: ("No : 14,276"), or one character before a word ("Solution 1 to Puzzle",
-#: RapidOCR's "Solution" + "n of Puzzle" where its second box starts inside
-#: the first).
-SPECK = re.compile(r"(?<=\s)(?:[^\w\s]+\s+|\w\s+(?=[A-Za-z]))")
-
-
-def unspecked(text):
-    """A heading line's `text` with GLUED_MARKS parted and SPECK words
-    dropped: what solution_at reads where the line as read is no
-    LOOSE_SOLUTION."""
-    return SPECK.sub("", GLUED_MARKS.sub(" ", text))
-
-
-def solutions_over(lines, expected):
-    """[(number, box)] of each "The Solution" line (SOLUTION_OVER) with a
-    "No 16,219" line (NUMBER_UNDER, solution_number) next under it, the two
-    overlapping across, or under a "Prize Puzzle" line (PRIZE_UNDER) next
-    under it (the 1984 Monday's Saturday prize solution)."""
-    found = []
-    for ws in lines:
-        m = SOLUTION_OVER.match(" ".join(w[4] for w in ws))
-        if not m or not like(m[1], "solution"):
-            continue
-        under = lines_under(lines, ws)
-        if under and PRIZE_UNDER.match(" ".join(w[4] for w in under[0])):
-            under = lines_under(lines, under[0])
-        for u in under[:1]:
-            num = NUMBER_UNDER.match(" ".join(w[4] for w in u))
-            n = num and solution_number(num[1], expected)
-            if n:
-                found.append((n, box_of(ws + u)))
-                continue
-            # The number's words alone: the Telegraph's "No.19,965" shares its row with "Yesterday's Quick Solution".
-            for j in range(1, min(len(u), 3)):
-                num = NUMBER_UNDER.match(" ".join(w[4] for w in u[:j]))
-                n = num and solution_number(num[1], expected)
-                if n:
-                    found.append((n, box_of(ws + u[:j])))
-                    break
-    return found
-
-
-def lines_under(lines, ws):
-    """The `lines` starting within two of line `ws`'s heights under it and
-    overlapping it across, top first."""
-    top = box_of(ws)
-    return sorted((u for u in lines if u is not ws and top[3] <= box_of(u)[1] <= top[3] + 2 * (top[3] - top[1])
-                   and box_of(u)[0] < top[2] and box_of(u)[2] > top[0]), key=lambda u: box_of(u)[1])
-
-
-#: The line between "The Solution" and its number on a prize puzzle's.
-PRIZE_UNDER = re.compile(r"^\W*prize\s+p\S{4,6}\W*$", re.IGNORECASE)
-
-
-#: A column line that ends the clues.
-STOP = re.compile(r"^\W*(solution|yesterday\W?s\s+solution|crossword|concise|times\s+two|the\s+times\s+crossword|the\s+solution\s+(?:to|of)"
-                  r"|championship|jumbo|\w{0,10}\s+(of|to)\s+puzzle|\S{4,9}\s+t[ao]m+or+ow|publ\w+\s+by"
-                  r"|\S+\s+cr[o0]s+w[o0u]r?d\W+\w{2,5}\s+\d+)\b", re.I)
-#: A line opening on a lowercase word ("championship. possibly (4).") runs
-#: on a clue from the line above: a notice opens on a capital.
-CONTINUED = re.compile(r"\W*[a-z]{4,}\b")
-#: The solution heading under a column, its opening misread ("cotution of
-#: Puzzle No 13.682", "^j^on D f Puzzle No 13.682", 1974): no clue's line
-#: ends on a puzzle's number.
-PUZZLE_NO = re.compile(r"\bp[uo]\S{2,4}\s+n[o0]\.?\s*\d{1,2}\s?[.,]?\s?\d{3}\W{0,2}$", re.I)
-#: A clue's count closing a line ("(6.3.6).", "(4-4)"): the line is a clue's last, never a notice's.
-#: Gale 1982-12-15's 5 down, "Producers of the original / Jumbo?(6.3.6).", read as a STOP line, ended
-#: the down column there: no reading laid 6-21 down.
-CLUE_COUNT_END = re.compile(r"\(\s*\d{1,2}(?:\s*[,.\-]\s*\d{1,2})*\s*\)\W{0,2}$")
-
-
-def stops(text):
-    """Whether a column line ends the clues: a STOP line, never a clue's
-    run-on line nor one closed by a clue's count, or one ending on a
-    puzzle's number."""
-    return bool(STOP.match(text)) and not CONTINUED.match(text) and not CLUE_COUNT_END.search(text) \
-        or bool(PUZZLE_NO.search(text))
-
-
-#: A text line's box height, in pixels, up to which the pixel thresholds below stand as set (GAP 80, ACROSS_GUTTER 60, ...):
-#: about the 92nd percentile of the page medians over 3,000 cached filed and refused pages 1930-2019 (their median is 24,
-#: the 25th-90th 20-29; the readers differ, Tesseract-model "times7" boxes 19, RapidOCR's 25-26). Pages set in larger
-#: type (the 1996-2002 Gale Times at 33-36, the 1991 Times at 48) get the same number of lines.
-TYPICAL_LINE = 30
-#: The pixels a page's median line height may stand over TYPICAL_LINE before it counts as larger print: the median of word
-#: boxes jitters by a pixel or two between readers and recognisers, and at 31-35 px (a few percent over) the thresholds'
-#: scaling only moved a gutter or gap cut by a word (3 of 71 filed pages' changes lost one clue, none above 35 px).
-LINE_JITTER = 2
-
-
-def at_line(px, height):
-    """`px`, a distance set at TYPICAL_LINE high text, for text `height` px high (a page's median line height, as
-    columns() measures it, less LINE_JITTER): the same number of lines, never less than `px` (a page of finer print
-    keeps today's threshold). As given when no height was measured. Read-time only: nothing reached from scan() calls
-    it."""
-    return max(px, px * (height - LINE_JITTER) / TYPICAL_LINE) if height else px
-
-
 #: The vertical gap, in pixels at TYPICAL_LINE high text (3 1/3 lines), that ends a column (at_line()).
 GAP = 80
 #: The widest such gap over a column's DOWN heading that keeps the column going: the heading the
@@ -667,10 +487,6 @@ def down_foot_runs_on(out, kept, line, last, downs, height=None):
                 and not any(clue_text.heading_of(x[4]) == "DOWN" for c in out for x in c))
 
 
-#: How far, in pixels at TYPICAL_LINE high text (2 1/2 lines), a line must start left of the split between two
-#: columns and run on right of it to be printed across both (a centred
-#: notice); a right-hand clue's outdented number starts a pixel or two left (at_line()).
-ACROSS_GUTTER = 60
 #: What a line printed across both columns reads as in columns().
 NOTICE = "\x00across the columns"
 #: The Gale Independent's help-line banner printed under the clue columns ("Can't wait until tomorrow? Get help now at
@@ -688,10 +504,6 @@ INDY_BANNER_TAIL = re.compile(r"[ \t]*(?:can.?t\s*wait\s*until\s*tomorrow|get\s*
 def banner_cut(text):
     """`text` (a reading's column text) with the Independent's help-line banner cut off its lines (INDY_BANNER_TAIL)."""
     return INDY_BANNER_TAIL.sub("", text) if text and INDY_BANNER_LINE.search(text) else text
-
-
-def number_of(text):
-    return int(re.sub(r"\D", "", text))
 
 
 # ------------------------------------------------------------ djvu.xml
@@ -731,49 +543,7 @@ def leaf_lines(xml_path, leaves):
 OBJECT_TAG = re.compile(rb"<OBJECT[\s>]")
 
 
-def headings(lines, pattern):
-    """[(number, (x0, y0, x1, y1))] of each line opening with `pattern`; the
-    box spans the words up to the number, not junk the OCR ran on into."""
-    found = []
-    for ws in lines:
-        text = ""
-        for k, w in enumerate(ws):
-            text = (text + " " + w[4]).strip()
-            m = pattern.match(text)
-            if m and not re.search(r"\w", text[m.end():]):
-                box = (min(v[0] for v in ws[:k + 1]), min(v[1] for v in ws[:k + 1]),
-                       max(v[2] for v in ws[:k + 1]), max(v[3] for v in ws[:k + 1]))
-                found.append((number_digits(m.group(1)), box))
-                break
-    return found
-
-
 # ------------------------------------------------------------ the page
-
-def ink_box(img, close=0):
-    """The largest patch of ink in a PIL image, as (x0, y0, x1, y1), or None;
-    with `close`, gaps up to that many pixels across closed first (a frame
-    the scan broke)."""
-    import numpy as np
-    gray = np.asarray(img.convert("L"), dtype=np.uint8)
-    ink = gray < trove_grid.otsu(gray)
-    if close:
-        cv2 = ocr_clues.capped_cv2()
-        ink = cv2.morphologyEx(ink.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((close, close), np.uint8)) > 0
-    return trove_grid.largest_component(ink)
-
-
-def grid_shaped(box):
-    """Whether an ink box is a grid's size and shape at the scans' 3296px
-    page width."""
-    if box is None:
-        return False
-    gw, gh = box[2] - box[0], box[3] - box[1]
-    return 500 <= gw <= 1100 and 0.85 <= gw / max(gh, 1) <= 1.18
-
-
-#: The page width grid_shaped() is measured at.
-SCAN_WIDTH = 3296
 
 
 def shaped_on(img, box):
@@ -786,38 +556,6 @@ def shaped_on(img, box):
 #: never elsewhere (locate_grid's `right`), and wider than grid_shaped's:
 #: the TLS's 15x15 is 38% of its page's width.
 GRID_RIGHT = {"galetls"}
-
-#: What every grid shape test but grid_shaped (whose pixel sizes the scan keys hash) shares: a grid is square, and
-#: its width is a share of a width measured on the page the caller already has, never a count of pixels (a page is
-#: scanned 2640-4986px wide). The title's width where the title is the page's own measure (the TLS's title is
-#: ~500px over a 720-1090px grid, 0.8-2.0 of it, 11-24 offline; the 1940-41 Times's small-printed pages'
-#: grid is 0.7-1.05 of it), the page's where it is not (the Independent's 1996-2002 titles are a bare "No 3043",
-#: 207-340px over the same 720-745px grid, the 2005-15 ones 1100px: its grid is 17-37% of the page).
-GRID_ASPECT = (0.85, 1.18)
-
-
-def squared(gw, gh):
-    """Whether a box gw wide and gh tall has a grid's aspect (GRID_ASPECT, width over height)."""
-    return GRID_ASPECT[0] <= gw / max(gh, 1) <= GRID_ASPECT[1]
-
-
-def sized_for(box, measure, share):
-    """Whether `box` is a grid's shape (squared) with a width between share[0] and share[1] of `measure`, a
-    width in the box's own pixels (the title's, or the page's)."""
-    if box is None or not measure:
-        return False
-    gw, gh = box[2] - box[0], box[3] - box[1]
-    return squared(gw, gh) and share[0] <= gw / measure <= share[1]
-
-
-#: A grid right of its title (GRID_RIGHT) as a share of the title's width: the strict test's floor and the loose
-#: ceiling the TLS's 15x15 needs, at the TLS's ~500px title.
-TITLE_GRID_SHARE = (0.7, 3.0)
-
-
-def wide_shaped(title):
-    """The shape test, (img, box) -> bool, of a grid beside the clues `title` heads: sized_for() its width."""
-    return lambda img, box: sized_for(box, title[2] - title[0], TITLE_GRID_SHARE)
 
 
 #: How far, in pixels, a crop grows on a side its largest ink touches, and
@@ -855,11 +593,6 @@ def ink_in(img, crop, fixed=(), shape=None):
 #: How far over its title a grid printed over it may end (the 1980s Times'
 #: touches it).
 ABOVE_GAP = 80
-
-
-#: How many times wider than the grid under a title a grid left of it must be
-#: for the one under it to be a solution's, not the puzzle.
-LIVE_OVER_SOLUTION = 1.5
 
 
 def locate_grid(img, title, right=False, loose=False):
@@ -940,41 +673,6 @@ FOOT_INSET = 0.1
 TITLE_OVERLAP = 12
 #: The most of a pixel row's width a fold or speck crossing a clear row inks.
 CLEAR_SHARE = 0.05
-#: The share of a strip's pixel rows a column of ink must fill to be a
-#: rule running down through it.
-RULE_SHARE = 0.7
-#: The fewest rules crossing a row of cells: a 15x15 grid's has 16, less
-#: those its blocks join.
-MIN_RULES = 8
-#: How deep, in pitches between the rules crossing it, a grid's last row of
-#: cells is, with the foot frame under it.
-ROW_DEPTH = (0.75, 1.5)
-#: The least pitch, as a share of the grid's width: a 27x27 grid's.
-MIN_PITCH = 0.03
-
-
-def rule_runs(ink):
-    """[(x0, x1)] of each run of columns of a strip of ink that fill
-    RULE_SHARE of its rows: the vertical rules (and blocks) crossing it."""
-    import numpy as np
-    full = np.concatenate(([False], ink.mean(axis=0) >= RULE_SHARE, [False]))
-    edges = np.flatnonzero(full[1:] != full[:-1])
-    return list(zip(edges[::2].tolist(), edges[1::2].tolist()))
-
-
-def cells_under(ink, foot):
-    """Whether the strip of `ink` under row `foot` is a row of cells:
-    MIN_RULES rules cross it, and it is as deep as the pitch between them.
-    A clue line touching the grid has no rules crossing it, or is shallower."""
-    import numpy as np
-    runs = rule_runs(ink[foot + 1:])
-    if len(runs) < MIN_RULES:
-        return False
-    gaps = [g for g in np.diff([a for a, _ in runs]) if g >= MIN_PITCH * ink.shape[1]]
-    if not gaps:
-        return False
-    pitch = float(np.median(gaps))
-    return ROW_DEPTH[0] * pitch <= ink.shape[0] - foot - 1 <= ROW_DEPTH[1] * pitch
 
 
 def footed(img, box):
@@ -1102,11 +800,6 @@ def scaled_under(img, title):
     return box if wide > SOLUTION_GRID[1] and solution_shaped(img)(box) else None
 
 
-#: The least share of a grid's width its title must span over it for offset_under() to take it
-#: as the grid under the title, and how far under the title's foot (a share of the grid's width)
-#: its top may start (1940-10-04: 25px).
-OFFSET_UNDER_SHARE = 0.5
-OFFSET_UNDER_GAP = 0.1
 #: The years whose Gale Times pages band_grid() reads first (surveyed 10-28: 1940-49); the others' only where refused.
 OFFSET_UNDER_FIRST_YEARS = ("1939", "1949")
 #: The later years whose Gale Times pages band_grid() reads only where the page would be refused "the
@@ -1122,16 +815,6 @@ BAND_LATE_FIRST_YEARS = ("1950", "1967")
 #: would be refused: square as grid_shaped's (squared), and
 #: SMALL_GRID_SHARE of its title's width (sized_for) (a full-size page's grid is 0.83 of it).
 SMALL_PAGE_FIRST_YEARS = ("1940", "1941")
-SMALL_GRID_SHARE = (0.7, 1.05)
-
-
-def small_grid(width, title, box):
-    """Whether ink `box` under `title`, on a page `width` px wide, is a small-printed page's grid
-    (SMALL_PAGE_FIRST_YEARS): sized_for() the title's width (SMALL_GRID_SHARE), and straddling the title's middle.
-    `width` is the page's, no longer measured against: the title is."""
-    if box is None or title is None or not width:
-        return False
-    return sized_for(box, title[2] - title[0], SMALL_GRID_SHARE) and box[0] < (title[0] + title[2]) / 2 < box[2]
 
 
 #: The gaps (pixels) closed_grid() closes in a 1940-41 page's ink before it looks for the grid.
@@ -1163,20 +846,6 @@ def closed_grid(img, title):
     if box[1] < y1 - TITLE_OVERLAP or box[0] > x1 + 120:
         return None
     return box if shaped_on(img, box) or small_grid(img.width, title, box) else None
-
-
-def offset_under(title, box):
-    """`box` when it is the grid under `title` though locate_grid() did not take it so, else None:
-    its top lies within the title's line (box[1] at or under the title's top, at most
-    OFFSET_UNDER_GAP of its width under its foot), it starts right of the title's left edge, and
-    the title spans OFFSET_UNDER_SHARE of its width. See band_grid()."""
-    if box is None:
-        return None
-    x0, y0, x1, y1 = title
-    gw = box[2] - box[0]
-    if gw <= 0 or not y0 <= box[1] <= y1 + OFFSET_UNDER_GAP * gw or not x0 < box[0]:
-        return None
-    return box if min(x1, box[2]) - box[0] >= OFFSET_UNDER_SHARE * gw else None
 
 
 def band_grid(img, title, box=None):
@@ -1335,23 +1004,6 @@ def head_grid(d, img, title, box):
     return lattice_left_grid(img, right, title, side) or box
 
 
-#: A grid's black cells print every other cell, so its dark rows and columns (over LATTICE_DARK of a window's width) come as
-#: a run of equal cells at twice the cell's pitch; LATTICE_RUNS the fewest such runs of a 13-15 cell grid.
-LATTICE_DARK, LATTICE_RUNS = 0.3, 5
-
-
-def lattice_runs(profile, dark=LATTICE_DARK):
-    """[(start, end)] of the runs of `profile` at or over `dark`."""
-    out, start = [], None
-    for i, v in enumerate(list(profile) + [0]):
-        if v >= dark and start is None:
-            start = i
-        elif v < dark and start is not None:
-            out.append((start, i - 1))
-            start = None
-    return out
-
-
 def lattice_left_grid(img, right, title, side):
     """The grid whose right edge is `right` (left of a weekday Gale Telegraph page's "Across" heading `title`), measured from
     its own lattice where the square head_grid cut at the Quick's width found no grid: the dark rows and columns in the
@@ -1434,12 +1086,6 @@ def sunday_foot(img, title, box, side):
     return raw if shaped_on(img, raw) else box
 
 
-def year_in(years, name):
-    """Whether the edition folder `name` (its date) falls in `years`, a (first, last) pair of year strings. A layout's years
-    ORDER its candidate among a paper's (the page's own years first); the page's evidence accepts or refuses it."""
-    return years[0] <= name[:4] <= years[1]
-
-
 def sunday_tall(img, box, side):
     """`box`, a Gale Sunday Times 1985-89 grid right of its title, grown to the whole grid: ink_in's crop grows
     GROW px a step and spends GROW_TIMES steps on the right edge first, so a grid over 600px tall was cut a row
@@ -1491,16 +1137,6 @@ def sides_headed_due(row):
 #: value on the archive.org items (leaf 3296 on 57-58 of 60 sampled Telegraph pages) but moves it on the Gale
 #: Telegraph's (261 of 300 sampled leaves are not 3296 wide, 3296-4816), and no cache holds the ink the crop cuts.
 CLUES_ABOVE_SPAN = (800, 1700)
-#: The Gale Telegraph's Saturday Prize Crossword from 1999-10 (every one read "no reading parses": the
-#: clues-above layout read the 30px between title and grid): the title sits on the grid's top, the
-#: across column left of the grid, the down column right of it. SIDES_BAND: the most the grid's top
-#: may lie under the title's foot, and SIDES_LEFT the least the left column's width as a share of the
-#: grid's, both at SCAN_WIDTH.
-SIDES_BAND, SIDES_LEFT = 150, 0.3
-#: Where the gutter between a Sunday Telegraph page's ACROSS and DOWN columns, both right of the grid, lies as a
-#: share of the grid's width beyond its right edge (1993-11-14 and 12-05: ACROSS 972-1320, DOWN from 1347, grid
-#: 229-949: 0.53); sunday_gutter() moves it to the least crossed run once the lines are read.
-SUNDAY_GUTTER = 0.53
 
 
 #: The Gale Telegraph's 1999-2000 weekday page: the cryptic grid at the page's left edge just under its title, both
@@ -1509,31 +1145,7 @@ SUNDAY_GUTTER = 0.53
 #: Quick's Down list from 5650; 2000-12-08 the same). WEEKDAY_RIGHT_DROP: the crop's foot, as a share of the grid's
 #: width under the grid (0.42: the last clue line stands, the advert and Quick lines under it do not leak).
 WEEKDAY_RIGHT_DROP = 0.42
-WEEKDAY_NEAR = (0.7, 0.3)
 WEEKDAY_RIGHT_DAYS = (datetime.date(1999, 1, 1), datetime.date(2000, 12, 31))
-
-
-def sides_columns(img, grid, title, x0, paper, right_of=False, drop=None):
-    """(x0, (right edge,), bottom) of a Gale Telegraph page whose clue columns stand either side of its
-    grid (SIDES_BAND), else None. `right_of` (a Sunday Telegraph 1987-98 page, SUNDAY_RIGHT): a grid with no
-    room left of it for the across column (its left under SUNDAY_SIDES_LEFT of its width) has both columns
-    right of it, the crop reaching a grid's width beyond it. `drop` (a weekday Telegraph page,
-    WEEKDAY_RIGHT_DROP) ends that crop that share of the grid's width under the grid, short of the Quick's clues."""
-    if paper.key not in ("galetelegraph", "galesundaytelegraph"):
-        return None
-    k = img.width / SCAN_WIDTH
-    gw = grid[2] - grid[0]
-    # A weekday page (`drop`) sets its grid 0.2-0.6 of its width in from the page's edge and 0.1-0.3 of it under the
-    # title (2000-11-23: 143 in, 183 under; 2000-12-07 405 in, 74 under): WEEKDAY_NEAR.
-    near = drop is not None and grid[0] < WEEKDAY_NEAR[0] * gw and -0.1 * gw <= grid[1] - title[3] <= WEEKDAY_NEAR[1] * gw
-    if right_of and (grid[0] < SUNDAY_SIDES_LEFT * gw and grid[1] - title[3] <= SIDES_BAND * k or near):
-        return 0, (min(img.width, int(grid[2] + 5 + gw + 60)), int(grid[2] + SUNDAY_GUTTER * gw)), \
-            min(img.height, int(grid[3] + (drop if drop is not None else 1.8) * gw))
-    if grid[1] - title[3] > SIDES_BAND * k or grid[0] - x0 < SIDES_LEFT * gw:
-        return None
-    edge = grid[2] + 5 + (grid[0] - 5 - x0) + 60
-    # A column wider than the grid's (SUNDAY_QUICKIE_LEFT) mirrors past the page's edge: cut there.
-    return x0, (min(img.width, edge) if grid[0] - x0 > gw else edge,), min(img.height, int(grid[3] + 1.8 * gw))
 
 
 #: A Gale Sunday Telegraph 1980-89 page sets its cryptic ACROSS list in the column left of the grid from far over the
@@ -1762,176 +1374,15 @@ def heading_pair_row(d, leaf, img):
     return tuple(int(v) for v in pairs[0][:4]) if len(pairs) == 1 else None
 
 
-#: The Gale Sunday Telegraph's Two-in-One prize crossword (1987-05-10: every full read "no reading parses", its
-#: crop the winners' list under the grid): the across column stands left of the grid, the down column right of it,
-#: the title over the grid's top left, so the title's own left edge is no guide to the column's. The left column's
-#: width as a share of the grid's (measured 0.50 on 1987-05-10: column 283-600, grid 640-1358).
-SUNDAY_SIDES_LEFT = 0.52
 #: The first year of the Sunday Telegraph pages read as before (1999-2000 set the grid and clues otherwise: 2000-04-23
 #: has its grid 480px in, the title over its left, a 76-light grid whose columns this cut would split).
 SUNDAY_SIDES_END = "1999"
 
 
-#: A line that is only an ACROSS or DOWN heading, as OCR reads it.
-CLUE_HEADING = re.compile(r"^\W*(ACROSS|DOWN)\W*$", re.I)
-
-
-#: A line that opens the Two-in-One's straightforward set: its "Quickie No. 5" heading, or the advert over it.
-QUICKIE_HEADING = re.compile(r"^\W*quickie\b|^\W*clues\s*for\s*a?\s*simpler\b", re.I)
 #: Before this date the Sunday Telegraph's cryptic clues stand in one column left of the grid, wider than the
 #: 1987-98 page's (sunday_left: 0.52 of the grid's width cut every clue's opening, the headings and numbers among
 #: them, so only the Quickie set on the right parsed: 59 pages, 1972-04 to 1977-09-04, filed with its clues).
 SUNDAY_QUICKIE_END = "1977-09-18"
-SUNDAY_QUICKIE_LEFT = 1.1
-#: A clue list whose clues average fewer words than this (over at least QUICK_CLUES) is a Quickie, not cryptic.
-QUICK_WORDS, QUICK_CLUES = 3.0, 16
-
-
-def quick_set(parsed):
-    """Whether `parsed` ({"across": [...], "down": [...]}, parse()) is a straightforward (Quickie) clue set: its
-    clues are short plain definitions, not wordplay (the 1976-77 pages' averaged 1.4 to 2.2 words, the cryptic 5+)."""
-    texts = [c.get("text") or "" for v in parsed.values() for c in v]
-    return len(texts) >= QUICK_CLUES and sum(len(t.split()) for t in texts) < QUICK_WORDS * len(texts)
-
-
-#: Papers whose Gale reader has filed Concise sets as cryptics (Independent on Sunday 2011-1130, 2012-1149, ...): the
-#: write-time guard concise_gale refuses a list averaging under QUICK_WORDS over QUICK_CLUES non-blank clues.
-CONCISE_GUARDED = frozenset({"galeindependent", "galeindysunday", "galetelegraph", "galesundaytelegraph"})
-
-#: Papers whose page prints the Quick beside the cryptic, so the reader may lay ONE of the two lists of the Quick (Telegraph
-#: 2000: the whole Quick under the cryptic's grid, 46 files of 15566; Sunday Telegraph 1995-2000: the cryptic's Across with
-#: the Quickie's Down, 39 of 2029, sundaytel-2049): a list of one direction with QUICK_DIRECTION_CLUES or more clues
-#: averaging under QUICK_WORDS words is refused too, whatever the other direction holds. Measured on every filed file of the
-#: two series: 47 Telegraph and 40 Sunday Telegraph files have a list under 3 words a clue, none of the 35058 other lists of 8+
-#: clues does (the nearest, 3.1, are quick-like halves: telegraph-12824/12853 Down, sundaytel-1940 Down); other papers are not measured.
-DIRECTION_GUARDED = frozenset({"galetelegraph", "galesundaytelegraph"})
-QUICK_DIRECTION_CLUES = 8
-
-
-def concise_gale(paper, parsed):
-    """Whether `parsed` is a Concise clue set read for a CONCISE_GUARDED paper (blank clues not counted), or, for a
-    DIRECTION_GUARDED paper, has one direction's list that is (a Quick's Down laid beside the cryptic's Across)."""
-    if paper.key not in CONCISE_GUARDED:
-        return False
-    texts = [t for v in parsed.values() for c in v if (t := c.get("text") or "").strip()]
-    if len(texts) >= QUICK_CLUES and sum(len(t.split()) for t in texts) < QUICK_WORDS * len(texts):
-        return True
-    if paper.key not in DIRECTION_GUARDED:
-        return False
-    for v in parsed.values():
-        words = [len(t.split()) for c in v if (t := c.get("text") or "").strip()]
-        if len(words) >= QUICK_DIRECTION_CLUES and sum(words) < QUICK_WORDS * len(words):
-            return True
-    return False
-
-
-#: A line that is the capitals ACROSS and at most three short words more, no digit or count: a heading with a
-#: neighbour column's words glued on (a clue line opens on its number, a wrapped one is never in capitals).
-QUICKIE_ACROSS = re.compile(r"^\W*ACROSS\b(?:\s+[^\s\d()]{1,5}){0,5}\W*$")
-
-
-#: A line of a clue list that opens on its number and a word (the DOWN list's clue lines).
-SUNDAY_CLUE_NUMBER = re.compile(r"^\s*(\d{1,2})\s*[A-Za-z]")
-#: The Sunday Telegraph's competition notice heading as OCR garbles it ("CROsSIWORD COMPETITION No.732", "CRO5SIWORDCOMPETITIONNO.795").
-SUNDAY_NOTICE_HEADING = re.compile(r"w[o0]rd\W*c[o0]mp|c[o0]mpet[il1]t[il1][o0]n\W*n[o0]\b")
-
-
-#: The 1960s Sunday Telegraph's "PRIZE WINNERS OF No. 322" notice (OCR: "PRIZeWiNNERS OF No."), or its Quickie's "Quickie No. 57"
-#: heading glued mid-line to an advert's words ("Quickie'No. 57 terms..": QUICKIE_HEADING wants it at a line's start), spaces dropped.
-SUNDAY_PRIZE_NOTICE = re.compile(r"pr[il1]ze\W*w[il1]nners\W*of|quick[il1]e\W{0,2}no\W{0,2}\d")
-
-
-def sunday_notice_end(line, last, later=()):
-    """Whether `line` after a DOWN heading ends the cryptic DOWN list of a Sunday Telegraph page: the competition notice's
-    heading, or a clue numbered 1-2 after one of 16 or more (the Quickie's list restarts at 1, its heading lost) unless
-    the next numbered line of `later` goes on past `last` (SUNDAY_RESTART: a "17" read as "1", 19 and 18 follow)."""
-    squeezed = line.lower().replace(" ", "")
-    if SUNDAY_NOTICE_HEADING.search(squeezed) or SUNDAY_PRIZE_NOTICE.search(squeezed):
-        return True
-    m = SUNDAY_CLUE_NUMBER.match(line)
-    if not (m and last >= 16 and int(m.group(1)) <= 2):
-        return False
-    for after in later:
-        nxt = SUNDAY_CLUE_NUMBER.match(after)
-        if nxt:
-            return int(nxt.group(1)) <= last
-    return True
-
-
-#: A line opening on ACROSS or DOWN and a colon with words after it: the printed solutions of the Quickie, not a clue list's heading.
-SOLUTION_BLOCK = re.compile(r"^\W*(?:ACROSS|DOWN)\s*:\s*\S", re.I)
-
-
-#: A line opening on a clue list's ACROSS or DOWN heading, its first clue maybe on the row after it (not a SOLUTION_BLOCK's colon).
-CLUE_HEAD_WORD = re.compile(r"^\W*(?:ACROSS|DOWN)\b(?!\s*:)", re.I)
-
-
-def first_clue_set(text):
-    """`text` cut where a second ACROSS heading follows a DOWN one: the Two-in-One crossword prints its
-    cryptic clues, then the straightforward set for the same grid, which are not the puzzle's clues."""
-    seen, out = [], []
-    last = 0
-    lines = text.splitlines()
-    skipping = False
-    for at, line in enumerate(lines):
-        # The solutions of the Quickie printed under the clues ("Across: 7 Dog (9) 8 Fiend (5)", "Down:1 Swindle (5) 2 Padre (8)"):
-        # a heading with its words after a colon, no clue list's own (those stand alone), leaves out the lines up to the next heading
-        # (2000-10-01: the DOWN column ran on into them, 25 Quickie words laid as the cryptic's Down clues).
-        if seen and SOLUTION_BLOCK.match(line.strip()):
-            skipping = True
-            continue
-        if skipping:
-            if not CLUE_HEAD_WORD.match(line.strip()):
-                continue
-            skipping = False
-        # The 1975-79 print runs the cryptic DOWN list into the "CROSSWORD COMPETITION No. N" notice and the Quickie's
-        # clues under it, headed only by a "Quickie No." the OCR often garbles away (SUNDAY_NOTICE_CUT).
-        if "DOWN" in seen and sunday_notice_end(line, last, lines[at + 1:at + 8]):
-            break
-        if "DOWN" in seen:
-            m = SUNDAY_CLUE_NUMBER.match(line)
-            last = int(m.group(1)) if m else last
-        # The 1972-77 print heads its straightforward set "Quickie No. 5" under an advert "clues for a simpler crossword".
-        if QUICKIE_HEADING.match(line.strip()):
-            break
-        m = CLUE_HEADING.match(line.strip())
-        # The Quickie's ACROSS heading read with the neighbouring column's words glued on ("ACROSS Hisa", "ACROSS
-        # has His a r": the 1980s page's right column starts at that line, its "Quickie No" heading over the window).
-        if not m and "DOWN" in seen and QUICKIE_ACROSS.match(line.strip()):
-            break
-        if m:
-            word = m.group(1).upper()
-            if word == "ACROSS" and "DOWN" in seen:
-                break
-            seen.append(word)
-        out.append(line)
-    return "\n".join(out)
-
-
-#: A Quick's clue set printed run on under the cryptic's columns opens "ACROSS 1 Incessantly (3,3,4) 6" / "DOWN 1 Too (4) 2": the
-#: heading, a number and its word on one line (the Gale Sunday Telegraph Two-in-One, 1995-2000), where the cryptic's own headings
-#: stand alone. QUICKIE_WORD: the "Quickie No. 1494" band over that set.
-RUN_ON_HEAD = re.compile(r"^\W*(?:ACR[O0]SS|D[O0]WN)\s*[:.;]?\s*\d{1,2}\s*[A-Za-z]", re.I)
-QUICKIE_WORD = re.compile(r"qu[il1]c?k[il1]e", re.I)
-
-
-def run_on_foot(lines, grid):
-    """The y at which a run-on Quick clue set starts in the words of `lines` ([[word]]): the highest RUN_ON_HEAD line standing
-    under a heading of its own line (CLUE_HEADING) over the same column, or the QUICKIE_WORD between the two, right of the grid.
-    None where the window holds no such line."""
-    words = [w for ws in lines for w in ws]
-    heads = [w for w in words if CLUE_HEADING.match(str(w[4]).strip())]
-    runs = []
-    for w in words:
-        if not RUN_ON_HEAD.match(str(w[4])):
-            continue
-        over = [h[3] for h in heads if w[0] <= (h[0] + h[2]) / 2 <= w[2] and h[3] < w[1]]
-        if over:
-            runs.append((w[1], max(over)))
-    if not runs:
-        return None
-    foot, head = min(runs)
-    return min([foot] + [w[1] for w in words if w[0] > grid[2] and head < w[1] < foot and QUICKIE_WORD.search(str(w[4]))])
 
 
 def sunday_gutter(lines, grid, sides):
@@ -1947,20 +1398,6 @@ def sunday_gutter(lines, grid, sides):
     top = max(gy0 - LEFT_RISE, min(heads) - 10) if heads else gy0 - LEFT_RISE
     return gutter(lines, (gx1, sides[2], gx1, sides[2]), top, gx1 + 0.35 * gw, gx1 + 0.75 * gw), top
 
-
-def sunday_left(grid, quickie=False, k=1.0):
-    """The x where the Sunday Telegraph's left clue column starts, from its grid (SUNDAY_SIDES_LEFT; a page
-    before SUNDAY_QUICKIE_END, `quickie`: SUNDAY_QUICKIE_LEFT)."""
-    wide = max(SUNDAY_QUICKIE_LEFT * (grid[2] - grid[0]), SUNDAY_WIDE_LEFT * k) if quickie else 0
-    return max(0, int(grid[0] - (wide or SUNDAY_SIDES_LEFT * (grid[2] - grid[0]))))
-
-
-#: Before SUNDAY_QUICKIE_END the cryptic clue column is about 700 px wide at SCAN_WIDTH whatever the grid's size
-#: (1970-03-08: x 201-885 beside a grid from x 900; 1973-05-06: x 270-970 beside one from x 1000, 460 wide), so
-#: SUNDAY_QUICKIE_LEFT's 1.1 grids (506 px of the later, smaller grid) cut the column's left off: every clue's number
-#: and first words were lost ("cannot find a clue number at: 'wear can be the bane of seers!'"), 97 of the 100
-#: 1970-74 pages refused "no reading parses". The column starts this far (px at SCAN_WIDTH) left of the grid; the title-edge lead cut is dropped.
-SUNDAY_WIDE_LEFT = 650
 
 #: The reason of a Gale Sunday Telegraph page before SUNDAY_QUICKIE_END read before its clue column was cut wide enough
 #: (SUNDAY_WIDE_LEFT) that was refused "no reading parses" or written with an across clue no reading laid.
@@ -2178,22 +1615,6 @@ def indy_three_read(key, first_only=False, full=None):
     return False
 
 
-def indy_three_words(words, full=None):
-    """Whether `words` (x0, y0, x1, y1, text) hold three print columns of clue-number starts, evenly pitched."""
-    top = min((w[1] for w in words), default=0)
-    groups = []
-    for x in sorted(w[0] for w in words if w[1] >= top + 20 and _INDY_NUMBER_START.match(w[4])):
-        if groups and x - groups[-1][-1] <= INDY_COLUMN_SNAP:
-            groups[-1].append(x)
-        else:
-            groups.append([x])
-    kept = [g for g in groups if len(g) >= INDY_COLUMN_MIN]
-    if len(kept) != 3 or min(len(g) for g in kept) < (INDY_THREE_FULL if full is None else full):
-        return False
-    heads = [g[len(g) // 2] for g in kept]
-    return pitch_even(heads)
-
-
 def indy_three_due(row):
     """Whether Gale Independent (daily) ledger `row` of 2000-14, read before REREAD_INDY_THREE, holds a verdict not
     refused, not skipped, with a light "no reading laid a clue on it", its cached clue window three print columns."""
@@ -2246,13 +1667,6 @@ def indy_three_more_due(row):
     return False
 
 
-#: INDY_RIGHT_RISE: the Gale Independent 2011-13's three clue columns right of the grid (pitch 350) with print above its
-#: top continuing in the second and third: right_columns' RIGHT_RISE (50) cut the window through the first line of those
-#: columns (2012-02-24: "Resinentgroup" 15px tall at the window's top, 25 across; "itwassaidis", 9 down) and the numbers
-#: and head lines above it were never read ("no reading laid a clue on it", 1 light). With the window INDY_RIGHT_RISE over
-#: the grid 2012-02-24 read 30 of 30 lights agreed (28 of 30 before).
-INDY_RIGHT_RISE = 150
-INDY_RIGHT_FIRST_YEARS = ("2011", "2013")
 INDY_RIGHT_PITCH_MIN, INDY_RIGHT_CLIP = 300, 8
 
 
@@ -2263,18 +1677,6 @@ INDY_RIGHT_PITCH_MIN, INDY_RIGHT_CLIP = 300, 8
 #: lists under the grid") and the lead window from x 0 that filed 2007-01-13 and -20 on 11-11 was never read (~45 pages
 #: refused "no reading parses"). Such a page keeps the lead window: no overhang.
 INDY_WIDE_LEAD = "Independent page whose clue columns stood left of its grid under a wide title, read from them since"
-INDY_WIDE_LEAD_FIRST_YEARS = ("2005", "2008")
-INDY_WIDE_LEAD_RATIO = 2.0
-
-
-def indy_wide_lead(paper, d, gbox, title, flat=False):
-    """Whether the Independent page `d` (grid `gbox`, title box `title`) has a title INDY_WIDE_LEAD_RATIO grids' widths wide
-    over a grid set in from its left edge (indented_column()): its clue columns left of the grid, never a third one under it.
-    The years only ORDER it: the page's own years' plain window is read so, the others' only as the window after it (`flat`:
-    the ("plain", "flat") alt, tried where the plain window's read is poor)."""
-    return paper.key == "galeindependent" and (flat or year_in(INDY_WIDE_LEAD_FIRST_YEARS, d.name)) \
-        and gbox is not None and bool(title) and title[2] - title[0] >= INDY_WIDE_LEAD_RATIO * (gbox[2] - gbox[0]) \
-        and indented_column(title, gbox) is not None
 
 
 #: INDY_INDENT_LEAD (r307: 40 of the 77 Gale Independent 2000-04 pages refused "no reading parses" with "no ACROSS and DOWN lists
@@ -2293,34 +1695,6 @@ INDY_INDENT_LEAD = "Independent page whose clue column stood left of its grid un
 #: lost, the text began at "DOWN" ("no ACROSS and DOWN lists under the grid"). A gutter right of the title's own left edge is
 #: inside the column the title heads, not between it and a neighbour: an Independent lead window is never trimmed past it.
 INDY_TITLE_EDGE = "Independent page whose clue column left of its grid was cut inside its first words, read from the title's edge since"
-
-
-def indy_title_kept(paper, lead, title, margin=40):
-    """`lead` (trimmed_lead()'s (x0, top)) with an Independent page's x0 held at its title's left edge less `margin` at most:
-    print under the title from its left edge on is the column the title heads."""
-    if paper.key != "galeindependent" or not lead or not title:
-        return lead
-    return (min(lead[0], max(0, title[0] - margin)), lead[1])
-
-
-def indy_indent_lead(paper, gbox, title, img):
-    """Whether the Independent page (grid `gbox`, title box `title`, scan `img`) has its grid set in from its title's left edge
-    (indented_column()) and the strip left of the grid under the title inked like text (RIGHT_INK of its pixels dark)."""
-    if paper.key != "galeindependent" or gbox is None or not title:
-        return False
-    lead = indented_column(title, gbox)
-    if lead is None or gbox[0] - 5 - lead[0] < 2 or gbox[3] - title[3] < 2:
-        return False
-    strip = img.crop((lead[0], title[3], gbox[0] - 5, min(img.height, gbox[3]))).convert("L")
-    return sum(strip.histogram()[:128]) >= RIGHT_INK * strip.width * strip.height
-
-
-def indy_rise(paper, d, raised=False):
-    """The `rise` of right_columns for a Gale Independent page of 2011-13 (INDY_RIGHT_RISE), else RIGHT_RISE; the other years'
-    pages read it as the window after the layout's (`raised`: the "rise" alt, tried where the layout's read is poor)."""
-    if paper.key == "galeindependent" and (raised or year_in(INDY_RIGHT_FIRST_YEARS, d.name)):
-        return INDY_RIGHT_RISE
-    return RIGHT_RISE
 
 
 INDY_RIGHT_CUT = "Independent page whose clue columns right of the grid were cut through their first line, read from higher since"
@@ -2415,36 +1789,6 @@ def indy_three_few_due(row):
 #: over the plain window's top) not filed, read before REREAD_INDY_THIRD_TOP.
 INDY_THIRD_TOP = "Independent page whose third clue column began beside the grid, its first clues read since"
 REREAD_INDY_THIRD_TOP = "2026-11-20T03:33:00+00:00"  # placeholder: the push minute (UTC)
-INDY_THIRD_GAP, INDY_THIRD_REACH, INDY_THIRD_MIN = 60, 260, 2
-#: How far right of the grid's edge (px) a third column's lines start at most: 2004-07-21's at 57, none of an article's at 444.
-INDY_THIRD_NEAR = 150
-#: INDY_THIRD_LATE (r303: ~25 Gale Independent 2012-13 rows, 1-9 down and the across list's last two "no reading laid a clue on
-#: it"): the 2012-13 page's third column stands beside the grid its whole height (2012-08-20: x 1695, y 1291-2278, over a grid
-#: ending y 2062), the across list's last clues, the DOWN heading (a 97 px gap) and 1 to 9 down over the grid's foot, so the
-#: plain window under it began at the foot with the column's tail alone. The 2004 chain (gap 60, reach 260) reaches it by
-#: INDY_THIRD_LATE_GAP and INDY_THIRD_LATE_REACH for the years of INDY_THIRD_LATE.
-INDY_THIRD_LATE, INDY_THIRD_LATE_GAP, INDY_THIRD_LATE_REACH = ("2010", "2013"), 110, 900
-
-
-def indy_third_default(d):
-    """Whether the edition folder `d`'s page reads its third column's top by default (INDY_THIRD_TOP, INDY_THIRD_LATE's years);
-    the other years are offered it as the "thirdtop" window after a poor read."""
-    return d is not None and (d.name[:4] == "2004" or INDY_THIRD_LATE[0] <= d.name[:4] <= INDY_THIRD_LATE[1])
-
-
-def indy_third_top(words, x0, gy1, gap=INDY_THIRD_GAP, reach=INDY_THIRD_REACH):
-    """The y a third clue column beside a grid whose foot is `gy1` begins at, over the foot's own window: the top of the
-    chain of lower-case-worded lines of `words` ((x0, y0, x1, y1, text)) starting at or right of `x0`, each within
-    INDY_THIRD_GAP of the next down to the foot, INDY_THIRD_MIN lines at least; None when none stands over the foot."""
-    foot = gy1 - 5
-    ys = sorted({round(float(w[1])) for w in words if x0 <= float(w[0]) < x0 + INDY_THIRD_NEAR and float(w[1]) < foot
-                 and float(w[1]) >= gy1 - reach and re.search(r"[a-z]{3}", str(w[4]))}, reverse=True)
-    ref, top, count = foot, None, 0
-    for y in ys:
-        if ref - y > gap:
-            break
-        ref, top, count = y, y, count + 1
-    return top - 8 if top is not None and count >= INDY_THIRD_MIN and top - 8 < foot - 8 else None
 
 
 @functools.lru_cache(maxsize=4096)
@@ -2521,27 +1865,6 @@ REREAD_SUNDAY_LEAD = "2026-11-18T12:25:00+00:00"  # placeholder: the push minute
 #: 11-18 r224: REVERTED at read time and in the due lists. The live judge (r223) found 29 lights laid over 199 rereads, 0 answers
 #: gained, 0 newly whole, 2 junk clue texts of 12, so the single numbered reading is no longer laid. The constants and the two
 #: functions below stay only so the ledger's old SUNDAY_LEAD rows and the RANKS / UNFILED_FIRST tables still resolve.
-
-
-def sunday_lead_best(paper, d):
-    """Whether page `d` is a Gale Sunday Telegraph one of 1975-89 (SUNDAY_LEAD)."""
-    return paper.key == GALE_SUNDAY_TELEGRAPH.key and "1975" <= d.name[:4] <= "1989"
-
-
-def sunday_single_laid(read, laid, blank, parse, lengths):
-    """(laid, blank) with each light of a Sunday Telegraph 1975-89 page no reading laid a clue on laid from the one reading
-    that printed it under its number with a count that fills the light (ocr_clues.relaid wants a second reading to print
-    a like clue under that number, and the noisier readers lost the number: 1984-06-24's 5 down), the words put to the
-    other readings (reconcile) and checked (fault, suspect) as relaid's are."""
-    bare = {lid for lid, why in blank.items() if why == "no reading laid a clue on it"}
-    if not bare:
-        return laid, blank
-    was = ocr_clues.RELAID_READINGS
-    ocr_clues.RELAID_READINGS = 0
-    try:
-        return ocr_clues.relaid(read, laid, blank, parse, lengths, bare=bare)
-    finally:
-        ocr_clues.RELAID_READINGS = was
 
 
 def sunday_lead_due(row):
@@ -2794,22 +2117,7 @@ def head_grid_due(row):
 #: widens the crop's left by TELE_LEFT_MORE (px at SCAN_WIDTH) when the ink touches its left edge and is narrower than tall,
 #: taking the wider ink only if it is the square the grid is. A read-time change: no scan key moves. Once each.
 TELE_LEFT = "Gale Telegraph 1985-2000 page whose grid read a column short (its first column cut off), its grid widened to the left since"
-REREAD_TELE_LEFT = "2026-11-20T03:33:00+00:00"
 TELE_LEFT_MORE = 200
-
-
-def tele_left_due(row):
-    """Whether Gale Telegraph ledger `row` (1985-2000), read before REREAD_TELE_LEFT, holds a verdict whose grid was unread
-    for "the white cells span N rows and N-1 columns" (the first column of the grid cut off)."""
-    rel = (row or {}).get("edition") or ""
-    if not re.match(r"GaleTelegraph(198[5-9]|199\d|2000)", rel) or "inputs" not in row \
-            or not scan_queue.read_before(row, scan_queue.when(REREAD_TELE_LEFT)):
-        return False
-    for v in row.get("verdicts") or ():
-        m = re.match(r"the white cells span (\d+) rows and (\d+) columns", str(v.get("imageUnread") or ""))
-        if m and int(m.group(2)) == int(m.group(1)) - 1 and int(m.group(1)) in trove_grid.SIZES:
-            return True
-    return False
 
 
 def tele_left_grid(img, title, box):
@@ -2840,173 +2148,6 @@ def tele_left_grid(img, title, box):
 OVERHANG = 40
 
 
-def clues_left(grid, title, margin=40):
-    """The x where the two clue columns over a clues-above grid start:
-    `margin` left of the grid, or of the title ("No. 15,302 ACROSS" heads
-    the across column) when it starts further left. The 1970s Telegraph
-    indents its grid under the clues, the Quick crossword's clues in the
-    gap: a crop from the grid's edge cut every across clue's number off."""
-    return min(grid[0] - margin, title[0] - margin)
-
-
-#: TELE_LEFT_CUT: a Gale Telegraph 1969-77 page whose clue columns over the grid start left of clues_left()'s edge (the grid's
-#: left less the margin, or the title's: 1974-09-25 grid from x 423, edge 383, the ACROSS lines' numbers and first letters from
-#: x 313) was read from a crop that cut every ACROSS line's first 6-7 letters, its number with them: "cannot find a clue
-#: number at: 'lesmanfound under net (12)'", ~49 pages refused "no reading parses". The edge is MEASURED from the ink: when
-#: print crosses it (the dark share of its pixel columns over the columns' height, TELE_CUT_INK) the edge moves left to the
-#: white gutter, the first run of TELE_CUT_GAP px (at SCAN_WIDTH) without ink, less TELE_CUT_PAD; no gutter within
-#: TELE_CUT_REACH of the grid's width leaves it (0.2 left a 1970-74 page whose ACROSS column starts 0.28 grids left of the edge, 1972-05-05: gutter at x 240, edge 439, "illed at drawing" and no numbers, "no ACROSS and DOWN lists"; TELE_REACH_WIDE: 0.5). Read-time only: no scan key moves.
-TELE_CUT_INK, TELE_CUT_GAP, TELE_CUT_PAD, TELE_CUT_REACH = 0.02, 14, 6, 0.5
-
-
-#: TELE_RULE_GUTTER: a thin rule printed inside the gutter between two page columns (1942-11-24: 3 px of ink, 12 and 14 px blank either
-#: side, TELE_CUT_GAP being 20 there) split the gutter in two runs each too short for tele_left_edge's TELE_CUT_GAP, so the walk went on
-#: over the neighbour column, found no gutter and left the edge inside the clue column's numbers: its first column lost every clue number
-#: and no list parsed (about 50 Telegraph pages of 1942-43). A run of ink columns no wider than TELE_CUT_RULE px (at SCAN_WIDTH) with blank
-#: columns on both sides (each a third of the gap at least) is the gutter's own rule, no print.
-TELE_CUT_RULE = 3
-
-
-def bridge_rules(ink, rule, side):
-    """`ink` (the ink share of each pixel column) with every run of inked columns at most `rule` wide, blank (under TELE_CUT_INK) for at
-    least `side` columns on both sides, set blank: a rule standing in a gutter, not print."""
-    out = list(ink)
-    n, i = len(ink), 0
-    while i < n:
-        if ink[i] < TELE_CUT_INK:
-            i += 1
-            continue
-        j = i
-        while j < n and ink[j] >= TELE_CUT_INK:
-            j += 1
-        before = 0
-        while before < i and ink[i - before - 1] < TELE_CUT_INK:
-            before += 1
-        after = 0
-        while j + after < n and ink[j + after] < TELE_CUT_INK:
-            after += 1
-        if j - i <= rule and before >= side and after >= side:
-            for m in range(i, j):
-                out[m] = 0.0
-        i = j
-    return out
-
-
-def tele_left_edge(img, x0, top, grid):
-    """`x0` (clues_left()) of the clue columns over a Gale Telegraph grid, moved left to the white gutter before the leftmost
-    ink of the lines that cross it (TELE_LEFT_CUT), else `x0`: the rows from `top` to the grid's top, the pixel columns
-    walked leftward from `x0`; the first TELE_CUT_GAP px wide run holding under TELE_CUT_INK ink ends the print."""
-    from PIL import Image
-    x0, top = int(x0), max(0, int(top))
-    k = img.width / SCAN_WIDTH
-    gap, reach = max(2, int(TELE_CUT_GAP * k)), int(TELE_CUT_REACH * (grid[2] - grid[0]))
-    lo = max(0, x0 - reach - gap)
-    if x0 < 1 or grid[1] - top < 100 or x0 - lo < 2 * gap:
-        return x0
-    band = img.crop((lo, top, x0 + 2, int(grid[1]))).convert("L").point(lambda v: 255 if v < 128 else 0)
-    ink = [v / 255 for v in band.resize((band.width, 1), Image.BOX).getdata()]
-    here = x0 - lo
-    if ink[here] < TELE_CUT_INK and ink[here + 1] < TELE_CUT_INK:
-        return x0  # no print crosses the edge: not cut
-    ink = bridge_rules(ink, max(1, int(TELE_CUT_RULE * k)), max(1, gap // 3))
-    blank = 0
-    for x in range(here, -1, -1):
-        if ink[x] >= TELE_CUT_INK:
-            blank = 0
-            continue
-        blank += 1
-        if blank >= gap:
-            return max(0, lo + x - TELE_CUT_PAD) if x > 0 else x0
-    return x0
-
-
-#: HUNG_NUMBERS: four clue columns under a grid (ACROSS over the first two, DOWN under it and on) hang their numbers left of
-#: the grid, further than the margin of a paper whose lists usually stand over it (15 px), so the crop began between column 1's
-#: numbers and its words: no number on any of its lines, the column skipped as no clue or dropped as prose, never shown to the
-#: VLM (1930-31 Telegraph). A constant 40 px does not do: the column rule stands 34-56 px left of the text and reads as a "1"
-#: before a number, or the numbers reach further still. The edge is MEASURED: the text's left edge is where the pixel columns
-#: under the grid turn inked after the rightmost white run (HUNG_GAP px, under HUNG_GAP_INK) from HUNG_TEXT left and right of
-#: the grid's edge; a margin that stops short of HUNG_EDGE[0] left of the text is widened to the whitest pixel column HUNG_EDGE
-#: left of it, between the numbers and the rule. Read over HUNG_DEPTH of the grid's width under its foot (below it the book
-#: notice's box inks the gap). All in px at SCAN_WIDTH. tele_left_edge walks to a 14 px gutter, wider than any here; ft_hang
-#: needs a first column with no number at all and a read already made. Read-time only: no scan key moves. In hung_fill's
-#: read alone (HUNG_QUARTERS): every other window keeps its paper's margin.
-HUNG_TEXT, HUNG_EDGE, HUNG_GAP, HUNG_GAP_INK, HUNG_CLEAR = (45, 30), (28, 34), 5, 0.05, 0.02
-HUNG_DEPTH = 0.38
-#: A column rule alone never widens the margin: what the wider crop takes in (from the measured edge to HUNG_PEEK right of
-#: the old one, as deep as the lists, QUARTER_SHALLOW) must hold numbers: HUNG_ROWS runs of pixel rows or more, each
-#: HUNG_DIGIT_HIGH high and HUNG_DIGIT_WIDE or more across (the two digits of a number up to HUNG_DIGIT_GAP apart), pixel
-#: columns inked over HUNG_STROKE of the height left out. A rule is one such column, one run the strip's height, or
-#: narrower than a digit. Numbers the old margin already holds (a digit's edge alone past it) are no run either.
-HUNG_ROWS, HUNG_PEEK, HUNG_DIGIT_WIDE, HUNG_DIGIT_GAP, HUNG_DIGIT_HIGH, HUNG_STROKE = 3, 6, 5, 8, (7, 24), 0.8
-
-
-def hung_rows(dark, k):
-    """The numbered rows of `dark` (pixel rows of booleans, a strip of the page at a text column's left; HUNG_ROWS)."""
-    rows = [[x for x, on in enumerate(row) if on] for row in dark]
-    inked = {}
-    for row in rows:
-        for x in row:
-            inked[x] = inked.get(x, 0) + 1
-    stroke = {x for x, n in inked.items() if n > HUNG_STROKE * len(rows)}
-    found, run = 0, []  # run: (row, first x, last x) of the widest cluster of each inked pixel row
-    for y, row in enumerate(rows + [[]] * 3):
-        clusters = []
-        for x in (x for x in row if x not in stroke):
-            if clusters and x - clusters[-1][1] - 1 <= HUNG_DIGIT_GAP * k:
-                clusters[-1][1] = x
-            else:
-                clusters.append([x, x])
-        if clusters:
-            run.append((y, *max(clusters, key=lambda c: c[1] - c[0])))
-        elif run and y - run[-1][0] > 1:  # one faded pixel row does not end a number
-            high = run[-1][0] - run[0][0] + 1
-            wide = max(r[2] for r in run) - min(r[1] for r in run) + 1
-            found += HUNG_DIGIT_HIGH[0] * k <= high <= HUNG_DIGIT_HIGH[1] * k and wide >= HUNG_DIGIT_WIDE * k
-            run = []
-    return found
-
-
-def hung_edge(ink, gx0, x0, k):
-    """The left edge a crop from `x0` needs to hold the clue numbers hung left of the text under a grid whose left edge is
-    `gx0`, else `x0` (HUNG_NUMBERS). `ink`: {x: share of the pixel column under the grid that is dark}; `k`: the scan's px
-    per px at SCAN_WIDTH."""
-    text, run = None, 0
-    for x in range(int(gx0 - HUNG_TEXT[0] * k), int(gx0 + HUNG_TEXT[1] * k)):
-        if ink.get(x, 0) < HUNG_GAP_INK:
-            run += 1
-            continue
-        if run >= max(2, round(HUNG_GAP * k)):
-            text = x
-        run = 0
-    if text is None or x0 <= text - HUNG_EDGE[0] * k:
-        return x0
-    left, right = max(0, int(text - HUNG_EDGE[1] * k)), int(text - HUNG_EDGE[0] * k)
-    if not any(ink.get(x, 0) >= HUNG_CLEAR for x in range(right, text - max(2, round(HUNG_GAP * k)))):
-        return x0  # nothing hangs there
-    edge = min(range(left, right + 1), key=lambda x: (ink.get(x, 0), -x))
-    return min(x0, edge) if ink.get(edge, 0) < HUNG_CLEAR else x0
-
-
-def hung_margin(img, grid, margin):
-    """`margin`, the paper's, widened to hold the clue numbers hung left of the first of four clue columns under `grid`
-    (hung_edge)."""
-    import numpy as np
-    gx0, _, gx1, gy1 = (int(v) for v in grid)
-    k = img.width / SCAN_WIDTH
-    lo, hi = max(0, gx0 - int(80 * k)), min(img.width, gx0 + int(40 * k))
-    top, foot = gy1 + int(25 * k), min(img.height, gy1 + int(QUARTER_SHALLOW * (gx1 - gx0)))
-    edge_rows = int(HUNG_DEPTH * (gx1 - gx0)) - int(25 * k)
-    if foot <= top or edge_rows <= 0 or hi <= lo:
-        return margin
-    dark = np.asarray(img.crop((lo, top, hi, foot)).convert("L")) < SUB_INK
-    x0 = gx0 - margin
-    edge = hung_edge(dict(zip(range(lo, hi), dark[:edge_rows].mean(axis=0).tolist())), gx0, x0, k)
-    if edge >= x0 or hung_rows(dark[:, max(0, edge - lo):max(0, x0 + round(HUNG_PEEK * k) - lo)].tolist(), k) < HUNG_ROWS:
-        return margin
-    return gx0 - edge
-
-
 def gutter(lines, grid, top, lo=None, hi=None):
     """The x between two clue columns over the grid: the middle of the
     longest run of x in [lo, hi) (by default the grid's middle half) that
@@ -3032,67 +2173,6 @@ def gutter(lines, grid, top, lo=None, hi=None):
     return best[1]
 
 
-#: How far right of the grid a clue line under it may end when it starts
-#: well inside the grid's width (a skewed page's long line overhangs the
-#: grid): the reach of the crop the RapidOCR readers read (rapid_lines()).
-#: A word starting nearer the grid's edge than ACROSS_GUTTER is held to the
-#: window's right edge, so a speck in the margin beside it joins no clue.
-RIGHT_REACH = 30
-
-
-#: The 1945-49 Times prints its last clues in a strip between the title and
-#: the grid (1945-07-12: 26 and 27 down; 1945-08-10: 20, 21, 23, 24, 27 down):
-#: every window began at the grid's foot or the title's foot, left of the grid,
-#: and read none of it. The strip lies over the grid, from the title's foot
-#: (STRIP_TITLE px up, the title box is a little tall) to the grid's top,
-#: and is at least STRIP_MIN px high (anything less is paper between them).
-#: 10-28: the 1940-44 Times sets its last down clues so too (1942-06-20: 22, 23, 25, 27 down in two short
-#: columns over the grid's top right; 1941-11-15: 20-26 down): 149 unfiled 1940-44 Gale pages blanked only
-#: that list's tail ("no reading laid a clue on it"), STRIP_TAIL rereads them.
-STRIP_YEARS = ("1940", "1950")
-STRIP_TITLE, STRIP_MIN, STRIP_INK, STRIP_RULE = 2, 30, 0.02, 0.6
-#: Its columns split at a run of STRIP_GUTTER pixel columns holding next to no ink
-#: (a rule between them does not break it), STRIP_EDGE from either end of it.
-STRIP_GUTTER, STRIP_EDGE = 20, 60
-
-
-def strip_over(img, grid, title, year):
-    """(top, bottom, [x between columns]) of the clue strip over a 1945-49
-    Times grid, or None when the page has none: the band from the title's foot
-    to the grid's top is inked like text and at least STRIP_MIN px high."""
-    if not STRIP_YEARS[0] <= year < STRIP_YEARS[1]:
-        return None
-    import numpy as np
-    gx0, gy0, gx1, _ = grid
-    top, bottom = title[3] - STRIP_TITLE, gy0 - 3
-    if bottom - top < STRIP_MIN or bottom - top > 0.25 * (gx1 - gx0):
-        return None
-    ink = np.asarray(img.crop((gx0 - 5, top, gx1 + 15, bottom)).convert("L")) < 128
-    if ink.mean() < STRIP_INK:
-        return None
-    share = ink.mean(axis=0)
-    blank = share < 0.03
-    runs, i = [], 0
-    while i < len(blank):
-        if not blank[i]:
-            i += 1
-            continue
-        j = i
-        while j < len(blank) and blank[j]:
-            j += 1
-        if runs and i - runs[-1][1] <= 5:
-            runs[-1][1] = j
-        else:
-            runs.append([i, j])
-        i = j
-    # A gutter holds the rule printed between the columns (a short clue's
-    # line end leaves a blank as wide); failing a rule, only a wide blank is one.
-    inner = [(lo, hi) for lo, hi in runs if STRIP_EDGE <= (lo + hi) // 2 <= len(blank) - STRIP_EDGE]
-    ruled = [(lo, hi) for lo, hi in inner if hi - lo >= STRIP_GUTTER and (share[lo:hi] > STRIP_RULE).any()]
-    cuts = [gx0 - 5 + (lo + hi) // 2 for lo, hi in ruled or [r for r in inner if r[1] - r[0] >= 2 * STRIP_GUTTER]]
-    return top, bottom, cuts
-
-
 def windows(grid, third=None, margin=40, above=None, left=None, split=None, lead=None, right=None, strip=None):
     """windows_of() and, under the grid, the columns of the strip over it
     (`strip`, strip_over()) last, each with its own foot: a fifth element."""
@@ -3102,49 +2182,6 @@ def windows(grid, third=None, margin=40, above=None, left=None, split=None, lead
         edges = [grid[0] - 5] + list(cuts) + [grid[2] + 15]
         out = out + [(a, b, b, top, bottom) for a, b in zip(edges, edges[1:])]
     return grown_edges(out, grid)
-
-
-#: GROWN_BOX (windows(), any paper; read-time only: no scan, solution or key reads it; Telegraph 1963-10-12): a ("grow", step) read
-#: moved its crop out at the edges the print ran to (window_grown) and so READ the lists' lines over the window's top, but the windows
-#: columns() cuts the words into stayed where the layout put them: every word over the old top (or left of the old left edge, right of
-#: the right) was dropped there as before, so the grown read laid exactly the clues the plain one did (1963-10-12, window "grow": the
-#: title box taken for a clue line, 25 across, left the top at y 3685 over lists that start at 2988: 11 clues of 34 lights, as before).
-#: rapid_lines notes the edges it moved (moved_edges); windows() moves the same edges of the window's outer sides out to them, the
-#: top not into the grid under which the window stands (a window under the grid starts at its foot), and columns() the foot.
-GROWN_BOX = contextvars.ContextVar("GROWN_BOX", default=None)
-
-
-def moved_edges(held, box, grown):
-    """(left, top, right, foot) of the crop `grown` where it moved out from `box`, else None, widened by the `held` ones (the same
-    read's other readers)."""
-    held = held or (None,) * 4
-    pick = (min, min, max, max)
-    return tuple(h if a == b else (c if h is None else pick[i](h, c))
-                 for i, (a, b, c, h) in enumerate(zip(box, grown, grown, held)))
-
-
-def grown_edges(wins, grid):
-    """`wins` (windows()) with the outer edges of its main windows moved out to the edges GROWN_BOX holds: the first window's left,
-    every window's top (but under the grid), the last window's right."""
-    moved = GROWN_BOX.get()
-    main = [w for w in wins if len(w) == 4]
-    if not moved or not main:
-        return wins
-    left, right = min(w[0] for w in main), max(w[1] for w in main)
-    out = []
-    for w in wins:
-        if len(w) != 4:
-            out.append(w)
-            continue
-        x0, x1, edge, top = w
-        if moved[0] is not None and x0 == left:
-            x0 = min(x0, moved[0])
-        if moved[2] is not None and x1 == right:
-            x1, edge = max(x1, moved[2]), max(edge, moved[2])
-        if moved[1] is not None and top < grid[3] - 5:
-            top = min(top, moved[1])
-        out.append((x0, x1, edge, top))
-    return out
 
 
 def windows_of(grid, third=None, margin=40, above=None, left=None, split=None, lead=None, right=None):
@@ -3252,249 +2289,6 @@ def windows_of(grid, third=None, margin=40, above=None, left=None, split=None, l
     return out
 
 
-#: Where a clue starts inside a recogniser's line: its number ("12", "l4",
-#: "I6", "18:") and a capital.
-#: A stop may close the line before it with no space ("out-. .23' Fires", Gale 1956-02-16's 23 down).
-#: A clue's number may carry one stray mark in front of two digits ("l33 If the use": clue_text.LEAD_NUMBER_START),
-#: but not a "!" before two digits: marked_starts (MARKED_RISING) cuts that only where the number rises, and drops the mark.
-NEXT_CLUE = re.compile(rf"(?<=[\s\-.])(?:\d{{1,2}}|[IlJ|!]\d|\d[IlsSoO]|(?!!){clue_text.LEAD_NUMBER_START})"
-                       r"\W{0,2}\s*[A-Z\"'\u2018\u201c]")
-#: The solution box's heading ("SOLUTION OF PUZZLE No. 7,091", read "SoLUTioN'orPuzzLB"), which the
-#: 1950s Times sets in the row of the clue beside it: a cut like a clue's number (Gale 1952-12-13's 8 down).
-SOLUTION_HEAD = re.compile(r"(?<=[\s.\-])s[o0]l[ui]t[il1]?[o0]n\W*[o0]\w?\W*p[uv]zz", re.IGNORECASE)
-#: A clue's number in a line read across a gutter with the column's rule (or a speck in the gutter) read
-#: as a mark glued to it, after a space: "gripping show '22 Noisome to us, the good earth ? (5).", "3 She
-#: would put off ·21 Hades as a home of the arts (6).", "5 The party in defeat '25 Not very friendly, this
-#: cactus (5).". NEXT_CLUE wants a space, dash or stop before the number, so split_across left the line
-#: whole: the next column's clue was lost into the one before, and with one reader of two splitting it no
-#: vote laid it (failure shapes r26, 10-28: Gale 1961-64's last down clues, "no reading laid a clue on
-#: it", the biggest blank on unplanned unfiled Times pages). Only a rule's marks (an
-#: apostrophe, a middle dot, a bar), the number then a space, and only where the rest of the line is a
-#: whole clue, its count closing it (MARKED_CLOSE): a fragment cut so ("(6, '20 Rotter for whom a young",
-#: "'17 Ruth uses a book of"), a colon, star or quote mark (":9: Platre (7.2.5).", "\"19 Ostensible slight
-#: (7).") moved other clues in the vote (A/B over 451 pages: 26 lights lost). The mark is cut off with the
-#: left half.
-MARKED_NEXT = re.compile(r"(?<=\s)['‘’·|](?=\d{1,2}\.?\s+[A-Z\"'‘“])")
-#: MARKED_HYPHEN: the rest may instead end on a word broken at the column's foot ("19 His type was photo-"), a
-#: wrapped clue's first line having no count yet: the 1935-05-13 Times' "Heights of literary ·19 His type was photo-"
-#: stayed whole, wider than either sub-column, and its clues 1 and 19 across were lost to every reading.
-MARKED_CLOSE = re.compile(r"(?:\(\s*\d{1,2}(?:\s*[,.\-]\s*\d{1,2})*\s*\)\W*|[A-Za-z]-)$")
-
-
-#: MARKED_RISING: a rule read as "!", "[" or "(" before a clue's number ("Engage a building !17 Grenade burst with",
-#: Gale Times 1935-06-24; "[21", "(22" 1939-08-03) cuts the row too, one or two digits, and the rest of the row may
-#: end on a lower-case word (a wrapped clue's first line, no count yet) if the number rises on the row's earlier
-#: ones (a row's own numbers, if any, all under it).
-MARKED_RISING = re.compile(r"(?<=\s)['‘’·|!\[(](?=(\d{1,2})\s+[A-Z\"'‘“])")
-#: A lower-case word, then at most one stray token (a count's garbled "1": 1938-02-17 "'23 Problematic Jove 1").
-#: Behind the older marks (' ‘ ’ · |) only the stray token's form is taken (a fragment ending on a bare word moved votes).
-MARKED_OPEN = re.compile(r"[a-z]{2,}(?:\s+\S)?$")
-MARKED_OPEN_STRAY = re.compile(r"[a-z]{2,}\s+\S$")
-
-
-#: BARRED_GLUED (r222): the next column's clue number set right after the last word of the clue before it, with the rule's bar
-#: or a comma or colon between and no space ("surprising|23 Famous peak dis-", "Isle|26 \"The", "occupants,17 Domestic celebra-",
-#: "shaped:27 Gassed."): MARKED_NEXT wants a space before its mark and NEXT_CLUE one before the number, so split_across left the
-#: Gale Times 1930-35 row whole and the clue was laid by no reading. The number must rise on the row's earlier ones and the rest
-#: of the row end whole (a count, a broken word, a lower-case word, or one word and its stop).
-BARRED_GLUED = re.compile(r"(?<=[A-Za-z,.:;?!)])(?:\|(?=\d{1,2}\.?\s?[A-Z\"'‘“(])|[,:;]\s?(?=(?:\d{1,2})\s[A-Z\"'‘“][a-z]))")
-BARRED_WHOLE = re.compile(r"\s?(\d{1,2})\.?\s?[A-Z\"'‘“(].*")
-BARRED_WORD = re.compile(r"[A-Za-z'\-]{3,}[.!?]$")
-
-
-def barred_starts(text, taken=()):
-    """{a clue number's place in `text`: its mark's (the number's own, behind a comma or colon)} for each BARRED_GLUED start
-    not in `taken`, whose number rises on the row's earlier ones and whose rest ends whole."""
-    out = {}
-    for m in BARRED_GLUED.finditer(text):
-        got = BARRED_WHOLE.match(text, m.end())
-        if not got:
-            continue
-        s = got.start(1)
-        rest = text[s:]
-        if s in taken or s in out or not (MARKED_CLOSE.search(rest) or MARKED_OPEN.search(rest) or BARRED_WORD.search(rest.split(None, 1)[-1])):
-            continue
-        earlier = [int(n) for n in re.findall(r"(?<![\d(])(\d{1,2})(?=\s?[A-Z\"'])", text[:m.start()])]
-        if earlier and int(got.group(1)) <= max(earlier):
-            continue
-        out[s] = m.start() if text[m.start()] == "|" else s
-    return out
-
-
-def marked_starts(text):
-    """{a clue number's place in `text`: its mark's} for each MARKED_NEXT start NEXT_CLUE does not read
-    (a bar it reads as a number's 1, "|5 Clue", stays its), the rest of the line closed by a count (or a broken word;
-    or, behind a "!", "[" or "(" mark, a rising number and a lower-case word: MARKED_RISING), and each barred_starts
-    number glued to the word before it (BARRED_GLUED)."""
-    plain = {m.start() for m in NEXT_CLUE.finditer(text)}
-    out = _marked_starts(text, plain)
-    out.update(barred_starts(text, {*plain, *out}))
-    return out
-
-
-def _marked_starts(text, plain):
-    out = {m.start() + 1: m.start() for m in MARKED_NEXT.finditer(text)
-           if m.start() not in plain and MARKED_CLOSE.search(text, m.end())}
-    for m in MARKED_RISING.finditer(text):
-        if m.start() in plain or m.start() + 1 in out:
-            continue
-        rest = text[m.end():]
-        if not (MARKED_CLOSE.search(rest)
-                or (MARKED_OPEN if text[m.start()] in "![(" else MARKED_OPEN_STRAY).search(rest)):
-            continue
-        earlier = [int(n) for n in re.findall(r"(?<![\d(])(\d{1,2})(?=\s+[A-Z])", text[:m.start()])]
-        if earlier and int(m.group(1)) <= max(earlier):
-            continue
-        out[m.start() + 1] = m.start()
-    return out
-
-
-#: QUARTER_GLUED: a clue's number glued to the words before it with no space, in a row read across a gutter by one box
-#: (Gale Times 1939-08-10's "13Upset the cider on|20It does at noon(6)" over its third and fourth columns, "1Entertaining151"
-#: over its first and second): NEXT_CLUE wants a space before the number, so split_across left the row whole, a box wider than
-#: its column that no column's window held, and the clues 13 and 20 down, 1 across were lost to that reading. The number
-#: (one or two digits, then a capital and a lower-case letter) after a letter or a rule's bar, or the last two or three
-#: digits of a row ending in them after a letter, starts the next column's clue.
-GLUED_NEXT = re.compile(r"(?<=[A-Za-z?!.,;|¦)])(\d{1,2})(?=[A-Z\"'‘“][a-z])|(?<=[A-Za-z])(\d{2,3})$")
-
-
-GLUED_I = re.compile(r"\d{2}1")
-
-
-def glued_starts(text):
-    """{a glued clue number's place in `text`: where the clue before it ends (its bar before it dropped)} for each
-    GLUED_NEXT start."""
-    out = {}
-    for m in GLUED_NEXT.finditer(text):
-        s = m.start(1) if m.group(1) else m.start(2)
-        out[s] = s - 1 if text[s - 1] in "|¦" else s
-    return out
-
-
-#: A line's opening as far as a linked clue's last number: a speck, then its numbers ("1 25, ").
-LINKED_HEAD = re.compile(r"(\W*(?:\S\s+)?)\d{1,2}\s?,\s?(?:\d{1,2}\s?,\s?)*")
-#: How far, in pixels at TYPICAL_LINE high text (3 1/3 lines), from a gutter a clue's number in a line read across
-#: it may be placed by its share of the line's characters (at_line()).
-SPLIT_SLACK = 80
-#: The most a row may lie over a gutter, as a share of its width left of it, to be a
-#: column's row spilled over it and not a notice across both columns (split_across).
-SPLIT_SPILL = 0.35
-
-
-#: A clue number set right after the rule's bar between two columns, no space between them ("theyare|23Perhaps").
-BAR_NEXT = re.compile(r"[|¦!lI](?=\d{1,2}\s?[A-Z\"'‘“])")
-#: UNDER_GLUED: the same number with no bar and no space after the last word of the column before it ("would17.A", "of22.Paddy's":
-#: columns a narrow gutter apart read as one box); the cut falls before the number, nothing dropped.
-NUMBER_GLUED = re.compile(r"(?<=[^\W\d_])(?=\d{1,2}[.,]?\s?[A-Z\"'‘“])")
-
-
-#: The prize notice set right of a DOWN column that stands beside the solution box (1966-04-24: "16 Advocate the
-#: possibility of bear-|Five book tokens each valued 1 1s. are"), a bar, bracket or space before it.
-NOTICE_NEXT = re.compile(r"(?:\s[|¦!\[\]}↑1Il]\s?|[|¦!\[\]}↑]\s?|\s)(?=Five\s?b[o0]{2}k)", re.I)
-
-
-def under_unglued(ws, gutters, height=None, numbers=False, only=False):
-    """`ws` with each word read across a gutter whose text holds the next column's number glued to a bar
-    (RapidOCR reads the rows of SUNDAY_UNDER's columns under the grid as one word, "theyare|23Perhapsthe...",
-    4068 px wide pages, no space between them: split_across needs one) cut at the bar nearest the gutter by
-    the share of the characters, the bar dropped. A word that runs from a DOWN column into the prize notice
-    set beside it (NOTICE_NEXT) is cut before the notice, the clue's piece ending at the gutter."""
-    out = []
-    gutter, slack = at_line(ACROSS_GUTTER, height), at_line(SPLIT_SLACK, height)
-    for w in ws:
-        for x in gutters:
-            if not (w[0] < x and w[2] > x + gutter):
-                continue
-            text, width = w[4], w[2] - w[0]
-            at = [] if only else [(abs(w[0] + width * m.start() / len(text) - x), m.start(), m.start() + 1, False)
-                                  for m in BAR_NEXT.finditer(text)]
-            at += [(abs(w[0] + width * m.start() / len(text) - x), m.start(), m.start(), False) for m in NUMBER_GLUED.finditer(text)] \
-                if numbers or only else []
-            at += [] if only else [(abs(w[0] + width * m.start() / len(text) - x), m.start(), m.end(), True)
-                                   for m in NOTICE_NEXT.finditer(text)]
-            near = min((a for a in at if a[0] <= slack), default=None)
-            if near is None or not text[:near[1]].strip() or not text[near[2]:].strip():
-                continue
-            s, e, notice = near[1], near[2], near[3]
-            cut = w[0] + width * s / len(text)
-            out.append((w[0], w[1], min(w[2], cut, x) if notice else min(w[2], cut), w[3], text[:s].rstrip()))
-            w = (max(w[0], x + 1 if cut < x else cut), w[1], w[2], w[3], text[e:].lstrip())
-        out.append(w)
-    return out
-
-
-#: STRADDLE_OPENS, STRADDLE_NUMBER: a row's own opening clue number, and a later clue number (one or two digits after a space, a
-#: dash, a stop or a quote mark, not inside a count's bracket) followed by a space and a word of any case.
-STRADDLE_OPENS = re.compile(r"\W{0,2}\d{1,2}\s+\S")
-STRADDLE_NUMBER = re.compile(r"(?:(?<=[\s\-.])|(?<=[\"'\u2018\u2019\u201c\u201d]))(\d{1,2})(?=\s+[A-Za-z\"'\u2018\u201c])")
-
-
-def measured_columns(words):
-    """[(x0, x1, [words top to bottom])] of the print `words` (x0, y0, x1, y1, text) hold: a column is a run of words whose x extents
-    overlap with no gap between them over the whole window (the white a gutter leaves), so the page's own gutters set its columns."""
-    spans = []
-    for w in sorted(words, key=lambda w: w[0]):
-        if spans and w[0] <= spans[-1][1]:
-            spans[-1][1] = max(spans[-1][1], w[2])
-        else:
-            spans.append([w[0], w[2]])
-    return [(a, b, sorted((w for w in words if a <= w[0] and w[2] <= b), key=lambda w: w[1])) for a, b in spans]
-
-
-def clipped_top_strips(words, box):
-    """[(x0, y0, x1, y1)] strips of the page, one for each column of `words` (read in `box`) whose first line the box's top edge cuts:
-    a column's first line stands closer under the edge than its own lines are apart (the median step between its line tops), at
-    most half as far as any other column's first line, and opens mid-clue (no clue number, no heading), so the clue's lead lines lie above the edge. The strip is the column's x extent,
-    from as far above the edge as the column is tall to one step under it (the first line is read again in it, to anchor the lines
-    above). A column of fewer than three lines is no measure and gives none."""
-    out = []
-    every = measured_columns(words)
-    for x0, x1, col in every:
-        if len(col) < 3:
-            continue
-        tops = [w[1] for w in col]
-        step = sorted(b - a for a, b in zip(tops, tops[1:]))[(len(tops) - 2) // 2]
-        first = col[0]
-        # The edge cuts the line that touches it: no other column of the page stands so close under the edge (a column set
-        # after its heading, or after the clue above it in the last column, stands a margin under it; a cut one has none).
-        near = first[1] - box[1]
-        if step <= 0 or near >= step or STRADDLE_OPENS.match(first[4]) or clue_text.heading_of(first[4]) \
-                or re.match(r"\W{0,3}\d{1,2}\b", first[4]) \
-                or any(c[2] is not col and c[2] and 2 * near > c[2][0][1] - box[1] for c in every):
-            continue
-        out.append((x0, max(0, int(box[1] - (col[-1][3] - first[1]))), x1, int(box[1] + step)))
-    return out
-
-
-def lift_walk(words, found, box):
-    """(`words` with the lead lines `found` (the words read in a clipped_top_strips strip) that run on above the column's first line,
-    {(x0, x1): the top of the highest line the column has now}). Going up from the column's first line, each line of `found` in the
-    column's x extent that ends no more than one line height above the line under it and is no heading, until the first that does
-    not. Words of `found` over a word already read are dropped."""
-    out = list(words)
-    cut = {(s[0], s[2]) for s in clipped_top_strips(words, box)}
-    tops = {}
-    for x0, x1, col in measured_columns(words):
-        if (x0, x1) not in cut:
-            continue
-        height = sorted(w[3] - w[1] for w in col)[len(col) // 2]
-        top = col[0][1]
-        for w in sorted((w for w in found if x0 - height <= w[0] and w[2] <= x1 + height and w[3] <= top + height // 2),
-                        key=lambda w: -w[3]):
-            if top - w[3] > height or clue_text.heading_of(w[4]) or any(_overlap(w, o) > 0.5 for o in out):
-                break
-            out.append(w)
-            top = w[1]
-        tops[(x0, x1)] = top
-    return out, tops
-
-
-def lifted_words(words, found, box):
-    """`words` with the lead lines `found` (the words read in a clipped_top_strips strip) that run on above the column's first line
-    (lift_walk's)."""
-    return lift_walk(words, found, box)[0]
-
-
 #: LIFT_STEPS, LIFT_REACH (any paper, read-time only: no scan or solution key reads it; fewer pixels read, the lines lifted the same). A cut
 #: column's lead lines are read from a short strip first: LIFT_STEPS of the column's own line steps (lift_unit) above the edge, to one
 #: step under it as clipped_top_strips does; the height is doubled and the strip read again while the chain lift_walk lays above the
@@ -3510,17 +2304,6 @@ def lifted_words(words, found, box):
 #: steps (and the foot step) are 19% of a strip's area, and a chain of 5 stands the 3-step reach clear.
 LIFT_STEPS = 8
 LIFT_REACH = 3
-
-
-def lift_unit(words, st, box):
-    """The line step (px) of the column the strip `st` of clipped_top_strips(words, box) lifts lines for: its median line step (the
-    strip's foot stands one over the edge), or the median word height where that is more (a column read as one line of words a few px
-    apart, or two columns' lines taken as one, gives a step of 3 px, but lift_walk's gaps are measured in the height)."""
-    step = st[3] - int(box[1])
-    for x0, x1, col in measured_columns(words):
-        if (x0, x1) == (st[0], st[2]):
-            step = max(step, sorted(w[3] - w[1] for w in col)[len(col) // 2])
-    return max(1, step)
 
 
 def lift_strips(st, box, step):
@@ -3601,15 +2384,6 @@ def top_lifted(img, lines, wins, key, which):
     return [[w] for w in new[len(words):]] + lines if len(new) > len(words) else lines
 
 
-#: RULE_BAR_CUT (split_across; Gale Telegraph 1941-43 "ringed" pages, 1943-06-28 5513 and 1941-04-01 4819): the printed rule between two narrow
-#: justified columns is read as a bar inside the box that spans them ("18 Behind to the last two| at in the embassy (7)": the
-#: second column's first line and the third's second; "source|13\"Steak,": the first column's last line and a clue wrapped
-#: at a comma). split_across cut a row only at a clue number near the gutter (NEXT_CLUE, MARKED_NEXT, BARRED_GLUED, which also
-#: wants the rest of the row to end whole) or a row's short spill (SPLIT_SPILL), so a row whose far half was a clue's wrapped
-#: line, or whose number's clue wrapped at a comma, stayed whole: its text, laid on the wrong light's count by every reading,
-#: lost the clue ("no reading laid a clue on it"). A bar or broken bar (RULE_BAR) with print on both sides of it, standing within
-#: the gutter's slack by its share of the row's characters, is that rule: the cut is there when no clue number cuts the row.
-RULE_BAR = re.compile(r"[|\u00a6]")
 #: A rule's bar with print on both sides inside one word box (the box that spans two columns).
 RULE_BAR_WITHIN = re.compile(r"\S\s?[|\u00a6]\s?\S")
 
@@ -3633,154 +2407,8 @@ def rule_bar_due(row):
     return False
 
 
-def split_across(ws, gutters, height=None):
-    """`ws` with each word read across a gutter (RapidOCR reads two
-    columns' rows as one line where the gutter is narrow: "11 Scandinavian
-    has no right to 12 Sympathetic type") cut at the clue number placed
-    nearest that gutter, the halves either side of it. A line with no clue
-    number near the gutter (a notice printed across both) stays whole. A
-    word taller than `height` (a line's) spans two rows set at different
-    heights: each half is given that height about its middle, so the line
-    printed under either half is not read as a second copy of it."""
-    out = []
-    gutter, slack = at_line(ACROSS_GUTTER, height), at_line(SPLIT_SLACK, height)
-    for w in ws:
-        if height and w[3] - w[1] > height:
-            mid = (w[1] + w[3]) / 2
-            tall = (w[0], mid - height / 2, w[2], mid + height / 2, w[4])
-        else:
-            tall = w
-        for x in gutters:
-            if not (w[0] < x and w[2] > x + gutter):
-                continue
-            text, width = w[4], w[2] - w[0]
-            starts = []
-            plain = {m.start() for m in [*NEXT_CLUE.finditer(text), *SOLUTION_HEAD.finditer(text)]}
-            # A number after a rule's mark (marked_starts) is cut there, the mark left with the half
-            # before it and dropped from it.
-            marked = {s: at for s, at in marked_starts(text).items() if at not in plain}
-            glued = {s: at for s, at in glued_starts(text).items() if s not in plain and s not in marked}
-            marked.update(glued)
-            for s in [*sorted(plain), *sorted(marked)]:
-                head = LINKED_HEAD.fullmatch(text[:s])
-                if head:
-                    # A linked clue's later number ("25, 21 Hamlet"): its clue opens at the list's
-                    # first, after a speck at most ("1 25, 21": Gale 1963-07-01's 25 down).
-                    s = len(head.group(1))
-                if s:
-                    starts.append(s)
-            at = [(abs(w[0] + width * s / len(text) - x), s) for s in starts]
-            near = min((a for a in at if a[0] <= slack), default=None)
-            if near is None:
-                # RULE_BAR_CUT: the rule's own bar, read inside the box where it crosses the gutter, is the cut whatever follows it.
-                bars = {m.end(): m.start() for m in RULE_BAR.finditer(text) if text[:m.start()].strip() and text[m.end():].strip()}
-                near = min(((abs(w[0] + width * s / len(text) - x), s) for s in bars if abs(w[0] + width * s / len(text) - x) <= slack),
-                           default=None)
-                if near is not None:
-                    marked[near[1]] = bars[near[1]]
-            barred = near is not None and near[1] in marked and RULE_BAR.match(text, marked[near[1]]) is not None
-            straddled = False
-            if near is None and w[0] < x - gutter and STRADDLE_OPENS.match(text):
-                # A row that opens on its own clue number and holds, at the gutter, a second number and a word (any case, a mark
-                # before it) is two columns' first lines read as one: NEXT_CLUE wants a capital after the number and a space
-                # before it, so "4 Done by turnspits ? 22 i.e., three ells" and "in-\"'22 Joseph" were left whole, the left
-                # clue lost to its neighbour (times-9843 4 down, times-10283 6 down).
-                near = min(((abs(w[0] + width * m.start(1) / len(text) - x), m.start(1)) for m in STRADDLE_NUMBER.finditer(text)
-                            if text[:m.start(1)].strip() and abs(w[0] + width * m.start(1) / len(text) - x) <= slack), default=None)
-                straddled = near is not None
-            if near is None and w[0] < x - gutter and w[2] - x <= SPLIT_SPILL * (x - w[0]) and " " in text:
-                # A row's end that spilled over a narrow gutter ("(25 and part back (4,3,4) up!",
-                # the next column's "Shut up! (4,4)" ending), not a notice printed across both
-                # (which lies far into the next column): cut at the space nearest the gutter, so
-                # the row is not taken for a notice that ends the column (FT 1981).
-                spaces = [i for i, c in enumerate(text) if c == " "]
-                cut = min(spaces, key=lambda i: abs(w[0] + width * i / len(text) - x))
-                if abs(w[0] + width * cut / len(text) - x) <= slack and text[:cut].strip() and text[cut:].strip():
-                    out.append((w[0], tall[1], x - 1, tall[3], text[:cut].rstrip()))
-                    w = tall = (x, tall[1], w[2], tall[3], text[cut:].lstrip())
-                    continue
-            if near is None:
-                if x - w[0] <= gutter and w[2] - x > x - w[0]:
-                    # Starting just left of the gutter and lying mostly right
-                    # of it: a skewed page's right-column line, its left edge
-                    # drifted over the straight gutter.
-                    w, tall = (x,) + w[1:], (x,) + tall[1:]
-                continue
-            # The quote mark the print set between the columns stays with neither half ("in-\"'22 Joseph"); a hyphen is the word's.
-            left = text[:marked.get(near[1], near[1])].rstrip()
-            out.append((w[0], tall[1], x - 1, tall[3], left.rstrip(" \"'\u2018\u2019\u201c\u201d") if straddled else left))
-            rest = text[near[1]:].lstrip() if barred else text[near[1]:]
-            if near[1] in glued and GLUED_I.fullmatch(rest):
-                # The row's end is the next clue's number and the "I" opening it read as a 1 ("151" for "15 I").
-                rest = rest[:-1] + " I"
-            w = tall = (x, tall[1], w[2], tall[3], rest)
-        out.append(w)
-    return out
-
-
 #: A line of nothing but a clue-sized number and marks.
 LONE_NUMBER = re.compile(r"\W*\d{1,2}\W*")
-
-
-#: A clue's number glued to the last word of the clue before it in a line read across a gutter ("confused25
-#: Sanctimonious", "gardener?24 You might"): SUNDAY_BAND's pages, three narrow columns to a row.
-BAND_GLUED = re.compile(r"(?<=[A-Za-z?!.)\]'])(\d{1,2})(?=\s?[A-Z\"'])")
-
-
-BAND_PUZZLE_NUMBER = re.compile(r"\W*(?:No\W*)?\d,?\d{3}\W*", re.I)
-
-
-def band_unglued(ws, gutters):
-    """`ws` with a space put before the glued clue number of each word that stands across one of `gutters`."""
-    # (The puzzle's number printed after its ACROSS heading, "ACROSS 2921", is no clue's: no clue number has four digits.)
-    return [(*w[:4], BAND_GLUED.sub(r" \1", w[4])) if any(w[0] < x < w[2] for x in gutters) else w
-            for w in ws if not BAND_PUZZLE_NUMBER.fullmatch(w[4])]
-
-
-#: Marks left of the numbers that make a strip of the page's own: so many go whatever they read as (a digit strip).
-EDGE_MARKS = 6
-
-
-def without_edge_marks(lines, win):
-    """`lines` without the short marks (1-3 characters: "2", "NN", "11") the scan holds just left of the first of four
-    clue columns' numbers, which each opened a line of its own text as a lost clue number (Gale Times 1934-12-03: a strip
-    of digits at x 2016-2039, the numbers starting at 2041). A mark ends at least 2px left of where the column's numbers
-    start (their median). EDGE_MARKS of them are a strip and all go. Fewer go only where they also end left of the
-    nearest number above and below: on a tilted scan a real "1" or "a" can stand left of the median, never of its
-    neighbours ("ns" of the print beside the column, Gale Times 1935-09-28, took the first word's place and drew the
-    VLM's crop over that print: "on us the roof")."""
-    x0, x1, _, top = win[:4]
-    opens = sorted((w[1], w[0]) for ws in lines for w in ws
-                   if x0 <= w[0] < x1 and w[1] >= top and CLUE_OPENS.match(w[4]))
-    if len(opens) < 3:
-        return lines
-    edge = sorted(x for _, x in opens)[len(opens) // 2]
-    def mark(w):
-        return x0 <= w[0] and w[2] <= edge - 2 and w[1] >= top and len(w[4]) <= 3
-    def clear(w):
-        above = [x for y, x in opens if y <= w[1]][-1:]
-        below = [x for y, x in opens if y >= w[1]][:1]
-        return all(w[2] <= x - 2 for x in above + below)
-    strip = sum(mark(w) for ws in lines for w in ws) >= EDGE_MARKS
-    return [[w for w in ws if not (mark(w) and (strip or clear(w)))] for ws in lines]
-
-
-#: A line that opens on a clue's number and a capital ("21 US aid distributed about").
-NUMBERED_LINE = re.compile(r"\d{1,2}\s+[A-Z\"'‘“]")
-
-
-#: r302: the Gale Sunday Times 2000-06 pages stand the first clue 85 px under its column's ACROSS/DOWN heading (2004-12-12:
-#: ACROSS ends y 3889, "1 He entertains Queen" starts 3974), over GAP's 80, so each column was cut after its heading and
-#: no clue was read ("no ACROSS and DOWN lists under the grid"). A column holding only its heading reaches this much further.
-HEADING_ROOM = 40
-
-
-def heading_room(kept, line, last, height=None):
-    """HEADING_ROOM (at_line()) when `kept` is one heading line alone and `line` (the column's next) is no stop, else 0."""
-    if len(kept) == 1 and clue_text.heading_of(kept[0][4]) in ("ACROSS", "DOWN") and not stops(line[4]) \
-            and re.match(r"\W{0,2}\d{1,2}\b", line[4]):
-        return at_line(HEADING_ROOM, height)
-    return 0
 
 
 #: NOTICE_BOXES (PRINT_BESIDE): the boxes of the page being read that stand across a gutter between two clue windows
@@ -3792,55 +2420,6 @@ def heading_room(kept, line, last, height=None):
 #: word-level reader's pieces of it, on the near side of the gutter, were laid as the last clue's words ("Single clues
 #: 09068 446 001. All" under independent-5647's 18 down, "call our solutions" under independent-7323's 23 across).
 NOTICE_BOXES = contextvars.ContextVar("NOTICE_BOXES", default=())
-
-
-def joined_through(box, x, words, measured=False):
-    """Whether `words` (boxes of a word-level reading) standing in `box`'s row run on across the gutter `x` with no more
-    white between them than a word space: one of them stands across `x`, or the nearest word ends left of it and the
-    nearest next begins right of it within one word height (MEASURED_GUTTER: whatever the white, `x` being the page's own gutter).
-    False with no word in the row (no evidence)."""
-    row = [w for w in words if box[0] <= (w[0] + w[2]) / 2 <= box[2]
-           and min(w[3], box[3]) - max(w[1], box[1]) > 0.5 * (w[3] - w[1])]
-    if not row:
-        return False
-    if any(w[0] < x < w[2] for w in row):
-        return True
-    before = [w[2] for w in row if w[2] <= x]
-    after = [w[0] for w in row if w[0] >= x]
-    height = sorted(w[3] - w[1] for w in row)[len(row) // 2]
-    return bool(before) and bool(after) and not measured and min(after) - max(before) <= height
-
-
-def across_notices(readings, gutters, word_level=(), measured=False, glued=()):
-    """[(x0, y0, x1, y1)] of the boxes of `readings` ({reader: rows of (x0, y0, x1, y1, text)}) printed across one of
-    `gutters` (the x's between adjacent clue windows) as a notice, not as two columns' rows read as one box
-    (NOTICE_BOXES): the box starts at_line(ACROSS_GUTTER) left of the gutter and ends as far right of it after
-    split_across has cut it at any clue number near the gutter, and the words of the `word_level` readers in its row run
-    on across the gutter (joined_through). Two columns' continuation lines read as one box have the gutter's white
-    between their words, and are no notice. `glued`: the gutters under_unglued cuts a box at before a clue number glued to the last
-    word of the column before it ("would17.A": two columns' lines read as one box, no notice: UNDER_GLUED_NOTICE)."""
-    if not gutters:
-        return []
-    words = [w for name in word_level for ws in readings.get(name, ()) for w in ws]
-    out = []
-    for lines in readings.values():
-        heights = sorted(w[3] - w[1] for ws in lines for w in ws)
-        height = heights[len(heights) // 2] if heights else None
-        reach = at_line(ACROSS_GUTTER, height)
-        for ws in lines:
-            for w in split_across(under_unglued(ws, glued, height, only=True) if glued else ws, gutters, height):
-                if heading_of(w[4]):
-                    continue
-                # NOT_TEXT_BOX: a box whose letters would each stand wider than a line is tall (the tesseract reading of a printed rule
-                # across the columns' heads: ".rnoce" over 485 px, 30 high, 1942-11-02) is no printed notice, and its "notice" took
-                # the ACROSS heading and the first lines under it out of the columns.
-                if (w[2] - w[0]) > (w[3] - w[1]) * len(str(w[4]).strip()):
-                    continue
-                for x in gutters:
-                    if w[0] < x - reach and w[2] > x + reach and joined_through(w, x, words, measured):
-                        out.append(tuple(w[:4]))
-                        break
-    return out
 
 
 #: JOINED_GAPS (JOINED_BOXES): ((y0, y1, x), ...) the page's rows, in its word-level reading, that have white at a gutter `x`
@@ -3858,132 +2437,7 @@ JOINED_GAPS = contextvars.ContextVar("JOINED_GAPS", default=())
 #: whose words stop before it and resume after it, none across it, has white there whatever its width.
 
 
-def gap_rows(words, gutters, measured=False):
-    """((y0, y1, x), ...) of the rows of `words` (boxes of a word-level reading) that have white at a gutter of `gutters`: a row
-    (words whose boxes share over half a word's height) with no word across the gutter, a word ending at or left of it and one
-    starting at or right of it, more than the median word height apart (joined_through's word space)."""
-    words = sorted((w for w in words if w[3] > w[1]), key=lambda w: (w[1] + w[3]) / 2)
-    if not words or not gutters:
-        return ()
-    height = sorted(w[3] - w[1] for w in words)[len(words) // 2]
-    rows = []
-    for w in words:
-        last = rows[-1] if rows else None
-        if last and min(w[3], last[0][3]) - max(w[1], last[0][1]) > 0.5 * (w[3] - w[1]):
-            last.append(w)
-        else:
-            rows.append([w])
-    out = []
-    for row in rows:
-        for x in gutters:
-            if any(w[0] < x < w[2] for w in row):
-                continue
-            before = [w[2] for w in row if w[2] <= x]
-            after = [w[0] for w in row if w[0] >= x]
-            if before and after and (measured or min(after) - max(before) > height):
-                out.append((min(w[1] for w in row), max(w[3] for w in row), x))
-    return tuple(out)
-
-
-def joined_boxes(boxes, words):
-    """The boxes of `boxes` (a recogniser's, (x0, y0, x1, y1, text)) that a row of `words` (the word-level reading's) shows
-    to be two columns' lines: in the box's row, two neighbouring words with more than the median word height of white
-    between them inside the box's x's (gap_rows' measure, any gutter)."""
-    words = [w for w in words if w[3] > w[1]]
-    if not words:
-        return []
-    height = sorted(w[3] - w[1] for w in words)[len(words) // 2]
-    out = []
-    for b in boxes:
-        row = sorted((w for w in words if b[0] <= (w[0] + w[2]) / 2 <= b[2]
-                      and min(w[3], b[3]) - max(w[1], b[1]) > 0.5 * (w[3] - w[1])), key=lambda w: w[0])
-        if " " in str(b[4]).strip() and any(q[0] - p[2] > height for p, q in zip(row, row[1:])):
-            out.append(b)
-    return out
-
-
-def joined_cut(ws, gaps, gutters, height=None):
-    """`ws` (one row's boxes, split_across's) with each box that runs across one of `gutters` over a row of `gaps`
-    (JOINED_GAPS) cut at the gutter: its text at the same share of its width, snapped to the nearest space, each half in
-    its own column. The same list when none is."""
-    if not gaps:
-        return ws
-    reach = at_line(ACROSS_GUTTER, height)
-    out, changed = [], False
-    for w in ws:
-        rest = [w]
-        for x in gutters:
-            nxt = []
-            for v in rest:
-                text = str(v[4])
-                if not (v[0] < x - reach and v[2] > x + reach and " " in text.strip()
-                        and any(g[2] == x and min(v[3], g[1]) - max(v[1], g[0]) > 0.5 * (v[3] - v[1]) for g in gaps)):
-                    nxt.append(v)
-                    continue
-                share = len(text) * (x - v[0]) / (v[2] - v[0])
-                spaces = [i for i, c in enumerate(text) if c == " " and text[:i].strip() and text[i:].strip()]
-                if not spaces:
-                    nxt.append(v)
-                    continue
-                at = min(spaces, key=lambda i: abs(i - share))
-                nxt.append((v[0], v[1], x - 1, v[3], text[:at].rstrip(), *v[5:]))
-                nxt.append((x, v[1], v[2], v[3], text[at:].lstrip(), *v[5:]))
-                changed = True
-            rest = nxt
-        out.extend(rest)
-    return out if changed else ws
-
-
-def notice_dropped(ws, notices):
-    """`ws` (one row's boxes) without the boxes that stand inside a notice box of `notices` (their centre within its
-    x's, their rows overlapping by more than half the box's height), the notice's own box kept."""
-    keep = []
-    for w in ws:
-        mid = (w[0] + w[2]) / 2
-        inside = tuple(w[:4]) not in notices and any(
-            n[0] <= mid <= n[2] and min(w[3], n[3]) - max(w[1], n[1]) > 0.5 * (w[3] - w[1]) for n in notices)
-        if not inside:
-            keep.append(w)
-    return keep if len(keep) != len(ws) else ws
-
-
-#: STRAY_RUNS (PRINT_BESIDE): a row of a clue column holds only the clue's own line: its boxes run on from the
-#: column's edge with a word space between them. A box set more than at_line(ACROSS_GUTTER) right of the boxes before it
-#: in the same window and row is other print beside the column (the graphic's letters beside the Times 2006 columns,
-#: "get-" / "ting medal (4)" with a "G" 105 px right of it and "against the current" with an "H": times-23318's 2 down
-#: read "against the current H trend"): the row's longest run is the clue's line, the runs before it stay (a clue's number
-#: set apart from its words) and a run after it goes unless it is a clue's count. A window where three or more such runs
-#: open on a clue's number is two clue columns read as one window (a joined read, JOINED_ROWS): left whole.
-STRAY_NUMBERED = 3
 STRAY_RUNS = True
-
-
-def stray_runs(rows, height=None):
-    """`rows` (the boxes of each row of one clue window) without the runs STRAY_RUNS sets apart; the same list when none."""
-    gap = at_line(ACROSS_GUTTER, height)
-    cut, numbered = [], 0
-    for part in rows:
-        runs = []
-        for w in sorted(part, key=lambda b: b[0]):
-            if runs and w[0] - max(b[2] for b in runs[-1]) <= gap:
-                runs[-1].append(w)
-            else:
-                runs.append([w])
-        cut.append(runs)
-        numbered += sum(1 for r in runs[1:] if NUMBERED_LINE.match(" ".join(str(b[4]) for b in r)))
-    if numbered >= STRAY_NUMBERED or all(len(r) < 2 for r in cut):
-        return rows
-    out = []
-    for part, runs in zip(rows, cut):
-        if len(runs) < 2:
-            out.append(part)
-            continue
-        size = [len(re.sub(r"\W", "", " ".join(str(b[4]) for b in r))) for r in runs]
-        main = size.index(max(size))
-        keep = [b for k, r in enumerate(runs) for b in r
-                if k <= main or CLUE_COUNT_END.search(" ".join(str(c[4]) for c in r))]
-        out.append(keep)
-    return out
 
 
 #: HEAD_OVER (columns(); any paper, measured on the box): a list's heading ("ACROSS", "DOWN", read however badly: heading_of) is a
@@ -3993,21 +2447,6 @@ def stray_runs(rows, height=None):
 #: parsed only with them (en5: "no ACROSS and DOWN lists under the grid") left the vote one reading, the other clues of the page
 #: "no reading laid a clue on it". A heading box is kept in the column its left edge is in, where the list it heads starts.
 HEAD_OVER = contextvars.ContextVar("HEAD_OVER", default=False)
-#: HUNG_QUARTERS: set for hung_fill's read alone, the four-column window of a title-over page read for the lights the chosen
-#: window left blank. Every change for that layout is made under it (the measured left edge HUNG_NUMBERS, the gutters
-#: sought no deeper than the lists, no column dropped as prose, one misread number, a DOWN heading over the third column),
-#: so the windows a page is judged by are read as before and no clue they file is lost.
-HUNG_QUARTERS = contextvars.ContextVar("HUNG_QUARTERS", default=False)
-
-
-def head_over(word):
-    """Whether `word` (x0, y0, x1, y1, text) is a list heading (clue_text.heading_of)."""
-    return bool(clue_text.heading_of(str(word[4]).strip()))
-
-
-def wide_over(wide, ws):
-    """Whether the row `ws` (word boxes) stands over the row `wide` = (y, x) (UnderEdges.above) gives: its middle is over y."""
-    return bool(wide and ws and (min(w[1] for w in ws) + max(w[3] for w in ws)) / 2 < wide[0])
 
 
 #: SUB_NUMBERED (columns(), any paper; measured on the cached words of times-940, 1933-02-10, and the 165 other filed puzzles whose clues
@@ -4024,17 +2463,6 @@ def wide_over(wide, ws):
 #: print reads. The print left of the first cluster (the page's other print) is a part of its own. A window with fewer than two such
 #: clusters is as it was.
 SUB_NUMBERED = True
-_OPENING_NUMBER = re.compile(r"\W{0,2}(\d{1,2})(?=\s*$|\s*[A-Za-z\"'\u2018\u201c])")
-
-
-def opening_numbers(boxes):
-    """[(box, its clue number)] of the `boxes` (x0, y0, x1, y1, text) that open a clue line: a number alone or ahead of words."""
-    out = []
-    for w in boxes:
-        m = _OPENING_NUMBER.match(str(w[4]))
-        if m:
-            out.append((w, int(m.group(1))))
-    return out
 
 
 #: LIST_PREFIX (number_columns, any paper; times-2042, 1936-08-31, measured on the cached words): a window's numbers in one x cluster run
@@ -4238,25 +2666,6 @@ def print_left_of(boxes, col, starts, height):
 #: that read kept only when solved_better. SUB_SOLVED is on for that read; SUB_ANSWERS collects what the first one could have left out.
 SUB_SOLVED = contextvars.ContextVar("SUB_SOLVED", default=False)
 SUB_ANSWERS = contextvars.ContextVar("SUB_ANSWERS", default=None)
-_SOLUTION_WORD = re.compile(r"^\W*s[o0][l1][ui]t[il1]?[o0]n\b", re.IGNORECASE)
-_SOLUTION_PUZZLE = re.compile(r"^\W*s[o0][l1][ui]t[il1]?[o0]n\W*(?:t[o0]|[o0]f)\W*p[uv]zz", re.IGNORECASE)
-
-
-def under_solution(boxes, height=None):
-    """The (left, foot, right) of each "SOLUTION TO PUZZLE" heading among `boxes` (x0, y0, x1, y1, text): its row's print from
-    the word "Solution" on, whether one box or a word each (SUB_SOLVED)."""
-    out = []
-    for head in boxes:
-        if not _SOLUTION_WORD.match(str(head[4])):
-            continue
-        row = [head]
-        for w in sorted(boxes, key=lambda w: w[0]):
-            if w is not head and w[0] > head[0] and w[0] - row[-1][2] <= 2 * (height or 0) \
-                    and min(w[3], head[3]) - max(w[1], head[1]) > 0.5 * (w[3] - w[1]):
-                row.append(w)
-        if _SOLUTION_PUZZLE.match(" ".join(str(w[4]) for w in row)):
-            out.append((head[0], max(w[3] for w in row), max(w[2] for w in row)))
-    return out
 
 
 def window_cuts(boxes, height=None):
@@ -4295,12 +2704,6 @@ def window_cuts(boxes, height=None):
             continue
         cuts.append(cut)
     return cuts
-
-
-def median_height(readings):
-    """The median box height of `readings` (lists of rows of boxes), as columns() measures a line: None when there are none."""
-    heights = sorted(w[3] - w[1] for rows in readings for ws in rows for w in ws)
-    return heights[len(heights) // 2] if heights else None
 
 
 #: SUB_WORDY (pooled_sub_cuts and sub_columns, any paper; FT 1966-06-24, ftcryptic-80, measured on the cached words): the word-level
@@ -4393,17 +2796,6 @@ SUB_ACROSS = True
 SUB_GAPS = contextvars.ContextVar("SUB_GAPS", default=())
 
 
-def word_boxes(rapid):
-    """The boxes of the word-level readings (ocr_clues.TESS_MODELS) among `rapid` ({reader: rows of boxes})."""
-    return [w for name, rows in rapid.items() if name in ocr_clues.TESS_MODELS for ws in rows for w in ws]
-
-
-def reader_rows(rapid, words):
-    """[rows of boxes] of the readings among `rapid` ({reader: rows of boxes}) that are word-level (`words` True: ocr_clues.TESS_MODELS)
-    or line-level (the others): the readings SUB_WORDY tells apart."""
-    return [rows for name, rows in rapid.items() if (name in ocr_clues.TESS_MODELS) == words]
-
-
 def set_sub_cuts(readings, gbox, third, m, above, left, split, lead, right, strip, words=(), rapid=None):
     """SUB_CUTS for the page's columns() calls: the pooled cuts of `readings` (lists of rows of boxes, every reader's) in the windows
     these arguments make, and SUB_GAPS, the rows of `words` (the word-level readings' boxes) with white at them. Called again
@@ -4452,12 +2844,6 @@ def sub_columns(rows, height=None):
 #: 20Broadcasts may" were one row. A box opening on a number within a line's height left of a cut is the column right of it: the
 #: column before holds no line that begins that close to the next column's numbers (its lines are a column's width long).
 NUMBER_PADDED = True
-
-
-def _whole(w):
-    """Whether nothing printed after the box `w` can go on its line: it ends on a clue's count, or is a list's heading."""
-    text = str(w[4])
-    return bool(_COUNT_END.search(text) or clue_text.heading_of(text))
 
 
 def _cut_rows(rows, cuts, height=None):
@@ -4542,50 +2928,12 @@ RING_LAST_EDGE = contextvars.ContextVar("RING_LAST_EDGE", default=False)
 RING_OVER = contextvars.ContextVar("RING_OVER", default=None)
 
 
-def past_last_edge(ws, read, x0, right, height):
-    """The boxes of the row `ws` that start in the ringed last column [x0, right] and end past `right` by no more than a line, their
-    middle inside it, but not the end of a box of `read` (the row before any cut) that ran in from more than a line left of the
-    column (RING_LAST_EDGE)."""
-    line = height or 0
-    ran_in = [o for o in read if o[0] < x0 - line and o[2] > right]
-    return [w for w in ws if x0 <= w[0] and right < w[2] <= right + line and (w[0] + w[2]) / 2 < right
-            and not any(o[2] == w[2] and o[1] < w[3] and w[1] < o[3] for o in ran_in)]
-
-
 #: LINE_CONTINUED (columns(), any paper; FT 1966-06-24, ftcryptic-80: "5 Produces Ancient | Roman", x 658-909 and 946-1027 against a
 #: window edge at 1013 and the grid's at 998): a word that starts nearer the grid's edge than ACROSS_GUTTER and runs past the window's
 #: right edge (a skewed page's lines overhang) was held to the window's edge as a speck in the margin and dropped, the clue's last
 #: word with it ("26 Pussy gives a talk although" kept, its box starting at the number). A box with two letters or more that follows a
 #: box of the window's print on the same line within ACROSS_GUTTER, as the same clue's next word does, is no speck.
 LINE_CONTINUED = True
-
-
-def line_continued(w, kept, gutter, word=r"\w\w"):
-    """Whether the box `w` (x0, y0, x1, y1, text) is a word (holding `word`) that follows one of `kept` (boxes of the window's print)
-    on its line within `gutter` px (LINE_CONTINUED)."""
-    if not re.search(word, str(w[4])):
-        return False
-    return any(v is not w and v[2] <= w[0] + 1 and w[0] - v[2] <= gutter
-               and min(v[3], w[3]) - max(v[1], w[1]) > 0.5 * (w[3] - w[1]) for v in kept)
-
-
-#: SUB_FOOT (pooled_sub_cuts, any paper; telegraph-8038, 8039, 8230, 9018, measured on the cached words): a ringed or grown window's
-#: reading reaches down beside the grid, where the Quick crossword's list is set further right than the DOWN column over it, and the
-#: Quick's numbers cut every DOWN line over the grid: "8 Compensation for the ruin of one's / wardrobe?" read "Compensation for the /
-#: wardrobe?", the line ends left in a column of their own. A cut cuts clue lines where both hold: the window's own clue print (over
-#: the foot of its clue lists, window_feet) does not measure it, and that print's numbered lines run across it (runs_over). Such a
-#: cut still parts the columns (leaving it out ran the heading and the print beside the grid into the list); only a box past it that
-#: goes on a line from before it, a line-height's space at most and opening no clue number, stays with that line (_cut_rows),
-#: unless that line is whole (_whole). No box leaves a line it was in.
-def window_feet(wins, grid, above=None, left=None, right=None, clues=False):
-    """The y under which columns() lays no word in each window of `wins` (windows()' tuples); with `clues`, the y each window's clue
-    lists end at: the same, but a ringed column over the grid (its middle within the grid's width) holds them over the grid only."""
-    gx0, gy0, gx1, gy1 = grid
-    bottom = gy0 - 3 if above else right[2] if right else left[2] if left else gy1 + 1.8 * (gx1 - gx0)
-    if not (above or right or left) and (GROWN_BOX.get() or (None,) * 4)[3] is not None:
-        bottom = max(bottom, GROWN_BOX.get()[3])  # GROWN_BOX: the list the grown crop read on under the window's foot
-    ringed = clues and getattr(left, "ink_edges", False)
-    return [gy0 - 3 if ringed and gx0 < (w[0] + w[1]) / 2 < gx1 else w[4] if len(w) > 4 else bottom for w in wins]
 
 
 def columns(lines, grid, third=None, margin=40, above=None, left=None, split=None, lead=None, right=None, strip=None):
@@ -4603,42 +2951,6 @@ def columns(lines, grid, third=None, margin=40, above=None, left=None, split=Non
         SUB_SLICED.set(sliced)
     laid = run_on_only(without, laid)
     return laid if keeps_lines(column_text(without), column_text(laid)) else without
-
-
-def run_on_only(without, laid):
-    """`laid`'s columns with only the lines that are `without`'s, as they were or run on, each of those once. A word that leaves
-    its sub-column for its line can take with it the white space that ended that column above the list printed beside it, and
-    the list's lines came in (telegraph-8038's Quick crossword). A count closes a clue, so a run-on that brings one is taken only
-    where the line under it opens the next: elsewhere it is another row's, and cut the clue off there (telegraph-8074's 4 Down)."""
-    spare = collections.Counter(line[4] for col in without for line in col)
-    was_of = {}
-    for whole in (True, False):
-        for col in laid:
-            for line in col:
-                if id(line) in was_of:
-                    continue
-                was = line[4] if whole else max((o for o in spare if spare[o] and o and line[4].startswith(o + " ")), key=len, default=None)
-                if was is not None and spare[was]:
-                    spare[was] -= 1
-                    was_of[id(line)] = was
-    out = [[line for line in col if id(line) in was_of] for col in laid]
-    for col in out:
-        for k, (line, under) in enumerate(zip(col, col[1:])):
-            if (_COUNT_END.search(line[4]) and not _COUNT_END.search(was_of[id(line)])
-                    and not (_OPENING_NUMBER.match(under[4]) or clue_text.heading_of(under[4]))):
-                col[k] = (*line[:4], was_of[id(line)])
-    return out
-
-
-def keeps_lines(old, new):
-    """Whether the column text `new` is `old` with lines run on: each line of `old` inside one of its lines, its lines opening as
-    lines of `old` in `old`'s order, the headings the same lines. A column the run-on took for a page's prose, or out of it, is
-    not that."""
-    olds, news = old.split("\n"), new.split("\n")
-    after = iter(olds)  # each `any` takes up where the last one stopped
-    return ([o for o in olds if clue_text.heading_of(o)] == [n for n in news if clue_text.heading_of(n)]
-            and all(any(o in n for n in news) for o in olds)
-            and all(any(n == o or o and n.startswith(o + " ") for o in after) for n in news if n))
 
 
 def laid_columns(lines, grid, third=None, margin=40, above=None, left=None, split=None, lead=None, right=None, strip=None):
@@ -4832,38 +3144,6 @@ def laid_columns(lines, grid, third=None, margin=40, above=None, left=None, spli
 FT_STRAY_HEAD = True
 
 
-def ft_stray_top(col, line, gap):
-    """Whether `line` of the column `col` (columns()' merged rows, top down) lies over the column's ACROSS heading with
-    more than `gap` of white space before that heading (the line just above it, whatever it is, ends over the gap): a
-    clue never stands over its own list's heading, so such a line is other print."""
-    heads = [o for o in col if o[0] > line[0] and clue_text.heading_of(o[4]) == "ACROSS"]
-    if not heads:
-        return False
-    head = heads[0]
-    above = [o for o in col if o[0] < head[0]]
-    return bool(above) and head[0] - above[-1][1] > gap and line in above
-
-
-def sunday_notice_line(text):
-    """Whether `text` is a Sunday Telegraph competition notice's heading (sunday_notice_end's, no clue number to test)."""
-    squeezed = text.lower().replace(" ", "")
-    return bool(SUNDAY_NOTICE_HEADING.search(squeezed) or SUNDAY_PRIZE_NOTICE.search(squeezed))
-
-
-def tail_spliced(cols, left):
-    """`cols` (columns()) of a SUNDAY_TAIL page with the DOWN tail column's clue lines moved to where the first column's
-    notice begins: the left column runs on past its last clue into the last week's prize winners (1969-04-06: 22 down, then
-    "PRIZEWINNERS OF No. 424", y 5706) while the tail (23, 24 down, y 5231) stands beside its first clues, so read in column
-    order the notice ended the list before the tail began."""
-    if len(cols) < 2 or not cols[0] or not cols[1] or not re.match(r"\W*\d", cols[1][0][4]):
-        return cols
-    notice = next((i for i, ln in enumerate(cols[0]) if sunday_notice_line(ln[4])), None)
-    if notice is None:
-        return cols
-    stop = next((i for i, ln in enumerate(cols[1]) if sunday_notice_line(ln[4])), len(cols[1]))
-    return [cols[0][:notice] + cols[1][:stop], cols[0][notice:] + cols[1][stop:]] + list(cols[2:])
-
-
 #: How far either side of each quarter of the grid's width, as a share of
 #: it, a gutter between the 1930 Times' four clue columns may lie.
 FOUR_SPAN = 0.06
@@ -4888,15 +3168,6 @@ def four_gutters(lines, grid):
     bottom = gy1 + FOUR_DEPTH * (grid[3] - grid[1])
     return [gutter(lines, (gx0, bottom, gx1, bottom), gy1, gx0 + q * w / 4 - FOUR_SPAN * w,
                    gx0 + q * w / 4 + FOUR_SPAN * w) for q in (1, 2, 3)]
-
-
-def down_at(lines, grid, gutters):
-    """The y of the DOWN heading over the 1930 Times' first two columns,
-    the median of every reading's, or None when none read it."""
-    gx0, _, _, gy1 = grid
-    ys = sorted(w[1] for ws in lines for w in ws
-                if gx0 - 40 <= w[0] < gutters[1] and w[1] > gy1 and heading_of(w[4]) == "DOWN")
-    return ys[len(ys) // 2] if ys else None
 
 
 def columns_of_four(lines, grid, gutters, down):
@@ -4952,206 +3223,6 @@ def columns_of_four(lines, grid, gutters, down):
     return [headed("ACROSS", over[0]), over[1], headed("DOWN", under[0]), under[1], kept[2], kept[3]]
 
 
-#: The VLM's own note where a line ran across the columns ("A man about town across the columns"): never a clue's words.
-VLM_NOTE = re.compile(r"[ \t]*[\[(]?\x00?across the columns[\])]?", re.I)
-
-
-def vlm_note_cut(text):
-    """`text`, a VLM answer, without its "across the columns" notes (VLM_NOTE)."""
-    return VLM_NOTE.sub("", text or "")
-
-
-def four_plan(boxes, only, width):
-    """[(heading, box)] of vlm_four's reading, in its order: `boxes` (vlm.boxes() of the four columns) each kept when `only`
-    (the indexes to read; None: all) holds its index, the list heading ("ACROSS", "DOWN") that opens the first and third of
-    the `width` columns standing before it, `box` None for a column the VLM is shown nothing of."""
-    plan = []
-    for k, box in enumerate(boxes):
-        if only is not None and k not in only:
-            continue
-        heading = ("ACROSS", "DOWN")[k // 2] if k in (0, 2) and k < width else None
-        if heading or box:
-            plan.append((heading, box))
-    return plan
-
-
-def vlm_four(img, cols, only=None):
-    """The VLM's reading of the 1930 clues: each of columns_of_four()'s
-    columns (`cols`, every reading's) read on its own, in that order, the
-    list headings put back where they open the first and third. `only`:
-    the indexes of the columns to read (None: all). The columns are
-    independent asks: all are spooled in one pass and waited for once
-    (vlm.read_all), not each alone (WAIT_ONCE: a page's 4-7 columns waited
-    one after another held a unit's slot ~220 s of a ~440 s read)."""
-    width = max(len(c) for c in cols)
-    plan = four_plan(vlm.boxes(img, [None] * width, cols), only, width)
-    read = iter(vlm.read_all([vlm.crop(img, box) for _, box in plan if box]))
-    parts = []
-    for heading, box in plan:
-        if heading:
-            parts.append(heading)
-        if box:
-            parts.append(next(read))
-    return "\n".join(p for p in parts if p)
-
-
-def cut_at_gutters(ws, gutters, height=None):
-    """`ws` with each word still read across a gutter (two columns' rows
-    run into one, "1WinneroftheoGanymedetothe") cut there, at the space
-    nearest its share of the characters, or at that share: no notice is
-    printed across the 1930 columns but the one under them (FOUR_STOP)."""
-    out = []
-    for w in ws:
-        for x in gutters:
-            if not (w[0] < x - at_line(ACROSS_GUTTER, height) and w[2] > x + at_line(ACROSS_GUTTER, height)) or heading_of(w[4]):
-                continue
-            at = round(len(w[4]) * (x - w[0]) / (w[2] - w[0]))
-            spaces = [m.start() for m in re.finditer(r"\s", w[4]) if abs(m.start() - at) <= 3]
-            at = min(spaces, key=lambda k: abs(k - at)) if spaces else at
-            out.append((w[0], w[1], x - 1, w[3], w[4][:at].strip()))
-            w = (x, w[1], w[2], w[3], w[4][at:].strip())
-        out.append(w)
-    return out
-
-
-def ruled_apart(ws):
-    """`ws` with each word read across a column rule ("22Thedesert'sone|32
-    Split thisaim and") cut at the "|" the rule reads as, each piece's
-    x placed by its share of the characters."""
-    out = []
-    for w in ws:
-        parts = re.split(r"\s*\|\s*", w[4])
-        if len(parts) < 2:
-            out.append(w)
-            continue
-        width = w[2] - w[0]
-        for m in re.finditer(r"[^|]+", w[4]):
-            if m[0].strip():
-                x0 = w[0] + width * (m.start() + len(m[0]) - len(m[0].lstrip())) / len(w[4])
-                out.append((round(x0), w[1], round(w[0] + width * m.end() / len(w[4])), w[3], m[0].strip()))
-    return out
-
-
-#: The rarest two-letter word word_split() cuts out: "me" and "no", never
-#: "ut" ("entertainmeut" is a misread, not "entertain me ut").
-SHORT_RANK = 1000
-
-
-def word_split(word):
-    """The fewest lexicon words, commonest first on a tie, that `word` is
-    run together from ("hadelevenofthese" is "had eleven of these"), or
-    None. A lone letter is a word only as "a" or "I", two letters only
-    within SHORT_RANK."""
-    low, best = word.lower(), [None] * (len(word) + 1)
-    best[0] = (0, 0.0, [])
-    for i in range(1, len(word) + 1):
-        for j in range(max(0, i - 20), i):
-            piece = low[j:i]
-            if best[j] is None or (len(piece) == 1 and piece not in "ai") or not is_word(piece) \
-                    or (len(piece) == 2 and (rank(piece) or SHORT_RANK + 1) > SHORT_RANK):
-                continue
-            c = (best[j][0] + 1, best[j][1] + math.log(rank(piece) or 10 ** 6), best[j][2] + [word[j:i]])
-            if best[i] is None or c[:2] < best[i][:2]:
-                best[i] = c
-    return best[-1][2] if best[-1] else None
-
-
-def spaced(text):
-    """A reading with the words RapidOCR ran together on the small 1930
-    print ("Thesepeopleare", "isno") put apart: a run of letters the
-    lexicon lacks that splits whole into its words."""
-    def one(m):
-        word = m[0]
-        if len(word) < 4 or ocr_clues.known(word):
-            return word
-        parts = word_split(word)
-        return " ".join(parts) if parts else word
-    # A clue's number run into its first word ("25Holdsan") parts first.
-    text = re.sub(r"(?m)^(\W{0,2}\d{1,2}[.,]?)(?=[A-Za-z])", r"\1 ", text)
-    # A speck between two words ("flat.and", "for.misdeed"), and a quote or
-    # bracket run onto the word before it ("in“The", "sire?(anag.)").
-    text = re.sub(r"(?<=[a-z]{2})[.,·](?=[a-z]{2})", " ", text)
-    text = clue_text.space_before_quote(text)
-    # Half a word broken over a line end ("esta-", "blished") is no run.
-    return re.sub(r"(?<![\w\-])[A-Za-z]+(?:'[a-z]+)?(?![\w\-])", lambda m: m[0] if text[:m.start()].endswith(("-\n", "- ")) else one(m), text)
-
-
-def counted(text, grid):
-    """A 1930 column text with each clue's count put after it from the
-    scanned grid, as later papers print it, for the parse that ends a clue
-    at its count: a clue starts at a line opening on a number that names a
-    light of its list above the last clue's; other lines carry it on.
-
-    A clue whose number was lost runs into the clue before it, and the
-    count, being the grid's, cannot show it. So the list must name the
-    grid's lights in order: a clue followed by one of a later light than
-    the next (a light skipped), or by one of its own or an earlier light,
-    or ending its list before the list's last light, may hold another's
-    text and is dropped, its light and the skipped ones left to the other
-    readings or blank. The grid's light list says where a lost number
-    was: a line opening on a capital after a clue's full stop, or on a
-    misread number holding the next light's ("151 Meta-" for 15), starts
-    the next light's clue."""
-    lights = {(n, d): len(cells) for (n, d), cells in rg.light_cells(grid).items()}
-    sections = []  # [heading, [[number, lines, guessed, dropped]]]
-    for line in text.splitlines():
-        heading = heading_of(line)
-        if heading:
-            sections.append([heading, []])
-            continue
-        if not sections:
-            continue
-        section, clues = sections[-1][0].lower(), sections[-1][1]
-        last = clues[-1][0] if clues else 0
-        nxt = min((n for n, d in lights if d == section and n > last), default=None)
-        # The number, maybe run into its first word: "25Recipient", "21.Measures".
-        m = OPENING_NUMBER.match(line)
-        m = m if m and re.search(r"\d", m[1]) else None
-        read = [n for n in (ftp.readings(m[1]) if m else ()) if (n, section) in lights]
-        nums = sorted(n for n in read if n > last)
-        # A number read with a speck ("151", "128") holding the next light's.
-        speck = OPENING_SPECK.match(line)
-        if nums:
-            clues.append([nums[0], [line[m.end():]], False, False])
-        elif read and clues:
-            # A number at or before the last clue's: this list is out of
-            # step with the grid here. When it is the last clue's guessed
-            # number, the guess split one clue in two and this is its own.
-            clues[-1][3] = True
-            if clues[-1][2] and last in read:
-                clues.append([last, [line[m.end():]], False, False])
-            else:
-                clues[-1][1].append(line)
-        elif speck and nxt and str(nxt) in speck[1]:
-            clues.append([nxt, [line[speck.end():]], False, False])
-        elif re.match(r"\W{0,2}[A-Z]", line) and nxt and (
-                re.search(r"[.!?][\"'\u2019\u201d)]?$", clues[-1][1][-1]) if clues else True):
-            # A capital after a clue's full stop, or opening the list,
-            # starts the next clue, its number lost ("light.. /
-            # Slender-waisted."): the next light's.
-            clues.append([nxt, [line.strip()], True, False])
-        elif clues:
-            clues[-1][1].append(line)
-    out = []
-    for heading, clues in sections:
-        out.append(heading)
-        order = sorted(n for n, d in lights if d == heading.lower())
-        for k, (n, _, _, _) in enumerate(clues):
-            after = [x for x in order if x > n]
-            follows = clues[k + 1][0] if k + 1 < len(clues) else None
-            if after[:1] != [follows] if follows else after:
-                clues[k][3] = True
-        # A guessed number counts on from the clue before, so a break after
-        # it may lie anywhere back to the last number read: the clues
-        # between are dropped with it.
-        for k in range(len(clues) - 1, 0, -1):
-            if clues[k][3] and clues[k][2]:
-                clues[k - 1][3] = True
-        out += [f"{n} " + "\n".join(lines) + f" ({lights[(n, heading.lower())]})"
-                for n, lines, _, bad in clues if not bad]
-    return "\n".join(out)
-
-
 #: How far either side of the grid's middle, as a share of its width, the
 #: gutter between the two clue columns under the grid may lie.
 UNDER_SPAN = 0.1
@@ -5176,11 +3247,6 @@ QUARTER_DAYS = ("1939-08-01", "1939-12-31")
 #: The least grid width (px) of such a page: the wide scans (1939-10-21's grid is 1,318px). A page of those
 #: days scanned at the usual size (its grid ~720px) is read in two columns, as before.
 QUARTER_WIDTH = 1000
-#: KEPT with the days (round 5 audit): width does not separate the days. Of 1938-09..1940-02 Times grid crops (cached PNG headers)
-#: the median is 1,330 px every month, Sep 1938 - Jul 1939 included (quartered by quarter_print/quarter_gutters, not here), so a width
-#: rule would move ~400 filed pages' primary split, unreadable offline.
-#: Where, as shares of the grid's width from its left edge, each of the four columns' three gutters may lie.
-QUARTER_SPANS = ((0.15, 0.35), (0.4, 0.6), (0.65, 0.85))
 #: The years (inclusive) of the Gale Times pages whose four clue columns under the grid are tried as a window of
 #: their own ("quarters", _read_window's alt, first of the alternatives) when the layout's two-column window left a
 #: light blank. Failure shapes r39, 10-31: the 1936-40 Times prints ACROSS in columns 1-2 and DOWN on in 1-4, each a
@@ -5191,12 +3257,6 @@ QUARTER_SPANS = ((0.15, 0.35), (0.4, 0.6), (0.65, 0.85))
 #: Frozen: the years QUARTER_READ's reread reasons were written for (QUARTER_READ_YEARS), no longer a gate of the
 #: reader: the window is tried by measure now (quarter_gutters).
 QUARTER_READ_YEARS = ("1936", "1940")
-#: WINDOWS_BY_MEASURE: the four-column "quarters" window is tried on any page whose ink under the grid holds a gutter
-#: at each of these shares of the grid's width (quarter_gutters), within QUARTER_SLACK of it, however white
-#: (QUARTER_WHITE: the share of a pixel column's rows inked) the column.
-QUARTER_AT = (0.25, 0.5, 0.75)
-QUARTER_SLACK = 0.1
-QUARTER_WHITE = 0.05
 #: The years (inclusive) of the Gale Times pages whose clue block alone ("block", _read_window's alt) is tried as a
 #: window once the layout's is poor (CLUE_BLOCK): the layout's crop reaches left to the title's lead column
 #: (1930-09-04: x 806-2841, the clue block x 2076-2811), is 4,070 px wide at read_words' 2x and RapidOCR scales it
@@ -5207,20 +3267,6 @@ BLOCK_YEARS = ("1930", "1939")
 #: one joined to the same line of the next by the recognisers: 1944-11-06's "23 Not a bit of money ; far ' ! 25 The price of
 #: freedom (6)." lost 25 down), but the "block" and "halves" windows were tried for 1930-39 only (BLOCK_YEARS).
 BLOCK_YEARS_FORTIES = ("1940", "1949")
-
-
-def block_wide(img, grid, lead, margin):
-    """Whether the layout's crop under `grid` after the `lead` column (an (x, y) or None: from the grid's margin)
-    is wider, at read_words' UPSCALE, than the RapidOCR down-scale cap (ocr_clues.RAPID_MAX_SIDE): the page-wide
-    read that scales the clue block's columns down, so the block alone is read at full size ("block")."""
-    left = lead[0] if lead else grid[0] - margin
-    return (min(img.width, grid[2] + RIGHT_REACH) - left) * ocr_clues.UPSCALE > ocr_clues.RAPID_MAX_SIDE
-
-
-def block_try(img, grid, lead, margin):
-    """Whether the "block" and "halves" windows are tried on a Gale Times page, by measure on the page: its crop is
-    wider than the RapidOCR cap (block_wide) or its ink under the grid has the four columns' gutters (quarter_gutters)."""
-    return block_wide(img, grid, lead, margin) or quarter_gutters(img, grid)
 
 
 #: JOINED_ROWS (columns() of a window under the grid, any page): a window's lines that hold a second clue's number after
@@ -5284,82 +3330,8 @@ def opening_cut(lines, grid, cut):
     return min(cut, edge - 1)
 
 
-#: SUB_COLUMNS: the Gale Times 1930-39's ACROSS and DOWN lists are each set in two narrow sub-columns, and the
-#: recognisers' boxes join a line of one to the same line of the next ("1 Where the optimist ; 19 It's in
-#: flight (5).", "7A current"), losing or gluing the second one's number: on the 1930-33 pages one down light
-#: numbered 18-23 at the foot of the left sub-column stood "no reading laid a clue on it" (253 unfiled 1930-39
-#: rows with 1-2 blank lights after CLUE_BLOCK). The window "halves" cuts the clue block at its three white
-#: gutters, found in the page's ink (not from the recognisers' word boxes, which the joined lines cross):
-#: the pixel columns of the crop under the grid (SUB_DEPTH of the grid's width) holding the least ink inside
-#: each QUARTER_SPANS share, the middle of the widest such run.
-SUB_DEPTH = 1.8
 #: The window (alt) of the ink-gutter sub-columns.
 SUB_HALVES = ("halves", None)
-SUB_INK = 128
-
-
-def ink_quarters(img, grid):
-    """(first, second, third gutter, right edge) of the four sub-columns of a Gale Times clue block under
-    `grid`, a tuple as under_quarters' is: each gutter in its QUARTER_SPANS share of the grid's width where the
-    page's ink under the grid is least (the middle of the longest run of the least inked pixel columns)."""
-    return ink_cuts(img, grid)[0]
-
-
-#: TITLE_QUARTERS_SHALLOW: the book notice and the prize winners' under a title-over page's clue lists run across the columns,
-#: so ink measured SUB_DEPTH grid widths deep found the first gutter inked (0.06-0.16 against QUARTER_WHITE) and the page was
-#: never read in four columns (1930-31 Telegraph, its Fridays above all). For hung_fill's read the gutters are sought again in
-#: the QUARTER_SHALLOW of a grid width the lists themselves fill.
-QUARTER_SHALLOW = 0.55
-
-
-def title_quarters(img, grid):
-    """Whether the ink under a title-over page's `grid` shows four clue columns, down to SUB_DEPTH or QUARTER_SHALLOW."""
-    return quarter_gutters(img, grid) or quarter_gutters(img, grid, QUARTER_SHALLOW)
-
-
-def quarter_gutters(img, grid, depth=None):
-    """Whether the ink under `grid` holds all three gutters of four clue columns: each ink_quarters cut within
-    QUARTER_SLACK of QUARTER_AT's share of the grid's width, and the pixel columns about the first two (a few px) white
-    (QUARTER_WHITE of their rows inked). `depth` as ink_cuts'."""
-    cuts, share, gx0 = ink_cuts(img, grid, depth)
-    width = grid[2] - grid[0]
-    if width <= 0 or not len(share):
-        return False
-    for n, (cut, at) in enumerate(zip(cuts, QUARTER_AT)):
-        if abs((cut - gx0) - at * width) > QUARTER_SLACK * width:
-            return False
-        k = int(cut - gx0)
-        near = share[max(0, k - 2):k + 3]
-        if n < 2 and (not len(near) or near.min() > QUARTER_WHITE):
-            return False
-    return True
-
-
-def ink_cuts(img, grid, depth=None):
-    """(ink_quarters' tuple, the share of each pixel column under `grid` inked, the grid's left edge), over `depth`
-    (SUB_DEPTH) of the grid's width under its foot."""
-    import numpy as np
-    gx0, _, gx1, gy1 = grid
-    width = gx1 - gx0
-    ink = np.asarray(img.crop((int(gx0), int(gy1) + 5, int(gx1) + 15, min(img.height, int(gy1 + (depth or SUB_DEPTH) * width)))).convert("L")) < SUB_INK
-    share = ink.mean(axis=0) if ink.size else np.zeros(int(width) + 15)
-    cuts = []
-    for lo, hi in QUARTER_SPANS:
-        a, b = int(lo * width), int(hi * width)
-        part = share[a:b]
-        if not len(part):
-            cuts.append(gx0 + (a + b) // 2)
-            continue
-        low = part <= part.min() + 0.01
-        best, run = (0, a), None
-        for k, flag in enumerate(list(low) + [False]):
-            if flag:
-                run = k if run is None else run
-            elif run is not None:
-                best = max(best, (k - run, a + (run + k) // 2))
-                run = None
-        cuts.append(gx0 + best[1])
-    return tuple(cuts) + (gx1 + 15,), share, gx0
 
 
 #: The Gale Times days (inclusive) whose page ends soon under the grid (right_columns' room) because the print
@@ -5416,14 +3388,6 @@ def under_gutter(lines, grid, shares=None):
     return usual if crossing_words(lines, grid, usual) < crossing_words(lines, grid, mine) else mine
 
 
-def crossing_words(lines, grid, x):
-    """How many words of `lines` under the grid (its foot down 1.8 grid widths) have `x` inside them: a gutter between
-    two clue columns has none (the whitest x is what under_gutter() seeks)."""
-    gx0, _, gx1, gy1 = grid
-    bottom = gy1 + 1.8 * (gx1 - gx0)
-    return sum(1 for ws in lines for w in ws if gy1 <= w[1] < bottom and w[0] < x < w[2])
-
-
 def opening_gutter(lines, grid, split):
     """The gutter under the grid sought where the second clue column's lines open (column_start()), when
     they open over OPEN_MISS px left of `split` (the gutter under_gutter() found); else None."""
@@ -5452,46 +3416,6 @@ def number_gutter(lines, grid, split):
 
 #: A clue line's opening, as one word box: its number, then its first word's capital ("23 Mechanical").
 CLUE_OPENING = re.compile(r"\W{0,3}\d{1,2}\W{0,2}\s*[A-Z\"'‘“]")
-#: The second clue column under a grid opens where at least OPEN_ROWS of its rows' clue openings
-#: (CLUE_OPENING) start within OPEN_ALIGN px of each other, OPEN_SPAN (shares of the grid's width from
-#: its left edge) along; rows OPEN_ROW px apart are two. When the gutter under_gutter() found lies over
-#: OPEN_MISS px right of it, the second column's lines start inside the first column's window, and a line
-#: read across both ("of the Alpine shep-  26 Is about to study good pictures (5).", its "26" 83 px from
-#: the gutter, past SPLIT_SLACK) is taken for a notice that ends the column: the gutter is sought in the
-#: OPEN_REACH px left of the openings instead. Gale 1963-10-07: printed gutter ~770 px, sought in the
-#: grid's middle fifth (785-929) at 864, so no reading laid 14-22 down. A page of more columns (the
-#: 1939-47 Times' four, or a window under a grid guessed wrong) shows openings further right too, and
-#: keeps its gutter.
-OPEN_ROWS, OPEN_ALIGN, OPEN_ROW, OPEN_SPAN, OPEN_MISS, OPEN_REACH = 2, 15, 12, (0.2, 0.8), 60, 60
-
-
-#: OPEN_NUMBERS (r317: ~100 Gale Independent 1996-2005 rows, a DOWN light or two "no reading laid a clue on it", 2004-12-21 No 5672's
-#: 5 down): the print sets its clue numbers as boxes of their own (x 1787-1802, the words from 1830) in a column that opens inside
-#: the first column's window; under_gutter() put its gutter in the numbers' own gap (1825, 38 px right of the opening, under
-#: OPEN_MISS), so the second column's numbers read into the first column's lines and its clues had none ("speaking at speed (9) 24",
-#: "1" "2" "3"... left over). column_start(bare=True) counts a number box whose row neighbour right of it opens with a capital.
-_BARE_NUMBER = re.compile(r"\W{0,3}\d{1,2}\W{0,2}$")
-_WORD_OPENS = re.compile(r"[A-Z\"'\u2018\u201c]")
-
-
-def row_next(lines, w):
-    """The box of `lines` nearest right of box `w` on its row (sharing over half its height), or None."""
-    half = (w[3] - w[1]) / 2
-    right = [o for ws in lines for o in ws if o[0] >= w[2] and min(o[3], w[3]) - max(o[1], w[1]) > half]
-    return min(right, key=lambda o: o[0]) if right else None
-
-
-def number_cut(lines, start, top, bottom, split):
-    """Whether `split` runs between the number boxes opening the column at `start` and their words: on OPEN_ROWS or more rows
-    the bare number there ends left of `split` and its row's next box begins right of it."""
-    cut = 0
-    for ws in lines:
-        for w in ws:
-            if top <= w[1] < bottom and abs(w[0] - start) <= OPEN_ALIGN and _BARE_NUMBER.match(str(w[4])):
-                nxt = row_next(lines, w)
-                if nxt is not None and w[2] < split <= nxt[0] and _WORD_OPENS.match(str(nxt[4])):
-                    cut += 1
-    return cut >= OPEN_ROWS
 
 
 @functools.lru_cache(maxsize=4096)
@@ -5563,15 +3487,6 @@ def column_start(lines, lo, hi, top, bottom, far, bare=False):
     return best
 
 
-#: How far over the grid's top, and under its foot as a share of its height,
-#: clue columns left of the grid may run.
-LEFT_RISE, LEFT_DROP = 80, 0.3
-
-
-def left_bottom(grid):
-    return grid[3] + LEFT_DROP * (grid[3] - grid[1])
-
-
 def left_columns(lines, grid, x0=None):
     """(x0, gutter, bottom) of the two clue columns left of the grid (the
     FT's Monday Prize): from a grid's width left of it (or from `x0`, the
@@ -5582,16 +3497,6 @@ def left_columns(lines, grid, x0=None):
     floor = left_bottom(grid)
     lo, hi = x0 + 0.3 * (gx0 - x0), x0 + 0.7 * (gx0 - x0)
     return x0, gutter(lines, (lo, floor, hi, floor), gy0 - LEFT_RISE, lo, hi), floor
-
-
-#: The share of a Beelzebub grid's width the third clue column under it runs right of the grid's left edge
-#: (1996-03-10: x 985-1330 of a grid 972-1696 wide; the entry notice and the winners' list stand beside it from 1350).
-IOS_THIRD = 0.5
-
-
-def ios_third_right(grid):
-    """The x where the third clue column under a Beelzebub grid ends."""
-    return int(grid[0] + IOS_THIRD * (grid[2] - grid[0]))
 
 
 class UnderLeft(tuple):
@@ -5608,61 +3513,10 @@ def with_under(left, grid, foot):
     return out
 
 
-def ios_fit_left(every, grid, layout, title, img):
-    """The columns of a pre-1995 Beelzebub page fitted to the words of its wide read (ios_columns.fit) as an IosLeft
-    running to the page's foot, or None when the words show no clue block."""
-    edges = ios_columns.fit([w for ws in every for w in ws], layout, grid, title[3], img.height, img.width)
-    if not edges or len(edges) < 3:
-        return None
-    out = ios_columns.IosLeft((edges[0], edges[1], img.height))
-    out.edges, out.top = edges, title[3]
-    if layout == "wrap":
-        # IOS_WRAP: the first column left of the grid and the fourth right of it from the title's foot, the second and
-        # third (the third may overhang the grid by a word's end) under the grid's foot.
-        e = edges
-        out.panes = [(e[0], e[1], e[1], title[3]), (e[1], e[2], e[2], grid[3] - 5),
-                     (e[2], e[3], e[3] + 25, grid[3] - 5), (e[3], e[4], e[4], title[3])]
-    if layout == "left":
-        out.under = ios_third_right(grid)
-    return out
-
-
-#: How far under the grid's foot, as a share of its height, the one clue
-#: column left of a Times Saturday prize grid runs (DOWN goes on past the
-#: grid, beside the solution grids under it).
-COLUMN_DROP = 1.1
-
-
 #: A heading as the Gale 1987 prize page's RapidOCR strip may read it: a speck or the
 #: number line beside it glued on as one letter ("EACROSS.", 1987-02-21, No 17,286:
 #: HEADING_ALONE found no heading, the column went unread, "no reading parses").
 PROBE_HEADING = re.compile(r"\W*(?:[A-Z]?(?:ACROSS|DOWN)|[Aa]cross|[Dd]own)\W*$")
-
-
-def left_heads(lines, grid, heading=HEADING_ALONE):
-    """The words of `lines` that head a clue column left of `grid` (left_column()): an ACROSS or DOWN (`heading`) alone on its
-    line, within a grid's width left of the grid, from LEFT_RISE over its top to its foot."""
-    gx0, gy0, gx1, gy1 = grid
-    return [ws[0] for ws in lines if len(ws) == 1 and heading.match(ws[0][4])
-            and gx0 - (gx1 - gx0) <= ws[0][0] and ws[0][2] < gx0
-            and gy0 - LEFT_RISE <= ws[0][1] < gy1]
-
-
-def left_column(lines, grid, margin=60, heading=HEADING_ALONE):
-    """(x0, None, bottom) of the one clue column left of a grid whose title
-    is over it (the 1987 Times Saturday prize: ACROSS level with the grid's
-    top, DOWN running on under its foot, the last puzzles' solutions under
-    the grid), from `margin` left of the column's heading; None when no
-    ACROSS or DOWN alone on its line (`lines`, the djvu text's) lies within
-    a grid's width left of the grid, from LEFT_RISE over its top to its
-    foot (a heading under the grid, outdented or not, heads the columns
-    under it)."""
-    gx0, gy0, gx1, gy1 = grid
-    gh = gy1 - gy0
-    heads = left_heads(lines, grid, heading)
-    if not heads:
-        return None
-    return max(0, min(w[0] for w in heads) - margin), None, gy1 + COLUMN_DROP * gh
 
 
 def probe_lines(img, gbox, key, m):
@@ -5690,19 +3544,6 @@ def probe_left_column(img, gbox, key, m):
 #: not, and the plain window under the grid, widened to its clipped edge, reads them). Offered (livegrid) only to a page whose
 #: default window gave no parse, kept only where _read_best scores it better.
 LIVE_GRID = "TLS page refused no reading parses with a lattice left of its title that dwarfs the grid it read, read from that grid since"
-
-
-def live_lattice(blocks, title, located):
-    """The box of the live grid among lattice `blocks` ([box], lattice_blocks) of a page whose `title` box heads a located grid
-    `located` (the box read as the grid), else None: the widest block that is not `located`, stands left of the title's middle, has
-    the title's line within its height, and is LIVE_OVER_SOLUTION times as wide as `located`."""
-    if located is None or not title:
-        return None
-    mid = (title[0] + title[2]) / 2
-    wide = LIVE_OVER_SOLUTION * (located[2] - located[0])
-    held = [b for b in blocks if tuple(b) != tuple(located) and b[2] <= mid and b[1] <= title[3] and b[3] >= title[1]
-            and b[2] - b[0] >= wide]
-    return max(held, key=lambda b: b[2] - b[0]) if held else None
 
 
 #: LEFT_WIDE (any paper; read-time only: no scan, solution or key reads it; TLS 1991-97, ~85 pages "no reading parses"): the
@@ -5738,13 +3579,6 @@ def left_wide(column, grid, size, lines=()):
     out.crop.top = top
     out.panes = [(column[0], right, right, top)]
     return out
-
-
-def left_edge_print(rapid, grid, margin):
-    """Whether any reader's lines of the default window under `grid` (rapid_lines' [[word]] per reader) hold print touching
-    its left edge, `margin` left of the grid (window_touch)."""
-    box = (max(0, grid[0] - margin), grid[3], grid[2] + RIGHT_REACH, grid[3] + 1.8 * (grid[2] - grid[0]))
-    return any("L" in window_touch(box, [w for ws in lines for w in ws]) for lines in rapid.values())
 
 
 #: LEFT_WIDE's reread of the papers other than the TLS is a sample, to see the yield before the rest: every LEFT_WIDE_SAMPLEth
@@ -5820,17 +3654,6 @@ def indy_head_left(img, grid, key, margin, wide=False):
 HEAD_WIDE_REACH, HEAD_WIDE_LINES = 2.0, 12
 
 
-#: The 2014 Times pages (Gale, from about 2014-02): the grid at the page's
-#: foot with the two clue columns right of it, the second ending
-#: RIGHT_SPAN of the grid's width from its right edge (a rule and the
-#: solution grid, or an advert box, start just past it), the columns' gutter
-#: between RIGHT_GUTTER of that span; the clues rise RIGHT_RISE over the
-#: grid's top (the headings) and run RIGHT_DROP of its height under its foot.
-RIGHT_SPAN, RIGHT_GUTTER, RIGHT_RISE, RIGHT_DROP = 1.055, (0.35, 0.65), 50, 0.3
-#: How much of that strip must be ink for it to hold clues.
-RIGHT_INK = 0.03
-
-
 #: The 2005 to 2006-10 Times pages: the grid at the page's foot left of its
 #: title (locate_grid's "left"), the clues right of it out to this much of the
 #: grid's width past its right edge.
@@ -5840,14 +3663,6 @@ RIGHT_SPAN_LEFT = 1.45
 class Rise(int):
     """How far over the grid's top the clue columns right of it start, carried last in the `right` tuple when it
     is not RIGHT_RISE (right_columns' `rise`)."""
-
-
-#: The Gale FT's clue columns right of its grid start at the title's line, above the grid's top by the title's
-#: height and the gap under it, over RIGHT_RISE: the crop (and every window) began a line or two under the
-#: ACROSS heading and lost 1 across, 6 across, ... ("no reading laid a clue on it", 797 of 1,418 blank-clue
-#: 2000-09 rows; the page's ACROSS heading 53-76 px over the crop's top). The columns start FT_RISE_PAD over the
-#: title's top, FT_RISE_MAX over the grid at most.
-FT_RISE_PAD, FT_RISE_MAX = 60, 300
 
 
 def rise_of(right):
@@ -5871,93 +3686,9 @@ def third_of(right):
 #: list's last clues blank). The third column is read from the second's edge FT_THIRD_WIDTH grid widths on, and kept
 #: only when its first line opens on a clue's number.
 FT_THIRD_WIDTH = 0.55
-#: The Gale FT's clue columns run RIGHT_DROP of the grid's height under its foot, and the down list's last clue or
-#: two ran on under that cut (2010-12-13's 6 down, a line under the crop's foot: "no reading laid a clue on it",
-#: the single blank down clue of 67 FT rows): they run FT_DROP of it, to the page's foot at most.
-FT_DROP = 0.55
-
-
-#: FT_EDGE_CLEAR: a Gale FT page's second clue column can run past right_columns' fixed span (2003-12-10: the grid
-#: 290-1010, x1 1769, the second column's lines to x 1800 and the third's 1825-2200): every window cut those lines
-#: through their last word ("prim", "good st", "unchar", "churc" for primates, start, uncharged, church) and the
-#: third column (FT_THIRD_WIDTH) at x 2165. The x1 and the third column's edge move out to the first ink-free pixel
-#: column (FT_EDGE_BLANK px wide, none inked FT_EDGE_CLEAR of its height) within FT_EDGE_REACH grid widths; a gutter
-#: already at the edge stays where it is.
-FT_EDGE_REACH, FT_EDGE_BLANK, FT_EDGE_INK = 0.12, 6, 0.004
-#: FT_EDGE_FAR: a column edge (the second column's far edge, 2004-10-13 No 11659: x 1682 of a second column inked to 1773, the grid
-#: 716 wide: 91 px, 0.13 grids, past FT_EDGE_REACH) that finds no ink-free pixel columns within FT_EDGE_REACH cut the column's lines
-#: through their last words and opened the third column over their tails (FT_THIRD_OPENING lost, "19 Sailor's songs" blank with
-#: 22-27 down). The search goes on to FT_EDGE_FAR of the grid's width when the near one finds none.
-FT_EDGE_FAR = 0.22
-
-
-def ft_clear_edge(img, grid, x, top, bottom):
-    """`x`, or the first x past it (FT_EDGE_REACH of the grid's width at most) from which FT_EDGE_BLANK pixel columns
-    of the page between `top` and `bottom` are free of ink (so x lies in a gutter), as the columns' edge."""
-    import numpy as np
-    x, top, bottom = int(x), max(0, int(top)), min(img.height, int(bottom))
-    ink = None
-    for reach in (FT_EDGE_REACH, FT_EDGE_FAR):
-        far = min(img.width, x + int(reach * (grid[2] - grid[0])) + FT_EDGE_BLANK)
-        if far - x <= FT_EDGE_BLANK or bottom <= top:
-            return x
-        ink = (np.asarray(img.crop((x, top, far, bottom)).convert("L")) < 128).mean(axis=0) > FT_EDGE_INK
-        for i in range(0, len(ink) - FT_EDGE_BLANK + 1):
-            if not ink[i:i + FT_EDGE_BLANK].any():
-                return x + i + FT_EDGE_BLANK // 2
-    return x
-
-
-def ft_foot(img, grid, right):
-    """`right` (right_columns' tuple) for a Gale FT page with its foot FT_DROP of the grid's height under it,
-    its far edge x1 moved out to the gutter (ft_clear_edge) its second column's lines end at."""
-    x1, bottom, *rest = right
-    bottom = min(img.height, max(bottom, int(grid[3] + FT_DROP * (grid[3] - grid[1]))))
-    return (ft_clear_edge(img, grid, x1, grid[1], grid[3]), bottom, *rest)
-#: SUNTEL_FOOT: the Gale Sunday Telegraph 1995-99's clue columns right of its left-edge grid run on under the
-#: RIGHT_DROP cut (1999-09-05: grid y 3911-4677, crop foot 4906, "30 Got even" read at 4868 over the cut): the last
-#: 1-3 down and across clues of 52 + 4 pages stood "no reading laid a clue on it". They run SUNTEL_DROP of the
-#: grid's height under it, to the page's foot at most.
-SUNTEL_DROP = 0.8
-
-
-def suntel_foot(img, grid, right):
-    """`right` (right_columns' tuple) for a Gale Sunday Telegraph page with its foot SUNTEL_DROP of the grid's height under it."""
-    x1, bottom, *rest = right
-    return (x1, min(img.height, max(bottom, int(grid[3] + SUNTEL_DROP * (grid[3] - grid[1])))), *rest)
 
 
 FT_THIRD_OPENING = re.compile(r"\W{0,2}\d{1,2}(?:\s|[A-Z\"'])")
-
-
-#: FT_THIRD_RISING: stray print over a Gale FT third column's first clue (a masthead's "Emdex Trd.", 2004-11-24: y 4276 over
-#: "18 It could require serum" at 4425) made its first line open on no clue number, and the whole column (18-27 down) was
-#: dropped. A column whose lines open on at least FT_THIRD_RISING clue numbers rising line by line is a clue column
-#: whatever stands over it (columns() drops the stray lines before the first numbered one).
-FT_THIRD_RISING = 3
-
-
-def ft_third_numbered(words):
-    """Whether the lines of `words` (a window's (x0, y0, x1, y1, text) boxes) open on at least FT_THIRD_RISING clue numbers
-    that rise from line to line."""
-    nums, rows = [], []
-    for w in sorted(words, key=lambda w: (w[1], w[0])):
-        if rows and abs(w[1] - rows[-1][0][1]) < 0.6 * max(8, w[3] - w[1]):
-            rows[-1].append(w)
-        else:
-            rows.append([w])
-    texts = []
-    for row in rows:
-        line = " ".join(w[4] for w in sorted(row, key=lambda w: w[0]))
-        m = re.match(r"\W{0,2}(\d{1,2})(?:\s|[A-Z\"'])", line)
-        if m:
-            nums.append(int(m.group(1)))
-            texts.append(line)
-        elif texts:
-            texts[-1] += " " + line
-    # FT_THIRD_COUNTED: a clue ends in its letter count "(8)"; a bridge column's numbered hands ("1 S NB 2NT NB") do not.
-    counted = sum(bool(re.search(r"\(\s*\d[\d,\-\s]*\)?\W*$", t)) for t in texts)
-    return len(nums) >= FT_THIRD_RISING and all(a < b for a, b in zip(nums, nums[1:])) and counted >= len(texts) / 2
 
 
 def ft_third_column(img, grid, right, rapid, key):
@@ -6113,33 +3844,6 @@ def hang_alts(d, hit):
     return out
 
 
-def ft_rise(paper, grid, title):
-    """The `rise` of right_columns for a page of `paper` with its title box `title`: the Gale FT's reach to
-    FT_RISE_PAD over the title (FT_RISE_MAX at most, RIGHT_RISE at least), RIGHT_RISE for every other paper."""
-    if paper.key != "galeft" or not title:
-        return RIGHT_RISE
-    return min(FT_RISE_MAX, max(RIGHT_RISE, int(grid[1] - title[1] + FT_RISE_PAD)))
-
-
-#: INDY_SIDE_RIGHT: the Gale Independent 2000-04 page whose grid stands left of its title (locate_grid's "left") with the
-#: clue columns right of the grid, under the title (2001-02-26 No 4480: grid x 270-1364, title 1391-2192, ACROSS at 1533, three
-#: columns from x 1391): only the Times-family pages read the strip right of a "left" grid, the Independent's were read from a
-#: crop left of it (0-247 px, no words: "too few neighbouring white cells" and "no reading parses", ~48 pages 2001-03).
-INDY_SIDE_FIRST_YEARS = ("2000", "2004")
-
-
-def indy_side_right(paper, d, gbox, title, kind=None):
-    """Whether the Independent page `d` (grid `gbox`, title box `title`) has its clue columns right of a grid left of its title.
-    The years only ORDER it: the page's own years' layout is read so, the others' as the "sideright" window after it.
-    The title's width (a wide title heading the columns) is the evidence only the layout's own read asks for: the "sideright"
-    window, kept only once it scores better than a poor default read (_read_best), needs just a title standing right of the
-    grid (2006-03-17: a 370 px title right of a 722 px grid, its clue columns from x 3074 right beside the grid)."""
-    return (kind == "sideright" and alt_window_paper(paper)
-            or paper.key == "galeindependent" and year_in(INDY_SIDE_FIRST_YEARS, d.name)) \
-        and gbox is not None and bool(title) and title[0] >= gbox[2] - 40 \
-        and (kind == "sideright" or title[2] - title[0] >= 0.6 * (gbox[2] - gbox[0]))
-
-
 def right_columns(img, grid, span=RIGHT_SPAN, rise=RIGHT_RISE, roomy=False, ink_cut=128):
     """(x1, bottom) of the two clue columns right of `grid`, or None when the
     clues are not there: they are only when the page ends too soon under the
@@ -6165,32 +3869,6 @@ def right_columns(img, grid, span=RIGHT_SPAN, rise=RIGHT_RISE, roomy=False, ink_
     return (x1, bottom) if rise == RIGHT_RISE else (x1, bottom, Rise(rise))
 
 
-#: How far in from the right clue columns' far edge (right_columns()), as a
-#: share of the grid's width, right_foreign() looks for other print the
-#: window cut into.
-RIGHT_FOREIGN = 0.2
-
-
-def right_foreign(rapid, grid, right):
-    """(right, rapid): `right` (right_columns()'s (x1, bottom)) with x1 pulled
-    in to the gutter before the column of other print its window reached
-    into (crop_window.foreign_edge, off each reader's words: the rightmost
-    any finds, so one word-level reading's chance run of blanks inside the
-    clues cuts nothing), and every reading (`rapid`: {reader: [[word]]}) without the
-    boxes past it; as they were when none did. right_columns()' span is a
-    share of the grid's width, so on the 2005 Times page it ended inside the
-    advert or solution box beside DOWN, whose line ends read into the clues
-    level with them (20 down's "Books Fi") and left the last clue on no light."""
-    x1, bottom, *rise = right
-    reach = RIGHT_FOREIGN * (grid[2] - grid[0])
-    cuts = [c for c in (crop_window.foreign_edge([w for ws in lines for w in ws], x1, reach)
-                        for lines in rapid.values()) if c is not None and c > grid[2]]
-    if not cuts:
-        return right, rapid
-    cut = max(cuts)
-    return (cut, bottom, *rise), {k: [ws for ws in lines if ws and ws[0][0] < cut] for k, lines in rapid.items()}
-
-
 #: The Gale Independent's grid with its two clue columns right of it, on a page with room under the grid
 #: (2008-15: 2015's grid 212-902 of 2640px, ACROSS at 1217, DOWN at 1510; 2013's 251-1979 of 4633): the
 #: span from the grid's edge, in grid widths (right_foreign cuts it at the next column of print), and
@@ -6198,14 +3876,6 @@ def right_foreign(rapid, grid, right):
 #: "no reading parses" pages 2005-15 were "no ACROSS and DOWN lists under the grid": right_columns()
 #: refused a page with 1.2 grids' widths under the grid, and the layout read the strip under it.
 INDY_RIGHT_SPAN = 1.6
-INDY_PAGE_SHARE = (0.10, 0.425)
-
-
-def loose_shaped(img, box):
-    """Whether `box` on page `img` is a grid's shape (square) and INDY_PAGE_SHARE of the page's width: the
-    Independent's page is scanned at 2640-4986px with the grid 17-37% of its width (shaped_on's floor refused
-    2011's 722px grid on a 4986px page), and its title no measure of it (sized_for)."""
-    return sized_for(box, img.width, INDY_PAGE_SHARE)
 
 
 #: FT_FAINT_RIGHT: the Gale FT 2010 pages printed light (2010-05-11: the grid's blacks read 65-80 and its paper 245, the
@@ -6213,23 +3883,6 @@ def loose_shaped(img, box):
 #: RIGHT_INK, though ACROSS and DOWN stand there (x 971 on): no right window was tried and the strip under the grid
 #: read an advert ("no ACROSS and DOWN lists under the grid"). The cut is the page's own, Otsu's on the grid's crop.
 FT_FAINT_RIGHT = "Gale FT page printed light, its clue columns right of the grid judged by the page's own grey cut and read since"
-
-
-def otsu_cut(img, box):
-    """Otsu's grey cut of the crop `box` of `img` (a grid: black cells on paper), 0-255."""
-    hist = img.crop(box).convert("L").histogram()
-    total, whole = sum(hist), sum(i * n for i, n in enumerate(hist))
-    best, cut, below, below_sum = -1.0, 128, 0, 0
-    for t in range(256):
-        below += hist[t]
-        below_sum += t * hist[t]
-        if below == 0 or below == total:
-            continue
-        a, b = below_sum / below, (whole - below_sum) / (total - below)
-        spread = below * (total - below) * (a - b) ** 2
-        if spread > best:
-            best, cut = spread, t + 1
-    return cut
 
 
 def right_or_over(img, grid, right_ok=True, rise=RIGHT_RISE, roomy=False, faint=False):
@@ -6258,16 +3911,8 @@ def right_gutter(lines, grid, right):
     return x1, gutter(lines, (lo, bottom, hi, bottom), gy0 - rise_of(right), lo, hi), bottom, *rise
 
 
-#: The Gale Independent sets its clues in three print columns right of some grids (2011-12-09: clue numbers at x 957,
-#: 1311 and 1667 of a page whose grid ends at 911, 350px apart, 70-100px gutters), while right_gutter gave two windows:
-#: the second held two print columns, its rows read across (the "27 King removed from" of one beside "Confirm users are"
-#: of the next), the clues ran into each other and no reading laid them ("across clue [] names no light"). A clue-number
-#: start (INDY_COLUMN_MIN of them within INDY_COLUMN_SNAP px of one x, over every reading) marks a print column.
-INDY_COLUMN_MIN, INDY_COLUMN_SNAP = 4, 30
-INDY_COLUMN_THIN = 0.5
 #: How near, in pitches, the third column's numbers lie right of the old gutter for indy_columns() to read three columns.
 INDY_THREE_NEAR = 0.15
-_INDY_NUMBER_START = re.compile(r"\d{1,2}(?![\d,\-)])")
 
 
 #: The Gale Independent 2010-14's page with TWO clue print columns right of its grid and other print (the puzzles box:
@@ -6297,29 +3942,6 @@ def indy_two_columns(lines, grid, right, heads):
     top = grid[1] - rise_of(right)
     mid = gutter(lines, (left[0] + 0.6 * pitch, bottom, left[1] - 5, bottom), top, left[0] + 0.6 * pitch, left[1] - 5)
     return split, mid, bottom, *rest
-
-
-#: INDY_THREE_FULL: the starts of clue numbers a print column holds at least for indy_three_read() to count it.
-INDY_THREE_FULL = 6
-
-
-#: INDY_STRAY_STARTS (r318: Gale Independent "no reading parses" pages, 2003-09-06 first: ACROSS at x 986 holding 42
-#: number starts, DOWN at x 1341 holding 31, the old gutter at 1703): a column's lines hold a few numbers mid-line
-#: ("11 1 Empress", a split count) that fall near one x by chance (4 starts at x 1076, 3 at 1428), and indy_two_columns()
-#: wanted EXACTLY two groups of INDY_COLUMN_MIN starts left of the gutter, so it read the strays for columns, cut nothing,
-#: and the window held both print columns glued row by row ("no ACROSS and DOWN lists under the grid"). A group of starts
-#: thinner than INDY_COLUMN_THIN of the second biggest (the smaller of two real columns) is no print column.
-INDY_STRAY_STARTS = True
-
-
-def indy_print_groups(groups):
-    """The `groups` (indy_starts()) that are print columns: INDY_COLUMN_MIN starts or more, and with more than two such,
-    INDY_COLUMN_THIN of the second biggest's starts at least (INDY_STRAY_STARTS)."""
-    kept = [g for g in groups if len(g) >= INDY_COLUMN_MIN]
-    if INDY_STRAY_STARTS and len(kept) > 2:
-        second = sorted(len(g) for g in kept)[-2]
-        kept = [g for g in kept if len(g) >= INDY_COLUMN_THIN * second]
-    return kept
 
 
 def indy_columns(lines, grid, right):
@@ -6366,14 +3988,6 @@ def indy_columns(lines, grid, right):
     return gutters[1], gutters[0], bottom, *rest, Third(x1)
 
 
-#: The Gale Independent 2010-14's page with ONE clue column right of its grid (the third, from the title's line down;
-#: the rest of the strip is a chess column or other print) and the first two under the grid's foot, ACROSS opening
-#: the first: right_columns() took the strip for the clue lists, indy_columns() found one print column, and the
-#: layout read the strip alone (the ACROSS list's first 15 and the down list's end laid no clue, "no reading laid a
-#: clue on it": 2012-10-22 read 16 of 31 clues) or the plain window alone (the third column's lost: 1-down to 26-across
-#: blank). The two windows' words, each read already, are joined and the layout set as two under and a third beside
-#: (windows_of's third), the third's head one pitch right of the second's (INDY_UNDER_PITCH, of that pitch).
-INDY_UNDER_PITCH = 0.3
 #: INDY_UNDER_RUN: how many line heights from the right window's foot a clue-column word ends for the column to run on past it.
 INDY_UNDER_RUN = 2
 
@@ -6386,37 +4000,6 @@ INDY_UNDER_RUN = 2
 #: holds two letters or the box right of it on its row (the nearest not overlapping it) does.
 INDY_UNDER_TEXT = True
 INDY_UNDER_ANY_READER = True
-_INDY_LETTERS = re.compile(r"[A-Za-z]{2}")
-
-
-def indy_texty(words, start):
-    """Whether number-start box `start` of `words` opens a line of words: letters in its own text, or in the nearest box right
-    of it (its x0 not inside it) whose rows share more than half of `start`'s height."""
-    if _INDY_LETTERS.search(str(start[4])):
-        return True
-    half = (start[3] - start[1]) / 2
-    right = [w for w in words if w[0] >= start[2] and min(w[3], start[3]) - max(w[1], start[1]) > half]
-    return bool(right) and bool(_INDY_LETTERS.search(str(min(right, key=lambda w: w[0])[4])))
-
-
-def indy_starts(words, x0, x1, y0, y1, texty=False):
-    """The sorted x's of the clue-number starts (_INDY_NUMBER_START) of `words` in x0 <= x < x1, y0 <= y <= y1, grouped
-    within INDY_COLUMN_SNAP px: [[x]], each group a print column's. With `texty`, only the starts that open a line of words."""
-    groups = []
-    for x in sorted(w[0] for w in words if x0 <= w[0] < x1 and y0 <= w[1] <= y1 and _INDY_NUMBER_START.match(str(w[4]))
-                    and (not texty or indy_texty(words, w))):
-        if groups and x - groups[-1][-1] <= INDY_COLUMN_SNAP:
-            groups[-1].append(x)
-        else:
-            groups.append([x])
-    return groups
-
-
-def pitch_even(heads, floor=150):
-    """Whether the three column heads `heads` are evenly pitched: the two pitches within a quarter of the larger
-    and neither under `floor` px."""
-    pitch = (heads[1] - heads[0], heads[2] - heads[1])
-    return min(pitch) >= floor and abs(pitch[0] - pitch[1]) <= 0.25 * max(pitch)
 
 
 #: INDY_NEAR_X (r302: ~76 Gale Independent 2002-03 rows, down lights 3-10 blank "no reading laid a clue on it"): the third column
@@ -6432,45 +4015,6 @@ REREAD_INDY_NEAR = "2026-11-19T23:59:00+00:00"  # placeholder: the push minute (
 
 class ThirdFrom(tuple):
     """windows_of's `third` ((width, top)) with `x0`, where the column opens (the grid's edge + 15 when absent)."""
-
-
-def indy_near(grid, group):
-    """Whether a print column whose number starts are `group` (indy_starts' x's) begins left of where windows_of() opens a
-    third column (the grid's edge + 15): its first numbers would stand outside it."""
-    return bool(group) and min(group) < grid[2] + 15
-
-
-def indy_under_heads(words, gx0, gx1, gy1, margin, texty=False):
-    """The x's of the print columns of clue numbers (INDY_COLUMN_MIN starts or more) in `words` under the grid x gx0-gx1, foot
-    gy1, from `margin` left of it and 1.8 grid widths deep."""
-    return [g[len(g) // 2] for g in indy_starts(words, gx0 - margin, gx1 + 5, gy1, gy1 + 1.8 * (gx1 - gx0), texty)
-            if len(g) >= INDY_COLUMN_MIN]
-
-
-def indy_under_pitch(under, head, acr, one=False):
-    """The pitch of the clue columns under a grid (`under`: indy_under_heads') and the one right of it (`head`), or None when
-    they are not evenly pitched: the last two under columns' pitch at least 150 px and the beside column's one more of it
-    (within INDY_UNDER_PITCH). INDY_UNDER_TEXT (`one`): ONE column under the grid, the ACROSS heading's x's `acr` over its numbers,
-    its continuation the column right of the grid: their pitch is the pitch."""
-    if one and len(under) == 1:
-        pitch = head - under[0]
-        return pitch if pitch >= 150 and any(abs(x - under[0]) <= INDY_COLUMN_SNAP for x in acr) else None
-    if len(under) < 2:
-        return None
-    pitch = under[-1] - under[-2]
-    if pitch < 150 or abs((head - under[-1]) - pitch) > INDY_UNDER_PITCH * pitch:
-        return None
-    return pitch
-
-
-def indy_span_end(words, head, top, bottom, x1):
-    """The right end of the print column `words` (x0, y0, x1, y1, text) hold from the clue numbers' x `head`, rows `top` to `bottom`: the
-    first measured_columns span of the words from `head` on (the bare clue numbers left out: a white strip stands between a number and its
-    line), when a white strip closes it before `x1` (the window's crop edge); None when the span runs to `x1` or past it (no strip between
-    the column and the print beside it: nothing measured)."""
-    spans = measured_columns([w for w in words if w[0] >= head - INDY_COLUMN_SNAP and top <= w[1] <= bottom
-                              and not LEVEL_NUMBER.fullmatch(str(w[4]))])
-    return spans[0][1] if spans and spans[0][1] < x1 else None
 
 
 def indy_under(img, grid, right, rapid, key, margin):
@@ -6550,32 +4094,6 @@ def indy_under(img, grid, right, rapid, key, margin):
     return third, joined
 
 
-#: INDY_LEAD_FOREIGN (r305: ~60 Gale Independent 1995-2014 rows, 2-7 lights "no reading laid a clue on it"): the clue window right
-#: of the grid opens at the grid's edge, and a column of other print (the Saturday's "Last Saturday's solution" box and prize
-#: rules, 2014-11-08: x 975-1230 against ACROSS's numbers at 1262) stands in it left of the first clue column. Its lines share
-#: rows with the clues, so each row read "next Friday receive copies of the 22 Regalia from electrified": the number no longer
-#: opened its line and 22, 24, 25 across laid on no light. The boxes left of the first print column of clue numbers (one of at
-#: least INDY_COLUMN_MIN starts, not thinner than INDY_COLUMN_THIN of the biggest) are dropped when INDY_LEAD_FOREIGN_MIN or more
-#: stand wholly left of it, the cut midway between that print's far edge and the column's numbers.
-INDY_LEAD_FOREIGN_MIN = 2 * INDY_COLUMN_MIN
-
-
-def lead_foreign_cut(words, left, top, x1, bottom):
-    """The x left of which `words` (every reading's boxes of the clue window x `left` to `x1`, `top` to `bottom`) are other
-    print: the middle of the gap between a column of at least INDY_LEAD_FOREIGN_MIN boxes ending left of the first print
-    column of clue numbers and that column's numbers; None when there is no such column."""
-    groups = [g for g in indy_starts(words, left, x1, top, bottom) if len(g) >= INDY_COLUMN_MIN]
-    if not groups:
-        return None
-    big = max(len(g) for g in groups)
-    groups = [g for g in groups if len(g) >= INDY_COLUMN_THIN * big]
-    edge = min(groups[0])
-    stands = [w for w in words if left <= w[0] and w[2] < edge - INDY_COLUMN_SNAP / 3 and top <= w[1] <= bottom]
-    if len(stands) < INDY_LEAD_FOREIGN_MIN:
-        return None
-    return (max(w[2] for w in stands) + edge) / 2
-
-
 def lead_foreign(rapid, grid, right):
     """`rapid` ({reader: [[word]]}) without the boxes left of lead_foreign_cut(), as it was when there is none."""
     cut = lead_foreign_cut([w for lines in rapid.values() for ws in lines for w in ws], grid[2] + 5,
@@ -6583,158 +4101,6 @@ def lead_foreign(rapid, grid, right):
     if cut is None:
         return rapid
     return {k: [ws for ws in lines if ws and ws[0][0] >= cut] for k, lines in rapid.items()}
-
-
-#: INDY_BAND_CUT: a Gale Independent window right of its grid whose clue print stands in ONE narrow column (every list, ACROSS
-#: and DOWN, 1998-09-28 No 3727: x 980-1330 under a title at 970) with a column of other print (a results table, an article:
-#: x 1756 on) far right of it inside the same window, a blank band between them, many line heights wide: right_foreign()
-#: looks for other print only within a fifth of a grid's width of the window's edge, the table's numbered lines
-#: ("2 M Schumacher") ran into the DOWN list, its parse failed and 1-7 down, 26 and 27 across were laid by no reading
-#: ("no reading laid a clue on it", ~11 pages 1996-99). The window is cut at the middle of a blank x-run (over every
-#: reading's boxes) at least INDY_BAND_HEIGHTS median box heights wide and INDY_BAND_INNER times wider than any blank run left
-#: of it, with INDY_COLUMN_MIN clue-number starts left of it and INDY_BAND_RIGHT boxes right of it, fewer than INDY_COLUMN_MIN
-#: of which open as a numbered clue (crop_window.CLUE_OPENING: a third clue column, not other print).
-INDY_BAND_HEIGHTS, INDY_BAND_INNER, INDY_BAND_RIGHT = 2.5, 2.0, 2
-#: INDY_BAND_PROSE (r314: ~35 Gale Independent 2010-12 pages, 1, 5, 9-17 across and 22 or 24 down "no reading laid a clue on it"):
-#: the clue column (x 1875-2475 on 2010-07-12 No 7406) stands left of two article columns in the same window (x 2606-4070), the
-#: blank band between them only ~3 line heights wide (131 px at 43), so the article's lines ran row by row into the clue
-#: column's ("1 I invested in shares, reached 25 he'd get a proper job. losing 1000"), the ACROSS list's head was lost and the
-#: DOWN list stopped "cannot find a clue number at: 'legal at all, since if he wasn't legally'" (2010-09-13). A band of
-#: 2.5+ line heights suffices when the print right of it is prose: under INDY_COLUMN_MIN tokens ending in a count ("(4,5)")
-#: there (a clue column's lines each end in one: 8-28 on the filed 2004-05 pages' second columns, 0-1 on all 106 measured
-#: prose ones). The 5.0 of the 1990s page, which carried a results table, is just the first such band.
-_INDY_COUNT_END = re.compile(r"\(\d{1,2}(?:[,\-.]\d{1,2})*[).]?$|^\d{1,2}(?:[,\-]\d{1,2})*\)$")
-
-
-def indy_band_edge(words):
-    """The x of the middle of the blank band (see INDY_BAND_CUT) of `words` (every reading's boxes), or None."""
-    import statistics
-    ws = [w for w in words if w[2] > w[0]]
-    if len(ws) < 5 * INDY_COLUMN_MIN:
-        return None
-    height = statistics.median(w[3] - w[1] for w in ws)
-    lo, hi = int(min(w[0] for w in ws)), int(max(w[2] for w in ws))
-    covered = [False] * (hi - lo + 1)
-    for w in ws:
-        for x in range(int(w[0]) - lo, int(w[2]) - lo):
-            covered[x] = True
-    inner, x = 0, 0
-    while x < len(covered):
-        if covered[x]:
-            x += 1
-            continue
-        end = x
-        while end < len(covered) and not covered[end]:
-            end += 1
-        a, b = x + lo, end + lo
-        x = end
-        if a <= lo or b > hi:
-            continue
-        if b - a >= INDY_BAND_HEIGHTS * height and b - a >= INDY_BAND_INNER * max(inner, 1) \
-                and sum(1 for w in ws if w[2] <= a and _INDY_NUMBER_START.match(str(w[4]))) >= INDY_COLUMN_MIN \
-                and sum(1 for w in ws if w[0] >= b) >= INDY_BAND_RIGHT \
-                and sum(1 for w in ws if w[0] >= b and crop_window.CLUE_OPENING.match(str(w[4]))) < INDY_COLUMN_MIN \
-                and sum(1 for w in ws if w[0] >= b and _INDY_COUNT_END.search(str(w[4]))) < INDY_COLUMN_MIN:
-            return (a + b) // 2
-        inner = max(inner, b - a)
-    return None
-
-
-def indy_band_cut(rapid, right):
-    """(right, rapid) with the window cut at indy_band_edge() of its boxes (every reader's), as they were when there is none."""
-    cut = indy_band_edge([w for lines in rapid.values() for ws in lines for w in ws])
-    if cut is None or cut >= right[0]:
-        return right, rapid
-    return (cut, *right[1:]), {k: [ws for ws in lines if ws and ws[0][0] < cut] for k, lines in rapid.items()}
-
-
-#: INDY_UNDER_SPLIT: the Gale Independent 2011-12's page with three clue columns under its grid (numbers at x 170, 420, 671 on
-#: 2012-02-13, pitch 250) and other print right of them (weather, x 981): over_gutters() split the span to the print's far
-#: edge in thirds (585, 957, 1399), so the first window held columns one and two row by row (column one's lines reach x 415,
-#: column two's numbers start 420) and the last window only the weather: the page's first down clue was read by no
-#: reading, "no reading laid a clue on it". With three evenly pitched heads of number starts in the first two windows, the
-#: first window holding two, the gutters are cut just left of the second and third heads and the last window ends a
-#: pitch and a tenth right of the third head (INDY_UNDER_GAP, INDY_UNDER_END).
-INDY_UNDER_GAP, INDY_UNDER_END = 4, 1.1
-INDY_LATE_GUTTER = True
-
-
-def indy_under_columns(lines, grid, split, margin):
-    """`split` (over_gutters') with its gutters cut at the left edges of the clue numbers of three evenly pitched print
-    columns under the grid when its first window holds two of them, or `split` as it was."""
-    gx0, _, gx1, gy1 = grid
-    words = [w for ws in lines for w in ws]
-    heads = [g[len(g) // 2] for g in indy_starts(words, gx0 - margin, split[1], gy1, gy1 + 1.8 * (gx1 - gx0))
-             if len(g) >= INDY_COLUMN_MIN]
-    if len(heads) == 3 and INDY_LATE_GUTTER and heads[1] >= split[0] and heads[2] < split[1]:
-        # INDY_LATE_GUTTER: the second gutter lies right of the third column's numbers (3 evenly pitched heads, the first
-        # gutter fine): those numbers joined the second column's window and their clues laid on no light.
-        pitch = (heads[1] - heads[0], heads[2] - heads[1])
-        if pitch_even(heads):
-            return (split[0], heads[2] - INDY_UNDER_GAP, min(split[2], int(heads[2] + INDY_UNDER_END * pitch[1])))
-        return split
-    if len(heads) != 3 or not heads[1] < split[0]:
-        return split
-    if not pitch_even(heads):
-        return split
-    pitch = (heads[1] - heads[0], heads[2] - heads[1])
-    return (heads[1] - INDY_UNDER_GAP, heads[2] - INDY_UNDER_GAP, min(split[2], int(heads[2] + INDY_UNDER_END * pitch[1])))
-
-
-#: UNDER_THREE (r364: Beelzebub 1223, 1231, 1299 and 881's twins, filed with a neighbouring column's line in 24 clues, "Chapter
-#: lacking interest including British food" for "... about physicist"): three print columns of clue numbers stand under a grid
-#: and inside its width (x 999, 1254, 1509 under a grid 1001-1721, pitch 255), no third column overhanging it (overhang() None),
-#: so the default read cut TWO windows at the grid's middle (1351): the first held print columns one and two, and every row where
-#: a line of each stood level (within the row's jitter) was read as one line, the second column's words inserted in the first's
-#: clue ("some (6) losing good areas of skin", "22 Chapter lacking interest including British"). Readings that agree on the
-#: joined text vote it in, so nothing looked poor. The page's own evidence is the clue numbers: with three evenly pitched
-#: print columns of number starts (each at least INDY_COLUMN_MIN starts, strays thinner than half the third biggest dropped) and the
-#: middle gutter between the second and third, the windows are cut just left of the second and third columns' numbers
-#: (INDY_UNDER_GAP), the last ending where the crop does (RIGHT_REACH past the grid). The paper does not matter: any two-window
-#: read whose words show three evenly pitched number columns holds two print columns in its first window.
-UNDER_THREE = True
-
-
-def under_three(lines, grid, split, margin):
-    """`split` (a number: the gutter between two windows under the grid) as the three windows' tuple (first, second, end)
-    cut at the left edges of the clue numbers of three evenly pitched print columns under the grid when the old gutter lies
-    between the second and third (UNDER_THREE), or `split` as it was."""
-    if not UNDER_THREE or split is None or isinstance(split, tuple):
-        return split
-    gx0, _, gx1, gy1 = grid
-    groups = [g for g in indy_starts([w for ws in lines for w in ws], gx0 - margin, gx1 + 5, gy1, gy1 + 1.8 * (gx1 - gx0))
-              if len(g) >= INDY_COLUMN_MIN]
-    if len(groups) > 3:
-        # A short last list (5 clues of 30) is a column: the thin test is against the third biggest, as indy_columns().
-        big = sorted(len(g) for g in groups)[-3]
-        groups = [g for g in groups if len(g) >= INDY_COLUMN_THIN * big]
-    heads = [g[len(g) // 2] for g in groups]
-    if len(heads) != 3 or not pitch_even(heads) or not heads[1] < split < heads[2]:
-        return split
-    cuts = (heads[1] - INDY_UNDER_GAP, heads[2] - INDY_UNDER_GAP)
-    # UNDER_THREE_WHITE: a cut is a gutter, which no more words cross than cross the gutter under_gutter() found. Number-like
-    # starts that are no clue's (the letters of a solution grid under the lists, read as digits: independent-326, 1987-10-24, a
-    # "column" at x 406 inside the ACROSS list) set a cut through a column of clue lines, which the windows then split in two.
-    # "More than twice the gutter's, plus one": a cut through a list is crossed by a word on most of its lines, a true cut
-    # by stray ones (a heading, a stretched word) at about the rate the gutter is; 2 against 1 (telegraph-10253) is that noise.
-    white = crossing_words(lines, grid, split)
-    if any(crossing_words(lines, grid, c) > 2 * white + 1 for c in cuts):
-        return split
-    return (*cuts, gx1 + RIGHT_REACH)
-
-
-#: ROUTE_NOTE (read-time, any Independent read; no scan, solution or key reads it; independent-326, 1987-10-24, filed with the line ends
-#: of its ACROSS lists lost and DOWN lines dropped whole, as if the first two windows were cut near x 493 and 788, while the cached readers
-#: and the VLM hold every word, and no window choice reproduced it from cached words): the verdict says how the window it read was chosen,
-#: kind, how many words every reading held, over (overhang's x), right, third and the cuts each window's edges came to, and the unit's
-#: log prints it once for the window that won (_read_best_windows), so the next live read names the route.
-def route_note(kind, every, over, right, third, split, edges):
-    """One readable line: the window kind, the words of every reading, over/right/third as chosen, the split and the window edges."""
-    def short(v):
-        return "-" if not v else (str(tuple(int(x) if isinstance(x, (int, float)) else x for x in v)) if isinstance(v, (tuple, list)) else str(v))
-    words = sum(len(ws) for ws in every)
-    return (f"kind={kind or 'default'} words={words} over={short(over)} right={short(right)} third={short(third)} "
-            f"split={short(split)} edges={[tuple(int(x) for x in e) for e in edges]}")
 
 
 #: INDY_NUMBER_GUTTER (r327: ~60 Gale Independent 2000-05 rows, one DOWN light blank "no reading laid a clue on it", its neighbour across
@@ -6748,23 +4114,6 @@ def route_note(kind, every, over, right, third, split, edges):
 #: blank lights of 29) is not poor, so no later window is tried: the cut is the window's own.
 
 
-def indy_under_numbers(lines, grid, split, margin):
-    """`split` (over_gutters') with its first gutter cut just left of the second print column's clue numbers when it lies
-    right of them (INDY_NUMBER_GUTTER), or `split` as it was."""
-    if not isinstance(split, tuple) or len(split) != 3:
-        return split
-    gx0, _, gx1, gy1 = grid
-    groups = indy_starts([w for ws in lines for w in ws], gx0 - margin, split[1], gy1, gy1 + 1.8 * (gx1 - gx0))
-    groups = [g for g in groups if len(g) >= INDY_COLUMN_MIN]
-    if not groups:
-        return split
-    heads = [g[len(g) // 2] for g in groups if 2 * len(g) >= max(len(h) for h in groups)]
-    cut = heads[1] - INDY_UNDER_GAP if len(heads) == 2 else None
-    if cut is None or not cut < split[0] or not heads[1] < split[0] or not pitch_even([heads[0], cut, split[1]]):
-        return split
-    return (cut, split[1], split[2])
-
-
 #: INDY_PAIR (r303: ~25 Gale Independent 2010-11 rows, 1, 5, 9, 10, 12-14 across blank "no reading laid a clue on it"): the print
 #: sets TWO clue columns under the grid (numbers at x 614 and 918 under a grid from 161 to 881 on 2011-10-10 No 7795, pitch
 #: 304, nothing left of them) and a chess box right of them (x 1256); overhang() took the box for a third clue column and
@@ -6776,39 +4125,6 @@ def indy_under_numbers(lines, grid, split, margin):
 INDY_PAIR_FIRST_YEARS = ("2010", "2013")
 INDY_PAIR = "Independent 2010-13 page whose two clue columns under the grid stood right of its thirds, their gutter cut at their numbers since"
 REREAD_INDY_PAIR = "2026-11-19T23:59:00+00:00"  # placeholder: the push minute (UTC)
-
-
-#: INDY_PAIR_PEAK, INDY_PAIR_THIN: a column's number starts within INDY_PAIR_PEAK px of one x (every reading's words hold
-#: numbers inside clue text too, spread over the whole band: a head is a peak of at least INDY_PAIR_MIN starts), and the
-#: third peak is under INDY_PAIR_THIN of the second's.
-INDY_PAIR_PEAK, INDY_PAIR_MIN, INDY_PAIR_THIN, INDY_PAIR_APART = 6, 25, 0.85, 150
-
-
-def indy_pair_heads(words, x0, x1, y0, y1):
-    """The x's of the (at most two) strongest peaks of clue-number starts of `words` in x0 <= x < x1, y0 <= y <= y1,
-    left to right, INDY_PAIR_APART px apart, the second at least INDY_PAIR_MIN starts and the next peak under INDY_PAIR_THIN of
-    it; else []."""
-    xs = sorted(w[0] for w in words if x0 <= w[0] < x1 and y0 <= w[1] <= y1 and _INDY_NUMBER_START.match(str(w[4])))
-    peaks = []
-    for n, x in sorted(((sum(1 for y in xs if abs(y - x) <= INDY_PAIR_PEAK), x) for x in xs), reverse=True):
-        if all(abs(x - q) > INDY_PAIR_APART / 3 for _, q in peaks):
-            peaks.append((n, x))
-    if len(peaks) < 2 or peaks[1][0] < INDY_PAIR_MIN or len(peaks) > 2 and peaks[2][0] >= INDY_PAIR_THIN * peaks[1][0]:
-        return []
-    heads = sorted(x for _, x in peaks[:2])
-    return heads if heads[1] - heads[0] >= INDY_PAIR_APART else []
-
-
-def indy_under_pair(lines, grid, split, margin):
-    """`split` (over_gutters') with its second gutter cut just left of the clue numbers of the second of TWO print columns
-    under the grid (indy_pair_heads) when those numbers lie left of the old gutter (INDY_PAIR), else `split` as it was."""
-    gx0, _, gx1, gy1 = grid
-    words = [w for ws in lines for w in ws]
-    heads = indy_pair_heads(words, gx0 - margin, split[1], gy1, gy1 + 1.8 * (gx1 - gx0))
-    if not heads or not heads[1] < split[1]:
-        return split
-    return (min(split[0], int(heads[0] - INDY_UNDER_GAP)), int(heads[1] - INDY_UNDER_GAP),
-            min(split[2], int(heads[1] + INDY_UNDER_END * (heads[1] - heads[0]))))
 
 
 #: Due: a Gale Independent 2010-13 page left unfiled with a light "no reading laid a clue on it" whose cached window under
@@ -6888,70 +4204,13 @@ def indy_third_window(img, grid, split, over, rapid, key, late=False):
     return out, joined
 
 
-#: The Times' three clue columns under a grid (Gale, ~2006-12 to 2013, where
-#: a box of text sits beside the grid): they are each a third of the span from
-#: the grid's left edge to where the ink under it ends (overhang()), so the
-#: third column overhangs the grid. The band under the grid's foot, from
-#: OVER_BAND of the grid's width right of its edge, is inked like text only
-#: there (a two-column page's margin is clean paper and binder holes).
-OVER_BAND, OVER_DEPTH, OVER_INK = (0.08, 0.3), (0.05, 0.6), 0.03
-#: How far past the grid's edge, as a share of its width, the third column
-#: may end; the window (px) and ink share that make an x a column's.
-OVER_REACH, OVER_WINDOW, OVER_COLUMN_INK = 0.7, 9, 0.04
 #: How far either side of a third of the span, as a share of the grid's
 #: width, a gutter between the three columns may lie.
 OVER_GUTTER = 0.06
 
 
-def overhang(img, grid):
-    """The x where a third clue column under `grid` ends (it overhangs the
-    grid's right edge), or None for the usual two columns: the band right of
-    the grid's edge and under its foot is inked like text (OVER_INK of it)
-    and the page leaves room there."""
-    gx0, gy0, gx1, gy1 = grid
-    gw = gx1 - gx0
-    box = (int(gx1 + OVER_BAND[0] * gw), int(gy1 + OVER_DEPTH[0] * gw),
-           int(gx1 + OVER_BAND[1] * gw), int(gy1 + OVER_DEPTH[1] * gw))
-    if box[2] > img.width or box[3] > img.height:
-        return None
-    band = img.crop(box).convert("L")
-    if sum(band.histogram()[:128]) < OVER_INK * band.width * band.height:
-        return None
-    # Where the columns end: the last x whose neighbourhood is inked like
-    # text, out to OVER_REACH (a speck or a punched hole is not a column).
-    from PIL import Image
-    x0, far = int(gx1 + OVER_BAND[0] * gw), min(img.width, int(gx1 + OVER_REACH * gw))
-    strip = img.crop((x0, box[1], far, int(gy1 + OVER_DEPTH[1] * gw))).convert("L").point(lambda v: 255 if v < 128 else 0)
-    ink = [v / 255 for v in strip.resize((strip.width, 1), Image.BOX).getdata()]
-    ends = [x for x in range(len(ink)) if sum(ink[x:x + OVER_WINDOW]) >= OVER_WINDOW * OVER_COLUMN_INK]
-    return x0 + ends[-1] + OVER_WINDOW if ends else None
-
-
-#: INDY_DEEP_OVER: how far under the grid (a share of its width) the band for a third clue column is looked at when the
-#: band beside the grid's foot is blank (a solution box or white space stands there, the column starting under it).
-OVER_DEEP = 1.0
 #: INDY_PLAIN_DEEP: the "plain" window (read after a poor layout read) finds a deeper third column too, as the deepover window does.
 INDY_PLAIN_DEEP = True
-
-
-def overhang_deep(img, grid):
-    """overhang()'s answer for a third clue column starting lower than OVER_DEPTH under the grid: the band beside the
-    foot is not inked like text (overhang() None) but the band under it, to OVER_DEEP of the grid's width, is. The x where
-    the column ends, or None."""
-    gx0, _, gx1, gy1 = grid
-    gw = gx1 - gx0
-    x0, far = int(gx1 + OVER_BAND[0] * gw), min(img.width, int(gx1 + OVER_REACH * gw))
-    top, foot = int(gy1 + OVER_DEPTH[1] * gw), int(gy1 + OVER_DEEP * gw)
-    if foot > img.height or int(gx1 + OVER_BAND[1] * gw) > img.width:
-        return None
-    band = img.crop((x0, top, int(gx1 + OVER_BAND[1] * gw), foot)).convert("L")
-    if sum(band.histogram()[:128]) < OVER_INK * band.width * band.height:
-        return None
-    from PIL import Image
-    strip = img.crop((x0, top, far, foot)).convert("L").point(lambda v: 255 if v < 128 else 0)
-    ink = [v / 255 for v in strip.resize((strip.width, 1), Image.BOX).getdata()]
-    ends = [x for x in range(len(ink)) if sum(ink[x:x + OVER_WINDOW]) >= OVER_WINDOW * OVER_COLUMN_INK]
-    return x0 + ends[-1] + OVER_WINDOW if ends else None
 
 
 def over_gutters(lines, grid, x1):
@@ -6966,157 +4225,6 @@ def over_gutters(lines, grid, x1):
         mid = gx0 + k * (x1 - gx0) / 3 - 10
         out.append(gutter(lines, (gx0, bottom, gx1, bottom), gy1, mid - OVER_GUTTER * gw, mid + OVER_GUTTER * gw))
     return out[0], out[1], x1
-
-
-def lead_column(title, grid, margin=40):
-    """(x0, top) of the clue column under a title printed left of its grid
-    (the 1983-86 FT: ACROSS and the first DOWN clues there, the rest in the
-    two columns under the grid): the column is centred under the title and
-    ends at the grid's left edge, so it starts as far left of the title's
-    middle, less `margin`."""
-    cx = (title[0] + title[2]) / 2
-    return max(0, int(2 * cx - grid[0]) - margin), title[3]
-
-
-#: How far right of its title's left edge, as a share of the grid's width,
-#: a grid under its title starts when a clue column is printed left of it.
-TITLE_INDENT = 0.15
-
-
-#: How wide a gap (a share of the grid's width) the title's words may leave
-#: when title_left() walks its line leftward, and the ink share of a pixel
-#: column that makes it the line's.
-TITLE_GAP, TITLE_COL_INK = 0.07, 0.04
-
-
-def title_left(img, title, grid):
-    """`title` with its left edge moved out to where its printed line starts: a
-    title the readers read from its second word ("CROSSWORD PUZZLE NO. 10,136"
-    of "THE TIMES CROSSWORD ...", the 1962-11-02 Times) sits level with its grid,
-    so indented_column() found no column left of it and the clue column was
-    never cropped (every read there was refused "no reading parses")."""
-    from PIL import Image
-    x0, y0, x1, y1 = title
-    gap = int(TITLE_GAP * (grid[2] - grid[0]))
-    band = img.crop((0, y0, x0, y1)).convert("L").point(lambda v: 255 if v < 128 else 0)
-    if band.width < 1:
-        return title
-    ink = [v / 255 for v in band.resize((band.width, 1), Image.BOX).getdata()]
-    edge, blank = x0, 0
-    for x in range(x0 - 1, -1, -1):
-        if ink[x] >= TITLE_COL_INK:
-            edge, blank = x, 0
-        else:
-            blank += 1
-            if blank > gap:
-                break
-    return (edge, y0, x1, y1)
-
-
-def indented_column(title, grid, margin=40):
-    """(x0, top) of the clue column left of a grid under its title, set in
-    from the title's left edge by TITLE_INDENT or more (the Times to
-    1967-04-10: ACROSS and the first DOWN clues there, the rest in the
-    columns under the grid, as lead_column()'s), else None. The column's
-    numbers stand out left of the title by up to half the indent."""
-    indent = grid[0] - title[0]
-    if indent < TITLE_INDENT * (grid[2] - grid[0]):
-        return None
-    return max(0, int(title[0] - indent / 2) - margin), title[3]
-
-
-#: Ink share of a pixel column under which it is a gutter's, the narrowest
-#: gutter (pixels, at a 4300px page) trimmed_lead() trusts, and how far into
-#: the column's span (a share of it) it looks for one.
-GUTTER_INK = 0.1
-GUTTER_MIN = 6
-#: The widest rule (pixels) a gutter may hold.
-GUTTER_RULE = 5
-#: and the widest a rule printed heavy may be when its pixel columns average
-#: is inked at least GUTTER_RULE_INK down the window (the 1948-11-10 Times:
-#: a 7px rule between the small ads and the clue column, its two margins
-#: each under GUTTER_MIN wide, so no gutter was found and the ad's line ends
-#: ran into the ACROSS list: no list parsed).
-GUTTER_RULE_THICK = 8
-GUTTER_RULE_INK = 0.3
-GUTTER_SPAN = 0.4
-#: The print left of a gutter is a column of text (a share of GUTTER_DENSE
-#: ink over GUTTER_LEFT pixels at least), not the sparse numbers' margin the
-#: clue column hangs its text from (the 1951 Times' gap after "12").
-GUTTER_LEFT = 40
-GUTTER_DENSE = 0.12
-#: and at least this share of those pixel columns carry ink: the margin
-#: before a column of numbers is blank in part of them.
-GUTTER_SOLID = 0.75
-
-
-def edge_candidates(img, grid, lead):
-    """[x]: the gutters left and right of lead's x0 (crop_window), the
-    window's other left edges when its own fails its check."""
-    x0, top = lead
-    # Reach 500, not 300: a 1947 Times page with ACROSS and DOWN in two columns
-    # left of the grid has its lead edge at the gutter between them, and the
-    # ACROSS column's own left gutter is 350px further left (times-5369).
-    return crop_window.edge_candidates(img, (max(0, x0 - 600), top, grid[0], grid[3]), x0, reach=500)
-
-
-def far_edges(img, box, nominal):
-    """[x]: the gutters near `nominal` with print left of them only (the far
-    edge of a clue column), nearest first, the window's other right edges
-    when its own fails its check."""
-    return crop_window.edge_candidates(img, box, nominal, side="left")[1:]
-
-
-def trimmed_lead(img, grid, lead):
-    """`lead` (lead_column()'s (x0, top)) with x0 moved right to the gutter
-    between the clue column and the column of print left of it, when its
-    window reaches into that neighbour: lead_column() centres the window under
-    the title, which on the 1945-49 Times pages starts it 100px or more left
-    of the clue column (the 1949-11-19 ACROSS column reads with the small ads'
-    line ends running through it, and no list parses). The gutter is the
-    first run of GUTTER_MIN pixel columns with next to no ink, after dense print (from
-    the title's foot to the grid's foot) in the first GUTTER_SPAN of the
-    window; with none, `lead` stands."""
-    import numpy as np
-    x0, top = lead
-    edge = grid[0]
-    if edge - x0 < 200 or grid[3] <= top:
-        return lead
-    ink = np.asarray(img.crop((x0, top, edge, grid[3])).convert("L")) < 128
-    share = ink.mean(axis=0)
-    blank = share < GUTTER_INK
-    last = GUTTER_SPAN * len(share)
-    # A thin rule inside the gutter (inked down part of its height) does not
-    # break it: gaps of GUTTER_RULE pixels or less between blank runs close;
-    # failing that, a heavy rule's (GUTTER_RULE_THICK) too.
-    best = None
-    for thick in (False, True):
-        runs, i = [], 0
-        while i < len(blank):
-            if not blank[i]:
-                i += 1
-                continue
-            j = i
-            while j < len(blank) and blank[j]:
-                j += 1
-            gap = i - runs[-1][1] if runs else 0
-            if runs and (gap <= GUTTER_RULE or (thick and gap <= GUTTER_RULE_THICK
-                                                and share[runs[-1][1]:i].mean() >= GUTTER_RULE_INK)):
-                runs[-1][1] = j
-            else:
-                runs.append([i, j])
-            i = j
-        for lo, hi in runs:
-            if lo >= last:
-                break
-            left = share[max(lo - GUTTER_LEFT, 0):lo]
-            if hi - lo >= GUTTER_MIN and len(left) == GUTTER_LEFT and left.mean() >= GUTTER_DENSE \
-                    and (left >= GUTTER_INK).mean() >= GUTTER_SOLID:
-                best = hi
-                break
-        if best:
-            break
-    return (x0 + best - 2, top) if best else lead
 
 
 #: The share of the grid's width a lead window must reach to hold two columns.
@@ -7163,23 +4271,6 @@ def ft_lead_split(paper, lines, grid, lead, margin=40):
     return out[:3] if crossing >= FT_LEAD_CROSSING else out
 
 
-#: IOS_ACROSS: a Gale Independent on Sunday 2001-09 page sets its Beelzebub's lists in three columns left of the grid
-#: under the title (2006-09-03: title x 215-846, columns from 215, 520 and 820, the grid from 1134), ACROSS in the
-#: first. trimmed_lead cut the window at the first gutter, x 520, and the ACROSS column was never read (1-30 across
-#: "no reading laid a clue on it", 39 pages). The window starts at the title's printed left edge, and where it is
-#: IOS_THREE grid widths wide or more it holds three columns.
-#: IOS_LEAD: the window moves out to the title edge when trimmed_lead cut IOS_LEAD_GAP (40) px or more off it, not 120: the 2005-06 pages
-#: trimmed 65-95 px inside their title edge, which cut the ACROSS column's first characters and its first column's clues.
-IOS_LEAD_GAP, IOS_THREE, IOS_OUTDENT = 40, 1.1, 20
-
-
-def ios_lead_left(img, title, grid, lead):
-    """`lead` with its x0 moved out to the title's printed left edge (title_left, less IOS_OUTDENT for the outdented
-    numbers) when trimmed_lead cut IOS_LEAD_GAP px or more of the page's print off its left."""
-    edge = title_left(img, title, grid)[0] - IOS_OUTDENT
-    return (max(0, edge), lead[1]) if lead[0] - edge >= IOS_LEAD_GAP else lead
-
-
 def ios_lead_split(lines, grid, lead, margin=40):
     """lead_split's tuple for a Beelzebub's lead window, with two inner gutters (the fewest words cross, in the
     middle third of each half) when the window is IOS_THREE grid widths wide or more."""
@@ -7191,39 +4282,6 @@ def ios_lead_split(lines, grid, lead, margin=40):
     w = edge - x0
     cuts = [gutter(lines, (x0, gy1, edge, gy1), top, x0 + a * w, x0 + b * w) for a, b in ((0.2, 0.45), (0.55, 0.85))]
     return (x0, top, edge, *cuts)
-
-
-#: A lead window (indented_column) whose left edge runs through its own clue column's numbers: the
-#: 1940-45 Times sets ACROSS and DOWN in two columns left of the grid, its numbers outdented further
-#: left of the title than indented_column's half indent (Gale 1944-12-09: x0 1118, the numbers from
-#: 1100, so "10 White wine", "11 How Mr. Dawkins", "12 Showy" read "0 White", "1 How", "2 Showy" and
-#: 10, 11, 12, 14, 18 across were laid on no light), or whose title was read from its second word
-#: (1945-08-09: "THE" lost, x0 inside the ACROSS column, trimmed_lead cut at its gutter with DOWN,
-#: and 1-19 across went unread). 10-28 census (failure shapes): 17 unfiled 1940-45 Gale pages so,
-#: most of their across list "no reading laid a clue on it", none filed. lead_retried reads such a
-#: window again from LEAD_CUT_REACH px left of the edge at most (the clearest pixel column there,
-#: where the neighbour's print ends: the gap is 2-8px), or from its title's printed left edge
-#: (title_left), and keeps the read only when fewer light numbers go unread (unread_numbers).
-LEAD_CUT_REACH = 40
-#: Boxes a reading starts at the window's left edge (within a pixel) that make it cut there.
-LEAD_CUT_BOXES = 2
-
-
-def lead_cut_edge(img, grid, lead, rapid):
-    """The x of the clearest pixel column (the rightmost with ink under crop_window.CLEAR, else the
-    least inked) within LEAD_CUT_REACH left of lead window `lead`'s x0, from its top to the grid's
-    foot, when a reading of `rapid` ({reader: lines}) starts LEAD_CUT_BOXES or more boxes at x0 (the
-    edge cut them); else None."""
-    import numpy as np
-    x0, top = int(lead[0]), int(lead[1])
-    if not any(sum(1 for ws in lines for w in ws if w[0] <= x0 + 1) >= LEAD_CUT_BOXES for lines in rapid.values()):
-        return None
-    lo = max(0, x0 - LEAD_CUT_REACH)
-    if x0 - lo < 2 or grid[3] <= top:
-        return None
-    share = (np.asarray(img.crop((lo, top, x0, int(grid[3]))).convert("L")) < 128).mean(axis=0)
-    clear = [i for i, s in enumerate(share) if s < crop_window.CLEAR]
-    return lo + (clear[-1] if clear else int(share.argmin()))
 
 
 def lead_retried(img, gbox, title, lead, rapid, cols, lines, g, key, third, m, top, crop, x0, right, above,
@@ -7262,19 +4320,6 @@ def lead_retried(img, gbox, title, lead, rapid, cols, lines, g, key, third, m, t
             if not lost:
                 break
     return lead, rapid, cols
-
-
-def read_cache(cache_path):
-    """The JSON a reader's cache file holds, or None when it is missing or
-    unreadable: a read killed mid-write (rc=-9) left an empty file, and
-    every later one of the page died on it (JSONDecodeError) instead of
-    reading the page again. band_words (the scan's heading bands, the
-    JSONDecodeError seen in scan_unit) still reads its cache bare: a change
-    there moves scan_key and rescans every Gale edition."""
-    try:
-        return json.loads(cache_path.read_text())
-    except (OSError, ValueError):
-        return None
 
 
 def write_cache(cache_path, data):
@@ -7383,7 +4428,6 @@ def rapid_lines(img, grid, which, cache_path, third=None, margin=40, above=None,
 #: number's width and its space left, a line's width right, `step` times), kept only if _read_best scores it better. A grown
 #: window that still touches an edge the page has room beyond is read once more, a step further (GROWN says so).
 GROW_STEP = contextvars.ContextVar("GROW_STEP", default=0)
-GROWN = {}
 #: GROW_SATURATED: the boxes a ("grow", step) read cropped (rapid_lines: (cache file, window, grown window) of each reader's read),
 #: kept per read in GROWN_LOG and handed on in GROWN_LAST for _read_best_windows. A touching edge moves out `step` measures, clamped to
 #: the image, so once a step's boxes equal the step before's (half) every edge is clamped (or its measure is 0) and every later step
@@ -7391,48 +4435,6 @@ GROWN = {}
 #: reads, the steps doubling past 10^50 until the optional share of the unit's time ran out, ~1,800 s).
 GROWN_LOG = contextvars.ContextVar("GROWN_LOG", default=None)
 GROWN_LAST = contextvars.ContextVar("GROWN_LAST", default=None)
-
-
-def grow_saturated(boxes, step):
-    """Whether the grown read at `step` (`boxes`: GROWN_LAST's, by step) cropped what the read at half its step did, so that a read at
-    twice `step` crops it too (every touching edge is at the image's edge, or moves no further)."""
-    now, before = boxes.get(step), boxes.get(step // 2) if step > 1 else None
-    return now is not None and now == before
-
-
-def window_measure(words):
-    """(line, char, number, column, extent) in px of a window's `words` ((x0, y0, x1, y1, text) lines): the median line height, the
-    median width of a character of a line of four or more, the median width of a bare clue number (twice a character when none),
-    the median line width, and the print's height."""
-    def median(xs, default):
-        xs = sorted(xs)
-        return xs[len(xs) // 2] if xs else default
-    line = max(1, median([w[3] - w[1] for w in words], 1))
-    long = [(w[2] - w[0]) / len(str(w[4]).strip()) for w in words if len(str(w[4]).strip()) >= 4]
-    char = max(1, median(long, line / 2))
-    number = median([w[2] - w[0] for w in words if re.fullmatch(r"\d{1,2}", str(w[4]).strip())], 2 * char)
-    column = median([w[2] - w[0] for w in words], 0)
-    extent = max([w[3] for w in words], default=0) - min([w[1] for w in words], default=0)
-    return line, char, number, column, extent
-
-
-def window_touch(box, words):
-    """The edges ("L", "R", "B", "T") of window `box` that its `words` run to, no room beside, under or over them for one more
-    character (window_measure's) or line: the window cut the print there."""
-    words = [w for w in words if len(w) >= 5]
-    if len(words) < 2:
-        return set()
-    line, char, _, _, _ = window_measure(words)
-    out = set()
-    if min(w[0] for w in words) - box[0] < char:
-        out.add("L")
-    if box[2] - max(w[2] for w in words) < char:
-        out.add("R")
-    if box[3] - max(w[3] for w in words) < line:
-        out.add("B")
-    if min(w[1] for w in words) - box[1] < line:
-        out.add("T")  # GROW_TOP: no room for another line above; the lists run on over the window's top
-    return out
 
 
 def lend_pool_due(row):
@@ -7487,57 +4489,6 @@ def lost_cut_due(row, shaped=lambda why: str(why).startswith("no reading laid a 
             if any(lines and lost_cut(lines, want) is not lines for lines in wins):
                 return True
     return False
-
-
-#: GROW_WIDE (window_grown, every paper, read-time only: no scan, solution or key reads it; Gale Sunday Times 1934-09-30 and 119 other
-#: unfiled 1930-58 Telegraph and Sunday Times pages, 889 blank lights "no reading laid a clue on it", 694 of them DOWN, 76 pages blank
-#: in DOWN alone): the DOWN list runs on in further columns past the window's right edge (Sunday Times: three narrow columns under the
-#: grid, the window ending inside the first; x 2417-3110, window to 2514). GROW_EDGE moved that edge out a median word's width (114
-#: px), and a page's windows stop at VLM_WINDOWS, so the step 2 and 4 reads that would have reached the columns never came: the
-#: grown read held the same one column and the same lights blank. A window whose print runs to its right edge is moved out the
-#: window's own width, as many print columns again as it holds, where a word's width stood for a column.
-#: GROW_WIDE_LEFT (the same measure at the left edge; Gale Sunday Times 1951-01-14, 1358, cached words: every window of the page held
-#: print at its left edge, the DOWN list's first column cut mid-line, x 3122-3552 beside the lists at 3465-4300, and the left edge moved
-#: out a clue number and a character, 43 px, where the column is a window's width further): a window whose print runs to its left edge
-#: is moved out as far as one whose print runs to its right, never less than the number and its space.
-GROW_WIDE = True
-
-
-def window_grown(box, words, size, step):
-    """(box moved out `step` measures at each edge window_touch says the print runs to, clamped to the image `size`; the edges
-    that still touch with page beyond them): left by a clue number and its space, or (GROW_WIDE) the window's width, right by a
-    line's width or the window's width, under by the print's height."""
-    touch = window_touch(box, words)
-    if not touch:
-        return tuple(box), set()
-    line, char, number, column, extent = window_measure([w for w in words if len(w) >= 5])
-    x0, y0, x1, y1 = box
-    if "L" in touch:
-        x0 = max(0, int(x0 - step * max(number + char, (box[2] - box[0]) if GROW_WIDE else 0)))  # GROW_WIDE_LEFT: as the right edge
-    if "R" in touch:
-        x1 = min(size[0], int(x1 + step * max(column, line, (box[2] - box[0]) if GROW_WIDE else 0)))  # GROW_WIDE
-    if "B" in touch:
-        y1 = min(size[1], int(y1 + step * max(extent, line)))
-    if "T" in touch:
-        y0 = max(0, int(y0 - step * max(extent, line)))  # GROW_TOP: over by the print's height too
-    room = {e for e, ok in (("L", x0 > 0), ("R", x1 < size[0]), ("B", y1 < size[1]), ("T", y0 > 0)) if e in touch and ok}
-    return (x0, y0, x1, y1), room
-
-
-def grown_window(box, cached, size, step):
-    """`box` grown (window_grown) from the words the cache file `cached` holds for that window; `box` where it holds none."""
-    for o in [cached, *(cached.get("more") or ())]:
-        try:
-            if tuple(o["box"]) == tuple(box):
-                return window_grown(box, [tuple(w) for w in o["words"]], size, step)[0]
-        except (KeyError, TypeError, IndexError):
-            continue
-    return tuple(box)
-
-
-def grow_note(which, box, words, size):
-    """GROWN[which]: the edges of window `box` its `words` still run to with page beyond them (the grown read's own check)."""
-    GROWN[which] = window_grown(box, words, size, 1)[1]
 
 
 def grow_windows(d, hit):
@@ -7600,406 +4551,11 @@ ALONE_PAD = ACROSS_GUTTER
 #: A line opening on an unread number, then the lines under it within this many of its heights
 #: (its clue's rest: "g East", "t (4).") that overlap no word of the reading, join the reading.
 ALONE_REST = 3
-#: A clue line's opening number, or a linked clue's numbers ("25, 21 Hamlet"), after marks.
-ALONE_OPENING = re.compile(r"\W{0,3}(\d{1,2}(?:\s?,\s?\d{1,2})*)")
-
-
-#: CENTRED_WORDS: a word whose centre stands in a clue column's window but whose box overhangs the window's edge by at most
-#: one median line height (the head number of a clue 5 px left of its gutter, a head line's box ending past the column's
-#: right edge) is cut to the window's edge: columns() takes words by their left edge and drops those ending past the right
-#: edge, so the head fell to the neighbouring window and was dropped there, and the clue read "starts mid-clue".
-def centred_lines(lines, wins):
-    """`lines` (rows of (x0, y0, x1, y1, text)) with each word's box cut to the edges of the window of `wins`
-    ((x0, x1, right, top[, foot]) each) holding its centre, when it overhangs them by at most the median line height;
-    the same list when no word does."""
-    heights = sorted(w[3] - w[1] for ws in lines for w in ws)
-    if not heights:
-        return lines
-    reach = heights[len(heights) // 2]
-    out, changed = [], False
-    for ws in lines:
-        row = []
-        for w in ws:
-            mid = (w[0] + w[2]) / 2
-            for win in wins:
-                x0, x1, edge = win[0], win[1], win[2]
-                if x0 <= mid < x1:
-                    lo = x0 if 0 < x0 - w[0] <= reach else w[0]
-                    hi = edge if 0 < w[2] - edge <= reach and edge > lo else w[2]
-                    if (lo, hi) != (w[0], w[2]):
-                        w, changed = (lo, w[1], hi, *w[3:]), True
-                    break
-            row.append(w)
-        out.append(row)
-    return out if changed else lines
-
-
-#: TIDIED_WORDS (read-time, tried after a poor read, kept only if _read_best scores it better; every paper offered the alternate
-#: windows): a clue column's lines the first read could not parse, because of two kinds of stray print the reader's boxes carry:
-#: (1) margin marks, the specks of the paper's edge, left of the column's numbers (Gale 1958-07-05: "f", "dd", "n", "s" at x 462-482
-#: beside numbers at 501, and "e : 20" read as one box, so the "20" light opened no line); (2) a box that opens a numbered clue
-#: in one column and runs on across the gutter into the next column's line (1959-04-17: "6 We are in contact . : accoutrements
-#: (5)." x 509-1021), which columns() reads as a notice printed across both columns and ends the column on, so every clue under it
-#: is lost. A mark is a box of at most two characters, or the leading specks of a box that reaches a clue number, lying left of the
-#: column's own number edge (the median left edge of its numbered lines) by TIDIED_OUTSIDE of a line height; the straddling box is
-#: cut at the gutter, its text at the same share of its width (snapped to a word break), each piece in its column.
-TIDIED_OUTSIDE, TIDIED_NUMBERED_MIN = 0.5, 3
-#: A speck is one or two letters with marks after them, or marks alone; specks are parted by spaces only (the marks class
-#: excludes whitespace, so no space can be read either as a mark or as a separator: no exponential backtracking).
-TIDIED_SPECKS = re.compile(r"\s*(?:[A-Za-z]{1,2}[^\w\s]*|[^\w\s]+)(?:\s+(?:[A-Za-z]{1,2}[^\w\s]*|[^\w\s]+))*\s+(?=\d{1,2}\b)")
-
-
-def tidied_lines(lines, wins, lights=()):
-    """`lines` (rows of (x0, y0, x1, y1, text)) with the margin marks left of each window's number edge dropped and a numbered
-    clue's box that runs across a window's right edge into the next window cut there (TIDIED_WORDS), and, for the light numbers
-    `lights` no box opens a line on, the box holding that number inside its text cut there (LOST_CUT, lost_cut); the same list
-    when no word changed."""
-    done = _tidied_lines(lines, wins)
-    return lost_cut(done, lights) if lights else done
-
-
-def _tidied_lines(lines, wins):
-    heights = sorted(w[3] - w[1] for ws in lines for w in ws)
-    if not heights:
-        return lines
-    height = heights[len(heights) // 2]
-    edges = []
-    for win in wins:
-        starts = sorted(w[0] for ws in lines for w in ws if win[0] <= (w[0] + w[2]) / 2 < win[1]
-                        and re.match(r"\d{1,2}\s+\S", str(w[4])) and win[0] <= w[0] < win[1])
-        edges.append(starts[len(starts) // 2] if len(starts) >= TIDIED_NUMBERED_MIN else None)
-    out, changed = [], False
-    num_edges = number_edges(lines, height)
-    for ws in lines:
-        row = []
-        for w in ws:
-            text = str(w[4])
-            k = next((i for i, win in enumerate(wins) if win[0] <= (w[0] + w[2]) / 2 < win[1]), None)
-            if k is not None and edges[k] is not None:
-                edge = edges[k]
-                if w[2] <= edge - TIDIED_OUTSIDE * height and len(re.sub(r"\W", "", text)) <= 2:
-                    changed = True
-                    continue
-                if w[0] < edge - TIDIED_OUTSIDE * height and (m := TIDIED_SPECKS.match(text)):
-                    cut = w[0] + (w[2] - w[0]) * m.end() / max(len(text), 1)
-                    w, text, changed = (min(max(cut, w[0]), w[2] - 1), *w[1:4], text[m.end():], *w[5:]), text[m.end():], True
-            nxt = next((win for win in wins if win is not None and 0 <= win[0] - wins[k][1] <= 5), None) if k is not None else None
-            if nxt is not None and w[2] > wins[k][1] + height and w[0] < wins[k][1] - height and NUMBERED_LINE.match(text):
-                at = int(len(text) * (wins[k][1] - w[0]) / (w[2] - w[0]))
-                gaps = [i for i, c in enumerate(text) if c == " "]
-                if gaps:
-                    at = min(gaps, key=lambda i: abs(i - at))
-                    row.append((w[0], w[1], wins[k][1], w[3], text[:at].strip(), *w[5:]))
-                    row.append((nxt[0], w[1], w[2], w[3], text[at:].strip(), *w[5:]))
-                    changed = True
-                    continue
-            row.append(w)
-        if row and len(num_edges) > 1:
-            cut = edge_cut(row, num_edges, height)
-            if cut is not row:
-                row, changed = cut, True
-        if row:
-            out.append(row)
-    return out if changed else lines
-
-
-#: LOST_CUT (any paper, read-time only: no scan, solution or key reads it; rides TIDIED_WORDS' alternate window, so it is tried after
-#: a poor read and kept only if _read_best scores it better). The recogniser's boxes join a line of one print column to the same
-#: line of the next across a gutter too narrow for the detector, so a column's clue number stands inside a box ("1 A handy weapon
-#: 18 The watery end of", "No,notabitofi7 Ournets", "2lThisbitof": 1932-33 Gale Telegraph) and no box opens a line on it: its light
-#: reads "no reading laid a clue on it". split_across and edge_cut cut only at a window's gutter or a column's number edge, and
-#: the page's own edges are missing when every line of a column is joined to its neighbour's. Measured on the cached words of the
-#: 81 unfiled, refused or unwritten Gale Telegraph 1930s pages that hold such lights (679 blank lights; 386 had a number opening a line
-#: in some cached window): this cut opens 133 more (386 of 679 to 519, 50 pages gain), the 213 such 1930-59 Sunday Times
-#: pages 57 more of 1,782 (703 to 760). The page's own light numbers say what to look for: a number of `lights` that no box of the
-#: reading opens a line on (opening_numbers), standing after other text in exactly one box of the reading (a number found in two
-#: boxes is left, as is one in "(5)" or before Across/Down), read as a digit or the letter a digit is misread as (number_value: "l7",
-#: "2l", "ll", "i7") and followed by a capital, a quote or the box's end, is cut there at its share of the box's width, as
-#: split_across places a cut: the box's first part keeps its words, the rest opens on the number. A box cut twice is cut at each.
-LOST_TOKEN = re.compile(r"(?<![\d(])([0-9lIi|Oo]{1,2})(?![\d)])(?=\s?[A-Z\"'‘“]|\s*$)")
-LOST_REFER = re.compile(r"\s?(?:Across|Down|Ac|Dn)\b", re.I)
-
-
-def number_value(token):
-    """The clue number `token` (one or two characters) reads as, or None: a lone digit, or two characters of which one is a digit or
-    both are the strokes a 1 is misread as (l, I, i, |: clue_text.digits_read); a letter alone is no number."""
-    if len(token) == 1 and not token.isdigit():
-        return None
-    if len(token) == 2 and not (any(c.isdigit() for c in token) or all(c in "lIi|" for c in token)):
-        return None
-    digits = clue_text.digits_read(token)
-    return int(digits) if digits.isdigit() and digits[0] != "0" else None
-
-
-def lost_numbers_inside(text):
-    """[(start, end, number)] of the clue numbers `text` holds after other text, as LOST_CUT reads them."""
-    out = []
-    for m in LOST_TOKEN.finditer(text):
-        token = m.group(1)
-        value = number_value(token)
-        # Strokes alone ("ll", "ii") glued to a letter are the word's own ("Bill Smith", "Hawaii").
-        if value is not None and text[:m.start()].strip() and not LOST_REFER.match(text, m.end()) \
-                and (any(c.isdigit() for c in token) or not text[m.start() - 1].isalpha()):
-            out.append((m.start(), m.end(), value))
-    return out
-
-
-def lost_cut(lines, lights):
-    """`lines` (rows of (x0, y0, x1, y1, text)) with each box that holds, inside its text, a number of `lights` no box opens a line on
-    cut there (LOST_CUT); the same list when none is."""
-    # LOST_BOTH: a number that heads an ACROSS and a DOWN light needs two lines opening on it: one line does not account for both
-    # (`lights` a Counter or a list of numbers says how many lights bear each; a set counts one each, as before).
-    opened = collections.Counter(n for ws in lines for _, n in opening_numbers(ws))
-    lost = {n for n, need in collections.Counter(lights).items() if opened[n] < need}
-    if not lost:
-        return lines
-    found = {}
-    for i, ws in enumerate(lines):
-        for j, w in enumerate(ws):
-            for start, end, value in lost_numbers_inside(str(w[4])):
-                if value in lost:
-                    found.setdefault(value, []).append((i, j, start, end))
-    cuts = {}
-    for value, at in found.items():
-        if len(at) == 1:
-            i, j, start, end = at[0]
-            cuts.setdefault((i, j), []).append((start, end, value))
-    if not cuts:
-        return lines
-    out = []
-    for i, ws in enumerate(lines):
-        row = []
-        for j, w in enumerate(ws):
-            if (i, j) not in cuts:
-                row.append(w)
-                continue
-            text, width = str(w[4]), w[2] - w[0]
-            marks = sorted(cuts[(i, j)])
-            xs = [w[0] + width * start / len(text) for start, _, _ in marks]
-            first = rule_residue(text[:marks[0][0]].rstrip())
-            row.append((w[0], w[1], xs[0] - 1, w[3], first, *w[5:]))
-            for k, (start, end, value) in enumerate(marks):
-                stop = marks[k + 1][0] if k + 1 < len(marks) else len(text)
-                rest = text[end:stop].strip() if k + 1 == len(marks) else rule_residue(text[end:stop].rstrip()).strip()
-                row.append((xs[k], w[1], xs[k + 1] - 1 if k + 1 < len(marks) else w[2], w[3], f"{value} {rest}".strip(), *w[5:]))
-        out.append(row)
-    return out
-
-
-#: EDGE_CUT (r373; rides TIDIED_WORDS' alternate window, so it is tried only after a poor read, kept only if _read_best scores it
-#: better, every paper offered the alternate windows; no scan key moves): a recogniser's box that runs across a print column's
-#: number edge is two columns' lines read as one. Telegraph 1932-49 pages, the newest 40 first reads: ~26 lost clues "no reading
-#: laid a clue on it", and of 8 pages examined the cached words of 3 held the lost clue in a joined box that columns() then took
-#: for a notice or left in the wrong column: 1943-06-28's 18 across, "18 Behind to the last two| at in the embassy (7)" x 3861-4544
-#: (the second column's first line, level with the ACROSS heading, joined to the line beside it: the word-level reading's gap
-#: there is 16 px, under a word's height, so JOINED_GAPS saw no white), 1943-06-25's "2 Not the kind of peoplei4 With it a
-#: graduate27 The last ..." x 3498-4574 (three columns' first lines, each number glued to the word before it with a space after
-#: it: GLUED_NEXT wants none), 1942-06-17's "accepted33 Choose". split_across cuts only at the windows' gutters, and tidied_lines
-#: only where a window starts within 5 px of the box's own window's right edge; the print's columns do not always stand on them.
-#: The page measures its own columns: the left edge shared by TIDIED_NUMBERED_MIN or more lines that open a clue (the median of
-#: each run of edges within one ACROSS_GUTTER of each other) is a column's number edge. A box that starts a gutter left of such an
-#: edge and ends a gutter right of it cannot be one column's line: it is cut there, at the clue number near the edge
-#: (split_across's cut, plus a number glued to the word before it behind a space: GLUED_SPACED), else, when the box itself opens
-#: a clue, at the space nearest its share of the width (the rest is the clue before it, carried over from the column before).
-#: A box that opens no clue and holds no number at the edge (a notice printed across the columns) is left whole.
-GLUED_SPACED = re.compile(r"(?<=[A-Za-z?!.,;|¦)])(\d{1,2})(?=\s[A-Z\"'‘“])")
-#: Rule marks the print's column rule leaves at the end of the half before the cut.
-EDGE_RULE = "|¦ "
-
-
-#: A line that opens on a clue's number and a capital, a reader's space after the number lost or not ("27The last of").
-NUMBERED_EDGE = re.compile(r"\d{1,2}\s*[A-Z\"'‘“]")
-#: RULE_RESIDUE: the print's column rule, cut with the half before it, reads as a letter a vertical stroke looks like, glued to that
-#: half's last word ("two|" by one reader, "twoL" by the other; "peoplei"): the word without it is the lexicon's, and with it is not.
-RULE_GLYPHS = "iIlL1"
-
-
-def rule_residue(text):
-    """`text`, the half of a box before a column edge it was cut at, without the rule's marks at its end: EDGE_RULE, and a last
-    word of three or more letters ending in one of RULE_GLYPHS that the lexicon lacks and has without it."""
-    text = text.rstrip(EDGE_RULE)
-    m = re.search(r"[A-Za-z]{3,}$", text)
-    if m and m.group()[-1] in RULE_GLYPHS and not ocr_clues.is_word(m.group()) and ocr_clues.is_word(m.group()[:-1]):
-        return text[:-1].rstrip(EDGE_RULE)
-    return text
-
-
-def number_edges(lines, height):
-    """[x] the left edge of each print column of `lines` (rows of (x0, y0, x1, y1, text)): the median left edge of each run of at
-    least TIDIED_NUMBERED_MIN boxes that open a clue (NUMBERED_EDGE), the run's edges within at_line(ACROSS_GUTTER) of each other."""
-    reach = at_line(ACROSS_GUTTER, height)
-    starts = sorted(w[0] for ws in lines for w in ws if NUMBERED_EDGE.match(str(w[4])))
-    edges, run = [], []
-    for x in [*starts, None]:
-        if run and (x is None or x - run[-1] > reach):
-            if len(run) >= TIDIED_NUMBERED_MIN:
-                edges.append(run[len(run) // 2])
-            run = []
-        if x is not None:
-            run.append(x)
-    return edges
-
-
-def edge_cut(ws, edges, height):
-    """`ws` (one row's boxes) with each box that starts at least at_line(ACROSS_GUTTER) left of a column number edge of `edges`
-    (number_edges) and ends as far right of it cut there (EDGE_CUT); `ws` itself when none is."""
-    reach, slack = at_line(ACROSS_GUTTER, height), at_line(SPLIT_SLACK, height)
-    out, changed = [], False
-    for w in ws:
-        rest = [w]
-        for e in edges:
-            nxt = []
-            for v in rest:
-                text = str(v[4])
-                if not (v[0] < e - reach and v[2] > e + reach and text.strip()):
-                    nxt.append(v)
-                    continue
-                x = e - 4
-                # Only a box that opens a clue is cut at a number by split_across: the run-in solution under the lists
-                # ("2. Archaic; 3. Door; 4. Retinue") holds numbers at every edge and is no clue's line.
-                pieces = split_across([v], [x], height) if NUMBERED_LINE.match(text) else [v]
-                if len(pieces) > 1:
-                    nxt.extend([(*p[:4], rule_residue(str(p[4])), *p[5:]) for p in pieces[:-1]] + pieces[-1:])
-                    changed = True
-                    continue
-                width = v[2] - v[0]
-                share = len(text) * (x - v[0]) / width
-                glued = [m.start(1) for m in GLUED_SPACED.finditer(text)
-                         if abs(v[0] + width * m.start(1) / len(text) - x) <= slack and text[:m.start(1)].strip()]
-                spaces = [i for i, c in enumerate(text) if c == " " and text[:i].strip() and text[i:].strip()]
-                if glued:
-                    at = min(glued, key=lambda i: abs(i - share))
-                elif NUMBERED_LINE.match(text) and spaces:
-                    at = min(spaces, key=lambda i: abs(i - share))
-                else:
-                    nxt.append(v)
-                    continue
-                nxt.append((v[0], v[1], x - 1, v[3], rule_residue(text[:at]), *v[5:]))
-                nxt.append((x, v[1], v[2], v[3], text[at:].lstrip(), *v[5:]))
-                changed = True
-            rest = nxt
-        out.extend(rest)
-    return out if changed else ws
-
-
-#: WIDEN_WINDOW (an alternate window, read-time, no scan key moves): a window under the grid whose right edge runs through a
-#: clue column. The window ends RIGHT_REACH past the grid, and a page whose clue columns stand wider than its grid (1944-06-27:
-#: grid x 3212-4014, four columns of 235 px at pitch 250 from x 3245 to 4240) gives that last column to the window as slivers
-#: ("SO", "3T", "W": CUT or more boxes ending on the edge, crop_window.cut_edge's words test), so every reader's list lacks a
-#: column and refuses "no ACROSS and DOWN lists" (the 2-reader rule needs two readings of one list). The window is widened to the
-#: next column the evenly pitched number columns left of the slivers imply, and every reader reads it. Tried after a poor read,
-#: kept only if _read_best scores it better.
-WIDEN_HEADS = 2
-
-
-def widen_right(words, x1, top, bottom):
-    """The x of the right edge a window cut at `x1` should have, when its `words` (one reading's boxes) show slivers of a clue
-    column on that edge (crop_window.CUT boxes ending at it, started before it) and at least WIDEN_HEADS columns of clue numbers
-    left of the slivers stand evenly pitched: that column's number x plus the pitch past the last full column's number, or None."""
-    edge = crop_window.EDGE
-    cut = [w for w in words if w[2] >= x1 - edge and w[0] < x1 - edge and top <= w[1] <= bottom]
-    if len(cut) < crop_window.CUT:
-        return None
-    # The slivers are the boxes that began in the column the edge cut: a box begun further left that runs to the edge is a
-    # line of the column before it, its number glued to its words and a clue's reference run on past the edge
-    # ("13Equipmentmadefrom24", 1943-06-24 x 3875-4269), which would hide that column's numbers from the heads.
-    last = max(w[0] for w in cut)
-    slivers = [w for w in cut if last - w[0] <= INDY_COLUMN_SNAP]
-    if len(slivers) < crop_window.CUT:
-        return None
-    start = min(w[0] for w in slivers)
-    groups = [g for g in indy_starts(words, 0, start - INDY_COLUMN_SNAP, top, bottom) if len(g) >= INDY_COLUMN_MIN]
-    heads = [g[len(g) // 2] for g in groups]
-    if len(heads) < WIDEN_HEADS or any(b - a < 150 for a, b in zip(heads, heads[1:])):
-        return None
-    pitch = sorted(b - a for a, b in zip(heads, heads[1:]))
-    pitch = pitch[len(pitch) // 2]
-    if any(abs((b - a) - pitch) > 0.25 * pitch for a, b in zip(heads, heads[1:])):
-        return None
-    if abs(start - (heads[-1] + pitch)) > 0.25 * pitch:
-        return None  # the slivers are not the next column of the pitch
-    right = heads[-1] + 2 * pitch - INDY_UNDER_GAP
-    # A column the edge cut leaves most of itself past it: a gain under half a pitch is the same window read again.
-    return right if x1 + pitch / 2 <= right <= x1 + pitch else None
-
-
-def unread_numbers(grid, cols):
-    """The light numbers of `grid` (a read grid's rows) no reading of `cols` ({reader: [[(y0, y1,
-    x0, x1, text)] per column]}, columns()) opens a clue line on, nor reads as a clue's number
-    inside one (NEXT_CLUE: two columns' rows read as one line)."""
-    want = {n for n, _ in rg.light_cells(grid)}
-    seen = set()
-    for reading in cols.values():
-        for col in reading:
-            for line in col:
-                text = str(line[4])
-                opening = ALONE_OPENING.match(text)
-                if opening:
-                    seen.update(int(x) for x in re.findall(r"\d+", opening.group(1)))
-                for m in NEXT_CLUE.finditer(text):
-                    number = re.match(r"\d{1,2}", m.group())
-                    if number:
-                        seen.add(int(number.group()))
-    return want - seen
-
-
-#: SOLO_READ: the Gale Times years whose single-reader clues (a light number one reading opens a clue on, no
-#: other: the vote's "no other reading has 'The'") are read alone by the other readers, and the most such numbers
-#: of a page that are (a page whose readers disagree on more is not the whole crop's slip).
-SOLO_YEARS, SOLO_MOST = ("1930", "1949"), 8
 
 
 def solo_on(d):
     """Whether edition folder `d` is a Gale Times page of SOLO_YEARS."""
     return paper_of(d).key == "gale" and SOLO_YEARS[0] <= d.name[:4] <= SOLO_YEARS[1]
-
-
-def solo_numbers(grid, cols):
-    """{reader: the light numbers of `grid` it opens no clue line on that exactly one other reading of `cols`
-    does} for each RapidOCR reader (READERS, no Tesseract model) that has some, when the page has at most
-    SOLO_MOST such numbers (unread_numbers' test, one reader at a time)."""
-    unseen = {w: unread_numbers(grid, {w: cols[w]}) for w in READERS if w in cols}
-    every = {n for u in unseen.values() for n in u}
-    one = {n for n in every if sum(n not in u for u in unseen.values()) == 1}
-    if not one or len(one) > SOLO_MOST:
-        return {}
-    return {w: u & one for w, u in unseen.items() if u & one and w not in ocr_clues.TESS_MODELS}
-
-
-#: A solo number's place inside a row: an optional stray mark or "1", the number, a capital.
-def solo_cut(rapid, numbers):
-    """`rapid` ([[word]]) with each word holding a clue number of `numbers` after other text ("17 He makes the door
-    22 He was engineer") cut there into two words at the character share of the number, the stray mark before it
-    dropped. `rapid` itself when none was cut."""
-    out, cut = [], False
-    for line in rapid:
-        row = []
-        for w in line:
-            text, hit = str(w[4]), None
-            for n in sorted(numbers):
-                for m in re.finditer(rf"(?<!\d)[|!Il1]?{n}(?!\d)\s?(?=[A-Z\"'\u2018\u201c])", text):
-                    if text[:m.start()].strip() and re.search(r"\d\s?[A-Z\"']", text[:m.start()] + text[m.start():m.start() + 4]):
-                        hit = (m, n) if hit is None or m.start() < hit[0].start() else hit
-            if hit is None:
-                row.append(w)
-                continue
-            m, n = hit
-            x = w[0] + (w[2] - w[0]) * m.start() / len(text)
-            row.append((w[0], w[1], x - 1, w[3], text[:m.start()].rstrip()))
-            row.append((x, w[1], w[2], w[3], text[m.start() + m.group().index(str(n)):]))
-            cut = True
-        out.append(row)
-    return out if cut else rapid
-
-
-def _overlap(a, b):
-    """The share of the smaller of boxes `a` and `b` ((x0, y0, x1, y1, ...)) that both cover."""
-    w = min(a[2], b[2]) - max(a[0], b[0])
-    h = min(a[3], b[3]) - max(a[1], b[1])
-    if w <= 0 or h <= 0:
-        return 0.0
-    least = min((a[2] - a[0]) * (a[3] - a[1]), (b[2] - b[0]) * (b[3] - b[1]))
-    return w * h / least if least > 0 else 0.0
 
 
 def tiled_words(img, box, which):
@@ -8019,37 +4575,6 @@ def tiled_words(img, box, which):
             break
         y += ALONE_STEP
     return out
-
-
-#: A clue number read alone ("25"), and how far past its box the line it opens may start.
-CLUE_NUMBER_ALONE, NUMBER_GAP = re.compile(r"\W*(\d{1,2})\W*"), 40
-
-
-def numbers_joined(words):
-    """`words` (x0, y0, x1, y1, text) with each clue number read as a box of its own joined to the
-    line it opens (level with it, starting at most NUMBER_GAP past it), the line's own copy of the
-    number's last figures dropped: RapidOCR read 1961-03-10's 25 down, alone, as "25" over "5 Mock
-    at 'the Rock, going East (4).", which opens no clue 25."""
-    out, used = [], set()
-    for i, n in enumerate(words):
-        bare = CLUE_NUMBER_ALONE.fullmatch(str(n[4]))
-        if not bare or i in used:
-            continue
-        mid = (n[1] + n[3]) / 2
-        beside = [j for j, w in enumerate(words) if j != i and j not in used and w[1] <= mid <= w[3]
-                  and n[0] < w[0] <= n[2] + NUMBER_GAP and not CLUE_NUMBER_ALONE.fullmatch(str(w[4]))]
-        if not beside:
-            continue
-        j = min(beside, key=lambda j: words[j][0])
-        digits, text = bare.group(1), str(words[j][4]).lstrip()
-        for k in range(len(digits), 0, -1):
-            if text.startswith(digits[-k:]) and not text[k:k + 1].isdigit():
-                text = text[k:].lstrip()
-                break
-        w = words[j]
-        out.append((n[0], min(n[1], w[1]), w[2], max(n[3], w[3]), f"{digits} {text}"))
-        used.update((i, j))
-    return out + [w for i, w in enumerate(words) if i not in used]
 
 
 def alone_words(img, wins, foot, which, rapid, lost):
@@ -8084,78 +4609,6 @@ def alone_words(img, wins, foot, which, rapid, lost):
     return [[w] for w in words] if added else rapid
 
 
-#: The narrowest crop (pixels) alone_words reads.
-MIN_TILE = 16
-
-
-def glued_a(line):
-    """`line` with a clue's opening "A" run into the next word parted:
-    "15 Adanger out east" is "15 A danger out east", unless the whole is a
-    misspelling of a commoner word ("Arived"). A word the lexicon lacks
-    (is_word's closed list: "whore", "togo") has no rank, and ranks below
-    every word it has. The lexicon is why this is the archive filer's hook
-    into clue_text.tidy_ocr_clues."""
-    glued = re.match(r"^(\d{1,2}(?:,\s?\d{1,2})*\s+)A([a-z]{3,})\b", line)
-    word = glued and glued.group(2)
-    if glued and is_word(word) and not is_word("a" + word) and not any(
-            (rank(e) or 10 ** 9) < (rank(word) or 10 ** 9) for e in edits("a" + word) if e != word):
-        return f"{glued.group(1)}A {line[glued.end(1) + 1:]}"
-    return line
-
-
-#: A clue's count printed right after its number and run into its first word ("1(9)A small measure", the Gale Times of
-#: June 1933: 1933-06-01 "1(9)A small measure (17(7)Not necessaril"), a stray "(" before the next number allowed.
-_COUNT_FIRST = re.compile(r"(?<![\d(])\(?(\d{1,2})\s?\((\d{1,2}(?:[,-]\s?\d{1,2})*)\)(?=\s*[A-Za-z\"'#.|])")
-#: A heading line ending a clue's stretch of text (the DOWN list's, between two clues).
-_COUNT_FIRST_HEAD = re.compile(r"(?:\n|\s)\s*(?:ACROSS|DOWN)\b[^\n]*\s*\Z")
-#: The least such clues in a column text for it to be a count-first print.
-COUNT_FIRST_MIN = 4
-
-
-def count_first(text):
-    """Column text `text` with each clue's count moved from behind its number to the end of its words ("1(9)A small
-    measure 17(7)Not" -> "1 A small measure (9) 17 Not (7)"), where the text holds COUNT_FIRST_MIN clues printed so
-    (COUNT_FIRST's pages): the list reads as every other, a count closing its clue. Any other text as it was."""
-    marks = list(_COUNT_FIRST.finditer(text))
-    if len(marks) < COUNT_FIRST_MIN:
-        return text
-    out = [text[:marks[0].start()]]
-    for i, m in enumerate(marks):
-        seg = text[m.end():marks[i + 1].start() if i + 1 < len(marks) else len(text)]
-        head = _COUNT_FIRST_HEAD.search(seg)
-        body, rest = (seg[:head.start()], seg[head.start():]) if head else (seg, "")
-        gap = body[len(body.rstrip()):] or " "
-        out.append(f"{m.group(1)} {body.strip()} ({m.group(2)}){gap}{rest}")
-    return "".join(out)
-
-
-def tidy(text, ones=True):
-    """A column text with OCR's commonest slips in the print's shape undone
-    (clue_text.tidy_ocr_clues, the one pipeline every OCR source shares): a
-    brace or square bracket read for a round one, a clue number run into
-    its first word, and a number lost altogether (a line starting a word
-    straight after a line that ended on a count) marked "?", which
-    file_trove_puzzles.match places by the grid alone. A count printed right
-    after its number is moved behind its clue first (count_first)."""
-    return clue_text.tidy_ocr_clues(and_counts(count_first(text)), line_hook=glued_a, ones=ones)
-
-
-#: AND_COUNT (read-time: parse() only): a count the print joins with "and" or "&" ("(3 and 2)", "(5and 2)", "(8,2 and 4)", "(two words,5 and 3)")
-#: is one bracket the clue parse ends the clue at, but a bracket opened fullwidth, broken over two lines or longer than twelve characters
-#: with a word count in front was read as its tail, "and 2)", the clue the figure 2 for a count, so the list stopped "cannot find a clue
-#: number at: ' and (2)'" or the clue was refused for a count that fits no light (the Nation's 1943-49 pages). Written as one round bracket
-#: of figures ("(8,2,4)"), a count the light must fit like any other. A bracket holding anything but figures, an optional word count and "and" between two figures is left as printed.
-AND_COUNT = re.compile(r"[(\uff08]\s*(?:(?:one|two|three|four|five|six|seven|eight|nine|\d{1,2})\s+words?\s*[,.:;-]?\s*)?"
-                       r"(\d{1,2}(?:\s*[,.\-]\s*\d{1,2})*)\s*(?:and|&)\s*(\d{1,2})\s*[)\uff09]", re.IGNORECASE)
-
-
-def and_counts(text):
-    """`text` with each AND_COUNT bracket as one round bracket of its figures ("(8,2,4)")."""
-    def figures(m):
-        return "(" + "".join(m.group(1).split()) + "," + m.group(2) + ")"
-    return AND_COUNT.sub(figures, text)
-
-
 #: {column text: its parse's answer}: the readers' vote asks parse of the same few
 #: column texts once per light (readings_for: 779 lights x 4 readings on a Times
 #: page, 2846 parses of ~30 texts, 108 of the read's 257 CPU seconds), and the
@@ -8184,26 +4637,6 @@ def parse(text, ones=True):
         for _ in range(held[1]):
             clue_text.linked_missed(True)
     return copy.deepcopy(held[0])
-
-
-#: A count with no words before it, first in a list ("ACROSS" then "4)": the tail of a clue whose words lie in the
-#: column before, cut off here), which counts_mended reads as "(?)", a clue's unread count: nothing precedes it to
-#: close, so the list stopped "cannot find a clue number at: '(?) 10 Alternative'" (Gale Sunday Times 1980-11-16, read
-#: ok with 19 clues when the count was dropped). Dropped from the head of a list; the clues after it parse as before.
-ORPHAN_COUNT_HEAD = re.compile(r"\A\s*\(\?\)[ \t]*\n?")
-
-
-def parse_text(text, ones=True):
-    """parse() made afresh."""
-    secs = ftp.sections(tidy(text, ones))
-    if secs is None:
-        return None, "no ACROSS and DOWN lists under the grid"
-    parsed = {}
-    for direction, t in secs.items():
-        parsed[direction], why = ftp.clues(ORPHAN_COUNT_HEAD.sub("", t, count=1), see=ones, tails=ones)
-        if why:
-            return None, f"{direction} clues do not parse: {why}"
-    return clue_repair.split_run_on(parsed)[0], None
 
 
 def reads_mended(text):
@@ -8240,95 +4673,6 @@ def led_list(text, others, g, ones=False):
     return parsed, laid, why
 
 
-#: LOST_WHY (record only: no clue, light or file moves): a light left blank "no reading laid a clue on it" carries, on the
-#: verdict as `lostWhy`, what each reading held for it: the entry it parsed for that number and direction (opening words,
-#: count) with why it was not laid (the count is not the light's, the whole list refused by ftp.match with its message,
-#: else voted out), or, where it parsed none under that direction, the entry it parsed for the number under the other
-#: direction's heading, else the raw line opening on that number ("(list not tried)" when no list was led by that reading,
-#: so its line was only found in its text, never parsed), else "no line". Each reading's note is
-#: cut at LOST_WHY_CHARS and at most LOST_WHY_LIGHTS lights are noted, a ledger being copied over a slow link.
-LOST_WHY_REASON = "no reading laid a clue on it"
-LOST_WHY_LIGHTS = 6
-LOST_WHY_CHARS = 80
-LOST_WHY_WORDS = 3
-OTHER_WAY = {"across": "down", "down": "across"}
-
-
-def lost_seen(tried):
-    """{reading: ({(number, direction): (opening words, [counts])}, refusal)} of the lists led_list tried (the `tried`
-    tuples of _read_page), as parsed and laid: `refusal` is ftp.match's message for the whole list, None when it lay.
-    Taken when the lists are tried, before later steps edit them. Nothing is parsed or matched again."""
-    out = {}
-    for t in tried:
-        reading, parsed, refusal = t[4][0], t[5], t[7]
-        found = {}
-        for direction in ("across", "down"):
-            for clue in (parsed or {}).get(direction) or ():
-                words = " ".join(str(clue.get("text") or "").split()[:LOST_WHY_WORDS])[:24]
-                counts = sorted(str(e) for e in clue.get("enums") or ())
-                for number in (clue.get("tokens") or [()])[0]:
-                    found.setdefault((number, direction), (words, counts))
-        out.setdefault(reading, (found, str(refusal) if refusal else None))
-    return out
-
-
-def lost_line(text, number, way, both):
-    """What the raw column `text` holds for a light none of its parsed entries names: the line opening on `number`
-    (a number on two lights opens two lines, the across list's first), else "no line"; "line?" when only one line
-    opens on a number two lights bear, as it may be the other light's."""
-    opens = [ln.strip() for ln in str(text or "").splitlines() if re.match(rf"\s*{number}(?!\d)", ln)]
-    if not opens:
-        return "no line"
-    pick = opens[1] if both and way == "down" and len(opens) > 1 else opens[0]
-    return f'line{"?" if both and len(opens) == 1 else ""} "{pick[:30]}"'
-
-
-def lost_why(blank, lengths, seen, read):
-    """{light: {reading: note}} for the lights of `blank` left "no reading laid a clue on it": `seen` is lost_seen's,
-    `read` {reading: its text}, `lengths` {light: cells}. At most LOST_WHY_LIGHTS lights, each note LOST_WHY_CHARS
-    characters. Empty when nothing is blank so."""
-    out = {}
-    for lid in sorted(blank, key=lambda k: (int(k.split("-")[0]), k)):
-        if len(out) >= LOST_WHY_LIGHTS:
-            break
-        if not str(blank[lid]).startswith(LOST_WHY_REASON):
-            continue
-        number, way = int(lid.split("-")[0]), lid.split("-")[1]
-        both = f"{number}-across" in lengths and f"{number}-down" in lengths
-        notes = {}
-        for reading, text in read.items():
-            tried = reading in seen
-            found, refusal = seen.get(reading, ({}, None))
-            entry = found.get((number, way))
-            if entry is None and (number, OTHER_WAY[way]) in found:
-                # LOST_WHY_OTHER: the reading's list holds the number under the other direction's heading (a clue of the
-                # other list, or this one's list cut short by a heading read in its words), so none is parsed for this light.
-                words, counts = found[(number, OTHER_WAY[way])]
-                note = f'{OTHER_WAY[way]}-list "{words}" ({"/".join(counts) if counts else "no count"})'
-                note += " (both lights)" if both else " (only this one)"
-            elif entry is None:
-                note = lost_line(text, number, way, both)
-                if not tried:
-                    note += " (list not tried)"  # no list led by this reading: its line was never parsed, only found in its text
-            else:
-                words, counts = entry
-                note = f'"{words}" ({"/".join(counts)})' if counts else f'"{words}" (no count)'
-                differs = False
-                try:
-                    differs = bool(counts) and lengths.get(lid) not in {ftp.count(e) for e in counts}
-                except Exception:
-                    pass
-                if differs:
-                    note += f" vs {lengths.get(lid)}"
-                if refusal:
-                    note += "; refused: " + (refusal[len(lid) + 1:].strip() if refusal.startswith(lid) else refusal)
-                elif not differs:
-                    note += "; voted out"
-            notes[reading] = note[:LOST_WHY_CHARS]
-        out[lid] = notes
-    return out
-
-
 #: LOST_TEXT (record only, local disk): a page read with a light left blank "no reading laid a clue on it" keeps, in
 #: ~/.cache/archive_org_crops/lost_text/<edition>_<number>.json.gz, each reading's column text, each list led_list tried
 #: (its readings, whether it lay, ftp.match's refusal, the clues it parsed as [numbers, counts, opening words]) and what the
@@ -8336,28 +4680,7 @@ def lost_why(blank, lengths, seen, read):
 #: and "the line is in the text but no list holds it" cannot be settled without it. Bounded: each text is cut at
 #: LOST_TEXT_CHARS, a refusal at LOST_TEXT_REFUSAL, and the folder keeps its LOST_TEXT_FILES newest files. Never raises.
 LOST_TEXT_DIR = "lost_text"
-LOST_TEXT_CHARS = 8000
-LOST_TEXT_REFUSAL = 300
 LOST_TEXT_FILES = 3000
-LOST_TEXT_WORDS = 40
-
-
-def lost_text_record(read, tried, verdict, blank, lengths, alt):
-    """The record lost_text_save keeps for one window's read: `read` {reading: column text}, `tried` _read_page's lists,
-    `verdict`, `blank` {light: why}, `lengths` {light: cells}, `alt` the window."""
-    lists = []
-    for t in tried:
-        parsed = t[5] or {}
-        lists.append({
-            "order": list(t[4]), "laid": t[6] is not None, "refusal": str(t[7])[:LOST_TEXT_REFUSAL] if t[7] else None,
-            "parsed": {way: [[sorted(n for tok in (c.get("tokens") or ()) for n in tok), sorted(str(e) for e in c.get("enums") or ()),
-                              str(c.get("text") or "")[:LOST_TEXT_WORDS]] for c in parsed.get(way) or ()]
-                       for way in ("across", "down")}})
-    return {"alt": str(alt), "window": verdict.get("window"), "readings": verdict.get("readings"), "grid": verdict.get("grid"),
-            "texts": {k: v[:LOST_TEXT_CHARS] for k, v in read.items()}, "tried": lists,
-            "unparsed": {k: str(v)[:LOST_TEXT_REFUSAL] for k, v in (verdict.get("unparsed") or {}).items()},
-            "blank": {lid: str(why)[:LOST_TEXT_REFUSAL] for lid, why in blank.items()},
-            "lengths": {lid: lengths.get(lid) for lid in blank}}
 
 
 def lost_text_save(key, record, root=None):
@@ -8422,10 +4745,6 @@ def loose_lists(tried, texts):
     return lists, mended
 
 
-#: A word of up to four lower-case letters read at a row's start, left of a clue's number ("ook 1 Understood
-#: I'm parking": the edge of the print beside the 2005-06 FT's clue columns, read at the crop's left edge, joined
-#: to the row and the list stopped "cannot find a clue number"): dropped by merge_rows. Nothing precedes a clue's number.
-SPECK_HEAD, CLUE_OPENS = re.compile(r"[a-z]{1,4}"), re.compile(r"\d{1,2}\s+[A-Za-z\"']")
 #: The same, a piece of the neighbouring print up to two short words with their marks ("ter of 17 Help raised for
 #: people", "Short, 2 Muck from isle over river": the 2008-01-19 Gale FT's Saturday page, the chess column's words
 #: read in the gutter left of its DOWN clues): the number was hidden, its clue stood laid on no light ("down clue []
@@ -8434,43 +4753,11 @@ SPECK_GAP = 20
 SPECK_WORDS = re.compile(r"[A-Za-z]{1,6}[.,?!;:-]?(?:\s[A-Za-z]{1,4}[.,?!]?)?")
 
 
-def bridged_split(row):
-    """[pieces] of `row` (merge_rows' pieces, (y0, y1, x0, x1, text)) as one list, or split into the printed rows it
-    bridged: a row's band grows with each piece, so a tall box (or one on the band's edge) draws the line above or below
-    into it ("10 Pancake, (8) perhaps, put into": the (8) ends the clue above). Two pieces of one printed row never
-    share more than half the narrower one's width, so a row holding such a pair is split: each piece joins the piece
-    nearest to its left that holds the other's middle in its band, the rest start rows."""
-    def clash(a, b):
-        return min(a[3], b[3]) - max(a[2], b[2]) > 0.5 * min(a[3] - a[2], b[3] - b[2])
-    if not any(clash(a, b) for i, a in enumerate(row) for b in row[i + 1:]):
-        return [row]
-    head = list(range(len(row)))
-
-    def root(i):
-        while head[i] != i:
-            i = head[i]
-        return i
-    for j, p in enumerate(row):
-        near = None
-        for i, q in enumerate(row):
-            if q[2] < p[2] and q[3] - p[2] <= 0.5 * (p[3] - p[2]) and (
-                    q[0] <= (p[0] + p[1]) / 2 <= q[1] or p[0] <= (q[0] + q[1]) / 2 <= p[1]) \
-                    and (near is None or abs(p[2] - q[3]) < near[0]):
-                near = (abs(p[2] - q[3]), i)
-        if near:
-            head[root(j)] = root(near[1])
-    parts = {}
-    for i, p in enumerate(row):
-        parts.setdefault(root(i), []).append(p)
-    return sorted(parts.values(), key=lambda r: sum(p[0] + p[1] for p in r) / len(r)) if len(parts) > 1 else [row]
-
-
 #: NUMBER_LEVEL (merge_rows, any paper; times-940, 1933-02-10, "23" at y 3163-3181 between "but not eggs." (3148-3172) and "As if in a
 #: word." (3161-3187)): a clue number the recogniser boxed apart stands level with the line it opens, and its middle (3172) fell on the
 #: edge of the line above's band, so merge_rows joined it to that row: 20 down read "Broadcasts may 23 but not eggs." and 23 down lost its
 #: number and ran into 24's. A bare number's rows are the nearest-by-middle line's that starts right of it within a line's height.
 NUMBER_LEVEL = True
-LEVEL_NUMBER = re.compile(r"\W*\d{1,2}\W*")
 
 
 def number_levelled(col):
@@ -8539,65 +4826,6 @@ def merge_rows(col):
         out.append((min(l[0] for l in r), max(l[1] for l in r), r[0][2], max(l[3] for l in r),
                     NOTICE if any(t == NOTICE for t in texts) else " ".join(texts)))
     return out
-
-
-#: PRINTED_HEADING (quarter_reading_order, quarter_headless_order): a line is the print's ACROSS or DOWN heading only when it is not lower
-#: case and not single letters spaced apart. The last word of a clue's wrapped line ("... ment about 28 / down", "... 26 / across": 1933-07-14, 171 such
-#: lines in 506 Telegraph pages, every one lower case, none set off by white space) and a few spaced grid letters ("A R E S S",
-#: the fuzzy reading of ACROSS) were taken for headings, so a page whose DOWN heading the window cut away (the headless window)
-#: was never put back in print order: its second column's ACROSS clues stood in the DOWN list, "6" after "36" ran on into 36.
-PRINTED_HEADING = True
-
-
-def printed_heading(text):
-    """"ACROSS" or "DOWN" for a column line that is the list's heading as the print sets it (clue_text.heading_of, not lower
-    case ("down" ending a clue's line) and not single letters spaced apart ("A R E S S")); else None."""
-    word = text.strip()
-    if PRINTED_HEADING and (not word or word.islower() or (len(word.split()) > 1 and all(len(w) == 1 for w in word.split()))):
-        return None
-    return clue_text.heading_of(word)
-
-
-def quarter_lead(line):
-    """The clue number a column line (columns()'s) opens with, else None."""
-    m = re.match(r"[\s\[|]*(\d{1,2})(?=$|[^\d)\],.])", line[4])
-    return int(m.group(1)) if m else None
-
-
-#: QUARTER_MISREAD: one number of a column's part that falls out of the list's order ("14 Material" read "4 Material" between 13
-#: and 22) refused the whole band order, and the second column's ACROSS clues were parsed under DOWN (1931-12-18 No 1939). Of
-#: QUARTER_MISREAD_LEAST numbers or more, one may be out (in hung_fill's read alone, HUNG_QUARTERS).
-QUARTER_MISREAD_LEAST = 5
-
-
-def quarter_rising(nums):
-    """`nums` if they never fall; less the one number whose leaving makes them so (QUARTER_MISREAD); else None."""
-    def rises(seq):
-        return not any(b < a for a, b in zip(seq, seq[1:]))
-    if rises(nums):
-        return nums
-    if HUNG_QUARTERS.get() and len(nums) >= QUARTER_MISREAD_LEAST:
-        for i in range(len(nums)):
-            rest = nums[:i] + nums[i + 1:]
-            if rises(rest):
-                return rest
-    return None
-
-
-def quarter_bands_rise(over0, under0, over1, under1):
-    """Whether the clue numbers of a first-two-columns band layout (the ACROSS lists' ends over a cut, the DOWN list's start under it:
-    `over0`/`under0` the first column's, `over1`/`under1` the second's) rise as the two lists do: each part rising, the first column's
-    ACROSS carried on at the top of the second, the DOWN list starting again under the cut and carried on below it."""
-    over0, under0 = quarter_rising(over0), quarter_rising(under0)
-    return bool(over0 and under0 and over1 and under1) and under0[0] < over0[-1] and under1[0] > under0[-1] \
-        and over1[0] > over0[-1]
-
-
-def quarter_descents(cols):
-    """How many times the clue numbers of `cols` read in order fall by 4 or more (a list restarting): a page printed ACROSS then DOWN
-    falls once; a page whose lists are mixed, more."""
-    seq = [n for c in cols for n in map(quarter_lead, c) if n is not None]
-    return sum(1 for a, b in zip(seq, seq[1:]) if a - b >= 4)
 
 
 #: QUARTER_FIRST_DOWN (quarter_reading_order): the DOWN heading stands in the FIRST column, over lines that begin the DOWN list, and the
@@ -8769,387 +4997,11 @@ def finder_columns(cols):
 LOOSE_SHARE = 0.8
 
 
-#: Two clues read as one: a count, or a clue's number and capital, inside the
-#: text. Never laid by position, where the count that ends it proves nothing.
-RUN_ON = re.compile(r"\(\s*\d|[?!.,;)]\s+\d{1,2}\s+[A-Z]")
-
-
-LOOSE_UNCOUNTED = True
-#: ONE_MISFIT (lay_loose): a numberless run as long as its free lights, every count fitting its light but one, lays the
-#: fitting clues and leaves the misfit's light blank (the run laid nothing before: one misread or misprinted count
-#: blocked it whole).
-ONE_MISFIT = True
-
-
-#: LINKED_RUNS (lay_loose): a numberless run of clues with more free lights than clues, where the clues' counts fill the
-#: free lights in order, a clue taking one light or several neighbouring ones (a linked clue whose "1, 5" lost its
-#: comma and read as no number: 1947-11-22's "1 5 Did it indicate ... (9, 5)" over 1 and 5 across, 9 + 5 letters).
-LINKED_RUNS = True
-
-
-def linked_runs(clues, candidates, lights, way):
-    """[[light numbers] each clue takes] when the clues (each with counts) fill one candidate list of free lights
-    exactly, in order, one way only, with at least one clue taking two or more lights; else None."""
-    for free in candidates:
-        if not free or len(free) <= len(clues) or not all(c["enums"] for c in clues):
-            continue
-        size = [len(lights[(n, way)]) for n in free]
-
-        # ways(j, at): how many ways (counted to 2, "several") clues j.. fill free[at:] exactly; each (j, at) is solved once,
-        # so the search is clues x lights deep, not the compositions of the lights (a page of many numberless clues
-        # over many free lights ran for an hour as a bare recursion).
-        memo = {}
-
-        def ways(j, at):
-            if j == len(clues):
-                return int(at == len(free))
-            if (j, at) not in memo:
-                total = 0
-                for r in range(1, len(free) - at - (len(clues) - j - 1) + 1):
-                    cells = sum(size[at:at + r])
-                    if any(ftp.count(e) == cells for e in clues[j]["enums"]):
-                        total = min(2, total + ways(j + 1, at + r))
-                        if total > 1:
-                            break
-                memo[(j, at)] = total
-            return memo[(j, at)]
-
-        if ways(0, 0) == 1:
-            at, taken_runs = 0, []
-            for j in range(len(clues)):
-                for r in range(1, len(free) - at - (len(clues) - j - 1) + 1):
-                    cells = sum(size[at:at + r])
-                    if any(ftp.count(e) == cells for e in clues[j]["enums"]) and ways(j + 1, at + r):
-                        taken_runs.append(free[at:at + r])
-                        at += r
-                        break
-            return taken_runs
-    return None
-
-
-def linked_tail_numbers(text, tails):
-    """`text` of a linked clue without the clue numbers of its tail lights `tails` that open it ("14 Alfred's company
-    ..." over lights 12 and 14: the 14 is the print's number for the run's second light), in order, each once."""
-    rest = text
-    for n in tails:
-        m = re.match(rf"\s*{n}\s+(?=\S)", rest)
-        if m:
-            rest = rest[m.end():]
-    return rest
-
-
 #: GAPPED_ALIGN is on only inside _read_page's retry (see there).
 GAPPED_NOW = [False]
 
 
-def gapped_align(enums, lengths):
-    """The indices into `lengths` (light lengths, in list order) that clues with count readings `enums` (one list per
-    clue, in list order) take, when exactly one order-keeping choice of that many lights gives each clue a light one of
-    its counts fills; else None (no choice, or several: the counts alone do not say which light a clue is)."""
-    k, m = len(enums), len(lengths)
-    if not k or m <= k or any(not e for e in enums):
-        return None
-    ok = [[any(ftp.count(e) == lengths[i] for e in enums[j]) for i in range(m)] for j in range(k)]
-    # ways[j][i]: choices that lay clues j.. on lights i.. (clue j on a light >= i)
-    ways = [[0] * (m + 1) for _ in range(k + 1)]
-    for i in range(m + 1):
-        ways[k][i] = 1
-    for j in range(k - 1, -1, -1):
-        for i in range(m - 1, -1, -1):
-            ways[j][i] = ways[j][i + 1] + (ways[j + 1][i + 1] if ok[j][i] else 0)
-    if ways[0][0] != 1:
-        return None
-    pick, i = [], 0
-    for j in range(k):
-        while not (ok[j][i] and ways[j + 1][i + 1]):
-            i += 1
-        pick.append(i)
-        i += 1
-    return pick
-
-
-def misfit_duplicate(clue, laid_clues):
-    """MISFIT_DUPLICATE: whether a misfit clue (its number names no free light its count fills) only repeats a clue this list
-    already laid by its number: its words (letters and digits, six at least) lie inside a laid clue's or a laid clue's inside
-    its. Such a repeat is the same print read twice (a misread number beside the true one); taking a free light by count alone
-    would put one clue on two lights and blank both ("the same clue as N-down"), so it stays unlaid, as before MISFIT_ALONE."""
-    from fetch_puzzle import clue_words
-    mine = clue_words(clue["text"])
-    if len(mine) < ORDER_PLACED_MIN:
-        return False
-    for other in laid_clues:
-        words = clue_words(other["text"])
-        if len(words) >= ORDER_PLACED_MIN and (mine in words or words in mine):
-            return True
-    return False
-
-
-def loose_repeat(lid, value, loose):
-    """LOOSE_REPEAT: whether a clue another reading placed by count (a numberless or misfit clue) on the free light `lid`
-    only repeats a clue an earlier reading already laid on another light of the same direction (MISFIT_DUPLICATE across
-    readings: lay_loose checks one list's own clues, the merge sees them all). One print read twice would stand on two lights
-    and one_light_each would blank both ("the same clue as N-down"); the repeat stays unlaid, its light left to the readers."""
-    way = lid.split("-")[1]
-    return misfit_duplicate({"text": value[0]}, [{"text": v[0]} for k, v in loose.items()
-                                                   if k != lid and k.split("-")[1] == way and v[0]])
-
-
-def lay_loose(parsed, grid, taken=None, plain=False, fits_alone=False, gapped=False):
-    """({light: (text, enumeration, group)}, [clues not laid]): each clue laid
-    alone on the light its number names in its list's direction, when its
-    number reads one way that names a light not yet taken and one of its
-    count readings fills that light; a linked clue on the lights its numbers
-    name, when one count fills them all. "See" clues are not laid.
-    With `taken` (the lights every reading laid by number), clues whose
-    numbers were lost or misread also take the lights their laid neighbours
-    leave between them, one each in order: the lights outside `taken`, or
-    failing that every light this reading left free, when there are as many
-    lights as clues and each count fills its light."""
-    parsed = ftp.split_shared(parsed)  # a second head on one number is the light's alsoLeads (ftp.shared_clues)
-    lights = rg.light_cells(grid)
-    length = {f"{n}-{d}": len(c) for (n, d), c in lights.items()}
-    pointers = ftp.pointer_lights(parsed)
-    out, bad = {}, []
-    for direction in ("across", "down"):
-        at = {}  # the clue's place in its list -> the light number it took
-        misfit = set()  # MISFIT_ALONE: clues whose number names no free light, or none their count fills
-        for k, clue in enumerate(parsed[direction]):
-            if len(clue["tokens"]) > 1 and clue["see"] is None:
-                # A linked clue ("9 & 12"): each number names one free light
-                # in the list's direction, and one count fills them all.
-                # The tails read "See 9", as the paper's own files have it.
-                # A tail the list's direction does not number is the other
-                # direction's light, as ftp.match takes it ("26, 30 Women
-                # who might get hung up" over 26 down and 30 across, its
-                # across list's "30 See 26": Gale 1966-12-24, 1964-11-24).
-                other = "down" if direction == "across" else "across"
-                names = []
-                ways = clue.get("ways") or []
-                for t, tok in enumerate(clue["tokens"]):
-                    # LABEL_WAY: a direction word after a later number ("16, 4 Across") names that number's light, so a
-                    # number both directions carry is not taken for the list's own direction.
-                    way = ways[t] if t and t < len(ways) else None
-                    if way and way != direction:
-                        ns = [(n, way) for n in tok if (n, way) in lights and f"{n}-{way}" not in out]
-                        names.append(ns)
-                        continue
-                    ns = [(n, direction) for n in tok if (n, direction) in lights and f"{n}-{direction}" not in out]
-                    if t and not ns and not any((n, direction) in lights for n in tok):
-                        ns = [(n, other) for n in tok if (n, other) in lights and f"{n}-{other}" not in out]
-                    names.append(ns)
-                ids = [f"{ns[0][0]}-{ns[0][1]}" for ns in names if len(ns) == 1]
-                cells = sum(len(lights[(int(i.split("-")[0]), i.split("-")[1])]) for i in ids)
-                fits = [e for e in clue["enums"] if ftp.count(e) == cells]
-                if len(ids) == len(names) == len(set(ids)) and len(fits) == 1 \
-                        and not ftp.misread_head(ids, clue["enums"], length, parsed, pointers):
-                    out[ids[0]] = (clue["text"], fits[0], ids)
-                    for tail in ids[1:]:
-                        out[tail] = (f"See {ids[0].split('-')[0]}", None, None)
-                    at[k] = int(ids[0].split("-")[0])
-                else:
-                    bad.append(f"{direction} {[sorted(t) for t in clue['tokens']]}")
-                continue
-            names = [n for n in clue["tokens"][0]
-                     if (n, direction) in lights and f"{n}-{direction}" not in out]
-            if len(clue["tokens"]) != 1 or clue["see"] is not None or len(names) != 1:
-                bad.append(f"{direction} {sorted(clue['tokens'][0])}")
-                if len(clue["tokens"]) == 1 and clue["see"] is None and clue["tokens"][0] and not names:
-                    misfit.add(k)
-                continue
-            lid = f"{names[0]}-{direction}"
-            fits = [e for e in clue["enums"] if ftp.count(e) == len(lights[(names[0], direction)])]
-            if plain and len(fits) != 1 and not RUN_ON.search(clue["text"]):
-                # A print with no counts (PLAIN_LAID): the number the grid's light carries is the clue's,
-                # whatever digit the OCR read after it ("17 7 In depressions"), laid with no count.
-                out[lid] = (clue["text"], None, None)
-                at[k] = names[0]
-                continue
-            if len(fits) != 1:
-                bad.append(lid)
-                if not fits:
-                    misfit.add(k)
-                continue
-            out[lid] = (clue["text"], fits[0], None)
-            at[k] = names[0]
-        # Clues whose numbers were lost or misread ("Made to smile ... (6)"
-        # or "74 Made ..." between 1 and 9, or after the list's last laid
-        # clue) take the lights their laid neighbours in the list leave free
-        # between them, in order, when there are as many of each and every
-        # count fills its light.
-        clues = parsed[direction]
-        if taken is None:
-            continue
-        laid_at = sorted(at)
-        for lo_k, hi_k in zip([-1] + laid_at, laid_at + [len(clues)]):
-            between = list(range(lo_k + 1, hi_k))
-            if not between or any(len(clues[j]["tokens"]) != 1 or clues[j]["see"] is not None
-                                  or RUN_ON.search(clues[j]["text"]) for j in between):
-                continue
-            lo = at[lo_k] if lo_k >= 0 else 0
-            hi = at[hi_k] if hi_k < len(clues) else math.inf
-            # The lights no reading laid by number, else every light this
-            # reading left free: one clue a light either way.
-            free = [sorted(n for (n, d) in lights if d == direction and lo < n < hi
-                           and f"{n}-{d}" not in out and (f"{n}-{d}" not in taken or every))
-                    for every in (False, True)]
-            free = next((f for f in free if len(f) == len(between)), None)
-            if free is None and LOOSE_UNCOUNTED and not plain:
-                # LOOSE_UNCOUNTED: in a print whose clues end in counts, a line with no count (a stray figure, a price
-                # under the list: 2003-08-25's "2.53" after the last across clue) is no clue; the counted clues alone
-                # are laid when they are as many as the free lights (each count still has to fill its light).
-                between = [j for j in between if clues[j]["enums"]]
-                free = next((f for f in [sorted(n for (n, d) in lights if d == direction and lo < n < hi
-                                                and f"{n}-{d}" not in out and (f"{n}-{d}" not in taken or every))
-                                         for every in (False, True)] if f and len(f) == len(between)), None)
-            runs = None
-            if free is None and LINKED_RUNS and not plain:
-                runs = linked_runs([clues[j] for j in between],
-                                   [sorted(n for (n, d) in lights if d == direction and lo < n < hi
-                                           and f"{n}-{d}" not in out and (f"{n}-{d}" not in taken or every))
-                                    for every in (False, True)], lights, direction)
-            if runs:
-                # LINKED_RUNS: a numberless run with more free lights than clues, one clue's count the length of
-                # two or more neighbouring free lights: its head is the first of them, the rest read "See <head>".
-                for j, ns in zip(between, runs):
-                    cells = sum(len(lights[(n, direction)]) for n in ns)
-                    fit = [e for e in clues[j]["enums"] if ftp.count(e) == cells]
-                    ids = [f"{n}-{direction}" for n in ns]
-                    if len(ns) == 1:
-                        out[ids[0]] = (clues[j]["text"], fit[0], None)
-                    else:
-                        # LINKED_TAIL_NUMBERS: "12 14 Alfred's company ..." read its head's number as the clue's and kept
-                        # the tail's ("14") as the first word: the numbers that name the run's own tail lights, opening
-                        # the text, are the print's clue numbers, not words.
-                        text = linked_tail_numbers(clues[j]["text"], ns[1:])
-                        out[ids[0]] = (text, fit[0], ids)
-                        for tail in ids[1:]:
-                            out[tail] = (f"See {ns[0]}", None, None)
-                continue
-            if free is None and gapped and not plain:
-                # GAPPED_ALIGN: more free lights than numberless clues (a clue lost whole between two laid
-                # neighbours): the clues take the free lights in order when exactly one order-keeping choice of
-                # lights gives every clue a light its count fills (gapped_align); more than one is no answer.
-                for every in (False, True):
-                    cand = sorted(n for (n, d) in lights if d == direction and lo < n < hi
-                                  and f"{n}-{d}" not in out and (f"{n}-{d}" not in taken or every))
-                    pick = gapped_align([clues[j]["enums"] for j in between], [len(lights[(n, direction)]) for n in cand])
-                    if pick:
-                        for j, i in zip(between, pick):
-                            n = cand[i]
-                            out[f"{n}-{direction}"] = (clues[j]["text"], next(e for e in clues[j]["enums"] if ftp.count(e) == len(lights[(n, direction)])), None)
-                        break
-                continue
-            if free is None:
-                continue
-            fits = [[e for e in clues[j]["enums"] if ftp.count(e) == len(lights[(n, direction)])]
-                    for j, n in zip(between, free)]
-            if plain:
-                # PLAIN_BETWEEN: a print with no counts has none to fit, so each clue whose number was lost takes
-                # the light its place in the list gives it, with no count.
-                fits = [f if len(f) == 1 else [None] for f in fits]
-            if all(len(f) == 1 for f in fits):
-                for j, n, f in zip(between, free, fits):
-                    out[f"{n}-{direction}"] = (clues[j]["text"], f[0], None)
-            elif ONE_MISFIT and not plain and len(between) >= 4 and sum(not f for f in fits) == 1 \
-                    and all(len(f) == 1 for f in fits if f):
-                for j, n, f in zip(between, free, fits):
-                    if f:
-                        out[f"{n}-{direction}"] = (clues[j]["text"], f[0], None)
-        if fits_alone:
-            # NUMBERLESS_FIT: a clue still numberless (its number lost, so no neighbour pair holds it in order) takes
-            # the one free light its count fills when no other free light in the direction has that length and no
-            # other numberless clue wants it: a clue's own words only (a capital opens them; a tail begins lower case).
-            # MISFIT_ALONE: a clue whose number names no free light its count fills (the number misread: "24" read "14", a
-            # duplicate of the clue that does fit, or the light's length off) is read as numberless: its count alone chooses.
-            free = [n for (n, d) in sorted(lights) if d == direction and f"{n}-{d}" not in out and f"{n}-{d}" not in taken]
-            wants = []
-            for j, clue in enumerate(clues):
-                if j in at or len(clue["tokens"]) != 1 or (clue["tokens"][0] and j not in misfit) or clue["see"] is not None \
-                        or RUN_ON.search(clue["text"]) or not clue["text"][:1].isupper():
-                    continue
-                if j in misfit and misfit_duplicate(clue, [clues[k] for k in at]):
-                    continue
-                cand = [(n, e) for n in free for e in clue["enums"] if ftp.count(e) == len(lights[(n, direction)])]
-                # RUN_ON_MISFIT: a clue whose own number names a light still free that its count does not fill, and whose
-                # count fills a light no clue of the list is numbered for, is no clue to lay there: the list lost its own
-                # count and the next clue's number, and read the two as one ("3 Appropriate Eastern garment" + "Bung
-                # rudely loosened ... (8)" laid on 4-down by its count: independent-2207). Both lights stay for the other
-                # readings; the write gate refuses the glued text laid anyway (puzzle_integrity.check_new_interleaved).
-                named = {n for c in clues for t in c["tokens"] for n in t}
-                if j in misfit and any((n, direction) in lights and f"{n}-{direction}" not in out for n in clue["tokens"][0]) \
-                        and cand and all(n not in named for n, _ in cand):
-                    continue
-                if len({n for n, _ in cand}) == 1 and sum(len(lights[(m, direction)]) == len(lights[(cand[0][0], direction)])
-                                                          for m in free) == 1 and len(cand) == 1:
-                    wants.append((j, cand[0][0], cand[0][1]))
-            if len({n for _, n, _ in wants}) == len(wants):
-                for j, n, e in wants:
-                    out[f"{n}-{direction}"] = (clues[j]["text"], e, None)
-    return out, bad
-
-
-#: ORDER_PLACED: the shortest clue words (letters and digits) two texts must share, one inside the other, to be the same clue.
-ORDER_PLACED_MIN = 6
-
-
-def order_placed(read, laid, fits, parse):
-    """The lights one_light_each may keep, besides `fits`: for each clue laid on two or more lights of one direction, the one
-    light the readings' own order puts it on. A list prints its clues in number order, so a reading that holds the clue's words
-    under a misread number ("1" for "7") still has it between its neighbours' numbers: the lights of the duplicate group
-    strictly between the nearest numbered clue before it and the nearest after it in that reading. When every reading
-    holding the words (two at least) names the same one light that way, and none a second, that light keeps the clue and the
-    others are filed blank as before. A group `fits` already settles is left to it."""
-    from fetch_puzzle import clue_words, duplicated_clues
-    entries = [{"number": int(lid.split("-")[0]), "direction": lid.split("-")[1], "clue": {"text": t}}
-               for lid, (t, _, _) in laid.items() if t]
-    placed = set()
-    for ids in duplicated_clues(entries, one_list=True):
-        if any(lid in fits for lid in ids):
-            continue
-        direction = ids[0].split("-")[1]
-        words = clue_words(laid[ids[0]][0])
-        if len(words) < ORDER_PLACED_MIN:
-            continue
-        votes = {}
-        for name, t in read.items():
-            parsed = parse(t)[0] if t.strip() else None
-            lst = (parsed or {}).get(direction) or []
-            for k, c in enumerate(lst):
-                mine = clue_words(c["text"])
-                if len(mine) < ORDER_PLACED_MIN or not (mine in words or words in mine):
-                    continue
-                def number(j):
-                    toks = lst[j]["tokens"]
-                    return next(iter(toks[0])) if len(toks) == 1 and len(toks[0]) == 1 and lst[j]["see"] is None else None
-                lo = next((number(j) for j in range(k - 1, -1, -1) if number(j) is not None), None)
-                hi = next((number(j) for j in range(k + 1, len(lst)) if number(j) is not None), None)
-                if lo is None or hi is None:
-                    break
-                inside = [lid for lid in ids if lo < int(lid.split("-")[0]) < hi]
-                if len(inside) == 1:
-                    votes.setdefault(inside[0], set()).add(name)
-                break
-        if len(votes) == 1:
-            lid, who = next(iter(votes.items()))
-            if len(who) >= 2:
-                placed.add(lid)
-    return placed
-
-
 # ------------------------------------------------------------ the puzzle
-
-def count_closed_text(text, enum, cells, count_from, others):
-    """`text` cut where its own count closes it (mend_run_on_clues.closed_range: the one count that fills the light, or a
-    count never read with capital words ending the text), the same text when nothing follows the count or the cut is
-    not clear; a line end's half word before the whole word goes too (whole_words). Any paper; the filed files are
-    mended by the same rules."""
-    import mend_run_on_clues as mend
-    text = mend.whole_words(text)[0] if text else text
-    try:
-        got = mend.closed_range(text or "", str(enum) if enum else None, cells, count_from, others)
-    except mend.Refused:
-        return text
-    return mend.cutter(got[0])(text)[0] if got else text
 
 
 def text_counted(text, enum, cells):
@@ -9436,128 +5288,6 @@ FOOTER_READ = "footerRead"
 #: crossword puzzle in this series, together with the solution of puzzle No. 2,826, will appear in The Times
 #: to-morrow." 10-29: the cached whole-page reads of 1936-39 hold it (1938: 141 of 300 pages), none of 1940-59.
 FOOTER_YEARS = ("1935", "1939")
-#: A footer line: "... crossword puzzle in this series" (as read: "puzzle in his seris"), with "thousand" or
-#: "hundred" of its spelt number in it (FOOTER_SPELT).
-FOOTER_LINE = re.compile(r"\bser[il1]e?s\b|\bin\s*t?h?[il1]s\s*s", re.IGNORECASE)
-FOOTER_SPELT = re.compile(r"thous|hund", re.IGNORECASE)
-#: The footer's figures, the puzzle on its page ("solution of puzzle No. 2,826"), on the line under it.
-FOOTER_NUMBER = re.compile(r"[Nn][o0][.,]?\s*(\d[\d,.]{2,}\d)")
-#: The line under the grid over the clues: "NOTE.—Figures in parentheses denote the number of letters in the
-#: words required."
-NOTE_LINE = re.compile(r"figures\s*in|paren|parem|denote\s*the", re.IGNORECASE)
-#: How far over the NOTE line the box a footer-titled puzzle's title stands in ends, in the footer's widths.
-#: The grid is square and as wide as its column (the footer's): on 1938-39 pages whose title was read, the
-#: title ends 1.03-1.10 footer widths over the NOTE line (1938-09-10: 1,375 px for a 1,268 px footer), and its
-#: x-span is the footer's to 35 px. This box ends a little higher, clear of the grid's top, as locate_grid
-#: needs a grid wholly under its title.
-FOOTER_REACH = 1.12
-#: The words of a footer's spelt number: (kind, value) each. "c" a cardinal (one..nineteen), "t" a ten
-#: (twenty..ninety), "o" an ordinal (first..nineteenth, twentieth..ninetieth), "h" hundred, "k" thousand.
-SPELT_WORDS = {**{w: ("c", k) for k, w in enumerate(
-    "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen "
-    "seventeen eighteen nineteen".split())},
-    **{w: ("t", 10 * k) for k, w in enumerate("twenty thirty forty fifty sixty seventy eighty ninety".split(), 2)},
-    **{w: ("o", k) for k, w in enumerate(
-        "first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth fourteenth "
-        "fifteenth sixteenth seventeenth eighteenth nineteenth".split(), 1)},
-    **{w: ("o", 10 * k) for k, w in enumerate(
-        "twentieth thirtieth fortieth fiftieth sixtieth seventieth eightieth ninetieth".split(), 2)},
-    "hundred": ("h", 100), "thousand": ("k", 1000), "and": ("and", 0)}
-#: Words of a footer line read like a number word but none: "The" reads like "three" (SequenceMatcher 0.75).
-SPELT_SKIP = {"the", "thc", "tho", "tbe"}
-
-
-def number_word(token):
-    """The SPELT_WORDS word misread `token` (lower case, 3+ letters) is most like, at least 0.6 like it
-    (SequenceMatcher: "fory" forty, "hird" third, "ffh" fifth, "laudred" hundred), else None."""
-    best = max(SPELT_WORDS, key=lambda w: SequenceMatcher(None, token, w).ratio())
-    return best if SequenceMatcher(None, token, best).ratio() >= 0.6 else None
-
-
-def spelt_ordinal(text):
-    """(thousands, hundreds, last two digits) of the ordinal footer line `text` spells, before its
-    "crossword puzzle", each None where unread: "The two thousand six hundred and fory-ffh crossword
-    puzzlc in this series" -> (2, 6, 45). Words glued round "and" ("hundedandfory-sixth") are parted; the
-    last two digits stand only where the ordinal word is read, after a ten or none."""
-    low = str(text).lower()
-    end = re.search(r"puzz|pzz|\bcr\w*sw", low)
-    low = low[:end.start()] if end else low
-    tokens = []
-    for t in re.findall(r"[a-z]+", low):
-        if t not in SPELT_SKIP:
-            tokens += [p for p in re.split(r"(?<=...)and(?=...)", t) if p]
-    thousands = hundreds = None
-    count = None
-    for t in tokens:
-        word = number_word(t) if len(t) >= 3 else None
-        kind, value = SPELT_WORDS[word] if word else ("?", 0)
-        if kind == "k":
-            thousands, count = count, None
-        elif kind == "h":
-            hundreds, count = count, None
-        elif kind == "c":
-            count = value if count is None or count >= 100 else count + value
-        elif kind == "t":
-            count = value
-        elif kind == "o":
-            if count is None or count % 10 == 0 and count < 100:
-                return thousands, hundreds, (count or 0) + value
-            return thousands, hundreds, None
-        else:
-            count = None
-    return thousands, hundreds, None
-
-
-def spelt_agrees(spelt, m):
-    """Whether spelt_ordinal's `spelt` (thousands, hundreds, last two digits) spells number `m`: its last two
-    digits read and `m`'s, its thousands or hundreds read too, and each read one `m`'s."""
-    thousands, hundreds, tail = spelt
-    return tail is not None and tail == m % 100 and (thousands is not None or hundreds is not None) \
-        and (hundreds is None or hundreds == m // 100 % 10) and (thousands is None or thousands == m // 1000)
-
-
-def footer_titles(words, sols, leaf):
-    """[{"number", "leaf", "box", "fromFooter"}] of the puzzle on a leaf no title was read on, from its
-    page readers' `words` ((x0, y0, x1, y1, text) each) and its solution headings `sols`: the number N two of
-    its prints agree on, of the footer under its clues (FOOTER_LINE: "The two thousand six hundred and
-    forty-sixth crossword puzzle in this series, together with the solution of puzzle No. 2,645, will appear
-    ..."), its spelt number naming N + 1 (spelt_ordinal) and its figures on the next line N, and the
-    heading "SOLUTION OF PUZZLE No. N - 1" over the day before's solution grid: a heading and either footer
-    print, or the footer's two prints. One number only; the box a title's line over the grid, as wide as
-    the footer, FOOTER_REACH of its width over the NOTE line in its column; [] with none, or no NOTE line.
-    10-29: 112 1938-39 pages stood so, their title never read (Times 2,645's page, 1938-08-11: no word over
-    its grid at all), none of their puzzles filed."""
-    feet = [w for w in words if FOOTER_LINE.search(str(w[4])) and FOOTER_SPELT.search(str(w[4]))]
-    if not feet:
-        return []
-    spelt = [spelt_ordinal(w[4]) for w in feet]
-    figures = [m.group(1) for f in feet for w in words
-               if 0 < w[1] - f[1] < 1.6 * (f[3] - f[1]) and w[0] < f[2] and w[2] > f[0]
-               for m in [FOOTER_NUMBER.search(str(w[4]))] if m]
-    agreed = {}
-    for h in {s["number"] for s in sols if s.get("leaf", leaf) == leaf}:
-        n = h + 1
-        why = ["heading"] + ["spelt"] * any(spelt_agrees(s, n + 1) for s in spelt) \
-            + ["figures"] * any(solution_number(t, {n}) == n for t in figures)
-        if len(why) > 1:
-            agreed.setdefault(n, set()).update(why)
-    for t in figures:
-        read = clue_text.number_figures(t)
-        if read.isdigit() and any(spelt_agrees(s, int(read) + 1) for s in spelt):
-            agreed.setdefault(int(read), set()).update(("figures", "spelt"))
-    if len(agreed) != 1:
-        return []
-    (n, why), = agreed.items()
-    foot = max(feet, key=lambda w: w[2] - w[0])
-    width, height = foot[2] - foot[0], foot[3] - foot[1]
-    notes = [w for w in words if NOTE_LINE.search(str(w[4])) and w[3] < foot[1] and w[0] < foot[2] and w[2] > foot[0]]
-    if not notes:
-        return []
-    top = max(w[1] for w in notes) - int(FOOTER_REACH * width)
-    if top - height < 0:
-        return []
-    return [{"number": n, "leaf": leaf, "box": (int(foot[0]), int(top - height), int(foot[2]), int(top)),
-             "fromFooter": sorted(why)}]
 
 
 def footer_titled(d, found):
@@ -9587,41 +5317,6 @@ def footer_titled(d, found):
 #: The key of an archive.org Daily Telegraph scan (scan_anywhere's) of a page no title was read on whose heading was
 #: looked for loosely and numbered by its date (telegraph_titled), titled by it or not: its TELEGRAPH_DATED rescan is done.
 TELEGRAPH_READ = "telegraphRead"
-#: A Telegraph cryptic's ACROSS heading line, however garbled ("N6.1ff.if49 ACROSS", ".No. 18.3 U ACROSS", a bare "ACROSS").
-TELEGRAPH_ACROSS_LINE = re.compile(r"(?i)a\w?[cr]\w{0,2}s\W*$")
-TELEGRAPH_DOWN_LINE = re.compile(r"(?i)^\W*d[o0]wn\W*$")
-#: How far (px) from the ACROSS line's top its DOWN line's top may lie, and the longest the ACROSS line may be.
-TELEGRAPH_PAIR_Y = 40
-TELEGRAPH_HEAD_LEN = 30
-
-
-def quick_rows(lines):
-    """[box] of each short printed line of `lines` that is a QUICK_CAPTION (the Quick's own caption)."""
-    return [box_of(ws) for ws in lines if QUICK_CAPTION.search(" ".join(w[4] for w in ws)) and len(" ".join(w[4] for w in ws)) < 30]
-
-
-def telegraph_loose_heading(lines):
-    """(box, digits) of the topmost Telegraph cryptic heading of `lines` read loosely: a short line ending in an
-    ACROSS-like word with a DOWN line at about its height to its right, over any QUICK_CAPTION and not under one
-    (the Quick's own pair); else the box clue_block_heading finds over the clue block (digits ""); else None."""
-    quick = quick_rows(lines)
-    downs = [box_of(ws) for ws in lines if TELEGRAPH_DOWN_LINE.match(" ".join(w[4] for w in ws))]
-    found = []
-    for ws in lines:
-        text = " ".join(w[4] for w in ws)
-        if len(text) >= TELEGRAPH_HEAD_LEN or not TELEGRAPH_ACROSS_LINE.search(text) or QUICK_CAPTION.search(text):
-            continue
-        box = box_of(ws)
-        if on_quick_row_or_under(box, quick):
-            continue
-        if any(abs(dn[1] - box[1]) <= TELEGRAPH_PAIR_Y and dn[0] > box[0] for dn in downs):
-            head = re.split(r"(?i)a\w?[cr]\w{0,2}s\W*$", text)[0]
-            found.append((box[1], box, re.sub(r"\D", "", head)))
-    if found:
-        _, box, digits = min(found)
-        return box, digits
-    box = clue_block_heading(lines, quick)
-    return (box, "") if box else None
 
 
 def telegraph_titled(d, found):
@@ -9748,8 +5443,6 @@ def tele_sol_titled(d, found):
 
 #: The key of a Gale Telegraph scan tele_head_titled looked the cached whole-page reads of over (after tele_sol_titled's).
 TELE_HEAD_LOOKED = "teleHeadLooked"
-#: A heading number as one page reader read it, the "No" before it misread ("Ne.19,152") or lost.
-TELE_HEAD_NUMBER = r"([\dTIl]\d?[,.\-\s]?\d{3})(?![\d,])"
 #: (the 1930s print it "Solution OF PUZZLE No. 4,072", at times with no "No": TELE_HEAD_OF_PUZZLE)
 TELE_HEAD_OF_PUZZLE = r"o\w?\s*pu\w{1,3}le\s*(?:n\w{0,2}\W{0,3})?"
 TELE_HEAD_SOLUTION = re.compile(r"^\W*s\w?[l1]ut[il1]on\s*(?:n\w{0,2}\W{0,3}|" + TELE_HEAD_OF_PUZZLE + r")\s*" + TELE_HEAD_NUMBER, re.IGNORECASE)
@@ -9934,20 +5627,6 @@ def tele_puzzle_stale(row):
 
 #: The key of a Gale Telegraph scan tele_loose_titled looked over, titled by it or not (tele_loose_stale).
 TELE_LOOSE_LOOKED = "teleLooseLooked"
-#: A solution heading as a reader tore it: any 4-9 letter word, then "No", then the number ("SOLTONNO.18,115", "SOLUTTON No, 16,453");
-#: the word must also read like "solution" (SUNDAY_HEAD_LIKE), so "Sunday No." or a name stands for nothing.
-TELE_LOOSE_SOLUTION = re.compile(r"^\W*([a-z0-9]{4,9}?)\s*n[o0c]\W{0,3}\s*" + TELE_HEAD_NUMBER, re.IGNORECASE)
-
-
-def tele_loose_heading(ws):
-    """The number a solution heading in printed line `ws` prints (the day before's puzzle), else None."""
-    for k in range(len(ws)):
-        m = TELE_LOOSE_SOLUTION.match(" ".join(w[4] for w in ws[k:]))
-        if m and SequenceMatcher(None, m.group(1).lower(), "solution").ratio() >= SUNDAY_HEAD_LIKE:
-            figures = clue_text.number_figures(m.group(2))
-            if figures.isdigit():
-                return int(figures)
-    return None
 
 
 def loose_titled(d, stamped, leaves, paper, fits=None):
@@ -10098,58 +5777,6 @@ def tele_loose_stale(row):
 
 #: The key of a Gale Telegraph scan tele_prize_line_titled looked over, titled by it or not (tele_prize_line_stale).
 TELE_PRIZE_LINE_LOOKED = "telePrizeLineLooked"
-#: How far (px) left of the "COMPETITION" word the number line under it may start, and how far right it may reach.
-TELE_PRIZE_LINE_LEFT, TELE_PRIZE_LINE_RIGHT = 250, 450
-
-
-#: The date a competition line prints before its number ("OF OCT. 5", "OFAUG.31", "OF MARCH 9"): month word, then day of month.
-TELE_PRIZE_LINE_DATE = re.compile(r"^\W*(?:[o0][fl]\W*\s*)?([a-z]{3,9})\W{0,3}\s*([\dTIl]{1,2})(?![\dTIl])", re.IGNORECASE)
-_MONTH_PREFIXES = ("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec")
-
-
-def tele_prize_line_date(tail, year):
-    """The date (in `year`; the Saturday's, so a January page may print December's: callers pass the page's date and the
-    previous year is tried when the day lies later in the year than the page) a competition line `tail` prints, else None."""
-    m = TELE_PRIZE_LINE_DATE.match(tail)
-    if not m or m.group(1)[:3].lower() not in _MONTH_PREFIXES:
-        return None
-    figures = clue_text.number_figures(m.group(2))
-    try:
-        return datetime.date(year, _MONTH_PREFIXES.index(m.group(1)[:3].lower()) + 1, int(figures))
-    except ValueError:
-        return None
-
-
-def tele_prize_line_numbers(lines, day):
-    """{number} the puzzle of page date `day` has by each competition line in printed `lines`: a "SOLUTION COMPETITION" caption (a
-    word like "solution" before one like "competition") with "OF OCT. 5-NO. 13,328" (TELEGRAPH_PRIZE_REST: the date of that
-    Saturday's prize, then its number N) just under it, the line's words left or right of the caption's column ignored (the page
-    readers run neighbouring columns' words into a line). The number is N + the issues from that Saturday to `day`
-    (issues_between), the date read whole and a Saturday within two weeks before `day`; a line whose date does not read stands for
-    nothing."""
-    found = set()
-    for ws in lines:
-        for k, w in enumerate(ws):
-            # ("Solution COMPETITION" is one phrase of a reader's line, or two words)
-            before = re.findall(r"\w+", " ".join(v[4] for v in ws[max(0, k - 1):k])) + re.findall(r"\w+", w[4])
-            if not any(len(b) >= 8 and SequenceMatcher(None, b.lower(), "competition").ratio() >= SUNDAY_HEAD_LIKE
-                       and re.match(r"s\w?[l1]ut", a, re.IGNORECASE) for a, b in zip(before, before[1:])):
-                continue
-            rest = sorted((v for other in lines for v in other if w[1] + 10 <= v[1] <= w[3] + TELEGRAPH_PRIZE_DROP
-                           and w[0] - TELE_PRIZE_LINE_LEFT <= v[0] <= w[0] + TELE_PRIZE_LINE_RIGHT and v is not w), key=lambda v: v[0])
-            for s in range(len(rest)):
-                tail = ""
-                for e in range(s, min(len(rest), s + 4)):
-                    tail = (tail + " " + rest[e][4]).strip()
-                    m = TELEGRAPH_PRIZE_REST.match(tail)
-                    if m:
-                        figures = clue_text.number_figures(m.group(1))
-                        printed = next((x for x in (tele_prize_line_date(tail, day.year), tele_prize_line_date(tail, day.year - 1))
-                                        if x is not None and x.weekday() == 5 and 0 < (day - x).days <= 14), None)
-                        if figures.isdigit() and printed is not None:
-                            found.add(int(figures) + issues_between(printed, day))
-                        break
-    return found
 
 
 def tele_prize_line_titled(d, stamped, leaves):
@@ -10228,34 +5855,9 @@ def tele_prize_line_stale(row):
 
 #: The key of a Gale Telegraph scan tele_across_titled looked over, titled by it or not (tele_across_stale).
 TELE_ACROSS_LOOKED = "teleAcrossLooked"
-#: A cryptic's heading row as a reader printed it: "No. 13,273" and ACROSS after it ("No.13,273 ACROSS", the lists' DOWN heading a
-#: column right, or glued "No.13.1s9 ACRSS"). The number is TELE_HEAD_NUMBER's.
-TELE_NUMBER_ACROSS = re.compile(r"\bN[o0]\W{0,3}\s*" + TELE_HEAD_NUMBER + r"\s*\W{0,2}[a4]cr\w{0,3}", re.IGNORECASE)
 #: How far (px at SCAN_WIDTH) over a title box that lies under a Quick caption the numbered heading is looked for, and how far left of
 #: the box the band starts (the heading stands left of the lists' first column, over the cryptic's block).
 TELE_NUMBER_REACH, TELE_NUMBER_LEFT = 1800, 700
-
-
-def tele_numbered_heads(lines, quick=()):
-    """[(number, box)] of the cryptic heading rows in printed `lines`: a line holding "No. <number>" with ACROSS right after it (the
-    number as clue_text.number_figures reads it, digits only), the box that of the ACROSS word (the word holding "No" and the number
-    when the reader printed them as one), the row over every Quick caption in `quick` and not under one. The Quick's own ACROSS prints
-    no number and the day before's solution heading no ACROSS, so only the cryptic's row matches."""
-    heads = []
-    for ws in lines:
-        text = " ".join(w[4] for w in ws)
-        m = TELE_NUMBER_ACROSS.search(text)
-        if not m:
-            continue
-        figures = clue_text.number_figures(m.group(1))
-        word = next((w for w in reversed(ws) if re.search(r"[a4]cr\w{0,3}\W*$", w[4], re.IGNORECASE)), None)
-        if not figures.isdigit() or word is None:
-            continue
-        box = tuple(word[:4])
-        if on_quick_row_or_under(box, quick):
-            continue
-        heads.append((int(figures), box))
-    return heads
 
 
 def tele_numbered_ok(number, day):
@@ -10358,54 +5960,6 @@ def tele_numbered_hit(d, img, hit):
     return max(found, key=lambda b: b[1]) if found else None
 
 
-def tele_numbered_found(words, number, box, held=()):
-    """[box] of the heading rows of the cryptic's lists one reader's `words` of the numbered band hold over title box `box` by more
-    than its height: the "No. N ACROSS" rows (N `number`), else the ACROSS heading words of tele_pair_heads. A box starts where the
-    lines under it start (list_left): the crop's left edge follows the box's. `held`: the page's own caption boxes
-    (tele_page_captions) for a band that ends at the title box's top and so never holds the caption its heading row shares (the
-    1999-2000 weekday's "Quick Crossword" stands level with the Quick's ACROSS, a few px under the box's top: 22 of 22 refused Quick
-    sets, 12-11)."""
-    lines = printed_lines(words)
-    quick = quick_captions(lines) + list(held)
-
-    def over(boxes):
-        return [b for b in boxes if box[1] - b[3] > box[3] - box[1]]
-
-    # The page prints two clue lists, each under its own ACROSS/DOWN pair: with no "No. N ACROSS" row, the cryptic's pair is the
-    # one standing over the Quick's and not under one (the 1999-2000 weekday prints "Crossword No N" a row over its pair).
-    heads = over([b for n, b in tele_numbered_heads(lines, quick) if n == number]) or over(tele_pair_heads(lines, quick))
-    return [(list_left(words, b, box[1]), *b[1:]) for b in heads]
-
-
-def list_left(words, head, foot):
-    """The left of the clue column under heading box `head`: where the leftmost line of `words` crossing under its left edge
-    starts, down to `foot`; `head`'s own left with none. The heading stands centred or indented over its list, and the gutter
-    beside it may hold a rule the ink walk (tele_left_edge) stops short of: 1950-10-02 and 1958-10-11, the crop from the
-    ACROSS word cut every clue number off the first column."""
-    return min([w[0] for w in words if head[3] <= w[1] < foot and w[0] < head[0] < w[2]] + [head[0]])
-
-
-def tele_pair_heads(lines, quick=()):
-    """[box] of the cryptic's ACROSS heading words of printed `lines` (ACROSS_LINE, on no Quick caption's row and under none): one
-    with a Quick caption in `quick` standing under it, or a DOWN heading on its own row to its right (the 1950s-60s lists over the
-    grid, the Quick's ACROSS alone in the column beside it, and its caption not always read: 1958-10-11). The 1999-2000 weekday
-    prints it beside its DOWN, on a row of its own under "Crossword No N"; the 1965-76 page prints it alone over the Quick's
-    caption, its DOWN list under it."""
-    words = [w for ws in lines for w in ws]
-    downs = [w for w in words if TELE_DOWN_WORD.match(w[4])]
-    heads = []
-    for w in words:
-        box = tuple(w[:4])
-        if ACROSS_LINE.match(w[4]) and not on_quick_row_or_under(box, quick) \
-                and (quick or any(d[0] > box[2] and d[1] < box[3] and d[3] > box[1] for d in downs)):
-            heads.append(box)
-    return heads
-
-
-#: A word that is a clue list's DOWN heading and nothing else.
-TELE_DOWN_WORD = re.compile(r"^\W*D[O0]WN\W*$", re.IGNORECASE)
-
-
 def tele_page_words(d, hit):
     """[[word]] of each PAGE_READERS reader's cached whole-page read of Gale Telegraph edition `d` (the plain read, else the grid-first
     one's windows), misreads mended, in reader order; none with no edition dir or no cached read. No reading is done."""
@@ -10449,28 +6003,8 @@ def tele_title_under_quick(d, hit):
     return False
 
 
-#: NUMBERED_MISS (read-time only: no scan, solution or key reads it): tele_title_under_quick measures a title lying mid-list on the
-#: cached WHOLE-PAGE reads, which are coarse, so a miss there is no evidence the lists start at the title: the 12-22 census of 1950s Telegraph
-#: pages read before it (240 of the 364 lights "no reading laid a clue on it" with no line opening) found the window cut at the pinned title
-#: box's top (a clue line, 78-127 px under the heading) with the lists' first clues 270-600 px over it, the "numbered" window never offered
-#: (tele_title_under_quick False on 284 of 313 lights; tele_numbered_found finds the heading on the 5 of 6 pages whose strips over the
-#: box are cached). A clues-above page whose layout is not the title over its grid is offered that window as the last alternate, and first
-#: of them where its cached windows show the lists begin above them (window_first_opening). Kept only if it scores better (_read_best).
-MID_OPENING = re.compile(r"\W{0,2}(\d{1,2})(?!\d)")
 #: The title-over-grid windows (the layout whose title heads its grid: its lists are under the grid, not over the title).
 TITLE_OVER_KINDS = ("titleover", "titleheads", "titlequarters", "titlequartersheads")
-
-
-def window_first_opening(words):
-    """The number the leftmost clue column of one cached window opens on (`words`: (x0, y0, x1, y1, text)): the leftmost x where
-    OPEN_ROWS or more words open on a clue number within OPEN_ALIGN of it, their numbers not falling down the column
-    (column_start's own measure of a column); None where no column shows."""
-    opens = sorted((w[0], w[1], int(m.group(1))) for w in words for m in [MID_OPENING.match(str(w[4]))] if m)
-    for x, _, _ in opens:
-        col = sorted((y, n) for a, y, n in opens if 0 <= a - x <= OPEN_ALIGN)
-        if len(col) >= OPEN_ROWS and [n for _, n in col] == sorted(n for _, n in col):
-            return col[0][1]
-    return None
 
 
 def opens_mid_list(d, hit):
@@ -10522,64 +6056,8 @@ def tele_quick_set_due(row):
 #: The key of a Gale Sunday Times scan (scan_anywhere's) sunday_titled looked the cached whole-page reads of over, titled
 #: by them or not: the scan is current for it (sunday_stale) once it holds this.
 SUNDAY_LOOKED = "sundayLooked"
-#: A number a Sunday Times heading prints, as the readers give it ("2601", "2,601", "2 601").
-#: A Sunday Times number's figures: four with a thousands mark possible ("2,601"), or three (the 1930s' 396..775: SUNDAY_THREE).
-SUNDAY_FIGURES = r"(?:\d[,.\s]?\d{3}|\d{3})"
-SUNDAY_LABEL_FIGURES = r"(?:\d[,.]?\d{3}|\d{3})"
-SUNDAY_HEAD_NUMBER = re.compile(r"(?<![\d,.])(" + SUNDAY_FIGURES + r")(?![\d,])")
 #: SUNDAY_THREE: a three-figure number stands as a title only where the weeks' run implies it or Gale's citation names it too.
 SUNDAY_THREE = 1000
-#: How like "crossword" a heading's word reads (SequenceMatcher ratio of its letters), "rossword", "CROSSWDRD", "Crosword".
-SUNDAY_HEAD_LIKE = 0.7
-
-
-def sunday_heading_blocks(words):
-    """[[line, ...]] of `words`' printed lines, each with the lines near it on the page: those whose own top and foot lie
-    within three of its heights of its own and that overlap it across or stand within four heights of it, so a heading the
-    reader tore into "SUNDAYTIMES" over "rossword" and "No.2601" (their boxes overlapping, printed_lines giving each its own
-    line) is one block."""
-    lines = printed_lines(words)
-    out = []
-    for line in lines:
-        b = box_of(line)
-        h = max(b[3] - b[1], 1)
-        group = [line]
-        for other in lines:
-            c = box_of(other)
-            if other is not line and abs(c[1] - b[1]) <= 3 * h and abs(c[3] - b[3]) <= 3 * h \
-                    and c[0] < b[2] + 4 * h and c[2] > b[0] - 4 * h \
-                    and (c[0] < b[2] and c[2] > b[0] or abs(c[1] - b[1]) < h):
-                group.append(other)
-        out.append(group)
-    return out
-
-
-def sunday_headings_loose(words, want, slack):
-    """[(number, box)] of the headings of `words` (a Gale Sunday Times page's cached reads) the strict parser missed: a block
-    (sunday_heading_blocks) holding a word like "crossword" (SUNDAY_HEAD_LIKE, or holding "ossw") and a number within `slack`
-    of `want`, and no word like "solution" (a solution heading is last week's)."""
-    import difflib
-    found = []
-    for group in sunday_heading_blocks(words):
-        toks = [w for line in sorted(group, key=lambda ln: (box_of(ln)[1], box_of(ln)[0])) for w in line]
-        text = " ".join(str(w[4]) for w in toks)
-        if re.search(r"solut|sol\w*\s+t[o0]", re.sub(r"[^a-z ]", "", text.lower())):
-            continue
-        letters = [re.sub(r"[^a-z]", "", str(w[4]).lower()) for w in toks]
-        word = [w for w, t in zip(toks, letters)
-                if "ossw" in t or len(t) >= 4 and difflib.SequenceMatcher(None, t, "crossword").ratio() >= SUNDAY_HEAD_LIKE]
-        if not word:
-            continue
-        # ("No.460": the full stop of the label would bar the figures)
-        for m in SUNDAY_HEAD_NUMBER.finditer(re.sub(r"\b(n[o0])\.(?=\d)", r"\1 ", text, flags=re.IGNORECASE)):
-            n = int(re.sub(r"\D", "", m.group(1)))
-            # the box: the heading's word and the words that spell its number, not the block's other lines
-            digits = [w for w in toks if re.search(r"\d", str(w[4])) and re.sub(r"\D", "", str(w[4])) in str(n)]
-            if abs(n - want) <= slack and digits:
-                # the heading line only: the word and the number word nearest it
-                near = min(digits, key=lambda w: abs(w[1] - word[0][1]) + abs(w[0] - word[0][2]))
-                found.append((n, tuple(box_of([word[0], near]))))
-    return found
 
 
 def sunday_page_reads(d, leaf):
@@ -10627,46 +6105,6 @@ def ios_heading_kind(d, hit):
                 break
         kinds.add(found)
     return next(iter(kinds)) if len(kinds) == 1 else None
-
-
-def sunday_across_labels(words, want, slack):
-    """[(number, box)] of the lines of `words` (a Gale Sunday Times page's cached reads) where the word "ACROSS" is followed,
-    on its line, by a number within `slack` of `want` (a bare "No."/"No" word allowed between): the clue column's label the
-    1976-2000 pages print with the puzzle's number, where the page's heading was lost to the reader. The box: that word and
-    its number's."""
-    found = []
-    for line in printed_lines(words):
-        toks = list(line)
-        for i, w in enumerate(toks):
-            text = " ".join(str(t[4]) for t in toks[i:i + 3])
-            m = re.match(r"[^A-Za-z]*across\W{0,3}(?:n[o0]\W{0,3})?(" + SUNDAY_LABEL_FIGURES + r")(?!\d)", text, re.IGNORECASE)
-            if not m:
-                continue
-            n = int(re.sub(r"\D", "", m.group(1)))
-            if abs(n - want) <= slack:
-                digits = [t for t in toks[i + 1:i + 3] if re.search(r"\d", str(t[4]))]
-                found.append((n, tuple(box_of([w, digits[0]] if digits else [w]))))
-    return found
-
-
-def sunday_no_labels(words, want, slack):
-    """[(number, box)] of the places in `words` (a Gale Sunday Times page's cached reads) where a number within `slack` of
-    `want` follows a word "No"/"No."/"ACROSS"/"Crossword"/"WORD" in a block of near lines (sunday_heading_blocks, so a number a
-    line under its word counts): the heading the strict parser missed ("THE SUNDAY TIMES Crossword No 3840", "No.2601" over
-    "ACROSS") or a label ("ACROSS 2231"). Not where the block holds a word like "solution" (last week's). The box: the
-    number's word(s) and the label word before it."""
-    found = []
-    for group in sunday_heading_blocks(words):
-        toks = [w for line in sorted(group, key=lambda ln: (box_of(ln)[1], box_of(ln)[0])) for w in line]
-        text = " ".join(str(w[4]) for w in toks)
-        if re.search(r"solut|sol\w*\s+t[o0]", re.sub(r"[^a-z ]", "", text.lower())):
-            continue
-        for m in re.finditer(r"(?:across|crossword|word|\bno)\W{0,3}(?:no\W{0,3})?(" + SUNDAY_LABEL_FIGURES + r")(?![\d,])", text, re.IGNORECASE):
-            n = int(re.sub(r"\D", "", m.group(1)))
-            digits = [w for w in toks if re.search(r"\d", str(w[4])) and re.sub(r"\D", "", str(w[4])) in str(n)]
-            if abs(n - want) <= slack and digits:
-                found.append((n, tuple(box_of(digits[:1]))))
-    return found
 
 
 def sunday_implied(day, held):
@@ -10768,19 +6206,6 @@ def sunday_three_stale(row):
     return bool(scan.get(WHOLE_UNTITLED)) and not scan.get("failed") and "inputs" in row and not row.get("verdicts") \
         and str(scan.get("item", "")).startswith("GaleSundayTimes") and not scan.get("puzzles") \
         and row.get("scanKey") in current_keys(GALE_SUNDAY_TIMES) and sunday_three_would_title(row)
-
-
-def sunday_near_titled(found):
-    """Whether Gale Sunday Times scan `found` holds a title scan() read (not a solution heading's) within the paper's slack of
-    its date's number. A title further off is none (a clue's number after "Crossword", "2" of a split "No. 2 516": the page
-    heading reader titles the page instead, and the near-date check still judges the number); pages the old test titled
-    stay as they were, since their titles are near."""
-    try:
-        want = GALE_SUNDAY_TIMES.expected(datetime.date.fromisoformat(str(found.get("date"))))
-    except ValueError:
-        return any(not p.get("fromSolutions") for p in found.get("puzzles") or ())
-    return any(not p.get("fromSolutions") and abs(p["number"] - want) <= GALE_SUNDAY_TIMES.slack
-               for p in found.get("puzzles") or ())
 
 
 def sunday_far_stale(row):
@@ -10947,60 +6372,6 @@ def suntel_own_title(d, hit, found):
 #: The key of a Gale Independent on Sunday scan (scan_anywhere's) ios_titled looked the cached whole-page reads of over,
 #: titled by them or not: the scan is current for it (ios_stale) once it holds this.
 IOS_LOOKED = "iosLooked"
-#: The Independent on Sunday's Beelzebub heading wherever its line starts, as the readers give it ("BEELZEBUBPRIZECrosswordNo28",
-#: "BEEIZEBUBPRIZECrosswordNO217", "BEELZEBUB PRIZE Crossword No 8"): the page's other columns' words (a page number, a bridge
-#: column's last words) stand before it on the same row, which is why no line opens on it.
-IOS_HEAD_BEELZEBUB = re.compile(r"b[eil1]{2,3}[zl]\w{0,3}b\w{0,3}\W{0,2}(?:prize\W{0,2})?cr[o0]ss\s?w[o0]rd\W{0,3}"
-                                r"(?:n[o0]\W{0,3})?\s*([\dIlOT|]{1,4})(?![\dIlOT|,])", re.IGNORECASE)
-#: The 2005-12 on heading "THE PRIZE Crossword" (by Quixote), its number "No 1024, 27 September 2009" a line of its own
-#: right of it on the row or under it, a "by <setter>" line between; or "THE PRIZE CROSSWORD by Quixote No 826, 4 December 2005".
-IOS_HEAD_PRIZE = re.compile(r"^\W*(?:t?he\s*)?prize\s*cr[o0]ss\s?w[o0]rd\W{0,3}(?:by\s*[A-Za-z]+\W{0,3})?"
-                            r"(?:(?:n[o0]\W{0,3})?\s*(\d{3,4})(?!\d))?", re.IGNORECASE)
-IOS_HEAD_NUMBER = re.compile(r"^\W*n[o0]\W{0,3}\s*(\d{3,4})(?!\d)\s*,?\s*(?:\d{1,2}\s*([A-Za-z]{3,9}))?", re.IGNORECASE)
-
-
-def ios_headings_loose(words, day, want, slack):
-    """[(number, box)] of the Independent on Sunday headings in `words` (a page reader's cached whole-page read) that
-    indy_sunday_headings left unread, each within `slack` of `want`: the Beelzebub heading starting mid-line
-    (IOS_HEAD_BEELZEBUB), and "The Prize Crossword" with its "No N, <date>" on its row right of it or just under it
-    (IOS_HEAD_PRIZE, IOS_HEAD_NUMBER) or after its "by <setter>". A number line giving a month other than `day`'s is
-    another day's. The box: the heading's words, with its number line's."""
-    found = []
-    lines = printed_lines(words)
-    for ws in lines:
-        for i in range(len(ws)):
-            m = IOS_HEAD_BEELZEBUB.match(" ".join(str(w[4]) for w in ws[i:]))
-            if m:
-                n = number_digits(clue_text.digits_read(m.group(1)))
-                if 0 < n and abs(n - want) <= slack:
-                    found.append((n, box_of(ws[i:])))
-                break
-    for ws in lines:
-        for i in range(len(ws)):
-            text = " ".join(str(w[4]) for w in ws[i:])
-            m = IOS_HEAD_PRIZE.match(text)
-            if not m:
-                continue
-            box = box_of(ws[i:])
-            n = int(m.group(1)) if m.group(1) else None
-            if n is None:
-                h = max(box[3] - box[1], 1)
-                for v in lines:
-                    vb = box_of(v)
-                    nm = IOS_HEAD_NUMBER.match(" ".join(str(w[4]) for w in v))
-                    if v is ws or not nm:
-                        continue
-                    beside = abs((vb[1] + vb[3]) / 2 - (box[1] + box[3]) / 2) <= h and 0 <= vb[0] - box[2] <= JOIN_REACH * h
-                    below = box[3] - h / 4 <= vb[1] <= box[3] + 3 * h and vb[0] < box[2] and vb[2] > box[0]
-                    if beside or below:
-                        if nm.group(2) and nm.group(2).lower()[:3] != _INDY_MONTHS[day.month - 1][:3]:
-                            continue
-                        n, box = int(nm.group(1)), box_of(list(ws[i:]) + list(v))
-                        break
-            if n is not None and abs(n - want) <= slack:
-                found.append((n, box))
-            break
-    return found
 
 
 def ios_read_title(d, found):
@@ -11071,16 +6442,6 @@ def ios_stale(row):
     return (row.get("edition") or "") in ios_loose_rows()
 
 
-@functools.lru_cache(maxsize=None)
-def ios_loose_rows():
-    """The editions ios_titled titles off their cached reads (tools/data/ios_title.json), the only rows ios_stale holds
-    for a rescan."""
-    try:
-        return frozenset(json.loads((Path(__file__).resolve().parent / "data" / "ios_title.json").read_text()))
-    except (OSError, ValueError):
-        return frozenset()
-
-
 def sunday_stale(row):
     """Whether Gale Sunday Times ledger `row` holds a scan under a current key that read its page whole (WHOLE_UNTITLED),
     found no title and was not looked over by sunday_titled (no SUNDAY_LOOKED), with no verdict, and whose cached page reads
@@ -11094,98 +6455,11 @@ def sunday_stale(row):
     return rel in sunday_loose_rows()
 
 
-@functools.lru_cache(maxsize=None)
-def sunday_loose_rows():
-    """The editions sunday_titled titles off their cached reads (tools/data/sunday_loose_title.json and
-    sunday_run_title.json, the second the weekly-run ones), the only rows sunday_stale holds for a rescan: the others' reads
-    hold no heading or label it could take."""
-    try:
-        return frozenset(json.loads((Path(__file__).resolve().parent / "data" / "sunday_loose_title.json").read_text())) \
-            | frozenset(json.loads((Path(__file__).resolve().parent / "data" / "sunday_run_title.json").read_text())) \
-            | frozenset(json.loads((Path(__file__).resolve().parent / "data" / "sunday_implied_title.json").read_text()))
-    except (OSError, ValueError):
-        return frozenset()
-
-
 #: The key of a scan (scan_anywhere's) of an archive.org Guardian weekday edition no title was read on whose pages were
 #: looked over loosely (guardian_titled), titled by that or not: its GUARDIAN_SET rescan is done.
 GUARDIAN_READ = "guardianRead"
 #: The same scan stamped once its title lines cut from one printed row were joined (row_joined_lines): its GUARDIAN_JOINED rescan is done.
 GUARDIAN_JOINED = "guardianJoined"
-#: A Guardian title as the OCR glues and splits it, read off the line with its spaces taken out: "Guardian CrosswordTVio
-#: 21,133" (a word glued on, 1997-11-28), "Guardian C rosswor d No 21,341" (the word split, 1998-07-31): the word's letters,
-#: up to six more, then the number's digits through the junk between them ("No 20 f 515").
-GUARDIAN_SPELT = re.compile(r"cr\w{0,2}ss?\w{0,2}w\w{0,2}rd([A-Za-z]{0,6})\W{0,3}(\d(?:[\d\W]|[A-Za-z]{1,2}(?=\d))*)", re.IGNORECASE)
-#: The lines a spelt title is not: the Quick's, a solution's label, an entry note, a double or bank holiday heading.
-GUARDIAN_NOT_TITLE = re.compile(r"quick|s\w{0,2}ut|entr|send|double|bank|book|page", re.IGNORECASE)
-#: The line that heads a Guardian puzzle's clues when its title was lost: "Set by Araucaria", "Across" a line under it.
-GUARDIAN_SET_LINE = re.compile(r"^\W*set\s*by\s+[A-Za-z]", re.IGNORECASE)
-GUARDIAN_ACROSS_LINE = re.compile(r"^\W*a\w?[cr]\w{0,2}s\W*$", re.IGNORECASE)
-#: How far under its "Set by" line the "Across" heading stands (printed ~40-50 px under it on a 3300 px page), and the
-#: box a lost title is taken to have stood in: this wide, over the line, a line's height clear of it.
-GUARDIAN_ACROSS_REACH = (20, 120)
-GUARDIAN_LOST_TITLE = (600, 45, 10)
-
-
-#: How far (pixels) apart in height two OCR lines may start, and how far a line may stand right of the one before it (end to
-#: start), for them to be one printed line the reader cut in two ("Guardian Crossi" | "word No 20,576").
-ROW_JOIN_RISE, ROW_JOIN_GAP = 14, 90
-
-
-def row_joined_lines(lines):
-    """`lines` (lists of words) with each run of lines cut from one printed row (starting within ROW_JOIN_RISE of one
-    another's height, each starting no more than ROW_JOIN_GAP right of where the one before ended) added as one line, left
-    to right, after them."""
-    boxes = [(box_of(ws), ws) for ws in lines if ws]
-    out = list(lines)
-    used = set()
-    for i, (a, ws) in enumerate(boxes):
-        if i in used:
-            continue
-        run, end, used_now = list(ws), a[2], [i]
-        while True:
-            nxt = [(b[0], j) for j, (b, _) in enumerate(boxes) if j not in used and j not in used_now
-                   and abs(b[1] - a[1]) <= ROW_JOIN_RISE and 0 <= b[0] - end <= ROW_JOIN_GAP]
-            if not nxt:
-                break
-            _, j = min(nxt)
-            run += boxes[j][1]
-            end = boxes[j][0][2]
-            used_now.append(j)
-        if len(used_now) > 1:
-            used.update(used_now[1:])
-            out.append(run)
-    return out
-
-
-def guardian_loose_titles(lines):
-    """[(box, digits, setter)] of the Guardian titles of a leaf's `lines` read loosely: a short line holding "crossword"
-    (GUARDIAN_SPELT, its spaces taken out) with the number's digits (4-6 of them), none of GUARDIAN_NOT_TITLE; else the
-    "Set by" line (GUARDIAN_SET_LINE) with an "Across" line under it and a box over it (digits "")."""
-    found = []
-    for ws in row_joined_lines(lines):
-        text = " ".join(w[4] for w in ws)
-        squeezed = re.sub(r"\s+", "", text)
-        m = GUARDIAN_SPELT.search(squeezed)
-        if not m or len(text) > 60 or GUARDIAN_NOT_TITLE.search(text):
-            continue
-        digits = re.sub(r"\D", "", m.group(2))
-        if 4 <= len(digits) <= 6:
-            setter = FT_SETTER.search(text)
-            found.append((box_of(ws), digits, setter.group(1).title() if setter else None))
-    if found:
-        return found
-    for ws in lines:
-        text = " ".join(w[4] for w in ws)
-        box = box_of(ws)
-        if len(text) > 30 or not GUARDIAN_SET_LINE.match(text):
-            continue
-        if any(GUARDIAN_ACROSS_LINE.match(" ".join(w[4] for w in v)) and GUARDIAN_ACROSS_REACH[0] <= box_of(v)[1] - box[1]
-               <= GUARDIAN_ACROSS_REACH[1] and abs(box_of(v)[0] - box[0]) <= 60 for v in lines):
-            width, up, gap = GUARDIAN_LOST_TITLE
-            setter = FT_SETTER.search(text)
-            found.append(((box[0], box[1] - up, box[0] + width, box[1] - gap), "", setter.group(1).title() if setter else None))
-    return found[:1]
 
 
 def guardian_titled(d, found):
@@ -11239,19 +6513,6 @@ WEEKLY_COVER, WEEKLY_PAIRS, WEEKLY_CLUES, WEEKLY_SHARE = 0.7, 4, 8, 0.35
 #: How far (days) either side of the edition a held puzzle's date may lie for it to be the one reprinted: the Guardian
 #: Weekly reprints a fortnight to two months back.
 WEEKLY_REACH = (-120, 7)
-
-
-def _pairs(text):
-    words = re.findall(r"[a-z]+", re.sub(r"-\s+", "", text.lower()))
-    return list(zip(words, words[1:]))
-
-
-def weekly_pairs(text):
-    """The word pairs of the lines `text` ({leaf: lines}, leaf_lines') of a Guardian page's crossword leaves."""
-    page = set()
-    for lines in text.values():
-        page.update(_pairs(" ".join(" ".join(w[4] for w in ws) for ws in lines)))
-    return page
 
 
 def weekly_on(day, page, numbers=None):
@@ -11368,49 +6629,6 @@ def ft_right_titled(d, found):
 #: The key of a scan (scan_anywhere's) of an archive.org FT 1985-94 edition no title was read on whose grids' title bands were
 #: read again with ft_tolerant_lines (ft_tolerant_titled), titled by them or not: its FT_TOLERANT rescan is done.
 FT_TOLERANT_READ = "ftTolerantRead"
-#: The figures each character of a title's number may stand for (a misread digit: "No.S.539" is 8,539 under the date's 8,541).
-FT_FIGURES = {"S": "58", "s": "58", "§": "58", "B": "8", "O": "0", "o": "0", "I": "1", "l": "1", "G": "6", "Z": "2"}
-#: The title's number as a misread line holds it: after "No", up to two characters, a separator that is not a comma
-#: ("8;334", "S.539"), one extra digit ("6,3322").
-_FT_MISREAD_NO = re.compile(r"(?i)\bn[o0]\W{0,3}\s*-?([\dSBOIlG§Z]{1,2})[,.?^;:'\s]?([\dSBOIlG§Z]{3})\d?(?![\dSBOIlG§Z])")
-
-
-def ft_tolerant_lines(lines, want):
-    """`lines` of a title band with each line holding an FT title or its number mended where the OCR misread it, to the
-    form ft_headings reads (one word of the line's box): "PUZZEE"/"PUZALE" and "PUZZLE :No." as "PUZZLE No.", "NG"/"Na" as
-    "No", "CROSSW" as "CROSSWORD" (a lone mark or digit after the title word dropped), "F.T: :" as "F.T.", the number's
-    separator ("8;334"), letter ("S.539": the figure nearest `want`) or extra digit ("6,3322") mended, and a line "7,836 Set
-    by X" given its "No." Other lines stand as read."""
-    def figures(chars):
-        best = None
-        for combo in itertools.product(*(FT_FIGURES.get(c, c) for c in chars)):
-            n = int("".join(combo))
-            if best is None or abs(n - want) < abs(best - want):
-                best = n
-        return best
-
-    def number(m):
-        chars = m.group(1) + m.group(2)
-        # A letter that stands for no figure (the pattern is case-blind): the line as read.
-        if any(not (c.isdigit() or c in FT_FIGURES) for c in chars):
-            return m.group(0)
-        return f"No. {figures(chars):,}"
-
-    out = []
-    for ws in lines:
-        text = " ".join(w[4] for w in ws)
-        new = re.sub(r"(?i)\bF\.?\s?T\W{0,3}(?=\s*cross)", "F.T. ", text)
-        new = re.sub(r"(?i)\bcrossw\b", "CROSSWORD", new)
-        new = re.sub(r"(?i)^(\W*(?:[a-z.]+\s+){0,2}cross\s?word)\W*\w?\W*$", r"\1", new)
-        new = re.sub(r"(?i)\bp[uv][a-z0-9]{2,4}(?=\W{0,3}\s*n[o0ag]\b)", "PUZZLE", new)
-        new = re.sub(r"(?i)(puzzle)\W{1,3}(?=n[o0ag]\b)", r"\1 ", new)
-        new = re.sub(r"(?i)(?<![a-z])n[ag](?=\W{0,3}\s*[\d'])", "No", new)
-        new = _FT_MISREAD_NO.sub(number, new)
-        new = re.sub(r"(?i)^(\W*)(\d)[,.;:']?(\d{3})\s+(?=s[eo]t\s+b[yv]\b)", lambda m: f"{m.group(1)}No. {m.group(2)},{m.group(3)} ", new)
-        if new != text:
-            ws = [(*box_of(ws), new)]
-        out.append(ws)
-    return out
 
 
 def ft_tolerant_titled(d, found):
@@ -11460,28 +6678,6 @@ def ft_tolerant_titled(d, found):
 CLUE_DATED_READ = "clueDatedRead"
 #: The papers whose number runs one an issue (six a week), the number a date implies when its filed neighbours run unbroken.
 CLUE_DATED_PAPERS = ("ft", "guardian", "telegraph")
-#: A clue block: at least this many enumerations in a leaf's text (the page detector's own measure), a lone ACROSS and a lone DOWN line,
-#: and clues running (median) this many words or more before their enumeration: a cryptic's surface runs to a sentence, a Quick's or
-#: Concise's to two or three words (market tables print enumerations too, but never ACROSS and DOWN).
-CLUE_BLOCK_ENUMS, CLUE_BLOCK_WORDS = 12, 4
-_CLUE_ENUM = re.compile(r"[(（]\s*\d[\d,.\-\s]*[)）]")
-_DOWN_LINE = re.compile(r"^\W*d[o0]wn\W*$", re.IGNORECASE)
-
-
-def clue_block(lines):
-    """The box of the topmost lone ACROSS line of a leaf's `lines` when they print one clue block (CLUE_BLOCK_*), else None. A
-    leaf naming another puzzle (a Christmas page prints its own, unnumbered puzzle) or a Quick or Concise is none."""
-    texts = [" ".join(w[4] for w in ws) for ws in lines if ws]
-    across = [box_of(ws) for ws in lines if len(ws) == 1 and ACROSS_LINE.match(ws[0][4])]
-    down = [ws for ws in lines if len(ws) == 1 and _DOWN_LINE.match(ws[0][4])]
-    whole = " ".join(texts)
-    if len(across) != 1 or not down or re.search(r"(?i)christm|(?:quick|concise)\W{0,3}cross", whole):
-        return None
-    clues = _CLUE_ENUM.split(whole)[:-1]
-    if len(clues) < CLUE_BLOCK_ENUMS:
-        return None
-    words = sorted(len(re.sub(r"^\W*\d{1,2}\b", "", c).split()) for c in clues)
-    return across[0] if words[len(words) // 2] >= CLUE_BLOCK_WORDS else None
 
 
 def clue_dated_titled(d, found):
@@ -11529,10 +6725,6 @@ FT_SOL_HEAD = re.compile(r"[se]\w{0,2}[l1i]ut[il1]\w{0,2}\W+\w{1,3}\W+[a-z]{3,8}
 #: FT_SOL_LOOSE: the stamp of a Gale FT scan ft_sol_titled looked over with the heading's shape above and any ACROSS word of a
 #: line (not only a lone ACROSS line) taken for the clue column's top: its FT_SOL_LOOSE rescan is done.
 FT_SOL_LOOSE = "ftSolLoose"
-#: The weekdays (Monday 0) whose solution heading is the day before's puzzle's (measured on the filed 1980-89 Gale FT pages
-#: holding one title and a heading: puzzle minus heading is 1 on 662 of 664 Tuesday to Friday pages; a Saturday page also
-#: prints the prize puzzle's solution (15 of 211 are 6), a Monday's heading is the Saturday's: neither is read).
-FT_SOL_DAYS = (1, 2, 3, 4)
 
 
 def ft_sol_titled(d, found):
@@ -11597,71 +6789,15 @@ def ft_sol_titled(d, found):
     return stamped
 
 
-#: The word "Solution" of a run-on heading as the readers tear it ("SOLUTIO", "SOLUTIDN", "Solutions"): its first four letters and up to
-#: three more. The number it heads must still be one the page's titles imply (run_on_solutions), so no other word is taken for it.
-SOL_RUN_WORD = r"s[o0]lut[a-z]{0,3}"
-#: What stands for the "No." between that word and its number when the readers garble it ("WO、", "ND.", "M6.", "-NO."): up to three letters.
-SOL_RUN_NO = r"(?:[a-z]{1,3}\W{0,3}\s*)?"
 #: RUN_ON_GARBLED: the stamp of a Gale FT or Telegraph scan whose run-on headings were read with SOL_RUN_WORD and SOL_RUN_NO: its rescan is done.
 RUN_ON_GARBLED = "runOnGarbled"
 #: FT_SOL_RUN_ON: the stamp of a Gale FT scan ft_sol_run_on looked over: its FT_SOL_RUN_ON rescan is done.
 FT_SOL_RUN_ON = "ftSolRunOn"
-#: How many puzzles before a Gale FT page's title the solutions it prints are, measured on the answers already read (12-06,
-#: puzzle date against the edition its solution was read from): the day before's (1), the Saturday's prize a week on
-#: (FT_SOL_WEEKS 1: 166 of 744) or a fortnight on (2: 578), and the Monday's prize a fortnight on (460), six issues a week
-#: less the issues a holiday took (FT_SOL_HOLIDAY; the filed pages show 10, 11 and 12 under one title).
-FT_SOL_WEEKS, FT_SOL_ISSUES, FT_SOL_HOLIDAY = (1, 2), 6, 2
-FT_RUN_ON_LAGS = (1, *sorted({FT_SOL_ISSUES * w - s for w in FT_SOL_WEEKS for s in range(FT_SOL_HOLIDAY + 1)}))
-#: "Solution" and its number glued or spaced, anywhere in a reader's word ("Solution12,187", "SOLUTION 12,187").
-FT_SOL_RUN = re.compile(r"(?<![a-z])" + SOL_RUN_WORD + r"\W{0,2}\s*(\d{1,2}[,.?^]?\d{3})(?!\d)", re.IGNORECASE)
-FT_SOL_WORD = re.compile(r"(?<![a-z])" + SOL_RUN_WORD + r"\W*$", re.IGNORECASE)
-FT_SOL_FIGURES = re.compile(r"^\W{0,2}(\d{1,2}[,.?^]?\d{3})(?!\d)")
-
-
-def run_on_solutions(lines, titles, lags, span, run=FT_SOL_RUN, word=FT_SOL_WORD, figures=FT_SOL_FIGURES):
-    """[(number, box)] of each "Solution N" heading in `lines` (rows of (x0, y0, x1, y1, text), a reader's whole-page
-    words) whose number is one of `lags` before one of `titles`, whatever stands after its number on the row: the
-    page's next column runs on after a heading in the readers' rows ("Solution 12,187 Tel 020 7439 0747 ...",
-    "Solution 10,642 Solution 10,631 returns, South"), which a strict heading (a number and nothing after it) refuses.
-    `run` finds the word and its number glued in one word; `word` a word that is "Solution" alone, whose number (`figures`,
-    matched to the one or two words after it: "SOLUTION" "No." "19,134") follows. The number must be one the page's own
-    titles imply, so no other "Solution 12,345" in print counts. Boxes `span` wide, as the paper's headings'."""
-    expected = {t - lag for t in titles for lag in lags}
-    found = []
-    for ws in lines:
-        for k, w in enumerate(ws):
-            m = run.search(w[4])
-            last = k
-            if not m and word.search(w[4]):
-                for last in (k + 1, k + 2):
-                    m = last < len(ws) and figures.match(" ".join(x[4] for x in ws[k + 1:last + 1]))
-                    if m:
-                        break
-            if not m:
-                continue
-            n = number_of(m.group(1))
-            if n in expected:
-                found.append((n, centred(box_of(ws[k:last + 1]), span)))
-    return found
-
-
-def ft_run_on_solutions(lines, titles):
-    """run_on_solutions of a Gale FT page: FT_RUN_ON_LAGS before a title, FT_SOLUTION_SPAN wide."""
-    return run_on_solutions(lines, titles, FT_RUN_ON_LAGS, FT_SOLUTION_SPAN)
 
 
 #: The Gale Telegraph's cryptic heading, "SOLUTION No. 19,134" (glued to its number or not), the next column run on after it:
 #: the day before's puzzle's (the Monday's Saturday prize, TELEGRAPH_PRIZE_LAGS, is telegraph_prize_headings').
 TELE_SOL_RUN_ON = "teleSolRunOn"
-TELE_RUN_ON_LAGS = (1,)
-TELE_RUN_NO = SOL_RUN_NO + r"(\d{1,2}[,.?^]?\d{3})(?![\d,])"
-TELE_RUN = re.compile(r"(?<![a-z])" + SOL_RUN_WORD + r"\W{0,2}\s*" + TELE_RUN_NO, re.IGNORECASE)
-TELE_RUN_FIGURES = re.compile(r"^\W{0,2}" + TELE_RUN_NO, re.IGNORECASE)
-
-
-def tele_run_on_solutions(lines, titles):
-    """run_on_solutions of a Gale Telegraph page: TELE_RUN_ON_LAGS before a title, TELEGRAPH_SOLUTION_SPAN wide."""
-    return run_on_solutions(lines, titles, TELE_RUN_ON_LAGS, TELEGRAPH_SOLUTION_SPAN, TELE_RUN, FT_SOL_WORD, TELE_RUN_FIGURES)
 
 
 def run_on_added(d, found, stamp, solutions_of):
@@ -11738,87 +6874,6 @@ SOL_AFTER_TITLE = "solAfterTitle"
 SOL_OVER_NUMBER = "solOverNumber"
 
 
-#: The words of a two-line solution heading's first line, "Solution TO PUZZLE" (letters only), which its number line ("No. 954") follows.
-SOLUTION_TO_PUZZLE = "solutiontopuzzle"
-
-
-def solution_to_puzzle(words):
-    """Whether `words` (a line's consecutive words) read as "Solution to Puzzle", its letters alone."""
-    letters = re.sub(r"[^a-z]", "", " ".join(w[4] for w in words).lower())
-    return len(letters) >= 12 and like(letters[:8], "solution") and like(letters, SOLUTION_TO_PUZZLE)
-
-
-def solution_word(words):
-    """Whether `words` are the lone word "Solution" (8-9 letters opening "solut": not "resolution", nor "position", which
-    `like` takes for it), which a reader tore the heading's rest from (1969-11-12: "Solution" over "No. 1,115")."""
-    text = " ".join(w[4] for w in words)
-    letters = re.sub(r"[^a-z]", "", text.lower())
-    return len(words) == 1 and len(letters) in (8, 9) and bool(re.match(r"\W*s[o0]lut", text, re.IGNORECASE)) and like(letters, "solution")
-
-
-def solution_heading_words(ws, k):
-    """The words of line `ws` from `k` that open a "Solution to Puzzle" heading, the fewest that read as it (the line goes on with
-    the next column's words: "Solution TO PUZZLE" | "phone circuits.", which three words always took in and no heading read),
-    else the lone word "Solution"; None where none does."""
-    for n in (1, 2, 3):
-        if solution_to_puzzle(ws[k:k + n]):
-            return ws[k:k + n]
-    return ws[k:k + 1] if solution_word(ws[k:k + 1]) else None
-
-
-def solution_over_number(lines, expected):
-    """[(number, box)] of each heading whose first line ends in words like "Solution to Puzzle" (the tail of a row the next column
-    runs on from or after: 1966-76 Gale FT, 'Solution TO PUZZLE' over a centred 'No. 1,255') and whose number, one of `expected`
-    (solution_number), is the "No N" words (NUMBER_UNDER) of a line under it across the heading's width (the first of them that reads),
-    its middle under the heading's middle and its top within two heights under the heading's foot. The heading is the fewest words
-    that read as it (solution_heading_words), whatever the line goes on with. solutions_over reads only a heading of one word
-    ("The Solution") lying wholly above its number line, and solution_headings only a number on the heading's own line."""
-    found = []
-    for ws in lines:
-        for k in range(len(ws)):
-            tail = solution_heading_words(ws, k)
-            if tail is None:
-                continue
-            head = box_of(tail)
-            h = max(head[3] - head[1], 1)
-            # (its number line may start inside the heading's own height: 1970-04-30, heading y 4333-4376, "No. 1,255" from 4362;
-            # it is under the heading where its own middle is, 1970-05-08: heading 4361-4404, "No. 1,262" 4382-4427)
-            under = sorted((u for u in lines if u is not ws and head[1] + head[3] < box_of(u)[1] + box_of(u)[3]
-                            and box_of(u)[1] <= head[3] + 2 * h and box_of(u)[0] < head[2] and box_of(u)[2] > head[0]),
-                           key=lambda u: box_of(u)[1])
-            hit = False
-            for u in under:
-                # the first reading only: the line's last word alone and with nothing after it are one fragment
-                # (each line under the heading in turn: the "No." of "No. 1,505" can be a line of its own, 1971-02-27)
-                n = None
-                for frag in (u[j:j + e] for j in range(len(u)) for e in (1, 2)):
-                    fb = box_of(frag)
-                    num = NUMBER_UNDER.match(" ".join(w[4] for w in frag))
-                    n = num and fb[0] < head[2] and fb[2] > head[0] and solution_number(num[1], expected)
-                    if n:
-                        found.append((n, box_of(tail + frag)))
-                        hit = True
-                        break
-                if n:
-                    break
-            # (only a heading that read ends the line: a word like "Solution" in a clue must not hide the heading further along it)
-            if hit:
-                break
-    return found
-
-
-def titled_solutions(span):
-    """The `solutions_of` of run_on_added reading a page's solution headings by solution_headings (the loose "Solution to Puzzle
-    No N" shape, mid-line or run on from a column, its number one SOLUTION_LAGS before a title of the leaf), boxes `span` wide (the headings' own, 0)."""
-    def read(lines, titles):
-        expected = {t - lag for t in titles for lag in SOLUTION_LAGS}
-        found = solution_headings(lines, titles)
-        have = {n for n, _ in found}
-        found += [(n, b) for n, b in solution_over_number(lines, expected) if n not in have]
-        return [(n, centred(b, span) if span else b) for n, b in found]
-    return read
-
-
 #: The series whose Gale solution boxes the ledgers hold are the headings' own (12-16: 31 of 35 hosts of answerless Sunday Times, Sunday
 #: Telegraph and Independent puzzles); the Times and the TLS were not measured, so sol_after_title does not read them.
 OWN_BOX_SERIES = frozenset(("sundaytimes", "sundaytel", "indysunday", "independent"))
@@ -11869,47 +6924,6 @@ def sol_after_title_gains(d, found):
 TELE_PRIZE_WHOLE = "telePrizeWhole"
 
 
-def tele_prize_whole_headings(lines, titles):
-    """telegraph_prize_headings, but a second line that starts above the first line's foot counts when it starts under the
-    heading's own vertical middle. The 1990s Gale boxes are ~32 px tall and the two lines of "PRIZESolution Of" (top 3558,
-    foot 3590) and "APRIL24-No.20,920" (top 3578) overlap by 12 px, which telegraph_prize_headings' flat 10 px allowance
-    refused (12-06 gap audit: 62 of 159 Saturday prize puzzles of 1986-99 whose Monday page's cached words hold the whole heading
-    read it so, 35 of them only so). A separate function: an edit of telegraph_prize_headings moves every Gale Telegraph scan
-    key (scan() reaches it), this one is reached from scan_anywhere only."""
-    want = {t - lag for t in titles for lag in TELEGRAPH_PRIZE_LAGS}
-    found = []
-    for ws in lines:
-        for k in range(len(ws)):
-            if not re.search(r"(?i)s\w?[l1]ut", ws[k][4]):
-                continue
-            text = ""
-            for j in range(k, min(len(ws), k + 4)):
-                text = (text + " " + ws[j][4]).strip()
-                if not TELEGRAPH_PRIZE.search(text):
-                    continue
-                head = ws[k:j + 1]
-                bottom = max(w[3] for w in head)
-                above = min(bottom - 10, (min(w[1] for w in head) + bottom) / 2)
-                under = [w for w in ws if w not in head and above <= w[1] <= bottom + TELEGRAPH_PRIZE_DROP]
-                rests = [ws[j + 1:]] + ([under] if under else []) + \
-                    [other for other in lines if other is not ws and other
-                     and above <= min(w[1] for w in other) <= bottom + TELEGRAPH_PRIZE_DROP]
-                for rest in rests:
-                    for s in range(len(rest)):
-                        tail = ""
-                        for e in range(s, min(len(rest), s + 4)):
-                            tail = (tail + " " + rest[e][4]).strip()
-                            m = TELEGRAPH_PRIZE_REST.match(tail)
-                            if not m:
-                                continue
-                            read = clue_text.number_figures(m.group(1))
-                            if read.isdigit() and int(read) in want:
-                                found.append((int(read), centred(box_of(head + rest[s:e + 1]), TELEGRAPH_SOLUTION_SPAN)))
-                            break
-                break
-    return found
-
-
 def tele_prize_whole(d, found):
     """Scan `found` of edition directory `d` with each Saturday prize heading tele_prize_whole_headings reads in the page's cached
     whole-page reads (never made here) added to its solutions, where it is a Gale Telegraph page whose scan titled a puzzle and
@@ -11925,27 +6939,6 @@ def tele_prize_whole(d, found):
 FT_SOL_DJVU = "ftSolDjvu"
 #: How far (pixels) from a loose heading's top a solution read by ft_headings stands for the same heading.
 FT_SOL_SAME_ROW = 40
-
-
-def ft_djvu_solutions(lines, titles, weekday):
-    """[(number, box)] of each solution heading in `lines` (an archive.org FT leaf's text lines) that the generic
-    solution_at reads (a misspelt word or "Puzzle": "Solution to Puz/lc No. 5,039", "Solution to Punk No. 5,957"; a number
-    torn or specked: "No. 2^05", "No. &176", "No. 3,254" for 5,254, which solution_number repairs to the one number the page's
-    titles imply) as a number FT_SOL_DAYS' day before a title (any other weekday: FT_RUN_ON_LAGS before one), the box
-    FT_SOLUTION_SPAN wide as ft_headings'."""
-    expected = {t - lag for t in titles for lag in ((1,) if weekday in FT_SOL_DAYS else FT_RUN_ON_LAGS)}
-    found = []
-    for ws in lines:
-        k = 0
-        while k < len(ws):
-            end = solution_at(ws, k, expected)
-            if end is None:
-                k += 1
-                continue
-            n, j = end
-            found.append((n, centred(box_of(ws[k:j + 1]), FT_SOLUTION_SPAN)))
-            k = j + 1
-    return found
 
 
 def ft_sol_djvu(d, found):
@@ -11981,11 +6974,6 @@ def ft_sol_djvu(d, found):
 INDY_SOL_DAY = "indySolDay"
 
 
-def indy_day_solutions(lines, titles):
-    """independent_day_solutions of a page with one to three titles (the scan's own limit), else none."""
-    return independent_day_solutions(lines, titles) if 1 <= len(titles) <= 3 else []
-
-
 def indy_sol_day(d, found):
     """Scan `found` of edition directory `d` with the "Yesterday's solution" / "Last Saturday's solution" captions
     independent_day_solutions reads in the page's cached whole-page reads (never made here) added to its solutions, where
@@ -12007,64 +6995,6 @@ def indy_sol_day(d, found):
 #: its gaps mended (LATTICE_JOIN: scan breaks in a rule), whose bounding box is a grid's shape (squared) a share LATTICE_SHARE of the
 #: page's width and shows a crossword's lattice (box_lattice).
 FT_LATTICE_READ = "ftLatticeRead"
-LATTICE_RULE = 36
-LATTICE_JOIN = (5, 11, 21, 31)
-LATTICE_SHARE = (0.08, 0.4)
-#: LATTICE_APART: the dilations (LATTICE_JOIN's smaller) cited_box tries on a page where neither lattice_blocks nor closed_lattice_blocks
-#: finds a block: a grid printed hard against another (a Gale Telegraph's Quick grid under the cryptic's, its frame a few pixels below) is
-#: joined to it by the least of LATTICE_JOIN into one patch that is no square (1940-57 Telegraph pages ended "no puzzle" though their
-#: number was pinned). The Quick's grid then stands alone as a block too, so only a block read as a CRYPTIC_GRID is taken (apart_blocks):
-#: where the cryptic's own is not found, the Quick's 13x13 is never titled in its place.
-LATTICE_APART = (1, 3)
-CRYPTIC_GRID = (15, 15)
-
-
-def lattice_blocks(img, joins=None):
-    """[box] of each block of ruled lines on page `img` that is a crossword's lattice: a square (squared) a share LATTICE_SHARE of the
-    page's width, boxed at its rules' own ink. Each dilation of LATTICE_JOIN (at SCAN_WIDTH, the page's scale) joins the rules' broken
-    pieces; a block found at a smaller dilation stands once (a later one overlapping it is its looser box). Top-left first. `joins` names
-    other dilations (LATTICE_APART)."""
-    import numpy as np
-    cv2 = ocr_clues.capped_cv2()
-    s = img.width / SCAN_WIDTH
-    gray = np.asarray(img.convert("L"), dtype=np.uint8)
-    ink = (gray < trove_grid.otsu(gray[::4, ::4])).astype(np.uint8)
-    rule = max(20, int(round(LATTICE_RULE * s)))
-    rules = cv2.morphologyEx(ink, cv2.MORPH_OPEN, np.ones((1, rule), np.uint8)) \
-        | cv2.morphologyEx(ink, cv2.MORPH_OPEN, np.ones((rule, 1), np.uint8))
-    out, tried = [], set()
-    for join in joins or LATTICE_JOIN:
-        k = int(round(join * s)) | 1
-        n, lab, stats, _ = cv2.connectedComponentsWithStats(cv2.dilate(rules, np.ones((k, k), np.uint8)), connectivity=8)
-        for i, (x, y, w, h, _) in enumerate(stats.tolist()):
-            if i == 0 or not squared(w, h) or not LATTICE_SHARE[0] * img.width <= w <= LATTICE_SHARE[1] * img.width:
-                continue
-            if any(min(x + w, b[2]) - max(x, b[0]) > 0.5 * w and min(y + h, b[3]) - max(y, b[1]) > 0.5 * h for b in out):
-                continue
-            ys, xs = np.nonzero(rules[y:y + h, x:x + w] & (lab[y:y + h, x:x + w] == i))
-            if not len(xs):
-                continue
-            box = (x + int(xs.min()), y + int(ys.min()), x + int(xs.max()) + 1, y + int(ys.max()) + 1)
-            if box in tried:
-                continue
-            tried.add(box)
-            if squared(box[2] - box[0], box[3] - box[1]) and box_lattice(img, box):
-                out.append(box)
-    return sorted(out, key=lambda b: (b[1], b[0]))
-
-
-def apart_blocks(img):
-    """[box] of the blocks lattice_blocks finds at LATTICE_APART whose crop trove_grid reads as a CRYPTIC_GRID."""
-    import io
-    out = []
-    for box in lattice_blocks(img, LATTICE_APART):
-        buf = io.BytesIO()
-        img.crop(box).convert("L").save(buf, "PNG")
-        buf.seek(0)
-        grid, _ = trove_grid.read_grid(buf)
-        if grid and (len(grid), len(grid[0])) == CRYPTIC_GRID:
-            out.append(box)
-    return out
 
 
 def closed_lattice_blocks(img):
@@ -12098,12 +7028,6 @@ def lattice_near_title(img, title):
 
 #: LATTICE_READ: the stamp FT_LATTICE_READ names, on a page of any Gale paper lattice_titled looked over.
 LATTICE_READ = FT_LATTICE_READ
-
-
-def lattice_paper(paper):
-    """Whether `paper` is one lattice_titled looks over: a Gale paper (its pages are whole newspaper pages a small crossword block
-    can stand on) other than the Times, whose pages scan_anywhere's own rescans (SMALL_TITLE, FOOTER_TITLE, ...) already go over."""
-    return paper.item.pattern.startswith("Gale") and paper is not GALE
 
 
 def lattice_titled(d, found):
@@ -12157,29 +7081,6 @@ GALE_CLUE_DATED = "galeClueDated"
 #: The Gale papers whose puzzle number runs one an issue (six a week, held neighbours implying a day's: CLUE_DATED_PAPERS' rule for
 #: the archive.org copies), so a page printing one cryptic's clue block is numbered by its date when no title or heading read.
 GALE_CLUE_PAPERS = ("galeft", "galetelegraph")
-
-
-def gale_clue_block(reads):
-    """The box of the clue block the whole-page reads `reads` (a list of word lists, one per page reader) print, or None. As
-    clue_block (CLUE_BLOCK_ENUMS enumerations, clues of median CLUE_BLOCK_WORDS words, a DOWN line, no Christmas, Quick/Concise or Prize Financial
-    heading) but on a whole newspaper page's lines, whose readers tear the column's head: the box is the one lone ACROSS line
-    when a read has one; a read with none (a Gale FT's "1 Firm support ACROSS", the heading and the first clue in a line) takes the
-    ACROSS word of any line when it is the only one; a read with two lone ACROSS lines or two ACROSS words (two puzzles) is none. The first read giving a box wins."""
-    for words in reads:
-        lines = printed_lines(words)
-        whole = " ".join(w[4] for ws in lines for w in ws)
-        lone = [box_of(ws) for ws in lines if len(ws) == 1 and ACROSS_LINE.match(ws[0][4])]
-        anywhere = [tuple(w[:4]) for ws in lines for w in ws if ACROSS_LINE.match(w[4])]
-        if len(lone) > 1 or not (lone or len(anywhere) == 1) or re.search(r"(?i)christm|(?:quick|concise|financial)\W{0,3}cross", whole) \
-                or not any(_DOWN_LINE.match(w[4]) for ws in lines for w in ws):
-            continue
-        clues = _CLUE_ENUM.split(whole)[:-1]
-        if len(clues) < CLUE_BLOCK_ENUMS:
-            continue
-        counts = sorted(len(re.sub(r"^\W*\d{1,2}\b", "", c).split()) for c in clues)
-        if counts[len(counts) // 2] >= CLUE_BLOCK_WORDS:
-            return lone[0] if lone else anywhere[0]
-    return None
 
 
 def gale_page_reads(d, leaf):
@@ -12249,24 +7150,6 @@ CLOSED_BLOCKS = "closedBlocks"
 CITED_SOLS_READ = "citedSolsRead"
 #: How many days either side a page's issue the neighbouring issues that vouch its cited number are taken from (cited_neighbours).
 CITED_NEAR_DAYS = 10
-#: How like the cited number's figures a heading's must read to be that number's heading (SequenceMatcher ratio): a misread digit
-#: or one figure more or less ("5478" read "54178", "9154" for 9153) stands, another number does not.
-CITED_FIGURES_LIKE = 0.75
-#: A title line's words: "CROSSWORD PUZZLE No. 2,341", "TO-DAY'S CROSSWORD PUZZLE", "Daily Telegraph Crossword Puzzle No. 3,616"; and
-#: its figures after "No".
-CITED_TITLE_WORDS = re.compile(r"cr[o0]ss\s?w[o0]rd|puzz", re.IGNORECASE)
-CITED_TITLE_NUMBER = re.compile(r"n[o0x]\W{0,3}\s*([\dTIlSO][\dTIlSO,.\s]{1,7}[\dTIlSO])", re.IGNORECASE)
-CITED_NOT_TITLE = re.compile(r"solution|yesterday|quick|concise|winners|prize\W{0,3}comp", re.IGNORECASE)
-#: A title with no "No" before its figures, the FT Saturday's "CROSSWORD 13,O31 SET BY MUDD" (an O for a nought, the words run
-#: together at times): the figures stand between the title word and "set by", so a winners' list line ("Crossword 13,019: M Baylor")
-#: and a prize form's ("marked Crossword 13,031 on the envelope") are none.
-CITED_TITLE_BARE = re.compile(r"cr[o0]ss\s?w[o0]rd\W{0,3}\s*([\dTIlSO][\dTIlSO,.\s]{1,7}[\dTIlSO])\s*set\s*by", re.IGNORECASE)
-#: The title of a puzzle of another series that shares the page ("POLYMATH 493 SET BY FALCON" beside "CROSSWORD 13,031 SET BY MUDD",
-#: every FT Saturday 2005-10): the name, its number and "set by". The block that title heads is that series' puzzle, never the
-#: cited one's (other_series_titles, other_headed, other_series_grid).
-OTHER_SERIES_TITLE = re.compile(r"\b(polymath)\W{0,3}[\dTIlSO,.]{1,6}\s*set\s*by", re.IGNORECASE)
-#: A figure's look-alikes in a heading's number, read as the figures they stand for.
-FIGURE_LIKE = str.maketrans("OoIlS", "00115")
 #: {edition dir: (number, has_grid)}: Gale's citation of the page (gale_citation.of_rows), read once.
 _CITED_PAGES = {}
 
@@ -12378,48 +7261,6 @@ def cited_settled(d, day, paper):
     return gale_citation.settled(day, n, near, filed, issues)
 
 
-def cited_placed(n, day, held, paper):
-    """(number, None) a cited number `n` (vouched by the neighbouring issues) files as for `day`, or (None, why): not the number of a
-    puzzle filed for another day. Its order among the filed ones and its step with them are telegraph_number_off's / ft_count_off's."""
-    if n in held and held[n] != day:
-        return None, f"No {n} is already filed for {held[n]}, not {day}"
-    return n, None
-
-
-def cited_figures_agree(digits, number):
-    """Whether a heading's `digits` read as cited `number`'s figures, loosely (CITED_FIGURES_LIKE)."""
-    digits = re.sub(r"\D", "", (digits or "").translate(FIGURE_LIKE))
-    return len(digits) >= 2 and SequenceMatcher(None, digits, str(number)).ratio() >= CITED_FIGURES_LIKE
-
-
-def other_series_titles(reads):
-    """[(box, name)] of each line of the cached whole-page `reads` that is the title of another series' puzzle (OTHER_SERIES_TITLE): a
-    page that prints two crosswords (the FT Saturday's Polymath left of the cryptic) holds the one's title over its own block."""
-    out = []
-    for words in reads:
-        for ws in printed_lines(words):
-            m = OTHER_SERIES_TITLE.search(" ".join(w[4] for w in ws))
-            if m:
-                out.append((box_of(ws), m.group(1).lower()))
-    return out
-
-
-def box_gap(a, b):
-    """How far apart boxes `a` and `b` stand (0 where they meet)."""
-    return math.hypot(max(a[0] - b[2], b[0] - a[2], 0), max(a[1] - b[3], b[1] - a[3], 0))
-
-
-def other_headed(blocks, titles, bands_of):
-    """{block: name} of the lattice `blocks` another series' title heads: each of `titles` ([(box, name)], other_series_titles) heads
-    the one block it stands in a title band of (`bands_of(block)`) that is nearest to it, none where it stands in no block's bands."""
-    out = {}
-    for box, name in titles:
-        near = [(box_gap(box, tuple(g)), tuple(g)) for g in blocks if any(box_within(box, band) for band in bands_of(g))]
-        if near:
-            out[min(near)[1]] = name
-    return out
-
-
 #: {(edition dir, leaf): [(box, name)]} of other_series_titles of that page's cached reads, read once a process.
 _OTHER_TITLES = {}
 
@@ -12444,85 +7285,11 @@ def other_series_grid(d, leaf, img, gbox):
     return None
 
 
-def cited_headings(lines, number):
-    """[(box, kind, agrees)] the headings printed `lines` hold: the Telegraph's cryptic row "No. N ACROSS" (telegraph_loose_heading; kind
-    "across") and a title line "CROSSWORD PUZZLE No. N" (kind "title", the figures none when the page prints none); `agrees` whether
-    the figures read as cited `number`'s."""
-    out = []
-    found = telegraph_loose_heading(lines)
-    if found is not None and found[1]:
-        out.append((found[0], "across", cited_figures_agree(found[1], number)))
-    elif found is not None:
-        out.append((found[0], "across", False))
-    # CITED_WINDOWS: the heading as the tail of a line the column before it ran into ("strip and the Gulf of Akaba. Mr. No. 9711 ACROSS"),
-    # which telegraph_loose_heading's short-line rule drops: its figures are the tail's, a DOWN line at its height beside it.
-    quick = quick_rows(lines)
-    downs = [box_of(ws) for ws in lines if TELEGRAPH_DOWN_LINE.match(" ".join(w[4] for w in ws))]
-    for ws in lines:
-        if len(" ".join(w[4] for w in ws)) < TELEGRAPH_HEAD_LEN:
-            continue
-        tail = clue_text.heading_tail([w[4] for w in ws], TELEGRAPH_HEAD_LEN)
-        if tail is None:
-            continue
-        box = box_of(ws[tail[0]:])
-        if not on_quick_row_or_under(box, quick) and any(abs(dn[1] - box[1]) <= TELEGRAPH_PAIR_Y and dn[0] > box[0] for dn in downs):
-            out.append((box, "across", cited_figures_agree(tail[1], number)))
-    for ws in lines:
-        text = " ".join(w[4] for w in ws)
-        if not CITED_TITLE_WORDS.search(text) or CITED_NOT_TITLE.search(text) or len(text) > 80:
-            continue
-        m = CITED_TITLE_BARE.search(text) or CITED_TITLE_NUMBER.search(text)
-        figures = clue_text.number_figures(m.group(1)) if m else ""
-        out.append((box_of(ws), "title", bool(figures) and cited_figures_agree(figures, number)))
-    return out
-
-
-def title_over_box(block, img):
-    """A title box over lattice `block` when the page prints none: a line's height, as wide as the block, standing just clear over it
-    (locate_grid wants a grid wholly under its title)."""
-    h = max(24, img.width // 90)
-    return (block[0], max(0, block[1] - 8 - h), block[2], max(1, block[1] - 8))
-
-
-def box_within(box, band):
-    """Whether the middle of `box` lies in `band` (both (x0, y0, x1, y1))."""
-    cx, cy = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
-    return band[0] <= cx <= band[2] and band[1] <= cy <= band[3]
-
-
 #: citedBox of a scan whose title is a heading cited_box took loosely (its figures unread) beside a ruled lattice block.
 CITED_LOOSE_BOX = "the across heading beside a ruled lattice block"
 #: The stamp of a scan cited_titled made once cited_box read the band over a band that cut the clue block (cut_band_lines); a scan without it that
 #: took its heading loosely (CITED_LOOSE_BOX) and is not whole is scanned again once (cited_cut_stale).
 CITED_CUT = "citedCut"
-
-
-def block_cut(words, band):
-    """Whether the heading clue_block_heading puts over the printed `words` of `band` ((x0, y0, x1, y1)) stands on the band's top edge: the
-    first clue line it heads is no more than a line under the band's top, so the clue block runs on over the band (its first lines are in
-    the band over it) and the box is a clue line's, not the block's heading. False where no run of clue counts gives a box."""
-    words = [w for w in words if len(w) >= 5]
-    if len(words) < 2:
-        return False
-    lines = printed_lines(words)
-    box = clue_block_heading(lines, quick_rows(lines))
-    return box is not None and box[3] + 5 - band[1] < window_measure(words)[0]
-
-
-def cut_band_lines(read, band):
-    """The printed lines of `band` read by `read(box) -> words` joined with the bands directly over it (the band's own width and height)
-    for as long as the clue block runs to the top edge (block_cut): one more band a time, to the first gap over the block's first line or
-    the page top (a band reaching y 0 is the last). `read` is cited_box's band_words of one reader."""
-    words = list(read(band))
-    top = tuple(band)
-    while top[1] > 0 and block_cut(words, top):
-        up = (top[0], max(0, top[1] - (top[3] - top[1])), top[2], top[1])
-        more = list(read(up))
-        if not more:
-            break
-        words = more + words
-        top = (top[0], up[1], top[2], top[3])
-    return printed_lines(words)
 
 
 def cited_cut_headings(lines, number):
@@ -12717,36 +7484,6 @@ def cited_titled(d, found, early=False):
 
 #: How far over a solution grid's top (in grid heights) its heading's words stand (two lines: "SOLUTION COMPETITION" over "OF AUG. 1-No. 10,481").
 CITED_HEAD_REACH = 0.35
-#: A heading that is not the cryptic's: the Quick's ("Yesterday's Quick Solution").
-CITED_NOT_SOLUTION = re.compile(r"qu[il1]ck|q\w{2}ck|yester|y\w{3}rd", re.IGNORECASE)
-#: A prize heading's words ("SOLUTION COMPETITION OF APRIL 4-5", "PRIZE SOLUTION"): the Saturday prize's solution, TELEGRAPH_PRIZE_DAYS on.
-CITED_PRIZE_WORD = ("competition", "prize")
-
-
-def cited_solution_word(text):
-    """Whether `text` reads as the word "solution" (its first eight letters, so "SOLUTIONNo.10.501" does; "resolution" does not)."""
-    word = re.sub(r"[^a-z]", "", text.lower())[:8]
-    return len(word) >= 5 and not word.startswith("re") and like(word, "solution")
-
-
-def cited_prize_dated(day):
-    """Whether a prize heading on the page of `day` can be numbered by date: TELEGRAPH_PRIZE_DAYS before it is a Saturday, the prize
-    puzzle's day (1935-05-24's report of No. 2,997 is nine days after a Wednesday, and was taken for that day's 2994)."""
-    return (day - datetime.timedelta(days=TELEGRAPH_PRIZE_DAYS)).weekday() == 5
-
-
-def cited_prize_heading(words, grid):
-    """The nearest line over `grid` ((x0, y0, x1, y1)), in its column, that says "competition" or "prize" and prints a number of three
-    or more figures ("Prize Competition No. 2,997", over the winners' names and the solution's own heading); "" when none does."""
-    slack = (grid[2] - grid[0]) / 4
-    over = [w for w in words if grid[0] - slack <= (w[0] + w[2]) / 2 <= grid[2] + slack and w[3] <= grid[1] + 4]
-    found = []
-    for ln in printed_lines(over) if over else []:
-        text = " ".join(w[4] for w in ln)
-        said = any(like(re.sub(r"[^a-z]", "", w.lower()), m) for w in text.split() for m in CITED_PRIZE_WORD)
-        if said and re.search(r"\d[,.\s]?\d\d", text) and not CITED_NOT_SOLUTION.search(text):
-            found.append((max(w[3] for w in ln), text))
-    return max(found)[1] if found else ""
 
 
 def cited_evidence_number(d, day, paper, number, prize):
@@ -12769,30 +7506,6 @@ def cited_evidence_number(d, day, paper, number, prize):
     if len(held) == 1 and number - next(iter(held)) in lags:
         return next(iter(held))
     return None
-
-
-def cited_heading_number(texts, evidence, number, printed_only=False):
-    """The number a solution heading (its words as each reader read them over the grid, `texts`) is of: the figures printed when a reader
-    read them clean as one of the paper's measured lags before `number` (all such readers agreeing), else `evidence`
-    (cited_evidence_number) when no reader printed figures that disagree with it (cited_figures_agree), no figures read at all being no
-    disagreement; with no evidence, the one number solution_number repairs the figures to, among SOLUTION_LAGS before `number`. None where
-    it cannot be pinned. `printed_only`: none but figures read clean (a prize box no date pins, cited_prize_dated)."""
-    lags = SOLUTION_LAGS + HOLIDAY_LAGS + TELEGRAPH_PRIZE_LAGS + (PRIZE_LAG,)
-    runs = []
-    for text in texts:
-        found = [re.sub(r"\D", "", r) for r in re.findall(r"\d(?:[\d,.\s]*\d)?", text)]
-        found = [f for f in found if len(f) >= 3]
-        runs.append(max(found, key=len) if found else "")
-    clean = {int(r) for r in runs if r.isdigit() and number - int(r) in lags}
-    if len(clean) == 1:
-        return clean.pop()
-    if clean or printed_only:
-        return None
-    if evidence is not None:
-        return evidence  # (figures read clean as no number a lag before are a misread of it: the heading is the issue before's)
-    expected = {number - lag for lag in SOLUTION_LAGS}
-    read = {solution_number(r, expected) for r in runs if r}
-    return read.pop() if len(read) == 1 and None not in read else None
 
 
 def cited_solutions(d, leaf, day, number, paper, have=()):
@@ -12868,14 +7581,6 @@ def cited_sols_stale(row):
            if isinstance(s.get("number"), int) and isinstance(t["number"], int)):
         return False
     return not any(v.get("answers") or v.get("solutionFrom") or v.get("gridFromSolution") for v in row.get("verdicts") or ())
-
-
-def title_over_paper(paper):
-    """`paper` read with its clue lists under its grid (clues_above off): a copy, the one Paper never changed."""
-    import copy
-    other = copy.copy(paper)
-    other.clues_above = False
-    return other
 
 
 def title_heads_grid(img, title):
@@ -12999,122 +7704,13 @@ SMALL_FRAG = "smallFrag"
 #: 11-02: 1930 ~243, 1931 308, 1932 304 and 1933 94 pages stood scanned to no puzzle, every read ending
 #: "nothing filed (vlm 0)" in ~25 s (the cached whole-page reads hold the title and heading, 1931-03-27's 357).
 SMALL_YEARS = ("1930", "1933")
-#: The last puzzle number the title prints without a thousands comma.
-SMALL_TOP = 1099
-#: How far a small title's number may stray from times1930_expected_number's (the Gale pages skip a few more
-#: closed days than TIMES_1930_CLOSED holds).
-SMALL_SLACK = 12
-#: The 1930-33 title as the OCR reads it, its words often run together ("THETIMESCROSSWORDPUZZLENo.357"): a
-#: 1-3 digit number, not the head of a "1,041".
-TITLE_SMALL = re.compile(r"cross\s?w[o0]rd\W{0,3}\s*p\w{2,5}\W{0,3}\s*n[o0x]\W{0,3}\s*(\d{1,4})(?![\d,]|\.\d)", re.IGNORECASE)
-#: "SOLUTION OF PUZZLE No. 356", under the clues.
-SOLUTION_SMALL = re.compile(r"^\W*(?:\S{1,2}\s+)?s[o0]luti[o0]n\s*(?:[o0][fpv]|t[o0])\s*p\w{2,5}\W{0,3}\s*[nx][o0x]\W{0,3}\s*(\d{1,4})(?![\d,]|\.\d)(?!\W{0,3}\s*w[il1]{2})",
-                            re.IGNORECASE)
-#: The footer under the clues: "Solution of puzzle No. 357, will appear in The Times to-morrow", the puzzle on
-#: its page in figures.
-FOOTER_SMALL = re.compile(r"s[o0]luti[o0]n\s*[o0][fpv]\s*p\w{2,5}\s*n[o0x]\W{0,3}\s*(\d{3,4})\W{0,3}\s*w[il1]{2}", re.IGNORECASE)
-#: The printed heading with "SOLUTION OF" lost to a misread or a column break ("PUZZLE No.60", "ZZLE NO. 29",
-#: "UZZLENo.574"; the small capitals only, so not the footer's "puzzle No. 75, will appear"), its number maybe
-#: split by a space ("No. 3 25" for 325). 11-16: 44 Gale Times pages of 1930-32 had no heading small_titles
-#: took (no "SOLUTION OF" in either read, or only one read of it), their title unread.
-HEADING_FRAGMENT = re.compile(r"P?U?Z?ZL[EN]\W{0,3}\s*[NX][O0]?\W{0,3}\s*([\dSGBOIlTZ]{1,4})(?:\s([\dSGBOIlTZ]{1,3}))?(?![\dSGBOIlTZ,]|\.\d)(?!\W{0,3}\s*W[IL1]{2})")
 #: The figures a heading's digits are misread as, by the letters standing in for them.
 HEADING_DIGITS = str.maketrans("SGBOIl", "568011")
-#: The figures each letter of a heading's number may stand for ("S" is a 5 or an 8: "1S6" for 186, "5S3" for 583).
-HEADING_ALTS = {"S": "58", "G": "6", "B": "8", "O": "0", "I": "1", "l": "1", "T": "7", "Z": "2"}
 #: The stamp of a SMALL_READ scan made once small_titles read a heading's letter-for-figure by the figures the
 #: date's number is nearest to (heading_figures: "1S6" is 186 not 156) and took one read of a heading within
 #: SMALL_LONE of the date's number (the other reader's lost), with "SOLUTION OF PUZZLE'No: 161" and "Xo." read.
 #: 11-16: 71 Gale Times 1930-32 pages (no heading read twice) stood scanned to no puzzle; their cached reads hold it.
 SMALL_FIGURES = "smallFigures"
-#: How far a heading's number plus one may stray from the date's number when only one read gives it (drift runs
-#: -3 to -7 in 1932: the pages skip more closed days than TIMES_1930_CLOSED holds).
-SMALL_LONE = 8
-
-
-def heading_figures(digits, want):
-    """The number the heading's `digits` (figures and the letters HEADING_ALTS names) read as that puts
-    number + 1 nearest `want`: ("1S6", 187) is 186."""
-    best = None
-    for combo in itertools.product(*(HEADING_ALTS.get(c, c) for c in digits)):
-        n = int("".join(combo))
-        if best is None or abs(n + 1 - want) < abs(best + 1 - want):
-            best = n
-    return best
-#: A word of a title's "THE TIMES", ahead of its "Crossword".
-TITLE_LEAD =re.compile(r"\W*(?:t[hb]?[eo]|t[il1]m\w{0,4})\W*$", re.IGNORECASE)
-
-
-def small_titles(reads, day, leaf):
-    """([{"number", "leaf", "box"}], [{"number", "leaf", "box"}]) of the title and the solution headings of a
-    1930-33 Gale Times leaf read from its page readers' `reads` (lists of (x0, y0, x1, y1, text) words):
-    a title (TITLE_SMALL) within SMALL_SLACK of the number `day` implies (times1930_expected_number) that at
-    least two prints back: reads of the title, of the footer's figures (FOOTER_SMALL), of a solution heading
-    (SOLUTION_SMALL) one SOLUTION_LAGS before it; one title only (the best backed, none on a tie). Its solution
-    headings are those SOLUTION_LAGS before it. The boxes are the first read's. With no such title, ([], the
-    heading) of the one solution heading two reads give, a day before the date's number, that no footer
-    figures name another puzzle than (the title unread, boxed over the grid by solution_titled)."""
-    want = times1930_expected_number(day)
-    titles, sols, feet = {}, {}, {}
-    for words in reads:
-        lines = printed_lines(words)
-        lines += [ln[k:] for ln in lines for k in range(1, len(ln)) if HEADING_START.match(ln[k][4])]
-        # A title set on two lines ("THE TIMES SCrossword" over "PUZZLE No.382"): the pair is one line.
-        lines += [a + b for a, b in zip(lines, lines[1:])
-                  if re.search(r"cross\s?w\S*$", " ".join(str(w[4]) for w in a), re.IGNORECASE)
-                  and 0 <= b[0][1] - a[0][3] <= 2 * (a[0][3] - a[0][1])]
-        seen = set()
-        for ws in lines:
-            text = " ".join(str(w[4]) for w in ws).replace("$", "S")
-            heading = SOLUTION_SMALL.match(text)
-            num = int(heading[1]) if heading else None
-            hits = []
-            t = None if heading else TITLE_SMALL.search(text)
-            if not t:  # a heading's "PUZZLE No. 60" without its "SOLUTION OF", or its number split by a space
-                frag = HEADING_FRAGMENT.search(text)
-                if frag:
-                    a, b = frag[1], frag[2] or ""
-                    f = heading_figures(a, want)
-                    if b and abs(heading_figures(a + b, want) + 1 - want) < abs(f + 1 - want):
-                        f = heading_figures(a + b, want)
-                    if num is None or abs(f + 1 - want) < abs(num + 1 - want):
-                        num = f
-            if num is not None:
-                hits.append((sols, num, 0))
-            hits += [(feet, int(m[1]), 0) for m in [FOOTER_SMALL.search(text)] if m]
-            if t:  # the title's box opens on the "THE TIMES" ahead of "Crossword"
-                at = [len(" ".join(str(w[4]) for w in ws[:j])) + (j > 0) for j in range(len(ws))]
-                k = max([j for j, a in enumerate(at) if a <= t.start()] or [0])
-                while k > 0 and TITLE_LEAD.match(str(ws[k - 1][4])):
-                    k -= 1
-                hits.append((titles, int(t[1]), k))
-            for table, n, k in hits:
-                if (id(table), n) not in seen:
-                    seen.add((id(table), n))
-                    table.setdefault(n, []).append(box_of(ws[k:]))
-    backed = {n: len(titles.get(n, ())) + len(feet.get(n, ())) + sum(len(sols.get(n - lag, ())) for lag in SOLUTION_LAGS)
-              for n in titles if 0 < n <= SMALL_TOP and abs(n - want) <= SMALL_SLACK}
-    backed = {n: v for n, v in backed.items() if v >= 2}
-    best = sorted(backed.values(), reverse=True)
-    if best and best[1:2] != best[:1]:
-        n = next(k for k, v in backed.items() if v == best[0])
-        return ([{"number": n, "leaf": leaf, "box": tuple(titles[n][0])}],
-                [{"number": s, "leaf": leaf, "box": tuple(sols[s][0])} for s in sorted(sols) if n - s in SOLUTION_LAGS])
-    # No title read twice or beside a heading: the solution headings two reads give (the day before's, within
-    # SMALL_SLACK of the date's number) and no footer figures naming another puzzle, a title not read but for
-    # its number (solution_titled boxes it over the grid the heading is printed under).
-    # (read once, a heading naming the very number before the date's stands too: one reader lost the other's.)
-    heads = [s for s, b in sols.items() if (len(b) >= 2 or -SMALL_LONE <= s + 1 - want <= 1) and 0 < s + 1 <= SMALL_TOP
-             and abs(s + 1 - want) <= SMALL_SLACK
-             and all(n == s + 1 for n in feet)]
-    heads.sort()
-    if len(heads) == 2 and heads[1] - heads[0] == 5:  # (a Saturday's prize heading beside the day before's)
-        heads = heads[1:]
-    if len(heads) > 1 and want - 1 in heads:  # (a title's "PUZZLE No. 75" read beside the heading's 74)
-        heads = [want - 1]
-    if len(heads) != 1:
-        return [], []
-    return [], [{"number": s, "leaf": leaf, "box": tuple(sols[s][0])} for s in sorted(sols) if heads[0] - s in (0, 5)]
 
 
 def small_titled(d, found):
@@ -13202,49 +7798,7 @@ INDY_TITLE_READ = "indyTitled"
 INDY_LOOKED = "indyLooked"
 
 
-_INDY_MONTHS = ("january", "february", "march", "april", "may", "june", "july", "august", "september", "october",
-                "november", "december")
-
-
 INDY_RUN_HEADING = re.compile(r"CRYPTICCROSSWORD#?(\d{4,7})BY", re.IGNORECASE)
-
-
-def indy_dated_number(text, day, want):
-    """The puzzle number in the whole-page read line `text` ("Cryptic Crossword #795311 April 2012", the number run
-    into the printed day) of the heading printed under `day`'s date, within the paper's slack of `want`; None where
-    the line holds no such heading or the date it prints is not `day`'s. A date that agrees is the second witness."""
-    m = re.search(r"#\s*(\d{4,7})\s*(\d{1,2})?\s*([A-Za-z]{3,9})\s*(20\d\d)", text)
-    if not m or m[3].lower() != _INDY_MONTHS[day.month - 1] or int(m[4]) != day.year:
-        return None
-    digits, ds = m[1], str(day.day)
-    if m[2]:
-        if m[2] != ds:
-            return None
-    elif digits.endswith(ds) and len(digits) > len(ds):
-        digits = digits[:-len(ds)]
-    n = int(digits)
-    return n if abs(n - want) <= GALE_INDEPENDENT.slack else None
-
-
-#: The 2004-05 Independent's number line under "THE MONDAY CROSSWORD": "No. 5455 Monday 12 April" (the readers drop the
-#: "No." or run it all together: "5455Monday12April"), also "No 7294, 2 March".
-_INDY_DAY_NUMBER = re.compile(r"(?<!\d)(\d{4})\s*[,.]?\s*(?:(mon|tues|wednes|thurs|fri|satur|sun)day\W{0,3}\s*)?"
-                              r"(\d{1,2})\s*([A-Za-z]{3,9})\b", re.IGNORECASE)
-
-
-def indy_day_number(text, day, want):
-    """The puzzle number of the "No. 5455 Monday 12 April" line `text` where the date it prints (its day of the month, its
-    month and, if given, its weekday) is `day`'s and the number is within the paper's slack of `want`; None otherwise.
-    The date that agrees is the second witness."""
-    for m in _INDY_DAY_NUMBER.finditer(text):
-        if m[4].lower() != _INDY_MONTHS[day.month - 1] or int(m[3]) != day.day:
-            continue
-        if m[2] and ("mon", "tues", "wednes", "thurs", "fri", "satur", "sun")[day.weekday()] != m[2].lower():
-            continue
-        n = int(m[1])
-        if abs(n - want) <= GALE_INDEPENDENT.slack:
-            return n
-    return None
 
 
 def indy_titled(d, found):
@@ -13341,100 +7895,6 @@ INDY_TWO_LINE_LOOKED = "indyTwoLine"
 INDY_HEAD_POOLED_LOOKED = "indyPooled"
 #: The key of a Gale Independent scan indy_titled read with the stacked banner and the 1-3 figure number (indy_stacked_banners): its rescan is done.
 INDY_STACKED_LOOKED = "indyStacked"
-
-
-#: The Independent's 1993-94 heading, split over lines: "THE INDEPENDENT Crossword" in big capitals, and apart from it (under it,
-#: or on the ACROSS/DOWN heading row of the Saturday prize crossword, under the entry coupon) its number, then the setter:
-#: "No. 2297 ... by Aelred" (read "o.2297", "[o. 2297", "0. 2297"). No line carries both, so independent_headings found none, the
-#: readers also running the neighbouring column's words onto the banner's line (r314 11-27: 186 of 188 pages 1993-12..1994-12, a
-#: crossword on each). INDY_TWO_LINE_TITLE opens the banner, INDY_TWO_LINE_NUMBER the number line.
-INDY_TWO_LINE_TITLE = re.compile(r"INDEP", re.IGNORECASE)
-#: The number's figures are any count up to four (INDY_NUMBER_FIGURES): the paper numbered 1-999 in its first three years (1986-89),
-#: and the paper's slack round the date's number is what keeps a stray figure out.
-INDY_TWO_LINE_NUMBER = re.compile(r"^\W{0,3}(?:[Nn]|\[|\()?[A-Za-z0]?[.,:;]?\s*(\d{1,4})(?!\d)(.*)$")
-INDY_TWO_LINE_STRICT = re.compile(r"^\W{0,3}[Nn][oO0][.,:;]?\s*(\d{1,4})(?!\d)(.*)$")
-#: The setter's "by": a word of its own or glued to a capitalised name ("byPhi", the run-together reader).
-INDY_BY = re.compile(r"\W*[bB][yY](?:\b|(?=[A-Z]))")
-#: How far under its banner's top, in banner heights, the number line may stand (the Saturday coupon between them: 5 heights).
-INDY_TWO_LINE_REACH = 10
-
-
-def indy_banner_text(line):
-    """Whether `line` holds "INDEPENDENT CROSSWORD" as the readers misspell it: after an INDEP... stem, within ten letters, a run of
-    nine letters at most two edits (substitutions, drops, additions) from CROSSWORD ("CROSSWDRD", "GROSSWORD", "Crossword")."""
-    u = re.sub(r"\W", "", line).upper()
-    for m in INDY_TWO_LINE_TITLE.finditer(u):
-        rest = u[m.end():m.end() + 17]
-        for k in range(0, 9):
-            for n in (8, 9, 10):
-                if k + n <= len(rest) and edit_distance_within(rest[k:k + n], "CROSSWORD", 2):
-                    return True
-    return False
-
-
-def edit_distance_within(a, b, limit):
-    """Whether the Levenshtein distance of `a` and `b` is at most `limit`."""
-    prev = list(range(len(b) + 1))
-    for i, ca in enumerate(a, 1):
-        cur = [i]
-        for j, cb in enumerate(b, 1):
-            cur.append(min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (ca != cb)))
-        prev = cur
-    return prev[-1] <= limit
-
-
-def indy_stacked_banners(lines):
-    """[box] of each banner printed on two lines, "THE INDEPENDENT" over "CROSSWORD" (the 1987-88 heading: the readers give a line
-    each): a line with the INDEP stem (INDY_TWO_LINE_TITLE) and, starting under it within its own height and no further left than
-    half its width before it, no further right than its right edge, a line of nine letters at most two edits from CROSSWORD."""
-    box = box_of
-    out = []
-    for top in lines:
-        if not INDY_TWO_LINE_TITLE.search(re.sub(r"\W", "", " ".join(str(w[4]) for w in top))):
-            continue
-        tx0, ty0, tx1, ty1 = box(top)
-        for low in lines:
-            letters = re.sub(r"\W", "", " ".join(str(w[4]) for w in low)).upper()
-            lx0, ly0, lx1, ly1 = box(low)
-            if low is not top and 8 <= len(letters) <= 10 and edit_distance_within(letters, "CROSSWORD", 2) \
-                    and 0 <= ly0 - ty0 <= 2 * (ty1 - ty0) and tx0 - (tx1 - tx0) / 2 <= lx0 and lx1 <= tx1 + (tx1 - tx0) / 2:
-                out.append((min(tx0, lx0), ty0, max(tx1, lx1), ly1))
-                break
-    return out
-
-
-def indy_two_line(lines, want, whole=None):
-    """[(number, box)] of the split Independent headings in `lines`: a line opening "No. NNNN" (any misread of "No", or none),
-    NNNN within the paper's slack of `want`, with "by <setter>" after it on the line or beside it on the same row, under a
-    line holding INDEPENDENT CROSSWORD (INDY_TWO_LINE_TITLE: its top above the number line's, within INDY_TWO_LINE_REACH of its
-    heights, the number's left edge not right of the banner's right). A set `whole` is added the numbers whose line opens with a
-    clean "No." (INDY_TWO_LINE_STRICT), the setter's "by" and the banner all present: a heading read whole by one reader."""
-    def text(ws):
-        return " ".join(str(w[4]) for w in ws)
-
-    box = box_of
-    banners = [box(ws) for ws in lines if indy_banner_text(text(ws))] + indy_stacked_banners(lines)
-    found = []
-    for ws in lines:
-        for k in range(len(ws)):
-            # Opening the line the number may be misread to "o.2297"; run on after a clue's words it needs its "No".
-            m = (INDY_TWO_LINE_NUMBER if k == 0 else INDY_TWO_LINE_STRICT).match(" ".join(str(w[4]) for w in ws[k:k + 3]))
-            if not m or abs(int(m[1]) - want) > GALE_INDEPENDENT.slack:
-                continue
-            nx0, ny0, nx1, ny1 = box(ws[k:k + 2])
-            by = re.match(INDY_BY, text(ws[k:]).split(m[1], 1)[1].lstrip(" .,:;")) or any(
-                re.match(INDY_BY, text(o)) and o[0][0] >= nx1 - 5 and abs(box(o)[1] - ny0) <= ny1 - ny0
-                for o in lines if o is not ws)
-            if not by:
-                continue
-            for bx0, by0, bx1, by1 in banners:
-                if by0 < ny0 and ny0 - by0 <= INDY_TWO_LINE_REACH * (by1 - by0) and nx0 <= bx1:
-                    found.append((int(m[1]), (bx0, by0, max(bx1, nx1), ny1)))
-                    if whole is not None and k == 0 and INDY_TWO_LINE_STRICT.match(" ".join(str(w[4]) for w in ws[:3])):
-                        whole.add(int(m[1]))
-                    break
-            break
-    return found
 
 
 #: Thread-local state of grid_first_scan: the paper being scanned, the windows
@@ -13555,53 +8015,8 @@ def cited_first_scan(d):
     return _scan(d)
 
 
-def far_title_band(img, band, frame):
-    """Whether `band` is the far band ocr_titles (the code of `frame`, band_words' caller) reads for the grid it is at: title_bands' last."""
-    if frame.f_code.co_name != "ocr_titles" or not frame.f_locals.get("far"):
-        return False
-    grid, paper = frame.f_locals.get("g"), frame.f_locals.get("paper")
-    return grid is not None and paper is not None \
-        and tuple(band) in {tuple(b) for b in title_bands(img, grid, True, paper.title_heights)[3:]}
-
-
-def boxes_overlap(a, b, share=0.5):
-    """Whether boxes `a` and `b` (x0, y0, x1, y1) overlap by at least `share`
-    of the smaller's area."""
-    w = min(a[2], b[2]) - max(a[0], b[0])
-    h = min(a[3], b[3]) - max(a[1], b[1])
-    if w <= 0 or h <= 0:
-        return False
-    return w * h >= share * min((a[2] - a[0]) * (a[3] - a[1]), (b[2] - b[0]) * (b[3] - b[1]), key=abs)
-
-
 #: The unpatched band_words and grids_on, kept by _grid_first_install.
 _PLAIN = {}
-#: The fewest vertical and the fewest horizontal rules (rule_runs) a grid's
-#: ink crosses: a 13x13 has 14 of each, a photograph or a column of type few
-#: or none (and a ruled table many more of one than the other).
-GRID_RULES = 8
-
-
-def grid_ruled(img, box):
-    """Whether the ink of `box` on `img` is ruled like a crossword grid:
-    GRID_RULES vertical and horizontal rules, neither twice the other's number."""
-    import numpy as np
-    gray = np.asarray(img.crop(box).convert("L"), dtype=np.uint8)
-    ink = gray < trove_grid.otsu(gray)
-    v, h = len(rule_runs(ink)), len(rule_runs(ink.T))
-    return v >= GRID_RULES and h >= GRID_RULES and 0.5 <= v / h <= 2
-
-
-def grid_lined(img, box):
-    """grid_ruled, or the box's ink ruled evenly across and down (inset_grid's test, on a 1/2 subsample):
-    a 1940s Times grid whose blocks break its rules runs none through 70% of its rows, while a photo
-    beside it can (1941-01-27: grid-first kept only the photo's windows, and read no title)."""
-    import numpy as np
-    if grid_ruled(img, box):
-        return True
-    gray = np.asarray(img.crop(box).convert("L"), dtype=np.uint8)
-    ink = (gray < trove_grid.otsu(gray))[::2, ::2].astype(np.uint8)
-    return inset_grid((0, 0, 2 * ink.shape[1], 2 * ink.shape[0]), ink, 2)
 
 
 def _grid_first_install():
@@ -13837,102 +8252,6 @@ def cited_printed_number(d):
         return None
 
 
-def early_band_words(img, which, state, stop):
-    """(words, whole) of ocr_clues.windowed_words(img, which, [the whole of img], state), read in the likeliest heading lines' order
-    (the tallest first, then the narrowest: a title is set larger than the clues round it, and short) in small groups, each line
-    padded to the widest of the batch it belongs to in the whole read, so each reads as it does there. Stops once `stop(words so
-    far)` holds, giving the box of the title it found, and the lines round that box (around) are read too: (those words, False). Else all of them, (the whole read's words, True). The order changes only when a read ends."""
-    import numpy as np
-    crop = img.convert("RGB")
-    if not crop.width or not crop.height:
-        return [], True
-    crop = crop.resize((crop.width * ocr_clues.UPSCALE, crop.height * ocr_clues.UPSCALE))
-    if ocr_clues.too_thin(crop.width, crop.height, which):
-        return [], True
-    up = ocr_clues.UPSCALE
-    det = ocr_clues.engine("ch")
-    import hashlib
-    key = hashlib.sha1(crop.tobytes()).hexdigest()
-    seen = getattr(state, "detected", None)
-    if seen is None or seen[0] != key:
-        im = det.load_img(np.asarray(crop))
-        raw_h, raw_w = im.shape[:2]
-        im, ratio_h, ratio_w = det.preprocess(im)
-        op = {"preprocess": {"ratio_h": ratio_h, "ratio_w": ratio_w}}
-        im, op = det.maybe_add_letterbox(im, op)
-        boxes, _ = det.auto_text_det(im)
-        seen = state.detected = (key, im, boxes, None if boxes is None else det._get_origin_points(boxes, op, raw_h, raw_w))
-    _, im, boxes, origin = seen
-    if boxes is None:
-        return [], True
-    sizes = []
-    for p in boxes:
-        w = int(max(np.linalg.norm(p[0] - p[1]), np.linalg.norm(p[2] - p[3])))
-        h = int(max(np.linalg.norm(p[0] - p[3]), np.linalg.norm(p[1] - p[2])))
-        sizes.append((h, w) if h * 1.0 / w >= 1.5 else (w, h))
-    ratios = [w / float(h) for w, h in sizes]
-    eng = ocr_clues.engine(which)
-    rec = eng.text_rec
-    order = np.argsort(np.array(ratios))
-    num = rec.rec_batch_num
-    _, height, width = rec.rec_image_shape[:3]
-    batch_of, widest = {}, {}
-    for beg in range(0, len(boxes), num):
-        batch = [int(i) for i in order[beg:beg + num]]
-        for i in batch:
-            batch_of[i] = beg
-        widest[beg] = max([width / height] + [ratios[i] for i in batch])
-    read = {}
-
-    def words_of():
-        out = []
-        for i in sorted(read):
-            text, score = read[i][0], read[i][1]
-            if float(score) >= eng.text_score:
-                xs, ys = origin[i][:, 0].tolist(), origin[i][:, 1].tolist()
-                out.append((int(min(xs) / up), int(min(ys) / up), int(max(xs) / up), int(max(ys) / up), text))
-        return out
-    def recognise(group):
-        for b in sorted({batch_of[i] for i in group}):
-            mine = [i for i in group if batch_of[i] == b]
-            crops = eng.get_crop_img_list(im, [boxes[i] for i in mine])
-            norm = np.concatenate([rec.resize_norm_img(c, widest[b])[np.newaxis, :] for c in crops]).astype(np.float32)
-            preds = rec.session(norm)[0]
-            for i, res in zip(mine, rec.postprocess_op(preds, False, wh_ratio_list=[ratios[i] for i in mine],
-                                                       max_wh_ratio=widest[b])):
-                read[i] = res
-
-    def around(box):
-        """The unread lines a title's setter or number may stand in, by the reach ft_headings gives its number line: level with the
-        title, or under it (top from half its height down to max(80, 1.5 heights) under its foot, over its centre within 150)
-        or beside it (top within half its height, at most twice its width right)."""
-        h = max(box[3] - box[1], 1)
-        cx = (box[0] + box[2]) / 2
-        out = []
-        for i in range(len(boxes)):
-            if i in read:
-                continue
-            x0, x1 = origin[i][:, 0].min() / up, origin[i][:, 0].max() / up
-            y0, y1 = origin[i][:, 1].min() / up, origin[i][:, 1].max() / up
-            level = y0 < box[3] and y1 > box[1]
-            under = box[1] + h / 2 <= y0 <= box[3] + max(80, 1.5 * h) and x0 - 150 <= cx <= x1 + 150
-            beside = abs(y0 - box[1]) <= h / 2 and 0 <= x0 - box[2] <= 2 * (box[2] - box[0])
-            if level or under or beside:
-                out.append(i)
-        return out
-    tall = sorted(range(len(boxes)), key=lambda i: (-(origin[i][:, 1].max() - origin[i][:, 1].min()),
-                                                    origin[i][:, 0].max() - origin[i][:, 0].min()))
-    for beg in range(0, len(tall), 4):
-        recognise(tall[beg:beg + 4])
-        if beg + 4 < len(tall):
-            hit = stop(words_of())
-            if hit:
-                # The title's setter and number lines round it (ft_headings reads them off the title's row and the lines under and beside it).
-                recognise(around(hit))
-                return words_of(), False
-    return words_of(), True
-
-
 FT_SMALL_LINES = 20
 
 
@@ -14007,10 +8326,6 @@ def solution_titled(d, sols):
     return []
 
 
-#: The least share of its box a grid's ink fills: a frame round a panel
-#: (3%) is not a grid; grids fill 35-45%, but one with stippled grey blocks
-#: thresholds to specks and fills 13% (the 1980 Times, 15,200).
-GRID_FILL = 0.1
 #: The least share of its box the rules of a grid whose blocks are printed
 #: inset in their cells fill: the 1930s-50s Times's blocks stand clear of
 #: the rules, each its own patch of ink, so the grid's own patch is its thin
@@ -14019,52 +8334,6 @@ GRID_FILL = 0.1
 #: when its box's ink, rules and blocks and all, fills GRID_FILL and is ruled
 #: evenly across and down (inset_grid).
 INSET_FILL = 0.01
-#: The fewest rules across and down an inset-block grid's box shows: runs of
-#: its columns (rows) whose ink, each pixel's two neighbours either side
-#: joined (a rule a pixel askew), fills INSET_RULE_SHARE of the box, at
-#: least INSET_EVEN of the gaps between them within a quarter of their
-#: median. The 1939-49 Times's 15x15 shows 8-10 (its rules every cell or
-#: two where blocks break them); a photograph, an advertisement's panel or
-#: a column of type 1 or 2.
-INSET_RULES = 7
-INSET_RULE_SHARE = 0.35
-INSET_EVEN = 0.6
-#: How far over and under a grid its title is looked for when archive.org's
-#: text has none: the 1995 Times prints it 250px over the grid.
-#: KEPT as pixels (11-25 audit): it is the depth of the title's own type at the scan size, not a share of the grid
-#: (the half-grid-width bands beside it already are): 297 of 300 cached title bands would change under a grid-width
-#: share (0.51 of the median grid), and 261 of 300 Gale Telegraph leaves (200 of 300 Gale Times) are not 3296 wide so
-#: a leaf-width share moves the band too; each moved band is a title-cache miss no offline cache can judge.
-TITLE_REACH = 300
-
-
-def inset_grid(box, ink, step):
-    """Whether grid-shaped `box`, its own patch of the 1/step subsampled `ink` (0/1, uint8) under
-    GRID_FILL, is a grid whose blocks are inset in their cells (INSET_FILL): its box's ink, every patch
-    in it, fills GRID_FILL and is ruled evenly across and down (even_rules)."""
-    import numpy as np
-    cv2 = ocr_clues.capped_cv2()
-    x0, y0, x1, y1 = (v // step for v in box)
-    sub = ink[y0:y1, x0:x1]
-    if not sub.size or float(sub.mean()) < GRID_FILL:
-        return False
-    k = np.ones((1, 5), np.uint8)
-    return even_rules(cv2.dilate(sub, k).mean(axis=0)) and even_rules(cv2.dilate(sub, k.T).mean(axis=1))
-
-
-def even_rules(share):
-    """Whether a box's ink profile `share` (each column's, or row's, share inked) shows INSET_RULES runs
-    of at least INSET_RULE_SHARE, INSET_EVEN of the gaps between their middles within a quarter of the
-    median gap."""
-    import numpy as np
-    full = np.concatenate(([False], share >= INSET_RULE_SHARE, [False]))
-    edges = np.flatnonzero(full[1:] != full[:-1])
-    mids = (edges[::2] + edges[1::2]) / 2
-    if len(mids) < INSET_RULES:
-        return False
-    gaps = np.diff(mids)
-    pitch = float(np.median(gaps))
-    return float(np.mean(np.abs(gaps - pitch) <= 0.25 * pitch)) >= INSET_EVEN
 
 
 def grids_on(img, step=2, shaped=grid_shaped, close=0):
@@ -14086,76 +8355,6 @@ def grids_on(img, step=2, shaped=grid_shaped, close=0):
                             or area >= INSET_FILL * w * h and inset_grid(box, ink, step)):
             out.append(box)
     return out
-
-
-def title_bands(img, grid, far=False, heights=1):
-    """The crops a grid's title is read in, in turn: over and under it,
-    TITLE_REACH deep, half the grid's width wider each side (the Guardian's
-    title runs left of its grid); then a grid's width left of it, from its
-    top down TITLE_REACH (the 1983-86 FT's "F.T. CROSSWORD" over "PUZZLE
-    No. 5,607" heads the clue column beside the grid); with `far`, last, a
-    grid's height over it (a Gale page's Saturday prize title, over its
-    entry form), or `heights` of them as wide as the band over it (a Gale
-    Telegraph's "No. 15,301 ACROSS", over the clue columns over its grid)."""
-    x0, y0, x1, y1 = grid
-    xa, xb = max(0, x0 - (x1 - x0) // 2), min(img.width, x1 + (x1 - x0) // 2)
-    return ((xa, max(0, y0 - TITLE_REACH), xb, y0), (xa, y1, xb, min(img.height, y1 + TITLE_REACH)),
-            (max(0, x0 - (x1 - x0)), y0, x0, min(img.height, y0 + TITLE_REACH))) \
-        + (() if not far else ((x0, max(0, y0 - (y1 - y0)), x1, y0),) if heights == 1
-           else ((xa, max(0, y0 - heights * (y1 - y0)), xb, y0),))
-
-
-def printed_lines(words):
-    """djvu-style lines of OCR words, (x0, y0, x1, y1, text) each: words
-    each of whose middles lies within the other's height share a row (a
-    column rule read as one tall word joins none), left to right, a row
-    split where a gap wider than three heights parts two columns. A word
-    no row's first word takes joins a row whose other words left of it are
-    all under half its tallest word's height (a title the grid's clue numbers
-    beside it opened; a tall heading of another column, right of the number,
-    does not part them: Gale's "THE TIMES CROSSWORD" 22,779 beside "Around
-    Britain") when it and that tallest word share a row so and it is no
-    more than a tenth taller (a number's digits stand a little over a
-    title's capitals): the title's number joins the title; a title beside a
-    shorter body line, or a body line's run of words, does not."""
-    def mid(w):
-        return (w[1] + w[3]) / 2
-
-    def height(w):
-        return w[3] - w[1]
-
-    def alike(a, b):
-        return a[1] <= mid(b) <= a[3] and b[1] <= mid(a) <= b[3]
-
-    def apart(row, w):
-        return min(max(x[0] - w[2], w[0] - x[2], 0) for x in row)
-    rows, tallest = [], []
-    for w in sorted(words, key=mid):
-        k = next((k for k, r in enumerate(rows) if alike(r[0], w)), None)
-        taller = next((j for j, (r, t) in enumerate(zip(rows, tallest))
-                       if 10 * height(w) <= 11 * height(t) and alike(t, w)
-                       and all(2 * height(x) < height(t) for x in r if x is not t and x[0] < w[0])), None)
-        # A number beside its title joins the title's row, not the row of a
-        # speck of another column that shares its height further along.
-        if k is None or taller is not None and taller != k and apart(rows[taller], w) < apart(rows[k], w):
-            k = taller
-        if k is None:
-            rows.append([w])
-            tallest.append(w)
-        else:
-            rows[k].append(w)
-            tallest[k] = max(tallest[k], w, key=height)
-    lines = []
-    for row in rows:
-        row.sort()
-        line = [row[0]]
-        for w in row[1:]:
-            if w[0] - line[-1][2] > 3 * (w[3] - w[1]):
-                lines.append(line)
-                line = []
-            line.append(w)
-        lines.append(line)
-    return lines
 
 
 def band_words(img, band, which, cache_path):
@@ -14204,25 +8403,6 @@ def ocr_titles(img, paper, day, key, far=False):
     return found
 
 
-#: Heading words as our readers misread them on a Gale page ("Cressword",
-#: "Solotion"), read as the word.
-OCR_MISREADS = ((re.compile(r"cr[eo0]s{1,2}w[o0]rd", re.IGNORECASE), "Crossword"),
-                (re.compile(r"s[o0]l[uo0]ti[o0]n", re.IGNORECASE), "Solution"))
-#: A word (RapidOCR's: a phrase) a heading opens on: a line our readers ran a clue column into
-#: ("27 Order observed in 16 con- Solution to Puzzle No 17,246") is read
-#: from each.
-HEADING_START = re.compile(r"\W*(?:the|solution)\b", re.IGNORECASE)
-
-
-def mend_misreads(text):
-    for pattern, word in OCR_MISREADS:
-        text = pattern.sub(word, text)
-    return text
-
-
-#: A word our readers read where a solution heading starts ("Solution", or a
-#: RapidOCR phrase holding it: "grass Solution to Puzzle No 17,245").
-SOLUTION_WORD = re.compile(r"\bsolution\b", re.IGNORECASE)
 #: The words of a Sunday Telegraph's winners heading (solution_bands): "COMPETITION", and "WINNERS" on its line; its band's
 #: width at SCAN_WIDTH, the number and "WINNERS & SOLUTION" past the first word.
 WINNERS_WORD = re.compile(r"c[o0]mpet[il1]t[il1][o0]n", re.IGNORECASE)
@@ -14306,21 +8486,6 @@ def solution_bands(img, words, plural=False):
     return bands
 
 
-def row_lines(words):
-    """printed_lines() with each row's lines joined: a heading read with a
-    wide gap between its words ("Solution tn Puzzle" ... "No 17,245") is one
-    line."""
-    rows = []
-    for ln in printed_lines(words):
-        row = next((r for r in rows if r[0][1] <= (ln[0][1] + ln[0][3]) / 2 <= r[0][3]), None)
-        if row is None:
-            rows.append(list(ln))
-        else:
-            row.extend(ln)
-            row.sort()
-    return rows
-
-
 #: The readers that read a Gale page's whole ink (ocr_headings); the other
 #: READERS (Tesseract) read only the strips round their words a heading
 #: could be (hint_strips). A whole-page Tesseract read cost 60 CPU-s of a
@@ -14328,42 +8493,6 @@ def row_lines(words):
 #: strip at a finer detection scale than a whole page, so strips cost it
 #: more, not less, and would move the boxes the read's crops are cut from.
 PAGE_READERS = ("ch", "en5")
-#: A word a heading could be, however misread: a number of four digits or
-#: more ("17,554", "17.58l" reads "17.58"), or "solution", "crossword" or
-#: "puzzle" as our readers misread them.
-HEADING_HINT = re.compile(r"\d[\d,.' ]{2,}\d|s[o0]l[uo0]t|cr[o0e]ss|puzz|pvzz", re.IGNORECASE)
-#: How far a hint's strip reaches past its word: this many pixels at
-#: SCAN_WIDTH left and right, this many of its heights over and under.
-#: Already shares: 150 px at SCAN_WIDTH is scaled by img.width / SCAN_WIDTH at its use, the 1 is a multiple of the
-#: word's own height. Spelling the first as a fraction rounds int() down by a pixel on a 3296 page (0.04551 * 3296 =
-#: 149.99), so the pages it changes are not none; KEPT.
-HINT_PAD = (150, 1)
-
-
-def hint_strips(img, words):
-    """The bands (x0, y0, x1, y1) round each of `words` HEADING_HINT
-    matches, padded by HINT_PAD and clipped to the page, those that
-    overlap merged, so no word is read twice."""
-    k = img.width / SCAN_WIDTH
-    bands = []
-    for x0, y0, x1, y1, text in words:
-        if HEADING_HINT.search(text):
-            h = y1 - y0
-            bands.append([max(0, int(x0 - HINT_PAD[0] * k)), max(0, int(y0 - HINT_PAD[1] * h)),
-                          min(img.width, int(x1 + HINT_PAD[0] * k)), min(img.height, int(y1 + HINT_PAD[1] * h))])
-    merged = True
-    while merged:
-        merged = False
-        for i, a in enumerate(bands):
-            for b in bands[i + 1:]:
-                if a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]:
-                    a[:] = [min(a[0], b[0]), min(a[1], b[1]), max(a[2], b[2]), max(a[3], b[3])]
-                    bands.remove(b)
-                    merged = True
-                    break
-            if merged:
-                break
-    return sorted(tuple(b) for b in bands)
 
 
 def ocr_headings(img, paper, key, day=None):
@@ -14442,56 +8571,6 @@ def ocr_headings(img, paper, key, day=None):
     return gale_headings(img, paper, key, day, sunday_winners_mended(found, sols, paper, day), sols)
 
 
-#: The Gale Sunday Times pages (1997 to 2005-09-11) whose winners box "Crossword No 4134" (the puzzle three weeks
-#: back, no colon after it) was taken as the page's title: the solution heading prints the number before the true
-#: title's, "Solution No 4136" on 2005-09-04's (FP1803553431), so the true title is 4137, not the box's 4134.
-#: 1995-96 pages too (the filer kept adding 1996 files two numbers low, 3652-54 three: 3644-3680 renumbered by date
-#: on 11-16): the box there two weeks back (SUNDAY_WINNERS_BACK).
-SUNDAY_WINNERS_DAYS = (datetime.date(1995, 1, 1), datetime.date(2005, 9, 11))
-SUNDAY_WINNERS_BACK = datetime.date(1997, 1, 1)
-#: 2002-11-10 (No 3990) to 2005-09-04 (No 4137) the Sunday Times numbered one a week, no gaps.
-SUNDAY_WEEKLY_DAYS = (datetime.date(2002, 11, 10), datetime.date(2005, 9, 4))
-SUNDAY_WEEKLY_FIRST = 3990
-
-
-def sunday_winners_mended(titles, sols, paper, day):
-    """`titles` ([(number, box, setter, readers)]) of a Gale Sunday Times page of SUNDAY_WINNERS_DAYS whose only
-    solution heading M numbers the title the winners box three weeks back left standing (M - 2) mended to M + 1,
-    the number after the heading, when no title reads so already and M + 1 lies within SUNDAY_TIMES_SLACK of the
-    date's number."""
-    seen = {n for n, _ in sols}
-    if paper is GALE_SUNDAY_TIMES and day is not None and len(seen) != 1 \
-            and SUNDAY_WEEKLY_DAYS[0] <= day <= SUNDAY_WEEKLY_DAYS[1] and day.weekday() == 6:
-        # SUNDAY_WEEKLY: no (or two) solution headings read on the page: the number runs weekly.
-        want = SUNDAY_WEEKLY_FIRST + (day - SUNDAY_WEEKLY_DAYS[0]).days // 7
-        if any(t[0] == want for t in titles):
-            return [t for t in titles if t[0] != want - 3]
-        return list({t[0]: t for t in ((want, *t[1:]) if t[0] == want - 3 else t for t in titles)}.values())
-    if paper is not GALE_SUNDAY_TIMES or day is None or not SUNDAY_WINNERS_DAYS[0] <= day <= SUNDAY_WINNERS_DAYS[1] \
-            or len(seen) != 1:
-        return titles
-    want = next(iter(seen)) + 1
-    if abs(want - sunday_times_expected_number(day)) > SUNDAY_TIMES_SLACK:
-        return titles
-    low = (want - 3,) if day >= SUNDAY_WINNERS_BACK else (want - 3, want - 2)
-    if any(t[0] == want for t in titles):
-        return [t for t in titles if t[0] not in low]
-    return list({t[0]: t for t in ((want, *t[1:]) if t[0] in low else t for t in titles)}.values())
-
-
-def paired_titles(titles, sols, paper, day):
-    """{number} of the titles ocr_headings' readers read (`titles`, {number: reads}) that a solution
-    heading read on the page (`sols`, {number: reads}, any reader's) numbers the puzzle before, each
-    within the paper's slack of the number `day` implies (any, with no day): two lines of the page
-    agree on it where no reader read either for half of READERS. A 1940 Gale page's title runs past
-    its grid's band, its whole-page read alone holding the number, by one reader of three
-    (1940-03-08: RapidOCR ch's "THETIMESCROSSWORDPUZZLENo.3,134", en5's "No. 3,I34"), and its
-    solution heading by another (en5's "Solution Of Puzzle No. 3,133", ch's "SoLuTIoN. Or"): neither
-    stood, so the page filed nothing."""
-    return {n for n in titles if n - 1 in sols
-            and (day is None or abs(n - paper.expected(day)) <= paper.slack)}
-
-
 def gale_headings(img, paper, key, day, titles, sols):
     """(titles, sols) of ocr_headings with what the page's other headings show
     is no title moved off them: a "Solution to yesterday's / crossword
@@ -14514,23 +8593,6 @@ def gale_headings(img, paper, key, day, titles, sols):
         titles = [t for t in titles if abs(t[0] - paper.expected(day)) <= paper.slack]
     held = {n for n, _ in sols}
     return titles, sols + [(t[0], t[1]) for t in moved if t[0] not in held]
-
-
-#: The strip under a Times title that the day before's solution heading is
-#: printed in, under the clues (the heading and its grid where archive.org's
-#: text holds no word of them and grids_on finds no solution grid: 1986-08-12,
-#: 1996-02-09): from this far left of the title to this far right of its
-#: left edge, in pixels at SCAN_WIDTH, down to the page's foot.
-TITLE_STRIP = (40, 900)
-
-
-def title_strips(img, boxes):
-    """The bands (x0, y0, x1, y1) under each title box in `boxes`
-    (TITLE_STRIP)."""
-    k = img.width / SCAN_WIDTH
-    left, right = (int(v * k) for v in TITLE_STRIP)
-    return [(max(0, int(b[0]) - left), int(b[3]), min(img.width, int(b[0]) + right), img.height)
-            for b in boxes if b and int(b[3]) < img.height]
 
 
 def band_solutions(img, titles, lines, key, boxes=()):
@@ -14577,169 +8639,6 @@ def page(d, leaf):
     return img
 
 
-#: A dated Times cryptic either side of the 1978-79 shutdown, and the run
-#: of six a week (none on Sunday) from it.
-ANCHORS = ((datetime.date(1974, 5, 1), 13676), (datetime.date(1990, 1, 2), 18180))
-RESUMED = datetime.date(1979, 11, 13)
-#: How far a number may stray from that run before the edition's date is
-#: distrusted.
-NUMBER_SLACK = 300
-
-
-def expected_number(day):
-    start, number = ANCHORS[day >= RESUMED]
-    return number + round((day - start).days * 6 / 7)
-
-
-#: Dated FT cryptics read off the scans and our own first ftcryptic file:
-#: the number between two is interpolated, outside them run on six a week.
-FT_ANCHORS = ((datetime.date(1975, 5, 1), 2766), (datetime.date(1995, 1, 3), 8650),
-              (datetime.date(2009, 11, 12), 13232))
-
-
-def anchored(pts, day):
-    """The number a date implies from dated (day, number) anchors in order:
-    interpolated between two, run on six a week outside them."""
-    if day <= pts[0][0] or day >= pts[-1][0]:
-        start, number = pts[0] if day <= pts[0][0] else pts[-1]
-        return number + round((day - start).days * 6 / 7)
-    (d0, n0), (d1, n1) = next((a, b) for a, b in zip(pts, pts[1:]) if day <= b[0])
-    return n0 + round((n1 - n0) * (day - d0).days / (d1 - d0).days)
-
-
-def ft_expected_number(day):
-    return anchored(FT_ANCHORS, day)
-
-
-#: Dated Guardian cryptics: our own 1970, 1982 and first 1999 files, and
-#: 20,538 read off the 2 January 1996 scan.
-GUARDIAN_ANCHORS = ((datetime.date(1970, 8, 25), 12575), (datetime.date(1982, 1, 27), 16176),
-                    (datetime.date(1996, 1, 2), 20538), (datetime.date(1999, 6, 24), 21620))
-
-
-def guardian_expected_number(day):
-    return anchored(GUARDIAN_ANCHORS, day)
-
-
-#: The FT's title: "CROSSWORD" (or "MONDAY PRIZE CROSSWORD") over
-#: "No. 8,650 Set by DANTE" in the 1990s, "F.T. CROSSWORD" over "PUZZLE
-#: No. 5,613" in the 1980s, "CROSSWORD PUZZLE No. 2,766" on one line in
-#: the 1970s.
-FT_TITLE = re.compile(r"^\W*(?:[a-z.]+\s+){0,2}(?:cross\s?word(?:\s+puzzle)?|cross\s+puzzle)\b\W*(.*)$", re.IGNORECASE)
-#: Its number is four digits to 9,999 (Feb 1999), five from 10,000: "No.10,116 Set by ...".
-FT_NUMBER = re.compile(r"^\W*(?:puzzle\s+)?no\W{0,2}\s*(\d{1,2}[,.?^]?\d{3})\b(.*)$", re.IGNORECASE)
-#: How many leading words of a line ft_headings drops to find a numbered
-#: title: the OCR runs the next column's last word into the title's line
-#: ("~nTupblfih“parkCtT- CROSSWORD PUZZLE NO. 1,652").
-FT_LEAD_JUNK = 2
-#: The title word of an FT crossword, as a word of a line the page's columns were read onto; the "No.N" after it.
-FT_TITLE_WORD = re.compile(r"^\W*cross\s?word\W*$", re.IGNORECASE)
-FT_NUMBER_AFTER = re.compile(r"^(?:[^\d]{0,40}?\s)?(?:puzzle\s+)?no\W{0,2}\s*(\d{1,2}[,.?^]?\d{3})\b(.*)$", re.IGNORECASE)
-FT_SETTER = re.compile(r"set\s+by\s+([A-Za-z][A-Za-z'-]+)", re.IGNORECASE)
-#: The previous puzzle's solution grid: "Solution 8,650", or in the 1970s
-#: "SOLUTION TO PUZZLE" over "No. 2,765".
-FT_SOLUTION = re.compile(r"^\W*solution\s+(?:(?:to|of)\s+)?(?:puzzle\b)?\W*(.*)$", re.IGNORECASE)
-#: The Saturday prize's heading a week on, 1970s to 1993: "SOLUTION AND WINNERS" over "OF PUZZLE No. 3,346" (or on one
-#: line, the winners' notice run on after it: "... No. 3^46 Following are the winners of last Saturday's prize puzzle").
-#: Its grid is not under it (the winners' names are) but in the next column, right of it, level with it (ft_winners_box).
-FT_WINNERS = re.compile(r"^\W*s[o0]lut[il1][o0]n\s+(?:and|&)\s+w[il1]nners?\b\W*(.*)$", re.IGNORECASE)
-#: The winners heading's number on its own line or the one under: "OF PUZZLE No. 3,346", "of Puzzle No 5,738".
-FT_WINNERS_NUMBER = re.compile(r"^\W*(?:[o0]f\s+)?(?:puzzle\s+)?n[o0]\W{0,2}\s*(\d{1,2}[,.?^]?\s?\d{3})(?!\d)", re.IGNORECASE)
-#: Where the winners heading's grid stands, in heights of the heading's first line (ft_winners_box): its left edge
-#: FT_WINNERS_GAP right of the heading's word "WINNERS", its top within FT_WINNERS_RISE over the heading's top. 1977-78
-#: (3296px leaves, a 20px line): the grid's left edge 24-40px right of "WINNERS", its top 19px over the heading's to 5px
-#: under it, and the day before's solution grid ending 14-54px over that, under 3px apart nowhere (read_solution's ink
-#: stays two patches; the larger is the whole grid). The box stands where a heading over that grid would.
-FT_WINNERS_GAP = 2
-FT_WINNERS_RISE = 3
-
-
-def ft_winners_box(ws):
-    """The box (FT_SOLUTION_SPAN wide) of a heading over the grid of an FT winners heading whose first line is words
-    `ws`: in the next column, right of its "WINNERS" word (the line's last word where none reads so: the line may run
-    on into that grid's own letters, level with it), its foot FT_WINNERS_RISE heights over the heading's top, so
-    read_solution's window under it holds the grid from its top."""
-    top = min(w[1] for w in ws)
-    h = max(max(w[3] for w in ws) - top, 1)
-    word = next((w for w in ws if re.match(r"\W*w[il1]nners?\W*$", w[4], re.IGNORECASE)), ws[-1])
-    x0 = word[2] + FT_WINNERS_GAP * h
-    foot = max(0, top - FT_WINNERS_RISE * h)
-    return (x0, max(0, foot - h), x0 + FT_SOLUTION_SPAN, foot)
-#: FT_NOISY_TITLE: the 1985-94 title as the readers print it with noise in it (1985-04-27 "F.T. CROSSWORD PUZZLE E No. 5.704",
-#: "F.T.CROSSWORD PUZZLE No. 5,938" glued to its prefix, "F.T. :CROSSWORD: PUZZLE'No. 5 5,725", "PUZZLE No. 5,696" with
-#: the title word lost, 1989-94 "No.8,379 Set by CINEPHILE" with it lost): groups (number, the rest of the line), the
-#: line from its first word of the title. A stray single digit before the number is dropped.
-_FT_NO = r"n[o0][\W:;]{0,3}\s*(?:\d\s)?-?(\d{1,2}[,.?^]?\d{3})(?!\d)(.*)$"
-FT_NOISY_TITLES = (
-    re.compile(r"^\W*(?:[a-z.:']{1,5}\s*){0,2}(?:cross\s?word|[a-z]*ssword)\W*(?:\w\W+)?"
-               r"(?:[a-z]{3,8}\W{0,3}(?:[a-z]\W*)?)?" + _FT_NO, re.IGNORECASE),
-    re.compile(r"^\W*(?:[a-z.:']{1,5}\s+){0,2}puzzle\s*" + _FT_NO, re.IGNORECASE),
-    re.compile(r"^\W*n[o0f]{1,2}\W{0,3}\s*(?:\d\s)?(\d{1,2}[,.?^]?\d{3})\b\s*(s[eo]t\s+b[yv]\b.*)$", re.IGNORECASE),
-)
-#: The width of the grid and of the solution grid under an FT heading,
-#: which is narrower than either: the box grid_box and read_solution crop
-#: around is this wide, centred on the heading.
-#: KEPT as pixels (11-25 audit): the FT archive.org leaves are 3296 wide (300 of 300 sampled, 13 not exactly: 3313 or
-#: 6592), so a leaf-width share is the same value there; but gale_ft_headings uses both spans on the Gale FT, whose
-#: leaves run 3296-5076 (293 of 300 sampled would change), where the grid is 0.098 of the leaf (median) and fits
-#: its 360 px box at 340 (239 of 300 within 10%): a wider box admits neighbours' ink, no cache can judge it.
-FT_GRID_SPAN = 960
-FT_SOLUTION_SPAN = 360
-
-
-def box_of(ws):
-    return (min(w[0] for w in ws), min(w[1] for w in ws), max(w[2] for w in ws), max(w[3] for w in ws))
-
-
-def entry_cells(e):
-    """The (x, y) cells of puzzle entry `e`, first to last."""
-    x, y, across = e["position"]["x"], e["position"]["y"], e["direction"] == "across"
-    return [(x + i * across, y + i * (not across)) for i in range(e["length"])]
-
-
-def centred(box, span):
-    cx = (box[0] + box[2]) // 2
-    return (cx - span // 2, box[1], cx + span // 2, box[3])
-
-
-#: A line that opens on a title's number: "19,986", "No 3217", "No 6828, 3 September 2008", "#7010".
-TITLE_NUMBER_LINE = re.compile(r"^\W*(?:puzzle\s+)?(?:n[o0]\W{0,3}\s*)?(?:#\s*)?[\dTIl]\d?[,.\-\s]?\d{3}(?!\d)",
-                               re.IGNORECASE)
-#: How many of a title's heights right of it its number may stand, on its row.
-JOIN_REACH = 40
-
-
-#: TITLE_NUMBER_LINE for a paper whose numbers run short (the Independent on Sunday's No 954): 1-4 digits, but
-#: only after "No" or "#".
-SHORT_NUMBER_LINE = re.compile(r"^\W*(?:puzzle\s+)?(?:n[o0]\W{0,3}\s*|#\s*)\d{1,4}(?!\d)", re.IGNORECASE)
-
-
-def joined_titles(lines, fits, under=False, number_line=TITLE_NUMBER_LINE):
-    """The lines of `lines` ([(x0, y0, x1, y1, text)] each) that are a title with no number (`fits`, which
-    answers whether a text is a numbered title, says "Crossword No 1234" would be) joined to the line of its
-    number (TITLE_NUMBER_LINE): on its row, at most JOIN_REACH heights right of it, or with `under` the line
-    just under it, over it by its width. The page's printed_lines parts them where a gap is wider than three
-    heights: Gale's 1990-91 Telegraph "CROSSWORD" over the left clue column and its "19,986" over the right
-    (14 heights apart), the 1987-92 Sunday Times's "THE SUNDAY TIMES Crossword" over its "No 3217", the
-    Independent's 2008-10 "The Wednesday Crossword by Dac" and its "No 6828, 3 September 2008" (30 apart)."""
-    numbers = [ws for ws in lines if number_line.match(" ".join(w[4] for w in ws))]
-    joined = []
-    for ws in lines if numbers else ():
-        text = " ".join(w[4] for w in ws)
-        if fits(text) or not fits(text + " No 1234"):
-            continue
-        box = box_of(ws)
-        h = max(box[3] - box[1], 1)
-        for v in numbers:
-            vb = box_of(v)
-            beside = abs((vb[1] + vb[3]) / 2 - (box[1] + box[3]) / 2) <= h / 2 and 0 <= vb[0] - box[2] <= JOIN_REACH * h
-            below = under and box[3] - h / 4 <= vb[1] <= box[3] + 3 * h and vb[0] < box[2] and vb[2] > box[0]
-            if v is not ws and (beside or below) and fits(text + " " + " ".join(w[4] for w in v)):
-                joined.append(list(ws) + list(v))
-                break
-    return joined
-
-
 _SETTERS = {}
 
 
@@ -14749,295 +8648,6 @@ def setters(series):
         _SETTERS[series] = {json.loads(p.read_text()).get("setter")
                             for p in (ROOT / "puzzles" / series).glob("*/*.json")}
     return _SETTERS[series]
-
-
-def ft_headings(lines, titles=()):
-    """([(number, box, setter)], [(number, box)]): each FT crossword title,
-    its number on its own line or the line just under it, and each
-    "Solution N" heading; boxes widened to the grid's span."""
-    def numbered(ws, rest):
-        """(the "No. N" match, the line it is on): on this line, else
-        on a line just under it."""
-        num = FT_NUMBER.match(rest)
-        if num or re.search(r"\d", rest):
-            return num, ws
-        box = box_of(ws)
-        cx = (box[0] + box[2]) / 2
-        h = max(box[3] - box[1], 1)
-        for v in lines:
-            vb = box_of(v)
-            # FT_TITLE_TALL: a title in the 1990-91 page's large print has its number line a line's height and a half
-            # under it (1990-07-30: "CROSSWORD" y 6028-6102, "No.7,302 Set by PROTEUS" from 6204).
-            # FT_NUMBER_ROW: its number line may start inside the title's own height (1983-01-06: title y 3274-3315,
-            # "PUZZLE No. 5,064" from 3302; 1994-05-23: 3743-3770, "No.8,460" from 3760), or stand right of the title
-            # on its row (1982-01-12: "F.T. CROSSWORD" x 1794-2107, "PUZZLE No. 4,769" x 2125-2438, same top).
-            under = box[1] + h / 2 <= vb[1] <= box[3] + max(80, 1.5 * h) and vb[0] - 150 <= cx <= vb[2] + 150
-            beside = abs(vb[1] - box[1]) <= h / 2 and 0 <= vb[0] - box[2] <= 2 * (box[2] - box[0])
-            if v is not ws and (under or beside):
-                num = FT_NUMBER.match(" ".join(w[4] for w in v))
-                if num:
-                    return num, v
-        return None, ws
-
-    def winners_number(ws, rest):
-        """FT_WINNERS_NUMBER's match of a winners heading (`rest` the line past "WINNERS"), on its line or the line
-        just under it (its top within two heights of the heading's foot, across its span)."""
-        num = FT_WINNERS_NUMBER.match(rest)
-        if num:
-            return num, ws
-        box = box_of(ws)
-        h = max(box[3] - box[1], 1)
-        for v in lines:
-            vb = box_of(v)
-            if v is not ws and box[1] + h / 2 <= vb[1] <= box[3] + 2 * h and vb[0] < box[2] and vb[2] > box[0]:
-                num = FT_WINNERS_NUMBER.match(" ".join(w[4] for w in v))
-                if num:
-                    return num, v
-        return None, ws
-
-    puzzles, solutions = [], []
-    # The winners headings first: each one's lines are no title ("OF PUZZLE No. 3,585" reads as FT_NOISY_TITLES' would).
-    taken = set()
-    for ws in lines:
-        win = FT_WINNERS.match(" ".join(w[4] for w in ws))
-        if win:
-            num, under = winners_number(ws, win.group(1))
-            taken |= {id(ws), id(under)}
-            if num:
-                solutions.append((number_of(num.group(1)), ft_winners_box(ws)))
-    for ws in lines:
-        if id(ws) in taken:
-            continue
-        text = " ".join(w[4] for w in ws)
-        m = FT_SOLUTION.match(text)
-        if m:
-            rest = m.group(1)
-            num, under = numbered(ws, rest if re.match(r"\W*no\b", rest, re.IGNORECASE) else "no " + rest)
-            if num and not num.group(2).strip(" .'"):
-                solutions.append((number_of(num.group(1)), centred(box_of(ws + under), FT_SOLUTION_SPAN)))
-            continue
-        # The whole line, else (numbered only) the line less its first
-        # FT_LEAD_JUNK words.
-        for k in range(min(FT_LEAD_JUNK, len(ws) - 1) + 1):
-            line = ws[k:] if k else ws
-            # FT_UNDERSCORE: an underscore run onto the title word ("vo _CROSSWORD") is not a word character here.
-            m = FT_TITLE.match(" ".join(w[4] for w in line).replace("_", " "))
-            # Words after "CROSSWORD" and no number: prose ("No crossword
-            # appears in today's edition"), not a title over its number. A lone mark or letter ("F.T. CROSSWORD R",
-            # "CROSSWORD | j*"") is the print's rule or a speck, not prose: it takes a word of three letters.
-            prose = m and re.search(r"[a-z]{3}", m.group(1), re.IGNORECASE) and not re.search(r"\d", m.group(1))
-            num, under = numbered(line, m.group(1)) if m and not prose else (None, line)
-            if num:
-                ws = line
-                break
-        if not num:
-            # FT_GLUED_COLUMNS: the 1994 text runs a column's words onto the title's line ("1A Liberal member could
-            # MONDAY PRIZE CROSSWORD : e friend (9) cause concern (3) No.8,403 Set by ADAMANT") and the number's
-            # line likewise: the title from its own words (up to two before it), its number the first "No.N" after
-            # it on the line or on a line just under it, as a suffix of that line from the "No".
-            for c, w in enumerate(ws):
-                if not FT_TITLE_WORD.match(w[4]) or c == 0:
-                    continue
-                line = ws[max(0, c - 2):]
-                m = FT_TITLE.match(" ".join(x[4] for x in line))
-                num, under = (None, line)
-                # "No crossword appears in today's" over a line "puzzle. No 5,355, will be pub-" (the solution's number)
-                # is prose, no title: a "No" before the word and words after it and no digit, as in the loop above.
-                prose = bool(re.match(r"\W*no\s", " ".join(x[4] for x in line), re.IGNORECASE)
-                             and m and re.search(r"[a-z]{3}", m.group(1), re.IGNORECASE) and not re.search(r"\d", m.group(1)))
-                if m and not prose:
-                    num = FT_NUMBER_AFTER.match(m.group(1))
-                    box = box_of(line)
-                    h = max(box[3] - box[1], 1)
-                    for v in () if num else lines:
-                        for j in range(len(v)):
-                            tail = v[j:]
-                            vb = box_of(tail)
-                            if v is not ws and box[1] + h / 2 <= vb[1] <= box[3] + max(80, 1.5 * h) \
-                                    and vb[0] - 150 <= box[0] + 300 <= vb[2] + 150 and FT_NUMBER.match(" ".join(x[4] for x in tail)):
-                                num, under = FT_NUMBER.match(" ".join(x[4] for x in tail)), tail
-                                break
-                        if num:
-                            break
-                if num:
-                    ws = line
-                    break
-        if not num:
-            # FT_NOISY_TITLE: the title word and "No.N" on one line with the print's noise between them or round them, or
-            # the line "PUZZLE No. N" / "No.N Set by X" with the title word lost: the title from the first word of the line
-            # a pattern of FT_NOISY_TITLES opens on (not one a "to"/"of" leads: a solution notice's "Puzzle No. 5,695").
-            for c in range(len(ws)):
-                if c and re.match(r"\W*(?:to|of)\W*$", ws[c - 1][4], re.IGNORECASE):
-                    continue
-                tail = ws[c:]
-                num = next((m for m in (p.match(" ".join(x[4] for x in tail)) for p in FT_NOISY_TITLES) if m), None)
-                # Only a number of 1985-94 (under 10,000; a Gale FT's "No.10,116 Set by X" is gale_ft_headings'), and one
-                # whose number the title lines found already (its number line read again on its own) is not a second title.
-                if num and (number_of(num.group(1)) >= 10000 or any(q[0] == number_of(num.group(1)) for q in puzzles)):
-                    num = None
-                if num:
-                    ws, under = tail, tail
-                    break
-        if not num:
-            continue
-        box, whole = box_of(ws), box_of(ws + under)
-        setter = FT_SETTER.search(num.group(2))
-        puzzles.append((number_of(num.group(1)), centred((box[0], whole[1], box[2], whole[3]), FT_GRID_SPAN),
-                        setter.group(1).title() if setter else None))
-    return puzzles, solutions
-
-
-#: The line under an FT cryptic's title word, from 1999 on: "No.10,116 Set by DANTE" (the title word's own line
-#: lost to the page read at times: 2000-02, "CROSSWORD" white on black).
-FT_SET_LINE = re.compile(r"^\W*no\W{0,2}\s*\d{1,2}[,.?^]?\d{3}\b.*\bs[eo]t\s+b[yv]\b", re.IGNORECASE)
-#: The Weekend FT's title, on one line with no "No": "Crossword 12,675 SET BY CINCINNUS" (up to its number).
-FT_WEEKEND = re.compile(r"^\W*(?:[a-z.]+\s+){0,2}cross\s?word\s+(?=\d{1,2}[,.?^]?\d{3}\b)", re.IGNORECASE)
-#: The word after an FT title word ft_headings reads as part of it: "MONDAY PRIZE Crossword ACROSS".
-FT_TITLE_ONLY = re.compile(r"^\W*(?:[a-z.]+\s+){0,2}cross\s?word(?:\s+across)?\W*$", re.IGNORECASE)
-
-
-def ft_unglued(lines):
-    """[line] of each line of `lines` whose words the reader ran together ("CROSSWORDNo.11,738SetbyCINCINNUS",
-    "Solution11,726"), as one word of the whole line's box with its spaces put back, where that reads as an FT title,
-    solution heading or "No.10,116 Set by DANTE" line (FT_TITLE, FT_SOLUTION, FT_SET_LINE, FT_WEEKEND) and the
-    line as read did not. Only the Chinese reader (ch) glues: with it and the times reader's read a title needs two of
-    the three readers, and en5 alone read it whole."""
-    found = []
-    for ws in lines:
-        text = " ".join(w[4] for w in ws)
-        spaced = re.sub(r"(?i)(cross\s?word)(?=no\W|\d)", r"\1 ", text)
-        spaced = re.sub(r"(?i)^(\W*solution)(?=\d)", r"\1 ", spaced)
-        spaced = re.sub(r"(?i)(\d{3})(?=[a-z])", r"\1 ", spaced)
-        spaced = re.sub(r"(?i)\b(s[eo]t)(b[yv])", r"\1 \2 ", spaced)
-        spaced = re.sub(r"\s+", " ", spaced).strip()
-        if spaced != text and (FT_TITLE.match(spaced) and re.search(r"\d{3}", spaced) or FT_SOLUTION.match(spaced)
-                               or FT_SET_LINE.match(spaced) or FT_WEEKEND.match(spaced)):
-            found.append([(*box_of(ws), spaced)])
-    return found
-
-
-def gale_ft_headings(lines, titles=()):
-    """ft_headings() of a Gale FT page, with each "No.10,116 Set by DANTE" line (FT_SET_LINE) read as the
-    title it is, where ft_headings finds none for its number: its title word ("Crossword", FT_TITLE_ONLY) over
-    it (its top within a height of the word's foot, as the lines of 2008 stand) or left of it on its row
-    (2004-05), the puzzle's box that word's span down its two lines; the line's own box where the word was
-    not read. Dated 1999-2010, the numbers five digits (FT_NUMBER) and the lines a column wide of the word.
-    A Saturday's "Crossword 12,675 SET BY CINCINNUS" on one line (FT_WEEKEND) is read as the same.
-    A line the readers that run words together print glued ("CROSSWORDNo.11,738SetbyCINCINNUS") is read as its
-    spaced form (ft_unglued), and with a title read the generic solution_headings add each number FT_SOLUTION
-    did not return ("Solution11,726"), their boxes widened to the grid's."""
-    glued = ft_unglued(lines)
-    lines = lines + glued
-    puzzles, solutions = ft_headings(lines, titles)
-    if glued:  # (a line read both ways stands once)
-        puzzles = [p for k, p in enumerate(puzzles) if p[0] not in {q[0] for q in puzzles[:k]}]
-        solutions = [s for k, s in enumerate(solutions) if s[0] not in {q[0] for q in solutions[:k]}]
-    if titles:
-        have = {n for n, _ in solutions}
-        solutions += [(n, centred(b, FT_SOLUTION_SPAN)) for n, b in solution_headings(lines, titles) if n not in have]
-    seen = {p[0] for p in puzzles}
-    extra = []
-    for v in lines:
-        text = " ".join(w[4] for w in v)
-        vb = box_of(v)
-        weekend = FT_WEEKEND.match(text)
-        if weekend:
-            text = "No. " + text[weekend.end():]
-        if not FT_SET_LINE.match(text):
-            continue
-        h = max(vb[3] - vb[1], 1)
-        near = [box_of(ws) for ws in lines if FT_TITLE_ONLY.match(" ".join(w[4] for w in ws))
-                and (box_of(ws)[3] - h <= vb[1] <= box_of(ws)[3] + h and box_of(ws)[0] < vb[2] and box_of(ws)[2] > vb[0]
-                     or abs((box_of(ws)[1] + box_of(ws)[3]) / 2 - (vb[1] + vb[3]) / 2) <= h / 2
-                     and 0 <= vb[0] - box_of(ws)[2] <= JOIN_REACH * h)]
-        word = min(near, key=lambda b: abs(b[1] - vb[1])) if near else vb
-        extra.append([(word[0], min(word[1], vb[1]), word[2], max(word[3], vb[3]), "Crossword " + text)])
-    more = [p for p in ft_headings(extra, titles)[0] if p[0] not in seen]
-    return puzzles + more, solutions
-
-
-#: The Guardian's title, "Guardian Crossword No 20,538" over "Set by
-#: Rufus" ("CROSSWORD 17,101" in the 1980s), and the previous puzzle's solution grid, over its label
-#: "CROSSWORD SOLUTION 20,537". archive.org reads a comma as "^" at times.
-G_NUMBER = r"(\d{2}[,.\s^']?\d{3})"
-GUARDIAN_TITLE = re.compile(r"^\W*(?:the\s+)?(?:guardian\s+)?(?:prize\s+)?crossword\s+(?:puzzle\s+)?(?:no\W{0,2}\s*)?"
-                            + G_NUMBER + r"\b(.*)$", re.IGNORECASE)
-GUARDIAN_SOLUTION = re.compile(r"^\W*(?:guardian\s+)?(?:prize\s+)?crossword\s+\w?o[l1]ut[il1]on\b\W*(.*)$",
-                               re.IGNORECASE)
-#: The Guardian's third clue column, right of the grid under the solution
-#: grid: this wide, from its left edge.
-GUARDIAN_THIRD = 360
-
-
-#: A Guardian title as the OCR garbles it: the words, then what follows them ("No 21 y 167", "21 ,1 68", "20f515",
-#: "No2Jj ,209", "TVio 21,133"). GUARDIAN_LOOSE_NUMBER takes its number's digits through the junk the OCR put between them.
-GUARDIAN_LOOSE = re.compile(r"^\W*(?:the\s+)?(?:guardian\s+)?(?:prize\s+)?crossword\b(.*)$", re.IGNORECASE)
-GUARDIAN_LOOSE_NUMBER = re.compile(r"^\W*(?:[A-Za-z]{1,4}\W{0,3})?(\d(?:\d|\W|(?<=[\d\W])[A-Za-z]{1,2}(?=\W*\d))*)")
-#: How many words of a line a Guardian heading may follow: the line's text runs on from the column beside it
-#: ("the ,d of the field or =3 .he GUARDIAN CROSSWORD 12,993": 1971-07-23).
-GUARDIAN_LEAD = 40
-
-
-def _guardian_read(lines):
-    """([(number, box, setter)], [(number, box)], [(digits, box, setter)]): guardian_headings' two lists, and each
-    title whose number the OCR left fewer than five digits of (the digits it kept), none read of it before."""
-    puzzles, solutions, partial = [], [], []
-    for ws in lines:
-        for k in range(min(len(ws), GUARDIAN_LEAD + 1)):
-            if k and ws[k - 1][4].strip(" .,:;").lower().endswith("quick"):
-                continue
-            sub = ws[k:]
-            text = " ".join(w[4] for w in sub)
-            m = GUARDIAN_SOLUTION.match(text)
-            if m:
-                num = re.fullmatch(G_NUMBER + r"\W*", m.group(1))
-                solutions.append((number_of(num.group(1)) if num else None, box_of(sub)))
-                break
-            box = box_of(sub)
-            m = GUARDIAN_TITLE.match(text)
-            digits = None
-            if m:
-                number, rest = number_of(m.group(1)), m.group(2)
-            else:
-                loose = GUARDIAN_LOOSE.match(text)
-                num = GUARDIAN_LOOSE_NUMBER.match(loose.group(1)) if loose else None
-                if not num:
-                    continue
-                digits, rest = re.sub(r"\D", "", num.group(1)), loose.group(1)[num.end():]
-                number = int(digits) if len(digits) == 5 and digits[0] in "12" else None
-            setter = FT_SETTER.search(rest)
-            if not setter:
-                for v in lines:
-                    b = box_of(v)
-                    if v is not ws and box[3] - 5 <= b[1] <= box[3] + 80 and abs(b[0] - box[0]) <= 150:
-                        setter = FT_SETTER.search(" ".join(w[4] for w in v)) or setter
-            setter = setter.group(1).title() if setter else None
-            if number is not None:
-                puzzles.append((number, box, setter))
-            elif digits and len(digits) >= 2:
-                partial.append((digits, box, setter))
-            break
-    return puzzles, solutions, partial
-
-
-def guardian_headings(lines, titles=()):
-    """([(number, box, setter)], [(number, box)]): each Guardian crossword
-    title with the setter on it or the line under it, and each solution
-    label (the solution grid is above it). A label whose number is misread
-    ("20^39") is the previous puzzle's, beside the page's one title."""
-    puzzles, solutions, _ = _guardian_read(lines)
-    solutions = [(n if n is not None else puzzles[0][0] - 1, box) for n, box in solutions
-                 if n is not None or len(puzzles) == 1]
-    return puzzles, solutions
-
-
-def guardian_agrees(digits, number):
-    """Whether the `digits` the OCR kept of a title's number can be `number`'s: they run through its digits in
-    order ("1085" in 13085), are one digit off it (37293 for 17293), or are it with a digit too many ("219369":
-    the comma read as a 9 in 21369)."""
-    text, it = str(number), iter(str(number))
-    return all(c in it for c in digits) or len(digits) == len(text) and sum(a != b for a, b in zip(digits, text)) <= 1 \
-        or len(digits) == len(text) + 1 and any(digits[:k] + digits[k + 1:] == text for k in range(len(digits)))
 
 
 def guardian_dated_titles(lines, day):
@@ -15061,1044 +8671,6 @@ def guardian_dated_titles(lines, day):
             return []
         out.setdefault(fits[0], (fits[0], box, setter, ["dated"]))
     return list(out.values()) if len(out) == 1 else []
-
-
-#: Dated Telegraph cryptics: 18,340 read off the 4 January 1985 scan, and
-#: our first telegraph file.
-TELEGRAPH_ANCHORS = ((datetime.date(1985, 1, 4), 18340), (datetime.date(2009, 2, 7), 25846))
-
-
-def telegraph_expected_number(day):
-    return anchored(TELEGRAPH_ANCHORS, day)
-
-
-#: The previous Telegraph puzzle's solution grid, under "SOLUTION No.
-#: 18,339", which is narrower than the grid: the box read_solution crops
-#: around is this wide, centred on the heading.
-TELEGRAPH_SOLUTION = re.compile(r"^\W*s\w?[l1]ut[il1]on\s*n[o0]\W{0,3}\s*([\dTIl]\d?[,.\-\s]?\d{3})\W*$",
-                                re.IGNORECASE)
-#: KEPT as pixels (11-25 audit): archive.org Telegraph leaves are 3296 wide (11 of 300 not exactly), the Gale Telegraph's
-#: and Sunday Telegraph's are not (276 and 281 of 300 sampled would change; grid median 344 of the 380 box, 0.103 of
-#: the leaf, 155 of 300 within 10% of the box): same value on one population, a changed window on the others.
-TELEGRAPH_SOLUTION_SPAN = 380
-
-
-def telegraph_headings(lines, titles=()):
-    """([(number, box, None)], [(number, box)]): each Telegraph cryptic's
-    title, "No. 18,340 ACROSS" over the left clue column, and each
-    "SOLUTION No. 18,339" heading, its box widened to the solution grid's."""
-    puzzles, solutions = [], []
-    for ws in lines:
-        text = " ".join(w[4] for w in ws)
-        m = TELEGRAPH_SOLUTION.match(text)
-        if m:
-            solutions.append((number_digits(m.group(1)), centred(box_of(ws), TELEGRAPH_SOLUTION_SPAN)))
-            continue
-        m = NUMBERED_HEADING.match(text)
-        if m and heading_of(m.group(1)) == "ACROSS":
-            num = re.search(r"[\dTIl]\d?[,.\-\s]?\d{3}", text)
-            puzzles.append((number_digits(num.group(0)), box_of(ws), None))
-    return puzzles, solutions
-
-
-#: A Gale Telegraph page's title from ~1990: a banner "CROSSWORD / 21,502"
-#: over both clue columns (before it, "No. 15,301 ACROSS": telegraph_headings).
-#: The same on Saturday ("PRIZE CROSSWORD / 20,508", every year) and from ~Sep 2000 ("Crossword No 23,246").
-TELEGRAPH_BANNER = re.compile(r"^\W*(?:prize\s*)?cr[o0]ssw[o0]rd\W{1,4}(?:n[o0]\W{0,3}\s*)?([\dTIl]\d?[,.\-\s]?\d{3})\W*$",
-                              re.IGNORECASE)
-
-
-#: A Gale Telegraph Monday's heading of the Saturday prize's solution, nine days on (1987-2000): "PRIZE SOLUTION of
-#: DECEMBER 3-No.21,423" (the date the puzzle printed, then its number). No "Solution No." follows "Solution", so
-#: neither TELEGRAPH_SOLUTION nor solution_headings (SOLUTION_LAGS 1 and 6 before a title) read it: ~700 Saturday
-#: puzzles of 1987-2000 had no solution linked.
-#: Set on two lines ("PRIZE SOLUTION of" over "DECEMBER 3-No.21,423"), or one: its first half, then the rest.
-#: 1986-87 sets the "of" at the head of the second line ("PRIZE SOLUTION" over "of SEPTEMBER 6-No. 18,859"):
-#: the first half may end on "Solution" and the rest open on "of".
-TELEGRAPH_PRIZE = re.compile(r"s\w?[l1]ut[il1][o0]n(?:\s+[o0][fl])?\W*$", re.IGNORECASE)
-TELEGRAPH_PRIZE_REST = re.compile(r"^\W*(?:[o0][fl]\W*\s+)?[a-z]{3,9}\W{0,3}(?:\s*[\dTIl]{1,2}\W{0,2}){1,2}\s*n[o0]\W{0,3}\s*"
-                                  r"([\dTIl]\d?[,.\-\s]?\d{3})\W*$", re.IGNORECASE)
-#: How far under a heading's first line (px) its second line's top may lie.
-TELEGRAPH_PRIZE_DROP = 70
-#: How many titles before a Monday's title its Saturday prize is (a week with a holiday, one less or more).
-TELEGRAPH_PRIZE_LAGS = (6, 7, 8)
-
-
-def telegraph_prize_headings(lines, titles):
-    """[(number, box)] of each TELEGRAPH_PRIZE heading in `lines` whose number, read clean (digit for digit), is
-    TELEGRAPH_PRIZE_LAGS before one of `titles`, its box widened to the solution grid's (TELEGRAPH_SOLUTION_SPAN)."""
-    want = {t - lag for t in titles for lag in TELEGRAPH_PRIZE_LAGS}
-    found = []
-    for ws in lines:
-        for k in range(len(ws)):
-            if not re.search(r"(?i)s\w?[l1]ut", ws[k][4]):
-                continue
-            text = ""
-            for j in range(k, min(len(ws), k + 4)):
-                text = (text + " " + ws[j][4]).strip()
-                if not TELEGRAPH_PRIZE.search(text):
-                    continue
-                head = ws[k:j + 1]
-                bottom = max(w[3] for w in head)
-                # (1986 sets the second line's "of" first in the row, its top a hair under the first line's foot:
-                # printed_lines joined the two rows, the second left of the heading)
-                under = [w for w in ws if w not in head and bottom - 10 <= w[1] <= bottom + TELEGRAPH_PRIZE_DROP]
-                rests = [ws[j + 1:]] + ([under] if under else []) + \
-                    [other for other in lines if other is not ws and other
-                     and bottom - 10 <= min(w[1] for w in other) <= bottom + TELEGRAPH_PRIZE_DROP]
-                for rest in rests:
-                    for s in range(len(rest)):
-                        tail = ""
-                        for e in range(s, min(len(rest), s + 4)):
-                            tail = (tail + " " + rest[e][4]).strip()
-                            m = TELEGRAPH_PRIZE_REST.match(tail)
-                            if not m:
-                                continue
-                            read = clue_text.number_figures(m.group(1))
-                            if read.isdigit() and int(read) in want:
-                                found.append((int(read), centred(box_of(head + rest[s:e + 1]), TELEGRAPH_SOLUTION_SPAN)))
-                            break
-                break
-    return found
-
-
-def gale_telegraph_headings(lines, titles=(), day=None):
-    """telegraph_headings(), and each TELEGRAPH_BANNER title, its number's line joined to "CROSSWORD" where
-    the 1990-91 page prints it a column away (joined_titles). With a title read, the generic solution_headings
-    add each number TELEGRAPH_SOLUTION did not return ("Sohudon No.22,9e0" is its next-day heading, garbled),
-    and telegraph_prize_headings a Monday's Saturday prize solution."""
-    puzzles, solutions = telegraph_headings(lines)
-    strict = list(solutions)
-    if titles:
-        have = {n for n, _ in solutions}
-        # (a heading narrower than the grid under it, "SOLUTIONS" over "No.19,965", is widened to it)
-        solutions += [(n, centred(b, TELEGRAPH_SOLUTION_SPAN) if b[2] - b[0] < TELEGRAPH_SOLUTION_SPAN else b)
-                      for n, b in solution_headings(lines, titles) if n not in have]
-        # A heading's number one digit off the title's one before it (1999-01-06's "22595" and "22996" for 22,695,
-        # the two readers' misreads: solution_number leaves a clean read near an expected one) is that one's.
-        want = {t - 1 for t in titles}
-        solutions = [(next((e for e in want if len(str(e)) == len(str(n)) and n not in want
-                            and sum(a != b2 for a, b2 in zip(str(n), str(e))) == 1
-                            and sum(sum(a != b2 for a, b2 in zip(str(n), str(x))) == 1 for x in want) == 1), n), b)
-                     for n, b in solutions]
-        # (a Monday's prize heading, read clean, is added after the mend: its number is the Saturday's, six to eight
-        # titles back, and was one digit off the title's one before it when the title ended in 7 to 9)
-        have = {n for n, _ in solutions}
-        solutions += [(n, b) for n, b in telegraph_prize_headings(lines, titles) if n not in have]
-        solutions = list(dict.fromkeys(solutions))
-    for ws in lines + joined_titles(lines, TELEGRAPH_BANNER.match):
-        m = TELEGRAPH_BANNER.match(" ".join(w[4] for w in ws))
-        if m:
-            puzzles.append((number_digits(m.group(1)), box_of(ws), None))
-    # No title read, one "SOLUTION No. N" heading and one ACROSS line (1986-90, the Saturdays': the title lost to the
-    # page's art): the puzzle is N + 1, its box the ACROSS line's. The filing checks the number against the date.
-    if not puzzles and len({n for n, _ in strict}) == 1:
-        # (the ACROSS word may share its row with another column's words)
-        across = [tuple(w[:4]) for ws in lines for w in ws if ACROSS_LINE.match(w[4])]
-        # (a lone ACROSS under the QUICK CROSSWORD caption is the Quick's, not the cryptic's: 1985's pages print the
-        # cryptic's heading in art the OCR lost, the title found by the clue block's top)
-        quick = [box_of(ws) for ws in lines if QUICK_CAPTION.search(" ".join(w[4] for w in ws))]
-        if len(across) == 1 and under_quick(across[0], quick):
-            block = clue_block_heading(lines, quick)
-            if block is not None:
-                puzzles = [(strict[0][0] + 1, block, None)]
-        elif len(across) == 1:
-            puzzles = [(strict[0][0] + 1, across[0], None)]
-        else:
-            # (1988-89's Saturdays print both crosswords' ACROSS: the Quick's under its caption is left out, and the one
-            # other is the cryptic's)
-            free = [a for a in across if not under_quick(a, quick)]
-            if len(free) == 1 and quick:
-                puzzles = [(strict[0][0] + 1, free[0], None)]
-    if not puzzles:
-        puzzles = telegraph_winners_title(lines, day) or telegraph_prize_caption_title(lines, day)
-    return puzzles, solutions
-
-
-#: A Gale Telegraph Monday's winners line of the Saturday prize before last (1990-94), "WINNERS OF PRIZE Crossword No
-#: 20,080" (words glued, the O of "OF" a zero), under which the Monday's own cryptic prints no number: its title is the
-#: winners' number + 7 (the Saturday's six puzzles, then this one), its box the one ACROSS beside the line.
-TELEGRAPH_WINNERS = re.compile(r"^\W*winners\s*[o0]\s*[fl]\s*prize\s*cr[o0]ssw[o0]rd\W{0,3}\s*(?:n[o0]\W{0,3}\s*)?"
-                               r"([\dTIl]\d?[,.\-\s]?\d{3})(?!\d)", re.IGNORECASE)
-TELEGRAPH_WINNERS_SLACK = 12
-TELEGRAPH_WINNERS_LEAD = 7
-#: Saturdays whose number the Monday after names (its winners line + 7, less one): telegraph_expected_number runs
-#: 4-6 high through 1990-94, so the numberless Saturday caption takes its number from these (anchored).
-TELEGRAPH_SATURDAY_ANCHORS = tuple((datetime.date.fromisoformat(d), n) for d, n in (
-    ("1990-08-18", 20086), ("1990-08-25", 20092), ("1990-09-01", 20098), ("1990-09-08", 20104), ("1990-09-22", 20116),
-    ("1990-10-20", 20140), ("1990-11-24", 20170), ("1991-01-05", 20204), ("1991-03-23", 20270), ("1991-04-20", 20294),
-    ("1994-02-26", 21183)))
-#: How far (px) from the winners line the cryptic's ACROSS lies, and how far under a "Today's Prize Crossword" caption
-#: its own ACROSS may lie (the Quick's is some 800 under it, the cryptic's clue columns over it).
-TELEGRAPH_WINNERS_REACH = 800
-TELEGRAPH_CAPTION_UNDER = 300
-TELEGRAPH_CAPTION_OVER = 1400
-#: The Saturday's caption, which prints no number ("Today's Prize Crossword", "ST SWITHIN'S DAY PRIZE Crossword").
-TELEGRAPH_PRIZE_CAPTION = re.compile(r"^\W*(?:t[o0]day\W?s\s*|[\w' ]{3,24}\s+day\s+)prize\s*cr[o0]ssw[o0]rd\b",
-                                     re.IGNORECASE)
-
-
-def telegraph_winners_title(lines, day=None):
-    """[(number, box, None)] of the Gale Telegraph Monday's cryptic whose number its page's TELEGRAPH_WINNERS line
-    gives (TELEGRAPH_WINNERS_LEAD on), its box the one ACROSS within TELEGRAPH_WINNERS_REACH of that line. With `day`
-    the number stands when within TELEGRAPH_WINNERS_SLACK of the date's; without it only when the page prints one winners number."""
-    found = []
-    for ws in lines:
-        m = TELEGRAPH_WINNERS.match(" ".join(w[4] for w in ws))
-        read = clue_text.number_figures(m.group(1)) if m else ""
-        if read.isdigit():
-            found.append((int(read) + TELEGRAPH_WINNERS_LEAD, box_of(ws)))
-    if day is not None:
-        want = telegraph_expected_number(day)
-        found = [f for f in found if abs(f[0] - want) <= TELEGRAPH_WINNERS_SLACK]
-    if len({n for n, _ in found}) != 1:
-        return []
-    line = found[0][1]
-    across = [tuple(w[:4]) for ws in lines for w in ws if ACROSS_LINE.match(w[4])
-              and abs(w[1] - line[1]) <= TELEGRAPH_WINNERS_REACH]
-    if len(across) != 1:
-        return []
-    return [(found[0][0], across[0], None)]
-
-
-def telegraph_prize_caption_title(lines, day=None):
-    """[(number, box, None)] of the Gale Telegraph Saturday's cryptic on a page with a TELEGRAPH_PRIZE_CAPTION line
-    and no number anywhere: the number TELEGRAPH_SATURDAY_ANCHORS give the date, its box the one ACROSS lying from TELEGRAPH_CAPTION_OVER over the
-    caption to TELEGRAPH_CAPTION_UNDER under it. [] without `day`."""
-    if day is None:
-        return []
-    caps = [box_of(ws) for ws in lines if TELEGRAPH_PRIZE_CAPTION.match(" ".join(w[4] for w in ws))]
-    if len(caps) != 1:
-        return []
-    cap = caps[0]
-    across = [tuple(w[:4]) for ws in lines for w in ws if ACROSS_LINE.match(w[4])
-              and cap[1] - TELEGRAPH_CAPTION_OVER <= w[1] <= cap[3] + TELEGRAPH_CAPTION_UNDER]
-    if len(across) != 1:
-        return []
-    return [(anchored(TELEGRAPH_SATURDAY_ANCHORS, day), across[0], None)]
-
-
-#: The Quick crossword's caption on a Gale Telegraph page, and how far (px) under its foot its ACROSS heading stands.
-QUICK_CAPTION = re.compile(r"\bq\w{0,2}c?k\W*\w{0,2}[o0]ss", re.IGNORECASE)
-QUICK_ACROSS_DROP = 60
-#: A clue's bracketed count as a word or a line's end ("(4,3)", the full-width brackets too).
-CLUE_COUNT_WORD = re.compile(r"[(（]\s*\d[\d,.\-\s]*[)）]\s*$")
-
-
-def on_quick_row_or_under(box, quick, drop=None):
-    """Whether `box` stands on the row of a caption box of `quick` or under it: its foot reaches the caption's top (the rows overlap;
-    the Quick's ACROSS stands level with its caption, its top a few px over the caption's: 23026's 11 px, which a fixed slack on
-    the tops missed). `drop` (px) bounds it as the Quick's own heading: its top within `drop` under the caption's foot and its left
-    edge no more than `drop` left of the caption's; None: any distance under, any column (the box is not over every caption)."""
-    return any(box[3] > c[1] and (drop is None or (box[1] <= c[3] + drop and box[0] >= c[0] - drop)) for c in quick)
-
-
-def under_quick(box, quick):
-    """Whether `box` (an ACROSS word's) lies on the row of a caption box of `quick`, or within QUICK_ACROSS_DROP under its foot."""
-    return on_quick_row_or_under(box, quick, QUICK_ACROSS_DROP)
-
-
-def clue_block_heading(lines, quick):
-    """The box of a heading standing over the cryptic's clue block of a page with a QUICK_CAPTION in `quick`: the block
-    is the first run of six clue counts within 400 px of one another over the caption; the box lies just over the
-    first clue line, as wide as the counts' columns. None without such a run."""
-    counts = sorted((w[1], w) for ws in lines for w in ws if CLUE_COUNT_WORD.search(w[4])
-                    and all(w[3] < c[1] for c in quick))
-    for k in range(len(counts) - 5):
-        if counts[k + 5][0] - counts[k][0] > 400:
-            continue
-        run = [w for y, w in counts if counts[k][0] <= y <= counts[k][0] + 1500]
-        x0, x1 = min(w[0] for w in run) - 60, max(w[2] for w in run)
-        first = counts[k][0]
-        top = min([w[1] for ws in lines for w in ws if first - 130 <= w[1] <= first and x0 <= w[0] <= x1] + [first])
-        return (x0, top - 45, x1, top - 5)
-    return None
-
-
-#: A number of one to five digits, as the Independent and Sunday Times
-#: print theirs ("No. 12", "No 2,345").
-SMALL_NUMBER = r"([\dTIl]?\d?[,.]?\d{1,3})(?![\d,])"
-
-
-def titled_headings(lines, title, solution):
-    """([(number, box, setter)], [(number, box)]) of each line opening with
-    `title` (its number group 1, any setter after it, "Set by X", in group
-    2) and each opening with `solution` (number group 1)."""
-    puzzles, solutions = [], []
-    for ws in lines:
-        text = " ".join(w[4] for w in ws)
-        m = solution.match(text)
-        if m:
-            solutions.append((number_digits(m.group(1)), box_of(ws)))
-            continue
-        m = title.match(text)
-        if m:
-            setter = FT_SETTER.search(m.group(2))
-            puzzles.append((number_digits(m.group(1)), box_of(ws), setter.group(1).title() if setter else None))
-    return puzzles, solutions
-
-
-#: The Independent's title (from its first issue, 7 October 1986): "THE
-#: INDEPENDENT CROSSWORD No 1,234", "Saturday Crossword No. 5,678", "Cryptic
-#: crossword #9,101", maybe "Set by" its setter after; never the Quick or
-#: Concise crossword. Its solution heading: "Solution to No 1,233",
-#: "Yesterday's solution No. 1,233", "Saturday's solution to Crossword 5,677".
-INDEPENDENT_TITLE = re.compile(r"^\W*(?:the\s+)?(?:independent\s+)?(?:(?:saturday|weekend|tuesday|prize|cryptic)\s+){0,2}"
-                               r"cr[o0]ss\s?w[o0]rd\W{0,3}(?:puzzle\W{0,3})?(?:n[o0]\W{0,3}|#)?\s*" + SMALL_NUMBER
-                               + r"(.*)$", re.IGNORECASE)
-INDEPENDENT_SOLUTION = re.compile(r"^\W*(?:(?:yesterday|saturday|last\s+week)'?s\s+)?s[o0][l1]ut[il1][o0]n\W{0,3}"
-                                  r"(?:t[o0]\s+)?(?:(?:cr[o0]ssw[o0]rd|puzzle)\W{0,3})?(?:n[o0]\W{0,3}|#)?\s*"
-                                  + SMALL_NUMBER + r"\W*$", re.IGNORECASE)
-#: Dated Independent cryptics: No 1 in its first issue, and our first and
-#: latest independent files.
-INDEPENDENT_ANCHORS = ((datetime.date(1986, 10, 7), 1), (datetime.date(2011, 1, 15), 7566),
-                       (datetime.date(2026, 10, 10), 12483))
-
-
-def independent_expected_number(day):
-    return anchored(INDEPENDENT_ANCHORS, day)
-
-
-#: A line ending in a clue's bracketed count, "crossword puzzle (10)".
-INDEPENDENT_COUNTED = re.compile(r"cr[o0]ss\s?w[o0]rd\W{0,3}(?:puzzle\s*)?\(\s*\d[\d,\-\s]*\)\s*$", re.IGNORECASE)
-#: The Independent's title from 2008 to early 2010: "The Wednesday Crossword by Dac" over the left clue column and
-#: its "No 6828, 3 September 2008" over the right (a line each), or on Saturday "The Saturday Prize Crossword by
-#: Bannsider #7010 4 April 2009" (its last digit read "o"); never the Concise.
-INDEPENDENT_BY_TITLE = re.compile(r"^\W*(?:the\s+)?(?:independent\s+)?(?:(?:\w+day|weekend|prize|cryptic)\s+){0,2}"
-                                  r"cr[o0]ss\s?w[o0]rd\s+by\s+\S+(?:\s+\S+)?\s+(?:n[o0]\W{0,3}|#\s*)"
-                                  r"([\dTIl]?\d?[,.]?\d{1,3}[oO]?)(?!\d)", re.IGNORECASE)
-
-
-#: The Independent's 2004-12 title as the readers that run words together print it ("CrosswordbyVirgilius No 6134",
-#: "TheWednesday Crossword byDac No6134,14 June 2006", "CrypticCrossword#7868 ByRaich"): the spaces INDEPENDENT_BY_TITLE
-#: and INDEPENDENT_TITLE need are optional, the "by <setter>" too (2004-05: "THE MONDAY Crossword" over "No. 5682
-#: Monday 3 January"). Only one reader (en5) read those titles whole, and a title needs half of them.
-INDEPENDENT_GLUED_TITLE = re.compile(r"^\W*(?:the\s*)?(?:independent\s*)?(?:(?:\w+day|weekend|prize|cryptic)\s*){0,2}"
-                                     r"cr[o0]ss\s?w[o0]rd\s*(?:by\s*[^\d#]{1,40}?\s*)?(?:n[o0]\W{0,3}|#\s*)"
-                                     r"([\dTIl]?\d?[,.]?\d{1,3}[oO]?)(?!\d)", re.IGNORECASE)
-#: The 2011-12 title with its number straight after the word and the setter after it: "CRYPTIC Crossword 76O3 BY RADIAN".
-INDEPENDENT_NUMBER_FIRST = re.compile(r"^\W*(?:the\s*)?(?:independent\s*)?(?:(?:\w+day|weekend|prize|cryptic)\s*){0,2}"
-                                      r"cr[o0]ss\s?w[o0]rd\s*#?\s*([\dTIl][\dOo]{3})\s*by\b", re.IGNORECASE)
-#: The 2005-15 Independent prints the day before's cryptic solution under "Wednesday's solution" or "Yesterday's
-#: solution", never a number ("Last Saturday's solution" on a Saturday: the week before's): singular, the Concise's and
-#: the winners' being "solutions". A word run or glued ("Wednesday'ssolution").
-INDEPENDENT_DAY_SOLUTION = re.compile(r"^\W*(last\s*)?(?:yesterday|mon|tues|wednes|thurs|fri|satur)(?:day)?\W{0,2}s?\s*"
-                                      r"s[o0][l1]ut[il1][o0]n\W*$", re.IGNORECASE)
-
-
-#: The 2004-05 title: "THE MONDAY Crossword" alone on its line, its "No. 5682 Monday 3 January" on the line just under it,
-#: set up to three heights left of the title's span (so joined_titles, which wants it under, does not join them).
-INDEPENDENT_BARE_TITLE = re.compile(r"^\W*(?:the\s*)?(?:\w+day\s*)?cr[o0]ss\s?w[o0]rd\W*$", re.IGNORECASE)
-INDEPENDENT_DATED_NUMBER = re.compile(r"^\W*n[o0]\W{0,3}\s*([\dTIl]\d{3})(?!\d)", re.IGNORECASE)
-
-
-def independent_bare_titles(lines):
-    """[(number, box, None)] of each INDEPENDENT_BARE_TITLE line with an INDEPENDENT_DATED_NUMBER line starting just
-    under it and ending no more than three heights left of its start."""
-    found = []
-    for ws in lines:
-        if not INDEPENDENT_BARE_TITLE.match(" ".join(w[4] for w in ws)):
-            continue
-        box = box_of(ws)
-        h = max(box[3] - box[1], 1)
-        for v in lines:
-            m = INDEPENDENT_DATED_NUMBER.match(" ".join(w[4] for w in v))
-            vb = box_of(v) if m else None
-            if m and box[3] - h / 4 <= vb[1] <= box[3] + 3 * h and vb[0] <= box[2] and vb[2] >= box[0] - 3 * h:
-                found.append((number_digits(clue_text.zeros_read(m.group(1))), box_of(ws + v), None))
-                break
-    return found
-
-
-def independent_fits(text):
-    """Whether `text` reads as an Independent title by any of its forms."""
-    return bool(INDEPENDENT_BY_TITLE.match(text) or INDEPENDENT_GLUED_TITLE.match(text)
-                or INDEPENDENT_NUMBER_FIRST.match(text))
-
-
-def independent_day_solutions(lines, titles):
-    """[(number, box)] of the INDEPENDENT_DAY_SOLUTION headings in `lines` of a page with one to three titles read:
-    the title before each one's (SOLUTION_LAGS: a week before for a "Last <day>'s")."""
-    found = []
-    for ws in lines:
-        k = 0
-        while k < len(ws):
-            for j in range(k, min(len(ws), k + 3)):
-                m = INDEPENDENT_DAY_SOLUTION.match(" ".join(v[4] for v in ws[k:j + 1]))
-                if m:
-                    lag = SOLUTION_LAGS[1] if m.group(1) else SOLUTION_LAGS[0]
-                    found += [(t - lag, box_of(ws[k:j + 1])) for t in titles]
-                    k = j
-                    break
-            k += 1
-    return found
-
-
-def independent_headings(lines, titles=()):
-    """titled_headings() of an Independent page, and each INDEPENDENT_BY_TITLE title (a number's line
-    joined to its title's by joined_titles), as the readers glue it (INDEPENDENT_GLUED_TITLE,
-    INDEPENDENT_NUMBER_FIRST), and with one to three titles read the weekday-only solution headings
-    (independent_day_solutions) for the numbers the strict INDEPENDENT_SOLUTION did not return."""
-    puzzles, solutions = titled_headings(lines, INDEPENDENT_TITLE, INDEPENDENT_SOLUTION)
-    for ws in lines + joined_titles(lines, independent_fits, under=True):
-        text = " ".join(w[4] for w in ws)
-        m = INDEPENDENT_BY_TITLE.match(text)
-        if m:
-            puzzles.append((number_digits(clue_text.zeros_read(m.group(1))), box_of(ws), None))
-            continue
-        m = INDEPENDENT_GLUED_TITLE.match(text) or INDEPENDENT_NUMBER_FIRST.match(text)
-        if m:
-            puzzles.append((number_digits(clue_text.zeros_read(m.group(1))), box_of(ws), None))
-    puzzles += independent_bare_titles(lines)
-    # A clue ending "crossword puzzle (10)" is no title: the count in brackets is no number (2014-04-26's "No 10"
-    # hid its "Prize cryptic crossword #8590").
-    counted = {box_of(ws) for ws in lines if INDEPENDENT_COUNTED.search(" ".join(w[4] for w in ws))}
-    puzzles = [p for p in puzzles if p[1] not in counted]
-    seen = set()
-    once = []
-    for p in puzzles:
-        if p[0] not in seen:
-            seen.add(p[0])
-            once.append(p)
-    puzzles = once
-    if titles and len(titles) <= 3:
-        have = {n for n, _ in solutions}
-        solutions += [(n, b) for n, b in independent_day_solutions(lines, titles) if n not in have]
-    return puzzles, solutions
-
-
-#: The Sunday Times's title: "Cross-word Puzzle—No. 1" (11 January 1925),
-#: "THE SUNDAY TIMES CROSSWORD No 2,345", "Prize Crossword No. 3,456"; never
-#: Mephisto, the Concise or a solution heading. Its solution heading:
-#: "Solution to Cross-word Puzzle No. 1", "SOLUTION TO No 2,344",
-#: "Last week's solution No. 3,455". Never a winners entry, "Crossword No.
-#: 3530: Ross Bryant": that is last week's number (the 1994-01-23 page
-#: is No 3532, its winners box names No 3530), so a number followed by a colon is no title.
-SUNDAY_TITLE_WORDS = (r"^\W*(?:the\W{0,3})?(?:(?:sunday\W{0,3})?times\W{0,3})?(?:prize\W{0,3})?(?:c?r?[o0])?(?:\s?s){2,3}\W{0,3}(?:w|iv|vv)[o0]rd?\W{0,3}"
-                      r"(?:puzzle\W{0,3})?(?:n[o0]\W{0,3})?")
-SUNDAY_TIMES_TITLE = re.compile(SUNDAY_TITLE_WORDS + r"\s*" + SMALL_NUMBER + r"(?!\s*:)(.*)$", re.IGNORECASE)
-#: The title's words with no number after them ("THE SUNDAY TIMES Crossword No." over "ACROSS": the reads lost the number).
-SUNDAY_TITLE_BARE = re.compile(SUNDAY_TITLE_WORDS + r"\W*$", re.IGNORECASE)
-SUNDAY_TIMES_SOLUTION = re.compile(r"^\W*(?:last\s+week'?s\s+)?s[o0][l1]ut[il1][o0]n\W{0,3}(?:(?:t[o0]|of)\s+)?"
-                                   r"(?:(?:prize\s+)?cr[o0]ss\W{0,3}w[o0]rd\W{0,3})?(?:puzzle\W{0,3})?(?:n[o0]\W{0,3})?\s*"
-                                   + SMALL_NUMBER + r"\W*$", re.IGNORECASE)
-#: Dated Sunday Times cryptics: No 1 (11 January 1925), our first
-#: sundaytimes file and No 5,000 (27 March 2022); one a week between, less
-#: the weeks it was not printed (1978-79), so interpolated.
-SUNDAY_TIMES_ANCHORS = ((datetime.date(1925, 1, 11), 1), (datetime.date(2014, 5, 11), 4589),
-                        (datetime.date(2022, 3, 27), 5000))
-#: How far a Sunday Times title's number may stray from its date's: one a
-#: week, so a year is 52.
-SUNDAY_TIMES_SLACK = 80
-
-
-def sunday_times_expected_number(day):
-    return anchored(SUNDAY_TIMES_ANCHORS, day)
-
-
-def sunday_times_headings(lines, titles=()):
-    """titled_headings() of a Sunday Times page, its title's number taken from the line under it
-    ("THE SUNDAY TIMES Crossword" over "No 3217", 1987-92: joined_titles)."""
-    lines = [[(*w[:4], SUNDAY_SEMICOLON.sub(",", w[4])) for w in ln] for ln in lines]
-    # "Solution TO, No, 1,890.": a comma read after the "TO" is none of the heading's.
-    lines = [[(*w[:4], SOLUTION_TO_COMMA.sub(r"\1", w[4])) for w in ln] for ln in lines]
-    rows = [r[k:] for r in row_lines([w for ln in lines for w in ln]) if len(r) > 1
-            for k in range(len(r)) if k == 0 or SUNDAY_HEADING_START.match(r[k][4])]
-    puzzles, solutions = titled_headings(lines + rows + joined_titles(lines, SUNDAY_TIMES_TITLE.match, under=True),
-                                         SUNDAY_TIMES_TITLE, SUNDAY_TIMES_SOLUTION)
-    puzzles = list({n: (n, b, s) for n, b, s in reversed(puzzles)}.values())[::-1]
-    # A heading seen as a whole line and again as a row's tail (SUNDAY_HEADING_START) is one.
-    solutions = list(dict.fromkeys(solutions))
-    return (sunday_number_mended(puzzles, solutions) or numbered_across(lines)
-            or lost_number_title(lines + rows, solutions)), solutions
-
-
-#: A ";" between a number's digits ("Solution TO, No, 1;890."), a comma misread.
-SUNDAY_SEMICOLON = re.compile(r"(?<=\d);(?=\d)")
-SOLUTION_TO_COMMA = re.compile(r"^(t[o0]|of),$", re.IGNORECASE)
-#: A word a row's title could open on, split off the words before it (an advertisement's, left of it).
-SUNDAY_HEADING_START = re.compile(r"\W*(?:the|sunday|times|prize|\w*ss\s?w[o0]rd\w*|solution)\b", re.IGNORECASE)
-
-
-def sunday_number_mended(puzzles, solutions):
-    """`puzzles` with a title's number the solution heading on its page numbers one before it mended to: a title
-    read "No. 022" (1963-11-03's 2,022) under "Solution TO No. 2,021" stands as 2,022. Only when the page holds
-    one solution number and the title's under 1,000 (its thousands lost) where the solution's is not."""
-    seen = {n for n, _ in solutions}
-    if len(seen) != 1:
-        return puzzles
-    want = seen.pop() + 1
-    return [(want if n < 1000 <= want else n, b, s) for n, b, s in puzzles]
-
-
-def lost_number_title(lines, solutions):
-    """[(number, box, None)] of a page that holds one solution heading and a Sunday Times title whose number the
-    reads lost (SUNDAY_TITLE_BARE: "THE SUNDAY TIMES Crossword No." over "ACROSS", 1964-05-24), else the
-    "ACROSS" line alone (1961-04-30's: the title words lost too): the number is the solution heading's, plus one,
-    over that line's box. The date's number is checked by the filing (number-date-mismatch)."""
-    seen = {n for n, _ in solutions}
-    if len(seen) != 1:
-        return []
-    for pattern in (SUNDAY_TITLE_BARE, ACROSS_LINE):
-        for ws in lines:
-            if pattern.match(" ".join(w[4] for w in ws)):
-                return [(seen.pop() + 1, box_of(ws), None)]
-    return []
-
-
-#: A line that is only a Sunday Times title's number, "No 3167" (the title words over it lost to the page's art or
-#: to the readers: 1987-92's "THE SUNDAY TIMES CROSSWORD" masthead, "SUNDAY" alone, a radio guide's heading laid
-#: over it), and the "ACROSS" word that opens the clue list, a line under it and left of it or under it.
-SUNDAY_NUMBER_LINE = re.compile(r"^\W*n[o0]\W{0,3}\s*" + SMALL_NUMBER + r"\W*$", re.IGNORECASE)
-ACROSS_LINE = re.compile(r"^\W*[a4]cr[o0]ss\W*$", re.IGNORECASE)
-#: The least number a numbered_across title may bear: the weekly puzzle's numbers pass 3,000 in 1983, and the page's
-#: other "No N" lines stand under it (the Mephisto's 1,7xx, a Clue Writing Contest's two digits).
-SUNDAY_NUMBER_FLOOR = 3000
-
-
-def numbered_across(lines):
-    """[(number, box, None)] of each line of `lines` that is only "No N" (SUNDAY_NUMBER_LINE), N from
-    SUNDAY_NUMBER_FLOOR, with an "ACROSS" line (ACROSS_LINE) under its first half-height, at most three heights
-    below its foot and no more than two widths of it left or right: the heading of a Sunday Times puzzle whose
-    title words the reads lost (1987-92: 143 of 154 untitled pages and 166 pages whose winners box was the only
-    title, 1987-02-01's "No 3169" over "ACROSS")."""
-    found = []
-    for ws in lines:
-        m = SUNDAY_NUMBER_LINE.match(" ".join(w[4] for w in ws))
-        if not m or number_digits(m.group(1)) < SUNDAY_NUMBER_FLOOR:
-            continue
-        box = box_of(ws)
-        h = max(box[3] - box[1], 1)
-        width = max(box[2] - box[0], 1)
-        if any(v is not ws and ACROSS_LINE.match(" ".join(w[4] for w in v))
-               and box[1] + h / 2 <= box_of(v)[1] <= box[3] + 3 * h
-               and abs(box_of(v)[0] - box[0]) <= 2 * width for v in lines):
-            found.append((number_digits(m.group(1)), box, None))
-    return found
-
-
-
-#: The Sunday Telegraph's title (Gale TGRH issue series 8RWB, 1961-2000): "Crossword No. 214", later "Two-in-One
-#: Crossword No 1,234"; never a winners entry's colon after the number. Its solution heading is the Sunday Times's
-#: ("Solution to Crossword No. 213").
-SUNDAY_TEL_TITLE = re.compile(r"^\W*(?:the\s+)?(?:sunday\s+telegraph\s+)?(?:two\W?in(?:to)?\W?one\s+)?"
-                              r"(?:(?:prize\s+)?cr[o0]ss\W{0,3}w[o0]rd|prize\s*puzzle)\W{0,3}(?:puzzle\W{0,3})?"
-                              r"(?:n[o0]\W{0,3})?\s*" + SMALL_NUMBER + r"(?!\s*:)(.*)$", re.IGNORECASE)
-#: The 1991-94 Sunday Telegraph's title line as the readers misread it: "Prize Puzzle No.1736 by Nuala Considine"
-#: ("Puzzie", "Priee Puzzie", "ze Puzzle", "Pitze Puzzle": the "by" and the number are what stand).
-SUNDAY_TEL_BY = re.compile(r"^\W*(?:\w{1,6}\s*)?puzz[il1]e\W{0,3}n[o0]\W{0,3}" + SMALL_NUMBER + r"\s*by\b(.*)$", re.IGNORECASE)
-#: The Sunday Telegraph's numberless holiday specials, a giant puzzle printed on a news page in 2000 (the Gale
-#: pages hold no other crossword: the weekly one ran in the magazine): "The Sunday Telegraph Prize Cryptic
-#: Crossword for Easter" (23 April), "...Bank Holiday Cryptic Crossword", "...New Year Cryptic Crossword" (31
-#: December). Numbered by their date (ocr_headings). Read as the readers misread "Telegraph" ("The Sunday Trleae
-#: aph New Year Cryptic Crossword:", "TheSundapCrlegraphNewYear Cryptic Crossword"): the words between are free.
-SUNDAY_TEL_SPECIAL = re.compile(r"^\W*(?:\w{1,4}\s*)?sund\w*\s*(?:\S+\s*){1,6}?cr\w{2,4}ic\s*cr[o0]ss\W{0,3}w[o0]rd"
-                                r"(?:\s*for\s*[\w ]{3,20})?\W*$", re.IGNORECASE)
-#: Dated Sunday Telegraph issue numbers, which drift from the week count: No 1 (5 February 1961), 214 (7 March
-#: 1965), 2044 (Bank Holiday giant, 27 August 2000) and 2062 (New Year giant, 31 December 2000: both pages print
-#: "Envelopes must be sealed and marked ST2044 / ST2062", eighteen weeks apart, so a holiday giant is that Sunday's
-#: issue number in the weekly series and files under it; the earlier 2060 for 3 December was two out) and our
-#: first sundaytel file, No 2473 (1 March 2009; no sundaytel file of 2000 exists, so no id here meets one).
-SUNDAY_TEL_ANCHORS = ((datetime.date(1961, 2, 5), 1), (datetime.date(1965, 3, 7), 214),
-                      (datetime.date(2000, 8, 27), 2044), (datetime.date(2000, 12, 31), 2062),
-                      (datetime.date(2009, 3, 1), 2473))
-#: The Independent on Sunday's title: "The Prize Crossword", "Beelzebub Prize Crossword No 954", "Sunday
-#: Crossword #955" (up to three words, the setter's name, before the kind). Its solution heading is the
-#: Independent's.
-INDY_SUNDAY_TITLE = re.compile(r"^\W*(?:the\s+)?(?:independent\s+on\s+sunday\s+)?(?:[A-Za-z']+\s+){0,3}?"
-                               r"(?:(?:sunday|prize|cryptic)\s+){0,2}cr[o0]ss\s?w[o0]rd\W{0,3}(?:puzzle\W{0,3})?"
-                               r"(?:n[o0]\W{0,3}|#)?\s*" + SMALL_NUMBER + r"(?!\s*:)(.*)$", re.IGNORECASE)
-#: The same title as the readers that run words together and misread digits print it ("BeelzebubPrizeCrossword No760",
-#: "Beelzebub Prize Crossword NO 4I0"): the spaces optional, the number's digits read as I, l, O, T or | (clue_text.digits_read).
-#: A line it matches is that title, whatever INDY_SUNDAY_TITLE made of it ("No 76" of "No760"; "4" of "4I0").
-IOS_BEELZEBUB_TITLE = re.compile(r"^\W*(?:the\s*)?beelzeb\w*\s*(?:prize\s*)?cr[o0]ss\s?w[o0]rd\W{0,3}(?:n[o0]\W{0,3}|#)?\s*"
-                                 r"([\dIlOT|]{1,4})(?![\dIlOT|,])", re.IGNORECASE)
-#: The entry instruction under the Independent on Sunday's grid, "Mark entries Beelzebub 697 and send ...", its words
-#: run together by some readers; and the Beelzebub title line whose number it corrects.
-#: The "Mark" may end the line over it (2000-01-02: "Biographical Dictionary. Mark" over "... entriesBeelzebub517andsend").
-IOS_ENTRIES = re.compile(r"(?:mark\s*)?entries\s*beelzeb\w*?\s*(\d{3,4})(?!\d)", re.IGNORECASE)
-#: The instruction's second line alone, set in a column of its own ("... Beelzebub 524 and send to", 2000-02-20).
-IOS_ENTRIES_SEND = re.compile(r"beelzeb\w*?\s*(\d{3,4})(?!\d)\s*and\s*send", re.IGNORECASE)
-#: "BeelzebubPrizeCnosswonuNo 695" (2003-06-01, a reader's "Crossword" misread) is the line by its "Beelzebub Prize" alone.
-IOS_BEELZEBUB_LINE = re.compile(r"^\W*(?:the\s*)?beelzeb\w*\s*(?:(?:prize\s*)?cr[o0]ss|prize)", re.IGNORECASE)
-#: The Independent on Sunday's 2011-15 note over last issue's solution grid ("Solution for last issue").
-IOS_LAST_ISSUE = re.compile(r"solution\s*for\s*last\s*issue", re.IGNORECASE)
-#: Dated Independent on Sunday numbers: its first issue (28 January 1990) as No 1, "Beelzebub Prize Crossword
-#: No 954" (1 June 2008), Beelzebub No 1099 (13 March 2011, the Sunday before the Gale page printing No 1100), and
-#: the Prize Crossword No 1913 (25 October 2026, online). From 2008 the paper ran two numbered puzzles, the
-#: Beelzebub and the Prize Crossword, their equal numbers a week or two apart (Prize 1071 on 22 August 2010,
-#: Beelzebub 1071 on 29 August; Prize 1099 on 6 March 2011): the anchors up to 2011 date the Beelzebub, the
-#: one the Gale pages mostly hold, and the slack covers the gap.
-INDY_SUNDAY_ANCHORS = ((datetime.date(1990, 1, 28), 1), (datetime.date(2008, 6, 1), 954),
-                       (datetime.date(2011, 3, 13), 1099), (datetime.date(2026, 10, 25), 1913))
-
-
-def weekly_anchored(pts, day):
-    """The number a date implies from dated (day, number) anchors in order, for a weekly paper: interpolated
-    between two, one a week outside them."""
-    if day <= pts[0][0] or day >= pts[-1][0]:
-        start, number = pts[0] if day <= pts[0][0] else pts[-1]
-        return number + round((day - start).days / 7)
-    (d0, n0), (d1, n1) = next((a, b) for a, b in zip(pts, pts[1:]) if day <= b[0])
-    return n0 + round((n1 - n0) * (day - d0).days / (d1 - d0).days)
-
-
-def sunday_tel_expected_number(day):
-    return weekly_anchored(SUNDAY_TEL_ANCHORS, day)
-
-
-def indy_sunday_expected_number(day):
-    return weekly_anchored(INDY_SUNDAY_ANCHORS, day)
-
-
-#: The Gale Sunday Telegraph's solution heading (1961-2000), set over the winners and the text lists of the
-#: puzzle printed a week before: "COMPETITION No.1676 WINNERS & SOLUTION", however its words are run together.
-SUNDAY_TEL_WINNERS = re.compile(r"c[o0]mpet[il1]t[il1][o0]n\W{0,3}(?:n[o0]\W{0,3})?\s*" + SMALL_NUMBER
-                                + r"\W{0,3}w[il1]nn", re.IGNORECASE)
-
-
-#: SUNTEL_BARE: the 1990-92 Gale Sunday Telegraph's solution heading, "COMPETITION No 1546" bare (not the entry notice
-#: "COMPETITION No 1547: Three book tokens", its number a colon past). 11-17: of 153 1990-92 editions 135 had it,
-#: its number one under the page's title (101 of 102 with a title), none a WINNERS heading.
-SUNDAY_TEL_BARE = re.compile(r"^\W*c[o0]mpet[il1]t[il1][o0]n\W{0,3}(?:n[o0]\W{0,3})?\s*" + SMALL_NUMBER + r"(?!\s*:)",
-                             re.IGNORECASE)
-
-
-def sunday_tel_headings(lines, titles=()):
-    """titled_headings() of a Sunday Telegraph page, a title's number joined from the line under or beside it,
-    and its "COMPETITION No. N WINNERS & SOLUTION" heading (SUNDAY_TEL_WINNERS) as the solution heading of N."""
-    puzzles, solutions = titled_headings(lines + joined_titles(lines, SUNDAY_TEL_TITLE.match, under=True),
-                                         SUNDAY_TEL_TITLE, SUNDAY_TIMES_SOLUTION)
-    # SUNTEL_BY: "Prize Puzzle No.1736 by Nuala Considine" (1991-94) read "Puzzie", "Priee Puzzie", "ze Puzzle".
-    held = {p[0] for p in puzzles}
-    puzzles += [p for p in titled_headings(lines, SUNDAY_TEL_BY, SUNDAY_TIMES_SOLUTION)[0] if p[0] not in held]
-    for ws in lines:
-        m = SUNDAY_TEL_WINNERS.search(" ".join(w[4] for w in ws))
-        if m:
-            solutions.append((number_digits(m.group(1)), box_of(ws)))
-    # SUNTEL_BARE: 1990-92 print "COMPETITION No 1546" (no WINNERS, a "QUICKIE No.1326" or prose after) over the solution
-    # of the puzzle a week back: the number one under a title read on the page or in `titles`.
-    known = {p[0] for p in puzzles} | set(titles)
-    held = {s[0] for s in solutions}
-    for line in lines:
-        # (a line a heading shares with another column's words: from each word on)
-        for ws in (line[k:] for k in range(len(line))):
-            m = SUNDAY_TEL_BARE.match(" ".join(w[4] for w in ws))
-            if m:
-                n = number_digits(m.group(1))
-                if n + 1 in known and n not in held:
-                    held.add(n)
-                    solutions.append((n, box_of(ws)))
-    return puzzles, solutions
-
-
-#: The notice the Independent on Sunday sets by its small headingless solution grid: "... Winners of 315: J E Pert,
-#: Bromley; ..." (the number on the line under the words when the print breaks there). The grid is that puzzle's.
-#: Before 1995-07-23 the notice names the setter and the competition: "Winners of Beelzebub 234: M H Miller ..." (1994-08-14),
-#: "The winners of Beelzebub competition number 114 are: ..." (1992-04-19), the words often run together by the readers
-#: ("competitionnumber114are"). 11-13 census of 527 cached 1990-2000 pages: 224 notices, all of 1995-07 on, none before.
-IOS_WINNERS = re.compile(r"w[il1]nners\s*[o0]f\s*(?:(?:[A-Za-z]{5,12}\s*)?(?:competition\s*)?(?:n[uo][a-z]{0,5}\.?\s*)?(\d{2,4})(?!\d)|\W*$)",
-                         re.IGNORECASE)
-#: The most weeks before a page's own title a winners notice names a puzzle (1996: three; four is slack).
-IOS_WINNERS_LAG = 6
-
-
-def ios_winners(lines, titles=()):
-    """[(number, box)] of the "Winners of N" notices of `lines`, each the box of its line, kept when N lies 1 to
-    IOS_WINNERS_LAG before a title read on the page (any, when none is)."""
-    out = []
-    for i, ws in enumerate(lines):
-        # A line holds the words of every column at its height: the notice's is the word (a column's line) it ends.
-        for w in ws:
-            m = IOS_WINNERS.search(w[4])
-            if not m:
-                continue
-            digits = m.group(1)
-            if not digits:
-                # The number opens the next line of the same column (under the notice, by its left edge).
-                under = sorted((v[1], re.match(r"^\W*(\d{2,4})\b", v[4])) for row in lines[i:i + 4] for v in row
-                               if abs(v[0] - w[0]) < 60 and 0 < v[1] - w[1] < 120)
-                digits = next((x.group(1) for _, x in under if x), None)
-            if digits and (not titles or any(0 < t - int(digits) <= IOS_WINNERS_LAG for t in titles)):
-                out.append((int(digits), tuple(w[:4])))
-    return out
-
-
-def indy_sunday_headings(lines, titles=()):
-    """titled_headings() of an Independent on Sunday page, and each INDEPENDENT_BY_TITLE title ("Prize
-    Crossword by Beelzebub No 954"), and the solution its "Winners of N" notice sets a headingless grid by."""
-    puzzles, solutions = titled_headings(lines + joined_titles(lines, INDY_SUNDAY_TITLE.match, under=True,
-                                                          number_line=SHORT_NUMBER_LINE),
-                                         INDY_SUNDAY_TITLE, INDEPENDENT_SOLUTION)
-    for ws in lines:
-        m = IOS_BEELZEBUB_TITLE.match(" ".join(w[4] for w in ws))
-        if m:
-            box = box_of(ws)
-            puzzles[:] = [p for p in puzzles if p[1] != box]
-            puzzles.append((number_digits(clue_text.digits_read(m.group(1))), box, None))
-    # The page's entry instruction ("Mark entries Beelzebub 697 and send") names the puzzle the title heads: a title
-    # read short ("6" for 697) or wrong ("722" for 806) takes that number, two readers agreeing on the line.
-    # The instruction may break over two lines ("Mark entries" / "Beelzebub 526 and send", 2000-03-05): read joined too.
-    # The line under, in the same column (its left edge within 60, its top within 80), is the next line of the print.
-    texts = [" ".join(w[4] for w in ws) for ws in lines]
-    below = [ws[-1][4] + " " + v[4] for ws in lines if re.search(r"entries\W*$", ws[-1][4], re.IGNORECASE)
-             for row in lines for v in row if abs(v[0] - ws[-1][0]) < 60 and 0 < v[1] - ws[-1][1] < 80]
-    entries = {int(m.group(1)) for t in texts + below for m in [IOS_ENTRIES.search(t) or IOS_ENTRIES_SEND.search(t)] if m}
-    if len(entries) == 1:
-        (entry,) = entries
-        puzzles[:] = [(entry, box, setter) if n != entry and IOS_BEELZEBUB_LINE.match(
-            " ".join(w[4] for ws in lines if box_of(ws) == box for w in ws)) else (n, box, setter)
-            for n, box, setter in puzzles]
-        # A reader that could not read the number at all ("Beelzebub Prize Crossword Noee7") still found the title.
-        have_boxes = {p[1] for p in puzzles}
-        puzzles += [(entry, box_of(ws), None) for ws in lines if box_of(ws) not in have_boxes
-                    and IOS_BEELZEBUB_LINE.match(" ".join(w[4] for w in ws))]
-        # The title may share its line with another column's text ("thing, and crashed ... BEELZEBUB PRIZE Crossword"):
-        # its own chunk of the line is the title.
-        have_boxes = {p[1] for p in puzzles}
-        puzzles += [(entry, tuple(w[:4]), None) for ws in lines for w in ws if len(ws) > 1 and tuple(w[:4]) not in have_boxes
-                    and box_of(ws) not in have_boxes and IOS_BEELZEBUB_LINE.match(w[4])]
-    # 2011-16: the Concise's own numbered title is no Beelzebub's. "Solution for last issue" heads the Concise's solution
-    # only: a numbered title under it is that solution's, but a Beelzebub title (IOS_BEELZEBUB_LINE) is a fresh puzzle.
-    boxes = {box_of(ws): " ".join(w[4] for w in ws) for ws in lines}
-    notes = [b for b, t in boxes.items() if IOS_LAST_ISSUE.search(t)]
-    for n, box, setter in list(puzzles):
-        if re.match(r"^\W*(?:the\s*)?(?:concise|quick)", boxes.get(box, ""), re.IGNORECASE):
-            puzzles.remove((n, box, setter))
-        elif not IOS_BEELZEBUB_LINE.match(boxes.get(box, "")) \
-                and any(0 <= box[1] - b[3] <= 400 and abs(box[0] - b[0]) < 700 for b in notes):
-            puzzles.remove((n, box, setter))
-            solutions.append((n, box))
-    have = {n for n, _ in solutions}
-    solutions += [(n, b) for n, b in ios_winners(lines, titles or [p[0] for p in puzzles]) if n not in have]
-    for ws in lines + joined_titles(lines, INDEPENDENT_BY_TITLE.match):
-        m = INDEPENDENT_BY_TITLE.match(" ".join(w[4] for w in ws))
-        if m:
-            puzzles.append((number_digits(clue_text.zeros_read(m.group(1))), box_of(ws), None))
-    return puzzles, solutions
-
-
-#: The TLS's title: "TLS CROSSWORD 835" over its clues (an unbylined weekly
-#: prize puzzle), never its entry address's "TLS Crossword 835," or "The
-#: winner of Crossword 831". Its solution heading, four weeks on, under the
-#: solution grid left of the clues: "SOLUTION TO CROSSWORD 831".
-TLS_TITLE = re.compile(r"^\W*(?:t\W?l\W?s\W{0,3})?cr[o0]ss\W{0,3}w[o0]rd\W{0,3}(?:n[o0]\W{0,3})?\s*" + SMALL_NUMBER
-                       + r"(.*)$", re.IGNORECASE)
-TLS_SOLUTION = re.compile(r"^\W*s[o0][l1]ut[il1][o0]n\W{0,3}(?:(?:t[o0]|of)\s+)?(?:(?:tls\s+)?cr[o0]ss\W{0,3}w[o0]rd\W{0,3})?"
-                          r"(?:n[o0]\W{0,3})?\s*" + SMALL_NUMBER + r"\W{0,3}\w?\W*$", re.IGNORECASE)
-#: Dated TLS crosswords, read off Gale's contents (2026-10-12) and our own
-#: tls files: weekly, less the double issues, and sparse before 1995. 1982-91 (the 11-15 census: 70 Gale
-#: pages refused "not near the -379 the date implies", No 1 on 1982-10-22 to No 97 on 1991-12-06) it ran one
-#: every 4-6 weeks, not one a week: the anchors are the clean titles of those pages.
-TLS_ANCHORS = ((datetime.date(1982, 10, 22), 1), (datetime.date(1983, 12, 23), 16), (datetime.date(1984, 6, 15), 22),
-               (datetime.date(1985, 3, 1), 30), (datetime.date(1986, 5, 16), 41), (datetime.date(1988, 3, 25), 55),
-               (datetime.date(1989, 1, 27), 65), (datetime.date(1989, 12, 29), 75), (datetime.date(1990, 12, 28), 87),
-               (datetime.date(1991, 12, 6), 97),
-               (datetime.date(1992, 6, 5), 102), (datetime.date(1995, 1, 6), 128),
-               (datetime.date(1996, 6, 7), 168), (datetime.date(2000, 6, 2), 363),
-               (datetime.date(2010, 6, 4), 835), (datetime.date(2014, 12, 26), 1055),
-               (datetime.date(2017, 5, 19), 1176))
-#: How far a TLS title's number may stray from its date's.
-TLS_SLACK = 30
-
-
-def tls_expected_number(day):
-    """anchored(TLS_ANCHORS), one a week outside them."""
-    first, last = TLS_ANCHORS[0], TLS_ANCHORS[-1]
-    if first[0] < day < last[0]:
-        return anchored(TLS_ANCHORS, day)
-    start, number = first if day <= first[0] else last
-    return number + round((day - start).days / 7)
-
-
-def tls_headings(lines, titles=()):
-    """titled_headings() of a TLS page."""
-    return titled_headings(lines, TLS_TITLE, TLS_SOLUTION)
-
-
-#: The Nation's weekly cryptic (archive.org's page scans of the magazine, tools/fetch_nation_scans.py lays out one
-#: crossword page an issue): "Crossword Puzzle No. 187" over "By JACK BARRETT" and a numbered 15x15 grid, the clues
-#: under it in two columns with no counts, and in the second column's foot the week before's answers as one run-on
-#: list, "SOLUTION TO PUZZLE No. 186 / ACROSS:--1 ATMOSPHERE; 6 SMUT; ... DOWN:--1 ATTA; ...".
-NATION_TITLE = re.compile(r"^\W*cr[o0]ss\s?w[o0]rd\s+puzz\w{1,3}\W{0,3}(?:n[o0c]\W{0,3})?\s*" + SMALL_NUMBER + r"(.*)$",
-                          re.IGNORECASE)
-#: A Nation heading as nation_headings reads it (NATION_TITLE), found anywhere in a line (a neighbouring column's words run on before it),
-#: with the word's halves joined by a hyphen, a space or nothing ("Cross-Word Puzzle No. 28" of the 1943-44 issues), "Puzzle" run on to the
-#: word or the number ("Cross-WordPuzzleNo.45by JACK BARRETT"), and the figures as a reader mistakes them (clue_text.digits_read, figures_like: "1i50", "No.8o0"),
-#: one of them at least a printed digit ("Puzzle in", "Puzzle solved", the s of "Crossword Puzzles" are no number).
-#: Kept apart from NATION_TITLE, which scan()'s key and solution_key hash.
-NATION_HYPHEN_TITLE = re.compile(r"(?:^|\W)cr[o0]ss[\s-]?w[o0]rd\s*puzz\w{1,3}\W{0,3}(?:n[o0c]\W{0,3})?\s*(?=[Il|iTSOoz,.]*\d)([\dIl|iTSOoz][\dIl|iTSOoz,.]{0,5})(?![\dIl|iTSOoz])",
-                                 re.IGNORECASE)
-
-
-def nation_hyphen_numbers(lines):
-    """{number: box} of each line of `lines` holding a NATION_HYPHEN_TITLE heading, its figures read through clue_text's misread-figure
-    tables (one to four of them: a Nation number)."""
-    out = {}
-    for ws in lines:
-        m = NATION_HYPHEN_TITLE.search(" ".join(w[4] for w in ws))
-        digits = re.sub(r"\D", "", clue_text.figures_like(clue_text.digits_read(m.group(1)))) if m else ""
-        if 1 <= len(digits) <= 4:
-            out.setdefault(int(digits), box_of(ws))
-    return out
-
-
-NATION_SOLUTION = re.compile(r"^\W*s[o0][l1]ut[il1][o0]n\W{0,3}(?:(?:t[o0]|of)\s+)?(?:puzz\w{1,3}\W{0,3})?"
-                             r"(?:n[o0c]\W{0,3})?\s*" + SMALL_NUMBER + r"\W{0,3}\w?\W*$", re.IGNORECASE)
-#: Dated printed numbers (tools/nation_anchors.py: read off the issues' own text 1943-11 to 1949-12, two a week for a month, and
-#: the bound volumes' puzzle pages 1953-69): the count is
-#: weekly with a week now and then skipped (No 244 is 1948-01-03), so a date's number is interpolated between two.
-NATION_ANCHORS = nation_anchors.ANCHORS
-#: How far a Nation title's number may stray from its date's: a skipped week or two between anchors a month or
-#: two apart, a misread digit lands further off.
-NATION_SLACK = 4
-
-
-def nation_expected_number(day):
-    """anchored(NATION_ANCHORS), one a week outside them."""
-    first, last = NATION_ANCHORS[0], NATION_ANCHORS[-1]
-    if first[0] < day < last[0]:
-        return anchored(NATION_ANCHORS, day)
-    start, number = first if day <= first[0] else last
-    return number + round((day - start).days / 7)
-
-
-def nation_headings(lines, titles=()):
-    """titled_headings() of a Nation page."""
-    return titled_headings(lines, NATION_TITLE, NATION_SOLUTION)
-
-
-#: A Nation answer list's headings run on to the first answer with dashes, "ACROSS:--1 ATMOSPHERE": list_runs'
-#: LIST_ITEM wants a space, comma or stop before a number, so the dashes go.
-NATION_LIST_HEAD = re.compile(r"\b(across|down)\b\s*[:;.]?\s*[-–—_~=]*\s*", re.IGNORECASE)
-
-
-def nation_list_text(text):
-    """A VLM reading `text` of a Nation solution list with each ACROSS or DOWN heading's dashes dropped
-    (NATION_LIST_HEAD), so list_runs reads the first answer after it."""
-    return NATION_LIST_HEAD.sub(lambda m: m.group(1) + ": ", text)
-
-
-def nation_list_windows(img, box):
-    """The one box of a Nation page its solution list prints in: the column under the heading `box`, a heading's
-    width either side of its middle, down to the page's foot."""
-    w = max(box[2] - box[0], 1)
-    cx = (box[0] + box[2]) / 2
-    return [(max(0, int(cx - 0.9 * w)), max(0, box[1] - 40), min(img.width, int(cx + 0.9 * w)), img.height)]
-
-
-#: The Times crossword's first day, No 1 (a Saturday); it ran six days a
-#: week, none on a day the paper was not printed.
-TIMES_1930_FIRST = datetime.date(1930, 2, 1)
-TIMES_1930_CLOSED = {datetime.date(1930, 4, 18)}  # Good Friday
-#: How far a 1930 title's 1-3 digit number may stray from its date's: a
-#: misread digit ("200" for 209) lands further off.
-TIMES_1930_SLACK = 3
-
-
-def times1930_expected_number(day):
-    n, d = 1, TIMES_1930_FIRST
-    while d < day:
-        d += datetime.timedelta(days=1)
-        n += d.weekday() != 6 and d not in TIMES_1930_CLOSED and (d.month, d.day) != (12, 25)
-    return n
-
-
-#: "THE TIMES CROSSWORD PUZZLE No. 27"; the OCR often reads the number apart
-#: from the words, or not at all, splits "CROSS WORD" or "PUZ ZLE", reads
-#: "PUBZLE", or runs the next column's words on ahead of "TIMES" (split
-#: "TIM ES"); after TIMES any one word stands for CROSSWORD ("ROBSWORD").
-_HEAD_1930 = (r"(?:^\W*(?:\S{1,8}\s+){0,3}?cross\s?word|\btim\s?es\W{0,3}\s*(?:cross\s?word|\S{6,10}))"
-              r"\W{0,3}\s*pu[zb]\s?[zb]le\W{0,3}")
-TITLE_1930 = re.compile(_HEAD_1930 + r"\s*n[o0]\W{0,3}\s*(\d{1,3})(?!\d)", re.IGNORECASE)
-TITLE_1930_BARE = re.compile(_HEAD_1930 + r"\s*(?:n[o0]\W{0,3})?\s*\S{0,4}$", re.IGNORECASE)
-#: "SOLUTION OF PUZZLE No. 26", under the clues.
-SOLUTION_1930 = re.compile(r"^\W*(?:\S{1,2}\s+)?solution\s+(?:of|to)\s+puzzle\s+n[o0]\W{0,3}\s*(\d{1,3})(?!\d)", re.IGNORECASE)
-
-
-def times1930_headings(lines, titles=()):
-    """([(number, box, None)], [(number, box)]) of the 1930 titles and
-    solution headings in `lines`. A title whose number was not read takes
-    the number after the page's solution heading's; with none, the page
-    has no title read here (ocr_titles() reads it)."""
-    titles, sols, bare = [], [], []
-    for ws in lines:
-        text = " ".join(w[4] for w in ws)
-        m = SOLUTION_1930.match(text)
-        if m:
-            sols.append((int(m[1]), box_of(ws)))
-            continue
-        m = TITLE_1930.search(text)
-        if m:
-            at = [len(" ".join(w[4] for w in ws[:k])) + (k > 0) for k in range(len(ws))]
-            titles.append((int(m[1]), box_of([w for w, a in zip(ws, at) if a >= m.start()]), None))
-        elif TITLE_1930_BARE.search(text):
-            bare.append(box_of(ws))
-    if not titles and bare and len(sols) == 1:
-        titles = [(sols[0][0] + 1, bare[0], None)]
-    return titles, sols
-
-
-#: A line that is only "NO 21,610", the number the Gale Times of 2000 (from
-#: 2000-03-13) prints on its own row under "THE TIMES CROSSWORD".
-BARE_NUMBER = re.compile(r"^\W*n[o0]\W{0,3}\s*([\dTIil][.,]?\s?\d[^\w\s]{0,2}\s?\d\s?\d(?:\s?\d)?)\W*$", re.IGNORECASE)
-#: The words of a "THE TIMES CROSSWORD" line, up to "CROSSWORD".
-CROSSWORD_END = re.compile(r"[co0]r\s?ossword\W*$", re.IGNORECASE)
-
-
-def joined_numbers(lines):
-    """`lines` with each bare "NO n,nnn" row (BARE_NUMBER) joined to the
-    "THE TIMES CROSSWORD" row just over it, starting at the same x, as one
-    line (the title's words up to "CROSSWORD", then the number's)."""
-    out = list(lines)
-    for bare in lines:
-        if not BARE_NUMBER.match(" ".join(w[4] for w in bare)):
-            continue
-        bx0, by0 = bare[0][0], bare[0][1]
-        height = max(w[3] for w in bare) - min(w[1] for w in bare)
-        for ws in lines:
-            if ws is bare or not (-height / 2 <= by0 - ws[0][3] <= height) or abs(ws[0][0] - bx0) > 3 * height:
-                continue
-            text = ""
-            for k, w in enumerate(ws):
-                text = (text + " " + w[4]).strip()
-                if CROSSWORD_END.search(text):
-                    out.append(list(ws[:k + 1]) + list(bare))
-                    break
-    return out
-
-
-def times_headings(lines, titles=()):
-    """headings() of a Times page: TITLE, and solution headings read against
-    its titles and `titles`."""
-    found = headings(joined_numbers(lines), TITLE)
-    return [(n, box, None) for n, box in found], solution_headings(lines, [n for n, _ in found] + list(titles))
-
-
-class Paper:
-    """One newspaper's run of archive.org items: where its editions are, how
-    its titles and solution headings read, the number its date implies, and
-    the series its puzzles file as."""
-
-    def __init__(self, key, series, item, name, expected, parse=None, third=0, solution_above=False, margin=40,
-                 clues_above=False, shrink=1, slack=None, four=False, title_heights=1, special=None):
-        self.key, self.series, self.item, self.name, self.expected = key, series, item, name, expected
-        #: A regex of the numberless title of a holiday special ("The Sunday Telegraph New Year Cryptic
-        #: Crossword"), which ocr_headings numbers by the date; None: the paper has none.
-        self.special = special
-        #: Its headings parser, (lines, titles) -> headings(): the Times's
-        #: (times_headings) unless named.
-        self.parse = parse or times_headings
-        #: The width of a clue column right of the grid (0: none), whether
-        #: the solution grid is printed above its heading, how far left
-        #: of the grid the clue numbers may start, and whether the clues are
-        #: printed over the grid, the title heading the left column.
-        self.third, self.solution_above, self.margin = third, solution_above, margin
-        self.clues_above = clues_above
-        #: How many times the scans' SCAN_WIDTH its pages are scanned at
-        #: (page() and leaf_lines() shrink them to it), and how far a
-        #: title's number may stray from the one its date implies.
-        self.shrink, self.slack = shrink, NUMBER_SLACK if slack is None else slack
-        #: Four clue columns under the grid and no counts printed (the 1930
-        #: Times): columns_of_four() reads them, the grid gives the counts.
-        self.four = four
-        #: How many of a grid's heights over it a title is looked for on a
-        #: page with no text (title_bands' far band).
-        self.title_heights = title_heights
-
-    def headings(self, lines, titles=(), day=None):
-        """([(number, box, setter)], [(number, box)]) of the titles and
-        solution headings in `lines`; a solution heading is read against
-        those titles and `titles`, read elsewhere on the page (a solution
-        band holds no title). The Gale Telegraph's parser takes the edition's
-        `day` too (a numberless Saturday title is the date's)."""
-        if day is not None and self.parse is gale_telegraph_headings:
-            return self.parse(lines, titles, day)
-        return self.parse(lines, titles)
-
-    @property
-    def also(self):
-        """The papers of the same series in other items whose editions a
-        run of this one reads too (ALSO)."""
-        return ALSO.get(self.key, ())
-
-
-#: The 1930 Times: archive.org's pub_times, one item an issue
-#: ("per_times_the-times_1930-03-04_45452"), each page scanned 13663px wide.
-TIMES_1930 = Paper("times1930", SERIES, re.compile(r"per_times_the-times_(19\d\d)-\d\d-\d\d_\d+$"),
-                   "Times crossword puzzle No {:,}", times1930_expected_number, times1930_headings, margin=15,
-                   shrink=4, slack=TIMES_1930_SLACK, four=True)
-TIMES = Paper("times", SERIES, ITEM, "Times cryptic crossword No {:,}", expected_number)
-FT = Paper("ft", "ftcryptic", re.compile(r"FinancialTimes(19\d\d)UKEnglish$"),
-           "Financial Times cryptic crossword No {:,}", ft_expected_number, ft_headings)
-GUARDIAN = Paper("guardian", "cryptic", re.compile(r"TheGuardian(19\d\d)UKEnglish$"),
-                 "Cryptic crossword No {:,}", guardian_expected_number, guardian_headings, third=GUARDIAN_THIRD,
-                 solution_above=True, margin=15)
-TELEGRAPH = Paper("telegraph", "telegraph", re.compile(r"(?:TheDaily|Sunday)Telegraph(19\d\d)UKEnglish$"),
-                  "Telegraph cryptic crossword No {:,}", telegraph_expected_number, telegraph_headings, margin=15,
-                  clues_above=True)
-#: The Times pages Paul saves from Gale (tools/gale_inbox.py), under a ledger
-#: of their own: a run of them, minutes after a page lands, never waits on the
-#: full pass holding filed.jsonl for an hour-long slice, and the full pass's
-#: Times runs never read them.
-GALE = Paper("gale", SERIES, GALE_ITEM, "Times cryptic crossword No {:,}", expected_number)
-#: The other papers' Gale pages tools/gale_fetch.py lays out
-#: (gale_inbox.OTHERS: Gale<Paper><year>UKEnglish/<date>), one page each.
-GALE_TELEGRAPH = Paper("galetelegraph", "telegraph", re.compile(r"GaleTelegraph((?:19|20)\d\d)UKEnglish$"),
-                       "Telegraph cryptic crossword No {:,}", telegraph_expected_number, gale_telegraph_headings,
-                       margin=15, clues_above=True, title_heights=2)
-GALE_FT = Paper("galeft", "ftcryptic", re.compile(r"GaleFT((?:19|20)\d\d)UKEnglish$"),
-                "Financial Times cryptic crossword No {:,}", ft_expected_number, gale_ft_headings)
-GALE_INDEPENDENT = Paper("galeindependent", "independent", re.compile(r"GaleIndependent((?:19|20)\d\d)UKEnglish$"),
-                         "Independent cryptic crossword No {:,}", independent_expected_number, independent_headings)
-GALE_SUNDAY_TIMES = Paper("galesundaytimes", "sundaytimes", re.compile(r"GaleSundayTimes((?:19|20)\d\d)UKEnglish$"),
-                          "Sunday Times cryptic crossword No {:,}", sunday_times_expected_number,
-                          sunday_times_headings, slack=SUNDAY_TIMES_SLACK)
-#: The Sunday papers inside two Gale archives (gale_inbox.SUNDAYS), items of their own; the Independent's
-#: regex needs digits after "GaleIndependent", so GaleIndependentSunday<year> is none of GALE_INDEPENDENT's.
-GALE_SUNDAY_TELEGRAPH = Paper("galesundaytelegraph", "sundaytel",
-                              re.compile(r"GaleSundayTelegraph((?:19|20)\d\d)UKEnglish$"),
-                              "Sunday Telegraph cryptic crossword No {:,}", sunday_tel_expected_number,
-                              sunday_tel_headings, slack=SUNDAY_TIMES_SLACK, special=SUNDAY_TEL_SPECIAL)
-GALE_INDY_SUNDAY = Paper("galeindysunday", "indysunday", re.compile(r"GaleIndependentSunday((?:19|20)\d\d)UKEnglish$"),
-                         "Independent on Sunday cryptic crossword No {:,}", indy_sunday_expected_number,
-                         indy_sunday_headings, slack=SUNDAY_TIMES_SLACK)
-GALE_TLS = Paper("galetls", "tls", re.compile(r"GaleTLS((?:19|20)\d\d)UKEnglish$"), "TLS crossword No {:,}",
-                 tls_expected_number, tls_headings, slack=TLS_SLACK)
-#: The Nation's page scans (archive.org's pub_nation issues), one edition a dated issue under NationScans<year>
-#: (tools/fetch_nation_scans.py): the crossword page laid out with white to its right (NATION_PAD), a grid that
-#: is under half the page's width read as shaped_on's grid, and no text of archive.org's (whole-page OCR).
-NATION = Paper("nationmag", "nation", re.compile(r"NationScans((?:19|20)\d\d)$"), "Nation crossword puzzle No {:,}",
-               nation_expected_number, nation_headings, slack=NATION_SLACK)
-#: The archive.org papers (coverage counts each series once, off these).
-PAPERS = {p.key: p for p in (TIMES, FT, GUARDIAN, TELEGRAPH)}
-#: Every --paper a run can read: each ledger's editions.
-FILERS = {**PAPERS, GALE.key: GALE, GALE_INDEPENDENT.key: GALE_INDEPENDENT,
-          GALE_SUNDAY_TIMES.key: GALE_SUNDAY_TIMES, GALE_TLS.key: GALE_TLS,
-          GALE_SUNDAY_TELEGRAPH.key: GALE_SUNDAY_TELEGRAPH, GALE_INDY_SUNDAY.key: GALE_INDY_SUNDAY,
-          NATION.key: NATION}
-#: The papers of the same series in other items whose editions a run of
-#: FILERS[key] reads too.
-ALSO = {TIMES.key: (TIMES_1930,), TELEGRAPH.key: (GALE_TELEGRAPH,), FT.key: (GALE_FT,)}
-#: {paper key: the series its puzzles file as} where that is not the series its Paper names. The Gale Independent
-#: on Sunday pages hold the barred Beelzebub (12x12, its own numbering, which the Prize Crossword shares a week or
-#: two apart): its puzzles file as `beelzebub`, the Prize as `indysunday` from the blog and the publisher's feed.
-#: A Paper's own definition is part of its scan key, so the series is read here, outside what scan() reaches.
-FILED_AS = {"galeindysunday": "beelzebub"}
-
-
-#: IOS_PRIZE_ROUTE: whether the Gale Independent on Sunday page being read (per thread) is one whose heading is the Prize
-#: Crossword's and whose number no held indysunday file holds: its puzzle files as the Prize (`indysunday`, the paper's own
-#: series), not as the Beelzebub the other Gale pages hold.
-_PRIZE_ROUTE = threading.local()
-
-
-def filing_series(paper):
-    """The series `paper`'s puzzles file as: held, looked up and written under (FILED_AS, else its own). A Gale
-    Independent on Sunday page read under prize_route() files as the Prize Crossword (the paper's own series)."""
-    if paper.key == GALE_INDY_SUNDAY.key and getattr(_PRIZE_ROUTE, "on", False):
-        return paper.series
-    return FILED_AS.get(paper.key, paper.series)
 
 
 def ios_prize_route(d, hit):
@@ -16127,14 +8699,6 @@ def steady_held(held, paper):
     against, so a lone misnumbered stray (telegraph-18237 filed 1984-09-26 for the page's 18257) that the first discards
     does not refuse the second's neighbours."""
     return Held.of(held).steady(paper.expected)
-
-
-def paper_of_series(series):
-    """The Paper whose puzzles file as `series` (the first of FILERS and ALSO's), or None for a series with no count."""
-    for q in (*FILERS.values(), *(x for v in ALSO.values() for x in v)):
-        if filing_series(q) == series:
-            return q
-    return None
 
 
 #: Every Gale paper but the Times files its puzzles under the document's
@@ -16184,13 +8748,6 @@ def filer_of(rel):
     or None."""
     item = rel.split("/")[0]
     return next((p for p in FILERS.values() if any(q.item.match(item) for q in run_papers(p))), None)
-
-
-def issues_between(a, b):
-    """How many issues (six a week, none on Sunday) follow day `a` up to and
-    including the later day `b`."""
-    weeks, rest = divmod((b - a).days, 7)
-    return weeks * 6 + sum((a + datetime.timedelta(days=i)).weekday() != 6 for i in range(1, rest + 1))
 
 
 #: {path: ((mtime_ns, size), (date or None, source.url, date's first 10
@@ -17862,11 +10419,6 @@ def refuse(verdict, cause, why):
 OCR_CONFIRM = 2
 
 
-def words_of(text):
-    """A clue's letters and digits, lower case, accents folded, for comparing readings."""
-    return re.sub(r"[^a-z0-9]+", "", unicodedata.normalize("NFKD", (text or "").lower()))
-
-
 #: A clue's last word that a cross-reference or more words must follow: a clue every reader
 #: ends there lost what came after it (Gale 2005-03-17's 13 down "Separated but linked, like",
 #: the "21" all of them dropped), which only the image has, so the light is weak.
@@ -17979,19 +10531,6 @@ def retry_weak(img, key, cols, read, laid, blank, lengths, tail):
     return laid, blank, voted
 
 
-#: LOST_LINE (read-time; any paper whose page has its columns' lines): a light no reading laid a clue on, whose clue's
-#: line the readers lost whole (no reader's column has its number: the print's gap between the clues either side of it) or
-#: kept as a number and a count with no words between ("13 (6,5)."), is read again in its own band: the page's pixels
-#: between the previous clue's last line and the next clue's first line (the clue's own line when the readers kept it
-#: wordless), the column's width, by each Tesseract variant of ocr_retry. At most LOST_LINE_MOST lights a page; the band
-#: must measure LOST_LINE_LEAST to LOST_LINE_MOST_LINES of its neighbours' line heights, the variants must agree
-#: (LOST_LINE_ALIKE, two of them), and the text must close on a count that fills the light.
-LOST_LINE_MOST, LOST_LINE_LEAST, LOST_LINE_MOST_LINES, LOST_LINE_ALIKE = 3, 0.8, 5.0, 0.92
-#: LOST_EDGE (LOST_LINE's band for a direction's first or last light): the room a last clue's line is looked for in when nothing
-#: stands under it, in lines of the column's own height.
-LOST_EDGE_LINES = 3
-
-
 def headless_clue_lines(columns, n):
     """HEADLESS_HEAD: the lines of clue number `n` in a column with no ACROSS/DOWN heading line at all (the window
     opens under the heading or cuts it), from its numbered line to the line that ends in a count or before the next
@@ -18093,132 +10632,6 @@ def lost_line_band(cols, lid, lengths, between=False):
     return None
 
 
-def lost_line_text(img, band, lid, cells, tail=""):
-    """The clue the variants read in `band` of `img` for light `lid` of `cells` squares, with its enumeration, or None:
-    one text that LOST_LINE_ALIKE-alike another variant's prints, led by the number, its words held as a pick's are
-    (ocr_clues.held), closed on a count that fills the light."""
-    outs = ocr_retry.read_line(img, (*band, ""))
-    texts = [t for t in outs.values() if t.strip()]
-    best = None
-    for i, t in enumerate(texts):
-        mine = ocr_retry.words_of(t)
-        alike = sum(SequenceMatcher(None, mine, ocr_retry.words_of(o)).ratio() >= LOST_LINE_ALIKE
-                    for j, o in enumerate(texts) if j != i)
-        if mine and alike and (best is None or alike > best[0]):
-            best = (alike, t)
-    if best is None:
-        return None
-    text = re.sub(r"\s+", " ", (best[1] + " " + tail).strip()).strip()
-    if not re.match(rf"\W{{0,3}}0?{lid.split('-')[0]}\b", text):
-        return None
-    count = re.search(r"\(\s*(\d{1,2}(?:\s*[,\-]\s*\d{1,2})*)\s*\)\W{0,2}$", text)
-    if not count or clue_text.count_total(count.group(1)) != cells:
-        return None
-    body = ocr_clues.clean(ocr_clues.strip_count(clue_text.head_off(text)))
-    if len(re.findall(r"[A-Za-z]{2,}", body)) < 2 or re.search(r"(?<![\w(,\-])\d{1,2}\s+[A-Za-z]", body):
-        return None
-    body = ocr_clues.held(body, [])
-    if not body or not ocr_clues.tokens(body) or ocr_clues.merged(body):
-        return None
-    return body, re.sub(r"\s", "", count.group(1))
-
-
-#: COLUMN_BREAK (LOST_LINE's band for a clue set across two columns): the light's clue head stands at the foot of the column
-#: of the clue before it and its tail (the line(s) closing on a count, no number) at the top of the column of the clue after it,
-#: where lost_line_band wants both in one column. LOST_BREAK_TAIL lines at most are taken as the tail.
-LOST_BREAK_TAIL = 3
-
-
-def lost_line_split(cols, lid, lengths):
-    """((y0, y1, x0, x1), tail) of the head of clue `lid` set across a column break, or None: the clue before it ends on a
-    count in one column of a reader, the clue after it opens another column of that reader whose lines above its number
-    (no number of their own, at most LOST_BREAK_TAIL, each within 1.6 line heights of the next) close on a count; the head
-    band is the room under the last line of the clue before it (to the next line of its column, else LOST_EDGE_LINES lines)."""
-    n, direction = lid.split("-")
-    names = sorted(int(k.split("-")[0]) for k in lengths if k.endswith("-" + direction))
-    before = [m for m in names if m < int(n)][-1:]
-    after = [m for m in names if m > int(n)][:1]
-    if not before or not after:
-        return None
-    for reader in ("ch", "en5", "times", "djvu"):
-        if reader not in cols:
-            continue
-        one = {reader: cols[reader]}
-        a_lines, _ = ocr_retry.clue_lines(one, f"{before[0]}-{direction}")
-        b_lines, _ = ocr_retry.clue_lines(one, f"{after[0]}-{direction}")
-        if not a_lines or not b_lines or not re.search(r"\)\W*$", str(a_lines[-1][4])):
-            continue
-        a, b = a_lines[-1], b_lines[0]
-        col_a = next((c for c in cols[reader] if a in c), None)
-        col_b = next((c for c in cols[reader] if b in c), None)
-        if col_a is None or col_b is None or col_a is col_b:
-            continue
-        above = sorted((l for l in col_b if l[1] <= b[0] + 1 and l is not b), key=lambda l: l[0])
-        height = sorted(l[1] - l[0] for l in b_lines)[len(b_lines) // 2]
-        tail, edge = [], b
-        for line in reversed(above):
-            if len(tail) >= LOST_BREAK_TAIL or re.match(r"\W{0,2}\d", str(line[4])) or edge[0] - line[1] > 0.6 * height:
-                break
-            tail.insert(0, line)
-            edge = line
-        if not tail or not re.search(r"\(\s*\d{1,2}(?:\s*[,\-]\s*\d{1,2})*\s*\)\W{0,3}$", str(tail[-1][4])):
-            continue
-        if height <= 0 or any(l in b_lines for l in tail):
-            continue
-        later = sorted((l for l in col_a if l is not a and l[0] >= a[1]), key=lambda l: l[0])
-        top = a[1]
-        bottom = later[0][0] if later else a[1] + LOST_EDGE_LINES * height
-        if not LOST_LINE_LEAST * height <= bottom - top <= LOST_LINE_MOST_LINES * 1.3 * height:
-            continue
-        x0, x1 = min(l[2] for l in col_a), max(l[3] for l in col_a)
-        if x1 - x0 >= MIN_TILE and bottom - top >= MIN_TILE / 2:
-            return (top, bottom, x0, x1), " ".join(str(l[4]).strip() for l in tail)
-    return None
-
-
-#: COLUMN_TOP (LOST_LINE's band for a clue whose head the column's window cut): the clue before the light ends a column on a
-#: count, the clue after it is the first numbered line of the next column, and the light's own number and first line(s) stand
-#: above that column's first read line (cut off by the window's top edge, or lost): no reader printed its number. The band
-#: runs from LOST_EDGE_LINES line heights over the column's first line (the page's own pixels, the reader's window being no
-#: guide there) down to the first line of the clue after it; lost_line_text keeps a text only when it opens on the light's
-#: number, two variants agree and its count fills the light.
-def lost_line_top(cols, lid, lengths):
-    """(y0, y1, x0, x1) of the room over the column that opens with the clue after light `lid`, or None."""
-    n, direction = lid.split("-")
-    names = sorted(int(k.split("-")[0]) for k in lengths if k.endswith("-" + direction))
-    before = [m for m in names if m < int(n)][-1:]
-    after = [m for m in names if m > int(n)][:1]
-    if not before or not after:
-        return None
-    for reader in ("ch", "en5", "times", "djvu"):
-        if reader not in cols:
-            continue
-        one = {reader: cols[reader]}
-        a_lines, _ = ocr_retry.clue_lines(one, f"{before[0]}-{direction}")
-        b_lines, _ = ocr_retry.clue_lines(one, f"{after[0]}-{direction}")
-        if not a_lines or not b_lines or not re.search(r"\)\W*$", str(a_lines[-1][4])):
-            continue
-        a, b = a_lines[-1], b_lines[0]
-        col_a = next((c for c in cols[reader] if a in c), None)
-        col_b = next((c for c in cols[reader] if b in c), None)
-        if col_a is None or col_b is None or col_a is col_b:
-            continue
-        above = [l for l in col_b if l is not b and l[0] < b[0]]
-        if any(re.match(r"\W{0,2}\d", str(l[4])) for l in above):
-            continue
-        height = sorted(l[1] - l[0] for l in b_lines)[len(b_lines) // 2]
-        if height <= 0:
-            continue
-        top = min([l[0] for l in above] + [b[0]]) - LOST_EDGE_LINES * height
-        top = max(top, 0)
-        if not LOST_LINE_LEAST * height <= b[0] - top <= LOST_LINE_MOST_LINES * 1.3 * height:
-            continue
-        x0, x1 = min(l[2] for l in col_b), max(l[3] for l in col_b)
-        if x1 - x0 >= MIN_TILE and b[0] - top >= MIN_TILE / 2:
-            return (int(top), int(b[0]), int(x0), int(x1))
-    return None
-
-
 #: STRIP_ASK (read-time, any paper whose page has its columns' lines; with the VLM on): a blank light BAND_ASK could not ask for (no
 #: reader holds lines for it that stand tiled between its neighbours', "page not asked: no band for this light") whose clue before it
 #: and clue after it are both placed has its strip read by the VLM all the same: the page's pixels between them, as LOST_LINE
@@ -18241,44 +10654,6 @@ def placed_strip(cols, lid, lengths):
         return split
     top = lost_line_top(cols, lid, lengths)
     return (top, "") if top else None
-
-
-#: LOST_SIDE (LOST_LINE's band across two print columns): a gap band as wide as a column of lines that two printed columns share
-#: (a reader's line run across the gutter: "4 There's one thing 22 Weaver who was translated (6)." with the next row of both
-#: columns lost) reads as the left column's text then the right's, so the right clue's number does not open it. The band is read
-#: again in each piece the page's own pixels part at a vertical gutter (a clear run of LOST_SIDE_GUTTER line heights through
-#: the whole band), at most LOST_SIDE_PIECES pieces of at least LOST_SIDE_WIDE line heights; lost_line_text keeps a text only
-#: when it opens on the light's number and closes on a count that fills it, so a piece of the other column reads nothing.
-LOST_SIDE_GUTTER, LOST_SIDE_WIDE, LOST_SIDE_PIECES, LOST_SIDE_INK = 0.6, 4.0, 3, 128
-
-
-def lost_line_pieces(img, band, height):
-    """The (y0, y1, x0, x1) pieces of `band` that vertical gutters part (LOST_SIDE), right to left, or [] when the band has none
-    (or `img` is not a page image)."""
-    try:
-        import numpy as np
-        y0, y1, x0, x1 = (int(v) for v in band)
-        ink = (np.asarray(img.crop((x0, y0, x1, y1)).convert("L")) < LOST_SIDE_INK).any(axis=0)
-    except Exception:  # not an image, or no pixels: the band has no pieces
-        return []
-    if height <= 0 or len(ink) < 2:
-        return []
-    cuts, i = [], 0
-    while i < len(ink):
-        if ink[i]:
-            i += 1
-            continue
-        j = i
-        while j < len(ink) and not ink[j]:
-            j += 1
-        if i > 0 and j < len(ink) and j - i >= LOST_SIDE_GUTTER * height:
-            cuts.append((i, j))
-        i = j
-    edges = [0] + [v for a, b in cuts for v in (a, b)] + [len(ink)]
-    pieces = [(x0 + edges[k], x0 + edges[k + 1]) for k in range(0, len(edges), 2) if edges[k + 1] - edges[k] >= LOST_SIDE_WIDE * height]
-    if len(pieces) < 2:
-        return []
-    return [(y0, y1, a, b) for a, b in reversed(pieces)][:LOST_SIDE_PIECES]
 
 
 def lost_lines(img, cols, laid, blank, lengths):
@@ -18314,441 +10689,6 @@ def lost_lines(img, cols, laid, blank, lengths):
             del blank[lid]
             got.add(lid)
     return laid, blank, got
-
-
-#: GARBLED_LINE (read-time; every paper whose page has its columns' lines): the page's only blanks are clues one flagged word
-#: blocks ("'bk': not a word", "both read 'bk', not a word", "'l0ve': a digit inside a word", "'ab': a stray letter", "'Mc': a
-#: letter lost from a name"): every reader printed the word garbled, so no vote between them can mend it. The clue's own line
-#: band (the lines of its number to its count in a reader's column, the column's width) is read again, by each Tesseract variant
-#: (lost_line_text) and, when those leave it blank, by the VLM crop (vlm.read of that band alone, as LOST_LINE's band is read).
-#: The new text is kept only when it leads with the light's number, closes on a count that fills the light, passes unfit_held
-#: (no word suspect() flags), and reads like the line the readers printed (AGREE_SIMILAR of its words, so a neighbour's clue or
-#: an invention is never laid). At most LOST_LINE_MOST lights a page, and only when every blank of the page is such a clue.
-#: GARBLED_KIND (the same reread for the same kind of blank: the readers printed the clue's own line and the verdict names a flaw in
-#: it, not a line lost or a count that does not fit): the vote's "no other reading has 'w'" (one word a reader alone printed),
-#: bled()'s "holds a bracket it never pairs: '...'" (a count torn open, or a speck) and "starts mid-clue" (the opening lost, the
-#: line begins small). Cached verdicts of Gale Telegraph 1930-49 (1-3 blanks, 100 of 396 pages): 17 more pages, 27 lights, take the
-#: reread (10 pages did before); the band the readers' lines give it and the reread's own gates (garbled_accept) decide the rest.
-GARBLED_WHY = re.compile(r"(?:both read )?(['\"]).+?\1(?::|, )")
-GARBLED_KIND_WHY = re.compile(r"(?:(?:no other reading has|holds a bracket it never pairs:) (['\"]).+?\1|starts mid-clue)$")
-
-
-def garbled_kind(why):
-    """Whether blank reason `why` is one of GARBLED_KIND's: the vote's lone word, a bracket never paired, an opening lost."""
-    return bool(GARBLED_KIND_WHY.match(str(why or "")))
-
-
-def garbled_blank(why):
-    """Whether blank reason `why` names a flaw in a clue the readers printed (one flagged word, or GARBLED_KIND's), not a lost line
-    or a bad count."""
-    return bool(GARBLED_WHY.match(str(why or ""))) or garbled_kind(why)
-
-
-def garbled_band(cols, lid):
-    """((y0, y1, x0, x1), the readers' line text) of clue `lid`'s own lines in the first reader's column that has them, or None.
-    BAND_WIDTH: the band's width is that of the print column as the readers measured it, not the first reader's alone: a reader's
-    column ends where its window did, so a clue's lines are cut mid-word there ("Not the first time, obvi"), and the other readers'
-    columns of the same print column (their x ranges meet the first's) hold the rest. The band's rows and text are the first reader's."""
-    try:
-        cut = cols_cut(cols, lid)  # CROP_CUT: a number inside a box joined across a gutter opens the line the reread reads
-    except (TypeError, ValueError, IndexError, AttributeError):
-        cut = cols
-    band = None
-    for reader in ("ch", "en5", "times", "djvu"):
-        if reader not in cut:
-            continue
-        own, _ = ocr_retry.clue_lines({reader: cut[reader]}, lid)
-        found = next((col for col in cut[reader] if own and any(line in col for line in own)), None)
-        if not own or not found:
-            continue
-        if cut[reader] is not cols[reader]:
-            left = min(l[2] for l in own)
-            found = [l for l in found if l[2] >= left - (l[1] - l[0])]  # the cut's right piece, not the left column's lines
-        x0, x1 = min(l[2] for l in found), max(l[3] for l in found)
-        if x1 - x0 < MIN_TILE:
-            continue
-        if band is None:
-            band = [(min(l[0] for l in own), max(l[1] for l in own), x0, x1), " ".join(str(l[4]) for l in own)]
-        elif x0 < band[0][3] and x1 > band[0][2]:  # BAND_WIDTH: the same print column, as another reader's window ended it
-            band[0] = (band[0][0], band[0][1], min(band[0][2], x0), max(band[0][3], x1))
-    return tuple(band) if band else None
-
-
-#: GARBLED_VOUCH: the flags a reread's word may stand against when an OCR reader's own lines spell it letter for letter. The reread
-#: (the VLM's blind reading of the clue's band, or Tesseract's) is the second reader beside the OCR reader that printed the word the
-#: same: a name, a foreign or dialect word, a spelling the lexicon lacks, a word the setter does repeat. Not the specks (a stray mark, a
-#: digit, a lone letter: a letter-spaced word is respaced, never taken as printed).
-GARBLED_VOUCH = ("not a word", "a word misread as a name", "a letter lost from a name", "an apostrophe for a letter",
-                 "a capital inside a word", "an earlier word repeated inside the clue")
-REPEATED = "an earlier word repeated inside the clue"
-GARBLED_FLAG = re.compile(r"^(['\"])(.+)\1: (.+)$")
-#: CLOSEUP_CONTEXT: "a digit inside a word" ("IQ=150", "non-22dns", ".25 + n = 64") stands when the reread and an OCR reader print it
-#: alike between the same two words: two readings agree on it, as agreed_tokens' VLM + one reader do for a stray letter or a name.
-#: A lone letter ("s", a lost apostrophe) is not taken: the reading would have to be mended, not kept as it stands.
-GARBLED_CONTEXT = ("a digit inside a word",)
-
-
-#: LOOKALIKE_FOLD: a reread (the VLM's close-up) and an OCR reader that differ in no more than the print's lookalikes read alike: the
-#: multiplication sign and x, 1/I/l, 0/O. The text kept is always the reread's own. Measured on the VLM corpus, the readers are the
-#: ones that slip ("Iay down", "2l across", "3ft x 2ft"). A reread's own 1 or 0 folds only in a token of figures alone: in a token with
-#: letters ("E11", "M1", "1S") it is the digit inside a word that GARBLED_CONTEXT must see printed alike, not a reader's letter.
-def alike_word(word):
-    """`word` (lower case) with the lookalikes folded: the multiplication sign is x, 1 and l are i, 0 is o."""
-    return re.sub(r"[1l]", "i", str(word).replace("\u00d7", "x")).replace("0", "o")
-
-
-def alike_foldable(word):
-    """Whether a reread's `word` may stand for a reader's lookalikes: no 1 or 0 in a token that holds letters too (LOOKALIKE_FOLD)."""
-    return not (re.search(r"[01]", word) and re.search(r"[a-z]", word))
-
-
-def words_alike(text, reread=False):
-    """words_of(`text`) with the lookalikes folded (LOOKALIKE_FOLD); a `reread`'s tokens that alike_foldable refuses are left as they
-    stand. Compared with the other reading's words_alike when words_of differ."""
-    text = unicodedata.normalize("NFKD", str(text or "").lower()).replace("\u00d7", "x")
-    return "".join(alike_word(tok) if not reread or alike_foldable(tok) else tok for tok in re.findall(r"[a-z0-9]+", text))
-
-
-def context_alike(mine, key, theirs):
-    """Whether the token `key` of the reread's words `mine` stands in the reader's words `theirs` between the same neighbours
-    (a neighbour absent where `key` opens or closes the clue). Tokens that differ only in lookalikes are the same (LOOKALIKE_FOLD)."""
-    def same(a, b):
-        return a == b or (alike_foldable(a) and alike_word(a) == alike_word(b))
-    for k, word in enumerate(mine):
-        if word != key:
-            continue
-        left, right = mine[k - 1] if k else None, mine[k + 1] if k + 1 < len(mine) else None
-        if not any(same(key, w) and (left is None or (i and same(left, theirs[i - 1])))
-                   and (right is None or (i + 1 < len(theirs) and same(right, theirs[i + 1]))) for i, w in enumerate(theirs)):
-            return False
-    return key in mine
-
-
-def garbled_vouchable(why):
-    """Whether blank reason `why` flags a word GARBLED_VOUCH lets a reread's agreement with an OCR reader stand."""
-    why = str(why or "")
-    return why.startswith("both read ") or any(why.endswith(f": {flag}") for flag in GARBLED_VOUCH)
-
-
-GARBLED_END = 3
-
-
-def garbled_ends_alike(body, readers, cells):
-    """Whether a reread `body` that closes on no count ends where the clue does: its last GARBLED_END words (all of them when the clue
-    is that short, at least two) are those an OCR reader's own lines end on, that reader's lines closing on a count that fills `cells`,
-    or two readers' lines ending alike where neither printed the count."""
-    mine = re.findall(r"[a-z]+(?:'[a-z]+)?", body.lower())
-    if len(mine) < 2:
-        return False
-    uncounted = 0
-    for text in readers:
-        closing = re.search(r"\(\s*(\d{1,2}(?:\s*[,\-]\s*\d{1,2})*)\s*\)\W{0,2}$", str(text))
-        if closing and clue_text.count_total(closing.group(1)) != cells:
-            continue
-        cut = str(text)[:closing.start() if closing else None].lower()
-        # a word the print broke at a line's end ("Con- fucianist") is one word in the reread: the reader's text is tried as it stands and joined
-        for theirs in (cut, re.sub(r"(?<=[a-z])-\s+(?=[a-z])", "", cut)):
-            theirs = re.findall(r"[a-z]+(?:'[a-z]+)?", theirs)
-            n = min(GARBLED_END, len(mine), len(theirs))
-            if n >= 2 and mine[-n:] == theirs[-n:]:
-                if closing:
-                    return True
-                uncounted += 1
-                break
-    return uncounted >= 2
-
-
-def garbled_box(box, size):
-    """`box` (x0, y0, x1, y1) of a clue's band grown to the VLM's least crop (vlm.MIN_BOX) about its centre, kept inside the page
-    of `size`: a one-line clue's band is far under it, and vlm.too_small() then left the clue unasked. The crop holds a neighbour's line
-    or two; garbled_own() cuts the reply to the clue's own lines."""
-    need_w, need_h = vlm.MIN_BOX
-    out = list(box)
-    for a, b, need, room in ((0, 2, need_w, size[0]), (1, 3, need_h, size[1])):
-        extra = need - (out[b] - out[a])
-        if extra > 0:
-            out[a] = max(0, min(out[a] - extra // 2 - 1, room - need))
-            out[b] = min(room, max(out[b], out[a] + need))
-    return tuple(int(v) for v in out)
-
-
-#: a line that is a count or its end alone ("(7)", "3, 5 or 2, 6)"), not one opening on a clue's number (CUT_COUNTLESS)
-COUNT_LINE = re.compile(r"\W{0,3}\d{1,2}(?:\s*(?:[,\-]|or)\s*\d{1,2})*\s*\)")
-
-
-def garbled_own(text, lid, cells, readers=()):
-    """`text`, a reread of a clue's band, cut to the clue's own lines when the band held more: from the line that opens on the light's
-    number to the first line closing on a count that fills `cells` (a neighbour's line over it or under it, the band's overreach).
-    CLOSEUP_OWN: a reply that already opens on the number is cut too when its clue closes before the reply ends (the clue below
-    stood under it: "15 Nroht the skate (9). / 3 In fiction they went abroad / (9)"), and a line that opens on another clue's number
-    ends the span before its count is looked at (13's lost count, then "14 Easy to understand (5)" with the same count, ran
-    two clues together). A reply with no such span is returned as it was.
-    CUT_COUNTLESS: a count line ("(7)", "3, 5 or 2, 6)") is no line opening on light 7 or 3; and where the clue's own lines, under a
-    neighbour's tail, close on no count at all, they are still cut above the line opening on a later clue's number. Lines that only run to the reply's end may be a column's foot, the clue going on in the next column ("15 With
-    her this"), which two readers end alike too: those are cut only when a reader of `readers` (their texts of the clue) ends on the
-    same words and a count that fills the light. garbled_accept then asks of the cut what it asks of any countless reply."""
-    text = str(text or "")
-    number = lid.split("-")[0]
-    lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
-    if not lines:
-        return text
-    for i, ln in enumerate(lines):
-        if not re.match(rf"\W{{0,3}}0?{number}\b", ln) or COUNT_LINE.match(ln):
-            continue
-        end, counted = None, False
-        for j in range(i, len(lines)):
-            if j > i and re.match(r"\W{0,3}\d{1,2}\b\s*[A-Za-z]", lines[j]):
-                if int(re.match(r"\W{0,3}(\d+)", lines[j]).group(1)) > int(number):
-                    end = j
-                break
-            closing = re.search(r"\(\s*(\d{1,2}(?:\s*[,\-]\s*\d{1,2})*)\s*\)\W{0,2}$", lines[j])
-            if closing and clue_text.count_total(closing.group(1)) == cells:
-                return " ".join(lines[i:j + 1])
-            counted = counted or bool(closing)
-        if not i or counted:
-            return text  # CUT_COUNTLESS cuts a clue that printed no count: one with a count that does not fill stays as it was
-        cut = " ".join(lines[i:end])
-        sure = [r for r in readers if re.search(r"\(\s*\d{1,2}(?:\s*[,\-]\s*\d{1,2})*\s*\)\W{0,2}$", str(r))]
-        return cut if end or garbled_ends_alike(cut, sure, cells) else text
-    return text
-
-
-def garbled_readers(cols, lid):
-    """Each reader's own lines of clue `lid` as one text a reader (the readers' columns `cols`, cut as garbled_band cuts them)."""
-    try:
-        cut = cols_cut(cols, lid)
-    except (TypeError, ValueError, IndexError, AttributeError):
-        cut = cols
-    out = []
-    for reader in cut:
-        own, _ = ocr_retry.clue_lines({reader: cut[reader]}, lid)
-        if own:
-            out.append(" ".join(str(l[4]) for l in own))
-    return out
-
-
-def garbled_vouched(body, readers, enum, cells, printed, model=True):
-    """(why, vouched): unfit_held()'s refusal of `body` (None when it passes) once each flagged word GARBLED_VOUCH names, which an
-    OCR reader of `readers` (their texts of the clue) spells letter for letter as often as `body` does, is taken as printed;
-    `vouched` the words so taken. suspect() reads no `printed` for a repeated word, so the other checks are made again without it."""
-    def ours(t):
-        return [r.strip(ocr_clues.EDGE).lower() for r in str(t).split()]
-
-    def rest(held):
-        why = ocr_clues.fault(body, enum, cells, held) or count_spliced(body, enum)
-        odd = [(raw, w) for raw, w in ocr_clues.suspect(body, printed=held)
-               if not (w == REPEATED and raw in vouched) and not (w == "a stray letter" and raw in held)]
-        return why or (f"{odd[0][0]!r}: {odd[0][1]}" if odd else None)
-
-    mine, vouched = ours(body), []
-    while True:
-        held = [*printed, *vouched]
-        why = unfit_held(body, enum, cells, held)
-        flag = GARBLED_FLAG.match(why or "")
-        if flag and flag.group(3) == REPEATED and flag.group(2) in vouched:
-            why = rest(held)
-            flag = GARBLED_FLAG.match(why or "")
-        if not flag or flag.group(3) not in (*GARBLED_VOUCH, *GARBLED_CONTEXT) or len(vouched) > 4 or flag.group(2) in vouched:
-            return why, vouched
-        key = flag.group(2).strip(ocr_clues.EDGE).lower()
-        if not model and flag.group(3) != REPEATED and ocr_clues.ocr_alone(key):
-            return why, vouched  # LOOK_ALIKE: a CPU reread and an OCR reader are OCR both; the VLM's reread (`model`) is not
-        if flag.group(3) in GARBLED_CONTEXT:
-            if not any(context_alike(mine, key, ours(t)) for t in readers) or not reader_equals(body, readers):
-                return why, vouched
-        elif not any(ours(t).count(key) >= mine.count(key) for t in readers):
-            return why, vouched
-        vouched.append(flag.group(2))
-
-
-CLUE_NUMBER_WORD = r"(?<![\w(,\-])\d{1,2}\s+[A-Za-z]"
-
-
-def reader_equals(body, readers):
-    """Whether an OCR reader of `readers` (their texts of the clue) has the words of the reread `body` and no others (CLOSEUP_NUMBER:
-    a number or an odd token stands only on the two readings agreeing on the whole clue, as the BAND_ASK `exact` rule asks)."""
-    mine = words_alike(body, reread=True)
-    for r in readers:
-        text = ocr_clues.clean(ocr_clues.strip_count(clue_text.head_off(r)))
-        if words_of(text) == words_of(body) or words_alike(text) == mine:  # LOOKALIKE_FOLD
-            return True
-    return False
-
-
-def numbers_held(body, readers):
-    """Whether every number that opens a word inside the reread `body` ("with 13 expression", "5 dn. of 13 ac.") stands in an OCR
-    reader of `readers` (its texts of the clue) before the same word: the two readings print the reference alike, so it is the
-    clue's own and no neighbour's number run in (CLOSEUP_NUMBER)."""
-    def toks(t):
-        return [w.strip(ocr_clues.EDGE).lower() for w in str(t).split()]
-    mine = [w.strip(ocr_clues.EDGE).lower() for w in body.split()]
-    found = [(mine[k], mine[k + 1]) for k in range(len(mine) - 1) if re.fullmatch(r"\d{1,2}", mine[k]) and re.match(r"[a-z]", mine[k + 1])
-             and not (k and mine[k - 1].endswith((",", "-")))]
-    if not found or re.match(r"\W*(?:(?:and|or)\s+|&\s*)?\d", body):
-        return False  # a shared head's rest ("and 6 A chance", "13 & 14 What one means") is the clue's head, not its words
-    return all(any((n, w) in list(zip(toks(t), toks(t)[1:])) for t in readers) for n, w in found) and reader_equals(body, readers)
-
-
-#: COUNT_LABEL: the word-count label a count may carry ("(two words-6.6)", "(three words\u2014 3, 2, 5)": the 1930s-50s Telegraph's way
-#: of printing a phrase's count), before the figures. One owner for CROP_END and the close-up's gate.
-COUNT_LABEL = r"[a-z]{2,5}\s+w[a-z]{3,4}\s*[-,.:\u2013\u2014]*\s*"
-#: LABELLED_COUNT (read-time; the close-up's reread and its readers, no scan, solution or key reads it). The gate read a count as
-#: figures alone, so a reread ending "(two words\u20148, 5)" had no count ("no count, and two readers' lines do not end as it does") and
-#: a reader's line kept the label as words the reread lacked ("no OCR reader's words equal it"). The label is no word of the clue:
-#: it is taken off both before they are judged; the figures, the words and every test are as they were.
-LABELLED_COUNT = re.compile(r"(\(\s*)" + COUNT_LABEL + r"(?=\d{1,2}(?:\s*[,\-]\s*\d{1,2})*\s*\))", re.I)
-
-
-def unlabelled(text):
-    """`text` with each count's word-count label taken off ("(two words-4, 2)" is "(4, 2)")."""
-    return LABELLED_COUNT.sub(r"\1", str(text or ""))
-
-
-def garbled_accept(text, lid, cells, printed, theirs, readers=(), vouched=None, exact=False, refused=None, model=True):
-    """(body, count) of reread `text` of clue `lid` (a light of `cells` squares) when it is whole, clean and like `theirs`, else None.
-    The reread is cut to the clue's own lines (garbled_own). With `readers` (the OCR readers' texts of the clue) a flagged word an
-    OCR reader prints just so stands (garbled_vouched), and the words so taken are appended to the `vouched` list given.
-    CLOSEUP_WHY: a refusal appends the test that refused the reread to the `refused` list given (record only)."""
-
-    def no(test):
-        if refused is not None:
-            refused.append(test)
-        return None
-
-    text, theirs, readers = unlabelled(text), unlabelled(theirs), [unlabelled(r) for r in readers]
-    text = re.sub(r"\s+", " ", str(garbled_own(text, lid, cells, readers) or "")).strip()
-    if not re.match(rf"\W{{0,3}}0?{lid.split('-')[0]}\b", text):
-        return no("reply does not open on the number")
-    count = re.search(r"\(\s*(\d{1,2}(?:\s*[,\-]\s*\d{1,2})*)\s*\)\W{0,2}$", text)
-    if count and clue_text.count_total(count.group(1)) != cells:
-        return no("its count does not fill the light")
-    body = ocr_clues.clean(ocr_clues.strip_count(clue_text.head_off(text)))
-    if count:
-        enum = re.sub(r"\s", "", count.group(1))
-    elif garbled_ends_alike(body, readers, cells):
-        enum = ocr_clues.GridCount(cells)  # GARBLED_COUNTLESS: the light's own length, as a count the print lost is taken
-    else:
-        return no("no count, and two readers' lines do not end as it does")
-    # LONE_JOINED: a letter-spaced word ("h u m", "M e d iterranean") is closed up when the lexicon has it and an OCR reader's
-    # whole clue then has the reread's letters, spacing aside (reader_equals): the two readings differ only in where the spaces go
-    joined = ocr_clues.spaced_joined(ocr_clues.lone_joined(body))
-    if joined.split() != body.split() and reader_equals(joined, readers):
-        body = joined
-    if len(re.findall(r"[A-Za-z]{2,}", body)) < 2 or (re.search(CLUE_NUMBER_WORD, body) and not numbers_held(body, readers)):
-        return no("fewer than two words, or a number before a word no reader holds")  # a number before a word is a neighbour's clue run in, unless an OCR reader holds it so too (a reference: "with 13 expression")
-    why, taken = garbled_vouched(body, readers, enum, cells, printed, model)
-    if why or not body or not ocr_clues.tokens(body) or ocr_clues.merged(body) or ocr_clues.spaced_runs(body.split()):
-        return no(f"word check: {why}" if why else "merged or letter-spaced words")  # a letter-spaced word ("A m p h i b i a n") is respaced, never filed as it stands
-    if SequenceMatcher(None, words_of(body), words_of(clue_text.head_off(str(theirs)))).ratio() < AGREE_SIMILAR:
-        return no("unlike the reader's words")
-    if exact and not reader_equals(body, readers):
-        return no("no OCR reader's words equal it")  # BAND_ASK: the reread and an OCR reader are the two readers: a word they differ on is no clue
-    if vouched is not None:
-        vouched.extend(taken)
-    return body, enum
-
-
-def tiled(columns, lines, lid, lengths):
-    """Whether the `lines` of clue `lid` (ocr_retry.clue_lines of one reader's `columns`) stand between the lines of the clues of the
-    lights either side of it in the clue list, with no line over: the clue before ends on the line above its first and the clue after
-    opens on the line under its last, in the one column; across a column's break (the neighbour's lines in another column) the clue is
-    that column's first or last line, under its heading. A neighbour whose lines the reader lost, or one line standing between, is no
-    sequence: the clue may be a run's tail or hold a neighbour's words."""
-    number, way = lid.split("-")
-    names = sorted(int(k.split("-")[0]) for k in lengths if k.endswith("-" + way))
-    col = next((c for c in columns if lines and lines[0] in c), None)
-    if col is None or any(line not in col for line in lines):
-        return False
-    first, last = col.index(lines[0]), col.index(lines[-1])
-    if last - first != len(lines) - 1:
-        return False
-
-    def neighbour(n):
-        return ocr_retry.clue_lines({"ch": columns}, f"{n}-{way}")[0]
-
-    before = [m for m in names if m < int(number)][-1:]
-    after = [m for m in names if m > int(number)][:1]
-    if before:
-        a = neighbour(before[0])
-        if not a or not re.search(r"\)\W*$", str(a[-1][4])):
-            return False
-        if a[-1] in col:
-            if col.index(a[-1]) != first - 1:
-                return False
-        elif first and not ocr_retry.HEADING_START.match(str(col[first - 1][4])):
-            return False
-    elif first and not ocr_retry.HEADING_START.match(str(col[first - 1][4])):
-        return False
-    if after:
-        b = neighbour(after[0])
-        if not b:
-            return False
-        if b[0] in col:
-            if col.index(b[0]) != last + 1:
-                return False
-        elif last != len(col) - 1:
-            return False
-    elif last + 1 < len(col) and ocr_retry.NUMBERED_LINE.match(str(col[last + 1][4])) is None \
-            and not ocr_retry.HEADING_START.match(str(col[last + 1][4])):
-        return False
-    return True
-
-
-#: BAND_ASK (read-time, any paper whose page has its columns' lines; no scan, solution or key reads it). Measured on the 210 unfiled
-#: pages whose only blanks are 1-3 lights "no reading laid a clue on it" (318 lights, 12-15): for 200 of them a page reader prints a
-#: line opening on the number, so lost_lines skipped the light (lost_line_band: a reader that has the line is not rereading it) and
-#: garbled_lines refused the page (every blank had to be a flagged word's), so no reread ever read the band. Such a light whose own
-#: lines a reader's columns hold under its heading, between its neighbours' lines (tiled), is read from that band as a flagged
-#: word's clue is (Tesseract variants, then the VLM crop), and the reread is taken only when its words are an OCR reader's words
-#: exactly (garbled_accept's `exact`): the reread and that reader are the two readers, a word they differ on is refused.
-#: TWO_PLACED (read-time, any paper whose page has its columns' lines; no scan, solution or key reads it). BAND_ASK asked only for a light
-#: whose own lines stand tiled between its neighbours' lines in one reader, so a light whose neighbour's line a reader lost (or ends on
-#: no count, or sits in the next column) was never asked, though two page readers each printed the light's own lines. Placement is
-#: then settled by the two readers instead: each reader's own lines for the light (under its heading, ocr_retry.clue_lines) close on a
-#: count that fills the light, and lie at the same place on the page (their rows and their columns overlap). The words are not
-#: judged here: the close-up still has to equal an OCR reader's words exactly (garbled_accept's `exact`), as for a tiled band.
-def placed_alike(a, b):
-    """Whether line sets `a` and `b` ((y0, y1, x0, x1, text) lines of two readers) cover the same place: rows overlapping by more
-    than half of the shorter set's height, columns overlapping."""
-    ya, yb = (min(l[0] for l in a), max(l[1] for l in a)), (min(l[0] for l in b), max(l[1] for l in b))
-    xa, xb = (min(l[2] for l in a), max(l[3] for l in a)), (min(l[2] for l in b), max(l[3] for l in b))
-    rows = min(ya[1], yb[1]) - max(ya[0], yb[0])
-    return rows > min(ya[1] - ya[0], yb[1] - yb[0]) / 2 and min(xa[1], xb[1]) > max(xa[0], xb[0])
-
-
-def two_placed(cols, lid, cells):
-    """{reader: columns} of the readers whose own lines for clue `lid` close on a count filling its `cells` and lie where another
-    reader's do (TWO_PLACED); {} when only one reader holds such lines."""
-    own = {}
-    for reader in ("ch", "en5", "times", "djvu"):
-        if reader not in cols:
-            continue
-        try:
-            lines, _ = ocr_retry.clue_lines({reader: cols[reader]}, lid)
-            count = CROP_END.search(" ".join(str(l[4]) for l in lines)) if lines else None
-            if count and clue_text.count_total(count.group(1)) == cells:
-                own[reader] = lines
-        except (TypeError, ValueError, IndexError, AttributeError):
-            continue
-    return {r: cols[r] for r, a in own.items() if any(o != r and placed_alike(a, b) for o, b in own.items())}
-
-
-def band_readers(cols, lid, lengths, two=False):
-    """{reader: columns} of the readers whose own lines for clue `lid` stand tiled between its neighbours' (tiled): the band's cols.
-    With `two`, the readers whose lines two readers place alike (two_placed) are the band's too."""
-    out = {}
-    if two and lengths.get(lid):
-        out.update(two_placed(cols, lid, lengths[lid]))
-    for reader in ("ch", "en5", "times", "djvu"):
-        if reader not in cols:
-            continue
-        try:
-            lines, _ = ocr_retry.clue_lines({reader: cols[reader]}, lid)
-            if lines and tiled(cols[reader], lines, lid, lengths):
-                out[reader] = cols[reader]
-        except (TypeError, ValueError, IndexError, AttributeError):
-            continue
-    return out
 
 
 def strip_asked(img, strip, lid, cells, printed, refused):
@@ -19693,29 +11633,6 @@ def _read_puzzle(d, found, hit, solutions, ocr_first=True):
     return merged_read(verdict, puzzle, v, p, asked)
 
 
-#: The prompt of the VLM's one ask about a light the solution grid's cells left unread.
-SOLUTION_PROMPT = Path(__file__).resolve().parent / "vlm_solution_prompt.md"
-
-
-#: The least probability the cell classifier gives each letter of a word the VLM names. The VLM
-#: reads a strip of squares as a word it expects: PLAT for FLAT (the classifier gave P 0.0004),
-#: BISCUITS for BESOUGHT (0.0); the 17 it read right gave every letter 0.0078 or more.
-VLM_FLOOR = trove_solution_ocr.CLASS_FLOOR
-
-#: How likely the cell classifier must read each letter of a VLM word no list holds (vlm_word's
-#: unlisted_word): the VLM and the classifier then both read the name. The VLM's wrong unlisted
-#: words on 1940s-50s Times strips (STROGONOFF, MADITANA, BAROSMIA) each had a letter at 0.38 or
-#: less; its right ones (PERSHORE, HARPAGON, DUNVEGAN, SPENNYMOOR) read every letter at 0.7+.
-VLM_UNLISTED_TOP = 0.7
-
-#: A VLM word with VLM_ALONE_OPEN or more open cells (no crossing holds them) the classifier reads
-#: every one of under VLM_ALONE_P is the VLM's read alone: refused. 10-26, a 3-5-short 1993 Times grid:
-#: RUMPLE for RUMPUS ("Strange cat lost tail in brawl", ?U????, its five open letters at 0.01-0.38);
-#: none of 99 VLM words vlm_word took that were right (56 known lights held out, 43 last lights of
-#: 1-2-short grids) was so (THESIS's 3 of 4 the most).
-VLM_ALONE_OPEN, VLM_ALONE_P = 3, 0.5
-
-
 def vlm_word(reply, pattern, sizes, probs, enum=None, clue=None):
     """The word of the VLM's `reply` for a light whose crossings give `pattern` (a letter
     where an accepted light holds it, else "?"), made of words of `sizes` letters, or None:
@@ -19834,151 +11751,6 @@ def tied_word(reply, pattern, sizes, clue, enum=None, probs=None):
     return got
 
 
-#: long_word: the fewest letters of a light whose VLM reply it takes, and how much likelier (log odds over the
-#: open cells) the classifier must read the reply than every other listed word the crossings leave.
-LONG_MIN = 7
-LONG_MARGIN = math.log(4)
-
-
-def long_word(reply, pattern, sizes, probs):
-    """The VLM's `reply` as read for a light of LONG_MIN+ letters whose crossings give `pattern`, where it agrees
-    with every crossing, has no "?", each piece of `sizes` is listed and some print vouches for it
-    (trove_solution_ocr.corpus_words, filed_words), and of every listed word of the light's length the crossings
-    leave (trove_solution_ocr.listed_of, pieces listed) the cell classifier (`probs`, one list of 26 a cell) reads
-    it likeliest over the open cells by LONG_MARGIN; never the VLM's read alone (VLM_ALONE_OPEN, VLM_ALONE_P);
-    else None. floor_word judges a reply with a letter under VLM_FLOOR piece by piece and wants FLOOR_MARGIN:
-    a phrase's piece alone has rivals the whole light has not (ROOTS/RYOTS of GRASSROOTS by 0.9, the light by
-    21.7; WEIGHTS of PAPERWEIGHTS, RUSSIAN/ORARIAN of RUSSIAN ROULETTE), a place a surname list holds is refused
-    (HUNGERFORD), and two faint letters refuse it (STAGNANT). 10-27 08:30Z, cached strip replies on blank lights
-    of 1,552 unplanned 1-5-short Times grids every other mend refuses: 242 listed vouched replies fit every
-    crossing; 42 are the classifier's likeliest listed word by log 2. Through checked_answers long_word gives 36
-    words, 35 kept, 7 puzzles whole, each right by its clue (GRASSROOTS, PAPERWEIGHTS, HUNGERFORD, ROCK SALMON,
-    GINGER BEER, LIFE PEERS, TRUMPED UP, TIME-LAPSE, MODESTINE, FREEFALL, HARD LUCK, METHANE, RUSSIAN ROULETTE,
-    PENNY-PINCHER, GARDEN OF EDEN, SHREWSBURY, LAND FORCE, NEAR THING, OPERATOR, CAPTIOUS, PRODIGY, OIL WELL,
-    HORIZON, CARAVAGGIO, RED PEPPER, OFF THE PEG, STAGNANT, DECARBONISATION, TOMBSTONE, HANGING GARDENS, APRIL
-    SHOWERS, EXERCISE BOOK, CONJURING TRICK, WINSOME, OLD WIVES; DANCERS dropped uncrossed). The wrong are under
-    the margin (KILOMETER for NILOMETER 1.1, DETECTABLE for DELECTABLE 0.2), short (LUNAR for LONER, TRIPPE for
-    GRIPPE, BLECH for BEECH, CUBER), or a filed phrase the classifier spells (CHILD LIFE for CHILD WIFE)
-    (LONG_FLOOR)."""
-    t = trove_solution_ocr
-    lines = (reply or "").strip().splitlines()
-    if not lines or "?" in lines[0]:
-        return None
-    word = re.sub(r"[^A-Za-z]", "", lines[0]).upper()
-    n = len(pattern)
-    if n < LONG_MIN or len(word) != n or probs is None or len(probs) != n:
-        return None
-    if any(p != "?" and p != ch for p, ch in zip(pattern, word)) or not _pieces_listed(word, sizes):
-        return None
-    if not any(word in v for v in (t.corpus_words(), t.filed_words())):
-        return None
-    opened = [i for i, p in enumerate(pattern) if p == "?"]
-    if not opened:
-        return None
-    try:
-        cells = [[float(x) for x in probs[i]] for i in opened]
-    except (IndexError, TypeError, ValueError):  # a cell with no 26 probabilities
-        return None
-    if any(len(cell) != len(t.AZ) for cell in cells):
-        return None
-    mine = [cell[t.AZ.index(word[i])] for cell, i in zip(cells, opened)]
-    if len(opened) >= VLM_ALONE_OPEN and all(x < VLM_ALONE_P for x in mine):
-        return None
-    import numpy as np
-    ws, arr = t.listed_of(n)
-    ok = np.ones(len(ws), bool)
-    for i, ch in enumerate(pattern):
-        if ch != "?":
-            ok &= arr[:, i] == t.AZ.index(ch)
-    idx = np.nonzero(ok)[0]
-    lp = np.log(np.maximum(np.array(cells, float), 1e-6))
-    score = lp[np.arange(len(opened)), arr[idx][:, opened].astype(int)].sum(1)
-    best = sum(math.log(max(x, 1e-6)) for x in mine)
-    # Every other listed word within LONG_MARGIN of the reply (or likelier) refuses it.
-    if any(ws[i] != word and _pieces_listed(ws[i], sizes) for i, s in zip(idx, score) if s > best - LONG_MARGIN):
-        return None
-    # So does an answer some print vouches for that no whole-light list holds: the reply with an open letter the
-    # classifier reads otherwise put to its letter, or the classifier's own spelling (CHILD WIFE, Dora, its W at
-    # 0.998, over the VLM's CHILD LIFE). Only a vouched one: such a swap spells listed pieces often (LIFE PEEDS,
-    # GINSER BEER, FENNY PINCHER, OLD WINES), none a print's answer.
-    top = [t.AZ[max(range(len(t.AZ)), key=cell.__getitem__)] for cell in cells]
-    rivals = {word[:i] + ch + word[i + 1:] for i, ch in zip(opened, top) if ch != word[i]}
-    own = list(word)
-    for i, ch in zip(opened, top):
-        own[i] = ch
-    rivals.add("".join(own))
-    if any(w != word and any(w in v for v in (t.corpus_words(), t.filed_words())) for w in rivals):
-        return None
-    return word
-
-
-#: shifted_word: how likely the cell classifier must read the letter a mend adds where it reads another likelier.
-SHIFT_ADDED_P = 0.25
-
-
-def shifted_word(reply, pattern, sizes, probs):
-    """The VLM's `reply`, one letter longer or shorter than the light whose crossings give `pattern`, mended by
-    dropping one of its letters or adding one, to the word the cell classifier (`probs`, one list of 26 a cell)
-    reads: agreeing with every crossing, each piece of `sizes` listed (_pieces_listed), the classifier's likeliest
-    letter in every open cell (but the one a mend adds, read SHIFT_ADDED_P or more where another is likelier),
-    the one such mend; a one-piece word only where some print vouches for it (trove_solution_ocr.corpus_words,
-    filed_words); never the VLM's read alone (VLM_ALONE_OPEN, VLM_ALONE_P); else None. near_word mends only to
-    the one word of the light's whole-word list (no phrase: ROUGE ET NOIR, BOBTAIL NAG) and never a listed reply
-    (SPARED, LOTUS, ASSESS, DISCOVER); the VLM reads a faint strip's squares one too many or few on a phrase's
-    doubled or dropped letter (RANTFINE for RAN IT FINE, TOPRESSED for TOP-DRESSED, BOTAILNAG, FIGUREDASS,
-    BASRELIEF for BASS RELIEF, QUEENBEE). 10-27 10:00Z, cached strip replies on blank lights of the 1,577 reasonless
-    1-5-short Times grids, 456 a letter long or short every other mend refuses: 21 so mended, each right by its
-    clue (RAN IT FINE, SPARRED, TOP-DRESSED, CUTS NO ICE, DIVES, DOLLY GRAY, DISH COVER, BASS RELIEF, SELF-BINDER,
-    FIGURED BASS, BHANG, QUEEN BEES, GAFFER, BOBTAIL NAG, AIX-LES-BAINS, UNDER THE RED ROBE, LOTS, AUBERGINES,
-    SECOND LESSON, and on an added letter the classifier reads second, THE GOLDEN FLEECE, DEAD OF NIGHT); the
-    one wrong the classifier also reads is a one-piece word no print vouches for (GUAY for QUAY), and where a
-    letter of the VLM's own the classifier reads otherwise the mend goes wrong (ANUS for ONUS, BASS for PASS,
-    BALING for PALING, OFFISH for UFFISH) (SHIFTED_WORD)."""
-    t = trove_solution_ocr
-    lines = (reply or "").strip().splitlines()
-    word = re.sub(r"[^A-Za-z?]", "", lines[0]).upper() if lines else ""
-    n = len(pattern)
-    if not word.isalpha() or abs(len(word) - n) != 1 or probs is None or len(probs) != n:
-        return None
-    opened = [i for i, p in enumerate(pattern) if p == "?"]
-    if not opened:
-        return None
-    try:
-        cells = {i: [float(x) for x in probs[i]] for i in opened}
-    except (IndexError, TypeError, ValueError):  # a cell with no 26 probabilities
-        return None
-    if any(len(cell) != len(t.AZ) for cell in cells.values()):
-        return None
-    top = {i: t.AZ[max(range(len(t.AZ)), key=cells[i].__getitem__)] for i in opened}
-    mends = set()
-    if len(word) < n:
-        for j in range(n):
-            for ch in (t.AZ if pattern[j] == "?" else pattern[j]):
-                mends.add(word[:j] + ch + word[j:])
-    else:
-        mends = {word[:j] + word[j + 1:] for j in range(len(word))}
-    clean, loose = set(), set()
-    for w in mends:
-        if any(p != "?" and p != ch for p, ch in zip(pattern, w)) or not _pieces_listed(w, sizes):
-            continue
-        off = [i for i in opened if top[i] != w[i]]
-        if not off:
-            clean.add(w)
-            continue
-        added = {j for j in range(n) if len(word) < n and w[:j] + w[j + 1:] == word}
-        if len(off) == 1 and off[0] in added and cells[off[0]][t.AZ.index(w[off[0]])] >= SHIFT_ADDED_P:
-            loose.add(w)
-    got = clean or loose
-    if len(got) != 1:
-        return None
-    w = next(iter(got))
-    if len(opened) >= VLM_ALONE_OPEN and all(cells[i][t.AZ.index(w[i])] < VLM_ALONE_P for i in opened):
-        return None
-    if len(sizes) < 2 and not any(w in v for v in (t.corpus_words(), t.filed_words())):
-        return None
-    return w
-
-
 #: far_word: the most open letters the VLM's reply may misread of the word its clue defines.
 FAR_SWAPS = 2
 
@@ -20049,178 +11821,6 @@ def far_word(reply, pattern, sizes, clue, enum=None, probs=None):
     return got if all(best > likely(w) for w in near if w != got) else None
 
 
-#: filed_word: the fewest letters of a reply another puzzle's filed answer vouches for.
-FILED_MIN = 4
-
-
-def filed_word(reply, pattern, sizes, probs):
-    """The VLM's `reply` as read for a light whose crossings give `pattern`, where it is no listed word (a
-    piece of `sizes` unlisted) but another puzzle's filed answer (trove_solution_ocr.filed_words: an OCR'd
-    grid's, a model's, a typed one's); else None. The reply is FILED_MIN+ letters, the light's length, with no
-    "?", agreeing with every crossing; the cell classifier (`probs`, one list of 26 a cell) gives its letter
-    VLM_FLOOR or more in every open cell, and not under VLM_ALONE_P in all of VLM_ALONE_OPEN+ of them (the
-    VLM alone). Three reads apart (the VLM's strip, the classifier's cells, another print's grid) spell the
-    same name: the names unlisted_word refuses for a dictionary word one open letter off (ANNAM/ANNUM,
-    THIERS/TRIERS, CLACTON/CLAPTON) or a faint letter (QUILP, RAREE, HELSTON, MADINGLEY, BRIGHOUSE), which
-    the Times set again and again. 10-27 06:00Z, cached strip replies every other mend refuses on blank
-    lights of Times grids left 1-5 short: 54 so filed elsewhere, each right by its clue (HERTFORD, ETAPLES,
-    BARKIS, MABUSE, LUNARIA, PSKOV, OXTED, WEGG, ROSTAND, LAVATER, ITYS, IRUN, ABANA, TWENTYFOURMO, ST
-    MARTINS SUMMER...). Of the 113 such replies refused for a dictionary word one letter off, the 16 wrong
-    (TINEE, FLAA, KYDE, PLETITUDE, OUTDAGE, CHEAR, ELINT, BECANTED, MUNGO PAPK...) are none of them filed
-    anywhere (FILED_NAME)."""
-    t = trove_solution_ocr
-    lines = (reply or "").strip().splitlines()
-    if not lines or "?" in lines[0]:
-        return None
-    word = re.sub(r"[^A-Za-z]", "", lines[0]).upper()
-    n = len(pattern)
-    if n < FILED_MIN or len(word) != n or len(probs or ()) != n \
-            or any(p != "?" and p != ch for p, ch in zip(pattern, word)):
-        return None
-    if _pieces_listed(word, sizes):
-        return None
-    try:
-        got = [float(probs[i][t.AZ.index(ch)]) for i, (p, ch) in enumerate(zip(pattern, word)) if p == "?"]
-    except (IndexError, TypeError, ValueError):  # a cell with no 26 probabilities
-        return None
-    if any(x < VLM_FLOOR for x in got) or (len(got) >= VLM_ALONE_OPEN and all(x < VLM_ALONE_P for x in got)):
-        return None
-    return word if word in t.filed_words() else None
-
-
-#: twice_word: names the VLM's strip reply and the cell classifier's likeliest letters spelled alike, fitting
-#: every crossing, on blank lights of two or more separate Times puzzles (cached replies, 10-27 r35), each copy
-#: right by its clue; none yet filed anywhere, so filed_word cannot vouch for the first. Built off 2,026
-#: refused cached replies on 1-2, 3-5 and 6+ short Times grids (r34 fits.pkl): 19 words so read on 2+ puzzles,
-#: 49 lights, none wrong by its clue; the misreads unlisted_word refuses (TINEE, FLAA, KYDE, PLETITUDE, OVSTER,
-#: CHEAR, OUTDAGE, BECANTED) are each read on one puzzle only. The VLM alone repeats words (MISCHIEF on five
-#: puzzles, the classifier reading other letters each time), so a copy counts only where the classifier agrees.
-#: Three-letter ones (MUS, TIB) are left out, as filed_word leaves them (FILED_MIN). Names read twice with the
-#: classifier agreeing on one copy only (LAURIER, FONTHILL) are left out too.
-TWICE_NAMES = frozenset((
-    "ASPERN", "AULIS", "MOMUS", "ASSUR", "CROME", "ILION", "LADIN", "LACIE", "GARGERY", "GLASSE", "MURAT",
-    "HATTA", "CLEON", "BIGOD", "LURGAN", "ANCRE", "ARCOT"))
-
-
-def twice_word(reply, pattern, sizes, probs, enum=None):
-    """The VLM's `reply` as read for a light whose crossings give `pattern`, where it is no listed word (a piece of
-    `sizes` unlisted) but a name of TWICE_NAMES, read alike by the VLM and the classifier on two or more separate
-    puzzles, and the cell classifier (`probs`, one list of 26 a cell) reads it here too: its likeliest letter in
-    every open cell the reply's, at VLM_FLOOR or more; else None. FILED_MIN+ letters, the light's length, no "?",
-    agreeing with every crossing, counted by the enumeration `enum` where it has numbers. unlisted_word refuses
-    these for a dictionary word one open letter off (rival_away: ASPERN/ASPEN, MOMUS/MOMES, LADIN/LADEN), a
-    guard that a misread one letter off a word needs, but no misread read alike on two puzzles came up: 10-27
-    (r35), cached replies on 1-2-short Times grids, the 129 rival_away refusals hold ~20 misreads, none read
-    twice; the 35 still blank lights so taken are each right by their clue (ASPERN "Papers James wrote on", MOMUS "Mocking
-    old Greek who returns money order", LADIN "The boy's at home in the language of Romance") (TWICE_READ)."""
-    t = trove_solution_ocr
-    lines = (reply or "").strip().splitlines()
-    if not lines or "?" in lines[0]:
-        return None
-    word = re.sub(r"[^A-Za-z]", "", lines[0]).upper()
-    n = len(pattern)
-    if word not in TWICE_NAMES or n < FILED_MIN or len(word) != n or len(probs or ()) != n \
-            or any(p != "?" and p != ch for p, ch in zip(pattern, word)):
-        return None
-    parts = [int(x) for x in re.findall(r"\d+", enum or "")]
-    if parts and sum(parts) != n:
-        return None
-    if _pieces_listed(word, sizes):
-        return None
-    try:
-        for i, (p, ch) in enumerate(zip(pattern, word)):
-            if p != "?":
-                continue
-            row = [float(x) for x in probs[i]]
-            k = t.AZ.index(ch)
-            if row[k] < VLM_FLOOR or max(range(26), key=row.__getitem__) != k:
-                return None
-    except (IndexError, TypeError, ValueError):  # a cell with no 26 probabilities
-        return None
-    return word
-
-
-def crossed_word(reply, pattern, probs, enum=None, clue=None):
-    """The VLM's `reply` mended to the one crossing letter of `pattern` it reads otherwise, where the cell
-    classifier (`probs`, one list of 26 a cell) spells the mend in every cell, crossed and open (its likeliest
-    letter each), and some print vouches for it (trove_solution_ocr.corpus_words, filed_words) or clue text
-    `clue`'s wordplay spells it (trove_solution_ocr.clue_spells, word_spells: LANCS "Clans come south", STRESA
-    "Mixed asters", CAPET hidden in "landscape technique"; no wrong mend is so spelt); else None. The
-    reply is FILED_MIN+ letters, the light's length, with no "?", counted by the enumeration `enum` where it has
-    numbers. The VLM reads a name as the familiar word a letter off (SCHILL for OCHILL, KILOMETER for NILOMETER,
-    CHILTON for CHILLON, BUCOPHALUS) and so clashes the held crossing; swap_word's mend is the same word but wants
-    a listed one, and these are names. 10-27 (r41u), cached strip replies on blank lights of 1,889 unplanned
-    reasonless 1-5-short Times grids: 508 replies clash one crossing; on 31 the classifier spells the mend in
-    every cell, 23 right by clue. The 11 a print vouches for are each right (KOKO, NILOMETER twice, ASTURIAS,
-    ASHENDEN, PLASSEY, DIDYMUS, EPIRUS, BUCEPHALUS, CHILLON, AMYAS); every wrong mend is vouched for by none
-    (UNDIE, EIREDAMP, ELATTERY, EIDDLES, GUARDIANSMIP, RATESANDTAKES: both readers misread the crossing alike)
-    (FORCED_WORD)."""
-    t = trove_solution_ocr
-    lines = (reply or "").strip().splitlines()
-    if not lines or "?" in lines[0]:
-        return None
-    word = re.sub(r"[^A-Za-z]", "", lines[0]).upper()
-    n = len(pattern)
-    if n < FILED_MIN or len(word) != n or len(probs or ()) != n:
-        return None
-    clash = [i for i, (p, ch) in enumerate(zip(pattern, word)) if p != "?" and p != ch]
-    if len(clash) != 1:
-        return None
-    parts = [int(x) for x in re.findall(r"\d+", enum or "")]
-    if parts and sum(parts) != n:
-        return None
-    got = "".join(p if p != "?" else ch for p, ch in zip(pattern, word))
-    try:
-        for i, ch in enumerate(got):
-            row = [float(x) for x in probs[i]]
-            if len(row) != len(t.AZ) or max(range(len(row)), key=row.__getitem__) != t.AZ.index(ch):
-                return None
-    except (IndexError, TypeError, ValueError):  # a cell with no 26 probabilities
-        return None
-    if got in t.corpus_words() or got in t.filed_words():
-        return got
-    return got if clue and (t.clue_spells(got, clue) or t.word_spells(got, clue)) else None
-
-
-def spelt_word(reply, pattern, probs, enum=None, clue=None):
-    """The VLM's `reply` as read for a light whose crossings give `pattern`, where clue text `clue`'s wordplay
-    spells it letter for letter (trove_solution_ocr.clue_spells: an anagram of its words in a row, or hidden
-    across a word break, forwards or back), the reply the light's length, agreeing with every crossing, with no
-    "?", counted by the enumeration `enum` where it has numbers, and the cell classifier (`probs`, one list of 26
-    a cell) giving its letter VLM_FLOOR or more in every open cell; else None. Two readers apart (the VLM's
-    strip, the setter's fodder) spell the same word: a name no list holds (ZAMBESI "Current size Mab adjusted",
-    THOTH hidden in "Otho the", THIERS "her sit awkwardly") or a word whose letter the classifier doubts
-    (PITHECANTHROPE, its T read I at 0.43). 10-27 05:40Z, cached strip replies every other mend refuses on blank
-    lights of Times grids left 1-5 short: 40 lights so spelt, 39 right by their clue; the one wrong, SEWIAL for
-    BELIAL ("Eli was father to his sons", an anagram by chance), the classifier reads BELIAL at 0.00 for S and W:
-    the floor refuses it, and no right one reads under 0.07. None of the replies refused as misreads one letter
-    off (FLAA, KYDE, TINEE, PLETITUDE) is spelt (SPELT_SHORT). So too a reply one clue word spells
-    (trove_solution_ocr.word_spells: an anagram of one word, or hidden or reversed inside one). 10-27 (r34), cached
-    strip replies on blank lights of 616 unplanned 1-2-short Times grids: 129 names the VLM and the classifier
-    spell alike stood refused for a listed word one open letter off (rival_away), ~20 of them misreads (TINEE,
-    OVSTER, CHEAR, KYDE, OUTDAGE, BECANTED); 15 are so spelt and each right by its clue (ANCRE "Crane in a river",
-    ARCOT "Displaced Croat", HATTA "from Manhattan", ODETS, MOYNE, ALDE, NOHS, LACIE, TIB, ASSUR); no misread is
-    (ONE_WORD_SHORT)."""
-    lines = (reply or "").strip().splitlines()
-    if not lines or "?" in lines[0] or not clue:
-        return None
-    word = re.sub(r"[^A-Za-z]", "", lines[0]).upper()
-    n = len(pattern)
-    if not n or len(word) != n or len(probs or ()) != n or any(p != "?" and p != ch for p, ch in zip(pattern, word)):
-        return None
-    parts = [int(x) for x in re.findall(r"\d+", enum or "")]
-    if parts and sum(parts) != n:
-        return None
-    az = trove_solution_ocr.AZ
-    try:
-        if any(float(probs[i][az.index(ch)]) < VLM_FLOOR for i, (p, ch) in enumerate(zip(pattern, word)) if p == "?"):
-            return None
-    except (IndexError, TypeError, ValueError):  # a cell with no 26 probabilities
-        return None
-    t = trove_solution_ocr
-    return word if t.clue_spells(word, clue) or t.word_spells(word, clue) else None
-
-
 def defined_word(reply, pattern, sizes, clue, enum=None, probs=None):
     """The one listed word (trove_solution_ocr.listed_of, each piece of `sizes` listed) of the light's
     length agreeing with every crossing letter of `pattern` that is near the VLM's `reply` (one letter
@@ -20287,73 +11887,6 @@ def defined_word(reply, pattern, sizes, clue, enum=None, probs=None):
     return got if all(best - likely(w) >= FLOOR_MARGIN for w in near if w != got) else None
 
 
-def _pieces_listed(word, sizes):
-    """Whether every piece of `word` cut at `sizes` is a listed word (trove_solution_ocr.piece_listed)."""
-    at = 0
-    for size in sizes:
-        if not trove_solution_ocr.piece_listed(word[at:at + size], len(sizes) > 1):
-            return False
-        at += size
-    return True
-
-
-#: swap_word: the VLM replies of the light's length it mends (a letter swapped), and the word it mends to.
-SWAP_MAX = 1
-
-
-def swap_word(reply, pattern, sizes, probs):
-    """The one listed word (trove_solution_ocr.listed_of) of the light's length agreeing with every
-    crossing letter of `pattern` that is the VLM's `reply` with one letter swapped, where the reply is the
-    light's length but clashes a crossing letter or is no listed word, each piece of the mend is listed,
-    and the classifier's likeliest letter (`probs`, one list of 26 a cell) is the mend's in every open cell
-    (no crossing holds it): the print read twice, the VLM's other letters confirmed; else None. The VLM
-    reads a faint square as the letter its word expects or the next one (BUSY for BUSS on the held S,
-    ELGHT for EIGHT, BILLAGONG for BILLABONG). 10-26, cached replies on blank lights of 1,107 unplanned
-    1-5-short Times grids: 83 one swap off one listed word; 8 pass the classifier, each right by its clue
-    (BUSS, PHILANDER, EIGHT, DUPIN, BILLABONG, JUVENILIA, BADGERED, TURN THE TABLES). Every wrong mend
-    (DISS for OILS, WELL for HEEL, REFF for REEF; CORONAL, COEVAL, RHODA, ANNUM, JERKINS, GLOCK for the
-    VLM's right names) has an open cell the classifier reads otherwise (SWAP_WORD)."""
-    t = trove_solution_ocr
-    lines = (reply or "").strip().splitlines()
-    word = re.sub(r"[^A-Za-z]", "", lines[0]).upper() if lines else ""
-    n = len(pattern)
-    if len(word) != n or not n or len(probs) != n or "?" in (lines[0] if lines else "?"):
-        return None
-    clash = any(p != "?" and p != ch for p, ch in zip(pattern, word))
-    at, listed = 0, True
-    for size in sizes:
-        listed = listed and t.piece_listed(word[at:at + size], len(sizes) > 1)
-        at += size
-    if not clash and listed:
-        return None
-    import numpy as np
-    ws, arr = t.listed_of(n)
-    ok = np.ones(len(ws), bool)
-    for i, ch in enumerate(pattern):
-        if ch != "?":
-            ok &= arr[:, i] == t.AZ.index(ch)
-    idx = np.nonzero(ok)[0]
-    if not len(idx):
-        return None
-    off = (arr[idx] != np.array([t.AZ.index(ch) for ch in word])).sum(1)
-    near = [ws[i] for i, d in zip(idx, off) if d == SWAP_MAX]
-    if len(near) != 1:
-        return None
-    got = near[0]
-    at = 0
-    for size in sizes:
-        if not t.piece_listed(got[at:at + size], len(sizes) > 1):
-            return None
-        at += size
-    for p, cell, ch in zip(pattern, probs, got):
-        if p != "?":
-            continue
-        cell = [float(x) for x in cell]
-        if len(cell) != len(t.AZ) or max(range(len(cell)), key=cell.__getitem__) != t.AZ.index(ch):
-            return None
-    return got
-
-
 #: argmax_word: the least probability the classifier gives its own letter in the one open cell where the
 #: VLM's reply reads another (that one under VLM_FLOOR).
 ARGMAX_TOP = 0.6
@@ -20405,309 +11938,6 @@ def argmax_word(reply, pattern, sizes, probs, enum=None):
     if got not in t.corpus_words() and got not in t.filed_words():
         return None
     return got
-
-
-#: paired_word: the least probability the classifier gives its own letter in every open cell of a name no
-#: list holds that the light's clue hints at.
-PAIRED_TOP = 0.95
-
-
-def paired_word(reply, pattern, sizes, probs, enum=None, clue=None):
-    """The classifier's own word for a light whose VLM `reply` it reads in every open cell of `pattern` but
-    one, where the VLM's letter there is under VLM_FLOOR (`probs`, one list of 26 a cell), the reply the
-    light's length and agreeing with every crossing, and the clue text `clue` settles it; else None.
-    Either both words are listed (each piece of `sizes`) and the clue's definition links the classifier's
-    word alone, proper names counted (trove_solution_ocr.definition_linked with names: ARGON over ARSON,
-    ETNA over ELNA, IRAN over PRAN); or neither is, and the classifier's word is a name unlisted_word
-    refused that the classifier spells itself in every cell, the crossings too (its likeliest letter each),
-    every open one at PAIRED_TOP+, the enumeration `enum` counts it and the clue names something past its
-    first word (a capitalised word: ANNAM in "S.E. Asia", OXTED for "John Bull", NITH in "New Hampshire",
-    DEVANT "Before French", RIGI "in Switzerland"); a listed word one letter off it (misread_word's, which
-    checked_answers then spares it: paired_name) refuses it no more than such names. 10-27 05:20Z, cached strip
-    replies on blank lights of 1,378 unplanned 1-2-short Times grids: 27 listed pairs one open letter
-    apart, each side right about half the time (DONG, YARE, KISS, CAMES, LIFEPEEDS); the definition alone
-    picks 3, each right, and none wrongly (BEDDED/WEDDED, SEEMS/SEEKS both linked: refused). 59 names
-    with an unlisted reply: 16 right by their clue; these 5 pass, 0 wrong. Refused so: a crossing the
-    classifier reads otherwise (RIPLE for RIFLE, YEATE, RARAT for RABAT, MUPTI), a clue with no name past
-    its first word (TONAO for TONDO, SKIPUACK for SKIPJACK), an open letter under PAIRED_TOP (RILDA at
-    0.85) (PAIRED_SHORT)."""
-    t = trove_solution_ocr
-    lines = (reply or "").strip().splitlines()
-    word = re.sub(r"[^A-Za-z]", "", lines[0]).upper() if lines else ""
-    n = len(pattern)
-    if not n or not clue or len(word) != n or len(probs) != n or "?" in lines[0]:
-        return None
-    if any(p != "?" and p != ch for p, ch in zip(pattern, word)):
-        return None
-    cells = [[float(x) for x in cell] for cell in probs]
-    if any(len(cell) != len(t.AZ) for cell in cells):
-        return None
-    top = [max(range(len(t.AZ)), key=cell.__getitem__) for cell in cells]
-    got = "".join(p if p != "?" else t.AZ[j] for p, j in zip(pattern, top))
-    off = [i for i in range(n) if got[i] != word[i]]
-    if len(off) != 1 or cells[off[0]][t.AZ.index(word[off[0]])] >= VLM_FLOOR:
-        return None
-    listed, mine = _pieces_listed(word, sizes), _pieces_listed(got, sizes)
-    if listed and mine:
-        if t.definition_linked(got, clue, names=True) and not t.definition_linked(word, clue, names=True):
-            return got
-        return None
-    if listed or mine or unlisted_word(got, pattern, probs, enum):
-        return None
-    parts = [int(x) for x in re.findall(r"\d+", enum or "")]
-    if not parts or sum(parts) != n or any(t.AZ[j] != ch for j, ch in zip(top, got)):
-        return None
-    if any(cells[i][top[i]] < PAIRED_TOP for i, p in enumerate(pattern) if p == "?"):
-        return None
-    toks = re.findall(r"[A-Za-z][A-Za-z'\-]*", clue)
-    if not any(re.match(r"[A-Z][a-z]", w) for w in toks[1:]):
-        return None
-    return got
-
-
-def _vlm_word(reply, pattern, sizes, probs, enum=None):
-    """vlm_word's word of `reply` but its swap_word mend."""
-    word = re.sub(r"[^A-Za-z?]", "", (reply or "").strip().splitlines()[0] if (reply or "").strip() else "").upper()
-    added = None
-    if len(word) != len(pattern) or "?" in word:
-        mended = mend_word(word, pattern)
-        if mended:
-            # The cells the mend filled (a letter the reply lacks, or its "?"): every other letter is the VLM's.
-            word, added = mended
-    if len(word) != len(pattern) or "?" in word:
-        return None
-    if any(p != "?" and p != ch for p, ch in zip(pattern, word)):
-        return None
-    opened = [i for i, p in enumerate(pattern) if p == "?"]
-    if len(opened) >= VLM_ALONE_OPEN and all(probs[i][trove_solution_ocr.AZ.index(word[i])] < VLM_ALONE_P for i in opened):
-        return None
-    low = [i for i, (p, ch) in enumerate(zip(probs, word)) if p[trove_solution_ocr.AZ.index(ch)] < VLM_FLOOR]
-    if added is not None and any(pattern[i] == "?" and i not in added for i in low):
-        # A mended word whose own open letter, as the VLM read it, the classifier reads under the floor:
-        # the VLM misread that cell too (OFFISH for "Like Jabberwocky thought", its O read U, UFFISH).
-        return None
-    if low and not floor_word(word, pattern, sizes, probs, low):
-        return None
-    # A listed word, or a name the classifier reads too (unlisted_word): a name the lexicons lack
-    # is also what both may misread together (BALINITY for SALINITY, 1973 print), so it stands
-    # only with no listed word one open letter off.
-    at = 0
-    for size in sizes:
-        if not trove_solution_ocr.piece_listed(word[at:at + size], len(sizes) > 1):
-            return word if unlisted_word(word, pattern, probs, enum) else None
-        at += size
-    return word
-
-
-def near_word(word, pattern):
-    """The VLM's `word` mended to its light: the one listed word (trove_solution_ocr.listed_of) of the
-    light's length, agreeing with every crossing letter of `pattern`, that is `word` with one letter
-    added or dropped, when `word` itself is one letter longer or shorter than the light and no listed
-    word (a misread word the VLM spells right, BASIS for "Permit hand to get through"'s PASS, is
-    no strip's); else None (mend_word, which also fills a reply's unread "?" squares). vlm_word judges
-    the mended word as any other (its classifier floor, the VLM alone, its listing), and refuses one
-    whose own letter, as the VLM read it, the classifier reads under the floor in an open cell. The VLM
-    reads a faint strip's squares one too many or few (CELEVEREST for CLEVEREST, CASCAS for CASCA,
-    ARSAC for BARSAC) and the word was thrown away for its length. 10-26, the cached replies on blank
-    lights of 908 unplanned 1-5-short Times grids: 16 mend to one word; vlm_word takes 10, each right
-    by its clue (BROOMSTICK, THREE-LEGGED RACE, AMIENS, EDWARD LEAR, ORFE), and refuses EONS, DUBUC
-    and OFFISH ("Like Jabberwocky thought": UFFISH, no list's). On 1,836 logged strip asks of lights
-    filed since, 5 mend: 4 right (ANTEBELLUM, GOALMOUTH, ENDED, PART-SONGS); vlm_word refuses the
-    fifth, EANES for ERNES, on the classifier's R."""
-    got = mend_word(word, pattern)
-    return got[0] if got else None
-
-
-#: mend_word: the most cells a VLM reply may leave "?" (unread) and be filled from the word list.
-MEND_GAPS = 2
-
-
-def mend_word(word, pattern):
-    """(near_word's word, the indexes of its cells the VLM gave no letter of) for the VLM's `word`
-    (upper case, "?" kept) on a light whose crossings give `pattern`, or None. Also a reply of the
-    light's length with 1 to MEND_GAPS cells "?" (the VLM saw a square it could not read: HOR?PIPE,
-    ?RFE) is filled to the one listed word agreeing with its letters and every crossing."""
-    n = len(pattern)
-    import numpy as np
-    gaps = [i for i, ch in enumerate(word) if ch == "?"]
-    if gaps:
-        if len(word) != n or len(gaps) > MEND_GAPS or not word.replace("?", "").isalpha():
-            return None
-        if any(p != "?" and ch != "?" and p != ch for p, ch in zip(pattern, word)):
-            return None
-        fixed = "".join(p if p != "?" else ch for p, ch in zip(pattern, word))
-        if "?" not in fixed:
-            return None
-    elif abs(len(word) - n) != 1 or not word.isalpha() or trove_solution_ocr.listed(word):
-        return None
-    else:
-        fixed = pattern
-    ws, arr = trove_solution_ocr.listed_of(n)
-    ok = np.ones(len(ws), bool)
-    for i, ch in enumerate(fixed):
-        if ch != "?":
-            ok &= arr[:, i] == trove_solution_ocr.AZ.index(ch)
-    longer, shorter = (word, None) if len(word) > n else (None, word) if len(word) < n else (None, None)
-    near = []
-    for i in np.nonzero(ok)[0]:
-        w = ws[i]
-        if gaps or (longer and any(longer[:j] + longer[j + 1:] == w for j in range(len(longer)))) \
-                or (shorter and any(w[:j] + w[j + 1:] == shorter for j in range(len(w)))):
-            near.append(w)
-        if len(near) > 1:
-            return None
-    if not near:
-        return None
-    w = near[0]
-    added = set(gaps) if gaps else {j for j in range(n) if shorter and w[:j] + w[j + 1:] == shorter}
-    return w, added
-
-
-#: floor_word: a listed VLM word the classifier reads under VLM_FLOOR in at most FLOOR_CELLS cells, each
-#: piece holding one the likeliest listed word its crossings leave (trove_solution_ocr.decoded) by
-#: FLOOR_MARGIN (log odds) over the next. 10-25: 650 Times puzzles stood 1-2 lights short after their
-#: VLM_UNLISTED reread; 176 of their lights had a VLM word thrown away under the floor alone, the right
-#: ones one faint letter off the classifier's (LATITUDINARIANS' L at 0.003, ANTIPODES' D at 0.005, the
-#: classifier's own pick by 2-50 log odds), the wrong ones not listed (ACCED, ULTRE) or another listed
-#: word the classifier likes better (HOSTER for its HOSIER, LIGHT for EIGHT). Of 67 so taken, 62 with one
-#: cell under fit their clues, every one; a second (CUBER for "Die content", both at 0.0) does not.
-FLOOR_CELLS = 1
-FLOOR_MARGIN = math.log(7)
-
-
-def floor_word(word, pattern, sizes, probs, low):
-    """Whether VLM word `word` stands though the classifier reads its cells `low` (indexes) under
-    VLM_FLOOR: at most FLOOR_CELLS of them, every piece of `sizes` a listed word, and each piece
-    holding one no surname alone (name_only) and decoded() the likeliest listed word agreeing with the
-    crossings `pattern` by FLOOR_MARGIN: the two readers name it."""
-    import numpy as np
-    if len(low) > FLOOR_CELLS:
-        return False
-    held = {i: ch for i, ch in enumerate(pattern) if ch != "?"}
-    cells = {i: np.asarray(p, float) for i, p in enumerate(probs)}
-    at = 0
-    for size in sizes:
-        span, piece = list(range(at, at + size)), word[at:at + size]
-        at += size
-        if not trove_solution_ocr.piece_listed(piece, len(sizes) > 1):
-            return False
-        if not any(i in span for i in low):
-            continue
-        if trove_solution_ocr.name_only(piece):
-            return False
-        top, margin = trove_solution_ocr.decoded(span, cells, {i: held[i] for i in span if i in held})
-        if top != piece or margin < FLOOR_MARGIN:
-            return False
-    return True
-
-
-def unlisted_word(word, pattern, probs, enum):
-    """Whether VLM word `word`, which no list holds, stands for its light (crossings
-    `pattern`, the classifier's `probs`). 10-25: 135 Times strips in 3 h of answer rereads
-    (1940s-50s names: PERSHORE, TAKORADI, LAETITIA) were asked, answered and thrown away for
-    want of a list holding the word. The classifier reads each letter at least VLM_UNLISTED_TOP likely, the light's
-    enumeration `enum` counts its letters (a linked light's "See 8" has none), and no listed
-    word, of the light or of a piece of its enumeration, differs from it in one letter no
-    crossing holds (rival_away; answers_only's misread_word drops such a word anyway), a
-    surname alone not counted (word_away). A piece of a phrase is so tried only when it is no word itself (piece_listed) and
-    longer than PIECE_SHORT: a listed piece is one letter off another as often as any listed word is,
-    which vlm_word takes outright, and nearly every string of 1-3 letters lies one off some word.
-    10-25: 12 Times phrase strips stood refused so after their rereads, the classifier reading every
-    letter at 0.74+ (FEMME DE CHAMBRE's DE, UN-ENGLISH's UN, ST SWITHINS DAY's ST, ARNOLD BAX's BAX, ECO-
-    LABELLING's ECO); 11 now stand, each right by its clue, and DEFINATE ARTICLE stays refused."""
-    parts = [int(x) for x in re.findall(r"\d+", enum or "")]
-    if not parts or sum(parts) != len(word):
-        return False
-    if any(p[trove_solution_ocr.AZ.index(ch)] < VLM_UNLISTED_TOP for p, ch in zip(probs, word)) \
-            and not agreed_word(word, probs):
-        return False
-    return not rival_away(word, pattern, enum, names=False)
-
-
-def rival_away(word, pattern, enum, names=True):
-    """Whether a listed word lies one open letter (no crossing of `pattern` holds it) off `word`, or off a
-    piece of its enumeration `enum` (not listed itself, longer than PIECE_SHORT): unlisted_word's refusal.
-    Without `names` such a word counts only when it is no surname alone (word_away): a name the VLM and the
-    classifier both spell one letter off another name (CORUNNA, CORINNA) is no misread of a word."""
-    held = {i: ch for i, ch in enumerate(pattern) if ch != "?"}
-    away = trove_solution_ocr.one_away if names else word_away
-    if away(word, list(range(len(word))), held):
-        return True
-    parts = [int(x) for x in re.findall(r"\d+", enum or "")]
-    at = 0
-    for size in (parts if len(parts) > 1 and sum(parts) == len(word) else ()):
-        span, piece = list(range(at, at + size)), word[at:at + size]
-        at += size
-        if size <= PIECE_SHORT or trove_solution_ocr.piece_listed(piece, True):
-            continue
-        if away(piece, span, held):
-            return True
-    return False
-
-
-def word_away(word, cells, held):
-    """trove_solution_ocr.one_away counting only a listed word that is no surname alone (not name_only: a
-    dictionary's, the lexicon's or a corpus answer): a listed word of `word`'s length agreeing with `held`
-    ({index: letter}) and one letter off it on `cells` held does not hold. cmudict spells ~60,000 surnames
-    and names, so nearly any name lies one letter off one of them. 10-27 05:00Z, cached strip replies on
-    blank lights of 1,378 unplanned 1-2-short Times grids: 136 names the VLM and the classifier spell alike
-    (every letter 0.7+, or each cell's likeliest) stood refused for a listed word one open letter off. The 28
-    whose every such word is a surname alone are each right by their clue (CORUNNA/CORINNA, CARNERA/CARRERA,
-    DEWET/DEWIT, SELIMA/SELINA, RIMMON/RIMSON, KEIGHLEY, HELSTON, SORDELLO, TULGEY); each of the 15 wrong
-    has a dictionary word there (TINEE/TINGE, FLAA/FLEA, JJMPOFF/JUMP, KYDE/HYDE, ELINT/FLINT) (NAME_RIVALS)."""
-    t = trove_solution_ocr
-    ws, arr = t.listed_of(len(word))
-    if not len(ws):
-        return False
-    import numpy as np
-    mine = np.array([t.AZ.index(ch) for ch in word], np.int8)
-    ok = np.ones(len(ws), bool)
-    diff = np.zeros(len(ws), np.int16)
-    for i, rc in enumerate(cells):
-        if rc in held:
-            ok &= arr[:, i] == mine[i]
-        else:
-            diff += arr[:, i] != mine[i]
-    return any(not t.name_only(ws[i]) for i in np.nonzero(ok & (diff == 1))[0])
-
-
-#: unlisted_word: the longest piece of a phrase not tried one letter off a listed word.
-PIECE_SHORT = 3
-
-#: agreed_word: the least probability the cell classifier may give a letter of an unlisted VLM word
-#: under VLM_UNLISTED_TOP, the classifier's own likeliest letter in every cell of it.
-AGREED_TOP = 0.4
-
-
-def agreed_word(word, probs):
-    """Whether the cell classifier's `probs` (one list of 26 a cell) read VLM word `word` as it stands,
-    each cell's likeliest letter its letter, at AGREED_TOP or more: the two readers spell the same name,
-    though not every letter at VLM_UNLISTED_TOP (unlisted_word's other checks stand). 10-26: of 666
-    Times puzzles 1-2 short with no unit planned, such names stood blank on one faint letter (PALGRAVE
-    for "Treasury man", its A at 0.58; BAYSWATER's A 0.48; TICHBORNE's B 0.54); on held-out lights of
-    the same prints whose classifier word fit the crossings but was wrong (SPINOEF, ELASHMAN, HOLET),
-    the VLM's plain strip read spelled it so none of 55 times (see CLUE_SHORT)."""
-    t = trove_solution_ocr
-    for p, ch in zip(probs, word):
-        q = [float(x) for x in p]
-        i = t.AZ.index(ch)
-        if q[i] < AGREED_TOP or max(q) > q[i]:
-            return False
-    return True
-
-
-def strip_prompt(prompt, sizes, pattern):
-    """SOLUTION_PROMPT's text `prompt` for a light of words of `sizes` letters whose crossings give
-    `pattern` (vlm_lights' ask; strip_near finds its cached reply by it)."""
-    shape = (f"one word of {len(pattern)} letters" if len(sizes) == 1 else
-             "words of " + ", ".join(map(str, sizes[:-1])) + f" and {sizes[-1]} letters, run together")
-    known = f" The letters already known, ? for the others: {pattern}." if set(pattern) != {"?"} else ""
-    return prompt.format(count=len(pattern), shape=shape, known=known)
-
-
-def clue_texts(entries):
-    """{light id: clue text} of a puzzle's `entries` (vlm_word's clue for defined_word)."""
-    return {entry_id(e): (e.get("clue") or {}).get("text") for e in entries if (e.get("clue") or {}).get("text")}
 
 
 def vlm_lights(answers, strips, grid, enums, asked=None, clues=None, paired=None, groups=None):
@@ -20764,143 +11994,6 @@ def vlm_lights(answers, strips, grid, enums, asked=None, clues=None, paired=None
         if paired is not None:
             paired.update(took)  # misread_word spares it: a fragment is no listed word one letter off
     return {**answers, **got}, got
-
-
-def linked_groups(entries):
-    """[(light ids in order, the group's enumeration, {light: held answer})] of each linked answer of
-    `entries` (a head entry's "group", two lights or more: "Anger (10)" 11-across, "See 11" 12-across)."""
-    held = {entry_id(e): re.sub(r"[^A-Z]", "", (e.get("solution") or "").upper())
-            for e in entries if (e.get("solution") or "").strip()}
-    out = []
-    for e in entries:
-        group = e.get("group") or ()
-        if len(group) >= 2:
-            out.append((list(group), (e.get("clue") or {}).get("enumeration"),
-                        {k: held[k] for k in group if k in held}))
-    return out
-
-
-def linked_fragment(reply, pattern, probs):
-    """The VLM `reply` as read for a light whose crossings give `pattern`, where its letters are as many
-    as the light's, agree with every crossing letter and each open one is at least VLM_FLOOR likely in its
-    cell by the classifier's `probs`; else None. No list test: linked_reads judges the whole group's. A reply a
-    letter long or short stands as the classifier's reading (its likeliest letter a cell) where that is the
-    reply with one letter dropped or added (linked_shifted: ALICEST for ALICE SIT BY THE FIRE's ALICESIT,
-    KINGSLOMONS, PORTOM for POOR TOM BOWLING's POORTOM)."""
-    lines = (reply or "").strip().splitlines()
-    word = re.sub(r"[^A-Za-z?]", "", lines[0]).upper() if lines else ""
-    if probs is None or len(probs) != len(pattern):
-        return None
-    if word and abs(len(word) - len(pattern)) == 1 and word.isalpha():
-        word = linked_shifted(word, probs) or word
-    if not word or len(word) != len(pattern) or "?" in word:
-        return None
-    if any(p != "?" and p != ch for p, ch in zip(pattern, word)):
-        return None
-    try:
-        if any(float(probs[i][trove_solution_ocr.AZ.index(ch)]) < VLM_FLOOR
-               for i, (p, ch) in enumerate(zip(pattern, word)) if p == "?"):
-            return None
-    except (IndexError, TypeError, ValueError):  # a cell with no 26 probabilities
-        return None
-    return word
-
-
-def linked_shifted(word, probs):
-    """The cell classifier's reading of a light (`probs`, 26 a cell: each cell's likeliest letter) where VLM reply
-    `word`, a letter longer or shorter than the light, is it with one letter added or dropped; else None.
-    linked_fragment's checks (crossings, VLM_FLOOR) and linked_reads' of the whole stand. 10-28 (r21), cached
-    replies on linked answers' lights of 1-2-short Times grids: 35 a letter or more off the light's length, the
-    VLM reading a faint square twice or not at all (MAIDSOFF for MAIDS OF ALL WORK's MAIDSOF, BELLEBOOK)."""
-    t = trove_solution_ocr
-    try:
-        read = "".join(t.AZ[max(range(26), key=lambda j: float(p[j]))] for p in probs)
-    except (IndexError, TypeError, ValueError):  # a cell with no 26 probabilities
-        return None
-    longer, shorter = (word, read) if len(word) > len(read) else (read, word)
-    if len(longer) != len(shorter) + 1:
-        return None
-    return read if any(longer[:j] + longer[j + 1:] == shorter for j in range(len(longer))) else None
-
-
-def linked_reads(groups, answers, refused, lts, letters=None):
-    """{light: word} for lights of linked answers whose VLM reply vlm_word refused (`refused`: {light:
-    (reply, pattern, probs)}): each reply as read (linked_fragment) stands where every other light of its
-    group (`groups`, linked_groups) holds an answer (`answers`, else the held file's) or such a reply too,
-    and the group's whole answer, its lights' words in order, splits by the group's enumeration into words
-    each listed (trove_solution_ocr.piece_listed; one listed word where it prints one count). A fragment
-    is no word (EXASP, ERATE; MUNICATED; OFHORRORS) so vlm_word's lists refused every one: 10-28 cached
-    replies on 1-2-short Times grids, 136 groups so whole, ~100 puzzles one or two lights short only
-    there (LINKED_ANSWER). A piece no list holds stands as a name both readers spell alike (linked_name:
-    OMNIUM GATHERUM, DIGGORY VENN, EBBW VALE, CAVALLERIA RUSTICANA; LINKED_NAME). `letters` ({cell:
-    letter}) gets each taken word's letters."""
-    t = trove_solution_ocr
-    took = {}
-    for ids, enum, held in groups:
-        if not any(k in refused and k not in answers for k in ids):
-            continue
-        words = []
-        frag = {}
-        # (crossing letter or "?", the classifier's 26 probabilities) of each cell of a fragment, in group
-        # order; None for a cell of a light whose answer was held or read.
-        cells = []
-        for k in ids:
-            w = answers.get(k) or took.get(k) or held.get(k)
-            if not w and k in refused:
-                w = linked_fragment(*refused[k])
-                if w:
-                    frag[k] = w
-                    cells += list(zip(refused[k][1], refused[k][2]))
-                    words.append(w)
-                    continue
-            if not w:
-                break
-            words.append(w)
-            cells += [None] * len(w)
-        else:
-            whole = "".join(words)
-            sizes = t.pieces_of(enum, len(whole))
-            at, ok = 0, True
-            for size in sizes:
-                if not t.piece_listed(whole[at:at + size], len(sizes) > 1) \
-                        and not linked_name(whole[at:at + size], cells[at:at + size], enum, len(whole)):
-                    ok = False
-                    break
-                at += size
-            if ok and frag:
-                took.update(frag)
-                if letters is not None:
-                    for k, w in frag.items():
-                        n, _, dr = k.partition("-")
-                        letters.update(zip(lts.get((int(n), dr), ()), w))
-    return took
-
-
-def linked_name(piece, cells, enum, total):
-    """Whether `piece`, a word of a linked answer's whole (`total` letters, enumeration `enum`) that no list
-    holds, stands as a name for linked_reads: unlisted_word's tests across the group's lights. The enumeration
-    counts the whole's letters; the piece is longer than PIECE_SHORT; the classifier (`cells`: a cell's
-    (crossing letter or "?", 26 probabilities) where a VLM fragment lies, None where a held or read answer does)
-    reads every fragment letter of it at VLM_UNLISTED_TOP, or as its likeliest (agreed_word); and no listed word,
-    a surname too (one_away: KELYIN for "A famous name in science", KELVIN), lies one letter off it on a cell no
-    fragment's crossing holds (a held answer's cells count open). 10-28 (r21), cached replies on 1-2-short Times
-    grids: 67 linked groups stood refused for an unlisted piece; the right ones names both readers spell (OMNIUM
-    GATHERUM, DIGGORY VENN, HAYLING ISLAND, GRAND MARNIER), the wrong ones a word one letter off (THRBUGH,
-    KELYIN, APPLINTMENT, ANADEMICIAN, DIPLOHATS, SARIENCE) or a fragment the classifier reads otherwise."""
-    parts = [int(x) for x in re.findall(r"\d+", enum or "")]
-    if not parts or sum(parts) != total or len(piece) <= PIECE_SHORT or not piece.isalpha() \
-            or len(cells) != len(piece):
-        return False
-    t = trove_solution_ocr
-    read = [(ch, c[1]) for ch, c in zip(piece, cells) if c is not None]
-    try:
-        if read and any(float(p[t.AZ.index(ch)]) < VLM_UNLISTED_TOP for ch, p in read) \
-                and not agreed_word("".join(ch for ch, _ in read), [p for _, p in read]):
-            return False
-    except (IndexError, TypeError, ValueError):  # a cell with no 26 probabilities
-        return False
-    held = {i: c[0] for i, c in enumerate(cells) if c is not None and c[0] != "?"}
-    return not t.one_away(piece, list(range(len(piece))), held)
 
 
 def paired_name(word, reply, pattern, sizes, probs, enum=None, clue=None):
@@ -20977,87 +12070,6 @@ def uncrossed(answers, grid, enums=None, probs=None, rivals=None, seen=None):
     return out
 
 
-def unsure_lone(answers, near):
-    """The lights of `near` (uncrossed's: an answer of `answers` a listed word lies one lone letter off) left out
-    of a grid the classifier has no reading of (cell_probs None: no framing's blocks sure, a 1970s-80s heavy or
-    grey print): each but a corpus answer. Every other uncrossed answer stands, as on a classified grid. Before
-    10-27 every uncrossed answer went: 223 Times held 6+ short so (8417cfb08f3a9706 and since), their grids'
-    readings 2,837 lights, 907 kept. On the cached readings of such grids of puzzles filed since, the crossed
-    answers all right: 2,527 of 2,559 plain uncrossed answers right (the 32 another light's length, a cached
-    grid not the held one's), and of the near ones 2,212 of 2,228 corpus answers (the 16 whole other words, none
-    a letter off), 144 of 152 filed-only words and 0 of 27 unlisted (HEELTADS, BAGAN, DULLOVER: misreads)."""
-    corpus = trove_solution_ocr.corpus_words()
-    return {k for k in near if re.sub(r"[^A-Z]", "", answers[k].upper()) not in corpus}
-
-
-def lone_cells(k, lts, on, answers):
-    """[(index, cell, letter)] of light `k`'s answer in `answers` where no other answer holds the
-    cell, whether another light crosses there unanswered or none does: letters checked by nothing
-    (uncrossed)."""
-    return [(i, rc, ch) for i, (rc, ch) in enumerate(zip(lts.get(_light_key(k), ()), answers[k].upper()))
-            if len(on[rc]) == 1 or any(o not in answers for o in on[rc] if o != k)]
-
-
-#: A lone letter the classifier reads another letter over at this or more, that letter making a
-#: listed word, is a misread (misread_rival). On 373 suspects of the Times answers filed 10-18..25
-#: (a lone cell, a listed word one letter off there), .5 named 27: 24 misreads by their clues
-#: (LOUCHING for TOUCHING, REMOTED for REMOTER, TOBAGI, ARELARD, MUCKLE for BUCKLE...), 3 right
-#: (BUFF, DUMAS, CESSION); the plain UNLISTED_TOP bar on the filed letter took ~5 misreads in 40.
-RIVAL_P = 0.5
-
-
-def misread_rival(word, lone, probs):
-    """The listed word answer `word` turns into where the classifier's `probs` read one of its `lone`
-    letters [(index, cell, letter)] (lone_cells) as another at RIVAL_P and over its own, or None:
-    8,564's BATES for PATES, its B read .035 and R over it (RATES)."""
-    t = trove_solution_ocr
-    w = word.upper()
-    for i, rc, ch in lone:
-        p = probs.get(rc)
-        if p is None or ch not in t.AZ:
-            continue
-        own = float(p[t.AZ.index(ch)])
-        for j in sorted(range(26), key=lambda j: -float(p[j])):
-            if float(p[j]) < RIVAL_P or float(p[j]) <= own:
-                break
-            rival = w[:i] + t.AZ[j] + w[i + 1:]
-            if t.AZ[j] != ch and t.listed(rival):
-                return rival
-    return joint_rival(w, lone, probs)
-
-
-def joint_rival(word, lone, probs):
-    """The listed word `word` (capitals) turns into where the classifier reads two or more of its `lone` letters as
-    others at RIVAL_P and over their own, those letters all changed together, or None: no letter alone makes a word
-    (times-4050's SINHA, 23-down "Naturally this is lighting up time": its I, H and A uncrossed, read U, U, P at
-    1.0, .99 and 1.0 for SUNUP). Of the cells' letters over RIVAL_P the likeliest listed word, by the classifier's
-    log likelihood."""
-    t = trove_solution_ocr
-    options = []
-    for i, rc, ch in lone:
-        p = probs.get(rc)
-        if p is None or ch not in t.AZ:
-            continue
-        own = float(p[t.AZ.index(ch)])
-        options.append((i, [(t.AZ[j], float(p[j])) for j in range(26)
-                            if t.AZ[j] != ch and float(p[j]) >= RIVAL_P and float(p[j]) > own]))
-    options = [(i, o) for i, o in options if o]
-    if len(options) < 2:
-        return None
-    best, best_p = None, 0.0
-    for picks in itertools.product(*[[None, *o] for _, o in options]):
-        chosen = [(i, c) for (i, _), c in zip(options, picks) if c]
-        if len(chosen) < 2:
-            continue
-        rival = list(word)
-        for i, (letter, _) in chosen:
-            rival[i] = letter
-        rival, odds = "".join(rival), math.prod(q for _, (_, q) in chosen)
-        if odds > best_p and t.listed(rival):
-            best, best_p = rival, odds
-    return best
-
-
 def rival_stands(word, rival, enum=None):
     """Whether the listed word `rival` that misread_rival reads answer `word` as is filed in its place,
     not a blank: `word` is no answer of the corpus, and `rival` is one, or a word (worded, by `enum`)
@@ -21071,52 +12083,6 @@ def rival_stands(word, rival, enum=None):
     if rival.upper() in corpus:
         return True
     return worded(rival, enum) and not worded(word, enum)
-
-
-#: vlm_stands: the least probability the cell classifier gives the VLM's own letter where it reads the rival's.
-VLM_RIVAL_OWN = 0.2
-
-
-def vlm_stands(word, rival, own, clue=None):
-    """Whether a VLM word `word` (vlm_word took it off its strip) that misread_rival reads as listed word `rival`
-    on a letter nothing checks (uncrossed, held_blank_unchecked) stands as the VLM read it, not left blank: the
-    classifier gives the VLM's letter `own` VLM_RIVAL_OWN or more (torn, not sure of its rival), `word` is a corpus
-    answer or another puzzle's filed one (trove_solution_ocr.filed_words), and `rival` no corpus answer, or the
-    clue text `clue` favours `word`: its definition linked (definition_linked) or its wordplay spelling it
-    (clue_spells), the rival's not. 10-27, cached strip replies of 1,829 unplanned 1-5-short Times: of 30 VLM
-    words the checks so dropped, 19 right by their clues, 11 wrong (BALMS for PALMS, BRUNELLO, PUFFER for BUFFER,
-    TESS for LESS, NAILBAGS, TANYARD for LANYARD...), each its letter at .137 or under; their rival's probability
-    tells nothing (MANGO's .956, right; TANYARD's .549). This takes 13, all right (OBI, FIRING, OPEN, COSTERS, MUM,
-    INTERJECT, ODDS, KIND, GARTER, ROOM, RETREAD, AMBIT, EASED); on 1,500 whole held Times grids the corpus and
-    clue tests alone keep 3.2% of a lone letter's listed misreads over the filed answer (VLM_RIVALED)."""
-    t = trove_solution_ocr
-    w, r = (word or "").upper(), (rival or "").upper()
-    if not w or not r or own is None or float(own) < VLM_RIVAL_OWN:
-        return False
-    if w not in t.corpus_words() and w not in t.filed_words():
-        return False
-    if r not in t.corpus_words():
-        return True
-    if not clue:
-        return False
-    return bool((t.definition_linked(w, clue, names=True) and not t.definition_linked(r, clue, names=True))
-                or (t.clue_spells(w, clue) and not t.clue_spells(r, clue)))
-
-
-def rival_own(word, rival, cells, probs):
-    """The classifier's probability (`probs` {cell: 26}) of `word`'s own letter at the one cell of `cells` (its
-    light's, in order) where listed word `rival` differs from it, or None."""
-    w, r = (word or "").upper(), (rival or "").upper()
-    diff = [i for i in range(min(len(w), len(r), len(cells))) if w[i] != r[i]]
-    if len(diff) != 1 or len(w) != len(r) or not probs or w[diff[0]] not in trove_solution_ocr.AZ:
-        return None
-    p = probs.get(cells[diff[0]]) if isinstance(probs, dict) else (probs[diff[0]] if diff[0] < len(probs) else None)
-    if p is None:
-        return None
-    try:
-        return float(p[trove_solution_ocr.AZ.index(w[diff[0]])])
-    except (IndexError, TypeError, ValueError):
-        return None
 
 
 def answers_only(d, found, hit, solutions, ask_vlm=True, crossed=True):
@@ -21164,12 +12130,6 @@ def _answers_only_routed(d, found, hit, solutions, ask_vlm=True, crossed=True):
 #: or two better?": EAGLE) and BRR ("Save pressure": BAR), its A's read as R; the 8 that read 0.90-1.0 gave
 #: only answers right by their clues (times-17131 at 0.81 too, left out with it).
 COPY_SURE = 0.85
-
-
-def _left_blank(puzzle, had):
-    """The lights answers_only's `puzzle` (its held file's entries, the reading's answers) leaves blank
-    that its held file leaves blank too (not in `had`, the held file's answered lights)."""
-    return sum(1 for e in puzzle["entries"] if not e.get("solution") and entry_id(e) not in had)
 
 
 def _answers_only(d, found, hit, solutions, ask_vlm=True, crossed=True):
@@ -21485,26 +12445,6 @@ def rejudged(entries, answers, info, asked, strips, grid, enums, crop, crossed=T
     return {**answers, **took}, info
 
 
-def prepped_strip(png):
-    """Base64 PNG `png`, a light's strip, prepared for a fresh ask (PREPPED_STRIPS): gray, doubled in size
-    (Lanczos), stretched between its 2nd and 98th percentiles (faint prints use a sliver of the range), then a
-    mild unsharp mask. The same cells in the same order: the classifier's probabilities for the strip stand."""
-    import base64
-    import io
-    import numpy as np
-    from PIL import Image, ImageFilter
-    img = Image.open(io.BytesIO(base64.b64decode(png))).convert("L")
-    img = img.resize((img.width * 2, img.height * 2), Image.LANCZOS)
-    a = np.asarray(img, dtype=np.float32)
-    lo, hi = np.percentile(a, (2, 98))
-    if hi - lo >= 8:
-        a = np.clip((a - lo) * (255.0 / (hi - lo)), 0, 255)
-    img = Image.fromarray(a.astype(np.uint8)).filter(ImageFilter.UnsharpMask(radius=2, percent=80, threshold=2))
-    out = io.BytesIO()
-    img.save(out, format="PNG")
-    return base64.b64encode(out.getvalue()).decode("ascii")
-
-
 def late_strips(entries, answers, info, strips, grid, enums, crop, crossed=True, every=False, blog=False, read=None,
                 apart=(), prep=None, replied=None):
     """(answers, info) of answers_only's checked reading `answers` of a held puzzle's `entries` with
@@ -21605,97 +12545,6 @@ def late_strips(entries, answers, info, strips, grid, enums, crop, crossed=True,
     return {**answers, **took}, info
 
 
-def agreed_held(reply, word, pattern, sizes, probs, crossing):
-    """`word`, the grid reading's answer for a light that misread_word dropped (no listed word, one letter
-    off one), where the VLM's plain strip read `reply` of the light spells it letter for letter: two readers
-    agree on a word the lists lack (a name, an old form: ARCHIMAGO, LATINISTS, CARIBS, NESSUS, PENDINE); else
-    None. It is the light's length, agrees with every crossing letter of `pattern`, each piece of a phrase
-    (`sizes`) is a listed word, the classifier's likeliest letter (`probs`, one list of 26 a cell) is its letter
-    in every open cell (so no listed word one open letter off is the one the classifier prefers), and no listed
-    word one letter off it on a crossed cell is so with the crossing's answer (`crossing` {index: (word, its
-    index there)}) a corpus answer by the same letter: a held crossing's misread the VLM was told (BOPED on
-    BUSK's B, the corpus's DUSK: DOPED). 10-26, cached late-strip replies on Times lights misread_word dropped
-    (MISREAD_STRIPS): 18 spelled the reading's word; the phrase rule refuses BEAGREEN (PEA-GREEN, 3-5) and the
-    crossing rule BOPED; of the 16 left, 15 are right by their clues (EARRI doubtful) (AGREED_HELD)."""
-    t = trove_solution_ocr
-    w = (word or "").upper()
-    if not w or reply_word(reply) != w or len(w) != len(pattern) or not w.isalpha():
-        return None
-    if any(p != "?" and p != ch for p, ch in zip(pattern, w)):
-        return None
-    if len(sizes) > 1 and not _pieces_listed(w, sizes):
-        return None
-    if len(probs) != len(w):
-        return None
-    for i, (p, ch) in enumerate(zip(pattern, w)):
-        if p == "?" and int(max(range(26), key=lambda j: float(probs[i][j]))) != t.AZ.index(ch):
-            return None
-    corpus = t.corpus_words()
-    for i, x in t.one_change(w):
-        if i in crossing:
-            cw, j = crossing[i]
-            if (cw[:j] + x[i] + cw[j + 1:]).upper() in corpus:
-                return None
-    return w
-
-
-def read_agreed(reply, reads, cells, held):
-    """The word of the VLM's `reply` to a light's strip (asked with no clue, no known letter, no candidate) when it is
-    exactly one of the recogniser's own whole reads of that light (`reads`, trove_solution_ocr.strip_reads) and agrees
-    with every letter `held` ({cell: letter}: the accepted and held answers) gives the light's `cells`; else None. Two
-    readers of the picture name the word, so no list is asked: a name or a phrase no list holds stands. 12-11, 40 asks of
-    the strip of a Telegraph, FT, Independent or Times light (20 left blank by the grid's reading, 20 known lights
-    hidden): the VLM's word was a whole read agreeing with the crossings in 32, right by its clue or the held answer
-    every time; the 8 it spelled otherwise (SYLPHIDE for SHALIMAR, DOE for DBE, NOTHAVETINONE, BASICUE) were none."""
-    w = reply_word(reply)
-    if not w or "?" in w or w not in set(reads or ()) or len(w) != len(cells):
-        return None
-    return w if all(held.get(rc, ch) == ch for rc, ch in zip(cells, w)) else None
-
-
-def agreed_lights(known, strips, grid, enums):
-    """{light: word} of the lights of `strips` ({"12-across": {"png", "reads"}}, read_framed's "readStrips": a grid read
-    with no classifier probabilities, 1 to STRIP_MAX lights left) whose strip the VLM reads as one of the light's
-    whole reads agreeing with the crossings (read_agreed), each asked once with no clue and no known letters
-    (strip_prompt: the shape alone), the letters of `known` ({light: word}: held and read answers) and of the words taken
-    so far the crossings. An ask the spool or the server did not answer leaves its light blank (the read ends deferred
-    and runs again once the drainer has answered). The lights asked are in the second result."""
-    import base64
-    import io
-    from PIL import Image
-    lts = trove_solution_ocr.lights(grid)
-    held = {}
-    for lid, w in known.items():
-        for rc, ch in zip(lts.get(_light_key(lid), ()), w):
-            held[rc] = ch
-    prompt = SOLUTION_PROMPT.read_text()
-    got, asked = {}, []
-    for lid, strip in sorted(strips.items()):
-        key = _light_key(lid)
-        cells = lts.get(key)
-        if not cells or not strip.get("reads"):
-            continue
-        sizes = trove_solution_ocr.pieces_of(enums.get(key), len(cells))
-        try:
-            with vlm.because("solution:" + lid):
-                reply = vlm.ask(Image.open(io.BytesIO(base64.b64decode(strip["png"]))),
-                                strip_prompt(prompt, sizes, "?" * len(cells)), max_tokens=40)
-        except RuntimeError:  # spooled, or the server is down: asked again when the read runs again
-            continue
-        asked.append(lid)
-        word = read_agreed(reply, strip["reads"], cells, held)
-        if word:
-            got[lid] = word
-            held.update(zip(cells, word))
-    return got, asked
-
-
-def held_agreed(info):
-    """The lights of reading stats `info` that checked_answers' misread_word spares: agreed_held's
-    ("agreedHeld"), vlm_named's ("vlmNamed") and agreed_lights' ("readAgreed") words, two readers' alike."""
-    return set(info.get("agreedHeld") or ()) | set(info.get("vlmNamed") or ()) | set(info.get("readAgreed") or ())
-
-
 def vlm_named(by, known, grid, enums):
     """The lights of VLM words `by` ({light: word}, vlm_word's: the VLM's strip read and the classifier both
     spell a name no list holds, unlisted_word) that checked_answers' misread_word would drop, kept: every
@@ -21761,40 +12610,6 @@ CANDIDATE_SLACK = 2
 #: others read so, every one right by its clue, had one at most (HISPANIC's S 0.07, CANADA's A 0.35); on
 #: 422 held-out lights of the same grids the clue read was the held answer every time.
 CLUE_WEAK, CLUE_WEAK_CELLS = 0.5, 1
-
-
-def reply_word(reply):
-    """The letters (A-Z and ?) of the first line of a VLM reply, in capitals."""
-    lines = (reply or "").strip().splitlines()
-    return re.sub(r"[^A-Z?]", "", lines[0].upper()) if lines else ""
-
-
-def candidate_pick(free, reply, offered, cells, probs, held, enum):
-    """The word candidate_reads takes for a light, or None: the VLM's `reply` to its ask (the strip,
-    the clue and the `offered` candidates) is one of them and is the word its plain strip read `free`
-    (vlm_lights' ask, which offers no word) spells letter for letter; each piece of it is a word
-    (piece_listed, and no name only cmudict lists), and the classifier's `probs` read none of its
-    letters no taken crossing in `held` holds as another letter at trove_solution_ocr.CLUE_SURE.
-    10-25, held out on 370 known lights of 1930s-90s Times grids left with 2+ candidates: the pick alone
-    was the held word 291 times, another 72 (ONWARD read INWARD, ADIT EDIT, REGIMENT EFFERENT, STEAL
-    STEAM); the two asks agreeing (133), every one was but 4, each right by its clue and the held file
-    wrong (SWAY for AWAY, REBATE, SNIPE, OAFS); past these checks 116 stand (31%), none wrong."""
-    t = trove_solution_ocr
-    word = reply_word(reply)
-    if word not in offered or reply_word(free) != word:
-        return None
-    sizes = t.pieces_of(enum, len(cells))
-    at = 0
-    for size in sizes:
-        piece = word[at:at + size]
-        at += size
-        if not t.piece_listed(piece, len(sizes) > 1) or t.name_only(piece):
-            return None
-    for rc, ch in zip(cells, word):
-        p = probs[rc]
-        if rc not in held and float(p.max()) >= t.CLUE_SURE and int(p.argmax()) != t.AZ.index(ch):
-            return None
-    return word
 
 
 def candidate_reads(entries, answers, info, grid, enums, crop, crossed=True, every=False, blog=False, ask=True):
@@ -22105,25 +12920,6 @@ def wordplay_reads(entries, answers, info, grid, enums, crop, crossed=True, ever
     return {**answers, **took}, info
 
 
-#: solutions.model of a Times file whose blank lights clue_solved_reads filled: the answers are our solve
-#: of the clue, not the paper's print (provenance "model"; the paper's own in solutions.printed).
-CLUE_SOLVER = puzzle_schema.CLUE_SOLVER
-
-
-def model_solved(held):
-    """Whether held file `held` carries a model's solve (solutions.model): its answers are ours until the paper's print says
-    them, so a whole set of answers is no reason to leave the printed solution unread or its words unapplied."""
-    return "model" in provenance.solution_detail(held or {})
-
-
-def clue_solvable(held):
-    """Whether held file `held` may take clue_solved_reads' words: a file of this tool with no
-    solution detail but ours (no blog's write-up, whose answers stand as printed, and no other solve)."""
-    detail = provenance.solution_detail(held)
-    return ((held.get("source") or {}).get("acquiredBy") == TOOL
-            and (not detail or detail.get("model") == CLUE_SOLVER))
-
-
 def one_blank_word(pattern, enum, clue):
     """The word for the only blank light of a puzzle, crossings `pattern` (? open), count `enum`, clue text `clue`:
     the one word of the dictionary and past answers that fits (trove_solution_ocr.one_fit, at least half its letters
@@ -22144,23 +12940,6 @@ def fit_backed(word, clue, pattern, enum):
     SCORPION), 62 of them not backed so; r47's 0 wrong in 5,824 hid only answers the lexicon held."""
     t = trove_solution_ocr
     return bool(clue) and bool(t.definition_linked(word, clue) or wordplay_fit(clue, pattern, enum) == word)
-
-
-def our_lights(held):
-    """The entry ids of held file `held` that are our own clue solve's (solutions.model CLUE_SOLVER): every answered
-    light outside solutions.printed and solutions.hand; set() for a file no solver filled."""
-    sol = held.get("solutions") or {}
-    if sol.get("model") != CLUE_SOLVER:
-        return set()
-    firm = set(sol.get("printed") or ()) | set(sol.get("hand") or ())
-    return {entry_id(e) for e in held.get("entries") or [] if e.get("solution") and entry_id(e) not in firm}
-
-
-def unsupported_cells(lts, cells, firm):
-    """The cells of light `cells` that another light crosses (`lts`: {key: cells}) where no letter of `firm`
-    ({cell: letter} of the print's own answers) stands: its crossing is blank or our own solve's."""
-    crossing = collections.Counter(rc for other in lts.values() for rc in other)
-    return [rc for rc in cells if crossing[rc] > 1 and rc not in firm]
 
 
 def clue_solved_reads(entries, answers, info, grid, enums, crop, crossed=True, every=False, puzzle_id=None, ours=(),
@@ -22270,189 +13049,11 @@ def clue_solved_reads(entries, answers, info, grid, enums, crop, crossed=True, e
     return {**answers, **took}, info
 
 
-def unprinted(old, puzzle):
-    """`puzzle` (a reading) without the answers of the lights held file `old` lists in solutions.printed: the print was read
-    for them already, and a second reading of it does not replace the first's word."""
-    done = set((old.get("solutions") or {}).get("printed") or ())
-    if not done:
-        return puzzle
-    puzzle = copy.deepcopy(puzzle)
-    for e in puzzle["entries"]:
-        if entry_id(e) in done:
-            e["solution"] = None
-    return puzzle
-
-
-def unconflicted(old, puzzle):
-    """`puzzle` (a reading of the paper's grid) for model-solved file `old` that holds every answer, without each word that
-    differs from ours and crosses, on another letter, an answer of ours this reading did not itself read (a word left out
-    leaves its light unread for the rest, so the check repeats until none is). A check never leaves a light blank that was
-    answered: both lights stay as held for this read (nothing is graded or marked printed for them); where the reading read
-    both lights, it wins as ever."""
-    held = {entry_id(e): e for e in old["entries"]}
-    read = {entry_id(e): e["solution"] for e in puzzle["entries"] if e.get("solution") and entry_id(e) in held}
-    left = set()
-    while True:
-        unread = {}
-        for lid, e in held.items():
-            if lid not in read and e.get("solution"):
-                unread.update(zip(entry_cells(e), e["solution"]))
-        more = {lid for lid, w in read.items()
-                if w != held[lid]["solution"] and any(unread.get(rc, ch) != ch for rc, ch in zip(entry_cells(held[lid]), w))}
-        if not more:
-            break
-        left |= more
-        read = {lid: w for lid, w in read.items() if lid not in more}
-    if not left:
-        return puzzle
-    puzzle = copy.deepcopy(puzzle)
-    for e in puzzle["entries"]:
-        if entry_id(e) in left:
-            e["solution"] = None
-    return puzzle
-
-
-def settle_printed(old, before, guessed, changed, ours):
-    """After merge_answers took a reading of the paper's grid into model-solved file `old` (`before` its copy then, `guessed`
-    provenance.model_answers(before), `changed` the merge's changes): each of our guesses the print replaced is graded through
-    fetch_puzzle.grade_model_fill (the miss recorded, its annotation dropped for redo), the one grader every key's arrival
-    uses; and when every light is now the print's (solutions.printed lists them all) the model's detail goes, the origin
-    published (provenance.drop_solution_detail: stamp keeps previousOrigin "model"). A light in `ours` (words this tool
-    solved) is never the print's: nothing is graded or dropped then."""
-    if any(k in ours for k in changed):
-        return
-    miss = {k: guessed[k] for k, now in changed.items() if now and guessed.get(k) and guessed[k] != now}
-    if miss:
-        from fetch_puzzle import grade_model_fill
-        grade_model_fill(old, miss, held=before)
-    printed = provenance.printed_answers(old)
-    if "model" in provenance.solution_detail(old) and all(e.get("solution") and entry_id(e) in printed for e in old["entries"]):
-        old["solutions"] = provenance.drop_solution_detail(old)["solutions"]
-
-
-def sync_printed(old, changed):
-    """Keep a model-solved held file's solutions.printed (and the count its `check` states) true after
-    merge_answers took a reading of the paper's grid into it: a light the reading answers is the print's,
-    one it dropped is nobody's. mark_clue_solved then takes our own lights back out."""
-    sol = old.get("solutions") or {}
-    if "model" not in provenance.solution_detail(old) or not changed:
-        return
-    printed = dict(sol.get("printed") or {})
-    for lid, now in changed.items():
-        if now:
-            printed[lid] = now
-        else:
-            printed.pop(lid, None)
-    _set_printed(sol, printed)
-
-
-def _set_printed(sol, printed):
-    if printed:
-        sol["printed"] = printed
-    else:
-        sol.pop("printed", None)
-    if isinstance(sol.get("check"), str):
-        sol["check"] = provenance.PRINTED_COUNT.sub(f"agrees with the {len(printed)} answers the paper printed",
-                                                    sol["check"])
-
-
-#: The tag PRINTED_FIT's fills carry: solutions.check ends "; printed-crossing fills: 5-down, 7-across". Those lights
-#: stand on print's own crossings alone, so clear_weak_fills leaves them, whatever else crosses their cells.
-FIT_TAG = "; printed-crossing fills: "
-
-
-def fit_lights(sol):
-    """The light ids solutions detail `sol` tags as PRINTED_FIT's fills (FIT_TAG); set() where none."""
-    check = sol.get("check") if isinstance(sol, dict) else None
-    if not isinstance(check, str) or FIT_TAG not in check:
-        return set()
-    return {x.strip() for x in check.rsplit(FIT_TAG, 1)[1].split(",") if x.strip()}
-
-
-def set_fit_lights(sol, lids):
-    """Tag solutions detail `sol` with PRINTED_FIT's fills `lids` (FIT_TAG; none: no tag), in its check text."""
-    check = sol.get("check")
-    if not isinstance(check, str):
-        return
-    check = check.split(FIT_TAG, 1)[0]
-    sol["check"] = check + FIT_TAG + ", ".join(sorted(lids)) if lids else check
-
-
-def clue_solved_for(old, puzzle, verdict):
-    """Reading `puzzle` as merge_answers may take it into held file `old`: clue_solved_reads' words
-    (verdict solution.clueSolved) left out where `old` is not clue_solvable (a blog's file, another solve's)."""
-    sol = verdict.get("solution") if isinstance(verdict.get("solution"), dict) else {}
-    ours = sol.get("clueSolved")
-    if not ours or old is None or clue_solvable(old):
-        return puzzle
-    puzzle = copy.deepcopy(puzzle)
-    for e in puzzle["entries"]:
-        if entry_id(e) in ours:
-            e["solution"] = None
-    return puzzle
-
-
-def clue_solved_lights(verdict):
-    """The light ids of `verdict`'s solution.clueSolved: words clue_solved_reads solved here, never the print's."""
-    sol = verdict.get("solution")
-    return set((sol.get("clueSolved") if isinstance(sol, dict) else None) or ())
-
-
-def mark_clue_solved(old, verdict, answered):
-    """Record in held file `old` (merged in place by merge_answers, `answered` its changes) which of
-    its answers are clue_solved_reads' (verdict solution.clueSolved), never the paper's: solutions
-    model CLUE_SOLVER, the date, a check, and the paper's own answers in solutions.printed (provenance:
-    every other answer is ours; the site badges the puzzle "unverified answers"). A file another solve
-    or a blog keyed (clue_solvable false) takes none of ours (clue_solved_for leaves them out of the
-    merge; any that got in go blank again)."""
-    ours = {k: w for k, w in ((verdict.get("solution") or {}).get("clueSolved") or {}).items()
-            if answered.get(k) == w}
-    if not ours:
-        return
-    if not clue_solvable(old):
-        for e in old["entries"]:
-            if entry_id(e) in ours:
-                e["solution"] = None
-                answered.pop(entry_id(e), None)
-        return
-    sol = old.setdefault("solutions", {})
-    if sol.get("model") != CLUE_SOLVER:
-        sol.update({"model": CLUE_SOLVER, "date": datetime.date.today().isoformat(),
-                    "check": f"{len(old['entries'])} entries; each light the paper's grid did not give solved "
-                             f"here from its clue's wordplay (an anagram or hidden word, the one listed word "
-                             f"fitting every crossing) and its definition (WordNet), as the answer another "
-                             f"puzzle gave the same clue, or as the one past answer "
-                             f"its crossings left that the printed letters allow, agrees with the 0 "
-                             f"answers the paper printed"})
-        printed = {entry_id(e): e["solution"] for e in old["entries"] if e.get("solution") and entry_id(e) not in ours}
-    else:
-        printed = {k: w for k, w in (sol.get("printed") or {}).items() if k not in ours}
-    _set_printed(sol, printed)
-    set_fit_lights(sol, (fit_lights(sol) | set((verdict.get("solution") or {}).get("fitFills") or ())) & our_lights(old))
-    verdict["clueSolved"] = sorted(ours)
-
-
 #: held_recrossed: the most held crossings one VLM word may re-read (WELL-PLACED over TEASE, NATO, ROPY).
 CLASH_CROSSINGS = 3
 #: clash_reads: the most lights a grid may have left for a VLM read against held crossings that the classifier
 #: reads its way (classed_clash) to be taken; the clue-constrained read's check stands for CANDIDATE_SLACK only.
 CLASH_WIDE_LEFT = 5
-
-
-def classed_clash(word, pattern, p):
-    """Whether the cell classifier's likeliest letter (`p`, 26 probabilities a cell of the light) is VLM word
-    `word`'s on every cell `pattern` leaves open ("?": no crossing letter, or a held crossing's it clashes with).
-    10-27 (r33): of 1,045 cached VLM replies on Times lights left blank that clash with a held crossing, 23 listed,
-    no misread, read so by the classifier; every one right by its clue (MIRANDA over SAN for SAD, NOGOAREAS over
-    DONNE for DONNA, SUDANESE over ADOS for ADDS), the held letter the misread."""
-    if len(p) != len(word) or len(pattern) != len(word):
-        return False
-    t = trove_solution_ocr
-    try:
-        return all(t.AZ[max(range(26), key=lambda j: float(p[i][j]))] == ch
-                   for i, (q, ch) in enumerate(zip(pattern, word)) if q == "?")
-    except (TypeError, IndexError, ValueError):
-        return False
 
 
 def held_recrossed(word, key, lts, known, held, probs, enums, cell_p=None, wide=False):
@@ -22676,51 +13277,6 @@ def crop_cap_tick():
                   file=sys.stderr)
 
 
-def lone_answers(answers, grid, info, spared=()):
-    """(answers, info) of a solution grid's reading `answers` ({"12-across": word}) without the answers nothing
-    corroborates, when no second reader vouches for the reading's letters. Two things can be wrong with a read, and
-    each leaves a lone answer unchecked:
-    - the picture is not the puzzle's grid: a reading of blocks under trove_solution_ocr.SURE_BLOCKS that no heavy print's
-      every block found (info "heavy": the classifier read its cells) vouches for keeps only a light bounded_light passed,
-      which a word of another puzzle's grid can by one chance fit (sundaytel-29, 1961: STOCKING off the 1977-02-13 page,
-      blocks 0.858, 8 of the puzzle's 65 blocks read as lights);
-    - the picture is the grid, its letters misread: blocks at or over SURE_BLOCKS say nothing of the
-      letters, which the recogniser alone read when the cell classifier never ran on them (no "vetoed" in the stats, set
-      by read_framed's classifier pass for every sure lattice it read). A print the recogniser reads surely in only part of
-      its cells (sundaytimes-3406, 3419, 3435, 3436, 3443 off one 1991-92 Gale scan batch: cellsSure 76-149 of 160,
-      cellsMatched 1-7, 11-24 of 28-32 lights accepted, blocks .97-1.0) gave whole other words at the lights no crossing
-      read (BEGATS for REVOLT, DIAL for ISLE, URATE for YETIS, AARE for CLAD and for ONCE), none of them vetoed or
-      rivalled (uncrossed's misread_rival asks the classifier, and checked_answers never ran for a paper outside
-      CELLS_CLASSIFIED, full_read_answers' first line): 10 of the 12 answers of those five files that no other answer crossed
-      were wrong (the five are measured: the sure share of cells 0.47-0.93, fully accepted reads' median 0.98). Where the
-      classifier read, a lone answer is rare and right (unsure_lone: 2,527 of 2,559); where no pass did it is 5 times as
-      common, 1,527 of 364,917 filed answers against 625 of 731,533, in 698 puzzles of every paper (12-05 list).
-    An answer stands on a reading so unvouched only when another answer crosses it on the same letter; one that none
-    crosses so (a lone answer, or two crossing on different letters) goes, {light: word} in info["lone"], its light blank
-    for the VLM's strip read. A light of `spared` (read twice over: the VLM's, the agreed ones) stands. A reading the
-    classifier vetted (info "vetoed"), or one with no blocks, is returned as read."""
-    blocks = info.get("blocks")
-    if not answers or info.get("refused") or info.get("heavy") or not isinstance(blocks, (int, float)) or blocks <= 0 \
-            or "vetoed" in info:
-        return answers, info
-    lts = trove_solution_ocr.lights(grid)
-    at = {}
-    for k, w in answers.items():
-        for rc, ch in zip(lts.get(_light_key(k), ()), w):
-            at.setdefault(rc, []).append((k, ch))
-    lone = {}
-    for k, w in answers.items():
-        cells = lts.get(_light_key(k))
-        if k in spared or cells is None or len(cells) != len(w):
-            continue
-        if not any(o != k and ch == c for rc, c in zip(cells, w) for o, ch in at.get(rc, ())):
-            lone[k] = w
-    if not lone:
-        return answers, info
-    return ({k: w for k, w in answers.items() if k not in lone},
-            {**info, "lone": {**(info.get("lone") or {}), **lone}, "accepted": info.get("accepted", 0) - len(lone)})
-
-
 def checked_answers(entries, answers, grid, enums, info, crop=None, crossed=True, every=False, blog=False, agreed=(),
                     vlm=(), pid=None):
     """(answers, info, clash) of a solution grid's reading `answers` ({"12-across": word}) of a puzzle
@@ -22817,29 +13373,6 @@ def checked_answers(entries, answers, grid, enums, info, crop=None, crossed=True
     return answers, info, clash
 
 
-def held_blank_unchecked(entries, answers, grid, skip=()):
-    """{light: [(index, cell, letter)]} of the answers in `answers` (but `skip`) for lights a held file's
-    `entries` leave blank, the file holding some answer, each light's letters on cells no other light of
-    `grid` holds, where a listed word lies one such letter off (trove_solution_ocr.one_change): the ones
-    checked_answers' misread_rival reads again."""
-    if not any(e.get("solution") for e in entries):
-        return {}
-    blank = {entry_id(e) for e in entries if not e.get("solution")}
-    lts = trove_solution_ocr.lights(grid)
-    on = {}
-    for key, cells in lts.items():
-        for rc in cells:
-            on[rc] = on.get(rc, 0) + 1
-    out = {}
-    for k, a in answers.items():
-        if k not in blank or k in skip:
-            continue
-        cells = [(i, rc, ch) for i, (rc, ch) in enumerate(zip(lts.get(_light_key(k), ()), a.upper())) if on[rc] == 1]
-        if cells and any(i in {j for j, _, _ in cells} for i, _ in trove_solution_ocr.one_change(a.upper())):
-            out[k] = cells
-    return out
-
-
 def _vlm_stood(named, answers, entries, grid, crop):
     """The lights of `named` ({light: misread_rival's rival}, VLM words of `answers`) vlm_stands keeps, on the
     classifier's probabilities of `crop` (crop_cell_probs) and each light's clue in `entries`."""
@@ -22853,47 +13386,6 @@ def _vlm_stood(named, answers, entries, grid, crop):
     return {k for k, rival in named.items()
             if rival and vlm_stands(answers[k], rival, rival_own(answers[k], rival, lts.get(_light_key(k), ()), got),
                                     clues.get(k))}
-
-
-#: ATTESTED_LONE: a word the grid's own reader (not the VLM) read for a light with a letter nothing checks stands over the rival the
-#: classifier names (misread_rival) when attested_stands. 12-10, the 54 Times puzzles 1930-86 still short of answers whose kept readings
-#: held a word uncrossed left out: 16 of the words were corpus answers whose rival was no corpus answer (ALIGHTED for ALIGHTER, STRING
-#: for SYRING, RAIDER for SAIDER, LAWYER for LAWVER, KELPIES for KELLIES, GAFFED for GUNNED, MARS for MALS, POOP for POOF), every one
-#: right by its clue, the classifier's letter at 0.0005-0.2 (vlm_stands' own floor of VLM_RIVAL_OWN kept only 4 of the 16).
-def attested_stands(word, rival, clue=None):
-    """Whether `word`, the grid reader's own word for a light with a letter nothing checks, stands where misread_rival names `rival`:
-    `word` is an attested answer (a corpus answer or another puzzle's filed one: a word a setter has used) and `rival` is no corpus
-    answer, or both are and the clue favours `word` alone (definition linked, or its wordplay spelling it). The classifier's own
-    probability of `word`'s letter is not asked (vlm_stands asks VLM_RIVAL_OWN of a VLM's word): the reader here read the letter in
-    a word-level model, and a print the classifier misreads (a 1930s Times V for Y) reads a rival over it at 1.0."""
-    t = trove_solution_ocr
-    w, r = (word or "").upper(), (rival or "").upper()
-    if not w or not r or w == r:
-        return False
-    if w not in t.corpus_words() and w not in t.filed_words():
-        return False
-    if r not in t.corpus_words():
-        return True
-    if not clue:
-        return False
-    return bool((t.definition_linked(w, clue, names=True) and not t.definition_linked(r, clue, names=True))
-                or (t.clue_spells(w, clue) and not t.clue_spells(r, clue)))
-
-
-def _attested_stood(named, answers, entries):
-    """The lights of `named` ({light: misread_rival's rival}, words of `answers` the grid's reader gave) attested_stands keeps."""
-    if not named:
-        return set()
-    clues = clue_texts(entries)
-    return {k for k, rival in named.items() if rival and attested_stands(answers[k], rival, clues.get(k))}
-
-
-def attested_lights(stats):
-    """The lights of a solution reading's `stats` that uncrossed or held_blank_unchecked left out for a rival the classifier named and
-    that no rival word took the place of ("uncrossed" / "unchecked" less "rivals"): the lights attested_stands may keep."""
-    stats = stats or {}
-    took = set(stats.get("rivals") or ())
-    return sorted((set(stats.get("uncrossed") or ()) | set(stats.get("unchecked") or ())) - took)
 
 
 def attested_scope(name, number, lights):
@@ -23418,12 +13910,6 @@ def settle_held(entries, answers, enums=None, blog=False):
     return out, held, clash
 
 
-def _light_key(lid):
-    """(number, direction) of a light id "12-down"."""
-    n, _, d = lid.partition("-")
-    return (int(n), d) if n.isdigit() else (lid, d)
-
-
 def misread_word(word, enum=None):
     """Whether solution-grid answer `word` is a misread: no word (worded), held by no list as it
     stands (cmudict's, the lexicon's, the corpus's: a name such as RUFUS, BULGARIA stands), only
@@ -23875,39 +14361,6 @@ def _read_page_routed(d, found, hit, solutions, vlm_for=False, first=None, dead=
     return _cut_judged(d, hit, verdict, puzzle)
 
 
-def fill_blanks(verdict, puzzle, v, p):
-    """(verdict, puzzle): `puzzle` with each light it left without a clue given the one read `(v, p)` of the same grid laid
-    there; a clue `puzzle` holds is never changed, and a clue it already holds at another light is not laid twice."""
-    def lid(e):
-        return f"{e['number']}-{e['direction']}"
-
-    def text(e):
-        return ((e.get("clue") or {}).get("text") or "").strip()
-    if p is None or p.get("grid") != puzzle.get("grid"):
-        return verdict, puzzle
-    theirs = {lid(e): e for e in p.get("entries") or ()}
-    held = [ocr_letters(text(e)) for e in puzzle.get("entries") or () if text(e)]
-    entries, took = [], []
-    for e in puzzle.get("entries") or ():
-        got = theirs.get(lid(e))
-        if not text(e) and not e.get("group") and got and text(got) and not got.get("group") \
-                and got.get("length") == e.get("length") and lid(got) not in (v.get("blank") or {}):
-            letters = ocr_letters(text(got))
-            if not any(h and (h == letters or len(min(h, letters, key=len)) >= 12 and (h in letters or letters in h)) for h in held):
-                held.append(letters)
-                took.append(lid(e))
-                e = got
-        entries.append(e)
-    if not took:
-        return verdict, puzzle
-    out = dict(verdict, agreed=(verdict.get("agreed") or 0) + len(took), hungFilled=sorted(took))
-    blank = {k: why for k, why in (verdict.get("blank") or {}).items() if k not in took}
-    out.pop("blank", None)
-    if blank:
-        out["blank"] = blank
-    return out, dict(puzzle, entries=entries)
-
-
 def hung_fill(d, found, hit, solutions, verdict, puzzle, waiting):
     """(verdict, puzzle) of a title-over page with four clue columns under its grid, the lights the chosen window left blank
     filled from one more read of those columns (HUNG_QUARTERS), by the scan readers alone (no image ask). A page no reading
@@ -24019,70 +14472,6 @@ def nation_checked(verdict, puzzle):
     return out
 
 
-#: EDGE_EXTENDED (every paper, read-time, after the window is chosen): a clue line a window cut at its right edge ("1 Obvious fool,
-#: he's a sort" for "... a sort of detective", times-22989: the clues-above window ended OVERHANG past the grid, its DOWN column
-#: runs 130 px further, and 13 clues lost their ends while every light still counted) is not the print. The same page's cached
-#: readings (rapid/{edition}_{number}.{reader}.json, every window each kept) hold the line whole in a wider window: a line of a
-#: window that ends at its right edge (crop_window.EDGE, as window_cut) and the line of a wider window at the same place (left
-#: edge within 6 px, top within 8) that goes on from the same words (all of the cut line's words alike but its last, which the
-#: longer one's starts with) are one line cut and whole. A clue holding the cut line's last words (its last word and the two
-#: before it, once) is laid with the longer line's words from there: only where they are letters (no digit, a count or a stray
-#: mark is no word), at most EDGE_EXTRA of them. The longer, print-agreeing reading wins; every other clue stays as it was; no
-#: grid, scan or solution key reads this.
-EDGE_EXTRA = 4
-_EDGE_HEAD = re.compile(r"^\W{0,2}(\d{1,2})\W{0,2}\s*(?=[A-Z\"'\u2018\u201c(])")
-
-
-def _edge_words(text):
-    """[(word, letters and digits of it, lower case)] of `text`, the clue's number off its front; a dash or stop is no word."""
-    text = text.strip()
-    m = _EDGE_HEAD.match(text)
-    text = text[m.end():] if m else text
-    return [(w, n) for w, n in ((w, re.sub(r"[\W_]+", "", w).lower()) for w in text.split()) if n]
-
-
-#: CUT_SHORT (every paper, read-time, edge_lines): a window's right edge cuts a line it leaves no box touching. The cut word is not boxed
-#: at all when only a stub of it stood inside the window (telegraph-9372's 21 down "A mischievous child" ends 22 px inside the window's
-#: edge, the wider window's line goes on "reveals one" past it), so "the line runs to the window's edge" missed 61 of the 70 lines held
-#: cut on 54 Telegraph pages. A line of a window that ends short of the edge is one line cut and whole with a longer line of a wider window
-#: (the same rules as for a line that touches the edge) where that longer line runs past this window's right edge: nothing but the window
-#: can have kept the words, as no print ends at one window's edge and reaches past it.
-CUT_SHORT = True
-
-
-def edge_lines(windows, short=False):
-    """[(a, b, n, aw, bw)] for each pair of lines of `windows` ([(right edge, [(x0, y0, x1, y1, text)])], each a window's
-    reading) that EDGE_EXTENDED says are one line cut (`a`, `aw` its n words) and whole (`b`, `bw`): the line, its words
-    and the longer line's, as boxes."""
-    out = []
-    for right, lines in windows:
-        for wide, others in windows:
-            if wide <= right + 8:
-                continue
-            for a in lines:
-                if a[0] >= right - crop_window.EDGE or (a[2] < right - crop_window.EDGE) != short:
-                    continue
-                aw = _edge_words(a[4])
-                n = len(aw)
-                if n < 2:
-                    continue
-                for b in others:
-                    if abs(b[0] - a[0]) > 6 or abs(b[1] - a[1]) > 8 or b[2] <= a[2] + 8 or b[2] >= wide - crop_window.EDGE:
-                        continue
-                    if short and not b[2] > right:
-                        continue  # CUT_SHORT: a line ending short of the edge is cut too where the longer line runs past it
-                    bw = _edge_words(b[4])
-                    if len(bw) < n or [t for _, t in bw[:n - 1]] != [t for _, t in aw[:n - 1]] \
-                            or not bw[n - 1][1].startswith(aw[-1][1]) or (len(bw) == n and bw[n - 1][1] == aw[-1][1]):
-                        continue
-                    tail = [w for w, _ in bw[n - 1:]]
-                    if len(tail) > EDGE_EXTRA or any(re.search(r"\d", t) for _, t in bw[n - 1:]) \
-                            or not any(len(t) >= 2 and t.isalpha() for _, t in bw[n - 1:]):
-                        continue
-                    out.append((a, b, n, aw, bw))
-    return out
-
-
 def edge_pairs(windows, short=False):
     """[(the last words, normalised, of a line a window cut, the words that line goes on with)] for each pair of lines of
     `windows` ([(right edge, [(x0, y0, x1, y1, text)])], each a window's reading) that EDGE_EXTENDED says are one line cut and
@@ -24105,74 +14494,10 @@ class CutWords(list):
         self.line = line
 
 
-@functools.lru_cache(maxsize=4)
-def _pitch_once(windows):
-    """_pitch of one page's `windows` (as tuples), measured once for all the clues laid from them."""
-    return _pitch(windows)
-
-
-def lines_below(windows, line, geo):
-    """The first two words of each line `windows` read under the box `line` at the page's pitch and indent `geo` (_pitch) that goes
-    on with its clue: none of a line that opens another clue or is its count alone."""
-    pitch, indent, itol = geo
-    mid = (line[1] + line[3]) / 2
-    words = set()
-    for _, found in windows:
-        for b in found:
-            if abs((b[1] + b[3]) / 2 - mid - pitch) < 0.3 * pitch and -itol < b[0] - line[0] < indent + itol:
-                text = str(b[4]).strip()
-                opening = tuple(itertools.takewhile(bool, ("" if t[0] in "([{\uff08" else _squeeze(t) for t in text.split()[:2])))
-                # a count alone or a clue's number is no more of the clue; a longer figure ("1910 (5)") is a word of it
-                if opening and not re.fullmatch(r"\d{1,2}", opening[0]) and _clue_number(text) is None:
-                    words.add(opening)
-    return words
-
-
-def rest_after(extra, rest, windows, lines):
-    """The words of `rest` (the clue's, after the cut line's last word) that still follow once that line is laid whole, `extra`
-    its words past the cut one (LINE_UNDER). `lines`: the cut line's boxes."""
-    geo = _pitch_once(tuple((right, tuple(found)) for right, found in windows)) if rest and lines else None
-    if geo is None:
-        return rest
-    under = [lines_below(windows, ln, geo) for ln in set(lines)]
-    words = {w for u in under for w in u}
-    at = next((k for k in range(len(rest)) if any(all(_held_word(_joined([w]), u) for w, u in zip(rest[k:], opening))
-                                                  for opening in words)), None)
-    if not at or not extra:
-        return rest
-    return rest[at:] if len(_joined(extra)) > len(_joined(rest[:at])) + 1 else rest
-
-
 def edge_short_pairs(windows):
     """edge_pairs' pairs of lines that end short of their window's edge (CUT_SHORT) whose words are all known words: a window's own misread
     ("sbout", "thls", "aqueen") is no word, and no pair of it is laid (as CUT_MEND, which lays known words only)."""
     return [(last, tail) for last, tail in edge_pairs(windows, True) if all(_known(w) for w in tail)]
-
-
-def short_laid(text, laid, lines, number):
-    """`laid` (edge_laid's clue from CUT_SHORT's pairs) where it is a clue the readers' own line of it agrees with, else `text`: the laid clue
-    repeats no two words in a row that `text` did not ("we should get we should along": the tail's words were the clue's already), and no
-    reader that has the clue's line (_cut_seen) shows it still lacking a word of that line (a tail laid in a clue that is not that line's)."""
-    if laid == text:
-        return text
-    def pairs(t):
-        w = _clue_letters(t)
-        return [x for x in zip(w, w[1:])]
-    after = pairs(laid)
-    if any(after.count(x) > max(pairs(text).count(x), 1) for x in after):
-        return text
-    seen = _cut_seen(lines, number, "".join(_clue_letters(laid)))
-    return text if any(s[4] is not None for s in seen) else laid
-
-
-def edge_reach(windows, box, pad=0):
-    """`box` (x0, y0, x1, y1), a clue column's crop (vlm_reader.boxes), moved out at its right edge to the far end of
-    each line inside it that a wider window reads longer (edge_lines), `pad` beyond it: the column's print is as wide as
-    its longest line anywhere in the page's cached readings, and a crop cut where the narrowest window ended shows the
-    VLM (and the pick) the same short lines the readers read. `box` itself when no line of it is read longer."""
-    x0, y0, x1, y1 = box
-    far = [b[2] for a, b, _, _, _ in [*edge_lines(windows), *(edge_lines(windows, True) if CUT_SHORT else ())] if x0 <= a[0] < x1 and y0 <= a[1] and a[3] <= y1 and a[2] <= x1 + pad]
-    return (x0, y0, max([x1] + [f + pad for f in far]), y1)
 
 
 def cached_readers(d, hit):
@@ -24205,10 +14530,6 @@ def readers_of(key):
 def cached_windows(d, hit):
     """[(right edge, [(x0, y0, x1, y1, text)])] of every window the page's cached readings hold, both readers' (cached_readers)."""
     return [w for windows in cached_readers(d, hit) for w in windows]
-
-
-def _joined(ws):
-    return "".join(re.sub(r"[\W_]+", "", w).lower() for w in ws)
 
 
 #: EDGE_GOES_ON (edge_laid, every paper, read-time): a clue "already goes on with the longer line's words" when each of them is the clue's
@@ -24326,150 +14647,6 @@ def edge_extended(d, hit, puzzle):
     return ({**puzzle, "entries": entries} if longer else puzzle), longer
 
 
-#: CUT_CLUE: a clue whose first line the reading used cut short, while each reader's cached windows read that printed line with a whole word
-#: more than the clue holds (telegraph-7402's "This sets an example to writers" for "... to young writers": the page curl blurs a line's last
-#: words at the gutter, the readers disagree there and the vote drops them, the rest still reading as words), is no clue to file as whole.
-#: Letters only: the clue's and the line's words are compared with spaces, marks and the count off ("a stop" and "astop", "F i e l d" are the
-#: same), a word the line spells one letter off the clue's ("lifting"/"Hfting") is the clue's own, and the line's own last word is never
-#: held against the clue (a window's edge cuts it too: "a" for "are", "m" for "matter"). The first word of the line the clue does not
-#: hold must be the same whole word (alike within a letter) in the longest line of EVERY reader that has the clue's line: one reader's
-#: lone extra word is no proof, a neighbour column's words glued on a line (not the same word in both readers) is none either.
-_CUT_OPEN = re.compile(r"^\W{0,2}(\d{1,2})\W{0,2}\s*(\S.*)$")
-
-
-def _cut_alike(a, b):
-    return a == b or ocr_clues.within_one(a, b)
-
-
-def _line_words(text):
-    """(number, the letter-only words, which of them open a capital mid-sentence, those words as printed) of a window line's text after
-    its number, cut off at a figure (a count, the next clue's number glued on). A capital after a lowercase word with no stop between is
-    another print's (a footer or an advertisement glued on: "unknown The Sunday", "Stygian Solution of Puzzle No"), not the clue's own
-    next words."""
-    m = _CUT_OPEN.match(text)
-    if not m:
-        return None, [], [], []
-    ws, caps, raw, prev = [], [], [], ""
-    for w in m.group(2).split():
-        if re.search(r"\d", w):
-            break
-        letters = re.sub(r"[\W_]+", "", w).lower()
-        if letters:
-            ws.append(letters)
-            raw.append(w)
-            caps.append(bool(re.match(r"\W*[A-Z]", w)) and bool(prev) and not re.search(r"[.?!:;]\W*$", prev) and prev[-1:].islower())
-        prev = w
-    return int(m.group(1)), ws, caps, raw
-
-
-def _held_word(part, word, own=False):
-    """Whether the clue's letters `part` are the line's `word` up to a misread: a letter off. The line's first two words say which clue it
-    is, so a letter off a short one is another word ("as" and "st"); once the line is the clue's (`own`) a letter off any word is a
-    misread ("lop" for "top")."""
-    return bool(part) and (part == word or ((own or len(word) > 3) and ocr_clues.within_one(part, word)))
-
-
-def _missing_at(mine, ws, caps=()):
-    """(whether the clue's letters `mine` (one string) are the clue of the line `ws` (its words), the first word of `ws` the clue does not
-    hold at the place the line leaves it, that word's place in `ws`, the clue's letters before it), or None, len(ws) and the letters
-    held when it holds them all. The line's last word is never held against the clue (the window's edge may cut it); a word the clue
-    spells otherwise (a reader's "H" for the print's "li") but whose next word the clue holds right after it is a misread, no word
-    the clue lacks."""
-    at = 0
-    for k, w in enumerate(ws[:-1]):
-        for size in (len(w), len(w) - 1, len(w) + 1):
-            if size > 0 and _held_word(mine[at:at + size], w, k >= 2):
-                at += size
-                break
-        else:
-            if k < 2:
-                return False, None, k, at  # the line's first two words are not the clue's: another clue's line (the same number across)
-            nxt = ws[k + 1]
-            skip = next((off for off in (len(w), len(w) - 1, len(w) + 1)
-                         if off > 0 and mine[at + off:at + off + len(nxt)]
-                         and (_held_word(mine[at + off:at + off + len(nxt)], nxt, True) or nxt.startswith(mine[at + off:at + off + len(nxt)])
-                              or mine[at + off:at + off + len(nxt)].startswith(nxt))), None)
-            if skip is None or len(nxt) < 2:
-                return (not (caps and caps[k])), w, k, at
-            at += skip
-    return len(ws) >= 3, None, len(ws), at
-
-
-def _missing_word(mine, ws, caps=()):
-    """(whether the clue's letters `mine` are the clue of the line `ws`, the first word of `ws` the clue lacks or None): _missing_at's first two."""
-    return _missing_at(mine, ws, caps)[:2]
-
-
-def _cut_lines(readers):
-    """[{number: [(words, capitals, the words as printed, whether the line runs to its window's right edge, its box)]}] a reader of
-    `readers` (cached_readers'): each window's numbered lines (_line_words), the edge flag as edge_lines tells a line a window cut."""
-    out = []
-    for windows in readers:
-        lines = {}
-        for right, found in windows:
-            for ln in found:
-                number, ws, caps, raw = _line_words(ln[4])
-                if number is not None and ws:
-                    lines.setdefault(number, []).append((ws, caps, raw, ln[2] >= right - crop_window.EDGE, tuple(ln[:4])))
-        out.append(lines)
-    return out
-
-
-def _cut_seen(lines, number, mine):
-    """[(words, capitals, as printed, edge, the first word the clue lacks or None, its place in the words, the clue's letters before it,
-    reader, box)] for each reader of `lines` (_cut_lines') that has the clue `mine`'s line: its longest line of the clue's number that is the
-    clue's (_missing_at)."""
-    seen, held = [], []
-    for who, by in enumerate(lines):
-        best, own = None, []
-        for ws, caps, raw, edge, box in by.get(number, ()):
-            same, gone, k, at = _missing_at(mine, ws, caps)
-            if same:
-                own.append((ws, caps, raw, edge, gone, k, at, who, box))
-                if best is None or len(ws) > len(best[0]):
-                    best = own[-1]
-        if best is not None:
-            seen.append(best)
-            held.append(own)
-    return _cut_agreed(seen, held)
-
-
-def _cut_agreed(seen, held):
-    """`seen` (_cut_seen's, a reader's longest line of the clue) with each reader's line another reader's line repeats in place of
-    its longest (CUT_AGREED): `held` is every line of the clue each reader of `seen` has, in any window. A reader's longest line is
-    often the window that misread the clue's tail ("lictie mor"), while the same reader's other windows and the other reader's
-    print it alike ("is little more"); the words two readers set alike from the clue's break to the line's end are the print's,
-    not the longest reader's slip. The tail most readers share stands (the longer on a tie) and a reader that has it lays it; a
-    clue no two readers print alike in any window is left as it was."""
-    if len(seen) < 2:
-        return seen
-    votes = {}
-    for own in held:
-        for s in own:
-            if s[4] is not None:
-                votes.setdefault((tuple(s[0][s[5]:]), s[6]), set()).add(s[7])
-    shared = [(len(who), len(tail), tail, at) for (tail, at), who in votes.items() if len(who) >= 2]
-    if not shared:
-        return seen
-    _, _, tail, at = max(shared)
-    out = []
-    for s, own in zip(seen, held):
-        same = [o for o in own if o[4] is not None and (tuple(o[0][o[5]:]), o[6]) == (tail, at)]
-        out.append(max(same, key=lambda o: len(o[0])) if same else s)
-    return out
-
-
-def _cut_shown(seen):
-    """Whether `seen` (_cut_seen's) shows the clue cut: two readers at least hold its line, each the clue lacking a word of it, the same
-    word (alike within a letter) in every one."""
-    shown = [s[4] for s in seen]
-    return len(shown) >= 2 and all(g is not None for g in shown) and all(_cut_alike(shown[0], g) for g in shown[1:])
-
-
-def _clue_letters(text):
-    return [re.sub(r"[\W_]+", "", w).lower() for w in text.split()]
-
-
 def cut_clues(readers, puzzle):
     """["N-direction"] of each clue of `puzzle` that every reader of `readers` ([[(right edge, lines)]] a reader, cached_readers') that
     holds the clue's line shows cut (CUT_CLUE), two readers at least holding it; [] where none."""
@@ -24479,39 +14656,6 @@ def cut_clues(readers, puzzle):
         words = _clue_letters(str((e.get("clue") or {}).get("text") or ""))
         if len(words) >= 2 and _cut_shown(_cut_seen(lines, e.get("number"), "".join(words))):
             out.append(f"{e['number']}-{e.get('direction')}")
-    return out
-
-
-def cut_mended_text(readers, puzzle):
-    """{"N-direction": the clue's words laid whole} of each clue of `puzzle` that cut_clues finds cut and cut_laid (CUT_MEND) lays whole
-    from the same `readers`' lines (the tail two readers print alike, CUT_AGREED). {} where none."""
-    lines = _cut_lines(readers)
-    out = {}
-    for e in puzzle.get("entries") or ():
-        text = str((e.get("clue") or {}).get("text") or "")
-        words = _clue_letters(text)
-        if len(words) < 2:
-            continue
-        seen = _cut_seen(lines, e.get("number"), "".join(words))
-        if not _cut_shown(seen):
-            continue
-        new = cut_laid_settled(text, seen, lines, readers, e.get("number"))
-        if new != text:
-            out[f"{e['number']}-{e.get('direction')}"] = new
-    return out
-
-
-#: HELD_CUT (held_cut; tools/reasons' held_cut due): a held puzzle's page is read again where its own cached words show a column cut:
-#: a clue listed as filed cut, or one lacking a word every reader's line holds (CUT_CLUE) whose line a window also cut inside a word
-#: (cut_in_word). CUT_CLUE alone is not proof: a line run into the next column or an advertisement holds words the clue lacks too.
-@functools.lru_cache(maxsize=None)
-def cut_listed():
-    """{puzzle id: [(light "14a", the clue as filed cut, the print's)]} of tools/data/cut_clue_ids.tsv: clues a replay of cached words
-    read longer, each checked against the print."""
-    out = {}
-    for line in (Path(__file__).resolve().parent / "data" / "cut_clue_ids.tsv").read_text().splitlines()[1:]:
-        pid, light, old, new = line.split("\t")
-        out.setdefault(pid, []).append((light, old, new))
     return out
 
 
@@ -24529,22 +14673,6 @@ def cut_in_word(readers, puzzle):
         if any(_cut_inside(lines, e.get("number"), seen) for seen in _cut_seen(lines, e.get("number"), mine)):
             out.append(light)
     return out
-
-
-def _cut_inside(lines, number, seen):
-    """Whether `lines` (_cut_lines') hold the line of `seen` (one of _cut_seen's) again as a window cut it inside a word: on the same
-    row, stopping at that window's edge short of `seen`'s line, the same words up to a last one that is only the start of the word
-    there. It must reach the word the clue lacks."""
-    ws, gone, k, box = seen[0], seen[4], seen[5], seen[8]
-    if gone is None:
-        return False
-    for by in lines:
-        for short, _, _, edge, at in by.get(number, ()):
-            n = len(short)
-            if (edge and max(2, k) <= n <= min(k + 1, len(ws)) and short[:-1] == ws[:n - 1] and short[-1] != ws[n - 1]
-                    and ws[n - 1].startswith(short[-1]) and at[2] < box[2] and box[1] < (at[1] + at[3]) / 2 < box[3]):
-                return True
-    return False
 
 
 def held_cut(key, pid):
@@ -24593,118 +14721,9 @@ def held_clipped(d, leaf, key):
         return False
 
 
-#: RELAY (every paper, read-time, _cut_judged's last step): a clue held cut (cutClues) is laid again whole from the page's cached lines. For
-#: most cut clues BOTH readers (ch, en5) hold the whole clue in some window: the line that starts with the clue's number and first letters,
-#: then each line under it in the clue's column (the page's own pitch and indent, read off its numbered lines and the line under each) down to
-#: the line that ends on a count. A line is the clue's where no window's edge cut it. A line stands where a variant of it (any window) is
-#: letter for letter the other reader's (spaces, marks and case off), else word by word where each word is one both readers print or, where
-#: they differ, the one of the two that is a known word (RELAY_WORDS); a hyphen at a line's end is joined to the next line's word as CUT_MEND does
-#: (_known). The clue is taken only where one reader's count sums to the light's length (a linked group's), no suspect word stands, and every
-#: line is so settled: else it stays cut. The old text need hold none of the new words (a held copy is often damaged), but its head must.
-_COUNT_LETTER = re.compile(r"\s[(\uff08\[][A-Za-z][)\uff09\]]\W{0,2}$")
 #: A count a reader opened or closed with a brace ("{8}", "(3}"): it ends a relay chain as a bracketed one does.
 _COUNT_BRACE = re.compile(r"(?:\{\s*\d{1,2}(?:\s*[,.\-]\s*\d{1,2})*\s*[)\uff09}\]]?|\d\})\s*$")
 RELAY = True
-RELAY_WORDS = True
-_COUNT_TAIL = re.compile(r"\s*[(\uff08\[{]?\s*(\d{1,2}(?:\s*[,.\-\u2013:;]\s*\d{1,2})*)\s*[)\uff09\]]?\s*$")
-
-
-def _squeeze(text):
-    return re.sub(r"[\W_]+", "", text.lower())
-
-
-def _clue_number(text):
-    """The number a printed line opens a clue with, or None: a count alone on its line ("(7)", "{7,3") opens none."""
-    number, words = _line_words(text)[:2]
-    return number if words and re.search(r"[A-Za-z]", " ".join(words)) and not re.match(r"\s*[(\uff08\[{]", text) else None
-
-
-def _pitch(lines_by_window):
-    """(pitch, indent, indent tolerance) of a reader's print: the median vertical step and left shift from a numbered line to the unnumbered line
-    under it that ends on a count (a two-line clue's second line), over every window; None where fewer than 5 such pairs."""
-    dys, dxs = [], []
-    for _, found in lines_by_window:
-        ordered = sorted(found, key=lambda ln: (ln[1], ln[0]))
-        for a in ordered:
-            if _clue_number(a[4]) is None or _COUNT_END.search(a[4]):
-                continue
-            under = [b for b in ordered if 10 < (b[1] + b[3] - a[1] - a[3]) / 2 < 45 and -10 < b[0] - a[0] < 60]
-            if under:
-                b = min(under, key=lambda ln: (ln[1] + ln[3]))
-                if _clue_number(b[4]) is None and re.search(r"[)\uff09]\s*$", b[4]):  # a clue's last line: it ends on the count
-                    dys.append((b[1] + b[3] - a[1] - a[3]) / 2)
-                    dxs.append(b[0] - a[0])
-    if len(dys) < 5:
-        return None
-    dys.sort()
-    dxs.sort()
-    pitch, indent = dys[len(dys) // 2], dxs[len(dxs) // 2]
-    spread = sorted(abs(x - indent) for x in dxs)[len(dxs) // 2]
-    return pitch, indent, max(0.6 * pitch, 3 * spread)
-
-
-def _joined_rows(windows, limit=None):
-    """`windows` ([(right edge, lines)]) with each printed line whole (a piece starting at `limit` or beyond, the column's own right edge
-    (_column_edge), joins no line: it is the print beside the column): a reader boxes one line in pieces where its words stand apart, so the
-    pieces on one row of one column are joined, and a line running over the next column's left edge is left out, as is a line the window's
-    edge cut. A column's left edge is where numbered lines of three rows or more start, from the first of them down to the last: the
-    solution printed under the clues has columns of its own."""
-    heads = sorted((ln[0], (ln[1] + ln[3]) / 2) for _, found in windows for ln in found if _clue_number(ln[4]) is not None)
-    edges, run = [], []
-    for x, y in [*heads, (float("inf"), 0)]:
-        if run and x - run[-1][0] > 6:
-            near = []
-            for b in [*sorted(b for _, b in run), float("inf")]:
-                if near and b - near[-1] > 150:  # a clue runs to five lines or so: a longer gap is another column's
-                    if 1 + sum(q - p > 10 for p, q in zip(near, near[1:])) >= 3:
-                        edges.append((run[0][0], near[0] - 10, near[-1] + 10))
-                    near = []
-                near.append(b)
-            run = []
-        run.append((x, y))
-    out = []
-    for right, found in windows:
-        rows = []
-        for ln in sorted(found, key=lambda w: w[0]):
-            mid = (ln[1] + ln[3]) / 2
-            for row in rows:
-                last = row[-1]
-                if abs((last[1] + last[3]) / 2 - mid) < 8 and ln[0] > last[2] - 8 and _clue_number(ln[4]) is None \
-                        and (limit is None or ln[0] < limit) \
-                        and not any(row[0][0] + 60 < x <= ln[0] + 12 and top < mid < low for x, top, low in edges):
-                    row.append(ln)
-                    break
-            else:
-                rows.append([ln])
-        for row in rows:
-            x0, x1 = row[0][0], row[-1][2]
-            mid = (row[0][1] + row[0][3]) / 2
-            if x1 >= right - crop_window.EDGE or any(x0 + 60 < x < x1 - 12 and top < mid < low for x, top, low in edges):
-                continue
-            out.append((x0, min(w[1] for w in row), x1, max(w[3] for w in row), " ".join(w[4] for w in row)))
-    return out
-
-
-def _column_edge(windows, x0, indent, itol):
-    """The right edge of the column whose clue lines start at x `x0` (and at `x0` + `indent` for the lines under them), measured from the
-    page's own boxed lines, or None: the furthest x that the ends of three distinct printed rows share (a justified column's full lines),
-    where no more than a tenth of the rows run past it (a ragged column has none; one line over is the print beside the column)."""
-    rows = {}
-    for right, found in windows:
-        for ln in found:
-            if (abs(ln[0] - x0) <= 14 or abs(ln[0] - x0 - indent) <= itol) and ln[2] < right - crop_window.EDGE:
-                rows.setdefault((round((ln[1] + ln[3]) / 16), round(ln[0] / 28)), []).append(ln[2])
-    ends = sorted(sorted(v)[len(v) // 2] for v in rows.values())
-    for e in reversed(ends):
-        if sum(abs(x - e) <= 8 for x in ends) >= 3:
-            return e if sum(x > e + 12 for x in ends) * 10 <= len(ends) else None
-    return None
-
-
-def _one_line(a, b, pitch):
-    """Whether the boxes `a` and `b` are one printed line read twice (two windows, two boxings): within half the line pitch of each
-    other and overlapping across."""
-    return abs((a[1] + a[3] - b[1] - b[3]) / 2) < pitch / 2 and min(a[2], b[2]) > max(a[0], b[0])
 
 
 def _relay_chain(windows, number, head):
@@ -24789,113 +14808,6 @@ def _relay_chain(windows, number, head):
     return None
 
 
-#: LIGATURE_READ (relay only): the print's "fi" and "ffi" are one piece of type, which both RapidOCR readers take for one letter
-#: ("nnally", "omcer", "ofcer", "frm", "Alter" for "filter"), alike, so no vote can put it back. (read, printed).
-LIGATURE_READS = (("m", "ffi"), ("n", "fi"), ("f", "ffi"), ("f", "fi"))
-
-
-def _ligature_word(word, mid):
-    """`word` with the ligature a reader took for one letter put back (LIGATURE_READ): a word no list has that exactly one of
-    LIGATURE_READS makes a known one; `mid` (the word opens no sentence), a capital "A" before letters that "fi" makes a word
-    ("a Arm holder": "a firm holder") is the ligature though the word read is one. Else `word` as read."""
-    m = re.fullmatch(r"([^A-Za-z]*)([A-Za-z]+(?:['\u2019]s)?)([^A-Za-z]*)", word)
-    if not m:
-        return word
-    front, core, back = m.groups()
-    low = core.lower()
-    if mid and re.fullmatch(r"A[a-z]{2,}", core) and _known(core) and _known("fi" + low[1:]):
-        return f"{front}fi{low[1:]}{back}"
-    if len(core) < 3 or back.startswith("-") or _known(core) or mid and core[0].isupper():  # "Nico" is a name, not "Fico"  # "fre-" of "fre- quently" is a broken word's front
-        return word
-    got = {low[:x.start()] + printed + low[x.end():] for read, printed in LIGATURE_READS for x in re.finditer(read, low)}
-    got = [g for g in got if _known(g)]
-    if len(got) != 1:
-        return word
-    return front + (got[0][0].upper() + got[0][1:] if core[0].isupper() else got[0]) + back
-
-
-def _ligatured_line(text):
-    words = text.split()
-    return " ".join(_ligature_word(w, bool(i) and not re.search(r"[.?!:\"'\u201d\u2019\u2014-]$", words[i - 1]))
-                    for i, w in enumerate(words))
-
-
-def _line_body(text, first, last):
-    """`text`'s words, the clue's number off a first line's front and the count off a last line's end."""
-    if first:
-        m = _CUT_OPEN.match(text)
-        text = m.group(2) if m else text
-    if last:
-        text = _COUNT_LETTER.sub("", _COUNT_TAIL.sub("", text))
-    return _ligatured_line(text.replace("_", " ").strip())
-
-
-def _known_as(text, seen):
-    """`text` where each of its words is a known word that the other reader's `seen` prints in its place with at most one letter otherwise
-    (spaces apart, which RapidOCR's first reader often drops); None where any is not."""
-    left, words = _squeeze(seen), text.split()
-    for w in words:
-        a = _squeeze(w)
-        if not a:
-            continue
-        if left.startswith(a):
-            left = left[len(a):]
-        elif len(a) > 2 and _known(w):
-            n = next((n for n in (len(a), len(a) - 1, len(a) + 1) if len(left) >= n and ocr_clues.within_one(a, left[:n])), None)
-            if n is None:
-                return None
-            left = left[n:]
-        else:
-            return None
-    return text if words and len(left) <= 1 else None
-
-
-def _settled_line(mine, other):
-    """The words of the line as the readers `mine` and `other` (two lists of variants' bodies) agree on it, or None: a variant of one that is
-    letter for letter one of the other's (the other's spelling), else RELAY_WORDS: the variants word for word, each word the readers print alike
-    or, where they differ, the known one of the two."""
-    seen = {}
-    for t in other:
-        seen.setdefault(_squeeze(t), []).append(t)
-    # a variant a window cut short is no line: one the other readings run past (by a tenth) is not the print's. Of the variants both readers
-    # print, the one with the fewest words no list knows, then the one most windows print
-    most = max([len(_squeeze(t)) for t in [*mine, *other]] or [0])
-    both = [t for t in mine if _squeeze(t) in seen and _squeeze(t) and len(_squeeze(t)) * 10 >= most * 9]
-    if both:
-        def rank(t):
-            unknown = sum(not _known(w) for w in t.split() if re.search(r"[A-Za-z]", w))
-            return unknown, -(sum(_squeeze(o) == _squeeze(t) for o in mine) + len(seen.get(_squeeze(t), ())))
-        best = min(both, key=rank)
-        fixed = rank(best)[0] and next((g for a, b in ((mine, other), (other, mine)) for t in a for u in b
-                                        for g in [_known_as(t, u)] if g and not rank(g)[0]), None)
-        return fixed or seen[_squeeze(best)][0]  # a misreading both make in one window ("Itaiy") gives way to a known word another prints
-    if not RELAY_WORDS:
-        return None
-    for u in other:
-        for t in mine:
-            got = _known_as(u, t) or _known_as(t, u)
-            if got:
-                return got
-    for t in mine:
-        for u in other:
-            if min(len(_squeeze(t)), len(_squeeze(u))) * 10 < most * 9:
-                continue
-            a, b = t.split(), u.split()
-            if len(a) != len(b) or not a:
-                continue
-            new = []
-            for x, y in zip(a, b):
-                if _squeeze(x) == _squeeze(y):
-                    new.append(y)
-                elif _known(x) != _known(y):
-                    new.append(x if _known(x) else y)
-                else:
-                    break
-            else:
-                return " ".join(new)
-    return None
-
-
 def relaid_text(readers, number, head, cells):
     """The clue `number` (first letters `head`, `cells` letters of answer) laid whole from the cached `readers`, or None where a reader has not
     the clue's lines, a line is not settled, the count is not the light's, or a hyphen cannot be joined (RELAY)."""
@@ -24940,136 +14852,6 @@ def relaid_text(readers, number, head, cells):
 _COUNT_IN_BODY = re.compile(r"[(\uff08{\[]\s*\d{1,2}(?:\s*[,.\-]\s*\d{1,2})*\s*(?:[)\uff09}\]]|$|\s)")
 
 
-def _tidy(text):
-    """A relaid clue without the marks a reader strays: a lone "#" for the print's "a" (a printed "&" stays), an opening brace, a quote that closes nothing at the end,
-    a stop standing alone."""
-    words = [("a " + w[1:] if len(w) > 2 and w[1:] != "a" else "a") if re.match(r"^#\w*$", w) else w.replace("{", "") for w in text.split()]
-    text = " ".join(w for w in words if w and w != ".")
-    if text.endswith('"') and text.count('"') % 2:
-        text = text[:-1].rstrip()
-    return text
-
-
-def _holds_words(whole, part):
-    """Whether `whole` has the words of `part` in order: a cut clue laid whole keeps what was read of it. A letter's difference is allowed, as
-    is the tail of a word the print broke at a line's end ("key's" of "monkey's"), and one word of a letter or two that is a misreading
-    ("gain 8" of "gain a great success")."""
-    words, at, spare = [_squeeze(w) for w in whole.split()], 0, 1
-    for w in map(_squeeze, part.split()):
-        if not w:
-            continue
-        k = next((k for k in range(at, len(words)) if w == words[k] or len(w) > 1 and (
-            words[k].endswith(w) or len(words[k]) > 2 and ocr_clues.within_one(w, words[k]))), None)
-        if k is not None:
-            at = k + 1
-        elif len(w) <= 2 and spare and (not _known(w) or w not in ("a",) and len(w) == 1):
-            spare -= 1  # a held misreading of a longer word, not a short word the laid clue lacks ("to", "it")
-        else:
-            return False
-    return True
-
-
-def _relay_doubt(new, held):
-    """Whether the clue `new` laid by the relay holds what no line of a clue holds, that its held text `held` lacks: a figure standing alone
-    (a misread "a": "Something 8 mathematician"; "15 across" is a clue's name), a word one "rn" for "m" off a commoner one ("tumed" for
-    "turned": both readers print the same slip, and the word list holds it), or a place and a prize winner's name ("Northampton: Mrs. M.
-    Mellows," printed under the puzzle)."""
-    have = {_squeeze(w) for w in held.split()}
-    words = new.split()
-    for i, w in enumerate(words):
-        a = _squeeze(w)
-        if a in have:
-            continue
-        if re.fullmatch(r"\d{1,2}", w) and not re.match(r"(?i)(across|down|ac|dn|d|a)\b", " ".join(words[i + 1:i + 2])):
-            return True
-        uni = ocr_clues.clue_lm()[0]
-        for j, c in enumerate(a):
-            if c == "m" and len(a) > 3 and uni.get(a[:j] + "rn" + a[j + 1:], 0) > 3 * uni.get(a, 0):
-                return True
-    return bool(re.search(r"\b[A-Z][a-z]+: (?:Mr|Mrs|Miss|Dr)\b", new) and not re.search(r"\b[A-Z][a-z]+: (?:Mr|Mrs|Miss|Dr)\b", held))
-
-
-def _repeats(new, held):
-    """Whether the clue `new` laid whole only repeats letters of its held text `held` where it adds a word: a word that stands again beside a
-    held word that is it, or that starts (before it) or ends (after it) with it, is a fused or split form of the held word laid twice ("A
-    Across" for "Across", "one one type", "a ascot", "Composer-a a Frenchman"), not a word the clue lost. A printed "&" the laid text has
-    lost is refused too."""
-    if held.count("&") > new.count("&"):
-        return True
-    have = [_squeeze(w) for w in held.split() if _squeeze(w)]
-    laid = [_squeeze(w) for w in new.split() if _squeeze(w)]
-    kept, k = [], 0
-    for w in laid:
-        if k < len(have) and w == have[k]:
-            kept.append(True)
-            k += 1
-        else:
-            kept.append(False)
-    for i, w in enumerate(laid):
-        if kept[i]:
-            continue
-        before, after = (laid[i - 1] if i and kept[i - 1] else None), (laid[i + 1] if i + 1 < len(laid) and kept[i + 1] else None)
-        if before and (w == before or len(before) > len(w) and before.endswith(w)):
-            return True
-        if after and (w == after or len(after) > len(w) and after.startswith(w)):
-            return True
-    return False
-
-
-def _held_swaps(whole, part):
-    """[(index in whole.split(), held word)] of the words of `whole` (a clue laid whole, _holds_words of `part`, the clue as held) that stand for
-    a held word of `part` a letter off, the held word a known one, and `whole`'s word not the held one. Both readers may share a slip
-    ("quarreis", "preclous") that the clue held read right: then the laid word is no word. Where the laid word IS a known word ("of" for the
-    held "on", "sing" for "song", "causes" for "cause:") the two spellings are one word each, the readers' pair against the held one, and
-    nothing cached tells which is the print: _held_spelling does not choose, relaid_clues leaves such a clue as held (_held_conflicts)."""
-    words, out = whole.split(), []
-    held = [(w, _squeeze(w)) for w in part.split() if _squeeze(w)]
-    laid = [_squeeze(w) for w in words]
-    # the two clues' words aligned first: only a held word with no place of its own stands against a laid one, so a word the
-    # laid clue adds is never read as a misspelling of a later held word ("in the making, or breaking, of": "or" is not "of")
-    for tag, i1, i2, j1, j2 in SequenceMatcher(None, [h[1] for h in held], laid, autojunk=False).get_opcodes():
-        if tag != "replace":
-            continue
-        k = j1
-        for h, sq in held[i1:i2]:
-            m = next((j for j in range(k, j2) if laid[j] and ocr_clues.within_one(sq, laid[j])), None)
-            if m is not None:
-                # (a capitalised word is one too where the laid word is a word: "in France" held, "in Prance" laid)
-                if _known(h.lower()) or h[:1].isupper() and _known(words[m].lower()):
-                    out.append((m, h))
-                k = m + 1
-    return out
-
-
-def _held_spelling(whole, part):
-    """`whole` with each word that stands for a held word of `part` a letter off spelt as held where the held word is a known word and the laid
-    word is not (_held_swaps): both readers may share a slip ("quarreis", "preclous"), the clue held read that word right. A laid word that is
-    a word itself stays (_held_conflicts)."""
-    words = whole.split()
-    for k, h in _held_swaps(whole, part):
-        if not _known(words[k].lower()):
-            words[k] = h
-    return " ".join(words)
-
-
-def _held_conflicts(whole, part, printed=None):
-    """Whether `whole` has a known word where `part` holds another known word a letter off: the readers' word against the filed one, which of
-    them is the print is not told by the cached lines, so the clue is not laid (it stays as held, for a reread). With `printed`
-    (relay_printed: HELD_GONE) only where a reader prints the held word itself: a held word neither reader prints is the damaged copy's."""
-    words = whole.split()
-    return any(_known(words[k].lower()) and (printed is None or _squeeze(h) in printed) for k, h in _held_swaps(whole, part))
-
-
-#: HELD_GONE (relaid_clues, read-time, any paper; no scan, solution or key reads it). RELAY refused a clue it had laid from two readers' lines
-#: whenever the held copy held a word the laid clue lacks (_holds_words) or a known word a letter off (_held_conflicts), though the held copy
-#: is the damaged one: 107 of 660 cut clues on 336 held pages (12-20, heldcut_NOTES.md), the held words fragments ("ab" for "about it"), a
-#: split word ("be hind"), neighbour words glued in ("artist's model?") or words lost, while the print (small crops of 12) was the relay's.
-#: Rule: a held word the laid clue lacks (the held words laid out as _holds_words does, or the held letters being the laid clue's first
-#: letters) is the damaged copy's when NEITHER of the two readers prints it in any line of the clue's own lines (relay_printed); a reader
-#: printing it keeps the clue as held. The relay's own conditions (two readers' settled lines, a count that fills the light) stand.
-HELD_GONE = True
-
-
 def relay_printed(readers, number, head):
     """{squeezed words} the readers' lines of clue `number` (first letters `head`) print, in any variant of any line of the clue's chain, both
     readers' (_relay_chain); None where a reader has no chain."""
@@ -25091,47 +14873,11 @@ def relay_printed(readers, number, head):
     return out
 
 
-def _held_gone(whole, part, printed):
-    """Whether every word of the held clue `part` that `whole` (laid from the readers' lines) lacks is one the readers do not print
-    (`printed`, relay_printed's), in `whole`'s order otherwise: the held letters read as one run are the laid clue's first letters (a split
-    or cut word), or each held word is a laid word (_holds_words' matching) or a word no reader prints."""
-    if not HELD_GONE or printed is None:
-        return False
-    laid = [_squeeze(w) for w in whole.split() if _squeeze(w)]
-    held = [_squeeze(w) for w in part.split() if _squeeze(w)]
-    # a word the laid clue has that the held clue lacks is a word of the language: both readers may share a slip ("Cominonwealth"), and
-    # where the held word is the right one nothing cached says so
-    if any(not w.isdigit() and not _known(re.sub(r"'?s?$", "", w)) and not _known(w) for w in laid if w not in held):
-        return False
-    if not held or not laid or "".join(laid).startswith("".join(held)):
-        return bool(held and laid)
-    at = 0
-    for w in held:
-        k = next((k for k in range(at, len(laid)) if w == laid[k] or len(w) > 1 and (
-            laid[k].endswith(w) or len(laid[k]) > 2 and ocr_clues.within_one(w, laid[k]))), None)
-        if k is not None:
-            at = k + 1
-        elif w in printed:
-            return False
-    return True
-
-
 #: SUSPECT_RELAY (every paper, read-time, _cut_judged; no scan, solution or key reads it). A clue held for a word no print has
 #: ("palindromlc", "cer- tainly", "lct a chlld", a garbled copy of a line set beside the good one: "about to make s mstase make a
 #: mistake") is mostly printed whole in the page's cached lines: it is laid again from them as a cut clue is (relaid_text: both
 #: readers' lines settled one by one, the count the light's). The held words it may drop are OCR's own (suspect_relay_ok).
 SUSPECT_RELAY = True
-
-
-def _broken(word):
-    """Whether the hyphenated `word` is one word broken at a line's end with a letter misread: joined up it is a letter off a word
-    the corpus's clues print ("affect-ins": "affecting")."""
-    core = re.sub(r"^[^\w']+|[^\w']+$", "", word).lower()
-    if not re.fullmatch(r"[a-z]{3,}-[a-z]{1,4}", core):
-        return False
-    joined, uni = core.replace("-", ""), ocr_clues.clue_lm()[0]
-    return any(w in uni for i in range(len(joined) + 1) for c in "abcdefghijklmnopqrstuvwxyz"
-               for w in (joined[:i] + c + joined[i + 1:], joined[:i] + c + joined[i:]))
 
 
 def relay_band(readers, number, head):
@@ -25144,70 +14890,6 @@ def relay_band(readers, number, head):
     top, foot = min(v[1] for v in boxes), max(v[3] for v in boxes)
     return {_squeeze(t) for w in readers for _, found in w for ln in found
             if top < (ln[1] + ln[3]) / 2 < foot and ln[0] < right and ln[2] > left for t in ln[4].split() if _squeeze(t)}
-
-
-def suspect_relay_ok(new, held, bad, printed, band=frozenset()):
-    """The clue to lay for the held clue `held`, whose words `bad` (suspect's tokens) OCR made up, given `new` (relaid_text's) and
-    `printed` (relay_printed's) and `band` (relay_band's), or None. Every word of `new` is one (no stray sign; a word `held` lacks is in the word list); a
-    held word that is not one of `bad` and that `new` has nowhere is one no reader prints in the clue's lines; a made-up word is
-    not simply left out between two words `new` keeps (the print has a word there: "its head lt raise" is not "its head raise");
-    and no known word of `new` stands against another known held word a letter off (_held_conflicts)."""
-    if not new or new == held or printed is None or suspect(new) or _relay_doubt(new, held) or _repeats(new, held):
-        return None
-    have = {_squeeze(w) for w in held.split()}
-    for w in new.split():
-        if not re.search(r"\w", w):
-            if not re.fullmatch(r"[-\u2010-\u2015&.,;:!?'\"\u2018\u2019\u201c\u201d()*]+", w):
-                return None  # "$" for the print's "t"
-        elif _squeeze(w) not in have and not re.search(r"\d", w) and (not _known(w) or _broken(w)):
-            return None
-    words = [w for w in held.split() if _squeeze(w)]
-    laid = [_squeeze(w) for w in new.split() if _squeeze(w)]
-    # a laid word the held clue lacks is no stub of a made-up one ("st Of" where "sto" stood, "gon" for "gone"; a made-up
-    # word taken apart, "in the" for "inthe", runs on in the held letters), and no two halves of one word ("accord ing")
-    stubs = [p for w in words if any(w == b or len(b) > 2 and b in w for b in bad) for p in map(_squeeze, re.split(r"[^\w']+", w)) if p]
-    uni = ocr_clues.clue_lm()[0]
-    run = "".join(map(_squeeze, held.split()))
-    if any(n not in have and any(p != n and p.startswith(n) for p in stubs) and not (i + 1 < len(laid) and n + laid[i + 1] in run)
-           for i, n in enumerate(laid)):
-        return None
-    if any((a not in have or b not in have) and uni.get(a + b, 0) > uni.get(b, 0) for a, b in zip(laid, laid[1:])):
-        return None
-    sound = [w for w in words if w not in bad and not any(len(b) > 2 and b in w for b in bad)]
-    # HELD_PIECES: two laid words run together ("aboutwith") and the front of a word broken at a line's end ("tar-" of "target")
-    # are not words the laid clue lacks
-    pairs = {a + b for a, b in zip(laid, laid[1:])}
-    sound = [w for w in sound if not (_squeeze(w) in pairs or re.search(r"[A-Za-z]-$", w) and any(n.startswith(_squeeze(w)) for n in laid))]
-    for w in map(_squeeze, sound):
-        if (w in printed or w in band) and not any(w == n or len(w) > 2 and (n.endswith(w) or ocr_clues.within_one(w, n)) for n in laid):
-            return None
-    for tag, i1, i2, _, _ in SequenceMatcher(None, [_squeeze(w) for w in words], laid, autojunk=False).get_opcodes():
-        # a lone letter left out with nothing in its place is a word of the print misread ("to b important": "to be")
-        if tag == "delete" and any(re.fullmatch(r"[B-HJ-NP-Zb-hj-np-z]", w) for w in words[i1:i2]):
-            return None
-        # (a count misread in its bracket, "(b)", is no word of the print)
-        if tag == "delete" and i2 - i1 == 1 and words[i1] not in sound and re.search(r"[A-Za-z]", words[i1]) \
-                and not re.fullmatch(r"[(\uff08\[{][^\s]{0,3}[)\uff09\]}]?", words[i1]):
-            return None
-    kept = " ".join(sound)
-    # a held word a letter off the laid one stands against it whether or not a reader prints it: nothing here says which is the print
-    if _held_conflicts(new, kept):
-        return None
-    new = _held_points(_held_spelling(new, kept), sound)
-    return None if suspect(new) or new == held else new
-
-
-def _held_points(new, sound):
-    """`new` with the held clue's stop on each word both set with a stop after it (`sound`: the held words that are not made up, in
-    order): only the made-up words were in doubt, and the readers' lines misread a comma as a full stop ("of course. lie"). A word
-    one of them sets with no stop, or with other letters or case, stays as laid."""
-    words, stop = new.split(), re.compile(r"(.*\w)([.,;:!?]+)[-\u2010-\u2015]?")
-    for tag, i1, i2, j1, _ in SequenceMatcher(None, [_squeeze(w) for w in sound], [_squeeze(w) for w in words], autojunk=False).get_opcodes():
-        for k in range(i2 - i1 if tag == "equal" else 0):
-            held, laid = stop.fullmatch(sound[i1 + k]), stop.fullmatch(words[j1 + k])
-            if held and laid and held[1] == laid[1]:
-                words[j1 + k] = held[1] + held[2]
-    return " ".join(words)
 
 
 def suspect_relaid(d, hit, puzzle):
@@ -25298,52 +14980,6 @@ def relaid_clues(d, hit, puzzle, cut):
 #: its direction and before the clue after it (down a column, then the next column to the right: _reads_after), its count fills the
 #: light, every word of it is a known one, every known word boxed on its rows is in it, and no other light holds those words. telegraph-10475 26-across, telegraph-8959's three.
 BLANK_RELAY = True
-
-
-def _reads_after(a, b, near):
-    """Whether the line starting at `b` (x, y) is read after the one at `a`: lower in the same column (starts within `near` across), else in
-    a column to the right."""
-    return b[1] > a[1] if abs(a[0] - b[0]) <= near else b[0] > a[0]
-
-
-def _relay_enum(chain, cells):
-    """The count a relay chain's last line ends on that fills `cells`, spelled as filed ("5,4", "3-6"), or None."""
-    for w in chain[-1]:
-        m = _COUNT_TAIL.search(w[4])
-        if m and sum(map(int, re.findall(r"\d+", m.group(1)))) == cells:
-            return ",".join("-".join(re.findall(r"\d+", part)) for part in re.split(r"[,.:;]", m.group(1)))
-    return None
-
-
-def _blank_word(word):
-    """Whether `word` may stand in a clue laid from lines alone: a figure or a mark, a known word, or one's possessive."""
-    if not re.search(r"[A-Za-z]", word):
-        return True
-    owner = re.match(r"(.+?)['\u2019]s\W*$", word)
-    return _known(word) or bool(owner) and _known(owner.group(1))
-
-
-def _blank_covered(readers, chain, text, geo):
-    """Whether `text` holds every known word the `readers`' windows box on the rows of `chain` (its lines), inside their column: a row
-    joined from a justified line's pieces can leave a piece out, and both readers' rows then agree on the rest ("Arranged claim on the
-    highest point" for "... on unit for the highest point", telegraph-10457). `geo`: (pitch, indent, indent tolerance)."""
-    pitch, indent, itol = geo
-    x0 = chain[0][0][0]
-    end = max([w[2] for row in chain for w in row] + [_column_edge(w, x0, indent, itol) or 0 for w in readers[:2]])
-    whole, ones = _squeeze(text), len(re.findall(r"(?<![\w'])[aAI](?![\w'])", text))
-    mids = [(row[0][1] + row[0][3]) / 2 for row in chain]
-    for windows in readers[:2]:
-        for _, found in windows:
-            alone = 0
-            for w in found:
-                if w[0] < x0 - 14 or w[0] > end or not any(abs((w[1] + w[3]) / 2 - mid) < pitch / 2 for mid in mids):
-                    continue
-                alone += len(re.findall(r"(?<![\w'])[aAI](?![\w'])", w[4]))
-                if any(len(t) > 1 and _known(t) and _squeeze(t) not in whole for t in re.findall(r"[A-Za-z]+", w[4])):
-                    return False
-            if alone > ones:
-                return False
-    return True
 
 
 def blank_relaid_text(readers, lines, entries, lid):
@@ -25469,361 +15105,6 @@ def blank_relaid(d, hit, puzzle):
     return {**puzzle, "entries": out}, sorted(got)
 
 
-def heads_restored(d, hit, puzzle):
-    """(puzzle, n): `puzzle` with the first line(s) of each clue it lost whole laid (LOST_HEAD, at the filing): where the Tesseract
-    reading and a RapidOCR reader print the one whole clue, the filed words its tail (mend_garbled_clues.restoration), the clue is that
-    text, set through definitions.set_clue_text as edge_extended does, so the page is filed whole and no reread or close-up is waited
-    for. A clue whose text will not set stays as it was, and lost_heads holds it."""
-    if not isinstance(puzzle, dict) or d is None or not hit or hit.get("number") is None:
-        return puzzle, 0
-    import copy
-    import definitions
-    import mend_garbled_clues as mg
-    try:
-        times = mg.times_readings(f"{d.name}_{hit['number']}", None, max(e["number"] for e in puzzle["entries"]))
-        texts = {entry_id(e): str((e.get("clue") or {}).get("text") or "") for e in puzzle["entries"]}
-        entries, n = [], 0
-        for e in puzzle["entries"]:
-            new = mg.restoration(e, times, [t for k, t in texts.items() if k != entry_id(e)])[0] if times else None
-            if new is None:
-                entries.append(e)
-                continue
-            kept, e = e, copy.deepcopy(e)
-            try:
-                definitions.set_clue_text(e, new, f"{e.get('number')}-{e.get('direction')}")
-            except (ValueError, KeyError, TypeError):
-                entries.append(kept)
-                continue
-            if e["clue"].get("asPrinted"):
-                e["clue"]["asPrinted"] = ocr_clues.printed_in(new, e["clue"]["asPrinted"])
-                if not e["clue"]["asPrinted"]:
-                    del e["clue"]["asPrinted"]
-            entries.append(e)
-            n += 1
-    except (OSError, ValueError, KeyError, TypeError, AttributeError, IndexError):
-        return puzzle, 0
-    return ({**puzzle, "entries": entries} if n else puzzle), n
-
-
-def lost_heads(d, hit, puzzle):
-    """["N-direction"] of each clue of `puzzle` whose first line(s) the reading lost whole (LOST_HEAD): the Tesseract reading and a RapidOCR
-    reader print one clue under the light's own number, closed by its count, of which the clue is the tail (mend_garbled_clues.restoration).
-    CUT_CLUE cannot see it: it holds a clue to the line the number heads, and a clue with that line gone has no word of it. [] where the
-    page has no cached reading of its own."""
-    if d is None or not hit or hit.get("number") is None:
-        return []
-    import mend_garbled_clues as mg
-    try:
-        times = mg.times_readings(f"{d.name}_{hit['number']}", None, max(e["number"] for e in puzzle["entries"]))
-        return [f"{e['number']}-{e.get('direction')}" for e in puzzle["entries"] if mg.restoration(e, times)[0] is not None]
-    except (OSError, ValueError, KeyError, TypeError, AttributeError, IndexError):
-        return []
-
-
-#: CUT_MEND (every paper, read-time, in edge_extended): a clue CUT_CLUE shows cut (the print's first line holds words the clue lacks)
-#: gets those words. telegraph-9001's 8 across "That a skipper should have clear" for "... have one is clear": the vote dropped "one is",
-#: both readers' lines hold them (127 of the 141 clues held so are no window's edge: the line ends inside its window, so EDGE_EXTENDED's
-#: wider window has nothing to add, and its laying wants the cut line's last words in the clue). The words laid are the printed line's
-#: from the clue's break to its line's end, kept only where (1) two readers of different engines (ocr_clues.FAMILIES: RapidOCR's
-#: ch and en5 share a detector and its misreads, Tesseract is the other) print them letter for letter, (2) each is a known word (a shared
-#: misread is no word: "ia depresaion", "ngures"), none opens a capital mid-sentence (another print glued on), (3) the clue's own words
-#: after the break line up in order with the line's (a word the clue already holds, within a letter, keeps the clue's spelling; a clue
-#: word that is none of the line's, after the break, is the clue's next line, kept after the laid words, and none of those is a word
-#: laid), (4) the line's last word stands only where the line does not run to its window's right edge (the window cut it) or the clue
-#: already holds it; one that ends in a hyphen is joined to the clue's next word as a known word, else nothing is laid. The clue must
-#: then hold the line (_missing_at). Anything else stays as it was, and the page stays held.
-def _hyphen_end(word):
-    return bool(re.search(r"[-\u2010-\u2015]\W*$", word))
-
-
-def _known(raw):
-    """Whether the printed word `raw` is a known word (each part of a hyphenated one), a stop or quote off its ends."""
-    core = re.sub(r"^[^\w']+|[^\w']+$", "", raw)
-    parts = [p for p in re.split(r"[-\u2010-\u2015]", core) if p]
-    return bool(parts) and all(ocr_clues.is_word(p) for p in parts)
-
-
-def _two_off(a, b):
-    """Whether the spellings `a` and `b` are the same word misread: within a letter, or two for words of five letters or more."""
-    if ocr_clues.within_one(a, b):
-        return True
-    return min(len(a), len(b)) >= 5 and any(ocr_clues.within_one(a[:i] + a[i + 1:], b) or ocr_clues.within_one(a, b[:i] + b[i + 1:])
-                                             for i in range(max(len(a), len(b))))
-
-
-def _doubled(held, last, nxt):
-    """Whether the clue's word `held` at the break (the line's own word there) may as well have opened the clue's next line, the corpus's
-    clues printing `last` then `held` then `nxt` more often than `last` then `nxt`: the laid words would then lack it before `nxt`."""
-    _, pairs, _ = ocr_clues.clue_lm()
-    return min(pairs.get(f"{last} {held}", 0), pairs.get(f"{held} {nxt}", 0)) > pairs.get(f"{last} {nxt}", 0)
-
-
-def _cut_alignment(rest, line, cut=False):
-    """{place in `line`: place in `rest`} of the longest run of `rest`'s words that stand in order among `line`'s (a letter off for a word
-    over three letters; with `cut` (the line's last word is no whole word: a window's edge or a hyphen cut it) the line's last word may be
-    the start of the clue's)."""
-    def alike(r, t, last):
-        return r == t or (len(t) > 3 and ocr_clues.within_one(r, t)) or (cut and last and len(t) >= 2 and r.startswith(t))
-    n, m = len(rest), len(line)
-    best = [[0] * (m + 1) for _ in range(n + 1)]
-    for i in range(n - 1, -1, -1):
-        for t in range(m - 1, -1, -1):
-            best[i][t] = max(best[i + 1][t], best[i][t + 1], best[i + 1][t + 1] + 1 if alike(rest[i], line[t], t == m - 1) else 0)
-    out, i, t = {}, 0, 0
-    while i < n and t < m:
-        if alike(rest[i], line[t], t == m - 1) and best[i][t] == best[i + 1][t + 1] + 1:
-            out[t] = i
-            i, t = i + 1, t + 1
-        elif best[i + 1][t] >= best[i][t + 1]:
-            i += 1
-        else:
-            t += 1
-    return out
-
-
-#: A later line of a clue: the clue's own lines under its numbered first line, in its column, down to the column's next number.
-_LATER_WIDTH = 120
-#: A line's end on the clue's count: "(7)", "(5, 4)", a reader's "\uff087)" or "7)".
-_COUNT_END = re.compile(r"[(\uff08]?\s*\d{1,2}(?:\s*[,.\-]\s*\d{1,2})*\s*[)\uff09]\s*$")
-
-
-def _later_lines(readers, number, box):
-    """([(reader, window's right edge, the line's words, whether its window cut it, its box)] each later line of the clue `number` whose
-    first line stands at `box`, in any window of `readers` holding that first line), whether that first line ends on the clue's count (no
-    line follows). The later lines are those under the first line, in its column (left from just short of the first line's to
-    _LATER_WIDTH right of it), down to the first line headed by a number or ending on a count. A line's words are its letters
-    only, cut at a figure (as _line_words)."""
-    found_first, counted, out = False, False, []
-    for who, windows in enumerate(readers):
-        for right, found in windows:
-            ordered = sorted(found, key=lambda ln: (ln[1], ln[0]))
-            first = next((ln for ln in ordered if abs(ln[0] - box[0]) <= 6 and abs(ln[1] - box[1]) <= 8 and _line_words(ln[4])[0] == number), None)
-            if first is None:
-                continue
-            found_first = True
-            counted = counted or bool(_COUNT_END.search(first[4]))
-            if _COUNT_END.search(first[4]):
-                continue
-            for ln in ordered:
-                if ln[1] <= first[1] + 8 or not first[0] - 6 <= ln[0] <= first[0] + _LATER_WIDTH:
-                    continue
-                if _line_words(ln[4])[0] is not None:
-                    break
-                words = []
-                for w in ln[4].split():
-                    if re.search(r"\d", w):
-                        break
-                    if letters := re.sub(r"[\W_]+", "", w).lower():
-                        words.append(letters)
-                if sum(map(len, words)) >= 3:
-                    out.append((who, right, tuple(words), ln[2] >= right - crop_window.EDGE, tuple(ln[:4])))
-                if _COUNT_END.search(ln[4]):
-                    break  # the clue's last line
-    return out, found_first and counted
-
-
-def _in_clue(line, clue, at):
-    """The place in `clue`'s words after which the words of `line` (a later line) are all found in order from place `at`, or None: a word
-    is held when the clue has it, a letter off for one over three letters, the line's first word a clue word's end (a word broken at the
-    line before: "ernment" of "government") and its last word a clue word's start ("gov")."""
-    for k, w in enumerate(line):
-        for i in range(max(at - 1, 0) if k == 0 else at, len(clue)):
-            c = clue[i]
-            broken = k == 0 and len(w) >= 3 and len(c) > len(w) and c.endswith(w)  # the word the line before broke
-            if i < at and not broken:
-                continue
-            if c == w or (len(w) > 3 and ocr_clues.within_one(c, w)) or (k == len(line) - 1 and len(w) >= 2 and c.startswith(w)) or broken:
-                at = i + 1
-                break
-        else:
-            return None
-    return at
-
-
-def _later_settled(readers, number, box, new):
-    """Whether each later line of the clue `number` (first line at `box`) is settled (CUT_LATER) and the clue `new` holds its words: two
-    readers print the line alike in windows that did not cut it, and its words stand in `new` in order. A mend lays the words a cut
-    line's readers print, so a window that cut the first line cut the lines under it too; the first line's agreement says nothing of
-    them. A clue whose first line ends on its count has none; a later line no cached window covers is not settled (no line is found
-    for a clue that goes on)."""
-    lines, counted = _later_lines(readers, number, box)
-    if counted:
-        return True
-    clusters = []
-    for ln in sorted(lines, key=lambda x: x[4][1]):
-        for c in clusters:
-            if abs(c[0][4][1] - ln[4][1]) <= 8:
-                c.append(ln)
-                break
-        else:
-            clusters.append([ln])
-    if not clusters:
-        return False
-    clue = [w for w in (re.sub(r"[\W_]+", "", t).lower() for t in new.split()) if w]
-    at = 0
-    for c in clusters:
-        by = {}
-        for who, _, words, edge, _ in c:
-            if not edge:
-                by.setdefault(words, set()).add(who)
-        # the longest line two readers print alike stands for the line
-        sure = [w for w, who in by.items() if len(who) >= 2]
-        if not sure:
-            return False
-        at = _in_clue(max(sure, key=lambda w: sum(map(len, w))), clue, at)
-        if at is None:
-            return False
-    return True
-
-
-def cut_laid_settled(text, seen, lines, readers, number):
-    """cut_laid's clue (CUT_MEND), kept only where every later line of the clue is settled too (_later_settled); else `text`."""
-    new = cut_laid(text, seen, [ln for by in lines for ln in by.get(number, ())])
-    if new != text and not _later_settled(readers, number, seen[0][8], new):
-        return text
-    return new
-
-
-def _swapped(pair, used, size):
-    """(pair with each clue word it leaves unpaired matched to the line word standing in its place, {those line words' places}), or
-    (None, set()) where a gap between two paired words (or the break and the first) holds other than one clue word against one line
-    word. `pair` is _cut_alignment's {place in the line: place in the clue's words after its break}, `used` the clue words it spans,
-    `size` the line's words."""
-    by_clue = {i: t for t, i in pair.items()}
-    out, swapped = dict(pair), set()
-    for i in range(used):
-        if i in by_clue:
-            continue
-        before = max((j for j in by_clue if j < i), default=-1)
-        after = min((j for j in by_clue if j > i), default=used)
-        t0 = by_clue.get(before, -1)
-        t1 = by_clue.get(after, size)
-        if after - before != 2 or t1 - t0 != 2:
-            return None, set()
-        out[t0 + 1] = i
-        swapped.add(t0 + 1)
-    return out, swapped
-
-
-def _end_settled(group, rivals):
-    """Whether a line of `rivals` (_whole_end's) that no window's edge cut, at the same place as the line `group` holds, prints the
-    very words of it: the window that cut the last word is not the only one, another has room after it (CUT_EDGE_SETTLED)."""
-    ws, box = group[0][0], group[0][8]
-    whole = "".join(ws)
-    return any(not edge and abs(at[0] - box[0]) <= 6 and abs(at[1] - box[1]) <= 8 and "".join(other) == whole
-               for other, _, _, edge, at in rivals)
-
-
-def _whole_end(group, rivals):
-    """Whether no other reading of the line `group` (_cut_seen's entries of readers that agree on it) reads its last word otherwise: each line
-    of `rivals` (every reader's and window's lines of the clue's number) at the same place (left within 6 px, top within 8, as edge_lines)
-    that no window's edge cut and that goes the same way up to the last word prints that word as the group does."""
-    ws, box = group[0][0], group[0][8]
-    whole = "".join(ws)
-    before = whole[:len(whole) - len(ws[-1])]
-    for other, _, _, edge, at in rivals:
-        found = "".join(other)
-        if not edge and abs(at[0] - box[0]) <= 6 and abs(at[1] - box[1]) <= 8 and len(found) > len(before) and found.startswith(before) \
-                and found != whole:
-            return False
-    return True
-
-
-def cut_laid(text, seen, rivals):
-    """`text` with the words CUT_MEND lays (the printed line's, from the clue's break to its end) where `seen` (_cut_seen's: each reader's
-    line of the clue) shows the clue cut and its readers agree; `text` itself where any rule holds it back. `rivals`: every reader's and
-    window's lines of the clue's number (_cut_lines')."""
-    words = text.split()
-    norm = _clue_letters(text)
-    if len(words) < 2 or not all(norm) or not _cut_shown(seen):
-        return text
-    groups = {}
-    for s in seen:
-        groups.setdefault((tuple(s[0][s[5]:]), s[6]), []).append(s)
-    sure = [g for g in groups.values() if len(g) >= 2]
-    if len(sure) != 1:
-        return text
-    group = sure[0]
-    line, at = group[0][0][group[0][5]:], group[0][6]
-    # each word as the readers print it: the spelling most print, the first of them when they split
-    printed = [max((g[2][g[5] + i] for g in group), key=lambda w: sum(o[2][o[5] + i] == w for o in group)) for i in range(len(line))]
-    printed = [re.sub(r"^[^\w'\"\u2018\u201c(\[]+", "", w) for w in printed]
-    capital = [any(g[1][g[5] + i] for g in group) for i in range(len(line))]
-    j, held = 0, 0
-    while j < len(norm) and held < at:
-        held += len(norm[j])
-        j += 1
-    if held != at:
-        return text
-    pair = _cut_alignment(norm[j:], line, any(g[3] for g in group) or _hyphen_end(printed[-1]) or not _known(printed[-1]))
-    used = max(pair.values(), default=-1) + 1
-    swapped = set()
-    if len(pair) != used:
-        # CUT_SWAP: one clue word between two held words that stands where the line has one other word is that word misread
-        # or spliced in (both readers print the line's), not a word the print has; two or more such words stay no knowing.
-        pair, swapped = _swapped(pair, used, len(line))
-        if pair is None or any(capital[i] or not _known(printed[i]) for i in swapped):
-            return text  # a word of the clue between its break and its next held word is none of the line's: no knowing which is right
-    tail = words[j + used:]
-    laid = [i for i in range(len(line)) if i not in pair]
-    last = len(line) - 1
-    joined = None
-    if last in laid:
-        if (any(g[3] for g in group) and not _end_settled(group, rivals)) or not _whole_end(group, rivals):
-            return text  # a window's edge cut the line's last word, or a reading of the line prints it otherwise
-        stem = re.sub(r"[-\u2010-\u2015]\W*$", "", printed[last])
-        if _hyphen_end(printed[last]):
-            if not tail or not _known(stem + tail[0]):
-                return text
-            joined = stem + tail[0]
-            laid.remove(last)
-        elif tail and _known(stem + tail[0]):
-            if _known(stem):
-                return text  # a word the line broke without a hyphen the reader saw ("twink" and "ling"): which it is cannot be told
-            joined = stem + tail[0]  # the line's last piece is no word of its own ("holi" and "day"): the print's break, joined
-            laid.remove(last)
-    if not (laid or joined) or any(capital[i] or not _known(printed[i]) for i in laid):
-        return text
-    if any(_two_off(r, line[i]) or ocr_clues.within_one(r, line[i][:len(r)]) for r in norm[j + used:] for i in laid):
-        return text  # the clue goes on with a word it would then print twice (a misreading of it), or the start of a laid word cut off ("note", "nothing")
-    if joined is None and tail and j and _doubled(norm[j - 1], line[last], norm[j + used]):
-        return text  # the clue's word at the break may as well start its next line: "a stand for" and "a canopy", not "a stand for canopy"
-    uni = ocr_clues.clue_lm()[0]
-
-    def spelt(i):
-        """the clue's word at line place i, or the line's where the readers print another word that the corpus's clues print oftener
-        ("him" for the clue's "hin", "in" for "ir"): the clue's spelling stands over a reader's only where it is the commoner word."""
-        mine = words[j + pair[i]]
-        if norm[j + pair[i]] != line[i] and _known(printed[i]) and uni.get(line[i], 0) > uni.get(norm[j + pair[i]], 0):
-            return printed[i]
-        return mine
-    out = [*words[:j], *(spelt(i) if i in pair and i not in swapped else printed[i]
-                         for i in range(len(line)) if joined is None or i != last)]
-    new = " ".join([*out, *([joined, *tail[1:]] if joined is not None else tail)])
-    letters = "".join(_clue_letters(new))
-    if not all(_missing_word(letters, s[0], s[1]) == (True, None) for s in group) or not _words_listed(new, group):
-        return text
-    return new
-
-
-def _words_listed(new, group):
-    """Whether every lower-case word of the laid clue `new` (each part of a hyphenated one) is in the word list the clue checks use
-    (_known), or is printed alike by two of `group`'s readers of different engines (ocr_clues.FAMILIES): a shared misread of one engine
-    is no second vote. A clue the mend lays holds no word the print's own readers could have invented."""
-    names = list(READERS)
-    for token in new.split():
-        core = re.sub(r"^[^\w']+|[^\w']+$", "", token)
-        if not core or not core[0].islower():
-            continue
-        for part in (p for p in re.split(r"[-\u2010-\u2015]", core) if p.isalpha()):
-            if _known(part):
-                continue
-            engines = {ocr_clues.FAMILIES.get(names[g[7]]) for g in group if part.lower() in [re.sub(r"\W+", "", w).lower() for w in g[0]]}
-            if len(engines - {None}) < 2:
-                return False
-    return True
-
-
 def vlm_boxes_reach(img, wins, columns, d, hit, tight=False):
     """vlm.boxes(img, wins, columns), each column's crop moved out at its right edge (edge_reach) to the far end of the lines the
     page's wider cached windows read longer: the crop is the span of the lines the window read, so a window that ended inside the print
@@ -25834,15 +15115,6 @@ def vlm_boxes_reach(img, wins, columns, d, hit, tight=False):
     if len(windows) < 2:
         return boxes
     return [edge_reach(windows, box, vlm.PAD) if box else box for box in boxes]
-
-
-def verdict_refused_blank(verdict, puzzle, causes=("no-reading-parses", "quick-set")):
-    """Whether the layout's own window `verdict` gave no reading to keep (refused for one of `causes`, no puzzle): it parsed nothing
-    ("no reading parses") or only the Quick's list ("quick-set"), so a window that parsed (poor as it is) is the page's reading, and
-    the one the VLM is shown first (ALT_PARSED: 2003-07-03's plain window read 19 clues of 38 lights while the layout's window
-    refused; the VLM pass read the layout's again and the page stayed refused. QUICK_DROPPED: the VLM pass dropped the "numbered"
-    window's cryptic it was handed first for the layout's Quick set: Telegraph 1950-10-02 34 lights, refused)."""
-    return puzzle is None and verdict.get("cause") in causes
 
 
 #: HANG_BLANK (r353: 109 of 130 Gale Times 1930-49 rows held for 1-3 blank lights show it in their cached windows): a clue
@@ -25888,30 +15160,6 @@ def indy_blank_clue(verdict, d):
 _CUT_SHOWN = {"n": 0}
 
 
-def fuller_clue(a, b, others):
-    """Whether clue text `b` is `a` made whole: fuller_reading (the held words kept in order, words no other clue has added), or the same
-    words with a bare number out of them (the next column's number that was glued in)."""
-    if not (a and b and a != b):
-        return False
-    if len(b) < len(a):
-        return b == " ".join(re.sub(r"(?<=[\s,;.])\d+(?=\s)", " ", a).split())
-    return len(b) > len(a) and bool(fuller_reading(a, b, others, ()))
-
-
-def fuller_merge(puzzle, more):
-    """`puzzle` with each clue `more` reads fuller (fuller_clue) laid in its place, and how many: the other clues, the blanks and the
-    verdict are the first read's, so nothing it had is lost."""
-    now = {entry_id(e): ((e.get("clue") or {}).get("text") or "") for e in more["entries"]}
-    merged, n = copy.deepcopy(puzzle), 0
-    for e in merged["entries"]:
-        lid = entry_id(e)
-        text = (e.get("clue") or {}).get("text") or ""
-        if fuller_clue(text, now.get(lid, ""), {k: t for k, t in now.items() if k != lid}):
-            e["clue"]["text"] = now[lid]
-            n += 1
-    return merged, n
-
-
 def _read_best(d, found, hit, solutions, vlm_for=False, first=None, dead=()):
     """_read_best_windows' best reading, read again with each reader's glued words parted at another reader's word breaks
     (GLUED_ALIKE: split_glued) when it left a light blank, and kept only if that reads better (crop_window.score: more
@@ -25942,21 +15190,6 @@ def _read_best(d, found, hit, solutions, vlm_for=False, first=None, dead=()):
             verdict["fullerClues"] = n
             return verdict, merged
     return verdict, puzzle
-
-
-def vlm_carried(v):
-    """COLUMN_GLUE: whether verdict `v` is a read no scan reader's own list parsed in ("unparsed" names every RapidOCR
-    reader it read, and the reading filed names the VLM): a window cut across the print's columns (a clue block of four
-    columns read as two, its crop's lines running straight across them) gives every reader's lines joined across the
-    gutters, which none parses, while the VLM, shown each double-width column, read the rows of both side by side and
-    the readings joined a continuation line of one column to another's clue (times-2844's 1a took 18a's words, 9a and
-    22a swapped "resolute"), a list that counts and fits the grid. Such a read is not settled while another window of the
-    page can be read, and loses a tie in score to one a reader parsed (times-2844: the "halves"/"quarters" window)."""
-    if not isinstance(v, dict):
-        return False
-    unparsed, readings = v.get("unparsed") or {}, v.get("readings") or ()
-    return "vlm" in readings and len(unparsed) >= 2 and all(k in unparsed for k in readings if k != "vlm") \
-        and not v.get("refused")
 
 
 def glue_suspect(v):
@@ -25991,22 +15224,6 @@ def furniture_runs(puzzle):
         if text and furniture_words.stripped(text) != re.sub(r"\s+", " ", text).strip():
             n += 1
     return n
-
-
-#: TITLE_QUARTERS_FIRST (the windows "titlequarters" and "titlequartersheads", _read_window's alt kinds): the four-column read of a
-#: clues-above page whose title heads its grid and whose ink under the grid holds the three gutters of four clue columns. Failure
-#: shapes, Gale Telegraph 1930-37 (~30 pages "no reading parses", clue lists in four columns under the grid, ACROSS over the first
-#: two, DOWN under it and on in the third and fourth): the window was queued at the front by _read_page_routed but then pushed behind
-#: the ringed, numbered, hang and grow windows (each inserted at the front later), whose OCR spent the optional share before it was
-#: reached: of 32 such pages 21 have no cached window under their grid at all, though 23 show both the title-over-grid and the
-#: four-gutter ink evidence (the other 9 are not helped here). Read-time only: no scan, solution or key reads it.
-TITLE_QUARTERS_KINDS = ("titlequarters", "titlequartersheads")
-
-
-def alt_rank(kind):
-    """The order of the alternate windows' kinds in read_page's loop: LATTICE_FIRST (the lattice window, offered only when the located grid
-    read no lattice and another box is the lattice near the title), then the title quarters, the ringed window, the rest."""
-    return -1 if kind == "latticegrid" else 0 if kind in TITLE_QUARTERS_KINDS else 1 if kind in (RING_ALT, LEFT_OVER) else 2
 
 
 def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead=()):
@@ -26291,19 +15508,6 @@ def _read_best_windows(d, found, hit, solutions, vlm_for=False, first=None, dead
     return best[1], best[2]
 
 
-def carry_preamble(verdict, puzzle, seen):
-    """PREAMBLE_CARRY: a winning window that read no printed note (puzzle["preamble"]) takes the first one another window read
-    in the same call found (ftcryptic-7325: the gutter window began 67 px above ACROSS and lost the note the default window saw),
-    on the puzzle and its verdict both. A note the winner read stands."""
-    if puzzle is None or puzzle.get("preamble"):
-        return
-    for v, p in seen:
-        if p is not None and p is not puzzle and p.get("preamble"):
-            puzzle["preamble"] = p["preamble"]
-            verdict["preamble"] = (v or {}).get("preamble") or p["preamble"]
-            return
-
-
 #: LEND_POOL (every window of every paper, read-time only: no scan, solution or key reads it; 23 unfiled Gale Telegraph and Sunday Times pages
 #: read 12-13 after GROW_WIDE: of 142 lights "no reading laid a clue on it", 112 had their number in a numbered column of a cached window,
 #: 67 of them on pages whose default window was the one kept): a page's windows are each read whole, one kept, and a clue another window
@@ -26314,405 +15518,11 @@ def carry_preamble(verdict, puzzle, seen):
 LEND_POOL = True
 
 
-def pooled_laid(best, seen):
-    """The clues laid by `best` (a verdict) and then by every verdict in `seen` ((verdict, puzzle) pairs): light -> (text, count, group), the
-    first window to lay a light holding it (LEND_POOL); None when none laid any."""
-    out = dict(best.get("_laid") or {})
-    for v, _ in seen:
-        for lid, t in (v.get("_laid") or {}).items():
-            out.setdefault(lid, t)
-    return out or None
-
-
 #: LEND_LATE (every paper, read-time only: no scan, solution or key reads it): the kept window of a page is read again lent what a
 #: window read after it laid for its blank lights (late_lent), where LEND_POOL lent only forwards. Gale Telegraph 1958 (10072, 10091,
 #: 10087, 10085, 10069, 10064, 10063, 10055 and 8 more of 173 pages read 12-14): 1-across, 9-across, 2-down, 3-down, the first lines
 #: under the lists' headings, were blank in the kept first-step window while the grown window's cached words hold them in both readers.
 LEND_LATE = True
-
-
-def late_lent(best, seen):
-    """The lights `best` (a verdict) left blank "no reading laid a clue on it" that another window of `seen` ((verdict, puzzle) pairs)
-    laid with text and no group (lend_laid then checks the count against the grid); empty when none (LEND_LATE)."""
-    want = {lid for lid, why in (best.get("blank") or {}).items() if str(why).startswith("no reading laid a clue on it")}
-    out = set()
-    for v, _ in seen:
-        if v is best:
-            continue
-        for lid, t in (v.get("_laid") or {}).items():
-            if lid in want and t and (t[0] or "").strip() and not t[2]:
-                out.add(lid)
-    return out
-
-
-def lend_laid(laid, blank, lent, uncounted=False, lengths=None):
-    """(laid, blank, {lights}) with each blank light that `lent` (another window's laid
-    clues, light -> (text, count, group)) has a clue for, of the same count, laid with
-    that clue: the VLM is then asked only for what no window has read yet. `uncounted`:
-    a blank light laid with no count at all takes the lent clue's count too. With `lengths`
-    (light -> cells, the grid's) a light the read held no entry for, or one whose count differs, takes the lent
-    clue when its count fills the light's cells (LEND_POOL)."""
-    laid, blank, got = dict(laid), dict(blank), set()
-    for lid in list(blank):
-        theirs, mine = lent.get(lid), laid.get(lid)
-        if theirs and (theirs[0] or "").strip() and mine is not None and \
-                (theirs[1] == mine[1] or (uncounted and not mine[1] and theirs[1])):
-            laid[lid] = (theirs[0], theirs[1] if uncounted else mine[1], mine[2])
-            del blank[lid]
-            got.add(lid)
-        elif lengths and theirs and (theirs[0] or "").strip() and not theirs[2] and not (mine and mine[2]) and theirs[1] \
-                and ftp.count(theirs[1]) == lengths.get(lid):
-            laid[lid] = (theirs[0], theirs[1], None)
-            del blank[lid]
-            got.add(lid)
-    return laid, blank, got
-
-
-def ocr_letters(text):
-    """The lower-case letters of a clue's text, its words' shape and spacing aside."""
-    return re.sub(r"[^a-z]", "", ocr_clues.clean(text or "").lower())
-
-
-def mid_other(read, laid, blank, parse, lengths):
-    """(laid, blank) with each light the vote left blank "starts mid-clue" laid from the one reading that printed its
-    clue whole, when another reading's clue for the light is only that clue's tail (a reader lost the clue's first line
-    of two: "ingit! (9)" for "One with line, famous for shoot-ing it! (9)"): the whole one's count fills the light and the
-    vote of the other readings, run as relaid() runs it, keeps its words. Gale Sunday Telegraph's two readers print no
-    third to outvote the one that lost the line, which relaid() (RELAID_READINGS) needs."""
-    laid, blank = dict(laid), dict(blank)
-    parsed = {k: (parse(t)[0] if t.strip() else None) for k, t in read.items()}
-    for lid in sorted(blank):
-        if blank[lid] != "starts mid-clue":
-            continue
-        group = (laid.get(lid) or ("", None, None))[2]
-        if group or not lengths.get(lid):
-            continue
-        n, direction = lid.split("-")
-        cells = lengths[lid]
-        own = {k: next((c for c in (p or {}).get(direction, ()) if c["tokens"] and int(n) in c["tokens"][0]
-                        and len(c["tokens"]) == 1 and c["see"] is None), None) for k, p in parsed.items()}
-        lower = r"[^A-Za-z\"'(]*[a-z]"
-        fit = lambda c: any(clue_text.count_total(e) == cells for e in c.get("enums") or ())
-        # A tail: the lower-case clue a reading prints for the light (its number read), or one no number heads whose
-        # count fills it ("told (6)" between 23 and 25).
-        tails = {ocr_letters(c["text"]) for c in own.values() if c is not None and ocr_letters(c["text"])
-                 and re.match(lower, ocr_clues.clean(c["text"]))}
-        numberless = [(k, c) for k, p in parsed.items() for c in (p or {}).get(direction, ())
-                      if not (c["tokens"] and c["tokens"][0]) and c["see"] is None and ocr_clues.tokens(c["text"])]
-        tails |= {ocr_letters(c["text"]) for k, c in numberless if fit(c) and re.match(lower, ocr_clues.clean(c["text"]))
-                  and ocr_letters(c["text"])}
-        own = {k: c for k, c in own.items() if c is not None and ocr_clues.tokens(c["text"])}
-        # The light after's clue as the readings print it: a reading that lost the count between two clues printed
-        # them as one ("Bring out criminal when told American volume ...").
-        later = sorted(int(k.split("-")[0]) for k in lengths if k.endswith("-" + direction) and int(k.split("-")[0]) > int(n))[:1]
-        after = {ocr_letters(c["text"]) for p in parsed.values() for c in (p or {}).get(direction, ())
-                 if later and c["tokens"] and c["tokens"][0] and len(c["tokens"]) == 1 and later[0] in c["tokens"][0]}
-        # MID_NUMBERLESS: a reading that lost the clue's number printed its head: the one numberless clue (no
-        # number, no See) whose words end in the tail the other readings hold, cut off the clue after it.
-        loose = {}
-        for k, c in numberless:
-            if not tails or not fit(c):
-                continue
-            words = ocr_clues.clean(c["text"]).split()
-            for cut in range(len(words), 0, -1):
-                head = ocr_letters(" ".join(words[:cut]))
-                rest = ocr_letters(" ".join(words[cut:]))
-                if any(head.endswith(t) and len(head) > len(t) for t in tails) \
-                        and (cut == len(words) or any(len(a) >= 6 and rest.startswith(a[:6]) for a in after)):
-                    loose[f"{k}#"] = dict(c, text=" ".join(words[:cut]))
-                    break
-        if len(loose) == 1:
-            own.update(loose)
-        for k, clue in sorted(own.items()):
-            whole = ocr_clues.clean(clue["text"])
-            fill = sorted(ocr_clues.shape(e) for e in clue.get("enums") or () if clue_text.count_total(e) == cells)
-            if not fill or not re.match(r"[A-Z\"'(\u2018\u201c]", whole):
-                continue
-            # Another reading prints the clue's end (its letters and digits, however it spaces them) but not its
-            # start: "ingit!(9)" for "shooting it!", "0verlookedonparade?" for "Overlooked on parade?".
-            end = re.sub(r"[^a-z]", "", whole.lower())[-5:]
-            if len(end) < 5 or not any(end in re.sub(r"[^a-z0-9]", "", t.lower()) for j, t in read.items() if j != k):
-                continue
-            others = [t for j, t in read.items() if j != k and t.strip()]
-            got, why = ocr_clues.reconcile({lid: (whole, fill[0], None)}, others, lengths)
-            text, count, _ = got[lid]
-            if str(why.get(lid, "")).startswith("no other reading has"):
-                # The other readings lost the clue's first line, so none has its opening words: the one reading's
-                # (a reader of its own) stand, its words all known (suspect), the clue's end borne out above.
-                text = whole
-            if not text or ocr_clues.fault(text, count, cells) or ocr_clues.suspect(text) or \
-                    (lid in why and text != whole) or ocr_clues.split_added(whole, text):
-                continue
-            laid[lid] = (text, count, None)
-            del blank[lid]
-            break
-    return laid, blank
-
-
-#: How alike (ratio of the lower-case letters alone) two readers' lines must be for split_glued() to part one's glued
-#: words at the other's word breaks.
-GLUED_ALIKE = 0.85
-#: The fewest letters in a run that is no word for it to be taken for words run together.
-GLUED_RUN = 12
-#: The fewest letters in a run that is no word for split_glued_line() to part it when every part it makes is a listed word
-#: (a shorter run than GLUED_RUN: "totheland", "earntfrom", "ofdrinks"); the other reader's breaks still say where.
-GLUED_SHORT = 6
-GLUED_TOKEN = re.compile(r"[A-Za-z']+")
-#: Read-time switch of the glued-word split (ungluing()); `n` counts the lines the current read split.
-_UNGLUE = {"on": False, "n": 0}
-
-
-def _letter_breaks(line):
-    """(letters, breaks): the lower-case letters of `line` and the letter indexes where a word of it starts."""
-    letters, breaks, prior = [], [], False
-    for ch in line:
-        if "a" <= ch.lower() <= "z":
-            if not prior:
-                breaks.append(len(letters))
-            letters.append(ch.lower())
-            prior = True
-        elif ch not in "'’":
-            prior = False
-    return "".join(letters), breaks
-
-
-def split_glued_line(line, other):
-    """`line` with each word of it run together (a letter run of GLUED_RUN or more that is no word) parted at the word breaks
-    of `other`, another reader's line of the same print (GLUED_ALIKE alike by letters): the breaks `other` has are mapped
-    onto `line`'s letters through the aligned blocks, and a space goes only inside a glued run, before a letter. A line
-    with no glued run, or no break to map, comes back as it was. It reads the two lines alone, whatever the paper."""
-    runs = [m for m in GLUED_TOKEN.finditer(line)
-            if len(re.sub(r"[^A-Za-z]", "", m.group())) >= GLUED_SHORT and not ocr_clues.is_word(m.group().lower())]
-    if not runs:
-        return line
-    starts, seen = {}, 0  # the letter index each short run starts at (GLUED_SHORT), for its parts' check below
-    for pos, ch in enumerate(line):
-        starts[pos] = seen
-        seen += "a" <= ch.lower() <= "z"
-    a, _ = _letter_breaks(line)
-    b, breaks = _letter_breaks(other)
-    sm = SequenceMatcher(None, a, b, autojunk=False)
-    if sm.ratio() < GLUED_ALIKE:
-        return line
-    to_a = {}  # b's letter index -> a's
-    for tag, a1, a2, b1, b2 in sm.get_opcodes():
-        for j in range(b1, b2):
-            if tag == "equal":
-                to_a[j] = a1 + (j - b1)
-            elif tag == "replace" and a2 > a1:
-                to_a[j] = a1 + min(a2 - a1 - 1, int((j - b1) * (a2 - a1) / (b2 - b1)))
-            else:
-                to_a[j] = a1
-    cut = {to_a[j] for j in breaks if j in to_a and 0 < to_a[j] < len(a)}
-    for m in runs:
-        letters = re.sub(r"[^A-Za-z]", "", m.group())
-        if len(letters) >= GLUED_RUN:
-            continue
-        # A shorter run is parted only where every part is a listed word of two letters or more: the other reader's breaks
-        # alone are not proof for a run that may be one rare word.
-        lo = starts[m.start()]
-        inside = sorted(c - lo for c in cut if lo < c < lo + len(letters))
-        edges = [0] + inside + [len(letters)]
-        parts = [letters[x:y].lower() for x, y in zip(edges, edges[1:])]
-        if not inside or any(len(x) < 2 or not ocr_clues.is_word(x) for x in parts):
-            cut -= {lo + c for c in inside}
-    runs = [m for m in runs if len(re.sub(r"[^A-Za-z]", "", m.group())) >= GLUED_RUN
-            or any(starts[m.start()] < c < starts[m.start()] + len(re.sub(r"[^A-Za-z]", "", m.group())) for c in cut)]
-    if not runs:
-        return line
-    spans = [(m.start(), m.end()) for m in runs]
-    out, i = [], 0
-    for pos, ch in enumerate(line):
-        if "a" <= ch.lower() <= "z":
-            if i in cut and out and out[-1].isalpha() and any(s < pos < e for s, e in spans):
-                out.append(" ")
-            i += 1
-        out.append(ch)
-    return "".join(out)
-
-
-def split_glued(texts):
-    """(texts, n): each reader's lines with its glued words parted at the word breaks of the best-like line of another reader
-    (split_glued_line); n lines changed. A line with no glued word is left alone, so a page no reader ran words together
-    on reads as it did."""
-    lines = {k: t.splitlines() for k, t in texts.items() if t.strip()}
-    out, n = dict(texts), 0
-    for k, mine in lines.items():
-        new = []
-        for ln in mine:
-            fixed = ln
-            if re.search(r"[A-Za-z']{%d,}" % GLUED_SHORT, ln):
-                best = (GLUED_ALIKE, None)
-                a = _letter_breaks(ln)[0]
-                for k2, theirs in lines.items():
-                    if k2 == k:
-                        continue
-                    for other in theirs:
-                        b = _letter_breaks(other)[0]
-                        if not b or abs(len(a) - len(b)) > 0.15 * len(a) + 2:
-                            continue
-                        m = SequenceMatcher(None, a, b, autojunk=False)
-                        if m.real_quick_ratio() >= best[0] and m.quick_ratio() >= best[0]:
-                            r = m.ratio()
-                            if r > best[0] or (r == best[0] and best[1] is None):
-                                best = (r, other)
-                if best[1] is not None:
-                    fixed = split_glued_line(ln, best[1])
-            n += fixed != ln
-            new.append(fixed)
-        out[k] = "\n".join(new)
-    return out, n
-
-
-#: A clue number a reader prints at a line's start (1-2 digits, then the clue's words), for number_restored().
-LEAD_NUMBER = re.compile(r"[\s\[|]*(\d{1,2})\.?\s+(?=[A-Za-z\"'\u2018\u201c(])")
-
-
-def number_restored(cols):
-    """({reader: columns}, n): each reader's column line that opens a clue with no number (the line before it ends with a
-    count, it starts with a letter or quote, and no number stands in front of it) given the number another reader prints at that
-    row's start: a line of another reader that overlaps its rows by half its height, starts within one line's height of its
-    left edge and opens on a clue number. Every reader that has a number there must have the same one. The words stay
-    the reader's own; only the number lost with the line's first box comes from the second reader, so the clue is
-    found under its number in the reader whose words it has (a number box read apart by one reader, glued or lost by
-    another: Sunday Telegraph 1984-10-28's "Mean to affirm how old you are" ch/en5, whose "4" only the word reader read).
-    Lines of a column's first row, after a line with no count, and lines already numbered stay as read. It reads
-    the columns alone, whatever the paper."""
-    out, n = {}, 0
-    if not isinstance(cols, dict) or len(cols) < 2:
-        return out, n
-    for k, mine in cols.items():
-        if not isinstance(mine, (list, tuple)):
-            continue
-        fresh, changed = [], False
-        for col in mine:
-            col = list(col)
-            for i in range(1, len(col)):
-                prev, line = col[i - 1], col[i]
-                text = str(line[4])
-                if LEAD_NUMBER.match(text) or re.match(r"[\s\[|]*\d", text) or not re.match(r"[\s\[|]*[A-Za-z\"'\u2018\u201c(]", text) \
-                        or not CLUE_COUNT_END.search(str(prev[4]).strip()):
-                    continue
-                height = max(1, line[1] - line[0])
-                said = set()
-                for k2, theirs in cols.items():
-                    if k2 == k or not isinstance(theirs, (list, tuple)):
-                        continue
-                    for col2 in theirs:
-                        for other in col2:
-                            if min(line[1], other[1]) - max(line[0], other[0]) >= 0.5 * height \
-                                    and abs(other[2] - line[2]) <= height and (m := LEAD_NUMBER.match(str(other[4]))):
-                                said.add(int(m.group(1)))
-                if len(said) == 1:
-                    col[i] = (*line[:4], f"{said.pop()} {text.lstrip()}", *line[5:])
-                    changed = True
-                    n += 1
-            fresh.append(col)
-        if changed:
-            out[k] = fresh
-    return out, n
-
-
-#: The most tokens of another reader's line that one flagged token of a line may stand for (respace_flagged()).
-RESPACE_TOKENS = 8
-#: The fewest letters and figures a flagged token holds for respace_flagged() to part it on one confirmed neighbour: a
-#: shorter one needs both its neighbours (the words either side) confirmed.
-RESPACE_SHORT = 5
-
-
-def _alnum(text):
-    """The lower-case letters and figures of `text` alone."""
-    return re.sub(r"[^a-z0-9]", "", text.lower())
-
-
-def _flagged(text):
-    """The words of `text` ocr_clues.suspect() flags, bracket faults (a fragment's own) apart."""
-    return [f for f in ocr_clues.suspect(text) if "bracket" not in f[1]]
-
-
-def respace_flagged(texts):
-    """(texts, n): each reader's line with each token ocr_clues.suspect() flags (a word run into the next over a mark,
-    "land:a", "least),oneof", "mostof", "of1") put as another reader prints it: where a run of two to RESPACE_TOKENS tokens of
-    another reader's lines holds the same letters and figures, in the same order, as the flagged token, and suspect() flags
-    nothing in that run, and the words either side of the token are the run's (one side at least; both for a token of fewer than
-    RESPACE_SHORT letters and figures), the token is replaced by that run. The letters and figures stay the reader's own (they
-    are equal); only the gaps and marks come from the other reader, so the two readers agree on every letter of the word. A
-    token no other reader prints so, and a line with no flagged token, stay as read. It reads the lines alone, whatever the
-    paper."""
-    toks = {k: [ln.split() for ln in t.splitlines()] for k, t in texts.items() if t.strip()}
-    out, n = dict(texts), 0
-    for k, lines in toks.items():
-        new = []
-        for ws in lines:
-            res, i = [], 0
-            while i < len(ws):
-                w = ws[i]
-                run = None
-                mine = _alnum(w)
-                if mine and _flagged(w):
-                    left = _alnum(ws[i - 1]) if i else ""
-                    right = _alnum(ws[i + 1]) if i + 1 < len(ws) else ""
-                    for k2, theirs in toks.items():
-                        if k2 == k or run:
-                            continue
-                        for ts in theirs:
-                            for a in range(len(ts)):
-                                joined = ""
-                                for b in range(a, min(len(ts), a + RESPACE_TOKENS)):
-                                    joined += _alnum(ts[b])
-                                    if len(joined) > len(mine) or not mine.startswith(joined):
-                                        break
-                                    if joined != mine or b == a:
-                                        continue
-                                    before = _alnum(ts[a - 1]) if a else ""
-                                    after = _alnum(ts[b + 1]) if b + 1 < len(ts) else ""
-                                    sides = (bool(left) and left == before) + (bool(right) and right == after)
-                                    if (sides >= 2 or (sides and len(mine) >= RESPACE_SHORT)) \
-                                            and not _flagged(" ".join(ts[a:b + 1])):
-                                        run = ts[a:b + 1]
-                                    break
-                                if run:
-                                    break
-                            if run:
-                                break
-                if run:
-                    res += run
-                    n += 1
-                else:
-                    res.append(w)
-                i += 1
-            new.append(" ".join(res) if res != ws else None)
-        out[k] = "\n".join(nw if nw is not None else ln for nw, ln in zip(new, texts[k].splitlines()))
-    return out, n
-
-
-@contextlib.contextmanager
-def ungluing():
-    """Reads inside it part each reader's glued words at another reader's breaks (split_glued) before voting."""
-    was, _UNGLUE["on"], _UNGLUE["n"] = _UNGLUE["on"], True, 0
-    try:
-        yield _UNGLUE
-    finally:
-        _UNGLUE["on"] = was
-
-
-#: NOTICE_TAIL (a read-time alternate, columns() and _read_best): a clue column right of the grid that opens on print that is no
-#: clue (the prize winners' notice, a solutions-line box) then white space then NOT a numbered clue but the carried tail of the
-#: clue the column before ended in, the numbered clues of the column after it, ended the column at the notice and laid none of
-#: them ("no reading laid a clue on it" on each, Guardian 1998-03-02 No 21,211: 20, 21 and 23 down, the third column's).
-#: Rule (any paper whose page measures it: a third column under such print): when a poor read met that layout (columns() counts
-#: it in "seen", acting only when "on"), the page is read again with the column restarted at the line after the gap, and that
-#: read is kept only if it scores better (crop_window.score). A page that reads whole or has no such column is never read twice.
-_NOTICE_TAIL = {"on": False, "seen": 0}
-
-
-def notice_tail_line(col, line):
-    """Whether `line`, opening past a gap on a column's kept print with no clue number, is where the column's clues restart: an
-    unheaded line with a numbered clue after it in `col`. Counts the layout when read as it is; True only inside notice_tail_read()."""
-    if clue_text.heading_of(line[4]) or not any(NUMBERED_LINE.match(o[4]) for o in col if o[0] > line[0]):
-        return False
-    _NOTICE_TAIL["seen"] += 1
-    return _NOTICE_TAIL["on"]
 
 
 def notice_tail_read(d, found, hit, solutions, vlm_for, first, dead, verdict, puzzle):
@@ -26731,53 +15541,6 @@ def notice_tail_read(d, found, hit, solutions, vlm_for, first, dead, verdict, pu
         return verdict, puzzle
     more["noticeTail"] = True
     return more, more_puzzle
-
-
-#: How like another reading's clue for a light must be (ocr_clues.similar of the lower-case text) for vote_other() to count
-#: that reading as printing the clue.
-VOTE_OTHER_ALIKE = 0.7
-
-
-def vote_other(read, laid, blank, parse, lengths):
-    """(laid, blank) with each light the vote left blank "no other reading has 'word'" laid again with each reading's own
-    clue for it in turn as the clue voted (the others the voters), the first that wins and passes. The page's list is
-    led by one reader (led_list) and its clue is the one voted: that reader's glued or garbled word ("movnga problem")
-    aligns so the clue's last word pairs with nothing and no reader has it, though a reader that spelt the clue whole
-    ("moving a problem") is borne out by both the others (Gale Sunday Telegraph 1984-06-24 9 across). The 2-reader rule
-    stands: another reading must print a like clue for the light (VOTE_OTHER_ALIKE) and the vote must hold every word
-    of it, as relaid()'s does (which asks a reprint's reading too)."""
-    laid, blank = dict(laid), dict(blank)
-    parsed = {k: (parse(t)[0] if t.strip() else None) for k, t in read.items()}
-    for lid in sorted(blank):
-        if not str(blank[lid]).startswith("no other reading has"):
-            continue
-        group = (laid.get(lid) or ("", None, None))[2]
-        if group or not lengths.get(lid):
-            continue
-        n, way = lid.split("-")
-        cells = lengths[lid]
-        own = {k: next((c for c in (p or {}).get(way, ()) if c["tokens"] and int(n) in c["tokens"][0]
-                        and len(c["tokens"]) == 1 and c["see"] is None), None) for k, p in parsed.items()}
-        own = {k: c for k, c in own.items() if c is not None and ocr_clues.tokens(c["text"])}
-        words = {k: ocr_clues.clean(c["text"]).lower() for k, c in own.items()}
-        same = {k: sum(w == o for o in words.values()) for k, w in words.items()}
-        for k, clue in sorted(own.items(), key=lambda kc: (-same[kc[0]], kc[0])):
-            whole = ocr_clues.clean(clue["text"])
-            fill = sorted(ocr_clues.shape(e) for e in clue.get("enums") or () if clue_text.count_total(e) == cells)
-            if not fill or not re.match(r"[A-Z\"'(‘“]", whole):
-                continue
-            if not any(ocr_clues.similar(words[j], words[k]) >= VOTE_OTHER_ALIKE for j in own if j != k):
-                continue
-            others = [t for j, t in read.items() if j != k and t.strip()]
-            got, why = ocr_clues.reconcile({lid: (whole, fill[0], None)}, others, lengths)
-            text, count, _ = got[lid]
-            if lid in why or not text or ocr_clues.fault(text, count, cells) or ocr_clues.suspect(text) \
-                    or ocr_clues.split_added(whole, text):
-                continue
-            laid[lid] = (text, count, None)
-            del blank[lid]
-            break
-    return laid, blank
 
 
 def _read_page(d, found, hit, solutions, vlm_for, alt, alts, lent=None, defer=False):
@@ -26997,19 +15760,6 @@ INDY_NEAR_GRID = "Independent page whose live grid stood against its title, besi
 LATTICE_GRID = "page whose located grid read no lattice, the lattice block near its title read as the grid since"
 
 
-#: ALT_WINDOW_PAPERS: the Gale daily and Sunday cryptic papers (the Mephisto, Listener, Jumbo and TLS readers are their own).
-#: An alternate clue window (underleft, neargrid, deepover, thirdtop, headleft/headwide, sideright) is offered to each of them
-#: whose page MEASURES the layout it reads (grid side, overhang, gutter, heading position), tried only after a poor default
-#: read and kept only if _read_best scores it better, so no paper's filed page can get worse: the paper is not the evidence.
-ALT_WINDOW_PAPERS = frozenset({"gale", "galeft", "galeindependent", "galetelegraph", "galesundaytelegraph", "galesundaytimes",
-                               "galeindysunday"})
-
-
-def alt_window_paper(paper):
-    """Whether `paper` is offered the alternate windows its page's measured layout calls for (ALT_WINDOW_PAPERS)."""
-    return paper.key in ALT_WINDOW_PAPERS
-
-
 def indy_near_grid(img, title, gbox):
     """The lattice grid in the band between `title`'s foot and `gbox` (the located grid), when `gbox` starts more than its own
     height under that foot; else None. The band's right edge is cut at each ink gutter (columns of the band with next to no
@@ -27044,11 +15794,6 @@ def indy_near_grid(img, title, gbox):
 def indy_title_grid(img, title):
     """A Gale Independent page's title_grid: ink from the title's foot."""
     return title_grid(img, title)
-
-
-def box_lattice(img, box):
-    """Whether the ink of `box` on page `img` shows a crossword's lattice (trove_grid.lattice)."""
-    return trove_grid.lattice(img.crop(tuple(box)))
 
 
 #: LATTICE_UNDER: the grid a Gale Telegraph page prints under its clues, whose ink is a square showing a crossword's lattice
@@ -28090,8 +16835,6 @@ def sunday_times_band(img, gbox, title, key, paper):
 #: right of the grid starts no further than RING_BESIDE of it left of that edge; a gap between columns wider than half the median
 #: column ends the block, a span under half the median is a speck, not a column.
 RING_REACH, RING_DOWN_AT, RING_BESIDE, RING_FOOT, RING_MIN_COLUMNS = 0.5, 0.05, 0.25, 5, 3
-#: The alternative window's kind (_read_window_routed's alt).
-RING_ALT = "ringed"
 #: RING_TOP_RISE's window: "ringed" with its top raised over the first lines of its columns (ring_top_rise). It is read only after a "ringed" read
 #: that left a light blank while its top would rise (RING_RISE["seen"], set by ringed_columns), and kept only if _read_best scores it better,
 #: so a page whose top stands keeps the window it had, and a read at the raised top that loses lines (another crop, another reading) loses to it.
@@ -28367,14 +17110,6 @@ def word_spans(words, x0, reach):
     return spans
 
 
-#: LEFT_OVER (left_over_columns, any paper whose lists are not set over the grid alone; read-time only: no scan, solution or key
-#: reads it): the title over the whole block, the grid at its foot on the right, the clue columns over the grid AND left of it,
-#: running on down beside it (Gale Sunday Times 1943-05-16: five columns, two of them left of the grid, the second a narrow strip
-#: beside the solution of the week before; 1945-09-16: three, one left of the grid). The layout's own window takes the grid as
-#: under its title and reads under it and one column left of it, so the columns over the grid were never read ("no reading
-#: parses"), or took the title's first word alone and found no grid under it. The window "leftover", tried only after a default
-#: read refused for either, reads each column of the block from the ACROSS heading down, the grid blanked.
-LEFT_OVER = "leftover"
 #: In grid widths: how far left of its grid the block is looked for, and the least and most room between title and grid.
 LEFT_OVER_REACH, LEFT_OVER_ROOM = 1.3, (0.1, 1.0)
 
@@ -31131,8 +19866,6 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
 #: own number and count, and agree with the other readings' clue of that
 #: number, for the reading to vote at all.
 FIT_SHARE = 0.5
-#: How like the other readings' clue of its number a clue must read to agree.
-AGREE_SIMILAR = 0.5
 #: How many numbered clues a reading needs before its share is judged.
 FIT_MIN = 4
 
@@ -31737,55 +20470,6 @@ def solo_vlm_laid(img, cols, texts, laid, blank, lengths, plain, verdict):
 #: has words, ends in a count that fills the light, and passes ocr_clues.unfit. Only a print whose laid clues mostly
 #: carry counts is read so, and only a light still blank after every other step, so a filed page cannot read worse.
 CROP_COUNTED = 0.5
-#: The count may carry the print's own word-count label ("(two words-6.6)", "(three words-3, 2, 5)": the 1930s-50s Telegraph's
-#: way of printing a phrase's count): the figures after it are the count, as clue_text.WORDS_COUNT reads the label the other way.
-CROP_END = re.compile(r"\(\s*(?:" + COUNT_LABEL + r")?(\d{1,2}(?:\s*[,.\-]\s*\d{1,2})*)\s*\)\W*$", re.I)
-
-
-#: CROP_CUT (crop_laid, any paper; read-time only: no scan, solution or key reads it): the recogniser's boxes join a line of one print
-#: column to the same line of the next, so the light's number stands inside a box after other text ("well as flowers (5)33 That bit of
-#: hair": Telegraph 1941-12-23's 33 across, the page's only blank) and no reader's line opens on it: clue_lines found no line, and
-#: crop_laid, LOST_LINE and GARBLED_LINE all read none (cropLaid 0 of 56 1930-41 Telegraph rows; of 63 blank lights on pages of six
-#: or fewer, a line opens on the number for 18 in the ch reader's columns, 35 hold no such line). LOST_CUT cuts such boxes too, but only
-#: in the alternate window after a poor read, so a page one clue short never gets it. The cut is LOST_CUT's (lost_numbers_inside, the
-#: share of the box's width the number starts at); the lines under it that reach past the cut keep what lies right of it, those that
-#: end before it (the left column's alone) are left out.
-def cols_cut(cols, lid):
-    """`cols` with, in each reader's columns, the line that holds clue `lid`'s number inside its text after other text cut there
-    (CROP_CUT): the tail opens on the number, the lines under it keep their part right of the cut; the same columns where no line
-    holds it, and every reader's columns that have a line opening on it as they are."""
-    n = int(lid.split("-")[0])
-    out = {}
-    for reader, columns in cols.items():
-        if ocr_retry.clue_lines({reader: columns}, lid)[0]:
-            out[reader] = columns
-            continue
-        cut_columns = []
-        for col in columns:
-            kept, edge = [], None
-            for line in col:
-                text = str(line[4])
-                width = line[3] - line[2]
-                if edge is None:
-                    inside = [m for m in lost_numbers_inside(text) if m[2] == n]
-                    if len(inside) != 1 or width <= 0:
-                        kept.append(line)
-                        continue
-                    start, end, _ = inside[0]
-                    edge = line[2] + width * start / len(text)
-                    kept.append((line[0], line[1], line[2], edge - 1, text[:start].rstrip()))
-                    kept.append((line[0], line[1], edge, line[3], f"{n} {text[end:].strip()}"))
-                    continue
-                if line[3] <= edge + (line[1] - line[0]):
-                    continue  # the left column's line alone
-                if line[2] < edge - (line[1] - line[0]) and width > 0:
-                    k = text.rfind(" ", 0, int(len(text) * (edge - line[2]) / width) + 1)
-                    kept.append((line[0], line[1], edge, line[3], text[k + 1:].strip() if k >= 0 else text))
-                    continue
-                kept.append(line)
-            cut_columns.append(kept)
-        out[reader] = cut_columns
-    return out
 
 
 def crop_laid(img, cols, laid, blank, lengths):
@@ -32708,11 +21392,12 @@ def sized_scan_key(paper=None):
     return scan_keys(code_reach.TRANSPORT)[_paper_name(paper)]
 
 
-def paper_defs(tree):
+def paper_defs(tree, known=()):
     """(papers, tables) of a module syntax tree: the module-level names
     bound to a Paper(...), and those of every other module-level assignment
-    that names one (PAPERS, FILERS, ALSO)."""
-    papers, tables = set(), set()
+    that names one (PAPERS, FILERS, ALSO), or one of the `known` papers it
+    imports."""
+    papers, tables = set(known), set()
     assigns = [n for n in tree.body if isinstance(n, ast.Assign)]
     for n in assigns:
         if isinstance(n.value, ast.Call) and getattr(n.value.func, "id", None) == "Paper":
@@ -32721,7 +21406,11 @@ def paper_defs(tree):
         names = {t.id for t in n.targets if isinstance(t, ast.Name)}
         if not names & papers and any(isinstance(x, ast.Name) and x.id in papers for x in ast.walk(n.value)):
             tables |= names
-    return papers, tables
+    return papers - set(known), tables
+
+
+#: The modules scan_keys() reads the Papers and the tables naming them from.
+PAPER_HOMES = ("fa_papers", "file_archive_org_puzzles")
 
 
 def scan_keys(opaque, texts=None):
@@ -32739,18 +21428,27 @@ def scan_keys(opaque, texts=None):
         return _SCAN_KEYS[opaque]
     import code_reach
     me = "file_archive_org_puzzles"
+
+    def paper_names():
+        """[(paper, "module.name")], ["module.name" of each table]."""
+        homes, tables = {}, []
+        for home in PAPER_HOMES:
+            text = (texts or {}).get(home) or Path(__file__).with_name(f"{home}.py").read_text(encoding="utf-8")
+            own, named = paper_defs(ast.parse(text), homes)
+            homes.update({n: f"{home}.{n}" for n in own})
+            tables += [f"{home}.{n}" for n in named]
+        return [sorted(homes.items()), sorted(tables)]
     if texts is None:
         # Kept for this tools/ tree (code_reach._kept, as the keys below are): parsing this ~2 MB module for its Paper names was
         # ~200 MB and seconds at the start of every unit, the largest allocation before the first page (12-11 profile: 340 MB).
-        found = code_reach._kept(["paper_defs", me], lambda: [sorted(x) for x in paper_defs(ast.parse(Path(__file__).read_text(encoding="utf-8")))])
-        papers, tables = set(found[0]), set(found[1])
+        found = code_reach._kept(["paper_names", me], paper_names)
     else:
-        papers, tables = paper_defs(ast.parse(texts.get(me) or Path(__file__).read_text(encoding="utf-8")))
-    left = tuple(f"{me}.{n}" for n in sorted(papers | tables))
+        found = paper_names()
+    papers, left = dict(found[0]), tuple(sorted([*dict(found[0]).values(), *found[1]]))
     shared = code_reach.key(me, SCAN_ROOTS, texts, opaque=opaque + left)
     out = {}
     for name in sorted(papers):
-        own = code_reach.key(me, {name}, texts, opaque=opaque + tuple(n for n in left if n != f"{me}.{name}"))
+        own = code_reach.key(me, {name}, texts, opaque=opaque + tuple(n for n in left if n != papers[name]))
         out[name] = hashlib.sha256(f"{shared}\n{own}".encode()).hexdigest()[:16]
     if texts is None:
         _SCAN_KEYS[opaque] = out
@@ -33682,7 +22380,7 @@ def prize_rescan(paper, key, rel):
                         _WINNERS_NUMBER_FIX["gale"][2], _WINNERS_1996_FIX["gale"][2],
                         _SUNDAY_WEEKLY_FIX["gale"][2], _FT_SMALL_FIX["gale"][2], _SUNTEL_BARE_FIX["gale"][2],
                         _PLANES_FIX["gale"][2], _GRIDS_CLOSE_FIX["gale"][2], _TESS_WIDE_FIX["gale"][2],
-                        _GREY_PLANE_FIX["gale"][2], _TESS_BAND_FIX["gale"][2])
+                        _GREY_PLANE_FIX["gale"][2], _TESS_BAND_FIX["gale"][2], _SPLIT_FIX["gale"][2])
             and BAND_RESCAN[0] <= day <= BAND_RESCAN[1])
 
 
@@ -33869,6 +22567,32 @@ for _paper, _pins in _TESS_BAND_FIX.items():
             _keys[_paper] = _pins[2]
     CORPUS_KEYS.update({old: {_paper: _pins[2]} for old in _pins[:2]})
 
+#: {paper key: (scan_key, sized_scan_key, scan_key after)} before this file's leaves moved to fa_papers, fa_page, fa_titles, fa_lights
+#: and fa_clues: a key hashes each definition with its module's name, and not one definition changed (tools/pure_move.py: named_code
+#: is equal for every paper), so the scans under the old keys stand. That script prints these pins, the ones of _SOLUTION_PINS and
+#: _SOLVED_PINS below and code_pins.STANDS' (the readKey) anew.
+_SPLIT_FIX = {
+    "ft": ("9587be07d531e83a", "0a7304d9f4a80421", "49deb38e3d91cf8f"),
+    "gale": ("df0e272c77952193", "bb2dfa414e5a84ef", "41174f87f35973b7"),
+    "galeft": ("c6f1c0e498a7db7b", "154816260729ea8f", "39d73bc2e88c8463"),
+    "galeindependent": ("d99fc7efd8ce3b24", "c8a9a24941d4db03", "c188b59ceec063d5"),
+    "galeindysunday": ("18b16b79e245c3ac", "ff95ad647344fdbe", "2bea4d75d095f947"),
+    "galesundaytelegraph": ("5dafc1ad581c3a78", "d129d28fba7f62fb", "21c88b1d970c78f3"),
+    "galesundaytimes": ("95f07a136068d601", "2680a06e7fd1961d", "a1513f627daffff4"),
+    "galetelegraph": ("263dde7c6956644a", "3ed8960d8118b4d0", "03a8946d1ac9d447"),
+    "galetls": ("e2f5d6e6b13f4e95", "d50e3f0faded63ee", "6804fa5939466265"),
+    "guardian": ("c1f57e580ddd57d4", "aba25ba01b4e72c9", "939723cc78f6dae7"),
+    "nationmag": ("80412bb4e97ce990", "d0495b4983d30071", "41f5cecf9a9d88cd"),
+    "telegraph": ("502911a4e22301c0", "50878d76ad1bdbf4", "600bb2667d01824c"),
+    "times": ("3014b037161e5124", "7b8feeb2916e35b6", "dba2fc50b4474380"),
+    "times1930": ("639b41ee67f5bc6b", "ee87944947cd2c3b", "e76352966001b930"),
+}
+for _paper, _pins in _SPLIT_FIX.items():
+    for _keys in CORPUS_KEYS.values():
+        if _keys.get(_paper) == _pins[0]:
+            _keys[_paper] = _pins[2]
+    CORPUS_KEYS.update({old: {_paper: _pins[2]} for old in _pins[:2]})
+
 
 def current_keys(paper):
     """The scanKeys a scan of one of `paper`'s editions stands under."""
@@ -33968,7 +22692,9 @@ _SOLUTION_KEY = []
 #: only a grid every ink box was refused for: those rows are due once as REFUSED_GRID. So is
 #: name_only (a surname cmudict alone lists decodes only where every cell is sure: TROEGER), which
 #: only takes fewer lights: a row read before it reads no more for it.
-_SOLUTION_PINS = {# read_lattice reads nothing on a lattice whose cells are not near square (cells_square): no grid's, no
+_SOLUTION_PINS = {# The split of this file into the fa_*.py stages: the same definitions, each hashed with its module's name.
+                "a8338ad5a800e172": "432a5818529a9b11",
+                # read_lattice reads nothing on a lattice whose cells are not near square (cells_square): no grid's, no
                 # letter of a grid's moves.
                 "36450ebc30bf36b0": "432a5818529a9b11",
                 # read_solution reads the whole grid a window cut off first and leaves its best picture, not its last: solved() reads a
@@ -35169,7 +23895,9 @@ _SOLVED_CODE = []
 #: {_SOLVED_CODE of newer code: the one it stands in for}, for a change that reads the same: the
 #: readings kept under the old one stand. grid_ocr_cache (read_lights' recogniser outputs kept on
 #: disk by their input; outputs compared alike on cached crops, 10-26).
-_SOLVED_PINS = {# read_framed's `fitted` (_SOLUTION_PINS): a kept reading is read again only where drifted_stale says so.
+_SOLVED_PINS = {# The split of this file into the fa_*.py stages: the same definitions, each hashed with its module's name.
+                "58c8d4d080a035bd": "38e723ed4569aa42",
+                # read_framed's `fitted` (_SOLUTION_PINS): a kept reading is read again only where drifted_stale says so.
                 "778e8ed31d5ae975": "38e723ed4569aa42",
                 "74f41a65571eea1a": "38e723ed4569aa42",  # the same merged with the batch's read_solution
                 # read_lattice reads nothing on a lattice whose cells are not near square (cells_square): no grid's, no
@@ -35486,45 +24214,6 @@ def agreed_tokens(text, keyed):
         if len(agree) >= AGREED_TOKEN or ("vlm" in agree and len(agree) >= 2):
             out.append(tok)
     return out
-
-
-#: COUNT_SPLICED: the early Times prints a clue's word count spelled in its own bracket ("(two words)"), then the
-#: letter count ("(6,5)"). A bracket that closes a clue's text holds only "(NUMBER words)". Another word inside it is a
-#: neighbouring column's line laid where the bracket should close ("A blooming fire-iron (two words hood)": "hood" ended
-#: clue 14, "discover a doctor of divinity in a false-hood", which the row beside it printed), or the bracket's "words" read
-#: as another word ("(two respect)"). The second shape stands only where the clue's count has as many parts as the number
-#: says, so a modern clue's "(two of them)" is none.
-SPELT_COUNT = {"two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8}
-_SPELT = "(?:" + "|".join(SPELT_COUNT) + ")"
-COUNT_WORDS_OPEN = re.compile(r"\(\s*(" + _SPELT + r")\s+words?\s+(?=[^()\s,;:\-–—])[^()]*\)(?=[^A-Za-z]*$)", re.I)
-COUNT_WORD_MISREAD = re.compile(r"\(\s*(" + _SPELT + r")\s+(?!words?\b)[A-Za-z][^()]*\)(?=[^A-Za-z]*$)", re.I)
-
-
-def count_spliced(text, enum=None):
-    """The reason (str) when the clue `text` closes on a spelled word count with other words inside its bracket (COUNT_SPLICED),
-    else None. `enum` is the clue's count."""
-    text = text or ""
-    if COUNT_WORDS_OPEN.search(text):
-        return "words stand inside its spelled word count: a neighbouring column's line"
-    m = COUNT_WORD_MISREAD.search(text)
-    if m and enum and len(re.findall(r"\d+", str(enum))) == SPELT_COUNT[m.group(1).lower()]:
-        return "its spelled word count holds another word where 'words' is: a neighbouring column's line"
-    return None
-
-
-def unfit_held(text, enum, cells, printed=()):
-    """ocr_clues.unfit(), except that a lone letter the clue's `printed` tokens hold (held_strays) is no stray:
-    the clue's other flags, its count and its bleeding still refuse it. A word count with a neighbour's words in it
-    (count_spliced) refuses it too."""
-    why = ocr_clues.unfit(text, enum, cells, printed)
-    if not why and (spliced := count_spliced(text, enum)):
-        return spliced
-    if not why or not printed or not why.endswith(": a stray letter"):
-        return why
-    if why := ocr_clues.fault(text, enum, cells, printed):
-        return why
-    odd = [(raw, w) for raw, w in ocr_clues.suspect(text, printed=printed) if not (w == "a stray letter" and raw in printed)]
-    return f"{odd[0][0]!r}: {odd[0][1]}" if odd else None
 
 
 def clue_number_mended(text, enum, cells, lid, printed=()):
@@ -37259,8 +25948,6 @@ TELEGRAPH_PRIZE_FROM = datetime.date(1987, 7, 1)
 #: Saturdays of 1985 to TELEGRAPH_PRIZE_FROM are due the same reason once more (1986-87 prints "PRIZE SOLUTION" over
 #: "of SEPTEMBER 6-No. 18,859"; 25 puzzles, 49 Mondays scanned again).
 REREAD_TELEGRAPH_PRIZE_OF = "2026-11-14T08:00:00+00:00"
-#: How many days after a Saturday puzzle its prize solution prints (the Monday week after).
-TELEGRAPH_PRIZE_DAYS = 9
 
 
 def telegraph_prize_host(row):
@@ -38501,25 +27188,6 @@ def tele_over_pair(words, k, width):
             x0 = int(dn[0] - 376 * k)
             pairs.append((max(0, x0), dn[1], x0 + int(110 * k), dn[3]))
     return pairs[0] if len(pairs) == 1 else None
-
-
-#: A Quick caption printed over two lines ("QUICK" above "CROSSWORD", the 1970s' layout): the two words, the second a line
-#: under the first within QUICK_STACK_DROP px and QUICK_STACK_SHIFT px of its left, read as one caption.
-QUICK_WORD = re.compile(r"^\W*q\w{0,2}c?k\W*$", re.IGNORECASE)
-CROSSWORD_WORD = re.compile(r"^\W*c\w{0,2}[o0]ss\w{0,4}\W*$", re.IGNORECASE)
-QUICK_STACK_DROP, QUICK_STACK_SHIFT = 60, 150
-
-
-def quick_captions(lines):
-    """[box] of each Quick crossword caption in printed `lines`: a line whose text matches QUICK_CAPTION, or a lone QUICK
-    word with a lone CROSSWORD word just under it (QUICK_STACK_DROP, QUICK_STACK_SHIFT). Read-time (tele_quick_title)."""
-    boxes = [box_of(ws) for ws in lines if QUICK_CAPTION.search(" ".join(w[4] for w in ws))]
-    words = [w for ws in lines for w in ws]
-    for q in (w for w in words if QUICK_WORD.match(w[4])):
-        for c in (w for w in words if CROSSWORD_WORD.match(w[4])):
-            if -10 <= c[1] - q[3] <= QUICK_STACK_DROP and abs(c[0] - q[0]) <= QUICK_STACK_SHIFT:
-                boxes.append((min(q[0], c[0]), q[1], max(q[2], c[2]), c[3]))
-    return boxes
 
 
 #: QUICK_FOOT (every paper, read-time only: no scan, solution or key reads it). The Quick's clues are numbered as the cryptic's are,
@@ -46571,10 +35239,14 @@ REREAD_UNREAD_TITLES = "2026-10-28T06:50:00+00:00"
 
 
 def unread_titles(row):
-    """Whether ledger `row` holds a scan with titles, no verdict, no solutions-only read
-    (solOnly), and none of those titles' puzzles held (filed_state, its series listed first)."""
+    """Whether ledger `row` holds a scan with titles, no verdict, and none of those titles'
+    puzzles held (filed_state, its series listed first). A solutions-only read ("solOnly")
+    changes nothing here: it is kept beside the last full read, and a row never read in full
+    has no "inputs" ("never read"). A full read made before the scan found the title wrote no
+    verdict, and solutions_only then stamped the row: 92 such Times pages stood unplanned as
+    "titles changed" (12-26)."""
     pz = (row.get("scan") or {}).get("puzzles") or ()
-    if not pz or row.get("verdicts") or row.get("solOnly") or not row.get("edition"):
+    if not pz or row.get("verdicts") or not row.get("edition"):
         return False
     series = filing_series(paper_of(Path(row["edition"])))
     _held_list(series)
@@ -48297,256 +36969,6 @@ def cached_page_words(key):
     return out
 
 
-#: A "Solution" word run into its connective and the next word ("SolutiontoCrossword 21,584", 2000-11-28).
-SOLUTION_GLUED = re.compile(r"^(\W*\S{5,9}?)(t[o0]|[o0][fl])((?:cr|p)\S{3,8})?$", re.IGNORECASE)
-#: How many lines under a host's heading line with no number host_heading_lines joins it to, for the
-#: number: 1980's "Solution of Puzzle No" over "15,294"; 1973's "The Solution of", "Puzzle No.", "13,313".
-HEADING_RUN = 2
-
-
-def solution_like(text):
-    """Whether OCR word (or phrase) `text` holds a "Solution" word as our readers misread one in a host's
-    small type ("SoL.UTION", "SoLuTinN", "Solltion", "SLuTIoN", "sSolution": the clue column's last
-    letter run on): SOLUTION_WORD, or a word of 6-10 letters and no digit, its first an "s", like
-    "solution" at 0.75 (not "evolution", "resolution"), or one run into its connective (SOLUTION_GLUED)."""
-    if SOLUTION_WORD.search(text):
-        return True
-    for tok in text.split():
-        if not 6 <= len(tok) <= 24 or tok.lstrip("\"'([-:.,|")[:1] not in ("s", "S") or re.search(r"\d", tok):
-            continue  # no letters enough, or not opening at an "s" (most of a page's ~10k words)
-        g = SOLUTION_GLUED.match(tok) if len(tok) > 10 else None
-        letters = re.sub(r"[^a-z]", "", (g[1] if g and g[3] else tok).lower())
-        if 6 <= len(letters) <= 10 and letters[0] == "s" and SequenceMatcher(None, letters, "solution").ratio() >= 0.75:
-            return True
-    return False
-
-
-def marked_solution(text):
-    """`text` with each solution_like word that SOLUTION_WORD misses read as "Solution", so solution_bands
-    starts a band at it."""
-    return re.sub(r"\S+", lambda m: m[0] if SOLUTION_WORD.search(m[0]) or not solution_like(m[0]) else "Solution", text)
-
-
-def split_words(ln):
-    """Line `ln` with each word of several (a RapidOCR phrase: "The Solution of") split at its spaces, its
-    box cut across by the letters, and a glued "SolutiontoCrossword" (SOLUTION_GLUED) as its three."""
-    out = []
-    for w in ln:
-        parts = w[4].split()
-        if len(parts) > 1:
-            per, at = (w[2] - w[0]) / max(len(w[4]), 1), 0
-            for p in parts:
-                at = w[4].index(p, at)
-                out.append((int(w[0] + per * at), w[1], int(w[0] + per * (at + len(p))), w[3], p))
-                at += len(p)
-        else:
-            out.append(w)
-    words = []
-    for w in out:
-        g = SOLUTION_GLUED.match(w[4]) if len(w[4]) > 10 and not re.search(r"\d", w[4]) else None
-        words += [(*w[:4], g[1]), (*w[:4], g[2]), (*w[:4], g[3])] if g and g[3] and solution_like(g[1]) else [w]
-    return words
-
-
-def host_heading_lines(lines, pool=None):
-    """`lines` as a host's misread headings read as solution_headings knows them (split_words), and each
-    with a solution_like word and no digit after it joined to the HEADING_RUN lines under it in `pool`
-    (the page's lines; `lines` when None) up to the first holding a digit, if any: "Solution of Puzzle
-    No" over "15,294" (1980) reads "Solution of Puzzle No 15,294"; "The Solution of" over "Puzzle No."
-    over "13,313" (1973) "The Solution of Puzzle No. 13,313"."""
-    pool = lines if pool is None else pool
-    out = [split_words(ln) for ln in lines]
-    for ln, words in zip(lines, list(out)):
-        at = next((k for k, w in enumerate(words) if solution_like(w[4])), None)
-        if at is None or any(re.search(r"\d", w[4]) for w in words[at:]):
-            continue
-        run, cur = list(words), ln
-        for _ in range(HEADING_RUN):
-            under = lines_under(pool, cur)[:1]
-            if not under:
-                break
-            cur = under[0]
-            run += split_words(cur)
-            if any(re.search(r"\d", w[4]) for w in cur):
-                out.append(run)
-                break
-    return out
-
-
-def prize_headings(lines, prize):
-    """[(number, box)] of the LOOSE_SOLUTION headings in `lines` ("Solution to Crossword 22,845") whose
-    number reads clean, digit for digit, as one of `prize` (a Monday's Saturday prize numbers): no
-    repair, so a misread of another number never stands for one."""
-    found = []
-    for ws in lines:
-        for k in range(len(ws)):
-            text = ""
-            for j in range(k, len(ws)):
-                text = (text + " " + ws[j][4]).strip()
-                m = LOOSE_SOLUTION.match(text)
-                if not m or not like(m[1], "solution") or not (m[3] and like(m[3], "crossword")):
-                    continue
-                read = re.sub(r"[\s,.]", "", m[4])
-                if read.isdigit() and int(read) in prize:
-                    found.append((int(read), box_of(ws[k:j + 1])))
-                break
-    return found
-
-
-#: A Gale Times host's heading that names its puzzle by the day: "Solution to yesterday's" and "Solution to
-#: last Saturday's" (2002-04 Saturdays) over "Crossword 22,204", "Crossword 22,199". Its "Solution"
-#: capitalised: prose's "the solution to yesterday's crisis" is none. (2012-13's "The Solution to
-#: yesterday's" prints no number and has no grid under it: the ink there is a 142x20 rule.)
-DAY_HEADING = re.compile(r"^\W*((?-i:S)\S{5,9})\s+t\S?\s+(?:yesterday|last\s+saturday)\W{0,2}s\W*$", re.IGNORECASE)
-#: The "Crossword 22,204" line under a DAY_HEADING (a mark may be glued on: "Crossword.21,677").
-CROSSWORD_UNDER = re.compile(r"^\W*([A-Za-z]\S{5,10}?)[\s.,:;\-]*(\d[\d\s.,]{3,7}?)\W*$")
-
-
-def day_headings(lines, pool, expected):
-    """[(number, box)] of the DAY_HEADING headings in `lines` with "Crossword N" under them in `pool` (the
-    nearest line under holding words below the heading's own span, those words alone: a two-column band's
-    "Crossword 22,204 Crossword 22,199" under "Solution to yesterday's Solution to last Saturday's"), N one
-    of `expected` (solution_number)."""
-    found = []
-    for ln in lines:
-        words = split_words(ln)
-        for k in range(len(words)):
-            for span in (3, 4):
-                head = words[k:k + span]
-                m = len(head) == span and DAY_HEADING.match(" ".join(w[4] for w in head))
-                if not m or not like(m[1], "solution") or re.search(r"\d", m[1]):
-                    continue
-                x0, x1, h = head[0][0], head[-1][2], head[0][3] - head[0][1]
-                top, foot = min(w[1] for w in head), max(w[3] for w in head)
-                under = []  # (not lines_under: "Crossword 22,204" opens above the foot "yesterday's" sets)
-                for u in sorted((u for u in pool if u is not ln and (top + foot) / 2 < box_of(u)[1] <= foot + 2 * h),
-                                key=lambda u: box_of(u)[1]):
-                    under = [w for w in split_words(u) if x0 - h <= (w[0] + w[2]) / 2 <= x1 + h]
-                    if under:
-                        break
-                c = CROSSWORD_UNDER.match(" ".join(w[4] for w in under))
-                n = c and like(c[1].lower(), "crossword") and solution_number(c[2], expected)
-                if n:
-                    found.append((n, box_of(head + under)))
-    return found
-
-
-#: How far past a heading word, in its heights, the next word on its line may start and be the heading's:
-#: a band's line runs on into the column beside it ("Solution OF PUZZLE" then, 94 px on, "DORKING-REIGATE").
-COLUMN_GAP = 1.5
-#: A deferral's words after a heading's number ("Solution of Puzzle No. 12,747 will appear on Wednesday",
-#: read "willappearon", "will annear", "1 Bnnear"): that host prints no grid for it.
-DEFERRED = re.compile(r"will|[a-z][pn]{2}[ec]ar", re.IGNORECASE)
-
-
-def column_headings(lines, pool, expected, deferred=None, champion=()):
-    """[(number, box)] of the headings in `lines` set in a narrow column, a band's line running on into the
-    one beside it: from each solution_like word, the words on its line up to a gap of COLUMN_GAP heights,
-    joined to the rows under it in `pool` (the page's or band's lines) whose words start within two
-    heights left of the heading (of a short word just before it: "The") and centre within three right of
-    it, up to HEADING_RUN rows and the
-    first holding a number (two digits or more: a speck under a misread "3.24" is no digit of it, 1942-06-01),
-    read as solution_at reads a line (`expected`, solution_number). Paul 10-26:
-    25 unanswered Times puzzles' hosts read their heading's words, never linked: 1950's "SOLUTION OF
-    PUZZLE" over "No. 6,235." beside an advertisement column, 1970's "The Solution to Crossword" over
-    "12,475, the fourth entry", 1976-86's "Solution of Puzzle No" over "14,322". None where words like
-    "will appear" follow its number (DEFERRED: 1971-04-19, 1981-01-10 print no grid): its number is added
-    to `deferred` (a set, when given) for the caller to refuse it from every other read of the leaf too
-    (one read "will annear" as "1 Bnnear"). solutions_only's alone: scan() reaches none of it."""
-    words = list({tuple(w): None for u in pool for w in split_words(u)})
-    found = []
-    for ln in lines:
-        for w in split_words(ln):
-            if not solution_like(w[4]) or re.search(r"\d", w[4]):
-                continue
-            h = max(w[3] - w[1], 1)
-            mid = (w[1] + w[3]) / 2
-            run = [w]
-            # the next word on its row, in any line of `pool` (a band may split the row), up to its number: the
-            # next column's clue number is none of it ("No. 4,14" then "5 A wooden-headed fellow": 4,145, 1943-06-09)
-            def next_on_row(cur, seen):
-                nxt = [v for v in words if -h <= v[0] - cur[2] <= COLUMN_GAP * h and v[0] > cur[0]
-                       and abs((v[1] + v[3]) / 2 - mid) <= h / 2 and v not in seen]
-                return min(nxt, key=lambda v: v[0]) if nxt else None
-            while len(re.findall(r"\d", run[-1][4])) < 2:
-                v = next_on_row(run[-1], run)
-                if v is None:
-                    break
-                run.append(v)
-            beyond = []  # the words on past its number, for DEFERRED alone ("No 15.419 will appear")
-            for _ in range(3):
-                v = next_on_row((beyond or run)[-1], run + beyond)
-                if v is None:
-                    break
-                beyond.append(v)
-            # the column's left from a short word just before ("The", "he": 1970's number sets under it)
-            lead = [v for v in words if len(v[4]) <= 3 and 0 <= w[0] - v[2] <= COLUMN_GAP * h
-                    and abs((v[1] + v[3]) / 2 - mid) <= h / 2]
-            x0, x1 = min([w[0]] + [v[0] for v in lead]), max(v[2] for v in run)
-            top, foot, rows = w[1], max(v[3] for v in run), []
-            for _ in range(HEADING_RUN + 1):
-                cand = [v for v in words if (v[1] + v[3]) / 2 > (top + foot) / 2 + h / 2 and v[1] <= foot + 1.5 * h
-                        and v[0] >= x0 - 2 * h and (v[0] + v[2]) / 2 <= x1 + 3 * h]
-                if not cand:
-                    break
-                first = min(v[1] for v in cand)
-                row = sorted((v for v in cand if v[1] <= first + h / 2), key=lambda v: v[0])
-                rows.append(row)
-                top, foot = min(v[1] for v in row), max(v[3] for v in row)
-            text = [(*v[:4], v[4] if re.search(r"\d", v[4]) else v[4].lstrip(".,:;'-") or v[4]) for v in run]
-            for k, row in enumerate([[]] + rows[:HEADING_RUN]):
-                text += row
-                if not any(re.search(r"\d", v[4]) for v in text):
-                    continue
-                end = solution_at(text, 0, expected, champion=champion)
-                if end is not None and not column_heading_like(text[:end[1] + 1], end[0]):
-                    end = None
-                if end is not None:
-                    n, j = end
-                    after = text[j + 1:] + (rows[k] if k < len(rows) else []) + (beyond if k == 0 else [])
-                    if not any(DEFERRED.search(v[4]) for v in after):
-                        found.append((n, box_of(text[:j + 1])))
-                    elif deferred is not None:
-                        deferred.add(n)
-                    break
-                if any(len(re.findall(r"\d", v[4])) >= 2 for v in text):
-                    break  # its number read but none expected: no speck under it read on ("3.24" + "7": 3,747)
-    return found
-
-
-def column_heading_like(words, n):
-    """Whether column_headings' joined heading `words` (up to its number, read as `n`) reads as one: a
-    word like "Puzzle" or "Crossword" in it, and its number's digits all of `n`'s but one at most, not
-    junk solution_at repairs ("Solution gto 4, (6" over a speck "6": 4,061, 1943-05-01)."""
-    named = any(like(re.sub(r"[^a-z]", "", w[4].lower()), m) for w in words for m in ("puzzle", "crossword"))
-    return named and len(re.findall(r"\d", "".join(w[4] for w in words))) >= len(str(n)) - 1
-
-
-#: The 2007-14 Gale Times heading by the day: "Monday's Solution 23,792", "Wednesday's solution 24,105",
-#: "Yesterday's solution 25,814" read glued ("Yesterday'ssolution25,814") or cut ("ay's", "terday's"):
-#: a day's "...day's" (or its "ay's"), a "solution" word, its number read clean.
-DAY_SOLUTION = re.compile(r"^\W*[A-Za-z]{0,7}?(?:day|ay)\W{0,2}s?\s*(s[o0]l[a-z]{3,6}?)\s*(\d{2}[,.]\d{3})(?![\d,.]?\d)",
-                          re.IGNORECASE)
-
-
-def named_day_headings(lines, expected):
-    """[(number, box)] of the DAY_SOLUTION headings in `lines` whose "solution" word reads like one and
-    whose number, read digit for digit, is one of `expected`: no repair (a misread of another number never
-    stands for one). Paul 10-26: 6 unanswered 2007-14 Times puzzles' hosts read "Monday's Solution 23,792"
-    (2007-12-26: the Christmas issue gap), "Wednesday's" or a glued "Yesterday'ssolution25,814", which
-    YESTERDAY_SOLUTION (spaced, "yesterday" whole) misses. solutions_only's alone."""
-    found = []
-    for ln in lines:
-        ws = split_words(ln)
-        for k in range(len(ws)):
-            for j in range(k, min(len(ws), k + 3)):
-                m = DAY_SOLUTION.match(" ".join(v[4] for v in ws[k:j + 1]))
-                if m and like(m[1].lower(), "solution") and number_of(m[2]) in expected:
-                    found.append((number_of(m[2]), box_of(ws[k:j + 1])))
-                    break
-    return found
-
-
 def only_current(row, paper, fh=None):
     """Whether ledger `row` holds a solutions_only read by this rule and
     scan code (of the files `fh`, when given)."""
@@ -49995,26 +38417,6 @@ def guard_held(puzzle, path, verdict, tool=TOOL):
 JOIN_UNFILED = True
 
 
-def words_run(a, b):
-    """Whether clue texts `a` and `b` are one clue's words: the same letters, or the words of one in the other's in order (a
-    clue cut at a line's end or one that lost a middle line is a run of the whole). The join of a reading with the stored
-    copy took only readings that spell most shared clues alike, so a reading cut in half its clues was no join (telegraph-18448:
-    14 of 28 clues cut, the copy whole)."""
-    if words_of(a) == words_of(b):
-        return True
-    x, y = (re.findall(r"[a-z0-9]+", words_spaced(t)) for t in (a, b))
-    if not x or not y:
-        return False
-    short, long_ = (x, y) if len(x) <= len(y) else (y, x)
-    rest = iter(long_)
-    return all(w in rest for w in short)
-
-
-def words_spaced(text):
-    """A clue's lower-case words, accents folded, marks as spaces."""
-    return re.sub(r"[^a-z0-9]+", " ", unicodedata.normalize("NFKD", (text or "").lower()))
-
-
 def cuts_of(key, puzzle):
     """["N-direction"] of the clues of `puzzle` the page cached under `key` ("{edition dir name}_{number}") shows cut or whose first
     lines it lost whole (cut_clues, lost_heads): the read's own judgement, laid on the page's cached readers."""
@@ -50028,30 +38430,6 @@ def filing_whole(puzzle, verdict):
     """Whether a reading files to the corpus: every clue with text, none suspect or faulted (complete), none clipped or cut
     (the verdict's), no clue read onto two lights (read_twice). The one test decide() files by and whole_now judges a page by."""
     return complete(puzzle) and not verdict.get("clipped") and not verdict.get("cutClues") and not read_twice(puzzle)
-
-
-#: Words a clue needs before a second light holding them in order is that clue read twice.
-READ_TWICE_WORDS = 4
-
-
-def read_twice(puzzle):
-    """[(entry id, entry id)] of the lights of one length and count whose clues are one clue's words, one with a word or more the other
-    lacks (words_run): a clue laid on a second light, whose own clue is lost (independent-7472: 21 across held 6 down's "Rocket's hot
-    air got in spirals"). Of 108,937 filed puzzles 47 hold such a pair, nearly all of them this fault (12-18). Equal words are
-    fetch_puzzle.duplicated_clues' question; a pair that differs by a number only ("a posh carriage", "a posh 25 carriage") is the
-    setter's. Which light is wrong is not known here, so the page is held and no clue is blanked."""
-    lights = [(entry_id(e), e.get("length"), (e.get("clue") or {}).get("enumeration"),
-               re.findall(r"[a-z0-9]+", words_spaced((e.get("clue") or {}).get("text"))))
-              for e in puzzle.get("entries") or () if isinstance(e.get("clue"), dict)]
-    out = []
-    for i, (a, n, count, mine) in enumerate(lights):
-        for b, m, count_, other in lights[i + 1:]:
-            if (n, count) != (m, count_) or min(len(mine), len(other)) < READ_TWICE_WORDS:
-                continue
-            plain = [[w for w in t if not w.isdigit()] for t in (mine, other)]
-            if plain[0] != plain[1] and words_run(" ".join(mine), " ".join(other)):
-                out.append((a, b))
-    return out
 
 
 #: TWICE_GIVEN (keep_held_clues, improves, mend_held; any paper): a held file with one clue on two lights (read_twice) gives way on the
@@ -50133,14 +38511,6 @@ def union_sources(puzzle, old, key):
                     and (not want or want == clue["enumeration"]) and not ocr_clues.bled(clue["text"]):
                 out.setdefault(lid, {})["copy"] = clue["text"]
     return out
-
-
-def holds_words(new, held, printed=()):
-    """Whether the clue `new` holds every word of `held` in order but the words OCR made up in it (suspect): the clue it completes (one cut
-    short) or mends (a word misread or split), no other. A clue a union replaces that loses words is two readers' shared slip."""
-    odd = {tok.lower() for tok, _ in suspect(held, printed=printed)}
-    mine = iter(re.findall(r"[a-z0-9]+", words_spaced(new)))
-    return all(w in mine for w in re.findall(r"[a-z0-9]+", words_spaced(held)) if w not in odd)
 
 
 def union_reads(puzzle, old, verdict):
@@ -50382,15 +38752,6 @@ def cut_rejudged(verdict, puzzle, replaced):
     return sorted(k for k in cut if k not in replaced or k in again)
 
 
-def named_lights(old):
-    """{light} of the file `old` a source_clue_wrong / setter_error row names: its words are a correction's, never a misread,
-    so no reread or mend path may blank the clue or drop the annotation (mend_held, fetch_puzzle.mend_left_counts)."""
-    from fetch_puzzle import SOURCE_CLUE_WRONG, load_source_table
-    errors = load_source_table("setter_error")
-    keys = {entry_id(e): (old.get("id"), entry_id(e)) for e in old.get("entries") or ()}
-    return {lid for lid, key in keys.items() if key in SOURCE_CLUE_WRONG or key in errors}
-
-
 #: MEND_WHOLE (mend_held, any paper): a held file mended for a fault also takes the corrected clues of a reading that improves() it.
 #: decide() lays the mended file and never goes on to the improving reading, so without this its clean clues are lost (times-852).
 MEND_WHOLE = True
@@ -50477,46 +38838,8 @@ def mend_held(puzzle, path, tool=TOOL):
     return old, {**fixed, **{entry_id(e): text(e["clue"]) for e in old["entries"] if entry_id(e) in lost}}
 
 
-def collapse_held_spaces(old):
-    """{light: its clue now} after cutting each run of spaces in `old`'s
-    clue texts to one (enumeration.collapse_entry_spaces), in place."""
-    return {entry_id(e): e["clue"]["text"] for e in old.get("entries") or ()
-            if enumeration.collapse_entry_spaces(e)}
-
-
-def spaces_collapsed(was, now):
-    """Whether `now` is the held `was` with its runs of spaces cut to one
-    and nothing else changed (enumeration.collapse_spaces)."""
-    return bool(was and now and now != was and enumeration.collapse_spaces(was)[0] == now)
-
-
 #: Symbols no clue gains from a re-read: a reader's specks ('"*inside').
 SPECK_SYMBOLS = set("*~^|<>{}[]\\@#=+")
-
-
-def lone_stops_dropped(was, now):
-    """Whether `now` is `was` with one or more stops after a lone letter
-    (ocr_clues.LONE_STOP) gone and nothing else changed: the vote's speck
-    removal ("A. Frontier" to "A Frontier"), not a reader's marks."""
-    lone = re.compile(ocr_clues.LONE_STOP)
-    return lone.sub("", was) == lone.sub("", now) and len(lone.findall(was)) > len(lone.findall(now))
-
-
-def mends(w, v, was):
-    """Whether the held clue `was`'s token `w`, no word, reads `v` mended: a
-    letter misread in a word ("Fudqe", "Aristic"), a figure misread digit
-    for digit ("58" to "56"), a lone figure read for the letter it looks
-    like ("3 state", not "£1"), or a speck glued to a word or figure
-    ("2to", "E25"). A figure that loses or gains a digit ("1961" to "196")
-    is no mend."""
-    lw, lv = w.lower(), v.lower()
-    if any(c.isdigit() for c in lw + lv):
-        if lw.isdigit() and lv.isdigit():
-            return len(lw) == len(lv) and ocr_clues.within_one(lw, lv)
-        if lw.isdigit():
-            return ocr_clues.digit_word(lw, lv) and not re.search(r"[£$€]\s*" + re.escape(w) + r"\b", was)
-        return re.sub(r"\d", "", lw) == lv and ocr_clues.known(lv) or re.sub(r"\D", "", lw) == lv
-    return not ocr_clues.known(lw) and ocr_clues.within_one(lw, lv) and ocr_clues.known(lv)
 
 
 def inside(text, at):
@@ -50525,145 +38848,9 @@ def inside(text, at):
     return bool(text[:at].strip()) and text[:at].rstrip()[-1] not in ".?!"
 
 
-#: A figure with its ordinal ending ("1st", "22nd"): a word of the print, not a figure with a speck.
-ORDINAL = re.compile(r"\d+(?:st|nd|rd|th)$", re.I)
-
-
-#: Two or more single letters each followed by a dot: an abbreviation ("A.B.", "R.N.").
-DOTTED_INITIALS = re.compile(r"(?<![A-Za-z])(?:[A-Za-z]\.){2,}")
-
-
-def regressions(was, now, printed=()):
-    """[(kind, held token, new token)] where the clue text `now` reads worse
-    than the held `was`, a word the print gave and the reread loses:
-    "edge", a held word (or ordinal, "1st") whose new token is the same cut
-    at its start or end ("1st" to "st", "heart" to "hear", "highly" to
-    "ighly"); "nonword", a held lexicon word that becomes a token the
-    lexicon does not know ("Humpty" to "Humply", "to" to "0") while the
-    words around it stand. A token `printed` (its asPrinted) keeps is the
-    print's."""
-    seen = " ".join(printed or ()).lower()
-    old_t = [m.group() for m in CLUE_TOKEN.finditer(was or "")]
-    new_t = [m.group() for m in CLUE_TOKEN.finditer(now or "")]
-    # The letters of a dotted abbreviation ("A.B.", "R.N.") are no word cut at an edge: "and" to "A.B." (times-2396 24d).
-    initials = {t.group() for run in DOTTED_INITIALS.finditer(now or "") for t in CLUE_TOKEN.finditer(run.group())}
-    found = []
-    for op, i1, i2, j1, j2 in SequenceMatcher(None, [w.lower() for w in old_t], [w.lower() for w in new_t],
-                                              autojunk=False).get_opcodes():
-        if op != "replace":
-            continue
-        gained = new_t[j1:j2]
-        for k, a in enumerate(old_t[i1:i2]):
-            la = a.lower()
-            if not (ocr_clues.is_word(la) or ORDINAL.match(a)):
-                continue
-            # A word split in two ("bath-room", "be come") is not cut: its rest follows.
-            # A word glued to its neighbour ("fora a" to "for a", "pre prehistoric" to "pre historic") is mended, not cut.
-            after = old_t[i1 + k + 1].lower() if i1 + k + 1 < len(old_t) else None
-            before = old_t[i1 + k - 1].lower() if i1 + k >= 1 else None
-            hit = next((("edge", a, b) for b in gained if 0 < len(b) < len(a) and not (len(b) == 1 and b in initials)
-                        and (la.startswith(b.lower()) or la.endswith(b.lower()))
-                        and la[len(b):] != after and la[:len(la) - len(b)] != before
-                        and not any(ocr_clues.within_one(la, (b + c).lower()) or ocr_clues.within_one(la, (c + b).lower())
-                                    for c in gained if c is not b)), None)
-            if hit is None and len(gained) == i2 - i1 == 1 and not ocr_clues.is_word(gained[k].lower()) \
-                    and la not in gained[k].lower():  # "Windblow" to "Windblown", "ret" to "Surete" add letters
-                hit = ("nonword", a, gained[k])
-            if hit and not (seen and re.search(r"\b" + re.escape(hit[2].lower()) + r"\b", seen)):
-                found.append(hit)
-    return found
-
-
-#: Below this likeness (clue_text.likeness) a reading of a held clue is another clue's words.
-REWRITE_LIKENESS = 0.5
-
-
 #: WORDS_KEPT: set by decide() / guard_held() to the reading's verdict["readKey"] ("{edition dir name}_{number}", the page's cached
 #: readings, readers_of), or None where the reading has none (the guard then keeps nothing).
 READ_KEY = contextvars.ContextVar("READ_KEY", default=None)
-
-
-def words_dropped(was, now):
-    """WORDS_KEPT: [the words (CLUE_TOKEN, lower-cased) of the held clue text `was` that the shorter reread `now` lacks]; [] where `now`
-    is not the shorter. A word the reread spells a letter off (a word of 4 letters or more: "Frencb" read as "French") or sets
-    in other spaces ("hydro gen" as "hydrogen") is a word it has, not one it dropped."""
-    old = [m.group().lower() for m in CLUE_TOKEN.finditer(was or "")]
-    new = [m.group().lower() for m in CLUE_TOKEN.finditer(now or "")]
-    if not new or len(new) >= len(old):
-        return []
-    out = []
-    for op, i1, i2, j1, j2 in SequenceMatcher(None, old, new, autojunk=False).get_opcodes():
-        if op not in ("delete", "replace"):
-            continue
-        rest = old[i1:i2]
-        for v in new[j1:j2]:  # a word the reread has: the held word a letter off, or the held words run together or apart
-            for at in range(len(rest)):
-                size = next((r for r in range(1, len(rest) - at + 1) if (rest[at] == v or len(rest[at]) > 3 and len(v) > 3 if r == 1 else True)
-                             and ocr_clues.within_one("".join(rest[at:at + r]), v)), 0)
-                if size:
-                    del rest[at:at + size]
-                    break
-        out += rest
-    return out
-
-
-#: NEIGHBOUR_TAIL (mend_held and keep_held_clues, any paper): the fewest letters a stray last word has to be taken for the second
-#: half of another clue's word, the fewest that word has before it, and the fewest letters of a whole held clue that is such a tail.
-TAIL_WORD_LETTERS, TAIL_STEM_LETTERS, TAIL_CLUE_LETTERS = 4, 3, 8
-
-
-def neighbour_tail(was, now, others):
-    """NEIGHBOUR_TAIL: whether the held clue text `was` holds the end of another clue's line-broken word, which the reread `now` does
-    not: `was` is all the tail of a clue of `others` (the reread's other clues' texts), opening inside one of its words ("tremely
-    learned ?" of "... extremely learned?"), or `was` is `now` and one more word, the second half of one of their words ("a little less
-    goats" beside "Provided by scapegoats", "in Hants monies" beside "Dramatic harmonies")."""
-    old = [m.group().lower() for m in CLUE_TOKEN.finditer(was or "")]
-    new = [m.group().lower() for m in CLUE_TOKEN.finditer(now or "")]
-    if not old or not new:
-        return False
-    words = [[m.group().lower() for m in CLUE_TOKEN.finditer(t)] for t in others if t]
-    whole = "".join(old)
-    if len(whole) >= TAIL_CLUE_LETTERS and whole != "".join(new):
-        for theirs in words:
-            joined = "".join(theirs)
-            starts = {sum(map(len, theirs[:k])) for k in range(len(theirs))}
-            if joined.endswith(whole) and len(joined) > len(whole) and len(joined) - len(whole) not in starts:
-                return True
-    if len(old) != len(new) + 1 or old[:-1] != new or len(old[-1]) < TAIL_WORD_LETTERS:
-        return False
-    return any(w.endswith(old[-1]) and len(w) - len(old[-1]) >= TAIL_STEM_LETTERS for theirs in words for w in theirs)
-
-
-def _printed_take(word, pool):
-    """Whether `pool` (a list of squeezed words, changed in place) has `word` (CLUE_TOKEN, lower-cased) or, for a word of 4 letters or
-    more, a spelling a letter off or the word run into its neighbour's front or end ("articleleft"): that one is taken out of it (the
-    neighbour's letters stay)."""
-    squeezed = _squeeze(word)
-    for k, w in enumerate(pool):
-        if w == squeezed or len(squeezed) > 3 and len(w) > 3 and ocr_clues.within_one(w, squeezed):
-            del pool[k]
-            return True
-        if len(squeezed) > 3 and len(w) > len(squeezed) and (w.startswith(squeezed) or w.endswith(squeezed)):
-            pool[k] = w[len(squeezed):] if w.startswith(squeezed) else w[:-len(squeezed)]
-            return True
-    return False
-
-
-def words_printed(was, now, spans):
-    """WORDS_KEPT: whether every reader of `spans` ([[squeezed words of the clue's own lines] a reader, or None where it holds no such
-    lines], clue_spans') prints, in those lines, the words the shorter reread `now` dropped from the held `was` (words_dropped): two
-    readers at least, each holding every dropped word in its span beside the words `now` keeps. Where a reader lacks the span, or
-    prints no such word, the reread stands: it may be the clean one that left another clue's words out."""
-    lost = words_dropped(was, now)
-    if not lost or len(spans) < 2 or any(s is None for s in spans):
-        return False
-    for span in spans:
-        pool = list(span)
-        for m in CLUE_TOKEN.finditer(now or ""):
-            _printed_take(m.group().lower(), pool)
-        if not all(_printed_take(w, pool) for w in lost):
-            return False
-    return True
 
 
 def clue_spans(readers, number, head):
@@ -50699,86 +38886,9 @@ def words_kept(held, now, number, puzzle_number=None, key=None):
                                                 clue_spans(readers, number, _squeeze(held["text"])[:8]))
 
 
-def rewritten(was, now):
-    """Whether the reading `now` of the held clue `was` is other words
-    altogether (clue_text.likeness under REWRITE_LIKENESS): a reread laid
-    another clue's or the page's text on the light ("Bill's relations" to
-    "Virtue"). Neither blank."""
-    return bool((was or "").strip() and (now or "").strip()) and clue_text.likeness(was, now) < REWRITE_LIKENESS
-
-
-#: COLUMN_GLUE_DROPPED: a held clue that took a neighbouring column's lines in (times-2844, Gale Times 1939-04-01: 1a
-#: "Messengers take a don't seem to get letter to Miss much fun out of Lamb's father in cards", the VLM's reading of
-#: a double-width crop joining the rows of two columns) is taken back by the reread's clean clue when what the
-#: reread lacks is a run of two or more of the held words that another clue of the file has, word for word, in a
-#: row (18a "Messengers take a letter to Miss Lamb's father in Latin"), and what it gains is at most COLUMN_GLUE_GAIN
-#: dictionary words. rewritten()'s likeness gate does not hold such a clue: the glue is much of its words.
-COLUMN_GLUE_GAIN = 3
-
-
-def glue_tokens(text):
-    """The lower-cased CLUE_TOKENs of `text`, a clue number the reader glued to the word after it ("20if" for "20 If") read as
-    that word: the neighbouring clue's line then matches the same words in the clue it is lifted from (GLUE_NUMBER_TOKEN)."""
-    return [re.sub(r"^\d{1,2}(?!(?:st|nd|rd|th)\b)(?=[^\W\d_])", "", m.group().lower()) or m.group().lower() for m in CLUE_TOKEN.finditer(text or "")]
-
-
-def glue_dropped(was, now, others, printed=()):
-    """Whether the clue `now` is the held clue `was` with the lines of other clues taken out (COLUMN_GLUE_DROPPED):
-    `others` are the file's other clues' texts; every run of held tokens `now` lacks lies in one of them in a row
-    (or is a fragment, a non-word, that a gained word completes), one such run being two tokens or more; `now` is
-    clean (not suspect, bled, stray, nor a punctuation fault)."""
-    import difflib
-    if not (was or "").strip() or not (now or "").strip() or now == was:
-        return False
-    if ocr_clues.suspect(now, printed=printed) or ocr_clues.bled(now, printed) or ocr_clues.stray(now) \
-            or punctuation.faults(now):
-        return False
-    old, new = glue_tokens(was), glue_tokens(now)
-    rows = [glue_tokens(t) for t in others]
-
-    def inside(run):
-        return any(r[k:k + len(run)] == run for r in rows for k in range(len(r) - len(run) + 1))
-    gained, long_run = 0, False
-    for op, i0, i1, j0, j1 in difflib.SequenceMatcher(None, old, new, autojunk=False).get_opcodes():
-        if op == "equal":
-            continue
-        gone, came = old[i0:i1], new[j0:j1]
-        gained += len(came)
-        # A word cut at a line's end with the neighbour's line inside it ("sub the pace (two words) division" for
-        # "subdivision", times-1756): the run between its two halves is the glue.
-        if len(came) == 1 and len(gone) > 3 and gone[0] + gone[-1] == came[0]:
-            gone = gone[1:-1]
-        # A fragment a gained word completes ("frater" for "fraternize"), or a run the file's other clues have.
-        if gone and not inside(gone) and not (came and all(any(c.startswith(g) or c.endswith(g) for c in came) for g in gone)):
-            return False
-        # What a clean clue gains is words: "frena" for "from a", "42" for a held word are a worse reading (12-04 sample).
-        if came and not all(ocr_clues.is_word(c) for c in came):
-            return False
-        # A clue's last words ("in tins", "three words") that another clue has too are its own: glue sits inside a line.
-        if i1 == len(old) and len(gone) <= 2 and j1 == len(new) and not came:
-            return False
-        # Two words or more in a row: a lone word another clue has too ("5down", "hidden", "recipe") is the clue's own.
-        long_run = long_run or inside(gone) and len(gone) >= 2
-    return long_run and gained <= COLUMN_GLUE_GAIN
-
-
 #: A held file this many of whose clues drop other clues' lines on a reread (glue_dropped) was read through a window that
 #: joined its columns: its line ends were cut by the same window (end_completed).
 COLUMN_GLUE_FILE = 3
-
-
-def end_completed(was, now, printed=()):
-    """Whether the clue `now` is the held clue `was` with its last word, cut at a line's end, whole ("A terrific come" to
-    "A terrific comedown", "They're so crush" to "They're so crushing"): every word before it the same, the last a
-    dictionary word the held one starts, `now` clean. tail_restored() asks a lost word besides, since a held word can be
-    a word itself; the caller asks a file known to be cut (COLUMN_GLUE_FILE) instead."""
-    if not (was or "").strip() or not (now or "").strip() or ocr_clues.suspect(now, printed=printed) \
-            or ocr_clues.bled(now, printed) or ocr_clues.stray(now) or punctuation.faults(now):
-        return False
-    old = [m.group().lower() for m in CLUE_TOKEN.finditer(was)]
-    new = [m.group().lower() for m in CLUE_TOKEN.finditer(now)]
-    return len(old) == len(new) > 1 and old[:-1] == new[:-1] and old[-1] != new[-1] \
-        and new[-1].startswith(old[-1]) and ocr_clues.is_word(new[-1])
 
 
 #: JOINED_HELD: set by decide() / guard_held() while a reading whose verdict says "joinedRows" (the print's four columns
@@ -50791,209 +38901,6 @@ JOINED_HELD = contextvars.ContextVar("JOINED_HELD", default=False)
 #: into a held file: the held clues of the older read, which cut those lines at the second column's edge, take back the words
 #: (line_ends_restored).
 UNDER_WIDE = contextvars.ContextVar("UNDER_WIDE", default=False)
-
-
-#: A clue ending on one of these words is cut short (796 8d "Finished about": its "13" lost): a word that needs another after it.
-DANGLING_END = re.compile(r"\b(?:a|an|the|of|to|in|on|at|by|for|from|with|and|or|but|as|is|are|that|which|who|when|if|than|into|"
-                          r"about|over|under|up|out|off|down|across|between|against|after|before|through|upon|see|one)$", re.I)
-
-#: POINTER_CLUE: a whole clue that sends the solver to another light ("See 17 Across"): its last word is no cut end.
-POINTER_CLUE = re.compile(r"\W*see\s+\d{1,2}\s*(?:across|down)\W*", re.I)
-
-
-#: What the print sets after a clue's words: its count, "(two words)", "(anag.)", "(hyphen)". Many clues of a list have the same
-#: one, so it is no neighbour's line.
-CLUE_NOTE = re.compile(r"\(\s*(?:\d{1,2}(?:\s*[,-]\s*\d{1,2})*|(?:two|three|four|five|six|seven|eight)\s+words|anag(?:ram|\.)?|"
-                       r"hyphen(?:ed|ated)?)\s*\)", re.I)
-#: A bracketed note with other words read into it ("(anag wick suit three.)"): the print sets only the note there.
-BROKEN_NOTE = re.compile(r"\(\s*(?:anag(?:ram)?|hyphen(?:ed|ated)?)\b[^()]*\)", re.I)
-#: Function words DANGLING_END does not list, since a clue may end on one ("What one goes without").
-FUNCTION_WORDS = {"without", "within", "among", "behind", "beyond", "beside", "beneath", "below", "above", "until", "since", "while"}
-
-
-def function_word(w):
-    """Whether the word `w` sits in any clue: DANGLING_END's, _REFERS' or FUNCTION_WORDS'."""
-    return bool(w.lower() in FUNCTION_WORDS or DANGLING_END.match(w) or _REFERS.search(w))
-
-
-def gains_neighbour(was, now, others):
-    """Whether the reread `now` holds words of another of its clues (`others`) that the held `was` lacks: the reread joined the columns,
-    so it is no better than the held clue ("H and Y twice (two words)" to "H and Y twice writings (6)", 9 across's last line:
-    times-2736, 12-05)."""
-    toks = lambda t: [m.group().lower() for m in CLUE_TOKEN.finditer(t or "")]
-    old, new = toks(CLUE_NOTE.sub(" ", was or "")), toks(CLUE_NOTE.sub(" ", now or ""))
-    pool = [toks(t) for t in others.values()]
-    # OWNED_GAIN: a gained run is a neighbour's when ONE other clue has it: a word that stands in several clues ("this", the "anag" of a
-    # note read without its brackets) is no clue's own, and the reread that gained it joined no column (times-940's 18 down, "to" and "this").
-    return any(op in ("insert", "replace") and not all(map(function_word, new[j0:j1]))
-               and sum(1 for t in pool if token_run(new[j0:j1], t)) == 1
-               for op, _, _, j0, j1 in SequenceMatcher(None, old, new, autojunk=False).get_opcodes())
-
-
-def cut_fragments(runs, texts):
-    """The words of the deleted `runs` (lists of lower-case tokens, each a run of words the reread leaves out of a held clue) that
-    are a cut word's fragment placed in another clue of `texts` (CUT_FRAGMENT): a run whose first word ends a longer word of
-    another clue, the run's other words following that word there ("gests conviction" of 7 down's held text, 1 down's "it
-    suggests conviction": its line ended "sug-"), or whose last word starts a longer word those words precede there. A
-    fragment alone, with no word of its run beside it, places nothing: a short word ends many others. The two halves of
-    a word that HALVES_DROPPED places together need no run, they are the whole word's."""
-    toks = lambda t: [m.group().lower() for m in CLUE_TOKEN.finditer(BROKEN_NOTE.sub(" ", CLUE_NOTE.sub(" ", t or "")))]
-    lists = [toks(t) for t in texts]
-    out = set()
-    for run in runs:
-        if len(run) < 2:
-            continue
-        for t in lists:
-            for i, w in enumerate(t):
-                if w != run[0] and w.endswith(run[0]) and t[i + 1:i + len(run)] == run[1:] \
-                        or w != run[-1] and w.startswith(run[-1]) and i >= len(run) - 1 and t[i - len(run) + 1:i] == run[:-1]:
-                    out.update(run)
-    return out
-
-
-def drops_orphans(was, now, others):
-    """Whether the reread `now` deletes words of the held `was` that stand in no other clue of the reread (`others`, {light: text}):
-    a word that moved to its own clue is a neighbour's, one that stands nowhere is lost. A column mix that two held clues share (the
-    run "want to get game crest?" held by 18 down and by 21 down, times-1162) is dropped from both by each taking the other as its
-    owner, and a clue read short is no better than the held one ("A great help if you", telegraph-2197's "In two ways this",
-    times-1752's "Saintly": 12-05). Only a deletion counts: a replaced word is a misreading mended, and the clue's own words and
-    its notes ("(anag.)", also one a neighbour's words were read into) are left out of the comparison."""
-    toks = lambda t: [m.group().lower() for m in CLUE_TOKEN.finditer(BROKEN_NOTE.sub(" ", CLUE_NOTE.sub(" ", t or "")))]
-    old, new = toks(was), toks(now)
-    kept = set(new).union(*[content_words(t) for t in others.values()])
-    ops = SequenceMatcher(None, old, new, autojunk=False).get_opcodes()
-    # HALVES_DROPPED: the two halves of a word another clue holds whole ("war-" / "ren" and its "warren") are not lost.
-    words = {w for t in others.values() for w in toks(t)}
-    gone = [w for op, i0, i1, _, _ in ops if op == "delete" for w in old[i0:i1]]
-    kept |= {x for a, b in zip(gone, gone[1:]) if a + b in words for x in (a, b)}
-    kept |= cut_fragments([old[i0:i1] for op, i0, i1, _, _ in ops if op == "delete"], others.values())
-    return any(op == "delete" and any(w not in kept for w in content_words(" ".join(old[i0:i1])))
-               for op, i0, i1, _, _ in ops)
-
-
-def stub_of(held, region):
-    """The words of `region` (reread tokens) that complete the held token `held` as a cut word's stub, or None: `held` is made of whole
-    words of `region`, in order, and at least one piece that is the start ("per" of "perhaps") or the end ("merce" of "commerce",
-    "ner" of "corner") of a longer dictionary word, the words between the pieces the reread's own ("in", "poets", "corner" for
-    "inner"). Whole words only is a word the reread broke in two ("fashion-" "able"), not a stub."""
-    def go(rest, k, partial, used):
-        if not rest:
-            return used if partial else None
-        for m in range(k, len(region)):
-            w = region[m]
-            if w == rest[:len(w)] and w != rest:
-                found = go(rest[len(w):], m + 1, partial, used + [w])
-                if found is not None:
-                    return found
-            if len(w) > len(rest) and ocr_clues.is_word(w) and (w.startswith(rest) or w.endswith(rest)):
-                return used + [w]
-        return None
-    return go(held, 0, False, [])
-
-
-def own_words(words, names=()):
-    """Whether every one of `words` (a reread's gained tokens, in order) is a word a clue holds: a dictionary word, "a" or "i", or a
-    number standing after a gained word in the same run ("sort of 26"), or a name (`names`: a word the reread sets with a capital and
-    lower-case letters after it, three letters or more: "Wilson", "Shavian"), never a stray letter or figure, a joined line or a speck."""
-    for n, w in enumerate(words):
-        if w.isdigit():
-            if n == 0 or words[n - 1].isdigit() or not ocr_clues.is_word(words[n - 1]):
-                return False
-        elif not (ocr_clues.is_word(w) or w in ("a", "i") or w in names) or len(w) == 1 and w not in ("a", "i"):
-            return False
-    return True
-
-
-def fuller_reading(was, now, others, printed=()):
-    """Whether the reread clue `now` is the held clue `was` read fuller (FULLER_READING): every held word stands in `now`, in order, and
-    what `now` has besides is no other clue's. A held word `now` lacks is not lost when it is the stub of a longer form at that place
-    (stub_of: "per" in "perhaps, who offered", "inner" in "in Poets' Corner", "merce" in "French commerce"). The words `now` adds are
-    its own words (own_words) and no run of them is a run of another clue of `others` ({light: text}, the file's other clues, held and
-    reread) laid in this one; a gained content word that no other clue has settles it; two or more, all of them another clue's, are a neighbour's.
-    `now` is clean (not suspect, bled, stray, nor a punctuation fault)."""
-    if not (was or "").strip() or not (now or "").strip() or now == was or ocr_clues.suspect(now, printed=printed) \
-            or ocr_clues.bled(now, printed) or ocr_clues.stray(now) or punctuation.faults(now) or furniture_gained(was, now):
-        return False
-    a = [m.group().lower() for m in CLUE_TOKEN.finditer(BROKEN_NOTE.sub(" ", CLUE_NOTE.sub(" ", was)))]
-    b = [m.group().lower() for m in CLUE_TOKEN.finditer(BROKEN_NOTE.sub(" ", CLUE_NOTE.sub(" ", now)))]
-    capped = [m.group() for m in CLUE_TOKEN.finditer(BROKEN_NOTE.sub(" ", CLUE_NOTE.sub(" ", now)))]
-    names = {m.group().lower() for m in CLUE_TOKEN.finditer(now) if len(m.group()) >= 3 and m.group()[:1].isupper() and m.group()[1:].islower()}
-    gained, changed = [], False
-    for op, i0, i1, j0, j1 in SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
-        if op == "equal":
-            continue
-        changed = True
-        region = b[j0:j1]
-        if j0 == 0 and region and clue_text.heading_of(region[0].upper()):
-            return False  # a list's heading ("DOWN") ahead of the clue is the page's furniture
-        if op == "delete":
-            return False
-        if j0 == 0 and j1 < len(b) and capped[j1][:1].isupper() and capped[j1] != "I" and op == "insert" and len(region[0]) <= 3:
-            return False  # STRAY_BEFORE_CAPITAL: words put ahead of a capitalised first word ("IS What organised") are the column's, not the clue's
-        if op == "insert" and j1 < len(b) and len(region[-1]) > 1 and b[j1] != region[-1] and b[j1].startswith(region[-1]):
-            return False  # STUB_BESIDE_WORD: the line-end half of a word laid in beside the word whole ("wan wandering", "In- inflame") is a stray
-        if op == "insert" and j0 == len(a) and now.startswith(was.rstrip()) and re.search(r"(?:[.?!]|\(anag\.?\))[\s\"')]*$", was):
-            return False  # TAIL_AFTER_END: words after a clue already ended (". ? !", "(anag.)") are the next line's, not a longer clue
-        if op == "insert" and (j0 > 0 and region[0].startswith(b[j0 - 1]) or j1 < len(b) and region[-1] == b[j1]):
-            return False  # DOUBLED_WORD: a word laid in beside the same word, or one it begins ("the the", "a aa"), is a line read twice
-        if op == "insert" and j0 > 0 and any(len(w) > 1 and w[:1].isupper() for w in capped[j0:j1]):
-            return False  # a capitalised word laid in mid-clue is the neighbouring column's line start ("kind Peel of rubber"), as ft_cut_restored holds
-        if op == "replace":
-            used = []
-            for at, h in enumerate(a[i0:i1], i0):
-                done = stub_of(h, region)
-                # one reread word completing two held words ("a" "wait" read "await") is a joined line, not a stub
-                if done is None or any(w in used for w in done):
-                    return False
-                rest = h[len("".join(done[:-1])):]
-                if at and ocr_clues.is_word(rest) and len(done[-1]) == len(rest) + 1 and done[-1].endswith(rest) and a[at - 1][-1:] == done[-1][0]:
-                    return False  # STUB_IS_WORD: a held word the reread lengthens by the last letter of the word before it ("Fancies" "one" "sone") was a word, not a stub
-                used.extend(done)
-            region = [w for w in region if w not in used]
-        if not own_words(region, names):
-            return False
-        gained.extend(region)
-    if not changed:
-        return False
-    # A word the reread broke in two ("sug" "gests") is the reader's slip, not the fuller clue: joined, a fragment and the word after it
-    # make a word. A figure it gained stands at the clue's end or before "across"/"down" ("sort of 26", "7 across"), else it is a clue's
-    # number opening another line ("A picturesque 29 corps").
-    if any(not ocr_clues.is_word(x) and ocr_clues.is_word(x + y) for x, y in zip(b, b[1:])):
-        return False
-    if any(w in ("across", "down") and w not in a[:2] for w in b[:2]):
-        return False  # a list's heading ahead of the clue ("And across Dramatic ...") is the page's furniture
-    if any(w.isdigit() and w not in a and k + 1 < len(b) and b[k + 1] not in ("across", "down") for k, w in enumerate(b)):
-        return False
-    pool = {w for t in others.values() for w in CLUE_TOKEN.findall((t or "").lower())}
-    new = content_words(" ".join(gained))
-    # A run of gained words that is a run of another clue, word for word, is that clue's line.
-    for n in range(2, len(gained) + 1):
-        for k in range(len(gained) - n + 1):
-            run = gained[k:k + n]
-            if content_words(" ".join(run)) and any(" ".join(run) in " ".join(m.group().lower() for m in CLUE_TOKEN.finditer(t or ""))
-                                                     for t in others.values()):
-                return False
-    # One gained word another clue has too ("poets", "sea") is chance; two or more, every one of them another clue's, are its words.
-    return len(new) < 2 or not new <= pool
-
-
-def foreign_count(text, cells):
-    """Whether the clue `text` ends on a printed count that does not fill its `cells`: another clue's line end."""
-    m = re.search(r"\((\d{1,2}(?:\s*[,-]\s*\d{1,2})*)\)\W*$", text or "")
-    return bool(m and cells and sum(int(n) for n in re.findall(r"\d+", m[1])) != cells)
-
-
-def reread_clean(text, enum, cells, others, printed=(), paired=True):
-    """Whether the reread clue `text` passes what the write gate asks of a new clue: ocr_clues.unfit (bleeding, a count that
-    fills `cells`, words no lexicon knows, a stray letter), punctuation.faults, not one of `others`' ({light: text}) mixed
-    clues (interleaved_clues), its brackets and double quotes paired (unless `paired` is off: a held clue's one stray quote or
-    bracket is a mark the reader left, no sign of a cut end), and not ending on a dash, comma or open bracket."""
-    if not (text or "").strip() or unfit_held(text, enum, cells, printed) or punctuation.faults(text) or foreign_count(text, cells) \
-            or interleaved_clues({**others, "": text}).get("") or DANGLING_END.search(text.rstrip(" .?!")) and not POINTER_CLUE.fullmatch(text) \
-            or any(" ".join(t.lower().split()) == " ".join(text.lower().split()) for t in others.values()):
-        return False
-    return (not paired or text.count("(") == text.count(")") and len(re.findall(r"[\"\u201c\u201d]", text)) % 2 == 0) \
-        and not re.search(r"[-\u2010-\u2014,;:(\[]\s*$", text)
 
 
 CLAIMED_RUN = True
@@ -51040,49 +38947,6 @@ def glued_run(was, now, others):
             # another clue's, not a misreading of this one's.
             return strength(old[i0:i1], i1)
     return 0
-
-
-def token_run(ws, tokens):
-    """Whether the words `ws` stand together, in order and whole, in the list `tokens`."""
-    return any(tokens[k:k + len(ws)] == ws for k in range(len(tokens) - len(ws) + 1))
-
-
-def inside_replaced(ws, came, pool, letters, plain):
-    """Whether the held words `ws` that the reread's `came` replaces hold a run of words (glued_run's test: part of another
-    clue's letters, a word that is no function word) whose removal leaves words that are the reread's, as clue_text.likeness
-    counts (REWRITE_LIKENESS): a neighbour's words set in the middle of a clue's own, whose last line the held read garbled
-    too ("transfer for the barrister nation" for "transformation": the "for the barrister" is 26 across's)."""
-    for a in range(len(ws)):
-        for b in range(a + 1, len(ws) + 1):
-            rest = ws[:a] + ws[b:]
-            if not rest or not any(plain(w) for w in ws[a:b]):
-                continue
-            part = letters(ws[a:b])
-            if any(part in p for p in pool) and clue_text.likeness(" ".join(rest), " ".join(came)) >= REWRITE_LIKENESS \
-                    and letters(rest) != letters(ws):
-                return True
-    return False
-
-
-def covered_by_pieces(ws, pool, letters, plain):
-    """Whether the words `ws` split into two pieces or more, each one's letters (`letters`) part of a string of `pool`
-    and holding a word `plain` accepts, one piece being two words or more (glued_run)."""
-    n = len(ws)
-    ok = lambda i, j: any(plain(w) for w in ws[i:j]) and any(letters(ws[i:j]) in p for p in pool)
-    # reach[j]: the longest piece of a cover of ws[:j] (0 when none)
-    reach = [None] * (n + 1)
-    reach[0] = 0
-    for j in range(1, n + 1):
-        for i in range(j):
-            if reach[i] is not None and ok(i, j):
-                reach[j] = max(reach[j] or 0, reach[i], j - i)
-    return reach[n] is not None and reach[n] >= 2 and not ok(0, n)
-
-
-def content_words(text):
-    """The dictionary words of `text` that are no function word (DANGLING_END's, _REFERS'), lower-cased."""
-    return {m.group().lower() for m in CLUE_TOKEN.finditer(text or "")
-            if ocr_clues.is_word(m.group().lower()) and not function_word(m.group())}
 
 
 def joined_replaced(old, now, by_run=None, strong=None):
@@ -51132,33 +38996,6 @@ def joined_replaced(old, now, by_run=None, strong=None):
     return set(out)
 
 
-def fragment_ends(old, now):
-    """{light} of the held file `old` whose clue is the reread's `now` ({light: clue}) but for its last word, which the held read
-    cut short or garbled to a fragment no word list knows ("Chinaman's rc" for "reward", "no ous" for "doubt": the hyphenated
-    line's first half, a letter misread): the reread's last word is longer and a word, the held one is no word (ocr_clues.is_word)
-    or one no clue of the corpus uses, and the reread clue passes reread_clean. Not a clue with an annotation nor one a
-    source_clue_wrong / setter_error row names. Any paper."""
-    from fetch_puzzle import SOURCE_CLUE_WRONG, load_source_table
-    rows = set(SOURCE_CLUE_WRONG) | set(load_source_table("setter_error"))
-    entries = {entry_id(e): e for e in old.get("entries") or ()}
-    uni = ocr_clues.clue_lm()[0]
-    toks = lambda t: [m.group().lower() for m in CLUE_TOKEN.finditer(t or "")]
-    out = set()
-    for lid, e in entries.items():
-        was, c = (e.get("clue") or {}).get("text") or "", now.get(lid)
-        if c is None or c["text"] == was or e.get("annotation") or (old.get("id"), lid) in rows:
-            continue
-        a, b = toks(was), toks(c["text"])
-        if not (len(a) == len(b) > 1 and a[:-1] == b[:-1] and len(b[-1]) > len(a[-1]) and ocr_clues.is_word(b[-1])
-                and not (ocr_clues.is_word(a[-1]) and uni.get(a[-1], 0))):
-            continue
-        cells = sum((entries.get(g) or {}).get("length") or 0 for g in (e.get("group") or [lid]) if g in entries) or e.get("length")
-        others = {k: x["text"] for k, x in now.items() if k != lid}
-        if reread_clean(c["text"], c.get("enumeration"), cells, others, c.get("asPrinted") or ()):
-            out.add(lid)
-    return out
-
-
 def glue_counted(old, puzzle):
     """[lights] of the held file `old` whose clue the reread `puzzle`'s replaces as the print's own, the neighbouring
     columns' lines out of it (glue_dropped), and those whose cut last word is whole again (end_completed): none in a file
@@ -51188,163 +39025,6 @@ def glue_counted(old, puzzle):
                             if lid in now and end_completed(was, now[lid]["text"], now[lid].get("asPrinted") or ())}
 
 
-def borrowed_run(was, now, others):
-    """Whether every content word the reread `now` deletes from the held clue `was` stands in a run of words `was` shares with another
-    HELD clue of `others` ({light: text}) (BORROWED_RUN): two content words in a row, or three words one of them a content word (a pair
-    such as "the garden" two clues have by chance), held by both clues
-    ("by the shorter promontory" of times-1107's 17 and 20 down, "Second naked performance coat required" of independent-8119's 20 and
-    21 down). The held file itself then prints one clue's line twice, whatever the reread says, so the words were a neighbour's laid
-    in this clue; a word that merely occurs in another clue is no such run. Another clue that holds all of `was` is the one with the
-    neighbour laid in it, not `was` (independent-8119's 21 down, whole in 20 down): it lends `was` nothing. The half of a word cut at a line end goes with its run
-    (cut_fragments)."""
-    toks = lambda t: [m.group().lower() for m in CLUE_TOKEN.finditer(BROKEN_NOTE.sub(" ", CLUE_NOTE.sub(" ", t or "")))]
-    old = toks(was)
-    shared = set()  # places in `old`
-    for t in others.values():
-        if token_run(old, toks(t)):
-            continue
-        for i, _, n in SequenceMatcher(None, old, toks(t), autojunk=False).get_matching_blocks():
-            told = len(content_words(" ".join(old[i:i + n])))
-            if told >= 2 or told and n >= 3:
-                shared.update(range(i, i + n))
-    gone = [(i0, i1) for op, i0, i1, _, _ in SequenceMatcher(None, old, toks(now), autojunk=False).get_opcodes() if op == "delete"]
-    halves = cut_fragments([old[i0:i1] for i0, i1 in gone], others.values())
-    lost = [k for i0, i1 in gone for k in range(i0, i1) if content_words(old[k])]
-    return any(k in shared for k in lost) and all(k in shared or old[k] in halves for k in lost)
-
-
-def neighbour_words_dropped(old, now):
-    """[lights] of the held file `old` whose clue the reread's `now` (a reading, or {light: clue}) replaces because the held
-    clue is the reread's with words added that stand in another clue of the file (NEIGHBOUR_WORDS): the reread clue passes
-    reread_clean and its words are the held clue's with some taken out (nothing gained, nothing reordered), every content word taken out
-    stands in another clue of the held file or of the reread (and there is one: a function word, a figure or a fragment goes with its run). The
-    held words were then the print's other columns' lines laid in this clue, which the reread, with the columns apart, lacks. A
-    reread that loses words no other clue has (a clue read short) is no evidence and leaves the held clue, as one whose count it
-    lost, one with an annotation (written against the held words), unless the words taken out are a run it shares with another held
-    clue (borrowed_run: the annotation was written against a neighbour's words), or one a source_clue_wrong / setter_error row names."""
-    from fetch_puzzle import SOURCE_CLUE_WRONG, load_source_table
-    rows = set(SOURCE_CLUE_WRONG) | set(load_source_table("setter_error"))
-    if "entries" in now:
-        now = {entry_id(e): e["clue"] for e in now.get("entries") or () if isinstance(e.get("clue"), dict) and e["clue"].get("text")}
-    entries = {entry_id(e): e for e in old.get("entries") or ()}
-    toks = lambda t: [m.group().lower() for m in CLUE_TOKEN.finditer(t or "")]
-    texts = {k: c["text"] for k, c in now.items()}
-    held_texts = {k: (e.get("clue") or {}).get("text") or "" for k, e in entries.items()}
-    out = set()
-    # The clue with the most words taken out is decided first: the words of its held text, once it is replaced, stand in the file no
-    # more, so a neighbour's lost word cannot be placed in it (times-940: 8 down's "dogs are in the war- ... ren already hidden" are
-    # 2 down's, whose reread lost the "hidden" 8 down's held text still has; 2 down keeps its own).
-    removed = lambda k: len(toks(held_texts[k])) - len(toks(now[k]["text"])) if k in now else 0
-    for lid, e in sorted(entries.items(), key=lambda it: (-removed(it[0]), it[0])):
-        was, c = held_texts[lid], now.get(lid)
-        if c is None or not was or c["text"] == was or (old.get("id"), lid) in rows:
-            continue
-        if e.get("annotation") and not borrowed_run(was, c["text"], {k: t for k, t in held_texts.items() if k != lid}):
-            continue
-        if (e.get("clue") or {}).get("enumeration") and not c.get("enumeration"):
-            continue
-        a, b = toks(was), toks(c["text"])
-        if not b or len(b) >= len(a):
-            continue
-        gone, runs, ok = [], [], True
-        for op, i0, i1, j0, j1 in SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
-            if op == "delete":
-                gone.extend(a[i0:i1])
-                runs.append(a[i0:i1])
-            elif op != "equal":
-                ok = False
-                break
-        if not ok or not gone:
-            continue
-        # STANDS_IN_FILE: a word stands in another clue of the file when the held or the reread text of that light has it (a reread
-        # that read the other clue short has not lost the word out of the file: the held clue still holds it).
-        pool = {w for src in ({k: t for k, t in held_texts.items() if k not in out}, texts) for k, t in src.items() if k != lid
-                for w in toks(t)}
-        # HALVES_DROPPED: the two halves of a word another clue holds whole ("war-" ending one print line, "ren" opening the next:
-        # the other clue's "warren") are taken out together, each on the other's word.
-        halves = {x for a, b in zip(gone, gone[1:]) if a + b in pool for x in (a, b)}
-        # CUT_FRAGMENT: a run that begins with the end of a word another clue holds ("gests conviction", "suggests conviction").
-        halves |= cut_fragments(runs, [t for k, t in {**{k: t for k, t in held_texts.items() if k not in out}, **texts}.items() if k != lid])
-        # A function word, a figure or a fragment no word list knows goes with its run; each content word has to stand in another clue.
-        lost = content_words(" ".join(g for g in gone if g not in halves))
-        if not (lost or halves) or not lost <= pool:
-            continue
-        cells = sum((entries.get(g) or {}).get("length") or 0 for g in (e.get("group") or [lid]) if g in entries) or e.get("length")
-        others = {k: t for k, t in texts.items() if k != lid}
-        if reread_clean(c["text"], c.get("enumeration"), cells, others, c.get("asPrinted") or ()):
-            out.add(lid)
-    return out
-
-
-def trimmed_lights(old, puzzle, replaced=None):
-    """{light: text} of the held file `old`'s clues that the reread `puzzle` has only the neighbour's words out of (TRIMMED_HELD):
-    the held clue with each run of words the reread lays in ANOTHER clue of its own taken out, and the words that stand in no
-    clue of the reread left in. neighbour_words_dropped takes the reread's clue whole when every deleted word is placed, and
-    mend_lights leaves the held clue whole when one is lost (drops_orphans), so a spliced clue the reread also read short stayed
-    spliced (times-940's 5d "China town, to find bred in the", whose reread "China town." lost nothing 17d's own words do not hold,
-    and 8d "City famed for its dogs are in the war-good temper, ren already hidden"). A run is placed when it holds a content
-    word and every content word of it (or the two halves of a word at a line end) stands in another clue of the reread; a run holding a
-    word no other clue has is the clue's own and stays. Nothing gained, nothing reordered in the reread, or the held clue is left."""
-    from fetch_puzzle import SOURCE_CLUE_WRONG, load_source_table
-    rows = set(SOURCE_CLUE_WRONG) | set(load_source_table("setter_error"))
-    now = {entry_id(e): e["clue"] for e in puzzle.get("entries") or () if isinstance(e.get("clue"), dict) and e["clue"].get("text")}
-    # `replaced`: the clues the reread takes whole (mend_lights'), whose held words stand in the file no more; by default the
-    # neighbour_words_dropped ones.
-    replaced = neighbour_words_dropped(old, puzzle) if replaced is None else replaced
-    out = {}
-    for e in old.get("entries") or ():
-        lid, was = entry_id(e), (e.get("clue") or {}).get("text") or ""
-        c = now.get(lid)
-        if c is None or not was or c["text"] == was or e.get("annotation") or (old.get("id"), lid) in rows \
-                or (e.get("clue") or {}).get("enumeration") != c.get("enumeration"):
-            continue
-        spans = [(m.start(), m.end(), m.group().lower()) for m in CLUE_TOKEN.finditer(was)]
-        a, b = [t for _, _, t in spans], [m.group().lower() for m in CLUE_TOKEN.finditer(c["text"])]
-        ops = SequenceMatcher(None, a, b, autojunk=False).get_opcodes()
-        if not b or any(op not in ("equal", "delete") for op, *_ in ops):
-            continue
-        others = {k: t["text"] for k, t in now.items() if k != lid}
-        # STANDS_IN_FILE: the held words of the other lights too (neighbour_words_dropped's pool).
-        held_others = [(f.get("clue") or {}).get("text") or "" for f in old.get("entries") or ()
-                       if entry_id(f) != lid and entry_id(f) not in replaced]
-        pool = {w for t in [*others.values(), *held_others] for w in CLUE_TOKEN.findall(t.lower())}
-        gone = [w for op, i0, i1, _, _ in ops if op == "delete" for w in a[i0:i1]]
-        halves = {x for u, v in zip(gone, gone[1:]) if u + v in pool for x in (u, v)}
-        # Each deleted run is cut into the stretches between its own words (a content word no other clue has: "for its" of
-        # "for its dogs are in the war-"); a stretch holding a word another clue has goes, its function words with it.
-        cut = []
-        for op, i0, i1, _, _ in ops:
-            if op != "delete":
-                continue
-            start, placed = i0, False
-            for k in range(i0, i1 + 1):
-                own = k < i1 and a[k] not in halves and a[k] in content_words(a[k]) and a[k] not in pool
-                if k == i1 or own:
-                    if placed:
-                        cut.append((start, k))
-                    start, placed = k + 1, False
-                elif a[k] in halves or a[k] in content_words(a[k]):
-                    placed = True
-        if not cut:
-            continue
-        text, last = [], 0
-        for i0, i1 in cut:
-            text.append(was[last:spans[i0][0]])
-            last = spans[i1 - 1][1]
-            if was[last:last + 1] == "-":
-                last += 1  # the hyphen a line end left on the half
-        text.append(was[last:])
-        text = re.sub(r"\s+", " ", "".join(text))
-        text = re.sub(r"\s+([,.;:?!])", r"\1", text)
-        text = re.sub(r"[,;:]\s*([.?!])", r"\1", text)
-        text = text.strip(" ,;")
-        if text and text[-1] not in ".?!" and c["text"].rstrip()[-1:] in (".", "?", "!"):
-            text += c["text"].rstrip()[-1]
-        if text and text != was and CLUE_TOKEN.search(text):
-            out[lid] = text
-    return out
-
-
 def glue_mended(old, puzzle, level=None):
     """glue_counted's lights, and those crossed_replaced takes on the read's measured evidence (`level`, else CROSS_LEVEL):
     a held clue holding a word that stood in another column, level with the clue's own lines, in a file of any count."""
@@ -51361,310 +39041,6 @@ def glue_mended(old, puzzle, level=None):
             and reread_clean(held.get(lid), (e.get("clue") or {}).get("enumeration"), cells, {k: t for k, t in held.items() if k != lid},
                              paired=False)
     return {lid for lid in glue_counted(old, puzzle) | crossed_replaced(old, now, level) if not worse(lid)}
-
-
-#: CROSS_LEVEL: set by decide() / guard_held() to the reading's verdict["crossLevel"] ({light: [line words]}, level_lines).
-CROSS_LEVEL = contextvars.ContextVar("CROSS_LEVEL", default=None)
-
-
-def spans_level(a0, a1, b0, b1):
-    """Whether two vertical spans of line boxes overlap as lines of one row: the middle of either lies inside the other."""
-    return b0 <= (a0 + a1) / 2 <= b1 or a0 <= (b0 + b1) / 2 <= a1
-
-
-def line_words(text):
-    """The words of a column line `text` with its number and count off, lower-cased, as one string: "23 Fashion of woe" and
-    "trouble (7)." give "fashion of woe" and "trouble"."""
-    text = re.sub(r"\s*\([^()]*\)\W*$", "", re.sub(r"^[\W\d]+", "", text or ""))
-    return " ".join(m.group().lower() for m in CLUE_TOKEN.finditer(text))
-
-
-def own_lines(text, col):
-    """The lines of the column `col` (columns()' (y0, y1, x0, x1, text) rows) whose letters, number and count off (line_words),
-    are part of the clue `text`'s letters: the clue's own lines in that column (three letters or more)."""
-    key = lambda t: re.sub(r"[\W_]+", "", (t or "").lower())
-    whole = key(text)
-    return [ln for ln in col if len(key(line_words(ln[4]))) >= 3 and key(line_words(ln[4])) in whole]
-
-
-def level_lines(cols, laid):
-    """{light: [line words]}: for each clue of `laid` ({light: (text, ...)}), the whole lines (line_words) of the other clue
-    columns that stand level (spans_level) with one of the clue's own lines (own_lines), from each reader's `cols`
-    ({reader: columns()}). The page's measured evidence for a neighbouring column's line that a held clue holds whole."""
-    out = {}
-    for columns_ in cols.values():
-        for lid, laid_ in laid.items():
-            text = laid_[0] if laid_ else None
-            if not (text or "").strip():
-                continue
-            for side, col in enumerate(columns_):
-                mine = own_lines(text, col) if col else []
-                for other, col2 in enumerate(columns_):
-                    for ln in col2 if mine and other != side else ():
-                        if line_words(ln[4]) and any(spans_level(ln[0], ln[1], m[0], m[1]) for m in mine):
-                            out.setdefault(lid, set()).add(line_words(ln[4]))
-    return {lid: sorted(ws) for lid, ws in out.items()}
-
-
-def stray_only(was, now, level):
-    """Whether the held clue text `was` differs from the reread's `now` only by stretches of the held clue that are each the
-    whole words of one line in `level` (a set of line_words strings), where the reread has words of its own or the held clue
-    ends (its count aside): a clue that merely loses a word from its middle is no evidence."""
-    import difflib
-    toks = lambda t: [m.group().lower() for m in CLUE_TOKEN.finditer(t or "")]
-    old, new = toks(was), toks(now)
-    ops = [o for o in difflib.SequenceMatcher(None, old, new, autojunk=False).get_opcodes() if o[0] != "equal"]
-    return bool(ops) and all(i1 > i0 and " ".join(old[i0:i1]) in level
-                             and (j1 > j0 or all(w.isdigit() for w in old[i1:])) for _, i0, i1, j0, j1 in ops)
-
-
-def crossed_replaced(old, now, level=None):
-    """{lights} of the held file `old` whose clue holds a whole line of another column, the reread's `now` ({light: clue})
-    clean of it: the held and the reread text differ only by stretches that are each the words of one line `level` ({light:
-    [line words]}, the read's level_lines, else CROSS_LEVEL) puts in another column level with the clue's own lines (times-2381
-    17d: "(two trouble)", "trouble (7)" the last line of 23a, for "(two words)"), the reread having words of its own there or
-    the held clue ending there (stray_only). The reread clue passes reread_clean; not a clue a source_clue_wrong /
-    setter_error row names. An annotated clue goes too, as glue_mended's."""
-    level = CROSS_LEVEL.get() if level is None else level
-    if not level:
-        return set()
-    from fetch_puzzle import SOURCE_CLUE_WRONG, load_source_table
-    rows = set(SOURCE_CLUE_WRONG) | set(load_source_table("setter_error"))
-    entries = {entry_id(e): e for e in old.get("entries") or ()}
-    out = set()
-    for lid, e in entries.items():
-        was, c = (e.get("clue") or {}).get("text") or "", now.get(lid)
-        if c is None or c["text"] == was or not level.get(lid) or (old.get("id"), lid) in rows \
-                or (e.get("clue") or {}).get("enumeration") and not c.get("enumeration") or not stray_only(was, c["text"], set(level[lid])):
-            continue
-        cells = sum((entries.get(g) or {}).get("length") or 0 for g in (e.get("group") or [lid]) if g in entries) or e.get("length")
-        others = {k: x["text"] for k, x in now.items() if k != lid}
-        if reread_clean(c["text"], c.get("enumeration"), cells, others, c.get("asPrinted") or ()):
-            out.add(lid)
-    return out
-
-
-def count_tail_lights(old, now):
-    """{light} of the held file `old` whose clue holds its own count with words after it ("paper holder (8,3) ance
-    arm.": a clue's text ends at its count, clue_text.cut_at_count) where the reread's clue `now` ({light: clue}) is
-    those words before the count and no more: the print's line, taken whatever the held clue's annotation (it was
-    written against the words before the count, which stand)."""
-    key = lambda t: re.sub(r"[\W_]+", "", (t or "").lower())
-    out = set()
-    for e in old.get("entries") or ():
-        lid, was = entry_id(e), e.get("clue") or {}
-        text, enum = was.get("text") or "", was.get("enumeration")
-        c = now.get(lid)
-        if not text or not enum or c is None or not (c.get("text") or "").strip():
-            continue
-        cut = clue_text.cut_at_count(text, enum)
-        if cut != text and key(cut) and key(cut) == key(clue_text.cut_at_count(c["text"], enum)):
-            out.add(lid)
-    return out
-
-
-#: RUN_ON_REPLACED: a held clue that holds another light's whole clue (an OCR run-on that
-#: tools/mend_run_on_clues.py could not cut: tools/data/run_on_clues_unmended.tsv lists them, and any other held clue
-#: that holds one is the same) is replaced by the reread's clue for the light whenever that clue is clean (not suspect,
-#: bled, stray, nor a punctuation fault), prints a count that fills the light's cells, and holds no other light's whole
-#: clue itself. corrects() lets a clue gain one word at most and rewritten() refuses a likeness under REWRITE_LIKENESS,
-#: so a clue that lost the whole of a neighbour's clue was refused as a rewrite. Paper-blind: the test is the text.
-RUN_ON_LISTED = Path(__file__).resolve().parent / "data" / "run_on_clues_unmended.tsv"
-
-
-@functools.lru_cache(maxsize=1)
-def run_on_listed():
-    """{(puzzle id, "<number>-<direction>")} of the clues RUN_ON_LISTED names (read once)."""
-    out = set()
-    try:
-        lines = RUN_ON_LISTED.read_text(encoding="utf-8").splitlines()
-    except OSError:
-        return frozenset()
-    for line in lines:
-        cols = line.split("\t")
-        m = re.fullmatch(r"(\d+)([ad])", cols[1]) if len(cols) >= 2 and not line.startswith("#") else None
-        if m:
-            out.add((cols[0], f"{m[1]}-{'across' if m[2] == 'a' else 'down'}"))
-    return frozenset(out)
-
-
-def holds_other_clue(text, others):
-    """Whether `text` holds the whole clue of one of the lights in `others` ({light: clue text}) as a run of its
-    words (mend_run_on_clues.hits: at least MIN_WORDS words and MIN_LETTERS letters; a copy twice counts)."""
-    import mend_run_on_clues
-    try:
-        _, found = mend_run_on_clues.hits(text, {k: (v, None) for k, v in others.items() if (v or "").strip()})
-    except mend_run_on_clues.Refused:
-        return True
-    return bool(found)
-
-
-def run_on_replaced(puzzle_id, lid, was, now, cells, held_others, now_others, printed=()):
-    """Whether the reread clue `now` ({"text", "enumeration"}) of light `lid` replaces the held text `was`
-    (RUN_ON_REPLACED): `was` is listed in run_on_listed() or holds another light's whole held clue
-    (`held_others`, {light: text}); `now` is clean, its enumeration's counts total `cells`, it differs from `was`
-    in words it shares at least one of four letters with, and it holds no other light's whole clue of the
-    reread (`now_others`) nor of the held file."""
-    text = (now or {}).get("text") or ""
-    if not (was or "").strip() or not text.strip() or text == was or not cells:
-        return False
-    if sum(enumeration.counts((now or {}).get("enumeration"))) != cells:
-        return False
-    if (puzzle_id, lid) not in run_on_listed() and not holds_other_clue(was, held_others) \
-            and count_closed_text(was, (now or {}).get("enumeration"), cells, None, {}) == was:
-        return False
-    if ocr_clues.suspect(text, printed=printed) or ocr_clues.bled(text, printed) or ocr_clues.stray(text) \
-            or punctuation.faults(text) or holds_other_clue(text, {**held_others, **now_others}):
-        return False
-    long_words = lambda t: {m.group().lower() for m in CLUE_TOKEN.finditer(t) if len(m.group()) >= 4}
-    return bool(long_words(was) & long_words(text))
-
-
-def run_on_lights(old, puzzle):
-    """{light: its reread clue} of `puzzle` ({"clue", ...} per entry) that replace the held file `old`'s clue
-    (run_on_replaced), for lights of both; the held entries stay as they are."""
-    held = {entry_id(e): e for e in old.get("entries") or ()}
-    held_text = {k: (e.get("clue") or {}).get("text") or "" for k, e in held.items()}
-    now_clue = {entry_id(e): e["clue"] for e in puzzle.get("entries") or () if isinstance(e.get("clue"), dict) and e["clue"].get("text")}
-    now_text = {k: c["text"] for k, c in now_clue.items()}
-    out = {}
-    for lid, e in held.items():
-        if lid not in now_clue or not held_text[lid]:
-            continue
-        cells = sum((held.get(g) or {}).get("length") or 0 for g in (e.get("group") or [lid]) if g in held) or e.get("length")
-        if run_on_replaced(old.get("id"), lid, held_text[lid], now_clue[lid], cells,
-                           {k: v for k, v in held_text.items() if k != lid},
-                           {k: v for k, v in now_text.items() if k != lid}, now_clue[lid].get("asPrinted") or ()):
-            out[lid] = now_clue[lid]
-    return out
-
-
-def flawed_lights(puzzle):
-    """{light: why} of the clues puzzle_integrity says to file blank (Finding) when `puzzle`, as read, is written: the gate is asked
-    of a dry-run write of a copy, so the writer's own mends have run, as they will. {} when the write would be refused for anything
-    else, or none."""
-    import puzzle_integrity
-    import tempfile
-    from fetch_puzzle import write_puzzle_file
-    try:
-        with tempfile.TemporaryDirectory() as scratch:
-            write_puzzle_file(Path(scratch) / f"{puzzle['id']}.json", copy.deepcopy(puzzle), generator=TOOL, dry_run=True)
-    except puzzle_integrity.RefusedWrite as e:
-        return puzzle_integrity.blankable_lights(e.flags)
-    except Exception:  # a trial that cannot be judged blanks nothing
-        return {}
-    return {}
-
-
-def grid_count_over(held, now):
-    """Whether the clue `now` takes its count from the grid (no reader printed
-    one) where the `held` clue's printed count has word breaks it drops."""
-    return now.get("countFrom") == "grid" and held.get("countFrom") != "grid" \
-        and enumeration.structure_lost(held.get("enumeration"), now.get("enumeration"))
-
-
-def breaks_lost(was, now, answer):
-    """Whether the enumeration `now` drops word breaks of the held `was`
-    (enumeration.structure_lost) that the light's `answer` bears out
-    (enumeration.answer_breaks), for other breaks: the reread took a
-    neighbour's count ("2,3,2,3,2" over ONTHEUPANDUP to "5,7", The Times
-    18,561). A lone count ("5,2" to "7") is no slip: the paper prints one
-    over answers other puzzles break (CATCHUP "(7)", TIMEWORN "(8)",
-    SHEEPSHEARING "(13)"), and the held breaks were the corpus's guess
-    (fetch_puzzle.settled_breaks), not the print; a lone count no reader
-    printed is grid_count_over's."""
-    return len(enumeration.counts(now)) > 1 and enumeration.structure_lost(was, now) \
-        and enumeration.answer_breaks(was, answer, ocr_clues.is_word)
-
-
-def count_slipped(held, now, answer):
-    """Whether the clue `now`'s count is a reread's slip over the `held`
-    clue's (breaks_lost, grid_count_over): the held count stands."""
-    return breaks_lost(held.get("enumeration"), now.get("enumeration"), answer) or grid_count_over(held, now)
-
-
-def held_count(clue, held):
-    """`clue` with the `held` clue's count, its marks and its countFrom."""
-    clue = {k: v for k, v in clue.items() if k not in ("enumeration", "separators", "countFrom")}
-    return {**clue, **{k: held[k] for k in ("enumeration", "separators", "countFrom") if k in held}}
-
-
-def regressed(was, now, printed=()):
-    """Whether the reread `now` loses print the held `was` read right
-    (regressions): the held clue stays."""
-    return bool(regressions(was, now, printed))
-
-
-#: The most words a line's cut-off end may restore in one clue (tail_restored).
-TAIL_RESTORED_WORDS = 8
-
-
-def tail_restored(old, new, held=""):
-    """Whether the words `new` (lower-cased tokens of a reread's clue) are the held `old` with the end of a
-    line it lost put back: `old` reads `new` up to a point, a word there cut short (a fragment of the word
-    `new` has, "tr" for "trouble") or none, a run of at most TAIL_RESTORED_WORDS words `new` has missing,
-    and every word after it as `new` has it (or none after: the clue's own end cut off). The 2014 Times'
-    clue window ended inside its down column, so each line that ran to its edge lost its last letters and
-    words ("Humorist overwhelmed by tr to become brighter"); the lost words must all be dictionary words
-    and a fragment that is a word itself must lose a word besides (so "has" is never "hasten" alone).
-    Without a cut word, only words after the held clue's end count: a run put between held words ("by fiddler"
-    to "by For the fiddler") or one word gained anywhere ("out of sen service", "I have oil cut") is
-    corrects()'s own business, with its fragment, opener and corpus-pair checks."""
-    n = 0
-    while n < len(old) and n < len(new) and old[n] == new[n]:
-        n += 1
-    if n == len(old):
-        gap = new[n:]
-        # A held clue that ends on a stop ("Skim.", "Give out in time.") is whole: the words after it are the
-        # next line's or a neighbouring column's prose (times-204, 1930-09-27), never a lost line end.
-        if held.rstrip().endswith((".", "!", "?")):
-            return False
-        return 1 < len(gap) <= TAIL_RESTORED_WORDS and all(ocr_clues.is_word(w) for w in gap)
-    # Only a cut word marks a line end lost inside the clue: old[n] is the start of the word new[n] (cut short).
-    # A run of words put between two intact held words ("by fiddler" to "by For the fiddler", times-18379) is a
-    # neighbour's stray print, never a lost line end, so it is not taken.
-    if n >= len(old) or n >= len(new) or not len(old[n]) < len(new[n]) or not new[n].startswith(old[n]):
-        return False
-    rest = old[n + 1:]
-    at = n + 1
-    for k in range(0, TAIL_RESTORED_WORDS + 1):
-        if new[at + k:] != rest or at + k > len(new):
-            continue
-        gap = new[at:at + k]
-        if not ocr_clues.is_word(new[n]) or ocr_clues.is_word(old[n]) and not gap:
-            continue
-        if all(ocr_clues.is_word(w) for w in gap):
-            return True
-    return False
-
-
-def line_ends_restored(old, new):
-    """Whether the words `new` (lower-cased tokens of a reread's clue) are the held `old` with line ends put back: every
-    held token stands in `new` in order, as itself or (a fragment of 3+ letters that is no word) as the start or end of a
-    longer word of it (a line-end hyphen's halves: "tained" for "sustained"), and the tokens `new` adds are all
-    dictionary words. Only a reading that widened the first column's rows (UNDER_WIDE) is asked: the held clue was cut at
-    a column edge the print runs past, so its lost words are whole words of the clue's own lines ("Spectacles that bring
-    tears to | the eyes ?")."""
-    if len(new) <= len(old):
-        return False
-    j, hit = 0, set()
-    for w in old:
-        k = next((k for k in range(j, len(new)) if new[k] == w), None)
-        if k is None and len(w) >= 3 and not ocr_clues.is_word(w):
-            k = next((k for k in range(j, len(new)) if len(new[k]) > len(w) and (new[k].endswith(w) or new[k].startswith(w))), None)
-        if k is None:
-            return False
-        hit.add(k)
-        j = k + 1
-    return all(ocr_clues.is_word(w) for k, w in enumerate(new) if k not in hit)
-
-
-def furniture_gained(was, now):
-    """Whether the reread clue `now` has page furniture the held `was` lacks (PAGE_FURNITURE): empty brackets ("()", a count read as
-    nothing), a bare "*" or a trailing backslash, or an upper-case word of three letters or more ("JOTTER PAD", "INDSOLVE": an answer line or a heading)."""
-    caps = lambda t: [m.group() for m in re.finditer(r"\b[A-Z]{3,}\b", t or "")]
-    return ("()" in now and "()" not in was) or (re.search(r"(?:^|\s)\*(?:\s|$)|\\\s*$", now) is not None and not re.search(r"(?:^|\s)\*(?:\s|$)|\\\s*$", was)) \
-        or bool(set(caps(now)) - set(caps(was)))
 
 
 def corrects(was, now, printed=()):
@@ -51793,23 +39169,6 @@ def linked_head_mended(old_entry, new_entry, lights):
     return norm(rest) == norm(now.get("text") or "") or (rest != was and corrects(rest, now.get("text") or ""))
 
 
-def link_group(entry, new_entry, lights):
-    """Give the held lead `entry` the reading's group, and the tail lights the marks of its count, in place."""
-    entry["group"] = list(new_entry["group"])
-    try:
-        seps = separators(entry["group"], lights, entry["clue"]["enumeration"])
-    except SystemExit:
-        return
-    for g in entry["group"]:
-        target = lights[g].get("clue") if isinstance(lights[g].get("clue"), dict) else None
-        if target is None:
-            continue
-        if seps.get(g):
-            target["separators"] = seps[g]
-        else:
-            target.pop("separators", None)
-
-
 def count_dropped(was, now, cells, lights, printed=()):
     """Whether `now` reads the held `was` with its misread count dropped
     (count_left), the rest as corrects() lets a reading change it: the
@@ -51819,146 +39178,6 @@ def count_dropped(was, now, cells, lights, printed=()):
     if bare is None or not ocr_clues.tokens(bare):
         return False
     return now.strip() == bare and not ocr_clues.suspect(now, printed=printed) or corrects(bare, now, printed)
-
-
-#: FT_CUT_RESTORED: a held Gale FT clue whose first line's tail was lost (FT_LEAD_ONE's cut window: "Fool pickpockets
-#: ment (8)" for "Fool pickpockets with deferred payment", "Intend one entering receive care" for "... entering asylum to
-#: receive care") is taken by the reread's whole clue. corrects() takes one gained dictionary word at most, so a clue
-#: that lost two or three words stayed cut through the FT_LEAD_ONE reread (2006-10-14, 19:51). The held words all
-#: stand in the new clue in order (a fragment of one, "ment", standing for the new word it ends), the gain lies in at
-#: most FT_CUT_GAPS runs between held words, and every gained word is a dictionary word of the clue's own.
-FT_CUT_GAPS = 2
-
-
-def ft_cut_restored(publisher, was, now, printed=()):
-    """Whether the clue `now` restores the words a Gale FT's held clue `was` lost: `publisher` is the Financial
-    Times; the held tokens stand in `now` in order, a fragment (non-word of 3+ letters) as the end or start of
-    one of its words; what `now` adds is dictionary words in at most FT_CUT_GAPS runs; and `now` is clean
-    (not suspect, bled, stray, nor a punctuation fault)."""
-    if publisher != "Financial Times" or not (was or "").strip() or not (now or "").strip() or now == was:
-        return False
-    if ocr_clues.suspect(now, printed=printed) or ocr_clues.bled(now, printed) or ocr_clues.stray(now) \
-            or punctuation.faults(now) or clue_text.gains_glitch(was, now):
-        return False
-    old = [m.group().lower() for m in CLUE_TOKEN.finditer(was)]
-    new = [m.group().lower() for m in CLUE_TOKEN.finditer(now)]
-    if len(new) <= len(old):
-        return False
-    j, hit, gaps, last, cut = 0, [], 0, -1, False
-    for w in old:
-        k = next((k for k in range(j, len(new)) if new[k] == w), None)
-        if k is None and len(w) >= 3:
-            k = next((k for k in range(j, len(new)) if len(new[k]) > len(w) and (new[k].endswith(w) or new[k].startswith(w))), None)
-            cut = cut or k is not None
-        if k is None:
-            return False
-        if k != last + 1:
-            gaps += 1
-        hit.append(k)
-        last, j = k, k + 1
-    if hit[0] != 0 or last != len(new) - 1:
-        return False  # a cut loses the middle, never the clue's head or tail
-    tok = [m.group()[:1] for m in CLUE_TOKEN.finditer(now)]
-    gained = [(k, new[k]) for k in range(len(new)) if k not in hit]
-    # A capitalised word gained inside the clue is the neighbouring column's print run in ("kind Peel of
-    # rubber", "by Desk, musical instrument", 10-24: ftcryptic-4624) unless a held fragment shows the clue
-    # really was cut there: only then is a name the lost words'.
-    return bool(gained) and gaps <= FT_CUT_GAPS and not any(fragment_gained(new, k) for k, _ in gained) and all(
-        ocr_clues.is_word(w) and (cut or not tok[k].isupper()) or tok[k].isupper() and cut for k, w in gained)
-
-
-#: FT_FRAGMENTS_MENDED: a held Gale FT clue with words cut INSIDE it (2003-12-10: "Express disapproval, ing
-#: prohibition, for prim", "Moving boats with po from port", "do wi out", "good st for baby", "unchar 100 in type of
-#: bog", "the p-1 on gas") the reread reads whole. ft_cut_restored needs more words, and corrects() at most one:
-#: these clues keep the same count of words, the cut ones standing as fragments, so they survived every clean reread.
-#: Each held token stands in the new clue in order: as the word itself, as the start or end of the very next word (two
-#: letters short of it at least; a misread last letter of a start, "unchar" for "unchanged", excepted), or as the start and
-#: the end of a word two held tokens cut ("wi" "out" for "without"); a held token with a digit the new clue lacks is a speck, taken
-#: beside a fragment or a gained word. At least one token is a fragment or a speck.
-FT_FRAGMENT_LEFT = 2
-
-
-def ft_fragment_of(w, word):
-    """Whether the held token `w` is a fragment of `word`: its start or end (FT_FRAGMENT_LEFT letters short at least),
-    or (5+ letters) its start but for a misread last letter."""
-    if len(word) - len(w) < FT_FRAGMENT_LEFT or len(w) < 2 or not w.isalpha():
-        return False
-    return word.startswith(w) or word.endswith(w) or (len(w) >= 5 and word.startswith(w[:-1]))
-
-
-def fragment_gained(words, k):
-    """Whether the word `words[k]`, one a reading gained over a held clue, is the start or end of a longer neighbour
-    ("dorm dormitory": the line-broken "dormi-" read beside the whole word) and no pair the corpus's clues print
-    ("the theatre"): corrects() refuses the same gain, and a held clue lacking it is the print's whole word."""
-    _, pairs, _ = ocr_clues.clue_lm()
-    v = words[k]
-    for n in (k - 1, k + 1):
-        if 0 <= n < len(words) and len(words[n]) > len(v) >= 2 and (words[n].startswith(v) or words[n].endswith(v)):
-            if not pairs.get(f"{words[n]} {v}" if n < k else f"{v} {words[n]}"):
-                return True
-    return False
-
-
-def ft_fragments_mended(publisher, was, now, printed=()):
-    """Whether the clue `now` mends the words a Gale FT's held clue `was` has cut inside it (FT_FRAGMENTS_MENDED):
-    `publisher` is the Financial Times; `now` is clean (not suspect, bled, stray, a punctuation fault or a glitch
-    gained); every held token stands in it in order (see above) with a fragment or speck among them; what `now` adds
-    is dictionary words in at most FT_CUT_GAPS runs; its head and tail are the held clue's."""
-    if publisher != "Financial Times" or not (was or "").strip() or not (now or "").strip() or now == was:
-        return False
-    if ocr_clues.suspect(now, printed=printed) or ocr_clues.bled(now, printed) or ocr_clues.stray(now) \
-            or punctuation.faults(now) or clue_text.gains_glitch(was, now):
-        return False
-    old = [m.group().lower() for m in CLUE_TOKEN.finditer(was)]
-    new = [m.group().lower() for m in CLUE_TOKEN.finditer(now)]
-    if not old or not new:
-        return False
-    j, i, hit, damage, specks, gaps, last = 0, 0, set(), 0, [], 0, -1
-    kinds = {}
-    while i < len(old):
-        w, k = old[i], next((k for k in range(j, len(new)) if new[k] == old[i]), None)
-        if k is not None:
-            take = 1
-        elif j < len(new) and i + 1 < len(old) and len(old[i]) >= 2 and len(old[i + 1]) >= 2 and new[j].startswith(old[i]) \
-                and new[j].endswith(old[i + 1]) and len(old[i]) + len(old[i + 1]) <= len(new[j]):
-            k, take = j, 2
-            damage += 1
-        elif j < len(new) and ft_fragment_of(w, new[j]):
-            k, take = j, 1
-            damage += 1
-        elif any(c.isdigit() for c in w):
-            specks.append(i)
-            i += 1
-            continue
-        else:
-            return False
-        if k != last + 1:
-            gaps += 1
-        hit.update(range(k, k + 1))
-        kinds[i] = k
-        last, j = k, k + 1
-        i += take
-    if not damage and not specks or not hit or 0 not in hit or last != len(new) - 1:
-        return False
-    # A speck lies beside a fragment or where the new clue gained a word: before or after a gap.
-    placed = sorted(kinds.items())
-    for s in specks:
-        before = max((k for i2, k in placed if i2 < s), default=-1)
-        after = min((k for i2, k in placed if i2 > s), default=len(new))
-        if after - before <= 1 and not any(ft_fragment_of(old[i2], new[k]) for i2, k in placed if abs(i2 - s) == 1):
-            return False
-    tok = [m.group()[:1] for m in CLUE_TOKEN.finditer(now)]
-    gained = [(k, new[k]) for k in range(len(new)) if k not in hit]
-    runs = sum(1 for k, _ in gained if k - 1 not in hit and (k - 1, new[k - 1]) not in gained)
-    return runs <= FT_CUT_GAPS and not any(fragment_gained(new, k) for k, _ in gained) \
-        and all(ocr_clues.is_word(w) or tok[k].isupper() for k, w in gained)
-
-
-def one_gained(was, now):
-    """Whether the clue text `now` holds a figure 0 or 1 for the letter O or I ("1am", "c0mmand",
-    clue_text.ZERO_ONE) that the held `was` lacks: no route of keep_held_clues or corrected_clues (a run-on, glue or
-    splice mend, an FT cut restored) may take it over a held "I am" (times-2161 26-across, 12-05)."""
-    return clue_text.gains_glitch(was, now, ("h:zero-one",)) is not None
 
 
 def corrected_clues(puzzle, old, skip=()):

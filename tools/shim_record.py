@@ -3,7 +3,7 @@
     shim_record.md5(shim)   # == hashlib.md5(shim.read_bytes()).hexdigest()[:8], or None
     shim_record.save()      # keep what this process hashed for the next one
 
-fetch_puzzle.index_row_deps() checks that every reused index row's shim is
+index_build.index_row_deps() checks that every reused index row's shim is
 the one the row was made with, by its hash. Reading every shim to hash it
 was ~90k small reads, nearly all of the deploy's reindex step. Here a shim
 is read only when its stat is not the one recorded beside its hash.

@@ -151,9 +151,9 @@ for what, text, enum, lights, want in (
          "One caught in the actual act of robbing 81")):
     check(f"mend_text lights: {what}", want, clue_repair.mend_text(text, enum, lights=lights))
 
-# A count left in the text is named by fetch_puzzle.clue_leftovers, and only then.
-import fetch_puzzle
-leftovers = fetch_puzzle.clue_leftovers([
+# A count left in the text is named by source_rows.clue_leftovers, and only then.
+import source_rows
+leftovers = source_rows.clue_leftovers([
     {"number": 9, "direction": "across", "clue": {"text": "idle gossip 9.", "enumeration": "9"}},
     {"number": 10, "direction": "across", "clue": {"text": "Numbers include zero and 5", "enumeration": "5"}},
     {"number": 1, "direction": "down", "clue": {"text": "Next (4) 101 Our clue words", "enumeration": "8"}},

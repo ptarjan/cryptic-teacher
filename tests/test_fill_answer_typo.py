@@ -8,7 +8,7 @@
 # printed answer differ. Nothing here writes a table or a puzzle file.
 import _path  # puts tools/ on sys.path
 import apply_solution as S
-import fetch_puzzle as F
+import source_rows
 from _check import indented as check, fails
 
 
@@ -43,13 +43,13 @@ typos, problems = run(puzzle(), fill())
 check("a one-letter misread corrected in the fill is accepted", problems == [] and list(typos) == ["1-across"])
 check("its row is [printed, corrected, evidence]", typos["1-across"] == ("COPE", "DOPE", WHY))
 
-before = dict(F.SOURCE_ANSWER_WRONG)
+before = dict(source_rows.SOURCE_ANSWER_WRONG)
 p = puzzle()
 S.file_typos(p, typos)
 check("filing puts the corrected letters in the grid", p["entries"][0]["solution"] == "DOPE")
-check("and the row in this process's table", F.SOURCE_ANSWER_WRONG[("times-99999", "1-across")][:2] == ("COPE", "DOPE"))
-F.SOURCE_ANSWER_WRONG.clear()
-F.SOURCE_ANSWER_WRONG.update(before)
+check("and the row in this process's table", source_rows.SOURCE_ANSWER_WRONG[("times-99999", "1-across")][:2] == ("COPE", "DOPE"))
+source_rows.SOURCE_ANSWER_WRONG.clear()
+source_rows.SOURCE_ANSWER_WRONG.update(before)
 
 typos, problems = run(puzzle(), fill(typo=()))
 check("the corrected answer without answerTypo is refused as before",

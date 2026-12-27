@@ -60,7 +60,7 @@ def same_print(a, b):
 
 def row_printed(pid, texts):
     """The lights of `texts` whose clue is the text puzzle `pid`'s source_clue_wrong row reads off the page."""
-    from fetch_puzzle import corrected_clue
+    from source_rows import corrected_clue
     return {k for k, t in texts.items() if (row := corrected_clue(pid, k)) and same_print(row, t or "")}
 
 

@@ -99,7 +99,9 @@ import blog_post
 import blog_prefetch
 import discard_alert
 import downloads
-import fetch_puzzle
+import puzzle_write
+import source_rows
+import puzzle_io
 import clue_types
 import definitions
 import groups
@@ -122,7 +124,8 @@ from validate_walkthrough import walkthrough_hedges
 import wordplay
 from apply_annotations import (
     annotate_only, apply_also, current_view, default_input, move_alteration, normalize, view_path)
-from fetch_puzzle import clued, read_puzzle_file, resolve_puzzle
+from fetch_puzzle import resolve_puzzle
+from puzzle_io import clued, read_puzzle_file
 import sharded_table
 from validate_annotations import letters
 from find_answer_leaks import leaks, light_solutions, names, pieces_of, unname
@@ -205,16 +208,16 @@ def blog_of(puzzle):
 
 
 def unsolved(puzzle):
-    """The clues still without a hint that a run can write (fetch_puzzle.unannotated), less a
+    """The clues still without a hint that a run can write (puzzle_io.unannotated), less a
     blind run's misses (validate_annotations decides those)."""
     misses = validate_annotations.blind_misses(puzzle["id"])
-    return [e for cid, e in fetch_puzzle.unannotated(puzzle) if cid not in misses]
+    return [e for cid, e in puzzle_io.unannotated(puzzle) if cid not in misses]
 
 
 def is_blind(puzzle):
     """A blind run is hiding the key: a blog would hand it back."""
     return ((ROOT / ".blind" / f"{puzzle['id']}.json").exists()
-            or not fetch_puzzle.puzzle_is_solved(puzzle))
+            or not puzzle_io.puzzle_is_solved(puzzle))
 
 
 # What the annotate run reads the puzzle from: the clues, answers and grid, and
@@ -271,22 +274,22 @@ def shape_due(puzzle):
         return []
     # Nor a clue a run withheld for the text it still has: its row outlives the hint, and the burn
     # bought azed-1906 14-across three times on 12-04 for the same "withheld".
-    readable = {entry_id(e) for e in clued(puzzle["entries"]) if not fetch_puzzle.withheld_stands(e)}
+    readable = {entry_id(e) for e in clued(puzzle["entries"]) if not puzzle_io.withheld_stands(e)}
     return [cid for cid in flagged if cid in readable]
 
 
 def unhinted(puzzle):
     """The ids of the clues a run could still write a first hint for: no annotation, readable
     (on an OCR'd puzzle also the blank ones, which the scan may print), and not withheld for the
-    text they still have (fetch_puzzle.unannotated). A redo that changed nothing is a
+    text they still have (puzzle_io.unannotated). A redo that changed nothing is a
     failure of the puzzle only when this is not empty; with none, it kept every old hint."""
-    missing = {cid for cid, _ in fetch_puzzle.unannotated(puzzle)}
+    missing = {cid for cid, _ in puzzle_io.unannotated(puzzle)}
     if from_ocr(puzzle):
         # A clue the OCR lost is the run's too: the scan may print it, and
         # a source_clue_wrong row with "" served restores it.
-        missing |= {cid for cid, e in fetch_puzzle.unannotated(puzzle, every=True)
+        missing |= {cid for cid, e in puzzle_io.unannotated(puzzle, every=True)
                     if validate_annotations.is_blank_clue(e["clue"].get("text", ""))
-                    and not fetch_puzzle.withheld_stands(e)}
+                    and not puzzle_io.withheld_stands(e)}
     return missing
 
 
@@ -295,7 +298,7 @@ def refused_due(puzzle):
     (validate_annotations.withheld_refused). The check fails the puzzle until such a clue is written, so
     the run it checks has to be allowed to write it: left out of annotateOnly, its fix was refused as a
     rewrite and bought a second pass (12-22: 40 of 81 burn sessions)."""
-    withheld = fetch_puzzle.withheld_clues(puzzle)
+    withheld = puzzle_io.withheld_clues(puzzle)
     return {cid: withheld[cid]
             for cid in validate_annotations.withheld_refused(style_profile.of(puzzle), withheld)}
 
@@ -317,7 +320,7 @@ def to_write(puzzle, before):
 
     None, at the start of a run on a puzzle with no hints yet or none
     missing: the run takes the whole puzzle."""
-    everything = fetch_puzzle.clues_by_id(puzzle)
+    everything = puzzle_io.clues_by_id(puzzle)
     clues = [e for _, e in everything if e.get("direction") != groups.OFF_GRID]
     missing = unhinted(puzzle)
     only = [cid for cid, _ in everything if cid in (before or ()) or cid in missing]
@@ -371,7 +374,7 @@ def grid_rows(puzzle):
         if x is None or y is None:
             continue
         # A numerical puzzle's squares hold digits (puzzle["numeric"]).
-        letters = fetch_puzzle.grid_alphabet(puzzle).sub("", (e.get("solution") or "").upper())
+        letters = source_rows.grid_alphabet(puzzle).sub("", (e.get("solution") or "").upper())
         for i in range(e.get("length") or len(letters)):
             cx, cy = (x + i, y) if e.get("direction") == "across" else (x, y + i)
             if cy < rows and cx < cols:
@@ -489,18 +492,18 @@ def recheck_view(puzzle, only):
                 f"with no `def` and `\"wordplayOnly\": true`, or, if something else stops it, withhold it "
                 f"again giving that reason."
            for cid, why in refused_due(puzzle).items() if only is None or cid in only}
-    for cid, e in fetch_puzzle.clues_by_id(puzzle):
-        held = e.get(fetch_puzzle.WITHHELD)
-        if (isinstance(held, dict) and held.get(fetch_puzzle.RECHECK) and "annotation" not in e
+    for cid, e in puzzle_io.clues_by_id(puzzle):
+        held = e.get(puzzle_io.WITHHELD)
+        if (isinstance(held, dict) and held.get(puzzle_io.RECHECK) and "annotation" not in e
                 and (only is None or cid in only)):
-            if held[fetch_puzzle.RECHECK] == fetch_puzzle.RECHECK_PREAMBLE:
+            if held[puzzle_io.RECHECK] == puzzle_io.RECHECK_PREAMBLE:
                 out[cid] = (
-                    f"withheld before ({held.get('why', '')}); looked at again because {held[fetch_puzzle.RECHECK]}. "
+                    f"withheld before ({held.get('why', '')}); looked at again because {held[puzzle_io.RECHECK]}. "
                     f"Read `preamble` and hint it. If it still cannot be hinted honestly, withhold it again with "
                     f"{{\"withheld\": \"<why>\"}}.")
                 continue
             out[cid] = (
-                f"withheld before ({held.get('why', '')}); looked at again because {held[fetch_puzzle.RECHECK]}. "
+                f"withheld before ({held.get('why', '')}); looked at again because {held[puzzle_io.RECHECK]}. "
                 f"Open the scan first (`python3 tools/scan_crop.py {puzzle['id']}`). If the print differs from our text, "
                 f"give the corrected clue as `printedClue` with evidence opening {validate_annotations.SCAN_READ!r}, then hint it. "
                 f"If the print matches our text and it still cannot be hinted honestly, withhold it again with "
@@ -1306,7 +1309,7 @@ def file_printed_rows(draft, page_get=None):
             row[1] = proved.get(eid, row[1])
             shown = draft.shown(eid)
             row = ["" if validate_annotations.is_blank_clue(shown) else shown] + row
-            fetch_puzzle.SOURCE_CLUE_WRONG[(puzzle["id"], eid)] = tuple(row)
+            source_rows.SOURCE_CLUE_WRONG[(puzzle["id"], eid)] = tuple(row)
         elif field == "answerTypo":
             answer_typo.file_row(puzzle["id"], by_id[eid], served[eid], fixes[eid], row[1], rows)
             del ann[eid][field]
@@ -1329,7 +1332,7 @@ def file_printed_rows(draft, page_get=None):
     for name, rows in tables.items():
         sharded_table.update(name, rows, draft.data)
     if fixes:
-        fetch_puzzle.write_puzzle_file(draft.path, puzzle)
+        puzzle_write.write_puzzle_file(draft.path, puzzle)
     take_into_scope(draft.path, puzzle, ann, [eid for field, eid, _ in wants if field == "printedClue"])
     return [f"{field} {eid}" for field, eid, _ in wants]
 
@@ -1363,7 +1366,7 @@ def applied_mends(path, shown):
         puzzle = read_puzzle_file(path)
         done, left = repairs.mender_fn(m, "stored")(puzzle, path)
         if done:
-            fetch_puzzle.write_puzzle_file(path, puzzle)
+            puzzle_write.write_puzzle_file(path, puzzle)
             print(f"\n{m.said} in {shown}: {', '.join(done)}")
         if left:
             print(f"\n{m.left_said}:")
@@ -2092,7 +2095,7 @@ def hint_leak_report(path, pending):
     corpus's, not this run's to redo."""
     mine = wrote(pending)
     try:
-        view = fetch_puzzle.read_puzzle_view(path)
+        view = puzzle_io.read_puzzle_view(path)
     except (ValueError, OSError, KeyError, AttributeError):
         return []
     out = []
@@ -2155,7 +2158,7 @@ def preview(path, pending):
                     continue
                 e.pop("annotation", None)
                 if entry_id(e) in withheld:
-                    e[apply_annotations.WITHHELD] = fetch_puzzle.withheld_note(withheld[entry_id(e)], e)
+                    e[apply_annotations.WITHHELD] = puzzle_io.withheld_note(withheld[entry_id(e)], e)
             else:
                 # A clue whose wordplay does not check is named by the refusal;
                 # the rest are still worth validating.

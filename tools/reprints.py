@@ -243,7 +243,7 @@ def carried(target, source):
         return None  # a model fill takes the paper's own key, nothing else replaces answers
     held = {light(e): e for e in source["entries"]}
     # where the model was wrong the key's answer goes in; the caller grades the miss
-    # (fetch_puzzle.grade_model_fill drops the annotation written for the wrong answer)
+    # (puzzle_write.grade_model_fill drops the annotation written for the wrong answer)
     # An answer is the clue's: a light whose clue words differ between the prints (a rerun with one clue
     # reworded, times-25205 against times-25451 at 7 across) is a different clue, and the source's
     # answer to it is not this copy's. The paper's own printed answer is never replaced by a key (a

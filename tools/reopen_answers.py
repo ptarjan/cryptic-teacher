@@ -52,7 +52,8 @@ import annotate_check
 import apply_solution
 import await_preamble
 import clues_only
-import fetch_puzzle
+import source_rows
+import puzzle_io
 import groups
 import provenance
 import puzzle_integrity
@@ -60,7 +61,9 @@ import puzzle_paths
 import puzzle_schema
 import validate_annotations
 import validate_committed
-from fetch_puzzle import read_puzzle_file, resolve_puzzle, write_puzzle_file
+from fetch_puzzle import resolve_puzzle
+from puzzle_write import write_puzzle_file
+from puzzle_io import read_puzzle_file
 from groups import entry_id
 
 
@@ -120,7 +123,7 @@ def hint_holders(puzzle):
 
 def run_corrected(pid, entry):
     """Whether `entry`'s clue reads as its source_clue_wrong row prints it: a correction the run filed."""
-    row = fetch_puzzle.SOURCE_CLUE_WRONG.get((pid, entry_id(entry)))
+    row = source_rows.SOURCE_CLUE_WRONG.get((pid, entry_id(entry)))
     return bool(row) and not validate_committed.clue_row_disk_problems(entry["clue"].get("text") or "", *row)
 
 
@@ -129,8 +132,8 @@ def forget_unshown(puzzle):
     sent back, or of a hint dropped. The caller's staging takes the same rows off the disk (discard_clue_rows.py)."""
     for e in puzzle["entries"]:
         key = puzzle["id"], entry_id(e)
-        if key in fetch_puzzle.SOURCE_CLUE_WRONG and not run_corrected(puzzle["id"], e):
-            del fetch_puzzle.SOURCE_CLUE_WRONG[key]
+        if key in source_rows.SOURCE_CLUE_WRONG and not run_corrected(puzzle["id"], e):
+            del source_rows.SOURCE_CLUE_WRONG[key]
 
 
 def with_runs_hints(puzzle, ran, ids, drop=()):
@@ -153,7 +156,7 @@ def with_runs_hints(puzzle, ran, ids, drop=()):
         run = theirs.get(cid) or {}
         if cid.split("/")[0] in sent_back:
             continue
-        for key, other in (("annotation", fetch_puzzle.WITHHELD), (fetch_puzzle.WITHHELD, "annotation")):
+        for key, other in (("annotation", puzzle_io.WITHHELD), (puzzle_io.WITHHELD, "annotation")):
             if run.get(key) is not None:
                 item.pop(other, None)
                 item[key] = copy.deepcopy(run[key])
@@ -282,8 +285,8 @@ def leave_alone(puzzle):
     lights = apply_solution.reopened_lights(puzzle)
     for entry in puzzle["entries"]:
         if entry_id(entry) in lights:
-            entry[fetch_puzzle.WITHHELD] = {**fetch_puzzle.withheld_note(apply_solution.ALONE_WHY, entry),
-                                            fetch_puzzle.RECHECK: "its solve is still to come"}
+            entry[puzzle_io.WITHHELD] = {**puzzle_io.withheld_note(apply_solution.ALONE_WHY, entry),
+                                            puzzle_io.RECHECK: "its solve is still to come"}
     return lights
 
 

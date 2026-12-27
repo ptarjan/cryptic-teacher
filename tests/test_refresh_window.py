@@ -25,6 +25,8 @@ import _path  # puts tools/ on sys.path
 os.chdir(REPO)
 import fetch_observer as obs
 import fetch_puzzle as fetcher
+import puzzle_write
+import puzzle_io
 import series
 from _check import got_want_below as same, fails
 
@@ -93,21 +95,21 @@ same("series read from the id", f"ASKED {asked}", "ASKED [(99999, 'cryptic')]")
 # the held annotations onto it: the write stores neither. Nor does the write
 # of a fresh puzzle with no annotation at all.
 src = fetcher.resolve_puzzle("cryptic-30136")
-old = fetcher.read_puzzle_file(src)
+old = puzzle_io.read_puzzle_file(src)
 fresh = copy.deepcopy(old)
 for e in fresh["entries"]:
     e.pop("annotation", None)
 fresh.update(series="cryptic", name=series.display_name(old))
-fetcher.merge_annotations(fresh, old)
+puzzle_write.merge_annotations(fresh, old)
 with tempfile.TemporaryDirectory() as d:
     path = Path(d) / src.name
-    fetcher.write_puzzle_file(path, fresh)
+    puzzle_write.write_puzzle_file(path, fresh)
     back = json.loads(path.read_text())
     bare = copy.deepcopy(fresh)
     for e in bare["entries"]:
         e.pop("annotation", None)
     path.unlink()
-    fetcher.write_puzzle_file(path, bare)
+    puzzle_write.write_puzzle_file(path, bare)
     plain = json.loads(path.read_text())
 held = sum(1 for e in old["entries"] if e.get("annotation"))
 kept = sum(1 for e in back["entries"] if e.get("annotation"))

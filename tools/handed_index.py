@@ -75,13 +75,14 @@ def vouched(record, name, sig):
 
 def written(names):
     """{shim name: the text the index build writes for it} from this checkout's puzzle files; one of no puzzle is left out."""
-    import fetch_puzzle
+    import puzzle_io
+    import shims
     import puzzle_paths
     out = {}
     for name in names:
         path = puzzle_paths.find(name.removesuffix(".js"))
         if path and path.exists():
-            out[name] = fetch_puzzle.shim_text(path, fetch_puzzle.read_puzzle_view(path))
+            out[name] = shims.shim_text(path, puzzle_io.read_puzzle_view(path))
     return out
 
 

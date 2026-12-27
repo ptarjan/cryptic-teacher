@@ -57,16 +57,17 @@ class Shared(typing.NamedTuple):
 
 
 def _digests():
-    import fetch_puzzle
+    import puzzle_paths
     import view_digest
-    view_digest.digests(fetch_puzzle.puzzle_files())
+    view_digest.digests(puzzle_paths.puzzle_files())
 
 
 def _index_rows():
-    import fetch_puzzle
-    if wait := os.environ.get(fetch_puzzle.SHIMS_WAIT):
+    import index_build
+    import puzzle_paths
+    if wait := os.environ.get(index_build.SHIMS_WAIT):
         subprocess.run(wait, shell=True, check=True, stdout=sys.stderr)
-    fetch_puzzle.index_rows(fetch_puzzle.puzzle_files())
+    index_build.index_rows(puzzle_paths.puzzle_files())
 
 
 def _ratings():

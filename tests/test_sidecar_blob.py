@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Does fetch_puzzle.sidecar_blob() give the git blob id of a puzzle's sidecar
+# Does index_build.sidecar_blob() give the git blob id of a puzzle's sidecar
 # bytes, whether it comes off git's listing or off the file?
 #
 #     python3 tests/test_sidecar_blob.py
@@ -16,7 +16,7 @@ import tempfile
 from pathlib import Path
 
 import _path  # puts tools/ on sys.path
-import fetch_puzzle as fp
+import index_build
 import puzzle_paths
 from _check import silent_noted_what_got_want as check, fails
 
@@ -27,11 +27,11 @@ def git(*args):
 
 def ids():
     """sidecar_blob of both puzzles as index_rows() asks: listing held."""
-    fp._SIDECAR_BLOBS.update(fp._clean_sidecar_blobs())
+    index_build._SIDECAR_BLOBS.update(index_build._clean_sidecar_blobs())
     try:
-        return fp.sidecar_blob(a), fp.sidecar_blob(b)
+        return index_build.sidecar_blob(a), index_build.sidecar_blob(b)
     finally:
-        fp._SIDECAR_BLOBS.clear()
+        index_build._SIDECAR_BLOBS.clear()
 
 
 tmp = Path(tempfile.mkdtemp())
@@ -47,10 +47,10 @@ try:
     git("add", "-A")
     git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "x")
 
-    listed = fp._clean_sidecar_blobs()
+    listed = index_build._clean_sidecar_blobs()
     check("listing", listed, {"puzzles/times/2020/times-1.blog": git("rev-parse", "HEAD:puzzles/times/2020/times-1.blog")})
     check("clean, off the listing", ids(), (git("hash-object", str(a.with_suffix(".blog"))), None))
-    check("clean, off the file", fp.sidecar_blob(a), git("hash-object", str(a.with_suffix(".blog"))))
+    check("clean, off the file", index_build.sidecar_blob(a), git("hash-object", str(a.with_suffix(".blog"))))
 
     a.with_suffix(".blog").write_text('{"x": 2}\n')
     check("edited", ids()[0], git("hash-object", str(a.with_suffix(".blog"))))

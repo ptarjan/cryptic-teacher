@@ -99,18 +99,9 @@ import annotation  # the derived fields: view(), view_puzzle()
 import style_profile  # which conventions a source and era keeps; tools/style_profile.py
 from style_profile import emit
 from annotation import assembly, explanation, whole_anagram, wordplay_letters
-from fetch_puzzle import (  # one reader, one exemption
-    blog_facts_for,
-    clue_words,
-    corrected_clue,
-    has_words,
-    leaders_named,
-    load_source_table,
-    read_puzzle_file,
-    source_clue,
-    SOURCE_CLUE_WRONG,
-    withheld_clues,
-)
+from source_rows import corrected_clue, source_clue  # one reader, one exemption
+from source_rows import load_source_table, SOURCE_CLUE_WRONG  # one reader, one exemption
+from puzzle_io import blog_facts_for, clue_words, has_words, leaders_named, read_puzzle_file, withheld_clues  # one reader, one exemption
 from find_answer_leaks import _run, light_solutions, named, pieces_of, says  # one matcher, shared with the finder
 from groups import entry_id
 from hidden_messages import block_letters, check_preamble, leak_problems, letter_problems, message_problems
@@ -681,7 +672,7 @@ def queued_outside_era(pid, tag, flag):
 
 def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
     errors, warnings = [], []
-    # The file's shape first: tools/fetch_puzzle.write_puzzle_file refuses to
+    # The file's shape first: tools/puzzle_write.write_puzzle_file refuses to
     # write anything that breaks it, and this catches a file written any other way.
     if schema:
         errors.extend(f"schema: {p}" for p in puzzle_schema.validate(puzzle))

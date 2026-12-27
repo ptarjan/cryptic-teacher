@@ -11,7 +11,8 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 import _path  # puzzles tools/ on sys.path
-import fetch_puzzle
+import source_rows
+import puzzle_io
 import genius_puzzles
 import puzzle_integrity
 import tls_puzzles as t
@@ -73,7 +74,7 @@ def run(text):
             for m, n, v in kept:
                 setattr(m, n, v)
         path = Path(d) / "tls-1626.json"
-        return rc, said, fetch_puzzle.read_puzzle_file(path) if path.exists() else None
+        return rc, said, puzzle_io.read_puzzle_file(path) if path.exists() else None
 
 
 def length_findings(puzzle):
@@ -118,5 +119,5 @@ assert rc == 1 and puzzle is None and "went unread" in said[-1], said
 for text, waived in (("Some of the enumerations are wrong.", True), ("Wrong counts are given for six clues.", True),
                      ("Each across clue contains a misprint in the definition.", False),
                      ("Numbers in brackets are the lengths of the entries.", False)):
-    assert fetch_puzzle.counts_waived({"preamble": text}) is waived, text
+    assert source_rows.counts_waived({"preamble": text}) is waived, text
 print("ok")

@@ -50,9 +50,10 @@ EXITS = {"read": 0, "scanned": 0, "current": 0, "fetched": 0, "busy": 3, "held":
 #: from a tree that moved meanwhile (test_edition_commit.py checks a commit
 #: loads nothing past these).
 MODULES = ("annotation", "blog_store", "clue_repair", "desktop_busy", "dir_cache", "fetch_puzzle", "file_archive_org_puzzles",
-           "find_answer_leaks", "groups", "guardian_notes", "hidden_messages", "http_fetch", "key_fit",
-           "local_mirror", "ocr_clues", "ocr_remote", "puzzle_integrity", "puzzle_paths", "repair_fetched", "reprints", "scan_queue",
-           "shape_queue", "trove_solution_ocr", "validate_annotations", "vlm_reader", "wordplay")
+           "find_answer_leaks", "group_repair", "groups", "guardian_notes", "hidden_messages", "http_fetch", "index_build",
+           "key_fit", "local_mirror", "ocr_clues", "ocr_remote", "puzzle_integrity", "puzzle_io", "puzzle_paths", "puzzle_write", "repair_fetched",
+           "reprints", "scan_queue", "shape_queue", "shims", "source_rows", "trove_solution_ocr", "validate_annotations",
+           "vlm_reader", "wordplay")
 
 
 def filer_path(where, series, puzzles, root=None):
@@ -73,7 +74,7 @@ def writer(source, series, puzzles, dry_run=False):
     reading's copy under `source`."""
     import scan_queue
     import series as series_meta
-    from fetch_puzzle import write_puzzle_file
+    from puzzle_write import write_puzzle_file
     if dry_run:  # every check and refusal of a write, no file written (file_held_copies' list)
         write_puzzle_file = functools.partial(write_puzzle_file, dry_run=True)
 

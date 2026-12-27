@@ -20,6 +20,8 @@ os.chdir(REPO)
 import _path  # puts tools/ on sys.path
 
 import fetch_puzzle as fetcher
+import puzzle_write
+import puzzle_io
 import provenance
 import puzzle_integrity
 import puzzle_schema
@@ -54,8 +56,8 @@ def gather():
 
     with tempfile.TemporaryDirectory() as d:
         path = Path(d) / "cryptic-30066.json"
-        fetcher.write_puzzle_file(path, fetcher.convert(data))
-        p = fetcher.read_puzzle_file(path)
+        puzzle_write.write_puzzle_file(path, fetcher.convert(data))
+        p = puzzle_io.read_puzzle_file(path)
         print("KEYS", ",".join(k for k in p if k != "entries"))
         print("SOURCE", ",".join(p["source"]), p["source"]["url"])
         print("UNSOLVED", json.dumps(p["solutions"]))
@@ -67,8 +69,8 @@ def gather():
             p, {"model": "claude-opus-5-5", "date": "2026-09-28",
                 "check": "2 entries, 0 crossings, 0 conflicts"})
         p["source"]["acquiredOn"] = "2026-09-01"
-        fetcher.write_puzzle_file(path, p)
-        p = fetcher.read_puzzle_file(path)
+        puzzle_write.write_puzzle_file(path, p)
+        p = puzzle_io.read_puzzle_file(path)
         print("MODEL", p["solutions"]["origin"], ",".join(p["solutions"]))
 
         # A write-up's answers arrive on a fresh fetch, which states only the
@@ -77,15 +79,15 @@ def gather():
         fresh = provenance.with_solution_detail(fetcher.convert(data), {
             "blog": "fifteensquared", "url": "https://fifteensquared.net/x/",
             "date": "2026-09-28", "check": "2 entries verified"})
-        fetcher.write_puzzle_file(path, fresh)
-        p = fetcher.read_puzzle_file(path)
+        puzzle_write.write_puzzle_file(path, fresh)
+        p = puzzle_io.read_puzzle_file(path)
         print("WRITEUP", p["solutions"]["origin"], p["solutions"].get("previousOrigin"))
 
         # The paper prints its key: a fresh fetch carries no detail, so the answers
         # are the publisher's, the guess is remembered, the arrival date is kept.
         data["entries"] = [entry("1-across", 1), entry("2-across", 2)]
-        fetcher.write_puzzle_file(path, fetcher.convert(data))
-        p = fetcher.read_puzzle_file(path)
+        puzzle_write.write_puzzle_file(path, fetcher.convert(data))
+        p = puzzle_io.read_puzzle_file(path)
         print("PUBLISHED", json.dumps(p["solutions"]), p["source"]["acquiredOn"])
         print("SCHEMA", puzzle_schema.validate(p))
         print("FIXPOINT", provenance.stamp(p, p["source"]["acquiredBy"]) == p)

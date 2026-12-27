@@ -1,0 +1,844 @@
+#!/usr/bin/env python3
+"""File a puzzle: every mend and refusal (prepared), the disk half that ends in its shim (write_puzzle_file),
+merging annotations into a refetch, and the reprint and book yields."""
+
+import json
+import subprocess
+from pathlib import Path
+
+import boilerplate  # the paper's publishing notes in the preamble; see tools/boilerplate.py
+import corroborate  # every other source we hold; see tools/corroborate.py
+import dashes  # and one spelling of a dash and an ellipsis; see tools/dashes.py
+import definitions  # where each definition sits in its clue; see tools/definitions.py
+import deleted_paths  # the commit that last deleted a path; see tools/deleted_paths.py
+import errata  # a paper's corrections in the preamble; see tools/errata.py
+import label_words  # the label words kept out of a leader's clue; see tools/label_words.py
+import leading_quote  # and no stray quote or leaked number at an OCR clue's start; see tools/leading_quote.py
+import provenance  # where each puzzle came from; see tools/provenance.py
+import punctuation  # the marks no print breaks; see tools/punctuation.py
+import puzzle_paths  # where each file lives; see tools/puzzle_paths.py
+import puzzle_schema  # the file's shape and presence rule; see tools/puzzle_schema.py
+import quotes  # clue text is stored with straight quotes; see tools/quotes.py
+import reprints  # a book and a paper printing one puzzle; see tools/reprints.py
+import series as series_meta  # what each series IS; see tools/series.py
+import small_print  # the page's competition small print in a clue; see tools/small_print.py
+import style_profile  # its bands, which the views in an index row depend on
+from clue_index import ClueIndex, StoredClueIndex, clue_keys  # which puzzles share clues
+from group_repair import order_groups
+from groups import entry_id
+from json_merge import puzzle_text, write_atomic  # every puzzle file's layout, written whole or not at all
+from puzzle_io import (
+    CLUE_KEYS, RECHECK, RECHECK_PREAMBLE, WITHHELD, clue_words, clued, clues_by_id, has_words, puzzle_is_solved,
+    quoted, read_puzzle_file, withheld_recorded, written_against)
+from puzzle_paths import puzzle_files
+from shims import write_shim
+from source_rows import (
+    clue_rivals, corrected_clue, mend_found_words, mend_left_counts, mend_printed_counts, source_clue)
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def drop_stale_annotations(puzzle, *written):
+    """`puzzle` without each annotation whose clue text has changed, since the
+    first of `written` (written_against) holding that same annotation, to
+    other words, or to text missing a phrase the annotation quotes. The entry
+    goes back to the annotate backlog (annotate_check's annotateOnly) rather
+    than reaching disk explained by words its clue does not have. New text
+    that is SOURCE_CLUE_WRONG's correction of the old (a scan's slip mended,
+    repair_fetched --annotated-mends) keeps an annotation quoting none of the
+    mended words, as validate_annotations.check_clue_unchanged lets it stand."""
+    entries = []
+    for e in puzzle.get("entries") or []:
+        ann, text = e.get("annotation"), (e.get("clue") or {}).get("text") or ""
+        before = next((w[entry_id(e)][1] for w in written
+                       if entry_id(e) in w and w[entry_id(e)][0] == ann), text)
+        corrected = (clue_words(source_clue(puzzle.get("id"), entry_id(e), before)) == clue_words(text)
+                     and corrected_clue(puzzle.get("id"), entry_id(e)) is not None)
+        if text != before and ((clue_words(text) != clue_words(before) and not corrected)
+                               or not all(q in text for q in quoted(ann))):
+            e = {k: v for k, v in e.items() if k != "annotation"}
+        entries.append(e)
+    return {**puzzle, "entries": entries}
+
+
+def generator_of(path):
+    """The tool source.acquiredBy already names as the acquirer, or the default for a
+    new file.
+
+    This records what ACQUIRED the puzzle, which is a fact about the fetcher and
+    not about whichever tool most recently rewrote the annotations inside it.
+    Restamping it destroys the acquisition record, so preserving is the
+    DEFAULT below, so a caller cannot silently
+    relabel a puzzle by forgetting an argument; a fetcher that really is the
+    acquirer says so explicitly.
+
+    source.acquiredBy is the record, and the only one: provenance.acquired_by()
+    checks it against the tools that can fetch from the series and host, so a
+    caller's string cannot relabel it as an impossible one.
+    """
+    if not path.exists():
+        return "tools/fetch_puzzle.py"
+    source = read_puzzle_file(path).get("source") or {}
+    return source.get("acquiredBy") or "tools/fetch_puzzle.py"
+
+
+def committed_copy(puzzle):
+    """The puzzle's file as last committed, or None: what a puzzle that was
+    deleted and is being filed again looked like before. That is HEAD's copy,
+    or for a file deleted in an earlier commit, the copy that commit removed."""
+    path = puzzle_paths.file_for(puzzle)
+    if path is None or not path.is_relative_to(ROOT):
+        return None
+    rel = path.relative_to(ROOT).as_posix()
+    out = subprocess.run(["git", "-C", str(ROOT), "show", f"HEAD:{rel}"],
+                         capture_output=True, text=True)
+    if out.returncode != 0:
+        gone = deleted_paths.last_deletion(
+            ROOT, rel, puzzle_paths.PUZZLE_DIR.relative_to(ROOT).as_posix())
+        if gone:
+            out = subprocess.run(["git", "-C", str(ROOT), "show", f"{gone}^:{rel}"],
+                                 capture_output=True, text=True)
+    try:
+        return json.loads(out.stdout) if out.returncode == 0 else None
+    except ValueError:
+        return None
+
+
+def keep_reading(old, puzzle):
+    """Give `puzzle` the held file's `preambleGrants` while its preamble and theme clue are the ones they were read from."""
+    if old is None or "preambleGrants" not in old:
+        return
+    if all(puzzle.get(k) == old.get(k) for k in ("preamble", "themeClue")):
+        puzzle.setdefault("preambleGrants", old["preambleGrants"])
+    elif puzzle.get("preambleGrants") == old["preambleGrants"]:
+        puzzle.pop("preambleGrants")
+
+
+def recheck_for_preamble(old, puzzle):
+    """A preamble filed or changed by this write marks the standing withheld clues of `puzzle` `recheck`
+    (tools/recheck_withheld.py): the note may explain what stopped them. Once per change, since the run that
+    withholds one again writes a record without the mark. A change of spacing or punctuation alone is none."""
+    words = lambda p: "".join(c for c in str(p.get("preamble") or "").lower() if c.isalnum())
+    if old is None or not words(puzzle) or words(puzzle) == words(old):
+        return
+    import recheck_withheld  # here, not at the top: it is a tool that imports this module
+    for _, e in clues_by_id(puzzle):
+        if recheck_withheld.refusal(e, puzzle) is None:
+            e[WITHHELD] = {**e[WITHHELD], RECHECK: RECHECK_PREAMBLE}
+
+
+def prepared(path, puzzle, generator=None, dry_run=False, awaits=True, yielded=None):
+    """`puzzle` as write_puzzle_file would file it at `path`: every mend made and every refusal raised, and nothing
+    written but the corroboration ledger (not even that with `dry_run`). `generator` and `awaits` are
+    write_puzzle_file's. A list given as `yielded` gets the book files that give way to this puzzle
+    (check_not_copy), which the writer retires once it is written."""
+    # The file is named by the id, and the id carries the series, so two papers
+    # that reach the same number cannot land on the same file — the collision is
+    # impossible rather than guarded against. This assert is the one thing left
+    # that could break that: a caller writing a puzzle under another id's name.
+    path = Path(path)
+    assert path.name == f"{puzzle['id']}.json", (
+        f"{path.name} is not where {puzzle['id']} goes — that is "
+        f"{puzzle['id']}.json. Ask puzzle_path() for it.")
+    corpus = puzzle_paths.in_corpus(path)
+    held = puzzle_paths.find(puzzle["id"]) if corpus else (path if path.exists() else None)
+    old = read_puzzle_file(held) if held else None
+    generator = generator or generator_of(held or path)
+    # A flag no longer asked or stored goes from every clue of a puzzle written (annotation.RETIRED_FLAGS),
+    # and from the held copy it is compared with: an annotation carried unchanged must still equal the held one.
+    import annotation
+    annotation.drop_retired_flags(puzzle)
+    if old is not None:
+        annotation.drop_retired_flags(old)
+    # The held clues the writer keeps as they are (kept_held_clues, below).
+    kept = kept_clues(old, puzzle)
+    # What each annotation was written for: the held file's words, or the
+    # writer's own for one it wrote now.
+    written = (written_against(old) if old is not None else {}), written_against(puzzle)
+    # Every write to the corpus is corroborated against the other sources we
+    # hold for the puzzle, here, so that a new fetcher cannot skip it. Only the
+    # real corpus: the caches describe the real puzzles and the ledger records
+    # them, so a fixture written anywhere else is neither looked up nor ledgered.
+    # See tools/corroborate.py.
+    # A linked answer's lights in the order that reads as words, before the
+    # sources are compared against the joined answer.
+    puzzle = order_groups(puzzle)
+    # A count the paper printed wrong: the answer's breaks are the intended one's.
+    puzzle = mend_printed_counts(puzzle)
+    # A clue with the next clue's number and words spliced onto its end loses them.
+    puzzle = mend_spliced_clues(puzzle)
+    # A clue that has its words now is no longer one the paper printed none for.
+    puzzle = mend_found_words(puzzle)
+    # The page's competition small print read into a clue goes (tools/small_print.py).
+    small_print.mend(puzzle)
+    # A puzzle built fresh from a page names its `series` and `name`; the file
+    # stores neither, only the prize/title/label facts display_name needs.
+    if "series" in puzzle or "name" in puzzle:
+        puzzle = {**{k: v for k, v in puzzle.items() if k not in ("series", "name")},
+                  **series_meta.name_facts(puzzle)}
+    # The setter's instructions recorded for this puzzle (PREAMBLE_ROWS) go on
+    # whatever rewrites it: a page reader brings clues and no preamble.
+    if corpus and not puzzle.get("preamble"):
+        row = PREAMBLE_ROWS.get(puzzle["id"], {})
+        puzzle = {**puzzle, **{k: row[k] for k in ("preamble", "themeClue", "preambleGrants")
+                               if row.get(k) and not puzzle.get(k)}}
+    # A paper's publishing notes in the preamble go, and its erratum fixes
+    # its clue, whoever wrote the file: tools/boilerplate.py, tools/errata.py.
+    boilerplate.apply(puzzle)
+    errata.apply(puzzle)
+    # The reading of a preamble stays with that preamble, whatever writer rewrites the file; a
+    # changed one is read again (tools/read_preamble.py).
+    keep_reading(old, puzzle)
+    # A puzzle awaiting its preamble awaits it until one is filed, whatever
+    # writer rewrites it; then it is annotated again.
+    # A themeClue stands in for the preamble (tools/file_preambles.py).
+    # Nor does one of a paper and year that printed clues with no definition (wordplayOnly) await any.
+    if puzzle.get("preamble") or puzzle.get("themeClue") or style_profile.of(puzzle).allows_flag("wordplayOnly"):
+        puzzle.pop("awaitsPreamble", None)
+    elif awaits and old is not None and old.get("awaitsPreamble") is True:
+        puzzle["awaitsPreamble"] = True
+    if path.resolve().is_relative_to((ROOT / "puzzles").resolve()):
+        if dry_run:
+            import tempfile
+            with tempfile.TemporaryDirectory() as scratch:
+                puzzle = corroborate.corroborate(puzzle, ledger=Path(scratch) / "ledger.json")
+        else:
+            puzzle = corroborate.corroborate(puzzle)
+    # Whatever changed a clue's text (the writer's re-read, an erratum, the
+    # corroborated reading above), an annotation written for the old words
+    # does not reach disk on the new ones.
+    # Clue text is stored with straight quotes, whoever served it curled, and
+    # that comes FIRST: a re-fetch serving "resident’s" for our stored
+    # "resident's" is the same clue, not a changed one, and judged curly it
+    # failed the quoted-phrase test below and lost the annotation of every clue
+    # with an apostrophe (cryptic-30140, stripped and re-annotated in a loop).
+    puzzle = quotes.straighten(puzzle)
+    puzzle = drop_stale_annotations(puzzle, *written)
+    # The count a scan reader left on a clue's words goes; no filer's reading keeps it (enumeration.left_count).
+    # A puzzle built fresh from a page names no channel yet (provenance.stamp gives it below): the generator's is the one.
+    puzzle = mend_left_counts(puzzle, generator)
+    # A puzzle built fresh from a page names only its url; the file's own
+    # source says when it was acquired, and re-fetching it does not change
+    # that. The old answers' origin is carried under whatever solutions the
+    # writer gives, so a replaced model fill is remembered (provenance.derive),
+    # and the hints' credits so hints merged back in keep them. The old
+    # solution detail is not: a writer that keeps the old answers carries it.
+    if old is not None:
+        puzzle = {**puzzle, "source": {**(old.get("source") or {}),
+                                       **(puzzle.get("source") or {})}}
+        puzzle["solutions"] = {
+            **provenance.drop_solution_detail(old)["solutions"],
+            **(puzzle.get("solutions") or {})}
+        if "annotatedBy" not in puzzle and old.get("annotatedBy"):
+            puzzle["annotatedBy"] = old["annotatedBy"]
+    # A light the paper printed is no second-solve's or re-solve's: the print settles what those records doubted, so a
+    # re-read that brings printed answers to a model-solved puzzle is written, not refused whole by provenance.check.
+    if isinstance((puzzle.get("solutions") or {}).get("printed"), dict):
+        puzzle = {**puzzle, "solutions": {k: (dict(v) if isinstance(v, dict) else v)
+                                          for k, v in puzzle["solutions"].items()}}
+        provenance.drop_second_looks(puzzle)
+    # The arrival date only ever moves earlier. A writer's puzzle can carry a
+    # later one (a cache copy stamped the day it was read), and a puzzle
+    # deleted and filed again has no file on disk, only its committed copy.
+    prior = old if old is not None else (committed_copy(puzzle) if corpus else None)
+    dates = [d for d in ((prior or {}).get("source", {}).get("acquiredOn"),
+                         (puzzle.get("source") or {}).get("acquiredOn"))
+             if provenance.ISO_DATE.fullmatch(d or "")]
+    if dates:
+        puzzle = {**puzzle, "source": {**(puzzle.get("source") or {}),
+                                       "acquiredOn": min(dates)}}
+    # Every write of a puzzle file records where the puzzle came from, here,
+    # rather than in each tool that writes one. See
+    # provenance.stamp.
+    puzzle = provenance.stamp(puzzle, generator)
+    # The label words a scan's reader left at the head of a linked leader's clue go. After the stamp: a puzzle
+    # filed fresh names its channel only there, and cut before it, nothing was cut (nation-697, nation-599).
+    puzzle = label_words.mended(puzzle)
+    # An OCR channel's clue is written with punctuation's certain mends made
+    # ("by.clever", "''" for '"'), whoever read it; what is left is refused
+    # below (puzzle_integrity.check_new_punctuation).
+    if (puzzle.get("source") or {}).get("retrievedFrom") in provenance.OCR_CHANNELS and punctuation.faulted(puzzle):
+        puzzle = json.loads(json.dumps(puzzle))
+        punctuation.mend_puzzle(puzzle)
+    # Clue text spells the house dash " \u2014 " and ellipsis "\u2026", offsets moved.
+    puzzle = dashes.normalise(puzzle)
+    # An OCR clue opens with a quote only when it is a quotation: a stray one,
+    # or a clue number leaked after it, goes (tools/leading_quote.py).
+    puzzle = leading_quote.normalise(puzzle)
+    # An absent key means empty, so no writer can put a null or an empty value
+    # on disk: tools/puzzle_schema.py.
+    puzzle = puzzle_schema.prune(puzzle)
+    # A kept annotation follows a clue text that changed (a reread's new dash): its wordplay
+    # offsets move with the words, as set_clue_text moves them.
+    puzzle = definitions.carry_changed_texts(old, puzzle)
+    # Writers name a definition's words; its offset in the clue is computed.
+    puzzle = definitions.place_puzzle(puzzle)
+    # `asymmetric` stays with the grid it was confirmed for, whatever writer rewrites the file, and comes
+    # over from the clues-only record of a puzzle filed with its grid (tools/grid_halfturn.py carry).
+    import clues_only  # lazy: it imports this module
+    import grid_halfturn
+    grid_halfturn.carry(prior, puzzle, clues_only.read(puzzle["id"]) if corpus and prior is None else None)
+    # Every object's keys in the schema's order, so no writer's order survives.
+    puzzle = puzzle_schema.order(puzzle)
+    puzzle = kept_held_clues(old, puzzle, kept)
+    # A `spelling` held on a light with no answer becomes derived once a solve brings one.
+    puzzle_schema.drop_carried_spellings(old, puzzle)
+    recheck_for_preamble(old, puzzle)
+    # Every write goes through the corpus sweep's per-puzzle checks, so no
+    # fetcher can write what tools/puzzle_integrity.py would report.
+    import puzzle_integrity  # lazy: it imports this module
+    puzzle_integrity.refuse_bad_write(puzzle, old)
+    # Nor what its cross-file DATE check would: a date out of order with the
+    # puzzles filed either side, or a filed puzzle moved to a later reprint.
+    if corpus:
+        puzzle_integrity.refuse_misdated_write(puzzle, old)
+    # A new id is refused when its clues are another held puzzle's, whichever
+    # filer wrote it, and every corpus write enters the index, so a second
+    # copy filed by the same run is refused too.
+    # An unsolved, unannotated book file of its clues gives way (unsolved_book_yields): retired once this is written.
+    if corpus and held is None:
+        gone = check_not_copy(puzzle, record=not dry_run)
+        if yielded is not None:
+            yielded.extend(gone)
+    if corpus and old is not None:
+        check_not_become_copy(old, puzzle)
+    return puzzle
+
+
+def write_puzzle_file(path, puzzle, generator=None, dry_run=False, awaits=True):
+    """Write `puzzle` and its shim; return the path written. Every mend and refusal is prepared()'s.
+
+    awaits=False lets the write drop `awaitsPreamble` with no preamble filed
+    (tools/await_preamble.py --withhold); any other writer keeps the mark.
+
+    dry_run runs every check and refusal exactly as a write would, then returns
+    the path without writing a file, shim, index entry, ledger line or book
+    twin: a caller's count of what would file is the real run's count.
+
+    Inside the corpus the caller's path names the puzzle, not the place: the
+    file goes where puzzle_paths.file_for() puts it, and any copy of the same
+    id in another year folder is removed, so a corrected date moves the file
+    and no writer can file a puzzle under the wrong year. Outside it (fixtures,
+    a fetcher's --out-dir) the path is used as given."""
+    path = Path(path)
+    yielded = []
+    puzzle = prepared(path, puzzle, generator, dry_run, awaits, yielded)
+    corpus = puzzle_paths.in_corpus(path)
+    held = puzzle_paths.find(puzzle["id"]) if corpus else (path if path.exists() else None)
+    dest = puzzle_paths.file_for(puzzle) if corpus else path
+    if dry_run:
+        return dest
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    # Whole or not at all: a long job's checkpoint (tools/durable.sh) commits
+    # the corpus while its writer is still filing, and a kill mid-write must
+    # not leave half a file for the next start to salvage.
+    write_atomic(dest, puzzle_text(puzzle))
+    if held and held.resolve() != dest.resolve():
+        held.unlink()
+    # A puzzle filed with its grid leaves the clues-only state: one id, one
+    # state (tools/clues_only.py).
+    if corpus:
+        import clues_only  # lazy: it imports this module
+        if (waiting := clues_only.find(puzzle["id"])) is not None:
+            waiting.unlink()
+        if held is None or (_CLUE_INDEX is not None
+                            and _CLUE_INDEX_DIR == puzzle_paths.PUZZLE_DIR):
+            clue_index().add(puzzle["id"], puzzle)
+        for book, book_path in yielded:
+            retire_yielded_book(book, book_path, puzzle["id"])
+    # The browser cannot fetch() off file:// (README: the site runs from disk),
+    # so it is fed a generated script instead. Written here as well as by
+    # --reindex because a fetcher that has just rewritten a puzzle must not
+    # leave the copy the site loads showing yesterday's.
+    write_shim(dest, puzzle)
+    return dest
+
+
+def kept_clues(old, puzzle):
+    """{light: clue text} of each OCR clue (provenance.OCR_CHANNELS) `puzzle` keeps word for word
+    from the held file `old`: a writer merging answers into it, or mending another clue."""
+    if old is None or (puzzle.get("source") or {}).get("retrievedFrom") not in provenance.OCR_CHANNELS:
+        return {}
+    def text(e):
+        clue = e.get("clue")
+        return clue.get("text") if isinstance(clue, dict) else None
+    was = {(e.get("number"), e.get("direction")): text(e) for e in old.get("entries") or ()}
+    return {(e.get("number"), e.get("direction")): text(e) for e in puzzle.get("entries") or ()
+            if text(e) and was.get((e.get("number"), e.get("direction"))) == text(e)}
+
+
+def kept_held_clues(old, puzzle, kept):
+    """`puzzle` with each clue of `kept` (kept_clues: one the writer gave as `old` holds it) that this
+    write's own mends changed into one the write gate refuses as new (punctuation.gate_refuses: a
+    stop dropped from "one . , owner" leaving "one , owner"; a run of spaces cut from "Gaping ,
+    mouth heartily  taking" leaving a spaced comma) put back as `old` holds it, its annotation too.
+    The held words pass the gate, so the write stands; mended, it was refused whole, the answers it
+    merged with it (10-25: 17 Times grids). The clue stays due for its re-read (edition_commit.strayed)."""
+    if not kept:
+        return puzzle
+    was = {(e.get("number"), e.get("direction")): e for e in old.get("entries") or ()}
+    back = []
+    for i, e in enumerate(puzzle.get("entries") or ()):
+        key = (e.get("number"), e.get("direction"))
+        clue = e.get("clue")
+        if key in kept and isinstance(clue, dict) and clue.get("text") != kept[key] and punctuation.gate_refuses(clue):
+            back.append((i, key))
+    if not back:
+        return puzzle
+    puzzle = json.loads(json.dumps(puzzle))
+    for i, key in back:
+        e, h = puzzle["entries"][i], was[key]
+        e["clue"] = json.loads(json.dumps(h["clue"]))
+        if h.get("annotation") and h.get("solution") == e.get("solution"):
+            e["annotation"] = json.loads(json.dumps(h["annotation"]))
+    return puzzle
+
+
+def mend_spliced_clues(puzzle):
+    """`puzzle` with a neighbouring clue's words cut from the end of any clue
+    that ends in another light's number and that light's clue (the source's
+    cut ran one into the next; clue_repair.spliced says which, and only the
+    unambiguous are cut). Run on every write, any channel; the same rule
+    puzzle_integrity.check_new_spliced refuses by."""
+    import clue_repair
+    entries = puzzle.get("entries") or []
+    cut = {}
+    for i, e in enumerate(entries):
+        text = (e.get("clue") or {}).get("text") if isinstance(e.get("clue"), dict) else None
+        if text and (new := clue_repair.spliced(text, clue_rivals(entries, e))) != text:
+            cut[i] = new
+    if not cut:
+        return puzzle
+    return {**puzzle, "entries": [
+        {**e, "clue": {**e["clue"], "text": cut[i]}} if i in cut else e
+        for i, e in enumerate(entries)]}
+
+
+def merge_annotations(new_puzzle, old_puzzle):
+    """Carry our own work across a re-fetch: annotations always, and a model's
+    solved grid until the paper publishes its own.
+
+    A prize puzzle can be solved here before its answers are out (see
+    tools/apply_solution.py), and refresh_unsolved re-fetches it every night
+    until they are. Without the carryover each of those nightly re-fetches
+    would wipe the fill and the annotations written off it; with it, the day
+    the official key appears it simply replaces the model's, the unofficial
+    marker comes off, and the differences get printed — which is the only
+    grading of a blind solve that ever happens automatically.
+
+    Where the puzzle came from and who wrote the hints are carried by
+    write_puzzle_file from the file it replaces."""
+    # The hand-written note on a blank clue: it has no words for a model to
+    # read, so its explanation can only come from a person. Carry it, or a
+    # re-fetch silently drops the one sentence that makes that clue make sense.
+    notes = {entry_id(e): e["clue"].get("missingNote") for e in old_puzzle.get("entries", [])}
+    for e in new_puzzle["entries"]:
+        if notes.get(entry_id(e)):
+            e["clue"]["missingNote"] = notes[entry_id(e)]
+    # A clue the puzzle's own device redacted stays redacted (its words are not in any copy).
+    redacted = {entry_id(e) for e in old_puzzle.get("entries", []) if e["clue"].get("redacted")}
+    for e in new_puzzle["entries"]:
+        if entry_id(e) in redacted and not has_words(e["clue"].get("text") or ""):
+            e["clue"] = {**{k: v for k, v in e["clue"].items() if k != "text"}, "missing": True, "redacted": True}
+
+    carry_recovered_clues(new_puzzle, old_puzzle)
+
+    # With the recovered clues back, an annotation crosses only to the same
+    # words: a clue the paper corrected is re-annotated, not explained by notes
+    # quoting the text it replaced. The fetched clues take the stored spelling of
+    # a dash and an ellipsis first: an annotation quotes that spelling, its
+    # offsets count it, and one carried onto the page's own " – " is dropped at
+    # the write as quoting words the clue has not got.
+    new_puzzle["entries"] = dashes.normalise(new_puzzle)["entries"]
+    old = {entry_id(e): e for e in old_puzzle.get("entries", [])}
+    for e in new_puzzle["entries"]:
+        held = old.get(entry_id(e))
+        if not held or clue_words(held["clue"].get("text", "")) != clue_words(e["clue"].get("text", "")):
+            continue
+        if held.get("annotation") is not None:
+            e["annotation"] = held["annotation"]
+        elif withheld_recorded(held):
+            # Or the clue is bought again. An answer that changes ends the note (withheld_recorded).
+            e[WITHHELD] = held[WITHHELD]
+
+    # A waiver a solve filed (`digits`, `symbols`) and the preamble it stands on: no fetch states the flag,
+    # and the kept fill is refused without it.
+    for key in ("digits", "symbols"):
+        if old_puzzle.get(key) and not puzzle_is_solved(new_puzzle):
+            new_puzzle[key] = old_puzzle[key]
+            new_puzzle["preamble"] = new_puzzle.get("preamble") or old_puzzle.get("preamble")
+
+    was_model = "model" in provenance.solution_detail(old_puzzle)
+    if not was_model:
+        return None
+    official = puzzle_is_solved(new_puzzle)
+    if not official:
+        # Paper still silent — keep the fill and stay flagged.
+        for e in new_puzzle["entries"]:
+            kept = old.get(entry_id(e)) or {}
+            if not e.get("solution") and kept.get("solution"):
+                e["solution"] = kept["solution"]
+                if kept.get("alteration"):
+                    e["alteration"] = kept["alteration"]
+        new_puzzle["solutions"] = old_puzzle["solutions"]
+        return None
+    return grade_model_fill(new_puzzle, provenance.model_answers(old_puzzle), held=old_puzzle)
+
+
+def carry_recovered_clues(new_puzzle, old_puzzle):
+    """Keep clue text a re-fetch would replace with nothing.
+
+    The Guardian's crossword data for its 2005-08 PRIZE puzzles carries the grid
+    and the answers and no clue text at all — the clues were published as prose
+    on the paper's old site, which the puzzle page still links to ("click here
+    to see the clues"), and they were never folded back into the data. Fetching
+    one therefore writes a grid with no puzzle in it, which is what
+    tools/puzzle_integrity.py's "all N clues are blank" reports.
+
+    That is not a routing mistake and cannot be fixed by asking for a different
+    URL: /crosswords/cryptic/<n> 404s for every one of them, and
+    /crosswords/prize/<n> — the right page, the one whose number and date match
+    — is the page serving the blanks.
+
+    So the recovery is by hand, off those linked pages, and this is what keeps
+    it: an entry whose stored clue has words and whose freshly-fetched one does
+    not keeps the stored one. Without it, one --refresh-unsolved or one
+    re-fetch silently empties every recovered puzzle.
+
+    The group travels with the clue for the same reason. It is not the paper's
+    group — the paper sent none — it is the statement of which lights the
+    recovered clue's enumeration counts, and a clue that keeps its count while
+    losing its group contradicts itself at the next length check.
+    """
+    old = {entry_id(e): e for e in clued(old_puzzle.get("entries", []))}
+    for e in new_puzzle["entries"]:
+        was = old.get(entry_id(e))
+        if not was or has_words(e["clue"].get("text", "")):
+            continue
+        clue = {**{k: v for k, v in e["clue"].items()
+                   if k not in ("text", "enumeration", "italics", "missing")},
+                **{k: v for k, v in was["clue"].items() if k in ("text", "enumeration", "italics")}}
+        e["clue"] = {k: clue[k] for k in CLUE_KEYS if k in clue}
+        e.pop("group", None)
+        if was.get("group"):
+            e["group"] = was["group"]
+
+
+def grade_model_fill(puzzle, guessed, held=None):
+    """Mark a model's fill against answers that have now been published.
+
+    `puzzle` already holds the published answers; `guessed` maps each entry
+    id being marked to what we filled it with before they were out
+    (provenance.model_answers: a light the source printed, or one already
+    graded, is not marked again). Returns the misses as (entry id, ours,
+    theirs), which is the ONLY automatic grading a cold solve ever gets.
+
+    A published answer can be the typo: where our stored annotation is an exact
+    letter-level wordplay (answer_typo.blind_typos) that builds ours and not
+    theirs, and no crossing holds theirs, it is filed as the publisher's
+    misprint, not a miss, and the annotation stays. `held` is the puzzle as the
+    model left it, for a vote that has already dropped the annotation.
+
+    Every road to that moment grades here, so all grade the same way: the
+    Guardian re-fetches a whole page and merges, Everyman
+    (tools/fetch_observer.py) re-reads one hashed field, a Cyclops
+    (tools/fetch_privateeye.py) gets fifteensquared's answers, and any other
+    copy that arrives with answers, a solver's blog above all, is put to
+    tools/cross_validate.py's vote (`all --model`)."""
+    have = {entry_id(e): e.get("solution") for e in puzzle["entries"]}
+    wrong = [(eid, mine, have[eid]) for eid, mine in guessed.items()
+             if eid in have and mine != have[eid]]
+    import answer_typo
+    _, wrong = answer_typo.blind_typos(puzzle, wrong, held)
+    # An annotation explains how the clue yields the answer, so an annotation
+    # written off a wrong answer is wrong all the way through — definition,
+    # blocks, walkthrough. Drop it and let the queue write it again against
+    # the real answer, rather than leaving a confident explanation of a word
+    # that was never the answer.
+    missed = {eid for eid, _, _ in wrong}
+    for e in puzzle["entries"]:
+        if entry_id(e) in missed:
+            e.pop("annotation", None)
+    record_misses(puzzle["id"], wrong, guessed)
+    return wrong
+
+
+def record_misses(pid, wrong, marked=None):
+    """Write down which entries a grader blanked, for validate_annotations.py.
+
+    Its check_every_clue_is_annotated errors on a missing annotation, because a
+    blank is otherwise how an annotator escapes every other rule in the file.
+    The blanks the graders make are the one kind it cannot choose: they are
+    decided after the annotation run has ended, by comparing what the model
+    derived against the published key.
+
+    Lives here, beside grade_model_fill, because the blanking and the writing
+    down of it have to happen together or the alert is a lie: a grader that
+    blanks without recording leaves an unexplained blank in a published puzzle.
+
+    Each light `marked` (every light of the puzzle when None) is rewritten
+    rather than merged into, so a later pass that gets the clue right clears
+    the exemption instead of leaving it standing for ever, while the misses of
+    lights an earlier grade marked and this one did not stand.
+    """
+    path = ROOT / "tools" / "data" / "blind_misses.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    # Filing units run at once (a read that takes a print over a model's solve grades here): the file is read, changed and
+    # replaced whole under a lock file, as reprints._edit_pending does its list.
+    import fcntl  # POSIX only: the desktop imports this module too
+    with open(path.with_suffix(".lock"), "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            data = {}
+        kept = {eid: mine for eid, mine in (data.get(pid) or {}).items()
+                if marked is not None and eid not in marked}
+        kept.update({eid: mine for eid, mine, _theirs in wrong})
+        if kept:
+            data[pid] = kept
+        else:
+            data.pop(pid, None)
+        from json_merge import dump_lines
+        tmp = path.with_suffix(".tmp")
+        tmp.write_text(dump_lines(data), encoding="utf-8")
+        tmp.replace(path)
+
+
+def print_grade(puzzle, graded, marked=None, against="the published answers"):
+    """The grade, on stdout, in the shape tools/daily_update.sh alerts on:
+    out of the `marked` lights (every light when None), against `against`.
+
+    It greps for BLIND SOLVE GRADED, so this wording is load-bearing: a grade
+    that only reaches .update.log is a measurement nobody reads."""
+    total = len(puzzle["entries"]) if marked is None else len(marked)
+    print(f"BLIND SOLVE GRADED {puzzle['id']}: {total - len(graded)}/{total} correct "
+          f"against {against}")
+    for eid, mine, theirs in graded:
+        print(f"  miss {eid}: model said {mine}, answer is {theirs}")
+
+
+# What the paper's own page lacks, by puzzle id: tools/data/preambles.json (also
+# the table tools/file_preambles.py files from). Its `preamble` is the setter's
+# words where the page's note is only a link to a PDF (preamble() drops the
+# link), and `cluesUnplaced` marks a prize whose PDF printed the clues lettered
+# A to Z by answer with no grid numbers: the solver finds where each goes,
+# though the paper never said "jigsaw".
+PREAMBLE_ROWS = json.loads((ROOT / "tools" / "data" / "preambles.json").read_text(encoding="utf-8"))
+
+
+_CLUE_INDEX = None
+_CLUE_INDEX_DIR = None
+
+
+def clue_index():
+    """The clue index of puzzle_paths.PUZZLE_DIR, made once per process and
+    again whenever PUZZLE_DIR names another tree. The checkout's own corpus is
+    read off the shared store (StoredClueIndex: a lookup per write, no parse
+    of the corpus); a scratch corpus a test points it at is built in memory,
+    so the test is checked against that corpus alone."""
+    global _CLUE_INDEX, _CLUE_INDEX_DIR
+    if _CLUE_INDEX is None or _CLUE_INDEX_DIR != puzzle_paths.PUZZLE_DIR:
+        stored = puzzle_paths.PUZZLE_DIR == puzzle_paths.ROOT / "puzzles"
+        _CLUE_INDEX = StoredClueIndex.open() if stored else ClueIndex.build()
+        _CLUE_INDEX_DIR = puzzle_paths.PUZZLE_DIR
+    return _CLUE_INDEX
+
+
+def is_book(pid):
+    return pid.rsplit("-", 1)[0] == series_meta.BOOK_SERIES
+
+
+def unsolved_book_yields(puzzle, other):
+    """The held file of book `other` when it gives way to newspaper copy
+    `puzzle`, else None: `other` is a book id, `puzzle` is not, every entry of
+    `puzzle` holds an answer, and no entry of the held book file holds an
+    answer or an annotation (acquire_book filed it unsolved and nothing has
+    solved or annotated it since). 10-28 failure shapes r29: 76 Gale Times
+    pages were refused over such a book file (the 1989-2005 Times anthologies),
+    45 of them read with every answer from the printed solution grid; the book
+    file had none, so refusing kept the poorer copy. A book with one answer or
+    one annotation stands, as every book did before (4371cd2b25e: book-25035,
+    solved and annotated, would have been lost to a blog's rebuild)."""
+    if is_book(puzzle["id"]):
+        return None
+    entries = puzzle.get("entries") or ()
+    if not entries or not all((e.get("solution") or "").strip() for e in entries):
+        return None
+    return unsolved_book(other)
+
+
+def unsolved_book(pid):
+    """The held file of book `pid` when no entry of it holds an answer or an
+    annotation, else None (not a book id, not held, or unreadable)."""
+    if not is_book(pid):
+        return None
+    path = puzzle_paths.find(pid)
+    if path is None:
+        return None
+    try:
+        held = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    if not held.get("entries") or any((e.get("solution") or "").strip() or e.get("annotation")
+                                      for e in held["entries"]):
+        return None
+    return Path(path)
+
+
+def same_grid(a, b):
+    """Whether puzzles `a` and `b` have one grid and one set of counts: the same
+    dimensions where both give them, and the same (number, direction, length) of
+    every entry. A held book file that gave way only on shared clue text could be
+    another puzzle with a repeated clue set; this is the proof it is the same one."""
+    if a.get("dimensions") and b.get("dimensions") and a["dimensions"] != b["dimensions"]:
+        return False
+
+    def shape(p):
+        return sorted((e.get("number"), e.get("direction"), e.get("length")) for e in p.get("entries") or ())
+    return bool(a.get("entries")) and shape(a) == shape(b)
+
+
+def held_book_yields(a_id, b_id):
+    """(book id, newspaper id, book path) when held ids `a_id` and `b_id` are an
+    unsolved book file and a newspaper file of every answer on one grid
+    (unsolved_book_yields and same_grid), else None. The one test both the
+    integrity audit (a NEARDUP of such a pair is not a wrong id) and
+    retire_held_yielded_books read."""
+    for book, paper in ((a_id, b_id), (b_id, a_id)):
+        if not is_book(book) or is_book(paper):
+            continue
+        path = puzzle_paths.find(paper)
+        held = unsolved_book(book)
+        if path is None or held is None:
+            continue
+        try:
+            puzzle = json.loads(Path(path).read_text(encoding="utf-8"))
+            book_puzzle = json.loads(held.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if unsolved_book_yields(puzzle, book) is not None and same_grid(puzzle, book_puzzle):
+            return book, paper, held
+    return None
+
+
+def retire_held_yielded_books(write=True):
+    """Retire every held unsolved book file whose newspaper copy is also held with
+    every answer on the same grid and shares 80% of its clues (check_not_copy's
+    rule, which runs only when a newspaper puzzle is filed: a pair already held
+    when later clue corrections raised their overlap past the line was never
+    looked at, and the audit's NEARDUP went red on it). Returns
+    [(book id, newspaper id)] of those retired (only listed when `write` is
+    false), and prints how many book files read by the clue index sit below 80%
+    of a newspaper puzzle that is the same grid (OCR differences; reported, not
+    retired). Only a book with exactly one such newspaper copy is retired."""
+    index = clue_index()
+    out, near = [], []
+    for path in puzzle_files("book"):
+        book = path.stem
+        if unsolved_book(book) is None:
+            continue
+        keys = clue_keys(read_puzzle_file(path))
+        mates = {m[0] for m in index.matches(book, keys) if not is_book(m[0])}
+        yielding = [(h[1], h[2]) for other in sorted(mates) if (h := held_book_yields(book, other))]
+        if len(yielding) == 1:
+            out.append((book, yielding[0][0], yielding[0][1]))
+        elif len(yielding) > 1:
+            print(f"retire_held_yielded_books: {book} yields to {len(yielding)} newspaper copies; left")
+        else:
+            for other, _, _, _ in index.garbled_matches(book, keys):
+                if not is_book(other) and held_book_yields(book, other):
+                    near.append((book, other))
+    if write:
+        for book, paper, path in out:
+            retire_yielded_book(book, path, paper)
+    print(f"retire_held_yielded_books: {len(out)} book file(s) {'retired' if write else 'would be retired'}"
+          + "".join(f"\n  {b} -> {p}" for b, p, _ in out)
+          + f"; {len(near)} more match a newspaper copy only through OCR differences (left)"
+          + "".join(f"\n  {b} ~ {p}" for b, p in near))
+    return [(b, p) for b, p, _ in out]
+
+
+def retire_yielded_book(book, path, new_id):
+    """Take the held file `path` of unsolved book `book` (unsolved_book_yields)
+    out of the corpus for `new_id`, the newspaper copy just filed: its file and
+    shim go, its clue-index entry goes, its table rows (tools/puzzle_rows.py)
+    move to `new_id` (its book_twins pair dropped: the book file is gone), and
+    tools/data/renamed_ids.json maps `book` to `new_id`, so a link to the book's
+    page lands on the newspaper puzzle."""
+    import book_twins
+    import puzzle_rows
+    import renamed_ids
+    root = puzzle_paths.PUZZLE_DIR.parent
+    twins = book_twins.read(root)
+    if book in twins:
+        from json_merge import dump_lines
+        twins.pop(book)
+        book_twins.path(root).write_text(dump_lines(twins), encoding="utf-8")
+    puzzle_rows.retire(book, new_id, root=root)
+    path.unlink(missing_ok=True)
+    puzzle_paths.shim_path(path).unlink(missing_ok=True)
+    if _CLUE_INDEX is not None and _CLUE_INDEX_DIR == puzzle_paths.PUZZLE_DIR:
+        _CLUE_INDEX.discard(book)
+    m = root / "tools" / "data" / "renamed_ids.json"
+    m.parent.mkdir(parents=True, exist_ok=True)
+    renamed_ids.write({**(renamed_ids.read(m) if m.exists() else {}), book: new_id}, m)
+
+
+def check_not_copy(puzzle, record=True):
+    """Refuse a page whose clues are another held puzzle's, of any series or
+    number. /crosswords/cryptic/591 answers 200 as "cryptic 591" dated 1932 with
+    Quiptic 591's clues; /cryptic/2545 served cryptic 25,545's. Filing either
+    would make two files hold one puzzle.
+
+    The held file stands, a book or reprint copy included: a newspaper
+    id whose clues are a held book file's is refused like any copy, so no
+    filer can replace a solved and annotated book file with a blog's rebuild.
+    The pair goes in tools/book_twins.py, where the newspaper copy's blog
+    rows cross-check the book. One exception: a book file with no answer and
+    no annotation gives way to a newspaper copy holding every answer
+    (unsolved_book_yields). Returns [(book id, held path)] of those, for the
+    writer to retire once the copy is written (retire_yielded_book)."""
+    import puzzle_integrity  # lazy: it imports this module
+    hits = clue_index().matches(puzzle["id"], clue_keys(puzzle))
+    yields = []
+    for other, shared, m, _ in hits:
+        # A book and a newspaper puzzle already both filed and answering alike are
+        # one puzzle printed twice (reprints.same_print), as a REPRINTS row would
+        # say: correcting its clues is no copy. A new id is still refused below.
+        if puzzle_paths.find(puzzle["id"]) is not None and reprints.held_same_print(puzzle, other):
+            continue
+        if (path := unsolved_book_yields(puzzle, other)) is not None:
+            yields.append((other, path))
+            continue
+        if record and is_book(other) and not is_book(puzzle["id"]):
+            import book_twins
+            book_twins.add(other, puzzle["id"], root=puzzle_paths.PUZZLE_DIR.parent)
+        why = f"{shared} of {m} clues are {other}'s"
+        raise puzzle_integrity.RefusedWrite(
+            f"requested {puzzle['id']} but the page served the clues of "
+            f"{other} ({shared} of {m} clues are the same) — refusing to file a copy",
+            [("NEARDUP", puzzle["id"], why)])
+    return yields
+
+
+def check_not_become_copy(old, puzzle):
+    """Refuse the rewrite of held `old` as `puzzle` when it makes the file a
+    copy of another held puzzle: its clues cross clue_index's threshold (the
+    NEARDUP test) that the held file's did not. A solve or an annotation
+    corrects the OCR's clue text, so a book file at 23 of 30 clues, which
+    check_not_copy let in on its first write, reached 24 of 30 as the burn
+    solved it (book-23005 = telegraph-19859, five more pairs). A file that
+    already matched is left to be repaired by whatever rewrites it."""
+    keys = clue_keys(puzzle)
+    if keys == clue_keys(old):
+        # The same clues were looked up for the held file and are looked up
+        # for this one: the answers are the same, and so is the index's
+        # reading of them (a match returns; no match raises nothing). A solve
+        # or an annotation that leaves the clue text alone never opens the
+        # index (the corpus listing and its store, ~70 MB a process).
+        return
+    idx = clue_index()
+    if idx.matches(puzzle["id"], clue_keys(old)):
+        return
+    check_not_copy(puzzle, record=False)

@@ -13,7 +13,7 @@ from unittest import mock
 import apply_annotations
 import apply_solution
 import claude_call
-import fetch_puzzle
+import puzzle_write
 import preamble_grants as G
 import puzzle_integrity
 import puzzle_schema
@@ -103,10 +103,10 @@ same("none of those was set aside", deferred, [])
 
 # A rewrite keeps the reading of the same preamble and drops a changed one's.
 held, new = {"preamble": "a", "preambleGrants": [TWO]}, {"preamble": "a"}
-fetch_puzzle.keep_reading(held, new)
+puzzle_write.keep_reading(held, new)
 same("a re-fetch keeps the reading", new.get("preambleGrants"), [TWO])
 new = {"preamble": "b", "preambleGrants": [TWO]}
-fetch_puzzle.keep_reading(held, new)
+puzzle_write.keep_reading(held, new)
 same("a changed preamble is read again", "preambleGrants" in new, False)
 same("a write keeps a reading that grants nothing", puzzle_schema.prune({"preambleGrants": [], "notes": []}), {"preambleGrants": []})
 

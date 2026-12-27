@@ -10,8 +10,8 @@ anything that needs one to compare against.
 Usage:  python3 tools/grid_rules.py [puzzle-number]   # check a real grid passes
 """
 import sys
-from fetch_puzzle import (  # one id resolver, one reader
-    read_puzzle_file, resolve_puzzle)
+from puzzle_paths import resolve_puzzle  # one id resolver, one reader
+from puzzle_io import read_puzzle_file  # one id resolver, one reader
 
 DEFAULT_PUZZLE = "cryptic-30066"   # Tramp, 15x15, fully annotated
 

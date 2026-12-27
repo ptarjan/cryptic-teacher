@@ -17,7 +17,7 @@ import nice_clue  # the rule /enjoyment/ describes
 import solver_pick  # the other mark's rule and counts
 import series as series_meta  # what each series IS; see tools/series.py
 import setters  # which setters have a page, and under what name
-from fetch_puzzle import read_puzzle_view  # one glob, one reader for every tool
+from puzzle_io import read_puzzle_view  # one glob, one reader for every tool
 import puzzle_paths  # one puzzles/ for every tool
 from groups import entry_id
 from page_html import BASE, FOOTER, ROOT, breadcrumb_ld, esc, head, ld, masthead, solve_url

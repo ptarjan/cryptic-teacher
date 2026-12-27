@@ -11,7 +11,7 @@ import sys
 
 import _path  # puts tools/ on sys.path
 import definitions
-import fetch_puzzle
+import source_rows
 import genius_puzzles
 import preamble_grants
 import puzzle_integrity as pi
@@ -65,13 +65,13 @@ same("and where it says answers are switched to another word",
 same("but not under a preamble that does not say so", replaced("Answers are entered reversed."), ["ALTERED"])
 
 same("a preamble that says figures are in squares is read as stating digits",
-     fetch_puzzle.digits_stated({"preamble": "the missing letters must be entered figuratively."}), True)
+     source_rows.digits_stated({"preamble": "the missing letters must be entered figuratively."}), True)
 for text in ("The theme is historical figures.", "Figures of speech abound.", "Ten digits are missing from the clues."):
-    same(f"{text!r} does not say squares hold figures", fetch_puzzle.digits_stated({"preamble": text}), False)
-same("a puzzle with no such preamble is not", fetch_puzzle.digits_stated({"preamble": "Answers are reversed."}), False)
-same("nor one with no preamble at all", fetch_puzzle.digits_stated({}), False)
+    same(f"{text!r} does not say squares hold figures", source_rows.digits_stated({"preamble": text}), False)
+same("a puzzle with no such preamble is not", source_rows.digits_stated({"preamble": "Answers are reversed."}), False)
+same("nor one with no preamble at all", source_rows.digits_stated({}), False)
 same("digits already filed are not stated again",
-     fetch_puzzle.digits_stated({"digits": True, "preamble": "entered figuratively"}), False)
+     source_rows.digits_stated({"digits": True, "preamble": "entered figuratively"}), False)
 
 same("a definition-anywhere preamble is read",
      definitions.definition_anywhere({"preamble": "Each clue, presented in the form of a 10, contains a definition "

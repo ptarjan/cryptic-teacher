@@ -16,7 +16,7 @@ media disk. The nightly count (progress_counts.json) resets the piles' sizes; ti
   EDITIONS     the pages laid out from archive.org (tools/fetch_nation_scans.py, fetch_archive_org_editions.py)
   FT_ATTEMPTS  tools/ft_pdf_puzzles.py's reads (a line carries no time: the file's is taken)
   BOOK_PAGES   tools/acquire_book.py's pages that print a held puzzle; BOOK_READS, committed after each book
-  NOTES        `note` and `wait` lines, from a tool or a worker whose work leaves no other record
+  NOTES        tools/pile_notes.py's lines, from a tool or a worker whose work leaves no other record
   FEED         the desktop reader's own events, a file a day, copied by sftp from local.json's pile_feed folder
 
 A puzzle's pile is the one the nightly ledger had it in (coverage.write_piles); one it does not name is
@@ -41,15 +41,16 @@ from pathlib import Path
 
 import coverage_plans
 import local_config
+import pile_notes
 import progress
 import series as series_meta
 import wake_room
 from coverage_plans import SCANS, SITE
+from pile_notes import NOTES, STORE
 
 ROOT = Path(__file__).resolve().parent.parent
 HOME = Path.home()
-STORE = Path(os.environ.get("PILE_TRACK_STATE") or HOME / ".cache" / "pile_track")
-STATE, NOTES, FEED = STORE / "state.json", STORE / "notes.jsonl", STORE / "feed"
+STATE, FEED = STORE / "state.json", STORE / "feed"
 #: {"at", "keys": {series: {pile: [print date or number]}}}: coverage.write_piles, nightly.
 PILES = Path(os.environ.get("COVERAGE_STATE", HOME / ".cache" / "coverage_ledger")) / "piles.json"
 FETCHED = HOME / ".cache" / "gale_inbox" / "fetched.json"
@@ -209,7 +210,7 @@ def book_events(marks):
 
 
 def noted_events(marks):
-    """NOTES' rows, as `note` and `wait` write them."""
+    """NOTES' rows, as pile_notes.add writes them."""
     return [{**row, "at": epoch(row.get("at")), "noted": True} for row in new_lines(NOTES, marks)
             if epoch(row.get("at")) and row.get("paper")]
 
@@ -281,10 +282,10 @@ def commits(old, new):
 
 def stage(puzzle):
     """(answers, hints, solved, hinted): how many a puzzle has of each, and the index's own word on whether that is all."""
-    import fetch_puzzle  # slow, so only where commits came
-    entries, solved = puzzle["entries"], fetch_puzzle.puzzle_is_solved(puzzle)
+    import puzzle_io  # slow, so only where commits came
+    entries, solved = puzzle["entries"], puzzle_io.puzzle_is_solved(puzzle)
     return (sum(bool(e.get("solution")) for e in entries), sum(bool(e.get("annotation")) for e in entries),
-            solved, solved and fetch_puzzle.puzzle_is_annotated(puzzle))
+            solved, solved and puzzle_io.puzzle_is_annotated(puzzle))
 
 
 def commit_events(old, new):
@@ -619,14 +620,6 @@ def publish(state, now):
     run("gc", "--auto", "-q")
 
 
-def append(**row):
-    """One line on NOTES: what a tool or a worker did to a pile that leaves no other record."""
-    STORE.mkdir(parents=True, exist_ok=True)
-    row = {"at": datetime.datetime.now().astimezone().isoformat(timespec="seconds"), **row}
-    with NOTES.open("a", encoding="utf-8") as f:
-        f.write(json.dumps({k: v for k, v in row.items() if v is not None}) + "\n")
-
-
 def show(state, now):
     for name, at in sorted(statuses(state, now).items(), key=lambda kv: (kv[1], kv[0])):
         pile = state["piles"][name]
@@ -679,9 +672,9 @@ def main(argv=None):
     elif args.cmd == "show":
         show(load(STATE, {"piles": {}}), time.time())
     elif args.cmd == "note":
-        append(paper=args.paper, pile=args.pile, action=args.action, key=args.key)
+        pile_notes.add(args.paper, args.pile, args.action, key=args.key)
     elif epoch(args.until):
-        append(paper=args.paper, pile=args.pile, action="wait", until=args.until, why=args.why)
+        pile_notes.add(args.paper, args.pile, "wait", until=args.until, why=args.why)
     else:
         ap.error("--until is not an ISO time")
 

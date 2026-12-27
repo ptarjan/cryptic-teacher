@@ -18,7 +18,7 @@ REREAD = "2026-12-05T14:02:00+00:00"  # land_batch stamps the push time
 def copied(puzzle):
     """The lights of `puzzle` whose clue begins with, or is, another light's clue (its words: letters and digits, ORDER_PLACED_MIN or more)."""
     import file_archive_org_puzzles as fa
-    from fetch_puzzle import clue_words
+    from puzzle_io import clue_words
     words = {}
     for e in puzzle.get("entries") or ():
         w = clue_words(((e.get("clue") or {}).get("text")) or "")
@@ -29,7 +29,7 @@ def copied(puzzle):
 
 def due(row):
     import file_archive_org_puzzles as fa
-    from fetch_puzzle import read_puzzle_file
+    from puzzle_io import read_puzzle_file
     from puzzle_paths import find
     if not row or fa.specific_fix_reason(row) or not fa.scan_queue.read_before(row, fa.scan_queue.when(REREAD)):
         return False

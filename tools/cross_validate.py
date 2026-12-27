@@ -70,7 +70,7 @@ adapter in brackets reads it; a cell marked with an adapter is compared by
 (`all --apply --limit N`, resuming at a cursor) is run by hand after a change
 to an adapter or to majority(). `all --model --apply` visits every
 model-solved file and grades it (grade_model()) against each copy that
-answers it, through fetch_puzzle.grade_model_fill, the grader the paper's key
+answers it, through puzzle_write.grade_model_fill, the grader the paper's key
 uses: a solver's blog is the only key many cold solves will ever get.
 
   series                     primary (where ours came from)     other copies we hold
@@ -132,7 +132,8 @@ import json_merge
 import media_manifest
 import provenance
 import row_cache
-from fetch_puzzle import puzzle_files, read_puzzle_file
+from fetch_puzzle import puzzle_files
+from puzzle_io import read_puzzle_file
 
 DATA = downloads.ROOT
 REPORTS = downloads.CROSS_VALIDATE
@@ -1164,11 +1165,11 @@ def _listing():
 
 
 def _write(path, puzzle, **kw):
-    """fetch_puzzle.write_puzzle_file, then forget the listing it may move."""
+    """puzzle_write.write_puzzle_file, then forget the listing it may move."""
     global _LISTING
-    import fetch_puzzle
+    import puzzle_write
     try:
-        return fetch_puzzle.write_puzzle_file(path, puzzle, **kw)
+        return puzzle_write.write_puzzle_file(path, puzzle, **kw)
     finally:
         _LISTING = None
 
@@ -1344,7 +1345,7 @@ def diff(ours, theirs, exact=False):
 
 
 def witness(theirs):
-    """The source's copy with the answers fetch_puzzle.SOURCE_ANSWER_WRONG
+    """The source's copy with the answers source_rows.SOURCE_ANSWER_WRONG
     proves the paper got wrong put right, as every write to the corpus puts
     them right: a known error in the source's key is not a finding."""
     import corroborate
@@ -1430,6 +1431,8 @@ def refile_guardian(adapter, pid, path, url, found):
     An answer is the page's only where the crossing letters back it and not
     ours, because the Guardian's key can be wrong (cryptic-23053)."""
     import fetch_puzzle as fp
+    import puzzle_write
+    import puzzle_io
     import fetch_telegraph as ft
     classes = {m["class"] for m in found}
     old = read_puzzle_file(path)
@@ -1446,9 +1449,9 @@ def refile_guardian(adapter, pid, path, url, found):
         return None
     data["number"] = number
     new = fp.convert(data)
-    if new["id"] != pid or not fp.puzzle_is_solved(new):
+    if new["id"] != pid or not puzzle_io.puzzle_is_solved(new):
         return None
-    fp.carry_recovered_clues(new, old)
+    puzzle_write.carry_recovered_clues(new, old)
     notes = keep_backed_answers(old, new)
     notes_by = {groups.entry_id(e): e["clue"].get("missingNote") for e in old["entries"]}
     for e in new["entries"]:
@@ -1501,7 +1504,7 @@ def refile_independent(adapter, pid, path, ymd, found):
     not, refiling would write the converter's defect again, so the puzzle is
     named and left alone."""
     import fetch_independent as fi
-    import fetch_puzzle as fp
+    import puzzle_write
     import fetch_telegraph as ft
     classes = {m["class"] for m in found}
     old = read_puzzle_file(path)
@@ -1519,7 +1522,7 @@ def refile_independent(adapter, pid, path, ymd, found):
     notes = [] if "GRID" in classes else keep_backed_answers(old, new)
     notes.append(f"the feed's printed puzzle over the file {old['source'].get('acquiredBy')} "
                  f"built ({', '.join(sorted(classes)) or 'no differences'})")
-    fp.merge_annotations(new, old)
+    puzzle_write.merge_annotations(new, old)
     if old.get("preamble") and not new.get("preamble"):
         new["preamble"] = old["preamble"]
     new, more = ft.refile(new, old)
@@ -1538,7 +1541,8 @@ def refile_ft(adapter, pid, path, number, found):
     where the post yields none for a light, a held answer is kept only when
     the PDF's grid is ours, so no answer is written into a cell it was not
     solved for."""
-    import fetch_puzzle as fp
+    import puzzle_write
+    import puzzle_io
     import fetch_telegraph as ft
     import ft_pdf_puzzles as fpp
     old = read_puzzle_file(path)
@@ -1570,8 +1574,8 @@ def refile_ft(adapter, pid, path, number, found):
             why = None
     if why:
         raise ValueError(f"ft_pdf_puzzles.assemble: {why}")
-    solved = fp.puzzle_is_solved(new)
-    if not solved and fp.puzzle_is_solved(old):
+    solved = puzzle_io.puzzle_is_solved(new)
+    if not solved and puzzle_io.puzzle_is_solved(old):
         mine = {c for e in old["entries"] for c in cells(e)}
         if mine == {c for e in new["entries"] for c in cells(e)}:
             at = {where(e): e["solution"] for e in old["entries"]}
@@ -1581,13 +1585,13 @@ def refile_ft(adapter, pid, path, number, found):
             notes.append("kept the held answers: the PDF's grid is theirs")
     if solved or new["solutions"] is old["solutions"]:
         notes += keep_backed_answers(old, new)
-    elif fp.puzzle_is_solved(old):
+    elif puzzle_io.puzzle_is_solved(old):
         notes.append("filed unsolved: the PDF's grid is not the one the held answers were solved in")
     classes = sorted({m["class"] for m in found})
     notes.append(f"the FT's PDF over the file {old['source'].get('acquiredBy')} built "
                  f"({', '.join(classes) or 'no differences'})")
     printed = {where(e): e["clue"].get("text") for e in new["entries"]}
-    fp.merge_annotations(new, old)
+    puzzle_write.merge_annotations(new, old)
     new, more = ft.refile(new, old)
     notes += reprint_marks(new, printed)
     _write(path, new, generator=fpp.GENERATOR if how == "live" else fpp.GENERATOR_WAYBACK)
@@ -1887,7 +1891,7 @@ def mark_graded(puzzle, said):
 
 def grade_model(ours, held_copies, found, verdicts):
     """Mark a model's solve against the copies that answer it, through the
-    one grader every key's arrival uses (fetch_puzzle.grade_model_fill), or
+    one grader every key's arrival uses (puzzle_write.grade_model_fill), or
     None when no copy answers a guess not yet graded.
 
     `verdicts` is majority()'s: an ungraded guess ranks below every copy
@@ -1910,8 +1914,8 @@ def grade_model(ours, held_copies, found, verdicts):
               if eid in refuted or set(by.values()) == {final[eid]}}
     if not marked:
         return None
-    import fetch_puzzle
-    wrong = fetch_puzzle.grade_model_fill(new, marked, held=ours)
+    import puzzle_write
+    wrong = puzzle_write.grade_model_fill(new, marked, held=ours)
     mark_graded(new, {eid: said[eid] for eid in marked})
     return new, wrong, marked, sorted({o for eid in marked for o in said[eid]})
 
@@ -2026,16 +2030,16 @@ def corroborate_all(series=None, limit=None, only=None, new=False, write=False, 
             pair.update((a.name, m["class"]) for m in rows)
         graded = grade_model(ours, held_copies, found, verdicts) if write else None
         if graded:
-            import fetch_puzzle
+            import puzzle_write
             new_puzzle, wrong, marked, origins = graded
             ledger_majority(pid, verdicts)
             _write(disk[pid], new_puzzle)
             fixed_files += 1
-            fetch_puzzle.print_grade(new_puzzle, wrong, marked, " and ".join(origins) + "'s answers")
+            puzzle_write.print_grade(new_puzzle, wrong, marked, " and ".join(origins) + "'s answers")
         elif write and any(v["fixed"] for v in verdicts):
             new_puzzle = apply_majority(ours, verdicts)
             if new_puzzle != ours:
-                import fetch_puzzle
+                import puzzle_write
                 ledger_majority(pid, verdicts)
                 _write(disk[pid], new_puzzle)
                 fixed_files += 1

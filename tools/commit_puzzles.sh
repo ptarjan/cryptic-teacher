@@ -38,7 +38,7 @@ ct_commit_puzzles() {  # ct_commit_puzzles <job>
   local flat
   flat="$(git diff --cached --name-only --no-renames --diff-filter=AM -- puzzles | grep -E '^puzzles/[^/]*-[0-9][^/]*\.json$')"
   if [ -n "$flat" ]; then
-    echo "commit_puzzles: not in a year folder, so nothing was committed; write it with fetch_puzzle.write_puzzle_file:" $flat >&2
+    echo "commit_puzzles: not in a year folder, so nothing was committed; write it with puzzle_write.write_puzzle_file:" $flat >&2
     return 1
   fi
   trailer="$(python3 "$_cp_dir/provenance.py" trailer 2>/dev/null)"
@@ -87,7 +87,7 @@ ct_commit_puzzles() {  # ct_commit_puzzles <job>
       now=""
       [[ "$line" == R* ]] && now="${p[2]##*/}" && now="${now%.json}"
       python3 "$_cp_dir/puzzle_rows.py" retire "${gone%.json}" $now >/dev/null || return 1
-      # book_twins too: a book file that gave way to its newspaper copy (fetch_puzzle.unsolved_book_yields) drops its pair.
+      # book_twins too: a book file that gave way to its newspaper copy (puzzle_write.unsolved_book_yields) drops its pair.
       for t in source_clue_wrong source_answer_wrong setter_error blog_disagree ninas blind_misses diagnosed_misses book_twins wrong_grids renamed_ids; do
         if [ -d "tools/data/$t" ]; then   # a sharded ledger (tools/sharded_table.py): a folder, new shards too
           git add -A -- "tools/data/$t" && p+=("tools/data/$t")

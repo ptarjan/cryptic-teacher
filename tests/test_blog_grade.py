@@ -20,14 +20,15 @@ from pathlib import Path
 
 import _path  # puts tools/ on sys.path
 import cross_validate as cv
-import fetch_puzzle
+import puzzle_write
+import source_rows
 import provenance
 import sharded_table
 from _check import got_want_line as same, fails
 
 
 root = Path(tempfile.mkdtemp())
-fetch_puzzle.ROOT = root
+puzzle_write.ROOT = root
 MISSES = root / "tools" / "data" / "blind_misses.json"
 
 
@@ -86,7 +87,7 @@ same("the file still says a model solved it", provenance.solution_detail(new)["m
 same("and its badge is gone: no answer on it is ours alone", provenance.unverified(new), None)
 out = io.StringIO()
 with contextlib.redirect_stdout(out):
-    fetch_puzzle.print_grade(new, wrong, marked, " and ".join(origins) + "'s answers")
+    puzzle_write.print_grade(new, wrong, marked, " and ".join(origins) + "'s answers")
 same("the grade prints in the line daily_update.sh alerts on", out.getvalue().splitlines()[0],
      "BLIND SOLVE GRADED toughie-1: 3/4 correct against bigdave44's answers")
 
@@ -100,7 +101,7 @@ MISSES.unlink()
 new, wrong, marked, _ = grade(grid("BYE"), (Blog(), copy_of(drop=("3-across", "1-down"))))
 same("a partial write-up grades only what it answers", sorted(marked), ["1-across", "2-down"])
 same("with nothing wrong in it", wrong, [])
-fetch_puzzle.record_misses("toughie-1", [("1-down", "CAD", "CAB")], {"1-down": "CAD"})
+puzzle_write.record_misses("toughie-1", [("1-down", "CAD", "CAB")], {"1-down": "CAD"})
 new2, wrong2, marked2, _ = grade(new, (Blog("fifteensquared"), copy_of()))
 same("a later copy grades only the lights still ungraded", sorted(marked2), ["1-down", "3-across"])
 same("an earlier grade's miss on a light not re-marked stands",
@@ -129,11 +130,11 @@ same("so blind_misses.json has nothing for it", misses(), {})
 
 # A blog's typo the model got right is SOURCE_ANSWER_WRONG's: the copy is put
 # right before it votes (witness()), so the model is not marked down for it.
-fetch_puzzle.SOURCE_ANSWER_WRONG[("toughie-1", "3-across")] = ("BYE", "BEE", "blog typo")
+source_rows.SOURCE_ANSWER_WRONG[("toughie-1", "3-across")] = ("BYE", "BEE", "blog typo")
 held = [(Blog(), cv.witness(copy_of("BYE")))]
 new, wrong, _, _ = grade(grid(), *held)
 same("a blog typo in the answer table is no miss", (wrong, new["entries"][3]["solution"]), ([], "BEE"))
-del fetch_puzzle.SOURCE_ANSWER_WRONG[("toughie-1", "3-across")]
+del source_rows.SOURCE_ANSWER_WRONG[("toughie-1", "3-across")]
 
 # A blog's typo the model's exact wordplay refutes (timesjumbo-998 30-across: the
 # blog's AGNESGRAY against the anagram of "Eyre's gang" that spells AGNESGREY, its
@@ -167,7 +168,7 @@ same("the misprint is filed in source_answer_wrong",
      [v[:2] for v in sharded_table.load("source_answer_wrong").values()], [["BEE", "BYE"]])
 same("under the puzzle and light", list(sharded_table.load("source_answer_wrong")),
      ["toughie-1/3-across"])
-fetch_puzzle.SOURCE_ANSWER_WRONG.pop(("toughie-1", "3-across"), None)
+source_rows.SOURCE_ANSWER_WRONG.pop(("toughie-1", "3-across"), None)
 
 # The published answer wins where a crossing holds its letters (timesjumbo-1006 51-down:
 # ours ERICA by an anagram of "I care", published EVITA, whose V and T the two downs
@@ -190,7 +191,7 @@ held["entries"][0]["annotation"] = {
     "wordplay": {"op": "anagram", "indicators": [{"text": "upset", "at": 13}],
                  "parts": [{"words": "I care", "at": 6}]}}
 published = evita("EVITA")
-wrong = fetch_puzzle.grade_model_fill(published, {"1-across": "ERICA"}, held=held)
+wrong = puzzle_write.grade_model_fill(published, {"1-across": "ERICA"}, held=held)
 same("a crossing that holds the published letters makes it a miss", wrong,
      [("1-across", "ERICA", "EVITA")])
 same("the published answer stands", published["entries"][0]["solution"], "EVITA")

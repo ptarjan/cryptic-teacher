@@ -15,6 +15,7 @@ REPO = pathlib.Path(__file__).resolve().parent.parent
 import _path  # puts tools/ on sys.path
 os.chdir(REPO)
 import fetch_puzzle as fetcher
+import puzzle_io
 import guardian_stars
 import puzzle_paths
 from _check import fails, got_want_line as check
@@ -42,7 +43,7 @@ def scratch():
 
 def fetch():
     fetcher.fetch_number(25340, reindexed=False)
-    return fetcher.read_puzzle_file(fetcher.puzzle_path("cryptic", 25340))
+    return puzzle_io.read_puzzle_file(fetcher.puzzle_path("cryptic", 25340))
 
 
 def stars(puzzle):

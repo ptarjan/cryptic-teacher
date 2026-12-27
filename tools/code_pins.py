@@ -3,7 +3,7 @@
 A code key (tools/code_reach.py) moves with any edit to the code it covers, and what was read under
 the old key is then read again. An edit that moves no result (memory held, a cache, a log line) is
 pinned here instead: the key of the code after the edit, as computed, to the key the results stand
-under. file_gale_listener.code_key answers the pinned key; the next edit computes a key no pin names,
+under. file_gale_listener.code_key, laptop_ocr.read_key and warm_first answer the pinned key; the next edit computes a key no pin names,
 and moves as ever. This module is left out of the reach of the keys it pins (a pin cannot be part of
 the code whose key it names). The archive.org scans' keys have their own pins
 (file_archive_org_puzzles.CORPUS_KEYS)."""
@@ -40,4 +40,18 @@ STANDS = {
     # fit (BLOCK_FIX), so listener_gaps.fill_columns reads the clue columns of a number that now joins: only the pages of
     # tools/data/listener_block_clues.json move; refused numbers elsewhere are not rejoined.
     "81c518f4d7ada2e9": "286e728875b34dcc",  # file_gale_listener's join_key
+    # file_archive_org_puzzles' leaves moved to the fa_*.py stages: the same definitions under other modules' names
+    # (tools/pure_move.py), so a page warmed or read under the old readKey stands. The fetch_puzzle split moved the same
+    # way (puzzle_io, puzzle_write, source_rows, group_repair, index_build, shims): the bodies that differ name the new
+    # module, in code or in a message, and write_puzzle_file's first half is its own function, puzzle_write.prepared.
+    "b238c9acb14cda5d": "9dad4add12b3b5f8",  # the readKey: laptop_ocr.read_key, warm_first
+    "128a50ebf9f644d1": "a88ee481f0faede1",  # the same, file_gale_listener's join_key: no refused number is joined again
+    # Over the splits, two edits of master's. errata.ITALIC_COUNT also takes "italicised clues" with no number and
+    # "clued in italics" (261d1bd25c8): errata.apply, old against new, on every filed preamble that names italics and
+    # tools/data/preambles.json differs on Azed 2376 alone, filed from the paper's PDF, not read from a scan.
+    # local_config.DEFAULTS gains pile_feed (f0c36b81590), which only tools/pile_track.py gets. With just those two
+    # undone the tree computes the splits' own keys above, so fa.unread_titles no longer skipping a solOnly row (which
+    # pages are due) and fetch_trove.MODULES move neither key.
+    "8b12149eb57e604c": "9dad4add12b3b5f8",  # the readKey: laptop_ocr.read_key, warm_first
+    "1e08daba3760e22f": "a88ee481f0faede1",  # the same, file_gale_listener's join_key
 }

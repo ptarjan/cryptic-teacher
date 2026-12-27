@@ -866,7 +866,7 @@ worker_salvage() {
   return 0
 }
 # Undo a run's edits to one puzzle (restore_puzzle) and its rows of the
-# source-correction tables (tools/data/source_*_wrong.json, fetch_puzzle.py):
+# source-correction tables (tools/data/source_*_wrong.json, source_rows.py):
 # back as HEAD has them, then any SOURCE_CLUE_WRONG row left for a clue the
 # reverted file does not show. What the run wrote is salvaged first.
 discard_puzzle() {
@@ -874,7 +874,7 @@ discard_puzzle() {
   restore_puzzle "$1"
   discard_carried "$1"
   { python3 tools/own_rows.py revert "$1" && python3 tools/discard_clue_rows.py "$1"; } ||
-    alert "$WORKER_JOB could not put back $1's rows of tools/fetch_puzzle.py after discarding it; the sweep at the end of the run may carry rows its file does not show."
+    alert "$WORKER_JOB could not put back $1's rows of tools/source_rows.py after discarding it; the sweep at the end of the run may carry rows its file does not show."
 }
 # Wait out a held index.lock, and take over one nobody holds. The rule for a
 # stale one, and why, are in tools/index_lock.sh,
@@ -905,7 +905,7 @@ drop_bad_clue_rows() {   # id...
   python3 tools/discard_clue_rows.py "$@" >&2 || true
 }
 # Stage one puzzle for its commit: its pathspecs (puzzle_specs), and its rows
-# of fetch_puzzle.py with no sibling's (tools/own_rows.py). On failure nothing
+# of source_rows.py with no sibling's (tools/own_rows.py). On failure nothing
 # is left staged, so the next puzzle's commit cannot carry this one.
 stage_puzzle() {
   local -a spec
@@ -2067,7 +2067,7 @@ _worker_finish() {
   else worker_shadow "$id" ship; fi
   # -A, so a file that changed year folders goes in as a rename rather than as
   # a new copy beside the old one, and a cold solve's promoted clues-only file
-  # goes in as its deletion. Its rows of fetch_puzzle.py go with it, and only
+  # goes in as its deletion. Its rows of source_rows.py go with it, and only
   # its own: a corrected clue is valid only beside its SOURCE_CLUE_WRONG row,
   # and siblings still in flight file theirs into the same file.
   # A bag's finish (WORKER_BATCH_ON set) only queues the puzzle: worker_finish_bag
@@ -2134,7 +2134,7 @@ worker_commit_one() {   # id what partial verdict pending
   if ! out=$(stage_puzzle "$id" 2>&1); then
     index_unlock
     discard_carried "$id"
-    alert "$WORKER_JOB could not stage $id's rows of tools/fetch_puzzle.py, so $what $id is not committed: $(printf '%s' "$out" | tail -5)"
+    alert "$WORKER_JOB could not stage $id's rows of tools/source_rows.py, so $what $id is not committed: $(printf '%s' "$out" | tail -5)"
     return 1
   fi
   # shellcheck disable=SC2046  # one path per line, none with a space
@@ -2214,7 +2214,7 @@ worker_commit_batch() {   # what
   if ! out=$(stage_puzzles "${ids[@]}" 2>&1); then
     index_unlock
     for id in "${ids[@]}"; do discard_carried "$id"; done
-    alert "$WORKER_JOB could not stage ${ids[*]}'s files or rows of tools/fetch_puzzle.py, so $what ${ids[*]} is not committed: $(printf '%s' "$out" | tail -5)"
+    alert "$WORKER_JOB could not stage ${ids[*]}'s files or rows of tools/source_rows.py, so $what ${ids[*]} is not committed: $(printf '%s' "$out" | tail -5)"
     return 1
   fi
   # The subject names the puzzles whose file this commit changes: one whose

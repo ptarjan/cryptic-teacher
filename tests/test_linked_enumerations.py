@@ -28,7 +28,7 @@
 #
 # The corpus sweep globs puzzles/book/*/book-*.json rather than walking all 15,000
 # puzzles: the Guardian's own pre-2015 markup prints a leg's own count beside
-# its pointer ("See 2 (6)"), which fetch_puzzle.is_continuation and
+# its pointer ("See 2 (6)"), which puzzle_io.is_continuation and
 # puzzle_integrity.check_length exist to tolerate. That is the paper's shape in
 # the fetched series and is not this convention. The book series is written
 # by us, from a solve record, so it is held to one shape exactly. The sweep also
@@ -49,7 +49,7 @@ import re
 import sys
 from pathlib import Path
 
-import fetch_puzzle
+import puzzle_io
 import puzzle_paths
 import file_penguin_puzzle as filing
 import provenance
@@ -290,7 +290,7 @@ except SystemExit as exc:
 print("every linked answer in the book series on disk still reads leader form")
 groups_seen = 0
 for path in puzzle_paths.puzzle_files("book"):
-    puzzle = fetch_puzzle.read_puzzle_file(path)
+    puzzle = puzzle_io.read_puzzle_file(path)
     entries = {entry_id(e): e for e in puzzle["entries"]}
     for eid, entry in entries.items():
         group = entry.get("group") or []

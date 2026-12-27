@@ -24,7 +24,9 @@ import await_preamble
 import provenance
 import puzzle_integrity
 import validate_annotations
-from fetch_puzzle import committed_copy, read_puzzle_file, resolve_puzzle, write_puzzle_file
+from fetch_puzzle import resolve_puzzle
+from puzzle_write import committed_copy, write_puzzle_file
+from puzzle_io import read_puzzle_file
 from reopen_answers import hint_holders, named_clues
 import puzzle_schema
 

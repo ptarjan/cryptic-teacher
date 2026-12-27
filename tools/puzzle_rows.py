@@ -16,7 +16,7 @@ on a rename (the same file under a new id) they move to the new id, on any
 other deletion they go. durable.sh
 retires the id of every D or R line it commits and carries the tables in that
 commit; --check-staged refuses the rest.
-SOURCE_LIGHT_WRONG is code in fetch_puzzle.py, not data, so it is checked but
+SOURCE_LIGHT_WRONG is code in source_rows.py, not data, so it is checked but
 edited by hand.
 """
 import json
@@ -34,7 +34,7 @@ ENTRY_TABLES = ("source_clue_wrong", "source_answer_wrong", "setter_error", "blo
 #: Keyed "<id>".
 PUZZLE_TABLES = ("ninas", "blind_misses", "diagnosed_misses", "book_twins", "wrong_grids")
 TABLES = ENTRY_TABLES + PUZZLE_TABLES
-LIGHT_TABLE = "tools/fetch_puzzle.py"
+LIGHT_TABLE = "tools/source_rows.py"
 PUZZLE_FILE = re.compile(r"^puzzles/(?:.*/)?([a-z][a-z0-9]*-\d+)\.json$")
 
 
@@ -61,7 +61,7 @@ def dump(name, rows):
 
 
 def light_ids(text):
-    """The ids SOURCE_LIGHT_WRONG keys, from fetch_puzzle.py's text."""
+    """The ids SOURCE_LIGHT_WRONG keys, from source_rows.py's text."""
     m = re.search(r"^SOURCE_LIGHT_WRONG = \{(.*?)^\}", text, re.S | re.M)
     return set(re.findall(r'^    \("([a-z][a-z0-9]*-\d+)", "', m.group(1), re.M)) if m else set()
 

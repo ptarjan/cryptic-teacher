@@ -927,24 +927,29 @@ def page_guess(prod, day, dvis, docs=None):
 
 #: The papers whose unlisted crossword is looked for on previews of its likely pages, and how many an issue. The
 #: Telegraph's weekdays go by page_guess, whose pages are downloaded and checked.
-PREVIEW_PRODUCTS = ("FTHA", "INDA", "STHA", "TGRH")
+PREVIEW_PRODUCTS = ("FTHA", "INDA", "STHA", "TGRH", "LSNR")
+#: The kinds of row previewed too: a barred grid passes the same check (6 of 6 Listener pages of 1937-80, 2026-12-26).
+PREVIEW_KINDS = (("STHA", MEPHISTO_KIND), ("TTDA", LISTENER_KIND))
 PREVIEWS = 12
 
 
 def previewed(prod, day, kind=None):
     """Whether a miss of this row is one preview_entry looks at."""
-    return prod in PREVIEW_PRODUCTS and kind in (None, MEPHISTO_KIND) and not (prod == "TGRH" and day.weekday() != 6)
+    if kind:
+        return (prod, kind) in PREVIEW_KINDS
+    return prod in PREVIEW_PRODUCTS and not (prod == "TGRH" and day.weekday() != 6)
 
 
 def preview_pages(prod, day, last, docs, kind=None):
     """The pages of an issue of `last` pages to preview for its crossword, likeliest first: the neighbouring weeks'
-    (near_pages), then those round them, nearest first. Not the page of the other puzzle of a Sunday Times (its
-    cryptic or its Mephisto)."""
+    (near_pages), then those round them, nearest first. Not the page known for the paper's other puzzle that day (a
+    PREVIEW_KINDS row's main cryptic, and the other way about)."""
     row = f"{prod}/{kind}" if kind else prod
     near = near_pages(row, day, docs) or near_pages(row, day, docs, 52)
-    other = docs.get(f"{prod}/{day}" if kind else f"{prod}/{MEPHISTO_KIND}/{day}") if prod == "STHA" else None
+    others = [f"{prod}/{day}"] if kind else [f"{p}/{k}/{day}" for p, k in PREVIEW_KINDS if p == prod]
+    taken = {(docs.get(k) or {}).get("page") for k in others}
     pages = near + [p + sign * k for k in range(1, NEIGHBOURS + 1) for p in near for sign in (-1, 1)]
-    return [p for p in dict.fromkeys(pages) if 0 < p <= last and p != (other or {}).get("page")][:PREVIEWS]
+    return [p for p in dict.fromkeys(pages) if 0 < p <= last and p not in taken][:PREVIEWS]
 
 
 def preview_entry(prod, day, dvis, gale, docs=None, kind=None, grid=None):

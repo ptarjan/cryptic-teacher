@@ -30,6 +30,8 @@ from _check import got_want_below as same, fails
 
 def writers():
     import fetch_puzzle as fetcher
+    import puzzle_write
+    import puzzle_io
     import puzzle_integrity
     from groups import entry_id
     # Two lights in an empty grid are not a whole puzzle; the write gate has its own test, tests/test_puzzle_invariants.py.
@@ -59,9 +61,9 @@ def writers():
     # down — absent keys and all — and the bytes must hold neither empty form.
     with tempfile.TemporaryDirectory() as d:
         path = Path(d) / "cryptic-30066.json"
-        fetcher.write_puzzle_file(path, puzzle)
+        puzzle_write.write_puzzle_file(path, puzzle)
         text = path.read_text(encoding="utf-8")
-        back = fetcher.read_puzzle_file(path)
+        back = puzzle_io.read_puzzle_file(path)
         print("TRIP", back["entries"] == puzzle["entries"])
         print("NOEMPTY", '"separators": []' in text, '"annotation": null' in text)
 
@@ -70,19 +72,20 @@ def writers():
     # leaves the key out rather than writing a null back.
     # Its ledger is stubbed: this is a test, and a test must not file a miss
     # against tools/data/blind_misses.json that no solve ever made.
-    fetcher.record_misses = lambda *a, **k: None
+    puzzle_write.record_misses = lambda *a, **k: None
     entries = [{"number": 1, "direction": "across", "clue": {"text": "x", "enumeration": "5"}, "solution": "WRONG",
                 "annotation": {"type": ["anagram"]}}]
-    fetcher.grade_model_fill({"id": "cryptic-1", "entries": entries},
+    puzzle_write.grade_model_fill({"id": "cryptic-1", "entries": entries},
                              {"1-across": "RIGHT"})
     print("BLANKED", "annotation" in entries[0])
 
 
 def readers():
     import fetch_puzzle as fetcher
+    import puzzle_io
     import difficulty, build_seo_pages, make_og_card, craft_report
 
-    puz = fetcher.read_puzzle_file(fetcher.resolve_puzzle("cryptic-30066"))
+    puz = puzzle_io.read_puzzle_file(fetcher.resolve_puzzle("cryptic-30066"))
     for e in puz["entries"]:
         e["clue"].pop("separators", None)
         e.pop("annotation", None)
@@ -92,15 +95,17 @@ def readers():
     print("CLUEHTML", bool(build_seo_pages.clue_html(puz["entries"][0])))
     print("CARD", make_og_card.plan(puz["entries"][0]))
     print("CRAFT", craft_report.annotated(puz))
-    print("COVERAGE", fetcher.clue_coverage(puz)["present"] > 0)
-    print("ANNOTATED", fetcher.puzzle_is_annotated(puz))
+    print("COVERAGE", puzzle_io.clue_coverage(puz)["present"] > 0)
+    print("ANNOTATED", puzzle_io.puzzle_is_annotated(puz))
 
 
 def schema():
     import fetch_puzzle as fetcher
+    import puzzle_write
+    import puzzle_io
     import puzzle_integrity, puzzle_schema, validate_annotations
 
-    real = fetcher.read_puzzle_file(fetcher.resolve_puzzle("cryptic-30066"))
+    real = puzzle_io.read_puzzle_file(fetcher.resolve_puzzle("cryptic-30066"))
 
     # The write drops every empty form, however deep; a blank clue is {"missing": true}.
     gate = puzzle_integrity.refuse_bad_write
@@ -116,7 +121,7 @@ def schema():
                        "blocks": [{"clueFragment": "x", "gives": ""}]}
     with tempfile.TemporaryDirectory() as d:
         path = Path(d) / "cryptic-30066.json"
-        fetcher.write_puzzle_file(path, p)
+        puzzle_write.write_puzzle_file(path, p)
         back = json.loads(path.read_text(encoding="utf-8"))
     b0 = back["entries"][0]
     print("PRUNED", "setter" in back, "solution" in b0, "annotation" in b0,
@@ -134,7 +139,7 @@ def schema():
     print("SCRAMBLED", any("the schema's order" in x for x in puzzle_schema.validate(scrambled)))
     with tempfile.TemporaryDirectory() as d:
         path = Path(d) / "cryptic-30066.json"
-        fetcher.write_puzzle_file(path, scrambled)
+        puzzle_write.write_puzzle_file(path, scrambled)
         back = json.loads(path.read_text(encoding="utf-8"))
     print("REORDERED", puzzle_schema.validate(back), list(back)[:3])
     import blog_facts

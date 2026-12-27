@@ -3,7 +3,7 @@
 # "''" for a double quote, ",.", "word , word") and mend only the certain ones,
 # moving the clue's italics and annotation offsets with them? And do the OCR
 # write gate (puzzle_integrity.check_new_punctuation), the write path's mend
-# (fetch_puzzle.write_puzzle_file), edition_commit.strayed, corrects() and the
+# (puzzle_write.write_puzzle_file), edition_commit.strayed, corrects() and the
 # vote (ocr_clues.agree / relay_doubt) use it?
 #
 #     python3 tests/test_punctuation.py
@@ -157,14 +157,14 @@ for was in ("Composure of the number one . , owner", "Anxious about, ·at one ti
     check(f"mend_puzzle leaves {was!r} as held", ({}, was), (p.mend_puzzle(half), half["entries"][0]["clue"]["text"]))
 check("gate_refuses a clue the gate would", (True, False, True),
       (p.gate_refuses({"text": "one , owner"}), p.gate_refuses({"text": "one, owner"}), p.gate_refuses({"text": "a  b"})))
-import fetch_puzzle
+import puzzle_write
 fp_old = puzzle("newspaper", "Gaping , mouth heartily  taking pate")
 fp_new = puzzle("newspaper", "Gaping , mouth heartily taking pate")
 check("a held clue the writer kept, that the write's mends turned into one the gate refuses, goes back as held",
       "Gaping , mouth heartily  taking pate",
-      fetch_puzzle.kept_held_clues(fp_old, fp_new, {(1, "across"): "Gaping , mouth heartily  taking pate"})["entries"][0]["clue"]["text"])
+      puzzle_write.kept_held_clues(fp_old, fp_new, {(1, "across"): "Gaping , mouth heartily  taking pate"})["entries"][0]["clue"]["text"])
 check("... a clue the writer brought new is the gate's to judge",
-      {}, fetch_puzzle.kept_clues(puzzle("newspaper", "Sweden;, say"), puzzle("newspaper", "Sweden, say;,")))
+      {}, puzzle_write.kept_clues(puzzle("newspaper", "Sweden;, say"), puzzle("newspaper", "Sweden, say;,")))
 
 # corrects() takes a certain mend, and no reading that brings a fault.
 check("corrects takes the mend", True, fa.corrects("Caught by.clever message", "Caught by clever message"))
@@ -193,7 +193,7 @@ for what, text, want in (
     check(f"mended: {what}", want, p.mended(text))
 
 # The write path mends an OCR clue before the gate; a publisher's stands.
-import fetch_puzzle
+import puzzle_write
 BOOK = REPO / "puzzles/book/1984/book-32002.json"
 with tempfile.TemporaryDirectory() as d:
     for gen, want in [("tools/acquire_book.py", "Caught by clever message"),
@@ -205,7 +205,7 @@ with tempfile.TemporaryDirectory() as d:
         # Held as the corpus has it: its own unmended clue (23A) stands.
         path.write_text(BOOK.read_text())
         try:
-            fetch_puzzle.write_puzzle_file(path, pz, generator=gen)
+            puzzle_write.write_puzzle_file(path, pz, generator=gen)
             got = json.loads(path.read_text())["entries"][0]["clue"]["text"]
         except Exception as err:  # broad on purpose: the reason is the finding
             got = f"{type(err).__name__}: {err}"[:200]

@@ -80,8 +80,10 @@ import validate_cut_letters
 import wordplay
 from validate_annotations import committed_entries
 from validate_committed import committed_clue_row
-from fetch_puzzle import (WITHHELD, withheld_note, corrected_clue, read_puzzle_file, reconstructed_clue, resolve_puzzle,
-                          source_clue, withheld_recorded, write_puzzle_file)
+from fetch_puzzle import resolve_puzzle
+from puzzle_write import write_puzzle_file
+from source_rows import corrected_clue, reconstructed_clue, source_clue
+from puzzle_io import WITHHELD, withheld_note, read_puzzle_file, withheld_recorded
 
 yield_cpu.yield_autogroup()  # idempotent; the import already did it
 TOOLS = Path(__file__).resolve().parent
@@ -494,7 +496,7 @@ def mend_clues(puzzle, rewriting=(), path=None):
     too where `path`, its file, is given (superseded_clue). A row that
     gives a blank clue its printed words makes it a clue with words, so it
     stops being marked missing; one whose words are a reconstruction
-    (fetch_puzzle.RECONSTRUCTED) marks the clue `reconstructed`.
+    (source_rows.RECONSTRUCTED) marks the clue `reconstructed`.
 
     A hint on file that quotes the words a row corrects cannot follow the new text
     (definitions.set_clue_text raises). For a clue in `rewriting` (the ids this run
@@ -762,7 +764,7 @@ def take_withheld(path, annotations):
     or garbled and no source gives the rest, or its only parse has one word
     doing two jobs that the grammar refuses. It ships without a hint while the
     rest of the puzzle ships with theirs, and the reason stays on the entry
-    (fetch_puzzle.WITHHELD) for whoever fixes the clue. A value that withholds
+    (puzzle_io.WITHHELD) for whoever fixes the clue. A value that withholds
     wins over any other field beside it, so `--patch` onto a written clue
     withholds it; a reason is required, because a reasonless null is the
     silent blank check_every_clue_is_annotated exists to stop."""

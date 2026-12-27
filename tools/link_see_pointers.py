@@ -10,7 +10,7 @@ filed with no `group` and a count of its own light or none, and 16-down filed as
 Linking is a claim about the answer, so it needs proof, and only two kinds count:
 
   count     the leader's enumeration counts exactly the leader's cells plus its pointers' and cuts
-            into them at word breaks (fetch_puzzle._cuts_into), as reconstruct_groups reads a
+            into them at word breaks (group_repair._cuts_into), as reconstruct_groups reads a
             Guardian count. One arrangement of the pointers cuts, or none is proposed.
   solution  every light's solution is known and the leader's, then the pointers', joined are
             a phrase answer_breaks.json holds (its enumeration is then the leader's), or one
@@ -119,8 +119,8 @@ def _proof(lead, order, breaks, mixed, lexicon):
     total = sum(lengths)
     counts = enumeration.counts(_own_count(lead))
     if sum(counts) == total:
-        import fetch_puzzle
-        if fetch_puzzle._cuts_into(counts, lengths):
+        import group_repair
+        if group_repair._cuts_into(counts, lengths):
             return "count", _own_count(lead)
         return None
     if counts and sum(counts) != lead["length"]:
@@ -143,7 +143,7 @@ def proposals(puzzle, breaks=None, mixed=None, lexicon=None, allow=()):
 
     `allow` lists pointer ids ("times-5061/26-across") whose leader's clue names them yet which
     are one answer: they are proposed on the same evidence."""
-    import fetch_puzzle
+    import source_rows
     entries = puzzle.get("entries") or []
     pointers = _pointers(entries)
     counted = prints_counts(entries)
@@ -163,7 +163,7 @@ def proposals(puzzle, breaks=None, mixed=None, lexicon=None, allow=()):
         # Most puzzles point at no light: the data below (the lexicon's ~20 MB set) is read only for one that does.
         return []
     if breaks is None:
-        breaks, mixed = fetch_puzzle.answer_breaks()
+        breaks, mixed = source_rows.answer_breaks()
     if lexicon is None:
         import wordplay
         lexicon = wordplay._lexicon_words()
@@ -284,9 +284,10 @@ def regroup_plans(puzzle, breaks=None, mixed=None):
     arrangement fits, or the leader is left (two lights that fit equally are told apart only by the label, or by
     the answers joining into a phrase the corpus holds). Nothing is proposed for a leader whose label names no
     pointer's direction: that clue may really open on the word."""
-    import fetch_puzzle
+    import group_repair
+    import source_rows
     if breaks is None:
-        breaks, mixed = fetch_puzzle.answer_breaks()
+        breaks, mixed = source_rows.answer_breaks()
     mixed = mixed or frozenset()
     entries = puzzle.get("entries") or []
     by_id = {entry_id(e): e for e in entries}
@@ -328,8 +329,8 @@ def regroup_plans(puzzle, breaks=None, mixed=None):
                     if way and perm[0]["direction"] != way:
                         continue
                     # a count with a word across two lights (one word, "13" over 6 + 7) adds up and cuts nowhere:
-                    # it settles the lights only when no arrangement cuts (fetch_puzzle.reconstruct_groups)
-                    (found if fetch_puzzle._cuts_into(counts, lens) else adds)[tuple(entry_id(e) for e in perm)] = order
+                    # it settles the lights only when no arrangement cuts (group_repair.reconstruct_groups)
+                    (found if group_repair._cuts_into(counts, lens) else adds)[tuple(entry_id(e) for e in perm)] = order
         found = found or adds
         if len(found) > 1:
             held = {k: v for k, v in found.items()
@@ -349,7 +350,7 @@ def regroup_plans(puzzle, breaks=None, mixed=None):
 
 def apply_regroup(puzzle, plans):
     """Write `plans` (regroup_plans) into `puzzle`; return the leaders whose hint is to be redone."""
-    import fetch_puzzle
+    import puzzle_io
     by_id = {entry_id(e): e for e in puzzle["entries"]}
     redo = []
     for plan in plans:
@@ -358,7 +359,7 @@ def apply_regroup(puzzle, plans):
         if plan["strip"]:
             lead["clue"]["text"] = STRAY_WAY.sub("", lead["clue"]["text"], count=1)
         lead["group"] = list(ids)
-        seps = fetch_puzzle.separators(lead["clue"]["enumeration"], [by_id[i]["length"] for i in ids]) \
+        seps = puzzle_io.separators(lead["clue"]["enumeration"], [by_id[i]["length"] for i in ids]) \
             if lead["clue"].get("enumeration") else []
         for i, s in zip(ids, seps):
             if s:
@@ -394,7 +395,7 @@ def counted_groups(laid, lengths):
 
 def apply(puzzle, plans):
     """Write `plans` (proposals) into `puzzle`; return the leaders whose existing hint is to be redone."""
-    import fetch_puzzle
+    import puzzle_io
     by_id = {entry_id(e): e for e in puzzle["entries"]}
     redo = []
     for plan in plans:
@@ -408,7 +409,7 @@ def apply(puzzle, plans):
             if lead["clue"].get("enumeration") != enum:
                 lead["clue"]["enumeration"] = enum
                 lead["clue"].pop("separators", None)
-            seps = fetch_puzzle.separators(enum, [by_id[i]["length"] for i in ids])
+            seps = puzzle_io.separators(enum, [by_id[i]["length"] for i in ids])
             for i, s in zip(ids, seps):
                 if s:
                     by_id[i]["clue"]["separators"] = s
@@ -429,13 +430,13 @@ def write_linked(path, puzzle):
     """Write the puzzle and its shim as it stands, keys in the schema's order: the link touches
     nothing the fetcher's corroboration reads, so the file is rewritten as the menders do
     (tools/mend_run_on_clues.py) rather than filed again."""
-    import fetch_puzzle
+    import shims
     import json_merge
     import puzzle_schema
     puzzle = puzzle_schema.order(puzzle_schema.prune(puzzle))
     path = Path(path)
     json_merge.save_puzzle(path, puzzle)
-    fetch_puzzle.write_shim(path, puzzle)
+    shims.write_shim(path, puzzle)
 
 
 def queue_redo(rows):
@@ -460,12 +461,12 @@ def main(argv=None):
     ap.add_argument("--regroup", action="store_true", help="correct a group naming the wrong light instead of linking")
     ap.add_argument("--allow", action="append", default=[], help="puzzle-id/pointer-id whose leader's clue names it")
     args = ap.parse_args(argv)
-    import fetch_puzzle
+    import puzzle_io
     import puzzle_paths
     queued = {}
     for pid in args.ids:
         path = puzzle_paths.find(pid)
-        puzzle = fetch_puzzle.read_puzzle_file(path)
+        puzzle = puzzle_io.read_puzzle_file(path)
         by_id = {entry_id(e): e for e in puzzle["entries"]}
         if args.strip:
             fixes = strip_plans(puzzle)

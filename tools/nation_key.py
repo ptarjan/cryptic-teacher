@@ -491,7 +491,7 @@ def keyed_puzzle(number, keys=None, known=None, braze=None):
         if eid in by_id and len(w) == by_id[eid]["length"]:
             by_id[eid]["solution"] = w
     if filed:
-        from fetch_puzzle import read_puzzle_file
+        from puzzle_io import read_puzzle_file
         before = sum(bool(e.get('solution')) for e in read_puzzle_file(filed)['entries'])
         puzzle = merge_filed(read_puzzle_file(filed), puzzle)
         if puzzle is None:
@@ -983,7 +983,7 @@ def grade(numbers, apply=False):
     import copy
     import glob
     from carry_reprint_answers import write_carried
-    from fetch_puzzle import read_puzzle_file
+    from puzzle_io import read_puzzle_file
     from file_archive_org_puzzles import sync_printed
     totals = {"puzzles": 0, "confirmed": 0, "corrected": 0, "noise": 0, "nokey": []}
     root = Path(__file__).resolve().parent.parent / "puzzles" / "nation"

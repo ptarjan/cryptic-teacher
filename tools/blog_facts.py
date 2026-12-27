@@ -65,7 +65,8 @@ import media_manifest
 from build_abbreviations import table as abbreviations_table
 from clue_types import NAMES
 from definitions import place
-from fetch_puzzle import puzzle_files, read_puzzle_file, read_puzzle_view
+from fetch_puzzle import puzzle_files
+from puzzle_io import read_puzzle_file, read_puzzle_view
 from groups import entry_id
 from puzzle_schema import order
 

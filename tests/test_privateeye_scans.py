@@ -279,7 +279,7 @@ check('two grids fitting the clue list alone still refuse',
 check("the scan's grid, printing exactly the list's lights, settles it",
       'True True', got("IMAGE"))
 check("a scan's grid that disagrees with the list settles nothing",
-      "grid did not rebuild: at least 2 grids fit the clue list; the scan's grid: 9 across counts 8, 7 cells, 11 across counts 6, 5 cells, 13 across counts 9, 8 cells; if the page prints the scan's length, add fetch_puzzle.SOURCE_LIGHT_WRONG[('cyclops-269', '9-across')] = ({'enumeration': <as read>}, {'enumeration': <as printed, 7 letters>}, why)", got("MISFIT"))
+      "grid did not rebuild: at least 2 grids fit the clue list; the scan's grid: 9 across counts 8, 7 cells, 11 across counts 6, 5 cells, 13 across counts 9, 8 cells; if the page prints the scan's length, add source_rows.SOURCE_LIGHT_WRONG[('cyclops-269', '9-across')] = ({'enumeration': <as read>}, {'enumeration': <as printed, 7 letters>}, why)", got("MISFIT"))
 check('a scan grid one misread cell off is flipped back, only when one flip fits',
       'True ((9, 0),) True True', got("REPAIR"))
 check('a misread count is put right by a SOURCE_LIGHT_WRONG row, never without, a stale row left alone',
@@ -287,7 +287,7 @@ check('a misread count is put right by a SOURCE_LIGHT_WRONG row, never without, 
 check('a plus-joined head is a link head, as a slash (No 152)',
       '14, 16 Cops dirty (6) True', got("PLUS"))
 check('a count-only misfit names the row to add; a numbering misfit does not',
-      "; if the page prints the scan's length, add fetch_puzzle.SOURCE_LIGHT_WRONG[('cyclops-30', '22-down')] ''", got("HINT"))
+      "; if the page prints the scan's length, add source_rows.SOURCE_LIGHT_WRONG[('cyclops-30', '22-down')] ''", got("HINT"))
 
 # A vote that lays a light with no words and names no blank must not win the
 # fewest-blank choice: it is blank, left to the VLM, not "clues with no words".

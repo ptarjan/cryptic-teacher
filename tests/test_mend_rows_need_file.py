@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
-import fetch_puzzle
+import source_rows
 import mend_garbled_clues as mg
 import puzzle_paths
 import sharded_table
@@ -18,12 +18,12 @@ wrote = []
 sharded_table.load = lambda name, *a, **k: {}
 sharded_table.update = lambda name, rows, *a, **k: wrote.append((name, dict(rows)))
 puzzle_paths.find = lambda pid: Path("filed.json") if pid == "telegraph-1" else None
-fetch_puzzle.SOURCE_CLUE_WRONG = {}
+source_rows.SOURCE_CLUE_WRONG = {}
 READERS = "ch, close-up"
 
 mg.file_rows([("telegraph-2/24-down", "a card gam", "a card game", READERS)])
 check("an unfiled copy's mend writes no row", wrote == [])
-check("it is still live for the run", fetch_puzzle.SOURCE_CLUE_WRONG[("telegraph-2", "24-down")][1] == "a card game")
+check("it is still live for the run", source_rows.SOURCE_CLUE_WRONG[("telegraph-2", "24-down")][1] == "a card game")
 
 mg.file_rows([("telegraph-1/3-across", "a bir", "a bird", READERS), ("telegraph-2/24-down", "a card gam", "a card game", READERS)])
 check("a filed puzzle's row is written, alone",

@@ -5,7 +5,7 @@
     python3 tools/corroborate.py --sweep --apply    # ...and write what it resolves
     python3 tools/corroborate.py cryptic-23053      # one puzzle, report only
 
-fetch_puzzle.write_puzzle_file calls corroborate() on every puzzle it writes
+puzzle_write.write_puzzle_file calls corroborate() on every puzzle it writes
 into puzzles/, so every fetcher gets this without asking for it. A source here only ever
 reads a local cache, which keeps a write cheap and offline: a puzzle whose
 series no cache covers simply has no second source, and that is not an error.
@@ -32,7 +32,7 @@ rule the ledger names:
                crossers are solved jointly, as a constraint problem over the
                candidates.
   sequence     dates: the date sits between the numbers either side on disk
-               (fetch_puzzle.fits_sequence).
+               (source_rows.fits_sequence).
   enumeration  clues: the printed enumeration counts the light's cells.
   votes        the candidate backed by the most independent origins. Copies of
                one origin (fifteensquared's own cache and georgeho's scrape of
@@ -43,7 +43,7 @@ Nothing here raises on a disagreement. One no rule settles is printed as a
 WARNING naming every candidate and left as the file had it. Every disagreement,
 settled or not, and every fill, is recorded in LEDGER.
 
-An answer fetch_puzzle.SOURCE_ANSWER_WRONG says the paper got wrong is the
+An answer source_rows.SOURCE_ANSWER_WRONG says the paper got wrong is the
 file's corrected value; a source repeating the paper's wrong letters is
 dropped, not counted.
 """
@@ -726,10 +726,10 @@ def same_puzzle(puzzle, rec):
 
 def answer_disputes(puzzle, records):
     """Disputes over answers, with the grid rule already applied jointly."""
-    import fetch_puzzle
+    import source_rows
     answer_origin, _ = primary_origins(puzzle)
     wrong = {eid: letters(served) for (tpid, eid), (served, _c, _w)
-             in fetch_puzzle.SOURCE_ANSWER_WRONG.items() if tpid == puzzle["id"]}
+             in source_rows.SOURCE_ANSWER_WRONG.items() if tpid == puzzle["id"]}
     all_units = units(puzzle)
     disputes = {}
     for lead, members in all_units.items():
@@ -804,7 +804,7 @@ def answer_disputes(puzzle, records):
 
 def field_disputes(puzzle, records):
     """Setter, date and blank-clue disputes and fills."""
-    import fetch_puzzle
+    import source_rows
     _, origin = primary_origins(puzzle)
     out = []
     # A book puzzle is dated by its `year`, which no source corrects.
@@ -830,7 +830,7 @@ def field_disputes(puzzle, records):
             if name == "date":
                 series, number = series_meta.of(puzzle), puzzle["number"]
                 tests = [("sequence", {v for v in d.candidates
-                                       if fetch_puzzle.fits_sequence(series, number, v)})]
+                                       if source_rows.fits_sequence(series, number, v)})]
             if len(d.candidates) == 1:
                 d.winner, d.rule = next(iter(d.candidates)), "filled"
             else:
@@ -881,14 +881,14 @@ def source_orders(puzzle, records):
     rule would keep the misordered one, since the source's letters do not fit
     the lights in the stored order: independent-8407's A NICE LITTLE EARNER
     over A NICE + EARNER + LITTLE, where every order reads as words."""
-    import fetch_puzzle
+    import group_repair
     out = {}
     for lead, members in units(puzzle).items():
         ids = [entry_id(m) for m in members]
         own = unit_value(members)
         if (own is None or len(members) < 3 or len(set(ids)) != len(ids)
-                or len(members) > fetch_puzzle.ORDER_LIMIT
-                or (puzzle["id"], lead) in fetch_puzzle.GROUP_ORDER):
+                or len(members) > group_repair.ORDER_LIMIT
+                or (puzzle["id"], lead) in group_repair.GROUP_ORDER):
             continue
         said = {rec.answers.get((members[0]["number"], members[0]["direction"]))
                 for rec in records} - {None, own}
@@ -955,12 +955,12 @@ def record(pid, disputes, ledger=None):
 
 
 def known_wrong(puzzle):
-    """`puzzle` with fetch_puzzle.SOURCE_ANSWER_WRONG's corrections in, on
+    """`puzzle` with source_rows.SOURCE_ANSWER_WRONG's corrections in, on
     every write and not only on the one fetcher that reads the Guardian: a
     correction any tool can write back over is no correction."""
-    import fetch_puzzle
+    import source_rows
     # Asked per light, so only this puzzle's shard is read (lean_tables.ShardRows).
-    held = {eid: fetch_puzzle.SOURCE_ANSWER_WRONG.get((puzzle["id"], eid)) for eid in map(entry_id, puzzle["entries"])}
+    held = {eid: source_rows.SOURCE_ANSWER_WRONG.get((puzzle["id"], eid)) for eid in map(entry_id, puzzle["entries"])}
     fixes = {eid: (row[0], row[1]) for eid, row in held.items() if row}
     if not any(entry_id(e) in fixes and e.get("solution") == fixes[entry_id(e)][0]
                for e in puzzle["entries"]):
@@ -982,8 +982,8 @@ def corroborate(puzzle, sources=None, ledger=None):
     records = records_for(puzzle, sources)
     orders = source_orders(puzzle, records)
     if orders:
-        import fetch_puzzle
-        puzzle = fetch_puzzle.order_groups(puzzle, orders)
+        import group_repair
+        puzzle = group_repair.order_groups(puzzle, orders)
     disputes = resolve(puzzle, records=records)
     if not disputes:
         return puzzle
@@ -994,14 +994,16 @@ def corroborate(puzzle, sources=None, ledger=None):
 # ------------------------------------------------------------------- the sweep
 
 def sweep(write=False):
-    import fetch_puzzle
+    import puzzle_write
+    import puzzle_paths
+    import puzzle_io
     per_source = Counter()
     fields = Counter()
     lost = Counter()
     decided = Counter()
     shown, misfiled = [], []
-    for path in fetch_puzzle.puzzle_files():
-        puzzle = fetch_puzzle.read_puzzle_file(path)
+    for path in puzzle_paths.puzzle_files():
+        puzzle = puzzle_io.read_puzzle_file(path)
         if not series_meta.of(puzzle) or not all(
                 "position" in e and e.get("length") for e in puzzle.get("entries") or [None]):
             continue
@@ -1031,7 +1033,7 @@ def sweep(write=False):
             record(puzzle["id"], disputes)
             fixed = apply(puzzle, disputes)
             if fixed != puzzle:
-                fetch_puzzle.write_puzzle_file(path, fixed)
+                puzzle_write.write_puzzle_file(path, fixed)
     print("coverage (puzzles with a record, by source and series):")
     for (origin, series), n in sorted(per_source.items()):
         print(f"  {origin:16} {series:14} {n}")
@@ -1060,9 +1062,10 @@ def main(argv=None):
         download_georgeho()
     if args.sweep:
         return sweep(write=args.apply)
-    import fetch_puzzle
+    import puzzle_paths
+    import puzzle_io
     for pid in args.puzzles:
-        puzzle = fetch_puzzle.read_puzzle_file(fetch_puzzle.resolve_puzzle(pid))
+        puzzle = puzzle_io.read_puzzle_file(puzzle_paths.resolve_puzzle(pid))
         for d in resolve(puzzle):
             print(describe(puzzle["id"], d), "=>", d.rule, d.winner)
 

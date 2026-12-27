@@ -1,7 +1,8 @@
 """The tail every filer shares once it has read a page: the reprint check, the write, the refusal."""
 import file_blog_puzzles
 import puzzle_integrity
-from fetch_puzzle import correct_source_answers, write_puzzle_file
+from puzzle_write import write_puzzle_file
+from source_rows import correct_source_answers
 
 
 def place(puzzle, path, generator, *, held=None, write=True, correct=True, check_dry=False, unfit=None):

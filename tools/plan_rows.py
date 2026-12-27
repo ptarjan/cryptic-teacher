@@ -21,7 +21,7 @@ import indicator_cover
 import puzzle_paths
 import puzzle_tags
 import showcase
-from fetch_puzzle import read_puzzle_file
+from puzzle_io import read_puzzle_file
 
 
 def plan_row(path):

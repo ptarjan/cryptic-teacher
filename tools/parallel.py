@@ -92,7 +92,7 @@ def aside(fn, *args):
 
 def _serial(fn, items):
     """The map in this process, with the collector on as it is in a worker. A caller may run with it off
-    (fetch_puzzle.reindex); its garbage then stays: ~170 KB a puzzle view, 5 GB by 25,000 of them. What the
+    (index_build.reindex); its garbage then stays: ~170 KB a puzzle view, 5 GB by 25,000 of them. What the
     caller holds is frozen meanwhile, so no collection walks it."""
     if gc.isenabled():
         return [fn(x) for x in items]
@@ -116,7 +116,7 @@ def pmap(fn, items, chunksize=64):
     # worker's collections then never walk it, and so never write to (copy) its pages.
     gc.freeze()
     try:
-        # A caller may run with the collector off (fetch_puzzle.reindex); its workers, thousands of items each, not.
+        # A caller may run with the collector off (index_build.reindex); its workers, thousands of items each, not.
         with multiprocessing.get_context("fork").Pool(n, initializer=gc.enable) as pool:
             out = pool.map(_call, items, chunksize)
     finally:

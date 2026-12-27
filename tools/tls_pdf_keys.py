@@ -20,7 +20,7 @@ from pathlib import Path
 
 import downloads
 import filing
-from fetch_puzzle import puzzle_is_solved, read_puzzle_file
+from puzzle_io import puzzle_is_solved, read_puzzle_file
 from groups import entry_id
 
 CACHE = downloads.ROOT / "tls"

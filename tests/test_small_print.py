@@ -7,7 +7,7 @@
 # mephisto-1955 2-down was filed as "Very good pros turning over plan The
 # editor's declslon is final In all cases, to Mephisto 1955, The Sunday Times,
 # correct solutions opened win". tools/small_print.py cuts that on every write
-# (fetch_puzzle.write_puzzle_file) and puzzle_integrity.check_new_small_print
+# (puzzle_write.write_puzzle_file) and puzzle_integrity.check_new_small_print
 # refuses it in a changed clue; a clue that only mentions an editor or a
 # dictionary stands.
 import _path  # puts tools/ on sys.path

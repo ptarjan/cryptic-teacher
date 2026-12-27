@@ -58,21 +58,19 @@ import file_blog_puzzles
 import filing
 import ft_pdf_puzzles as fpp
 import pdf_matrix
+import pile_notes
 import listener_puzzles as lp
 import clue_text
 import dashes
 import quotes
 import reconstruct_grid as rg
 import series as series_meta
+from fetch_puzzle import http_fetch, puzzle_path
 from groups import entry_id
 from normalise_linked_enumerations import resolve_groups
-from fetch_puzzle import (
-    printed_count_wrong,
-    http_fetch,
-    puzzle_path,
-    read_puzzle_file,
-    write_puzzle_file,
-)
+from puzzle_io import read_puzzle_file
+from puzzle_write import write_puzzle_file
+from source_rows import printed_count_wrong
 from unit_more import backlog_left
 
 
@@ -1265,7 +1263,7 @@ def unbuildable(kind, copy, read):
 
 def uncounted(number, entries, lights, is_special):
     """The entries whose count does not count their light: not their own, not
-    their linked group's, and no fetch_puzzle.PRINTED_COUNT_WRONG row."""
+    their linked group's, and no source_rows.PRINTED_COUNT_WRONG row."""
     pid = series_meta.puzzle_id(SERIES, number)
     sized = [dict(e, length=len(lights[(e["number"], e["direction"])])) for e in entries]
     try:
@@ -1417,6 +1415,8 @@ def file(write=True, numbers=None, log=print, scan_seconds=None, clock=time.mono
         filed.append(puzzle["id"])
     if held["scan-unread"] and ocr:
         backlog_left()
+    if write and (filed or held):
+        pile_notes.add(SERIES, "copy")
     if write and not numbers:
         HELD.write_text(json.dumps({str(k): v for k, v in sorted(why.items())}, indent=0))
     return filed, held

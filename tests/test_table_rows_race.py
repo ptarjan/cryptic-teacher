@@ -109,7 +109,7 @@ with tempfile.TemporaryDirectory() as tmp:
         return real[0](rel)
     own_rows._head, own_rows.TOOLS, own_rows.FETCHER = head, tree / "tools", Path(__file__)
     own_rows.splice, own_rows._lists = (lambda base, donor, pid: base), (lambda *pids: ())
-    own_rows.git = lambda *args, **kw: "{}"   # fetch_puzzle.py's and setter_error.json's text at HEAD
+    own_rows.git = lambda *args, **kw: "{}"   # source_rows.py's and setter_error.json's text at HEAD
     (data / "setter_error.json").write_text("{}")
     (data / "wrong_grids.json").write_text("{}")
     try:

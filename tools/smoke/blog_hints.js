@@ -82,7 +82,7 @@ function* blogSidecars() {
 // the hint burn annotates puzzles newest-first, so the corpus eventually holds
 // no such clue for a given blog shape. The checks below therefore do not hunt
 // for an un-annotated clue: they take a sidecar fact whose clue is annotated
-// or not and make the clue un-annotated in memory, as fetch_puzzle.with_blog_facts
+// or not and make the clue un-annotated in memory, as shims.with_blog_facts
 // ships it (no annotation, the fact as `blog`), before the app opens the puzzle.
 function asUnannotated(pid, eid, fact) {
   const meta = allPuzzles.find((p) => p.id === pid);

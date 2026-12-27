@@ -243,7 +243,8 @@ pz, why = G.promote_jigsaw(rec, {"unplaced": ws + ["XYZ"]}, grid=grid)
 emit("jigsaw-off-grid", why, pz["offGrid"], pz["_parts"]["1-offgrid"])
 emit("jigsaw-off-grid-count", G.promote_jigsaw(rec, {"unplaced": ws + ["XY"]}, grid=grid)[1])
 # The off-grid clue through the solve, the write gate and the validator.
-import apply_solution, puzzle_integrity, validate_annotations, fetch_puzzle, groups
+import apply_solution, puzzle_integrity, validate_annotations, groups
+import puzzle_io
 parts = pz.pop("_parts")
 fill = {eid: letters for eid, (_, letters) in parts.items()}
 emit("off-grid-fill", apply_solution.check_fill(pz, fill)[2], apply_solution.check_off_grid(pz, fill),
@@ -257,7 +258,7 @@ pz["offGrid"][0]["solution"] = "XYZW"
 puzzle_integrity.check_puzzle_text(pz, flags)
 emit("off-grid-gate", [f[2] for f in flags])
 pz["offGrid"][0]["solution"] = "XYZ"
-emit("off-grid-done", fetch_puzzle.puzzle_is_solved(pz), [groups.entry_id(e) for e in fetch_puzzle.unannotated_clues(pz)][-1])
+emit("off-grid-done", puzzle_io.puzzle_is_solved(pz), [groups.entry_id(e) for e in puzzle_io.unannotated_clues(pz)][-1])
 pz["offGrid"][0]["annotation"] = {"type": ["charade"], "answer": "XYZ", "definitions": [{"text": "Below", "at": 3}],
     "blocks": [{"clueFragment": "the grid", "gives": "XYZ", "note": "n"}], "explanation": {"walkthrough": "w"}}
 emit("off-grid-validate", [m.split(";")[0] for m in validate_annotations.validate_puzzle(pz)[1] if m.startswith("1-offgrid")])

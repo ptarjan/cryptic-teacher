@@ -13,7 +13,8 @@ import time
 from pathlib import Path
 
 import showcase  # which puzzles /showcase/ picks, and why
-from fetch_puzzle import read_puzzle_view, with_blog_facts  # one glob, one reader for every tool
+from puzzle_io import read_puzzle_view  # one glob, one reader for every tool
+from shims import with_blog_facts  # one glob, one reader for every tool
 import puzzle_paths  # one puzzles/ for every tool
 import blog_store  # sidecar_of(): the blog-facts file beside a puzzle file
 import page_cache  # last build's puzzle pages, reused when nothing moved

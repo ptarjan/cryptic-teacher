@@ -189,7 +189,7 @@ def answered_count(pid):
     solve only the ones it was given). The index's `partial` is no help: a scan-filed puzzle has blanks but lists none."""
     import provenance
     import puzzle_paths
-    from fetch_puzzle import read_puzzle_file
+    from puzzle_io import read_puzzle_file
     from groups import entry_id
     try:
         path = puzzle_paths.find(pid)
@@ -413,14 +413,14 @@ def priority(pid):
     """1: a puzzle with no answers anywhere. 2: a Canberra copy waiting to fold (reprints.pending) into a Times
     original whose answers are a model's: its printed key would check them, so it comes after every puzzle with
     none (fetch_trove.wanted_puzzles and wanted_articles take priority 1 first)."""
-    import fetch_puzzle
+    import puzzle_io
     import puzzle_paths
     import reprints
     if not pid.startswith("canberra-") or pid not in reprints.pending():
         return 1
     try:
-        original = reprints.original_of(fetch_puzzle.read_puzzle_file(puzzle_paths.find(pid)))
-        held = fetch_puzzle.read_puzzle_file(puzzle_paths.find(original)) if original else None
+        original = reprints.original_of(puzzle_io.read_puzzle_file(puzzle_paths.find(pid)))
+        held = puzzle_io.read_puzzle_file(puzzle_paths.find(original)) if original else None
     except (SystemExit, OSError, ValueError, KeyError):
         return 1
     return 2 if held and (held.get("solutions") or {}).get("origin") == "model" else 1

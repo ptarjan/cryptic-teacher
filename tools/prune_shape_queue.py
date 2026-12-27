@@ -72,7 +72,7 @@ def length_bug(entry):
 
 
 def _load(pid):
-    from fetch_puzzle import read_puzzle_file
+    from puzzle_io import read_puzzle_file
     from puzzle_paths import find_listed   # auto() holds one listing: a find is a stat per year folder an id
     try:
         path = find_listed(pid)

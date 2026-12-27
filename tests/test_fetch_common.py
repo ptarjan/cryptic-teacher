@@ -25,7 +25,8 @@ import fetch_ipaper as ip
 import fetch_metro as mt
 import fetch_observer as obs
 import fetch_privateeye as pe
-import fetch_puzzle
+import puzzle_write
+import puzzle_io
 import puzzle_integrity
 import series as series_meta
 from _check import silent_noted_what_got_want as check, fails as failures
@@ -40,7 +41,7 @@ def write(path, puzzle, generator=None):
     return path
 
 
-fetch_puzzle.write_puzzle_file = write
+puzzle_write.write_puzzle_file = write
 fetch_common.time.sleep = lambda seconds: None
 
 
@@ -96,7 +97,7 @@ def observer_page(url):
 obs.http_get = observer_page
 obs.puzzle_path = lambda series, num: disk / f"{series}-{num}.json"
 obs.puzzle_files = lambda *series: sorted(disk.glob("*.json"))
-obs.read_puzzle_view = fetch_puzzle.read_puzzle_file
+obs.read_puzzle_view = puzzle_io.read_puzzle_file
 obs.reindex_changed = lambda: reindexed.append(1)
 obs.write_puzzle_file = write
 held = disk / "everyman-4200.json"
@@ -163,7 +164,7 @@ puzzle = json.loads(held_eye.read_text())
 puzzle["date"] = date.today().isoformat()
 held_eye.write_text(json.dumps(puzzle))
 pe.puzzle_files = lambda *series: [held_eye]
-pe.read_puzzle_view = fetch_puzzle.read_puzzle_file
+pe.read_puzzle_view = puzzle_io.read_puzzle_file
 pe.puzzle_path = lambda series, num: eye / f"{series}-{num}.json"
 check("eye --refresh-unsolved", run(pe, "--refresh-unsolved", *EYE_OUT),
       (0, [NO_POST, "9: solutions still withheld",
@@ -225,11 +226,11 @@ def refuse(path, puzzle, generator=None):
     raise puzzle_integrity.RefusedWrite("requested a-1 but the page served the clues of b-2", [])
 
 
-fetch_puzzle.write_puzzle_file = refuse
+puzzle_write.write_puzzle_file = refuse
 check("indy refused day", run(fi, "--backfill", "3"),
       (0, [f"skip {TODAY}: HTTP 404", f"skip {BEFORE}: source served b-2's clues for a-1; skipping, will retry",
            "backfill done: 0 fetched, 1 skipped, 2 unavailable"]))
-fetch_puzzle.write_puzzle_file = write
+puzzle_write.write_puzzle_file = write
 fi.RERUNS_FROM = "000000"
 check("indy rerun day", run(fi, "--backfill", "3"),
       (0, [f"skip {TODAY}: HTTP 404", f"skip {BEFORE}: rerun {other} (feed replays old puzzles)",

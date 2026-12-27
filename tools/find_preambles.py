@@ -38,7 +38,7 @@ import http_fetch
 import post_index
 import puzzle_paths
 from blog_facts import rendered
-from fetch_puzzle import read_puzzle_file
+from puzzle_io import read_puzzle_file
 
 PAGES = Path("~/.cryptic-teacher/preamble-pages").expanduser()
 #: archive.org is asked with no name of ours in the request.

@@ -77,6 +77,8 @@ PLANS = {
     # State "none" is out of the target.
     "no-source": Plan("known", None, "none", SITE, "No free copy has been found."),
     "no-issue": Plan("known", None, "none", SITE, "No issue printed or held: mostly a public holiday or a strike."),
+    "not-in-gale": Plan("known", None, "none", SITE, "Not in Gale: the archive\u2019s copy of that day\u2019s paper lists no "
+                        "such crossword."),
     "no-free-book": Plan("known", None, "none", SITE, "It is in a book with no free copy."),
     "no-clues": Plan("known", None, "none", SITE, "We have found its answers or a few clues at most, not the whole puzzle."),
     "unsorted": _plan("known", "new", "next", SITE),
@@ -104,6 +106,7 @@ BUCKETS = {
     ("ft-pdf", "not-fetched"): "download", ("ft-pdf", "not-read"): "read",
     ("trove", "canberra-reprint"): "found",
     ("none", "no-issue"): "no-issue", ("none", "no-issue-holiday"): "no-issue",
+    ("none", "not-in-gale"): "not-in-gale",
     ("guardian", "post-held"): "copy",
     # A book whose text is not held and only a loan would show: lent books are not copied.
     **{("book", c): "no-free-book" for c in ("no-saved-text", "no-credentials", "borrow-refused", "lending-limit",
@@ -112,8 +115,8 @@ BUCKETS = {
 
 #: (series, plan key) whose plan reads differently for one paper.
 PAPER = {
-    ("indysunday", "download"): _plan("reread", "download", "next", SITE, "The free archive has been used only for this "
-                                      "paper\u2019s other Sunday crossword so far."),
+    ("indysunday", "download"): _plan("reread", "download", "running", SITE, "Each Sunday\u2019s page is being "
+                                      "downloaded from the free archive, then it is read."),
 }
 
 

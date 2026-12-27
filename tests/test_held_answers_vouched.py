@@ -14,7 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import file_archive_org_puzzles as fa
-import fetch_puzzle
+import source_rows
 from _check import want_got_parens as check, fails
 
 
@@ -37,8 +37,8 @@ def puzzle(*entries, pid="times-1"):
 
 
 # The table: 10-across's scan read CARSON, the word is CARBON.
-fetch_puzzle.SOURCE_ANSWER_WRONG[("times-1", "10-across")] = ("CARSON", "CARBON", "the wordplay builds CARBON")
-fetch_puzzle.SOURCE_ANSWER_WRONG[("times-1", "11-across")] = ("CARSON", "CARBON", "the wordplay builds CARBON")
+source_rows.SOURCE_ANSWER_WRONG[("times-1", "10-across")] = ("CARSON", "CARBON", "the wordplay builds CARBON")
+source_rows.SOURCE_ANSWER_WRONG[("times-1", "11-across")] = ("CARSON", "CARBON", "the wordplay builds CARBON")
 held = [entry(1, "across", 0, 0, 3, "BAT", ANN),            # annotated: vouched
         entry(2, "down", 0, 0, 3, "BED"),                    # nothing vouches
         entry(3, "down", 2, 0, 3, "TOE", ANN),

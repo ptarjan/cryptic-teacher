@@ -127,7 +127,7 @@ def section2():
     const f = new Function("INDEX", body + "; return { displayNumber, title: (p) => " + title + " };")(JSON.parse(process.argv[1]));
     console.log(JSON.stringify(JSON.parse(process.argv[2]).map((p) => [f.displayNumber(p), f.title(p)])));
     """
-    # The index's dateNumbered as fetch_puzzle.reindex() writes it.
+    # The index's dateNumbered as index_build.reindex() writes it.
     got = json.loads(subprocess.run(["node", "-e", js, json.dumps({"books": books, "dateNumbered": S.date_numbered()}),
                                      json.dumps(cases)], capture_output=True, text=True, check=True).stdout)
     ok = picker = True

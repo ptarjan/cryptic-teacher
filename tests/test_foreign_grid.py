@@ -13,7 +13,7 @@ import _path  # puts tools/ on sys.path
 import apply_solution as S
 import blank_wrong_grid as B
 import clue_answer_fit
-import fetch_puzzle as F
+import source_rows
 import puzzle_integrity as P
 from _check import indented as check, fails
 
@@ -71,7 +71,7 @@ def rewrite(new_words, old_words=HELD):
     return [f for f in flags if f[0] == "FILED"]
 
 
-real_pins, rows = clue_answer_fit.PINS_FILE, dict(F.SOURCE_ANSWER_WRONG)
+real_pins, rows = clue_answer_fit.PINS_FILE, dict(source_rows.SOURCE_ANSWER_WRONG)
 with tempfile.TemporaryDirectory() as tmp:
     clue_answer_fit.PINS_FILE = Path(tmp) / "wrong_grids.json"
     try:
@@ -88,13 +88,13 @@ with tempfile.TemporaryDirectory() as tmp:
         check("unpin takes the row back", clue_answer_fit.pins() == {})
 
         for eid in ("1-across", "5-across", "1-down"):
-            F.SOURCE_ANSWER_WRONG[("times-99999", eid)] = (HELD[eid], FILL[eid], "evidence")
+            source_rows.SOURCE_ANSWER_WRONG[("times-99999", eid)] = (HELD[eid], FILL[eid], "evidence")
         check("a held answer answerTypo corrected is accounted for", not rewrite(FILL))
         check("but only for the very correction on its row",
               bool(rewrite({"1-across": "WARD", "5-across": "MEAL", "1-down": "WHY", "2-down": "RUE"})))
     finally:
         clue_answer_fit.PINS_FILE = real_pins
-        F.SOURCE_ANSWER_WRONG.clear()
-        F.SOURCE_ANSWER_WRONG.update(rows)
+        source_rows.SOURCE_ANSWER_WRONG.clear()
+        source_rows.SOURCE_ANSWER_WRONG.update(rows)
 
 raise SystemExit(1 if fails else 0)

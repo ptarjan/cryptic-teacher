@@ -106,7 +106,9 @@ import re
 import sys
 from pathlib import Path
 import enumeration  # a clue's printed counts; tools/enumeration.py
-from fetch_puzzle import has_words, puzzle_path, write_puzzle_file
+from fetch_puzzle import puzzle_path
+from puzzle_write import write_puzzle_file
+from puzzle_io import has_words
 # One rule for linked answers, spelled once. That module owns both halves of it:
 # which lights a "See N" ties together, and what the group's enumeration is.
 from normalise_linked_enumerations import (enumeration_parts,

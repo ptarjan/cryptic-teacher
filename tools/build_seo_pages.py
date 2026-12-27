@@ -589,7 +589,7 @@ def option(argv, name):
 
 def write_home(idx):
     """index.html as a full build leaves it, from the index: all the smoke test needs of a page build, which
-    the index build does for it while it writes the index (fetch_puzzle.INDEX_BESIDE)."""
+    the index build does for it while it writes the index (index_build.INDEX_BESIDE)."""
     write_output(*patch_homepage(idx), False)
 
 

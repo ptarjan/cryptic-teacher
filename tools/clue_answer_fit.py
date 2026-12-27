@@ -135,8 +135,8 @@ def answers_misfit(pairs, words=None):
     """Why these (enumeration, answer) pairs are not one puzzle's, or None: PHRASE_SUSPECTS
     (phrase_misfit)."""
     if words is None:
-        import fetch_puzzle
-        words = fetch_puzzle.lexicon_words()
+        import group_repair
+        words = group_repair.lexicon_words()
     testable, suspects = phrase_misfit(pairs, words)
     if suspects >= PHRASE_SUSPECTS or (suspects >= PHRASE_FEW and testable >= PHRASE_FEW + 1
                                        and suspects * 3 >= testable * 2):

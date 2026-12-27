@@ -45,7 +45,7 @@ unique only, up to PROMOTE_NODES) and files the puzzle answered, only where the 
 with every entry of the key. Anything ambiguous or imperfect stays held.
 
 The write is carry_reprint_answers.write_carried, the one path a published answer takes over a model
-fill: the key wins, the model's wrong lights are graded (fetch_puzzle.grade_model_fill: the stale
+fill: the key wins, the model's wrong lights are graded (puzzle_write.grade_model_fill: the stale
 annotation goes, tools/data/blind_misses.json records the miss), and the provenance findings of the
 file may not grow. Clue words are never touched.
 """
@@ -62,7 +62,7 @@ import clue_text
 import puzzle_paths
 import reprints
 from validate_base import letters as _letters
-from fetch_puzzle import read_puzzle_file
+from puzzle_io import read_puzzle_file
 from groups import entry_id
 
 ACROSS_HEAD = re.compile(r"^\W{0,4}(?:ACROSS|Across)\b\W{0,3}(.*)$")

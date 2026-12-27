@@ -89,7 +89,7 @@ check("a row too far out is refused", 1, P("13-down", ["skis", "KISSOFLIFE", "e"
 check("a row with no evidence is refused", 1, P("13-down", ["skis Elf oil", "KISSOFLIFE", " "]))
 
 # The committed rows all fit.
-from fetch_puzzle import read_puzzle_file
+from puzzle_io import read_puzzle_file
 from puzzle_paths import find
 for (pid, eid), row in v.load_source_table("setter_error").items():
     check(f"{pid}/{eid} fits a setter_error shape", [],

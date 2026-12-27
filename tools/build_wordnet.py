@@ -21,7 +21,8 @@ import json
 import re
 import definitions
 import difficulty as D
-from fetch_puzzle import puzzle_files, read_puzzle_file
+from fetch_puzzle import puzzle_files
+from puzzle_io import read_puzzle_file
 from nltk.corpus import wordnet as wn
 from groups import entry_id
 

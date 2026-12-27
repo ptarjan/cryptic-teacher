@@ -13,7 +13,7 @@ letters the grid holds. The file stores no name: the id gives the series and
 series.display_name the name, "Cryptic Teacher cryptic crossword No 1".
 
 Output goes to puzzles/authored/<year>/authored-<number>.json, written by
-tools/fetch_puzzle.write_puzzle_file exactly as it writes Guardian puzzles, so
+tools/puzzle_write.write_puzzle_file exactly as it writes Guardian puzzles, so
 the same schema, validator, app and smoke test apply to our own puzzles with no
 special cases: the id is <series>-<number> like every other puzzle's, and the
 source names us as publisher with no url, since nothing was fetched. It
@@ -48,7 +48,7 @@ import puzzle_schema
 import series
 import validate_annotations
 import wordplay
-from fetch_puzzle import write_puzzle_file
+from puzzle_write import write_puzzle_file
 from groups import entry_id
 
 

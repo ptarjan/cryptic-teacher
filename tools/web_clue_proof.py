@@ -90,7 +90,7 @@ def _fold(text):
 
 
 def key(text):
-    """A text's letters and digits only (what fetch_puzzle.clue_words keeps)."""
+    """A text's letters and digits only (what puzzle_io.clue_words keeps)."""
     return "".join(c for c, _ in _fold(text))
 
 

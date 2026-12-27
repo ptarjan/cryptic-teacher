@@ -21,7 +21,7 @@ def puzzle(clue, text, at):
 def run(p):
     written, out = [], io.StringIO()
     with mock.patch.object(C, "read_puzzle_file", return_value=p), \
-            mock.patch.object(C.fetch_puzzle, "write_puzzle_file", side_effect=lambda *a: written.append(a)), \
+            mock.patch.object(C.puzzle_write, "write_puzzle_file", side_effect=lambda *a: written.append(a)), \
             contextlib.redirect_stdout(out):
         issues = C.applied_mends("x", "x")
     return issues, out.getvalue(), written

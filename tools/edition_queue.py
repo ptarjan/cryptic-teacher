@@ -5983,6 +5983,9 @@ class _Poller:
         if local_mirror.path():
             # Never plan against a partial copy: the planner reads pages all over the corpus and takes a refused
             # one as "no". The saved plan stands.
+            if notes is not None:  # a series whose folder is not in the copy starts nothing, silently: say so
+                import source_folders
+                notes.extend(source_folders.notes({k: fa.FILERS[k] for k in self.papers if k in fa.FILERS}))
             return local_mirror.saved_plan(self.plan_file)
         self.notice_refetches(notes)
         sc, rd = plan_on_disk(self.papers, self.cache, self.reread, notes)
@@ -6670,7 +6673,8 @@ def plan_version(code):
     a change started units the new code would have skipped): the digests of
     the planner's own files (`code`, code_files()), each paper's scan key and
     the solution key, CT_NEWEST_FIRST and the request files' path."""
-    own = [code.get(Path(f).resolve()) for f in (__file__, fa.__file__, scan_queue.__file__)]
+    parts = sorted(m.__file__ for n, m in list(sys.modules.items()) if n.startswith("fa_") and getattr(m, "__file__", None))
+    own = [code.get(Path(f).resolve()) for f in (__file__, fa.__file__, scan_queue.__file__, *parts)]  # fa_*: fa's own stages
     keys = [sorted(fa.current_keys(p)) for p in fa.FILERS.values()]
     return json.loads(json.dumps([own, keys, fa.solution_key(), sorted(newest_first_papers()),
                                   str(scan_queue.REQUESTS)], default=str))

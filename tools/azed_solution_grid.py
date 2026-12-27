@@ -25,7 +25,9 @@ import andlit_azed as aa
 import apply_solution
 import downloads
 import provenance
-from fetch_puzzle import puzzle_path, read_puzzle_file, write_puzzle_file
+from fetch_puzzle import puzzle_path
+from puzzle_write import write_puzzle_file
+from puzzle_io import read_puzzle_file
 from groups import entry_id
 
 TOOL = "tools/azed_solution_grid.py"

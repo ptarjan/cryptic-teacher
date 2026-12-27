@@ -404,6 +404,23 @@ cov.claim_numbered_sources(led, "nation", by_number)
 assert led.claims[1052] == ("archive.org", "not-read"), led.claims
 assert led.claims[1050] == ("archive.org", "page-held") and 3000 not in led.claims, led.claims
 cov.periodical_dates, cov.laid_out_dates = saved_p, saved_l
+# A Sunday whose issue Gale lists no Prize Crossword in leaves the target; one looked up by an older finder waits; one
+# found is to download, or held once downloaded, and its document is not counted as the Beelzebub's.
+import gale_docs
+_docs, kind = cov._gale_docs, gale_docs.INDA_PRIZE_KIND
+miss = {"why": "no crossword", "kind": kind, "matcher": gale_docs.MATCHER[kind]}
+cov._gale_docs = lambda: ({f"INDA/{kind}/2001-01-07": miss, f"INDA/{kind}/2001-02-04": {**miss, "matcher": 0},
+                           f"INDA/{kind}/2001-03-04": {"doc": "a1", "kind": kind}, f"INDA/{kind}/2001-04-01": {"doc": "b2", "kind": kind},
+                           "INDA/2001-04-01": {"doc": "b2"}}, {"A1"})
+cov._prize_absent.cache_clear()
+led = cov.Ledger("indysunday", "numbers")
+led.exists, led.filed = {1, 5, 9, 13}, set()
+cov.claim_numbered_sources(led, "indysunday", {1: "2001-01-07", 101: "2002-12-08"})
+assert led.claims == {1: ("none", "not-in-gale"), 5: ("gale", "not-listed"), 9: ("gale", "page-held"),
+                      13: ("gale", "by-hand-only")}, led.claims
+assert cov.prize_docs() == {"A1"}, cov.prize_docs()
+cov._gale_docs = _docs
+cov._prize_absent.cache_clear()
 cov.listener_dates = saved_d
 assert cov.CAUSES[("archive.org", "not-fetched")].actionable
 # no_source.json lists the runs of the keys with no source, in key order.

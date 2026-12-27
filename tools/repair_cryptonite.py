@@ -74,7 +74,7 @@ from pathlib import Path
 import file_blog_puzzles
 import file_cryptonite as fc
 import mend_common
-from fetch_puzzle import read_puzzle_file
+from puzzle_io import read_puzzle_file
 from groups import cells as squares
 
 SERIES = ("times", "sundaytimes", "telegraph", "sundaytel")

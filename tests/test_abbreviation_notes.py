@@ -19,13 +19,13 @@ import json
 from pathlib import Path
 
 import annotation as A
-import fetch_puzzle as fp
+import puzzle_io
 import puzzle_paths
 import validate_annotations as V
 import wordplay as W
 from _check import detailed as check, fails
 
-p = fp.read_puzzle_file(puzzle_paths.find("quiptic-619"))
+p = puzzle_io.read_puzzle_file(puzzle_paths.find("quiptic-619"))
 i = next(k for k, e in enumerate(p["entries"]) if e["number"] == 11 and e["direction"] == "across")
 e = p["entries"][i]
 def folio(ann):
@@ -88,7 +88,7 @@ run = []
 V.check_no_new_abbreviation_notes(with_note("F stands for folio"), path, run)
 check("a run's new restating note is refused", len(run) == 1 and "11-across" in run[0], run)
 run = []
-V.check_no_new_abbreviation_notes(fp.read_puzzle_file(path), path, run)
+V.check_no_new_abbreviation_notes(puzzle_io.read_puzzle_file(path), path, run)
 check("notes the committed file holds are not a run's", run == [], run)
 
 # from_model drops the note rather than failing; to_model never offers it.

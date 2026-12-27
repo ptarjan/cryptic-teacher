@@ -196,7 +196,7 @@ else:
     print("part 3: the five known-good puzzles, filed unsolved, against puzzles/")
     sys.path.insert(0, "tools")
     from acquire_book import file_unsolved
-    import fetch_puzzle
+    import puzzle_io
     import provenance
     import puzzle_paths
     import series
@@ -220,8 +220,8 @@ else:
             if path is None:
                 fail(f"{pid}: could not be filed — {problems[0]}")
                 continue
-            mine = fetch_puzzle.read_puzzle_file(path)
-            corpus = fetch_puzzle.read_puzzle_file(puzzle_paths.find(pid))
+            mine = puzzle_io.read_puzzle_file(path)
+            corpus = puzzle_io.read_puzzle_file(puzzle_paths.find(pid))
             if any(e.get("solution") is not None for e in mine["entries"]):
                 fail(f"{pid}: filed with answers; --unsolved must file none")
             if provenance.solution_detail(mine):
@@ -341,7 +341,7 @@ def part3(argv1):
     sys.path.insert(0, "tools")
     import acquire_book as ab
     import book_queue
-    import fetch_puzzle
+    import puzzle_write
     import file_archive_org_puzzles as fao
     from clue_index import ClueIndex
 
@@ -353,7 +353,7 @@ def part3(argv1):
     fresh = [f"Another puzzle's clue {i} entirely" for i in range(8)]
     index = ClueIndex()
     index.add("times-99999", {"entries": [{"clue": {"text": t}} for t in held]})
-    fetch_puzzle.clue_index = lambda: index
+    puzzle_write.clue_index = lambda: index
 
 
     def spec(texts):
@@ -402,14 +402,14 @@ def part4(argv1):
     from pathlib import Path
     sys.path.insert(0, "tools")
     import acquire_book as ab
-    import fetch_puzzle
+    import puzzle_write
     from clue_index import ClueIndex
 
     ab.renumber = lambda *_a: 0  # the real book's twin list would move position 3
     tmp = Path(argv1) / "twice"
     tmp.mkdir()
     (tmp / "text.txt").write_text("x")
-    fetch_puzzle.clue_index = lambda: ClueIndex()
+    puzzle_write.clue_index = lambda: ClueIndex()
     page = [f"Old city clue number {i} about something" for i in range(8)]
     again = [t.replace("Old city", "Oldcity") for t in page]
     again[7] = "OCR noise ate this clue"

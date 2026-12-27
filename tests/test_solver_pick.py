@@ -11,7 +11,7 @@ import re
 import sys
 
 import enjoyment_gather as G
-import fetch_puzzle
+import shims
 import solver_pick as S
 from _check import want_got_colon as check, fails
 
@@ -69,13 +69,13 @@ check("a puzzle nobody picked in has none", set(), S.picks("times-7", data))
 
 # --- the browser's annotation
 ann = {"answer": "DROOL", "wordplay": None, "linkWords": [], "features": {}}
-check("a picked clue's annotation carries the mark", True, fetch_puzzle.browser_annotation(ann, True).get("pick"))
-check("an unpicked one carries none", False, "pick" in fetch_puzzle.browser_annotation(ann))
-check("the mark is a separate fact from Nice clue", False, "nice" in fetch_puzzle.browser_annotation(ann, True))
-check("a see-clue, which shows no walkthrough, carries none", False, "pick" in fetch_puzzle.browser_annotation({**ann, "seeClue": "1-across"}, True))
-check("a withheld clue carries none", False, "pick" in fetch_puzzle.browser_annotation({**ann, "withheld": "unsound"}, True))
+check("a picked clue's annotation carries the mark", True, shims.browser_annotation(ann, True).get("pick"))
+check("an unpicked one carries none", False, "pick" in shims.browser_annotation(ann))
+check("the mark is a separate fact from Nice clue", False, "nice" in shims.browser_annotation(ann, True))
+check("a see-clue, which shows no walkthrough, carries none", False, "pick" in shims.browser_annotation({**ann, "seeClue": "1-across"}, True))
+check("a withheld clue carries none", False, "pick" in shims.browser_annotation({**ann, "withheld": "unsound"}, True))
 check("a clue with both marks carries both", {"nice": True, "pick": True}, {
-    k: v for k, v in fetch_puzzle.browser_annotation(
+    k: v for k, v in shims.browser_annotation(
         {**ann, "features": {"joke": "pun", "aptDefinition": True}}, True).items() if k in ("nice", "pick")})
 
 # --- the committed file

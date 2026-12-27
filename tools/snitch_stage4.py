@@ -33,11 +33,8 @@ sys.path.insert(0, str(ROOT / "tools"))
 import difficulty as D
 import series as series_meta
 import difficulty_check as C
-from fetch_puzzle import (
-    puzzle_files,
-    puzzle_is_annotated,
-    read_puzzle_file,
-)
+from fetch_puzzle import puzzle_files
+from puzzle_io import puzzle_is_annotated, read_puzzle_file
 from groups import entry_id
 
 CACHE = Path(os.environ.get("STAGE4_ROWS") or Path.home() / ".cache" / "cryptic-stage4-rows.json")

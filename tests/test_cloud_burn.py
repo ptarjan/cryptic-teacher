@@ -31,11 +31,11 @@ import cloud_why
 import clue_bag
 import corroborate
 import failed_inputs
-import fetch_puzzle
 import kept_fill
 import launch_checks
 import post_index
 import prereset_plan
+import puzzle_io
 import puzzle_paths
 
 BASE = "a" * 40
@@ -338,7 +338,7 @@ class Choice(Case):
         path.write_text("{}")
         said = {"posts": False, "no_image": True, "path": path, **more}
         with mock.patch.object(puzzle_paths, "find", lambda pid: said["path"]), \
-             mock.patch.object(fetch_puzzle, "read_puzzle_file", lambda p: puzzle), \
+             mock.patch.object(puzzle_io, "read_puzzle_file", lambda p: puzzle), \
              mock.patch.object(corroborate, "needs_posts", lambda pid: said["posts"]), \
              mock.patch.object(post_index, "entries", lambda posts: {}), \
              mock.patch.object(annotate_check, "no_page_image", lambda p: said["no_image"]), \
@@ -593,7 +593,7 @@ class Intake(Case):
 
     def test_anything_else_is_not(self):
         plain = ("100644", b"{}")
-        for rel in ("files/puzzles/times/1900/times-1.json", "rows/tools/fetch_puzzle.py", "../x", "rows/../../x",
+        for rel in ("files/puzzles/times/1900/times-1.json", "rows/tools/source_rows.py", "../x", "rows/../../x",
                     "tools/x.py"):
             self.assertIn("not a file a run leaves", self.refused({**result(), rel: plain}), rel)
         shard = min(cb.own_shards("times-1"))
@@ -768,7 +768,7 @@ class Poll(Origin):
 class Pack(Case):
     def test_only_its_own_shards_leave(self):
         own = min(cb.own_shards("times-1"))
-        for rel in (own, "rows/tools/fetch_puzzle.py", "rows/tools/data/other.json", "fill.json"):
+        for rel in (own, "rows/tools/source_rows.py", "rows/tools/data/other.json", "fill.json"):
             (self.dir / "out" / rel).parent.mkdir(parents=True, exist_ok=True)
             (self.dir / "out" / rel).write_text("{}")
         cb.pack(self.dir / "out", "times-1")

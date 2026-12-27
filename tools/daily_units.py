@@ -352,7 +352,7 @@ def alert_fetch_streaks(ledger, now=None):
 def keyed(text):
     """True when a puzzle file's text carries the paper's complete key."""
     import provenance
-    from fetch_puzzle import puzzle_is_solved
+    from puzzle_io import puzzle_is_solved
     puzzle = json.loads(text)
     entries = puzzle.get("entries", []) if isinstance(puzzle, dict) else None
     # Not every file under puzzles/ is a puzzle (the .blog sidecars, a series index): no key there.

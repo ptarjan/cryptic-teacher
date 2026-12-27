@@ -45,13 +45,15 @@ import apply_solution
 import bigdave_layout
 import blog_comment_rows
 import clue_text
-import fetch_puzzle
+import puzzle_write
 import fetch_wp_blog
 import lean_tables
 import parse_timesforthetimes as ptt
 import provenance
 from validate_base import letters as _letters
-from fetch_puzzle import read_puzzle_file, reindex_from_deploy_once, write_puzzle_file
+from puzzle_write import write_puzzle_file
+from index_build import reindex_from_deploy_once
+from puzzle_io import read_puzzle_file
 from groups import entry_id, unaltered_answer
 
 API = "https://timesforthetimes.co.uk/wp-json/wp/v2/posts"
@@ -1071,7 +1073,7 @@ def write(path, puzzle, rec, fill):
 def grade_post(path, puzzle, recs, check_only, log):
     """Grade a model's solve (ungraded_solve) against its write-ups as the publisher refresh
     grades one against the paper's key: the blog's answers replace ours and
-    fetch_puzzle.grade_model_fill marks the guesses. A post is taken only as fitting_fill
+    puzzle_write.grade_model_fill marks the guesses. A post is taken only as fitting_fill
     takes one, and only when it answers every light. Returns the outcome."""
     pid = puzzle["id"]
     taken = []
@@ -1101,7 +1103,7 @@ def grade_post(path, puzzle, recs, check_only, log):
     if genius_puzzles.setter_missing(new):
         log(f"{pid}: model solve not graded: {genius_puzzles.NO_SETTER} <{rec['link']}>")
         return genius_puzzles.NO_SETTER
-    wrong = fetch_puzzle.grade_model_fill(new, guessed, held=puzzle)
+    wrong = puzzle_write.grade_model_fill(new, guessed, held=puzzle)
     missed = {eid for eid, _mine, _theirs in wrong}
     for e in new["entries"]:          # a linked answer's hint is its leader's
         if missed & set(e.get("group") or ()):
@@ -1109,10 +1111,10 @@ def grade_post(path, puzzle, recs, check_only, log):
     try:
         write_puzzle_file(path, new)
     except (Exception, SystemExit) as e:
-        fetch_puzzle.record_misses(pid, [], guessed)
+        puzzle_write.record_misses(pid, [], guessed)
         log(f"{pid}: REFUSED on write: {str(e)[:200]}")
         return "write refused"
-    fetch_puzzle.print_grade(new, wrong, guessed, "the blog's answers")
+    puzzle_write.print_grade(new, wrong, guessed, "the blog's answers")
     return "graded"
 
 

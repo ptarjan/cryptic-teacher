@@ -58,7 +58,7 @@ left on its branch. One taken is landed only when the puzzle's file is still as 
     cloud_burn.py pack DIR ID...          # in the cloud: trim what a run leaves to what home takes
 
 A result is data and is read as a stranger's (read_result): only the files such a run leaves, of plain type
-and bounded size, tables that parse, and never the puzzle's own file or tools/fetch_puzzle.py. Home applies it
+and bounded size, tables that parse, and never the puzzle's own file or tools/source_rows.py. Home applies it
 to the committed puzzle with the checks a local run's work gets: a fill and its annotations in puzzle_worker.sh
 worker_apply, hints on answers already held in apply_hints, and then both in worker_finish.
 """
@@ -296,7 +296,7 @@ def home_only(pid):
     import corroborate
     import kept_fill
     import puzzle_paths
-    from fetch_puzzle import read_puzzle_file
+    from puzzle_io import read_puzzle_file
 
     import clues_only
     path = puzzle_paths.find(pid)
@@ -1208,7 +1208,8 @@ def put_hints(pid, folder, by, partial):
     and not copied. Returns why nothing was written, or ""."""
     import annotate_check
     import apply_annotations
-    from fetch_puzzle import read_puzzle_file, resolve_puzzle
+    from fetch_puzzle import resolve_puzzle
+    from puzzle_io import read_puzzle_file
     path = resolve_puzzle(pid)
     pending, ann = annotate_check.default_input(path), folder / "ann" / f"{pid}.json"
     if not ann.exists():

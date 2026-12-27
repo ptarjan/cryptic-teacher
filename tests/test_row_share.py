@@ -153,7 +153,7 @@ for what, want in (("the part of a job that takes another's index", sorted(of(OW
     check(f"{what}: given out", row_share.there(M, f"{OWN}.sqlite"), bool(want))
 row_share.TAKE_MIN = 6
 
-# A map that writes the puzzles' shims, as fetch_puzzle.index_row does. Half the shims are what the old code wrote.
+# A map that writes the puzzles' shims, as index_build.index_row does. Half the shims are what the old code wrote.
 M = row_share.Shared("parsed", row_share.JOBS, lambda: mapped(), shims=True)
 row_share.SHARED = {"row_cache.parse": M}
 word = ["old"]
