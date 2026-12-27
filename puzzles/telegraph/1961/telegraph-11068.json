@@ -15,8 +15,91 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-27",
+  "check": "32 entries, 64 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "SAMPLER",
+    "sure": 97,
+    "flag": false
+   },
+   "5-across": {
+    "answer": "MARCHUP",
+    "sure": 95,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "MIGHT",
+    "sure": 98,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "RIOGRANDE",
+    "sure": 97,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "GROWLER",
+    "sure": 98,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "ROSES",
+    "sure": 98,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "SATELLITE",
+    "sure": 98,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "MESSENGER",
+    "sure": 95,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "HIGHTIDES",
+    "sure": 97,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "HATCHED",
+    "sure": 96,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "EARTH",
+    "sure": 98,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "TWILL",
+    "sure": 98,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "PRETENDER",
+    "sure": 95,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "PRESS",
+    "sure": 98,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "DODGERS",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +112,41 @@
    "clue": {
     "text": "What the boat without sails did from the Middle East instead",
     "enumeration": "7"
+   },
+   "solution": "STEAMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What the boat without sails did",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "instead",
+       "at": 53,
+       "gives": "STEAD",
+       "note": "instead, split in two, means in the letters of 'stead', so another piece goes inside them"
+      },
+      {
+       "words": "the Middle East",
+       "at": 37,
+       "gives": "ME",
+       "note": "ME is the abbreviation for the Middle East"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vessel with no canvas makes some other voyage than one out of the Middle East.",
+     "walkthrough": "'Instead' looks like one harmless word; cut it after 'in' and it gives a container and its contents' instructions.",
+     "definitionFit": "A vessel with no sails would have moved under engine power, by boiler and funnel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "instead"
+    }
    }
   },
   {
@@ -42,6 +160,31 @@
    "clue": {
     "text": "One who has a taste for embroidery",
     "enumeration": "7"
+   },
+   "solution": "SAMPLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who has a taste",
+      "at": 0,
+      "meaning": "someone who tries a small portion of something, such as food or wine"
+     },
+     {
+      "text": "embroidery",
+      "at": 24,
+      "meaning": "a piece of needlework showing off various stitches, once made by girls as practice"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is fond of fine needlework.",
+     "walkthrough": "'Has a taste for' reads as 'likes', but the taste is a real mouthful and 'for' only joins the halves.",
+     "definitionFit": "A person who samples food is a sampler, and so is a stitched panel of letters and motifs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "taste"
+    }
    }
   },
   {
@@ -55,6 +198,47 @@
    "clue": {
     "text": "I've tucked in the tips that may be cut off for the salad",
     "enumeration": "7"
+   },
+   "solution": "ENDIVES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the salad",
+      "at": 48,
+      "note": "the clue names the dish, and the word names the leafy plants that go into it"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "tucked in",
+       "at": 5,
+       "note": "tucked in means pushed snugly inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the tips that may be cut off",
+       "at": 15,
+       "gives": "ENDS",
+       "note": "the tips of something are its ends"
+      },
+      {
+       "words": "I've",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cook has folded the trimmed-off ends into a bowl of greens.",
+     "walkthrough": "'Tucked in' could suggest eating heartily, but it is about where one piece is put.",
+     "definitionFit": "Endives are bitter leafy plants, eaten raw with a dressing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tucked"
+    }
    }
   },
   {
@@ -68,6 +252,37 @@
    "clue": {
     "text": "Everything I possess has its roots in Australia",
     "enumeration": "5"
+   },
+   "solution": "MYALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "has its roots in Australia",
+      "at": 21,
+      "note": "the roots are literal ones, so this describes a tree that grows there"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "MY ALL",
+     "parts": [
+      {
+       "words": "Everything I possess",
+       "at": 0,
+       "note": "the whole of what belongs to the speaker, said in two short words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person's whole fortune comes from Australia.",
+     "walkthrough": "'Roots' suggests family origins, but they belong to a tree.",
+     "definitionFit": "A myall is an acacia, a wattle tree native to Australia, so that is where it is rooted."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "roots"
+    }
    }
   },
   {
@@ -81,6 +296,49 @@
    "clue": {
     "text": "Died swallowing a magic charm, quite dissipated",
     "enumeration": "9"
+   },
+   "solution": "DISPELLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "quite dissipated",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "swallowing",
+       "at": 5,
+       "note": "swallowing means taking in, so one piece has another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Died",
+       "at": 0,
+       "gives": "DIED",
+       "note": "died is used as its own four letters"
+      },
+      {
+       "words": "a magic charm",
+       "at": 16,
+       "gives": "SPELL",
+       "note": "a magic charm is a spell, as cast by a witch"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A debauched wreck met his end by gulping down a lucky trinket.",
+     "walkthrough": "'Dissipated' looks like a comment on loose living, but it means scattered.",
+     "definitionFit": "Mist or fears that have been completely driven away are dispelled, or scattered to nothing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "dissipated"
+    }
    }
   },
   {
@@ -100,6 +358,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "MARCHUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Was it on April 1st",
+      "at": 0,
+      "meaning": "on the first of April the previous month is over and done with"
+     },
+     {
+      "text": "that the noble Duke of York's men had to do it?",
+      "at": 20,
+      "meaning": "in the nursery rhyme ten thousand men are taken to the top of the hill on foot"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone wonders whether the Duke of York's soldiers were sent on their errand on April Fools' Day.",
+     "walkthrough": "April 1st suggests a fool's errand, but what matters is that the month before has just finished. The Grand Old Duke of York is an English nursery rhyme.",
+     "definitionFit": "The month before April has expired by the 1st, and the rhyme's soldiers climbed the hill in step."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "April"
+    }
    }
   },
   {
@@ -113,6 +396,31 @@
    "clue": {
     "text": "Indecisive strength?",
     "enumeration": "5"
+   },
+   "solution": "MIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Indecisive",
+      "at": 0,
+      "meaning": "a verb used when one is undecided, as in 'I may, or then again I may not'"
+     },
+     {
+      "text": "strength?",
+      "at": 11,
+      "meaning": "great power or force"
+     }
+    ],
+    "explanation": {
+     "surface": "A powerful person cannot make up their mind.",
+     "walkthrough": "The two words look like a contradiction in terms, but each points separately to the same word.",
+     "definitionFit": "Someone who says 'I might' has not decided, and might as a noun is power."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Indecisive"
+    }
    }
   },
   {
@@ -132,6 +440,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "RIOGRANDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The one you've surely heard we're bound for, abroad",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The one you've surely heard we're bound for, abroad",
+       "at": 0,
+       "note": "'we're bound for the ...' is the refrain of a famous sea shanty, which names a river overseas"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Travellers assume everyone has already been told about their foreign holiday destination.",
+     "walkthrough": "What you have 'heard' is a song: the sailors' shanty with the chorus 'And we're bound for the Rio Grande'.",
+     "definitionFit": "The shanty's singers say they are 'bound for the Rio Grande', a place across the Atlantic."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heard"
+    }
    }
   },
   {
@@ -145,6 +481,45 @@
    "clue": {
     "text": "Little Henry and I have an objection to fish",
     "enumeration": "7"
+   },
+   "solution": "HALIBUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fish",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Little Henry",
+       "at": 0,
+       "gives": "HAL",
+       "note": "Hal is a short form of the name Henry"
+      },
+      {
+       "words": "I",
+       "at": 17
+      },
+      {
+       "words": "have an objection",
+       "at": 19,
+       "gives": "BUT",
+       "note": "a 'but' is an objection, as in 'no ifs or buts'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boy called Henry and the speaker both refuse to eat fish.",
+     "walkthrough": "'Little' is about a shortened name, not a small boy; Shakespeare's Prince Hal is the famous case.",
+     "definitionFit": "The halibut is a large flatfish of northern seas, sold for food."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Little"
+    }
    }
   },
   {
@@ -158,6 +533,41 @@
    "clue": {
     "text": "Studied by secondhand",
     "enumeration": "7"
+   },
+   "solution": "PERUSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Studied",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "by",
+       "at": 8,
+       "gives": "PER",
+       "note": "per is Latin for by or through"
+      },
+      {
+       "words": "secondhand",
+       "at": 11,
+       "gives": "USED",
+       "note": "secondhand goods have been used by a previous owner"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone got their learning indirectly, from other people.",
+     "walkthrough": "'By' looks like mere grammar, but it supplies letters.",
+     "definitionFit": "To peruse a document is to read it carefully, so one that was studied was perused."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "secondhand"
+    }
    }
   },
   {
@@ -171,6 +581,48 @@
    "clue": {
     "text": "The general's assistant surrounded by charts; unreliable ones",
     "enumeration": "7"
+   },
+   "solution": "MADCAPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unreliable ones",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "surrounded by",
+       "at": 24,
+       "note": "surrounded by means enclosed, so one piece has the other on both sides of it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "charts",
+       "at": 38,
+       "gives": "MAPS",
+       "note": "charts are maps, as used by navigators"
+      },
+      {
+       "words": "The general's assistant",
+       "at": 0,
+       "gives": "ADC",
+       "note": "ADC is the abbreviation for aide-de-camp, an officer who assists a general"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A staff officer sits among a heap of charts that cannot be trusted.",
+     "walkthrough": "The 'unreliable ones' look like the charts, but they are people.",
+     "definitionFit": "Madcaps are reckless, impulsive people, not the sort to be depended on."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ones"
+    }
    }
   },
   {
@@ -184,6 +636,31 @@
    "clue": {
     "text": "An angry dog-carriage?",
     "enumeration": "7"
+   },
+   "solution": "GROWLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An angry dog",
+      "at": 0,
+      "meaning": "a bad-tempered hound makes a low threatening noise in its throat"
+     },
+     {
+      "text": "carriage?",
+      "at": 13,
+      "meaning": "an old nickname for a four-wheeled horse-drawn cab"
+     }
+    ],
+    "explanation": {
+     "surface": "A bad-tempered vehicle is pulled by dogs, or built to carry them.",
+     "walkthrough": "The hyphen makes one odd vehicle of two separate things. The cab was a familiar sight in Victorian London.",
+     "definitionFit": "A snarling hound growls, and the four-wheeled hansom's rival was nicknamed a growler."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "carriage"
+    }
    }
   },
   {
@@ -203,6 +680,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LEVELBEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the most one can do",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Flatten",
+       "at": 0,
+       "gives": "LEVEL",
+       "note": "to flatten ground is to level it"
+      },
+      {
+       "words": "beat",
+       "at": 12,
+       "gives": "BEST",
+       "note": "to beat an opponent is to best them, with 'best' as a verb"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Knocking an opponent down and thrashing them is the limit of anyone's powers.",
+     "walkthrough": "'Beat' is doing duty for a less common verb meaning to get the better of someone.",
+     "definitionFit": "Doing your level best is making the utmost effort you are capable of."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "beat"
+    }
    }
   },
   {
@@ -216,6 +728,40 @@
    "clue": {
     "text": "Forming sober habits",
     "enumeration": "5"
+   },
+   "solution": "ROBES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "habits",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Forming",
+       "at": 0,
+       "note": "forming means shaping or making up, so the letters are made into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sober",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is learning to live a life of temperance.",
+     "walkthrough": "'Habits' reads as ways of behaving, but these are the kind worn by monks and nuns.",
+     "definitionFit": "A habit is a monk's or nun's long garment, so habits are clothing of this flowing kind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "habits"
+    }
    }
   },
   {
@@ -229,6 +775,35 @@
    "clue": {
     "text": "Could their wars have been nipped in the bud?",
     "enumeration": "5"
+   },
+   "solution": "ROSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Could their wars have been nipped in the bud?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Could their wars have been nipped in the bud?",
+       "at": 0,
+       "note": "the wars are the fifteenth-century ones between Lancaster and York, named after the flowers on their badges, and a flower can be literally nipped in the bud"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether certain conflicts might have been stopped before they grew.",
+     "walkthrough": "'Nipped in the bud' is meant literally as well. The houses of Lancaster and York fought for the English throne under red and white flower badges.",
+     "definitionFit": "The Wars of the Roses take their name from garden flowers, which start as buds that frost can nip."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bud"
+    }
    }
   },
   {
@@ -242,6 +817,35 @@
    "clue": {
     "text": "A country within the orbit of Russian influence?",
     "enumeration": "9"
+   },
+   "solution": "SATELLITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A country within the orbit of Russian influence?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A country within the orbit of Russian influence?",
+       "at": 0,
+       "note": "'orbit' is meant in both ways: a sphere of political control, and the path of a body circling a larger one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nation finds itself under Moscow's sway.",
+     "walkthrough": "'Orbit' is the giveaway: in 1961 the Russians had both client states in Eastern Europe and Sputniks circling overhead.",
+     "definitionFit": "A state dominated by a greater power is called a satellite, like a moon held by its planet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "orbit"
+    }
    }
   },
   {
@@ -255,6 +859,40 @@
    "clue": {
     "text": "A tin medal ordered to be metal-plated",
     "enumeration": "9"
+   },
+   "solution": "LAMINATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "metal-plated",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "ordered to be",
+       "at": 12,
+       "note": "ordered means put into an arrangement, so the letters are to be set out afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A tin medal",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has a cheap decoration sent off for a better coating.",
+     "walkthrough": "'Ordered' suggests a request to a workshop, but it is telling you to arrange letters.",
+     "definitionFit": "Something laminated is covered with thin layers, which may be plates of metal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ordered"
+    }
    }
   },
   {
@@ -268,6 +906,35 @@
    "clue": {
     "text": "His job is to take notes",
     "enumeration": "9"
+   },
+   "solution": "MESSENGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His job is to take notes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His job is to take notes",
+       "at": 0,
+       "note": "take means carry from one place to another, and the notes are short letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man is employed to write down what is said at meetings.",
+     "walkthrough": "'Take notes' suggests a secretary writing; this man carries the notes and need not write a word.",
+     "definitionFit": "A messenger is employed to carry letters and other communications to people."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "take"
+    }
    }
   },
   {
@@ -287,6 +954,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "HIGHTIDES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are often responsible for limiting beach activities",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They are often responsible for limiting beach activities",
+       "at": 0,
+       "note": "the limiting is physical: the water comes up and leaves less sand to play on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some strict officials keep spoiling the fun at the seaside.",
+     "walkthrough": "'They' and 'responsible' suggest wardens or councils, but it is the sea that does the limiting.",
+     "definitionFit": "When the sea is fully in, it covers the sand and leaves little room for games."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "responsible"
+    }
    }
   },
   {
@@ -300,6 +995,31 @@
    "clue": {
     "text": "The holds have apparently been covered, and lined",
     "enumeration": "7"
+   },
+   "solution": "HATCHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The holds have apparently been covered",
+      "at": 0,
+      "meaning": "the covers over the openings to a ship's cargo spaces, turned playfully into a verb"
+     },
+     {
+      "text": "lined",
+      "at": 44,
+      "meaning": "shaded with close parallel strokes, as in a drawing"
+     }
+    ],
+    "explanation": {
+     "surface": "A ship's cargo spaces seem to have been given both a lid and a lining.",
+     "walkthrough": "'Lined' does not mean given a lining: it is about strokes drawn on paper.",
+     "definitionFit": "Holds fitted with hatches might be called hatched, and so is a drawing shaded with fine parallel strokes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "lined"
+    }
    }
   },
   {
@@ -313,6 +1033,41 @@
    "clue": {
     "text": "Seized the string and tore to shreds",
     "enumeration": "7"
+   },
+   "solution": "GRIPPED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Seized",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the string",
+       "at": 7,
+       "gives": "G",
+       "note": "the G string is one of the strings of a violin or guitar"
+      },
+      {
+       "words": "tore to shreds",
+       "at": 22,
+       "gives": "RIPPED",
+       "note": "tore to shreds means ripped up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in a temper grabbed a piece of twine and destroyed it.",
+     "walkthrough": "This string belongs on a violin, not round a parcel, and is named by its note.",
+     "definitionFit": "Something seized is grabbed and held tightly in the hand."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "string"
+    }
    }
   },
   {
@@ -326,6 +1081,31 @@
    "clue": {
     "text": "A current safety device overlooked by space-travellers?",
     "enumeration": "5"
+   },
+   "solution": "EARTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A current safety device",
+      "at": 0,
+      "meaning": "the current is electrical, and this wire carries it safely away to the ground"
+     },
+     {
+      "text": "overlooked by space-travellers?",
+      "at": 24,
+      "meaning": "overlooked here means looked down upon from above, as an astronaut in orbit does"
+     }
+    ],
+    "explanation": {
+     "surface": "Astronauts have forgotten to pack some up-to-date piece of protective equipment.",
+     "walkthrough": "'Current' is electricity, not 'present-day', and 'overlooked' is 'looked over', not 'missed'. British wiring calls this 'earth' where Americans say 'ground'.",
+     "definitionFit": "The earth wire guards against electric shock, and our planet is what astronauts gaze down on."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "overlooked"
+    }
    }
   },
   {
@@ -339,6 +1119,43 @@
    "clue": {
     "text": "A colourful election? That could be bully!",
     "enumeration": "7"
+   },
+   "solution": "REDPOLL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "That could be bully!",
+      "at": 22,
+      "note": "bully is tinned corned beef, which this breed of cattle could end up as"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A colourful",
+       "at": 0,
+       "gives": "RED",
+       "note": "red is an example of a colour"
+      },
+      {
+       "words": "election",
+       "at": 12,
+       "gives": "POLL",
+       "note": "a poll is a vote or election"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lively polling day would be a splendid thing.",
+     "walkthrough": "'Bully' sounds like the old cry of approval, but it is bully beef, the British soldier's tinned ration.",
+     "definitionFit": "The Red Poll is an English breed of cattle, partly raised for beef, so one could become bully beef."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bully"
+    }
    }
   },
   {
@@ -352,6 +1169,50 @@
    "clue": {
     "text": "One to take for a blow on the briny in Yorkshire",
     "enumeration": "7"
+   },
+   "solution": "HORNSEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Yorkshire",
+      "at": 36,
+      "note": "the clue says only where the place is, and the word is the name of a town there"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 23,
+       "note": "on means on top of, so in a down light one piece stands above the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One to take for a blow",
+       "at": 0,
+       "gives": "HORN",
+       "note": "a horn is something you pick up in order to blow it"
+      },
+      {
+       "words": "the briny",
+       "at": 26,
+       "gives": "SEA",
+       "note": "the briny is an informal name for the sea"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone deserves an airing by the water on the Yorkshire coast.",
+     "walkthrough": "'A blow' suggests a breath of coastal air, but it is a blast on an instrument. The whole clue also suits the seaside resort it leads to.",
+     "definitionFit": "Hornsea is a small coastal resort in the East Riding of Yorkshire, in northern England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "blow"
+    }
    }
   },
   {
@@ -365,6 +1226,31 @@
    "clue": {
     "text": "It will shortly be available from the tailor's",
     "enumeration": "5"
+   },
+   "solution": "TWILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It will shortly",
+      "at": 0,
+      "meaning": "shortly means in a shortened form, so the two words are contracted into one, as in old verse"
+     },
+     {
+      "text": "be available from the tailor's",
+      "at": 16,
+      "meaning": "a suit may be made up in this woven cloth with diagonal ribs"
+     }
+    ],
+    "explanation": {
+     "surface": "A new suit is nearly ready for its owner to collect.",
+     "walkthrough": "'Shortly' seems to mean 'soon', but it tells you to say 'it will' in brief.",
+     "definitionFit": "'It will' contracts to 'twill, and twill is a diagonally ribbed fabric that a tailor stocks."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shortly"
+    }
    }
   },
   {
@@ -378,6 +1264,35 @@
    "clue": {
     "text": "He imagines that he is worth a crown",
     "enumeration": "9"
+   },
+   "solution": "PRETENDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He imagines that he is worth a crown",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He imagines that he is worth a crown",
+       "at": 0,
+       "note": "the crown is the one a monarch wears, not the old British coin worth five shillings"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man of modest self-esteem prices himself at five shillings.",
+     "walkthrough": "A crown was also a British coin worth five shillings, which makes the claim sound small; this one is a claim to the throne.",
+     "definitionFit": "A pretender claims a throne, believing himself entitled to be king."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "crown"
+    }
    }
   },
   {
@@ -391,6 +1306,30 @@
    "clue": {
     "text": "Crowd together in Fleet Street",
     "enumeration": "5"
+   },
+   "solution": "PRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crowd together",
+      "at": 0,
+      "meaning": "to push up close against one another, as a throng does"
+     },
+     {
+      "text": "in Fleet Street",
+      "at": 15,
+      "meaning": "the London street was for generations the home of the national newspapers"
+     }
+    ],
+    "explanation": {
+     "surface": "People are jamming a London thoroughfare.",
+     "walkthrough": "Fleet Street in London was where Britain's newspapers had their offices, so its name stands for journalism.",
+     "definitionFit": "People who press forward are squeezing close, and the press is the newspaper world once based in Fleet Street."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Crowd"
+    }
    }
   },
   {
@@ -404,6 +1343,41 @@
    "clue": {
     "text": "The island I sell for small change",
     "enumeration": "5"
+   },
+   "solution": "ELLIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The island",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "for small change",
+       "at": 18,
+       "note": "change means alteration, so the letters are to be put in a slightly different arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I sell",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is letting an island go for a few coins.",
+     "walkthrough": "'Small change' looks like coins, but it is a minor alteration to the letters.",
+     "definitionFit": "Ellis Island in New York Harbor was the arrival point for millions of immigrants to America."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "change"
+    }
    }
   },
   {
@@ -423,6 +1397,48 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "HOPBINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the producer of beer",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is included",
+       "at": 22,
+       "note": "included means contained, so one piece is held within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hope",
+       "at": 0,
+       "gives": "HOPE",
+       "note": "hope is used as its own four letters"
+      },
+      {
+       "words": "a wine-container",
+       "at": 5,
+       "gives": "BIN",
+       "note": "a bin is a rack or stand in a cellar where bottles of wine are kept"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brewer is hopefully being given something to keep wine in.",
+     "walkthrough": "The 'producer' looks like a brewer, but it is a plant.",
+     "definitionFit": "The hop-bine is the climbing stem that bears the cones used to flavour ale, so beer starts there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "producer"
+    }
    }
   },
   {
@@ -436,6 +1452,55 @@
    "clue": {
     "text": "Old prisoner turns and gives a bovine cry — of relief at escaping them?",
     "enumeration": "7"
+   },
+   "solution": "GALLOWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of relief at escaping them?",
+      "at": 44,
+      "note": "the word is what 'them' stands for: the thing a condemned person would be relieved to escape"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns",
+         "at": 13,
+         "note": "turns means goes about to face the other way, so what it applies to is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Old prisoner",
+         "at": 0,
+         "gives": "LAG",
+         "note": "an old lag is British slang for a habitual convict"
+        }
+       ]
+      },
+      {
+       "words": "gives a bovine cry",
+       "at": 23,
+       "gives": "LOWS",
+       "note": "to low is to moo, as cattle do"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old convict spins round and moos with relief at having got away from his captors.",
+     "walkthrough": "'Them' has no obvious owner in the sentence; it is the answer itself, still a real threat to British murderers in 1961.",
+     "definitionFit": "A condemned convict reprieved from hanging would be relieved to have escaped the gallows."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "turns"
+    }
    }
   },
   {
@@ -449,6 +1514,31 @@
    "clue": {
     "text": "Artful fellows, these modern pedestrians!",
     "enumeration": "7"
+   },
+   "solution": "DODGERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Artful fellows",
+      "at": 0,
+      "meaning": "the Artful one is the nickname of Jack Dawkins, the young pickpocket in Dickens's Oliver Twist"
+     },
+     {
+      "text": "these modern pedestrians!",
+      "at": 16,
+      "meaning": "people on foot must keep leaping out of the way of traffic"
+     }
+    ],
+    "explanation": {
+     "surface": "People who walk about nowadays are a cunning lot.",
+     "walkthrough": "'Artful' points to the pickpocket in Oliver Twist, and the second half to anyone crossing a busy road.",
+     "definitionFit": "The Artful Dodger is Dickens's young thief, and anyone on foot today has to dodge cars."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Artful"
+    }
    }
   },
   {
@@ -462,6 +1552,53 @@
    "clue": {
     "text": "A gay bird down under got up and everyone retired",
     "enumeration": "7"
+   },
+   "solution": "ROSELLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A gay bird down under",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "got up",
+       "at": 22,
+       "gives": "ROSE",
+       "note": "got up means rose, as from a bed or chair"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "retired",
+         "at": 42,
+         "note": "retired means went back or withdrew, so what it applies to is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "everyone",
+         "at": 33,
+         "gives": "ALL",
+         "note": "everyone means all the people"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A merry Australian woman stood up, and the whole company went to bed.",
+     "walkthrough": "'Gay' has its older sense of brightly coloured, and the 'bird' has feathers.",
+     "definitionFit": "The rosella is a brightly coloured parakeet of Australia, the land 'down under'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bird"
+    }
    }
   }
  ]

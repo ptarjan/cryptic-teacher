@@ -15,8 +15,91 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-27",
+  "check": "28 entries, 56 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "OUTDOORS",
+    "sure": 97,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "WRITERS",
+    "sure": 95,
+    "flag": false
+   },
+   "6-across": {
+    "answer": "HOUSEBREAKING",
+    "sure": 99,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "HYPOCHONDRIAC",
+    "sure": 99,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "GREENWICHTIME",
+    "sure": 98,
+    "flag": false
+   },
+   "8-across": {
+    "answer": "SPIDER",
+    "sure": 85,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "TURNOVER",
+    "sure": 98,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "ACROSS",
+    "sure": 97,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "APPROVER",
+    "sure": 94,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "TRYITOUT",
+    "sure": 95,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "ODDMENTS",
+    "sure": 97,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "MUTUAL",
+    "sure": 99,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "PSYCHE",
+    "sure": 99,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "OXTAIL",
+    "sure": 98,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "CHANGETHETUNE",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +112,30 @@
    "clue": {
     "text": "Open-air exits?",
     "enumeration": "8"
+   },
+   "solution": "OUTDOORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Open-air",
+      "at": 0,
+      "meaning": "not under a roof"
+     },
+     {
+      "text": "exits",
+      "at": 9,
+      "meaning": "split the word: these are the ways by which people leave a building"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The question mark warns that 'exits' needs a playful reading, as the kind of doors you go out by.",
+     "definitionFit": "Open-air means not under a roof, and exits are the doors that lead out of a building."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "exits"
+    }
    }
   },
   {
@@ -42,6 +149,59 @@
    "clue": {
     "text": "Back up the French, sir, by means of retaliation",
     "enumeration": "8"
+   },
+   "solution": "REPRISAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "retaliation",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Back up",
+       "at": 0,
+       "note": "back up means move in reverse, so everything it governs is read from its far end"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "the French",
+         "at": 8,
+         "gives": "LA",
+         "note": "la is a French word for 'the'"
+        },
+        {
+         "words": "sir",
+         "at": 20,
+         "gives": "SIR",
+         "note": "the word itself is used, as the clue prints it"
+        },
+        {
+         "words": "by means of",
+         "at": 25,
+         "gives": "PER",
+         "note": "per is Latin for through or by means of"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An officer is urged to support France by hitting back at the enemy.",
+     "walkthrough": "'Back up' looks like a call to support 'the French', but it is an instruction about direction.",
+     "definitionFit": "Retaliation is an act of paying an enemy back for harm done."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Back"
+    }
    }
   },
   {
@@ -55,6 +215,34 @@
    "clue": {
     "text": "They live by their words",
     "enumeration": "7"
+   },
+   "solution": "WRITERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They live by their words",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They live by their words",
+       "at": 0,
+       "note": "to live by something can mean to follow it as a principle or to earn a living from it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like people who keep their promises; in fact words are what they are paid for.",
+     "definitionFit": "Authors and journalists earn their living from the words they put on paper."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "live"
+    }
    }
   },
   {
@@ -68,6 +256,40 @@
    "clue": {
     "text": "They form the backbone of the army but are otherwise scared",
     "enumeration": "6"
+   },
+   "solution": "CADRES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They form the backbone of the army",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "otherwise",
+       "at": 43,
+       "note": "otherwise means in another way, so the letters are to be set out differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "scared",
+       "at": 53
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The army's most dependable men are frightened all the same.",
+     "walkthrough": "The army sense is the permanent nucleus of officers and trained men around which a regiment can be built up.",
+     "definitionFit": "These are the permanent groups of trained men around which a larger force is built."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "scared"
+    }
    }
   },
   {
@@ -81,6 +303,53 @@
    "clue": {
     "text": "Double up to lie like a child of advanced years",
     "enumeration": "6"
+   },
+   "solution": "BIFOLD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Double",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 7,
+         "note": "in a down answer, up means the letters climb, so the piece is read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to lie like a child",
+         "at": 10,
+         "gives": "FIB",
+         "note": "to fib is to tell a small untruth, a word used mostly of children"
+        }
+       ]
+      },
+      {
+       "words": "of advanced years",
+       "at": 30,
+       "gives": "OLD",
+       "note": "old means having lived for many years"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Curl yourself up in bed as an elderly person in second childhood might.",
+     "walkthrough": "'Double up' and 'lie' suggest someone curled up in bed; split 'Double' from 'up', and the lie is an untruth.",
+     "definitionFit": "Both words mean twofold, having two parts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lie"
+    }
    }
   },
   {
@@ -94,6 +363,34 @@
    "clue": {
     "text": "Criminal demolition work?",
     "enumeration": "13"
+   },
+   "solution": "HOUSEBREAKING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Criminal demolition work?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Criminal demolition work?",
+       "at": 0,
+       "note": "taken literally it is smashing up homes, but the crime meant is forcing a way into them to steal"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In Britain a housebreaker was also the man hired to pull down old buildings, so the word covers both the burglar's trade and lawful demolition.",
+     "definitionFit": "Burglars force their way into homes, and the same word was used for pulling old buildings down."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "demolition"
+    }
    }
   },
   {
@@ -107,6 +404,34 @@
    "clue": {
     "text": "Others suffer from his complaint, for he doesn't enjoy good health",
     "enumeration": "13"
+   },
+   "solution": "HYPOCHONDRIAC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Others suffer from his complaint, for he doesn't enjoy good health",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Others suffer from his complaint, for he doesn't enjoy good health",
+       "at": 0,
+       "note": "his complaint is his complaining, which others must listen to, and he has good health but takes no pleasure in it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like an infectious patient. In fact he is well, and it is his grumbling that makes others suffer.",
+     "definitionFit": "He is perfectly well but always imagines himself ill, and bores other people by moaning about it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "complaint"
+    }
    }
   },
   {
@@ -126,6 +451,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "GREENWICHTIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Local hours in one part of London?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Local hours in one part of London?",
+       "at": 0,
+       "note": "the hours suggest pub opening times, but one London district gives its name to the clock standard used worldwide"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A 'local' is a British word for a neighbourhood pub, so 'local hours' suggests opening times. The London district is the one with the Royal Observatory on the prime meridian.",
+     "definitionFit": "The standard clock setting for Britain is named after a district of south-east London, the site of the Royal Observatory."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Local"
+    }
    }
   },
   {
@@ -139,6 +492,31 @@
    "clue": {
     "text": "A sulky creature!",
     "enumeration": "6"
+   },
+   "solution": "SPIDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sulky",
+      "at": 0,
+      "meaning": "as a noun, a light horse-drawn carriage; another light carriage of that sort is meant"
+     },
+     {
+      "text": "creature",
+      "at": 8,
+      "meaning": "an eight-legged animal that spins webs"
+     }
+    ],
+    "explanation": {
+     "surface": "Some bad-tempered animal is moping.",
+     "walkthrough": "'Sulky' looks like an adjective for a bad mood, but here it is a noun, a light carriage for one person.",
+     "definitionFit": "It is the name of a light, high-wheeled horse-drawn carriage, and also of an eight-legged web-spinner."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sulky"
+    }
    }
   },
   {
@@ -152,6 +530,35 @@
    "clue": {
     "text": "Its size and quality may determine a pastrycook's profit and reputation",
     "enumeration": "8"
+   },
+   "solution": "TURNOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Its size and quality may determine a pastrycook's profit and reputation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Its size and quality may determine a pastrycook's profit and reputation",
+       "at": 0,
+       "note": "one word names both a folded fruit pastry, judged on quality, and the money a business takes, judged on size"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A baker's livelihood and good name hang on how big and how good something is.",
+     "walkthrough": "'Size' suits the takings of the business and 'quality' suits the folded pastry with a fruit filling; the same word does for both.",
+     "definitionFit": "It is a folded fruit pastry, and also the total sales that a business makes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "size"
+    }
    }
   },
   {
@@ -165,6 +572,41 @@
    "clue": {
     "text": "The main problem in arctic explorations",
     "enumeration": "3"
+   },
+   "solution": "ICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The main problem",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "in points to something contained within the letters of the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "arctic explorations",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Polar explorers face one difficulty above all others.",
+     "walkthrough": "'Main' can also mean the sea, so the problem is one met on the ocean; the whole clue describes the answer as well.",
+     "definitionFit": "Frozen sea is what chiefly blocks the way of a polar ship."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "main"
+    }
    }
   },
   {
@@ -178,6 +620,30 @@
    "clue": {
     "text": "X? (Like this clue)",
     "enumeration": "6"
+   },
+   "solution": "ACROSS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "X",
+      "at": 0,
+      "meaning": "the letter is drawn as two strokes that intersect; name that shape with its article"
+     },
+     {
+      "text": "Like this clue",
+      "at": 4,
+      "meaning": "look at which of the two lists of clues this one belongs to"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second part is about the clue's own position on the page: it is not one of the downs.",
+     "definitionFit": "X is a mark made of two intersecting strokes, and this clue is printed among those whose answers run horizontally."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "X"
+    }
    }
   },
   {
@@ -191,6 +657,46 @@
    "clue": {
     "text": "The president loses a letter to a colonial official",
     "enumeration": "8"
+   },
+   "solution": "RESIDENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a colonial official",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "loses a letter",
+       "at": 14,
+       "note": "to lose a letter is to be left one character short"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The president",
+       "at": 0,
+       "gives": "PRESIDENT",
+       "note": "the word itself is used, as the clue prints it"
+      },
+      {
+       "gives": "P"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A head of state mislays some correspondence, which ends up with an administrator overseas.",
+     "walkthrough": "The 'letter' is a character of the alphabet, not something posted. Under British rule this official represented the government at a native ruler's court.",
+     "definitionFit": "This was the title of a British government agent posted to a native ruler's court, as in India."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "letter"
+    }
    }
   },
   {
@@ -204,6 +710,39 @@
    "clue": {
     "text": "Dinners in part provide what may provide dinners",
     "enumeration": "3"
+   },
+   "solution": "INN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "what may provide dinners",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in part provide",
+       "at": 8,
+       "note": "in part provide means that only some of the word is supplied, a run of letters from within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dinners",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some meals go towards supplying the source of further meals.",
+     "definitionFit": "A pub or small hotel is a place that may serve meals to travellers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Dinners"
+    }
    }
   },
   {
@@ -217,6 +756,41 @@
    "clue": {
     "text": "Studies in the previous month to seek advice",
     "enumeration": "7"
+   },
+   "solution": "CONSULT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "seek advice",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Studies",
+       "at": 0,
+       "gives": "CONS",
+       "note": "to con is an old word for to study or learn by heart, so 'studies' is cons"
+      },
+      {
+       "words": "in the previous month",
+       "at": 8,
+       "gives": "ULT",
+       "note": "ult. is short for ultimo, used in old business letters for 'of last month'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone spent last month working in the hope of getting guidance.",
+     "walkthrough": "'Ult.' belongs to old commercial letters, as in 'your letter of the 5th ult.', meaning the 5th of last month.",
+     "definitionFit": "To go to a doctor or a lawyer for guidance is to do this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Studies"
+    }
    }
   },
   {
@@ -230,6 +804,42 @@
    "clue": {
     "text": "We object to the direction to some purpose",
     "enumeration": "3"
+   },
+   "solution": "USE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "some purpose",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "We object",
+       "at": 0,
+       "gives": "US",
+       "note": "object is the grammatical term: 'we' becomes 'us' as the object of a verb"
+      },
+      {
+       "words": "the direction",
+       "at": 13,
+       "gives": "E",
+       "note": "E is the abbreviation for east, a compass direction"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "We protest, with good effect, about the way things are being run.",
+     "walkthrough": "'Object' looks like a verb of protest, but it is a grammar term.",
+     "definitionFit": "To be of some purpose is to be of service or value."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "object"
+    }
    }
   },
   {
@@ -249,6 +859,42 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "FANTAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "cooler",
+       "at": 24,
+       "gives": "FAN",
+       "note": "a fan is a device that cools by moving air"
+      },
+      {
+       "words": "conclusion",
+       "at": 31,
+       "gives": "TAIL",
+       "note": "a tail is the end part of something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird thought again and settled on a calmer judgement.",
+     "walkthrough": "'Cooler' looks like an adjective describing the conclusion, but it is a noun, a thing that cools.",
+     "definitionFit": "This is a kind of domestic pigeon with spreading rear feathers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cooler"
+    }
    }
   },
   {
@@ -262,6 +908,30 @@
    "clue": {
     "text": "He is one who agrees, but not with his erstwhile confederate",
     "enumeration": "8"
+   },
+   "solution": "APPROVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He is one who agrees",
+      "at": 0,
+      "meaning": "someone who gives consent or thinks well of a thing"
+     },
+     {
+      "text": "not with his erstwhile confederate",
+      "at": 26,
+      "meaning": "an old legal term for a criminal who confesses and gives evidence against his partners in crime"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second half turns on old English law, where a man who owned up to a felony could accuse his accomplices to win a pardon.",
+     "definitionFit": "One who gives assent, and in old law a criminal who turned informer and accused his former accomplices."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "agrees"
+    }
    }
   },
   {
@@ -285,6 +955,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TRYITOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Test",
+      "at": 0,
+      "meaning": "to use something for the first time to see how well it works"
+     },
+     {
+      "text": "remark to a motorist uncertain how to use his choke control on a cold morning",
+      "at": 5,
+      "meaning": "advice to see whether the car will start with the knob pulled away from the dashboard"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Old cars had a choke, a dashboard knob pulled towards the driver to give a richer petrol mixture when starting a cold engine.",
+     "definitionFit": "To test is to experiment with something, and a driver with a cold engine is told to have a go with the choke pulled."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Test"
+    }
    }
   },
   {
@@ -298,6 +992,49 @@
    "clue": {
     "text": "An article on perfumes often made from tarmac",
     "enumeration": "7"
+   },
+   "solution": "ASCENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "often made from tarmac",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 11,
+       "note": "on means on top of in a down answer, so one piece stands above the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "An article",
+       "at": 0,
+       "gives": "A",
+       "note": "A is the indefinite article in grammar"
+      },
+      {
+       "words": "perfumes",
+       "at": 14,
+       "gives": "SCENTS",
+       "note": "scents are perfumes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A magazine piece reports that fragrances are commonly manufactured from road surfacing.",
+     "walkthrough": "'Made from tarmac' suggests a raw material, but tarmac is an airport runway and the things made are journeys upwards.",
+     "definitionFit": "Aircraft make climbs into the sky from an airport runway."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tarmac"
+    }
    }
   },
   {
@@ -311,6 +1048,34 @@
    "clue": {
     "text": "Unmatched bargains!",
     "enumeration": "8"
+   },
+   "solution": "ODDMENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unmatched bargains!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Unmatched bargains!",
+       "at": 0,
+       "note": "unmatched seems to mean unbeatable, but it can also mean having no partner or not part of a set"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The shop seems to boast of unbeatable prices; in fact these are leftover single items, sold off cheaply because the set is broken.",
+     "definitionFit": "Remnants and single pieces from broken sets are sold off cheaply in the sales."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Unmatched"
+    }
    }
   },
   {
@@ -324,6 +1089,34 @@
    "clue": {
     "text": "Such a friend gave Dickens a title",
     "enumeration": "6"
+   },
+   "solution": "MUTUAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such a friend gave Dickens a title",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such a friend gave Dickens a title",
+       "at": 0,
+       "note": "the title is that of a novel, and the word needed describes the friend in it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Title' suggests a knighthood, but it is the name of a book: Charles Dickens's last completed novel, published in 1864-65.",
+     "definitionFit": "The last novel Dickens completed is called 'Our ... Friend', with this adjective in the gap."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "title"
+    }
    }
   },
   {
@@ -337,6 +1130,40 @@
    "clue": {
     "text": "Minority of N. Genoa",
     "enumeration": "6"
+   },
+   "solution": "NONAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Minority",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 9,
+       "note": "of can mean made out of, so the letters that follow are the raw material for a new word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "N. Genoa",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small group of people lives in the north of an Italian port.",
+     "walkthrough": "'Minority' suggests a small group of people, but here it is the period before someone comes of age.",
+     "definitionFit": "Minority in law is the state of being too young to count as an adult."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Minority"
+    }
    }
   },
   {
@@ -350,6 +1177,34 @@
    "clue": {
     "text": "Cupid's soulmate",
     "enumeration": "6"
+   },
+   "solution": "PSYCHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cupid's soulmate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cupid's soulmate",
+       "at": 0,
+       "note": "in myth Cupid loved a mortal girl whose name is the Greek word for soul"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Soulmate' is to be read in two parts: she was Cupid's mate, and her name means soul.",
+     "definitionFit": "She was the girl Cupid loved in Roman myth, and her name is Greek for the soul."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "soulmate"
+    }
    }
   },
   {
@@ -363,6 +1218,44 @@
    "clue": {
     "text": "It may return to its club",
     "enumeration": "3"
+   },
+   "solution": "CAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It may return to its club",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "It may return to",
+       "at": 0,
+       "note": "to return is to go back, so what follows is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "its club",
+       "at": 17,
+       "gives": "RAC",
+       "note": "the RAC is the Royal Automobile Club, a British motorists' organisation"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Some borrowed thing, or perhaps a member, could be going back to the clubhouse.",
+     "walkthrough": "The whole clue is also the definition: a vehicle might well be driven back to the motorists' club.",
+     "definitionFit": "A motor vehicle is what the Royal Automobile Club exists for, and it could be driven back there."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "club"
+    }
    }
   },
   {
@@ -376,6 +1269,53 @@
    "clue": {
     "text": "I'd go back and pose in remoteness. Then it wouldn't be a close-up!",
     "enumeration": "8"
+   },
+   "solution": "DISTANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "remoteness. Then it wouldn't be a close-up!",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "go back",
+         "at": 4,
+         "note": "to go back is to travel the opposite way, so the letters run from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I'd",
+         "at": 0,
+         "gives": "ID",
+         "note": "the letters are used as printed, without the apostrophe"
+        }
+       ]
+      },
+      {
+       "words": "pose",
+       "at": 16,
+       "gives": "STANCE",
+       "note": "a stance is a way of standing, a pose"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone being photographed offers to step well away from the camera.",
+     "walkthrough": "The second sentence keeps up the photography: a picture taken from far off is no close-up.",
+     "definitionFit": "Remoteness is the state of being far away, and a photograph taken from far off is not a close-up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pose"
+    }
    }
   },
   {
@@ -389,6 +1329,34 @@
    "clue": {
     "text": "The end of the soup",
     "enumeration": "6"
+   },
+   "solution": "OXTAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The end of the soup",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The end of the soup",
+       "at": 0,
+       "note": "the end is not the last spoonful but the hind end of the animal that the soup is made from"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'End' suggests finishing the bowl; it is the part of the animal that goes into the pot.",
+     "definitionFit": "This soup is made from the rear end of a bullock or cow."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "end"
+    }
    }
   },
   {
@@ -412,6 +1380,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CHANGETHETUNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sound advice to those who find a particular air doesn't suit them?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sound advice to those who find a particular air doesn't suit them?",
+       "at": 0,
+       "note": "the air is a melody, not a climate, and the advice is about sound as well as being sensible"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It reads like a doctor sending a patient to a healthier climate, but 'air' is a melody and 'sound' is what you hear.",
+     "definitionFit": "An air is a melody, so anyone who dislikes one should be told to play or sing another."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "air"
+    }
    }
   }
  ]
