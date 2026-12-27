@@ -134,6 +134,13 @@ def check_definition_fit(tag, ann, errors, warnings):
     if fit is None:
         msg = (f"{tag}: no explanation.definitionFit — say in one sentence (up to {DEFINITION_FIT_MAX} words) why the "
                f"answer means the definition. {DEFINITION_FIT_HOW}")
+        if ann.get("definedByPreamble") is True:
+            # No definition to "mean", so the message above drew "nothing defines it" for an answer.
+            said = ann.get("answer") or "the answer"
+            msg = (f"{tag}: no explanation.definitionFit — definedByPreamble still owes it (only wordplayOnly owes "
+                   f"none): write one sentence (up to {DEFINITION_FIT_MAX} words) on what {said} is and how that fits "
+                   f"the preamble or theme; where you cannot tell the theme, say what {said} is. Saying that no word "
+                   f"defines it is not that sentence.")
         warnings.append(msg)
         return
     fit = str(fit).strip()

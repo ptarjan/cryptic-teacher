@@ -36,6 +36,8 @@ import re
 import sys
 from pathlib import Path
 
+import preamble_grants
+
 TOOLS = Path(__file__).resolve().parent
 DONE = "clean, index refreshed — done"
 ADVISORY = "advisory warn — done"
@@ -74,7 +76,8 @@ def puzzle_block(pid, view):
     if ocr in ("newspaper", "book"):
         head += f" | OCR ({ocr}): a clue may be misread, see printedClue"
     out = [head]
-    for k in ("preamble", "preambleReport", "preambleGrants", "themeClue", "cluesUnplaced", "sharedLights"):
+    for k in ("preamble", "preambleReport", "preambleGrants", preamble_grants.FIT_OWED_KEY,
+              "themeClue", "cluesUnplaced", "sharedLights"):
         if view.get(k):
             out.append(f"{k}: {view[k]}")
     out += due_lines(view)

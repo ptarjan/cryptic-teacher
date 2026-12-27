@@ -110,6 +110,20 @@ def allows(puzzle, kind, eid):
     return any(kind in g["grants"] for g in of_entry(puzzle, eid))
 
 
+#: What the run's copy of the puzzle says beside a `noDefinition` grant, under FIT_OWED_KEY: a run read
+#: "no definition" as wordplayOnly, which owes no definitionFit, and wrote null there on every such clue.
+FIT_OWED_KEY = "definedByPreambleOwes"
+FIT_OWED = ("a clue preambleGrants gives noDefinition is not wordplayOnly: beside definedByPreamble its row "
+            "still holds a definitionFit (the sixth value), never null: one sentence on what the answer is and how "
+            "that fits the preamble or theme (\"Teal is a small dabbling duck\"), or, where you cannot tell the "
+            "theme, what the answer is. Saying that no word defines it is not that sentence.")
+
+
+def fit_owed(puzzle, eids):
+    """FIT_OWED when a grant of `noDefinition` reaches one of the clues `eids` the run writes, else None."""
+    return FIT_OWED if any(allows(puzzle, NO_DEFINITION, eid) for eid in eids) else None
+
+
 def partner_spans(puzzle, eid):
     """[(at, text)] in clue `eid`'s printed text that a run-together partner files: when the puzzle grants `partnerClue`
     for `eid`, the definitions, indicators and leaves of every entry whose `wordplaySource` is `eid`, each kept only

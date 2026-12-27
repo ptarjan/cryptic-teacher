@@ -629,6 +629,9 @@ def write_view(path):
     again = {**recheck_view(puzzle, only), **sent}
     if again:
         view["recheck"] = again
+    owed = preamble_grants.fit_owed(puzzle, only if only is not None else map(entry_id, puzzle["entries"]))
+    if owed:
+        view[preamble_grants.FIT_OWED_KEY] = owed
     drafts = hidden_drafts(puzzle, only)
     if drafts:
         view["draftAnnotations"] = drafts

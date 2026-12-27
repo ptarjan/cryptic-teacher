@@ -98,6 +98,33 @@ e, w = refused("times-1", "Birds.", queued=True)
 check("a queued clue is a warning, not an error", False, e)
 check("a queued clue warns", True, w)
 
+# Rows of a run over ftcryptic-9505 that failed its first check on `missing explanation.definitionFit`: it read
+# the grant as wordplayOnly. Its copy of the puzzle now says the fit is owed, and so does the warning.
+import annotate_rows
+import preamble_grants
+
+ROWS = {"3-down": ["del<loses her head>([Liza]BETTY, B)", None, {"Liza": "Liza and Betty are both short forms of Elizabeth",
+                   "loses her head": "to lose the head is to be without what comes first"}, "A girl panics.",
+                   "The puzzle's note says some clues are wordplay alone, and this is one: 'her' only refers back to Liza.",
+                   None, "head", "pun", False, {"definedByPreamble": True}],
+        "4-across": ["ana<roughly>([Push Lana])", None, {"roughly": "roughly means in a disorderly manner"},
+                     "Someone is told to give a woman a hard shove.",
+                     "The puzzle's note says some clues are wordplay alone, and this is one: no words here define the answer.",
+                     None, "roughly", "none", False, {"definedByPreamble": True}]}
+GRANTED = {"preambleGrants": [{"grants": ["noDefinition"], "clues": list(ROWS), "words": "subsidiary indicators only"}]}
+for eid, row in ROWS.items():
+    clue = annotate_rows.from_row(row)
+    check(f"{eid}: the row carries no fit to move", False, "definitionFit" in clue)
+    warns = []
+    v.check_definition_fit("4A", {"definedByPreamble": True, "answer": "PAULNASH", "explanation": {
+        "walkthrough": clue["walkthrough"]}}, [], warns)
+    check(f"{eid}: the warning keeps the backlog's marker and says what to write", True,
+          "no explanation.definitionFit" in warns[0] and "what PAULNASH is" in warns[0]
+          and "means the definition" not in warns[0])
+check("a run writing a granted clue is told", True, preamble_grants.fit_owed(GRANTED, ["1-down", "4-across"]))
+check("a run writing none is not", False, preamble_grants.fit_owed(GRANTED, ["1-down"]))
+check("nor is a puzzle without the grant", False, preamble_grants.fit_owed({}, list(ROWS)))
+
 if fails:
     raise SystemExit(1 if fails else 0)
 print("all definedByPreamble checks passed")
