@@ -15,7 +15,8 @@ import { adoptRow, at } from "./open.js";
   const IDX_ALL_MS = 1500;        // a focus waits this long for a typed series before loading the rest
   const IDX_BUNDLE_MIN = 12;      // more shards than this come as the one bundle
   const idxHave = new Set();      // "series/year" keys merged so far
-  const idxFlight = {};           // key -> true while its fetch is out
+  const idxFlight = {};           // key -> a promise of whether it came, while its fetch is out
+  let idxGot = null;              // { rows, unlisted } of shards that came and are not in the list yet
   let idxWaiters = [];            // callbacks for the list being whole
   let idxBundleOut = false;
   let idxAllTimer = null;
@@ -49,29 +50,31 @@ import { adoptRow, at } from "./open.js";
     const panel = $("picker-panel");
     if (panel && !panel.classList.contains("hidden")) renderPicker();
   }
+  function idxFlush() {
+    if (!idxGot) return;
+    const { rows, unlisted } = idxGot;
+    idxGot = null;
+    idxMerge(rows, unlisted);
+  }
   // Fetches and merges the shards named (keys: "series/year" strings; all when omitted), then calls cb(true), or
-  // cb(false) if any fetch failed. A shard already in flight is not asked for twice, and cb does not wait for it.
+  // cb(false) if any fetch failed. A shard already in flight is not asked for twice, but cb waits for it.
   export function loadShards(keys, cb) {
     cb = cb || function () {};
     if (listFull()) return cb(true);
     if (!INDEX.idx || !window.ctIdx || !window.fetch) { idxWaiters.push(cb); return undefined; }
     const manifest = idxManifest();
     const want = (keys || Object.keys(manifest)).filter((k) => k in manifest && !idxHave.has(k));
-    if (!want.length) return cb(true);
+    if (!want.length) { idxFlush(); return cb(true); }
     const live = INDEX.idx.live, stat = INDEX.idx.stat, cuts = live.percentileCuts;
-    const rows = [], unlisted = [];
     const take = (key, compact) => {
       idxHave.add(key);
-      window.ctIdx.expandShard(key, compact, stat, cuts).forEach((r) => { (r.unlisted ? unlisted : rows).push(r); });
+      idxGot = idxGot || { rows: [], unlisted: [] };
+      window.ctIdx.expandShard(key, compact, stat, cuts).forEach((r) => { (r.unlisted ? idxGot.unlisted : idxGot.rows).push(r); });
     };
     const json = (name) => fetchWithin(at("puzzles/idx/" + name))
       .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
-    const settle = (ok) => {
-      if (ok) { idxMerge(rows, unlisted); cb(true); return; }
-      // Keep what did arrive.
-      if (rows.length) idxMerge(rows, unlisted);
-      cb(false);
-    };
+    // On a failure too: what did arrive is kept.
+    const settle = (ok) => { idxFlush(); cb(ok); };
     if (want.length > IDX_BUNDLE_MIN && live.bundle) {
       if (idxBundleOut) { idxWaiters.push(cb); return undefined; }
       idxBundleOut = true;
@@ -83,18 +86,12 @@ import { adoptRow, at } from "./open.js";
       }).catch(() => { idxBundleOut = false; settle(false); idxFinish(false); });
       return undefined;
     }
-    let left = want.length, bad = false;
-    want.forEach((key) => {
-      if (idxFlight[key]) { left -= 1; return; }
-      idxFlight[key] = true;
-      json(key.replace("/", "-") + "." + manifest[key] + ".json")
-        .then((c) => { take(key, c); }, () => { bad = true; })
-        .then(() => {
-          delete idxFlight[key];
-          if (--left === 0) settle(!bad);
-        });
-    });
-    if (left === 0) { settle(!bad); }
+    Promise.all(want.map((key) => {
+      idxFlight[key] = idxFlight[key] || json(key.replace("/", "-") + "." + manifest[key] + ".json")
+        .then((c) => { take(key, c); return true; }).catch(() => false)
+        .then((ok) => { delete idxFlight[key]; return ok; });
+      return idxFlight[key];
+    })).then((came) => settle(came.every(Boolean)));
     return undefined;
   }
   // Everything, in a moment: a focus on the search box says a search may be coming, but a series typed first
