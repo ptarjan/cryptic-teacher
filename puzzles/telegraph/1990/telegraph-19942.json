@@ -15,8 +15,61 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-27",
+  "check": "30 entries, 57 crossings, 0 conflicts",
+  "looked": {
+   "4-down": {
+    "answer": "LORDLY",
+    "sure": 93,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "ROBBER",
+    "sure": 92,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "OVERSLEPT",
+    "sure": 99,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "SPACESUIT",
+    "sure": 99,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "ALLOWANCE",
+    "sure": 98,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "PULLINGTOGETHER",
+    "sure": 99,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "GIG",
+    "sure": 99,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "SPAWNS",
+    "sure": 96,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "SETSPEECH",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +82,48 @@
    "clue": {
     "text": "Is leaving town for some large guns",
     "enumeration": "9"
+   },
+   "solution": "ARTILLERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "some large guns",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "leaving",
+       "at": 3,
+       "note": "leaving means going away, so some letters depart from a longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "town",
+       "at": 11,
+       "gives": "ABERTILLERY",
+       "note": "Abertillery is a town in South Wales"
+      },
+      {
+       "words": "Is",
+       "at": 0,
+       "gives": "BE",
+       "note": "'is' is a form of the verb 'be'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is getting out of town in exchange for heavy weapons.",
+     "walkthrough": "Abertillery is a former coal-mining town in Wales. 'Is' stands for its parent verb, 'be', which is a loose equivalence rather than an exact swap.",
+     "definitionFit": "The word is a collective name for heavy cannon and howitzers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leaving"
+    }
    }
   },
   {
@@ -42,6 +137,40 @@
    "clue": {
     "text": "Engineer's turn to withdraw",
     "enumeration": "6"
+   },
+   "solution": "REMOVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "withdraw",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Engineer's",
+       "at": 0,
+       "gives": "RE",
+       "note": "RE is the abbreviation for Royal Engineers, the British Army's engineering corps"
+      },
+      {
+       "words": "turn",
+       "at": 11,
+       "gives": "MOVE",
+       "note": "a move is a player's turn in a game such as chess"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is now the engineer who must pull out.",
+     "definitionFit": "To withdraw something is to take it away."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
    }
   },
   {
@@ -55,6 +184,44 @@
    "clue": {
     "text": "Reported how parents wait for the doctor",
     "enumeration": "6"
+   },
+   "solution": "INTERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the doctor",
+      "at": 30,
+      "note": "a junior doctor training in a hospital, especially in America"
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "INTERN",
+     "indicators": [
+      {
+       "text": "Reported",
+       "at": 0,
+       "note": "reported means spoken or told, so a phrase is taken as it sounds and not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "how parents wait",
+       "at": 9,
+       "gives": "INTURN",
+       "note": "families in a surgery queue are seen in turn, one after another"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An account is given of mothers and fathers sitting in a surgery until they are seen.",
+     "walkthrough": "'Parents' may well be a slip for 'patients', the people who usually queue at a surgery, but the wordplay is the same either way: they are seen one after another.",
+     "definitionFit": "This is a junior medic, newly qualified and training in a hospital."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Reported"
+    }
    }
   },
   {
@@ -68,6 +235,31 @@
    "clue": {
     "text": "Magnificent in an uncommon way?",
     "enumeration": "6"
+   },
+   "solution": "LORDLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Magnificent",
+      "at": 0,
+      "meaning": "grand or splendid, as befits a nobleman"
+     },
+     {
+      "text": "in an uncommon way?",
+      "at": 12,
+      "meaning": "a noble is not a commoner, so 'uncommon' here means like the peerage"
+     }
+    ],
+    "explanation": {
+     "surface": "Something is splendid in a rare and unusual manner.",
+     "walkthrough": "'Uncommon' is not 'rare' here: Britain's nobles are the opposite of commoners, and sit in the other House of Parliament from the Commons.",
+     "definitionFit": "Grand things suit an aristocrat, and an aristocrat's manner is not that of the common people."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "uncommon"
+    }
    }
   },
   {
@@ -81,6 +273,71 @@
    "clue": {
     "text": "Concerning a quiet piece said to be for dividing again",
     "enumeration": "15"
+   },
+   "solution": "REAPPORTIONMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dividing again",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Concerning",
+       "at": 0,
+       "gives": "RE",
+       "note": "re means about or concerning, as at the head of a letter"
+      },
+      {
+       "words": "a",
+       "at": 11,
+       "gives": "A"
+      },
+      {
+       "words": "quiet",
+       "at": 13,
+       "gives": "P",
+       "note": "P is the musical abbreviation for piano, played quietly"
+      },
+      {
+       "words": "piece",
+       "at": 19,
+       "gives": "PORTION",
+       "note": "a portion is a piece or share of something"
+      },
+      {
+       "op": "homophone",
+       "spelt": "MENT",
+       "indicators": [
+        {
+         "text": "said",
+         "at": 25,
+         "note": "said means spoken, so a word is taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to be for",
+         "at": 30,
+         "gives": "MEANT",
+         "note": "if a thing is meant for you, it is intended to be for you"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soft piece of music is reportedly due to be split up once more.",
+     "walkthrough": "'Said to be' reads as one phrase, but it splits: 'said' is a signal and 'to be for' is what is spoken.",
+     "definitionFit": "It is the sharing out of something afresh, such as seats among electoral districts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "said"
+    }
    }
   },
   {
@@ -94,6 +351,78 @@
    "clue": {
     "text": "Bird, decapitated female almost held by male",
     "enumeration": "9"
+   },
+   "solution": "GOOSANDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "held by",
+       "at": 32,
+       "note": "held by means kept in the grasp of something, so one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "male",
+       "at": 40,
+       "gives": "GANDER",
+       "note": "a gander is a male of the farmyard waterfowl"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "almost",
+         "at": 25,
+         "note": "almost means not quite all, so the last letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "decapitated",
+           "at": 6,
+           "note": "decapitated means with the head cut off, so the first letter is lost"
+          }
+         ],
+         "parts": [
+          {
+           "words": "female",
+           "at": 18,
+           "gives": "GOOSE",
+           "note": "a goose, strictly, is the female as opposed to the gander"
+          },
+          {
+           "gives": "G"
+          }
+         ]
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A headless hen bird is nearly in the clutches of a cock.",
+     "walkthrough": "Both the 'male' and the 'female' are of the same kind of bird, which the clue leaves you to guess from 'Bird'.",
+     "definitionFit": "This is a large diving duck with a slender hooked bill."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "female"
+    }
    }
   },
   {
@@ -107,6 +436,41 @@
    "clue": {
     "text": "The barney over a biscuit",
     "enumeration": "9"
+   },
+   "solution": "ABERNETHY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "biscuit",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 11,
+       "note": "over can mean afresh, as in doing a thing over, so the letters are arranged anew"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The barney",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A noisy quarrel has broken out about who gets a cookie.",
+     "walkthrough": "A 'barney' is British slang for a noisy quarrel. The biscuit is a hard one flavoured with caraway seeds.",
+     "definitionFit": "It is a crisp caraway-flavoured type, named after the physician John who is said to have devised it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "over"
+    }
    }
   },
   {
@@ -120,6 +484,71 @@
    "clue": {
     "text": "Both before and after time, you are, so to speak, to be included in the church dignitary's office",
     "enumeration": "9"
+   },
+   "solution": "PRELATURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "church dignitary's office",
+      "at": 72
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Both before",
+       "at": 0,
+       "gives": "PRE",
+       "note": "pre- is a prefix meaning before"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "to be included in",
+         "at": 50,
+         "note": "to be included in means put within, so one piece goes inside the rest"
+        }
+       ],
+       "parts": [
+        {
+         "words": "after time",
+         "at": 16,
+         "gives": "LATE",
+         "note": "late means after the proper time"
+        },
+        {
+         "op": "homophone",
+         "spelt": "UR",
+         "indicators": [
+          {
+           "text": "so to speak",
+           "at": 37,
+           "note": "so to speak means as spoken, so the words become the letters that sound like them"
+          }
+         ],
+         "parts": [
+          {
+           "words": "you are",
+           "at": 28,
+           "note": "said aloud, these two words sound like the names of two letters"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "At all hours, you are to be counted among a bishop's staff.",
+     "walkthrough": "'Both' only introduces the pair 'before' and 'after time'. 'Office' is a position held, not a room.",
+     "definitionFit": "It is the rank or position held by a bishop or other high-ranking cleric."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "office"
+    }
    }
   },
   {
@@ -133,6 +562,35 @@
    "clue": {
     "text": "One who takes things the wrong way",
     "enumeration": "6"
+   },
+   "solution": "ROBBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who takes things the wrong way",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One who takes things the wrong way",
+       "at": 0,
+       "note": "'takes' is meant literally, as carrying off property, and the 'wrong way' is the criminal way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A touchy person is always offended by what others say.",
+     "walkthrough": "To take things the wrong way is normally to be offended by a harmless remark; here the things are possessions.",
+     "definitionFit": "A thief takes other people's goods, which is wrong in law."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "takes"
+    }
    }
   },
   {
@@ -146,6 +604,57 @@
    "clue": {
     "text": "Capital stream diverted near the embankment",
     "enumeration": "9"
+   },
+   "solution": "AMSTERDAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Capital",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "near",
+       "at": 24,
+       "note": "near means close by, so one piece stands right next to another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "diverted",
+         "at": 15,
+         "note": "diverted means sent off its usual course, so the letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "stream",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "the embankment",
+       "at": 29,
+       "gives": "DAM",
+       "note": "a dam is a bank built to hold back water"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A big city has a watercourse rerouted beside its riverbank.",
+     "definitionFit": "It is the capital city of the Netherlands."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Capital"
+    }
    }
   },
   {
@@ -159,6 +668,42 @@
    "clue": {
     "text": "Starry part of a fast rally",
     "enumeration": "6"
+   },
+   "solution": "ASTRAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Starry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "part of",
+       "at": 7,
+       "note": "part of says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fast rally",
+       "at": 17,
+       "gives": "ASTRAL",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A speedy motor race has a section full of celebrities.",
+     "walkthrough": "'Starry' suggests celebrities at a motor race, but it is meant in the sense of the night sky.",
+     "definitionFit": "Both words describe things connected with or resembling the stars, from Latin 'astrum'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Starry"
+    }
    }
   },
   {
@@ -172,6 +717,34 @@
    "clue": {
     "text": "Spent too long in the Land of Nod?",
     "enumeration": "9"
+   },
+   "solution": "OVERSLEPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spent too long in the Land of Nod?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Spent too long in the Land of Nod?",
+       "at": 0,
+       "note": "the Land of Nod is a playful name for slumber, so this person failed to wake on time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller lingered past the proper time in a faraway country.",
+     "walkthrough": "In the Bible, Nod is the land where Cain went to live; the phrase became a nursery name for sleep because of 'nodding off'.",
+     "definitionFit": "Someone who stays in bed dozing past the time to get up has done this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Land"
+    }
    }
   },
   {
@@ -185,6 +758,40 @@
    "clue": {
     "text": "Small creature belonging to the club",
     "enumeration": "6"
+   },
+   "solution": "INSECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Small creature",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "belonging to",
+       "at": 15,
+       "gives": "IN",
+       "note": "if you are in a group, you belong to it"
+      },
+      {
+       "words": "the club",
+       "at": 28,
+       "gives": "SECT",
+       "note": "a sect is a group of people with shared beliefs, so loosely a club"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A little animal is the pet or mascot of a society.",
+     "definitionFit": "A beetle or an ant is a tiny six-legged animal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "club"
+    }
    }
   },
   {
@@ -204,6 +811,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "SPACESUIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is assumed by one who is out of this world",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It is assumed by one who is out of this world",
+       "at": 0,
+       "note": "'assumed' means put on, as clothing is, and 'out of this world' means beyond the Earth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wonderful person takes something for granted.",
+     "walkthrough": "Two phrases are taken literally: to assume a garment is to put it on, and leaving this world is an astronaut's job.",
+     "definitionFit": "An astronaut wears this protective outfit when away from Earth."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "assumed"
+    }
    }
   },
   {
@@ -217,6 +853,30 @@
    "clue": {
     "text": "Ration money granted to meet expenses",
     "enumeration": "9"
+   },
+   "solution": "ALLOWANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ration",
+      "at": 0,
+      "meaning": "a fixed share or amount that someone is permitted"
+     },
+     {
+      "text": "money granted to meet expenses",
+      "at": 7,
+      "meaning": "a regular sum paid to cover costs such as travel or clothing"
+     }
+    ],
+    "explanation": {
+     "surface": "Be sparing with the funds handed out to cover costs.",
+     "walkthrough": "'Ration' looks like an instruction to limit the money, but it is a noun.",
+     "definitionFit": "Both senses are familiar: a permitted quantity, and a sum paid towards someone's costs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ration"
+    }
    }
   },
   {
@@ -230,6 +890,39 @@
    "clue": {
     "text": "One not in agreement suffering from abnormal tiredness",
     "enumeration": "9"
+   },
+   "solution": "DISSENTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One not in agreement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "suffering from abnormal",
+       "at": 21,
+       "note": "abnormal means not in the usual state, so the letters are out of their usual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tiredness",
+       "at": 45
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person who objects is unusually exhausted.",
+     "definitionFit": "This is a person who holds a different opinion, especially from an established church."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "abnormal"
+    }
    }
   },
   {
@@ -243,6 +936,41 @@
    "clue": {
     "text": "Reg unhappy with work unit",
     "enumeration": "3"
+   },
+   "solution": "ERG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "work unit",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "unhappy",
+       "at": 4,
+       "note": "unhappy means troubled or not right, so the letters are disturbed into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Reg",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Reg dislikes the team he has been assigned to at his job.",
+     "walkthrough": "The 'work unit' looks like Reg's department, but it is work in the physicist's sense.",
+     "definitionFit": "In physics this is a small measure of energy or work, one ten-millionth of a joule."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "unit"
+    }
    }
   },
   {
@@ -256,6 +984,58 @@
    "clue": {
     "text": "Encourage guide leader, say, included",
     "enumeration": "3"
+   },
+   "solution": "EGG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Encourage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "included",
+       "at": 29,
+       "note": "included means put within, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "say",
+       "at": 24,
+       "gives": "EG",
+       "note": "e.g. stands for 'for example', which 'say' can also mean"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader",
+         "at": 16,
+         "note": "the leader is the one at the front, so take the first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "guide",
+         "at": 10
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Give support to people, among them the woman in charge of the Guides.",
+     "walkthrough": "The noun looks unlikely for 'Encourage', but the word is a verb here, usually followed by 'on'.",
+     "definitionFit": "As a verb, usually with 'on', it means to urge someone to do something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leader"
+    }
    }
   },
   {
@@ -269,6 +1049,47 @@
    "clue": {
     "text": "Keen without a Biblical king",
     "enumeration": "3"
+   },
+   "solution": "GOG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Biblical king",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 5,
+       "note": "without means lacking, so something is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Keen",
+       "at": 0,
+       "gives": "AGOG",
+       "note": "agog means very eager or excited"
+      },
+      {
+       "words": "a",
+       "at": 13,
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People are eager even though they have no Old Testament monarch.",
+     "walkthrough": "He is usually paired with Magog; in Ezekiel he is the ruler who comes from that land.",
+     "definitionFit": "In the Book of Ezekiel he is the ruler from the land of Magog who attacks Israel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
    }
   },
   {
@@ -288,6 +1109,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PULLINGTOGETHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Working well in the tug-of-war team",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Working well in the tug-of-war team",
+       "at": 0,
+       "note": "this phrase for cooperating is also exactly what a team does with its rope"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A group of rope-heavers is performing effectively at a fair.",
+     "walkthrough": "The everyday expression for cooperation is taken literally: a tug-of-war side succeeds only by heaving on the rope at the same moment.",
+     "definitionFit": "It is an idiom for cooperating, and members of a rope team do it physically."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Working"
+    }
    }
   },
   {
@@ -301,6 +1151,31 @@
    "clue": {
     "text": "Carriage required for a one-night stand",
     "enumeration": "3"
+   },
+   "solution": "GIG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Carriage",
+      "at": 0,
+      "meaning": "a light two-wheeled vehicle drawn by one horse"
+     },
+     {
+      "text": "a one-night stand",
+      "at": 22,
+      "meaning": "a single evening's booking for a band or comedian"
+     }
+    ],
+    "explanation": {
+     "surface": "A coach is needed for a brief romantic encounter.",
+     "walkthrough": "A one-night stand was a touring performer's single-evening engagement before it was a casual affair.",
+     "definitionFit": "Both senses are everyday: a light horse-drawn vehicle, and a musician's booking for one evening."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "stand"
+    }
    }
   },
   {
@@ -314,6 +1189,63 @@
    "clue": {
     "text": "Select large number of stockings with a hole in",
     "enumeration": "6"
+   },
+   "solution": "CHOOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Select",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "large number",
+       "at": 7,
+       "gives": "C",
+       "note": "C is the Roman numeral for 100"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "with",
+         "at": 33,
+         "note": "with means having, so one piece possesses another"
+        },
+        {
+         "text": "in",
+         "at": 45,
+         "note": "in says that a piece sits inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "stockings",
+         "at": 23,
+         "gives": "HOSE",
+         "note": "hose is a word for stockings or tights"
+        },
+        {
+         "words": "a hole",
+         "at": 38,
+         "gives": "O",
+         "note": "the letter O looks like a round hole"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone picks out lots of legwear that is laddered or torn.",
+     "definitionFit": "To select something is to pick it from the options available."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Select"
+    }
    }
   },
   {
@@ -327,6 +1259,48 @@
    "clue": {
     "text": "Sweet little creature going round the bend",
     "enumeration": "6"
+   },
+   "solution": "MOUSSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sweet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "going round",
+       "at": 22,
+       "note": "going round means surrounding, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "little creature",
+       "at": 6,
+       "gives": "MOUSE",
+       "note": "a mouse is a small rodent"
+      },
+      {
+       "words": "the bend",
+       "at": 34,
+       "gives": "S",
+       "note": "an S-bend is a double curve in a road or pipe, so S stands for a bend"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cute small animal is driving round a corner, or driven mad.",
+     "walkthrough": "'Sweet' looks like an adjective for the creature, but it is a noun, the British word for a dessert.",
+     "definitionFit": "It is a light, frothy dessert, often made with chocolate."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sweet"
+    }
    }
   },
   {
@@ -340,6 +1314,40 @@
    "clue": {
     "text": "Really fashionable act",
     "enumeration": "6"
+   },
+   "solution": "INDEED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Really",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "fashionable",
+       "at": 7,
+       "gives": "IN",
+       "note": "in means fashionable or in vogue"
+      },
+      {
+       "words": "act",
+       "at": 19,
+       "gives": "DEED",
+       "note": "a deed is something done, an act"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A variety turn is extremely trendy.",
+     "definitionFit": "Both words are used to stress that something is true, as in 'very good' with extra force."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Really"
+    }
    }
   },
   {
@@ -353,6 +1361,47 @@
    "clue": {
     "text": "Signal when oriental has been accepted by philosopher",
     "enumeration": "6"
+   },
+   "solution": "BEACON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Signal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "has been accepted by",
+       "at": 21,
+       "note": "accepted by means taken in by, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "philosopher",
+       "at": 42,
+       "gives": "BACON",
+       "note": "Francis Bacon was an English philosopher and statesman"
+      },
+      {
+       "words": "oriental",
+       "at": 12,
+       "gives": "E",
+       "note": "oriental means eastern, and E is the abbreviation for east or eastern"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Give a sign once a thinker has welcomed someone from the East.",
+     "definitionFit": "A fire lit on a hilltop was a means of sending a warning or message."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "accepted"
+    }
    }
   },
   {
@@ -366,6 +1415,41 @@
    "clue": {
     "text": "Meet in continental bar",
     "enumeration": "9"
+   },
+   "solution": "ENCOUNTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Meet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in continental",
+       "at": 5,
+       "gives": "EN",
+       "note": "'en' is the French (and Spanish) word for 'in'"
+      },
+      {
+       "words": "bar",
+       "at": 20,
+       "gives": "COUNTER",
+       "note": "a counter is the bar where drinks or food are served"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Friends get together in a European drinking place.",
+     "walkthrough": "'Continental' tells you to translate 'in' into a language of mainland Europe.",
+     "definitionFit": "As a verb it means to come across or run into someone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "continental"
+    }
    }
   },
   {
@@ -379,6 +1463,34 @@
    "clue": {
     "text": "Produces eggs in large numbers",
     "enumeration": "6"
+   },
+   "solution": "SPAWNS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Produces eggs in large numbers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Produces eggs in large numbers",
+       "at": 0,
+       "note": "think of fish and frogs, which lay eggs by the thousand, rather than of hens"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poultry farm is turning out a great many eggs.",
+     "walkthrough": "The picture is of a busy hen or a farm, but the eggs belong to creatures that live in water.",
+     "definitionFit": "Fish, frogs and oysters do this when they release masses of eggs into water."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "eggs"
+    }
    }
   },
   {
@@ -398,6 +1510,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SETSPEECH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What one's prepared to say",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What one's prepared to say",
+       "at": 0,
+       "note": "'prepared' means made ready beforehand, not willing: these are words written in advance"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is guarded about how much they are willing to reveal.",
+     "walkthrough": "'Prepared to say' normally means willing to say; read it as 'has got ready to say'.",
+     "definitionFit": "It is an address composed in advance, as opposed to off-the-cuff remarks."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "prepared"
+    }
    }
   },
   {
@@ -411,6 +1552,44 @@
    "clue": {
     "text": "In church the boy progressed slowly",
     "enumeration": "6"
+   },
+   "solution": "INCHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "progressed slowly",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "In",
+       "at": 0,
+       "gives": "IN"
+      },
+      {
+       "words": "church",
+       "at": 3,
+       "gives": "CH"
+      },
+      {
+       "words": "the boy",
+       "at": 10,
+       "gives": "ED",
+       "note": "Ed is a boy's name, short for Edward"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lad dawdled up the aisle during a service.",
+     "definitionFit": "To move forward a tiny distance at a time is to advance slowly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "church"
+    }
    }
   },
   {
@@ -424,6 +1603,46 @@
    "clue": {
     "text": "Servant to be there with a set of books",
     "enumeration": "9"
+   },
+   "solution": "ATTENDANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Servant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to be there",
+       "at": 8,
+       "gives": "ATTEND",
+       "note": "to attend an event is to be present at it"
+      },
+      {
+       "words": "a",
+       "at": 25,
+       "gives": "A"
+      },
+      {
+       "words": "set of books",
+       "at": 27,
+       "gives": "NT",
+       "note": "NT is the New Testament, a collection of 27 books"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A butler must turn up carrying several volumes.",
+     "walkthrough": "In crosswords a 'set of books' is very often part of the Bible, the OT or the NT.",
+     "definitionFit": "This is a person employed to wait on or look after someone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "books"
+    }
    }
   }
  ]

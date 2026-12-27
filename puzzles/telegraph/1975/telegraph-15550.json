@@ -15,8 +15,86 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-27",
+  "check": "28 entries, 56 crossings, 0 conflicts",
+  "looked": {
+   "3-down": {
+    "answer": "EGGFLIP",
+    "sure": 97,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "HURDLE",
+    "sure": 84,
+    "flag": false
+   },
+   "6-across": {
+    "answer": "SLOPINGGROUND",
+    "sure": 93,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "SCHOOLOFMUSIC",
+    "sure": 99,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "DANCINGMASTER",
+    "sure": 98,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "FIELDING",
+    "sure": 99,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "SOL",
+    "sure": 98,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "BOWOUT",
+    "sure": 98,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "RUN",
+    "sure": 98,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "TERMINAL",
+    "sure": 97,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "SMARTSET",
+    "sure": 97,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "STAIRS",
+    "sure": 97,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "ESCALATE",
+    "sure": 98,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "PAINTS",
+    "sure": 95,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +107,37 @@
    "clue": {
     "text": "A haven of mine at the porcelain exhibition?",
     "enumeration": "8"
+   },
+   "solution": "COALPORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "at the porcelain exhibition?",
+      "at": 16,
+      "note": "names a make that would be on show there, not the event itself"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "COAL PORT",
+     "parts": [
+      {
+       "words": "A haven of mine",
+       "at": 0,
+       "note": "a haven is a harbour, and one belonging to a mine would handle the fuel dug there"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone claims a china show as a favourite private refuge.",
+     "walkthrough": "'Mine' looks like 'belonging to me', but it is a colliery. The make takes its name from a village in Shropshire, an English county.",
+     "definitionFit": "A famous English china made in Shropshire since the 1790s, just what such a show would display."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "mine"
+    }
    }
   },
   {
@@ -42,6 +151,58 @@
    "clue": {
     "text": "It's unusual in collier or clergyman",
     "enumeration": "8"
+   },
+   "solution": "MINISTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "clergyman",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in places one set of letters inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "collier",
+       "at": 16,
+       "gives": "MINER",
+       "note": "a collier is someone who digs coal"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "unusual",
+         "at": 5,
+         "note": "unusual means out of the ordinary, so the usual order of letters is disturbed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "It's",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some trait is rarely found in either a pit worker or a man of the cloth.",
+     "walkthrough": "A collier can also be a coal ship, but here it is the pit worker.",
+     "definitionFit": "A member of the clergy who leads worship, especially in a Protestant church."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "unusual"
+    }
    }
   },
   {
@@ -61,6 +222,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "EGGFLIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stimulating beverage that takes some beating",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Stimulating beverage that takes some beating",
+       "at": 0,
+       "note": "'takes some beating' suggests something hard to better, but here the beating is done with a whisk"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pick-me-up is praised as so good that few others can better it.",
+     "walkthrough": "The drink is a hot or cold mixture of beer or spirits, sugar and a whisked ingredient from the henhouse.",
+     "definitionFit": "An alcoholic drink whose main ingredient has to be whisked before it is served."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "beating"
+    }
    }
   },
   {
@@ -74,6 +264,56 @@
    "clue": {
     "text": "Eager to follow a new trend?",
     "enumeration": "6"
+   },
+   "solution": "ARDENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eager",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to follow",
+       "at": 6,
+       "note": "to follow is to come after, so one part is placed behind another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 16
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "new",
+         "at": 18,
+         "note": "new suggests a fresh arrangement of the letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "trend",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fashion lover is keen to take up the latest craze.",
+     "walkthrough": "The whole clue reads as one description of a fashion follower, but only its first word defines the answer.",
+     "definitionFit": "Both describe someone full of keenness or passion, as an enthusiastic supporter is."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "follow"
+    }
    }
   },
   {
@@ -87,6 +327,35 @@
    "clue": {
     "text": "A race barrier that can soon be removed",
     "enumeration": "6"
+   },
+   "solution": "HURDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A race barrier that can soon be removed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A race barrier that can soon be removed",
+       "at": 0,
+       "note": "'race barrier' suggests discrimination between peoples, but here the race is run on a track"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Discrimination between peoples could quickly be brought to an end.",
+     "walkthrough": "'Race' is the athletics kind, so the barrier is a light frame that is set out for the event and carried off afterwards.",
+     "definitionFit": "A portable frame that runners jump over on the track, easily put up and taken away."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "race"
+    }
    }
   },
   {
@@ -106,6 +375,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SLOPINGGROUND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Basic feature of a split-level housing estate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Basic feature of a split-level housing estate",
+       "at": 0,
+       "note": "'Basic' is meant literally: what lies at the base, underneath homes built on different levels"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An estate agent describes the standard amenity of a modern development.",
+     "walkthrough": "'Basic' looks like 'standard' or 'no-frills', but it points to what is underneath the houses.",
+     "definitionFit": "Split-level homes are built where the land is on a hillside, so a gradient lies beneath them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Basic"
+    }
    }
   },
   {
@@ -129,6 +427,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SCHOOLOFMUSIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A place where students are encouraged to make their own notes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A place where students are encouraged to make their own notes",
+       "at": 0,
+       "note": "'notes' suggests jottings from a lecture, but these are the kind that are played or sung"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A college wants its students to write down lectures for themselves.",
+     "walkthrough": "The notes are sounded, not written in an exercise book.",
+     "definitionFit": "A conservatoire, where the pupils learn to play instruments and sing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "notes"
+    }
    }
   },
   {
@@ -148,6 +475,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "DANCINGMASTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He skilfully shows his pupils what steps they should take",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He skilfully shows his pupils what steps they should take",
+       "at": 0,
+       "note": "'steps they should take' suggests a course of action, but these steps are made with the feet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wise teacher advises his students on what to do next.",
+     "walkthrough": "'Take steps' usually means to act on a problem; here the steps belong to a waltz or a foxtrot.",
+     "definitionFit": "A teacher of the waltz and the like, who demonstrates the footwork to his class."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "steps"
+    }
    }
   },
   {
@@ -161,6 +517,47 @@
    "clue": {
     "text": "Hot food I needed after cold",
     "enumeration": "6"
+   },
+   "solution": "CHILLI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hot food",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 18,
+       "note": "after shows that one part comes behind another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cold",
+       "at": 24,
+       "gives": "CHILL",
+       "note": "a cold sensation or a coldness in the air is a chill"
+      },
+      {
+       "words": "I",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone recovering from a sniffle wanted a warming meal.",
+     "walkthrough": "'Hot' looks like a matter of temperature, but it is the spicy kind; 'cold' is low temperature, not the illness.",
+     "definitionFit": "A fiery pepper, or the spicy dish made with it: hot in taste."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Hot"
+    }
    }
   },
   {
@@ -174,6 +571,31 @@
    "clue": {
     "text": "Great novelist trying to catch his opponents out?",
     "enumeration": "8"
+   },
+   "solution": "FIELDING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Great novelist",
+      "at": 0,
+      "meaning": "Henry, the eighteenth-century author of Tom Jones"
+     },
+     {
+      "text": "trying to catch his opponents out?",
+      "at": 15,
+      "meaning": "in cricket, what the side not batting does: a batsman is out if his hit is caught before it bounces"
+     }
+    ],
+    "explanation": {
+     "surface": "A celebrated author sets traps to expose his rivals' mistakes.",
+     "walkthrough": "'Catch out' suggests exposing a mistake, but this is cricket, where a caught ball dismisses the batsman.",
+     "definitionFit": "Henry wrote Tom Jones; a cricketer in the side that is not batting hopes to take catches."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "catch"
+    }
    }
   },
   {
@@ -187,6 +609,30 @@
    "clue": {
     "text": "Peruvian currency note",
     "enumeration": "3"
+   },
+   "solution": "SOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Peruvian currency",
+      "at": 0,
+      "meaning": "the unit of money used in Peru, named after the sun"
+     },
+     {
+      "text": "note",
+      "at": 18,
+      "meaning": "a note of the musical scale, the fifth in the do-re-mi series, also spelt with an H"
+     }
+    ],
+    "explanation": {
+     "surface": "A piece of paper money comes from Lima.",
+     "walkthrough": "'Currency note' looks like a banknote; split it, and the note belongs to music.",
+     "definitionFit": "Money spent in Lima, and the fifth degree of the tonic sol-fa scale."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
    }
   },
   {
@@ -206,6 +652,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BOWOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gracefully retire from the stage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Gracefully retire from the stage",
+       "at": 0,
+       "note": "'Gracefully' hints at the bend from the waist with which a performer leaves the audience"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ageing actor ends a career with dignity.",
+     "walkthrough": "The phrase now means any dignified withdrawal, but it suits an actor literally.",
+     "definitionFit": "To make a dignified exit, as a performer does after acknowledging the applause."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Gracefully"
+    }
    }
   },
   {
@@ -219,6 +693,39 @@
    "clue": {
     "text": "Undaunted, I printed another version",
     "enumeration": "8"
+   },
+   "solution": "INTREPID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Undaunted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "another version",
+       "at": 21,
+       "note": "another version is a different form of the same thing, so the letters are arranged differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I printed",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Not put off by a setback, the writer brought out a second edition.",
+     "definitionFit": "Both mean fearless, not put off by danger or difficulty."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "version"
+    }
    }
   },
   {
@@ -232,6 +739,30 @@
    "clue": {
     "text": "Manage a baseball circuit?",
     "enumeration": "3"
+   },
+   "solution": "RUN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Manage",
+      "at": 0,
+      "meaning": "to be in charge of, as with a business or a shop"
+     },
+     {
+      "text": "a baseball circuit?",
+      "at": 7,
+      "meaning": "the score made by a player who goes round all the bases and gets home"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is put in charge of a baseball league.",
+     "walkthrough": "'Circuit' suggests a series of venues, but it is one player's trip round the bases.",
+     "definitionFit": "To be in charge of a business, and the point scored by completing a tour of the bases."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "circuit"
+    }
    }
   },
   {
@@ -245,6 +776,41 @@
    "clue": {
     "text": "Small post office with back door for private use",
     "enumeration": "7"
+   },
+   "solution": "POSTERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "door for private use",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Small post office",
+       "at": 0,
+       "gives": "PO",
+       "note": "PO is the abbreviation for post office, 'small' showing that it is shortened"
+      },
+      {
+       "words": "back",
+       "at": 23,
+       "gives": "STERN",
+       "note": "the stern is the back part of a ship"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tiny village mail counter has a rear entrance kept for the staff.",
+     "walkthrough": "'Back door' looks like one phrase, but the two words separate: 'back' belongs to the wordplay and 'door' to the definition.",
+     "definitionFit": "A small side or rear entrance, especially to a castle, used for coming and going unseen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Small"
+    }
    }
   },
   {
@@ -258,6 +824,40 @@
    "clue": {
     "text": "What one must do to live in the Atlantic",
     "enumeration": "3"
+   },
+   "solution": "EAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What one must do to live",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 25,
+       "note": "in shows that the word sits within the letters of the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Atlantic",
+       "at": 28
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks how to survive in the middle of an ocean.",
+     "walkthrough": "The surface suggests swimming, but the necessity applies on dry land as well.",
+     "definitionFit": "Taking in food is necessary for anyone to stay alive."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "live"
+    }
    }
   },
   {
@@ -271,6 +871,39 @@
    "clue": {
     "text": "A freckle that's disturbing to Nigel",
     "enumeration": "7"
+   },
+   "solution": "LENTIGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A freckle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disturbing",
+       "at": 17,
+       "note": "disturbing something upsets its order, so the letters are moved about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to Nigel",
+       "at": 28
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nigel is worried by a mark on his skin.",
+     "definitionFit": "The medical word for a small brown spot on the skin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "disturbing"
+    }
    }
   },
   {
@@ -284,6 +917,67 @@
    "clue": {
     "text": "Former MP surrounded by jumble-sale patterns",
     "enumeration": "8"
+   },
+   "solution": "EXAMPLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "patterns",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Former",
+       "at": 0,
+       "gives": "EX",
+       "note": "ex- means former, as in ex-husband"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "surrounded by",
+         "at": 10,
+         "note": "surrounded by means that other letters go on both sides"
+        }
+       ],
+       "parts": [
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "jumble",
+           "at": 24,
+           "note": "a jumble is a muddle, so the letters are mixed up"
+          }
+         ],
+         "parts": [
+          {
+           "words": "sale",
+           "at": 31
+          }
+         ]
+        },
+        {
+         "words": "MP",
+         "at": 7
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A retired politician stands among dress designs at a charity event.",
+     "walkthrough": "A jumble sale is the British name for a sale of second-hand goods; here its two halves do separate jobs. MP is used as printed.",
+     "definitionFit": "A pattern can be a model or specimen, something for others to copy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "jumble"
+    }
    }
   },
   {
@@ -297,6 +991,35 @@
    "clue": {
     "text": "The end of a live wire?",
     "enumeration": "8"
+   },
+   "solution": "TERMINAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The end of a live wire?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The end of a live wire?",
+       "at": 0,
+       "note": "'live wire' suggests an energetic person, but here it is a cable carrying current"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lively, energetic person meets their death.",
+     "walkthrough": "The surface suggests somebody's death; the wire is electrical, and its end is where it is connected.",
+     "definitionFit": "The point where an electric cable is connected to a battery or a circuit."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "live"
+    }
    }
   },
   {
@@ -310,6 +1033,40 @@
    "clue": {
     "text": "The godlessness of Hamites",
     "enumeration": "7"
+   },
+   "solution": "ATHEISM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The godlessness",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 16,
+       "note": "of can mean made from, so the letters are used as material for something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hamites",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The descendants of one of Noah's sons are accused of having no faith.",
+     "walkthrough": "'Of' is a very light signal, in the sense 'made from'. The Hamites were said to descend from Ham, a son of Noah.",
+     "definitionFit": "The belief that there is no deity."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "of"
+    }
    }
   },
   {
@@ -329,6 +1086,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SMARTSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quick-witted members of high society?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Quick-witted members of high society?",
+       "at": 0,
+       "note": "one word for quick-witted also means fashionable, and it is joined to a word for a social circle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some aristocrats turn out to be rather clever.",
+     "walkthrough": "The first word of the answer can mean clever or elegant. The usual phrase means the elegant kind, and the clue plays on the clever one.",
+     "definitionFit": "The fashionable, wealthy people of society, here taken as if they were the clever ones."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Quick-witted"
+    }
    }
   },
   {
@@ -342,6 +1128,48 @@
    "clue": {
     "text": "Countries in which Engineers are on charity hand-outs",
     "enumeration": "6"
+   },
+   "solution": "REALMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Countries",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "are on",
+       "at": 29,
+       "note": "are on shows that one part sits next to the other, on top of it in a down answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Engineers",
+       "at": 19,
+       "gives": "RE",
+       "note": "RE is the abbreviation for the Royal Engineers, a corps of the British Army"
+      },
+      {
+       "words": "charity hand-outs",
+       "at": 36,
+       "gives": "ALMS",
+       "note": "alms are money or food given to the poor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In some nations, trained professionals have to live on donations.",
+     "walkthrough": "The engineers are soldiers: the Royal Engineers of the British Army.",
+     "definitionFit": "Kingdoms, the lands ruled by a king or queen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Engineers"
+    }
    }
   },
   {
@@ -355,6 +1183,35 @@
    "clue": {
     "text": "Steps inside a building",
     "enumeration": "6"
+   },
+   "solution": "STAIRS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Steps inside a building",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Steps inside a building",
+       "at": 0,
+       "note": "'Steps' could be footsteps heard indoors, but these are the ones that are climbed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody walks into a house.",
+     "walkthrough": "'Steps inside' can be read as 'enters', but 'Steps' is a plural noun.",
+     "definitionFit": "A flight that leads from one floor to another indoors."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Steps"
+    }
    }
   },
   {
@@ -368,6 +1225,46 @@
    "clue": {
     "text": "Girl embraced by an aviator",
     "enumeration": "6"
+   },
+   "solution": "AIRMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "aviator",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "embraced by",
+       "at": 5,
+       "note": "embraced by means held within the arms of something, so other letters go on both sides"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an",
+       "at": 17
+      },
+      {
+       "words": "Girl",
+       "at": 0,
+       "gives": "IRMA",
+       "note": "Irma is a girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman is hugged by a pilot.",
+     "walkthrough": "'An aviator' looks like one phrase, but 'an' supplies letters and only the last word is the definition.",
+     "definitionFit": "A man who flies, a pilot or a member of a flight crew."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "embraced"
+    }
    }
   },
   {
@@ -381,6 +1278,40 @@
    "clue": {
     "text": "The part that is farthest from the middle",
     "enumeration": "3"
+   },
+   "solution": "HEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The part that is farthest",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 26,
+       "note": "from shows that the letters are taken out of the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the middle",
+       "at": 31
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone points to the outer edge of an area.",
+     "walkthrough": "The whole clue also describes the answer: on a skirt or a cloth, it is the part farthest from the middle.",
+     "definitionFit": "The edge of a garment or cloth, its outermost part."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "from"
+    }
    }
   },
   {
@@ -394,6 +1325,34 @@
    "clue": {
     "text": "Step up the military involvement, maybe",
     "enumeration": "8"
+   },
+   "solution": "ESCALATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Step up the military involvement, maybe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Step up the military involvement, maybe",
+       "at": 0,
+       "note": "'Step up' means to increase, with a hint of the moving staircase whose name is related"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A government thinks about sending more troops to a war.",
+     "walkthrough": "The word was much used of the Vietnam War. 'Step up' also suggests climbing, the idea the word comes from.",
+     "definitionFit": "To increase in intensity, as a war does when more troops are sent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Step"
+    }
    }
   },
   {
@@ -407,6 +1366,35 @@
    "clue": {
     "text": "Colourful applications",
     "enumeration": "6"
+   },
+   "solution": "PAINTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Colourful applications",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Colourful applications",
+       "at": 0,
+       "note": "'applications' suggests letters asking for a job, but these are things applied with a brush"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some job-seekers send in very lively letters.",
+     "walkthrough": "An application can be something put on a surface, such as a coat on a wall.",
+     "definitionFit": "Coloured substances that are applied to walls or canvas."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "applications"
+    }
    }
   },
   {
@@ -426,6 +1414,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "COMPRESSEDAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a motor-driver?",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "cut down",
+       "at": 7,
+       "gives": "COMPRESSED",
+       "note": "a text that has been cut down has been squeezed into less space"
+      },
+      {
+       "words": "song",
+       "at": 2,
+       "gives": "AIR",
+       "note": "an air is a tune or song"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shortened tune is provided for somebody at the wheel.",
+     "walkthrough": "'Motor-driver' looks like a person at the wheel, but it is what drives a motor, such as the one in a pneumatic drill.",
+     "definitionFit": "Gas under pressure provides the power for pneumatic engines and tools."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "motor-driver"
+    }
    }
   }
  ]
