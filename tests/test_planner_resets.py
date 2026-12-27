@@ -14,6 +14,7 @@ import awake
 import batch_hold
 import footprint
 import mem_gate
+import burn_pace
 import prereset_plan as pp
 import weekly_usage
 
@@ -302,12 +303,12 @@ def renewal_self_test():
                        ((renews, until, morning), None)]:      # renewed: the next is a window away
         if wrong(pp.renewal_aim(*args) != want):
             fail(f"renewal_aim{args} = {pp.renewal_aim(*args)} (want {want})")
-    allowed, pp.MANUAL_RESETS = pp.MANUAL_RESETS, pp.MANUAL_RESERVE
+    allowed, burn_pace.MANUAL_RESETS = pp.MANUAL_RESETS, pp.MANUAL_RESERVE
     try:
         if wrong(pp.renewal_aim(now, until, morning) is not None):
             fail("renewal_aim counts on a reset that would be kept in reserve")
     finally:
-        pp.MANUAL_RESETS = allowed
+        burn_pace.MANUAL_RESETS = allowed
     # width() end to end on 12-21's numbers: 19%, 0.43 points a run-hour, 2.2 an hour elsewhere,
     # none left. 80 points less 20 h of the others' spend is 4 runs; to the natural reset, 0.
     stand_ins = {
@@ -315,7 +316,7 @@ def renewal_self_test():
     planner = {"cpu_load": lambda _state: None, "bridge_spend": lambda *_a: pp.Spend(meter["short"], meter["mean"], 0.43, True, False),
                "_read": lambda path, real=pp._read: "" if str(path) == str(weekly_usage.SAMPLE_CSV_PATH) else real(path)}
     meter = {}
-    saved = {k: getattr(weekly_usage, k) for k in stand_ins}, {k: vars(pp)[k] for k in planner}
+    saved = {k: getattr(weekly_usage, k) for k in stand_ins}, {k: vars(burn_pace)[k] for k in planner}
     env = {k: os.environ.get(k) for k in ("CT_MAIN_CHECKOUT", "RESET_ANCHOR", "OWNER_AWAY", "CT_PRERESET_PAUSE")}
     clock, load, hours = time.time, awake.load, footprint.closed
     with tempfile.TemporaryDirectory() as tmp:
@@ -324,7 +325,7 @@ def renewal_self_test():
         pp.anchor_path().write_text(json.dumps({"left": 0, "at": renews - 5 * 86400}))
         for k, v in stand_ins.items():
             setattr(weekly_usage, k, v)
-        vars(pp).update(planner)
+        vars(burn_pace).update(planner)
         awake.load = lambda *_a, **_k: morning
         try:
             for at, pct, (short, mean), away, need, words in [
@@ -370,7 +371,7 @@ def renewal_self_test():
             time.time, awake.load, footprint.closed = clock, load, hours
             for k, v in saved[0].items():
                 setattr(weekly_usage, k, v)
-            vars(pp).update(saved[1])
+            vars(burn_pace).update(saved[1])
             for k, v in env.items():
                 if v is None:
                     os.environ.pop(k, None)

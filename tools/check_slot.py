@@ -67,7 +67,7 @@ def slots(limit):
 
 
 def reserve_kb():
-    """Memory the burn's width leaves for the checks (prereset_plan.mem_cap)."""
+    """Memory the burn's width leaves for the checks (burn_pace.mem_cap)."""
     return slots(limit_kb()) * CHECK_KB
 
 
