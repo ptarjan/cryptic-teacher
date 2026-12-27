@@ -13,7 +13,9 @@ a grant names clues by number and its record has none, so it is read once its so
 (tools/puzzle_worker.sh worker_file_unread). Exits 1 when a reading could not be had; the
 puzzle then waits for the next run. It exits 75 when the model call itself failed (out of time, a
 spent window): that is no verdict on the puzzle. Until a reading is had, no hint run is started on a
-due puzzle, at home or in the cloud (due(); tools/cloud_burn.py home_only).
+due puzzle, at home or in the cloud (due()). A cloud batch makes a first reading itself, by this same command before
+the puzzle's hint run (tools/cloud_run.sh), and home files it as it lands the hints (tools/cloud_burn.py
+file_readings). A second reading, asked for by a run that withdrew, is home's alone (asked below, ask_path()).
 
     python3 tools/read_preamble.py --missing tools/_withdrawn_ID.grant --why "..." ID
 
@@ -76,6 +78,13 @@ The run said: {why}
 """
 
 
+def refused(puzzle):
+    """What is wrong with a fresh reading, `puzzle` with its `preambleGrants` just read: [] when it may be filed. One
+    made in a cloud batch is asked the same as it lands (tools/cloud_burn.py file_readings)."""
+    return ([p for p in puzzle_schema.validate(puzzle) if "preambleGrants" in p]
+            or preamble_grants.problems(puzzle) + preamble_grants.devilry_problems(puzzle))
+
+
 def ask(puzzle, read, hint=""):
     """The grants `read` (prompt -> reply object) finds in `puzzle`'s preamble, checked."""
     clues = "\n".join(f"{entry_id(e)}: {printed(e['clue'])}{' = ' + e['solution'] if e.get('solution') else ''}"
@@ -86,7 +95,7 @@ def ask(puzzle, read, hint=""):
     for _ in range(2):
         grants = read(prompt + ("\nYour last reply was refused:\n" + "\n".join(wrong) if wrong else "")).get("grants")
         new = puzzle_schema.order({**puzzle, "preambleGrants": grants})
-        wrong = [p for p in puzzle_schema.validate(new) if "preambleGrants" in p] or preamble_grants.problems(new) + preamble_grants.devilry_problems(new)
+        wrong = refused(new)
         if not wrong:
             return new
     raise ValueError("; ".join(wrong))

@@ -5,7 +5,9 @@
 #   - hints that would replace a good one, or that spell another word than the published answer, are not written;
 #   - a correction of a misread clue goes through its own checks again, and lands with its hint;
 #   - a puzzle with nothing due is left alone;
-#   - a bag's bad puzzle costs that puzzle only.
+#   - a bag's bad puzzle costs that puzzle only;
+#   - a preamble's reading made there is filed through the checks of one made here, before the hints; one the puzzle has
+#     already stands, and no hint run can write one.
 #
 #     python3 tests/test_cloud_hints.py
 import copy
@@ -191,6 +193,39 @@ class Hints(unittest.TestCase):
         self.assertIn(f"[{IDS[1]}] the cloud's hints were not written", said)
         self.assertTrue(self.hints(IDS[0])[a])
         self.assertIsNone(self.hints(IDS[1])[b])
+
+    def test_a_reading_is_filed_through_its_checks_and_one_on_file_stands(self):
+        pid, (due, hint) = IDS[0], self.clues(IDS[0])[0]
+        says = "In some clues the definition is missing."
+        good = [{"grants": ["noDefinition"], "words": "the definition is missing"}]
+        folder = self.repo.parent / "read"
+
+        def readings(grants, held=None):
+            unread = {**self.without(pid, due), "preamble": says, **({} if held is None else {"preambleGrants": held})}
+            self.commit({pid: unread})
+            shutil.rmtree(folder, ignore_errors=True)
+            (folder / "grants").mkdir(parents=True)
+            (folder / "grants" / f"{pid}.json").write_text(json.dumps(grants))
+            got = subprocess.run([sys.executable, "tools/cloud_burn.py", "readings", str(folder), *IDS], cwd=self.repo,
+                                 capture_output=True, text=True, check=False, timeout=300,
+                                 env={**os.environ, "CT_CLOUD_DIR": str(self.repo.parent / "cloud")})
+            now = json.loads((self.repo / self.rel[pid]).read_text())
+            self.assertEqual({k: v for k, v in now.items() if k != "preambleGrants"} if got.stdout.strip() else now,
+                             {k: v for k, v in unread.items() if k != "preambleGrants"} if got.stdout.strip() else unread)
+            return got.returncode, got.stdout.split(), now.get("preambleGrants"), got.stderr
+        self.commit({IDS[1]: self.whole[IDS[1]]})
+        self.assertEqual(readings(good)[:3], (0, [pid], good))
+        self.assertEqual(readings([])[:3], (0, [pid], []))
+        self.assertEqual(readings(good, held=[])[:3], (0, [], []))   # what master has stands
+        for bad in ([{**good[0], "words": "words it never prints"}], [{**good[0], "clues": ["99-across"]}],
+                    [{"grants": ["anything"], "words": "the definition is missing"}], {"grants": good}):
+            rc, ids, now, said = readings(bad)
+            self.assertEqual((rc, ids, now), (1, [], None), said)
+            self.assertIn(f"read_preamble: {pid}: the cloud's reading of its preamble is refused", said)
+        # The hints that come with it cannot touch it.
+        readings(good, held=[])
+        self.land({pid: {due: hint, "preambleGrants": good}}, "hint")
+        self.assertEqual(json.loads((self.repo / self.rel[pid]).read_text())["preambleGrants"], [])
 
     def test_a_correction_goes_through_its_own_checks(self):
         pid, (due, hint) = IDS[0], self.clues(IDS[0])[0]
