@@ -47,6 +47,16 @@ def page_of(puzzle, readings):
     return near[0] if len(near) == 1 else None
 
 
+def in_turn(printed, clue, light, out):
+    """Whether `light` numbers `clue` between its neighbours in the book's `printed` list that `out` has laid: a page's
+    19 read as a 9 leaves a bare 9 far from the clue's place (No 3132)."""
+    direction, number = order(light)
+    at = next(i for i, c in enumerate(printed) if c is clue)
+    laid_at = [(i, order(k)[1]) for k, c in out.items() if order(k)[0] == direction
+               for i, p in enumerate(printed) if p is c]
+    return all((n < number) if i < at else (n > number) for i, n in laid_at)
+
+
 def laid(puzzle, reading):
     """({light id: book clue}, [what stops the list being laid]) of the book's `puzzle` on the page's lights.
 
@@ -74,7 +84,7 @@ def laid(puzzle, reading):
         count = clue_text.count_total(clue.get("enumeration"))
         bare = [k for k, c in page.items() if k.endswith(f"-{d}") and k not in out and not letters(c.get("text"))
                 and clue_text.count_total(c.get("enumeration")) in (None, 0, count)]
-        if len(bare) == 1 and sum(e == d for e, _ in loose) == 1:
+        if len(bare) == 1 and sum(e == d for e, _ in loose) == 1 and in_turn(puzzle[d], clue, bare[0], out):
             out[bare[0]] = clue
         else:
             faults.append(f"no light for {clue['clue'][:30]!r}")

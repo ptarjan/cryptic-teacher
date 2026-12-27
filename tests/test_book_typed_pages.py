@@ -32,6 +32,8 @@ check("a clue with no number takes the page's light for its words", "4", got["2-
 check("the one left takes the light the page numbers and could not read", "Vessel seen in the bath", got["1-down"]["clue"])
 wrong = {**book, "down": [clue(None, "Vessel seen in the bath", "9"), book["down"][1]]}
 check("not where the counts differ", 1, len(bt.laid(wrong, page)[1]))
+late = {**book, "down": [book["down"][1], book["down"][0]]}
+check("not where the light is out of the list's order", 1, len(bt.laid(late, page)[1]))
 moved = {**book, "across": [clue("4", WORDS[0], "4"), *book["across"][1:]]}
 check("a number that is another clue's on the page is a fault", True, "4-across is the page's 1-across" in bt.laid(moved, page)[1])
 check("the lines are a reader's", ["A 1 " + WORDS[0] + " (4)", "A 2 " + WORDS[1] + " (5)"], list(bt.typed_lines(got))[:2])
