@@ -13,6 +13,7 @@ media disk. The nightly count (progress_counts.json) resets the piles' sizes; ti
 
   commits      a puzzle added (its pile shrinks, "answers" or "hints" grows), answered, or hinted
   FETCHED      tools/gale_fetch.py's downloads; DOCS, its lookups
+  EDITIONS     the pages laid out from archive.org (tools/fetch_nation_scans.py, fetch_archive_org_editions.py)
   FT_ATTEMPTS  tools/ft_pdf_puzzles.py's reads (a line carries no time: the file's is taken)
   BOOK_PAGES   tools/acquire_book.py's pages that print a held puzzle; BOOK_READS, committed after each book
   NOTES        `note` and `wait` lines, from a tool or a worker whose work leaves no other record
@@ -54,6 +55,7 @@ PILES = Path(os.environ.get("COVERAGE_STATE", HOME / ".cache" / "coverage_ledger
 FETCHED = HOME / ".cache" / "gale_inbox" / "fetched.json"
 DOCS = HOME / ".cache" / "gale_inbox" / "docs.json"
 FT_ATTEMPTS = HOME / ".cryptic-teacher" / "media-manifest" / "ft-pdf-attempts.jsonl"
+EDITIONS = FT_ATTEMPTS.with_name("archiveorg-editions.jsonl")
 BOOK_PAGES = FT_ATTEMPTS.with_name("book-reprints.jsonl")
 BOOK_READS = "tools/data/book_reads.json"
 MASTER = "refs/remotes/origin/master"
@@ -83,6 +85,9 @@ KINDS = {"inda-prize": "indysunday", "mephisto": "mephisto", "jumbo": "timesjumb
 #: The desktop reader's names of papers, where they are not the series'.
 FEED_PAPERS = {"ft": "ftcryptic", "guardian": "cryptic", "sunday-times": "sundaytimes", "sunday-telegraph": "sundaytel",
                "independent-on-sunday": "beelzebub", "times-jumbo": "timesjumbo"}
+#: How an archive.org edition's item starts, for each paper laid out from there.
+ITEMS = {"NationScans": "nation", "FinancialTimes": "ftcryptic", "TheGuardian": "cryptic", "per_times": "times", "NewsUK": "times",
+         "TheDailyTelegraph": "telegraph", "SundayTelegraph": "sundaytel"}
 FETCH_PAPERS = {p for pair in GALE.values() for p in pair if p} | set(KINDS.values())
 #: Where a puzzle the nightly map does not name is taken from: the unread pages, else the largest of these piles.
 FETCH = ("download", "unlisted", "wrong-page")
@@ -176,6 +181,17 @@ def gale_events(marks, kinds):
             kind = kinds.pop(str(row.get("_key")).upper(), None)
             out.append({"at": epoch(val["at"]), "paper": gale_paper(val.get("prod"), val.get("date"), kind),
                         "key": val.get("date"), "action": "download"})
+    return out
+
+
+def edition_events(marks):
+    """The pages laid out from archive.org."""
+    out = []
+    for row in new_lines(EDITIONS, marks):
+        item, _, day = str(row.get("edition")).partition("/")
+        paper = next((p for start, p in ITEMS.items() if item.startswith(start)), None)
+        if paper and epoch(row.get("at")):
+            out.append({"at": row["at"], "paper": paper, "key": day[:10], "action": "download"})
     return out
 
 
@@ -366,8 +382,12 @@ def record(state, where, ev):
         papers[s] = max(papers.get(s, 0), at)
     if action == "queue":
         for key in READ:
-            if f"{s}/{key}" in piles:
-                piles[f"{s}/{key}"]["until"] = ev.get("until")
+            pile = piles.get(f"{s}/{key}")
+            if pile is None or not ev.get("until"):
+                continue
+            # The queue gives a new start each time it slips: the first one given since the pile was worked on stands.
+            if pile.get("given", 0) <= last_touch(pile) or ev["until"] < pile["until"]:
+                pile.update(until=ev["until"], given=at)
         return
     if action == "wait":
         piles.setdefault(f"{s}/{ev['pile']}", {"n": 0}).update(until=epoch(ev.get("until")), why=ev.get("why"), noted=at)
@@ -377,11 +397,12 @@ def record(state, where, ev):
     if not pile:
         return
     row = piles.setdefault(f"{s}/{pile}", {"n": 0})
-    # With no map of the paper there is no telling apart the piles one worker takes: it worked on each.
+    row["work"] = max(row.get("work", 0), at)
+    # With no map of the paper there is no telling apart the piles one worker takes: none of them is idle.
     guess = () if known or ev.get("pile") or action == "filed" else FETCH if action in ("lookup", "download") else READ
-    for key in {pile, *guess}:
-        if key == pile or f"{s}/{key}" in piles:
-            piles[f"{s}/{key}"]["work"] = max(piles[f"{s}/{key}"].get("work", 0), at)
+    for key in guess:
+        if f"{s}/{key}" in piles:
+            piles[f"{s}/{key}"]["maybe"] = max(piles[f"{s}/{key}"].get("maybe", 0), at)
     if ev.get("noted"):
         row["noted"] = at
     to = next_pile(ev, pile)
@@ -407,8 +428,8 @@ def update(state, now):
     where = index(state)
     new = git("rev-parse", MASTER).decode().strip()
     old = state.get("commit") or git("rev-list", "-1", f"--before={int(now - FIRST_AGE)}", new).decode().strip()
-    events = [*gale_events(marks, state.setdefault("kinds", {})), *ft_events(marks), *book_events(marks), *noted_events(marks),
-              *feed_events(marks), *(commit_events(old, new) if old != new else ())]
+    events = [*gale_events(marks, state.setdefault("kinds", {})), *edition_events(marks), *ft_events(marks), *book_events(marks),
+              *noted_events(marks), *feed_events(marks), *(commit_events(old, new) if old != new else ())]
     state["commit"] = new
     for ev in sorted(events, key=lambda e: e["at"]):
         record(state, where, ev)
@@ -441,7 +462,7 @@ def last_word(state):
 def recorded(state, name, now):
     """Whether a record of the work on this pile reaches here, so that silence means nobody is at it."""
     s, key = name.split("/", 1)
-    if key not in READ and worker(name) or name in ("ftcryptic/own-page", "book/book") or state["piles"][name].get("noted"):
+    if key not in READ and worker(name) or name in ("ftcryptic/own-page", "book/book", "nation/download") or state["piles"][name].get("noted"):
         return True
     return key in READ and s in state.get("feed_papers", {}) and now - last_word(state) < FEED_STALE
 
@@ -451,7 +472,7 @@ def last_done(pile):
 
 
 def last_touch(pile):
-    return max(pile.get("work", 0), last_done(pile))
+    return max(pile.get("work", 0), pile.get("maybe", 0), last_done(pile))
 
 
 def statuses(state, now):

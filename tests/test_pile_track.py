@@ -6,6 +6,7 @@ import tempfile
 from pathlib import Path
 
 import _path  # puts tools/ on sys.path
+import coverage_plans
 import pile_track as pt
 
 assert _path
@@ -42,6 +43,10 @@ with tempfile.TemporaryDirectory() as d:
                                   for k in ("A1", "B2")))
     assert [(e["paper"], e["action"]) for e in pt.gale_events({}, {})] == [
         ("indysunday", "lookup"), ("telegraph", "lookup"), ("indysunday", "download"), ("beelzebub", "download")]
+    # A page laid out from archive.org names its paper by its item.
+    pt.EDITIONS = Path(d) / "editions"
+    pt.EDITIONS.write_text("".join(json.dumps({"edition": e, "at": T}) + "\n" for e in ("NationScans1950/1950-02-04", "Other1/x")))
+    assert pt.edition_events({}) == [{"at": T, "paper": "nation", "key": "1950-02-04", "action": "download"}]
     # The desktop's days: every file is read on from where it was, and its queue says what waits.
     pt.FEED = Path(d) / "feed"
     assert pt.feed_events({}) == []
@@ -85,6 +90,15 @@ state = fresh(ftcryptic__own_page=16, nation__form=3, times__read=0)
 pt.record(state, {}, {"at": T, "paper": "ftcryptic", "pile": "own-page", "action": "wait", "until": T + 90 * MIN, "why": "x"})
 assert not heard(state, T + 80 * MIN)
 assert len(heard(state, T + 91 * MIN)) == 1
+# A start time that slips holds a pile only until the first one given; work done sets it free to be given anew.
+state = fresh(times__reread=8)
+for at, until in ((0, 120), (50, 600), (100, 700), (121, 900)):
+    pt.record(state, {}, {"at": T + at * MIN, "paper": "times", "action": "queue", "until": T + until * MIN, "feed": True})
+assert pt.statuses(state, T + 119 * MIN) == {"times/reread": "wait"}
+assert pt.statuses(state, T + 122 * MIN) == {"times/reread": "idle"}
+pt.record(state, {}, {"at": T + 122 * MIN, "paper": "times", "key": 3, "action": "read", "feed": True})
+pt.record(state, {}, {"at": T + 123 * MIN, "paper": "times", "action": "queue", "until": T + 900 * MIN, "feed": True})
+assert pt.statuses(state, T + 300 * MIN) == {"times/reread": "wait"}
 # The fetcher takes one paper at a time: the others wait their turn, for three hours.
 state = fresh(telegraph__unlisted=5, indysunday__download=9)
 state["piles"]["indysunday/download"]["work"] = T + 100 * MIN
@@ -92,10 +106,11 @@ assert pt.statuses(state, T + 120 * MIN) == {"telegraph/unlisted": "turn", "indy
 assert not heard(state, T + 120 * MIN)
 state["piles"]["indysunday/download"]["work"] = T + 181 * MIN
 assert "telegraph unlisted" in heard(state, T + 182 * MIN)[0][1]
-# With no nightly map, a fetch is work on each of its paper's fetched piles, and one off the largest.
+# With no nightly map a fetch may be any of its paper's fetched piles': none is idle, and the page is told of the likeliest.
 state = fresh(telegraph__unlisted=5, telegraph__download=2)
 pt.record(state, {}, {"at": T + 9, "paper": "telegraph", "key": "1958-06-28", "action": "download"})
-assert [state["piles"][f"telegraph/{k}"]["work"] for k in ("unlisted", "download")] == [T + 9] * 2
+assert [pt.last_touch(state["piles"][f"telegraph/{k}"]) for k in ("unlisted", "download")] == [T + 9] * 2
+assert [state["piles"][f"telegraph/{k}"]["work"] for k in ("unlisted", "download")] == [T + 9, T]
 assert [state["piles"][f"telegraph/{k}"]["n"] for k in ("unlisted", "download")] == [4, 2]
 # A long list names its smaller piles without a line each.
 many = heard({**fresh(), "piles": {f"{s}/unlisted": {"n": i + 1} for i, s in enumerate(sorted(pt.FETCH_PAPERS))}
@@ -118,7 +133,7 @@ for at in (85, 140, 146):
     pt.record(state, {}, {"at": T + at * MIN, "paper": "times", "action": "queue", "until": None, "feed": True})
 assert pt.statuses(state, T + 90 * MIN) == {"times/reread": "dark"}
 assert pt.statuses(state, T + 146 * MIN) == {"times/reread": "idle"}
-assert [r for r, _ in heard(state, T + 146 * MIN)] == [pt.SCANS]
+assert [r for r, _ in heard(state, T + 146 * MIN)] == [coverage_plans.SCANS]
 
 # What the page gets holds times and sizes only.
 state = fresh(ftcryptic__own_page=16)
