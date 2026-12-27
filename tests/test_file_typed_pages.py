@@ -532,3 +532,35 @@ if __name__ == "__main__":
         if name.startswith("test_"):
             fn()
     print(json.dumps("ok"))
+
+
+def test_a_label_s_tails_are_accounted_for_where_each_is_a_light_and_the_count_is_theirs():
+    cells = {"20-down": 2, "44-down": 2, "27-down": 2}
+    clues = {"20-down": ("(20, 44, 27) On a helter-skelter", "6")}
+    laid = typed.listener_reading({"clues": {"27-down": {"text": ""}}}, clues, set(), cells)["clues"]
+    assert laid["20-down"]["group"] == ["20-down", "44-down", "27-down"]
+    assert laid["44-down"] == laid["27-down"] == {"text": "See 20D.", "ours": True}
+    for count in ("8", None):  # a count that is not the group's cells, or none: the tails are left
+        assert set(typed.listener_reading({"clues": {}}, {"20-down": (clues["20-down"][0], count)}, set(), cells)["clues"]) == {"20-down"}
+    lacks = {k: v for k, v in cells.items() if k != "27-down"}  # a number that is no light
+    assert set(typed.listener_reading({"clues": {}}, clues, set(), lacks)["clues"]) == {"20-down"}
+
+
+def test_a_label_s_bare_number_with_a_light_each_way_is_the_one_with_no_clue():
+    cells = {"16-across": 6, "18-across": 4, "18-down": 4}
+    clues = {"16-across": ("(16, 18) Not to be confused", "10"), "18-down": ("Its own", "4")}
+    assert typed.listener_reading({"clues": {}}, clues, set(), cells)["clues"]["18-across"] == {"text": "See 16A.", "ours": True}
+    del clues["18-down"]  # either could be meant
+    assert set(typed.listener_reading({"clues": {}}, clues, set(), cells)["clues"]) == {"16-across"}
+
+
+def test_a_linked_tail_without_text_points_at_its_head():
+    cells = {"9-across": 3, "12-down": 4}
+    own = {"9-across": {"text": "Two lights", "group": ["9-across", "12-down"]}, "12-down": {"text": ""}}
+    got = typed.listener_reading({"clues": own}, {"9-across": ("Two lights.", None)}, set(), cells)["clues"]
+    assert got["12-down"] == {"text": "See 9A.", "ours": True}
+    # our pointer stands as read; other words of ours on the tail are no pointer's to write over
+    clues = {"9-across": ("(9, 12) Two lights", "7")}
+    for mine, want in (("See 9", "See 9"), ("Two lights", "See 9A."), ("Another clue", None)):
+        laid = typed.listener_reading({"clues": {"12-down": {"text": mine}}}, clues, set(), cells)["clues"]
+        assert (laid.get("12-down") or {}).get("text") == want

@@ -867,9 +867,10 @@ def preamble_of(own, notes):
     return own, "the preamble is not filed: its readings differ, one alone, or it holds the prize notice" if not own else None
 
 
-def listener_reading(reading, clues, alike):
+def listener_reading(reading, clues, alike, cells=None):
     """Our stored `reading` with the typed clues for its own. A linked clue ("9,12") is typed under its first number: where our
-    reading of the same words names the group, it keeps it, and a "See 9" of ours stands on a tail the readers typed none for."""
+    reading of the same words names the group, it keeps it, and a "See 9" of ours stands on a tail the readers typed none for.
+    With `cells` ({light id: cells} of the grid) the tails a typed label names are laid too (label_tails)."""
     laid, own = {}, reading["clues"]
     for light, (text, count) in clues.items():
         mine = own.get(light) or {}
@@ -877,7 +878,7 @@ def listener_reading(reading, clues, alike):
         if numbers and numbers == [int(t.split("-")[0]) for t in mine.get("group") or ()] and same_words(mine.get("text"), rest):
             text = rest
         laid[light] = {"text": text, "enumeration": count}
-        if numbers and count and not mine.get("group"):  # a label both readers typed, where ours names no group
+        if numbers and count and not (mine.get("group") and same_words(mine.get("text"), text)):  # the typed label's group
             tails = [k for k in labelled(light, clues[light][0]) if k != light]
             laid[light].update(text=rest, group=[light, *tails])
         if light in alike and (odd := held_copies.odd_alike(text)):
@@ -887,7 +888,54 @@ def listener_reading(reading, clues, alike):
             for tail in mine["group"][1:]:
                 if tail not in clues and re.match(r"see\b", (own.get(tail) or {}).get("text") or "", re.IGNORECASE):
                     laid[tail] = {**own[tail], "ours": True}  # ours, not a typed clue
+    if cells:
+        label_tails(laid, own, clues, cells)
     return {**{k: v for k, v in reading.items() if k not in ("alternatives", "preamble")}, "clues": laid}
+
+
+def resolved_tails(head, clues, cells):
+    """[light id] the lights the LABEL of `head`'s typed clue (`clues` {light: (text, count)}) names after it, each one
+    light of `cells`, or None: with no label, or a number that is no light or could be either of two. A lettered number
+    says its direction ("R": the head's). A bare one with a light each way is the one the list types no clue for."""
+    text = clues[head][0]
+    if not labelled(head, text):
+        return None
+    out = []
+    for number, letter in re.findall(r"(\d+)([ADUBR]?)", LABEL.match(text).group(1))[1:]:
+        ways = [LETTERED.get(letter, head.split("-")[1])] if letter else ["across", "down"]
+        got = [k for way in ways if (k := f"{int(number)}-{way}") in cells and k != head]
+        if len(got) > 1:
+            got = [k for k in got if not (t := clues.get(k, ("",))[0].strip()) or POINTER.fullmatch(t)]
+        if len(got) != 1 or got[0] in out:
+            return None
+        out.append(got[0])
+    return out
+
+
+def label_tails(laid, own, clues, cells):
+    """Account in `laid` for the tails of linked clues. A typed label's lights are the clue's group where each is a light
+    of the grid and the printed count is the cells of them all; with no count, only the group listener_reading laid on
+    our reading's word stands. A tail neither the readers nor our reading (`own`) has words for is "See 9A.", its head's;
+    ours where we read that pointer. A tail two clues name, or one our reading has other words on, is left."""
+    groups = {}
+    for head, (text, count) in clues.items():
+        tails = resolved_tails(head, clues, cells) if head in cells and count else None
+        if tails and sum(cells[k] for k in (head, *tails)) == sum(map(int, re.findall(r"\d+", count))):
+            laid[head].update(text=unlabelled(head, text)[0], group=[head, *tails])
+            groups[head] = tails
+        elif (group := laid[head].get("group")) and group == (own.get(head) or {}).get("group"):
+            groups[head] = group[1:]
+    named = collections.Counter(tail for tails in groups.values() for tail in tails)
+    for head, tails in groups.items():
+        number, way = head.split("-")
+        for tail in tails:
+            if tail in laid or named[tail] > 1 or tail not in cells:
+                continue
+            mine = ((own.get(tail) or {}).get("text") or "").strip()
+            if (m := POINTER.fullmatch(mine)) and m.group(1) == number:
+                laid[tail] = {"text": mine, "ours": True}
+            elif not mine or m or same_words(mine, laid[head]["text"]):
+                laid[tail] = {"text": f"See {number}{way[0].upper()}.", "ours": True}
 
 
 #: A clue that is nothing but a pointer to another: "See 33", "(R). See 9U.", "See 6".
@@ -1422,7 +1470,9 @@ def main(argv=None):
         notes = {n: note_of(d / f"{stem_of[pid]}.note.txt") for n, d in pages[pid].items()}
         said = {n: v["preamble"] for n, v in notes.items() if v.get("preamble")}
         typed = {n: g for n, d in pages[pid].items() if (g := barred_rows(d / f"{stem_of[pid]}.grid"))}
-        laid = listener_reading(reading, clues, alike)
+        shapes = [lengths_of(g["fit"]["rows"]) for gs in grids for g in gs if g["fit"] and g["fit"].get("rows")]
+        cells = dict(set.intersection(*(set(s.items()) for s in shapes))) if shapes else {}  # what every grid agrees on
+        laid = listener_reading(reading, clues, alike, cells)
         told = told_of.get(pid) or {}
         for group in told.get("groups") or ():  # the lead light alone carries it; a tail keeps its "See N"
             if group[0] in laid["clues"]:
