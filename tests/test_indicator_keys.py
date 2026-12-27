@@ -35,6 +35,7 @@ check("hyphens key as blogs key them",
 
 # /indicators/ links each pair to one clue: ours over a blog's, exact over contained.
 import build_seo_pages as b
+import page_learn
 import page_lexicon
 page_lexicon.indicator_lexicon = lambda: LEX
 def linked(*entries):
@@ -58,7 +59,7 @@ check("an exact phrase outranks one containing the key",
 # only the head: "of" (1 clue) never sits beside "variety" (9).
 import re
 M = lambda t: re.match(r"<!-- indicators: (\w+) -->", f"<!-- indicators: {t} -->")
-page_lexicon.LEARN_INLINE = 2
+page_learn.LEARN_INLINE = 2
 plain = lambda h: re.sub(r"<[^>]+>|&nbsp;", " ", h).split()
 line = b.learn_indicators(M("anagram"))
 check("an inline list is the head, ranked, with counts",

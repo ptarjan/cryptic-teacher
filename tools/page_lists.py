@@ -9,7 +9,7 @@ import build_abbreviations  # one glossary, rendered into every page that shows 
 import clue_types  # the one list of clue types, their labels and blurbs
 import series as series_meta  # what each series IS; see tools/series.py
 import site_words
-from page_html import BASE, FOOTER, ROOT, breadcrumb_ld, esc, head, ld, masthead, site_url, solve_url
+from page_html import BASE, ROOT, esc, site_url, solve_url, static_page
 from page_rows import datestr, display_number, kind, named, number_day, papers, position, row_date
 from page_badges import BADGE_KEY, diff_badge, difficulty_strip, joy_badge, series_badge
 from page_redirects import bare_head
@@ -174,8 +174,6 @@ def hub_page(idx):
                "name": title, "url": canonical, "description": desc}
 
     body = [
-        masthead(crumbs),
-        '<main class="static-main">',
         "<h1>Cryptic crossword answers and explanations</h1>",
         f"<p>All {n_all:,} puzzles on this site, sorted by paper and year. Pick a year to see "
         "its puzzles.</p>",
@@ -185,10 +183,8 @@ def hub_page(idx):
         "by band, and the line marks its middle puzzle. "
         f'New to cryptic crosswords? <a href="{BASE}/learn/">Start with how the clues work</a>.</p>',
         *sections,
-        "</main>",
     ]
-    return head(title, desc, canonical, ld(list_ld) + ld(breadcrumb_ld(crumbs))) \
-        + "\n".join(body) + "\n" + FOOTER
+    return static_page(title, desc, canonical, crumbs, list_ld, body)
 
 
 def hub_link():
@@ -259,8 +255,6 @@ def listing_page(series, year, ps, prev_year, next_year):
     list_ld = {"@context": "https://schema.org", "@type": "CollectionPage",
                "name": title, "url": canonical, "description": desc}
     body = [
-        masthead(crumbs),
-        '<main class="static-main">',
         f"<h1>{esc(label)}</h1>",
         series_blurb(series, ps),
         difficulty_strip(label, ps),
@@ -268,10 +262,8 @@ def listing_page(series, year, ps, prev_year, next_year):
         f'<p class="muted small-note">{BADGE_KEY}</p>',
         f'<ul class="s-index">{"".join(hub_row(p) for p in ps)}</ul>',
         *([f'<nav class="s-pager">{" ".join(nav)}</nav>'] if nav else []),
-        "</main>",
     ]
-    return head(title, desc, canonical, ld(list_ld) + ld(breadcrumb_ld(crumbs))) \
-        + "\n".join(body) + "\n" + FOOTER
+    return static_page(title, desc, canonical, crumbs, list_ld, body)
 
 
 RECENT = 20
@@ -302,7 +294,7 @@ def series_page(series, years, today):
     links = year_links(series, years)
     blurb = series_blurb(series, every)
     heading = name if series_meta.is_book(series) else f"{name} crossword answers"
-    body = [masthead(crumbs), '<main class="static-main">', f"<h1>{esc(heading)}</h1>"]
+    body = [f"<h1>{esc(heading)}</h1>"]
     if latest:
         day = series_meta.puzzle_day(latest)
         ended = series_meta.is_ended(series)
@@ -337,11 +329,10 @@ def series_page(series, years, today):
                 else f"{name} crosswords") + ", by year, with the answer to every clue."
         body += [blurb, difficulty_strip(name, every)]
     body += ["<h2>Every year</h2>", f'<p class="s-years">{links}</p>',
-             f'<p>{hub_link()}.</p>', "</main>"]
+             f'<p>{hub_link()}.</p>']
     list_ld = {"@context": "https://schema.org", "@type": "CollectionPage",
                "name": title, "url": canonical, "description": desc}
-    return head(title, desc, canonical, ld(list_ld) + ld(breadcrumb_ld(crumbs))) \
-        + "\n".join(body) + "\n" + FOOTER
+    return static_page(title, desc, canonical, crumbs, list_ld, body)
 
 
 def series_pages(idx, today=None):
@@ -378,8 +369,7 @@ def showcase_page(secs, meta):
             "longest answers, the hardest and the oldest puzzles.")
     canonical = f"{BASE}/showcase/"
     crumbs = [("Cryptic Teacher", "/"), ("Unusual puzzles", "")]
-    body = [masthead(crumbs), '<main class="static-main">',
-            "<h1>Unusual puzzles</h1>",
+    body = ["<h1>Unusual puzzles</h1>",
             "<p>Most cryptic crosswords follow the same pattern. These break it, or set "
             "a record. Each one opens ready to solve, with hints one step at a time.</p>",
             '<p class="s-years">' + build_abbreviations.LIST_SEP.join(
@@ -393,11 +383,10 @@ def showcase_page(secs, meta):
                  + "".join(hub_row(meta[f["id"]], note) for f, note in cards)
                  + "</ul>" + more + "</section>"]
     body += [f'<p class="s-cta"><a class="cta" href="{BASE}/puzzles/">All puzzles, by paper '
-             "and year &rarr;</a></p>", "</main>"]
+             "and year &rarr;</a></p>"]
     list_ld = {"@context": "https://schema.org", "@type": "CollectionPage",
                "name": title, "url": canonical, "description": desc}
-    return head(title, desc, canonical, ld(list_ld) + ld(breadcrumb_ld(crumbs))) \
-        + "\n".join(body) + "\n" + FOOTER
+    return static_page(title, desc, canonical, crumbs, list_ld, body)
 
 
 def showcase_list_pages(secs, meta):
@@ -411,14 +400,12 @@ def showcase_list_pages(secs, meta):
         canonical = f"{BASE}/showcase/{slug}/"
         crumbs = [("Cryptic Teacher", "/"), ("Unusual puzzles", "/showcase/"),
                   (heading, "")]
-        body = [masthead(crumbs), '<main class="static-main">',
-                f"<h1>{esc(heading)}</h1>", f"<p>{esc(blurb)}</p>",
+        body = [f"<h1>{esc(heading)}</h1>", f"<p>{esc(blurb)}</p>",
                 '<ul class="s-index">'
                 + "".join(hub_row(meta[f["id"]], note) for f, note in cards) + "</ul>",
                 f'<p class="s-cta"><a class="cta" href="{BASE}/showcase/">More unusual '
-                "puzzles &rarr;</a></p>", "</main>"]
+                "puzzles &rarr;</a></p>"]
         list_ld = {"@context": "https://schema.org", "@type": "CollectionPage",
                    "name": title, "url": canonical, "description": blurb}
         yield (ROOT / "showcase" / slug / "index.html",
-               head(title, blurb, canonical, ld(list_ld) + ld(breadcrumb_ld(crumbs)))
-               + "\n".join(body) + "\n" + FOOTER)
+               static_page(title, blurb, canonical, crumbs, list_ld, body))
