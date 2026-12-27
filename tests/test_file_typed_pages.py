@@ -25,7 +25,7 @@ def test_two_like_readings_stand_and_a_stop_is_no_difference():
 
 
 def test_a_word_or_count_that_differs_is_held_unless_ours_is_one_of_them():
-    for other in (("An ice day", "4"), ("A nice day", "5"), ("A n{?}ce day", "4"), None):
+    for other in (("An ice day", "4"), ("A nice day", "5"), ("A n{?}ce day", "4"), ("A n[?]ce day", "4"), None):
         second = {k: v for k, v in {**LIST, "2-down": other}.items() if v}
         clues, _, _, lines = settled(LIST, second)
         assert "2-down" not in clues and len(lines) == 1 and "A nice day" in lines[0], other

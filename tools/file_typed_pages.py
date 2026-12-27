@@ -72,7 +72,7 @@ import json_merge
 import source_rows
 
 #: What a reader leaves for what it cannot make out.
-UNREAD = re.compile(r"[{}]")
+UNREAD = re.compile(r"[{}]|\[\?\]")
 
 
 # ------------------------------------------------------------ what the readers typed
