@@ -19,7 +19,7 @@ import {
 
   // Where the definition sits, and so where the wordplay starts, as the end of a sentence. A bare full stop when
   // the definition has no span in the clue (a blog underline that is not a literal substring).
-  function defPlace(clue, def, links) {
+  function defPlace(clue, def) {
     const c = String(clue || "");
     const i = def && def.text && def.at >= 0 ? cpToIdx(c, def.at) : -1;
     if (i < 0 || c.slice(i, i + def.text.length) !== def.text) return ".";
@@ -28,21 +28,8 @@ import {
       const t = s.trim().replace(/^[,;:.—–-]+|[,;:—–-]+$/g, "").trim();
       return /[a-z0-9]/i.test(t) ? t : "";
     };
-    const apos = (s) => s.replace(/[‘’]/g, "'").toLowerCase();
-    const lws = (links || []).map((w) => apos(String(w || "").trim())).filter(Boolean);
-    const unlink = (s, atStart) => {
-      for (const w of lws) {
-        const k = apos(s);
-        // Whole words only, so "for" never eats the front of "forest".
-        if (atStart && k.startsWith(w) && !/[a-z0-9]/i.test(k.charAt(w.length)) && trim(s.slice(w.length)))
-          return trim(s.slice(w.length));
-        if (!atStart && k.endsWith(w) && !/[a-z0-9]/i.test(k.charAt(k.length - w.length - 1)) && trim(s.slice(0, -w.length)))
-          return trim(s.slice(0, -w.length));
-      }
-      return s;
-    };
-    const before = unlink(trim(c.slice(0, i)), false);
-    const after = unlink(trim(c.slice(i + def.text.length).replace(/\s*\([^)]*\)\s*$/, "")), true);
+    const before = trim(c.slice(0, i));
+    const after = trim(c.slice(i + def.text.length).replace(/\s*\([^)]*\)\s*$/, ""));
     if (!before && !after) return " — which is the whole clue, and that is what makes this one unusual.";
     // The clue is on screen just above, so the wordplay is named by where it sits, never quoted.
     if (!before) return ", so the clue opens with it and the rest is wordplay.";
@@ -203,7 +190,7 @@ import {
       return `<p>There's no separate wordplay here: <mark class="def">${escClue(defs[0].text)}</mark>
           is a whole-clue description of the answer.</p>`;
     } else {
-      return `<p>The definition is <mark class="def">${escClue(defs[0].text)}</mark>${defPlace(clue, defs[0], ann.linkWords)}</p>`;
+      return `<p>The definition is <mark class="def">${escClue(defs[0].text)}</mark>${defPlace(clue, defs[0])}</p>`;
     }
   }
 
