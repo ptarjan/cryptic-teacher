@@ -404,7 +404,9 @@ def block_out2():
 
 def block_combo():
     from datetime import datetime, timezone
+    import integrity_dates
     import puzzle_integrity as pi
+    import series as series_meta
 
     today = datetime.now(timezone.utc).date()
 
@@ -433,6 +435,9 @@ def block_combo():
             pi.check_grid(puzzle, flags)
             pi.check_numbering(puzzle, flags)
             pi.check_cross(puzzle, checkable, flags)
+            day = integrity_dates.date_of(puzzle)
+            if day:
+                flags += integrity_dates.weekday_flags(*series_meta.parse_id(puzzle["id"]), day, puzzle["id"])
         return len(flags)
 
     orig_pw = dict(pi.PUBLISHED_WRONG)
