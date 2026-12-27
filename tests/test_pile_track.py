@@ -213,6 +213,9 @@ assert pt.statuses(state, T + 70 * MIN)["ftcryptic/hints"] == "wait"
 # A reason says itself how many it is of, where its writer counted them.
 pt.record(state, {}, {"at": T, "paper": "nation", "pile": "hints", "action": "wait", "until": T + 9000 * MIN, "why": "x", "of": 3})
 assert pt.statuses(state, T + 70 * MIN)["nation/hints"] == "idle"
+# A hand count puts a size right until the next count: it stays among the moves that count is put under.
+pt.record(state, {}, {"at": T + MIN, "paper": "nation", "pile": "hints", "action": "checked", "found": "x", "size": 4})
+assert state["piles"]["nation/hints"]["n"] == 4 and state["piles"]["nation/hints"]["sized"] == 4 and state["moves"][-1][1] == "nation/hints"
 # One given before the first count has no size to judge by.
 state = fresh(azed__hints=0)
 pt.record(state, {}, {"at": T, "paper": "azed", "pile": "hints", "action": "wait", "until": T + 9000 * MIN, "why": "x"})

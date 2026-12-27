@@ -91,6 +91,7 @@ from pathlib import Path
 # The shared count grammar (tools/enumeration.py); not `enumeration`, which
 # is a clue record's field name throughout this file.
 import enumeration as enumerations
+import book_mends
 import book_text
 import clue_text
 import ocr_clues
@@ -387,7 +388,7 @@ def tidy_leaf(leaf: str) -> str:
 
 def load_leaves(path: Path) -> list[str]:
     text = path.read_text(encoding="utf-8", errors="replace")
-    return text.split(FORM_FEED)
+    return book_mends.apply(path.stem, text).split(FORM_FEED)
 
 
 class NoPuzzleRegion(ValueError):

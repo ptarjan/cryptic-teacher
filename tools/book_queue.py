@@ -21,7 +21,7 @@ stale pin cannot re-borrow a read book.
 RE-READS. A reader change (parser, light spec, grid search, filing) can turn a
 book's unfiled leaves into puzzles, so every book is re-read by the reader in
 force: a book is DUE when tools/data/book_reads.json has no read of it at or
-after REREAD_BEFORE. Set REREAD_BEFORE to the time the reader change lands
+after REREAD_BEFORE, or since its own newest hand mend (tools/book_mends.py). Set REREAD_BEFORE to the time the reader change lands
 (UTC, to the second): a reader that changes twice in a day must not count the
 morning's reads as its own.
 A due book whose text is in TEXT_DIR is re-read from that text with no loan
@@ -41,6 +41,7 @@ import pathlib
 import re
 import sys
 
+import book_mends
 import downloads
 import media_manifest
 from json_merge import dump_lines
@@ -169,7 +170,7 @@ def due(identifier):
     """True when the reader in force has not read identifier yet."""
     if out_of_scope(identifier):
         return False
-    return (reads().get(identifier) or {}).get("on", "") < REREAD_BEFORE
+    return (reads().get(identifier) or {}).get("on", "") < max(REREAD_BEFORE, book_mends.since(identifier))
 
 
 def queue():

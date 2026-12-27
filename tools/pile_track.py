@@ -5,7 +5,7 @@ hour in which nothing was, or after three in which nobody checked why it waits.
     python3 tools/pile_track.py tick [--alarm] [--publish]   # the cryptic-pile-track plugin, every five minutes
     python3 tools/pile_track.py show                         # every pile as the state has it, and what would alarm
     python3 tools/pile_track.py note azed copy [--action read|refused|ruled_out] [--key 1763]
-    python3 tools/pile_track.py wait azed copy --until 2026-12-27T09:00 --why "reader fix is being tested" [--of 57]
+    python3 tools/pile_track.py wait azed copy --until 2026-12-27T09:00 --why "reader fix is being tested" [--of 57] [--size 57]
     python3 tools/pile_track.py checked azed copy [PAPER PILE ...] --found "what was looked at"
 
 A tick reads only what was added since the last one: new lines of the logs below, from the byte it stopped at, and the
@@ -427,6 +427,9 @@ def record(state, where, ev):
                 pile.pop("why", None)  # an ended `wait`'s reason is not this start's
                 pile.pop("found", None)
         return
+    if action in ("wait", "checked") and ev.get("size") is not None:  # counted by hand, until the next count
+        name = f"{s}/{ev['pile']}"
+        resize(state, name, ev["size"] - piles.get(name, {}).get("n", 0), at)
     if action == "wait":
         row = piles.setdefault(f"{s}/{ev['pile']}", {"n": 0})
         row.update(until=epoch(ev.get("until")), why=ev.get("why"), noted=at, checked=at, estimated=False, sized=ev.get("of") or row["n"])
@@ -764,12 +767,14 @@ def main(argv=None):
             p.add_argument("--until", required=True, help="ISO time")
             p.add_argument("--why", required=True)
             p.add_argument("--of", type=int, help="how many puzzles the reason is of (default: the pile's size)")
+            p.add_argument("--size", type=int, help="how many the pile holds, counted now: shown until the next count")
         else:
             p.add_argument("--action", default="read", choices=("read", "refused", "ruled_out"))
             p.add_argument("--key", help="print date or number")
     p = sub.add_parser("checked")
     p.add_argument("piles", nargs="+", metavar="PAPER PILE")
     p.add_argument("--found", required=True, help="what was looked at")
+    p.add_argument("--size", type=int, help="how many the pile holds, counted now: shown until the next count (one pile)")
     args = ap.parse_args(argv)
     if args.cmd == "tick":
         tick(args.alarm, args.publish)
@@ -782,13 +787,15 @@ def main(argv=None):
                 ap.error("name each pile as PAPER PILE, as `show` prints them")
             if not args.found.strip():
                 ap.error("--found is empty")
-            action, more = "checked", {"found": args.found}
+            if args.size is not None and len(named) > 1:
+                ap.error("--size is one pile's")
+            action, more = "checked", {"found": args.found, "size": args.size}
         else:
             named = [(args.paper, args.pile)]
             if args.cmd == "wait" and not epoch(args.until):
                 ap.error("--until is not an ISO time")
             action = args.action if args.cmd == "note" else "wait"
-            more = {"key": args.key} if args.cmd == "note" else {"until": args.until, "why": args.why, "of": args.of}
+            more = {"key": args.key} if args.cmd == "note" else {"until": args.until, "why": args.why, "of": args.of, "size": args.size}
         if not all(pile_notes.add(s, k, action, **more) for s, k in named):
             print(f"nothing recorded: no pile tracker store here ({pile_notes.STORE}); run it on the home server "
                   "or ask #cryptic-crosswords to", file=sys.stderr)
