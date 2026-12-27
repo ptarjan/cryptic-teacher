@@ -648,6 +648,11 @@ def _reconstruct_there(data, spec, **kw):
     return reconstruct_grid.reconstruct([tuple(t) for t in spec], **kw), b""
 
 
+def _twins_there(data, spec, **kw):
+    import twin_search
+    return twin_search.reconstruct([tuple(t) for t in spec], **kw), b""
+
+
 def _pdf_pages_there(data):
     import fetch_archive_org_editions
     return fetch_archive_org_editions.pdf_pages(data)
@@ -656,7 +661,7 @@ def _pdf_pages_there(data):
 #: What call() may run there: name -> f(payload bytes, *args, **kwargs)
 #: giving (a JSON-able result, bytes sent back after it), or "module.f",
 #: imported there when it runs: a module the page build need not import.
-CALLS = {"reconstruct": _reconstruct_there, "pdf_pages": _pdf_pages_there, "scan": _scan_there,
+CALLS = {"reconstruct": _reconstruct_there, "twins": _twins_there, "pdf_pages": _pdf_pages_there, "scan": _scan_there,
          "listener_read": "gale_listener.read_there", "listener_grids": "file_gale_listener.grids_there",
          "gale_layout": "gale_inbox.layout_there", "solution_answers": "trove_solution_ocr.answers_there",
          "solution_fits": "trove_solution_ocr.fits_there", "clue_vote": "file_trove_puzzles.vote_there"}
@@ -1641,15 +1646,14 @@ def call(name, *args, data=b"", **kwargs):
 RECONSTRUCT_CACHE = Path(os.path.expanduser("~/.cache/archive_org_crops")) / "reconstruct"
 
 
-def _reconstruct_path(spec, kwargs):
-    """The cache file of the search `spec`, `kwargs` ask, or None when it is not kept: a solver that
-    is not reconstruct_grid's own (a test's stand-in), or inputs JSON cannot spell."""
-    import reconstruct_grid
-    if getattr(reconstruct_grid.reconstruct, "__module__", "") != "reconstruct_grid":
+def _reconstruct_path(spec, kwargs, *modules):
+    """The cache file of the search `spec`, `kwargs` ask of the first of `modules`, whose code is all of theirs, or None
+    when it is not kept: a solver that is not that module's own (a test's stand-in), or inputs JSON cannot spell."""
+    if getattr(modules[0].reconstruct, "__module__", "") != modules[0].__name__:
         return None
     try:
         asked = json.dumps([[list(t) for t in spec], sorted(kwargs.items())], sort_keys=True)
-        code = hashlib.sha1(Path(reconstruct_grid.__file__).read_bytes()).hexdigest()
+        code = hashlib.sha1(b"".join(Path(m.__file__).read_bytes() for m in modules)).hexdigest()
     except (TypeError, ValueError, OSError):
         return None
     return RECONSTRUCT_CACHE / f"{hashlib.sha1((code + asked).encode()).hexdigest()}.json"
@@ -1660,17 +1664,29 @@ def reconstruct(spec, **kwargs):
     call() can: the same search, the same grids. Kept on disk (RECONSTRUCT_CACHE) by its inputs: the
     search is a count of nodes, not of seconds, so the same inputs give the same grids."""
     import reconstruct_grid
-    path = _reconstruct_path(spec, kwargs)
+    return _search_kept("reconstruct", spec, kwargs, reconstruct_grid)
+
+
+def twin_reconstruct(spec, **kwargs):
+    """reconstruct(), by twin_search: a symmetric grid's search in fewer nodes."""
+    import reconstruct_grid
+    import twin_search
+    return _search_kept("twins", spec, kwargs, twin_search, reconstruct_grid)
+
+
+def _search_kept(name, spec, kwargs, *modules):
+    """The search CALLS[name] runs, there or here (modules[0].reconstruct), kept by its inputs and `modules`' code."""
+    path = _reconstruct_path(spec, kwargs, *modules)
     try:
         kept = json.loads(path.read_text()) if path else None
     except (OSError, ValueError):
         kept = None
     if isinstance(kept, list) and len(kept) == 2:
         return [tuple(g) for g in kept[0]], kept[1]
-    got = call("reconstruct", [list(t) for t in spec], **kwargs)
+    got = call(name, [list(t) for t in spec], **kwargs)
     if got is None:
         with local_slot():
-            found, info = reconstruct_grid.reconstruct(spec, **kwargs)
+            found, info = modules[0].reconstruct(spec, **kwargs)
     else:
         found, info = got[0]
     found = [tuple(g) for g in found]

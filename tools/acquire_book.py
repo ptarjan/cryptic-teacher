@@ -85,7 +85,8 @@ import pile_notes
 from light_spec import build_spec, coverage
 from parse_penguin_book import (
     NoPuzzleRegion, build_quality_report, parse_book)
-from reconstruct_grid import conventions_broken, reconstruct
+from reconstruct_grid import conventions_broken
+from twin_search import reconstruct
 import clues_only
 from series import BOOK_SERIES, book_number, puzzle_id
 from clues_only import entries_from_grid
@@ -219,8 +220,7 @@ def _reconstruct_one(job):
         signal.alarm(WALL_SECONDS)
     try:
         found, info = reconstruct(triples, cols=15, rows=15, limit=SOLUTION_LIMIT,
-                                  symmetry=True, max_nodes=NODE_BUDGET,
-                                  fallback=False)
+                                  max_nodes=NODE_BUDGET)
     except _Timeout:
         timed_out = True
     except Exception as err:
