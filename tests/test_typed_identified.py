@@ -30,3 +30,10 @@ def test_a_number_two_pages_take():
     ids, held = ftyped.identified(["times-1938-09-02", "times-1938-09-03"],
                                   {"times-1938-09-02": "2664", "times-1938-09-03": "2664"}, {}, none)
     assert not ids and set(held) == {"times-1938-09-02", "times-1938-09-03"}
+
+
+def test_unjudged_pages():
+    assert ftyped.unjudged("A/1", {"refused": "crashed: x", "cause": "crashed"}, "", {"number": 1})
+    assert ftyped.unjudged("A/1", {"number": 1}, "", None)
+    assert not ftyped.unjudged("A/1", {"refused": "out of date order", "cause": "number-date-mismatch"}, "", None)
+    assert not ftyped.unjudged("A/1", {"number": 1}, "", {"number": 1})

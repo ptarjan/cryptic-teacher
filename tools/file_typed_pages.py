@@ -494,6 +494,11 @@ def clues_refused(verdict):
     return True
 
 
+def unjudged(edition, verdict, read_at, hit):
+    """Whether a ledger_pages entry holds no judgement of the page's number and day to build a copy on."""
+    return verdict.get("cause") == "crashed" or hit is None and clues_refused(verdict)
+
+
 def ledger_pages(fa, pids):
     """{puzzle id: {edition: (edition, verdict, readAt, title hit)}} of the pages whose last full read in the archive
     ledgers names one of `pids`, refused or not."""
@@ -956,8 +961,8 @@ def main(argv=None):
             _, why = typed_grid(fa.trove_solution_ocr.puzzle_grid(copy_), grids)
         else:
             known = ledger_of.get(pid) or {}
-            # A read that crashed judged nothing of the page: its number and day are checked afresh
-            if len(known) == 1 and next(iter(known.values()))[1].get("cause") == "crashed":
+            # A read that crashed, or a verdict with no title of the scan's, judged nothing of the page's number: checked afresh
+            if len(known) == 1 and unjudged(*next(iter(known.values()))):
                 edition = next(iter(known))
                 on = str(fa.edition_date(fa.CACHE / edition))
                 known, why = dated_pages(fa, day_rows(fa, [on]), series, on, number, edition)
