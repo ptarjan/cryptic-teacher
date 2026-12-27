@@ -1422,7 +1422,8 @@ def cmd_collect(a):
         counts[outcome.split(":")[0]] = counts.get(outcome.split(":")[0], 0) + 1
         if not outcome.startswith("later") and not (a.compare or pending.get("compare")):
             write_atomic(done, json.dumps({"outcome": outcome, "at": time.time(), "sha1": header["sha1"]}).encode())
-            laptop_hold.release([f"{pending['kind']}|{pending['paper']}|{pending['rel']}"])
+            # "also_release": other holds taken for this request (the never-read page a scan was packed for).
+            laptop_hold.release([f"{pending['kind']}|{pending['paper']}|{pending['rel']}", *(pending.get("also_release") or [])])
     print("collect: " + ", ".join(f"{n} {k}" for k, n in sorted(counts.items())) if counts else "collect: nothing new")
     return 0
 
