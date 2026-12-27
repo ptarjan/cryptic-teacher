@@ -35,7 +35,7 @@ assert(registry["hint-rungs"].children.filter((c) => /rung-point/.test(c.classNa
 // somewhere else on the page is worse than no hole.
 {
   // The real node, not the shim's view of it: layout() must land on the element the app measures.
-  const pointed = [...registry["hint-track"].children, ...registry["hint-next"].children]
+  const pointed = registry["hint-track"].children
     .filter((c) => /rung-point/.test(c.className || ""))[0];
   const spot = registry["spotlight"];
   registry["hint-body"].layout(560, 60);   // whatever the ladder has said so far

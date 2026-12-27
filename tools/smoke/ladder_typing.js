@@ -218,7 +218,7 @@ answer.slice(0, len - 1).split("").forEach((ch) => kd(ev(ch)));
   // change, and the page reflows just as the new rung lands — so the hint reads
   // as flashing open and shut. Listed with the cursor controls so a new
   // tappable thing in the panel cannot forget it.
-  ["grid", "hint-pattern", "hint-next", "hint-escape",
+  ["grid", "hint-pattern", "hint-escape",
    "clues-across", "clues-down"].forEach((id) =>
     assert(registry[id].listeners.mousedown,
       `${id} keeps the keyboard on mousedown, not after its own re-render`));
