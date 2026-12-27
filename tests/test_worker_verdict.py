@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-# The table of tools/worker_verdict.py: every verdict from its facts, the order of the rows, and what a fact left out
-# means. tests/test_worker_verdict.sh runs the shell that gathers the facts.
+# The tables of tools/worker_verdict.py: every verdict from its facts, the order of the rows, and what a fact left out
+# means. tests/test_worker_verdict.sh, test_worker_apply.sh and test_worker_commit.sh run the shell that gathers the facts.
 #
 #     python3 tests/test_worker_verdict.py
 import subprocess
@@ -124,6 +124,59 @@ for label, facts, verdict, words in CASES:
 rows = {next((i for i, row in enumerate(V.TABLE) if row.holds(V.Facts(facts))), None) for _, facts, _, _ in CASES}
 check("every row of the table answers for some case above", rows == {None, *range(len(V.TABLE))})
 
+# A finished solve: its fill, then its hints.
+WITHDREW = {"withdrawn": "the preamble"}
+TOOK = {"applied": "0", "said": "wrote 2 solutions"}
+LEFT = {**TOOK, "said": "wrote 2 solutions\nleft to the preamble's reading: 5-across"}
+STOPPED = {**TOOK, "hints": "2", "said": "wrote 2 solutions\nannotate_check: STOPPED"}
+REFUSED = {"applied": "1", "said": "REJECTED — 1 problem(s)\n  1-across: crossing disagrees"}
+APPLY = [
+    ("a withdrawn run: was its preamble unread", {**WITHDREW, "unseen": "unread"}, "ask:unread"),
+    ("it was, and its fill is filed", {**WITHDREW, "unread": "1"}, "filed"),
+    ("it was not", WITHDREW, "withdraw"),
+    ("the media disk is away", {"applied": "75", "said": "deferred: x", "unseen": "mended"}, "keep"),
+    ("definitions left to a preamble", {**LEFT, "unseen": "filed hints"}, "ask:filed"),
+    ("which was read", {**LEFT, "filed": "1", "unseen": "hints"}, "filed"),
+    ("which could not be", {**LEFT, "unseen": "hints"}, "withdraw-unread"),
+    ("said of the preamble elsewhere on a line", {**TOOK, "said": "x: left to the preamble's reading: 5", "unseen": "filed hints"}, "ask:hints"),
+    ("a fill the applier took", {**TOOK, "unseen": "filed hints hints_mended"}, "ask:hints"),
+    ("its hints land", {**TOOK, "hints": "0", "unseen": "hints_mended"}, "land"),
+    ("with errors, for the finish to judge", {**TOOK, "hints": "1", "unseen": "hints_mended"}, "land"),
+    ("they did not", {**STOPPED, "unseen": "hints_mended"}, "ask:hints_mended"),
+    ("the conversation mends them", {**STOPPED, "hints_mended": "1"}, "resume"),
+    ("it cannot", STOPPED, "lose-hints"),
+    ("the validator refused them", {**STOPPED, "said": "  ERROR: 14A: no annotation."}, "refuse-hints"),
+    ("hints no one put back never land", TOOK, "lose-hints"),
+    ("a refused fill", {**REFUSED, "unseen": "mended"}, "ask:mended"),
+    ("the conversation mends it", {**REFUSED, "mended": "1"}, "resume"),
+    ("it cannot either", REFUSED, "refuse"),
+    ("an error is no reason of its own here", {**REFUSED, "said": "  ERROR: x"}, "refuse"),
+    ("no grid holds the answers", {**REFUSED, "said": "  no single grid holds these answers"}, "refuse-grid"),
+    ("nor the printed one", {**REFUSED, "said": "x: the answers fit no single grid"}, "refuse-grid"),
+    ("answered meanwhile", {**REFUSED, "said": "x-1 already has published solutions — refusing to overwrite"}, "answered"),
+    ("no fill", {"no_fill": "1", "unseen": "mended"}, "ask:mended"),
+    ("nor will there be one", {"no_fill": "1"}, "no-fill"),
+    ("no facts", {}, "unknown"),
+]
+# A `git commit` that failed.
+KILLED = {"exit": "135", "said": "", "try": "1", "killed": "0"}
+LOCKED = {"exit": "128", "said": "fatal: Unable to create '.git/index.lock': File exists.", "try": "1", "killed": "0"}
+COMMIT = [
+    ("killed by a signal", KILLED, "again"),
+    ("twice", {**KILLED, "try": "2", "killed": "1"}, "again"),
+    ("three times", {**KILLED, "try": "3", "killed": "2"}, "refuse"),
+    ("at a held lock", LOCKED, "wait"),
+    ("the fifth time", {**LOCKED, "try": "5"}, "refuse"),
+    ("another lock", {**LOCKED, "said": "HEAD.lock: File exists."}, "refuse"),
+    ("nothing to commit", {**LOCKED, "exit": "1", "said": ""}, "refuse"),
+]
+for name, table, cases in (("apply", V.APPLY, APPLY), ("commit", V.COMMIT, COMMIT)):
+    for label, facts, verdict in cases:
+        got = V.decide(facts, table)[0]
+        check(f"{name}: {label}: {verdict} (got {got})", got == verdict)
+    rows = {next((i for i, row in enumerate(table) if row.holds(V.Facts(facts))), None) for _, facts, _ in cases}
+    check(f"{name}: every row of the table answers for some case above", rows - {None} == {*range(len(table))})
+
 WARNED = "nation-3405 (K and P): 28/30 annotated — FAIL\n  warn: 29A: no annotation — solved twice\n  ERROR: 22D: no annotation. Every clue"
 check("a warning of a blank clue is no error, whatever the puzzle's name holds",
       V.only_blanks(WARNED) and not V.only_blanks("nation-3405: 28/30 annotated"))
@@ -149,4 +202,8 @@ told = subprocess.run([sys.executable, str(TOOL)], input=b"first\0failed\0log\0"
 check("as the shell calls it: the verdict on one line, its message on the next, the third empty when it is no alert",
       told.returncode == 0 and told.stdout.decode().splitlines()[0] == "fix" and len(told.stdout.splitlines()) == 3
       and not told.stdout.splitlines()[2])
+told = [subprocess.run([sys.executable, str(TOOL), *table], input=b"exit\0001\0said\0no\0", capture_output=True, check=False)
+        for table in (["commit"], ["comit"])]
+check("the table is the one named, and a name there is none for is no verdict",
+      told[0].stdout.startswith(b"refuse\n") and told[1].returncode != 0 and not told[1].stdout)
 sys.exit(1 if fails else 0)

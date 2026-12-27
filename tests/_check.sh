@@ -8,9 +8,9 @@
 # `fails` counts the calls that failed. A name is the order of the two values after the label.
 # shellcheck shell=bash
 fails=0
-# The verdicts tools/puzzle_worker.sh acted on (worker_ask, WORKER_VERDICT_LOG), in order, less the facts it was sent
-# to find out first.
-verdicts_in() { awk '$1 !~ /^ask:/ {print $1}' "$1" 2>/dev/null | xargs; }   # log
+# The verdicts on finished runs tools/puzzle_worker.sh acted on (worker_ask, WORKER_VERDICT_LOG), in order: not the
+# facts it was sent to find out first (ask:FACT), nor another table's (apply:VERDICT).
+verdicts_in() { awk '$1 !~ /:/ {print $1}' "$1" 2>/dev/null | xargs; }   # log
 decided() { check "the verdicts were: $2" "$(verdicts_in "$1")" "$2"; }   # log verdicts
 want_got() {
   if [ "$2" = "$3" ]; then echo "ok   $1"; else
