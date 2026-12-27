@@ -42,6 +42,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 
 import canberra_london_numbers as london
+from unit_more import backlog_left
 
 #: The Canberra Times on Trove; an article dated before it is misdated.
 FIRST_ARTICLE, LAST_ARTICLE = "1926-01-01", "1995-12-31"
@@ -61,7 +62,8 @@ MIN_CLUE = 12
 PROOF_SHARE = 0.5
 PROOF_CLUES = 10
 #: Held copies folded a run: each is a full checked write of its original, minutes on a loaded host, and a
-#: nightly stopped at its limit would keep none of them.
+#: nightly stopped at its limit would keep none of them. A run that leaves copies waiting says so
+#: (unit_more), and the next tick takes the next ones, after this run's are committed.
 FOLDS = 5
 
 
@@ -281,12 +283,16 @@ def main(argv=None):
     print(f"{len(copies)} filed Canberra copies are of a known original; folding up to {FOLDS} a run")
     # A Guardian puzzle nothing else holds is missing until its copy is folded: those go first.
     held = {p.stem for p in files}
+    waiting = len(copies)
     copies = dict(sorted(copies.items(), key=lambda kv: (kv[1] in held, kv[0]))[:FOLDS])
     for cid, oid in copies.items():
         print(f"{cid} is {oid}")
     if copies and not a.dry_run:
         import link_canberra_reprints
         print(f"folded {link_canberra_reprints.link(copies)} of {len(copies)} filed Canberra copies")
+        # A copy that did not fold is stamped reprintOf and not counted again, so this ends.
+        if waiting > len(copies):
+            backlog_left()
     return 0
 
 
