@@ -249,3 +249,15 @@ def test_a_new_puzzle_held_back_keeps_its_clues_only_file(tmp_path, monkeypatch)
 
 if __name__ == "__main__":
     _calls.run(globals())
+
+
+def test_a_filed_puzzle_with_its_clues_only_copy_left(tmp_path, monkeypatch):
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    twin, filed = "clues_only/book/book-1.json", "puzzles/book/2005/book-1.json"
+    push(tmp_path, {twin: "{}"})
+    push(tmp_path, {filed: "{}"})
+    monkeypatch.setattr(push_checks, "REPO", tmp_path)
+    assert push_checks.twin_problems("HEAD^", [filed]) == [
+        f"{filed}: {twin} is its clues-only copy: drop it (tools/drop_clues_only_twin.py {filed})"]
+    push(tmp_path, {filed: "{ }"})
+    assert push_checks.twin_problems("HEAD^", [filed]) == [], "BASE already held both"

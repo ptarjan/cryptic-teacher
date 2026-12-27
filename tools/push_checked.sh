@@ -68,6 +68,12 @@ if [ "$have_msg" = 1 ]; then
     fi
     echo "nothing staged; pushing the unpushed commits" >&2
   else
+    # A puzzle filed with its grid takes its clues-only copy with it in the same commit.
+    added=()
+    mapfile -t added < <(git diff --cached --name-only --diff-filter=A -- puzzles | grep '\.json$')
+    if [ "${#added[@]}" -gt 0 ] && [ -f "$here/drop_clues_only_twin.py" ]; then
+      python3 "$here/drop_clues_only_twin.py" "${added[@]}" >&2   # a kept copy is refused by push_checks
+    fi
     git commit -q -m "$msg" >&2 || fail 1 "git commit failed"
   fi
 fi

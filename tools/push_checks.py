@@ -12,6 +12,7 @@ the week to 2026-12-24, tools/ci_reds.py):
     against the puzzle file and sit in their own shard (tests/_source_rows.py);
   * a changed puzzle says truly where it and its answers came from, `solutions.origin` included
     (tools/provenance.py's check);
+  * a changed puzzle leaves no clues-only copy of itself behind (tools/integrity_audit.py's FILED);
   * a changed puzzle has the shape and key order of tools/data/puzzle.schema.json (tools/puzzle_schema.py's validate);
   * a changed annotated puzzle has no error of `validate_annotations.py --deploy`, and no wordplay `at` that a clue
     text change left behind (change clue text with definitions.set_clue_text); in a push of more than
@@ -343,6 +344,24 @@ def provenance_problems(base, changed):
     return puzzle_problems(base, changed, provenance.check)
 
 
+def twin_problems(base, changed):
+    """The changed puzzles whose clues-only copy HEAD still holds, unless BASE already held both."""
+    import drop_clues_only_twin
+
+    puzzles = blobs(HEAD, [p for p in changed if p.startswith("puzzles/") and p.endswith(".json")])
+    twins = {p: drop_clues_only_twin.twin_of(p).as_posix() for p in puzzles}
+    now = blobs(HEAD, twins.values())
+    if not now:
+        return []
+    import integrity_audit
+
+    had, paths = blobs(base, now), puzzle_paths(base, {Path(p).stem for p in puzzles})
+    return [f"{p}: {t} is its clues-only copy: drop it (tools/drop_clues_only_twin.py {p})"
+            for p, t in sorted(twins.items())
+            if t in now and Path(p).stem not in integrity_audit.KEPT_TWINS
+            and not (t in had and Path(p).stem in paths)]
+
+
 def schema_problems(base, changed, head=None):
     """Where the changed puzzles depart at `head` from the schema, key order included, and did not at `base`."""
     import puzzle_schema
@@ -515,6 +534,7 @@ def main(argv):
     if any(p.startswith(("puzzles/", *(f"tools/data/{t}/" for t in TABLES))) for p in changed):
         bad += ledger_problems(base, f"{commits[-1]}^", changed)
         bad += provenance_problems(base, changed)
+        bad += twin_problems(base, changed)
         bad += schema_problems(base, changed)
         bad += annotation_problems(base, changed)
     bad += script_problems(base, changed)

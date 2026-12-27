@@ -7,9 +7,10 @@
                                                      # drop it though it holds more
 
 One id, one state (tools/clues_only.py): a puzzle filed under puzzles/ leaves
-clues_only/<series>/<id>.json. apply_solution's promotion drops it, and
-tools/commit_puzzles.sh calls this for every puzzle it commits, so no filer
-leaves the stale reading behind (times-26591, 11-17). Prints each path it
+clues_only/<series>/<id>.json. tools/commit_puzzles.sh and tools/push_checked.sh
+call this for every puzzle they add, so no filer leaves the stale reading behind
+(times-26591, 11-17). A writer's promotion (puzzle_write.write_puzzle_file) has
+already unlinked the file: that removal is staged as it stands. Prints each path it
 staged for removal (git rm: index and tree). A twin is kept, and reported on
 stderr, when it holds anything the puzzle lacks: the puzzle has no full grid
 and clues, or has no clue text where the twin has one. Whatever
@@ -111,6 +112,12 @@ def main(argv):
     for name in argv:
         twin = twin_of(name)
         if not (ROOT / twin).is_file():
+            # Unlinked by the writer that filed the puzzle: stage it, so it goes in the same commit.
+            gone = subprocess.run(["git", "ls-files", "--deleted", "--", str(twin)], cwd=ROOT, check=True,
+                                  capture_output=True, text=True).stdout.strip()
+            if gone:
+                subprocess.run(["git", "rm", "-q", "--cached", "--", str(twin)], cwd=ROOT, check=True)
+                print(twin)
             continue
         try:
             puzzle = json.loads((ROOT / name).read_text(encoding="utf-8"))
