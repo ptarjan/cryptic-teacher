@@ -1837,6 +1837,17 @@ worker_drop() {
 }
 # The run's file as it was before that, for a discard to salvage.
 worker_undrop() { worker_put_file "$vlog.file" "$(python3 tools/puzzle_paths.py "$id")"; rm -f "$vlog.file"; }
+# Whether anyone can act on a discard (tools/discard_alert.py): a puzzle that awaits a preamble is parked silently; a
+# first discard is retried by the next pick, unparked and unannounced; a second is a ledger line unless its error class
+# is new.
+worker_judge() {
+  judged=$(python3 tools/discard_alert.py judge "$id" "$vlog" --dir "$(worker_runs_root)/discards" 2>/dev/null) || judged=alert
+  WORKER_FACTS[judge]="$judged"
+}
+worker_say_partial() {
+  echo "  [$id] $WORKER_SAID"
+  [ -z "$WORKER_LOUD" ] || alert "$what $id shipped without ${WORKER_FACTS[drops]}, which failed twice, so that puzzle is parked on them: $(grep -E '^  ERROR' "$vlog" | head -1 | cut -c1-200)"
+}
 # A cold solve's cryptic and double definitions get one blind second solve
 # (tools/second_look.py: clue and crossings only, never our answer). A light
 # it flags goes the reopen route once, and the re-solve decides afresh, so a
@@ -1953,7 +1964,7 @@ _worker_finish() {   # id what sidfile log
   local id="$1" what="$2" sidfile="$3" log="$4" vlog="" judged="" nochange="" rc="" why
   WORKER_ROWS_ONLY=""   # set below when a run that changed nothing still has queue rows to commit
   WORKER_BLOG_KEPT=""   # set when a blog re-check only filed "ours stands" (its rows ship, the puzzle's file does not change)
-  WORKER_FACTS=([what]="$what" [unseen]=" reopen reopened wants deploys drops undrop judge look look_reopened unchanged rows ")
+  WORKER_FACTS=([what]="$what" [unseen]=" reopen reopened wants deploys drops undrop judge judge_left look look_reopened unchanged rows ")
   [ -z "${WORKER_TURN_LIMIT:-}" ] || WORKER_FACTS[turn_limit]=1
   # A run that took its work back ships none of it, however it validates.
   if why=$(worker_withdrawn "$id" "$log"); then
@@ -2012,13 +2023,9 @@ _worker_finish() {   # id what sidfile log
         ! python3 tools/validate_annotations.py --deploy "$(python3 tools/puzzle_paths.py "$id")" >/dev/null 2>&1 || WORKER_FACTS[deploys]=1 ;;
       ask:drops) worker_drop ;;
       ask:undrop) worker_undrop ;;
-      ask:judge)
-        judged=$(python3 tools/discard_alert.py judge "$id" "$vlog" --dir "$(worker_runs_root)/discards" 2>/dev/null) || judged=alert
-        WORKER_FACTS[judge]="$judged" ;;
-      ask:look)
-        echo "  [$id] $WORKER_SAID"
-        [ -z "$WORKER_LOUD" ] || alert "$what $id shipped without ${WORKER_FACTS[drops]}, which failed twice, so that puzzle is parked on them: $(grep -E '^  ERROR' "$vlog" | head -1 | cut -c1-200)"
-        worker_look_second ;;
+      ask:judge) worker_judge ;;
+      ask:judge_left) worker_say_partial; mv "$vlog.dropped" "$vlog"; worker_judge ;;
+      ask:look) worker_say_partial; worker_look_second ;;
       ask:look_reopened)
         # shellcheck disable=SC2086 # a list of entry ids
         ! worker_look_reopen "$id" ${WORKER_FACTS[look]} || WORKER_FACTS[look_reopened]=1 ;;

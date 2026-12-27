@@ -1,0 +1,96 @@
+"""Whether a small page image (gale_docs' previews) holds a 12x12 barred grid, not a blocked one.
+
+A blocked grid (the ordinary crossword, the Concise) keeps solid ink once half a cell is eroded off its blocks;
+bars and rules leave none. The grid is a lattice box (gale_inbox.page_grids) with no such ink, or, where the cell
+rules are printed dotted and the scan drops them, 13 evenly spaced lines both ways (comb).
+
+Measured on known Sunday Times pages of 1993-2001 at gale_docs.PREVIEW_SCALE (2026-12-27): the 45 Mephisto pages
+score 0.074 or more with blocks of 0.057 or less; the 19 pages of the ordinary crossword 0.031 or less, or blocks of
+0.089 or more.
+"""
+import numpy as np
+from PIL import Image, ImageFilter
+
+CELLS = 12
+#: The grid's cell as a share of the page's width: the Mephisto is 0.26-0.36 of the magazine's page wide.
+PITCHES = (0.0205, 0.0305)
+COMB_LEAST = 0.05
+BLOCKS_MOST = 0.075
+#: Only a magazine's page (1.2 to 1.3 times as high as wide) is combed: a broadsheet's (1.5 or more) holds enough type and
+#: tables for a false one (1989-03-19), and its grids' rules are printed solid.
+TALLEST = 1.45
+#: A lattice box's own limit: its outline is exact, so its blocks read 0.000-0.002 barred and 0.08 or more blocked.
+BOX_BLOCKS_MOST = 0.02
+
+
+def blocks(ink, across):
+    """The share of the boolean image `ink`, a grid `across` pixels wide, left by an erosion of half a 15x15's cell."""
+    k = max(3, round(across / 15 * 0.5)) | 1
+    left = Image.fromarray(ink.astype(np.uint8) * 255).filter(ImageFilter.MinFilter(k))
+    return float((np.asarray(left) > 0).mean())
+
+
+def widened(lines):
+    """Each line's ink or a neighbour's, the most: a rule a pixel off its place still counts."""
+    return np.maximum(lines, np.maximum(np.roll(lines, 1, 0), np.roll(lines, -1, 0)))
+
+
+def teeth(lines, at, on, off):
+    """How much inkier the evenly spaced places `at` + `on` of `lines` are than those between (`at` + `off`): the
+    third weakest line over the third inkiest gap, so a light's letters or a dropped rule do not decide it."""
+    wide = widened(lines)
+    return (np.partition(np.stack([wide[at + k] for k in on]), 2, 0)[2]
+            - np.partition(np.stack([lines[at + k] for k in off]), len(off) - 3, 0)[-3])
+
+
+def comb(img):
+    """(score, blocks) of the best place on `img` for CELLS + 1 evenly spaced lines both across and down."""
+    gray = np.asarray(img.convert("L"), dtype=np.float32)
+    h, w = gray.shape
+    paper = max(float(np.percentile(gray, 90)), 1.0)
+    ink = np.clip((paper - gray) / paper, 0, 1)
+    rows, cols = np.zeros((h, w + 1), np.float32), np.zeros((h + 1, w), np.float32)
+    np.cumsum(ink, 1, out=rows[:, 1:])
+    np.cumsum(ink, 0, out=cols[1:])
+    best, box = 0.0, None
+    for pitch in np.arange(w * PITCHES[0], w * PITCHES[1], 0.25):
+        side = round(CELLS * pitch)
+        if side + 4 >= min(h, w):
+            break
+        on = np.round(np.arange(CELLS + 1) * pitch).astype(int)
+        off = np.round((np.arange(CELLS) + 0.5) * pitch).astype(int)
+        lefts, tops = np.arange(0, w - side - 1, 4), np.arange(1, h - side - 2)
+        across = teeth((rows[:, lefts + side] - rows[:, lefts]) / side, tops, on, off)
+        for flat in np.argsort(across, axis=None)[::-1][:12]:
+            i, j = np.unravel_index(flat, across.shape)
+            if across[i, j] <= best:
+                break
+            top = tops[i]
+            near = np.arange(max(1, lefts[j] - 6), min(w - side - 2, lefts[j] + 7))
+            if not len(near):
+                continue
+            down = teeth((cols[top + side] - cols[top]) / side, near, on, off)
+            score = min(across[i, j], down.max())
+            if score > best:
+                left = near[int(down.argmax())]
+                best, box = score, (left, top, left + side, top + side)
+    if box is None:
+        return 0.0, 0.0
+    left, top, right, foot = box
+    return float(best), blocks(ink[top:foot, left:right] > 0.5, right - left)
+
+
+def has_barred(img):
+    """Whether the page image `img` shows a barred grid."""
+    import gale_inbox
+    import trove_grid
+    img = img.convert("L")
+    for b in gale_inbox.page_grids(img):
+        crop = img.crop((max(0, b[0] - 6), max(0, b[1] - 6), b[2] + 6, b[3] + 6))
+        gray = np.asarray(crop)
+        if trove_grid.lattice(crop) and blocks(gray < trove_grid.otsu(gray), crop.width) < BOX_BLOCKS_MOST:
+            return True
+    if img.height > TALLEST * img.width:
+        return False
+    score, solid = comb(img)
+    return score >= COMB_LEAST and solid < BLOCKS_MOST

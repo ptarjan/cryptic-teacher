@@ -2022,8 +2022,9 @@ def check_new_punctuation(old, new, flags):
 
 #: Puzzles whose page was read and prints one clue on two lights of one list,
 #: each with its own count: {puzzle id: the lights}. book-10093's "One that's
-#: concerned with at least six clubs, perhaps" is (6) CADDIE and (4) SLAM.
-PRINTED_TWICE = {"book-10093": {"1-across", "25-across"}}
+#: concerned with at least six clubs, perhaps" is (6) CADDIE and (4) SLAM;
+#: listener-778's "See 11-15" is (4) FROG and (4) MITE, its battle's two sides.
+PRINTED_TWICE = {"book-10093": {"1-across", "25-across"}, "listener-778": {"34-across", "35-across"}}
 
 
 def check_duplicated_clues(puzzle, flags):

@@ -1,11 +1,11 @@
 #!/bin/bash
-# CI only, never landed: _worker_finish as it was (tests/old_worker.sh) beside the one that acts on the table, on every
+# CI only, never landed: _worker_finish as it was (tests/old_worker.txt) beside the one that acts on the table, on every
 # way out of tests/test_worker_verdict.sh and on random mixes of the same facts. What is said and every step but the
 # questions' order must be the same.
 set -uo pipefail
 cd "$(dirname "$0")/.." || exit 1
 t=$(mktemp -d); trap 'rm -rf "$t"' EXIT
-mkdir "$t/tools"; cp tests/old_worker.sh "$t/tools/"; cp tools/index_lock.sh tools/worker_verdict.py "$t/tools/"
+mkdir "$t/tools"; cp tests/old_worker.txt "$t/tools/old_worker.sh"; cp tools/index_lock.sh tools/worker_verdict.py "$t/tools/"
 awk '/^echo "each way out/{exit} {print}' tests/test_worker_verdict.sh |
   sed "s#^cd .*#cd '$PWD' || exit 1#; s#^\. tools/puzzle_worker.sh#. \"\$WORKER_SH\"#" >"$t/h.sh"
 cat >>"$t/h.sh" <<'EOP'
@@ -52,9 +52,9 @@ EOP
 fails=0
 run() { WORKER_SH="$t/tools/old_worker.sh" SEED=$1 COUNT=$2 bash "$t/h.sh" >"$t/old.$1" 2>&1 & WORKER_SH=tools/puzzle_worker.sh SEED=$1 COUNT=$2 bash "$t/h.sh" >"$t/new.$1" 2>&1 & }
 run 0 999
-for s in 11 12 13; do run $s 150; done
+for s in 11 14 15 16; do run $s 110; done
 wait
-for s in 0 11 12 13; do
+for s in 0 11 14 15 16; do
   if diff "$t/old.$s" "$t/new.$s" >"$t/diff"; then echo "ok   seed $s: $(grep -c '^## ' "$t/new.$s") cases the same, $(grep -h '^rc=' "$t/new.$s" | sort | uniq -c | sort -rn | awk '{print $2 " " $3 " x" $1}' | cut -c1-40 | paste -sd, | cut -c1-300)"
   else echo "FAIL seed $s"; head -60 "$t/diff"; fails=1; fi
 done

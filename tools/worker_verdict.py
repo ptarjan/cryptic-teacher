@@ -32,7 +32,8 @@ The facts come on stdin, name NUL value NUL, as the shell came to know them:
     deploys        the deploy's rules pass a file whose only errors are blank clues
     drops          the clues whose hints were dropped to save the rest, `log3` the validation after that
     undrop         (only ever asked) the file is as it was before the drop
-    judge          discard_alert.py's word: retry, silent, ledger or alert
+    judge          discard_alert.py's word on `log2`: retry, silent, ledger or alert
+    judge_left     (only ever asked) `judge` is now its word on `log3`
     look           the lights the second look doubts
     look_reopened  they were put back to be solved
     unchanged      the finished file is as committed
@@ -83,6 +84,12 @@ class Facts(dict):
         return bool(self["deploys"] and self.blanks)
 
     @property
+    def unnamed(self):
+        """Clues were dropped to get there though the second validation named none: it did not say what is wrong, so
+        the puzzle is judged on what is left of it instead of shipped."""
+        return bool(self.partial and self["drops"] and not errors(self["log2"]))
+
+    @property
     def cut_off(self):
         return bool(self["fix_rc"] not in ("", "0") and self["keep_cutoff"] and not self["api_refused"]
                     and self["session"])
@@ -110,6 +117,7 @@ def alerts(f):
     return f["judge"] == "alert"
 
 
+DROPPED = "clues still failing ({drops}) dropped — shipping the hints that validated, those clues left due"
 #: In order: the first that holds is the answer. Every fact a row reads was asked for in a row above it.
 TABLE = [
     Row("withdraw", lambda f: f["withdrawn"],
@@ -148,12 +156,12 @@ TABLE = [
     ask("drops", lambda f: f.failed and not f.partial and not f["reopen"]),
     ask("undrop", lambda f: f.failed and not f.partial and f["drops"]),
     ask("judge", lambda f: f.failed and (not f.partial or f["drops"])),
-    Row("retry", lambda f: f.failed and not f.partial and f["judge"] == "retry",
+    ask("judge_left", lambda f: f.unnamed, DROPPED, alerts),
+    Row("retry", lambda f: f.failed and (not f.partial or f.unnamed) and f["judge"] == "retry",
         "discarded once — left unparked for one more try, no alert"),
-    Row("park", lambda f: f.failed and not f.partial,
+    Row("park", lambda f: f.failed and (not f.partial or f.unnamed),
         "discarded, it did not validate, and parked on its inputs: {error}", alerts),
-    ask("look", lambda f: f.partial and f["drops"],
-        "clues still failing ({drops}) dropped — shipping the hints that validated, those clues left due", alerts),
+    ask("look", lambda f: f.partial and f["drops"], DROPPED, alerts),
     ask("look", lambda f: f.partial,
         "only blank clues failed — shipping the hints that validated, the blanks left pending"),
 

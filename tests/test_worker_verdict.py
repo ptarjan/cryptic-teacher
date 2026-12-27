@@ -24,7 +24,7 @@ SECOND = {**FIXED, "second": "failed", "log2": BAD}
 CUT = {**SECOND, "fix_rc": "1", "keep_cutoff": "1", "session": "1"}
 OK = {"what": "Annotate", "first": "ok"}
 #: What a run whose fix run failed too has not looked at yet.
-UNSEEN = "reopen reopened wants deploys drops undrop judge look look_reopened unchanged rows"
+UNSEEN = "reopen reopened wants deploys drops undrop judge judge_left look look_reopened unchanged rows"
 
 
 def seen(facts, *names):
@@ -106,6 +106,10 @@ CASES = [
     ("dropped, and the rest ships: is it parked", seen(DROPPED, *PRE, "drops", "deploys"), "ask:judge", ""),
     ("the second look at what is left", seen({**DROPPED, "judge": "retry"}, *PRE, "drops", "deploys", "judge"),
      "ask:look", "(5-down) dropped"),
+    ("dropped, though the validator had named no clue", seen({**DROPPED, "log2": "Traceback", "judge": "retry"}, *PRE, "drops", "deploys", "judge"),
+     "ask:judge_left", "(5-down) dropped"),
+    ("what is left is judged, not shipped", {**DROPPED, "log2": "Traceback", "judge": "alert"}, "park", "no annotation"),
+    ("and may be tried once more", {**DROPPED, "log2": "Traceback", "judge": "retry"}, "retry", ""),
     ("a light it doubts", {**OK, "look": "12-across", "unseen": "look_reopened unchanged rows"}, "ask:look_reopened", ""),
     ("which is solved again", {**OK, "look": "12-across", "look_reopened": "1", "unseen": "unchanged rows"}, "reopen", ""),
     ("which stays", {**OK, "look": "12-across", "unseen": "unchanged rows"}, "ask:unchanged", ""),

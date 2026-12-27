@@ -198,6 +198,9 @@ way "blanks the deploy refuses of a file with clues dropped" "fix park" \
 way "the failing clues dropped, a second time" "fix ship-partial" \
   "judge=alert" \
   "0; FIXRUN; JUDGE less its clues; ALERT Annotate shipped without 5-down; COMMIT Annotate p alert   ERROR: 5D: block gives II" LOOK1="$BAD" LOOK2="$BAD" LOOK3="$BLANK" DROPS=5-down
+way "clues dropped though the validator named none" "fix park" \
+  "drops=5-down; first=failed; fix_rc=0; fixed=1; judge=ledger" \
+  "1; FIXRUN; JUDGE less its clues; JUDGE less its clues; RECORD ERROR: 5D: no annotation. Every clue; DISCARD less its clues" LOOK1="$BAD" LOOK2="Traceback: boom" LOOK3="$BLANK" DROPS=5-down JUDGE=ledger
 way "one no rerun can mend" "fix park" \
   "judge=silent" \
   "1; FIXRUN; JUDGE; RECORD ERROR: 5D: block gives II; DISCARD" LOOK1="$BAD" LOOK2="$BAD" JUDGE=silent

@@ -436,7 +436,7 @@ def from_counts(lights, size, printed=None, black=(), seen=None, linked=(), max_
     linked   [([(number, direction), ...], count)]: lights sharing one printed
              count, each of them None in `lights`.
 
-    Returns {"status", "rows", "remaining", "more", "turn", "how", "why"}:
+    Returns {"status", "rows", "remaining", "more", "turn", "how", "why", "nearest"}:
       status     "settled": `rows` is the grid, in the puzzle format with "#"
                  for a black square. "several": more than one grid prints this
                  list and nothing given picks one clearly. "none": no grid
@@ -449,12 +449,15 @@ def from_counts(lights, size, printed=None, black=(), seen=None, linked=(), max_
                  list has none, or `seen` speaks for one.
       how        "numbers" when one symmetric grid is all there is, "picture"
                  when `seen` picked it from several.
+      nearest    the grid `seen` agrees with most of those that print the
+                 list, settled or not: where to look for what is wrong with
+                 the list, never the answer.
 
     Every grid counted meets every number and count: `seen` chooses among
     them, or refuses to, and never excuses one."""
     cols, rows = shape(size)
     out = {"status": "unusable", "rows": None, "remaining": 0, "more": False, "turn": False,
-           "how": None, "why": None}
+           "how": None, "why": None, "nearest": None}
     slots, out["why"] = _slots(lights, cols, rows)
     if out["why"]:
         return out
@@ -511,6 +514,7 @@ def from_counts(lights, size, printed=None, black=(), seen=None, linked=(), max_
         if cost and not pick:
             pick, clear, close = near(True)
             out["remaining"] = max(out["remaining"], close)
+            out["nearest"] = _rows(pick[2], dark, cols, rows) if pick else None
             out["how"] = "picture" if pick else None
         if pick and clear:
             # A grid with no symmetry that the picture speaks for more: the
@@ -534,6 +538,7 @@ def from_counts(lights, size, printed=None, black=(), seen=None, linked=(), max_
     if cost and (count.found or count.stopped):
         pick, clear, close = near(False)
         out["remaining"] = max(out["remaining"], close)
+        out["nearest"] = _rows(pick[2], dark, cols, rows) if pick else None
         if pick and clear:
             out.update(status="settled", how="picture", rows=_rows(pick[2], dark, cols, rows),
                        remaining=max(1, out["remaining"]))
