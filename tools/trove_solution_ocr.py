@@ -3903,6 +3903,14 @@ def wide_moved(seen, aid, cache=CACHE, articles=None):
     return day is not None and wide_seen(Path(cache) / str(aid), day, cache, articles) != seen
 
 
+def article_title(d):
+    """The title of article dir `d`'s meta.json, "" when it cannot be read."""
+    try:
+        return json.loads((d / "meta.json").read_text()).get("title", "")
+    except (OSError, ValueError):
+        return ""
+
+
 def zone_index(path):
     """N of a zone image path zone<N>.png or zone<N>_full.png."""
     return int(Path(path).stem[4:].split("_")[0])
@@ -4027,17 +4035,22 @@ ZONE_INSET, ZONE_PITCH_STEP, ZONE_LATTICE_ROUNDS = 1.0, 0.01, 3
 def fitted_lattice(gray, grid, start):
     """The lattice (x0, y0, pitch_x, pitch_y) near `start` (the frame's outer rules) at which `grid`'s blocks and lights part
     furthest in open paper in the zone image `gray`: the fewest cells on the wrong side of one cut (cut_misses), then the widest
-    gap between the blocks' and the lights' mean paper. Each axis in turn: its first rule from the outer rule to ZONE_INSET cells
-    in, its pitch from (n - 2) / n of the outer span's to all of it. None when no lattice has every cell on the image."""
+    gap between the blocks' and the lights' mean paper (swept_lattice). None when no lattice has every cell on the image."""
     n = len(grid)
     isb = np.array([[ch == "#" for ch in row[:n]] for row in grid[:n]])
     table = paper_integral(gray, min(start[2], start[3]))
 
     def score(lat):
         paper = lattice_papers(table, gray.shape, n, lat)
-        if paper is None:
-            return None
-        return cut_misses(paper, grid), float(paper[~isb].mean() - paper[isb].mean())
+        return None if paper is None else (-cut_misses(paper, grid), float(paper[~isb].mean() - paper[isb].mean()))
+    got = swept_lattice(score, start, n)
+    return got and got[1]
+
+
+def swept_lattice(score, start, n):
+    """(the best score, its lattice) of the n x n lattices near `start` that `score` (a lattice's, greater the better; None for one
+    that is not all on the image) rates highest, None when `start` itself has no score. Each axis in turn: its first rule
+    from the outer rule to ZONE_INSET cells in, its pitch from (n - 2) / n of the outer span's to all of it."""
     best, lat = score(start), list(start)
     if best is None:
         return None
@@ -4050,10 +4063,10 @@ def fitted_lattice(gray, grid, start):
                     cand[pitch] = start[pitch] * ratio
                     cand[at] = start[at] + inset * start[pitch]
                     got = score(cand)
-                    if got is not None and (got[0], -got[1]) < (best[0], -best[1]):
+                    if got is not None and got > best:
                         best, moved = got, cand
             lat = moved
-    return tuple(lat)
+    return best, tuple(lat)
 
 
 def zone_sure(gray, grid, lat, agreement):
@@ -4263,10 +4276,7 @@ def find_solution_zone(puzzle_dir, grid, day, cache=CACHE, articles=None, puzzle
     articles = articles if articles is not None else _articles(cache)
     pair = solution_pairs(cache).get(puzzle_id) if puzzle_id else None
     puzzle_dir = Path(puzzle_dir)
-    try:
-        title = json.loads((puzzle_dir / "meta.json").read_text()).get("title", "")
-    except (OSError, ValueError):
-        title = ""
+    title = article_title(puzzle_dir)
     tried, missing, shared = [], 0, 0
     hosts = pair_hosts(pair, puzzle_dir, day, articles) if pair else ()
     for sday, d, is_solution in sorted(articles, key=lambda a: a[0]):
