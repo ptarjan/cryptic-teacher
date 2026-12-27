@@ -128,6 +128,7 @@ check "the note says the edits are gone and the annotation file is intact" "1 1"
   "$(note | grep -c 'edits you had made to it are gone') $(note | grep -c 'tools/_ann_s-c.json is as you left it')"
 
 echo "a run that changed no source table: set aside whole, and nothing said to have failed"
+worker_forget "$runs/s-a.sid"  # the resumed run above still has its record, and a record is set aside once
 start_run "$tree" s-a >/dev/null
 echo '{"clues": "no rows"}' >"$tree/puzzles/s/2026/s-a.json"
 check "no table has changed, so none is named" "0" "$(cd "$tree" && python3 tools/own_rows.py files | wc -l | tr -d ' ')"
