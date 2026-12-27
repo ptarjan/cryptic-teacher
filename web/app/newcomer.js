@@ -13,17 +13,9 @@ import { ladderFor } from "./ladder.js";
 import { GUESSABLE, guessAsk } from "./ask.js";
 import { refreshAll } from "./open.js";
 
-  /* ---------- new faces, or the same ones ----------
-     A count of openings cannot tell a hundred visitors from one visitor who came
-     a hundred times, and the two ask for opposite work: a site people return to
-     needs more puzzles, a site they see once needs a better first five minutes.
-
-     The tally is kept in this browser and only a bucket ever leaves it, once a
-     day. So the device remembers that it has been here and the server does not:
-     two visit events still cannot be put back together into a visitor, which is
-     the same line every other event holds. It counts BROWSERS, not people — a
-     second device or a cleared store starts again at new, and that is the honest
-     limit of a report that keeps no identifier. */
+  /* ---------- new or returning visitors ----------
+     The tally is kept in this browser and only a bucket leaves it, once a day, so the server cannot join two
+     visits into one visitor. It counts browsers, not people: a second device or a cleared store is new again. */
   function hasAnySave() {
     // No storage: treated as a browser with nothing in it.
     return store.keys().some((k) => k.indexOf("ct:") === 0 && !SYNC_RESERVED[k.slice(3)]);
@@ -31,22 +23,15 @@ import { refreshAll } from "./open.js";
 
   const isFirstVisit = (seen) => (seen ? seen.days === 1 : !hasAnySave());
   export function reportVisit() {
-    // UTC, because the Worker dates the key in UTC and a visit that counted
-    // itself on one day and was filed under another would double on the seam.
+    // UTC, because the Worker dates the key in UTC.
     const today = new Date().toISOString().slice(0, 10);
     const seen = store.get("ct:seen", null);
-    // Decided ABOVE the once-a-day gate, and from the tally rather than from
-    // reaching this line: the gate exists to send one beacon a day, so a browser
-    // that has already loaded the site today would never be offered the
-    // first-visit lines if they hung off it — including on the reload that
-    // is how anyone checks. A tally of one is a browser on its first ever day,
-    // however many times it opens the grid; a browser with grids already in it
-    // has plainly been here before, whatever the tally says.
+    // Decided above the once-a-day gate, and from the tally: a browser that has already loaded the site today
+    // must still be offered the first-visit lines, for instance after a reload.
     const first = isFirstVisit(seen);
     nuxSeed(first);
-    // Only once the page has a reader (reader.js): the tally is written then
-    // too, so a page nobody read does not turn tomorrow's first visit into a
-    // "return".
+    // Only once the page has a reader (reader.js). The tally is written then too, so a page nobody read does
+    // not turn tomorrow's first visit into a "return".
     if (window.CTReader) window.CTReader.when(() => {
       const seenNow = store.get("ct:seen", null);
       if (seenNow && seenNow.last === today) return;
@@ -57,58 +42,32 @@ import { refreshAll } from "./open.js";
   }
 
   /* ---------- the first grid ----------
-     A new arrival lands on a full 15x15 and nothing on it says that every clue
-     is written up: the ladder is the point of the site and it is a row of
-     buttons under a grid, which is what a crossword with a "reveal" looks like.
-     These are the sentences that say otherwise. One at a time, in the hint
-     panel, beside the buttons they are about.
+     Lines that teach a new arrival the hint ladder, one at a time, in the hint panel beside the buttons they are
+     about. Each is spent by the solver doing what it asks for. Only a browser whose first ever visit this is gets
+     them (reportVisit).
 
-     Not a tour and not a panel to dismiss before you may start. A tour is read
-     in the wrong order, out of reach of the thing it describes, and forgotten
-     before that thing comes up; a line sitting on the control at the moment you
-     reach it is read while it is still true. Each is spent by the solver doing
-     the thing it asked for, so the site teaches itself and then shuts up.
-
-     Only for a browser whose FIRST EVER visit this is — the same fact reportVisit
-     just worked out, taken from it rather than asked again, because a browser
-     with grids already in it has plainly been here before and must not be
-     taught the site.
-
-     A cursor, not a set of flags: the lines are strictly ordered, exactly one is
-     on screen, and everything that spends one advances the same integer. Nothing
-     can show two, show them out of order, or bring one back. */
+     A cursor, not a set of flags: exactly one line is current and everything that spends one advances the same
+     integer, so nothing can show two, show them out of order or bring one back. */
   const NUX_KEY = "ct:nux";
   export const NUX_LINES = [
-    // Step one is a dialog, not a line, and it is the only modal on the site.
-    // The lines below it are read beside the control they are about, which is
-    // the right place for everything EXCEPT the sentence that has to arrive
-    // before the grid does: on a phone the hint panel they live in starts two
-    // screens down, so a newcomer met the crossword and nothing else. Its text
-    // is in index.html (#welcome) because it is a worked example with markup in
-    // it, not a sentence.
+    // The first step is a dialog, not a line: on a phone the hint panel the lines live in starts two screens
+    // down. Its text is in index.html (#welcome) because it holds markup.
     { id: "welcome", modal: true },
     { id: "ladder",
       text: "Stuck? Every clue is explained here, one step at a time. Tap the words a step asks for, or tap Just tell me for a hint.",
-      // The one line that outlives its first press. A newcomer who takes a rung
-      // has learned what one button does, not what the row is for, so the light
-      // moves down the ladder with them and the sentence changes to the thing
-      // that is still worth saying. Spent by the last rung or by solving.
+      // Outlives its first press: the light moves down the ladder and `again` replaces the text. Spent by the
+      // last rung or by solving.
       again: "That step is open. Keep going, and stop as soon as you can see the answer." },
   ];
-  // An integer index into NUX_LINES, or null for a browser that is owed none of
-  // them. undefined until the first visit this code has seen, which is the only
-  // time the question can still be asked.
+  // An integer index into NUX_LINES, or null for a browser that is owed none of them. undefined until the
+  // first visit this code has seen, which is the only time the question can be asked.
   export let nux = store.get(NUX_KEY, undefined);
   let nuxDrawn = null;   // the id currently on screen, so a keystroke redraws nothing
-  // The sentence the walk is saying right now, "" for none. It is held here
-  // rather than in the element because there are two places it can be said —
-  // the line in the panel, or the caption beside the spotlight — and the node
-  // that is not saying it has to be EMPTY. Left in both and hidden in CSS, one
-  // stale stylesheet is all it takes for the solver to read the same
-  // instruction twice.
+  // The sentence the walk is saying now, "" for none. It can be said in two places, the line in the panel or the
+  // caption beside the spotlight, and the node not saying it must be EMPTY: hiding it in CSS alone would show the
+  // instruction twice under a stale stylesheet.
   let nuxSaid = "";
-  // Whether this browser has taken a rung since the ladder line went up, which
-  // is the difference between the two wordings of that line.
+  // Whether a rung has been taken while the ladder line was up, which picks its wording.
   let nuxWalked = false;
   // The first screen is the #tap-hint line, with the dialog behind its link.
   // typedYet hides the line once a letter is typed.
@@ -120,9 +79,7 @@ import { refreshAll } from "./open.js";
     store.set(NUX_KEY, nux);
   }
 
-  // Spends the current line, whichever it is. One rule for every line: taking a
-  // hint or solving a clue is the solver doing the thing the site was trying to
-  // get them to do, so the sentence asking for it has done its job.
+  // Spends the current line, whichever it is: taking a hint or solving a clue is what every line asks for.
   export function nuxAdvance() {
     if (typeof nux !== "number" || nux >= NUX_LINES.length) return;
     nux += 1;
@@ -131,10 +88,8 @@ import { refreshAll } from "./open.js";
   }
 
 
-  // What taking a rung does to the cursor. Every line but the ladder one is
-  // spent by the first thing that answers it; the ladder line is about a row of
-  // buttons and is spent by the last of them, so until then the press only
-  // clears the scrim, which the next row build puts back over the next rung.
+  // What taking a rung does to the cursor. The ladder line is about the whole row, so only its last rung
+  // spends it; any other line is spent at once.
   export function nuxRungTaken(e) {
     if (!nuxPointsAtRung()) { nuxAdvance(); return; }
     nuxWalked = true;
@@ -143,54 +98,39 @@ import { refreshAll } from "./open.js";
     nuxDraw();
   }
 
-  // Whether the rung the welcome dialog just promised should be pointed at. Read
-  // by renderHintPanel as it builds the row: "take the first one" is no use to
-  // someone looking at five identical buttons for the first time.
+  // Whether the ladder line is current, so a rung should be pointed at.
   function nuxPointsAtRung() {
     return typeof nux === "number" && NUX_LINES[nux] && NUX_LINES[nux].id === "ladder";
   }
 
-  // Which rung the lesson is allowed to light. A rung that simply hands its
-  // hint over costs score, and marching a newcomer into that teaches them the
-  // ladder is a shop. A rung that asks before it tells is free to anyone who
-  // answers it, and every rung is free once the clue is solved; those are the
-  // ones worth walking someone through. When the lead rung is not one of them
-  // the light goes out and the walk waits, rather than spending their score
-  // for them.
+  // Which rung the lesson may light: one that is free, because it asks before it tells or because the clue is
+  // solved. Any other costs score, and the walk must not spend a newcomer's score, so the light goes out and
+  // waits.
   export function nuxFreeRung(e, key, solved) {
     if (!nuxPointsAtRung()) return false;
     if (solved) return true;
     return !!(GUESSABLE[rungBase(key)] && guessAsk(e, key, 0));
   }
 
-  // The last move of the walk. Once the pieces are on the table, the thing
-  // still worth teaching is not another rung: it is that you work the answer
-  // out and type it in yourself, which is the one way of finishing a clue that
-  // charges nothing. What is left in the row by then is the full walkthrough,
-  // which charges, so the light leaves the ladder and the grid takes it.
+  // The last move of the walk: once the pieces are out, typing the answer yourself is the free way to finish,
+  // and what is left in the row charges. So the light leaves the ladder.
   export function nuxTypeIt(e) {
     if (S.jigsaw || !nuxPointsAtRung() || !e || isEntrySolved(e)) return false;
     const steps = ladderFor(e);
     if (!steps.length) return false;
     // A rung taken in pieces is not finished until its last piece is out.
     if (isShown(e, "blocks") && piecesToSell(e)) return false;
-    // Not before they have been taught anything: a clue with no askable rung at
-    // all would otherwise open the walk by demanding the answer.
+    // Not before they have taken a hint: a clue with no askable rung would otherwise open the walk by demanding
+    // the answer.
     if (!shownRungs(e).some((r) => r !== ANSWER_RUNG)) return false;
     return steps.every((st) => isShown(e, st.key) || !nuxFreeRung(e, st.key, false));
   }
 
-  // The one thing about this site a newcomer cannot get by pressing buttons:
-  // that pointing at the right words yourself opens the rung for nothing. So
-  // while the walk has a question on the table, the thing that would answer it
-  // takes the same pulse the rung itself wore — the tour points, it does not
-  // read the answer out, because what has to be learned is the gesture and a
-  // sentence naming the words teaches only this one clue.
+  // While the walk has a question up, whatever answers it takes the pulse the rung wore. It points and does not
+  // name the words, because the gesture is the lesson.
   export function nuxPointing() { return nuxPointsAtRung() && !!S.guessing; }
 
-  // The question the walk is pointing inside, if there is anything in it to
-  // point at. A question with nothing pointable is left alone and the line goes
-  // on saying what it was saying.
+  // The question the walk is pointing inside, or null when there is none or it holds nothing to point at.
   export function nuxAsk() {
     if (!nuxPointing()) return null;
     const e = currentEntry();
@@ -201,35 +141,26 @@ import { refreshAll } from "./open.js";
     return (ask.target || []).length ? ask : null;
   }
 
-  // Whether word `i` of the clue is what the walk is pointing at. A word
-  // already picked stops pulsing: the pulse is an instruction, and an
-  // instruction that has been carried out is noise.
+  // Whether word `i` of the clue is what the walk is pointing at. A word already picked stops pulsing.
   export function nuxPointsWord(ask, i, picked) {
     return !!(ask && nuxPointing() && (ask.target || []).indexOf(i) >= 0
               && (picked || []).indexOf(i) < 0);
   }
 
-  // Whether the walk has moved on to the check button: the question is one the
-  // button grades, and everything it pointed at inside the question is done —
-  // every pointed word picked. Selecting the words
-  // is half the gesture; a light that stays on the question block leaves the
-  // newcomer looking for what to press next.
+  // Whether the walk has moved on to the button that grades the question: every pointed word is picked.
   export function nuxPointsCheck(ask) {
     if (!ask || ask.choices || !nuxPointing()) return false;
     const picked = S.guessing.picked || [];
     return picked.length > 0 && (ask.target || []).every((i) => picked.indexOf(i) >= 0);
   }
 
-  // The dialog is spent by starting, like every line is spent by doing. Going on
-  // leaves the cursor on the ladder line, which is the sentence the dialog just
-  // promised and the rung it points at; saying you have solved cryptics before
-  // spends the lot, because everything left is the same lesson.
-  // Called from the page's one keydown handler (boot.js): a second document
-  // listener would sit ahead of it and shift every index into that list.
+  // Called from the page's one keydown handler (keys.js), not a second document listener, which would sit ahead
+  // of it and shift every index into the list of listeners.
   export function nuxTyped(ev) {
     if (!typedYet && /^[a-zA-Z]$/.test(ev.key)) { typedYet = true; nuxDraw(); }
   }
 
+  // Starting leaves the cursor on the ladder line, the one the dialog just promised. Skipping spends every line.
   export function bindWelcome() {
     const go = $("welcome-go"), skip = $("welcome-skip"), open = $("intro-open");
     if (!go) return;
@@ -237,25 +168,17 @@ import { refreshAll } from "./open.js";
     go.onclick = () => {
       introOpen = false;
       nuxAdvance();
-      // The rung row was built while the dialog was still up, so it carries no
-      // mark: the thing the dialog promised to point at only becomes pointable
-      // the moment the cursor moves off it.
+      // The rung row was built while the dialog was up, so it carries no mark until it is redrawn.
       refreshAll();
       beacon("nux-start");
-      // The panel it just sent them to is below the fold on a phone, which is
-      // the whole reason this dialog exists; landing them back at the top of the
-      // grid would rebuild the problem one step later.
+      // On a phone the panel is below the fold.
       const panel = $("hint-panel");
       if (panel) movePage(panel, { block: "center" });
     };
     if (skip) skip.onclick = () => { introOpen = false; nux = NUX_LINES.length; store.set(NUX_KEY, nux); nuxDraw(); beacon("nux-skip"); };
   }
 
-  // Named, because the walk both says it and acts on it: saying it is what
-  // sends the eye to the grid, so the two cannot be allowed to drift apart.
-  // The tour hands over the answer itself: the lesson at this step is where the
-  // answer goes and that typing it costs nothing, not whether a newcomer can
-  // assemble their first clue unaided.
+  // The tour gives the answer itself: the lesson here is where it goes and that typing it costs nothing.
   function typeItLine(e) {
     const ann = annOf(e) || {};
     // The pieces make the word; an altered entry (alteration) is then entered as something else.
@@ -266,17 +189,15 @@ import { refreshAll } from "./open.js";
       + " into the highlighted squares — typing it in yourself finishes a clue without using a hint.";
   }
 
-  // Drawn from refreshAll, after the panel it sits in. Every line is about the
-  // row of rung buttons, so every one waits for that row to exist: a clue with no
-  // annotation has no ladder to explain, and an unannotated puzzle must not
-  // start the lesson.
+  // Drawn from refreshAll, after the panel it sits in. Every line waits for the row of rungs to exist: a clue with
+  // no annotation has no ladder to explain.
   export function nuxDraw() {
     const el = $("nux");
     if (!el) return;
     const line = (typeof nux === "number") ? NUX_LINES[nux] : null;
     const modal = $("welcome");
-    // Toggled above the redraw guard below: the dialog and the line are two
-    // states of one cursor, and whichever is not current has to be gone.
+    // Above the redraw guard below: the dialog and the line are two states of one cursor, and whichever is not
+    // current has to go.
     if (modal) modal.classList.toggle("hidden", !(line && line.modal && introOpen));
     // First visit: no dialog in the way, just one line beside the grid.
     const tap = $("tap-hint");
@@ -291,46 +212,31 @@ import { refreshAll } from "./open.js";
       ? typeItLine(currentEntry())
       : "";
     const text = telling || ((line && line.again && nuxWalked) ? line.again : (line ? line.text : ""));
-    // The id alone is not the identity of what is on screen: the ladder line
-    // stays current across the whole walk and rewords itself twice under it,
-    // once per question it answers and once for the rest of the climb.
+    // The id alone does not say what is on screen: the ladder line changes its words while it stays current.
     const want = live ? line.id + "/" + text : null;
-    // Outside the guard, and before the draw below: the words are the same on
-    // a redraw that changes nothing, and spotlightDraw is what puts them on
-    // screen either way.
+    // Outside the guard: spotlightDraw puts the words on screen on every redraw.
     nuxSaid = live ? text : "";
     // The funnel: one name per tour line, the first time it is actually on screen.
     if (live) beacon("nux-" + line.id);
     if (nuxDrawn !== want) {
       nuxDrawn = want;
       el.classList.toggle("hidden", !live);
-      // The step that needs a different part of the panel in view: the strip
-      // is at the top of it, while the last rung press left the eye at the
-      // bottom of the row.
+      // The strip is at the top of the panel, and the last rung press left the eye at the bottom of the row.
       const strip = live && typeIt ? $("hint-pattern") : null;
       if (strip) {
         movePage(strip, { block: "center" });
       }
     }
-    // Outside the redraw guard: the sentence does not change while it is up, but
-    // the button it is about moves under every scroll.
+    // Outside the redraw guard: the target can move while the sentence stays the same.
     spotlightDraw();
   }
 
-  /* The spotlight. A sentence beside five identical buttons still leaves a
-     newcomer choosing, so for every step of the walk the rest of the page goes
-     behind a scrim and the thing the line is talking about keeps the light:
-     the rung to press, the question to answer, or the squares to type into.
-     The scrim never goes down mid-walk — a lightbox that comes and goes reads
-     as a bug, and the step it skipped is the step with nothing pointing at it.
+  /* The spotlight: the rest of the page goes behind a scrim and what the line is about keeps the light. With
+     nothing to point at, the scrim is down.
 
-     The hole is put over whatever already carries the pulse, rather than over
-     "the first rung": one answer to "which thing", read by both, so they
-     cannot come apart. It is measured in viewport space and re-measured on
-     every scroll and resize, because the dialog hands off with a smooth scroll
-     and the rect is stale before the page has stopped moving. Nothing here is
-     clickable — the scrim lets taps through — so a solver who wants to ignore
-     it is not trapped by it. */
+     The hole goes over whatever already carries the pulse, so the two cannot disagree. It is re-measured on every
+     scroll and resize, because the dialog hands off with a smooth scroll and the rect is stale before the page
+     stops moving. The scrim lets taps through, so a solver can ignore it. */
   function nuxRung() {
     if (!nuxPointsAtRung()) return null;
     for (const id of ["hint-track", "hint-next"]) {
@@ -343,80 +249,53 @@ import { refreshAll } from "./open.js";
     return null;
   }
 
-  // What the walk is pointing at, in the order the page has it. One hole covers
-  // all of it, and one hole is enough for every step because #nux sits between
-  // the hint body and the rungs: whatever is being pointed at, the sentence
-  // asking for it is inside the same block. The row of rungs is below the line,
-  // so a step that is not about a rung leaves the whole ladder dark — nothing
-  // that charges is ever inside the light.
+  // What the walk is pointing at, for one hole to cover. Nothing that charges is ever inside the light.
   function walkTargets() {
     const on = currentEntry();
     const body = $("hint-body");
     const out = [];
-    // Branched in the same order as the sentence beside it, off the same two
-    // tests: the hole and the line are one instruction, so a hole that decided
-    // for itself would sooner or later point at something the line is not
-    // talking about. The panel's own markup says whether a question is up:
-    // `S.guessing` outlives the question it asked, so it cannot be the test.
-    // A step chosen with nothing to ask shows its "Show me" card under the
-    // same marker; that is not a question, so it opens no hole.
+    // Branched on the same two tests as the sentence, in the same order, so the hole and the line agree. The
+    // panel's own markup says whether a question is up: `S.guessing` outlives its question, so it cannot be the
+    // test. A step with nothing to ask shows its "Show me" card under the same class, marked data-nonask; that
+    // opens no hole.
     const open = !!(body && /class="hint-step guess"/.test(body.innerHTML || "")
       && !(body.innerHTML || "").includes("data-nonask"));
     const ask = nuxAsk();
     if (ask || (open && !nuxTypeIt(on))) {
-      // The words being pointed at, and nothing else. A hole around the whole
-      // clue lights every word in it, which is the opposite of pointing at one
-      // — and the clue stretches the hole across the question below it too, so the light
-      // ends up over most of the panel. Picked off the same predicate that
-      // painted the pulse, so the hole and the pulse cannot name different
-      // words, and the light moves to the question below the moment the last
-      // pointed word is taken.
+      // Only the words being pointed at: a hole round the whole clue would light every word in it. Picked by the
+      // predicate that paints the pulse, so the two cannot name different words.
       const lit = (ask && ask.target ? ask.target : [])
         .filter((i) => nuxPointsWord(ask, i, (S.guessing && S.guessing.picked) || []))
         .map((i) => $("gw-" + i)).filter((el) => !!el);
       if (lit.length) return lit;
-      // Then "Lock in", the help button that grades it, off the class it is wearing, so the
-      // hole and the pulse cannot disagree about whether it is time to press.
+      // Then "Lock in", the help button that grades it, found by the class that makes it pulse.
       const check = $("guess-tell");
       if (check && /\bwalk-point\b/.test(check.className || "")) return [check];
-      // The question itself, not the whole panel. Everything already bought sits
-      // in the same box above it, and a hole big enough to hold that lights the
-      // part of the lesson that is over. The question is written last into the
-      // body, so it is the body's last child.
+      // Then the question itself, not the whole panel, which also holds the steps already taken. The question is
+      // written last into the body, so it is the body's last child.
       const kids = (body && body.children) || [];
       if (body) out.push(kids[kids.length - 1] || body);
-      // A question asked in the clue has to light the clue words it is about,
-      // not only itself: a hole that stops at the question leaves the words it
-      // asks for dimmed behind the scrim. Reached whenever the walk is not
-      // pointing at specific words, so the clue's own asking row decides.
+      // A question asked in the clue lights the clue words it is about too, or they would be dimmed.
       const row = $("hint-clue") && $("hint-clue").querySelector
         ? $("hint-clue").querySelector(".guess-clue.ask") : null;
       if (row) out.unshift(row);
     } else if (nuxTypeIt(on)) {
-      // Type it in: the letter strip in the panel and nothing else. The line
-      // gives the answer, so the pieces it was worked out from need no light,
-      // and the strip types into the same entry the grid does.
+      // Type it in: only the letter strip, which types into the same entry the grid does.
       const strip = $("hint-pattern");
       if (!strip) return [];
       out.push(strip);
     } else {
       const rung = nuxRung();
       if (!rung) return [];
-      // The rung and nothing else: the step being pointed at is the one thing
-      // to act on, and the rungs already climbed are behind the scrim with the
-      // rest of the page.
+      // Only the rung: the ones already climbed stay behind the scrim.
       out.push(rung);
     }
     return out;
   }
 
-  // Puts the walk's current sentence in ONE of the two places it can be said,
-  // and empties the other. `say` is the caption beside the hole when there is a
-  // hole; `lit` is false when there is no hole and the line in the panel has to
-  // say it, which empties the caption rather than leaving last step's words in
-  // a node that is only hidden. Also
-  // the write guard: this runs on every scroll event, and rewriting text that
-  // has not changed is a layout on every frame of a phone scroll.
+  // Puts the walk's sentence in ONE of the two places it can be said and empties the other: the caption `say` when
+  // there is a hole (`lit`), else the line in the panel. Text is written only when it changed, because this runs
+  // on every scroll event and each rewrite costs a layout.
   function sayIt(line, say, lit) {
     const inSpot = !!(lit && nuxSaid && say);
     const words = { line: inSpot ? "" : nuxSaid, say: inSpot ? nuxSaid : "" };
@@ -430,8 +309,7 @@ import { refreshAll } from "./open.js";
   export function spotlightDraw() {
     const spot = $("spotlight");
     if (!spot) return;
-    // nuxDrawn, not nux: the line and the light are the same instruction, so the
-    // scrim is up exactly when the sentence explaining it is on screen.
+    // nuxDrawn, not nux: the scrim is up only while the sentence explaining it is on screen.
     const els = nuxDrawn ? walkTargets() : [];
     if (!els.length) {
       spot.classList.add("hidden");
@@ -442,8 +320,7 @@ import { refreshAll } from "./open.js";
     const pad = 6;
     const top = Math.min.apply(null, boxes.map((b) => b.top)) - pad;
     const left = Math.min.apply(null, boxes.map((b) => b.left)) - pad;
-    // Page coordinates: the rects come back in viewport space, and the hole is
-    // placed in the page so that scrolling moves the two together.
+    // Page coordinates, so that scrolling moves the hole with the page; the rects are in viewport space.
     const sy = window.pageYOffset || 0;
     const sx = window.pageXOffset || 0;
     spot.style.setProperty("top", Math.round(top + sy) + "px");
@@ -452,15 +329,9 @@ import { refreshAll } from "./open.js";
       Math.round(Math.max.apply(null, boxes.map((b) => b.right)) - left + pad) + "px");
     const bottom = Math.max.apply(null, boxes.map((b) => b.bottom)) + pad;
     spot.style.setProperty("height", Math.round(bottom - top) + "px");
-    // The sentence rides the spotlight instead of sitting inside the hole. The
-    // hole is then only ever the thing to tap, which is the point of darkening
-    // the page at all: a hole stretched to reach the line in the panel is most
-    // of a phone screen, and lights nothing.
-    // Below the hole, unless the hole is near the foot of the window.
-    // The caption is measured, not assumed: its words and the hole's width both
-    // change its height, and the margin between it and the hole goes with it.
-    // The scroll and resize listeners below redraw as the page moves, so the
-    // side it lands on is always a fact about the window as it is now.
+    // The sentence sits beside the hole, not inside it: a hole stretched to reach the panel's line would light
+    // most of a phone screen. Below the hole, unless the window ends too soon. The caption is measured because its
+    // words and the hole's width both change its height.
     const sayEl = $("spot-say");
     sayIt($("nux"), sayEl, true);
     spot.classList.remove("hidden");

@@ -9,16 +9,9 @@ import { renderPicker, resetListCaches } from "./picker.js";
 import { adoptRow, at } from "./open.js";
 
   // ---------- the list, on demand ----------
-  // Paul 11-02: "It should be progressive. Download what we show."
-  // (DESIGN-progressive-index.md.) A progressive boot hands this file a PARTIAL
-  // index: INDEX.puzzles is only the newest rows, INDEX.partial is true and
-  // INDEX.idx = {live, stat} is head-live.json and head-static's table. The
-  // rest of the list comes from puzzles/idx/ when something needs it, a series
-  // and year at a time (loadShards), and each arrival is merged in the order
-  // fetch_puzzle.py sorts the index in.
-  //
-  // index.html's loader sets INDEX.idx (ctIdx.compose of head-live and
-  // head-static). If a shard will not load, loadShards calls back false.
+  // A progressive boot hands this file a PARTIAL index: INDEX.puzzles is only the newest rows, INDEX.partial is
+  // true and INDEX.idx = {live, stat} is head-live.json and head-static's table (index.html, ctIdx.compose). The
+  // rest comes from puzzles/idx/ when something needs it, a series and year at a time (loadShards).
   const IDX_ALL_MS = 1500;        // a focus waits this long for a typed series before loading the rest
   const IDX_BUNDLE_MIN = 12;      // more shards than this come as the one bundle
   const idxHave = new Set();      // "series/year" keys merged so far
@@ -34,7 +27,7 @@ import { adoptRow, at } from "./open.js";
     idxWaiters = [];
     w.forEach((f) => f(ok));
   }
-  // New rows in; everything computed from the old list is stale, so rebuild and redraw.
+  // Everything computed from the old list is stale once new rows are in, so rebuild and redraw.
   function idxMerge(rows, unlisted) {
     const seen = new Set(INDEX.puzzles.map((p) => p.id));
     rows.forEach((r) => { if (!seen.has(r.id)) { seen.add(r.id); INDEX.puzzles.push(r); } });
@@ -49,18 +42,15 @@ import { adoptRow, at } from "./open.js";
   }
   function idxRefresh() {
     buildTables();
-    // The row the open puzzle was drawn from may have been made from its own
-    // file (fastOpen) before the real one arrived: adoptRow takes the real one.
+    // The open puzzle's row may have been made from its own file (fastOpen in boot.js): take the real one.
     if (S.meta && S.P && BY_ID[S.meta.id] !== S.meta) adoptRow(BY_ID[S.meta.id]);
     resetListCaches();
     migrateSavedIds();
     const panel = $("picker-panel");
     if (panel && !panel.classList.contains("hidden")) renderPicker();
   }
-  // The shards named (keys: "series/year" strings; all when omitted) are
-  // fetched, merged, and cb(true) called; cb(false) if the list could not be
-  // completed at all. Safe to call again before an answer: a shard already in
-  // flight is not asked for twice.
+  // Fetches and merges the shards named (keys: "series/year" strings; all when omitted), then calls cb(true), or
+  // cb(false) if any fetch failed. A shard already in flight is not asked for twice, and cb does not wait for it.
   export function loadShards(keys, cb) {
     cb = cb || function () {};
     if (listFull()) return cb(true);
@@ -78,7 +68,7 @@ import { adoptRow, at } from "./open.js";
       .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
     const settle = (ok) => {
       if (ok) { idxMerge(rows, unlisted); cb(true); return; }
-      // puzzles/idx is not whole: keep what did arrive and say the list is not complete.
+      // Keep what did arrive.
       if (rows.length) idxMerge(rows, unlisted);
       cb(false);
     };
@@ -107,8 +97,8 @@ import { adoptRow, at } from "./open.js";
     if (left === 0) { settle(!bad); }
     return undefined;
   }
-  // Everything, in a moment: a focus on the search box says a search may be
-  // coming, but a series typed first should be answered by its own shards.
+  // Everything, in a moment: a focus on the search box says a search may be coming, but a series typed first
+  // should be answered by its own shards.
   export function loadAllSoon() {
     if (listFull() || idxAllTimer !== null) return;
     idxAllTimer = setTimeout(() => { idxAllTimer = null; loadShards(); }, IDX_ALL_MS);
@@ -126,9 +116,8 @@ import { adoptRow, at } from "./open.js";
     });
     return out;
   }
-  // What a query needs from the shards not here yet. A term that names a
-  // series ("281 genius") asks for that series' shards first and the rest
-  // follow in a moment; any other query or menu needs every row now.
+  // What a query needs from the shards not here yet. A series with at most a number beside it ("281 genius") asks
+  // for that series' shards first and the rest follow; any other query or menu needs every row now.
   export function loadForQuery(q) {
     if (listFull()) return;
     const terms = q.split(/\s+/).filter(Boolean);
@@ -145,9 +134,8 @@ import { adoptRow, at } from "./open.js";
     const keys = Object.keys(idxManifest()).filter((k) => series.indexOf(k.split("/")[0]) >= 0);
     loadShards(keys, () => { loadAllSoon(); });
   }
-  // A shared link whose id is not one this list knows: a series-date alias
-  // ("metro-20260105") needs that series' shards, and if they do not name it
-  // either, or the link is a bare number, every row is fetched.
+  // A shared link whose id this list does not know: a series-date alias ("metro-20260105") needs that series'
+  // shards. If they do not name it either, or the link is a bare number, every row is fetched.
   export function loadForLink(raw, cb) {
     if (listFull() || IS_ID[raw] || BY_ID[raw]) return cb();
     const series = Object.keys(idxManifest()).map((k) => k.split("/")[0])
@@ -158,7 +146,7 @@ import { adoptRow, at } from "./open.js";
     });
   }
 
-  // Saved progress moves with the id, once. Anyone mid-grid keeps their grid.
+  // Saved progress moves with the id, once.
   export function migrateSavedIds() {
     const keys = store.keys().filter((k) => k.indexOf("ct:") === 0);
     keys.forEach((k) => {
@@ -167,8 +155,7 @@ import { adoptRow, at } from "./open.js";
       const id = canonicalId(old);
       if (id === old) return;
       const v = store.get(k, null);
-      // Never clobber: if this browser has already played the namespaced one,
-      // that save is the newer of the two and the old key is just debris.
+      // Never clobber: a save already under the new id is the newer of the two.
       if (v && !store.get("ct:" + id, null)) store.set("ct:" + id, v);
       store.del(k);
     });
@@ -176,22 +163,9 @@ import { adoptRow, at } from "./open.js";
     if (last) store.set("ct:last", canonicalId(last));
   }
 
-  // A puzzle file is fetched when something needs it, and not before.
-  //
-  // Loading every puzzle in the index before painting would be hundreds of
-  // requests and over a megabyte to put one crossword on the screen. Two things
-  // need a puzzle's contents — openPuzzle, and pickerStatus for a puzzle you
-  // have already put letters in — and both of them ask for it.
-  //
-  // puzzleLoad[id] is the queue of callbacks while the file is in flight, and 1
-  // once it has settled. Settled, not loaded: a file that 404s answers everyone
-  // waiting and is never asked for again, because a loader that retries on
-  // missing is a loader that spins.
-  // A fetch that cannot hang. A captive or dead wifi accepts the connection and
-  // never answers, and a bare fetch then waits forever: the page sat blank (Paul,
-  // 11-27). This gives up when no ANSWER (headers) has arrived in `ms`, with the
-  // same rejection a dead network gives, so every caller has exactly one failure
-  // path. A body that is slow once the answer began is left alone.
+  // A fetch that cannot hang: a captive or dead wifi accepts the connection and never answers, and a bare fetch
+  // then waits forever. This gives up when no headers have arrived in `ms`, with a rejection as a dead network
+  // gives. A body that is slow once the answer began is left alone.
   const NET_WAIT_MS = 8000;
   export function fetchWithin(url, opts, ms) {
     const ctl = window.AbortController ? new AbortController() : null;
@@ -201,6 +175,9 @@ import { adoptRow, at } from "./open.js";
       .then((r) => { clearTimeout(timer); return r; }, (e) => { clearTimeout(timer); throw e; });
   }
 
+  // A puzzle file is fetched only when something needs its contents. puzzleLoad[id] is the queue of callbacks
+  // while the file is in flight, and 1 once it has settled. Settled, not loaded: a file that 404s is never asked
+  // for again.
   export const puzzleLoad = {};
   export function loadPuzzle(id, done) {
     const q = puzzleLoad[id];
@@ -209,10 +186,8 @@ import { adoptRow, at } from "./open.js";
     const p = BY_ID[id];
     if (!p) return done();
     puzzleLoad[id] = [done];
-    // Settled for good only when the server ANSWERED (a puzzle, or a 404 that
-    // means it is gone). A network that never answered leaves the id free to be
-    // asked for again: otherwise one dropped connection made a puzzle
-    // permanently "missing" until the page was reloaded.
+    // Settled for good only when the server ANSWERED (a puzzle, or a 404). A network that never answered leaves
+    // the id free to be asked for again, or one dropped connection would lose the puzzle until a reload.
     let answered = false;
     const settle = () => {
       const waiting = puzzleLoad[id];
@@ -227,12 +202,10 @@ import { adoptRow, at } from "./open.js";
       s.onload = s.onerror = settle;
       document.head.appendChild(s);
     };
-    // The site ships puzzles/<id>.js.gz, not the .js (tools/stage_site.py:
-    // Pages counts the artifact uncompressed, and cannot serve a .gz with
-    // Content-Encoding), so it is fetched and inflated here and run the way
-    // the script tag would run it. The .js script tag is the way in wherever
-    // that fails: file:// (no fetch), a checkout served as it stands (no .gz
-    // built), and the Node harnesses, whose window has no fetch.
+    // The site ships puzzles/<id>.js.gz, not the .js (tools/stage_site.py: Pages counts the artifact uncompressed
+    // and cannot serve a .gz with Content-Encoding), so it is inflated here and run as a script tag would run it.
+    // The .js script tag is the fallback: file:// and the Node harnesses (no fetch), or a checkout with no .gz
+    // built.
     if (!window.fetch) { answered = true; return script(); }
     fetchWithin(at("puzzles/" + p.file + ".gz" + v))
       .then((r) => { answered = true; if (!r.ok) throw new Error("HTTP " + r.status); return r.arrayBuffer(); })
@@ -241,11 +214,9 @@ import { adoptRow, at } from "./open.js";
       .catch(() => (window.CRYPTIC_PUZZLES[id] || !answered ? settle() : script()));
   }
 
-  // The text in a .gz's bytes. DecompressionStream where the browser has it;
-  // inflate.js, loaded on first need, where it does not (Safari before 16.4,
-  // Firefox before 113). Bytes that are not gzip are taken as the text itself,
-  // for a server that sent the .gz with Content-Encoding and so had the
-  // browser inflate it already.
+  // The text in a .gz's bytes. inflate.js is for browsers without DecompressionStream (Safari before 16.4, Firefox
+  // before 113). Bytes that are not gzip are taken as the text itself, for a server that sent the .gz with
+  // Content-Encoding and so had the browser inflate it already.
   let inflateLoad = null;
   export function unzipText(buf) {
     const bytes = new Uint8Array(buf);
@@ -264,16 +235,9 @@ import { adoptRow, at } from "./open.js";
     return inflateLoad.then((gunzip) => new TextDecoder().decode(gunzip(bytes)));
   }
 
-  // The puzzles the picker needs the answers for: the ones with letters saved.
-  // pickerStatus stops at the saved progress for anything else, so fetching the
-  // rest would buy nothing. Idempotent, and called again when the picker opens,
-  // because a sync pull can hand this browser progress on a puzzle it has never
-  // held.
+  // Fetches the puzzles the picker needs the answers for: the ones with letters saved. `then` runs once per
+  // puzzle. Safe to call again, as the picker does when it opens: a sync pull can bring progress on a puzzle never
+  // fetched here.
   export function loadStartedPuzzles(then) {
-    // Driven off the SAVES, which are a handful, rather than off the whole
-    // catalogue filtered down to that handful — the picker calls this every
-    // time it opens. The two are the same set from opposite sides:
-    // savedProgress() holds only ids with letters, and BY_ID is the membership
-    // test the filter was making.
     Object.keys(savedProgress()).forEach((id) => { if (BY_ID[id]) loadPuzzle(id, then); });
   }
