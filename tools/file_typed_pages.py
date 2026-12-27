@@ -164,7 +164,7 @@ def clues_refused(verdict):
 
 
 def ledger_pages(fa, pids):
-    """{puzzle id: {edition: (edition, verdict, readAt, title hit, scan)}} of the pages whose last full read in the archive
+    """{puzzle id: {edition: (edition, verdict, readAt, title hit)}} of the pages whose last full read in the archive
     ledgers names one of `pids`, refused or not."""
     import series as series_meta
     want = collections.defaultdict(set)
@@ -184,11 +184,11 @@ def ledger_pages(fa, pids):
                     continue
     out = collections.defaultdict(dict)
     for edition, (row, vs) in ((e, r) for e, r in last.items() if r):
-        series, scan = fa.filing_series(fa.paper_of(fa.CACHE / edition)), row.get("scan") or {}
+        series, scan = fa.filing_series(fa.paper_of(fa.CACHE / edition)), (row.get("scan") or {}).get("puzzles") or ()
         for v in vs:
             if series in want.get(v["number"], ()):
-                hit = next((p for p in scan.get("puzzles") or () if p.get("number") == v["number"]), None)
-                out[series_meta.puzzle_id(series, v["number"])][edition] = (edition, v, str(row.get("readAt") or ""), hit, scan)
+                hit = next((p for p in scan if p.get("number") == v["number"]), None)
+                out[series_meta.puzzle_id(series, v["number"])][edition] = (edition, v, str(row.get("readAt") or ""), hit)
     return out
 
 
@@ -197,7 +197,7 @@ def new_copy(fa, pages, typed):
     clue unread. `pages`: its ledger_pages; `typed`: {reader: grid rows}."""
     if len(pages) != 1:
         return None, None, f"gate: {'two days' if pages else 'no ledger row'} for the number" + f" {sorted(pages)}" * bool(pages)
-    (edition, was, read_at, hit, scan), = pages.values()
+    (edition, was, read_at, hit), = pages.values()
     if not clues_refused(was):
         return None, None, f"gate: the ledger refuses the page itself: {was['refused']}"[:200]
     d, number, leaf = fa.CACHE / edition, was["number"], was.get("leaf", (hit or {}).get("leaf"))
@@ -210,8 +210,10 @@ def new_copy(fa, pages, typed):
     if why:
         return None, None, why
     paper = fa.paper_of(d)
-    puzzle = fa.build(number, day, rows, "image", {}, fa.edition_of(d, scan) if scan.get("item") else edition, leaf,
-                      series=fa.filing_series(paper), name=paper.name.format(number), url=fa.page_url(d, scan, leaf))
+    # the page's own address, as fa.page_url gives it: read here, for that asks the media disk's manifest, which a local copy lacks
+    url = json.loads((d / "pages.json").read_text()).get("url") or fa.PAGE_URL.format(edition=edition, leaf=leaf)
+    puzzle = fa.build(number, day, rows, "image", {}, edition, leaf, series=fa.filing_series(paper),
+                      name=paper.name.format(number), url=url)
     return puzzle, (edition, {"number": number, "leaf": leaf, "grid": "image"}, read_at, hit), None
 
 
