@@ -1157,6 +1157,49 @@ def jumbo_solution_window(prod, day, gale):
 NO_CROSSWORD = "no crossword in the issue's contents"
 
 
+#: A request for one page of an issue ("page-14"), as a kind: the page of an issue whose saved page was the wrong one.
+PAGE_KIND = re.compile(r"page-(\d{1,3})")
+
+
+def known_kind(kind):
+    return kind in KINDS or bool(PAGE_KIND.fullmatch(kind))
+
+
+def matcher(prod, kind=None):
+    """The matcher number a lookup of `kind` in `prod` is kept with."""
+    return MATCHER[prod if kind is None or PAGE_KIND.fullmatch(kind) else kind]
+
+
+def asked_page(prod, day, dvis, page, docs):
+    """The entry for `page` of the issue, after the article its contents name as the crossword when that is another
+    than the day's entry has (whose page, saved already, was the wrong one: "held", never tried again). Marked
+    "alone", as no title need name it, and "asked"."""
+    was = docs.get(f"{prod}/{day.isoformat()}") or {}
+    found = []
+    for dvi in dvis:
+        e = entry(prod, dvi, sunday=day.weekday() == 6, day=day)
+        found += [{k: v for k, v in o.items() if k != "others"} for o in (e, *((e or {}).get("others") or ()))
+                  if o and own_entry(prod, o)]
+    for dvi in dvis:
+        by_page = {int(p["pageNumber"]): p["mediaRecordId"] for p in dvi.get("pageDocuments") or ()}
+        arts = [a for a in articles(dvi["originalDocument"].get("articleTableOfContents"))
+                if str(a["docId"]).upper() not in REJECTED_DOCS and int(a["startingPage"]) <= page]
+        # An article of that page, else the nearest before it: its id only names the file.
+        a = max(arts, key=lambda a: int(a["startingPage"]), default=None)
+        if a and page in by_page:
+            found.append({"doc": a["docId"], "title": "Crossword", "page": page, "records": [by_page[page]]})
+    seen, held = {str(was.get("doc", "")).upper()}, [was["records"]] if was.get("records") else []
+    out = []
+    for e in found:
+        if e["doc"].upper() not in seen and e["records"] not in held:
+            seen.add(e["doc"].upper())
+            out.append(e)
+    if not out:
+        return {"why": f"no page {page} to ask for but the one held"}
+    return {**out[0], "how": "asked page", "alone": True, "asked": page, "held": held,
+            **({"others": out[1:]} if out[1:] else {})}
+
+
 def lookup(prod, day, gale, number=None, kind=None, docs=None):
     """The entry for `day`, or {"why": ...} when Gale has no such crossword.
     `kind` LISTENER_KIND: the Saturday Times' Listener article, JUMBO_KIND:
@@ -1168,6 +1211,9 @@ def lookup(prod, day, gale, number=None, kind=None, docs=None):
     if kind == CONTENTS_KIND:
         keep_contents(prod, day, [gale.issue(prod, i) for i in issues])
         return {"why": "contents kept"}
+    if kind and PAGE_KIND.fullmatch(kind):
+        return asked_page(prod, day, [gale.issue(prod, i) for i in issues], int(PAGE_KIND.fullmatch(kind)[1]),
+                          load() if docs is None else docs)
     titles, dvis, alone = [], [], None
     for i in issues:
         dvi = gale.issue(prod, i)
@@ -1390,6 +1436,12 @@ def compact(cache=CACHE, min_lines=1000):
     cache.parent.mkdir(parents=True, exist_ok=True)
     with open(cache.with_suffix(".lock"), "w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
+        try:
+            lines = cache.read_bytes().count(b'\n{"_key": ')
+        except OSError:
+            return False
+        if lines < min_lines:  # counted, not parsed: a start read 58 MB of JSON to find nothing to fold
+            return False
         docs, n = read_log(cache)
         if n < min_lines:
             return False

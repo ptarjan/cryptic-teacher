@@ -529,7 +529,7 @@ def lay_out_fetched(day, doc, data, entry, cache=CACHE, prod="TTDA", staging=Non
     item = ITEM if prod == "TTDA" else (PRIZE if prize else other_of(prod, day)).item
     url = DOC_URL.format(doc) if prod == "TTDA" else gale_docs.PERMALINK.format(doc=doc, prod=prod)
     d = Path(staging or cache) / item.format(day.year) / day.isoformat()
-    if staging and d.exists():
+    if staging and (d.exists() or "asked" in entry):  # an asked page joins the wrong one, which the other machine holds
         d = d.with_name(f"{d.name}~{doc}")
         for k in itertools.count(2):
             if not d.exists():

@@ -29,6 +29,12 @@ the Telegraph's (TGRH), which are staged on this machine (TGRH_STAGING).
 Every paper's downloads count against the one LIMITS
 window: Gale's cap is per IP, not per archive.
 
+Only the archive's own answers are waited for in turn: each page is laid out
+and kept in a thread beside the next download (run's `beside`), delivered in
+another (push_soon), and the queue is planned again in a process beside both
+(Planner). A page without a grid is searched for by the downloading thread,
+as every request to the archive is made by it, one at a time and paced.
+
 Pace (Pacer): GAP seconds between downloads, jittered, an occasional
 longer PAUSE, never more than WINDOW_MAX in WINDOW seconds.
 
@@ -67,6 +73,7 @@ seconds, at most IDLE_MAX times in a row.
 """
 import argparse
 import collections
+import concurrent.futures
 import datetime
 import http.client
 import json
@@ -129,6 +136,16 @@ IDLE, IDLE_MAX = 180.0, 20
 #: the staged dates move only with a sync): not sooner, for a plan takes about three minutes on the busy server
 #: (17:27 to 17:30, 2026-12-26), as long as six downloads.
 REPLAN = 45
+#: Rows a plan hands over (more than REPLAN: the next plan is worked out while they are fetched, and had taken 20
+#: minutes on 2026-12-27), and the rows taken from it at a time, so that a newer plan is soon followed.
+PLAN_ROWS, BATCH = 400, 5
+#: Pages downloaded and not yet kept at which the next download waits for the oldest.
+AHEAD = 3
+#: The rows a reloaded run had left, for the next to start on while its own first plan is made; not after NEXT_KEEP s.
+NEXT_ROWS = Path(os.path.expanduser("~/.cache/gale_inbox/next_rows.pickle"))
+NEXT_KEEP = 6 * 3600
+#: Seconds a run that ends waits for the pages on their way to the desktop (those left stay staged for the next run).
+PUSH_WAIT = 120
 #: Seconds a planning process may take: 44 s on a quiet server, ten minutes on a stalled one.
 PLAN_TIMEOUT = 1800
 #: A Gale page PDF is a whole newspaper page: far more than this.
@@ -313,13 +330,48 @@ def in_window(path, fetched, now):
         new_window(path, now)
         return now, 0
     start = stamp(w["start"])
-    mine = 0
-    for e in load(fetched).values():
+    return start, w.get("before", 0) + len(noted_since(fetched, start))
+
+
+_NOTED = {}  # path: (inode, bytes read, start, {doc id: when it was noted})
+
+
+def noted_since(path, start):
+    """{doc id: time} of the downloads noted in the log `path` at `start` or later. Only the lines added since the
+    last call are read (10 MB, before every download: 0.35 s of CPU, 8 s of waiting for it on 2026-12-27); the
+    whole log when it was rewritten (gale_docs.compact) or an earlier start is asked for."""
+    try:
+        st = os.stat(path)
+    except OSError:
+        return {}
+    ino, read, since, ats = _NOTED.get(str(path), (None, 0, None, None))
+    tail = None
+    if ino == st.st_ino and read <= st.st_size and since <= start:
+        with open(path, "rb") as f:
+            f.seek(read)
+            tail = f.read()
+        if tail[:3] not in (b"", b'\n{"'):
+            tail = None  # not what gale_docs.keep appends: another file's middle
+    if tail is None:
+        read, ats, new = st.st_size, {}, load(path)
+    else:
+        whole = tail[:tail.rfind(b"\n") + 1]
+        read, new = read + len(whole), {}
+        for line in whole.splitlines():
+            if line.strip():
+                try:
+                    row = json.loads(line)
+                    new[row["_key"]] = row["_val"]
+                except (ValueError, KeyError, TypeError):
+                    continue
+    for doc, e in new.items():
         try:
-            mine += stamp(e["at"]) >= start
-        except (KeyError, ValueError):
-            continue
-    return start, w.get("before", 0) + mine
+            ats[doc] = stamp(e["at"])
+        except (KeyError, ValueError, TypeError):
+            ats.pop(doc, None)
+    ats = {doc: at for doc, at in ats.items() if at >= start}
+    _NOTED[str(path)] = (st.st_ino, read, start, ats)
+    return ats
 
 
 def mean_gap(fetched, now, last=20):
@@ -646,8 +698,113 @@ def plan(got, skip=SKIP, only=None):
     return out
 
 
-def planned(skip=SKIP, only=None, log=print, run=subprocess.run):
-    """(the documents already got, the next REPLAN rows of plan()) worked out in a process of its own: the lookup
+_PLANNING = []  # the planning process running now
+
+
+def plan_process(cmd, check=True, timeout=PLAN_TIMEOUT):
+    """subprocess.run for planned(), whose process stop_planning can end (then Reload)."""
+    with subprocess.Popen(cmd) as p:
+        _PLANNING[:] = [p]
+        try:
+            rc = p.wait(timeout)
+        except subprocess.TimeoutExpired:
+            p.kill()
+            raise
+        finally:
+            stopped = not _PLANNING
+            _PLANNING.clear()
+    if stopped:
+        raise Reload("the run ended while it planned")
+    if check and rc:
+        raise subprocess.CalledProcessError(rc, cmd)
+
+
+def stop_planning():
+    """End the planning process this run started, if one is running."""
+    for p in list(_PLANNING):
+        _PLANNING.clear()
+        p.terminate()
+
+
+class Planner:
+    """run()'s `planner`: each call gives (the documents already got, the next BATCH rows). `plan() -> (got, rows)`
+    (planned) runs in a thread, beside the downloads: again after REPLAN rows, or once REQUESTS changed, and the
+    downloads wait for it only with no row left. A row handed out since shortly before a plan began is not handed out
+    again from it. `left`: what an earlier run had left (restore), fetched while the first plan is made. `nap(s)`
+    waits, and raises Reload when one is asked."""
+
+    def __init__(self, plan, nap=time.sleep, left=None, asks=None, log=print):
+        self.plan, self.nap, self.asks, self.log = plan, nap, asks or REQUESTS, log
+        self.got, self.rows = left or (set(), [])
+        self.pool = concurrent.futures.ThreadPoolExecutor(1, thread_name_prefix="plan")
+        self.next, self.asked = None, None
+        self.handed = REPLAN if self.rows else 0  # rows since the last plan; one an earlier run left is due at once
+        self.last, self.since = set(), set()
+
+    def moved(self):
+        try:
+            return os.stat(self.asks).st_mtime_ns
+        except OSError:
+            return None
+
+    def begin(self):
+        self.asked, self.since = self.moved(), set(self.last)
+        self.next = self.pool.submit(self.plan)
+
+    def adopt(self):
+        """Go over to the plan being made, once it is there."""
+        if self.next and self.next.done():
+            done, self.next = self.next, None
+            self.got, rows = done.result()
+            self.rows = [r for r in rows if row_key(r) not in self.since]
+            self.handed = 0
+
+    def __call__(self):
+        self.adopt()
+        if not self.next and (not self.rows or self.handed >= REPLAN or self.moved() != self.asked):
+            self.begin()
+        if not self.rows:
+            while not self.next.done():
+                self.nap(1.0)
+            self.adopt()
+        batch, self.rows = self.rows[:BATCH], self.rows[BATCH:]
+        self.last = {row_key(r) for r in batch}
+        self.since |= self.last
+        self.handed += len(batch)
+        return self.got, batch
+
+    def leave(self, key, path=None):
+        """End, keeping the rows not handed out for the next run asked for the same rows (`key`; None: keep none)."""
+        stop_planning()
+        self.pool.shutdown(wait=True, cancel_futures=True)
+        if self.rows and key is not None:
+            tmp = (path or NEXT_ROWS).with_suffix(".tmp")
+            tmp.write_bytes(pickle.dumps({"key": key, "at": time.time(), "got": self.got, "rows": self.rows}))
+            tmp.replace(path or NEXT_ROWS)
+
+
+def row_key(row):
+    """A plan row without its cache entry."""
+    return (row[0], row[1], *row[3:])
+
+
+def restore(key, path=None, now=None):
+    """What Planner.leave kept for a run asked for `key`, once: (got, rows), or None when there is none, it is older
+    than NEXT_KEEP or was for other rows. A row an older matcher picked waits for the plan."""
+    path = path or NEXT_ROWS
+    try:
+        kept = pickle.loads(path.read_bytes())
+        path.unlink()
+        if kept["key"] != key or (time.time() if now is None else now) - kept["at"] > NEXT_KEEP:
+            return None
+        rows = [r for r in kept["rows"] if r[2] is None or not gale_docs.stale(r[0], r[2])]
+        return (kept["got"], rows) if rows else None
+    except (OSError, pickle.UnpicklingError, EOFError, KeyError, TypeError, ValueError):
+        return None
+
+
+def planned(skip=SKIP, only=None, log=print, run=plan_process):
+    """(the documents already got, the next PLAN_ROWS rows of plan()) worked out in a process of its own: the lookup
     cache, the editions' manifest and the filed list it reads take ~250 MB, which goes with it (2026-12-26: this
     process stood at 490 MB between plans). One that fails is planned in this process, so no download waits on it."""
     with tempfile.TemporaryDirectory(prefix="gale-plan-") as d:
@@ -665,7 +822,7 @@ def planned(skip=SKIP, only=None, log=print, run=subprocess.run):
 def plan_now(skip=SKIP, only=None):
     """planned()'s answer, worked out in this process."""
     got = have_docs() | parked(BROKEN, time.time())
-    return got, plan(got, skip, only)[:REPLAN]
+    return got, plan(got, skip, only)[:PLAN_ROWS]
 
 
 def solution_rows(got, docs=None, prods=None, years=None):
@@ -684,7 +841,8 @@ def solution_rows(got, docs=None, prods=None, years=None):
 #: a bare ISO date is the Times'; PROD/date (INDA/1995-01-01, the gale_docs
 #: cache-key form) another Gale product's (never rewritten here; a date with
 #: nothing to fetch costs nothing once looked up); PROD/kind/date
-#: (INDA/inda-prize/1997-03-09) its row of a gale_docs.KINDS kind. A leading "!" marks a date
+#: (INDA/inda-prize/1997-03-09) its row of a gale_docs.KINDS kind; TGRH/page-14/1931-05-08 a page of an issue whose
+#: saved page was the wrong one (gale_docs.asked_page), kept beside that one. A leading "!" marks a date
 #: urgent: a run narrowed by --only fetches it too, whatever its product.
 REQUESTS = Path(os.path.expanduser("~/.cache/gale_inbox/requests.txt"))
 
@@ -720,7 +878,7 @@ def requested_rows(path=None):
             head, _, d = w.rpartition("/")
             prod, _, kind = head.partition("/")
             try:
-                if prod and prod not in ("TTDA", "LSNR", *gale_inbox.OTHERS) or kind and kind not in gale_docs.KINDS:
+                if prod and prod not in ("TTDA", "LSNR", *gale_inbox.OTHERS) or kind and not gale_docs.known_kind(kind):
                     continue
                 out.append((prod or "TTDA", datetime.date.fromisoformat(d), *([kind] if kind else [])))
             except ValueError:
@@ -813,7 +971,7 @@ def day_alone(prod, day, ask, lookup_of, keep):
     kind = ask[2] if len(ask) > 2 else None
     keep(key(prod, day, *ask[:2], kind), {
         "why": DAY_ALONE, "at": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
-        "matcher": gale_docs.MATCHER[kind or prod], **({"kind": kind} if kind else {})})
+        "matcher": gale_docs.matcher(prod, kind), **({"kind": kind} if kind else {})})
     return True
 
 
@@ -827,8 +985,8 @@ def look_up(prod, day, gale, number=None, report=False, kind=None):
     else:
         e = (gale_docs.lookup_report if report else gale_docs.lookup)(prod, day, gale, number)
     e["at"] = datetime.datetime.now().astimezone().isoformat(timespec="seconds")
-    e["matcher"] = gale_docs.MATCHER[kind or prod]
-    if kind:
+    e["matcher"] = gale_docs.matcher(prod, kind)
+    if kind in gale_docs.KINDS:
         e["kind"] = kind
     gale_docs.keep(key(prod, day, number, report, kind), e)
     return e
@@ -883,9 +1041,24 @@ def push_staged(log=print):
     """One tgrh_push pass over TGRH_STAGING; a failure never stops the fetch."""
     try:
         import tgrh_push
-        tgrh_push.push(TGRH_STAGING, log=log)
+        return tgrh_push.push(TGRH_STAGING, log=log)
     except Exception as ex:  # the pages stay staged for the next pass
         log(f"TGRH push failed: {type(ex).__name__}: {ex}")
+        return 0
+
+
+_PUSHER = []
+
+
+def push_soon(log=print):
+    """push_staged in a thread of its own, unless one is at it: passes until one delivers nothing. A page staged as
+    the last one ends goes with the next page's."""
+    def passes():
+        while push_staged(log):
+            pass
+    if not (_PUSHER and _PUSHER[0].is_alive()):
+        _PUSHER[:] = [threading.Thread(target=passes, daemon=True)]
+        _PUSHER[0].start()
 
 
 def lattice_in(body):
@@ -894,15 +1067,16 @@ def lattice_in(body):
     return any(p.get("lattice") for p in gale_inbox.layout(body)[0]["pages"])
 
 
-def grid_page(prod, day, e, gale, get, log=print):
+def grid_page(prod, day, e, gale, get, log=print, holds=None):
     """(PDF, its entry) of the first page holding a grid, entry `e`'s own
     indexed page having held none: the scans round it, nearest first, then
     each other candidate article's page (e["others"], gale_docs.crosswords)
     and the scans round that; None when none does. For a guessed Telegraph
     page (gale_docs.even_guess) every candidate's own page comes before any scan
     round one. `get(entry)` downloads a
-    page; a scan already tried is not fetched twice."""
-    tried = {tuple(e["records"])}
+    page; a scan already tried is not fetched twice. `holds(PDF)`: whether it
+    holds a grid (lattice_in)."""
+    tried = {tuple(e["records"]), *(tuple(r) for r in e.get("held") or ())}
     cands = [e, *(e.get("others") or ())]
     own = [(k, {**c, "how": f"indexed p.{c['page']}"}) for k, c in enumerate(cands) if k]
     guessed = gale_docs.even_guess(prod, day, e)
@@ -922,7 +1096,7 @@ def grid_page(prod, day, e, gale, get, log=print):
             continue
         tried.add(tuple(near["records"]))
         body = get(near)
-        if lattice_in(body):
+        if (holds or lattice_in)(body):
             how = near["how"] if k == 0 else f"candidate {k + 1} of {len(cands)} ({cand['title']}): {near['how']}"
             near = {**{f: v for f, v in near.items() if f != "others"}, "how": how}
             log(f"{day} {near['doc']}: grid on {how}")
@@ -936,9 +1110,20 @@ def alert(text, quiet=False):
     wake_room.wake(f"Gale downloader: {text}" if quiet else f"Gale downloader stopped: {text}", CHANNEL, quiet=quiet)
 
 
+class Page:
+    """A page run() downloaded: its plan `row`, what it is, whether its grid is still to be looked for (`check`), when
+    it came (`at`) and, `done`, the future of its keeping (run's shelve)."""
+
+    def __init__(self, row, prod, day, doc, e, url, body, check):
+        self.row, self.prod, self.day, self.doc, self.e = row, prod, day, doc, e
+        self.url, self.body, self.check = url, body, check
+        self.at = self.done = None
+
+
 def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None, got_of=None, log=print,
         fetched=FETCHED, text_of=None, skip=SKIP, lookup_of=None, keep=None, limits=LIMITS, tell=None, reload=None, broken=BROKEN,
-        check_page=None, lookups_only=False, push=None, planner=None, control_of=None):
+        check_page=None, lookups_only=False, push=None, planner=None, control_of=None,
+        beside=None):
     """Fetch until `limit` downloads, no row left, or a stop. `lookups_only`
     (with a plan of rows not looked up, miss_rows): each is looked up and kept,
     nothing downloaded; `limit` counts the lookups and it ends with the last
@@ -946,12 +1131,17 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
     (`fetch(url) -> body`, `store(body, prod, day, doc, entry)`, `plan_of(got)`,
     `got_of()`, `lookup_of(prod, day)`, `fetched`, `limits`, `tell(text)`) stand
     in for Gale, the Mac, the logs and the room in the test. `planner() ->
-    (got, rows)` answers for got_of and plan_of at once (planned). Returns
+    (got, rows)` answers for got_of and plan_of at once (Planner). `beside`: a page is laid
+    out and kept in a thread while the next is downloaded (else at once). While
+    an error is being tried again nothing runs beside: each page is kept
+    before the next request, as the count of errors in a row needs. Returns
     (downloads, why it ended); raises Stop to stop, and Reload between two
     downloads when `reload()` says so."""
     pacer = pacer or Pacer()
     push = push or (push_staged if store is None else lambda log: None)
     check_page = (store is None and fetch is None) if check_page is None else check_page  # real runs only
+    beside = store is None if beside is None else beside
+    kept_push = push_soon if beside and push is push_staged else push
     sessions = {}  # one per product: a session on one archive 500s on another's
 
     def real_fetch(url):
@@ -983,6 +1173,7 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
             return
         now = pacer.clock()
         start, count = in_window(limits, fetched, now)
+        count += len(jobs)  # downloaded, not yet noted
         if count >= cap and start + span > now:
             log(f"{count} downloads in the window since {iso(start)}, the cap is {cap}: waiting until"
                 f" {iso(start + span)}")
@@ -1092,172 +1283,313 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
     keep = keep or gale_docs.keep
     got_of = got_of or have_docs
     n, errors, idle, outages = 0, 0, 0, 0
+    store_errors = 0  # pages in a row that could not be kept
     same = None  # (doc) while every error in the streak is a 5xx on that one document
     pending = None  # the doc skipped as broken, until a later download succeeds
-    while limit is None or n < limit:
-        if reload and reload():
-            raise Reload("reload asked")
-        if planner:
-            got, todo = planner()
+    failures = (urllib.error.URLError, http.client.HTTPException, OSError, subprocess.SubprocessError)
+    jobs = collections.deque()  # the pages downloaded and not yet noted, oldest first
+    mine = set()  # the documents this run got
+    again, rest = [], []  # rows to try again, and those of the batch after them
+    hands = concurrent.futures.ThreadPoolExecutor(1, thread_name_prefix="layout") if beside else None
+
+    def shelve(job):
+        """Lay job's page out and keep it; False, and nothing kept, when its page should hold a grid and does not."""
+        if job.check and not lattice_in(job.body):
+            return False
+        store(job.body, job.prod, job.day, job.doc, job.e)
+        if job.prod == "TGRH":
+            kept_push(log)
+        return True
+
+    def submit(job):
+        job.at = pacer.clock()
+        if hands:
+            job.done = hands.submit(shelve, job)
         else:
-            got = got_of() | parked(broken, pacer.clock())
-            todo = plan_of(got)[:REPLAN]
-        if not todo:
-            if lookups_only:
-                return n, "no stale miss left"
-            idle += 1
-            if idle > IDLE_MAX:
-                return n, f"no row to fetch after {IDLE_MAX} waits"
-            log(f"no row to fetch; waiting {IDLE:.0f}s ({idle}/{IDLE_MAX})")
-            pacer.sleep(IDLE)
-            continue
-        idle = 0
-        for prod, day, e, *ask in todo:
-            if limit is not None and n >= limit:
-                break
+            job.done = concurrent.futures.Future()
+            try:
+                job.done.set_result(shelve(job))
+            except failures as ex:
+                job.done.set_exception(ex)
+        jobs.append(job)
+
+    def landed(job):
+        nonlocal n, errors, same, pending, store_errors
+        errors, same, pending, store_errors = 0, None, None, 0
+        got.add(job.doc)
+        mine.add(job.doc)
+        if any(b["doc"] == job.doc for b in load(broken).get("docs", ())):  # a parked page came at last
+            unrecord(broken, "docs", job.doc)
+        note(job.doc, job.day, f"GALE_{job.doc}.pdf", fetched, job.at, job.prod)
+        n += 1
+        log(f"{datetime.datetime.now():%H:%M:%S} got {job.prod} {job.day} {job.doc} ({len(job.body):,} bytes) [{n}]")
+
+    def settle(job):
+        """Note `job`'s page once it is kept, or search for its grid when its page holds none."""
+        jobs.remove(job)
+        ex = job.done.exception()
+        if ex is None:
+            landed(job) if job.done.result() else search(job)
+        elif isinstance(ex, failures):
+            unkept(job, ex)
+        else:
+            raise ex
+
+    def settle_kept():
+        """Settle every page but those whose grid is to be searched for."""
+        for job in list(jobs):
+            if job in jobs and (job.done.exception() is not None or job.done.result()):
+                settle(job)
+
+    def settle_ready():
+        """Settle the pages done, and the oldest while AHEAD wait."""
+        while jobs and not again and (jobs[0].done.done() or len(jobs) >= AHEAD):
+            settle(jobs[0])
+
+    def settle_all():
+        while jobs and not again:
+            settle(jobs[0])
+
+    def unkept(job, ex):
+        """`job`'s page came but could not be kept: its row is tried again after a wait."""
+        nonlocal store_errors
+        store_errors += 1
+        log(f"{job.day} {job.doc}: {type(ex).__name__}: {ex} (error {store_errors}/{MAX_ERRORS})")
+        if store_errors >= MAX_ERRORS:
+            raise Stop(f"{MAX_ERRORS} errors in a row, the last {type(ex).__name__}: {ex}")
+        again.append(job.row)
+        fresh_session()
+        pacer.sleep(BACKOFF * store_errors)
+
+    def search(job):
+        """`job`'s page holds no grid: the pages grid_page finds one on, or its own after all, kept instead."""
+        nonlocal gale
+        prod, day, doc, e = job.prod, job.day, job.doc, job.e
+        holds = (lambda body: hands.submit(lattice_in, body).result()) if hands else None  # the layout thread's session
+        try:
+            gale = gale or gale_docs.Gale()
+            found = grid_page(prod, day, e, gale, lambda near: fetch_page(prod, day, near), log, holds)
+        except Stop:
+            raise
+        except failures as ex:
+            body = failed(ex, job.row, job.url, day, doc)
+            if body is not None:
+                submit(Page(job.row, prod, day, doc, e, job.url, body, False))
+                settle(jobs[-1])
+            return
+        body = job.body
+        if found:
+            body, chosen = found
+            if chosen["doc"].upper() != doc:
+                # Another candidate's page holds it: the cache names that article now.
+                asked = {"kind": f"page-{e['asked']}"} if "asked" in e else {}
+                chosen = {**chosen, **{k: e[k] for k in ("asked", "alone", "held") if asked and k in e}}
+                keep(key(prod, day, **asked), {**{k: v for k, v in chosen.items() if k != "how"},
+                                               "at": e.get("at"), "matcher": e.get("matcher")})
+                got.add(doc)
+                mine.add(doc)
+                doc = chosen["doc"].upper()
+            e = chosen
+        else:
+            tried = 1 + len(e.get("others") or ())
+            if e.get("how") == "page guess":  # looked up again, by previews (gale_docs.stale)
+                keep(key(prod, day), {**e, "gridless": True})
+            e = {**e, "how": f"no lattice on the pages of {tried} candidate article{'s' * (tried > 1)}"
+                             f" or {gale_docs.NEIGHBOURS} scans either side of each"}
+            log(f"{day} {doc}: {e['how']}")
+        submit(Page(job.row, prod, day, doc, e, job.url, body, False))
+        if errors or not hands:
+            settle(jobs[-1])
+
+    def failed(ex, row, url, day, doc):
+        """The archive did not give `doc`: counted, waited out or taken for its limit, and the row tried again (None);
+        or its PDF, when a probe of the limit got it."""
+        nonlocal errors, same, pending
+        settle_kept()  # they came before this error: the streak starts after them
+        errors += 1
+        status = getattr(ex, "code", None)
+        five = isinstance(status, int) and 500 <= status < 600
+        same = doc if five and same in (None, doc) else False
+        log(f"{day} {doc}: {type(ex).__name__}: {ex} (error {errors}/{MAX_ERRORS})")
+        again.append(row)
+        if errors >= MAX_ERRORS and same == doc and pending and not control_comes():
+            # A second document in a row with nothing between: Gale is failing
+            # broadly (its cap, an outage), so the first was not broken either.
+            unrecord(broken, "docs", pending)
+            log(f"{day} {doc}: HTTP {status} again with no download in between; {pending} is not"
+                f" broken after all, this is Gale's limit")
+            pending, errors, same = None, 0, None
+            fresh_session()
+            limit_shown = Stop(f"Gale answered HTTP {status} on two documents in a row ({ex})",
+                               refused=True, status=status)
+            if control:  # probed with the page known to download: `doc` may never come, limit or none
+                good, good_day, near = control
+                probe(limit_shown, gale_docs.download_url(good, good_day, near), good_day, near["doc"].upper())
+                pacer.finished()
+                return None
+            body = probe(limit_shown, url, day, doc)
+            pacer.finished()
+            again.remove(row)
+            return body
+        if errors >= MAX_ERRORS and same == doc:
+            pending = doc
+            park(broken, {"doc": doc, "prod": row[0], "day": str(day), "status": status, "at": iso(pacer.clock())})
+            log(f"{day} {doc}: HTTP {status} {errors} times in a row; parked, asked again later ({broken})")
+            errors, same = 0, None
+            return None
+        if errors >= MAX_ERRORS:
+            raise Stop(f"{MAX_ERRORS} errors in a row, the last {type(ex).__name__}: {ex}")
+        fresh_session()
+        pacer.sleep(BACKOFF * errors)
+        return None  # the row is still wanted
+
+    def fetch_rows():
+        """Until `limit`, no row left, a stop or a reload."""
+        nonlocal n, errors, idle, outages, same, gale, got, rest
+        while limit is None or n < limit:
             if reload and reload():
                 raise Reload("reload asked")
-            if e is None:
-                if dry:
-                    log(f"would look up {prod} {day}{' report' if ask[1:2] == [True] else ''}{' Listener article' if ask[2:] else ''}"
-                        f"{'' if lookups_only else ', then fetch it'}")
-                    continue
-                try:
-                    e = lookup_of(prod, day, *ask)
-                    dir_cache._trim_heap()  # a miss reads the lookup cache for the neighbouring weeks' pages
-                except (urllib.error.URLError, http.client.HTTPException, OSError, ValueError, KeyError) as ex:
-                    if outage_of(ex) and day_alone(prod, day, ask, lookup_of, keep):
-                        log(f"{day}: Gale answers 5xx for this day alone; set aside")
-                        continue
-                    if outage_of(ex):
-                        outages += 1
-                        log(f"{day}: lookup {type(ex).__name__}: {ex} (Gale outage {outages}/{len(OUTAGE_WAITS)})")
-                        if outages > len(OUTAGE_WAITS):
-                            raise Stop(f"Gale answered 5xx for {sum(OUTAGE_WAITS) // 60} min, the last a lookup's {ex}")
-                        gale = None
-                        pacer.sleep(OUTAGE_WAITS[outages - 1])
-                        break
-                    errors += 1
-                    same = False
-                    log(f"{day}: lookup {type(ex).__name__}: {ex} (error {errors}/{MAX_ERRORS})")
-                    if errors >= MAX_ERRORS:
-                        raise Stop(f"{MAX_ERRORS} errors in a row, the last a lookup's {type(ex).__name__}: {ex}")
-                    gale = None
-                    pacer.sleep(BACKOFF * errors)
-                    break
-                outages = 0
-                if lookups_only:
-                    n, errors = n + 1, 0
-                    log(f"{prod} {day}: {e.get('why') or 'found ' + e['doc'] + ' ' + repr(e.get('title'))} [{n}]")
-                    continue
-                if "doc" not in e:
-                    log(f"{day}: {e.get('why')}")
-                    continue
-                looked = True
+            if planner and (again or rest):  # what is left of the batch, the rows that failed first
+                todo, rest = again + rest, []
+                got |= parked(broken, pacer.clock())
+            elif planner:
+                got, todo = planner()
+                got |= mine | parked(broken, pacer.clock())
             else:
-                looked = False
-            doc = e["doc"].upper()
-            if doc in got:
-                if looked:
-                    # Logged so a long run of re-checks is not read as a stall.
-                    log(f"{prod} {day}: looked up again, {doc} already got")
-                continue
-            # A report is printed in a later issue than its puzzle's.
-            day = datetime.date.fromisoformat(e["day"]) if "day" in e else day
-            url = gale_docs.download_url(prod, day, e)
-            if dry:
-                log(f"would fetch {prod} {day} {doc} {e.get('title', '')}")
-                n += 1
-                continue
-            while prod == "TGRH" and (held := staged_bytes()) >= STAGING_MAX:
-                push(log)
-                if staged_bytes() < STAGING_MAX:
-                    break
-                log(f"paused: {TGRH_STAGING} holds {held / 1e9:.1f} GB (limit {STAGING_MAX / 1e9:.0f} GB);"
-                    f" looking again in {IDLE:.0f}s")
+                got = got_of() | parked(broken, pacer.clock())
+                todo = plan_of(got)[:REPLAN]
+            again.clear()
+            if not todo:
+                if lookups_only:
+                    return n, "no stale miss left"
+                settle_all()
+                if again:
+                    continue
+                idle += 1
+                if idle > IDLE_MAX:
+                    return n, f"no row to fetch after {IDLE_MAX} waits"
+                log(f"no row to fetch; waiting {IDLE:.0f}s ({idle}/{IDLE_MAX})")
                 pacer.sleep(IDLE)
-            hold()
-            pacer.wait()
-            try:
-                try:
-                    body = pdf_of(fetch, url, day, doc, text_of)
-                except Stop as first:
-                    if not first.refused:
-                        raise
-                    body = refused(first, url, day, doc)
-                pacer.finished()
-                if check_page and not e.get("kind") and "day" not in e and not lattice_in(body):
-                    gale = gale or gale_docs.Gale()
-                    found = grid_page(prod, day, e, gale, lambda near: fetch_page(prod, day, near), log)
-                    if found:
-                        body, chosen = found
-                        if chosen["doc"].upper() != doc:
-                            # Another candidate's page holds it: the cache names that article now.
-                            keep(key(prod, day), {**{k: v for k, v in chosen.items() if k != "how"},
-                                                  "at": e.get("at"), "matcher": e.get("matcher")})
-                            got.add(doc)
-                            doc = chosen["doc"].upper()
-                        e = chosen
-                    else:
-                        tried = 1 + len(e.get("others") or ())
-                        if e.get("how") == "page guess":  # looked up again, by previews (gale_docs.stale)
-                            keep(key(prod, day), {**e, "gridless": True})
-                        e = {**e, "how": f"no lattice on the pages of {tried} candidate article{'s' * (tried > 1)}"
-                                         f" or {gale_docs.NEIGHBOURS} scans either side of each"}
-                        log(f"{day} {doc}: {e['how']}")
-                store(body, prod, day, doc, e)
-                if prod == "TGRH":
-                    push(log)
-            except Stop:
-                raise
-            except (urllib.error.URLError, http.client.HTTPException, OSError,
-                    subprocess.SubprocessError) as ex:
-                errors += 1
-                status = getattr(ex, "code", None)
-                five = isinstance(status, int) and 500 <= status < 600
-                same = doc if five and same in (None, doc) else False
-                log(f"{day} {doc}: {type(ex).__name__}: {ex} (error {errors}/{MAX_ERRORS})")
-                if errors >= MAX_ERRORS and same == doc and pending and not control_comes():
-                    # A second document in a row with nothing between: Gale is failing
-                    # broadly (its cap, an outage), so the first was not broken either.
-                    unrecord(broken, "docs", pending)
-                    log(f"{day} {doc}: HTTP {status} again with no download in between; {pending} is not"
-                        f" broken after all, this is Gale's limit")
-                    pending, errors, same = None, 0, None
-                    fresh_session()
-                    limit_shown = Stop(f"Gale answered HTTP {status} on two documents in a row ({ex})",
-                                       refused=True, status=status)
-                    if control:  # probed with the page known to download: `doc` may never come, limit or none
-                        good, good_day, near = control
-                        probe(limit_shown, gale_docs.download_url(good, good_day, near), good_day, near["doc"].upper())
-                        pacer.finished()
+                continue
+            idle = 0
+            for i, row in enumerate(todo):
+                prod, day, e, *ask = row
+                if limit is not None and n + len(jobs) >= limit:
+                    settle_all()
+                    if n >= limit:
                         break
-                    body = probe(limit_shown, url, day, doc)
-                    pacer.finished()
-                    store(body, prod, day, doc, e)
-                elif errors >= MAX_ERRORS and same == doc:
-                    pending = doc
-                    park(broken, {"doc": doc, "prod": prod, "day": str(day), "status": status,
-                                  "at": iso(pacer.clock())})
-                    log(f"{day} {doc}: HTTP {status} {errors} times in a row; parked, asked again later ({broken})")
-                    errors, same = 0, None
+                if reload and reload():
+                    raise Reload("reload asked")
+                if not errors:
+                    settle_ready()
+                if again:  # a page before this one is to be tried again first
+                    rest = todo[i:]
                     break
+                if e is None:
+                    if dry:
+                        log(f"would look up {prod} {day}{' report' if ask[1:2] == [True] else ''}{' Listener article' if ask[2:] else ''}"
+                            f"{'' if lookups_only else ', then fetch it'}")
+                        continue
+                    try:
+                        e = lookup_of(prod, day, *ask)
+                        dir_cache._trim_heap()  # a miss reads the lookup cache for the neighbouring weeks' pages
+                    except (urllib.error.URLError, http.client.HTTPException, OSError, ValueError, KeyError) as ex:
+                        if outage_of(ex) and day_alone(prod, day, ask, lookup_of, keep):
+                            log(f"{day}: Gale answers 5xx for this day alone; set aside")
+                            continue
+                        settle_kept()
+                        again.append(row)
+                        rest = todo[i + 1:]
+                        if outage_of(ex):
+                            outages += 1
+                            log(f"{day}: lookup {type(ex).__name__}: {ex} (Gale outage {outages}/{len(OUTAGE_WAITS)})")
+                            if outages > len(OUTAGE_WAITS):
+                                raise Stop(f"Gale answered 5xx for {sum(OUTAGE_WAITS) // 60} min, the last a lookup's {ex}")
+                            gale = None
+                            pacer.sleep(OUTAGE_WAITS[outages - 1])
+                            break
+                        errors += 1
+                        same = False
+                        log(f"{day}: lookup {type(ex).__name__}: {ex} (error {errors}/{MAX_ERRORS})")
+                        if errors >= MAX_ERRORS:
+                            raise Stop(f"{MAX_ERRORS} errors in a row, the last a lookup's {type(ex).__name__}: {ex}")
+                        gale = None
+                        pacer.sleep(BACKOFF * errors)
+                        break
+                    outages = 0
+                    if lookups_only:
+                        n, errors = n + 1, 0
+                        log(f"{prod} {day}: {e.get('why') or 'found ' + e['doc'] + ' ' + repr(e.get('title'))} [{n}]")
+                        continue
+                    if "doc" not in e:
+                        log(f"{day}: {e.get('why')}")
+                        continue
+                    looked = True
+                    row = (prod, day, e, *ask)
                 else:
-                    if errors >= MAX_ERRORS:
-                        raise Stop(f"{MAX_ERRORS} errors in a row, the last {type(ex).__name__}: {ex}")
-                    fresh_session()
-                    pacer.sleep(BACKOFF * errors)
-                    break  # plan again: the row is still wanted
-            errors, same, pending = 0, None, None
-            got.add(doc)
-            if any(b["doc"] == doc for b in load(broken).get("docs", ())):  # a parked page came at last
-                unrecord(broken, "docs", doc)
-            note(doc, day, f"GALE_{doc}.pdf", fetched, pacer.clock(), prod)
-            n += 1
-            log(f"{datetime.datetime.now():%H:%M:%S} got {prod} {day} {doc} ({len(body):,} bytes) [{n}]")
-        if dry:
-            return n, "dry run: one plan shown"
-    return n, f"reached --max {limit}"
+                    looked = False
+                doc = e["doc"].upper()
+                if doc in got or any(doc == job.doc for job in jobs):
+                    if looked:
+                        # Logged so a long run of re-checks is not read as a stall.
+                        log(f"{prod} {day}: looked up again, {doc} already got")
+                    continue
+                # A report is printed in a later issue than its puzzle's.
+                day = datetime.date.fromisoformat(e["day"]) if "day" in e else day
+                url = gale_docs.download_url(prod, day, e)
+                if dry:
+                    log(f"would fetch {prod} {day} {doc} {e.get('title', '')}")
+                    n += 1
+                    continue
+                while prod == "TGRH" and (held := staged_bytes()) >= STAGING_MAX:
+                    push(log)
+                    if staged_bytes() < STAGING_MAX:
+                        break
+                    log(f"paused: {TGRH_STAGING} holds {held / 1e9:.1f} GB (limit {STAGING_MAX / 1e9:.0f} GB);"
+                        f" looking again in {IDLE:.0f}s")
+                    pacer.sleep(IDLE)
+                hold()
+                pacer.wait()
+                check = bool(check_page and not e.get("kind") and "day" not in e)
+                try:
+                    try:
+                        body = pdf_of(fetch, url, day, doc, text_of)
+                    except Stop as first:
+                        if not first.refused:
+                            raise
+                        settle_kept()
+                        body = refused(first, url, day, doc)
+                    pacer.finished()
+                except Stop:
+                    raise
+                except failures as ex:
+                    body, check = failed(ex, row, url, day, doc), False
+                if body is not None:
+                    submit(Page(row, prod, day, doc, e, url, body, check))
+                    if errors or not hands:
+                        settle(jobs[-1])
+                if again:
+                    rest = todo[i + 1:]
+                    break
+            if dry:
+                return n, "dry run: one plan shown"
+        return n, f"reached --max {limit}"
+
+    got = set()
+    try:
+        return fetch_rows()
+    finally:
+        # However it ends, the pages already down are kept and noted; nothing more is asked of the archive.
+        for job in list(jobs):
+            try:
+                if job.done.result():
+                    landed(job)
+            except Exception as ex:  # its row is planned again
+                log(f"{job.day} {job.doc}: not kept: {type(ex).__name__}: {ex}")
+        if hands:
+            hands.shutdown()
+            for t in _PUSHER:
+                t.join(PUSH_WAIT)
 
 
 def miss_rows(prod, docs=None):
@@ -1326,10 +1658,14 @@ def main(argv=None):
                 raise Reload("reload asked")
             asked.wait(min(left, 5.0))
 
+    planner = None
     try:
         only = None if not a.solutions or a.solutions == "ALL" else set(a.solutions.split(","))
         plan_of = (lambda got: solution_rows(got, prods=only, years=a.years)) if a.solutions else None
-        more = {} if a.solutions else {"planner": lambda: planned(a.skip, products)}
+        asked_for = (a.skip, tuple(sorted(products or ())))
+        if not a.solutions and not a.lookups_only:
+            planner = Planner(lambda: planned(a.skip, products), nap, None if a.dry_run else restore(asked_for))
+        more = {"planner": planner} if planner else {}
         if a.lookups_only:
             plan_of = lambda got: miss_rows(a.lookups_only)
             print(f"{len(miss_rows(a.lookups_only))} {a.lookups_only} dates to look up again; no downloads")
@@ -1342,6 +1678,9 @@ def main(argv=None):
     except Stop as e:
         alert(f"{e}. Nothing more is fetched until it is restarted.")
         return 2
+    finally:
+        if planner:
+            planner.leave(None if a.dry_run else asked_for)
     print(f"=== done: {n} {'looked up' if a.lookups_only else 'downloaded'}; {why} ===")
     return 0
 
