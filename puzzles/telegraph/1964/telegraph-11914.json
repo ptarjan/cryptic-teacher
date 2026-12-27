@@ -15,8 +15,76 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-27",
+  "check": "32 entries, 56 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "BEND",
+    "sure": 95,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "PASS",
+    "sure": 95,
+    "flag": false
+   },
+   "10-down": {
+    "answer": "HIC",
+    "sure": 99,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "VIVA",
+    "sure": 72,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "ACE",
+    "sure": 99,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "TEMPEST",
+    "sure": 98,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "GENERAL",
+    "sure": 97,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "MINE",
+    "sure": 97,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "SIN",
+    "sure": 77,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "BASS",
+    "sure": 94,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "DRESSEDUP",
+    "sure": 95,
+    "flag": false
+   },
+   "28-down": {
+    "answer": "POKE",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +97,31 @@
    "clue": {
     "text": "An ordinary corner, but it may have a sinister relationship",
     "enumeration": "4"
+   },
+   "solution": "BEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An ordinary corner",
+      "at": 0,
+      "meaning": "a plain turn in a road"
+     },
+     {
+      "text": "but it may have a sinister relationship",
+      "at": 20,
+      "meaning": "in heraldry this is a diagonal band across a shield; add 'sinister' and it runs the other way, the popular sign of illegitimate birth"
+     }
+    ],
+    "explanation": {
+     "surface": "A perfectly normal street corner turns out to have shady connections.",
+     "walkthrough": "'Sinister' is meant in its heraldic sense, the bearer's left-hand side of the shield, rather than as anything menacing.",
+     "definitionFit": "One sense is a turn in a road; the other is the heraldic band paired with 'sinister' as a mark of bastardy."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sinister"
+    }
    }
   },
   {
@@ -42,6 +135,30 @@
    "clue": {
     "text": "No honour to overtake",
     "enumeration": "4"
+   },
+   "solution": "PASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No honour",
+      "at": 0,
+      "meaning": "the ordinary kind of university degree, awarded without honours"
+     },
+     {
+      "text": "to overtake",
+      "at": 10,
+      "meaning": "to go by a slower vehicle on the road"
+     }
+    ],
+    "explanation": {
+     "surface": "Racing ahead of somebody brings a person no credit.",
+     "walkthrough": "At British universities the lowest successful result is an ordinary degree, given without the honours that better candidates earn.",
+     "definitionFit": "One sense is a degree awarded without honours; the other is going by another vehicle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "honour"
+    }
    }
   },
   {
@@ -55,6 +172,41 @@
    "clue": {
     "text": "He indulged in brazen eroticism",
     "enumeration": "4"
+   },
+   "solution": "NERO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He indulged in brazen eroticism",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "indulged in",
+       "at": 3,
+       "note": "to be indulged in something is to be immersed in it, so the letters lie within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "brazen eroticism",
+       "at": 15
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A man gives himself over to shameless sexual pleasure.",
+     "walkthrough": "The whole clue also describes the man: a Roman emperor remembered for his debauchery.",
+     "definitionFit": "The Roman emperor of AD 54 to 68 was notorious for shameless debauchery."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "indulged"
+    }
    }
   },
   {
@@ -68,6 +220,52 @@
    "clue": {
     "text": "Loyal editor turned up and made his mark",
     "enumeration": "7"
+   },
+   "solution": "DEVOTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Loyal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turned up",
+         "at": 13,
+         "note": "in a down entry, turned up means written from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "editor",
+         "at": 6,
+         "gives": "ED"
+        }
+       ]
+      },
+      {
+       "words": "made his mark",
+       "at": 27,
+       "gives": "VOTED",
+       "note": "a person at the polls marks a ballot paper with a cross"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A faithful newspaper boss arrived and made a success of himself.",
+     "walkthrough": "'Made his mark' suggests achieving fame, but the mark is the cross put on a ballot paper.",
+     "definitionFit": "Both describe someone steadfast and faithful to a person or cause."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mark"
+    }
    }
   },
   {
@@ -81,6 +279,42 @@
    "clue": {
     "text": "The most serious one is heading for the tomb",
     "enumeration": "10"
+   },
+   "solution": "GRAVESTONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "heading for the tomb",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The most serious",
+       "at": 0,
+       "gives": "GRAVEST",
+       "note": "grave means serious, and this is its superlative"
+      },
+      {
+       "words": "one",
+       "at": 17,
+       "gives": "ONE",
+       "note": "the number written as a word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The person in the worst condition will soon be dead and buried.",
+     "walkthrough": "'Heading for' looks like 'on the way to', but here a heading is a noun, the inscribed piece at the head of a burial place.",
+     "definitionFit": "It stands at the head of a burial place and carries the inscription."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "heading"
+    }
    }
   },
   {
@@ -94,6 +328,48 @@
    "clue": {
     "text": "It's a disgrace to drive mad round Headquarters",
     "enumeration": "10"
+   },
+   "solution": "DEBASEMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's a disgrace",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 29,
+       "note": "round means surrounding, so one piece goes about another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to drive mad",
+       "at": 16,
+       "gives": "DEMENT",
+       "note": "to dement someone is to make them insane"
+      },
+      {
+       "words": "Headquarters",
+       "at": 35,
+       "gives": "BASE",
+       "note": "a base is the centre an organisation operates from"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone complains about the shameful habit of motoring wildly near the main office.",
+     "walkthrough": "'Drive mad' has nothing to do with cars: it is one phrase, meaning to send someone insane.",
+     "definitionFit": "Each is a lowering of someone's dignity or standing, a degradation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "drive"
+    }
    }
   },
   {
@@ -107,6 +383,48 @@
    "clue": {
     "text": "Reckless to break into the thing and risk getting one if caught",
     "enumeration": "9"
+   },
+   "solution": "THRASHING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "risk getting one if caught",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to break into",
+       "at": 9,
+       "note": "breaking into something means forcing a way inside it, so one piece splits another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the thing",
+       "at": 23,
+       "gives": "THING",
+       "note": "taken as the plain noun, without its article"
+      },
+      {
+       "words": "Reckless",
+       "at": 0,
+       "gives": "RASH",
+       "note": "rash means acting without due care"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is foolish to burgle a place, given what might follow an arrest.",
+     "walkthrough": "The definition leans on the rest of the clue: 'one' is the beating a captured burglar might receive.",
+     "definitionFit": "A severe beating is what a captured intruder of the time might fear receiving."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "break"
+    }
    }
   },
   {
@@ -120,6 +438,45 @@
    "clue": {
     "text": "Unaspiring shark in the Channel",
     "enumeration": "4"
+   },
+   "solution": "SARK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the Channel",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Unaspiring",
+       "at": 0,
+       "note": "an aspirate is the sound of the letter H, so unaspiring is a playful way to say that letter is not there"
+      }
+     ],
+     "parts": [
+      {
+       "words": "shark",
+       "at": 11
+      },
+      {
+       "gives": "H",
+       "note": "the aspirate, the letter a speaker drops when not aspirating"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lazy sea predator without ambition swims between England and France.",
+     "walkthrough": "'Unaspiring' suggests a lack of ambition, but the setter is thinking of aspirates, the breathy letter Cockneys drop.",
+     "definitionFit": "It is one of the smaller Channel Islands, lying off Guernsey."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Unaspiring"
+    }
    }
   },
   {
@@ -133,6 +490,48 @@
    "clue": {
     "text": "Still only a minor happening observed outside",
     "enumeration": "9"
+   },
+   "solution": "SEVENTEEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Still only a minor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 38,
+       "note": "outside tells you one piece stands on the exterior of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "observed",
+       "at": 29,
+       "gives": "SEEN",
+       "note": "seen means noticed or observed"
+      },
+      {
+       "words": "happening",
+       "at": 19,
+       "gives": "EVENT",
+       "note": "an event is something that happens"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Out of doors, someone noticed a thing of no great importance taking place.",
+     "walkthrough": "'Minor happening' reads as a trivial incident; cut it after 'minor', which is a noun for someone under age.",
+     "definitionFit": "A person of this age is one year short of eighteen, so not yet legally an adult."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "minor"
+    }
    }
   },
   {
@@ -146,6 +545,57 @@
    "clue": {
     "text": "Is the peer's son in grim extremities when faced with it?",
     "enumeration": "9"
+   },
+   "solution": "DISHONOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "extremities when faced with it?",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in places one set of letters within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "grim",
+       "at": 21,
+       "gives": "DOUR",
+       "note": "dour means stern or grim"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Is",
+         "at": 0
+        },
+        {
+         "words": "the peer's son",
+         "at": 3,
+         "gives": "HON",
+         "note": "a peer's son may be styled 'the Honourable', shortened to Hon"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nobleman's heir may be in dire straits when he confronts something.",
+     "walkthrough": "'Grim extremities' looks like one phrase, but the two words do separate jobs. The definition alludes to the motto that prefers death to disgrace.",
+     "definitionFit": "The proverbial choice is death rather than shame, so people go to extremities when faced with it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "extremities"
+    }
    }
   },
   {
@@ -159,6 +609,31 @@
    "clue": {
     "text": "This, as Tacitus would have said, is evidence of drunkenness!",
     "enumeration": "3"
+   },
+   "solution": "HIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This, as Tacitus would have said",
+      "at": 0,
+      "meaning": "Tacitus was a Roman historian, so the Latin word for 'this' is wanted"
+     },
+     {
+      "text": "evidence of drunkenness!",
+      "at": 37,
+      "meaning": "the noise printed in comic strips for a tipsy person's hiccup"
+     }
+    ],
+    "explanation": {
+     "surface": "A Roman historian would have called this proof that somebody was tipsy.",
+     "walkthrough": "The commas matter: Tacitus is not commenting on drink, he is only translating the word 'This'.",
+     "definitionFit": "One sense is the Latin for 'this'; the other is a written hiccup, the stock sound of a drunk."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "This"
+    }
    }
   },
   {
@@ -172,6 +647,30 @@
    "clue": {
     "text": "Live abroad in acclamation!",
     "enumeration": "4"
+   },
+   "solution": "VIVA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Live abroad",
+      "at": 0,
+      "meaning": "the word for 'live!' in Italian or Spanish"
+     },
+     {
+      "text": "in acclamation!",
+      "at": 12,
+      "meaning": "a shout wishing long life to someone being cheered"
+     }
+    ],
+    "explanation": {
+     "surface": "Expatriates enjoy their days overseas to the sound of cheering.",
+     "walkthrough": "'Live abroad' looks like advice to emigrate; it asks for the verb 'live' in a foreign language.",
+     "definitionFit": "It is a foreign form of the verb 'live', and also the cry of a crowd hailing someone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "abroad"
+    }
    }
   },
   {
@@ -185,6 +684,30 @@
    "clue": {
     "text": "An excellent service card",
     "enumeration": "3"
+   },
+   "solution": "ACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An excellent service",
+      "at": 0,
+      "meaning": "a serve in tennis that the opponent cannot touch"
+     },
+     {
+      "text": "card",
+      "at": 21,
+      "meaning": "the one, high or low, in each suit of a pack"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody admires a well-made card advertising a service.",
+     "walkthrough": "'Service' is the tennis kind, the stroke that starts a point.",
+     "definitionFit": "One sense is an unreturnable tennis serve; the other is the single-pip member of a suit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "service"
+    }
    }
   },
   {
@@ -198,6 +721,36 @@
    "clue": {
     "text": "Absurd result of undercutting",
     "enumeration": "9"
+   },
+   "solution": "PRICELESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Absurd",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "PRICE LESS",
+     "parts": [
+      {
+       "words": "result of undercutting",
+       "at": 7,
+       "note": "undercut a rival shop and what the customer is charged comes down"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Slashing what you charge to beat a rival has had a ridiculous outcome.",
+     "walkthrough": "The definition is the colloquial sense, said of something hilariously ridiculous, not the sense of great value.",
+     "definitionFit": "In colloquial use both describe something so ridiculous that it is highly amusing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "undercutting"
+    }
    }
   },
   {
@@ -211,6 +764,63 @@
    "clue": {
     "text": "How she speaks when there is a quote rising in the heart of Polly",
     "enumeration": "10"
+   },
+   "solution": "POETICALLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How she speaks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "when there is",
+       "at": 15,
+       "note": "when something is there, it is present inside, so this helps to signal an insertion"
+      },
+      {
+       "text": "in the heart of",
+       "at": 44,
+       "note": "the heart is the middle, so letters are placed at the centre of a word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Polly",
+       "at": 60
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rising",
+         "at": 37,
+         "note": "in a down entry, rising means written from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a quote",
+         "at": 29,
+         "gives": "ACITE",
+         "note": "A, then cite, a verb meaning to quote"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Polly's voice changes when a favourite line of verse stirs within her.",
+     "walkthrough": "'She' is Polly, whose speech is imagined as full of quotations.",
+     "definitionFit": "Someone whose heart is stirred by quotations would speak in the manner of verse."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heart"
+    }
    }
   },
   {
@@ -224,6 +834,41 @@
    "clue": {
     "text": "I am pushed and stamped on too it would seem!",
     "enumeration": "9"
+   },
+   "solution": "IMPRESSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stamped on too it would seem!",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I am",
+       "at": 0,
+       "gives": "IM",
+       "note": "contracted to I'm"
+      },
+      {
+       "words": "pushed",
+       "at": 5,
+       "gives": "PRESSED",
+       "note": "pressed means pushed, as with a button"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A victim in a crowd complains of being shoved and trampled underfoot.",
+     "walkthrough": "'Stamped on' suggests trampling feet, but the stamp is one that leaves a mark, like a seal in wax.",
+     "definitionFit": "A design stamped on a surface is marked into it by pressure."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stamped"
+    }
    }
   },
   {
@@ -243,6 +888,54 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "EASTENDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bowman perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "puts",
+       "at": 16,
+       "note": "puts tells you that something is being placed, here as an insertion"
+      },
+      {
+       "text": "into",
+       "at": 29,
+       "note": "into shows that one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a festival",
+       "at": 34,
+       "gives": "EASTER",
+       "note": "the Christian feast of the Resurrection"
+      },
+      {
+       "words": "purpose",
+       "at": 21,
+       "gives": "END",
+       "note": "an end is an aim, as in 'a means to an end'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An archer brings some determination to a celebration.",
+     "walkthrough": "Split 'Bowman' into 'Bow man': Bow is a district of London, and the archer disappears.",
+     "definitionFit": "Bow is a district in the east of London, so a man from Bow is one of these."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bowman"
+    }
    }
   },
   {
@@ -256,6 +949,36 @@
    "clue": {
     "text": "NWSWNE. It smells!",
     "enumeration": "4"
+   },
+   "solution": "NOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It smells!",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "rebus",
+     "reading": "NW SW NE without SE",
+     "parts": [
+      {
+       "words": "NWSWNE",
+       "at": 0,
+       "note": "split into pairs these are compass points, NW, SW and NE; ask which of the four is not there"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A strange jumble of capitals gives off a nasty odour.",
+     "walkthrough": "Three of the four diagonal compass points are printed, so the clue is about the missing one.",
+     "definitionFit": "It is the organ that detects odours, so it 'smells' in the active sense."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "smells"
+    }
    }
   },
   {
@@ -269,6 +992,35 @@
    "clue": {
     "text": "A great blow to Alonso it was",
     "enumeration": "7"
+   },
+   "solution": "TEMPEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A great blow to Alonso it was",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A great blow to Alonso it was",
+       "at": 0,
+       "note": "Alonso is the King of Naples in a Shakespeare play, and wind can blow as well as a fist"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Alonso suffered a terrible setback.",
+     "walkthrough": "Alonso is the king shipwrecked at the start of the Shakespeare play that takes its name from the storm.",
+     "definitionFit": "A violent storm wrecks King Alonso's ship in Shakespeare's play of the same name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "blow"
+    }
    }
   },
   {
@@ -282,6 +1034,60 @@
    "clue": {
     "text": "\"I take men in, son.\" The words of Maigret?",
     "enumeration": "7"
+   },
+   "solution": "SIMENON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The words of Maigret?",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "in places one set of letters within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "son",
+       "at": 16
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "take",
+         "at": 3,
+         "note": "if one piece takes another, it has that piece attached to it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I",
+         "at": 1
+        },
+        {
+         "words": "men",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A detective tells his boy that his job is arresting people.",
+     "walkthrough": "Maigret is the pipe-smoking Paris detective of many novels. His words are really those of the man who wrote them.",
+     "definitionFit": "Georges, the Belgian novelist, created Maigret and so wrote every word the detective speaks."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "words"
+    }
    }
   },
   {
@@ -295,6 +1101,35 @@
    "clue": {
     "text": "Yet he's likely to be particular when it comes to military matters",
     "enumeration": "7"
+   },
+   "solution": "GENERAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Yet he's likely to be particular when it comes to military matters",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Yet he's likely to be particular when it comes to military matters",
+       "at": 0,
+       "note": "his title, as an adjective, is the opposite of 'particular', which is why the clue begins with 'Yet'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man is fussy about anything to do with the army.",
+     "walkthrough": "'Particular' means fussy on the surface, but it is there as the opposite of the officer's rank read as an adjective.",
+     "definitionFit": "It is a senior army rank, and as an adjective it is the opposite of 'particular'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "particular"
+    }
    }
   },
   {
@@ -308,6 +1143,35 @@
    "clue": {
     "text": "The cry of the prospector once he has staked his claim!",
     "enumeration": "4"
+   },
+   "solution": "MINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The cry of the prospector once he has staked his claim!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The cry of the prospector once he has staked his claim!",
+       "at": 0,
+       "note": "he might be shouting that the land belongs to him, or naming the digging he hopes to have there"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gold-seeker shouts with triumph after marking out his plot.",
+     "walkthrough": "The one word serves as a claim of ownership and as the thing he will dig.",
+     "definitionFit": "It says 'this belongs to me' and also names the pit from which he will extract ore."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "claim"
+    }
    }
   },
   {
@@ -321,6 +1185,44 @@
    "clue": {
     "text": "Men involved with Greece make an appearance",
     "enumeration": "9"
+   },
+   "solution": "EMERGENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an appearance",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "involved with",
+       "at": 4,
+       "note": "involved can mean tangled or complicated, so the letters are mixed up together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Men",
+       "at": 0
+      },
+      {
+       "words": "Greece",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People who have dealings with Athens turn up.",
+     "walkthrough": "'Make an appearance' looks like a verb phrase for the definition, but 'make' only joins the two halves and the answer is a noun.",
+     "definitionFit": "Each is a coming into view, as of something rising out of hiding."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "involved"
+    }
    }
   },
   {
@@ -334,6 +1236,49 @@
    "clue": {
     "text": "It looks as though an egoist is talking",
     "enumeration": "3"
+   },
+   "solution": "EYE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It looks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "EYE",
+     "indicators": [
+      {
+       "text": "as though",
+       "at": 9,
+       "note": "as though says the result only seems to be the thing, as one word can seem to be another to the ear"
+      },
+      {
+       "text": "is talking",
+       "at": 29,
+       "note": "talking means a word is taken as it is spoken, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an egoist",
+       "at": 19,
+       "gives": "I",
+       "note": "someone wrapped up in himself is all I, the first person pronoun"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It seems that a conceited person is holding forth.",
+     "walkthrough": "'It looks as though' reads as 'it seems that'; stop after two words, and something is doing the looking.",
+     "definitionFit": "It is the organ of sight, the thing that does the looking."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "looks"
+    }
    }
   },
   {
@@ -347,6 +1292,35 @@
    "clue": {
     "text": "A triangular relationship!",
     "enumeration": "3"
+   },
+   "solution": "SIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A triangular relationship!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A triangular relationship!",
+       "at": 0,
+       "note": "in trigonometry, the short form of a ratio between two sides of a right-angled triangle; in morals, what an affair among three people would be called"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Three people are caught up in a love affair.",
+     "walkthrough": "The usual reading is the eternal triangle of lovers; the other is the abbreviation on a calculator key.",
+     "definitionFit": "It abbreviates a trigonometric ratio, and an adulterous love triangle is a moral offence."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "triangular"
+    }
    }
   },
   {
@@ -360,6 +1334,30 @@
    "clue": {
     "text": "Fish of the deep",
     "enumeration": "4"
+   },
+   "solution": "BASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fish",
+      "at": 0,
+      "meaning": "a spiny-finned sea or freshwater creature caught by anglers"
+     },
+     {
+      "text": "of the deep",
+      "at": 5,
+      "meaning": "belonging to the lowest range of voices or notes"
+     }
+    ],
+    "explanation": {
+     "surface": "A creature swims far down in the ocean.",
+     "walkthrough": "'The deep' suggests the ocean, but it is depth of pitch that matters.",
+     "definitionFit": "One sense is a food fish such as the sea perch; the other describes the lowest pitch in music."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "deep"
+    }
    }
   },
   {
@@ -379,6 +1377,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "DRESSEDUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Got into line very smartly",
+      "at": 0,
+      "meaning": "soldiers who line up in ranks are said to dress; the smartness also suggests wearing one's best"
+     },
+     {
+      "text": "much the same as …",
+      "at": 28,
+      "meaning": "the dots lead on to the next clue, whose answer has nearly the same meaning, wearing clothes"
+     }
+    ],
+    "explanation": {
+     "surface": "Troops formed a neat rank, almost as they had done before.",
+     "walkthrough": "The dots matter: the second half asks for a near-synonym of the answer to the next clue.",
+     "definitionFit": "Soldiers 'dress' when they form a straight rank, and the phrase also means wearing smart clothes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "line"
+    }
    }
   },
   {
@@ -392,6 +1414,48 @@
    "clue": {
     "text": "Cry of distress about a letter. Many cries in fact",
     "enumeration": "4"
+   },
+   "solution": "SOBS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Many cries in fact",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 16,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cry of distress",
+       "at": 0,
+       "gives": "SOS",
+       "note": "SOS is the international distress signal"
+      },
+      {
+       "words": "a letter",
+       "at": 22,
+       "gives": "B",
+       "note": "any letter of the alphabet might be meant; here it is B"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone weeps again and again over upsetting news in the post.",
+     "walkthrough": "'A letter' suggests bad news in the post, but it is just one character of the alphabet, left for the crossings to settle.",
+     "definitionFit": "These are convulsive bursts of weeping, so several cries."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "letter"
+    }
    }
   },
   {
@@ -405,6 +1469,42 @@
    "clue": {
     "text": "Measure up an entrance",
     "enumeration": "4"
+   },
+   "solution": "DOOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an entrance",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 8,
+       "note": "in a down entry, up means written from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Measure",
+       "at": 0,
+       "gives": "ROOD",
+       "note": "a rood is an old British land measure, a quarter of an acre"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody takes the dimensions of a way in.",
+     "walkthrough": "'Measure up' reads as a single verb, but 'Measure' is a noun, an old unit of land area.",
+     "definitionFit": "It is the way into a room or building."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Measure"
+    }
    }
   },
   {
@@ -418,6 +1518,35 @@
    "clue": {
     "text": "Advice to the pig-purchaser before buying its contents!",
     "enumeration": "4"
+   },
+   "solution": "POKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Advice to the pig-purchaser before buying its contents!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Advice to the pig-purchaser before buying its contents!",
+       "at": 0,
+       "note": "the proverb warns against buying a pig unseen in a bag; the old word for that bag is also a verb meaning to prod"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A farmer is told how to go about choosing an animal at market.",
+     "walkthrough": "'Its' refers to the bag, not the pig: prod it first to find out what is inside.",
+     "definitionFit": "To prod the bag is sound advice, and it is also the old word for the bag in the proverb."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "contents"
+    }
    }
   },
   {
@@ -431,6 +1560,39 @@
    "clue": {
     "text": "… 150 AD",
     "enumeration": "4"
+   },
+   "solution": "CLAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "…",
+      "at": 0,
+      "note": "the dots carry on from the clue before, which ends 'much the same as', so its answer supplies the meaning"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "150",
+       "at": 2,
+       "gives": "CL",
+       "note": "CL is 150 in Roman numerals"
+      },
+      {
+       "words": "AD",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue has no defining word of its own: the dots send you back to the previous clue, whose answer means much the same.",
+     "definitionFit": "The dots point to the previous answer, and both mean wearing clothes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "AD"
+    }
    }
   },
   {
@@ -450,6 +1612,49 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "ROADBLOCKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "don't keep the traffic moving!",
+      "at": 37,
+      "note": "a description of what these things do, to be read as 'they don't keep the traffic moving'"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "frontage",
+       "at": 28,
+       "note": "frontage is what stands at the front, so this piece comes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "street",
+       "at": 21,
+       "gives": "ROAD",
+       "note": "a road is a street"
+      },
+      {
+       "words": "Large buildings",
+       "at": 0,
+       "gives": "BLOCKS",
+       "note": "blocks, as in blocks of flats or offices"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tower blocks facing a busy thoroughfare cause jams.",
+     "walkthrough": "The definition is a verb phrase, but the answer is the plural noun it describes.",
+     "definitionFit": "These are barriers set up by police or soldiers to halt vehicles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "frontage"
+    }
    }
   }
  ]
