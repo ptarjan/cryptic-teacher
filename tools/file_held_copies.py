@@ -142,6 +142,7 @@ def typed_clues(paths):
     """({light: (text, enumeration or None)}, None) from a reader's files, a later file's line laid over an earlier one's; or
     (None, why) for a file holding CUT or a line that is no clue."""
     import dashes
+    import enumeration
     out = {}
     for path in paths:
         for line in path.read_text(encoding="utf-8").splitlines():
@@ -154,10 +155,14 @@ def typed_clues(paths):
                 return None, f"not a clue line: {line[:80]!r}"
             text, count = m.group(3), COUNT.search(m.group(3))
             if count:
-                text = text[:count.start()]
+                text, count = text[:count.start()], re.sub(r"\s", "", count.group(1))
+            else:  # a count printed with stops or spaces between its parts, "(6. 5)", "(5 2,6)": kept as printed
+                cut, printed = enumeration.split(text)
+                if cut and printed and re.fullmatch(r"\d{1,2}(?:[\s,.\-]+\d{1,2})+", printed):
+                    text, count = cut, printed
             text = dashes.normal(" ".join(text.split()))
             light = f"{int(m.group(2))}-{'across' if m.group(1) == 'A' else 'down'}"
-            out[light] = (text, re.sub(r"\s", "", count.group(1)) if count else None)
+            out[light] = (text, count)
     return out, None
 
 
@@ -172,6 +177,8 @@ def light_of(entry):
 
 #: A count in words enumeration.worded does not read, "(10, hyphen)", "(12, three words, one hyphen)": its total.
 HYPHEN_COUNT = re.compile(r"\(\s*(\d{1,2})\s*,[^()]*\bhyphens?\s*\)\s*$", re.IGNORECASE)
+#: "(4, hyphen, 4)": the two parts written out around the word. Its total.
+HYPHEN_PARTS = re.compile(r"\(\s*(\d{1,2})\s*,\s*hyphen\s*,\s*(\d{1,2})\s*\)\s*$", re.IGNORECASE)
 
 
 def worded_total(text):
@@ -181,6 +188,8 @@ def worded_total(text):
 
     if said := enumeration.worded(text):
         return said[0]
+    if m := HYPHEN_PARTS.search(text or ""):
+        return int(m.group(1)) + int(m.group(2))
     return int(m.group(1)) if (m := HYPHEN_COUNT.search(text or "")) else None
 
 

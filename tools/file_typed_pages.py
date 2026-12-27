@@ -610,7 +610,10 @@ def clues_refused(verdict):
 
 def unjudged(edition, verdict, read_at, hit):
     """Whether a ledger_pages entry holds no judgement of the page's number and day to build a copy on."""
-    return verdict.get("cause") == "crashed" or hit is None and clues_refused(verdict)
+    # A page refused for want of a grid under its title ("the ink under the title is 34x16, not a grid") was refused before
+    # its date was tried: checked afresh, and its grid then stands only as one our reader reads off a lattice block.
+    return (verdict.get("cause") == "crashed" or "not a grid" in str(verdict.get("refused") or "")
+            or hit is None and clues_refused(verdict))
 
 
 def ledger_pages(fa, pids):

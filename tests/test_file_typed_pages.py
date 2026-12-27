@@ -67,10 +67,6 @@ def test_a_page_the_ledger_refuses_for_its_title_is_not_made():
     assert "two pages" in typed.new_copy(None, {"A/1": (), "A/2": ()}, {})[2]
 
 
-
-
-
-
 def mephisto(clues, reads):
     built = []
 
@@ -561,13 +557,6 @@ def test_a_chain_label_lays_the_light_it_runs_on_into():
     assert laid["clues"]["40-across"]["text"] == "Ave atque vale."
 
 
-if __name__ == "__main__":
-    for name, fn in list(globals().items()):
-        if name.startswith("test_"):
-            fn()
-    print(json.dumps("ok"))
-
-
 def test_a_label_s_tails_are_accounted_for_where_each_is_a_light_and_the_count_is_theirs():
     cells = {"20-down": 2, "44-down": 2, "27-down": 2}
     clues = {"20-down": ("(20, 44, 27) On a helter-skelter", "6")}
@@ -614,3 +603,25 @@ def test_with_no_count_a_label_stands_where_our_group_names_the_same_lights():
     for group in (None, ["6-down", "31-down"], ["6-down", "30-down", "4-down"]):  # ours names other lights, or none
         other = typed.listener_reading({"clues": {"6-down": {"text": "Tne", "group": group}}}, clues, set(), cells)["clues"]
         assert "30-down" not in other and "group" not in other["6-down"]
+
+
+def test_a_count_printed_with_stops_or_spaces_is_read_as_printed():
+    (path := Path(tempfile.mkdtemp()) / "t.txt").write_text("A 1 Crayon. (6. 5)\nA 5 Thirdly? (5 2,6)\nD 2 Seen. (4, hyphen, 4)\n", encoding="utf-8")
+    clues, why = held.typed_clues([path])
+    assert why is None
+    assert clues["1-across"] == ("Crayon.", "6.5")
+    assert clues["5-across"] == ("Thirdly?", "5 2,6")
+    assert held.worded_total(clues["2-down"][0]) == 8
+
+
+def test_a_page_refused_for_no_grid_is_checked_afresh():
+    was = {"refused": "the ink under the title is 34x16, not a grid"}
+    assert typed.unjudged("e", was, "", {"leaf": 1})
+    assert not typed.unjudged("e", {"refused": "No 5 is already filed"}, "", {"leaf": 1})
+
+
+if __name__ == "__main__":
+    for name, fn in list(globals().items()):
+        if name.startswith("test_"):
+            fn()
+    print(json.dumps("ok"))
