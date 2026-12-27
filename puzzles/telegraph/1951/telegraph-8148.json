@@ -15,8 +15,76 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-27",
+  "check": "36 entries, 64 crossings, 0 conflicts",
+  "looked": {
+   "3-down": {
+    "answer": "TWENTIETH",
+    "sure": 96,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "LOCAL",
+    "sure": 97,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "ROUGE",
+    "sure": 95,
+    "flag": false
+   },
+   "11-down": {
+    "answer": "ABLAZE",
+    "sure": 97,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "BALLERINA",
+    "sure": 97,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "UNCLE",
+    "sure": 96,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "ACCEPT",
+    "sure": 95,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "PATRIMONY",
+    "sure": 94,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "COMEINTO",
+    "sure": 91,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "EAR",
+    "sure": 84,
+    "flag": false
+   },
+   "29-down": {
+    "answer": "NURSE",
+    "sure": 92,
+    "flag": false
+   },
+   "35-across": {
+    "answer": "BYWORD",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +97,12 @@
    "clue": {
     "text": "Fawkes lit as a matter of conviction",
     "enumeration": "6"
+   },
+   "solution": "GUILTY",
+   "annotationWithheld": {
+    "why": "'Fawkes lit as a matter of conviction': Fawkes gives GUY and 'lit' supplies the letters rearranged inside it, but no clue word signals either the rearrangement or the insertion; 'lit' would have to be fodder and indicator at once.",
+    "clue": "Fawkes lit as a matter of conviction",
+    "answer": "GUILTY"
    }
   },
   {
@@ -42,6 +116,42 @@
    "clue": {
     "text": "He may find himself with a bad gout in his make-up",
     "enumeration": "8"
+   },
+   "solution": "GADABOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He may find himself with a bad gout in his make-up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in his make-up",
+       "at": 36,
+       "note": "make-up can mean composition, so the letters are the ingredients from which something is composed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a bad gout",
+       "at": 25
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A man may discover that painful joints are part of his constitution.",
+     "walkthrough": "The whole clue also defines the answer: gout, a painful swelling of the joints, was traditionally blamed on high living.",
+     "definitionFit": "A restless pleasure-seeker who is always out enjoying himself might well end up with gout."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "make-up"
+    }
    }
   },
   {
@@ -55,6 +165,58 @@
    "clue": {
     "text": "A curt twist to this month to impart knowledge",
     "enumeration": "8"
+   },
+   "solution": "INSTRUCT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "impart knowledge",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 13,
+       "note": "one part is attached to another, so the two are set side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "this month",
+       "at": 16,
+       "gives": "INST",
+       "note": "inst., short for instant, means 'of the present month' in old business letters"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "twist",
+         "at": 7,
+         "note": "a twist bends something out of shape, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "curt",
+         "at": 2
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The month has taken an abrupt turn that teaches a lesson.",
+     "walkthrough": "Commercial letters once wrote 'your letter of the 5th inst.' for the 5th of the present month.",
+     "definitionFit": "To teach somebody is to pass on what you know to them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "twist"
+    }
    }
   },
   {
@@ -68,6 +230,35 @@
    "clue": {
     "text": "Where a golfer may go after leaving the nineteenth hole?",
     "enumeration": "9"
+   },
+   "solution": "TWENTIETH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where a golfer may go after leaving the nineteenth hole?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where a golfer may go after leaving the nineteenth hole?",
+       "at": 0,
+       "note": "a course has eighteen holes and the nineteenth is the clubhouse bar; simply carry on counting"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A golfer wonders where to head once the clubhouse bar has been visited.",
+     "walkthrough": "Knowing that the nineteenth hole is the bar makes you think of home or bed; the plain arithmetic is what counts.",
+     "definitionFit": "In strict numerical order this is the next position after the nineteenth."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "hole"
+    }
    }
   },
   {
@@ -81,6 +272,12 @@
    "clue": {
     "text": "Young Fred starts on an outdoor picnic",
     "enumeration": "8"
+   },
+   "solution": "ALFRESCO",
+   "annotationWithheld": {
+    "why": "'Young Fred starts on an outdoor picnic': the wordplay appears to refer only to the opening letters (ALF or ALFRE from Alfred), and no clue word gives the remaining letters SCO.",
+    "clue": "Young Fred starts on an outdoor picnic",
+    "answer": "ALFRESCO"
    }
   },
   {
@@ -94,6 +291,34 @@
    "clue": {
     "text": "This government isn't really concerned with national affairs",
     "enumeration": "5"
+   },
+   "solution": "LOCAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This government isn't really concerned with national affairs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This government isn't really concerned with national affairs",
+       "at": 0,
+       "note": "think of the kind of government run by town and county councils"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cabinet is accused of neglecting the country.",
+     "walkthrough": "It sounds like a complaint about ministers, but it is a plain description of what councils do.",
+     "definitionFit": "This word describes government by councils, which look after a town or district and not the whole country."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "concerned"
+    }
    }
   },
   {
@@ -107,6 +332,35 @@
    "clue": {
     "text": "One of the things that make woman-hater see red",
     "enumeration": "5"
+   },
+   "solution": "ROUGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of the things that make woman-hater see red",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of the things that make woman-hater see red",
+       "at": 0,
+       "note": "'see red' is to be angry, but here the colour is also really there to be seen, on a face"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A misogynist is driven to fury by something.",
+     "walkthrough": "The cosmetic is itself red, and its name is the French word for that colour.",
+     "definitionFit": "This is a red cosmetic for the cheeks, a feminine habit that might enrage a misogynist."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "red"
+    }
    }
   },
   {
@@ -120,6 +374,41 @@
    "clue": {
     "text": "But they wouldn't make you as slim as dry toast",
     "enumeration": "6"
+   },
+   "solution": "SALMIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But they wouldn't make you as slim as dry toast",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "make",
+       "at": 18,
+       "note": "to make is to construct, so the letters are material for building something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "as slim",
+       "at": 27
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Some foods are no help to a dieter compared with plain toast.",
+     "walkthrough": "The whole clue doubles as the definition. A salmi is a rich stew of game birds, partly roasted and then finished in wine sauce.",
+     "definitionFit": "These are rich game stews, much more fattening than a diet of dry toast."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "make"
+    }
    }
   },
   {
@@ -131,8 +420,44 @@
    },
    "length": 6,
    "clue": {
-    "text": "The sort of real do they used to live",
+    "text": "The sort of real do they used to give",
     "enumeration": "6"
+   },
+   "solution": "ORDEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The sort of real do they used to give",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "sort of",
+       "at": 4,
+       "note": "to sort things is to put them in a different order, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "real do",
+       "at": 12
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "People once threw proper parties.",
+     "walkthrough": "The whole clue doubles as the definition. A 'do' is a party, but what was once given to accused people was a trial by fire or water.",
+     "definitionFit": "In medieval times accused people were given a trial by fire or water to test their guilt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "do"
+    }
    }
   },
   {
@@ -146,6 +471,41 @@
    "clue": {
     "text": "As for young Diana she would have served it up another way",
     "enumeration": "6"
+   },
+   "solution": "DISHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "have served it up another way",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "As for young Diana",
+       "at": 0,
+       "gives": "DI",
+       "note": "Di is the familiar short form of Diana"
+      },
+      {
+       "words": "she would",
+       "at": 19,
+       "gives": "SHED",
+       "note": "'she would' contracts to she'd, and the apostrophe is dropped in the grid"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Young Diana has her own ideas about how a meal should be presented.",
+     "walkthrough": "The whole phrase 'she would' is contracted, so 'would' supplies only its last letter.",
+     "definitionFit": "To dish food is to put it on plates for the table, which is another way of saying it was served."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "would"
+    }
    }
   },
   {
@@ -159,6 +519,12 @@
    "clue": {
     "text": "Hesitated with but little weight for the most part",
     "enumeration": "8"
+   },
+   "solution": "SCRUPLED",
+   "annotationWithheld": {
+    "why": "'Hesitated with but little weight for the most part': SCRUPLE is the small weight and makes up most of the answer, but no clue word gives the final D.",
+    "clue": "Hesitated with but little weight for the most part",
+    "answer": "SCRUPLED"
    }
   },
   {
@@ -172,6 +538,34 @@
    "clue": {
     "text": "Probably the state of Fawkes each year",
     "enumeration": "6"
+   },
+   "solution": "ABLAZE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Probably the state of Fawkes each year",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Probably the state of Fawkes each year",
+       "at": 0,
+       "note": "Guy Fawkes tried to blow up Parliament in 1605, and Britain puts his effigy on bonfires every 5 November"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody makes a yearly report on the condition of Fawkes.",
+     "walkthrough": "'State' is neither a country nor a government here, only the condition the effigy is in on Bonfire Night.",
+     "definitionFit": "On Bonfire Night, 5 November, the effigy of Guy Fawkes is on fire."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "state"
+    }
    }
   },
   {
@@ -185,6 +579,12 @@
    "clue": {
     "text": "What is this might fit in the middle",
     "enumeration": "5"
+   },
+   "solution": "BURST",
+   "annotationWithheld": {
+    "why": "'What is this might fit in the middle': as held, no wordplay or definition can be established for the answer; the text looks garbled (perhaps 'split' for 'fit') and there is no page image to check it.",
+    "clue": "What is this might fit in the middle",
+    "answer": "BURST"
    }
   },
   {
@@ -198,6 +598,35 @@
    "clue": {
     "text": "She starts round and takes a number of turns on points",
     "enumeration": "9"
+   },
+   "solution": "BALLERINA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She starts round and takes a number of turns on points",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "She starts round and takes a number of turns on points",
+       "at": 0,
+       "note": "the turns are pirouettes, and the points are the tips of her shoes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman sets off on a circuit and takes several corners by signposts.",
+     "walkthrough": "'Points' suggests the compass or a railway junction, but this performer is up on her toes. 'Starts round' also hints that her name opens with a round object, a ball.",
+     "definitionFit": "She is a female dancer who performs pirouettes while balanced on the tips of her toes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "points"
+    }
    }
   },
   {
@@ -211,6 +640,43 @@
    "clue": {
     "text": "The untruthful part of 28 across",
     "enumeration": "3"
+   },
+   "solution": "LIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The untruthful part of 28 across",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "part of",
+       "at": 15,
+       "note": "only a portion is wanted, so look for a run of letters inside something longer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "28 across",
+       "at": 23,
+       "gives": "LIEINWAIT",
+       "note": "the solution at 28 across supplies the letters to search"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "One section of another clue is dishonest.",
+     "walkthrough": "The whole clue doubles as the definition: 28 across uses the word in the sense of resting, but it can also mean a falsehood.",
+     "definitionFit": "This is a falsehood, and the same letters form a word within the phrase at 28 across."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "untruthful"
+    }
    }
   },
   {
@@ -224,6 +690,45 @@
    "clue": {
     "text": "Willing but unable to fly",
     "enumeration": "3"
+   },
+   "solution": "ILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Willing but unable to fly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "but unable to fly",
+       "at": 8,
+       "note": "a creature that cannot fly lacks a wing, so those four letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Willing",
+       "at": 0
+      },
+      {
+       "gives": "WING"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A keen airman is grounded.",
+     "walkthrough": "The four letters removed are split, one at the front and three at the back. The whole clue also serves as the definition: a keen flyer may be grounded by poor health.",
+     "definitionFit": "Someone unwell may be keen to travel by air yet not be fit enough to do it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Willing"
+    }
    }
   },
   {
@@ -237,6 +742,34 @@
    "clue": {
     "text": "If he's yours you should know his brother or sister well",
     "enumeration": "5"
+   },
+   "solution": "UNCLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If he's yours you should know his brother or sister well",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "If he's yours you should know his brother or sister well",
+       "at": 0,
+       "note": "think which relative of yours has a brother or sister who is one of your own parents"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Owning a man means being familiar with his family.",
+     "walkthrough": "'Yours' sounds like a sweetheart or husband, but he is a relation, and the brother or sister in question is your own father or mother.",
+     "definitionFit": "He is a parent's brother, so his own brother or sister is your father or mother, whom you know well."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "yours"
+    }
    }
   },
   {
@@ -250,6 +783,35 @@
    "clue": {
     "text": "You will never give out so long as you do only this",
     "enumeration": "6"
+   },
+   "solution": "ACCEPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You will never give out so long as you do only this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "You will never give out so long as you do only this",
+       "at": 0,
+       "note": "'give out' is meant literally here, as handing things over, and not as failing or becoming exhausted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Stick to one habit and your stamina will never fail.",
+     "walkthrough": "'Give out' first reads as 'run out of strength'; taken literally it is the opposite of receiving.",
+     "definitionFit": "Somebody who only takes what is offered, and never hands anything over, does not give out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "give"
+    }
    }
   },
   {
@@ -263,6 +825,12 @@
    "clue": {
     "text": "Half of them are pretty low type but they all become gentlemen",
     "enumeration": "6"
+   },
+   "solution": "CADETS",
+   "annotationWithheld": {
+    "why": "'Half of them are pretty low type but they all become gentlemen': CAD is the low type and half of the answer, but no clue word gives the other half, ETS.",
+    "clue": "Half of them are pretty low type but they all become gentlemen",
+    "answer": "CADETS"
    }
   },
   {
@@ -276,6 +844,35 @@
    "clue": {
     "text": "May be some money that an Irishman has…",
     "enumeration": "9"
+   },
+   "solution": "PATRIMONY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "May be some money that an Irishman has",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "May be some money that an Irishman has",
+       "at": 0,
+       "note": "the sentence runs on into the next clue; think of family money, and of Pat as a stock name for an Irishman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Irishman seems to have a little cash.",
+     "walkthrough": "The sentence is finished by 20 down. The Irishman is there because the word opens with Pat, a stock name for one.",
+     "definitionFit": "This is property inherited from one's father or ancestors, so it may be money that somebody has come by."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Irishman"
+    }
    }
   },
   {
@@ -295,6 +892,32 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "COMEINTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "this",
+       "at": 1,
+       "note": "the word stands for the missing end of the previous clue: what an heir has done with family money"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Read it straight on from 19 down: 'May be some money that an Irishman has…' needs these two words to complete it.",
+     "definitionFit": "Completing the previous clue's sentence, this says that somebody has inherited the money."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -308,6 +931,48 @@
    "clue": {
     "text": "Said to be about the old city-at least its height is given",
     "enumeration": "8"
+   },
+   "solution": "STATURED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "at least its height is given",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to be about",
+       "at": 5,
+       "note": "being about something means surrounding it, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Said",
+       "at": 0,
+       "gives": "STATED",
+       "note": "to state something is to say it"
+      },
+      {
+       "words": "the old city",
+       "at": 17,
+       "gives": "UR",
+       "note": "Ur was an ancient city of Sumer, in what is now Iraq"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People discuss an ancient city of which only the elevation is recorded.",
+     "walkthrough": "'Said to be about' reads like a rumour concerning the city; it is really an instruction to surround it.",
+     "definitionFit": "Stature is height, so a thing described this way has its height specified."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -319,8 +984,50 @@
    },
    "length": 6,
    "clue": {
-    "text": "As astute as a small animal when pursued by mary",
+    "text": "As astute as a small animal when pursued by many",
     "enumeration": "6"
+   },
+   "solution": "SHREWD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As astute",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "when pursued by",
+       "at": 28,
+       "note": "being pursued means having something come along behind"
+      }
+     ],
+     "parts": [
+      {
+       "words": "small animal",
+       "at": 15,
+       "gives": "SHREW",
+       "note": "a shrew is a tiny mouse-like mammal with a long snout"
+      },
+      {
+       "words": "many",
+       "at": 44,
+       "gives": "D",
+       "note": "D is the Roman numeral for 500, a large number"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A little creature must be clever when a crowd is chasing it.",
+     "walkthrough": "The surviving text reads 'mary', but the wordplay calls for 'many', a common crossword cue for a large Roman numeral.",
+     "definitionFit": "Both words describe someone with sharp practical judgement."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "many"
+    }
    }
   },
   {
@@ -334,6 +1041,54 @@
    "clue": {
     "text": "The trouble that always comes home to you in 35 across",
     "enumeration": "3"
+   },
+   "solution": "ROW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The trouble",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "that always comes home to you",
+       "at": 12,
+       "note": "coming home is a return journey, so the letters run backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 42,
+         "note": "the letters needed are found inside something longer"
+        }
+       ],
+       "parts": [
+        {
+         "words": "35 across",
+         "at": 45,
+         "gives": "BYWORD",
+         "note": "the solution at 35 across supplies the letters to search"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The same problem keeps returning to haunt you.",
+     "walkthrough": "'Comes home to you' sounds like dawning on you; here it is simply the way back.",
+     "definitionFit": "Both can mean a noisy quarrel or disturbance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "home"
+    }
    }
   },
   {
@@ -347,6 +1102,12 @@
    "clue": {
     "text": "Fish whose tail is never at home",
     "enumeration": "5"
+   },
+   "solution": "TROUT",
+   "annotationWithheld": {
+    "why": "'Fish whose tail is never at home': 'never at home' gives OUT as the tail of the answer, but no clue word gives the opening letters TR.",
+    "clue": "Fish whose tail is never at home",
+    "answer": "TROUT"
    }
   },
   {
@@ -366,6 +1127,47 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ALLBUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This expression almost refers to a goat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "almost",
+       "at": 16,
+       "note": "'almost' means not quite the whole thing, so the last letter is left off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "refers to a goat",
+       "at": 23,
+       "gives": "ALLBUTT",
+       "note": "a goat charges with its head, so it might be described as 'all butt'"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A turn of phrase comes close to mentioning a farm animal.",
+     "walkthrough": "'Almost' works twice, because the whole clue is also the definition: it trims the goat's description and it is what the expression means.",
+     "definitionFit": "The expression is a phrase for 'very nearly', the sense of 'almost' in the clue."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "almost"
+    }
    }
   },
   {
@@ -379,6 +1181,48 @@
    "clue": {
     "text": "This fur is all you can bear about a day of victory",
     "enumeration": "6"
+   },
+   "solution": "BEAVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This fur",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 29,
+       "note": "'about' can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "all you can bear",
+       "at": 12,
+       "gives": "BEAR",
+       "note": "the whole of the word 'bear' is used, just as it is printed"
+      },
+      {
+       "words": "a day of victory",
+       "at": 35,
+       "gives": "VE",
+       "note": "VE Day, 8 May 1945, marked Victory in Europe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is struggling to put up with a fur on a day of celebration.",
+     "walkthrough": "'Bear' looks like the verb 'endure', and next to 'fur' it hints at the animal, but only its letters matter.",
+     "definitionFit": "The pelt of this dam-building rodent was long used for hats and coats."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bear"
+    }
    }
   },
   {
@@ -392,6 +1236,34 @@
    "clue": {
     "text": "Something to keep open if you 28 across",
     "enumeration": "3"
+   },
+   "solution": "EAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Something to keep open if you 28 across",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Something to keep open if you 28 across",
+       "at": 0,
+       "note": "someone in hiding must stay alert, so think of a part of the body used to detect an approaching victim"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice is given on what to leave open.",
+     "walkthrough": "The first thought may be an eye, which has the same length; the crossing letters show that listening is meant instead.",
+     "definitionFit": "A person lying in ambush listens for the victim, so this organ of hearing has to be kept open."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "open"
+    }
    }
   },
   {
@@ -415,6 +1287,12 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LIEINWAIT",
+   "annotationWithheld": {
+    "why": "'Ambush or wallet': 'Ambush' defines the answer, but 'or wallet' neither defines it nor gives its letters; it may be a misreading (perhaps of 'waylay') and there is no page image to check it.",
+    "clue": "Ambush or wallet",
+    "answer": "LIEINWAIT"
    }
   },
   {
@@ -428,6 +1306,35 @@
    "clue": {
     "text": "If feeling 15 across,28 across for her",
     "enumeration": "5"
+   },
+   "solution": "NURSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If feeling 15 across,28 across for her",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "If feeling 15 across,28 across for her",
+       "at": 0,
+       "note": "put in the solutions at 15 across and 28 across, and think who comes to a patient's bedside"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody who feels a certain way is told to expect a woman.",
+     "walkthrough": "With the two solutions put in, it sounds like advice to ambush a woman, but she is the one the patient in bed is expecting.",
+     "definitionFit": "She looks after the sick, so a patient in bed would be waiting for her."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "feeling"
+    }
    }
   },
   {
@@ -441,6 +1348,41 @@
    "clue": {
     "text": "The kind of clay even a girl can manipulate",
     "enumeration": "5"
+   },
+   "solution": "ARGIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The kind of clay even a girl can manipulate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "can manipulate",
+       "at": 29,
+       "note": "to manipulate is to work something by hand into a new shape, so the letters are reshaped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a girl",
+       "at": 22
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "This clay is soft enough for a youngster to model.",
+     "walkthrough": "The whole clue doubles as the definition, since the clay is one that is shaped by hand.",
+     "definitionFit": "This is potter's clay, a soft white material that anyone can shape by hand."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "manipulate"
+    }
    }
   },
   {
@@ -454,6 +1396,42 @@
    "clue": {
     "text": "May describe a diner too well fed",
     "enumeration": "5"
+   },
+   "solution": "INERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "May describe a diner too well fed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "well fed",
+       "at": 25,
+       "note": "something well fed has swallowed plenty, so these words hold a run of letters inside them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "diner too",
+       "at": 15
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A restaurant customer has eaten more than was wise.",
+     "walkthrough": "The whole clue is both the wordplay and the definition: the overfed diner is too full to stir.",
+     "definitionFit": "Someone who has overeaten may sit motionless and sluggish, unable to move from the table."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fed"
+    }
    }
   },
   {
@@ -467,6 +1445,12 @@
    "clue": {
     "text": "Nectar for the grave bee?",
     "enumeration": "8"
+   },
+   "solution": "BEVERAGE",
+   "annotationWithheld": {
+    "why": "'Nectar for the grave bee?': the letters of 'grave bee' rearrange to the answer and 'Nectar' defines it, but no clue word signals the anagram.",
+    "clue": "Nectar for the grave bee?",
+    "answer": "BEVERAGE"
    }
   },
   {
@@ -480,6 +1464,40 @@
    "clue": {
     "text": "No rose can bloom more quickly than this",
     "enumeration": "6"
+   },
+   "solution": "SOONER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "more quickly than this",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "can bloom",
+       "at": 8,
+       "note": "to bloom is to open out into a new form, so the letters take a new shape"
+      }
+     ],
+     "parts": [
+      {
+       "words": "No rose",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "This rose is the fastest of all to come into flower.",
+     "walkthrough": "'Than this' only completes the comparison; the definition rests on 'more quickly'.",
+     "definitionFit": "Each is a comparative adverb for something happening in less time, or at an earlier moment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bloom"
+    }
    }
   },
   {
@@ -499,6 +1517,41 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "THREEPLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If there's any question about its strength, the reply is here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 24,
+       "note": "'about' can mean turned this way and that, so letters are moved around"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the reply",
+       "at": 44
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Anyone doubting how strong something is will find the response here.",
+     "walkthrough": "The whole clue serves as the definition as well. The material is thread, wool or board built up from layers, and the number of layers answers the question about its strength.",
+     "definitionFit": "Yarn or board made of three strands or layers is known for being strong, and its name states the thickness."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reply"
+    }
    }
   },
   {
@@ -518,6 +1571,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BYWORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Orally is proverbially this of mouth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Orally is proverbially this of mouth",
+       "at": 0,
+       "note": "a familiar saying for 'orally' ends in 'of mouth', and the clue asks for what comes before that"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A proverb has something to say about speech.",
+     "walkthrough": "'Proverbially' does extra work: written without its space, the answer is a term for a proverb.",
+     "definitionFit": "Something passed on orally travels in speech and not in writing; the full idiom adds 'of mouth'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "proverbially"
+    }
    }
   }
  ]
