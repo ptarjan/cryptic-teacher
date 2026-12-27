@@ -732,9 +732,11 @@ class Planner:
     (planned) runs in a thread, beside the downloads: again after REPLAN rows, or once REQUESTS changed, and the
     downloads wait for it only with no row left. A row handed out since shortly before a plan began is not handed out
     again from it. `left`: what an earlier run had left (restore), fetched while the first plan is made. `nap(s)`
-    waits, and raises Reload when one is asked."""
+    waits, and raises Reload when one is asked. `key`: what the run was asked for; the rows not handed out are then kept
+    at each batch, so that a run killed outright leaves them too."""
 
-    def __init__(self, plan, nap=time.sleep, left=None, asks=None, log=print):
+    def __init__(self, plan, nap=time.sleep, left=None, asks=None, log=print, key=None, path=None):
+        self.key, self.path = key, path or NEXT_ROWS
         self.plan, self.nap, self.asks, self.log = plan, nap, asks or REQUESTS, log
         self.got, self.rows = left or (set(), [])
         self.pool = concurrent.futures.ThreadPoolExecutor(1, thread_name_prefix="plan")
@@ -760,7 +762,7 @@ class Planner:
             if isinstance(done.exception(), subprocess.TimeoutExpired):
                 self.late += 1
                 self.log(f"a plan took over {PLAN_TIMEOUT} s and was dropped ({self.late}/{MAX_ERRORS})")
-                if self.late >= MAX_ERRORS:
+                if self.late >= MAX_ERRORS and not self.rows:  # with rows left the downloads go on
                     raise done.exception()
                 self.handed = REPLAN  # another at the next batch
                 return
@@ -785,15 +787,18 @@ class Planner:
         self.last = {row_key(r) for r in batch}
         self.since |= self.last
         self.handed += len(batch)
+        self.save()
         return self.got, batch
 
-    def leave(self, key, path=None):
-        """End, keeping the rows not handed out for the next run asked for the same rows (`key`; None: keep none)."""
+    def save(self):
+        """Keep the rows not handed out for the next run asked for the same ones (restore)."""
+        if self.key is not None:
+            kept = {"key": self.key, "at": time.time(), "got": self.got, "rows": self.rows}
+            json_merge.write_atomic(self.path, pickle.dumps(kept), sync=False)
+
+    def leave(self):
         stop_planning()
         self.pool.shutdown(wait=True, cancel_futures=True)
-        if self.rows and key is not None:
-            kept = {"key": key, "at": time.time(), "got": self.got, "rows": self.rows}
-            json_merge.write_atomic(path or NEXT_ROWS, pickle.dumps(kept), sync=False)
 
 
 def row_key(row):
@@ -802,7 +807,7 @@ def row_key(row):
 
 
 def restore(key, path=None, now=None):
-    """What Planner.leave kept for a run asked for `key`, once: (got, rows), or None when there is none, it is older
+    """What Planner.save kept for a run asked for `key`, once: (got, rows), or None when there is none, it is older
     than NEXT_KEEP or was for other rows. A row an older matcher picked waits for the plan."""
     path = path or NEXT_ROWS
     try:
@@ -1683,7 +1688,8 @@ def main(argv=None):
         plan_of = (lambda got: solution_rows(got, prods=only, years=a.years)) if a.solutions else None
         asked_for = (a.skip, tuple(sorted(products or ())))
         if not a.solutions and not a.lookups_only:
-            planner = Planner(lambda: planned(a.skip, products), nap, None if a.dry_run else restore(asked_for))
+            planner = Planner(lambda: planned(a.skip, products), nap, None if a.dry_run else restore(asked_for),
+                              key=None if a.dry_run else asked_for)
         more = {"planner": planner} if planner else {}
         if a.lookups_only:
             plan_of = lambda got: miss_rows(a.lookups_only)
@@ -1699,7 +1705,7 @@ def main(argv=None):
         return 2
     finally:
         if planner:
-            planner.leave(None if a.dry_run else asked_for)
+            planner.leave()
     print(f"=== done: {n} {'looked up' if a.lookups_only else 'downloaded'}; {why} ===")
     return 0
 

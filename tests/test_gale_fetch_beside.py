@@ -176,7 +176,7 @@ def plan():
 
 asks = tmp / "asks.txt"
 asks.write_text("a")
-pl = gf.Planner(plan, nap=lambda s: time.sleep(0.01), asks=asks)
+pl = gf.Planner(plan, nap=lambda s: time.sleep(0.01), asks=asks, key=("k",), path=tmp / "next.pickle")
 seen = []
 while len(seen) < gf.REPLAN + gf.BATCH:
     got, batch = pl()
@@ -194,15 +194,16 @@ pl()
 assert pl.next, "a new request is planned for at once"
 pl.next.result(20)
 assert len(plans) == 3
-pl.leave(("k",), tmp / "next.pickle")
-left = pl.rows
+left = pl.rows  # kept at each batch: the run may be killed with no chance to leave them
 assert left and gf.restore(("k",), tmp / "next.pickle") == ({"NEW"}, left)
 assert gf.restore(("k",), tmp / "next.pickle") is None, "taken once"
-pl.leave(("k",), tmp / "next.pickle")
+pl.save()
+pl.leave()
 assert gf.restore(("other",), tmp / "next.pickle") is None
-first = gf.Planner(lambda: release.wait(20) and (set(), []), nap=time.sleep, left=({"NEW"}, left), asks=asks)
+first = gf.Planner(lambda: release.wait(20) and (set(), []), nap=time.sleep, left=({"NEW"}, left), asks=asks,
+                   path=tmp / "none.pickle")
 assert first() == ({"NEW"}, left[:gf.BATCH]), "a reloaded run starts on what was left"
-first.leave(None, tmp / "none.pickle")
+first.leave()
 assert not (tmp / "none.pickle").exists()
 
 
@@ -219,7 +220,7 @@ try:
     sleeper()
     raise AssertionError("no reload")
 except gf.Reload:
-    sleeper.leave(None)
+    sleeper.leave()
 assert time.time() - began < 30
 
 # A plan that runs out of time is dropped and made again, MAX_ERRORS times at most.
@@ -235,14 +236,22 @@ def slow_plan():
 
 again = gf.Planner(slow_plan, nap=lambda s: time.sleep(0.01), asks=asks, log=lambda text: None)
 assert again() == ({"OK"}, P[:5]) and len(late) == 3
-again.leave(None)
+again.leave()
 hopeless = gf.Planner(lambda: gf.plan_process(["sleep", "30"], timeout=0.1), nap=lambda s: time.sleep(0.01), asks=asks,
                       log=lambda text: None)
 try:
     hopeless()
     raise AssertionError("planned for ever")
 except gf.subprocess.TimeoutExpired:
-    hopeless.leave(None)
+    hopeless.leave()
+
+# While rows are left, plans that run out of time do not end the run.
+plenty = gf.Planner(hopeless.plan, nap=lambda s: time.sleep(0.01), left=({"NEW"}, P[:30]), asks=asks, log=lambda text: None)
+for k in range(6):
+    assert plenty() == ({"NEW"}, P[5 * k:5 * k + 5])
+    time.sleep(0.3)
+assert plenty.late >= gf.MAX_ERRORS
+plenty.leave()
 
 # 6. The window's count reads only what was added to the log, and all of it when the log was rewritten.
 log = tmp / "log.json"

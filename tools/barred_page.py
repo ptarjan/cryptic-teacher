@@ -36,11 +36,23 @@ def widened(lines):
 
 
 def teeth(lines, at, on, off):
-    """How much inkier the evenly spaced places `at` + `on` of `lines` are than those between (`at` + `off`): the
-    third weakest line over the third inkiest gap, so a light's letters or a dropped rule do not decide it."""
-    wide = widened(lines)
-    return (np.partition(np.stack([wide[at + k] for k in on]), 2, 0)[2]
-            - np.partition(np.stack([lines[at + k] for k in off]), len(off) - 3, 0)[-3])
+    """How much inkier the evenly spaced places `at` + `on` of `lines` are than those between (`at` + `off`), `at`
+    being consecutive: the third weakest line over the third inkiest gap, so a light's letters or a dropped rule do
+    not decide it."""
+    wide, first, end = widened(lines), at[0], at[-1] + 1
+    return (third([wide[first + k:end + k] for k in on], np.minimum, np.maximum)
+            - third([lines[first + k:end + k] for k in off], np.maximum, np.minimum))
+
+
+def third(layers, least, most):
+    """The third least of `layers` at each place (the third most with the two functions swapped), by keeping the least
+    three so far: a tenth of the time of sorting the layers at every place."""
+    x, y, z = (np.full_like(layers[0], most(-np.inf, np.inf)) for _ in range(3))
+    for new in layers:
+        x, new = least(x, new), most(x, new)
+        y, new = least(y, new), most(y, new)
+        z = least(z, new)
+    return z
 
 
 def comb(img):
@@ -61,6 +73,8 @@ def comb(img):
         off = np.round((np.arange(CELLS) + 0.5) * pitch).astype(int)
         lefts, tops = np.arange(0, w - side - 1, 4), np.arange(1, h - side - 2)
         across = teeth((rows[:, lefts + side] - rows[:, lefts]) / side, tops, on, off)
+        if across.max() <= best:
+            continue
         for flat in np.argsort(across, axis=None)[::-1][:12]:
             i, j = np.unravel_index(flat, across.shape)
             if across[i, j] <= best:
