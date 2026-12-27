@@ -158,6 +158,29 @@ check("a plain deletion of a recently added file is red", r.returncode == G.RED 
       r.stdout + r.stderr)
 commit("an ordinary last commit", {"code/note.py": "still nothing like it\n"})      # judged again below
 
+# A branch merges master and is pushed to master: the old tip is the merge's second parent (b45b6b84a0e).
+fork = git("rev-parse", "HEAD")
+commit("master work", {"code/m.py": "m1\n"})
+commit("master work again", {"code/m.py": "m2\n", "code/n.py": "n1\n"})
+old_tip = git("rev-parse", "HEAD")
+git("checkout", "-q", "-B", "side", fork)
+commit("side work", {"code/side.py": "s\n"})
+git("merge", "-q", "--no-edit", old_tip)
+merged = git("rev-parse", "HEAD")
+commit("after the merge", {"code/side.py": "s2\n"})
+passes("a push whose old tip is a second parent is judged, and passes", old_tip)
+r = guard("--fetch", f"file://{tmp}/origin.git", old_tip, "HEAD") if git("push", "-q", "-f", "origin", "HEAD:master") == "" else None
+check("also through --fetch", r.returncode == 0, r.stdout + r.stderr)
+# The same merge, resolved by keeping the branch's old files: what master had done is rolled back.
+git("checkout", "-q", "-B", "bad", merged + "^1")
+git("merge", "-q", "--no-commit", "--no-ff", "-s", "ours", old_tip)
+git("commit", "-q", "-m", "Merge master")
+bad = git("rev-parse", "HEAD")
+r = guard(old_tip, bad)
+check("a merge that drops what master had is red", r.returncode == G.RED and "code/m.py" in r.stdout
+      and f"git checkout {old_tip[:11]} -- code/m.py" in r.stdout, r.stdout + r.stderr)
+git("checkout", "-q", "-B", "master", merged)
+
 # Too short a history is said, not passed.
 git("push", "-q", "-f", "origin", "HEAD:master")
 git("clone", "-q", "--depth=2", f"file://{tmp}/origin.git", f"{tmp}/shallow")
