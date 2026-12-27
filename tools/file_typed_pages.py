@@ -36,6 +36,8 @@ does; else the page is held and the lines printed (and kept in
     Where barred_grid.from_counts settles the grid off the clue numbers and counts with the page's picture for its
     evidence (counted_grid), a page whose picture's own grid passes with other lights is held, and one whose picture's
     grid does not pass takes the settled grid through the same checks (judged_by_counts).
+    A count the paper misprints (one that does not fill its light, with nothing in the preamble to say why) holds the page
+    unless --told gives the puzzle's own proof with its grid ("misprint": misprint_proven).
 Number, day, title and setter are ours, never the typed files'. No answer is filed. A clue filed in other words than our
 reading's gets a "Scan reads: " source_clue_wrong row naming its readers, so no reread undoes it.
 
@@ -604,13 +606,16 @@ def judged_by_counts(fgl, ours, counted, judge):
 
 
 def told_grids(fgl, ours, told):
-    """(grids to join, their rows, None) of a Listener whose grid is told (--told: {"rows": [...]}, or {"add": [[row,
-    column, "r" or "b"], ...]} for bars, from 1, added to our reader's own grid), or (None, None, why). Every number our
-    reader read off a grid of its size starts that light; join() then checks the lights against the clues as ever."""
+    """(grids to join, their rows, None) of a Listener whose grid is told (--told: {"rows": [...]}, the page's bars, beside
+    any "unnumberedRuns" (told_lights), or {"add": [[row, column, "r" or "b"], ...]} for bars, from 1, added to our
+    reader's own grid), or (None, None, why). Every number our reader read off a grid of its size starts that light;
+    join() then checks the lights against the clues as ever."""
     import reconstruct_grid as rg
     shape = [(g["fit"].get("rows") or g["grid"]["rows"], g["fit"].get("printed") or []) for g in ours]
-    rows = told.get("rows")
-    if not rows:
+    rows = page = told.get("rows")
+    if rows:
+        rows = told_lights(told)
+    else:
         found = {tuple(r) for r, _ in shape if r}
         if len(found) != 1:
             return None, None, f"held: our reader has {len(found)} grids to add the told bars to"
@@ -620,7 +625,7 @@ def told_grids(fgl, ours, told):
             if cell not in (".", "r", "b") or cell == side:
                 return None, None, f"held: no bar {side} to add at row {y}, column {x}: it reads {cell!r}"
             rows[y - 1][x - 1] = side if cell == "." else "+"
-        rows = ["".join(r) for r in rows]
+        rows = page = ["".join(r) for r in rows]
     read = [printed for r, printed in shape if printed and r and (len(r), len(r[0])) == (len(rows), len(rows[0]))]
     if not read:
         return None, None, "held: the told grid is not tried: our reader read no number off a grid of its size"
@@ -628,19 +633,22 @@ def told_grids(fgl, ours, told):
     at = {cells[0]: n for (n, _), cells in rg.light_cells(rows).items()}
     if off := [[y, x, n] for y, x, n in printed if at.get((y, x)) != n]:
         return None, None, f"gate: the told grid does not number the cells our reader read: {off[:6]}"
-    return [{"grid": bar_grid(rows), "fit": {"exact": True, "rows": rows, "printed": printed, "disagree": []}}], rows, None
+    return [{"grid": bar_grid(page), "fit": {"exact": True, "rows": rows, "printed": printed, "disagree": []}}], rows, None
 
 
-def meant_counts(pid, clues, waived=None):
+def meant_counts(pid, clues, waived=None, proven=None):
     """(`clues` with each count the join is not to go by replaced by the one the light reads, {light: the printed count}):
     the join, its fit and the completeness test go by that, and printed_back files the print. Such a count is one the
     paper printed wrong, with its row (source_rows.printed_count_wrong), or, where the preamble says the counts are not
     all the lights' (source_rows.counts_waived; `waived`: {light: its squares} of the told grid), one that does not fill
-    its light. Any other is left, and refused where it does not fill."""
+    its light, or the one a told grid proves (`proven`: misprint_proven's). Any other is left, and refused where it does
+    not fill."""
     out, printed = dict(clues), {}
     for light, clue in clues.items():
         said = clue.get("enumeration")
         meant = source_rows.printed_count_wrong(pid, light, said)
+        if light in (proven or {}):
+            meant = str(proven[light])
         if not meant and said and waived and light in waived:
             cells = sum(waived.get(g, 0) for g in dict.fromkeys([light, *(clue.get("group") or ())]))
             if sum(enumeration.counts(said)) != cells:
@@ -648,6 +656,92 @@ def meant_counts(pid, clues, waived=None):
         if meant:
             out[light], printed[light] = {**clue, "enumeration": meant}, said
     return out, printed
+
+
+def told_lights(told):
+    """The rows that number the lights of a told grid: its "rows", the page's bars, with each of its "unnumberedRuns" (two
+    squares the page leaves open and unnumbered, as a puzzle files them) shut."""
+    import reconstruct_grid as rg
+    return rg.shut(told["rows"], [(run["direction"], rg.run_cells(run)) for run in told.get("unnumberedRuns") or ()])
+
+
+#: What a told grid's "misprint" holds (misprint_proven): what misprint_proven tries.
+MISPRINT_PROOF = {"light", "printed", "counts", "answer", "crossings", "typed", "measured", "numbers", "looked"}
+
+
+def misprint_proven(told, clues):
+    """({light: its squares}, None): the one count of `clues` the Listener printed wrong, on the proof ("misprint") that
+    `told` gives with the grid's "rows"; or (None, why). The count is filed as printed, with its printed_count_wrong row
+    (misprint_row). The proof is this puzzle's own, and all of it is tried here: the bars as a reader typed them blind
+    ("typed") and as they were measured on the picture ("measured") are both the told ones; the numbers read off the
+    squares ("numbers", {number: [row, column] from 0}) are where the bars start the lights, each of them; two blind
+    readings of the clue give that count ("counts"); "looked" says who saw the light enlarged, and when; "answer" is the
+    clue's, and fills the light, which it could not if a bar cut the light short or let it run on; "crossings", {light:
+    answer}, are lights whose own answers fill them and share its letters, two of them or one in a half-turn grid (a
+    guess that fills a light is easily had: BUXUS for No 984's "Box tree (4)", on a page that leaves out a bar); every
+    other count fills its light, or its linked lights together; and the grid is half-turn symmetric, or no light is
+    without a count."""
+    import reconstruct_grid as rg
+    proof, rows = told["misprint"], told.get("rows") or []
+    if missing := sorted((MISPRINT_PROOF | {"rows"}) - set(proof) - ({"rows"} if rows else set())):
+        return None, f"no {missing} in its proof"
+    light, printed = proof["light"], proof["printed"]
+    if [list(proof["typed"]), list(proof["measured"])] != [list(rows)] * 2:
+        return None, "the typed and the measured bars are not both the told ones"
+    lit = {f"{n}-{d}": cells for (n, d), cells in rg.light_cells(told_lights(told)).items()}
+    runs = {(d, tuple(cells)) for (_, d), cells in rg.light_cells(rows).items()}
+    if cut := [run for run in told.get("unnumberedRuns") or () if (run["direction"], tuple(rg.run_cells(run))) not in runs]:
+        return None, f"runs of two the told bars do not leave open: {cut}"
+    if {int(n): tuple(at) for n, at in proof["numbers"].items()} != {int(k.split("-")[0]): tuple(c[0]) for k, c in lit.items()}:
+        return None, "the printed numbers are not where the bars start the lights"
+    if len(proof["counts"]) < 2 or set(proof["counts"]) != {printed} or not str(proof["looked"]).strip():
+        return None, "it takes two readings of the printed count and a look at the light"
+    if (clues.get(light) or {}).get("enumeration") != printed or light not in lit:
+        return None, f"the clue typed for {light} does not print {printed!r}"
+    if extra := sorted(set(clues) - set(lit)):
+        return None, f"clues on no light: {extra}"
+    wrong, uncounted = [], set(lit)
+    for k, clue in clues.items():
+        group = list(dict.fromkeys([k, *(clue.get("group") or ())]))
+        if not (said := sum(enumeration.counts(clue.get("enumeration") or ""))):
+            continue
+        cells = [len(lit[g]) for g in group if g in lit]
+        uncounted -= {k} if said == len(lit[k]) else set(group)
+        if said not in (sum(cells), len(lit[k])):
+            wrong.append(k)
+    if wrong != [light]:
+        return None, f"not the one count that does not fill: {sorted(wrong)}"
+    answers = {k: re.sub(r"[^A-Z]", "", str(a or "").upper()) for k, a in {**proof["crossings"], light: proof["answer"]}.items()}
+    if unfilled := sorted(k for k, a in answers.items() if k not in lit or len(a) != len(lit[k])):
+        return None, f"no answer that fills {unfilled}"
+    held = dict(zip(lit[light], answers[light]))
+    shared = {k: [a == held[c] for a, c in zip(answers[k], lit[k]) if c in held] for k in proof["crossings"] if k != light}
+    if len(shared) < (1 if half_turned(rows) else 2) or not all(v == [True] for v in shared.values()):
+        return None, f"its crossing answers do not bear out {proof['answer']}: {sorted(proof['crossings'])}"
+    if uncounted and not half_turned(rows):
+        return None, f"no half-turn, and no count for {sorted(uncounted)}"
+    return {light: len(lit[light])}, None
+
+
+def misprint_row(told, proven, clues):
+    """(light, its printed_count_wrong row) of a count misprint_proven took, the reason naming what proves it."""
+    (light, cells), = proven.items()
+    proof = told["misprint"]
+    return light, [proof["printed"], str(cells), (
+        f"the page's picture prints \"{clues[light]['text']} ({proof['printed']})\", but its grid gives {light} {cells} squares, "
+        f"which {proof['answer']} fills, crossing {' and '.join(proof['crossings'].values())}: bars typed blind and bars measured on the picture agree, every printed number "
+        f"starts its light, every other count fills its own, two readings give the count, and the light was looked at "
+        f"enlarged ({proof['looked']})")]
+
+
+def half_turned(rows):
+    """Whether every bar and block of `rows` has its half-turn twin."""
+    R, C = len(rows), len(rows[0])
+    bars = {(r, c, r, c + 1) for r in range(R) for c in range(C - 1) if rows[r][c] in "r+"}
+    bars |= {(r, c, r + 1, c) for r in range(R - 1) for c in range(C) if rows[r][c] in "b+"}
+    blocks = {(r, c) for r in range(R) for c in range(C) if rows[r][c] == "#"}
+    return (bars == {(R - 1 - y, C - 1 - x, R - 1 - r, C - 1 - c) for r, c, y, x in bars}
+            and blocks == {(R - 1 - r, C - 1 - c) for r, c in blocks})
 
 
 def printed_back(puzzle, printed):
@@ -1350,7 +1444,8 @@ def main(argv=None):
     ap.add_argument("--show", type=Path, help="keep each puzzle that files in this folder")
     ap.add_argument("--one-reader", action="store_true", help="take a page one reader alone typed")
     ap.add_argument("--told", type=Path, help='JSON {Listener id: {"rows" or "add" (told_grids), "nocount": [lights], '
-                    '"groups": [[head, tail, ...]]}}: grids and lights settled against the page pictures')
+                    '"groups": [[head, tail, ...]], "unnumberedRuns", "misprint" (misprint_proven)}}: '
+                    'grids and lights settled against the page pictures')
     args = ap.parse_args(argv)
     if not os.environ.get("CT_DOWNLOADS"):
         ap.error("set CT_DOWNLOADS to this machine's copy of the scans")
@@ -1616,6 +1711,15 @@ def main(argv=None):
             if group[0] in laid["clues"]:
                 laid["clues"][group[0]]["group"] = list(group)
         given = "rows" in told or "add" in told
+        proven = {}
+        if told.get("misprint"):
+            proven, why = misprint_proven(told, laid["clues"])
+            if why:
+                row["result"] = f"held: the misprinted count is not proven: {why}"
+                return
+        elif by_row := sorted(meant_counts(pid, laid["clues"])[1]):  # a row alone names a misprint; it does not show one
+            row["result"] = f"held: a printed_count_wrong row for {by_row} and no \"misprint\" proof in --told"
+            return
         preamble, remark = preamble_of(reading.get("preamble"), said)
         dates = dict(dated_of("listener"))
         seen = {"own": {k for k, (text, _) in own.items() if text.strip()}, "preamble": preamble, "preambles": list(said.values()),
@@ -1641,7 +1745,7 @@ def main(argv=None):
                 return None, {}, why
             lit = __import__("reconstruct_grid").light_cells(rows_told) if rows_told else {}
             waived = source_rows.counts_waived({"preamble": preamble}) and {f"{n}-{d}": len(c) for (n, d), c in lit.items()}
-            meant, misprinted = meant_counts(pid, laid["clues"], waived)
+            meant, misprinted = meant_counts(pid, laid["clues"], waived, proven)
             puzzle, verdict, why = listener_puzzle(fgl, {**laid, "clues": meant}, found_grids, readers,
                                                    {k for k, (text, _) in own.items() if text.strip()}, list(said.values()),
                                                    left, refused)
@@ -1660,7 +1764,7 @@ def main(argv=None):
         ours = [g for gs in grids for g in gs if g["fit"]]
         counted, unsettled = None, None
         if not given:  # a told grid was settled against the picture: the counts are not asked for another
-            counted, unsettled = counted_grid(fgl, ours, meant_counts(pid, laid["clues"])[0])
+            counted, unsettled = counted_grid(fgl, ours, laid["clues"])
             row["counts"] = "settled" if counted else unsettled
         puzzle, verdict, why = judged_by_counts(fgl, ours, counted, judge)
         short = {k for k, note in (verdict.get("mended") or {}).items() if note == fgl.COUNT_NOTE}
@@ -1687,6 +1791,9 @@ def main(argv=None):
         import scan_queue
         with scan_queue.lock(gl.STORE / "filing", wait_for_it=True) if args.file else contextlib.nullcontext():
             gale_page(pid, fgl.TOOL, puzzle, own, by)
+            if proven and row["result"] == "filed":
+                light, wrong = misprint_row(told, proven, laid["clues"])
+                sharded_table.update("printed_count_wrong", {f"{pid}/{light}": wrong})
 
     def canberra_page(pid):
         """A Trove article (--editions "id", "page" = the article) filed by file_trove_puzzles.consider with the typed

@@ -663,6 +663,56 @@ def test_linked_form_sets_a_bracketed_label_as_the_canberra_filer_reads_it():
     assert typed.LINKED_NUMBERS.sub("", ", 8, 4 down Be") == "Be"
 
 
+def misprinted(rows):
+    """The clues of a told grid with one count printed wrong, and the grid with its proof."""
+    import reconstruct_grid as rg
+    lit = rg.light_cells(rows)
+    clues = {f"{n}-{d}": {"text": f"clue {n} {d}", "enumeration": str(len(c))} for (n, d), c in lit.items()}
+    clues["1-across"]["enumeration"] = "5"
+    return clues, {"rows": rows, "misprint": {
+        "light": "1-across", "printed": "5", "counts": ["5", "5"], "typed": rows, "measured": rows, "answer": "ABCD",
+        "crossings": {"1-down": "AXYZ"[:len(lit[1, "down"])], "3-down": "CXYZ"[:len(lit[3, "down"])]},
+        "numbers": {str(n): list(c[0]) for (n, _), c in lit.items()}, "looked": "a test"}}
+
+
+def test_a_misprinted_count_stands_on_its_whole_proof_and_nothing_less():
+    clues, told = misprinted(["....", ".b..", "....", "...."])
+    assert not typed.half_turned(told["rows"])
+    assert typed.misprint_proven(told, clues) == ({"1-across": 4}, None)
+    light, (printed, cells, why) = typed.misprint_row(told, {"1-across": 4}, clues)
+    assert (light, printed, cells) == ("1-across", "5", "4") and "which ABCD fills" in why
+    read, was = typed.meant_counts("listener-0", clues, None, {"1-across": 4})
+    assert read["1-across"]["enumeration"] == "4" and was == {"1-across": "5"}
+
+    def proof(**kw):
+        return typed.misprint_proven({**told, "misprint": {**told["misprint"], **kw}}, clues)[0]
+    for key in typed.MISPRINT_PROOF:
+        less = {k: v for k, v in told["misprint"].items() if k != key}
+        assert typed.misprint_proven({**told, "misprint": less}, clues)[0] is None, key
+    for key, bad in (("typed", ["...."] * 4), ("measured", ["...."] * 4), ("counts", ["5"]), ("counts", ["5", "4"]),
+                     ("looked", " "), ("numbers", {"1": [0, 0]}), ("answer", ""), ("answer", "ABCDE"), ("answer", "ABXD"),
+                     ("crossings", {}), ("crossings", {"1-down": "AXYZ"}), ("crossings", {"1-down": "AXYZ", "3-down": "BXYZ"}),
+                     ("crossings", {"1-down": "AXYZ", "1-across": "ABCD"})):
+        assert proof(**{key: bad}) is None, key
+    assert "not the one count" in typed.misprint_proven(told, {**clues, "3-down": {"text": "x", "enumeration": "9"}})[1]
+    assert "no count for" in typed.misprint_proven(told, {**clues, "3-down": {"text": "x"}})[1]
+
+
+def test_a_half_turned_grid_may_leave_a_light_uncounted():
+    assert typed.half_turned(["..b.", ".b..", "...."]) and not typed.half_turned(["..b.", "....", "...."])
+    assert typed.half_turned(["#...", "....", "...#"]) and not typed.half_turned(["#...", "....", "...."])
+    clues, told = misprinted(["....", "....", "...."])
+    assert typed.misprint_proven(told, {**clues, "2-down": {"text": "x"}}) == ({"1-across": 4}, None)
+
+
+def test_a_told_grids_open_runs_number_no_light():
+    import file_gale_listener as fgl
+    told = {"rows": ["....", "bbbb", "...."], "unnumberedRuns": [{"x": 0, "y": 0, "direction": "down"}]}
+    assert typed.told_lights(told) == ["b...", "bbbb", "...."]
+    got = fgl.page_bars(typed.bar_grid(told["rows"]), typed.told_lights(told))
+    assert got == (told["rows"], [("down", [(0, 0), (1, 0)])], None)
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):
