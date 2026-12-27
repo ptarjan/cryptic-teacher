@@ -60,7 +60,12 @@ def checking(series):
 
 
 def _scan(series):
-    """([date of each puzzle with a bare light], [date of each fully answered puzzle of model origin])."""
+    """([date of each puzzle with a bare light], [date of each fully answered puzzle of model origin]), read once while a
+    puzzle_paths snapshot is held."""
+    return puzzle_paths.snapshot(("unsolved", series), lambda: _scan_files(series))
+
+
+def _scan_files(series):
     tree = hashlib.sha1(str(Path(__file__).resolve().parent.parent).encode()).hexdigest()[:8]
     cache_path = archive_coverage.STATE / f"unsolved-{series}-{tree}.json"
     try:

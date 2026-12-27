@@ -1628,7 +1628,9 @@ def main(argv=None):
         if a.solutions or a.lookups_only:
             ap.error("--only goes with neither --solutions (which names its own products) nor --lookups-only")
     if a.plan_to:
-        Path(a.plan_to).write_bytes(pickle.dumps(plan_now(a.skip, products)))
+        import puzzle_paths
+        with puzzle_paths.holding():  # the list of filed puzzles is read once, not nine times (18 of 32 minutes, 2026-12-27)
+            Path(a.plan_to).write_bytes(pickle.dumps(plan_now(a.skip, products)))
         return 0
     sys.stdout.reconfigure(line_buffering=True)
     for log in (FETCHED, gale_docs.CACHE):
