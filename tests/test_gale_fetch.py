@@ -266,6 +266,43 @@ assert len(kept["refusals"]) == 1 and kept["refusals"][0]["status"] == 500, kept
 assert len(kept["recoveries"]) == 1 and kept["recoveries"][0]["probes"] == 2, kept
 assert clock.slept.count(gf.PROBE_EVERY) == 2 and len(told) == 2, (clock.slept, told)
 
+# 3d. Two documents in a row that always 5xx (two Listener pages, 2026-12-27) while a page got before still comes:
+#     both parked, no refusal, no probe, the run goes on. The control page failing too is still Gale's limit (3c).
+#     A parked page is asked again after a wait that grows, and forgotten once it comes.
+both = [e["doc"] for _, e in rows(3)[:2]]
+good = ("TTDA", *rows(2000)[-1])
+for works in (True, False):
+    clock, starts, stored, kw = harness(n_rows=3)
+    inner, asked_good = kw["fetch"], []
+
+    def answer(url, inner=inner, seen=asked_good, works=works, clock=clock):
+        if good[2]["doc"] in url:
+            seen.append(url)
+            if works or len(seen) > 1:
+                return PDF
+            raise five(url)
+        if any(b in url for b in both) and (works or not asked_good or len(clock.slept) and gf.PROBE_EVERY not in clock.slept):
+            raise five(url)
+        return inner(url)
+
+    kw.update(fetch=answer, control_of=lambda: good, broken=tmp / f"broken{_n[0]}e.json")
+    n, _ = gf.run(limit=1, **kw)
+    refusals = json.loads(kw["limits"].read_text()).get("refusals") if kw["limits"].exists() else None
+    if works:
+        assert n == 1 and stored == [f"GALE_{rows(3)[2][1]['doc']}.pdf"] and not refusals, (n, stored, refusals)
+        assert [b["doc"] for b in gf.load(kw["broken"])["docs"]] == both and gf.PROBE_EVERY not in clock.slept
+        assert len(asked_good) == 1, asked_good
+    else:
+        assert len(refusals) == 1 and gf.PROBE_EVERY in clock.slept, (refusals, clock.slept)
+        assert not gf.load(kw["broken"]).get("docs"), gf.load(kw["broken"])
+park_log = tmp / "park.json"
+at = datetime.datetime(2026, 12, 27, 7, tzinfo=datetime.timezone.utc).timestamp()
+for tries, days in enumerate(gf.BROKEN_RETRY_DAYS, 1):
+    gf.park(park_log, {"doc": "X1", "at": gf.iso(at)})
+    assert [b["tries"] for b in gf.load(park_log)["docs"]] == [tries]
+    assert gf.parked(park_log, at + days * 86400 - 60) == {"X1"} and gf.parked(park_log, at + days * 86400 + 60) == set()
+assert gf.known_good(docs={}) is None
+
 # 4. Resumable: a document already got (inbox, set aside, Fetched, the
 #    log) is never fetched again.
 first = [e["doc"] for _, e in rows(5)]

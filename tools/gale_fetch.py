@@ -143,11 +143,12 @@ TGRH_STAGING = Path(os.path.expanduser("~/.cache/gale_inbox/tgrh_staging"))
 RECEIVED = "received.txt"
 #: While TGRH_STAGING holds this much, no further TGRH page is downloaded.
 STAGING_MAX = 2 * 10 ** 9
-#: Documents Gale answered 5xx MAX_ERRORS times in a row: never offered again.
-#: A skip stays pending until a later download succeeds. If a second document
-#: hits the streak first, Gale is failing broadly (its download cap, an
-#: outage): the pending one is taken back out of this file, the second is not
-#: recorded, and it is handled as Gale's limit (recorded, probed).
+#: Documents Gale answered 5xx MAX_ERRORS times in a row: parked, asked again after BROKEN_RETRY_DAYS, longer each
+#: time ("tries"). A skip stays pending until a later download succeeds. When a second document hits the streak
+#: first, a page known to download (known_good) is asked for: it comes, and the second document is parked too; it
+#: fails, or none is known, and Gale is failing broadly (its download cap, an outage): the pending one is taken
+#: back out of this file, the second is not recorded, and it is handled as Gale's limit (recorded, probed).
+BROKEN_RETRY_DAYS = (1, 3, 7, 14, 30)
 BROKEN = Path(os.path.expanduser("~/.cache/gale_inbox/broken.json"))
 HOST = os.environ.get("GALE_INBOX_HOST") or local_config.get("mac_host")
 SSH = ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", "-o", "HostKeyAlias=localhost",
@@ -259,6 +260,35 @@ def unrecord(path, kind, doc):
     kept = load(path)
     kept[kind] = [x for x in kept.get(kind, []) if x.get("doc") != doc]
     save(path, kept)
+
+
+def parked(path, now):
+    """{doc id} of the documents in `path` (BROKEN) whose next try is not due yet."""
+    out = set()
+    for b in load(path).get("docs", ()):
+        days = BROKEN_RETRY_DAYS[min(b.get("tries", 1), len(BROKEN_RETRY_DAYS)) - 1]
+        if now < stamp(b["at"]) + days * 86400:
+            out.add(b["doc"])
+    return out
+
+
+def park(path, entry):
+    """Record document `entry` in `path` (BROKEN), one try more than its last record there."""
+    tries = [b.get("tries", 1) for b in load(path).get("docs", ()) if b["doc"] == entry["doc"]]
+    unrecord(path, "docs", entry["doc"])
+    record(path, "docs", {**entry, "tries": max(tries, default=0) + 1})
+
+
+def known_good(fetched=FETCHED, docs=None):
+    """(product, date, entry) of the newest downloaded page whose cache entry still names it, or None."""
+    docs = gale_docs.load() if docs is None else docs
+    got = [(v.get("at", ""), doc, v) for doc, v in load(fetched).items() if isinstance(v, dict) and v.get("date")]
+    for _, doc, v in sorted(got, key=lambda g: g[:2], reverse=True):
+        prod = v.get("prod", "TTDA")
+        e = docs.get(f"{prod}/{v['date']}") or {}
+        if e.get("doc", "").upper() == doc.upper() and e.get("records"):
+            return prod, datetime.date.fromisoformat(v["date"]), e
+    return None
 
 
 def record(path, kind, entry):
@@ -634,7 +664,7 @@ def planned(skip=SKIP, only=None, log=print, run=subprocess.run):
 
 def plan_now(skip=SKIP, only=None):
     """planned()'s answer, worked out in this process."""
-    got = have_docs() | {b["doc"] for b in load(BROKEN).get("docs", ())}
+    got = have_docs() | parked(BROKEN, time.time())
     return got, plan(got, skip, only)[:REPLAN]
 
 
@@ -908,7 +938,7 @@ def alert(text, quiet=False):
 
 def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None, got_of=None, log=print,
         fetched=FETCHED, text_of=None, skip=SKIP, lookup_of=None, keep=None, limits=LIMITS, tell=None, reload=None, broken=BROKEN,
-        check_page=None, lookups_only=False, push=None, planner=None):
+        check_page=None, lookups_only=False, push=None, planner=None, control_of=None):
     """Fetch until `limit` downloads, no row left, or a stop. `lookups_only`
     (with a plan of rows not looked up, miss_rows): each is looked up and kept,
     nothing downloaded; `limit` counts the lookups and it ends with the last
@@ -1035,6 +1065,29 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
         pacer.finished()
         return body
 
+    # The page known to download, asked for when two documents in a row fail; none in a test that names none.
+    control_of = control_of or ((lambda: known_good(fetched)) if store is file_page else lambda: None)
+
+    control = None  # what control_comes last asked for
+
+    def control_comes():
+        """Whether the page known to download still does, in a fresh session: then the 5xx are the documents' own."""
+        nonlocal control
+        control = control_of()
+        if not control:
+            return False
+        fresh_session()
+        try:
+            fetch_page(*control)
+        except Stop as ex:
+            if not ex.refused:
+                raise
+            return False
+        except (urllib.error.URLError, http.client.HTTPException, OSError):
+            return False
+        log(f"{control[0]} {control[1]} {control[2]['doc']}: a page got before still comes: not Gale's limit")
+        return True
+
     lookup_of = lookup_of or real_lookup
     keep = keep or gale_docs.keep
     got_of = got_of or have_docs
@@ -1047,7 +1100,7 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
         if planner:
             got, todo = planner()
         else:
-            got = got_of() | {b["doc"] for b in load(broken).get("docs", ())}
+            got = got_of() | parked(broken, pacer.clock())
             todo = plan_of(got)[:REPLAN]
         if not todo:
             if lookups_only:
@@ -1164,7 +1217,7 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
                 five = isinstance(status, int) and 500 <= status < 600
                 same = doc if five and same in (None, doc) else False
                 log(f"{day} {doc}: {type(ex).__name__}: {ex} (error {errors}/{MAX_ERRORS})")
-                if errors >= MAX_ERRORS and same == doc and pending:
+                if errors >= MAX_ERRORS and same == doc and pending and not control_comes():
                     # A second document in a row with nothing between: Gale is failing
                     # broadly (its cap, an outage), so the first was not broken either.
                     unrecord(broken, "docs", pending)
@@ -1172,15 +1225,21 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
                         f" broken after all, this is Gale's limit")
                     pending, errors, same = None, 0, None
                     fresh_session()
-                    body = probe(Stop(f"Gale answered HTTP {status} on two documents in a row ({ex})",
-                                      refused=True, status=status), url, day, doc)
+                    limit_shown = Stop(f"Gale answered HTTP {status} on two documents in a row ({ex})",
+                                       refused=True, status=status)
+                    if control:  # probed with the page known to download: `doc` may never come, limit or none
+                        good, good_day, near = control
+                        probe(limit_shown, gale_docs.download_url(good, good_day, near), good_day, near["doc"].upper())
+                        pacer.finished()
+                        break
+                    body = probe(limit_shown, url, day, doc)
                     pacer.finished()
                     store(body, prod, day, doc, e)
                 elif errors >= MAX_ERRORS and same == doc:
                     pending = doc
-                    record(broken, "docs", {"doc": doc, "prod": prod, "day": str(day), "status": status,
-                                            "at": iso(pacer.clock())})
-                    log(f"{day} {doc}: HTTP {status} {errors} times in a row; skipped from now on ({broken})")
+                    park(broken, {"doc": doc, "prod": prod, "day": str(day), "status": status,
+                                  "at": iso(pacer.clock())})
+                    log(f"{day} {doc}: HTTP {status} {errors} times in a row; parked, asked again later ({broken})")
                     errors, same = 0, None
                     break
                 else:
@@ -1191,6 +1250,8 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
                     break  # plan again: the row is still wanted
             errors, same, pending = 0, None, None
             got.add(doc)
+            if any(b["doc"] == doc for b in load(broken).get("docs", ())):  # a parked page came at last
+                unrecord(broken, "docs", doc)
             note(doc, day, f"GALE_{doc}.pdf", fetched, pacer.clock(), prod)
             n += 1
             log(f"{datetime.datetime.now():%H:%M:%S} got {prod} {day} {doc} ({len(body):,} bytes) [{n}]")
