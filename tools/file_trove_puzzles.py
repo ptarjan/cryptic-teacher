@@ -334,12 +334,26 @@ def decided_before_vlm(row):
     return row.get("skip") in KIND_SKIPS or row.get("cause") in PRE_VLM_CAUSES
 
 
+def lettered(ocr):
+    """What the heading says over clues listed by letter (an alphabetical jigsaw, "B, for to cleanse (4,5)."), which
+    has no ACROSS and DOWN lists; None when the page has no such list."""
+    lines = heading_lines(ocr.splitlines())[1:]
+    at = [(i, m.group(1)) for i, line in enumerate(lines) if (m := re.match(r"([A-Z]),\s", line))]
+    first = next((at[k][0] for k in range(len(at) - HEADLESS_RUN + 1)
+                  if all(ord(at[k + n][1]) == ord(at[k][1]) + n for n in range(HEADLESS_RUN))), None)
+    if first is None or len(LIST_COUNT.findall(ocr)) < HEADLESS_RUN:
+        return None
+    return heading_above(lines, first, 0)[0]
+
+
 def kind(ocr, title):
     """What the article is: "cryptic" when one of the puzzles on its page (puzzles()) has its clue lists under a
     heading that reads cryptic; else why it is skipped (KIND_SKIPS). A heading that says neither, or cannot be read,
     files nothing."""
     found = [label_ for label_, lists, _ in puzzles(ocr, title) if lists]
     if not found:
+        if lettered(ocr) == "cryptic":
+            return "cryptic"  # a cryptic the filer cannot yet lay: refused for having no lists, not skipped
         head = (title + " " + header(ocr)[1]).lower()
         return "a solution grid" if "solution" in head.split("crossword")[0] else "not a crossword"
     if "cryptic" in found:
@@ -474,13 +488,17 @@ LIST_COUNT = re.compile(r"\d\s*\)")
 #: tomorrow", "Yesterday's English cryptic".
 POINTER = re.compile(r"(?:yesterday\W{0,2}s|another|last \w+\W{0,2}s)\W+(?:(?:english|australian)\W+)?(?:cryptic|quick)\w*"
                      r"|(?:cryptic|quick)(?: crossword| puzzle)*\W+tomorrow", re.IGNORECASE)
+#: The footer that says what the puzzle over it was ("another" read "soother" among its misreadings).
+FOOTER = re.compile(r"\bsolution\s+and\s+\w+\s+(cryptic|quick)\b", re.IGNORECASE)
+#: A heading that names the English cryptic ("English cryptic 1068", "Enalish Crvntic").
+ENGLISH = re.compile(r"\be?n[a-z]{3,5}sh\b", re.IGNORECASE)
 #: What a heading says of the puzzle under it, the first that matches: the words as the OCR spells them ("GRYPTIC",
 #: "Crvptic", "CrvDtlc"), and the paper's own numbers, "059C" the cryptic and "531Q" the Quick.
 TITLE_MARKS = (
     ("australian", re.compile(r"\baus[a-z]{3,9}n\W+(?:\w+\W+)?(?:cr|[cg]ryp|cyp)", re.IGNORECASE)),
     ("quick", re.compile(r"\b(?:qu|ou)[a-z]{0,2}c[a-z]{0,3}\W{0,4}(?:cr|puzzle|clues|\d)|^\W*(?:quick|straightforward)\b"
                          r"(?:\W+clues)?\W*$|\bholiday crossword|\b(?-i:\d{3,4} ?Q)\W*$", re.IGNORECASE)),
-    ("cryptic", re.compile(r"\b(?:cr[vy][a-z*^?\[\]]{1,4}[ck]|cr[a-z]?pt[a-z]?c|[cg]?ryptic|cyptic)\b|\btimes crossword"
+    ("cryptic", re.compile(r"cryptic|\b(?:cr[vy][a-z*^?\[\]]{1,4}[ck]|cr[a-z]?pt[a-z]?c|[cg]?ryptic|cyptic)\b|\btimes crossword"
                            r"|\btwo-in-one\b|\b(?-i:\d{3,4} ?C)\W*$", re.IGNORECASE)),
 )
 
@@ -497,6 +515,8 @@ def heading_lines(lines):
         for m in MID_HEADING.finditer(line):
             before = line[cut:m.start()]
             # What stands before it goes on its own line when it is a word or a count; a mark or speck is dropped.
+            if re.fullmatch(r"\W*clues\W*", before, re.IGNORECASE):
+                continue
             if re.search(r"[A-Za-z]{2}|\)", before):
                 out.append(before.rstrip())
             cut = m.start()
@@ -514,12 +534,21 @@ def heading_above(lines, top, bottom):
     """(what the heading over the list at lines[top] says, its line) from the nearest line up to `bottom` that says
     anything; a clue's count ending a line is another list's, where the search stops. (None, top) when none does."""
     for j in range(top - 1, bottom - 1, -1):
-        if clue_text.is_count_end(lines[j]):
+        # (Above the page's first list a note may end in a count: only a DOWN over it makes it a list's.)
+        if clue_text.is_count_end(lines[j]) and (bottom or any(
+                (m := HEADING_RE.match(x)) and clue_text.direction(m.group(2)) == "down" for x in lines[:j])):
             break
         if what := said(lines[j]):
             # "Australian" on its own line over "Cryptic 296".
             if what == "cryptic" and j > bottom and re.fullmatch(r"\W*aus[a-z]{3,9}n\W*", lines[j - 1], re.IGNORECASE):
                 return "australian", j - 1
+            # A note under an Australian title may speak of cryptics ("Supplies of the English cryptics ...").
+            if what == "cryptic" and not re.match(r"\W*" + ENGLISH.pattern, lines[j], re.IGNORECASE):
+                for k in range(j - 1, bottom - 1, -1):
+                    if clue_text.is_count_end(lines[k]):
+                        break
+                    if said(lines[k]) == "australian":
+                        return "australian", k
             return what, j
     return None, top
 
@@ -550,19 +579,30 @@ def puzzles(ocr, title=""):
             if not down and sum(bool(LEAD.match(x)) for x in between) < HEADLESS_RUN:
                 continue
         opens.append(i)
-    heads_, starts = [], [0]
+    heads_, starts, english = [], [0], False
     for n, top in enumerate(opens or [across_at(lines)]):
         what, j = heading_above(lines, top, opens[n - 1] + 1 if n else 0)
         heads_.append(what)
         if n:
             starts.append(j)
-    if len(starts) == 1 and heads_[0] is None:
-        heads_[0] = said(re.sub(r" - Trove$", "", title))
+        else:
+            english = bool(what) and any(ENGLISH.search(x) for x in lines[j:top])
+    # The article's title is the first puzzle's heading as Trove read it: it speaks where the page's own says
+    # nothing, and names the Australian where the page's "Australian" is too garbled to read ("Aostrallan cryptic").
+    named = said(re.sub(r" - Trove$", "", title))
+    if heads_[0] is None or (heads_[0] == "cryptic" and named == "australian" and not english):
+        heads_[0] = named
+    # A page whose ACROSS and DOWN open their own lines holds lists even where no count was read.
+    opened = {clue_text.direction(m.group(2)) for x in ocr.splitlines() if (m := HEADING_RE.match(x))}
+    plain = opened == {"across", "down"} and "solution" not in (title + " " + header(ocr)[1]).lower().split("crossword")[0]
     out = []
     for what, start, end in zip(heads_, starts, starts[1:] + [len(lines)]):
         text = "\n".join(date + lines[start:end])
         secs = sections(text)
-        out.append((what, bool(secs) and all(LIST_COUNT.search(t) for t in secs.values()), text))
+        # Where no heading over the lists says, the footer under them does: "Solution and another cryptic puzzle tomorrow".
+        if what is None and (m := FOOTER.search(text)):
+            what = m.group(1).lower()
+        out.append((what, bool(secs) and (plain or all(LIST_COUNT.search(t) for t in secs.values())), text))
     return out
 
 
@@ -1778,7 +1818,7 @@ def stacked(images):
 def parse_reading(text):
     """({"across": clues, "down": clues}, None) for one reading of the
     zones, or (None, why)."""
-    secs = sections(chosen(text))
+    secs = sections(chosen(text) if len(puzzles(text)) > 1 else text)
     if secs is None:
         return None, "no ACROSS and DOWN lists"
     parsed = {}

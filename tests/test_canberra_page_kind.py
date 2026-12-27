@@ -52,15 +52,33 @@ whole("a cryptic with the Quick under it",
            "DOWN\n", OTHER))
 
 two = page("Australian cryptic 296\nACROSS\n", OTHER, "DOWN\n", OTHER,
-           "Solution tomorrow\nYesterday's solution\nEnglish cryptic 1068\nBy CUSTOS ACROSS\n", ACROSS, "DOWN\n", DOWN)
+           "Solution tomorrow\nYesterday's solution\nEnglish cryptic 1068C\nBy CUSTOS ACROSS\n", ACROSS, "DOWN\n", DOWN)
 whole("two puzzles: the English one is taken", two, "02 Jan 1990 - Australian cryptic 296 - Trove")
-check("its heading is the English one's", ftp.label(ftp.chosen(two)) == ("English cryptic 1068", "Custos"))
+check("its heading is the English one's", ftp.label(ftp.chosen(two)) == ("English cryptic 1068C", "Custos"))
 check("no Australian clue in its lists", not any("Quiet" in t for t in ftp.sections(ftp.chosen(two)).values()))
 reading = "ACROSS\n" + OTHER + "DOWN\n" + OTHER + "English cryptic 1068\nACROSS\n" + ACROSS + "DOWN\n" + DOWN
 check("a reading of both puzzles' columns is parsed as the English one",
       "Gave beer" in ftp.parse_reading(reading)[0]["across"][0]["text"])
 
+whole("CLUES ACROSS stays one heading", page("Cryptic crossword\nCLUES ACROSS\n", ACROSS, "DOWN\n", DOWN))
+whole("a run-on word for cryptic", page("Sundaycryptic 77\n| ACROSS\n", ACROSS, "DOWN\n", DOWN))
+
+whole("no heading read, the footer under the lists says cryptic",
+      page("LIFE STYLE\nACROSS\n", ACROSS, "DOWN\n", DOWN, "Solution and soother cryptic\npuzzle tomorrow\nQUICK\nACROSS\n",
+           OTHER, "DOWN\n", OTHER))
+whole("a note ending in a count between the heading and the lists",
+      page("CRYPTIC 100C\nNOTE: the phrase above runs from the left (9)\nACROSS\n", ACROSS, "DOWN\n", DOWN))
+
+check("an alphabetical jigsaw is a cryptic, though it has no lists",
+      ftp.kind(page("English cryptic 855\nBy ARAUCARIA\nA is for anything (5).\nB, for to cleanse (4,5).\n"
+                    "C, circle tools (8-9).\nD, brings a jockey (5).\nSolution tomorrow\n"), "") == "cryptic")
+
 for name, ocr, title, want in (
+    ("an Australian title over a note that speaks of cryptics",
+     page("Australian cryptic 510\nSupplies of the English cryptics are late.\nACROSS\n", ACROSS, "DOWN\n", DOWN), "",
+     "an Australian cryptic"),
+    ("a garbled Australian the article's title reads", page("Aostrallan cryptic 1256\nACROSS\n", ACROSS, "DOWN\n", DOWN),
+     "26 Mar 1994 - Australian cryptic 1256 - Trove", "an Australian cryptic"),
     ("truly Australian", page("Australian cryptic 409\nACROSS\n", ACROSS, "DOWN\n", DOWN), "", "an Australian cryptic"),
     ("Australian over two lines", page("Australian\nCryptic 409\n| ACROSS\n", ACROSS, "DOWN\n", DOWN), "",
      "an Australian cryptic"),
