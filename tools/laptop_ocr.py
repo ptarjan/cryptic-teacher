@@ -47,6 +47,7 @@ stops mid-page (a game on the PC) the page is left unfinished, nothing saved, an
 import argparse
 import contextlib
 import hashlib
+import importlib
 import io
 import json
 import os
@@ -1361,10 +1362,12 @@ def cmd_collect(a):
     if a.warm:
         return cmd_collect_warm(a)
     import file_archive_org_puzzles as fa
-    import edition_commit  # noqa: F401 -- these two before any guard, as in a queue's unit: importing scan_queue
     import laptop_hold
     import local_mirror
-    import scan_queue  # noqa: F401 -- looks for files the copy need not hold (the old Trove ledger)
+    # Both before any guard, as in a queue's unit: importing scan_queue looks for files the copy need not hold (the
+    # old Trove ledger).
+    for name in ("edition_commit", "scan_queue"):
+        importlib.import_module(name)
     root = batch_dir(a.share)
     results = Path(a.results or root / "out")
     state = Path(a.state)
