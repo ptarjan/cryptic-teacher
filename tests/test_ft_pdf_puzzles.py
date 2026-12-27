@@ -164,6 +164,7 @@ post = {"id": 1, "link": "https://www.fifteensquared.net/x", "date": "2010-06-15
 for name, p in (("UNANSWERED", post), ("NOPOST", None)):
     pz, why = F.assemble(13412, pdf, p, datetime.date(2010, 6, 15), "https://media.ft.com/x.pdf", "live")
     emit(name, why, pz["solutions"], any("solution" in e for e in pz["entries"]))
+F.printed_letters = lambda n: None      # no later PDF: the held ones are never read here
 # No vector grid, or one misread: the clue list's numbering rebuilds it, and
 # the file says the grid was rebuilt rather than read.
 F.tg.SIZE["FT"] = 5
@@ -294,6 +295,22 @@ check("a PDF of another number is refused wrong-number",
       F.assemble(13413, pdf, None, DAY, URL, "live")[1].cause, "wrong-number")
 check("a puzzle with no date is refused undated, before it is built",
       F.assemble(13412, pdf, None, None, URL, "live")[1].cause, "undated")
+# The solution a later PDF prints draws the grid too: where each run of letters starts says its column.
+ROWS = [(40, [(10, "SATIN")]), (30, [(10, "H"), (30.4, "W"), (50, "E")]), (20, [(10, "OPERA")]),
+        (10, [(10, "O"), (30, "E"), (50.6, "R")]), (0, [(10, "TENTS")])]
+FILLED = ["SATIN", "H#W#E", "OPERA", "O#E#R", "TENTS"]
+check("a printed solution's letters fall in the grid's cells", F.solution_letters_grid(ROWS), FILLED)
+check("a letter past the grid's edge: not read",
+      F.solution_letters_grid([(40, [(10, "SATINS")]), *ROWS[1:]]), None)
+F.printed_letters = lambda n: FILLED
+puz, why = F.assemble(13412, dict(pdf, grid=None), None, DAY, URL, "live")
+check("no vector grid: the printed solution's, marked published",
+      (why, puz["source"]["gridOrigin"], puz["entries"][0]["length"]), (None, "published", 5))
+F.printed_letters = lambda n: ["SATIN", "H###E", *FILLED[2:]]
+puz, why = F.assemble(13412, dict(pdf, grid=None), None, DAY, URL, "live")
+check("a printed grid the clue list does not fit is not used", (why, puz["source"]["gridOrigin"]), (None, "reconstructed"))
+F.printed_letters = lambda n: None
+
 real_backsolve, real_build = F.backsolve, FBP.build
 F.backsolve = lambda *_: (None, RG.NoGrid("several-fit", "2 grids fit the clue list"))
 check("no vector grid and several backsolved fits: backsolve-several-fit",
