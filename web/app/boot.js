@@ -173,12 +173,13 @@ import { bindKeys } from "./keys.js";
     const askedRaw = new URLSearchParams(location.search).get("p");
     const asked = askedRaw ? canonicalId(askedRaw) : null;
     // ?p= with a bare number or an old id is a real navigation to the puzzle's own address (shareUrl): rewriting
-    // only the address bar would leave the old URL for crawlers to index apart from the puzzle. The tab flag makes
-    // the write-up's <head> return to the app on a reload or back/forward (app_return in tools/page_puzzle.py); a
-    // crawler has no flag and stays on the write-up.
+    // only the address bar would leave the old URL for crawlers to index apart from the puzzle. ct:go makes the
+    // write-up's <head> go on to the app, once, and ct:app on a reload or back/forward (app_return in
+    // tools/page_puzzle.py); a crawler has neither and stays on the write-up.
     if (asked && asked !== askedRaw && BY_ID[asked] && location.replace) {
       const c = new URLSearchParams(location.search).get("c");
       store.session.set(`ct:app:${asked}`, 1); // no storage: the write-up shows
+      store.session.set(`ct:go:${asked}`, 1);
       location.replace(shareUrl(asked, c ? encodeURIComponent(c) : null));
       return;
     }

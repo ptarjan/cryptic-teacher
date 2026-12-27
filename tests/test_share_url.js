@@ -21,9 +21,12 @@
    4. bareNumberNavigates: ?p=<bare number> of a puzzle no other paper numbers
       the same is a real navigation to that puzzle's own address, keeping &c=,
       with the tab flag that sends the write-up back into the app; a shared
-      number goes to the newest. Mirror: ?p=<full id> opens with no navigation. */
+      number goes to the newest. Mirror: ?p=<full id> opens with no navigation.
+   5. numberEndsInApp: the write-up's own <head> script then sends that tab to the app, once: a link followed to
+      the write-up later shows it. */
 "use strict";
-const { boot } = require("../tools/fake_dom.js");
+const { execFileSync } = require("child_process");
+const { boot, ROOT } = require("../tools/fake_dom.js");
 
 const { plain: check, fails } = require("./_check.js");
 
@@ -170,6 +173,19 @@ const where = (bar) => {
       `?p=${unique.number}&c=3D navigates to /puzzles/${unique.id}/?c=3D (got ${u.replaced})`);
     check(u.session.getItem(`ct:app:${unique.id}`) === "1",
       "with the flag that sends the write-up back into the app");
+    const head = execFileSync("python3", ["-c",
+      "import sys; sys.path.insert(0, 'tools'); import page_puzzle; print(page_puzzle.app_return(sys.argv[1]))", unique.id],
+      { cwd: ROOT, encoding: "utf8" }).replace(/<\/?script>/g, "");
+    // A browser calls the navigation location.replace makes "navigate", as it does a followed link.
+    const land = (session) => {
+      let to = null;
+      new Function("sessionStorage", "location", "performance", head)(session,
+        { search: "?c=3D", replace: (url) => { to = url; } }, { getEntriesByType: () => [{ type: "navigate" }] });
+      return to;
+    };
+    const first = land(u.session), later = land(u.session);
+    check(first === `../../?p=${unique.id}&c=3D`, `the write-up it lands on goes on to the app (went to ${first})`);
+    check(later === null, `and only that once: a followed link shows the write-up (went to ${later})`);
     const newest = all.find((p) => p.number === shared.number);
     const s = bootOn(`?p=${shared.number}`);
     check(s.replaced && s.replaced.includes(encodeURIComponent(newest.id)),
