@@ -691,8 +691,11 @@ def stale(prod, e):
     Times) a title this one rejects or ranks below the cryptic's, or (the
     Telegraph) a title with no puzzle number, or (the Independent) a title
     not its puzzle's own (inda_puzzle). Whatever the matcher, a title that is another puzzle's or an article's about
-    crosswords (own_title), once: a lookup that finds nothing better marks it "alone" (lookup)."""
+    crosswords (own_title), once: a lookup that finds nothing better marks it "alone" (lookup). And a guessed page
+    whose download held no grid ("gridless", gale_fetch.run)."""
     if str(e.get("doc", "")).upper() in REJECTED_DOCS:
+        return True
+    if "doc" in e and e.get("gridless"):
         return True
     if "doc" in e and e.get("kind") not in KINDS and not e.get("alone") and not own_entry(prod, e):
         return True
@@ -986,7 +989,7 @@ def page_guess(prod, day, dvis, docs=None):
 
 #: The papers whose unlisted crossword is looked for on previews of its likely pages, and how many an issue. The
 #: Telegraph's weekdays go by page_guess, whose pages are downloaded and checked, unless the contents name another
-#: puzzle (lookup's "alone").
+#: puzzle (lookup's "alone") or a guess's page held no grid.
 PREVIEW_PRODUCTS = ("FTHA", "INDA", "STHA", "TGRH", "LSNR", "TTDA")
 #: The kinds of row previewed too: a barred grid passes the same check (6 of 6 Listener pages of 1937-80, 2026-12-26).
 #: Not the Sunday Times' Mephisto: none on the previews of 6 of its 301 unlisted dates (1957-2000).
@@ -1019,17 +1022,17 @@ def preview_pages(prod, day, last, docs, kind=None):
     return [p for p in dict.fromkeys(pages) if 0 < p <= last and p not in taken][:PREVIEWS]
 
 
-def preview_entry(prod, day, dvis, gale, docs=None, kind=None, grid=None, skip=None):
+def preview_entry(prod, day, dvis, gale, docs=None, kind=None, grid=None, skip=()):
     """(the entry of the first likely page whose preview shows a grid or None, the pages looked at) of the issues
-    `dvis`, whose contents and text name no crossword. `grid`: whether JPEG bytes show one. Page `skip` is not
-    looked at: another puzzle's grid is on it (lookup's "alone")."""
+    `dvis`, whose contents and text name no crossword. `grid`: whether JPEG bytes show one. The pages `skip`
+    are not looked at: another puzzle's grid is on them (lookup's "alone"), or a download found none."""
     docs, grid, seen = load() if docs is None else docs, grid or preview_grid, []
     for dvi in dvis:
         by_page = {int(p["pageNumber"]): p["mediaRecordId"] for p in dvi.get("pageDocuments") or ()}
         arts = [a for a in articles(dvi["originalDocument"].get("articleTableOfContents"))
                 if str(a["docId"]).upper() not in REJECTED_DOCS]
         for page in preview_pages(prod, day, max(by_page, default=0), docs, kind) if arts else ():
-            if page not in by_page or page == skip:
+            if page not in by_page or page in skip:
                 continue
             seen.append(page)
             if grid(gale.preview(prod, by_page[page])):
@@ -1108,14 +1111,18 @@ def lookup(prod, day, gale, number=None, kind=None, docs=None):
         if e:
             return e
         titles += [a["docTitle"] for a in articles(dvi["originalDocument"].get("articleTableOfContents"))]
-    seen, look = {}, previewed(prod, day, kind) or bool(alone) and prod in PREVIEW_PRODUCTS
+    seen, docs = {}, load() if docs is None else docs
+    last = docs.get(f"{prod}/{day}") or {}
+    guessed = last if last.get("gridless") and kind not in KINDS else {}
+    skip = {x["page"] for x in (alone, guessed, *(guessed.get("others") or ())) if x}
+    look = previewed(prod, day, kind) or bool(skip) and prod in PREVIEW_PRODUCTS
     if kind not in KINDS:
         e = text_entry(prod, day, dvis, gale, docs) or (
             None if look else page_guess(prod, day, dvis, docs))
         if e:
             return e
     if look:
-        e, pages = preview_entry(prod, day, dvis, gale, docs, kind, skip=alone and alone["page"])
+        e, pages = preview_entry(prod, day, dvis, gale, docs, kind, skip=skip)
         if e:
             return e
         if alone:

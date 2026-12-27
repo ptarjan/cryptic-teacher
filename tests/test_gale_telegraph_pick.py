@@ -76,6 +76,6 @@ e = gale_docs.entry("TGRH", dvi, day=day)
 assert (e["doc"], e["title"]) == ("B", "No. 8773"), e
 # The bump to 10 is for misses: a find of matcher 9 is not looked up again.
 assert gale_docs.stale("TGRH", {"why": gale_docs.NO_CROSSWORD, "matcher": 9})
-assert not gale_docs.stale("TGRH", {"doc": "A", "title": "Big Book of Crosswords", "matcher": 9})
+assert not gale_docs.stale("TGRH", {"doc": "A", "title": "Big Book of Crosswords", "alone": True, "matcher": 9})
 assert gale_docs.stale("TGRH", {"doc": "A", "title": "Big Book of Crosswords", "matcher": 8})
 print("ok")

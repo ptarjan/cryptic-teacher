@@ -459,6 +459,13 @@ e = gd.lookup("TGRH", saturday, sv, docs={"TGRH/1930-01-03": {"doc": "X", "title
                                           "TGRH/1930-01-11": {"doc": "Y", "title": "Children's Crossword Puzzle No. 44", "page": 7}})
 check("the Telegraph's children's puzzle: the main one looked for round that week's page", (16, "page preview", ["rec17%2F", "rec16%2F"]),
       (e["page"], e["how"], sv.looked))
+ft = D(1968, 1, 17)
+fv = Previews({ft: issue([("News", p, 1) for p in range(1, 21)], 20)})
+guess = {"doc": "Z", "title": "Crossword", "how": "page guess", "page": 16, "gridless": True, "others": [{"page": 14}]}
+gd.preview_grid = lambda jpeg: jpeg in ("rec13%2F", "rec16%2F")
+e = gd.lookup("FTHA", ft, fv, docs={"FTHA/1968-01-17": guess, "FTHA/1968-01-10": {"doc": "X", "title": "Crossword", "page": 16}})
+check("a guess whose page held no grid is stale, and its pages are not looked at again", (True, 13, False),
+      (gd.stale("FTHA", {**guess, "matcher": gd.MATCHER["FTHA"]}), e["page"], bool({"rec16%2F", "rec14%2F"} & set(fv.looked))))
 gd.preview_grid = lambda jpeg: False
 e = gd.lookup("STHA", sunday, lv, docs=near)
 check("nothing better: the contents' title after all, marked", ("A Latin Cross-Word Puzzle", 9, True), (e["title"], e["page"], e["alone"]))

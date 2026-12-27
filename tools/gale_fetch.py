@@ -1147,6 +1147,8 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
                         e = chosen
                     else:
                         tried = 1 + len(e.get("others") or ())
+                        if e.get("how") == "page guess":  # looked up again, by previews (gale_docs.stale)
+                            keep(key(prod, day), {**e, "gridless": True})
                         e = {**e, "how": f"no lattice on the pages of {tried} candidate article{'s' * (tried > 1)}"
                                          f" or {gale_docs.NEIGHBOURS} scans either side of each"}
                         log(f"{day} {doc}: {e['how']}")
