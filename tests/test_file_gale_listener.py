@@ -657,6 +657,27 @@ rows_of = {"a": {"file": "a.pdf", "number": 5}, "b": {"file": "b.pdf", "number":
            "d": {"file": "gone.pdf", "number": 6}}
 check("the pages joined for No 5 are No 5's to REPORT_WITHIN on, of those saved",
       ["a", "b"], [sha for sha, _ in f.joined_pages(rows_of, {"a.pdf": 1, "b.pdf": 1, "c.pdf": 1}, {5})])
+# A Saturday Times page prints a quick crossword beside the Listener, and the reader took its list for the Listener's
+# (Nos 3249, 3806): list and grid agree, so both must be the Listener's own.
+quick = ["....", ".#.#", "....", ".#.#"]
+theirs = {f"{n}-{d}": {"text": "Pin for meats", "enumeration": str(len(c))} for (n, d), c in f.rg.light_cells(quick).items()}
+on_page = lambda rows: {"grid": {"rows": rows, "sides": {}, "thin": 1.0}, "fit": {"rows": rows, "exact": True}}
+times = {"number": 3249, "name": "Listener crossword No 3,249: Test", "date": "1994-04-16", "source": {"url": "u"}}
+p, v, _ = f.join({**times, "clues": theirs}, [on_page(quick)], [], read_letters)
+check("a Times page's blocked grid is not the Listener's, though the list fits it",
+      (None, "grid: no barred grid read on its Times page, only the other puzzle's"), (p, v["lacks"]))
+p, v, _ = f.join({**times, "date": "1949-12-29", "clues": theirs}, [on_page(quick)], [], read_letters)
+check("the magazine's page has the one puzzle, blocked or not (mirror)", None, v.get("lacks"))
+ours = {f"{n}-{d}": {"text": "Words", "enumeration": str(len(c))} for (n, d), c in lts.items()}
+p, v, _ = f.join({**times, "clues": ours}, [on_page(quick), on_page(OPEN)], [], read_letters)
+check("the Listener's own list on its own grid joins, the other grid beside it", (True, None), (p is not None, v.get("lacks")))
+check("a list little of which is on the grid is another's", True,
+      "is not the Listener's" in (f.another_list(theirs | {f"{n}-down": {"text": "x"} for n in range(20, 24)}, OPEN, []) or ""))
+own_share, f.OWN_LIST = f.OWN_LIST, 0.8
+stray = ours | {"3-across": {"text": "x"}}   # on the quick crossword's grid, not on this one
+check("one clue on a light only the page's other grid has refuses the list", (True, None),
+      ("3-across on the blocked grid alone" in (f.another_list(stray, OPEN, [quick]) or ""), f.another_list(stray, OPEN, [])))
+f.OWN_LIST = own_share
 # The queue's rejoin unit: planned while a refused number is stale under join_key(), cached between filed.json
 # changes, and gone once nothing is stale.
 rstore = tmp / "rejoin-store"

@@ -136,7 +136,7 @@ broot = tmp / "books"
 (broot / "tools" / "data").mkdir(parents=True)
 (broot / "puzzles" / "book" / "2000").mkdir(parents=True)
 (broot / "clues_only" / "book").mkdir(parents=True)
-# book-2002 was found to be another book's puzzle, which that book counts; book-1006 -> book-1001 only corrected a position.
+# book-2002, whose clue list is still held, is another book's puzzle, which that book counts; book-1006 -> book-1001 only corrected a position.
 (broot / "tools" / "data" / "renamed_ids.json").write_text(json.dumps({"book-2002": "book-3001", "book-1006": "book-1001"}))
 (broot / "tools" / "data" / "books.json").write_text(json.dumps({"books": [
     {"book_index": 1, "identifier": "fresh"}, {"book_index": 2, "identifier": "old-text"},
@@ -146,6 +146,7 @@ broot = tmp / "books"
     {"identifier": i, "estimated_puzzle_count": 6} for i in ("fresh", "old-text", "lost", "unlendable")]}))
 (broot / "puzzles" / "book" / "2000" / "book-1001.json").write_text("{}")
 (broot / "clues_only" / "book" / "book-1002.json").write_text("{}")
+(broot / "clues_only" / "book" / "book-2002.json").write_text("{}")
 (broot / "puzzles" / "book" / "2000" / "book-3001.json").write_text("{}")
 reads = broot / "reads.json"
 reads.write_text(json.dumps({"fresh": {"on": "9999-01-01", "found": 5},
@@ -166,6 +167,17 @@ cov.ROOT, acquire_book.DEFAULT_OUT, book_queue.READS, book_queue.TEXT_DIR = broo
 got = {(b["cause"], b["puzzles"]) for b in cov.books().result()["buckets"]}
 assert got == {("clues-only-refused", 1), ("budget-exhausted", 1), ("read-no-report", 1), ("not-split", 1),
                ("reread-due", 5), ("loan-only", 5), ("not-lendable", 6)}, got
+# A clue list held for a newspaper's puzzle (clues_only.fold_copies) is that puzzle's: held, and not one without a grid.
+(broot / "puzzles" / "times" / "2000").mkdir(parents=True)
+(broot / "puzzles" / "times" / "2000" / "times-9.json").write_text("{}")
+rows = json.loads((broot / "tools" / "data" / "renamed_ids.json").read_text())
+(broot / "tools" / "data" / "renamed_ids.json").write_text(json.dumps({**rows, "book-1002": "times-9"}))
+was = cov.books().result()
+cov._reprinted_ids.cache_clear()
+now = cov.books().result()
+assert (was["reprinted"], now["reprinted"]) == (0, 1) and was["filed"] == now["filed"], (was, now)
+(broot / "tools" / "data" / "renamed_ids.json").write_text(json.dumps(rows))
+cov._reprinted_ids.cache_clear()
 # A report that lives on an unmounted media disk is deferred, not a missing row: every unfiled position of the
 # reported books (3: the two with report rows and the one with none) is media-down.
 import downloads
