@@ -90,7 +90,7 @@ SIZE = (13, 11)
 by_cells = bg.from_counts(listed, SIZE, printed=cell_numbers, linked=TIED)
 by_picture = bg.from_counts(listed, SIZE, seen=sides(G778, OPEN), linked=TIED)
 untied = bg.from_counts(listed, SIZE, printed=cell_numbers)
-alone = bg.from_counts(listed, SIZE, linked=TIED, max_nodes=20_000)
+uncut = bg.from_counts(listed, SIZE, linked=TIED, max_nodes=20_000)
 cut = bg.from_counts(listed, SIZE, seen=sides(G778, OPEN), linked=TIED, max_nodes=50)
 wrong_count = bg.from_counts([(n, d, 5 if (n, d) == (7, "down") else c) for n, d, c in listed],
                              SIZE, printed=cell_numbers, linked=TIED)
@@ -141,7 +141,7 @@ check("so does its picture, which shows the shut runs of two open",
       told(by_picture), ("settled", "picture", False, G778))
 check("a linked clue's lights left free leave more than one grid",
       (untied["status"], untied["rows"], untied["remaining"] > 1), ("several", None, True))
-check("numbers and counts alone do not settle it", (alone["status"] == "settled", alone["rows"]), (False, None))
+check("numbers and counts alone do not settle it", (uncut["status"] == "settled", uncut["rows"]), (False, None))
 check("a search cut off settles nothing and says so",
       (cut["status"], cut["rows"], cut["more"]), ("stopped", None, True))
 check("a count the cell numbers contradict fits no grid", told(wrong_count), ("none", None, False, None))
