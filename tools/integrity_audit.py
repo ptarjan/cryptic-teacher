@@ -7,7 +7,6 @@ committer asks. The command, its flags and its report are puzzle_integrity.py's.
 
 puzzle_integrity imports this module, so the checks and their exception tables are read from it when asked for."""
 import contextlib
-import fcntl
 import hashlib
 import json
 import os
@@ -365,6 +364,7 @@ def _fill_turn(conn):
     """Held by the one run at a time that reads files into the cache: when a code change moves the cache's key, every
     run that starts finds all ~117k rows missing. A flock, so a run that dies lets go of it, on a file of this
     cache's own, beside it, so runs of other code do not wait for each other. After FILL_WAIT_S it goes ahead without."""
+    import fcntl  # POSIX only: the desktop, which loads this module, never fills
     path = conn.execute("PRAGMA database_list").fetchone()[2] + ".lock"
     with open(path, "a") as lock:
         # The readers are forked (parallel.pmap) and would hold the lock on after this process was killed.
