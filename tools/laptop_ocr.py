@@ -25,8 +25,9 @@ The laptop has no corpus and cannot write the media share, so this is the deskto
 
   warm    a third kind (pack --warm / one / collect --warm): a REREAD the PC is due to make, read on the laptop with no model asked
           (every ask answers "spooled", as the PC's own first pass does when its asks go to the drainer), its recogniser work
-          sent back as cache files only (rapid windows and lifts, the words cache) and merged into the PC's; nothing is decided,
-          filed or held, and the PC's own read then finds them cached. See WARM below.
+          sent back as cache files only (rapid windows and lifts, the words cache) and merged into the PC's; nothing is decided
+          or filed there. The page is held here (laptop_hold) from its pack until its result is collected, so the PC does not
+          read it meanwhile, and the PC's own read then finds them cached. See WARM below.
 
 A page that needs the VLM (nearly every puzzle page: grid picks, clue counts) is read only while the model answers: if it
 stops mid-page (a game on the PC) the page is left unfinished, nothing saved, and tried again.
@@ -1510,6 +1511,30 @@ def pick_warm(reads, classes, n, lead_hours, skip=lambda u: False, horizon_hours
     return out, notes
 
 
+#: Pseudo-reads of the all-reasons average added to a reason's own, so a reason read a handful of times is not ranked by luck.
+PRIOR_READS = 20
+
+
+def pick_held(reads, seen, n, due=lambda u: True):
+    """Up to `n` of the plan's `reads` for the laptop to warm while the queue holds them (warm-list --held): those `due(u)`, the
+    reasons with the most new puzzles a read first (`seen`: {reason: (reads, wrote)} of the queue's finished reads, ClassYield;
+    a reason's own are weighed with PRIOR_READS of the average), and within a worth the plan's last first: the PC reaches those
+    latest, so holding them costs it least. A held page is not read by the PC meanwhile, so no guess of when it would have been."""
+    mean = sum(w for _r, w in seen.values()) / max(1, sum(r for r, _w in seen.values()))
+
+    def worth(u):
+        r, w = seen.get(u.get("reason") or "", (0, 0))
+        return (w + PRIOR_READS * mean) / (r + PRIOR_READS)
+    out = []
+    for u in sorted(reversed(reads), key=worth, reverse=True):
+        if len(out) >= n:
+            break
+        if due(u):
+            out.append({"paper": u["paper"], "rel": u["rel"], "needs": list(u.get("needs") or []), "reason": u.get("reason") or "",
+                        "force": bool(u.get("force")), "worth": round(worth(u), 4)})
+    return out
+
+
 def warm_key(rel, rkey):
     """The key of a warm request: kind, edition and the first 6 of the readKey it was made for (a repack on new code is another file)."""
     return f"{key_of(WARM, rel)}_{rkey[:6]}"
@@ -1517,6 +1542,8 @@ def warm_key(rel, rkey):
 
 def cmd_warm_list(a):
     import laptop_hold
+    if a.held:
+        return cmd_warm_list_held(a)
     plan = json.loads(Path(a.plan).read_text())["plan"]
     rows = []
     for p in a.profile or [str(Path(os.environ.get("HOME", "/tmp")) / ".cache" / "corpus_queue" / f)
@@ -1549,8 +1576,58 @@ def cmd_warm_list(a):
     return 0
 
 
+def cmd_warm_list_held(a):
+    """warm-list --held: the rereads that are really due now, ranked by new puzzles a read (pick_held). The plan is taken as the
+    queue takes it (local_mirror.saved_plan, when CT_LOCAL_MIRROR is set: a read the ledger shows done since the plan was made is
+    gone from it), then each page is asked what the queue asks before a start (fix_reread_gone, its scans current)."""
+    import collections
+    import edition_queue
+    import file_archive_org_puzzles as fa
+    import laptop_hold
+    import local_mirror
+    edition_queue.load_caches()
+    if local_mirror.path():
+        reads = [u for u in local_mirror.saved_plan(Path(a.plan))[1] if not local_mirror.waits(u)]
+    else:
+        reads = json.loads(Path(a.plan).read_text())["plan"][1]
+    log = edition_queue.CLASS_YIELD
+    log.load()
+    now = time.time()
+    seen = {r: tuple(edition_queue.reason_seen(log.rows, now, log.past, (r,))[:2]) for r in {u.get("reason") or "" for u in reads}}
+    cache = Path(a.share or share_root()) / "archive_org_editions"
+    peaks_path = Path(os.environ.get("HOME", "/tmp")) / ".cache" / "corpus_queue" / "mem_peaks.json"
+    peaks = read_json(peaks_path, {})
+    running, rkey, state = running_units(), read_key(), Path(a.state)
+    left = collections.Counter()
+
+    def due(u):
+        paper, rel = u["paper"], u["rel"]
+        k = warm_key(rel, rkey)
+        if ("read", paper, rel) in running or laptop_hold.held({"kind": "read", "paper": paper, "rel": rel}):
+            why = "running or held"
+        elif (state / "pending" / f"{k}.json").exists():
+            why = "packed for this readKey"
+        elif paper not in fa.FILERS or not (cache / rel).is_dir():
+            why = "another reader's"
+        elif not peak_ok(peaks, "read", paper, rel.split("/")[0], a.max_peak_mb):
+            why = "too big"
+        elif not u.get("force") and edition_queue.fix_reread_gone(fa.ledger_row(fa.ledger_of(cache, fa.FILERS[paper]), rel) or {}):
+            why = "no fix reason due of its row"
+        elif not all(scan_ready(fa, paper, cache, r, r == rel) for r in [rel, *(r for r in u.get("needs") or [] if r != rel)]):
+            why = "needs a scan"
+        else:
+            return True
+        left[why] += 1
+        return False
+    units = pick_held(reads, seen, a.n, due)
+    Path(a.out).write_text(json.dumps({"units": units}, indent=1))
+    print(f"{len(units)} pages listed in {a.out} of {len(reads)} rereads in the plan (readKey {rkey}); passed over: {dict(left)}")
+    return 0
+
+
 def cmd_pack_warm(a):
-    """pack --warm: one warm request a page of --pages, no hold, no scan request: a page whose scans are stale is left out."""
+    """pack --warm: one warm request a page of --pages, no scan request: a page whose scans are stale is left out. Each page
+    packed is held --hold-hours (0: none), released by collect --warm; --max-mb stops before the requests and their pictures pass it."""
     import edition_queue
     import file_archive_org_puzzles as fa
     import scan_queue
@@ -1564,7 +1641,8 @@ def cmd_pack_warm(a):
     reread = a.reread or reread
     puzzles = a.puzzles or out
     refuse_corpus(fa, puzzles)
-    names = []
+    import laptop_hold
+    names, size = [], 0
     for u in json.loads(Path(a.pages).read_text())["units"]:
         paper, rel = u["paper"], u["rel"]
         expect = expectations(paper)
@@ -1575,8 +1653,12 @@ def cmd_pack_warm(a):
         if not all(scan_ready(fa, paper, cache, r, r == rel) for r in [rel, *(r for r in u.get("needs") or [] if r != rel)]):
             print(f"skipped {rel}: a scan it needs is stale")
             continue
+        unit = {"kind": "read", "paper": paper, "rel": rel}
+        if laptop_hold.held(unit):
+            print(f"skipped {rel}: held for another request")
+            continue
         made = fa.brief(fa.FILERS[paper], rel, cache, puzzles=puzzles and Path(puzzles), reread=reread and scan_queue.when(reread),
-                        force=False, wide=True)
+                        force=bool(u.get("force")), wide=True)
         if made is None:
             print(f"skipped {rel}: not due, or its own scan went stale")
             continue
@@ -1585,10 +1667,16 @@ def cmd_pack_warm(a):
             print(f"skipped {rel}: a held title is read answers-only here")
             continue
         tar, images = strip_images(tar)
-        write_atomic(inp / f"{k}.req", dump({"v": 1, "key": k, "kind": WARM, "paper": paper, "rel": rel,
-                                               "head": {**head, "vlm": True}, "images": images, "expect": expect}, tar))
-        write_atomic(state / "pending" / f"{k}.json", json.dumps({"key": k, "kind": WARM, "paper": paper, "rel": rel,
-                                                                  "expect": expect, "at": time.time()}).encode())
+        data = dump({"v": 1, "key": k, "kind": WARM, "paper": paper, "rel": rel,
+                     "head": {**head, "vlm": True}, "images": images, "expect": expect}, tar)
+        size += len(data) + sum(im.get("size") or 0 for im in images)
+        if a.max_mb and size > a.max_mb * 10**6:
+            break
+        write_atomic(inp / f"{k}.req", data)
+        write_atomic(state / "pending" / f"{k}.json", json.dumps({"key": k, "kind": WARM, "paper": paper, "rel": rel, "expect": expect,
+                                                                  "at": time.time(), "held": a.hold_hours > 0}).encode())
+        if a.hold_hours > 0:
+            laptop_hold.add([laptop_hold.key(unit)], a.hold_hours)
         names.append(f"{k}.req")
     names = list(dict.fromkeys(names))
     write_atomic(inp / a.list_name, ("\n".join(names) + "\n").encode())
@@ -1818,13 +1906,22 @@ def cmd_collect_warm(a):
             now_key = now_key or read_key()
             if not why and pending["expect"]["readKey"] != now_key:
                 why = f"the reading code moved since it was packed ({pending['expect']['readKey']} -> {now_key})"
+            # The laptop is done with this page, warmed or refused: the queue may read it.
+            release = None
+            if pending.get("held"):
+                import laptop_hold
+                release = lambda: laptop_hold.release([f"read|{pending['paper']}|{pending['rel']}"])
             if why:
+                if release:
+                    release()
                 print(f"{key}: refused: {why}")
                 counts["refused"] = counts.get("refused", 0) + 1
                 continue
             got = install_warm(payload, crops, words)
             print(f"{key}: warmed {json.dumps(got, sort_keys=True)} ({header['got']['warm']['asks']} asks, {header['got']['warm'].get('error') or 'whole'})")
             write_atomic(done, json.dumps({"outcome": "warmed", "at": time.time(), "sha1": header["sha1"], "installed": got}).encode())
+            if release:
+                release()
             counts["warmed"] = counts.get("warmed", 0) + 1
     print("collect --warm: " + ", ".join(f"{n} {k}" for k, n in sorted(counts.items())) if counts else "collect --warm: nothing new")
     return 0
@@ -1853,14 +1950,18 @@ def main(argv=None):
     s.add_argument("--grid-first", action="store_true", help="the laptop's scans read only the windows a title can stand in "
                    "(fa.grid_first_scan, as this desktop's queue does while its grid_first switch is 1): faster, untried there")
     s.add_argument("--compare", action="store_true", help="pages already read here: forced, no hold, collect only compares")
-    s.add_argument("--warm", action="store_true", help="warm requests (rereads due now, caches only): no hold, no scan request; "
-                   "--pages is warm-list's file")
+    s.add_argument("--warm", action="store_true", help="warm requests (rereads due now, caches only): held until collected, no scan "
+                   "request; --pages is warm-list's file")
+    s.add_argument("--max-mb", type=float, default=0, help="pack --warm: stop before the requests and their pictures pass this")
     s = sub.add_parser("warm-list", help="here: the rereads to warm, the classes with the most recogniser seconds, ahead of the PC")
     s.add_argument("--plan", required=True)
     s.add_argument("--out", required=True)
     s.add_argument("--state", required=True, help="the state folder pack --warm uses: a page packed for this readKey is left out")
     s.add_argument("-n", type=int, default=100)
     s.add_argument("--profile", action="append", help="unit_profile.jsonl files (default: the queue's, and its .1)")
+    s.add_argument("--held", action="store_true", help="every reread really due now, ranked by new puzzles a read, for pack --warm "
+                   "to hold: no guess of when the PC would reach it (--lead-hours, --horizon-hours and the class floors are not used)")
+    s.add_argument("--share", help="the folder holding archive_org_editions (with --held)")
     s.add_argument("--lead-hours", type=float, default=3.0, help="how far down each class's list to start, in hours of the PC's own pace through it")
     s.add_argument("--horizon-hours", type=float, default=6.0, help="how many hours of the PC's pace through each class to list past the lead")
     s.add_argument("--rate-hours", type=float, default=24.0, help="the window the PC's pace is counted over")
