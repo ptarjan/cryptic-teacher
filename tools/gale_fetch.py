@@ -949,7 +949,9 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
         """At the window's cap, wait out the window, then start a new one;
         a window past its length is ended either way."""
         cap, span = learned(limits)
-        if cap is None:  # nothing to count against: the count reads the whole download log
+        if cap is None:  # nothing to count against, and the count reads the whole download log: only start the window
+            if not load(limits).get("window"):
+                new_window(limits, pacer.clock())
             return
         now = pacer.clock()
         start, count = in_window(limits, fetched, now)
