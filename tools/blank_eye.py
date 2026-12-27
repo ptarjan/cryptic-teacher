@@ -242,7 +242,9 @@ def seen_at(lines, col, number, body, pitch, rows=None):
         for u in rows:
             word = re.fullmatch(r"\W*([a-z]{2,4})\W*", u[4])
             if word and abs(u[1] + u[3] - mid) < 0.7 * pitch and -3 <= u[0] - end_x <= 1.2 * tall \
-                    and ocr_clues.is_word(word.group(1)):
+                    and ocr_clues.is_word(word.group(1)) \
+                    and not any(0.7 * pitch < abs(v[1] + v[3] - u[1] - u[3]) / 2 < 4 * pitch and abs(v[0] - u[0]) < 0.6 * tall
+                                for v in rows):  # lines above or below start there too: the next column's own text
                 return True
         return False
 
