@@ -158,6 +158,14 @@ def reprinted_in(renamed, live):
     return out
 
 
+def same_book(a, b):
+    """Whether ids `a` and `b` are of one book: a rename there only corrects a position, and says nothing about the
+    puzzle printed at the old one."""
+    import series
+    (sa, na), (sb, nb) = series.parse_id(a), series.parse_id(b)
+    return sa == sb and series.is_book(sa) and na // series.POSITIONS_PER_BOOK == nb // series.POSITIONS_PER_BOOK
+
+
 def main(argv):
     if argv == ["--write"]:
         # A later rename of an id wins. A row history cannot pair (an id

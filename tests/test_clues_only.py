@@ -30,6 +30,7 @@ import puzzle_io
 import puzzle_integrity
 import puzzle_paths
 import puzzle_write
+import renamed_ids
 from groups import entry_id
 from reconstruct_grid import grid_of
 import reconstruct_grid
@@ -263,8 +264,8 @@ if got := clues_only.copy_of(book_record(few), held_index):
 if not clues_only.copy_of(book_record(held_clues), held_index):
     fails.append("copy_of missed an exact copy")
 
-# fold_copies: a book list that is a newspaper puzzle printed again goes, and its id leads to the
-# newspaper's; so does one another book holds, and one that is no copy stays.
+# fold_copies: the id of a book list that is a newspaper puzzle printed again leads to the newspaper's; so does one
+# another book holds, and one that is no copy has no row. No clue file is ever deleted.
 kept = (puzzle_paths.PUZZLE_DIR, clues_only.DIR, puzzle_write._CLUE_INDEX)
 with tempfile.TemporaryDirectory() as folder:
     root = Path(folder)
@@ -281,16 +282,22 @@ with tempfile.TemporaryDirectory() as folder:
             (root / "clues_only" / "book" / f"book-{n}.json").write_text(json.dumps(record))
         want = [("book-22001", "times-1"), ("book-22003", "book-2")]
         if (got := clues_only.fold_copies(write=False)) != want or len(clues_only.files()) != 3:
-            fails.append(f"a dry run of fold_copies found {got}, want {want}, and must drop nothing")
+            fails.append(f"a dry run of fold_copies found {got}, want {want}, and must write nothing")
         if (got := clues_only.fold_copies()) != want:
-            fails.append(f"fold_copies dropped {got}, want {want}")
-        if (got := [p.stem for p in clues_only.files()]) != ["book-22002"]:
-            fails.append(f"fold_copies left {got}")
-        renamed = json.loads((root / "tools" / "data" / "renamed_ids.json").read_text())
-        if {k: v for k, v in renamed.items() if k != "README"} != dict(want):
+            fails.append(f"fold_copies found {got}, want {want}")
+        if (got := [p.stem for p in clues_only.files()]) != ["book-22001", "book-22002", "book-22003"]:
+            fails.append(f"fold_copies must keep every clue file, left {got}")
+        table = root / "tools" / "data" / "renamed_ids.json"
+        if (renamed := renamed_ids.read(table)) != dict(want):
             fails.append(f"fold_copies wrote no row to the original: {renamed}")
-        if got := clues_only.fold_copies():
-            fails.append(f"a second fold_copies dropped {got}")
+        # An older read's row at a number whose list is now no copy goes; a corrected position in the book stays.
+        renamed_ids.write({**renamed, "book-22002": "times-1"}, table)
+        if clues_only.fold_copies() != want or renamed_ids.read(table) != dict(want):
+            fails.append(f"a second fold_copies left {renamed_ids.read(table)}")
+        renamed_ids.write({**renamed, "book-22002": "book-22009"}, table)
+        clues_only.fold_copies()
+        if "book-22002" not in renamed_ids.read(table):
+            fails.append("fold_copies dropped a position corrected inside its book")
     finally:
         puzzle_paths.PUZZLE_DIR, clues_only.DIR, puzzle_write._CLUE_INDEX = kept
 

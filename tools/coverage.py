@@ -378,25 +378,30 @@ def reprinted_ids(series):
     return {i for i in _reprinted_ids(ROOT) if series_meta.parse_id(i)[0] == series}
 
 
-def _other_books():
-    """The book numbers nothing holds, renamed to a puzzle another book holds. A rename inside one book only corrects
-    a position, and says nothing about the puzzle printed at the old one."""
+def _renamed(root):
+    """(renamed_ids.json's rows, the ids live to them). A clue list held at a renamed id is not live: it is a copy of
+    the puzzle its row names (clues_only.fold_copies)."""
     import renamed_ids
-    path = ROOT / "tools" / "data" / "renamed_ids.json"
-    held = {p.stem for p in [*(ROOT / "puzzles" / "book").glob("*/*.json"), *(ROOT / "clues_only" / "book").glob("*.json")]}
-    now = renamed_ids.current(renamed_ids.read(path), held) if path.exists() else {}
-    ids = [(series_meta.parse_id(a), series_meta.parse_id(b)) for a, b in now.items()]
-    per = series_meta.POSITIONS_PER_BOOK
-    return {n for (s, n), (_, m) in ids if s == "book" and n // per != m // per}
+    path = root / "tools" / "data" / "renamed_ids.json"
+    rows = renamed_ids.read(path) if path.exists() else {}
+    return rows, ({p.stem for p in (root / "puzzles").glob("*/*/*.json")}
+                  | {p.stem for p in (root / "clues_only").glob("*/*.json")} - rows.keys())
+
+
+def _other_books():
+    """The book numbers whose puzzle another book holds: each is renamed to it, its own clue list held or not."""
+    import renamed_ids
+    now = renamed_ids.current(*_renamed(ROOT))
+    return {series_meta.parse_id(a)[1] for a, b in now.items()
+            if series_meta.is_book(series_meta.parse_id(a)[0]) and series_meta.is_book(series_meta.parse_id(b)[0])
+            and not renamed_ids.same_book(a, b)}
 
 
 @functools.cache
 def _reprinted_ids(root):
     import renamed_ids
     files = [*(root / "puzzles").glob("*/*/*.json"), *(root / "clues_only").glob("*/*.json")]
-    path = root / "tools" / "data" / "renamed_ids.json"
-    renamed = renamed_ids.read(path) if path.exists() else {}
-    out = set(renamed_ids.reprinted_in(renamed, {p.stem for p in files}))
+    out = set(renamed_ids.reprinted_in(*_renamed(root)))
     out |= reprints.printed_ids(files, "coverage-reprinted")
     return frozenset(out)
 
@@ -1242,10 +1247,10 @@ def books():
     filed = collections.defaultdict(set)
     led.reprinted = {f"{n // 1000}:{n % 1000}" for n in
                      (series_meta.parse_id(i)[1] for i in reprinted_ids("book"))}
-    for n in held_numbers("book"):
-        filed[n // 1000].add(n % 1000)
     # A position whose puzzle another book holds with its grid (clues_only.fold_copies): that book counts it.
     twice = _other_books()
+    for n in held_numbers("book") - twice:
+        filed[n // 1000].add(n % 1000)
     unmeasured, no_id = [], []
     for b in registry:
         i, ident = b["book_index"], b["identifier"]
