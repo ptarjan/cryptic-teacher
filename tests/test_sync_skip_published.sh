@@ -120,7 +120,7 @@ rows() { printf '[\n'; local i=0 r; for r in "$@"; do [ $i -gt 0 ] && printf ',\
 ids_of() { python3 -c 'import json,sys; print(" ".join(r["id"].split("#")[1] for r in json.load(open(sys.argv[1]))))' "$1"; }
 has() { case " $1 " in *" $2 "*) return 0;; esac; return 1; }
 cd "$t/m"; g pull -q origin master 2>/dev/null
-mkdir -p tools/data/shape_reannotate; cp "$here/json_merge.py" "$here/merge_held_rows.py" "$here/gitio.py" tools/
+mkdir -p tools/data/shape_reannotate; cp "$here/json_merge.py" "$here/merge_held_rows.py" "$here/gitio.py" "$here/gitlog_cache.py" "$here/git_ancestry.py" tools/
 # merge_held_rows.py takes the list's lock; the temp repo has no list code, so a no-op one.
 printf 'import contextlib\n@contextlib.contextmanager\ndef locked():\n    yield\n' > tools/shape_queue.py
 printf 'tools/data/shape_reannotate/*.json merge=json-keys\n' > .gitattributes
@@ -237,4 +237,24 @@ cd "$t/m"; g pull -q origin master 2>/dev/null; echo x > other.txt; g add other.
 cd "$t/b"; : >"$t/offered"; sync_attempt >"$t/out" 2>&1
 check "a batch origin moved under is replayed by the first offer, and the last re-arms its flusher" \
   '[ "$(tr "\n" " " <"$t/offered")" = "held-1 held-4 " ] && [ "$(in_batch)" = "held-1 held-2 held-3 held-4 " ]'
+
+# The history merge_held_rows.py reads, master's as kept (gitlog_cache) and the tree's own commits on it, is what one
+# walk of all of it says: first made, then taken further by a commit of origin's, then with one of the tree's own.
+g clone -q "$t/o.git" "$t/h"; cd "$t/h"; g checkout -q --detach
+list() { mkdir -p "${L%/*}"; rows "{\"id\": \"$1\", \"reason\": \"r\"}" >"$L"; g add -A; g commit -qm "$1"; }
+list one; list two; g push -q origin HEAD:master; g fetch -q origin
+same_history() {   # how many commits it is
+  (cd "$t/h" && python3 -c 'import sys
+sys.path.insert(0, sys.argv[1])
+import merge_held_rows as m
+p, n = sys.argv[2], int(sys.argv[3])
+kept, whole = m.kept_history({p}), m.walked({p})
+sys.exit(0 if kept == whole and len(whole[p]) == n else f"{kept} is not the {n} of {whole}")' "$here" "$L" "$1")
+}
+n=$(g rev-list --count HEAD -- "$L")
+check "the kept history is the whole one's" 'same_history "$n" && ls "$t/h/.git/gitlog-cache/"*.txt >/dev/null'
+list three; g push -q origin HEAD:master; g fetch -q origin
+check "and so it is a commit later" 'same_history $((n + 1))'
+list own
+check "and with a commit of the tree's own on it" 'same_history $((n + 2))'
 exit $fail

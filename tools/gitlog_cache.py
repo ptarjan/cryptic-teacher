@@ -43,9 +43,9 @@ def _splice_safe(args):
     return True
 
 
-def _range_args(args, old):
-    """args with the revision limited to old..HEAD (explicit HEAD replaced)."""
-    rng = f"{old}..HEAD"
+def _range_args(args, old, head):
+    """args with the revision limited to old..head (explicit HEAD replaced)."""
+    rng = f"{old}..{head}"
     if "HEAD" in args:
         return [rng if a == "HEAD" else a for a in args]
     if "--" in args:
@@ -63,7 +63,7 @@ def _incremental(cwd, cache, key, head, args):
         try:
             _git(cwd, "merge-base", "--is-ancestor", old, head)
             base = old_path.read_text(encoding="utf-8")
-            new = _git(cwd, "log", *_range_args(args, old))
+            new = _git(cwd, "log", *_range_args(args, old, head))
         except (subprocess.CalledProcessError, OSError):
             continue
         if not new:
@@ -74,9 +74,10 @@ def _incremental(cwd, cache, key, head, args):
     return None
 
 
-def log(args, cwd=None):
-    """stdout of `git log <args>`, cached per (HEAD, args)."""
-    head = _git(cwd, "rev-parse", "HEAD").strip()
+def log(args, cwd=None, rev="HEAD"):
+    """stdout of `git log <args>`, cached per (HEAD, args). With `rev`, the HEAD that `args` then names is that
+    commit: a tree whose own commits are replayed onto master asks for master's, whose old tips stay ancestors."""
+    head = _git(cwd, "rev-parse", "--verify", f"{rev}^{{commit}}").strip()
     gitdir = Path(
         _git(cwd, "rev-parse", "--path-format=absolute", "--git-common-dir").strip()
     )
@@ -89,7 +90,7 @@ def log(args, cwd=None):
         pass
     out = _incremental(cwd, cache, key, head, args)
     if out is None:
-        out = _git(cwd, "log", *args)
+        out = _git(cwd, "log", *(head if a == "HEAD" else a for a in args))
     try:
         cache.mkdir(exist_ok=True)
         tmp = path.with_suffix(f".{os.getpid()}.tmp")

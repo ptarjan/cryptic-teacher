@@ -69,28 +69,65 @@ _commits = {}
 
 
 def commits_of(path):
-    """The last HISTORY commits that touched `path`, newest first. One walk of the history for every file of the run:
-    a shard has fewer commits than HISTORY, so a walk each went back to the first commit, ~4 s of a core for each of
-    27 files, in the pool's own shell (12-24: over 100 s a sync, nothing landing)."""
+    """The last HISTORY commits that touched `path`, newest first. Every file of the run is read at once, off the
+    history of master's as it was kept last time (gitlog_cache) and the commits since: a shard has fewer commits than
+    HISTORY, so a walk goes back to the first commit, a minute and 337 MB of reads at every sync."""
     if path not in _commits:
-        found = {p: [] for p in {path, *asked}}
-        open_ = set(found)
-        with subprocess.Popen(["git", "log", "--format=%x00%H", "--name-only", "--no-renames", "HEAD", "--", *sorted(found)],
-                              stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True) as log:
-            sha = ""
-            for line in log.stdout:
-                line = line.rstrip("\n")
-                if line.startswith("\0"):
-                    sha = line[1:]
-                elif line in open_:
-                    found[line].append(sha)
-                    if len(found[line]) == HISTORY:
-                        open_.discard(line)
-                        if not open_:
-                            break
-            log.kill()
-        _commits.update(found)
+        found = kept_history({path, *asked})
+        _commits.update(walked({path, *asked}) if found is None else found)
     return _commits[path]
+
+
+#: How the history is asked for: a commit's sha, then the files it touched.
+LOG = ("--format=%x00%H", "--name-only", "--no-renames")
+MASTER = "refs/remotes/origin/master"
+
+
+def kept_history(paths):
+    """{path: the last HISTORY commits that touched it}: this tree's commits that master lacks, then master's, which
+    gitlog_cache keeps for each folder of tables. None where HEAD does not stand on origin/master, or git will not say."""
+    import git_ancestry
+    import gitlog_cache
+    found = {p: [] for p in paths}
+    # A folder of shards is asked for whole, so the next run's other shards are in what is kept; a lone file by itself.
+    specs = sorted({p if str(Path(p).parent) == "tools/data" else str(Path(p).parent) for p in paths})
+    try:
+        if not git_ancestry.is_ancestor(".", MASTER, "HEAD"):
+            return None
+        for spec in specs:
+            args = [*LOG, "HEAD", "--", spec]
+            ahead = gitio.out("log", *LOG, f"{MASTER}..HEAD", "--", spec)
+            for text in (ahead, gitlog_cache.log(args, rev=MASTER)):
+                sha = ""
+                for line in text.splitlines():
+                    if line.startswith("\0"):
+                        sha = line[1:]
+                    elif line in found and len(found[line]) < HISTORY:
+                        found[line].append(sha)
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    return found
+
+
+def walked(paths):
+    """kept_history() by one walk of all of HEAD's history."""
+    found = {p: [] for p in paths}
+    open_ = set(found)
+    with subprocess.Popen(["git", "log", *LOG, "HEAD", "--", *sorted(found)],
+                          stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True) as log:
+        sha = ""
+        for line in log.stdout:
+            line = line.rstrip("\n")
+            if line.startswith("\0"):
+                sha = line[1:]
+            elif line in open_:
+                found[line].append(sha)
+                if len(found[line]) == HISTORY:
+                    open_.discard(line)
+                    if not open_:
+                        break
+        log.kill()
+    return found
 
 
 def versions(path, head):
