@@ -179,8 +179,15 @@ def misfit(lengths, clues, countless=False):
     unread = sorted(k for k, (text, count) in clues.items() if "{" in text + str(count) or "}" in text or not text)
     if unread:
         return f"held: unread letters in {unread}"
-    wrong = sorted(k for k, (_, count) in clues.items()
-                   if not (countless if not count else sum(map(int, re.findall(r"\d+", count))) == lengths[k]))
+    import enumeration
+
+    def whole(light, text, count):
+        if count:
+            return sum(map(int, re.findall(r"\d+", count))) == lengths[light]
+        # "(12, 2 words)" stays in the text as printed (enumeration.WORDED); its total is the count.
+        said = enumeration.worded(text)
+        return said[0] == lengths[light] if said else countless
+    wrong = sorted(k for k, (text, count) in clues.items() if not whole(k, text, count))
     if wrong:
         return f"gate: the count does not fit the light in {wrong}"
     return None
