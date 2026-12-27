@@ -296,6 +296,7 @@ def home_only(pid):
     import corroborate
     import kept_fill
     import puzzle_paths
+    import read_preamble
     from puzzle_io import read_puzzle_file
 
     import clues_only
@@ -303,7 +304,7 @@ def home_only(pid):
     if path is None:
         return "held as clues alone: its grid search uses the home network" if clues_only.find(pid) else "no file"
     puzzle = read_puzzle_file(path)
-    if puzzle.get("preamble") and "preambleGrants" not in puzzle:
+    if read_preamble.due(pid, puzzle):
         return "its preamble is read, and that committed, before a run"
     if kept_fill.kept(pid):
         return "an earlier run's fill is kept at home"
@@ -374,7 +375,7 @@ def bagger(runs, queue):
 
 
 #: Raised when home_only's answer changes for a puzzle: what was remembered under another rule is asked again.
-RULE = 2
+RULE = 3
 
 
 class Whose:

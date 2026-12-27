@@ -7,6 +7,21 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
+#: A `claude` on PATH that queues each run for a free slot reads LIMIT_VAR as the model's own seconds, counted
+#: from the run's admission, and exits LIMIT_EXIT past them. QUEUE_S is how long the caller allows for the
+#: queue on top, so its own deadline fires only on a hung launcher.
+LIMIT_VAR, LIMIT_EXIT, QUEUE_S = "HOSTSLOTS_TIMEOUT", 124, 3600
+
+
+def run(argv, prompt, *, env, cwd, timeout):
+    """The finished `claude -p` run `argv` given `prompt`. `timeout` is the model's seconds, the wait for a
+    slot not counted in it (one counted took 330 of a 600 s call); past it, subprocess.TimeoutExpired."""
+    r = subprocess.run(argv, input=prompt, capture_output=True, text=True, cwd=cwd, check=False,
+                       env={**env, LIMIT_VAR: str(timeout)}, timeout=timeout + QUEUE_S)
+    if r.returncode == LIMIT_EXIT:
+        raise subprocess.TimeoutExpired(argv, timeout)
+    return r
+
 
 def env(**extra):
     """The environment tools/claude_path.sh leaves (the CLI on PATH, the bridge's own claude variables

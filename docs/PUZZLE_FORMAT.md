@@ -524,7 +524,8 @@ tree.
   `words` (the preamble's phrase that says so, verbatim), and the clues it covers: `clues` (entry ids,
   `across`, `down`; absent, any clue) and `count` (the most it can cover, when the preamble gives a number and
   not which). `letters` on a `letterStep` says which letters, when not one. `[]`: read, grants nothing; absent:
-  not read yet, strict. `tools/read_preamble.py` reads a new preamble before its puzzle is hinted; a person may
+  not read yet, strict. `tools/read_preamble.py` reads a new preamble or `preambleReport` before its puzzle is
+  hinted, and no hint run starts on it, at home or in the cloud, until it has; a person may
   file or correct one. An annotator may not (`check_hand_filed_unchanged`). `tools/preamble_grants.py` reads it.
   On a puzzle with a `themeClue` and no preamble a person files them, in the puzzle's row of
   `tools/data/preambles.json`, and they are held tighter: `words` quotes the theme clue, `clues` names every

@@ -193,12 +193,11 @@ def call_claude(text):
     raises on any failure."""
     env = claude_call.quiet_env()
     with tempfile.TemporaryDirectory() as cwd:
-        r = subprocess.run([os.environ.get("CT_SECOND_LOOK_CLAUDE") or "claude", "-p", "--session-id", str(uuid.uuid4()),
-                            "--model", MODEL, "--effort", EFFORT, "--tools", "", "--strict-mcp-config",
-                            "--setting-sources", "project", "--system-prompt", SYSTEM_PROMPT,
-                            "--output-format", "json"],
-                           input=text, capture_output=True, text=True, cwd=cwd, env=env,
-                           timeout=call_timeout(text), check=False)
+        r = claude_call.run([os.environ.get("CT_SECOND_LOOK_CLAUDE") or "claude", "-p", "--session-id", str(uuid.uuid4()),
+                             "--model", MODEL, "--effort", EFFORT, "--tools", "", "--strict-mcp-config",
+                             "--setting-sources", "project", "--system-prompt", SYSTEM_PROMPT,
+                             "--output-format", "json"],
+                            text, env=env, cwd=cwd, timeout=call_timeout(text))
     return claude_call.json_reply(r)
 
 

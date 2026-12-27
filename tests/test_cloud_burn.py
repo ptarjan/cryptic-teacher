@@ -353,6 +353,9 @@ class Choice(Case):
         self.assertIsNone(self.why({"entries": [{"annotation": {}}, {"annotation": {"x": 1}, "solution": "A"}]}))
         self.assertIn("preamble", self.why({**plain, "preamble": "Read me"}))
         self.assertIsNone(self.why({**plain, "preamble": "Read me", "preambleGrants": {}}))
+        report = {**plain, "preambleReport": {"from": "blog", "text": "Read me", "url": "https://x.test"}}
+        self.assertIn("preamble", self.why(report))
+        self.assertIsNone(self.why({**report, "preambleGrants": []}))
         self.assertTrue(self.why(plain, path=None))
         fills = self.dir / ".failed_fills"
         fills.mkdir()
