@@ -81,6 +81,7 @@ import book_text
 import grid_verdict
 import http_fetch
 import ocr_clues
+import pile_notes
 from light_spec import build_spec, coverage
 from parse_penguin_book import (
     NoPuzzleRegion, build_quality_report, parse_book)
@@ -895,6 +896,7 @@ def search_and_file(args, report_path, rows, jobs, counts, how, split_count, clu
             # timeout keeps every puzzle it had already derived.
             counts["filed"] += file_row(args, jobs, counts, clues_dir, puzzle_dir, r["book_number"], row)
             save()
+            pile_notes.add("book", "grid")
     return save
 
 
