@@ -27,6 +27,7 @@ import json
 import os
 import re
 import shlex
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -258,7 +259,8 @@ def main():
     if may_list:
         aside = tempfile.TemporaryDirectory(prefix="light-")
         roots.append(Path(aside.name) / ROOT.name)
-        subprocess.run(["cp", "-a", ROOT, roots[1]], check=True)
+        # git may still be packing in the background: a pack it has not finished is gone before it can be copied
+        shutil.copytree(ROOT, roots[1], symlinks=True, ignore=shutil.ignore_patterns("tmp_pack_*", "tmp_idx_*", "tmp_rev_*"))
         absent.opened()   # by the copying
 
     def hear():
