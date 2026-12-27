@@ -6,6 +6,7 @@ the files that did not move are here too, with listing(), the corpus as git's in
 committer asks. The command, its flags and its report are puzzle_integrity.py's.
 
 puzzle_integrity imports this module, so the checks and their exception tables are read from it when asked for."""
+import contextlib
 import hashlib
 import json
 import os
@@ -350,6 +351,42 @@ def _store(conn, new):
         conn.executemany("INSERT OR IGNORE INTO clues VALUES(?,?)", sorted(clues))
 
 
+#: How long a run waits for another that fills the cache, before it reads what it lacks itself. The whole corpus
+#: takes minutes to read; past this the other run is stuck, or starved of the cores. Under the 15 minutes a caller
+#: may give the whole check.
+FILL_WAIT_S = 600
+#: Seconds between two looks at the lock.
+FILL_LOOK_S = 0.5
+
+
+@contextlib.contextmanager
+def _fill_turn(conn):
+    """Held by the one run at a time that reads files into the cache: when a code change moves the cache's key, every
+    run that starts finds all ~117k rows missing. A flock, so a run that dies lets go of it, on a file of this
+    cache's own, beside it, so runs of other code do not wait for each other. After FILL_WAIT_S it goes ahead without."""
+    import fcntl  # POSIX only: the desktop, which loads this module, never fills
+    path = conn.execute("PRAGMA database_list").fetchone()[2] + ".lock"
+    with open(path, "a") as lock:
+        # The readers are forked (parallel.pmap) and would hold the lock on after this process was killed.
+        os.register_at_fork(after_in_child=lock.close)
+        end, said = time.monotonic() + FILL_WAIT_S, False
+        while True:
+            try:
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                os.utime(path)   # not _prune's while it is in use
+                break
+            except BlockingIOError:
+                if time.monotonic() >= end:
+                    print(f"puzzle_integrity: another run has filled the row cache for {FILL_WAIT_S:g}s: reading "
+                          "what is missing here too", file=sys.stderr, flush=True)
+                    break
+                if not said:
+                    print("puzzle_integrity: waiting for another run that fills the row cache", file=sys.stderr, flush=True)
+                    said = True
+                time.sleep(FILL_LOOK_S)
+        yield
+
+
 #: Cache misses read, and stored, at a time. Each batch rewrites most of the index, so a small one costs disk.
 BATCH = 4000
 
@@ -362,6 +399,28 @@ def _cached(conn, files):
         if blob in wanted:
             out[blob] = (rid, pid, digest, nkeys, pickle.loads(held))
     return out
+
+
+def _lacking(files, paths, *held):
+    """[(blob, name)] of the contents of `paths` that none of `held` (each keyed by blob) has, one name for each."""
+    rest = {}
+    for p in paths:
+        if not any(files[p] in h for h in held):
+            rest.setdefault(files[p], p)
+    return list(rest.items())
+
+
+def _fill(conn, todo):
+    """Read the files of `todo` (_lacking) and store their rows, in batches, each stored before the next is read,
+    so a run that is cut off leaves what it read."""
+    root = puzzle_paths.PUZZLE_DIR.parent
+    for start in range(0, len(todo), BATCH):
+        batch = todo[start:start + BATCH]
+        rows = parallel.pmap(_summary, [root / n for _, n in batch])
+        _store(conn, [(b, row) for (b, _), row in zip(batch, rows)])
+        if len(todo) > BATCH:
+            print(f"puzzle_integrity: read {min(start + BATCH, len(todo))}/{len(todo)} uncached puzzles",
+                  file=sys.stderr, flush=True)
 
 
 def _summary(path):
@@ -493,22 +552,12 @@ def audit(files, paths, today, only=None, cache_only=False):
     conn = _open_cache()
     cached = _cached(conn, files)
     have = {files[p]: rows[p] for p in judged if files[p] not in cached}
-    rest = {}
-    for p in paths:
-        if files[p] not in cached and files[p] not in have:
-            rest.setdefault(files[p], p)
     if have:
         _store(conn, list(have.items()))
-    # The misses go in batches, each read and stored before the next, so a run that
-    # is cut off leaves what it read.
-    todo = [] if cache_only else list(rest.items())
-    for start in range(0, len(todo), BATCH):
-        batch = todo[start:start + BATCH]
-        rows_ = parallel.pmap(_summary, [root / n for _, n in batch])
-        _store(conn, [(b, row) for (b, _), row in zip(batch, rows_)])
-        if len(todo) > BATCH:
-            print(f"puzzle_integrity: read {min(start + BATCH, len(todo))}/{len(todo)} uncached puzzles",
-                  file=sys.stderr, flush=True)
+    if not cache_only and _lacking(files, paths, cached, have):
+        with _fill_turn(conn):
+            # Looked at again: the run that had the turn before this one has stored most or all of it.
+            _fill(conn, _lacking(files, paths, _cached(conn, files)))
     cached = _cached(conn, files)
     _lap("row cache: lookup, storing and reading the uncached")
     if cache_only:
