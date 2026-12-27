@@ -221,7 +221,7 @@ check "slips decided by the light" "5 None 1-across: the enumeration reads as ['
 # A list's trailing specks go, and a run of them before a word takes no time (hangs if a speck splits two ways).
 got=$(cd "$REPO/tools" && python3 -c "
 import file_trove_puzzles as F
-print(F.clues('1 One (5). ! | I')[0]['text'])
+print(F.clues('1 One (5). ! | I')[0][0]['text'])
 F.clues('1 One (5).' + ' !' * 60 + ' x')
 print('done')")
 check "trailing specks" "One

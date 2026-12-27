@@ -26,6 +26,7 @@ from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import json_merge
 import puzzle_paths
 
 #: A pair sharing at least this fraction of the smaller puzzle's clues is one
@@ -636,11 +637,10 @@ def _make(path):
     with _turn(path):
         if path.exists():
             return
-        tmp = path.with_name(path.name + ".tmp")
-        for f in path.parent.glob(tmp.name + "*"):
+        for f in path.parent.glob(f".{path.name}.*.part*"):  # a killed maker's
             f.unlink()
-        conn = _connect(tmp)
-        try:
+        # sqlite writes the temp file by its name; sync=False: a store is made again from the puzzle files.
+        with json_merge.atomic(path, "wb", sync=False) as part, contextlib.closing(_connect(part.name)) as conn:
             conn.execute("PRAGMA page_size=16384")
             conn.execute("PRAGMA journal_mode=WAL")
             conn.executescript(
@@ -649,9 +649,6 @@ def _make(path):
                 "CREATE TABLE clues(h INTEGER, id INTEGER, PRIMARY KEY(h, id)) WITHOUT ROWID;"
                 "CREATE TABLE fresh(blob BLOB PRIMARY KEY, pid TEXT, nkeys INTEGER, keys TEXT);")
             _adopt(conn, _store_path(path.parent, ""))
-        finally:
-            conn.close()   # its -wal goes into it
-        tmp.replace(path)
 
 
 def _adopt(conn, old):
