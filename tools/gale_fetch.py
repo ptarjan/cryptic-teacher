@@ -1081,6 +1081,13 @@ def push_soon(log=print):
         _PUSHER[0].start()
 
 
+def playing():
+    """Why the gaming PC is busy, or None: desktop_busy keeps the answer for the layout that follows."""
+    import desktop_busy
+    import ocr_remote
+    return desktop_busy.busy(ocr_remote.hosts())
+
+
 def lattice_in(body):
     """Whether a page PDF holds a crossword's lattice (gale_inbox.layout_pages's "lattice")."""
     import gale_inbox
@@ -1271,6 +1278,7 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
         """The PDF of entry `near` (a scan or another candidate article), paced
         and held to the window like any download."""
         hold()
+        game_soon()
         pacer.wait()
         body = pdf_of(fetch, gale_docs.download_url(prod, day, near), day, near["doc"].upper(), text_of)
         pacer.finished()
@@ -1311,6 +1319,13 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
     mine = set()  # the documents this run got
     again, rest = [], []  # rows to try again, and those of the batch after them
     hands = concurrent.futures.ThreadPoolExecutor(1, thread_name_prefix="layout") if beside else None
+
+    def game_soon():
+        """Ask in the layout thread, while the next download waits its turn, whether a game is on: the PC takes ten
+        seconds or more to say, and the page's layout would wait for it (a third of the layout thread's time,
+        2026-12-27)."""
+        if hands:
+            hands.submit(playing)
 
     def shelve(job):
         """Lay job's page out and keep it; False, and nothing kept, when its page should hold a grid and does not."""
@@ -1569,6 +1584,7 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
                         f" looking again in {IDLE:.0f}s")
                     pacer.sleep(IDLE)
                 hold()
+                game_soon()
                 pacer.wait()
                 check = bool(check_page and not e.get("kind") and "day" not in e)
                 try:

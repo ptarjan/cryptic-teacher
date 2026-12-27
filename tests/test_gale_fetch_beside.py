@@ -161,6 +161,13 @@ assert out[0] == 5 and asked.count(gridless) == 2 and kept[gridless] == "scan 19
 assert min(b - a for a, b in zip(starts, starts[1:])) >= gf.GAP[0], "a neighbour is paced too"
 gf.lattice_in, gf.gale_docs.neighbour_entries, gf.gale_docs.Gale = real
 
+# The game check is asked for before each download, in the layout thread, so that the page's layout finds it answered.
+real, order = gf.playing, []
+gf.playing = lambda: order.append("asked")
+out, starts, *_ = go(lambda i: order.append("download") or PDF, limit=3)
+gf.playing = real
+assert out[0] == 3 and order.count("asked") == len(starts), order
+
 # 5. The planner: waits for a plan only with no row left; a row handed out since a plan began is not handed out again.
 plans, release = [], threading.Event()
 P = [("TGRH", D(1950, 1, 1) + datetime.timedelta(days=i), None) for i in range(200)]
