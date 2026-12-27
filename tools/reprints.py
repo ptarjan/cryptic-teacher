@@ -53,6 +53,20 @@ def printed_ids(files, cache):
     return {i for ids in mtime_cache.scan(cache, files, _prints).values() for i in ids}
 
 
+def _dated_prints(path):
+    text = path.read_text(encoding="utf-8")
+    if '"reprintedIn"' not in text:
+        return []
+    return [[series_meta.puzzle_id(r["series"], r["number"]), r["date"]]
+            for r in (json.loads(text).get("source") or {}).get("reprintedIn") or ()]
+
+
+def print_dates(files, cache):
+    """{id: print date} of the prints recorded (source.reprintedIn) on the puzzles `files`, kept as printed_ids."""
+    import mtime_cache
+    return {i: date for rows in mtime_cache.scan(cache, files, _dated_prints).values() for i, date in rows}
+
+
 def pending():
     """The held reprint files not yet folded into their originals."""
     return frozenset(json.loads(PENDING_PATH.read_text(encoding="utf-8"))["ids"])

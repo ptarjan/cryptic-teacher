@@ -419,7 +419,7 @@ def page_opening(n, puz, row, first_eid):
     return [
         f"<h1>{n.pk} Crossword" + (f", {n.dw}" if n.dw else f" No {n.pretty}") + "</h1>",
         f'<p class="s-facts">{build_abbreviations.LIST_SEP.join(page_facts(puz, row))}</p>',
-        *(f'<p class="s-reprint">Reprinted in the {esc(series_meta.publisher(r["series"], r["number"]))}'
+        *(f'<p class="s-reprint">Also printed in the{esc(series_meta.publisher(r["series"], r["number"]))}'
           f' as No {r["number"]:,}' + (f', {date.fromisoformat(r["date"]):%A %-d %B %Y}' if r.get("date") else "")
           + '.</p>' for r in puz.get("source", {}).get("reprintedIn", ())),
         # The same words as every clue row's link, so the page has one way in,

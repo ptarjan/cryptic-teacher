@@ -146,7 +146,9 @@ import { burstState, celebrateParts, checkComplete } from "./celebrate.js";
       // A book has no paper of its own (INDEX.papers says ""): it is named by its number.
       const lead = r.year !== undefined ? `Reprinted as ${displayNumber(r)} (${r.year})`
         : `${thePaper(r.series, "The")} printed this as ${displayNumber(r)} on ${puzzleDate(r).words}`;
-      return `${lead}: it is the ${p.name}${when ? `, from ${thePaper(p.series, "the")} of ${when}` : ""}.`;
+      // A book has no paper and only a year.
+      const from = !when ? "" : p.year !== undefined ? ` (${when})` : `, from ${thePaper(p.series, "the")} of ${when}`;
+      return `${lead}: it is the ${p.name}${from}.`;
     }).join(" ");
   }
 

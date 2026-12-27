@@ -11,7 +11,8 @@ its fix.
 Unit: one puzzle of one series, deduplicated. A daily series that
 tools/archive_coverage.py counts by print date (PRINTED there) is keyed by
 date, every other numbered series by its number, a book by its position. A
-newspaper puzzle held as a book's file (tools/data/book_twins.json) is filed.
+newspaper puzzle held as a book's file (tools/data/book_twins.json), or printed
+again under a held puzzle (its source.reprintedIn), is filed.
 Denominators:
 
   printed dailies   every print date back to the first crossword (archive_coverage),
@@ -390,9 +391,16 @@ def sequence_numbers(series, numbers):
 
 
 def twin_ids(series):
-    """The ids of `series` whose puzzle we hold as a book file (tools/book_twins.py):
-    the newspaper copy was refused as one, so it is held, not missing."""
-    return {i for i in _twin_ids(ROOT) if series_meta.parse_id(i)[0] == series}
+    """The ids of `series` whose puzzle we hold under another id, so it is not missing:
+    a book file the newspaper copy was refused as (tools/book_twins.py), or any held
+    puzzle that records this print (source.reprintedIn, tools/reprints.py)."""
+    return {i for i in _twin_ids(ROOT) | _print_dates(ROOT).keys() if series_meta.parse_id(i)[0] == series}
+
+
+@functools.cache
+def _print_dates(root):
+    files = [*(root / "puzzles").glob("*/*/*.json"), *(root / "clues_only").glob("*/*.json")]
+    return reprints.print_dates(files, "coverage-print-dates")
 
 
 @functools.cache
@@ -410,14 +418,18 @@ def _twin_ids(root):
 
 
 def claim_twins(led, series, by_number, today):
-    """Count each twin_ids puzzle of a date-keyed ledger filed: its "No <n>" key, else the
+    """Count each twin_ids puzzle of a date-keyed ledger filed: the date its recorded print
+    names, else its "No <n>" key, else the
     missing print date its number falls on, counted in print days from the filed puzzle
     before it (the nearest missing date between its filed neighbours)."""
     days = list(archive_coverage.printed_dates(series, today))
     known = sorted((n, d) for n, d in by_number.items() if d in led.filed)
     for n in sorted({series_meta.parse_id(i)[1] for i in twin_ids(series)} - by_number.keys()):
         key = f"No {n}"
-        if key not in led.exists:
+        printed = _print_dates(ROOT).get(series_meta.puzzle_id(series, n))
+        if key not in led.exists and printed in led.exists:
+            key = printed
+        elif key not in led.exists:
             i = bisect.bisect(known, (n,))
             lo, hi = known[i - 1] if i else None, known[i] if i < len(known) else None
             free = [d for d in led.exists - led.filed
