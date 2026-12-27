@@ -465,9 +465,11 @@ print(m.puzzle_number(post("quick-cryptic-1-by-des-not-so-quick", "QUICK CRYPTIC
       m.puzzle_number(post("times-quick-cryptic-91-by-teazel", "Times Quick Cryptic &#8211; 91 by Teazel")),
       m.puzzle_number(post("quick-cryptic-blogging", "Quick Cryptic blogging (Week 2)")))')"
 
-# WordPress fixes the slug from the first title typed, so a title one slip
-# from the slug is the blogger's correction; any other title number is not.
-check "a title one typing slip from the slug wins; a title further off does not" "28443 28476 28445" \
+# WordPress fixes the slug from the first title typed, so a title a slip or a
+# week from the slug, or longer than it, is the blogger's correction; any other
+# title number is not.
+check "a title a slip or a week from the slug, or longer, wins; one further off or shorter does not" \
+  "28443 28476 29412 29536 28373 28445 26971" \
   "$(REPO="$REPO" python3 -c '
 import os, importlib.util
 spec = importlib.util.spec_from_file_location("p", os.path.join(os.environ["REPO"], "tools", "parse_timesforthetimes.py"))
@@ -475,7 +477,11 @@ m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
 post = lambda slug, title: {"id": 1, "slug": slug, "title": {"rendered": title}}
 print(m.puzzle_number(post("times-28445", "Times 28443 – get your pads on")),
       m.puzzle_number(post("times-cryptic-no-28475-saturday", "Times Cryptic No 28476 – Saturday")),
-      m.puzzle_number(post("times-28445", "Times 27,000 or so")))')"
+      m.puzzle_number(post("times-cryptic-29406-sat-13-december-2025", "Times Cryptic 29412 – Sat, 13 December 2025")),
+      m.puzzle_number(post("times-1038-not-so-tricky-thursday", "Times 29536. Not-so-tricky Thursday")),
+      m.puzzle_number(post("times-28-373-tricky", "Times 28,373")),
+      m.puzzle_number(post("times-28445", "Times 27,000 or so")),
+      m.puzzle_number(post("times-26971", "Times 26;971")))')"
 
 check "a month's year printed before the number is not the number" "20175 20193 20110" \
   "$(REPO="$REPO" python3 -c '
