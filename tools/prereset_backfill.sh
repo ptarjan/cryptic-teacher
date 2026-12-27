@@ -1628,10 +1628,13 @@ pool_replan() {
   POOL_PLAN_BUSY=""
 }
 # Whether the re-plan, $1 seconds under way, makes room for a reload that is asked: once it has left an order to take,
-# or after POOL_PLAN_GRACE seconds without one. An order already whole is not cut.
+# or after POOL_PLAN_GRACE seconds without one. An order already whole is not cut. Only a whole plan brings new ids in,
+# and on a busy day a reload comes every few minutes: the plan after one that was cut has POOL_PLAN_KEPT seconds first.
 POOL_PLAN_GRACE="${POOL_PLAN_GRACE:-30}"
+POOL_PLAN_KEPT="${POOL_PLAN_KEPT:-300}"
 pool_plan_cut() {   # f: pool_replan's own
   [ "$RELOAD_ASKED" = 1 ] && [ "$POOL_HOLD" = 0 ] && [ ! -e "$f.done" ] &&
+    { [ "$POOL_REPLAN_CUT" = 0 ] || [ "$1" -ge "$POOL_PLAN_KEPT" ]; } &&
     { [ -s "$f.early" ] || [ "$1" -ge "$POOL_PLAN_GRACE" ]; }
 }
 # The held ids leave the queue in one go when the hold or its release list changes: held ids left

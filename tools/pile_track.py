@@ -328,7 +328,10 @@ def counted(state, now):
     counts, days = progress.load_counts(), progress.load()
     day = max(days)
     row, piles = progress.with_counts(days[day], counts), counts.get("piles", {})
-    stamp = f"{day} {counts.get('at')} {sum(sum(b.values()) for b in piles.values())}"
+    # The day's row is counted again after the night's: with the piles' own totals alone here the morning's sizes stood all
+    # day (12-27: 16 puzzles "waiting for hints" that had them, and 16 of Mephisto's held ones not counted).
+    site = [sum(c[i] or 0 for c in row.values()) for i in (progress.FILED, progress.SOLVED, progress.HINTED)]
+    stamp = f"{day} {counts.get('at')} {sum(sum(b.values()) for b in piles.values())} {site}"
     if state.get("counted") == stamp:
         return
     lists = progress.clue_lists()

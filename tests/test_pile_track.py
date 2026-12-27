@@ -194,6 +194,24 @@ pt.record(state, {}, {"at": T, "paper": "times", "pile": "reread", "action": "wa
 pt.record(state, {}, {"at": T + 2 * MIN, "paper": "times", "action": "queue", "until": T + 900 * MIN, "feed": True})
 assert "why" not in state["piles"]["times/reread"]
 
+# A day's row counted again sets the sizes again, though the night's own piles are the same.
+progress, held = pt.progress, {n: getattr(pt.progress, n) for n in ("load_counts", "load", "clue_lists")}
+row = {"tls": [30, 20, 10, 9, 8, None, None, None]}
+progress.load_counts = lambda: {"at": "x", "piles": {}, "series": {}}
+progress.load = lambda: {"2026-12-27": row}
+progress.clue_lists = lambda: {"tls": 0}
+state = {"piles": {}}
+pt.counted(state, T)
+assert state["piles"]["tls/hints"]["n"] == 1
+state["piles"]["tls/hints"]["n"] = 7
+pt.counted(state, T)
+assert state["piles"]["tls/hints"]["n"] == 7, "the same count is taken once"
+row["tls"][4] = 9
+pt.counted(state, T)
+assert state["piles"]["tls/hints"]["n"] == 0
+for name, was in held.items():
+    setattr(progress, name, was)
+
 # `note` and `wait` say so, and exit 1, where there is no store to record in.
 with tempfile.TemporaryDirectory() as d:
     for store, code in ((Path(d) / "missing", 1), (Path(d), 0)):

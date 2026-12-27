@@ -191,6 +191,22 @@ def out_of_time_self_test():
                 print("FAIL fresh_rows out of time, its caller not told of unread rows: it must stop", file=sys.stderr)
             if wrong((last := one_pass(unread=set())) != (5, 5, 1)):
                 print(f"FAIL fresh_rows' third pass: {last} (want the 1 file left read, all 5 rows new)", file=sys.stderr)
+            # Killed in its second part, with time to spare: the first is kept.
+            state.unlink()
+            os.environ.pop("CT_DEADLINE")
+            whole = row_of
+
+            def row_of(f):
+                if len(read) == 3:
+                    raise KeyboardInterrupt
+                return whole(f)
+            try:
+                one_pass()
+            except KeyboardInterrupt:
+                pass
+            row_of = whole
+            if wrong((after := one_pass()) != (5, 5, 3)):
+                print(f"FAIL fresh_rows after a pass killed in its second part: {after} (want 3 files read, 5 rows new)", file=sys.stderr)
         finally:
             pp.READ_PART = real
             back()

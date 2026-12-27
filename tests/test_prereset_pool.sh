@@ -580,12 +580,14 @@ cut_replan() {
 check "a reload asked mid re-plan stops it: the order it left is taken, the reload is due, and so is the plan" \
   "queue=a3 a2 a1 reload=yes since=0 cut=1" "$(cut_replan 0 2>/dev/null | grep '^queue=')"
 check "a second plan cut running is not made again at once" \
-  "queue=a3 a2 a1 reload=yes since=7 cut=0" "$(cut_replan 1 2>/dev/null | grep '^queue=')"
+  "queue=a3 a2 a1 reload=yes since=7 cut=0" "$(POOL_PLAN_KEPT=0; cut_replan 1 2>/dev/null | grep '^queue=')"
 check "and the planner it stopped is gone" 0 "$(gone "4000.$$")"
 grace() { local f="$tree/no-such-plan"; pool_plan_cut "$1" && echo "$1 cut" || echo "$1 kept"; }
 check "with no order left yet it is given POOL_PLAN_GRACE seconds, and all it needs when no reload is asked" \
   "29 kept 30 cut 500 kept" \
-  "$(POOL_HOLD=0 POOL_PLAN_GRACE=30; RELOAD_ASKED=1; echo "$(grace 29) $(grace 30) $(RELOAD_ASKED=0; grace 500)")"
+  "$(POOL_HOLD=0 POOL_PLAN_GRACE=30 POOL_REPLAN_CUT=0; RELOAD_ASKED=1; echo "$(grace 29) $(grace 30) $(RELOAD_ASKED=0; grace 500)")"
+check "the plan after one that was cut has its time: only a whole one brings new ids in" "299 kept 300 cut" \
+  "$(POOL_HOLD=0 POOL_PLAN_GRACE=30 POOL_PLAN_KEPT=300 POOL_REPLAN_CUT=1 RELOAD_ASKED=1; echo "$(grace 299) $(grace 300)")"
 # An order that is whole when the reload is asked is taken as it is.
 reload_replan() {
   queue=(a1 a2 a3) at=0 POOL_PLAN_KEY=""

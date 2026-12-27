@@ -834,12 +834,15 @@ def read_rows(files):
 READ_PART = 100
 
 
-def rows_in_time(files, read):
+def rows_in_time(files, read, keep=lambda rows, left: None):
     """(the rows read(part) gives for `files`, a part at a time, the files the deadline left unread). At least one
-    part is asked for, so a pass always gets further than the last."""
+    part is asked for, so a pass always gets further than the last. keep(the rows so far, the files left) between two
+    parts: a pass that is killed has kept them."""
     import budget
     out, size = [], READ_PART if len(files) <= CHUNK else CHUNK
     for i in range(0, len(files), size):
+        if i:
+            keep(out, files[i:])
         if i and budget.spent():
             return out, files[i:]
         try:
@@ -924,16 +927,19 @@ def fresh_rows(rows, index_path=None, files=None, row_of=None, state_path=None, 
     gone -= {Path(f).stem for f in stale}  # re-filed or moved under the same id: back
     if not stale and not saved_rows and not gone:
         return rows
-    fresh, left = rows_in_time(stale, read_rows if row_of is None else lambda part: [row_of(f) for f in part])
     by_id = {i: r for i, r in saved_rows.items() if i not in gone}
-    by_id.update({r["id"]: r for r in fresh if not series.unlisted(r["series"])})
-    if state is not None and (stale or not saved_rows or new_gone) and head:
-        try:
-            json_merge.write_atomic(state, json.dumps({"built": built, "head": head, "walked_at": walked_at,
-                                                      "rows": by_id, "dropped": sorted(gone),
-                                                      "unread": [str(f) for f in left]}), sync=False)
-        except OSError:
-            pass
+
+    def keep(fresh, left):
+        by_id.update({r["id"]: r for r in fresh if not series.unlisted(r["series"])})
+        if state is not None and (stale or not saved_rows or new_gone) and head:
+            try:
+                json_merge.write_atomic(state, json.dumps({"built": built, "head": head, "walked_at": walked_at,
+                                                          "rows": by_id, "dropped": sorted(gone),
+                                                          "unread": [str(f) for f in left]}), sync=False)
+            except OSError:
+                pass
+    fresh, left = rows_in_time(stale, read_rows if row_of is None else lambda part: [row_of(f) for f in part], keep)
+    keep(fresh, left)
     if left:
         if unread is None:
             import budget
@@ -1920,10 +1926,12 @@ def replan(prefix, pinned):
 
     @contextlib.contextmanager
     def stage(name):
-        """Said at the end with the seconds it took and those it worked: the rest it waited for the machine."""
+        """Said as it ends, for a planner that is stopped after, and with the others at the end: the seconds it took and
+        those it worked, the rest of which it waited for the machine."""
         began, worked = time.time(), time.process_time()
         yield
         stages.append(f"{name} {time.time() - began:.0f}s ({time.process_time() - worked:.0f}s work)")
+        print(f"re-plan stage: {stages[-1]}", file=sys.stderr, flush=True)
 
     def attempt(what, fn, empty, share):
         try:
