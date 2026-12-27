@@ -15,8 +15,99 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-27",
+  "check": "35 entries, 64 crossings, 0 conflicts",
+  "reopened": {
+   "7-down": "SCREWS"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "SAWINGWOOD",
+    "sure": 95,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "MAST",
+    "sure": 93,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "OVAL",
+    "sure": 92,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "HEARHEAR",
+    "sure": 98,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "FLOWER",
+    "sure": 95,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "SCREWS",
+    "sure": 66,
+    "flag": true
+   },
+   "10-across": {
+    "answer": "GROWLER",
+    "sure": 97,
+    "flag": false
+   },
+   "12-down": {
+    "answer": "ENTRY",
+    "sure": 92,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "ENTER",
+    "sure": 92,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "TOTAL",
+    "sure": 95,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "OCTAVE",
+    "sure": 98,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "ENSEMBLE",
+    "sure": 98,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "RATTLE",
+    "sure": 94,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "INLET",
+    "sure": 95,
+    "flag": false
+   },
+   "32-across": {
+    "answer": "SUICIDE",
+    "sure": 96,
+    "flag": false
+   },
+   "34-across": {
+    "answer": "MARCONI",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +120,60 @@
    "clue": {
     "text": "Call that confuses mother when her children are around",
     "enumeration": "7"
+   },
+   "solution": "SUMMONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Call",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "are around",
+       "at": 44,
+       "note": "being around something means surrounding it, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "her children",
+       "at": 31,
+       "gives": "SONS",
+       "note": "a woman's male children are her boys, or sons"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "that confuses",
+         "at": 5,
+         "note": "to confuse is to muddle, so a short word has its letters disordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "mother",
+         "at": 19,
+         "gives": "MUM",
+         "note": "mum is the everyday British word for mother"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A noisy family gathers and some shout bewilders the poor woman.",
+     "walkthrough": "'Call' reads as a shout or a phone call, but it is an order to appear.",
+     "definitionFit": "An official order to appear, in court for example, calls a person there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Call"
+    }
    }
   },
   {
@@ -40,7 +185,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Getting one's teeth into the dea after the cutting-down process?",
+    "text": "Getting one's teeth into the deal after the cutting-down process?",
     "enumeration": "6,4",
     "separators": [
      {
@@ -48,6 +193,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SAWINGWOOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Getting one's teeth into the deal after the cutting-down process?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Getting one's teeth into the deal after the cutting-down process?",
+       "at": 0,
+       "note": "deal is also softwood timber, the teeth can belong to a tool, and the cutting-down process is the felling of trees"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A negotiator tackles a business agreement eagerly once the cutbacks are over.",
+     "walkthrough": "'Deal' is fir or pine timber as well as a bargain, and the teeth are on a blade, at work once the tree has been felled.",
+     "definitionFit": "Once a tree is felled, a toothed blade is what bites into the timber to make planks."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "deal"
+    }
    }
   },
   {
@@ -59,8 +233,33 @@
    },
    "length": 4,
    "clue": {
-    "text": "The part of the pig-boat the piss feed on?",
+    "text": "The part of the pig-boat the pigs feed on?",
     "enumeration": "4"
+   },
+   "solution": "MAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The part of the pig-boat",
+      "at": 0,
+      "meaning": "pig-boat is old naval slang for a submarine, and this is a tall upright pole on a vessel"
+     },
+     {
+      "text": "the pigs feed on",
+      "at": 25,
+      "meaning": "the fallen nuts of beech, oak and other trees, eaten by swine in woodland"
+     }
+    ],
+    "explanation": {
+     "surface": "Livestock aboard a boat are eating a piece of the vessel.",
+     "walkthrough": "Pig-boat is American naval slang for a submarine; the setter uses it to bring in real pigs, which fatten on fallen beech nuts and acorns.",
+     "definitionFit": "One sense is a vessel's upright pole; the other is fallen beech nuts and acorns, a traditional food for swine."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "pig-boat"
+    }
    }
   },
   {
@@ -74,6 +273,35 @@
    "clue": {
     "text": "The circle that was caught bending!",
     "enumeration": "4"
+   },
+   "solution": "OVAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The circle that was caught bending!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The circle that was caught bending!",
+       "at": 0,
+       "note": "picture a round figure pushed out of true, so that it is longer one way than the other"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody in a social set was surprised while stooping over.",
+     "walkthrough": "'Caught bending' is an old phrase for being taken at a disadvantage; here the bending is literal and spoils a perfect round.",
+     "definitionFit": "Bend a perfect ring out of shape and you get an elongated, egg-like figure."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "circle"
+    }
    }
   },
   {
@@ -87,6 +315,57 @@
    "clue": {
     "text": "Find the answer, not without nothing and not broke!",
     "enumeration": "7"
+   },
+   "solution": "SOLVENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not broke",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Find the answer",
+       "at": 0,
+       "gives": "SOLVE",
+       "note": "to find the answer to a puzzle is to solve it"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "without",
+         "at": 21,
+         "note": "without means lacking, so something is taken away from a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "not",
+         "at": 17
+        },
+        {
+         "words": "nothing",
+         "at": 29,
+         "gives": "O",
+         "note": "O looks like a zero, so it stands for nothing"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is urged to work out a problem while still having some money.",
+     "walkthrough": "'Not without nothing' looks like a tangle of negatives; take the first 'not' as a plain word to be cut.",
+     "definitionFit": "Someone who is not broke can pay all their debts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
    }
   },
   {
@@ -106,6 +385,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "HEARHEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vocal approval of the stereophonic set-up?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Vocal approval of the stereophonic set-up?",
+       "at": 0,
+       "note": "stereo sends sound to two ears, so think of a cry of agreement that says the same listening word twice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A music lover speaks well of a new hi-fi.",
+     "walkthrough": "Stereo was a novelty in 1959: sound comes from two sides, so the listening is done twice. The same doubled word is a cry of agreement in Parliament.",
+     "definitionFit": "It is what members of an audience call out to show they agree with a speaker."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stereophonic"
+    }
    }
   },
   {
@@ -119,6 +427,35 @@
    "clue": {
     "text": "If it is healthy it is almost sure to become seedy",
     "enumeration": "6"
+   },
+   "solution": "FLOWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If it is healthy it is almost sure to become seedy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "If it is healthy it is almost sure to become seedy",
+       "at": 0,
+       "note": "seedy usually means shabby or unwell, but it can also mean full of seeds"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Good health is bound to give way to feeling poorly.",
+     "walkthrough": "'Seedy' suggests being unwell, which seems to contradict 'healthy'; taken literally, it is just what a thriving plant does.",
+     "definitionFit": "A bloom that thrives will normally be pollinated and go on to produce seeds."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "seedy"
+    }
    }
   },
   {
@@ -145,6 +482,41 @@
    "clue": {
     "text": "Though the edge is secured, it could have fatal effects",
     "enumeration": "7"
+   },
+   "solution": "HEMLOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it could have fatal effects",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the edge",
+       "at": 7,
+       "gives": "HEM",
+       "note": "the hem is the sewn edge of a garment"
+      },
+      {
+       "words": "is secured",
+       "at": 16,
+       "gives": "LOCK",
+       "note": "to lock something is to secure it; the clue uses the passive form loosely"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dangerous brink has been fenced off, but it may still kill someone.",
+     "walkthrough": "'It' seems to refer to the edge, but it is a poisonous plant. 'Is secured' strictly suggests a past form, where only the plain verb is used.",
+     "definitionFit": "This is a poisonous plant, the one that killed Socrates, so taking it can be deadly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "edge"
+    }
    }
   },
   {
@@ -158,6 +530,48 @@
    "clue": {
     "text": "Festive occasion for a fool to lament about",
     "enumeration": "7"
+   },
+   "solution": "WASSAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Festive occasion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 38,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lament",
+       "at": 31,
+       "gives": "WAIL",
+       "note": "to wail is to lament loudly"
+      },
+      {
+       "words": "a fool",
+       "at": 21,
+       "gives": "ASS",
+       "note": "an ass is a stupid person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some silly person finds a reason to moan at a party.",
+     "walkthrough": "'Lament about' reads as complaining of something; split the phrase, since 'about' has a job of its own.",
+     "definitionFit": "It is an old word for a merry drinking session, especially at Christmas and Twelfth Night."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -171,6 +585,31 @@
    "clue": {
     "text": "The sort of carriage that expressed resentment?",
     "enumeration": "7"
+   },
+   "solution": "GROWLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The sort of carriage",
+      "at": 0,
+      "meaning": "a four-wheeled horse-drawn cab of Victorian times"
+     },
+     {
+      "text": "that expressed resentment?",
+      "at": 21,
+      "meaning": "one who made a low, angry, dog-like sound of complaint"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone's bearing shows how bitter they feel.",
+     "walkthrough": "'Carriage' can mean the way a person holds themselves, but here it is a vehicle: the old four-wheeled London cab.",
+     "definitionFit": "The Victorian four-wheeled cab had this nickname, and a person who complains in a low, surly voice could be called the same."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "carriage"
+    }
    }
   },
   {
@@ -184,6 +623,12 @@
    "clue": {
     "text": "The reward that Nero dug for",
     "enumeration": "7"
+   },
+   "solution": "GUERDON",
+   "annotationWithheld": {
+    "why": "'The reward that Nero dug for': the answer is an anagram of 'Nero dug' and 'The reward' defines it, but no word of the clue signals the anagram ('that' and 'for' only join)",
+    "clue": "The reward that Nero dug for",
+    "answer": "GUERDON"
    }
   },
   {
@@ -197,6 +642,33 @@
    "clue": {
     "text": "The opposite of 14 across",
     "enumeration": "5"
+   },
+   "solution": "ENTRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The opposite of 14 across",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The opposite of 14 across",
+       "at": 0,
+       "note": "14 across is a way out, so its opposite is a way in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One answer in the grid is the reverse of another.",
+     "walkthrough": "Solve 14 across first: this clue is only a pointer to its antonym.",
+     "definitionFit": "Going in, or the way in, is the contrary of going out."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -210,6 +682,41 @@
    "clue": {
     "text": "A name many are extremely keen on",
     "enumeration": "5"
+   },
+   "solution": "DAVID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A name",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "many",
+       "at": 7,
+       "gives": "D",
+       "note": "D is the Roman numeral for 500, which is a large number"
+      },
+      {
+       "words": "are extremely keen on",
+       "at": 12,
+       "gives": "AVID",
+       "note": "avid means very keen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One particular person or brand has a crowd of devoted fans.",
+     "walkthrough": "'Many' looks like a crowd of people, but it is a large Roman numeral.",
+     "definitionFit": "It is a man's first name, borne by the biblical king who killed Goliath."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "many"
+    }
    }
   },
   {
@@ -223,6 +730,45 @@
    "clue": {
     "text": "The coloured woman loses her head: that's one way out!",
     "enumeration": "6"
+   },
+   "solution": "EGRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one way out",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "loses her head",
+       "at": 19,
+       "note": "the head of a word is its first letter, so losing it means dropping that letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The coloured woman",
+       "at": 0,
+       "gives": "NEGRESS",
+       "note": "an old term for a black woman, now considered offensive"
+      },
+      {
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman panics, which is one means of escaping a situation.",
+     "walkthrough": "This is a 1959 clue: both its wording and the word it needs for the woman are now offensive. 'Loses her head' is about spelling, not panic.",
+     "definitionFit": "It is a formal word for an exit, or for the act of leaving."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
    }
   },
   {
@@ -236,6 +782,42 @@
    "clue": {
     "text": "A note to a girl that might have some spirit in it",
     "enumeration": "5"
+   },
+   "solution": "GLASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that might have some spirit in it",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A note",
+       "at": 0,
+       "gives": "G",
+       "note": "G is one of the notes of the musical scale, A to G"
+      },
+      {
+       "words": "a girl",
+       "at": 10,
+       "gives": "LASS",
+       "note": "lass is a Scottish and northern English word for a girl"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone writes a lively letter to a young woman.",
+     "walkthrough": "'Note' suggests a letter and 'spirit' suggests liveliness; one is musical and the other is whisky or gin.",
+     "definitionFit": "It is a drinking vessel, which could well hold whisky or gin."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spirit"
+    }
    }
   },
   {
@@ -249,6 +831,33 @@
    "clue": {
     "text": "How to gain 12 down",
     "enumeration": "5"
+   },
+   "solution": "ENTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How to gain 12 down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How to gain 12 down",
+       "at": 0,
+       "note": "12 down is a way in, so this is the verb for what you do to get in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice is offered on winning whatever another answer names.",
+     "walkthrough": "Solve 12 down first: this answer is the verb that goes with that noun.",
+     "definitionFit": "To go in is how a person gets admission."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -262,6 +871,41 @@
    "clue": {
     "text": "Material for a master epic from the victim of a sea-chase",
     "enumeration": "10"
+   },
+   "solution": "SPERMACETI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "from the victim of a sea-chase",
+      "at": 27,
+      "note": "the phrase names a substance by its source, a hunted whale"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Material for a",
+       "at": 0,
+       "note": "material is the raw stuff from which something else is made, so the letters are there to be reworked"
+      }
+     ],
+     "parts": [
+      {
+       "words": "master epic",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer finds the makings of a great tale in a hunted sailor's story.",
+     "walkthrough": "The surface hints at Moby-Dick. The victim is a whale, hunted for the wax in its head.",
+     "definitionFit": "It is a waxy substance taken from the head of a sperm whale, once hunted for it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Material"
+    }
    }
   },
   {
@@ -275,6 +919,31 @@
    "clue": {
     "text": "One might add it to the sum for the final amount",
     "enumeration": "5"
+   },
+   "solution": "TOTAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One might add it to the sum",
+      "at": 0,
+      "meaning": "a word often put after 'sum' in a common phrase for a whole amount"
+     },
+     {
+      "text": "the final amount",
+      "at": 32,
+      "meaning": "the figure reached when everything has been counted"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody adds one more figure to reach the end of a calculation.",
+     "walkthrough": "The adding is done with words, not numbers: this word can follow 'sum' in a stock phrase.",
+     "definitionFit": "It follows 'sum' in the stock phrase for a whole amount, and alone it is the figure at the foot of a bill."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "add"
+    }
    }
   },
   {
@@ -288,6 +957,42 @@
    "clue": {
     "text": "Mineral derived from animal",
     "enumeration": "3"
+   },
+   "solution": "ORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mineral",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "derived from",
+       "at": 8,
+       "note": "derived from means made out of, so the letters of one word are remade into another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "animal",
+       "at": 21,
+       "gives": "ROE",
+       "note": "a roe is a small deer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some rock or other substance has been obtained from a beast.",
+     "walkthrough": "The animal is a small deer, and its three letters have to be found before they can be rearranged.",
+     "definitionFit": "It is rock from which a metal can be extracted."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "derived"
+    }
    }
   },
   {
@@ -299,8 +1004,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "A hands noted stretch for the eight",
+    "text": "A hand's noted stretch for the eight",
     "enumeration": "6"
+   },
+   "solution": "OCTAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A hand's noted stretch for the eight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A hand's noted stretch for the eight",
+       "at": 0,
+       "note": "'noted' is about musical notes, and a pianist's hand spreads to cover eight of them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A member of a rowing crew has a famous reach of river to row.",
+     "walkthrough": "'The eight' and 'stretch' suggest a rowing crew on its river; 'noted' points to the piano, where a hand spans eight notes.",
+     "definitionFit": "It is the interval of eight notes, about as far as a pianist's hand comfortably reaches."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "noted"
+    }
    }
   },
   {
@@ -314,6 +1048,29 @@
    "clue": {
     "text": "The general effect to which all parts contribute",
     "enumeration": "8"
+   },
+   "solution": "ENSEMBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The general effect",
+      "at": 0,
+      "meaning": "the overall impression that something makes, as with a matching outfit"
+     },
+     {
+      "text": "to which all parts contribute",
+      "at": 19,
+      "meaning": "a group of musicians or actors performing together, each with a part"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Parts' can be the pieces of an outfit or the roles and musical lines of performers.",
+     "definitionFit": "It can mean the overall impression, as of an outfit, or a group of performers who each play a part."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "parts"
+    }
    }
   },
   {
@@ -327,6 +1084,35 @@
    "clue": {
     "text": "One can soundly judge from it that its producer is not completely tight!",
     "enumeration": "6"
+   },
+   "solution": "RATTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One can soundly judge from it that its producer is not completely tight!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One can soundly judge from it that its producer is not completely tight!",
+       "at": 0,
+       "note": "'soundly' means by means of sound, and 'tight' means firmly fixed, not drunk or mean"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is good evidence that a theatrical boss is not altogether drunk.",
+     "walkthrough": "'Tight' suggests drunk and 'soundly' suggests reliably; the evidence is a noise, and what makes it is a loose part.",
+     "definitionFit": "It is the noise that tells you some part of a car or a window has worked loose."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tight"
+    }
    }
   },
   {
@@ -338,8 +1124,31 @@
    },
    "length": 5,
    "clue": {
-    "text": "Not a place of 4 across, and perhaps full of water",
+    "text": "Not a place of 14 across, and perhaps full of water",
     "enumeration": "5"
+   },
+   "solution": "INLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a place of 14 across",
+      "at": 0,
+      "meaning": "14 across is a way out, so this is an opening where things come in"
+     },
+     {
+      "text": "perhaps full of water",
+      "at": 30,
+      "meaning": "a narrow arm of the sea or a creek"
+     }
+    ],
+    "explanation": {
+     "surface": "Somewhere other than the spot named by another answer may be flooded.",
+     "walkthrough": "Solve 14 across first: it means a way out, and this is where something comes in.",
+     "definitionFit": "One sense is an opening by which something comes in; the other is a creek or narrow arm of the sea."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -353,6 +1162,59 @@
    "clue": {
     "text": "The majority got up and ran in, under it of course",
     "enumeration": "7"
+   },
+   "solution": "TRANSOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "under it of course",
+      "at": 32,
+      "note": "the phrase describes the thing by where you pass when you go in at a door: beneath it"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 28,
+       "note": "in means inside, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "got up",
+         "at": 13,
+         "note": "in a down clue, getting up means the letters read upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The majority",
+         "at": 0,
+         "gives": "MOST",
+         "note": "the majority of something is most of it"
+        }
+       ]
+      },
+      {
+       "words": "ran",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Most of a crowd rose to their feet and hurried inside beneath something.",
+     "walkthrough": "The definition leans on the picture: whoever runs in at a door naturally goes beneath the crosspiece above it.",
+     "definitionFit": "It is the crossbar over a door, so anyone who goes in naturally passes beneath it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "got"
+    }
    }
   },
   {
@@ -366,6 +1228,36 @@
    "clue": {
     "text": "They may have had classic grace, but don't sound suitable for those TV \"breaks\"!",
     "enumeration": "6"
+   },
+   "solution": "DRYADS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They may have had classic grace",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "DRY ADS",
+     "parts": [
+      {
+       "words": "don't sound suitable for those TV \"breaks\"",
+       "at": 37,
+       "note": "the breaks on television are for commercials, and ones without any appeal or any drink would be poor choices"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain elegant people would be out of place in television commercials.",
+     "walkthrough": "Commercial television was only four years old in Britain in 1959, hence the quotation marks round 'breaks'.",
+     "definitionFit": "They are the tree nymphs of Greek myth, and so graceful figures from the classical world."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "breaks"
+    }
    }
   },
   {
@@ -379,6 +1271,51 @@
    "clue": {
     "text": "After cutting up a measure of herring. I'd become a bit offensive to the nose!",
     "enumeration": "6"
+   },
+   "solution": "RANCID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a bit offensive to the nose",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "cutting up",
+         "at": 6,
+         "note": "cutting something up leaves it in pieces, which can then lie in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a measure of herring",
+         "at": 17,
+         "gives": "CRAN",
+         "note": "a cran is an old Scottish and English measure of fresh herring, 37.5 gallons"
+        }
+       ]
+      },
+      {
+       "words": "I'd",
+       "at": 39
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who has been preparing fish now smells rather unpleasant.",
+     "walkthrough": "The cran, about 37 gallons of fresh fish, was the standard measure at British herring ports.",
+     "definitionFit": "Fat or butter that has gone off has this stale, sour smell."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "measure"
+    }
    }
   },
   {
@@ -392,6 +1329,67 @@
    "clue": {
     "text": "Reach at both ways in the finish",
     "enumeration": "6"
+   },
+   "solution": "ATTAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reach",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "the finish",
+       "at": 22,
+       "note": "the finish is the end, so this piece comes last"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "at",
+         "at": 6
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "both ways",
+           "at": 9,
+           "note": "both ways means forwards and then backwards, so a word is written once in each direction"
+          }
+         ],
+         "parts": [
+          {
+           "words": "at",
+           "at": 6,
+           "gives": "AT",
+           "note": "the same short word is used a second time"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "in",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A runner gets to the end of a race from either direction.",
+     "walkthrough": "'In the finish' reads as one phrase about a race, but it tells you where to put its own first word.",
+     "definitionFit": "To reach a goal is to achieve or arrive at it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "finish"
+    }
    }
   },
   {
@@ -405,6 +1403,59 @@
    "clue": {
     "text": "Basis for an address of a sort broken in spirit",
     "enumeration": "7"
+   },
+   "solution": "ROSTRUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Basis for an address",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 38,
+       "note": "in means inside, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "spirit",
+       "at": 41,
+       "gives": "RUM",
+       "note": "rum is a spirit distilled from sugar cane"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken",
+         "at": 31,
+         "note": "something broken is no longer in its proper order, so the letters are disarranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sort",
+         "at": 26
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in despair has only a rough place to call home.",
+     "walkthrough": "'Address' suggests where someone lives, and 'broken in spirit' a crushed person; the address is a speech and the spirit is a drink.",
+     "definitionFit": "It is the platform on which a public speaker stands to give a speech."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "address"
+    }
    }
   },
   {
@@ -418,6 +1469,60 @@
    "clue": {
     "text": "One may use a cat in any science of bodily structure",
     "enumeration": "7"
+   },
+   "solution": "ANATOMY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "science of bodily structure",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "One may use",
+       "at": 0,
+       "note": "this is an instruction to put the named pieces to work"
+      },
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in means inside, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "any",
+       "at": 21
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 12
+        },
+        {
+         "words": "cat",
+         "at": 14,
+         "gives": "TOM",
+         "note": "a tom is a male cat"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Students of the body could dissect a household pet in their lessons.",
+     "walkthrough": "The surface suggests dissection in a laboratory; 'any science' has to be split.",
+     "definitionFit": "It is the study of how the body is built, from bones to organs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "use"
+    }
    }
   },
   {
@@ -431,6 +1536,42 @@
    "clue": {
     "text": "The untrustworthy witness who upset the bar",
     "enumeration": "4"
+   },
+   "solution": "LIAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The untrustworthy witness",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "upset",
+       "at": 30,
+       "note": "upset can mean turned upside down, so in a down clue the letters read upwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the bar",
+       "at": 36,
+       "gives": "RAIL",
+       "note": "a rail is a horizontal bar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone giving dubious evidence in court annoyed the barristers.",
+     "walkthrough": "With a witness about, 'the bar' looks like the legal profession; it is only a length of wood or metal.",
+     "definitionFit": "A witness who does not tell the truth cannot be trusted."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bar"
+    }
    }
   },
   {
@@ -444,6 +1585,48 @@
    "clue": {
     "text": "An outdoor resort in which nothing is under cover",
     "enumeration": "4"
+   },
+   "solution": "LIDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An outdoor resort",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "is under",
+       "at": 35,
+       "note": "in a down clue, being under something means coming after it in the column"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cover",
+       "at": 44,
+       "gives": "LID",
+       "note": "a lid is the cover of a pot or box"
+      },
+      {
+       "words": "nothing",
+       "at": 27,
+       "gives": "O",
+       "note": "O looks like a zero, so it stands for nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "At this open-air holiday place there is no shelter at all.",
+     "walkthrough": "'Under cover' suggests shelter from the rain; split it. In Britain the answer is an open-air public swimming pool.",
+     "definitionFit": "It is an open-air swimming pool or bathing beach, named after the one in Venice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cover"
+    }
    }
   },
   {
@@ -457,6 +1640,35 @@
    "clue": {
     "text": "It could hardly be accomplished without putting oneself out!",
     "enumeration": "7"
+   },
+   "solution": "SUICIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It could hardly be accomplished without putting oneself out!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It could hardly be accomplished without putting oneself out!",
+       "at": 0,
+       "note": "putting oneself out usually means taking trouble, but to put out a flame is to end it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A difficult task would call for a good deal of personal trouble.",
+     "walkthrough": "'Putting oneself out' usually means going to some trouble; here it is taken literally, as one puts out a light.",
+     "definitionFit": "It is the act of ending one's own life, as a flame is extinguished."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "putting"
+    }
    }
   },
   {
@@ -470,6 +1682,74 @@
    "clue": {
     "text": "The second letter is returned in worthless wrapping, quite plainly to be seen",
     "enumeration": "7"
+   },
+   "solution": "VISIBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "quite plainly to be seen",
+      "at": 53
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 30,
+       "note": "in means inside, so one piece is placed within another"
+      },
+      {
+       "text": "wrapping",
+       "at": 43,
+       "note": "wrapping goes round the outside, so one piece encloses the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "worthless",
+       "at": 33,
+       "gives": "VILE",
+       "note": "vile has an old sense of worthless or of little value"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returned",
+         "at": 21,
+         "note": "returned means sent back, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "The second letter",
+           "at": 0,
+           "gives": "B",
+           "note": "B is the second letter of the alphabet"
+          },
+          {
+           "words": "is",
+           "at": 18
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of mail comes back in cheap paper, in full view.",
+     "walkthrough": "'Letter' and 'wrapping' suggest the post, but the letter is one of the alphabet.",
+     "definitionFit": "Something in plain view can be noticed by the eye."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "letter"
+    }
    }
   },
   {
@@ -483,6 +1763,35 @@
    "clue": {
     "text": "A Nobel Prize winner whose discoveries were of signal and far-reaching importance",
     "enumeration": "7"
+   },
+   "solution": "MARCONI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A Nobel Prize winner whose discoveries were of signal and far-reaching importance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A Nobel Prize winner whose discoveries were of signal and far-reaching importance",
+       "at": 0,
+       "note": "signal can mean notable, but it is also a radio message, and far-reaching can be literal distance"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A great scientist made remarkable findings with wide effects.",
+     "walkthrough": "'Signal' and 'far-reaching' seem to be plain praise, but both are literal: radio messages sent over long distances.",
+     "definitionFit": "He was the Italian pioneer of long-distance radio, who shared the 1909 physics prize."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "signal"
+    }
    }
   }
  ]
