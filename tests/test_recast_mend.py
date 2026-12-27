@@ -31,5 +31,16 @@ check("a mistyped hidden anagram fodder", "ana(hid([garlic salt or onions]CSALTO
       "Medicine, garlic salt or onions?", "CASTOROIL", "ana(hid([garlic salt or onions]ICSALTORO))")
 check("an indicator that is really fodder", "hid<In><held>([Elgar is])", "In Elgar is held to be showy",
       "GARISH", "hid<In>([Elgar is held])")
+check("an anagram's clue word cut short", "ana<Burst>([tyre] + [tim])", "Burst tyre \u2014 time to show nerve",
+      "TEMERITY", "ana<Burst>([tyre] + [time])")
+check("an article that stands outside the anagram", "ins<in>([the river]TRENT, ana<adrift>([a mate]))",
+      "Way of dealing with a mate adrift in the river", "TREATMENT",
+      "ins<in>([the river]TRENT, ana<adrift>([a mate]MATE))")
+check("two pieces that go into a container apart",
+      "ins<encompassing>(ana<laid out>([in reserve]), [Queen]ER +<and> [Church]C)",
+      "Apology no longer in reserve, but laid out, encompassing Queen and Church", "SIRREVERENCE",
+      "ins<and>(ins<encompassing>(ana<laid out>([in reserve]), [Queen]ER), [Church]C)")
+check("a fodder a letter short with no cut word stays refused", "ana<Burst>([tyre] + [tim])", "Burst tyre, Tim shows nerve",
+      "TEMERITY", None)
 
 raise SystemExit(1 if fails else 0)
