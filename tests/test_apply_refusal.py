@@ -141,6 +141,18 @@ for text, d, ans in (("Effect loners achieve to make blossoming possible", "blos
         sp(text), {"15-across": d}, answers={"15-across": ans}))
     check(f"a word that is no anagram is still refused: {ans}", "sits in the middle" in "".join(
         apply_solution.check_definitions(sp(text), {"15-across": d}, answers={"15-across": ans[:-1] + "Z"})))
+# tls-117 RHONE: five letters pass only as one whole word's anagram with an indicator on the other side.
+rhone = "Horne-initially a French runner, and anagrammatically too"
+for what, text, ans, passes in (
+        ("one word's anagram and its indicator", rhone, "RHONE", True),
+        ("the word itself is no anagram of itself", rhone, "HORNE", False),
+        ("another word that fits the light", rhone, "RHINE", False),
+        ("no indicator", "Horne-initially a French runner, and what else", "RHONE", False),
+        ("letters from two words", "Her on a French runner, and anagrammatically too", "RHONE", False),
+        ("letters inside a longer word", "Hornets see a French runner, and anagrammatically too", "RHONE", False),
+        ("four letters", "Mail for a French runner, and anagrammatically too", "LIMA", False)):
+    said = "".join(apply_solution.check_definitions(sp(text), {"15-across": "French runner"}, answers={"15-across": ans}))
+    check(f"a five-letter anagram beside a mid-clue definition: {what}", ("sits in the middle" in said) != passes)
 see = {**hw, "entries": [{**hw["entries"][0], "clue": {"text": "See 5"}}]}
 check("a See clue needs none", not apply_solution.check_definitions(see, {}))
 

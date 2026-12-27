@@ -627,10 +627,25 @@ def _anagram_in(answer, text):
     return False
 
 
+def _short_anagram(answer, letters, said):
+    """Whether one whole word of `letters` is an anagram of the five-letter `answer`, and not the answer itself, and
+    `said` holds a known anagram indicator: letters that few come by chance, so both must be there ("Horne-initially
+    a French runner, and anagrammatically too" = RHONE)."""
+    want = answer.lower()
+    if len(want) != 5 or not any(w != want and sorted(w) == sorted(want)
+                                 for w in re.findall(r"[a-z]+", re.sub(r"[a-z]+'[a-z]*|'[a-z]+", " ", letters))):
+        return False
+    import lesson_checks  # lazy: few clues get here
+    words, known = re.findall(r"[A-Z]+", said.upper()), lesson_checks._anagram_indicators() or ()
+    return any(" ".join(words[i:j]) in known for i in range(len(words)) for j in range(i + 1, len(words) + 1))
+
+
 def _anagram_beside(answer, before, after):
-    """As _hidden_beside, for an anagram's letters ("Una and Cliff in imaginative dance" = FANCIFUL)."""
+    """As _hidden_beside, for an anagram's letters ("Una and Cliff in imaginative dance" = FANCIFUL); five letters
+    ask more (_short_anagram)."""
     few = lambda s: len(re.findall(r"[a-z]+", s.replace("'", ""))) <= MAX_LINK
-    return (few(after) and _anagram_in(answer, before)) or (few(before) and _anagram_in(answer, after))
+    return any(few(said) and (_anagram_in(answer, letters) or _short_anagram(answer, letters, said))
+               for letters, said in ((before, after), (after, before)))
 
 
 def _at_an_end(text, d, spots, answer):
