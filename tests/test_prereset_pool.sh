@@ -70,7 +70,7 @@ FILL_RETRY_SECS=1800
 ROUND_LAUNCHED=0           # pool_launch counts into it; the script sets it at top level
 NAP_SAID=0 SHAPE_SWEPT=0 BURN_ROUND=1 annotate_stopped=0   # the script sets these at top level; run_pool and REEXEC_VARS read them
 ledger_tick() { :; }        # the sync's cost-ledger tick; run_pool calls it
-for fn in pool_what bag_rule pool_live pool_mark pool_launch pool_reap pool_drain pool_interval_start pool_checkpoint run_pool \
+for fn in queue_save pool_what bag_rule pool_live pool_mark pool_launch pool_reap pool_drain pool_interval_start pool_checkpoint run_pool \
           pool_replan pool_plan_key pool_plan_due pool_plan_mismatch pool_kill_tree pool_topup pool_topup_room weekly_read pool_finished pool_lane_free pool_adopted_done pool_nothing_due \
           pool_cold_held pool_cold_forget pool_held_tick pool_checks_of pool_path pool_refused pool_refuse \
           pool_session pool_over pool_rc pool_turn_limited pool_land pool_land_job pool_landed pool_sync_due commit_puzzle \
@@ -978,7 +978,7 @@ POOL_PSI_FILE=/dev/null
 pool_ask_looks() { :; }     # the second look's calls are tested above
 pool_held_tick() { :; }     # the held ids' drop is tested above
 tools/low_cpu.sh() { "$@"; }   # the python3 stub below, not a niced real one
-for fn in pool_what bag_rule pool_live pool_mark pool_launch pool_reap pool_adopted_done pool_nothing_due pool_cold_held pool_cold_forget pool_checks_of pool_path pool_refused pool_refuse pool_interval_start \
+for fn in queue_save pool_what bag_rule pool_live pool_mark pool_launch pool_reap pool_adopted_done pool_nothing_due pool_cold_held pool_cold_forget pool_checks_of pool_path pool_refused pool_refuse pool_interval_start \
           pool_session pool_over pool_rc pool_turn_limited pool_finished pool_lane_free pool_land pool_land_job pool_landed pool_sync_due \
           set_width pool_say_closed hand_next pool_room pool_waits \
           pool_checkpoint run_pool resumed_first shell_sum reexec_self reexec_load pool_plan_key pool_plan_due pool_topup pool_topup_room weekly_read reload_due pool_apply_fill \

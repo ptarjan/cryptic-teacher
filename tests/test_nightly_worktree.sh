@@ -393,5 +393,40 @@ check "and is on origin/master, clean" \
   "$(git -C "$sp" rev-parse HEAD) $(git -C "$sp" status --porcelain --untracked-files=no | wc -l | tr -d ' ')" "$(git -C "$tmp/origin.git" rev-parse master) 0"
 check "and leaves puzzles/ out of the tree" "$([ -e "$sp/puzzles" ] && echo yes || echo no)" no
 
+# 9. A tree whose making, or whose git, was killed: no index, an index git cannot read, the dead git's
+#    lock. Each is mended or made again, and the job runs; a commit origin/master lacks is never dropped for it.
+again() { ALERT_ENV_FILE=/nonexistent CT_LOCK_MIN_AGE_SECS=0 CT_WORKTREE_ROOT="$tmp/trees" bash "$tmp/main/tools/sparsetask.sh" 2>&1; }
+state() { echo "$(git -C "$sp" rev-parse HEAD) $(git -C "$sp" status --porcelain --untracked-files=no | wc -l | tr -d ' ')"; }
+index="$(git -C "$sp" rev-parse --path-format=absolute --git-path index)"
+want="$(git -C "$tmp/origin.git" rev-parse master) 0"
+
+rm -f "$index" "$sp/tools/alert.sh"; : >"$index.lock"; touch -d '10 minutes ago' "$index.lock"
+out="$(again)"
+check "a half-made tree, no index and a dead lock, runs" "$(echo "$out" | grep -c '^RAN IN ')" 1
+check "and is whole again" "$(state)" "$want"
+check "and still leaves puzzles/ out" "$([ -e "$sp/puzzles" ] && echo yes || echo no)" no
+
+echo "not an index" >"$index"
+out="$(again)"
+check "a tree whose index cannot be read runs" "$(echo "$out" | grep -c '^RAN IN ')" 1
+check "and is whole again" "$(state)" "$want"
+
+rm -f "$index"; mkdir "$index.lock"   # no checkout can work in this tree at all
+out="$(again)"
+check "a tree that cannot be checked out is made again" \
+  "$(echo "$out" | grep -c '^RAN IN ') $(echo "$out" | grep -c 'making .* again$')" "1 1"
+check "and is whole" "$(state)" "$want"
+check "and what it was is kept beside it" "$(compgen -G "$sp.broken-*" | wc -l | tr -d ' ')" 1
+
+index="$(git -C "$sp" rev-parse --path-format=absolute --git-path index)"
+echo unpushed >"$sp/tools/unpushed.txt"
+git -C "$sp" add tools/unpushed.txt
+git -C "$sp" commit -q -m "unpushed work"
+own="$(git -C "$sp" rev-parse HEAD)"
+rm -f "$index"; mkdir "$index.lock"
+out="$(again)"
+check "one with a commit origin/master lacks is left, and does not run" \
+  "$(echo "$out" | grep -c '^RAN IN ') $(echo "$out" | grep -c 'no worktree for') $(git -C "$sp" rev-parse HEAD)" "0 1 $own"
+
 [ "$fails" = 0 ] && echo "NIGHTLY WORKTREE PASSED" || echo "$fails check(s) failed"
 exit $((fails > 0))

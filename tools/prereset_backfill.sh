@@ -595,6 +595,33 @@ requeued=" "
 # the front of queue[at..], and keep them there through the re-plan: their
 # conversations are already paid for.
 resumed=" "
+# The Annotate queue as last ordered, the runs in flight at its head, kept beside the run records so a start
+# after a restart begins puzzles at once: the index and the backlog together take 5 to 15 minutes on a busy
+# machine, all of it with nothing running.
+queue_save() {
+  [ "$DRY_RUN" != 1 ] && [ "$WAVE_WHAT" = Annotate ] || return 0
+  printf '%s\n' ${POOL_RUNS[@]+"${POOL_RUNS[@]}"} "${queue[@]:$at}" | awk 'NF && !seen[$0]++' >"$RUNS/.queue.new" &&
+    mv -f "$RUNS/.queue.new" "$RUNS/.queue"
+}
+# Takes that queue, less what has failed on its inputs since; 1 when there is none to take (older than
+# QUEUE_WARM_MIN, or its index over a day old). Safe unread: every launch asks again whether its puzzle is held,
+# done or refused (pool_launch), and the first re-plan, beside the first runs, reads the backlog with every file
+# written since the index (prereset_plan.fresh_rows) and re-orders the lot.
+queue_warm() {
+  local id blocked=" " a b
+  [ "$DRY_RUN" != 1 ] && [ -s "$RUNS/.queue" ] && [ -s puzzles/index.json ] || return 1
+  [ -n "$(find "$RUNS/.queue" -mmin "-${QUEUE_WARM_MIN:-180}")" ] &&
+    [ -n "$(find puzzles/index.json -mmin -1440)" ] || return 1
+  { read -r a; read -r b; } < <(python3 tools/failed_inputs.py skipped annotate solve)
+  blocked=" $a $b "
+  queue=() at=0
+  while read -r id; do
+    case "$blocked" in *" $id "*) ;; *) queue+=("$id") ;; esac
+  done <"$RUNS/.queue"
+  [ ${#queue[@]} -gt 0 ] || return 1
+  POOL_WARM=1
+}
+
 resumed_first() {
   local id first=() rest=()
   for id in "${queue[@]:$at}"; do
@@ -1875,6 +1902,12 @@ pool_interval_start() {
   # minutes on a loaded machine, so it runs at most once per POOL_SYNC_SECS,
   # not at every checkpoint, and bounded, the pool kept topped up meanwhile
   # (pool_replan).
+  # A queue kept from before a restart (queue_warm): the width now, so its first puzzles start beside the
+  # re-plan, and that re-plan reads the backlog, which this start has not.
+  if [ "${POOL_WARM:-0}" = 1 ]; then
+    POOL_WARM=0 POOL_PLANNED=1
+    set_width
+  fi
   if [ "$POOL_REORDER" = 1 ] && [ "$at" -lt "${#queue[@]}" ] &&
      { [ $(( ${EPOCHREALTIME/[.,]/} - POOL_REPLANNED_US )) -ge $(( POOL_SYNC_SECS * 1000000 )) ] ||
        { [ "$POOL_REPLAN_DUE" = 1 ] &&
@@ -2216,6 +2249,7 @@ run_pool() {
     resumed_first
     pool_interval_start
   fi
+  queue_save
   while :; do
     log_pipe_check
     if [ "$stop" = 0 ] && past_deadline; then
@@ -2249,6 +2283,7 @@ run_pool() {
         sync_wave
         POOL_SYNCED_US=${EPOCHREALTIME/[.,]/}
         ledger_tick
+        queue_save
       fi
       [ "$RELOAD_ASKED" = 1 ] && reload_burn
       # A sync that brought new shell code.
@@ -2960,6 +2995,10 @@ reload_watch
 # The start's alone: a re-exec has runs in flight reading the index, and its
 # queue already.
 if [ -z "$REEXEC_STATE" ]; then
+if queue_warm; then
+  work_read
+  echo "restarted: ${#queue[@]} puzzles kept from the last order; the backlog is read beside the first runs"
+else
 # Incremental: only the files changed since the index was written (a full
 # reindex when it is missing). The final one below starts from the deploy's.
 echo "pre-wave: bringing the index up to date ($(date '+%H:%M'))"
@@ -2976,6 +3015,7 @@ fi
 # annotates it (pool_launch): its clues are all a puzzle has to come with. A puzzle
 # held as its clues alone is queued too; its solve files its grid.
 read_annotate_backlog
+fi
 fi
 
 # Not "Guardian crossword": the queue spans every series. The puzzle file

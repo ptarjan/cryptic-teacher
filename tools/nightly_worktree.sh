@@ -399,7 +399,7 @@ if [ "${CT_IN_WORKTREE:-0}" != 1 ] && [ "${CT_NO_WORKTREE:-0}" != 1 ]; then
       python3 "$_ct_main/tools/footprint.py" on &&
       python3 "$_ct_main/tools/link_tree.py" "$1" "$_ct_main" "$_ct_tree" 9>&-
   }
-  if [ ! -d "$_ct_tree/.git" ] && [ ! -f "$_ct_tree/.git" ]; then
+  _ct_make_tree() {
     # Quiet: the first run checks out 45k files and the progress meter writes a
     # line per percent into a log somebody has to read a failure out of.
     # A sparse job (CT_SPARSE set) is made without a checkout and narrowed below,
@@ -417,7 +417,8 @@ if [ "${CT_IN_WORKTREE:-0}" != 1 ] && [ "${CT_NO_WORKTREE:-0}" != 1 ]; then
       echo "WORKTREE: cannot create $_ct_tree" >&2
       _ct_tree=""
     }
-  fi
+  }
+  if [ ! -d "$_ct_tree/.git" ] && [ ! -f "$_ct_tree/.git" ]; then _ct_make_tree; fi
 
   # A tree added and never checked out (its start was killed) is still to be filled.
   if [ -n "$_ct_tree" ] && [ -z "${CT_SPARSE:-}" ] &&
@@ -438,7 +439,7 @@ if [ "${CT_IN_WORKTREE:-0}" != 1 ] && [ "${CT_NO_WORKTREE:-0}" != 1 ]; then
   # main checkout and the other trees are not narrowed.
   # Puzzles and the raw fetch caches are untracked or live in puzzles/, and a
   # sparse set never deletes an untracked file: nothing fetched is lost.
-  if [ -n "$_ct_tree" ]; then
+  _ct_narrow() {
     if [ -n "${CT_SPARSE:-}" ]; then
       # .claude is in the cone: it holds a tracked file, so the share link made
       # below for a tree without it read as that file deleted, and no sparse
@@ -450,11 +451,51 @@ if [ "${CT_IN_WORKTREE:-0}" != 1 ] && [ "${CT_NO_WORKTREE:-0}" != 1 ]; then
     elif [ "$(git -C "$_ct_tree" config --worktree --get core.sparseCheckout 2>/dev/null)" = true ]; then
       git -C "$_ct_tree" sparse-checkout disable >/dev/null 2>&1 || true
     fi
+  }
+  # The index file of the tree, and whether git can read it. A job killed while its tree was being made
+  # leaves none, and one killed while git wrote it, or a disk that lost it, leaves one git refuses.
+  _ct_index() { git -C "$_ct_tree" rev-parse --path-format=absolute --git-path index; }
+  _ct_index_reads() { [ -e "$(_ct_index)" ] && git --no-optional-locks -C "$_ct_tree" ls-files --cached -- .gitattributes >/dev/null 2>&1; }
+  # The tree given up on and made afresh: only when its HEAD holds no commit origin/master lacks. A tree
+  # its job removes anyway goes; any other is moved aside, for what it holds untracked.
+  _ct_remake_tree() {
+    local lacks aside
+    lacks="$(git -C "$_ct_tree" cherry origin/master HEAD 2>/dev/null)" && [ -z "$lacks" ] || return 1
+    if [ "${CT_REMOVE_TREE:-0}" = 1 ]; then
+      rm -rf "$_ct_tree"
+    else
+      aside="$_ct_tree.broken-$(date +%Y%m%d-%H%M%S)"
+      mv "$_ct_tree" "$aside" || return 1
+      echo "WORKTREE: $_ct_tree could not be checked out; moved aside to $aside" >&2
+    fi
+    git -C "$_ct_main" worktree prune >/dev/null 2>&1
+    echo "WORKTREE: making $_ct_tree again" >&2
+    _ct_make_tree
+    [ -n "$_ct_tree" ] && _ct_narrow && { [ -e "$(_ct_index)" ] || git -C "$_ct_tree" reset -q --hard; }
+  }
+  if [ -n "$_ct_tree" ]; then
+    if ! _ct_index_reads; then
+      # The killed git's lock with it, which would fail every step below.
+      . "$_ct_main/tools/index_lock.sh"
+      _ct_lock="$(_ct_index).lock"
+      if index_lock_stale "$_ct_lock" "$_ct_tree"; then
+        echo "WORKTREE: clearing the index.lock of a killed git in $_ct_tree" >&2
+        rm -f "$_ct_lock"
+      fi
+      # An index git cannot read is made again from HEAD, the files left as they are, so a dropped run's
+      # edits still show as edits to what sets them aside and salvages them below.
+      if [ -e "$(_ct_index)" ]; then
+        echo "WORKTREE: the index of $_ct_tree cannot be read; making it again from HEAD" >&2
+        mv -f "$(_ct_index)" "$(_ct_index).unreadable"
+        git -C "$_ct_tree" reset -q --mixed || rm -f "$(_ct_index)"
+      fi
+    fi
+    _ct_narrow
     # A tree just added with --no-checkout has no index, and git then reads every
     # file of HEAD as staged for deletion: the salvage below would commit a "Drop"
     # for each puzzle, and the next run push them. It has nothing to salvage.
     if [ ! -e "$(git -C "$_ct_tree" rev-parse --path-format=absolute --git-path index)" ]; then
-      git -C "$_ct_tree" reset -q --hard || {
+      git -C "$_ct_tree" reset -q --hard || _ct_remake_tree || {
         echo "WORKTREE: cannot check out $_ct_tree" >&2
         _ct_tree=""
       }

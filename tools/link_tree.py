@@ -289,6 +289,9 @@ def refresh(main, tree, now=None):
     with main_still(main, 0) as held:
         if not held:
             return 0   # the next run's
+        # Before the work, not after: it takes minutes on a busy disk, a job killed in it would do it over at
+        # every start, and what is left unshared costs only space until the next day's.
+        stamp.touch()
         theirs = settled(main)
         for name, entry in tracked(tree).items():
             mode, blob, *seen = theirs.get(name, (None, None))
@@ -320,7 +323,6 @@ def refresh(main, tree, now=None):
             git(tree, "checkout-index", "-f", "-u", "-z", "--stdin", data=b"".join(os.fsencode(n) + b"\0" for n in sorted(wrong)))
             print(f"link_tree: {len(wrong)} puzzle(s) were not what the main checkout's index said; written out", file=sys.stderr)
         done = [n for n in done if n not in wrong]
-    stamp.touch()
     return len(done)
 
 

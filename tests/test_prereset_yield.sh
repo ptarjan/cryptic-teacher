@@ -55,6 +55,7 @@ check "the meter is not read again within POOL_YIELD_SECS" "no 0" "$r $reads"
 
 # The wiring: run_pool stops and holds when it yields; the callers keep that out of burn_stopped;
 # the main loop clears annotate_stopped, and the round counts as busy.
+queue_save() { :; }   # tests/test_burn_warm_start.sh has it
 run_pool_text="$(sed -n '/^run_pool() {/,/^}/p' "$SCRIPT")"
 check "run_pool yields only after Annotate stopped" 1 \
   "$(grep -c 'annotate_stopped:-0}" = 1 \] && pool_yield_due' <<<"$run_pool_text")"
