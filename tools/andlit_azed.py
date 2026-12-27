@@ -1007,7 +1007,8 @@ def renumbered(pid, lines, lights):
         if was is not None:
             out[way][lines[way].index(was)] = belongs
         elif belongs in (None, f"{n} {POINTER}"):
-            if any((m := opened(t)) and m[0] == int(n) for t in lines.get(way, [])):
+            moved = {row[0] for other, row in rows.items() if other.endswith(way)}      # printed here, another light's
+            if any((m := opened(t)) and m[0] == int(n) and t not in moved for t in lines.get(way, [])):
                 return None, {}     # the copy prints a clue for it
             wordless[light] = {"missing": True} if belongs is None else {"text": POINTER}
     for eid, (was, belongs, _why) in rows.items():
