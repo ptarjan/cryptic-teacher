@@ -498,6 +498,18 @@ assert gf.urgent_rows() == [("INDA", D(1995, 1, 3))], gf.urgent_rows()
 assert gf.plan(set(), 0, {"TGRH"})[0] == ("INDA", D(1995, 1, 3), None), gf.plan(set(), 0, {"TGRH"})
 assert ("INDA", D(1995, 1, 2), None) not in gf.plan(set(), 0, {"TGRH"})
 assert [r[1] for r in gf.plan(set(), 0)[:2]] == [D(1995, 1, 3), D(1995, 1, 2)], "an urgent date goes before the asked ones"
+# A Prize Crossword asked for waits behind the papers' own rows (nothing reads it yet), unless marked urgent.
+gale_inbox.prize_wanted, gale_inbox.sunday_wanted = (lambda: [D(1997, 3, 9)]), (lambda prod: [D(1998, 3, 1)] if prod == "TGRH" else [])
+for mark, first in (("", "TGRH"), ("!", "INDA")):
+    gf.REQUESTS.write_text(f"{mark}INDA/inda-prize/1997-03-09\n")
+    assert [r[0] for r in gf.plan(set(), 0, {"INDA", "TGRH"})][0] == first, (mark, gf.plan(set(), 0, {"INDA", "TGRH"}))
+# A repeat lookup is ranked by its own kind and weekday: the Beelzebub's Sundays keep their place, the Independent's
+# weekdays and the Mephisto do not.
+gf.REQUESTS.write_text("INDA/1995-01-02 INDA/1995-01-01 !STHA/1995-01-08\n")
+docs.update({f"INDA/1995-01-0{n}": {"why": gale_docs.NO_CROSSWORD, "matcher": 1} for n in (1, 2)})
+assert [r[1] for r in gf.plan(set(), 0, {"INDA"})] == [D(1995, 1, 8), D(1995, 1, 1), D(1997, 3, 9), D(1995, 1, 2)], gf.plan(set(), 0, {"INDA"})
+del docs["INDA/1995-01-01"], docs["INDA/1995-01-02"]
+gale_inbox.prize_wanted, gale_inbox.sunday_wanted = (lambda: []), (lambda prod: [])
 gf.REQUESTS = Path("/nonexistent/requests.txt")
 # The Sunday papers' rows are not gated by the Times' backlog: they follow its
 # rows at once, whatever their number.

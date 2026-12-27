@@ -509,8 +509,11 @@ SKIP = int(os.environ.get("GALE_FETCH_SKIP", "0"))
 
 #: Product: the share of repeat lookups (dates whose contents an older lookup found no crossword in) that find one,
 #: on sample dates spread over the years (2026-12-26): the Telegraph 41 of 41 (its Sundays 4 of 6), the FT 6 of 6, the
-#: Sunday Times 6 of 6, the Independent 1 of 6, the Listener 1 of 5. A product not here: none known.
-RELOOK_FINDS = {"TGRH": 1, "FTHA": 1, "STHA": 1, "INDA": 0.2, "LSNR": 0.2}
+#: Sunday Times 6 of 6, the Independent 1 of 6 (its Sundays, "INDA Sunday", 5 of 6), the Listener 1 of 5; a kind's
+#: rows by PROD/kind, the Listener in the Times 5 of 5 and the Mephisto 0 of 6. The Prize Crossword's older finder knew
+#: fewer titles, so its misses keep their place. One not here: none known.
+RELOOK_FINDS = {"TGRH": 1, "FTHA": 1, "STHA": 1, "INDA": 0.2, "INDA Sunday": 1, "LSNR": 0.2, "TTDA/listener": 1,
+                "INDA/inda-prize": 1}
 
 
 def plan(got, skip=SKIP, only=None):
@@ -533,10 +536,15 @@ def plan(got, skip=SKIP, only=None):
         """Whether row `r` only asks again for a crossword an older lookup did not find."""
         return r[2] is None and "why" in (docs.get(key(r[0], r[1], *r[3:])) or ())
 
+    def finds(r):
+        if len(r) > 5 and r[5]:
+            return RELOOK_FINDS.get(f"{r[0]}/{r[5]}", 0)
+        return r[1].weekday() == 6 and RELOOK_FINDS.get(f"{r[0]} Sunday") or RELOOK_FINDS.get(r[0], 0)
+
     def last(r):
         """How far back a repeat lookup goes: by the share of them that find nothing (RELOOK_FINDS). 0: in its place."""
         kind = r[5] if len(r) > 5 else None
-        return 0 if (r[0], r[1], *([kind] if kind else [])) in urgent or not relook(r) else 1 - RELOOK_FINDS.get(r[0], 0)
+        return 0 if (r[0], r[1], *([kind] if kind else [])) in urgent or not relook(r) else 1 - finds(r)
 
     def few():
         return sum(not last(r) for r in out) < REPLAN
@@ -554,10 +562,9 @@ def plan(got, skip=SKIP, only=None):
     urgent = set(urgent_rows())
     for row in sorted(requested_rows(), key=lambda r: r not in urgent):  # the urgent first, else in file order
         prod, day, *kind = row
+        if kind == [gale_docs.INDA_PRIZE_KIND] and row not in urgent:
+            continue  # taken in its own place below
         (out.extend if row in urgent else take)(want(prod, day, docs, got, kind=kind[0] if kind else None))
-    # The Independent on Sunday's Prize Crossword, which no page of the Beelzebub's holds.
-    for day in gale_inbox.prize_wanted():
-        take(want("INDA", day, docs, got, kind=gale_docs.INDA_PRIZE_KIND))
     # The editions that print the answers to puzzles we hold unanswered (gale_solutions), whether or not
     # that date's own puzzle is filed: ahead of every generic backlog, so a solution is never waiting on one.
     take(solution_rows(got, docs))
@@ -589,6 +596,10 @@ def plan(got, skip=SKIP, only=None):
     for prod in gale_inbox.PUZZLE_TITLE:
         for day in gale_inbox.misfiled(prod):
             take(want(prod, day, docs, got))
+    # The Independent on Sunday's Prize Crossword, which no page of the Beelzebub's holds: behind the papers a reader
+    # reads now, until one reads it too (2026-12-26).
+    for day in gale_inbox.prize_wanted():
+        take(want("INDA", day, docs, got, kind=gale_docs.INDA_PRIZE_KIND))
     if few():
         import gale_listener
         for day, number, report in gale_listener.wanted():
