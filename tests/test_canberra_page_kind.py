@@ -75,6 +75,19 @@ check("an alphabetical jigsaw is a cryptic, though it has no lists",
       ftp.kind(page("English cryptic 855\nBy ARAUCARIA\nA is for anything (5).\nB, for to cleanse (4,5).\n"
                     "C, circle tools (8-9).\nD, brings a jockey (5).\nSolution tomorrow\n"), "") == "cryptic")
 
+whole("the cryptic's ACROSS lost over a Quick that has one",
+      page("Cryptic 704C1\n", ACROSS, "DOWN\n", DOWN, "Solution tomorrow\nQuick 704Q\nACROSS 1 Loll (6)\n", OTHER,
+           "DOWN\n", OTHER))
+
+split = page("CRYPTIC 390C\nACROSS\n", ACROSS, "DOWN\n", DOWN, "QUICK 390Q\nACROSS\n", OTHER,
+             "DOWN\n2 Nose (5) 3 Fat (4)\n4 Move (6) 6 Tall (7) 7 Cow (10)\n",
+             "6 Fight for it (8).\n7 Hostile people (5).\n8 They hold letters (6).\n",
+             "Solution tomorrow.\nYesterday's solution\n8 Renew (10)\n")
+down = ftp.sections(ftp.chosen(split))["down"]
+check("the cryptic's DOWN that runs on after the Quick is joined to it",
+      down.startswith("1 Heathen") and down.endswith("8 They hold letters (6).") and "Nose" not in down
+      and "Renew" not in down)
+
 for name, ocr, title, want in (
     ("an Australian title over a note that speaks of cryptics",
      page("Australian cryptic 510\nSupplies of the English cryptics are late.\nACROSS\n", ACROSS, "DOWN\n", DOWN), "",

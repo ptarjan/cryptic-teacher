@@ -561,6 +561,50 @@ def across_at(lines):
     return len(lines)
 
 
+#: Where a clue starts: a number opening a line or following a count, before a capital.
+CLUE_START = re.compile(r"(?:^\s*|(?<=\))\s*|(?<=\)\.)\s*)(\d{1,2})[.,]?\s+(?=[A-Z\"'])")
+#: A line that ends a puzzle's lists: its solution's pointer or grid.
+LISTS_END = re.compile(r"\s*[(.]*\s*(?:solution|yesterday|today's solution)", re.IGNORECASE)
+
+
+def down_list(lines):
+    """`lines` after their DOWN heading, up to the line that ends the lists; [] with no DOWN heading."""
+    for i, line in enumerate(lines):
+        if (m := HEADING_RE.match(line)) and clue_text.direction(m.group(2)) == "down":
+            rest = [line[m.end():]] + lines[i + 1:]
+            return rest[:next((k for k, x in enumerate(rest) if k and LISTS_END.match(x)), len(rest))]
+    return []
+
+
+def clue_starts(lines):
+    """[(line, column, number)] of each clue that starts in `lines`."""
+    return [(i, m.start(1), int(m.group(1))) for i, line in enumerate(lines) for m in CLUE_START.finditer(line)]
+
+
+def carried_on(own, after):
+    """`own` puzzle's lines with the rest of its DOWN list, which the columns set after the next puzzle's lists
+    (`after`): the run there that starts again above `own`'s last number, on numbers the next puzzle's list has
+    used already. `own` unchanged when `after` holds no such run."""
+    mine = down_list(own)
+    best = []  # the longest rising run of its numbers
+    for _, _, n in clue_starts(mine):
+        run = max((r for r in best if r[-1] < n), key=len, default=[]) + [n]
+        best = [r for r in best if len(r) != len(run) or r[-1] <= n] + [run]
+    if not best:
+        return own
+    last = max(best, key=len)[-1]
+    theirs = down_list(after)
+    starts = clue_starts(theirs)
+    for p in range(1, len(starts)):
+        i, col, n = starts[p]
+        tail = [m for _, _, m in starts[p:]]
+        if (last < n <= starts[p - 1][2] and rising([{m} for m in tail]) >= HEADLESS_RUN
+                and {m for _, _, m in starts[:p]} & set(tail)):
+            at = next((k for k, x in enumerate(own) if x == mine[-1]), len(own) - 1) + 1 if len(mine) > 1 else len(own)
+            return own[:at] + [theirs[i][col:]] + theirs[i + 1:] + own[at:]
+    return own
+
+
 def puzzles(ocr, title=""):
     """The puzzles printed on a page, [(what its heading says, whether it has both clue lists, its text)]: one from
     each ACROSS heading that opens lists of its own, headed by the lines over it, its text the page's date line, its
@@ -579,6 +623,11 @@ def puzzles(ocr, title=""):
             if not down and sum(bool(LEAD.match(x)) for x in between) < HEADLESS_RUN:
                 continue
         opens.append(i)
+    # A DOWN over the first ACROSS heading is an earlier puzzle's, one whose own ACROSS the OCR lost.
+    if opens and any((m := HEADING_RE.match(x)) and clue_text.direction(m.group(2)) == "down" for x in lines[:opens[0]]):
+        # Only over a Quick: a reading of the columns alone may print the DOWN column first.
+        if (lost := across_at(lines[:opens[0]])) < opens[0] and heading_above(lines, opens[0], lost)[0] == "quick":
+            opens.insert(0, lost)
     heads_, starts, english = [], [0], False
     for n, top in enumerate(opens or [across_at(lines)]):
         what, j = heading_above(lines, top, opens[n - 1] + 1 if n else 0)
@@ -595,9 +644,13 @@ def puzzles(ocr, title=""):
     # A page whose ACROSS and DOWN open their own lines holds lists even where no count was read.
     opened = {clue_text.direction(m.group(2)) for x in ocr.splitlines() if (m := HEADING_RE.match(x))}
     plain = opened == {"across", "down"} and "solution" not in (title + " " + header(ocr)[1]).lower().split("crossword")[0]
+    chunks = [lines[start:end] for start, end in zip(starts, starts[1:] + [len(lines)])]
+    for k in range(len(chunks) - 1):
+        if heads_[k] == "cryptic" and heads_[k + 1] in ("quick", None):
+            chunks[k] = carried_on(chunks[k], chunks[k + 1])
     out = []
-    for what, start, end in zip(heads_, starts, starts[1:] + [len(lines)]):
-        text = "\n".join(date + lines[start:end])
+    for what, chunk in zip(heads_, chunks):
+        text = "\n".join(date + chunk)
         secs = sections(text)
         # Where no heading over the lists says, the footer under them does: "Solution and another cryptic puzzle tomorrow".
         if what is None and (m := FOOTER.search(text)):
