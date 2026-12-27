@@ -86,38 +86,40 @@ run((
     ("no neighbour above", F.counted_date(15300, dates), None),
 ))
 # Does a folded id's source_clue_wrong row landing on its original's row for the
-# same light merge when both correct the clue to the same text, and refuse
-# when they correct it to different text?
-run((
-    ("same fix, other wrong reading",
-     F.unique_keys([("t-1/1-across", ["a", "good", "n1"]), ("t-1/1-across", ["b", "good", "n2"])]),
-     {"t-1/1-across": ["b", "good", "n2"]}),
-))
-try:
-    F.unique_keys([("t-1/1-across", ["a", "good", "n"]), ("t-1/1-across", ["a", "other", "n"])])
-    refused = False
-except SystemExit:
-    refused = True
-run((("different fix is refused", refused, True),))
+# same light give way when both say the same words, clash when they do not (and
+# write nothing), and move only where the original shows its printed clue?
+import sharded_table
+why = "Scan reads: A fine clue ? here, the page prints it so"
+texts = lambda pid: {"1-across": "A fine clue ? here"}
+own = ["A fine' clue ? here", "A fine clue ? here", why]
 
-# Does a re-keyed source_clue_wrong row stay only where the original's file
-# shows its printed clue, an unmoved row never being judged?
-import discard_clue_rows
-discard_clue_rows.shown_texts = lambda pid: {"1-across": "A fine clue here"}
-why = "Scan reads: A fine clue here, the page prints it so"
-rows = {"t-1/1-across": ["A fyne clue here", "A fine clue here", why],
-        "t-1/2-across": ["A fyne clue", "A fine clue", why]}
+
+def moved(row, rows=None):
+    out, clashes = F.clue_rows({"c-1": "t-1"}, texts, {**({"t-1/1-across": own} if rows is None else rows), "c-1/1-across": row})
+    return out, len(clashes)
+
+
 run((
-    ("moved row the file shows is kept", sorted(F.shown_rows({"t-1/1-across": rows["t-1/1-across"]}, {"t-1/1-across"})), ["t-1/1-across"]),
-    ("moved row for another clue text is dropped", F.shown_rows({"t-1/2-across": rows["t-1/2-across"]}, {"t-1/2-across"}), {}),
+    ("the same words, spaced otherwise: the original's row stands",
+     moved(["A fyne clue? here", "A fine clue? here", why]), ({"t-1/1-across": own}, 0)),
+    ("an original's row saying other words than the moved one clashes",
+     moved(["A fyne clue ? here", "A fine clue ? here", why],
+           {"t-1/1-across": ["A fine clue ? here", "A fine clue ? there", why]})[1], 1),
+    ("a row the original shows moves", sorted(moved(["A fyne clue here", "A fine clue here", why], {})[0]), ["t-1/1-across"]),
+    ("a row for another clue text is dropped", moved(["A fyne clue", "A fine clue", why], {}), ({}, 0)),
     ("a moved answer the original stores is kept, another is dropped, an unmoved one left",
      sorted(F.true_answers({"t-1/1-across": ["RATEL", "RATED", why], "t-1/2-across": ["CAT", "COT", why], "t-2/2-across": ["CAT", "COT", why]},
                            {"t-1/1-across", "t-1/2-across"},
                            {"entries": [{"number": 1, "direction": "across", "solution": "RATED"},
                                         {"number": 2, "direction": "across", "solution": "CUT"}]})),
      ["t-1/1-across", "t-2/2-across"]),
-    ("unmoved row is left", sorted(F.shown_rows({"t-1/2-across": rows["t-1/2-across"]}, set())), ["t-1/2-across"]),
 ))
+held_load = sharded_table.load
+sharded_table.load = lambda name, data=None: {"t-1/1-across": ["A fine clue ? here", "A fine clue ? there", why],
+                                              "c-1/1-across": ["A fyne clue ? here", "A fine clue ? here", why]}
+original = {"entries": [{"number": 1, "direction": "across", "clue": {"text": "A fine clue ? here"}}]}
+run((("the fold is told of the clash before it writes", "two source_clue_wrong rows" in (F.clash("c-1", "t-1", original) or ""), True),))
+sharded_table.load = held_load
 
 # Does the Trove filer's listing of a mapped reprint as pending add its id once, keep the other ids,
 # and come off again; and does a model's fill take the paper's key one or two lights apart, an

@@ -13,7 +13,9 @@ date off the timesforthetimes blog's grids.jsonl (a number the blog lacks
 takes the next printing day after its predecessor, checked against its
 successor), its own print kept as source.reprintedIn. A number whose answers
 the blog's write-up contradicts is left pending and named. Each fold removes
-its id from the pending list as it lands, so a stopped run resumes.
+its id from the pending list as it lands, so a stopped run resumes. One that
+does not fold stays on the list with why under "held"; every check, the tables'
+(clash) with them, comes before the first write.
 
 Each canberra-N names the times-N it reprints in source.reprintOf. Where that
 is held, the Canberra copy's answers, counts, missing words and annotated
@@ -29,6 +31,7 @@ is written unless every light of the reprint survives (reprints.lost).
 """
 import argparse
 import datetime
+import functools
 import json
 import sys
 from pathlib import Path
@@ -86,9 +89,8 @@ def contradicted(puzzle, blog):
                   and blog[k] and e.get("solution") != blog[k])
 
 
-#: Tables keyed by puzzle id, whose rows follow a folded id to its original.
-#: Their JSON is rewritten by key (json_merge.dump_lines).
-REKEYED_BY_KEY = ("source_clue_wrong",)
+#: Tables keyed by puzzle id, whose rows follow a folded id to its original,
+#: rewritten by text (source_clue_wrong is re-keyed row by row: clue_rows).
 REKEYED = ("tools/data/yt_solvers/cryptics_uncovered_moments.json",
            "tools/data/yt_solvers/cryptics_uncovered_unstick.json",
            "tools/data/yt_solvers/cryptics_uncovered_parse_check.json",
@@ -112,18 +114,20 @@ def rekey(pairs):
     import validate_annotations as va
     if not pairs:
         return
+    import discard_clue_rows
+    import sharded_table
+    # Worked out before any table is written: a clash stops the re-key with every table as it was.
+    clue_before = sharded_table.load("source_clue_wrong")
+    clue_after, clashes = clue_rows(pairs, functools.cache(discard_clue_rows.shown_texts), clue_before)
+    if clashes:
+        raise SystemExit(f"rekey would put two rows on one clue: {'; '.join(clashes)}")
     root = TOOLS.parent
     sub = rekeyer(pairs)
     for name in REKEYED:
         path = root / name
         path.write_text(sub(path.read_text(encoding="utf-8")), encoding="utf-8")
-    import sharded_table
     from json_merge import dump_lines
-    for name in REKEYED_BY_KEY:
-        before = sharded_table.load(name)
-        rows = json.loads(sub(json.dumps(before)), object_pairs_hook=unique_keys)
-        moved = {sub(json.dumps(k))[1:-1] for k in before if k.split("/", 1)[0] in pairs}
-        sharded_table.update(name, sharded_table.changes(before, shown_rows(rows, moved)))
+    sharded_table.update("source_clue_wrong", sharded_table.changes(clue_before, clue_after))
     import puzzle_rows
     import puzzle_paths
     # Every other per-puzzle table: a row left on the folded id names no file.
@@ -155,24 +159,40 @@ def rekey(pairs):
         blog_store.put(blog_store.sidecar_of(target), blog_store.encode(row))
 
 
-def shown_rows(rows, moved):
-    """`rows` less the `moved` keys (a folded id's rows, now keyed by its
-    original) whose original's file does not show the row's printed clue: the
-    row corrected the folded copy's own scan, and the original's text is
-    another reading that tests/test_source_answer_wrong.py would refuse the
-    row against. The original's clue is left as it is."""
-    import discard_clue_rows
-    import validate_committed
-    shown = {}
-    out = {}
+def clue_rows(pairs, texts, rows):
+    """(source_clue_wrong `rows` with each folded id's moved onto its original's, [what clashes]). `pairs` is
+    {reprint id: original id}, `texts(oid)` the original's {entry id: clue text}. A moved row whose printed clue
+    the original does not show is dropped: it corrected the folded copy's own scan. A moved row saying what the
+    original's own row says (the same words) is dropped for that row. One saying otherwise on the same light is
+    a clash: it is named, and nothing may be written."""
+    import validate_committed  # lazy, with puzzle_io's clue_words: the tables' own rules
+    from puzzle_io import clue_words
+    sub = rekeyer(pairs)
+    out = {k: v for k, v in rows.items() if k.split("/", 1)[0] not in pairs}
+    clashes = []
     for key, row in rows.items():
-        if key in moved:
-            pid, eid = key.split("/", 1)
-            texts = shown.setdefault(pid, discard_clue_rows.shown_texts(pid))
-            if eid not in texts or validate_committed.clue_row_disk_problems(texts[eid], *row):
-                continue
-        out[key] = row
-    return out
+        if key.split("/", 1)[0] not in pairs:
+            continue
+        new, row = json.loads(sub(json.dumps([key, row])))
+        pid, eid = new.split("/", 1)
+        shown = texts(pid)
+        if eid not in shown or validate_committed.clue_row_disk_problems(shown[eid], *row):
+            continue
+        if new not in out:
+            out[new] = row
+        elif clue_words(out[new][1]) != clue_words(row[1]):
+            clashes.append(f"{key} corrects it to {row[1]!r}, {new} to {out[new][1]!r}")
+    return out, clashes
+
+
+def clash(rid, oid, original):
+    """Why folding `rid` into `original` (the puzzle as it will be written) cannot re-key the tables, or None.
+    Asked before anything is written."""
+    import sharded_table
+    from groups import entry_id
+    texts = {entry_id(e): e["clue"].get("text") or "" for e in original["entries"]}
+    _, clashes = clue_rows({rid: oid}, lambda pid: texts, sharded_table.load("source_clue_wrong"))
+    return f"two source_clue_wrong rows on one clue: {'; '.join(clashes)}" if clashes else None
 
 
 def true_answers(rows, moved, held):
@@ -180,23 +200,6 @@ def true_answers(rows, moved, held):
     `held` stores: the row corrected the folded copy's own key."""
     stored = {f"{e['number']}-{e['direction']}": e.get("solution") for e in held["entries"]}
     return {k: row for k, row in rows.items() if k not in moved or stored.get(k.split("/", 1)[1]) == row[1]}
-
-
-def unique_keys(pairs):
-    """A JSON object's pairs as a dict, refusing a key twice: a folded id's
-    row landing on a row its original holds already."""
-    out = dict(pairs)
-    if len(out) != len(pairs):
-        # Two rows correcting the one clue to the same text (the scans' wrong
-        # readings and the notes may differ) leave the folded one's reading
-        # of a file that no longer exists: the original's row keeps the fix.
-        same = lambda k: all(isinstance(v, list) for j, v in pairs if j == k) and \
-            len({v[1] for j, v in pairs if j == k}) == 1
-        dup = sorted({k for k, _ in pairs if sum(1 for j, _ in pairs if j == k) > 1 and not same(k)})
-        if not dup:
-            return out
-        raise SystemExit(f"rekey would put two rows on {', '.join(dup)}: merge them by hand")
-    return out
 
 
 def printing_day(d, step):
@@ -321,6 +324,8 @@ def fold_canberra(cid, canberra, ctx):
             return why
         if why := reprints.mismatch(held, canberra, reprints.answer_slack(held, canberra)):
             return f"not {oid}'s print: {why}"
+        if why := clash(cid, oid, reprints.merged(held, canberra)):
+            return why
         if (key := reprints.carried(held, canberra)) is not None:
             # The original is a model's fill and this print holds the paper's key: the original takes
             # it first (carry_reprint_answers: the misses are graded, the annotation of each wrong
@@ -342,9 +347,19 @@ def fold_canberra(cid, canberra, ctx):
 FOLDERS = {"globeandmail": fold_globe, "canberra": fold_canberra}
 
 
+def hold(pid, why):
+    """Say `why` pending `pid` did not fold, and record it on the pending list ("held") for triage."""
+    print(f"{pid}: {why}", file=sys.stderr)
+    data = json.loads(reprints.PENDING_PATH.read_text(encoding="utf-8"))
+    if pid in data["ids"] and data.get("held", {}).get(pid) != why:
+        data["held"] = dict(sorted({**data.get("held", {}), pid: why}.items()))
+        reprints.PENDING_PATH.write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8")
+
+
 def drop_pending(pid):
     data = json.loads(reprints.PENDING_PATH.read_text(encoding="utf-8"))
     data["ids"] = [i for i in data["ids"] if i != pid]
+    data.get("held", {}).pop(pid, None)
     reprints.PENDING_PATH.write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8")
 
 
@@ -368,12 +383,16 @@ def main(argv=None):
             continue
         reprint = puzzle_io.read_puzzle_file(path)
         got = FOLDERS[series_meta.parse_id(rid)[0]](rid, reprint, ctx)
+        say = (lambda pid, why: print(f"{pid}: {why}", file=sys.stderr)) if a.dry_run else hold
         if isinstance(got, str):
-            print(f"{rid}: {got}", file=sys.stderr)
+            say(rid, got)
             continue
         oid, original, generator = got
         if gone := reprints.lost(reprint, original):
-            print(f"{rid}: {oid} would lose {', '.join(gone)}", file=sys.stderr)
+            say(rid, f"{oid} would lose {', '.join(gone)}")
+            continue
+        if why := clash(rid, oid, original):
+            say(rid, why)
             continue
         if a.dry_run:
             folded += 1
@@ -393,7 +412,7 @@ def main(argv=None):
         except Exception as e:
             for f, data in kept.items():
                 write_atomic(f, data)
-            print(f"{rid}: {oid} refused, {rid} put back: {e}", file=sys.stderr)
+            hold(rid, f"{oid} refused, {rid} put back: {e}")
             continue
         if gone := reprints.lost(reprint, puzzle_io.read_puzzle_file(puzzle_paths.find(oid))):
             raise SystemExit(f"{rid}: the write of {oid} lost {', '.join(gone)}; "
