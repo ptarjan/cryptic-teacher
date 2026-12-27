@@ -81,6 +81,18 @@ def test_a_typed_grid_is_ours_or_two_readers():
         assert typed.typed_grid(None, grids)[0] is None, grids
 
 
+def test_a_walled_grid_stands_on_two_typings_and_a_clue_and_count_for_every_light():
+    walled = [r[:4] + "#" + r[5:] for r in ROWS]  # the middle column solid: two halves
+    assert typed.typed_grid(None, {"a": walled, "b": walled}) == (walled, None)
+    assert typed.typed_grid(None, {"a": walled})[0] is None and typed.typed_grid(None, {"a": walled, "b": ROWS})[0] is None
+    entries = [{"number": n, "direction": "across", "length": 4} for n in (1, 3)]
+    clues = {"1-across": ("Fish", "4"), "3-across": ("Fowl", "4")}
+    assert typed.unclued_of_walled(walled, {"entries": entries}, clues) == []
+    for short in ({"1-across": ("Fish", "4")}, {**clues, "3-across": ("Fowl", None)}):
+        assert typed.unclued_of_walled(walled, {"entries": entries}, short) == ["3-across"], short
+    assert typed.unclued_of_walled(ROWS, {"entries": entries}, {}) == []
+
+
 def test_a_page_the_ledger_refuses_for_its_title_is_not_made():
     assert typed.clues_refused({"refused": "no reading parses"}) and typed.clues_refused({"pending": "no grid: none fits"})
     assert typed.clues_refused({"refused": "the clue list is the Quickie's", "cause": "quick-set"})

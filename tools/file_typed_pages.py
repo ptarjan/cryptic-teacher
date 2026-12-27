@@ -19,7 +19,9 @@ does; else the page is held and the lines printed (and kept in
   - Every other series: the held copy's grid, or where the page has no held copy a copy made here (new_copy): the
     number and day are the ledger's, the grid our reader's picture read, which a typed grid must equal, or where it read
     none one it reads off a lattice block of the page (block_grids), else the grid two readers typed alike, a
-    crossword's by our reader's own test (typed_grid). A list with no count anywhere is whole only where the series'
+    crossword's by our reader's own test (typed_grid), or
+    one whose blocks wall the lights into patches, where every light then has its own clue and count (unclued_of_walled).
+    A list with no count anywhere is whole only where the series'
     filed puzzles either side of the day print none (countless_like). The clues go through
     file_held_copies --typed's gates (typed_copy, judge: decide() and every write gate).
   - Mephisto: the bars gale_mephisto_read reads off the page, set by the typed counts where it would set them by its own
@@ -411,10 +413,31 @@ def grid_rows(path):
     return rows if rows and len({len(r) for r in rows}) == 1 and not set("".join(rows)) - set(".#") else None
 
 
+def walled(rows):
+    """Whether a typed grid's one fault is that its blocks wall the lights into patches, as some printed grids do, a line
+    solid black being such a wall."""
+    import file_trove_puzzles as ftp
+    import reconstruct_grid as rg
+    wall = {*ftp.DETACHED, "a row has no white cell", "a column has no white cell"}
+    broken = set(rg.conventions_broken(rows))
+    return broken >= set(ftp.DETACHED) and broken <= wall
+
+
+def unclued_of_walled(rows, copy_, clues):
+    """The lights of a walled grid (two typed alike) with no typed clue and count of their own, a linked clue's tail
+    aside: such a grid stands only on a list that clues every light. None for a grid in one patch."""
+    if not walled(rows):
+        return []
+    lengths = {held_copies.light_of(e): e.get("length") for e in copy_["entries"]}
+    tails = {k for group in held_copies.linked_tails(copy_, clues, lengths).values() for k in group[1:]}
+    return sorted(k for k in lengths if k not in tails and not all(clues.get(k) or (None,)))
+
+
 def typed_grid(ours, typed):
     """(rows, None) of the page's grid, or (None, why): `ours` (our reader's of the picture, or None) where every typed
     grid, or one of two, equals it; without ours, the one two readers typed alike and that passes what our reader asks of
-    a picture's (trove_grid: its size, no lone cell, one patch, a cell and its half-turn partner alike)."""
+    a picture's (trove_grid: its size, no lone cell, one patch, a cell and its half-turn partner alike). Patches apart pass
+    where nothing else is wrong (walled); the page's clues must then fill every light."""
     import trove_grid
     if ours:
         off = {n: next((f"r{r + 1}c{c + 1}" for r, (a, b) in enumerate(zip(ours, g)) for c, (x, y) in enumerate(zip(a, b))
@@ -428,7 +451,7 @@ def typed_grid(ours, typed):
     rows = grids[0]
     if len(rows) != len(rows[0]) or len(rows) not in trove_grid.SIZES:
         return None, f"gate: the typed grid is {len(rows)}x{len(rows[0])}"
-    if why := trove_grid.unchecked(rows):
+    if (why := trove_grid.unchecked(rows)) and not walled(rows):
         return None, f"gate: the typed grid: {why}"
     if rows != [r[::-1] for r in rows[::-1]]:
         return None, "held: the typed grid is not half-turn symmetric"
@@ -1448,6 +1471,9 @@ def main(argv=None):
         if not (got := settle(pid, own, lambda text: any(printed_in(w, text) for w in windows))):
             return
         clues, by, alike, readers = got
+        if short := unclued_of_walled(fa.trove_solution_ocr.puzzle_grid(copy_), copy_, clues):
+            row["result"] = f"gate: the grid's lights stand in patches apart, and {short} have no typed clue and count"[:300]
+            return
         unprinted = unprinted_of(pid, copy_, clues) if readers > 1 else set()
         puzzle, why = held_copies.typed_copy(fa, copy_, clues, alike, like, unprinted)
         if unprinted and not why:
