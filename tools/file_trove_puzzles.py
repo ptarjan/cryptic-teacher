@@ -28,7 +28,7 @@ Only the clues are mandatory:
     as a nearby digit takes the light's (DIGIT_SLIPS). A disagreement means the picture is not used, never that it
     is forced to fit: the grid is then rebuilt from the clue list by
     tools/reconstruct_grid.py, and filed only when that rebuild is unique,
-    else taken from the one grid this series has already printed that the
+    else read off the next issue's printed solution (solution_rung), else taken from the one grid this series has already printed that the
     list lies on (held_rung).
   - Every clue's words are then put to our own readings of the page's clue
     zones (tools/ocr_clues.py's READERS, cached as read.<reader>.txt beside
@@ -1185,6 +1185,24 @@ class Parsed(dict):
     split_shared took out, [(direction, clue)]. A dict, so every reader of the lists is unchanged; one that
     rebuilds the lists drops `shared`, and those clues are then lost as they were before."""
     shared = ()
+
+
+#: LIST_FOOTER's other half, for a footer on a line of its own or worded past it ("Yesterday's cryptic", "Scribble space").
+LAST_FOOTER = re.compile(r"^\W*(?:solutions?\b|yesterday|scribble space)|\b(?:puzzle|crossword|cryptic) tomorrow\b", re.I)
+
+
+def without_footer(parsed):
+    """The clue list `parsed` without the page furniture the OCR ran on under a list ("Solution and another cryptic puzzle
+    tomorrow"): a list's last entry when it has no number, no count and those words (LAST_FOOTER). A clue in all but words,
+    it lies on no light, so no grid fits the list with it."""
+    out = Parsed()
+    out.shared = list(getattr(parsed, "shared", ()))
+    for direction, clues in parsed.items():
+        last = clues[-1] if clues else None
+        junk = last and not any(last["tokens"]) and not last["enums"] and last.get("see") is None \
+            and LAST_FOOTER.search(last["text"] or "")
+        out[direction] = clues[:-1] if junk else clues
+    return out
 
 
 def split_shared(parsed):
@@ -2507,6 +2525,14 @@ def held_rung(parsed):
     return (grid, kept) if grid is not None else (None, parsed)
 
 
+def solution_rung(parsed, d, day):
+    """(grid, "") off the next issues' printed solution, proved by the clue list and its letters (trove_solution_grid), or
+    (None, why)."""
+    import trove_solution_grid  # late: it imports this module
+    got, why = trove_solution_grid.solution_grid(parsed, d, day, cache=d.parent, answers=False)
+    return ([*got["grid"]], "") if got else (None, why)
+
+
 def consider(d, taken):
     """(verdict, puzzle or None, voted or None) for one article directory:
     the puzzle when it files, and the puzzle as voted, every light the vote
@@ -2535,6 +2561,7 @@ def consider(d, taken):
             texts.update(vlm_reading(d))
         parsed, repairs = clue_repair.repaired(parsed, texts.values())
     parsed, moved = renumber(parsed)
+    parsed = without_footer(parsed)
     numbered = parsed  # keeps the clues split_shared took out (shared_clues)
     verdict = {"clues": sum(len(v) for v in parsed.values())}
     if unplaced := head_note(ocr)[1]:
@@ -2565,6 +2592,12 @@ def consider(d, taken):
             if g is not None:
                 parsed = loose
                 verdict["countsFromScan"] = off
+        if g is None:
+            g, unproved = solution_rung(parsed, d, day)
+            if g is not None:
+                verdict["gridFromSolution"] = True
+            else:
+                verdict["solutionGrid"] = unproved[:300]
         if g is None:
             g, kept = held_rung(parsed)
             if g is not None:

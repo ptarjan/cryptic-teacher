@@ -46,24 +46,6 @@ NEAR_OFF = 1 / 28
 CHANCE, LEAST_LINKS = 1e-2, 3
 #: linker(): the share of the listed words of a light's length its cells may read as better than a word a clue spells.
 TOP = 0.002
-#: What the paper prints under its last clue, as the OCR runs it into the lists.
-FOOTER = re.compile(r"^\W*(?:solutions?\b|yesterday|scribble space)|\b(?:puzzle|crossword|cryptic) tomorrow\b", re.I)
-
-
-def without_footer(parsed):
-    """The clue list `parsed` without the page furniture the OCR ran on under a list ("Solution and another cryptic puzzle
-    tomorrow"): a list's last entry when it has no number, no count and those words (FOOTER). A clue in all but words, it
-    lies on no light, so no grid fits the list with it."""
-    import file_trove_puzzles as filer
-    out = filer.Parsed()
-    out.shared = list(getattr(parsed, "shared", ()))
-    for direction, clues in parsed.items():
-        last = clues[-1] if clues else None
-        junk = last and not any(last["tokens"]) and not last["enums"] and last["see"] is None and FOOTER.search(last["text"] or "")
-        out[direction] = clues[:-1] if junk else clues
-    return out
-
-
 def two_sides(paper):
     """(cut, spread) of an array of cells' open-paper shares: the cut that parts it into two sets furthest (Otsu's, between-set
     variance), and that variance."""
@@ -306,9 +288,9 @@ def grid_off(parsed, path, article=False, answers=True):
     picture at `path` (a Solution `article`'s grid.jpg, else a zone of a later crossword's article), or (None, why): see
     the module docstring. The answers are the solution reader's accepted reads (tso.read_zone_answers), left out unless
     `answers` is set: they are no part of the proof, and take most of the time. The clues that lie on the grid are
-    without_footer(parsed)'s."""
+    filer.without_footer(parsed)'s."""
     import file_trove_puzzles as filer
-    parsed = without_footer(parsed)
+    parsed = filer.without_footer(parsed)
     whys, got = [], []
     for n in sorted(filer.SIDES, key=lambda n: n != filer.SIDE):
         if got:

@@ -11,6 +11,7 @@ import sys
 from pathlib import Path
 
 import _path  # puts tools/ on sys.path
+import file_trove_puzzles as ftp
 import trove_solution_grid as tsg
 import trove_solution_ocr as tso
 from _check import fails, indented as check
@@ -49,7 +50,7 @@ def other(p):
 
 got, why = read()
 check(f"the grid is the solution's ({why})", got and got["grid"] == held["grid"])
-bare = tsg.without_footer(parsed)
+bare = ftp.without_footer(parsed)
 check("the footer is dropped, no clue is",
       len(bare["down"]) == len(parsed["down"]) - 1 and bare["across"] == parsed["across"])
 got, why = read(swap)
