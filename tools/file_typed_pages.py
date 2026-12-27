@@ -110,6 +110,9 @@ def same_words(a, b):
 #: The label a print sets before the clue of linked lights, its own number first: "(20, 27) 'Or if...", "(1 & 8) Words".
 #: A number may carry the letter of its list or of the way it is entered ("(9U, 57A)").
 LABEL = re.compile(r"^\(\s*(\d{1,2}[ADUBR]?(?:\s*(?:,|&|and\b)\s*\d{1,2}[ADUBR]?)+)\s*\)\s*(?=\W*[^\W\d_])")
+#: A label chaining its numbers with hyphens ("(4-32-s)"). Anything after them is part of the clue as printed, so this
+#: label only names lights, and only on our reading's word (label_tails): it stays in the text.
+CHAINED = re.compile(r"^\(\s*(\d{1,2}(?:\s*-\s*\d{1,2})+)\s*(?:-\s*s\s*)?\)")
 #: The direction a label's letter says: A or B (backwards) across, D or U (upwards) down; R or none, the head's own.
 LETTERED = {"A": "across", "B": "across", "D": "down", "U": "down"}
 
@@ -898,10 +901,14 @@ def resolved_tails(head, clues, cells):
     light of `cells`, or None: with no label, or a number that is no light or could be either of two. A lettered number
     says its direction ("R": the head's). A bare one with a light each way is the one the list types no clue for."""
     text = clues[head][0]
-    if not labelled(head, text):
+    if labelled(head, text):
+        named = re.findall(r"(\d+)([ADUBR]?)", LABEL.match(text).group(1))[1:]
+    elif (m := CHAINED.match(text or "")) and int(m.group(1).split("-")[0]) == int(head.split("-")[0]):
+        named = [(n, "") for n in re.findall(r"\d+", m.group(1))[1:]]
+    else:
         return None
     out = []
-    for number, letter in re.findall(r"(\d+)([ADUBR]?)", LABEL.match(text).group(1))[1:]:
+    for number, letter in named:
         ways = [LETTERED.get(letter, head.split("-")[1])] if letter else ["across", "down"]
         got = [k for way in ways if (k := f"{int(number)}-{way}") in cells and k != head]
         if len(got) > 1:
@@ -914,13 +921,14 @@ def resolved_tails(head, clues, cells):
 
 def label_tails(laid, own, clues, cells):
     """Account in `laid` for the tails of linked clues. A typed label's lights are the clue's group where each is a light
-    of the grid and the printed count is the cells of them all; with no count, only the group listener_reading laid on
-    our reading's word stands. A tail neither the readers nor our reading (`own`) has words for is "See 9A.", its head's;
+    of the grid and the printed count is the cells of them all; with no count, where our reading's group names exactly
+    the same lights (whatever its words for the head). A tail neither the readers nor our reading (`own`) has words for is "See 9A.", its head's;
     ours where we read that pointer. A tail two clues name, or one our reading has other words on, is left."""
     groups = {}
     for head, (text, count) in clues.items():
-        tails = resolved_tails(head, clues, cells) if head in cells and count else None
-        if tails and sum(cells[k] for k in (head, *tails)) == sum(map(int, re.findall(r"\d+", count))):
+        tails = resolved_tails(head, clues, cells) if head in cells else None
+        if tails and (sum(cells[k] for k in (head, *tails)) == sum(map(int, re.findall(r"\d+", count))) if count else
+                      {head, *tails} == set((own.get(head) or {}).get("group") or ())):
             laid[head].update(text=unlabelled(head, text)[0], group=[head, *tails])
             groups[head] = tails
         elif (group := laid[head].get("group")) and group == (own.get(head) or {}).get("group"):

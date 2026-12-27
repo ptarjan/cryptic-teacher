@@ -564,3 +564,19 @@ def test_a_linked_tail_without_text_points_at_its_head():
     for mine, want in (("See 9", "See 9"), ("Two lights", "See 9A."), ("Another clue", None)):
         laid = typed.listener_reading({"clues": {"12-down": {"text": mine}}}, clues, set(), cells)["clues"]
         assert (laid.get("12-down") or {}).get("text") == want
+
+
+def test_with_no_count_a_label_stands_where_our_group_names_the_same_lights():
+    cells = {"6-down": 3, "30-down": 2, "4-down": 2, "32-down": 3}
+    own = {"6-down": {"text": "Tne pains", "group": ["6-down", "30-down"]}, "30-down": {"text": "See 6"},
+           "4-down": {"text": "Homon", "group": ["4-down", "32-down"]}, "32-down": {"text": ""}}
+    clues = {"6-down": ("(6, 30) The pains and plagues", None), "4-down": ("(4-32-s) Homonym of a physicist", None)}
+    laid = typed.listener_reading({"clues": own}, clues, set(), cells)["clues"]
+    assert laid["6-down"] == {"text": "The pains and plagues", "enumeration": None, "group": ["6-down", "30-down"]}
+    assert laid["30-down"] == {"text": "See 6", "ours": True}
+    # a hyphened label names its lights and stays in the text
+    assert laid["4-down"]["text"] == clues["4-down"][0] and laid["4-down"]["group"] == ["4-down", "32-down"]
+    assert laid["32-down"] == {"text": "See 4D.", "ours": True}
+    for group in (None, ["6-down", "31-down"], ["6-down", "30-down", "4-down"]):  # ours names other lights, or none
+        other = typed.listener_reading({"clues": {"6-down": {"text": "Tne", "group": group}}}, clues, set(), cells)["clues"]
+        assert "30-down" not in other and "group" not in other["6-down"]
