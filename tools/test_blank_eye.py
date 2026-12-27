@@ -65,6 +65,12 @@ class SeenAt(unittest.TestCase):
         self.assertEqual(join("This little Ameri-can creature"), "This little American creature")
         self.assertEqual(join("Some turn-over", lines("4 Some turn-over, being")), "Some turn-over")
 
+    def test_a_small_word_boxed_on_its_own_past_the_line_is_not_dropped(self):
+        rows = [(100, 40, 250, 60, "31 European"), (264, 38, 284, 56, "or"), (120, 64, 210, 84, "Asiatic? (4)")]
+        seen = lambda r: blank_eye.seen_at(r, (100, 0, 280, 500), 31, "European Asiatic?", 24)
+        self.assertTrue(seen([rows[0], rows[2]]))
+        self.assertIsNone(seen(rows))
+
 
 if __name__ == "__main__":
     unittest.main()

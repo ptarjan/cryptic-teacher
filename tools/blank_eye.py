@@ -235,6 +235,17 @@ def seen_at(lines, col, number, body, pitch, rows=None):
                 return True
         return False
 
+    def short_word(ln, end_x):
+        """Whether a reading boxes a small word of its own just after `end_x` on the row of `ln` ("or", "of"): too short
+        for goes_on, and past the edge of a column measured narrow, which the model was then shown without it."""
+        mid, tall = ln[1] + ln[3], ln[3] - ln[1]
+        for u in rows:
+            word = re.fullmatch(r"\W*([a-z]{2,4})\W*", u[4])
+            if word and abs(u[1] + u[3] - mid) < 0.7 * pitch and -3 <= u[0] - end_x <= 1.2 * tall \
+                    and ocr_clues.is_word(word.group(1)):
+                return True
+        return False
+
     def closed(ln):
         """Whether nothing of the clue can stand under `ln`: the line below in the column is a count, a number's or none."""
         under = [v for v, s, _ in below(ln) if cx0 - 20 <= v[0] <= cx0 + 0.6 * width]
@@ -257,7 +268,7 @@ def seen_at(lines, col, number, body, pitch, rows=None):
         after = ln[4][at[end - 1] + 1:]
         glued = ln[2] > cx1 + 12
         end_x = x_of(ln, at[end - 1] + 1)
-        if goes_on(ln, end_x) or reads_on(ln, s[:end], end_x):
+        if goes_on(ln, end_x) or reads_on(ln, s[:end], end_x) or short_word(ln, end_x):
             return False
         if done:
             tail = TAIL.match(after)
