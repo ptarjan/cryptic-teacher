@@ -78,7 +78,6 @@ gale_listener.read_unit runs this after reading each new page, so a
 grid that turns exact files on the next read.
 """
 import argparse
-import collections
 import copy
 import hashlib
 import itertools
@@ -1356,11 +1355,6 @@ def another_list(clues, rows, others):
     return None
 
 
-def marked(text):
-    """A clue's text with its marks, case, spacing and closing stop apart."""
-    return " ".join(str(text or "").lower().split()).rstrip(".")
-
-
 def join_one(reading, grids, reports, read_letters, read_probs=None, read_strips=None, ask=None,
              stages=(False, True), lenients=(False, True)):
     """(puzzle or None, verdict, the report's copy or None) for one reading: `grids` the unfilled
@@ -1467,15 +1461,10 @@ def join_one(reading, grids, reports, read_letters, read_probs=None, read_strips
     # unless one light's count picks it (ocr_clues.one_light_each).
     lengths = {f"{n}-{d}": len(c) for (n, d), c in rg.light_cells(rows).items()}
     laid = {lid: (c.get("text") or "", c.get("enumeration"), None) for lid, c in clues.items()}
-    laid, blank = ocr_clues.one_light_each(laid, {}, {
+    # Two readers typing a clue off the picture on each of two lights is the print's repeat (No 238's "Composer.",
+    # No 963's "\u2665 cubed."), not one line a page reader laid twice.
+    laid, blank = (laid, {}) if reading.get("typed") else ocr_clues.one_light_each(laid, {}, {
         lid for lid, (_, e, _) in laid.items() if e and gl.al.ftp.count(e) == lengths.get(lid)})
-    if reading.get("typed"):
-        # Typed off the picture, each on its own line: clues set apart by a mark alone are two ("\u2665 cubed.",
-        # "\u2666 cubed.": No 963), which the words one_light_each compares do not tell.
-        said = collections.Counter(marked(c.get("text")) for c in clues.values())
-        for lid in [k for k in blank if said[marked(clues[k].get("text"))] == 1]:
-            laid[lid] = (clues[lid].get("text") or "", clues[lid].get("enumeration"), None)
-            del blank[lid]
     if blank:
         verdict["blanked"] = blank
         reading = {**reading, "clues": {lid: {**clues[lid], "text": t, "enumeration": e} for lid, (t, e, _) in laid.items()}}

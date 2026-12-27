@@ -494,7 +494,7 @@ def listener_reading(reading, clues, alike):
             for tail in mine["group"][1:]:
                 if tail not in clues and re.match(r"see\b", (own.get(tail) or {}).get("text") or "", re.IGNORECASE):
                     laid[tail] = {**own[tail], "ours": True}  # ours, not a typed clue
-    return {**{k: v for k, v in reading.items() if k not in ("alternatives", "preamble")}, "clues": laid, "typed": True}
+    return {**{k: v for k, v in reading.items() if k not in ("alternatives", "preamble")}, "clues": laid}
 
 
 # ------------------------------------------------------------ the lights a Listener prints no clue for
@@ -590,7 +590,7 @@ def listener_puzzle(fgl, reading, grids, readers, own=(), preambles=()):
     accounts for it, in each of the `preambles` two readers or more typed (accounts_for): No 1022's 11 across, left out
     by both, would have filed so."""
     typed = {k: c["text"] for k, c in reading["clues"].items() if (c.get("text") or "").strip() and not c.get("ours")}
-    puzzle, verdict, _ = fgl.join(reading, grids, [], None, read_probs=lambda *a: {}, read_strips=lambda *a: {})
+    puzzle, verdict, _ = fgl.join({**reading, "typed": readers >= 2}, grids, [], None, read_probs=lambda *a: {}, read_strips=lambda *a: {})
     if puzzle is None or verdict.get("lacks"):
         return None, verdict, f"gate: {verdict.get('lacks')}"
     lights = {held_copies.light_of(e) for e in puzzle["entries"]}

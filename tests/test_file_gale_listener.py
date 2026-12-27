@@ -550,15 +550,12 @@ check("a light the list skips files as a clue the page leaves out",
       ({"6-across": "printed with no clue: the list runs 5 to 7 across"}, {"missing": True}, None),
       (v.get("mended"), next(e["clue"] for e in puzzle["entries"] if (e["number"], e["direction"]) == (6, "across")),
        v.get("lacks")))
-# Two clues set apart by a mark alone (No 963's suits) are one clue read onto two lights to a page reader, two when typed.
-suits = {**TEXT, "5-across": "\u2665 cubed.", "6-across": "\u2666 cubed."}
-for typed_, kept in ((False, ["", ""]), (True, ["\u2665 cubed.", "\u2666 cubed."])):
-    puzzle, v, _ = f.join({**reading(8, suits), "typed": typed_}, [{"grid": grid, "fit": exact}], [], read_letters)
-    check(f"clues set apart by a mark, typed={typed_}", kept,
+# One clue on two lights is one line a page reader laid twice; typed by two readers it is the print's repeat (No 238).
+twice = {**TEXT, "5-across": "Composer.", "6-across": "Composer."}
+for typed_, kept in ((False, ["", ""]), (True, ["Composer.", "Composer."])):
+    puzzle, v, _ = f.join({**reading(8, twice), "typed": typed_}, [{"grid": grid, "fit": exact}], [], read_letters)
+    check(f"one clue on two lights, typed={typed_}", kept,
           [e["clue"].get("text", "") for e in puzzle["entries"] if (e["number"], e["direction"]) in ((5, "across"), (6, "across"))])
-puzzle, v, _ = f.join({**reading(8, {**suits, "6-across": "\u2665 cubed."}), "typed": True}, [{"grid": grid, "fit": exact}], [],
-                      read_letters)
-check("the same line typed on two lights is still one clue read twice", ["5-across", "6-across"], sorted(v.get("blanked") or ()))
 # A stray bar r0c1 splits 1A, its far half a light no clue has: never filed unclued.
 stray = [".r..", "....", "....", "...."]
 one = {**sides, (0, 1, "r"): 1.5, (0, 2, "r"): 0.5}
