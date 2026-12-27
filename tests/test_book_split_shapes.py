@@ -1,7 +1,7 @@
 """parse_penguin_book: the page shapes that lost whole puzzles or a setter (plain script, no pytest)."""
 import sys
 
-import _path  # noqa: F401  (puts tools/ on sys.path)
+import _path  # puts tools/ on sys.path
 import parse_penguin_book as pp
 from _check import quiet_want_got_args as check, fails
 
