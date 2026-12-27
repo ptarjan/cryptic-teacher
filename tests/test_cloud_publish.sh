@@ -24,7 +24,7 @@ git init -q --bare -b master "$d/origin"
 git clone -q "$d/origin" "$d/run" 2>/dev/null
 cd "$d/run" || exit 1
 mkdir -p "puzzles/$P/1900" tools
-for f in cloud_publish.sh cloud_lane.sh puzzle_worker.sh claude_session.sh claude_path.sh index_lock.sh push_puzzle_commit.sh yield_cpu.sh; do cp "$REPO/tools/$f" tools/; done
+for f in cloud_publish.sh cloud_lane.sh puzzle_worker.sh claude_session.sh claude_path.sh index_lock.sh worker_verdict.py push_puzzle_commit.sh yield_cpu.sh; do cp "$REPO/tools/$f" tools/; done
 printf 'alert() { echo "$*"; }\n' >tools/alert.sh
 printf 'tools/_*\n.ct-runs/\n.failed_fills/\n' >.gitignore
 for n in $(seq 20); do echo "$P-$n" >"puzzles/$P/1900/$P-$n.json"; done
@@ -47,7 +47,7 @@ cat >"$d/bin/python3" <<EOF
 #!/bin/bash
 file() { echo puzzles/$P/1900/\$1.json; }
 case "\$1" in
-  -c) exec "$real" "\$@" ;;
+  -c|*/worker_verdict.py) exec "$real" "\$@" ;;
   tools/cloud_landings.py)
     if [ "\$2" = needs ]; then
       ! grep -q GOOD "\$(file "\$5")" || echo "{\"\$5\": [\"printedClue\"]}" >"\$4"
