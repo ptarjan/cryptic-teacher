@@ -3,6 +3,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+import _calls
 import file_typed_pages as ftyped
 
 
@@ -47,3 +48,7 @@ def test_block_grids_take_the_closer_dilations(tmp_path):
                          lattice_blocks=lambda img, joins=None: [apart] if joins == (1, 3) else [],
                          closed_lattice_blocks=lambda img: [], scaled_grid=lambda path: (["..", ".."], None))
     assert list(ftyped.block_grids(fa, tmp_path, 0)) == [["..", ".."]]
+
+
+if __name__ == "__main__":
+    _calls.run(globals())
