@@ -96,4 +96,12 @@ check("a light two answers end on is filed once, its stub as printed",
 check("two answers that disagree on it: none",
       F.entries_of(two, {(1, "across"): "SATINTENTS", (4, "across"): "OPERATINTS"}, GRID), None)
 
+# No 13,947's 3 down reads "See 24" and ends 21 down's answer too.
+held = F.stubs_elsewhere({"entries": [
+    {"number": 1, "direction": "across", "clue": {"text": "One"}, "group": ["1-across", "5-across"]},
+    {"number": 4, "direction": "across", "clue": {"text": "Two"}, "group": ["4-across", "5-across"]},
+    {"number": 5, "direction": "across", "clue": {"text": "See 1"}}]})
+check("the answer a stub does not name lists the light in selfClued",
+      [e.get("selfClued") for e in held["entries"]], [None, ["5-across"], None])
+
 sys.exit(1 if fails else 0)
