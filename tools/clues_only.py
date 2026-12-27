@@ -316,6 +316,12 @@ def book_size(identifier, position):
     return next((s["size"] for s in row.get("sections", ()) if s["first"] <= position <= s["last"]), 15)
 
 
+def book_barred(identifier):
+    """Whether book `identifier` prints barred grids (tools/data/books.json `grid`)."""
+    import series
+    return (series.BOOK_BY_IDENTIFIER.get(identifier) or {}).get("grid") == "barred"
+
+
 def from_book(meta, across, down, generator, preamble=None, size=15):
     """(record, problems) for a book puzzle whose grid was not found. `meta` is
     file_penguin_puzzle.build's puzzle for it (id, number, name, setter, year,

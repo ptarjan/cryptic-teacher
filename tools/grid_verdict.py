@@ -85,8 +85,11 @@ CELL_TOTAL_RANGE = (170, 256)  # across+down; corpus runs 176..250
 MAX_TOTAL_SKEW = 24           # |across-down|; corpus max is exactly 24
 #: screen_spec's limits by grid side: (fewest lights, across+down totals, most |across-down|). The 13x13 row is
 #: measured over the 224 blocked 13x13 grids on file (tools/data/known_grids/13x13.txt): 20-42 lights, totals
-#: 152-248, skew up to 20.
-SPEC_LIMITS = {15: (MIN_LIGHTS, CELL_TOTAL_RANGE, MAX_TOTAL_SKEW), 13: (20, (150, 250), 20)}
+#: 152-248, skew up to 20. A barred grid (books.json "grid": "barred") has no black squares, so the blocked
+#: totals and skew say nothing of it and its size is not printed: only the light count and BARRED_SIDE hold.
+SPEC_LIMITS = {15: (MIN_LIGHTS, CELL_TOTAL_RANGE, MAX_TOTAL_SKEW), 13: (20, (150, 250), 20),
+               "barred": (MIN_LIGHTS, None, None)}
+BARRED_SIDE = 16              # the longest light a barred grid on the Listener books' shelf could hold
 FLAG_SKEW = 12                # soft flag; corpus median is 2
 FLAG_BLACKS = 88              # soft flag; 99th percentile
 FLAG_DOUBLY = 3               # soft flag; 99.9th percentile is 0
@@ -150,26 +153,29 @@ def skew_suspects(across, down, delta, size=15):
 
 
 def screen_spec(across, down, size=15):
-    """Reasons this light list cannot be a published `size`-square grid. Empty
-    means run the search."""
-    min_lights, (lo, hi), max_skew = SPEC_LIMITS[size]
+    """Reasons this light list cannot be a published `size`-square grid, or with `size` "barred" a barred one
+    of unknown size. Empty means the list is whole enough to go on."""
+    min_lights, totals, max_skew = SPEC_LIMITS[size]
+    kind = "barred grid" if size == "barred" else f"{size}x{size}"
+    side = BARRED_SIDE if size == "barred" else size
     lights = across + down
     reasons = []
 
     if len(lights) < min_lights:
         reasons.append(
-            f"only {len(lights)} lights recovered; a {size}x{size} prints at least "
+            f"only {len(lights)} lights recovered; a {kind} prints at least "
             f"{min_lights}, so whole clues were lost to OCR and no amount "
             f"of clean numbering makes the rest reconstructable")
 
     bad = [(lg[0], lg[1]) for lg in lights
-           if lg[1] is not None and not 2 <= lg[1] <= size]
+           if lg[1] is not None and not 2 <= lg[1] <= side]
     if bad:
-        reasons.append(f"impossible light length(s) for a {size}x{size}: "
+        reasons.append(f"impossible light length(s) for a {kind}: "
                        + ", ".join(f"{n}->{l}" for n, l in bad))
 
     a_total, d_total, complete = cell_totals(across, down)
-    if complete:
+    if complete and totals:
+        lo, hi = totals
         total = a_total + d_total
         if not lo <= total <= hi:
             delta = lo - total if total < lo else total - hi

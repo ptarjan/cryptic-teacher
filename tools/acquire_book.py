@@ -348,6 +348,9 @@ def file_clues_only(puzzle_meta, across, down, identifier, clues_dir, held=None)
     from tools/file_penguin_puzzle.py, as for a grid puzzle."""
     import puzzle_integrity
     from file_penguin_puzzle import build as build_penguin
+    if clues_only.book_barred(identifier):
+        # Its size is not printed and clues_only.BUILDERS derives blocked grids alone: never a 15x15 by default.
+        return None, ["a barred book: no builder turns its answers into a barred grid, and its size is not known"]
     size = clues_only.book_size(identifier, puzzle_meta["book_number"])
     try:
         meta = build_penguin({"book_number": puzzle_meta["book_number"],
@@ -821,8 +824,9 @@ def screen_puzzles(args, puzzles, quality, rows, clues_dir):
             print(f"  #{bn} is {twin} read again: not filed", file=sys.stderr)
             rows[bn] = {"book_number": bn, "status": "duplicate-in-read", "same_as": twin}
             continue
+        barred = clues_only.book_barred(args.identifier)
         size = clues_only.book_size(args.identifier, bn)
-        reasons = list(damage) + grid_verdict.screen_spec(across, down, size)
+        reasons = list(damage) + grid_verdict.screen_spec(across, down, "barred" if barred else size)
         q = quality.get(bn, {})
         if q.get("confidence") == "low":
             reasons.append("the quality pass rated this leaf's OCR confidence low")
@@ -852,6 +856,14 @@ def screen_puzzles(args, puzzles, quality, rows, clues_dir):
                         "down": [[lg[0], lg[1], lg[2]] for lg in down]}}
         if reasons:
             rows[bn]["status"] = "rejected-before-search"
+        elif barred:
+            # The search places black squares, so none runs: the list is whole, and waits on a barred builder.
+            this_read.add_keys(pid, leaf_keys(across, down))
+            rows[bn]["status"] = "clues-only-refused"
+            if args.file:
+                _, problems = file_clues_only({"book_number": bn, "setter": p.get("setter")},
+                                              across, down, args.identifier, clues_dir)
+                rows[bn].update(filed=None, filing="refused clues-only", filing_problems=problems)
         elif args.file and held_at(puzzle_id(BOOK_SERIES, book_number(args.identifier, bn)), clues_dir, size):
             # Held clues-only already: its answers will place it, so the
             # search (most of a re-read's wall clock) is not paid again; the
