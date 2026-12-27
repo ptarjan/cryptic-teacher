@@ -474,6 +474,40 @@ def judged_by_counts(fgl, ours, counted, judge):
     return puzzle, verdict, why
 
 
+def told_grids(fgl, ours, told):
+    """(grids to join, their rows, None) of a Listener whose grid is told (--told: {"rows": [...]}, or {"add": [[row,
+    column, "r" or "b"], ...]} for bars, from 1, added to our reader's own grid), or (None, None, why). Every number our
+    reader read off a grid of its size starts that light; join() then checks the lights against the clues as ever."""
+    import reconstruct_grid as rg
+    shape = [(g["fit"].get("rows") or g["grid"]["rows"], g["fit"].get("printed") or []) for g in ours]
+    rows = told.get("rows")
+    if not rows:
+        found = {tuple(r) for r, _ in shape if r}
+        if len(found) != 1:
+            return None, None, f"held: our reader has {len(found)} grids to add the told bars to"
+        rows = [list(r) for r in found.pop()]
+        for y, x, side in told["add"]:
+            cell = rows[y - 1][x - 1]
+            if cell not in (".", "r", "b") or cell == side:
+                return None, None, f"held: no bar {side} to add at row {y}, column {x}: it reads {cell!r}"
+            rows[y - 1][x - 1] = side if cell == "." else "+"
+        rows = ["".join(r) for r in rows]
+    read = [printed for r, printed in shape if printed and r and (len(r), len(r[0])) == (len(rows), len(rows[0]))]
+    if not read:
+        return None, None, "held: the told grid is not tried: our reader read no number off a grid of its size"
+    printed = max(read, key=len)
+    at = {cells[0]: n for (n, _), cells in rg.light_cells(rows).items()}
+    if off := [[y, x, n] for y, x, n in printed if at.get((y, x)) != n]:
+        return None, None, f"gate: the told grid does not number the cells our reader read: {off[:6]}"
+    return [{"grid": bar_grid(rows), "fit": {"exact": True, "rows": rows, "printed": printed, "disagree": []}}], rows, None
+
+
+def countless(text):
+    """A clue's words without the brackets and dashes that end them: a light --told names in "nocount", whose printed
+    brackets are not its length."""
+    return re.sub(r"[\s()\d\-]+$", "", text or "")
+
+
 def typed_bars(typed, clues):
     """(rows, None) of a Mephisto whose barred grid two readers typed alike and our reader did not read so, or (None,
     why): every light clued and every count its light's (held_copies.misfit), its lights half-turn symmetric."""
@@ -878,6 +912,8 @@ def main(argv=None):
     ap.add_argument("--file", action="store_true", help="write the puzzles (default: list only, nothing written)")
     ap.add_argument("--show", type=Path, help="keep each puzzle that files in this folder")
     ap.add_argument("--one-reader", action="store_true", help="take a page one reader alone typed")
+    ap.add_argument("--told", type=Path, help='JSON {Listener id: {"rows" or "add" (told_grids), "nocount": [lights], '
+                    '"groups": [[head, tail, ...]]}}: grids and lights settled against the page pictures')
     args = ap.parse_args(argv)
     if not os.environ.get("CT_DOWNLOADS"):
         ap.error("set CT_DOWNLOADS to this machine's copy of the scans")
@@ -887,6 +923,7 @@ def main(argv=None):
     import sharded_table
     typed = {stem: r for stem, r in readers_of(args.readings).items() if stem.split("-")[0] in (args.series or SERIES)}
     printed = {r["page"]: r.get("number_printed", "") for r in tsv(args.numbers)} if args.numbers else {}
+    told_of = json.loads(args.told.read_text()) if args.told else {}
     told, told_edition = {}, {}
     for r in tsv(args.editions) if args.editions else ():
         key = r.get("id") or (r["paper"], r["date"])
@@ -936,6 +973,12 @@ def main(argv=None):
                 row.setdefault("readers", {})[name] = why
             else:
                 readings[name] = {**clues, **(figure_clues(folder / f"{stem_of[pid]}.txt") if row["series"] == "listener" else {})}
+        for light in told_of.get(pid, {}).get("nocount") or ():
+            for said in readings.values():
+                if light in said:
+                    said[light] = countless(said[light][0]), None
+            if own and light in own:
+                own[light] = countless(own[light][0]), None
         if not readings:
             row["result"] = f"held: no whole reading: {row.get('readers')}"
             return None
@@ -1113,15 +1156,30 @@ def main(argv=None):
         said = {n: v["preamble"] for n, v in notes.items() if v.get("preamble")}
         typed = {n: g for n, d in pages[pid].items() if (g := barred_rows(d / f"{stem_of[pid]}.grid"))}
         laid = listener_reading(reading, clues, alike)
+        told = told_of.get(pid) or {}
+        for group in told.get("groups") or ():
+            for light in group:
+                if light in laid["clues"]:
+                    laid["clues"][light]["group"] = list(group)
+        given = "rows" in told or "add" in told
         preamble, remark = preamble_of(reading.get("preamble"), said)
         dates = dict(dated_of("listener"))
 
         def judge(page):
-            found_grids, why = typed_listener_grids(fgl, page, typed, clues)
+            rows_told = None
+            if given:
+                found_grids, rows_told, why = told_grids(fgl, page, told)
+            else:
+                found_grids, why = typed_listener_grids(fgl, page, typed, clues)
             if why:
                 return None, {}, why
             puzzle, verdict, why = listener_puzzle(fgl, laid, found_grids, readers,
                                                    {k for k, (text, _) in own.items() if text.strip()}, list(said.values()))
+            if not why and rows_told:
+                lit = __import__("reconstruct_grid").light_cells(rows_told)
+                if verdict.get("flipped") or {(e["number"], e["direction"], e["length"]) for e in puzzle["entries"]} \
+                        != {(n, d, len(c)) for (n, d), c in lit.items()}:
+                    why = "held: the joined grid is not the told one"
             if not why:
                 if preamble:
                     puzzle["preamble"] = preamble
@@ -1129,8 +1187,10 @@ def main(argv=None):
                 why = None if result == "files" else result
             return puzzle, verdict, why
         ours = [g for gs in grids for g in gs if g["fit"]]
-        counted, unsettled = counted_grid(fgl, ours, laid["clues"])
-        row["counts"] = "settled" if counted else unsettled
+        counted, unsettled = None, None
+        if not given:  # a told grid was settled against the picture: the counts are not asked for another
+            counted, unsettled = counted_grid(fgl, ours, laid["clues"])
+            row["counts"] = "settled" if counted else unsettled
         puzzle, verdict, why = judged_by_counts(fgl, ours, counted, judge)
         row.update({k: verdict[k] for k in ("flipped", "mended", "cites", "lenient", "counted") if verdict.get(k)})
         if why:
