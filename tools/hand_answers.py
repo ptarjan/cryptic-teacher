@@ -13,7 +13,11 @@ with --replace). With --replace a puzzle's lines are judged together as one fina
 must agree with the other new words at shared cells and with every crossing answer not itself replaced
 in the same run, so a crossing pair goes in one run. Anything else is refused, the puzzle still
 all-or-nothing, and no crossing is ever blanked. --blog-post records answers read from a write-up as
-that blog's (solutions.blog/url/date, or graded on a model's file) instead of hand. A light the file marks `alteration` (a Genius or
+that blog's (solutions.blog/url/date, or graded on a model's file) instead of hand. --model replaces
+wrong answers of a model's full solve with ones worked out from the clue (a clue that was blank when the
+grid was solved, read since): no source gave them, so they stay the model's, logged in solutions.corrected
+as an annotate run's own correction is (apply_annotations.model_corrections, whose gates they pass), and
+the light's hint goes, so its clue is annotated again. A light the file marks `alteration` (a Genius or
 Azed whose rule enters a letter other than the answer's) is never replaced with its alteration.from:
 that word is the answer before the puzzle's alteration, and its crossing partners are altered too. A filled light is marked in the file's solutions.hand ({entry id: date}): the
 print's answer, certain, which no reread, repair or merge changes or drops
@@ -177,7 +181,34 @@ def writeup_detail(puzzle, post):
     return None
 
 
-def apply(rows, write=False, replace=False, post=None):
+def correct_model(puzzle, items):
+    """Replace, in a model's solve, the answers `items` name with ones worked out from the clues, judged together
+    and still the model's (apply_annotations.model_corrections); (the puzzle, the refusal or None)."""
+    import apply_annotations
+    lights = {entry_id(e): e for e in puzzle["entries"]}
+    want = {f"{number}-{direction}": word for _, number, direction, word in items}
+    if len(want) != len(items):
+        return puzzle, "a light is given twice"
+    for lid, word in want.items():
+        if lid not in lights:
+            return puzzle, f"no {lid} in {puzzle['id']}"
+        if len(lights[lid].get("group") or []) > 1:
+            return puzzle, f"{lid} is part of a linked answer, which an annotate run corrects whole"
+    fixes, problems = apply_annotations.model_corrections(puzzle, {i: {"answer": w} for i, w in want.items()})
+    if problems:
+        return puzzle, "; ".join(problems)
+    if fixes != want:
+        return puzzle, (f"{', '.join(sorted(set(want) - set(fixes)))}: not a new answer of the light's length "
+                        f"in a grid a model solved in full")
+    puzzle = apply_annotations.with_corrections(puzzle, fixes)
+    for e in puzzle["entries"]:
+        if entry_id(e) in fixes:
+            e.pop("annotation", None)
+            e.pop("annotationWithheld", None)  # both were about the old answer
+    return puzzle, None
+
+
+def apply(rows, write=False, replace=False, post=None, model=False):
     """Fill `rows` (parse's); {"done": [...], "refused": [(row, why)]}. Each puzzle is written once, only
     if every line of it was taken and the file's provenance findings gain none."""
     by_puzzle = {}
@@ -196,12 +227,14 @@ def apply(rows, write=False, replace=False, post=None):
         was = {entry_id(e): e.get("solution") for e in puzzle["entries"]}
         together = {(r[1], r[2]) for r in items} if replace else set()
         mutual = clashing(puzzle, items) if replace else None
+        if model:
+            puzzle, mutual = correct_model(puzzle, items)
         if mutual:
             out["refused"] += [(r, mutual) for r in items]
             continue
         if post:
             adopt_writeup(puzzle, post)
-        for r in items:
+        for r in () if model else items:
             why = fill(puzzle, r[1], r[2], r[3], replace, together=together, blog=post and post["blog"])
             if why:
                 out["refused"].append((r, why))
@@ -238,6 +271,8 @@ def main(argv=None):
     ap.add_argument("file", help="lines of '<puzzle id> <light> <ANSWER>', or - for stdin")
     ap.add_argument("--apply", action="store_true", help="write the files (default: check only)")
     ap.add_argument("--replace", action="store_true", help="take a hand answer over a held one")
+    ap.add_argument("--model", action="store_true",
+                    help="these correct a model's wrong answers from their clues: recorded as the model's, not the print's")
     ap.add_argument("--blog-post", help="the URL of the one write-up these answers were read from: they are "
                                         "recorded as the blog's, not as read from the print (one puzzle a run)")
     ap.add_argument("--post-date", help="that post's date, YYYY-MM-DD")
@@ -249,6 +284,9 @@ def main(argv=None):
         print(f"hand_answers: {err}", file=sys.stderr)
         return 2
     post = None
+    if args.model and (args.blog_post or args.replace):
+        print("hand_answers: --model goes with neither --replace nor --blog-post", file=sys.stderr)
+        return 2
     if args.blog_post:
         blog = file_blog_puzzles.blog_name(None, args.blog_post)
         if blog not in provenance.WRITEUP_KINDS or not provenance.ISO_DATE.fullmatch(args.post_date or "") \
@@ -257,7 +295,7 @@ def main(argv=None):
                   file=sys.stderr)
             return 2
         post = {"blog": blog, "url": args.blog_post, "date": args.post_date}
-    got = apply(rows, write=args.apply, replace=args.replace, post=post)
+    got = apply(rows, write=args.apply, replace=args.replace, post=post, model=args.model)
     verb = "filed" if args.apply else "would file"
     for pid, n, d, word in got["done"]:
         print(f"hand_answers: {verb} {pid} {n} {d} {word}")

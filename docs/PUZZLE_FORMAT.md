@@ -764,6 +764,10 @@ Other fields:
   grid (`tools/hand_answers.py`). No reread, repair or merge changes or drops them. It is no solution
   detail (not in `provenance.SOLUTION_DETAIL`), so any origin carries it, and `provenance.derive` keeps
   it on every write.
+- `solutions.corrected` ([{entry, was, now, date}]) lists a model's own answers replaced later by ones
+  worked out from the clue: by an annotate run's `answer` (`apply_annotations.model_corrections`), or by
+  `tools/hand_answers.py --model` (a clue that was blank when the grid was solved, read since). The new
+  answer is still the model's, never `printed` or `hand`.
 - `solutions.looked` ({entry id: {answer, sure, flag, now?}}) records the blind second look
   (`tools/second_look.py`) a cold-solved puzzle's cryptic and double-definition lights get once
   after validation: `answer` and `sure` (0-100) are a second solver's, given the clue and crossing

@@ -177,5 +177,35 @@ seen = {"id": "times-1", "solutions": {"origin": "model", "model": "m", "date": 
 check("a light read off the print sheds its second solve",
       H.fill(seen, 1, "across", "CAT", replace=True, today="2026-11-06") is None and "looked" not in seen["solutions"])
 
+# --model: a wrong answer of a model's solve corrected from its clue stays the model's.
+import json
+from pathlib import Path
+from groups import entry_id
+solve = json.loads(Path("tools/fixtures/times-17379-model-solved.json").read_text())
+cell_words = {}
+for e in solve["entries"]:
+    for i, rc in enumerate(H.cells(e)):
+        cell_words.setdefault(rc, []).append((e, i))
+marks = {**provenance.printed_answers(solve), **(solve["solutions"].get("graded") or {}),
+         **(solve["solutions"].get("reopened") or {})}
+light, at = next((e, i) for words in cell_words.values() if len(words) == 1 for e, i in words
+                 if len(e.get("group") or []) <= 1 and entry_id(e) not in marks)
+crossed = next(i for i, rc in enumerate(H.cells(light)) if len(cell_words[rc]) > 1)
+other = lambda i: "".join(("Q" if c != "Q" else "X") if j == i else c for j, c in enumerate(light["solution"]))
+row = lambda word: ("times-17379", light["number"], light["direction"], word)
+light["annotation"], light["annotationWithheld"] = {"x": 1}, {"why": "about the old answer"}
+lid, old = entry_id(light), light["solution"]
+got, why = H.correct_model(copy.deepcopy(solve), [row(other(at))])
+new = next(e for e in got["entries"] if entry_id(e) == lid)
+check("a model's answer is corrected at an unchecked letter", why is None and new["solution"] == other(at))
+check("its hint and withheld note go", "annotation" not in new and "annotationWithheld" not in new)
+check("it is logged as the model's, not the print's", got["solutions"]["corrected"][-1]["was"] == old
+      and lid not in (got["solutions"].get("printed") or {}) and "hand" not in got["solutions"])
+got, why = H.correct_model(copy.deepcopy(solve), [row(other(crossed))])
+check("one a crossing contradicts is refused", bool(why)
+      and next(e for e in got["entries"] if entry_id(e) == lid)["solution"] == old)
+check("the answer already there is refused", bool(H.correct_model(copy.deepcopy(solve), [row(old)])[1]))
+check("a grid no model solved is refused", bool(H.correct_model(p, [("times-1", 2, "down", "TEN")])[1]))
+
 print("FAILED" if fails else "ok")
 raise SystemExit(1 if fails else 0)
