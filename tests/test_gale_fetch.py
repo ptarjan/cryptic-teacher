@@ -697,6 +697,9 @@ cites = [urllib.parse.unquote(urllib.parse.unquote(u)) for u in urls]
 assert "Listener, 16 June 1955" in cites[1] and "Listener, 2 June 1955" in cites[0], cites
 assert gf.key("LSNR", lday, 1309, True) == "LSNR/report/1309" and gf.key("LSNR", lday) == "LSNR/1955-06-02"
 req = Path(tempfile.mkdtemp()) / "requests.txt"
+lsnr = req.parent / "lsnr.txt"
+lsnr.write_text("!LSNR/1931-10-14 XXXX/1931-10-15")
+assert gf.requested_rows(lsnr) == gf.urgent_rows(lsnr) == [("LSNR", D(1931, 10, 14))], gf.requested_rows(lsnr)
 assert gf.requested_days(req) == []
 req.write_text("1981-06-20 bad 1930-04-18\n1981-06-20\n")
 assert gf.requested_days(req) == [D(1981, 6, 20), D(1930, 4, 18)], gf.requested_days(req)
