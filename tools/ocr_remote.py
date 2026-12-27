@@ -66,6 +66,7 @@ import time
 from pathlib import Path
 import desktop_busy
 import desktop_hosts
+import gitio
 import local_config
 from desktop_busy import SSH
 
@@ -201,14 +202,10 @@ def tree_files(tree):
         name = f"tools/{name}"
         if kind == "blob" and mode != "120000" and not name.startswith(UNSHIPPED) and name != MANIFEST:
             blobs[name] = sha
-    out = subprocess.run(["git", "-C", str(root), "cat-file", "--batch"], capture_output=True, check=True,
-                         input="".join(f"{sha}\n" for sha in blobs.values()).encode()).stdout
-    files, at = {}, 0
-    for name in blobs:
-        head_end = out.index(b"\n", at)
-        size = int(out[at:head_end].split()[2])
-        files[name] = out[head_end + 1:head_end + 1 + size]
-        at = head_end + 1 + size + 1
+    files = dict(zip(blobs, gitio.blobs(blobs.values(), repo=root), strict=True))
+    gone = [name for name, data in files.items() if data is None]
+    if gone:
+        raise ValueError(f"git tree {tree}: no blob for {', '.join(gone[:3])}")
     return files
 
 

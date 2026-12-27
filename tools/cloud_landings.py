@@ -45,6 +45,7 @@ import time
 from pathlib import Path
 
 import cloud_burn as cb
+import gitio
 
 BRANCH = "burn-landings"
 FILE = "landings.json"
@@ -141,8 +142,7 @@ def settle(ledger, batch, lead, what, why="", reread=None):
 def start_workflow():
     """Have the workflow run. One that runs already goes on, and the one started waits for it to end."""
     try:
-        got = subprocess.run(["gh", "workflow", "run", WORKFLOW, "--ref", "master"], cwd=cb.REPO, capture_output=True,
-                             text=True, timeout=60, check=False)
+        got = gitio.gh(["workflow", "run", WORKFLOW, "--ref", "master"], cwd=cb.REPO, timeout=60)
         said = "" if got.returncode == 0 else got.stderr.strip()
     except (OSError, subprocess.TimeoutExpired) as e:
         said = str(e)

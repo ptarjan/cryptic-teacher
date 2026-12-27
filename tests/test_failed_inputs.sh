@@ -218,14 +218,14 @@ git -C "$sand" add puzzles/hd/undated
 git -C "$sand" -c user.name=t -c user.email=t@t commit -qm keyless
 puzzle hd-1 CAT; puzzle hd-3 EMU   # an edit HEAD lacks, a file HEAD lacks
 out=$(cd "$sand" && PYTHONPATH="$REPO/tools" python3 - <<'EOF'
-import failed_inputs as fi
+import failed_inputs as fi, subprocess
 ids = ["hd-1", "hd-2", "hd-3", "hd-4", "hd-2"]
 each = [fi.committed(i) for i in ids]
-ran, real = [], fi.subprocess.Popen
+ran, real = [], subprocess.Popen
 class Counted(real):
     def __init__(self, cmd, *a, **k):
         ran.append(cmd[3]); super().__init__(cmd, *a, **k)
-fi.subprocess.Popen = Counted
+subprocess.Popen = Counted
 with fi.one_pass():
     once = [fi.committed(i) for i in ids]
 print("same:", once == each, [bool(x) for x in each], each[0][1]["entries"][0]["solution"] == "")

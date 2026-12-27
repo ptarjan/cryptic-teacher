@@ -14,19 +14,18 @@ import argparse
 import json
 import os
 import pathlib
-import subprocess
 import sys
 import time
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
+import gitio
 import wake_room
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
 CACHE = pathlib.Path(os.environ.get("ANNOTATE_CACHE", pathlib.Path.home() / ".cache"))
 STATE = pathlib.Path(os.environ.get("SECURITY_WATCH_STATE", CACHE / "security_alert_watch.json"))
 WAKE_ROOM = os.environ.get("SECURITY_WATCH_ROOM", "web.cryptic-crosswords")
-GH = os.environ.get("GH_BIN", "gh")
 MIN_INTERVAL_S = 3600
 SOURCES = {
     "code-scanning": "repos/{owner}/{repo}/code-scanning/alerts?state=open&per_page=100",
@@ -38,8 +37,7 @@ TAIL = "Fix it in a Sonnet worker (isolation=worktree), push, re-scan, report to
 
 def fetch(endpoint):
     """Open alerts for one source, or None when the source is off (403/404)."""
-    r = subprocess.run([GH, "api", "--paginate", endpoint], capture_output=True, text=True,
-                       cwd=REPO, check=False)
+    r = gitio.gh(["api", "--paginate", endpoint], cwd=REPO)
     if r.returncode:
         err = r.stderr + r.stdout
         if "403" in err or "404" in err:

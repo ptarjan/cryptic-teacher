@@ -54,6 +54,7 @@ from groups import entry_id
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import gitio
 import json_merge
 import style_profile
 
@@ -183,27 +184,18 @@ def at_commit(commit, cwd=None):
     import subprocess
     cwd = str(cwd or root())
     try:
-        names = subprocess.run(["git", "ls-tree", "-r", "--name-only", commit, "--", REL + "/"], cwd=cwd,
-                               check=True, capture_output=True, text=True, timeout=120).stdout.split()
+        names = gitio.out("ls-tree", "-r", "--name-only", commit, "--", REL + "/", repo=cwd, timeout=120).split()
         if not names:
             names = ["tools/data/shape_reannotate.json"]
-        out = subprocess.run(["git", "cat-file", "--batch"], cwd=cwd, check=True, capture_output=True, timeout=120,
-                             input="".join(f"{commit}:{n}\n" for n in names).encode()).stdout
+        shards = gitio.blobs([f"{commit}:{n}" for n in names], repo=cwd, timeout=120)
     except (OSError, subprocess.SubprocessError):
         return None
-    rs, at = [], 0
-    while at < len(out):
-        end = out.index(b"\n", at)
-        head = out[at:end].split()
-        if len(head) < 3 or head[1] != b"blob":
-            return None
-        size = int(head[2])
-        try:
-            rs += json.loads(out[end + 1:end + 1 + size])
-        except ValueError:
-            return None
-        at = end + 1 + size + 1
-    return rs
+    if None in shards:
+        return None
+    try:
+        return [r for shard in shards for r in json.loads(shard)]
+    except ValueError:
+        return None
 
 
 #: True inside steady(): rows() answers from what it read, asking no file's stat.

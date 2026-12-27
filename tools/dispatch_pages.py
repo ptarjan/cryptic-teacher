@@ -29,6 +29,7 @@ leave puzzles unshipped.
 import subprocess
 import sys
 
+import gitio
 import last_deploy
 
 WORKFLOW = "pages.yml"
@@ -90,7 +91,7 @@ def main(argv):
         go, why = True, f"could not tell ({exc}); starting a run"
     print(f"dispatch_pages: {'start' if go else 'skip'}: {why}")
     if go:
-        subprocess.run(["gh", "workflow", "run", WORKFLOW, "--repo", argv[0], "--ref", "master"], check=True)
+        gitio.gh(["workflow", "run", WORKFLOW, "--repo", argv[0], "--ref", "master"], check=True, stdout=None, stderr=None)
     return 0
 
 
