@@ -15,8 +15,58 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-27",
+  "check": "36 entries, 64 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
+  "printed": {
+   "1-across": "CORANGLAIS",
+   "2-down": "OVER",
+   "3-down": "ACHE",
+   "5-down": "ARISE",
+   "6-down": "SIGHT",
+   "7-down": "SOLIDARITY",
+   "8-down": "HALFNELSON",
+   "9-across": "SOFA",
+   "10-across": "REDHERRING",
+   "11-across": "TIFF",
+   "12-across": "EVENT",
+   "13-down": "VAGRANT",
+   "14-down": "NIAGARA",
+   "15-across": "SABOT",
+   "16-down": "BOMBAYDUCK",
+   "17-down": "TEACH",
+   "18-across": "AWAKE",
+   "18-down": "ADDER",
+   "19-across": "ENGLAND",
+   "21-across": "DRIPS",
+   "22-across": "CHARADE",
+   "24-across": "RAYON",
+   "25-across": "ATTAR",
+   "25-down": "ASCOT",
+   "26-down": "TRAIN",
+   "27-down": "ROGUE",
+   "29-down": "WOLF",
+   "30-down": "NERO",
+   "31-across": "CHANGEOVER",
+   "33-across": "TENDERFOOT"
+  },
+  "looked": {
+   "15-down": {
+    "answer": "SECONDHAND",
+    "sure": 98,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "HIDE",
+    "sure": 93,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -36,7 +86,41 @@
      }
     ]
    },
-   "solution": "CORANGLAIS"
+   "solution": "CORANGLAIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the horn",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in a smash but at least recovering",
+       "at": 13,
+       "note": "a smash breaks things to bits, and recovering puts them back together, so these letters are rebuilt in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Losing a car",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A driver writes off a vehicle but salvages its hooter from the wreck.",
+     "walkthrough": "'Horn' looks like the one on the wrecked car; it is a woodwind instrument, whose French name means 'English horn'.",
+     "definitionFit": "This woodwind instrument, a deeper relative of the oboe, is known in English as the English horn."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "horn"
+    }
+   }
   },
   {
    "number": 2,
@@ -47,10 +131,37 @@
    },
    "length": 4,
    "clue": {
-    "text": "Its call means a 31 across in the held",
+    "text": "Its call means a 31 across in the field",
     "enumeration": "4"
    },
-   "solution": "OVEN"
+   "solution": "OVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Its call means a 31 across in the field",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Its call means a 31 across in the field",
+       "at": 0,
+       "note": "the field is a cricket field, where the umpire calls out when six balls have been bowled and the fielders swap positions"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shout from somewhere causes a switch of some kind out in the open.",
+     "walkthrough": "In cricket, bowling switches to the other end of the pitch after every six balls. The umpire announces it with a one-word call, and the fielders move round.",
+     "definitionFit": "In cricket it is a set of six deliveries, and the umpire calls the word when they are finished."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "field"
+    }
+   }
   },
   {
    "number": 3,
@@ -64,7 +175,53 @@
     "text": "Toothache no better when the offender is extracted?",
     "enumeration": "4"
    },
-   "solution": "ACHE"
+   "solution": "ACHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Toothache no better when the offender is extracted?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "no better when",
+       "at": 10,
+       "note": "no better when tells us that something remains after the treatment, so part of the word is left behind"
+      },
+      {
+       "text": "is extracted",
+       "at": 38,
+       "note": "to extract something is to pull it out, so a run of letters is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Toothache",
+       "at": 0
+      },
+      {
+       "words": "the offender",
+       "at": 25,
+       "gives": "TOOTH",
+       "note": "the offender in a case of dental pain is the bad tooth"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A dental patient still suffers after the bad molar has been pulled.",
+     "walkthrough": "The whole clue is both wordplay and definition: do to the word what the dentist does to the patient, and the pain is still there.",
+     "definitionFit": "If the pain is no better after a visit to the dentist, a dull throbbing hurt is what remains."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "extracted"
+    }
+   }
   },
   {
    "number": 4,
@@ -77,6 +234,61 @@
    "clue": {
     "text": "Whin grows from the end of the rambling wild rose",
     "enumeration": "5"
+   },
+   "solution": "GORSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Whin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "the end of the",
+         "at": 16,
+         "note": "the end of a word is its final letter, so only that one is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rambling",
+         "at": 31
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wild",
+         "at": 40,
+         "note": "wild suggests something out of control, so the letters run into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rose",
+         "at": 45
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One shrub sprouts from the tip of a straggling hedgerow flower.",
+     "walkthrough": "'Rambling' and 'wild' both look like anagram signals or both like descriptions of a rose; only 'wild' does any shuffling. Whin is a chiefly northern and Scottish name for the shrub.",
+     "definitionFit": "Whin is another name for the prickly, yellow-flowered shrub also called furze."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rambling"
+    }
    }
   },
   {
@@ -91,7 +303,35 @@
     "text": "What many workers seek to get on and get up",
     "enumeration": "5"
    },
-   "solution": "ARISE"
+   "solution": "ARISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "get up",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "A RISE",
+     "parts": [
+      {
+       "words": "What many workers seek to get on",
+       "at": 0,
+       "note": "employees who want to get on hope for more pay, which the British call by a two-word phrase where Americans say 'a raise'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ambitious employees are keen to advance and climb the ladder.",
+     "walkthrough": "'Get on' and 'get up' look like a matching pair, but the first is about pay and the second about leaving your bed.",
+     "definitionFit": "To get up is to stand or to leave one's bed, a slightly formal or biblical way of putting it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "seek"
+    }
+   }
   },
   {
    "number": 6,
@@ -105,7 +345,31 @@
     "text": "A common sense view",
     "enumeration": "5"
    },
-   "solution": "SIGHT"
+   "solution": "SIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A common sense",
+      "at": 0,
+      "meaning": "one of the five senses, common to most people: the one that uses the eyes"
+     },
+     {
+      "text": "view",
+      "at": 15,
+      "meaning": "something seen, such as a scene worth looking at"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone holds a practical, level-headed opinion.",
+     "walkthrough": "'Common sense' reads as sound judgment; split the phrase, and it is a sense that is common.",
+     "definitionFit": "Seeing is one of the five senses that most people share, and a view is a thing seen."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sense"
+    }
+   }
   },
   {
    "number": 7,
@@ -119,7 +383,39 @@
     "text": "Perhaps Roly said it to attain singleness of purpose",
     "enumeration": "10"
    },
-   "solution": "SOLIDARITY"
+   "solution": "SOLIDARITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "singleness of purpose",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Perhaps",
+       "at": 0,
+       "note": "perhaps means it could be otherwise, so the letters may be arranged another way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Roly said it",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called Roly may have spoken up to keep everyone focused.",
+     "definitionFit": "People who stand together with one shared aim, as trade unionists do, show singleness of purpose."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Perhaps"
+    }
+   }
   },
   {
    "number": 8,
@@ -139,7 +435,42 @@
      }
     ]
    },
-   "solution": "HALFNELSON"
+   "solution": "HALFNELSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hold",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "fifty per cent,",
+       "at": 5,
+       "gives": "HALF",
+       "note": "fifty per cent is one of two equal parts"
+      },
+      {
+       "words": "one whose personal column is famous",
+       "at": 24,
+       "gives": "NELSON",
+       "note": "Admiral Nelson, the British naval hero, stands on top of a famous column in Trafalgar Square, London"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Keep back a share of the earnings of a celebrated newspaper gossip writer.",
+     "walkthrough": "'Personal column' suggests a newspaper's private advertisements; this column is the stone one in London. 'Hold' is a noun from wrestling, not a verb.",
+     "definitionFit": "It is a wrestling grip, with one arm under the opponent's and the hand on the back of the neck."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "column"
+    }
+   }
   },
   {
    "number": 9,
@@ -153,7 +484,54 @@
     "text": "Putting one in this presumably safe seat would be capital",
     "enumeration": "4"
    },
-   "solution": "SOFA"
+   "solution": "SOFA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "presumably safe seat",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Putting",
+       "at": 0,
+       "note": "the clue describes putting something in to reach a longer word, so to get back we take it out"
+      },
+      {
+       "text": "in this",
+       "at": 12,
+       "note": "this stands for the word we want, which is what remains before anything goes in"
+      }
+     ],
+     "parts": [
+      {
+       "words": "would be capital",
+       "at": 41,
+       "gives": "SOFIA",
+       "note": "Sofia is the capital of Bulgaria"
+      },
+      {
+       "words": "one",
+       "at": 8,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Getting a candidate into a constituency the party cannot lose would be splendid.",
+     "walkthrough": "'Safe seat' sounds like politics, and 'capital' like 'excellent'. The clue works backwards: it tells you what the answer becomes when a letter is added.",
+     "definitionFit": "It is a piece of furniture to sit on, comfortable and with no obvious danger in it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "capital"
+    }
+   }
   },
   {
    "number": 10,
@@ -173,7 +551,42 @@
      }
     ]
    },
-   "solution": "REDHERRING"
+   "solution": "REDHERRING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a diverting subject",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "behind the Iron Curtain",
+       "at": 5,
+       "gives": "RED",
+       "note": "countries behind the Iron Curtain were communist, and red means communist"
+      },
+      {
+       "words": "Fish",
+       "at": 0,
+       "gives": "HERRING",
+       "note": "a herring is a silvery North Atlantic food fish"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Angling in Soviet waters makes an entertaining topic.",
+     "walkthrough": "'Diverting' looks like 'amusing', but here it means leading people away from the point.",
+     "definitionFit": "It is a false trail, a topic brought in to divert attention from the real issue."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "diverting"
+    }
+   }
   },
   {
    "number": 11,
@@ -187,7 +600,46 @@
     "text": "Any taken from the silk gauze leads to irritation",
     "enumeration": "4"
    },
-   "solution": "TIFF"
+   "solution": "TIFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "irritation",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "taken from",
+       "at": 4,
+       "note": "to take something from a thing is to remove it, so some letters are dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the silk gauze",
+       "at": 15,
+       "gives": "TIFFANY",
+       "note": "tiffany is a thin, gauzy silk fabric, as well as the jeweller's name"
+      },
+      {
+       "words": "Any",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Removing a bit of fine fabric makes somebody cross.",
+     "walkthrough": "The fabric is much older than the New York jeweller's fame, and is spelt just like the name.",
+     "definitionFit": "It is a fit of annoyance or a petty quarrel, so it can stand for a passing irritation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Any"
+    }
+   }
   },
   {
    "number": 12,
@@ -201,7 +653,40 @@
     "text": "That which happens in one's seventeenth year",
     "enumeration": "5"
    },
-   "solution": "EVENT"
+   "solution": "EVENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "That which happens",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "in says that what we want is contained inside the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one's seventeenth year",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something takes place when a person is sixteen.",
+     "walkthrough": "The clue seems to ask what happens to people at sixteen; the age matters only for its spelling.",
+     "definitionFit": "It is an occurrence, a thing that takes place."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "seventeenth"
+    }
+   }
   },
   {
    "number": 13,
@@ -215,7 +700,48 @@
     "text": "Tramp Virginia perhaps, on an allowance",
     "enumeration": "7"
    },
-   "solution": "VAGRANT"
+   "solution": "VAGRANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tramp",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 24,
+       "note": "in a down answer, one piece on another is written above it, so it comes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Virginia perhaps",
+       "at": 6,
+       "gives": "VA",
+       "note": "VA is the postal abbreviation for the US state of Virginia"
+      },
+      {
+       "words": "an allowance",
+       "at": 27,
+       "gives": "GRANT",
+       "note": "a grant is a sum of money allowed to somebody, such as a student"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A homeless woman, possibly called Virginia, lives on a small regular payment.",
+     "walkthrough": "Virginia looks like a woman's name, but it is the American state.",
+     "definitionFit": "A tramp is a homeless person who wanders from place to place."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Virginia"
+    }
+   }
   },
   {
    "number": 14,
@@ -229,7 +755,59 @@
     "text": "Falls like an eastern dignitary in a rain storm",
     "enumeration": "7"
    },
-   "solution": "NIAGARA"
+   "solution": "NIAGARA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Falls",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in a",
+       "at": 32,
+       "note": "in shows that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "storm",
+         "at": 42,
+         "note": "a storm throws things about, so the letters are tossed into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rain",
+         "at": 37
+        }
+       ]
+      },
+      {
+       "words": "like an eastern dignitary",
+       "at": 6,
+       "gives": "AGA",
+       "note": "an aga was a commander or person of rank in the Ottoman Empire"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Turkish grandee loses his footing in a downpour.",
+     "walkthrough": "'Falls' looks like a verb, but it is a noun: a great waterfall on the border of Canada and the United States.",
+     "definitionFit": "It is the name of the famous falls between Ontario and New York State."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Falls"
+    }
+   }
   },
   {
    "number": 15,
@@ -243,7 +821,39 @@
     "text": "Boast wildly about a shoe",
     "enumeration": "5"
    },
-   "solution": "SABOT"
+   "solution": "SABOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a shoe",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wildly about",
+       "at": 6,
+       "note": "things thrown wildly about end up out of place, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Boast",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone brags without restraint over their new footwear.",
+     "definitionFit": "It is a type of clog, carved from wood and once worn by French and Belgian peasants."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 15,
@@ -262,6 +872,31 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "SECONDHAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not in mint condition",
+      "at": 0,
+      "meaning": "a thing that has already been used by an earlier owner is no longer in perfect, new condition"
+     },
+     {
+      "text": "may be on the watch",
+      "at": 29,
+      "meaning": "a watch may have a thin pointer that sweeps round once a minute"
+     }
+    ],
+    "explanation": {
+     "surface": "A person who is a little the worse for wear could still be keeping guard.",
+     "walkthrough": "'On the watch' suggests a lookout, but the watch is the kind worn on a wrist.",
+     "definitionFit": "Goods bought used are not in mint condition, and a watch may have a pointer that counts sixty to the minute."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "watch"
+    }
    }
   },
   {
@@ -282,7 +917,48 @@
      }
     ]
    },
-   "solution": "BOMBAYDUCK"
+   "solution": "BOMBAYDUCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fish",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gets",
+       "at": 13,
+       "note": "one piece gets another, so the second is added after the first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Eastern city",
+       "at": 0,
+       "gives": "BOMBAY",
+       "note": "Bombay is the former name of Mumbai, in India"
+      },
+      {
+       "words": "nothing",
+       "at": 18,
+       "gives": "DUCK",
+       "note": "a duck is a score of nothing in cricket"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A town in Asia receives no payment for its seafood.",
+     "walkthrough": "A batsman who scores nothing in cricket is said to be out for a duck. The food named here is no bird.",
+     "definitionFit": "Despite its name it is a small fish, the bummalo, dried and eaten with curry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nothing"
+    }
+   }
   },
   {
    "number": 17,
@@ -296,7 +972,39 @@
     "text": "Impart knowledge to ruin the cheat",
     "enumeration": "5"
    },
-   "solution": "TEACH"
+   "solution": "TEACH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Impart knowledge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "ruin the",
+       "at": 20,
+       "note": "to ruin a thing is to wreck it, so the letters are broken up and set differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cheat",
+       "at": 29
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pass on what you know in order to bring down a swindler.",
+     "definitionFit": "To impart knowledge is to give lessons, as a schoolmaster does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cheat"
+    }
+   }
   },
   {
    "number": 18,
@@ -310,7 +1018,40 @@
     "text": "A time for the keen to be vigilant:",
     "enumeration": "5"
    },
-   "solution": "AWAKE"
+   "solution": "AWAKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "vigilant",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "time for the keen",
+       "at": 2,
+       "gives": "WAKE",
+       "note": "a keen is a lament for the dead, and a wake is the watch beside a body when keening is done"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Enthusiastic people should be on the alert at this moment.",
+     "walkthrough": "'The keen' looks like eager people. It is an Irish funeral lament, wailed over the dead.",
+     "definitionFit": "Someone vigilant is alert and not asleep."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "keen"
+    }
+   }
   },
   {
    "number": 18,
@@ -324,7 +1065,46 @@
     "text": "A venomous creeper steps off the top",
     "enumeration": "5"
    },
-   "solution": "ADDER"
+   "solution": "ADDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A venomous creeper",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "off the top",
+       "at": 25,
+       "note": "in a down answer the top is the first letter, so taking it off removes that letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "steps",
+       "at": 19,
+       "gives": "LADDER",
+       "note": "a ladder is a set of steps for climbing"
+      },
+      {
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poisonous climbing plant goes over the edge of a wall.",
+     "walkthrough": "'Creeper' suggests a plant and 'steps' a verb; the creeper is an animal, and the steps are the kind you climb.",
+     "definitionFit": "It is a poisonous snake, a viper, which creeps along the ground."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "creeper"
+    }
+   }
   },
   {
    "number": 19,
@@ -339,7 +1119,48 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "ENGLAND"
+   "solution": "ENGLAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Country",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "and",
+       "at": 30,
+       "note": "and joins the second part of the name on after the first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in French",
+       "at": 20,
+       "gives": "EN",
+       "note": "the French word for 'in' is 'en'"
+      },
+      {
+       "words": "finishes in its own tongue",
+       "at": 34,
+       "gives": "GLAND",
+       "note": "after its French opening, the rest of the name is an ordinary English word, gland, an organ of the body"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nation begins its speech in one language and ends it in another.",
+     "walkthrough": "The clue describes the name itself: it opens with a French word, and what is left over is a word in the country's own language.",
+     "definitionFit": "It is a country of the United Kingdom, and its own tongue is the language of this clue."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tongue"
+    }
+   }
   },
   {
    "number": 20,
@@ -352,6 +1173,49 @@
    "clue": {
     "text": "It provides an interruption for many in deep sleep",
     "enumeration": "5"
+   },
+   "solution": "COMMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It provides an interruption",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 37,
+       "note": "in shows that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "deep sleep",
+       "at": 40,
+       "gives": "COMA",
+       "note": "a coma is a state of deep unconsciousness"
+      },
+      {
+       "words": "many",
+       "at": 32,
+       "gives": "M",
+       "note": "M is the Roman numeral for a thousand, which is a large number"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A noise wakes a crowd of people who are fast asleep.",
+     "walkthrough": "The interruption is in a sentence, not in anybody's rest.",
+     "definitionFit": "This punctuation mark makes a short pause in a sentence."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "interruption"
+    }
    }
   },
   {
@@ -366,7 +1230,33 @@
     "text": "Taps may produce them if faulty",
     "enumeration": "5"
    },
-   "solution": "DRIPS"
+   "solution": "DRIPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Taps may produce them if faulty",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Taps may produce them if faulty",
+       "at": 0,
+       "note": "a tap with a worn washer lets water escape a little at a time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bad plumbing leads to something unwanted.",
+     "walkthrough": "A tap is what Americans call a faucet. The clue is close to a straight description.",
+     "definitionFit": "A leaking tap lets water fall in single drops."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -380,7 +1270,35 @@
     "text": "Its players have a word for it, as you may guess",
     "enumeration": "7"
    },
-   "solution": "CHARADE"
+   "solution": "CHARADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Its players have a word for it, as you may guess",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Its players have a word for it, as you may guess",
+       "at": 0,
+       "note": "in this party game the players choose a word and act it out, and the others have to guess it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People who take part in something have their own name for it, unsurprisingly.",
+     "walkthrough": "'Have a word for it' and 'as you may guess' are both everyday phrases to be taken literally: there is a word, and you may guess it.",
+     "definitionFit": "In the party game, a word is acted out in silence, syllable by syllable, for others to guess."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "guess"
+    }
+   }
   },
   {
    "number": 23,
@@ -393,6 +1311,40 @@
    "clue": {
     "text": "As fine a thing as ever revealed a town",
     "enumeration": "5"
+   },
+   "solution": "NEATH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a town",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "revealed",
+       "at": 24,
+       "note": "revealed means brought into view, so something concealed in the words is uncovered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "As fine a thing as ever",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A place comes into sight looking as splendid as it always did.",
+     "walkthrough": "The admiring phrase matters only for its spelling. The town is in South Wales, near Swansea.",
+     "definitionFit": "It is an industrial town in South Wales, near Swansea."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "revealed"
+    }
    }
   },
   {
@@ -407,7 +1359,40 @@
     "text": "Synthetic material from a painter at a distance",
     "enumeration": "5"
    },
-   "solution": "RAYON"
+   "solution": "RAYON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Synthetic material",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a painter",
+       "at": 24,
+       "gives": "RA",
+       "note": "RA is the abbreviation for Royal Academician, a member of London's Royal Academy of Arts"
+      },
+      {
+       "words": "at a distance",
+       "at": 34,
+       "gives": "YON",
+       "note": "yon is an old or dialect word for over there"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artist some way off supplies some artificial stuff.",
+     "definitionFit": "It is a man-made textile fibre produced from cellulose, once sold as artificial silk."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "painter"
+    }
+   }
   },
   {
    "number": 25,
@@ -421,7 +1406,51 @@
     "text": "It has a fragrance that the sailor follows at first",
     "enumeration": "5"
    },
-   "solution": "ATTAR"
+   "solution": "ATTAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It has a fragrance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "follows",
+       "at": 35,
+       "note": "one piece follows another, so it is written after it"
+      },
+      {
+       "text": "first",
+       "at": 46,
+       "note": "first says which piece stands at the front"
+      }
+     ],
+     "parts": [
+      {
+       "words": "at",
+       "at": 43
+      },
+      {
+       "words": "the sailor",
+       "at": 24,
+       "gives": "TAR",
+       "note": "tar is an old informal word for a sailor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seaman is drawn along by a pleasant scent to begin with.",
+     "walkthrough": "'At first' looks like one phrase meaning 'to begin with'; split it, and 'at' is what comes first.",
+     "definitionFit": "It is a perfumed oil distilled from rose petals."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "first"
+    }
+   }
   },
   {
    "number": 25,
@@ -435,7 +1464,46 @@
     "text": "A northerner, come south for the races?",
     "enumeration": "5"
    },
-   "solution": "ASCOT"
+   "solution": "ASCOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the races",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "come south",
+       "at": 14,
+       "note": "in a down answer south is downwards, so the next piece is written below"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "northerner",
+       "at": 2,
+       "gives": "SCOT",
+       "note": "a Scot comes from Scotland, the northern part of Great Britain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody from up north travels down for a day of horse racing.",
+     "walkthrough": "'Come south' suits the surface as well as the grid: the racecourse is in Berkshire, in southern England.",
+     "definitionFit": "It is the English racecourse known for its royal meeting in June, so its name stands for the races held there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "south"
+    }
+   }
   },
   {
    "number": 26,
@@ -449,7 +1517,31 @@
     "text": "It may have to be supported during the ceremony, yet get taken on the honeymoon",
     "enumeration": "5"
    },
-   "solution": "TRAIN"
+   "solution": "TRAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It may have to be supported during the ceremony",
+      "at": 0,
+      "meaning": "the long trailing part of a bride's dress is carried by bridesmaids or pages at the wedding"
+     },
+     {
+      "text": "get taken on the honeymoon",
+      "at": 53,
+      "meaning": "newly-weds may travel by rail to their holiday"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody shaky at the wedding is still brought along on the trip afterwards.",
+     "walkthrough": "It sounds like a feeble guest or a nervous groom, but the clue is about a dress and then a railway.",
+     "definitionFit": "Bridesmaids hold up the long back of a wedding dress, and the couple may go away by rail."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "supported"
+    }
+   }
   },
   {
    "number": 27,
@@ -464,7 +1556,59 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "ROGUE"
+   "solution": "ROGUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he probably deserves to",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 20,
+       "note": "inside shows that one piece is put within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Be sorry",
+       "at": 0,
+       "gives": "RUE",
+       "note": "to rue something is to regret it"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 15,
+         "note": "back means in the opposite direction, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "go",
+         "at": 12
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A former convict regrets returning to prison, though it may serve him right.",
+     "walkthrough": "'Go back inside' reads as a return to prison. The definition leans on that picture: he is the sort who deserves to be there.",
+     "definitionFit": "A scoundrel or dishonest man probably deserves to go back to prison."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "inside"
+    }
+   }
   },
   {
    "number": 28,
@@ -477,6 +1621,35 @@
    "clue": {
     "text": "Bigoted people are often so bound",
     "enumeration": "4"
+   },
+   "solution": "HIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bigoted people are often so bound",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bigoted people are often so bound",
+       "at": 0,
+       "note": "'bound' can be the second half of a longer word for narrow-minded, and the clue wants the first half, an animal's skin"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Prejudiced people are frequently tied up in some way.",
+     "walkthrough": "The clue asks for what goes in front of 'bound' to describe a bigot. The same phrase, taken literally, suits a book covered in leather.",
+     "definitionFit": "Narrow-minded people are called hidebound, as if their own skin were too tight for them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bound"
+    }
    }
   },
   {
@@ -491,7 +1664,35 @@
     "text": "A beastly impersonator woollen-clad",
     "enumeration": "4"
    },
-   "solution": "WOLF"
+   "solution": "WOLF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A beastly impersonator woollen-clad",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A beastly impersonator woollen-clad",
+       "at": 0,
+       "note": "the proverbial animal that passes itself off as a harmless one by wearing its fleece"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nasty mimic performs in a jumper.",
+     "walkthrough": "'Beastly' looks like 'unpleasant', but it means 'being an animal'. The woollen clothing is sheep's clothing, from the Gospel of Matthew.",
+     "definitionFit": "The proverbial dangerous animal in sheep's clothing is disguised in wool."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "beastly"
+    }
+   }
   },
   {
    "number": 30,
@@ -505,7 +1706,38 @@
     "text": "A tyrant appearing in fine robes",
     "enumeration": "4"
    },
-   "solution": "NERO"
+   "solution": "NERO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A tyrant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "appearing in",
+       "at": 9,
+       "note": "appearing in means it can be seen within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fine robes",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A despot shows himself in splendid clothes.",
+     "definitionFit": "He was a cruel Roman emperor of the first century, remembered as a tyrant."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 31,
@@ -525,7 +1757,41 @@
      }
     ]
    },
-   "solution": "CHANGEOVER"
+   "solution": "CHANGEOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a transition",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Shift",
+       "at": 0,
+       "gives": "CHANGE",
+       "note": "to shift is to alter or move to something different"
+      },
+      {
+       "words": "2 down",
+       "at": 9,
+       "gives": "OVER",
+       "note": "this points to the solution at 2 down, the cricket umpire's call"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Workers move across to a new arrangement.",
+     "walkthrough": "The number sends you to another clue, whose solution is used here as plain letters.",
+     "definitionFit": "It is a switch from one system or situation to another."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Shift"
+    }
+   }
   },
   {
    "number": 32,
@@ -538,6 +1804,44 @@
    "clue": {
     "text": "A famous resort, relatively sound",
     "enumeration": "4"
+   },
+   "solution": "NICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A famous resort",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "NICE",
+     "indicators": [
+      {
+       "text": "sound",
+       "at": 28,
+       "note": "sound points to how a word is heard, not how it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "relatively",
+       "at": 17,
+       "gives": "NIECE",
+       "note": "relatively is taken as 'in the manner of a relative', and a niece is a relative"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A well-known holiday town is in fairly good shape.",
+     "walkthrough": "'Relatively sound' looks like 'fairly reliable'; it means 'with the sound of a relative'. The resort is on the French Riviera.",
+     "definitionFit": "It is a famous seaside city on the French Riviera, long popular with holidaymakers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "relatively"
+    }
    }
   },
   {
@@ -549,10 +1853,38 @@
    },
    "length": 10,
    "clue": {
-    "text": "The apprentice who is forced to 20 slow?",
+    "text": "The apprentice who is forced to go slow?",
     "enumeration": "10"
    },
-   "solution": "TENDERFOOT"
+   "solution": "TENDERFOOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The apprentice who is forced to go slow?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The apprentice who is forced to go slow?",
+       "at": 0,
+       "note": "a beginner's name that, split in two, describes someone whose sore sole makes walking painful"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trainee is made to work at a reduced pace.",
+     "walkthrough": "'Go slow' suggests an industrial protest, but here it is about walking: anyone sore below the ankle has to take it gently.",
+     "definitionFit": "It is a newcomer or novice, and the name suggests someone too sore to walk fast."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "slow"
+    }
+   }
   }
  ]
 }
