@@ -1053,6 +1053,21 @@ def can_ocr():
     return bool(ocr_remote.hosts()) or importlib.util.find_spec("rapidocr") is not None
 
 
+#: Clues read again, each off its own crop, and agreed by two readers, for the ones the page vote left blank:
+#: "number clue text letter_count readers", tab-separated, clue as "26a", text "" where still unagreed.
+REREAD = CACHE / "reread.tsv"
+
+
+def reread_clues(number):
+    """{light: "text (count)"} REREAD gives No `number`, past scan_copy's filters: they hold a page read's
+    doubtful words, and these are agreed, misprints ("peform") and all."""
+    if not REREAD.exists():
+        return {}
+    rows = (line.split("\t") for line in REREAD.read_text().splitlines()[1:])
+    return {(int(r[1][:-1]), {"a": "across", "d": "down"}[r[1][-1]]): f"{r[2]} ({r[3]})"
+            for r in rows if r[0] == str(number) and r[2]}
+
+
 def read_scan(path, number, ocr=True):
     """The copy dict assemble() takes, read off a scan by the shared clue vote
     (gale_listener.read_page: every ocr_clues reader, voted) and the barred
@@ -1067,7 +1082,7 @@ def read_scan(path, number, ocr=True):
     if store.exists():
         got = json.loads(downloads.read_text(store))
         if got["sha"] == sha and got["version"] == SCAN_VERSION:
-            return scan_copy(got)
+            return scan_copy(got, reread_clues(number))
     if not ocr:
         return "scan"
     img = page_image(path)
@@ -1093,7 +1108,7 @@ def read_scan(path, number, ocr=True):
            "clues": {k: [t, e] for k, (t, e, _g) in (voted or {}).items()}}
     SCAN_STORE.mkdir(parents=True, exist_ok=True)
     store.write_text(json.dumps(got))
-    return scan_copy(got)
+    return scan_copy(got, reread_clues(number))
 
 
 #: A scan's reader runs two words together where the print spaces them
@@ -1167,8 +1182,8 @@ def light_lengths(rows):
     return {f"{n}-{d}": len(cells) for (n, d), cells in rg.light_cells(rows).items()}
 
 
-def scan_copy(got):
-    """read_scan's stored reading as the copy dict assemble() takes."""
+def scan_copy(got, reread=None):
+    """read_scan's stored reading as the copy dict assemble() takes, `reread` (reread_clues) over it."""
     rows = got["rows"]
     printed = {}
     if rows and got["exact"]:
@@ -1200,6 +1215,7 @@ def scan_copy(got):
         ok = text and not ocr_clues.suspect(text) and not any(
             run_together(w) for w in re.findall(r"[A-Za-z'\u2019]+", text))
         clues[light] = f"{text} ({enum})" if ok and enum else text if ok else ""
+    clues.update({light: text for light, text in (reread or {}).items() if light in lengths})
     return {"number": None, "preamble": "", "title": "", "grid": rows, "printed": printed,
             "clues": clues}
 
