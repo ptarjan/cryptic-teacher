@@ -171,7 +171,7 @@ check "prereset_backfill.sh calls worker_second_look_sweep once" "$(grep -c '^wo
 check "after the dry-run exit" \
   "$(awk '/dry run — nothing spent/{d=1} /^worker_second_look_sweep/{print d}' tools/prereset_backfill.sh)" 1
 
-shadow_agrees "$d/verdicts" "reopen ship ship ship ship"
+decided "$d/verdicts" "reopen ship ship ship ship"
 
 echo
 [ "$fails" -eq 0 ] && echo ok || { echo "$fails FAILED"; exit 1; }

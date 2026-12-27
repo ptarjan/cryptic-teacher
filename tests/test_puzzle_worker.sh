@@ -509,26 +509,9 @@ check "restored into tools/ for annotate_check, landing as the run's session" \
 check "never over a live run's _ann file" "$(got again)" "1"
 
 echo "a run wrong only in blank clues ships the hints that validated (nation-3405, 10-12)"
-# shellcheck disable=SC2329  # its stubs are called by the sourced worker
-blanks() (   # vlog-text [deploy-rc]
-  # shellcheck disable=SC2034  # read by the sourced worker
-  WORKER_JOB="test"
-  . tools/puzzle_worker.sh
-  python3() { [ "$1" = tools/validate_annotations.py ] && return "${DEPLOY_RC:-0}"; echo x.json; }
-  printf '%s\n' "$1" >"$stub/vlog"
-  DEPLOY_RC="${2:-0}" worker_only_blanks pw-blank "$stub/vlog"
-  echo "rc=$?"
-)
-out=$(blanks $'nation-3405 (K and P): 28/30 annotated — FAIL\n  warn: 29A: no annotation — solved twice\n  ERROR: 22D: no annotation. Every clue')
-check "only a blank failed: it ships" "$(got rc)" "0"
-out=$(blanks $'x: 28/30 annotated — FAIL\n  ERROR: 22D,3A: no annotation. Every clue\n  ERROR: 15A: block gives II')
-check "a blank beside any other error: parked as before" "$(got rc)" "1"
-out=$(blanks $'x: 0/30 annotated — FAIL\n  ERROR: 1A,2A: no annotation. Every clue')
-check "no hint at all: nothing to ship" "$(got rc)" "1"
-out=$(blanks $'x: 28/30 annotated — FAIL\n  ERROR: 22D: no annotation. Every clue' 1)
-check "the deploy's rules refuse it: parked" "$(got rc)" "1"
-check "worker_finish ships it, and records it so the hole is not bought again" \
-  "$(grep -c 'worker_only_blanks "\$id" "\$vlog"' tools/puzzle_worker.sh) $(grep -c 'record annotate "\$1" --judged --reason "\$4"' tools/puzzle_worker.sh)" "2 1"
+# What counts as only blank is the table's: tests/test_worker_verdict.py.
+check "worker_finish records it so the hole is not bought again" \
+  "$(grep -c 'record annotate "\$1" --judged --reason "\$4"' tools/puzzle_worker.sh)" "1"
 check "worker_finish drops only the failing clues (drop_failed_clues.py), then validates what is left as blanks" \
   "$(grep -c 'python3 tools/drop_failed_clues.py "\$id"' tools/puzzle_worker.sh)" "1"
 
@@ -729,7 +712,7 @@ check "one that lost a clue: each is asked for its own loss line" "$(got valid)"
 out=$(bagcheck "Backfill features for" none)
 check "a features bag, written to before its check, is asked nothing here" "$(got calls)$(got valid)" " whole="
 check "_worker_finish skips its check only for a puzzle the bag's answered for" \
-  "$(grep -c '\[ -z "\${WORKER_BAG_VALID\[\$id\]:-}" \] && ! worker_check validate tools/validate_annotations.py "\$id"' tools/puzzle_worker.sh)" "1"
+  "$(grep -c '\[ -n "\${WORKER_BAG_VALID\[\$id\]:-}" \] || worker_check validate tools/validate_annotations.py "\$id"' tools/puzzle_worker.sh)" "1"
 
 echo "landings side by side commit one at a time"
 # shellcheck disable=SC2329,SC2030,SC2031  # its functions are called through worker_in_turn
@@ -885,7 +868,7 @@ echo "deferred: permission denied on the media disk (/m/a.pdf) -- STOP NOW: x" >
 out=$(LOG="$stub/denied.log" nochange Annotate)
 check "a run that changed nothing after the media disk refused it a file is deferred, nothing recorded or tried" \
   "$(got rc)|$(got recorded)|$(got marked)|$(got post)" "1 returned=1|0|0|none"
-shadow_agrees "$stub/verdicts" "ship-rows ship-rows ship-rows no-change put-back ship-rows put-back"
+decided "$stub/verdicts" "ship-rows ship-rows ship-rows no-change put-back ship-rows put-back"
 
 [ "$fails" = 0 ] && echo "puzzle worker: all checks passed" || echo "puzzle worker: $fails FAILED"
 exit $((fails > 0))
