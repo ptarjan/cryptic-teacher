@@ -117,6 +117,9 @@ fi
 # GENERATED); an unknown kind gets them.
 # shellcheck disable=SC2034  # read by the sourced nightly_worktree.sh
 [ "${1:-}" = unit ] && [ "$(python3 tools/daily_units.py generated "${2:-}")" = none ] && CT_GENERATED=none
+# A unit the queue did not start (#cryptic-crosswords runs `unit reports` itself) takes a tree of its own:
+# in the choice's, it held every choice of puzzles up for as long as it ran.
+[ "${1:-}" = unit ] && [ "${CT_IN_WORKTREE:-0}" != 1 ] && export CT_JOB="${CT_JOB:-daily_hand}"
 # shellcheck disable=SC2034  # read by the sourced nightly_worktree.sh
 CT_SALVAGE_PATHS=""
 . "$(dirname "$0")/nightly_worktree.sh"
