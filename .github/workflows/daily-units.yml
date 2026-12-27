@@ -312,7 +312,7 @@ jobs:
           bash tools/ci_unit_rc.sh "fetch_puzzle.py --retire-yielded-books" "$rc" || echo "failed=$failed retire-books" >> "$GITHUB_ENV"
           tools/ci_commit.sh "Daily retire-books"
           rc=0
-          PYTHONUNBUFFERED=1 python3 tools/clues_only.py fold-copies 2>&1 | tee /tmp/fold-copies.out || rc=${PIPESTATUS[0]}
+          PYTHONUNBUFFERED=1 python3 tools/clues_only.py fold-copies --dry-run 2>&1 | tee /tmp/fold-copies.out || rc=${PIPESTATUS[0]}
           bash tools/ci_unit_rc.sh "clues_only.py fold-copies" "$rc" || echo "failed=$failed fold-copies" >> "$GITHUB_ENV"
           git add -A
           tools/ci_commit.sh --staged "Fold the book copies of puzzles held with a grid"
