@@ -152,9 +152,10 @@ import { burstState, celebrateParts, checkComplete } from "./celebrate.js";
 
   export function openPuzzle(id, chosen = true) {
     const puzzle = window.CRYPTIC_PUZZLES[id];
-    // Not fetched yet: fetch it and come back, unless the server has already answered without it.
+    // Not fetched yet: fetch it, and come back only if it came. A failed fetch leaves the id free to be asked for
+    // again, so coming back without it would ask for ever.
     if (!puzzle) {
-      if (puzzleLoad[id] !== 1) loadPuzzle(id, () => openPuzzle(id, chosen));
+      if (puzzleLoad[id] !== 1) loadPuzzle(id, () => { if (window.CRYPTIC_PUZZLES[id]) openPuzzle(id, chosen); });
       return;
     }
     S.P = puzzle;
