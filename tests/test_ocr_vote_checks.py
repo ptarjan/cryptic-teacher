@@ -254,8 +254,14 @@ kinds = lambda t: [why for _, why in oc.stray(t)]
 check("a word doubled", ["a word doubled"], kinds("Study the money of country country"))
 check("a pair English doubles is not (mirror)", [], kinds("Last in in the river"))
 check("a pair with a mark between is not (mirror)", [], kinds("Hear, hear - deal in canvas"))
-check("an earlier word repeated inside the clue", ["an earlier word repeated inside the clue"],
-      kinds("Plan is to Plan destroy"))
+check("an earlier word repeated inside the clue is flagged for a mend", [(3, oc.EARLIER_REPEAT)],
+      oc.strays("Plan is to Plan destroy"))
+check("... and alone refuses no clue (the print's: mephisto-1959 7D)", ([], []),
+      (kinds("Plan is to Plan destroy"), oc.suspect("Persian hookah put on a new Persian carpet")))
+check("a clue opening on a word said again is the print's (mephisto-114 16D, Times 3522 11A)", [[], [], []],
+      [kinds(t) for t in ("Must must be must!", "Port port", "NYMPH nymph")])
+check("an ellipsis parts two words (mephisto-1878 28A)", ([], ["teh"]),
+      (oc.suspect("Early ape, one before d…donkey"), [t for t, _ in oc.suspect("so of...teh day")]))
 check("a repeat that reads as a phrase is not (mirror)", [], kinds("The art of The Times rush-hour commuter?"))
 check("a repeat after a sentence's end is not (mirror)", [], kinds("Jack and Dora wrong? Jack might be"))
 check("a stray letter inside the clue", ["a stray letter"], kinds("Ill temper visible round t the heart of Naples"))

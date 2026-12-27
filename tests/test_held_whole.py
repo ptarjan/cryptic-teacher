@@ -28,12 +28,11 @@ from PIL import Image
 from _check import detailed as check, fails
 
 
-# suspect: repeated word asPrinted keeps; lone letter stays flagged
+# suspect: a repeated word inside a clue stands; lone letter stays flagged
 pun = "Island where Persian king invested Persian capital"
-check("repeat flagged unprinted", [w for _, w in ocr_clues.suspect(pun)] == ["an earlier word repeated inside the clue"], ocr_clues.suspect(pun))
-check("repeat stands when asPrinted keeps it", ocr_clues.suspect(pun, printed=["Persian"]) == [], ocr_clues.suspect(pun, printed=["Persian"]))
+check("an earlier word repeated refuses nothing", ocr_clues.suspect(pun) == [], ocr_clues.suspect(pun))
 # a word doubled: the same, unless the word is one asPrinted may keep for its spelling alone, or stands a third time
-for clue, word in (("Could he eat a dozen dozen oysters?", "dozen"), ("Alter alter", "alter"),
+for clue, word in (("Could he eat a dozen dozen oysters?", "dozen"), ("Then alter alter it", "alter"),
                    ("Regular standard not all all there", "all"), ("It is finished with you you may need it", "you")):
     check(f"doubled {word!r} flagged unprinted", ocr_clues.suspect(clue) == [(word, "a word doubled")], ocr_clues.suspect(clue))
     check(f"doubled {word!r} stands when asPrinted keeps it", ocr_clues.suspect(clue, printed=[word]) == [], ocr_clues.suspect(clue, printed=[word]))
@@ -43,7 +42,7 @@ twice = [spelt, "Follow the ignis over the marsh"]
 check("two readings hold the spelling of an unlisted word", "ignis" in ocr_clues.printed_alike(spelt, twice), ocr_clues.printed_alike(spelt, twice))
 check("... which does not vouch it doubled", ocr_clues.suspect(spelt, printed=["ignis"]) == [("ignis", "a word doubled")],
       ocr_clues.suspect(spelt, printed=["ignis"]))
-check("... nor a capitalised one kept for an earlier repeat", ocr_clues.suspect("Persian Persian king invested Persian capital", printed=["Persian"])
+check("... nor a capitalised one said twice over", ocr_clues.suspect("Persian Persian king invested Persian capital", printed=["Persian"])
       == [("Persian", "a word doubled")], ocr_clues.suspect("Persian Persian king invested Persian capital", printed=["Persian"]))
 check("a small word the clue holds elsewhere too stands doubled", ocr_clues.suspect("Make for for those at sea for once", printed=["for"]) == [])
 lone = "freed f not at a seance"

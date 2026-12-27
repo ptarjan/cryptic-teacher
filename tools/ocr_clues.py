@@ -4693,7 +4693,10 @@ def strays(text):
     that no print has there:
       - a word printed again straight after itself with nothing between
         ("composer composer"; k is the second), unless the corpus's clues
-        print that pair DOUBLE_FLOOR times ("in in", "very very");
+        print that pair DOUBLE_FLOOR times ("in in", "very very") or the
+        clue opens on it, capitalised then not ("Trial trial", "NYMPH
+        nymph", "Must must be must!": the setter's word said again; a line
+        read twice gives the same capital again);
       - a capitalised word inside a sentence repeating an earlier word of
         the clue, where it breaks the phrase: the corpus's clues never print
         it before the next word and do print the words either side of it
@@ -4715,6 +4718,7 @@ def strays(text):
     for k in range(1, len(raw)):
         a, b = bare[k - 1], bare[k]
         if a.isalpha() and len(a) > 1 and a.lower() == b.lower() and raw[k - 1] == a and raw[k].startswith(b) \
+                and not (k == 1 and a[0].isupper() and b.islower()) \
                 and (pair_count(f"{a.lower()} {a.lower()}") or 0) < DOUBLE_FLOOR:
             out.append((k, "a word doubled"))
     spaced = {k for i, j, _ in spaced_runs(raw) for k in range(i, j)}
@@ -4726,7 +4730,7 @@ def strays(text):
                 and heads and raw[k + 1][0].islower():
             before, after = bare[k - 1].lower(), heads[0].lower()
             if not pair_count(f"{w.lower()} {after}") and pair_count(f"{before} {after}"):
-                out.append((k, "an earlier word repeated inside the clue"))
+                out.append((k, EARLIER_REPEAT))
         seen.update(t.lower() for t in tokens(raw[k]))
     for k, s in enumerate(bare):
         if len(s) != 1 or not s.islower() or s in LONE_LETTER_OK or k in spaced \
@@ -4743,10 +4747,17 @@ def strays(text):
     return sorted(out)
 
 
+#: EARLIER_REPEAT: strays()' flag that only mends. A capitalised word said twice inside a clue is mostly the setter's ("a Turkish
+#: commander ... a Turkish dagger"): unstrayed() takes it out where a reading prints its neighbours together, and where no reading
+#: does, every reading holds it, so the clue is not refused. 12-27: of the lights blank for it, every one read on the page (23 of
+#: 30; 7 pages unreadable) prints the word twice, as do all 65 filed or unfiled clues it still flagged.
+EARLIER_REPEAT = "an earlier word repeated inside the clue"
+
+
 def stray(text):
-    """[(token, why)] for each token strays() flags."""
+    """[(token, why)] for each token strays() flags that refuses the clue (not EARLIER_REPEAT)."""
     raw = (text or "").split()
-    return [(raw[k], why) for k, why in strays(text)]
+    return [(raw[k], why) for k, why in strays(text) if why != EARLIER_REPEAT]
 
 
 #: The widest stretch of a clue's tokens respaced() closes up and reparts (a spaced pair of short words, "T r i m t w o - striper").
@@ -4950,17 +4961,21 @@ def mc_named(word):
 DASH_JOIN = re.compile(r"(?<=[A-Za-z.,;:?!)\"'”’])(?:[—–]{1,2}|-{2,3})(?=[\"'(“‘]?[A-Za-z])")
 #: A DASH_JOIN dash after a word's comma or stop ("end,—or"): never inside one word.
 STOPPED_DASH = re.compile(r"[A-Za-z][.,;:?!](?:[—–]{1,2}|-{2,3})(?=[\"'(“‘]?[A-Za-z])")
+#: ELLIPSIS_JOIN: an ellipsis set close up between two words ("loads…quite", "fruit....for", a blanked word's "d…donkey"). It parts
+#: them always, since no word holds one; two stops are a speck's and part nothing.
+ELLIPSIS_JOIN = re.compile(r"(?<=[A-Za-z.,;:?!)\"'”’])(?:…|\.{3,})[.…]*(?=[\"'(“‘]?[A-Za-z])")
 
 
 def dash_parted(raws, keep=()):
-    """The tokens `raws` with each one DASH_JOIN joins cut at its dashes, so
+    """The tokens `raws` with each one ELLIPSIS_JOIN joins cut there, and each
+    one DASH_JOIN joins cut at its dashes, so
     suspect() judges each word on its own ("Beat,—with" is "Beat," and
     "with"). A dash that joins what reads as one word ("some—thing") is a
     reader's hyphen and stays, for MARK_IN_WORD to judge, as does a token in
     `keep` (suspect's `printed`). A dash after a stop parts two words even
     where their letters join into one ("end,—or" is no "endor": r23)."""
     out = []
-    for raw in raws:
+    for raw in (part for whole in raws for part in ([whole] if whole in keep else ELLIPSIS_JOIN.split(whole)) if part):
         parts = [] if raw in keep else DASH_JOIN.split(raw)
         if len(parts) > 1 and (STOPPED_DASH.search(raw) or
                                not known(plain("".join(re.sub(r"[^A-Za-z]", "", p) for p in parts)).lower())):
@@ -5108,10 +5123,6 @@ def suspect(text, vouched=(), printed=()):
     k = unpaired(text)
     if k is not None and holding(text, k) not in printed:
         out.append((holding(text, k), "a bracket never closed or opened"))
-    # PRINTED_REPEAT: a repeated word the clue's asPrinted keeps (every reading prints it alike: printed_alike) is the setter's pun
-    # ("Island where Persian king invested Persian capital"), as for every other flag above; the read recorded it so and the filing
-    # check held the clue for it all the same. The lone letters stay flagged whatever the readers print: two readers share a
-    # worn letter ("freed f not at a seance"), where a repeated word is a whole word set twice.
     # A lone letter after a dash is the one exception: the print's blanked word with its last letter kept ("When Adam — d, and
     # Eve span"), held where every reading (two at least) sets it there (held_strays).
     # A word doubled ("Could he eat a dozen dozen oysters?") stands the same way, but only one with no fault of its own: printed_alike
@@ -5124,8 +5135,7 @@ def suspect(text, vouched=(), printed=()):
     doubled = {t for t in raw if t in printed and not suspect(t)
                and (t.strip(EDGE).islower() or said.count(t.strip(EDGE).lower()) == 2)}
     return out + [(t, why) for t, why in stray(text)
-                  if not (why == "an earlier word repeated inside the clue" and t in printed
-                          or why == "a word doubled" and t in doubled
+                  if not (why == "a word doubled" and t in doubled
                           or why == "a stray letter" and t in blanked)]
 
 
