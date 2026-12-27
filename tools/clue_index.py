@@ -276,7 +276,7 @@ class ClueIndex:
             if (small >= MIN_CLUES and shared >= THRESHOLD * small
                     and not known_copy(pid, other)):
                 out.append((other, shared, len(keys), self.size[other]))
-        return sorted(out, key=lambda m: -m[1])
+        return sorted(out, key=lambda m: (-m[1], m[0]))
 
     def garbled_matches(self, pid, keys, similarity=GARBLED_SIMILARITY, threshold=GARBLED_THRESHOLD):
         """matches() for a puzzle whose clues were misread: see _garbled."""
