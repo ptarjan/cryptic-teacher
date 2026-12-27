@@ -89,6 +89,25 @@ FIGURE_INK = 0.08
 #: puzzle's (file_gale_listener fits its numbers), read with its drawn
 #: cells for blocks too ("figured"); a report's letters fill nearly all.
 FIGURED = 0.5
+#: A rule whose ink is still this share of its darkest at the edge of
+#: thickness()'s window runs out of it, and is measured whole: a scan askew
+#: carries a bar at a rule's far end off the whole rule's middle (No 562's
+#: bottom row, 10 px off), where part of its width reads as a thin rule. In an
+#: empty grid only (FIGURED): a report's letters reach the edge as a bar does,
+#: and its sides are read in the window alone.
+CUT_OFF = 0.8
+#: A circle drawn in a cell (No 1395's) runs along the cell's sides and widens
+#: what thickness() measures there as a bar would. A cell is circled when ink
+#: lies RING of a pitch from its middle in RINGED of RAYS directions. Its sides
+#: are bars only where the rule itself is SOLID_RATIO times the page's thin one
+#: on most of its lines (ink SOLID_INK dark or more), the circle aside. Other
+#: cells' sides are read by width alone: a hand-ruled bar is grainy, and no
+#: wider than that line by line.
+RING = (0.30, 0.47)
+RAYS = 32
+RINGED = 0.9
+SOLID_INK = 0.5
+SOLID_RATIO = 1.75
 #: Cells per side a grid may have.
 MIN_CELLS, MAX_CELLS = 4, 27
 
@@ -181,17 +200,30 @@ def lattice_lines(runs, span, smear=SMEAR):
     return out if MIN_CELLS <= n <= MAX_CELLS else None
 
 
-def thickness(dark, at, lo, hi, reach, axis):
+def thickness(dark, at, lo, hi, reach, axis, whole=False):
     """The rule's width at `at`, measured across it (along `axis`: 1 for a
     vertical rule) over positions lo..hi along it: the area of its mean
     darkness profile over the profile's peak, so a faintly printed rule is
-    as wide as a dark one and a bar is wider than both."""
+    as wide as a dark one and a bar is wider than both. `whole` follows a
+    rule out of the window (CUT_OFF)."""
     a, b = max(0, int(at - reach)), int(at + reach) + 1
     lo, hi = int(lo), max(int(lo) + 1, int(hi))
-    band = dark[lo:hi, a:b] if axis == 1 else dark[a:b, lo:hi].T
-    if not band.size:
+    far = max(0, a - int(reach))
+    band = dark[lo:hi, far:b + int(reach)] if axis == 1 else dark[far:b + int(reach), lo:hi].T
+    wide = band.mean(0) if band.size else band[:0]
+    a, b = a - far, min(b - far, len(wide))
+    if a >= b:
         return 0.0
-    profile = band.mean(0)
+    peak = max(wide[a:b].max(), 0.05)
+    # Only ink unbroken from the darkest column to the edge is the rule's: paper between is a letter's or a figure's.
+    dark_at = a + int(np.argmax(wide[a:b]))
+    if whole and (wide[a:dark_at + 1] > CUT_OFF * peak).all():
+        while a > 0 and wide[a] > CUT_OFF * peak:
+            a -= 1
+    if whole and (wide[dark_at:b] > CUT_OFF * peak).all():
+        while b < len(wide) and wide[b - 1] > CUT_OFF * peak:
+            b += 1
+    profile = wide[a:b]
     return float(profile.sum() / max(profile.max(), 0.05))
 
 
@@ -207,6 +239,35 @@ def drawn(ink, ys, xs):
             if low.size and low.mean() > FIGURE_INK:
                 out.add((r, c))
     return out
+
+
+def circled(ink, ys, xs):
+    """{(r, c)} of the cells with a circle drawn in them (RING)."""
+    out = set()
+    turns = np.linspace(0, 2 * np.pi, RAYS, endpoint=False)
+    for r in range(len(ys) - 1):
+        for c in range(len(xs) - 1):
+            h, w = ys[r + 1] - ys[r], xs[c + 1] - xs[c]
+            radii = np.linspace(*RING, int((RING[1] - RING[0]) * min(h, w)) + 2)[:, None]
+            y = np.clip((ys[r] + h / 2 + radii * h * np.sin(turns)).astype(int), 0, ink.shape[0] - 1)
+            x = np.clip((xs[c] + w / 2 + radii * w * np.cos(turns)).astype(int), 0, ink.shape[1] - 1)
+            if ink[y, x].any(0).mean() >= RINGED:
+                out.add((r, c))
+    return out
+
+
+def stroke(dark, at, lo, hi, reach, axis):
+    """The widest solid stroke's width on the thinner lines (their lower
+    quartile) of what thickness() measures."""
+    a, b = max(0, int(at - reach)), int(at + reach) + 1
+    lo, hi = int(lo), max(int(lo) + 1, int(hi))
+    band = dark[lo:hi, a:b] if axis == 1 else dark[a:b, lo:hi].T
+    widths = []
+    for line in band:
+        on = np.concatenate(([False], line > SOLID_INK, [False]))
+        ends = np.flatnonzero(on[1:] != on[:-1])
+        widths.append(max((t - s for s, t in zip(ends[::2], ends[1::2])), default=0))
+    return float(np.percentile(widths, 25)) if widths else 0.0
 
 
 def read_box(ink, dark, ys, xs, inside=None, figures=()):
@@ -229,7 +290,8 @@ def read_box(ink, dark, ys, xs, inside=None, figures=()):
             blocks[r, c] = mid.size and mid.mean() >= BLOCK_INK
     pitch = ((ys[-1] - ys[0]) / nr + (xs[-1] - xs[0]) / nc) / 2
     reach = 0.15 * pitch
-    sides = {}
+    bare = filled_share(ink, ys, xs, ["".join("#" if block else "." for block in row) for row in blocks]) <= FIGURED
+    sides, windows = {}, {}
     for r in range(nr):
         for c in range(nc):
             if blocks[r, c]:
@@ -237,12 +299,22 @@ def read_box(ink, dark, ys, xs, inside=None, figures=()):
             h, w = ys[r + 1] - ys[r], xs[c + 1] - xs[c]
             # Right side, on the rows below where the next cell's number prints.
             if c + 1 < nc and not blocks[r, c + 1]:
-                sides[(r, c, "r")] = thickness(dark, xs[c + 1], ys[r] + 0.45 * h, ys[r + 1] - 0.15 * h, reach, 1)
+                windows[(r, c, "r")] = (dark, xs[c + 1], ys[r] + 0.45 * h, ys[r + 1] - 0.15 * h, reach, 1)
+                sides[(r, c, "r")] = thickness(*windows[(r, c, "r")], whole=bare)
             # Bottom side, on the columns right of where the cell below numbers.
             if r + 1 < nr and not blocks[r + 1, c]:
-                sides[(r, c, "b")] = thickness(dark, ys[r + 1], xs[c] + 0.5 * w, xs[c + 1] - 0.15 * w, reach, 0)
+                windows[(r, c, "b")] = (dark, ys[r + 1], xs[c] + 0.5 * w, xs[c + 1] - 0.15 * w, reach, 0)
+                sides[(r, c, "b")] = thickness(*windows[(r, c, "b")], whole=bare)
     thin = float(np.median(list(sides.values()))) if sides else 0.0
     bar = {k for k, v in sides.items() if v >= BAR_RATIO * max(thin, 1.0)}
+    if bare and (rings := circled(ink, ys, xs)):
+        rule = max(float(np.median([stroke(*w) for w in windows.values()])), 1.0)
+        for k in sorted(bar):
+            r, c, side = k
+            beside = (r, c + 1) if side == "r" else (r + 1, c)
+            if rings & {(r, c), beside} and stroke(*windows[k]) < SOLID_RATIO * rule:
+                bar.remove(k)
+                sides[k] = thin
     rows = []
     for r in range(nr):
         row = ""
