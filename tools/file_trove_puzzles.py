@@ -2544,10 +2544,18 @@ def typed_lists(typed):
     return parsed, None
 
 
+def typed_printed(text):
+    """The tokens of a clue two readers typed alike that stand as printed, its asPrinted: what suspect() would call a
+    misread, and each number that reads as another clue's opening ("Pays attention to 51 British guns")."""
+    odd = [raw for raw, why in ocr_clues.suspect(text) if why != "a stray letter"]
+    numbers = [re.match(r"\s*(\d+)", m.group()).group(1) for m in ocr_clues.NUMBERED_IN.finditer(text)]
+    return list(dict.fromkeys(odd + numbers))
+
+
 def typed_vote(laid, grid, alike):
     """vote()'s (laid, why) for typed clues, which are not voted again: every light has a clue, and each passes what a
     voted one must (ocr_clues.fault, ocr_clues.suspect). `alike` ({light id}): the clues two readings spell alike, whose
-    words stand though the lexicon lacks them."""
+    words stand though the lexicon lacks them, and whose oddities are the print's (typed_printed)."""
     lengths = {f"{n}-{dr}": len(c) for (n, dr), c in rg.light_cells(grid).items()}
     # A linked clue's further light the print gives no line of its own ("2, 3 Be ...") is filed pointing at its head.
     for head, (_, enum, group) in list(laid.items()):
@@ -2560,9 +2568,10 @@ def typed_vote(laid, grid, alike):
     bad = {}
     for lid, (text, enum, group) in laid.items():
         vouched = {w.strip(ocr_clues.EDGE).lower() for w in text.split()} if lid in alike else ()
-        if why := ocr_clues.fault(text, enum, sum(lengths[i] for i in group or [lid])):
+        printed = typed_printed(text) if lid in alike else ()
+        if why := ocr_clues.fault(text, enum, sum(lengths[i] for i in group or [lid]), printed):
             bad[lid] = why
-        elif odd := ocr_clues.suspect(text, vouched):
+        elif odd := ocr_clues.suspect(text, vouched, printed):
             bad[lid] = ", ".join(f"{w!r} ({said})" for w, said in odd)
     if bad:
         return laid, ("suspect-words", "suspect words: " + "; ".join(f"{k} {v}" for k, v in sorted(bad.items())))
@@ -2675,6 +2684,11 @@ def consider(d, taken, typed=None, drawn=None):
         return verdict, None, None
     puzzle = build(meta["id"], meta, ocr, grid, how, laid, day)
     join_shared(puzzle, shared_clues(numbered, grid))  # a shared head's further clues, as alsoLeads
+    if typed is not None:
+        for e in puzzle["entries"]:
+            clue = e.get("clue") or {}
+            if f"{e['number']}-{e['direction']}" in typed[1] and (odd := typed_printed(clue.get("text") or "")):
+                clue["asPrinted"] = odd
     answers, info = trove_solution_ocr.answers_for(d, grid, day, d.parent, None, puzzle["id"])
     verdict["answersRead"] = trove_solution_ocr.fill(puzzle, answers)
     verdict["answersFrom"] = info.get("ocr")

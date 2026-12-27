@@ -671,3 +671,10 @@ def test_a_stop_printed_inside_the_count_bracket_is_no_part_of_the_count():
         path = Path(tmp) / "canberra-850405.txt"
         path.write_text("A 10 Gives precedence to Cuban overture (7.)\n", encoding="utf-8")
         assert held.typed_clues([path]) == ({"10-across": ("Gives precedence to Cuban overture", "7")}, None)
+
+
+def test_a_number_two_readers_typed_alike_is_the_clues_own_not_another_clue_run_in():
+    import file_trove_puzzles as ftp
+    text = "Pays attention to 51 British guns"
+    assert ftp.ocr_clues.fault(text, "7", 7) and ftp.typed_printed(text) == ["51"]
+    assert ftp.ocr_clues.fault(text, "7", 7, ftp.typed_printed(text)) is None
