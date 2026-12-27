@@ -698,11 +698,13 @@ def test_a_misprinted_count_stands_on_its_whole_proof_and_nothing_less():
     assert "no count for" in typed.misprint_proven(told, {**clues, "3-down": {"text": "x"}})[1]
 
 
-def test_a_half_turned_grid_may_leave_a_light_uncounted():
+def test_a_half_turned_grid_may_leave_an_unclued_light_uncounted():
     assert typed.half_turned(["..b.", ".b..", "...."]) and not typed.half_turned(["..b.", "....", "...."])
     assert typed.half_turned(["#...", "....", "...#"]) and not typed.half_turned(["#...", "....", "...."])
     clues, told = misprinted(["....", "....", "...."])
-    assert typed.misprint_proven(told, {**clues, "2-down": {"text": "x"}}) == ({"1-across": 4}, None)
+    assert "no count for" in typed.misprint_proven(told, {**clues, "2-down": {"text": "x"}})[1]
+    del clues["2-down"]
+    assert typed.misprint_proven(told, clues) == ({"1-across": 4}, None)
     clues, told = misprinted(["....", "bbbb", "...."])
     assert typed.misprint_proven(told, clues)[0] is None  # no crossing fills a light of two with its letter here
     del clues["2-down"]

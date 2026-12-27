@@ -680,8 +680,8 @@ def misprint_proven(told, clues):
     answer}, are lights whose own answers fill them and share its letters, two of them or one in a half-turn grid (a
     guess that fills a light is easily had: BUXUS for No 984's "Box tree (4)", on a page that leaves out a bar); every
     other count fills its light, or its linked lights together; no light of two squares is without a clue, as two single
-    squares are once the bar between them is missed; and the grid is half-turn symmetric, or no light is without a
-    count."""
+    squares are once the bar between them is missed; and no light is without a count, unless the grid is
+    half-turn symmetric and the page gives that light no clue."""
     import reconstruct_grid as rg
     proof, rows = told["misprint"], told.get("rows") or []
     if missing := sorted((MISPRINT_PROOF | {"rows"}) - set(proof) - ({"rows"} if rows else set())):
@@ -722,8 +722,8 @@ def misprint_proven(told, clues):
     shared = {k: [a == held[c] for a, c in zip(answers[k], lit[k]) if c in held] for k in proof["crossings"] if k != light}
     if len(shared) < (1 if half_turned(rows) else 2) or not all(v == [True] for v in shared.values()):
         return None, f"its crossing answers do not bear out {proof['answer']}: {sorted(proof['crossings'])}"
-    if uncounted and not half_turned(rows):
-        return None, f"no half-turn, and no count for {sorted(uncounted)}"
+    if open_ := sorted(uncounted & clued if half_turned(rows) else uncounted):
+        return None, f"no count for {open_}, which a wrong bar could cut or join unseen"
     return {light: len(lit[light])}, None
 
 
