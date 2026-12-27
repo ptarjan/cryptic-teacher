@@ -720,6 +720,30 @@ LIST_FOOTER = re.compile(r"(?<=\))[^A-Za-z0-9()]{0,8}(?:I\W+)?\bsol[a-z]{2,5}n\b
 INSIDE_HEAD = re.compile(r"\s*yesterday\W{0,3}s\s+solutions?\W*", re.IGNORECASE)
 
 
+#: A speck read as a letter between a clue's count and the next clue's number (a column rule: "(5). I 24 Figure",
+#: "(9) U \u2022 17 Measures", "(7) T 9 Abstains"), its number then taken for the clue's first word. "A" is a word.
+#: Only after a count: at a list's start "I 5 English" is clue 1.
+SPECK_NUM = re.compile(r"(\(\d[^()]{0,8}\)\.?)(?:\s+[^\w\s()\"'\u2018\u201c&,]{1,2})*\s+([B-Zb-z|!])(?:\s+[^\w\s()\"'\u2018\u201c&,]{1,2})*"
+                       r"\s+(\d{1,2})(?=[.,]?\s+[\"'\u2018\u201c]?[A-Z])")
+
+
+#: A clue number read twice after a count ("(7).10 10 See 25."): no clue cites its own light.
+DOUBLED_NUM = re.compile(r"(\(\d[^()]{0,8}\)\.?)\s*\b(\d{1,2})\s+\2(?=\s+[\"'\u2018\u201c]?[A-Z])")
+
+
+def speck_dropped(text):
+    """A list's text without each SPECK_NUM speck. One shaped like a 1 before a single figure may be that
+    figure's tens ("J 2." is 12, or 2): the number is then junk ("#"), for the grid and its neighbours to place."""
+    return SPECK_NUM.sub(lambda m: f"{m[1]} " + ("#" if len(m[3]) == 1 and m[2] in "IiJjlT|!" else m[3]), text)
+
+
+def wrapped_direction(lines, i, m):
+    """Whether HEADING_RE's match `m` on lines[i] is a cross-reference's direction wrapped onto its own line
+    ("for a 21" / "down square (3, 4)."), not a list's heading: lower case, the line above ending on a number."""
+    return bool(i and not m.group(1) and m.group(2).islower()
+                and re.search(r"(?:^|\s)\d{1,2}$", lines[i - 1].rstrip()))
+
+
 def sections(ocr):
     """{"across": text, "down": text}, or None when either list is missing
     and cannot be put back from the clue numbers (heads())."""
@@ -727,7 +751,7 @@ def sections(ocr):
     marks = {}
     for i, line in enumerate(lines):
         m = HEADING_RE.match(line)
-        if m and clue_text.direction(m.group(2)) not in marks:
+        if m and clue_text.direction(m.group(2)) not in marks and not wrapped_direction(lines, i, m):
             marks[clue_text.direction(m.group(2))] = (i, line[m.end():])
     if set(marks) != {"across", "down"} or marks["across"][0] > marks["down"][0]:
         return None
@@ -969,6 +993,13 @@ def clues(text, see=True, tails=False):
                        rf"(?:[.,*]?\s+(?=\S)|(?(links)(?:\s*[-\u2013\u2014]\s*(?=(?-i:[A-Z\"'\u2018\u201c]))|(?<!(?<!,)\b\d,\d)(?=(?-i:[A-Z][a-z])))|(?!)))",
                        re.IGNORECASE)
     text = clue_text.mend_between_clues(text)
+    # A count's brackets read as angles ("<6> 12 French") ran the two clues into one.
+    text = re.sub(r"<\s?(\d{1,2}(?:\s?[,\-]\s?\d{1,2})*)\s?>", r"(\1)", text)
+    # The initial of "O. Henry" read as a figure stands as a clue number inside the clue.
+    text = re.sub(r"(?<!\S)0\.(?=\s[A-Z][a-z])", "O.", text)
+    text = speck_dropped(DOUBLED_NUM.sub(r"\1 \2", text))
+    # Nor is a speck after the list's last count ("(6-3). I" before the next list's heading).
+    text = re.sub(r"(\(\d[^()]{0,8}\)\.?)(?:\s+(?:[B-Z|!]|[^\w\s()\"'?]))+\s*$", r"\1", text)
     # A count before a capitalised word, at most a speck between ("(5). He",
     # "(6). '• He", "(4). 'lO \"Fear"), ends a clue: the next one's number
     # is what the speck reads as, else lost ("#"), for the grid to place.
