@@ -166,6 +166,8 @@ A.CLUE_NUMBER_WRONG = {("azed-1800", "4-across"): (None, "4 See preamble", ""), 
 got = A.renumbered("azed-1800", {"across": ["5 Cc (3)"], "down": []}, rg.light_cells(grid9))
 assert got[1] == {(4, "across"): {"text": "See preamble"}, (1, "across"): {"text": "See preamble"}}, got
 assert [A.opened(t)[0] for t in got[0]["across"]] == [1, 4, 5], got
+got = A.renumbered("azed-1800", {"across": ["AZED 1,797 Solution & notes", "5 Cc (3)"], "down": []}, rg.light_cells(grid9))
+assert got[0]["across"][-1] == "5 Cc (3)", got
 assert A.renumbered("azed-1800", {"across": ["1 Aa (3)", "5 Cc (3)"], "down": []}, rg.light_cells(grid9)) == (None, {})
 A.CLUE_NUMBER_WRONG = {}
 

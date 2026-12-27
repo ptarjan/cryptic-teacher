@@ -984,6 +984,8 @@ def clue_list(lines, wanted):
 LEFT_OUT = "The copy prints no clue here"
 
 
+#: The heading of the previous puzzle's solution box, which a column break can leave between two clues (2012).
+SOLUTION_HEAD = re.compile(r"(?i)AZED\s+(?:No\.?\s*)?\d,\d{3}\s+sol")
 #: How a special's light the paper leaves unclued by design is filed (a CLUE_NUMBER_WRONG row "5 See preamble").
 POINTER = "See preamble"
 
@@ -1012,7 +1014,7 @@ def renumbered(pid, lines, lights):
         n, way = eid.split("-")
         if was is None:
             after = [i for i, t in enumerate(out[way]) if (m := opened(t)) and m[0] > int(n)
-                     and (m[0], way) in lights and (not i or ENUM_END.search(out[way][i - 1]))]
+                     and (m[0], way) in lights and (not i or ENUM_END.search(out[way][i - 1]) or SOLUTION_HEAD.match(out[way][i - 1]))]
             line = belongs if (int(n), way) not in wordless else f"{n} {LEFT_OUT} ({len(lights[(int(n), way)])})"
             out[way].insert(after[0] if after else len(out[way]), line)
     return out, wordless
@@ -1534,6 +1536,8 @@ def assemble(number, copy, url, date, post, kind=""):
     clues = copy["clues"] if "clues" in copy else clue_list(copy["lines"], set(lights))
     if blank := sorted(k for k in lights if k in clues and not clues[k]):
         return None, "ocr-blank", f"{len(blank)} clues, e.g. {blank[:3]}"
+    if any(LEFT_OUT in t for k, t in clues.items() if k not in wordless):
+        return None, "clues-differ", "a left-out clue's place was read as another light's"
     if set(clues) != set(lights):
         why = unbuildable(kind, copy, len(set(clues) & set(lights)))
         return None, why or "clues-differ", f"unread {sorted(set(lights) - set(clues))[:3]}"
