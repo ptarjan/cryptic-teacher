@@ -294,7 +294,10 @@ def counted_grid(fgl, grids, clues):
         if fgl.blocked(fit.get("rows") or rows):
             continue
         moved = {tuple(c) for c in fit.get("moved") or ()}
-        got = bg.from_counts(lights, (len(rows[0]), len(rows)),
+        room = {"across": len(rows[0]), "down": len(rows)}
+        # a count longer than the grid is in doubt: the light has no length from it
+        got = bg.from_counts([(n, d, size if size is None or size <= room[d] else None) for n, d, size in lights],
+                             (len(rows[0]), len(rows)),
                              printed={(r, c): n for r, c, n in fit.get("printed") or () if (r, c) not in moved},
                              black=[(r, c) for r, row in enumerate(rows) for c, ch in enumerate(row) if ch == "#"],
                              seen=bg.picture(g["grid"]), linked=linked)
