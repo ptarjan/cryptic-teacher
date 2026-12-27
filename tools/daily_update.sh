@@ -31,6 +31,7 @@
 #   (blog-facts, the blog caches re-read into the site's blog hints, runs in CI: blog-facts.yml)
 #   progress-counts    the coverage ledger's and media disk's counts, committed for
 #                      the /progress/ row ratings.yml records in CI.
+#   canberra-reprints  the Canberra Times prints of the puzzles held by now, credited to them.
 #   checks             a series gone quiet, a corpus defect.
 #   solutions          puzzles whose solutions weren't published yet (Saturday
 #                      prize crosswords publish theirs about a week late), and
@@ -379,6 +380,15 @@ unit_backlog_left() {
 # it. Seconds of CPU. Waits (75, never began) for today's ledger until LEDGER_WAIT_UNTIL.
 unit_progress_counts() {
   python3 tools/progress_record.py counts
+}
+
+# Every Canberra Times article that prints a puzzle held now credited to it (source.reprintedIn), then
+# the London number of each against the Times files held now. A puzzle filed today claims its reprints
+# tonight. The article texts are kept on the local disk between runs (canberra_london_numbers.ARTICLE_CACHE):
+# the media drive is listed once and only a new article is read off it. A night with nothing new writes nothing.
+unit_canberra_reprints() {
+  tools/low_cpu.sh python3 tools/credit_canberra_reprints.py &&
+    tools/low_cpu.sh python3 tools/canberra_london_numbers.py
 }
 
 # A series that has stopped arriving, and the puzzles themselves. Daily.
@@ -1077,6 +1087,7 @@ if [ "${1:-}" = unit ]; then
     cache-sync) unit_cache_sync ;;
     ft) unit_ft ;;
     progress-counts) unit_progress_counts ;;
+    canberra-reprints) unit_canberra_reprints ;;
     checks) unit_checks ;;
     solutions) unit_solutions ;;
     minute) unit_minute ;;

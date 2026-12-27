@@ -26,6 +26,33 @@ REPRINTS = {key: meta["reprints"] for key, meta in series_meta.SERIES.items()
             if meta.get("reprints")}
 
 
+#: {a reprinting series filed by date: {series it reprinted: (first, last) year of an original}}. Against
+#: every held puzzle (2026-12-26) no Canberra Times article prints a London Times puzzle outside these years.
+ORIGINALS = {"canberra": {"times": (1955, 1983), "cryptic": (1955, 1995), "book": (0, 9999)}}
+
+
+def original_files(series):
+    """The held puzzle files `series` could have reprinted (ORIGINALS), by year folder."""
+    import puzzle_paths
+    return [p for s, (first, last) in ORIGINALS[series].items() for p in puzzle_paths.puzzle_files(s)
+            if not p.parent.name.isdigit() or first <= int(p.parent.name) <= last]
+
+
+def _prints(path):
+    text = path.read_text(encoding="utf-8")
+    if '"reprintedIn"' not in text:
+        return []
+    return [series_meta.puzzle_id(r["series"], r["number"])
+            for r in (json.loads(text).get("source") or {}).get("reprintedIn") or ()]
+
+
+def printed_ids(files, cache):
+    """The ids of the prints recorded (source.reprintedIn) on the puzzles `files`, each read once a
+    version (mtime_cache, under the name `cache`)."""
+    import mtime_cache
+    return {i for ids in mtime_cache.scan(cache, files, _prints).values() for i in ids}
+
+
 def pending():
     """The held reprint files not yet folded into their originals."""
     return frozenset(json.loads(PENDING_PATH.read_text(encoding="utf-8"))["ids"])
