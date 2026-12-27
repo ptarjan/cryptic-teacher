@@ -79,10 +79,7 @@ def _ratings():
 
 def _integrity_rows():
     import puzzle_integrity
-    import puzzle_paths
-    files = puzzle_integrity.listing()
-    puzzle_integrity._TODAY = puzzle_integrity.newest_today()
-    puzzle_integrity._judge([puzzle_paths.PUZZLE_DIR.parent / name for name in files], files)
+    puzzle_integrity.judge_listed(puzzle_integrity.listing())
 
 
 #: The maps shared, as row_cache names each, in the order `part` makes them: the rest start from the digests.

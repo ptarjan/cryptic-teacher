@@ -81,4 +81,10 @@ STANDS = {
     # differs, atomic() the one it gains; their callers pass no sync.
     "b3973b2d714da3fe": "60b26613ef12cfe2",  # the readKey: laptop_ocr.read_key, warm_first
     "d39af05378a99a23": "146beccd7aa2d288",  # file_gale_listener's join_key
+    # puzzle_integrity's audit and date rules moved to integrity_audit and integrity_dates, and the write gate runs its
+    # clue checks from the list NEW_CHECKS over new_clues, one loop where each had its own. The old checker against the
+    # new: identical findings on 33,403 filed puzzles, with the exception tables and with them emptied, and 476 spoiled
+    # or clues-only records refused, or let through, alike (text, flags and lights). So no read or join changes.
+    "dba47795896edfe7": "5b0b56b6bee1920d",  # the readKey: laptop_ocr.read_key, warm_first
+    "8fba61314770d317": "6833f0c474f8f20e",  # file_gale_listener's join_key
 }

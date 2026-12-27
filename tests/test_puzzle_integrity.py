@@ -344,13 +344,14 @@ def block_out2():
     import contextlib, copy, io, json, os, re
     from datetime import date, timedelta
     from pathlib import Path
+    import integrity_audit
     import puzzle_integrity as pi
     import puzzle_paths
 
     real = pi.read_puzzle_file(frozen("cryptic-24447"))
     root = Path(os.environ["SCRATCH"])
     puzzle_paths.PUZZLE_DIR = root / "puzzles"
-    pi.CACHE = root / "integrity-rows.pickle"
+    integrity_audit.CACHE = root / "integrity-rows.pickle"
     puzzle_paths.PUZZLE_DIR.mkdir(parents=True)
 
 
@@ -615,13 +616,14 @@ def block_out7():
     import json, os, shutil
     from datetime import date
     from pathlib import Path
+    import integrity_audit
     import puzzle_integrity as pi
     import puzzle_paths
 
     real = frozen("cryptic-24104")
     puzzle = pi.read_puzzle_file(real)
     puzzle_paths.PUZZLE_DIR = Path(os.environ["SCRATCH"]) / "puzzles"
-    pi.CACHE = Path(os.environ["SCRATCH"]) / "integrity-rows.pickle"
+    integrity_audit.CACHE = Path(os.environ["SCRATCH"]) / "integrity-rows.pickle"
     right = puzzle_paths.file_for(puzzle)
     right.parent.mkdir(parents=True)
     shutil.copy(real, right)
@@ -650,6 +652,7 @@ def block_out_rows():
     import json, os, shutil
     from datetime import date
     from pathlib import Path
+    import integrity_audit
     import puzzle_integrity as pi
     import puzzle_paths
     import row_cache
@@ -657,19 +660,19 @@ def block_out_rows():
     d = Path(os.environ["SCRATCH"])
     reals = [frozen(pid) for pid in ("cryptic-24104", "times-29329", "times-15602")]
     puzzle_paths.PUZZLE_DIR = d / "puzzles"
-    pi.CACHE = d / "integrity-rows.sqlite"
+    integrity_audit.CACHE = d / "integrity-rows.sqlite"
     row_cache.STORE = d / "rows.sqlite"
-    pi.ROW_CACHE_MIN = 1
+    integrity_audit.ROW_CACHE_MIN = 1
     for real in reals:
         to = puzzle_paths.file_for(pi.read_puzzle_file(real))
         to.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(real, to)
     viewed = []
-    view = pi.read_puzzle_view
-    pi.read_puzzle_view = lambda p: viewed.append(p.name) or view(p)
+    view = integrity_audit.read_puzzle_view
+    integrity_audit.read_puzzle_view = lambda p: viewed.append(p.name) or view(p)
 
     def run(today, cached=True):
-        pi.ROW_CACHE_MIN = 1 if cached else 10**9
+        integrity_audit.ROW_CACHE_MIN = 1 if cached else 10**9
         viewed.clear()
         files = pi.listing()
         out = pi.audit(files, pi.published(files), today)
@@ -850,27 +853,29 @@ def block_out11():
 def block_out12():
     import tempfile, time, os
     from pathlib import Path
+    import integrity_audit
     import puzzle_integrity as pi
     d = Path(tempfile.mkdtemp())
-    pi.CACHE = d / "integrity-rows.sqlite"
-    pi.CACHE.write_text("legacy")
-    a = pi.cache_path("a" * 40)
-    b = pi.cache_path("b" * 40)
-    old = pi.cache_path("c" * 40)
+    integrity_audit.CACHE = d / "integrity-rows.sqlite"
+    integrity_audit.CACHE.write_text("legacy")
+    a = integrity_audit.cache_path("a" * 40)
+    b = integrity_audit.cache_path("b" * 40)
+    old = integrity_audit.cache_path("c" * 40)
     old.write_text("x"); os.utime(old, (1, 1))
-    conn = pi._open_cache()
+    conn = integrity_audit._open_cache()
     conn.execute("INSERT INTO rows(blob, pid, digest, nkeys, held) VALUES('x','p','d',0,x'00')"); conn.commit()
     conn.close()
-    pi._fingerprint = lambda: "b" * 40
-    pi._open_cache().close()
-    print("SEPARATE", pi.cache_path(pi._fingerprint()) == b and b.exists())
-    print("LEGACY_GONE", not pi.CACHE.exists())
+    integrity_audit._fingerprint = lambda: "b" * 40
+    integrity_audit._open_cache().close()
+    print("SEPARATE", integrity_audit.cache_path(integrity_audit._fingerprint()) == b and b.exists())
+    print("LEGACY_GONE", not integrity_audit.CACHE.exists())
     print("STALE_PRUNED", not old.exists())
 
 def block_out12b():
     import glob, os, shutil
     from datetime import date
     from pathlib import Path
+    import integrity_audit
     import puzzle_integrity as pi
     import puzzle_paths
 
@@ -878,43 +883,44 @@ def block_out12b():
     root = puzzle_paths.PUZZLE_DIR.parent
     src = sorted(glob.glob("puzzles/genius/*/genius-*.json"))[:6]
     puzzle_paths.PUZZLE_DIR = scratch / "puzzles"
-    pi.CACHE = scratch / "integrity-rows.sqlite"
+    integrity_audit.CACHE = scratch / "integrity-rows.sqlite"
     for f in src:
         dest = scratch / f
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(root / f, dest)
-    pi.BATCH = 2
+    integrity_audit.BATCH = 2
     files = pi.listing()
     paths = pi.published(files)
     print("FILES", len(paths))
-    real = pi.parallel.pmap
+    real = integrity_audit.parallel.pmap
     calls = []
 
     def dying(fn, items, *a, **k):
-        if fn is pi._summary:
+        if fn is integrity_audit._summary:
             calls.append(len(items))
             if len(calls) == 2:
                 raise RuntimeError("timed out")
         return real(fn, items, *a, **k)
 
-    pi.parallel.pmap = dying
+    integrity_audit.parallel.pmap = dying
     try:
         pi.audit(files, paths, date(2026, 9, 25), only={paths[0]})
     except RuntimeError:
         pass
-    conn = pi._open_cache()
+    conn = integrity_audit._open_cache()
     # the judged file's row and the first batch of two survived the death of the second batch
     print("STORED", conn.execute("SELECT COUNT(*) FROM rows").fetchone()[0], calls)
     conn.close()
-    pi.parallel.pmap = real
+    integrity_audit.parallel.pmap = real
     pi.audit(files, paths, date(2026, 9, 25), only={paths[0]})
-    conn = pi._open_cache()
+    conn = integrity_audit._open_cache()
     print("RESUMED", conn.execute("SELECT COUNT(*) FROM rows").fetchone()[0])
 
 def block_out12c():
     import glob, shutil
     from datetime import date
     from pathlib import Path
+    import integrity_audit
     import puzzle_integrity as pi
     import puzzle_paths
 
@@ -922,30 +928,32 @@ def block_out12c():
     root = puzzle_paths.PUZZLE_DIR.parent
     src = sorted(glob.glob("puzzles/genius/*/genius-*.json"))[:6]
     puzzle_paths.PUZZLE_DIR = scratch / "puzzles"
-    pi.CACHE = scratch / "integrity-rows.sqlite"
+    integrity_audit.CACHE = scratch / "integrity-rows.sqlite"
     for f in src:
         dest = scratch / f
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(root / f, dest)
     files = pi.listing()
     paths = pi.published(files)
-    pi._summary = lambda path: (_ for _ in ()).throw(AssertionError("an uncached file was read"))
+    integrity_audit._summary = lambda path: (_ for _ in ()).throw(AssertionError("an uncached file was read"))
     pi.audit(files, paths, date(2026, 9, 25), only={paths[0]}, cache_only=True)
-    conn = pi._open_cache()
+    conn = integrity_audit._open_cache()
     print("CACHED_ONLY", conn.execute("SELECT COUNT(*) FROM rows").fetchone()[0])
 
 def block_out12d():
     from pathlib import Path
     import code_reach
+    import integrity_dates
+    import integrity_audit
     import puzzle_integrity as pi
     import row_cache
 
     def fingerprint(**texts):
-        """pi._fingerprint() were the tools files named to read as given."""
+        """integrity_audit._fingerprint() were the tools files named to read as given."""
         real, code_reach.text_key = code_reach.text_key, lambda m, roots, opaque: code_reach.text_key_of(
             code_reach.reach(m, roots, texts, opaque=opaque))
         try:
-            return pi._fingerprint()
+            return integrity_audit._fingerprint()
         finally:
             code_reach.text_key = real
 
@@ -954,7 +962,7 @@ def block_out12d():
         assert src.count(old) == 1, f"{module}.py holds {old!r} {src.count(old)} times, not once"
         return {module: src.replace(old, new)}
 
-    base = pi._fingerprint()
+    base = integrity_audit._fingerprint()
     norm = 'def norm(text):\n    return re.sub(r"[^a-z0-9]+", "", text.lower())\n'
     kept = {
         "nothing": {},
@@ -971,9 +979,9 @@ def block_out12d():
         "content_hash": edited("puzzle_integrity", 'dims.get("cols"), dims.get("rows"), entries', 'dims.get("rows"), dims.get("cols"), entries'),
         "enumeration.printed": edited("enumeration", 'return f"{text} ({enumeration})" if text', 'return f"{text}({enumeration})" if text'),
         "series.of": edited("series", 'return puzzle.get("series") or (parse_id', 'return puzzle.get("paper") or (parse_id'),
-        "date_of": edited("puzzle_integrity", "ISO_DAY.fullmatch(date)", "ISO_DAY.match(date)"),
+        "date_of": edited("integrity_dates", "ISO_DAY.fullmatch(date)", "ISO_DAY.match(date)"),
         "series.puzzle_day": edited("series", 'datetime.date(puzzle["year"], 1, 1)', 'datetime.date(puzzle["year"], 1, 2)'),
-        "the constant ISO_DAY": edited("puzzle_integrity", r'ISO_DAY = re.compile(r"\d{4}', r'ISO_DAY = re.compile(r"\d{2}'),
+        "the constant ISO_DAY": edited("integrity_dates", r'ISO_DAY = re.compile(r"\d{4}', r'ISO_DAY = re.compile(r"\d{2}'),
         "the view's entries": edited("annotation", "        entries.append(x)\n    out[", "        entries.append(e)\n    out["),
     }
     print("KEPT", [what for what, texts in kept.items() if fingerprint(**texts) != base])
@@ -982,7 +990,7 @@ def block_out12d():
     # None of them reads a data file now. Were a constant they use to name one, its bytes would be in the key.
     row = ("puzzle_integrity", {"_summary"})
     print("DATA", row_cache.data_files(*row))
-    code_reach._kept, pi.ISO_DAY = lambda question, answer: answer(), Path(row_cache.__file__).resolve().parent / "data" / "books.json"
+    code_reach._kept, integrity_dates.ISO_DAY = lambda question, answer: answer(), Path(row_cache.__file__).resolve().parent / "data" / "books.json"
     row_cache._DATA_FILES.clear()  # held by the code key, which this constant's new value has not moved
     print("DATA_NAMED", [p.name for p in row_cache.data_files(*row)],
           row_cache.code_for(row[0], "_summary") != row_cache.code_for(row[0], "_summary", as_bytes={"books.json": b"edited"}))
@@ -1286,6 +1294,7 @@ try:
 
     # QUOTE: a swapped entry (wordplaySource) quotes its wordplay from the source clue,
     # its definition from its own clue.
+    import integrity_audit
     import puzzle_integrity as pi
 
     def swapped(def_text, words):
@@ -1336,14 +1345,14 @@ try:
     import sharded_table
     tables = scratch / "tables"
     sharded_table.update("source_answer_wrong", {"times-1/1-across": ["A", "B"], "times-2/1-across": ["C", "D"]}, tables)
-    first = pi._own_rows(tables)
+    first = integrity_audit._own_rows(tables)
     same("each puzzle with a row has a digest", sorted(first), ["times-1", "times-2"])
     for table, change in (("source_answer_wrong", {"times-1/1-across": ["A", "E"]}),
                           ("source_clue_wrong", {"times-1/2-down": ["old", "new"]}),
                           ("source_answer_wrong", {"times-1/1-across": None})):
-        held = pi._own_rows(tables)
+        held = integrity_audit._own_rows(tables)
         sharded_table.update(table, change, tables)
-        now = pi._own_rows(tables)
+        now = integrity_audit._own_rows(tables)
         same(f"{table}: {change} moves times-1 alone",
              (now.get("times-1") != held["times-1"], now["times-2"] == held["times-2"]), (True, True))
 

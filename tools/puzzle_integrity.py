@@ -187,16 +187,12 @@ belongs in the fetcher or in a re-fetch, not in a repair pass over the files.
 import copy
 import hashlib
 import json
-import os
-import pickle
 import re
-import sqlite3
-import subprocess
 import sys
 import time
 from collections import defaultdict
-from datetime import datetime, timedelta, timezone
-from itertools import combinations, pairwise, zip_longest
+from datetime import timedelta
+from itertools import zip_longest
 from pathlib import Path
 
 import annotation
@@ -213,7 +209,6 @@ import groups  # linked answers
 import see_clue  # unheld_pointers: POINTER_UNHELD
 import leading_quote
 import ocr_clues
-import parallel
 import preamble_grants
 import provenance
 import punctuation
@@ -221,7 +216,6 @@ import puzzle_paths
 import puzzle_schema
 import quotes
 import redaction
-import sharded_table
 import style_profile
 import reprints
 import series as series_meta
@@ -233,18 +227,22 @@ from apply_solution import (
     normalise,
     off_board,
 )
-from clue_index import (
-    MIN_CLUES,
-    THRESHOLD,
-    ClueIndex,
-    clue_keys,
-    known_copy,
-)
 from group_repair import PER_LIGHT_ENUMERATION, group_orders, prints_own_count
-from puzzle_write import held_book_yields
-from source_rows import PRINTED_COUNT_WRONG, count_lights, clue_rivals, corrected_clue, duplicated_clues, printed_count_wrong, is_bare_letters, is_grid_answer, digits_waived, symbols_waived, counts_waived, grid_alphabet, SYMBOL_NAMES, source_clue
+from source_rows import PRINTED_COUNT_WRONG, count_lights, clue_rivals, corrected_clue, duplicated_clues, printed_count_wrong, is_grid_answer, digits_waived, symbols_waived, counts_waived, grid_alphabet, SYMBOL_NAMES, source_clue
 from source_rows import SOURCE_ANSWER_WRONG
-from puzzle_io import clued, has_words, is_continuation, read_puzzle_file, read_puzzle_view
+from puzzle_io import clued, has_words, is_continuation
+from puzzle_io import read_puzzle_file as read_puzzle_file, read_puzzle_view as read_puzzle_view  # re-exported
+from integrity_audit import _lap, audit, listing, published, refused
+# Re-exported for the tools that ask here. row_cache keys its rows by the _file_row and _summary this module names, so
+# the import has to be written out: code_reach follows no __getattr__. A name set here does not reach the moved code.
+from integrity_audit import (
+    _blob_sha as _blob_sha, _file_row as _file_row, _git as _git, _summary as _summary,
+    check_table_ids as check_table_ids, duplicate_groups as duplicate_groups, judge_listed as judge_listed,
+    one_puzzle as one_puzzle, reprints_agree as reprints_agree, unread_reprint as unread_reprint)
+from integrity_dates import date_of, newest_today
+from integrity_dates import (
+    check_dates as check_dates, filed_neighbours as filed_neighbours, order_flags as order_flags,
+    refuse_misdated_write as refuse_misdated_write, steady_numbers as steady_numbers)
 from groups import entry_id
 from reconstruct_grid import grid_of, lights_from_grid, lights_of
 
@@ -600,14 +598,14 @@ def check_shape(puzzle, today, flags):
                           f"it into clue.enumeration"))
         # A scan's clue ends at its own count, which has its own key: a bracket of figures (or of nothing)
         # left on the words is that count misread, whatever it reads (enumeration.left_count; the writer cuts it).
-        elif ((puzzle.get("source") or {}).get("retrievedFrom") in provenance.OCR_CHANNELS
+        elif (from_ocr(puzzle)
               and not e["clue"].get("pairedCount")
               and enumeration.left_count(clue, {e.get("length"), group_total}) is not None):
             flags.append(("SHAPE", pid, f"{eid}: clue text {clue!r} ends in a count the scan's reader "
                           f"left on its words; cut it (source_rows.mend_left_counts)"))
         # The same count kept after the words, inside them, or said twice beside a count of words: the print's count has its
         # own key and the grid's bare total is no second one (count_leak; the writer cuts it, source_rows.mend_left_counts).
-        elif ((puzzle.get("source") or {}).get("retrievedFrom") in provenance.OCR_CHANNELS
+        elif (from_ocr(puzzle)
               and not e["clue"].get("pairedCount")
               and (count_leak.worded_twice(e["clue"])
                    or count_leak.mended(clue,
@@ -1764,7 +1762,7 @@ def check_semicolon_counts(puzzle, flags):
     the paper's own (two answers' counts in one bracket) and stands. Only
     an OCR channel's file: a publisher's feed prints the paper's own ";"
     (the Guardian's two-answer clues over linked lights, cryptic-26974)."""
-    if (puzzle.get("source") or {}).get("retrievedFrom") not in provenance.OCR_CHANNELS:
+    if not from_ocr(puzzle):
         return
     entries = puzzle.get("entries") or []
     by_id = {entry_id(e): e for e in entries}
@@ -1804,21 +1802,38 @@ def check_unheld_pointers(puzzle, flags):
                 f"as alsoLeads, tools/groups.py join_shared)")))
 
 
+def clue_texts(puzzle):
+    """{light id: its clue's text} of `puzzle` (None: no puzzle)."""
+    return {entry_id(e): (e.get("clue") or {}).get("text") for e in (puzzle or {}).get("entries") or []
+            if isinstance(e.get("clue"), dict)}
+
+
+def from_ocr(puzzle):
+    """Whether an OCR channel read `puzzle` off a page."""
+    return (puzzle.get("source") or {}).get("retrievedFrom") in provenance.OCR_CHANNELS
+
+
+def new_clues(old, new):
+    """(entry, light id, clue text) for each clue the write of `new` over `old` (None: a new file) brings: one with
+    words the held file does not already have as they are, so no old file turns a check red."""
+    was = clue_texts(old)
+    for e in new.get("entries") or []:
+        text = (e.get("clue") if isinstance(e.get("clue"), dict) else {}).get("text")
+        if text and was.get(entry_id(e)) != text:
+            yield e, entry_id(e), text
+
+
 def check_new_bleed(old, new, flags):
     """SHAPE: a clue an OCR channel's write brings that holds another clue's
     or the page's text (ocr_clues.bled: the previous clue and its count run
     in ahead, "Division (6;3). Covered inside"). A clue the held file
     already had as it is stays for the re-read to mend."""
-    if (new.get("source") or {}).get("retrievedFrom") not in provenance.OCR_CHANNELS:
+    if not from_ocr(new):
         return
-    was = {entry_id(e): (e.get("clue") or {}).get("text") for e in (old or {}).get("entries") or []
-           if isinstance(e.get("clue"), dict)}
-    for e in new.get("entries") or []:
-        clue = e.get("clue") if isinstance(e.get("clue"), dict) else {}
-        text = clue.get("text")
-        if text and was.get(entry_id(e)) != text and (why := ocr_clues.bled(text, clue.get("asPrinted") or ())):
-            flags.append(("SHAPE", new.get("id"), Finding(f"{entry_id(e)}: {why}; cut it (ocr_clues.run_in) "
-                          f"or file the clue blank", [entry_id(e)], {entry_id(e): f"{text!r}: {why}"})))
+    for e, lid, text in new_clues(old, new):
+        if why := ocr_clues.bled(text, e["clue"].get("asPrinted") or ()):
+            flags.append(("SHAPE", new.get("id"), Finding(f"{lid}: {why}; cut it (ocr_clues.run_in) "
+                          f"or file the clue blank", [lid], {lid: f"{text!r}: {why}"})))
 
 
 def printed_reference(pid, lid, texts, printed=None):
@@ -1840,13 +1855,11 @@ def check_new_interleaved(old, new, flags):
     for the re-read (COLUMN_GLUE's glue_dropped replaces it), and so does a correction read off the page whose number
     names a light (printed_reference). Another clue's words stand in a clue its source_clue_wrong row prints so
     (interleaved.row_printed)."""
-    if (new.get("source") or {}).get("retrievedFrom") not in provenance.OCR_CHANNELS:
+    if not from_ocr(new):
         return
     import interleaved
-    was = {entry_id(e): (e.get("clue") or {}).get("text") for e in (old or {}).get("entries") or []
-           if isinstance(e.get("clue"), dict)}
-    texts = {entry_id(e): (e.get("clue") or {}).get("text") for e in new.get("entries") or []
-             if isinstance(e.get("clue"), dict) and (e.get("clue") or {}).get("text")}
+    was = clue_texts(old)
+    texts = {lid: text for lid, text in clue_texts(new).items() if text}
     found = dict(interleaved.interleaved_clues(texts, new.get("id")))
     printed = interleaved.row_printed(new.get("id"), texts)
     # A whole other clue at the start or end (clue_repair.edge_run_in): the short strays the five-word run
@@ -1881,14 +1894,9 @@ def check_new_spliced(old, new, flags):
     write that reaches disk another way. Only a clue the held file did not
     already have as it is, so no old file turns a check red."""
     import clue_repair
-    entries = new.get("entries") or []
-    was = {entry_id(e): (e.get("clue") or {}).get("text") for e in (old or {}).get("entries") or []
-           if isinstance(e.get("clue"), dict)}
-    for e in entries:
-        text = (e.get("clue") if isinstance(e.get("clue"), dict) else {}).get("text")
-        if text and was.get(entry_id(e)) != text \
-                and (cut := clue_repair.spliced(text, clue_rivals(entries, e))) != text:
-            flags.append(("SHAPE", new.get("id"), (f"{entry_id(e)}: clue {text!r} ends in another light's "
+    for e, lid, text in new_clues(old, new):
+        if (cut := clue_repair.spliced(text, clue_rivals(new["entries"], e))) != text:
+            flags.append(("SHAPE", new.get("id"), (f"{lid}: clue {text!r} ends in another light's "
                           f"number and clue words; cut to {cut!r} (puzzle_write.mend_spliced_clues)")))
 
 
@@ -1900,12 +1908,9 @@ def check_new_small_print(old, new, flags):
     write that reaches disk another way. Only a clue the held file did not already
     have as it is, so no old file turns a check red."""
     import small_print
-    was = {entry_id(e): (e.get("clue") or {}).get("text") for e in (old or {}).get("entries") or []
-           if isinstance(e.get("clue"), dict)}
-    for e in new.get("entries") or []:
-        text = (e.get("clue") if isinstance(e.get("clue"), dict) else {}).get("text")
-        if text and was.get(entry_id(e)) != text and (found := small_print.find(text)):
-            flags.append(("SHAPE", new.get("id"), (f"{entry_id(e)}: clue {text!r} holds the page's small print "
+    for _, lid, text in new_clues(old, new):
+        if found := small_print.find(text):
+            flags.append(("SHAPE", new.get("id"), (f"{lid}: clue {text!r} holds the page's small print "
                           f"{found[0]!r}; cut to {small_print.cut(text)!r} (tools/small_print.py)")))
 
 
@@ -1943,27 +1948,21 @@ def check_new_spaces(old, new, flags):
     clue through enumeration.clue, which cuts it to one. A clue the held
     file already had as it is stays for the re-read (edition_commit.spaced
     makes it due). Publisher feeds are collapsed by their filers instead."""
-    if (new.get("source") or {}).get("retrievedFrom") not in provenance.OCR_CHANNELS:
+    if not from_ocr(new):
         return
-    was = {entry_id(e): (e.get("clue") or {}).get("text") for e in (old or {}).get("entries") or []
-           if isinstance(e.get("clue"), dict)}
-    for e in new.get("entries") or []:
-        text = (e.get("clue") if isinstance(e.get("clue"), dict) else {}).get("text")
-        if text and "  " in text and was.get(entry_id(e)) != text:
-            flags.append(("SHAPE", new.get("id"), (f"{entry_id(e)}: clue {text!r} holds a run of "
+    for _, lid, text in new_clues(old, new):
+        if "  " in text:
+            flags.append(("SHAPE", new.get("id"), (f"{lid}: clue {text!r} holds a run of "
                           f"spaces; cut it to one (enumeration.collapse_spaces)")))
 
 
 def check_new_led_answer(old, new, flags):
     """SHAPE: a clue a write brings that opens with its own light's answer between dashes
     (clue_text.led_answer: tls-1131 filed "– OWL – Snowy I might be"), which shows the solver the answer."""
-    was = {entry_id(e): (e.get("clue") or {}).get("text") for e in (old or {}).get("entries") or []
-           if isinstance(e.get("clue"), dict)}
-    for e in new.get("entries") or []:
-        text = (e.get("clue") if isinstance(e.get("clue"), dict) else {}).get("text")
-        led = text and was.get(entry_id(e)) != text and clue_text.led_answer(text)
+    for e, lid, text in new_clues(old, new):
+        led = clue_text.led_answer(text)
         if led and led[1] == e.get("solution") and len(led[1]) == e.get("length"):
-            flags.append(("SHAPE", new.get("id"), f"{entry_id(e)}: clue {text!r} opens with its own answer"))
+            flags.append(("SHAPE", new.get("id"), f"{lid}: clue {text!r} opens with its own answer"))
 
 
 def check_new_punctuation(old, new, flags):
@@ -1973,17 +1972,13 @@ def check_new_punctuation(old, new, flags):
     certain mends itself (punctuation.mend_puzzle); what is left is a
     reader's mark only a re-read mends. A clue the held file already had as
     it is stays for that re-read (edition_commit.strayed makes it due)."""
-    if (new.get("source") or {}).get("retrievedFrom") not in provenance.OCR_CHANNELS:
+    if not from_ocr(new):
         return
-    was = {entry_id(e): (e.get("clue") or {}).get("text") for e in (old or {}).get("entries") or []
-           if isinstance(e.get("clue"), dict)}
-    for e in new.get("entries") or []:
-        text = (e.get("clue") if isinstance(e.get("clue"), dict) else {}).get("text")
-        if text and was.get(entry_id(e)) != text and (found := punctuation.faults(text)):
-            flags.append(("SHAPE", new.get("id"), Finding(f"{entry_id(e)}: clue {text!r} holds "
-                          + "; ".join(f"{why} ({snip!r})" for why, snip in found)
-                          + ": file the reading that prints it right (punctuation.faults)", [entry_id(e)],
-                          {entry_id(e): f"{text!r}: " + "; ".join(f"{why} ({snip!r})" for why, snip in found)})))
+    for _, lid, text in new_clues(old, new):
+        if found := punctuation.faults(text):
+            whys = "; ".join(f"{why} ({snip!r})" for why, snip in found)
+            flags.append(("SHAPE", new.get("id"), Finding(f"{lid}: clue {text!r} holds {whys}: file the reading "
+                          "that prints it right (punctuation.faults)", [lid], {lid: f"{text!r}: {whys}"})))
 
 
 #: Puzzles whose page was read and prints one clue on two lights of one list,
@@ -2000,7 +1995,7 @@ def check_duplicated_clues(puzzle, flags):
     the page prints both; one clue under ACROSS
     and DOWN is printed in each list. Elsewhere each light's clue is served
     as text, and a clue on two lights is the setter's."""
-    if (puzzle.get("source") or {}).get("retrievedFrom") not in provenance.OCR_CHANNELS:
+    if not from_ocr(puzzle):
         return
     for ids in duplicated_clues(puzzle.get("entries") or [], one_list=True):
         if any(corrected_clue(puzzle.get("id"), i) is not None for i in ids):
@@ -2029,7 +2024,7 @@ def check_new_cross_duplicates(old, new, flags):
     CRYSTAL, the garble "t'wo." changing nothing, as clue_words ignores
     punctuation). Which light owns it is the vote's: this refuses the write so
     the other is blanked, not kept (SOURCE_CLUE_WRONG prints a real pair)."""
-    if (new.get("source") or {}).get("retrievedFrom") not in provenance.OCR_CHANNELS:
+    if not from_ocr(new):
         return
     entries = new.get("entries") or []
     by = {entry_id(e): e for e in entries}
@@ -2190,7 +2185,7 @@ def check_rewrite(old, new, flags):
     lost = {i for ids in duplicated_clues(old.get("entries") or []) for i in ids} \
         | {entry_id(e) for e in clued(old.get("entries") or [])
            if ocr_clues.bled(e["clue"]["text"]) or ocr_clues.stray(e["clue"]["text"])} \
-        if (old.get("source") or {}).get("retrievedFrom") in provenance.OCR_CHANNELS else set()
+        if from_ocr(old) else set()
     # A placeholder the source serves where it holds no clue (quiptic-71's
     # "?????"), which SOURCE_CLUE_WRONG prints as nothing, loses nothing either.
     lost |= {entry_id(e) for e in clued(old.get("entries") or [])
@@ -2318,6 +2313,12 @@ def check_key_grades_model(old, new, flags):
                           f"(records the miss, drops the old hint) before writing"))
 
 
+#: Every check of what a write brings, each (held puzzle or None, puzzle, flags), in the order they report.
+NEW_CHECKS = (check_new_bleed, check_new_interleaved, check_new_spliced, check_new_small_print, check_new_stars,
+              check_new_cross_duplicates, check_new_spaces, check_new_punctuation, check_new_led_answer,
+              check_new_misfit, check_new_foreign_answers)
+
+
 def refuse_bad_write(puzzle, old=None):
     """Raise RefusedWrite (a ValueError) naming every finding `puzzle` would bring to disk."""
     flags = []
@@ -2338,17 +2339,8 @@ def refuse_bad_write(puzzle, old=None):
     if old is not None:
         check_rewrite(old, puzzle, flags)
         check_key_grades_model(old, puzzle, flags)
-    check_new_bleed(old, puzzle, flags)
-    check_new_interleaved(old, puzzle, flags)
-    check_new_spliced(old, puzzle, flags)
-    check_new_small_print(old, puzzle, flags)
-    check_new_stars(old, puzzle, flags)
-    check_new_cross_duplicates(old, puzzle, flags)
-    check_new_spaces(old, puzzle, flags)
-    check_new_punctuation(old, puzzle, flags)
-    check_new_led_answer(old, puzzle, flags)
-    check_new_misfit(old, puzzle, flags)
-    check_new_foreign_answers(old, puzzle, flags)
+    for check in NEW_CHECKS:
+        check(old, puzzle, flags)
     if flags:
         raise RefusedWrite(f"refusing to write {puzzle['id']}: "
                            + "; ".join(f"{flag} {what}" for flag, _, what in flags), flags)
@@ -2382,727 +2374,6 @@ def refuse_bad_clues_only(record):
     if flags:
         raise RefusedWrite(f"refusing to write clues-only {pid}: "
                            + "; ".join(f"{flag} {what}" for flag, _, what in flags), flags)
-
-
-ISO_DAY = re.compile(r"\d{4}-\d{2}-\d{2}")
-
-
-def newest_today():
-    """The latest calendar day anywhere on Earth (UTC+14). A paper prints its
-    own local day, so a UK Sunday puzzle is out while UTC is still Saturday.
-    Seen 2026-10-24 23:32 UTC: everyman-4175, dated 10-25, refused as future."""
-    return (datetime.now(timezone.utc) + timedelta(hours=14)).date()
-
-
-def date_of(puzzle):
-    """series.puzzle_day() of a paper puzzle whose `date` is a real calendar
-    day written YYYY-MM-DD; None for anything else (an int, "2024-02-30",
-    "20240101"), which check_puzzle flags."""
-    date = puzzle.get("date")
-    if not isinstance(date, str) or not ISO_DAY.fullmatch(date):
-        return None
-    try:
-        return series_meta.puzzle_day(puzzle)
-    except ValueError:
-        return None
-
-
-def check_dates(held, flags):
-    """A series' dates rise with its numbers: one puzzle per issue, numbered in
-    the order they are printed. A later number dated on or before an earlier
-    one is a date read off the wrong day. A series that renumbered
-    (series.py renumberedBelow) is checked one numbering at a time. `held` is (series, number, day, id)
-    per puzzle, the day a datetime.date or None."""
-    by_series = defaultdict(list)
-    for series, number, date, pid in held:
-        if not series_meta.is_book(series) and not series_meta.is_special(series, number):
-            restart = series_meta.meta(series).get("renumberedBelow")
-            run = (series, bool(restart and number < restart))
-            by_series[run].append((number, date, pid))
-    for (series, _), rows in by_series.items():
-        rows.sort()
-        dated = [(n, d, pid) for n, d, pid in rows if d is not None]
-        for (a, da, _), (_b, db, pid) in pairwise(dated):
-            if db <= da:
-                finding = f"dated {db}, not after {series}-{a}'s {da}"
-                if (pid, finding) not in PUBLISHED_WRONG:
-                    flags.append(("DATE", pid, finding))
-
-
-def _numbering(series, number):
-    """Which numbering run of `series` `number` is in (check_dates' split)."""
-    restart = series_meta.meta(series).get("renumberedBelow")
-    return bool(restart and number < restart)
-
-
-def _filed_numbers(puzzle):
-    """(series, number, {n: path} of the series' files in `puzzle`'s numbering run), or None."""
-    try:
-        series, number = series_meta.parse_id(puzzle.get("id"))
-    except (AssertionError, ValueError):
-        return None
-    folder = puzzle_paths.PUZZLE_DIR / str(series)
-    if (not series or series_meta.is_book(series) or series_meta.is_special(series, number)
-            or not folder.is_dir()):
-        return None
-    run, prefix = _numbering(series, number), f"{series}-"
-    paths = {}
-    for year in folder.iterdir():
-        if not year.is_dir():
-            continue
-        for name in os.listdir(year):
-            tail = name[len(prefix):-5] if name.startswith(prefix) and name.endswith(".json") else ""
-            if (tail.isdigit() and (n := int(tail)) != number and _numbering(series, n) == run
-                    and not series_meta.is_special(series, n)):
-                paths[n] = year / name
-    return series, number, paths
-
-
-def _day_of_file(path):
-    try:
-        return date_of(json.loads(path.read_text(encoding="utf-8")))
-    except (OSError, ValueError):
-        return None
-
-
-def steady_numbers(puzzle, paths=None):
-    """The filed numbers of `puzzle`'s series that Held.steady keeps (the set write-time order is judged against, the
-    same function filed_number orders titles against: file_archive_org_puzzles.steady_held), or None for a series
-    with no count to judge by. Reads the dates of the files within 2*STEADY_REACH numbers of `puzzle`'s (the
-    medians of every neighbour nearer than that see their whole window); only worked out when an order check would
-    refuse."""
-    found = _filed_numbers(puzzle) if paths is None else paths
-    if not found:
-        return None
-    series, number, paths = found
-    import file_archive_org_puzzles as fa
-    paper = fa.paper_of_series(series)
-    if paper is None:
-        return None
-    reach = 2 * fa.STEADY_REACH
-    held = {}
-    for n, path in paths.items():
-        if abs(n - number) <= reach and (day := _day_of_file(path)) is not None:
-            held[n] = day
-    return set(fa.steady_held(fa.Held(held), paper))
-
-
-def filed_neighbours(puzzle, steady=None):
-    """((number, day, id) or None, same): the nearest puzzles filed under
-    puzzle_paths.PUZZLE_DIR below and above `puzzle`'s number, in its
-    numbering run, that carry a date. Names only are listed; two files read.
-    `steady` (steady_numbers): only those numbers count; a stray the series'
-    own order check discards is not a neighbour."""
-    found = _filed_numbers(puzzle)
-    if not found:
-        return None, None
-    series, number, paths = found
-    below = sorted((n, p) for n, p in paths.items() if n < number and (steady is None or n in steady))
-    above = sorted((n, p) for n, p in paths.items() if n > number and (steady is None or n in steady))
-
-    def nearest(candidates):
-        for n, path in candidates:
-            day = _day_of_file(path)
-            if day is not None:
-                return n, day, f"{series}-{n}"
-        return None
-    return nearest(below[::-1]), nearest(above)
-
-
-def order_flags(day, pid, below, above):
-    """[("DATE", pid, finding)] for a puzzle `pid` dated `day` whose nearest filed numbers below and above it
-    (each (number, day, id) or None) do not put it after the one and before the other: the rule the DATE check, the
-    write gate and a filer's title placement (file_archive_org_puzzles.telegraph_number_off) share."""
-    flags = []
-    if below and day <= below[1]:
-        finding = f"dated {day}, not after {below[2]}'s {below[1]}"
-        if (pid, finding) not in PUBLISHED_WRONG:
-            flags.append(("DATE", pid, finding))
-    if above and day >= above[1]:
-        finding = f"dated {day}, not before {above[2]}'s {above[1]}"
-        if (pid, finding) not in PUBLISHED_WRONG:
-            flags.append(("DATE", pid, finding))
-    return flags
-
-
-def check_new_date(old, new, flags):
-    """DATE at write time, so no writer can file what check_dates reports.
-    A puzzle whose date it brings (new, or moved) must fall after the filed
-    puzzle numbered below it and before the one numbered above. And a reading
-    off a scan may not move a filed puzzle to a later issue's date: a later
-    issue carrying the same puzzle (a prize reprinted with its solution, or
-    another day's pages bound into the scan, as archive.org's Financial Times
-    items are) is not when it was printed. Seen 2026-10-11: ftcryptic-8021
-    re-filed off the 12 December 1992 scan, 8425/8427/8948/9304/9306 filed
-    under the dates of scans that also hold their real day's puzzle."""
-    day = date_of(new)
-    if day is None:
-        return
-    pid = new.get("id")
-    was = date_of(old) if old is not None else None
-    if was == day:
-        return
-    url = (new.get("source") or {}).get("url")
-    if (was is not None and day > was and url != ((old or {}).get("source") or {}).get("url")
-            and (new.get("source") or {}).get("retrievedFrom") in provenance.OCR_CHANNELS):
-        flags.append(("DATE", pid, f"would move {pid} from {was} to {day}: a later issue "
-                      "printing it again is not its date"))
-    below, above = filed_neighbours(new)
-    found = order_flags(day, pid, below, above)
-    if found:
-        # a lone stray that Held.steady discards (a misnumbered file far off both flanks' offsets) blocks no neighbour;
-        # the stray itself is neither rewritten nor removed here
-        steady = steady_numbers(new)
-        if steady is not None:
-            found = order_flags(day, pid, *filed_neighbours(new, steady))
-    flags.extend(found)
-
-
-def refuse_misdated_write(puzzle, old=None):
-    """Raise RefusedWrite when writing `puzzle` into the corpus would break its
-    series' number/date order (check_new_date). Only for the real corpus: it
-    reads the neighbours filed beside it."""
-    flags = []
-    check_new_date(old, puzzle, flags)
-    if flags:
-        raise RefusedWrite(f"refusing to write {puzzle['id']}: "
-                           + "; ".join(f"{flag} {what}" for flag, _, what in flags), flags)
-
-
-def _rel(path):
-    try:
-        return str(path.relative_to(puzzle_paths.PUZZLE_DIR.parent))
-    except ValueError:
-        return str(path)
-
-
-def check_filed(path, puzzle, flags):
-    """FILED: `path` is not file_for(the puzzle it holds)."""
-    try:
-        want = puzzle_paths.file_for(puzzle)
-    except SystemExit as err:
-        flags.append(("FILED", puzzle.get("id"), f"{_rel(path)}: {err}"))
-        return
-    if path != want:
-        flags.append(("FILED", puzzle["id"], f"{_rel(path)} belongs at {_rel(want)}"))
-
-
-def check_strays(published, flags, files):
-    """FILED for every .json under puzzles/ that puzzle_files() does not walk
-    — a flat puzzles/<id>.json, one loose in a series folder — other than the
-    generated index and series output and the authored drafts."""
-    root = puzzle_paths.PUZZLE_DIR
-    prefix = root.relative_to(puzzle_paths.PUZZLE_DIR.parent).as_posix() + "/"
-    for name in sorted(files, key=lambda n: n.split("/")):
-        rel = name[len(prefix):].split("/")
-        if name in published or name == prefix + "index.json" or rel[0] in ("series", "authored"):
-            continue
-        path = puzzle_paths.PUZZLE_DIR.parent / name
-        try:
-            puzzle = json.loads(path.read_text(encoding="utf-8"))
-        except (OSError, ValueError) as err:
-            flags.append(("FILED", path.stem, f"{_rel(path)}: not a puzzle file ({err})"))
-            continue
-        if not isinstance(puzzle, dict) or "id" not in puzzle:
-            flags.append(("FILED", path.stem, f"{_rel(path)}: not a puzzle file"))
-            continue
-        check_filed(path, puzzle, flags)
-
-
-#: Clues-only copies kept beside a filed puzzle on purpose, until their cleaner clue text
-#: (the filed Gale OCR holds ad text and misreads) is carried into it (11-18).
-KEPT_TWINS = {"independent-8764", "independent-8823", "independent-8913"}
-
-
-def check_twin_clues_only(paths, flags):
-    """FILED for each puzzle id held both as puzzles/<series>/<year>/<id>.json and
-    clues_only/<series>/<id>.json: one id, one state (tools/clues_only.py). The
-    clues-only twin is a stale reading that the annotate burn must not pick up
-    (times-26591, 11-17)."""
-    held = {}
-    for path in (puzzle_paths.PUZZLE_DIR.parent / "clues_only").glob("*/*.json"):
-        held[path.stem] = path
-    for name in paths:
-        twin = held.get(name.rsplit("/", 1)[-1][:-len(".json")])
-        if twin is not None and twin.stem not in KEPT_TWINS:
-            flags.append(("FILED", twin.stem, f"{_rel(twin)} is the clues-only copy of the filed "
-                          f"{name}: drop it (tools/drop_clues_only_twin.py)"))
-
-
-_TODAY = None
-
-
-def _one_file(path):
-    """Everything audit() needs from one file, for parallel.pmap: its own
-    flags, and what the cross-file checks weigh it by."""
-    return _findings(path, read_puzzle_view(path))
-
-
-def _findings(path, puzzle):
-    """_one_file's answer for the file at `path` holding the viewed `puzzle`."""
-    flags = []
-    check_filed(path, puzzle, flags)
-    pid = puzzle["id"]
-    held = (series_meta.of(puzzle) or "cryptic", puzzle["number"], date_of(puzzle), pid)
-    row = (pid, content_hash(puzzle), clue_keys(puzzle), held)
-    check_puzzle(puzzle, _TODAY, flags)
-    return flags, row
-
-
-def _file_row(path):
-    """_one_file(path) plus the first day the file's findings no longer
-    depend on: check_shape's future-date finding is the only one that reads
-    today, and fires while today < date - the series' cover-date lead. None
-    for a file with no calendar date."""
-    puzzle = read_puzzle_view(path)
-    d = date_of(puzzle)
-    horizon = None if d is None else d - timedelta(
-        days=series_meta.cover_date_lead(series_meta.of(puzzle) or "cryptic"))
-    return (*_findings(path, puzzle), horizon)
-
-
-def _today_deps(path, row):
-    """What a cached _file_row read besides its file and code: whether
-    today is before its horizon, so the row is made afresh the day its
-    future-date finding would come or go."""
-    return row[2] is not None and _TODAY < row[2]
-
-
-#: Below this many judged files (a pre-push check of a few edits) the row
-#: cache costs more than it saves: following the code to its key and data
-#: files takes seconds, viewing a file a few milliseconds.
-ROW_CACHE_MIN = 500
-
-
-def _own_rows(data=None):
-    """{puzzle id: a digest of its rows} in the tools/data tables that source_rows.load_source_table reads by a
-    computed name, which row_cache.data_files() cannot follow; _one_file reaches SOURCE_ANSWER_WRONG and
-    SOURCE_CLUE_WRONG, and asks each only of the puzzle's own id (corrected_clue, provenance.key_corrected). So a row of
-    these keys its own puzzle's cached row alone: hashed whole into the code key, as they were, one correction filed
-    (most of the annotator's commits hold one) voided all ~111k rows, 8 minutes of every CI run."""
-    data = data or Path(__file__).resolve().parent / "data"
-    src = (Path(__file__).resolve().parent / "source_rows.py").read_text(encoding="utf-8")
-    own = {}
-    for name in sorted(set(re.findall(r'load_source_table\("(\w+)"\)', src))):
-        for key, row in sorted(sharded_table.load(name, data).items()):
-            own.setdefault(key.split("/", 1)[0], []).append((name, key, row))
-    return {pid: hashlib.sha1(repr(rows).encode()).hexdigest()[:16] for pid, rows in own.items()}
-
-
-def _judge(paths, files=None):
-    """[_one_file(p) for p in paths], over every core; a long list through
-    row_cache, so a file whose content, code and horizon are those of its
-    stored row is not viewed again. `files` is the caller's listing(), whose
-    blob shas key the rows: not read a second time."""
-    if len(paths) < ROW_CACHE_MIN:
-        return parallel.pmap(_one_file, paths)
-    import row_cache
-    own = _own_rows()
-    # A store of CI's own (row_cache.STORE_ENV) keeps no row older code made: with no deadline none is ever used there,
-    # and three days of them were 1.9 GB for each job to restore.
-    rows = row_cache.cached_map("puzzle_integrity", _file_row, paths, listed=files,
-                                deps=lambda path, row: (_today_deps(path, row), own.get(row[1][0])),
-                                stale_ok=not os.environ.get(row_cache.STORE_ENV))
-    return [([f for f in flags if not _forgiven(f)], row) for flags, row, _ in rows]
-
-
-_OFF_BOARD = re.compile(r": \d+ cells (?:across|down) from \(")
-
-
-def _forgiven(flag):
-    """Whether the tables as they are now forgive `flag`. The check_* functions
-    forgive as they go, but a stale_ok row was made by older code, so its
-    findings are judged again here by the current PUBLISHED_WRONG and
-    UNLINKED_IN_SOURCE, with the same keys and scope: UNLINKED_IN_SOURCE
-    forgives LENGTH only, and an off-board GRID finding is forgiven by none."""
-    kind, pid, finding = flag
-    if kind == "GRID" and _OFF_BOARD.search(finding):
-        return False
-    if (pid, finding) in PUBLISHED_WRONG:
-        return kind in ("LENGTH", "GRID", "NUMBER", "CROSS", "DATE")
-    return kind == "LENGTH" and (pid, finding) in UNLINKED_IN_SOURCE
-
-
-CACHE = Path.home() / ".cache" / "cryptic-teacher" / "integrity-rows.sqlite"
-
-
-def _git(*args):
-    out = subprocess.run(["git", "-C", str(puzzle_paths.PUZZLE_DIR.parent), *args], capture_output=True, check=True).stdout
-    return [x for x in out.decode("utf-8", "surrogateescape").split("\0") if x]
-
-
-def _git_records(*args):
-    """The NUL-separated records of `git -C <repo> <args>`, one at a time as they arrive (_git holds the
-    whole output as bytes, text and a list). Raises CalledProcessError as _git does."""
-    proc = subprocess.Popen(["git", "-C", str(puzzle_paths.PUZZLE_DIR.parent), *args],
-                            stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-    tail = b""
-    try:
-        while chunk := proc.stdout.read(1 << 20):
-            parts = (tail + chunk).split(b"\0")
-            tail = parts.pop()
-            for part in parts:
-                if part:
-                    yield part.decode("utf-8", "surrogateescape")
-        if tail:
-            yield tail.decode("utf-8", "surrogateescape")
-        err = proc.stderr.read()
-    finally:
-        proc.stdout.close()
-        proc.stderr.close()
-    if proc.wait():
-        raise subprocess.CalledProcessError(proc.returncode, proc.args, stderr=err)
-
-
-def _blob_sha(path):
-    data = path.read_bytes()
-    return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
-
-
-def listing():
-    """{name: git blob sha}, name being the path under the repo root as a
-    string (pathlib is the cost at 80k paths), of every .json under puzzles/ that is tracked or
-    untracked-and-not-ignored — what puzzle_files() and check_strays() walk,
-    read off git's index in a fraction of a second instead of a 40k-entry
-    directory walk. A file edited since the index was written is hashed from
-    its bytes. Outside a git checkout, every file is hashed."""
-    return puzzle_paths.snapshot(("listing", str(puzzle_paths.PUZZLE_DIR)), _read_listing)
-
-
-def _read_listing():
-    """listing(), read now (three git ls-files and the hash of each edited file)."""
-    root = puzzle_paths.PUZZLE_DIR.parent
-    try:
-        # Read as git prints it, a record at a time (_git_records), into the one dict this returns: the
-        # listing is ~110k names, and held whole as bytes, text, a list and two dicts it was ~45 MB over
-        # the ~25 MB it is.
-        names = {}
-        for rec in _git_records("ls-files", "-s", "-z", "--", "puzzles"):
-            meta, name = rec.split("\t", 1)
-            if name.endswith(".json"):
-                names[name] = meta.split()[1]
-        specs = puzzle_paths.corpus_pathspecs()
-        # -m names a tracked file that is gone from the disk too: it does not hash below, and is dropped there. (Asked
-        # for with -d as well, git stat'd the ~110k files a second time in every command that lists the corpus.)
-        dirty = {n for n in _git_records("ls-files", "-m", "-z", "--", "puzzles") if n.endswith(".json")}
-        if specs:
-            dirty.update(n for n in _git_records("ls-files", "-o", "--exclude-standard", "-z", "--", *specs)
-                         if n.endswith(".json"))
-        for n in dirty:
-            names[n] = None
-    except (OSError, subprocess.CalledProcessError):
-        names = {p.relative_to(root).as_posix(): None for p in puzzle_paths.PUZZLE_DIR.rglob("*.json")}
-    for n in [n for n, sha in names.items() if sha is None]:
-        try:
-            names[n] = _blob_sha(root / n)
-        except OSError:
-            del names[n]
-    return names
-
-
-PUBLISHED_NAME = re.compile(r"[^/]*-[0-9][^/]*\.json")
-
-
-def published(files):
-    """The names in listing() that puzzle_files() would return, sorted."""
-    prefix = puzzle_paths.PUZZLE_DIR.relative_to(puzzle_paths.PUZZLE_DIR.parent).as_posix() + "/"
-    out = []
-    for name in files:
-        if name.startswith(prefix):
-            rel = name[len(prefix):].split("/")
-            if len(rel) == 3 and PUBLISHED_NAME.fullmatch(rel[2]):
-                out.append(name)
-    # As by the parts of each: "/" before every other character.
-    out.sort(key=lambda n: n.replace("/", "\0"))
-    return out
-
-
-def _fingerprint():
-    """A hash of the code _summary() makes a stored row by and the data files it reads (row_cache.code_for), so a
-    comment, a docstring or a definition moved to another file re-reads none of the ~117k puzzles."""
-    import row_cache
-    return hashlib.sha1(row_cache.code_for("puzzle_integrity", "_summary").encode()).hexdigest()
-
-
-def cache_path(fp):
-    return CACHE.with_name(f"{CACHE.stem}-{fp[:16]}{CACHE.suffix}")
-
-
-def _prune(keep, days=3):
-    """Drop cache files of other fingerprints untouched for `days`, and the
-    old single-file cache."""
-    cutoff = time.time() - days * 86400
-    for old in [CACHE, *CACHE.parent.glob(f"{CACHE.stem}-*{CACHE.suffix}*")]:
-        if old.name.startswith(keep.name):
-            continue
-        try:
-            if old == CACHE or old.stat().st_mtime < cutoff:
-                old.unlink()
-        except OSError:
-            pass
-
-
-def _open_cache():
-    """The sqlite cache of cross-puzzle facts, keyed by git blob sha so that it
-    holds across checkouts and worktrees: one row per distinct file content
-    (id, digest, number of clue keys, the dated row) and one (clue key, row)
-    pair per clue key, indexed by key so a single puzzle's neighbours are an
-    index lookup instead of a 50 MB load."""
-    fp = _fingerprint()
-    CACHE.parent.mkdir(parents=True, exist_ok=True)
-    path = cache_path(fp)
-    conn = sqlite3.connect(path, timeout=60)
-    conn.execute("PRAGMA synchronous=OFF")
-    # One file per source fingerprint: a worktree with different source never
-    # touches this file, so nothing is ever dropped under a running audit.
-    with conn:
-        conn.executescript(
-            "CREATE TABLE IF NOT EXISTS rows(id INTEGER PRIMARY KEY, blob TEXT UNIQUE, pid TEXT, digest TEXT,"
-            " nkeys INTEGER, held BLOB);"
-            "CREATE TABLE IF NOT EXISTS clues(key TEXT, id INTEGER, PRIMARY KEY(key, id)) WITHOUT ROWID;")
-    _prune(path)
-    return conn
-
-
-def _store(conn, new):
-    """new: [(blob, (pid, digest, keys, held))] — rows the cache lacks."""
-    with conn:
-        for blob, (pid, digest, keys, held) in new:
-            cur = conn.execute("INSERT OR IGNORE INTO rows(blob, pid, digest, nkeys, held) VALUES(?,?,?,?,?)",
-                               (blob, pid, digest, len(keys), pickle.dumps(held)))
-            if cur.rowcount:
-                conn.executemany("INSERT OR IGNORE INTO clues VALUES(?,?)",
-                                 ((k, cur.lastrowid) for k in keys))
-
-
-#: Cache misses read, and stored, at a time.
-BATCH = 500
-
-
-def _cached(conn, files):
-    """{blob: (id, pid, digest, nkeys, held)} for the blobs of `files` the cache holds."""
-    wanted = set(files.values())
-    out = {}
-    for rid, blob, pid, digest, nkeys, held in conn.execute("SELECT id, blob, pid, digest, nkeys, held FROM rows"):
-        if blob in wanted:
-            out[blob] = (rid, pid, digest, nkeys, pickle.loads(held))
-    return out
-
-
-def _summary(path):
-    """_one_file's cross-file row alone, for a file the run does not judge."""
-    puzzle = read_puzzle_view(path)
-    pid = puzzle["id"]
-    return (pid, content_hash(puzzle), clue_keys(puzzle),
-            (series_meta.of(puzzle) or "cryptic", puzzle["number"], date_of(puzzle), pid))
-
-
-def _neardups(conn, cached, files, paths, mine_rows):
-    """The NEARDUP findings that name one of `mine_rows` ((pid, keys) pairs),
-    from the cache's clue index: every other puzzle sharing at least THRESHOLD
-    of the smaller one's clues, exactly what ClueIndex.pairs() reports for
-    those pairs."""
-    by_id = {}
-    for path in paths:                       # the last file of an id wins, as in ClueIndex
-        rid, pid, _, nkeys, _ = cached[files[path]]
-        by_id[pid] = (rid, nkeys)
-    found = set()
-    for pid, keys in mine_rows:
-        if not keys:
-            continue
-        marks = ",".join("?" * len(keys))
-        ids = dict(conn.execute(f"SELECT id, count(*) FROM clues WHERE key IN ({marks}) GROUP BY id", list(keys)))
-        for other, (rid, nkeys) in by_id.items():
-            shared = ids.get(rid)
-            if not shared or other == pid:
-                continue
-            small = min(len(keys), nkeys)
-            if small >= MIN_CLUES and shared >= THRESHOLD * small and not known_copy(pid, other):
-                a, b = sorted((pid, other))
-                na, nb = (len(keys), nkeys) if a == pid else (nkeys, len(keys))
-                found.add((a, b, shared, na, nb))
-    return sorted(found)
-
-
-def reprints_agree(a, b):
-    """reprints.same_print of the held files of ids `a` and `b`: a book and a newspaper puzzle
-    (only those are read) whose answers agree throughout."""
-    kinds = {series_meta.parse_id(i)[0] == series_meta.BOOK_SERIES for i in (a, b)}
-    if kinds != {True, False}:
-        return False
-    paths = [puzzle_paths.find(i) for i in (a, b)]
-    if None in paths:
-        return False
-    try:
-        return reprints.same_print(*(json.loads(Path(p).read_text(encoding="utf-8")) for p in paths))
-    except (OSError, ValueError):
-        return False
-
-
-def unread_reprint(a, b):
-    """Whether ids `a` and `b` are a book and a newspaper puzzle one of whose files is not on disk (the
-    burn push check's sparse checkout holds only the folders a push changed). Their answers decide
-    whether they are one print (one_puzzle), so such a pair is left to the whole-corpus run."""
-    kinds = {series_meta.parse_id(i)[0] == series_meta.BOOK_SERIES for i in (a, b)}
-    return kinds == {True, False} and None in [puzzle_paths.find(i) for i in (a, b)]
-
-
-def one_puzzle(a, b):
-    """Whether held ids `a` and `b` are one puzzle printed twice, not a copy filed under a wrong id:
-    reprints_agree, or a book file with no answer and no annotation beside the newspaper's own copy of
-    every answer on one grid, which gives way (puzzle_write.unsolved_book_yields) and is retired by
-    fetch_puzzle.py --retire-yielded-books."""
-    return reprints_agree(a, b) or held_book_yields(a, b) is not None
-
-
-def duplicate_groups(groups, cache_only=False):
-    """The groups of ids holding the same clues that are filing slips: some pair of the group is neither
-    a listed copy (known_copy) nor one_puzzle, the rule NEARDUP goes by, since a book whose clues match
-    its newspaper original to the letter is no worse than one matching nearly. With `cache_only`, a pair
-    whose file is not on disk (unread_reprint) is left to the whole-corpus run."""
-    def fine(a, b):
-        return known_copy(a, b) or one_puzzle(a, b) or (cache_only and unread_reprint(a, b))
-    return sorted(sorted(ids) for ids in groups if len(ids) > 1
-                  and not all(fine(a, b) for a, b in combinations(ids, 2)))
-
-
-def check_table_ids(held, flags):
-    """A FILED finding for each puzzle PUBLISHED_WRONG or UNLINKED_IN_SOURCE
-    forgives a finding of that is not among the filed ids `held`: a row written
-    ahead of its puzzle (or left after it went) forgives nothing, and is a
-    finding here rather than a crash in whatever reads the puzzle it names.
-    Not part of audit(): its test repos hold none of the tables' puzzles, so
-    test_puzzle_integrity.py runs it over the real corpus instead."""
-    for name, table in (("PUBLISHED_WRONG", PUBLISHED_WRONG), ("UNLINKED_IN_SOURCE", UNLINKED_IN_SOURCE)):
-        for pid in sorted({pid for pid, _ in table} - held):
-            flags.append(("FILED", pid, f"{name} forgives findings of {pid}, which is not filed"))
-
-
-#: Set, each phase of audit() prints its seconds on stderr (tests.yml sets it, so the
-#: log says which phase the next cut should come from). Silent otherwise.
-TIMES_ENV = "CT_CHECK_TIMES"
-_LAP = [time.monotonic()]
-
-
-def _lap(what):
-    now = time.monotonic()
-    if os.environ.get(TIMES_ENV):
-        print(f"puzzle_integrity: {what} {now - _LAP[0]:.1f}s", file=sys.stderr, flush=True)
-    _LAP[0] = now
-
-
-def audit(files, paths, today, only=None, cache_only=False):
-    """One flat list of (flag, puzzle id, what) plus the duplicate groups, over
-    the puzzle files `paths` (published(files)) in `files` ({name: blob sha}, from listing()) and whatever
-    else sits under puzzles/.
-
-    With `only` (a set of published files), just those files are judged: their
-    own checks, and the DUPLICATE, NEARDUP and DATE findings that name one of
-    them, weighed against every other file through the cache.
-
-    With `cache_only`, a file the cache lacks is not read: it is left out of the
-    comparison (and counted on stderr), so a run costs the judged files and no more."""
-    global _TODAY
-    _TODAY = today
-    judged = paths if only is None else [n for n in paths if n in only]
-    root = puzzle_paths.PUZZLE_DIR.parent
-    _lap("listing and published")
-    results = _judge([root / n for n in judged], files)
-    _lap("each puzzle's own checks")
-    flags, rows = [], {}
-    for path, (own, row) in zip(judged, results):
-        flags.extend(own)
-        rows[path] = row
-    conn = _open_cache()
-    cached = _cached(conn, files)
-    have = {files[p]: rows[p] for p in judged if files[p] not in cached}
-    rest = {}
-    for p in paths:
-        if files[p] not in cached and files[p] not in have:
-            rest.setdefault(files[p], p)
-    if have:
-        _store(conn, list(have.items()))
-    # The misses go in batches, each read and stored before the next, so a run that
-    # is cut off leaves what it read.
-    todo = [] if cache_only else list(rest.items())
-    for start in range(0, len(todo), BATCH):
-        batch = todo[start:start + BATCH]
-        rows_ = parallel.pmap(_summary, [root / n for _, n in batch])
-        _store(conn, [(b, row) for (b, _), row in zip(batch, rows_)])
-        if len(todo) > BATCH:
-            print(f"puzzle_integrity: read {min(start + BATCH, len(todo))}/{len(todo)} uncached puzzles",
-                  file=sys.stderr, flush=True)
-    cached = _cached(conn, files)
-    _lap("row cache: lookup, storing and reading the uncached")
-    if cache_only:
-        known = [p for p in paths if files[p] in cached]
-        print(f"puzzle_integrity: {len(paths) - len(known)} of {len(paths)} puzzles not in the cache, "
-              "left out of the DUPLICATE, NEARDUP and DATE comparison", file=sys.stderr)
-        paths = known
-    by_content = defaultdict(list)
-    held = []
-    for path in paths:
-        _, pid, digest, _, row = cached[files[path]]
-        by_content[digest].append(pid)
-        held.append(row)
-    cross = []
-    _lap("grouping by content")
-    check_dates(held, cross)
-    _lap("dates")
-    check_twin_clues_only(paths if only is None else judged, cross)
-    _lap("twin clues-only")
-    if only is None:
-        check_strays(set(paths), cross, files)
-        _lap("strays")
-        index = ClueIndex()
-        for path in paths:
-            index.add_keys(rows[path][0], rows[path][2])
-        pairs = index.pairs()
-        _lap("near-duplicate pairs")
-    else:
-        pairs = _neardups(conn, cached, files, paths, [(rows[p][0], rows[p][2]) for p in judged])
-    # A book and a newspaper puzzle answering alike throughout are one puzzle printed
-    # twice (reprints.same_print), as a clue_index.REPRINTS row would say.
-    # An unsolved book beside its newspaper copy of every answer gives way too (one_puzzle).
-    pairs = [p for p in pairs if not one_puzzle(p[0], p[1])]
-    if cache_only and (unread := [p for p in pairs if unread_reprint(p[0], p[1])]):
-        print("puzzle_integrity: not on disk here, left to the whole-corpus run: "
-              + ", ".join(f"{p[0]} beside {p[1]}" for p in unread), file=sys.stderr)
-        pairs = [p for p in pairs if p not in unread]
-    for a, b, k, na, nb in pairs:
-        cross.append(("NEARDUP", a, f"{k} of {na} clues are the same as {b}'s ({nb}) "
-                                    "— one is another's copy filed under a wrong id"))
-    # A group every pair of which clue_index lists as a known copy (a reprint,
-    # a syndication) is the paper printing one puzzle twice, not a filing slip.
-    copies = duplicate_groups(by_content.values(), cache_only)
-    if only is not None:
-        mine = {rows[p][0] for p in judged}
-        names = re.compile(r"\b(?:" + "|".join(map(re.escape, sorted(mine))) + r")\b")
-        cross = [f for f in cross if f[1] in mine or names.search(f[2])]
-        copies = [ids for ids in copies if mine & set(ids)]
-    conn.close()
-    return flags + cross, copies
-
-
-def refused(targets, today):
-    """{repo-relative path: [what]} of the puzzle files `targets` that the
-    pre-push audit would refuse: a flag on the file's own puzzle, a DUPLICATE
-    group holding it, or a cross-file finding that names it (DATE's "not after
-    listener-93's"), so a committer can hold those back and commit the rest."""
-    files = listing()
-    paths = published(files)
-    root = puzzle_paths.PUZZLE_DIR.parent
-    only = {puzzle_paths.resolve_puzzle(a).resolve().relative_to(root).as_posix() for a in targets}
-    flags, copies = audit(files, paths, today, only)
-    out = {}
-    for path in sorted(only & set(paths)):
-        pid = json.loads((root / path).read_text(encoding="utf-8")).get("id")
-        own = re.compile(rf"\b{re.escape(str(pid))}\b")
-        why = [f"{flag} {fpid}: {what}" for flag, fpid, what in flags if fpid == pid or own.search(what)]
-        why += ["DUPLICATE of " + ", ".join(i for i in ids if i != pid) for ids in copies if pid in ids]
-        if why:
-            out[path] = why
-    return out
 
 
 def main(argv):

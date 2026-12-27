@@ -327,7 +327,7 @@ jobs:
         uses: actions/cache/save@v5
         with:
           path: ~/.cache/cryptic-teacher/integrity-rows-*.sqlite*
-          key: integrity-facts-g-${{ hashFiles('tools/puzzle_integrity.py', 'tools/clue_index.py', 'tools/series.py') }}-${{ steps.hour.outputs.hour }}
+          key: integrity-facts-g-${{ hashFiles('tools/puzzle_integrity.py', 'tools/integrity_audit.py', 'tools/integrity_dates.py', 'tools/clue_index.py', 'tools/series.py') }}-${{ steps.hour.outputs.hour }}
       - name: Save each puzzle's findings
         if: ${{ always() && steps.hour.outputs.judged != '' && github.event_name == 'push' && github.ref == 'refs/heads/master' }}
         uses: actions/cache/save@v5

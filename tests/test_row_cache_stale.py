@@ -83,17 +83,18 @@ check("an edited file is made afresh even past the deadline (no older row of its
 os.environ.pop("CT_DEADLINE", None)
 # A stale row's findings are judged again by the current forgiveness tables.
 def _stale_forgiven():
+    import integrity_audit
     import puzzle_integrity as pi
     key = next(iter(pi.PUBLISHED_WRONG))
     flag = ("LENGTH", key[0], key[1])
     real = row_cache.cached_map
-    old_min = pi.ROW_CACHE_MIN
+    old_min = integrity_audit.ROW_CACHE_MIN
     row_cache.cached_map = lambda *a, **k: [([flag, ("LENGTH", "x-1", "other")], ("row",), None)]
-    pi.ROW_CACHE_MIN = 1
+    integrity_audit.ROW_CACHE_MIN = 1
     try:
-        got = pi._judge(["p"])
+        got = integrity_audit._judge(["p"])
     finally:
-        row_cache.cached_map, pi.ROW_CACHE_MIN = real, old_min
+        row_cache.cached_map, integrity_audit.ROW_CACHE_MIN = real, old_min
     return got
 
 
