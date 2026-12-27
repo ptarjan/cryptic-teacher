@@ -736,12 +736,19 @@ puzzle_spec() {
 clues_spec() { printf 'clues_only/*/%s.json' "$1"; }
 # One puzzle's pathspecs into the array named $2: its file, and its clues-only
 # file while git tracks one, which the apply that promotes it deletes.
+# The Canberra reprints a filing of these puzzles folded into them (puzzle_write.held_reprint_folds),
+# to go in the same commit. Python only when a Canberra file is gone at all.
+folded_specs() {   # id...
+  [ -n "$(git ls-files --deleted -- 'puzzles/canberra')" ] || return 0
+  python3 tools/link_canberra_reprints.py --folded "$@"
+}
 puzzle_specs() {   # id array-name
   local -n _specs="$2"
   _specs=("$(puzzle_spec "$1")")
   [ -n "$(git ls-files -- "$(clues_spec "$1")")" ] && _specs+=("$(clues_spec "$1")")
   local c
   for c in ${WORKER_CARRIED[$1]:-}; do _specs+=("$(puzzle_spec "$c")"); done
+  while IFS= read -r c; do _specs+=("$c"); done < <(folded_specs "$1")
   return 0
 }
 # puzzle_specs for several puzzles, all of them into the array named $1, from one git call.
@@ -758,6 +765,7 @@ puzzles_specs() {   # array-name id...
     for c in ${WORKER_CARRIED[$id]:-}; do _all+=("$(puzzle_spec "$c")"); done
   done
   while IFS= read -r c; do _all+=("$c"); done < <(git ls-files -- "${clues[@]}")
+  while IFS= read -r c; do _all+=("$c"); done < <(folded_specs "$@")
   return 0
 }
 # Give the reprint partners of these puzzles their answers in the same step
@@ -926,7 +934,8 @@ stage_puzzle() {
   # this tree (a status, a sync) holds index.lock for a moment, so a refused
   # add is tried again before the run is given up.
   for try in 1 2 3 4 5; do
-    git add -A -- "${spec[@]}" && python3 tools/own_rows.py stage "$1" && return 0
+    # shellcheck disable=SC2046  # one id per line
+    git add -A -- "${spec[@]}" && python3 tools/own_rows.py stage "$1" $(folded_specs "$1" | sed 's|.*/||; s|\.json$||') && return 0
     # shellcheck disable=SC2046  # one path per line, none with a space
     git reset -q -- "${spec[@]}" $(python3 tools/own_rows.py paths)
     [ "$try" -lt 5 ] && clear_stale_index_lock
@@ -941,7 +950,8 @@ stage_puzzles() {   # id...
   drop_bad_clue_rows "$@"
   puzzles_specs all "$@"
   for try in 1 2 3 4 5; do
-    git add -A -- "${all[@]}" && python3 tools/own_rows.py stage "$@" && return 0
+    # shellcheck disable=SC2046  # one id per line
+    git add -A -- "${all[@]}" && python3 tools/own_rows.py stage "$@" $(folded_specs "$@" | sed 's|.*/||; s|\.json$||') && return 0
     # shellcheck disable=SC2046  # one path per line, none with a space
     git reset -q -- "${all[@]}" $(python3 tools/own_rows.py paths)
     [ "$try" -lt 5 ] && clear_stale_index_lock

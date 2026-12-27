@@ -91,7 +91,7 @@ cd "$(dirname "$0")/.." || exit 1
 # So did a corrected clue's rows 12-20 (sundaytimes-2134: its puzzle was pushed without them, the
 # next commit to that shard blocked the move for 2 h): the per-puzzle tables a filing can write.
 DURABLE_PATHS=(puzzles tools/data/book_twins.json tools/data/renamed_ids.json tools/data/corroboration_ledger.json
-  tools/data/source_clue_wrong tools/data/source_answer_wrong tools/data/blog_disagree tools/data/shape_reannotate)
+  tools/annotation_backlog.json tools/data/source_clue_wrong tools/data/source_answer_wrong tools/data/blog_disagree tools/data/shape_reannotate)
 DURABLE_RESYNC=1
 . tools/durable.sh
 

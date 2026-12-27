@@ -22,6 +22,7 @@ import collections
 import json
 import os
 import re
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -111,6 +112,49 @@ def rounds(found):
     return out
 
 
+def fold_one(cid, oid):
+    """Stamp reprintOf `oid` on Canberra file `cid` (listed pending, which the write path demands) and fold it,
+    to the end whatever unit deadline runs. 1 when folded, 0 when fold_reprints held it (and said why)."""
+    import puzzle_write
+    import puzzle_io
+    import fold_reprints
+    import puzzle_paths
+    import reprints
+    deadline = os.environ.pop("CT_DEADLINE", None)
+    try:
+        data = json.loads(reprints.PENDING_PATH.read_text(encoding="utf-8"))
+        data["ids"] = sorted({*data["ids"], cid})
+        reprints.PENDING_PATH.write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8")
+        path = puzzle_paths.find(cid)
+        c = puzzle_io.read_puzzle_file(path)
+        c["source"] = {**c["source"], "reprintOf": oid}
+        puzzle_write.write_puzzle_file(path, c)
+        before = len(reprints.pending())
+        fold_reprints.main([cid])
+        return before - len(reprints.pending())
+    finally:
+        if deadline is not None:
+            os.environ["CT_DEADLINE"] = deadline
+
+
+def folded_paths(ids, root=ROOT):
+    """The tracked Canberra files, gone from the tree, that the puzzles `ids` record as their prints: what a
+    commit of those puzzles carries with them (tools/puzzle_worker.sh)."""
+    import puzzle_paths
+    out = []
+    for pid in ids:
+        path = puzzle_paths.find(pid)
+        if path is None:
+            continue
+        for r in (json.loads(Path(path).read_text(encoding="utf-8")).get("source") or {}).get("reprintedIn") or ():
+            if r["series"] != "canberra":
+                continue
+            rel = subprocess.run(["git", "ls-files", "--deleted", "--", f"puzzles/canberra/*/canberra-{r['number']}.json"],
+                                 cwd=root, capture_output=True, text=True, check=True).stdout.split()
+            out += rel
+    return out
+
+
 def link(found):
     """Stamp reprintOf on each of `found` (listed pending, which the write
     path demands) and fold it, one at a time. Returns the number folded.
@@ -121,11 +165,6 @@ def link(found):
     calls stops it half written."""
     import budget
     from unit_more import backlog_left
-    import puzzle_write
-    import puzzle_io
-    import fold_reprints
-    import puzzle_paths
-    import reprints
     folded, slowest = 0, 0
     order = [cid for ids in rounds(found) for cid in ids]
     for done, cid in enumerate(order):
@@ -134,21 +173,8 @@ def link(found):
                   f"a fold has taken up to {slowest:.0f}s", flush=True)
             backlog_left()
             break
-        started, deadline = time.monotonic(), os.environ.pop("CT_DEADLINE", None)
-        try:
-            data = json.loads(reprints.PENDING_PATH.read_text(encoding="utf-8"))
-            data["ids"] = sorted({*data["ids"], cid})
-            reprints.PENDING_PATH.write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8")
-            path = puzzle_paths.find(cid)
-            c = puzzle_io.read_puzzle_file(path)
-            c["source"] = {**c["source"], "reprintOf": found[cid]}
-            puzzle_write.write_puzzle_file(path, c)
-            before = len(reprints.pending())
-            fold_reprints.main([cid])
-            folded += before - len(reprints.pending())
-        finally:
-            if deadline is not None:
-                os.environ["CT_DEADLINE"] = deadline
+        started = time.monotonic()
+        folded += fold_one(cid, found[cid])
         slowest = max(slowest, time.monotonic() - started)
     return folded
 
@@ -157,8 +183,14 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("which", nargs="*", help="canberra ids; default every unanswered one")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--folded", action="store_true",
+                    help="print the Canberra files folded into the puzzles WHICH and not yet committed")
     a = ap.parse_args(argv)
     sys.path.insert(0, str(ROOT / "tools"))
+    if a.folded:
+        for rel in folded_paths(a.which):
+            print(rel)
+        return 0
     index, counts = index_originals()
     found = candidates(index, counts, set(a.which))
     print(f"{len(found)} canberra files match a held original")

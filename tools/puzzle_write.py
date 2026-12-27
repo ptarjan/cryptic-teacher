@@ -350,8 +350,12 @@ def write_puzzle_file(path, puzzle, generator=None, dry_run=False, awaits=True):
         if held is None or (_CLUE_INDEX is not None
                             and _CLUE_INDEX_DIR[0] == puzzle_paths.PUZZLE_DIR):
             clue_index().add(puzzle["id"], puzzle)
-        for book, book_path in yielded:
-            retire_yielded_book(book, book_path, puzzle["id"])
+        for other, other_path in yielded:
+            if is_book(other):
+                retire_yielded_book(other, other_path, puzzle["id"])
+            else:   # a Canberra reprint held before its original (check_not_copy): folded as the nightly does
+                import link_canberra_reprints
+                link_canberra_reprints.fold_one(other, puzzle["id"])
     # The browser cannot fetch() off file:// (README: the site runs from disk),
     # so it is fed a generated script instead. Written here as well as by
     # --reindex because a fetcher that has just rewritten a puzzle must not
@@ -790,6 +794,18 @@ def retire_yielded_book(book, path, new_id):
     return True
 
 
+def held_reprint_folds(puzzle, other):
+    """The held file of `other` when it is a Canberra Times reprint of the Guardian puzzle `puzzle` being
+    filed, else None (credit_canberra_reprints.folds_into, the nightly fold's own test)."""
+    if series_meta.parse_id(puzzle["id"])[0] != "cryptic" or series_meta.parse_id(other)[0] != "canberra":
+        return None
+    path = puzzle_paths.find(other)
+    if path is None:
+        return None
+    import credit_canberra_reprints
+    return path if credit_canberra_reprints.folds_into(puzzle, read_puzzle_file(path)) else None
+
+
 def check_not_copy(puzzle, record=True):
     """Refuse a page whose clues are another held puzzle's, of any series or
     number. /crosswords/cryptic/591 answers 200 as "cryptic 591" dated 1932 with
@@ -802,8 +818,10 @@ def check_not_copy(puzzle, record=True):
     The pair goes in tools/book_twins.py, where the newspaper copy's blog
     rows cross-check the book. One exception: a book file with no answer and
     no annotation gives way to a newspaper copy holding every answer
-    (unsolved_book_yields). Returns [(book id, held path)] of those, for the
-    writer to retire once the copy is written (retire_yielded_book)."""
+    (unsolved_book_yields). The other: a Canberra Times reprint held before its
+    Guardian original folds into it (held_reprint_folds). Returns [(held id,
+    held path)] of both, for the writer to retire or fold once the puzzle is
+    written."""
     import puzzle_integrity  # lazy: it imports this module
     hits = clue_index().matches(puzzle["id"], clue_keys(puzzle))
     yields = []
@@ -812,6 +830,9 @@ def check_not_copy(puzzle, record=True):
         # one puzzle printed twice (reprints.same_print), as a REPRINTS row would
         # say: correcting its clues is no copy. A new id is still refused below.
         if puzzle_paths.find(puzzle["id"]) is not None and reprints.held_same_print(puzzle, other):
+            continue
+        if (path := held_reprint_folds(puzzle, other)) is not None:
+            yields.append((other, path))
             continue
         if (path := unsolved_book_yields(puzzle, other)) is not None:
             yields.append((other, path))
