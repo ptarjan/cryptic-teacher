@@ -88,7 +88,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -637,50 +638,49 @@
     "definitions": [
      {
       "text": "Mark",
-      "at": 0,
-      "note": "Mark is the first name of the American writer Samuel Clemens's pen name, so the clue points to the surname that follows it"
+      "at": 0
      }
     ],
     "wordplay": {
-     "op": "charade",
+     "op": "container",
      "parts": [
+      {
+       "words": "canned",
+       "at": 16,
+       "gives": "TIN",
+       "note": "canned means in a tin, so the other piece goes inside that container"
+      },
       {
        "op": "deletion",
        "indicators": [
         {
          "text": "almost",
          "at": 9,
-         "note": "almost means not quite all, so the final letter of the contraction is cut off"
+         "note": "almost means not quite all, so the final letter is cut off"
         }
        ],
        "parts": [
         {
          "words": "was",
          "at": 5,
-         "gives": "TWAS",
-         "note": "the poetic contraction 'twas (it was) stands in for the plain word was"
+         "gives": "WAS"
         },
         {
          "gives": "S"
         }
        ]
-      },
-      {
-       "words": "canned",
-       "at": 16,
-       "gives": "IN",
-       "note": "something canned is in the can, as a finished film or a jailed prisoner is, giving in"
       }
      ]
     },
     "explanation": {
      "surface": "Someone called Mark very nearly got fired from his job.",
-     "walkthrough": "'almost' trims the final S from TWAS ('twas, the old contraction of 'it was'), leaving TWA; 'canned' gives IN, as in 'in the can'.",
-     "definitionFit": "Fill-in-the-blank: the American novelist wrote under the pen name Mark Twain, so his first name leads to the surname."
+     "walkthrough": "'Mark' looks like an ordinary man, but he is the American author of Huckleberry Finn, asked for by his surname.",
+     "definitionFit": "The American novelist Samuel Clemens took this surname with the first name Mark as his pen name."
     },
     "features": {
      "aptDefinition": true,
-     "misdirectedWord": "Mark"
+     "joke": "pun",
+     "misdirectedWord": "canned"
     }
    }
   },
@@ -1327,7 +1327,7 @@
    "annotation": {
     "definitions": [
      {
-      "text": "He",
+      "text": "He thus holds to austerity",
       "at": 0
      }
     ],
@@ -1336,28 +1336,31 @@
      "indicators": [
       {
        "text": "holds",
+       "at": 8,
        "note": "holds means grips inside, so one word wraps around the other"
       }
      ],
      "parts": [
       {
        "words": "thus",
+       "at": 3,
        "gives": "SIC",
        "note": "sic is Latin for thus"
       },
       {
        "words": "to",
-       "note": "taken as written"
+       "at": 14
       }
      ]
     },
+    "andLit": true,
     "explanation": {
-     "surface": "A man who sticks to a life of austerity.",
-     "walkthrough": "The tail 'to austerity' describes the man: the whole clue paints the person the answer names.",
-     "definitionFit": "A Stoic is a follower of the Greek philosophy of endurance, or anyone who bears hardship without complaint."
+     "surface": "A man sticks firmly to a life without comforts.",
+     "walkthrough": "The whole clue describes the man, while 'thus holds to' also supplies the wordplay.",
+     "definitionFit": "A follower of the Greek philosophy of endurance lives plainly and bears hardship without complaint."
     },
     "features": {
-     "aptDefinition": true,
+     "aptDefinition": false,
      "misdirectedWord": "holds"
     }
    }
