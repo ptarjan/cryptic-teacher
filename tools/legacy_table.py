@@ -22,11 +22,10 @@ telegraph-13654). So push_puzzle_commit.sh sends every replayed tree touching th
 import json
 import os
 import re
-import subprocess
 import sys
 import tempfile
-from pathlib import Path
 
+import gitio
 import sharded_table
 from json_merge import dump_lines
 
@@ -34,14 +33,12 @@ from json_merge import dump_lines
 TABLE_DIRS = [f"tools/data/{n}/" for n in sharded_table.SHARDED]
 
 
-def git(*args, env=None, stdin=None, check=True):
-    r = subprocess.run(["git", *args], capture_output=True, text=True, input=stdin, check=check,
-                       env={**os.environ, **(env or {})})
-    return r.stdout
+def git(*args, env=None, **how):
+    return gitio.out(*args, env={**os.environ, **(env or {})}, **how)
 
 
 def rows_of(rev, rel):
-    r = subprocess.run(["git", "show", f"{rev}:{rel}"], capture_output=True, text=True)
+    r = gitio.run("show", f"{rev}:{rel}")
     return json.loads(r.stdout) if r.returncode == 0 and r.stdout.strip() else {}
 
 
@@ -75,7 +72,7 @@ def write_rows(tree, held):
     git("read-tree", tree, env=env)
     for rel, rows in held.items():
         if rows:
-            sha = git("hash-object", "-w", "--stdin", stdin=dump_lines(rows)).strip()
+            sha = git("hash-object", "-w", "--stdin", input=dump_lines(rows)).strip()
             git("update-index", "--add", "--cacheinfo", f"100644,{sha},{rel}", env=env)
         else:
             git("update-index", "--force-remove", "--", rel, env=env)

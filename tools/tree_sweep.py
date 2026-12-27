@@ -33,16 +33,15 @@ The shared-state symlinks (.claude, .alert-state, ...) are removed with the tree
 by `git worktree remove --force`, which unlinks a symlink and never follows it.
 """
 import argparse
-import fcntl
 import os
 import re
 import shutil
-import subprocess
 import sys
 import time
 from pathlib import Path
 
 import footprint
+import gitio
 import link_tree
 
 #: Ignored paths a tree makes again by itself: the share symlinks
@@ -79,9 +78,7 @@ STAMP = "ct-last-run"
 
 
 def _git(tree, *args):
-    r = subprocess.run(["git", "--no-optional-locks", "-C", str(tree), *args],
-                       capture_output=True, text=True, check=False)
-    return r.stdout if r.returncode == 0 else None
+    return gitio.out("--no-optional-locks", *args, repo=tree, check=False)
 
 
 def disk_low(path):
@@ -122,6 +119,7 @@ def sweep(main, root, names, log=print, dry=False, force=False):
     """Remove each idle tree among `names` under `root`; `main` is the main checkout.
     Does nothing while the disk has room (disk_low), unless `force`.
     Returns the names removed (with `dry`, the names that would be)."""
+    import fcntl
     gone = []
     if not force:
         if not disk_low(root):
@@ -144,13 +142,12 @@ def sweep(main, root, names, log=print, dry=False, force=False):
             if dry:
                 gone.append(name)
                 continue
-            r = subprocess.run(["git", "-C", str(main), "worktree", "remove", "--force", str(tree)],
-                               capture_output=True, text=True, check=False)
+            r = gitio.run("worktree", "remove", "--force", str(tree), repo=main)
             if r.returncode or tree.exists():
                 log(f"tree_sweep: could not remove {name}: {r.stderr.strip()[:200]}")
             else:
                 gone.append(name)
-        subprocess.run(["git", "-C", str(main), "worktree", "prune"], capture_output=True, check=False)
+        gitio.run("worktree", "prune", repo=main)
     if gone:
         log(f"tree_sweep: {'would remove' if dry else 'removed'} idle {' '.join(gone)}")
     return gone
@@ -195,10 +192,7 @@ def worktree_root():
 
 
 def main_checkout():
-    common = subprocess.run(["git", "-C", str(Path(__file__).resolve().parent), "rev-parse",
-                             "--path-format=absolute", "--git-common-dir"],
-                            capture_output=True, text=True, check=True).stdout.strip()
-    return Path(common).parent
+    return gitio.live_checkout(strict=True)
 
 
 def main(argv=None):

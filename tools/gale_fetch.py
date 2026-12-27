@@ -123,8 +123,9 @@ BACKOFF = 60.0
 #: at most IDLE_MAX times in a row, then end.
 IDLE, IDLE_MAX = 180.0, 20
 #: The queue is worked out again after this many downloads (wanted() and
-#: the staged dates move only with a sync).
-REPLAN = 15
+#: the staged dates move only with a sync): not sooner, for a plan takes about three minutes on the busy server
+#: (17:27 to 17:30, 2026-12-26), as long as six downloads.
+REPLAN = 45
 #: A Gale page PDF is a whole newspaper page: far more than this.
 MIN_PDF = 20_000
 FETCHED = Path(os.path.expanduser("~/.cache/gale_inbox/fetched.json"))
@@ -370,6 +371,8 @@ def fetched_dir(prod, kind=None, day=None):
         return MEPHISTO_SOLUTIONS_DIR
     if prod == "TTDA":
         return FETCHED_DIR
+    if kind == gale_docs.INDA_PRIZE_KIND:
+        return f"{GALE_ROOT}/{gale_inbox.PRIZE.folder}/Fetched"
     folder = LISTENER if prod == "LSNR" else (gale_inbox.other_of(prod, day) if day else gale_inbox.OTHERS[prod]).folder
     return f"{GALE_ROOT}/{folder}/Fetched"
 
@@ -499,6 +502,11 @@ def note(doc, day, name, path=FETCHED, at=None, prod="TTDA"):
 SKIP = int(os.environ.get("GALE_FETCH_SKIP", "0"))
 
 
+#: Product: the share of repeat lookups (dates whose contents an older matcher found no crossword in) that find one.
+#: The Telegraph's: every one of 15 sample dates of 1958-86 (2026-12-26). A product not here: none known.
+RELOOK_FINDS = {"TGRH": 1}
+
+
 def plan(got, skip=SKIP, only=None):
     """[(product, date, cache entry or None, *ask)] to fetch: the dates a room asked for (REQUESTS); the
     editions printing the solutions of filed puzzles with no answers (gale_solutions.wanted), filed
@@ -506,7 +514,7 @@ def plan(got, skip=SKIP, only=None):
     (gale_jumbo.solution_days); the Times' in next_up order past its first `skip` rows (wanted, not staged, set aside
     or gone from Gale); then the Sunday papers' (gale_inbox.sunday_wanted); then the Times Jumbos
     (gale_jumbo.wanted); then, with fewer
-    than REPLAN so far, the Listener's (gale_listener.wanted; ask is its (number, report)); then,
+    than REPLAN so far (dates asked again after a miss, which come last of all, not counted), the Listener's (gale_listener.wanted; ask is its (number, report)); then,
     still fewer, each OTHERS paper's other_wanted; none a document in
     `got`, none Gale has no crossword for. None: not looked up yet (run
     looks it up). `only` (product codes): no other product's row, nor does one count
@@ -514,6 +522,18 @@ def plan(got, skip=SKIP, only=None):
     import gale_inbox
     rows = gale_inbox.wanted()
     docs = gale_docs.load()
+
+    def relook(r):
+        """Whether row `r` only asks again for a crossword an older lookup did not find."""
+        return r[2] is None and "why" in (docs.get(key(r[0], r[1], *r[3:])) or ())
+
+    def last(r):
+        """How far back a repeat lookup goes: by the share of them that find nothing (RELOOK_FINDS). 0: in its place."""
+        kind = r[5] if len(r) > 5 else None
+        return 0 if (r[0], r[1], *([kind] if kind else [])) in urgent or not relook(r) else 1 - RELOOK_FINDS.get(r[0], 0)
+
+    def few():
+        return sum(not last(r) for r in out) < REPLAN
     aside = gale_inbox.aside_days()
     passed = {d for d, ms in gale_inbox.staged_matches().items() if not superseded(d, ms, docs)} | set(aside)
     passed |= {d for d, _ in rows if gale_inbox.not_on_gale(d, docs, aside)}
@@ -526,8 +546,12 @@ def plan(got, skip=SKIP, only=None):
     # the cache is missing or stale, or its document is not yet in `got`.
     # A tagged token (INDA/1995-01-01) is that product's, a Sunday in its Sunday paper (other_of).
     urgent = set(urgent_rows())
-    for prod, day in requested_rows():
-        (out.extend if (prod, day) in urgent else take)(want(prod, day, docs, got))
+    for row in sorted(requested_rows(), key=lambda r: r not in urgent):  # the urgent first, else in file order
+        prod, day, *kind = row
+        (out.extend if row in urgent else take)(want(prod, day, docs, got, kind=kind[0] if kind else None))
+    # The Independent on Sunday's Prize Crossword, which no page of the Beelzebub's holds.
+    for day in gale_inbox.prize_wanted():
+        take(want("INDA", day, docs, got, kind=gale_docs.INDA_PRIZE_KIND))
     # The editions that print the answers to puzzles we hold unanswered (gale_solutions), whether or not
     # that date's own puzzle is filed: ahead of every generic backlog, so a solution is never waiting on one.
     take(solution_rows(got, docs))
@@ -559,18 +583,21 @@ def plan(got, skip=SKIP, only=None):
     for prod in gale_inbox.PUZZLE_TITLE:
         for day in gale_inbox.misfiled(prod):
             take(want(prod, day, docs, got))
-    if len(out) < REPLAN:
+    if few():
         import gale_listener
         for day, number, report in gale_listener.wanted():
             take(want("LSNR", day, docs, got, number, report))
-    if len(out) < REPLAN:
+    if few():
         # The Saturday Times' own Listener articles, 1991-2014.
         for day in times_listener_days(docs):
             take(want("TTDA", day, docs, got, kind=gale_docs.LISTENER_KIND))
-    if len(out) < REPLAN:
+    if few():
         for prod in gale_inbox.OTHERS:
             for day in gale_inbox.other_wanted(prod):
                 take(want(prod, day, docs, got))
+    # A date looked up before with nothing found is asked again only once no page is known or new to ask for, unless
+    # such lookups find one: 260 TLS dates that do not held up every download for half an hour (2026-12-26).
+    out.sort(key=last)
     return out
 
 
@@ -589,7 +616,8 @@ def solution_rows(got, docs=None, prods=None, years=None):
 #: Dates a room wants fetched ahead of the queue, any whitespace between:
 #: a bare ISO date is the Times'; PROD/date (INDA/1995-01-01, the gale_docs
 #: cache-key form) another Gale product's (never rewritten here; a date with
-#: nothing to fetch costs nothing once looked up). A leading "!" marks a date
+#: nothing to fetch costs nothing once looked up); PROD/kind/date
+#: (INDA/inda-prize/1997-03-09) its row of a gale_docs.KINDS kind. A leading "!" marks a date
 #: urgent: a run narrowed by --only fetches it too, whatever its product.
 REQUESTS = Path(os.path.expanduser("~/.cache/gale_inbox/requests.txt"))
 
@@ -611,7 +639,8 @@ def held_products(path=None):
 
 def requested_rows(path=None):
     """[(product, date)] in REQUESTS, in file order, once each; none if no
-    file. A bare date is the Times' (TTDA); an unknown product is skipped."""
+    file. A bare date is the Times' (TTDA); an unknown product or kind is
+    skipped. A row naming a kind is (product, date, kind)."""
     import gale_inbox
     try:
         words = (path or REQUESTS).read_text().split()
@@ -621,11 +650,12 @@ def requested_rows(path=None):
     for w in (word.lstrip("!") for word in words):
         if w not in seen:
             seen.add(w)
-            prod, _, d = w.rpartition("/")
+            head, _, d = w.rpartition("/")
+            prod, _, kind = head.partition("/")
             try:
-                if prod and prod not in gale_inbox.OTHERS:
+                if prod and prod not in ("TTDA", *gale_inbox.OTHERS) or kind and kind not in gale_docs.KINDS:
                     continue
-                out.append((prod or "TTDA", datetime.date.fromisoformat(d)))
+                out.append((prod or "TTDA", datetime.date.fromisoformat(d), *([kind] if kind else [])))
             except ValueError:
                 pass
     return out
@@ -638,13 +668,13 @@ def urgent_rows(path=None):
     except OSError:
         return []
     marked = {w.lstrip("!") for w in words if w.startswith("!")}
-    return [(p, d) for p, d in requested_rows(path)
-            if f"{p}/{d.isoformat()}" in marked or p == "TTDA" and d.isoformat() in marked]
+    return [(p, d, *kind) for p, d, *kind in requested_rows(path)
+            if "/".join([p, *kind, d.isoformat()]) in marked or p == "TTDA" and not kind and d.isoformat() in marked]
 
 
 def requested_days(path=None):
     """The Times dates in REQUESTS (requested_rows)."""
-    return [d for p, d in requested_rows(path) if p == "TTDA"]
+    return [d for p, d, *kind in requested_rows(path) if p == "TTDA" and not kind]
 
 
 def superseded(day, ms, docs):
@@ -671,12 +701,14 @@ def want(prod, day, docs, got, number=None, report=False, kind=None, guess=False
     crossword that day (no report on `number`) or its document is in `got`.
     ask: (number, report), given a number (the Listener's rows), plus kind
     for the Times' Listener article. None: not looked up yet, or looked up
-    by an older matcher (gale_docs.stale). `guess`: a miss looked up before gale_docs.page_guess is
+    by an older matcher (gale_docs.stale), or missed with none of its pages previewed (gale_docs.previewed). `guess`: a miss looked up before gale_docs.page_guess is
     looked up again."""
     ask = (number, report, kind) if kind else () if number is None else (number, report)
     e = docs.get(key(prod, day, number, report, kind))
     if e is None or gale_docs.stale(prod, e) or (
-            guess and prod in ("TGRH", "FTHA") and e.get("why") == gale_docs.NO_CROSSWORD and not e.get("guessed")):
+            e.get("why") == gale_docs.NO_CROSSWORD and (
+                guess and prod in ("TGRH", "FTHA") and not e.get("guessed")
+                or gale_docs.previewed(prod, day, kind) and "previewed" not in e)):
         return [(prod, day, None, *ask)]
     return [(prod, day, e, *ask)] if "doc" in e and e["doc"].upper() not in got else []
 
@@ -762,7 +794,7 @@ def file_page(body, prod, day, doc, e):
         gale_inbox.lay_out_fetched(day, doc, body, e, prod=prod, staging=TGRH_STAGING)
         return
     put(body, f"GALE_{doc}.pdf", fetched_dir(prod, e.get("kind"), day))
-    if e.get("kind") in gale_docs.KINDS:
+    if e.get("kind") in gale_docs.KINDS and e["kind"] != gale_docs.INDA_PRIZE_KIND:
         # Not that date's edition (the daily crossword's) nor a magazine
         # page: only kept, and so, with no local layout, nothing to guard
         # when the Mac's media root is not mounted.
@@ -775,7 +807,9 @@ def file_page(body, prod, day, doc, e):
             gale_listener.lay_out_fetched(day, doc, body, report="day" in e)
         return
     import gale_inbox
+    import page_push
     gale_inbox.lay_out_fetched(day, doc, body, e, prod=prod)
+    page_push.send_soon()  # in its own thread: the PC off or slow holds up no download
 
 
 def push_staged(log=print):
@@ -790,32 +824,42 @@ def push_staged(log=print):
 def lattice_in(body):
     """Whether a page PDF holds a crossword's lattice (gale_inbox.layout_pages's "lattice")."""
     import gale_inbox
-    import ocr_remote
-    got = ocr_remote.call("gale_layout", data=body)
-    laid = got[0] if got is not None else gale_inbox.layout_pages(body)[0]
-    return any(p.get("lattice") for p in laid["pages"])
+    return any(p.get("lattice") for p in gale_inbox.layout(body)[0]["pages"])
 
 
 def grid_page(prod, day, e, gale, get, log=print):
     """(PDF, its entry) of the first page holding a grid, entry `e`'s own
     indexed page having held none: the scans round it, nearest first, then
     each other candidate article's page (e["others"], gale_docs.crosswords)
-    and the scans round that; None when none does. `get(entry)` downloads a
+    and the scans round that; None when none does. For a guessed Telegraph
+    page (gale_docs.even_guess) every candidate's own page comes before any scan
+    round one. `get(entry)` downloads a
     page; a scan already tried is not fetched twice."""
     tried = {tuple(e["records"])}
     cands = [e, *(e.get("others") or ())]
-    for k, cand in enumerate(cands):
-        own = [] if k == 0 else [{**cand, "how": f"indexed p.{cand['page']}"}]
-        for near in own + gale_docs.neighbour_entries(prod, day, cand, gale):
-            if tuple(near["records"]) in tried:
-                continue
-            tried.add(tuple(near["records"]))
-            body = get(near)
-            if lattice_in(body):
-                how = near["how"] if k == 0 else f"candidate {k + 1} of {len(cands)} ({cand['title']}): {near['how']}"
-                near = {**{f: v for f, v in near.items() if f != "others"}, "how": how}
-                log(f"{day} {near['doc']}: grid on {how}")
-                return body, near
+    own = [(k, {**c, "how": f"indexed p.{c['page']}"}) for k, c in enumerate(cands) if k]
+    guessed = gale_docs.even_guess(prod, day, e)
+
+    def pages():
+        if guessed:
+            yield from own
+        for k, cand in enumerate(cands):
+            if k and not guessed:
+                yield own[k - 1]
+            for near in gale_docs.neighbour_entries(prod, day, cand, gale):
+                yield k, near
+
+    for k, near in pages():
+        cand = cands[k]
+        if tuple(near["records"]) in tried:
+            continue
+        tried.add(tuple(near["records"]))
+        body = get(near)
+        if lattice_in(body):
+            how = near["how"] if k == 0 else f"candidate {k + 1} of {len(cands)} ({cand['title']}): {near['how']}"
+            near = {**{f: v for f, v in near.items() if f != "others"}, "how": how}
+            log(f"{day} {near['doc']}: grid on {how}")
+            return body, near
     return None
 
 
@@ -1044,6 +1088,7 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
                     if not first.refused:
                         raise
                     body = refused(first, url, day, doc)
+                pacer.finished()
                 if check_page and not e.get("kind") and "day" not in e and not lattice_in(body):
                     gale = gale or gale_docs.Gale()
                     found = grid_page(prod, day, e, gale, lambda near: fetch_page(prod, day, near), log)
@@ -1083,6 +1128,7 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
                     fresh_session()
                     body = probe(Stop(f"Gale answered HTTP {status} on two documents in a row ({ex})",
                                       refused=True, status=status), url, day, doc)
+                    pacer.finished()
                     store(body, prod, day, doc, e)
                 elif errors >= MAX_ERRORS and same == doc:
                     pending = doc
@@ -1102,7 +1148,6 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
             note(doc, day, f"GALE_{doc}.pdf", fetched, pacer.clock(), prod)
             n += 1
             log(f"{datetime.datetime.now():%H:%M:%S} got {prod} {day} {doc} ({len(body):,} bytes) [{n}]")
-            pacer.finished()
         if dry:
             return n, "dry run: one plan shown"
     return n, f"reached --max {limit}"

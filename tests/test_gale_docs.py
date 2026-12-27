@@ -242,6 +242,12 @@ check("the Listener article among a Saturday's titles", [1, None, None, 1],
                                           ["The Times Crossword 23,296", "Crossword 67 Miscellany"],
                                           ["Report on Listener Crossword No 3,890", "Listener crossword solution"],
                                           ["Times2 Crossword", "Listener crossword"])])
+# Gale's contents also name the article by its number and setter alone, or garble "Crossword".
+check("a Listener article titled by number and setter, or a garbled name", [1, 0, 0, 0, None],
+      [gd.listener_article(ts) for ts in (["The Times Crossword No 19,488", "No. 3307: Across the Divide by Phi"],
+                                          ["No 3405:25 Across by Psyche"], ["The Listener Crossworld 3855"],
+                                          ["The Listener Crossword No 4289 Popularity Contest"],
+                                          ["Solution to Listener Crossword No 3438 by Radix"])])
 check("the numbered Listener article first", 1, gd.listener_article(["Listener Crossword 3889", "Listener Crossword 3890"], 3890))
 check("the daily pick never takes it", None, gd.crossword("TTDA", ["The Listener Crossword 3890"]))
 # The Saturday Times' Jumbo cryptic: its own kind, picked beside the daily
@@ -382,10 +388,51 @@ for prod, line in (("TGRH", "Quick Crossword 123"), ("FTHA", "Crossword fans gat
 check("the Telegraph's masthead is a bare title", True, bool(gd.MASTHEAD.search("The Daily Telegraph")))
 check("the Independent is searched by title only", False, "INDA" in gd.TEXT_PRODUCTS)
 
+PRIZES = (["Beelzebub Prize Crossword No 6", "Independent on Sunday Crosswords"], ["Beeizebub Prize Crossword No 631", "Sunday Crosswords"],
+          ["Concise Crossword", "Cryptic Crossword"], ["Concise Crossword No. 908", "The Prize Crossword"],
+          ["Red Cross", "Crosswords"], ["Concise", "Cryptic"])
+check("the Independent on Sunday's Prize Crossword, not the Beelzebub or the Concise", [1] * 6,
+      [gd.inda_prize_article(t) for t in PRIZES])
+check("nor a page with neither", None, gd.inda_prize_article(["Beelzebub Prize Crossword", "Concise Crossword", "Booker Prize"]))
+_m = gd.MATCHER["inda-prize"]
+check("the Sundays Gale lacks: missed by the finder in use now, of that kind", {"2003-01-05"},
+      gd.absent("INDA", "inda-prize", {"INDA/inda-prize/2003-01-05": {"kind": "inda-prize", "why": "x", "matcher": _m},
+                                       "INDA/inda-prize/2003-01-12": {"kind": "inda-prize", "why": "x", "matcher": _m - 1},
+                                       "INDA/inda-prize/1997-03-09": {"kind": "inda-prize", "doc": "FQ1", "matcher": _m},
+                                       "INDA/2003-01-19": {"why": "x", "matcher": gd.MATCHER["INDA"]}}))
+
 back = issue([("Births", 28, 1), ("Across", 28, 1), ("City", 2, 1), ("Sport", 26, 1)], 28)
 e = gd.page_guess("TGRH", D(1964, 2, 26), [back], {"TGRH/1964-02-19": {"doc": "X", "page": 26}})
 check("an untitled Telegraph puzzle: the back page, then the weekday's usual one", (28, [26]),
       (e["page"], [o["page"] for o in e["others"]]))
+old = issue([("News", p, 1) for p in range(1, 23)], 22)
+e = gd.page_guess("TGRH", D(1937, 3, 6), [old], {"TGRH/1937-02-27": {"doc": "X", "page": 16}})
+check("before 1950 the weekday's usual page, then the back page", (16, [22]), (e["page"], [o["page"] for o in e["others"]]))
+e = gd.page_guess("TGRH", D(1938, 7, 14), [old], {})
+check("with no neighbouring week, its usual places inside", (16, [18, 22]), (e["page"], [o["page"] for o in e["others"]]))
+class Previews(FakeGale):
+    def __init__(self, days):
+        super().__init__(days)
+        self.looked = []
+    def preview(self, prod, record):
+        self.looked.append(record)
+        return record
+    def get(self, prod, url, xhr=False):
+        return ""
+inda = D(1997, 5, 14)
+pv = Previews({inda: issue([("News", p, 1) for p in range(1, 31)], 30)})
+around = {"INDA/1997-05-07": {"doc": "X", "page": 28}, "INDA/1997-05-21": {"doc": "Y", "page": 26}}
+saved_grid, gd.preview_grid = gd.preview_grid, lambda jpeg: jpeg == "rec25%2F"
+e = gd.lookup("INDA", inda, pv, docs=around)
+check("an unlisted puzzle: the previewed page with a grid", (25, "page preview"), (e["page"], e["how"]))
+check("the neighbouring weeks' pages first, then those round them", ["rec28%2F", "rec26%2F", "rec27%2F", "rec29%2F", "rec25%2F"], pv.looked)
+gd.preview_grid = lambda jpeg: False
+e = gd.lookup("INDA", inda, pv, docs=around)
+check("none with a grid: a miss that keeps the pages looked at", (gd.NO_CROSSWORD, [28, 26, 27, 29, 25, 30, 24, 23]),
+      (e["why"], e["previewed"]))
+gd.preview_grid = saved_grid
+check("a Sunday Times cryptic is not looked for on its Mephisto's page", [30, 29],
+      gd.preview_pages("STHA", D(1970, 6, 7), 30, {"STHA/1970-05-31": {"doc": "X", "page": 30}, "STHA/mephisto/1970-06-07": {"doc": "M", "page": 28}})[:2])
 check("no page is guessed for the Times", None, gd.page_guess("TTDA", D(1964, 2, 26), [back], {}))
 check("nor for a Sunday", None, gd.page_guess("TGRH", D(1964, 2, 23), [back], {}))
 

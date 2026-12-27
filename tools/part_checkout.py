@@ -31,6 +31,8 @@ import sys
 import time
 from pathlib import Path
 
+import gitio
+
 ROOT = Path(__file__).resolve().parent.parent
 TABLE = "tests/part_puzzles.txt"
 #: Under .git: the one file of each folder with absent puzzles, named puzzles,<series>,<year>.
@@ -40,12 +42,11 @@ EVERY = re.compile(r"every:([1-9][0-9]*)\+([0-9]+)")
 
 
 def git(*args, stdin=None):
-    return subprocess.run(["git", *args], input=stdin, check=True, stdout=subprocess.PIPE).stdout
+    return gitio.out(*args, input=stdin, text=False, stderr=None)
 
 
 def git_dir(root=None):
-    out = subprocess.run(["git", "rev-parse", "--absolute-git-dir"], cwd=root, check=True, capture_output=True, text=True)
-    return Path(out.stdout.strip())
+    return Path(gitio.out("rev-parse", "--absolute-git-dir", cwd=root).strip())
 
 
 def table(text):

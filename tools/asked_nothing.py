@@ -27,12 +27,13 @@ import sys
 from datetime import UTC, datetime
 from pathlib import Path
 
+import gitio
 import json_merge
 
 ROOT = Path(__file__).resolve().parent.parent
 TOOLS = ROOT / "tools"
 LEDGER = Path(os.environ.get("ASKED_NOTHING_FILE")
-              or Path(os.environ.get("CT_MAIN_CHECKOUT") or ROOT) / ".asked_nothing.json")
+              or gitio.live_checkout(ROOT) / ".asked_nothing.json")
 # The text a backfill run is held to, besides the checker's code (failed_inputs._module_version).
 RULE_FILES = ("annotate_prompt.md", "annotate_bag_prompt.md")
 RULE_MODULES = ("validate_annotations", "annotate_check", "apply_annotations")

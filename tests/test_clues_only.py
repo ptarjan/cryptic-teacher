@@ -262,6 +262,37 @@ if got := clues_only.copy_of(book_record(few), held_index):
 if not clues_only.copy_of(book_record(held_clues), held_index):
     fails.append("copy_of missed an exact copy")
 
+# fold_copies: a book list that is a newspaper puzzle printed again goes, and its id leads to the
+# newspaper's; so does one another book holds, and one that is no copy stays.
+kept = (puzzle_paths.PUZZLE_DIR, clues_only.DIR, fetch_puzzle._CLUE_INDEX)
+with tempfile.TemporaryDirectory() as folder:
+    root = Path(folder)
+    puzzle_paths.PUZZLE_DIR, clues_only.DIR, fetch_puzzle._CLUE_INDEX = root / "puzzles", root / "clues_only", None
+    try:
+        for pid, texts in (("times-1", held_clues), ("book-2", [f"{t} again" for t in few])):
+            path = root / "puzzles" / pid.split("-")[0] / "2000" / f"{pid}.json"
+            path.parent.mkdir(parents=True)
+            path.write_text(json.dumps({"id": pid, "number": int(pid.split("-")[1]),
+                                        "entries": [{"clue": {"text": t}} for t in texts]}))
+        (root / "clues_only" / "book").mkdir(parents=True)
+        for n, texts in ((22001, garbled), (22002, few), (22003, [f"{t} again" for t in few])):
+            record = {**book_record(texts), "id": f"book-{n}", "series": "book", "number": n}
+            (root / "clues_only" / "book" / f"book-{n}.json").write_text(json.dumps(record))
+        want = [("book-22001", "times-1"), ("book-22003", "book-2")]
+        if (got := clues_only.fold_copies(write=False)) != want or len(clues_only.files()) != 3:
+            fails.append(f"a dry run of fold_copies found {got}, want {want}, and must drop nothing")
+        if (got := clues_only.fold_copies()) != want:
+            fails.append(f"fold_copies dropped {got}, want {want}")
+        if (got := [p.stem for p in clues_only.files()]) != ["book-22002"]:
+            fails.append(f"fold_copies left {got}")
+        renamed = json.loads((root / "tools" / "data" / "renamed_ids.json").read_text())
+        if {k: v for k, v in renamed.items() if k != "README"} != dict(want):
+            fails.append(f"fold_copies wrote no row to the original: {renamed}")
+        if got := clues_only.fold_copies():
+            fails.append(f"a second fold_copies dropped {got}")
+    finally:
+        puzzle_paths.PUZZLE_DIR, clues_only.DIR, fetch_puzzle._CLUE_INDEX = kept
+
 if fails:
     print("FAIL test_clues_only:\n  " + "\n  ".join(fails))
     sys.exit(1)

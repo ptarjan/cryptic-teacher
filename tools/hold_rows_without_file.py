@@ -17,29 +17,26 @@ a tracked file left changed stops the tree moving to origin/master once master c
 rows kept the queue on code 6 hours old). A correction that is real is filed again by the puzzle's next read.
 Quick: a checkpoint with no staged shard costs one git call, and only changed rows are read."""
 import json
-import subprocess
 import sys
 import time
 from pathlib import Path
+
+import gitio
 
 TABLE = "source_clue_wrong"
 FOLDER = "tools/data/source_clue_wrong/"
 HELD_FOR = 1800
 
 
-def git(tree, *args, stdin=None):
-    return subprocess.run(["git", "-C", str(tree), *args], input=stdin, capture_output=True, text=True)
-
-
 def rows_at(tree, spec):
-    out = git(tree, "show", spec)
+    out = gitio.run("show", spec, repo=tree)
     return json.loads(out.stdout) if out.returncode == 0 and out.stdout.strip() else {}
 
 
 def hold(tree):
     """[(row key, why)] of the rows taken out of the index."""
     tree = Path(tree)
-    shards = [p for p in git(tree, "diff", "--cached", "--name-only", "--diff-filter=AM", "--", FOLDER + "*.json")
+    shards = [p for p in gitio.run("diff", "--cached", "--name-only", "--diff-filter=AM", "--", FOLDER + "*.json", repo=tree)
               .stdout.split("\n") if p]
     if not shards:
         return []
@@ -67,11 +64,11 @@ def hold(tree):
                 else:
                     del keep[key]
         if keep != new:
-            blob = git(tree, "hash-object", "-w", "--stdin", stdin=json_merge.dump_lines(keep)).stdout.strip()
+            blob = gitio.run("hash-object", "-w", "--stdin", repo=tree, input=json_merge.dump_lines(keep)).stdout.strip()
             if keep or old:
-                git(tree, "update-index", "--cacheinfo", f"100644,{blob},{shard}")
+                gitio.run("update-index", "--cacheinfo", f"100644,{blob},{shard}", repo=tree)
             else:
-                git(tree, "update-index", "--force-remove", "--", shard)
+                gitio.run("update-index", "--force-remove", "--", shard, repo=tree)
     return held
 
 
@@ -80,7 +77,7 @@ def drop_stale(tree, held, now=None):
     first-held times stand in the git folder (held-clue-rows.json), only for the rows held now."""
     now = time.time() if now is None else now
     tree = Path(tree)
-    folder = Path(git(tree, "rev-parse", "--absolute-git-dir").stdout.strip())
+    folder = Path(gitio.run("rev-parse", "--absolute-git-dir", repo=tree).stdout.strip())
     seen_at = folder / "held-clue-rows.json"
     if not held and not seen_at.exists():
         return []
@@ -95,7 +92,7 @@ def drop_stale(tree, held, now=None):
             for key in stale:
                 out.write(json.dumps({"key": key, "row": first.pop(key)[1], "dropped": now}) + "\n")
         before = {}   # a row HEAD already has goes back to HEAD's
-        for shard in git(tree, "diff", "--name-only", "HEAD", "--", FOLDER + "*.json").stdout.split():
+        for shard in gitio.run("diff", "--name-only", "HEAD", "--", FOLDER + "*.json", repo=tree).stdout.split():
             before.update(rows_at(tree, f"HEAD:{shard}"))
         sharded_table.update(TABLE, {key: before.get(key) for key in stale}, data)
     seen_at.write_text(json.dumps(first))

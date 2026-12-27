@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 # Does tools/gale_idle.py let a cryptic-gale-inbox tick skip its worktree
 # setup only when the tick would do nothing: the progress page rendered
-# within the hour and no download since (or one, but the page under
-# RENDER_MIN old), and no fresh edition waiting with no full pass running;
+# within the hour, and no fresh edition waiting with no full pass running;
 # and does it force a full tick MAX_SKIP after the last?
 #
 #     python3 tests/test_gale_idle.py
@@ -27,7 +26,7 @@ from _check import want_got_expected as check, fails
 
 tmp = Path(sys.argv[1])
 
-for name in ("CHECKLIST", "FETCHED", "EDITIONS", "RUNNING", "STATE", "FULL"):
+for name in ("CHECKLIST", "EDITIONS", "RUNNING", "STATE", "FULL"):
     setattr(g, name, tmp / name)
 now = 1_000_000_000.0
 def at(p, ago):
@@ -42,11 +41,6 @@ at(g.CHECKLIST, g.RENDER_EVERY + 1)
 check("page over an hour old: render", "progress page due", g.why_run(now))
 at(g.CHECKLIST, 120)
 check("page fresh, nothing new: skip", None, g.why_run(now))
-at(g.FETCHED, 30)
-check("download since, page under RENDER_MIN old: skip", None, g.why_run(now))
-at(g.CHECKLIST, g.RENDER_MIN + 10)
-check("download since, page over RENDER_MIN old: render", "gale_fetch logged a download", g.why_run(now))
-at(g.FETCHED, g.RENDER_MIN + 60)
 at(g.EDITIONS, 60)
 check("fresh edition, no pass running: run (kick)",
       "a fresh edition may wait with no pass running", g.why_run(now))

@@ -73,6 +73,8 @@ STARVED_MIN = 4            # (the same share of the cloud's runs, for the puzzle
 #: The pool's line. "(N for home)" is there while the rest of the queue waits for the cloud (tools/cloud_lane.sh
 #: cloud_share): home is idle by design when it has none of its own.
 POOL_LINE = re.compile(r"^--- pool of (\d+): (\d+) in flight \(\d+ running\), (\d+) queued(?: \((\d+) for home\))?(?:, next (.*?))? ---$")
+#: The burn's line for a nap at width 0, with the planner's reason (prereset_plan.why_width).
+NAP_LINE = re.compile(r"^--- paused: (.+); looks again every \d+ min ---$")
 CLOUD_OUT = re.compile(r"^(\d+) of (\d+) batches out, (\d+) puzzles there")   # cloud_burn.status()
 # ⚠️ above this many tokens per clue written in the last hour. Weighted (TokenIndex: cache reads at 0.1,
 # so a bag's turns show): a finished 30-clue blog bag measured ~12k a clue, 18k when it hit its turn cap
@@ -251,6 +253,7 @@ class Log:
         self.share = None         # how many of the queue are home's, while the rest waits for the cloud
         self.cloud_hist = collections.deque()  # (time, runs going, runs wanted) in the cloud, of the last STARVED_S
         self.pool_steady = False  # the latest pool line came at the same width as the one before
+        self.held = False         # the planner holds the burn at 0, the cloud lane too: an idle pool is meant
         self.pool_hist = collections.deque()   # (time, *pool) of the pool lines of the last STARVED_S
         self.stopping = False     # the burn said it is stopping (deadline, pause): an empty pool is meant
         self.need = None          # runs the week needs, from the latest width line
@@ -454,6 +457,14 @@ class Log:
             return [self.out(now, "──", f"cleared: {clear_text}")]
         return []
 
+    def hold(self, on):
+        """A planner's hold begins or ends. Time on the other side of it is no evidence of starving, so the
+        samples go: after a hold the STARVED_S starts again."""
+        if on != self.held:
+            self.held = on
+            self.pool_hist.clear()
+            self.cloud_hist.clear()
+
     def checks(self, now):
         """The warnings that hold over time: wasted runs, too few runs, behind pace, cost."""
         out = []
@@ -479,7 +490,7 @@ class Log:
         if self.pool:
             w, n, q, _ = self.pool
             out += self.condition(
-                now, "short", w > 0 and n < 0.75 * w and q > 0 and not self.stopping and self.pool_steady,
+                now, "short", w > 0 and n < 0.75 * w and q > 0 and not self.stopping and not self.held and self.pool_steady,
                 f"only {n} runs in flight against a width of {w}, with {q} queued", [self.pool_raw] if self.pool_raw else [],
                 f"{n} of {w} runs in flight", SHORT_S)
         out += self.condition(now, "starved", *self.starved(now))
@@ -528,7 +539,10 @@ class Log:
         so a pool that refills between launch windows is not woken for. Queued means queued for home: with none
         of its own home is idle by design, and the same is asked of the cloud, for the puzzles that wait for it.
         The width counts only as far as the queue could fill it: runs going plus puzzles waiting. A queue that
-        has nearly run out leaves slots empty through no fault."""
+        has nearly run out leaves slots empty through no fault. A hold the planner chose (self.held) is none either."""
+        if self.held:
+            return False, "", [], "the burn is holding back on purpose"
+
         def over(hist):
             """(the samples, their means) over the last STARVED_S; none when there are too few to say."""
             old = [p for p in hist if p[0] < now - STARVED_S]
@@ -740,7 +754,21 @@ class Log:
             if w:
                 self.week = (float(w.group(1)), float(w.group(2)))
             self.idle = False
+            # At 0, a quota that allows no run anywhere holds the cloud too, with runs still in flight and
+            # no nap line yet; one that allows some leaves the cloud lane going. (A width over 0 ends a hold
+            # at its pool line.)
+            if self.width == 0:
+                if 0 in (self.need, caps.get("overnight")):
+                    self.hold(True)
+                elif self.need:
+                    self.hold(False)
             return self.status(now)
+        m = NAP_LINE.match(line)
+        if m:
+            import prereset_plan
+            if prereset_plan.held_by_plan(m.group(1)):
+                self.hold(True)
+            return []
         m = re.match(r"^weekly (\d+)% -> (\d+)%", line.strip())
         if m:
             self.last_meter.append(line.strip())
@@ -762,6 +790,8 @@ class Log:
             self.pool_steady = bool(self.pool) and pool[0] == self.pool[0]
             if not self.pool_steady and "short" not in self.active:
                 self.since.pop("short", None)
+            if pool[0] > 0:
+                self.hold(False)
             self.pool, self.pool_raw = pool, line.strip("- ")
             self.pool_hist.append((now,) + pool)
             while self.pool_hist and self.pool_hist[0][0] < now - STARVED_S - 600:

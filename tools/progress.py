@@ -66,8 +66,14 @@ import datetime
 import json
 from pathlib import Path
 
+import coverage_plans
+
 ROOT = Path(__file__).resolve().parent.parent
 HISTORY = ROOT / "tools" / "data" / "progress.json"
+#: The newest nightly count, numbers only: {"at": day, "series": {s: [known, acquired, downloaded, queued,
+#: recoverable]}, "piles": {s: {"<source>/<cause>": puzzles}}, "moved": {s: {coverage_plans key: day}}, "readPace": n}: each
+#: series' ledger buckets, and the day each of its piles last shrank (coverage.moved); read_pace() of the unread pages.
+COUNTS = ROOT / "tools" / "data" / "progress_counts.json"
 PHASES = ("known", "acquired", "filed", "solved", "hinted", "downloaded", "queued", "recoverable")
 KNOWN, ACQUIRED, FILED, SOLVED, HINTED, DOWNLOADED, QUEUED, RECOVERABLE = range(len(PHASES))
 
@@ -184,6 +190,84 @@ def with_today(days, files, today):
         row[s] = head + list(files.get(s, [0, 0, 0])) + tail + [fix]
     days[today] = dict(sorted(row.items()))
     return dict(sorted(days.items()))
+
+
+def load_counts(path=None):
+    """COUNTS, or {} with none."""
+    try:
+        return json.loads((path or COUNTS).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def with_counts(row, counts):
+    """`row` ({series: count per PHASES}) with known and acquired as `counts` (COUNTS) has them, for each
+    series it holds the piles of: the piles add up only against the count they were made with."""
+    out = {s: list(c) for s, c in row.items()}
+    for s in counts.get("piles", {}):
+        known = counts["series"][s][:2]
+        out[s] = known + out.get(s, [None, None, 0, 0, 0, None, None, None])[2:]
+    return out
+
+
+#: One series' puzzles: `piles` {coverage_plans.PLANS key: puzzles left} and `hinted` make up `target`;
+#: `absent`
+#: {key: puzzles} have no known free copy (coverage_plans.outside) and are not in it; `outside` is their total.
+Split = collections.namedtuple("Split", "hinted piles absent")
+Split.outside = property(lambda self: sum(self.absent.values()))
+Split.target = property(lambda self: self.hinted + sum(self.piles.values()))
+
+
+def split(c, buckets):
+    """The Split of one series' row `c` and its ledger `buckets` ({"<source>/<cause>": puzzles}).
+
+    The target is what is known less `outside`, so target + outside is every puzzle known. The files are
+    live and the buckets last night's: a puzzle filed since is still in a bucket, so the surplus comes off
+    the piles being worked, the unread pages first, then the largest. What is left over is an issue printed
+    since the count, and the target grows by it. A puzzle no bucket explains is "unsorted", in the target."""
+    known, acquired, filed, solved, hinted = c[:5]
+    solved = min(solved, filed)
+    hinted = min(hinted, solved)
+    piles, absent = collections.Counter(), collections.Counter()
+    for name, n in buckets.items():
+        bucket = tuple(name.split("/", 1))
+        into = absent if coverage_plans.outside(*bucket) else piles
+        into[coverage_plans.plan_key(*bucket) or "unsorted"] += n
+    outside = sum(absent.values())
+    piles["grid"] += max((acquired or 0) - filed, 0)
+    over = sum(piles.values()) - max((known or 0) - outside - filed, 0)
+    piles["unsorted"] += max(-over, 0)
+    for key in sorted(piles, key=lambda k: (k != "read", -piles[k])):
+        off = min(max(over, 0), piles[key])
+        piles[key] -= off
+        over -= off
+    piles["hints"], piles["answers"] = solved - hinted, filed - solved
+    return Split(hinted, {k: n for k, n in piles.items() if n}, {k: n for k, n in absent.items() if n})
+
+
+def site_piles(days):
+    """{(series, key): (puzzles, the day it last moved)} of the newest day's piles that no ledger bucket holds:
+    on the site and waiting for hints or answers, or held as clues with no grid. New puzzles refill the first
+    two, so they move on a day hints or answers were added, not on one the pile shrank."""
+    marks, now = [], {}
+    for day in sorted(days):
+        now, mark = {}, {}
+        for s, c in days[day].items():
+            _, acquired, filed, solved, hinted = c[:5]
+            solved = min(solved, filed)
+            hinted = min(hinted, solved)
+            grid = max((acquired or 0) - filed, 0)
+            now.update({(s, "hints"): solved - hinted, (s, "answers"): filed - solved, (s, "grid"): grid})
+            mark.update({(s, "hints"): -hinted, (s, "answers"): -solved, (s, "grid"): grid})
+        marks.append((day, mark))
+    fell = coverage_plans.last_fell(marks)
+    return {k: (n, fell[k]) for k, n in now.items() if n}
+
+
+def read_pace(points, window=7):
+    """Pages a day the unread pile shrank over the last `window` nights of [(day, unread)], the median night
+    net of new downloads (steady_rate); 0 when it is not shrinking."""
+    return max(round(-(steady_rate(points, window) or 0), 1), 0)
 
 
 FUNNEL = ("known", "downloaded", "filed", "solved", "hinted")

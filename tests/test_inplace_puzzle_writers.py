@@ -37,11 +37,9 @@ OWN = {
     "handed_index.py take": "puzzles/idx/, generated and not tracked",
     "page_archive.py write": "a page, generated and not tracked",
     "prefill_hidden.py main": "--out, a folder of reports",
-    "prereset_plan.py incremental_self_test": "a scratch tree of its own",
     "privateeye_wayback.py fetch_ia": "the media folder",
     "requeue_drift.py main": "--drift-out, a report",
     "row_share.py copied": "shims, generated and not tracked",
-    "solutions_wanted.py self_test": "a scratch tree of its own",
     "stage_site.py publish": "the record of the shims' .gz, not tracked",
 }
 

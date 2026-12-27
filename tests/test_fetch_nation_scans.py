@@ -96,6 +96,8 @@ def test_crossword_leaf_is_the_page_with_the_clue_lists():
     # no page with both headings, a crossword named in the foot: the regular places from the end
     texts = ["x"] * 28 + ["a crossword puzzle"] + ["y"]
     assert fns.crossword_leaves(texts, len(texts)) == [28, 27, 26]
+    texts[28] = "Cross-Word Puzzle No. 6 By JACK BARRETT"
+    assert fns.crossword_leaves(texts, len(texts)) == [28, 27, 26]
     # no text at all: the same places; a text that names no crossword: none
     assert fns.crossword_leaves(None, 31) == [29, 28, 27]
     assert fns.crossword_leaves(["x"] * 31, 31) == []

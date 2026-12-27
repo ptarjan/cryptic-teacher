@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # The shape re-annotation list (tools/shape_queue.py): a listed clue is written
 # by a run on its hinted puzzle, the old hint is never lost, and a filed clue
-# leaves the list. The queue tier's ordering is in prereset_plan.py --self-test.
+# leaves the list. The queue tier's ordering is in test_planner_queue.py.
 #
 #     python3 tests/test_shape_queue.py
 import _path  # puts tools/ on sys.path

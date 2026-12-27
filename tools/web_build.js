@@ -21,7 +21,7 @@ const ROOT = path.join(__dirname, "..");
 const RETIRED = ["app-core.js", "app-view.js", "app-play.js", "app-teach.js", "app-paint.js", "app-picker.js",
                  "app-boot.js"];
 const SITE_JS = ["reader.js", "analytics.js", "appnav.js"];   // site.js, in this order; each also a retired name
-const SCRIPTS = [...SITE_JS, "landing.js", "qr.js", "inflate.js"];   // web/<name> -> <name>
+const SCRIPTS = [...SITE_JS, "landing.js", "piles.js", "qr.js", "inflate.js"];   // web/<name> -> <name>
 
 /* `code` without its comments and indentation. Only what lies between two tokens is rewritten, so strings and
    templates are untouched; a gap that held a line break keeps one, so semicolon insertion reads it as before. */

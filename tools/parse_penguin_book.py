@@ -91,6 +91,7 @@ from pathlib import Path
 # The shared count grammar (tools/enumeration.py); not `enumeration`, which
 # is a clue record's field name throughout this file.
 import enumeration as enumerations
+import book_text
 import clue_text
 import ocr_clues
 
@@ -481,12 +482,39 @@ def find_content_start(lines: list[str]) -> tuple[int, str]:
             while j < len(lines) and lines[j].strip():
                 j += 1
             return j + 1, "jigsaw"
+    if (head := jigsaw_heading(lines)) is not None:
+        return head[1], "jigsaw"
     if (at := numbering_restarts(lines)) is not None:
         return at, "headingless"
     for i, line in enumerate(lines):
         if ENUMERATION_RE.search(line.strip()):
             return i, "jigsaw"
     return len(lines), "unparsed"
+
+
+# "42  Perimetrical  Jigsaw", "30  Alphabetical  Jigsaw  (of  a  sort)": the
+# title a jigsaw prints where another puzzle prints its Across heading.
+JIGSAW_TITLE_RE = re.compile(r"^(?:\d[\d ]{0,3}\s+)?((?:[A-Z][a-z]+\s+){0,2}Jigsaw\b.{0,40})$")
+
+
+def jigsaw_heading(lines: list[str]) -> tuple[str, int] | None:
+    """(what the page prints above its clues, the index of the first clue
+    line) for a page titled a jigsaw, else None. The title comes before every
+    clue; the instructions under it, if any, are the prose up to the first
+    line that opens as a clue does, with "1" or "A"."""
+    for i, line in enumerate(lines):
+        text = " ".join(line.split())
+        if m := JIGSAW_TITLE_RE.match(text):
+            break
+        if ENUMERATION_RE.search(text):
+            return None
+    else:
+        return None
+    for j in range(i + 1, len(lines)):
+        if re.match(r"\s*(?:1\s+[A-Z‘“\"']|A(?:['’]s)?[\s,])", lines[j]):
+            said = " ".join(" ".join(lines[i + 1:j]).split())
+            return f"{m.group(1).strip()}. {said}".strip(), j
+    return None
 
 
 def numbering_restarts(lines: list[str]) -> int | None:
@@ -847,7 +875,11 @@ def parse_clue_chunk(chunk: str) -> dict:
     # A two-figure clue number set with a space between its figures ("1 8  Upstart").
     text = clue_text.spaced_number_joined(text)
     m = LEADING_NUMBER_RE.match(text)
-    if m:
+    linked = book_text.linked_label(text)
+    if linked:
+        # "8, 27ac Mix ...": light_spec places each light in the list its label names.
+        number, sides, text = linked
+    elif m:
         number = re.sub(r"\s*(?:&|\band\b)\s*", ",", m.group(1)).replace(" ", "")
         text = text[m.end():]
     else:
@@ -871,7 +903,10 @@ def parse_clue_chunk(chunk: str) -> dict:
     elif SEE_REFERENCE_RE.match(text.strip()):
         count = None  # by design: a cross-reference clue has none
 
-    return {"number": number, "clue": text.strip(" ,"), "enumeration": count}
+    clue = {"number": number, "clue": text.strip(" ,"), "enumeration": count}
+    if linked:
+        clue["linkSides"] = {str(n): side for n, side in sides.items()}
+    return clue
 
 
 def split_across_down(lines: list[str]) -> tuple[list[str], list[str]]:
@@ -954,6 +989,7 @@ def build_puzzle(seq_number: int, clue_leaf_idx: int, trailing_idxs: list[int],
         if down:
             down += continued_down(down, rest, leaves)
         split_merged(across, down)
+        book_text.joined_counts(across, down)
         record["across"], record["down"] = across, down
         # The setter's instructions, printed above the Across heading.
         if mode == "across_down" and (text := instructions(raw_lines[:content_start - 1])):
@@ -964,6 +1000,8 @@ def build_puzzle(seq_number: int, clue_leaf_idx: int, trailing_idxs: list[int],
         # the answers go in wherever they fit (acquire_book files it with the
         # clues). A leaf with no such line is only guessed a jigsaw, so has none.
         method = jigsaw_method(raw_lines[:content_start])
+        if not method and (head := jigsaw_heading(raw_lines)):
+            method = head[0]
         if method:
             record["preamble"] = method
         record["across"] = []
@@ -1113,6 +1151,7 @@ def is_continuation_leaf(leaf: str) -> bool:
     if (any(BOTH_HEADINGS_RE.match(ln.strip()) for ln in lines)
             or any(clue_text.tolerant_heading(ln) == "ACROSS" for ln in lines)
             or any(ln.strip().lower().startswith("method:") for ln in lines)
+            or jigsaw_heading(tidy_leaf(leaf).split("\n")) is not None
             or numbering_restarts(tidy_leaf(leaf).split("\n")) is not None):
         return False
     return (down_page_lines(leaf) is not None

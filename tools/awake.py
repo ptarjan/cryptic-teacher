@@ -36,6 +36,8 @@ import sys
 import time
 from pathlib import Path
 
+import gitio
+
 try:
     from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
     PACIFIC = ZoneInfo("America/Los_Angeles")
@@ -328,7 +330,7 @@ def main():
     if "--wake-at" in sys.argv:
         set_override(sys.argv[sys.argv.index("--wake-at") + 1])
         return 0
-    print("\n".join(describe(load(Path(os.environ.get("CT_MAIN_CHECKOUT") or "."), store=STORE))))
+    print("\n".join(describe(load(gitio.live_checkout(), store=STORE))))
     return 0
 
 

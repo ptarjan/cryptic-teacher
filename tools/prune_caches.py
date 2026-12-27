@@ -40,6 +40,8 @@ import subprocess
 import sys
 from datetime import UTC, datetime
 
+import gitio
+
 KEEP_FAMILIES = ("ci-results",)
 #: The largest entry (og-all, 2.2 GB) downloads in well under a minute. The build saves each family
 #: 99 to 240 s after it restored the older entry (2026-12-16), so 300 s spared every one of them,
@@ -48,9 +50,8 @@ GRACE_SECONDS = 90
 
 
 def listing(*args):
-    out = subprocess.run(["gh", "cache", "list", "-R", os.environ["GITHUB_REPOSITORY"], "--sort", "created_at",
-                          "--order", "desc", "--json", "id,key,lastAccessedAt", *args],
-                         capture_output=True, text=True, check=True).stdout
+    out = gitio.gh(["cache", "list", "-R", os.environ["GITHUB_REPOSITORY"], "--sort", "created_at", "--order", "desc",
+                    "--json", "id,key,lastAccessedAt", *args], check=True).stdout
     return json.loads(out or "[]")
 
 
@@ -117,14 +118,12 @@ def outrun(caches, key, committed):
 
 
 def commit_time(sha):
-    r = subprocess.run(["gh", "api", f"repos/{os.environ['GITHUB_REPOSITORY']}/commits/{sha}", "-q", ".commit.committer.date"],
-                       capture_output=True, text=True)
+    r = gitio.gh(["api", f"repos/{os.environ['GITHUB_REPOSITORY']}/commits/{sha}", "-q", ".commit.committer.date"])
     return r.stdout.strip() if r.returncode == 0 else ""
 
 
 def delete(key):
-    r = subprocess.run(["gh", "cache", "delete", key, "-R", os.environ["GITHUB_REPOSITORY"]],
-                       capture_output=True, text=True)
+    r = gitio.gh(["cache", "delete", key, "-R", os.environ["GITHUB_REPOSITORY"]])
     if r.returncode:
         print(f"prune_caches: could not delete {key}: {r.stderr.strip()}", file=sys.stderr)
 

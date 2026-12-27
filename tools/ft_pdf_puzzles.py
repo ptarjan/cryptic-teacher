@@ -56,6 +56,7 @@ import urllib.error
 from pathlib import Path
 import fetch_fifteensquared as fsq
 import file_blog_puzzles
+import filing
 import ft_pdf_failed
 import ft_puzzles
 import http_fetch
@@ -70,7 +71,7 @@ import clue_text
 import downloads
 import enumeration
 import times_grids as tg
-from fetch_puzzle import correct_source_answers, puzzle_path, write_puzzle_file
+from fetch_puzzle import puzzle_path, write_puzzle_file
 from groups import pointer_target
 
 TOOLS = Path(__file__).resolve().parent
@@ -87,7 +88,7 @@ GENERATOR_WAYBACK = "tools/ft_pdf_puzzles.py --wayback"
 READ_PAUSE = 0.5
 #: The tools/ files that can change a refusal's verdict (parser_version). Not
 #: the whole import closure, which reaches nearly every module here.
-PARSER_FILES = ("ft_pdf_puzzles.py", "file_blog_puzzles.py", "reconstruct_grid.py",
+PARSER_FILES = ("ft_pdf_puzzles.py", "filing.py", "file_blog_puzzles.py", "reconstruct_grid.py",
                 "parse_timesforthetimes.py", "times_grids.py", "ft_puzzles.py", "groups.py",
                 "enumeration.py", "clue_text.py", "pdf_matrix.py", "data/lexicon.tsv")
 #: And the write gate's, for a refusal it made (a "write-*" cause).
@@ -471,7 +472,7 @@ def local_bytes(src, name, at):
     except FileNotFoundError:
         pass
     time.sleep(READ_PAUSE)
-    data = src.read_bytes()
+    data = downloads.paced_bytes(src)
     copy.parent.mkdir(parents=True, exist_ok=True)
     tmp = copy.with_name(f".{name}.{os.getpid()}.tmp")
     tmp.write_bytes(data)
@@ -1705,7 +1706,7 @@ def file(write=True, limit=None, numbers=None, log=print):
     if numbers:
         todo = [n for n in todo if numbers[0] <= n <= numbers[1]]
     filed, skipped = [], collections.Counter()
-    on_disk = None
+    on_disk = functools.cache(ft_puzzles.held_by_content)
     ledger_file = local(LEDGER, move=write)
     ledger = read_ledger(ledger_file)
     fitted = fitted_dates([n for n in todo if not puzzle_path(SERIES, n).exists()
@@ -1747,27 +1748,13 @@ def file(write=True, limit=None, numbers=None, log=print):
             skipped["read failed, tried again next run"] += 1
             log(f"  {n}: read failed: {e}")
             continue
+        # A dry run runs the write's own checks, so it cannot promise what the write then refuses.
+        if puzzle is not None and (refused := filing.place(
+                puzzle, puzzle_path(SERIES, n), GENERATOR if how == "live" else GENERATOR_WAYBACK,
+                held=on_disk, write=write, check_dry=True)):
+            cause = "reprint" if isinstance(refused, str) else write_cause(refused)
+            puzzle, why, full = None, refuse(cause, filing.reason(refused, 120)), str(refused)
         if puzzle is not None:
-            if on_disk is None:
-                on_disk = ft_puzzles.held_by_content()
-            key = puzzle_integrity.content_hash(puzzle)
-            if key in on_disk:
-                puzzle, why = None, refuse("reprint", f"reprint of {on_disk[key]}")
-                full = why
-        if puzzle is not None:
-            # A dry run runs the write's own checks, so it cannot promise
-            # what the write then refuses.
-            try:
-                correct_source_answers(puzzle["id"], puzzle["entries"])
-                write_puzzle_file(puzzle_path(SERIES, n), puzzle,
-                                  generator=GENERATOR if how == "live" else GENERATOR_WAYBACK,
-                                  dry_run=not write)
-            except ValueError as e:
-                full = str(e)
-                puzzle, why = None, refuse(write_cause(e),
-                                           f"refused on write: {str(e).split(': ', 1)[-1][:120]}")
-        if puzzle is not None:
-            on_disk[key] = puzzle["id"]
             filed.append(puzzle["id"])
             log(f"  filed {puzzle['id']}")
         else:

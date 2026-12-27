@@ -22,7 +22,7 @@ def main():
         root = Path(tmp) / "repo"
         (root / "tools").mkdir(parents=True)
         (root / "tests").mkdir()
-        for name in ("run_scripts.py", "part_checkout.py"):
+        for name in ("run_scripts.py", "part_checkout.py", "gitio.py"):
             shutil.copy(REPO / "tools" / name, root / "tools")
         (root / ".gitignore").write_text("built\norder\n")
         (root / "index.html").write_text("page")

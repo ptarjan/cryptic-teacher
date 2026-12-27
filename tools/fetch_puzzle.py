@@ -2738,6 +2738,268 @@ PRINTED_COUNT_WRONG = {
         "7,5,4", "7,4,4",
         "the Telegraph's feed counts the apostrophe of FEATHER ONE'S NEST as a letter; "
         "bigdave44 prints (7,4,4)"),
+    ("azed-1814", "29-across"): (
+        None, "9",
+        "the Guardian's copy prints \"Gallery item maybe perished: black arrow (3 words, "
+        "apostrophe)\", but the grid gives 29-across 9 cells and the Observer's solution grid (on "
+        "No 1817's copy) spells OBJETDART there"),
+    ("azed-1873", "27-across"): (
+        "6", "7",
+        "the Guardian's copy prints \"I go up river paddling English dugout (6)\", but the grid "
+        "gives 27-across 7 cells and fifteensquared gives PIROGUE there"),
+    ("azed-1920", "24-across"): (
+        "8", "5",
+        "the Guardian's copy prints \"Identifier left by murder victim (8)\", but the grid gives "
+        "24-across 5 cells and the Observer's solution grid (on No 1923's copy) spells LABEL "
+        "there"),
+    ("azed-1920", "31-across"): (
+        "5", "4",
+        "the Guardian's copy prints \"Certainly old fruit will be apparent with opening cut (5)\", "
+        "but the grid gives 31-across 4 cells and the Observer's solution grid (on No 1923's "
+        "copy) spells IWIS there"),
+    ("azed-1922", "12-across"): (
+        "4", "5",
+        "the Guardian's copy prints \"I tucked into a wing of e.g. pheasant (4)\", but the grid "
+        "gives 12-across 5 cells and the Observer's solution grid (on No 1925's copy) spells "
+        "AVIAN there"),
+    ("azed-1932", "15-across"): (
+        "4", "5",
+        "the Guardian's copy prints \"Pointed bean seed, outer shell removed (4)\", but the grid "
+        "gives 15-across 5 cells and the Observer's solution grid (on No 1935's copy) spells "
+        "URDEE there"),
+    ("azed-1938", "10-down"): (
+        "7", "4",
+        "the Guardian's copy prints \"Went for poet producing poem, previously unknown (7)\", but "
+        "the grid gives 10-down 4 cells and the Observer's solution grid (on No 1941's copy) "
+        "spells YODE there"),
+    ("azed-1948", "8-across"): (
+        "4", "3",
+        "the Guardian's copy prints \"Long (albeit yard short) in appearance? (4)\", but the grid "
+        "gives 8-across 3 cells and the Observer's solution grid (on No 1951's copy) spells HUE "
+        "there"),
+    ("azed-1955", "9-down"): (
+        "11", "8",
+        "the Guardian's copy prints \"Produce of old orchard – a fig? True, but rotten (11)\", but "
+        "the grid gives 9-down 8 cells and the Observer's solution grid (on No 1958's copy) "
+        "spells FRUITAGE there"),
+    ("azed-1955", "26-across"): (
+        "7", "8",
+        "the Guardian's copy prints \"At it wretchedly for minimum of earnings in coppers – this? "
+        "(7)\", but the grid gives 26-across 8 cells and the Observer's solution grid (on No "
+        "1958's copy) spells PITTANCE there"),
+    ("azed-1964", "33-across"): (
+        "6", "5",
+        "the Guardian's copy prints \"Contemporary of J, Ben, producing hogwash? (6)\", but the "
+        "grid gives 33-across 5 cells and the Observer's solution grid (on No 1967's copy) "
+        "spells SWILL there"),
+    ("azed-1972", "32-across"): (
+        "7", "6",
+        "the Guardian's copy prints \"Floral festoon: rent one to go round centre of stage (7)\", "
+        "but the grid gives 32-across 6 cells and fifteensquared gives TORANA there"),
+    ("azed-1983", "22-down"): (
+        "5", "6",
+        "the Guardian's copy prints \"Restrained either end of talbot in activity … (5)\", but the "
+        "grid gives 22-down 6 cells and the Observer's solution grid (on No 1986's copy) spells "
+        "CHASTE there"),
+    ("azed-2009", "16-across"): (
+        "9", "4",
+        "the Guardian's copy prints \"Golfer retiring after international to live in isolation "
+        "(9)\", but the grid gives 16-across 4 cells and the Observer's solution grid (on No "
+        "2012's copy) spells ISLE there"),
+    ("azed-2011", "14-across"): (
+        None, "5",
+        "the Guardian's copy prints \"Edible fruit gracing the table during diner’s anecdotes?\", "
+        "but the grid gives 14-across 5 cells and the Observer's solution grid (on No 2014's "
+        "copy) spells ANONA there"),
+    ("azed-2017", "18-across"): (
+        "8", "9",
+        "the Guardian's copy prints \"Donne had worried about end of love as he wrote "
+        "(presumably)? (8)\", but the grid gives 18-across 9 cells and the Observer's solution "
+        "grid (on No 2020's copy) spells ONEHANDED there"),
+    ("azed-2026", "14-down"): (
+        "8", "9",
+        "the Guardian's copy prints \"Girl one sent up, lied dreadfully about in comparison by "
+        "contrast (8)\", but the grid gives 14-down 9 cells and the Observer's solution grid (on "
+        "No 2029's copy) spells DISSIMILE there"),
+    ("azed-2026", "19-across"): (
+        "9", "10",
+        "the Guardian's copy prints \"Where monks write, dross getting shredded once penned (9)\", "
+        "but the grid gives 19-across 10 cells and the Observer's solution grid (on No 2029's "
+        "copy) spells SCRIPTORIA there"),
+    ("azed-2026", "21-across"): (
+        "9", "10",
+        "the Guardian's copy prints \"Discs on line, number put out, distributed free of "
+        "restrictions (9)\", but the grid gives 21-across 10 cells and the Observer's solution "
+        "grid (on No 2029's copy) spells DISINCLOSE there"),
+    ("azed-2042", "16-down"): (
+        "10", "8",
+        "the Guardian's copy prints \"Older Scots repress dissolute poems Catholic read in Church "
+        "(10)\", but the grid gives 16-down 8 cells and the Observer's solution grid (on No "
+        "2045's copy) spells COMPESCE there"),
+    ("azed-2044", "11-across"): (
+        "5", "4",
+        "the Guardian's copy prints \"Mongrel, second (adult) extracted from NZ gum tree? (5)\", "
+        "but the grid gives 11-across 4 cells and the Observer's solution grid (on No 2047's "
+        "copy) spells KURI there"),
+    ("azed-2057", "5-down"): (
+        "9", "8",
+        "the Guardian's copy prints \"Philosophical masterwork produced by old crock going round "
+        "boozer? (9)\", but the grid gives 5-down 8 cells and the Observer's solution grid (on No "
+        "2060's copy) spells REPUBLIC there"),
+    ("azed-2065", "8-down"): (
+        "8", "7",
+        "the Guardian's copy prints \"Altar decoration; density in deep dye Roman cardinal "
+        "pursues (8)\", but the grid gives 8-down 7 cells and the Observer's solution grid (on No "
+        "2068's copy) spells GRADINI there"),
+    ("azed-2083", "18-down"): (
+        "6", "7",
+        "the Guardian's copy prints \"Bits of raisin included in German bread (soft) (6)\", but "
+        "the grid gives 18-down 7 cells and the Observer's solution grid (on No 2086's copy) "
+        "spells BRIOCHE there"),
+    ("azed-2083", "29-across"): (
+        "8", "6",
+        "the Guardian's copy prints \"Work over one’s found rambling round EU (8)\", but the grid "
+        "gives 29-across 6 cells and the Observer's solution grid (on No 2086's copy) spells "
+        "OEUVRE there"),
+    ("azed-2094", "10-across"): (
+        "8", "10",
+        "the Guardian's copy prints \"Pendant: maybe granny’s left one in untidy reel (8)\", but "
+        "the grid gives 10-across 10 cells and the Observer's solution grid (on No 2097's copy) "
+        "spells LAVALLIERE there"),
+    ("azed-2143", "15-across"): (
+        "8", "7",
+        "the Guardian's copy prints \"Describing e.g. lunar path, small part in viva (8)\", but "
+        "the grid gives 15-across 7 cells and the Observer's solution grid (on No 2146's copy) "
+        "spells ORBITAL there"),
+    ("azed-2177", "8-down"): (
+        "8", "7",
+        "the Guardian's copy prints \"Rocky’s skin lotion kept in tin (8)\", but the grid gives "
+        "8-down 7 cells and the Observer's solution grid (on No 2180's copy) spells STONERN there"),
+    ("azed-2182", "9-down"): (
+        "7", "12",
+        "the Guardian's copy prints \"E.g. canon from Derry is worried about attributes? The "
+        "opposite (7)\", but the grid gives 9-down 12 cells and the Observer's solution grid (on "
+        "No 2185's copy) spells RESIDENTIARY there"),
+    ("azed-2186", "27-down"): (
+        None, "4",
+        "the Guardian's copy prints \"Is it over the top when involving king’s head? The Chambers "
+        "Dictionary (2011) is recommended.\", but the grid gives 27-down 4 cells and the "
+        "Observer's solution grid (on No 2189's copy) spells TOKO there"),
+    ("azed-2186", "31-across"): (
+        "4", "5",
+        "the Guardian's copy prints \"African creature, fine sloth, with pressure in grip (4)\", "
+        "but the grid gives 31-across 5 cells and the Observer's solution grid (on No 2189's "
+        "copy) spells OKAPI there"),
+    ("azed-2198", "20-across"): (
+        "5", "6",
+        "the Guardian's copy prints \"Guarantee supplied by nurse, second joining old practice "
+        "(5)\", but the grid gives 20-across 6 cells and the Observer's solution grid (on No "
+        "2201's copy) spells ENSURE there"),
+    ("azed-2208", "31-across"): (
+        "8", "9",
+        "the Guardian's copy prints \"After MBE excited English clergyman turned all ‘huggy’ "
+        "(8)\", but the grid gives 31-across 9 cells and the Observer's solution grid (on No "
+        "2211's copy) spells ENBRACIVE there"),
+    ("azed-2216", "18-across"): (
+        "9", "7",
+        "the Guardian's copy prints \"Eagerness to have strong drink? Purification required (9)\", "
+        "but the grid gives 18-across 7 cells and the Observer's solution grid (on No 2219's "
+        "copy) spells LUSTRUM there"),
+    ("azed-2261", "17-across"): (
+        "8", "5",
+        "the Guardian's copy prints \"I have a fling pursuing ‘Dead Gorgeous’ (8)\", but the grid "
+        "gives 17-across 5 cells and the Observer's solution grid (on No 2264's copy) spells "
+        "DISHY there"),
+    ("azed-2266", "18-down"): (
+        "8", "7",
+        "the Guardian's copy prints \"The old avoid life in summer months abroad (8)\", but the "
+        "grid gives 18-down 7 cells and the Observer's solution grid (on No 2269's copy) spells "
+        "EVITATE there"),
+    ("azed-2266", "33-across"): (
+        "10", "13",
+        "the Guardian's copy prints \"Idiocy? This possibly indicates Ecstasy! (10)\", but the "
+        "grid gives 33-across 13 cells and the Observer's solution grid (on No 2269's copy) "
+        "spells SENSELESSNESS there"),
+    ("azed-2269", "14-down"): (
+        "11", "10",
+        "the Guardian's copy prints \"Old-style teacher, trendy shoemaker formerly taking girl in "
+        "(11)\", but the grid gives 14-down 10 cells and the Observer's solution grid (on No "
+        "2272's copy) spells INSTITUTOR there"),
+    ("azed-2269", "19-down"): (
+        "6", "7",
+        "the Guardian's copy prints \"Declaration of faith in king with a big knife! (6)\", but "
+        "the grid gives 19-down 7 cells and the Observer's solution grid (on No 2272's copy) "
+        "spells SHAHADA there"),
+    ("azed-2273", "8-down"): (
+        "4", "6",
+        "the Guardian's copy prints \"Always involved, drag up slippages? (4)\", but the grid "
+        "gives 8-down 6 cells and the Observer's solution grid (on No 2276's copy) spells DELAYS "
+        "there"),
+    ("azed-2277", "19-across"): (
+        "5", "4",
+        "the Guardian's copy prints \"Palace officer Hal got rid of calling for damages (5)\", but "
+        "the grid gives 19-across 4 cells and the Observer's solution grid (on No 2280's copy) "
+        "spells MARS there"),
+    ("azed-2287", "35-across"): (
+        "13", "12",
+        "the Guardian's copy prints \"The ultimate in luxury, with bodily appetites and dalliance "
+        "put first (13)\", but the grid gives 35-across 12 cells and the Observer's solution grid "
+        "(on No 2290's copy) spells FLESHPOTTERY there"),
+    ("azed-2292", "32-across"): (
+        "8", "7",
+        "the Guardian's copy prints \"Lines in middle of boat float like fish (8)\", but the grid "
+        "gives 32-across 7 cells and the Observer's solution grid (on No 2295's copy) spells "
+        "OROPESA there"),
+    ("azed-2302", "3-down"): (
+        "7", "5",
+        "the Guardian's copy prints \"Tall and thin, head lowered, looking threatening? (7)\", but "
+        "the grid gives 3-down 5 cells and the Observer's solution grid (on No 2305's copy) "
+        "spells ANGRY there"),
+    ("azed-2302", "8-down"): (
+        "7", "6",
+        "the Guardian's copy prints \"Barbed wire defence down? It’s put up inside (7)\", but the "
+        "grid gives 8-down 6 cells and the Observer's solution grid (on No 2305's copy) spells "
+        "ABATIS there"),
+    ("azed-2327", "1-across"): (
+        "10", "12",
+        "the Guardian's copy prints \"One offering praise, threshold of a sort in old-fashioned "
+        "counter (10)\", but the grid gives 1-across 12 cells and the Observer's solution grid "
+        "(on No 2330's copy) spells COMPLIMENTER there"),
+    ("azed-2334", "16-across"): (
+        "3", "4",
+        "the Guardian's copy prints \"It’s often performed in vitro (not very complicated) (3)\", "
+        "but the grid gives 16-across 4 cells and the Observer's solution grid (on No 2337's "
+        "copy) spells TRIO there"),
+    ("azed-1916", "25-across"): (
+        None, "7",
+        "the Guardian's copy prints \"Deliverer of obit once failed to gel encompassing lives? "
+        "(13, two words)\", but the grid gives 25-across 7 cells and the Observer's solution grid "
+        "(on No 1919's copy) spells ELOGIST there"),
+    ("azed-2095", "6-down"): (
+        "6", "5",
+        "the Guardian's copy prints \"Summons that has one appearing in court alas, when "
+        "discharged (6)\", but the grid gives 6-down 5 cells and the Observer's solution grid (on "
+        "No 2098's copy) spells CITAL there"),
+    ("azed-2095", "12-down"): (
+        None, "11",
+        "the Guardian's copy prints \"Dine, in being taken out, with tasty eats demolished? Such "
+        "equilibrium results (12, two words)\", but the grid gives 12-down 11 cells and the "
+        "Observer's solution grid (on No 2098's copy) spells STEADYSTATE there"),
+    ("azed-2289", "1-across"): (
+        None, "13",
+        "the Guardian's copy prints \"Label displayed by driver: ‘Heart goes after big drinks’ "
+        "(12, two words)\", but the grid gives 1-across 13 cells and the Observer's solution grid "
+        "(on No 2292's copy) spells BUMPERSTICKER there"),
+    ("azed-2455", "10-down"): (
+        None, "10",
+        "the Guardian's copy prints \"Low-level parachuter in worthless woolly (9, two words)\", "
+        "but the grid gives 10-down 10 cells and the Observer's solution grid (on No 2458's "
+        "copy) spells BASEJUMPER there"),
+    ("azed-2455", "11-down"): (
+        "9", "10",
+        "the Guardian's copy prints \"Crazy about former garçon, one follower of religion (9)\", "
+        "but the grid gives 11-down 10 cells and the Observer's solution grid (on No 2458's "
+        "copy) spells MAHOMMEDAN there"),
 }
 
 

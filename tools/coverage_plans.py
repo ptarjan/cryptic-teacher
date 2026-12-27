@@ -1,0 +1,144 @@
+"""What gets each missing puzzle done, in a reader's words: one plan for every
+(source, cause) bucket of the coverage ledger (tools/coverage.py CAUSES), and
+for the steps after a puzzle is on the site. /progress/ shows these and holds
+no list of its own, so a pile that moves bucket moves plan by itself.
+
+The page's target is every puzzle but those outside(): no free copy of them is
+known. Membership is the bucket's plan alone, so a pile that is only hard to read stays in. A bucket nothing here names has no plan
+(plan_key() is None): tests/test_coverage_plans.py refuses one, and the nightly
+ledger wakes the room about one (coverage.unplanned).
+
+The text is public: plain words, no tool, machine or person, and no paid archive.
+It imports nothing, since the page build reads it with no ledger or corpus.
+"""
+import collections
+
+#: stage: the page's stage the pile is dated by (page_progress.STAGES). kind: the KINDS key the page counts and
+#: colours it under; None only for a pile out of the target. state: one of STATES. owner: the room that works the
+#: pile, one of OWNERS, never shown on the page; tools/pile_track.py wakes it when the pile stands still
+#: for an hour. text: what is being done, one or two short sentences. A paper's line for a pile shows it
+#: only where it says more than its kind's.
+Plan = collections.namedtuple("Plan", "stage kind state owner text")
+
+#: One kind of work left, as the page's table and bars name it: a short name, and what is being done about it.
+Kind = collections.namedtuple("Kind", "name text")
+
+#: In the order the bars are drawn.
+KINDS = {
+    "hints": Kind("Hints to write", "Hints are written every day."),
+    "answers": Kind("Answers to find", "The answers are looked for in later papers, or worked out from the clues."),
+    "read": Kind("Waiting to be read", "The pages are downloaded. These go first."),
+    "download": Kind("To download", "The pages are in free newspaper archives. They are downloaded, then read."),
+    "page": Kind("Page to find", "The page with the crossword is being looked for."),
+    "badread": Kind("Read badly", "Clues or the grid came out unclear. The reader is being improved, then the pages "
+                    "are read again."),
+    "number": Kind("Number or date to sort out", "The puzzle\u2019s number or date does not fit the paper\u2019s. This is "
+                   "being sorted out."),
+    "grid": Kind("Grid to work out", "The grid is being worked out."),
+    "new": Kind("Newly counted", "Sorted into a pile on the next nightly count."),
+}
+
+
+def _plan(stage, kind, state, owner, more=None):
+    """A Plan of a kind of work; `more` where this pile's plan says more than its kind's."""
+    return Plan(stage, kind, state, owner, more or KINDS[kind].text)
+
+
+#: The room that reads scans, and the one that fetches, files and runs the site.
+SCANS, SITE = OWNERS = ("cryptic-desktop", "cryptic-crosswords")
+
+STATES = {"running": "Running now", "next": "Next", "fix": "Being fixed", "none": "No free copy yet"}
+
+#: What is done about every pile left out of the target (outside()); its own plan says why it is there.
+OUTSIDE_PLAN = ("Every night a search looks for new free sources. When one turns up, its puzzles "
+                "move into the target by themselves.")
+
+PLANS = {
+    # On the site already.
+    "hints": _plan("solved", "hints", "running", SITE),
+    "answers": _plan("filed", "answers", "running", SITE),
+    # Not on the site yet.
+    "read": _plan("queued", "read", "running", SCANS),
+    "reread": _plan("reread", "badread", "fix", SCANS),
+    "wrong-page": _plan("reread", "page", "fix", SCANS, "We have that day\u2019s paper, but not the page with this crossword."),
+    "mismatch": _plan("reread", "number", "fix", SCANS),
+    "download": _plan("reread", "download", "next", SITE),
+    "unlisted": _plan("reread", "page", "next", SITE, "The paper\u2019s contents list names no crossword that day. "
+                      "The likely pages are tried next."),
+    "grid": _plan("reread", "grid", "fix", SITE),
+    "blog": _plan("reread", "grid", "fix", SITE, "A solvers\u2019 blog has the clues, but no grid that fits them yet."),
+    "reprint": _plan("reread", "badread", "fix", SCANS, "Another paper reprinted it. That page had gaps and is read again."),
+    "own-page": _plan("reread", "badread", "fix", SITE, "On the paper\u2019s own page, clues and grid do not agree yet."),
+    "found": _plan("reread", "download", "running", SITE, "A free copy was found. It is being added."),
+    "copy": _plan("reread", "badread", "fix", SITE, "A free copy came out with a wrong clue list or grid."),
+    "form": _plan("reread", "grid", "fix", SITE, "A special puzzle whose diagram or clues we do not lay out yet."),
+    "book": _plan("reread", "grid", "fix", SITE, "In a book we have. It is still to be split into puzzles, or its clues "
+                  "matched to a grid."),
+    # State "none" is out of the target.
+    "no-source": Plan("known", None, "none", SITE, "No free copy has been found."),
+    "no-issue": Plan("known", None, "none", SITE, "No issue printed or held: mostly a public holiday or a strike."),
+    "no-free-book": Plan("known", None, "none", SITE, "It is in a book with no free copy."),
+    "no-clues": Plan("known", None, "none", SITE, "We have found its answers or a few clues at most, not the whole puzzle."),
+    "unsorted": _plan("known", "new", "next", SITE),
+}
+
+#: Every bucket of a source, but for the (source, cause) ones in BUCKETS.
+SOURCES = {"gale": "reread", "archive.org": "reread", "trove": "reprint", "timesforthetimes": "blog",
+           "bigdave44": "blog", "andlit": "copy", "ft-pdf": "own-page", "book": "book", "discovered": "found",
+           "guardian": "no-clues", "none": "no-source", "crosswordclub": "no-clues", "wayback": "copy"}
+
+BUCKETS = {
+    **{(s, c): p for s in ("gale", "archive.org") for c, p in {
+        "not-read": "read", "downloaded": "read", "by-hand-only": "download", "not-listed": "unlisted",
+        "not-fetched": "download", "fetch-failed": "download", "no-listing": "download",
+        "no-crossword-found": "wrong-page", "quick-set": "wrong-page", "prize-heading": "wrong-page",
+        "read-not-filed": "mismatch", "filed-other-date": "mismatch", "number-date-mismatch": "mismatch"}.items()},
+    **{(s, c): "no-clues" for s in ("timesforthetimes", "bigdave44") for c in ("answers-only", "partial-post", "no-clue")},
+    ("timesforthetimes", "filed"): "found", ("bigdave44", "filed"): "found",
+    ("times-feed", "cached-not-filed"): "found", ("times-feed", "not-in-feed"): "no-clues",
+    ("wayback", "answers-only"): "no-clues", ("wayback", "no-capture"): "no-clues", ("wayback", "not-read"): "found",
+    ("andlit", "not-fetched"): "found", ("andlit", "not-read"): "found",
+    # Dead at source: only another copy helps. A form is ours to build.
+    **{("andlit", c): "no-clues" for c in ("not-text", "other-puzzle", "copy-of-another")},
+    **{("andlit", c): "form" for c in ("form", "no-clue-list")},
+    ("ft-pdf", "not-fetched"): "download", ("ft-pdf", "not-read"): "read",
+    ("trove", "canberra-reprint"): "found",
+    ("none", "no-issue"): "no-issue", ("none", "no-issue-holiday"): "no-issue",
+    ("guardian", "post-held"): "copy",
+    # A book whose text is not held and only a loan would show: lent books are not copied.
+    **{("book", c): "no-free-book" for c in ("no-saved-text", "no-credentials", "borrow-refused", "lending-limit",
+                                             "text-not-public", "loan-only", "not-lendable")},
+}
+
+#: (series, plan key) whose plan reads differently for one paper.
+PAPER = {
+    ("indysunday", "download"): _plan("reread", "download", "next", SITE, "The free archive has been used only for this "
+                                      "paper\u2019s other Sunday crossword so far."),
+}
+
+
+def plan_key(source, cause):
+    """The PLANS key of a bucket, or None when it has no plan."""
+    return BUCKETS.get((source, cause)) or SOURCES.get(source)
+
+
+def plan(series, key):
+    """The Plan of pile `key` of `series`; KeyError when it has none."""
+    return PAPER.get((series, key)) or PLANS[key]
+
+
+def outside(source, cause):
+    """Whether a bucket is left out of the target: no free copy of its puzzles is known. The nightly source
+    search takes these (coverage.no_source)."""
+    key = plan_key(source, cause)
+    return key in PLANS and PLANS[key].state == "none"
+
+
+def last_fell(nights):
+    """{key: the day its number last fell} for the keys of the last of [(day, {key: number})], oldest first; the
+    first night a key was seen where it never fell."""
+    last, before = {}, {}
+    for day, now in nights:
+        last = {k: day if k not in before or n < before[k] else last[k] for k, n in now.items()}
+        before = now
+    return last

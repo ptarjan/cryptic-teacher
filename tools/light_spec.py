@@ -68,7 +68,7 @@ import ocr_clues
 
 # "See 15", "See 1 down": a redirect, naming its light's direction or not.
 SEE_RE = re.compile(
-    rf"^{clue_text.SEE_WORD}\s+({clue_text.SEE_NUMBER})(?:\s+(?:across|down))?(?:,\s*also\s+\d{{1,2}})?\s*\.?$",
+    rf"^{clue_text.SEE_WORD}\s+({clue_text.SEE_NUMBER})(?:\s*(?:across|down|ac|dn)\b)?(?:,\s*also\s+\d{{1,2}})?\s*\.?$",
     re.IGNORECASE)
 LEADING_NUM_RE = re.compile(r"^(\d{1,2})\b")
 # THE PRINTED CLUE NUMBER IS NOT PART OF THE CLUE. The book prints "23" and
@@ -206,7 +206,7 @@ def _parse_direction(entries, notes, direction, damage):
         # A linked field printing the group's enumeration is its leader even
         # when its clue is a cross-reference: 3466's "8, 14A and 26 See 12
         # (2,8,2,8,...)" puts the wordplay at 12, the answer here.
-        m = SEE_RE.match(clue)
+        m = SEE_RE.match(clue_text.see_one(clue))
         if m and not (isinstance(field, str) and "," in field and enum):
             own = _num_of(field)
             lights.append([own, None, "redirect", {"clue": clue, "enumeration": enum}])

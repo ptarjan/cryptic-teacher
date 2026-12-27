@@ -1,0 +1,151 @@
+#!/usr/bin/env python3
+"""tools/pile_track.py on its own clock: events land on the right pile, and only a pile that truly stands still, where
+a record of its work reaches here, wakes its owner, once a spell."""
+import json
+import tempfile
+from pathlib import Path
+
+import _path  # puts tools/ on sys.path
+import coverage_plans
+import pile_track as pt
+
+assert _path
+T, MIN = 1_800_000_000, 60
+
+
+def fresh(**piles):
+    return {"marks": {}, "moved": {}, "counted_at": T - 86400,
+            "piles": {name.replace("__", "/").replace("_", "-"): {"n": n, "work": T, "done": T} for name, n in piles.items()}}
+
+
+def heard(state, now):
+    got = []
+    pt.wake(state, now, tell=lambda text, room, quiet: got.append((room, text)) or 0)
+    return got
+
+
+# New lines only, a half-written one left for later, a rewritten file read again.
+with tempfile.TemporaryDirectory() as d:
+    log, marks = Path(d) / "log", {}
+    log.write_text('{"a":1}\n\n{"a":2}\n{"a"')
+    assert pt.new_lines(log, marks) == [{"a": 1}, {"a": 2}]
+    assert pt.new_lines(log, marks) == []
+    log.write_text(log.read_text() + ":3}\n")
+    assert pt.new_lines(log, marks) == [{"a": 3}]
+    log.write_text('{"a":4}\n')
+    assert pt.new_lines(log, marks) == [{"a": 4}]
+    assert pt.new_lines(Path(d) / "none", marks) == []
+    # A download only names its document: the lookup before it says which of the Sunday's two crosswords it is.
+    pt.DOCS, pt.FETCHED = Path(d) / "docs", Path(d) / "fetched"
+    pt.DOCS.write_text("".join(json.dumps({"_key": k, "_val": {"at": T, **v}}) + "\n" for k, v in (
+        ("INDA/inda-prize/1991-06-09", {"doc": "A1", "kind": "inda-prize"}), ("TGRH/1958-06-28", {"why": "none"}))))
+    pt.FETCHED.write_text("".join(json.dumps({"_key": k, "_val": {"at": T, "date": "1991-06-09", "prod": "INDA"}}) + "\n"
+                                  for k in ("A1", "B2")))
+    assert [(e["paper"], e["action"]) for e in pt.gale_events({}, {})] == [
+        ("indysunday", "lookup"), ("telegraph", "lookup"), ("indysunday", "download"), ("beelzebub", "download")]
+    # A page laid out from archive.org names its paper by its item.
+    pt.EDITIONS = Path(d) / "editions"
+    pt.EDITIONS.write_text("".join(json.dumps({"edition": e, "at": T}) + "\n" for e in ("NationScans1950/1950-02-04", "Other1/x")))
+    assert pt.edition_events({}) == [{"at": T, "paper": "nation", "key": "1950-02-04", "action": "download"}]
+    # The desktop's days: every file is read on from where it was, and its queue says what waits.
+    pt.FEED = Path(d) / "feed"
+    assert pt.feed_events({}) == []
+    pt.FEED.mkdir()
+    for day, row in (("26", {"at": T, "kind": "page", "paper": "tls", "number": 7, "action": "filed", "cause": None}),
+                     ("27", {"at": T + 9, "kind": "queue", "paper": "ft", "waiting": 3, "starts": T + 7200})):
+        (pt.FEED / f"events-2026-12-{day}.jsonl").write_text(json.dumps(row) + "\n")
+    marks = {}
+    assert [(e["paper"], e["action"], e.get("key"), e.get("until")) for e in pt.feed_events(marks)] == [
+        ("tls", "read", 7, None), ("ftcryptic", "queue", None, T + 7200)]
+    assert pt.feed_events(marks) == []
+
+# A downloaded page leaves its pile for the unread ones, and the map follows it to the commit that files it.
+state, where = fresh(telegraph__download=2, telegraph__unlisted=5, telegraph__read=1), {"telegraph": {"1958-06-28": "unlisted"}}
+pt.record(state, where, {"at": T + 5, "paper": "telegraph", "key": "1958-06-28", "action": "download"})
+assert [state["piles"][f"telegraph/{k}"]["n"] for k in ("download", "unlisted", "read")] == [2, 4, 2]
+pt.record(state, where, {"at": T + 6, "paper": "telegraph", "key": "1958-06-28", "number": 9, "action": "filed", "to": "hints"})
+assert state["piles"]["telegraph/read"] == {"n": 1, "work": T + 6, "done": T + 6, "hours": {str(T // 3600): 1}}
+assert state["piles"]["telegraph/hints"]["n"] == 1
+assert state["piles"]["telegraph/unlisted"]["done"] == T + 5
+# A lookup that finds nothing is work, and finishes none; one for a puzzle filed already is no pile's.
+pt.record(state, where, {"at": T + 7, "paper": "telegraph", "key": "1958-06-28", "action": "lookup"})
+assert state["piles"]["telegraph/unlisted"]["work"] == T + 5
+where["telegraph"]["1960-01-01"] = "unlisted"
+pt.record(state, where, {"at": T + 8, "paper": "telegraph", "key": "1960-01-01", "action": "lookup"})
+assert (state["piles"]["telegraph/unlisted"]["work"], state["piles"]["telegraph/unlisted"]["done"]) == (T + 8, T + 5)
+
+# Idle after an hour, not before; told once a spell, again after three hours, and at once in a new spell.
+state = fresh(ftcryptic__own_page=16)
+assert not heard(state, T + 59 * MIN)
+(room, text), = heard(state, T + 61 * MIN)
+assert room == pt.SITE, room
+assert "ftcryptic own-page: 16 puzzles" in text, text
+assert not heard(state, T + 200 * MIN)
+assert heard(state, T + 245 * MIN)
+state["piles"]["ftcryptic/own-page"]["work"] = T + 250 * MIN
+assert not heard(state, T + 300 * MIN)
+assert heard(state, T + 311 * MIN)
+# A time to wait for holds it, a passed one does not; an empty pile and a special form never alarm.
+state = fresh(ftcryptic__own_page=16, nation__form=3, times__read=0)
+pt.record(state, {}, {"at": T, "paper": "ftcryptic", "pile": "own-page", "action": "wait", "until": T + 90 * MIN, "why": "x"})
+assert not heard(state, T + 80 * MIN)
+assert len(heard(state, T + 91 * MIN)) == 1
+# A start time that slips holds a pile only until the first one given; work done sets it free to be given anew.
+state = fresh(times__reread=8)
+for at, until in ((0, 120), (50, 600), (100, 700), (121, 900)):
+    pt.record(state, {}, {"at": T + at * MIN, "paper": "times", "action": "queue", "until": T + until * MIN, "feed": True})
+assert pt.statuses(state, T + 119 * MIN) == {"times/reread": "wait"}
+assert pt.statuses(state, T + 122 * MIN) == {"times/reread": "idle"}
+pt.record(state, {}, {"at": T + 122 * MIN, "paper": "times", "key": 3, "action": "read", "feed": True})
+pt.record(state, {}, {"at": T + 123 * MIN, "paper": "times", "action": "queue", "until": T + 900 * MIN, "feed": True})
+assert pt.statuses(state, T + 300 * MIN) == {"times/reread": "wait"}
+# An owner's own wait is not moved by the queue's lines.
+pt.record(state, {}, {"at": T + 124 * MIN, "paper": "times", "pile": "reread", "action": "wait", "until": T + 500 * MIN, "why": "x"})
+pt.record(state, {}, {"at": T + 125 * MIN, "paper": "times", "action": "queue", "until": T + 130 * MIN, "feed": True})
+assert state["piles"]["times/reread"]["until"] == T + 500 * MIN
+# An estimated start holds the alarm, and is never the page's forecast.
+state["piles"]["times/reread"]["estimated"] = True
+assert pt.public(state, T + 300 * MIN)["piles"]["times"]["reread"]["is"] == "turn"
+assert "until" not in pt.public(state, T + 300 * MIN)["piles"]["times"]["reread"]
+# The fetcher takes one paper at a time: the others wait their turn, for three hours.
+state = fresh(telegraph__unlisted=5, indysunday__download=9)
+state["piles"]["indysunday/download"]["work"] = T + 100 * MIN
+assert pt.statuses(state, T + 120 * MIN) == {"telegraph/unlisted": "turn", "indysunday/download": "working"}
+assert not heard(state, T + 120 * MIN)
+state["piles"]["indysunday/download"]["work"] = T + 181 * MIN
+assert "telegraph unlisted" in heard(state, T + 182 * MIN)[0][1]
+# With no nightly map a fetch may be any of its paper's fetched piles': none is idle, and the page is told of the likeliest.
+state = fresh(telegraph__unlisted=5, telegraph__download=2)
+pt.record(state, {}, {"at": T + 9, "paper": "telegraph", "key": "1958-06-28", "action": "download"})
+assert [pt.last_touch(state["piles"][f"telegraph/{k}"]) for k in ("unlisted", "download")] == [T + 9] * 2
+assert [state["piles"][f"telegraph/{k}"]["work"] for k in ("unlisted", "download")] == [T + 9, T]
+assert [state["piles"][f"telegraph/{k}"]["n"] for k in ("unlisted", "download")] == [4, 2]
+# A long list names its smaller piles without a line each.
+many = heard({**fresh(), "piles": {f"{s}/unlisted": {"n": i + 1} for i, s in enumerate(sorted(pt.FETCH_PAPERS))}
+              | {f"{s}/hints": {"n": 1} for s in ("azed", "book", "nation", "cryptic", "genius", "cyclops")}}, T)[0][1]
+assert many.count("\n- ") == pt.LISTED and "And " in many and "smaller: " in many, many
+# No record reaches here: said to be so, and alarms only after a day with nothing finished.
+state = fresh(azed__copy=219)
+assert pt.statuses(state, T + 120 * MIN) == {"azed/copy": "dark"}
+assert not heard(state, T + 120 * MIN)
+assert "no record" in heard(state, T + 25 * 60 * MIN)[0][1]
+# The reader's piles never alarm while its feed never wrote or is down; a feed that stopped is told once.
+state = fresh(times__reread=8)
+assert pt.statuses(state, T + 48 * 60 * MIN) == {"times/reread": "dark"}
+assert not heard(state, T + 48 * 60 * MIN)
+pt.record(state, {}, {"at": T, "paper": "times", "action": "queue", "until": None, "feed": True})
+assert [r for r, _ in heard(state, T + 61 * MIN)] == [pt.SITE]
+assert not heard(state, T + 90 * MIN)
+# Back up, it says nothing of what was read while it was down: only an hour of it silent on a pile is idle.
+for at in (85, 140, 146):
+    pt.record(state, {}, {"at": T + at * MIN, "paper": "times", "action": "queue", "until": None, "feed": True})
+assert pt.statuses(state, T + 90 * MIN) == {"times/reread": "dark"}
+assert pt.statuses(state, T + 146 * MIN) == {"times/reread": "idle"}
+assert [r for r, _ in heard(state, T + 146 * MIN)] == [coverage_plans.SCANS]
+
+# What the page gets holds times and sizes only.
+state = fresh(ftcryptic__own_page=16)
+state["piles"]["ftcryptic/own-page"].update(until=T + 9000, why="a private reason")
+assert pt.public(state, T + 4000) == {"at": T + 4000, "piles": {"ftcryptic": {"own-page": {
+    "is": "wait", "work": T, "done": T, "until": T + 9000}}}}
+print("ok")

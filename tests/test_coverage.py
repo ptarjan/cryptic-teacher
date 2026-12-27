@@ -136,7 +136,8 @@ broot = tmp / "books"
 (broot / "tools" / "data").mkdir(parents=True)
 (broot / "puzzles" / "book" / "2000").mkdir(parents=True)
 (broot / "clues_only" / "book").mkdir(parents=True)
-(broot / "tools" / "data" / "renamed_ids.json").write_text("{}")
+# book-2002 was found to be another book's puzzle, which that book counts; book-1006 -> book-1001 only corrected a position.
+(broot / "tools" / "data" / "renamed_ids.json").write_text(json.dumps({"book-2002": "book-3001", "book-1006": "book-1001"}))
 (broot / "tools" / "data" / "books.json").write_text(json.dumps({"books": [
     {"book_index": 1, "identifier": "fresh"}, {"book_index": 2, "identifier": "old-text"},
     {"book_index": 3, "identifier": "lost"}, {"book_index": 4, "identifier": "never"},
@@ -164,7 +165,7 @@ media_manifest.write(media_manifest.BOOK_TEXTS, [{"identifier": "old-text", "cha
 cov.ROOT, acquire_book.DEFAULT_OUT, book_queue.READS, book_queue.TEXT_DIR = broot, out, reads, texts
 got = {(b["cause"], b["puzzles"]) for b in cov.books().result()["buckets"]}
 assert got == {("clues-only-refused", 1), ("budget-exhausted", 1), ("read-no-report", 1), ("not-split", 1),
-               ("reread-due", 6), ("borrow-queued", 5), ("not-lendable", 6)}, got
+               ("reread-due", 5), ("loan-only", 5), ("not-lendable", 6)}, got
 # A report that lives on an unmounted media disk is deferred, not a missing row: every unfiled position of the
 # reported books (3: the two with report rows and the one with none) is media-down.
 import downloads
@@ -345,7 +346,25 @@ assert cov.scanless("telegraph", "2001-06-01") == ("none", "no-source")
 assert cov.scanless("cryptic", "1971-01-01") == ("none", "no-source")
 assert cov.scanless("times", "2014-12-31") == ("gale", "by-hand-only")
 assert cov.scanless("times", "2015-06-01") == ("none", "no-source")
-assert not cov.CAUSES[("gale", "by-hand-only")].actionable
+assert cov.CAUSES[("gale", "by-hand-only")].actionable
+# Inside the span the lookups say more: a downloaded page is held, an issue whose contents name no
+# crossword is not listed, a found document not downloaded is still to download.
+_docs = cov._gale_docs
+cov._gale_docs = lambda: ({"TGRH/1971-01-01": {"doc": "a1"}, "TGRH/1971-01-02": {"why": "no crossword"},
+                           "TGRH/1971-01-04": {"doc": "b2"}, "LSNR/1950-12-20": {"doc": "a1"}}, {"A1"})
+assert [cov.scanless("telegraph", f"1971-01-0{d}")[1] for d in (1, 2, 4, 5)] == \
+    ["page-held", "not-listed", "by-hand-only", "by-hand-only"]
+# A day Gale's own issue list has no paper for leaves the target with its reason; one whose issue names no crossword stays.
+cov._gale_docs = lambda: ({"TGRH/1971-04-09": {"why": cov.NO_ISSUE}, "TGRH/1955-04-05": {"why": cov.NO_ISSUE},
+                           "TGRH/1926-05-06": {"doc": "a1"}, "TGRH/1971-01-02": {"why": "no crossword"}, "LSNR/1950-12-20": {"doc": "a1"}}, {"A1"})
+assert [cov.scanless("telegraph", d) for d in ("1971-04-09", "1955-04-05", "1926-05-06", "1971-01-02")] == \
+    [("none", "no-issue-holiday"), ("none", "no-issue"), ("gale", "page-held"), ("gale", "not-listed")]
+assert cov.gale_cause("listener", "1950-12-23") == "by-hand-only"
+assert cov.gale_cause("listener", "1950-12-23", 4) == "page-held"
+cov._gale_docs = _docs
+# A page's number is its verdict's, whatever series its old id names.
+assert cov.page_number({"verdicts": [{"id": "indysunday-954", "number": 954}], "scan": {"puzzles": [{"number": 12}]}}) == 954
+assert cov.page_number({"scan": {"puzzles": [{"number": 12}]}}) == 12 and cov.page_number({}) is None
 
 # A numbered series' missing number whose estimated date is inside a Gale
 # archive's years is Gale's by hand, not "no source"; one near an archive.org
@@ -357,6 +376,14 @@ assert datetime.date.fromordinal(at(4100)) > datetime.date(2008, 6, 14)
 assert cov.estimated_dates({})(5) is None
 saved_p = cov.periodical_dates
 cov.periodical_dates = lambda series: []
+saved_d, cov.listener_dates = cov.listener_dates, lambda: {}
+# The Listener's index dates a number where it has it, and a week with no crossword is no puzzle.
+cov.listener_dates = lambda: {1050: D(2008, 6, 14), 1051: None}
+led = cov.Ledger("listener", "numbers")
+led.exists, led.filed = {1050, 1051}, set()
+cov.claim_numbered_sources(led, "listener", by_number)
+assert led.exists == {1050} and led.claims == {1050: ("gale", "by-hand-only")}, (led.exists, led.claims)
+cov.listener_dates = lambda: {}
 led = cov.Ledger("listener", "numbers")
 led.exists, led.filed = {1050, 3000, 4100, 4500}, {1000}
 cov.claim_numbered_sources(led, "listener", by_number)
@@ -369,7 +396,15 @@ led.exists, led.filed = {1050, 3000}, set()
 cov.claim_numbered_sources(led, "listener", by_number)
 assert led.claims[1050] == ("archive.org", "not-fetched"), led.claims
 assert led.claims[3000] == ("gale", "by-hand-only"), led.claims
-cov.periodical_dates = saved_p
+# An issue whose page is laid out is held, not to fetch.
+saved_l, cov.laid_out_dates = cov.laid_out_dates, lambda series: {"1950-12-23": True, "1951-01-06": False}
+led = cov.Ledger("nation", "numbers")
+led.exists, led.filed = {1050, 1052, 3000}, set()
+cov.claim_numbered_sources(led, "nation", by_number)
+assert led.claims[1052] == ("archive.org", "not-read"), led.claims
+assert led.claims[1050] == ("archive.org", "page-held") and 3000 not in led.claims, led.claims
+cov.periodical_dates, cov.laid_out_dates = saved_p, saved_l
+cov.listener_dates = saved_d
 assert cov.CAUSES[("archive.org", "not-fetched")].actionable
 # no_source.json lists the runs of the keys with no source, in key order.
 assert cov.runs_of([1, 2, 3, 4, 5, 6], {1, 2, 4, 6}) == [[1, 2], [4, 4], [6, 6]]

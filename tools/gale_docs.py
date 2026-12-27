@@ -47,6 +47,11 @@ FOUND_MATCHER = {"TGRH": 9, "TLSH": 2}
 REPORT_WEEKS = 5
 PORTAL = "https://abresearchportal.ca"
 GALE = "https://go.gale.com/ps"
+#: The viewer's page images. At this scale gale_inbox.has_lattice was right on all of 24 FT and Independent pages
+#: (8 crossword pages, 16 others); at 0.15 it missed every grid (2026-12-26).
+IMAGES = "https://luna.gale.com/imgsrv/FastFetch/UBER2"
+PREVIEW_SCALE = 0.3
+PREVIEW_PACE = 4.0
 #: product: (the portal's db code, the citation's paper, the archive's name)
 PRODUCTS = {"TTDA": ("ttda", "Times", "The Times Digital Archive"),
             "LSNR": ("lsnr", "The Listener", "The Listener Historical Archive"),
@@ -90,6 +95,20 @@ class Gale:
             if status >= 400:
                 raise urllib.error.HTTPError(final, status, f"HTTP {status}", None, None)
             return body.decode("utf-8", "replace"), final
+        finally:
+            self.last = time.time()
+
+    def preview(self, prod, record):
+        """The viewer's small image (JPEG bytes, PREVIEW_SCALE) of page record `record`, paced like any request."""
+        url = f"{IMAGES}/{record}?scale={PREVIEW_SCALE}&format=jpeg"
+        if prod not in self.openers:
+            raise ValueError(f"no {prod} session to preview a page in")
+        time.sleep(max(0.0, self.last + PREVIEW_PACE - time.time()))
+        try:
+            status, body, final = self.openers[prod](url, click_headers(self.pages[prod], url), verifies(url, PORTAL), 90)
+            if status >= 400:
+                raise urllib.error.HTTPError(final, status, f"HTTP {status}", None, None)
+            return body
         finally:
             self.last = time.time()
 
@@ -436,9 +455,13 @@ TIMES_CRYPTIC = re.compile(r"\btimes\W+" + CROSSWORD_OCR + r"\W*(puzzle\W*)?(no\
 #: crossword page (crossword() still rejects "listener" titles).
 LISTENER_KIND = "listener"
 #: Matcher version of that kind (own entry: the daily MATCHER is not moved).
-MATCHER[LISTENER_KIND] = 1
-LISTENER_ARTICLE = re.compile(r"\blistener\b.*\b(cross-? ?w[oa]rd|puzzle)|(cross-? ?w[oa]rd|puzzle).*\blistener\b",
-                              re.IGNORECASE)
+MATCHER[LISTENER_KIND] = 2
+LISTENER_ARTICLE = re.compile(r"\blistener\b.*\b(cross-? ?w[oa]rl?d|grossword|puzzle)|"
+                              r"(cross-? ?w[oa]rd|puzzle).*\blistener\b", re.IGNORECASE)
+#: A title that opens as the puzzle's own heading ("No. 3307: Across the Divide by Phi", "The Listener
+#: Crossword No 4289 ..."): its words are the puzzle's title, so LISTENER_NOT does not read them.
+LISTENER_HEADING = re.compile(r"\W*(no\.? ?[34]\d{3} ?:.*\bby\s+\S|"
+                              r"(the )?listener (cross-? ?w[oa]rl?d|grossword) (no\.? ?)?[34]\d{3}\b)", re.IGNORECASE)
 LISTENER_NOT = re.compile(r"report on|solution|winners|competition|champion\b|\bcontest|miscellany|"
                           r"today's weather|concise|quick", re.IGNORECASE)
 
@@ -446,7 +469,8 @@ LISTENER_NOT = re.compile(r"report on|solution|winners|competition|champion\b|\b
 def listener_article(titles, number=None):
     """The index into `titles` of the Saturday Times' Listener crossword
     article, or None: the one naming `number` first."""
-    cands = [i for i, t in enumerate(titles) if LISTENER_ARTICLE.search(t) and not LISTENER_NOT.search(t)]
+    cands = [i for i, t in enumerate(titles)
+             if LISTENER_HEADING.match(t) or LISTENER_ARTICLE.search(t) and not LISTENER_NOT.search(t)]
     if number is not None:
         cands.sort(key=lambda i: not named(number).search(titles[i]))
     return cands[0] if cands else None
@@ -520,6 +544,28 @@ def mephisto_solution_article(titles, number=None):
     return cands[0] if cands else None
 
 
+#: The Independent on Sunday's Prize Crossword, its plain cryptic, printed on another page than the barred
+#: Beelzebub crosswords() picks for a Sunday of INDA: "Independent on Sunday Crosswords" (1990), "Sunday
+#: Crosswords" (to 1995), "Crosswords", "Crossword" or "Cryptic Crossword" (1996-98), "Cryptic" (1999), "The Prize
+#: Crossword" (2005-15). A row of its own kind. Gale lacks the section it ran in for most of 1999-2005: a search
+#: of the archive's text for its setter, Quixote, finds it on some 20 of those Sundays.
+INDA_PRIZE_KIND = "inda-prize"
+MATCHER[INDA_PRIZE_KIND] = 2
+INDA_PRIZE_ARTICLES = (re.compile(r"^\W*(?:the\W+)?prize\W+" + CROSSWORD_OCR + r"s?\b", re.IGNORECASE),
+                       re.compile(r"^\W*(?:the\W+)?cryptic\W+" + CROSSWORD_OCR + r"s?\b", re.IGNORECASE),
+                       re.compile(r"\bsunday(?:'s)?\W+" + CROSSWORD_OCR + r"s?\W*$", re.IGNORECASE),
+                       re.compile(r"^\W*(?:cryptic|" + CROSSWORD_OCR + r"s?)\W*$", re.IGNORECASE))
+INDA_PRIZE_NOT = re.compile(r"\bb\w{3,8}bub|solutions?\b|winners|concise|quick|answers", re.IGNORECASE)
+
+
+def inda_prize_article(titles, number=None):
+    """The index into `titles` of the Independent on Sunday's Prize Crossword, or None: the likeliest title first
+    (INDA_PRIZE_ARTICLES)."""
+    cands = [(k, i) for i, t in enumerate(titles) if not INDA_PRIZE_NOT.search(t)
+             for k, p in enumerate(INDA_PRIZE_ARTICLES) if p.search(t)]
+    return min(cands)[1] if cands else None
+
+
 #: The Jumbo's solution, printed one or two Saturdays after the puzzle (same
 #: Saturday/Bank Holiday issues, on the puzzles page): "Solution to Jumbo 477",
 #: "Solution to Bank Holiday Jumbo 168", "Solution to Jumbo Corssword 169"
@@ -573,7 +619,8 @@ def jumbo_answers_entry(prod, dvis, gale):
 
 #: The finder of each kind of row in TTDA beside the daily cryptic.
 KINDS = {LISTENER_KIND: listener_article, JUMBO_KIND: jumbo_article, JUMBO_SOLUTION_KIND: jumbo_solution_article,
-         MEPHISTO_KIND: mephisto_article, MEPHISTO_SOLUTION_KIND: mephisto_solution_article}
+         MEPHISTO_KIND: mephisto_article, MEPHISTO_SOLUTION_KIND: mephisto_solution_article,
+         INDA_PRIZE_KIND: inda_prize_article}
 
 
 #: Documents known not to be the day's cryptic (one line each, last word the
@@ -757,11 +804,11 @@ def text_is_crossword(lines, prod="TTDA"):
     return any(len(t) < 80 and (TEXT_PUZZLE.search(t) or TEXT_SOLUTION.search(t)) for t in lines)
 
 
-def near_pages(prod, day, docs):
+def near_pages(prod, day, docs, weeks=NEAR_WEEKS):
     """The pages the nearest found issues on `day`'s weekday had their
-    crossword on, nearest first (NEAR_WEEKS weeks either side)."""
+    crossword on, nearest first (`weeks` weeks either side)."""
     out = []
-    for w in range(1, NEAR_WEEKS + 1):
+    for w in range(1, weeks + 1):
         for sign in (-1, 1):
             e = docs.get(f"{prod}/{day + datetime.timedelta(weeks=sign * w)}")
             if e and "doc" in e and e.get("page") not in out:
@@ -845,6 +892,11 @@ def text_entry(prod, day, dvis, gale, docs=None):
 CLUE_SCRAP = re.compile(r"^\W*(?:across|[nm]o\W{0,2}\s?\d{1,2}[,.]?\s?\d{3})\W*$", re.IGNORECASE)
 #: The last year the Telegraph's weekday crossword ran on the back page.
 BACK_PAGE_TO = 1986
+#: Before 1950 it ran inside, on the page of the neighbouring weeks' (of 2,180 known 1940s dates 94% are on the
+#: nearest one's page, 99% on one of the nearest two; 1933-35 55% and 84%), so those are tried before the back page.
+BACK_PAGE_FROM = 1950
+#: Where no neighbouring week is known: that many pages before the last (1933-36's usual places), likeliest first.
+INSIDE = (6, 4, 8, 2)
 GUESSES = 2
 
 
@@ -862,8 +914,8 @@ def page_guess(prod, day, dvis, docs=None):
                 if str(a["docId"]).upper() not in REJECTED_DOCS]
         by_page = {int(p["pageNumber"]): p["mediaRecordId"] for p in dvi.get("pageDocuments") or ()}
         pages = [int(a["startingPage"]) for a in arts if prod == "TGRH" and CLUE_SCRAP.search(a["docTitle"] or "")]
-        if prod == "TGRH" and day.year <= BACK_PAGE_TO and by_page:
-            pages.append(max(by_page))
+        if prod == "TGRH":
+            pages += telegraph_pages(day, near, max(by_page, default=0))
         for page in dict.fromkeys(pages + near):
             a = next((a for a in arts if int(a["startingPage"]) == page), None)
             if a and page in by_page:
@@ -871,6 +923,72 @@ def page_guess(prod, day, dvis, docs=None):
                               "how": "page guess"})
     found = found[:GUESSES + 1]
     return {**found[0], **({"others": found[1:]} if found[1:] else {})} if found else None
+
+
+#: The papers whose unlisted crossword is looked for on previews of its likely pages, and how many an issue. The
+#: Telegraph's weekdays go by page_guess, whose pages are downloaded and checked.
+PREVIEW_PRODUCTS = ("FTHA", "INDA", "STHA", "TGRH")
+PREVIEWS = 12
+
+
+def previewed(prod, day, kind=None):
+    """Whether a miss of this row is one preview_entry looks at."""
+    return prod in PREVIEW_PRODUCTS and kind in (None, MEPHISTO_KIND) and not (prod == "TGRH" and day.weekday() != 6)
+
+
+def preview_pages(prod, day, last, docs, kind=None):
+    """The pages of an issue of `last` pages to preview for its crossword, likeliest first: the neighbouring weeks'
+    (near_pages), then those round them, nearest first. Not the page of the other puzzle of a Sunday Times (its
+    cryptic or its Mephisto)."""
+    row = f"{prod}/{kind}" if kind else prod
+    near = near_pages(row, day, docs) or near_pages(row, day, docs, 52)
+    other = docs.get(f"{prod}/{day}" if kind else f"{prod}/{MEPHISTO_KIND}/{day}") if prod == "STHA" else None
+    pages = near + [p + sign * k for k in range(1, NEIGHBOURS + 1) for p in near for sign in (-1, 1)]
+    return [p for p in dict.fromkeys(pages) if 0 < p <= last and p != (other or {}).get("page")][:PREVIEWS]
+
+
+def preview_entry(prod, day, dvis, gale, docs=None, kind=None, grid=None):
+    """(the entry of the first likely page whose preview shows a grid or None, the pages looked at) of the issues
+    `dvis`, whose contents and text name no crossword. `grid`: whether JPEG bytes show one."""
+    docs, grid, seen = load() if docs is None else docs, grid or preview_grid, []
+    for dvi in dvis:
+        by_page = {int(p["pageNumber"]): p["mediaRecordId"] for p in dvi.get("pageDocuments") or ()}
+        arts = [a for a in articles(dvi["originalDocument"].get("articleTableOfContents"))
+                if str(a["docId"]).upper() not in REJECTED_DOCS]
+        for page in preview_pages(prod, day, max(by_page, default=0), docs, kind) if arts else ():
+            if page not in by_page:
+                continue
+            seen.append(page)
+            if grid(gale.preview(prod, by_page[page])):
+                a = min(arts, key=lambda a: abs(int(a["startingPage"]) - page))
+                return {"doc": a["docId"], "title": "Crossword", "page": page, "records": [by_page[page]],
+                        "how": "page preview", **({"kind": kind} if kind else {})}, seen
+    return None, seen
+
+
+def preview_grid(jpeg):
+    """Whether the page preview `jpeg` shows a crossword's grid."""
+    import io
+
+    import gale_inbox
+    from PIL import Image
+    return gale_inbox.has_lattice(Image.open(io.BytesIO(jpeg)).convert("L"))
+
+
+def telegraph_pages(day, near, last):
+    """The pages to guess for the Telegraph of `day`, likeliest first: `near` the neighbouring weeks' (near_pages),
+    `last` the issue's back page (0: no scans)."""
+    if not last or day.year > BACK_PAGE_TO:
+        return []
+    if day.year >= BACK_PAGE_FROM:
+        return [last]
+    return [p for p in near or [last - k for k in INSIDE] if 0 < p <= last][:GUESSES] + [last]
+
+
+def even_guess(prod, day, e):
+    """Whether `e` is a guessed Telegraph page, whose neighbours are worth a download only on even pages: the
+    crossword is on one on 97% or more of the known dates of nearly every year from 1932."""
+    return prod == "TGRH" and day.year >= 1932 and e.get("how") == "page guess"
 
 
 def jumbo_solution_window(prod, day, gale):
@@ -912,10 +1030,17 @@ def lookup(prod, day, gale, number=None, kind=None, docs=None):
         if e:
             return e
         titles += [a["docTitle"] for a in articles(dvi["originalDocument"].get("articleTableOfContents"))]
+    seen = {}
     if kind not in KINDS:
-        e = text_entry(prod, day, dvis, gale, docs) or page_guess(prod, day, dvis, docs)
+        e = text_entry(prod, day, dvis, gale, docs) or (
+            None if previewed(prod, day) else page_guess(prod, day, dvis, docs))
         if e:
             return e
+    if previewed(prod, day, kind):
+        e, pages = preview_entry(prod, day, dvis, gale, docs, kind)
+        if e:
+            return e
+        seen = {"previewed": pages}
     if kind == JUMBO_SOLUTION_KIND and day < SOLUTION_WINDOW_END:
         e = jumbo_solution_window(prod, day, gale)
         if e:
@@ -924,7 +1049,7 @@ def lookup(prod, day, gale, number=None, kind=None, docs=None):
         e = jumbo_answers_entry(prod, dvis, gale)
         if e:
             return {**e, "kind": kind}
-    return {"why": NO_CROSSWORD, "guessed": True, "crosswordish": [t for t in titles if "ross" in t.lower()]}
+    return {"why": NO_CROSSWORD, "guessed": True, **seen, "crosswordish": [t for t in titles if "ross" in t.lower()]}
 
 
 def lookup_report(prod, day, gale, number):
@@ -955,6 +1080,8 @@ def neighbour_entries(prod, day, e, gale):
     out = []
     for k in range(1, NEIGHBOURS + 1):
         for page in (e["page"] - k, e["page"] + k):
+            if page % 2 and even_guess(prod, day, e):
+                continue
             if page in pages and pages[page] not in e["records"]:
                 out.append({**e, "page": page, "records": [pages[page]], "how": f"scan {page}: indexed p.{e['page']}"})
     return out
@@ -978,6 +1105,15 @@ def page_url(prod, doc):
     q = urllib.parse.urlencode({"p": prod, "u": "alberta_portal", "id": f"GALE|{doc}", "v": "2.1", "it": "r",
                                 "sid": f"bookmark-{prod}"})
     return f"{GALE}/i.do?{q}"
+
+
+def absent(prod, kind=None, docs=None):
+    """{ISO date} of `prod` (its `kind`'s rows, a KINDS key) looked up by the finder in use now with no crossword
+    found: no issue, or none its contents name. For the Prize Crossword (INDA_PRIZE_KIND) that is a Sunday Gale lacks:
+    a text search of 1999-2005 found only dates its contents name too."""
+    head = f"{prod}/{kind}/" if kind else f"{prod}/"
+    return {k[len(head):] for k, e in (load() if docs is None else docs).items()
+            if k.startswith(head) and len(k) == len(head) + 10 and "why" in e and not stale(prod, e)}
 
 
 def load(cache=CACHE):

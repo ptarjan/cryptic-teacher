@@ -63,6 +63,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+import gitio
 import puzzle_paths
 
 ROOT = puzzle_paths.ROOT
@@ -127,10 +128,10 @@ TOOLS_PY = re.compile(r"tools/[^/]+\.py")
 #: the stored pages in place instead of rendering all of them again.
 #: The web/ sources they are built from are listed too: a file name the code
 #: names matches any path that ends in it.
-LINKED_ONLY = {"site.css", "site.js", "landing.js", "og.png",
+LINKED_ONLY = {"site.css", "site.js", "landing.js", "piles.js", "og.png",
                "favicon.svg", "favicon.ico", "apple-touch-icon.png",
                "web/shared.css", "web/site.css", "web/reader.js", "web/analytics.js", "web/appnav.js",
-               "web/landing.js"}
+               "web/landing.js", "web/piles.js"}
 
 
 def _per_page(path):
@@ -139,8 +140,7 @@ def _per_page(path):
 
 
 def _git(*args):
-    return subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True,
-                          check=True).stdout.decode("utf-8", "surrogateescape")
+    return gitio.out(*args, repo=ROOT, text=False).decode("utf-8", "surrogateescape")
 
 
 def reached(texts=None):

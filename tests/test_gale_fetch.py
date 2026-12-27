@@ -446,7 +446,7 @@ assert gf.in_window(kw["limits"], kw["fetched"], clock())[1] == 4
 #     no crossword for, or whose document is got, is left out.
 import dir_cache, gale_inbox, gale_listener
 D = datetime.date
-saved = {k: getattr(gale_inbox, k) for k in ("wanted", "aside_days", "staged_matches", "other_wanted", "misfiled", "sunday_wanted")}
+saved = {k: getattr(gale_inbox, k) for k in ("wanted", "aside_days", "staged_matches", "other_wanted", "misfiled", "sunday_wanted", "prize_wanted")}
 saved_wanted = gale_listener.wanted
 gale_listener.wanted = lambda: []
 dir_cache.load = lambda *a: None
@@ -469,6 +469,7 @@ gale_inbox.aside_days = lambda: {}
 gale_inbox.staged_matches = lambda: {}
 gale_inbox.misfiled = lambda prod="TGRH": []  # it reads the media manifest, absent here
 gale_inbox.sunday_wanted = lambda prod: []  # tested below
+gale_inbox.prize_wanted = lambda: []
 gale_inbox.other_wanted = lambda prod: {"TGRH": [D(2000, 1, 4), D(2000, 1, 3)], "FTHA": [D(2010, 1, 4)]}.get(prod, [])
 saved_tld = gf.times_listener_days
 gf.REQUESTS = Path("/nonexistent/requests.txt")  # not the machine's real request list
@@ -480,6 +481,15 @@ gale_inbox.wanted = lambda: [(D(2001, 1, 2), "no-scan")]
 assert gf.plan(set(), 0) == [("TTDA", D(2001, 1, 2), None), ("TGRH", D(2000, 1, 4), None),
                              ("FTHA", D(2010, 1, 4), {"doc": "HS1"})], gf.plan(set(), 0)
 assert ("FTHA", D(2010, 1, 4), {"doc": "HS1"}) not in gf.plan({"HS1"}, 0)
+docs["TTDA/2001-01-02"] = {"why": "no crossword in the issue's contents", "matcher": 1}
+assert [r[0] for r in gf.plan(set(), 0)] == ["TGRH", "FTHA", "TTDA"], "a date asked again after a miss goes last"
+docs["TGRH/2000-01-04"] = {"why": gale_docs.NO_CROSSWORD, "matcher": 1}
+assert [r[0] for r in gf.plan(set(), 0)] == ["TGRH", "FTHA", "TTDA"], "but in its place where such lookups find one"
+del docs["TTDA/2001-01-02"], docs["TGRH/2000-01-04"]
+gale_inbox.prize_wanted = lambda: [D(1997, 3, 9)]
+assert ("INDA", D(1997, 3, 9), None, None, False, "inda-prize") in gf.plan(set(), 0), "the Independent on Sunday's Prize is planned"
+assert gf.fetched_dir("INDA", "inda-prize", D(1997, 3, 9)).endswith("/Independent on Sunday Prize/Fetched")
+gale_inbox.prize_wanted = lambda: []
 # --only drops other products' asked dates, but not one marked urgent with "!".
 gf.REQUESTS = Path(tempfile.mkdtemp()) / "requests.txt"
 gf.REQUESTS.write_text("INDA/1995-01-02 !INDA/1995-01-03\n")
@@ -487,6 +497,7 @@ assert gf.requested_rows() == [("INDA", D(1995, 1, 2)), ("INDA", D(1995, 1, 3))]
 assert gf.urgent_rows() == [("INDA", D(1995, 1, 3))], gf.urgent_rows()
 assert gf.plan(set(), 0, {"TGRH"})[0] == ("INDA", D(1995, 1, 3), None), gf.plan(set(), 0, {"TGRH"})
 assert ("INDA", D(1995, 1, 2), None) not in gf.plan(set(), 0, {"TGRH"})
+assert [r[1] for r in gf.plan(set(), 0)[:2]] == [D(1995, 1, 3), D(1995, 1, 2)], "an urgent date goes before the asked ones"
 gf.REQUESTS = Path("/nonexistent/requests.txt")
 # The Sunday papers' rows are not gated by the Times' backlog: they follow its
 # rows at once, whatever their number.
@@ -653,6 +664,10 @@ assert ("FTHA", D(2003, 5, 26), docs["FTHA/2003-05-26"]) not in gf.plan({"HS2"},
 _old = {"TGRH/1970-06-27": {"why": gale_docs.NO_CROSSWORD, "matcher": gale_docs.MATCHER["TGRH"]}}
 assert gf.want("TGRH", D(1970, 6, 27), _old, set()) == []
 assert gf.want("TGRH", D(1970, 6, 27), _old, set(), guess=True) == [("TGRH", D(1970, 6, 27), None)]
+# A miss whose pages were never previewed is asked again, once; a Telegraph weekday's goes by the page guess.
+_miss = {"why": gale_docs.NO_CROSSWORD, "guessed": True, "matcher": gale_docs.MATCHER["STHA"]}
+assert gf.want("STHA", D(1964, 7, 5), {"STHA/1964-07-05": _miss}, set()) == [("STHA", D(1964, 7, 5), None)]
+assert gf.want("STHA", D(1964, 7, 5), {"STHA/1964-07-05": {**_miss, "previewed": [30]}}, set()) == []
 # --solutions narrows them to one product or period.
 assert [r[:2] for r in gf.solution_rows(set(), docs, {"TGRH"})] == [("TGRH", D(1970, 6, 20))]
 assert [r[:2] for r in gf.solution_rows(set(), docs, None, (2003, 2003))] == [("FTHA", D(2003, 5, 26))]
@@ -686,6 +701,10 @@ assert gf.requested_days(req) == []
 req.write_text("1981-06-20 bad 1930-04-18\n1981-06-20\n")
 assert gf.requested_days(req) == [D(1981, 6, 20), D(1930, 4, 18)], gf.requested_days(req)
 req.write_text("1981-06-20 INDA/1995-01-01 NOPE/1995-01-08 INDA/bad 1930-04-18\n")
+kinds = req.with_name("kinds.txt")
+kinds.write_text("!INDA/inda-prize/1997-03-09 INDA/nothing/1997-03-09 !TTDA/listener/1994-11-26")
+assert gf.requested_rows(kinds) == gf.urgent_rows(kinds) == [("INDA", D(1997, 3, 9), "inda-prize"),
+                                                             ("TTDA", D(1994, 11, 26), "listener")], gf.requested_rows(kinds)
 assert gf.requested_rows(req) == [("TTDA", D(1981, 6, 20)), ("INDA", D(1995, 1, 1)), ("TTDA", D(1930, 4, 18))], gf.requested_rows(req)
 assert gf.requested_days(req) == [D(1981, 6, 20), D(1930, 4, 18)]
 hold = req.parent / "holds.txt"
@@ -718,6 +737,13 @@ got_pages.clear()
 assert gf.grid_page("STHA", sun, {**first, "others": [{**first["others"][0], "records": ["R56"], "page": 56}]},
                     Pages(), lambda e: got_pages.append(e["records"][0]) or "none", log=lambda *a: None) is None
 assert got_pages.count("R56") == 1, got_pages
+# A guessed Telegraph page: every candidate's own page first, then only the even pages round each.
+got_pages.clear()
+guess = {"doc": "G1", "title": "Crossword", "page": 16, "records": ["R16"], "how": "page guess",
+         "others": [{"doc": "G2", "title": "Crossword", "page": 20, "records": ["R20"], "how": "page guess"}]}
+assert gf.grid_page("TGRH", D(1937, 3, 6), guess, Pages(), lambda e: got_pages.append(e["records"][0]) or "none",
+                    log=lambda *a: None) is None
+assert got_pages == ["R20", "R14", "R18", "R22"], got_pages
 gf.lattice_in = real_lattice
 
 # 13. have_docs: a document fetched with no grid found by an older matcher is

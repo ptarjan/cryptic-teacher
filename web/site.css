@@ -28,20 +28,31 @@
 .chart.strip { margin: 6px 0 8px; max-width: 420px; }
 .chart.strip text { font-size: 10px; }
 .chart .median { stroke: var(--fg); stroke-width: 2; }
-/* /progress/: one colour per phase, for its bars, lines and table key. */
-.ph-known { color: #8a8478; }
-.ph-filed { color: #a3541b; }
-.ph-solved { color: #14608a; }
+/* /progress/: one colour per kind of work left (coverage_plans.KINDS), for its bars and dots, then the chart's two
+   lines (hinted, filed). */
+.ph-hints { color: #2b6cc4; }
+.ph-answers { color: #d9701c; }
+.ph-read { color: #d1a514; }
+.ph-download { color: #27a6b8; }
+.ph-page { color: #cc4f86; }
+.ph-badread { color: #7d55b0; }
+.ph-number { color: #8a8478; }
+.ph-grid { color: #7b4b2a; }
+.ph-new { color: #333333; }
 .ph-hinted { color: #2f7d52; }
-.ph-queued { color: #a8841a; }
-.ph-reread { color: #7a5aa6; }
+.ph-filed { color: #a3541b; }
 @media (prefers-color-scheme: dark) {
-  .ph-known { color: #9c968a; }
-  .ph-filed { color: #e39055; }
-  .ph-solved { color: #6cb6e0; }
+  .ph-hints { color: #5f9df0; }
+  .ph-answers { color: #f4923f; }
+  .ph-read { color: #ebcb52; }
+  .ph-download { color: #6ad8e4; }
+  .ph-page { color: #f283b1; }
+  .ph-badread { color: #b394dc; }
+  .ph-number { color: #aaa497; }
+  .ph-grid { color: #b07c55; }
+  .ph-new { color: #e6e6e6; }
   .ph-hinted { color: #6fc48f; }
-  .ph-queued { color: #e0c060; }
-  .ph-reread { color: #b394dc; }
+  .ph-filed { color: #e39055; }
 }
 .chart rect[class^="ph-"] { fill: currentColor; }
 .chart .track { fill: var(--line); opacity: .6; }
@@ -76,6 +87,21 @@
   .hbars .hgrid { grid-template-columns: minmax(0, 1fr) max-content; gap: 0 10px; }
   .hbars .hl { grid-column: 1 / -1; margin-top: 8px; }
 }
+/* /progress/ by paper: each row opens to its piles. Every column but the bar's is a fixed width, so the bars
+   line up; the marker is drawn here because a grid summary loses the browser's own. */
+.papers summary { display: grid; grid-template-columns: .8em 11.5rem minmax(0, 1fr) 6rem; gap: 6px 10px; align-items: center; padding: 6px 0; cursor: pointer; list-style: none; }
+.papers summary::-webkit-details-marker { display: none; }
+.papers summary::before { content: "\25B8"; color: var(--muted); }
+.papers details[open] > summary::before { content: "\25BE"; }
+.papers .piles { list-style: none; margin: 2px 0 14px; padding: 0 0 0 10px; border-left: 2px solid var(--line); font-size: .85rem; }
+.papers .piles li { margin: 6px 0; padding-left: 1.1em; text-indent: -1.1em; }
+.papers .piles .more { display: block; color: var(--muted); text-indent: 0; }
+@media (max-width: 520px) {
+  .papers summary { grid-template-columns: .8em minmax(0, 1fr) 5.5em; gap: 0 8px; }
+  .papers summary::before { grid-column: 1; grid-row: 1; }
+  .papers .hl { grid-column: 2 / -1; margin-top: 0; }
+  .papers .hbar { grid-column: 2; }
+}
 .takeaway { font-weight: 600; margin: 0 0 18px; }
 .chart .line { fill: none; stroke: currentColor; stroke-width: 2.2; }
 .chart text.key { fill: currentColor; font-weight: 700; }
@@ -84,6 +110,20 @@
 @media (max-width: 520px) {
   .progress-table { font-size: .78rem; width: 100%; }
   .progress-table th, .progress-table td { padding: 3px 4px; }
+}
+.left-table { width: 100%; border-collapse: collapse; }
+.left-table td { vertical-align: top; }
+.left-table .n, .left-table .by { white-space: nowrap; }
+.left-table .n { text-align: right; font-variant-numeric: tabular-nums; }
+.left-table .total { font-weight: 700; }
+@media (max-width: 520px) {
+  /* A kind a block: name, count and date on one line, what is being done under them. */
+  .left-table, .left-table tbody { display: block; }
+  .left-table tr { display: grid; grid-template-columns: minmax(0, 1fr) 4.5em 6.5em; padding: 5px 0; border-bottom: 1px solid var(--line); }
+  .left-table th, .left-table td { border: 0; }
+  .left-table td.what { grid-column: 1 / -1; grid-row: 2; color: var(--muted); padding-left: 1.4em; }
+  .left-table th.what, .left-table .total td.what { display: none; }
+  .left-table .by { text-align: right; }
 }
 .key-dot { display: inline-block; width: .7em; height: .7em; border-radius: 50%;
   background: currentColor; margin-right: .4em; }

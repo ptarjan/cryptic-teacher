@@ -57,7 +57,7 @@ with tempfile.TemporaryDirectory() as t:
         return subprocess.CompletedProcess(argv, 0, "", "")
 
     ts.removable = lambda tree: None  # every tree is clean and idle
-    ts.subprocess.run = fake_run
+    subprocess.run = fake_run
     logs = []
     names = ["daily_unit-1", "daily_unit-2"]
 
@@ -86,6 +86,6 @@ with tempfile.TemporaryDirectory() as t:
     ts.shutil.disk_usage = disk(450, 206)
     check("force sweeps despite room", ts.sweep(main, root, names, log=logs.append, force=True), names)
 
-ts.shutil.disk_usage, ts.removable, ts.subprocess.run = real_usage, real_removable, real_run
+ts.shutil.disk_usage, ts.removable, subprocess.run = real_usage, real_removable, real_run
 print("TREE SWEEP PASSED" if not fails else f"{len(fails)} check(s) failed")
 sys.exit(1 if fails else 0)

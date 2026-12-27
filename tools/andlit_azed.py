@@ -55,6 +55,7 @@ import downloads
 import media_manifest
 import fetch_fifteensquared as fsq
 import file_blog_puzzles
+import filing
 import ft_pdf_puzzles as fpp
 import pdf_matrix
 import listener_puzzles as lp
@@ -62,8 +63,11 @@ import clue_text
 import dashes
 import quotes
 import reconstruct_grid as rg
+import series as series_meta
+from groups import entry_id
+from normalise_linked_enumerations import resolve_groups
 from fetch_puzzle import (
-    correct_source_answers,
+    printed_count_wrong,
     http_fetch,
     puzzle_path,
     read_puzzle_file,
@@ -92,6 +96,9 @@ HELD = CACHE / "held.json"
 CAUSES = {
     "not-text": "the Guardian's copy is an image or missing, not text",
     "other-puzzle": "the copy is of another Azed",
+    "copy-of-another": "the copy prints another held puzzle's clues",
+    "form": "a special whose diagram or clue list is of a form this reader does not build",
+    "no-clue-list": "a special whose copy prints no Across and Down clue list",
     "grid-unread": "no lattice of ruled lines read off the page",
     "numbers-differ": "the grid's numbering differs from the numbers printed in it",
     "clues-differ": "the clue list does not clue the grid's lights",
@@ -241,8 +248,9 @@ def read_html(text):
     grid = trim_edges(grid)
     lines = {"across": [], "down": []}
     for way, block in re.findall(r"<B>(Across|Down)</b>(.*?)</table>", text, re.DOTALL | re.IGNORECASE):
-        for num, clue in re.findall(r"<B>(\d+)</B>.*?<TD[^>]*>(.*?)</TD>", block, re.DOTALL | re.IGNORECASE):
-            lines[way.lower()].append(f"{num} {clean(clue)}")
+        for star, num, clue in re.findall(r"<B>(\*?)\s*(\d+)</B>.*?<TD[^>]*>(.*?)</TD>", block,
+                                          re.DOTALL | re.IGNORECASE):
+            lines[way.lower()].append(f"{star}{num} {clean(clue)}")
     return {"number": number, "preamble": preamble, "grid": grid or None,
             "printed": printed, "lines": lines}
 
@@ -390,6 +398,11 @@ def lattice(segs):
     return best and best[1:]
 
 
+#: Cells narrower than this (points) are the previous puzzle's solution box, set
+#: at about 9pt; the puzzle's own are 16pt and up.
+SOLUTION_PITCH = 12
+
+
 def read_bars(segs):
     """(grid rows, xs, ys) of the largest ruled grid, or None. A bar is a line
     on a lattice line at least twice the lattice's thickness, covering the
@@ -398,6 +411,8 @@ def read_bars(segs):
     if not found:
         return None
     xs, ys, thin = found
+    if (xs[-1] - xs[0]) / (len(xs) - 1) < SOLUTION_PITCH:
+        return None     # only the previous solution's small grid was found (2323)
     ys_down = sorted(ys, reverse=True)
     cols, rows = len(xs) - 1, len(ys) - 1
     pitch = (xs[-1] - xs[0]) / cols
@@ -418,11 +433,44 @@ def read_bars(segs):
     return grid, xs, ys_down
 
 
+def own_size(runs, size):
+    """A test for a run of the clue list under a heading whose clues are set
+    in a size of their own (1763: Across in 9pt, Down in 8pt)."""
+    lists = []
+    for _p, hx, hy, _s, heading in runs:
+        if not clue_text.exact_heading(heading):
+            continue
+        below = collections.Counter()
+        for _q, x, y, s, t in runs:
+            if -10 < x - hx < 150 and 0 < hy - y < 60:
+                below[round(s, 1)] += len(t.strip())
+        if below and 0.6 <= abs((own := below.most_common(1)[0][0]) - size) < 2.6:
+            lists.append((hx, hy, own))
+    # Below its heading, or anywhere in a later column the list runs on into.
+    return lambda r: any((-10 < r[1] - hx < 150 and r[2] < hy or r[1] - hx >= 150) and abs(r[3] - own) < 0.6
+                         for hx, hy, own in lists)
+
+
+def lone_opening(run, near, size):
+    """One whole clue set a point off among the others (2408's 1 across):
+    number, words and count, a line above or below a clue-sized one."""
+    _p, x, y, s, t = run
+    return abs(s - size) < 1.6 and bool(re.match(r"\s*\*?\s*\d{1,2}\s+\S", t) and ENUM_END.search(t)) \
+        and any(abs(c[1] - x) < 8 and 0 < abs(c[2] - y) < 14 for c in near)
+
+
 def column_lines(runs, size, skip):
     """The page's lines of clue-sized type in reading order: columns left to
     right, each top to bottom. A column starts where a line's left edge sits
     60pt or more right of the last column's. `skip` drops runs by position."""
-    runs = [r for r in runs if (abs(r[3] - size) < 0.6 or clue_text.exact_heading(r[4]))
+    near = [r for r in runs if abs(r[3] - size) < 0.6]
+    under = own_size(runs, size)
+    # A clue's number can be set a point larger than its words (2434's "2 "),
+    # hard against them on their line.
+    runs = [r for r in runs if (abs(r[3] - size) < 0.6 or clue_text.exact_heading(r[4])
+                                or re.fullmatch(r"\*?\s*\d{1,2}\s*", r[4]) and abs(r[3] - size) < 1.6
+                                and any(abs(c[2] - r[2]) < 1.5 and 0 < c[1] - r[1] < 20 for c in near)
+                                or under(r) or lone_opening(r, near, size))
             and not skip(r[1], r[2])]
     starts = []
     for x in sorted(r[1] for r in runs):
@@ -431,6 +479,11 @@ def column_lines(runs, size, skip):
         else:
             starts[-1].append(x)
     edges = [s[0] for s in starts]
+    # A clue's italic words can fill the gutter, so two columns read as one
+    # (2091): a column also starts at a clue heading, its numbers hung left.
+    for x in sorted(r[1] for r in runs if clue_text.exact_heading(r[4])):
+        if all(not -30 < x - e < 60 for e in edges):
+            edges = sorted([*edges, x - 8])
     cols = collections.defaultdict(lambda: collections.defaultdict(list))
     for _p, x, y, _s, t in runs:
         c = max(i for i, e in enumerate(edges) if e <= x + 0.1)
@@ -439,7 +492,10 @@ def column_lines(runs, size, skip):
     for c in sorted(cols):
         merged = []
         for y in sorted(cols[c], reverse=True):
-            if merged and merged[-1][0] - y <= 1.5:
+            # A heading is a line of its own, whatever is set level with it
+            # (2091's "DOWN" beside the end of 34 across).
+            if merged and merged[-1][0] - y <= 1.5 \
+                    and not any(clue_text.exact_heading(t) for _x, t in [*merged[-1][1], *cols[c][y]]):
                 merged[-1][1].extend(cols[c][y])
             else:
                 merged.append((y, list(cols[c][y])))
@@ -691,20 +747,25 @@ def pdf_preamble(runs, lines, size, xs, ys):
 
 
 def split_numbers(printed, starts):
-    """{cell: number}. Two cell numbers side by side can come out of the
-    text as one string ("89" on 8's cell where 9 starts the next), or as the
-    digits split across the two cells ("91" and "0" for 9 and 10): such strings
-    are taken as the grid's numbers when the grid's own numbering reads so and
-    the next cell holds no number of its own."""
+    """{cell: number}. Cell numbers side by side can come out of the text as
+    one string ("89" on 8's cell where 9 starts the next, "345" across three),
+    or as the digits split across two cells ("91" and "0" for 9 and 10): such
+    strings are taken as the grid's numbers when the grid's own numbering reads
+    so and the cells run into hold no number of their own."""
     out = {}
     for (y, x), t in sorted(printed.items()):
         if (y, x) in out:
             continue
+        run, joined, nxt = [], "", x
+        while (y, nxt) in starts and len(joined) < len(t) and (nxt == x or (y, nxt) not in printed):
+            run.append((y, nxt))
+            joined += str(starts[(y, nxt)])
+            nxt += 1
         a, b = starts.get((y, x)), starts.get((y, x + 1))
-        nxt = printed.get((y, x + 1))
-        if a is not None and b is not None and t == f"{a}{b}" and nxt is None:
-            out[(y, x)], out[(y, x + 1)] = a, b
-        elif a is not None and b is not None and nxt is not None and t + nxt == f"{a}{b}":
+        after = printed.get((y, x + 1))
+        if len(run) > 1 and joined == t:
+            out.update({cell: starts[cell] for cell in run})
+        elif a is not None and b is not None and after is not None and t + after == f"{a}{b}":
             out[(y, x)], out[(y, x + 1)] = a, b
         else:
             out[(y, x)] = int(t)
@@ -729,20 +790,35 @@ def sections(lines):
 
 #: A "*" before a clue's number marks the clue ("*6 Haircut", the competition word): it is kept
 #: on the text (opened).
-CLUE_START = re.compile(r"^(\*?)(\d{1,2})\s*(?![\d,.;])(\S.*)$")
+CLUE_START = re.compile(r"^(?:(\*)\s*)?(\d{1,2})(?![\d,.;])\s*(?![\d,;])(\S.*)$")
 #: A count read glued to the clue's last word, its bracket unclosed:
 #: "centrepiece(10,3words". Stays here: it needs the count the page's readers voted.
 GLUED_COUNT = re.compile(r"\s*\((\d+),\s*(\d)\s*words?\)?\s*$")
 ENUM_END = re.compile(r"\(([^()]*\d[^()]*)\)\s*$")
+#: A PDF text layer is exact, so "6)" is a lost "(" ; a scan's "12)" may be 12 or 2, which clue_text.mend_count refuses.
+LOST_BRACKET = re.compile(r"\s(\d{1,2}(?:[,\-]\s?\d{1,2})*(?:,\s*(?:\d|two|three)\s+words)?)\)\s*$")
 #: A clue that opens with a figure ("18 50% of academic institutions ..."): CLUE_START
 #: refuses a digit after the number, so it is taken only for the light the grid expects next.
-NUMBERED_CLUE = re.compile(r"^(\*?)(\d{1,2})\s+(\d\S*(?:\s.*)?)$")
+NUMBERED_CLUE = re.compile(r"^(?:(\*)\s*)?(\d{1,2})\s+(\d\S*(?:\s.*)?)$")
+
+
+#: A clue shared with a linked light ("25, 1 Across Dog going berserk (9)"): it
+#: opens the first number's clue, the other light printing "See 25".
+LINKED_CLUE = re.compile(r"^(?:(\*)\s*)?(\d{1,2}), \d{1,2} (?:[Aa]cross|[Dd]own)\s+(\S.*)$")
 
 
 def opened(line):
     """(number, clue text) of a line that opens a clue, the number's "*" moved onto the text; else None."""
-    m = CLUE_START.match(line) or NUMBERED_CLUE.match(line)
-    return (int(m.group(2)), m.group(1) + m.group(3)) if m else None
+    m = CLUE_START.match(line) or NUMBERED_CLUE.match(line) or LINKED_CLUE.match(line)
+    return (int(m.group(2)), (m.group(1) or "") + m.group(3)) if m else None
+
+
+def bracketed(text):
+    """`text` with a closing count's lost "(" put back ("You can't that! 6)",
+    "(left out) 12, 2 words)"): a ")" at its end that no "(" opened."""
+    if text.count(")") > text.count("("):
+        return LOST_BRACKET.sub(r" (\1)", text)
+    return text
 
 
 def clue_list(lines, wanted):
@@ -756,7 +832,10 @@ def clue_list(lines, wanted):
     for way in ("across", "down"):
         expect = sorted(n for n, d in wanted if d == way)
         current, orphans = None, []
-        for line in lines.get(way, []):
+        for i, line in enumerate(lines.get(way, [])):
+            # The section's first line, its "1" set as a capital I (2119).
+            if not i and expect[:1] == [1] and line.startswith("I "):
+                line = "1" + line[1:]
             m = opened(line)
             if m and expect and m[0] == expect[0]:
                 current = (expect.pop(0), way)
@@ -767,6 +846,8 @@ def clue_list(lines, wanted):
             elif current and not ENUM_END.search(out[current]):
                 gap = "" if out[current].endswith("-") and not out[current].endswith(" -") else " "
                 out[current] = f"{out[current]}{gap}{line}"
+            if current:
+                out[current] = bracketed(out[current])
             if current and ENUM_END.search(out[current]) and not expect:
                 current = None
         if len(expect) == 1 and len(orphans) == 1 and (expect[0], way) not in out:
@@ -792,6 +873,8 @@ def clue_sequence(lines, way, wanted):
         elif clues and not ENUM_END.search(clues[-1][1]):
             gap = "" if clues[-1][1].endswith("-") and not clues[-1][1].endswith(" -") else " "
             clues[-1][1] = f"{clues[-1][1]}{gap}{line}"
+        if clues:
+            clues[-1][1] = bracketed(clues[-1][1])
     if len(clues) != len(wanted) or not all(ENUM_END.search(t) for _n, t in clues):
         return {}
     if sum(n != wanted[i] for i, (n, _t) in enumerate(clues)) > 2:
@@ -836,20 +919,31 @@ def review_clues(clues, lights):
 LOOSE_WORDS = re.compile(r"\(\s*(\d{1,2})\s*,\s*\d\s+words?\s+or\s+\d\s*\)\s*$")
 
 
-#: A PDF text layer is exact, so "6)" is a lost "(" ; a scan's "12)" may be 12 or 2, which clue_text.mend_count refuses.
-LOST_BRACKET = re.compile(r"\s(\d{1,2}(?:[,\-]\s?\d{1,2})*)\)\s*$")
 #: "(11, 3 words, apostrophe)": Azed's own print notation.
 APOSTROPHE_COUNT = re.compile(r"\((\d{1,2}),\s*(?:(\d)\s*words?,\s*)?apostrophe\)\s*$")
 
 
+#: What follows a count on its line when the next box's heading or the footer ran into it.
+AFTER_COUNT = re.compile(r"(\)\s*)(?:;?\s*AZED\s+(?:No\.?\s*)?[\d,]+\s+Solution\b.*|The Chambers Dictionary\b.*)$")
+
+
+def whole_count(text):
+    """`text` with the closing count's own print slips mended: a doubled or
+    lost ")", a "." for the "," before the words, a count of words with no
+    number ("(10, words)" keeps its text; only the total is read)."""
+    text = AFTER_COUNT.sub(r"\1", text).rstrip()
+    text = re.sub(r"(\(\d{1,2}(?:[,\-]\d{1,2})*\))\)+$", r"\1", text)
+    text = re.sub(r"(\(\d{1,2}(?:[,\-]\d{1,2})*)$", r"\1)", text)
+    return re.sub(r"\((\d{1,2})\.\s*(\d words?\))$", r"(\1, \2", text)
+
+
 def entry_of(key, text, answers):
     """A clue record as tools/azed_puzzles.py's parser writes one."""
-    text = LOOSE_WORDS.sub(r"(\1)", text)
+    text = LOOSE_WORDS.sub(r"(\1)", whole_count(text))
     text = re.sub(r"(?i)\bapos-\s?trophe\)\s*$", "apostrophe)", text)     # the line broke "apos-trophe"
-    # A count whose "(" the PDF's text lost: "You can’t —— that! 6)".
-    if not ENUM_END.search(text):
-        text = LOST_BRACKET.sub(r" (\1)", text)
+    text = bracketed(text)
     apos = APOSTROPHE_COUNT.search(text)
+    noted = re.search(r"\((\d{1,2}),\s*(?:\d\s*)?(?:words?|abbrev\w*-?\w*)(?:,\s*abbrev\w*-?\w*)?\)\s*$", text)
     m = azed_puzzles.FIGURE_WORDS.search(text)
     if apos and not apos.group(2):
         enum = apos.group(1)    # "(5, apostrophe)": the count, its words not printed
@@ -864,7 +958,8 @@ def entry_of(key, text, answers):
         e = ENUM_END.search(text)
         enum = re.sub(r"\s", "", e.group(1)) if e else None
         if e and not re.fullmatch(r"\d+(?:[,\-]\d+)*", enum):
-            enum = None
+            # "(10, words)", "(5, 2 words, abbrevia-tion)": the total is the count.
+            enum = noted.group(1) if noted else None
     return {"number": key[0], "direction": key[1], "answer": answers.get(key),
             "clue": text, "enumeration": enum}
 
@@ -876,7 +971,7 @@ def blog_records():
     path = azed_puzzles.CACHE / "parsed.jsonl"
     if not path.exists():
         return {}
-    recs = [json.loads(line) for line in path.open(encoding="utf-8")]
+    recs = [json.loads(line) for line in downloads.read_text(path).split("\n") if line]
     claims = collections.Counter(r["number"] for r in recs)
     return {r["number"]: r for r in recs if claims[r["number"]] == 1}
 
@@ -900,7 +995,7 @@ def page_image(path):
     """The copy's page as a PIL image: a scanned PDF's largest image, or the
     copy itself when the router served an image. None when it has neither."""
     from PIL import Image, UnidentifiedImageError
-    data = path.read_bytes()
+    data = downloads.read_bytes(path)
     if data[:4] != b"%PDF":
         try:
             return Image.open(io.BytesIO(data)).convert("RGB")
@@ -925,11 +1020,11 @@ def read_scan(path, number, ocr=True):
     not `ocr`. "clues" maps each light to its voted
     text, "" where the readings do not agree; "printed" is the grid's own
     numbering only when every number read agrees with it."""
-    data = path.read_bytes()
+    data = downloads.read_bytes(path)
     sha = hashlib.sha256(data).hexdigest()
     store = SCAN_STORE / f"{number}.json"
     if store.exists():
-        got = json.loads(store.read_text())
+        got = json.loads(downloads.read_text(store))
         if got["sha"] == sha and got["version"] == SCAN_VERSION:
             return scan_copy(got)
     if not ocr:
@@ -1071,7 +1166,7 @@ def scan_copy(got):
 def read(path, number=None, scans=True):
     """The copy dict of a cached copy. A scan not read before is read only
     when `scans` (else "scan" is returned, for the caller to hold)."""
-    data = path.read_bytes()
+    data = downloads.read_bytes(path)
     if path.suffix == ".html":
         return read_html(data.decode("utf-8", "replace"))
     if path.suffix == ".pdf":
@@ -1104,7 +1199,7 @@ def post_answers(post, entries, lights):
     if len(fits) < len(lights):
         raw = fsq.POSTS / f"{post['post_id'].removeprefix('fifteensquared-')}.json"
         if raw.exists():
-            rendered = json.loads(raw.read_text(encoding="utf-8"))["content"]["rendered"]
+            rendered = json.loads(downloads.read_text(raw))["content"]["rendered"]
             clues = [{"lights": [(e["number"], e["direction"])], "enumeration": e["enumeration"],
                       "clue": e["clue"]} for e in entries if e["enumeration"]]
             for key, word in fpp.blog_answers(rendered, clues).items():
@@ -1140,6 +1235,59 @@ def fill_from_crossings(grid, entries):
     return out
 
 
+#: andlit's names for the specials whose diagram or clue list does not number
+#: a clue to each light.
+FORMS = re.compile(r"(?i)\b(?:carte blanche|jigsaw|eightsome reels|right (?:and|&) left|mixed foursomes"
+                   r"|christmas carol|overlaps)\b")
+#: A clue numbering several lights together ("1, 7, 10 I must ..."); a copy
+#: with this many is a form clueing its lights in sets.
+JOINT_CLUE = re.compile(r"^\*?\d{1,2}, \d{1,2}(?:, \d{1,2})? \D")
+JOINT_CLUES = 5
+#: A numbering this many cells off is another diagram, not a misread number.
+ANOTHER_DIAGRAM = 5
+
+
+def unbuildable(kind, copy, read):
+    """"form" or "no-clue-list" when a copy whose numbering or clue list does
+    not fit its grid is a special this reader does not build, else None.
+    `read`: how many of the grid's lights have a clue."""
+    if not special(kind, copy):
+        return None
+    lines = copy.get("lines") or {}
+    if FORMS.search(kind) or not kind \
+            or sum(bool(JOINT_CLUE.match(t)) for way in lines.values() for t in way) >= JOINT_CLUES \
+            or ("lines" in copy and not copy["printed"] and not read):
+        return "form"
+    if lines and not any(lines.values()):
+        return "no-clue-list"
+    return None
+
+
+def uncounted(number, entries, lights, is_special):
+    """The entries whose count does not count their light: not their own, not
+    their linked group's, and no fetch_puzzle.PRINTED_COUNT_WRONG row."""
+    pid = series_meta.puzzle_id(SERIES, number)
+    sized = [dict(e, length=len(lights[(e["number"], e["direction"])])) for e in entries]
+    try:
+        groups = resolve_groups(sized)
+    except SystemExit:
+        groups = {}
+    by_id = {entry_id(e): e for e in sized}
+    bad = []
+    for e in sized:
+        enum, group = e["enumeration"], groups.get(entry_id(e))
+        if printed_count_wrong(pid, entry_id(e), file_blog_puzzles.filed_count(e["clue"], enum)):
+            continue
+        if enum is None:
+            if not (group and group[0] != entry_id(e)) \
+                    and not (is_special and not re.search(r"[\d)]\s*$", e["clue"])):
+                bad.append(e)
+        elif not is_special and (total := clue_text.count_total(enum)) and total != e["length"] \
+                and not (group and total == sum(by_id[g]["length"] for g in group)):
+            bad.append(e)
+    return bad
+
+
 def assemble(number, copy, url, date, post, kind=""):
     """(puzzle, None) or (None, CAUSES key, detail)."""
     if copy is None:
@@ -1156,14 +1304,18 @@ def assemble(number, copy, url, date, post, kind=""):
     # clue list instead: each light's number in order and its count against the
     # light's length (the enumeration check below).
     if printed != starts and (copy["printed"] or "lines" not in copy):
-        return None, "numbers-differ", f"{len(set(printed.items()) ^ set(starts.items()))} cells"
+        off = len(set(printed.items()) ^ set(starts.items()))
+        read = len(set(clue_list(copy["lines"], set(lights))) & set(lights)) if "lines" in copy else 0
+        form = unbuildable(kind, copy, read) if off >= ANOTHER_DIAGRAM else None
+        return None, form or "numbers-differ", f"{off} cells"
     if "clues" in copy and not copy["clues"]:
         return None, "scan-no-clues", ""
     clues = copy["clues"] if "clues" in copy else clue_list(copy["lines"], set(lights))
     if blank := sorted(k for k in lights if k in clues and not clues[k]):
         return None, "ocr-blank", f"{len(blank)} clues, e.g. {blank[:3]}"
     if set(clues) != set(lights):
-        return None, "clues-differ", f"unread {sorted(set(lights) - set(clues))[:3]}"
+        why = unbuildable(kind, copy, len(set(clues) & set(lights)))
+        return None, why or "clues-differ", f"unread {sorted(set(lights) - set(clues))[:3]}"
     # Only the clues are mandatory (grid and answers are derived): a special
     # files like any puzzle, its preamble carried, its post's answers written
     # only where every crossing agrees and unsolved otherwise (a Playfair's
@@ -1193,11 +1345,9 @@ def assemble(number, copy, url, date, post, kind=""):
     # A special's count may be the full answer's, not its entry's (Letters
     # Latent, Give & Take), or belong to the light the clue really clues
     # (Wrong Number): the preamble says so, and it is not held for it.
-    for e in entries:
-        if e["enumeration"] is None and not (is_special and not re.search(r"[\d)]\s*$", e["clue"])) \
-                or not is_special and e["enumeration"] and int(re.sub(r"\D.*", "", e["enumeration"]) or 0) and \
-                clue_text.count_total(e["enumeration"]) != len(lights[(e["number"], e["direction"])]):
-            return None, "enumeration", f"{e['number']} {e['direction']}"
+    if bad := uncounted(number, entries, lights, is_special):
+        e = bad[0]
+        return None, "enumeration", f"{e['number']} {e['direction']}"
     rec = {"post_id": post["post_id"] if post else f"andlit-{number}",
            "link": post["link"] if post else url, "date": post["date"] if post else None,
            "series": azed_puzzles.CATEGORY, "number": number, "setter": azed_puzzles.SETTER,
@@ -1205,7 +1355,9 @@ def assemble(number, copy, url, date, post, kind=""):
     row = {"grid": grid, "number": number, "how": "andlit"}
     puzzle, why = file_blog_puzzles.build(rec, row, SERIES, date, azed_puzzles.SETTER,
                                           loose_counts=is_special)
-    if why and is_special and post:
+    # A post whose answers do not cross (2360's LIME, the definition's word,
+    # for TEIL) is left out whole: the backfill solves the puzzle.
+    if why and post and (is_special or "disagree" in why):
         post = None
         rec = dict(rec, post_id=f"andlit-{number}", link=url, date=None,
                    entries=[dict(e, answer=None) for e in entries])
@@ -1253,16 +1405,15 @@ def file(write=True, numbers=None, log=print, scan_seconds=None, clock=time.mono
             why[n] = cause
             log(f"  No {n}: {CAUSES[cause]}{': ' + detail if detail else ''}")
             continue
-        if write:
-            try:
-                if puzzle["solutions"].get("origin") != "unsolved":
-                    correct_source_answers(puzzle["id"], puzzle["entries"])
-                write_puzzle_file(puzzle_path(SERIES, n), puzzle, generator=GENERATOR)
-            except ValueError as e:     # puzzle_integrity's write check
-                held["refused-on-write"] += 1
-                why[n] = "refused-on-write"
-                log(f"  No {n}: refused on write: {str(e)[:160]}")
-                continue
+        # No `held`: the write itself refuses a copy (fetch_puzzle.check_not_copy), as "refused-on-write".
+        if refused := filing.place(puzzle, puzzle_path(SERIES, n), GENERATOR, write=write,
+                                   correct=puzzle["solutions"].get("origin") != "unsolved"):
+            cause = "copy-of-another" if any(f[0] == "NEARDUP" for f in getattr(refused, "flags", ())) \
+                else "refused-on-write"
+            held[cause] += 1
+            why[n] = cause
+            log(f"  No {n}: refused on write: {str(refused)[:160]}")
+            continue
         filed.append(puzzle["id"])
     if held["scan-unread"] and ocr:
         backlog_left()

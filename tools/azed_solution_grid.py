@@ -23,6 +23,7 @@ import sys
 
 import andlit_azed as aa
 import apply_solution
+import downloads
 import provenance
 from fetch_puzzle import puzzle_path, read_puzzle_file, write_puzzle_file
 from groups import entry_id
@@ -142,7 +143,7 @@ def find_copy(number, cols, rows):
         path = aa.cached(number + lag)
         if path is None or path.suffix != ".pdf":
             continue
-        got, said = solution_letters(path.read_bytes(), number, cols, rows)
+        got, said = solution_letters(downloads.read_bytes(path), number, cols, rows)
         if got:
             return got, number + lag, ""
         if not said.startswith("the page does not"):

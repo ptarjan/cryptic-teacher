@@ -67,9 +67,11 @@ ASTERISKED = re.compile(r"(?:The following )?clues? " + SHOULD + r" be asteriske
 
 ITALIC_WORD = r"(?:in italics|italicised|italicized)"
 ITALIC = re.compile(r"[^.]*\b" + ITALIC_WORD + r"\b[^.]*(?:\.|$)", re.I)
-#: A sentence whose number counts the italicised clues ("lacking from each of the first 12 italicised
-#: clues", Genius 219) is the setter's instruction, no correction to the clue that number names.
-ITALIC_COUNT = re.compile(r"\b\d+\s+(?:italicised|italicized)\s+clues\b|\b\d+\s+clues\s+in\s+italics\b", re.I)
+#: A sentence naming clues as a set ("the first 12 italicised clues", Genius 219; "clued in italics"
+#: and "the other italicized clues", Azed 2376) is the setter's instruction, no correction to the clue
+#: a number in it names.
+ITALIC_COUNT = re.compile(r"\b(?:italicised|italicized)\s+clues\b|\b\d+\s+clues\s+in\s+italics\b"
+                          r"|\bclued in italics\b", re.I)
 
 # A dated note in front: "Note added 7 November 2018:", "15/9/2021", "April 20 2023".
 DATE = (r"(?:\w+day )?(?:\d{1,2}\s*[A-Z][a-z]+(?: \d{4})?|[A-Z][a-z]+ \d{1,2}(?: \d{4})?"

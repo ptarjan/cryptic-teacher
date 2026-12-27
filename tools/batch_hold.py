@@ -31,6 +31,15 @@ The percentage is a limit on usage, so from it on the burn's cloud lane sends no
 runs is this machine's alone. It stands in burn.limit.json beside the batch hold and ends by itself at that time.
 To keep runs off this machine by the hour of the day: small_footprint_hours (tools/footprint.py).
 tools/prereset_plan.py widths() reads it at every checkpoint, so a running burn obeys it.
+
+The free days are for a stretch when the owner wants the week's usage spent and will press resets:
+
+    python3 tools/batch_hold.py free-days "2027-01-03 17:00"    # until then no night guard while he is up
+    python3 tools/batch_hold.py free-days off                   # end early
+
+Only on his own word. Until then the burn keeps nothing back for the coming night before his bedtime; from
+bedtime to his waking the guard (tools/prereset_plan.py night_guard) holds as ever. It stands in free_days beside the
+batch hold (one epoch second) and ends by itself.
 """
 import datetime
 import json
@@ -54,6 +63,18 @@ def held():
 
 def usage_path():
     return path().with_name("usage.hold")
+
+
+def free_days_path():
+    return path().with_name("free_days")
+
+
+def free_days(now):
+    """Whether the owner's free days are on at `now`. A file that does not parse turns nothing on."""
+    try:
+        return now < float(free_days_path().read_text())
+    except (OSError, ValueError):
+        return False
 
 
 def limit_path():
@@ -113,6 +134,14 @@ if __name__ == "__main__":
             sys.exit(f"{end:%F %H:%M %Z} has passed")
         usage_path().write_text(f"{int(end.timestamp())}\n")
         print(f"usage hold until {end:%F %H:%M %Z}")
+    elif sys.argv[1:] == ["free-days", "off"]:
+        free_days_path().unlink(missing_ok=True)
+    elif len(sys.argv) == 3 and sys.argv[1] == "free-days":
+        end = datetime.datetime.fromisoformat(sys.argv[2]).replace(tzinfo=OWNER_TZ)
+        if end.timestamp() <= time.time():
+            sys.exit(f"{end:%F %H:%M %Z} has passed")
+        free_days_path().write_text(f"{int(end.timestamp())}\n")
+        print(f"free days until {end:%F %H:%M %Z}")
     elif sys.argv[1:] == ["limit", "off"]:
         limit_path().unlink(missing_ok=True)
     elif len(sys.argv) == 5 and sys.argv[1] == "limit":

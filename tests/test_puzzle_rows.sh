@@ -25,7 +25,7 @@ git init -q --bare "$tmp/origin.git"
 git clone -q "$tmp/origin.git" "$tmp/r" 2>/dev/null
 R="$tmp/r"
 mkdir -p "$R/tools/data" "$R/puzzles/x/2017" "$R/hooks"
-cp "$here"/{puzzle_rows.py,durable.sh,unstage_unparsable.sh,commit_puzzles.sh,drop_clues_only_twin.py,push_puzzle_commit.sh,same_history.sh,clobber_guard.py,commit_subject.py,renamed_ids.py,gitlog_cache.py,json_merge.py,sharded_table.py,legacy_table.py} "$R/tools/"
+cp "$here"/{puzzle_rows.py,durable.sh,unstage_unparsable.sh,commit_puzzles.sh,drop_clues_only_twin.py,push_puzzle_commit.sh,same_history.sh,clobber_guard.py,commit_subject.py,renamed_ids.py,gitlog_cache.py,gitio.py,json_merge.py,sharded_table.py,legacy_table.py} "$R/tools/"
 # SOURCE_LIGHT_WRONG, as fetch_puzzle.py spells it.
 printf 'SOURCE_LIGHT_WRONG = {\n    ("x-9", "1-across"): (\n        {}, {}, ""),\n}\n' >"$R/tools/fetch_puzzle.py"
 printf '#!/bin/sh\nexec python3 tools/puzzle_rows.py --check-staged\n' >"$R/hooks/pre-commit"
@@ -48,7 +48,7 @@ echo '{"README": "x"}' >tools/data/renamed_ids.json
 git add -A && git commit -qm start && git push -q origin master 2>/dev/null
 
 # retire, without git.
-cp tools/data/source_clue_wrong/x-00.json "$tmp/scw"
+cp tools/data/source_clue_wrong/x-00.json "$tmp/scw" || exit 1
 python3 tools/puzzle_rows.py retire x-1 >/dev/null
 check "a drop discards its rows and no other" '["x-2/3-down", "x-3/5-across"]' \
   "$(python3 -c 'import json; print(json.dumps(list(json.load(open("tools/data/source_clue_wrong/x-00.json")))))')"

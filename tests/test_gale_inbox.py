@@ -267,6 +267,13 @@ _sd = g.lay_out_fetched(D(2008, 6, 1), "IO0700000003", _pdf.getvalue(),
                         {"doc": "IO0700000003", "title": "Beelzebub Prize Crossword No 954", "page": 30}, cache, prod="INDA")
 check("and an Independent on Sunday page too", cache / "GaleIndependentSunday2008UKEnglish" / "2008-06-01", _sd)
 shutil.rmtree(_sd.parent)
+_pz = lambda: D(2008, 6, 1) in g.prize_wanted(today=D(2020, 1, 1))
+check("its Prize Crossword is wanted still", True, _pz())
+_sd = g.lay_out_fetched(D(2008, 6, 1), "IO0700000004", _pdf.getvalue(), {"doc": "IO0700000004", "title": "The Prize Crossword",
+                        "page": 64, "kind": "inda-prize"}, cache, prod="INDA")
+check("and lands under an item of its own", cache / "GaleIndependentSundayPrize2008UKEnglish" / "2008-06-01", _sd)
+check("then wanted no more", False, _pz())
+shutil.rmtree(_sd.parent)
 g.archive_coverage.corpus = _corpus
 
 # Not on Gale: no issue, or no crossword listed and the page saved for the
@@ -364,23 +371,23 @@ with g.locked():
     g.sync(out=buf)
 check("a sync while another holds the lock skips at once, not waits", "another sync holds the lock; this one skips\n",
       buf.getvalue())
-# A tick publishes the progress page only after a download (or RENDER_EVERY).
+# A tick publishes the progress page every RENDER_EVERY, a download or not.
 import time as _time
 real = (g.next_up, g.wanted, g.last_render, g.kick, g.LOCK, g.checklist, g.publish, g.CHECKLIST, g.FETCHED,
         g.publish_mephisto)
 g.publish_mephisto = lambda **k: False
 g.next_up, g.wanted = (lambda *a: []), (lambda: {})
-g.last_render, g.kick = (lambda: _time.time() + 10**9), (lambda *a: None)
+g.last_render, g.kick = (lambda: _time.time() - 60), (lambda *a: None)
 g.LOCK = Path(sys.argv[1]) / "sync2.lock"
 pages_made, pushed = [], []
 g.checklist, g.publish = (lambda: pages_made.append(1) or ""), (lambda *a, **k: pushed.append(1))
 g.CHECKLIST, g.FETCHED = Path(sys.argv[1]) / "tick" / "Checklist.html", Path(sys.argv[1]) / "tick_fetched.json"
-g.sync(out=io.StringIO())
-check("a tick with no download since the last page publishes none", ([], []), (pages_made, pushed))
-g.last_render = lambda: 0
 g.FETCHED.write_text("{}")
 g.sync(out=io.StringIO())
-check("a tick after a download (or RENDER_EVERY) publishes the progress page", ([1], [1]), (pages_made, pushed))
+check("a tick within RENDER_EVERY of the last page renders none, a download or not", ([], []), (pages_made, pushed))
+g.last_render = lambda: 0
+g.sync(out=io.StringIO())
+check("a tick RENDER_EVERY after the last page publishes the progress page", ([1], [1]), (pages_made, pushed))
 (g.next_up, g.wanted, g.last_render, g.kick, g.LOCK, g.checklist, g.publish, g.CHECKLIST, g.FETCHED,
  g.publish_mephisto) = real
 # With no media host configured the page is written through the mounted folder

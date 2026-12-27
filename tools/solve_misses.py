@@ -29,6 +29,7 @@ import shutil
 import time
 from pathlib import Path
 from fetch_puzzle import read_puzzle_view, resolve_puzzle
+import gitio
 from groups import entry_id
 from json_merge import dump_lines
 from solve_packet import crossing_map, label
@@ -37,7 +38,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 MISSES = ROOT / "tools" / "data" / "blind_misses.json"
 DIAGNOSED = ROOT / "tools" / "data" / "diagnosed_misses.json"
-LOGS = Path(os.environ.get("CT_MAIN_CHECKOUT") or ROOT) / ".solve_logs"
+LOGS = gitio.live_checkout(ROOT) / ".solve_logs"
 VERDICTS = ("fixed", "nothing-generalises", "unfinished")
 LOG_DAYS = 45
 

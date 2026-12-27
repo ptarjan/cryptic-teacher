@@ -864,7 +864,7 @@ existing annotation:
     file.
   - `site.js`, which every page loads: `web/reader.js`, `web/analytics.js` and
     `web/appnav.js` in that order.
-  - `landing.js`, `qr.js`, `inflate.js`.
+  - `landing.js`, `piles.js`, `qr.js`, `inflate.js`.
 - **The deploy** also removes the comments from `index.html`
   (`tools/stamp_assets.py --publish`).
 - **Retired names:** the builder also writes what a cached page still asks for:

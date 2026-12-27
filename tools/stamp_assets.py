@@ -39,7 +39,7 @@ SITE = "https://cryptic.paultarjan.com/"
 # The generated pages write these as absolute URLs and index.html as relative
 # ones; both forms are stamped, so the same file is one cache entry either way.
 ASSETS = ["app.css", "site.css", "app.js",
-          "site.js", "landing.js", "abbreviations.js", "qr.js", "quotes.js", "idx.js", "sync/merge.js",
+          "site.js", "landing.js", "piles.js", "abbreviations.js", "qr.js", "quotes.js", "idx.js", "sync/merge.js",
           "sync/events.js",
           "og.png", "favicon.svg", "favicon.ico", "apple-touch-icon.png"]
 
@@ -61,7 +61,7 @@ def _build_app():
 # The gitignored assets a pure function of tracked files builds, so stamping a
 # checkout that has never built one builds it instead of stopping: a fresh
 # worktree has no abbreviations.js.
-WEB_BUILT = {"app.css", "site.css", "app.js", "site.js", "landing.js", "qr.js"}   # tools/web_build.js
+WEB_BUILT = {"app.css", "site.css", "app.js", "site.js", "landing.js", "piles.js", "qr.js"}   # tools/web_build.js
 BUILDERS = {"abbreviations.js": _build_abbreviations, **dict.fromkeys(WEB_BUILT, _build_app)}
 #: Built again even when on disk: a copy left from before an edit to web/
 #: would be stamped, and waited for, as the current one.

@@ -338,6 +338,34 @@ check('a page with /Rotate reads the same',
 check('an image-only PDF is a scan, not not-text',
       'scan (40, 40)', line('scan-routed'))
 
+import andlit_azed
+
+check("a count's print slips are read, the text's extra words kept",
+      "['6', '8', '10', '5', '7']",
+      str([andlit_azed.entry_of((1, "across"), t, {})["enumeration"] for t in (
+          "Look out! (6", "Jelly? (8))", "Sea fish (10, words)", "Stone struck (5); AZED 2,166 Solution & notes",
+          "Not very (7. 2 words)")]))
+check("a number marked apart, or followed by an ellipsis, opens its clue",
+      "[(32, '*Things (7)'), (33, '... Such as this? (7)')]",
+      str([andlit_azed.opened(t) for t in ("* 32 Things (7)", "33 ... Such as this? (7)")]))
+
+plain = {"preamble": "", "printed": {(0, 0): 1}, "lines": {"across": [], "down": []}}
+sets = dict(plain, preamble="Each clue is three.",
+            lines={"across": ["1, 7, 10 Beware a stinker"] * 5, "down": []})
+check("a special this reader cannot build is told apart from a fault it can mend",
+      "['form', 'no-clue-list', 'form', None, 'form', None, None]",
+      str([andlit_azed.unbuildable(*a) for a in (
+          # andlit leaves its newest kinds blank: instructions make those a special, none does not.
+          ("‘Right & Left’", plain, 7), ("‘Playfair’", plain, 0), ("", dict(plain, preamble="Clues are in alphabetical order."), 0), ("", plain, 0),
+          ("‘Idle Thoughts’", sets, 0), ("Plain", plain, 18),("‘Playfair’", dict(plain, lines={"across": ["1 A clue"], "down": []}), 1))]))
+
+check("cell numbers glued across three cells are split",
+      "{(0, 0): 3, (0, 1): 4, (0, 2): 5}",
+      str(andlit_azed.split_numbers({(0, 0): "345"}, {(0, 0): 3, (0, 1): 4, (0, 2): 5})))
+
+check("a clue shared with a linked light opens the first number's",
+      "(25, 'Dog going berserk (9)')", str(andlit_azed.opened("25, 1 Across Dog going berserk (9)")))
+
 if len(fails) == 0:
     print("all passed")
 else:

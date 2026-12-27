@@ -19,8 +19,8 @@ click) and publishes it to the Mac (publish).
     python3 tools/gale_inbox.py checklist [--out FILE]
     python3 tools/gale_inbox.py shrink            # lay out smaller every staged leaf over MAX_PAGE_PIXELS
 
-Every minute (the cryptic-gale-inbox plugin) a sync re-renders the progress
-page when tools/gale_fetch.py logged a download, or RENDER_EVERY.
+Every minute (the cryptic-gale-inbox plugin) a sync starts the full pass when
+a fresh edition waits; it re-renders the progress page every RENDER_EVERY.
 """
 import argparse
 import collections
@@ -28,6 +28,7 @@ import contextlib
 import copy
 import datetime
 import errno
+import functools
 import hashlib
 import html
 import io
@@ -68,8 +69,9 @@ CHECKLIST = HOME / CHECKLIST_NAME
 
 
 LOCK = HOME / "sync.lock"
-#: A tick re-renders the progress page when tools/gale_fetch.py logged a
-#: download, else this often, so a puzzle the full pass filed leaves it.
+#: How often a tick re-renders the progress page. PUBLISH_EVERY lets no newer
+#: copy out sooner, and a render reads every wanted date and, after a filer
+#: replaced filed.jsonl, the whole ledger.
 RENDER_EVERY = 3600
 #: An edition laid out this recently and unread is one the full pass's queue
 #: reads first (edition_queue.fresh); a tick that finds one while no pass
@@ -493,6 +495,15 @@ def layout_there(data):
     return layout_pages(data)
 
 
+@functools.lru_cache(maxsize=1)
+def layout(data):
+    """layout_pages(data), run on the desktop when it answers. The last page's is kept: the fetcher looks for its
+    lattice (gale_fetch.lattice_in), then lays the same page out."""
+    import ocr_remote
+    got = ocr_remote.call("gale_layout", data=data)
+    return got if got is not None else layout_pages(data)
+
+
 def lay_out_fetched(day, doc, data, entry, cache=CACHE, prod="TTDA", staging=None):
     """Lay out the page PDF `data` tools/gale_fetch.py downloaded for `day`
     (Gale document `doc` of product `prod`, gale_docs cache `entry`) as that
@@ -507,9 +518,15 @@ def lay_out_fetched(day, doc, data, entry, cache=CACHE, prod="TTDA", staging=Non
     to take, instead of in `cache`: the PDF inside the folder, manifest.json
     (every other file's name, size and sha256) written last, no edition
     record. A folder already there is never changed: this page's is then
-    <date>~<doc>."""
+    <date>~<doc>.
+
+    A page laid out in the fetchers' own CACHE is kept for the gaming PC's disk too (page_push.stage), from the
+    bytes in hand."""
     import tempfile
-    item = ITEM if prod == "TTDA" else other_of(prod, day).item
+
+    import page_push
+    prize = entry.get("kind") == gale_docs.INDA_PRIZE_KIND
+    item = ITEM if prod == "TTDA" else (PRIZE if prize else other_of(prod, day)).item
     url = DOC_URL.format(doc) if prod == "TTDA" else gale_docs.PERMALINK.format(doc=doc, prod=prod)
     d = Path(staging or cache) / item.format(day.year) / day.isoformat()
     if staging and d.exists():
@@ -519,47 +536,45 @@ def lay_out_fetched(day, doc, data, entry, cache=CACHE, prod="TTDA", staging=Non
                 break
             d = d.with_name(f"{day.isoformat()}~{doc}~{k}")
     name = f"GALE_{doc}.pdf"
-    import ocr_remote
-    got = ocr_remote.call("gale_layout", data=data)
-    laid, jpegs = got if got is not None else layout_pages(data)
+    laid, jpegs = layout(data)
     d.parent.mkdir(parents=True, exist_ok=True)
     # Beside the edition, not at the cache's top: a file keeps the access entries of the folder it was made in.
     work = Path(tempfile.mkdtemp(prefix=".gale_fetch-", dir=d.parent))
     tmp = work / day.isoformat()
     tmp.mkdir()
-    leaves, grid, at = [], False, 0
+    leaves, grid, at, files = [], False, 0, {}
     for p in laid["pages"]:
         grid |= p["found"]
         leaf = len(leaves)
-        (tmp / f"leaf_{leaf:04d}.jpg").write_bytes(jpegs[at:at + p["bytes"]])
+        files[f"leaf_{leaf:04d}.jpg"] = jpegs[at:at + p["bytes"]]
         at += p["bytes"]
         leaves.append({"leaf": leaf, "width": p["width"], "height": p["height"], "file": name})
     m = {"file": name, "date": day.isoformat(), "how": FETCHED_HOW, "docId": doc,
          "cited": (entry.get("title") or "").strip().rstrip(". ") or None, "page": entry.get("page"), "grid": grid,
          "lattice": any(p.get("lattice") for p in laid["pages"]), "how_page": entry.get("how"),
          "prod": prod, "matcher": gale_docs.MATCHER[prod]}
-    (tmp / "pages.json").write_text(json.dumps({
+    files[f"sources-{hashlib.sha256(data).hexdigest()[:16]}.json"] = json.dumps([m], indent=1).encode()
+    files["pages.json"] = json.dumps({
         "item": item.format(day.year), "edition": day.isoformat(), "date": day.isoformat(), "leaves": len(leaves),
-        "crossword_pages": leaves, "url": url}, indent=1))
-    (tmp / f"sources-{hashlib.sha256(data).hexdigest()[:16]}.json").write_text(json.dumps([m], indent=1))
+        "crossword_pages": leaves, "url": url}, indent=1).encode()
+    for n, body in files.items():
+        (tmp / n).write_bytes(body)
     if staging:
         (tmp / name).write_bytes(data)
-        files = [{"name": f.name, "size": f.stat().st_size, "sha256": hashlib.sha256(f.read_bytes()).hexdigest()}
+        named = [{"name": f.name, "size": f.stat().st_size, "sha256": hashlib.sha256(f.read_bytes()).hexdigest()}
                  for f in sorted(tmp.iterdir())]
-        (tmp / "manifest.json").write_text(json.dumps({"files": files}, indent=1))
+        (tmp / "manifest.json").write_text(json.dumps({"files": named}, indent=1))
         tmp.rename(d)
         work.rmdir()
         return d
-    if d.exists():
-        merge_edition(d, tmp, m)
+    if d.exists() or not move_dir(tmp, d):  # or an edition appeared meanwhile: this page joins it
+        files = merge_edition(d, tmp, m, files)
         shutil.rmtree(work)
-        return d
-    if not move_dir(tmp, d):  # an edition appeared meanwhile: this page joins it
-        merge_edition(d, tmp, m)
-        shutil.rmtree(work)
-        return d
-    work.rmdir()
-    note_edition(d, [m])
+    else:
+        work.rmdir()
+        note_edition(d, [m])
+    if files and cache == CACHE:
+        page_push.stage(d.parent.name, d.name, files)
     return d
 
 
@@ -600,21 +615,23 @@ def copy_in(src, dst):
     os.replace(part, dst)
 
 
-def merge_edition(d, tmp, m):
+def merge_edition(d, tmp, m, files):
     """Add the page laid out in `tmp` (its source `m`) to the edition `d` already on disk, which is never
     replaced or emptied: its leaves, its pages.json entries and its source files stay, the new leaves are
     numbered after them. A page whose document `d` already holds is left out. Each file is written whole
-    (a temp name, then a rename), pages.json last."""
+    (a temp name, then a rename), pages.json last. `files` is what `tmp` holds, {name: bytes}: returned under the
+    names it now has in `d`, or {} when left out."""
     have = json.loads((d / "pages.json").read_text()) if (d / "pages.json").exists() else {}
     held = {s.get("docId") for f in d.glob("sources-*.json") for s in json.loads(f.read_text())}
     if m["docId"] in held:
-        return
+        return {}
     start = max([int(p.stem.split("_")[1]) for p in d.glob("leaf_*.jpg")] + [-1]) + 1
-    new = json.loads((tmp / "pages.json").read_text())
-    leaves = []
+    new = json.loads(files["pages.json"])
+    leaves, now = [], {}
     for leaf in new["crossword_pages"]:
         at = start + len(leaves)
         copy_in(tmp / f"leaf_{leaf['leaf']:04d}.jpg", d / f"leaf_{at:04d}.jpg")
+        now[f"leaf_{at:04d}.jpg"] = files[f"leaf_{leaf['leaf']:04d}.jpg"]
         leaves.append({**leaf, "leaf": at})
     src = next(tmp.glob("sources-*.json"))
     # Never over a source file already there (two documents may hash alike): another name, then the move.
@@ -623,9 +640,11 @@ def merge_edition(d, tmp, m):
         name = f"{name[:-len('.json')]}-{m['docId']}.json"
     copy_in(src, d / name)
     merged = {**new, **have, "leaves": start + len(leaves), "crossword_pages": [*have.get("crossword_pages", []), *leaves]}
-    (d / ".pages.json.part").write_text(json.dumps(merged, indent=1))
+    now[name], now["pages.json"] = files[src.name], json.dumps(merged, indent=1).encode()
+    (d / ".pages.json.part").write_bytes(now["pages.json"])
     os.replace(d / ".pages.json.part", d / "pages.json")
     note_edition(d, [*(editions().get(f"{d.parent.name}/{d.name}", {}).get("sources") or []), m])
+    return now
 
 
 def note_edition(d, sources=None):
@@ -904,7 +923,12 @@ SUNDAYS = {
 }
 
 
-SUNDAY_SERIES = {o.series for o in SUNDAYS.values()}
+#: The Independent on Sunday's Prize Crossword, on another page of the same Sundays than the Beelzebub SUNDAYS
+#: lays out, so under items of its own.
+PRIZE = Other("indysunday", *SUNDAYS["INDA"][1:3], "Independent on Sunday Prize", "GaleIndependentSundayPrize{}UKEnglish")
+
+
+SUNDAY_SERIES = {o.series for o in (*SUNDAYS.values(), PRIZE)}
 
 
 def other_of(prod, day):
@@ -936,14 +960,25 @@ def other_wanted(prod, today=None, laid=None, sundays=False):
     """[date] of each edition of OTHERS[prod] in its Gale years with no
     puzzle filed and none laid out (the EDITIONS manifest), newest first;
     with `sundays`, those of its SUNDAYS paper instead."""
-    other = SUNDAYS[prod] if sundays else OTHERS[prod]
+    until = LAST_PRINTED.get(prod) if sundays else None
+    return unlaid(SUNDAYS[prod] if sundays else OTHERS[prod], today, laid, until)
+
+
+def prize_wanted(today=None, laid=None):
+    """[date] of each Sunday whose Prize Crossword (PRIZE) is neither filed nor laid out, newest first."""
+    return unlaid(PRIZE, today, laid, LAST_PRINTED["INDA"])
+
+
+def unlaid(other, today=None, laid=None, last=None):
+    """[date] of each edition of the Other `other` in its Gale years, to `last` (its last issue, if known), with no
+    puzzle filed and none laid out, newest first."""
     today = today or datetime.datetime.now().astimezone().date()
     filed = archive_coverage.corpus(other.series)[0]
     laid = set(editions()) if laid is None else laid
     out = []
     until = min(today, datetime.date(other.years[-1], 12, 31))
-    if sundays and prod in LAST_PRINTED:
-        until = min(until, LAST_PRINTED[prod])
+    if last:
+        until = min(until, last)
     for d in printed(other, until):
         if d.year not in other.years or d.isoformat() in filed:
             continue
@@ -1201,8 +1236,7 @@ def locked(wait=True):
 
 
 def sync(out=sys.stdout, force=False):
-    """One tick: publish the Times progress page when tools/gale_fetch.py
-    logged a download since the last (or RENDER_EVERY passed); then start
+    """One tick: publish the Times progress page every RENDER_EVERY; then start
     the full pass if none runs to read the editions tools/gale_fetch.py
     laid out (kick). Skipped when another sync is running, or until the
     EDITIONS manifest is built (build-manifest)."""
@@ -1227,8 +1261,7 @@ def sync(out=sys.stdout, force=False):
 def _sync_locked(out, force):
     """sync's work under the lock."""
     publish_mephisto(out=out)
-    if (force or time.time() - last_render() > RENDER_EVERY
-            or (FETCHED.exists() and FETCHED.stat().st_mtime > last_render())):
+    if force or time.time() - last_render() > RENDER_EVERY:
         CHECKLIST.parent.mkdir(parents=True, exist_ok=True)
         CHECKLIST.write_text(checklist())
         if publish(out=out):

@@ -31,6 +31,7 @@ import sys
 import tempfile
 import time
 import urllib.request
+import gitio
 from stamp_assets import digest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -84,8 +85,7 @@ def shipped_head_stamp(head):
     """
     tmp = tempfile.mkdtemp(prefix="deploy-index-")
     try:
-        subprocess.run(["git", "worktree", "add", "-q", "--detach", tmp, head],
-                       cwd=ROOT, check=True, capture_output=True)
+        gitio.run("worktree", "add", "-q", "--detach", tmp, head, cwd=ROOT, check=True)
         # The same steps, in the same order, as .github/workflows/pages.yml:
         # the glossary first, because the stamps hash it.
         for step in (["tools/build_abbreviations.py"],
@@ -103,8 +103,7 @@ def shipped_head_stamp(head):
         with open(os.path.join(tmp, HEAD_LIVE), "rb") as f:
             return head_digest(f.read())
     finally:
-        subprocess.run(["git", "worktree", "remove", "--force", tmp],
-                       cwd=ROOT, capture_output=True)
+        gitio.run("worktree", "remove", "--force", tmp, cwd=ROOT)
 
 
 def fetch_head():
@@ -130,8 +129,7 @@ def fetch():
 
 def _gh(path):
     """gh api <path> parsed, or None if gh cannot answer at all."""
-    out = subprocess.run(["gh", "api", path], capture_output=True, text=True,
-                         timeout=30, cwd=ROOT)
+    out = gitio.gh(["api", path], timeout=30, cwd=ROOT)
     return json.loads(out.stdout) if out.returncode == 0 else None
 
 
@@ -177,12 +175,10 @@ def contains(built, head):
     if git_ancestry.newer_than_by_a_day(ROOT, head, built):
         return False
     for _ in range(2):
-        r = subprocess.run(["git", "merge-base", "--is-ancestor", head, built],
-                           cwd=ROOT, capture_output=True)
+        r = gitio.run("merge-base", "--is-ancestor", head, built, cwd=ROOT)
         if r.returncode in (0, 1):
             return r.returncode == 0
-        subprocess.run(["git", "fetch", "-q", "origin", "master"], cwd=ROOT,
-                       capture_output=True)
+        gitio.run("fetch", "-q", "origin", "master", cwd=ROOT)
     return False
 
 
@@ -239,8 +235,7 @@ def main():
 
     want = want_stamps()
 
-    head = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True,
-                          text=True, cwd=ROOT).stdout.strip()
+    head = gitio.run("rev-parse", "HEAD", cwd=ROOT).stdout.strip()
     try:
         want[HEAD_LIVE] = shipped_head_stamp(head)
     except ColdRowCache:
