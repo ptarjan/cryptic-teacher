@@ -2,7 +2,7 @@
 # The cloud side of a hint batch (tools/cloud_run.sh), run whole in a scratch clone with a stub worker:
 # it refuses to run at home; it pushes each run's result to claude/burn-<batch> and nothing to master; the
 # result is one home takes (tools/cloud_burn.py read_result); a refused fill is resumed once; runs cut off by
-# a limit stop the batch; the report commit ends it; a bag is one run, resumed once for what does not validate.
+# a limit stop the batch; a preamble is read and committed in the clone before the first hint, and its reading sent; the report commit ends it; a bag is one run, resumed once for what does not validate.
 #
 #     bash tests/test_cloud_run.sh
 set -uo pipefail
@@ -23,19 +23,26 @@ grep '^ANNOTATE_PROMPT=' "$REPO/tools/prereset_backfill.sh" >tools/prereset_back
 # times-12's hints fail until a resume has mended them.
 printf 'import os, sys\nif sys.argv[1] == "times-12" and not os.path.exists("tools/ok"): sys.exit("  ERROR: 1A: no")\n' >tools/validate_annotations.py
 # The modules the script asks, the real ones.
-printf 'import sys\nsys.path.insert(0, "%s")\nimport cloud_burn\nsys.exit(cloud_burn.main(sys.argv[1:]))\n' "$REPO/tools" >tools/cloud_burn.py
+printf 'import sys\nsys.path.insert(0, "%s")\nimport cloud_burn\ncloud_burn.REPO = cloud_burn.Path.cwd()\nsys.exit(cloud_burn.main(sys.argv[1:]))\n' "$REPO/tools" >tools/cloud_burn.py
 printf 'import re\nTRANSIENT = re.compile("weekly limit")\n' >tools/failed_inputs.py
 printf 'def session_model(sid, pid): return "claude-opus-5-6"\n' >tools/apply_annotations.py
 echo 'print("tools/data/other.json")' >tools/own_rows.py
 printf 'import sys\nopen(sys.argv[2], "w").write(" ".join(sys.argv[3:]) + " | " + " ".join(open("applies").read().split()))\n' >tools/second_look.py
 : >applies
 mkdir tools/data; echo '{}' >tools/data/other.json
+mkdir -p puzzles/times/2000
+for n in 21 22 23 24; do echo '{"preamble": "Read me"}' >"puzzles/times/2000/times-$n.json"; done
 # The worker: times-2 is refused once and mended; times-4 onward meet the limit.
 cat >tools/puzzle_worker.sh <<'EOF'
 worker_runs() { mkdir -p "$PWD/runs"; echo "$PWD/runs"; }
 worker_sid() { cut -d' ' -f1 "$1"; }
 worker_annotate() {   # id log sidfile task note fill
   echo "01234567-89ab-cdef-0123-456789abcdef solve" >"$3"
+  # A hint run finds the reading committed, and what it writes over it is not what is sent.
+  case "$1" in times-2[1-3])
+    echo "$1 $(git show "HEAD:puzzles/times/2000/$1.json" | grep -c preambleGrants)" >>"$PWD/began"
+    echo '{"preamble": "Read me", "preambleGrants": ["mine"]}' >"puzzles/times/2000/$1.json" ;;
+  esac
   case "$1" in times-[4-9]*) echo "You've hit your weekly limit" >"$2"; return 1 ;; esac
   echo "ran $1${5:+ again: $5}" >"$2"
   if [ -n "${6:-}" ]; then echo "{\"fill\": \"$1${5:+ mended}\"}" >"$6"; echo '{}' >"tools/_ann_$1.json"; return; fi
@@ -43,6 +50,18 @@ worker_annotate() {   # id log sidfile task note fill
   local m
   for m in $(cat "${3%.sid}.bag" 2>/dev/null || echo "$1"); do echo "mended: ${5:+yes}" >"tools/_ann_$m.json"; done
   [ -z "${5:-}" ] || : >tools/ok
+}
+# A model's reading of the preambles of times-21 and times-23, committed as the real one is; times-22's cannot be had.
+index_unlock() { :; }
+worker_read_preambles() {
+  local id
+  for id in "$@"; do
+    case "$id" in
+      times-2[13]) echo '{"preamble": "Read me", "preambleGrants": [{"words": "Read me"}]}' >"puzzles/times/2000/$id.json"
+        git add -A "puzzles/times/2000/$id.json"; worker_commit "Read the preamble of $id" "puzzles/times/2000/$id.json" || return 1 ;;
+      times-22) echo "read_preamble: times-22: refused twice" >&2; return 1 ;;
+    esac
+  done
 }
 # What reads a preamble with a model at home, once a puzzle held as its clues alone has its grid.
 worker_read_filed() { echo "$1" >>readings; return 0; }
@@ -103,5 +122,19 @@ check "its puzzles' hints come under its first, with no fill" "results/times-11/
   "$(git ls-tree -r --name-only refs/y | grep -E 'ann|fill' | xargs)"
 check "a bag's second looks are asked about together" "times-11 times-12" "$(git show refs/y:results/times-11/asked | cut -d'|' -f1 | xargs)"
 check "as they are after the mend" 'mended: yes' "$(git show refs/y:results/times-11/ann/times-12.json)"
+
+# --- preambles nobody has read ---
+tools/cloud_run.sh start b-read cw-3 opus medium times-21 times-22 hint:times-23,times-24 >/dev/null
+out=$(tools/cloud_run.sh wait b-read)
+check "a job whose preamble could not be read is not run, and says so" "1 0" \
+  "$(grep -c '^times-22 is left for home, its preamble could not be read: read_preamble: times-22: refused twice' <<<"$out") $(grep -c times-22 began)"
+check "the others begin on a committed reading" "times-21 1 times-23 1" "$(xargs <began)"
+git fetch -q origin '+refs/heads/claude/burn-b-read:refs/z'
+check "each reading goes with its result, and the job not run has none" "results/times-21/grants/times-21.json results/times-23/grants/times-23.json" \
+  "$(git ls-tree -r --name-only refs/z | grep -E 'grants|times-22' | xargs)"
+check "as it was read, not as the hint run left it" '[{"words": "Read me"}]' "$(git show refs/z:results/times-21/grants/times-21.json)"
+check "the base is the commit home knows, not the clone's own" "$master $master" \
+  "$(git show refs/z:results/times-21/base) $(git show refs/z:results/times-23/base)"
+check "the reading's commit is pushed nowhere" "$master 1" "$(git ls-remote origin refs/heads/master | cut -f1) $(git log -n 5 --format=%s | grep -c '^Read the preamble of times-21$')"
 
 [ "$fails" -eq 0 ] && echo "all passed" || { echo "$fails failed"; exit 1; }
