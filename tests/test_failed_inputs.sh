@@ -108,6 +108,14 @@ check "and the stale record is dropped" "$(ledger summary)" \
   "skipped as failed on unchanged inputs: 0"
 check "from the file too" "$(python3 -c "import json; print(json.load(open('$FAILED_INPUTS_FILE'))['annotate'])")" "{}"
 
+echo "a tree without the puzzle (a sparse checkout) drops nothing"
+record_annotate_failure ct-1 "no hints" >/dev/null
+mv "$FAILED_INPUTS_PUZZLES" "$sand/away"; mkdir "$FAILED_INPUTS_PUZZLES"
+ledger summary >/dev/null
+check "the record is still there" "$(python3 -c "import json; print(sorted(json.load(open('$FAILED_INPUTS_FILE'))['annotate']))")" "['ct-1']"
+rmdir "$FAILED_INPUTS_PUZZLES"; mv "$sand/away" "$FAILED_INPUTS_PUZZLES"
+ledger clear annotate ct-1 >/dev/null
+
 echo "a wall-clock kill is recorded against the puzzle"
 # Clearing on a commit and recording a clean run that wrote nothing are
 # tools/puzzle_worker.sh's, driven in tests/test_discard_alert.sh.

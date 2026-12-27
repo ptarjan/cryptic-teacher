@@ -720,7 +720,9 @@ def cmd_summary(args):
     for kind in KINDS:
         held = skipped(data, kind)
         for i, rec in list(data[kind].items()):
-            if not rec.get("hold") and rec["puzzle"] != input_hash(i):
+            # A puzzle this tree cannot read has not changed: a sparse checkout lacks them all,
+            # and pruning on that emptied the live ledger's annotate rows (12-27).
+            if not rec.get("hold") and puzzle_inputs(i) is not None and rec["puzzle"] != input_hash(i):
                 del data[kind][i]
                 stale = True
         total += len(held)
