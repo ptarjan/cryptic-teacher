@@ -29,10 +29,12 @@ def read(root=None):
 
 
 def add(book_id, original_id, root=None):
-    """Record that held `book_id` is `original_id`'s puzzle."""
+    """Record that held `book_id` is `original_id`'s puzzle. A book's row stands
+    once written: a later refusal naming another number is that page's number
+    misread, and would undo a hand correction of one."""
     from json_merge import dump_lines
     rows = read(root)
-    if rows.get(book_id) == original_id:
+    if book_id in rows:
         return
     rows[book_id] = original_id
     p = path(root)

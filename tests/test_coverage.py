@@ -295,6 +295,24 @@ for n in (2000, 2001, 100012):
     (sroot / "puzzles" / "toughie" / "2021" / f"toughie-{n}.json").write_text("{}")
 saved_root, cov.ROOT = cov.ROOT, sroot
 assert cov.held_numbers("toughie") == {2000, 2001}
+# A newspaper puzzle whose book copy we hold (book_twins) is held: by number, and in a
+# date-keyed ledger on the print date its number falls on. A pair whose book file is gone is not.
+(sroot / "puzzles" / "book" / "1").mkdir(parents=True)
+for n in (1001, 1002):
+    (sroot / "puzzles" / "book" / "1" / f"book-{n}.json").write_text("{}")
+(sroot / "tools" / "data").mkdir(parents=True)
+(sroot / "tools" / "data" / "book_twins.json").write_text(
+    json.dumps({"book-1001": "toughie-2003", "book-1002": "times-12", "book-1003": "toughie-2004"}))
+cov._twin_ids.cache_clear()
+assert cov.held_numbers("toughie") == {2000, 2001, 2003}
+led = cov.Ledger("times", "print dates")
+led.filed = {"2000-01-03", "2000-01-08"}
+led.exists = led.filed | {f"2000-01-0{d}" for d in (4, 5, 6, 7)}
+cov.claim_twins(led, "times", {10: "2000-01-03", 15: "2000-01-08"}, D(2000, 1, 8))
+assert led.filed == {"2000-01-03", "2000-01-05", "2000-01-08"}, led.filed
+import book_twins
+book_twins.add("book-1001", "toughie-2009", root=sroot)
+assert book_twins.read(sroot)["book-1001"] == "toughie-2003", "a written row stands"
 cov.ROOT = saved_root
 dated = lambda s, n: {2000: D(2020, 1, 7), 2001: D(2020, 1, 8), 100012: D(2020, 12, 25)}.get(n)
 for fn in (cov.due_number, cov.number_runs):

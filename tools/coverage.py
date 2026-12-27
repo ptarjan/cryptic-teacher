@@ -10,7 +10,8 @@ its fix.
 
 Unit: one puzzle of one series, deduplicated. A daily series that
 tools/archive_coverage.py counts by print date (PRINTED there) is keyed by
-date, every other numbered series by its number, a book by its position.
+date, every other numbered series by its number, a book by its position. A
+newspaper puzzle held as a book's file (tools/data/book_twins.json) is filed.
 Denominators:
 
   printed dailies   every print date back to the first crossword (archive_coverage),
@@ -359,9 +360,10 @@ def jsonl(path):
 
 def held_numbers(series):
     """The numbers of `series` filed in puzzles/ or held clues-only, read off
-    the file names, and, for a series that carries reprints, those filed as
-    the original they reprint (reprinted_ids): one puzzle, filed in both, so a
-    rename out of the series is no loss. Specials (series.is_special) are
+    the file names, those held as a book's puzzle (twin_ids), and, for a series
+    that carries reprints, those filed as the original they reprint
+    (reprinted_ids): one puzzle, filed in both, so a rename out of the series
+    is no loss. Specials (series.is_special) are
     outside the sequence and left out."""
     out = set()
     for p in [*(ROOT / "puzzles" / series).glob(f"*/{series}-*.json"),
@@ -372,12 +374,54 @@ def held_numbers(series):
             pass
     if series_meta.carries_reprints(series):
         out |= {series_meta.parse_id(i)[1] for i in reprinted_ids(series)}
+    out |= {series_meta.parse_id(i)[1] for i in twin_ids(series)}
     return sequence_numbers(series, out)
 
 
 def sequence_numbers(series, numbers):
     """`numbers` of `series` without its specials."""
     return {n for n in numbers if not series_meta.is_special(series, n)}
+
+
+def twin_ids(series):
+    """The ids of `series` whose puzzle we hold as a book file (tools/book_twins.py):
+    the newspaper copy was refused as one, so it is held, not missing."""
+    return {i for i in _twin_ids(ROOT) if series_meta.parse_id(i)[0] == series}
+
+
+@functools.cache
+def _twin_ids(root):
+    """Every newspaper id of book_twins whose book file is held, under its own id
+    or the one it was renamed to. The newspaper id is not followed through
+    renamed_ids: its rows move files, and this id never had one."""
+    import book_twins
+    import renamed_ids
+    held = {p.stem for p in [*(root / "puzzles" / series_meta.BOOK_SERIES).glob("*/*.json"),
+                             *(root / "clues_only" / series_meta.BOOK_SERIES).glob("*.json")]}
+    table = root / "tools" / "data" / "renamed_ids.json"
+    now = renamed_ids.current(renamed_ids.read(table), held) if table.exists() else {}
+    return frozenset(v for book, v in book_twins.read(root).items() if book in held or now.get(book) in held)
+
+
+def claim_twins(led, series, by_number, today):
+    """Count each twin_ids puzzle of a date-keyed ledger filed: its "No <n>" key, else the
+    missing print date its number falls on, counted in print days from the filed puzzle
+    before it (the nearest missing date between its filed neighbours)."""
+    days = list(archive_coverage.printed_dates(series, today))
+    known = sorted((n, d) for n, d in by_number.items() if d in led.filed)
+    for n in sorted({series_meta.parse_id(i)[1] for i in twin_ids(series)} - by_number.keys()):
+        key = f"No {n}"
+        if key not in led.exists:
+            i = bisect.bisect(known, (n,))
+            lo, hi = known[i - 1] if i else None, known[i] if i < len(known) else None
+            free = [d for d in led.exists - led.filed
+                    if not d.startswith("No ") and (not lo or d > lo[1]) and (not hi or d < hi[1])]
+            if not free or not (lo or hi):
+                continue
+            number, day = lo or hi
+            want = bisect.bisect_left(days, day) + n - number
+            key = min(free, key=lambda d: (abs(bisect.bisect_left(days, d) - want), d))
+        led.filed.add(key)
 
 
 def reprinted_ids(series):
@@ -892,6 +936,7 @@ def printed(series, paper, today):
         led.exists.discard(date)
         led.claims.pop(date, None)
     led.exists |= set(undated_numbers(led, by_number, first))
+    claim_twins(led, series, by_number, today)
     return led
 
 
@@ -1220,6 +1265,7 @@ def trove():
     led.filed = ({p.stem for p in (ROOT / "puzzles" / "canberra").glob("*/canberra-*.json")}
                  | reprinted_ids("canberra"))
     led.reprinted = set(reprinted_ids("canberra"))
+    twins = twin_ids("canberra")
     read = set()
     dates = trove_dates()
     zones = file_trove_puzzles.zones_of(TROVE)
@@ -1246,6 +1292,7 @@ def trove():
     for art in unread:
         led.exists.add(trove_key(art, dates))
         led.claim(trove_key(art, dates), "trove", "not-read")
+    led.filed |= twins & led.exists
     if unread:
         led.notes.append(f"{len(unread)} fetched articles are unread; some may prove not to be cryptics")
     return led
