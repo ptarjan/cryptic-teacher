@@ -39,7 +39,7 @@ import sys
 from pathlib import Path
 
 import file_blog_puzzles
-import file_preambles
+import preamble_rows
 import clue_text
 import filing
 import genius_puzzles as gp
@@ -166,9 +166,9 @@ def build(number, read, post):
         puzzle["preamble"] = read["preamble"]
     else:
         puzzle["awaitsPreamble"] = True
-    row = json.loads(file_preambles.DATA.read_text(encoding="utf-8")).get(puzzle["id"])
+    row = json.loads(preamble_rows.DATA.read_text(encoding="utf-8")).get(puzzle["id"])
     if row:
-        puzzle, _changed = file_preambles.apply(puzzle, row)
+        puzzle, _changed = preamble_rows.apply(puzzle, row)
         by = {f"{e['number']}-{e['direction']}": e for e in puzzle["entries"]}
     ops, whole = set(read.get("ops") or ["substitution"]), puzzle_integrity.replaces_word(puzzle)
     for c in read["clues"]:

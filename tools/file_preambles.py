@@ -33,29 +33,10 @@ import json
 import sys
 
 import clues_only
-import preamble_grants
 import puzzle_paths
+from preamble_rows import DATA, apply
 from puzzle_write import write_puzzle_file
 from puzzle_io import read_puzzle_file
-
-DATA = puzzle_paths.ROOT / "tools" / "data" / "preambles.json"
-
-
-def apply(puzzle, row):
-    """`puzzle` with `row`'s preamble, themeClue and preambleGrants on it, and whether it changed."""
-    out = dict(puzzle)
-    for key in ("preamble", "preambleReport", "themeClue", "preambleGrants"):
-        # [] is a preambleGrants too: read, and grants nothing.
-        if row.get(key) or (key == "preambleGrants" and key in row):
-            out[key] = row[key]
-    if row.get("cluesUnplaced"):
-        out["cluesUnplaced"] = True
-    if out.get("preamble"):
-        out.pop("preambleReport", None)
-    if preamble_grants.stated(out) or out.get("themeClue"):
-        out.pop("awaitsPreamble", None)
-    return out, out != puzzle
-
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
