@@ -601,12 +601,28 @@ turnless() {
 check "a re-plan whose turn does not come is put off, the pool topped up meanwhile" \
   "queue=a1 a2 a3 since=0 planned=0 topped=1" "$(turnless 2>/dev/null | grep '^queue=')"
 check "and it waits no more" 0 "$(gone "5000.$$")"
+# A reload asked while the plan waits for that turn ends the wait. No plan was cut: the next is due at once and keeps the
+# time it is owed as the one after a cut plan (12-27: waits used it up, and the plan fell back to its hourly turn).
+turnless_cut() {
+  queue=(a1 a2 a3) at=0
+  : >"$EVENTS"
+  RELOAD_ASKED=1 POOL_HOLD=0 POOL_REPLANNED_US=7 POOL_REPLAN_CUT=$1
+  whole_set_turn() { sleep "6000.$$"; }
+  pool_topup() { :; }
+  cloud_tick() { :; }
+  wide=4 POOL_PLANNED=0 POOL_PLAN_SECS=600 POOL_PLAN_QUEUE_SECS=600 POOL_PLAN_GRACE=1 POOL_PLAN_KEPT=300 POOL_PLAN_POLL=0.1 pool_replan
+  echo "queue=${queue[*]} since=$POOL_REPLANNED_US cut=$POOL_REPLAN_CUT"
+}
+check "a re-plan stopped as it waits for its turn is due again as it was" \
+  "queue=a1 a2 a3 since=0 cut=0 queue=a1 a2 a3 since=0 cut=1" \
+  "$(echo "$(turnless_cut 0 2>/dev/null | grep '^queue=') $(turnless_cut 1 2>/dev/null | grep '^queue=')")"
+check "and it too waits no more" 0 "$(gone "6000.$$")"
 grace() { local f="$tree/no-such-plan"; pool_plan_cut "$1" && echo "$1 cut" || echo "$1 kept"; }
 check "with no order left yet it is given POOL_PLAN_GRACE seconds, and all it needs when no reload is asked" \
   "29 kept 30 cut 500 kept" \
   "$(POOL_HOLD=0 POOL_PLAN_GRACE=30 POOL_REPLAN_CUT=0; RELOAD_ASKED=1; echo "$(grace 29) $(grace 30) $(RELOAD_ASKED=0; grace 500)")"
 check "the plan after one that was cut has its time: only a whole one brings new ids in" "299 kept 300 cut" \
-  "$(POOL_HOLD=0 POOL_PLAN_GRACE=30 POOL_PLAN_KEPT=300 POOL_REPLAN_CUT=1 RELOAD_ASKED=1; echo "$(grace 299) $(grace 300)")"
+  "$(echo 1 >"$tree/no-such-plan.began"; POOL_HOLD=0 POOL_PLAN_GRACE=30 POOL_PLAN_KEPT=300 POOL_REPLAN_CUT=1 RELOAD_ASKED=1; echo "$(grace 299) $(grace 300)")"
 # The changed puzzles are read beside the pool by a process that is no child of it, one at a time: no reload waits for it
 # or stops it.
 changed_read() {

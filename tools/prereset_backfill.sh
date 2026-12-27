@@ -1521,6 +1521,7 @@ POOL_PLAN_POLL="${POOL_PLAN_POLL:-1}"
 # POOL_PLAN_SECS; past it the queue keeps its order and the plan is due again at the next checkpoint. At a start, with
 # no width read and so nothing launched meanwhile, a minute.
 POOL_PLAN_QUEUE_SECS="${POOL_PLAN_QUEUE_SECS:-600}"
+POOL_PLAN_TURN_SECS="${POOL_PLAN_TURN_SECS:-120}"  # how long it waits for the turn before it goes ahead without
 # Seconds since the planner began, or since it was asked while it waits for its turn (f, t0: pool_replan's own).
 pool_plan_age() {
   local from=$t0
@@ -1541,7 +1542,8 @@ pool_replan() {
   : >"$f.new"
   t0=${EPOCHREALTIME/[.,]/}
   (
-    whole_set_turn "the burn's re-plan"
+    # New puzzles stand still for it, so it goes ahead after two minutes, as the start's own reading of the backlog does.
+    whole_set_turn "the burn's re-plan" "$POOL_PLAN_TURN_SECS"
     t0=${EPOCHREALTIME/[.,]/}
     echo "$t0" >"$f.began.tmp" && mv "$f.began.tmp" "$f.began"
     # The planner's soft deadline (tools/budget.py), well inside the kill: a
@@ -1616,8 +1618,10 @@ pool_replan() {
     echo "--- the planner did not end: the order it made first is taken ---"
   fi
   # A plan cut for a reload is due again at the next checkpoint, and that one has the time between two reloads. Cut
-  # twice running, the next waits its turn.
-  if [ "$cut" = 1 ] && [ "$POOL_REPLAN_CUT" = 0 ]; then
+  # twice running, the next waits its turn. One stopped before it had begun is no plan cut: it is due again as it was.
+  if [ "$cut" = 1 ] && [ ! -s "$f.began" ]; then
+    POOL_REPLANNED_US=0
+  elif [ "$cut" = 1 ] && [ "$POOL_REPLAN_CUT" = 0 ]; then
     POOL_REPLANNED_US=0 POOL_REPLAN_CUT=1
   else
     POOL_REPLAN_CUT=0
@@ -1659,12 +1663,13 @@ pool_read_changed() {
 }
 # Whether the re-plan, $1 seconds under way, makes room for a reload that is asked: once it has left an order to take,
 # or after POOL_PLAN_GRACE seconds without one. An order already whole is not cut. Only a whole plan brings new ids in,
-# and on a busy day a reload comes every few minutes: the plan after one that was cut has POOL_PLAN_KEPT seconds first.
+# and on a busy day a reload comes every few minutes: the plan after one that was cut has POOL_PLAN_KEPT seconds first,
+# of its own work: while it still waits for the host's turn there is nothing to keep.
 POOL_PLAN_GRACE="${POOL_PLAN_GRACE:-30}"
 POOL_PLAN_KEPT="${POOL_PLAN_KEPT:-300}"
 pool_plan_cut() {   # f: pool_replan's own
   [ "$RELOAD_ASKED" = 1 ] && [ "$POOL_HOLD" = 0 ] && [ ! -e "$f.done" ] &&
-    { [ "$POOL_REPLAN_CUT" = 0 ] || [ "$1" -ge "$POOL_PLAN_KEPT" ]; } &&
+    { [ "$POOL_REPLAN_CUT" = 0 ] || [ ! -s "$f.began" ] || [ "$1" -ge "$POOL_PLAN_KEPT" ]; } &&
     { [ -s "$f.early" ] || [ "$1" -ge "$POOL_PLAN_GRACE" ]; }
 }
 # The held ids leave the queue in one go when the hold or its release list changes: held ids left
