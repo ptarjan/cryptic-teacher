@@ -352,6 +352,7 @@ def from_jigsaw(meta, clues, preamble, generator, grid=None):
     cell) and "#" (a block), kept on the record; without it the record is of
     a 15x15 whose grid the answers must give."""
     import enumeration
+    import puzzle_schema
     from puzzle_io import has_words
     out, problems = [], []
     for i, (text, count) in enumerate(clues, 1):
@@ -376,7 +377,7 @@ def from_jigsaw(meta, clues, preamble, generator, grid=None):
                    "clues": {"unplaced": out}})
     if grid and len({len(row) for row in grid}) != 1:
         problems.append("the printed grid's rows are not all one length")
-    return record, problems
+    return puzzle_schema.order(record, puzzle_schema.CLUES_ONLY), problems
 
 
 # ----------------------------------------------------------- the derivation
