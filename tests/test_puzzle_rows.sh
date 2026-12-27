@@ -62,7 +62,7 @@ git checkout -q -- tools/data
 printf '{\n "x-2": {\n  "preamble": "p"\n }\n}\n' >tools/data/preambles.json
 mkdir -p tools/data/shape_reannotate
 printf '[\n{"id": "x-2#3d", "reason": "r"}\n]\n' >tools/data/shape_reannotate/x-00.json
-cp "$here"/{shape_queue.py,style_profile.py} tools/ || exit 1
+cp "$here"/{shape_queue.py,style_profile.py,groups.py} tools/ || exit 1
 python3 tools/puzzle_rows.py retire x-2 x-4 >/dev/null
 check "a rename carries its preamble" '["x-4"]' "$(python3 -c 'import json; print(json.dumps(list(json.load(open("tools/data/preambles.json")))))')"
 check "and its queued clue" '{"id": "x-4#3d", "reason": "r"}' "$(grep x- tools/data/shape_reannotate/x-00.json)"
