@@ -20,9 +20,7 @@ import { noteMilestone } from "./stats.js";
 import { fireworksAt } from "./fireworks.js";
 import { refreshAll } from "./open.js";
 
-  // An event says what THIS session did. A grid that opens with letters already
-  // in it was filled on some other day, so the state it arrives in counts as
-  // already reported and only movement from here is sent.
+  // An event says what this session did, so the state a grid arrives in counts as already reported.
   export function sealArrivedProgress() {
     S.eventsSent = new Set();
     let filled = 0, total = 0;
@@ -33,9 +31,7 @@ import { refreshAll } from "./open.js";
     if (S.entries.length && S.entries.every(isEntrySolved)) S.eventsSent.add("done");
   }
 
-  // Halfway is where sampling has turned into solving, which is why it is the
-  // one grid-fill mark worth a beacon. Driven from refreshAll because letters
-  // arrive half a dozen ways and only some of them are typing.
+  // Called from refreshAll, because not every letter arrives by typing.
   export function checkHalfFilled() {
     if (!S.entries.length || S.eventsSent.has("half")) return;
     let filled = 0, total = 0;
@@ -46,10 +42,8 @@ import { refreshAll } from "./open.js";
   // ---------- checking / revealing ----------
   export function canCheck() { return hasSolutions(); }
 
-  // A check must ALWAYS visibly answer (a check that changed nothing on screen
-  // would read as a broken button). Two signals:
-  // a sentence in #check-result saying what was found, and a brief pulse on the
-  // squares that were examined, so you can see WHICH squares the check covered.
+  // A check must always visibly answer, or the button reads as broken: a sentence in #check-result, and a pulse on
+  // the squares it covered.
   export function checkCells(list, scope) {
     if (!canCheck()) return;
     beacon("check");
@@ -91,10 +85,9 @@ import { refreshAll } from "./open.js";
     }, 6000);
   }
 
-  // Paper mode's first "I'm done" on a grid that is not right: whether it is
-  // solved, and nothing about where. No count either, since "1 wrong" is
-  // already a clue to which one. Held until the solver acts, not timed out,
-  // because it is the answer to the question they asked.
+  // Paper mode's first verdict on a grid that is not right. It gives no count of wrong letters, since "1 wrong" is
+  // already a clue. It stays up until the next check, not on a timer, because it answers the question the solver
+  // asked.
   export function announceVerdict(blank) {
     const el = $("check-result");
     if (!el) return;
@@ -107,8 +100,7 @@ import { refreshAll } from "./open.js";
   }
 
   export function pulseCells(list) {
-    // Reduced motion has no animation to wait out (the CSS turns it off), so
-    // the class is never added there.
+    // Reduced motion has no animation whose end would remove the class, so never add it.
     if (reduceMotion()) return;
     list.forEach((c) => {
       if (!c.el) return;
@@ -117,18 +109,9 @@ import { refreshAll } from "./open.js";
     });
   }
 
-  // A tint that settles away on the cells you just finished: a gentle
-  // celebration when a clue is solved. Only
-  // typeLetter's call into checkSolvedEntries passes viaType,
-  // so this never fires from revealLetter or fillAnswer: a revealed answer is
-  // not a solve. class add/remove, same shape as pulseCells above, so a
-  // reduced-motion visitor still gets the held tint the CSS falls back to.
-  //
-  // Solved with no hints and no letter reveals gets the gold ("clean") tier
-  // instead of the green one — same duration, same easing, colour only.
-  // noHintsSolve() reads the ledger (solvedWith, lettersRevealed), persisted for scoring, so
-  // the distinction needs no extra storage and survives a reload the same way
-  // the score does.
+  // A tint that settles away on the squares of a clue just solved, gold ("clean") if it took no hints or revealed
+  // letters. Only typing leads here (viaType): a revealed answer is not a solve. With reduced motion the CSS holds
+  // the tint still instead.
   const REDUCED_TINT_MS = 450;
   function celebrateSolve(e) {
     nuxAdvance();
@@ -139,16 +122,14 @@ import { refreshAll } from "./open.js";
       c.el.classList.add("solved-flash");
       if (clean) c.el.classList.add("clean");
     });
-    // Off when the animation ends. Reduced motion has none and holds the tint
-    // through the class, so it takes a short timed release instead.
+    // Taken off when the animation ends. Reduced motion has no animation, so it takes a timed release.
     cs.forEach((c) => {
       if (!c.el) return;
       const off = () => c.el.classList.remove("solved-flash", "clean");
       if (reduceMotion()) setTimeout(off, REDUCED_TINT_MS); else afterMotion(c.el, off);
     });
-    // A clue solved cold earns a pop of its own, over the box being worked in:
-    // the clue panel's own letter boxes, then the panel, and the entry's middle
-    // square only when neither is on screen.
+    // A clean solve also gets a small firework over the clue panel's letter boxes, else the panel, else the
+    // entry's middle square when neither is on screen.
     if (clean) {
       const mid = cs[Math.floor(cs.length / 2)];
       const target = onScreenBox($("hint-pattern")) || onScreenBox($("hint-panel")) || (mid && mid.el);
@@ -163,11 +144,8 @@ import { refreshAll } from "./open.js";
     return r.height > 0 && r.bottom > 0 && r.top < vh ? el : null;
   }
 
-  // True once an entry is solved for the price of nothing: no rung was charged
-  // against it (hintsCharged, frozen in solvedWith the moment it solved) and no
-  // letter was revealed in its squares (clueLetters, the escape hatch). Both are the
-  // exact figures the scorebar's own "n with no hints" tally already reads
-  // (renderScore below), put through the one rule, cleanSolve.
+  // True once an entry is solved with no hint charged and no letter revealed. The same figures and rule
+  // (cleanSolve) as the score bar's "with no hints" count in score.js.
   export function noHintsSolve(e) {
     if (!isEntrySolved(e)) return false;
     return cleanSolve(hintsCharged(e), clueLetters(e));
@@ -180,10 +158,8 @@ import { refreshAll } from "./open.js";
 
   function revealCell(c) { c.letter = c.sol; c.wrong = false; c.revealed = true; }
 
-  // Escape hatch, available at ANY hint level: reveal one letter. It doesn't
-  // advance the teaching ladder, but it does count against the score. Which
-  // letters it may reveal is letterTargets' (the ledger section), the same
-  // function that decides whether the button is offered at all.
+  // Reveal one letter, at any hint level. It does not advance the ladder, but it counts against the score.
+  // letterTargets (ledger.js) says which letters, and also decides whether the button is offered.
   export function revealLetter() {
     const e = currentEntry();
     const light = !e && currentLight();
@@ -200,7 +176,7 @@ import { refreshAll } from "./open.js";
     }
     if (!e || !canCheck() || !letterOffered(e)) return;
     const targets = letterTargets(e);
-    // prefer the selected cell if it may be revealed, else the first that may
+    // Prefer the selected cell if it may be revealed, else the first that may.
     const cSel = e.offGrid ? null : S.cells[S.cur.y][S.cur.x];
     const i = targets.find((j) => cSel && cellAt(e, j) === cSel);
     const at = i !== undefined ? i : targets[0];
@@ -216,16 +192,14 @@ import { refreshAll } from "./open.js";
     checkSolvedEntries(); refreshAll(); saveState();
   }
 
-  // Past the last rung: write the whole answer into the grid, charging exactly
-  // what revealPlan priced (the label on the button).
+  // Write the whole answer into the grid, charging exactly what revealPlan priced (the label on the button).
   export function fillAnswer() {
     const e = currentEntry();
     if (!e || !canCheck()) return;
     focusHint(ANSWER_RUNG);
     const plan = revealPlan(e);
-    // Free once the Solution is up (fillCosts): the ledger records it as given.
-    // By letters (the cap) the squares are the charge and the answer is not
-    // charged on top.
+    // Free once the Solution is up (fillCosts): the ledger records it as given. When the plan is by letters, the
+    // squares are the charge and the answer is not charged on top.
     if (!fillCosts(e) || plan.byLetters) giveStep(e, ANSWER_RUNG);
     if (plan.byLetters) {
       plan.squares.forEach(chargeLetter);
@@ -239,8 +213,8 @@ import { refreshAll } from "./open.js";
     checkSolvedEntries(); refreshAll(); saveState();
   }
 
-  // What the grid holds, and what the solver is told: the same thing except on
-  // paper, where nothing is solved until "I'm done" (see paper mode above).
+  // What the grid holds. isEntrySolved is what the solver is told: the same, except that in paper mode nothing is
+  // solved until the verdict (paper.js).
   export function lettersRight(e) {
     if (!e.solution) return false;
     if (e.offGrid) return e.typed === e.solution;
@@ -249,46 +223,31 @@ import { refreshAll } from "./open.js";
   }
   export function isEntrySolved(e) { return !paperHides() && lettersRight(e); }
 
-  // The whole of a linked group, not one leg of it: a linked clue's hints cover
-  // both entries, so getting the first must not hand over the second.
+  // The whole of a linked group, not one leg: a linked clue's hints cover all its entries, so solving the first
+  // must not hand over the rest.
   export function groupSolved(e) {
     const h = holderOf(e);
     return (h.group || [entryId(h)]).map((id) => S.byId[id]).filter(Boolean).every(isEntrySolved);
   }
 
-  // Solving the clue with the building blocks open does NOT turn that rung into
-  // a worked-out one. Every free way onto the rung marks it earned when it opens
-  // (a question answered, or a piece whose letters are already in the clue), and
-  // every other way asked for two taps under "costs a hint". A blocks rung that
-  // is shown but not earned was therefore bought, and refunding it at the solve
-  // left the warning a lie: Paul, on 28A THANE, "This said it would cost a clue
-  // but didn't" — the clue kept its star and read "no hints at all".
-
-  // viaType marks the one call (typeLetter) that represents an actual solve;
-  // revealLetter and fillAnswer call this too, so solvedWith is frozen for them
-  // as well, but must not trigger celebrateSolve() — revealing the
-  // rest of an answer is not the moment being celebrated.
+  // Solving a clue does not refund what was bought on it: solvedWith freezes chargedNow as it stands.
+  // viaType marks the call from typing, the one that is an actual solve and may celebrate; revealLetter and
+  // fillAnswer call this too, only to freeze solvedWith.
   export function checkSolvedEntries(viaType) {
     let typedOne = false;
     S.entries.forEach((e) => {
       if (isEntrySolved(e) && solvedWith[entryId(e)] === undefined) {
         solvedWith[entryId(e)] = chargedNow(e);
-        // You were being quizzed on a rung of this clue and then you solved it
-        // from the grid. The question comes down: it asks you to go on hunting
-        // for the definition in a clue you have already beaten.
+        // A question still open on a solved clue comes down. It is dropped, not answered: showing its rung would
+        // explain the clue to a solver who never asked. Every rung is free on a solved clue.
         if (S.guessing && S.guessing.key === entryKey(e)) {
-          // Dropped, not handed over (Paul 11-20: "If I didn't use any clues
-          // they shouldn't be automatically given to me when I solve"). The
-          // question is often the free one asked on arrival, so showing its
-          // rung gave a solver who never asked for help the explanation anyway.
-          // Every rung stays one free tap away on a solved clue.
           S.guessing = null;
         }
         beacon("entry");
         if (viaType) { celebrateSolve(e); typedOne = true; }
       }
     });
-    // After the loop, not inside it: one letter can finish two clues, and a
-    // save taken between them would price the second as clean.
+    // After the loop: one letter can finish two clues, and a save taken between them would price the second as
+    // clean.
     if (typedOne) noteMilestone();
   }

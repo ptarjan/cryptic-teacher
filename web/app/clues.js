@@ -14,22 +14,18 @@ import { indicatorKey, isShown } from "./steps.js";
 import { refreshAll } from "./open.js";
 
   // ---------- clue lists ----------
-  // The guard is on the LIST, not on a row: the two clicks land on different
-  // rows, which is the whole symptom. See the click handler below.
+  // One tap can choose only one clue. Choosing one moves the list under the finger, and iOS can then synthesise a
+  // second click on whatever row has slid there. So the guard is shared by all rows, not kept per row.
   const CLUE_TAP_GUARD_MS = 350;
   let lastClueTap = 0;
-  // Touches only. The stray second click is something a touchscreen does — iOS
-  // synthesises a click for a finger that came down before the list moved and
-  // went up after it — and a mouse cannot produce it at all, so a pointer user
-  // keeps every click they make. It also keeps this off the test harness, which
-  // calls the click handlers directly and would otherwise lose every selection
-  // it makes inside one millisecond.
+  // Touches only: a mouse cannot produce the stray click, and the test harness calls the click handlers directly
+  // with no time between them.
   const clueTapIsAnAccident = () => {
     const now = Date.now();
     return now - S.clueTouchAt < CLUE_TAP_GUARD_MS && now - lastClueTap < CLUE_TAP_GUARD_MS;
   };
-  // A jigsaw's clues are one list in their answers' alphabetical order, as the
-  // paper printed them: no number, no direction, nothing that says where.
+  // A jigsaw's clues are one list in their answers' alphabetical order, as the paper printed them, with no number
+  // or direction.
   const jigsawOrder = (list) => list.slice().sort((a, b) =>
     String(a.solution || "").localeCompare(String(b.solution || ""))
     || clueText(a).localeCompare(clueText(b)));
@@ -48,16 +44,8 @@ import { refreshAll } from "./open.js";
         li.innerHTML = (S.jigsaw || e.offGrid ? "" : `<span class="clue-num">${e.number}</span>`) +
           `<span class="clue-text"></span><span class="checkers"></span>`;
         if (e.offGrid) li.appendChild(offGridBox(e));
-        // No focusKbd: picking a clue off the list is not a decision to type,
-        // so it must not raise a keyboard over half the screen. See the
-        // mousedown handler on these lists for the other half of that rule.
-        //
-        // One tap can only choose one clue. Choosing one rewrites the hint panel
-        // and scrolls it into view, so the list moves under the finger between
-        // the touch going down and the click coming out — and on an iPad a
-        // second click then lands on whatever row has slid into that spot, which
-        // is the clue that was selected a moment ago. Nobody picks two clues a third of a
-        // second apart on purpose, so the second one is the accident.
+        // No focusKbd: picking a clue is not a decision to type, so it must not raise a keyboard. The mousedown
+        // handler on these lists (keys.js) keeps one that is already up.
         li.addEventListener("click", () => {
           if (clueTapIsAnAccident()) return;
           lastClueTap = Date.now();
@@ -70,9 +58,8 @@ import { refreshAll } from "./open.js";
     refreshClues();
   }
 
-  // An off-grid clue's answer is typed into a box on its own row. The grid's
-  // key handler ignores inputs, so typing here moves no cursor; focusing the
-  // box picks the clue for the hint panel without scrolling to it.
+  // An off-grid clue's answer is typed into a box on its own row. The grid's key handler ignores inputs, so typing
+  // here moves no cursor; focusing the box picks the clue without scrolling to the hint panel.
   function offGridBox(e) {
     const box = document.createElement("input");
     box.className = "offgrid-answer";
@@ -114,41 +101,30 @@ import { refreshAll } from "./open.js";
     });
   }
 
-  // Which stretches of the clue are lit, and why. Kept apart from clueHTML
-  // because the same ranges have to be painted twice over: once across the whole
-  // string, and once word by word when the words themselves are the targets of a
-  // question — see pickableClueHTML.
+  // Which stretches of the clue are lit, and why. Kept apart from clueHTML because pickableClueHTML paints the
+  // same ranges word by word.
   export function clueMarks(e) {
-    // Link words ride with the definition rung: all they do is show where the
-    // definition stops and the wordplay starts, which gives away where the
-    // definition ends. They do not have a rung of their own.
+    // Link words are lit with the definition and have no rung of their own: they give away where the definition
+    // ends.
     const rungOf = { def: "definition", def2: "definition", link: "definition" };
-    // Each indicator is a unit of its own (indicatorKey): it is lit by its own step.
+    // Each indicator is lit by its own step (indicatorKey).
     const marks = placedFragments(e)
       .filter((f) => isShown(e, f.kind === "ind" ? indicatorKey(f.unit) : rungOf[f.kind]))
       .map((f) => ({ i: f.i, len: f.text.length, cls: f.kind }));
-    // The pieces already on the table wear the Pieces colour, the same way the
-    // other rungs' words wear theirs. A piece still to come stays plain.
+    // The pieces already out wear the Pieces colour; a piece still to come stays plain.
     if (isShown(e, "blocks")) {
       const solved = isEntrySolved(e);
-      // A piece that can only sit across a bought hint's words gives way: the
-      // hint's mark stays whole, and the piece is still shown in its chip.
+      // A piece that can only sit across another hint's words gives way: that mark stays whole, and the piece
+      // still shows in its chip.
       const clash = (p) => marks.some((m) => (m.i !== p.i || m.len !== p.len)
         && p.i < m.i + m.len && m.i < p.i + p.len);
       placedPieces(e).filter((p) => (solved || pieceOut(e, p.k)) && !clash(p))
         .forEach((p) => marks.push({ i: p.i, len: p.len, cls: "blk" }));
     }
-    // Where two marks still overlap — an indicator genuinely sitting inside the
-    // definition — markUp gives each cut piece to the FIRST mark that covers it,
-    // so shortest-first hands the overlap to the more specific of the two and
-    // the longer one keeps everything either side. Both stay visible; neither is
-    // thrown away.
-    //
-    // Two marks on the EXACTLY same range have no more-specific one to choose
-    // between: a word can be its own anagram indicator and the definition at
-    // once ("Held Ruby's piano composition"). They become one mark wearing both
-    // classes, because handing the range to whichever was pushed first takes a
-    // hint the solver has paid for off the screen.
+    // Where marks overlap, markUp gives the shared part to the first mark that covers it, so sort shortest first:
+    // the more specific mark wins and the longer one keeps the rest. Two marks on exactly the same range (one word
+    // can be both indicator and definition) become one mark with both classes, or a hint the solver paid for would
+    // vanish.
     const merged = [];
     for (const m of marks.sort((a, b) => a.len - b.len)) {
       const same = merged.find((k) => k.i === m.i && k.len === m.len);
@@ -160,19 +136,8 @@ import { refreshAll } from "./open.js";
 
   const clueHTML = (e) => markUp(clueText(e), clueMarks(e), italicsOf(e)) + enumHTML(e);
 
-  // A CHECKING letter is the crossword term for a square this entry shares with
-  // one crossing the other way — the letters another answer hands you for free.
-  // They are what decides which clue to attack next, and the grid makes you hunt
-  // for them: you have to find the entry, run your eye along it and count what is
-  // already there. One dot per checking square, in order along the entry, filled
-  // when that square has a letter, says the same thing at a glance and from the
-  // list you are already reading.
-  //
-  // Deliberately NOT a count of every filled square: letters you typed yourself
-  // are not checking letters, they are your own guess, and counting them would
-  // make a half-typed answer look like a well-supported one. Unchecked squares
-  // get no dot at all rather than a permanently empty one — nothing will ever
-  // fill them for you, so a dot there would only ever read as a gap.
+  // One dot per checking square (one this entry shares with a crossing entry), in order, filled when the square
+  // has a letter. Unchecked squares get no dot: no crossing answer will ever fill them.
   function checkerDots(e) {
     const dots = entryCells(e)
       .filter((c) => c && c.across && c.down)
@@ -193,8 +158,7 @@ import { refreshAll } from "./open.js";
       const solved = isEntrySolved(e);
       li.querySelector(".clue-text").innerHTML = ((holder === e) ? clueHTML(e) : plainClueHTML(e))
         + (solved && holder === e ? hiddenLetterHTML(e) : "");
-      // Nothing to tell you about a clue you have finished — the row greys out
-      // and a full row of dots would just be noise on every solved line.
+      // A finished clue needs no dots.
       li.querySelector(".checkers").innerHTML = (solved || S.jigsaw) ? "" : checkerDots(e);
       const box = e.offGrid && li.querySelector(".offgrid-answer");
       if (box) {
@@ -203,19 +167,15 @@ import { refreshAll } from "./open.js";
       }
       li.classList.toggle("active", !!curE && entryKey(curE) === entryKey(e));
       li.classList.toggle("solved", solved);
-      // The gold star is a standing fact about how this clue was solved, not a
-      // moment — it must be right on every render, including a fresh boot that
-      // never ran celebrateSolve() at all.
+      // The gold star must be right on every render, including a fresh boot that never ran celebrateSolve().
       li.classList.toggle("no-hints", solved && noHintsSolve(e));
     });
     renderHiddenMessage();
     keepActiveClueInView();
   }
 
-  // The wide layout (web/app.css, "wide screens") gives each clue list its own
-  // scrollbar, so the page no longer carries the active clue into view. Scroll
-  // only that list's box (scrollWithin, margin from its CSS scroll-padding),
-  // never the page; a no-op where the list does not scroll.
+  // The wide layout (web/app.css, "wide screens") gives each clue list its own scrollbar. Scroll only that box,
+  // never the page; does nothing where the list does not scroll.
   function keepActiveClueInView() {
     const li = document.querySelector && document.querySelector(".clue-list li.active");
     const box = li && li.closest && li.closest(".clue-list");
@@ -223,9 +183,8 @@ import { refreshAll } from "./open.js";
     scrollWithin(box, li);
   }
 
-  // A hidden-letter device (tools/hidden_messages.py): the letter a clue's
-  // wordplay adds, omits or misprints, shown on the clue once it is solved and
-  // never before, since it narrows the answer.
+  // A hidden-letter device (tools/hidden_messages.py): the letter a clue's wordplay adds, omits or misprints.
+  // Shown only once the clue is solved, since it narrows the answer.
   const HIDDEN_KIND = { extra: "extra letter", omitted: "omitted letter",
     misprint: "misprint, corrected", clue: "letter from the clue" };
   function hiddenLetterOf(e) {
@@ -239,9 +198,8 @@ import { refreshAll } from "./open.js";
     return ` <span class="hidden-letter" title="${esc(HIDDEN_KIND[h.kind] || "")}">${what}</span>`;
   }
 
-  // The phrase the hidden letters spell (P.messages), built under the grid one
-  // letter per solved clue, in the message's order; spaces and hyphens show
-  // from the start so the solver sees the phrase's shape.
+  // The phrase the hidden letters spell (P.messages), built under the grid one letter per solved clue. Spaces and
+  // hyphens show from the start so the solver sees the phrase's shape.
   function renderHiddenMessage() {
     const el = $("hidden-message");
     if (!el) return;
@@ -255,8 +213,7 @@ import { refreshAll } from "./open.js";
       // A giver's letter may be a whole name (ETA): it fills one slot per letter.
       const cells = (e) => [...(letterOf(e) || "")];
       const solved = givers.filter(isEntrySolved);
-      // Unordered letters fill left to right as they come; ordered ones take
-      // their own clue's place.
+      // Unordered letters fill left to right as they come; ordered ones take their own clue's place.
       const queue = m.order === "unordered" ? solved.flatMap(cells) : null;
       const ordered = queue ? null : givers.flatMap((e) => {
         const cs = cells(e);

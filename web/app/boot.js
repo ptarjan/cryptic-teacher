@@ -24,12 +24,8 @@ import { bindKeys } from "./keys.js";
 
   // ---------- boot ----------
 
-  // Feedback about the site itself, filed down the same pipe as a bad-hint
-  // report with no clue attached and rung "site" — tools/reports.py is the queue
-  // for both, and one queue is exactly why this does not get a route of its own.
-  // Wired once at boot, not per render: it is a header panel like sync and
-  // notify, nothing redraws it, and it has to be reachable when the complaint IS
-  // the page.
+  // Feedback about the site goes down the same route as a bad-hint report, with no clue and rung "site";
+  // tools/reports.py reads both.
   function bindFeedback() {
     const note = $("fb-note"), msg = $("fb-msg");
     if (!note) return;
@@ -47,8 +43,7 @@ import { bindKeys } from "./keys.js";
         note.value = "";
         msg.textContent = "Thank you — sent. A person reads every note.";
       }).catch((err) => {
-        // The error itself, never "see the log": this box is the only place the
-        // sender will ever hear anything back about it.
+        // Show the error itself: this box is the only place the sender hears back.
         msg.textContent = "Couldn’t send — please try again (error: " + ((err && err.message) || String(err)) + ").";
       });
     };
@@ -58,12 +53,9 @@ import { bindKeys } from "./keys.js";
     });
   }
 
-  // Step 9: wherever the page scrolls the selected clue lives outside the panel, right on top of the answer boxes it
-  // is the clue for. On a phone it is sticky there: in flow it sits flush on the typing box, and once the page scrolls
-  // past it, it sticks to the top of the visible area. On a tablet it stays put; wider, it is the panel's first
-  // child as it always was. The words are found by id (gw-N), so
-  // moving the node loses nothing. Fake DOM elements have no parentNode, hence
-  // the guards.
+  // Wherever the page scrolls (PIN_CLUE_MQ) the selected clue sits outside the panel, right above it: sticky on a
+  // phone, static on a tablet. Otherwise it is the panel's first child. Its words are found by id (gw-N), so
+  // moving the node loses nothing. The guards are for the tests' fake DOM.
   function placeClueRow() {
     const clue = $("hint-clue"), panel = $("hint-panel"), grid = $("grid-wrap");
     if (!clue || !panel || !grid || !window.matchMedia) return;
@@ -75,24 +67,14 @@ import { bindKeys } from "./keys.js";
       if (col && panel.parentNode === col && clue.nextSibling !== panel) col.insertBefore(clue, panel);
     } else if (clue.parentNode !== panel) panel.insertBefore(clue, panel.firstChild);
   }
-  // iOS pans the visual viewport inside the layout viewport while the soft
-  // keyboard is up; position: sticky follows the layout viewport, so the phone's
-  // pinned row is told where the visible top is (--vv-top: how far the visible
-  // area starts inside the layout viewport).
+  // --vv-top is how far the visible area starts inside the layout viewport. iOS pans the visual viewport while the
+  // soft keyboard is up, but position: sticky follows the layout viewport, so the phone's pinned row needs it.
   //
-  // Only while the keyboard is up. That pan is the one thing --vv-top is for, and
-  // when the keys go away iOS slides offsetTop back to 0 over the dismissal
-  // animation, firing a string of scroll/resize events whose values each land a
-  // frame after Safari has already painted the page at the new position. Copying
-  // them made the row trail the page down and back: the flash and the jitter
-  // Paul saw on dismissing the keyboard. With no keyboard the row belongs at the
-  // layout top, so the value is 0 as soon as the keyboard is gone, and the
-  // animation never reaches it. (A pinch-zoom pan is the other source of a
-  // non-zero offsetTop, and the row should not chase that either.)
+  // It is 0 with no keyboard: while the keys go away, iOS slides offsetTop back over many events that each land a
+  // frame late, and copying them makes the row jitter. A pinch-zoom pan should not move the row either.
   //
-  // Written once per frame from the state at that frame, not once per event: a
-  // keyboard change fires resize and scroll separately, and writing between them
-  // paints one frame from a half-updated viewport.
+  // Written once per frame, not per event: a keyboard change fires resize and scroll separately, and writing
+  // between them paints a half-updated viewport.
   function trackVisualViewport() {
     const vv = window.visualViewport;
     const root = document.documentElement;
@@ -127,8 +109,7 @@ import { bindKeys } from "./keys.js";
   }
 
   function bindLeaving() {
-    // Coming back to a tab is exactly when the other machine's work is waiting,
-    // and it is the cheapest possible moment to ask.
+    // Coming back to a tab is when another device's work may be waiting.
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) { pauseTiming(); pageLeaving(); return; }
       resumeTiming();
@@ -136,8 +117,7 @@ import { bindKeys } from "./keys.js";
     });
     // pagehide covers the closes where visibilitychange never fires (iOS swipe-away, bfcache).
     window.addEventListener("pagehide", () => pageLeaving());
-    // A desktop tab stays visible behind another window, so hidden is only half
-    // of "in front of you"; focus is the other half.
+    // A desktop tab stays visible behind another window, so blur and focus pause the clock too.
     window.addEventListener("blur", pauseTiming);
     window.addEventListener("focus", resumeTiming);
   }
@@ -149,11 +129,9 @@ import { bindKeys } from "./keys.js";
     trackVisualViewport();
     $("btn-stats").onclick = () => { if (toggleStats()) beacon("stats"); };
     $("btn-stats-close").onclick = () => toggleStats(false);
-    // #stats is the stats page as a link, which is what a toast points at.
+    // #stats is the stats page as a link, which a toast points at.
     if (location.hash === "#stats") toggleStats(true);
     bindWelcome();
-    // The lesson is /learn/ — a page, reached by a plain link in the header,
-    // because it is a document you read end to end.
     bindPicker();
     bindSync();
     bindNotify();
@@ -163,11 +141,9 @@ import { bindKeys } from "./keys.js";
     bindMenu();
     bindReset();
     bindKeys();
-    // Partial index: draw the puzzle the URL (or the last one) names from its
-    // own file now, and run the rest of the boot once the full index is in.
+    // Partial index: draw the puzzle the URL (or the last one) names from its own file now, and run the rest of
+    // the boot after. loadShards fetches the other rows as they are needed.
     if (INDEX.partial) {
-      // The newest rows are here already: draw from them, and loadShards
-      // fetches the rest as it is needed.
       fastOpen(bootWithIndex);
     } else {
       bootWithIndex();
@@ -177,12 +153,10 @@ import { bindKeys } from "./keys.js";
 
   let idxLinkDone = false;
   function bootWithIndex() {
-    // A link that names a puzzle by anything but its id needs rows this list
-    // may not hold yet: fetch them (one series for a series-date alias, all
-    // for a bare number), then boot as ever.
+    // A link that names a puzzle by anything but its id may need rows this list does not hold yet: fetch them,
+    // then boot.
     const linked = new URLSearchParams(location.search).get("p");
-    // A canonical id fastOpen has already drawn (BY_ID holds its row, made
-    // from the puzzle's own file) opens as it is; the shards fill in later.
+    // A canonical id fastOpen has already drawn has its row in BY_ID, made from the puzzle's own file.
     if (linked && !listFull() && !IS_ID[linked] && !BY_ID[linked] && !idxLinkDone) {
       idxLinkDone = true;
       loadForLink(linked, bootWithIndex);
@@ -193,21 +167,15 @@ import { bindKeys } from "./keys.js";
       showApp();
       return;
     }
-    // ?p=30072 wins over the remembered puzzle: the static answer pages under
-    // /puzzles/<n>/ link in that way, and dropping someone on last night's
-    // puzzle instead of the one they clicked would be baffling.
-    // Links that name a puzzle by an older spelling of its id must keep
-    // opening the puzzle they named.
+    // ?p= wins over the remembered puzzle: the answer pages under /puzzles/ link in that way. Saves move to the
+    // current ids first, so an older spelling keeps its progress.
     migrateSavedIds();
     const askedRaw = new URLSearchParams(location.search).get("p");
     const asked = askedRaw ? canonicalId(askedRaw) : null;
-    // ?p=4098, a bare number or an old book id, names a puzzle by a spelling
-    // that is not its id, and rewriting only the bar leaves the old URL a page
-    // of its own for crawlers to index apart from the puzzle.
-    // So it is a real navigation, to the address picking that puzzle gives
-    // (shareUrl), with the tab flag the write-up's <head> sends back into the
-    // app (app_return in tools/build_seo_pages.py). A crawler carries no flag
-    // and stays on the write-up.
+    // ?p= with a bare number or an old id is a real navigation to the puzzle's own address (shareUrl): rewriting
+    // only the address bar would leave the old URL for crawlers to index apart from the puzzle. The tab flag makes
+    // the write-up's <head> return to the app on a reload or back/forward (app_return in tools/page_puzzle.py); a
+    // crawler has no flag and stays on the write-up.
     if (asked && asked !== askedRaw && BY_ID[asked] && location.replace) {
       const c = new URLSearchParams(location.search).get("c");
       store.session.set(`ct:app:${asked}`, 1); // no storage: the write-up shows
@@ -216,8 +184,7 @@ import { bindKeys } from "./keys.js";
     }
     const last = store.get("ct:last", null);
     const firstAnnotated = (INDEX.puzzles.find((p) => p.annotated) || INDEX.puzzles[0]).id;
-    // Decided off the INDEX, which is already here, rather than off the loaded
-    // files, which are not: this is the id whose file we are about to go and get.
+    // Decided off the index: the puzzle files are not loaded yet.
     const want = (asked && BY_ID[asked]) ? asked : (last && BY_ID[last]) ? last : firstAnnotated;
     loadPuzzle(want, () => showFirst(want, asked));
   }
@@ -226,8 +193,8 @@ import { bindKeys } from "./keys.js";
   function showFirst(want, asked) {
     if (!window.CRYPTIC_PUZZLES[want]) { sayNotLoaded(want); return; }
     if (fast.id === want) {
-      // Already on screen from its own file, with a row made from that file.
-      // The real row may know more (tags, style): adoptRow redraws what it feeds.
+      // Already on screen, with a row made from its own file. The real row may know more (tags, style): adoptRow
+      // redraws what it feeds.
       if (asked) pointUrlAtPuzzle(want);
       adoptRow(BY_ID[want]);
     } else {
@@ -237,8 +204,7 @@ import { bindKeys } from "./keys.js";
   }
 
   function sayNotLoaded(want) {
-    // Say which one and why. The alternative — falling back to some other
-    // puzzle — hides a broken deploy behind a crossword nobody asked for.
+    // Say which one and why. Falling back to some other puzzle would hide a broken deploy.
     $("puzzle-title").textContent =
       `Could not load puzzle ${want}. You may be offline, or the site can’t be reached. `;
     const retry = document.createElement("button");
@@ -250,14 +216,9 @@ import { bindKeys } from "./keys.js";
   }
 
   function afterFirstPaint() {
-    // Everything below is after the first paint on purpose. The pull is a
-    // network round trip and the solver should be looking at yesterday's
-    // letters while it happens, not a blank page; if it brings anything new,
-    // applyEnvelope redraws. The started puzzles are only needed by the
-    // picker, which is shut.
+    // All of this waits until the grid is on screen, because it is network work. If the pull brings anything new,
+    // sync.js redraws. The started puzzles are only needed by the picker.
     if (syncOn()) syncPull();
-    // Same reasoning: a round trip that keeps the Worker's copy of this
-    // device alive, run behind a grid that is already on screen.
     refreshNotify();
     offlineInit();
     autoUpdateInit();
@@ -266,11 +227,10 @@ import { bindKeys } from "./keys.js";
     });
   }
 
-  // The puzzle the address names (?p=), or else the one played last, drawn
-  // from its own file before the rest of the list has arrived. `fast.id` is
-  // set only when it was drawn; any miss (an old spelling of an id, a reprint,
-  // offline with nothing cached) leaves the normal boot to open it. The
-  // unversioned .gz is what sw.js serves network-first, cache when offline.
+  // The puzzle the address names (?p=), or else the one played last, drawn from its own file before the rest of
+  // the list has arrived. `fast.id` is set only when it was drawn; any miss (an old spelling of an id, a reprint,
+  // offline with nothing cached) leaves the normal boot to open it. The unversioned .gz is what sw.js serves
+  // network-first, cache when offline.
   const fast = { id: null };
   function fastOpen(done) {
     const raw = new URLSearchParams(location.search).get("p") || store.get("ct:last", null);
@@ -285,7 +245,7 @@ import { bindKeys } from "./keys.js";
         BY_ID[raw] = { id: raw, number: puz.number, series: puz.series, name: puz.name, file: raw + ".js",
           ...(puz.setter ? { setter: puz.setter } : {}),
           ...(puz.date ? { date: puz.date } : {}), ...(puz.year ? { year: puz.year } : {}),
-          // The build's own verdict (fetch_puzzle.puzzle_is_annotated), never re-derived here.
+          // The build's own verdict (puzzle_is_annotated in tools/puzzle_io.py), never re-derived here.
           annotated: puz.annotated === true, unlisted: false };
         fast.id = raw;
         openPuzzle(raw, false);

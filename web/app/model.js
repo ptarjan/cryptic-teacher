@@ -29,8 +29,8 @@ import { refreshAll } from "./open.js";
         const y = e.position.y + (e.direction === "down" ? i : 0);
         if (!S.cells[y][x]) S.cells[y][x] = { x, y, sol: null, num: null, across: null, down: null, letter: "", wrong: false, revealed: false };
         const c = S.cells[y][x];
-        // A square two answers of one direction share (sharedLights) lists
-        // them both; gridEntry's sharedPick says which it means.
+        // A square two answers of one direction share (sharedLights) lists them both; sharedPick in select.js says
+        // which it means.
         if (c[e.direction] && c[e.direction] !== entryId(e)) {
           c.shares = c.shares || {};
           (c.shares[e.direction] = c.shares[e.direction] || [c[e.direction]]).push(entryId(e));
@@ -39,8 +39,7 @@ import { refreshAll } from "./open.js";
         if (e.solution) c.sol = e.solution[i];
       }
     });
-    // Unclued lights own their squares as entries do, but are walked by their
-    // listed cells; printed letters are given, so they are filled and locked.
+    // Unclued lights own their squares as entries do, but are walked by their listed cells.
     S.unclued = (S.P.unclued || []).map((u, n) => u.cells.map(({ x, y }, i) => {
       if (!S.cells[y][x]) S.cells[y][x] = { x, y, sol: null, num: null, across: null, down: null, letter: "", wrong: false, revealed: false };
       const c = S.cells[y][x];
@@ -61,8 +60,8 @@ import { refreshAll } from "./open.js";
     });
   }
 
-  // The unclued light the cursor is walking: only on a square no entry covers,
-  // since a shared square is reached through its entry.
+  // The unclued light the cursor is walking: only on a square no entry covers, since a shared square is reached
+  // through its entry.
   export function currentLight() {
     const c = S.cells[S.cur.y] && S.cells[S.cur.y][S.cur.x];
     if (!c || c.across || c.down || c.light === undefined) return null;

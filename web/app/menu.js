@@ -1,4 +1,5 @@
-// The menu on the title row: paper mode's switch and buttons, and clear word (reset puzzle is reset.js's).
+// The menu on the title row (paper mode's switch, clear word; reset puzzle is reset.js's) and paper mode's two
+// buttons.
 import { $ } from "./dom.js";
 import { saveState } from "./progress.js";
 import { endPaper, paperHides, togglePaper, verifyPaper } from "./paper.js";
@@ -9,10 +10,8 @@ import { entryCells } from "./check.js";
 import { refreshAll } from "./open.js";
 
   export function bindMenu() {
-    // The menu on the title row holds paper mode's switch, clear word and reset
-    // puzzle. It is closed by a second tap on its button, a tap anywhere else,
-    // Escape, or choosing something in it (a menu that stays open over the grid
-    // after "clear word" is in the way of the next word).
+    // Closed by a second tap on its button, a tap anywhere else, Escape, or pressing a button in it. The paper
+    // mode switch leaves it open.
     function toggleMenu(open) {
       $("puzzle-menu").classList.toggle("hidden", !open);
       $("menu-btn").setAttribute("aria-expanded", open ? "true" : "false");
@@ -27,9 +26,8 @@ import { refreshAll } from "./open.js";
       if (t && t.tagName === "BUTTON") toggleMenu(false);
     });
     document.addEventListener("click", () => toggleMenu(false));
-    // Escape is heard on the menu and its button, not on the document: the
-    // document's keydown is the typing handler, and focus is in the menu only
-    // when it was reached by keyboard.
+    // On the menu and its button, not the document: the document's keydown is the typing handler, and focus is in
+    // the menu only when it was reached by keyboard.
     const menuEsc = (ev) => { if (ev.key === "Escape") { toggleMenu(false); $("menu-btn").focus(); } };
     $("menu-btn").addEventListener("keydown", menuEsc);
     $("puzzle-menu").addEventListener("keydown", menuEsc);
