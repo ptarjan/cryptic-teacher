@@ -1203,6 +1203,7 @@ worker_lane_job() {   # id[,id...] kind markerdir
 # them pending. The puzzle is never committed with a blank light.
 worker_resolve_flagged() {   # id
   local id="$1" runs sidfile fill log verdict lights rc moved=""
+  worker_read_preambles "$id" || return 1
   runs=$(worker_runs second_look) || return 1
   sidfile="$runs/$id.sid" fill="$runs/$id.fill"
   log="$(mktemp "${TMPDIR:-/tmp}/cryptic-resolve.XXXXXX")"
@@ -1443,22 +1444,29 @@ worker_withdraw() {   # id why [fill]
     --reason "the run withdrew its own work: $2$kept" || true
   # The record is made against the puzzle as it was, so a grant added now is a changed input and the
   # puzzle is due again by itself. Said in other words than a withdrawal: nobody has to triage it.
-  if worker_reread_preamble "$1" "$2"; then
-    echo "  [$1] its run lacked a grant the preamble gives: read again and granted, so it is queued again$kept — $2"
-  else
-    echo "  [$1] the run withdrew its own work, so nothing it wrote ships — $2"
-  fi
+  local reread=0
+  worker_reread_preamble "$1" "$2" || reread=$?
+  case "$reread" in
+    0) echo "  [$1] its run lacked a grant the preamble gives: read again and granted, so it is queued again$kept — $2" ;;
+    75)
+      # No reading was had, so nothing was judged: not parked. The ask is kept, and read before its next run.
+      python3 tools/failed_inputs.py clear annotate "$1" || true
+      echo "  [$1] its preamble could not be read again yet: it is queued, and read before its next run$kept — $2" ;;
+    *) echo "  [$1] the run withdrew its own work, so nothing it wrote ships — $2" ;;
+  esac
 }
 
 # A run that withdrew naming the grant it lacked (annotate_check.py --withdraw --grant, $2: its reason)
 # has the preamble read once more (tools/read_preamble.py --missing: the reader decides, not the run) and
-# a grant it adds committed. 0 when committed; 1 for no such claim, no new grant, or a failed step.
+# a grant it adds committed. 0 when committed; 75 when the model call failed (the claim is kept, and read before
+# the next run); 1 for no such claim, no new grant, or a failed step.
 worker_reread_preamble() {   # id why
-  local id="$1" asked="tools/_withdrawn_$1.grant" read
+  local id="$1" asked="tools/_withdrawn_$1.grant" read rc=0
   local -a specs
   [ -s "$asked" ] || return 1
-  read=$(python3 tools/read_preamble.py --model "$WORKER_MODEL" --effort "${WORKER_EFFORT:-medium}" --missing "$asked" --why "$2" "$id")
+  read=$(python3 tools/read_preamble.py --model "$WORKER_MODEL" --effort "${WORKER_EFFORT:-medium}" --missing "$asked" --why "$2" "$id") || rc=$?
   rm -f "$asked"
+  [ "$rc" != 75 ] || return 75
   [ -n "$read" ] || return 1
   puzzle_specs "$id" specs
   index_lock

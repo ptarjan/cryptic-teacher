@@ -57,10 +57,9 @@ def claude(prompt, model, effort, timeout=1800):
     env = claude_call.env()
     with tempfile.TemporaryDirectory() as cwd:
         try:
-            r = subprocess.run(["claude", "-p", "--model", model, "--effort", effort,
-                                "--tools", "", "--no-session-persistence"],
-                               input=prompt, capture_output=True, text=True, cwd=cwd,
-                               env=env, timeout=timeout, check=False)
+            r = claude_call.run(["claude", "-p", "--model", model, "--effort", effort,
+                                 "--tools", "", "--no-session-persistence"],
+                                prompt, env=env, cwd=cwd, timeout=timeout)
         except subprocess.TimeoutExpired:
             # failed_inputs.TRANSIENT reads these words.
             raise RuntimeError(f"model call timed out: claude ({model}) gave no reply in {timeout}s") from None

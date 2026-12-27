@@ -242,21 +242,49 @@ with tempfile.TemporaryDirectory() as tmp:
          read_preamble.reread(held_already, asked_for, "x", reader(HOMOPHONE), mark), None)
 
 
-# A model call out of time is one line and exit 1, not a traceback.
+# A model call out of time is one line and exit 75 (no verdict), not a traceback. The wait for a slot is not
+# part of the model's time: the launcher is handed the limit and the caller's own deadline allows for a queue.
+limits, parked = [], []
+
+
 def out_of_time(cmd, **kwargs):
-    raise subprocess.TimeoutExpired(cmd, kwargs["timeout"])
+    limits.append((kwargs["env"][claude_call.LIMIT_VAR], kwargs["timeout"]))
+    return subprocess.CompletedProcess(cmd, claude_call.LIMIT_EXIT, "", "")
+
+
+def grants_nothing(cmd, **kwargs):
+    return subprocess.CompletedProcess(cmd, 0, '{"grants": []}', "")
+
+
+def run_reader(puzzle_now, argv, tmp, run=out_of_time):
+    said = io.StringIO()
+    with mock.patch.object(subprocess, "run", run), \
+            mock.patch.object(claude_call, "env", lambda: {}), \
+            mock.patch.object(read_preamble.puzzle_paths, "find", lambda pid: Path(f"{pid}.json")), \
+            mock.patch.object(read_preamble, "read_puzzle_file", lambda path: puzzle_now), \
+            mock.patch.object(read_preamble, "park", lambda pid, why: parked.append((pid, why))), \
+            mock.patch.object(read_preamble.gitio, "live_checkout", lambda root=None: Path(tmp)), \
+            contextlib.redirect_stderr(said):
+        return read_preamble.main(argv), said.getvalue()
 
 
 unread = {k: v for k, v in puzzle().items() if k != "preambleGrants"}
-said = io.StringIO()
-with mock.patch.object(subprocess, "run", out_of_time), \
-        mock.patch.object(claude_call, "env", lambda: {}), \
-        mock.patch.object(read_preamble.puzzle_paths, "find", lambda pid: Path(f"{pid}.json")), \
-        mock.patch.object(read_preamble, "read_puzzle_file", lambda path: unread), \
-        mock.patch.object(sys, "argv", ["read_preamble.py", "ct-1", "--model", "opus"]), \
-        contextlib.redirect_stderr(said):
-    code = read_preamble.main()
-same("a timed-out reading fails in one line", [code, said.getvalue()],
-     [1, "read_preamble: ct-1: model call timed out: claude (opus) gave no reply in 600s\n"])
+with tempfile.TemporaryDirectory() as tmp:
+    same("a timed-out reading is deferred, in one line", list(run_reader(unread, ["ct-1", "--model", "opus"], tmp)),
+         [read_preamble.DEFERRED, "read_preamble: ct-1: model call timed out: claude (opus) gave no reply in 600s\n"])
+    same("the model is given 600 s, the queue more", limits, [("600", 600 + claude_call.QUEUE_S)])
+
+    lacked = Path(tmp) / "lacked.grant"
+    lacked.write_text('{"grants": ["homophone"], "clues": []}')
+    held = puzzle(grants=[], preamble=SOUND)
+    ask_file = Path(tmp) / ".failed_fills" / "ct-1.ask"
+    code, _ = run_reader(held, ["ct-1", "--missing", str(lacked), "--why", "they sound"], tmp)
+    same("a second reading whose call failed keeps the ask", [code, ask_file.exists(), parked],
+         [read_preamble.DEFERRED, True, []])
+    with mock.patch.object(read_preamble.gitio, "live_checkout", lambda root=None: Path(tmp)):
+        same("so a puzzle already read is due one before its next run", read_preamble.due("ct-1", held), True)
+    code, _ = run_reader(held, ["ct-1"], tmp, grants_nothing)
+    same("made before that run and adding nothing, it parks the puzzle and launches nothing",
+         [code, ask_file.exists(), parked], [1, False, [("ct-1", "they sound")]])
 
 sys.exit(1 if fails else 0)

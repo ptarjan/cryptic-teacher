@@ -37,7 +37,6 @@ import itertools
 import json
 import os
 import re
-import subprocess
 import sys
 import tempfile
 import threading
@@ -147,10 +146,10 @@ def call_claude(text, model=MODEL, effort=EFFORT):
     """(reply, cost) of one tool-less `claude -p` in an empty directory; raises on any failure."""
     env = claude_call.quiet_env()
     with tempfile.TemporaryDirectory() as cwd:
-        r = subprocess.run(["claude", "-p", "--model", model, *(["--effort", effort] if effort else []),
-                            "--tools", "", "--strict-mcp-config", "--setting-sources", "project",
-                            "--no-session-persistence", "--system-prompt", system_prompt(), "--output-format", "json"],
-                           input=text, capture_output=True, text=True, cwd=cwd, env=env, timeout=TIMEOUT, check=False)
+        r = claude_call.run(["claude", "-p", "--model", model, *(["--effort", effort] if effort else []),
+                             "--tools", "", "--strict-mcp-config", "--setting-sources", "project",
+                             "--no-session-persistence", "--system-prompt", system_prompt(), "--output-format", "json"],
+                            text, env=env, cwd=cwd, timeout=TIMEOUT)
     return claude_call.json_reply(r)
 
 

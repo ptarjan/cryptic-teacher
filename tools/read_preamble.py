@@ -3,15 +3,17 @@
 
     python3 tools/read_preamble.py ID [ID ...] [--model M] [--effort E]
 
-Each named puzzle that prints a preamble and has no `preambleGrants` yet gets one, from a fresh,
-tool-less model run that sees only the preamble, the clues and any published answers. The reading is refused unless every
-phrase it quotes is in the preamble (tools/preamble_grants.py problems), and asked for again once.
+Each named puzzle that prints a preamble, or holds a `preambleReport` of one, and has no `preambleGrants`
+yet gets one, from a fresh, tool-less model run that sees only the preamble, the clues and any published
+answers. The reading is refused unless every phrase it quotes is in the preamble (tools/preamble_grants.py problems), and asked for again once.
 The ids written are printed, one a line, for tools/puzzle_worker.sh to commit: a hint run may not
 change what is committed (validate_committed.check_hand_filed_unchanged), so the run that writes the hints
 is never the one that says what they may leave out. A puzzle held as its clues alone (clues_only/) is not found:
 a grant names clues by number and its record has none, so it is read once its solve has given the grid
 (tools/puzzle_worker.sh worker_file_unread). Exits 1 when a reading could not be had; the
-puzzle then waits for the next run.
+puzzle then waits for the next run. It exits 75 when the model call itself failed (out of time, a
+spent window): that is no verdict on the puzzle. Until a reading is had, no hint run is started on a
+due puzzle, at home or in the cloud (due(); tools/cloud_burn.py home_only).
 
     python3 tools/read_preamble.py --missing tools/_withdrawn_ID.grant --why "..." ID
 
@@ -19,15 +21,18 @@ reads a preamble a second time for a run that withdrew naming the grant it lacke
 --withdraw --grant; tools/puzzle_worker.sh worker_reread_preamble). The run's claim only sends the reader
 back: what is filed is what this reading grants of the named kinds, checked as any reading is, added to
 the earlier one. Once per puzzle and preamble (.failed_fills/<id>.reread). The id is printed when a grant
-was added; nothing is, when the reading adds none, and the puzzle stays held.
+was added; nothing is, when the reading adds none, and the puzzle stays held. The ask is kept
+(.failed_fills/<id>.ask) until a reading is had: after a failed call the puzzle is not parked, and the
+plain form above has the second reading made before its next run, which parks it if nothing is added.
 """
 import argparse
 import hashlib
 import json
-import os
+import subprocess
 import sys
 from pathlib import Path
 
+import gitio
 import preamble_grants
 import puzzle_paths
 import puzzle_schema
@@ -100,8 +105,29 @@ def widened(puzzle, grants, kinds):
     return out
 
 
+#: main's exit status when a model call failed: the ask stands, and nothing was judged.
+DEFERRED = 75
+
+
 def reread_mark(pid):
-    return Path(os.environ.get("CT_MAIN_CHECKOUT") or puzzle_paths.ROOT) / ".failed_fills" / f"{pid}.reread"
+    return gitio.live_checkout(puzzle_paths.ROOT) / ".failed_fills" / f"{pid}.reread"
+
+
+def ask_path(pid):
+    """The second reading a withdrawn run on `pid` asked for and nobody has made: {"grants", "clues", "why"}."""
+    return reread_mark(pid).with_suffix(".ask")
+
+
+def due(pid, puzzle):
+    """Whether a preamble reading must be had before a hint run on the puzzle `pid`."""
+    return preamble_grants.unread(puzzle) or ask_path(pid).exists()
+
+
+def park(pid, why):
+    """Record the withdrawal that was left unrecorded while its second reading was still to be made."""
+    subprocess.run([sys.executable, str(Path(__file__).with_name("failed_inputs.py")), "record", "annotate", pid,
+                    "--judged", "--withdrawn", "--reason", f"the run withdrew its own work: {why}"],
+                   stdout=sys.stderr, check=False)
 
 
 def reread(puzzle, asked, why, read, mark):
@@ -145,26 +171,39 @@ def main(argv=None):
             continue
         puzzle = read_puzzle_file(path)
         again = args.again and preamble_grants.wants_partner(puzzle)
-        if not (asked or preamble_grants.unread(puzzle) or again):
+        kept = ask_path(pid)
+        if asked:
+            kept.parent.mkdir(parents=True, exist_ok=True)
+            kept.write_text(json.dumps({**asked, "why": args.why}))
+        pending = json.loads(kept.read_text()) if kept.exists() else None
+        if not (due(pid, puzzle) or again):
             continue
         from author_trial import claude, parse_object
 
         def model(p):
             return parse_object(claude(p, args.model, args.effort, timeout=600))
         try:
-            new = reread(puzzle, asked, args.why, model, reread_mark(pid)) if asked else ask(puzzle, model)
-        except (ValueError, RuntimeError, OSError, TimeoutError) as e:
+            new = reread(puzzle, pending, pending["why"], model, reread_mark(pid)) if pending else ask(puzzle, model)
+        except ValueError as e:   # the reading was had and refused
             print(f"read_preamble: {pid}: {e}", file=sys.stderr)
-            failed = 1
+            failed = failed or 1
             continue
+        except (RuntimeError, OSError) as e:
+            print(f"read_preamble: {pid}: {e}", file=sys.stderr)
+            failed = DEFERRED
+            continue
+        kept.unlink(missing_ok=True)
         if new is None:
             print(f"read_preamble: {pid}: the second reading grants nothing new", file=sys.stderr)
+            if not asked:
+                park(pid, pending["why"])
+                failed = failed or 1
             continue
         if again:
             keep = [g for g in new["preambleGrants"] if preamble_grants.PARTNER_CLUE in g["grants"]]
             if not keep:
                 print(f"read_preamble: {pid}: the reading found no partnerClue", file=sys.stderr)
-                failed = 1
+                failed = failed or 1
                 continue
             new = puzzle_schema.order({**puzzle, "preambleGrants": puzzle["preambleGrants"] + keep})
         write_puzzle_file(path, new)
