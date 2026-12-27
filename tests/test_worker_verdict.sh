@@ -88,7 +88,7 @@ acts() {
     sed -n 's/^python3 tools\/failed_inputs.py record annotate zz-1 --judged --reason */RECORD /
       s/^python3 tools\/asked_nothing.py record \(.*\) zz-1/ASKED \1/
       /^\(ALERT\|FIXRUN\|JUDGE\|DISCARD\|SALVAGE\|WITHDRAW\|AWAIT\|REOPEN\|LOOK-REOPEN\|COMMIT\|RECORD\|ASKED\)/{
-        s/ zz-1//; s#/tmp/[^ ]*/#D/#; s/^\(ALERT.\{60\}\).*/\1/; s/ *$//; p; }' "$1"
+        s/ zz-1//; s#/tmp/[^ ]*/#D/#; /^ALERT/s/\( —\|,\).*//; s/ *$//; p; }' "$1"
   } | paste -sd';' | sed 's/;/; /g'
 }
 logged() { awk '{sub("shell=", "", $5); print $5}' "$d/verdicts" 2>/dev/null | xargs; }
@@ -134,16 +134,16 @@ way "the fix run is cut off" "fix resume" \
   "3; FIXRUN" LOOK1="$BAD" LOOK2="$BAD" FIX_RC=1 WORKER_KEEP_CUTOFF_FIX=1 SESSION=1
 way "cut off, nothing to resume" "fix park" \
   "fix_rc=1; fixed=1; judge=alert; keep_cutoff=1" \
-  "1; FIXRUN; JUDGE; ALERT Annotate was discarded — it did not validate, so that puz; RECORD ERROR: 5D: block gives II; DISCARD" LOOK1="$BAD" LOOK2="$BAD" FIX_RC=1 WORKER_KEEP_CUTOFF_FIX=1
+  "1; FIXRUN; JUDGE; ALERT Annotate was discarded; RECORD ERROR: 5D: block gives II; DISCARD" LOOK1="$BAD" LOOK2="$BAD" FIX_RC=1 WORKER_KEEP_CUTOFF_FIX=1
 way "cut off by the API's refusal" "fix park" \
   "api_refused=1" \
-  "1; FIXRUN; JUDGE; ALERT Annotate was discarded — it did not validate, so that puz; RECORD ERROR: 5D: block gives II; DISCARD" LOOK1="$BAD" LOOK2="$BAD" FIX_RC=1 WORKER_KEEP_CUTOFF_FIX=1 SESSION=1 FIX_SAID="safeguards flagged this message"
+  "1; FIXRUN; JUDGE; ALERT Annotate was discarded; RECORD ERROR: 5D: block gives II; DISCARD" LOOK1="$BAD" LOOK2="$BAD" FIX_RC=1 WORKER_KEEP_CUTOFF_FIX=1 SESSION=1 FIX_SAID="safeguards flagged this message"
 way "an answer goes back" "fix reopen" \
   "reopen=5-down; reopened=1" \
   "2; FIXRUN; DISCARD; REOPEN 5-down" LOOK1="$BAD" LOOK2="$BAD" REOPEN=5-down REOPEN_OK=1
 way "it could not go back" "fix park" \
   "reopen=5-down; second=failed" \
-  "1; FIXRUN; DISCARD; REOPEN 5-down; JUDGE; ALERT Annotate was discarded — it did not validate, so that puz; RECORD ERROR: 5D: no annotation. Every clue; DISCARD" LOOK1="$BAD" LOOK2="$BLANK" REOPEN=5-down
+  "1; FIXRUN; DISCARD; REOPEN 5-down; JUDGE; ALERT Annotate was discarded; RECORD ERROR: 5D: no annotation. Every clue; DISCARD" LOOK1="$BAD" LOOK2="$BLANK" REOPEN=5-down
 way "a preamble lacking at the end" "fix await-preamble" \
   "wants=1D" \
   "1; FIXRUN; DISCARD; AWAIT 1D" LOOK1="$BAD" LOOK2="$BAD" WANTS2=1D
@@ -152,13 +152,13 @@ way "only blanks fail" "fix ship-partial" \
   "0; FIXRUN; COMMIT Annotate  alert   ERROR: 5D: no annotation. Every clue" LOOK1="$BAD" LOOK2="$BLANK"
 way "blanks the deploy refuses" "fix park" \
   "log2=zz-1: 3/4 annotated — FAIL /   ERROR: 5D: no annotation. Every clue; second=failed" \
-  "1; FIXRUN; JUDGE; ALERT Annotate was discarded — it did not validate, so that puz; RECORD ERROR: 5D: no annotation. Every clue; DISCARD" LOOK1="$BAD" LOOK2="$BLANK" DEPLOYS=""
+  "1; FIXRUN; JUDGE; ALERT Annotate was discarded; RECORD ERROR: 5D: no annotation. Every clue; DISCARD" LOOK1="$BAD" LOOK2="$BLANK" DEPLOYS=""
 way "the failing clues dropped" "fix ship-partial" \
   "drops=5-down; first=failed; fix_rc=0; fixed=1; judge=retry" \
   "0; FIXRUN; JUDGE less its clues; COMMIT Annotate p retry   ERROR: 5D: block gives II" LOOK1="$BAD" LOOK2="$BAD" LOOK3="$BLANK" DROPS=5-down JUDGE=retry
 way "dropped, still failing" "fix park" \
   "drops=5-down" \
-  "1; FIXRUN; JUDGE; ALERT Annotate was discarded — it did not validate, so that puz; RECORD ERROR: 5D: block gives II; DISCARD" LOOK1="$BAD" LOOK2="$BAD" LOOK3="$BAD" DROPS=5-down
+  "1; FIXRUN; JUDGE; ALERT Annotate was discarded; RECORD ERROR: 5D: block gives II; DISCARD" LOOK1="$BAD" LOOK2="$BAD" LOOK3="$BAD" DROPS=5-down
 way "the first discard" "fix retry" \
   "judge=retry" \
   "1; FIXRUN; JUDGE; DISCARD" LOOK1="$BAD" LOOK2="$BAD" JUDGE=retry
@@ -182,7 +182,7 @@ way "ours stands against the blog" "ship-rows" \
   "0; COMMIT Re-check against its blog:" CHANGED="" BLOG_KEPT=3 WHAT="Re-check against its blog:"
 way "dropped back to what it was" "fix no-change" \
   "unchanged=1" \
-  "0; FIXRUN; JUDGE less its clues; ALERT Annotate shipped without 5-down, which failed twice, so tha; SALVAGE; RECORD the run exited cleanly but wrote no annotation" LOOK1="$BAD" LOOK2="$BAD" LOOK3="$BLANK" DROPS=5-down CHANGED=""
+  "0; FIXRUN; JUDGE less its clues; ALERT Annotate shipped without 5-down; SALVAGE; RECORD the run exited cleanly but wrote no annotation" LOOK1="$BAD" LOOK2="$BAD" LOOK3="$BLANK" DROPS=5-down CHANGED=""
 way "a bag's member" "ship" \
   "first=ok" \
   "0 queued zz-1|||" WORKER_BATCH_ON=1
@@ -194,10 +194,10 @@ way "a deferred file is no alert" "put-back" \
   "1 stays-due; DISCARD" LOOK1="deferred: media disk not mounted (/m)"
 way "blanks the deploy refuses of a file with clues dropped" "fix park" \
   "drops=5-down" \
-  "1; FIXRUN; JUDGE; ALERT Annotate was discarded — it did not validate, so that puz; RECORD ERROR: 5D: block gives II; DISCARD" LOOK1="$BAD" LOOK2="$BAD" LOOK3="$BLANK" DROPS=5-down DEPLOYS=""
+  "1; FIXRUN; JUDGE; ALERT Annotate was discarded; RECORD ERROR: 5D: block gives II; DISCARD" LOOK1="$BAD" LOOK2="$BAD" LOOK3="$BLANK" DROPS=5-down DEPLOYS=""
 way "the failing clues dropped, a second time" "fix ship-partial" \
   "judge=alert" \
-  "0; FIXRUN; JUDGE less its clues; ALERT Annotate shipped without 5-down, which failed twice, so tha; COMMIT Annotate p alert   ERROR: 5D: block gives II" LOOK1="$BAD" LOOK2="$BAD" LOOK3="$BLANK" DROPS=5-down
+  "0; FIXRUN; JUDGE less its clues; ALERT Annotate shipped without 5-down; COMMIT Annotate p alert   ERROR: 5D: block gives II" LOOK1="$BAD" LOOK2="$BAD" LOOK3="$BLANK" DROPS=5-down
 way "one no rerun can mend" "fix park" \
   "judge=silent" \
   "1; FIXRUN; JUDGE; RECORD ERROR: 5D: block gives II; DISCARD" LOOK1="$BAD" LOOK2="$BAD" JUDGE=silent
