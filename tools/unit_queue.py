@@ -668,6 +668,8 @@ def run(queue, key, timeout, cls, argv, tag="", light=False, tools_only=False):
         # a 0 that would read as the unit done.
         env["CT_LEASE_BUSY_RC"] = str(LEASE_BUSY)
         pass_fds = (fd,)
+    if light:   # its few MB are not what a wait for calm memory (nightly_worktree.sh) protects
+        env["CT_PSI_MAX_SECS"] = "0"
     more = lock_path(queue, key).with_suffix(".more")
     more.unlink(missing_ok=True)
     env["UNIT_MORE"] = str(more)

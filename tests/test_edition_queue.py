@@ -4205,6 +4205,7 @@ os.environ.pop("CT_MEMINFO")
 import unit_queue as uq
 uq.LOAD_READER = lambda: 0.0
 class _Ledger:
+    rows = []
     def __init__(self, queue): pass
     def compact(self): pass
     def running_units(self): return {}
@@ -4214,7 +4215,7 @@ uq.queue_module = lambda name: stub
 uq.Ledger = _Ledger
 uq.STATE = T / "uq-state"
 uq.main_checkout = lambda: T
-uq.due_units = lambda mod, ledger, now: [(types.SimpleNamespace(key=f"k{i}", cls=""), "due") for i in range(3)]
+uq.due_units = lambda mod, ledger, now: [(uq.Unit(key=f"k{i}", argv=[], timeout=1), "due") for i in range(3)]
 spawned = []
 uq.spawn = lambda queue, unit, logfile: spawned.append(unit.key)
 for reader, want in ((lambda: 1 * G, (0, 1)), (lambda: 16 * G, (3, 0))):

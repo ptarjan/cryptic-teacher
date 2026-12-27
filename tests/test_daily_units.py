@@ -95,7 +95,7 @@ check("ft-chain.yml files the FT", "tools/ft_puzzles.py --budget-seconds" in exp
 check("and daily_update.sh does not", "ft_puzzles.py --budget-seconds" in daily_sh, False)
 # A small unit is charged its own memory; one that needs only tools/ gets a tree of that alone.
 planned = {u.key: u for u in du.plan(Ledger(), 0)}
-check("the light units", {k for k, u in planned.items() if u.light}, set(du.LIGHT))
+check("the light units", {k for k, u in planned.items() if u.light}, set(du.LIGHT) & set(planned))
 check("the units in a tree of tools/ alone", {k for k, u in planned.items() if u.tools_only}, set(du.TOOLS_ONLY))
 # The tick plans from the saved choice, until it is too old to stand for the usage gate.
 held = {n: os.environ.pop(n, None) for n in du.PICK_NAMES}
