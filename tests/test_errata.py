@@ -176,6 +176,9 @@ check("a sentence naming the italicised clues as a set is no erratum", errata.fi
 jigsaw = ("Clues marked * have been wrongly numbered; their solutions should be entered where there is another "
           "marked clue in that section of the diagram where provision has been made for them (see 12 and 25 across).")
 check("a setter's wrongly-numbered-clues instruction is no erratum", errata.find(jigsaw) == [] and not errata.CORRECTED.search(jigsaw))
+check("the letters a solver corrects are no erratum", errata.find(
+    "The misprints and the corrected letters give two ways to complete the title.") == [])
+check("a corrected clue still is", bool(errata.CORRECTED.search("This is the corrected clue.")))
 check("a paper's wrongly numbered slip still is", bool(errata.CORRECTED.search("Clue 5 was wrongly numbered in the paper.")))
 if fails:
     raise SystemExit(len(fails))

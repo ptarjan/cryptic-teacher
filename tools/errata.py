@@ -98,7 +98,9 @@ CORRECTED = re.compile(
     r"|\b(?:was|were) (?:corrected|amended|changed|edited|garbled|wrongly (?:numbered|listed)|"
     r"(?:originally |inadvertently |temporarily )?(?:left out|omitted|missing)|"
     r"(?:\w+ )?(?:published|uploaded|reprinted) in error)\b"
-    r"|\bcorrected\b|\bnot originally (?:published|uploaded)\b|\bare now in the correct order\b"
+    # "The misprints and the corrected letters give two ways to complete the title" (Listener 3035): what the
+    # solver corrects, not the paper.
+    r"|\bcorrected\b(?!\s+(?:letters?|misprints?)\b)|\bnot originally (?:published|uploaded)\b|\bare now in the correct order\b"
     r"|\bchanged solution\b|\bwas missing\b|\bpublished in error\b|\bshould have been\b"
     r"|\bgave the number of letters\b|\bto correct an error\b|\boriginally failed\b"
     # "All clues to six-letter words are wrongly numbered" is the setter's instruction, not the paper's slip.
