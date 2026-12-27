@@ -6,8 +6,9 @@
 
 The function of tools/puzzle_worker.sh a table is for finds the facts out and acts on the verdict; it decides nothing
 itself. _worker_finish has TABLE, what becomes of a finished hint run; worker_apply has APPLY, of a finished solve's
-fill and hints; worker_commit has COMMIT, of a `git commit` that failed. Three lines come back: the verdict, what to
-say of it, and "loud" when that is also an alert.
+fill and hints; worker_commit has COMMIT, of a `git commit` that failed; the burn's handle_failed_run
+(tools/prereset_backfill.sh) has FAILED, of a run that did. Three lines come back: the verdict, what to say of it, and
+"loud" when that is also an alert.
 
 A fact can cost a paid call or change the tree, so the shell does not find them all out first. It names in `unseen`
 those it has not looked at, and a verdict `ask:FACT` sends it to look at that one and come back. A fact neither given
@@ -56,6 +57,9 @@ APPLY's, whose verdicts are worker_apply's ways out (it says what each returns):
     mended         so too to mend the fill, or to write it (worker_mendable)
 
 COMMIT's: `exit` and `said`, git's; `try`, which of the shell's five this was; `killed`, how many before it were.
+
+FAILED's: `exit`, that the run failed; `flagged`, the API refused its conversation; `turn_limit`, it was a bag that ran
+out of turns.
 
 Imports the standard library only, and little of it: it starts once for a run with nothing wrong.
 """
@@ -262,7 +266,16 @@ COMMIT = [
     Row("refuse", lambda f: f["exit"], "git refused it"),
 ]
 
-TABLES = {"finish": TABLE, "apply": APPLY, "commit": COMMIT}
+FAILED = [
+    # The API refusing the conversation itself is no lockout, and no failure of the wave.
+    Row("forget", lambda f: f["flagged"], "the API refused its conversation"),
+    # Nor is a bag out of turns: what it finished ships, the rest goes back in the queue for a fresh bag, never resumed
+    # into this conversation.
+    Row("land", lambda f: f["turn_limit"], "the bag ran out of turns"),
+    Row("resume", lambda f: f["exit"], "cut off: its conversation is kept to resume"),
+]
+
+TABLES = {"finish": TABLE, "apply": APPLY, "commit": COMMIT, "failed": FAILED}
 
 
 def find(facts, table=TABLE):

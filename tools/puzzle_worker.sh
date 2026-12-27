@@ -1742,7 +1742,7 @@ worker_ask() {   # [table]
   for k in $(printf '%s\n' "${!WORKER_FACTS[@]}" | LC_ALL=C sort); do
     [ "$k" = unseen ] || facts+="$k=${WORKER_FACTS[$k]//$'\n'/ / }; "
   done
-  printf '%s {%s} %s\n' "${WORKER_VERDICT:-none}" "${facts%; }" "$WORKER_SAID" >>"$WORKER_VERDICT_LOG"
+  printf '%s {%s} %s\n' "${1:+$1:}${WORKER_VERDICT:-none}" "${facts%; }" "$WORKER_SAID" >>"$WORKER_VERDICT_LOG"
 }
 # No verdict, or one this shell does not know: nothing ships, and the puzzle goes back as committed and stays due.
 # discard_puzzle keeps what the run wrote (worker_salvage; tools/salvaged.sh restores it).
