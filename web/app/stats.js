@@ -19,20 +19,15 @@ import { at } from "./open.js";
 import { offlineHas } from "./offline.js";
 
   // ---------- stats ----------
-  // Everything on the stats panel is read off the saves (one ct:<id> per puzzle
-  // started, merged across devices by sync/merge.js) and nothing is written: a
-  // stored total is a second copy of what the saves already say, and two
-  // devices would disagree about it. The score counts hints, never time, so no
-  // figure here is a duration or a speed.
+  // Everything on the stats panel is computed from the saves (one ct:<id> per puzzle started, merged across
+  // devices by sync/merge.js) and nothing is written: two devices would disagree about a stored total. The score
+  // counts hints, never time, so no figure here is a duration or a speed.
   //
-  // A clue counts once every square of it is right in the save, the test the
-  // scorebar makes live. It costs its charged rungs (frozenCharge) plus the
-  // letters revealed on it, so a cost of 0 is exactly cleanSolve. When it was
-  // solved is the latest letterAt stamp on its squares. Its types are its
-  // annotation's, else the blog's: what annOf hands the ladder's type rung.
+  // A clue counts once every square of it is right in the save, the scorebar's test. It costs its charged rungs
+  // (frozenCharge) plus the letters revealed on it, so a cost of 0 is exactly cleanSolve. It was solved at the
+  // latest letterAt stamp on its squares. Its types are its annotation's, else the blog's, as in annOf.
   //
-  // Every clue of a loaded puzzle not yet solved is in `open`, the pool the
-  // practice link picks from: a puzzle with no save is all open.
+  // `open` is the unsolved clues of loaded puzzles that the practice link can pick from.
   function clueLedger() {
     const clues = [], open = [], totals = {};
     const saves = savedProgress();
@@ -48,8 +43,7 @@ import { offlineHas } from "./offline.js";
         (legs[key] = legs[key] || []).push(e);
       });
       totals[id] = Object.keys(legs).length;
-      // A puzzle on paper has solved nothing yet and offers no clue to
-      // practise: its ladder is switched off.
+      // A puzzle on paper has solved nothing yet, and its ladder is switched off, so no clue to practise.
       if (onPaper(id)) return;
       Object.keys(legs).forEach((key) => {
         let at = 0, solved = true;
@@ -84,10 +78,8 @@ import { offlineHas } from "./offline.js";
     return { clues, open, totals };
   }
 
-  // Ranks go on clean solves and on how few hints the recent ones took, never
-  // on volume: a clue that needed hints moves nobody up. The share is of the
-  // last RANK_WINDOW clues so the rank says how you solve now, and it can fall.
-  // Computed on every draw and never stored.
+  // Ranks go on clean solves and on how few hints the last RANK_WINDOW clues took, never on volume, so a rank can
+  // fall. Computed on every draw and never stored.
   const RANK_WINDOW = 50;
   const RANKS = [
     { name: "Novice", clean: 0, low: 0 },
@@ -98,12 +90,9 @@ import { offlineHas } from "./offline.js";
     { name: "Master", clean: 500, low: 0.75 },
     { name: "Setter", clean: 1000, low: 0.85 },
   ];
-  // Each is reached on the one solve that first makes its test true, so the
-  // walk below knows the date and the clue, and the solve can say so.
-  // Milestones never run out: each kind climbs 1, 5, 10, 25, 50, 100, 250, …,
-  // and the ladder is ordered by roughly how many clues each takes, a puzzle
-  // being about 30 clues and a clean clue about two plain ones, so the next
-  // three ahead are always within reach of each other.
+  // Each milestone is reached on the one solve that first makes its test true, so solverStats knows its date and
+  // puzzle. Each kind is 1, then the 1, 2.5, 5 steps of each power of ten from the kind's last field up. They are
+  // ordered by weight, roughly how many clues each takes, so the next few ahead are within reach of each other.
   const MILESTONE_KINDS = [
     ["clues", 1, "clue solved", "clues solved", 100],
     ["clean", 1.5, "clue with no hints", "clues with no hints", 10],
@@ -119,13 +108,11 @@ import { offlineHas } from "./offline.js";
     .sort((a, b) => a.cost - b.cost).map((m) => [m.label, m.test]);
   const DAY_MS = 864e5;
 
-  // A local calendar day, as a number that sorts: a streak is about the
-  // solver's days, and a UTC day would split an evening in two.
+  // A local calendar day, as a number that sorts: a UTC day could split the solver's evening in two.
   const dayNum = (d) => d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
   const dayBefore = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1);
-  // Consecutive local days with a puzzle finished on them (timing.solvedAt).
-  // Today not finished yet still leaves yesterday's run alive.
-  // `skip` leaves one puzzle out: the streak as it stood before that finish.
+  // Consecutive local days with a puzzle finished on them (timing.solvedAt). Today not finished yet still leaves
+  // yesterday's run alive. `skip` leaves one puzzle out: the streak as it stood before that finish.
   function puzzleStreak(now, skip) {
     const days = {};
     const saves = savedProgress();
@@ -180,8 +167,7 @@ import { offlineHas } from "./offline.js";
     const hist = [0, 0, 0, 0];
     clues.forEach((c) => { hist[Math.min(c.cost, 3)]++; });
     const { rank, low } = rankOf(clues);
-    // Hints per clue for each of the last twelve weeks, oldest first; null for
-    // a week with nothing solved, which the sparkline leaves as a gap.
+    // Hints per clue for each of the last twelve weeks, oldest first; null for a week with nothing solved.
     const weeks = [];
     for (let w = 11; w >= 0; w--) {
       const inWeek = clues.filter((c) => c.at <= now - w * 7 * DAY_MS && c.at > now - (w + 1) * 7 * DAY_MS);
@@ -193,8 +179,7 @@ import { offlineHas } from "./offline.js";
              trend: last30.length >= 5 && prev30.length >= 5 ? [perClue(prev30), perClue(last30)] : null };
   }
 
-  // The panel is these sections in order, each a function of the one computed
-  // solverStats. Another view of the same saves is another entry here.
+  // The panel is STATS_SECTIONS in order, each a function of the one computed solverStats.
   function statsSummaryHTML(st) {
     const solved = st.n.clues;
     const cell = (v, label) => `<div class="stat"><strong>${v}</strong><span>${label}</span></div>`;
@@ -213,8 +198,7 @@ import { offlineHas } from "./offline.js";
     const pts = st.weeks.map((v, i) => (v === null ? null : [i * 10, v]));
     const top = Math.max(3, ...st.weeks.filter((v) => v !== null));
     const y = (v) => (2 + 26 * (1 - v / top)).toFixed(1);
-    // One polyline per unbroken run of weeks, so an empty week is a gap rather
-    // than a line drawn through a week nobody solved in.
+    // One polyline per unbroken run of weeks, so an empty week is a gap.
     const runs = [[]];
     pts.forEach((p) => { if (p) runs[runs.length - 1].push(p); else if (runs[runs.length - 1].length) runs.push([]); });
     const lines = runs.filter((r) => r.length).map((r) => r.length > 1
@@ -253,19 +237,16 @@ import { offlineHas } from "./offline.js";
   function statsMilestonesHTML(st) {
     // 0 is a save from before letters were stamped: the day is unknown, not 1970.
     const when = (t) => t ? localDay(new Date(t)) : "";
-    // The journey, not the map: the last few reached and the next two ahead.
     const reached = st.milestones.filter((m) => m.id).sort((a, b) => a.at - b.at).slice(-3);
     const ahead = st.milestones.filter((m) => !m.id).slice(0, 2);
     return `<h3 class="stats-h">Milestones</h3><ul class="milestones">`
       + reached.map((m) => `<li class="reached">${m.label}<span class="muted">${when(m.at)}</span></li>`).join("")
       + ahead.map((m) => `<li class="ahead">${m.label}</li>`).join("") + `</ul>`;
   }
-  // Per clue type: the share of its solved clues that cost nothing, and hints
-  // per clue. A compound clue counts for each type it is. Only a type with
-  // TYPE_MIN solved clues is ranked, since three clues say nothing about a skill.
-  // The weakest ranked type, lowest clean share and then most hints, gets a
-  // link to an unsolved clue of it in a loaded puzzle, one already started if
-  // there is one: the ?c= deep link a shared clue uses.
+  // Per clue type: the share of its solved clues that cost nothing, and hints per clue. A compound clue counts for
+  // each type it is. Only a type with TYPE_MIN solved clues is ranked. The weakest ranked type (lowest clean
+  // share, then most hints) gets a link to an unsolved clue of it in a loaded puzzle, one already started if there
+  // is one.
   const TYPE_MIN = 5;
   function statsTypesHTML(st) {
     const by = {};
@@ -280,8 +261,7 @@ import { offlineHas } from "./offline.js";
     const few = rows.filter((r) => r.list.length < TYPE_MIN).sort((a, b) => b.list.length - a.list.length);
     const weakest = ranked.length > 1 ? ranked[ranked.length - 1] : null;
     const row = (r) => {
-      // 100 * clean / n, not 100 * share: 23/40 is 0.575, and 100 * 0.575 is
-      // 57.49999… in floating point, so it would round down to 57%.
+      // 100 * clean / n, not 100 * share: 100 * 0.575 (23/40) is 57.49999… in floating point and would round down.
       const pct = Math.round(100 * r.clean / r.list.length), rankable = r.list.length >= TYPE_MIN;
       return `<div class="type-row${rankable ? "" : " few"}${r === weakest ? " weakest" : ""}">`
         + `<span class="type-label">${esc(TYPES[r.t].label)}</span>`
@@ -303,8 +283,7 @@ import { offlineHas } from "./offline.js";
       + `A type is ranked from ${TYPE_MIN} clues.</p>`;
   }
 
-  // Puzzles finished in each series with a save in it, most first; bars are
-  // scaled to the top series, never to the archive size.
+  // Puzzles finished in each series with a save in it, most first; bars are scaled to the top series.
   function statsShelfHTML(st) {
     const done = {}, touched = {};
     Object.keys(savedProgress()).forEach((id) => { if (BY_ID[id]) touched[BY_ID[id].series] = true; });
@@ -321,9 +300,8 @@ import { offlineHas } from "./offline.js";
     }).join("") + `</div>`;
   }
 
-  // The last 52 weeks, a column a week from Sunday, today in the last column.
-  // A day's shade is the clues solved on it and a ring marks a puzzle finished
-  // with no hints. Local days, as the streak counts them.
+  // The last 52 weeks, a column a week from Sunday, today in the last column. Local days, as the streak counts
+  // them.
   function statsYearHTML(st) {
     const count = {}, clean = {};
     st.clues.forEach((c) => { const k = dayNum(new Date(c.at)); count[k] = (count[k] || 0) + 1; });
@@ -348,16 +326,14 @@ import { offlineHas } from "./offline.js";
   const STATS_SECTIONS = [statsSummaryHTML, statsTrendHTML, statsRankHTML, statsStreakHTML, statsTypesHTML,
                           statsYearHTML, statsShelfHTML, statsMilestonesHTML];
 
-  // Every started puzzle's file, then `then` once: the ledger needs each
-  // puzzle's answers, and a sync pull can bring saves for files never fetched.
-  // With `fresh`, the newest annotated puzzle not started too, so the practice
-  // link has unsolved clues to pick from when everything started is finished.
+  // Loads every started puzzle's file, then calls `then` once: the ledger needs the answers, and a sync pull can
+  // bring saves for files never fetched. With `fresh`, the newest annotated puzzle not started too, so the
+  // practice link has unsolved clues to pick from when everything started is finished.
   let statsMissing = 0;
   function whenStartedLoaded(then, fresh) {
     const saves = savedProgress();
-    // Offline, a file the device does not hold is not asked for: on a wifi
-    // with no internet each ask would hold the stats for the full wait. They
-    // are counted so the panel can say what it left out.
+    // A file the device does not hold is not asked for offline: on a wifi with no internet each ask would hold the
+    // stats for the full wait. They are counted so the panel can say what it left out.
     statsMissing = 0;
     const ids = Object.keys(saves).filter((id) => {
       if (!BY_ID[id]) return false;
@@ -378,8 +354,7 @@ import { offlineHas } from "./offline.js";
       : "";
     setHTML($("stats-body"), gap + STATS_SECTIONS.map((f) => f(st)).join(""));
   }
-  // Both toggles return whether the panel ended up open, so a click that
-  // opened it can be counted and one that closed it is not.
+  // Returns whether the panel ended up open, so that only a click that opened it is counted.
   export function toggleStats(show) {
     const open = toggleStatsPanel(show);
     syncRoute();
@@ -392,14 +367,10 @@ import { offlineHas } from "./offline.js";
     return true;
   }
 
-  // What the letter just typed earned, each announced by a toast linking to
-  // the stats. Nothing records what was announced: an achievement is this
-  // solve's when the clue that reached it carries this save's own stamp, so
-  // everything earned before (on this device, another one, or before toasts
-  // existed) stays quiet, and a sync merge, which types nothing, never toasts.
-  // The save is written first so the solve is in it. A paper end-check passes
-  // `any`: the ledger left the whole puzzle out until then, so all of it is
-  // this check's, whatever its letters' stamps say.
+  // What the letter just typed earned, each announced by a toast. Nothing records what was announced: an
+  // achievement is this solve's when the clue that reached it carries this save's own stamp, so earlier ones and a
+  // sync merge stay quiet. The save is written first so the solve is in it. A paper end-check passes `any`: the
+  // ledger left the whole puzzle out until then, so all of it is this check's, whatever its letters' stamps say.
   const STREAK_STEPS = [3, 7, 14, 30, 50, 100, 200, 365, 500, 1000];
   export function noteMilestone(any) {
     clearTimeout(S.saveTimer);
@@ -425,9 +396,7 @@ import { offlineHas } from "./offline.js";
     setHTML($("streak"), k ? `<strong>${k}</strong>-day streak` : "");
   }
 
-  // A toast per achievement, stacked in #toasts: the whole toast opens the
-  // stats panel, the ✕ only closes it, and either way it goes by itself after
-  // TOAST_MS. Each one sets off a small burst where it lands.
+  // A toast per achievement, stacked in #toasts: the whole toast opens the stats panel, the ✕ only closes it.
   const TOAST_MS = 6000;
   function toastAchievement(label) {
     const box = $("toasts");

@@ -1,11 +1,9 @@
 import { reduceMotion } from "./dom.js";
 
   // ---------- fireworks ----------
-  // One canvas over the whole page, made on the first burst and drawn only
-  // while something is in the air. A spark's position is a closed form of its
-  // age (launch, drag, gravity), so a frame is a loop over an array and a
-  // dropped frame costs nothing but a frame. Nothing at all under
-  // prefers-reduced-motion.
+  // One canvas over the whole page, made on the first burst and drawn only while something is in the air. A
+  // spark's position is a closed form of its age (launch, drag, gravity), so a dropped frame does not change its
+  // path. Nothing at all under prefers-reduced-motion.
   const FW_GRAVITY = 90, FW_DRAG = 1.6;
   let fw = null;
   function fireworks(shells) {
@@ -73,7 +71,7 @@ import { reduceMotion } from "./dom.js";
     if (fw.parts.length) requestAnimationFrame(fwFrame);
     else { ctx.clearRect(0, 0, w, h); fw.running = false; }
   }
-  // `shells` small bursts centred on an element, staggered by a beat.
+  // `shells` small bursts spread across an element, one after another.
   export function fireworksAt(el, shells, sparks) {
     if (!el || !el.getBoundingClientRect || reduceMotion()) return;
     const r = el.getBoundingClientRect();
@@ -82,8 +80,7 @@ import { reduceMotion } from "./dom.js";
       sparks, speed: shells > 1 ? 280 : 200, delay: i * 0.18,
     })));
   }
-  // The finish: rockets up the screen and bursts across it. A grid finished
-  // without a single hint gets twice the show.
+  // The finish: rockets up the screen and bursts across it, twice as many for a grid finished without a hint.
   export function finishFireworks(clean) {
     const shells = clean ? 16 : 8, w = window.innerWidth || 0, h = window.innerHeight || 0;
     fireworks(Array.from({ length: shells }, (_, i) => ({

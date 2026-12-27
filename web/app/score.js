@@ -8,28 +8,20 @@ import { chargedNow, clueLetters, hintTotal, legsOf } from "./ledger.js";
 import { drawScoreExtras } from "./stats.js";
 
   // ---------- score ----------
-  // What this clue costs. Frozen at the moment it was solved: rungs opened after
-  // that are a solver studying a clue they already got, and charging for the
-  // lesson would make the unlock in rungAvailable a trap. The group's cost is the
-  // count when its LAST leg went in, and rungs only ever accumulate, so that is
-  // the largest of the legs' snapshots.
+  // What this clue costs, frozen when it was solved: rungs opened after that are a solver studying a clue they
+  // already got, and are free. Rungs only accumulate, so a group's cost, the count when its LAST leg went in, is
+  // the largest of its legs' snapshots.
   export function hintsCharged(e) {
-    // Rungs that were earned by naming the words don't count. They are on the
-    // screen because the solver asked to see whether they were right, not
-    // because they needed telling.
+    // Rungs earned by naming the words don't count.
     if (!groupSolved(e)) return chargedNow(e);
     return frozenCharge(solvedWith, legsOf(e).map(entryId));
   }
-  // Paper keeps Clear and Reset and swaps the three checks for "I'm done",
-  // which is Check grid and the end of paper mode in one press. The switch
-  // says whether this puzzle is on paper, and is gone where there is nothing
-  // to hide.
-  // Once every clue is solved there is nothing left to clear or start over:
-  // the two menu items go (Paul 11-27). Not in paper mode, where nothing is
+  // Once every clue is solved there is nothing left to clear or reset. Never so in paper mode, where nothing is
   // known to be solved until the verdict.
   function puzzleSolved() {
     return !paperHides() && S.entries.length > 0 && S.entries.every((e) => groupSolved(e));
   }
+  // Paper mode's buttons and switch, and the "…" menu's items. The switch is gone where there is nothing to hide.
   function drawPaperTools() {
     const on = paperHides();
     const done = puzzleSolved();
@@ -40,8 +32,7 @@ import { drawScoreExtras } from "./stats.js";
     $("paper-reveal").classList.toggle("hidden", !(on && paperAsked()));
     $("paper-toggle").checked = on;
     $("paper-switch").classList.toggle("hidden", !on && !paperable());
-    // A "…" that opens an empty box reads as broken (Paul 12-03): with all three
-    // items gone, drop the button too, and make sure the box is shut.
+    // With all three items gone, drop the "…" button too, and shut the box it opens.
     const empty = ["paper-switch", "clear-entry", "reset-puzzle"].every((id) => $(id).classList.contains("hidden"));
     $("menu-wrap").classList.toggle("hidden", empty);
     if (empty) {
@@ -49,14 +40,11 @@ import { drawScoreExtras } from "./stats.js";
       $("menu-btn").setAttribute("aria-expanded", "false");
     }
   }
-  // A solved clue's price given a save's solvedWith and the ids of its legs:
-  // the largest leg's snapshot. Takes the map rather than reading the live one
-  // so the stats page prices a clue in any save exactly as the scorebar prices
-  // the one on screen.
+  // A solved clue's price, given a save's solvedWith and the ids of its legs: the largest leg's snapshot. Takes
+  // the map, not the live one, so the stats page can price a clue in any save.
   export const frozenCharge = (sw, legIds) => legIds.reduce((n, id) => Math.max(n, sw[id] || 0), 0);
-  // What "no hints" means, everywhere it is asked: no rung charged and no
-  // letter revealed. The scorebar, the gold tint, the clue list's star and the
-  // stats page all call this one, so none of them can drift from the others.
+  // What "no hints" means everywhere it is asked (scorebar, gold tint, clue list's star, stats page): no rung
+  // charged and no letter revealed.
   export const cleanSolve = (charged, reveals) => !charged && !(reveals > 0);
 
   export function renderScore() {
