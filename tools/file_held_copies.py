@@ -193,15 +193,17 @@ def odd_alike(text):
     return list(dict.fromkeys(raw for raw, why in ocr_clues.suspect(text) if why != "a stray letter"))
 
 
-def typed_copy(fa, copy_, clues, alike=()):
+def typed_copy(fa, copy_, clues, alike=(), like=None):
     """(the copy with the typed clues in place of the machine's, None), or (None, the gate they fail). `alike`: the lights
-    two readers typed letter for letter alike, whose odd tokens are the print's (odd_alike)."""
+    two readers typed letter for letter alike, whose odd tokens are the print's (odd_alike). `like`: the puzzle whose clues
+    show whether the paper prints counts, for a copy with none read (default: the copy)."""
     import puzzle_io
     import quick_set_held
     lengths = {light_of(e): e.get("length") for e in copy_["entries"]}
     # a list typed without one count is a paper's that prints none, where most of the copy's own clues lack one too
-    countless = not any(count for _, count in clues.values()) and count_of("", copy_, 0) is not None
-    bare = {k: count_of(text, copy_, lengths[k]) for k, (text, _) in clues.items() if k in lengths} if countless else {}
+    like = like or copy_
+    countless = not any(count for _, count in clues.values()) and count_of("", like, 0) is not None
+    bare = {k: count_of(text, like, lengths[k]) for k, (text, _) in clues.items() if k in lengths} if countless else {}
     clues = {k: (text, count or bare.get(k, {}).get("enumeration")) for k, (text, count) in clues.items()}
     if why := misfit(lengths, clues, countless):
         return None, why
