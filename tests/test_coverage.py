@@ -288,6 +288,17 @@ led = cov.Ledger("metro", "numbers")
 led.exists = {n for a, b in cov.number_runs("metro", {9516, 9520}, D(2026, 10, 11), weekly) for n in range(a, b + 1)}
 led.filed = {9516, 9520}
 assert led.result()["missing"] == 0
+# A held special (series.is_special) moves neither the newest number nor what is missing.
+sroot = tmp / "specials"
+(sroot / "puzzles" / "toughie" / "2021").mkdir(parents=True)
+for n in (2000, 2001, 100012):
+    (sroot / "puzzles" / "toughie" / "2021" / f"toughie-{n}.json").write_text("{}")
+saved_root, cov.ROOT = cov.ROOT, sroot
+assert cov.held_numbers("toughie") == {2000, 2001}
+cov.ROOT = saved_root
+dated = lambda s, n: {2000: D(2020, 1, 7), 2001: D(2020, 1, 8), 100012: D(2020, 12, 25)}.get(n)
+for fn in (cov.due_number, cov.number_runs):
+    assert fn("toughie", {2000, 2001, 100012}, D(2021, 1, 1), dated) == fn("toughie", {2000, 2001}, D(2021, 1, 1), dated), fn.__name__
 # The Nation is one series, Nos 1-3529 (1943-2020), ended: not a running series carried on to today.
 runs = cov.number_runs("nation", {268, 336}, D(2026, 12, 8), weekly)
 assert runs == [(1, 3529)], runs

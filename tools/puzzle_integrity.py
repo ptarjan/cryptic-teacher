@@ -2415,7 +2415,7 @@ def check_dates(held, flags):
     per puzzle, the day a datetime.date or None."""
     by_series = defaultdict(list)
     for series, number, date, pid in held:
-        if not series_meta.is_book(series):
+        if not series_meta.is_book(series) and not series_meta.is_special(series, number):
             restart = series_meta.meta(series).get("renumberedBelow")
             run = (series, bool(restart and number < restart))
             by_series[run].append((number, date, pid))
@@ -2442,7 +2442,8 @@ def _filed_numbers(puzzle):
     except (AssertionError, ValueError):
         return None
     folder = puzzle_paths.PUZZLE_DIR / str(series)
-    if not series or series_meta.is_book(series) or not folder.is_dir():
+    if (not series or series_meta.is_book(series) or series_meta.is_special(series, number)
+            or not folder.is_dir()):
         return None
     run, prefix = _numbering(series, number), f"{series}-"
     paths = {}
@@ -2451,7 +2452,8 @@ def _filed_numbers(puzzle):
             continue
         for name in os.listdir(year):
             tail = name[len(prefix):-5] if name.startswith(prefix) and name.endswith(".json") else ""
-            if tail.isdigit() and (n := int(tail)) != number and _numbering(series, n) == run:
+            if (tail.isdigit() and (n := int(tail)) != number and _numbering(series, n) == run
+                    and not series_meta.is_special(series, n)):
                 paths[n] = year / name
     return series, number, paths
 

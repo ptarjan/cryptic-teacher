@@ -78,6 +78,10 @@ import re
 #   highest held number, at the weekly rate (coverage.due_number), not at a
 #   pace fitted over a run with wartime gaps.
 # renumberedFrom — with renumberedBelow: the first number of the newer run.
+# specialsFrom — numbers from here up are the paper's own one-off specials
+#   (the Telegraph's Christmas puzzles, 100001 on), outside the running
+#   sequence: nothing counts them as the newest, a gap or a date's neighbour
+#   (is_special()).
 # coverDateLead — the paper dates each issue by its cover, and the puzzle is
 #   online up to this many days before that day: a file dated that far ahead
 #   of today is the true print date, not a misread (tools/puzzle_integrity.py
@@ -418,6 +422,7 @@ SERIES = {
         "publisher": "Telegraph",
         "badge": "telegraph",
         "datedFromNeighbours": True,
+        "specialsFrom": 100000,
         "blog": "bigdave44.com",
     },
     "toughie": {
@@ -428,6 +433,7 @@ SERIES = {
         "unbylined": {2875: "Telegraph bucket byline empty; bigdave44.com posted no Toughie on "
                             "2022-06-23; no web page names its setter (searched 2026-10-12)"},
         "datedFromNeighbours": True,
+        "specialsFrom": 100000,
         "blog": "bigdave44.com",
     },
     # The Sunday Telegraph's two have their own weekly sequences, ~3,400 and
@@ -439,6 +445,7 @@ SERIES = {
         "group": "Telegraph",
         "badge": "sunday telegraph",
         "datedFromNeighbours": True,
+        "specialsFrom": 100000,
         "blog": "bigdave44.com",
     },
     "sundaytough": {
@@ -650,6 +657,13 @@ def is_cryptic(series):
     """Whether this series' puzzles are cryptics, by its `kind`: a Concise has
     definitions and no wordplay, so there is nothing to annotate or rate."""
     return meta(series).get("kind") not in NON_CRYPTIC_KINDS
+
+
+def is_special(series, number):
+    """Whether `number` is one of `series`' one-off specials (`specialsFrom`),
+    outside its running sequence."""
+    low = meta(series).get("specialsFrom")
+    return series in SERIES and low is not None and number >= low
 
 
 def first_number(series):
