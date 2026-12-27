@@ -731,6 +731,12 @@ SPECK_NUM = re.compile(r"(\(\d[^()]{0,8}\)\.?)(?:\s+[^\w\s()\"'\u2018\u201c&,]{1
 DOUBLED_NUM = re.compile(r"(\(\d[^()]{0,8}\)\.?)\s*\b(\d{1,2})\s+\2(?=\s+[\"'\u2018\u201c]?[A-Z])")
 
 
+#: The solution note at a column's foot run into one line with what is round it, between a count and the next number
+#: ("(4). Yesterday's solution 21 Wow!"), where INSIDE_HEAD, a whole line, never sees it.
+INSIDE_NOTE = re.compile(r"(\(\d[^()]{0,8}\)\.?)\s*(?:(?:yesterday\W{0,3}s\s+solutions?|today\W{0,3}s\s+solution\s+and\s+another\s+"
+                         r"\w+\s+tomorrow)\b\W*)+(?=\d{1,2}\s+[\"'A-Z])", re.IGNORECASE)
+
+
 def speck_dropped(text):
     """A list's text without each SPECK_NUM speck. One shaped like a 1 before a single figure may be that
     figure's tens ("J 2." is 12, or 2): the number is then junk ("#"), for the grid and its neighbours to place."""
@@ -997,7 +1003,7 @@ def clues(text, see=True, tails=False):
     text = re.sub(r"<\s?(\d{1,2}(?:\s?[,\-]\s?\d{1,2})*)\s?>", r"(\1)", text)
     # The initial of "O. Henry" read as a figure stands as a clue number inside the clue.
     text = re.sub(r"(?<!\S)0\.(?=\s[A-Z][a-z])", "O.", text)
-    text = speck_dropped(DOUBLED_NUM.sub(r"\1 \2", text))
+    text = speck_dropped(DOUBLED_NUM.sub(r"\1 \2", INSIDE_NOTE.sub(r"\1 ", text)))
     # Nor is a speck after the list's last count ("(6-3). I" before the next list's heading).
     text = re.sub(r"(\(\d[^()]{0,8}\)\.?)(?:\s+(?:[B-Z|!]|[^\w\s()\"'?]))+\s*$", r"\1", text)
     # A count before a capitalised word, at most a speck between ("(5). He",
