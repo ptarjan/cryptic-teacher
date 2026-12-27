@@ -27,7 +27,7 @@ messages (23:00-07:00 Pacific when they are too few), and a message in the last
 (the plan's fill, or when rushing the fill a flat-out burn reaches, since a meter
 full while he is awake ends in a reset he is up to press), the burn is capped (overnight_cap) so that the bridge alone (less the burn's own
 cloud batches, which stop with it), at 1.5 times its
-rate, could not take the meter past EXHAUSTED before he wakes: nothing locks
+rate (at its plain rate to an owner-stated hour, --fill-by: the meter is due full then and the cap guards to then), could not take the meter past EXHAUSTED before he wakes: nothing locks
 him out asleep. At RUSH_SPENT with a slot free it wakes the room once (held
 until he is up) so he resets. The rates and the bridge's spend are in weekly
 points. --rush is flat out.
@@ -133,6 +133,7 @@ PRESSURE_STATE = ".prereset.pressure"  # mem_pressure.py: the cap held while mem
 # none is rushed for or planned: the burn paces to the natural reset as if none were free.
 RUSH = ".prereset.rush"
 NATURAL_ONLY = ".prereset.natural_until"  # epoch: until then plan no manual resets
+FILL_BY = ".prereset.fill_by"  # epoch: the owner's stated hour to have the meter full, when he resets
 RUSH_TARGET = 100.0
 RUSH_SPENT = 99.0
 RUSH_SPENT_STAMP = ".prereset.rush-spent-{}"
@@ -588,6 +589,15 @@ def natural_only(text, now):
         return False
 
 
+def fill_by(text, now):
+    """The owner-stated fill hour in the FILL_BY file (`text`) while it is still ahead, else None."""
+    try:
+        until = float(text)
+    except (TypeError, ValueError):
+        return None
+    return until if now < until else None
+
+
 def standing(bridge, cloud):
     """The part of `bridge` (points an hour) that goes on with the burn stopped: less
     the cloud batches' `cloud` inside it. All of it when theirs is unknown."""
@@ -595,7 +605,7 @@ def standing(bridge, cloud):
 
 
 def night_guard(pct, now, hours_left, plan, rate, bridge, sleep, natural=False, reach=None, cloud=None,
-                owed=0.0):
+                owed=0.0, stated=None):
     """(overnight_cap's runs, the epoch it guards to) unless the meter is due
     full (the plan's fill, else the reset) by the owner's next bedtime; None then
     or when the meter is unread. `natural`: the target is the natural reset,
@@ -605,10 +615,18 @@ def night_guard(pct, now, hours_left, plan, rate, bridge, sleep, natural=False, 
     ends in a reset he is awake to press, so the hours up to it need no cap.
     `cloud` and `owed` are bridge_spend's: the cap leaves room for standing(bridge,
     cloud) an hour and `owed` points once. In the owner's free days
-    (batch_hold.free_days) nothing is held back before his bedtime."""
-    if natural or pct is None or hours_left is None or hours_left <= 0 or not rate:
+    (batch_hold.free_days) nothing is held back before his bedtime.
+    `stated` (fill_by) is an hour he has said he resets at: the cap guards to it,
+    the bridge at its plain rate, whatever the plan, his sleep or `natural` say."""
+    if pct is None or hours_left is None or hours_left <= 0 or not rate:
         return None
     until = now + hours_left * 3600
+    if stated is not None and now < stated:
+        end = min(stated, until)
+        runs = overnight_cap(pct + owed, now, end, rate, standing(bridge, cloud), end)
+        return None if runs is None else (runs, end)
+    if natural:
+        return None
     bed, up = awake.next_sleep(now, sleep)
     if now < bed and batch_hold.free_days(now):
         return None
@@ -1484,17 +1502,23 @@ def show_resets():
     renews = renewal_aim(now, until, sleep, away)
     if not k and renews is not None:
         k, fill, need_rate = renewal_plan(pct, now, renews)
+    stated = fill_by(_read(home / FILL_BY), now)
+    if stated is not None:
+        k, fill, need_rate = renewal_plan(pct, now, stated)
     night = night_guard(pct, now, hours_left, (k, fill, need_rate), rate, bridge, sleep,
                         natural and k == 0,
                         cap if rush_active(_read(home / RUSH), pct, now) else None,
-                        spend.cloud, spend.owed)
+                        spend.cloud, spend.owed, stated)
     def at(t):
         return f"{dt.datetime.fromtimestamp(t, PACIFIC):%a %m-%d %H:%M} Pacific"
     tally = (f"{anchor} of {MANUAL_RESETS} manual resets left (owner's count)" if anchor is not None
              else f"{len(used)} of {MANUAL_RESETS} manual resets used")
     tally += f", {MANUAL_RESETS} again from {at(renewal(now))}"
     print(f"weekly {pct:g}%, natural reset {at(until)}; {tally}; free before it: {', '.join(map(at, slots)) or 'none'}")
-    if away is not None:
+    if stated is not None:
+        print(f"stated fill hour {abt(stated)} (--fill-by): the meter fills to {EXHAUSTED:g}% then, when the "
+              f"owner resets")
+    elif away is not None:
         print(f"owner away until {at(away)}: no manual resets planned, the meter fills to "
               f"{EXHAUSTED:g}% at the natural reset, no night guard")
     elif renews is not None and k and not slots:
@@ -1513,7 +1537,10 @@ def show_resets():
           + (f" at {rate:.2f} pts per run-hour" if rate else ""))
     print("overnight: the meter is due full before his bedtime" if night is None else
           f"overnight: at most {night[0]} runs until {at(night[1])}, so the bridge alone at "
-          f"{NIGHT_BRIDGE_FACTOR:g}x after his bedtime stays under {EXHAUSTED - NIGHT_GUARD:g}%")
+          f"{NIGHT_BRIDGE_FACTOR:g}x after his bedtime stays under {EXHAUSTED - NIGHT_GUARD:g}%"
+          if stated is None else
+          f"overnight: at most {night[0]} runs until the stated fill hour {abt(night[1])}, so the bridge "
+          f"alone at its measured rate stays under {EXHAUSTED - NIGHT_GUARD:g}%")
     if rush_active(_read(home / RUSH), pct, now):
         print("rushing: the burn runs flat out at the memory cap, on the rush model "
               "(prereset_backfill.sh RUSH_MODEL); the pace and overnight cap above are unused")
@@ -1549,6 +1576,35 @@ def set_natural_only(arg):
     return 0
 
 
+def set_fill_by(arg):
+    """--fill-by EPOCH|ISO-time|off: write FILL_BY, the owner's stated hour to have the meter full
+    (he resets then). An ISO time without an offset is Alberta's. Refuses a time past or after the
+    natural reset; off removes it."""
+    home = gitio.live_checkout(REPO)
+    if arg == "off":
+        (home / FILL_BY).unlink(missing_ok=True)
+        print(f"fill-by: off ({home / FILL_BY} removed)")
+        return 0
+    now = time.time()
+    try:
+        try:
+            until = float(arg)
+        except ValueError:
+            from zoneinfo import ZoneInfo
+            when = dt.datetime.fromisoformat(arg)
+            until = (when if when.tzinfo else when.replace(tzinfo=ZoneInfo("America/Edmonton"))).timestamp()
+        reset = now + weekly_usage.resets_in_hours("weekly")[0] * 3600
+    except (TypeError, ValueError, *weekly_usage.READ_ERRORS) as exc:
+        print(f"fill-by: need EPOCH, an ISO time or off, and a readable reset: {exc}", file=sys.stderr)
+        return 1
+    if not now < until <= reset:
+        print(f"fill-by: {arg} is not between now and the natural reset ({abt(reset)})", file=sys.stderr)
+        return 1
+    (home / FILL_BY).write_text(f"{until:.0f}\n")
+    print(f"fill-by {abt(until)} ({until:.0f}) in {home / FILL_BY}")
+    return 0
+
+
 #: why_width's words for a hold the planner chose, which stops the cloud lane too: no machine is short of
 #: anything. tools/burn_log.py asks held_by_plan, so an idle pool in one raises no alarm.
 HOLD_OVERNIGHT = "holding back so the other rooms alone can't use up the weekly quota"
@@ -1561,10 +1617,11 @@ def held_by_plan(why):
     return why.startswith((HOLD_OVERNIGHT, HOLD_ON_PACE, HOLD_BY_HAND))
 
 
-def why_width(w, need, mem, cpu, busy, held, night, detail=None):
+def why_width(w, need, mem, cpu, busy, held, night, detail=None, stated=None):
     """The cap that set width `w`, in plain words (the first of these that is at or
     under `w`: memory pressure, a busy machine, memory, cpu, the overnight cap, the
-    quota pace), or None when none binds. `night` is night_guard's (runs, wake epoch)."""
+    quota pace), or None when none binds. `night` is night_guard's (runs, epoch it guards to), `stated`
+    the owner-stated fill hour (fill_by) when one stands."""
     if held is not None and held <= w:
         return "memory pressure on the machine"
     if busy is not None and busy <= w:
@@ -1575,9 +1632,10 @@ def why_width(w, need, mem, cpu, busy, held, night, detail=None):
     if cpu is not None and cpu <= w:
         return "waiting for idle cores on the machine"
     if night is not None and night[0] <= w and (need is None or night[0] <= need):
-        return f"{HOLD_OVERNIGHT} before the owner wakes ({abt(night[1])})"
+        until = "the owner wakes" if stated is None else "the owner's stated fill hour"
+        return f"{HOLD_OVERNIGHT} before {until} ({abt(night[1])})"
     if need is not None and need <= w:
-        return HOLD_ON_PACE
+        return HOLD_ON_PACE if stated is None else f"{HOLD_ON_PACE}, to fill by the stated {abt(stated)}"
     return None
 
 
@@ -1632,7 +1690,7 @@ def widths(arg=None, floor=1):
     slots = []
     cloud, owed = None, 0.0
     rushing = natural = fit = stale = False
-    choice = None
+    choice = stated = None
     rss = burn_rss_kb()
     meminfo = room_meminfo(_read("/proc/meminfo"))
     mem = mem_cap(meminfo, rss, check_slot.reserve_kb())
@@ -1668,6 +1726,9 @@ def widths(arg=None, floor=1):
             if not plan[0] and renews is not None:
                 # Full before the natural reset takes a reset only he can press: his night is guarded.
                 plan, natural = renewal_plan(pct, now, renews), False
+            stated = fill_by(_read(home / FILL_BY), now)
+            if stated is not None:
+                plan, natural = renewal_plan(pct, now, stated), False
             if plan[0]:
                 aim_h = max(AIM_MIN_H, (plan[1] - now) / 3600)
         due = armed or reset_due(plan, slots, now)
@@ -1678,7 +1739,8 @@ def widths(arg=None, floor=1):
                     f"The burn resumes by itself once it falls.", sleep)
         runs_needed = paced_need(pct, aim_h, rate, proj)
         night = night_guard(pct, now, hours_left, plan, rate, bridge, sleep, natural,
-                            capacity_rate(ceiled(mem), rate, bridge) if rushing else None, cloud, owed)
+                            capacity_rate(ceiled(mem), rate, bridge) if rushing else None, cloud, owed,
+                            stated)
         if night is not None and runs_needed is not None and night[0] < runs_needed:
             runs_needed = night[0]
     except weekly_usage.READ_ERRORS as exc:  # an unread meter leaves the need unknown
@@ -1722,7 +1784,7 @@ def widths(arg=None, floor=1):
            "outside this machine's hours" if closed else
            "this machine's small-footprint ceiling" if top is not None and w >= top else "the weekly meter could not be read" if pct is None and w == 0 else
            HOLD_BY_HAND if limit is not None and w >= limit else
-           why_width(w, runs_needed, mem, cpu, busy, held, night, detail))
+           why_width(w, runs_needed, mem, cpu, busy, held, night, detail, stated))
     # A burn that starts nothing here needs no cores kept for it (mem_gate.burn_starved).
     publish(home / mem_gate.BURN_STATE, 0 if full or closed else runs_needed, ceiled(mem), cpu, w, why)
     shown = (f"{bridge:.1f} pts/h" if bridge is not None else "unread")
@@ -1742,11 +1804,13 @@ def widths(arg=None, floor=1):
           if pct is not None and hours_left is not None else "meter unread")
     aim = (f", aiming {aim_hours(hours_left):.2f}h out"
            if hours_left is not None and hours_left > 0 else "")
-    if plan and plan[0]:
+    if stated is not None:
+        aim = f", stated fill hour {abt(stated)} at {plan[2]:.1f} pts/h"
+    elif plan and plan[0]:
         aim = (f", {plan[0]} manual resets planned, next fill "
                f"{dt.datetime.fromtimestamp(plan[1], PACIFIC):%a %H:%M} Pacific at {plan[2]:.1f} pts/h")
     if night is not None:
-        aim += (f", overnight cap {night[0]} to his wake "
+        aim += (f", overnight cap {night[0]} to {'his wake' if stated is None else 'the stated hour'} "
                 f"{dt.datetime.fromtimestamp(night[1], PACIFIC):%a %H:%M} Pacific")
     dash = lambda v: "—" if v is None else v
     # "width W (cap: ...)" is the part that says how wide and why; what follows the dot
@@ -1772,3 +1836,10 @@ def widths(arg=None, floor=1):
           f"quota pace {dash(pace)}{plan_words}) · weekly {at}{aim}; bridge {shown}; {cores}; "
           f"{detail + '; ' if detail else ''}{pressure + '; ' if pressure else ''}was {current}", file=sys.stderr)
     return w, anywhere
+
+
+if __name__ == "__main__":  # the other commands are tools/prereset_plan.py's
+    if len(sys.argv) != 3 or sys.argv[1] != "--fill-by":
+        print("usage: burn_pace.py --fill-by EPOCH|ISO-time|off", file=sys.stderr)
+        sys.exit(2)
+    sys.exit(set_fill_by(sys.argv[2]))

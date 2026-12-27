@@ -2035,6 +2035,9 @@ def main():
     if "--refresh-bridge-mean" in sys.argv:
         rest = sys.argv[sys.argv.index("--refresh-bridge-mean") + 1:]
         return burn_pace.refresh_bridge_mean(rest[0] if rest else gitio.live_checkout(REPO))
+    if "--fill-by" in sys.argv:
+        rest = sys.argv[sys.argv.index("--fill-by") + 1:]
+        return burn_pace.set_fill_by(rest[0] if rest else "")
     if "--natural-only" in sys.argv:
         rest = sys.argv[sys.argv.index("--natural-only") + 1:]
         return burn_pace.set_natural_only(rest[0] if rest and not rest[0].startswith("-") else None)

@@ -210,6 +210,27 @@ def sleep_self_test():
                       file=sys.stderr)
 
 
+def fill_by_self_test():
+    """The owner-stated fill hour: guarded to it at the plain bridge rate; expired or absent, as before."""
+    for text, want in [("2000", 2000.0), ("1000", None), ("", None), (None, None), ("x", None)]:
+        if wrong(pp.fill_by(text, 1500.0) != want):
+            fail(f"fill_by({text!r}) = {pp.fill_by(text, 1500.0)} (want {want})")
+    stated = NOON + 8 * 3600
+    plan = (1, stated, 4.0)
+    args = (60, NOON, 60, plan, 0.5, 1.0, LEARNED)
+    # 98 - 1 - 60 - 8h x 1.0 = 29 points over 8h at 0.5: 7 runs, also where the target was natural
+    for natural in (False, True):
+        got = pp.night_guard(*args, natural, stated=stated)
+        if wrong(got != (int((pp.EXHAUSTED - pp.NIGHT_GUARD - 60 - 8) / 4), stated)):
+            fail(f"night_guard with a stated hour (natural={natural}) = {got}")
+    for gone in (NOON - 60, None):
+        if wrong(pp.night_guard(*args, stated=gone) != pp.night_guard(*args)):
+            fail(f"night_guard with stated={gone} differs from none")
+    why = pp.why_width(0, 5, None, None, None, None, (0, stated), stated=stated)
+    if wrong(not (pp.held_by_plan(why) and "stated fill hour" in why and pp.abt(stated) in why)):
+        fail(f"why_width with a stated hour = {why!r}")
+
+
 def reset_self_test():
     """Manual resets read off the CSV, the slots they leave, the plan, the
     night, and the 99% wake held for the morning."""
