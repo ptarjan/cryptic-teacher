@@ -4208,6 +4208,7 @@ class _Ledger:
     def __init__(self, queue): pass
     def compact(self): pass
     def running_units(self): return {}
+    def waiting_units(self): return {}
 stub = types.SimpleNamespace(LIMITS={}, SLOTS=0, LOG="x.log")
 uq.queue_module = lambda name: stub
 uq.Ledger = _Ledger
