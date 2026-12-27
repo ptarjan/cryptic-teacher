@@ -1453,20 +1453,15 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
         the next is downloaded, and after the last the page it began with is kept after all."""
         job = s.job
         try:
-            if s.done and s.done.result():
-                log(f"{job.day} {s.near['doc']}: grid on {s.near['how']}")
-                searches.remove(s)
-                searched(job, s.body, s.near)
+            found = bool(s.done and s.done.result())
+            if not found:
+                s.near = next(s.scans, None)
+            if s.near and not found:
+                s.body = fetch_page(job.prod, job.day, s.near)
+                s.done = hands.submit(lattice_only, s.body) if hands else concurrent.futures.Future()
+                if not hands:
+                    s.done.set_result(lattice_only(s.body))
                 return
-            s.near = next(s.scans, None)
-            if s.near is None:
-                searches.remove(s)
-                searched(job)
-                return
-            s.body = fetch_page(job.prod, job.day, s.near)
-            s.done = hands.submit(lattice_only, s.body) if hands else concurrent.futures.Future()
-            if not hands:
-                s.done.set_result(lattice_only(s.body))
         except Stop:
             raise
         except failures as ex:
@@ -1475,6 +1470,11 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
             if body is not None:
                 submit(Page(job.row, job.prod, job.day, job.doc, job.e, job.url, body, False))
                 settle(jobs[-1])
+            return
+        searches.remove(s)
+        if found:
+            log(f"{job.day} {s.near['doc']}: grid on {s.near['how']}")
+        searched(job, *((s.body, s.near) if found else ()))
 
     def searched(job, body=None, chosen=None):
         """Keep the page the search for `job`'s grid ended on: `chosen`, its PDF `body`, or `job`'s own."""
