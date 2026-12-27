@@ -282,10 +282,10 @@ def commits(old, new):
 
 def stage(puzzle):
     """(answers, hints, solved, hinted): how many a puzzle has of each, and the index's own word on whether that is all."""
-    import fetch_puzzle  # slow, so only where commits came
-    entries, solved = puzzle["entries"], fetch_puzzle.puzzle_is_solved(puzzle)
+    import puzzle_io  # slow, so only where commits came
+    entries, solved = puzzle["entries"], puzzle_io.puzzle_is_solved(puzzle)
     return (sum(bool(e.get("solution")) for e in entries), sum(bool(e.get("annotation")) for e in entries),
-            solved, solved and fetch_puzzle.puzzle_is_annotated(puzzle))
+            solved, solved and puzzle_io.puzzle_is_annotated(puzzle))
 
 
 def commit_events(old, new):

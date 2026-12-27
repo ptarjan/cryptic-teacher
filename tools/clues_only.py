@@ -866,14 +866,14 @@ def copy_of(record, index=None, original=None):
 def fold_copies(write=True, index=None):
     """[(id, original id)] of the held records of a series that carries reprints (a book) whose clues are those of a
     puzzle held with its grid (copy_of): each is that puzzle printed again, so it is retired for it as a yielding book
-    file is (fetch_puzzle.retire_yielded_book). Its file goes and renamed_ids.json names the original, a newspaper's
+    file is (puzzle_write.retire_yielded_book). Its file goes and renamed_ids.json names the original, a newspaper's
     before another book's: the book still lists a newspaper's puzzle at its own number, and tools/coverage.py no longer
     counts the copy as a puzzle without a grid. The original can arrive after the book was read, so the retire-books
     unit (.github/workflows/daily-units.yml) runs this every day."""
-    import fetch_puzzle
+    import puzzle_write
     import puzzle_paths
     import series
-    index = index or fetch_puzzle.clue_index()
+    index = index or puzzle_write.clue_index()
     out = []
     for path in files():
         record = read_path(path)
@@ -885,7 +885,7 @@ def fold_copies(write=True, index=None):
             continue
         out.append((record["id"], copy[0]))
         if write:
-            fetch_puzzle.retire_yielded_book(record["id"], path, copy[0])
+            puzzle_write.retire_yielded_book(record["id"], path, copy[0])
     return out
 
 
