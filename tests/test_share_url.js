@@ -29,6 +29,7 @@ const { execFileSync } = require("child_process");
 const { boot, ROOT } = require("../tools/fake_dom.js");
 
 const { plain: check, fails } = require("./_check.js");
+const { scriptBody } = require("./_html.js");
 
 const HOME = "https://cryptic.paultarjan.com/";
 
@@ -173,9 +174,9 @@ const where = (bar) => {
       `?p=${unique.number}&c=3D navigates to /puzzles/${unique.id}/?c=3D (got ${u.replaced})`);
     check(u.session.getItem(`ct:app:${unique.id}`) === "1",
       "with the flag that sends the write-up back into the app");
-    const head = execFileSync("python3", ["-c",
+    const head = scriptBody(execFileSync("python3", ["-c",
       "import sys; sys.path.insert(0, 'tools'); import page_puzzle; print(page_puzzle.app_return(sys.argv[1]))", unique.id],
-      { cwd: ROOT, encoding: "utf8" }).replace(/<\/?script>/g, "");
+      { cwd: ROOT, encoding: "utf8" }));
     // A browser calls the navigation location.replace makes "navigate", as it does a followed link.
     const land = (session) => {
       let to = null;

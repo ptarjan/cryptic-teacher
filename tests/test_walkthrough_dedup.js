@@ -14,6 +14,7 @@ const { app } = require("./_app.js");
 const { main, plain: check } = require("./_check.js");
 const { types } = require("../tools/data/clue_types.json");
 const { htmlText } = require("../tools/fake_dom.js");
+const { stripTags } = require("./_html.js");
 
 main(async () => {
   const { wordplaySteps: steps } = await app("walkthrough"), { ladderSteps } = await app("ladder"), { learnHref } = await app("steps");
@@ -54,7 +55,7 @@ main(async () => {
   // from the siblings when the tree does not store it), and a liberty named when an indicator is not next to its
   // fodder. The three clues are ones Paul could not follow.
   {
-    const text = (h) => htmlText(h.replace(/<[^>]*>/g, ""));
+    const text = (h) => htmlText(stripTags(h));
     const dominate = steps({ op: "container",
       indicators: [{ text: "getting into", at: 13, note: "getting into says the jumbled letters enter the building" }],
       parts: [{ words: "13 millennium 11", at: 26, gives: "DOME", note: "the naff Millennium project was the Dome" },
@@ -110,7 +111,7 @@ main(async () => {
     const html = walkthrough({ type: ["anagram", "charade"] });
     const line = (/<p class="mechanism">([\s\S]*?)<\/p>/.exec(html) || [])[1] || "";
     const names = ["anagram", "charade"].map((n) => types.find((t) => t.name === n).label);
-    check(line.replace(/<[^>]*>/g, "") === `Mechanism: ${names.join(" + ")}.`, "the mechanism line is the type names: " + line);
+    check(stripTags(line) ===`Mechanism: ${names.join(" + ")}.`, "the mechanism line is the type names: " + line);
     check(!types.some((t) => t.blurb && html.includes(t.blurb)), "and the walkthrough prints no type's blurb");
     const links = [...line.matchAll(/<a class="learn-link" href="([^"]*)#[a-z-]+"/g)].map((m) => m[1] + "#x");
     check(links.length === 2 && links.every((h) => h === learnHref("x")), "each type name links to its lesson section: " + line);

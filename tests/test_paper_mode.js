@@ -26,6 +26,7 @@
 const fs = require("fs");
 const path = require("path");
 const { boot } = require("../tools/fake_dom.js");
+const { stripComments } = require("./_html.js");
 const part = require("./_slices.js").parts(3);  // each section below boots the app itself, and runs in one slice
 
 const ID = "cryptic-30066";
@@ -79,7 +80,7 @@ function pickerSays(t) {
 function around(html) {
   const out = {}, open = [];
   const tags = /<(\/?)([a-z][\w-]*)((?:[^>"']|"[^"]*"|'[^']*')*)>/gi;
-  for (const [, shut, tag, attrs] of html.replace(/<!--[\s\S]*?-->/g, "").matchAll(tags)) {
+  for (const [, shut, tag, attrs] of stripComments(html).matchAll(tags)) {
     if (shut) {
       const at = open.map((o) => o.tag).lastIndexOf(tag);
       if (at >= 0) open.length = at;
