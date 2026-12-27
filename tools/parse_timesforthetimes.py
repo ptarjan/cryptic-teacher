@@ -1134,9 +1134,11 @@ def trim_continuations(entries):
 def read_by_eye(rec, table):
     """rec with the lights `table` (a BY_EYE file) holds for its post laid over the parser's; a
     linked answer any of whose lights is named there is the table's whole, as is an unnumbered
-    clue whose answer the table numbers."""
-    fix = {(int(k.split()[0]), k.split()[1]): v
-           for k, v in table.get(str(rec["post_id"]), {}).items() if k != "_"}
+    clue whose answer the table numbers. A "number" there is the puzzle's, for a title that misprints it."""
+    row = table.get(str(rec["post_id"]), {})
+    if row.get("number"):
+        rec = {**rec, "number": row["number"]}
+    fix = {(int(k.split()[0]), k.split()[1]): v for k, v in row.items() if k not in ("_", "number")}
     if not fix:
         return rec
     entries = [e for e in rec["entries"] if (e["number"], e["direction"]) not in fix]
