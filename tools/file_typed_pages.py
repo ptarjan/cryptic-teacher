@@ -56,6 +56,7 @@ import re
 import tempfile
 from pathlib import Path
 
+import enumeration
 import file_held_copies as held_copies
 import source_rows
 
@@ -503,14 +504,22 @@ def told_grids(fgl, ours, told):
     return [{"grid": bar_grid(rows), "fit": {"exact": True, "rows": rows, "printed": printed, "disagree": []}}], rows, None
 
 
-def meant_counts(pid, clues):
-    """(`clues` with each count the paper printed wrong as its row says the light reads (source_rows.printed_count_wrong),
-    {light: the printed count}): the join, its fit and the completeness test go by that, and printed_back files the print.
-    A count with no row is left, and refused where it does not fill its light."""
+def meant_counts(pid, clues, waived=None):
+    """(`clues` with each count the join is not to go by replaced by the one the light reads, {light: the printed count}):
+    the join, its fit and the completeness test go by that, and printed_back files the print. Such a count is one the
+    paper printed wrong, with its row (source_rows.printed_count_wrong), or, where the preamble says the counts are not
+    all the lights' (source_rows.counts_waived; `waived`: {light: its squares} of the told grid), one that does not fill
+    its light. Any other is left, and refused where it does not fill."""
     out, printed = dict(clues), {}
     for light, clue in clues.items():
-        if meant := source_rows.printed_count_wrong(pid, light, clue.get("enumeration")):
-            out[light], printed[light] = {**clue, "enumeration": meant}, clue["enumeration"]
+        said = clue.get("enumeration")
+        meant = source_rows.printed_count_wrong(pid, light, said)
+        if not meant and said and waived and light in waived:
+            cells = sum(waived.get(g, 0) for g in dict.fromkeys([light, *(clue.get("group") or ())]))
+            if sum(enumeration.counts(said)) != cells:
+                meant = str(cells)
+        if meant:
+            out[light], printed[light] = {**clue, "enumeration": meant}, said
     return out, printed
 
 
@@ -1197,7 +1206,6 @@ def main(argv=None):
                 if light in laid["clues"]:
                     laid["clues"][light]["group"] = list(group)
         given = "rows" in told or "add" in told
-        laid["clues"], misprinted = meant_counts(pid, laid["clues"])
         preamble, remark = preamble_of(reading.get("preamble"), said)
         dates = dict(dated_of("listener"))
 
@@ -1209,10 +1217,12 @@ def main(argv=None):
                 found_grids, why = typed_listener_grids(fgl, page, typed, clues)
             if why:
                 return None, {}, why
-            puzzle, verdict, why = listener_puzzle(fgl, laid, found_grids, readers,
+            lit = __import__("reconstruct_grid").light_cells(rows_told) if rows_told else {}
+            waived = source_rows.counts_waived({"preamble": preamble}) and {f"{n}-{d}": len(c) for (n, d), c in lit.items()}
+            meant, misprinted = meant_counts(pid, laid["clues"], waived)
+            puzzle, verdict, why = listener_puzzle(fgl, {**laid, "clues": meant}, found_grids, readers,
                                                    {k for k, (text, _) in own.items() if text.strip()}, list(said.values()))
             if not why and rows_told:
-                lit = __import__("reconstruct_grid").light_cells(rows_told)
                 if verdict.get("flipped") or {(e["number"], e["direction"], e["length"]) for e in puzzle["entries"]} \
                         != {(n, d, len(c)) for (n, d), c in lit.items()}:
                     why = "held: the joined grid is not the told one"
@@ -1226,7 +1236,7 @@ def main(argv=None):
         ours = [g for gs in grids for g in gs if g["fit"]]
         counted, unsettled = None, None
         if not given:  # a told grid was settled against the picture: the counts are not asked for another
-            counted, unsettled = counted_grid(fgl, ours, laid["clues"])
+            counted, unsettled = counted_grid(fgl, ours, meant_counts(pid, laid["clues"])[0])
             row["counts"] = "settled" if counted else unsettled
         puzzle, verdict, why = judged_by_counts(fgl, ours, counted, judge)
         row.update({k: verdict[k] for k in ("flipped", "mended", "cites", "lenient", "counted") if verdict.get(k)})

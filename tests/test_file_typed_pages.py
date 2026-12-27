@@ -398,6 +398,12 @@ def test_a_count_with_no_misprint_row_is_refused_as_ever():
     assert fgl.lights_fit(["....", "####"], read) == "count disagrees for 1-across"
 
 
+def test_a_light_the_counts_are_waived_for_takes_its_told_squares():
+    clues = {"1-across": {"text": "x", "enumeration": "3"}, "3-down": {"text": "y", "enumeration": "4"}}
+    read, printed = typed.meant_counts("listener-0", clues, {"1-across": 5, "3-down": 4})
+    assert read["1-across"]["enumeration"] == "5" and read["3-down"] == clues["3-down"] and printed == {"1-across": "3"}
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):
