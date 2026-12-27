@@ -48,8 +48,8 @@ same("a letter-level alteration keeps its own op", genius_puzzles.steps_for("SAL
      [{"op": "substitution"}])
 
 
-def replaced(preamble):
-    p = {"id": "x-2", "preamble": preamble, "entries": [
+def replaced(preamble, **held):
+    p = {"id": "x-2", "preamble": preamble, **held, "entries": [
         {"number": 1, "direction": "across", "length": 6, "solution": "NELLIE",
          "alteration": {"from": "ELEPHANT", "steps": [{"op": "replacement"}]},
          "clue": {"text": "Big beast", "enumeration": "8"}}]}
@@ -63,6 +63,18 @@ same("a replacement stands where the preamble says the other partner is entered"
 same("and where it says answers are switched to another word",
      replaced("Before entry the grid, these solutions must be switched to another word connected to them all."), [])
 same("but not under a preamble that does not say so", replaced("Answers are entered reversed."), ["ALTERED"])
+
+
+def reported(text):
+    return replaced("", preambleReport={"from": "blog", "text": text})
+
+
+same("a reported preamble says it too (Genius 121)",
+     reported("Nineteen clues have no definition: the wordplay leads to one member of a well-known pairing, "
+              "and the grid entry is the other member of that pairing."), [])
+same("a reported preamble without the statement does not",
+     reported("Nineteen clues have no definition: the wordplay leads to one member of a well-known pairing."),
+     ["ALTERED"])
 
 same("a preamble that says figures are in squares is read as stating digits",
      source_rows.digits_stated({"preamble": "the missing letters must be entered figuratively."}), True)

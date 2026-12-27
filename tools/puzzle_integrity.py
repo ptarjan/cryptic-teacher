@@ -1245,15 +1245,18 @@ ALTERATION_OPS = {
 
 #: A preamble that has the entry be another word than the clue's: Genius 105 "the required grid entry, however,
 #: is the other partner in the pairing", Genius 212 "must be switched to another word connected to them all",
-#: Canberra 900718 "clues are for their respective 21s" (BUNTER clued, WIMSEY, whose foil he is, entered).
+#: Canberra 900718 "clues are for their respective 21s" (BUNTER clued, WIMSEY, whose foil he is, entered),
+#: Genius 121's report "the grid entry is the other member of that pairing".
 REPLACED_WORD = re.compile(r"(?is)\bis\s+the\s+other\s+partner\b|\bswitched\s+to\s+another\s+word\b"
-                           r"|\bclues\s+are\s+for\s+their\s+respective\s+\d+s\b")
+                           r"|\bclues\s+are\s+for\s+their\s+respective\s+\d+s\b"
+                           r"|\bgrid\s+entry\s+is\s+the\s+other\s+member\s+of\s+that\s+pairing\b")
 
 
 def replaces_word(puzzle):
-    """Whether the puzzle's preamble says answers are replaced by another whole word before entry
-    (REPLACED_WORD): the one case a `replacement` alteration step stands."""
-    return bool(REPLACED_WORD.search((puzzle or {}).get("preamble") or ""))
+    """Whether the puzzle's special instructions, printed or reported (preamble_grants.stated), say answers
+    are replaced by another whole word before entry (REPLACED_WORD): the one case a `replacement`
+    alteration step stands."""
+    return bool(REPLACED_WORD.search(preamble_grants.stated(puzzle or {})))
 
 
 def states_numerals(puzzle, eid):
