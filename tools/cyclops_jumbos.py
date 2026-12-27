@@ -19,6 +19,12 @@ and checked against the issue's archive.org OCR text):
       crosses are turned black for matching the grid to the clue list, and
       each light is filed whole in `unclued`, with "shadedAnswers", the words
       the next issue's printed solution gives them, in the same order.
+
+Where neither the captures nor a scan holds the caption or the diagram,
+"preambleReport" and "preambleGrants" (docs/PUZZLE_FORMAT.md) stand for
+"preamble", and "grid" for the scan's grid: the one grid the clue numbers and a
+solver's blog answers make, with "gridFrom" saying how (No 459, whose ring
+letters the blog quotes; the page is `gridOrigin: reconstructed`).
 """
 
 import json
@@ -85,7 +91,9 @@ def shaded_masked(grid, runs):
 def apply(puzzle, cfg):
     """Carry the preamble into `puzzle`, make its unclued light(s), or return
     (None, why)."""
-    puzzle["preamble"] = cfg["preamble"]
+    for key in ("preamble", "preambleReport", "preambleGrants"):
+        if key in cfg:
+            puzzle[key] = cfg[key]
     unclued = []
     if "ring" in cfg:
         d = puzzle["dimensions"]

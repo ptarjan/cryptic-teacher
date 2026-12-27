@@ -520,8 +520,12 @@ def build(num, held):
             return None, "two scans' page images print different clues under this number"
         import cyclops_jumbos
         jumbo = cyclops_jumbos.config(num)
+        solved = (jumbo or {}).get("grid")
         puzzle, why = from_rows(num, rows, held.get("answers"),
-                                hand_grid(num) or page_grid(ts), jumbo=jumbo)
+                                solved or hand_grid(num) or page_grid(ts), jumbo=jumbo)
+        if puzzle is not None and solved:
+            # Solved from the clues and a blog's answers, not read off a page.
+            puzzle.pop("gridFromScan", None)
         if puzzle is not None and jumbo:
             puzzle, why = cyclops_jumbos.apply(puzzle, jumbo)
         if puzzle is None:
