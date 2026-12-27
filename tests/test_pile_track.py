@@ -2,6 +2,9 @@
 """tools/pile_track.py on its own clock: events land on the right pile, and only a pile that truly stands still, where
 a record of its work reaches here, wakes its owner, once a spell."""
 import json
+import os
+import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
@@ -157,4 +160,14 @@ state = fresh(ftcryptic__own_page=16)
 state["piles"]["ftcryptic/own-page"].update(until=T + 9000, why="a private reason")
 assert pt.public(state, T + 4000) == {"at": T + 4000, "piles": {"ftcryptic": {"own-page": {
     "is": "wait", "work": T, "done": T, "until": T + 9000}}}}
+
+# `note` and `wait` say so, and exit 1, where there is no store to record in.
+with tempfile.TemporaryDirectory() as d:
+    for store, code in ((Path(d) / "missing", 1), (Path(d), 0)):
+        for cmd in (["note"], ["wait", "--until", "2026-12-27T09:00", "--why", "a fix"]):
+            run = subprocess.run([sys.executable, pt.__file__, cmd[0], "azed", "copy", *cmd[1:]], capture_output=True,
+                                 text=True, env={**os.environ, "PILE_TRACK_STATE": str(store)})
+            assert run.returncode == code, (cmd, run.stderr)
+            assert (str(store) in run.stderr) == bool(code)
+    assert [json.loads(x)["action"] for x in (Path(d) / "notes.jsonl").read_text().splitlines()] == ["read", "wait"]
 print("ok")

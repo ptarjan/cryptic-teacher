@@ -672,12 +672,14 @@ def main(argv=None):
         tick(args.alarm, args.publish)
     elif args.cmd == "show":
         show(load(STATE, {"piles": {}}), time.time())
-    elif args.cmd == "note":
-        pile_notes.add(args.paper, args.pile, args.action, key=args.key)
-    elif epoch(args.until):
-        pile_notes.add(args.paper, args.pile, "wait", until=args.until, why=args.why)
     else:
-        ap.error("--until is not an ISO time")
+        if args.cmd == "wait" and not epoch(args.until):
+            ap.error("--until is not an ISO time")
+        more = {"key": args.key} if args.cmd == "note" else {"until": args.until, "why": args.why}
+        if not pile_notes.add(args.paper, args.pile, args.action if args.cmd == "note" else "wait", **more):
+            print(f"nothing recorded: no pile tracker store here ({pile_notes.STORE}); run it on the home server "
+                  "or ask #cryptic-crosswords to", file=sys.stderr)
+            return 1
 
 
 if __name__ == "__main__":
