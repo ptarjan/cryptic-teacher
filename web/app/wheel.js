@@ -11,35 +11,19 @@ import { renderHintPanel } from "./panel.js";
 
   // ---------- doing the anagram ----------
   //
-  // Spotting that a clue IS an anagram is the easy half. Rearranging eleven
-  // letters in your head is the half people actually fail at, and they fail for
-  // a reason the page was causing: the fodder is printed as a word, so the eye
-  // keeps re-reading it in the one order that is certainly wrong.
-  //
-  // The letters go round a ring instead, which is what setters have always told
-  // solvers to do on paper — no start, no end, nothing to re-read. Shuffle deals
-  // them again, and a tile can be struck out as it is placed. There is no
-  // dictionary behind it and there will not be one: a box that hands back the
-  // word answers the clue, and answering the clue is what the last rung is for.
-  //
-  // One wheel, behind the Letters tab on the step track. The tab appears once
-  // the clue is known to be an anagram, whole or in part: its type includes
-  // the anagram family and the Clue type step is open (picked right, or told),
-  // or the Pieces step is. Opening it is free and is never a hint. It works one
-  // way wherever it came from: the clue's words add or remove their letters,
-  // typing adds letters, a tap selects a letter and a second tap or Backspace
-  // crosses it off, and a letter already in the grid sits fixed. The wheel is
-  // dealt the fodder once per clue, and only when the WHOLE answer is an
-  // anagram (Paul 10-30: never for a part): a right Anagram pick in Clue type
-  // brings the tab to the front with the fodder dealt, and if that never
-  // happened, every piece out on the Pieces step does.
+  // The clue's letters go round a ring, which has no start or end, so the eye cannot keep re-reading the fodder as
+  // printed. No dictionary stands behind it: a box that hands back the word would answer the clue, which is the
+  // last step's job.
+  // One wheel, behind the free Letters tab on the step track (lettersTab says when a clue has it). It starts
+  // empty: the clue's words add or remove their letters and typing adds letters. A tap selects a letter, a second
+  // tap or Backspace crosses it off, and a letter already in the grid sits fixed.
+  // The tab comes to the front once per clue by itself, and only when the WHOLE answer is an anagram: on a right
+  // Anagram pick in Clue type, else when every piece is out on the Pieces step (dealWheel).
   export let ring = null;     // { key, letters, order, struck, sel, words, forbidden, dealt }: the current clue's wheel
-  // Every clue's wheel, by entryKey, so going to another clue and back finds the
-  // letters as they were left (selected, crossed off, shuffled). In memory only.
+  // Every clue's wheel, by entryKey, so coming back to a clue finds its letters as they were left. In memory only.
   const rings = {};
-  // Clues whose wheel has already been dealt (by the Clue type pick or the
-  // Pieces step), so a tab picked over it stays in front. In memory only: the
-  // save format does not change.
+  // Clues whose wheel has already come to the front by itself (dealWheel), so it does so only once. In memory
+  // only.
   export const wheelDealt = new Set();
   // A fresh attempt, or another puzzle: every clue's letters start over.
   export function forgetWheels() {
@@ -47,14 +31,9 @@ import { renderHintPanel } from "./panel.js";
     Object.keys(rings).forEach((k) => delete rings[k]); ring = null;
   }
 
-  // Deal an order that is neither the fodder as written nor the answer as
-  // spelled. Landing on either would make a shuffle look broken, and landing on
-  // the answer would hand over the solve by luck a rung early.
-  //
-  // `from` and `spots` are how a re-shuffle keeps the settled letters where they
-  // are: only the ring POSITIONS in `spots` trade places, everything else is
-  // carried through untouched. Omit both and it deals the whole ring, which is
-  // the opening deal.
+  // Deal an order that spells none of the `forbidden` words.
+  // `from` and `spots` are for a re-shuffle: only the ring POSITIONS in `spots` trade places, and the rest of
+  // `from` is carried through untouched. Omit both to deal the whole ring.
   export function dealRing(letters, forbidden, from, spots) {
     const bad = forbidden.map((w) => (w || "").toUpperCase().replace(/[^A-Z]/g, ""));
     const base = from || letters.map((_, i) => i);
@@ -72,20 +51,13 @@ import { renderHintPanel } from "./panel.js";
     return order;  // repeated letters can make every deal a forbidden one
   }
 
-  // True once the hidden #ana-kbd input has real DOM focus — read straight off
-  // document.activeElement rather than tracked in a variable, because #ana-kbd
-  // lives outside the hint panel (see its wiring below) and so survives every
-  // redraw the ring itself goes through; activeElement is therefore always the
-  // live answer, even the instant after a keystroke has just rebuilt the disc.
+  // Whether the hidden #ana-kbd input has focus. Read off document.activeElement, not tracked in a variable:
+  // #ana-kbd lives outside the hint panel, so it keeps its focus while the disc is rebuilt.
   function ringKbdFocused() {
     return !!(document.activeElement && document.activeElement.id === "ana-kbd");
   }
 
-  // The anagram the ring deals: the one whose gives is the whole answer, else
-  // the longest one. A part-anagram is still the step a solver gets stuck
-  // rearranging (CHOMPED is CHO(MP)ED, and the work is turning COD HE into
-  // CHOED), so a clue typed anagram gets a ring whichever piece the shuffle
-  // makes. ringPins compares letter sets, so only a whole-answer fodder pins.
+  // The clue's main anagram: the one whose `gives` is the whole answer, else the one with the longest fodder.
   export function ringAnagram(ann) {
     const want = wpLetters((ann || {}).answer);
     const all = (((ann || {}).assembly) || {}).anagrams || [];
@@ -99,26 +71,15 @@ import { renderHintPanel } from "./panel.js";
     return wpLetters(a && a.fodder);
   }
 
-  // The answer's words, one ring each. A ring reads clockwise from the top as
-  // position 1 of the answer onwards, and that only says anything if you can see
-  // where a word of it ends: "KNIGHTS ERRANT" drawn as one circle of thirteen
-  // pins the K somewhere and tells you nothing further. Cut
-  // into a seven and a six, the same pin says which word the letter is in and
-  // where. A one-word answer has exactly one ring.
+  // The answer's words. The ring reads clockwise from the top as position 1 of the answer onwards, so a pinned
+  // letter only says something if you can see where each word ends (see wordCuts).
   const ringWords = (ann) =>
     String((ann || {}).answer || "").toUpperCase().split(/[^A-Z]+/).filter(Boolean);
 
-  // A letter already in the grid is not part of the anagram any more: it has a
-  // POSITION, and the ring is the one place that position can be shown. So it
-  // pins its tile to the matching spot — the tile at the top is letter 1 of the
-  // answer, and each step clockwise is the next letter — and every deal works
-  // round the pins.
-  //
-  // Only when the fodder is the whole answer: an anagram of one piece of a
-  // charade has no letter i of the answer to be pinned to, and comparing the
-  // two letter sets is the cheapest way to tell those apart. It also switches
-  // the pins off the moment the solver types into the ring, which is right —
-  // an edited set of letters is no longer the one the grid is spelling.
+  // A letter already in the grid has a POSITION, so it pins its tile to the matching spot (the top tile is letter
+  // 1 of the answer, then clockwise), and every deal works round the pins. Returns { position: letter index }.
+  // Only when the letters on the ring are exactly the answer's: an anagram of one piece has no letter i of the
+  // answer to be pinned to, and neither has a set the solver is still building.
   function ringPins(letters, key) {
     const pins = {};
     const e = currentEntry();
@@ -140,10 +101,8 @@ import { renderHintPanel } from "./panel.js";
     return pins;
   }
 
-  // Rebuild the draw order with each pinned letter at its own position and
-  // everything else falling into what is left, in the order it was already in.
-  // Placing a letter therefore slides one tile aside instead of re-dealing the
-  // ring under the solver.
+  // The draw order with each pinned letter at its own position and the rest in the order they already had, so
+  // placing a letter slides one tile aside instead of re-dealing the ring.
   function applyRingPins(order, pins) {
     const pinned = {};
     Object.keys(pins).forEach((p) => { pinned[pins[p]] = true; });
@@ -151,21 +110,16 @@ import { renderHintPanel } from "./panel.js";
     return order.map((_, pos) => (pins[pos] === undefined ? rest.shift() : pins[pos]));
   }
 
-  // The fodder the Pieces step deals into the wheel, or "" when it deals
-  // nothing. Paul 10-30: "An anagram for part of a clue shouldn't show the
-  // wheel the building blocks. Only when it is all." So a part-anagram
-  // (CHO(MP)ED) deals nothing, and three letters have six arrangements you can
-  // see at once, so a wheel would be furniture rather than help.
+  // The fodder that makes the wheel worth opening by itself, or "". Nothing for an anagram of only part of the
+  // answer, nor for three letters, whose six arrangements can be seen at once.
   function wheelFodder(ann) {
     if (!ann || !(ann.type || []).includes("anagram") || partAnagram(ann)) return "";
     const fodder = ringFodder(ann);
     return fodder.length < 4 ? "" : fodder;
   }
 
-  // Opens the wheel on this clue, once, EMPTY: the solver supplies the fodder
-  // (typing, or the clue's words) and nothing is dealt for them. It opens only
-  // where a wheel is help (wheelFodder: a whole-answer anagram of four letters
-  // or more). `dealt` marks it as the Pieces step's workbench.
+  // Opens the wheel on this clue, once, EMPTY: the solver supplies the fodder. Only where wheelFodder has some;
+  // returns whether it opened. `dealt` marks a wheel opened this way (see strikeRingTile).
   export function dealWheel(e, ann) {
     const key = entryKey(e);
     wheelDealt.add(key);
@@ -176,9 +130,8 @@ import { renderHintPanel } from "./panel.js";
     return true;
   }
 
-  // Rule 6: the letters the solver has put on the wheel are the right fodder.
-  // Free to confirm: it is derived from the wheel, charges nothing, and is what
-  // lets the ledger open the anagram's piece (ringProves) without a hint.
+  // Whether the letters on the wheel are the right fodder. Free to confirm: it lets the ledger open the anagram's
+  // piece without a hint (ringProves in ledger.js).
   export function fodderRight(e) {
     const ann = annOf(e), r = rings[entryKey(e)], a = ringAnagram(ann);
     if (!r || !a || !r.letters.length) return false;
@@ -186,10 +139,8 @@ import { renderHintPanel } from "./panel.js";
     return !!want && r.letters.slice().sort().join("") === want;
   }
 
-  // Whether this clue has the Letters tab (see the top of this file): unsolved,
-  // its type in the anagram family, and that known from the Clue type or
-  // Pieces step being open. The family is the type's own structure, the same
-  // one the Clue type step grades by.
+  // Whether this clue has the Letters tab: unsolved, its type in the anagram family (the same family the Clue type
+  // step grades by), and that known because the Clue type or Pieces step is open.
   export function lettersTab(e, ann) {
     if (!ann || isEntrySolved(e)) return false;
     const anagram = familyOf(["anagram"]).name;
@@ -197,9 +148,8 @@ import { renderHintPanel } from "./panel.js";
     return isShown(e, "type") || isShown(e, "blocks");
   }
 
-  // The wheel for this clue, empty if it has never been opened here. Nothing
-  // is dealt into an empty one because nothing is known, so `forbidden` is
-  // empty: there is no fodder or answer to steer a shuffle away from.
+  // The wheel for this clue, empty if it has never been opened here. `forbidden` is empty too: nothing is dealt,
+  // so there is no fodder or answer to steer a shuffle away from.
   export function wheelHTML(e, ann) {
     const key = entryKey(e);
     if (!ring || ring.key !== key) {
@@ -209,13 +159,9 @@ import { renderHintPanel } from "./panel.js";
     return fodderRight(e) ? drawn + `<p class="ana-ok muted">Those are the right letters.</p>` : drawn;
   }
 
-  // The clue's own words, already on screen in #hint-clue, are the wheel's
-  // picker (pickableClueHTML draws them as buttons while it is open): tap one
-  // to add its letters to the ring, tap it again to take them out. A word in
-  // the ring is drawn selected, keyed by its token index in the clue.
-
-  // Add or remove a whole clue word. Removing drops that word's tiles and
-  // renumbers the rest, since struck marks and the draw order are by position.
+  // Add or remove a whole clue word: while the wheel is open the clue's words are its picker (pickableClueHTML).
+  // `wi` is the word's token index in the clue. Removing drops that word's tiles and renumbers the rest, since
+  // struck marks and the draw order are by position.
   export function toggleRingWord(wi, word) {
     if (!ring) return;
     const prevRects = ringTileRects();
@@ -249,18 +195,11 @@ import { renderHintPanel } from "./panel.js";
 
   // The order the tiles are drawn in, settled round the letters the grid already holds.
   function settleRing(key) {
-    // The pins are recomputed on EVERY render rather than kept on `ring`,
-    // because the thing they are read off — the letters in the grid — changes
-    // under the ring while it is open. Typing a crossing letter has to move its
-    // tile to where it belongs without being told.
+    // Recomputed on EVERY render, not kept: the letters in the grid change while the ring is open.
     ring.pins = ringPins(ring.letters, key);
     ring.order = applyRingPins(ring.order, ring.pins);
-    // The deal is checked against the forbidden words BEFORE the pins move its
-    // tiles, so a clean deal can still pin into one: with the M of MERIT already
-    // in the grid, the other four letters fall in deal order behind it, and one
-    // deal in 24 lands on MERIT itself. The check is therefore made again on what
-    // is actually drawn, and a forbidden word re-deals only the positions still
-    // in play, the way the shuffle button does.
+    // A deal is checked against the forbidden words BEFORE the pins move its tiles, so a clean deal can still pin
+    // into one. Check again what is actually drawn, and re-deal only the positions still in play, as Shuffle does.
     const spelled = ring.order.map((i) => ring.letters[i]).join("");
     const bad = ring.forbidden.map((w) => (w || "").toUpperCase().replace(/[^A-Z]/g, ""));
     if (bad.indexOf(spelled) >= 0) {
@@ -272,10 +211,8 @@ import { renderHintPanel } from "./panel.js";
     }
   }
 
-  // One ring per word of the answer, in order, as long as the words account
-  // for exactly the letters in hand: typing into the ring makes a set that is
-  // no longer the answer's, and a cut that does not add up would put a word
-  // boundary at a letter that is not one.
+  // The lengths of the runs the ring is cut into: one per word of the answer, but only while the words account for
+  // exactly the letters in hand. Otherwise a cut would put a word boundary where there is none.
   function wordCuts(ann) {
     const n = ring.letters.length;
     const lens = ringWords(ann).map((w) => w.length);
@@ -283,8 +220,7 @@ import { renderHintPanel } from "./panel.js";
     return cuts;
   }
 
-  // A tile is the same button whichever shape it sits in; only where it goes
-  // differs, so the ring and the line share it.
+  // One tile, shared by the ring and the line. Only its place differs.
   function tileHTML(idx, w, x, y, extra) {
     const fixed = Object.values(ring.pins).includes(idx);
     const chosen = String(ring.sel) === String(idx) && !ring.struck[idx];
@@ -299,14 +235,9 @@ import { renderHintPanel } from "./panel.js";
                  top:calc(50% + ${y}px)${extra || ""}">${ring.letters[idx]}</button>`;
   }
 
-  // The ring grows with the fodder so the tiles never overlap; the disc is
-  // sized off the same radius so the box is never taller than its contents.
-  // What has to clear is the straight line between two neighbouring tiles,
-  // not the arc through them: spacing the centres by arc length (n * pitch /
-  // 2PI) leaves a chord of 2R*sin(PI/n), which is shorter than the tile at
-  // every length and gets worse the more letters there are. Solving the chord
-  // for the pitch instead is the right sum. Capped so a
-  // very long fodder cannot push the disc wider than a phone.
+  // The ring grows with its letters so the tiles never overlap. What has to clear is the straight line between two
+  // neighbouring tiles, so the radius is solved from the chord (2R*sin(PI/n)), not the arc, which would leave them
+  // too close. Capped so a long fodder cannot push the disc wider than a phone.
   const PITCH = 42;
 
   const MAXW = 314;  // the widest the ring itself is ever drawn
@@ -326,21 +257,15 @@ import { renderHintPanel } from "./panel.js";
     return rows;
   }
 
-  // Once a letter is pinned the circle is the wrong shape. A ring says the
-  // letters have no order, and a pinned letter is exactly a piece of order:
-  // it is letter 4 of the answer, not "somewhere round there". Counting
-  // clockwise from the top to find slot 4 is work the solver should not be
-  // doing, so with any pin the tiles stand in a LINE in answer order, the
-  // way the light itself runs, each pinned letter in its own slot and the
-  // free ones filling the slots between. Words are split by a gap, and a word
-  // that would push the line wider than the ring ever gets starts a new row.
-  // No pins, no order: the ring stays.
+  // A ring says the letters have no order, and a pinned letter is a piece of order. So with any pin the tiles
+  // stand in a LINE in answer order, each pinned letter in its own slot and the free ones between. Words are split
+  // by a gap, and one that would make the line wider than MAXW starts a new row.
   function lineHTML(cuts, focus) {
     const rows = lineRows(cuts);
     const width = (r) => r.reduce((a, [, , len]) => a + len, 0) + r.length - 1;
     const widest = Math.max(...rows.map(width));
-    // A single word longer than the panel is wide closes the tiles up rather
-    // than wrapping mid-word, which would put a break where the answer has none.
+    // A word too long for the panel closes its tiles up: wrapping mid-word would show a break the answer does not
+    // have.
     const pitch = Math.min(PITCH, Math.floor(MAXW / widest));
     const narrow = pitch < PITCH ? `;min-width:0;width:${pitch - 3}px;padding-left:0;padding-right:0` : "";
     const ROW = 46;
@@ -359,20 +284,11 @@ import { renderHintPanel } from "./panel.js";
       widest * pitch + 44}px;height:${rows.length * ROW + 26}px">${tiles}</div>`;
   }
 
-  // ONE ring, with a gap in it where each word of the answer ends. Two rings
-  // side by side would be two objects to compare — which is the four and which
-  // the five would have to be counted rather than seen. A break in a single
-  // circle is the same fact told once: the
-  // letters are still one jumble, which is what an anagram is, and the shape
-  // of the answer is drawn through them rather than beside them.
-  //
-  // A break costs one tile's worth of arc, so the circle is sized for the
-  // letters plus the gaps and the pitch between neighbours holds either side
-  // of one. There is a break after EVERY word, the last one included: a
-  // circle has no end, so a gap only between words leaves the last word
-  // running straight into the first and the reader counting to find where
-  // one stops. One word gets no breaks at all — an unbroken ring is the
-  // whole point of it.
+  // ONE ring, with a gap where each word of the answer ends: two rings would have to be counted to tell which word
+  // is which.
+  // A gap costs one tile's worth of arc, so the circle is sized for the letters plus the gaps. There is a gap
+  // after EVERY word, the last one included, or the last word would run straight into the first. One word gets
+  // none.
   function circleHTML(cuts, focus) {
     let from = 0;
     const slots = ring.letters.length + (cuts.length > 1 ? cuts.length : 0);
@@ -393,17 +309,10 @@ import { renderHintPanel } from "./panel.js";
   }
 
   function ringDraw(ann, key) {
-    // Letters and order are read off `ring` from here on, not off the fresh
-    // fodder split above: typing into the ring (addRingLetter/removeLastRingLetter)
-    // edits `ring.letters` directly, and a re-render must draw what is there now,
-    // not re-deal the clue's original fodder out from under an edit in progress.
     settleRing(key);
     const cuts = wordCuts(ann);
-    // ana-focus is a plain function of activeElement at render time, not of a
-    // focus/blur listener toggling a class: the disc is thrown away and rebuilt
-    // on every keystroke (a new tile has to be drawn), so anything the DOM
-    // itself would have set on the old disc is gone with it. Deriving the class
-    // fresh on every render is what makes the ring survive its own redraws.
+    // The class is derived on every render, not toggled by a focus listener: the disc is rebuilt on every
+    // keystroke, and a class set on the old one would go with it.
     const focus = ringKbdFocused() ? " ana-focus" : "";
     const disc = Object.keys(ring.pins).length ? lineHTML(cuts, focus) : circleHTML(cuts, focus);
     return `<div class="anagram-ring">
@@ -414,16 +323,9 @@ import { renderHintPanel } from "./panel.js";
 
   // ---------- animating the ring ----------
   //
-  // A plain redraw blinks the letters into a new order and the eye has nothing
-  // to follow, which is the one thing a physical set of tiles gives you for
-  // free. FLIP fixes that without a library — measure every
-  // tile's rect before the redraw, let the redraw happen, then for each tile
-  // that still exists work out how far it moved and play that distance
-  // backwards as a transform, so the tile appears to still be at its old spot
-  // and animates from there back to zero. A tile with no old rect is new (typed
-  // in) and gets a pop-in instead; a tile that has no new rect was deleted
-  // (Backspace) and gets a fading ghost planted at its last known position,
-  // since the real element is already gone by the time this runs.
+  // FLIP: measure every tile before the redraw, then play the distance each one moved backwards as a transform, so
+  // it slides from its old spot. A tile with no old rect is new and pops in. A deleted one gets a fading ghost
+  // (ghostRingTile).
   export function ringTileRects() {
     const rects = {};
     const panel = $("hint-panel");
@@ -464,9 +366,8 @@ import { renderHintPanel } from "./panel.js";
     });
   }
 
-  // Backspace removes a tile that is already gone from the DOM by the time
-  // playRingFlip runs, so there is nothing left to animate out — a ghost stands
-  // in for it, planted at its last real position and faded there.
+  // The removed tile is already gone from the DOM after the redraw, so a ghost at its last position fades in its
+  // place.
   function ghostRingTile(rect, text) {
     if (reduceMotion() || !rect || !document.body) return;
     const ghost = document.createElement("div");
@@ -493,13 +394,9 @@ import { renderHintPanel } from "./panel.js";
 
   // ---------- tapping a tile ----------
   //
-  // Paul 11-08: "the wheel for removing letters", the way Minute Cryptic's
-  // does it. A tap on a live tile SELECTS it (ring.sel), and tapping another
-  // moves the selection: one tap is a look, never a commitment, so a finger
-  // that lands on the wrong letter costs nothing. The second tap on the same
-  // tile, or Backspace while it is selected, crosses it off. A crossed-off tile
-  // still comes back on a single tap, because putting a letter back loses
-  // nothing. Every tile crossed off is the wheel finished: on to the next rung.
+  // A tap on a live tile SELECTS it (ring.sel) and tapping another moves the selection, so a finger on the wrong
+  // letter costs nothing. The second tap on the same tile, or Backspace while it is selected, crosses it off. A
+  // crossed-off tile comes back on a single tap.
   export function tapRingTile(i) {
     if (!ring) return;
     const k = String(i);
@@ -510,15 +407,14 @@ import { renderHintPanel } from "./panel.js";
   function strikeRingTile(k) {
     ring.struck[k] = true;
     ring.sel = null;
-    // The dealt wheel is the Pieces step's workbench: crossing off its last
-    // tile finishes it, and the next free question takes the clue's words back.
+    // Crossing off the last tile of a wheel that opened by itself finishes it, and the next free question takes
+    // the clue's words back.
     if (ring.dealt && ring.letters.length && ring.letters.every((_, j) => ring.struck[j])) {
       const cur = currentEntry();
       if (cur && advanceLadder(cur)) S.wheelOn = null;
     }
   }
-  // Backspace in the ring: the selected tile is crossed off if there is one,
-  // otherwise the last typed letter goes, as it always has.
+  // Backspace in the ring: crosses off the selected tile if there is one, else removes the last letter.
   export function ringBackspace() {
     if (ring && ring.sel != null && ring.letters[ring.sel] !== undefined && !ring.struck[ring.sel]) {
       strikeRingTile(String(ring.sel));
@@ -530,11 +426,9 @@ import { renderHintPanel } from "./panel.js";
 
   // ---------- typing into the ring ----------
   //
-  // Tapping selects and crosses off (tapRingTile); typing edits the set itself. A letter key
-  // appends a tile, Backspace deletes the most recently added one — plain
-  // array push/pop on `ring.letters`, with `ring.order` (the shuffled draw
-  // order the tiles are actually drawn in) kept in step so a mid-shuffle edit
-  // does not scramble indices out from under struck-off tiles that survive it.
+  // A letter key appends a tile and Backspace deletes the last one added. `ring.order` (the shuffled order the
+  // tiles are drawn in) is kept in step with `ring.letters`, so an edit does not move struck-off marks to other
+  // tiles.
   export function addRingLetter(ch) {
     if (!ring) return;
     const prevRects = ringTileRects();

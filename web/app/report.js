@@ -8,25 +8,18 @@ import { currentEntry } from "./select.js";
 import { shownRungs } from "./steps.js";
 import { refreshAll } from "./open.js";
 
-  // Reporting a hint that is wrong, from the clue it is wrong on. It lives in the
-  // strip the reveal button is already in rather than getting a page or a form:
-  // a reader who has just been taught something false is two taps from saying so,
-  // and there is no address to find and nothing to sign up for. What goes with it
-  // is only what the site already knows — which clue, and which rung was open.
+  // Reporting a wrong hint from the clue it is on, in the panel's "More". It sends the note and what the site
+  // already knows: which clue, and the last step opened.
   export function reportHTML() {
     if (!S.report) return `<button id="rp-open" class="ghost small">Report a bad hint</button>`;
     if (S.report.phase === "sent") return `<span class="muted">Thanks — noted.</span>`;
-    // The reason, not "try again later": a reader told only that it failed cannot
-    // tell an outage from something they did.
+    // The reason, not "try again later": otherwise a reader cannot tell an outage from something they did.
     if (S.report.phase === "failed") {
       return `<span class="muted">Couldn’t send (error: ${esc(S.report.msg)}).</span> `
         + `<button id="rp-open" class="ghost small">Try again</button>`;
     }
-    // A box you can see what you wrote in: the 400 characters this accepts need
-    // more than one line, or the start of your own sentence scrolls out of sight
-    // while you finish it. It opens at two lines and grows with
-    // the text; Send is the button, because in a box this shape Enter is a
-    // paragraph break and not a submit.
+    // A textarea, so the start of a long note stays in sight. Enter is a paragraph break in it, so Send is a
+    // button.
     return `<textarea id="rp-note" class="rp-note" rows="2" maxlength="400"`
       + ` placeholder="What’s wrong with this hint?"></textarea>`
       + `<button id="rp-send" class="ghost small">Send</button>`;
@@ -51,16 +44,9 @@ import { refreshAll } from "./open.js";
       refreshAll();
     });
   }
-  // Takes no entry, on purpose. These handlers are bound behind setHTML, which
-  // rewrites nothing when the new markup equals the old — and the escape hatch's
-  // markup is identical for every unsolved, revealable clue whose report is not
-  // open, which is most of them. So moving between two such clues rebinds
-  // nothing, and a handler that had closed over the entry it was bound on would
-  // still be answering for that one several clues later: the report would be
-  // filed against a clue the reader had left. That is the rule stated over
-  // setHTML — no handler in this panel may close over state the compared value
-  // does not contain — so each handler reads the current entry at the moment
-  // of the click rather than being rebound more often.
+  // Takes no entry, on purpose. These handlers are bound behind setHTML, and this row's markup is the same for
+  // most unsolved clues, so moving between two of them rebinds nothing. A handler that closed over its entry would
+  // file the report against a clue the reader had left, so each reads the current entry when it fires.
   export function bindReport() {
     const open = $("rp-open");
     if (open) open.onclick = () => {
@@ -71,9 +57,7 @@ import { refreshAll } from "./open.js";
     if (send) send.onclick = () => sendReport(currentEntry());
     const note = $("rp-note");
     if (note && note.addEventListener) {
-      // The box follows the text rather than making you scroll inside it. CSS
-      // caps the height; past that it scrolls, which is the point at which you
-      // have written more than the strip can hold.
+      // The box grows with the text. CSS caps the height; past that it scrolls.
       const grow = () => {
         if (typeof note.scrollHeight !== "number") return;
         note.style.height = "auto";
@@ -81,8 +65,7 @@ import { refreshAll } from "./open.js";
       };
       note.addEventListener("input", grow);
       note.addEventListener("keydown", (ev) => {
-        // Enter breaks a line here. Ctrl/Cmd+Enter still sends, for the hands
-        // that expect it, but the Send button is the way this is meant to go.
+        // Enter breaks a line here. Ctrl/Cmd+Enter sends, as the Send button does.
         if (ev.key === "Enter" && (ev.metaKey || ev.ctrlKey)) sendReport(currentEntry());
       });
     }

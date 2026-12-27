@@ -21,14 +21,10 @@ import { refreshAll } from "./open.js";
 
   // ---------- dragging a run of words ----------
   //
-  // A definition is a RUN of words, and pointing at a run is one gesture rather
-  // than four taps. A drag ADDS its run to whatever was picked already, so
-  // the indicators rung — often two separate runs — is still answerable by
-  // dragging each of them, and so a drag can never silently throw away a pick.
-  //
-  // The panel is deliberately not re-rendered mid-drag: rebuilding the DOM under
-  // a live pointer ends the gesture. The words are repainted in place and the
-  // panel catches up when the finger lifts. The gesture in hand is S.drag.
+  // A drag ADDS its run of words to what was picked already, so separate runs (two indicators) can each be dragged
+  // and a drag never throws away a pick.
+  // The panel is not re-rendered mid-drag: rebuilding the DOM under a live pointer ends the gesture. The words are
+  // repainted in place and the panel catches up when the finger lifts. The gesture in hand is S.drag.
 
   function wordAt(x, y) {
     if (!document.elementFromPoint) return -1;
@@ -47,24 +43,20 @@ import { refreshAll } from "./open.js";
       if (el) el.className = "gw" + (S.guessing.picked.indexOf(i) >= 0 ? " on"
         : (nuxPointsWord(ask, i, S.guessing.picked) ? " walk-point" : ""));
     });
-    // The help button reads Lock in exactly while something is picked, and
-    // names the pick.
+    // The help button names the pick.
     repaintTell();
   }
 
   function dragOver(i) {
     const ask = S.drag.ask;
     if (i < 0 || i >= ask.tokens.length || ask.known.indexOf(i) >= 0) return;
-    // Nothing happens until the pointer reaches a DIFFERENT word. A tap is a
-    // pointerdown and a pointerup with a wobble in between, and a wobble that
-    // counted as a one-word drag would pick the word and then let the click
-    // that follows toggle it straight back off.
+    // Nothing happens until the pointer reaches a DIFFERENT word: a tap wobbles, and a wobble counted as a
+    // one-word drag would pick the word and then let the click that follows toggle it off.
     if (i === S.drag.from && !S.drag.moved) return;
     S.drag.moved = true;
     const lo = Math.min(S.drag.from, i), hi = Math.max(S.drag.from, i);
     const run = [];
-    // Settled words inside the run are skipped rather than breaking it: a
-    // definition can sit either side of a word the indicators rung already named.
+    // Settled words inside the run are skipped, not a break in it: a definition can sit either side of one.
     for (let n = lo; n <= hi; n++) {
       if (ask.known.indexOf(n) < 0 && S.drag.base.indexOf(n) < 0) run.push(n);
     }
@@ -75,13 +67,10 @@ import { refreshAll } from "./open.js";
   if (document.addEventListener) {
     document.addEventListener("pointermove", (ev) => {
       if (!S.drag || !S.guessing) return;
-      // Until the finger has committed to going ACROSS the words, a move that is
-      // mostly DOWN the page is the page scrolling: .gw is touch-action: pan-y,
-      // so the browser will take that gesture, and it fires pointermoves for a
-      // while first. Painting on those would light up every word the finger
-      // passed over and then hand the gesture away. Once a drag is really under
-      // way the axis stops mattering; a run of words wraps, and following it
-      // round the wrap is legitimate.
+      // Until the drag has reached another word, a move that is mostly DOWN is the page scrolling: .gw is
+      // touch-action: pan-y, and the browser fires pointermoves for a while before it takes that gesture. Painting
+      // on those would light up every word the finger passed. Once a drag is under way the axis stops mattering,
+      // because a run of words can wrap.
       if (!S.drag.moved) {
         const dx = Math.abs(ev.clientX - S.drag.x), dy = Math.abs(ev.clientY - S.drag.y);
         if (dy > 8 && dy > dx) { S.drag = null; S.swallowClick = false; return; }
@@ -92,23 +81,18 @@ import { refreshAll } from "./open.js";
       if (!S.drag) return;
       const moved = S.drag.moved;
       S.drag = null;
-      // Only a real drag swallows the click. A plain tap must still toggle, and
-      // a tap is a pointerdown and a pointerup on the same word.
+      // Only a real drag swallows the click. A plain tap must still toggle.
       S.swallowClick = moved;
       if (moved) renderHintPanel();
     });
-    // Once a drag is under way the finger owns the gesture: a slide up or down
-    // off the words must not become a page scroll, because the browser would
-    // cancel the pointer mid-drag. Before that, pan-y still scrolls the page.
+    // Once a drag is under way, a slide off the words must not become a page scroll: the browser would cancel the
+    // pointer mid-drag. Before that, pan-y still scrolls the page.
     document.addEventListener("touchmove", (ev) => {
       if (S.drag && S.drag.moved && ev.cancelable) ev.preventDefault();
     }, { passive: false });
-    // A cancelled pointer is the browser taking the gesture away. A drag that
-    // had already crossed words keeps its picks, since sliding off the words is
-    // not taking them back; the pointermove guard above has already dropped a
-    // gesture that set out as a scroll. The click flag is cleared either way: a
-    // cancelled gesture never delivers the click that would have cleared it,
-    // and a latched flag would eat the next real tap.
+    // The browser has taken the gesture away. A drag that had crossed words keeps its picks; the pointermove guard
+    // has already dropped a gesture that set out as a scroll. The click flag is cleared either way: a cancelled
+    // gesture delivers no click to clear it, and a latched flag would eat the next tap.
     document.addEventListener("pointercancel", () => {
       if (!S.drag) return;
       const moved = S.drag.moved;
@@ -118,32 +102,15 @@ import { refreshAll } from "./open.js";
     });
   }
 
-  // The verdict and the marked-up clue, standing above the rung they earned.
-  // Sentence first because it is the headline — right or not, and by how much —
-  // then the words, which are the part a count can never give you: WHICH ones.
-  //
-  // A choice question has no words to mark and nothing to keep: what you picked
-  // is in the sentence, and the rung below is the rest of it.
-  //
-  // Everything in here animates on the way in, and the panel is redrawn on every
-  // keystroke and every selection — so the entrance is spent the first time it is
-  // drawn and never again: an entrance that replays is not an entrance, it is a
-  // fidget.
-  //
-  // `quiet` drops the marked words and keeps the sentence, for when the clue line
-  // above has become the tapping surface for the NEXT question. Otherwise the
-  // panel holds two copies of the same clue — the live one at the top and this
-  // graded one further down — and the solver is being told to tap words while
-  // looking at a set of identical words that do not answer to a tap. The count and the verdict survive; only the duplicate goes.
-  //
-  // A wrong lock-in has no red and no marked copy (Paul 11-20, "I picked the
-  // one that just showed the right thing"), but it is still an answer, and the
-  // solver needs to know which way it went (Paul 11-22, "I still need to see if
-  // I got it right"): one plain line, above the step that now shows the right
-  // words.
+  // The verdict on a right answer and the marked-up clue, above the step they earned. A choice question has no
+  // words to mark.
+  // The entrance animation is spent the first time this is drawn (g.fresh): the panel is redrawn on every
+  // keystroke and would replay it.
+  // `quiet` drops the marked words and keeps the sentence, for when the clue line above is the tapping surface for
+  // the NEXT question: a second copy of the words would not answer to a tap.
   export function verdictHTML(g, quiet) {
-    // A wrong answer opens nothing, so there is no step for it to head; its line
-    // is carriedResultHTML's, on the question that is still being asked.
+    // A wrong answer opens no step for this to head. Its line is carriedResultHTML's, on the question still being
+    // asked.
     if (!g.mk.right) return "";
     const fresh = g.fresh ? " fresh" : "";
     g.fresh = false;
@@ -152,14 +119,8 @@ import { refreshAll } from "./open.js";
       g.tokens && !quiet ? guessWordsHTML(g.tokens, g.mk, [], g.known, g.rung) : ""}</div>`;
   }
 
-  // Doing a charade IS watching it assemble, so the pieces already placed stay
-  // on screen while the next one is asked for: each piece is handed over as it
-  // is settled and the list is the rung itself, sitting directly above.
-
-  // One of seven, and the tap IS the answer: there is a single bit to give, so a
-  // confirm step would only ask for it twice. Pointing at words is locked in
-  // with the help button, because a run of words is assembled before it is
-  // offered (Paul 11-20, "Pick, then confirm").
+  // One tap IS the answer here. Picked words are locked in with the help button instead, because a run of words is
+  // assembled before it is offered.
   function guessChoicesHTML(ask) {
     return `<p class="guess-choices">${
       ask.choices.map((c, i) =>
@@ -168,20 +129,11 @@ import { refreshAll } from "./open.js";
           nuxPointing() && c === ask.answer ? " walk-point" : ""}">${esc(c)}</button>`).join("")}</p>`;
   }
 
-  // Words are pointed at up in the clue itself, so a words question has no answer
-  // of its own down here: only the prompt. The seven
-  // families have nowhere else to live and keep their chips, and so does a linked
-  // clue, whose own words are not the ones on display — see renderHintPanel.
-  //
-
-  // A question carries what answers it (the words in the clue, or the family
-  // chips) and the one help button, `tell`, right under the prompt: it locks
-  // the picks in (Lock in “<the picks>”) or, with nothing picked, tells the
-  // step ("Just tell me" and its price); see helpTarget in help.js. And
-  // there is no "Skip for now", because a question is not a dialog: picking
-  // another step, typing, or ignoring it is the skip.
-  // `found` is what the step already holds (the indicators open so far), read
-  // under its heading before the question asks for the rest.
+  // A question carries what answers it and the one help button, `tell`, under the prompt (see helpTarget in
+  // help.js). With `inClue` the words are picked up in the clue itself, so there is only the prompt. Two kinds
+  // answer down here: the family chips, and a linked clue, whose own words are not the ones on display.
+  // There is no "Skip": picking another step, typing, or ignoring the question is the skip. `found` is what the
+  // step already holds (the indicators open so far), read before the question asks for the rest.
   export function guessHTML(ask, position, label, inClue, formula, tell, found) {
     const answer = ask.choices
       ? guessChoicesHTML(ask)
@@ -192,19 +144,15 @@ import { refreshAll } from "./open.js";
       ${tell || ""}${formula || ""}${answer}</div>`;
   }
 
-  // The last lock-in's result, as one line over the step now in front. A right
-  // answer moves straight on to the next step, and the step it judged (with its
-  // full verdict) goes behind its tab, so without this line the solver would
-  // never see whether they were right (Paul 11-22). A wrong one leaves the same
-  // question up and says so (Paul 11-27: the next step's button under the
-  // previous step's text); the line goes once another step comes to the front.
+  // The last lock-in's result, as one line over the step now in front. A right answer moves on and its step (with
+  // the full verdict) goes behind its tab, so without this line the solver might not see they were right. A wrong
+  // one leaves the same question up and says so.
   export function carriedResultHTML(g, name) {
     if (!g.mk.right) return `<p id="step-miss" class="step-result miss">${missText()}</p>`;
     return `<p class="step-result right">\u2713 ${esc(name)}: right</p>`;
   }
-  // The miss line names only what the help button offers right now: while
-  // words are picked it reads Lock in, so the line says to change them; with
-  // none picked it reads "Just tell me". Same state as tellHTML (lockReady).
+  // The miss line names only what the help button offers right now: Lock in while words are picked, else "Just
+  // tell me". Same test as tellHTML (lockReady).
   function missText() {
     return lockReady(currentAsk())
       ? "Not quite \u2014 change your picks, or take them off to tap \u201cJust tell me\u201d."
@@ -219,26 +167,18 @@ import { refreshAll } from "./open.js";
     const body = $("hint-body");
     if (body._shown) body._shown = body._shown.replace(/(<p id="step-miss"[^>]*>)[^<]*/, (m, a) => a + missText());
   }
-  // Whether the result in hand belongs to the question now in front.
+  // Whether the result in hand belongs to the question now in front (`at`): a right one always, a miss only on its
+  // own question.
   export function carriedFor(e, g, at) {
     if (!g || g.key !== entryKey(e)) return false;
     return g.mk.right || (!!at && g.rung === at.rung && (g.step || 0) === (at.step || 0));
   }
 
-  // The marked clue is the same words in a different place. The question sits at
-  // the bottom of the panel, under everything already bought; the verdict belongs
-  // beside the rung it judged, which is wherever that rung falls in the ladder.
-  // Re-rendering puts it there instantly, and the whole panel reads as a lurch.
-  //
-  // FLIP: measure where it was, let the render happen, put it back with a
-  // transform and then let it travel. The eye follows the one thing that did not
-  // change, which is the thing worth reading. Everything is guarded because this
-  // is decoration — a DOM without getBoundingClientRect gets the same panel,
-  // arriving in one step.
-  //
-  // Measured as the question, replayed as the verdict: the same words, and by
-  // name, because a previous rung's verdict may well still be on the screen and
-  // "the first .guess-clue" would then measure the wrong one.
+  // The graded clue lands elsewhere in the panel than the question was, so it travels there (FLIP: measure,
+  // render, put it back with a transform, let it go). Guarded because it is decoration: a DOM without
+  // getBoundingClientRect gets the same panel in one step.
+  // Found by class, "ask" before and "mk" after: an earlier verdict may still be on screen, so "the first
+  // .guess-clue" could be the wrong one.
   function flipFind(what) {
     return document.querySelector ? document.querySelector(".guess-clue." + what) : null;
   }
@@ -261,19 +201,11 @@ import { refreshAll } from "./open.js";
     });
   }
 
-  // Paul 10-30: "When you finish a hint ring it should go to the next." What
-  // finishing one means here is a rung done and the ladder's next question
-  // being the obvious thing to do, so the app asks it rather than waiting for
-  // the tap on a button that is already leading the row. Only ever a QUESTION:
-  // asking costs nothing and an answer earns the rung, whereas opening a rung
-  // with no question is a purchase and stays behind its two-tap button. What
-  // comes next is the rest of the building blocks while pieces are left, else
-  // the first rung not yet up that is available AND can be asked. A rung that
-  // cannot be asked (no question, or locked) is stepped over, not stopped at, so
-  // the chain behaves the same on every clue; stepping over it never marks it
-  // shown or earned, and it stays on the row to be bought as before. A Clue type
-  // the spotting steps have made free is stepped over too: it is asked when its
-  // tab is tapped, never put in the way.
+  // The question the app asks next by itself: the rest of the pieces while any are left, else the first step not
+  // yet open that is available AND can be asked. Only ever a QUESTION, which costs nothing; opening a step that
+  // has none is a purchase and stays behind its two-tap button. A step that cannot be asked is stepped over, and
+  // stays on the track unshown and unearned. So is a Clue type the other steps have made free (typeOnScreen): it
+  // is asked only when its tab is tapped.
   function nextQuestion(e) {
     if (!e || groupSolved(e) || S.guessing) return null;
     const ann = annOf(e);
@@ -295,11 +227,9 @@ import { refreshAll } from "./open.js";
     return true;
   }
 
-  // Where a right answer leads, one rule for every step. Naming the clue an
-  // anagram (the whole answer, so the wheel has fodder to deal) brings the
-  // Letters tab to the front with the fodder dealt. Otherwise the next free question; and where the next step
-  // has none, that step's own tab comes to the front with its (paid, never
-  // auto-opened) button, so the panel never stays on the step just finished.
+  // Where a right answer leads. Naming a clue whose whole answer is an anagram brings the (empty) Letters tab to
+  // the front. Otherwise the next free question. Where there is none, the next step's tab comes to the front with
+  // its paid button, never opened by itself.
   function goOn(e, rung, choice) {
     const ann = annOf(e);
     if (rung === "type" && ann && choice === pickerOf(familyOf(["anagram"])).label && dealWheel(e, ann)) return;
@@ -308,38 +238,27 @@ import { refreshAll } from "./open.js";
     if (t && !t.asked && t.rung !== rung) S.helpOn = { key: entryKey(e), rung: t.rung, step: t.step };
   }
 
-  // Opens the rung and ends the guess, in the same tick as the tap that asked
-  // for it. Nothing waits: the answer and the explanation of it arrive together
-  // and both stay, so there is no moment the solver has to catch.
+  // Settles the question on the table, in the same tick as the tap. `verdict` is null when the solver asked to be
+  // told.
   export function finishGuess(verdict, ask) {
     if (!S.guessing) return;
     const e = currentEntry();
     if (!e || entryKey(e) !== S.guessing.key) { S.guessing = null; return; }
     const from = flipCapture();
-    // A right answer opens the step as worked out and goes on to the next one.
-    // A wrong one opens nothing and goes nowhere: the same question stays on the
-    // table, with the picks (or the family chip) just locked in still chosen, so
-    // one word can be changed and tried again, and one plain "Not quite" line
-    // over it (carriedResultHTML) that goes as soon as a pick changes, so the tab in front, its content and every button
-    // all still belong to THIS step. A wrong answer counts as asking: the
-    // ledger charges the step (or the piece) its one hint now (chargeMiss), and
-    // being right afterwards or "Just tell me" adds nothing. "Show me" (no
-    // verdict) opens the step as handed over, and has no line.
+    // A right answer opens the step as worked out and goes on to the next one. A wrong one opens nothing: the same
+    // question stays, its picks (or family chip) still chosen so one word can be changed, under one "Not quite"
+    // line (carriedResultHTML). The ledger charges the step or piece its one hint now (chargeMiss), and being
+    // right afterwards or "Just tell me" adds nothing. No verdict opens the step as handed over, with no line.
     const right = !!(verdict && verdict.right);
     const rung = S.guessing.rung;
-    // The units a right answer proves: the indicators it pointed at, each its
-    // own step (gradeGuess); everywhere else, the step asked.
+    // The units a right answer proves: the indicators it pointed at (gradeGuess), else the step asked.
     const proved = right && verdict.units && verdict.units.length ? verdict.units : [rung];
     S.lastGuess = verdict ? { key: S.guessing.key, rung: right ? proved[0] : rung, step: S.guessing.step, fresh: true,
                             tokens: ask.tokens, known: ask.known, mk: verdict } : null;
-    // Earned means every piece taken was pointed at correctly. A rung asked in
-    // pieces must not turn into three chances to have already won it, so a
-    // wrong one (or a "Show me") takes it off the free list, and a right one
-    // after that does not put it back: the first lock-in on a step is the one
-    // that can earn it, and a later piece can only keep it. One rung, one price.
+    // Earned means every piece taken was pointed at correctly. A wrong one, or being told, takes the step off the
+    // list and a later right one does not put it back: only the first lock-in can earn a step.
     const won = earnedRungs(e).indexOf(rung);
-    // Pieces is missed piece by piece: a miss on one piece charges that piece,
-    // not the ones after it.
+    // Pieces is missed piece by piece: a miss charges that piece, not the ones after it.
     if (verdict && !right) {
       if (won >= 0) earnedRungs(e).splice(won, 1);
       chargeMiss(e, rung, S.guessing.step);
@@ -356,11 +275,7 @@ import { refreshAll } from "./open.js";
     // Told a step that is free (openStep's rule): the ledger records it as given.
     if (!verdict && !rungCosts(e, rung, true, S.guessing.step)) giveStep(e, rung);
     if (!verdict && won >= 0) earnedRungs(e).splice(won, 1);
-    // The piece just settled goes up, and only that one (blocksAt holds how many
-    // are out). Told ("Just tell me"), it is one hint; right after a miss, the
-    // miss already paid it.
-    // Whether to go on to the next piece is the solver's call, and the rung is
-    // theirs either way: a question is never a dead end.
+    // Only the piece just settled goes up. Told, it is one hint; right after a miss, the miss already paid it.
     if (rung === "blocks") {
       if (!groupSolved(e) && pieceSold(e, S.guessing.step) && !verdict) payPiece(e, S.guessing.step);
       settlePiece(e, S.guessing.step);
@@ -369,7 +284,6 @@ import { refreshAll } from "./open.js";
     focusHint(proved[0]);
     proved.forEach((u) => showHint(e, u));
     S.guessing = null;
-    // A right answer finishes the rung well, and every step goes on the same way.
     if (right) goOn(e, guessing_rung, guessing_choice);
     else if (!verdict) advanceLadder(e);
     refreshAll();
@@ -381,15 +295,10 @@ import { refreshAll } from "./open.js";
     return hintsEarned[key] || (hintsEarned[key] = []);
   }
 
-  // `won` marks a rung that was opened by pointing at the right words rather
-  // than bought. The verdict banner says so at the moment it happens and is then
-  // gone — it is deliberately not persisted — so without this the ladder reads
-  // identically whether you earned five rungs or paid for five, and the one
-  // number the site is for disappears as soon as you scroll.
-  // `fold` is given only before the clue is solved: { hidden, verdict }. Only
-  // the step picked on the track shows (the tabs); the others stay in the DOM,
-  // hidden, so what they say stays findable. The verdict for this step stays
-  // with its note. Solved: every note shows.
+  // `won` marks a step opened by pointing at the right words, not bought. The verdict banner is not persisted, so
+  // this is what still says so after a reload.
+  // `fold` is { hidden, verdict }. A step not in front stays in the DOM, hidden. The verdict on this step stays
+  // with its note.
   export function hintStepHTML(step, position, won, ruleOpen, fold) {
     const label = `<span class="step-label">${
       position} · ${esc(step.label)}${
@@ -402,18 +311,11 @@ import { refreshAll } from "./open.js";
       won ? " won" : ""}" role="tabpanel">${fold.verdict || ""}${label}</div>`;
   }
 
-  // Where the answer's words break, read straight off the clue's own
-  // `enumeration`: 3,6 is three boxes, a gap, then six. The grid cannot show
-  // this — its squares run on regardless — so the strip is the only place a
-  // solver can see that they are looking for two words rather than a nine-letter
-  // one, which rules out most of what they were considering.
-  //
-  // Trusted only when the digits add up to the squares THIS entry has. A linked
-  // clue prints the whole group's enumeration on its first leg, so applying it
-  // to one leg would draw the breaks in the wrong places; a mismatch means no
-  // breaks rather than wrong ones, and so does anything that isn't digits and
-  // separators ("(two words)" and friends). "." is a separator because feeds do
-  // print (6.6) where they mean (6,6).
+  // Where the answer's words break, read off the clue's `enumeration`, as { letters before the break: separator to
+  // draw }, or null. The grid cannot show this.
+  // Trusted only when the digits add up to the squares THIS entry has: a linked clue prints the whole group's
+  // enumeration on its first leg, and applying it to one leg would draw the breaks in the wrong places. Anything
+  // but digits and separators also means no breaks. "." is a separator because feeds do print (6.6) for (6,6).
   const ENUM_SEPS = { ",": " ", " ": " ", "-": "-", "–": "-", "—": "-", "'": "’", "’": "’", ".": " " };
   function enumBreaks(enumeration, cells) {
     if (!enumeration) return null;
@@ -421,22 +323,18 @@ import { refreshAll } from "./open.js";
     let n = 0;
     for (const tok of enumeration.match(/\d+|\S/g) || []) {
       if (/^\d+$/.test(tok)) { n += Number(tok); continue; }
-      // A separator before any letters, or two in a row, is not an enumeration
-      // this code understands — and a half-understood one draws a wrong gap.
+      // A separator before any letters, or two in a row, is not an enumeration this code understands.
       if (!ENUM_SEPS[tok] || !n || breaks[n]) return null;
       breaks[n] = ENUM_SEPS[tok];
     }
     return n === cells && Object.keys(breaks).length ? breaks : null;
   }
 
-  // The selected entry's live letter pattern: what's already in the grid, blanks
-  // for what isn't, and which squares are CHECKED (shared with a crossing entry,
-  // so another clue can confirm them). Unchecked squares are the hard ones —
-  // nothing will ever cross them, so they have to come out of the wordplay.
+  // The entry's live letter pattern: what is in the grid, blanks for the rest, and which squares are CHECKED
+  // (shared with a crossing entry). Nothing will ever cross the others, so they have to come out of the wordplay.
   export function patternHTML(e) {
     const cs = entryCells(e);
-    // The walk's last instruction points at this strip, so the strip is what
-    // wears the pulse — same mark the grid's own empty squares take.
+    // The walk's last instruction points at this strip, so its empty boxes wear the pulse.
     const typeIt = nuxTypeIt(e);
     const breaks = enumBreaks(e.clue.enumeration, cs.length);
     let filled = 0, checked = 0;
@@ -451,16 +349,13 @@ import { refreshAll } from "./open.js";
       if (c.x === S.cur.x && c.y === S.cur.y) cls.push("cur");
       if (typeIt && !c.letter) cls.push("walk-point");
       const title = (c.letter ? esc(c.letter) : "blank") + (isChecked ? ", shared with a crossing answer" : ", no crossing answer");
-      // A button, not a span: the strip doubles as a way to move the cursor
-      // without hunting for the square in the grid (data-i is the index in the
-      // entry, read by the delegated handler in boot()).
+      // A button, not a span: it moves the cursor to that square. data-i is the index in the entry, read by a
+      // delegated click handler.
       return `<button type="button" class="${cls.join(" ")}" data-i="${idx}"
         title="Jump to this square — ${title}">${c.letter ? esc(c.letter) : ""}</button>`;
     });
-    // Each word is its own flex row so a long entry wraps between words before it
-    // wraps inside one, and so the gap that means "new word" cannot be confused
-    // with the gap that means "the line ran out". A hyphen or apostrophe is drawn
-    // rather than spaced, because it is a character of the answer.
+    // Each word is its own flex row, so a long entry wraps between words before it wraps inside one. A hyphen or
+    // apostrophe is drawn, not spaced, because it is a character of the answer.
     const segs = [];
     let html = "", word = "", at = 0;
     boxes.forEach((b, i) => {
@@ -481,16 +376,9 @@ import { refreshAll } from "./open.js";
       + (segs.length ? `in words of ${segs.join(", ")} · ` : "")
       + (unchecked ? `${checked} shared with crossing answers, ${unchecked} not (dashed boxes)`
                    : `all ${checked} shared with crossing answers`);
-    // The note is for screen readers only. Printed next to the boxes it would
-    // restate what the boxes already show — which squares have letters, and
-    // which are dashed — in prose sitting directly under the clue you are
-    // trying to read. The clue is what the box is for; every
-    // line that is not the clue pushes it further from being read.
-    //
-    // How many boxes and how many word breaks, so the strip can size itself down
-    // to fit the panel instead of stacking one word per line. CSS cannot count
-    // letters and JS should not be measuring screens, so the count comes from
-    // here and the arithmetic stays in the stylesheet next to the box geometry.
+    // The note is for screen readers only: printed, it would restate what the boxes show.
+    // --n and --w are the counts of boxes and of word breaks, so the strip can shrink to fit the panel. CSS cannot
+    // count letters, and the arithmetic stays in the stylesheet next to the box geometry.
     const brk = segs.length ? segs.length - 1 : 0;
     return `<span class="pat-boxes" role="img" style="--n:${cs.length};--w:${brk}"`
          + ` aria-label="${esc(note)}">${html}</span>`;
