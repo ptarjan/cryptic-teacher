@@ -22,6 +22,7 @@ finishes. CT_DEADLINE=0 stops at the first check, which the tests use.
 import os
 import sys
 import time
+from pathlib import Path
 
 #: The share of a unit's limit before its deadline. The rest is left for the
 #: commit and push (a rebase may rebuild generated files) and a slice in
@@ -67,9 +68,8 @@ def count_queue(seconds):
     """Set queued() to `seconds`, at each turn of a wait: one that dies waiting stops the count. Nothing outside a unit."""
     path = os.environ.get("UNIT_QUEUED")
     if path:
-        with open(path + ".tmp", "w") as f:
-            f.write(str(seconds))
-        os.replace(path + ".tmp", path)
+        import json_merge   # only a wait pays for it
+        json_merge.write_atomic(Path(path), str(seconds), sync=False)
 
 
 class Stopped(SystemExit):
