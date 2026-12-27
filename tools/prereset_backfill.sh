@@ -2735,7 +2735,7 @@ after_wave() {
 # out of later runs until its inputs change — and which refuses the entry
 # itself when the run's last words were a limit or the network.
 drop_failed() {
-  local id out rc m ids
+  local id out rc m ids said
   for id in ${WAVE_FAILED_IDS[@]+"${WAVE_FAILED_IDS[@]}"}; do
     ids=$(worker_bag_ids "$RUNS/$id.sid")
     echo "  [$id] failed with the weekly meter below ${EXHAUSTED}% — dropped for this run"
@@ -2746,8 +2746,11 @@ drop_failed() {
       # failed_inputs refuses it as transient (exit 3), and then the session is
       # KEPT, so the next start resumes it (worker_put_back) rather than buying
       # the puzzle again.
+      # The wait for the machine (hostslots) is no part of why, unless the run said nothing else: then it is all there
+      # is to go by, and transient too.
+      said=$(grep -vE '^[[:space:]]*$|^hostslots: ' "/tmp/ct-prereset-$id.txt" | tail -8 | tr '\n' ' ')
       out=$(python3 tools/failed_inputs.py record annotate "$id" --reason \
-        "$(grep -v '^[[:space:]]*$' "/tmp/ct-prereset-$id.txt" | tail -8 | tr '\n' ' ')")
+        "${said:-$(grep '^hostslots: ' "/tmp/ct-prereset-$id.txt" | tail -1)}")
       rc=$?
       echo "$out" | sed 's/^/  /'
       if [ "$rc" -eq 3 ]; then

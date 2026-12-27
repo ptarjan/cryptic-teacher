@@ -86,6 +86,7 @@ subprocess.TimeoutExpired: Command '['claude', '-p', '--model', 'opus', '--effor
 EOF
 )
 record_annotate_failure ct-2 "$timed_out" >/dev/null
+record_annotate_failure ct-2 "hostslots: still waiting after 300s: CPU pressure 49% is at or over 20%" >/dev/null
 record_annotate_failure ct-2 "read_preamble: ct-2: model call timed out: claude (opus) gave no reply in 600s" >/dev/null
 check "a model call out of time is not the puzzle's" "$(ledger skipped annotate)" "ct-1"
 record_annotate_failure ct-2 "subprocess.TimeoutExpired: Command '['python3', 'tools/annotate_check.py', 'ct-2']' timed out after 600 seconds" >/dev/null

@@ -80,6 +80,7 @@ KINDS = ("annotate", "solve")
 
 # Failures that are about us or the network, not the item.
 TRANSIENT = re.compile(
+    r"\A\s*hostslots: |"   # stopped while it waited for the machine: the run had not begun
     r"usage limit|spend limit|limit reached|rate limit|Not logged in|"
     r"authenticate|OAuth|credit balance|overloaded|API Error: (?:5\d\d|429)|"
     r"Connection error|ECONNRESET|ETIMEDOUT|ENOTFOUND|EAI_AGAIN|fetch failed|"
