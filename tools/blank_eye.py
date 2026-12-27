@@ -299,12 +299,19 @@ def seen_at(lines, col, number, body, pitch, rows=None):
 LINE_BREAK = re.compile(r"(?<![\w-])([A-Za-z]+)-\s?([a-z]+)(?![\w-])")
 
 
-def unbroken(m):
+def unbroken(m, rows=()):
     """The word of a LINE_BREAK match: whole when it is one the corpus's clues print closed at least as often as
-    hyphenated ("per-haps", hyphenated once among 16,000), else with the print's hyphen."""
+    hyphenated ("per-haps", hyphenated once among 16,000), or one they print and never hyphenate whose two halves
+    are not both words ("Ameri-can", which the lexicon lacks); else with the print's hyphen."""
     a, b = m.group(1), m.group(2)
+    # a row that prints it whole with its hyphen printed it mid-line: no line end broke it
+    if any(f"{a}-{b}".lower() in ln[4].lower() for ln in rows):
+        return f"{a}-{b}"
     hyphenated, closed = ocr_clues.compound(a, b)
-    return a + b if ocr_clues.is_word(a + b) and closed >= hyphenated else f"{a}-{b}"
+    if ocr_clues.is_word(a + b) and closed >= hyphenated:
+        return a + b
+    halves = ocr_clues.is_word(a) and ocr_clues.is_word(b)
+    return a + b if not hyphenated and not halves and ocr_clues.clue_lm()[0].get((a + b).lower()) else f"{a}-{b}"
 
 
 #: Three letters or more set apart: a justified line's spaced-out word, or words whose spaces are lost among them.
@@ -363,7 +370,7 @@ def judge(readers, entries, lid, planned, cols, pitch, replies, parse, more=None
         for n, words, count in parse(WORDS_COUNT.sub("(", replies.get(i) or ""), plain, cells):
             if n != number:
                 continue
-            text = LINE_BREAK.sub(unbroken, words)
+            text = LINE_BREAK.sub(lambda m: unbroken(m, rows), words)
             text = ocr_clues.trimmed(ocr_clues.clean(SPACED.sub(closed_up, text)), lid)
             text = unmarked(text, rows)
             here = seen_at(lines, cols[i], number, words, pitch, rows)

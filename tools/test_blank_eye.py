@@ -60,6 +60,11 @@ class SeenAt(unittest.TestCase):
     def test_another_number(self):
         self.assertFalse(self.seen("Old fur", "7 Old fur (7)"))
 
+    def test_a_word_broken_at_a_line_end_is_closed_and_a_printed_hyphen_stays(self):
+        join = lambda t, rows=(): blank_eye.LINE_BREAK.sub(lambda m: blank_eye.unbroken(m, rows), t)
+        self.assertEqual(join("This little Ameri-can creature"), "This little American creature")
+        self.assertEqual(join("Some turn-over", lines("4 Some turn-over, being")), "Some turn-over")
+
 
 if __name__ == "__main__":
     unittest.main()
