@@ -203,6 +203,8 @@ function serve(dir) {
   return new Promise((ok) => s.listen(0, "127.0.0.1", () => ok("http://127.0.0.1:" + s.address().port)));
 }
 const snapshot = () => {
+  const big = document.getElementsByTagName("*").length > 8000;
+  const hash = (t) => { let a = 0x811c9dc5, b = 0x01000193; for (let i = 0; i < t.length; i++) { const c = t.charCodeAt(i); a = Math.imul(a ^ c, 16777619); b = Math.imul(b ^ c, 1540483477); } return (a >>> 0).toString(36) + "." + (b >>> 0).toString(36); };
   document.getAnimations().forEach((a) => { try { a.finish(); } catch (e) { a.cancel(); } });
   const out = [];
   const skip = /^(SCRIPT|LINK|STYLE|META|TITLE|HEAD)$/;
@@ -214,7 +216,8 @@ const snapshot = () => {
       if (pseudo === "::marker" && el.tagName !== "LI" && el.tagName !== "SUMMARY") continue;
       const v = [];
       for (let i = 0; i < c.length; i++) v.push(c[i] + ":" + c.getPropertyValue(c[i]));
-      out.push([at + (pseudo || ""), v.sort().join(";").replace(/127\.0\.0\.1:\d+/g, "HOST")]);
+      const t = v.sort().join(";").replace(/127\.0\.0\.1:\d+/g, "HOST");
+      out.push([at + (pseudo || ""), big ? hash(t) : t]);
     }
     let n = 0;
     for (const kid of el.children) if (!skip.test(kid.tagName)) walk(kid, at + ">" + kid.tagName.toLowerCase() + "." + [...kid.classList].join(".") + "[" + n++ + "]");
@@ -258,9 +261,11 @@ const appStates = [
     });
     if (o.returning) await ctx.addInitScript(() => localStorage.setItem("ct:nux", "9"));
     const page = await ctx.newPage();
-    if (o.standalone) await (await ctx.newCDPSession(page)).send("Emulation.setEmulatedMedia", { features: [{ name: "display-mode", value: "standalone" }, { name: "prefers-color-scheme", value: o.scheme }] });
+    if (o.standalone) await ctx.addInitScript(() => Object.defineProperty(Navigator.prototype, "standalone", { get: () => true, configurable: true }));
     const google = url.endsWith("?google");
-    await page.goto(sites[site] + "/" + url.replace("?google", ""), google ? { referer: "https://www.google.com/" } : {});
+    const from = url.endsWith("?from");
+    if (from) { await page.goto(sites[site] + "/puzzles/"); url = url.replace("?from", ""); }
+    await page.goto(sites[site] + "/" + url.replace("?google", ""), google ? { referer: "https://www.google.com/" } : from ? { referer: sites[site] + "/puzzles/" } : {});
     await page.waitForLoadState("networkidle");
     const did = [];
     for (const s of steps) { did.push(await s(page)); await page.waitForTimeout(250); }
@@ -279,18 +284,17 @@ const appStates = [
         await page.waitForTimeout(1500);
       }
     }
-    const seen = await page.evaluate(() => [document.documentElement.className, !!document.querySelector(".clue-list li"), !!document.querySelector(".tabbar"), !!document.querySelector(".s-find")]);
+    const seen = await page.evaluate(() => [document.documentElement.className, !!document.querySelector(".clue-list li"), !!document.querySelector(".tabbar"), !!document.querySelector(".s-find"), !!document.querySelector(".app-back"), document.getElementsByTagName("*").length]);
     await ctx.close();
     return { snap, seen, did };
   };
   const views = [["phone", { width: 390, height: 844 }, true], ["desktop", { width: 1440, height: 900 }, false]];
   const jobs = [];
-  for (const [vn, vp, touch] of views) for (const scheme of ["light", "dark"]) for (const standalone of [false, true]) {
-    if (standalone && vn === "desktop") continue;
-    const o = { vp, touch, scheme, standalone };
-    const tag = [vn, scheme, standalone ? "installed" : "browser"].join(" ");
-    for (const [name, steps] of appStates) jobs.push([tag + " app: " + name, "?p=" + pid, steps, { ...o, returning: name !== "first visit" }]);
-    for (const url of content) if (!standalone || /^(learn\/|puzzles\/$)/.test(url)) jobs.push([tag + " " + url, url, [], o]);
+  for (const scheme of ["light", "dark"]) {
+    const o = { vp: views[0][1], touch: true, scheme, standalone: true }, tag = "phone " + scheme + " installed ";
+    for (const [name, steps] of appStates) jobs.push([tag + "app: " + name, "?p=" + pid, steps, { ...o, returning: name !== "first visit" }]);
+    for (const url of ["puzzles/" + pid + "/", "puzzles/" + pid + "/?from", "puzzles/", "learn/"]) jobs.push([tag + url, url, [], o]);
+    for (const [vn, vp, touch] of views) jobs.push([vn + " " + scheme + " browser indicators/", "indicators/", [], { vp, touch, scheme, standalone: false }]);
   }
   let next = 0;
   await Promise.all([0, 1, 2].map(async () => {
@@ -316,7 +320,7 @@ const appStates = [
           console.log("   ", x[0].slice(-90), "|", y[0].slice(-90), "| old", x[1].split(";").filter((p) => !ys.has(p)).slice(0, 5).join(";"), "| new", y[1].split(";").filter((p) => !xs.has(p)).slice(0, 5).join(";"));
         }
       }
-      if (/first visit|clue open|hint steps|\?google|learn\/$/.test(name)) console.log("seen", name, JSON.stringify(a.seen), JSON.stringify(a.did), a.snap.length);
+      if (/installed|indicators/.test(name)) console.log("seen", name, JSON.stringify(a.seen), JSON.stringify(a.did), a.snap.length);
     }
   }));
   console.log("STYLES compared", compared, "states,", elements, "element styles,", differing, "differ");
