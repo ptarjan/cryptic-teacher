@@ -34,6 +34,29 @@ class SeenAt(unittest.TestCase):
         beside = [*last, (420, 40, 700, 60, "would tell me this")]
         self.assertFalse(blank_eye.seen_at(beside, COL, 28, "particular solvers", 24))
 
+    def test_a_count_that_says_its_words(self):
+        self.assertEqual(blank_eye.WORDS_COUNT.sub("(", "a quarrel (three words\u20142,\n1, 3)"), "a quarrel (2,\n1, 3)")
+        self.assertEqual(blank_eye.WORDS_COUNT.sub("(", "(in two words)"), "(in two words)")
+
+    def test_a_row_another_window_reads_further(self):
+        short = [(100, 40, 300, 60, "28 He who is their master has"), (100, 64, 300, 84, "a great deal (4)")]
+        full = (100, 40, 520, 60, "28 He who is their master has learned")
+        body = "He who is their master has a great deal"
+        self.assertTrue(blank_eye.seen_at(short, COL, 28, body, 24))
+        self.assertFalse(blank_eye.seen_at(short, COL, 28, body, 24, [*short, full]))
+
+    def test_a_row_glued_on_the_left_still_reads_further(self):
+        glued = [(10, 40, 420, 60, "army that 28 The men to cover the retreat"), (100, 64, 300, 84, "are back (9)")]
+        clean = (110, 40, 390, 60, "28 The men to cover the retreat")
+        self.assertFalse(blank_eye.seen_at(glued, COL, 28, "The men to cover the are back", 24, [*glued, clean]))
+
+    def test_marks_and_broken_words(self):
+        rows = [(0, 0, 1, 1, "1 All mortals must at last"), (0, 0, 1, 1, "Oh! what a day")]
+        self.assertEqual(blank_eye.unmarked("All! mortals must", rows), "All mortals must")
+        self.assertEqual(blank_eye.unmarked("Oh! what a day", rows), "Oh! what a day")
+        self.assertTrue(blank_eye.broken("Mis ogamists would not"))
+        self.assertFalse(blank_eye.broken("There's no exhilarating air"))
+
     def test_another_number(self):
         self.assertFalse(self.seen("Old fur", "7 Old fur (7)"))
 

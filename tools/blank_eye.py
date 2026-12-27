@@ -10,7 +10,7 @@ import re
 import crop_window
 import file_trove_puzzles as ftp
 import ocr_clues
-from fa_clues import _clue_letters, _clue_number, _cut_lines, _cut_seen, _joined_rows, _pitch, _relay_doubt, _squeeze, words_of
+from fa_clues import _clue_letters, _clue_number, _cut_lines, _cut_seen, _joined_rows, _known, _pitch, _relay_doubt, _squeeze, words_of
 
 def lines_of(readers):
     """Every distinct cached line of the two RapidOCR readers, [(x0, y0, x1, y1, text)]."""
@@ -129,6 +129,8 @@ def plan(readers, entries, empty):
     if not cols:
         return [], {}, pitch
     out = {}
+    # the columns that hold a clue of this puzzle: a "1" in a notice or the Quick set beside it opens no clue of its
+    clue_cols = {col_of(cols, p[0]) for p in places.values()}
     key = lambda p: (col_of(cols, p[0]), p[1]) if p else None
     for lid in empty:
         number, way = entries[lid]["number"], lid.split("-")[1]
@@ -139,13 +141,15 @@ def plan(readers, entries, empty):
         if before is None and after is None:
             continue
         b, a = key(before), key(after)
-        found = {i for i, y in anchors(lines, cols, number) if (b is None or (i, y) > b) and (a is None or (i, y) < a)}
+        lo = b[0] if b else max(0, a[0] - 1)
+        hi = a[0] if a else min(len(cols) - 1, b[0] + 1)
+        found = {i for i, y in anchors(lines, cols, number) if lo <= i <= hi and i in clue_cols
+                 and (b is None or (i, y) > b) and (a is None or (i, y) < a)}
         if not found or len(found) > 2:
-            lo = b[0] if b else max(0, a[0] - 1)
-            hi = a[0] if a else min(len(cols) - 1, b[0] + 1)
             found = set(range(lo, hi + 1))
             if len(found) > 3:
                 found = {lo, hi}
+            found = found & clue_cols or found
         out[lid] = (b, a, sorted(found))
     return cols, out, pitch
 
@@ -199,6 +203,9 @@ def seen_at(lines, col, number, body, pitch, rows=None):
         return [(v, s, at) for v, s, at in pool if 0.5 * pitch < (v[1] + v[3]) / 2 - mid < 1.6 * pitch]
 
     rows = lines if rows is None else rows
+    # the print's own column width, from the numbered lines that hold no second clue (a row joined across columns does)
+    widths = sorted(u[2] - u[0] for u in rows if _clue_number(u[4]) is not None and not SECOND.search(u[4]))
+    measure = widths[len(widths) * 3 // 4] if widths else width
 
     def goes_on(ln, end_x):
         """Whether some reading of the row of `ln` prints letters in the column past `end_x`: a line split in two boxes,
@@ -207,6 +214,24 @@ def seen_at(lines, col, number, body, pitch, rows=None):
         for u in rows:
             if abs(u[1] + u[3] - mid) < 0.9 * pitch and cx0 - 30 <= u[0] < cx1 - 25 and u[2] > end_x + 25 \
                     and sum(ch.isalpha() and end_x + 25 < x_of(u, i + 0.5) < cx1 - 12 for i, ch in enumerate(u[4])) >= 3:
+                return True
+        return False
+
+    def reads_on(ln, done, end_x):
+        """Whether another reading of the row of `ln` prints the last letters matched (`done`, ending at `end_x`) and then
+        more words, no clue number first: the crop and the line matched both stopped short of the print's end. Not bounded
+        by the column's edge as goes_on is, which is only measured; a reading wider than a column says nothing."""
+        mid, tail = ln[1] + ln[3], done[-10:]
+        for u in rows:
+            if abs(u[1] + u[3] - mid) >= 0.9 * pitch or not u[0] < end_x < u[2] + 20 or u[2] - u[0] > 1.3 * measure \
+                    or SECOND.search(u[4]):
+                continue  # another row, another column, or a row joined across two columns
+            s_u, at_u = squeezed(u[4])
+            i = s_u.find(tail)
+            if i < 0:
+                continue
+            more = u[4][at_u[i + len(tail) - 1] + 1:]
+            if len(re.sub(r"[^A-Za-z]", "", re.split(r"[\d(\[{\uff08]", more, maxsplit=1)[0])) >= 3:
                 return True
         return False
 
@@ -231,7 +256,8 @@ def seen_at(lines, col, number, body, pitch, rows=None):
         done = pos + k == len(target)
         after = ln[4][at[end - 1] + 1:]
         glued = ln[2] > cx1 + 12
-        if goes_on(ln, x_of(ln, at[end - 1] + 1)):
+        end_x = x_of(ln, at[end - 1] + 1)
+        if goes_on(ln, end_x) or reads_on(ln, s[:end], end_x):
             return False
         if done:
             tail = TAIL.match(after)
@@ -291,16 +317,42 @@ def closed_up(m):
     return word if ocr_clues.is_word(word) else m.group()
 
 
+#: A count that opens by saying how many words it is ("(three words\u20142, 1, 3)"), up to the figures.
+WORDS_COUNT = re.compile(r"\(\s*(?:two|three|four|five|[2-5])\s+words[^\w)]*(?=\d)", re.I)
+
+
+#: A second clue's number inside a row, after the row's own: the row runs across two columns.
+SECOND = re.compile(r"(?<=.{4})(?<![\d(\[,])(?<![,.\-\u2014] )\d{1,2}\s*[\"\u201c']?[A-Z][a-z]")
+
+
+#: A "!" or "?" in mid-sentence, after the word it is set against.
+MID_MARK = re.compile(r"([A-Za-z]+)([!?])(?= [a-z])")
+
+
+def unmarked(text, rows):
+    """`text` without a mid-sentence "!" or "?" no cached line prints after that word: the model reads a broken letter
+    as one ("All! mortals" for "All mortals"), and letters alone are what the readers are matched on."""
+    return MID_MARK.sub(lambda m: m.group() if any(m.group() in u[4] for u in rows) else m.group(1), text)
+
+
+def broken(text):
+    """Whether a lowercase word of `text` is no known word ("Mis ogamists"): the match is on letters alone, so only the
+    word list says where the model put a space wrong."""
+    return any(w[:1].islower() and not _known(w) for w in re.findall(r"(?<![\w'\u2019.-])[A-Za-z]+(?![\w'\u2019-])", text))
+
+
 def plain_print(entries):
     """Whether the page's lists print no counts: most held clues took theirs from the grid."""
     held = [x["clue"] for x in entries.values() if (x.get("clue") or {}).get("text")]
     return 2 * sum(c.get("countFrom") == "grid" for c in held) > len(held)
 
 
-def judge(readers, entries, lid, planned, cols, pitch, replies, parse):
+def judge(readers, entries, lid, planned, cols, pitch, replies, parse, more=None):
     """(text, count) of blank light `lid` from the model's `replies` ({column: text}), or None; `WHY` counts the gate."""
     before, after, found = planned[lid]
     number, cells = entries[lid]["number"], entries[lid].get("length")
+    if more:  # further windows of each reader (the faint reading's) back the model too
+        readers = [windows + extra for windows, extra in zip(readers, more)]
     joined = printed_rows(readers)
     lines = list(dict.fromkeys(whole_lines(readers) + joined))
     rows = list(dict.fromkeys(lines_of(readers) + joined))
@@ -308,11 +360,12 @@ def judge(readers, entries, lid, planned, cols, pitch, replies, parse):
     got, why = {}, "model gave no clue of that number and count"
     plain = plain_print(entries)
     for i in found:
-        for n, words, count in parse(replies.get(i) or "", plain, cells):
+        for n, words, count in parse(WORDS_COUNT.sub("(", replies.get(i) or ""), plain, cells):
             if n != number:
                 continue
             text = LINE_BREAK.sub(unbroken, words)
             text = ocr_clues.trimmed(ocr_clues.clean(SPACED.sub(closed_up, text)), lid)
+            text = unmarked(text, rows)
             here = seen_at(lines, cols[i], number, words, pitch, rows)
             if not here:
                 why = "readers' lines do not print it: " + text
@@ -325,7 +378,7 @@ def judge(readers, entries, lid, planned, cols, pitch, replies, parse):
             a = _squeeze(text)
             if not re.match(r"[^A-Za-z0-9]*[A-Z0-9]", text) or re.search(r"[&*]", text) or len(ocr_clues.tokens(text)) < 1 \
                     or ocr_clues.merged(text) or ocr_clues.fault(text, enum, cells) or ocr_clues.suspect(text) \
-                    or ocr_clues.unfit(text, enum, cells) or _relay_doubt(text, "") or SPACED.search(text):
+                    or ocr_clues.unfit(text, enum, cells) or _relay_doubt(text, "") or SPACED.search(text) or broken(text):
                 why = "unfit: " + text
                 continue
             if any(len(b) >= 8 and (b in a or a in b) for b in held):

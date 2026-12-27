@@ -15198,9 +15198,10 @@ def eye_clues_of(reply, plain, cells):
     return [(n, words, count) for n, words, count in vlm_clues(reply) if ftp.count(count) == cells]
 
 
-def eye_relaid(d, hit, readers, entries, rest):
+def eye_relaid(d, hit, readers, entries, rest, more=None):
     """{light: (text, count)} of each light of `rest` BLANK_EYE lays among the clues `entries` holds. A spooled or lost
-    ask lays nothing and leaves vlm_reader's missed flag set, so the read is not written."""
+    ask lays nothing and leaves vlm_reader's missed flag set, so the read is not written. `more`: further windows of
+    each reader, matched against but asked from `readers` alone, so the same replies answer."""
     if not BLANK_EYE or not vlm.URL or not rest or len(rest) > BLANK_EYE_MOST or hit.get("leaf") is None:
         return {}
     cols, planned, pitch = blank_eye.plan(readers, entries, rest)
@@ -15214,7 +15215,7 @@ def eye_relaid(d, hit, readers, entries, rest):
             except RuntimeError:
                 pass  # spooled, or the VLM gone: the other columns are still asked
     return {lid: new for lid in planned
-            if (new := blank_eye.judge(readers, entries, lid, planned, cols, pitch, replies, eye_clues_of))}
+            if (new := blank_eye.judge(readers, entries, lid, planned, cols, pitch, replies, eye_clues_of, more))}
 
 
 def blank_relaid(d, hit, puzzle):
@@ -15232,7 +15233,8 @@ def blank_relaid(d, hit, puzzle):
     lines = _cut_lines(readers)
     got = {lid: new for lid in empty if (new := blank_relaid_text(readers, lines, entries, lid))}
     held = {k: {**e, "clue": {"text": got[k][0], "enumeration": got[k][1]}} if k in got else e for k, e in entries.items()}
-    got.update(eye_relaid(d, hit, readers, held, [lid for lid in empty if lid not in got]))
+    asked = [lid for lid in empty if lid not in got]
+    got.update(eye_relaid(d, hit, readers, held, asked))
     if FAINT_LINES and (rest := [lid for lid in empty if lid not in got]):
         try:
             wider = [windows + faint_windows(d, hit, which) for windows, which in zip(readers, list(READERS)[:2])]
@@ -15241,6 +15243,9 @@ def blank_relaid(d, hit, puzzle):
         else:
             lines = _cut_lines(wider)
             got.update({lid: new for lid in rest if (new := blank_relaid_text(wider, lines, entries, lid))})
+            if any(lid not in got for lid in asked):  # the same asks, their replies matched against the faint lines too
+                faint = [windows[len(plain):] for windows, plain in zip(wider, readers)]
+                got.update({lid: new for lid, new in eye_relaid(d, hit, readers, held, asked, faint).items() if lid not in got})
     words = collections.Counter(_squeeze(text) for text, _ in got.values())
     got = {lid: (text, count) for lid, (text, count) in got.items() if words[_squeeze(text)] == 1}
     if not got:
