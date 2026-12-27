@@ -28,6 +28,7 @@ import setters  # which setters have a page; see tools/setters.py
 import shim_record  # each shim's hash, vouched for by its stat
 import solver_pick  # the "Solvers' pick" mark: clues two or more commenters named; see tools/solver_pick.py
 import style_profile  # its bands, which the views in an index row depend on
+import whole_set  # one pass over the set at a time
 from json_merge import write_atomic  # every puzzle file's layout, written whole or not at all
 from puzzle_io import clue_coverage, puzzle_is_solved, read_puzzle_view, unannotated_clues
 from puzzle_paths import puzzle_files, shim_path
@@ -1072,7 +1073,9 @@ def reindex_from_deploy_once(lazy=True):
             fcntl.flock(fh, fcntl.LOCK_EX)
             if _index_fresh() and (lazy or not (puzzle_paths.PUZZLE_DIR / LAZY_SHIMS).exists()):
                 return "index already current here (a concurrent run made it)"
-        line = reindex_from_deploy(lazy)
+        # A tree waits for its index, and a unit for its tree: ten minutes at most behind another pass over the set.
+        with whole_set.turn("an index made off the deploy's", most=600):
+            line = reindex_from_deploy(lazy)
         stamp = _fresh_stamp()
         if stamp:
             try:

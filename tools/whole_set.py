@@ -8,7 +8,8 @@
 
 Some jobs load most of the set, hundreds of MB each: the burn's re-plan, backlog and list of held puzzles
 (prereset_backfill.sh), what it asks of whose the queue is (cloud_lane.sh; its pick reads less and does not wait), the Gale downloader's
-plan (gale_fetch.py), the cross-check (cross_validate.py all) and the search for reprints (carry_reprint_answers.py). Side by side on 2026-12-27 they left 313 MB of 15 GB free, every task stalled a third of the
+plan (gale_fetch.py), the cross-check (cross_validate.py all), the search for reprints (carry_reprint_answers.py) and an index made off the
+deploy's (index_build.py). Side by side on 2026-12-27 they left 313 MB of 15 GB free, every task stalled a third of the
 time.
 
 The slot is the household's (tools/hostslots.py, kind "whole-set", one of them): a flock on its file, so the kernel
@@ -101,7 +102,7 @@ def wait(fd, name, slots, wanted=lambda: True, sleep=time.sleep, most=None):
 
 
 @contextlib.contextmanager
-def turn(name, wanted=lambda: True, most_held=None):
+def turn(name, wanted=lambda: True, most_held=None, most=None):
     """The slot for the block. Freed at its end for any child still alive too (LOCK_UN, not only a close).
     `most_held`: freed after so many seconds though the block goes on, for a pass at the lowest priority: 17 s of work
     held it for 10 to 30 minutes on a busy host (2026-12-27), and passes of more weight stood behind it."""
@@ -109,7 +110,7 @@ def turn(name, wanted=lambda: True, most_held=None):
     try:
         if slots is not None:
             fd = os.open(slot_file(slots), os.O_RDWR | os.O_CREAT | os.O_CLOEXEC, 0o666)
-            wait(fd, name, slots, wanted)
+            wait(fd, name, slots, wanted, most=most)
             if most_held is not None:
                 import fcntl
                 early = threading.Timer(most_held, fcntl.flock, (fd, fcntl.LOCK_UN))

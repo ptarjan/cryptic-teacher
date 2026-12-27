@@ -113,6 +113,21 @@ with tempfile.TemporaryDirectory() as t:
     check("a shell holds it for its subshell alone, and one that waits so long at most goes ahead", lane.stdout.split(),
           ["held", "ahead", "free"])
 
+    import index_build
+    import whole_set
+    lock = t / "household" / "slots" / "whole-set-0.lock"
+    real, home = (index_build.reindex_from_deploy, index_build._fresh_stamp), os.environ.get("HOME")
+    index_build._fresh_stamp = lambda: None
+    index_build.reindex_from_deploy = lambda lazy: subprocess.run(["flock", "-n", str(lock), "true"]).returncode
+    os.environ["HOME"] = str(t)   # its own lock is kept in ~/.cache
+    try:
+        check("an index made off the deploy's has the turn", index_build.reindex_from_deploy_once(), 1)
+    finally:
+        index_build.reindex_from_deploy, index_build._fresh_stamp = real
+        os.environ["HOME"] = home or ""
+    with whole_set.turn("another"), whole_set.turn("one that others stand still for", most=1):
+        check("and one that waits so long at most goes ahead", True, True)
+
     # The Gale downloader waits for a child that takes the turn: the parent holds nothing, its limit counts from the
     # child's turn, and an end asked for while the child waits ends it.
     import budget

@@ -62,7 +62,8 @@ step took it.
 
 Passes over most of the puzzle set go one at a time on a host (`tools/whole_set.py`):
 the cross-check while it lists the set and reads its sources' indexes, the burn's
-re-plan and the Gale downloader's plan. A wait for the turn is added to the unit's
+re-plan, the Gale downloader's plan and an index made off the deploy's (ten minutes'
+wait at most: trees and units stand still for it). A wait for the turn is added to the unit's
 limit. The burn's cloud pick reads a few hundred puzzles and waits for none of them. `cross_validate.py all --model` stops between puzzles at the
 unit's soft deadline, its grades are committed, and the next tick goes on from there.
 
