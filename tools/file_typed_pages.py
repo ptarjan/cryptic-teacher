@@ -622,8 +622,9 @@ def new_copy(fa, pages, typed):
         return None, None, "gate: the ledger has no title, leaf or day for the page"
     crop = fa.CROPS / "grids" / f"{d.name}_{number}.png"
     ours = fa.scaled_grid(crop)[0] if crop.exists() and not was.get("imageUnread") else None
-    if ours is None and typed:
-        ours = next((g for g in block_grids(fa, d, leaf) if g in typed.values()), None)
+    # A page can carry two grids (the Quickie's beside the prize puzzle's) and the cached crop be of the other one
+    if typed and ours not in typed.values():
+        ours = next((g for g in block_grids(fa, d, leaf) if g in typed.values()), ours)
     rows, why = typed_grid(ours, typed)
     if why:
         return None, None, why

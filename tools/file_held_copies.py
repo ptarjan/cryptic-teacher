@@ -193,6 +193,33 @@ def misfit(lengths, clues, countless=False):
     return None
 
 
+def linked_tails(copy_, clues, lengths):
+    """{leader: its group} of the linked lights the typed `clues` bear out. A list prints "13 & 14" before one clue and
+    readers type it under 13 alone, so the count typed for the leader is the whole group's cells, not its own. The group is
+    the copy's, each tail untyped or typed "See 13" and the copy's clue for it "See 13"; or, for a copy with none, the one
+    light typed "See 13" (the print's own line)."""
+    by_id = {light_of(e): e for e in copy_["entries"]}
+    out = {}
+    for leader, e in by_id.items():
+        count = (clues.get(leader) or ("", None))[1]
+        if not count:
+            continue
+        see = re.compile(rf"see {e['number']}( across| down)?\.?", re.IGNORECASE)
+        group = e.get("group") or []
+        if len(group) > 1:
+            if group[0] != leader or set(group) - set(by_id) or not all(
+                    see.fullmatch(clues[k][0] if k in clues else (by_id[k].get("clue") or {}).get("text") or "")
+                    for k in group[1:]):
+                continue
+        else:
+            group = [leader, *(k for k, (text, _) in clues.items() if k != leader and k in by_id and see.fullmatch(text))]
+            if len(group) != 2:
+                continue  # two tails or more: their order is the label's, which no one typed
+        if sum(map(int, re.findall(r"\d+", count))) == sum(lengths[k] for k in group):
+            out[leader] = group
+    return out
+
+
 def odd_alike(text):
     """The odd tokens of a clue two readers of the picture set alike ("135\u00b0", a pun's repeat): the print's own, its
     asPrinted, not a machine's misread. A stray letter is never one."""
@@ -212,10 +239,22 @@ def typed_copy(fa, copy_, clues, alike=(), like=None):
     countless = not any(count for _, count in clues.values()) and count_of("", like, 0) is not None
     bare = {k: count_of(text, like, lengths[k]) for k, (text, _) in clues.items() if k in lengths} if countless else {}
     clues = {k: (text, count or bare.get(k, {}).get("enumeration")) for k, (text, count) in clues.items()}
+    tails = linked_tails(copy_, clues, lengths)
+    said = {k: clues[k][0] for group in tails.values() for k in group[1:] if k in clues}
+    for leader, group in tails.items():
+        lengths = {**{k: v for k, v in lengths.items() if k not in group[1:]}, leader: sum(lengths[k] for k in group)}
+        clues = {k: v for k, v in clues.items() if k not in group[1:]}
     if why := misfit(lengths, clues, countless):
         return None, why
     puzzle = copy.deepcopy(copy_)
+    kept = {k for group in tails.values() for k in group[1:]}
     for e in puzzle["entries"]:
+        if light_of(e) in tails:
+            e["group"] = tails[light_of(e)]
+        if light_of(e) in kept:
+            if light_of(e) in said:  # "See 13" as typed; else the copy's own, the page printing no line for it
+                e["clue"] = {"text": said[light_of(e)]}
+            continue
         text, count = clues[light_of(e)]
         e["clue"] = {"text": text, **(bare[light_of(e)] if light_of(e) in bare else {"enumeration": count})}
         if light_of(e) in alike and (odd := odd_alike(text)):
