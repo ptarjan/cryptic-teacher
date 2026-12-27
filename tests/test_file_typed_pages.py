@@ -561,7 +561,7 @@ def test_a_linked_tail_without_text_points_at_its_head():
     assert got["12-down"] == {"text": "See 9A.", "ours": True}
     # our pointer stands as read; other words of ours on the tail are no pointer's to write over
     clues = {"9-across": ("(9, 12) Two lights", "7")}
-    for mine, want in (("See 9", "See 9"), ("Two lights", "See 9A."), ("Another clue", None)):
+    for mine, want in (("See 9", "See 9"), ("Two lights", "See 9A."), ("Two lights and the next clue (6)", "See 9A."), ("Another clue", None)):
         laid = typed.listener_reading({"clues": {"12-down": {"text": mine}}}, clues, set(), cells)["clues"]
         assert (laid.get("12-down") or {}).get("text") == want
 

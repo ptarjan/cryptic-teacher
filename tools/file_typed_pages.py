@@ -923,7 +923,8 @@ def label_tails(laid, own, clues, cells):
     """Account in `laid` for the tails of linked clues. A typed label's lights are the clue's group where each is a light
     of the grid and the printed count is the cells of them all; with no count, where our reading's group names exactly
     the same lights (whatever its words for the head). A tail neither the readers nor our reading (`own`) has words for is "See 9A.", its head's;
-    ours where we read that pointer. A tail two clues name, or one our reading has other words on, is left."""
+    ours where we read that pointer. A tail two clues name, or one our reading has other words on (its head's
+    clue, run on into it, is not other words), is left."""
     groups = {}
     for head, (text, count) in clues.items():
         tails = resolved_tails(head, clues, cells) if head in cells else None
@@ -942,7 +943,7 @@ def label_tails(laid, own, clues, cells):
             mine = ((own.get(tail) or {}).get("text") or "").strip()
             if (m := POINTER.fullmatch(mine)) and m.group(1) == number:
                 laid[tail] = {"text": mine, "ours": True}
-            elif not mine or m or same_words(mine, laid[head]["text"]):
+            elif not mine or m or held_copies.words(mine)[:len(said := held_copies.words(laid[head]["text"]))] == said:
                 laid[tail] = {"text": f"See {number}{way[0].upper()}.", "ours": True}
 
 
