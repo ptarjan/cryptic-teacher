@@ -145,6 +145,24 @@ check("a linked pointer is listed no more", L.unlinked(puzzle) == [])
 check("a clue with a printed count of its own light is no lost link",
       L.unlinked({"entries": counted_puzzle(light(9, "down", 14, "A heated exchange (14)"), light(6, "down", 14, "See 9"))}) == [])
 
+# Three lights whose order only a reader of the answers knows (cryptic-21266).
+def bovine():
+    return {"id": "x-1", "entries": counted_puzzle(
+        light(9, "across", 6, "Madly hoppin' beef", "BOVINE"), light(11, "across", 14, "See 9", "ENCEPHALOPATHY"),
+        light(18, "across", 10, "See 9", "SPONGIFORM"), light(12, "across", 5, "See 31", "OTHER"))}
+
+
+puzzle, order = bovine(), ["9-across", "18-across", "11-across"]
+L.apply(puzzle, [L.ordered(puzzle, order)])
+check("a given order links the lights so", next(e for e in puzzle["entries"] if e["number"] == 9)["group"] == order)
+for bad in (["9-across", "12-across"], ["31-across", "12-across"], ["9-across"], ["9-across", "18-across", "18-across"]):
+    try:
+        L.ordered(bovine(), bad)
+        check(f"an order the pointers do not bear out is refused: {bad}", False)
+    except SystemExit:
+        check(f"an order the pointers do not bear out is refused: {bad}", True)
+check("a label in small letters is the print's too", L.label_of("across It's started")[0] == ["across"] and L.label_of("down in the mouth")[0] == [])
+
 # The filer's count-only route (no answers yet).
 laid = {"13-across": ("Novel", "9,7", None), "16-down": ("See 13", None, None), "1-across": ("Plain (5)", "5", None)}
 check("a filer's laid clues: a long count over a pointer is a group",

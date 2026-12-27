@@ -13,7 +13,8 @@ the edition, leaf and number that filed the id, and the RapidOCR cache under
 it found sits beside it as <id>.json, so a later run does not read the ledgers
 (~140 MB, once per annotation run) again. Delete the .json after a refile.
 
-With no reading (the 1930s Times and other Gale pages, whose clues were read another way) it cuts
+With no reading (the 1930s Times and other Gale pages, whose clues were read another way, or an edition whose
+reading is gone) it cuts the page itself: the archive.org leaf the puzzle was filed from, or
 the Gale page PDF GALE_<docId>.pdf, the docId being the one in the puzzle's source.url, out of its
 series' Fetched folder: the window around the page's crossword grid (the clues lie under it), cached
 the same way. A window that misses the clues is zoomed into by hand:
@@ -32,6 +33,7 @@ non-zero exit made every annotation session that asked count a failed tool call.
 --help prints this and exits 0.
 """
 import collections
+import datetime
 import fnmatch
 import hashlib
 import json
@@ -40,6 +42,7 @@ import pathlib
 import re
 import sys
 import time
+import urllib.parse
 import dir_cache
 import downloads
 import edition_commit
@@ -292,7 +295,7 @@ def can_crop(pid, cache=None, crops=None):
 def crop(pid, cache=None, crops=None, cut=True):
     """The path of `pid`'s clue crop, cut if missing or stale; NoCrop says why
     not. `cache` and `crops` default to the filer's. With no RapidOCR reading to cut
-    by, the Gale page PDF the puzzle's docId names (gale_pdf) is cut instead (gale_crop).
+    by, the page itself is cut instead (gale_crop): the Gale PDF the puzzle's docId names, or the leaf it was filed from.
     With `cut` false everything is looked for and nothing is written (can_crop): the
     path is where the crop would be."""
     cache, crops = cache or CACHE, crops or CROPS
@@ -300,14 +303,14 @@ def crop(pid, cache=None, crops=None, cut=True):
     if not edition_commit.off_a_scan(puzzle):
         # A page filed by another reader (TLS, Jumbo, Mephisto) still has its Gale page, when its url names one.
         try:
-            return gale_crop(pid, puzzle, crops, cut)
+            return gale_crop(pid, puzzle, crops, cut, cache)
         except NoCrop as why:
             raise NoCrop(f"{pid} was not filed off an archive.org scan ({why})") from None
     try:
         return _reading_crop(pid, puzzle, cache, crops, cut)
     except NoCrop as why:
         try:
-            return gale_crop(pid, puzzle, crops, cut)
+            return gale_crop(pid, puzzle, crops, cut, cache)
         except NoCrop as pdf_why:
             raise NoCrop(f"{why}; {pdf_why}") from None
 
@@ -417,6 +420,41 @@ DOUBT = 1.0
 GRID_CELLS = (4, 32)
 #: The window cut round a grid, in grids' widths and heights: the clues lie under the grid (a 1930s Times page) , beside it (the Independent's) or above it (the Telegraph's).
 WINDOW_LEFT, WINDOW_RIGHT, WINDOW_ABOVE, WINDOW_BELOW = 1.0, 1.0, 0.6, 1.3
+
+
+#: An archive.org page url as edition_commit files it: item, "Jun 14 1979, Financial Times, #27889, ...", leaf.
+ARCHIVE_PAGE = re.compile(r"archive\.org/details/([^/]+)/([A-Z][a-z]{2} \d{1,2} \d{4}),[^/]*?#(\d+)[^/]*/page/n(\d+)")
+
+
+def held_leaf(pid, puzzle, cache=None):
+    """The cached leaf image `pid` was filed from: the ledger's verdict names it, or, when no verdict does, the
+    archive.org page url in the puzzle's source. NoCrop says why not."""
+    cache = cache or CACHE
+    if not edition_commit.off_a_scan(puzzle):
+        raise NoCrop(f"{pid} was not filed off an archive.org scan")
+    try:
+        d, v = verdict(pid, cache)
+        leaf = d / f"leaf_{v['leaf']:04d}.jpg"
+    except NoCrop:
+        m = ARCHIVE_PAGE.search(urllib.parse.unquote((puzzle.get("source") or {}).get("url") or ""))
+        if not m:
+            raise
+        day = datetime.datetime.strptime(m.group(2), "%b %d %Y").date()
+        leaf = cache / m.group(1) / f"{day}_{m.group(3)}" / f"leaf_{int(m.group(4)):04d}.jpg"
+    if not leaf.is_file():
+        raise NoCrop(f"{leaf} is no longer cached")
+    return leaf
+
+
+def held_page(pid, puzzle, cache=None):
+    """The page itself: the Gale PDF the puzzle's docId names, or the leaf it was filed from (MuPDF opens both)."""
+    try:
+        return gale_pdf(puzzle)
+    except NoCrop as why:
+        try:
+            return held_leaf(pid, puzzle, cache)
+        except NoCrop as leaf_why:
+            raise NoCrop(f"{why}; {leaf_why}") from None
 
 
 def gale_pdf(puzzle):
@@ -635,17 +673,20 @@ def more_tiles(pid, crops=None):
     return sorted(d.glob(f"{pid}.t[0-9]*.png"), key=lambda p: int(p.stem.rsplit(".t", 1)[1]))
 
 
-def gale_crop(pid, puzzle, crops, cut=True):
-    """The path of the PNG of `pid`'s Gale page PDF (gale_pdf) cut for reading, cached as <crops>/clues/<pid>.png, cut
+def gale_crop(pid, puzzle, crops, cut=True, cache=None):
+    """The path of the PNG of `pid`'s page (held_page: a Gale page PDF, or the archive.org leaf of a puzzle whose clue
+    window was never read) cut for reading, cached as <crops>/clues/<pid>.png, cut
     again when the PDF is newer or the cutting changed. The window round the crossword grid (grid_window) is cut in
     tiles; a page with no plausible grid is cut whole in tiles, never into a window that may be wrong. Tiles after the
     first sit beside it (more_tiles). The marker (<pid>.box) names the PDF and the cutting. NoCrop says why not (no PDF,
     one that will not open)."""
-    pdf = gale_pdf(puzzle)
+    pdf = held_page(pid, puzzle, cache)
     out = crops / "clues" / f"{pid}.png"
     boxed = out.with_suffix(".box")
     marker = {"gale": pdf.name, "window": [GRID_WIDTH, WINDOW_LEFT, WINDOW_RIGHT, WINDOW_ABOVE, WINDOW_BELOW,
                                            TILE_W, TILE_H, TILE_OVERLAP, MAX_SCALE, READ_SHARE, GRID_INK, GRID_LIGHT, GRID_PERIODIC, list(GRID_CELLS), ZOOM_MAX]}
+    if pdf.suffix == ".jpg":
+        marker["edition"] = f"{pdf.parent.parent.name}/{pdf.parent.name}"
     try:
         if (json.loads(boxed.read_text()) == marker and out.exists()
                 and out.stat().st_mtime >= pdf.stat().st_mtime):
@@ -674,7 +715,7 @@ def has_gale_doc(puzzle):
 
 
 def from_pdf(pid, crops=None):
-    """Whether `pid`'s cached crop is a cut of a Gale page PDF (gale_crop), not of a reading's window."""
+    """Whether `pid`'s cached crop is a cut of the page itself (gale_crop), not of a reading's window."""
     try:
         return "gale" in json.loads(((crops or CROPS) / "clues" / f"{pid}.box").read_text())
     except (OSError, ValueError, TypeError):
@@ -696,6 +737,8 @@ def source_held(pid, cache=None, crops=None):
         marker = json.loads((d / f"{pid}.box").read_text())
         if isinstance(marker, dict):  # a Gale page PDF's cut (gale_crop)
             name = marker["gale"]
+            if marker.get("edition"):
+                return (cache / marker["edition"] / name).is_file()
             series = pid.rsplit("-", 1)[0]
             folders = [GALE_FOLDERS[series]] if series in GALE_FOLDERS else list(dict.fromkeys(GALE_FOLDERS.values()))
             return any((downloads.GALE_CROSSWORDS / f / "Fetched" / name).is_file() for f in folders)
@@ -714,7 +757,7 @@ def zoom(pid, fractions, crops=None, nth=""):
     x0, y0, x1, y1 = fractions
     if not (0 <= x0 < x1 <= 1 and 0 <= y0 < y1 <= 1):
         raise NoCrop("a zoom is x0 y0 x1 y1, fractions of the page with x0 < x1 and y0 < y1")
-    page = _page(gale_pdf(puzzle))
+    page = _page(held_page(pid, puzzle))
     r = page.rect
     out = crops / "clues" / f"{pid}.zoom{nth}.png"
     _cut(page, (x0 * r.width, y0 * r.height, x1 * r.width, y1 * r.height), out)

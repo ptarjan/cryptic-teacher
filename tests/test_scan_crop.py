@@ -84,8 +84,15 @@ V.SOURCE_CLUE_WRONG[key] = ("Mournful", "Mournful x", V.SCAN_READ + "the page pr
 # A page whose clue window was never read (a Gale page) has no crop, but its cached leaf shows the print.
 reading.rename(reading.with_name("held-aside.json"))
 scan_crop._LISTINGS.clear()
-check("no reading, no crop", "no RapidOCR reading" in (refused("times-18826") or ""))
-check("can_crop agrees", not scan_crop.can_crop("times-18826", cache, crops))
+was = out.stat().st_mtime_ns
+cut = scan_crop.crop("times-18826", cache, crops)
+check("no reading: the page itself is cut", cut == out and out.stat().st_mtime_ns != was and scan_crop.from_pdf("times-18826", crops))
+check("its marker names the leaf", json.loads(out.with_suffix(".box").read_text())["edition"] == "NewsUK1992UKEnglish/1992-01-28_64240")
+check("can_crop agrees", scan_crop.can_crop("times-18826", cache, crops))
+paper = {"source": {"acquiredBy": scan_crop.edition_commit.TOOL, "url": "https://archive.org/details/NewsUK1992UKEnglish/"
+                    "Jan%2028%201992%2C%20The%20Times%2C%20%2364240%2C%20UK%20%28en%29/page/n15/mode/1up"}}
+check("with no verdict in the ledger the source url names the leaf",
+      scan_crop.held_leaf("times-0", paper, cache) == d / "leaf_0015.jpg")
 check("the page leaf is shown instead", scan_crop.page_leaf("times-18826", cache) == d / "leaf_0015.jpg")
 check("a row read off a page with no reading passes", V.scan_read(*key))
 V.SOURCE_CLUE_WRONG[key] = ("Mournful", "Mournful x", "OCR misread: a letter")

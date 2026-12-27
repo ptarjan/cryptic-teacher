@@ -227,8 +227,8 @@ def stray_way(text):
 
 
 #: The print's direction words at the head of a linked clue's words: "Down", or "Across down" for a label naming two
-#: later lights ("1, 18 across, 1 down"), followed by a capitalised word.
-LABEL_WORDS = re.compile(r"^((?:Across|Down)(?:\s+(?:across|down))*)\s+(?=[A-Z][a-z]|[A-Z]\s|[\"'(])")
+#: later lights ("1, 18 across, 1 down"), followed by a capitalised word. Small letters too ("12, 16 across It's started").
+LABEL_WORDS = re.compile(r"^((?:[Aa]cross|[Dd]own)(?:\s+(?:across|down))*)\s+(?=[A-Z][a-z]|[A-Z]\s|[\"'(])")
 
 
 def label_of(text):
@@ -408,6 +408,22 @@ def counted_groups(laid, lengths):
     return {p["leader"]: p["group"] for p in plans if p["kind"] == "count"}
 
 
+def ordered(puzzle, ids):
+    """The plan that links `ids` (leader first) in the order a reader of the answers gave: BOVINE + SPONGIFORM +
+    ENCEPHALOPATHY over two "See 9" lights, whose order nothing in the file tells. SystemExit unless the leader has lost
+    its count, each other light is an unlinked pointer to it, and every answer is known."""
+    by_id = {entry_id(e): e for e in puzzle["entries"]}
+    lost, pointers = set(unlinked(puzzle)), _pointers(puzzle["entries"])
+    lead = by_id[ids[0]]
+    for i in ids[1:]:
+        if i not in lost or pointers[i][1] != lead["number"] or (pointers[i][2] or lead["direction"]) != lead["direction"]:
+            raise SystemExit(f"{puzzle.get('id')} {i} is no unlinked pointer to {ids[0]}")
+    if len(set(ids)) != len(ids) or len(ids) < 2 or _own_count(lead) or lead.get("group") \
+            or not all(by_id[i].get("solution") for i in ids):
+        raise SystemExit(f"{puzzle.get('id')} {ids[0]}: it has a count or a group, or an answer is not known")
+    return {"leader": ids[0], "group": list(ids), "enumeration": None, "kind": "ordered", "queue": bool(lead.get("annotation"))}
+
+
 def apply(puzzle, plans):
     """Write `plans` (proposals) into `puzzle`; return the leaders whose existing hint is to be redone."""
     import puzzle_io
@@ -478,11 +494,13 @@ def main(argv=None):
     ap.add_argument("--strip", action="store_true", help="cut the print's direction label left at the head of a linked clue's words")
     ap.add_argument("--regroup", action="store_true", help="correct a group naming the wrong light instead of linking")
     ap.add_argument("--allow", action="append", default=[], help="puzzle-id/pointer-id whose leader's clue names it")
+    ap.add_argument("--order", action="store_true", help="each ID is <puzzle>:<leader>,<light>,...: link those lights in that order")
     args = ap.parse_args(argv)
     import puzzle_io
     import puzzle_paths
     queued = {}
     for pid in args.ids:
+        pid, _, order = pid.partition(":")
         path = puzzle_paths.find(pid)
         puzzle = puzzle_io.read_puzzle_file(path)
         by_id = {entry_id(e): e for e in puzzle["entries"]}
@@ -508,7 +526,7 @@ def main(argv=None):
                 if redo:
                     queued[pid] = redo
             continue
-        plans = proposals(puzzle, allow=set(args.allow))
+        plans = [ordered(puzzle, order.split(","))] if args.order else proposals(puzzle, allow=set(args.allow))
         for p in plans:
             lead = by_id[p["leader"]]
             print(f"{pid} {' + '.join(p['group'])} ({p['enumeration']}) [{p['kind']}] "
