@@ -2,7 +2,7 @@
 the printed wording, and give way to it."""
 import sys
 
-import _path  # noqa: F401  puts tools/ on sys.path
+import _path  # puts tools/ on sys.path
 
 import file_preambles
 import preamble_grants
