@@ -23,8 +23,8 @@
 #                  ratings unit's second step; progress_record and the blog comments stay).
 #   retire-books   daily: fetch_puzzle.py --retire-yielded-books, the held book files with no answer or
 #                  annotation whose newspaper copy is held with every answer on one grid (fetch_puzzle.
-#                  unsolved_book_yields): retired as at filing, the deletion, renamed_ids.json and the moved
-#                  table rows in one commit. Clue corrections raise a held pair past the NEARDUP line after
+#                  unsolved_book_yields): pointed at that copy in renamed_ids.json, as at filing; the book's
+#                  file, once fetched, is never deleted. Clue corrections raise a held pair past the NEARDUP line after
 #                  the filing that would have retired it, and puzzle_integrity.py ignores such a pair.
 #                  Then clues_only.py fold-copies: a book's clue list held without its grid that is a puzzle held
 #                  with one is pointed at it in renamed_ids.json and counts as done; its clue file stays.
