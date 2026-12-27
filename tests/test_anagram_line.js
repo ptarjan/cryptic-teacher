@@ -32,7 +32,7 @@ function findClue(id, words) {
 }
 
 function openRing(id, words) {
-  const d = boot({ query: "?p=" + id, expose: ["ring", "renderHintPanel"] });
+  const d = boot({ query: "?p=" + id });
   const e = findClue(id, words);
   const reg = d.registry;
   const kd = d.docListeners["keydown"][0];
@@ -51,7 +51,7 @@ function openRing(id, words) {
     /<button type="button" class="ana-tile([^"]*)"[^>]*data-word="(\d+)"[\s\S]*?left:calc\(50% \+ (-?\d+)px\);\s*top:calc\(50% \+ (-?\d+)px\)[^>]*>([A-Z])</g)]
     .map((m) => ({ fixed: / fixed/.test(m[1]), word: +m[2], x: +m[3], y: +m[4], ch: m[5] }));
   const isLine = () => /class="ana-disc ana-line/.test(reg["hint-body"].innerHTML);
-  return { e, reg, key, tiles, isLine, app: d.app };
+  return { e, reg, key, tiles, isLine };
 }
 
 {
@@ -74,12 +74,14 @@ function openRing(id, words) {
   check(line.map((p) => p.ch).sort().join("") === t.e.solution.split("").sort().join(""),
     "the line is still the fodder's letters");
 
-  // A pin may leave the free letters spelling a word the ring must not show: they are dealt again round it.
+  // Shuffle deals the free letters again round the pin. One deal can come out as it was; twenty do not.
   const spelled = line.map((p) => p.ch).join("");
-  t.app.ring.forbidden = [spelled];
-  t.app.renderHintPanel();
-  const again = t.tiles().map((p) => p.ch).join("");
-  check(again !== spelled && again[0] === spelled[0], `a forbidden word is dealt again, the pin kept: ${spelled}, ${again}`);
+  let again = spelled;
+  for (let i = 0; i < 20 && again === spelled; i++) {
+    t.reg["ana-shuffle"].onclick();
+    again = t.tiles().map((p) => p.ch).join("");
+  }
+  check(again !== spelled && again[0] === spelled[0] && t.tiles()[0].fixed, `Shuffle moves the free letters, the pin kept: ${spelled}, ${again}`);
 
   t.key("Backspace");
   check(!t.isLine(), "clearing the grid letter puts the ring back");
