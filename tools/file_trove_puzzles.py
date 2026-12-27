@@ -350,9 +350,12 @@ def kind(ocr, title):
     """What the article is: "cryptic" when one of the puzzles on its page (puzzles()) has its clue lists under a
     heading that reads cryptic; else why it is skipped (KIND_SKIPS). A heading that says neither, or cannot be read,
     files nothing."""
-    found = [label_ for label_, lists, _ in puzzles(ocr, title) if lists]
+    printed = puzzles(ocr, title)
+    found = [label_ for label_, lists, _ in printed if lists]
     if not found:
-        if lettered(ocr) == "cryptic":
+        # Headed cryptic and full of clue counts, as no solution grid is: its lists' headings are what is lost.
+        counted = len(LIST_COUNT.findall(ocr)) >= HEADLESS_RUN
+        if lettered(ocr) == "cryptic" or (counted and any(what == "cryptic" for what, _, _ in printed)):
             return "cryptic"  # a cryptic the filer cannot yet lay: refused for having no lists, not skipped
         head = (title + " " + header(ocr)[1]).lower()
         return "a solution grid" if "solution" in head.split("crossword")[0] else "not a crossword"
@@ -490,12 +493,18 @@ POINTER = re.compile(r"(?:yesterday\W{0,2}s|another|last \w+\W{0,2}s)\W+(?:(?:en
                      r"|(?:cryptic|quick)(?: crossword| puzzle)*\W+tomorrow", re.IGNORECASE)
 #: The footer that says what the puzzle over it was ("another" read "soother" among its misreadings).
 FOOTER = re.compile(r"\bsolution\s+and\s+\w+\s+(cryptic|quick)\b", re.IGNORECASE)
+#: A heading that says cryptic and numbers it as a Quick ("CRYPTIC 423Q"): one of the two is a misreading.
+BOTH_NAMES = re.compile(r"\bcryptic\W+\d{3,4} ?Q\W*$", re.IGNORECASE | re.MULTILINE)
+#: Words to a clue count under which a list is a Quick's ("Stoppage (9)"); a cryptic's clues run to seven or so.
+QUICK_WORDS = 4
 #: A heading that names the English cryptic ("English cryptic 1068", "Enalish Crvntic").
 ENGLISH = re.compile(r"\be?n[a-z]{3,5}sh\b", re.IGNORECASE)
 #: What a heading says of the puzzle under it, the first that matches: the words as the OCR spells them ("GRYPTIC",
 #: "Crvptic", "CrvDtlc"), and the paper's own numbers, "059C" the cryptic and "531Q" the Quick.
 TITLE_MARKS = (
     ("australian", re.compile(r"\baus[a-z]{3,9}n\W+(?:\w+\W+)?(?:cr[vy]|crossword|cr[a-z]?pt|[cg]ryp|cyp)", re.IGNORECASE)),
+    # A heading that says both, "CRYPTIC 423Q": puzzles() settles it by the clues under it.
+    ("cryptic", re.compile(r"\bcryptic\W+\d{3,4} ?[Qq]\W*$", re.IGNORECASE)),
     ("quick", re.compile(r"\b(?:qu|ou)[a-z]{0,2}c[a-z]{0,3}\W{0,4}(?:cr|puzzle|clues|\d)|^\W*(?:quick|straightforward)\b"
                          r"(?:\W+clues)?\W*$|\bholiday crossword|\b(?-i:\d{3,4} ?Q)\W*$", re.IGNORECASE)),
     ("cryptic", re.compile(r"cryptic|\b(?:cr[vy][a-z*^?\[\]]{1,4}[ck]|cr[a-z]?pt[a-z]?c|[cg]?ryptic|cyptic)\b|\btimes crossword"
@@ -605,6 +614,13 @@ def carried_on(own, after):
     return own
 
 
+def wordy(lines):
+    """The clues in `lines` as long as a cryptic's: QUICK_WORDS words or more after the clue's number."""
+    found = re.findall(r"[^()]+\(\s*\d[^()]{0,10}\)", " ".join(lines))
+    clues = [re.split(r"(?<![\d(,-])\b\d{1,2}[.,]?\s+(?=[A-Z\"'])", c)[-1].strip() for c in found]
+    return [c for c in clues if len(re.findall(r"[A-Za-z]{2,}", c)) >= QUICK_WORDS]
+
+
 def puzzles(ocr, title=""):
     """The puzzles printed on a page, [(what its heading says, whether it has both clue lists, its text)]: one from
     each ACROSS heading that opens lists of its own, headed by the lines over it, its text the page's date line, its
@@ -645,16 +661,33 @@ def puzzles(ocr, title=""):
     opened = {clue_text.direction(m.group(2)) for x in ocr.splitlines() if (m := HEADING_RE.match(x))}
     plain = opened == {"across", "down"} and "solution" not in (title + " " + header(ocr)[1]).lower().split("crossword")[0]
     chunks = [lines[start:end] for start, end in zip(starts, starts[1:] + [len(lines)])]
+    # Where a cryptic ends is not proved, and the page's lists stay whole, when it has no DOWN clue before the next
+    # ACROSS (its DOWN is further on, or lost its heading), or when a Quick's piece still holds a cryptic's long clues,
+    # its columns woven into the Quick's.
+    unproved = any(what == "cryptic" and not LIST_COUNT.search("\n".join(down_list(chunk)))
+                   for what, chunk in zip(heads_[:-1], chunks))
     for k in range(len(chunks) - 1):
         if heads_[k] == "cryptic" and heads_[k + 1] in ("quick", None):
             chunks[k] = carried_on(chunks[k], chunks[k + 1])
+    if "cryptic" in heads_:
+        own = " ".join(" ".join(c) for what, c in zip(heads_, chunks) if what == "cryptic")
+        unproved = unproved or any(what in ("quick", None) and sum(c not in own for c in wordy(chunk)) >= HEADLESS_RUN
+                                   for what, chunk in zip(heads_, chunks))
+    if unproved:
+        heads_, chunks = ["cryptic"], [lines]
     out = []
     for what, chunk in zip(heads_, chunks):
         text = "\n".join(date + chunk)
+        # A page left whole keeps the lists its own lines give: a heading dug out of a line would end one early.
+        if unproved and sections(ocr):
+            text = ocr
         secs = sections(text)
         # Where no heading over the lists says, the footer under them does: "Solution and another cryptic puzzle tomorrow".
         if what is None and (m := FOOTER.search(text)):
             what = m.group(1).lower()
+        if what == "cryptic" and BOTH_NAMES.search(text) and (
+                len(re.findall(r"[A-Za-z]{2,}", text)) < QUICK_WORDS * len(LIST_COUNT.findall(text))):
+            what = "quick"
         out.append((what, bool(secs) and (plain or all(LIST_COUNT.search(t) for t in secs.values())), text))
     return out
 

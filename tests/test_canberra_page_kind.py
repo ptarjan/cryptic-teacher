@@ -88,6 +88,26 @@ check("the cryptic's DOWN that runs on after the Quick is joined to it",
       down.startswith("1 Heathen") and down.endswith("8 They hold letters (6).") and "Nose" not in down
       and "Renew" not in down)
 
+# Two puzzles whose DOWN lists both follow the second ACROSS: where the first cryptic ends is not proved.
+for name, second in (("a Quick", "QUICK 593Q\nACROSS\n"), ("no heading", "ACROSS\n"),
+                     ("a second cryptic", "Hard cryptic 711\nACROSS\n")):
+    woven = page("Cryptic 593C\nACROSS\n", ACROSS, second, OTHER, "DOWN\n", DOWN, "DOWN\n", OTHER)
+    what, across, down = lists(woven)
+    check(f"DOWN lists both after the next ACROSS, {name}: the page stays whole",
+          what == "cryptic" and ftp.chosen(woven) and "Gave beer" in across and "Heathen" in down)
+
+short = "1 Stoppage (9)\n5 Clear (11)\n9 Devoured (3)\n"
+check("\"CRYPTIC 449Q\" over one-word clues is the Quick",
+      ftp.kind(page("CRYPTIC 449Q\nACROSS\n", short, "DOWN\n", short), "") == "not a cryptic")
+check("\"CRYPTIC 423Q\" is a cryptic", ftp.kind(page("CRYPTIC 423Q\nACROSS\n", ACROSS, "DOWN\n", DOWN), "") == "cryptic")
+check("a cryptic whose ACROSS and DOWN headings are lost is not skipped",
+      ftp.kind(page("CRYPTIC CROSSWORD\n", ACROSS, DOWN.replace("\n", " "), "Yesterday's solution\n"), "") == "cryptic")
+
+woven = page("CRYPTIC 058C\nACROSS\n", ACROSS, "DOWN\n", DOWN, "QUICK 058Q\nACROSS\n", OTHER, "DOWN\n", OTHER,
+             "6 Rotten ones get torn apart (9)\n7 The king to eject and stir (5)\n8 Copper strides out to the force (6)\n")
+check("a cryptic's long clues left among the Quick's keep the page whole",
+      "Rotten ones" in ftp.sections(ftp.chosen(woven))["down"] and ftp.kind(woven, "") == "cryptic")
+
 for name, ocr, title, want in (
     ("an Australian title over a note that speaks of cryptics",
      page("Australian cryptic 510\nSupplies of the English cryptics are late.\nACROSS\n", ACROSS, "DOWN\n", DOWN), "",
