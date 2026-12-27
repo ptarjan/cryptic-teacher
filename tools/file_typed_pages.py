@@ -21,6 +21,9 @@ where our own reading of the page is one of the two; else the page is held and t
     typed none, our reading has no words on it, and another clue cites it, the theme line names it, or the preamble
     accounts for it (names these lights, or counts as many). The preamble is filed as that reader files
     one: where two readings agree word for word (gale_preamble.vote).
+    Where barred_grid.from_counts settles the grid off the clue numbers and counts with the page's picture for its
+    evidence (counted_grid), a page whose picture's own grid passes with other lights is held, and one whose picture's
+    grid does not pass takes the settled grid through the same checks (judged_by_counts).
 Number, day, title and setter are ours, never the typed files'. No answer is filed. A clue filed in other words than our
 reading's gets a "Scan reads: " source_clue_wrong row naming its readers, so no reread undoes it.
 
@@ -261,6 +264,73 @@ def typed_listener_grids(fgl, ours, typed, clues):
     if off := [[y, x, n] for y, x, n in printed if at.get((y, x)) != n]:
         return None, f"gate: the typed grid does not number the cells our reader read: {off[:6]}"
     return [{"grid": bar_grid(rows), "fit": {"exact": True, "rows": rows, "printed": printed, "disagree": []}}], None
+
+
+def counted_grid(fgl, grids, clues):
+    """(grid, None): the barred grid barred_grid.from_counts settles off the lights of `clues` ({light id: {"enumeration",
+    "group"?}}) with a picture among `grids` (find_grids' and fit of the page) for its evidence, as find_grids gives a grid,
+    the picture's sides kept so every later check still measures them; else (None, {status: pictures}). A light whose
+    count is in words, or is a linked clue's for all of its lights, has no length of its own, and a number with no clue
+    may start either way. Pictures settling on two grids settle none."""
+    import barred_grid as bg
+    from clue_text import count_total
+
+    def key(lid):
+        number, direction = lid.split("-")
+        return int(number), direction
+    lengths = {key(lid): count_total(c.get("enumeration")) or None for lid, c in clues.items()}
+    linked = []
+    for clue in clues.values():
+        if len(group := [key(g) for g in dict.fromkeys(clue.get("group") or ())]) > 1:
+            if total := count_total(clue.get("enumeration")):
+                linked.append((group, total))
+            lengths.update(dict.fromkeys(group))
+    numbers = {n for n, _ in lengths}
+    lights = [(n, d, size) for (n, d), size in lengths.items()]
+    lights += [(n, None, None) for n in range(1, max(numbers, default=0)) if n not in numbers]
+    settled, statuses = {}, collections.Counter()
+    for g in grids:
+        rows, fit = g["grid"]["rows"], g["fit"]
+        if fgl.blocked(fit.get("rows") or rows):
+            continue
+        moved = {tuple(c) for c in fit.get("moved") or ()}
+        got = bg.from_counts(lights, (len(rows[0]), len(rows)),
+                             printed={(r, c): n for r, c, n in fit.get("printed") or () if (r, c) not in moved},
+                             black=[(r, c) for r, row in enumerate(rows) for c, ch in enumerate(row) if ch == "#"],
+                             seen=bg.picture(g["grid"]), linked=linked)
+        statuses[got["status"]] += 1
+        if got["status"] == "settled":
+            settled[got["rows"]] = g
+    if len(settled) != 1:
+        return None, {**statuses, **({"grids": len(settled)} if settled else {})}
+    (rows, g), = settled.items()
+    return {"grid": g["grid"], "fit": {"exact": True, "rows": list(rows), "printed": g["fit"].get("printed") or [],
+                                       "disagree": [], "moved": []}}, None
+
+
+def judged_by_counts(fgl, ours, counted, judge):
+    """(puzzle, verdict, why) of judge(grids) on the page's grids `ours`, held where that passes with other lights than
+    those of `counted` (counted_grid's, or None). Where it does not pass, that of `counted` beside the page's blocked
+    grids (its other puzzle's: another_list), when it passes with counted's own lights and no other; the verdict then
+    says "counted"."""
+    import reconstruct_grid as rg
+    puzzle, verdict, why = judge(ours)
+    if not counted:
+        return puzzle, verdict, why
+    want = {(n, d, *cells[0], len(cells)) for (n, d), cells in rg.light_cells(counted["fit"]["rows"]).items()}
+
+    def off(puzzle):
+        got = {(e["number"], e["direction"], e["position"]["y"], e["position"]["x"], e["length"]) for e in puzzle["entries"]}
+        return sorted({f"{light[0]}-{light[1]}" for light in got ^ want}, key=fgl.order)
+    if not why:
+        if differ := off(puzzle):
+            return puzzle, verdict, f"held: the counts settle another grid than the picture's, at {differ}"
+        return puzzle, verdict, None
+    other = [g for g in ours if fgl.blocked(g["fit"].get("rows") or g["grid"]["rows"])]
+    again, said, held = judge([counted, *other])
+    if not held and not off(again):
+        return again, {**said, "counted": True}, None
+    return puzzle, verdict, why
 
 
 def typed_bars(typed, clues):
@@ -710,13 +780,16 @@ def main(argv=None):
         row["rows"] = len(held_copies.file_judged(fa, commit_of, fa.CACHE / "filed.jsonl", pid, copy_, puzzle, page, held, dated,
                                                   rows, args.file, row, True, by))
 
-    def gale_page(pid, tool, puzzle, own, by):
-        series, _ = series_meta.parse_id(pid)
+    def dated_of(series):
         if series not in dated:
             dated[series] = {str(day)[:10]: n for n, day in fa.held_dates(series).items()}
+        return dated[series]
+
+    def gale_page(pid, tool, puzzle, own, by):
+        series, _ = series_meta.parse_id(pid)
         row = rows[pid]
         row["date"] = puzzle["date"]
-        row["result"], wrote = write_checked(tool, series, puzzle, args.file, dated[series])
+        row["result"], wrote = write_checked(tool, series, puzzle, args.file, dated_of(series))
         shown[pid] = wrote or puzzle
         if row["result"] == "filed":
             machine = {"entries": [{**e, "clue": {"text": (own.get(held_copies.light_of(e)) or ("",))[0]}} for e in puzzle["entries"]]}
@@ -778,19 +851,29 @@ def main(argv=None):
         said = {n: v["preamble"] for n, v in notes.items() if v.get("preamble")}
         typed = {n: g for n, d in pages[pid].items() if (g := barred_rows(d / f"{pid}.grid"))}
         laid = listener_reading(reading, clues, alike)
-        found_grids, why = typed_listener_grids(fgl, [g for gs in grids for g in gs if g["fit"]], typed, clues)
-        if why:
-            row["result"] = why
-            return
-        puzzle, verdict, why = listener_puzzle(fgl, laid, found_grids, readers,
-                                               {k for k, (text, _) in own.items() if text.strip()}, list(said.values()))
-        row.update({k: verdict[k] for k in ("flipped", "mended", "cites", "lenient") if verdict.get(k)})
-        if why:
-            row["result"] = why
-            return
         preamble, remark = preamble_of(reading.get("preamble"), said)
-        if preamble:
-            puzzle["preamble"] = preamble
+        dates = dict(dated_of("listener"))
+
+        def judge(page):
+            found_grids, why = typed_listener_grids(fgl, page, typed, clues)
+            if why:
+                return None, {}, why
+            puzzle, verdict, why = listener_puzzle(fgl, laid, found_grids, readers,
+                                                   {k for k, (text, _) in own.items() if text.strip()}, list(said.values()))
+            if not why:
+                if preamble:
+                    puzzle["preamble"] = preamble
+                result, _ = write_checked(fgl.TOOL, "listener", puzzle, False, dict(dates))
+                why = None if result == "files" else result
+            return puzzle, verdict, why
+        ours = [g for gs in grids for g in gs if g["fit"]]
+        counted, unsettled = counted_grid(fgl, ours, laid["clues"])
+        row["counts"] = "settled" if counted else unsettled
+        puzzle, verdict, why = judged_by_counts(fgl, ours, counted, judge)
+        row.update({k: verdict[k] for k in ("flipped", "mended", "cites", "lenient", "counted") if verdict.get(k)})
+        if why:
+            row["result"] = why
+            return
         if remark:
             row["preamble"] = remark
             (differ / f"{pid}.preamble.txt").write_text("\n\n".join(f"{n}: {v.get('preamble')}" for n, v in notes.items()) + "\n",

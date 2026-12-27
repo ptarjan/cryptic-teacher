@@ -236,6 +236,42 @@ def test_a_typed_barred_grid_is_one_our_reader_found_or_two_readers_that_fits():
         assert typed.typed_bars(said, say)[0] is None
 
 
+def test_the_counts_settle_the_grid_and_hold_a_picture_that_passes_with_another():
+    import reconstruct_grid as rg
+    rows = rows_of_filed("listener")
+    lights = rg.light_cells(rows)
+    clues = {f"{n}-{d}": {"enumeration": str(len(cells))} for (n, d), cells in lights.items()}
+    # a linked clue's one count is its lights' total
+    head, tail = list(clues)[:2]
+    clues[head] = {"enumeration": str(sum(int(clues[k]["enumeration"]) for k in (head, tail))), "group": [head, tail]}
+    clues[tail] = {}
+    fgl = SimpleNamespace(order=str, blocked=lambda grid: False)
+    wrong = ["." * len(rows[0])] * len(rows)
+    printed = [[*cells[0], n] for (n, _), cells in lights.items()]
+    picture = {"grid": typed.bar_grid(rows), "fit": {"rows": wrong, "printed": printed}}
+    counted, _ = typed.counted_grid(fgl, [picture], clues)
+    assert counted["fit"]["rows"] == list(rows) and counted["grid"] is picture["grid"]
+    assert typed.counted_grid(fgl, [picture], {k: v for k, v in clues.items() if k != list(clues)[-1]})[0] is None
+
+    def judge(passes):
+        def judged(grids):
+            got = grids[0]["fit"]["rows"]
+            entries = [{"number": n, "direction": d, "position": {"y": c[0][0], "x": c[0][1]}, "length": len(c)}
+                       for (n, d), c in rg.light_cells(got).items()]
+            return {"entries": entries}, {}, None if list(got) in passes else "gate: no"
+        return judged
+    true, short = list(rows), ["r" + wrong[0][1:], *wrong[1:]]
+    ours = [{"grid": picture["grid"], "fit": {"rows": short}}]
+    # the picture's grid fails a check: the settled one is judged, and files only if it passes
+    puzzle, verdict, why = typed.judged_by_counts(fgl, ours, counted, judge([true]))
+    assert why is None and verdict["counted"] and len(puzzle["entries"]) == len(lights)
+    assert typed.judged_by_counts(fgl, ours, counted, judge([]))[2] == "gate: no"
+    # the picture's passes with other lights than the settled grid's: held; with the same, or none settled, it stands
+    assert typed.judged_by_counts(fgl, ours, counted, judge([short, true]))[2].startswith("held: the counts settle")
+    assert typed.judged_by_counts(fgl, [counted], counted, judge([true]))[1:] == ({}, None)
+    assert typed.judged_by_counts(fgl, ours, None, judge([short]))[1:] == ({}, None)
+
+
 def test_a_clue_that_is_only_figures_is_its_words():
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp, "listener-7.txt")
