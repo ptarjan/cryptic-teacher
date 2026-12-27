@@ -76,11 +76,19 @@ def light_ids(text):
     return set(re.findall(r'^    \("([a-z][a-z0-9]*-\d+)", "', m.group(1), re.M)) if m else set()
 
 
+def snitch_text(data):
+    """tools/data/snitch.json's text for `data`: one puzzle per line, so a night's diff is the puzzles that changed."""
+    def key(pid):
+        series, _, number = pid.rpartition("-")
+        return series, int(number)
+    lines = [f"{json.dumps(pid)}: {json.dumps(data[pid], sort_keys=True)}" for pid in sorted(data, key=key)]
+    return "{\n" + ",\n".join(lines) + "\n}\n"
+
+
 def layout(name, rows):
     """A CARRIED table's text, as the tool that writes it lays it out."""
     if name == "snitch":
-        import fetch_snitch
-        return fetch_snitch.text(rows)
+        return snitch_text(rows)
     if name == "blog_comment_difficulty":
         return json.dumps(rows, sort_keys=True, separators=(",", ":")) + "\n"
     if name == "guessed_key":

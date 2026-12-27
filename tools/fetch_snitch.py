@@ -113,18 +113,8 @@ def load():
     return json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
 
 
-def text(data):
-    """The file of `data`: one puzzle per line, so a night's diff is the puzzles that changed."""
-    def key(pid):
-        series, _, number = pid.rpartition("-")
-        return series, int(number)
-    lines = [f"{json.dumps(pid)}: {json.dumps(data[pid], sort_keys=True)}"
-             for pid in sorted(data, key=key)]
-    return "{\n" + ",\n".join(lines) + "\n}\n"
-
-
 def save(data):
-    OUT.write_text(text(data), encoding="utf-8")
+    OUT.write_text(puzzle_rows.snitch_text(data), encoding="utf-8")
 
 
 def status(data):
