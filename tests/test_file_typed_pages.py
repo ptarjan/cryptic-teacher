@@ -375,6 +375,29 @@ def test_readers_are_the_folders():
         assert {k: sorted(v) for k, v in typed.readers_of(Path(tmp)).items()} == {"listener-7": ["opus", "sonnet"]}
 
 
+def test_a_count_printed_wrong_is_read_by_its_row_and_filed_as_printed():
+    import file_gale_listener as fgl
+    row, grid = ("listener-0", "1-across"), ["....", "####"]
+    clues = {"1-across": {"text": "Misprinted", "enumeration": "3"}}
+    typed.source_rows.PRINTED_COUNT_WRONG[row] = ("3", "4", "made up for the test")
+    try:
+        read, printed = typed.meant_counts("listener-0", clues)
+        assert read["1-across"]["enumeration"] == "4" and fgl.lights_fit(grid, read) is None
+        puzzle = {"entries": [{"number": 1, "direction": "across", "clue": dict(read["1-across"])}]}
+        typed.printed_back(puzzle, printed)
+        assert puzzle["entries"][0]["clue"] == clues["1-across"]
+    finally:
+        del typed.source_rows.PRINTED_COUNT_WRONG[row]
+
+
+def test_a_count_with_no_misprint_row_is_refused_as_ever():
+    import file_gale_listener as fgl
+    clues = {"1-across": {"text": "Misprinted", "enumeration": "3"}}
+    read, printed = typed.meant_counts("listener-0", clues)
+    assert read == clues and not printed
+    assert fgl.lights_fit(["....", "####"], read) == "count disagrees for 1-across"
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

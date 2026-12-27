@@ -57,6 +57,7 @@ import tempfile
 from pathlib import Path
 
 import file_held_copies as held_copies
+import source_rows
 
 #: What a reader leaves for what it cannot make out.
 UNREAD = re.compile(r"[{}]")
@@ -500,6 +501,25 @@ def told_grids(fgl, ours, told):
     if off := [[y, x, n] for y, x, n in printed if at.get((y, x)) != n]:
         return None, None, f"gate: the told grid does not number the cells our reader read: {off[:6]}"
     return [{"grid": bar_grid(rows), "fit": {"exact": True, "rows": rows, "printed": printed, "disagree": []}}], rows, None
+
+
+def meant_counts(pid, clues):
+    """(`clues` with each count the paper printed wrong as its row says the light reads (source_rows.printed_count_wrong),
+    {light: the printed count}): the join, its fit and the completeness test go by that, and printed_back files the print.
+    A count with no row is left, and refused where it does not fill its light."""
+    out, printed = dict(clues), {}
+    for light, clue in clues.items():
+        if meant := source_rows.printed_count_wrong(pid, light, clue.get("enumeration")):
+            out[light], printed[light] = {**clue, "enumeration": meant}, clue["enumeration"]
+    return out, printed
+
+
+def printed_back(puzzle, printed):
+    """Put the `printed` counts of meant_counts back on `puzzle`'s clues."""
+    for e in puzzle["entries"]:
+        light = held_copies.light_of(e)
+        if light in printed and e["clue"].get("enumeration"):
+            e["clue"]["enumeration"] = printed[light]
 
 
 def countless(text):
@@ -1177,6 +1197,7 @@ def main(argv=None):
                 if light in laid["clues"]:
                     laid["clues"][light]["group"] = list(group)
         given = "rows" in told or "add" in told
+        laid["clues"], misprinted = meant_counts(pid, laid["clues"])
         preamble, remark = preamble_of(reading.get("preamble"), said)
         dates = dict(dated_of("listener"))
 
@@ -1196,6 +1217,7 @@ def main(argv=None):
                         != {(n, d, len(c)) for (n, d), c in lit.items()}:
                     why = "held: the joined grid is not the told one"
             if not why:
+                printed_back(puzzle, misprinted)
                 if preamble:
                     puzzle["preamble"] = preamble
                 result, _ = write_checked(fgl.TOOL, "listener", puzzle, False, dict(dates))
