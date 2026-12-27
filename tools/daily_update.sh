@@ -1051,7 +1051,7 @@ REBUILT
       attempt_push() {
         git fetch -q origin master &&
           bash tools/same_history.sh &&
-          { git rebase -q --autostash origin/master || rebuild_generated_conflicts; } &&
+          { git -c merge.renames=false rebase -q --autostash origin/master || rebuild_generated_conflicts; } &&
           push_or_raced
       }
       # push_race_retry (tools/nightly_worktree.sh) redoes this whole attempt a

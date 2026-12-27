@@ -83,4 +83,45 @@ git show "origin/master:$T" | grep -q '"cryptic-5000/1-across"' || fail "the row
 git show "origin/master:$T" | grep -q '"cryptic-5000/2-across"' && fail "a row the renamed file does not show went out"
 git show "origin/master:$S" 2>/dev/null | grep -q 'times-1/' && fail "a row under the old id went out"
 grep -q "held: source_clue_wrong times-1 2-across" "$tmp/log" || fail "the unshown row is not named as held"
+# A renamed puzzle whose new file reads less like the old one than another puzzle's does: the hint goes where
+# renamed_ids.json says, never where git's rename guess would pair the old file, and only onto the entry whose clue and
+# answer it was written for.
+git checkout -q --detach origin/master
+O=puzzles/times/2020/times-2.json
+W=puzzles/cryptic/1971/cryptic-5001.json
+X=puzzles/telegraph/2026/telegraph-7.json
+doc() {  # doc <id> <1-across clue> <2-across clue> <note on 1-across, or ""> [<note on 2-across>]
+  python3 - "$@" <<'EOF'
+import json, sys
+pid, one, two, first, second = (sys.argv[1:] + [""])[:5]
+entries = []
+for n, clue, answer, note in ((1, one, "ABCD", first), (2, two, "EFGH", second)):
+    e = {"number": n, "direction": "across", "clue": {"text": clue}, "solution": answer, "length": 4}
+    if note:
+        e["annotationWithheld"] = {"why": note, "clue": clue, "answer": answer}
+    entries.append(e)
+print(json.dumps({"source": {}, "id": pid, "entries": entries}, indent=1))
+EOF
+}
+mkdir -p "$(dirname "$O")" "$(dirname "$X")"
+doc times-2 "Old clue one of this puzzle here" "Old clue two of this puzzle here" "" >"$O"
+git add -A; git commit -qm "File times-2"; git push -q origin HEAD:master; git fetch -q origin master
+stale=$(git rev-parse HEAD)
+git rm -q "$O"
+mkdir -p "$(dirname "$W")"
+doc cryptic-5001 "Old clue one of this puzzle here" "A clue the reprint words differently" "" >"$W"
+python3 -c 'import json, sys; p = sys.argv[1]; d = json.load(open(p)); d["source"] = {"a": "x" * 2000}; json.dump(d, open(p, "w"), indent=1)' "$W"
+doc times-2 "Old clue one of this puzzle here" "Old clue two of this puzzle here" "" >"$X"
+printf '{\n "times-1": "cryptic-5000",\n "times-2": "cryptic-5001"\n}\n' >tools/data/renamed_ids.json
+git add -A; git commit -qm "Renumber times-2, and file a puzzle that reads like it"
+git push -q origin HEAD:master; git fetch -q origin master
+other=$(git rev-parse "origin/master:$X")
+git checkout -q --detach "$stale"
+doc times-2 "Old clue one of this puzzle here" "Old clue two of this puzzle here" "hint for one" "hint for two" >"$O"
+git add -A; git commit -qm "Annotate times-2"
+push "hints for a renamed puzzle another file reads like"
+[ "$(git rev-parse "origin/master:$X")" = "$other" ] || fail "a puzzle of another id was touched"
+git show "origin/master:$W" | grep -q "hint for one" || fail "the matching entry's hint did not reach the renamed puzzle"
+git show "origin/master:$W" | grep -q "hint for two" && fail "a hint went onto a clue it was not written for"
+git cat-file -e "origin/master:$O" 2>/dev/null && fail "the renamed puzzle came back under its old id"
 echo "PASS"

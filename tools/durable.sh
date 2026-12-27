@@ -276,7 +276,7 @@ durable_resync() {  # move the tree to origin/master; nothing is lost if it cann
   # target holds what stands, so the tree moves straight there (reset --keep,
   # which refuses a file the job has changed). A rebase would replay a
   # set-aside commit onto origin's version and stop on the same conflict.
-  move="git rebase -q $onto 2>/dev/null || { git rebase --abort 2>/dev/null; exit 1; }"
+  move="git -c merge.renames=false rebase -q $onto 2>/dev/null || { git rebase --abort 2>/dev/null; exit 1; }"
   pending="$(git rev-list "${_durable_pushed:-origin/master}..HEAD")" && [ -z "$pending" ] &&
     move="git reset -q --keep $onto 2>/dev/null"
   # Already on the target with nothing unpushed: the move is a no-op, but `reset --keep` / a rebase

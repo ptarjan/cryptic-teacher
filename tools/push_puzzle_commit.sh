@@ -109,15 +109,24 @@ make_commit() {
   return "$rc"
 }
 
+# followed <parent> <onto> <commit>: the "parent commit" to merge onto <onto>: themselves, or, where the commit edits a
+# puzzle <onto> has moved, stand-ins holding it at its new path (tools/follow_renames.py). Every merge here is with git's
+# rename guess off (-X no-renames): a guess paired one puzzle with another and merged its hints into it (12-27).
+followed() {
+  [ -f "$here/follow_renames.py" ] && python3 "$here/follow_renames.py" "$1" "$2" "$3" && return 0
+  echo "$1 $3"
+}
+
 # onto_for <base>: what to build on, the batch when one waits, else <base>
 # (origin/master). A batch origin moved under is replayed onto <base> first.
 onto_for() {
-  local base="$1" tip c t prev rc cpaths
+  local base="$1" tip c t prev rc cpaths p m
   tip=$(git rev-parse -q --verify "$BATCH_REF") || { echo "$base"; return 0; }
   if git merge-base --is-ancestor "$base" "$tip"; then echo "$tip"; return 0; fi
   prev=$base
   for c in $(git rev-list --reverse "$(git merge-base "$base" "$tip")..$tip"); do
-    t=$(git merge-tree --write-tree --merge-base "$c^" "$prev" "$c" 2>/dev/null); rc=$?
+    read -r p m <<<"$(followed "$c^" "$prev" "$c")"
+    t=$(git merge-tree --write-tree -X no-renames --merge-base "$p" "$prev" "$m" 2>/dev/null); rc=$?
     if [ "$rc" = 0 ]; then
       [ "$t" = "$(git rev-parse "$prev^{tree}")" ] && continue
       prev=$(make_commit "$t" "$prev" "$c") || return 1
@@ -126,7 +135,7 @@ onto_for() {
       echo "push_puzzle_commit: git merge-tree replaying batched $(git log -1 --format=%s "$c") $(how_it_ended "$rc")" >&2
       return 1
     elif mapfile -t cpaths < <(conflict_paths "$t") &&
-         settle_conflict "$c^" "$prev" "$c" "$(printf '%s\n' "$t" | head -1)" "${cpaths[@]}"; then
+         settle_conflict "$p" "$prev" "$m" "$(printf '%s\n' "$t" | head -1)" "${cpaths[@]}"; then
       t=$SETTLED_TREE
       [ "$t" = "$(git rev-parse "$prev^{tree}")" ] && continue
       prev=$(make_commit "$t" "$prev" "$c") || return 1
@@ -134,7 +143,7 @@ onto_for() {
       git update-ref "refs/push-batch/conflicts/$c" "$c"
       # Its puzzles that do not conflict are published, as a lone commit's are (12-07: 30 of 33 puzzles were
       # parked with 3 an annotation had reached first).
-      if t=$(parent="$c^" commit="$c" partial_replay "$REST_CTREE" "$prev" "${REST_PATHS[@]}") &&
+      if t=$(parent="$p" commit="$m" partial_replay "$REST_CTREE" "$prev" "${REST_PATHS[@]}") &&
          [ "$t" != "$(git rev-parse "$prev^{tree}")" ]; then
         prev=$(make_commit "$t" "$prev" "$c") || return 1
         echo "push_puzzle_commit: batched $(git log -1 --format=%s "$c") kept without: ${REST_PATHS[*]}" >&2
@@ -521,7 +530,8 @@ for attempt in 1 2 3 4 5 6 7 8 9 10; do
        git cherry "$onto" "$commit" "$parent" | grep '^- ' >/dev/null; }; then
     tree=$(git rev-parse "$onto^{tree}"); rc=0
   else
-    tree=$(git merge-tree --write-tree --merge-base "$parent" "$onto" "$commit"); rc=$?
+    read -r from change <<<"$(followed "$parent" "$onto" "$commit")"
+    tree=$(git merge-tree --write-tree -X no-renames --merge-base "$from" "$onto" "$change"); rc=$?
   fi
   case $rc in
     0) ;;
@@ -529,7 +539,7 @@ for attempt in 1 2 3 4 5 6 7 8 9 10; do
        # deletes clues_only/X.json, the other re-writes it) is settled by
        # keeping the promoted puzzle; anything else is refused as before.
        mapfile -t paths < <(conflict_paths "$tree")
-       if settle_conflict "$parent" "$onto" "$commit" "$(printf '%s\n' "$tree" | head -1)" "${paths[@]}"; then
+       if settle_conflict "$from" "$onto" "$change" "$(printf '%s\n' "$tree" | head -1)" "${paths[@]}"; then
          tree=$SETTLED_TREE
        else
          echo "push_puzzle_commit: $(git log -1 --format=%s "$commit") conflicts with origin/master:" >&2
@@ -540,7 +550,7 @@ for attempt in 1 2 3 4 5 6 7 8 9 10; do
          # bad puzzle never holds the rest of its batch back.
          [ -z "${PUSH_WITH:-}" ] || exit "$CONFLICT"
          ctree=$REST_CTREE; paths=("${REST_PATHS[@]}")
-         partial_tree=$(partial_replay "$ctree" "$onto" "${paths[@]}") || exit "$CONFLICT"
+         partial_tree=$(parent="$from" commit="$change" partial_replay "$ctree" "$onto" "${paths[@]}") || exit "$CONFLICT"
          if [ "$partial_tree" = "$(git rev-parse "$onto^{tree}")" ]; then exit "$CONFLICT"; fi
          echo "push_puzzle_commit: publishing the rest of the batch without: ${paths[*]}" >&2
          tree=$partial_tree

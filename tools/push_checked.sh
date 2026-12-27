@@ -88,7 +88,10 @@ fi
 # The drivers are named per command: a runner's clone has none configured, so git would
 # line-merge the puzzle files.
 merge_git() {
-  git -c "merge.puzzle-json.driver=python3 '$here/json_merge.py' --puzzle %O %A %B" \
+  # Commits of puzzles rebase with git's rename guess off: it pairs one puzzle with another (tools/follow_renames.py).
+  local guess=()
+  [ -z "$(git diff --name-only origin/master...HEAD -- puzzles 2>/dev/null)" ] || guess=(-c merge.renames=false)
+  git "${guess[@]}" -c "merge.puzzle-json.driver=python3 '$here/json_merge.py' --puzzle %O %A %B" \
       -c "merge.json-keys.driver=python3 '$here/json_merge.py' %O %A %B" "$@"
 }
 
