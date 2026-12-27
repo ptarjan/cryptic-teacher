@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # The tables of tools/worker_verdict.py: every verdict from its facts, the order of the rows, and what a fact left out
-# means. tests/test_worker_verdict.sh, test_worker_apply.sh and test_worker_commit.sh run the shell that gathers the facts.
+# means. tests/test_worker_verdict.sh, test_worker_apply.sh, test_worker_commit.sh and
+# test_failed_run.sh run the shell that gathers the facts.
 #
 #     python3 tests/test_worker_verdict.py
 import subprocess
@@ -170,7 +171,15 @@ COMMIT = [
     ("another lock", {**LOCKED, "said": "HEAD.lock: File exists."}, "refuse"),
     ("nothing to commit", {**LOCKED, "exit": "1", "said": ""}, "refuse"),
 ]
-for name, table, cases in (("apply", V.APPLY, APPLY), ("commit", V.COMMIT, COMMIT)):
+# A run that failed.
+FAILED = [
+    ("cut off", {"exit": "1"}, "resume"),
+    ("the API refused it", {"exit": "1", "flagged": "1"}, "forget"),
+    ("whatever its turns", {"exit": "1", "flagged": "1", "turn_limit": "1"}, "forget"),
+    ("a bag out of turns", {"exit": "1", "turn_limit": "1"}, "land"),
+    ("no facts", {}, "unknown"),
+]
+for name, table, cases in (("apply", V.APPLY, APPLY), ("commit", V.COMMIT, COMMIT), ("failed", V.FAILED, FAILED)):
     for label, facts, verdict in cases:
         got = V.decide(facts, table)[0]
         check(f"{name}: {label}: {verdict} (got {got})", got == verdict)

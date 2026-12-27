@@ -804,20 +804,22 @@ pool_turn_limited() {   # id
 # discarded one starts a fresh session: its conversation describes edits that
 # are no longer on disk.
 #   $1 the puzzle id  $2 the commit message prefix
-# Non-zero when it is no failure of the wave, or is not judged yet (pool_landed does).
+# Non-zero when it is no failure of the wave, or is not judged yet (pool_landed does). tools/worker_verdict.py's FAILED
+# table says which it is; with no verdict it is taken for cut off, which keeps the most.
 handle_failed_run() {
-  tail -5 "/tmp/ct-prereset-$1.txt" 2>/dev/null | sed "s/^/  [$1] failed: /"
-  # The API refusing the conversation itself is no lockout: forgotten, and not
-  # a wave failure.
-  worker_flagged "$1" "/tmp/ct-prereset-$1.resume" "$RUNS/$1.sid" "/tmp/ct-prereset-$1.txt" \
-    "$([ -e "/tmp/ct-prereset-$1.resumed" ] && echo 1)" && return 1
-  # A bag that ran out of turns is not a lockout: what it finished ships, the rest goes back
-  # in the queue for a fresh bag (worker_finish_bag), never resumed into this conversation.
-  if pool_turn_limited "$1"; then
-    pool_land "$1" "$2" turn
-    return 1
-  fi
-  worker_failed "$1" "$2" "/tmp/ct-prereset-$1.resume" "$RUNS/$1.sid" || true
+  local run="/tmp/ct-prereset-$1" WORKER_VERDICT WORKER_SAID WORKER_LOUD
+  local -A WORKER_FACTS=([exit]=1 [unseen]=" ")
+  tail -5 "$run.txt" 2>/dev/null | sed "s/^/  [$1] failed: /"
+  ! grep -q "safeguards flagged this message" "$run.txt" 2>/dev/null || WORKER_FACTS[flagged]=1
+  ! pool_turn_limited "$1" || WORKER_FACTS[turn_limit]=1
+  worker_ask failed
+  case "$WORKER_VERDICT" in
+    forget) worker_flagged "$1" "$run.resume" "$RUNS/$1.sid" "$run.txt" "$([ -e "$run.resumed" ] && echo 1)"; return 1 ;;
+    land) pool_land "$1" "$2" turn; return 1 ;;
+    resume) ;;
+    *) echo "  [$1] NO VERDICT on its failed run (${WORKER_VERDICT:-none}: $WORKER_SAID) — taken for cut off, its conversation kept to resume" ;;
+  esac
+  worker_failed "$1" "$2" "$run.resume" "$RUNS/$1.sid" || true
 }
 
 # --- the rolling pool ----------------------------------------------------------
@@ -1585,10 +1587,10 @@ pool_drain() {
 pool_plan_key() {
   local f files=()
   for f in prereset_plan.py indicator_cover.py solutions_wanted.py clue_bag.py failed_inputs.py shape_queue.py \
-           showcase.py data/burn_requests.json data/cold_hold.tsv; do
+           showcase.py burn_pool.py data/burn_requests.json data/cold_hold.tsv; do
     files+=("tools/$f")
   done
-  { git --no-optional-locks ls-tree HEAD -- "${files[@]}" 2>/dev/null; declare -f pool_replan pool_plan_mismatch; } | cksum
+  { git --no-optional-locks ls-tree HEAD -- "${files[@]}" 2>/dev/null; declare -f pool_replan; } | cksum
 }
 pool_plan_due() { [ "$(pool_plan_key)" = "$POOL_PLAN_KEY" ] || POOL_REPLAN_DUE=1; }
 # The re-plan, bounded. It reads the backlog again and re-sorts queue[at..] in
@@ -1601,8 +1603,8 @@ POOL_PLAN_SECS="${POOL_PLAN_SECS:-600}"
 POOL_PLAN_POLL="${POOL_PLAN_POLL:-1}"
 pool_replan() {
   local f pid id t0 waited p why planner_s key
-  local -A held=() pending=() placed=()
-  local rest=()
+  local -A held=()
+  local merged=()
   f=$(mktemp "${TMPDIR:-/tmp}/ct-prereset-plan.XXXXXX") || return
   POOL_LAND_HOLD=0  # the tree moves once this is over: what finishes meanwhile is landed
   # A USR1 waits (reload_due) for the plan to end: an exec now would orphan the planner, and a plan
@@ -1706,31 +1708,21 @@ pool_replan() {
     echo "--- the planner was stopped: its order from before the indicator cover is taken ---"
   fi
   if [ -e "$f.done" ]; then
-    held=()
-    for id in "${queue[@]:$at}" "${POOL_RUNS[@]}" $(cat "$RUNS"/*.bag 2>/dev/null) $(cloud_ids) ${POOL_WAITING[@]+"${POOL_WAITING[@]}"}; do held[$id]=1; done
-    while read -r id; do
-      [ -n "$id" ] && [ -z "${held[$id]:-}" ] && { held[$id]=1; queue+=("$id"); }
-    done <"$f.new"
-    # The order counts when it holds the same ids as went in, each once: a
-    # queue can hold an id twice and the planner lists it once. It is cut to
-    # what is still unlaunched (runs started meanwhile came off the front in
-    # the old order), each id once, and anything else still queued keeps its
-    # place after it. Any other outcome is logged with its reason.
+    # The order is of the queue as it was when the planner began (tools/burn_pool.py): runs started since came off its
+    # front. An order not taken is logged with its reason, and the new ids still join.
+    printf '%s\n' "${queue[@]:$at}" >"$f.queue"
+    # shellcheck disable=SC2046 # lists of ids
+    printf '%s\n' "${POOL_RUNS[@]}" $(cat "$RUNS"/*.bag 2>/dev/null) $(cloud_ids) ${POOL_WAITING[@]+"${POOL_WAITING[@]}"} >"$f.going"
+    if timeout -k 5 60 python3 tools/burn_pool.py merge "$f" >"$f.merged" && [ -s "$f.merged" ]; then
+      mapfile -t merged <"$f.merged"
+      why="${merged[0]}"
+      queue=("${queue[@]:0:$at}" "${merged[@]:1}")
+    else
+      why="tools/burn_pool.py could not merge it"
+    fi
     waited=$(( (${EPOCHREALTIME/[.,]/} - t0) / 1000000 ))
     planner_s=$(cat "$f.secs" 2>/dev/null || echo "?")
-    why=$(pool_plan_mismatch "$f.in" "$f.out" "$(cat "$f.rc" 2>/dev/null)")
     if [ -z "$why" ]; then
-      for id in "${queue[@]:$at}"; do pending[$id]=1; done
-      while read -r id; do
-        [ -n "$id" ] && [ -n "${pending[$id]:-}" ] && [ -z "${placed[$id]:-}" ] &&
-          { placed[$id]=1; rest+=("$id"); }
-      done <"$f.out"
-      # Ids waiting on a reread are not put back after the order: they leave the queue.
-      while read -r id; do [ -n "$id" ] && placed[$id]=1; done <"$f.wait"
-      for id in "${queue[@]:$at}"; do
-        [ -n "${placed[$id]:-}" ] || { placed[$id]=1; rest+=("$id"); }
-      done
-      queue=("${queue[@]:0:$at}" ${rest[@]+"${rest[@]}"})
       POOL_PLAN_KEY=$key
       echo "--- re-plan done in ${waited}s (planner ${planner_s}s): order taken, $(grep -c . "$f.wait" 2>/dev/null || true) waiting on a reread left the queue, next ${queue[*]:$at:5} ---"
     else
@@ -1738,7 +1730,7 @@ pool_replan() {
     fi
     CLOUD_ASK_US=0   # whose the new ones are, a hand request among them, is asked at once
   fi
-  rm -f "$f" "$f.in" "$f.wait" "$f.new" "$f.out" "$f.done" "$f.rc" "$f.secs" "$f.back" "$f.held" "$f.why" "$f.early" "$f.early.tmp"
+  rm -f "$f" "$f.in" "$f.wait" "$f.new" "$f.out" "$f.done" "$f.rc" "$f.secs" "$f.back" "$f.held" "$f.why" "$f.early" "$f.early.tmp" "$f".{queue,going,merged}
   POOL_PLAN_BUSY=""
 }
 # The held ids leave the queue in one go when the hold or its release list changes: held ids left
@@ -1805,20 +1797,6 @@ pool_held_tick() {
   ( timeout -k 5 "$POOL_PLAN_SECS" python3 tools/prereset_plan.py --waiting "$requeued$resumed" \
       <"$POOL_HELD_F.in" >"$POOL_HELD_F.out" 2>/dev/null && touch "$POOL_HELD_F.done" ) 9>&- &
   POOL_HELD_PID=$!
-}
-# Why a re-plan's output cannot replace the queue, or nothing when it can:
-# the planner failed, or the ids out are not the ids in (each counted once).
-pool_plan_mismatch() {
-  local missing extra
-  case "$3" in
-    0) ;;
-    '') echo "the planner left no exit status"; return ;;
-    *) echo "the planner exited $3"; return ;;
-  esac
-  missing=$(comm -23 <(sort -u "$1") <(sort -u "$2"))
-  extra=$(comm -13 <(sort -u "$1") <(sort -u "$2"))
-  [ -z "$missing$extra" ] && return
-  echo "$(printf '%s' "$missing" | grep -c .) ids in went missing (${missing:0:200}), $(printf '%s' "$extra" | grep -c .) not queued came out (${extra:0:200})" | tr '\n' ' '
 }
 # Kill a process and everything under it, the parent first so it starts nothing new.
 pool_kill_tree() {
