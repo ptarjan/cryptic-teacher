@@ -425,6 +425,20 @@ class Previews(FakeGale):
         return record
     def get(self, prod, url, xhr=False):
         return ""
+# The Sunday Times' Mephisto, not in the contents: looked for beside the columns printed with it, by a barred grid.
+sunday = D(1994, 1, 30)
+columns = issue([("The Sunday Times Crossword", 5, 1), ("Chess", 8, 1), ("Brainteaser", 20, 1), ("Bridge", 20, 1),
+                 ("Bridge of sighs", 9, 1), ("Bridget Jones", 22, 1)])
+check("the page with the most of its columns first, the pages beside it last", [20, 9, 8, 21, 19],
+      gd.mephisto_pages(list(gd.articles(columns["originalDocument"]["articleTableOfContents"])), 24))
+pv = Previews({sunday: columns})
+saved_barred, gd.preview_barred = gd.preview_barred, lambda jpeg: jpeg == "rec8%2F"
+e = gd.lookup("STHA", sunday, pv, kind=gd.MEPHISTO_KIND, docs={})
+check("an unlisted Mephisto: the page whose preview shows a barred grid", (8, "Mephisto", "mephisto", ["rec20%2F", "rec9%2F", "rec8%2F"]),
+      (e["page"], e["title"], e["kind"], pv.looked))
+gd.preview_barred = saved_barred
+check("a scan's run-on Mephisto title, not an article on Mephistopheles", [0, 0, None],
+      [gd.mephisto_article([t]) for t in ("Mephistor Crossword", "Mephistocrossword", "Mephistopheles")])
 inda = D(1997, 5, 14)
 pv = Previews({inda: issue([("News", p, 1) for p in range(1, 31)], 30)})
 around = {"INDA/1997-05-07": {"doc": "X", "page": 28}, "INDA/1997-05-21": {"doc": "Y", "page": 26}}

@@ -558,7 +558,7 @@ MEPHISTO_KIND = "mephisto"
 MEPHISTO_SOLUTION_KIND = "mephisto-solution"
 MATCHER[MEPHISTO_KIND] = 1
 MATCHER[MEPHISTO_SOLUTION_KIND] = 1
-MEPHISTO_ARTICLE = re.compile(r"\bmephisto\b", re.IGNORECASE)
+MEPHISTO_ARTICLE = re.compile(r"\bmephisto(?!ph)", re.IGNORECASE)  # "Mephistor Crossword", "Mephistocrossword" too
 MEPHISTO_NOT = re.compile(r"solutions?\b|winners|report on|competition|\bwin\b|results?\b|answers|\bclues?\b|champion|how to"
                           r"|concise|today's weather", re.IGNORECASE)
 
@@ -1021,8 +1021,8 @@ def page_guess(prod, day, dvis, docs=None):
 #: puzzle (lookup's "alone") or a guess's page held no grid.
 PREVIEW_PRODUCTS = ("FTHA", "INDA", "STHA", "TGRH", "LSNR", "TTDA")
 #: The kinds of row previewed too: a barred grid passes the same check (6 of 6 Listener pages of 1937-80, 2026-12-26).
-#: Not the Sunday Times' Mephisto: none on the previews of 6 of its 301 unlisted dates (1957-2000).
-PREVIEW_KINDS = (("TTDA", LISTENER_KIND),)
+#: The Sunday Times' Mephisto is looked for beside the columns it is printed with (mephisto_pages), its grid a barred one.
+PREVIEW_KINDS = (("TTDA", LISTENER_KIND), ("STHA", MEPHISTO_KIND))
 #: The rows of another puzzle the same issue prints, whose known page is not previewed for this one.
 OTHER_PUZZLES = (("STHA", MEPHISTO_KIND), ("TTDA", LISTENER_KIND))
 PREVIEWS = 12
@@ -1051,23 +1051,46 @@ def preview_pages(prod, day, last, docs, kind=None):
     return [p for p in dict.fromkeys(pages) if 0 < p <= last and p not in taken][:PREVIEWS]
 
 
+#: The columns printed on the Mephisto's page (the Sunday Times' magazine): its page moves by a hundred and more from week
+#: to week, so the neighbouring weeks' pages say little, but these titles are listed when its own is not.
+MEPHISTO_COLUMNS = tuple(re.compile(p, re.IGNORECASE) for p in (
+    r"^\W*chess\b", r"^\W*bridge\b", r"^\W*book ?wise\b", r"\b(?:brain\W?)?teaser\b", r"^\W*(?:brain ?power|games)\b",
+    r"^\W*spot the move\b"))
+
+
+def mephisto_pages(arts, last):
+    """The pages of an issue of `last` pages, its contents `arts`, to preview for an unlisted Mephisto: those with the most
+    of MEPHISTO_COLUMNS first, the later first of two alike, then the pages either side of one with two or more."""
+    on = {}
+    for a in arts:
+        for k, column in enumerate(MEPHISTO_COLUMNS):
+            if column.search(a["docTitle"] or ""):
+                on.setdefault(int(a["startingPage"]), set()).add(k)
+    pages = sorted(on, key=lambda p: (-len(on[p]), -p))
+    pages += [p + side for p in pages if len(on[p]) > 1 for side in (1, -1)]
+    return [p for p in dict.fromkeys(pages) if 0 < p <= last][:PREVIEWS]
+
+
 def preview_entry(prod, day, dvis, gale, docs=None, kind=None, grid=None, skip=()):
     """(the entry of the first likely page whose preview shows a grid or None, the pages looked at) of the issues
     `dvis`, whose contents and text name no crossword. `grid`: whether JPEG bytes show one. The pages `skip`
     are not looked at: another puzzle's grid is on them (lookup's "alone"), or a download found none."""
-    docs, grid, seen = load() if docs is None else docs, grid or preview_grid, []
+    docs, seen = load() if docs is None else docs, []
+    grid = grid or (preview_barred if kind == MEPHISTO_KIND else preview_grid)
     for dvi in dvis:
         by_page = {int(p["pageNumber"]): p["mediaRecordId"] for p in dvi.get("pageDocuments") or ()}
         arts = [a for a in articles(dvi["originalDocument"].get("articleTableOfContents"))
                 if str(a["docId"]).upper() not in REJECTED_DOCS]
-        for page in preview_pages(prod, day, max(by_page, default=0), docs, kind) if arts else ():
+        last = max(by_page, default=0)
+        for page in (mephisto_pages(arts, last) if kind == MEPHISTO_KIND else
+                     preview_pages(prod, day, last, docs, kind) if arts else ()):
             if page not in by_page or page in skip:
                 continue
             seen.append(page)
             if grid(gale.preview(prod, by_page[page])):
                 a = min(arts, key=lambda a: abs(int(a["startingPage"]) - page))
-                return {"doc": a["docId"], "title": "Crossword", "page": page, "records": [by_page[page]],
-                        "how": "page preview", **({"kind": kind} if kind else {})}, seen
+                return {"doc": a["docId"], "title": "Mephisto" if kind == MEPHISTO_KIND else "Crossword",
+                        "page": page, "records": [by_page[page]], "how": "page preview", **({"kind": kind} if kind else {})}, seen
     return None, seen
 
 
@@ -1078,6 +1101,15 @@ def preview_grid(jpeg):
     import gale_inbox
     from PIL import Image
     return gale_inbox.has_lattice(Image.open(io.BytesIO(jpeg)).convert("L"))
+
+
+def preview_barred(jpeg):
+    """Whether the page preview `jpeg` shows a barred grid."""
+    import io
+
+    import barred_page
+    from PIL import Image
+    return barred_page.has_barred(Image.open(io.BytesIO(jpeg)))
 
 
 def telegraph_pages(day, near, last):
