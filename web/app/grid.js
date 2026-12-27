@@ -10,8 +10,8 @@ import { gridEntry, keyboardUp, onCellClick } from "./select.js";
     grid.innerHTML = "";
     grid.style.gridTemplateColumns = `repeat(${S.P.dimensions.cols}, var(--cellsize))`;
     grid.style.setProperty("--cols", S.P.dimensions.cols);
-    // The wide layout sizes the grid column off the puzzle's shape, and that
-    // column is a sibling of the grid, so the numbers live on their shared parent.
+    // The wide layout sizes the grid's column off the puzzle's shape, and that column is a sibling of the grid, so
+    // the numbers go on their shared parent.
     const lay = grid.closest && grid.closest(".layout");
     if (lay) {
       lay.style.setProperty("--cols", S.P.dimensions.cols);
@@ -32,19 +32,16 @@ import { gridEntry, keyboardUp, onCellClick } from "./select.js";
           div.appendChild(span);
           c.el = div;
           div.addEventListener("mousedown", (ev) => { ev.preventDefault(); onCellClick(c); });
-          // Only treat a touch as a tap if the finger didn't move (scrolling
-          // over the grid must not change the selection).
+          // Only a touch whose finger did not move is a tap: scrolling over the grid must not change the
+          // selection.
           div.addEventListener("touchstart", (ev) => {
             const t = ev.touches[0];
             S.touchAnchor = { x: t.clientX, y: t.clientY };
           }, { passive: true });
           div.addEventListener("touchend", (ev) => {
             const t = ev.changedTouches[0];
-            // preventDefault FIRST, on both paths. It is what suppresses the
-            // mouse events iOS synthesises after a touch, and the mousedown
-            // above is one of them — so bailing out before it would let a finger
-            // that HAD moved fall through to mousedown and select the cell
-            // anyway, which is the exact thing this guard exists to stop.
+            // preventDefault first, on both paths: it suppresses the mouse events iOS synthesises after a touch.
+            // Returning before it would let a finger that had moved reach the mousedown above and select the cell.
             ev.preventDefault();
             if (S.touchAnchor && Math.hypot(t.clientX - S.touchAnchor.x, t.clientY - S.touchAnchor.y) > 10) return;
             onCellClick(c);
@@ -53,8 +50,7 @@ import { gridEntry, keyboardUp, onCellClick } from "./select.js";
         grid.appendChild(div);
       }
     }
-    // A barred grid's bars: "r" on a cell is a bar on its right, "b" one
-    // below it, "+" both.
+    // A barred grid's bars: "r" on a cell is a bar on its right, "b" one below it, "+" both.
     (S.P.bars || []).forEach((row, y) => {
       [...row].forEach((ch, x) => {
         const c = S.cells[y] && S.cells[y][x];
@@ -63,8 +59,7 @@ import { gridEntry, keyboardUp, onCellClick } from "./select.js";
         if (ch === "b" || ch === "+") c.el.classList.add("bar-b");
       });
     });
-    // word-separator marks; a barred grid has none, as a thick line there
-    // would read as a bar
+    // Word-separator marks. A barred grid has none, as a thick line there would read as a bar.
     if (!S.P.bars) S.entries.forEach((e) => {
       if (e.vid || e.offGrid) return;   // a virtual lead's squares are its base's; an off-grid clue has none
       (e.clue.separators || []).forEach(({ at: pos, mark }) => {
@@ -80,12 +75,8 @@ import { gridEntry, keyboardUp, onCellClick } from "./select.js";
     refreshGrid();
   }
 
-  // Paul 10-30: "Why do we show a cursor selection when there isnt a keyboard
-  // up". On a touch screen the cursor square marks where the next typed letter
-  // goes, which means nothing while the keys are away, so it is drawn as one
-  // more square of the entry until they return. A screen with no touch (a
-  // desktop and its physical keyboard) has no soft keyboard to wait for and
-  // always shows it.
+  // On a touch screen the cursor square is drawn only while the keyboard is up, because it marks where the next
+  // typed letter goes. Without touch it always shows.
   let cursorWasShown = true;
   function cursorVisible() {
     if (!softKeyboardPossible()) return true;
@@ -111,14 +102,13 @@ import { gridEntry, keyboardUp, onCellClick } from "./select.js";
         || (e.direction === "down" && c.x === e.position.x && c.y >= e.position.y && c.y < e.position.y + e.length));
       el.classList.toggle("hl", !!(inEntry || (light && light.indexOf(c) >= 0)) && !(showCur && c.x === S.cur.x && c.y === S.cur.y));
       el.classList.toggle("sel", showCur && c.x === S.cur.x && c.y === S.cur.y);
-      // The walk's last instruction is "type it in", and this is where that
-      // happens: the empty squares wear the walk's pointer.
+      // The walkthrough's last instruction is "type it in", so the empty squares wear its pointer.
       el.classList.toggle("walk-point", !!inEntry && !c.letter && typeIt);
     });
   }
 
-  // Where the puzzle starts on the page, for the wide layout's height sum (CSS
-  // cannot know how tall the header and preamble above it are).
+  // Where the puzzle starts on the page, for the wide layout's height sum: CSS cannot know how tall the header
+  // above it is.
   let layoutTracked = false;
   function trackLayoutTop() {
     const lay = document.querySelector && document.querySelector("#app .layout");
