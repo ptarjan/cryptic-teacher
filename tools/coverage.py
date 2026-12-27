@@ -156,6 +156,9 @@ def _causes():
     out[("none", "no-issue")] = Cause(
         "tools/gale_docs.py", "no issue printed or held: Gale's list of the paper's issues has none that day (a strike, "
         "as in March-April 1955, or an issue lost to the archive)", False, False)
+    out[("none", "not-in-gale")] = Cause(
+        "tools/gale_docs.py", "not in Gale: its issue's contents name no such crossword (gale_docs.absent), and no other "
+        "free source prints it", False, False)
     import file_blog_puzzles
     for blog, filer in (("timesforthetimes", "tools/file_times_puzzles.py"),
                         ("bigdave44", "tools/file_telegraph_puzzles.py")):
@@ -575,8 +578,9 @@ def gale_pages(filer):
         yield (filer.filing_series(paper), day[:10],
                archive_coverage.verdict_class(row, archive_coverage.corpus(filer.filing_series(paper))[1]),
                page_number(row))
-    for doc in gale_fetch.load(gale_fetch.FETCHED).values():
-        series = gale_series(doc.get("prod", "TTDA"), doc["date"])
+    prize = prize_docs()
+    for key, doc in gale_fetch.load(gale_fetch.FETCHED).items():
+        series = "indysunday" if key.upper() in prize else gale_series(doc.get("prod", "TTDA"), doc["date"])
         if series and (series, doc["date"]) not in seen:
             seen.add((series, doc["date"]))
             yield series, doc["date"], "downloaded", None
@@ -597,11 +601,12 @@ def page_number(row):
 @functools.cache
 def gale_keys():
     """{series: gale_docs.CACHE key prefixes its issue of a date is looked up under}. The Independent on
-    Sunday's own prize puzzle (indysunday) has none: its Sundays' entries are the Beelzebub's."""
+    Sunday's own prize puzzle (indysunday) has its own; its Sundays' plain entries are the Beelzebub's."""
     import gale_docs
     import gale_inbox
     out = {"times": ("TTDA/",), "listener": ("LSNR/", f"TTDA/{gale_docs.LISTENER_KIND}/"),
-           "mephisto": (f"STHA/{gale_docs.MEPHISTO_KIND}/",), "timesjumbo": (f"TTDA/{gale_docs.JUMBO_KIND}/",)}
+           "mephisto": (f"STHA/{gale_docs.MEPHISTO_KIND}/",),
+           "indysunday": (f"INDA/{gale_docs.INDA_PRIZE_KIND}/",), "timesjumbo": (f"TTDA/{gale_docs.JUMBO_KIND}/",)}
     for table in (gale_inbox.OTHERS, gale_inbox.SUNDAYS):
         out |= {other.series: (f"{prod}/",) for prod, other in table.items()}
     return out
@@ -628,6 +633,29 @@ def gale_cause(series, date, slack=0):
                 seen.add("not-listed" if "doc" not in e else
                          "page-held" if e["doc"].upper() in got else "by-hand-only")
     return next((c for c in ("page-held", "by-hand-only", "not-listed") if c in seen), "by-hand-only")
+
+
+def prize_docs():
+    """The documents looked up as the Independent on Sunday's own prize puzzle and not also as its Beelzebub:
+    fetched.json names a document's product and date, which the two share."""
+    docs, head = _gale_docs()[0], gale_keys()["indysunday"][0]
+    return {e["doc"].upper() for k, e in docs.items() if k.startswith(head) and "doc" in e
+            and (docs.get("INDA/" + k[len(head):]) or {}).get("doc") != e["doc"]}
+
+
+@functools.cache
+def _prize_absent():
+    import gale_docs
+    return gale_docs.absent("INDA", gale_docs.INDA_PRIZE_KIND, _gale_docs()[0])
+
+
+def not_in_gale(series, date):
+    """Whether the Sunday nearest `date` (ISO, estimated) is one whose issue Gale holds no Prize Crossword of
+    (gale_docs.absent). Only indysunday: another paper's unlisted dates may still have their page guessed."""
+    if series != "indysunday":
+        return False
+    day = datetime.date.fromisoformat(date) + datetime.timedelta(days=3)
+    return (day - datetime.timedelta(days=(day.weekday() + 1) % 7)).isoformat() in _prize_absent()
 
 
 #: Where a reader that runs on another machine publishes its ledger's rows ({"number"}), beside TROVE_LIVE.
@@ -830,6 +858,8 @@ def claim_numbered_sources(led, series, by_number):
             led.claim(n, "archive.org", "page-held" if held[issue] else "not-read")
         elif gale != "page-held" and near(ordinals, day) is not None:
             led.claim(n, "archive.org", "not-fetched")
+        elif gale == "not-listed" and not_in_gale(series, iso):
+            led.claim(n, "none", "not-in-gale")
         elif gale:
             led.claim(n, "gale", gale)
 
