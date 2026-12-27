@@ -77,8 +77,8 @@ PLANS = {
     # State "none" is out of the target.
     "no-source": Plan("known", None, "none", SITE, "No free copy has been found."),
     "no-issue": Plan("known", None, "none", SITE, "No issue printed or held: mostly a public holiday or a strike."),
-    "not-in-gale": Plan("known", None, "none", SITE, "Not in Gale: the archive\u2019s copy of that day\u2019s paper lists no "
-                        "such crossword."),
+    "not-in-gale": Plan("known", None, "none", SITE, "The archive\u2019s copy of that day\u2019s paper lists no such "
+                        "crossword."),
     "no-free-book": Plan("known", None, "none", SITE, "It is in a book with no free copy."),
     "no-clues": Plan("known", None, "none", SITE, "We have found its answers or a few clues at most, not the whole puzzle."),
     "unsorted": _plan("known", "new", "next", SITE),
