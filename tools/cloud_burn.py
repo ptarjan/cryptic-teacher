@@ -306,10 +306,17 @@ def home_only(pid):
     import clues_only
     path = puzzle_paths.find(pid)
     if path is None:
-        return "held as clues alone: its grid search uses the home network" if clues_only.find(pid) else "no file"
-    puzzle = read_puzzle_file(path)
-    if read_preamble.due(pid, puzzle):
-        return UNREAD_PREAMBLE
+        # Held as its clues alone: the record is all its solve reads, and the grid search runs where the solve does.
+        # Its preamble is read once the solve has given it clue numbers (puzzle_worker.sh worker_read_filed), at home.
+        puzzle = clues_only.read(pid)
+        if puzzle is None:
+            return "no file"
+        if not clues_only.from_the_record(puzzle):
+            return "held as clues alone, and its grid is made from a page kept at home"
+    else:
+        puzzle = read_puzzle_file(path)
+        if read_preamble.due(pid, puzzle):
+            return UNREAD_PREAMBLE
     if kept_fill.kept(pid):
         return "an earlier run's fill is kept at home"
     if corroborate.may_have_post(pid):
@@ -328,10 +335,12 @@ def solves(pid):
 def cold_held(ids):
     """The ids of `ids` whose cold solve the burn starts none of now (its cold hold). What it costs is the ids'
     own rows and a second to start, so a pick asks for COLD_ASK of them at a time. One held as clues alone is
-    left out: no cloud run takes it (home_only), and to judge it opens the clue index of the whole corpus."""
+    judged by its record, as at the burn's launch."""
     import prereset_plan
     import puzzle_paths
-    return set(prereset_plan.cold_held_many([i for i in ids if puzzle_paths.find_listed(i)]))
+
+    import clues_only
+    return set(prereset_plan.cold_held_many([i for i in ids if puzzle_paths.find_listed(i) or clues_only.find(i)]))
 
 
 def unpushed():
@@ -379,7 +388,7 @@ def bagger(runs, queue):
 
 
 #: Raised when home_only's answer changes for a puzzle: what was remembered under another rule is asked again.
-RULE = 4
+RULE = 5
 
 
 class Whose:
@@ -718,6 +727,15 @@ def note_master(commit):
         cloud_landings.unsaid("master could not be fetched", e)
 
 
+def _rel(pid, commit):
+    """The path of `pid`'s puzzle file: as this tree has it, else as `commit` does (a puzzle this tree holds as its
+    clues alone, filed there meanwhile). IndexError when neither has one."""
+    series = pid.rpartition("-")[0]
+    return (git("ls-files", "--", f"puzzles/{series}/*/{pid}.json").split()
+            or [p for p in git("ls-tree", "-r", "--name-only", commit, f"puzzles/{series}/").split()
+                if p.endswith(f"/{pid}.json")])[0]
+
+
 def there(kind, base, pids):
     """{puzzle: "landed" or "moved"} of those of a result's puzzles that master, at the last poll, already has what the
     result would add to: nothing of it is to be landed, and nothing to run again. `kind` is the result's, `base` the
@@ -733,7 +751,7 @@ def there(kind, base, pids):
     out = {}
     for pid in pids:
         try:
-            rel = git("ls-files", "--", f"puzzles/{pid.rpartition('-')[0]}/*/{pid}.json").split()[0]
+            rel = _rel(pid, master)
             puzzle = json.loads(git("show", f"{master}:{rel}"))
             if kind == "solve":
                 if not prereset_plan.solve_owed(puzzle):

@@ -28,6 +28,8 @@ for f in cloud_publish.sh cloud_lane.sh puzzle_worker.sh claude_session.sh claud
 printf 'alert() { echo "$*"; }\n' >tools/alert.sh
 printf 'tools/_*\n.ct-runs/\n.failed_fills/\n' >.gitignore
 for n in $(seq 20); do echo "$P-$n" >"puzzles/$P/1900/$P-$n.json"; done
+mkdir -p "clues_only/$P"   # two held as their clues alone
+for n in 31 32; do echo "clues $n" >"clues_only/$P/$P-$n.json"; done
 git add -A && git commit -qm base && git push -q origin HEAD:master
 base=$(git rev-parse HEAD)
 
@@ -61,6 +63,7 @@ case "\$1" in
       TAKEN) "$real" "$d/home.py" "\$2" ;;
       CONFLICT) "$d/elsewhere" "\$2" ;;
     esac
+    rm -f "clues_only/$P/\$2.json"   # its grid is found: it is filed
     echo "\$fill" >>"\$(file "\$2")" ;;
   tools/validate_annotations.py) for id in "\${@:2}"; do ! grep -q INVALID "\$(file "\$id")" || { echo "  ERROR 1A: no"; exit 1; }; done ;;
   tools/second_look.py) if grep -q DOUBTED "\$(file "\$2")"; then echo "flagged: 1a"; else echo "flagged: "; fi ;;
@@ -147,6 +150,17 @@ turn; check "a turn with a race in it" 0 $?
 check "home's word stands, and the conflict costs only itself" "11:home 12:landed 13:home 14:landed" "$(says | xargs -n1 | grep '^1[1-4]:' | xargs)"
 check "master has the two" "$P-11|$P-12 GOOD|changed|$P-14 GOOD" "$(master 11)|$(master 12)|$(master 13)|$(master 14)"
 check "and the tree is clean again" "" "$(git status --porcelain)"
+
+# --- held as its clues alone ------------------------------------------------------------
+echo "clues 32, read again" >"clues_only/$P/$P-32.json" && git commit -qam "a re-read" && git push -q origin HEAD:master
+batch batch-d "$P-31=GOOD" "$P-32=GOOD"
+before=$(git ls-remote origin refs/heads/master | cut -f1)
+turn; check "a turn with two held as their clues alone" 0 $?
+check "the one whose clues are as its run read them is landed" "31:landed 32:home" "$(says | xargs -n1 | grep '^3[12]:' | xargs)"
+git fetch -q origin master
+check "filed with its grid and gone from the clues, in one commit" "GOOD A puzzles/$P/1900/$P-31.json D clues_only/$P/$P-31.json" \
+  "$(master 31) $(git diff --no-renames --name-status "$before" origin/master | sort | sed "s/\t/ /" | xargs)"
+check "the other is as it was" "clues 32, read again" "$(git show "origin/master:clues_only/$P/$P-32.json")"
 
 # --- the loop, and a replay ----------------------------------------------------------
 batch batch-c "$P-15=GOOD"

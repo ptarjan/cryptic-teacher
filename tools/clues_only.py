@@ -735,6 +735,17 @@ JIGSAW_BUILDERS = {("tools/acquire_book.py", "blocked"): _jigsaw_build,
                    ("tools/genius_puzzles.py", None): _genius_jigsaw_build}
 
 
+#: The builders that read the record and this repository and nothing else. The others open what a fetcher keeps at
+#: home: the Nation's saved page, a Genius jigsaw's PDF. A new builder is home's until it is named here.
+FROM_THE_RECORD = (_book_build, _jigsaw_build, _blog_build, _genius_numbered_build)
+
+
+def from_the_record(record):
+    """Whether a machine with this repository alone can turn `record` and its answers into the grid puzzle
+    (tools/cloud_burn.py home_only)."""
+    return builder(record) in FROM_THE_RECORD
+
+
 def builder(record):
     """The BUILDERS entry that promotes `record`, or None; a jigsaw's comes
     from JIGSAW_BUILDERS."""

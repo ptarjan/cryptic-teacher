@@ -44,9 +44,11 @@ worker_annotate() {   # id log sidfile task note fill
   for m in $(cat "${3%.sid}.bag" 2>/dev/null || echo "$1"); do echo "mended: ${5:+yes}" >"tools/_ann_$m.json"; done
   [ -z "${5:-}" ] || : >tools/ok
 }
+# What reads a preamble with a model at home, once a puzzle held as its clues alone has its grid.
+worker_read_filed() { echo "$1" >>readings; return 0; }
 worker_bag_task() { echo "bag of $(xargs <"$1")"; }
 worker_validate_errors() { cat "$1"; }
-worker_apply() { echo "$1" >>applies; [ "$1" = times-2 ] && ! grep -q again "$3" && { echo "mend it" >"$6"; return 3; }; return 0; }
+worker_apply() { echo "$1" >>applies; [ "$1" != times-3 ] || { worker_read_filed "$1"; return 5; }; [ "$1" = times-2 ] && ! grep -q again "$3" && { echo "mend it" >"$6"; return 3; }; return 0; }
 EOF
 git add -A && git commit -qm base && git push -q origin HEAD:master
 master=$(git rev-parse HEAD)
@@ -74,6 +76,8 @@ check "the mended fill is the one sent" '{"fill": "times-2 mended"}' "$(git show
 check "its second look is asked about there, once it is applied" "times-1 | times-1" "$(git show refs/x:results/times-1/asked)"
 check "a mended one after the mended fill is applied" "times-2 | times-1 times-2 times-2" "$(git show refs/x:results/times-2/asked)"
 check "a run cut off has none" 0 "$(git ls-tree -r --name-only refs/x results/times-4/ | grep -c asked)"
+check "a fill whose preamble is still to be read is sent as it is, and home reads it" '{"fill": "times-3"} 0 no' \
+  "$(git show refs/x:results/times-3/fill.json) $(git show refs/x:results/times-3/rc) $([ -e readings ] && echo yes || echo no)"
 check "the base is the clone's commit" "$master" "$(git show refs/x:results/times-1/base)"
 check "home takes the result as it is" "taken 10" "$(python3 - "$REPO/tools" <<'EOF'
 import subprocess, sys

@@ -29,6 +29,7 @@ import annotate_check
 import cloud_burn as cb
 import cloud_why
 import clue_bag
+import clues_only
 import corroborate
 import failed_inputs
 import kept_fill
@@ -366,6 +367,27 @@ class Choice(Case):
         with mock.patch.object(kept_fill, "current", lambda pid: "corrected since"):
             self.assertIsNone(self.why(plain))
 
+    def test_one_held_as_its_clues_alone_is_lent_when_its_record_is_all_a_solve_reads(self):
+        def why(record, **more):
+            with mock.patch.object(clues_only, "read", lambda pid: record):
+                return self.why(None, path=None, **more)
+
+        def book(by, series="book", **more):
+            return {"id": f"{series}-9062", "series": series, "number": 9062, "source": {"acquiredBy": by}, "clues": {}, **more}
+        self.assertIsNone(why(book("tools/acquire_book.py")))
+        self.assertIsNone(why(book("tools/acquire_book.py", cluesUnplaced=True, preamble="Enter them jigsaw-wise")))
+        self.assertIn("kept at home", why(book("tools/fetch_nation.py", "nation")))   # rebuilt from its saved page
+        self.assertIn("kept at home", why(book("tools/genius_puzzles.py", "genius", cluesUnplaced=True)))   # its PDF's grid
+        self.assertIn("blog", why(book("tools/acquire_book.py"), posts=True))
+        self.assertIn("page image", why(book("tools/acquire_book.py"), no_image=False))
+        self.assertEqual(why(None), "no file")
+
+    def test_the_cold_hold_is_asked_of_one_held_as_its_clues_alone(self):
+        with mock.patch.object(puzzle_paths, "find_listed", lambda pid: pid == "times-1" or None), \
+             mock.patch.object(clues_only, "find", lambda pid: pid == "book-1" or None), \
+             mock.patch.object(prereset_plan, "cold_held_many", lambda ids: list(ids)):
+            self.assertEqual(cb.cold_held(["times-1", "book-1", "gone-1"]), {"times-1", "book-1"})
+
     def test_a_series_with_blog_posts_is_lent_when_the_read_index_names_none_of_the_puzzle(self):
         def may(pid, entries, ids):
             with mock.patch.object(post_index, "entries", lambda posts: entries), \
@@ -693,6 +715,12 @@ class There(Origin):
             self.assertEqual(cb.there("hint", base, ["times-4"]), {})
         path = self.repo / "puzzles" / "times" / "1900" / "times-1.json"
         self.assertNotIn("solution", path.read_text())   # this tree is as it was
+
+    def test_one_this_tree_holds_as_its_clues_alone_is_there_once_master_filed_it(self):
+        self.file("times-1")   # the series has a folder here; times-5 has no file in it
+        base = self.commit()
+        self.master(times_5={"solution": "A"}, times_6={})
+        self.assertEqual(cb.there("solve", base, ["times-5", "times-6", "times-7"]), {"times-5": "moved"})
 
     def test_a_poll_notes_master(self):
         self.lend("batch-a", "times-1")
