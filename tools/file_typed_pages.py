@@ -65,6 +65,7 @@ from pathlib import Path
 
 import enumeration
 import file_held_copies as held_copies
+import json_merge
 import source_rows
 
 #: What a reader leaves for what it cannot make out.
@@ -1250,7 +1251,7 @@ def main(argv=None):
         clues, by, alike, lines = settled(readings, own, prints, args.one_reader)
         if lines:
             row["result"], row["differ"] = f"held: the readers differ on {len(lines)} clues", len(lines)
-            (differ / f"{pid}.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+            json_merge.write_atomic(differ / f"{pid}.txt", "\n".join(lines) + "\n")
             print(f"== {pid}: {len(lines)} clues differ", *lines, sep="\n")
             return None
         return clues, by, alike, len(readings)
@@ -1494,8 +1495,7 @@ def main(argv=None):
             return
         if remark:
             row["preamble"] = remark
-            (differ / f"{pid}.preamble.txt").write_text("\n\n".join(f"{n}: {v.get('preamble')}" for n, v in notes.items()) + "\n",
-                                                        encoding="utf-8")
+            json_merge.write_atomic(differ / f"{pid}.preamble.txt", "\n\n".join(f"{n}: {v.get('preamble')}" for n, v in notes.items()) + "\n")
         import scan_queue
         with scan_queue.lock(gl.STORE / "filing", wait_for_it=True) if args.file else contextlib.nullcontext():
             gale_page(pid, fgl.TOOL, puzzle, own, by)
@@ -1560,7 +1560,7 @@ def main(argv=None):
             rows[pid]["result"] = f"error: {type(e).__name__}: {e}"[:300]
             traceback.print_exc()
         if args.show and rows[pid].get("result") in ("files", "filed") and pid in shown:
-            (args.show / f"{pid}.json").write_text(json.dumps(shown[pid], indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+            json_merge.write_atomic(args.show / f"{pid}.json", json.dumps(shown[pid], indent=1, ensure_ascii=False) + "\n")
     args.out.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows.values()), encoding="utf-8")
     for r in rows.values():
         print(r["id"], r["result"])
