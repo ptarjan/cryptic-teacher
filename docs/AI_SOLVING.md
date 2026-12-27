@@ -188,10 +188,10 @@ schedules and thresholds are generated into [NIGHTLY.md](NIGHTLY.md)):
   is published. It runs only while the weekly meter has
   headroom.
 - **The burn** (`tools/prereset_backfill.sh`, hourly) spends everything
-  else on the backlog. `tools/prereset_plan.py` sizes the pool so the weekly
+  else on the backlog. `tools/burn_pace.py` sizes the pool so the weekly
   meter lands at its limit just as it resets, net of what interactive use
-  spends. It puts the newest answered puzzles of the priority series
-  (`PRIORITY_SERIES` in `tools/prereset_plan.py`, the Metro: its latest
+  spends. `tools/prereset_plan.py` puts the newest answered puzzles of the
+  priority series (its `PRIORITY_SERIES`, the Metro: its latest
   puzzles draw the most searches; the daily tick reads the same list) first,
   interleaves series
   round-robin, puts small series first (finishing a small series is more

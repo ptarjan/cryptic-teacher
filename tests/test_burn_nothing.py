@@ -150,6 +150,7 @@ check(empty_features.mend(pz), [], "written once")
 
 # ---- rushing raises parallelism only -------------------------------------------------------------------------
 from unittest import mock
+import burn_pace
 import prereset_plan
 from test_planner_backlog import BACKLOG_CASES
 
@@ -161,15 +162,16 @@ class Tripped:
     __call__ = __getattr__ = __fspath__ = __rtruediv__ = __eq__ = __bool__ = __str__ = __format__ = _use
 
 
-rush_names = [n for n in vars(prereset_plan) if "rush" in n.lower()]
+rush_names = [n for n in vars(burn_pace) if "rush" in n.lower()]
 rows, *held_out = BACKLOG_CASES[0][:4]
 queued = [p["id"] for p in prereset_plan.backlog(rows, *held_out)]
-with mock.patch.multiple(prereset_plan, **{n: Tripped() for n in rush_names}):
+with mock.patch.multiple(burn_pace, **{n: Tripped() for n in rush_names}):
     try:
         rushed = [p["id"] for p in prereset_plan.backlog(rows, *held_out)]
     except AssertionError as err:
         rushed = str(err)
-check((bool(queued), "rush_active" in rush_names, rushed), (True, True, queued),
+check((bool(queued), "rush_active" in rush_names, [n for n in vars(prereset_plan) if "rush" in n.lower()], rushed),
+      (True, True, [], queued),
       "the queue's selection (backlog) takes no rush input: rushing does not lower the bar for what is queued")
 
 sys.exit(1 if fails else (print("BURN NOTHING PASSED") or 0))

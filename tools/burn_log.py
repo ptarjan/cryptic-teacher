@@ -57,7 +57,7 @@ def puzzles_in(subject):
         return 0
     m = BAG_COUNT.search(subject)
     return int(m.group(1)) if m else 1
-# Which cap is named when several tie. "overnight" and "pace unknown" are prereset_plan.named_caps's:
+# Which cap is named when several tie. "overnight" and "pace unknown" are burn_pace.named_caps's:
 # the overnight cap is why the pace equals it, and with no pace the width is the last one held.
 # "disk floor" is the planner's word for no room on the disk: a 0 of its own, whatever the others allow;
 # "home hours" its word for the hours in which nothing starts here (tools/footprint.py), another such 0.
@@ -74,7 +74,7 @@ STARVED_MIN = 4            # (the same share of the cloud's runs, for the puzzle
 #: The pool's line. "(N for home)" is there while the rest of the queue waits for the cloud (tools/cloud_lane.sh
 #: cloud_share): home is idle by design when it has none of its own.
 POOL_LINE = re.compile(r"^--- pool of (\d+): (\d+) in flight \(\d+ running\), (\d+) queued(?: \((\d+) for home\))?(?:, next (.*?))? ---$")
-#: The burn's line for a nap at width 0, with the planner's reason (prereset_plan.why_width).
+#: The burn's line for a nap at width 0, with the planner's reason (burn_pace.why_width).
 NAP_LINE = re.compile(r"^--- paused: (.+); looks again every \d+ min ---$")
 CLOUD_OUT = re.compile(r"^(\d+) of (\d+) batches out, (\d+) puzzles there")   # cloud_burn.status()
 # ⚠️ above this many tokens per clue written in the last hour. Weighted (TokenIndex: cache reads at 0.1,
@@ -731,7 +731,7 @@ class Log:
         m = re.match(r"^width (\d+) \(cap: ([^)]*)\)(?: · (.*))?$", line)
         if m:
             self.width_raw = line
-            # prereset_plan.rush_choice's words, ";" for "," so the caps split keeps them whole.
+            # burn_pace.rush_choice's words, ";" for "," so the caps split keeps them whole.
             rp = re.search(r"reset plan ([^,]*)", m.group(2))
             self.reset_plan = rp.group(1).replace("; ", ", ") if rp else None
             caps = {}
@@ -766,8 +766,8 @@ class Log:
             return self.status(now)
         m = NAP_LINE.match(line)
         if m:
-            import prereset_plan
-            if prereset_plan.held_by_plan(m.group(1)):
+            import burn_pace
+            if burn_pace.held_by_plan(m.group(1)):
                 self.hold(True)
             return []
         m = re.match(r"^weekly (\d+)% -> (\d+)%", line.strip())

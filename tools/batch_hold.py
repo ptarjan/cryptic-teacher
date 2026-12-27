@@ -30,7 +30,7 @@ The burn limit lets the burn go on, but narrow, while other work has first call:
 The percentage is a limit on usage, so from it on the burn's cloud lane sends nothing new either; the number of
 runs is this machine's alone. It stands in burn.limit.json beside the batch hold and ends by itself at that time.
 To keep runs off this machine by the hour of the day: small_footprint_hours (tools/footprint.py).
-tools/prereset_plan.py widths() reads it at every checkpoint, so a running burn obeys it.
+tools/burn_pace.py widths() reads it at every checkpoint, so a running burn obeys it.
 
 The free days are for a stretch when the owner wants the week's usage spent and will press resets:
 
@@ -38,7 +38,7 @@ The free days are for a stretch when the owner wants the week's usage spent and 
     python3 tools/batch_hold.py free-days off                   # end early
 
 Only on his own word. Until then the burn keeps nothing back for the coming night before his bedtime; from
-bedtime to his waking the guard (tools/prereset_plan.py night_guard) holds as ever. It stands in free_days beside the
+bedtime to his waking the guard (tools/burn_pace.py night_guard) holds as ever. It stands in free_days beside the
 batch hold (one epoch second) and ends by itself.
 """
 import datetime

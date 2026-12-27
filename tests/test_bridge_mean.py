@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # The pacer projects the bridge's spend to the weekly reset at its mean over a
-# week (prereset_plan.bridge_mean), not at the 6-hour rate of a busy morning.
+# week (burn_pace.bridge_mean), not at the 6-hour rate of a busy morning.
 # 2026-11-05: 1.4 pts/h x 140 h exceeded all that was left, so the width was 0.
 #
 #     python3 tests/test_bridge_mean.py
@@ -15,6 +15,7 @@ import tempfile
 from pathlib import Path
 
 os.environ["CT_CLOUD_DIR"] = tempfile.mkdtemp()
+import burn_pace
 import cloud_burn
 import prereset_plan as P
 import token_prices
@@ -127,7 +128,7 @@ alone = P.fit_spend(usage_rows, [m for m in marks if m[0]])[1] * SLOT
 check(f"over the burn's tokens alone a run reads {alone:.2f} points an hour, over 3 times its own", alone > 3 * PRICE * SLOT)
 P.weekly_usage.SAMPLE_CSV_PATH = os.path.join(os.environ["CT_CLOUD_DIR"], "usage.csv")
 Path(P.weekly_usage.SAMPLE_CSV_PATH).write_text("".join(f"{t},seven_day,{p},0\n" for t, p in usage_rows))
-P.transcript_marks = lambda _projects, _cwd, since, until: ([m for m in marks if since <= m[2] <= until], 2.0)
+burn_pace.transcript_marks = lambda _projects, _cwd, since, until: ([m for m in marks if since <= m[2] <= until], 2.0)
 P.time.time = lambda: end
 pools = [f"  weekly 1% -> 1% in 0.083h at width 1.0 (pool of 1, ended {end - 300 * i})" for i in reversed(range(24))]
 with tempfile.TemporaryDirectory() as tmp:
@@ -222,8 +223,8 @@ with tempfile.TemporaryDirectory() as tmp:
     P.weekly_usage.SAMPLE_CSV_PATH = str(home / "usage.csv")
     P.weekly_usage.usage_pct = lambda _group: state["pct"]
     P.weekly_usage.resets_in_hours = lambda _group: ((renews + 15 * HOUR - state["at"]) / HOUR, None)
-    P.transcript_marks = lambda *_a: ([], 0.0)
-    P.cpu_load = lambda _path: None
+    burn_pace.transcript_marks = lambda *_a: ([], 0.0)
+    burn_pace.cpu_load = lambda _path: None
     P.awake.load = lambda *_a, **_k: {"span": (22.5, 30.5), "last": None}
     P.time.time = lambda: state["at"]
     measured = {"at": renews - 21 * HOUR, "rate": 0.54, "rest": 2.2, "per_weight": 4.25e-7, "slot_weight": 1e6,

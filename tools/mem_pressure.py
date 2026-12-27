@@ -1,4 +1,4 @@
-"""Memory pressure for the pre-reset burn's width (tools/prereset_plan.py).
+"""Memory pressure for the pre-reset burn's width (tools/burn_pace.py).
 
 Free memory alone misses a box that is thrashing its page cache: rereading
 files the kernel keeps dropping does not lower MemAvailable, but it shows in

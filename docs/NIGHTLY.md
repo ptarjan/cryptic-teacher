@@ -247,7 +247,7 @@ hours a machine is not wanted for other things. Outside them the burn starts no
 hint run and the queue no heavy daily unit (`daily_units.waits_for_hours`);
 what is in flight finishes and lands, hand requests, newest-puzzle fetches and
 the annotations of what they bring start at once, and the burn's cloud lane goes
-on picking, sending and landing by the quota alone (`prereset_plan.widths`).
+on picking, sending and landing by the quota alone (`burn_pace.widths`).
 `python3 tools/footprint.py hours` says what is in force.
 
 With it on, a job tree's `puzzles/` is the main checkout's own files under a
