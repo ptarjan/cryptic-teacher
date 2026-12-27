@@ -13,6 +13,8 @@ the week to 2026-12-24, tools/ci_reds.py):
   * a changed puzzle says truly where it and its answers came from, `solutions.origin` included
     (tools/provenance.py's check);
   * a changed puzzle leaves no clues-only copy of itself behind (tools/integrity_audit.py's FILED);
+  * a newly filed or re-dated puzzle is dated between the puzzles numbered next below and above it (the DATE check
+    of tools/puzzle_integrity.py, neighbours only);
   * a changed puzzle has the shape and key order of tools/data/puzzle.schema.json (tools/puzzle_schema.py's validate);
   * a changed annotated puzzle has no error of `validate_annotations.py --deploy`, and no wordplay `at` that a clue
     text change left behind (change clue text with definitions.set_clue_text); in a push of more than
@@ -344,6 +346,48 @@ def provenance_problems(base, changed):
     return puzzle_problems(base, changed, provenance.check)
 
 
+def date_problems(base, changed, head=None):
+    """The newly filed or re-dated puzzles whose date at `head` (HEAD) does not fall between those of the dated puzzles
+    numbered next below and above them there: CI's DATE check (puzzle_integrity.py), asked of the neighbours alone."""
+    import integrity_dates
+    import series as series_meta
+
+    head = head or HEAD
+
+    def day_of(source):
+        puzzle = json.loads(source) if source else None
+        return integrity_dates.date_of(puzzle) if isinstance(puzzle, dict) else None
+
+    puzzles = blobs(head, [p for p in changed if p.startswith("puzzles/") and p.endswith(".json")])
+    days = {path: day for path, source in puzzles.items() if (day := day_of(source))}
+    paths = puzzle_paths(base, {Path(p).stem for p in days})
+    old = blobs(base, paths.values())
+    listed, lines = {}, []
+    for path, day in sorted(days.items()):
+        pid = Path(path).stem
+        series, number = series_meta.parse_id(pid)
+        if (day == day_of(old.get(paths.get(pid))) or series_meta.is_book(series)
+                or series_meta.is_special(series, number)):
+            continue
+        if series not in listed:
+            names = git("ls-tree", "-r", "--name-only", head, f"puzzles/{series}/", text=True).splitlines()
+            listed[series] = {series_meta.parse_id(Path(n).stem)[1]: n for n in names if n.endswith(".json")}
+        run = integrity_dates._numbering(series, number)
+        others = sorted(n for n in listed[series] if n != number and not series_meta.is_special(series, n)
+                        and integrity_dates._numbering(series, n) == run)
+
+        def nearest(numbers):
+            for n in numbers:
+                if found := day_of(blobs(head, [listed[series][n]]).get(listed[series][n])):
+                    return n, found, f"{series}-{n}"
+            return None
+
+        flags = integrity_dates.order_flags(day, pid, nearest(n for n in reversed(others) if n < number),
+                                            nearest(n for n in others if n > number))
+        lines += [f"{path}: {flag} {finding}" for flag, _, finding in flags]
+    return lines
+
+
 def twin_problems(base, changed):
     """The changed puzzles whose clues-only copy HEAD still holds, unless BASE already held both."""
     import drop_clues_only_twin
@@ -472,18 +516,19 @@ def restamped(tip, changed):
 
 def hold_puzzles(base, tip, changed):
     """(the commit to push for `tip`, what was held out of it): stale stamps cleared, and each puzzle that
-    would still turn CI's validator red put back as `base` has it (or left off, when new)."""
+    would still turn CI red (schema, validator, date order) put back as `base` has it (or left off, when new)."""
     push = tip
     if stamps := restamped(tip, changed):
         push = commit_files(push, stamps, "Clear stale seeClue stamps")
-    lines = schema_problems(base, changed, push) + annotation_problems(base, changed, push)
+    lines = (schema_problems(base, changed, push) + annotation_problems(base, changed, push)
+             + date_problems(base, changed, push))
     if lines:
         stems = {Path(line.split(": ", 1)[0]).stem for line in lines}
         # A new puzzle's clues-only file, which its commit deletes, comes back with it held: else it is in neither.
         paths = [p for p in changed if p.startswith(("puzzles/", "clues_only/")) and Path(p).stem in stems]
         was = blobs(base, paths)
         push = commit_files(push, {p: was.get(p) for p in paths},
-                            f"Hold {len(stems)} puzzle(s) that fail validation\n\n" + "\n".join(lines))
+                            f"Hold {len(stems)} puzzle(s) that would turn CI red\n\n" + "\n".join(lines))
     return push, lines
 
 
@@ -626,6 +671,7 @@ def main(argv):
         bad += ledger_problems(base, f"{commits[-1]}^", changed)
         bad += provenance_problems(base, changed)
         bad += twin_problems(base, changed)
+        bad += date_problems(base, changed)
         bad += schema_problems(base, changed)
         bad += annotation_problems(base, changed)
     bad += script_problems(base, changed)

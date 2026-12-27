@@ -247,6 +247,36 @@ def test_a_new_puzzle_held_back_keeps_its_clues_only_file(tmp_path, monkeypatch)
     assert push_checks.blobs(out, [clues, path]) == {clues: b"{}"}
 
 
+def dated(number, day):
+    return json.dumps({"id": f"telegraph-{number}", "number": number, "date": day})
+
+
+def filed(number):
+    return f"puzzles/telegraph/1983/telegraph-{number}.json"
+
+
+def test_a_new_puzzle_dated_out_of_order_with_its_neighbours_does_not_go_out(tmp_path, monkeypatch):
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    for name, value in (("user.name", "t"), ("user.email", "t@t")):
+        subprocess.run(["git", "-C", str(tmp_path), "config", name, value], check=True)
+    push(tmp_path, {filed(17720): dated(17720, "1983-01-11"), filed(17727): dated(17727, "1983-01-12")})
+    push(tmp_path, {filed(17724): dated(17724, "1983-01-08")})
+    monkeypatch.setattr(push_checks, "REPO", tmp_path)
+    base, tip = push_checks.git("rev-parse", "HEAD^", "HEAD", text=True).split()
+    out, lines = push_checks.hold_puzzles(base, tip, [filed(17724)])
+    assert [line for line in lines if " DATE " in line] == [
+        f"{filed(17724)}: DATE dated 1983-01-08, not after telegraph-17720's 1983-01-11"], lines
+    assert push_checks.blobs(out, [filed(17724)]) == {}
+
+
+def test_only_a_new_or_moved_date_is_held_to_its_neighbours(tmp_path, monkeypatch):
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    push(tmp_path, {filed(17720): dated(17720, "1983-01-11"), filed(17724): dated(17724, "1983-01-08")})
+    push(tmp_path, {filed(17724): dated(17724, "1983-01-08") + "\n", filed(17727): dated(17727, "1983-01-12")})
+    monkeypatch.setattr(push_checks, "REPO", tmp_path)
+    assert push_checks.date_problems("HEAD^", [filed(17724), filed(17727)]) == []
+
+
 if __name__ == "__main__":
     _calls.run(globals())
 
