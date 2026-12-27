@@ -34,12 +34,14 @@ STOP_RC = 0
 
 
 def deadline():
-    """The epoch second work should stop by, or None (no deadline)."""
+    """The epoch second work should stop by, or None (no deadline): CT_DEADLINE, later by what the unit has queued()
+    in any of its steps. 0 stays 0."""
     v = os.environ.get("CT_DEADLINE", "")
     try:
-        return float(v) if v else None
+        at = float(v) if v else None
     except ValueError:
         return None
+    return at + queued() if at else at
 
 
 def left():

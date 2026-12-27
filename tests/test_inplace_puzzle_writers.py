@@ -29,7 +29,6 @@ OWN = {
     "archive_org_jumbo.py run": "--out, a folder of readings",
     "archive_org_listener.py run": "--out, a folder of readings",
     "page_reuse.py reuse_page": "a page, generated and not tracked",
-    "index_build.py write_index": "puzzles/index.json, generated and not tracked",
     "fetch_telegraph.py bucket_puzzle": "the fetch cache",
     "file_gale_listener.py run": "a folder of reports",
     "ft_pdf_puzzles.py orphans": "the PDF cache",

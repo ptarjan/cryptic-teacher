@@ -26,6 +26,7 @@ Two newspaper files alike are a rerun, or one filed under a wrong number: a
 person says which, in a REPRINTS row.
 """
 import argparse
+import contextlib
 import json
 import sys
 from pathlib import Path
@@ -35,6 +36,7 @@ import provenance
 import puzzle_integrity
 import puzzle_paths
 import reprints
+import whole_set
 from puzzle_write import grade_model_fill, is_book, write_puzzle_file
 from puzzle_io import read_puzzle_file
 
@@ -154,7 +156,8 @@ def main(argv=None):
     ap.add_argument("--write", action="store_true")
     ap.add_argument("--unsolved", action="store_true", help="the pairs found by clues (above), of these ids or all")
     a = ap.parse_args(argv)
-    prints = found_pairs(a.ids or unsolved_ids()) if a.unsolved else ()
+    with contextlib.nullcontext() if a.ids or not a.unsolved else whole_set.turn("the search for reprints"):
+        prints = found_pairs(a.ids or unsolved_ids()) if a.unsolved else ()
     if a.unsolved and not prints:
         print("no unsolved puzzle has another print held")
         return 0

@@ -2876,7 +2876,8 @@ read_annotate_backlog() {
   work_read
   echo "un-annotated backlog, newest first: ($(date '+%H:%M'), planning; progress lines follow)"
   { read -r annotate_blocked; read -r solve_blocked; } < <(python3 tools/failed_inputs.py skipped annotate solve)
-  queue=($(python3 tools/prereset_plan.py --backlog "$annotate_blocked" "$solve_blocked"))
+  # Nothing starts before it is read: two minutes for the turn, then it goes ahead.
+  queue=($(whole_set_turn "the burn's backlog" 120; python3 tools/prereset_plan.py --backlog "$annotate_blocked" "$solve_blocked"))
   at=0
 }
 

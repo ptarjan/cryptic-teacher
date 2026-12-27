@@ -1117,7 +1117,7 @@ def write_index(index):
     import parallel
     split = parallel.aside(index_idx.write, index, puzzle_paths.PUZZLE_DIR)
     compact = json.dumps(index, ensure_ascii=False, separators=COMPACT)
-    (puzzle_paths.PUZZLE_DIR / "index.json").write_text(compact + "\n", encoding="utf-8")
+    write_atomic(puzzle_paths.PUZZLE_DIR / "index.json", compact + "\n", sync=False)   # a reader beside it sees a whole one
     split()
     # index.html is left alone: it is tracked and stored unstamped, and the
     # deploy workflow stamps its own checkout. A stamp written here would dirty

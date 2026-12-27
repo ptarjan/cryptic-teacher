@@ -105,7 +105,8 @@ cloud_ask() {
   rm -f "$CLOUD_DIR"/home-*   # what one left whose burn was re-execed
   f="$CLOUD_DIR/home-${EPOCHREALTIME/[.,]/}"
   printf '%s\n' "${queue[@]:$at}" >"$f.in"
-  ( CT_BURN_RUNS="$RUNS" tools/low_cpu.sh python3 tools/cloud_burn.py home <"$f.in" >"$f.out"
+  ( whole_set_turn "whose the queue's puzzles are" 600
+    CT_BURN_RUNS="$RUNS" tools/low_cpu.sh python3 tools/cloud_burn.py home <"$f.in" >"$f.out"
     echo "$?" >"$f.rc" ) 9>&- &
   CLOUD_ASK_PID=$! CLOUD_ASKING=$f
 }
@@ -390,11 +391,12 @@ cloud_requeue() {
 
 # This host's one turn for a pass over most of the puzzle set (tools/whole_set.py), waited for and then held on
 # descriptor 7 by the subshell that calls this and by what it runs: over when they end, however they end.
-whole_set_turn() {   # who
+# With seconds given it goes ahead without the turn after so many, for a pass the pool stands still for.
+whole_set_turn() {   # who [seconds]
   local slot
   slot=$(python3 tools/whole_set.py path 2>/dev/null) && [ -n "$slot" ] || return 0
   { exec 7<>"$slot"; } 2>/dev/null || return 0
-  python3 tools/whole_set.py wait 7 "$1" || true
+  python3 tools/whole_set.py wait 7 "$@" || true
 }
 
 # Start a pick for a new batch beside the pool, off the queue past the launches now due (none of what waits for the

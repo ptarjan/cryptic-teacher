@@ -364,7 +364,9 @@ with_deadline() {
   return 0
 }
 past_deadline() {
-  [ -n "${CT_DEADLINE:-}" ] && [ "$(date +%s)" -ge "${CT_DEADLINE%.*}" ]
+  local queued=0   # what a step waited for its turn at a pass over the set is no part of the limit (budget.queued)
+  [ ! -s "${UNIT_QUEUED:-}" ] || queued=$(<"$UNIT_QUEUED")
+  [ -n "${CT_DEADLINE:-}" ] && [ "$(date +%s)" -ge $(( ${CT_DEADLINE%.*} + ${queued%.*} )) ]
 }
 unit_backlog_left() {
   [ -n "${UNIT_MORE:-}" ] && touch "$UNIT_MORE"

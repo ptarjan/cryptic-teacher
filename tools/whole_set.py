@@ -4,11 +4,11 @@
     with whole_set.turn("the cross-check"):   # the part that loads the set, never the whole job
         ...
     python3 tools/whole_set.py path           # for a shell: the slot's file ("" where there is no slot tool)
-    python3 tools/whole_set.py wait FD NAME   # wait for the turn on FD, that file opened by the shell (whole_set_turn)
+    python3 tools/whole_set.py wait FD NAME [MOST]   # wait for the turn on FD, that file opened by the shell (whole_set_turn)
 
-Four jobs load most of the set, some hundreds of MB each: the burn's re-plan and its cloud pick
-(prereset_backfill.sh, cloud_lane.sh), the Gale downloader's plan (gale_fetch.py) and the cross-check
-(cross_validate.py all). Side by side on 2026-12-27 they left 313 MB of 15 GB free, every task stalled a third of the
+Some jobs load most of the set, hundreds of MB each: the burn's re-plan, backlog and list of held puzzles
+(prereset_backfill.sh), its cloud pick and what it asks of whose the queue is (cloud_lane.sh), the Gale downloader's
+plan (gale_fetch.py), the cross-check (cross_validate.py all) and the search for reprints (carry_reprint_answers.py). Side by side on 2026-12-27 they left 313 MB of 15 GB free, every task stalled a third of the
 time.
 
 The slot is the household's (tools/hostslots.py, kind "whole-set", one of them): a flock on its file, so the kernel
@@ -64,9 +64,10 @@ def say(text):
     print(f"whole-set turn: {text}", file=sys.stderr, flush=True)
 
 
-def wait(fd, name, slots, wanted=lambda: True, sleep=time.sleep):
+def wait(fd, name, slots, wanted=lambda: True, sleep=time.sleep, most=None):
     """Return once `fd`, the slot's file open, has its lock and there is memory (or MEMORY_S has passed). Exits 1 when
-    `wanted()` says that nobody waits for this pass any more."""
+    `wanted()` says that nobody waits for this pass any more. `most`: go ahead without the turn after so many seconds, for
+    a pass that other work stands still for."""
     import fcntl  # not on the OCR desktop (Windows), which imports what imports this
     began, had, told = time.monotonic(), None, False
     before = budget.queued()
@@ -85,6 +86,8 @@ def wait(fd, name, slots, wanted=lambda: True, sleep=time.sleep):
         if not told:
             say(f"{name} waits: {why}")
             told = True
+        if had is None and most is not None and time.monotonic() - began >= most:
+            break
         sleep(POLL_S)
         budget.count_queue(before + time.monotonic() - began)
         if not wanted():
@@ -92,7 +95,7 @@ def wait(fd, name, slots, wanted=lambda: True, sleep=time.sleep):
     waited = time.monotonic() - began
     if told:
         say(f"{name} begins after {waited:.0f}s" + (f", though {why}" if why else ""))
-    if budget.deadline():   # 0 is "stop at the first check", and stays it
+    if budget.deadline() and not os.environ.get("UNIT_QUEUED"):   # a unit's is moved by its count, for its every step
         os.environ["CT_DEADLINE"] = str(budget.deadline() + waited)
 
 
@@ -129,9 +132,9 @@ def main(argv):
         if slots is not None:
             print(slot_file(slots))
         return 0
-    if len(argv) == 3 and argv[0] == "wait":
+    if len(argv) in (3, 4) and argv[0] == "wait":
         if slots is not None:
-            wait(int(argv[1]), argv[2], slots)
+            wait(int(argv[1]), argv[2], slots, most=float(argv[3]) if argv[3:] else None)
         return 0
     print(__doc__, file=sys.stderr)
     return 2

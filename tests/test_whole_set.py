@@ -98,9 +98,10 @@ with tempfile.TemporaryDirectory() as t:
     lane = subprocess.run(["bash", "-c", f'''cd "{TOOLS.parent}"
         eval "$(sed -n '/^whole_set_turn() {{/,/^}}/p' tools/cloud_lane.sh)"
         free() {{ flock -n "{t}/household/slots/whole-set-0.lock" true && echo free || echo held; }}
-        ( whole_set_turn "a shell's"; free )
+        ( whole_set_turn "a shell's"; free; ( whole_set_turn "another's" 1; echo ahead ) )
         free'''], capture_output=True, text=True)
-    check("a shell holds it for its subshell alone", lane.stdout.split(), ["held", "free"])
+    check("a shell holds it for its subshell alone, and one that waits so long at most goes ahead", lane.stdout.split(),
+          ["held", "ahead", "free"])
 
     # The Gale downloader waits for a child that takes the turn: the parent holds nothing, its limit counts from the
     # child's turn, and an end asked for while the child waits ends it.
@@ -139,6 +140,14 @@ with whole_set.turn('child'): Path({str(began)!r}).touch()"""]
     with contextlib.redirect_stderr(io.StringIO()) as err, whole_set.turn("x"):
         check("a pass goes ahead over short memory", "though short" in err.getvalue(), True)
     check("its deadline is as much later", 1000.2 <= budget.deadline() < 1060, True)
+    os.environ["CT_DEADLINE"], os.environ["UNIT_QUEUED"] = "1000", str(t / "unit")
+    with contextlib.redirect_stderr(io.StringIO()):
+        for _ in range(2):   # two steps of one unit
+            with whole_set.turn("x"):
+                pass
+    check("a unit's deadline is later by the waits of all its steps, each once",
+          (os.environ["CT_DEADLINE"], 1000.4 <= budget.deadline() < 1060), ("1000", True))
+    del os.environ["UNIT_QUEUED"]
     os.environ["CT_DEADLINE"] = "0"
     with contextlib.redirect_stderr(io.StringIO()), whole_set.turn("x"):
         check("a deadline of 0 stays it", budget.spent(), True)

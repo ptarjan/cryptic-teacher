@@ -88,6 +88,7 @@ import sys
 import tempfile
 import threading
 import time
+import types
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -841,7 +842,12 @@ def planned(skip=SKIP, only=None, log=print, run=plan_process):
             raise
         except (OSError, subprocess.SubprocessError, pickle.UnpicklingError, EOFError) as ex:
             log(f"the planning process gave no rows ({type(ex).__name__}: {ex}); planned in this one")
-    return plan_now(skip, only)
+    _PLANNING[:] = [types.SimpleNamespace(terminate=lambda: None)]   # what stop_planning ends: here, the wait for the turn
+    try:
+        with whole_set.turn("the Gale downloader's plan, in its own process", wanted=lambda: bool(_PLANNING)):
+            return plan_now(skip, only)
+    finally:
+        _PLANNING.clear()
 
 
 def plan_now(skip=SKIP, only=None):
