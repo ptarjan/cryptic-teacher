@@ -281,15 +281,6 @@ BAR_I_RE = re.compile(r"(?:(?<=[a-z] )|(?<=[\"'“‘]))\|(?=, [a-z])")
 # "2lac"): a label parts its numbers by commas, so the figures before a direction are one number.
 LABEL_SPACED_RE = re.compile(r"(?<=, )[1Il|] ?(?=\d(?:ac|dn)\b)")
 LABEL_ONE_RE = re.compile(r"(?<=, )(\d)[Il|](?=(?:ac|dn)\b)")
-# Cyrillic letters the OCR set for the Latin ones they are drawn like, a whole word at a time ("Туре", "гесогд").
-CYRILLIC_WORD_RE = re.compile(r"[\u0400-\u04ff]{3,}")
-LATIN_FOR_CYRILLIC = str.maketrans("АВЕКМНОРСТХУаеорсухгдкптиі", "ABEKMHOPCTXYaeopcyxrdknmui")
-
-
-def latin_word(m: re.Match) -> str:
-    """The word a run of Cyrillic letters was printed as, when it is one; else the run as it was."""
-    word = m.group().translate(LATIN_FOR_CYRILLIC)
-    return word if word.isascii() and ocr_clues.is_word(word.lower()) else m.group()
 
 
 def mend_marks(leaf: str) -> str:
@@ -301,7 +292,6 @@ def mend_marks(leaf: str) -> str:
     leaf = SMALL_I_OPENS_RE.sub("", leaf)
     leaf = BAR_I_RE.sub("I", BAR_ONE_RE.sub("1", leaf))
     leaf = LABEL_ONE_RE.sub(r"\g<1>1", LABEL_SPACED_RE.sub("1", leaf))
-    leaf = CYRILLIC_WORD_RE.sub(latin_word, leaf)
     leaf = ONE_AS_L_RE.sub(r"\g<1>1", leaf)
     return SEE_AS_L_RE.sub(lambda m: f"{m[1]} {clue_text.ones_from_l(m[2])}", leaf)
 

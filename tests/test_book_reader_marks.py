@@ -32,8 +32,6 @@ check("words after a count", ppb.restore_count("Weed (5) in bed |"), "Weed (5) i
 check("a bar at a figure is 1", ppb.mend_marks("about |00 parts (9)"), "about 100 parts (9)")
 check("a bar at a comma is I", ppb.mend_marks("Patricia and |, after (6)"), "Patricia and I, after (6)")
 check("a rule before a number", ppb.mend_marks("| 12 Retired sailor (5)"), "| 12 Retired sailor (5)")
-check("Cyrillic lookalikes", ppb.mend_marks("7 Туре of pastry, гесогд (7)"), "7 Type of pastry, record (7)")
-check("Cyrillic that is no word", ppb.mend_marks("Щука (4)"), "Щука (4)")
 stats = ppb._clue_stats([clue("5", "1"), clue(None, "8", "See 21"), clue(None, "9", "Lost its count")])
 check("a cross-reference has lost no count", stats["enumerated"], 2)
 
