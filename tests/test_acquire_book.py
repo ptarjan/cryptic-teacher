@@ -288,7 +288,7 @@ def part2(argv1):
     ab.parse_book = lambda _path: [dict(lights, book_number=1), dict(lights, book_number=2)]
     ab.build_quality_report = lambda _p: {"puzzles": []}
     ab.build_spec = lambda _p: ([(1, 5, "plain")], [], [], [])
-    ab.grid_verdict.screen_spec = lambda _a, _d: []
+    ab.grid_verdict.screen_spec = lambda *_: []
     # The guard refuses an unregistered item, rightly; the fake book is registered here.
     ab.book_number.__globals__["BOOK_BY_IDENTIFIER"]["some-book"] = {"book_index": 1, "title": "Some Book"}
 
@@ -365,7 +365,7 @@ def part3(argv1):
                                    {"book_number": 2, "across": [{"clue": fresh[0]}], "texts": fresh}]
     ab.build_quality_report = lambda _p: {"puzzles": []}
     ab.build_spec = lambda p: spec(p["texts"])
-    ab.grid_verdict.screen_spec = lambda _a, _d: []
+    ab.grid_verdict.screen_spec = lambda *_: []
     searched = []
 
 
@@ -425,7 +425,7 @@ def part4(argv1):
                                    for n, t in ((1, page), (2, again), (3, other))]
     ab.build_quality_report = lambda _p: {"puzzles": []}
     ab.build_spec = lambda p: spec(p["texts"])
-    ab.grid_verdict.screen_spec = lambda _a, _d: []
+    ab.grid_verdict.screen_spec = lambda *_: []
     searched = []
 
 

@@ -54,7 +54,12 @@ while [ $# -gt 0 ]; do
   esac
 done
 
-git fetch -q origin master >&2 || fail 1 "git fetch failed"
+# Every tree shares the origin/master ref, so a fetch loses to another tree's at the same moment.
+for try in 1 2 3; do
+  git fetch -q origin master >&2 && break
+  [ "$try" = 3 ] && fail 1 "git fetch failed"
+  sleep 2
+done
 
 if [ "$have_msg" = 1 ]; then
   if git diff --cached --quiet; then
