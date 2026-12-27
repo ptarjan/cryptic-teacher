@@ -654,6 +654,15 @@ def test_a_page_refused_for_no_grid_is_checked_afresh():
     assert not typed.unjudged("e", {"refused": "No 5 is already filed"}, "", {"leaf": 1})
 
 
+def test_linked_form_sets_a_bracketed_label_as_the_canberra_filer_reads_it():
+    assert typed.linked_form("2-down", "(2, 3) Be scrupulous") == ", 3 Be scrupulous"
+    assert typed.linked_form("7-across", "(7, 8, 4D) Be") == ", 8, 4 down Be"
+    # no label of its own: the words stay
+    assert typed.linked_form("5-across", "(2, 3) Be") == "(2, 3) Be"
+    # what the build then drops from the head's words
+    assert typed.LINKED_NUMBERS.sub("", ", 8, 4 down Be") == "Be"
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

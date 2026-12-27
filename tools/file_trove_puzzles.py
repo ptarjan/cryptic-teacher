@@ -2549,6 +2549,11 @@ def typed_vote(laid, grid, alike):
     voted one must (ocr_clues.fault, ocr_clues.suspect). `alike` ({light id}): the clues two readings spell alike, whose
     words stand though the lexicon lacks them."""
     lengths = {f"{n}-{dr}": len(c) for (n, dr), c in rg.light_cells(grid).items()}
+    # A linked clue's further light the print gives no line of its own ("2, 3 Be ...") is filed pointing at its head.
+    for head, (_, enum, group) in list(laid.items()):
+        number, way = head.split("-")
+        for tail in (group or [])[1:] if enum else []:
+            laid.setdefault(tail, (f"See {number}" + ("" if tail.endswith(way) else f" {way}"), None, None))
     lost = sorted(set(lengths) - set(laid), key=lambda k: (k.split("-")[1], int(k.split("-")[0])))
     if lost:
         return None, ("lights-without-clue", f"no clue for {', '.join(lost)}")

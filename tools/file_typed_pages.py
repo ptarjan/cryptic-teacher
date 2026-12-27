@@ -116,6 +116,8 @@ LABEL = re.compile(r"^\(\s*(\d{1,2}[ADUBR]?(?:\s*(?:,|&|and\b)\s*\d{1,2}[ADUBR]?
 #: A label chaining its numbers with hyphens ("(4-32-s)"). Anything after them is part of the clue as printed, so this
 #: label only names lights, and only on our reading's word (label_tails): it stays in the text.
 CHAINED = re.compile(r"^\(\s*(\d{1,2}(?:\s*-\s*\d{1,2})+)\s*(?:-\s*s\s*)?\)")
+#: A linked head's further numbers as a reader types them after the first: ", 3", "and 8.", ", 14, 12".
+LINKED_NUMBERS = re.compile(r"^(?:(?:,|&|and\b)\s*\d{1,2}(?:\s*(?:across|down))?\s*)+[.,]?\s*")
 #: The direction a label's letter says: A or B (backwards) across, D or U (upwards) down; R or none, the head's own.
 LETTERED = {"A": "across", "B": "across", "D": "down", "U": "down"}
 
@@ -147,6 +149,16 @@ def chained(light, text):
     number, direction = light.split("-")
     m = CHAIN.match(text or "")
     return f"{int(m.group(2))}-{direction}" if m and int(m.group(1)) == int(number) != int(m.group(2)) else None
+
+
+def linked_form(light, text):
+    """`text` with its LABEL, "(2, 3) Be" or "(7, 4D) Be" of the clue of `light`, set as the Canberra filer reads a linked
+    head's further numbers (", 3 Be", ", 4 down Be"); `text` itself with no label of its own."""
+    if not (named := labelled(light, text)):
+        return text
+    way = light.split("-")[1]
+    tails = "".join(f", {n}" + ("" if d == way else f" {d}") for n, d in (k.split("-") for k in named[1:]))
+    return f"{tails} {text[LABEL.match(text).end():]}"
 
 
 def split_word(split, whole):
@@ -1698,6 +1710,7 @@ def main(argv=None):
         if not (got := settle(pid, own, lambda text: any(held_copies.words(text) in s for s in seen if held_copies.words(text)))):
             return
         clues, by, alike, _ = got
+        clues = {light: (linked_form(light, text), count) for light, (text, count) in clues.items()}
         grids = {n: g for n, folder in pages[pid].items() if (g := grid_rows(folder / f"{stem_of[pid]}.grid"))}
         drawn = typed_grid(None, grids)[0] if grids else None
         verdict, puzzle, _ = ftp.consider(d, {}, typed=(clues, alike), drawn=drawn)
@@ -1707,7 +1720,9 @@ def main(argv=None):
         if puzzle["id"] != pid:
             row["result"] = f"gate: number and date disagree: the article is {puzzle['id']}"
             return
-        if lost := reworded(puzzle, {light: text for light, (text, _) in clues.items()}):
+        linked = {held_copies.light_of(e) for e in puzzle["entries"] if e.get("group")}
+        if lost := reworded(puzzle, {light: LINKED_NUMBERS.sub("", text) if light in linked else text
+                                     for light, (text, _) in clues.items()}):
             row["result"] = f"held: the build would change the typed words of {lost}"
             return
         row["date"] = puzzle["date"]
