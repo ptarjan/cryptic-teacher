@@ -274,24 +274,15 @@ SEE_AS_L_RE = re.compile(r"^((?:\d{1,2}\s+)?[Ss]ee)\s*([\dl]{1,2})[ ]*$", re.MUL
 SMALL_I_OPENS_RE = re.compile(r"^i[ ]+(?=[A-Z“‘])", re.MULTILINE)
 
 
-def _marks_as_commas(count):
-    """ODD_MARK_COUNT_RE's match with its marks as commas; as it was when a
-    quote stands beside a figure no word is long as ("(2,45'5)"): the quote
-    may be a figure's own damage."""
-    if re.search(r"[’‘'*]", count[0]) and any(int(n) > 15 for n in re.findall(r"\d+", count[1])):
-        return count[0]
-    return "(" + re.sub(r"\s*[:/’‘'*]+\s*", ",", count[1]) + ")"
-
-
 def mend_marks(leaf: str) -> str:
     """`leaf` with the slips of its counts, numbers and cross-references that
     only have one reading put right before the shared pipeline reads it."""
     leaf = BROKEN_LINE_COUNT_RE.sub(lambda m: f"({m[1]}{m[2] or m[3]}{m[4]})", leaf)
-    leaf = ODD_MARK_COUNT_RE.sub(_marks_as_commas, leaf)
+    leaf = ODD_MARK_COUNT_RE.sub(clue_text.count_marks_as_commas, leaf)
     leaf = RULE_AFTER_NUMBER_RE.sub(r"\1 ", leaf)
     leaf = SMALL_I_OPENS_RE.sub("", leaf)
     leaf = ONE_AS_L_RE.sub(r"\g<1>1", leaf)
-    return SEE_AS_L_RE.sub(lambda m: f"{m[1]} {m[2].replace('l', '1')}", leaf)
+    return SEE_AS_L_RE.sub(lambda m: f"{m[1]} {clue_text.ones_from_l(m[2])}", leaf)
 
 
 #: Both headings on one line: the two lists set in columns side by side.
