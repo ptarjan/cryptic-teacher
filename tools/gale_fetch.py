@@ -96,6 +96,7 @@ from pathlib import Path
 import dir_cache
 import gale_docs
 import hot_reload
+import json_merge
 import local_config
 import media_manifest
 import wake_room
@@ -778,9 +779,8 @@ class Planner:
         stop_planning()
         self.pool.shutdown(wait=True, cancel_futures=True)
         if self.rows and key is not None:
-            tmp = (path or NEXT_ROWS).with_suffix(".tmp")
-            tmp.write_bytes(pickle.dumps({"key": key, "at": time.time(), "got": self.got, "rows": self.rows}))
-            tmp.replace(path or NEXT_ROWS)
+            kept = {"key": key, "at": time.time(), "got": self.got, "rows": self.rows}
+            json_merge.write_atomic(path or NEXT_ROWS, pickle.dumps(kept), sync=False)
 
 
 def row_key(row):
