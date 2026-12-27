@@ -1716,7 +1716,8 @@ pool_held_tick() {
   POOL_HELD_F=$(mktemp "${TMPDIR:-/tmp}/ct-prereset-held.XXXXXX") || return 0
   POOL_HELD_NEW_SIG=$sig
   printf '%s\n' "${queue[@]:$at}" >"$POOL_HELD_F.in"
-  ( timeout -k 5 "$POOL_PLAN_SECS" python3 tools/prereset_plan.py --waiting "$requeued$resumed" \
+  ( whole_set_turn "the burn's list of held puzzles"
+    timeout -k 5 "$POOL_PLAN_SECS" python3 tools/prereset_plan.py --waiting "$requeued$resumed" \
       <"$POOL_HELD_F.in" >"$POOL_HELD_F.out" 2>/dev/null && touch "$POOL_HELD_F.done" ) 9>&- &
   POOL_HELD_PID=$!
 }
