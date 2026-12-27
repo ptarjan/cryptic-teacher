@@ -141,6 +141,7 @@ REPRINTS = {
         (("book-23112", "telegraph-19899"), "Telegraph of 1990-01-12, reprinted as Big Book of Brain Sharpener vol 1 No 112 (the book's OCR cuts six clues short)"),
         (("book-42053", "sundaytimes-2262"), "Penguin Book of Sunday Times Crosswords vol 1 No 53, reprinting the Sunday Times of 1968-06-23 (the book revises a few clues, e.g. 1 and 10 across)"),
         (("book-11076", "times-23114"), "Times Cryptic Crossword Book 13 No 76, reprinting the Times of 2005-10-22 (the newspaper scan cuts three clues short)"),
+        (("book-23178", "telegraph-19944"), "The Daily Telegraph Big Book of Brain Sharpener Cryptic Crosswords vol 1 No 178, reprinting the Telegraph of 1990-03-06"),
     )
 }
 # Series that bought another paper's puzzles and printed them weeks later:
