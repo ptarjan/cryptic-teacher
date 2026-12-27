@@ -29,6 +29,7 @@ import clues_only
 import puzzle_io
 import puzzle_integrity
 import puzzle_paths
+import puzzle_write
 from groups import entry_id
 from reconstruct_grid import grid_of
 import reconstruct_grid
@@ -264,10 +265,10 @@ if not clues_only.copy_of(book_record(held_clues), held_index):
 
 # fold_copies: a book list that is a newspaper puzzle printed again goes, and its id leads to the
 # newspaper's; so does one another book holds, and one that is no copy stays.
-kept = (puzzle_paths.PUZZLE_DIR, clues_only.DIR, fetch_puzzle._CLUE_INDEX)
+kept = (puzzle_paths.PUZZLE_DIR, clues_only.DIR, puzzle_write._CLUE_INDEX)
 with tempfile.TemporaryDirectory() as folder:
     root = Path(folder)
-    puzzle_paths.PUZZLE_DIR, clues_only.DIR, fetch_puzzle._CLUE_INDEX = root / "puzzles", root / "clues_only", None
+    puzzle_paths.PUZZLE_DIR, clues_only.DIR, puzzle_write._CLUE_INDEX = root / "puzzles", root / "clues_only", None
     try:
         for pid, texts in (("times-1", held_clues), ("book-2", [f"{t} again" for t in few])):
             path = root / "puzzles" / pid.split("-")[0] / "2000" / f"{pid}.json"
@@ -291,7 +292,7 @@ with tempfile.TemporaryDirectory() as folder:
         if got := clues_only.fold_copies():
             fails.append(f"a second fold_copies dropped {got}")
     finally:
-        puzzle_paths.PUZZLE_DIR, clues_only.DIR, fetch_puzzle._CLUE_INDEX = kept
+        puzzle_paths.PUZZLE_DIR, clues_only.DIR, puzzle_write._CLUE_INDEX = kept
 
 if fails:
     print("FAIL test_clues_only:\n  " + "\n  ".join(fails))

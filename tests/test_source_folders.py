@@ -7,18 +7,17 @@
 import json
 import os
 import re
-import sys
 import tempfile
 import types
 from pathlib import Path
 
-tmp = Path(tempfile.mkdtemp())
-os.environ["CT_DOWNLOADS"] = str(tmp / "data")
-os.environ["CT_MANIFEST"] = str(tmp / "manifest")
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
+import _path  # puts tools/ on sys.path
+# downloads and media_manifest read both when they are imported
+os.environ["CT_DOWNLOADS"] = os.path.join(tempfile.mkdtemp(), "data")
+os.environ["CT_MANIFEST"] = os.path.join(os.path.dirname(os.environ["CT_DOWNLOADS"]), "manifest")
+import source_folders as sf
 
-import source_folders as sf  # noqa: E402
-
+tmp = Path(os.environ["CT_DOWNLOADS"]).parent
 (tmp / "manifest").mkdir()
 
 
