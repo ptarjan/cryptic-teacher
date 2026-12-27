@@ -586,11 +586,13 @@ def renumber(identifier, puzzles, puzzle_dir, clues_dir):
             rec = json.loads(path.read_text(encoding="utf-8"))
             held[int(number) % per] = [(l.get("clue") or {}).get("text")
                                        for ls in (rec.get("clues") or {}).values() for l in ls]
+    # A copy's row (clues_only.fold_copies) is no rename: the corpus still holds its clue list at the number.
+    copies = {path.stem for path in (clues_only.DIR / BOOK_SERIES).glob("book-*.json")}
     taken = set()
     for name in ("renamed_ids.json", "book_twins.json"):
         for key in json.loads((TOOLS / "data" / name).read_text(encoding="utf-8")):
             number = key.split("-", 1)[-1]
-            if key.startswith("book-") and number.isdigit() and int(number) // per == index:
+            if key.startswith("book-") and number.isdigit() and int(number) // per == index and key not in copies:
                 taken.add(int(number) % per)
     by_pos = {p["book_number"]: p for p in puzzles}
     read = {pos: _light_texts(p) for pos, p in by_pos.items()}
