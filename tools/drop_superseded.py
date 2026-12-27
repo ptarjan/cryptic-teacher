@@ -30,6 +30,7 @@ import subprocess
 import sys
 import time
 
+import gitio
 from wait_for_build import run_jobs
 
 #: How often --watch looks. Each look is one jobs API call per annotate shard
@@ -69,7 +70,7 @@ def applies():
 def cancel(repo, run_id):
     print(f"::notice title=Superseded::this run's build was replaced by a newer run's before it started, "
           f"so nothing this run still does can deploy; cancelling run {run_id}", flush=True)
-    done = subprocess.run(["gh", "run", "cancel", str(run_id), "--repo", repo], capture_output=True, text=True)
+    done = gitio.gh(["run", "cancel", str(run_id), "--repo", repo])
     if done.returncode:
         print(f"gh run cancel failed: {done.stderr.strip() or done.stdout.strip()}; the run goes on", flush=True)
 

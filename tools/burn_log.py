@@ -37,6 +37,7 @@ import threading
 import time
 from zoneinfo import ZoneInfo
 
+import transcripts
 import wake_room
 from ocr_log import PAPER_NAMES
 
@@ -952,11 +953,7 @@ class TokenIndex:
         self.cold = set()  # transcripts already older than the window, stat'ed again only hourly
         self.cold_at = 0.0
 
-    def take(self, state, raw):
-        try:
-            rec = json.loads(raw)
-        except ValueError:
-            return
+    def take(self, state, rec):
         msg = rec.get("message") or {}
         if rec.get("type") == "user" and state["first"] is None:
             content = msg.get("content")
@@ -979,7 +976,7 @@ class TokenIndex:
         recheck = now - self.cold_at > 3600
         if recheck:
             self.cold_at = now
-        for path in self.root.glob("projects/*cryptic*/*.jsonl"):
+        for path in transcripts.files(self.root / "projects", project="*cryptic*"):
             if path in self.cold and not recheck:
                 continue
             try:
@@ -996,26 +993,15 @@ class TokenIndex:
             self.seen[path] = mtime
             try:
                 st = path.stat()
-                st_ino, size = st.st_ino, st.st_size
                 state = self.state.get(path)
-                if state is None or state["ino"] != st_ino or size < state["off"]:
-                    state = self.state[path] = {"ino": st_ino, "off": 0, "first": None, "tokens": 0.0,
+                if state is None or state["tail"].moved(st):
+                    state = self.state[path] = {"tail": transcripts.Tail(st.st_ino), "first": None, "tokens": 0.0,
                                                 "ids": set(), "skip": False}
-                if not state["skip"] and size > state["off"]:
-                    # Only the new bytes, and at most this many a read: a transcript that is not a
-                    # backfill's is dropped at its first line, so it is never read whole.
-                    while not state["skip"] and size > state["off"]:
-                        with path.open("rb") as fh:
-                            fh.seek(state["off"])
-                            chunk = fh.read(1 << 20 if state["first"] is None else 8 << 20)
-                        end = chunk.rfind(b"\n") + 1  # a partial last line waits for the next scan
-                        if not end:
+                if not state["skip"] and st.st_size > state["tail"].off:
+                    for rec in state["tail"].records(path):
+                        self.take(state, rec)
+                        if state["skip"]:   # not a backfill's: dropped at its first line, never read whole
                             break
-                        state["off"] += end
-                        for raw in chunk[:end].decode(errors="replace").split("\n"):
-                            self.take(state, raw)
-                            if state["skip"]:
-                                break
             except OSError:
                 continue
             first, tokens = state["first"], state["tokens"]

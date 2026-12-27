@@ -91,8 +91,10 @@ SIZE = {
 BARRED = {"Mephisto", "mephisto", "Azed", "azed"}
 #: A barred series printed at more than one (cols, rows), each tried in turn;
 #: one fill over all of them is a unique grid. Azed runs 12x12 and 13 wide by
-#: 11 deep most weeks.
-BARRED_SHAPES = {"Azed": ((12, 12), (13, 11), (11, 13), (13, 12), (12, 13), (13, 13))}
+#: 11 deep most weeks; the Mephisto is 12x12 but some weeks 11 by 13 or 13 by 11.
+MEPHISTO_SHAPES = ((12, 12), (11, 13), (13, 11))
+BARRED_SHAPES = {"Azed": ((12, 12), (13, 11), (11, 13), (13, 12), (12, 13), (13, 13)),
+                 "Mephisto": MEPHISTO_SHAPES, "mephisto": MEPHISTO_SHAPES}
 
 
 #: A 15x15 holds at most this many lights; a Weekend post with more is the

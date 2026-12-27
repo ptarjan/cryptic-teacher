@@ -28,6 +28,7 @@ import gitlog_cache
 import parallel
 import progress
 import puzzle_paths
+import renamed_ids
 import series as series_meta
 
 #: puzzle_row() per file, kept between runs: {"code": code_digest(), "rows":
@@ -193,7 +194,7 @@ def cached_rows(paths, cache=None, clock=time.monotonic, budget=REFRESH_SECONDS,
 
 def corpus():
     """puzzle_row() for every listed puzzle file."""
-    return [r for r in cached_rows(puzzle_paths.puzzle_files())
+    return [r for r in cached_rows(renamed_ids.without_copies(puzzle_paths.puzzle_files()))
             if not series_meta.unlisted(r[1])]
 
 

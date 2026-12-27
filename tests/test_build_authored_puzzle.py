@@ -155,7 +155,7 @@ with tempfile.TemporaryDirectory() as scratch:
 
     # The one exception (puzzle_write.unsolved_book_yields, failure shapes r29): a book file with no answer
     # and no annotation in any entry gives way to a newspaper copy holding every answer. The copy is filed,
-    # the book's file, shim and rows go, and renamed_ids.json sends the book's id to the copy. A book with
+    # the book's file stays and renamed_ids.json points it at the copy, which alone is listed and counted. A book with
     # a single answer or a single annotation, or a copy one answer short, is refused as before.
     import renamed_ids
 
@@ -191,16 +191,19 @@ with tempfile.TemporaryDirectory() as scratch:
                 filed = False
             mapped = renamed_ids.read(Path(other) / "tools" / "data" / "renamed_ids.json") \
                 if (Path(other) / "tools" / "data" / "renamed_ids.json").exists() else {}
-            twins = book_twins.read(Path(other))
             if yields:
                 if not filed or not puzzle_paths.find("authored-1"):
                     fails.append(f"{name}: the newspaper copy was not filed over an unsolved, unannotated book")
-                if held.exists() or puzzle_paths.shim_path(held).exists():
-                    fails.append(f"{name}: the yielded book file or its shim is still held")
+                if not held.is_file() or held.read_bytes() != before:
+                    fails.append(f"{name}: the yielded book file was removed or changed")
+                both = puzzle_paths.find("authored-1"), held
+                shown = renamed_ids.without_copies(both, mapped)
+                if [p.stem for p in shown] != ["authored-1"]:
+                    fails.append(f"{name}: {shown} are listed and counted, want the copy alone")
+                if renamed_ids.current(mapped, {p.stem for p in shown}) != {"book-13008": "authored-1"}:
+                    fails.append(f"{name}: the book's address does not lead to its copy: {mapped}")
                 if mapped != {"book-13008": "authored-1"}:
                     fails.append(f"{name}: renamed_ids holds {mapped}, want book-13008 -> authored-1")
-                if "book-13008" in twins:
-                    fails.append(f"{name}: book_twins still pairs the retired book: {twins}")
             else:
                 if filed or puzzle_paths.find("authored-1"):
                     fails.append(f"{name}: the newspaper copy was filed over the book")

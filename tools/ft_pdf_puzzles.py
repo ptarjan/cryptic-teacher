@@ -1483,6 +1483,24 @@ def entries_of(pdf, answers, grid):
     return out
 
 
+def stubs_elsewhere(puzzle):
+    """Name in each leader's `selfClued` the pointer light whose stub sends the solver to another answer it
+    ends (groups.py: No 13,947's 3 down reads "See 24" and also ends "21, 3 ... (7,5)")."""
+    by_id = {groups.entry_id(e): e for e in puzzle["entries"]}
+    held = collections.defaultdict(set)
+    for e in puzzle["entries"]:
+        for eid in e.get("group") or []:
+            held[eid].add(e["number"])
+    for e in puzzle["entries"]:
+        for eid in (e.get("group") or [])[1:]:
+            text = by_id[eid]["clue"].get("text") or ""
+            named = {int(n) for n in re.findall(r"\d+", text)}
+            if groups.is_pointer(text) and e["number"] not in named and held[eid] & named \
+                    and eid not in e.get("selfClued", ()):
+                e.setdefault("selfClued", []).append(eid)
+    return puzzle
+
+
 def backsolve(clues, answers, pick=None):
     """(grid, None) when the clue list's numbers and counts fit exactly one
     grid (reconstruct_grid.unique_grid), else (None, why not). A linked
@@ -1711,6 +1729,7 @@ def assemble(number, pdf, post, date, pdf_url, how):
     if why:
         return None, refuse(file_blog_puzzles.CAUSE_OF[why], why)
     groups.join_shared(puzzle, shared)
+    stubs_elsewhere(puzzle)
     if pdf.get("preamble"):
         puzzle["preamble"] = pdf["preamble"]
     if pdf.get("jigsaw"):

@@ -145,7 +145,7 @@ import { refreshAll } from "./open.js";
     const steps = ladderFor(e);
     const at = steps.findIndex((s) => s.key === t.rung);
     // The Pieces step not yet open: its card is where its formula is, as the
-    // question would carry it (renderHintPanel's formulaAsks), so its pieces
+    // question would carry it (panelView's formulaAsks), so its pieces
     // can be picked even when none of them has a question to ask.
     const fm = t.rung === "blocks" && at >= 0 && steps[at].formula && !isShown(e, "blocks") && !groupSolved(e)
       ? formulaHTML(e, steps[at].formula, true) : "";

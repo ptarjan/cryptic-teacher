@@ -120,6 +120,20 @@ def write(renamed, path=MAP):
                                          for k in sorted(held)) + "\n}\n", encoding="utf-8")
 
 
+def without_copies(paths, renamed=None):
+    """`paths`, puzzle files, less each held book pointed at a held newspaper puzzle: its file is kept, being
+    what the book printed (puzzle_write.retire_yielded_book), and the puzzle is the copy's, so it is listed, served
+    and counted there only. A row to a book corrects a position and says nothing of the puzzle held at the old one."""
+    import series as series_meta
+    renamed = read() if renamed is None else renamed
+    held = {path.stem for path in paths}
+
+    def is_book(pid):
+        return series_meta.is_book(series_meta.parse_id(pid)[0])
+    return [path for path in paths
+            if not ((to := renamed.get(path.stem)) in held and is_book(path.stem) and not is_book(to))]
+
+
 def current(renamed, live):
     """{old id: the live id its puzzle has now}. A chain a->b->c lands on c,
     stopping at the first live id, which is where the puzzle is (b may have

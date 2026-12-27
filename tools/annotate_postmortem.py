@@ -35,6 +35,7 @@ import os
 import pathlib
 import sys
 
+import transcripts
 from turn_cost import CLAUDE_DIR
 # The ceiling a turn is killed at. Only used to say "at the ceiling" rather than
 # "a lot", so a wrong value here costs a word, not a conclusion.
@@ -52,52 +53,11 @@ def find_transcript(session):
 
 
 def read_turns(path):
-    """One entry per API turn, keyed by the API's own message id.
-
-    The CLI writes one line per content block and stamps every one of them with
-    the whole turn's usage, so counting lines bills a turn once per block and
-    makes a turn that called a tool look like two turns, one of which did not.
-    """
-    turns = {}
-    order = []
-    first_ts = last_ts = None
-    with path.open(encoding="utf-8", errors="replace") as fh:
-        for line in fh:
-            try:
-                rec = json.loads(line)
-            except ValueError:
-                continue
-            ts = rec.get("timestamp")
-            if ts:
-                first_ts = first_ts or ts
-                last_ts = ts
-            if rec.get("type") != "assistant":
-                continue
-            msg = rec.get("message") or {}
-            mid = msg.get("id") or rec.get("uuid")
-            if mid not in turns:
-                usage = msg.get("usage") or {}
-                details = usage.get("output_tokens_details") or {}
-                turns[mid] = {
-                    "out": usage.get("output_tokens") or 0,
-                    "thinking": details.get("thinking_tokens") or 0,
-                    "stop": msg.get("stop_reason"),
-                    "tools": [],
-                    "text": "",
-                }
-                order.append(mid)
-            body = msg.get("content")
-            if not isinstance(body, list):
-                continue
-            for block in body:
-                if not isinstance(block, dict):
-                    continue
-                if block.get("type") == "tool_use":
-                    turns[mid]["tools"].append(
-                        (block.get("name") or "?", block.get("input") or {}))
-                elif block.get("type") == "text" and block.get("text", "").strip():
-                    turns[mid]["text"] = block["text"].strip()
-    return [turns[m] for m in order], first_ts, last_ts
+    """(one entry per API turn, the session's first and last timestamp)."""
+    held = transcripts.turns(path)
+    return [{"out": t.usage.get("output_tokens") or 0,
+             "thinking": (t.usage.get("output_tokens_details") or {}).get("thinking_tokens") or 0,
+             "stop": t.stop, "tools": t.tools, "text": t.text} for t in held.values()], held.started, held.ended
 
 
 def span(first_ts, last_ts):

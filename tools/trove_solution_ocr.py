@@ -84,6 +84,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageFilter
 import downloads
+import gitio
 import grid_ocr_cache
 import media_manifest
 import puzzle_paths
@@ -3285,14 +3286,10 @@ def filed_words():
         cached = {}
     fresh = sorted(blobs - cached.keys())
     if fresh:
-        out = subprocess.run(git + ["cat-file", "--batch"], input="\n".join(fresh).encode() + b"\n",
-                             capture_output=True, check=True).stdout
-        pos = 0
-        while pos < len(out):
-            nl = out.index(b"\n", pos)
-            sha, _, size = out[pos:nl].split()
-            cached[sha.decode()] = _filed_answers(out[nl + 1:nl + 1 + int(size)])
-            pos = nl + 2 + int(size)
+        for sha, body in zip(fresh, gitio.blobs(fresh, repo=CORPUS_ROOT), strict=True):
+            if body is None:
+                raise FileNotFoundError(f"git holds no blob {sha} of the committed puzzles")
+            cached[sha] = _filed_answers(body)
     if fresh or cached.keys() - blobs:
         cached = {b: cached[b] for b in blobs}
         with tempfile.NamedTemporaryFile("wb", dir=store.parent, delete=False) as f:
@@ -3383,14 +3380,10 @@ def filed_clues():
         cached = {}
     fresh = sorted(blobs - cached.keys())
     if fresh:
-        out = subprocess.run(git + ["cat-file", "--batch"], input="\n".join(fresh).encode() + b"\n",
-                             capture_output=True, check=True).stdout
-        pos = 0
-        while pos < len(out):
-            nl = out.index(b"\n", pos)
-            sha, _, size = out[pos:nl].split()
-            cached[sha.decode()] = _clue_tokens(out[nl + 1:nl + 1 + int(size)])
-            pos = nl + 2 + int(size)
+        for sha, body in zip(fresh, gitio.blobs(fresh, repo=CORPUS_ROOT), strict=True):
+            if body is None:
+                raise FileNotFoundError(f"git holds no blob {sha} of the committed puzzles")
+            cached[sha] = _clue_tokens(body)
     if fresh or cached.keys() - blobs:
         cached = {b: cached[b] for b in blobs}
         with tempfile.NamedTemporaryFile("wb", dir=store.parent, delete=False) as f:

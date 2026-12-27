@@ -3,36 +3,28 @@ import { S } from "./state.js";
 import { $ } from "./dom.js";
 import { esc } from "./text.js";
 import { annOf, entryKey, holderOf, tag } from "./entry.js";
-import { lastPiece, pieceOut, piecesToSell } from "./pieces.js";
 import { clueText } from "./marks.js";
-import { nuxFreeRung, spotlightDraw } from "./newcomer.js";
+import { spotlightDraw } from "./newcomer.js";
 import { voteRowHTML, voteTarget, wireVotes } from "./votes.js";
 import { paperHides } from "./paper.js";
 import { currentLight } from "./model.js";
 import { clueMarks } from "./clues.js";
 import { currentEntry } from "./select.js";
 import { focusHidden } from "./typing.js";
-import { canCheck, groupSolved, isEntrySolved, noHintsSolve } from "./check.js";
-import {
-  ANSWER_RUNG, formulaHTML, isShown, pickedStep, rulesOpen, rungAvailable, rungBase, selectedStep, shownRungs,
-  stepNumber, typeOnScreen
-} from "./steps.js";
+import { canCheck, isEntrySolved, noHintsSolve } from "./check.js";
+import { formulaHTML } from "./steps.js";
 import { ladderFor } from "./ladder.js";
 import { letterBtnHTML, letterOffered, letterTap } from "./ledger.js";
+import { dealRing, playRingFlip, ring, ringTileRects, tapRingTile, toggleRingWord, wheelHTML } from "./wheel.js";
+import { gradeChoice, pickableClueHTML, tokensOfClue } from "./ask.js";
 import {
-  dealRing, dealWheel, lettersTab, playRingFlip, ring, ringTileRects, tapRingTile, toggleRingWord, wheelDealt,
-  wheelHTML
-} from "./wheel.js";
-import { gradeChoice, guessAsk, pickableClueHTML, tokensOfClue } from "./ask.js";
-import {
-  carriedFor, carriedResultHTML, earnedRungs, finishGuess, guessHTML, hintStepHTML, paintPicked, patternHTML,
-  verdictHTML
+  carriedResultHTML, finishGuess, guessHTML, hintStepHTML, paintPicked, patternHTML, verdictHTML
 } from "./guess.js";
 import { setButtons, setHTML } from "./redraw.js";
 import {
-  arriveAt, chosenStep, currentAsk, drawHelpBar, foundIndicatorsHTML, helpTarget, indicatorGroup, indicatorsStep,
-  nextCardHTML, showMeTap, staleAsk, standingQuestion, STEP_NAMES, stepName, tellSlotHTML
+  currentAsk, drawHelpBar, foundIndicatorsHTML, helpTarget, nextCardHTML, showMeTap, stepName, tellSlotHTML
 } from "./help.js";
+import { panelView, settleAsk } from "./panelview.js";
 
   // The marks the clue line was last drawn with — see the entrance animation in
   // renderHintPanel.
@@ -66,42 +58,13 @@ import {
     return ` <span class="badge auto blog" title="We haven't explained this clue ourselves yet. These hints are ${what}. Our own full hint replaces them once we write it.">hints via ${name} · ours to come</span>`;
   }
 
-  export function renderHintPanel() {
-    const e = currentEntry();
-    const panel = $("hint-panel");
-    if (!e) {
-      S.arrivedAt = null;
-      // A square only an unclued light covers has no clue to hint at, but it
-      // still has the escape hatch.
-      const light = currentLight();
-      if (!light) { panel.classList.add("hidden"); return; }
-      panel.classList.remove("hidden");
-      S.guessing = null;
-      ["hint-pattern", "hint-meter", "hint-body", "hint-vote"].forEach((id) => setHTML($(id), ""));
-      setHTML($("hint-clue"), `<span class="entry-tag">Unclued</span>`);
-      setButtons($("hint-track"), []);
-      setButtons($("hint-next"), []);
-      const open = canCheck() && !paperHides() && light.some((c) => c.letter !== c.sol);
-      if (setHTML($("hint-escape"), open ? letterBtnHTML(null) : "") && open) {
-        $("hx-letter").onclick = letterTap;
-      }
-      if (open) $("hx-letter").hidden = !letterOffered(null);
-      return;
-    }
-    panel.classList.remove("hidden");
+  // renderHintPanel works in three parts, in this order: settleAsk and panelView (panelview.js) say what the panel shows
+  // and touch no page; drawPanel writes it; bindPanel gives the new markup its handlers.
 
-    const holder = holderOf(e);
-    const ann = annOf(e);
-    const key = entryKey(e);
-    const level = shownRungs(e).filter((r) => r !== ANSWER_RUNG).length;
+  // ---------- its HTML ----------
 
-    const solved = isEntrySolved(e);
-    // The ladder is free, and asks nothing, only once the whole clue is in:
-    // every leg of a linked one (groupSolved), the same test rungCosts prices
-    // its steps by. One leg filled by its crossers leaves the steps paid, so
-    // they keep their questions and their help button; free tabs there would
-    // be taps that rungCosts still charges for, and nothing would open.
-    const finished = groupSolved(e);
+  // What stands above the clue's words: its number, and the nod once it is solved.
+  function clueHeadHTML(e, holder) {
     // The nod lands beside the clue as well as on the grid. celebrateSolve tints
     // the cells for 450ms, which is a thing you miss entirely if you were reading
     // the clue while you typed the last letter into it.
@@ -111,59 +74,22 @@ import {
     // same glyph and the same two tiers the clue list uses, so one mark means
     // one thing wherever it is drawn.
     let clueLine = S.jigsaw ? "" : `<span class="entry-tag">${e.offGrid ? "Off the grid" : tag(e)}</span>`;
-    if (solved) {
+    if (isEntrySolved(e)) {
       const clean = noHintsSolve(e);
       clueLine += `<span class="clue-done${clean ? " clean" : ""}" title="${
         clean ? "Solved with no hints at all" : "Solved"}">${clean ? "★" : "✓"}</span>`;
     }
     if (holder !== e && !S.jigsaw) clueLine += `<span class="muted">(one answer whose letters are divided between ${tag(e)} and ${tag(holder)}; its clue is printed at ${tag(holder)} and shown here) </span>`;
-    // The strip shows the grid's letters in the clue's squares: in a jigsaw,
-    // where the answer goes.
-    setHTML($("hint-pattern"), S.jigsaw || e.offGrid ? "" : patternHTML(e));
-    // On paper the panel is the clue and its letters, and nothing that could
-    // say whether they are right: no meter, no ladder, no reveal, no vote.
-    if (paperHides()) {
-      S.guessing = null;
-      S.arrivedAt = key;
-      setHTML($("hint-clue"), clueLine + pickableClueHTML(holder, null, [], null));
-      ["hint-meter", "hint-body", "hint-escape", "hint-vote"].forEach((id) => setHTML($(id), ""));
-      setButtons($("hint-track"), []);
-      setButtons($("hint-next"), []);
-      return;
-    }
+    return clueLine;
+  }
 
-    // A report is about the clue it was started on, and moving on abandons it —
-    // the same rule the guess follows, for the same reason.
-    if (S.report && S.report.key !== key) S.report = null;
-    // The meter sentence is gone: the track shows which steps are open and
-    // worked out, and the score bar carries the hint count. What was a hint
-    // in this clue's own words (a revealed letter, a charged step) is summed
-    // there, so the panel does not say it a second time.
-    const trackSpec = [];
-
-    const body = $("hint-body");
-    const next = $("hint-next");
-    let bodyHTML = "", pendingHTML = "", pendingFront = false;
-    let ask = null, tapping = false, chosen = null;
-    // Whether Reveal answer is on offer: decided below, drawn in the help bar.
-    let offerFill = false;
-
-    if (!ann) {
-      S.arrivedAt = key;
-      // Two different silences, and telling them apart is the whole point.
-      // "Not annotated yet" promises a ladder that is coming; a clue the paper
-      // printed blank has no ladder ever, because there is no clue. Say which,
-      // or the reader hunts the grid for wordplay that was never printed.
-      // clue.missing is written by the fetchers off has_words — see fetch_puzzle.
-      // A blank clue printed on purpose still yields its answer, and saying
-      // only "the space came through empty" leaves the reader staring at an
-      // answer with no reason for it. clue.missingNote is where a person writes
-      // that reason; the annotation queue cannot, having no words to read.
-      bodyHTML = e.clue.redacted
+  // A clue with no hints of ours: why.
+  function silenceHTML(e, silence) {
+    return silence === "redacted"
         ? `<div class="hint-step"><p class="muted">This clue is redacted by the puzzle’s own device
         (see the preamble), so there is no wordplay to explain.
         ${canCheck() ? "You can reveal the answer below." : ""}</p></div>`
-        : e.clue.missing
+        : silence === "missing"
         ? `<div class="hint-step"><p class="muted">The paper printed this clue blank —
         the space was empty in every copy, not just yours. ${e.clue.missingNote
           ? esc(e.clue.missingNote)
@@ -172,244 +98,49 @@ import {
         : `<div class="hint-step"><p class="muted">This clue hasn’t been explained yet
         (<span class="badge auto">answers only</span>), so it has no hints.
         You can still check your letters${canCheck() ? " and reveal the answer below" : ""}.</p></div>`;
-      offerFill = canCheck() && !solved;
-    } else {
-      // Revealed rungs always read in ladder order and keep their ladder
-      // number, whatever order they were asked for in. The numbering is the
-      // teaching sequence, not a click log — a solver who took 4 before 2 has
-      // still met them as steps 2 and 4, and gaps in the numbers show what
-      // they skipped.
-      const steps = ladderFor(e);
-      // A guess belongs to the clue it was asked about. Moving on abandons it —
-      // carrying it would mean checking an answer against a different question.
-      if (S.guessing && S.guessing.key !== key) S.guessing = null;
-      if (S.lastGuess && S.lastGuess.key !== key) S.lastGuess = null;
-      arriveAt(e);
-      // The wheel and a question never share the clue's words. Every piece Pieces sells out
-      // and the whole answer an anagram: the wheel opens holding the fodder,
-      // once per clue, and the question or chosen step gives way. Otherwise a
-      // question (a step, a formula chip, the next question once the dealt
-      // wheel is finished) or a step chosen on the track while the wheel is
-      // open puts the wheel away, since that step's card carries the help
-      // button and the wheel would hide it; the Letters tab bringing the
-      // wheel to the front puts both away (lettersTap).
-      if (!solved && isShown(e, "blocks") && !piecesToSell(e) && !wheelDealt.has(key) && dealWheel(e, ann)) {
-        S.guessing = null;
-        S.helpOn = null;
-      } else if (S.wheelOn === key && ((S.guessing && S.guessing.key === key) || chosenStep(e))) S.wheelOn = null;
-      // Computed before the rungs are drawn, not after them: an earlier rung's
-      // verdict has to know whether the clue line above is currently a set of
-      // buttons, and that is only knowable from the question being asked now.
-      ask = S.guessing ? guessAsk(e, S.guessing.rung, S.guessing.step) : null;
-      if (S.guessing && (!ask || staleAsk(e))) { S.guessing = null; ask = null; }
-      const due = !finished && standingQuestion(e);
-      if (due) {
-        S.guessing = { key, rung: due.rung, step: due.step, picked: [] };
-        ask = guessAsk(e, due.rung, due.step);
-      }
-      // One panel at a time, like tabs. A question or the wheel on the table
-      // is the front panel until a step's tab is picked; with nothing pending
-      // the front panel is the picked step's note, else the last one opened.
-      chosen = !finished && !ask ? chosenStep(e) : null;
-      pendingFront = !finished && !!(ask || (S.wheelOn === key && lettersTab(e, ann)) || chosen) && !pickedStep(e);
-      tapping = !!(ask && !ask.choices && S.guessing && holder === e && pendingFront);
-      // The blocks rung as much of it as has been handed over. A solved clue
-      // gets the lot: its score is settled, and the rest of the ladder is free
-      // from that moment, so there is nothing left for the pacing to protect.
-      // Before the Pieces step is open, the card that leads to it carries the
-      // formula itself, its blank chips the pieces to pick (one copy: the type
-      // step's picture gives way to it). Whatever that card is: the question,
-      // or, when no piece has a question to ask (the lone piece is all the
-      // clue has left, so pointing at it is no question), the step's "Show
-      // me" card. The pieces are there to pick either way.
-      const frontRung = finished ? null : ask ? S.guessing.rung : (helpTarget(e) || {}).rung;
-      const formulaAsks = frontRung === "blocks" && !isShown(e, "blocks");
-      const paced = (s) => {
-        // Each fact once: with the blocks listed above, the walkthrough keeps only
-        // how they join, after the pieces Pieces has not shown (the one held
-        // back for the Solution, and any not bought), so every piece is told
-        // somewhere and none twice.
-        if (s.key === "walkthrough" && s.afterBlocks && isShown(e, "blocks")) {
-          const bs = steps.find((x) => x.key === "blocks");
-          const rest = finished || !bs || !bs.pieces ? [] : bs.pieces.filter((_, k) => !pieceOut(e, k));
-          const head = rest.length === 1 ? "Last piece" : "Pieces not shown yet";
-          return { ...s, html: (s.source || "") + (rest.length ? `<div class="wt-pieces"><b class="wt-part">${head}</b><ul>${rest.join("")}</ul></div>` : "")
-            + s.afterBlocks };
-        }
-        if (s.key === "type" && s.formula) {
-          // After the rung's own line and its rule chip, not inside them.
-          // Once the blocks rung is open it draws the same formula, as taps.
-          return isShown(e, "blocks") || formulaAsks
-            ? { ...s, formula: undefined, after: "" }
-            : { ...s, after: formulaHTML(e, s.formula, false) };
-        }
-        if (s.key !== "blocks" || !s.pieces) return s;
-        const formula = s.formula ? formulaHTML(e, s.formula, true) : "";
-        // The pieces that are out, in clue order, however they came out: the
-        // count reaching them, or a chip in the formula taking them early.
-        const out = s.pieces.filter((_, k) => finished || pieceOut(e, k));
-        // The piece held back is the Solution's: a line says so, in its place.
-        const held = finished ? -1 : lastPiece(e);
-        if (held >= 0) out.push(`<li class="muted last-piece">Last piece: that's the Solution.</li>`);
-        // The type rung already named and explained the mechanism when it is open.
-        const lead = isShown(e, "type") && !s.leadAlways ? s.source || "" : s.lead;
-        return { ...s, html: lead + `<ul>${out.join("")}</ul>`,
-                 after: formula };
-      };
-      steps.forEach((step) => {
-        if (!isShown(e, step.key)) return;
-        // The indicators open so far are one panel, drawn at the first of them.
-        let s = step, keys = [step.key];
-        if (rungBase(step.key) === "indicators") {
-          s = indicatorsStep(e, steps);
-          if (s.key !== step.key) return;
-          keys = indicatorGroup(e, steps).shown.map((x) => x.key);
-        }
-        // The verdict reads above the rung it judged: you find out whether you
-        // were right, and then you are told, in that order. It keeps the marked
-        // clue with it, so what you pointed at and what was actually there can
-        // be read side by side against the explanation, for as long as you like.
-        let chunk = "";
-        const verdict = S.lastGuess && keys.includes(S.lastGuess.rung) ? verdictHTML(S.lastGuess, tapping) : "";
-        const fold = { hidden: pendingFront || !keys.includes(selectedStep(e)), verdict };
-        chunk += hintStepHTML(paced(s), stepNumber(steps, s.key), keys.every((k) => earnedRungs(e).indexOf(k) >= 0),
-          rulesOpen.has(entryKey(e) + "|" + s.key), fold);
-        // The verdict travels with the rung it judged, so the anchor goes round
-        // both: you were told whether you were right, and then told why.
-        bodyHTML += keys.includes(S.hintFocus) ? `<div id="hint-focus">${chunk}</div>` : chunk;
-      });
-      // A rung that has been asked for but not yet handed over: the solver is
-      // being asked to point at the words first. It goes last in the body, under
-      // everything they have already bought, because that is where the next
-      // thing to do has always been.
-      if (ask) {
-        const at = steps.map((s) => s.key).indexOf(S.guessing.rung);
-        const fm = formulaAsks && steps[at].formula ? formulaHTML(e, steps[at].formula, true) : "";
-        // How the last lock-in went heads the next question, whose panel is
-        // now the one in front (carriedResultHTML).
-        const carried = carriedFor(e, S.lastGuess, S.guessing) ? carriedResultHTML(S.lastGuess,
-          S.lastGuess.rung === "blocks" ? "That piece" : stepName(S.lastGuess.rung)) : "";
-        const q = carried + guessHTML(ask, stepNumber(steps, S.guessing.rung), steps[at].label, holder === e, fm,
-          tellSlotHTML(e, helpTarget(e)), foundIndicatorsHTML(e, steps, S.guessing.rung));
-        pendingHTML += S.hintFocus === "guess" ? `<div id="hint-focus">${q}</div>` : q;
-      }
+  }
 
-
-
-      // Every unlocked rung is offered at once, not just the next one: wanting
-      // the indicators shouldn't mean being handed the definition on the way,
-      // since working out where the definition sits is most of the skill. The
-      // recommended one still leads and still says "hint N", so the taught path
-      // costs one obvious click and a sideways move costs one deliberate one.
-      // Rungs from a later tier are shown but disabled rather than hidden — the
-      // ladder has a shape and the solver should be able to see it coming.
-      // A question on the table does not close the row. The rungs are not a
-      // quiz, they are a ladder you are standing on, and a solver who wants a
-      // different step is not cheating their way past this one — they have
-      // decided this is not the question they needed. Taking another rung
-      // abandons the guess and charges for the rung, which is what it would have
-      // cost anyway; the abandoned question was never answered, so nothing is
-      // earned by walking away from it.
-      const togo = steps.map((s, i) => ({ s, n: i + 1 })).filter(({ s }) => !isShown(e, s.key));
-      const open = togo.filter(({ s }) => rungAvailable(e, steps, s.key));
-      // The rest of the Pieces step is not a button: the blank chips in its
-      // formula are, and "Show me" fills the current one (helpTarget).
-      const left = !finished && isShown(e, "blocks") ? piecesToSell(e) : 0;
-      // The track: every step this clue has, in step order. Open steps are
-      // filled (starred when the solver worked them out), available ones are
-      // outlined, later tiers are dim. The current step, the one "Show me"
-      // acts on, wears the heavier outline. A step button only chooses: it
-      // never spends, so it never arms (see setButtons).
-      const trackNames = STEP_NAMES;
-      const target = helpTarget(e);
-      const hue = { indicators: "ind", definition: "def", type: "typ", blocks: "blk", walkthrough: "sol" };
-      // The step in front, as helpTarget picks it: a Clue type step the others
-      // have made free (typeOnScreen) is a free tab, never the lead.
-      const leadStep = open.find(({ s }) => !(s.key === "type" && typeOnScreen(e)));
-      const lead = leadStep ? leadStep.s.key : null;
-      // The Letters tab sits after Clue type, ahead of Pieces and Solution
-      // (or last, on a clue with neither). Selected while the wheel is the
-      // front panel. Not a step: it opens nothing and costs nothing, so it is
-      // never "avail", "open" or "locked".
-      const lettersSel = pendingFront && !ask && !chosen && S.wheelOn === key;
-      let letters = lettersTab(e, ann) ? { wheel: true, tab: true, sel: lettersSel,
-        label: "Letters: shuffle the clue's letters on a wheel, free",
-        cls: "step letters ltr" + (lettersSel ? " sel" : ""),
-        title: "Free: shuffle the letters on a wheel", text: "Letters" } : null;
-      // Every indicator unit is one chip (indicatorGroup): it stands for the
-      // unit asked or chosen, else the first still shut, until all are open,
-      // and then for the panel that lists them.
-      const same = (a, b) => a === b || (!!a && !!b && rungBase(a) === "indicators" && rungBase(b) === "indicators");
-      const inds = indicatorGroup(e, steps);
-      steps.forEach((step) => {
-        let s = step, more = "";
-        if (rungBase(step.key) === "indicators") {
-          if (step.key !== inds.units[0].key) return;
-          const busy = [ask && S.guessing.rung, chosen && chosen.key, target && target.rung]
-            .find((r) => same(r, "indicators") && !isShown(e, r));
-          s = inds.left.find((x) => x.key === busy) || inds.left[0] || inds.shown[0];
-          // Some open and some left: the chip says more remain, never how many.
-          if (inds.shown.length && inds.left.length) more = " more";
-        }
-        if (letters && (s.key === "blocks" || s.key === "walkthrough")) { trackSpec.push(letters); letters = null; }
-        const name = (trackNames[rungBase(s.key)] || s.label) + (more ? " +" : "");
-        const tint = (hue[rungBase(s.key)] ? " " + hue[rungBase(s.key)] : "") + more;
-        // The accessible name is the rung's own, the same for every clue: only
-        // the visible "+" says more remain, and only once one is bought.
-        const label = s.label;
-        // Open, however it opened (worked out or paid for): the same tick.
-        if (isShown(e, s.key)) {
-          const worked = earnedRungs(e).indexOf(s.key) >= 0;
-          const tab = true, sel = !pendingFront && s.key === selectedStep(e);
-          trackSpec.push({ note: s.key, tab, sel, label: s.label, cls: "step open" + (worked ? " worked" : "") + (sel ? " sel" : "") + tint,
-            text: "\u2713 " + name,
-            title: worked ? "Worked out: tap to see its note" : "Open: tap to see its note" });
-          return;
-        }
-        // Solved: every step left is a free tab, the same as the open ones
-        // beside it. Tapping it opens the step and shows it (openStep: a
-        // solved clue's count is frozen, so nothing arms and nothing is asked).
-        if (finished) {
-          trackSpec.push({ rung: s.key, label, tab: true, sel: false,
-            cls: "step avail" + tint, text: name, title: "Free now: tap to see this step" });
-          return;
-        }
-        if (open.some((o) => o.s.key === s.key)) {
-          trackSpec.push({ rung: s.key, label, tab: true,
-            sel: pendingFront && (ask ? S.guessing.rung === s.key : !!chosen && chosen.key === s.key),
-            cls: "step avail" + tint + (same(s.key, lead) && !left ? " lead" : "")
-              + (target && same(target.rung, s.key) ? " cur" + (pendingFront && (ask ? S.guessing.rung === s.key : chosen && chosen.key === s.key) ? " sel" : "") : "")
-              + (same(s.key, lead) && !left && nuxFreeRung(e, s.key, finished) ? " rung-point" : ""),
-            text: name });
-          return;
-        }
-        trackSpec.push({ label, cls: "step locked" + tint, disabled: true, text: "– " + name,
-          title: "Open the hints above first — this one would give them away" });
-      });
-      if (letters) trackSpec.push(letters);
-      // Offered once the building blocks are up, not only once the whole ladder
-      // is: the blocks spell the answer out piece by piece, so a solver who has
-      // just assembled it is being made to copy their own work into the grid
-      // square by square. Still offered last, under the rungs,
-      // because it is the way out of the clue rather than a step in it.
-      if (!S.guessing && canCheck() && !solved && (!togo.length || isShown(e, "blocks"))) offerFill = true;
+  // An open step with as much of it as has been handed over (paceOf).
+  function pacedStep(e, s, pace) {
+    if (!pace) return s;
+    if (pace.rest) {
+      const head = pace.rest.length === 1 ? "Last piece" : "Pieces not shown yet";
+      return { ...s, html: (s.source || "") + (pace.rest.length ? `<div class="wt-pieces"><b class="wt-part">${head}</b><ul>${pace.rest.join("")}</ul></div>` : "")
+        + s.afterBlocks };
     }
-    // The wheel is the Letters tab's panel and sits where the question would,
-    // under whatever the ladder has shown: while it is open there is no
-    // question (see arriveAt above).
-    const wheelOpen = S.wheelOn === key && lettersTab(e, ann);
-    if (wheelOpen) pendingHTML += wheelHTML(e, ann);
-    else if (chosen && !ask) {
-      // A step chosen on the track that has no question to ask: its panel is
-      // its card, with the help button in it, since there is no note to read yet.
-      const card = nextCardHTML(e, helpTarget(e), true);
-      pendingHTML += S.hintFocus === "guess" ? `<div id="hint-focus">${card}</div>` : card;
+    // After the rung's own line and its rule chip, not inside them.
+    if (s.key === "type") return { ...s, formula: undefined, after: pace.picture ? formulaHTML(e, s.formula, false) : "" };
+    const held = pace.held ? `<li class="muted last-piece">Last piece: that's the Solution.</li>` : "";
+    return { ...s, html: (pace.mechanism ? s.lead : s.source || "") + `<ul>${pace.out.join("")}${held}</ul>`,
+             after: s.formula ? formulaHTML(e, s.formula, true) : "" };
+  }
+  // What a tap brings into view (S.hintFocus) stands in #hint-focus.
+  const focused = (on, html) => (on ? `<div id="hint-focus">${html}</div>` : html);
+
+  function panelBodyHTML(e, view) {
+    if (view.silence) return silenceHTML(e, view.silence);
+    const { steps, ask, question: q, card, pendingFront } = view;
+    let bodyHTML = view.notes.map((n) => focused(n.focus, hintStepHTML(pacedStep(e, n.step, n.pace), n.number, n.won, n.rules,
+      { hidden: n.hidden, verdict: n.verdict ? verdictHTML(S.lastGuess, view.tapping) : "" }))).join("");
+    let pendingHTML = "";
+    if (q) {
+      const carried = q.carried ? carriedResultHTML(S.lastGuess,
+        S.lastGuess.rung === "blocks" ? "That piece" : stepName(S.lastGuess.rung)) : "";
+      pendingHTML += focused(S.hintFocus === "guess", carried + guessHTML(ask, q.number, q.label, q.inClue,
+        q.formula ? formulaHTML(e, q.formula, true) : "", tellSlotHTML(e, helpTarget(e)), foundIndicatorsHTML(e, steps, q.rung)));
     }
+    if (view.wheel) pendingHTML += wheelHTML(e, annOf(e));
+    else if (card && card.front) pendingHTML += focused(S.hintFocus === "guess", nextCardHTML(e, card.target, true));
     if (pendingHTML) bodyHTML += `<div class="hint-pending" role="tabpanel"${pendingFront ? "" : " hidden"}>${pendingHTML}</div>`;
-    // No question and no chosen step: the current step still has its button,
-    // in a card of its own under the notes (the only place it is drawn).
-    const tellT = ann && !finished && !ask && !chosen ? helpTarget(e) : null;
-    if (tellT) bodyHTML += nextCardHTML(e, tellT, false);
+    if (card && !card.front) bodyHTML += nextCardHTML(e, card.target, false);
+    return bodyHTML;
+  }
+
+  // Writes the panel, and says whether any of the markup with controls in it is new, so bindPanel has work to do.
+  function drawPanel(e, view) {
+    const ann = annOf(e), holder = holderOf(e), { key, solved, tapping, offerFill } = view;
+    // Built before the clue's words: drawing the wheel is what puts this clue's ring on the table, and the words light by it.
+    const bodyHTML = panelBodyHTML(e, view);
     // Written last, because whether its words are targets is decided by whether a
     // question ended up being asked. A linked clue is the exception and keeps the
     // second copy: the words being asked about are this entry's own clue, and the
@@ -419,9 +150,9 @@ import {
     // ending never changes this element's own box, only the colour of the
     // border round each word. The words feed the wheel only while its tab is
     // the one in front: behind a note they would add letters out of sight.
-    clueLine += tapping
-      ? pickableClueHTML(e, ask, S.guessing.picked, S.guessing.rung)
-      : pickableClueHTML(holder, null, [], null, wheelOpen && pendingFront && holder === e ? (ring.words || {}) : null);
+    const clueLine = clueHeadHTML(e, holder) + (tapping
+      ? pickableClueHTML(e, view.ask, S.guessing.picked, S.guessing.rung)
+      : pickableClueHTML(holder, null, [], null, view.wheel && view.pendingFront && holder === e ? (ring.words || {}) : null));
     // The marks fade in, which is an arrival: it must play when a mark arrives
     // and at no other time. Picking words rewrites the clue too — the picked
     // word's class is in the markup — so every <mark> comes back as a new element
@@ -446,11 +177,15 @@ import {
     // same chip markup, so it cannot tell picking apart from reading.
     $("hint-clue").classList.toggle("picking", tapping);
 
+    // The meter sentence is gone: the track shows which steps are open and
+    // worked out, and the score bar carries the hint count. What was a hint
+    // in this clue's own words (a revealed letter, a charged step) is summed
+    // there, so the panel does not say it a second time.
     setHTML($("hint-meter"), ann && ann.fromBlog ? blogHintsBadge(ann) : "");
-    setButtons($("hint-track"), trackSpec);
+    setButtons($("hint-track"), view.track);
 
-    const bodyWrote = setHTML(body, bodyHTML);
-    setButtons(next, []);
+    const bodyWrote = setHTML($("hint-body"), bodyHTML);
+    setButtons($("hint-next"), []);
 
     // And once the answer is out, what did you make of it? Its own slot at the
     // foot of the panel, not the end of #hint-body: appended to the body it would
@@ -463,11 +198,23 @@ import {
 
     drawHelpBar(e, { key, ann, solved, offerFill });
 
-    if (!bodyWrote && !clueWrote && !voteWrote) return;
+    return bodyWrote || clueWrote || voteWrote;
+  }
 
+  // ---------- its controls ----------
+
+  function bindPanel(ask) {
     // The help button is in the body (the question or a step's card), so it is
     // bound with the body's other controls: a rewrite replaced it.
     if ($("guess-tell")) $("guess-tell").onclick = showMeTap;
+    bindQuestion(ask);
+    const panel = $("hint-panel");
+    wireVotes(panel, renderHintPanel);
+    bindRing(panel);
+  }
+
+  // The question's own controls: its choices, or the words of the clue.
+  function bindQuestion(ask) {
     if (ask && ask.choices) {
       ask.choices.forEach((c, i) => {
         $("gc-" + i).onclick = () => {
@@ -514,19 +261,20 @@ import {
         }
       });
     }
-    wireVotes(panel, renderHintPanel);
+  }
 
-    // The anagram ring. Both handlers only ever touch `ring`, so a redraw is
-    // the whole update — the tiles are where the letters are, not what they are.
-    //
-    // A TILE MUST NOT TAKE FOCUS. #ana-kbd's blur handler redraws the ring (so
-    // the focus outline goes away), and a tap that steals focus therefore
-    // destroys the very button it is a tap on before the click can be
-    // dispatched: the keyboard would drop and the letter would never be
-    // crossed off. Refusing the default
-    // mousedown — the synthesised one iOS sends before click — is what keeps
-    // the focus, and the tile, where they were. Shuffle needs it for the same
-    // reason.
+  // The anagram ring. Both handlers only ever touch `ring`, so a redraw is
+  // the whole update — the tiles are where the letters are, not what they are.
+  //
+  // A TILE MUST NOT TAKE FOCUS. #ana-kbd's blur handler redraws the ring (so
+  // the focus outline goes away), and a tap that steals focus therefore
+  // destroys the very button it is a tap on before the click can be
+  // dispatched: the keyboard would drop and the letter would never be
+  // crossed off. Refusing the default
+  // mousedown — the synthesised one iOS sends before click — is what keeps
+  // the focus, and the tile, where they were. Shuffle needs it for the same
+  // reason.
+  function bindRing(panel) {
     const keepFocus = (ev) => ev.preventDefault();
     panel.querySelectorAll("button.ana-tile").forEach((b) => {
       b.onmousedown = keepFocus;
@@ -584,4 +332,54 @@ import {
       if (ak) focusHidden(ak);
       renderHintPanel();
     };
+  }
+
+  // A square only an unclued light covers has no clue to hint at, but it
+  // still has the escape hatch.
+  function renderUnclued(panel) {
+    S.arrivedAt = null;
+    const light = currentLight();
+    if (!light) { panel.classList.add("hidden"); return; }
+    panel.classList.remove("hidden");
+    S.guessing = null;
+    ["hint-pattern", "hint-meter", "hint-body", "hint-vote"].forEach((id) => setHTML($(id), ""));
+    setHTML($("hint-clue"), `<span class="entry-tag">Unclued</span>`);
+    setButtons($("hint-track"), []);
+    setButtons($("hint-next"), []);
+    const open = canCheck() && !paperHides() && light.some((c) => c.letter !== c.sol);
+    if (setHTML($("hint-escape"), open ? letterBtnHTML(null) : "") && open) {
+      $("hx-letter").onclick = letterTap;
+    }
+    if (open) $("hx-letter").hidden = !letterOffered(null);
+  }
+
+  // On paper the panel is the clue and its letters, and nothing that could
+  // say whether they are right: no meter, no ladder, no reveal, no vote.
+  function renderOnPaper(e, holder) {
+    S.guessing = null;
+    S.arrivedAt = entryKey(e);
+    setHTML($("hint-clue"), clueHeadHTML(e, holder) + pickableClueHTML(holder, null, [], null));
+    ["hint-meter", "hint-body", "hint-escape", "hint-vote"].forEach((id) => setHTML($(id), ""));
+    setButtons($("hint-track"), []);
+    setButtons($("hint-next"), []);
+  }
+
+  export function renderHintPanel() {
+    const e = currentEntry();
+    const panel = $("hint-panel");
+    if (!e) { renderUnclued(panel); return; }
+    panel.classList.remove("hidden");
+
+    // The strip shows the grid's letters in the clue's squares: in a jigsaw,
+    // where the answer goes.
+    setHTML($("hint-pattern"), S.jigsaw || e.offGrid ? "" : patternHTML(e));
+    if (paperHides()) { renderOnPaper(e, holderOf(e)); return; }
+
+    // A report is about the clue it was started on, and moving on abandons it —
+    // the same rule the guess follows, for the same reason.
+    if (S.report && S.report.key !== entryKey(e)) S.report = null;
+    // The ladder is read before the question is settled: a clue-type question about to be put away keeps its step in
+    // this drawing (ladderFor).
+    const steps = ladderFor(e), ask = settleAsk(e, annOf(e));
+    if (drawPanel(e, panelView(e, steps, ask))) bindPanel(ask);
   }

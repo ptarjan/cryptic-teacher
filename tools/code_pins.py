@@ -70,4 +70,9 @@ STANDS = {
     # so no scanned page's reading or join changes.
     "18a045961337d3da": "9dad4add12b3b5f8",  # the readKey: laptop_ocr.read_key, warm_first
     "087073f176730369": "e2ad59202a88d6be",  # file_gale_listener's join_key
+    # source_rows.PRINTED_COUNT_WRONG is read from tools/data/printed_count_wrong.json: the same 111 rows, and the one
+    # definition either key covers that differs from the commit before, whose own keys these stand as. A new row is
+    # data, and moves neither key.
+    "a95f2b47a9f6a167": "132d4b468e791f00",  # the readKey: laptop_ocr.read_key, warm_first
+    "ce694d047ba74fc1": "ac7fc36fe1f865ad",  # file_gale_listener's join_key
 }

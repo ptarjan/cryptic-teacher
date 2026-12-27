@@ -17,7 +17,8 @@ behind puzzle_router.php, which redirects to the Guardian's own copy:
     The page also prints the previous puzzle's solution grid (smaller) and its
     notes, which are left out.
 
-The grid's numbering must match the cell numbers printed in it and the clue
+The grid's numbering must match the cell numbers printed in it (but for a cell
+source_rows.DIAGRAM_NUMBER_WRONG records as the paper's misprint) and the clue
 list light for light, and each enumeration must count its light, or the
 puzzle is not filed. The answers are fifteensquared's (tools/azed_puzzles.py
 caches its posts): the parsed record's numbered answers, else the answer the
@@ -70,7 +71,7 @@ from groups import entry_id
 from normalise_linked_enumerations import resolve_groups
 from puzzle_io import read_puzzle_file
 from puzzle_write import write_puzzle_file
-from source_rows import printed_count_wrong
+from source_rows import CLUE_NUMBER_WRONG, mended_numbers, printed_count_wrong
 from unit_more import backlog_left
 
 
@@ -770,12 +771,20 @@ def split_numbers(printed, starts):
     return out
 
 
+#: "34 In re Kelly ... (7) 1 Del Boy's first ... (5)": two whole clues on a line, the second the list's first.
+LEVEL_CLUES = re.compile(r"^(\d{2}\s.*?\(\d[^()]*\))\s+(1\s+\S.*)$")
+
+
 def sections(lines):
     """{"across": [line...], "down": [...]}: each heading's lines, read on
     through the columns until the next heading. The previous puzzle's notes
     print "Across 1, ..." on one line, which is no heading."""
     out, way = {"across": [], "down": []}, None
     for _c, _y, t in lines:
+        # The last across clue set level with the first down one reads after "DOWN", on its line (2110).
+        if way == "down" and not out[way] and (m := LEVEL_CLUES.match(t)):
+            out["across"].append(m.group(1))
+            t = m.group(2)
         if clue_text.exact_heading(t):
             way = clue_text.exact_heading(t).lower()
             continue
@@ -793,6 +802,7 @@ CLUE_START = re.compile(r"^(?:(\*)\s*)?(\d{1,2})(?![\d,.;])\s*(?![\d,;])(\S.*)$"
 #: "centrepiece(10,3words". Stays here: it needs the count the page's readers voted.
 GLUED_COUNT = re.compile(r"\s*\((\d+),\s*(\d)\s*words?\)?\s*$")
 ENUM_END = re.compile(r"\(([^()]*\d[^()]*)\)\s*$")
+OPEN_COUNT = re.compile(r"\(\d{1,2},$")
 #: A PDF text layer is exact, so "6)" is a lost "(" ; a scan's "12)" may be 12 or 2, which clue_text.mend_count refuses.
 LOST_BRACKET = re.compile(r"\s(\d{1,2}(?:[,\-]\s?\d{1,2})*(?:,\s*(?:\d|two|three)\s+words)?)\)\s*$")
 #: A clue that opens with a figure ("18 50% of academic institutions ..."): CLUE_START
@@ -834,7 +844,8 @@ def clue_list(lines, wanted):
             # The section's first line, its "1" set as a capital I (2119).
             if not i and expect[:1] == [1] and line.startswith("I "):
                 line = "1" + line[1:]
-            m = opened(line)
+            # A count broken after its comma ("(12," / "2 words)", 2317) goes on: its "2" opens no clue.
+            m = None if current and OPEN_COUNT.search(out[current]) else opened(line)
             if m and expect and m[0] == expect[0]:
                 current = (expect.pop(0), way)
                 out[current] = m[1]
@@ -854,6 +865,37 @@ def clue_list(lines, wanted):
             for key, text in clue_sequence(lines.get(way, []), way, sorted(n for n, d in wanted if d == way)).items():
                 out.setdefault(key, text)
     return {k: re.sub(r"\s+", " ", v).replace(" ,", ",").strip() for k, v in out.items()}
+
+
+#: The words a clue left out of the copy carries until assemble() files it as missing.
+LEFT_OUT = "The copy prints no clue here"
+
+
+def renumbered(pid, lines, lights):
+    """(`lines` with the clues of `pid`'s CLUE_NUMBER_WRONG rows numbered as their lights are, and the clues the copy
+    leaves out put in their place; the lights filed with no words). None, () when a row is not of this copy: its
+    light is not in the grid, or its line is not printed exactly once."""
+    rows = {eid: row for (row_pid, eid), row in CLUE_NUMBER_WRONG.items() if row_pid == pid}
+    if not rows:
+        return lines, ()
+    out, wordless = {way: list(ls) for way, ls in lines.items()}, []
+    for eid, (was, belongs, _why) in rows.items():
+        n, way = eid.split("-")
+        light = (int(n), way)
+        if light not in lights or was is not None and lines.get(way, []).count(was) != 1:
+            return None, ()
+        if was is not None:
+            out[way][lines[way].index(was)] = belongs
+        elif belongs is None:
+            wordless.append(light)
+    for eid, (was, belongs, _why) in rows.items():
+        n, way = eid.split("-")
+        if was is None:
+            after = [i for i, t in enumerate(out[way]) if (m := opened(t)) and m[0] > int(n)
+                     and (m[0], way) in lights and (not i or ENUM_END.search(out[way][i - 1]))]
+            line = belongs or f"{n} {LEFT_OUT} ({len(lights[(int(n), way)])})"
+            out[way].insert(after[0] if after else len(out[way]), line)
+    return out, tuple(wordless)
 
 
 def clue_sequence(lines, way, wanted):
@@ -921,8 +963,9 @@ LOOSE_WORDS = re.compile(r"\(\s*(\d{1,2})\s*,\s*\d\s+words?\s+or\s+\d\s*\)\s*$")
 APOSTROPHE_COUNT = re.compile(r"\((\d{1,2}),\s*(?:(\d)\s*words?,\s*)?apostrophe\)\s*$")
 
 
-#: What follows a count on its line when the next box's heading or the footer ran into it.
-AFTER_COUNT = re.compile(r"(\)\s*)(?:;?\s*AZED\s+(?:No\.?\s*)?[\d,]+\s+Solution\b.*|The Chambers Dictionary\b.*)$")
+#: What follows a count on its line when the next box's heading or the footer ran into it (a count whose bracket the
+#: paper never closed too: 1812's "(40 The Chambers ..."), or the dots that run on into the next clue (2502).
+AFTER_COUNT = re.compile(r"(\)\s*|\(\d{1,2}\s+)(?:\u2026|\u00c9$|;?\s*AZED\s+(?:No\.?\s*)?[\d,]+\s+Solution\b.*|The Chambers Dictionary\b.*)$")
 
 
 def whole_count(text):
@@ -941,7 +984,7 @@ def entry_of(key, text, answers):
     text = re.sub(r"(?i)\bapos-\s?trophe\)\s*$", "apostrophe)", text)     # the line broke "apos-trophe"
     text = bracketed(text)
     apos = APOSTROPHE_COUNT.search(text)
-    noted = re.search(r"\((\d{1,2}),\s*(?:\d\s*)?(?:words?|abbrev\w*-?\w*)(?:,\s*abbrev\w*-?\w*)?\)\s*$", text)
+    noted = re.search(r"\((\d{1,2}),\s*(?:\d\s*)?(?:x?words?|abbrev\w*-?\w*)(?:,\s*abbrev\w*-?\w*)?\)\s*$", text)
     m = azed_puzzles.FIGURE_WORDS.search(text)
     if apos and not apos.group(2):
         enum = apos.group(1)    # "(5, apostrophe)": the count, its words not printed
@@ -1297,7 +1340,11 @@ def assemble(number, copy, url, date, post, kind=""):
         return None, "grid-unread", ""
     lights = rg.light_cells(grid)
     starts = {cells[0]: n for (n, _d), cells in lights.items()}
-    printed = split_numbers({k: str(v) for k, v in copy["printed"].items()}, starts)
+    read_numbers = split_numbers({k: str(v) for k, v in copy["printed"].items()}, starts)
+    # The paper's own slips (source_rows.DIAGRAM_NUMBER_WRONG), cell by cell; every other number must match.
+    printed = mended_numbers(series_meta.puzzle_id(SERIES, number), read_numbers, starts)
+    if printed is None:
+        return None, "numbers-differ", "a DIAGRAM_NUMBER_WRONG row is not what the page prints"
     # A text copy that prints no cell numbers at all (1808-15) is checked by its
     # clue list instead: each light's number in order and its count against the
     # light's length (the enumeration check below).
@@ -1308,6 +1355,12 @@ def assemble(number, copy, url, date, post, kind=""):
         return None, form or "numbers-differ", f"{off} cells"
     if "clues" in copy and not copy["clues"]:
         return None, "scan-no-clues", ""
+    wordless = ()
+    if "clues" not in copy:
+        lines, wordless = renumbered(series_meta.puzzle_id(SERIES, number), copy["lines"], lights)
+        if lines is None:
+            return None, "clues-differ", "a CLUE_NUMBER_WRONG row is not what the copy prints"
+        copy = {**copy, "lines": lines}
     clues = copy["clues"] if "clues" in copy else clue_list(copy["lines"], set(lights))
     if blank := sorted(k for k in lights if k in clues and not clues[k]):
         return None, "ocr-blank", f"{len(blank)} clues, e.g. {blank[:3]}"
@@ -1363,6 +1416,9 @@ def assemble(number, copy, url, date, post, kind=""):
                                           loose_counts=is_special)
     if why:
         return None, ("answers-disagree" if "disagree" in why else "clues-differ"), why
+    for e in puzzle["entries"]:
+        if (e["number"], e["direction"]) in wordless:
+            e["clue"] = {"missing": True}
     pre = CHAMBERS.sub("", copy["preamble"] or "").strip()
     if pre:
         puzzle["preamble"] = pre
@@ -1372,7 +1428,8 @@ def assemble(number, copy, url, date, post, kind=""):
     if post:
         puzzle["solutions"]["check"] = (
             "grid and clues read from the Guardian's printable copy, its numbering matching the "
-            "numbers printed in it and the clue list; every fifteensquared answer written into "
+            f"numbers printed in it{'' if printed == read_numbers else ' (but for a misprinted one)'} "
+            "and the clue list; every fifteensquared answer written into "
             "it with each crossing agreeing")
     return puzzle, None, ""
 

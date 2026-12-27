@@ -247,12 +247,13 @@ def sequence_window(rows):
 
 
 def slips(number):
-    """Every number one typing slip from this one: a digit changed, or two
-    adjacent digits swapped."""
+    """Every number one typing slip from this one: a digit changed, two
+    adjacent digits swapped, or a digit left out ("Mephisto 309" for 3029)."""
     s, out = str(number), set()
     for i in range(len(s)):
         out |= {s[:i] + d + s[i + 1:] for d in "0123456789"}
     out |= {s[:i] + s[i + 1] + s[i] + s[i + 2:] for i in range(len(s) - 1)}
+    out |= {s[:i] + d + s[i:] for i in range(len(s) + 1) for d in "0123456789"}
     return {int(t) for t in out if t[0] != "0"} - {number}
 
 

@@ -9,8 +9,8 @@ id, so a blog post of the newspaper puzzle still votes on the book's clues
 and answers (tools/cross_validate.py georgeho).
 
 The one exception: a book file holding no answer and no annotation gives way
-to a newspaper copy holding every answer (puzzle_write.unsolved_book_yields);
-its pair here is dropped and renamed_ids.json sends its id to the copy.
+to a newspaper copy holding every answer (puzzle_write.unsolved_book_yields):
+its file stays and renamed_ids.json points it at the copy.
 """
 import json
 from pathlib import Path

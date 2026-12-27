@@ -56,7 +56,6 @@ import hashlib
 import json
 import os
 import re
-import subprocess
 import sys
 from datetime import UTC, datetime
 from pathlib import Path
@@ -141,21 +140,13 @@ class _OneGit:
     def show(self, top, name):
         proc = self.procs.get(top)
         if proc is None:
-            proc = self.procs[top] = subprocess.Popen(["git", "-C", str(top), "cat-file", "--batch"],
-                                                      stdin=subprocess.PIPE, stdout=subprocess.PIPE)
-        proc.stdin.write(f"HEAD:{name}\n".encode())
-        proc.stdin.flush()
-        head = proc.stdout.readline().split()
-        if len(head) != 3 or not head[2].isdigit():
-            return None   # "HEAD:<path> missing"
-        body = proc.stdout.read(int(head[2]) + 1)[:-1]
-        return body.decode("utf-8") if head[1] == b"blob" else None
+            proc = self.procs[top] = gitio.Blobs(top)
+        body = proc.get(f"HEAD:{name}")
+        return None if body is None else body.decode("utf-8")
 
     def close(self):
         for proc in self.procs.values():
-            proc.stdin.close()
-            proc.stdout.close()
-            proc.wait()
+            proc.close()
 
 
 #: The _OneGit of the pass under way, else None: each question is then a git of its own.

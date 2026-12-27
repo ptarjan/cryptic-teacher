@@ -130,6 +130,16 @@ def test_blobs(tmp_path):
              "HEAD~1:a b.txt"]
     text = b"two\nlines\n"
     assert gitio.blobs(specs, repo=repo) == [text, None, b"", None, None, text, None, text]
+    held = gitio.Blobs(repo)
+    assert [held.get(s) for s in specs] == [text, None, b"", None, None, text, None, text]
+    held.close()
+    assert held.proc.returncode == 0
+    gone = gitio.Blobs(repo)
+    gone.proc.stdin.close()
+    gone.proc.wait()
+    gone.proc.stdin = io.BytesIO()
+    assert gone.get(specs[0]) is None, "a git that has gone holds nothing"
+    gone.proc.stdout.close()
     assert gitio.blobs([], repo=tmp_path / "nowhere") == []
     try:
         gitio.blobs(["HEAD:x"], repo=tmp_path / "nowhere")

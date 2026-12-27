@@ -392,10 +392,12 @@ def refresh(rows, today=None, state=None, classified=None, fx=None, trove=None, 
     listed = set(held_list(today))
     mostly = {}
     answered = answered or answered_count
-    for c in classified:
-        counts = answered(c["id"]) if c["status"] == "c" or c["id"] in listed else None
-        if mostly_answered(counts):
-            mostly[c["id"]] = list(counts)
+    import puzzle_paths
+    with puzzle_paths.listed_once():   # hundreds of files: one listing a series, not a look for changes per puzzle
+        for c in classified:
+            counts = answered(c["id"]) if c["status"] == "c" or c["id"] in listed else None
+            if mostly_answered(counts):
+                mostly[c["id"]] = list(counts)
     path = Path(state or state_path())
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(".tmp")

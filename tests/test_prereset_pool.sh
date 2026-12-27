@@ -234,7 +234,7 @@ python3() {
         --cover-first) echo "replan deadline=${CT_DEADLINE:-} now=$(date +%s)" >>"$EVENTS"
           # PLAN_UNTIL_START: a slow re-plan, slow by an event: once runs are under
           # way it works until the pool has started one more, or has none left to
-          # start (the first re-plan comes before any width is read and answers at
+          # start (the first re-plan may come before any run has started and answers at
           # once). A pool that starts nothing while it re-plans holds it until
           # the watchdog calls the run hung.
           if [ -n "${PLAN_UNTIL_START:-}" ] && grep -q '^start ' "$EVENTS"; then
