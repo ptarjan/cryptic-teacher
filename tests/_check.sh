@@ -8,13 +8,10 @@
 # `fails` counts the calls that failed. A name is the order of the two values after the label.
 # shellcheck shell=bash
 fails=0
-# The shadow verdict of tools/puzzle_worker.sh (worker_shadow), logged to file $1: every decision the shell made there,
-# in order, was $2, and tools/worker_verdict.py said the same of each.
-export WORKER_VERDICT_LOG="${WORKER_VERDICT_LOG:-/dev/null}"   # never the checkout's own log
-shadow_agrees() {   # log verdicts
-  check "the shell decided: $2" "$(awk '{sub("shell=", "", $5); print $5}' "$1" | xargs)" "$2"
-  check "and the shadow verdict is the same each time" "$(awk '$3 != "same"' "$1")" ""
-}
+# The verdicts tools/puzzle_worker.sh acted on (worker_ask, WORKER_VERDICT_LOG), in order, less the facts it was sent
+# to find out first.
+verdicts_in() { awk '$1 !~ /^ask:/ {print $1}' "$1" 2>/dev/null | xargs; }   # log
+decided() { check "the verdicts were: $2" "$(verdicts_in "$1")" "$2"; }   # log verdicts
 want_got() {
   if [ "$2" = "$3" ]; then echo "ok   $1"; else
     echo "FAIL $1: expected [$2], got [$3]"; fails=$((fails + 1)); fi
