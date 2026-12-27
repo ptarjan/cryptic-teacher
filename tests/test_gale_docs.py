@@ -51,6 +51,12 @@ class FakeGale:
 
 times = issue([("Concise crossword No 1460", 8, 1), ("The Times Crossword Puzzle No 17,563", 18, 1),
                ("Solution to Puzzle No 17,562", 18, 1)])
+saved_contents, gd.CONTENTS = gd.CONTENTS, tmp / "contents"
+check("a contents row keeps the issue's lists and downloads nothing", ("contents kept", [times]),
+      (gd.lookup("TTDA", D(1987, 12, 12), FakeGale({D(1987, 12, 12): times}), kind=gd.CONTENTS_KIND, docs={})["why"],
+       gd.contents("TTDA", D(1987, 12, 12))))
+check("no contents kept, none read", None, gd.contents("TTDA", D(1987, 12, 13)))
+gd.CONTENTS = saved_contents
 e = gd.entry("TTDA", times, 17563)
 check("the Times cryptic, not the Concise or the solution", ("IF0000001001", 18, ["rec18%2F"]),
       (e["doc"], e["page"], e["records"]))

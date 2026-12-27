@@ -662,10 +662,40 @@ def jumbo_answers_entry(prod, dvis, gale):
     return None
 
 
+#: A row of this kind (REQUESTS' STHA/contents/<date>) downloads nothing: the date's contents lists and page records
+#: are kept in CONTENTS, to measure where an unlisted puzzle's page sits among the listed ones.
+CONTENTS_KIND = "contents"
+CONTENTS = CACHE.with_name("contents")
+MATCHER[CONTENTS_KIND] = 1
+
+
+def keep_contents(prod, day, dvis, folder=None):
+    """Write the contents and page records of `day`'s issues `dvis` to <folder>/<prod>-<date>.json.gz."""
+    import gzip
+    folder = folder or CONTENTS
+    folder.mkdir(parents=True, exist_ok=True)
+    kept = [{"contents": dvi["originalDocument"].get("articleTableOfContents"), "pages": dvi.get("pageDocuments")}
+            for dvi in dvis]
+    out = folder / f"{prod}-{day}.json.gz"
+    tmp = out.with_suffix(".tmp")
+    tmp.write_bytes(gzip.compress(json.dumps(kept).encode()))
+    tmp.replace(out)
+
+
+def contents(prod, day, folder=None):
+    """The issues keep_contents kept of `day`, as gale.issue gives them, or None."""
+    import gzip
+    try:
+        kept = json.loads(gzip.decompress(((folder or CONTENTS) / f"{prod}-{day}.json.gz").read_bytes()))
+    except OSError:
+        return None
+    return [{"originalDocument": {"articleTableOfContents": k["contents"]}, "pageDocuments": k["pages"]} for k in kept]
+
+
 #: The finder of each kind of row in TTDA beside the daily cryptic.
 KINDS = {LISTENER_KIND: listener_article, JUMBO_KIND: jumbo_article, JUMBO_SOLUTION_KIND: jumbo_solution_article,
          MEPHISTO_KIND: mephisto_article, MEPHISTO_SOLUTION_KIND: mephisto_solution_article,
-         INDA_PRIZE_KIND: inda_prize_article}
+         INDA_PRIZE_KIND: inda_prize_article, CONTENTS_KIND: lambda titles, number=None: None}
 
 
 #: Documents known not to be the day's cryptic (one line each, last word the
@@ -1095,6 +1125,9 @@ def lookup(prod, day, gale, number=None, kind=None, docs=None):
     issues = gale.issues(prod, day)
     if not issues:
         return {"why": "Gale has no issue that day"}
+    if kind == CONTENTS_KIND:
+        keep_contents(prod, day, [gale.issue(prod, i) for i in issues])
+        return {"why": "contents kept"}
     titles, dvis, alone = [], [], None
     for i in issues:
         dvi = gale.issue(prod, i)
