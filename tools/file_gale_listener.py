@@ -436,10 +436,11 @@ def linked_across(have, clues):
     The other light may be one more clue's tail already, its answer the
     end of both: No 471 (1939) prints "(29-8)" among the across clues and
     "(3-8)" among the down, UNI and ORA each run on into 8 down's TED.
-    A tail with no light of its own direction can only be the other one of
-    its number: "See" any number there is the head's figure misread (No 244's
-    "(38) & (44)", 44 down read "See (41)"; No 291's "See 2oD."). And a "See 26" set on both
-    lights of a number is the one light's the grid has (No 451's 8)."""
+    So is one whose "See" has the head's figure misread: no number read (No
+    300's "See ()"), a letter in it (No 291's "See 2oD."), or one no clue
+    has; not another clue's number, which may be that clue's own tail. And a
+    "See 26" set on both lights of a number is the one light's the grid has
+    (No 451's 8)."""
     clues, notes = dict(clues), {}
     tails = {t: h for h, c in clues.items() for t in (c.get("group") or ())[1:]}
 
@@ -466,7 +467,9 @@ def linked_across(have, clues):
                 continue
             n, d = number_of(tail)
             flip = f"{n}-{'down' if d == 'across' else 'across'}"
-            misread = tail not in have and cites(tail, head) and flip not in tails and points(flip) is not None
+            to = points(flip)
+            misread = tail not in have and cites(tail, head) and flip not in tails and to is not None and (
+                not to.isdigit() or int(to) == number_of(head)[0] or not {f"{to}-across", f"{to}-down"} & set(clues))
             if flip not in have or not (cites(flip, head) or shared(flip, head) or misread):
                 continue
             group[k] = flip

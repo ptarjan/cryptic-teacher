@@ -174,7 +174,7 @@ own = {**named, head: {"text": "clue", "group": [head, only_down.replace("down",
 got, notes = f.mended(OPEN, {**own, only_down: {"text": "its own words"}})
 check("not where that light has words of its own (mirror)", ([head, tail], {}), (got[head]["group"], notes))
 got, notes = f.mended(OPEN, {**across_link, only_down: {"text": "See (91)"}})
-check("and where its pointer's figure is misread (No 244's 44 Down, 'See (41)')", (None, [head, only_down], f"See {hn} Across"),
+check("and where its pointer's figure is misread to a number no clue has", (None, [head, only_down], f"See {hn} Across"),
       (f.lights_fit(OPEN, got), got[head]["group"], got[only_down]["text"]))
 for pointer in ("See (2s)Across.", "rev. See 17.", "See 2oD."):   # Nos 209, 239, 291
     got, notes = f.mended(OPEN, {**across_link, only_down: {"text": pointer}})
