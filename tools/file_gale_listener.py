@@ -1218,11 +1218,42 @@ def join(reading, grids, reports, read_letters, read_probs=None, read_strips=Non
     reading with no Across list made whole by barring its lights away)."""
     got = None
     for stages, lenients in (((False,), (False,)), ((True,), (False,)), ((False,), (True,))):
+        for whole, cut in fullest(reading, grids) if lenients == (True,) else ():
+            tried = join_one(whole, grids, reports, read_letters, read_probs, read_strips, ask, stages, lenients)
+            if tried[0] is not None:
+                tried[1]["alternative"] = cut
+                return tried
         tried = _join(reading, grids, reports, read_letters, read_probs, read_strips, ask, stages, lenients)
         if tried[0] is not None:
             return tried
         got = got or tried
     return got
+
+
+def fullest(reading, grids):
+    """[(reading, {light id: cut})] of a Times page read by several cuts ("alternatives"), for the lenient join, one
+    an exact barred grid: the clues of the cut with words on the most of its lights, then each light still without
+    from the next cut with words for it. Only one whose words are on more lights than the reading's own. The lenient
+    join lays a blank on any light unread, so the reading's own cut always joined first: No 3207's reads 1 of 53
+    clues, its other cut 42. Whether the list is the grid's is still join_one's to say (lights_fit, another_list)."""
+    def words(clues):
+        return {lid for lid, c in clues.items() if (c.get("text") or "").strip()}
+    cuts = [(reading.get("verdict", {}).get("cut", 0), reading["clues"]),
+            *((a["cut"], a["clues"]) for a in reading.get("alternatives") or ())]
+    out = []
+    for g in grids if len(cuts) > 1 else ():
+        rows = g["fit"].get("rows")
+        if not g["fit"].get("exact") or not rows or blocked(rows):
+            continue
+        lights = light_ids(rows)
+        ranked = sorted(cuts, key=lambda c: -len(words(c[1]) & lights))
+        clues, took = dict(ranked[0][1]), {lid: ranked[0][0] for lid in words(ranked[0][1])}
+        for cut, more in ranked[1:]:
+            for lid in sorted((words(more) & lights) - words(clues), key=order):
+                clues[lid], took[lid] = more[lid], cut
+        if len(words(clues) & lights) > len(words(reading["clues"]) & lights):
+            out.append(({**reading, "clues": clues}, took))
+    return sorted(out, key=lambda w: -len(w[1]))
 
 
 def _join(reading, grids, reports, read_letters, read_probs, read_strips, ask, stages, lenients):
@@ -1818,11 +1849,15 @@ def gap_pages(paths):
     out = []
     for p in paths:
         try:
-            for img, _ in gi.images(p):
-                kept = {}
-                _, laid = gl.read_page(img, gl.image_key(img), keep=kept)
-                if laid and kept:
-                    out.append((img, kept, laid))
+            for page, _ in gi.images(p):
+                key = gl.image_key(page)
+                # Off a Times page the Listener's cuts alone, as the reading was made (gale_listener.read_file):
+                # the whole page's columns are the quick crossword's and the news as well.
+                for img, k in gl.times_blocks(page, key) if gl.is_times(p) else [(page, key)]:
+                    kept = {}
+                    _, laid = gl.read_page(img, k, keep=kept)
+                    if laid and kept:
+                        out.append((img, kept, laid))
         except (OSError, ValueError, PyPdfError):  # an unreadable PDF is a page with no gaps to fill
             continue
     return out
