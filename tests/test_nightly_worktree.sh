@@ -406,6 +406,13 @@ check "a half-made tree, no index and a dead lock, runs" "$(echo "$out" | grep -
 check "and is whole again" "$(state)" "$want"
 check "and still leaves puzzles/ out" "$([ -e "$sp/puzzles" ] && echo yes || echo no)" no
 
+: >"$index.lock"; echo "upstream" >"$tmp/main/tools/new.txt"   # killed seconds ago, its index whole
+git -C "$tmp/main" add tools/new.txt && git -C "$tmp/main" commit -qm "new" && git -C "$tmp/main" push -q origin HEAD:master
+want="$(git -C "$tmp/origin.git" rev-parse master) 0"
+out="$(again)"
+check "a lock left seconds ago by a git that is gone stops no run" \
+  "$(echo "$out" | grep -c '^RAN IN ') $(echo "$out" | grep -c 'clearing an index.lock') $(state)" "1 1 $want"
+
 echo "not an index" >"$index"
 out="$(again)"
 check "a tree whose index cannot be read runs" "$(echo "$out" | grep -c '^RAN IN ')" 1

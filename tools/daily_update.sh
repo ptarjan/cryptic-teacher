@@ -1263,8 +1263,21 @@ SOLVE_MAX="${SOLVE_MAX:-5}"
 # one again tomorrow, with the same grid and the same rejection. The reason one
 # fails is usually us — a crashing applier, a moved prompt file — and a fix to
 # either changes the hash, so the puzzle comes back by itself.
-solve_blocked=$(python3 tools/failed_inputs.py skipped solve)
-unsolved=$(python3 tools/prereset_plan.py --nightly-pick solve "$SOLVE_MAX" "$solve_blocked")
+# The burn (tools/prereset_backfill.sh), when it runs, takes the whole backlog, these too (below), so they are
+# not looked for. Its lock names its pid (see its own lock_is_dead).
+burn_pid=$(cat "${CT_WORKTREE_ROOT:-$HOME/.cryptic-teacher}/prereset_backfill/.prereset.lock/pid" 2>/dev/null)
+burn_up=""
+[ -n "$burn_pid" ] && ps -o command= -p "$burn_pid" 2>/dev/null | grep prereset_backfill >/dev/null && burn_up=1
+# Telling a clue list from a held puzzle's lists every file of the corpus: seconds, but minutes on a stalled disk,
+# and the tick's own limit then killed it with none of its units started, at every tick until the disk was calm. Past
+# SOLVE_PICK_SECS the tick goes on without a cold solve, and the next one looks again.
+solve_pick() {
+  [ -z "$burn_up" ] || return 0
+  timeout -k 5 "${SOLVE_PICK_SECS:-180}" python3 tools/prereset_plan.py --nightly-pick solve "$SOLVE_MAX" \
+    "$(python3 tools/failed_inputs.py skipped solve)" && return 0
+  echo "no answerless puzzle is offered this tick: the pick failed or took over ${SOLVE_PICK_SECS:-180}s; the next tick looks again" >&2
+}
+unsolved=$(solve_pick)
 # How many of both queues are held out on a recorded failure, so the log says
 # what the queues above left out and not only what they chose.
 python3 tools/failed_inputs.py summary
@@ -1395,9 +1408,6 @@ pending="${fresh:+$fresh }$pending"
 # for as long as it runs. While it runs the backlog is left to it, so no puzzle
 # is bought twice by the two jobs at once; new arrivals stay here. Its lock
 # names its pid (see its own lock_is_dead).
-burn_pid=$(cat "${CT_WORKTREE_ROOT:-$HOME/.cryptic-teacher}/prereset_backfill/.prereset.lock/pid" 2>/dev/null)
-burn_up=""
-[ -n "$burn_pid" ] && ps -o command= -p "$burn_pid" 2>/dev/null | grep prereset_backfill >/dev/null && burn_up=1
 if [ -n "$kept" ] && [ -n "$burn_up" ]; then
   echo "the burn (pid $burn_pid) is draining the backlog; leaving it $kept"
   kept=""

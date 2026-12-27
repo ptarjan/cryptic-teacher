@@ -474,14 +474,15 @@ if [ "${CT_IN_WORKTREE:-0}" != 1 ] && [ "${CT_NO_WORKTREE:-0}" != 1 ]; then
     [ -n "$_ct_tree" ] && _ct_narrow && { [ -e "$(_ct_index)" ] || git -C "$_ct_tree" reset -q --hard; }
   }
   if [ -n "$_ct_tree" ]; then
+    # A killed git's lock, before anything takes the index: it fails the narrowing, the first checkout and the
+    # reset alike. The lease says no run of this job is live, and index_lock_stale that no git is.
+    . "$_ct_main/tools/index_lock.sh"
+    _ct_lock="$(_ct_index).lock"
+    if index_lock_stale "$_ct_lock" "$_ct_tree"; then
+      echo "WORKTREE: clearing an index.lock from $(date -r "$_ct_lock" '+%H:%M') with no live git behind it" >&2
+      rm -f "$_ct_lock"
+    fi
     if ! _ct_index_reads; then
-      # The killed git's lock with it, which would fail every step below.
-      . "$_ct_main/tools/index_lock.sh"
-      _ct_lock="$(_ct_index).lock"
-      if index_lock_stale "$_ct_lock" "$_ct_tree"; then
-        echo "WORKTREE: clearing the index.lock of a killed git in $_ct_tree" >&2
-        rm -f "$_ct_lock"
-      fi
       # An index git cannot read is made again from HEAD, the files left as they are, so a dropped run's
       # edits still show as edits to what sets them aside and salvages them below.
       if [ -e "$(_ct_index)" ]; then
@@ -544,12 +545,8 @@ if [ "${CT_IN_WORKTREE:-0}" != 1 ] && [ "${CT_NO_WORKTREE:-0}" != 1 ]; then
       git --no-optional-locks -C "$_ct_tree" diff-index --quiet HEAD -- 2>/dev/null; then
       :
     elif ! git -C "$_ct_tree" reset -q --hard "$_ct_onto"; then
-      # git holds an index.lock for the length of one command, so one still
-      # there minutes later belongs to a process that is gone. Nothing will
-      # ever clear it on its own, and while it sits there every run of this job
-      # fails the same way, so it is taken over rather than waited on.
-      _ct_lock="$(git -C "$_ct_tree" rev-parse --git-dir)/index.lock"
-      if [ -f "$_ct_lock" ] && [ -z "$(find "$_ct_lock" -mmin -10)" ]; then
+      # A lock taken since the one cleared above: a git that ended meanwhile, or one killed.
+      if index_lock_stale "$_ct_lock" "$_ct_tree"; then
         echo "WORKTREE: clearing an index.lock from $(date -r "$_ct_lock" '+%H:%M') with no live git behind it" >&2
         rm -f "$_ct_lock"
       fi
