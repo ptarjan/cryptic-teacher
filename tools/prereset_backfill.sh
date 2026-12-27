@@ -1882,9 +1882,6 @@ pool_interval_start() {
      { [ "$DRY_RUN" = 0 ] || [ "$POOL_PLANNED" = 0 ]; }; then
     POOL_REPLANNED_US=${EPOCHREALTIME/[.,]/}
     POOL_REPLAN_DUE=0
-    # The first re-plan of a run comes before any width is set, and pool_topup starts nothing without one: the
-    # pool stood empty for up to POOL_PLAN_SECS after a start, with a queue already in hand.
-    [ -n "${wide:-}" ] || set_width
     pool_replan
     POOL_PLANNED=1
   fi
