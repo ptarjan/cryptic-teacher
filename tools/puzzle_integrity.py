@@ -67,7 +67,8 @@ The flags, in the order they matter:
             wrong answer normally breaks three or four of these, so a clean sheet
             is real evidence the fill is the paper's and not a mangling of it.
   DATE      a series whose dates do not rise with its numbers: a later number
-            dated on or before an earlier one.
+            dated on or before an earlier one. Or a date on a weekday its paper
+            never prints the series on (series.py printDays).
   ALTERED   an entry's `alteration` that does not turn the clue's word into
             what the grid holds: each step's op (ALTERATION_OPS) is applied to
             the letters before it, and the last step must end on `solution`.
@@ -273,6 +274,9 @@ EARLIEST_YEAR = cryptic_epoch.EARLIEST_YEAR
 # finding and still reports. A new row's puzzle file goes in tests/light_puzzles.txt
 # too, or the fast tests, which have only those puzzles, call it unfiled.
 PUBLISHED_WRONG = {
+    ("ftcryptic-8738", "dated 1995-04-16, a Sunday: ftcryptic is never printed on one"):
+        "archive.org's scan of the paper is dated Easter Sunday; No 8,737 is Saturday the 15th's and No 8,739 Wednesday "
+        "the 19th's, and no other copy of the page says which day between it is",
     ("everyman-3072", "14-across: clue says (4,2,6) = 12, answer holds 13"):
         "ROAD TO NOWHERE fills the thirteen cells the grid gives it, and the "
         "Guardian's own separator positions (4 and 6) spell 4,2,7 under a count "

@@ -119,14 +119,19 @@ RECENT_UNFILED = datetime.timedelta(days=21)
 DAY = datetime.timedelta(days=1)
 
 
-def fit_undated(dates, guess, latest, printing_day):
+def fit_undated(dates, guess, latest, printing_day, proven=frozenset()):
     """Every number in `dates` ({number: day or None}) dated, rising with the
     numbers. Each run of undated numbers takes the printing days between its
     dated neighbours nearest its `guess`, none after its `latest` (a puzzle is
     never blogged before it is printed), and a run with fewer days than
-    numbers takes in a neighbour each side until it fits. A best guess can be
-    a few days out; a blank date is a hole in every listing. Only numbers no
-    day can fit at all stay None."""
+    numbers takes in the one neighbour each side whose date is itself a guess,
+    never one of the `proven` numbers. A best guess can be a few days out.
+
+    A run that still does not fit stays None: the odd date out is its own.
+    Taking in neighbours until something gave moved every date back to the
+    last holiday to make room for one number -- 992 Toughies for the one
+    printed on a Saturday, 136 Financial Times for one on Christmas Day
+    (2026-12-25 and 27)."""
     dates, order = dict(dates), sorted(dates)
     i = 0
     while i < len(order):
@@ -136,20 +141,25 @@ def fit_undated(dates, guess, latest, printing_day):
         lo = hi = i
         while hi + 1 < len(order) and not dates[order[hi + 1]]:
             hi += 1
+        low, high = lo, hi
         while True:
             run = order[lo:hi + 1]
             # A neighbour taken in without a post of its own keeps its day
             # as both.
             near = [guess.get(n) or dates[n] for n in run]
-            fit = _nearest(_between(dates[order[lo - 1]] if lo else None,
-                                    dates[order[hi + 1]] if hi + 1 < len(order) else None,
-                                    near, printing_day),
+            # The bound is the nearest dated number, past any left undated.
+            after = next((dates[order[k]] for k in range(lo - 1, -1, -1) if dates[order[k]]), None)
+            before = next((dates[order[k]] for k in range(hi + 1, len(order)) if dates[order[k]]), None)
+            fit = _nearest(_between(after, before, near, printing_day),
                            near, [latest.get(n) or dates[n] for n in run])
-            if fit or (lo == 0 and hi == len(order) - 1):
+            wider = (lo - (lo == low and lo > 0 and order[lo - 1] not in proven),
+                     hi + (hi == high and hi + 1 < len(order) and order[hi + 1] not in proven))
+            if fit or wider == (lo, hi):
                 break
-            lo, hi = max(lo - 1, 0), min(hi + 1, len(order) - 1)
-        dates.update(zip(run, fit or [None] * len(run)))
-        i = hi + 1
+            lo, hi = wider
+        if fit:
+            dates.update(zip(run, fit))
+        i = max(hi if fit else high, high) + 1
     return dates
 
 
@@ -790,8 +800,9 @@ def typo_twins(claims, recs, dates):
 
 def every_day(claims, recs, dates):
     """`dates` with every claimed number dated: a dated series' number the
-    source proved nothing for takes its post's day, and any still blank takes
-    its best fit (fit_undated) among the days its series prints on."""
+    source proved nothing for takes its post's day, where the series prints on
+    it, and any still blank takes its best fit (fit_undated) among the days
+    its series prints on. A date the source proved is never moved."""
     posted = collections.defaultdict(dict)
     known = collections.defaultdict(dict)
     for (series, number), claim in claims.items():
@@ -800,18 +811,20 @@ def every_day(claims, recs, dates):
         row, dated = claim[0]
         post = datetime.date.fromisoformat(recs[row["post_id"]]["date"])
         posted[series][number] = post
-        known[series][number] = dates.get((series, number)) or (post if dated else None)
+        known[series][number] = dates.get((series, number)) or (
+            post if dated and series_meta.prints_on(series, number, post) else None)
     out = dict(dates)
     for series, days in known.items():
-        days |= {n: d for (s, n), d in dates.items() if s == series}
-        weekdays = {d.weekday() for d in days.values() if d}
+        proven = {n: d for (s, n), d in dates.items() if s == series and d}
+        days |= proven
+        weekdays = series_meta.print_days(series) or {d.weekday() for d in days.values() if d}
 
         def prints(day, weekdays=weekdays):
             return day.weekday() in weekdays and (day.month, day.day) != (12, 25)
 
         latest = {n: last_print_day(d, prints) for n, d in posted[series].items()}
         out.update({(series, n): d for n, d in
-                    fit_undated(days, latest, latest, prints).items() if d})
+                    fit_undated(days, latest, latest, prints, proven.keys()).items() if d})
     return out
 
 

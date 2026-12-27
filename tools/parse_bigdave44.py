@@ -34,6 +34,7 @@ import fetch_wp_blog
 import file_blog_puzzles
 import media_manifest
 import parse_timesforthetimes as tftt
+import series as series_meta
 
 BLOG = fetch_wp_blog.BLOGS["bigdave44"]
 POSTS = BLOG.posts
@@ -79,10 +80,6 @@ PUBLISHED = re.compile(
 MONTHS = {m: i for i, m in enumerate(
     ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
 REVIEW = re.compile(r"\breview\b", re.I)
-
-#: The days each series is printed on; a date on another day is no print date.
-PRINT_DAYS = {"telegraph": set(range(6)), "toughie": {1, 2, 3, 4},
-              "sundaytel": {6}, "sundaytough": {6}}
 
 #: How many lights a Telegraph 15x15 has, give or take a linked answer. A
 #: prize puzzle's hints post covers only some of them and is kept out by this.
@@ -340,7 +337,7 @@ def read_post(post, cats):
     }
 
 
-def print_date(series, posts):
+def print_date(series, posts, number=None):
     """(date or None, note or None) for one puzzle from all its posts.
 
     A review says when the puzzle was published. Failing that the hints went
@@ -356,7 +353,7 @@ def print_date(series, posts):
         if first["review"]:
             return None, None
         day = datetime.date.fromisoformat(first["date"])
-    if day.weekday() not in PRINT_DAYS[series]:
+    if not series_meta.prints_on(series, number, day):
         return None, f"{day:%A %d %B %Y} is no day the paper prints it"
     return day, None
 
@@ -373,7 +370,7 @@ def by_cadence(series, dates):
         if b - a < 2:
             continue
         days = [da + datetime.timedelta(days=k) for k in range(1, (db - da).days)]
-        days = [d for d in days if d.weekday() in PRINT_DAYS[series]]
+        days = [d for d in days if d.weekday() in series_meta.print_days(series)]
         if len(days) == b - a - 1:
             filled.update({n: days[n - a - 1] for n in range(a + 1, b) if not dates.get(n)})
     return filled
@@ -420,7 +417,7 @@ def records(posts):
     notes, dates = [], collections.defaultdict(dict)
     for key, group in groups.items():
         if len(key) == 2:
-            dates[key[0]][key[1]], note = print_date(key[0], group)
+            dates[key[0]][key[1]], note = print_date(key[0], group, key[1])
             if note:
                 notes.append(f"{key[0]}-{key[1]}: {note}")
     for series, known in dates.items():
@@ -429,6 +426,8 @@ def records(posts):
             if d and n not in keep:
                 notes.append(f"{series}-{n}: {d} is out of order with its neighbours' dates")
                 known[n] = None
+                # Two numbers stating one day: either may be the one mistyped, so neither is proven by it.
+                known.update({m: None for m in (n - 1, n + 1) if known.get(m) == d})
         known.update(by_cadence(series, known))
     for key, group in sorted(groups.items()):
         series, number = key[:2]

@@ -425,7 +425,8 @@ def fitted_dates(todo, idx, posts):
     near = {k: v for k, v in dates.items()
             if any(abs(k - n) <= FIT_GAP for n in fits)}
     near.update(fits)
-    got = file_blog_puzzles.fit_undated(near, guess, latest, ft_puzzles.printing_day)
+    got = file_blog_puzzles.fit_undated(near, guess, latest, ft_puzzles.printing_day,
+                                          proven=near.keys() - fits.keys())
     return {n: got[n] for n in fits if got.get(n)}
 
 

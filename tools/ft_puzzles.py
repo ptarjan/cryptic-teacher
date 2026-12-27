@@ -479,10 +479,15 @@ def grids(limit=None, max_nodes=tg.DEFAULT_MAX_NODES, budget_seconds=None):
 
 # ------------------------------------------------------------------ file
 
+#: The first year the FT gave Christmas Day a number of its own: fifteensquared blogged 17929, 17930 and 17931 on
+#: 24, 25 and 26 December 2024, and 18248 to 18250 and 18567 to 18568 likewise in 2025 and 2026.
+CHRISTMAS_FROM = 2024
+
+
 def printing_day(day):
-    """Does the FT print a crossword on `day`? Monday to Saturday, not
-    Christmas Day."""
-    return day.weekday() != ftp.SUNDAY and (day.month, day.day) != (12, 25)
+    """Does the FT date a crossword on `day`? Monday to Saturday, and on
+    Christmas Day from CHRISTMAS_FROM on."""
+    return day.weekday() != ftp.SUNDAY and ((day.month, day.day) != (12, 25) or day.year >= CHRISTMAS_FROM)
 
 
 def last_printing_day(day):
@@ -503,10 +508,9 @@ def print_dates(recs):
     carry an extra one), so nothing is counted across more than one step.
     A date that does not rise strictly between its neighbours' is dropped
     and refitted: each run of dropped numbers takes the printing days between
-    its dated neighbours nearest its own posts, rising with the numbers, and
-    a run with fewer days than numbers takes in a neighbour each side until
-    it fits, none after its own post. So every number is dated, some a few
-    days out."""
+    its dated neighbours nearest its own posts, rising with the numbers, none
+    after its own post (file_blog_puzzles.fit_undated). Some are a few days
+    out, and one no day fits has none."""
     posted = {}
     for r in recs:
         if r.get("number"):

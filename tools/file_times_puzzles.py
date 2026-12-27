@@ -179,6 +179,8 @@ PRINT_DATES = {
     ("times", 26391): datetime.date(2016, 4, 20),
     ("times", 26415): datetime.date(2016, 5, 18),
     ("times", 26445): datetime.date(2016, 6, 22),
+    # Blogged on Thursday the 5th beside 26614, days before it was printed: the Times's feed of the 9th prints its clues.
+    ("times", 26617): datetime.date(2017, 1, 9),
 }
 
 #: The day each prize series is printed on. The Jumbo also runs on bank
@@ -504,7 +506,7 @@ def date_dailies(daily, fixed):
     `fixed` are dates already proven. Any other number is the one of its post
     date and the day after (a daily is often blogged the evening before, or
     two in one catch-up post) that is a printing day between its neighbours;
-    failing that it keeps its post date."""
+    failing that it keeps its post date, unless nothing is printed that day."""
     known = {n: (p, p + DAY) for n, p in daily.items()}
     known.update({n: (d, d) for n, d in fixed.items()})
     order = sorted(known)
@@ -516,7 +518,8 @@ def date_dailies(daily, fixed):
         hi = known[order[i + 1]][1] if i + 1 < len(order) else None
         fits = [d for d in known[n] if printed(d) and d.weekday() != SUNDAY
                 and (lo is None or d > lo) and (hi is None or d < hi)]
-        days[n] = fits[0] if len(fits) == 1 else daily[n]
+        if len(fits) == 1 or printed(daily[n]):
+            days[n] = fits[0] if len(fits) == 1 else daily[n]
     return days
 
 

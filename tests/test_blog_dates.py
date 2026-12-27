@@ -1,0 +1,103 @@
+#!/usr/bin/env python3
+"""One number no day fits costs no other number its date, and no puzzle is dated on a weekday its paper never prints.
+
+    python3 tests/test_blog_dates.py
+
+On 2026-12-25 and 27 a fit moved whole runs back an issue to make room for one number: 992 Toughies for No 1106 (printed
+on a Saturday), 134 Financial Times for No 18,568 (Christmas Day), Times 26594 on for No 26,617 (blogged before it was
+printed)."""
+import datetime
+import json
+import sys
+import tempfile
+from pathlib import Path
+
+import _path  # puts tools/ on sys.path
+import file_blog_puzzles as blog
+import ft_puzzles
+import integrity_dates
+import parse_bigdave44
+import puzzle_integrity
+import puzzle_paths
+import series as series_meta
+from _check import indented as check, fails
+
+D = datetime.date
+DAY = datetime.timedelta(days=1)
+
+
+def tue_to_fri(day):
+    return day.weekday() in (1, 2, 3, 4)
+
+
+# A run with one free day (1 October) far below, then a number whose only days are taken.
+days = [D(2013, 9, 3) + DAY * k for k in range(109)]
+days = [d for d in days if tue_to_fri(d) and d != D(2013, 10, 1)]
+dates = {("toughie", 2000 + i): d for i, d in enumerate(days)}
+odd = ("toughie", 2000 + len(dates))
+dates.update({("toughie", odd[1] + 1): D(2013, 12, 24), ("toughie", odd[1] + 2): D(2013, 12, 26)})
+claims = {k: [({"post_id": k[1]}, False)] for k in [*dates, odd]}
+recs = {k[1]: {"date": str(dates.get(k) or D(2013, 12, 21))} for k in claims}
+out = blog.every_day(claims, recs, dates)
+check("a number no day fits moves no proven date", all(out[k] == d for k, d in dates.items()))
+check("...and is itself left undated", out.get(odd) is None)
+
+# The same among dates that are guesses (the FT's posts): the neighbour each side may give way, nothing past them.
+guessed = {k[1]: d for k, d in dates.items()}
+fit = blog.fit_undated({**guessed, odd[1]: None}, {odd[1]: D(2013, 12, 20)}, {odd[1]: D(2013, 12, 20)}, tue_to_fri)
+check("among guesses, a run further off is not moved", all(fit[n] == d for n, d in guessed.items()))
+four = {1: D(2026, 3, 3), 2: D(2026, 3, 6), 3: None, 4: D(2026, 3, 10)}
+friday = {3: D(2026, 3, 6)}
+check("...and the one neighbour that has a free day gives way",
+      blog.fit_undated(four, friday, friday, tue_to_fri) == {**four, 2: D(2026, 3, 5), 3: D(2026, 3, 6)})
+check("...unless it is proven", blog.fit_undated(four, friday, friday, tue_to_fri, proven={2}) == four)
+
+# A daily's Sunday post is no print date.
+sunday = {("times", 1): [({"post_id": 1}, True)], ("times", 2): [({"post_id": 2}, True)]}
+got = blog.every_day(sunday, {1: {"date": "2017-01-13"}, 2: {"date": "2017-01-15"}}, {})
+check("a post on a Sunday dates its Times puzzle the Saturday", got[("times", 2)] == D(2017, 1, 14))
+
+# The FT numbers Christmas Day since 2024.
+posts = [{"number": n, "date": d} for n, d in ((566, "2026-12-23"), (567, "2026-12-24"), (568, "2026-12-25"))]
+check("three days' posts to Christmas Day date three days",
+      ft_puzzles.print_dates(posts) == {566: D(2026, 12, 23), 567: D(2026, 12, 24), 568: D(2026, 12, 25)})
+check("...and not before 2024", not ft_puzzles.printing_day(D(2020, 12, 25)))
+
+# Two numbers whose reviews state one day: neither is proven by it, and the cadence dates both.
+held = {27975: D(2015, 12, 3), 27976: D(2015, 12, 4), 27977: D(2015, 12, 4), 27978: D(2015, 12, 7)}
+rows = [{"post_id": n, "series": "telegraph", "number": n, "date": str(d), "slug": "", "link": "", "title": "",
+         "entries": [], "unsplit": [], "setter": None, "published": d, "review": False} for n, d in held.items()]
+printed = {r["number"]: r["printed"] for r in parse_bigdave44.records(rows)}
+check("two numbers stating one day are dated by the cadence",
+      (printed[27976], printed[27977]) == ("2015-12-04", "2015-12-05"))
+
+# The weekday rule, at write time and over the corpus.
+check("Toughie 1106 is the one Saturday Toughie", series_meta.prints_on("toughie", 1106, D(2013, 12, 21))
+      and not series_meta.prints_on("toughie", 1105, D(2013, 12, 21)))
+check("a Christmas special may carry any day", series_meta.prints_on("toughie", 100008, D(2016, 12, 25)))
+check("a series with no fixed days may carry any day", series_meta.prints_on("cyclops", 407, D(2009, 12, 24)))
+puzzle_paths.PUZZLE_DIR = Path(tempfile.mkdtemp())
+folder = puzzle_paths.PUZZLE_DIR / "times" / "2017"
+folder.mkdir(parents=True)
+for n, d in ((26621, "2017-01-13"), (26623, "2017-01-16")):
+    (folder / f"times-{n}.json").write_text(json.dumps({"id": f"times-{n}", "number": n, "date": d}))
+
+
+def refused(day, was=None):
+    puzzle = {"id": "times-26622", "number": 26622, "date": day}
+    try:
+        integrity_dates.refuse_misdated_write(puzzle, was and dict(puzzle, date=was))
+    except puzzle_integrity.RefusedWrite as e:
+        return str(e)
+    return ""
+
+
+check("a Times is not moved onto a Sunday", "never printed" in refused("2017-01-15", "2017-01-14"))
+check("...nor filed on one", "never printed" in refused("2017-01-15"))
+check("...and its Saturday is written", refused("2017-01-14") == "")
+flags = []
+integrity_dates.check_dates([("times", 26622, D(2017, 1, 15), "times-26622"),
+                             ("times", 26623, D(2017, 1, 16), "times-26623")], flags)
+check("the corpus check names it", [f[:2] for f in flags] == [("DATE", "times-26622")])
+
+sys.exit(1 if fails else 0)

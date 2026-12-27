@@ -78,6 +78,10 @@ import re
 #   highest held number, at the weekly rate (coverage.due_number), not at a
 #   pace fitted over a run with wartime gaps.
 # renumberedFrom — with renumberedBelow: the first number of the newer run.
+# printDays — the weekdays the paper prints this series on, 0 = Monday. Measured over every filed puzzle
+#   2026-12-27; a series left out (Cyclops, Genius, Listener, ...) prints on no fixed set, or its source moves
+#   the odd issue. No writer may date a puzzle on another day (tools/integrity_dates.py), and no filer fits one there.
+# offDays — {number: why} for the puzzles of a printDays series that really carry another weekday's date.
 # specialsFrom — numbers from here up are the paper's own one-off specials
 #   (the Telegraph's Christmas puzzles, 100001 on), outside the running
 #   sequence: nothing counts them as the newest, a gap or a date's neighbour
@@ -86,8 +90,12 @@ import re
 #   online up to this many days before that day: a file dated that far ahead
 #   of today is the true print date, not a misread (tools/puzzle_integrity.py
 #   SHAPE). Read through cover_date_lead(); absent means 0.
+MON_TO_SAT = (0, 1, 2, 3, 4, 5)
+SUNDAYS = (6,)
+
 SERIES = {
     "cryptic": {
+        "printDays": MON_TO_SAT,
         "kind": "Cryptic",
         "publisher": "Guardian",
         # The key is the Guardian's. Solvers read the label, and
@@ -99,6 +107,8 @@ SERIES = {
         "publisher": "Guardian",
     },
     "everyman": {
+        "printDays": SUNDAYS,
+        "offDays": {2994: "the Guardian's site dates it Saturday 2004-02-14, between the Sundays of 2993 and 2995"},
         "kind": "Everyman",
         "publisher": "Observer",
         # The Guardian's sister paper, and published on the Guardian's site.
@@ -120,6 +130,7 @@ SERIES = {
         "unlisted": True,
     },
     "independent": {
+        "printDays": MON_TO_SAT,
         "kind": "Cryptic",
         "publisher": "Independent",
         "bylined": True,
@@ -132,6 +143,7 @@ SERIES = {
     # prints no number and no setter: the number is counted from knownIssue,
     # and fifteensquared's post title names both and wins where it exists.
     "ipaper": {
+        "printDays": MON_TO_SAT,
         "kind": "Cryptic",
         "publisher": "The i Paper",
         "badge": "i paper",
@@ -235,6 +247,7 @@ SERIES = {
         "carriesReprints": True,
     },
     "indysunday": {
+        "printDays": SUNDAYS,
         # The Independent on Sunday's own weekly sequence, ~1,900 and climbing
         # by one a week, served from the same feed as the daily (see
         # fetch_independent.py). A separate series because it is a separate
@@ -255,6 +268,7 @@ SERIES = {
     # Crossword's (indysunday) a week or two later, so it is a series of its own:
     # in one, prev/next and the dates would walk between two puzzles a number.
     "beelzebub": {
+        "printDays": SUNDAYS,
         "kind": "Beelzebub",
         "publisher": "Independent",
         "bylined": True,
@@ -264,6 +278,7 @@ SERIES = {
     # Gale reader filed as the cryptic before its heading was read. Kept under
     # its own numbering, opened only by a direct link: it is not a cryptic.
     "iosconcise": {
+        "printDays": SUNDAYS,
         "kind": "Concise",
         "publisher": "Independent",
         "badge": "ios concise",
@@ -278,6 +293,7 @@ SERIES = {
     # Saturday's cryptic shares the daily's number sequence, so it files under
     # "times" the way the Guardian's prize does under "cryptic".
     "times": {
+        "printDays": MON_TO_SAT,
         "kind": "Cryptic",
         "publisher": "Times",
         # The daily cryptic prints no setter's name, so the setter is null
@@ -289,6 +305,7 @@ SERIES = {
         "datedFromNeighbours": True,
     },
     "timesquick": {
+        "printDays": MON_TO_SAT,
         "kind": "Quick Cryptic",
         "publisher": "Times",
         "badge": "times quick",
@@ -307,6 +324,7 @@ SERIES = {
     # A separate paper with its own weekly sequence, ~5,200 against the
     # daily's ~29,600.
     "sundaytimes": {
+        "printDays": SUNDAYS,
         "kind": "Cryptic",
         "publisher": "Sunday Times",
         "group": "Times",
@@ -335,6 +353,7 @@ SERIES = {
     # The Times Literary Supplement's weekly crossword, a sister title of the
     # Times, bylined, and blogged on the same site.
     "tls": {
+        "printDays": (4,),
         "kind": "Cryptic",
         "publisher": "Times Literary Supplement",
         "group": "Times",
@@ -349,6 +368,7 @@ SERIES = {
     # The Sunday Times's barred puzzle, numbered on its own: the grid's bars
     # rebuilt from the blog's numbered answers (tools/barred_grid.py).
     "mephisto": {
+        "printDays": SUNDAYS,
         "kind": "Mephisto",
         "publisher": "Sunday Times",
         "group": "Times",
@@ -362,6 +382,7 @@ SERIES = {
     # (tools/andlit_azed.py), else the bars rebuilt from fifteensquared's
     # numbered answers (tools/azed_puzzles.py), as the Mephisto's are.
     "azed": {
+        "printDays": SUNDAYS,
         "kind": "Azed",
         "publisher": "Observer",
         "group": "Guardian",
@@ -403,6 +424,7 @@ SERIES = {
     # these from fifteensquared's write-ups, the grid rebuilt from their clue
     # numbers as the Times' is. Saturday's prize shares the weekday numbering.
     "ftcryptic": {
+        "printDays": MON_TO_SAT,
         "kind": "Cryptic",
         "publisher": "Financial Times",
         "bylined": True,
@@ -418,6 +440,7 @@ SERIES = {
     # Saturday's prize cryptic shares the daily's number sequence. A prize
     # puzzle whose hints post is missing is dated off its neighbours.
     "telegraph": {
+        "printDays": MON_TO_SAT,
         "kind": "Cryptic",
         "publisher": "Telegraph",
         "badge": "telegraph",
@@ -426,6 +449,9 @@ SERIES = {
         "blog": "bigdave44.com",
     },
     "toughie": {
+        "printDays": (1, 2, 3, 4),
+        "offDays": {1106: "Saturday 2013-12-21, the crossword's hundredth birthday: bigdave44.com's post of that day "
+                          "says \"exactly 100 years ago today\""},
         "kind": "Toughie",
         "publisher": "Telegraph",
         "badge": "toughie",
@@ -440,6 +466,7 @@ SERIES = {
     # ~240 against the daily's ~31,300. A separate paper, picked beside the
     # daily's.
     "sundaytel": {
+        "printDays": SUNDAYS,
         "kind": "Cryptic",
         "publisher": "Sunday Telegraph",
         "group": "Telegraph",
@@ -449,6 +476,7 @@ SERIES = {
         "blog": "bigdave44.com",
     },
     "sundaytough": {
+        "printDays": SUNDAYS,
         "kind": "Toughie",
         "publisher": "Sunday Telegraph",
         "group": "Telegraph",
@@ -657,6 +685,19 @@ def is_cryptic(series):
     """Whether this series' puzzles are cryptics, by its `kind`: a Concise has
     definitions and no wordplay, so there is nothing to annotate or rate."""
     return meta(series).get("kind") not in NON_CRYPTIC_KINDS
+
+
+def print_days(series):
+    """The weekdays `series` prints on (`printDays`), or None where it keeps to no fixed set."""
+    return meta(series).get("printDays")
+
+
+def prints_on(series, number, day):
+    """Whether the paper can have printed `series` `number` on `day`'s weekday. A special (is_special), a puzzle
+    of offDays and a series without printDays may carry any day."""
+    days = print_days(series)
+    return (days is None or day.weekday() in days or is_special(series, number)
+            or number in meta(series).get("offDays", {}))
 
 
 def is_special(series, number):

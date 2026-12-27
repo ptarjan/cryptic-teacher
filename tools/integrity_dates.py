@@ -54,11 +54,22 @@ def check_dates(held, flags):
     for (series, _), rows in by_series.items():
         rows.sort()
         dated = [(n, d, pid) for n, d, pid in rows if d is not None]
+        for n, day, pid in dated:
+            flags.extend(weekday_flags(series, n, day, pid))
         for (a, da, _), (_b, db, pid) in pairwise(dated):
             if db <= da:
                 finding = f"dated {db}, not after {series}-{a}'s {da}"
                 if (pid, finding) not in puzzle_integrity.PUBLISHED_WRONG:
                     flags.append(("DATE", pid, finding))
+
+
+def weekday_flags(series, number, day, pid):
+    """[("DATE", pid, finding)] for a puzzle dated on a weekday its paper never prints it (series.printDays)."""
+    if series_meta.prints_on(series, number, day):
+        return []
+    import puzzle_integrity  # lazy: it imports this module
+    finding = f"dated {day}, a {day:%A}: {series} is never printed on one"
+    return [] if (pid, finding) in puzzle_integrity.PUBLISHED_WRONG else [("DATE", pid, finding)]
 
 
 def _numbering(series, number):
@@ -161,7 +172,8 @@ def order_flags(day, pid, below, above):
 def check_new_date(old, new, flags):
     """DATE at write time, so no writer can file what check_dates reports.
     A puzzle whose date it brings (new, or moved) must fall after the filed
-    puzzle numbered below it and before the one numbered above. And a reading
+    puzzle numbered below it and before the one numbered above, on a weekday
+    the paper prints (weekday_flags). And a reading
     off a scan may not move a filed puzzle to a later issue's date: a later
     issue carrying the same puzzle (a prize reprinted with its solution, or
     another day's pages bound into the scan, as archive.org's Financial Times
@@ -180,6 +192,10 @@ def check_new_date(old, new, flags):
             and (new.get("source") or {}).get("retrievedFrom") in provenance.OCR_CHANNELS):
         flags.append(("DATE", pid, f"would move {pid} from {was} to {day}: a later issue "
                       "printing it again is not its date"))
+    try:
+        flags.extend(weekday_flags(*series_meta.parse_id(pid), day, pid))
+    except (AssertionError, ValueError):
+        pass  # no id of a series: check_puzzle's finding
     below, above = filed_neighbours(new)
     found = order_flags(day, pid, below, above)
     if found:
