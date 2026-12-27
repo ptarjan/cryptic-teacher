@@ -1,0 +1,83 @@
+#!/usr/bin/env python3
+# Is a newspaper's lettered jigsaw, held with the blank grid it printed, filed
+# on that grid, and refused when its answers fit two ways or not at all?
+#
+#     python3 tests/test_printed_jigsaw.py
+#
+# A planted 7x5 jigsaw: six answers for seven lights, one of them ten letters
+# (linked across two downs), two clues under one letter. The ambiguous one is
+# a grid that reads the same with across and down swapped.
+import os
+import sys
+os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+import tempfile
+from pathlib import Path
+
+import _path  # puts tools/ on sys.path
+import apply_solution
+import clues_only
+import puzzle_schema
+from groups import entry_id
+
+fails = []
+GRID = [".......", ".#.#.#.", ".......", ".#.#.#.", "......."]
+ANSWERS = ["ABCDEFG", "HIJKLMN", "OPQRSTU", "EXLBS", "GYNCU", "AVHZOCWJAQ"]
+LABELS = "AHOEGA"
+
+
+def held(grid, answers, labels):
+    meta = {"id": "cryptic-13013", "number": 13013, "series": "cryptic", "name": "Guardian cryptic crossword No 13,013", "date": "1971-07-20",
+            "source": {"url": "https://archive.org/details/x/page/n1/mode/1up"}}
+    clues = [(f"({label}) Planted clue for this answer", str(len(a))) for label, a in zip(labels, answers)]
+    return clues_only.from_jigsaw(meta, clues, "Fit the answers in wherever they will go.",
+                                  "tools/file_archive_org_puzzles.py", grid)
+
+
+record, problems = held(GRID, ANSWERS, LABELS)
+if problems or puzzle_schema.validate_clues_only(record):
+    fails.append(f"the held record is refused: {problems or puzzle_schema.validate_clues_only(record)}")
+if not (clues_only.cold_solvable(record) and clues_only.from_the_record(record)):
+    fails.append("no solve queue, or no cloud run, takes a held printed jigsaw")
+if clues_only.builder({k: v for k, v in record.items() if k != "grid"}):
+    fails.append("a printed jigsaw with no grid on its record has a builder")
+with tempfile.TemporaryDirectory() as scratch:
+    clues_only.write(record, Path(scratch))
+
+fill = {"unplaced": [{"answer": a, "definition": "Planted clue"} for a in ANSWERS]}
+puzzle, by_id, problems = apply_solution.promote_clues_only(record, fill)
+if problems:
+    fails.append(f"the planted jigsaw was refused: {problems}")
+else:
+    at = {entry_id(e): e for e in puzzle["entries"]}
+    want = {"1-across": "ABCDEFG", "5-across": "HIJKLMN", "6-across": "OPQRSTU",
+            "1-down": "AVHZO", "2-down": "CWJAQ", "3-down": "EXLBS",
+            "4-down": "GYNCU"}
+    got = {i: (v["answer"] if isinstance(v, dict) else v) for i, v in by_id.items()}
+    if set(got) != set(at) or len(at) != 7 or any(got.get(i) != a for i, a in want.items()):
+        fails.append(f"the answers were placed as {got}")
+    elif at["1-down"].get("group") != ["1-down", "2-down"] or at["2-down"]["clue"]["text"] != "See 1":
+        fails.append(f"the linked answer is not one group on its leader: {at['1-down']} {at['2-down']}")
+    if any("alteration" in e for e in puzzle["entries"]):
+        fails.append("a linked answer's second light was read as an alteration")
+    if puzzle.get("cluesUnplaced") is not True or not puzzle.get("preamble") \
+            or not at["1-across"]["clue"]["text"].startswith("(A) "):
+        fails.append("the filed jigsaw lost its flag, preamble or clue label")
+    if refused := apply_solution.check_definitions(puzzle, {i: "Planted clue" for i in at if i != "2-down"}):
+        fails.append(f"a definition straight after the label was refused: {refused}")
+
+wrong = {"unplaced": ["ZBCDEFG", *ANSWERS[1:]]}
+if not apply_solution.promote_clues_only(record, wrong)[2]:
+    fails.append("a wrong answer was placed")
+
+square = [".....", ".#.#.", ".....", ".#.#.", "....."]
+both = ["ABCDE", "FGHIJ", "KLMNO", "APFQK", "CRHSM", "ETJUO"]
+record2, _ = held(square, both, "AFKACE")
+puzzle, _, problems = apply_solution.promote_clues_only(record2, {"unplaced": both})
+if puzzle or "more than one way" not in " ".join(problems or []):
+    fails.append(f"answers that fit two ways were not refused as such: {problems}")
+
+if fails:
+    print("FAIL test_printed_jigsaw:\n  " + "\n  ".join(fails))
+    sys.exit(1)
+print("ok test_printed_jigsaw: the planted jigsaw placed on its printed grid; ambiguous and wrong refused")
