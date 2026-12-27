@@ -58,6 +58,7 @@ import file_blog_puzzles
 import filing
 import ft_pdf_puzzles as fpp
 import pdf_matrix
+import pile_notes
 import listener_puzzles as lp
 import clue_text
 import dashes
@@ -1414,6 +1415,8 @@ def file(write=True, numbers=None, log=print, scan_seconds=None, clock=time.mono
         filed.append(puzzle["id"])
     if held["scan-unread"] and ocr:
         backlog_left()
+    if write and (filed or held):
+        pile_notes.add(SERIES, "copy")
     if write and not numbers:
         HELD.write_text(json.dumps({str(k): v for k, v in sorted(why.items())}, indent=0))
     return filed, held
