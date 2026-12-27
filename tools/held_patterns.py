@@ -89,14 +89,28 @@ def _pattern(puzzle):
     return "\n".join(grid), json.dumps(sig)
 
 
+def _partial(series):
+    """Whether this checkout lacks a tracked puzzle file of the series (a sparse or slimmed worktree: git marks it
+    skip-worktree, "S"). False where git cannot say."""
+    import puzzle_paths
+    root = os.path.dirname(os.fspath(puzzle_paths.PUZZLE_DIR))
+    spec = f":(glob){os.path.basename(os.fspath(puzzle_paths.PUZZLE_DIR))}/*/*/{series}-[0-9]*.json"
+    try:
+        out = subprocess.run(["git", "-C", root, "ls-files", "-v", "-z", "--", spec], capture_output=True, check=True).stdout
+    except (OSError, subprocess.SubprocessError):
+        return False
+    return any(e[:2] in (b"S ", b"s ") and not os.path.exists(os.path.join(root, os.fsdecode(e[2:])))
+               for e in out.split(b"\0"))
+
+
 def refresh(series):
-    """Parse the series' puzzle files whose (mtime_ns, size) moved, then replace its patterns. A checkout with no file of
-    the series (a sparse worktree) leaves the shared table as it is."""
+    """Parse the series' puzzle files whose (mtime_ns, size) moved, then replace its patterns. A checkout with none, or
+    only some, of the series' files (a sparse worktree) leaves the shared table as it is."""
     import puzzle_paths
     lock = _path() + f".{series}.lock"
     try:
         paths = list(puzzle_paths.puzzle_files(series))
-        if not paths:
+        if not paths or _partial(series):
             return
         conn = _open(create=True)
         old = {p: (m, s, pat) for p, m, s, pat in conn.execute("SELECT path, mtime_ns, size, pat FROM files WHERE series=?", (series,))}
