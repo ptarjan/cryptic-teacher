@@ -935,7 +935,10 @@ times as long. So:
   (`row_cache.VERDICTS`). The digests themselves are all made again by
   such an edit, and the index's rows by one to their own code: in
   tests.yml each job makes a part and takes the others' through a cache
-  named by the run (`tools/row_share.py`). An index row's making writes
+  named by the run (`tools/row_share.py`). The integrity audit's cross-puzzle rows
+  (`tools/integrity_audit.py`, one sqlite file a key under `~/.cache`) are
+  read in by one run at a time, under a file lock: the others wait, ten
+  minutes at most, and read only what is still missing. An index row's making writes
   the puzzle's shim: a share carries the shims that changed, and a shim
   that did not is not written again (`index_build.index_row`).
   The burn's re-plan has minutes and shares them, so its rows
