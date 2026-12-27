@@ -320,6 +320,7 @@ cloud_land() {   # the id the result came under
   if [ ${#moved[@]} -gt 0 ]; then
     echo "  [${moved[*]}] changed while the cloud had it: that result is dropped, the puzzle is queued again"
     python3 tools/cloud_burn.py settle moved "${moved[@]}"
+    for id in "${moved[@]}"; do unset "CLOUD_BACK[$id]"; done   # the cloud's again: its run did not fail
     queue=("${queue[@]:0:$at}" "${moved[@]}" "${queue[@]:$at}")
     [ ${#keep[@]} -gt 0 ] || return 0
   fi

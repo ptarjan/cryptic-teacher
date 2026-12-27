@@ -391,6 +391,14 @@ class Choice(Case):
         (cb.root() / "home_only.json").write_text(json.dumps({"times-1": [until, "old"], "times-2": [until, "now", cb.RULE]}))
         self.assertEqual([cb.Whose().known(p) for p in ("times-1", "times-2")], [None, "now"])
 
+    def test_an_unread_preamble_is_asked_about_again_within_the_hour(self):
+        whose = cb.Whose()
+        for pid, why in (("times-3", cb.UNREAD_PREAMBLE), ("times-4", "it has a page image to read")):
+            with mock.patch.object(cb, "home_only", lambda pid, why=why: why):
+                whose.ask(pid)
+        self.assertLessEqual(whose.memo["times-3"][0], whose.now + cb.REFUSED_S)
+        self.assertGreater(whose.memo["times-4"][0], whose.now + cb.REFUSED_S)
+
     def test_a_page_image_is_a_certain_no_only_when_the_pages_were_asked(self):
         import downloads
         import edition_commit
@@ -417,6 +425,8 @@ class Home(Case):
         cb.log("not-landed", "batch-z", "times-4")
         cb.log("sent", "batch-z", "times-5")   # landed, and a clue of it is due again: any batch's
         cb.log("landed", "batch-z", "times-5")
+        cb.log("sent", "batch-z", "times-6")   # changed at home while it was out: the cloud's run did not fail
+        cb.log("moved", "batch-z", "times-6")
         looks = []
         with mock.patch.dict(os.environ, {"CT_BURN_RUNS": str(self.dir / "runs")}):
             for _ in range(2):

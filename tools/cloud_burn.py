@@ -290,6 +290,10 @@ def _give_back(batch, pids, why):
 
 # --- which puzzles --------------------------------------------------------------
 
+#: The one reason of home_only that ends by itself, minutes after another run or a hand has read it.
+UNREAD_PREAMBLE = "its preamble is read, and that committed, before a run"
+
+
 def home_only(pid):
     """Why `pid` must be hinted at home, or None when a cloud run has all that a home run would: the repo."""
     import annotate_check
@@ -305,7 +309,7 @@ def home_only(pid):
         return "held as clues alone: its grid search uses the home network" if clues_only.find(pid) else "no file"
     puzzle = read_puzzle_file(path)
     if read_preamble.due(pid, puzzle):
-        return "its preamble is read, and that committed, before a run"
+        return UNREAD_PREAMBLE
     if kept_fill.kept(pid):
         return "an earlier run's fill is kept at home"
     if corroborate.may_have_post(pid):
@@ -375,7 +379,7 @@ def bagger(runs, queue):
 
 
 #: Raised when home_only's answer changes for a puzzle: what was remembered under another rule is asked again.
-RULE = 3
+RULE = 4
 
 
 class Whose:
@@ -387,7 +391,9 @@ class Whose:
         self.runs = Path(os.environ.get("CT_BURN_RUNS") or os.devnull)
         self.memo, self.new, last = self._read(), {}, {}
         for r in log_rows():
-            if r["event"] in ("sent", "landed") and self.now - r["at"] < ONCE_S:
+            # "moved": the puzzle was changed at home meanwhile (its printed answers typed in, 12-26), which says
+            # nothing against the cloud's next run on it.
+            if r["event"] in ("sent", "landed", "moved") and self.now - r["at"] < ONCE_S:
                 last[r["id"]] = r["event"]
         self.sent = {pid for pid, event in last.items() if event == "sent"}
 
@@ -412,7 +418,7 @@ class Whose:
             why = home_only(pid) or ""
         except UNREAD as e:
             why = f"unread: {type(e).__name__}"
-        self.note([pid], why, MEMO_S)
+        self.note([pid], why, REFUSED_S if why == UNREAD_PREAMBLE else MEMO_S)
         return why
 
     def note(self, pids, why, secs):

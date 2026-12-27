@@ -68,7 +68,7 @@ only answers sent back to be solved again may be in a bag too: its hint gives th
 it only if a solve's own checks pass (`apply_solution.file_reopened`). On its own it is a solve. A puzzle whose
 commit still waits for the burn's push is passed over until master has it, as the session reads master's file
 (`cloud_burn.unpushed`). What must stay home is
-remembered for a day and does not count against the next pick, so a long stretch of it does not hold up what
+remembered for a day (an unread preamble for an hour) and does not count against the next pick, so a long stretch of it does not hold up what
 stands behind. `python3 tools/cloud_burn.py count` tells of a queue on stdin how many can go and why the rest cannot.
 
 **What home starts meanwhile.** While the cloud takes work, the burn starts at home only what is home's: the
