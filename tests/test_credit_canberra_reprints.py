@@ -6,6 +6,7 @@
 # date's reads (edition_queue.uncredited)? Does it fold a filed copy into the original it prints on the same grid?
 #
 #     python3 tests/test_credit_canberra_reprints.py
+import hashlib
 import json
 import os
 import shutil
@@ -19,12 +20,11 @@ import credit_canberra_reprints as C
 import edition_queue
 from _check import got_want_expected as check, fails
 
-SPELL = "abcdefghij"
-
 
 def clues(tag, n=24):
-    return [f"{tag}{SPELL[k // 10]}{SPELL[k % 10]} wandering {tag}{SPELL[k % 10]} soldier {SPELL[k // 10]}{tag} returns home {SPELL[k % 10]}{tag}{SPELL[k // 10]} with honour"
-            for k in range(n)]
+    """`n` made-up clues of `tag`'s own, the same every run, with only the word "soldier" in common."""
+    word = lambda k, w: "".join(chr(97 + b % 26) for b in hashlib.md5(f"{tag} {k} {w}".encode()).digest()[:7])
+    return [" ".join([word(k, 0), word(k, 1), word(k, 2), "soldier", *(word(k, w) for w in range(3, 7))]) for k in range(n)]
 
 
 tmp = Path(tempfile.mkdtemp())
