@@ -353,7 +353,7 @@ from fa_titles import (  # moved there; every name stays this module's too
     mend_misreads, named_day_headings, nation_hyphen_numbers, nation_list_text, nation_list_windows, number_word,
     other_headed, other_series_titles, paired_titles, prize_headings, quick_captions, quick_rows, row_joined_lines,
     run_on_solutions, small_titles, solution_heading_words, solution_like, solution_over_number, solution_to_puzzle,
-    solution_word, spelt_agrees, spelt_ordinal, split_words, sunday_across_labels, sunday_heading_blocks,
+    solution_word, spelt_agrees, spelt_ordinal, split_words, sunday_across_labels, sunday_heading_blocks, sunday_label_next,
     sunday_headings_loose, sunday_loose_rows, sunday_near_titled, sunday_no_labels, sunday_winners_mended,
     tele_loose_heading, tele_numbered_found, tele_numbered_heads, tele_pair_heads, tele_prize_line_date,
     tele_prize_line_numbers, tele_prize_whole_headings, tele_run_on_solutions, telegraph_loose_heading, title_bands,
@@ -5235,6 +5235,8 @@ def scan_anywhere(d):
     found = tele_sol_titled(d, found)
     # No title read on a Gale Sunday Times page: the heading its reader tore, off the cached page reads (SUNDAY_LOOKED).
     found = sunday_titled(d, found)
+    # A Gale Sunday Times title one under its page's "ACROSS No." label is last week's solution heading: the label's.
+    found = sunday_label_titled(d, found)
     # No title read on a Gale Sunday Telegraph page: its title line or bare COMPETITION No N heading off the cached page reads (SUNTEL_TITLE).
     found = suntel_titled(d, found)
     # Still none on a Gale Sunday paper: the solution heading every page reader prints, the puzzle one more (WEEKLY_LOOSE_LOOKED).
@@ -6262,6 +6264,43 @@ def sunday_far_title_of(rel, scan):
     d = CACHE / rel
     got = sunday_read_title(d, {**scan, "puzzles": [], "solutions": scan.get("solutions") or []})
     return got[0] if got else None
+
+
+def sunday_label(d, leaf, day, title, held):
+    """fa_titles.sunday_label_next over the cached whole-page reads (never made here) of leaf `leaf` of Sunday Times
+    edition directory `d`: (the number its ACROSS label gives, one over `title`, the label's box), or None."""
+    reads = {}
+    for which, tail in itertools.product(PAGE_READERS, ("", ".gf")):
+        try:
+            words = json.loads((CROPS / "titles" / f"{d.parent.name}_{d.name}_{leaf}_page.{reader_key(which)}{tail}.json").read_text())["words"]
+            reads[which + tail] = [tuple(w) for w in words if len(w) == 5]
+        except (OSError, ValueError, KeyError, TypeError):
+            continue
+    return sunday_label_next(reads, title, sunday_implied(day, held), filed=held.get(title) == day)
+
+
+def sunday_label_titled(d, found):
+    """Scan `found` of Gale Sunday Times edition directory `d` with its one title taken from the page's ACROSS label
+    (sunday_label), and its box there, where the label is one over it: 1978-01-15 titled 2756 (the solution heading)
+    over "ACROSS No. 2757" would have filed as 2756. Outside scan(), whose key a change here would move."""
+    titles = [p for p in found.get("puzzles") or () if "fromSolutions" not in p]
+    if found.get("failed") or len(titles) != 1 or paper_of(d) is not GALE_SUNDAY_TIMES:
+        return found
+    try:
+        day = datetime.date.fromisoformat(d.name[:10])
+    except ValueError:
+        return found
+    got = sunday_label(d, titles[0]["leaf"], day, titles[0]["number"], held_dates(GALE_SUNDAY_TIMES.series))
+    if got is None:
+        return found
+    n, box = got
+    title = {"number": n, "leaf": titles[0]["leaf"], "box": box, "titleReadBy": [SUNDAY_LABEL_TITLE]}
+    return {**found, "puzzles": [title if p is titles[0] else p for p in found["puzzles"]],
+            "solutions": [s for s in found.get("solutions") or () if s["number"] != n]}
+
+
+#: titleReadBy of a title sunday_label_titled took from the ACROSS label.
+SUNDAY_LABEL_TITLE = "acrossLabel"
 
 
 def sunday_titled(d, found):
@@ -10418,6 +10457,13 @@ def _filed_number(d, found, hit):
     if paper is GALE_SUNDAY_TIMES and not vouched \
             and [p["leaf"] for p in found.get("puzzles") or () if "fromSolutions" not in p].count(hit["leaf"]) < 2 \
             and list(held_scans(filing_series(paper)).get((page_url(d, found, hit["leaf"]), day.isoformat()), ())) == [n + 1]:
+        n, run_fixed = n + 1, True
+    # SUNDAY_LABEL_NEXT: a stored title one under the page's "ACROSS No." label is the solution heading (a row read
+    # before sunday_label_titled): the label's number, unless the title is filed off this very page.
+    if paper is GALE_SUNDAY_TIMES and n == hit["number"] and not vouched \
+            and [p["leaf"] for p in found.get("puzzles") or () if "fromSolutions" not in p].count(hit["leaf"]) < 2 \
+            and sunday_label(d, hit["leaf"], day, n, held) \
+            and n not in held_scans(filing_series(paper)).get((page_url(d, found, hit["leaf"]), day.isoformat()), ()):
         n, run_fixed = n + 1, True
     # TITLE_DAY: a vouched title no filed puzzle holds files under the one issue day its filed neighbours either side leave it,
     # not the edition's date (the swapped 1935 directories), when no filed puzzle holds that day.

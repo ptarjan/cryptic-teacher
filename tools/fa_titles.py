@@ -431,6 +431,53 @@ def sunday_across_labels(words, want, slack):
     return found
 
 
+#: The "ACROSS No. N" label as sunday_label_number reads it: four figures, the first clue's number perhaps run on after
+#: them ("No.27569 Houses": 2756 over clue 9).
+SUNDAY_LABEL_RUN = re.compile(r"[^A-Za-z]*across\W{0,3}(?:n[o0]\W{0,3})?(\d[,.]?\d{3})\d{0,2}(?![\d,.])", re.IGNORECASE)
+
+
+def sunday_label_number(reads, want, slack=SUNDAY_TIMES_SLACK):
+    """(number, box) the clue column's "ACROSS No. N" label of a Sunday Times page gives, or None. `reads` is {reader: the
+    cached words (x0, y0, x1, y1, text) of its reading of the leaf}, a reader's several readings keyed "reader.tail".
+    A label more than `slack` off `want` is another crossword's (1978-11-19 prints "ACROSS No. 1012" over the Mephisto
+    beside "ACROSS No. 2799"). Both of two readers must give the number and no reading another near one: a label is one
+    short line, and one reader alone misreads a figure of it often enough ("2755" for 2753)."""
+    given, boxes = {}, {}  # number: the readers that read it, and the label's words
+    for name, words in reads.items():
+        for w in words:
+            if "across" not in str(w[4]).lower():
+                continue
+            high = max(w[3] - w[1], 1)
+            after = sorted((v for v in words if v is not w and v[0] >= w[0] and abs(v[1] + v[3] - w[1] - w[3]) <= high
+                            and v[0] - w[2] <= 6 * high), key=lambda v: v[0])
+            m = SUNDAY_LABEL_RUN.match(mend_misreads(" ".join(str(v[4]) for v in [w, *after[:2]])))
+            if m:
+                n = int(re.sub(r"\D", "", m.group(1)))
+                if abs(n - want) > slack:
+                    continue
+                given.setdefault(n, set()).add(name.split(".")[0])
+                label = [w, *[v for v in after[:2] if re.search(r"\d|n[o0]", str(v[4]), re.IGNORECASE)]]
+                boxes.setdefault(n, (min(v[0] for v in label), min(v[1] for v in label),
+                                     max(v[2] for v in label), max(v[3] for v in label)))
+    if len(given) != 1:
+        return None
+    (number, readers), = given.items()
+    return (number, boxes[number]) if len(readers) >= 2 else None
+
+
+def sunday_label_next(reads, title, run, filed=False):
+    """(number, box) where the ACROSS label of `reads` (sunday_label_number) is one over `title`, the stored title, or
+    None: the title is then the "CROSSWORD No. N" over last week's solution. The label is taken for no other
+    difference (a page's second crossword prints its own, 1984-04-22 "ACROSS No. 1237" beside 3024), and not against
+    `run`, the number the unbroken filed run leaves the date, where that is the title (1984-05-20: both readers 3029,
+    the run and the title 3028). Nor where `filed`, a puzzle No `title` standing for the page's day: that file is for
+    a repair to move, not for a reread to file beside."""
+    if filed or run == title:
+        return None
+    got = sunday_label_number(reads, title)
+    return got if got and got[0] == title + 1 else None
+
+
 def sunday_no_labels(words, want, slack):
     """[(number, box)] of the places in `words` (a Gale Sunday Times page's cached reads) where a number within `slack` of
     `want` follows a word "No"/"No."/"ACROSS"/"Crossword"/"WORD" in a block of near lines (sunday_heading_blocks, so a number a

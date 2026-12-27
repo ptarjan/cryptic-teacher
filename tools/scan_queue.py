@@ -533,6 +533,21 @@ def held_words(path):
             if isinstance(x.get("clue"), dict) and (x["clue"].get("text") or "").strip()}
 
 
+#: A clue text that is a solution column's note: a word taken apart in capitals ("SE-A-A-P-E;", "A-RUM:") or the
+#: column's "anag.", "rev.", "& Lit".
+SOLUTION_NOTE = re.compile(r"\b[A-Z]+(?:-[A-Z]+){2,}\b|\b[A-Z]{1,4}-[A-Z]+[.,;:]|(?i:\banag\b|\brev\.(?!\s*of\b)|&\s*lit\b)")
+
+
+def solution_notes(puzzle):
+    """The clue texts of `puzzle` that are solution notes, where they are a third of its clues or more (and four), else
+    []: the reading took a solution column for the clue lists (the Sunday Times pages of 1978-08-13 and 11-19, whose
+    side copies hold the Mephisto notes)."""
+    texts = [((e.get("clue") or {}).get("text") or "").strip() for e in puzzle.get("entries") or ()]
+    texts = [t for t in texts if t]
+    notes = [t for t in texts if SOLUTION_NOTE.search(t)]
+    return notes if len(notes) >= 4 and 3 * len(notes) >= len(texts) else []
+
+
 def bled_lights(puzzle):
     """{light id: why} of the clues of `puzzle` that hold another clue's or the page's text (ocr_clues.bled)."""
     import ocr_clues
@@ -592,6 +607,10 @@ def file_puzzle(write_puzzle_file, generator, path, puzzle, verdict, blank_flawe
     vlm_guard(f"{puzzle.get('id')}")
     import puzzle_integrity  # it imports the write path, so not at the top
     from groups import entry_id
+    if notes := solution_notes(puzzle):
+        verdict["refusedWrite"] = (f"refusing to write {puzzle.get('id')}: {len(notes)} of its clues are a solution column's notes "
+                                   f"({notes[0]!r})")
+        return False
     bled = bled_lights(puzzle)
     bled_why = {entry_id(e): f"{(e['clue'].get('text') or '')!r}: {bled[entry_id(e)]}" for e in puzzle.get("entries") or ()
                 if entry_id(e) in bled}
