@@ -18,7 +18,7 @@ import puzzle_io
 from groups import entry_id
 from _check import indented as check, fails
 
-_published = S.published
+_published, _committed = S.published, S.committed_puzzle
 S.published = lambda pid: False   # the fixture is no file of this tree: these tests are of a puzzle not yet published
 base = puzzle_io.read_puzzle_file(Path("tools/fixtures/times-17379-model-solved.json"))
 by = {entry_id(e): e for e in base["entries"]}
@@ -297,6 +297,29 @@ flagged_pub = flags(("PARENTAL", 60), ("JUMP", 90))[1]
 check("a published puzzle's flagged light is not listed to be reopened", listed(flagged_pub) == [])
 S.committed_puzzle = lambda pid: unsolved_head
 check("an unpublished one's still is", listed(flagged_pub) == ["12-across"])
+# HEAD alone says so, whether or not the tree has the file: a grid promoted from a clues-only
+# record has none once its run is discarded, and the light just flagged was refused (book-9058).
+S.committed_puzzle = _committed
+import subprocess
+with tempfile.TemporaryDirectory() as tmp:
+    git = lambda *a: subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *a], cwd=tmp, check=True,
+                                    capture_output=True)
+    held = Path(tmp, "puzzles/book/2005/book-1.json")
+    held.parent.mkdir(parents=True)
+    held.write_text(json.dumps(solved_head))
+    git("init", "-q")
+    git("add", ".")
+    git("commit", "-qm", "x")
+    held.unlink()
+    root, S.ROOT = S.ROOT, Path(tmp)
+    check("a puzzle in HEAD whose file the tree lacks is published", S.published("book-1") is True)
+    check("one in neither HEAD nor the tree is not", S.published("book-9058") is False)
+    promoted = {**copy.deepcopy(flagged_puzzle), "id": "book-9058"}
+    check("so its flagged light goes back", "solution" not in {
+        entry_id(e): e for e in R.reopen(copy.deepcopy(promoted), ["12-across"], promoted)["entries"]}["12-across"])
+    S.ROOT = Path(tmp, "nowhere")
+    check("no HEAD to read says published", S.published("book-9058") is True)
+    S.ROOT = root
 
 # The sweep's picker: the whole index is reachable, a seen-empty id is never read twice, and
 # a missing index is an error, not an empty list.

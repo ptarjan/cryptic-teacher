@@ -74,6 +74,7 @@ import claude_call
 import gitio
 import json_merge
 import provenance
+import puzzle_paths
 from validate_base import letters  # an answer's A-Z, accents folded
 from groups import cells, entry_id, leader_of
 
@@ -429,11 +430,18 @@ def look(puzzle, ask=call_claude):
 
 
 def committed_puzzle(pid):
-    """The puzzle's file as HEAD holds it, or None when HEAD has none."""
-    from fetch_puzzle import resolve_puzzle
-    rel = Path(resolve_puzzle(pid)).resolve().relative_to(ROOT.resolve())
-    r = subprocess.run(["git", "show", f"HEAD:{rel}"], cwd=ROOT, capture_output=True, text=True, check=False)
-    return json.loads(r.stdout) if r.returncode == 0 else None
+    """The puzzle's file as HEAD holds it, or None when HEAD has none. Found in
+    HEAD, never by the tree's own file: a grid promoted from a clues-only record
+    has none once its run is discarded, and that read as an error, so
+    published() refused to reopen a light the look had just flagged (book-9058)."""
+    folder = f"puzzles/{puzzle_paths.series_folder(pid)}/"
+    names = subprocess.run(["git", "ls-tree", "-r", "--name-only", "HEAD", folder],
+                           cwd=ROOT, capture_output=True, text=True, check=True).stdout.splitlines()
+    rel = next((n for n in names if n.endswith(f"/{pid}.json")), None)
+    if rel is None:
+        return None
+    return json.loads(subprocess.run(["git", "show", f"HEAD:{rel}"], cwd=ROOT, capture_output=True,
+                                     text=True, check=True).stdout)
 
 
 def published(pid):
@@ -447,7 +455,7 @@ def published(pid):
     try:
         head = committed_puzzle(pid)
         return head is not None and bool(puzzle_is_solved(head))
-    except (Exception, SystemExit):   # resolve_puzzle exits on a puzzle it cannot find
+    except (Exception, SystemExit):   # series_folder exits on an id of no series
         return True
 
 

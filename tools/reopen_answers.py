@@ -262,7 +262,8 @@ def reopen(puzzle, ids, ran=None, force=False):
     refused = [i for i in ids if i not in allowed]
     if refused:
         raise SystemExit(f"reopen_answers: {puzzle['id']}: {', '.join(refused)} cannot be "
-                         f"reopened — only a model answer left null or doubted by its annotation, once")
+                         f"reopened — only a model answer left null, doubted by its annotation or "
+                         f"flagged by the second look before it was published, once")
     by_id = {entry_id(e): e for e in puzzle["entries"]}
     log = dict((puzzle.get("solutions") or {}).get("reopened") or {})
     for eid in ids:
