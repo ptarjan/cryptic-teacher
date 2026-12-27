@@ -44,7 +44,7 @@ import local_config
 import progress
 import series as series_meta
 import wake_room
-from coverage_plans import SITE
+from coverage_plans import SCANS, SITE
 
 ROOT = Path(__file__).resolve().parent.parent
 HOME = Path.home()
@@ -224,7 +224,8 @@ def feed_events(marks):
                 continue
             ev = {"at": at, "paper": FEED_PAPERS.get(row["paper"], row["paper"]), "feed": True}
             if row.get("kind") == "queue":
-                out.append({**ev, "action": "queue", "until": epoch(row.get("starts"))})
+                out.append({**ev, "action": "queue", "until": epoch(row.get("starts")),
+                            "estimated": bool(row.get("estimated"))})
             elif row.get("kind") == "page":
                 action = row.get("action")
                 out.append({**ev, "key": row.get("date") or row.get("number"), "cause": row.get("cause"),
@@ -383,14 +384,15 @@ def record(state, where, ev):
     if action == "queue":
         for key in READ:
             pile = piles.get(f"{s}/{key}")
-            if pile is None or not ev.get("until"):
-                continue
+            if pile is None or not ev.get("until") or pile.get("why") and pile["until"] > at:
+                continue  # an owner's own `wait` stands until it ends
             # The queue gives a new start each time it slips: the first one given since the pile was worked on stands.
-            if pile.get("given", 0) <= last_touch(pile) or ev["until"] < pile["until"]:
-                pile.update(until=ev["until"], given=at)
+            if pile.get("given", -1) < last_touch(pile) or ev["until"] < pile["until"]:
+                pile.update(until=ev["until"], given=at, estimated=ev.get("estimated"))
         return
     if action == "wait":
-        piles.setdefault(f"{s}/{ev['pile']}", {"n": 0}).update(until=epoch(ev.get("until")), why=ev.get("why"), noted=at)
+        piles.setdefault(f"{s}/{ev['pile']}", {"n": 0}).update(until=epoch(ev.get("until")), why=ev.get("why"), noted=at,
+                                                                      estimated=False)
         return
     known = where.setdefault(s, {})
     pile = pile_of(state, known, ev)
@@ -509,6 +511,8 @@ def alarms(state, now):
         if at == "idle":
             line = (f"last worked on {local(max(pile.get('work', 0), pile.get('done', 0)))}" if pile.get("work") else
                     f"no work seen; it shrank before the count of {local(pile.get('fell'))}")
+            if pile.get("until"):
+                line += f"; it was to start by {local(pile['until'])}"
         elif at == "dark" and now - last_done(pile) >= DARK_IDLE and (
                 plan.owner == SITE or now - last_word(state) < FEED_STALE <= now - state.get("feed_since", now)):
             line = f"last finished one {local(last_done(pile))}; no record of the work between reaches the tracker"
@@ -533,6 +537,9 @@ def wake(state, now, tell=wake_room.wake):
         text = ("Pile tracker (tools/pile_track.py): nothing has worked on these piles of yours for an hour or more. Get "
                 "each moving, or say what it waits for: `python3 tools/pile_track.py wait PAPER PILE --until TIME --why "
                 "TEXT`. Work that no log shows is recorded with `note PAPER PILE`.\n" + "\n".join(line for _, line in rows[:LISTED]) + rest)
+        if room == SCANS:
+            text += ("\nThe reader's record names a page only when something is found, filed or ruled out, so a pile that is "
+                     "only being scanned looks idle here: say so with `wait`.")
         if tell(text, room, quiet=False) == 0:
             rooms[room] = now
             for name, _ in rows:
@@ -586,6 +593,8 @@ def public(state, now):
     for name, at in sorted(statuses(state, now).items()):
         s, key = name.split("/", 1)
         pile = state["piles"][name]
+        if at == "wait" and pile.get("estimated"):  # the reader's guess in today's order of its queue: no forecast of ours
+            at = "turn"
         row = {"work": int(pile.get("work", 0)), "done": int(pile.get("done", 0)), "today": sum(pile.get("hours", {}).values()),
                "until": int(pile["until"]) if at == "wait" else 0}
         out[s][key] = {"is": at, **{k: v for k, v in row.items() if v}}
