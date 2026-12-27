@@ -1395,6 +1395,8 @@ def hint_proved(puzzle):
         return bool(note.get("wordplay")) or len(note.get("definitions") or ()) > 1
     entries = puzzle.get("entries") or []
     proved = {i for e in entries if twice(e.get("annotation") or {}) for i in e.get("group") or [entry_id(e)]}
+    if not proved:
+        return set()
     letters = {(cell, e["direction"]) for e in entries if entry_id(e) in proved for cell in cells(e)}
     across = {"across": "down", "down": "across"}
     checked = {entry_id(e) for e in entries if entry_id(e) not in proved
