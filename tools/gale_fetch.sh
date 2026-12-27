@@ -38,6 +38,10 @@ python3 tools/gale_fetch.py "$@"
 rc=$?
 [ "$rc" -eq 75 ] || exit "$rc"
 echo "=== reload asked; moving the tree to origin/master ==="
-git fetch -q origin master && git reset -q --hard origin/master ||
-  { echo "the tree did not move; starting again in 60s"; sleep 60; }
+# Another tree's fetch in the shared repo can move origin/master mid-fetch ("cannot lock ref"): tried again, or the old
+# code runs on for CT_RELOAD_MIN_RUN more (2026-12-27).
+for try in 1 2 3 4 5; do
+  git fetch -q origin master && git reset -q --hard origin/master && break
+  echo "the tree did not move (try $try of 5)"; sleep 12
+done
 exec "$BASH" -c '. "$0"' "$PWD/tools/gale_fetch.sh" "$@"
