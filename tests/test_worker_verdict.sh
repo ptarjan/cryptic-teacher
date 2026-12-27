@@ -1,7 +1,8 @@
 #!/bin/bash
 # _worker_finish (tools/puzzle_worker.sh) run down each of its ways out: the facts it notes are the ones that
-# happened, tools/worker_verdict.py says of them what the shell did, and a Python that crashes, hangs or is not there
-# changes nothing the shell does (worker_shadow). The table itself: tests/test_worker_verdict.py.
+# happened, tools/worker_verdict.py says of them what the shell did, what it did is that verdict's action to the end
+# (its status, and what it put back, sent back, recorded, committed and alerted, in order), and a Python that crashes,
+# hangs or is not there changes nothing the shell does (worker_shadow). The table itself: tests/test_worker_verdict.py.
 #
 #     bash tests/test_worker_verdict.sh
 set -uo pipefail
@@ -18,7 +19,9 @@ calls="$d/calls"
 # Every step that would touch the tree, the index or a model is recorded instead.
 note() { printf '%s\n' "$*" | sed 's/cryptic-[a-z]*\.[A-Za-z0-9]*/TMP/g' >>"$calls"; }
 alert() { note "ALERT $*"; }
-discard_puzzle() { note "DISCARD $1"; }
+# The puzzle's file as it stands: "" as the run left it, " less its clues" once the failing ones were dropped.
+stands() { [ "$(cat "$d/p.json")" = '{}' ] || echo " less its clues"; }
+discard_puzzle() { note "DISCARD $1$(stands)"; }
 worker_salvage() { note "SALVAGE $1"; }
 worker_withdraw() { note "WITHDRAW $*"; }
 worker_await_preamble() { note "AWAIT $*"; }
@@ -52,11 +55,11 @@ python3() {
     "tools/puzzle_paths.py "*) echo "$d/p.json" ;;
     "tools/await_preamble.py "*) wants="WANTS$(cat "$d/looks")"; echo "${!wants}" ;;
     "tools/reopen_answers.py "*) echo "$REOPEN" ;;
-    "tools/drop_failed_clues.py "*) echo "$DROPS" ;;
-    "tools/discard_alert.py judge "*) echo "$JUDGE" ;;
+    "tools/drop_failed_clues.py "*) echo '{"dropped": 1}' >"$d/p.json"; echo "$DROPS" ;;
+    "tools/discard_alert.py judge "*) note "JUDGE$(stands)"; echo "$JUDGE" ;;
     "tools/second_look.py "*) echo "flagged: $LOOK" ;;
     "tools/blog_compare.py --unshipped "*) echo "$BLOG_KEPT" ;;
-    "tools/shape_queue.py --unshipped "*) echo "$ROWS" ;;
+    "tools/shape_queue.py --unshipped "*|"tools/shape_queue.py --mark-tried "*) echo "$ROWS" ;;
     "tools/annotate_check.py --reread "*) return 1 ;;
   esac
 }
@@ -78,46 +81,152 @@ finish() {   # NAME=value... -> its status, what it said and every step it took
   sed 's/cryptic-[a-z]*\.[A-Za-z0-9]*/TMP/g' "$d/said"
   cat "$calls"
 }
+# What the last way did, from its status to its last act: every step but the questions asked.
+acts() {
+  {
+    sed -n 's/^rc=\([0-9]*\) returned=\(1*\) .*queued=\(.*\)/\1\2 \3/; s/ |$//; T; s/^\([023]\) /\1 queued /; s/^11$/1 stays-due/; p; q' "$1"
+    sed -n 's/^python3 tools\/failed_inputs.py record annotate zz-1 --judged --reason */RECORD /
+      s/^python3 tools\/asked_nothing.py record \(.*\) zz-1/ASKED \1/
+      /^\(ALERT\|FIXRUN\|JUDGE\|DISCARD\|SALVAGE\|WITHDRAW\|AWAIT\|REOPEN\|LOOK-REOPEN\|COMMIT\|RECORD\|ASKED\)/{
+        s/ zz-1//; s#/tmp/[^ ]*/#D/#; s/^\(ALERT.\{60\}\).*/\1/; s/ *$//; p; }' "$1"
+  } | paste -sd';' | sed 's/;/; /g'
+}
 logged() { awk '{sub("shell=", "", $5); print $5}' "$d/verdicts" 2>/dev/null | xargs; }
 
-names=() wants_verdicts=() wants_facts=() args=()
-way() {   # name verdicts facts NAME=value...
-  names+=("$1"); wants_verdicts+=("$2"); wants_facts+=("$3")
-  shift 3
+names=() wants_verdicts=() wants_facts=() wants_acts=() args=()
+way() {   # name verdicts facts acts NAME=value...
+  names+=("$1"); wants_verdicts+=("$2"); wants_facts+=("$3"); wants_acts+=("$4")
+  shift 4
   if [ $# -eq 0 ]; then args+=(""); else args+=("$(printf '%q ' "$@")"); fi
 }
-#   the way out                       the verdicts          facts of its last line
-way "a sound run"                     "ship"                "first=ok; what=Annotate"
-way "it withdrew"                     "withdraw"            "withdrawn=beaten" WITHDRAWN=beaten
-way "the disk refused a file"         "put-back"            "disk_refused=1; untouched=1" CHANGED="" SAID="deferred: permission denied on the media disk (/m/a)"
-way "the disk is away"                "put-back"            "disk_away=1; untouched=1" CHANGED="" AWAY=1
-way "it lacks a preamble"             "await-preamble"      "wants=1D 4D" LOOK1="$BAD" WANTS1="1D 4D"
-way "a bag's turn limit"              "put-back"            "turn_limit=1" LOOK1="$BAD" WORKER_TURN_LIMIT=1
-way "the validator died"              "put-back"            "first=failed; log=; what=Annotate" LOOK1="Traceback: boom"
-way "the fix run mends it"            "fix ship"            "first=failed; fix_rc=0; fixed=1; log=zz-1: 3/4 annotated — FAIL /   ERROR: 5D: block gives II; second=ok" LOOK1="$BAD"
-way "the fix run withdraws"           "fix withdraw"        "withdrawn=cannot" LOOK1="$BAD" FIX_WITHDREW=cannot
-way "the fix run is cut off"          "fix resume"          "keep_cutoff=1; log=zz-1" LOOK1="$BAD" LOOK2="$BAD" FIX_RC=1 WORKER_KEEP_CUTOFF_FIX=1 SESSION=1
-way "cut off, nothing to resume"      "fix park"            "fix_rc=1; fixed=1; judge=alert; keep_cutoff=1" LOOK1="$BAD" LOOK2="$BAD" FIX_RC=1 WORKER_KEEP_CUTOFF_FIX=1
-way "cut off by the API's refusal"    "fix park"            "api_refused=1" LOOK1="$BAD" LOOK2="$BAD" FIX_RC=1 WORKER_KEEP_CUTOFF_FIX=1 SESSION=1 FIX_SAID="safeguards flagged this message"
-way "an answer goes back"             "fix reopen"          "reopen=5-down; reopened=1" LOOK1="$BAD" LOOK2="$BAD" REOPEN=5-down REOPEN_OK=1
-way "it could not go back"            "fix park"            "reopen=5-down; second=failed" LOOK1="$BAD" LOOK2="$BLANK" REOPEN=5-down
-way "a preamble lacking at the end"   "fix await-preamble"  "wants=1D" LOOK1="$BAD" LOOK2="$BAD" WANTS2=1D
-way "only blanks fail"                "fix ship-partial"    "deploys=1" LOOK1="$BAD" LOOK2="$BLANK"
-way "blanks the deploy refuses"       "fix park"            "log2=zz-1: 3/4 annotated — FAIL /   ERROR: 5D: no annotation. Every clue; second=failed" LOOK1="$BAD" LOOK2="$BLANK" DEPLOYS=""
-way "the failing clues dropped"       "fix ship-partial"    "drops=5-down; first=failed; fix_rc=0; fixed=1; judge=retry" LOOK1="$BAD" LOOK2="$BAD" LOOK3="$BLANK" DROPS=5-down JUDGE=retry
-way "dropped, still failing"          "fix park"            "drops=5-down" LOOK1="$BAD" LOOK2="$BAD" LOOK3="$BAD" DROPS=5-down
-way "the first discard"               "fix retry"           "judge=retry" LOOK1="$BAD" LOOK2="$BAD" JUDGE=retry
-way "the second"                      "fix park"            "judge=ledger" LOOK1="$BAD" LOOK2="$BAD" JUDGE=ledger
-way "the second look sends one back"  "reopen"              "look=12-across; look_reopened=1" LOOK=12-across LOOK_OK=1
-way "which fails, so it ships"        "ship"                "look=12-across; what=Annotate" LOOK=12-across
-way "nothing changed"                 "no-change"           "unchanged=1; untouched=1" CHANGED=""
-way "only its rows changed"           "ship-rows"           "rows=1; unchanged=1" CHANGED="" ROWS=2
-way "ours stands against the blog"    "ship-rows"           "blog_kept=3" CHANGED="" BLOG_KEPT=3 WHAT="Re-check against its blog:"
-way "dropped back to what it was"     "fix no-change"       "unchanged=1" LOOK1="$BAD" LOOK2="$BAD" LOOK3="$BLANK" DROPS=5-down CHANGED=""
-way "a bag's member"                  "ship"                "first=ok" WORKER_BATCH_ON=1
-way "its commit is refused"           "ship"                "first=ok" COMMIT_RC=1
+#   the way out, its verdicts
+#   the facts of its last line
+#   what it did
+way "a sound run" "ship" \
+  "first=ok; what=Annotate" \
+  "0; COMMIT Annotate"
+way "it withdrew" "withdraw" \
+  "withdrawn=beaten" \
+  "1; WITHDRAW beaten D/zz-1.fill" WITHDRAWN=beaten
+way "the disk refused a file" "put-back" \
+  "disk_refused=1; untouched=1" \
+  "1 stays-due; DISCARD" CHANGED="" SAID="deferred: permission denied on the media disk (/m/a)"
+way "the disk is away" "put-back" \
+  "disk_away=1; untouched=1" \
+  "1 stays-due; DISCARD" CHANGED="" AWAY=1
+way "it lacks a preamble" "await-preamble" \
+  "wants=1D 4D" \
+  "1; DISCARD; AWAIT 1D 4D" LOOK1="$BAD" WANTS1="1D 4D"
+way "a bag's turn limit" "put-back" \
+  "turn_limit=1" \
+  "1 stays-due; DISCARD" LOOK1="$BAD" WORKER_TURN_LIMIT=1
+way "the validator died" "put-back" \
+  "first=failed; log=; what=Annotate" \
+  "1 stays-due; ALERT Annotate: validate_annotations.py failed before checking it; DISCARD" LOOK1="Traceback: boom"
+way "the fix run mends it" "fix ship" \
+  "first=failed; fix_rc=0; fixed=1; log=zz-1: 3/4 annotated — FAIL /   ERROR: 5D: block gives II; second=ok" \
+  "0; FIXRUN; COMMIT Annotate" LOOK1="$BAD"
+way "the fix run withdraws" "fix withdraw" \
+  "withdrawn=cannot" \
+  "1; FIXRUN; WITHDRAW cannot D/zz-1.fill" LOOK1="$BAD" FIX_WITHDREW=cannot
+way "the fix run is cut off" "fix resume" \
+  "keep_cutoff=1; log=zz-1" \
+  "3; FIXRUN" LOOK1="$BAD" LOOK2="$BAD" FIX_RC=1 WORKER_KEEP_CUTOFF_FIX=1 SESSION=1
+way "cut off, nothing to resume" "fix park" \
+  "fix_rc=1; fixed=1; judge=alert; keep_cutoff=1" \
+  "1; FIXRUN; JUDGE; ALERT Annotate was discarded — it did not validate, so that puz; RECORD ERROR: 5D: block gives II; DISCARD" LOOK1="$BAD" LOOK2="$BAD" FIX_RC=1 WORKER_KEEP_CUTOFF_FIX=1
+way "cut off by the API's refusal" "fix park" \
+  "api_refused=1" \
+  "1; FIXRUN; JUDGE; ALERT Annotate was discarded — it did not validate, so that puz; RECORD ERROR: 5D: block gives II; DISCARD" LOOK1="$BAD" LOOK2="$BAD" FIX_RC=1 WORKER_KEEP_CUTOFF_FIX=1 SESSION=1 FIX_SAID="safeguards flagged this message"
+way "an answer goes back" "fix reopen" \
+  "reopen=5-down; reopened=1" \
+  "2; FIXRUN; DISCARD; REOPEN 5-down" LOOK1="$BAD" LOOK2="$BAD" REOPEN=5-down REOPEN_OK=1
+way "it could not go back" "fix park" \
+  "reopen=5-down; second=failed" \
+  "1; FIXRUN; DISCARD; REOPEN 5-down; JUDGE; ALERT Annotate was discarded — it did not validate, so that puz; RECORD ERROR: 5D: no annotation. Every clue; DISCARD" LOOK1="$BAD" LOOK2="$BLANK" REOPEN=5-down
+way "a preamble lacking at the end" "fix await-preamble" \
+  "wants=1D" \
+  "1; FIXRUN; DISCARD; AWAIT 1D" LOOK1="$BAD" LOOK2="$BAD" WANTS2=1D
+way "only blanks fail" "fix ship-partial" \
+  "deploys=1" \
+  "0; FIXRUN; COMMIT Annotate  alert   ERROR: 5D: no annotation. Every clue" LOOK1="$BAD" LOOK2="$BLANK"
+way "blanks the deploy refuses" "fix park" \
+  "log2=zz-1: 3/4 annotated — FAIL /   ERROR: 5D: no annotation. Every clue; second=failed" \
+  "1; FIXRUN; JUDGE; ALERT Annotate was discarded — it did not validate, so that puz; RECORD ERROR: 5D: no annotation. Every clue; DISCARD" LOOK1="$BAD" LOOK2="$BLANK" DEPLOYS=""
+way "the failing clues dropped" "fix ship-partial" \
+  "drops=5-down; first=failed; fix_rc=0; fixed=1; judge=retry" \
+  "0; FIXRUN; JUDGE less its clues; COMMIT Annotate p retry   ERROR: 5D: block gives II" LOOK1="$BAD" LOOK2="$BAD" LOOK3="$BLANK" DROPS=5-down JUDGE=retry
+way "dropped, still failing" "fix park" \
+  "drops=5-down" \
+  "1; FIXRUN; JUDGE; ALERT Annotate was discarded — it did not validate, so that puz; RECORD ERROR: 5D: block gives II; DISCARD" LOOK1="$BAD" LOOK2="$BAD" LOOK3="$BAD" DROPS=5-down
+way "the first discard" "fix retry" \
+  "judge=retry" \
+  "1; FIXRUN; JUDGE; DISCARD" LOOK1="$BAD" LOOK2="$BAD" JUDGE=retry
+way "the second" "fix park" \
+  "judge=ledger" \
+  "1; FIXRUN; JUDGE; RECORD ERROR: 5D: block gives II; DISCARD" LOOK1="$BAD" LOOK2="$BAD" JUDGE=ledger
+way "the second look sends one back" "reopen" \
+  "look=12-across; look_reopened=1" \
+  "2; LOOK-REOPEN 12-across" LOOK=12-across LOOK_OK=1
+way "which fails, so it ships" "ship" \
+  "look=12-across; what=Annotate" \
+  "0; LOOK-REOPEN 12-across; COMMIT Annotate" LOOK=12-across
+way "nothing changed" "no-change" \
+  "unchanged=1; untouched=1" \
+  "0; SALVAGE; RECORD the run exited cleanly but wrote no annotation" CHANGED=""
+way "only its rows changed" "ship-rows" \
+  "rows=1; unchanged=1" \
+  "0; SALVAGE; RECORD the run exited cleanly but wrote no annotation; COMMIT Annotate   the run exited cleanly but wrote no annotation" CHANGED="" ROWS=2
+way "ours stands against the blog" "ship-rows" \
+  "blog_kept=3" \
+  "0; COMMIT Re-check against its blog:" CHANGED="" BLOG_KEPT=3 WHAT="Re-check against its blog:"
+way "dropped back to what it was" "fix no-change" \
+  "unchanged=1" \
+  "0; FIXRUN; JUDGE less its clues; ALERT Annotate shipped without 5-down, which failed twice, so tha; SALVAGE; RECORD the run exited cleanly but wrote no annotation" LOOK1="$BAD" LOOK2="$BAD" LOOK3="$BLANK" DROPS=5-down CHANGED=""
+way "a bag's member" "ship" \
+  "first=ok" \
+  "0 queued zz-1|||" WORKER_BATCH_ON=1
+way "its commit is refused" "ship" \
+  "first=ok" \
+  "1; COMMIT Annotate" COMMIT_RC=1
+way "a deferred file is no alert" "put-back" \
+  "first=failed; log=; what=Annotate" \
+  "1 stays-due; DISCARD" LOOK1="deferred: media disk not mounted (/m)"
+way "blanks the deploy refuses of a file with clues dropped" "fix park" \
+  "drops=5-down" \
+  "1; FIXRUN; JUDGE; ALERT Annotate was discarded — it did not validate, so that puz; RECORD ERROR: 5D: block gives II; DISCARD" LOOK1="$BAD" LOOK2="$BAD" LOOK3="$BLANK" DROPS=5-down DEPLOYS=""
+way "the failing clues dropped, a second time" "fix ship-partial" \
+  "judge=alert" \
+  "0; FIXRUN; JUDGE less its clues; ALERT Annotate shipped without 5-down, which failed twice, so tha; COMMIT Annotate p alert   ERROR: 5D: block gives II" LOOK1="$BAD" LOOK2="$BAD" LOOK3="$BLANK" DROPS=5-down
+way "one no rerun can mend" "fix park" \
+  "judge=silent" \
+  "1; FIXRUN; JUDGE; RECORD ERROR: 5D: block gives II; DISCARD" LOOK1="$BAD" LOOK2="$BAD" JUDGE=silent
+way "the second look sends one of a partial back" "fix reopen" \
+  "look_reopened=1" \
+  "2; FIXRUN; LOOK-REOPEN 12-across" LOOK1="$BAD" LOOK2="$BLANK" LOOK=12-across LOOK_OK=1
+way "a partial with only its rows changed" "fix ship-rows" \
+  "rows=1; second=failed; unchanged=1" \
+  "0; FIXRUN; SALVAGE; RECORD the run exited cleanly but wrote no annotation; COMMIT Annotate  alert the run exited cleanly but wrote no annotation" LOOK1="$BAD" LOOK2="$BLANK" CHANGED="" ROWS=1
+way "a bag's member put back" "put-back" \
+  "turn_limit=1" \
+  "1 stays-due; DISCARD" LOOK1="$BAD" WORKER_TURN_LIMIT=1 WORKER_BATCH_ON=1
+way "a bag's member, partial" "fix ship-partial" \
+  "drops=5-down" \
+  "0 queued zz-1|p|retry|  ERROR: 5D: block gives II; FIXRUN; JUDGE less its clues" LOOK1="$BAD" LOOK2="$BAD" LOOK3="$BLANK" DROPS=5-down JUDGE=retry WORKER_BATCH_ON=1
+way "a bag's member with only its rows changed" "ship-rows" \
+  "rows=1; unchanged=1" \
+  "0 queued zz-1|||the run exited cleanly but wrote no annotation; SALVAGE; RECORD the run exited cleanly but wrote no annotation" CHANGED="" ROWS=1 WORKER_BATCH_ON=1
+way "a field's backfill that changed nothing" "no-change" \
+  "what=Backfill indicators for" \
+  "0; ASKED indicators" CHANGED="" WHAT="Backfill indicators for"
+way "so too at its turn limit, which is no answer" "no-change" \
+  "turn_limit=1" \
+  "0" CHANGED="" WHAT="Backfill indicators for" WORKER_TURN_LIMIT=1
+way "a shape rule's backfill that changed nothing" "ship-rows" \
+  "rows=1; unchanged=1" \
+  "0; COMMIT Backfill wordplay.anaStandIn for" CHANGED="" WHAT="Backfill wordplay.anaStandIn for" ROWS=1
 
-echo "each way out: the shell's verdicts, the same from the Python, and the facts"
+echo "each way out: the shell's verdicts, the same from the Python, what it did, and the facts"
 WORKER_VERDICT_LOG="$d/verdicts"
 for i in "${!names[@]}"; do
   rm -f "$d/verdicts"
@@ -125,6 +234,7 @@ for i in "${!names[@]}"; do
   echo " ${names[$i]}"
   shadow_agrees "$d/verdicts" "${wants_verdicts[$i]}"
   last=$(tail -n 1 "$d/verdicts")
+  check "what it did" "$(acts "$d/plain.$i")" "${wants_acts[$i]}"
   check "its facts" "$([[ "$last" == *"${wants_facts[$i]}"* ]] && echo there || echo "$last")" there
 done
 check "between them they reach every verdict of the table" \
