@@ -1558,6 +1558,8 @@ def cmd_pack_warm(a):
     root = batch_dir(a.share)
     inp, state = root / "in", Path(a.state)
     cache = Path(a.share or share_root()) / "archive_org_editions"
+    if cache.is_symlink():  # a share made for packing alone: the manifests know the folder by its own name (media_manifest.on_media),
+        cache = Path(os.readlink(cache))  # and listing it instead opens the unreadable placeholder of an edition not copied here
     reread, out = queue_args()
     reread = a.reread or reread
     puzzles = a.puzzles or out
