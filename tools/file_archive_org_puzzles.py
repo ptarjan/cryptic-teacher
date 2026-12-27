@@ -207,6 +207,7 @@ import listed_solution
 import trove_solution_ocr
 import ocr_retry
 import vlm_reader as vlm
+import blank_eye
 from file_penguin_puzzle import separators
 from groups import entry_id, join_shared
 import dir_cache
@@ -15182,6 +15183,40 @@ def faint_windows(d, hit, which):
     return [(b[2], [tuple(w) for w in held[",".join(map(str, b))]]) for b in boxes]
 
 
+#: BLANK_EYE (read-time, any paper; tools/blank_eye.py): a light BLANK_RELAY's cached lines leave blank is asked of the VLM
+#: in the column the page's lines place it in, and laid only where one OCR reader's lines print the same letters under the
+#: light's number. Runs before FAINT_LINES: an ask takes seconds of the card, the faint reading minutes of a core. Only on
+#: a page with at most BLANK_EYE_MOST such lights.
+BLANK_EYE = True
+BLANK_EYE_MOST = 6
+
+
+def eye_clues_of(reply, plain, cells):
+    """[(number, words, count or None)] of the VLM's column `reply`; a `plain` print sets no counts."""
+    if plain:
+        return [(n, words, None) for n, words, _ in vlm_plain_entries(reply)]
+    return [(n, words, count) for n, words, count in vlm_clues(reply) if ftp.count(count) == cells]
+
+
+def eye_relaid(d, hit, readers, entries, rest):
+    """{light: (text, count)} of each light of `rest` BLANK_EYE lays among the clues `entries` holds. A spooled or lost
+    ask lays nothing and leaves vlm_reader's missed flag set, so the read is not written."""
+    if not BLANK_EYE or not vlm.URL or not rest or len(rest) > BLANK_EYE_MOST or hit.get("leaf") is None:
+        return {}
+    cols, planned, pitch = blank_eye.plan(readers, entries, rest)
+    if not planned:
+        return {}
+    img, replies = page(d, hit["leaf"]), {}
+    with vlm.because("eye:" + ",".join(sorted(planned))):
+        for i, numbers in blank_eye.asks(planned):
+            try:
+                replies[i] = vlm.ask(vlm.crop(img, cols[i]), vlm.clues_prompt(numbers), max_tokens=vlm.READ_CLUES_TOKENS)
+            except RuntimeError:
+                pass  # spooled, or the VLM gone: the other columns are still asked
+    return {lid: new for lid in planned
+            if (new := blank_eye.judge(readers, entries, lid, planned, cols, pitch, replies, eye_clues_of))}
+
+
 def blank_relaid(d, hit, puzzle):
     """(puzzle, [the lights laid], BLANK_RELAY): each light of `puzzle` with no clue text, no part of a linked clue, given the clue
     blank_relaid_text lays from the page's cached lines; two lights given the same words keep neither."""
@@ -15196,6 +15231,8 @@ def blank_relaid(d, hit, puzzle):
         return puzzle, []
     lines = _cut_lines(readers)
     got = {lid: new for lid in empty if (new := blank_relaid_text(readers, lines, entries, lid))}
+    held = {k: {**e, "clue": {"text": got[k][0], "enumeration": got[k][1]}} if k in got else e for k, e in entries.items()}
+    got.update(eye_relaid(d, hit, readers, held, [lid for lid in empty if lid not in got]))
     if FAINT_LINES and (rest := [lid for lid in empty if lid not in got]):
         try:
             wider = [windows + faint_windows(d, hit, which) for windows, which in zip(readers, list(READERS)[:2])]
@@ -15209,7 +15246,9 @@ def blank_relaid(d, hit, puzzle):
     if not got:
         return puzzle, []
     import dashes
-    out = [{**e, "clue": {"text": dashes.normal(got[lid][0]), "enumeration": got[lid][1]}} if (lid := entry_id(e)) in got else e
+    plain = blank_eye.plain_print(entries)  # a print with no counts: the count filed is the grid's
+    out = [{**e, "clue": {"text": dashes.normal(got[lid][0]), "enumeration": got[lid][1],
+                          **({"countFrom": "grid"} if plain else {})}} if (lid := entry_id(e)) in got else e
            for e in puzzle["entries"]]
     return {**puzzle, "entries": out}, sorted(got)
 
