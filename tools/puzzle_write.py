@@ -348,7 +348,7 @@ def write_puzzle_file(path, puzzle, generator=None, dry_run=False, awaits=True):
         if (waiting := clues_only.find(puzzle["id"])) is not None:
             waiting.unlink()
         if held is None or (_CLUE_INDEX is not None
-                            and _CLUE_INDEX_DIR == puzzle_paths.PUZZLE_DIR):
+                            and _CLUE_INDEX_DIR[0] == puzzle_paths.PUZZLE_DIR):
             clue_index().add(puzzle["id"], puzzle)
         for book, book_path in yielded:
             retire_yielded_book(book, book_path, puzzle["id"])
@@ -779,7 +779,7 @@ def retire_yielded_book(book, path, new_id):
     what the book printed. Its clue-index entry goes, so the copy is not judged against the newspaper puzzle again.
     Returns whether the row was not there yet."""
     import renamed_ids
-    if _CLUE_INDEX is not None and _CLUE_INDEX_DIR == puzzle_paths.PUZZLE_DIR:
+    if _CLUE_INDEX is not None and _CLUE_INDEX_DIR[0] == puzzle_paths.PUZZLE_DIR:
         _CLUE_INDEX.discard(book)
     m = puzzle_paths.PUZZLE_DIR.parent / "tools" / "data" / "renamed_ids.json"
     m.parent.mkdir(parents=True, exist_ok=True)

@@ -814,6 +814,7 @@ def file_originals(identifier, write=False, err=sys.stderr, root=None, puzzle_ro
     import carry_reprint_answers
     import clues_only
     import series as series_meta
+    from puzzle_write import clue_index
     text = text_of(identifier) if text is None else text
     out = {"records": 0, "copies": 0, "done": [], "left": {}, "disagree": {}, "agree": [0, 0]}
     if text is None:
@@ -827,9 +828,14 @@ def file_originals(identifier, write=False, err=sys.stderr, root=None, puzzle_ro
     taken = matches(keys, filed)[0]
     owned = {id(k) for k in taken.values()}
     free = [k for k in keys if id(k) not in owned]
+    if clean and not free:   # no key left to pass on, and a worker's solve is asked for nothing else
+        return out
+    # Without git's look at every file for an unstaged edit: a worker asks this in its turn to commit, and what is
+    # found is read from its file below (clues_match).
+    index = clue_index(edits=False)
     claims = defaultdict(list)
     for r in records:
-        hit = clues_only.copy_of(r)
+        hit = clues_only.copy_of(r, index)
         if not hit:
             continue
         oid = hit[0]

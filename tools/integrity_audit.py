@@ -346,6 +346,13 @@ def _store(conn, new):
     The clue keys go in sorted, so each page of the index is written once a batch: in the order the puzzles
     come, every key lands on another page, and a full rebuild wrote 100 times the file's size."""
     clues = []
+    # The pages it will change are read before the write starts, a random read a key: under the write lock another
+    # run's write waited for them, and gave up after its minute.
+    conn.execute("PRAGMA cache_size=-65536")
+    wanted = sorted({k for _, (_, _, keys, _) in new for k in keys})
+    for i in range(0, len(wanted), 500):
+        part = wanted[i:i + 500]
+        conn.execute(f"SELECT count(*) FROM clues WHERE key IN ({','.join('?' * len(part))})", part).fetchone()
     with conn:
         for blob, (pid, digest, keys, held) in new:
             cur = conn.execute("INSERT OR IGNORE INTO rows(blob, pid, digest, nkeys, held) VALUES(?,?,?,?,?)",

@@ -13,4 +13,7 @@ CT_SPARSE="tools"
 CT_REMOVE_TREE=1
 . "$(dirname "$0")/nightly_worktree.sh"
 cd "$(dirname "$0")/.." || exit 1
-exec python3 tools/burn_review.py "$@"
+# The day's quiet hour also puts what was appended to the clue index in its place (tools/clue_index.py fold).
+nice -n 19 python3 tools/clue_index.py --fold; folded=$?
+python3 tools/burn_review.py "$@"; rc=$?
+exit $((rc ? rc : folded))

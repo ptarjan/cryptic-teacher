@@ -11,16 +11,19 @@ StoredClueIndex answers the same questions off a sqlite store of every file
 content's clue keys, keyed by git blob sha, so a write looks up its own clues
 instead of parsing the whole corpus first.
 """
+import contextlib
 import difflib
 import functools
 import hashlib
 import inspect
+import itertools
 import json
 import re
 import sqlite3
 import sys
 import time
 from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import puzzle_paths
@@ -316,21 +319,36 @@ class ClueIndex:
 
 class StoredClueIndex:
     """ClueIndex.build() of the real corpus, read off STORE_DIR instead of
-    parsing every file: one row per distinct file content (git blob sha ->
-    id, number of clue keys) and one (clue key, row) pair per key, indexed by
-    key. A content is parsed once, by whichever process first meets it, under
-    a lock so that units starting together do not all parse the same files.
+    parsing every file. The store has, by file content (git blob sha):
+
+      rows    its id and number of clue keys: small, as every open() reads it all
+      keys    its clue keys
+      clues   (hash of a clue key, row), in the order of the hash: which rows hold a key
+      fresh   all of the above for a content met since the last fold(), a row each
+
+    A content is parsed once, by whichever process first meets it, and only
+    appended to `fresh`: putting ~30 keys a puzzle in their places in `clues`
+    reads a page of the disk for each, minutes for a morning's puzzles on a busy
+    machine. fold() does that at a quiet hour. Nothing here waits for another
+    process: each reads what the store lacks for itself, keeps it in memory, and
+    stores it if the store is free. (But for a store of nothing, or lacking WHOLE
+    files: one process fills it, and the others wait.)
+
+    A hash only finds the rows worth a look: what they share is counted on the keys.
     The store's file name carries a hash of norm() and clue_keys(), so code
     that keys clues differently never reads keys made by other code.
 
-    The corpus is listed once, at open(), as ClueIndex.build() reads it once;
-    add() and discard() change this process's view only, as on a ClueIndex.
-    Any sqlite failure falls back to ClueIndex.build(): a store that cannot be
-    read answers nothing, it never answers "no copy"."""
+    The corpus is listed once, at open(), as ClueIndex.build() reads it once, and
+    the store is read as it was then (one read transaction), whatever is folded or
+    dropped meanwhile; add() and discard() change this process's view only, as on
+    a ClueIndex. Any sqlite failure falls back to ClueIndex.build(): a store that
+    cannot be read answers nothing, it never answers "no copy"."""
 
-    def __init__(self, conn, files, names):
+    def __init__(self, conn, files, names, fresh):
         self.conn = conn
         self.files, self.names = files, names   # listing(), and the names of it the index holds
+        #: row -> (file content, id in it, its keys), of the contents not in `rows`: numbered from -1 down here
+        self.fresh = {-n: (blob, pid, keys) for n, (blob, (pid, keys)) in enumerate(fresh.items(), 1)}
         self.found = {}                   # id -> (row, number of clue keys), of the rows looked at
         self.looked = {}                  # row -> the ids it is the file of, of the same
         self.mine = {}                    # id -> keys added here, None: discarded
@@ -342,7 +360,8 @@ class StoredClueIndex:
         every open(), with the rows it is made from, it was a third of the processor time of each command that
         writes one puzzle."""
         rows = {blob: (rid, pid, n) for rid, blob, pid, n in
-                self.conn.execute("SELECT id, blob, pid, nkeys FROM rows")}
+                self.conn.execute("SELECT id, lower(hex(blob)), pid, nkeys FROM rows")}
+        rows.update((blob, (rid, pid, _count(keys))) for rid, (blob, pid, keys) in self.fresh.items())
         out = {}
         for name in self.names:           # the last file of an id wins, as in build()
             rid, pid, n = rows.get(self.files[name], (None, None, -1))   # none: gone since the listing
@@ -363,6 +382,15 @@ class StoredClueIndex:
         """{file stem: the last name with it}: the file that is an id's when two are."""
         return {name[name.rfind("/") + 1:-5]: name for name in self.names}
 
+    @functools.cached_property
+    def _fresh_of(self):
+        """{clue key: the rows of `fresh` that hold it}."""
+        out = defaultdict(list)
+        for row, (_, _, keys) in self.fresh.items():
+            for k in keys or ():
+                out[k].append(row)
+        return out
+
     def content(self, pid):
         """The git blob sha of the file named for `pid` as listed at open(), None where there is none or this
         process changed it (mine)."""
@@ -370,28 +398,40 @@ class StoredClueIndex:
 
     def _ids_of(self, rows):
         """{row: the ids it is the file of} for `rows`, their sizes left in `found`."""
-        for part in _chunks([r for r in rows if r not in self.looked], 500):
-            for row, blob, pid, n in self.conn.execute(
-                    f"SELECT id, blob, pid, nkeys FROM rows WHERE id IN ({','.join('?' * len(part))})", part).fetchall():
-                ids = self.looked[row] = []
-                for name in self._names_of.get(blob, ()):
-                    other = pid or Path(name).stem
-                    if self._last.get(other, name) == name and other not in ids:
-                        ids.append(other)
-                        self.found[other] = (row, n)
+        new = [r for r in rows if r not in self.looked]
+        met = [(r, self.fresh[r][0], self.fresh[r][1], _count(self.fresh[r][2])) for r in new if r < 0]
+        for part in _chunks([r for r in new if r >= 0], 500):
+            met += self.conn.execute("SELECT id, lower(hex(blob)), pid, nkeys FROM rows"
+                                     f" WHERE id IN ({_marks(part)})", part).fetchall()
+        for row, blob, pid, n in met:
+            ids = self.looked[row] = []
+            for name in self._names_of.get(blob, ()):
+                other = pid or Path(name).stem
+                if self._last.get(other, name) == name and other not in ids:
+                    ids.append(other)
+                    self.found[other] = (row, n)
         return {r: self.looked.get(r, ()) for r in rows}
+
+    def _keys_of(self, row):
+        """The clue keys of the file content of `row`."""
+        if row < 0:
+            return self.fresh[row][2] or set()
+        [(keys,)] = self.conn.execute("SELECT keys FROM keys WHERE id=?", (row,))
+        return set(json.loads(keys))
 
     def _hits(self, keys, least):
         """{id: how many of `keys` it holds}, of the ids holding `least` or more by the store, and of every one added
         here."""
-        keys = list(keys)
-        per_row = Counter()
-        for part in _chunks(keys, 500):
+        keys = set(keys)
+        per_row = Counter(row for k in keys for row in self._fresh_of.get(k, ()))
+        for part in _chunks(sorted({_hash(k) for k in keys}), 500):
             per_row.update(dict(self.conn.execute(
-                f"SELECT id, count(*) FROM clues WHERE key IN ({','.join('?' * len(part))})"
-                " GROUP BY id", part)))
+                f"SELECT id, count(*) FROM clues WHERE h IN ({_marks(part)}) GROUP BY id", part)))
+        # Another key of the same hash counts too: what a row shares is counted on its keys.
+        near = {row: len(keys & self._keys_of(row)) if row >= 0 else shared
+                for row, shared in per_row.items() if shared >= least}
+        near = {row: shared for row, shared in near.items() if shared >= least}
         hits = Counter()
-        near = {row: shared for row, shared in per_row.items() if shared >= least}
         for row, ids in self._ids_of(list(near)).items():
             for other in ids:
                 if other not in self.mine:
@@ -408,11 +448,13 @@ class StoredClueIndex:
             try:
                 return cls._open(store_dir, edits)
             except sqlite3.Error as err:
+                busy = _busy(err)   # in use is not broken: it stays
                 print(f"clue index store {_store_path(store_dir)}: {err!r}; "
-                      + ("rebuilding it" if attempt == 1 else "building in memory"),
+                      + ("building in memory" if attempt == 2 else "trying again" if busy else "rebuilding it"),
                       file=sys.stderr)
-                for f in store_dir.glob(_store_path(store_dir).name + "*"):
-                    f.unlink(missing_ok=True)
+                for f in () if busy else store_dir.glob(_store_path(store_dir).name + "*"):
+                    if f.suffix != ".lock":
+                        f.unlink(missing_ok=True)
         return _Memory(ClueIndex.build())
 
     @classmethod
@@ -425,45 +467,24 @@ class StoredClueIndex:
         for old in store_dir.glob("clue-keys-*.sqlite*"):
             if not old.name.startswith(path.name) and _days_old(old) > 2:
                 old.unlink(missing_ok=True)
-        conn = sqlite3.connect(path, timeout=600)
-        conn.execute("PRAGMA journal_mode=WAL")
-        conn.executescript(
-            "CREATE TABLE IF NOT EXISTS rows(id INTEGER PRIMARY KEY, blob TEXT UNIQUE,"
-            " pid TEXT, nkeys INTEGER);"
-            "CREATE TABLE IF NOT EXISTS clues(key TEXT, id INTEGER, PRIMARY KEY(key, id)) WITHOUT ROWID;"
-            "CREATE INDEX IF NOT EXISTS clues_id ON clues(id);")
-        rows = {blob for blob, in conn.execute("SELECT blob FROM rows")}
-        if any(files[n] not in rows for n in names):
-            import fcntl
-            with open(path.with_name(path.name + ".lock"), "a") as lock:
-                fcntl.flock(lock, fcntl.LOCK_EX)
-                rows = {blob: (rid, pid, n) for rid, blob, pid, n in
-                        conn.execute("SELECT id, blob, pid, nkeys FROM rows")}
-                root = puzzle_paths.PUZZLE_DIR.parent
-                with conn:
-                    for name in names:
-                        if files[name] in rows:
-                            continue
-                        try:
-                            data = (root / name).read_bytes()
-                        except OSError:
-                            continue
-                        # A file rewritten since the listing is stored as what was read.
-                        blob = files[name] = hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
-                        if blob in rows:
-                            continue
-                        pid, keys = _parse(data)
-                        cur = conn.execute("INSERT INTO rows(blob, pid, nkeys) VALUES(?,?,?)",
-                                           (blob, pid, -1 if keys is None else len(keys)))
-                        conn.executemany("INSERT INTO clues VALUES(?,?)",
-                                         ((k, cur.lastrowid) for k in keys or ()))
-                        rows[blob] = (cur.lastrowid, pid, -1 if keys is None else len(keys))
-                    live = {files[n] for n in names}
-                    if len(rows) > 1.5 * len(live) + 1000:
-                        dead = [rows.pop(b)[0] for b in list(rows) if b not in live]
-                        conn.executemany("DELETE FROM clues WHERE id=?", ((r,) for r in dead))
-                        conn.executemany("DELETE FROM rows WHERE id=?", ((r,) for r in dead))
-        return cls(conn, files, names)
+        _make(path)
+        conn = _connect(path)
+        have, fresh = _held(conn)
+        lacking = _lacking(files, names, have, fresh)
+        if len(lacking) > WHOLE:
+            conn.execute("COMMIT")
+            with _turn(path):
+                have, fresh = _held(conn)   # the one before may have filled it
+                conn.execute("COMMIT")
+                for _ in _read(path, files, _lacking(files, names, have, fresh), have):
+                    pass
+                del have, fresh
+                _fold(conn, None)
+            have, fresh = _held(conn)
+            lacking = _lacking(files, names, have, fresh)
+        for part in _read(path, files, lacking, have):
+            fresh.update(part)
+        return cls(conn, files, names, fresh)
 
     def add(self, pid, puzzle):
         self.add_keys(pid, clue_keys(puzzle))
@@ -511,10 +532,7 @@ class StoredClueIndex:
             hits.pop(pid, None)
 
             def theirs_of(other):
-                if other in self.mine:
-                    return self.mine[other]
-                return {k for (k,) in self.conn.execute(
-                    "SELECT key FROM clues WHERE id=?", (self.found[other][0],))}
+                return self.mine[other] if other in self.mine else self._keys_of(self.found[other][0])
             return _garbled(pid, keys, hits, self._size, theirs_of, similarity, threshold)
         except sqlite3.Error as err:
             print(f"clue index store: {err!r}; building in memory", file=sys.stderr)
@@ -525,10 +543,10 @@ class StoredClueIndex:
         if self.fallback:
             return self.fallback.pairs()
         try:
-            keys, held = defaultdict(set), {row for row, _ in self.by_pid.values()}
-            for k, row in self.conn.execute("SELECT key, id FROM clues"):
-                if row in held:
-                    keys[row].add(k)
+            held = {row for row, _ in self.by_pid.values()}
+            keys = {row: self._keys_of(row) for row in held if row < 0}
+            keys.update((row, set(json.loads(ks))) for row, ks in self.conn.execute("SELECT id, keys FROM keys")
+                        if row in held)
         except sqlite3.Error as err:
             print(f"clue index store: {err!r}; building in memory", file=sys.stderr)
             return self._memory().pairs()
@@ -561,9 +579,252 @@ class _Memory(StoredClueIndex):
 STORE_DIR = Path.home() / ".cache" / "cryptic-teacher"
 
 
-def _store_path(store_dir):
+#: The store's tables, by number: laid out otherwise, it is another file.
+LAYOUT = 2
+#: Lacking more files than this, a store is filled by one process while the others wait for it: each reading a good
+#: part of the corpus into its own memory would cost them all more. A day files under a thousand.
+WHOLE = 20000
+#: Files read, and stored, at a time, and how many at once.
+PART, READERS = 200, 8
+#: How long a process that has read what the store lacked waits to store it, before it leaves that to the next.
+STORE_WAIT_S = 2
+#: Rows folded in one write transaction, and dropped in one. Either rewrites most pages of `clues`.
+FOLD_ROWS, DROP_ROWS = 2000, 10000
+
+
+def _store_path(store_dir, layout=f"-{LAYOUT}"):
     code = (inspect.getsource(norm) + inspect.getsource(clue_keys)).encode()
-    return store_dir / f"clue-keys-{hashlib.sha1(code).hexdigest()[:12]}.sqlite"
+    return store_dir / f"clue-keys-{hashlib.sha1(code).hexdigest()[:12]}{layout}.sqlite"
+
+
+def _marks(items):
+    return ",".join("?" * len(items))
+
+
+def _hash(key):
+    """The 64 bits a clue key is looked up by, as sqlite's signed integer."""
+    return int.from_bytes(hashlib.blake2b(key.encode(), digest_size=8).digest(), "big", signed=True)
+
+
+def _count(keys):
+    return -1 if keys is None else len(keys)
+
+
+def _busy(err):
+    return (getattr(err, "sqlite_errorcode", None) or 0) & 0xFF in (sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED)
+
+
+def _connect(path, timeout=60):
+    conn = sqlite3.connect(path, timeout=timeout, isolation_level=None)
+    conn.execute("PRAGMA synchronous=NORMAL")
+    return conn
+
+
+@contextlib.contextmanager
+def _turn(path):
+    """Held by the one process that makes the store at `path`, or fills all of it."""
+    import fcntl
+    with open(path.with_name(path.name + ".lock"), "a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        yield
+
+
+def _make(path):
+    """The store at `path`, made if there is none: beside it, and moved into place whole."""
+    if path.exists():
+        return
+    with _turn(path):
+        if path.exists():
+            return
+        tmp = path.with_name(path.name + ".tmp")
+        for f in path.parent.glob(tmp.name + "*"):
+            f.unlink()
+        conn = _connect(tmp)
+        try:
+            conn.execute("PRAGMA page_size=16384")
+            conn.execute("PRAGMA journal_mode=WAL")
+            conn.executescript(
+                "CREATE TABLE rows(id INTEGER PRIMARY KEY, blob BLOB, pid TEXT, nkeys INTEGER);"
+                "CREATE TABLE keys(id INTEGER PRIMARY KEY, keys TEXT);"
+                "CREATE TABLE clues(h INTEGER, id INTEGER, PRIMARY KEY(h, id)) WITHOUT ROWID;"
+                "CREATE TABLE fresh(blob BLOB PRIMARY KEY, pid TEXT, nkeys INTEGER, keys TEXT);")
+            _adopt(conn, _store_path(path.parent, ""))
+        finally:
+            conn.close()   # its -wal goes into it
+        tmp.replace(path)
+
+
+def _adopt(conn, old):
+    """Take in the rows of the store of layout 1 at `old`, where there is one: the same keys by the same code, which
+    take hours to read off the puzzle files again."""
+    if not old.exists():
+        return
+    was = sqlite3.connect(f"file:{old}?mode=ro", uri=True, timeout=60)
+    try:
+        was.execute("BEGIN")
+        rows = {rid: (bytes.fromhex(blob), pid, n) for rid, blob, pid, n in
+                was.execute("SELECT id, blob, pid, nkeys FROM rows")}
+
+        def whole():
+            for rid, held in itertools.groupby(was.execute("SELECT id, key FROM clues ORDER BY id"), lambda r: r[0]):
+                if rid in rows:
+                    blob, pid, n = rows[rid]
+                    keys = [k for _, k in held]
+                    if len(keys) == n:
+                        yield blob, pid, n, json.dumps(keys)
+        conn.execute("BEGIN IMMEDIATE")
+        _take_in(conn, whole())
+        conn.execute("COMMIT")
+    except sqlite3.Error as err:
+        if conn.in_transaction:
+            conn.execute("ROLLBACK")
+        print(f"clue index store {old}: {err!r}; not taken over", file=sys.stderr)
+    finally:
+        was.close()
+
+
+def _held(conn):
+    """(the contents in `rows`, {content: (id in it, its keys)} of those in `fresh` alone), in a read transaction left
+    open: all that is read off `conn` until it ends is the store as it is now."""
+    conn.execute("BEGIN")
+    have = {blob for blob, in conn.execute("SELECT blob FROM rows")}
+    # One folded by now can be stored again by a process that opened before that.
+    fresh = {blob.hex(): (pid, set(json.loads(keys)) if n >= 0 else None) for blob, pid, n, keys in
+             conn.execute("SELECT blob, pid, nkeys, keys FROM fresh") if blob not in have}
+    return have, fresh
+
+
+def _lacking(files, names, have, fresh):
+    return [n for n in names if files[n] not in fresh and bytes.fromhex(files[n]) not in have]
+
+
+def _bytes(path):
+    try:
+        return path.read_bytes()
+    except OSError:
+        return None
+
+
+def _read(path, files, lacking, have):
+    """Read the files `lacking`, a part at a time, into the store at `path` if it is free: yields {content: (id in it,
+    its keys)} of each part, stored or not. `files` then names each as read: one rewritten since the listing is what
+    was read. A part another process stored meanwhile is not read again."""
+    if not lacking:
+        return
+    root = puzzle_paths.PUZZLE_DIR.parent
+    conn, storing = _connect(path, STORE_WAIT_S), True
+    try:
+        with ThreadPoolExecutor(READERS) as pool:
+            for part in _chunks(lacking, PART):
+                blobs = [bytes.fromhex(files[n]) for n in part]
+                out = {blob.hex(): (pid, set(json.loads(keys)) if n >= 0 else None) for blob, pid, n, keys in
+                       conn.execute(f"SELECT blob, pid, nkeys, keys FROM fresh WHERE blob IN ({_marks(blobs)})", blobs)}
+                part = [n for n in part if files[n] not in out]
+                new = []
+                for name, data in zip(part, pool.map(_bytes, [root / n for n in part])):
+                    if data is None:
+                        continue
+                    sha = hashlib.sha1(b"blob %d\0" % len(data) + data)
+                    blob = files[name] = sha.hexdigest()
+                    if blob in out or sha.digest() in have:
+                        continue
+                    pid, keys = out[blob] = _parse(data)
+                    new.append((sha.digest(), pid, _count(keys), json.dumps(sorted(keys or ()))))
+                storing = storing and _keep(conn, new)
+                yield out
+    finally:
+        conn.close()
+
+
+def _keep(conn, new):
+    """Append `new` to `fresh`; False when the store is not free, or cannot be written."""
+    try:
+        conn.execute("BEGIN IMMEDIATE")
+        conn.executemany("INSERT OR IGNORE INTO fresh VALUES(?,?,?,?)", new)
+        conn.execute("COMMIT")
+        return True
+    except sqlite3.OperationalError as err:
+        if conn.in_transaction:
+            conn.execute("ROLLBACK")
+        if not _busy(err):
+            print(f"clue index store: {err!r}; not storing what was read", file=sys.stderr)
+        return False
+
+
+def _take_in(conn, rows):
+    """Write `rows` (content, id in it, number of keys, the keys as json) to the three tables, in the transaction
+    `conn` is in. The hashes go in in their order, so that each page of `clues` is read and written once."""
+    conn.execute("CREATE TEMP TABLE taken(h INTEGER, id INTEGER)")
+    for blob, pid, n, keys in rows:
+        rid = conn.execute("INSERT INTO rows(blob, pid, nkeys) VALUES(?,?,?)", (blob, pid, n)).lastrowid
+        conn.execute("INSERT INTO keys VALUES(?,?)", (rid, keys))
+        conn.executemany("INSERT INTO taken VALUES(?,?)", [(_hash(k), rid) for k in json.loads(keys)])
+    conn.execute("INSERT OR IGNORE INTO clues SELECT h, id FROM taken ORDER BY h, id")
+    conn.execute("DROP TABLE taken")
+
+
+def _fold(conn, most):
+    """Move up to `most` rows of `fresh` (None: all) to the other tables, in one transaction; how many it moved. A
+    process that meets it goes on without storing (_keep), and a reader sees all of it or nothing."""
+    limit = -1 if most is None else most
+    if most is not None:   # The pages it will change are read before anyone can be kept waiting for them.
+        hashes = sorted({_hash(k) for keys, in conn.execute("SELECT keys FROM fresh LIMIT ?", (limit,))
+                         for k in json.loads(keys)})
+        for part in _chunks(hashes, 500):
+            conn.execute(f"SELECT count(*) FROM clues WHERE h IN ({_marks(part)})", part).fetchone()
+    conn.execute("BEGIN IMMEDIATE")
+    try:
+        have = {blob for blob, in conn.execute("SELECT blob FROM rows")}
+        moved = [blob for blob, in conn.execute("SELECT blob FROM fresh LIMIT ?", (limit,))]
+        _take_in(conn, (conn.execute("SELECT blob, pid, nkeys, keys FROM fresh WHERE blob=?", (blob,)).fetchone()
+                        for blob in moved if blob not in have))
+        conn.executemany("DELETE FROM fresh WHERE blob=?", ((blob,) for blob in moved))
+        conn.execute("COMMIT")
+    except BaseException:
+        conn.execute("ROLLBACK")
+        raise
+    return len(moved)
+
+
+def _drop_dead(conn, live):
+    """Drop the rows of contents not in `live` once they are a third of the store; how many. Another checkout that
+    holds one reads its file again."""
+    rows = conn.execute("SELECT id, blob FROM rows").fetchall()
+    if len(rows) <= 1.5 * len(live) + 1000:
+        return 0
+    dead = [rid for rid, blob in rows if blob not in live]
+    for part in _chunks(dead, DROP_ROWS):
+        hashes = sorted((_hash(k), rid) for rid in part
+                        for keys, in conn.execute("SELECT keys FROM keys WHERE id=?", (rid,)) for k in json.loads(keys))
+        conn.execute("BEGIN IMMEDIATE")
+        try:
+            conn.executemany("DELETE FROM clues WHERE h=? AND id=?", hashes)
+            conn.executemany("DELETE FROM keys WHERE id=?", ((r,) for r in part))
+            conn.executemany("DELETE FROM rows WHERE id=?", ((r,) for r in part))
+            conn.execute("COMMIT")
+        except BaseException:
+            conn.execute("ROLLBACK")
+            raise
+    return len(dead)
+
+
+def fold(store_dir=None):
+    """Bring the store up to date and put what was appended to it since the last time in its place, FOLD_ROWS at a
+    time; (rows folded, rows dropped). Run at a quiet hour (tools/burn_review.sh), and before CI saves the store."""
+    index = StoredClueIndex.open(store_dir, edits=False)
+    if index.fallback:
+        raise SystemExit("clue index: the store could not be used, so nothing is folded")
+    live = {bytes.fromhex(index.files[n]) for n in index.names}
+    index.conn.close()
+    conn = _connect(_store_path(STORE_DIR if store_dir is None else store_dir))
+    try:
+        conn.execute("PRAGMA cache_size=-65536")
+        folded = 0
+        while moved := _fold(conn, FOLD_ROWS):
+            folded += moved
+        return folded, _drop_dead(conn, live)
+    finally:
+        conn.close()
 
 
 def _days_old(path):
@@ -588,6 +849,20 @@ def _need(size):
     need = int(THRESHOLD * size)
     return need if need >= THRESHOLD * size else need + 1
 
+
+def main(argv):
+    if argv == ["--fold"]:
+        start = time.monotonic()
+        folded, dropped = fold()
+        print(f"clue index: folded {folded} puzzle contents, dropped {dropped}, {time.monotonic() - start:.0f}s")
+    elif argv == ["--refresh"]:
+        StoredClueIndex.open(edits=False)
+    elif argv:
+        raise SystemExit("usage: clue_index.py [--fold | --refresh]   (nothing: every near-duplicate pair)")
+    else:
+        for a, b, k, na, nb in ClueIndex.build().pairs():
+            print(f"{a} {b} {k} of {na}/{nb}")
+
+
 if __name__ == "__main__":
-    for a, b, k, na, nb in ClueIndex.build().pairs():
-        print(f"{a} {b} {k} of {na}/{nb}")
+    main(sys.argv[1:])

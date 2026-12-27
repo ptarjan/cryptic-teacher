@@ -433,7 +433,9 @@ jobs:
           CB_KEY: clue-index-${{ github.sha }}
           CB_GATE: "1"
           CB_PATH: ~/.cache/cryptic-teacher/clue-keys-*.sqlite*
-        run: bash tools/cache_bg.sh bg save clue
+        run: |
+          python3 tools/clue_index.py --fold   # what each run appended, put in its place
+          bash tools/cache_bg.sh bg save clue
       # Packed first (tools/cache_tar.sh), by the same background process.
       - name: Save the puzzle shims
         if: ${{ steps.rowwarmth.outputs.cold == 'true' || github.event_name == 'schedule' || fromJSON(steps.pages.outputs.rendered || '0') > 800 }}

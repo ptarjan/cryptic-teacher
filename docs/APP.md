@@ -925,7 +925,10 @@ times as long. So:
   new index does not name. The shim cache also carries
   `tools/shim_record.py`'s record of each shim's hash at its size and
   whole-second mtime, so the check reads only the shims whose stat moved. The authored puzzle's copy check reads
-  `tools/clue_index.py`'s store under `~/.cache`, carried the same way.
+  `tools/clue_index.py`'s store under `~/.cache`, carried the same way: a process
+  only appends the puzzles it lacks, and `clue_index.py --fold`, run before the
+  save here and by `tools/burn_review.sh` each night on the server, puts them in
+  their places.
 - **A row is keyed on what it reads, not on the code that makes that.**
   The index, difficulty and integrity rows carry the digest of their
   puzzle's view (`row_cache.VIEWED`), so an edit to the hint evaluator

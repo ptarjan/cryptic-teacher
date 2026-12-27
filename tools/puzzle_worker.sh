@@ -2058,6 +2058,8 @@ worker_commit_soon() {   # id what partial verdict pending
   printf '%s\n%s\n%s\n' "$BASHPID" "$2" "$3|$4|${5//$'\n'/ }" >"$dir/$1.tmp"
   mv "$dir/$1.tmp" "$dir/$1.wait"
   if declare -F on_commit_turn >/dev/null; then on_commit_turn; fi
+  # worker_carry reads the clue index for a book's puzzle: what was filed since is read into it here, before the turn.
+  case "$1" in book-*) python3 tools/clue_index.py --refresh >/dev/null 2>&1 || true ;; esac
   worker_in_turn worker_commit_waiting "$dir" "$@"
 }
 worker_commit_waiting() {   # dir id what partial verdict pending
