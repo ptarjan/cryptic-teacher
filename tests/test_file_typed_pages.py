@@ -711,6 +711,58 @@ def test_a_half_turned_grid_may_leave_an_unclued_light_uncounted():
     assert "with no clue" in typed.misprint_proven(told, clues)[1]
 
 
+def solved(rows, **faults):
+    """The clues of a told grid whose counts all fit, and the grid with the proof its printed solution gives."""
+    import reconstruct_grid as rg
+    lit = rg.light_cells(rows)
+    clues = {f"{n}-{d}": {"text": f"clue {n} {d}", "enumeration": str(len(c))} for (n, d), c in lit.items()}
+    return clues, {"rows": rows, **faults, "solution": {
+        "page": "No 3's page", "rows": rows, "letters": ["ABCD"] * len(rows), "typed": rows, "measured": rows,
+        "numbers": {str(n): list(c[0]) for (n, _), c in lit.items()}, "looked": "a test"}}
+
+
+def test_a_fault_of_the_page_files_on_its_printed_solution_alone():
+    said = "Some letters are omitted. Numbers in brackets refer to the full answers."
+    rows = ["....", ".b..", "....", "...."]
+    clues, told = solved(rows, answerCounts={"words": "numbers in brackets refer to the full answers", "lights": ["1-across"]})
+    clues["1-across"]["enumeration"] = "5"
+
+    def proven(preamble=said, told=told, clues=clues, **kw):
+        return typed.solution_proven({**told, "solution": {**told["solution"], **kw}}, clues, preamble)[0]
+    bent = ["r...", *rows[1:]]
+    assert proven() == {"1-across": 4} and proven(typed=bent) == {"1-across": 4} and proven(measured=bent) == {"1-across": 4}
+    for less in ({"typed": bent, "measured": bent}, {"rows": bent}, {"letters": ["ABC?"] * 4}, {"letters": ["ABC"] * 4},
+                 {"looked": ""}, {"page": ""}, {"numbers": {"1": [0, 0]}}, {"preamble": "All clues are normal."}, {"preamble": None}):
+        assert proven(**less) is None, less
+    assert proven(told={**told, "rows": bent}, rows=bent) is None  # neither first reading is the told grid
+    assert proven(clues={**clues, "3-down": {"text": "x", "enumeration": "9"}}) is None
+    for key in typed.SOLUTION_PROOF:
+        part = {k: v for k, v in told["solution"].items() if k != key}
+        assert typed.solution_proven({**told, "solution": part}, clues, said)[0] is None, key
+    assert typed.solution_proven({k: v for k, v in told.items() if k != "answerCounts"}, clues, said)[0] is None
+
+
+def test_a_clue_under_a_wrong_number_and_a_bar_left_out_keep_their_rows():
+    rows = ["....", ".b..", "....", "...."]
+    clues, told = solved(rows, clueNumber={"printed": "9-down", "light": "2-down"})
+    held = {"9-down" if k == "2-down" else k: v for k, v in clues.items()}
+    assert typed.solution_proven(told, held, None)[0] is None
+    assert typed.renumbered(told, held) == clues and typed.solution_proven(told, clues, None) == ({}, None)
+    (table, key, (was, belongs, _)), = typed.solution_rows("listener-0", told, clues)
+    assert (table, key, was, belongs) == ("clue_number_wrong", "listener-0/2-down", "9 clue 2 down (2)", "2 clue 2 down (2)")
+    long = {**clues, "2-down": {"text": "x", "enumeration": "4"}}
+    assert typed.solution_proven(told, long, None)[0] is None
+
+    clues, told = solved(rows, missingBar=[1, 1, "b"])
+    bare = typed.bars_flipped(rows, [[1, 1, "b"]])
+    assert bare == ["...."] * 4 and typed.bars_flipped(bare, [[1, 1, "b"], [1, 1, "r"]])[1] == ".+.."
+    assert typed.solution_proven(told, clues, None)[0] is None  # a first reading with the bar is not of a page without it
+    told["solution"].update(typed=bare, measured=bare)
+    assert typed.solution_proven(told, clues, None)[1] is None
+    (table, key, (was, belongs, _)), = typed.solution_rows("listener-0", told, clues)
+    assert (table, key, was, belongs) == ("diagram_bar_wrong", "listener-0/r2c2", ".", "b")
+
+
 def test_a_told_grids_open_runs_number_no_light():
     import file_gale_listener as fgl
     told = {"rows": ["....", "bbbb", "...."], "unnumberedRuns": [{"x": 0, "y": 0, "direction": "down"}]}
