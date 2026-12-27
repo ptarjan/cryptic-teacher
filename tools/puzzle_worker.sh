@@ -542,111 +542,115 @@ worker_read_filed() {   # id verdict why
 # rather than thrown away, once per conversation: returns 3 with the note
 # written and the conversation, its fill and its annotations kept, for the
 # caller to resume it.
+#
+# tools/worker_verdict.py's APPLY table decides which of these it is.
 worker_apply() {   # id fill log verdict sidfile [notefile]
-  local id="$1" fill="$2" log="$3" verdict="$4" sidfile="$5" notefile="${6:-}" judged="" said="$3" rc error why noreason=""
+  local id="$1" fill="$2" log="$3" verdict="$4" sidfile="$5" notefile="${6:-}" rc="" error why reason
+  local -A WORKER_FACTS=([unseen]=" unread filed hints hints_mended mended ")
+  local WORKER_VERDICT WORKER_SAID WORKER_LOUD
   # A run that took its work back has neither its fill nor its hints applied.
-  if why=$(worker_withdrawn "$id" "$log"); then
-    # Except a puzzle held as its clues alone that the run could not hint for want of its preamble's
-    # reading: its fill is filed and the preamble read, and the hints wait for the next run.
-    worker_file_unread "$id" "$fill" "$why" "$verdict" && return 5
-    worker_withdraw "$id" "$why" "$fill"
-    echo "withdrawn by the run — $why" >"$verdict"
-    return 2
-  fi
-  restore_puzzle "$id"
-  if [ -s "$fill" ]; then
-    # --no-reindex: the index is the caller's to rebuild when its run ends.
-    worker_chain fill "$id" "$fill" "$WORKER_MODEL" "${WORKER_EFFORT:-}" "$log" "$(worker_sid "$sidfile")" ${WORKER_BY:+--by "$WORKER_BY"}
-    worker_check apply tools/apply_solution.py "$id" --fill "$fill" --model "$WORKER_MODEL" --effort "${WORKER_EFFORT:-}" --no-reindex >"$verdict" 2>&1
-    rc=$?
-    [ "$rc" -eq 0 ] || worker_chain_end
-    # The media disk is away (downloads.py: "deferred: media disk not mounted", 75):
-    # the applier never judged the fill, so it is no verdict on the puzzle. The fill
-    # (and its .model/.effort), the conversation and the annotation file are kept,
-    # nothing is recorded, and the next launch applies the fill before any model call
-    # (worker_fill_deferred).
-    if [ "$rc" -eq 75 ]; then
-      # Or it refused this account a file (downloads.REFUSED_LINE, already alerted): the same, unjudged.
-      echo "  [$id] the media disk did not serve the check, so the fill is kept and applied at the next launch: $(worker_verdict_line "$verdict" | cut -c1-200)"
-      : >"${sidfile%.sid}.deferred"
-      return 4
-    fi
-    if [ "$rc" -eq 0 ]; then
-      rm -f "${CT_MAIN_CHECKOUT:-.}/.failed_fills/$id.reuse"
-      # The solver's own account outlives the run, for the miss diagnosis to
-      # read when the paper's key grades it.
-      worker_check keep-log tools/solve_misses.py keep-log "$id" "$log"
-      # A clues-only fill that left definitions blank for a preamble no one has read (the applier's
-      # UNREAD_NOTE line): the hints cannot be judged without the grants, so the preamble is read and
-      # filed with the fill, and the hints are the next run's, as for a run that withdrew over it.
-      if grep -q "^left to the preamble's reading:" "$verdict"; then
+  if why=$(worker_withdrawn "$id" "$log"); then WORKER_FACTS[withdrawn]="$why"; else worker_apply_fill; fi
+  while [ -z "$rc" ]; do
+    worker_ask apply
+    case "$WORKER_VERDICT" in
+      ask:unread) ! worker_file_unread "$id" "$fill" "$why" "$verdict" || WORKER_FACTS[unread]=1 ;;
+      withdraw)
+        worker_withdraw "$id" "$why" "$fill"
+        echo "withdrawn by the run — $why" >"$verdict"
+        rc=2 ;;
+      keep)
+        # The fill (and its .model/.effort), the conversation and the annotation file stay (worker_fill_deferred).
+        # A file the disk refused this account (downloads.REFUSED_LINE) was alerted there.
+        echo "  [$id] $WORKER_SAID: $(worker_verdict_line "$verdict" | cut -c1-200)"
+        : >"${sidfile%.sid}.deferred"
+        rc=4 ;;
+      ask:filed)
         worker_chain_end
-        worker_read_filed "$id" "$verdict" "its fill left definitions for the preamble to supply" && return 5
-        worker_withdraw "$id" "its fill left definitions blank for a preamble that could not be read" "$fill"
+        ! worker_read_filed "$id" "$verdict" "its fill left definitions for the preamble to supply" || WORKER_FACTS[filed]=1 ;;
+      filed) rc=5 ;;
+      withdraw-unread)
+        worker_withdraw "$id" "$WORKER_SAID" "$fill"
         echo "withdrawn: its preamble could not be read" >"$verdict"
-        return 2
-      fi
-      # The hints are the run's, so they land as its session's: that is where
-      # apply_annotations reads their author. Their validation is
-      # worker_finish's to act on; hints that did not land at all (2) leave
-      # the fill without them, and the rows they filed without their clues.
-      # WORKER_BY: the author's exact model id, for a run whose session is on another machine (tools/cloud_lane.sh).
-      CLAUDE_CODE_SESSION_ID="$(worker_sid "$sidfile")" worker_check by tools/annotate_check.py "$id" ${WORKER_BY:+--by "$WORKER_BY"} >>"$verdict" 2>&1
-      rc=$?
-      worker_chain_end
-      [ "$rc" -ne 2 ] && return 0
-      discard_puzzle "$id"
-      if worker_mend_hints "$id" "$fill" "$verdict" "$sidfile" "$notefile"; then
-        return 3
-      fi
-      rm -f "tools/_ann_$id.json" "tools/_puzzle_$id.json"
-      # apply_annotations' own refusal first: the lines after it are the
-      # validator's preview, which may not name what stopped the write.
-      # The refusal's own lines (the errors listed under its header, up to the
-      # blank line) are what stopped the write; the tail is the validator's
-      # advisory preview, which alone made cryptic-21452's alert read as if
-      # warnings had refused it.
-      alert "$WORKER_JOB solved $id but could not put its hints back on the fill, so nothing it wrote ships:"$'\n'"\`\`\`"$'\n'"$( { worker_refusal_lines "$verdict"; grep -v '^[[:space:]]*$' "$verdict" | tail -2; } | cut -c1-200)"$'\n'"\`\`\`"
-      # A validator error is a verdict on what the run wrote, so the puzzle is
-      # not solved again until its inputs change. A refusal with none (no
-      # session to land them as; an apply_annotations stop that is ours to
-      # fix, as cryptic-21452's was) is not recorded on purpose: the fill was
-      # good, so the next burn solves the puzzle again rather than parking it.
-      error=$(grep -E '^  ERROR' "$verdict" | head -1)
-      [ -z "$error" ] ||
-        python3 tools/failed_inputs.py record annotate "$id" --judged --reason "$error" || true
-      return 2
-    fi
-    judged=--judged said="$verdict"
-  else
+        rc=2 ;;
+      ask:hints) worker_apply_hints ;;
+      land) rc=0 ;;
+      ask:hints_mended)
+        discard_puzzle "$id"
+        ! worker_mend_hints "$id" "$fill" "$verdict" "$sidfile" "$notefile" || WORKER_FACTS[hints_mended]=1 ;;
+      refuse-hints | lose-hints)
+        rm -f "tools/_ann_$id.json" "tools/_puzzle_$id.json"
+        # apply_annotations' own refusal first: the lines after it are the
+        # validator's preview, which may not name what stopped the write.
+        # The refusal's own lines (the errors listed under its header, up to the
+        # blank line) are what stopped the write; the tail is the validator's
+        # advisory preview, which alone made cryptic-21452's alert read as if
+        # warnings had refused it.
+        alert "$WORKER_JOB solved $id but could not put its hints back on the fill, so nothing it wrote ships:"$'\n'"\`\`\`"$'\n'"$( { worker_refusal_lines "$verdict"; grep -v '^[[:space:]]*$' "$verdict" | tail -2; } | cut -c1-200)"$'\n'"\`\`\`"
+        if [ "$WORKER_VERDICT" = refuse-hints ]; then
+          error=$(grep -E '^  ERROR' "$verdict" | head -1)
+          python3 tools/failed_inputs.py record annotate "$id" --judged --reason "$error" || true
+        fi
+        rc=2 ;;
+      ask:mended)
+        if worker_mendable "$id" "$fill" "$verdict" "$sidfile" "$notefile"; then
+          WORKER_FACTS[mended]=1
+          discard_puzzle "$id"
+        fi ;;
+      resume) rc=3 ;;
+      no-fill)
+        worker_drop_solve
+        # The run's real cause (timeout, quota, refusal, turns), read from its output by tools/solve_feedback.py; its
+        # last line of chatter is often just "GUESS: none". A transient cause matches failed_inputs.TRANSIENT, so the
+        # record refuses it.
+        reason=$(python3 tools/solve_feedback.py why-no-fill "$log" 2>/dev/null)
+        python3 tools/failed_inputs.py record solve "$id" --reason "${reason:-$(worker_verdict_line "$log")}" && rc=1 || rc=2 ;;
+      answered) worker_drop_solve; rc=1 ;;
+      refuse | refuse-grid)
+        worker_drop_solve
+        [ "$WORKER_VERDICT" = refuse ] || worker_mark_fill "$id" "$fill"
+        python3 tools/failed_inputs.py record solve "$id" --judged --reason "$(worker_verdict_line "$verdict")" && rc=1 || rc=2 ;;
+      *) # The puzzle is put back, and the fill and its conversation kept for the next launch, as for the media disk.
+        worker_chain_end
+        worker_no_verdict "$id"
+        : >"${sidfile%.sid}.deferred"
+        rc=4 ;;
+    esac
+  done
+  return "$rc"
+}
+# Its steps, which share its variables. The fill, checked and written in from the puzzle as committed.
+worker_apply_fill() {
+  local rc=0
+  restore_puzzle "$id"
+  if [ ! -s "$fill" ]; then
     echo "the run finished without writing a fill to $fill at all" >"$verdict"
-    # The reason is the run's real cause (timeout, quota, refusal, turns), read
-    # from its output by tools/solve_feedback.py; its last line of chatter is often just
-    # "GUESS: none". A transient cause matches
-    # failed_inputs.TRANSIENT, so the record below refuses it.
-    noreason=$(python3 tools/solve_feedback.py why-no-fill "$log" 2>/dev/null)
+    WORKER_FACTS[no_fill]=1
+    return
   fi
-  if worker_mendable "$id" "$fill" "$verdict" "$sidfile" "$notefile"; then
-    discard_puzzle "$id"
-    return 3
-  fi
-  discard_puzzle "$id"
-  rm -f "tools/_ann_$id.json" "tools/_puzzle_$id.json"
-  # The refused fill outlives the run beside its ledger record, for a later
-  # audit of what the solver answered (.failed_fills/<id>.json, gitignored).
+  # --no-reindex: the index is the caller's to rebuild when its run ends.
+  worker_chain fill "$id" "$fill" "$WORKER_MODEL" "${WORKER_EFFORT:-}" "$log" "$(worker_sid "$sidfile")" ${WORKER_BY:+--by "$WORKER_BY"}
+  worker_check apply tools/apply_solution.py "$id" --fill "$fill" --model "$WORKER_MODEL" --effort "${WORKER_EFFORT:-}" --no-reindex >"$verdict" 2>&1 || rc=$?
+  WORKER_FACTS[applied]="$rc" WORKER_FACTS[said]="$(tr -d '\0' <"$verdict")"
+  [ "$rc" -eq 0 ] || { worker_chain_end; return; }
   rm -f "${CT_MAIN_CHECKOUT:-.}/.failed_fills/$id.reuse"
+  # The solver's own account outlives the run, for the miss diagnosis to
+  # read when the paper's key grades it.
+  worker_check keep-log tools/solve_misses.py keep-log "$id" "$log"
+}
+# The hints are the run's, so they land as its session's: that is where apply_annotations reads their author.
+# WORKER_BY: the author's exact model id, for a run whose session is on another machine (tools/cloud_lane.sh).
+worker_apply_hints() {
+  local rc=0
+  CLAUDE_CODE_SESSION_ID="$(worker_sid "$sidfile")" worker_check by tools/annotate_check.py "$id" ${WORKER_BY:+--by "$WORKER_BY"} >>"$verdict" 2>&1 || rc=$?
+  worker_chain_end
+  WORKER_FACTS[hints]="$rc" WORKER_FACTS[said]="$(tr -d '\0' <"$verdict")"
+}
+# Nothing of the solve ships. The refused fill outlives the run beside its ledger record, for a later
+# audit of what the solver answered (.failed_fills/<id>.json, gitignored).
+worker_drop_solve() {
+  discard_puzzle "$id"
+  rm -f "tools/_ann_$id.json" "tools/_puzzle_$id.json" "${CT_MAIN_CHECKOUT:-.}/.failed_fills/$id.reuse"
   worker_keep_fill "$id" "$fill"
-  # Answers no grid held are mended, not solved again, if the puzzle comes due (failed_inputs.GRID_REFUSED).
-  [ ! -s "$fill" ] || ! grep -qE "no single grid holds these answers|the answers fit no single grid" "$verdict" ||
-    worker_mark_fill "$id" "$fill"
-  # A fill the applier refused is its verdict on the puzzle. No fill at all
-  # means the CLI stopped, and its last line says whether that was transient.
-  # A puzzle answered meanwhile (the run read an older file) is no verdict on the puzzle: nothing to record.
-  ! grep -q "already has published solutions" "$verdict" || return 1
-  # shellcheck disable=SC2086 # $judged is one flag or nothing
-  python3 tools/failed_inputs.py record solve "$id" $judged \
-    --reason "${noreason:-$(worker_verdict_line "$said")}" || return 2
-  return 1
 }
 
 # Whether a refused cold solve (verdict $3) is worth resuming instead of
@@ -949,12 +953,15 @@ stage_puzzles() {   # id...
 # pathspecs to unstage if the commit is refused. 0 when committed.
 worker_commit() {   # subject paths...
   local subject="$1" out sha try ok=0 rc=0 sigs=0
+  local -A WORKER_FACTS   # not those of the run being finished
+  local WORKER_VERDICT="" WORKER_SAID="" WORKER_LOUD=""
   local body="${WORKER_COMMIT_BODY:-}"   # set by worker_commit_batch: the ids
   WORKER_COMMIT_BODY=
   shift
   # A status or sync elsewhere in this tree holds index.lock for a moment, as
   # stage_puzzle's add knows; refused once, the staged puzzle used to ride in
-  # the next run's commit under that run's name. Only a held lock is retried.
+  # the next run's commit under that run's name. Only a held lock and a
+  # killed git are tried again (tools/worker_verdict.py COMMIT), with ct-index.lock held throughout.
   # The commit names its pathspecs (git's --only form), so whatever else is
   # staged in the shared index, a sibling's file that a git outside
   # ct-index.lock put there, is never
@@ -989,18 +996,17 @@ worker_commit() {   # subject paths...
   for try in 1 2 3 4 5; do
     out=$(git commit -q -m "$(printf '%s\n\n%s%s' "$subject" "${body:+$body$'\n\n'}" "$(python3 tools/provenance.py trailer)")" 2>&1) && { ok=1; break; }
     rc=$?
-    # A git killed by a signal (SIGBUS leaves finished puzzles staged and says
-    # nothing) most likely had a pack or the index replaced
-    # under its mmap by a gc elsewhere; the same commit a few minutes later
-    # landed. Tried again, still under ct-index.lock, three tries in all.
-    if [ "$rc" -gt 128 ]; then
-      sigs=$((sigs + 1))
-      [ "$sigs" -lt 3 ] || break
-      echo "git commit killed by SIG$(kill -l "$((rc - 128))") (exit $rc); try $((sigs + 1)) of 3 in ${SIGNAL_RETRY_WAIT:-2}s" >&2
-      sleep "${SIGNAL_RETRY_WAIT:-2}"
-      continue
-    fi
-    case "$out" in *index.lock*) [ "$try" -lt 5 ] && clear_stale_index_lock ;; *) break ;; esac
+    WORKER_FACTS=([exit]="$rc" [said]="$out" [try]="$try" [killed]="$sigs" [unseen]=" ")
+    worker_ask commit
+    case "$WORKER_VERDICT" in
+      again)
+        sigs=$((sigs + 1))
+        echo "git commit killed by SIG$(kill -l "$((rc - 128))") (exit $rc); try $((sigs + 1)) of 3 in ${SIGNAL_RETRY_WAIT:-2}s" >&2
+        sleep "${SIGNAL_RETRY_WAIT:-2}" ;;
+      wait) clear_stale_index_lock ;;
+      refuse) break ;;
+      *) out+=" (not tried again: $WORKER_SAID)"; break ;;
+    esac
   done
   if [ "$ok" = 0 ]; then
     # -q hides "nothing to commit", so a refusal can arrive with no words at all
@@ -1716,11 +1722,11 @@ worker_fact_log() {   # fact validation-log: the lines of it the rules read
 # goes to the log, and WORKER_VERDICT is then empty, which no caller takes for leave to ship. A fact is asked for
 # once and counts as looked at whatever comes of it, and a run is sent back to be fixed once: a table that says either
 # again has given no verdict, or this would go round, and pay, for ever.
-worker_ask() {
+worker_ask() {   # [table]
   local out rc=0 k facts=""
   WORKER_VERDICT="" WORKER_SAID="" WORKER_LOUD=""
   out=$(for k in "${!WORKER_FACTS[@]}"; do printf '%s\0%s\0' "$k" "${WORKER_FACTS[$k]}"; done |
-    timeout -k 1 "${WORKER_VERDICT_WAIT:-30}" python3 "$WORKER_TOOLS/worker_verdict.py") || rc=$?
+    timeout -k 1 "${WORKER_VERDICT_WAIT:-30}" python3 "$WORKER_TOOLS/worker_verdict.py" "${1:-finish}") || rc=$?
   if [ "$rc" -eq 0 ]; then
     { read -r WORKER_VERDICT; read -r WORKER_SAID; read -r WORKER_LOUD; } <<<"$out"
   else
@@ -1736,7 +1742,7 @@ worker_ask() {
   for k in $(printf '%s\n' "${!WORKER_FACTS[@]}" | LC_ALL=C sort); do
     [ "$k" = unseen ] || facts+="$k=${WORKER_FACTS[$k]//$'\n'/ / }; "
   done
-  printf '%s {%s} %s\n' "${WORKER_VERDICT:-none}" "${facts%; }" "$WORKER_SAID" >>"$WORKER_VERDICT_LOG"
+  printf '%s {%s} %s\n' "${1:+$1:}${WORKER_VERDICT:-none}" "${facts%; }" "$WORKER_SAID" >>"$WORKER_VERDICT_LOG"
 }
 # No verdict, or one this shell does not know: nothing ships, and the puzzle goes back as committed and stays due.
 # discard_puzzle keeps what the run wrote (worker_salvage; tools/salvaged.sh restores it).

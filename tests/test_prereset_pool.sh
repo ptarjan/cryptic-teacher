@@ -275,6 +275,7 @@ python3() {
         *) [ "$2" = --unsolved ] && [ "$3" = "$UNSOLVED_ID" ] ;;
       esac ;;
     tools/failed_inputs.py) : ;;
+    */worker_verdict.py) command python3 "$@" ;;   # the real table: the timeout above brings it here
     # `running daily annotate:<id>`: the nightly's unit for DAILY_HELD holds its lock
     tools/unit_queue.py) [ "$2 $3 $4" = "running daily annotate:${DAILY_HELD:-none}" ] ;;
     tools/apply_solution.py) echo "applied $2 $*" >>"$EVENTS"

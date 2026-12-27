@@ -129,5 +129,16 @@ for i in "${!names[@]}"; do
   check "${names[$i]}" "$(eval "apply ${args[$i]}" | sed "s#D/$id#D/zz#g; s#$d/$id#D/zz#g" | did)" "${wants[$i]}"
 done
 
+echo "no verdict: the puzzle is put back, and the fill and its conversation wait for the next launch"
+WORKER_TOOLS="$d/none"
+KEPT="ALERT test has no verdict from tools/worker_verdict.py on a finished run; DISCARD; verdict: "
+check "of a run that withdrew" "$(apply WITHDRAWN=beaten | did)" "4; ${KEPT}; left: ann view reuse deferred"
+check "of a fill the applier took: no hint is put on it" "$(apply | sed "s#D/$id#D/zz#g" | did)" \
+  "4; $APPLIED; KEEP-LOG; ${KEPT}wrote 2 solutions; left: ann view deferred"
+check "of a refused one: nothing is recorded" "$(apply APPLY="$CROSS" APPLY_RC=1 | sed "s#D/$id#D/zz#g" | did)" \
+  "4; $APPLIED; ${KEPT}  2-down: no answer given; left: ann view reuse deferred"
+check "the log says so" "$(grep -c 'NO VERDICT' "$d/said")" 1
+check "and the fill is there" "$([ -s "$d/$id.fill" ] && [ -s "$d/$id.sid" ] && echo kept)" kept
+
 [ "$fails" = 0 ] && echo "worker apply: all checks passed" || echo "worker apply: $fails FAILED"
 exit $((fails > 0))
