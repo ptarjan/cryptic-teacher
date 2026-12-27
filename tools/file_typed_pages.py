@@ -17,7 +17,9 @@ where our own reading of the page is one of the two; else the page is held and t
 <out>.differ/<id>.txt). Then each paper's own checks, none of them eased:
   - Every other series: the held copy's grid, or where the page has no held copy a copy made here (new_copy): the
     number and day are the ledger's, the grid our reader's picture read, which a typed grid must equal, or where it read
-    none one it reads off a lattice block of the page (block_grids), else the grid two readers typed alike, a\n    crossword's by our reader's own test (typed_grid). A list with no count anywhere is whole only where the series'\n    filed puzzles either side of the day print none (countless_like). The clues go through
+    none one it reads off a lattice block of the page (block_grids), else the grid two readers typed alike, a
+    crossword's by our reader's own test (typed_grid). A list with no count anywhere is whole only where the series'
+    filed puzzles either side of the day print none (countless_like). The clues go through
     file_held_copies --typed's gates (typed_copy, judge: decide() and every write gate).
   - Mephisto: the bars gale_mephisto_read reads off the page, set by the typed counts where it would set them by its own
     lists' (mirror_fit); every light typed, every count its light's.
