@@ -498,6 +498,8 @@ def rekey_problems(table, key, row, puzzle):
     if table in TABLES:
         rule = _source_rows.clue_problems if table == "source_clue_wrong" else _source_rows.answer_problems
         return rule(pid, [(eid, tuple(row))], puzzle)
+    if table == "shape_reannotate":   # its "17a" is "17-across"
+        eid = f"{eid[:-1]}-{ {'a': 'across', 'd': 'down'}.get(eid[-1:], '') }"
     if not re.fullmatch(r"\d+-(across|down)", eid):   # a puzzle's row, or a diagram cell's
         return []
     entry = {f"{e['number']}-{e['direction']}": e for e in puzzle.get("entries") or ()}.get(eid)
@@ -514,13 +516,24 @@ def rekeyed(base, tip, changed):
     shows it (rekey_problems); any other row is left for the checks. A row the new id already has is kept."""
     import puzzle_rows
     import renamed_ids
+    import shape_queue
     import sharded_table
     from json_merge import dump_lines
 
-    files = [p for p in changed if sharded_table.table_of(p) in puzzle_rows.TABLES]
+    queue = puzzle_rows.QUEUE
+
+    def table_of(path):
+        return queue if path.startswith(f"tools/data/{queue}/") else sharded_table.table_of(path)
+
+    def load(path, source):
+        """A table file as {key: row}; the queue's list is keyed "<id>/<17a>"."""
+        held = json.loads(source)
+        return {r["id"].replace("#", "/"): r for r in held} if table_of(path) == queue else held
+
+    files = [p for p in changed if table_of(p) in (*puzzle_rows.TABLES, queue)]
     now, was = blobs(tip, files), blobs(base, files)
-    rows = {p: json.loads(b) for p, b in now.items()}
-    added = [(p, key, row) for p in rows for before in [json.loads(was[p]) if p in was else {}]
+    rows = {p: load(p, b) for p, b in now.items()}
+    added = [(p, key, row) for p in rows for before in [load(p, was[p]) if p in was else {}]
              for key, row in rows[p].items() if before.get(key) != row]
     table_map = renamed_ids.MAP.relative_to(renamed_ids.ROOT).as_posix()
     renamed = json.loads(blobs(tip, [table_map]).get(table_map, b"{}")) if added else {}
@@ -540,21 +553,26 @@ def rekeyed(base, tip, changed):
         old = puzzle_rows.key_id(key)
         if old not in moved_to:
             continue
-        table, moved = sharded_table.table_of(path), moved_to[old] + key[len(old):]
-        dest = (f"tools/data/{table}/{sharded_table.shard_of(moved)}.json" if sharded_table.sharded(table) else path)
+        table, moved = table_of(path), moved_to[old] + key[len(old):]
+        dest = (f"tools/data/{table}/{sharded_table.shard_of(moved)}.json"
+                if table == queue or sharded_table.sharded(table) else path)
         if dest not in rows:
-            rows[dest] = json.loads(blobs(tip, [dest]).get(dest, b"{}"))
+            found = blobs(tip, [dest]).get(dest)
+            rows[dest] = load(dest, found) if found else {}
         if moved not in rows[dest]:
             if rekey_problems(table, moved, row, puzzles.get(moved_to[old])):
                 continue
-            rows[dest][moved] = row
+            rows[dest][moved] = {**row, "id": moved.replace("/", "#")} if table == queue else row
+        else:
+            print(f"push_checks: {table} {moved}: has its own row, kept", file=sys.stderr)
         del rows[path][key]
         written |= {path, dest}
         count += 1
         print(f"push_checks: {table} {key}: renamed, filed as {moved}", file=sys.stderr)
     if not written:
         return tip, []
-    files = {p: dump_lines(rows[p]).encode("utf-8") if rows[p] else None for p in sorted(written)}
+    files = {p: (shape_queue.dump(list(rows[p].values())) if table_of(p) == queue else dump_lines(rows[p])).encode("utf-8")
+             if rows[p] else None for p in sorted(written)}
     return commit_files(tip, files, f"Re-key {count} correction row(s) to their puzzles' new ids"), sorted(written)
 
 

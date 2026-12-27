@@ -73,8 +73,11 @@ git checkout -q --detach "$stale"
 puzzle "Bird seen in a tree top" "Fish caught by a line"
 mkdir -p "$(dirname "$S")"
 { echo "{"; row 1-across "Bird seen in a tree" "Bird seen in a tree top"; echo ","; row 2-across "Fish caught by a" "Fish caught by a net"; echo; echo "}"; } >"$S"
+mkdir -p tools/data/shape_reannotate
+printf '[\n{"id": "times-1#1a", "reason": "r"}\n]\n' >tools/data/shape_reannotate/times-00.json
 git add -A; git commit -qm "Annotate times-1"
 push "a commit under a renamed id"
+git show origin/master:tools/data/shape_reannotate/cryptic-01.json | grep -q '"cryptic-5000#1a"' || fail "the queued clue was not moved"
 git show "origin/master:$N" | grep -q "a tree top" || fail "the stale commit's puzzle change did not reach the new file"
 git show "origin/master:$T" | grep -q '"cryptic-5000/1-across"' || fail "the row was not filed under the new id"
 git show "origin/master:$T" | grep -q '"cryptic-5000/2-across"' && fail "a row the renamed file does not show went out"
