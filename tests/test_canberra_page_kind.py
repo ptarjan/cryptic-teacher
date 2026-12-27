@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+# What a Canberra Times page is, told from its clue lists and the heading over each (file_trove_puzzles.puzzles(),
+# kind(), chosen()): the shapes of the 581 dates of cryptics that were skipped, and the pages that stay skipped.
+# The pages are made up, each cut to the shape of a printed one.
+#
+#     python3 tests/test_canberra_page_kind.py
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+import file_trove_puzzles as ftp
+from _check import plain as check, fails
+
+DATE = "Canberra Times (ACT : 1926 - 1995), Sunday 3 May 1981, page 17\n"
+ACROSS = "1 Gave beer as a drink (8)\n5 Darwin gets into mind (6)\n9 A sailor at sea (5)\n"
+DOWN = "1 Heathen in the dark (5)\n2 Related by the sea (7)\n3 A raid on the fort (4)\n"
+OTHER = "1 Small (6)\n4 Large (3)\n8 Quiet (5)\n"
+
+
+def page(*parts):
+    return DATE + "".join(parts)
+
+
+def lists(ocr, title=""):
+    """(kind, across clue text, down clue text) of the lists the filer reads."""
+    secs = ftp.sections(ftp.chosen(ocr, title)) or {"across": "", "down": ""}
+    return ftp.kind(ocr, title), secs["across"], secs["down"]
+
+
+def whole(name, ocr, title=""):
+    what, across, down = lists(ocr, title)
+    check(name, what == "cryptic" and across.startswith("1 Gave beer") and across.endswith("(5)")
+          and down.startswith("1 Heathen") and down.endswith("(4)"))
+
+
+whole("headings on their own lines", page("CRYPTIC\nCROSSWORD\nACROSS\n", ACROSS, "DOWN\n", DOWN))
+whole("a stray mark before ACROSS", page("Times cryptic\n| ACROSS\n", ACROSS, "DOWN\n", DOWN))
+whole("DOWN run into a line", page("CRYPTIC 059C\nACROSS\n", ACROSS, ":. DOWN ", DOWN))
+whole("DOWN after a clue's count", page("CRYPTIC 059C\nACROSS\n", ACROSS.rstrip("\n"), " DOWN\n", DOWN))
+whole("DOWN lost", page("CRYPTIC 059C\nACROSS\n", ACROSS, DOWN))
+whole("DOWN misread DpWN", page("CRYPTIC 059C\nACROSS\n", ACROSS, "DpWN\n", DOWN))
+whole("both headings run into lines", page("CRYPTIC 059C\n:5 ACROSS\n", ACROSS, ": DOWN\n", DOWN))
+whole("ACROSS run into a line and DOWN lost", page("CRYPTIC 059C\nBy JANUS ACROSS\n", ACROSS, DOWN))
+whole("a garbled word for cryptic", page("CrvDtlc 706C\nACROSS\n", ACROSS, "DOWN\n", DOWN))
+whole("a cryptic heading under a page that names Australia",
+      page("THE kids around Australia miss a quick laugh.\nCRYPTIC CROSSWORD\nACROSS\n", ACROSS, "DOWN\n", DOWN))
+whole("an English cryptic in an article titled Australian",
+      page("English cryptic 1537\nBy JANUS ACROSS\n", ACROSS, "DOWN\n", DOWN), "01 May 1990 - Australian cryptic 1 - Trove")
+whole("a cryptic with the Quick under it",
+      page("CRYPTIC 531C\n| ACROSS\n", ACROSS, "DOWN\n", DOWN, "Solution tomorrow\nQUICK 531Q\nACROSS\n", OTHER,
+           "DOWN\n", OTHER))
+
+two = page("Australian cryptic 296\nACROSS\n", OTHER, "DOWN\n", OTHER,
+           "Solution tomorrow\nYesterday's solution\nEnglish cryptic 1068\nBy CUSTOS ACROSS\n", ACROSS, "DOWN\n", DOWN)
+whole("two puzzles: the English one is taken", two, "02 Jan 1990 - Australian cryptic 296 - Trove")
+check("its heading is the English one's", ftp.label(ftp.chosen(two)) == ("English cryptic 1068", "Custos"))
+check("no Australian clue in its lists", not any("Quiet" in t for t in ftp.sections(ftp.chosen(two)).values()))
+reading = "ACROSS\n" + OTHER + "DOWN\n" + OTHER + "English cryptic 1068\nACROSS\n" + ACROSS + "DOWN\n" + DOWN
+check("a reading of both puzzles' columns is parsed as the English one",
+      "Gave beer" in ftp.parse_reading(reading)[0]["across"][0]["text"])
+
+for name, ocr, title, want in (
+    ("truly Australian", page("Australian cryptic 409\nACROSS\n", ACROSS, "DOWN\n", DOWN), "", "an Australian cryptic"),
+    ("Australian over two lines", page("Australian\nCryptic 409\n| ACROSS\n", ACROSS, "DOWN\n", DOWN), "",
+     "an Australian cryptic"),
+    ("Quick only", page("QUICK\nCROSSWORD\n| ACROSS\n", ACROSS, "DOWN\n", DOWN), "", "not a cryptic"),
+    ("Quick under the pointer to a cryptic",
+     page("Solution and another cryptic\npuzzle tomorrow.\nQUICK CROSSWORD\nACROSS\n", ACROSS, "DOWN\n", DOWN), "",
+     "not a cryptic"),
+    ("a heading that cannot be read", page("JKYr iivj CKUSSWUKD\nACROSS\n", ACROSS, "DOWN\n", DOWN), "",
+     "not a cryptic"),
+    ("a solution grid with its words", page("SOLUTION\nACROSS\n1 Taunt. 5 Brown.\nDOWN\n1 Aloe. 2 Inches.\n"),
+     "", "a solution grid"),
+    ("prose with no lists", page("The crossword returns on Monday (page 3).\n"), "", "not a crossword"),
+):
+    check(f"stays skipped, {name}", ftp.kind(ocr, title) == want)
+
+check("a cross-reference is no heading", ftp.heading_lines(["2 Kind of boat (see 5 DOWN)."]) ==
+      ["2 Kind of boat (see 5 DOWN)."])
+
+sys.exit(1 if fails else 0)
