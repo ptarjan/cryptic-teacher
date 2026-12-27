@@ -99,6 +99,14 @@ assert pt.statuses(state, T + 122 * MIN) == {"times/reread": "idle"}
 pt.record(state, {}, {"at": T + 122 * MIN, "paper": "times", "key": 3, "action": "read", "feed": True})
 pt.record(state, {}, {"at": T + 123 * MIN, "paper": "times", "action": "queue", "until": T + 900 * MIN, "feed": True})
 assert pt.statuses(state, T + 300 * MIN) == {"times/reread": "wait"}
+# An owner's own wait is not moved by the queue's lines.
+pt.record(state, {}, {"at": T + 124 * MIN, "paper": "times", "pile": "reread", "action": "wait", "until": T + 500 * MIN, "why": "x"})
+pt.record(state, {}, {"at": T + 125 * MIN, "paper": "times", "action": "queue", "until": T + 130 * MIN, "feed": True})
+assert state["piles"]["times/reread"]["until"] == T + 500 * MIN
+# An estimated start holds the alarm, and is never the page's forecast.
+state["piles"]["times/reread"]["estimated"] = True
+assert pt.public(state, T + 300 * MIN)["piles"]["times"]["reread"]["is"] == "turn"
+assert "until" not in pt.public(state, T + 300 * MIN)["piles"]["times"]["reread"]
 # The fetcher takes one paper at a time: the others wait their turn, for three hours.
 state = fresh(telegraph__unlisted=5, indysunday__download=9)
 state["piles"]["indysunday/download"]["work"] = T + 100 * MIN
