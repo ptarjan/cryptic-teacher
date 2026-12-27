@@ -15,8 +15,61 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-27",
+  "check": "28 entries, 52 crossings, 0 conflicts",
+  "looked": {
+   "2-down": {
+    "answer": "VOLLEY",
+    "sure": 97,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "LEDGER",
+    "sure": 95,
+    "flag": false
+   },
+   "5-across": {
+    "answer": "SMACKS",
+    "sure": 96,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "EDWARD",
+    "sure": 96,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "UNIFORMS",
+    "sure": 93,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "CONFIDENCE",
+    "sure": 97,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "REVERE",
+    "sure": 99,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "INFANT",
+    "sure": 96,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "ASPIRATE",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +82,58 @@
    "clue": {
     "text": "Author of violent pieces about the south",
     "enumeration": "8"
+   },
+   "solution": "NOVELIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Author",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 25,
+       "note": "about can mean surrounding, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "pieces",
+         "at": 18,
+         "note": "something in pieces is broken up, so its parts can be put together in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "violent",
+         "at": 10
+        }
+       ]
+      },
+      {
+       "words": "the south",
+       "at": 31,
+       "gives": "S",
+       "note": "S is the compass abbreviation for south"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer specialises in brutal works set in the American South.",
+     "walkthrough": "'Violent pieces' looks like a kind of literature; it is really a word that has been broken into pieces.",
+     "definitionFit": "An author is a writer, and one who writes long works of fiction is the commonest sort."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pieces"
+    }
    }
   },
   {
@@ -42,6 +147,45 @@
    "clue": {
     "text": "Singular book read by a few",
     "enumeration": "6"
+   },
+   "solution": "NUMBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a few",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Singular",
+       "at": 0,
+       "note": "singular means not plural, so the ending that marks a plural is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "book read",
+       "at": 9,
+       "gives": "NUMBERS",
+       "note": "Numbers is the fourth book of the Bible"
+      },
+      {
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hardly anyone has opened a remarkable volume.",
+     "walkthrough": "'Singular' sounds like praise for the book, but it is meant in the grammatical sense.",
+     "definitionFit": "'A number of people' means several people, the same as a few."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Singular"
+    }
    }
   },
   {
@@ -55,6 +199,35 @@
    "clue": {
     "text": "Shot by racketeer, as it were?",
     "enumeration": "6"
+   },
+   "solution": "VOLLEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shot by racketeer, as it were?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Shot by racketeer, as it were",
+       "at": 0,
+       "note": "the racketeer is somebody who wields a racket, so the shot is one played at tennis"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A victim has been gunned down by a gangster.",
+     "walkthrough": "'Racketeer' suggests a gangster with a gun, but 'as it were' warns that the word is being used for a tennis player.",
+     "definitionFit": "In tennis it is a stroke that hits the ball before it bounces."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "racketeer"
+    }
    }
   },
   {
@@ -68,6 +241,30 @@
    "clue": {
     "text": "A sort of line from a book",
     "enumeration": "6"
+   },
+   "solution": "LEDGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sort of line",
+      "at": 0,
+      "meaning": "in written music, a short extra line for notes above or below the stave"
+     },
+     {
+      "text": "a book",
+      "at": 20,
+      "meaning": "a volume in which business accounts are kept"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone quotes a certain kind of sentence out of a volume.",
+     "walkthrough": "'Line from a book' suggests a quotation, but the line belongs to music and the book to accountancy.",
+     "definitionFit": "Such lines carry notes beyond the musical stave, and such a book records a firm's accounts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "line"
+    }
    }
   },
   {
@@ -81,6 +278,58 @@
    "clue": {
     "text": "Gamble on Castle altering a National Health provision?",
     "enumeration": "10"
+   },
+   "solution": "SPECTACLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a National Health provision",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 7,
+       "note": "on can mean attached to, so one part is joined to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Gamble",
+       "at": 0,
+       "gives": "SPEC",
+       "note": "a spec is a speculation, as in 'on spec'"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "altering",
+         "at": 17,
+         "note": "altering means changing, so the letters change their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Castle",
+         "at": 10
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Is a bet on Barbara Castle's reforms changing a health service rule?",
+     "walkthrough": "The surface recalls Barbara Castle, the British minister once in charge of the National Health Service, which supplied glasses to patients.",
+     "definitionFit": "Glasses were supplied by Britain's National Health Service, so they were one of its provisions."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Castle"
+    }
    }
   },
   {
@@ -94,6 +343,34 @@
    "clue": {
     "text": "Handy little vessels?",
     "enumeration": "6"
+   },
+   "solution": "SMACKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Handy little vessels?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Handy little vessels",
+       "at": 0,
+       "note": "the vessels are small fishing boats, and 'handy' hints at blows given with the open hand"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Handy' suggests something convenient, perhaps cups or jars. Here it means done with the hand, because the name of these sailing boats is also a word for slaps.",
+     "definitionFit": "Smacks are small fishing boats, and also slaps, which are delivered by hand."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Handy"
+    }
    }
   },
   {
@@ -107,6 +384,63 @@
    "clue": {
     "text": "Time of retiring not clear — odd thing",
     "enumeration": "8"
+   },
+   "solution": "MIDNIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Time",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "of retiring",
+         "at": 5,
+         "note": "retiring means withdrawing, or going back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "not clear",
+         "at": 17,
+         "gives": "DIM",
+         "note": "something dim is not clearly seen"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "odd",
+         "at": 29,
+         "note": "odd means strange, so the letters come in an unusual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "thing",
+         "at": 33
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is strange that nobody is sure when to go to bed.",
+     "walkthrough": "'Time of retiring' looks like the whole definition, bedtime, but only the first word defines.",
+     "definitionFit": "Twelve o'clock, when one day turns into the next, is a time."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "retiring"
+    }
    }
   },
   {
@@ -120,6 +454,55 @@
    "clue": {
     "text": "Girl appears to fascinate in a new way",
     "enumeration": "8"
+   },
+   "solution": "CHARMIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to fascinate",
+       "at": 13,
+       "gives": "CHARM",
+       "note": "to charm is to captivate somebody"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "new way",
+         "at": 31,
+         "note": "a new way of arranging things means the letters are put in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "in",
+         "at": 26
+        },
+        {
+         "words": "a",
+         "at": 29
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman seems to have found a fresh method of captivating people.",
+     "walkthrough": "The name is best known from Shakespeare's 'Antony and Cleopatra', where she is one of the queen's attendants.",
+     "definitionFit": "It is a female name, borne by Cleopatra's attendant in Shakespeare."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
    }
   },
   {
@@ -133,6 +516,44 @@
    "clue": {
     "text": "Church helpers in mess dine on hash",
     "enumeration": "8"
+   },
+   "solution": "SIDESMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Church helpers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "on hash",
+       "at": 28,
+       "note": "a hash is a jumble, so the letters are jumbled up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mess",
+       "at": 18
+      },
+      {
+       "words": "dine",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Parish volunteers eat a plain meat dish in the canteen.",
+     "walkthrough": "'Mess' often signals an anagram, but here it is part of the letters and 'hash' does the signalling.",
+     "definitionFit": "They are churchwardens' assistants in the Church of England, who greet people and take the collection."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hash"
+    }
    }
   },
   {
@@ -146,6 +567,37 @@
    "clue": {
     "text": "Might be treated as blue stockings?",
     "enumeration": "8"
+   },
+   "solution": "MALADIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Might be treated",
+      "at": 0,
+      "note": "the clue leaves out its subject: these are things that a doctor might treat"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "MA LADIES",
+     "parts": [
+      {
+       "words": "blue stockings",
+       "at": 20,
+       "note": "a bluestocking is a scholarly woman, so several of them might be women holding a master's degree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether to handle certain people as intellectual women.",
+     "walkthrough": "The stockings are not hosiery: 'bluestocking' is an old term for a learned woman, here one with an arts degree. The question mark covers the fanciful description.",
+     "definitionFit": "Illnesses are what a doctor might treat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "stockings"
+    }
    }
   },
   {
@@ -159,6 +611,31 @@
    "clue": {
     "text": "King Lear's predecessor",
     "enumeration": "6"
+   },
+   "solution": "EDWARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "King",
+      "at": 0,
+      "meaning": "a name borne by eight English monarchs since the Norman Conquest"
+     },
+     {
+      "text": "Lear's predecessor",
+      "at": 5,
+      "meaning": "the first name that comes before the surname of Lear, the Victorian writer of nonsense verse"
+     }
+    ],
+    "explanation": {
+     "surface": "Who ruled ancient Britain before Shakespeare's tragic monarch?",
+     "walkthrough": "'King Lear' wants to be Shakespeare's character, whose father was the legendary Bladud. Split the two words, and Lear is the writer of 'The Owl and the Pussycat'.",
+     "definitionFit": "It is a name of many English kings, and the forename that stands before Lear in the nonsense poet's name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "predecessor"
+    }
    }
   },
   {
@@ -172,6 +649,58 @@
    "clue": {
     "text": "Heaters supplied by people in steel combine",
     "enumeration": "8"
+   },
+   "solution": "ELEMENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Heaters",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 27,
+       "note": "in shows that one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "combine",
+         "at": 36,
+         "note": "to combine things is to mix them together, so the letters are mixed into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "steel",
+         "at": 30
+        }
+       ]
+      },
+      {
+       "words": "people",
+       "at": 20,
+       "gives": "MEN",
+       "note": "men is an old general word for people"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Workers at a large steel company provide heating appliances.",
+     "walkthrough": "'Steel combine' reads as an industrial group, with 'combine' a noun; treat it as a verb telling you to mix.",
+     "definitionFit": "The heating parts of kettles and electric fires are called by this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "combine"
+    }
    }
   },
   {
@@ -185,6 +714,53 @@
    "clue": {
     "text": "Bird returned money given by Test bowler",
     "enumeration": "6"
+   },
+   "solution": "TITMUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Test bowler",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bird",
+       "at": 0,
+       "gives": "TIT",
+       "note": "a tit is a small songbird"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returned",
+         "at": 5,
+         "note": "returned means sent back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "money",
+         "at": 14,
+         "gives": "SUM",
+         "note": "a sum is an amount of money"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cricketer hands back some cash to a woman or a feathered friend.",
+     "walkthrough": "Fred Titmus was an off-spinner who played cricket for Middlesex and England; a Test is an international cricket match.",
+     "definitionFit": "Fred Titmus bowled off-spin for England in Test cricket from the 1950s to the 1970s."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bird"
+    }
    }
   },
   {
@@ -198,6 +774,41 @@
    "clue": {
     "text": "Not moving from capital farm, perhaps",
     "enumeration": "10"
+   },
+   "solution": "STOCKSTILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not moving",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "capital",
+       "at": 16,
+       "gives": "STOCKS",
+       "note": "stocks are capital held as shares in companies"
+      },
+      {
+       "words": "farm, perhaps",
+       "at": 24,
+       "gives": "TILL",
+       "note": "to till is to work the land, which is one part of farming"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is staying put on a farm near the chief city.",
+     "walkthrough": "'Capital farm' suggests land near a chief city, but the capital is financial and 'farm' is a verb. The break between the pieces is not where the hyphen falls.",
+     "definitionFit": "Someone who is completely motionless is not moving at all."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "capital"
+    }
    }
   },
   {
@@ -217,6 +828,59 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SCOTCHTAPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stuck up things, no doubt",
+      "at": 28,
+      "note": "read this as what the item has surely done: it has stuck things up"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "People",
+       "at": 0,
+       "gives": "SCOTCH",
+       "note": "the Scotch is an old name for the people of Scotland"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "to go out",
+         "at": 11,
+         "note": "going out here means being put out of place, so the letters leave their usual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "apt",
+         "at": 7
+        }
+       ]
+      },
+      {
+       "words": "East",
+       "at": 21,
+       "gives": "E",
+       "note": "E is the compass abbreviation for east"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Those inclined to emigrate to Asia are surely snobbish.",
+     "walkthrough": "'Stuck up' suggests snobbery, but it is meant literally. The brand name is a common word for clear sticky tape.",
+     "definitionFit": "Clear adhesive strip is what people use to fix notices to a wall, so it has surely stuck up things."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stuck"
+    }
    }
   },
   {
@@ -230,6 +894,53 @@
    "clue": {
     "text": "Ancient Greek of eminence, in experts' view",
     "enumeration": "8"
+   },
+   "solution": "ACHILLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ancient Greek",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 27,
+       "note": "in shows that one part is placed within another"
+      },
+      {
+       "text": "view",
+       "at": 39,
+       "note": "being in somebody's view is being within their sight, which adds to the sense of enclosure"
+      }
+     ],
+     "parts": [
+      {
+       "words": "experts'",
+       "at": 30,
+       "gives": "ACES",
+       "note": "aces are people who are outstanding at something"
+      },
+      {
+       "words": "eminence",
+       "at": 17,
+       "gives": "HILL",
+       "note": "an eminence can be a piece of rising ground"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Scholars regard a man of classical Athens as distinguished.",
+     "walkthrough": "'Eminence' suggests high reputation, but here it is literal high ground.",
+     "definitionFit": "He was the Greek hero of the Trojan War in Homer's Iliad."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "eminence"
+    }
    }
   },
   {
@@ -243,6 +954,34 @@
    "clue": {
     "text": "Suits fitting at the front?",
     "enumeration": "8"
+   },
+   "solution": "UNIFORMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suits fitting at the front?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Suits fitting at the front",
+       "at": 0,
+       "note": "the front is the battle front, and 'fitting' means appropriate, so these are the clothes proper to soldiers there"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a tailor's remark about how a jacket sits on the chest. 'Front' is the line of battle, and 'fitting' means suitable.",
+     "definitionFit": "Military outfits are the suits that are appropriate for wearing in a battle zone."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "front"
+    }
    }
   },
   {
@@ -256,6 +995,48 @@
    "clue": {
     "text": "Boat carrying fifty gets highest place",
     "enumeration": "8"
+   },
+   "solution": "PINNACLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "highest place",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "carrying",
+       "at": 5,
+       "note": "carrying means holding, so one part has another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Boat",
+       "at": 0,
+       "gives": "PINNACE",
+       "note": "a pinnace is a small boat that serves a larger ship"
+      },
+      {
+       "words": "fifty",
+       "at": 14,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vessel with fifty passengers aboard wins the race.",
+     "walkthrough": "'Gets highest place' sounds like winning a race; the place is a physical summit.",
+     "definitionFit": "The topmost point of a mountain or a career is its highest place."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "place"
+    }
    }
   },
   {
@@ -269,6 +1050,30 @@
    "clue": {
     "text": "The secret of self-reliance?",
     "enumeration": "10"
+   },
+   "solution": "CONFIDENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The secret",
+      "at": 0,
+      "meaning": "something told privately, to be kept from others"
+     },
+     {
+      "text": "self-reliance",
+      "at": 14,
+      "meaning": "trust in one's own abilities"
+     }
+    ],
+    "explanation": {
+     "surface": "What is the key to standing on your own two feet?",
+     "walkthrough": "'The secret of' suggests the key to success, but it is simply something told in private.",
+     "definitionFit": "It can be a private matter shared with a friend, or the assurance of someone who trusts their own powers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "secret"
+    }
    }
   },
   {
@@ -282,6 +1087,58 @@
    "clue": {
     "text": "Summary of Gide novel on the way",
     "enumeration": "6"
+   },
+   "solution": "DIGEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Summary",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 22,
+       "note": "on can mean attached to, so one part is joined to the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "novel",
+         "at": 16,
+         "note": "novel means new, so the letters take a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Gide",
+         "at": 11
+        }
+       ]
+      },
+      {
+       "words": "the way",
+       "at": 25,
+       "gives": "ST",
+       "note": "ST is the abbreviation for street, a way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An outline of a work by a French writer is about to arrive.",
+     "walkthrough": "André Gide was a French novelist, so 'novel' looks like a noun; it is an adjective.",
+     "definitionFit": "A condensed version of a longer work gives its main points in brief."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "novel"
+    }
    }
   },
   {
@@ -295,6 +1152,46 @@
    "clue": {
     "text": "Priest carries in a thin plate",
     "enumeration": "6"
+   },
+   "solution": "LAMINA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a thin plate",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "carries",
+       "at": 7,
+       "note": "carries means holds, so one part has another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Priest",
+       "at": 0,
+       "gives": "LAMA",
+       "note": "a lama is a Tibetan Buddhist priest"
+      },
+      {
+       "words": "in",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clergyman brings a delicate dish into the room.",
+     "walkthrough": "The plate is not crockery but a thin layer of bone, rock or metal.",
+     "definitionFit": "It is a technical word for a thin layer or sheet, as in bone or rock."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "plate"
+    }
    }
   },
   {
@@ -308,6 +1205,30 @@
    "clue": {
     "text": "Greatly respect Paul?",
     "enumeration": "6"
+   },
+   "solution": "REVERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Greatly respect",
+      "at": 0,
+      "meaning": "to hold somebody in deep honour"
+     },
+     {
+      "text": "Paul?",
+      "at": 16,
+      "meaning": "the surname of the silversmith Paul who rode by night to warn that British troops were coming in 1775"
+     }
+    ],
+    "explanation": {
+     "surface": "Should we look up to the apostle?",
+     "walkthrough": "Paul suggests the saint, but he is the American patriot of the midnight ride, whose surname is wanted.",
+     "definitionFit": "To venerate someone is to respect them greatly, and it is the surname of the patriot Paul."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Paul"
+    }
    }
   },
   {
@@ -321,6 +1242,34 @@
    "clue": {
     "text": "A minor issue?",
     "enumeration": "6"
+   },
+   "solution": "INFANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A minor issue?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A minor issue",
+       "at": 0,
+       "note": "a minor is somebody under age, and issue is an old legal word for offspring"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a trivial matter. 'Minor' is a person below the age of majority, and 'issue' means children.",
+     "definitionFit": "A baby is both a minor in law and the issue of its parents."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "issue"
+    }
    }
   },
   {
@@ -334,6 +1283,35 @@
    "clue": {
     "text": "The centre, for example, might be dropped",
     "enumeration": "8"
+   },
+   "solution": "ASPIRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The centre, for example, might be dropped",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The centre, for example, might be dropped",
+       "at": 0,
+       "note": "the centre of the word 'the' is H, a letter that some speakers drop"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rugby player could be left out of the team.",
+     "walkthrough": "'The centre' looks like a rugby player left out of the side. It is the middle letter of 'The', and Cockneys, Londoners by birth, are known for dropping it in speech.",
+     "definitionFit": "The sound of the letter H is one, and speakers who say 'ouse for house drop it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "centre"
+    }
    }
   },
   {
@@ -347,6 +1325,66 @@
    "clue": {
     "text": "Clay is right — not a form of poetry",
     "enumeration": "6"
+   },
+   "solution": "LYRICS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "poetry",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "form",
+       "at": 22,
+       "note": "to form is to shape something, so the letters are shaped into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not",
+         "at": 16,
+         "note": "not says that something is absent, so it is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Clay",
+         "at": 0
+        },
+        {
+         "words": "a",
+         "at": 20,
+         "gives": "A"
+        }
+       ]
+      },
+      {
+       "words": "is",
+       "at": 5
+      },
+      {
+       "words": "right",
+       "at": 8,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone agrees that a certain thing does not count as verse.",
+     "walkthrough": "'Not a form of poetry' wants to be read as one phrase, but 'not a' and 'form' are separate instructions.",
+     "definitionFit": "Words written to be sung, or short poems of personal feeling, are a kind of verse."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "form"
+    }
    }
   },
   {
@@ -366,6 +1404,48 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "LIFELINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a rescuer",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 4,
+       "note": "a bit of something belongs to it, so the bit can be placed after the thing it belongs to"
+      }
+     ],
+     "parts": [
+      {
+       "words": "biography",
+       "at": 7,
+       "gives": "LIFE",
+       "note": "a life is a written account of a person"
+      },
+      {
+       "words": "Bit",
+       "at": 0,
+       "gives": "LINE",
+       "note": "a line is a small bit of a written work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A passage in someone's memoirs is about a person who saved others.",
+     "walkthrough": "The rescuer need not be a person: the question mark allows a rope thrown to someone in the water.",
+     "definitionFit": "A rope thrown to a drowning person saves them, so it comes to the rescue."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rescuer"
+    }
    }
   },
   {
@@ -379,6 +1459,42 @@
    "clue": {
     "text": "Pole remains in Australia, seeing bands",
     "enumeration": "6"
+   },
+   "solution": "SASHES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bands",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Pole",
+       "at": 0,
+       "gives": "S",
+       "note": "S stands for the south pole"
+      },
+      {
+       "words": "remains in Australia",
+       "at": 5,
+       "gives": "ASHES",
+       "note": "ashes are the remains of a fire, and the Ashes are the cricket prize that England and Australia play for"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man from Warsaw stays on down under to watch some pop groups.",
+     "walkthrough": "'Pole' is not a person and 'remains' is a noun. The Ashes are the trophy contested by the England and Australia cricket teams.",
+     "definitionFit": "They are strips of cloth worn round the waist or over the shoulder, so they are bands."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "remains"
+    }
    }
   },
   {
@@ -398,6 +1514,48 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "FLATRACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Derby, for example",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to find",
+       "at": 5,
+       "note": "whoever is to find something arrives at it second, so the finder is placed after what is found"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a home",
+       "at": 13,
+       "gives": "FLAT",
+       "note": "a flat is an apartment, a place to live"
+      },
+      {
+       "words": "Rush",
+       "at": 0,
+       "gives": "RACE",
+       "note": "to race is to hurry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hurries to get somewhere to live in an English city.",
+     "walkthrough": "Derby looks like the English city. It is the Derby, the famous horse race run at Epsom with no jumps.",
+     "definitionFit": "The Derby at Epsom is a horse contest without fences, which is what racing people call the flat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Derby"
+    }
    }
   }
  ]
