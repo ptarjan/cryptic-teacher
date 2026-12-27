@@ -10,4 +10,6 @@ clue = {"1-across": ("Standard of reliability (12, 2 words)", None)}
 assert held.misfit({"1-across": 12}, clue) is None
 assert "count does not fit" in held.misfit({"1-across": 14}, clue)
 assert "count does not fit" in held.misfit({"1-across": 12}, {"1-across": ("No count here", None)})
+assert held.misfit({"1-across": 10}, {"1-across": ("Joined up (10, hyphen)", None)}) is None
+assert [held.worded_total(t) for t in ("x (12, three words, one hyphen)", "x (8, two words)", "x (9)")] == [12, 8, None]
 print("ok")

@@ -170,6 +170,20 @@ def light_of(entry):
     return f"{entry['number']}-{entry['direction']}"
 
 
+#: A count in words enumeration.worded does not read, "(10, hyphen)", "(12, three words, one hyphen)": its total.
+HYPHEN_COUNT = re.compile(r"\(\s*(\d{1,2})\s*,[^()]*\bhyphens?\s*\)\s*$", re.IGNORECASE)
+
+
+def worded_total(text):
+    """The total of a count in words ending `text`, "(12, 2 words)" or "(10, hyphen)", else None. Such a count stays on
+    the text as printed, with no `enumeration`."""
+    import enumeration
+
+    if said := enumeration.worded(text):
+        return said[0]
+    return int(m.group(1)) if (m := HYPHEN_COUNT.search(text or "")) else None
+
+
 def misfit(lengths, clues, countless=False):
     """The gate typed clues ({light: (text, count)}) fail on a grid's lights ({light: length}), or None. `countless`: the
     paper prints no counts, so a clue without one is whole (count_of)."""
@@ -179,14 +193,12 @@ def misfit(lengths, clues, countless=False):
     unread = sorted(k for k, (text, count) in clues.items() if "{" in text + str(count) or "}" in text or not text)
     if unread:
         return f"held: unread letters in {unread}"
-    import enumeration
 
     def whole(light, text, count):
         if count:
             return sum(map(int, re.findall(r"\d+", count))) == lengths[light]
-        # "(12, 2 words)" stays in the text as printed (enumeration.WORDED); its total is the count.
-        said = enumeration.worded(text)
-        return said[0] == lengths[light] if said else countless
+        total = worded_total(text)
+        return countless if total is None else total == lengths[light]
     wrong = sorted(k for k, (text, count) in clues.items() if not whole(k, text, count))
     if wrong:
         return f"gate: the count does not fit the light in {wrong}"

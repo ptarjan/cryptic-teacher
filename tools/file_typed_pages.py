@@ -702,10 +702,6 @@ def paired_brackets(puzzle, by):
             clue["pairedCount"] = True
 
 
-#: A count in words enumeration.worded does not read, "(10, hyphen)", "(12, three words, one hyphen)": its total.
-HYPHEN_COUNT = re.compile(r"\(\s*(\d{1,2})\s*,[^()]*\bhyphens?\s*\)\s*$", re.IGNORECASE)
-
-
 def worded_misfit(puzzle):
     """Why a count in words ("(13, two words)", "(10, hyphen)") does not fill its light, or None. Such a count stays on
     the text with no `enumeration`, so no other length check reads it. Its lights are the clue's own, its group's, or its
@@ -717,11 +713,9 @@ def worded_misfit(puzzle):
     out = []
     for e in puzzle["entries"]:
         light, clue = held_copies.light_of(e), e.get("clue") or {}
-        text = clue.get("text") or ""
-        said = enumeration.worded(text) or HYPHEN_COUNT.search(text)
-        if clue.get("enumeration") or not said or source_rows.printed_count_wrong(puzzle.get("id"), light, None):
+        total = held_copies.worded_total(clue.get("text"))
+        if clue.get("enumeration") or total is None or source_rows.printed_count_wrong(puzzle.get("id"), light, None):
             continue
-        total = int(said[0] if isinstance(said, tuple) else said.group(1))
         tails = [held_copies.light_of(t) for t in puzzle["entries"]
                  if re.match(rf"\s*see\s+{e['number']}\b", (t.get("clue") or {}).get("text") or "", re.IGNORECASE)]
         cells = {length[light], sum(length.get(g, 0) for g in e.get("group") or [light]),
