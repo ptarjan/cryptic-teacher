@@ -3,12 +3,9 @@ import { S } from "./state.js";
 import { $ } from "./dom.js";
 import { beacon } from "./count.js";
 
-  /* Every read and write of browser storage goes through here, so what a failed
-     one means is decided once. Storage that is simply not there (private mode,
-     a blocked cookie setting) is silent: the page works, nothing persists, and
-     there is nothing a solver could do about it. A full store is different:
-     progress stops saving while the grid looks fine, so that, and only that,
-     is told to the solver (once a session) and counted (see saveFailed). */
+  /* Every read and write of browser storage goes through here, so what a failed one means is decided once. Storage
+     that is not there (private mode, blocked cookies) is silent: the page works and nothing persists. A full store
+     stops saving progress while the grid looks fine, so the solver is told, once per page load, and it is counted. */
   let saveFailedShown = false;
   const isQuota = (e) => !!e && (e.name === "QuotaExceededError" || e.name === "NS_ERROR_DOM_QUOTA_REACHED"
     || e.code === 22 || e.code === 1014);
@@ -49,16 +46,8 @@ import { beacon } from "./count.js";
   export const store = makeStore(() => localStorage, (key) => forgetSavedProgress(key));
   store.session = makeStore(() => sessionStorage);
 
-  // Every puzzle this browser has letters saved for, id -> progress. Built by
-  // walking localStorage, which holds one key per STARTED puzzle — a handful —
-  // rather than by asking it about each indexed puzzle, which the picker would
-  // otherwise do on every keystroke.
-  //
-  // Kept until something writes a ct: key, which store.set and store.del below
-  // are the only ways to do: a letter typed, a sync merge landing, a reset, the
-  // id migration. The next reader rebuilds it. Invalidating from the writer
-  // rather than from each caller is what stops a new save path shipping with a
-  // picker that shows yesterday's progress.
+  // Drops the cached list of saved progress (savedProgress in progress.js) when a ct: key is written. It is called
+  // by store.set and store.del rather than by each caller, so no new save path can leave the picker stale.
   function forgetSavedProgress(key) {
     if (S.savedCache && String(key).indexOf("ct:") === 0) S.savedCache = null;
   }

@@ -1,28 +1,16 @@
-/* A QR code, generated here in the page.
-
-   The thing being encoded is the sync code, and the sync code IS the account
-   (sync/worker.js): posting it to an image service to be drawn would hand that
-   service every grid on it. So the encoder is arithmetic in this file rather
-   than an <img src> pointing at somebody else's server.
-
-   Byte mode, error level M, versions 1-10. The payload is one join URL and can
-   never grow into a photograph, so the 30-version tail of the standard is
-   capacity nobody here will ask for. encode() throws past the top version
-   instead of silently drawing something a phone cannot read.
-
-   Loaded as a plain <script> in the page; the UMD wrapper is what lets
-   tools/smoke_test.js and tools/qr_check.py read the same file's output back
-   with a real decoder. */
+/* A QR code, generated here in the page: the sync code IS the account, so an image service must not see it.
+   Byte mode, error level M, versions 1-10, which is plenty for one join URL. encode() throws past the top version
+   rather than draw something a phone cannot read.
+   A plain <script> in the page; the UMD wrapper lets tools/smoke/static_checks.js and tools/qr_check.py read its
+   output back with a real decoder. */
 (function (root, factory) {
   if (typeof module === "object" && module.exports) module.exports = factory();
   else root.CTQR = factory();
 }(typeof self !== "undefined" ? self : this, function () {
   "use strict";
 
-  /* Level M, per version: [total codewords, EC codewords per block, blocks].
-     Data codewords, and the split into short and long blocks, are derived from
-     these three - a fourth column would be a second copy of the same fact, free
-     to disagree with the first. */
+  /* Level M, per version: [total codewords, EC codewords per block, blocks]. The data codewords, and the split into
+     short and long blocks, are derived from these. */
   const VERSIONS = [
     [26, 10, 1], [44, 16, 1], [70, 26, 1], [100, 18, 2], [134, 24, 2],
     [172, 16, 4], [196, 18, 4], [242, 22, 4], [292, 22, 5], [346, 26, 5],
@@ -35,7 +23,7 @@
   // Bits left over after the last codeword, per version.
   const REMAINDER = [0, 7, 7, 7, 7, 7, 0, 0, 0, 0];
 
-  // ---------- GF(256), the field the Reed-Solomon parity lives in ----------
+  // ---------- GF(256), the field of the Reed-Solomon parity ----------
   const EXP = new Uint8Array(512);
   const LOG = new Uint8Array(256);
   for (let i = 0, x = 1; i < 255; i++) {
@@ -47,8 +35,7 @@
   for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
   const mul = (a, b) => (a === 0 || b === 0 ? 0 : EXP[LOG[a] + LOG[b]]);
 
-  /* The generator polynomial for n parity codewords: (x-a^0)...(x-a^(n-1)),
-     highest power first, which is the order parity() divides by. */
+  /* The generator polynomial for n parity codewords: (x-a^0)...(x-a^(n-1)), highest power first, as parity() needs. */
   function generator(n) {
     let poly = [1];
     for (let i = 0; i < n; i++) {
@@ -74,9 +61,7 @@
     return rem.slice(data.length);
   }
 
-  // BCH check bits, used for both the format and the version blocks. The
-  // standard gives these as lookup tables; computing them is shorter than
-  // transcribing 32 rows correctly.
+  // BCH check bits, for both the format and the version blocks.
   function bch(value, poly, bits) {
     let v = value << bits;
     const top = 1 << (bits + polyDegree(poly));
@@ -116,8 +101,7 @@
     return out;
   }
 
-  /* Blocks are interleaved codeword by codeword so that a thumb over one corner
-     damages a little of every block rather than all of one. */
+  /* Blocks are interleaved codeword by codeword, so damage in one place is spread over every block. */
   function interleave(all, version) {
     const [total, ecPerBlock, blocks] = VERSIONS[version - 1];
     const dataTotal = total - ecPerBlock * blocks;
@@ -170,8 +154,7 @@
     const last = centres[centres.length - 1];
     for (const cy of centres) {
       for (const cx of centres) {
-        // Three corners belong to the finders; the fourth, and every centre
-        // that lands on a timing pattern, is drawn.
+        // Three corners belong to the finders. Every other centre is drawn, even on a timing pattern.
         if ((cy === 6 || cy === last) && (cx === 6 || cx === last) &&
             !(cy === last && cx === last)) continue;
         for (let r = -2; r <= 2; r++) {
@@ -182,8 +165,7 @@
       }
     }
     m[size - 8][8] = 1; // the module that is always dark
-    // Format and version areas are reserved now and filled once the mask is
-    // chosen; 0 keeps them out of the way of the zigzag.
+    // The format area is reserved now and filled once the mask is chosen; 0 keeps the zigzag out of it.
     for (let i = 0; i < 9; i++) {
       if (m[8][i] === -1) m[8][i] = 0;
       if (m[i][8] === -1) m[i][8] = 0;
@@ -202,8 +184,7 @@
     }
   }
 
-  // Two modules wide, bottom-right upwards, snaking. Column 6 is the vertical
-  // timing pattern and is stepped over rather than written round.
+  // Two modules wide, from the bottom right upwards, snaking. Column 6 is the vertical timing pattern and is skipped.
   function place(m, stream, version) {
     const size = m.length;
     let bit = 0;
@@ -235,8 +216,7 @@
     (r, c) => (((r + c) % 2) + ((r * c) % 3)) % 2 === 0,
   ];
 
-  // The standard's four penalties. Lowest total wins; the choice is not part of
-  // decoding, but a badly masked code is one a phone gives up on.
+  // The standard's four penalties; the lowest total wins. A badly masked code is hard for a phone to read.
   function penalty(m) {
     const size = m.length;
     let score = 0;
@@ -286,9 +266,7 @@
     for (let i = 8; i <= 14; i++) m[size - 15 + i][8] = at(i);
   }
 
-  /* The finished modules for `text`, as an array of rows of 0/1, with no quiet
-     zone - the caller draws that, because how much white it can spare is a
-     question about the panel and not about the code. */
+  /* The finished modules for `text`, as an array of rows of 0/1. No quiet zone: the caller draws that. */
   function encode(text) {
     const data = bytesOf(text);
     let version = 0;

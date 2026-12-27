@@ -1,7 +1,6 @@
-/* /progress/: when each pile was last worked on. The page is built a few times a
-   day, so the times come from a small file pushed every five minutes
-   (tools/pile_track.py), named by #piles-age, and are read again as it moves.
-   With no answer the page keeps what it was built with. */
+/* /progress/: when each pile was last worked on. The times come from a small file pushed every five minutes
+   (tools/pile_track.py), whose address is on #piles-age, and are read again as it moves. With no answer the page
+   keeps what it was built with. */
 (function () {
   "use strict";
   var age = document.getElementById("piles-age"), live = null;
@@ -24,7 +23,7 @@
     var out = [];
     if (pile.is === "wait") out.push("waits until " + clock(pile.until));
     if (pile.is === "turn") out.push("waits its turn");
-    // When the last work on it finished a puzzle, that alone is said.
+    // When the last work on it finished a puzzle, only that is said.
     if (pile.work && pile.work - (pile.done || 0) >= 60) out.push("worked on " + ago(pile.work));
     else if (!pile.done && pile.is === "dark") out.push("no record of the work yet");
     else if (!pile.done && pile.is === "idle") out.push("no work seen yet");

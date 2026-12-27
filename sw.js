@@ -1,61 +1,35 @@
-/* The service worker does two jobs: it delivers pushes, and it lets the app
-   open with no network (a puzzle on a plane).
-
-   Offline caching, by kind of request (same-origin GETs only; the sync Worker
-   is another origin and is never touched here):
-   - A STAMPED asset (a URL with ?v=<content hash>, tools/stamp_assets.py: the
-     JS, CSS, icons, and each puzzle's .gz) is CACHE-FIRST. Its
-     URL changes whenever its bytes do, so a cached copy can never be stale.
-   - An UNSTAMPED puzzle file (the page opening the one it is on) is served
-     from the puzzle cache at once if any stamp of it is held.
-   - The home page (HTML), and anything unstamped (head-live.json, the
-     manifest), is STALE-WHILE-REVALIDATE: the held copy answers at once and
-     the network refreshes it behind the page, so a launch never waits on a
-     network that is slow, dead or a wifi with no internet. Nothing is lost by
-     it being a visit behind: the page compares its own stamps and its index
-     with the server's (autoUpdateInit) and offers or does the reload when
-     they have moved. Before that reload it hands the worker the exact copies
-     it compared ("adopt"), so the reloaded page boots on them and finds
-     nothing newer. Of two writes of one held copy, the one begun later wins:
-     a refresh already under way when a copy is adopted does not overwrite it
-     with what the server said a moment earlier. With no copy held yet, the
-     network answers.
-   - Puzzle files live in their own cache, capped at MAX_PUZZLES, oldest out
-     first. Every puzzle the solver opens lands there, and the page sends a
-     batch of URLs in a "save" message by itself: once idle after an online
-     load (at most every 6h) and after a solve, with no tap needed. A new
-     worker skips waiting and claims the page, so the first load is covered.
-     One puzzle file holds the grid, the annotations and the hints.
-   - puzzles/idx/ (the progressive puzzle list) is kept in the shell cache:
-     head-live.json stale-while-revalidate, the content-named head-static, shards and
-     bundle cache-first. When a new head-live arrives, a held head-static or
-     bundle is replaced by the one it names, and idx files it no longer names
-     are deleted. A "save" sent with `list` ends only once the bundle is held:
-     the page may have read it before this worker had the page.
-     Offline, the boot reads all of it from there.
+/* The service worker: it delivers pushes, and it lets the app open with no network.
+   Offline caching covers same-origin GETs only; the sync Worker is another origin and is never touched here.
+   - A STAMPED asset (?v=<content hash>, tools/stamp_assets.py) is CACHE-FIRST: its URL changes with its bytes,
+     so a cached copy is never stale.
+   - An UNSTAMPED puzzle file is served from the puzzle cache if any stamp of it is held.
+   - The home page and anything unstamped (head-live.json, the manifest) is STALE-WHILE-REVALIDATE, so a launch
+     never waits on a slow or dead network. The page compares its stamps and its index with the server's
+     (autoUpdateInit in web/app/update.js) and, before it reloads, hands over the copies it compared ("adopt"),
+     so the reloaded page finds nothing newer.
+   - Puzzle files have their own cache, capped at MAX_PUZZLES, oldest out first. Every puzzle opened lands there,
+     and the page sends batches in "save" messages (web/app/offline.js).
+   - puzzles/idx/ (the progressive puzzle list) is in the shell cache: head-live.json stale-while-revalidate, the
+     content-named head-static, shards and bundle cache-first. A new head-live replaces a held head-static or
+     bundle with the one it names and deletes idx files it does not name. A "save" sent with `list` ends only
+     once the bundle is held: the page may have read it before this worker had the page.
    - sw.js itself is never cached here, so a new worker is always picked up.
-   Stamped copies no page uses are dropped when the page announces its current
-   set of assets in a "precache" message (the first visit has no worker yet to
-   see the page's own requests, so the page tells it what it loaded).
-
-   What is not kept: the /learn/ and archive pages, and anything the sync Worker
-   serves. Offline, a navigation to one of those is redirected to the app
-   (offlineHome); anything else fails quietly. */
+   The page lists its assets in a "precache" message, because the first visit's requests are made before there is
+   a worker to see them. Stamped copies no page uses are dropped then.
+   Not kept: the /learn/ and archive pages, and anything the sync Worker serves. Offline, a navigation to one of
+   those pages is redirected to the app (offlineHome). */
 
 const SHELL = "ct-shell-1";
 const PUZZLES = "ct-puzzles-1";
-const MAX_PUZZLES = 250;        // above the page's batch of 100
+const MAX_PUZZLES = 250;        // OFFLINE_CAP in web/app/offline.js is the same number
 const MAX_FILE_BYTES = 300 * 1024;   // a single puzzle file bigger than this is skipped
 const KEEP_KEY = new URL("offline-keep.json", new URL("./", self.location)).href;   // in SHELL
-const FETCH_GIVE_UP_MS = 8000;   // no answer at all: the network is dead
+const FETCH_GIVE_UP_MS = 8000;
 
-// A fetch that cannot hang. A captive or dead wifi accepts the connection and
-// never answers, so a bare fetch holds the page blank forever. With no answer
-// (headers) in FETCH_GIVE_UP_MS this rejects like a dead network, and each
-// caller's offline path (a held copy, an error the page shows) takes over.
+// A fetch that cannot hang: a captive or dead wifi accepts the connection and never answers. With no headers in
+// FETCH_GIVE_UP_MS this rejects like a dead network, and the caller's offline path takes over.
 function fetchTimed(req) {
-  // A race, not an abort signal: a navigation request cannot take an init
-  // object without changing its mode, and a stalled fetch left running costs nothing.
+  // A race, not an abort signal: a navigation request cannot take an init object without changing its mode.
   let timer;
   const giveUp = new Promise((ok, no) => {
     timer = setTimeout(() => no(new TypeError("no answer in " + FETCH_GIVE_UP_MS + "ms: " + req.url)), FETCH_GIVE_UP_MS);
@@ -67,23 +41,21 @@ self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (event) => event.waitUntil(self.clients.claim()));
 
 const SCOPE = new URL("./", self.location).href;
-// Not puzzles: all of puzzles/idx/.
 const isPuzzleFile = (url) => /\/puzzles\/.+\.js(\.gz)?$/.test(url.pathname)
   && !isIdxFile(url);
-// The progressive index (tools/index_idx.py): head-live.json is rewritten on
-// every filing; head-static.<hash>.js, <series>-<year>.<hash>.json and
-// bundle.<hash>.json are named by their content and never change.
+// The progressive index (tools/index_idx.py): head-live.json is rewritten on every filing; head-static.<hash>.js,
+// <series>-<year>.<hash>.json and bundle.<hash>.json are named by their content and never change.
 const IDX_PATH = new URL("puzzles/idx/", SCOPE).pathname;
 function isIdxFile(url) { return url.pathname.startsWith(IDX_PATH); }
 const isIdxLive = (url) => url.pathname === IDX_PATH + "head-live.json";
-// The idx files head-live names, as file names: all other held versions go.
+// The idx files head-live names, as file names.
 function idxNamed(live) {
   const keep = new Set(["head-live.json", live.static, live.bundle]);
   const m = live.manifest || {};
   for (const k of Object.keys(m)) keep.add(k.replace("/", "-") + "." + m[k] + ".json");
   return keep;
 }
-// Fetches one idx file by name unless it is held; whether it is held now.
+// Fetches one idx file by name unless it is held. Resolves to whether it is held now.
 async function holdIdx(cache, name) {
   const url = new URL("puzzles/idx/" + name, SCOPE).href;
   try {
@@ -91,8 +63,7 @@ async function holdIdx(cache, name) {
     return true;
   } catch (e) { return false; }
 }
-// Everything the offline Library reads the whole list from, as the held
-// head-live names it.
+// Holds what the offline Library reads the whole list from, as the held head-live names it.
 async function holdList() {
   try {
     const cache = await caches.open(SHELL);
@@ -106,8 +77,8 @@ async function sweepIdx(res) {
   try {
     const live = await res.json(), keep = idxNamed(live);
     const cache = await caches.open(SHELL);
-    // What was held stays held in its new version, or going offline before the
-    // next launch would leave the list short.
+    // What was held is fetched in its new version, or going offline before the next launch would leave the
+    // list short.
     const held = (await cache.keys()).map((k) => new URL(k.url)).filter(isIdxFile).map((u) => u.pathname.slice(IDX_PATH.length));
     if (live.static && held.some((n) => n.startsWith("head-static."))) await holdIdx(cache, live.static);
     if (live.bundle && held.some((n) => n.startsWith("bundle."))) await holdIdx(cache, live.bundle);
@@ -123,10 +94,8 @@ const isHome = (url) => {
   return at === SCOPE || at === SCOPE + "index.html";
 };
 
-// `keep`: paths of puzzles with saves on them (started or finished: the stats
-// read every one), never retired by the cap. The page sends it with each save
-// and the worker holds the last one, so a trim made while a puzzle is merely
-// being opened honours it too.
+// `keep`: paths of puzzles with saves on them, never retired by the cap (the stats read every one). The page sends
+// it with each save and the worker stores it, so a trim made when a puzzle is opened honours it too.
 async function heldKeep() {
   try {
     const shell = await caches.open(SHELL);
@@ -145,12 +114,9 @@ async function trimPuzzles(cache, keep) {
   }
 }
 
-// A stamp missing from the cache with no network (the held home page can name
-// stamps a later "precache" dropped, or that were never fetched) falls back to
-// any other stamp of the same file: last week's stylesheet beats none, and
-// "none" is a page of bare Times text with every panel open (Paul, 10-30).
-// A renamed file has no other stamp yet, so the held copy under its old name
-// stands in (a refreshed home page can name it before it is fetched).
+// With no network, a stamp missing from the cache falls back to any other stamp of the same file: an old stylesheet
+// beats none. The held home page can name stamps that were dropped or never fetched. A renamed file has no other
+// stamp yet, so the held copy under its old name stands in.
 const FORMER = { "app.css": "style.css", "site.js": "appnav.js" };
 async function cacheFirst(req, name) {
   const cache = await caches.open(name);
@@ -171,21 +137,17 @@ async function cacheFirst(req, name) {
   throw new TypeError("offline and not cached: " + req.url);
 }
 
-// Where a page the worker cannot fetch is sent instead. The home HTML links
-// its CSS and JS relatively, so it must never be served at another address:
-// at /puzzles/<id>/ (where the app itself puts the bar) "app.css" means
-// /puzzles/<id>/app.css, nothing loads, and the app shows as raw HTML. So
-// it is a redirect to the front door, keeping the puzzle as ?p=<id>.
+// Where a page the worker cannot fetch is sent instead. A redirect, never the home HTML served at that address: its
+// CSS and JS links are relative, so at /puzzles/<id>/ none would load. The puzzle is kept as ?p=<id>.
 function offlineHome(url) {
   const rest = url.pathname.slice(new URL(SCOPE).pathname.length);
   const m = rest.match(/^puzzles\/([A-Za-z0-9_.-]+)\/?(?:index\.html)?$/);
   return m && m[1] !== "series" ? SCOPE + "?p=" + encodeURIComponent(m[1]) : SCOPE;
 }
 
-// Each write of a held copy (a refresh, an adoption) takes a number when it
-// begins; a write lands only if no write begun later has landed on that key.
-// So the newest answer the device has seen is the one kept, whichever
-// finished last. Kept in memory: a write in flight holds the worker awake.
+// Each write of a held copy (a refresh, an adoption) takes a number when it begins, and lands only if no write begun
+// later has landed on that key: a slow refresh must not overwrite an adopted copy. Memory is enough, because a write
+// in flight holds the worker awake.
 let writeSeq = 0;
 const landed = new Map();
 async function putNewest(cache, key, res, begun) {
@@ -195,12 +157,10 @@ async function putNewest(cache, key, res, begun) {
   return true;
 }
 
-// The held copy at once, refreshed behind it; the network answers only when
-// none is held. `key` is what the copy is filed under: the home page is one
-// entry however many ?p=<id> addresses it was opened as. `onFresh` runs on each
-// refreshed copy and is waited for with the refresh. The refresh asks the
-// server itself (cache "no-cache"), never the browser's HTTP cache, which can
-// hold a copy older than the one adopted from the page's update check.
+// The held copy at once, refreshed behind it; the network answers only when none is held. `key` is what the copy is
+// filed under: the home page is one entry whatever its ?p=<id>. `onFresh` runs on each refreshed copy and is waited
+// for with the refresh. The refresh uses cache "no-cache", because the browser's HTTP cache can hold a copy older
+// than an adopted one.
 async function staleWhileRevalidate(event, req, name, key, onFresh) {
   const cache = await caches.open(name);
   const held = await cache.match(key);
@@ -212,14 +172,13 @@ async function staleWhileRevalidate(event, req, name, key, onFresh) {
     return res;
   });
   if (!held) return refresh;
-  // Nobody reads the refresh's outcome: a dead network just leaves the copy.
+  // A dead network just leaves the held copy.
   const quiet = refresh.catch(() => null);
   if (event.waitUntil) event.waitUntil(quiet);
   return held;
 }
 
-// A held puzzle file (any stamp of it) at once; the network answers only when
-// none is held.
+// A held puzzle file (any stamp of it) at once; the network answers only when none is held.
 async function heldFirst(req) {
   const cache = await caches.open(PUZZLES);
   const held = await cache.match(req, { ignoreSearch: true });
@@ -237,9 +196,7 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET" || req.headers.has("range")) return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin || url.pathname.endsWith("/sw.js")) return;
-  // The page's update check asks for the home HTML and head-live.json with
-  // cache "no-store": it wants the server's copy now, not the held one, so the
-  // worker stays out (and the page adopts what it got; see "adopt").
+  // The page's update check uses cache "no-store" because it wants the server's copy, so the worker stays out.
   if (req.cache === "no-store") return;
 
   if (req.mode === "navigate") {
@@ -247,16 +204,14 @@ self.addEventListener("fetch", (event) => {
       event.respondWith(staleWhileRevalidate(event, req, SHELL, new Request(SCOPE)).catch(() =>
         caches.match(new Request(SCOPE)).then((r) => r || Response.error())));
     } else {
-      // Another page (archive, /learn/, a /puzzles/<id>/ bar): live when
-      // online; offline, a redirect to the app (see offlineHome).
+      // Another page: live when online; offline, a redirect to the app.
       event.respondWith(fetchTimed(req).catch(() =>
         caches.match(new Request(SCOPE)).then((r) => (r ? Response.redirect(offlineHome(url), 302) : Response.error()))));
     }
     return;
   }
   if (isIdxFile(url)) {
-    // Beside the shell, never in the evictable puzzle cache. head-live is
-    // stale-while-revalidate (the cache is the offline copy); the rest is content-named.
+    // In the shell cache, never the puzzle cache, which evicts.
     if (isIdxLive(url)) {
       const key = new Request(url.origin + url.pathname);
       event.respondWith(staleWhileRevalidate(event, req, SHELL, key, sweepIdx).catch(() =>
@@ -268,11 +223,8 @@ self.addEventListener("fetch", (event) => {
   }
   const name = isPuzzleFile(url) ? PUZZLES : SHELL;
   if (name === PUZZLES && !url.searchParams.has("v")) {
-    // The page opens the puzzle it is on by its bare address, but the copy
-    // saved for offline is filed under its stamped one (?v=). Held is found
-    // by path and served at once: on a
-    // slow connection that is up but crawling, a saved puzzle must not wait
-    // on the network and leave the page blank.
+    // The page opens a puzzle by its bare address, but a saved copy is filed under its stamped one, so it is
+    // found by path. It is served at once: a saved puzzle must not wait on a crawling connection.
     event.respondWith(heldFirst(req));
     return;
   }
@@ -285,10 +237,9 @@ self.addEventListener("fetch", (event) => {
   }
 });
 
-// The page's messages. "precache": the assets it was loaded with. "save": a
-// batch of puzzle files, answered on the port with {done, total, failed}.
-// "adopt": the home page and head-live.json the update check fetched, held as
-// the copies the next load boots on; answered on the port once written.
+// The page's messages. "precache": the assets it was loaded with. "save": a batch of puzzle files, answered on the
+// port with {done, failed, total}, and at the end {list, finished} too. "adopt": the home page and head-live.json
+// the update check fetched, answered on the port once written.
 self.addEventListener("message", (event) => {
   const d = event.data || {};
   const port = event.ports && event.ports[0];
@@ -297,9 +248,8 @@ self.addEventListener("message", (event) => {
   if (d.type === "adopt") event.waitUntil(adopt(d.entries || [], port));
 });
 
-// The update check found a newer version and is about to reload (or offer
-// to): the copies it compared become the held ones, so the reload boots on
-// exactly what the check saw. Only the two files the check fetches are taken.
+// Makes the copies the update check compared the held ones, so the reload boots on exactly what the check saw.
+// Only the home page and head-live.json are taken.
 async function adopt(entries, port) {
   const begun = ++writeSeq;
   const cache = await caches.open(SHELL);
@@ -315,7 +265,7 @@ async function adopt(entries, port) {
       if (await putNewest(cache, key, res.clone(), begun) && live) fresh = res;
     } catch (err) { /* unreadable: the next refresh brings it */ }
   }
-  // Answered first: the reload waits for this, not for the new list to download.
+  // Answered first: the reload waits for this, and must not wait for the new list to download.
   if (port) port.postMessage({ adopted: true });
   if (fresh) await sweepIdx(fresh);
 }
@@ -334,10 +284,8 @@ async function precache(urls) {
   try {
     if (!(await cache.match(new Request(SCOPE)))) await cache.add(new Request(SCOPE));
   } catch (e) { /* same */ }
-  // The held home page can be newer than the page sending this (the network
-  // copy lands after a slow launch fell back to the held one). Its stamps are
-  // what the next offline launch asks for, so they are fetched and kept too,
-  // never dropped as "no longer used".
+  // The held home page can be newer than the page sending this, because its refresh lands behind the page. The next
+  // launch asks for its stamps, so they are fetched and kept too.
   try {
     const home = await cache.match(new Request(SCOPE));
     const html = home ? await home.text() : "";
@@ -348,8 +296,7 @@ async function precache(urls) {
       try { if (!(await cache.match(url.href))) await cache.add(new Request(url.href)); } catch (e) { /* next time */ }
     }
   } catch (e) { /* unreadable: keep only the page's own */ }
-  // A stamped URL neither page uses: an older stamp, or a file no page names
-  // any more, which would otherwise stay on the device for good.
+  // A stamped URL neither page uses would otherwise stay on the device for good.
   for (const k of await cache.keys()) {
     if (k.url.includes("?v=") && !keep.has(k.url)) await cache.delete(k);
   }
@@ -357,7 +304,7 @@ async function precache(urls) {
 
 async function savePuzzles(urls, port, drop, keep, wantList) {
   const cache = await caches.open(PUZZLES);
-  // Recycling: files the page says are solved or out of the batch (any ?v=).
+  // Files the page no longer wants held, whatever their stamp.
   for (const u of drop) {
     try { await cache.delete(new Request(new URL(u, SCOPE).href), { ignoreSearch: true }); } catch (e) { /* skip */ }
   }
@@ -384,10 +331,8 @@ async function savePuzzles(urls, port, drop, keep, wantList) {
   if (port) port.postMessage({ done, failed, total: urls.length, list, finished: true });
 }
 
-/* A push MUST result in a visible notification. A browser that sees one pass
-   silently substitutes its own "this site was updated in the background", and
-   revokes the permission if it keeps happening — so a payload that will not
-   parse still shows something rather than nothing. */
+/* A push MUST show a notification, even when its payload will not parse. A browser that sees a silent push shows its
+   own "this site was updated in the background", and revokes the permission if it keeps happening. */
 self.addEventListener("push", (event) => {
   let d = {};
   try { d = event.data ? event.data.json() : {}; } catch (e) { d = {}; }
@@ -395,8 +340,7 @@ self.addEventListener("push", (event) => {
     body: d.body || "",
     icon: "icon-192.png",
     badge: "icon-192.png",
-    // One notification per puzzle: a second push for the same one replaces it
-    // rather than stacking, which is what happens if a run is retried.
+    // One per puzzle: a second push for the same one replaces it rather than stacking.
     tag: d.tag || "cryptic-teacher",
     data: { url: d.url || "./" },
   }));
@@ -408,8 +352,7 @@ self.addEventListener("notificationclick", (event) => {
   // src=push lets the page count the tap as its own event ("push-open").
   const url = raw + (raw.indexOf("?") < 0 ? "?" : "&") + "src=push";
   const scope = new URL("./", self.location).href;
-  // A tab already on the site is the one with the solver's grid in it, so the
-  // notification steers that tab instead of opening a second copy of the app.
+  // Steer a tab already on the site, which holds the solver's grid, rather than open a second copy of the app.
   event.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true })
     .then((wins) => {
       for (const w of wins) {
