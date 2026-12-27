@@ -404,6 +404,33 @@ def test_a_light_the_counts_are_waived_for_takes_its_told_squares():
     assert read["1-across"]["enumeration"] == "5" and read["3-down"] == clues["3-down"] and printed == {"1-across": "3"}
 
 
+def test_a_second_bracket_two_readers_typed_beside_a_fitting_count_is_the_prints():
+    def puzzle():
+        return {"entries": [{"number": 21, "direction": "across", "length": 8, "clue": {"text": "x", "enumeration": "8"}},
+                            {"number": 34, "direction": "across", "length": 3,
+                             "clue": {"text": "' This hidden tide of tears ' (21)", "enumeration": "3"}}]}
+    for readers, marked in ((["a", "b"], True), (["a"], None)):
+        got = puzzle()
+        typed.paired_brackets(got, {"34-across": readers})
+        assert got["entries"][1]["clue"].get("pairedCount") is marked and "pairedCount" not in got["entries"][0]["clue"]
+    for text, count in (("a misread count (37)", "3"), ("a count that does not fill (21)", "4")):
+        got = puzzle()
+        got["entries"][1]["clue"] = {"text": text, "enumeration": count}
+        typed.paired_brackets(got, {"34-across": ["a", "b"]})
+        assert "pairedCount" not in got["entries"][1]["clue"]
+
+
+def test_a_count_in_words_is_held_to_its_light():
+    def puzzle(*lights):
+        return {"id": "listener-0", "entries": [{"number": n, "direction": "across", "length": length, "clue": {"text": text}}
+                                                for n, length, text in lights]}
+    assert typed.worded_misfit(puzzle((5, 9, "x (9, two words)"))) is None
+    assert typed.worded_misfit(puzzle((5, 9, "x (9, hyphen)"))) is None
+    assert typed.worded_misfit(puzzle((5, 6, "x (13, four words)"), (13, 7, "See 5."))) is None
+    for text in ("x (8, two words)", "x (10, hyphen)", "x (12, three words, one hyphen)"):
+        assert "does not fill" in typed.worded_misfit(puzzle((5, 9, text))), text
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

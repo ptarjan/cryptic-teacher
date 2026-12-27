@@ -670,6 +670,52 @@ def replaced(copy_, puzzle, compound):
     return out, changed
 
 
+def paired_brackets(puzzle, by):
+    """Mark `pairedCount` on each clue whose words end in a second bracket the print sets beside its count: `enumeration`
+    fills the light, the other bracket is another clue's number (Listener 1159's "' This hidden tide of tears ' (21) (3)",
+    whose preamble says a line's author may be indicated by reference to another clue), and two readers or more typed it
+    (`by`: {light: readers agreeing}). Without the mark it is read as a count left on the words and cut
+    (source_rows.mend_left_counts)."""
+    length = {held_copies.light_of(e): e.get("length") or 0 for e in puzzle["entries"]}
+    numbers = {e["number"] for e in puzzle["entries"]}
+    for e in puzzle["entries"]:
+        light, clue = held_copies.light_of(e), e.get("clue") or {}
+        said, last = clue.get("enumeration"), re.search(r"\((\d{1,2})\)$", clue.get("text") or "")
+        cells = sum(length.get(g, 0) for g in e.get("group") or [light])
+        if (said and last and len(by.get(light) or ()) >= 2 and sum(enumeration.counts(said)) == cells
+                and int(last.group(1)) != cells and int(last.group(1)) in numbers - {e["number"]}):
+            clue["pairedCount"] = True
+
+
+#: A count in words enumeration.worded does not read, "(10, hyphen)", "(12, three words, one hyphen)": its total.
+HYPHEN_COUNT = re.compile(r"\(\s*(\d{1,2})\s*,[^()]*\bhyphens?\s*\)\s*$", re.IGNORECASE)
+
+
+def worded_misfit(puzzle):
+    """Why a count in words ("(13, two words)", "(10, hyphen)") does not fill its light, or None. Such a count stays on
+    the text with no `enumeration`, so no other length check reads it. Its lights are the clue's own, its group's, or its
+    own and those reading "See <its number>". A preamble that waives the counts (source_rows.counts_waived) or a
+    printed_count_wrong row for the light stands."""
+    if source_rows.counts_waived(puzzle):
+        return None
+    length = {held_copies.light_of(e): e.get("length") or 0 for e in puzzle["entries"]}
+    out = []
+    for e in puzzle["entries"]:
+        light, clue = held_copies.light_of(e), e.get("clue") or {}
+        text = clue.get("text") or ""
+        said = enumeration.worded(text) or HYPHEN_COUNT.search(text)
+        if clue.get("enumeration") or not said or source_rows.printed_count_wrong(puzzle.get("id"), light, None):
+            continue
+        total = int(said[0] if isinstance(said, tuple) else said.group(1))
+        tails = [held_copies.light_of(t) for t in puzzle["entries"]
+                 if re.match(rf"\s*see\s+{e['number']}\b", (t.get("clue") or {}).get("text") or "", re.IGNORECASE)]
+        cells = {length[light], sum(length.get(g, 0) for g in e.get("group") or [light]),
+                 length[light] + sum(length[t] for t in tails if t != light)}
+        if total not in cells:
+            out.append(f"{light} ({total}, in words, over {length[light]} squares)")
+    return f"a count in words does not fill its light: {', '.join(out)}" if out else None
+
+
 def write_checked(tool, series, puzzle, file, dated, replace=False):
     """("files", or "filed" with `file`; the puzzle as written) when every write gate takes `puzzle` with its words as they
     are, else (which refuses it, None). `dated` ({day: number}): the series' filed days."""
@@ -681,6 +727,8 @@ def write_checked(tool, series, puzzle, file, dated, replace=False):
         return "already filed", None
     if not replace and dated.get(day, puzzle["number"]) != puzzle["number"]:
         return f"date already filed as {series}-{dated[day]}", None
+    if why := worded_misfit(puzzle):
+        return f"held: {why}", None
     verdict, seen = {}, []
 
     def dry(path, puzzle, **kw):
@@ -1228,6 +1276,7 @@ def main(argv=None):
                     why = "held: the joined grid is not the told one"
             if not why:
                 printed_back(puzzle, misprinted)
+                paired_brackets(puzzle, by)
                 if preamble:
                     puzzle["preamble"] = preamble
                 result, _ = write_checked(fgl.TOOL, "listener", puzzle, False, dict(dates))
