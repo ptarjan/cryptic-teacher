@@ -195,6 +195,7 @@ def odd_alike(text):
 def typed_copy(fa, copy_, clues, alike=()):
     """(the copy with the typed clues in place of the machine's, None), or (None, the gate they fail). `alike`: the lights
     two readers typed letter for letter alike, whose odd tokens are the print's (odd_alike)."""
+    import puzzle_io
     import quick_set_held
     if why := misfit({light_of(e): e.get("length") for e in copy_["entries"]}, clues):
         return None, why
@@ -204,6 +205,7 @@ def typed_copy(fa, copy_, clues, alike=()):
         e["clue"] = {"text": text, "enumeration": count}
         if light_of(e) in alike and (odd := odd_alike(text)):
             e["clue"]["asPrinted"] = odd
+    puzzle_io.enumeration_separators(puzzle["entries"])  # the word breaks its count prints, as a reader's build lays them
     if fa.concise_gale(fa.GALE_TELEGRAPH, quick_set_held.parsed_of(puzzle)):
         return None, "gate: the clue list is a Quick's"
     return puzzle, None

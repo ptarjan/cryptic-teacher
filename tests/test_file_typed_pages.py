@@ -164,6 +164,14 @@ def test_the_row_names_its_readers():
     assert row == ["Machine", "Typed words", "Scan reads: Typed words (5); typed off the page by opus and sonnet"]
 
 
+def test_a_typed_count_lays_its_word_breaks():
+    fa = SimpleNamespace(concise_gale=lambda *a: False, GALE_TELEGRAPH=None)
+    copy_ = {"entries": [{"number": 1, "direction": "across", "length": 9, "clue": {"text": "", "missing": True}}]}
+    puzzle, why = held.typed_copy(fa, copy_, {"1-across": ("Two words", "4,5")})
+    assert not why and puzzle["entries"][0]["clue"] == {"text": "Two words", "enumeration": "4,5",
+                                                        "separators": [{"at": 4, "mark": ","}]}
+
+
 def test_readers_are_the_folders():
     with tempfile.TemporaryDirectory() as tmp:
         for model in ("opus", "sonnet"):
